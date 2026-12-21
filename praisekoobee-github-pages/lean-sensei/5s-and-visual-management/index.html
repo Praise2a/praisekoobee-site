@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace organization and visual management. | Praise Koobee</title>
+<meta name="description" content="Six S in engineering terms, the order they must be executed in, the cost of the motion you are currently absorbing, and a workplace where anyone can separate…">
+<meta name="author" content="Praise Koobee">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://praisekoobee.com/lean-sensei/5s-and-visual-management/">
+<meta property="og:url" content="https://praisekoobee.com/lean-sensei/5s-and-visual-management/">
+<meta property="og:site_name" content="Praise Koobee">
+<!-- PLACEHOLDER: add a real 1200x630 share image, then uncomment and fix the path.
+<meta property="og:image" content="https://praisekoobee.com/img/og-share.png">
+<meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Workplace organization and visual management. | Praise Koobee">
+<meta property="og:description" content="Six S in engineering terms, the order they must be executed in, the cost of the motion you are currently absorbing, and a workplace where anyone can separate…">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Workplace organization and visual management. | Praise Koobee">
+<meta name="twitter:description" content="Six S in engineering terms, the order they must be executed in, the cost of the motion you are currently absorbing, and a workplace where anyone can separate…">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131110'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%23C9A961' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+#insights[hidden]{display:none!important}
+/* Layout idea: warm near-black editorial — champagne gold on charcoal, high-contrast serif display against a neutral sans, stacked bands over a centered 1180px column with one full-bleed hero panel. */
+:root{
+  --ink:#131110; --panel:#1B1917; --panel-2:#221F1D; --line:#2E2A27;
+  --paper:#EFEBE4; --muted:#9A938B; --accent:#C9A961; --accent-2:#E0C786; --steel:#8A9AA0;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --col:1180px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:0;margin:0}
+h1{font-size:clamp(2.9rem,6.4vw,5rem);line-height:1.02;font-weight:300}
+h2{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.08;font-weight:300}
+h3{font-size:1.5rem;line-height:1.2}
+em{font-style:italic;color:var(--accent)}
+a{color:inherit}
+p{margin:0}
+img{max-width:100%}
+.wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Annotated KPI card on the POST AT LAB page */
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin:28px 0 34px}
+.ac-card{grid-column:1/-1;justify-self:center;width:100%;max-width:330px;position:relative;background:var(--paper);color:var(--ink);padding:22px 22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:22px}
+.ac-card::after{content:"";position:absolute;left:50%;bottom:-23px;height:22px;border-left:1px dashed var(--accent);opacity:.6}
+.ac figcaption{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center;margin-top:6px}
+.ac .ac-col{list-style:none;margin:0;padding:14px 0 0;display:flex;flex-direction:column;gap:10px;border-top:1px dashed rgba(201,169,97,.55)}
+.ac-col h4{margin:0 0 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.ac .ac-note{margin:0;display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:11px 12px}
+.ac-note .ltr{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.ac-note b{display:block;color:var(--paper);font-size:14px;margin-bottom:2px}
+.ac-note div span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.ac-k{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7c766c}
+.ac-name{display:block;font-size:18px;margin:4px 0 2px}
+.ac-big{display:block;font-size:44px;font-weight:700;line-height:1.05;color:#a8642e}
+.ac-sub{display:block;font-size:12.5px;font-style:italic;color:#7c766c;margin-bottom:12px}
+.ac-card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0 0 14px;padding-top:12px;border-top:1px solid #d8d2c4;font-size:12.5px}
+.ac-card dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7c766c;padding-top:2px}
+.ac-card dd{margin:0}
+.ac-bars{position:relative;display:flex;align-items:flex-end;gap:6px;height:62px;margin-top:8px}
+.ac-bars i{flex:1;background:#d8d2c4}.ac-bars i.now{background:#a8642e}
+.ac-bars em{font-style:normal;position:absolute;left:-3px;right:-3px;border-top:1px dashed var(--ink)}
+@media (max-width:640px){.ac{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Workplace organization and visual management."}]}</script>
+</head>
+<body data-route="ls-3">
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:34px;height:86px}
+.brand{display:flex;align-items:center;gap:13px;font-family:var(--display);font-size:1.22rem;line-height:1.05;text-decoration:none;white-space:nowrap;text-transform:uppercase;letter-spacing:.1em;font-weight:400}
+.brand small{display:block;font-size:inherit;letter-spacing:.1em}
+.mono{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--accent);color:var(--accent);font-size:1.02rem;letter-spacing:.08em;line-height:1;flex:none;transition:.18s}
+.brand:hover .mono{background:var(--accent);color:#17120A}
+.bname{display:block}
+@media (max-width:520px){.mono{width:34px;height:34px;font-size:.9rem}.brand{font-size:1.05rem;gap:10px}}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;margin-left:auto;flex-wrap:wrap}
+.nav a.link{text-decoration:none;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);opacity:.72;padding-bottom:4px;border-bottom:1px solid transparent;transition:.18s}
+.nav a.link:hover{opacity:1}
+.nav a.link.on{opacity:1;border-bottom-color:var(--accent)}
+.nav li.has-drop{position:relative;display:flex;align-items:center;gap:6px}
+.nav .caret{background:none;border:0;padding:0 2px 4px;cursor:pointer;color:var(--paper);opacity:.72;line-height:1;transition:.18s}
+.nav .caret svg{display:block;width:9px;height:9px;transition:transform .18s}
+.nav li.has-drop:hover .caret,.nav .caret[aria-expanded="true"]{opacity:1}
+.nav .caret[aria-expanded="true"] svg{transform:rotate(180deg)}
+.drop{position:absolute;top:100%;left:-24px;padding-top:22px;min-width:270px;display:none;z-index:60}
+.nav li.has-drop:hover .drop,.nav li.has-drop.open .drop{display:block}
+.nav li.has-drop.shut:not(.open) .drop{display:none}
+.drop .dp{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);padding:10px 0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.drop a{display:block;text-decoration:none;color:var(--paper);padding:9px 22px;font-size:.84rem;line-height:1.35;transition:background .15s,color .15s}
+.drop a:hover,.drop a:focus-visible{background:var(--panel-2);color:var(--accent);outline:0}
+.drop a.top{font-family:var(--display);font-size:1.15rem;padding-top:12px;padding-bottom:4px}
+.drop a.top span{display:block;font-family:inherit;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.drop a.ch{display:flex;gap:12px;color:#B5ADA3;font-size:.8rem;padding:7px 22px}
+.drop .sub{position:relative}
+.drop .subrow{display:flex;align-items:stretch}
+.drop .subrow a.top{flex:1;padding-bottom:12px}
+.drop .subt{flex:none;width:44px;background:none;border:0;color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.drop .subt svg{width:10px;height:10px;transform:rotate(-90deg);transition:transform .18s}
+.drop .sub.flip .subt svg{transform:rotate(90deg)}
+.drop .sub:hover>.subrow,.drop .sub.open>.subrow{background:var(--panel-2)}
+.drop .subp{position:absolute;left:100%;top:-12px;padding-left:6px;min-width:300px;display:none}
+.drop .sub.flip .subp{left:auto;right:100%;padding-left:0;padding-right:6px}
+.drop .sub:hover .subp,.drop .sub.open .subp{display:block}
+.drop .subp hr{margin:8px 0}
+.drop a.ch b{flex:none;width:18px;font-weight:400;color:var(--steel);font-variant-numeric:tabular-nums}
+.drop hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.drop a.all{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 26px;border-radius:999px;text-decoration:none;font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid transparent;transition:.18s}
+.btn::after{content:"";width:22px;height:1px;background:currentColor;opacity:.55;flex:none}
+.btn-solid{background:linear-gradient(100deg,#B4915320,#D8BE7E 28%,#C9A961 72%,#A98C4D);color:#17120A;box-shadow:0 0 0 1px rgba(201,169,97,.35)}
+.btn-solid:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:#45403A;color:var(--paper)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.navtoggle{display:none;margin-left:16px;width:46px;height:46px;border:1px solid #45403A;background:transparent;cursor:pointer;align-items:center;justify-content:center;padding:0;flex:none}
+.navtoggle span{display:block;width:20px;height:1px;background:var(--paper);position:relative;transition:.22s}
+.navtoggle span::before,.navtoggle span::after{content:"";position:absolute;left:0;width:20px;height:1px;background:var(--paper);transition:.22s}
+.navtoggle span::before{top:-6px}
+.navtoggle span::after{top:6px}
+.navtoggle[aria-expanded="true"] span{background:transparent}
+.navtoggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.navtoggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.menu{position:fixed;left:0;right:0;top:72px;bottom:0;z-index:49;background:rgba(19,17,16,.94);backdrop-filter:blur(16px);overflow-y:auto;padding:14px 24px 48px}
+.menu .inner{max-width:var(--col);margin:0 auto}
+.menu a.m{display:block;font-family:var(--display);font-weight:300;font-size:2rem;line-height:1.2;padding:19px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--paper)}
+.menu a.m:hover{color:var(--accent)}
+.menu .mrow{display:flex;align-items:stretch;border-bottom:1px solid var(--line);opacity:0;animation:menuIn .42s ease .11s forwards}
+.menu .mrow a.m{flex:1;border-bottom:0;opacity:1;animation:none}
+.menu .msubt{flex:none;width:56px;background:none;border:0;border-left:1px solid var(--line);color:var(--paper);cursor:pointer;display:grid;place-items:center}
+.menu .msubt svg{width:12px;height:12px;transition:transform .18s}
+.menu .msubt[aria-expanded="true"] svg{transform:rotate(180deg)}
+.menu .msub{padding:8px 2px 16px;border-bottom:1px solid var(--line)}
+.menu .msub a{display:block;text-decoration:none;color:#B5ADA3;font-size:.95rem;padding:8px 0}
+.menu .msub a.top{font-family:var(--display);font-size:1.4rem;color:var(--paper);padding:10px 0 6px;flex:1}
+.menu .msrow{display:flex;align-items:center}
+.menu .mss{flex:none;width:56px;height:44px;background:none;border:0;color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.menu .mss svg{width:12px;height:12px;transition:transform .18s}
+.menu .mss[aria-expanded="true"] svg{transform:rotate(180deg)}
+.menu .mls{margin:4px 0 0 2px;padding-left:16px;border-left:1px solid var(--line)}
+.menu .msub a b{display:inline-block;width:30px;font-weight:400;color:var(--steel)}
+.menu .msub a:hover{color:var(--accent)}
+.menu .btn{margin-top:34px;width:100%;justify-content:center}
+.menu a.m,.menu .btn{opacity:0;animation:menuIn .42s ease forwards}
+.menu a.m:nth-child(1){animation-delay:.03s}
+.menu a.m:nth-child(2){animation-delay:.07s}
+.menu a.m:nth-child(3){animation-delay:.11s}
+.menu a.m:nth-child(4){animation-delay:.15s}
+.menu a.m:nth-child(5){animation-delay:.19s}
+.menu a.m:nth-child(6){animation-delay:.23s}
+.menu a.m:nth-child(7){animation-delay:.25s}
+.menu .btn{animation-delay:.27s}
+@keyframes menuIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.menu a.m,.menu .btn,.menu .mrow{opacity:1;animation:none}}
+body.locked{overflow:hidden}
+@media (max-width:980px){.nav ul{display:none}.nav .wrap{height:72px}.navtoggle{display:inline-flex}.nav .btn-solid{display:none}}
+@media (min-width:981px){.menu{display:none}}
+</style>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;overflow:hidden}
+.hero-text{padding:88px 44px 92px max(24px,calc((100vw - var(--col))/2 + 24px))}
+.hero p.lede{margin-top:26px;color:var(--muted);font-size:1.02rem;max-width:44ch}
+.hero .cta{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.hero-list{padding:88px max(24px,calc((100vw - var(--col))/2 + 24px)) 92px 0;display:grid;grid-template-columns:1fr;gap:20px;align-content:center}
+.hero-list div{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
+.hero-list svg{width:16px;height:16px;margin-top:4px}
+.hero-list span{font-size:.88rem;line-height:1.4;color:#CFC8BE}
+.plate{align-self:stretch;min-height:520px;background:linear-gradient(155deg,#2A2621,#16130F);position:relative;overflow:hidden}
+.plate svg.art{position:absolute;inset:0;width:100%;height:100%}
+.plate .tag{position:absolute;left:0;bottom:0;background:rgba(19,17,16,.88);padding:11px 16px;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr}
+  .hero-text{padding:64px 24px 24px}
+  .hero-list{padding:0 24px 40px;grid-template-columns:1fr 1fr;gap:16px 28px}
+  .plate{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:600px){.hero-list{grid-template-columns:1fr}}
+</style>
+<style>
+.proof{padding:58px 0 62px;background:var(--ink);border-top:1px solid var(--line)}
+.proof .eyebrow{text-align:center;display:block;color:var(--muted);margin-bottom:34px}
+.proof .row{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:4px 20px;border-right:1px solid var(--line);text-align:center}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:2.9rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:14px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+@media (max-width:860px){.proof .row{grid-template-columns:1fr 1fr;gap:34px 0}.stat:nth-child(2){border-right:0}}
+</style>
+<style>
+.band{padding:104px 0;border-top:1px solid var(--line)}
+.band-head{max-width:64ch;margin-bottom:52px}
+.band-head p{color:var(--muted);margin-top:20px}
+/* Light band: inverted tokens, scoped so every child restyles itself. */
+.band.light{background:#F2EDE6;border-top:0;color:#211D19;
+  --paper:#211D19; --muted:#6B635A; --line:#DCD4C9; --panel:#E9E2D8; --panel-2:#E3DBD0; --accent:#9A7B33}
+.band.light .eyebrow{color:#9A7B33}
+.band.light em{color:#9A7B33}
+.band.light .pillar{background:#F2EDE6}
+.band.light .pillar li{color:#4A433B}
+.band.light .pillar .pfw{color:#857C71}
+.band.light .pillar .pfw a{color:#9A7B33}
+.band.light .note{background:#E9E2D8;border-color:#DCD4C9}
+.band.light .note p{color:#5B544B}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--ink);padding:34px 30px 30px;display:flex;flex-direction:column;gap:14px;min-height:250px;text-decoration:none;color:inherit;transition:background .2s}
+a.card:hover{background:var(--panel)}
+a.card:hover .expand{color:var(--accent)}
+.card .kicker{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.card p{color:var(--muted);font-size:.92rem}
+.card .expand{margin-top:auto;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#7E766C;transition:color .2s}
+@media (max-width:860px){.band{padding:60px 0}.grid3{grid-template-columns:1fr}}
+</style>
+<style>
+.ins-tags{display:flex;gap:30px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.tagbtn{background:transparent;border:0;color:var(--muted);font:inherit;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:0;cursor:pointer;transition:.15s}
+.tagbtn:hover{color:var(--paper)}
+.tagbtn[aria-pressed="true"]{color:var(--accent)}
+.posts{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:34px}
+.post{display:flex;flex-direction:column}
+.post .thumb{aspect-ratio:16/10;background:linear-gradient(140deg,#2A2621,#16130F);position:relative;overflow:hidden}
+.post .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.post .cat{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(19,17,16,.82);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);padding:6px 11px}
+.post .body{padding:18px 0 0;display:flex;flex-direction:column;gap:9px;flex:1}
+.post h3{font-size:1.42rem}
+.post p{font-size:.9rem;color:var(--muted)}
+.post .foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:14px;font-size:.78rem}
+.post .foot a{color:var(--accent);text-decoration:none}
+.post .foot a:hover{text-decoration:underline}
+.status{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.status.live{color:var(--accent)}
+.empty{color:var(--muted);padding:28px 0}
+@media (max-width:980px){.posts{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.posts{grid-template-columns:1fr}}
+</style>
+<style>
+.svc{display:grid;grid-template-columns:1.25fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc-main{background:var(--panel);padding:46px 42px 42px;display:flex;flex-direction:column}
+.svc-side{display:grid;grid-template-rows:1fr 1fr;gap:1px;background:var(--line)}
+.svc-side a{background:var(--ink);padding:34px 32px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:11px;transition:background .2s}
+.svc-side a:hover{background:var(--panel)}
+.svc .kicker{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.svc-main h3{font-size:2.2rem;margin:14px 0 16px;font-weight:300}
+.svc-main h3:first-child{margin-top:0}
+.svc-main>p{color:var(--muted);font-size:1rem;max-width:52ch}
+.svc-chaps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.svc-chaps li{font-size:.86rem;color:#C5BDB2;display:grid;grid-template-columns:24px 1fr;gap:8px}
+.svc-chaps b{color:var(--accent);font-family:var(--display);font-size:1rem;font-weight:400}
+.svc-main .btn{margin-top:34px;align-self:flex-start}
+.svc-side h4{font-family:var(--display);font-size:1.35rem;font-weight:400;margin:0}
+.svc-side p{color:var(--muted);font-size:.9rem}
+.svc-side .go{margin-top:auto;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#7E766C}
+.svc-side a:hover .go{color:var(--accent)}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.svc-main{padding:34px 26px}.svc-chaps{grid-template-columns:1fr}.svc-side a{padding:28px 26px}}
+</style>
+<style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.list li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.list .n{font-family:var(--display);color:var(--accent);font-size:1.1rem;min-width:28px;font-variant-numeric:tabular-nums}
+.list strong{font-weight:600;display:block;margin-bottom:4px}
+.list span.d{color:var(--muted);font-size:.92rem}
+.note{background:var(--panel);border:1px solid var(--line);padding:24px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.pillar{background:var(--ink);padding:30px 26px 28px;display:flex;flex-direction:column}
+.pillar .pnum{font-family:var(--display);font-size:1.6rem;color:var(--accent);line-height:1;display:block;margin-bottom:14px}
+.pillar h3{font-size:1.35rem;margin-bottom:12px}
+.pillar>p{color:var(--muted);font-size:.94rem}
+.pillar ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px}
+.pillar li{font-size:.9rem;padding-left:16px;position:relative;color:#C9C5BE}
+.pillar li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--accent)}
+.pillar .pfw{margin-top:auto;padding-top:22px;font-size:.82rem;color:#6E7376}
+.pillar .pfw a{color:var(--steel);text-decoration:none}
+.pillar .pfw a:hover{color:var(--accent)}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+.note p{color:var(--muted);font-size:.92rem}
+.note p+p{margin-top:10px}
+@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
+</style>
+<style>
+#about .split{align-items:center;grid-template-columns:1fr}
+#about .split>div{max-width:780px}
+#about p.bio{color:var(--muted);margin-top:18px}
+#about p.bio+p.bio{margin-top:14px}
+#about p.creds{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;letter-spacing:.02em;color:var(--muted);line-height:1.7}
+.portrait{aspect-ratio:1/1;background:linear-gradient(150deg,#22272B,#141617);border:1px solid var(--line);display:flex;align-items:flex-end;padding:20px}
+.portrait span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+</style>
+<style>
+#brief{background:var(--panel);border-bottom:1px solid var(--line);padding:76px 0}
+#brief .inner{max-width:720px}
+#brief p.sub{color:var(--muted);margin-top:16px}
+.signup{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.signup input{flex:1;min-width:240px;background:var(--ink);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:.95rem;padding:12px 14px;border-radius:2px}
+.signup input::placeholder{color:#6E7376}
+.signup button{font:inherit;cursor:pointer;border:0}
+.formnote{margin-top:14px;font-size:.82rem;color:var(--muted)}
+#signupmsg{margin-top:14px;font-size:.9rem;color:var(--accent)}
+</style>
+<style>
+[hidden]{display:none!important}
+.page{padding:48px 0 0}
+.back{display:inline-block;font-size:.86rem;color:var(--muted);text-decoration:none;margin-bottom:34px}
+.back:hover{color:var(--accent)}
+.page-head{border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:48px}
+.page-head.af-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.af3d{margin:0}
+.page-head .tagline{margin-top:10px;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.55rem);color:var(--accent);line-height:1.3}
+.af3d canvas{display:block;width:100%;aspect-ratio:10/7;cursor:grab;touch-action:pan-y}
+.af3d canvas:active{cursor:grabbing}
+.af3d figcaption{margin-top:12px;font-size:.84rem;color:var(--muted);line-height:1.55;max-width:46ch}
+@media (max-width:860px){.page-head.af-head{grid-template-columns:1fr;gap:28px}}
+.page-head h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:16px}
+.page-head .standfirst{margin-top:20px;font-size:1.12rem;color:var(--muted);max-width:60ch}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start;padding-bottom:72px}
+.prose{max-width:66ch}
+.prose h2{font-size:1.75rem;margin:48px 0 16px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font-size:1.12rem;font-family:var(--body);font-weight:600;margin:30px 0 8px;letter-spacing:0}
+.prose p{margin-bottom:16px;color:#C9C5BE}
+.prose ul{margin:0 0 20px;padding-left:20px;color:#C9C5BE}
+.prose ol{margin:0 0 20px;padding-left:22px;color:#C9C5BE}
+.prose li{margin-bottom:9px}
+.prose strong{color:var(--paper);font-weight:600}
+.pull{border-left:2px solid var(--accent);padding:4px 0 4px 20px;margin:28px 0;font-family:var(--display);font-size:1.3rem;line-height:1.35;color:var(--paper)}
+.elems{list-style:none;padding:0;margin:0 0 24px;border-top:1px solid var(--line)}
+.elems li{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:34px 1fr;gap:16px;margin:0}
+.elems .ltr{font-family:var(--display);font-size:1.5rem;color:var(--accent);line-height:1}
+.elems b{display:block;color:var(--paper);margin-bottom:4px}
+.elems span{color:var(--muted);font-size:.93rem}
+.prose .disclose{font-size:.86rem;color:var(--muted);border:1px solid var(--line);padding:12px 16px;margin:0 0 28px}
+.prose .disclose b{color:var(--paper)}
+.dform{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 20px}
+.dform span{font-family:var(--body);background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:6px;font-size:.92rem;color:var(--paper)}
+.dtab{overflow-x:auto;margin:18px 0 24px;-webkit-overflow-scrolling:touch}
+.dtab table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+.dtab caption{text-align:left;font-size:.8rem;color:var(--muted);padding-bottom:8px;letter-spacing:.02em}
+.dtab th{text-align:left;font-weight:600;color:var(--paper);background:var(--panel);border-bottom:1px solid var(--accent);padding:9px 10px}
+.dtab td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.dtab td:first-child{color:var(--paper)}
+.dquad{margin:22px 0 24px}
+.dquad .dq{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line)}
+.dquad figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
+.dq .g{stroke:var(--line);stroke-width:1}.dq .md{stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.2}
+.dq .tk,.dq .mdl{fill:var(--muted);font-size:11px}.dq .lb{fill:var(--paper);font-size:11.5px}.dq .ax{fill:var(--muted);font-size:12px}
+.dq .qh{font-size:12.5px;font-weight:600}.dq .qs{font-size:11px}
+.prose .refs{font-size:.84rem;color:var(--muted);padding-left:20px}
+.prose .refs li{margin-bottom:8px}
+.elems .ltr{white-space:nowrap}
+.gap{background:rgba(200,120,60,.07);border:1px solid rgba(200,120,60,.35);padding:20px 22px;margin:28px 0}
+.gap p{color:var(--muted);font-size:.92rem;margin:0}
+.gap b{color:var(--accent);display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+aside.spec{position:sticky;top:92px;border:1px solid var(--line);background:var(--panel)}
+aside.spec dl{margin:0;padding:22px}
+aside.spec dt{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+aside.spec dd{margin:0 0 20px;font-size:.93rem}
+aside.spec dd:last-child{margin-bottom:0}
+aside.spec a{color:var(--accent);text-decoration:none;font-size:.9rem}
+aside.spec a:hover{text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:28px 0 64px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-size:.92rem;color:var(--muted)}
+.pager a:hover{color:var(--accent)}
+.pager .lbl{display:block;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#5F6468;margin-bottom:5px}
+@media (max-width:980px){.doc{grid-template-columns:1fr;gap:40px}aside.spec{position:static}}
+</style>
+<style>
+.status-label{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.status-label i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.areas{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);margin:0}
+.areas>div{border-bottom:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:34px 1fr;gap:16px}
+.areas>div:nth-child(odd){padding-right:32px;border-right:1px solid var(--line)}
+.areas>div:nth-child(even){padding-left:32px}
+.areas .n{font-family:var(--display);color:var(--accent);font-size:1.1rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.areas b{display:block;margin-bottom:5px}
+.areas span{color:var(--muted);font-size:.92rem}
+.offers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.offer{background:var(--panel);padding:30px 26px}
+.offer .tagline{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.offer h3{margin:12px 0 12px}
+.offer p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+.offer ul{margin:0;padding-left:18px;color:#C9C5BE;font-size:.9rem}
+.offer li{margin-bottom:7px}
+.ladder{list-style:none;padding:0;margin:0;counter-reset:step}
+.ladder li{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
+.ladder li:first-child{border-top:1px solid var(--line)}
+.ladder .step{font-family:var(--display);font-size:2.1rem;color:var(--accent);line-height:.9}
+.ladder b{display:block;font-size:1.1rem;margin-bottom:7px}
+.ladder span{color:var(--muted);font-size:.94rem}
+.terms{border:1px solid var(--accent);background:rgba(200,120,60,.06);padding:34px}
+.terms h3{margin-bottom:18px}
+.terms ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px}
+.terms li{padding-left:20px;position:relative;font-size:.95rem;color:#C9C5BE}
+.terms li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--accent)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{background:#1A1715;border:1px solid #3B352F;color:var(--paper);font:inherit;font-size:.95rem;padding:15px 18px;border-radius:10px;width:100%;transition:border-color .18s}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#5A5248}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:46px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23C9A961' stroke-width='1.6'/></svg>");
+  background-repeat:no-repeat;background-position:right 18px center}
+.field select:invalid,.field select option[value=""]{color:#7E766C}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#6E7376}
+.hp{display:none!important}
+#enquiremsg{margin-top:16px;font-size:.93rem;color:var(--accent)}
+@media (max-width:860px){.areas{grid-template-columns:1fr}.areas>div:nth-child(odd){padding-right:0;border-right:0}.areas>div:nth-child(even){padding-left:0}.offers{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
+</style>
+<style>
+.chap{border-top:1px solid var(--line);padding:38px 0}
+.chap:last-of-type{border-bottom:1px solid var(--line)}
+.chap-head{display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:baseline}
+.chap-num{font-family:var(--display);font-size:2.6rem;color:var(--accent);line-height:.9;font-weight:300}
+.chap h3{font-size:1.7rem;font-weight:400;margin-bottom:10px}
+.chap-head>div>p{color:var(--muted);font-size:.95rem;max-width:64ch}
+.chap-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:26px 0 0 94px}
+.chap-col h4{font-family:var(--body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+.chap-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.chap-col li{font-size:.87rem;color:#C5BDB2;line-height:1.5;padding-left:14px;position:relative}
+.chap-col li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:#5A5248}
+.chapfoot{margin:24px 0 0 94px}
+@media (max-width:900px){.chapfoot{margin-left:0}}
+.chaplink{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.chaplink:hover{text-decoration:underline}
+@media (max-width:900px){.chap p[style*="94px"]{margin-left:0!important}}
+.formula{font-family:var(--body);background:#1A1715;border:1px solid #3B352F;padding:10px 14px;border-radius:6px;display:inline-block;font-size:.86rem;color:var(--paper);margin-top:4px}
+@media (max-width:900px){.chap-cols{grid-template-columns:1fr;margin-left:0;gap:24px}.chap-head{grid-template-columns:48px 1fr;gap:16px}.chap-num{font-size:2rem}}
+</style>
+<style>
+.ch-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.ch-nav a{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.16s}
+.ch-nav a:hover{color:var(--paper);border-color:#5A5248}
+.ch-nav a.cur{background:var(--accent);border-color:var(--accent);color:#17120A}
+
+
+.simx{border:1px solid var(--line);background:var(--panel);padding:22px 24px 20px;margin:30px 0}
+.sim-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:4px}
+.sim-head h4{font-family:var(--body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0;font-weight:600}
+.sim-btn{background:transparent;border:1px solid #45403A;color:var(--paper);font:inherit;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.16s;flex:none}
+.sim-btn:hover{border-color:var(--accent);color:var(--accent)}
+.simx .cx-sub{font-size:.86rem;color:var(--muted);margin:0 0 16px}
+.sim-canvas{width:100%;display:block;background:var(--ink);border:1px solid var(--line);height:auto}
+.sim-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;margin-top:18px}
+.sim-s{display:flex;flex-direction:column;gap:7px}
+.sim-s label{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.sim-s label b{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.sim-s input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:#3B352F;border-radius:3px;outline:none;cursor:pointer}
+.sim-s input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent);cursor:pointer;border:0}
+.sim-s input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--accent);cursor:pointer;border:0}
+@media (max-width:860px){.sim-ctl{grid-template-columns:1fr 1fr}}
+.calcx{border:1px solid var(--accent);background:rgba(201,169,97,.05);padding:26px 28px;margin:30px 0}
+.calcx h4{font-family:var(--body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 4px;font-weight:600}
+.calcx .cx-sub{font-size:.86rem;color:var(--muted);margin:0 0 20px}
+.cx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
+.cx-f{display:flex;flex-direction:column;gap:6px}
+.cx-f label{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.cx-f input,.cx-f select{background:#1A1715;border:1px solid #3B352F;color:var(--paper);font:inherit;font-size:.92rem;padding:9px 11px;border-radius:7px;width:100%;font-variant-numeric:tabular-nums}
+.cx-f input:focus,.cx-f select:focus{border-color:var(--accent);outline:none}
+.cx-f select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:30px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23C9A961' stroke-width='1.6'/></svg>");background-repeat:no-repeat;background-position:right 12px center}
+.cx-res{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.cx-kpi{background:var(--ink);padding:16px 14px;text-align:center}
+.cx-kpi b{display:block;font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.cx-kpi span{display:block;margin-top:9px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.cx-kpi.alt b{color:var(--paper)}
+.cx-track{margin-top:18px}
+.cx-track .lbl{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cx-rail{height:10px;background:#221F1D;border:1px solid var(--line);position:relative;overflow:hidden}
+.cx-fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.85;transition:width .18s}
+.cx-fill.b{background:#8A9AA0}
+.cx-fill.c{background:#C2563F}
+.cx-note{margin-top:18px;font-size:.88rem;color:#C5BDB2;line-height:1.55;border-left:2px solid var(--accent);padding-left:16px;min-height:1.2em}
+@media (max-width:900px){.cx-grid{grid-template-columns:1fr 1fr}.cx-res{grid-template-columns:1fr 1fr}}
+.sec{font-family:var(--body);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:52px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.prose .sec:first-of-type{margin-top:0}
+.w8{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.w8r{background:var(--panel);padding:22px 22px 20px}
+.w8r h4{font-family:var(--display);font-size:1.3rem;font-weight:400;margin:0 0 12px;color:var(--paper)}
+.w8r p{font-size:.84rem;color:#B5ADA3;margin-bottom:9px;line-height:1.5}
+.w8r p:last-child{margin-bottom:0}
+.w8r b{color:var(--accent);font-weight:600;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:2px}
+@media (max-width:900px){.w8{grid-template-columns:1fr}}
+.calc{background:var(--panel);border:1px solid var(--line);padding:26px 28px;margin:26px 0}
+.calc h4{font-family:var(--body);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 16px;font-weight:600}
+.calc table{width:100%;border-collapse:collapse;font-size:.9rem}
+.calc td{padding:7px 0;border-bottom:1px solid var(--line);color:#C5BDB2;vertical-align:top}
+.calc td:first-child{width:62%;padding-right:18px}
+.calc td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--paper);white-space:nowrap}
+.calc tr:last-child td{border-bottom:0}
+.calc tr.tot td{color:var(--accent);font-weight:600;border-top:1px solid #4A443C;padding-top:12px}
+.calc .eq{display:block;background:var(--ink);border:1px solid #3B352F;border-radius:6px;padding:12px 16px;margin:14px 0 0;font-size:.9rem;color:var(--paper);overflow-x:auto}
+.fig{margin:30px 0}
+.fig svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line)}
+.fig figcaption{font-size:.78rem;color:var(--muted);margin-top:11px;padding-left:2px}
+.gemba{border-left:2px solid var(--accent);padding:6px 0 6px 24px;margin:34px 0 0}
+.gemba b{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.gemba p{color:#C5BDB2;margin-bottom:12px}
+</style>
+<style>
+.crossbar{background:var(--panel);border-top:1px solid var(--line)}
+.crossbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+.crossbar p{color:var(--muted);font-size:.93rem;margin:0}
+.crossbar a{color:var(--accent);text-decoration:none;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.crossbar a:hover{text-decoration:underline}
+footer{padding:72px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+.fgrid h4{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:500;font-family:var(--body)}
+.fgrid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.fgrid a{color:var(--muted);text-decoration:none;font-size:.92rem}
+.fgrid a:hover{color:var(--paper)}
+.fbrand p{color:var(--muted);font-size:.92rem;margin-top:12px;max-width:34ch}
+.fbot{display:flex;justify-content:space-between;gap:20px;padding-top:24px;font-size:.82rem;color:#6E7376;flex-wrap:wrap}
+.fbot a{color:inherit;text-decoration:none}
+.fbot a:hover{color:var(--paper)}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+</style>
+<style>
+.cf-jump{margin-top:18px}.cf-jump a{color:var(--accent);text-decoration:none;font-size:.92rem}
+.cf-choose{margin:0 0 8px;scroll-margin-top:90px}
+.cf-choose h2,.cf-use h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+.cf-choose h2 em{font-style:italic;color:var(--accent)}
+.cf-cs{color:var(--muted);margin:12px 0 26px;max-width:70ch}
+.cf-cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:26px 40px}
+.cf-cg h3{font-size:.7rem;font-family:var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.cf-cg ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cf-cg li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cf-cg .q{color:var(--paper);font-size:.92rem;line-height:1.45}
+.cf-cg .fws{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.cf-cg .fws a{font-size:.78rem;color:#C9C5BE;text-decoration:none;border:1px solid var(--line);padding:4px 9px;line-height:1.3}
+.cf-cg .fws a:hover,.cf-cg .fws a:focus-visible{border-color:var(--accent);color:var(--accent);outline:0}
+@media (max-width:620px){.cf-cg li{grid-template-columns:1fr;gap:8px}}
+.cf-use{margin:48px 0 0;border:1px solid var(--line);border-top:2px solid var(--accent);background:var(--panel);padding:24px 28px;max-width:900px}
+.cf-use ol{margin:16px 0 0;padding-left:22px;color:#C9C5BE}.cf-use li{margin-bottom:10px;line-height:1.6}.cf-use b{color:var(--paper);font-weight:600}
+.cfg .cf-plain{margin:16px 0 6px;background:var(--panel);border:1px solid var(--line);padding:16px 20px;max-width:900px}
+.cfg .cf-plain p{margin:0;color:var(--paper);line-height:1.6}
+.cfg .cf-plain p+p{margin-top:10px;color:#C9C5BE}
+.cfg .cf-plain span{display:block;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.cfg .cf-more{margin-top:22px}
+.cfg .cf-mh{font-family:var(--display);font-size:1.3rem;color:var(--paper);margin-bottom:0}
+.cfg .cf-more .ex{border-left-color:var(--accent)}
+</style>
+<style>
+.band-head .kf-sub{margin-top:10px;font-family:var(--display);font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.3;color:var(--accent)}
+.band-head .kf-sub em{font-style:italic}
+</style>
+<style>
+/* Consulting frameworks library */
+.cfp .page-head em{font-style:italic;color:var(--accent)}
+.cf-q{margin-top:14px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.cf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cf-chips a{font-size:.8rem;color:#C9C5BE;text-decoration:none;border:1px solid var(--line);padding:6px 12px;transition:border-color .15s,color .15s}
+.cf-chips a:hover,.cf-chips a:focus-visible{border-color:var(--accent);color:var(--accent);outline:0}
+.cf-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.cf-tile{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);padding:18px 20px;min-height:132px;transition:background .15s}
+.cf-tile:hover,.cf-tile:focus-visible{background:var(--panel-2);outline:0}
+.cf-tile .num{grid-row:span 3;font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--accent)}
+.cf-tile .tn{color:var(--paper);font-weight:500;line-height:1.3}
+.cf-tile .tq{color:var(--muted);font-size:.86rem;margin-top:4px}
+.cf-tile .tc{color:var(--steel);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+.cf-how{margin:28px 0 0;border:1px solid var(--line);padding:18px 22px;max-width:880px;color:#C9C5BE;font-size:.94rem}
+.cf-how p+p{margin-top:10px}.cf-how b{color:var(--paper);font-weight:600}.cf-how a{color:var(--accent)}
+.cf-ixh{font-size:1.9rem;margin:64px 0 24px}
+.cf-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 40px}
+.cf-ix h3{font-size:1.25rem}.cf-ix h3 a{text-decoration:none;color:var(--paper)}.cf-ix h3 a:hover{color:var(--accent)}
+.cf-ix h3 span{font-family:var(--body);font-size:.72rem;color:var(--accent);margin-right:10px;letter-spacing:.1em}
+.cf-ix p{color:var(--muted);font-size:.84rem;margin:4px 0 8px}
+.cf-ix ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cf-ix li{border-bottom:1px solid var(--line)}
+.cf-ix li a{display:block;padding:7px 0;font-size:.88rem;color:#C9C5BE;text-decoration:none}
+.cf-ix li a:hover{color:var(--accent)}
+.cf-foot{margin:48px 0 72px;color:var(--muted);font-size:.82rem;max-width:80ch}
+.cf-pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:24px 0 72px;margin-top:8px}
+.cf-pn a{color:var(--accent);text-decoration:none;font-size:.9rem}
+.cfg{--cn:#3B3530;--cb:#7A5C24;--cs:#9AAAB0;--ca:#C9A961;--cg:#5E5852;--cp:#E8D6A4;--cr:#B04A32;--ce:#D9D3C9}
+.cfg .fw{padding:8px 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+.cfg .kick{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.cfg h3{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300;margin-top:10px}
+.cfg .lede{display:inline-block;font-weight:600;color:var(--paper);margin:14px 0 6px;border-bottom:2px solid var(--accent);padding-bottom:3px}
+.cfg .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:14px}
+@media (max-width:900px){.cfg .spread{grid-template-columns:minmax(0,1fr);gap:8px}}
+.cfg p{color:#C9C5BE;line-height:1.65;margin-bottom:14px}
+.cfg .origin{background:var(--panel);border-left:2px solid var(--accent);padding:10px 14px;font-size:.9rem}
+.cfg figure{margin:18px 0 8px;background:var(--panel);border:1px solid var(--line);padding:16px}
+.cfg figure svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;font-family:var(--body)}
+.cfg figcaption{text-align:center;color:var(--muted);font-size:.8rem;margin-top:8px}
+.cfg h4{font-family:var(--display);font-weight:400;font-size:1.45rem;color:var(--paper);margin:6px 0 12px}
+.cfg .steps{list-style:none;padding:0;margin:0 0 8px;counter-reset:s}
+.cfg .steps li{counter-increment:s;position:relative;padding:3px 0 10px 44px;color:#C9C5BE;line-height:1.6}
+.cfg .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-size:.8rem}
+.cfg .ex{border-left:2px solid var(--steel);padding:4px 0 4px 18px;margin:18px 0 6px}
+.cfg .exh{color:var(--paper);font-weight:600;margin-bottom:6px}
+.cfg .ex p{margin:6px 0}.cfg .ex ul{margin:6px 0;padding-left:20px;color:#C9C5BE}
+.cfg .ex b{color:var(--paper);font-weight:600}
+.cfg .dec{background:var(--panel-2);padding:9px 12px}
+.cfg .note{color:var(--muted);font-size:.8rem}
+.cfg aside{padding:14px 18px;margin:18px 0}
+.cfg aside p{margin:6px 0}
+.cfg .bh{display:inline-block;font-size:.66rem!important;letter-spacing:.16em;text-transform:uppercase;padding:3px 10px;margin:0 0 6px!important;color:var(--ink)!important}
+.cfg .myth{border:1px solid #6E5A2E;background:rgba(201,169,97,.06)}.cfg .myth .bh{background:var(--accent)}
+.cfg .tip{border:1px solid #46545A;background:rgba(138,154,160,.07)}.cfg .tip .bh{background:var(--steel)}
+.cfg .no{font-weight:600;color:#E39A84}.cfg .yes{font-weight:600;color:#9CCFA8}
+.cfg .src{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.cfg .src b{color:#C9C5BE;font-weight:600}
+.cfg .src a,.cfg p a{color:var(--accent)}
+.cfg .top{font-size:.8rem;margin:0}.cfg .top a{color:var(--muted);text-decoration:none}.cfg .top a:hover{color:var(--accent)}
+.cfg .f-n{fill:var(--cn)}.cfg .f-b{fill:var(--cb)}.cfg .f-s{fill:var(--cs)}.cfg .f-a{fill:var(--ca)}.cfg .f-g{fill:var(--cg)}.cfg .f-p{fill:var(--cp)}.cfg .f-r{fill:var(--cr)}.cfg .f-e{fill:var(--ce)}
+.cfg .f-w{fill:var(--ink);stroke:var(--line);stroke-width:3}
+.cfg .st-n{stroke:#6B625A}.cfg .st-b{stroke:var(--cb)}.cfg .st-s{stroke:var(--cs)}.cfg .st-a{stroke:var(--ca)}.cfg .st-g{stroke:var(--cg)}.cfg .st-r{stroke:var(--cr)}
+.cfg .w{fill:#fff}.cfg .kd{fill:#131110}.cfg .k{fill:var(--paper)}.cfg .m{fill:var(--muted)}
+.cfg .ln{stroke:var(--muted);stroke-width:3}.cfg .ln2{stroke:var(--muted);stroke-width:3;fill:none}.cfg .ln3{stroke:var(--line);stroke-width:2}
+.cfg .ah{fill:var(--muted)}.cfg .ring{fill:none;stroke:var(--line);stroke-width:4}.cfg .arc{fill:none;stroke:var(--muted);stroke-width:4}
+</style>
+
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
+    <ul>
+      <li class="has-drop"><a class="link" href="/#services" data-also="lean-sensei ls-1 ls-2 ls-3 ls-4 ls-5 ls-6 ls-7 frameworks dift-index profit asymmetric-funnel petrol higher-sid post-at-lab four-d consulting cf-strategy cf-growth cf-problem-solving cf-organization cf-operations cf-finance cf-marketing cf-digital cf-people cf-change cf-risk cf-execution">Explore</a><button class="caret" type="button" aria-expanded="false" aria-controls="svcdrop" aria-label="Show the Explore menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="drop" id="svcdrop"><div class="dp">
+          <div class="sub"><div class="subrow"><a class="top" href="/#frameworks">Koobee Frameworks</a><button class="subt" type="button" aria-expanded="false" aria-controls="fwsub" aria-label="Show Koobee Frameworks"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+            <div class="subp" id="fwsub"><div class="dp">
+              <a class="ch" href="/frameworks/dift-index/">DIFT Index</a><a class="ch" href="/frameworks/profit/">PROFIT</a><a class="ch" href="/frameworks/g-framework/">The G-Framework</a><a class="ch" href="/frameworks/petrol/">PETROL</a><a class="ch" href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a><a class="ch" href="/frameworks/post-at-lab/">POST AT LAB</a><a class="ch" href="/frameworks/4d-approach/">The 4D Approach</a>
+              <hr><a class="all" href="/#frameworks">All Koobee Frameworks &rarr;</a>
+            </div></div>
+          </div>
+          <div class="sub"><div class="subrow"><a class="top" href="/lean-sensei/">Lean Sensei</a><button class="subt" type="button" aria-expanded="false" aria-controls="lssub" aria-label="Show Lean Sensei chapters"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+            <div class="subp" id="lssub"><div class="dp">
+              <a class="ch" href="/lean-sensei/eight-wastes-and-flow/"><b>01</b>The eight wastes and flow</a><a class="ch" href="/lean-sensei/value-streams-push-and-pull/"><b>02</b>Value streams, push and pull</a><a class="ch" href="/lean-sensei/5s-and-visual-management/"><b>03</b>5S+1 and visual management</a><a class="ch" href="/lean-sensei/standard-work-and-twi/"><b>04</b>Standard work and TWI</a><a class="ch" href="/lean-sensei/pull-kanban-and-heijunka/"><b>05</b>Pull, kanban and heijunka</a><a class="ch" href="/lean-sensei/kaizen-and-sustainment/"><b>06</b>Kaizen and sustainment</a><a class="ch" href="/lean-sensei/oee-ooe-and-teep/"><b>07</b>OEE, OOE and TEEP</a>
+            </div></div>
+          </div>
+          <div class="sub"><div class="subrow"><a class="top" href="/consulting/">Consulting frameworks</a><button class="subt" type="button" aria-expanded="false" aria-controls="cfsub" aria-label="Show the consulting framework areas"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+            <div class="subp" id="cfsub"><div class="dp">
+              <a class="ch" href="/consulting/#cf-chooser"><b>?</b>Which framework do I need?</a><a class="ch" href="/consulting/strategy/"><b>01</b>Corporate and competitive strategy</a><a class="ch" href="/consulting/growth/"><b>02</b>Growth and portfolio</a><a class="ch" href="/consulting/problem-solving/"><b>03</b>Problem solving and structured thinking</a><a class="ch" href="/consulting/organization/"><b>04</b>Organization and operating model</a><a class="ch" href="/consulting/operations/"><b>05</b>Operations, lean, quality and supply chain</a><a class="ch" href="/consulting/finance/"><b>06</b>Finance and value creation</a><a class="ch" href="/consulting/marketing/"><b>07</b>Marketing, customer and pricing</a><a class="ch" href="/consulting/digital/"><b>08</b>Digital, technology and innovation</a><a class="ch" href="/consulting/people/"><b>09</b>People, talent and leadership</a><a class="ch" href="/consulting/change/"><b>10</b>Change management and transformation</a><a class="ch" href="/consulting/risk/"><b>11</b>Risk, governance and ESG</a><a class="ch" href="/consulting/execution/"><b>12</b>Performance management and execution</a>
+              <hr><a class="all" href="/consulting/">All 99 consulting frameworks &rarr;</a>
+            </div></div>
+          </div>
+          <hr><a class="all" href="/#services">Back to the practice &rarr;</a>
+        </div></div>
+      </li>
+      <li><a class="link" href="/advisory/">Advisory</a></li>
+      <!-- <li><a class="link" href="/#insights">Insights</a></li> -->
+      <li><a class="link" href="/#about">About</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-solid" href="/#brief">The Operating Brief</a>
+    <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  </div>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="inner">
+    <a class="m" href="/">Home</a>
+    <div class="mrow"><a class="m" href="/#services">Explore</a><button class="msubt" type="button" aria-expanded="false" aria-controls="msub" aria-label="Show the Explore menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="msub" id="msub" hidden><div class="msrow"><a class="top" href="/#frameworks">Koobee Frameworks</a><button class="mss" type="button" aria-expanded="false" aria-controls="mfw" aria-label="Show Koobee Frameworks"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mfw" hidden><a href="/frameworks/dift-index/">DIFT Index</a><a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/g-framework/">The G-Framework</a><a href="/frameworks/petrol/">PETROL</a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a><a href="/frameworks/post-at-lab/">POST AT LAB</a><a href="/frameworks/4d-approach/">The 4D Approach</a></div><div class="msrow"><a class="top" href="/lean-sensei/">Lean Sensei</a><button class="mss" type="button" aria-expanded="false" aria-controls="mls" aria-label="Show Lean Sensei chapters"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mls" hidden><a href="/lean-sensei/eight-wastes-and-flow/"><b>01</b>The eight wastes and flow</a><a href="/lean-sensei/value-streams-push-and-pull/"><b>02</b>Value streams, push and pull</a><a href="/lean-sensei/5s-and-visual-management/"><b>03</b>5S+1 and visual management</a><a href="/lean-sensei/standard-work-and-twi/"><b>04</b>Standard work and TWI</a><a href="/lean-sensei/pull-kanban-and-heijunka/"><b>05</b>Pull, kanban and heijunka</a><a href="/lean-sensei/kaizen-and-sustainment/"><b>06</b>Kaizen and sustainment</a><a href="/lean-sensei/oee-ooe-and-teep/"><b>07</b>OEE, OOE and TEEP</a></div><div class="msrow"><a class="top" href="/consulting/">Consulting frameworks</a><button class="mss" type="button" aria-expanded="false" aria-controls="mcf" aria-label="Show the consulting framework areas"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mcf" hidden><a href="/consulting/#cf-chooser"><b>?</b>Which framework do I need?</a><a href="/consulting/strategy/"><b>01</b>Corporate and competitive strategy</a><a href="/consulting/growth/"><b>02</b>Growth and portfolio</a><a href="/consulting/problem-solving/"><b>03</b>Problem solving and structured thinking</a><a href="/consulting/organization/"><b>04</b>Organization and operating model</a><a href="/consulting/operations/"><b>05</b>Operations, lean, quality and supply chain</a><a href="/consulting/finance/"><b>06</b>Finance and value creation</a><a href="/consulting/marketing/"><b>07</b>Marketing, customer and pricing</a><a href="/consulting/digital/"><b>08</b>Digital, technology and innovation</a><a href="/consulting/people/"><b>09</b>People, talent and leadership</a><a href="/consulting/change/"><b>10</b>Change management and transformation</a><a href="/consulting/risk/"><b>11</b>Risk, governance and ESG</a><a href="/consulting/execution/"><b>12</b>Performance management and execution</a></div></div>
+    <a class="m" href="/advisory/">Advisory</a>
+    <!-- <a class="m" href="/#insights">Insights</a> -->
+    <a class="m" href="/#about">About</a>
+      <a class="m" href="#contact">Contact</a>
+    <a class="btn btn-solid" href="/#brief">The Operating Brief</a>
+  </div>
+</div>
+
+<article class="page" id="view-ls-3">
+  <div class="wrap">
+    <a class="back" href="/lean-sensei/">&larr; Lean Sensei</a>
+    <div class="page-head">
+      <p class="eyebrow">Lean Sensei &middot; Chapter three</p>
+      <h1>Workplace organization <em>and visual management.</em></h1>
+      <p class="standfirst">Six S in engineering terms, the order they must be executed in, the cost of the motion you are currently absorbing, and a workplace where anyone can separate normal from abnormal in three seconds.</p>
+    </div>
+    <div class="doc">
+      <div class="prose">
+        <div class="ch-nav">
+          <a href="/lean-sensei/eight-wastes-and-flow/">01</a><a href="/lean-sensei/value-streams-push-and-pull/">02</a><a class="cur" href="/lean-sensei/5s-and-visual-management/">03</a><a href="/lean-sensei/standard-work-and-twi/">04</a><a href="/lean-sensei/pull-kanban-and-heijunka/">05</a><a href="/lean-sensei/kaizen-and-sustainment/">06</a><a href="/lean-sensei/oee-ooe-and-teep/">07</a>
+        </div>
+
+        <p class="sec">Section A &middot; Theoretical and engineering deep dive</p>
+
+        <h2>1 &middot; Sort (Seiri)</h2>
+        <p>Sort is not tidying. It is stratification by frequency of use, and the stratification is the engineering content.</p>
+        <p>Every item in the area is classified into one of four bands: used <strong>every cycle</strong>, used <strong>daily</strong>, used <strong>weekly or less</strong>, or <strong>obsolete</strong>. The band determines the distance. Every-cycle items live inside the strike zone. Daily items live within one step. Weekly items can live in a crib. Obsolete items leave.</p>
+        <p>The band is decided by observation, not by asking. Ask an operator whether he needs a tool and the answer is always yes, because the cost of being wrong falls entirely on him. Observe for a week and the bands are obvious.</p>
+
+        <h3>The 30-day red-tag quarantine protocol</h3>
+        <p>Sort fails when disposal becomes a judgment call made under time pressure by someone who will be blamed if a spare turns out to matter. The quarantine removes the risk and therefore the resistance.</p>
+        <ol>
+          <li><strong>Tag.</strong> Every questionable item gets a tag carrying the date, the area, and the name of the person who tagged it.</li>
+          <li><strong>Move.</strong> It goes to a quarantine area with a painted boundary, never a corner or a spare rack.</li>
+          <li><strong>Log.</strong> One sheet: item, date in, tagged by, disposition due date.</li>
+          <li><strong>Wait thirty days.</strong> Anyone may reclaim an item by signing for it. No approval needed, no argument.</li>
+          <li><strong>Dispose.</strong> At day thirty, unclaimed items are sold, scrapped, returned to stores or relocated. The decision is made by absence of use, not by debate.</li>
+        </ol>
+        <p>Two rules make it work: the boundary on the floor, and the date on every tag. Without both, the quarantine becomes a second store room, which is exactly what you were trying to eliminate.</p>
+
+        <h2>2 &middot; Set in Order (Seiton)</h2>
+        <p>Point-of-use storage: the item lives where the work happens, not where storage is convenient to control. Centralized tool cribs exist for asset control and they cost motion on every cycle. That is a real trade and it should be made deliberately, not by default.</p>
+        <p>The <strong>golden strike zone</strong> is the ergonomic envelope: between waist and chest height, within roughly an eighteen-inch primary reach, with no turning and no stepping. Everything used every cycle belongs inside it. Below knee height and above shoulder height are the two most expensive locations in any workstation, in both time and injury exposure, and they are where most plants store their heaviest items.</p>
+        <p><strong>Address coding</strong> gives every location an identifier, aisle-rack-level, marked on the floor or the rack and on the item itself. The test is whether a trained operator from another shift can retrieve a named item without asking anyone.</p>
+        <p><strong>Shadow boards</strong> are not decoration. The shadow makes a missing tool visible at a glance, which converts a search into an observation, and it enforces return discipline without supervision.</p>
+        <p>The <strong>under ten second retrieval rule</strong> is the test, not the target. If any item required in the standard cycle takes more than ten seconds to locate and have in hand, the layout has failed and no amount of labelling will repair it.</p>
+
+        <h2>3 &middot; Shine (Seiso)</h2>
+        <p>Cleaning is inspection. This is the most misunderstood S, because the word translates into something that sounds like housekeeping.</p>
+        <p>An operator wiping down a hydraulic power unit is looking for a weep at a fitting. An operator cleaning a drive guard is feeling for heat and listening for a bearing. An operator wiping a caster segment is checking for a spray nozzle blocked and a cooling pattern changed. The cleaning is the delivery mechanism for a daily inspection that would otherwise never be scheduled.</p>
+        <p>Which means the standard has to name what is being looked for, not merely the cleaning. "Wipe down the HPU" is housekeeping. "Wipe down the HPU and report any weep at the fittings, any change in reservoir level, any fitting warm to the touch" is seiso.</p>
+
+        <h2>4 &middot; Standardize (Seiketsu)</h2>
+        <p>Standardize exists for one reason: to eliminate shift-to-shift drift. Three mechanisms do nearly all the work.</p>
+        <p><strong>Laminated ideal-state photo boards</strong> posted at the area, showing exactly how it should look at handover. A photograph removes interpretation in a way that a written standard never does, and it is the only form of standard that a crew will actually check against at 02:00.</p>
+        <p><strong>Uniform floor-marking standards</strong> applied plant-wide. Colour must mean the same thing in every bay or it means nothing:</p>
+        <ul>
+          <li><strong>Yellow</strong> &mdash; aisles, traffic routes, work cell boundaries</li>
+          <li><strong>Red</strong> &mdash; scrap, rework, defective material, red-tag quarantine</li>
+          <li><strong>Black and white</strong> &mdash; keep clear: electrical panels, E-stops, fire equipment, eyewash</li>
+          <li><strong>Green</strong> &mdash; finished or inspected material, released stock</li>
+        </ul>
+        <p>Inconsistent colour coding is worse than no colour coding, because it teaches people that the marks carry no information.</p>
+        <p><strong>Five-minute shift handoff checklists.</strong> The outgoing crew confirms the area against the photo board, the incoming crew accepts it. Five minutes, signed, at the area. This is the single highest-return item in this chapter, and it is the one most often skipped because it costs ten minutes of overlap across three shifts.</p>
+
+        <h2>5 &middot; Sustain (Shitsuke)</h2>
+        <p>Sustain is habit formation, and habits are formed by what leadership visibly attends to, not by what it announces.</p>
+        <p>A plant manager who walks the area weekly and asks about the photo board creates sustain. A plant manager who issues a 5S policy and walks the area before an audit creates compliance theatre, and every crew on site will read the difference within a fortnight.</p>
+        <p>The mechanism is the <strong>layered audit</strong>: team leader weekly, supervisor monthly, plant manager quarterly, each against the same rubric, each recorded. Layering matters because an audit conducted only by the person accountable for the score is not an audit.</p>
+
+        <h2>6 &middot; Safety</h2>
+        <p>In heavy manufacturing safety is not a sixth item appended to a list. It constrains where anything may be placed before the other five get a vote.</p>
+        <ul>
+          <li><strong>LOTO shadow boards</strong> at the point of isolation, with a lock position per person, so a missing lock is visible rather than recorded.</li>
+          <li><strong>Unobstructed E-stops and electrical panels</strong>, marked black and white, with the clearance maintained as a standard rather than as a habit.</li>
+          <li><strong>Ergonomic part presentation</strong>: material delivered at working height, tilted toward the operator, so the strike zone is achievable without lifting from the floor.</li>
+          <li><strong>Zero trip and pinch hazards</strong>: hoses routed overhead or in channels, crane paths clear, nothing stored under a load path.</li>
+        </ul>
+
+        <h2>Visual management and the three second rule</h2>
+        <p>The test for any visual control: can a person who does not work in that area tell, from the aisle, within three seconds, whether the condition is normal or abnormal? If it requires reading, it has failed.</p>
+        <ul>
+          <li><strong>Gauge green zones.</strong> Paint the acceptable band directly on the dial face. Nobody should need to remember that 4.2 bar is normal and 4.9 is not. The operator checks a needle position, not a number.</li>
+          <li><strong>Shinkansen bolt match marks.</strong> A paint stripe drawn across the bolt head and onto the flange. If the stripe is broken, the bolt has moved. A hundred critical fasteners become a walking inspection instead of a torque-wrench exercise.</li>
+          <li><strong>Min and max kanban reorder lines.</strong> Painted on racks and bins, so an over-filled buffer reads as overproduction rather than as a full rack, and a depleted one triggers before it empties.</li>
+          <li><strong>Andon stack lights.</strong> Green, yellow, red, with the escalation rules behind them. The light is the easy half.</li>
+        </ul>
+
+        <p class="sec">Section B &middot; Heavy industry applications</p>
+
+        <h3>Pipe threading and coupling cells</h3>
+        <p>High tool-change frequency, several gauge types, and coupling stock in multiple sizes. This is the classic strike-zone failure: thread gauges in a crib twenty metres away because they are calibrated assets and the quality department wanted them controlled. The control requirement is legitimate; the location is not. A lockable point-of-use gauge station with a sign-out shadow board satisfies both, and recovers around four minutes a cycle.</p>
+
+        <h3>Continuous caster maintenance cribs</h3>
+        <p>Tundish and SEN change hardware, segment tooling, torch spares. The failure mode here is severe because the retrieval happens under time pressure during a sequence, and a sequence loss costs a tundish and a start-up transition. Everything required for a planned SEN swap should be pre-staged on a dedicated cart with a shadow outline, verified against a photo board before the sequence starts, not located during it.</p>
+
+        <h3>High-pressure hydraulic power units</h3>
+        <p>Seiso territory. Daily operator wipe-down with a named inspection list: weeps at fittings, reservoir level against a marked band, filter indicator in the green zone, no fitting warm to the touch. Most HPU failures announce themselves for days before they stop a line, and are missed because nobody is scheduled to look.</p>
+
+        <h3>Crane rigging storage</h3>
+        <p>Slings, shackles, spreader bars, with inspection dates attached. Both a 5S problem and a compliance problem. Address coding by capacity, colour-coded by inspection quarter so an out-of-date sling is visible from the aisle rather than discovered on a certificate, and stored off the floor under cover so condition is preserved.</p>
+
+        <p class="sec">Section C &middot; Quantitative models and worked calculations</p>
+
+        <h3>Annual cost of tool-hunting motion</h3>
+        <p>Nobody funds 5S on tidiness. They fund it on hours, and the labour number alone is usually too small to win. Run both.</p>
+
+        <div class="calc">
+          <h4>Labour cost, four-operator finishing cell, three shifts</h4>
+          <table>
+            <tr><td>Observed searching time, per operator per shift</td><td>6.0 min</td></tr>
+            <tr><td>Operators per shift</td><td>4</td></tr>
+            <tr><td>Shifts per day</td><td>3</td></tr>
+            <tr><td>Searching per day</td><td>72 min</td></tr>
+            <tr><td>Operating days per year</td><td>350</td></tr>
+            <tr><td>Annual searching</td><td>420 h</td></tr>
+            <tr><td>Loaded labour rate</td><td>$58 / h</td></tr>
+            <tr class="tot"><td>Annual labour cost</td><td>$24,360</td></tr>
+          </table>
+          <span class="eq">(6.0 &times; 4 &times; 3 &times; 350) &divide; 60 = 420 h &nbsp;&rarr;&nbsp; 420 &times; $58 = $24,360</span>
+        </div>
+
+        <div class="calc">
+          <h4>Machine capacity lost, where the search stops the constraint</h4>
+          <table>
+            <tr><td>Line-stopping searching, per shift</td><td>2.0 min</td></tr>
+            <tr><td>Shifts per year, 3 &times; 350</td><td>1,050</td></tr>
+            <tr><td>Annual constraint hours lost</td><td>35.0 h</td></tr>
+            <tr><td>Line rate</td><td>42 joints / h</td></tr>
+            <tr><td>Contribution per joint</td><td>$38</td></tr>
+            <tr class="tot"><td>Annual contribution lost</td><td>$55,860</td></tr>
+          </table>
+          <span class="eq">(2.0 &times; 1,050) &divide; 60 = 35.0 h &nbsp;&rarr;&nbsp; 35.0 &times; 42 &times; $38 = $55,860</span>
+          <span class="eq">Total annual exposure: $24,360 + $55,860 = $80,220</span>
+        </div>
+
+        <div class="calcx">
+  <h4>Work it yourself &middot; the cost of searching</h4>
+  <p class="cx-sub">Set the line to sold out or below demand and watch the capacity case change. That switch is the honesty test.</p>
+  <div class="cx-grid">
+    <div class="cx-f"><label for="c3_m">Search min / operator / shift</label><input type="number" id="c3_m" value="6" step="0.5" min="0"></div><div class="cx-f"><label for="c3_op">Operators per shift</label><input type="number" id="c3_op" value="4" step="1" min="1"></div><div class="cx-f"><label for="c3_sh">Shifts per day</label><input type="number" id="c3_sh" value="3" step="1" min="1"></div><div class="cx-f"><label for="c3_dy">Operating days / yr</label><input type="number" id="c3_dy" value="350" step="5" min="1"></div>
+    <div class="cx-f"><label for="c3_rt">Loaded labour rate, $/h</label><input type="number" id="c3_rt" value="58" step="1" min="0"></div><div class="cx-f"><label for="c3_st">Line-stopping min / shift</label><input type="number" id="c3_st" value="2" step="0.5" min="0"></div><div class="cx-f"><label for="c3_lr">Line rate, joints/h</label><input type="number" id="c3_lr" value="42" step="1" min="1"></div><div class="cx-f"><label for="c3_cn">Contribution / joint, $</label><input type="number" id="c3_cn" value="38" step="1" min="0"></div>
+    <div class="cx-f"><label for="c3_vc">Variable cost / joint, $</label><input type="number" id="c3_vc" value="9" step="1" min="0"></div>
+    <div class="cx-f"><label for="c3_sold">Is the line sold out?</label><select id="c3_sold"><option value="1">Yes, constrained</option><option value="0">No, below demand</option></select></div>
+  </div>
+  <div class="cx-res">
+    <div class="cx-kpi alt"><b id="c3_hr">420</b><span>Search hours / yr</span></div><div class="cx-kpi"><b id="c3_lab">$24,360</b><span>Annual labour cost</span></div><div class="cx-kpi alt"><b id="c3_ch">35.0</b><span>Constraint hours lost</span></div><div class="cx-kpi"><b id="c3_cap">$55,860</b><span>Capacity value</span></div>
+  </div>
+  <div class="cx-res" style="margin-top:1px">
+    <div class="cx-kpi"><b id="c3_tot">$80,220</b><span>Total annual exposure</span></div><div class="cx-kpi alt"><b id="c3_pj">$7.42</b><span>Cost per operator per shift</span></div><div class="cx-kpi alt"><b id="c3_dn">1.2</b><span>Search hours per day</span></div><div class="cx-kpi alt"><b id="c3_wk">8.1</b><span>Search hours per week</span></div>
+  </div>
+  <p class="cx-note" id="c3_note"></p>
+</div>
+
+        <p>Apply the condition to yourself before finance applies it to you. The capacity figure is money only where the plant is constrained and the freed hours are sold. On a line running below demand those 35 hours are worth the variable cost avoided and nothing more. Claim full contribution on an unconstrained line once, and the next business case you present will not be believed.</p>
+
+        <h3>Layered 5S audit, 20 checkpoints across three shifts</h3>
+        <p>Twenty checkpoints, each scored 0 to 4 against a written rubric. Maximum eighty points. Scored per shift, never as a plant average.</p>
+
+        <div class="calc">
+          <h4>Finishing cell, audit results</h4>
+          <table>
+            <tr><td>A shift &middot; raw score</td><td>64 / 80</td></tr>
+            <tr><td>A shift &middot; average per checkpoint</td><td>3.2</td></tr>
+            <tr><td>B shift &middot; raw score</td><td>52 / 80</td></tr>
+            <tr><td>B shift &middot; average</td><td>2.6</td></tr>
+            <tr><td>C shift &middot; raw score</td><td>36 / 80</td></tr>
+            <tr><td>C shift &middot; average</td><td>1.8</td></tr>
+            <tr><td>Plant average, all shifts</td><td>2.5</td></tr>
+            <tr class="tot"><td>Shift-to-shift spread</td><td>1.4 points</td></tr>
+          </table>
+          <span class="eq">Rubric: 0 absent &middot; 1 attempted &middot; 2 in place, not held &middot; 3 held, evidenced &middot; 4 held, improving, owned</span>
+        </div>
+
+        <p>The 2.5 average is the number that will be reported and it carries no information. The 1.4 point spread is the finding, and a spread that size is almost never a 5S problem. It is a standard work and supervision problem that happens to surface in the 5S score, because the standard exists on A shift and is folklore on C.</p>
+        <p>The countermeasure is TWI job instruction on nights and a supervisor present at the C shift handoff, not another red-tag event. Run the red-tag event and the spread will be unchanged in ninety days.</p>
+
+        <p class="sec">Section D &middot; Visual diagrams and templates</p>
+
+        <figure class="fig">
+          <svg viewBox="0 0 760 320" role="img" aria-label="Front elevation and top-down workstation layout showing the golden strike zone">
+            <rect width="760" height="320" fill="none"/>
+            <text x="40" y="24" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="11" letter-spacing="1">FRONT ELEVATION</text>
+            <text x="430" y="24" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="11" letter-spacing="1">TOP DOWN &middot; 18 IN REACH</text>
+            <path d="M40 274 H370" stroke="#5A5248" stroke-width="1.5"/>
+            <rect x="150" y="128" width="190" height="78" fill="#C9A961" opacity=".16"/>
+            <path d="M150 128 H340 M150 206 H340" stroke="#C9A961" stroke-width="1.2"/>
+            <text x="150" y="120" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" letter-spacing="1">STRIKE ZONE &middot; WAIST TO CHEST</text>
+            <g stroke="#8A9AA0" stroke-width="1.4" fill="none">
+              <circle cx="104" cy="104" r="15"/><path d="M104 119 V198 M104 140 L150 164 M104 140 L64 164 M104 198 L84 274 M104 198 L126 274"/>
+            </g>
+            <g fill="#221F1D" stroke="#5A5248" stroke-width="1">
+              <rect x="162" y="140" width="40" height="22"/><rect x="212" y="140" width="40" height="22"/><rect x="262" y="140" width="40" height="22"/>
+              <rect x="162" y="172" width="40" height="22"/><rect x="212" y="172" width="40" height="22"/>
+            </g>
+            <g fill="#221F1D" stroke="#5A5248" stroke-width="1" opacity=".5">
+              <rect x="150" y="232" width="56" height="28"/><rect x="220" y="232" width="56" height="28"/><rect x="150" y="56" width="56" height="28"/>
+            </g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#C2563F">
+              <text x="212" y="252">below knee</text><text x="212" y="74">above shoulder</text>
+            </g>
+            <g stroke="#4A443C" fill="none"><rect x="430" y="44" width="290" height="230"/></g>
+            <path d="M575 250 m -110 0 a 110 110 0 0 1 220 0" fill="#C9A961" opacity=".14" stroke="#C9A961" stroke-width="1.2"/>
+            <path d="M575 250 m -58 0 a 58 58 0 0 1 116 0" fill="#C9A961" opacity=".2" stroke="#C9A961" stroke-width="1"/>
+            <circle cx="575" cy="250" r="9" fill="none" stroke="#8A9AA0" stroke-width="1.4"/>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#9A938B" text-anchor="middle">
+              <text x="575" y="214">primary &middot; every cycle</text><text x="575" y="156">secondary &middot; one step</text><text x="575" y="100">crib &middot; weekly</text>
+            </g>
+            <text x="430" y="296" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">Any every-cycle item outside the primary arc fails the ten second test.</text>
+          </svg>
+          <figcaption>Figure 3.1 — Front elevation and plan. Below-knee and above-shoulder are the two most expensive locations in any workstation, in time and in injury exposure.</figcaption>
+        </figure>
+
+        <figure class="fig">
+          <svg viewBox="0 0 760 300" role="img" aria-label="Thirty day red tag quarantine decision flowchart">
+            <rect width="760" height="300" fill="none"/>
+            <g fill="#221F1D" stroke="#5A5248" stroke-width="1">
+              <rect x="40" y="40" width="150" height="46"/><rect x="40" y="128" width="150" height="46"/><rect x="40" y="216" width="150" height="46"/>
+              <rect x="300" y="128" width="150" height="46"/><rect x="560" y="60" width="160" height="46"/><rect x="560" y="140" width="160" height="46"/><rect x="560" y="220" width="160" height="46"/>
+            </g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#EFEBE4" text-anchor="middle">
+              <text x="115" y="60">Item questioned</text><text x="115" y="76">in the area</text>
+              <text x="115" y="148">Red tag applied</text><text x="115" y="164">date, area, name</text>
+              <text x="115" y="236">Moved to quarantine</text><text x="115" y="252">painted boundary</text>
+              <text x="375" y="148">Claimed within</text><text x="375" y="164">30 days?</text>
+              <text x="640" y="80">YES &rarr; signed out</text><text x="640" y="96">returned to use</text>
+              <text x="640" y="160">NO &rarr; disposition</text><text x="640" y="176">sell, scrap, stores</text>
+              <text x="640" y="240">Location freed</text><text x="640" y="256">logged and closed</text>
+            </g>
+            <g stroke="#8A9AA0" stroke-width="1.3" fill="none">
+              <path d="M115 86 V128"/><path d="M115 174 V216"/><path d="M190 239 H260 V151 H300"/><path d="M450 145 H505 V83 H560"/><path d="M450 158 H505 V163 H560"/><path d="M640 186 V220"/>
+            </g>
+            <g fill="#8A9AA0"><path d="M111 122 l4 8 4 -8Z"/><path d="M111 210 l4 8 4 -8Z"/><path d="M294 147 l8 4 -8 4Z"/><path d="M554 79 l8 4 -8 4Z"/><path d="M554 159 l8 4 -8 4Z"/><path d="M636 214 l4 8 4 -8Z"/></g>
+            <text x="40" y="288" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">No approval needed to reclaim. The decision is made by absence of use, not by argument.</text>
+          </svg>
+          <figcaption>Figure 3.2 — The quarantine removes the personal risk of disposal, which is what actually blocks Sort.</figcaption>
+        </figure>
+
+        <figure class="fig">
+          <svg viewBox="0 0 760 250" role="img" aria-label="Andon escalation matrix with trigger, response time and owner">
+            <rect width="760" height="250" fill="none"/>
+            <g stroke="#4A443C" fill="#221F1D"><rect x="40" y="40" width="216" height="170"/><rect x="272" y="40" width="216" height="170"/><rect x="504" y="40" width="216" height="170"/></g>
+            <g><circle cx="70" cy="70" r="9" fill="#7FA86B"/><circle cx="302" cy="70" r="9" fill="#D7B64A"/><circle cx="534" cy="70" r="9" fill="#C2563F"/></g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#EFEBE4" font-weight="600" letter-spacing="1">
+              <text x="90" y="75">GREEN</text><text x="322" y="75">YELLOW</text><text x="554" y="75">RED</text>
+            </g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#C9A961" letter-spacing="1">
+              <text x="58" y="104">TRIGGER</text><text x="290" y="104">TRIGGER</text><text x="522" y="104">TRIGGER</text>
+              <text x="58" y="146">RESPONSE</text><text x="290" y="146">RESPONSE</text><text x="522" y="146">RESPONSE</text>
+              <text x="58" y="182">OWNER</text><text x="290" y="182">OWNER</text><text x="522" y="182">OWNER</text>
+            </g>
+            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#B5ADA3">
+              <text x="58" y="122">Running to standard</text><text x="58" y="162">None</text><text x="58" y="198">Operator</text>
+              <text x="290" y="122">Abnormality, still running</text><text x="290" y="162">2 minutes</text><text x="290" y="198">Team leader</text>
+              <text x="522" y="122">Line stopped: quality</text><text x="522" y="134">or safety</text><text x="522" y="162">Immediate</text><text x="522" y="198">Supervisor + support</text>
+            </g>
+            <g stroke="#C9A961" stroke-width="1.2" fill="none"><path d="M256 125 H272"/><path d="M488 125 H504"/></g>
+            <g fill="#C9A961"><path d="M268 121 l8 4 -8 4Z"/><path d="M500 121 l8 4 -8 4Z"/></g>
+            <text x="40" y="236" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">An andon with no named owner and no agreed response time degrades to decoration inside a month.</text>
+          </svg>
+          <figcaption>Figure 3.3 — The light is not the control. The owner and the response time are.</figcaption>
+        </figure>
+
+        <p class="sec">Section E &middot; Failure modes and Sensei warnings</p>
+
+        <h3>5S as a Friday cleanup before a VIP visit</h3>
+        <p>This is the most common and the most corrosive failure, because it teaches the entire workforce what 5S actually is in your plant. Everyone understands that the area is cleaned for visitors and returns to normal on Monday. You have not implemented 5S; you have implemented a quarterly performance, and you have spent credibility you will need later.</p>
+        <p>The diagnostic is simple and you can run it this week. Visit at 02:00 on C shift, unannounced. What you see then is your actual standard. Everything else is a photograph.</p>
+
+        <h3>Set in Order before Sort</h3>
+        <p>A team arrives with shadow boards and a label printer and organizes the area beautifully. Six weeks later it looks exactly as it did before.</p>
+        <p>The reason is structural. Organizing before sorting builds storage for items that should have left. Every retained item consumes a location, and every location consumes the retrieval time of everything around it. You have made the search prettier and marginally slower. Sort is what makes every subsequent step cheap, and skipping it is why so many 5S programmes produce a brief improvement and a permanent cynicism.</p>
+
+        <h3>Letting C shift invent its own storage rules</h3>
+        <p>Every shift that is allowed to define its own locations will define them differently, sensibly, and for good local reasons. The result is a workstation that is organized for whoever last worked it and ambiguous for everyone else, and the ten second rule fails for two shifts out of three.</p>
+        <p>This is not a discipline problem. It is a standardization failure, and it is usually caused by the improvement work having been done exclusively on day shift with the other two told about it afterwards. The countermeasure is representation from all three shifts in the design, one photo board, and a signed handoff. If C shift was not in the room, C shift will not hold the standard, and they will be right not to.</p>
+
+        <p class="sec">Section F &middot; Gemba coaching challenge</p>
+
+        <div class="gemba">
+          <b>Part 1 &middot; Quantitative</b>
+          <p>A four-operator finishing cell runs three shifts, 350 days a year. Observed searching is 6.0 minutes per operator per shift, of which 2.0 minutes per shift stops the line. Loaded labour is $58 an hour, the line runs 42 joints an hour, and contribution is $38 a joint.</p>
+          <p>Calculate the annual labour cost, the annual constraint hours lost, the contribution exposure and the total. Then recalculate the capacity figure for a line running at 72 percent of demand, and state what you would actually present to the capital committee in that case.</p>
+        </div>
+
+        <div class="gemba">
+          <b>Part 2 &middot; Shop-floor diagnostic</b>
+          <p>A layered audit across 20 checkpoints returns A shift 64 of 80, B shift 52, C shift 36. Walking C shift at 02:00 you find thread gauges stored in three different places, the ideal-state photo board missing from its frame, an electrical panel with a pallet in front of it, and a shadow board with four empty shadows and no indication who holds the tools.</p>
+          <p>Rank those four findings in the order you would address them and justify the order. Say which of them is a safety stop rather than an improvement item. Then identify which of the six S has actually failed here, and explain why the plant average of 2.5 would have told you none of this.</p>
+        </div>
+
+        <div class="gemba">
+          <b>Part 3 &middot; Leadership dilemma</b>
+          <p>The plant manager has booked a customer visit in ten days and has asked you to "get 5S up to standard in the finishing bay before they arrive". He is genuinely supportive of the programme, he has defended it in budget discussions, and he is not asking cynically. He simply wants the plant to look good.</p>
+          <p>You know that a ten-day push will produce exactly the Friday-cleanup pattern you have been working to eliminate, and that C shift will read it correctly. Describe how you would respond, what you would offer to do instead within the ten days, and how you would keep his support while declining the thing he actually asked for.</p>
+        </div>
+      </div>
+      <aside class="spec">
+        <dl>
+          <dt>Chapter</dt><dd>Three of six</dd>
+          <dt>Core tests</dt><dd>Ten second retrieval<br>Three second visual</dd>
+          <dt>Ground</dt><dd>Threading cells, caster cribs, HPUs, rigging storage</dd>
+          <dt>Sections</dt><dd>A deep dive &middot; B applications &middot; C models &middot; D visuals &middot; E warnings &middot; F challenge</dd>
+          <dt>Figures</dt><dd>Strike zone elevation and plan, red-tag flowchart, andon matrix</dd>
+          <dt></dt><dd><a href="/lean-sensei/standard-work-and-twi/">Chapter four &rarr;</a></dd>
+        </dl>
+      </aside>
+    </div>
+    <div class="pager wrap" style="padding-left:0;padding-right:0;max-width:none">
+      <a href="/lean-sensei/value-streams-push-and-pull/"><span class="lbl">Previous</span>Value stream engineering</a>
+      <a href="/lean-sensei/standard-work-and-twi/" style="text-align:right"><span class="lbl">Next</span>Standard work and TWI</a>
+    </div>
+  </div>
+</article><section class="crossbar">
+  <div class="wrap">
+    <p>Running an improvement system that is not holding, or standing one up from scratch?</p>
+    <a href="/advisory/">How I work &rarr;</a>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
+        <p>Strategy planning, deployment and execution for multi-site heavy industry. Based in Regina, Saskatchewan, and open to work anywhere.</p>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="/#frameworks">Koobee Frameworks</a></li>
+          <li><a href="/lean-sensei/">Lean Sensei</a></li>
+          <li><a href="/advisory/">Advisory</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Writing</h4>
+        <ul>
+          <li><a href="/#brief">The Operating Brief</a></li>
+          <li><a href="/#about">About</a></li>
+          <!-- Unpublished until an article is live. Restore these two links with the Insights section:
+          <li><a href="/#insights">Insights</a></li>
+          <li><a href="/#insights">Published work</a></li>
+          -->
+        </ul>
+      </div>
+      <div id="contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></li>
+          <!-- Add your LinkedIn profile address here, then uncomment:
+          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/">LinkedIn</a></li>
+          -->
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>&copy; 2026 Praise Koobee</span>
+      <span><a href="#contact">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var ROUTE = document.body.getAttribute('data-route') || 'home';
+  var LEGACY = {"advisory":"/advisory/","lean-sensei":"/lean-sensei/","dift-index":"/frameworks/dift-index/","profit":"/frameworks/profit/","asymmetric-funnel":"/frameworks/g-framework/","petrol":"/frameworks/petrol/","higher-sid":"/frameworks/higher-sid/","post-at-lab":"/frameworks/post-at-lab/","four-d":"/frameworks/4d-approach/","consulting":"/consulting/","ls-1":"/lean-sensei/eight-wastes-and-flow/","ls-2":"/lean-sensei/value-streams-push-and-pull/","ls-3":"/lean-sensei/5s-and-visual-management/","ls-4":"/lean-sensei/standard-work-and-twi/","ls-5":"/lean-sensei/pull-kanban-and-heijunka/","ls-6":"/lean-sensei/kaizen-and-sustainment/","ls-7":"/lean-sensei/oee-ooe-and-teep/","cf-strategy":"/consulting/strategy/","cf-growth":"/consulting/growth/","cf-problem-solving":"/consulting/problem-solving/","cf-organization":"/consulting/organization/","cf-operations":"/consulting/operations/","cf-finance":"/consulting/finance/","cf-marketing":"/consulting/marketing/","cf-digital":"/consulting/digital/","cf-people":"/consulting/people/","cf-change":"/consulting/change/","cf-risk":"/consulting/risk/","cf-execution":"/consulting/execution/","cf-chooser":"/consulting/#cf-chooser","fw-five-forces":"/consulting/strategy/#fw-five-forces","fw-value-chain":"/consulting/strategy/#fw-value-chain","fw-activity-systems":"/consulting/strategy/#fw-activity-systems","fw-pestel":"/consulting/strategy/#fw-pestel","fw-swot":"/consulting/strategy/#fw-swot","fw-vrio":"/consulting/strategy/#fw-vrio","fw-strategy-diamond":"/consulting/strategy/#fw-strategy-diamond","fw-playing-to-win":"/consulting/strategy/#fw-playing-to-win","fw-blue-ocean":"/consulting/strategy/#fw-blue-ocean","fw-kernel":"/consulting/strategy/#fw-kernel","fw-ten-tests":"/consulting/strategy/#fw-ten-tests","fw-bcg-matrix":"/consulting/growth/#fw-bcg-matrix","fw-ge-nine-box":"/consulting/growth/#fw-ge-nine-box","fw-ansoff":"/consulting/growth/#fw-ansoff","fw-three-horizons":"/consulting/growth/#fw-three-horizons","fw-experience-curve":"/consulting/growth/#fw-experience-curve","fw-profit-from-core":"/consulting/growth/#fw-profit-from-core","fw-parenting-advantage":"/consulting/growth/#fw-parenting-advantage","fw-power-curve":"/consulting/growth/#fw-power-curve","fw-programmatic-ma":"/consulting/growth/#fw-programmatic-ma","fw-seven-step":"/consulting/problem-solving/#fw-seven-step","fw-issue-tree":"/consulting/problem-solving/#fw-issue-tree","fw-hypothesis-driven":"/consulting/problem-solving/#fw-hypothesis-driven","fw-pyramid-scqa":"/consulting/problem-solving/#fw-pyramid-scqa","fw-kepner-tregoe":"/consulting/problem-solving/#fw-kepner-tregoe","fw-cynefin":"/consulting/problem-solving/#fw-cynefin","fw-pre-mortem":"/consulting/problem-solving/#fw-pre-mortem","fw-seven-s":"/consulting/organization/#fw-seven-s","fw-galbraith-star":"/consulting/organization/#fw-galbraith-star","fw-operating-model-canvas":"/consulting/organization/#fw-operating-model-canvas","fw-rapid":"/consulting/organization/#fw-rapid","fw-raci":"/consulting/organization/#fw-raci","fw-spans-layers":"/consulting/organization/#fw-spans-layers","fw-ohi":"/consulting/organization/#fw-ohi","fw-mintzberg":"/consulting/organization/#fw-mintzberg","fw-lean":"/consulting/operations/#fw-lean","fw-vsm":"/consulting/operations/#fw-vsm","fw-pdca-a3":"/consulting/operations/#fw-pdca-a3","fw-dmaic":"/consulting/operations/#fw-dmaic","fw-toc":"/consulting/operations/#fw-toc","fw-tpm-oee":"/consulting/operations/#fw-tpm-oee","fw-scor":"/consulting/operations/#fw-scor","fw-kraljic":"/consulting/operations/#fw-kraljic","fw-iso9001":"/consulting/operations/#fw-iso9001","fw-excellence-models":"/consulting/operations/#fw-excellence-models","fw-value-driver-tree":"/consulting/finance/#fw-value-driver-tree","fw-dcf-eva":"/consulting/finance/#fw-dcf-eva","fw-zbb":"/consulting/finance/#fw-zbb","fw-abc-tdabc":"/consulting/finance/#fw-abc-tdabc","fw-coq":"/consulting/finance/#fw-coq","fw-beyond-budgeting":"/consulting/finance/#fw-beyond-budgeting","fw-stp-4ps":"/consulting/marketing/#fw-stp-4ps","fw-nps":"/consulting/marketing/#fw-nps","fw-decision-journey":"/consulting/marketing/#fw-decision-journey","fw-jtbd":"/consulting/marketing/#fw-jtbd","fw-elements-of-value":"/consulting/marketing/#fw-elements-of-value","fw-pocket-price":"/consulting/marketing/#fw-pocket-price","fw-kano":"/consulting/marketing/#fw-kano","fw-disruption":"/consulting/digital/#fw-disruption","fw-innovation-ambition":"/consulting/digital/#fw-innovation-ambition","fw-bmc":"/consulting/digital/#fw-bmc","fw-lean-startup":"/consulting/digital/#fw-lean-startup","fw-design-thinking":"/consulting/digital/#fw-design-thinking","fw-stage-gate":"/consulting/digital/#fw-stage-gate","fw-diffusion":"/consulting/digital/#fw-diffusion","fw-rewired":"/consulting/digital/#fw-rewired","fw-lighthouse":"/consulting/digital/#fw-lighthouse","fw-nine-box-talent":"/consulting/people/#fw-nine-box-talent","fw-psych-safety":"/consulting/people/#fw-psych-safety","fw-situational-leadership":"/consulting/people/#fw-situational-leadership","fw-competing-values":"/consulting/people/#fw-competing-values","fw-tuckman":"/consulting/people/#fw-tuckman","fw-gallup-q12":"/consulting/people/#fw-gallup-q12","fw-seventy-twenty-ten":"/consulting/people/#fw-seventy-twenty-ten","fw-kirkpatrick":"/consulting/people/#fw-kirkpatrick","fw-kotter":"/consulting/change/#fw-kotter","fw-adkar":"/consulting/change/#fw-adkar","fw-lewin":"/consulting/change/#fw-lewin","fw-influence-model":"/consulting/change/#fw-influence-model","fw-dice":"/consulting/change/#fw-dice","fw-bridges":"/consulting/change/#fw-bridges","fw-value-capture":"/consulting/change/#fw-value-capture","fw-coso-erm":"/consulting/risk/#fw-coso-erm","fw-coso-ic":"/consulting/risk/#fw-coso-ic","fw-iso-31000":"/consulting/risk/#fw-iso-31000","fw-three-lines":"/consulting/risk/#fw-three-lines","fw-fmea":"/consulting/risk/#fw-fmea","fw-issb-tcfd":"/consulting/risk/#fw-issb-tcfd","fw-gri":"/consulting/risk/#fw-gri","fw-nist-csf":"/consulting/risk/#fw-nist-csf","fw-iso-22301":"/consulting/risk/#fw-iso-22301","fw-balanced-scorecard":"/consulting/execution/#fw-balanced-scorecard","fw-strategy-maps":"/consulting/execution/#fw-strategy-maps","fw-okrs":"/consulting/execution/#fw-okrs","fw-hoshin-kanri":"/consulting/execution/#fw-hoshin-kanri","fw-four-dx":"/consulting/execution/#fw-four-dx","fw-lean-management-system":"/consulting/execution/#fw-lean-management-system","fw-execution-myths":"/consulting/execution/#fw-execution-myths","fw-pmbok":"/consulting/execution/#fw-pmbok"};
+  /* Old single-page links such as /#petrol now forward to the real page. */
+  var raw = (location.hash || '').replace(/^#/, '');
+  if (ROUTE === 'home' && LEGACY.hasOwnProperty(raw)) { location.replace(LEGACY[raw]); return; }
+  document.querySelectorAll('.nav a.link').forEach(function(l){
+    l.classList.toggle('on', (l.dataset.also || '').split(' ').indexOf(ROUTE) > -1 || l.getAttribute('href') === location.pathname);
+  });
+
+  // In-page anchors on a routed page scroll without changing the hash,
+  // which would otherwise send the router back to the home view.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.jump') : null;
+    if (!a) return;
+    var el = document.getElementById(a.dataset.jump);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  var toggle = document.getElementById('navtoggle');
+  var menu = document.getElementById('menu');
+  function setMenu(open){
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('locked', open);
+  }
+  toggle.addEventListener('click', function(){
+    setMenu(menu.hidden);
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+
+  // Explore dropdown: hover opens it on desktop; the caret opens it for touch and keyboard.
+  var dli = document.querySelector('.nav li.has-drop');
+  if (dli) {
+    var caret = dli.querySelector('.caret');
+    var subs = Array.prototype.slice.call(dli.querySelectorAll('.drop .sub'));
+    // Each submenu opens to the right, or to the left where the window is too narrow.
+    var place = function(sub){ var r = sub.getBoundingClientRect(); sub.classList.toggle('flip', r.right + 310 > window.innerWidth); };
+    var setSub = function(sub, open){
+      if (open) { place(sub); subs.forEach(function(o){ if (o !== sub) setSub(o, false); }); }
+      sub.classList.toggle('open', open); sub.querySelector('.subt').setAttribute('aria-expanded', String(open));
+    };
+    var closeSubs = function(){ subs.forEach(function(o){ setSub(o, false); }); };
+    var setDrop = function(open){ dli.classList.toggle('open', open); caret.setAttribute('aria-expanded', String(open)); if (!open) closeSubs(); };
+    caret.addEventListener('click', function(e){ e.stopPropagation(); setDrop(!dli.classList.contains('open')); });
+    dli.querySelector('.drop').addEventListener('click', function(e){
+      if (e.target.closest('a')) { setDrop(false); if (document.activeElement) document.activeElement.blur(); dli.classList.add('shut'); }
+    });
+    dli.addEventListener('mouseleave', function(){ dli.classList.remove('shut'); closeSubs(); });
+    subs.forEach(function(sub){
+      sub.addEventListener('mouseenter', function(){ place(sub); subs.forEach(function(o){ if (o !== sub) setSub(o, false); }); });
+      sub.querySelector('.subt').addEventListener('click', function(e){ e.stopPropagation(); setSub(sub, !sub.classList.contains('open')); });
+    });
+    document.addEventListener('click', function(e){ if (!dli.contains(e.target)) setDrop(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dli.classList.contains('open')) { setDrop(false); caret.focus(); } });
+  }
+  // Phone menu: each arrow opens the list it names.
+  Array.prototype.forEach.call(menu.querySelectorAll('.msubt, .mss'), function(b){
+    var t = document.getElementById(b.getAttribute('aria-controls'));
+    if (t) b.addEventListener('click', function(){ var open = t.hidden; t.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 980 && !menu.hidden) setMenu(false);
+  });
+
+  var eform = document.getElementById('enquireform');
+  if (eform) {
+    eform.addEventListener('submit', function(e){
+      e.preventDefault();
+      var msg = document.getElementById('enquiremsg');
+      var email = document.getElementById('eq-email').value.trim();
+      var detail = document.getElementById('eq-detail').value.trim();
+      msg.hidden = false;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        msg.textContent = 'That email address does not look right. Check it and try again.';
+        return;
+      }
+      if (detail.length < 10) {
+        msg.textContent = 'Add a line or two on what is going wrong so I can tell whether I am the right person.';
+        return;
+      }
+      if (document.getElementById('eq-hp').value) { msg.textContent = 'Thanks. Your message is on its way.'; eform.reset(); return; }
+      msg.textContent = 'Sending...';
+      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(eform)).toString()})
+        .then(function(r){ if (!r.ok) throw new Error(r.status);
+          msg.textContent = 'Thanks. Your message is on its way, and I will reply by email.'; eform.reset(); })
+        .catch(function(){ msg.textContent = 'Your message did not go through. Please email praisekoobee@gmail.com instead.'; });
+    });
+  }
+
+  var btns = document.querySelectorAll('.tagbtn');
+  var posts = document.querySelectorAll('#postgrid .post');
+  var none = document.getElementById('noposts');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      var f = b.dataset.filter, shown = 0;
+      posts.forEach(function(p){
+        var on = (f === 'all' || p.dataset.cat === f);
+        p.hidden = !on;
+        if (on) shown++;
+      });
+      none.hidden = shown > 0;
+    });
+  });
+
+  var form = document.getElementById('signupform');
+  var msg = document.getElementById('signupmsg');
+  if (form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('email').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+      msg.hidden = false;
+      msg.textContent = 'That email address does not look right. Check it and try again.';
+      return;
+    }
+    msg.hidden = false;
+    if (document.getElementById('bf-hp').value) { msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); return; }
+    msg.textContent = 'Sending...';
+    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){ if (!r.ok) throw new Error(r.status);
+        msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); })
+      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function n(id){ var e=$(id); if(!e) return 0; var v=parseFloat(e.value); return isNaN(v)?0:v; }
+  function sel(id){ var e=$(id); return e?e.value:''; }
+  function put(id,v){ var e=$(id); if(e) e.textContent=v; }
+  function bar(id,pct){ var e=$(id); if(e) e.style.width=Math.max(0,Math.min(100,pct))+'%'; }
+  function money(v){ return '$'+Math.round(v).toLocaleString('en-US'); }
+  function num(v,d){ return (isFinite(v)?v:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function pct(v,d){ return num(v*100,d===undefined?1:d)+'%'; }
+  function wire(ids,fn){
+    ids.forEach(function(i){ var e=$(i); if(e){ e.addEventListener('input',fn); e.addEventListener('change',fn); } });
+    try { fn(); } catch(err){}
+  }
+
+  /* Chapter 1 — Little's Law and what the removed WIP is worth */
+  wire(['c1_t','c1_w','c1_c','c1_p','c1_r','c1_k','c1_a'], function(){
+    var t=n('c1_t'), w=n('c1_w'), c=n('c1_c'), p=n('c1_p'), r=n('c1_r')/100, k=n('c1_k'), a=n('c1_a');
+    if(t<=0){ put('c1_note','Throughput must be above zero. Little\u2019s Law divides by it.'); return; }
+    var lt1=w/t, lt2=c/t, rem=lt1-lt2, removed=Math.max(0,w-c);
+    var cap=removed*p, car=cap*r, racks=k>0?removed/k:0, sp=racks*a;
+    put('c1_lt1',num(lt1,1)); put('c1_lt2',num(lt2,1)); put('c1_rem',num(rem,1));
+    put('c1_cap',money(cap)); put('c1_car',money(car)); put('c1_sp',num(sp,0));
+    put('c1_rk',num(racks,1)); put('c1_cut', w>0?pct(removed/w,0):'0%');
+    var ratio = lt1>0 ? lt2/lt1 : 0;
+    bar('c1_bar', ratio*100); put('c1_pct', pct(ratio,0));
+    var msg;
+    if(c>=w){ msg='The cap is at or above current WIP, so nothing is removed. Set a cap below '+num(w,0)+' joints.'; }
+    else { msg='Capping at '+num(c,0)+' joints removes '+num(rem,1)+' hours of lead time at unchanged throughput. No machine runs faster. '
+         + 'The '+num(removed,0)+' joints released are '+money(cap)+' of capital and '+money(car)+' a year of carrying cost. '
+         + 'The '+num(sp,0)+' m\u00B2 is only money if something is waiting to use it.'; }
+    put('c1_note',msg);
+  });
+
+  /* Chapter 2 — takt, balance and PCE */
+  wire(['c2_sh','c2_br','c2_pm','c2_ns','c2_d','c2_pf','c2_wc','c2_sl','c2_st','c2_va','c2_ltt','c2_un'], function(){
+    var sh=n('c2_sh'), br=n('c2_br'), pm=n('c2_pm'), ns=n('c2_ns'), d=n('c2_d'), pf=n('c2_pf')/100;
+    var wc=n('c2_wc'), sl=n('c2_sl'), st=n('c2_st'), va=n('c2_va'), lt=n('c2_ltt'), un=n('c2_un');
+    var avail=Math.max(0,(sh-br-pm))*ns;
+    if(d<=0){ put('c2_note','Demand must be above zero to calculate takt.'); return; }
+    var takt=avail/d, pcyc=takt*pf, nmin=takt>0?Math.ceil(wc/takt):0;
+    var lbe=(st>0&&sl>0)?wc/(st*sl):0, pce=lt>0?va/lt:0;
+    var wrong=(avail-un*ns)/d, cap=sl>0?Math.floor(avail/sl):0;
+    put('c2_av',num(avail,0)); put('c2_tk',num(takt,2)); put('c2_pc',num(pcyc,2)); put('c2_nm',nmin);
+    put('c2_lb',pct(lbe)); put('c2_pe',pct(pce)); put('c2_wr',num(wrong,2)); put('c2_cap',num(cap,0));
+    var ratio=takt>0?sl/takt:0;
+    bar('c2_bar', ratio*100); put('c2_sp', pct(ratio,0));
+    var msg='Takt is '+num(takt,2)+' min. Design to '+num(pcyc,2)+' min so normal variation has somewhere to go. ';
+    if(sl>takt){ msg+='The slowest station at '+num(sl,2)+' min is ABOVE takt, so the line caps at '+num(cap,0)+' units against demand of '+num(d,0)+'. Rebalancing to '+nmin+' stations will not help until that station comes down.'; }
+    else if(sl>pcyc){ msg+='The slowest station at '+num(sl,2)+' min is inside takt but above planned cycle time, so there is no absorber left for a bad cycle.'; }
+    else { msg+='The slowest station is inside planned cycle time. Balancing efficiency is '+pct(lbe)+', so the gap to '+nmin+' stations is real.'; }
+    msg+=' Deducting the '+num(un,0)+' min of unplanned downtime would give a takt of '+num(wrong,2)+' min, which hides the fault in the denominator.';
+    put('c2_note',msg);
+  });
+
+  /* Chapter 3 — the cost of searching */
+  wire(['c3_m','c3_op','c3_sh','c3_dy','c3_rt','c3_st','c3_lr','c3_cn','c3_vc','c3_sold'], function(){
+    var m=n('c3_m'), op=n('c3_op'), sh=n('c3_sh'), dy=n('c3_dy'), rt=n('c3_rt');
+    var st=n('c3_st'), lr=n('c3_lr'), cn=n('c3_cn'), vc=n('c3_vc'), sold=sel('c3_sold')==='1';
+    var hrs=(m*op*sh*dy)/60, lab=hrs*rt;
+    var shifts=sh*dy, ch=(st*shifts)/60, rate=sold?cn:vc, capv=ch*lr*rate;
+    put('c3_hr',num(hrs,0)); put('c3_lab',money(lab)); put('c3_ch',num(ch,1)); put('c3_cap',money(capv));
+    put('c3_tot',money(lab+capv));
+    put('c3_pj',money(m/60*rt).replace('$','$')); put('c3_dn',num((m*op*sh)/60,1)); put('c3_wk',num((m*op*sh*7)/60,1));
+    var msg;
+    if(sold){ msg='Line sold out, so every freed constraint hour is saleable and the capacity loss is worth full contribution of '+money(cn)+' a joint. Total exposure '+money(lab+capv)+'. Present both numbers, and name the condition yourself.'; }
+    else { msg='Line below demand, so those '+num(ch,1)+' hours are NOT saleable. They are worth the variable cost avoided, '+money(vc)+' a joint, not contribution. Claiming '+money(ch*lr*cn)+' here would be the fastest way to lose a finance director permanently. Honest total: '+money(lab+capv)+'.'; }
+    put('c3_note',msg);
+  });
+
+  /* Chapter 4 — operator cycle, wait and SWIP */
+  wire(['c4_m1','c4_m2','c4_m3','c4_mn','c4_w1','c4_w2','c4_w3','c4_tk'], function(){
+    var m=[n('c4_m1'),n('c4_m2'),n('c4_m3')], mn=n('c4_mn');
+    var walk=n('c4_w1')+n('c4_w2')+n('c4_w3'), tk=n('c4_tk');
+    var oc=mn*3+walk, longest=Math.max(m[0],m[1],m[2]);
+    var wait=Math.max(0,longest-oc), cell=Math.max(oc,longest);
+    var names=['M1','M2','M3'], bn=names[m.indexOf(longest)];
+    var wasted=cell>0?wait/cell:0, util=cell>0?oc/cell:0;
+    put('c4_oc',num(oc,0)); put('c4_wt',num(wait,0)); put('c4_cc',num(cell,0)); put('c4_sw','3');
+    put('c4_pw',pct(wasted,0)); put('c4_mg',num(tk-cell,0)); put('c4_bn',bn); put('c4_ut',pct(util,0));
+    var ratio=tk>0?cell/tk:0;
+    bar('c4_bar', ratio*100); put('c4_sp', pct(ratio,0));
+    var msg;
+    if(cell>tk){ msg='Cell cycle of '+num(cell,0)+' s EXCEEDS takt of '+num(tk,0)+' s. The cell cannot make rate. '+bn+' at '+num(longest,0)+' s is the constraint and nothing else matters until it comes down.'; }
+    else if(wait>0){ msg='The cell makes takt with '+num(tk-cell,0)+' s to spare, so a shift report shows it green. It also wastes '+num(wait,0)+' s of operator time every cycle, '+pct(wasted,0)+' of their capacity, visible only on the combination sheet. '+bn+' is the constraint at '+num(longest,0)+' s.'; }
+    else { msg='No operator wait: the operator cycle of '+num(oc,0)+' s is at or above the longest auto cycle, so the operator now sets the pace. Adding work here will push the cell toward takt.'; }
+    put('c4_note',msg);
+  });
+
+  /* Chapter 5 — kanban loop sizing */
+  wire(['c5_d','c5_l','c5_a','c5_c','c5_tk','c5_po'], function(){
+    var d=n('c5_d'), l=n('c5_l'), a=n('c5_a'), c=n('c5_c'), tk=n('c5_tk'), po=n('c5_po');
+    if(c<=0){ put('c5_note','Container quantity must be above zero.'); return; }
+    var units=d*l*(1+a), kraw=units/c, k=Math.ceil(kraw), maxw=k*c;
+    var cover=d>0?maxw/d:0, pitch=tk*po, base=288;
+    put('c5_u',num(units,0)); put('c5_k',k); put('c5_max',num(maxw,0)); put('c5_cov',num(cover,2));
+    put('c5_pi',num(pitch,0)); put('c5_pd',pitch>0?num(430/pitch,1):'0.0');
+    put('c5_vs',(maxw>=base?'+':'')+pct((maxw-base)/base,0)); put('c5_fr',num(k-kraw,2));
+    bar('c5_bar',(maxw/base)*50); put('c5_sp',pct(maxw/base,0));
+    var msg='Loop needs '+num(units,0)+' units, which is '+num(kraw,2)+' containers, rounded up to '+k+' cards holding '+num(maxw,0)+' units. ';
+    msg+='That is '+num(cover,2)+' days of cover and a pitch of '+num(pitch,0)+' min. ';
+    if(maxw>base){ msg+='Stock is '+pct((maxw-base)/base,0)+' ABOVE the 288-unit base case. If you got here by enlarging the container, note that the card count fell while the stock rose.'; }
+    else if(maxw<base){ msg+='Stock is '+pct((base-maxw)/base,0)+' below the base case. If you got here by cutting lead time, that reduction is permanent and cost nothing in inventory risk.'; }
+    else { msg+='Stock matches the base case.'; }
+    put('c5_note',msg);
+  });
+
+  /* Chapter 6 — SMED economics, both demand cases */
+  wire(['c6_b','c6_a','c6_n','c6_wk','c6_pr','c6_ev','c6_cn','c6_vc','c6_tn','c6_sold'], function(){
+    var b=n('c6_b'), a=n('c6_a'), nn=n('c6_n'), wk=n('c6_wk'), pr=n('c6_pr');
+    var ev=n('c6_ev'), cn=n('c6_cn'), vc=n('c6_vc'), tn=n('c6_tn'), sold=sel('c6_sold')==='1';
+    if(b<=0){ put('c6_note','Set a changeover time before the event.'); return; }
+    var red=(b-a)/b, saved=b-a, hrs=(saved*nn*wk)/60, tons=hrs*tn;
+    var co=nn*wk, dn1=(b*co)/60, dn2=(a*co)/60;
+    var av1=pr>0?(pr-dn1)/pr:0, av2=pr>0?(pr-dn2)/pr:0;
+    var rate=sold?cn:vc, val=hrs*rate, pb=val>0?(ev/val)*12:0;
+    put('c6_pc',pct(red)); put('c6_hr',num(hrs,1)); put('c6_t',num(tons,0)); put('c6_lift','+'+num((av2-av1)*100,1));
+    put('c6_av1',pct(av1)); put('c6_av2',pct(av2)); put('c6_val',money(val)); put('c6_pb',num(pb,1));
+    var msg='Changeover down '+pct(red)+', releasing '+num(hrs,1)+' hours a year, worth '+num(tons,0)+' tonnes of capacity. Availability moves '+pct(av1)+' to '+pct(av2)+'. ';
+    if(sold){ msg+='Sold out, so the hours are saleable at '+money(cn)+' an hour: '+money(val)+' a year, payback '+num(pb,1)+' months. A payback this short will be challenged, so state the condition before finance does.'; }
+    else { msg+='Below demand, so those hours are NOT saleable. Value is the variable cost avoided at '+money(vc)+' an hour: '+money(val)+' a year, payback '+num(pb,1)+' months. Still an excellent project, and an honest one. Presenting '+money(hrs*cn)+' instead would be the number that discredits the programme.'; }
+    put('c6_note',msg);
+  });
+
+  /* Chapter 7 — the full OEE, OOE, TEEP waterfall */
+  wire(['c7_cal','c7_cl','c7_pl','c7_un','c7_id','c7_ca','c7_cr','c7_dg'], function(){
+    var cal=n('c7_cal'), cl=n('c7_cl'), pl=n('c7_pl'), un=n('c7_un');
+    var id=n('c7_id'), ca=n('c7_ca'), cr=n('c7_cr'), dg=n('c7_dg');
+    var ot=cal-cl, ppt=ot-pl, op=ppt-un;
+    if(ppt<=0||op<=0||id<=0||ca<=0){ put('c7_note','Check the inputs: planned production time and operating time must both be above zero.'); return; }
+    var A=op/ppt, rate=ca/op, P=rate/id;
+    var good=Math.max(0,ca-cr-dg), Q=ca>0?good/ca:0;
+    var net=op*P, fpt=net*Q;
+    var oee=A*P*Q, ooe=fpt/ot, util=ppt/cal, teep=fpt/cal;
+    put('c7_ot',num(ot,1)); put('c7_ppt',num(ppt,1)); put('c7_op',num(op,1)); put('c7_fpt',num(fpt,1));
+    put('c7_a',pct(A)); put('c7_p',pct(P)); put('c7_q',pct(Q)); put('c7_ut',pct(util));
+    put('c7_oee',pct(oee)); put('c7_ooe',pct(ooe)); put('c7_teep',pct(teep));
+    put('c7_gap',num((oee-teep)*100,1));
+    bar('c7_b1',oee*100); put('c7_s1',pct(oee));
+    bar('c7_b2',ooe*100); put('c7_s2',pct(ooe));
+    bar('c7_b3',teep*100); put('c7_s3',pct(teep));
+    var losses=[{k:'Availability',v:un},{k:'Performance',v:op-net},{k:'Quality',v:net-fpt},{k:'Planned time',v:pl},{k:'Scheduled off-time',v:cl}];
+    losses.sort(function(x,y){ return y.v-x.v; });
+    var msg='OEE '+pct(oee)+' against the time you gave the asset, TEEP '+pct(teep)+' against the whole clock. ';
+    msg+='The largest single block of lost time is '+losses[0].k.toLowerCase()+' at '+num(losses[0].v,1)+' h, then '+losses[1].k.toLowerCase()+' at '+num(losses[1].v,1)+' h. ';
+    if(P<A&&P<Q){ msg+='Performance is your weakest factor, so this is a speed and minor-stop problem, not a capacity problem. Do not sign a capital request on these numbers.'; }
+    else if(A<P&&A<Q){ msg+='Availability is your weakest factor, so breakdowns and unplanned setup are where the hours are.'; }
+    else { msg+='Quality is your weakest factor. Remember that scarfed and downgraded product counts as a loss here even when it is sold.'; }
+    msg+=' The '+num((oee-teep)*100,1)+' point gap between OEE and TEEP belongs to scheduling, not to the crew.';
+    put('c7_note',msg);
+  });
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var C={ink:'#131110',panel:'#1B1917',line:'#2E2A27',paper:'#EFEBE4',mut:'#9A938B',
+         acc:'#C9A961',steel:'#8A9AA0',red:'#C2563F',grn:'#7FA86B',dim:'#3B352F'};
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v,d){return (isFinite(v)?v:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  function put(i,v){var e=$(i); if(e) e.textContent=v;}
+  function rr(c,x,y,w,h,r){c.beginPath();r=Math.min(r,w/2,h/2);c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function label(c,t,x,y,col,size,align){c.fillStyle=col||C.mut;c.font=(size||10)+'px "IBM Plex Sans",sans-serif';c.textAlign=align||'left';c.fillText(t,x,y);c.textAlign='left';}
+
+  function slider(id,fn,dec){
+    var e=$(id); if(!e) return function(){return 0;};
+    var show=function(){ put(id+'_v', dec===undefined?e.value:fmt(parseFloat(e.value),dec)); if(fn) fn(); };
+    e.addEventListener('input',show); show();
+    return function(){ return parseFloat(e.value); };
+  }
+
+  /* Shared loop: each sim steps only while its canvas is actually on screen. */
+  function makeSim(canvasId, btnId, step){
+    /* Still pictures: each sim is run forward once off screen, then drawn as a fixed frame.
+       Moving a slider recomputes the picture; nothing animates. */
+    var cv=$(canvasId); if(!cv) return null;
+    var ctx=cv.getContext('2d'), W=0, H=cv.height, dirty=true;
+    var btn=$(btnId); if(btn) btn.style.display='none';
+    document.addEventListener('input',function(){ dirty=true; });
+    window.addEventListener('hashchange',function(){ dirty=true; });
+    function size(){
+      var w=cv.clientWidth||760, dpr=Math.min(window.devicePixelRatio||1,2);
+      if(w!==W){ W=w; cv.width=Math.round(w*dpr); cv.height=Math.round(H*dpr);
+        cv.style.height=H+'px'; cv.style.width='100%'; ctx.setTransform(dpr,0,0,dpr,0,0); dirty=true; }
+    }
+    window.addEventListener('resize',function(){ W=0; dirty=true; });
+    function frame(){
+      requestAnimationFrame(frame);
+      if(cv.offsetParent===null || !dirty) return;
+      size(); dirty=false;
+      try{ for(var i=0;i<600;i++){ ctx.clearRect(0,0,W,H); step(ctx,W,H,0.05,true); }
+           ctx.clearRect(0,0,W,H); step(ctx,W,H,0,false); }catch(e){}
+    }
+    requestAnimationFrame(frame);
+    return true;
+  }
+
+  /* ---------------- Chapter 1 : the conveyor and the queue ---------------- */
+  (function(){
+    var cap=slider('s1_cap',null), rate=slider('s1_rate',null), rel=slider('s1_rel',null);
+    var queue=[], inProc=null, procT=0, done=0, simMin=0, flow=[], out=[];
+    makeSim('s1_c','s1_btn',function(c,W,H,dt,running){
+      var speed=240;                       /* simulated minutes per real second */
+      var K=cap(), R=rate(), P=rel();
+      var svc=60/Math.max(1,R);            /* minutes per joint at the constraint */
+      if(dt>0){
+        var dm=dt*speed; simMin+=dm;
+        var relGap=svc/Math.max(0.5,P*0.9);
+        this._acc=(this._acc||0)+dm;
+        while(this._acc>relGap){ this._acc-=relGap;
+          if(queue.length+(inProc?1:0)<K) queue.push({t:simMin}); }
+        var rem=dm, guard=0;
+        while(rem>0&&guard++<400){
+          if(!inProc){ if(queue.length){ inProc=queue.shift(); procT=0; } else break; }
+          var need=svc-procT;
+          if(rem>=need){ rem-=need; flow.push(simMin-inProc.t); if(flow.length>80) flow.shift();
+            out.push({x:0}); done++; inProc=null; procT=0; }
+          else { procT+=rem; rem=0; }
+        }
+        for(var i=out.length-1;i>=0;i--){ out[i].x+=dt*55; if(out[i].x>70) out.splice(i,1); }
+      }
+      var wip=queue.length+(inProc?1:0);
+      var sx=Math.max(300,W-232), srcX=20, srcW=96, qx0=srcX+srcW+18, qEnd=sx-16, beltY=140;
+      /* belt */
+      c.strokeStyle=C.line; c.lineWidth=1;
+      c.beginPath(); c.moveTo(srcX,beltY); c.lineTo(W-18,beltY); c.stroke();
+      c.save(); c.strokeStyle=C.dim; c.lineWidth=3; c.setLineDash([10,14]);
+      c.lineDashOffset=-(simMin*1.1)%24;
+      c.beginPath(); c.moveTo(srcX,beltY); c.lineTo(W-18,beltY); c.stroke(); c.restore();
+      /* headings */
+      label(c,'RELEASE',srcX,28,C.mut,10);
+      label(c,'QUEUE  \u00B7  CAP '+fmt(K,0),qx0,28,C.acc,10);
+      label(c,'CONSTRAINT  \u00B7  '+fmt(R,0)+'/h',sx+150,28,C.mut,10,'right');
+      /* source */
+      c.strokeStyle=C.line; c.fillStyle=C.panel; rr(c,srcX,74,srcW,62,3); c.fill(); c.stroke();
+      label(c,'HYDRO',srcX+12,100,C.paper,11); label(c,'TEST',srcX+12,116,C.paper,11);
+      /* queue, newest nearest the constraint */
+      var bw=9, gp=2, fit=Math.max(0,Math.floor((qEnd-qx0)/(bw+gp)));
+      var shown=Math.min(queue.length,fit);
+      for(var j=0;j<shown;j++){
+        var bx=qEnd-bw-j*(bw+gp);
+        c.fillStyle=j<3?C.acc:C.steel; c.globalAlpha=j<3?.9:.45;
+        c.fillRect(bx,84,bw,44);
+      }
+      c.globalAlpha=1;
+      if(queue.length>shown) label(c,'+'+fmt(queue.length-shown,0),qx0-6,112,C.mut,10,'right');
+      /* constraint */
+      c.strokeStyle=C.line; c.fillStyle=C.panel; rr(c,sx,74,150,62,3); c.fill(); c.stroke();
+      label(c,'FINAL INSPECTION',sx+12,96,C.paper,11);
+      if(inProc){ c.fillStyle=C.acc; c.fillRect(sx+12,104,12,20); }
+      c.strokeStyle=C.dim; c.strokeRect(sx+32,110,106,8);
+      var prog=inProc?Math.min(1,procT/svc):0;
+      c.fillStyle=C.acc; c.globalAlpha=.9; c.fillRect(sx+32,110,106*prog,8); c.globalAlpha=1;
+      /* completed, drifting off to the right */
+      for(var k2=0;k2<out.length;k2++){
+        var ox=sx+158+out[k2].x;
+        if(ox>W-12) continue;
+        c.globalAlpha=Math.max(0,1-out[k2].x/70); c.fillStyle=C.grn;
+        c.fillRect(ox,90,9,34);
+      }
+      c.globalAlpha=1;
+      /* readouts */
+      var avg=flow.length?flow.reduce(function(a,b){return a+b;},0)/flow.length/60:0;
+      if(simMin>240&&!this._w){this._w={m:simMin,d:done};}
+      var thr=this._w&&simMin>this._w.m?(done-this._w.d)/((simMin-this._w.m)/60):0;
+      put('s1_wip',fmt(wip,0)); put('s1_thr',fmt(thr,1));
+      put('s1_lt',fmt(avg,1)); put('s1_th',fmt(K/Math.max(1,R),1));
+      label(c,'Every block in the queue is lead time. None of it is throughput.',20,H-14,'#7E766C',10);
+      if(simMin>500){
+        var n=$('s1_note');
+        if(n) n.textContent='Throughput is holding near '+fmt(thr,1)+' joints an hour because the constraint sets it, not the queue. '+
+          'At a cap of '+fmt(K,0)+' the measured lead time is about '+fmt(avg,1)+' hours, against Little\u2019s Law\u2019s '+fmt(K/Math.max(1,R),1)+'. '+
+          'Drag the cap and only one of those two numbers moves.';
+      }
+    });
+  })();
+
+  /* ---------------- Chapter 2 : six stations against takt ---------------- */
+  (function(){
+    var s3=slider('s2_st3',null,2), takt=slider('s2_takt',null,2), buf=slider('s2_buf',null);
+    var base=[1.55,1.80,2.30,1.40,1.95,1.25];
+    var st=base.map(function(v){return {t:v,busy:false,p:0};});
+    var queues=[0,0,0,0,0,0], done=0, simMin=0;
+    makeSim('s2_c','s2_btn',function(c,W,H,dt,running){
+      var speed=40, T=takt(), B=buf(); st[2].t=s3();
+      if(dt>0){
+        var dm=dt*speed; simMin+=dm;
+        this._in=(this._in||0)+dm;
+        while(this._in>T){ this._in-=T; queues[0]+=1; }
+        for(var i=0;i<6;i++){
+          var sX=st[i];
+          if(sX.busy){ sX.p+=dm;
+            if(sX.p>=sX.t){
+              var nextOk=(i===5)||(queues[i+1]<B+1);
+              if(nextOk){ sX.busy=false; sX.p=0; if(i===5) done++; else queues[i+1]++; }
+            }
+          }
+          if(!sX.busy&&queues[i]>0){ queues[i]--; sX.busy=true; sX.p=0; }
+        }
+      }
+      var n=6, w=(W-100)/n, y=70;
+      for(var i2=0;i2<n;i2++){
+        var x=50+i2*w, sY=st[i2];
+        var over=sY.t>T;
+        c.strokeStyle=over?C.red:C.line; c.fillStyle=C.panel;
+        rr(c,x+8,y,w-30,62,3); c.fill(); c.stroke();
+        c.fillStyle=over?C.red:C.acc; c.globalAlpha=.8;
+        c.fillRect(x+16,y+44,(w-46)*(sY.busy?Math.min(1,sY.p/sY.t):0),6); c.globalAlpha=1;
+        c.strokeStyle=C.dim; c.strokeRect(x+16,y+44,w-46,6);
+        label(c,'S'+(i2+1),x+16,y+20,C.paper,11);
+        label(c,fmt(sY.t,2)+' min',x+16,y+36,over?C.red:C.mut,10);
+        if(sY.busy){ c.fillStyle=C.acc; c.fillRect(x+w-34,y+8,8,16); }
+        /* queue in front of the station */
+        var q=Math.min(queues[i2],8);
+        for(var j=0;j<q;j++){ c.fillStyle=C.steel; c.globalAlpha=.55; c.fillRect(x+8-10-j*7,y+20,5,22); }
+        c.globalAlpha=1;
+        if(queues[i2]>8) label(c,'+'+(queues[i2]-8),x-16,y+16,C.mut,9,'right');
+        if(i2<n-1){ c.strokeStyle=C.dim; c.beginPath(); c.moveTo(x+w-22,y+31); c.lineTo(x+w-6,y+31); c.stroke(); }
+      }
+      /* work content against takt: bars rise, takt is the ceiling */
+      var base=214, unit=44;
+      c.strokeStyle=C.dim; c.beginPath(); c.moveTo(50,base); c.lineTo(W-40,base); c.stroke();
+      for(var i3=0;i3<n;i3++){
+        var x3=50+i3*((W-100)/6), h3=Math.min(76,(st[i3].t/Math.max(T,0.1))*unit);
+        c.fillStyle=st[i3].t>T?C.red:C.steel; c.globalAlpha=.8;
+        c.fillRect(x3+16,base-h3,((W-100)/6)-46,h3); c.globalAlpha=1;
+      }
+      c.save(); c.strokeStyle=C.acc; c.lineWidth=1.4; c.setLineDash([5,4]);
+      c.beginPath(); c.moveTo(50,base-unit); c.lineTo(W-40,base-unit); c.stroke(); c.restore();
+      label(c,'TAKT '+fmt(T,2)+' MIN',W-40,base-unit-7,C.acc,10,'right');
+      var slow=0; for(var i4=1;i4<6;i4++) if(st[i4].t>st[slow].t) slow=i4;
+      var cyc=st[slow].t, rate=simMin>0?done/simMin:0;
+      put('s2_out',fmt(done,0)); put('s2_rate',fmt(rate>0?1/rate:0,2));
+      put('s2_bn','S'+(slow+1)); put('s2_vs',fmt(Math.min(200,(T/cyc)*100),0)+'%');
+      var nt=$('s2_note');
+      if(nt) nt.textContent = cyc>T
+        ? 'Station '+(slow+1)+' at '+fmt(cyc,2)+' min is above takt, so the line caps at '+fmt(60/cyc,1)+' joints an hour against a demand of '+fmt(60/T,1)+'. Queues build in front of it and every station after it starves. Adding people anywhere else changes nothing.'
+        : 'Every station is inside takt of '+fmt(T,2)+' min, so the line runs to demand and the constraint is S'+(slow+1)+' at '+fmt(cyc,2)+' min. Note how small the queues stay once nothing exceeds takt.';
+    });
+  })();
+
+  /* ---------------- Chapter 4 : the operator walking the cell ---------------- */
+  (function(){
+    function num(id,d){var e=$(id); if(!e) return d; var v=parseFloat(e.value); return isNaN(v)?d:v;}
+    var phase=0, pt=0, wait=0, lastCycle=0, cycT=0, done=0;
+    var mach=[{p:0,run:false},{p:0,run:false},{p:0,run:false}];
+    makeSim('s3_c','s3_btn',function(c,W,H,dt,running){
+      var auto=[num('c4_m1',95),num('c4_m2',70),num('c4_m3',50)];
+      var mn=num('c4_mn',15), walk=[num('c4_w1',6),num('c4_w2',5),num('c4_w3',8)], takt=num('c4_tk',120);
+      var speed=24;
+      var px=[0.18,0.5,0.82].map(function(f){return f*W;}), my=86;
+      if(dt>0){
+        var ds=dt*speed; cycT+=ds;
+        for(var i=0;i<3;i++) if(mach[i].run){ mach[i].p+=ds; if(mach[i].p>=auto[i]){ mach[i].run=false; mach[i].p=0; if(i===2) done++; } }
+        pt+=ds;
+        var seq=[{k:'load',m:0,d:mn},{k:'walk',m:0,d:walk[0]},{k:'load',m:1,d:mn},{k:'walk',m:1,d:walk[1]},
+                 {k:'load',m:2,d:mn},{k:'walk',m:2,d:walk[2]}];
+        var cur=seq[phase%6];
+        if(cur.k==='load'&&pt>=cur.d){ mach[cur.m].run=true; mach[cur.m].p=0; phase++; pt=0; }
+        else if(cur.k==='walk'&&pt>=cur.d){
+          var nxt=(cur.m+1)%3;
+          if(mach[nxt].run){ wait+=ds; }
+          else { phase++; pt=0; if(phase%6===0){ lastCycle=cycT; cycT=0; wait=0; } }
+        }
+      }
+      var seq2=[{k:'load',m:0},{k:'walk',m:0},{k:'load',m:1},{k:'walk',m:1},{k:'load',m:2},{k:'walk',m:2}];
+      var cur2=seq2[phase%6];
+      var nextM=(cur2.m+1)%3, waiting=(cur2.k==='walk'&&pt>=walk[cur2.m]&&mach[nextM].run);
+      /* machines */
+      for(var i2=0;i2<3;i2++){
+        var x=px[i2]-62;
+        c.strokeStyle=mach[i2].run?C.acc:C.line; c.fillStyle=C.panel;
+        rr(c,x,my-34,124,68,3); c.fill(); c.stroke();
+        label(c,['M1 CUT','M2 FACE','M3 GAUGE'][i2],x+12,my-14,C.paper,11);
+        label(c,fmt(auto[i2],0)+' s auto',x+12,my+2,C.mut,10);
+        c.strokeStyle=C.dim; c.strokeRect(x+12,my+12,100,6);
+        if(mach[i2].run){ c.fillStyle=C.acc; c.globalAlpha=.85; c.fillRect(x+12,my+12,100*Math.min(1,mach[i2].p/auto[i2]),6); c.globalAlpha=1; }
+      }
+      /* operator path */
+      var py=186;
+      c.strokeStyle=C.dim; c.setLineDash([4,5]);
+      c.beginPath(); c.moveTo(px[0],py); c.lineTo(px[2],py); c.stroke(); c.setLineDash([]);
+      var ox;
+      if(cur2.k==='load'){ ox=px[cur2.m]; }
+      else { var a=px[cur2.m], b=px[(cur2.m+1)%3], f=Math.min(1,pt/Math.max(0.1,walk[cur2.m])); ox=a+(b-a)*f; }
+      for(var i3=0;i3<3;i3++){ c.fillStyle=C.dim; c.beginPath(); c.arc(px[i3],py,4,0,6.3); c.fill(); }
+      c.fillStyle=waiting?C.red:C.acc;
+      c.beginPath(); c.arc(ox,py,9,0,6.3); c.fill();
+      c.strokeStyle=C.ink; c.lineWidth=2; c.beginPath(); c.arc(ox,py,9,0,6.3); c.stroke(); c.lineWidth=1;
+      var state=waiting?'WAITING':(cur2.k==='load'?'LOAD M'+(cur2.m+1):'WALK TO M'+(((cur2.m+1)%3)+1));
+      label(c,state,ox,py+26,waiting?C.red:C.acc,10,'center');
+      label(c,'TAKT '+fmt(takt,0)+' S',40,H-16,C.mut,10);
+      label(c,'Red means the operator is standing still because the machine is not finished.',W-40,H-16,'#7E766C',10,'right');
+      put('s3_state',state); put('s3_wait',fmt(wait,0));
+      put('s3_cyc',fmt(lastCycle,0)); put('s3_done',fmt(done,0));
+      var nt=$('s3_note');
+      if(nt&&lastCycle>0) nt.textContent = wait>0||lastCycle>Math.max.apply(null,auto)-1
+        ? 'The cell is repeating about every '+fmt(lastCycle,0)+' s against a takt of '+fmt(takt,0)+' s, and the operator is idle while the longest machine finishes. '+'That measured cycle is longer than the '+fmt(Math.max.apply(null,auto),0)+' s the hand calculation gives, because the machine only starts once loading is done. '+'This is the waiting waste the combination sheet exposes and the shift report does not.'
+        : 'The operator is now the pace-setter rather than the machines. Nothing is waiting, so the next improvement is somewhere other than this cell.';
+    });
+  })();
+
+  /* ---------------- Chapter 5 : push against pull ---------------- */
+  (function(){
+    var K=slider('s4_k',null), V=slider('s4_var',null), PR=slider('s4_push',null);
+    var push={wip:0,out:0,t:0}, pull={wip:0,out:0,t:0}, ct=0, cgap=1;
+    makeSim('s4_c','s4_btn',function(c,W,H,dt,running){
+      var speed=11;
+      if(dt>0){
+        var d=dt*speed;
+        push.t+=d; pull.t+=d; ct+=d;
+        var pg=100/PR();
+        while(push.t>pg){ push.t-=pg; push.wip++; }
+        while(pull.t>pg){ pull.t-=pg; if(pull.wip<K()) pull.wip++; }
+        if(ct>cgap){ ct=0; cgap=1*(1+(Math.random()-0.5)*2*(V()/100));
+          if(push.wip>0){push.wip--;push.out++;}
+          if(pull.wip>0){pull.wip--;pull.out++;}
+        }
+      }
+      function lane(y,title,wip,outn,capK,col){
+        label(c,title,46,y-30,C.mut,10);
+        c.strokeStyle=C.line; c.fillStyle=C.panel; rr(c,46,y-18,104,46,3); c.fill(); c.stroke();
+        label(c,'UPSTREAM',56,y+10,C.paper,10);
+        c.strokeStyle=C.line; c.fillStyle=C.panel; rr(c,W-166,y-18,120,46,3); c.fill(); c.stroke();
+        label(c,'CONSUMER',W-156,y+10,C.paper,10);
+        c.strokeStyle=C.dim; c.beginPath(); c.moveTo(150,y+5); c.lineTo(W-166,y+5); c.stroke();
+        var x0=164, bw=7, gp=2, maxFit=Math.floor((W-340)/(bw+gp));
+        var shown=Math.min(wip,maxFit);
+        for(var i=0;i<shown;i++){ c.fillStyle=col; c.globalAlpha=capK&&i>=capK?.3:.75;
+          c.fillRect(x0+i*(bw+gp),y-10,bw,28); }
+        c.globalAlpha=1;
+        if(wip>maxFit) label(c,'+'+(wip-maxFit),W-176,y+6,col,10,'right');
+        if(capK){ var cx=x0+capK*(bw+gp)-1; c.strokeStyle=C.acc; c.save(); c.setLineDash([3,3]);
+          c.beginPath(); c.moveTo(cx,y-16); c.lineTo(cx,y+24); c.stroke(); c.restore();
+          label(c,capK+' CARDS',cx+6,y-20,C.acc,9); }
+        label(c,fmt(wip,0)+' in the loop  \u00B7  '+fmt(outn,0)+' delivered',164,y+38,C.mut,10);
+      }
+      lane(60,'PUSH  \u00B7  upstream makes to its own schedule',push.wip,push.out,0,C.red);
+      lane(168,'PULL  \u00B7  upstream makes only against a card',pull.wip,pull.out,K(),C.grn);
+      put('s4_pw',fmt(push.wip,0)); put('s4_lw',fmt(pull.wip,0));
+      put('s4_pt',fmt(push.out,0)); put('s4_lt',fmt(pull.out,0));
+      var nt=$('s4_note'), diff=push.out-pull.out;
+      if(nt&&push.out>6) nt.textContent='Both lanes have delivered '+fmt(push.out,0)+' and '+fmt(pull.out,0)+' units, within '+fmt(Math.abs(diff),0)+' of each other, because the consumer sets throughput in both. '+
+        'Push is holding '+fmt(push.wip,0)+' units and still growing. Pull is held at '+fmt(K(),0)+'. The inventory difference is the entire benefit, and it costs no output.';
+    });
+  })();
+
+  /* ---------------- Chapter 6 : internal against external ---------------- */
+  (function(){
+    function num(id,d){var e=$(id); if(!e) return d; var v=parseFloat(e.value); return isNaN(v)?d:v;}
+    var t=0;
+    makeSim('s5_c','s5_btn',function(c,W,H,dt,running){
+      var before=num('c6_b',186), after=num('c6_a',64);
+      var ext=Math.max(0,before-after), total=before+30;
+      if(dt>0){ t+=dt*34; if(t>total+40) t=0; }
+      var x0=116, x1=W-26, span=x1-x0, px=function(m){ return x0+(m/total)*span; };
+      function barLabel(txt,bx,bw,by,col){
+        c.font='10px "IBM Plex Sans",sans-serif';
+        if(c.measureText(txt).width+16<bw){ label(c,txt,bx+8,by,col,10); }
+        else { label(c,txt,bx,by-22,C.mut,9); }
+      }
+      /* axis */
+      c.strokeStyle=C.line; c.beginPath(); c.moveTo(x0,H-46); c.lineTo(x1,H-46); c.stroke();
+      for(var m=0;m<=total;m+=60){
+        var tx=px(m); c.strokeStyle=C.dim; c.beginPath(); c.moveTo(tx,H-46); c.lineTo(tx,H-41); c.stroke();
+        label(c,m+'',tx,H-30,C.mut,9,'center');
+      }
+      label(c,'MINUTES',x1,H-30,C.mut,9,'right');
+      /* BEFORE */
+      label(c,'BEFORE',22,72,C.paper,11);
+      label(c,'stopped throughout',22,88,C.mut,9);
+      c.fillStyle=C.red; c.globalAlpha=.75; c.fillRect(px(0),56,px(before)-px(0),32); c.globalAlpha=1;
+      barLabel('INTERNAL  '+fmt(before,0)+' MIN',px(0),px(before)-px(0),77,'#17120A');
+      c.fillStyle=C.grn; c.globalAlpha=.3; c.fillRect(px(before),56,px(total)-px(before),32); c.globalAlpha=1;
+      label(c,'running',px(before)+7,77,C.grn,9);
+      /* AFTER */
+      label(c,'AFTER',22,160,C.paper,11);
+      label(c,'stops once, briefly',22,176,C.mut,9);
+      c.fillStyle=C.steel; c.globalAlpha=.45; c.fillRect(px(0),122,px(ext)-px(0),16); c.globalAlpha=1;
+      barLabel('EXTERNAL  '+fmt(ext,0)+' MIN  \u00B7  OFF THE MACHINE',px(0),px(ext)-px(0),134,'#17120A');
+      c.fillStyle=C.grn; c.globalAlpha=.3;
+      c.fillRect(px(0),144,px(ext)-px(0),32);
+      c.fillRect(px(ext+after),144,px(total)-px(ext+after),32); c.globalAlpha=1;
+      label(c,'running',px(0)+7,165,C.grn,9);
+      c.fillStyle=C.acc; c.globalAlpha=.9; c.fillRect(px(ext),144,px(ext+after)-px(ext),32); c.globalAlpha=1;
+      barLabel('INTERNAL  '+fmt(after,0),px(ext),px(ext+after)-px(ext),165,'#17120A');
+      /* playhead */
+      var hx=px(Math.min(t,total));
+      c.strokeStyle=C.paper; c.globalAlpha=.75; c.lineWidth=1;
+      c.beginPath(); c.moveTo(hx,46); c.lineTo(hx,H-46); c.stroke(); c.globalAlpha=1;
+      label(c,fmt(Math.min(t,total),0)+' min',hx,40,C.paper,10,'center');
+      label(c,'Green is saleable production. The lower lane keeps running through most of the changeover.',22,H-12,'#7E766C',10);
+      put('s5_b',fmt(before,0)); put('s5_a',fmt(after,0));
+      put('s5_sav',fmt(before-after,0));
+      put('s5_pc',before>0?fmt(((before-after)/before)*100,1)+'%':'0%');
+    });
+  })();
+})();
+</script>
+<script>
+/* 3D Asymmetric Funnel on the framework page */
+(function(){
+  var cv=document.getElementById('af3d'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'); if(!ctx) return;
+  var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NECK=0.075,RIN=0.64,ROUT=0.40,NH=0.06;
+  function r(x){var t;if(x<-NH){t=(-x-NH)/(1-NH);return NECK+(RIN-NECK)*Math.pow(t,1.55);}if(x>NH){t=(x-NH)/(1-NH);return NECK+(ROUT-NECK)*Math.pow(t,1.55);}return NECK;}
+  function dr(x){var h=0.002;return (r(x+h)-r(x-h))/(2*h);}
+  var GATES=[-1,-0.66,-0.33,-NH,NH,0.5,1];
+  var STAGES=[['G0','Concept',-0.84,1],['G1','Initiation',-0.5,-1],['G2','Planned',-0.2,1],['G3','Execution',0,-1],['G4','Transfer',0.28,1],['G5','Sustainment',0.76,-1]];
+  var NS=56,xs=[],k;for(k=0;k<=64;k++)xs.push(-1+2*k/64);
+  GATES.forEach(function(g){if(xs.indexOf(g)<0)xs.push(g);});xs.sort(function(a,b){return a-b;});
+  function hex(v,f){v=(v||'').trim();var m=/^#?([0-9a-f]{6})$/i.exec(v);if(!m)return f;var n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];}
+  var W=0,H=0,dpr=1,yaw=0.55,pitch=0.24,drag=null,offYaw=0,offPitch=0,t0=0,visible=true,raf=0;
+  function size(){var b=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height||W*0.7);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  function draw(time){
+    if(!W)size(); var cs=getComputedStyle(document.documentElement);
+    var gold=hex(cs.getPropertyValue('--accent'),[201,169,97]),steel=hex(cs.getPropertyValue('--steel'),[138,154,160]),paper=hex(cs.getPropertyValue('--paper'),[239,235,228]),muted=hex(cs.getPropertyValue('--muted'),[154,147,139]);
+    var a=yaw+offYaw+(REDUCED?0:0.2*Math.sin(time*0.00038)),b=pitch+offPitch;
+    var ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),S=W*0.345,cx=W*0.5,cy=H*0.5,D=6;
+    function rot(x,y,z){var x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*cb-z1*sb,z2=y*sb+z1*cb;return [x1,y2,z2];}
+    function proj(v){var f=D/(D-v[2]);return [cx+v[0]*f*S,cy-v[1]*f*S,v[2]];}
+    var L=(function(){var v=[-0.45,0.75,0.6],n=Math.hypot(v[0],v[1],v[2]);return [v[0]/n,v[1]/n,v[2]/n];})();
+    var P=[],N=[],i,j;
+    for(i=0;i<xs.length;i++){P.push([]);N.push([]);var x=xs[i],rr=r(x),d=dr(x);for(j=0;j<NS;j++){var th=2*Math.PI*j/NS,c=Math.cos(th),s2=Math.sin(th);P[i].push(proj(rot(x*1.0,rr*c,rr*s2)));var nn=rot(-d,c,s2),m=Math.hypot(nn[0],nn[1],nn[2]);N[i].push([nn[0]/m,nn[1]/m,nn[2]/m]);}}
+    var items=[];
+    for(i=0;i<xs.length-1;i++)for(j=0;j<NS;j++){var j2=(j+1)%NS,q=[P[i][j],P[i+1][j],P[i+1][j2],P[i][j2]];
+      var area=0;for(var e=0;e<4;e++){var p1=q[e],p2=q[(e+1)%4];area+=p1[0]*p2[1]-p2[0]*p1[1];}
+      var n0=N[i][j],n1=N[i+1][j2],nx=(n0[0]+n1[0])/2,ny=(n0[1]+n1[1])/2,nz=(n0[2]+n1[2])/2;
+      items.push({t:0,q:q,z:(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4,out:area>0,l:nx*L[0]+ny*L[1]+nz*L[2],x:(xs[i]+xs[i+1])/2});}
+    GATES.forEach(function(g){var gi=xs.indexOf(g);for(j=0;j<NS;j++){var a1=P[gi][j],a2=P[gi][(j+1)%NS];items.push({t:1,a:a1,b:a2,z:(a1[2]+a2[2])/2+0.004,g:g});}});
+    items.sort(function(u,v){return u.z-v.z;});
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';
+    items.forEach(function(it){
+      if(it.t===0){var c,k2;
+        if(it.out){k2=0.30+0.62*Math.max(0,it.l)+0.10*Math.pow(Math.max(0,it.l),12)*3;var mix=it.x<-NH?0:(it.x>NH?0.35:0.15);c=[gold[0]*(1-mix)+steel[0]*mix,gold[1]*(1-mix)+steel[1]*mix,gold[2]*(1-mix)+steel[2]*mix];}
+        else{k2=0.16+0.30*Math.abs(it.l);c=steel;}
+        var col='rgb('+Math.min(255,c[0]*k2|0)+','+Math.min(255,c[1]*k2|0)+','+Math.min(255,c[2]*k2|0)+')';
+        ctx.beginPath();ctx.moveTo(it.q[0][0],it.q[0][1]);for(var e=1;e<4;e++)ctx.lineTo(it.q[e][0],it.q[e][1]);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=0.7;ctx.stroke();
+      }else{var neck=Math.abs(it.g)===NH;ctx.beginPath();ctx.moveTo(it.a[0],it.a[1]);ctx.lineTo(it.b[0],it.b[1]);ctx.strokeStyle='rgba('+paper[0]+','+paper[1]+','+paper[2]+','+(neck?0.95:0.55)+')';ctx.lineWidth=neck?1.6:1;ctx.stroke();}
+    });
+    var fs=Math.max(10,Math.min(13,W*0.026));ctx.textAlign='center';ctx.textBaseline='middle';
+    STAGES.forEach(function(st){var x=st[2],up=st[3]>0,rr=r(x),y0=up?rr:-rr,pt=proj(rot(x,y0,0));var ly=up?H*0.07:H*0.93;
+      ctx.beginPath();ctx.moveTo(pt[0],pt[1]);ctx.lineTo(pt[0],up?ly+fs*1.3:ly-fs*1.3);ctx.strokeStyle='rgba('+muted[0]+','+muted[1]+','+muted[2]+',0.55)';ctx.lineWidth=1;ctx.stroke();
+      ctx.font='600 '+fs+'px "IBM Plex Sans",Helvetica,Arial,sans-serif';ctx.fillStyle='rgb('+gold.join(',')+')';ctx.fillText(st[0],pt[0],up?ly-fs*0.55:ly-fs*0.55);
+      ctx.font=(fs*0.92)+'px "IBM Plex Sans",Helvetica,Arial,sans-serif';ctx.fillStyle='rgb('+muted.join(',')+')';ctx.fillText(st[1],pt[0],ly+fs*0.6);});
+  }
+  function loop(time){raf=0;draw(time||0);if(!REDUCED&&visible&&!document.hidden)raf=requestAnimationFrame(loop);}
+  function kick(){if(!raf)raf=requestAnimationFrame(loop);}
+  window.addEventListener('resize',function(){size();kick();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible){size();kick();}}).observe(cv);}
+  document.addEventListener('visibilitychange',kick);window.addEventListener('hashchange',function(){setTimeout(function(){size();kick();},30);});
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,a:offYaw,b:offPitch};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;offYaw=Math.max(-1.1,Math.min(0.5,drag.a+(e.clientX-drag.x)*0.01));offPitch=Math.max(-0.9,Math.min(0.9,drag.b-(e.clientY-drag.y)*0.006));if(REDUCED||!visible)draw(performance.now());});
+  function end(){drag=null;} cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  size();kick();
+})();
+</script>
+<script>
+/* 3D POST AT LAB steps on the framework page. Still unless dragged. */
+(function(){
+  var cv=document.getElementById('pal3d'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d'); if(!ctx) return;
+  function hex(v,f){v=(v||'').trim();var m=/^#?([0-9a-f]{6})$/i.exec(v);if(!m)return f;var n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];}
+  var STEPS=[{n:'POST',sub:'Trusted',h:0.30,L:['P','O','S','T']},{n:'AT',sub:'Worth tracking',h:0.58,L:['A','T']},{n:'LAB',sub:'Put to use',h:0.86,L:['L','A','B']}];
+  var SW=0.94,GAP=0.10,DZ=0.62,CS=0.17,CG=0.055;
+  var boxes=[];
+  STEPS.forEach(function(st,i){var x0=-1.52+i*(SW+GAP),x1=x0+SW;st.x0=x0;st.x1=x1;
+    boxes.push({b:[x0,x1,0,st.h,-DZ/2,DZ/2],k:'step',i:i});
+    var n=st.L.length,tw=n*CS+(n-1)*CG,cx0=(x0+x1)/2-tw/2;
+    st.L.forEach(function(ch,j){var c0=cx0+j*(CS+CG);boxes.push({b:[c0,c0+CS,st.h,st.h+CS,-CS/2,CS/2],k:'cube',i:i,ch:ch});});});
+  var W=0,H=0,dpr=1,yaw=-0.30,pitch=0.42,drag=null,raf=0;
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height||W*0.7);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  function draw(){
+    raf=0; if(cv.offsetParent===null) return; size();
+    var cs=getComputedStyle(document.documentElement);
+    var gold=hex(cs.getPropertyValue('--accent'),[201,169,97]),steel=hex(cs.getPropertyValue('--steel'),[138,154,160]),paper=hex(cs.getPropertyValue('--paper'),[239,235,228]),muted=hex(cs.getPropertyValue('--muted'),[154,147,139]),ink=hex(cs.getPropertyValue('--ink'),[19,17,16]);
+    var ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch),D=30;
+    function rot(x,y,z){y-=0.45;var x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*cb-z1*sb,z2=y*sb+z1*cb;return [x1,y2,z2];}
+    function pr0(v){var f=D/(D-v[2]);return [v[0]*f,v[1]*f,v[2]];}
+    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+    boxes.forEach(function(bx){var b=bx.b;[0,1].forEach(function(i){[2,3].forEach(function(j){[4,5].forEach(function(k){var q=pr0(rot(b[i],b[j],b[k]));mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});});});});
+    var fs=Math.max(10,Math.min(14,W*0.03)),padB=fs*3.4,padT=fs*0.8,padX=fs*0.8;
+    var S=Math.min((W-2*padX)/(mxx-mnx),(H-padB-padT)/(mxy-mny)),cx=W/2-S*(mnx+mxx)/2,cy=padT+S*mxy+Math.max(0,(H-padB-padT-S*(mxy-mny))/2);
+    function proj(v){var q=pr0(v);return [cx+q[0]*S,cy-q[1]*S,q[2]];}
+    var Lt=[-0.35,0.8,0.5],ln=Math.hypot(Lt[0],Lt[1],Lt[2]);Lt=[Lt[0]/ln,Lt[1]/ln,Lt[2]/ln];
+    function center(bx){var b=bx.b;return rot((b[0]+b[1])/2,(b[2]+b[3])/2,(b[4]+b[5])/2)[2];}
+    function stepBox(i){return boxes.filter(function(x){return x.k==='step'&&x.i===i;})[0];}
+    var order=STEPS.map(function(st,i){return i;}).sort(function(u,v){return center(stepBox(u))-center(stepBox(v));});
+    var seq=[];order.forEach(function(i){seq.push(stepBox(i));
+      boxes.filter(function(x){return x.k==='cube'&&x.i===i;}).sort(function(u,v){return center(u)-center(v);}).forEach(function(x){seq.push(x);});});
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle';
+    seq.forEach(function(bx){var b=bx.b,X=[b[0],b[1]],Y=[b[2],b[3]],Z=[b[4],b[5]];
+      function V(i,j,k){return [X[i],Y[j],Z[k]];}
+      var F=[[[V(1,0,0),V(1,1,0),V(1,1,1),V(1,0,1)],[1,0,0]],[[V(0,0,1),V(0,1,1),V(0,1,0),V(0,0,0)],[-1,0,0]],
+             [[V(0,1,0),V(0,1,1),V(1,1,1),V(1,1,0)],[0,1,0]],[[V(0,0,0),V(1,0,0),V(1,0,1),V(0,0,1)],[0,-1,0]],
+             [[V(0,0,1),V(1,0,1),V(1,1,1),V(0,1,1)],[0,0,1]],[[V(1,0,0),V(0,0,0),V(0,1,0),V(1,1,0)],[0,0,-1]]];
+      F.forEach(function(f){var nx=f[1][0],ny=f[1][1],nz=f[1][2],n1=-nx*sa+nz*ca,nz2=ny*sb+n1*cb;
+        if(nz2<=0.001) return;
+        var q=f[0].map(function(v){return proj(rot(v[0],v[1],v[2]));});
+        var l=nx*Lt[0]+ny*Lt[1]+nz*Lt[2],base,k;
+        if(bx.k==='cube'){base=gold;k=0.42+0.55*Math.max(0,l);}
+        else{var mix=[0.0,0.12,0.24][bx.i];base=[steel[0]*(1-mix)+gold[0]*mix,steel[1]*(1-mix)+gold[1]*mix,steel[2]*(1-mix)+gold[2]*mix];k=0.24+0.42*Math.max(0,l);}
+        var col='rgb('+Math.min(255,base[0]*k|0)+','+Math.min(255,base[1]*k|0)+','+Math.min(255,base[2]*k|0)+')';
+        ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(var e=1;e<4;e++)ctx.lineTo(q[e][0],q[e][1]);ctx.closePath();
+        ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba('+paper.join(',')+','+(bx.k==='cube'?0.35:0.18)+')';ctx.lineWidth=0.8;ctx.stroke();
+        if(bx.k==='cube'&&nz===1){var c0=proj(rot((b[0]+b[1])/2,(b[2]+b[3])/2,b[5]));
+          ctx.font='700 '+(fs*0.95)+'px "IBM Plex Sans",Helvetica,Arial,sans-serif';ctx.fillStyle='rgb('+ink.join(',')+')';ctx.fillText(bx.ch,c0[0],c0[1]);}
+      });
+    });
+    STEPS.forEach(function(st){var p=proj(rot((st.x0+st.x1)/2,0,DZ/2));var y=Math.min(H-fs*1.9,p[1]+fs*1.3);
+      ctx.font='600 '+fs+'px "IBM Plex Sans",Helvetica,Arial,sans-serif';ctx.fillStyle='rgb('+gold.join(',')+')';ctx.fillText(st.n,p[0],y);
+      ctx.font=(fs*0.9)+'px "IBM Plex Sans",Helvetica,Arial,sans-serif';ctx.fillStyle='rgb('+muted.join(',')+')';ctx.fillText(st.sub,p[0],y+fs*1.15);});
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(draw);}
+  window.addEventListener('resize',kick);window.addEventListener('hashchange',function(){setTimeout(kick,30);});
+  document.addEventListener('visibilitychange',kick);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)kick();}).observe(cv);}
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;yaw=Math.max(-1.2,Math.min(1.2,drag.a+(e.clientX-drag.x)*0.01));pitch=Math.max(0.05,Math.min(1.1,drag.b+(e.clientY-drag.y)*0.006));kick();});
+  function end(){drag=null;}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  kick();
+})();
+</script>
+</body>
+</html>
