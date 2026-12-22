@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pull systems, kanban sizing and heijunka. | Praise Koobee</title>
-<meta name="description" content="Push against pull in mechanical terms, four card types and when each applies, the sizing formula with its sensitivities derived, and why SMED is…">
+<title>Pull, kanban and heijunka, sized, levelled and simulated. | Praise Koobee</title>
+<meta name="description" content="Pull systems from what triggers production to kanban sizing, pitch and levelled sequences, with a push against pull simulator, a changeover planner, five manufacturing cases, twelve activities and a final capstone.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-sensei/pull-kanban-and-heijunka/">
@@ -15,12 +15,12 @@
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pull systems, kanban sizing and heijunka. | Praise Koobee">
-<meta property="og:description" content="Push against pull in mechanical terms, four card types and when each applies, the sizing formula with its sensitivities derived, and why SMED is…">
+<meta property="og:title" content="Pull, kanban and heijunka, sized, levelled and simulated. | Praise Koobee">
+<meta property="og:description" content="Pull systems from what triggers production to kanban sizing, pitch and levelled sequences, with a push against pull simulator, a changeover planner, five manufacturing cases, twelve activities and a final capstone.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Pull systems, kanban sizing and heijunka. | Praise Koobee">
-<meta name="twitter:description" content="Push against pull in mechanical terms, four card types and when each applies, the sizing formula with its sensitivities derived, and why SMED is…">
+<meta name="twitter:title" content="Pull, kanban and heijunka, sized, levelled and simulated. | Praise Koobee">
+<meta name="twitter:description" content="Pull systems from what triggers production to kanban sizing, pitch and levelled sequences, with a push against pull simulator, a changeover planner, five manufacturing cases, twelve activities and a final capstone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131110'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%23C9A961' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,8 @@ img{max-width:100%}
 .ac-bars em{font-style:normal;position:absolute;left:-3px;right:-3px;border-top:1px dashed var(--ink)}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Pull systems, kanban sizing and heijunka."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Pull, kanban and heijunka, sized, levelled and simulated."}]}</script>
+<link rel="stylesheet" href="ls/ls.css">
 </head>
 <body data-route="ls-5">
 <style>
@@ -673,318 +674,14 @@ footer{padding:72px 0 40px}
 <article class="page" id="view-ls-5">
   <div class="wrap">
     <a class="back" href="/lean-sensei/">&larr; Lean Sensei</a>
-    <div class="page-head">
-      <p class="eyebrow">Lean Sensei &middot; Chapter five</p>
-      <h1>Pull systems, kanban sizing <em>and heijunka.</em></h1>
-      <p class="standfirst">Push against pull in mechanical terms, four card types and when each applies, the sizing formula with its sensitivities derived, and why SMED is mathematically required before mixed-model levelling is possible at all.</p>
-    </div>
-    <div class="doc">
-      <div class="prose">
-        <div class="ch-nav">
-          <a href="/lean-sensei/eight-wastes-and-flow/">01</a><a href="/lean-sensei/value-stream-mapping/">02</a><a href="/lean-sensei/5s-visual-management/">03</a><a href="/lean-sensei/standard-work/">04</a><a class="cur" href="/lean-sensei/pull-kanban-and-heijunka/">05</a><a href="/lean-sensei/kaizen-and-sustainment/">06</a><a href="/lean-sensei/oee-ooe-and-teep/">07</a>
-        </div>
-
-        <p class="sec">Section A &middot; Theoretical and engineering deep dive</p>
-
-        <h2>Push MRP against pull replenishment</h2>
-        <p>The difference is not philosophical. It is a difference in what triggers production.</p>
-        <p>In <strong>push</strong>, the trigger is a forecast. MRP explodes a demand plan against lead-time offsets and releases work orders to each process independently. Every process is told what to make and when, based on what the system believes the downstream will need. The system is always working from a prediction, and the prediction is always slightly wrong, so the error accumulates as inventory at every interface.</p>
-        <p>In <strong>pull</strong>, the trigger is consumption. Nothing is made until something is taken. The signal is a fact rather than a forecast, and it originates at the point of actual use rather than in a planning run.</p>
-        <p>The mechanical consequence is that a push system's inventory is set by forecast error and lead-time offsets, both of which are invisible on the floor. A pull system's inventory is set by the number of cards, which is a decision you make deliberately and can see. That visibility is the entire reason pull is manageable and push is not.</p>
-        <p>MRP is not thereby useless. It remains the right tool for long-lead procurement, capacity planning and material commitment. What it should not do is schedule the floor at more than one point.</p>
-
-        <h2>Supermarkets against FIFO lanes</h2>
-        <p>Both decouple two processes. They are not interchangeable and choosing wrongly is a common and expensive error.</p>
-        <p>A <strong>supermarket</strong> holds a defined quantity of every part number the downstream might pull, and the downstream chooses. Use it when the downstream's sequence is unpredictable, when there are many variants, or when the upstream's changeover makes producing to order impossible. The cost is that you are holding stock of every variant.</p>
-        <p>A <strong>FIFO lane</strong> holds a sequence, not a selection. First in, first out, with a maximum. The downstream takes whatever is next; it cannot choose. Use it when the downstream consumes in the same sequence the upstream produces, and when you want the two processes coupled rather than decoupled.</p>
-        <p>The critical property of a FIFO lane is the <strong>stopping rule</strong>: when the lane is full, the upstream process stops. That rule is the control. It is also the first thing removed under schedule pressure, at which point the lane becomes a queue and you are back in push with extra paint on the floor.</p>
-        <p>Rule of thumb: supermarket where variety is high and sequence is unpredictable; FIFO where sequence is shared and you want the stopping rule to transmit.</p>
-
-        <h2>Four card types</h2>
-        <p><strong>Withdrawal, or conveyance, kanban.</strong> Authorizes movement only. Travels with the empty container to the supermarket and returns with a full one. It never authorizes anyone to make anything.</p>
-        <p><strong>Production kanban.</strong> Authorizes making. Arrives at the producing process and specifies: replace what was taken, this quantity, this part, now.</p>
-        <p><strong>Signal kanban.</strong> A triangular marker placed at a trigger point in a stack, used where the producing process must run in batches because changeover is long. Stamping, rolling and slitting are the classic cases. When consumption reaches the triangle, a batch is authorized. The triangle position is the reorder point and the batch size is a separate decision, which is why signal kanban is really a two-parameter system wearing one card.</p>
-        <p><strong>Two-bin.</strong> The simplest and most robust: two containers, consume from one, and when it empties it goes for replenishment while you consume the second. No cards, no counting, no system transaction. For fasteners, consumables and low-value high-use items it outperforms anything more sophisticated, and plants persistently over-engineer this.</p>
-        <p>Collapsing withdrawal and production into one card, which plants do routinely to simplify, destroys the ability to decouple movement from production. The milk run can then no longer run on a fixed interval independent of the production schedule, and your water spider has quietly become a scheduler.</p>
-
-        <h2>Toyota's six rules, and why they are not guidance</h2>
-        <ol>
-          <li>The downstream process withdraws only what the card permits, in the quantity stated.</li>
-          <li>The upstream process produces only what was withdrawn, in the sequence the cards arrived.</li>
-          <li>Nothing is produced or moved without a card.</li>
-          <li>A card is always attached to the physical material.</li>
-          <li>Defective material is never passed forward.</li>
-          <li>The number of cards is reduced over time, deliberately.</li>
-        </ol>
-        <p>These are not best practices, they are the conditions under which the system functions. Break rule three "just this once, to keep the machine busy" and the loop no longer reflects actual demand, so every downstream calculation based on it is now wrong.</p>
-        <p>Rule six is the one almost everyone forgets, and it is the one that makes kanban an improvement system rather than merely an inventory system. The card count is not set once and maintained. You remove a card deliberately, the loop tightens, and something breaks: a changeover that was tolerable at twelve cards is intolerable at ten. That breakage is the point. It is the river and rocks model of Chapter 1 applied with a card instead of a water level, and it is how a pull system tells you which bottleneck to attack next.</p>
-
-        <h2>Heijunka: levelling volume and mix</h2>
-        <p>Levelling <strong>volume</strong> means producing roughly the same quantity every interval instead of chasing the order book. It is the easier half and it delivers perhaps a third of the benefit.</p>
-        <p>Levelling <strong>mix</strong> means distributing variants evenly within the interval. A line running A A A A B B C has batched the mix. The same line running A B A C A B A has levelled it. The second produces a nearly flat demand signal upstream; the first produces a lumpy one.</p>
-        <p>That lumpiness is the origin of the <strong>bullwhip effect</strong>. Each stage upstream sees its customer's batched orders, adds its own safety margin, and batches its own replenishment. Amplitude grows at every stage. By the time the signal reaches the melt shop or the coil supplier, a modest variation at the customer has become a severe one, and everyone in between is holding inventory to absorb a variability that the system itself manufactured.</p>
-        <p>Levelling mix at the pacemaker damps that amplification at source. It is the single most effective action available for reducing finished-goods buffers and smoothing upstream mill demand, and it is why heijunka is worth the difficulty.</p>
-
-        <h3>Why SMED is mathematically required</h3>
-        <p>Mixed-model sequencing multiplies changeovers. That is not a side effect, it is the mechanism.</p>
-        <p>Take a line with 430 available minutes and three products. Batched as A A A A B B C, you incur two changeovers. Levelled as A B A C A B A, you incur six. At a 95 minute changeover, six changeovers consume 570 minutes against 430 available. The arithmetic does not close, and no amount of commitment will make it close.</p>
-        <p>Reduce changeover to 12 minutes and six changeovers consume 72 minutes, leaving 358 for production. Now levelling is possible.</p>
-        <p>So the dependency is strict and one-directional. You either reduce setup time or you do not level mix. Most plants claiming to run heijunka are levelling volume only, and have not noticed the distinction.</p>
-
-        <h2>The water spider</h2>
-        <p>The mizusumashi runs a fixed route at a fixed interval, usually the pitch. Not on call. Not when a rack looks low. Not when someone radios.</p>
-        <p>The purpose is decoupling: value-adding operators never leave their cells. Every minute an operator spends fetching is a minute off the constraint, and the fetch is unplanned, so it also injects variability into a cycle you have just spent a chapter standardizing.</p>
-        <p>The water spider needs standard work of their own, as rigorous as any operator's: route sequence, stop points, what is dropped and collected at each, the time the route takes, and what to do when something is missing. A route without standard work degrades into a shuttle service within a fortnight.</p>
-        <p>The fixed interval is what makes the system predictable, and it is always the first thing abandoned under pressure. Once the route becomes responsive, the water spider is an expediter with a tugger, operators resume fetching things themselves when they cannot wait, and the loop sizes you calculated no longer describe anything real.</p>
-
-        <p class="sec">Section B &middot; Heavy industry applications</p>
-
-        <h3>Steel coil slitting supermarkets</h3>
-        <p>Slitting changeover is long and the downstream mix is unpredictable, which is the textbook case for a supermarket rather than a FIFO lane. Hold a defined quantity of each width, replenish on production kanban, and size the loop per width rather than in aggregate. The common error is a single aggregate loop, which hides the fact that two widths are driving nearly all the stock while the rest turn over steadily.</p>
-
-        <h3>Pipe coupling replenishment loops</h3>
-        <p>High part-number count, modest unit value, steady consumption. Two-bin is usually correct here and plants usually implement cards instead. Where a coupling is used every cycle, the bins belong inside the strike zone at the threading cell, replenished by the water spider on the pitch, with no transaction and no counting by the operator.</p>
-
-        <h3>High-mix switchgear and enclosure assembly</h3>
-        <p>Low volume, very high variety, long assembly cycles. Supermarkets for common components, kitted delivery for the variant-specific parts, and a FIFO lane into final test where the sequence is shared. This is the environment where water spider standard work matters most, because an assembler who leaves a part-built enclosure to fetch a component loses both the walk and the re-orientation when he returns.</p>
-
-        <h3>Multi-bay forklift and tugger milk runs</h3>
-        <p>In a plant with several bays the milk run is a timetable, not a taxi service. Published route, published times, fixed stops. The test of whether yours is real: ask an operator what time the next delivery arrives. If he can answer to the minute, you have a milk run. If he says "when I call", you have a taxi.</p>
-
-        <p class="sec">Section C &middot; Quantitative models and worked calculations</p>
-
-        <h3>The sizing formula, derived</h3>
-        <p>The loop must cover the quantity consumed during replenishment, plus a margin for variability, expressed in containers.</p>
-        <p>Demand during lead time is <strong>D &times; L</strong>. Add a safety factor &alpha; as a proportion: <strong>D &times; L &times; (1 + &alpha;)</strong>. Divide by container quantity C to convert units into cards. Round up, always, because a fraction of a card does not exist and rounding down starves the loop.</p>
-
-        <div class="calc">
-          <h4>Base case &middot; coupling supermarket feeding the threading line</h4>
-          <table>
-            <tr><td>D &middot; daily demand</td><td>480 units</td></tr>
-            <tr><td>L &middot; replenishment lead time</td><td>0.5 day</td></tr>
-            <tr><td>&alpha; &middot; safety factor</td><td>0.20</td></tr>
-            <tr><td>C &middot; container quantity</td><td>24 units</td></tr>
-            <tr><td>Units in the loop</td><td>288</td></tr>
-            <tr class="tot"><td>K &middot; number of cards</td><td>12</td></tr>
-          </table>
-          <span class="eq">K = [D &times; L &times; (1 + &alpha;)] &divide; C = [480 &times; 0.5 &times; 1.2] &divide; 24 = 288 &divide; 24 = 12</span>
-        </div>
-
-        <h3>Sensitivity 1 &mdash; halving lead time with SMED</h3>
-        <div class="calc">
-          <table>
-            <tr><td>L reduced from 0.5 to 0.25 day</td><td>&nbsp;</td></tr>
-            <tr><td>Units in the loop</td><td>144</td></tr>
-            <tr class="tot"><td>K</td><td>6 cards</td></tr>
-          </table>
-          <span class="eq">K = [480 &times; 0.25 &times; 1.2] &divide; 24 = 144 &divide; 24 = 6</span>
-          <span class="eq">System WIP halves: 288 &rarr; 144 units. Demand did not change. Nothing was negotiated with the customer.</span>
-        </div>
-
-        <h3>Sensitivity 2 &mdash; halving container size</h3>
-        <div class="calc">
-          <table>
-            <tr><td>C reduced from 24 to 12 units, L back at 0.5 day</td><td>&nbsp;</td></tr>
-            <tr><td>Units in the loop</td><td>288</td></tr>
-            <tr><td>K calculated</td><td>24 cards</td></tr>
-            <tr class="tot"><td>Maximum WIP held</td><td>288 units</td></tr>
-          </table>
-          <span class="eq">K = [480 &times; 0.5 &times; 1.2] &divide; 12 = 24 cards &times; 12 units = 288 units</span>
-          <span class="eq">Card count doubles, units in the loop are unchanged, but flow granularity doubles and the loop now responds in half-size increments.</span>
-        </div>
-
-        <h3>Sensitivity 3 &mdash; the trap: larger containers</h3>
-        <div class="calc">
-          <table>
-            <tr><td>C increased from 24 to 40 units</td><td>&nbsp;</td></tr>
-            <tr><td>K calculated</td><td>7.2</td></tr>
-            <tr><td>K after rounding up</td><td>8 cards</td></tr>
-            <tr class="tot"><td>Maximum WIP held</td><td>320 units</td></tr>
-          </table>
-          <span class="eq">8 &times; 40 = 320 units against the base case's 12 &times; 24 = 288. Fewer cards, more stock.</span>
-        </div>
-
-        <div class="calcx">
-  <h4>Work it yourself &middot; kanban loop sizing</h4>
-  <p class="cx-sub">Halve the lead time, then halve the container, then double it. The card count and the stock do not move together.</p>
-  <div class="cx-grid">
-    <div class="cx-f"><label for="c5_d">D &middot; daily demand, units</label><input type="number" id="c5_d" value="480" step="10" min="1"></div><div class="cx-f"><label for="c5_l">L &middot; lead time, days</label><input type="number" id="c5_l" value="0.5" step="0.05" min="0"></div><div class="cx-f"><label for="c5_a">&alpha; &middot; safety factor</label><input type="number" id="c5_a" value="0.20" step="0.05" min="0"></div><div class="cx-f"><label for="c5_c">C &middot; container qty</label><input type="number" id="c5_c" value="24" step="1" min="1"></div>
-    <div class="cx-f"><label for="c5_tk">Takt, min</label><input type="number" id="c5_tk" value="2.0" step="0.1" min="0"></div><div class="cx-f"><label for="c5_po">Pack-out qty</label><input type="number" id="c5_po" value="24" step="1" min="1"></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi alt"><b id="c5_u">288</b><span>Units in the loop</span></div><div class="cx-kpi"><b id="c5_k">12</b><span>Cards, rounded up</span></div><div class="cx-kpi"><b id="c5_max">288</b><span>Max WIP held, units</span></div><div class="cx-kpi alt"><b id="c5_cov">0.60</b><span>Days of cover</span></div>
-  </div>
-  <div class="cx-res" style="margin-top:1px">
-    <div class="cx-kpi"><b id="c5_pi">48</b><span>Pitch interval, min</span></div><div class="cx-kpi alt"><b id="c5_pd">9.0</b><span>Pitches per 430 min shift</span></div><div class="cx-kpi alt"><b id="c5_vs">0%</b><span>Stock against 12-card base</span></div><div class="cx-kpi alt"><b id="c5_fr">0.0</b><span>Fractional cards rounded up</span></div>
-  </div>
-  <div class="cx-track"><div class="lbl"><span>Units held against the 288-unit base case</span><span id="c5_sp">100%</span></div><div class="cx-rail"><div class="cx-fill" id="c5_bar" style="width:50%"></div></div></div>
-  <p class="cx-note" id="c5_note"></p>
-</div>
-
-        <div class="simx">
-  <div class="sim-head"><h4>Push against pull, side by side</h4><button class="sim-btn" id="s4_btn" type="button">Pause</button></div>
-  <p class="cx-sub">Same demand, same consumer, same variability. The only difference is whether the upstream needs a card. Watch the two inventories separate.</p>
-  <canvas class="sim-canvas" id="s4_c" height="250"></canvas>
-  <div class="sim-ctl">
-    <div class="sim-s"><label for="s4_k">Kanban cards on the pull lane <b id="s4_k_v">8</b></label><input type="range" id="s4_k" min="2" max="24" value="8" step="1"></div><div class="sim-s"><label for="s4_var">Consumer variability <b id="s4_var_v">40</b></label><input type="range" id="s4_var" min="0" max="80" value="40" step="5"></div><div class="sim-s"><label for="s4_push">Push release rate <b id="s4_push_v">125</b></label><input type="range" id="s4_push" min="80" max="160" value="125" step="5"></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi"><b id="s4_pw">0</b><span>Push WIP, units</span></div><div class="cx-kpi"><b id="s4_lw">0</b><span>Pull WIP, units</span></div><div class="cx-kpi alt"><b id="s4_pt">0</b><span>Push delivered</span></div><div class="cx-kpi alt"><b id="s4_lt">0</b><span>Pull delivered</span></div>
-  </div>
-  <p class="cx-note" id="s4_note"></p>
-</div>
-
-        <p>Read the three together, because together they are the lesson. Inventory in a pull loop is driven by <strong>replenishment lead time</strong> and <strong>container size</strong>, not by demand. Demand sets the rate; those two set the stock.</p>
-        <p>Halving lead time halves system WIP outright, which is the strongest argument for SMED that exists and the one rarely made. Halving container size does not reduce total units but doubles responsiveness. Increasing container size reduces handling and card count while quietly raising stock, which is why the "fewer crane trips" proposal needs the arithmetic run before it is agreed.</p>
-
-        <h3>Heijunka pitch and a levelled sequence</h3>
-        <div class="calc">
-          <table>
-            <tr><td>Takt time</td><td>2.0 min</td></tr>
-            <tr><td>Pack-out quantity</td><td>24 units</td></tr>
-            <tr class="tot"><td>Pitch interval</td><td>48 min</td></tr>
-          </table>
-          <span class="eq">Pitch = Takt Time &times; Pack-Out Quantity = 2.0 &times; 24 = 48 min</span>
-        </div>
-        <p>Pitch is the real gift of the heijunka box. It converts a shift-length feedback loop into a 48 minute one. A line that discovers it is behind at handover has lost the shift. A line that discovers it at the second pitch has six hours to recover.</p>
-
-        <div class="calc">
-          <h4>Building the levelled sequence</h4>
-          <table>
-            <tr><td>Daily demand &middot; A heavy wall</td><td>240 units</td></tr>
-            <tr><td>Daily demand &middot; B light wall</td><td>160 units</td></tr>
-            <tr><td>Daily demand &middot; C coated</td><td>80 units</td></tr>
-            <tr><td>Ratio A : B : C</td><td>3 : 2 : 1</td></tr>
-            <tr class="tot"><td>Repeating sequence</td><td>A &middot; B &middot; A &middot; C &middot; A &middot; B</td></tr>
-          </table>
-          <span class="eq">Six pitches of 48 min = 288 min, repeating. Mix is distributed rather than batched, so upstream sees a flat signal.</span>
-        </div>
-
-        <p class="sec">Section D &middot; Visual diagrams and templates</p>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 290" role="img" aria-label="Dual card kanban loop showing physical material flow and card information flow">
-            <rect width="760" height="290" fill="none"/>
-            <g fill="#221F1D" stroke="#5A5248" stroke-width="1">
-              <rect x="50" y="100" width="150" height="70"/><rect x="305" y="100" width="150" height="70"/><rect x="560" y="100" width="150" height="70"/>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#EFEBE4" text-anchor="middle">
-              <text x="125" y="130">COUPLING</text><text x="125" y="148">PRODUCTION</text>
-              <text x="380" y="130">SUPERMARKET</text><text x="380" y="148">12 cards &middot; 288 units</text>
-              <text x="635" y="130">THREADING</text><text x="635" y="148">LINE</text>
-            </g>
-            <g stroke="#8A9AA0" stroke-width="1.6" fill="none"><path d="M200 122 H305"/><path d="M455 122 H560"/></g>
-            <g fill="#8A9AA0"><path d="M298 118 l10 4 -10 4Z"/><path d="M553 118 l10 4 -10 4Z"/></g>
-            <text x="252" y="112" fill="#8A9AA0" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">material</text>
-            <text x="507" y="112" fill="#8A9AA0" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">material</text>
-            <g stroke="#C9A961" stroke-width="1.4" fill="none" stroke-dasharray="5 4"><path d="M560 214 H455 M305 214 H200"/></g>
-            <g fill="#C9A961"><path d="M462 210 l-10 4 10 4Z"/><path d="M207 210 l-10 4 10 4Z"/></g>
-            <g stroke="#C9A961" stroke-width="1.4" fill="none" stroke-dasharray="5 4"><path d="M560 192 V214"/><path d="M455 192 V214"/><path d="M305 192 V214"/><path d="M200 192 V214"/></g>
-            <g stroke="#C9A961" stroke-width="1" fill="none"><path d="M560 170 V192"/><path d="M455 170 V192"/><path d="M305 170 V192"/><path d="M200 170 V192"/></g>
-            <text x="507" y="236" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">withdrawal kanban &middot; authorizes movement only</text>
-            <text x="252" y="236" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">production kanban &middot; authorizes making only</text>
-            <text x="380" y="268" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">Merge these two cards and the milk run becomes a scheduler.</text>
-          </svg>
-          <figcaption>Figure 5.1 — Two loops, two authorities. Merging them is the most common way a pull system reverts to push without anyone deciding to.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 250" role="img" aria-label="Heijunka box with time pitch columns and product family rows">
-            <rect width="760" height="250" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="46" y="42">PRODUCT</text>
-              <text x="152" y="42">06:00</text><text x="242" y="42">06:48</text><text x="332" y="42">07:36</text><text x="422" y="42">08:24</text><text x="512" y="42">09:12</text><text x="602" y="42">10:00</text>
-            </g>
-            <g stroke="#2E2A27" fill="none" stroke-width="1">
-              <rect x="140" y="52" width="80" height="44"/><rect x="230" y="52" width="80" height="44"/><rect x="320" y="52" width="80" height="44"/><rect x="410" y="52" width="80" height="44"/><rect x="500" y="52" width="80" height="44"/><rect x="590" y="52" width="80" height="44"/>
-              <rect x="140" y="104" width="80" height="44"/><rect x="230" y="104" width="80" height="44"/><rect x="320" y="104" width="80" height="44"/><rect x="410" y="104" width="80" height="44"/><rect x="500" y="104" width="80" height="44"/><rect x="590" y="104" width="80" height="44"/>
-              <rect x="140" y="156" width="80" height="44"/><rect x="230" y="156" width="80" height="44"/><rect x="320" y="156" width="80" height="44"/><rect x="410" y="156" width="80" height="44"/><rect x="500" y="156" width="80" height="44"/><rect x="590" y="156" width="80" height="44"/>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#EFEBE4">
-              <text x="46" y="80">A heavy wall</text><text x="46" y="132">B light wall</text><text x="46" y="184">C coated</text>
-            </g>
-            <g fill="#C9A961" opacity=".75"><rect x="152" y="62" width="56" height="24"/><rect x="332" y="62" width="56" height="24"/><rect x="512" y="62" width="56" height="24"/></g>
-            <g fill="#8A9AA0" opacity=".75"><rect x="242" y="114" width="56" height="24"/><rect x="602" y="114" width="56" height="24"/></g>
-            <g fill="#7FA86B" opacity=".6"><rect x="422" y="166" width="56" height="24"/></g>
-            <text x="140" y="226" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">Sequence A B A C A B &middot; pitch 48 min &middot; ratio 3:2:1 &middot; one card per slot</text>
-          </svg>
-          <figcaption>Figure 5.2 — The box is a physical schedule. A slot still full at the next pitch means the line is behind, visible to everyone without a report.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 290" role="img" aria-label="Bullwhip effect comparison between monthly batching and heijunka levelling">
-            <rect width="760" height="290" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#9A938B" letter-spacing="1">
-              <text x="40" y="26">UPSTREAM DEMAND SIGNAL &middot; MONTHLY BATCHING vs HEIJUNKA</text>
-            </g>
-            <path d="M60 250 H720" stroke="#5A5248" stroke-width="1"/>
-            <path d="M60 46 V250" stroke="#5A5248" stroke-width="1"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#7E766C">
-              <text x="30" y="60">high</text><text x="30" y="246">0</text>
-              <text x="92" y="266">customer</text><text x="240" y="266">final assy</text><text x="400" y="266">finishing</text><text x="560" y="266">mill</text><text x="660" y="266">melt</text>
-            </g>
-            <path d="M80 196 L200 182 L360 150 L520 96 L680 58" fill="none" stroke="#C2563F" stroke-width="1.8"/>
-            <g fill="#C2563F"><circle cx="80" cy="196" r="3.5"/><circle cx="200" cy="182" r="3.5"/><circle cx="360" cy="150" r="3.5"/><circle cx="520" cy="96" r="3.5"/><circle cx="680" cy="58" r="3.5"/></g>
-            <text x="560" y="84" fill="#C2563F" font-family="IBM Plex Sans, sans-serif" font-size="10">batched: amplitude grows at every stage</text>
-            <path d="M80 196 L200 194 L360 190 L520 186 L680 184" fill="none" stroke="#C9A961" stroke-width="1.8"/>
-            <g fill="#C9A961"><circle cx="80" cy="196" r="3.5"/><circle cx="200" cy="194" r="3.5"/><circle cx="360" cy="190" r="3.5"/><circle cx="520" cy="186" r="3.5"/><circle cx="680" cy="184" r="3.5"/></g>
-            <text x="500" y="206" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10">levelled: signal stays flat upstream</text>
-            <text x="60" y="284" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">Same customer demand in both cases. The variability is manufactured by the batching, not received from the market.</text>
-          </svg>
-          <figcaption>Figure 5.3 — The bullwhip is self-inflicted. Levelling mix at the pacemaker damps it at source, which is why it reduces inventory everywhere upstream.</figcaption>
-        </figure>
-
-        <p class="sec">Section E &middot; Failure modes and Sensei warnings</p>
-
-        <h3>Producing without a card to keep machines busy</h3>
-        <p>This breaks rule three and it is always well-motivated. The operator has nothing to do, the machine is idle, the supervisor is measured on utilization. Making something feels obviously better than making nothing.</p>
-        <p>What it does is sever the link between the loop and actual demand. The extra material has no card, so it is invisible to the system, which means every calculation based on card count is now wrong. It consumes a location, it will be found later and no one will know what it is for, and it has removed the signal that the loop was telling you something: an idle machine in a pull system is information, not a failure. It means the downstream does not need anything, which may mean you are overstaffed at that station, or that the constraint is elsewhere.</p>
-        <p>The honest countermeasure is to give the operator something useful to do when the loop is quiet, and to stop measuring that station on utilization, as covered in Chapter 1. Do not expect the rule to hold while the measurement contradicts it.</p>
-
-        <h3>Water spiders running on radio calls</h3>
-        <p>A reactive water spider is an expediter. The route length becomes unpredictable, which means the arrival time at every stop becomes unpredictable, which means operators start holding their own small buffers to protect themselves, which means the loop sizes you calculated are now fiction and there is inventory you cannot see.</p>
-        <p>The metronome is the point. Fixed route, fixed times, published. If the route cannot be completed in the interval, the answer is to shorten the route or add a second one, never to make it responsive.</p>
-
-        <h3>Attempting heijunka before reducing setup</h3>
-        <p>Covered in the arithmetic above and worth repeating as a warning, because it is the most common way heijunka fails and it fails slowly enough to be blamed on commitment rather than on mathematics.</p>
-        <p>Six changeovers at 95 minutes against 430 available minutes does not close. The line will attempt the levelled sequence for perhaps two weeks, fall behind, and quietly revert to batching while the heijunka box stays on the wall. Everyone will conclude that levelling does not work in heavy manufacturing. The box was never the problem.</p>
-
-        <h3>Two further traps</h3>
-        <ul>
-          <li><strong>Setting the card count once.</strong> Rule six exists so the loop keeps teaching you something. A card count that has not changed in two years is an inventory policy, not an improvement system.</li>
-          <li><strong>Removing the FIFO stopping rule.</strong> When the lane fills, the upstream stops. Suspend that under pressure and the lane is a queue.</li>
-        </ul>
-
-        <p class="sec">Section F &middot; Gemba coaching challenge</p>
-
-        <div class="gemba">
-          <b>Part 1 &middot; Quantitative</b>
-          <p>A coupling supermarket feeds a threading line. Demand is 480 units a day, replenishment lead time is 0.5 day, safety factor 0.20, container 24 units.</p>
-          <p>Size the loop. Then calculate three alternatives: lead time halved by SMED, container halved to 12, and container increased to 40. For each, give the card count and the maximum units held. State which single change delivers the largest reduction in system WIP, and explain in one sentence why the container-size changes behave the way they do.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 2 &middot; Shop-floor diagnostic</b>
-          <p>You walk a threading cell. The heijunka box on the wall shows a levelled A B A C sequence. The line is in fact running A A A A B B. Changeover is 95 minutes. The water spider arrives when called on the radio. Two racks of couplings sit beside the cell with no cards attached, and the operator tells you he builds them up "so we never run short on nights".</p>
-          <p>Identify every rule being broken and name the single root cause that explains all of the other symptoms. Then say what you would fix first, and what you would deliberately leave alone until that first fix is complete.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 3 &middot; Leadership dilemma</b>
-          <p>You propose removing two cards from a twelve-card loop, per rule six, to expose the next constraint. The production manager objects: the loop has run without a stockout for eight months, his service level is the best in the plant, and he sees no reason to introduce risk into something that works. He is not being obstructive. By his measures he is right.</p>
-          <p>Make the case for deliberately tightening a loop that is performing. Say what you would commit to in order to make the risk acceptable to him, how you would define success and failure in advance, and what you would do the first time the tightened loop causes a genuine shortage on his line.</p>
-        </div>
+    <div id="jd-root">
+      <div id="jd-main" role="main" aria-label="Pull, kanban and heijunka training">
+        <p class="eyebrow">Lean Sensei &middot; Interactive training module</p>
+        <h1 class="jd-h1">Pull, kanban and heijunka, <em>sized, levelled and simulated.</em></h1>
+        <p class="jd-lead">Six levels from what triggers production to kanban sizing, pitch and levelled sequences, a push against pull simulator, five manufacturing cases and advanced deployment topics. Twelve activities, calculators, a heijunka and changeover planner, and a final capstone. Each level ends with a 20-question assessment, and you need 80% to unlock the next. Progress is stored in this browser only; there is no account. All example data is fictional or illustrative.</p>
+        <noscript><p class="jd-flash">This module is interactive and needs JavaScript.</p></noscript>
+        <p class="jd-sub">Loading the training dashboard&hellip;</p>
       </div>
-      <aside class="spec">
-        <dl>
-          <dt>Chapter</dt><dd>Five of six</dd>
-          <dt>Core formulas</dt><dd>K = [D &times; L &times; (1 + &alpha;)] &divide; C<br>Pitch = Takt &times; Pack-out</dd>
-          <dt>Ground</dt><dd>Coil slitting, coupling loops, switchgear assembly, tugger milk runs</dd>
-          <dt>Sections</dt><dd>A deep dive &middot; B applications &middot; C models &middot; D visuals &middot; E warnings &middot; F challenge</dd>
-          <dt>Figures</dt><dd>Dual-card loop, heijunka box, bullwhip comparison</dd>
-          <dt></dt><dd><a href="/lean-sensei/kaizen-and-sustainment/">Chapter six &rarr;</a></dd>
-        </dl>
-      </aside>
     </div>
     <div class="pager wrap" style="padding-left:0;padding-right:0;max-width:none">
       <a href="/lean-sensei/standard-work/"><span class="lbl">Previous</span>Standard work</a>
@@ -1814,5 +1511,26 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
+<script src="ls/ls-core.js"></script>
+<script src="ls/cfg.js"></script>
+<script src="ls/ls-viz.js"></script>
+<script src="ls/ls-blocks.js"></script>
+<script src="ls/pk-calc.js"></script>
+<script src="ls/pk-model.js"></script>
+<script src="ls/pk-viz.js"></script>
+<script src="ls/pk-widgets.js"></script>
+<script src="ls/ls-store.js"></script>
+<script src="ls/content1.js"></script>
+<script src="ls/content2.js"></script>
+<script src="ls/content3.js"></script>
+<script src="ls/acts.js"></script>
+<script src="ls/ls-assess.js"></script>
+<script src="ls/bank.js"></script>
+<script src="ls/ls-capstone.js"></script>
+<script src="ls/capstone.js"></script>
+<script src="ls/ls-ui.js"></script>
+<script src="ls/pk-studio.js"></script>
+<script src="ls/ls-ui2.js"></script>
+<script>JD.ui.start(document.getElementById("jd-main"));</script>
 </body>
 </html>

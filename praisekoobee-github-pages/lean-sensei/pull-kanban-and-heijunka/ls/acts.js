@@ -1,0 +1,85 @@
+/* Activities. 1 to 4 are classification steps. 5 to 8 and 10 are calculation exercises. 9 and 11 use the simulator. 12 is a checkbox plan. All data fictional. */
+(function (g) {
+  var JD = g.JD = g.JD || {}, A = JD.acts = {}, CA = JD.customActs = {}, P = JD.pk, K = JD.calc;
+  function s(q, opts, exp, multi) { return { q: q, opts: opts, exp: exp, multi: !!multi }; }
+  A.meta = { 1: 'Classify push and pull', 2: 'Supermarket or FIFO lane', 3: 'Choose the signal', 4: 'Find the broken rule', 5: 'Size a kanban loop', 6: 'Predict the effect of a change', 7: 'Work out the pitch and the sequence', 8: 'Check the changeover budget', 9: 'Compare push and pull in the simulator', 10: 'Tighten the loop', 11: 'Design a levelled plan', 12: 'Draft a deployment plan' };
+  function cls(list) { return function (i, why) { return list.map(function (x, k) { return [x, k === i ? 1 : 0, k === i ? 'Right. ' + why : 'Not this one.']; }); }; }
+  var PP = cls(['Push', 'Pull']);
+  A[1] = { title: A.meta[1], intro: 'Decide what triggers production in each situation (illustrative).', steps: [
+    s('A planner releases a weekly schedule to the slitter from the forecast. The slitter makes it whether or not the mill needs it.', PP(0, 'The schedule, not the consumption, triggers the work.'), 'Push builds stock when the forecast is wrong.'),
+    s('The threading cell makes 24 couplings only when an empty container comes back from the packing area.', PP(1, 'A signal from the consumer triggers the work.'), 'The empty container is the instruction.'),
+    s('The line runs at 125 units a period because that is the planned rate, and stock piles up in front of the next process.', PP(0, 'The rate is released regardless of the next process.'), 'Push has no limit that stops it.'),
+    s('A scan at the point of use asks the supermarket to refill one bin.', PP(1, 'Consumption triggers the request.'), 'The medium does not matter; the trigger does.'),
+    s('The sawing stage cuts bars to the schedule and sends them to a store, where the next stage takes what it needs.', PP(0, 'The saw is scheduled, not signalled.'), 'A store fed by a schedule is still push.')
+  ] };
+  var SF = cls(['Supermarket with cards', 'FIFO lane with a maximum']);
+  A[2] = { title: A.meta[2], intro: 'Decide which way to connect the two processes in each case (illustrative).', steps: [
+    s('The downstream process makes 40 different widths and picks any one at random. The upstream changeover is long.', SF(0, 'The downstream chooses unpredictably, so the stock must be held by type.'), 'A supermarket lets the downstream take what it needs.'),
+    s('Every unit passes through both processes in the same order, and the upstream cycle is short.', SF(1, 'The same sequence in and out suits a lane.'), 'A FIFO lane keeps the order and limits the stock.'),
+    s('A heat-treatment furnace feeds a straightening line. Everything leaves the furnace in the order it went in.', SF(1, 'No choosing: the order is fixed.'), 'The maximum of the lane tells the furnace when to stop.'),
+    s('Five part numbers share one cell. The downstream uses them in no fixed order.', SF(0, 'Variety with an unpredictable order needs a supermarket.'), 'A lane would block the part the downstream wants.')
+  ] };
+  var SG = cls(['Production kanban (card)', 'Signal kanban (triangle)', 'Two-bin', 'Kitting']);
+  A[3] = { title: A.meta[3], intro: 'Choose the signal that fits each part (illustrative).', steps: [
+    s('Low-value seal rings used every cycle at the threading cell.', SG(2, 'Cheap, steady, used at the point of use.'), 'Two empty bins signal; no card or transaction.'),
+    s('Pipe couplings made in batches of 240 after a 95 minute changeover.', SG(1, 'A batch plus a long changeover needs a reorder point.'), 'The triangle goes at the reorder point and the batch is separate.'),
+    s('A heavy casting that has been made every day, one at a time, with a short changeover.', SG(0, 'Regular, short changeover, one card per container.'), 'A card per container keeps the loop simple.'),
+    s('Parts specific to one build of switchgear, used a few times a year.', SG(3, 'Few repeats; a card would not repay.'), 'Deliver a kit for the build.')
+  ] };
+  var BR = cls(['Rule 1: take only what the card says', 'Rule 2: make only what was taken', 'Rule 3: no production without a card', 'Rule 4: a card on every container', 'Rule 5: never pass on defects', 'Rule 6: reduce cards gradually']);
+  A[4] = { title: A.meta[4], intro: 'Name the rule that is being broken in each observation (illustrative).', steps: [
+    s('An operator takes two containers because the next shift is busy and the card is for one.', BR(0, 'More than the card calls for.'), 'It empties the supermarket and starts a shortage.'),
+    s('The slitter makes a width nobody asked for because the machine is idle.', BR(2, 'Production with no card.'), 'Idle machines are information, not a reason to make stock.'),
+    s('A rack of couplings sits beside the cell with no card on it.', BR(3, 'A container without a card.'), 'No one knows how many are in the loop.'),
+    s('A cracked coupling is put back in the supermarket to be sorted later.', BR(4, 'A defect is passed on.'), 'The downstream finds it, and the loop is no longer full of good material.'),
+    s('A manager removes five cards at once to "show the savings".', BR(5, 'Cards should be removed gradually.'), 'Remove one, watch the fill rate, then decide.'),
+    s('The line makes 120 containers when the cards called for 100.', BR(1, 'More made than was taken.'), 'The extra stock is overproduction.')
+  ] };
+  function finish(n, pct) { if (pct >= 80) JD.store.markActivity(n); return pct >= 80 ? 'Activity complete and recorded.' : 'Below 80%. Read the feedback and try again.'; }
+  function numbers(U, n, intro, items, extra) {
+    var h = U.h, esc = JD.viz.esc, u = U.uid('a' + n), box = h('div', { class: 'calcx jd-calc jd-act' });
+    box.innerHTML = '<h4>Activity ' + n + ' · ' + esc(A.meta[n]) + '</h4><p class="cx-sub">' + esc(intro) + '</p>';
+    if (extra) box.appendChild(extra);
+    var grid = h('div', { class: 'cx-grid jd-grid' }); items.forEach(function (it, k) { grid.appendChild(h('div', { class: 'cx-f' }, '<label for="' + u + k + '">' + esc(it[0]) + '</label><input id="' + u + k + '" type="text" inputmode="decimal" autocomplete="off">')); }); box.appendChild(grid);
+    var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my calculations'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(h('div', { class: 'jd-row' })).appendChild(btn); box.appendChild(out);
+    btn.onclick = function () { var ok = 0, rows = ''; items.forEach(function (it, k) { var x = parseFloat(box.querySelector('#' + u + k).value), tol = it[2] != null ? it[2] : 0.02, good = isFinite(x) && Math.abs(x - it[1]) <= tol; if (good) ok++; rows += '<li>' + (good ? '✓ ' : '✕ ') + esc(it[0]) + ': ' + K.round(it[1], 3) + (it[3] ? ' (' + esc(it[3]) + ')' : '') + '</li>'; }); var pct = ok / items.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + ok + ' of ' + items.length + ' correct. ' + finish(n, pct) + '</p><ul>' + rows + '</ul><p class="jd-hint">Figures come from the stated rules and illustrative data.</p>'; };
+    return box;
+  }
+  var k5 = [K.kanban(60, 2, 0.25, 10), K.kanban(60, 2, 0.25, 40), K.kanban(90, 2, 0.25, 10)];
+  CA[5] = function (U) { return numbers(U, 5, 'A loop: demand 60 containers\' worth of parts is 60 units a day, lead time 2 days, safety factor 25% (alpha = 0.25), container 10 units. K = D x L x (1 + alpha) / C, rounded up.', [['Cards for a container of 10', k5[0].cards, 0.01, '60 x 2 x 1.25 / 10 = 15'], ['Maximum units in the loop', k5[0].maxWip, 0.5, '15 x 10'], ['Cards if the container is 40', k5[1].cards, 0.01, '3.75 rounds up to 4'], ['Cards if demand is 90 (container 10)', k5[2].cards, 0.01, '90 x 2 x 1.25 / 10 = 22.5, round up to 23']]); };
+  var k6 = [K.kanban(48, 1, 0.25, 12), K.kanban(48, 0.5, 0.25, 12), K.kanban(48, 1, 0.25, 24), K.kanban(72, 1, 0.25, 12)];
+  CA[6] = function (U) { return numbers(U, 6, 'Base loop: demand 48 units a day, lead time 1 day, alpha 0.25, container 12. Work out the cards, then what happens when one thing changes at a time.', [['Cards in the base loop', k6[0].cards, 0.01, '48 x 1 x 1.25 / 12 = 5'], ['Cards if the lead time halves', k6[1].cards, 0.01, '2.5 rounds up to 3'], ['Cards if the container doubles to 24', k6[2].cards, 0.01, '2.5 rounds up to 3'], ['Cards if demand rises 50%', k6[3].cards, 0.01, '72 x 1.25 / 12 = 7.5, round up to 8'], ['Units held at most with 3 cards of 24', k6[2].maxWip, 0.5, '3 x 24 = 72']]); };
+  var pl7 = P.plan({ names: ['A', 'B', 'C'], qty: [3, 2, 1], takt: 1.5, pack: 20, avail: 420, co: 20 });
+  CA[7] = function (U) { return numbers(U, 7, 'Takt 1.5 min per unit and a pack-out of 20 units, so the pitch is takt x pack-out. Three products A, B, C needed 3, 2 and 1 pitches a day respectively. Work out the pitch and the sequence rule\'s results (see lesson 3.4).', [['Pitch (min)', pl7.pitch, 0.01, '1.5 x 20 = 30'], ['Slots in the cycle', pl7.slots, 0.01, '3 + 2 + 1'], ['Changeovers in the batched order (A A A B B C)', pl7.coBatched, 0.01, 'A to B, B to C'], ['Changeovers in the levelled order ' + pl7.levelled.join(' '), pl7.coLevelled, 0.01, 'Count the changes of product in the order']]); };
+  var pl8 = P.plan({ names: ['A', 'B', 'C'], qty: [3, 2, 1], takt: 2, pack: 24, avail: 430, co: 95 }), pl8b = P.plan({ names: ['A', 'B', 'C'], qty: [3, 2, 1], takt: 2, pack: 24, avail: 430, co: 12 });
+  CA[8] = function (U) { return numbers(U, 8, 'Takt 2 min, pack-out 24, available time 430 min, products A, B, C needing 3, 2 and 1 pitches. The batched order is A A A B B C and the levelled order is ' + pl8.levelled.join(' ') + '.', [['Pitch (min)', pl8.pitch, 0.01, '2 x 24 = 48'], ['Production time in the cycle (min)', pl8.prod, 0.5, '6 slots x 48'], ['Changeover time of the levelled order at 95 min (min)', pl8.lBudget.used, 0.5, pl8.coLevelled + ' x 95'], ['Longest changeover that lets the levelled order fit (min)', pl8.maxCoLevelled, 0.1, '(430 - production) / changeovers'], ['Levelled changeover time at 12 min (min)', pl8b.lBudget.used, 0.5, pl8b.coLevelled + ' x 12']]); };
+  function studioAct(n, intro, tab, sim, check, withReason) {
+    return function (U) {
+      var h = U.h, esc = JD.viz.esc, box = h('div', { class: 'calcx jd-calc jd-act' }); box.innerHTML = '<h4>Activity ' + n + ' · ' + esc(A.meta[n]) + '</h4><p class="cx-sub">' + esc(intro) + '</p>';
+      var host = h('div'); box.appendChild(host); setTimeout(function () { JD.simui.mount(host, { tool: 'studio', tab: tab, sim: sim }); }, 0);
+      var extra = null; if (withReason) { extra = h('div', { class: 'cx-f' }, '<label for="a' + n + 'r">Why will your plan work, and what would you check first? (one or two sentences)</label><textarea id="a' + n + 'r" rows="3"></textarea>'); box.appendChild(extra); }
+      var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my result'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(btn); box.appendChild(out);
+      btn.onclick = function () { var st = host.pkStudio && host.pkStudio.get(); if (!st) return; var r = check(st, extra && box.querySelector('#a' + n + 'r').value.trim()), ok = r.items.filter(function (x) { return x.ok; }).length, pct = ok / r.items.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + Math.round(pct) + '%. ' + finish(n, pct) + '</p><ul>' + r.items.map(function (x) { return '<li>' + (x.ok ? '✓ ' : '✕ ') + esc(x.t) + '</li>'; }).join('') + '</ul><p class="jd-hint">Estimates from the simulator\'s stated rules, not measured results.</p>'; };
+      return box;
+    };
+  }
+  CA[9] = studioAct(9, 'Open Push vs pull. Set demand variability to 60 and choose the number of cards. Aim for a pull fill rate of at least 95% while the average stock stays under 30% of the push average. Run the comparison, then press Check.', 'pushpull', { v: 0.6, K: 6 }, function (st) {
+    var r = P.compare(st.sim); if (!r.ok) return { items: [{ ok: false, t: 'The settings are not valid: ' + r.errors[0] }] };
+    var ratio = r.pull.avg / r.push.avg * 100;
+    return { items: [{ ok: Math.abs(st.sim.v - 0.6) < 1e-9, t: 'Demand variability is set to 60 (it is ' + Math.round(st.sim.v * 100) + ').' }, { ok: r.pull.fill >= 95, t: 'Pull fill rate is ' + K.round(r.pull.fill, 1) + '% (95% or more is needed).' }, { ok: ratio <= 30, t: 'Pull average stock is ' + K.round(ratio, 1) + '% of the push average (30% or less is needed).' }, { ok: st.sim.K >= 2, t: 'You have not just removed the loop: ' + st.sim.K + ' cards.' }] };
+  });
+  var t10 = P.tighten(P.DEFAULTS, 12, 1), rows10 = t10.rows || t10, best = rows10.filter(function (r) { return r.fill >= 97; }).pop(), r8 = rows10.filter(function (r) { return r.K === 8; })[0];
+  CA[10] = function (U) { return numbers(U, 10, 'Use the default settings (demand 24 a period, lead time 4, container 12, variability 40%). Take cards out one at a time from 12 down to 1 on the Tighten tab and read the table. Round percentages to one decimal.', [['Fewest cards that still give a fill rate of 97% or more', best.K, 0.01, 'Read the table from the top'], ['Average stock at that number of cards (units)', best.avg, 1, 'From the table'], ['Fill rate with 8 cards (%)', r8.fill, 0.15, 'From the table'], ['Fill rate with 12 cards (%)', rows10[0].fill, 0.15, 'From the table']]); };
+  CA[11] = studioAct(11, 'Open Heijunka. Enter at least three products and the pitches each needs in the day. Choose a changeover time so the levelled order fits in the available time, and say why. Then press Check.', 'heijunka', null, function (st, why) {
+    var names = String(st.hj.names).split(',').map(function (x) { return x.trim(); }).filter(Boolean), pl = P.plan({ names: names, qty: K.list(st.hj.qty), takt: +st.hj.takt, pack: +st.hj.pack, avail: +st.hj.avail, co: +st.hj.co, prod: String(st.hj.prod).trim() === '' ? null : +st.hj.prod });
+    if (!pl.ok) return { items: [{ ok: false, t: 'The plan is not valid: ' + pl.errors[0] }] };
+    return { items: [{ ok: names.length >= 3, t: names.length + ' products (at least 3).' }, { ok: pl.lBudget.feasible, t: 'The levelled order needs ' + K.round(pl.lBudget.used, 0) + ' min of changeover plus ' + K.round(pl.prod, 0) + ' min of production, against ' + st.hj.avail + ' min available.' }, { ok: pl.coLevelled >= pl.coBatched, t: 'The levelled order has ' + pl.coLevelled + ' changeovers against ' + pl.coBatched + ' batched, which is what levelling costs.' }, { ok: !!why && why.length >= 20, t: 'A reason is given.' }] };
+  }, true);
+  var PLAN = [['Pick one loop between two processes in a single area as the pilot', 1, 'A small, clear start.'], ['Measure demand, lead time and shortages before the pilot', 1, 'You need a baseline.'], ['Name an owner for the pilot and for each loop', 1, 'A loop without an owner drifts.'], ['Agree the six rules with the people who run the loop', 1, 'Rules must be understood to be followed.'], ['Audit the loop weekly and trace each breach to its cause', 1, 'The cause is in the system.'], ['Reduce cards one at a time and watch the fill rate', 1, 'Gradual reduction is rule six.'], ['Introduce cards on every part in the plant in the first month', 0, 'Too much at once teaches nothing.'], ['Cut the stock by a fixed percentage across all loops', 0, 'Sizes come from lead time and demand, not a target.'], ['Remove the safety factor to show a quick saving', 0, 'It protects the downstream until the cause is fixed.'], ['Measure supervisors on machine utilisation only', 0, 'It rewards making without a signal.']];
+  CA[12] = function (U) {
+    var h = U.h, esc = JD.viz.esc, box = h('div', { class: 'calcx jd-calc jd-act' }), u = U.uid('a12'); box.innerHTML = '<h4>Activity 12 · ' + esc(A.meta[12]) + '</h4><p class="cx-sub">Tick the actions that belong in the first wave of a plant-wide pull deployment. Leave the ones that do not.</p><fieldset class="jd-fs"><legend>Candidate actions</legend>' + PLAN.map(function (x, i) { return '<label class="jd-opt"><input type="checkbox" id="' + u + i + '"> ' + esc(x[0]) + '</label>'; }).join('') + '</fieldset>';
+    var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my plan'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(btn); box.appendChild(out);
+    btn.onclick = function () { var ok = 0, rows = ''; PLAN.forEach(function (x, i) { var on = box.querySelector('#' + u + i).checked, good = (on ? 1 : 0) === x[1]; if (good) ok++; rows += '<li>' + (good ? '✓ ' : '✕ ') + esc(x[0]) + ': ' + (x[1] ? 'belongs in the plan. ' : 'does not belong. ') + esc(x[2]) + '</li>'; }); var pct = ok / PLAN.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + ok + ' of ' + PLAN.length + ' correct. ' + finish(12, pct) + '</p><ul>' + rows + '</ul>'; };
+    return box;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
