@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kaizen events and 30-60-90 sustainment. | Praise Koobee</title>
-<meta name="description" content="The full lifecycle of a four-day event from three weeks out, the SMED method that produces the result, the arithmetic that justifies it honestly, and the…">
+<title>Kaizen events and sustainment, designed, counted and kept. | Praise Koobee</title>
+<meta name="description" content="Kaizen events from design and SMED changeover analysis to honest economics, with an event and sustainment studio, five manufacturing cases, twelve activities and a final capstone.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-sensei/kaizen-and-sustainment/">
@@ -15,12 +15,12 @@
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kaizen events and 30-60-90 sustainment. | Praise Koobee">
-<meta property="og:description" content="The full lifecycle of a four-day event from three weeks out, the SMED method that produces the result, the arithmetic that justifies it honestly, and the…">
+<meta property="og:title" content="Kaizen events and sustainment, designed, counted and kept. | Praise Koobee">
+<meta property="og:description" content="Kaizen events from design and SMED changeover analysis to honest economics, with an event and sustainment studio, five manufacturing cases, twelve activities and a final capstone.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kaizen events and 30-60-90 sustainment. | Praise Koobee">
-<meta name="twitter:description" content="The full lifecycle of a four-day event from three weeks out, the SMED method that produces the result, the arithmetic that justifies it honestly, and the…">
+<meta name="twitter:title" content="Kaizen events and sustainment, designed, counted and kept. | Praise Koobee">
+<meta name="twitter:description" content="Kaizen events from design and SMED changeover analysis to honest economics, with an event and sustainment studio, five manufacturing cases, twelve activities and a final capstone.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131110'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%23C9A961' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,8 @@ img{max-width:100%}
 .ac-bars em{font-style:normal;position:absolute;left:-3px;right:-3px;border-top:1px dashed var(--ink)}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Kaizen events and 30-60-90 sustainment."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Kaizen events and sustainment, designed, counted and kept."}]}</script>
+<link rel="stylesheet" href="ls/ls.css">
 </head>
 <body data-route="ls-6">
 <style>
@@ -673,308 +674,14 @@ footer{padding:72px 0 40px}
 <article class="page" id="view-ls-6">
   <div class="wrap">
     <a class="back" href="/lean-sensei/">&larr; Lean Sensei</a>
-    <div class="page-head">
-      <p class="eyebrow">Lean Sensei &middot; Chapter six</p>
-      <h1>Kaizen events <em>and 30-60-90 sustainment.</em></h1>
-      <p class="standfirst">The full lifecycle of a four-day event from three weeks out, the SMED method that produces the result, the arithmetic that justifies it honestly, and the sustainment system that decides whether any of it is still there in a year.</p>
-    </div>
-    <div class="doc">
-      <div class="prose">
-        <div class="ch-nav">
-          <a href="/lean-sensei/eight-wastes-and-flow/">01</a><a href="/lean-sensei/value-stream-mapping/">02</a><a href="/lean-sensei/5s-visual-management/">03</a><a href="/lean-sensei/standard-work/">04</a><a href="/lean-sensei/pull-kanban-and-heijunka/">05</a><a class="cur" href="/lean-sensei/kaizen-and-sustainment/">06</a><a href="/lean-sensei/oee-ooe-and-teep/">07</a>
-        </div>
-
-        <p class="sec">Section A &middot; Theoretical and engineering deep dive</p>
-
-        <h2>Pre-event preparation, weeks &minus;3 to &minus;1</h2>
-        <p>An event that begins on Monday with a team working out what the problem is has already lost two of its five days. Nearly everything that determines the outcome happens before anyone walks onto the floor.</p>
-
-        <h3>Charter boundaries</h3>
-        <p>The charter names the process, the physical boundary, the numeric target, the sponsor and what is explicitly out of scope. "Improve the roll change" is not a charter. "Reduce stand 4 roll change from 186 to under 90 minutes, measured last-good-piece to next-good-piece, without capital over $25,000" is.</p>
-        <p>The out-of-scope line matters more than people expect. Without it the team will discover an adjacent problem on day two, follow it, and deliver nothing.</p>
-
-        <h3>Baseline from the MES</h3>
-        <p>Pull actual changeover durations from the system, not from memory and not from the standard. Take enough history that the distribution is visible: a mean of 186 minutes with a range of 140 to 260 is a different problem from a tight 186. Variation in changeover duration is usually where the easiest gains sit, and you will not see it from an average.</p>
-
-        <h3>Video</h3>
-        <p>Record the full changeover, last good piece to next good piece, with a visible clock. One camera on the machine, one following the crew. Record a real changeover, not a demonstration. The video is what lets eight people analyse an event that happened once, replay the forty seconds where two people waited on the same wrench, and time elements without standing there with a watch making everyone self-conscious.</p>
-
-        <h3>The team</h3>
-        <p>Six to eight people. Operators from the process, across shifts. Maintenance. Engineering. One or two <strong>fresh eyes</strong> from a completely different area who will ask why.</p>
-        <p>The fresh eyes are not there for politeness. An area that has run a method for ten years has lost the ability to see it, and the questions that unlock a changeover are almost always embarrassingly basic. Why is the tooling stored over there. Why does one person wait while the other does that. Why is the paperwork done with the machine stopped.</p>
-
-        <h3>Pre-staged materials</h3>
-        <p>Carts, brackets, fasteners, hoses, shadow board stock, cardboard, foam, tape, a drill and a welder available. The week is not the time to raise a requisition. An event that stalls on Wednesday waiting for a part has converted implementation days into planning days, and the 85 percent target is already lost.</p>
-
-        <h2>Event week execution, days 1 to 4</h2>
-
-        <h3>Day 1 &mdash; Gemba baselining</h3>
-        <p>The team stands at the process and watches the video together, then builds a time and motion baseline: every element, who does it, how long it takes, and whether the machine must be stopped for it. Then 5-Whys on the largest elements. The output of day one is an element list, not a solution list.</p>
-
-        <h3>Days 2 and 3 &mdash; SMED conversion</h3>
-        <p>Four moves, in order. The order is the method.</p>
-        <ol>
-          <li><strong>Separate internal from external.</strong> Internal elements require the machine stopped. External elements do not. Classify every element on the list. On a first pass it is normal to find 40 to 60 percent of current internal time is work that never needed the machine stopped at all: fetching tooling, staging fasteners, preheating, completing paperwork.</li>
-          <li><strong>Convert internal to external.</strong> Pre-stage the tooling on a cart. Preheat the die offline. Prepare the next set while the current one runs. This is where the largest single reduction comes from and it usually requires no capital.</li>
-          <li><strong>Streamline what remains internal.</strong> Clamps instead of bolts. Quarter-turn fasteners. Standardized heights so shimming is unnecessary. Captive hardware so nothing is dropped or fetched. Every bolt removed is roughly a minute and an opportunity for error.</li>
-          <li><strong>Parallelize.</strong> Two people working opposite sides simultaneously, with defined standard work each, so they do not collide or wait on each other. Parallelizing without standard work produces two people in each other's way, which is worse than one.</li>
-        </ol>
-        <p><strong>Trystorming</strong> throughout: build it in cardboard and foam, try it, change it, try again. A cart mocked up in cardboard on Tuesday morning tells you more than a week of discussion, and you will build the third version rather than the first.</p>
-
-        <h3>Day 4 &mdash; Live installation</h3>
-        <p>The standard that keeps an event honest: <strong>85 percent or more of the change is physically installed before day five.</strong> Not planned, not scheduled, not raised as a ticket. Installed and used in a real changeover.</p>
-
-        <h3>Day 5 &mdash; Gemba report-out</h3>
-        <p>Fifteen minutes, at the workstation, led by the operators. Before-and-after demonstrated physically, not described on slides. The sponsor attends, standing where the work happens.</p>
-        <p>Operator-led is not a courtesy. It is evidence of transfer. If the operators cannot explain and demonstrate the new method to a plant manager, it has not transferred, and you have found that out on day five rather than in week six.</p>
-
-        <h2>The 30-60-90 day sustainment system</h2>
-        <p>Everything above is the easy part. Events die quietly, usually around week six, when the team has dispersed and the original crew reverts to the method they know.</p>
-        <p><strong>The 30-day kaizen newspaper</strong> carries the remaining 15 percent. One owner per line, a due date, posted at the process rather than circulated by email, reviewed weekly by the sponsor. An open item with no name is already dead. Two owners on one line is the same as none.</p>
-        <p><strong>TWI peer training across all shifts.</strong> The event team is usually day shift. If nights and afternoons are not trained to the new standard using job instruction, you have changed the method on one shift in three, and it will revert on the other two and then on day shift within a quarter.</p>
-        <p><strong>Leader standard work.</strong> What the team leader, supervisor and manager each check, how often, and where it is recorded. Without this, sustainment depends on individual conscientiousness, which is not a system.</p>
-        <p><strong>Tiered daily huddles.</strong> Tier 1 at the line each shift, tier 2 at area level daily, tier 3 at plant level daily. Each tier escalates what it cannot resolve within a defined window. This is the mechanism that surfaces drift within a day instead of a quarter.</p>
-        <p><strong>Layered process audits at 30, 60 and 90 days</strong>, conducted by different levels against the same standard, and explicitly including C shift at every interval.</p>
-
-        <p class="sec">Section B &middot; Heavy industry application</p>
-
-        <h3>A four-day SMED event on a rolling mill stand change</h3>
-        <p>Stand 4 roll change, running across A, B and C shifts, baseline 186 minutes with a range of 140 to 260.</p>
-        <p>Video review on day one showed the crew spending 41 minutes retrieving and staging tooling with the mill stopped, 18 minutes waiting on the crane, and 22 minutes on adjustment and shimming after the roll was in. The paperwork was completed at the stand with the mill down.</p>
-        <p>The conversion work: a dedicated pre-staged roll cart with shadowed tooling, prepared during the preceding run. A booked crane slot rather than a radio call. Pre-set shims and standardized stand heights so the adjustment becomes a check rather than an iteration. Paperwork moved to the pulpit and completed while running.</p>
-        <p>Parallelization: two people with defined standard work on opposite sides, which required writing the standard work before anyone tried it, because the first trystorm attempt had both of them reaching for the same side.</p>
-        <p>The cross-shift element mattered most here. The three shifts had different sequences and different tooling habits, which was itself a large part of the 120 minute range. Standardizing the sequence recovered variation before any hardware changed.</p>
-
-        <p class="sec">Section C &middot; Quantitative models and worked calculations</p>
-
-        <div class="calc">
-          <h4>Changeover reduction</h4>
-          <table>
-            <tr><td>Changeover before</td><td>186 min</td></tr>
-            <tr><td>Changeover after</td><td>64 min</td></tr>
-            <tr><td>Time saved per changeover</td><td>122 min</td></tr>
-            <tr class="tot"><td>Percentage reduction</td><td>65.6%</td></tr>
-          </table>
-          <span class="eq">(186 &minus; 64) &divide; 186 &times; 100 = 65.6%</span>
-        </div>
-
-        <div class="calc">
-          <h4>Annual capacity gained, hours and tons</h4>
-          <table>
-            <tr><td>Time saved per changeover</td><td>122 min</td></tr>
-            <tr><td>Changeovers per week</td><td>4</td></tr>
-            <tr><td>Operating weeks per year</td><td>50</td></tr>
-            <tr><td>Capacity gained</td><td>406.7 h / yr</td></tr>
-            <tr><td>Line rate</td><td>18.5 t / h</td></tr>
-            <tr class="tot"><td>Additional tonnage available</td><td>7,524 t / yr</td></tr>
-          </table>
-          <span class="eq">(122 &times; 4 &times; 50) &divide; 60 = 406.7 h &nbsp;&rarr;&nbsp; 406.7 &times; 18.5 = 7,524 t</span>
-        </div>
-
-        <div class="calc">
-          <h4>OEE availability lift</h4>
-          <table>
-            <tr><td>Planned run time</td><td>6,000 h / yr</td></tr>
-            <tr><td>Changeover downtime before, 186 &times; 200 &divide; 60</td><td>620 h</td></tr>
-            <tr><td>Changeover downtime after, 64 &times; 200 &divide; 60</td><td>213 h</td></tr>
-            <tr><td>Availability before</td><td>89.7%</td></tr>
-            <tr><td>Availability after</td><td>96.5%</td></tr>
-            <tr class="tot"><td>Availability lift</td><td>+6.8 points</td></tr>
-          </table>
-          <span class="eq">Before (6,000 &minus; 620) &divide; 6,000 = 89.7% &nbsp;|&nbsp; After (6,000 &minus; 213) &divide; 6,000 = 96.5%</span>
-        </div>
-
-        <div class="calc">
-          <h4>Return and payback &mdash; constrained line</h4>
-          <table>
-            <tr><td>Event cost: team time, hardware, trial material</td><td>$48,000</td></tr>
-            <tr><td>Contribution per hour of line time</td><td>$1,450</td></tr>
-            <tr><td>Annual value of gained capacity</td><td>$589,715</td></tr>
-            <tr class="tot"><td>Payback</td><td>1.0 month</td></tr>
-          </table>
-          <span class="eq">406.7 &times; $1,450 = $589,715 &nbsp;&rarr;&nbsp; ($48,000 &divide; $589,715) &times; 12 = 1.0 month</span>
-        </div>
-
-        <div class="calc">
-          <h4>The same event &mdash; unconstrained line at 78% of demand</h4>
-          <table>
-            <tr><td>Capacity gained</td><td>406.7 h / yr</td></tr>
-            <tr><td>Hours saleable at 78% demand</td><td>0 h</td></tr>
-            <tr><td>Variable conversion cost avoided per changeover hour</td><td>$310</td></tr>
-            <tr><td>Annual value of avoided conversion cost</td><td>$126,077</td></tr>
-            <tr class="tot"><td>Payback</td><td>4.6 months</td></tr>
-          </table>
-          <span class="eq">406.7 &times; $310 = $126,077 &nbsp;&rarr;&nbsp; ($48,000 &divide; $126,077) &times; 12 = 4.6 months</span>
-        </div>
-
-        <div class="calcx">
-  <h4>Work it yourself &middot; SMED economics</h4>
-  <p class="cx-sub">The demand switch is the whole lesson. Set the line below demand and watch the payback you would have presented fall apart.</p>
-  <div class="cx-grid">
-    <div class="cx-f"><label for="c6_b">Changeover before, min</label><input type="number" id="c6_b" value="186" step="1" min="0"></div><div class="cx-f"><label for="c6_a">Changeover after, min</label><input type="number" id="c6_a" value="64" step="1" min="0"></div><div class="cx-f"><label for="c6_n">Changeovers per week</label><input type="number" id="c6_n" value="4" step="1" min="0"></div><div class="cx-f"><label for="c6_wk">Operating weeks / yr</label><input type="number" id="c6_wk" value="50" step="1" min="1"></div>
-    <div class="cx-f"><label for="c6_pr">Planned run time, h/yr</label><input type="number" id="c6_pr" value="6000" step="100" min="1"></div><div class="cx-f"><label for="c6_ev">Event cost, $</label><input type="number" id="c6_ev" value="48000" step="1000" min="0"></div><div class="cx-f"><label for="c6_cn">Contribution, $/h</label><input type="number" id="c6_cn" value="1450" step="50" min="0"></div><div class="cx-f"><label for="c6_vc">Variable cost avoided, $/h</label><input type="number" id="c6_vc" value="310" step="10" min="0"></div>
-    <div class="cx-f"><label for="c6_tn">Line rate, t/h</label><input type="number" id="c6_tn" value="18.5" step="0.5" min="0"></div>
-    <div class="cx-f"><label for="c6_sold">Is the line sold out?</label><select id="c6_sold"><option value="1">Yes, constrained</option><option value="0">No, below demand</option></select></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi"><b id="c6_pc">65.6%</b><span>Changeover reduction</span></div><div class="cx-kpi"><b id="c6_hr">406.7</b><span>Hours gained / yr</span></div><div class="cx-kpi alt"><b id="c6_t">7,524</b><span>Tonnes available / yr</span></div><div class="cx-kpi"><b id="c6_lift">+6.8</b><span>Availability lift, points</span></div>
-  </div>
-  <div class="cx-res" style="margin-top:1px">
-    <div class="cx-kpi alt"><b id="c6_av1">89.7%</b><span>Availability before</span></div><div class="cx-kpi alt"><b id="c6_av2">96.5%</b><span>Availability after</span></div><div class="cx-kpi"><b id="c6_val">$589,715</b><span>Annual value</span></div><div class="cx-kpi"><b id="c6_pb">1.0</b><span>Payback, months</span></div>
-  </div>
-  <p class="cx-note" id="c6_note"></p>
-</div>
-
-        <div class="simx">
-  <div class="sim-head"><h4>Internal against external setup</h4><button class="sim-btn" id="s5_btn" type="button">Pause</button></div>
-  <p class="cx-sub">The same changeover, run twice. Above, everything waits for the machine to stop. Below, the convertible elements happen while it is still producing.</p>
-  <canvas class="sim-canvas" id="s5_c" height="240"></canvas>
-  <div class="cx-res">
-    <div class="cx-kpi alt"><b id="s5_b">186</b><span>Before, min down</span></div><div class="cx-kpi"><b id="s5_a">64</b><span>After, min down</span></div><div class="cx-kpi"><b id="s5_sav">122</b><span>Minutes released</span></div><div class="cx-kpi"><b id="s5_pc">65.6%</b><span>Reduction</span></div>
-  </div>
-  <p class="cx-note" id="s5_note">Both lanes run the same elements. Only the classification changed, and the machine stops for a third as long.</p>
-</div>
-
-        <p>Run both and present both. A one-month payback is the kind of number that gets an entire Lean programme disbelieved, and it is only real if the 406 hours are actually sold. On a line running below demand those hours are worth the variable cost avoided and nothing more. The second case is still an excellent project; it is simply an honest one.</p>
-        <p>State the condition yourself, before finance does. You will be believed the next time, which is worth more than the first number.</p>
-
-        <p class="sec">Section D &middot; Visual diagrams and templates</p>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 250" role="img" aria-label="Five day kaizen event Gantt and execution roadmap">
-            <rect width="760" height="250" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B" letter-spacing="1">
-              <text x="146" y="34">DAY 1</text><text x="264" y="34">DAY 2</text><text x="382" y="34">DAY 3</text><text x="500" y="34">DAY 4</text><text x="618" y="34">DAY 5</text>
-            </g>
-            <g stroke="#2E2A27"><path d="M136 44 V214"/><path d="M254 44 V214"/><path d="M372 44 V214"/><path d="M490 44 V214"/><path d="M608 44 V214"/><path d="M726 44 V214"/></g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#EFEBE4">
-              <text x="30" y="68">Video &amp; baseline</text><text x="30" y="98">Int / ext split</text><text x="30" y="128">Trystorm</text><text x="30" y="158">Install</text><text x="30" y="188">Trial &amp; report-out</text>
-            </g>
-            <g>
-              <rect x="136" y="56" width="118" height="16" fill="#8A9AA0" opacity=".8"/>
-              <rect x="254" y="86" width="118" height="16" fill="#8A9AA0" opacity=".8"/>
-              <rect x="372" y="86" width="50" height="16" fill="#8A9AA0" opacity=".5"/>
-              <rect x="254" y="116" width="118" height="16" fill="#8A9AA0" opacity=".65"/>
-              <rect x="372" y="116" width="118" height="16" fill="#8A9AA0" opacity=".65"/>
-              <rect x="372" y="146" width="118" height="16" fill="#C9A961" opacity=".85"/>
-              <rect x="490" y="146" width="118" height="16" fill="#C9A961" opacity=".85"/>
-              <rect x="608" y="176" width="118" height="16" fill="#7FA86B" opacity=".7"/>
-              <rect x="490" y="176" width="118" height="16" fill="#8A9AA0" opacity=".5"/>
-            </g>
-            <text x="30" y="234" fill="#7E766C" font-family="IBM Plex Sans, sans-serif" font-size="10">Gold bars are physical installation. 85% complete before day five, or it was a workshop.</text>
-          </svg>
-          <figcaption>Figure 6.1 — Installation starts on day three, not after the event. Everything to the left of it exists to make that possible.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 290" role="img" aria-label="SMED conversion chart showing internal and external setup before and after">
-            <rect width="760" height="290" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="40" y="30">MINUTES</text><text x="130" y="30">0</text><text x="276" y="30">50</text><text x="422" y="30">100</text><text x="568" y="30">150</text><text x="690" y="30">200</text>
-            </g>
-            <g stroke="#2E2A27"><path d="M130 40 V232"/><path d="M276 40 V232"/><path d="M422 40 V232"/><path d="M568 40 V232"/></g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#EFEBE4">
-              <text x="40" y="76">BEFORE</text><text x="40" y="148">AFTER</text>
-            </g>
-            <rect x="130" y="58" width="543" height="26" fill="#C2563F" opacity=".75"/>
-            <text x="300" y="76" fill="#17120A" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">INTERNAL 186 min &middot; machine stopped</text>
-            <rect x="130" y="92" width="88" height="18" fill="#8A9AA0" opacity=".6"/>
-            <text x="226" y="106" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="10">external 30 min</text>
-            <rect x="130" y="130" width="187" height="26" fill="#C9A961" opacity=".85"/>
-            <text x="140" y="148" fill="#17120A" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">INTERNAL 64 min</text>
-            <rect x="130" y="164" width="443" height="18" fill="#8A9AA0" opacity=".6"/>
-            <text x="300" y="178" fill="#17120A" font-family="IBM Plex Sans, sans-serif" font-size="10">external 152 min &middot; done while running</text>
-            <g stroke="#C9A961" stroke-width="1" stroke-dasharray="4 3" fill="none"><path d="M317 110 L317 130"/></g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="130" y="212">Converted: tooling staging 41 &middot; crane wait 18 &middot; paperwork 12 &middot; preheat 9</text>
-              <text x="130" y="230">Streamlined: clamps for bolts, pre-set shims, parallel two-person standard work</text>
-            </g>
-            <text x="130" y="266" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="11">65.6% reduction &middot; 122 min per changeover &middot; 406.7 h per year</text>
-          </svg>
-          <figcaption>Figure 6.2 — Most of the gain is conversion, not speed. Nobody in this crew works faster than they did before.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 300" role="img" aria-label="Thirty day kaizen newspaper table and 30-60-90 sustainment audit scorecard">
-            <rect width="760" height="300" fill="none"/>
-            <text x="40" y="26" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" letter-spacing="1.6">30-DAY KAIZEN NEWSPAPER</text>
-            <g stroke="#2E2A27" fill="none">
-              <rect x="40" y="38" width="680" height="26"/><rect x="40" y="64" width="680" height="24"/><rect x="40" y="88" width="680" height="24"/><rect x="40" y="112" width="680" height="24"/>
-            </g>
-            <g stroke="#2E2A27"><path d="M330 38 V136"/><path d="M450 38 V136"/><path d="M560 38 V136"/><path d="M640 38 V136"/></g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="50" y="55">ITEM</text><text x="340" y="55">OWNER</text><text x="460" y="55">DUE</text><text x="570" y="55">STATUS</text><text x="650" y="55">VERIFIED</text>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#B5ADA3">
-              <text x="50" y="80">Shadow outline on roll cart, second set</text><text x="340" y="80">R. Deneault</text><text x="460" y="80">Day 12</text><text x="570" y="80">Closed</text><text x="650" y="80">Yes</text>
-              <text x="50" y="104">Quarter-turn fasteners, drive side</text><text x="340" y="104">M. Hagen</text><text x="460" y="104">Day 21</text><text x="570" y="104">Open</text><text x="650" y="104">&mdash;</text>
-              <text x="50" y="128">C-shift TWI training, new sequence</text><text x="340" y="128">T. Oyelaran</text><text x="460" y="128">Day 28</text><text x="570" y="128">Open</text><text x="650" y="128">&mdash;</text>
-            </g>
-            <text x="40" y="172" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" letter-spacing="1.6">30-60-90 SUSTAINMENT SCORECARD</text>
-            <g stroke="#2E2A27" fill="none">
-              <rect x="40" y="184" width="680" height="24"/><rect x="40" y="208" width="680" height="24"/><rect x="40" y="232" width="680" height="24"/><rect x="40" y="256" width="680" height="24"/>
-            </g>
-            <g stroke="#2E2A27"><path d="M330 184 V280"/><path d="M460 184 V280"/><path d="M590 184 V280"/></g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="50" y="200">CHECK</text><text x="345" y="200">DAY 30</text><text x="475" y="200">DAY 60</text><text x="605" y="200">DAY 90</text>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#B5ADA3">
-              <text x="50" y="224">Changeover time, 5-run mean</text><text x="345" y="224">66 min</text><text x="475" y="224">64 min</text><text x="605" y="224">68 min</text>
-              <text x="50" y="248">Standard work followed, all 3 shifts</text><text x="345" y="248">A B only</text><text x="475" y="248">All 3</text><text x="605" y="248">All 3</text>
-              <text x="50" y="272">Audit level</text><text x="345" y="272">Team lead</text><text x="475" y="272">Supervisor</text><text x="605" y="272">Plant mgr</text>
-            </g>
-          </svg>
-          <figcaption>Figure 6.3 — Both templates, ready to use. Note the day 30 row: C shift not yet trained, and the changeover already two minutes off. That is the signal, four weeks early.</figcaption>
-        </figure>
-
-        <p class="sec">Section E &middot; Failure modes and Sensei warnings</p>
-
-        <h3>Engineers designing in a conference room without operators</h3>
-        <p>The solution will be elegant, it will be wrong in two or three specific ways that the operator could have named in thirty seconds, and the crew will have no ownership of a change that was done to them.</p>
-        <p>The failures are always physical and always small: the cart does not fit through the gap at the end of the stand, the fixture cannot be reached wearing gloves, the sequence assumes the crane is available when it never is at that hour. Those details do not exist in a drawing. They exist in the heads of people who have done the job at 03:00.</p>
-
-        <h3>Leaving half the changes as post-event tickets</h3>
-        <p>The single most reliable way to waste a kaizen event. Fifty percent implemented and fifty percent raised as maintenance or IT tickets means fifty percent will never happen, because those tickets join a queue prioritized by someone who was not in the room and has no stake in the result.</p>
-        <p>This is why the 85 percent standard exists and why pre-staging materials matters. If a change needs a part that was not ordered three weeks ago, it is not going in this week, and if it is not going in this week its probability drops by roughly half every month thereafter.</p>
-
-        <h3>Report-out in the boardroom</h3>
-        <p>Moving the day five report-out to a conference room with slides changes what the event was. On the floor, operators demonstrate and executives watch the work. In the boardroom, a facilitator presents and operators sit at the back.</p>
-        <p>The second version transfers nothing, proves nothing, and signals to the crew that the real audience is management rather than the process. It is also where the 85 percent standard quietly dies, because a slide can describe a change that is not installed, and a demonstration cannot.</p>
-
-        <h3>Failing to audit C shift at 30, 60 and 90</h3>
-        <p>Audits default to day shift because that is when auditors are present. C shift is where the standard is weakest, where the supervisor is thinnest on the ground, and where reversion begins.</p>
-        <p>An audit programme that never visits nights is measuring the shift least likely to drift and reporting it as the plant. Schedule at least one of the three audits on C shift and put it in the plan before the event ends, because it will not be added later.</p>
-
-        <p class="sec">Section F &middot; Gemba coaching challenge</p>
-
-        <div class="gemba">
-          <b>Part 1 &middot; Quantitative</b>
-          <p>A four-day event cut stand 4 roll change from 186 to 64 minutes. The line runs four changeovers a week, fifty weeks a year, at 18.5 tonnes an hour, with 6,000 hours of planned run time. The event cost $48,000. Contribution per hour of line time is $1,450; variable conversion cost is $310 an hour.</p>
-          <p>Calculate the percentage reduction, annual hours and tonnes gained, OEE availability lift, and payback under both a constrained line and a line running at 78 percent of demand. Then state which of the two you would put on the first slide to the steering committee, and what you would say about the other.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 2 &middot; Shop-floor diagnostic</b>
-          <p>At day 30 the audit shows changeover at a 66 minute mean, standard work followed on A and B shifts only, and C shift not yet trained. The kaizen newspaper has three open items, one of which is the C shift training, owned by someone who has since moved to another area. The quarter-turn fasteners were raised as a maintenance ticket and are at position 40 in the queue.</p>
-          <p>Diagnose which of these will cause the event to fail, in what order, and by roughly when. Say what you would do this week, what you would escalate, and what you would accept as permanently lost.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 3 &middot; Leadership dilemma</b>
-          <p>Your sponsor wants the day five report-out moved to the boardroom because the operations director and a visiting customer will be on site and "it will show better". He has been a genuine supporter of the programme, he secured the budget, and he is proud of the result.</p>
-          <p>Explain how you would decline without damaging the relationship, what you would offer instead that satisfies what he actually wants, and how you would handle it if he overrules you and the report-out happens in the boardroom anyway.</p>
-        </div>
+    <div id="jd-root">
+      <div id="jd-main" role="main" aria-label="Kaizen events and sustainment training">
+        <p class="eyebrow">Lean Sensei &middot; Interactive training module</p>
+        <h1 class="jd-h1">Kaizen events and sustainment, <em>designed, counted and kept.</em></h1>
+        <p class="jd-lead">Six levels from designing a kaizen event to SMED changeover analysis, the economics counted honestly, an event and sustainment studio, five manufacturing cases and advanced sustainment systems. Twelve activities, calculators, a changeover and 26-week sustainment model, and a final capstone. Each level ends with a 20-question assessment, and you need 80% to unlock the next. Progress is stored in this browser only; there is no account. All example data is fictional or illustrative.</p>
+        <noscript><p class="jd-flash">This module is interactive and needs JavaScript.</p></noscript>
+        <p class="jd-sub">Loading the training dashboard&hellip;</p>
       </div>
-      <aside class="spec">
-        <dl>
-          <dt>Chapter</dt><dd>Six of six</dd>
-          <dt>Core outputs</dt><dd>Changeover %, hours and tonnes gained, OEE lift, payback both ways</dd>
-          <dt>Ground</dt><dd>Rolling mill stand 4 roll change, three shifts</dd>
-          <dt>Sections</dt><dd>A deep dive &middot; B application &middot; C models &middot; D visuals &middot; E warnings &middot; F challenge</dd>
-          <dt>Figures</dt><dd>Five-day roadmap, SMED conversion, newspaper and scorecard templates</dd>
-          <dt></dt><dd><a href="/lean-sensei/">Back to the program &rarr;</a></dd>
-        </dl>
-      </aside>
     </div>
     <div class="pager wrap" style="padding-left:0;padding-right:0;max-width:none">
       <a href="/lean-sensei/pull-kanban-and-heijunka/"><span class="lbl">Previous</span>Pull systems and kanban</a>
@@ -1804,5 +1511,26 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
+<script src="ls/ls-core.js"></script>
+<script src="ls/cfg.js"></script>
+<script src="ls/ls-viz.js"></script>
+<script src="ls/ls-blocks.js"></script>
+<script src="ls/kz-calc.js"></script>
+<script src="ls/kz-model.js"></script>
+<script src="ls/kz-viz.js"></script>
+<script src="ls/kz-widgets.js"></script>
+<script src="ls/ls-store.js"></script>
+<script src="ls/content1.js"></script>
+<script src="ls/content2.js"></script>
+<script src="ls/content3.js"></script>
+<script src="ls/acts.js"></script>
+<script src="ls/ls-assess.js"></script>
+<script src="ls/bank.js"></script>
+<script src="ls/ls-capstone.js"></script>
+<script src="ls/capstone.js"></script>
+<script src="ls/ls-ui.js"></script>
+<script src="ls/kz-studio.js"></script>
+<script src="ls/ls-ui2.js"></script>
+<script>JD.ui.start(document.getElementById("jd-main"));</script>
 </body>
 </html>

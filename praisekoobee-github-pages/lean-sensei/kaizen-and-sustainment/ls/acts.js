@@ -1,0 +1,85 @@
+/* Activities. 1 to 4 are classification steps. 5 to 8 and 10 are calculation exercises. 9 and 11 use the studio. 12 is a checkbox plan. All data fictional. */
+(function (g) {
+  var JD = g.JD = g.JD || {}, A = JD.acts = {}, CA = JD.customActs = {}, M = JD.kz, K = JD.calc;
+  function s(q, opts, exp, multi) { return { q: q, opts: opts, exp: exp, multi: !!multi }; }
+  A.meta = { 1: 'Classify the elements of a changeover', 2: 'Event, workshop, project or daily improvement', 3: 'Find what the charter is missing', 4: 'Name the failure mode', 5: 'Reduction and capacity', 6: 'Availability and payback', 7: 'Read a changeover history', 8: 'Installation rate and open items', 9: 'Plan a changeover in the studio', 10: 'Economics, both ways', 11: 'Choose the sustainment controls', 12: 'Draft a sustainment plan' };
+  function cls(list) { return function (i, why) { return list.map(function (x, k) { return [x, k === i ? 1 : 0, k === i ? 'Right. ' + why : 'Not this one.']; }); }; }
+  var EL = cls(['Internal (the machine must be stopped)', 'External (can be done while it runs)', 'Safety or verification step (stays as written)']);
+  A[1] = { title: A.meta[1], intro: 'Classify each element of a press die change (illustrative).', steps: [
+    s('Fetch the new die from the die store.', EL(1, 'Moving the next die can be done during the run.'), 'This is the staging that a cart and a plan make external.'),
+    s('Lock out the press and verify zero energy.', EL(2, 'Isolation and verification follow the site procedure.'), 'Never shortened, converted or shared.'),
+    s('Unbolt the old die from the bolster.', EL(0, 'The press must be stopped and isolated for this.'), 'This is real internal work, and it can be streamlined with clamps.'),
+    s('Preheat the new die in the oven.', EL(1, 'It can be done offline while the press runs.'), 'Preheating offline is a classic conversion.'),
+    s('Complete the changeover log at the press, with the press stopped.', EL(1, 'The log does not need the press stopped.'), 'Paperwork at the machine with the machine down is waste.'),
+    s('Set the shut height after the new die is clamped.', EL(0, 'It needs the die in the press.'), 'Pre-set heights can make this a check, not an adjustment.')
+  ] };
+  var EV = cls(['Kaizen event', 'Workshop', 'Project', 'Daily improvement']);
+  A[2] = { title: A.meta[2], intro: 'Name the form of work in each situation (illustrative).', steps: [
+    s('A team of seven spends five days and ends with a prioritised list of 30 actions. Nothing is installed.', EV(1, 'A list without installed change is a workshop.'), 'Call it a workshop and plan the follow-up.'),
+    s('A team installs 7 of 8 changes by day four and operators demonstrate them on day five.', EV(0, 'Installed and used, above 85%.'), 'It meets the standard.'),
+    s('Engineers design an automated die handling system over four months with a capital budget.', EV(2, 'A longer, funded piece of work.'), 'It needs a project plan.'),
+    s('The team installs 4 of 10 changes and raises the other six as tickets.', EV(1, '40% installed is under the 85% standard.'), 'It was a workshop with some installation.'),
+    s('An operator moves a clamp to a better place after an idea and tells the team leader.', EV(3, 'A small change made by the person doing the job.'), 'Daily improvement is the base of the whole system.')
+  ] };
+  var CH = cls(['No numeric target', 'No physical boundary', 'No out-of-scope line', 'No sponsor', 'Nothing is missing']);
+  A[3] = { title: A.meta[3], intro: 'Each charter below has one thing missing, or nothing. Choose (illustrative).', steps: [
+    s('"Improve the roll change on stand 4. Sponsor: plant manager. Out of scope: the roll shop and the control system."', CH(0, 'There is no number or measurement.'), 'A target needs a number and a definition of how it is measured.'),
+    s('"Reduce die change time on press 7 from 104 to under 50 minutes, last good piece to next good piece. Out of scope: die design. Sponsor to be decided."', CH(3, 'No sponsor is named.'), 'Without a sponsor nobody clears the way.'),
+    s('"Reduce the format change on the packaging line from 62 to under 30 minutes. Sponsor: operations manager."', CH(2, 'No out-of-scope line.'), 'The team will find an adjacent problem on day two and follow it.'),
+    s('"Reduce arbor change on the slitting line from 160 to under 70 minutes, last good coil to next good coil, for the whole line. Out of scope: the coil handling system. Sponsor: plant manager."', CH(4, 'It has everything.'), 'A charter this short is enough.'),
+    s('"Reduce the changeover time at the mill by 50%. Out of scope: capital. Sponsor: plant manager."', CH(1, 'There is no physical boundary: which stand, which changeover?'), 'The team needs to know where the process starts and stops.')
+  ] };
+  var FM = cls(['Designed in a conference room', 'Half the changes left as tickets', 'Report-out moved to the boardroom', 'The night shift never audited']);
+  A[4] = { title: A.meta[4], intro: 'Name the failure mode in each story (illustrative).', steps: [
+    s('The cart does not fit through the gap at the end of the stand. The operators could have said so in thirty seconds.', FM(0, 'The design left out the people who know the details.'), 'Operators on the team prevent this.'),
+    s('Four changes are installed and the other four are raised as maintenance tickets at position 40 in the queue.', FM(1, 'Tickets join a queue of someone else\'s priorities.'), 'Hence the 85% standard.'),
+    s('The sponsor moves the day five report-out to a conference room because a visitor is on site.', FM(2, 'Slides replace demonstration.'), 'Offer to bring the visitor to the stand.'),
+    s('Three audits are done at 30, 60 and 90 days, all on day shift. Night shift reverts quietly.', FM(3, 'The shift most likely to drift is not visited.'), 'Put a night audit in the plan before the event ends.')
+  ] };
+  function finish(n, pct) { if (pct >= 80) JD.store.markActivity(n); return pct >= 80 ? 'Activity complete and recorded.' : 'Below 80%. Read the feedback and try again.'; }
+  function numbers(U, n, intro, items, extra) {
+    var h = U.h, esc = JD.viz.esc, u = U.uid('a' + n), box = h('div', { class: 'calcx jd-calc jd-act' });
+    box.innerHTML = '<h4>Activity ' + n + ' · ' + esc(A.meta[n]) + '</h4><p class="cx-sub">' + esc(intro) + '</p>';
+    if (extra) box.appendChild(extra);
+    var grid = h('div', { class: 'cx-grid jd-grid' }); items.forEach(function (it, k) { grid.appendChild(h('div', { class: 'cx-f' }, '<label for="' + u + k + '">' + esc(it[0]) + '</label><input id="' + u + k + '" type="text" inputmode="decimal" autocomplete="off">')); }); box.appendChild(grid);
+    var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my calculations'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(h('div', { class: 'jd-row' })).appendChild(btn); box.appendChild(out);
+    btn.onclick = function () { var ok = 0, rows = ''; items.forEach(function (it, k) { var x = parseFloat(box.querySelector('#' + u + k).value), tol = it[2] != null ? it[2] : 0.02, good = isFinite(x) && Math.abs(x - it[1]) <= tol; if (good) ok++; rows += '<li>' + (good ? '✓ ' : '✕ ') + esc(it[0]) + ': ' + K.round(it[1], 3) + (it[3] ? ' (' + esc(it[3]) + ')' : '') + '</li>'; }); var pct = ok / items.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + ok + ' of ' + items.length + ' correct. ' + finish(n, pct) + '</p><ul>' + rows + '</ul><p class="jd-hint">Figures come from the stated rules and illustrative data.</p>'; };
+    return box;
+  }
+  var r5 = K.reduction(120, 54), h5 = K.capacityHours(r5.saved, 5, 48), t5 = K.tonnes(h5, 10);
+  CA[5] = function (U) { return numbers(U, 5, 'A changeover falls from 120 to 54 minutes. The line does 5 changeovers a week for 48 weeks and runs at 10 tonnes an hour. Work to one decimal.', [['Minutes saved per changeover', r5.saved, 0.05, '120 - 54 = 66'], ['Reduction (%)', r5.pct, 0.05, '66 / 120 x 100 = 55.0'], ['Changeovers per year', 240, 0.5, '5 x 48'], ['Hours released per year', h5, 0.05, '66 x 240 / 60 = 264'], ['Output available if sold (tonnes)', t5, 0.5, '264 x 10 = 2,640']]); };
+  var d6b = K.downHours(90, 300), d6a = K.downHours(45, 300), av6b = K.availability(4800, d6b), av6a = K.availability(4800, d6a), h6 = K.capacityHours(45, 300 / 50, 50), pb6a = K.paybackMonths(30000, K.annualValue(h6, 400)), pb6b = K.paybackMonths(30000, K.annualValue(h6, 100));
+  CA[6] = function (U) { return numbers(U, 6, 'A changeover falls from 90 to 45 minutes, 300 changeovers a year, 4,800 planned run hours. Event cost $30,000. Contribution $400 an hour if sold; $100 an hour of variable cost avoided if not. Work to one decimal.', [['Availability before (%)', av6b, 0.06, '(4,800 - 450) / 4,800 = 90.6'], ['Availability after (%)', av6a, 0.06, '(4,800 - 225) / 4,800 = 95.3'], ['Hours released per year', h6, 0.05, '45 x 300 / 60 = 225'], ['Payback if the hours are sold (months)', pb6a, 0.06, '30,000 / (225 x 400) x 12 = 4.0'], ['Payback if the line is below demand (months)', pb6b, 0.06, '30,000 / (225 x 100) x 12 = 16.0']]); };
+  var v7 = K.variation([96, 88, 120, 92, 104]);
+  CA[7] = function (U) { return numbers(U, 7, 'Five changeovers (minutes): 96, 88, 120, 92, 104. Work to two decimals; sample standard deviation (n - 1).', [['Mean (min)', v7.mean, 0.01, '500 / 5 = 100'], ['Range (min)', v7.range, 0.01, '120 - 88 = 32'], ['Standard deviation (min)', v7.sd, 0.02, 'sqrt(640 / 4) = 12.65'], ['Coefficient of variation (%)', v7.cv, 0.05, '12.65 / 100 x 100'], ['Slowest divided by fastest', 120 / 88, 0.01, '120 / 88 = 1.36']]); };
+  CA[8] = function (U) { return numbers(U, 8, 'An event agreed 9 changes. Seven are installed and used. Two are tickets. Work to one decimal.', [['Installed share (%)', K.installedShare(7, 9), 0.05, '7 / 9 x 100 = 77.8'], ['Changes that must be installed to reach 85%', 8, 0.01, '9 x 0.85 = 7.65, so 8'], ['Chance a ticket is ever installed after 2 months, from 90% now with a 1-month half-life (%)', K.survival(90, 2, 1), 0.05, '90 x 0.5 ^ 2 = 22.5'], ['Adherence if 9 of 12 changeovers followed the standard (%)', K.adherence(9, 12), 0.05, '9 / 12 x 100 = 75']]); };
+  function studioAct(n, intro, tab, o, check, withReason) {
+    return function (U) {
+      var h = U.h, esc = JD.viz.esc, box = h('div', { class: 'calcx jd-calc jd-act' }); box.innerHTML = '<h4>Activity ' + n + ' · ' + esc(A.meta[n]) + '</h4><p class="cx-sub">' + esc(intro) + '</p>';
+      var host = h('div'); box.appendChild(host); setTimeout(function () { JD.simui.mount(host, Object.assign({ tool: 'studio', tab: tab }, o || {})); }, 0);
+      var extra = null; if (withReason) { extra = h('div', { class: 'cx-f' }, '<label for="a' + n + 'r">Why will your plan work, and what would you check first? (one or two sentences)</label><textarea id="a' + n + 'r" rows="3"></textarea>'); box.appendChild(extra); }
+      var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my result'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(btn); box.appendChild(out);
+      btn.onclick = function () { var st = host.kzStudio && host.kzStudio.get(); if (!st) return; var r = check(st, extra && box.querySelector('#a' + n + 'r').value.trim(), host.kzStudio), ok = r.items.filter(function (x) { return x.ok; }).length, pct = ok / r.items.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + Math.round(pct) + '%. ' + finish(n, pct) + '</p><ul>' + r.items.map(function (x) { return '<li>' + (x.ok ? '✓ ' : '✕ ') + esc(x.t) + '</li>'; }).join('') + '</ul><p class="jd-hint">Estimates from the studio\'s stated rules, not measured results.</p>'; };
+      return box;
+    };
+  }
+  CA[9] = studioAct(9, 'Case B, the slitting line, with no moves chosen yet. Open the SMED tab, convert what can be done while the line runs, streamline if you can justify it, and keep the safety steps as they are. Aim for a reduction of at least 55%, with at least three elements converted. Then press Check.', 'smed', { key: 'B', blank: true }, function (st, why, api) {
+    var a = api.analyze(); if (!a.ok) return { items: [{ ok: false, t: 'The plan is not valid: ' + a.errors[0] }] };
+    var conv = a.rows.filter(function (r) { return r.move === 'convert'; }).length;
+    return { items: [{ ok: true, t: 'The plan is valid and the safety step was left as it is.' }, { ok: a.pct >= 55 - 1e-9, t: 'Reduction is ' + K.round(a.pct, 1) + '% (55% or more is needed).' }, { ok: conv >= 3, t: conv + ' elements converted (at least 3).' }, { ok: a.warnings.length === 0, t: a.warnings.length ? a.warnings[0] : 'No second person is used without written standard work.' }] };
+  });
+  var c10 = M.CASES.C, a10 = M.analyze(c10.els, c10.plan, true), e10 = M.economics({ before: a10.before, after: a10.after, perWeek: c10.perWeek, weeks: c10.weeks, rate: c10.rate, run: c10.run, cost: c10.cost, contrib: c10.contrib, varcost: c10.varcost, soldOut: true });
+  CA[10] = function (U) { return numbers(U, 10, 'Case C, the press line (illustrative). Open the Economics tab with case C loaded and read it, or work it by hand: before ' + K.round(a10.before, 1) + ' min, after ' + K.round(a10.after, 1) + ' min, 10 changeovers a week, 48 weeks, event cost $30,000, contribution $95 an hour, variable cost avoided $40 an hour.', [['Reduction (%)', e10.pct, 0.1, 'From the studio'], ['Hours released per year', e10.hours, 0.5, 'Minutes saved x 480 / 60'], ['Annual value if sold ($)', e10.valueConstrained, 5, 'Hours x 95'], ['Payback if sold (months)', e10.paybackConstrained, 0.06, '30,000 / value x 12'], ['Payback if the line is below demand (months)', e10.paybackUnconstrained, 0.1, '30,000 / (hours x 40) x 12']]); };
+  CA[11] = studioAct(11, 'Open the Sustainment tab. Your leaders can sustain at most five of the six controls. Choose them so that the model keeps at least 70% of the gain at week 26, and include training on every shift. Then press Check.', 'sust', { key: 'A' }, function (st, why, api) {
+    var r = api.sustain(), on = Object.keys(st.sus.controls).filter(function (k) { return st.sus.controls[k]; });
+    if (!r.ok) return { items: [{ ok: false, t: r.errors[0] }] };
+    return { items: [{ ok: on.length <= 5, t: on.length + ' controls chosen (at most 5).' }, { ok: !!st.sus.controls.twi, t: 'Training on every shift is included.' }, { ok: r.kept >= 70, t: 'The model keeps ' + K.round(r.kept, 0) + '% of the gain at week 26 (70% or more is needed).' }, { ok: !st.sus.controls.auditC || !!st.sus.controls.audits, t: 'Night-shift audits only count when audits are in the plan.' }] };
+  });
+  var PLAN = [['One owner and a due date for every open item, posted at the process', 1, 'The newspaper.'], ['Job instruction training on every shift within two weeks', 1, 'The event team is usually day shift.'], ['What the team leader, supervisor and manager each check, and where it is recorded', 1, 'Leader standard work.'], ['A short daily huddle that escalates what it cannot solve', 1, 'Drift is seen within a day.'], ['Audits at 30, 60 and 90 days by different levels, one on the night shift', 1, 'The weakest shift is audited.'], ['A review a year later with the same chart as the charter', 1, 'The real result is a year later.'], ['Report the best run as the new changeover time', 0, 'One run is not a result.'], ['Raise the uninstalled changes as tickets and count them done', 0, 'Tickets are not installed changes.'], ['Audit day shift only because the auditors are there', 0, 'Nights are where reversion begins.'], ['Move the report-out to the boardroom for the visitor', 0, 'Slides can describe what is not installed.']];
+  CA[12] = function (U) {
+    var h = U.h, esc = JD.viz.esc, box = h('div', { class: 'calcx jd-calc jd-act' }), u = U.uid('a12'); box.innerHTML = '<h4>Activity 12 · ' + esc(A.meta[12]) + '</h4><p class="cx-sub">Tick the actions that belong in a sound sustainment plan. Leave the ones that do not.</p><fieldset class="jd-fs"><legend>Candidate actions</legend>' + PLAN.map(function (x, i) { return '<label class="jd-opt"><input type="checkbox" id="' + u + i + '"> ' + esc(x[0]) + '</label>'; }).join('') + '</fieldset>';
+    var btn = h('button', { type: 'button', class: 'jd-btn solid' }, 'Check my plan'), out = h('div', { role: 'status', 'aria-live': 'polite' }); box.appendChild(btn); box.appendChild(out);
+    btn.onclick = function () { var ok = 0, rows = ''; PLAN.forEach(function (x, i) { var on = box.querySelector('#' + u + i).checked, good = (on ? 1 : 0) === x[1]; if (good) ok++; rows += '<li>' + (good ? '✓ ' : '✕ ') + esc(x[0]) + ': ' + (x[1] ? 'belongs in the plan. ' : 'does not belong. ') + esc(x[2]) + '</li>'; }); var pct = ok / PLAN.length * 100; out.innerHTML = '<p class="jd-fb ' + (pct >= 80 ? 'ok' : 'bad') + '">' + ok + ' of ' + PLAN.length + ' correct. ' + finish(12, pct) + '</p><ul>' + rows + '</ul>'; };
+    return box;
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
