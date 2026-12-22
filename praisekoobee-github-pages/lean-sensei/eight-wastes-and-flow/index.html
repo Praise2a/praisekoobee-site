@@ -74,6 +74,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"Muda, Mura, Muri and systemic flow."}]}</script>
+<link rel="stylesheet" href="ls/ls.css">
 </head>
 <body data-route="ls-1">
 <style>
@@ -673,323 +674,14 @@ footer{padding:72px 0 40px}
 <article class="page" id="view-ls-1">
   <div class="wrap">
     <a class="back" href="/lean-sensei/">&larr; Lean Sensei</a>
-    <div class="page-head">
-      <p class="eyebrow">Lean Sensei &middot; Chapter one</p>
-      <h1>Muda, Mura, Muri <em>and systemic flow.</em></h1>
-      <p class="standfirst">The 3Ms and the causal chain between them, a full engineering breakdown of all eight wastes, and the arithmetic that proves a work-in-process cap shortens lead time without any machine running faster.</p>
-    </div>
-    <div class="doc">
-      <div class="prose">
-        <div class="ch-nav">
-          <a class="cur" href="/lean-sensei/eight-wastes-and-flow/">01</a><a href="/lean-sensei/value-streams-push-and-pull/">02</a><a href="/lean-sensei/5s-and-visual-management/">03</a><a href="/lean-sensei/standard-work-and-twi/">04</a><a href="/lean-sensei/pull-kanban-and-heijunka/">05</a><a href="/lean-sensei/kaizen-and-sustainment/">06</a><a href="/lean-sensei/oee-ooe-and-teep/">07</a>
-        </div>
-
-        <p class="sec">Section A &middot; Theoretical and engineering deep dive</p>
-
-        <h2>The 3Ms, and the direction of causation</h2>
-        <p>Most plants hunt muda and leave the two conditions that manufacture it untouched. That is the whole reason waste returns after a kaizen event, and why the second event in the same area produces less than the first.</p>
-        <p>The chain runs in one direction and it is worth being precise about it.</p>
-        <p><strong>Mura</strong> is unevenness. Variability in schedule, in mix, in arrival rate, in method between shifts. A caster sequence that runs four heats of one grade and then switches. An order book that is light on Monday and impossible by Thursday. A threading cell where A shift runs one sequence and C shift runs another.</p>
-        <p><strong>Muri</strong> is overburden, and it is what unevenness produces when the peak arrives. A ladle crane asked to serve three bays in the same hour. An operator whose standard work needs 118 seconds against a 110 second takt. A furnace pushed above design rate to recover a schedule that was never level in the first place.</p>
-        <p><strong>Muda</strong> is the waste you can see, and it is mostly the residue of the first two. The expediting, the rework from the rushed heat, the buffer built in front of the crane, the inventory staged because nobody trusts the sequence.</p>
-        <p>So the causation is <strong>mura creates muri, and muri generates muda</strong>. Attack the visible muda first and it regenerates, because the generator is still running. Level the demand and unload the overburden, and a surprising amount of waste disappears without anyone conducting a waste walk at all.</p>
-        <p>This is also why waste-walk programmes plateau. They are an inventory of symptoms. Useful once, as a way of teaching people to see, and close to worthless as a standing management system.</p>
-
-        <h2>Why overproduction is the mother of all wastes</h2>
-        <p>Overproduction is making more than the next process needs, or earlier than it needs it. It generates all seven of the others, and it is the hardest of the eight to see.</p>
-        <p>It is hard to see for two reasons, and both are organizational rather than technical.</p>
-        <p>First, <strong>the machines look busy.</strong> A visitor walking a plant in full overproduction sees equipment running, cranes moving, people working. Nothing presents as a problem. The same plant with overproduction removed looks quieter, and quiet makes supervisors uncomfortable.</p>
-        <p>Second, <strong>local efficiency KPIs reward it.</strong> If the cutoff line is measured on tonnage, and the operator earns a bonus on tonnage, then overproducing is not a defect in the operator's judgment. It is compliance with the measurement system. You will not coach it out of them, because they are doing exactly what you asked.</p>
-        <p>Trace what happens once the extra joints exist. They have to go somewhere, which is <strong>inventory</strong>. They have to be moved there, which is <strong>transportation</strong> and crane time. Someone counts, stages and later re-finds them, which is <strong>motion</strong>. They sit long enough for coating to degrade or heat numbers to be queried, so defects are discovered late and in large lots, which is <strong>defects</strong>. The buffer decouples processes so the downstream starves at the wrong moment, which is <strong>waiting</strong>. The inventory hides the line's real problems so nobody solves them and the best people spend the shift expediting, which is <strong>non-utilized talent</strong>. And material staged out of sequence gets re-inspected and re-handled, which is <strong>extra processing</strong>.</p>
-        <div class="pull">You cannot coach a man out of overproducing while you are paying him by the ton.</div>
-
-        <h2>The eight wastes, in engineering terms</h2>
-        <p>For each one: what it physically looks like, what causes it in the system, how to detect it at the gemba, and what actually removes it. Anything short of the fourth column is a workaround.</p>
-
-        <div class="w8">
-          <div class="w8r"><h4>Defects</h4>
-            <p><b>Symptom</b> Rework bays, hold tags, repeat NDT, scrap bins near the end of the line.</p>
-            <p><b>Root cause</b> Variation not controlled at source; inspection placed at the end of a long queue so feedback arrives hours or days late.</p>
-            <p><b>Gemba detection</b> Walk the hold area and date-stamp the material. If the oldest hold predates the last process change, the loop is not closed.</p>
-            <p><b>Countermeasure</b> Move detection to the point of creation. Poka-yoke the mechanism, not the inspection. Shrink the batch so the feedback loop is minutes.</p>
-          </div>
-          <div class="w8r"><h4>Overproduction</h4>
-            <p><b>Symptom</b> Full racks, material ahead of schedule, equipment running with no pull signal.</p>
-            <p><b>Root cause</b> Local efficiency and tonnage incentives; long changeovers that make large batches feel rational; schedules pushed independently to several processes.</p>
-            <p><b>Gemba detection</b> Ask the operator what tells him to make the next one. If the answer is the schedule rather than the downstream signal, you are in push.</p>
-            <p><b>Countermeasure</b> Change the measurement before the method. Then one pacemaker, pull everywhere upstream, and changeover reduction to make small batches viable.</p>
-          </div>
-          <div class="w8r"><h4>Waiting</h4>
-            <p><b>Symptom</b> Operators idle mid-cycle, equipment stopped waiting on a crane, ladle held, tundish not ready.</p>
-            <p><b>Root cause</b> Unbalanced work content against takt; shared resources with no priority rule; upstream variability.</p>
-            <p><b>Gemba detection</b> Stand for one full cycle with a watch. Waiting never shows on a shift report because the shift still made rate.</p>
-            <p><b>Countermeasure</b> Rebalance to planned cycle time; a published priority rule for shared cranes; attack the upstream variability rather than buffering against it.</p>
-          </div>
-          <div class="w8r"><h4>Non-utilized talent</h4>
-            <p><b>Symptom</b> Improvement ideas raised once and never again; experienced operators excluded from automation projects; the same person expediting every shift.</p>
-            <p><b>Root cause</b> No mechanism to receive an idea; engineering specifying from the office; tribal knowledge treated as anecdote rather than data.</p>
-            <p><b>Gemba detection</b> Ask an operator with fifteen years what they would change. Then ask when anyone last asked them.</p>
-            <p><b>Countermeasure</b> A visible suggestion loop with a response time commitment. Operators in the room when the sensor spec is written, not after it is installed.</p>
-          </div>
-          <div class="w8r"><h4>Transportation</h4>
-            <p><b>Symptom</b> Double and triple handling, material staged twice because the first area filled, joints moved outdoors and brought back.</p>
-            <p><b>Root cause</b> Layout built by addition over decades; batch sizes that exceed point-of-use capacity; no FIFO discipline between processes.</p>
-            <p><b>Gemba detection</b> Follow one joint end to end and count every pick-up. Count crane moves, not metres.</p>
-            <p><b>Countermeasure</b> Relayout toward flow where capital allows; where it does not, FIFO lanes and container sizing so material is set down once.</p>
-          </div>
-          <div class="w8r"><h4>Inventory</h4>
-            <p><b>Symptom</b> Racks at maximum, yard storage, material you cannot date, obsolete grades.</p>
-            <p><b>Root cause</b> Protection against problems nobody has solved: long setups, unreliable equipment, supplier variability.</p>
-            <p><b>Gemba detection</b> Ask what each pile is protecting against. Every pile has an answer, and the answer is the project list.</p>
-            <p><b>Countermeasure</b> Lower the level deliberately and incrementally, solve the rock that surfaces, lower again. Never all at once.</p>
-          </div>
-          <div class="w8r"><h4>Motion</h4>
-            <p><b>Symptom</b> Walking to a crib, bending below knee height, reaching behind, eye-searching a screen, clicking through four systems.</p>
-            <p><b>Root cause</b> Workstation laid out by what fits rather than by frequency of use; tooling stored centrally for control rather than at point of use.</p>
-            <p><b>Gemba detection</b> Spaghetti diagram for one full cycle, pencil on paper, standing there.</p>
-            <p><b>Countermeasure</b> Point-of-use storage inside the strike zone, shadow boards, and removal of the search entirely rather than making it faster.</p>
-          </div>
-          <div class="w8r"><h4>Extra processing</h4>
-            <p><b>Symptom</b> Weld finishes polished beyond specification, double inspection, re-measuring what was already measured, reports nobody reads.</p>
-            <p><b>Root cause</b> Specification drift and defensive practice; no one authorized to decide that a step is unnecessary; inherited customer requirements never re-tested.</p>
-            <p><b>Gemba detection</b> Ask which drawing or standard requires the step. If nobody can cite it, you have found it.</p>
-            <p><b>Countermeasure</b> Take the question to the customer or the standard with evidence. Most over-specification survives because nobody asked.</p>
-          </div>
-        </div>
-
-        <h2>Transportation is not motion</h2>
-        <p>Nearly every waste walk I have reviewed confuses these two, and the confusion is expensive because the countermeasures sit in different budgets.</p>
-        <p><strong>Transportation moves the thing.</strong> Material, work in process, or data. Joints travelling from the mill to the finishing bay. A slab moved twice because the first staging area filled. A file re-keyed from one system to another. The fix is layout, flow, batch size and system integration, and it usually requires capital and a shutdown.</p>
-        <p><strong>Motion moves the person.</strong> Walking, bending, reaching, eye-searching a board, clicking through screens. The fix is workstation design and 5S, and it usually requires a weekend and a shadow board.</p>
-        <p>Misclassify a motion problem as transportation and you will write a capital request for a conveyor when the answer was a point-of-use rack. I have seen that exact request approved.</p>
-
-        <h2>River and rocks, lowered deliberately</h2>
-        <p>Ohno's model is usually taught as a picture and left there. The engineering content is in how you lower the water.</p>
-        <p>Inventory is the water. Underneath sit the rocks: the ninety-minute setup, the unplanned breakdown, the supplier who delivers to a window rather than a time, the scrap rate nobody has characterized. While the water is high, the line runs smoothly and none of those problems presents as urgent. That is not an accident, it is the function the inventory is performing.</p>
-        <p>Lower the level and exactly one rock breaks the surface first. That rock is your project. Solve it, lower again, and the next one appears. The sequence is chosen for you, which is the model's real gift, because the hardest question in a plant is usually not how to fix something but which thing to fix first.</p>
-        <p>The discipline is <strong>incremental and from the right end</strong>. Cut WIP in one step across the whole stream and you will starve the constraint, output will drop, and the method will be blamed rather than the execution. Lower in steps of ten to fifteen percent. Lower first where the stream is most stable. And never cut the buffer that directly protects the constraint until the constraint's own reliability has been addressed, because that buffer is not waste, it is protection.</p>
-
-        <p class="sec">Section B &middot; Heavy industry applications</p>
-
-        <h3>Tonnage-bonus overproduction on a pipe cutoff line</h3>
-        <p>A cutoff line paid on tonnage will produce tonnage. Operators run ahead of the finishing bay's pull, racks fill, and material moves outdoors. Nothing in that behaviour is irrational. The line is optimizing exactly what it is measured on, and the plant pays for it downstream in handling, rust and late-discovered defects. Any attempt to fix this with coaching, signage or a kaizen event fails while the bonus formula is unchanged. The first countermeasure is a measurement change: pay on schedule adherence or on downstream pull satisfied, not on tons through the saw.</p>
-
-        <h3>Crane double handling and yard rusting</h3>
-        <p>When the first staging area fills, material goes to the second. When that fills, it goes outside. Each move is a crane cycle on a shared, constrained resource, and outdoor storage introduces surface condition problems that produce rework at coating. Count crane moves per joint rather than metres travelled, because on a steel plant the crane is usually the real constraint and every double handle is a cycle taken from someone else.</p>
-
-        <h3>Caster tundish and ladle waiting</h3>
-        <p>On a single-strand caster, waiting presents as sequence gaps: ladle on the turret and not open, tundish not preheated, SEN change not staged. The loss is not the minutes, it is the sequence length. A broken sequence costs a tundish, a preheat cycle and a start-up transition with the yield and quality consequences attached. This is why caster waiting must be analysed against sequence integrity rather than against downtime minutes, which is how most reporting systems classify it.</p>
-
-        <h3>Tribal knowledge ignored during sensor automation</h3>
-        <p>An automation project specified in the office installs sensors measuring what engineering believed mattered. The operator who has run the line for fifteen years knew which of those signals was meaningless and which condition, unmeasured, actually predicted the failure. Nobody asked. The project delivers data, not prediction, and the plant concludes automation does not work here. The waste is the knowledge, not the hardware.</p>
-
-        <h3>Over-polished weld finishes</h3>
-        <p>A finish specification tightened years ago for one customer becomes the house standard for all. Nobody re-tests it, because the person who could authorize relaxing it has no reason to take the risk. Extra processing of this kind survives on nobody's deliberate decision. Finding it requires one question, asked at the process: which document requires this?</p>
-
-        <p class="sec">Section C &middot; Quantitative models and worked calculations</p>
-
-        <h3>Problem 1 &mdash; Baseline and WIP-capped lead time</h3>
-        <p>Take the section of a tube finishing line between hydrotest and final inspection.</p>
-
-        <div class="calc">
-          <h4>Current state</h4>
-          <table>
-            <tr><td>T &middot; throughput</td><td>42 joints / h</td></tr>
-            <tr><td>W &middot; WIP between hydrotest and final inspection</td><td>630 joints</td></tr>
-            <tr class="tot"><td>LT &middot; lead time through the section</td><td>15.0 h</td></tr>
-          </table>
-          <span class="eq">LT = W &divide; T = 630 &divide; 42 = 15.0 hours</span>
-        </div>
-
-        <div class="calc">
-          <h4>After a WIP cap of 210 joints, nothing else changed</h4>
-          <table>
-            <tr><td>T &middot; throughput, unchanged</td><td>42 joints / h</td></tr>
-            <tr><td>W &middot; capped WIP</td><td>210 joints</td></tr>
-            <tr class="tot"><td>LT &middot; lead time</td><td>5.0 h</td></tr>
-          </table>
-          <span class="eq">LT = 210 &divide; 42 = 5.0 hours &nbsp;&rarr;&nbsp; 10.0 hours removed with no change in cycle time, crew or equipment</span>
-        </div>
-
-        <p>The result is counter-intuitive and it is the argument you will need with operations. Throughput is set by the constraint, not by the size of the queue in front of it. Adding WIP adds lead time at exactly one hour per 42 joints and adds no output whatever.</p>
-
-        <h3>Problem 2 &mdash; What the removed WIP is worth</h3>
-        <p>Lead time alone rarely funds anything. Convert it.</p>
-
-        <div class="calc">
-          <h4>Carrying cost and floor space released</h4>
-          <table>
-            <tr><td>WIP removed</td><td>420 joints</td></tr>
-            <tr><td>Standard cost per joint</td><td>$680</td></tr>
-            <tr><td>Capital released</td><td>$285,600</td></tr>
-            <tr><td>Annual carrying rate: capital, insurance, handling, obsolescence, damage</td><td>22%</td></tr>
-            <tr><td>Annual carrying cost avoided</td><td>$62,832</td></tr>
-            <tr><td>Rack footprint, 24 joints per rack</td><td>17.5 racks</td></tr>
-            <tr><td>Floor area per rack</td><td>11.2 m&sup2;</td></tr>
-            <tr class="tot"><td>Floor space released</td><td>196 m&sup2;</td></tr>
-          </table>
-          <span class="eq">420 &times; $680 = $285,600 &nbsp;|&nbsp; $285,600 &times; 0.22 = $62,832 / yr</span>
-          <span class="eq">420 &divide; 24 = 17.5 racks &nbsp;&times;&nbsp; 11.2 m&sup2; = 196 m&sup2; released</span>
-        </div>
-
-        <div class="simx">
-  <div class="sim-head"><h4>The conveyor and the queue</h4><button class="sim-btn" id="s1_btn" type="button">Pause</button></div>
-  <p class="cx-sub">Hydrotest releases joints, final inspection consumes them at a fixed rate. Raise the WIP cap and watch the queue grow, the lead time grow, and the throughput refuse to move.</p>
-  <canvas class="sim-canvas" id="s1_c" height="190"></canvas>
-  <div class="sim-ctl">
-    <div class="sim-s"><label for="s1_cap">WIP cap, joints <b id="s1_cap_v">210</b></label><input type="range" id="s1_cap" min="30" max="630" value="210" step="30"></div><div class="sim-s"><label for="s1_rate">Inspection rate, joints/h <b id="s1_rate_v">42</b></label><input type="range" id="s1_rate" min="20" max="60" value="42" step="1"></div><div class="sim-s"><label for="s1_rel">Release pressure <b id="s1_rel_v">3</b></label><input type="range" id="s1_rel" min="1" max="3" value="3" step="1"></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi alt"><b id="s1_wip">0</b><span>WIP in the bay</span></div><div class="cx-kpi"><b id="s1_thr">0.0</b><span>Throughput, joints/h</span></div><div class="cx-kpi"><b id="s1_lt">0.0</b><span>Measured lead time, h</span></div><div class="cx-kpi"><b id="s1_th">5.0</b><span>Little’s Law predicts, h</span></div>
-  </div>
-  <p class="cx-note" id="s1_note">Starting up. Give it a few seconds of simulated time to reach steady state.</p>
-</div>
-
-        <div class="calcx">
-  <h4>Work it yourself &middot; Little's Law</h4>
-  <p class="cx-sub">Change any input. The lead time, the capital released and the carrying cost all follow.</p>
-  <div class="cx-grid">
-    <div class="cx-f"><label for="c1_t">Throughput, joints/h</label><input type="number" id="c1_t" value="42" step="1" min="1"></div><div class="cx-f"><label for="c1_w">WIP now, joints</label><input type="number" id="c1_w" value="630" step="10" min="0"></div><div class="cx-f"><label for="c1_c">WIP cap, joints</label><input type="number" id="c1_c" value="210" step="10" min="0"></div><div class="cx-f"><label for="c1_p">Cost per joint, $</label><input type="number" id="c1_p" value="680" step="10" min="0"></div>
-    <div class="cx-f"><label for="c1_r">Carrying rate, %</label><input type="number" id="c1_r" value="22" step="1" min="0"></div><div class="cx-f"><label for="c1_k">Joints per rack</label><input type="number" id="c1_k" value="24" step="1" min="1"></div><div class="cx-f"><label for="c1_a">m&sup2; per rack</label><input type="number" id="c1_a" value="11.2" step="0.1" min="0"></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi alt"><b id="c1_lt1">15.0</b><span>Lead time now, h</span></div><div class="cx-kpi"><b id="c1_lt2">5.0</b><span>Lead time capped, h</span></div><div class="cx-kpi"><b id="c1_rem">10.0</b><span>Hours removed</span></div><div class="cx-kpi"><b id="c1_cap">$285,600</b><span>Capital released</span></div>
-  </div>
-  <div class="cx-res" style="margin-top:1px">
-    <div class="cx-kpi"><b id="c1_car">$62,832</b><span>Carrying cost avoided / yr</span></div><div class="cx-kpi alt"><b id="c1_sp">196</b><span>m&sup2; floor released</span></div><div class="cx-kpi alt"><b id="c1_rk">17.5</b><span>Racks freed</span></div><div class="cx-kpi alt"><b id="c1_cut">67%</b><span>WIP reduction</span></div>
-  </div>
-  <div class="cx-track"><div class="lbl"><span>Lead time, capped against current</span><span id="c1_pct">33%</span></div><div class="cx-rail"><div class="cx-fill" id="c1_bar" style="width:33%"></div></div></div>
-  <p class="cx-note" id="c1_note"></p>
-</div>
-
-        <p>Two cautions on that arithmetic, and you should raise both before anyone else does.</p>
-        <p>The carrying rate is an assumption and it will be challenged. State the components, let finance set the rate, and recalculate in front of them. A case that survives the challenge is worth more than a case with a better number.</p>
-        <p>The floor space is only money if something is waiting to use it. Released area in a corner nobody needs is a photograph, not a saving. If the 196 m&sup2; defers an extension or absorbs a new line, say which. If it does not, report it as space and claim no dollars.</p>
-
-        <p class="sec">Section D &middot; Visual diagrams and templates</p>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 360" role="img" aria-label="Causal web with overproduction at the centre and arrows to the seven other wastes">
-            <rect width="760" height="360" fill="none"/>
-            <g fill="none" stroke="#4A443C" stroke-width="1">
-              <path d="M380 180 L182 76"/><path d="M380 180 L148 180"/><path d="M380 180 L182 284"/>
-              <path d="M380 180 L578 76"/><path d="M380 180 L612 180"/><path d="M380 180 L578 284"/>
-              <path d="M380 180 L380 312"/>
-            </g>
-            <ellipse cx="380" cy="180" rx="98" ry="40" fill="#C9A961" opacity=".14" stroke="#C9A961" stroke-width="1.4"/>
-            <text x="380" y="175" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" text-anchor="middle">OVERPRODUCTION</text>
-            <text x="380" y="194" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="11" text-anchor="middle">more, or earlier, than pulled</text>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#EFEBE4" text-anchor="middle">
-              <g><rect x="78" y="58" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="130" y="78">Inventory</text></g>
-              <g><rect x="44" y="165" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="96" y="185">Transport</text></g>
-              <g><rect x="78" y="269" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="130" y="289">Motion</text></g>
-              <g><rect x="578" y="58" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="630" y="78">Defects</text></g>
-              <g><rect x="612" y="165" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="664" y="185">Waiting</text></g>
-              <g><rect x="578" y="269" width="104" height="30" fill="#221F1D" stroke="#4A443C"/><text x="630" y="289">Extra processing</text></g>
-              <g><rect x="312" y="297" width="136" height="30" fill="#221F1D" stroke="#4A443C"/><text x="380" y="317">Non-utilized talent</text></g>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#7E766C">
-              <text x="40" y="36">MURA &rarr; MURI &rarr; MUDA</text>
-            </g>
-          </svg>
-          <figcaption>Figure 1.1 — Overproduction does not sit alongside the other seven. It generates them, which is why a waste walk that treats all eight as peers produces a list rather than a plan.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 300" role="img" aria-label="River and rocks before and after incremental inventory reduction">
-            <rect width="760" height="300" fill="none"/>
-            <rect x="40" y="70" width="320" height="170" fill="#8A9AA0" opacity=".22"/>
-            <path d="M40 70 H360" stroke="#8A9AA0" stroke-width="2"/>
-            <text x="48" y="60" fill="#8A9AA0" font-family="IBM Plex Sans, sans-serif" font-size="11" letter-spacing="1">WIP 630 &middot; ALL ROCKS SUBMERGED</text>
-            <g fill="#4A443C"><path d="M70 240 l34-44 34 44Z"/><path d="M150 240 l40-58 40 58Z"/><path d="M250 240 l30-38 30 38Z"/><path d="M310 240 l26-30 26 30Z"/></g>
-            <path d="M40 240 H360" stroke="#5A5248" stroke-width="1.5"/>
-            <rect x="400" y="176" width="320" height="64" fill="#8A9AA0" opacity=".22"/>
-            <path d="M400 176 H720" stroke="#8A9AA0" stroke-width="2"/>
-            <text x="408" y="166" fill="#8A9AA0" font-family="IBM Plex Sans, sans-serif" font-size="11" letter-spacing="1">WIP 210 &middot; ONE ROCK EXPOSED</text>
-            <g fill="#4A443C"><path d="M430 240 l34-44 34 44Z"/><path d="M610 240 l30-38 30 38Z"/><path d="M670 240 l26-30 26 30Z"/></g>
-            <path d="M510 240 l40-58 40 58Z" fill="#C9A961" opacity=".85"/>
-            <text x="470" y="196" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10">90 min setup</text>
-            <path d="M400 240 H720" stroke="#5A5248" stroke-width="1.5"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="40" y="266">Line looks stable. No problem presents as urgent.</text>
-              <text x="400" y="266">Lower in 10&ndash;15% steps. Solve what surfaces. Lower again.</text>
-            </g>
-          </svg>
-          <figcaption>Figure 1.2 — The model's value is sequencing. It chooses the next project for you, which is harder than solving it.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 280" role="img" aria-label="Spaghetti diagram of a pipe finishing cell before and after">
-            <rect width="760" height="280" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#9A938B" letter-spacing="1">
-              <text x="40" y="28">BEFORE &middot; 212 m per cycle</text><text x="420" y="28">AFTER &middot; 48 m per cycle</text>
-            </g>
-            <g stroke="#4A443C" fill="none" stroke-width="1"><rect x="40" y="44" width="300" height="200"/><rect x="420" y="44" width="300" height="200"/></g>
-            <g fill="#221F1D" stroke="#5A5248" stroke-width="1">
-              <rect x="64" y="70" width="58" height="34"/><rect x="250" y="70" width="58" height="34"/>
-              <rect x="64" y="186" width="58" height="34"/><rect x="250" y="186" width="58" height="34"/><rect x="158" y="128" width="58" height="34"/>
-            </g>
-            <g fill="#221F1D" stroke="#5A5248" stroke-width="1">
-              <rect x="470" y="104" width="52" height="30"/><rect x="540" y="104" width="52" height="30"/>
-              <rect x="610" y="104" width="52" height="30"/><rect x="540" y="156" width="52" height="30"/>
-            </g>
-            <path d="M93 104 L279 186 L93 186 L279 104 L187 162 L93 104" fill="none" stroke="#C9A961" stroke-width="1.3" opacity=".9"/>
-            <path d="M496 134 L566 134 L636 134 L566 156 L496 134" fill="none" stroke="#C9A961" stroke-width="1.3" opacity=".9"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#7E766C">
-              <text x="40" y="262">Bevel, gauge crib, thread, screen and bench on four walls</text>
-              <text x="420" y="262">Same five tasks, regrouped to point of use</text>
-            </g>
-          </svg>
-          <figcaption>Figure 1.3 — Pipe finishing cell. Same work content, same equipment, 164 metres of walking removed per cycle. Across three shifts that is roughly 11 km a day.</figcaption>
-        </figure>
-
-        <p class="sec">Section E &middot; Failure modes and Sensei warnings</p>
-
-        <h3>Local OEE and tonnage incentives destroy plant throughput</h3>
-        <p>This is the most damaging measurement error in heavy manufacturing and it is almost universal. Measure every asset on its own utilization and you have instructed every asset to run regardless of what the plant needs. A non-constraint running at 95 percent OEE is not performing well. It is building inventory, consuming crane cycles and hiding the constraint.</p>
-        <p>The correct measure for a non-constraint is whether it met the pull, on time, without defect. Full stop. Utilization on a non-constraint is a diagnostic number for maintenance, not a performance number for operations, and putting it on a scoreboard guarantees overproduction. Before changing any method in a plant like this, read the bonus scheme. It will explain most of what you are seeing.</p>
-
-        <h3>Automating before eliminating motion and process waste</h3>
-        <p>A plant with a 212 metre spaghetti diagram and four unnecessary inspection steps buys a robot. The robot now performs the unnecessary steps consistently and at speed, the layout problem is now embedded in fixed assets, and the payback case is built on labour that was never the real cost. You have automated the waste, and you have made it considerably more expensive to remove.</p>
-        <p>The sequence is not negotiable: stabilize, simplify, then automate. If the process is not under standard work, automation captures the current method including its errors. The time to buy the equipment is after the motion is gone and the process steps have been justified against a document, not before.</p>
-
-        <h3>Three smaller traps worth naming</h3>
-        <ul>
-          <li><strong>Cutting WIP in one step.</strong> The constraint starves, output drops, the method takes the blame. Ten to fifteen percent at a time, from the stable end.</li>
-          <li><strong>Treating the constraint buffer as waste.</strong> It is protection. It is the last thing you reduce, and only after the constraint's own reliability is addressed.</li>
-          <li><strong>Running the waste walk as the programme.</strong> It teaches people to see. It does not fix the generator, and repeating it annually produces diminishing returns and cynicism.</li>
-        </ul>
-
-        <p class="sec">Section F &middot; Gemba coaching challenge</p>
-
-        <div class="gemba">
-          <b>Part 1 &middot; Quantitative</b>
-          <p>A pipe finishing bay runs 42 joints an hour and carries 630 joints between hydrotest and final inspection. Standard cost is $680 a joint, the carrying rate is 22 percent, racks hold 24 joints and occupy 11.2 m&sup2;. The plant manager wants lead time through the bay cut from 15 hours to 6.</p>
-          <p>Calculate the WIP level that delivers 6 hours at current throughput, the capital released, the annual carrying cost avoided and the floor area freed. Then state the one condition that must hold before you are entitled to present the floor area as a dollar saving.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 2 &middot; Shop-floor diagnostic</b>
-          <p>You walk the same bay at 02:00 on C shift. The cutoff line is running hard, the finishing bay is idle, two racks are staged outdoors, and the crane has moved the same bundle twice in forty minutes. The C shift supervisor tells you the cutoff line is "the only thing running to plan tonight" and his tonnage is ahead.</p>
-          <p>Name every waste you can see, classify each as transportation or motion where that distinction applies, and identify which single measurement is producing the behaviour. Then say what you would measure on the floor before the end of that shift to prove it.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 3 &middot; Leadership dilemma</b>
-          <p>You have established that the tonnage bonus on the cutoff line is generating the overproduction, the double handling and most of the rust rework at coating. The bonus was introduced four years ago by the operations director you now report to. It is popular with the crews, it is in the collective agreement, and last year's tonnage record is on a banner in the entrance.</p>
-          <p>Set out how you would open that conversation with the operations director, what evidence you would bring, what you would propose replacing the measure with, and how you would handle the crews whose earnings fall if you succeed. State what you would do if the answer is no.</p>
-        </div>
+    <div id="jd-root">
+      <div id="jd-main" role="main" aria-label="The eight wastes and flow training">
+        <p class="eyebrow">Lean Sensei &middot; Chapter one &middot; Interactive training module</p>
+        <h1 class="jd-h1">The eight wastes and flow, <em>trained and simulated.</em></h1>
+        <p class="jd-lead">Six levels from the 3Ms and the eight wastes to lead time arithmetic and the economics of a WIP cap, twelve activities, a working flow simulator, five cases and a final capstone. Each level ends with a 20-question assessment, and you need 80% to unlock the next. Progress is stored in this browser only; there is no account. All example data is fictional or illustrative.</p>
+        <noscript><p class="jd-flash">This module is interactive and needs JavaScript.</p></noscript>
+        <p class="jd-sub">Loading the training dashboard&hellip;</p>
       </div>
-      <aside class="spec">
-        <dl>
-          <dt>Chapter</dt><dd>One of six</dd>
-          <dt>Core formula</dt><dd>Lead Time = WIP &divide; Throughput</dd>
-          <dt>Ground</dt><dd>Pipe cutoff, tube finishing, caster sequence, ladle crane</dd>
-          <dt>Sections</dt><dd>A deep dive &middot; B applications &middot; C models &middot; D visuals &middot; E warnings &middot; F challenge</dd>
-          <dt>Figures</dt><dd>Causal web, river and rocks, spaghetti before and after</dd>
-          <dt></dt><dd><a href="/lean-sensei/value-streams-push-and-pull/">Chapter two &rarr;</a></dd>
-        </dl>
-      </aside>
     </div>
     <div class="pager wrap" style="padding-left:0;padding-right:0;max-width:none">
       <a href="/lean-sensei/"><span class="lbl">Up</span>Lean Sensei</a>
@@ -1819,5 +1511,26 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
+<script src="ls/ls-core.js"></script>
+<script src="ls/cfg.js"></script>
+<script src="ls/ls-viz.js"></script>
+<script src="ls/ls-blocks.js"></script>
+<script src="ls/wf-calc.js"></script>
+<script src="ls/wf-sim.js"></script>
+<script src="ls/wf-viz.js"></script>
+<script src="ls/wf-widgets.js"></script>
+<script src="ls/ls-store.js"></script>
+<script src="ls/content1.js"></script>
+<script src="ls/content2.js"></script>
+<script src="ls/content3.js"></script>
+<script src="ls/acts.js"></script>
+<script src="ls/ls-assess.js"></script>
+<script src="ls/bank.js"></script>
+<script src="ls/ls-capstone.js"></script>
+<script src="ls/capstone.js"></script>
+<script src="ls/ls-ui.js"></script>
+<script src="ls/wf-simui.js"></script>
+<script src="ls/ls-ui2.js"></script>
+<script>JD.ui.start(document.getElementById("jd-main"));</script>
 </body>
 </html>
