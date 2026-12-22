@@ -1,0 +1,39 @@
+/* SMED changeover: extras on top of lean-games.css and the One-piece flow game's own css */
+.sd-item{display:grid;grid-template-columns:auto 1fr auto;gap:8px 9px;align-items:start;padding:8px 2px;border-top:1px solid rgba(255,255,255,.1);cursor:pointer;color:#e8e2d6}
+.sd-item input{width:17px;height:17px;margin:2px 0 0;accent-color:#c9a961}
+.sd-item.off{opacity:.5;cursor:not-allowed}
+.sd-it b{display:block;font:600 .82rem/1.3 'IBM Plex Sans',sans-serif;color:#f2eee6}
+.sd-sub{display:block;font-size:.72rem;line-height:1.4;color:#b9b2a8;margin-top:2px}
+.sd-eff{display:block;font-size:.7rem;line-height:1.4;color:#c9a961;margin-top:2px}
+.sd-cost{font:600 .74rem/1.4 'IBM Plex Sans',sans-serif;color:#e8e2d6;white-space:nowrap}
+.sd-budget{margin:8px 0 2px;font-size:.78rem;color:#d6cfc3}
+.sd-budget .sd-track{height:6px;background:rgba(255,255,255,.14);margin:5px 0}
+.sd-budget .sd-track i{display:block;height:100%;background:#c9a961;width:0}
+#sd-flash{background:rgba(190,60,48,.2);border-left:3px solid #e0705a;color:#f2eee6;padding:7px 9px;font-size:.78rem;margin:8px 0}
+#sd-done{background:rgba(201,169,97,.12);border-left:3px solid #c9a961;margin:10px 0;padding:8px 10px}
+#sd-done p{margin:0 0 7px;font-size:.78rem;line-height:1.45;color:#e8e2d6}#sd-done p:last-child{margin:0}
+#sd-best{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#sd-motion{font-size:.78rem;color:#e8e2d6}
+#sd-table{border-collapse:collapse;width:100%;font-size:.78rem;margin-bottom:6px}
+#sd-table th,#sd-table td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;color:#e8e2d6;font-variant-numeric:tabular-nums}
+#sd-table th:first-child{text-align:left;font-weight:400;color:#d6cfc3}
+#sd-table thead th{font:600 .68rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#sd-table thead th:nth-child(3){color:#c9a961}
+#sd-table .lf-better,.sd-steptab .lf-better{color:#7fd09c!important;font-weight:600}
+.sd-steptab{border-collapse:collapse;width:100%;font-size:.76rem}
+.sd-steptab th,.sd-steptab td{padding:5px 3px;border-bottom:1px solid rgba(255,255,255,.1);color:#e8e2d6;text-align:right;font-variant-numeric:tabular-nums}
+.sd-steptab th:first-child{text-align:left;font-weight:400;color:#d6cfc3}
+.sd-steptab thead th{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sd-steptab .sd-n{display:inline-block;width:20px;color:#8e877d}
+.sd-lock{display:block;font-style:normal;font-size:.68rem;color:#e0b86a;margin-left:20px}
+.sd-steptab tr.now{background:rgba(224,65,47,.22)}.sd-steptab tr.done th{color:#8e877d}
+#sd-chart{width:100%;height:auto;display:block;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+.sd-key{font-size:.72rem;color:#a9a298;margin:8px 0}.sd-key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 0;vertical-align:-1px}.sd-key i+i{margin-left:12px}
+#sd-pt .lf-terms{grid-template-columns:1fr}#sd-pt .lf-terms dt{color:#f2eee6;margin-top:10px;font-size:.84rem}#sd-pt .lf-terms dd{color:#b9b2a8;font-size:.78rem;margin:2px 0 0}
+#sd-nogl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:420px;background:#1a1816;color:#e8e2d6;border:1px solid #c9a961;padding:18px;line-height:1.5;z-index:3;font-size:.9rem}
+#sd-root{padding:40px 24px 24px;max-width:1180px;margin:0 auto}
+#sd-root .lf-scroll{margin:10px 0 6px}
+.sd-clocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.sd-clocks span{display:block;font:500 .64rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9a298}
+.sd-clocks b{display:block;font:600 .95rem/1.5 'IBM Plex Sans',sans-serif;color:#f2eee6;font-variant-numeric:tabular-nums}
+.sd-par{color:#c9a961!important;font-size:.68rem!important}
