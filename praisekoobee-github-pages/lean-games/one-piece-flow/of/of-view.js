@@ -217,9 +217,10 @@ OFV.create = function (canvas, stage, labelRoot) {
   function drawCounter(l, shipped, n, text) {
     const key = shipped + "|" + text; if (lastCnt[l] === key) return; lastCnt[l] = key;
     const o = counters[l], g = o.g, w = o.c.width, h = o.c.height; g.fillStyle = "#101214"; g.fillRect(0, 0, w, h); g.fillStyle = ACCS[l]; g.fillRect(0, 0, w, 14);
-    g.fillStyle = "#9aa3ab"; g.font = "500 84px Arial, sans-serif"; g.textAlign = "left"; g.fillText("SHIPPED", 54, 190);
-    g.fillStyle = shipped >= n ? "#5be08c" : "#f4efe6"; g.font = "700 300px Arial, sans-serif"; g.textAlign = "right"; g.fillText(shipped + "/" + n, w - 50, 330);
-    g.fillStyle = "#9aa3ab"; g.font = "500 64px Arial, sans-serif"; g.textAlign = "left"; g.fillText(text || "", 54, 420); o.t.needsUpdate = true;
+    const fit = (txt, wt, px, maxW) => { let f = px; g.font = wt + " " + f + "px Arial, sans-serif"; while (g.measureText(txt).width > maxW && f > 12) { f -= 2; g.font = wt + " " + f + "px Arial, sans-serif"; } };
+    g.textBaseline = "alphabetic"; g.fillStyle = "#9aa3ab"; g.textAlign = "left"; fit("SHIPPED", "600", 44, w - 80); g.fillText("SHIPPED", 40, 66);
+    g.fillStyle = shipped >= n ? "#5be08c" : "#f4efe6"; g.textAlign = "right"; fit("24/24", "700", 150, w - 80); g.fillText(shipped + "/" + n, w - 40, 204);
+    g.fillStyle = "#9aa3ab"; g.textAlign = "left"; const tx = text || ""; fit(tx, "500", 38, w - 80); g.fillText(tx, 40, h - 26); o.t.needsUpdate = true;
   }
 
   /* ---------- parts ---------- */
