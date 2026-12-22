@@ -1,0 +1,44 @@
+/* Jidoka game: extras on top of lean-games.css */
+.jg-fault{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9a961;margin:2px 0 8px}
+.jg-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px;padding:0}
+.jg-steps li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-top:3px solid rgba(255,255,255,.2);color:#a9a298;font:600 .72rem/1.1 'IBM Plex Sans',sans-serif}
+.jg-steps li b{font-size:1rem}
+.jg-steps li.past{color:#d6cfc3;border-top-color:#3fa76b}
+.jg-steps li.on{background:#c9a961;border-color:#c9a961;color:#17130d}
+.jg-chap{font-size:.78rem;line-height:1.45;color:#e8e2d6;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.jg-h{font:500 1.35rem/1.2 'Cormorant Garamond',Georgia,serif;color:#f2eee6;margin:6px 0 6px}
+.jg-h3{font:600 .72rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a961;margin:14px 0 6px}
+.jg-p{font-size:.82rem;line-height:1.5;color:#d6cfc3;margin:0 0 10px}.jg-p b{color:#f2eee6}
+.jg-norm,.jg-ev{margin:0 0 10px;padding-left:16px;font-size:.78rem;line-height:1.45;color:#d6cfc3}.jg-norm li,.jg-ev li{margin-bottom:5px}.jg-norm b{color:#f2eee6}
+.jg-ev li{color:#e8e2d6}
+.jg-chk{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;font-size:.78rem;line-height:1.45;color:#d6cfc3;border:1px solid rgba(255,255,255,.18);padding:9px 10px;margin:8px 0 12px;cursor:pointer}
+.jg-chk input{width:17px;height:17px;margin:2px 0 0;accent-color:#c9a961}.jg-chk b{color:#f2eee6}
+.jg-opts{display:grid;gap:6px;margin:8px 0}
+.jg-opt{all:unset;box-sizing:border-box;display:grid;gap:3px;padding:10px 11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#f2eee6;cursor:pointer;font:500 .82rem/1.4 'IBM Plex Sans',sans-serif}
+.jg-opt:hover:not(:disabled){border-color:#c9a961;background:rgba(201,169,97,.1)}
+.jg-opt:focus-visible{outline:3px solid #e0c786;outline-offset:2px}
+.jg-opt:disabled{cursor:default;opacity:.55}.jg-opt.picked{opacity:1;border-color:#c9a961;background:rgba(201,169,97,.16)}
+.jg-os{font-size:.72rem;color:#c9a961}
+.jg-res{margin:10px 0 8px;padding:9px 11px;border-left:3px solid #3fa76b;background:rgba(63,167,107,.13)}.jg-res.bad{border-left-color:#e0705a;background:rgba(224,112,90,.14)}
+.jg-res p{margin:0;font-size:.8rem;line-height:1.5;color:#f2eee6}
+.jg-next{margin:6px 6px 4px 0}
+.jg-wrong{margin:6px 0;padding:7px 9px;border-left:3px solid #e0705a;background:rgba(224,112,90,.14);font-size:.78rem;color:#f2eee6}
+.jg-hint{margin:6px 0;padding:7px 9px;border-left:3px solid #c9a961;background:rgba(201,169,97,.12);font-size:.78rem;color:#f2eee6}
+.jg-live{font-size:.84rem;color:#f2eee6;margin:10px 0 6px}.jg-live b{font-size:1.2rem;color:#e0705a;font-variant-numeric:tabular-nums}
+.jg-tab{border-collapse:collapse;width:100%;font-size:.76rem}
+.jg-tab th,.jg-tab td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;color:#e8e2d6;font-variant-numeric:tabular-nums}
+.jg-tab th:first-child{text-align:left;font-weight:400;color:#d6cfc3}
+.jg-tab thead th{font:600 .62rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9a961}
+.jg-tab .lf-better{color:#7fd09c!important;font-weight:600}.jg-tab .lf-worse{color:#f0907a!important;font-weight:600}
+.jg-det{margin:10px 0;font-size:.78rem;color:#d6cfc3}.jg-det summary{cursor:pointer;color:#c9a961;font-weight:600}
+.jg-pf h4{font:600 .8rem/1.3 'IBM Plex Sans',sans-serif;color:#f2eee6;margin:10px 0 4px}.jg-pf ul{margin:0;padding-left:16px;line-height:1.45}.jg-pf li{margin-bottom:3px}
+.jg-fine{font-size:.7rem;color:#a9a298;margin:10px 0}
+#jg-log{list-style:none;margin:0;padding:0;font-size:.76rem;color:#d6cfc3}#jg-log li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);line-height:1.4}
+#jg-log li.warn b{color:#e0b86a}#jg-log li.ok b{color:#7fd09c}#jg-log b{color:#c9a961;font-variant-numeric:tabular-nums}
+#jg-nogl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:420px;background:#1a1816;color:#e8e2d6;border:1px solid #c9a961;padding:18px;line-height:1.5;z-index:3;font-size:.9rem}
+#jg-tiles{display:block}
+.jg-left{width:360px}
+@media (max-width:900px){.jg-left{width:auto}}
+.lf-topbar{left:392px}
+@media (max-width:1100px){.lf-topbar{left:12px}}
+@media (max-width:900px){.lf-topbar{left:8px}}
