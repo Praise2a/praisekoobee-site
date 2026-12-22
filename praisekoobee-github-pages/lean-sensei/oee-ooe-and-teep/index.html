@@ -74,6 +74,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Sensei.","item":"https://praisekoobee.com/lean-sensei/"},{"@type":"ListItem","position":3,"name":"OEE, OOE and TEEP."}]}</script>
+<link rel="stylesheet" href="ls/ls.css">
 </head>
 <body data-route="ls-7">
 <style>
@@ -673,389 +674,14 @@ footer{padding:72px 0 40px}
 <article class="page" id="view-ls-7">
   <div class="wrap">
     <a class="back" href="/lean-sensei/">&larr; Lean Sensei</a>
-    <div class="page-head">
-      <p class="eyebrow">Lean Sensei &middot; Chapter seven</p>
-      <h1>OEE, OOE <em>and TEEP.</em></h1>
-      <p class="standfirst">Three metrics that differ only in their denominator, and the reason that difference decides whether a plant buys a second caster strand or discovers it already owns the capacity. Worked end to end on a single-strand continuous slab caster.</p>
-    </div>
-    <div class="doc">
-      <div class="prose">
-        <div class="ch-nav">
-          <a href="/lean-sensei/eight-wastes-and-flow/">01</a><a href="/lean-sensei/value-streams-push-and-pull/">02</a><a href="/lean-sensei/5s-and-visual-management/">03</a><a href="/lean-sensei/standard-work-and-twi/">04</a><a href="/lean-sensei/pull-kanban-and-heijunka/">05</a><a href="/lean-sensei/kaizen-and-sustainment/">06</a><a class="cur" href="/lean-sensei/oee-ooe-and-teep/">07</a>
-        </div>
-
-        <p class="sec">Part 1 &middot; The time waterfall and the three denominators</p>
-
-        <h2>One numerator, three denominators</h2>
-        <p>Almost every argument about OEE in a steel plant is actually an argument about the denominator, conducted by people who have not noticed that is what they are arguing about.</p>
-        <p>All three metrics share the same numerator: <strong>Fully Productive Time</strong>, the hours in which the asset made first-pass good product at design rate. What separates them is what you divide that by, and each choice answers a different question for a different person.</p>
-
-        <div class="w8">
-          <div class="w8r"><h4>1 &middot; Total Calendar Time</h4>
-            <p><b>Denominator for TEEP</b></p>
-            <p>168 hours a week, 8,760 a year. Everything. Weekends, holidays, no-order periods, the whole clock. The asset exists for all of it and the capital was paid for all of it.</p>
-          </div>
-          <div class="w8r"><h4>2 &middot; Operations Time</h4>
-            <p><b>Denominator for OOE</b></p>
-            <p>Calendar time less only unscheduled plant closures: weekends not worked, holidays, periods with no orders. Planned maintenance, PMs, scheduled breaks and shift handoffs all stay inside.</p>
-          </div>
-          <div class="w8r"><h4>3 &middot; Planned Production Time</h4>
-            <p><b>Denominator for OEE &middot; also called Loading Time</b></p>
-            <p>Operations time less planned shutdowns, scheduled PMs, scheduled changeovers and breaks. This is the time you told the asset to run.</p>
-          </div>
-          <div class="w8r"><h4>4 &middot; Operating Time</h4>
-            <p><b>Run time</b></p>
-            <p>Planned production time less availability losses: unplanned breakdowns, breakouts, crane delays, and setup or changeover time that was not scheduled.</p>
-          </div>
-          <div class="w8r"><h4>5 &middot; Net Operating Time</h4>
-            <p><b>After performance losses</b></p>
-            <p>Operating time less minor stops, idling, and the gap between actual casting speed and design speed.</p>
-          </div>
-          <div class="w8r"><h4>6 &middot; Fully Productive Time</h4>
-            <p><b>The numerator for all three</b></p>
-            <p>Net operating time less quality losses: startup and transition scrap, head and tail crop, process defects, and anything downgraded or sent for salvage.</p>
-          </div>
-        </div>
-
-        <p>The nesting is strict. Each level is a subset of the one above it, and nothing may appear at two levels. The discipline of placing every lost hour at exactly one level is most of the work in building a credible TPM measurement system, and it is where most plants fail before they have calculated anything.</p>
-        <div class="pull">All three metrics have the same numerator. Arguing about OEE is almost always arguing about what belongs in the denominator.</div>
-
-        <p class="sec">Part 2 &middot; Formulas and equivalence proofs</p>
-
-        <h3>The three factors</h3>
-        <div class="calc">
-          <span class="eq"><strong>Availability</strong> &nbsp; A = Operating Time &divide; Planned Production Time</span>
-          <span class="eq"><strong>Performance</strong> &nbsp; P = (Ideal Cycle Time &times; Total Units Produced) &divide; Operating Time</span>
-          <span class="eq">equivalently &nbsp; P = Actual Run Rate &divide; Ideal Design Rate</span>
-          <span class="eq"><strong>Quality</strong> &nbsp; Q = Good Units &divide; Total Units Started</span>
-        </div>
-
-        <p>The two forms of P are the same statement. Ideal cycle time is the reciprocal of ideal design rate, so multiplying units by ideal cycle time converts output into the hours the asset <em style="font-style:italic;color:var(--accent)">should</em> have needed; dividing by the hours it actually ran gives the ratio directly. Use the cycle-time form when you have unit counts, the rate form when you have tonnes per hour. They cannot disagree, and if yours do, one of your two inputs is wrong.</p>
-
-        <h3>The three metrics, both ways</h3>
-        <div class="calc">
-          <span class="eq"><strong>OEE</strong> = A &times; P &times; Q &nbsp;=&nbsp; Fully Productive Time &divide; Planned Production Time</span>
-          <span class="eq"><strong>OOE</strong> = Fully Productive Time &divide; Operations Time &nbsp;=&nbsp; OEE &times; (Planned Production Time &divide; Operations Time)</span>
-          <span class="eq"><strong>TEEP</strong> = Fully Productive Time &divide; Total Calendar Time &nbsp;=&nbsp; OEE &times; Utilization</span>
-          <span class="eq">where &nbsp; Utilization = Planned Production Time &divide; Total Calendar Time</span>
-        </div>
-
-        <h3>Why the multiplicative form equals the time ratio</h3>
-        <p>This is worth proving once, because once you have seen it you will stop treating the three factors as separate measurements and start seeing them as one chain.</p>
-        <p>Operating Time = A &times; Planned Production Time, by definition of A.</p>
-        <p>Net Operating Time = P &times; Operating Time, because P is the fraction of running hours that produced at design rate.</p>
-        <p>Fully Productive Time = Q &times; Net Operating Time, because Q is the fraction of that output that was first-pass good.</p>
-        <p>Substituting upward: Fully Productive Time = Q &times; P &times; A &times; Planned Production Time. Divide both sides by Planned Production Time and you have A &times; P &times; Q = Fully Productive Time &divide; Planned Production Time. The two methods are not two approaches. They are the same equation written from different ends, which is why a disagreement between them is always an input error and never a methodological one.</p>
-
-        <p class="sec">Part 3 &middot; Nakajima's six big losses and what "defect-free" means</p>
-
-        <h3>Mapping the six onto the waterfall</h3>
-        <ul>
-          <li><strong>Availability losses.</strong> (1) Equipment failures and unplanned breakdowns: breakouts, hydraulic failures, crane faults. (2) Setup and changeover adjustment: the unscheduled portion, plus the adjustment tail after a scheduled change that overruns.</li>
-          <li><strong>Performance losses.</strong> (3) Idling and minor stops, conventionally under five to ten minutes and individually too small to log, which is exactly why they are invisible and collectively large. (4) Reduced speed: casting below design speed, usually from SEN clogging, superheat deviation or secondary cooling constraints.</li>
-          <li><strong>Quality losses.</strong> (5) Process defects in steady state: surface cracks, inclusions, internal defects found at inspection. (6) Reduced yield: startup and transition scrap, head and tail crop, grade-change transition slabs.</li>
-        </ul>
-        <p>Loss three is the one that will cost you most credibility if you get it wrong. Minor stops are rarely in the downtime system because each is below the logging threshold, so they appear nowhere in availability and instead depress performance. A plant with high availability and poor performance usually has a minor-stop problem it cannot see, and the only way to find it is to stand at the caster with a watch.</p>
-
-        <h3>Defect-free means first-pass, without salvage</h3>
-        <p>This is the definition plants argue about and it needs to be stated plainly.</p>
-        <p>For OEE, OOE and TEEP, <strong>good units are first-pass yield only</strong>: product that met specification the first time through the asset, with no rework, no re-grinding, no scarfing, no conditioning, and no downgrade to a secondary grade.</p>
-        <p>A slab that is scarfed to remove surface cracks and then shipped is a quality loss in the caster's OEE, even though it was sold and even though the customer was satisfied. So is a slab downgraded from a premium grade to a commercial one and sold at a lower price. So is any slab that required a downstream operation that would not have existed had the caster produced it correctly.</p>
-        <p>Two objections come up every time, and both are wrong for the same reason.</p>
-        <p><em style="font-style:italic">"But we sold it, so it was not a loss."</em> The revenue question and the asset-effectiveness question are different questions. The caster consumed hours producing something that needed another operation. Those hours were not fully productive, whatever happened to the slab afterwards. If you credit salvaged product as good, your OEE will never move when you fix the defect, because it was never counted as a loss, and you will have built a metric that cannot see your largest improvement opportunity.</p>
-        <p><em style="font-style:italic">"The scarfing line has capacity, so it costs nothing."</em> It costs the scarfing hours, the handling, the delay, and the margin on the downgrade. More importantly, it costs the signal. A plant that routes defects to salvage as normal practice stops treating them as defects.</p>
-        <p>Count it as a quality loss in the caster's numbers, and account for its eventual sale separately in the P&amp;L where that belongs.</p>
-
-        <p class="sec">Part 4 &middot; Which metric, for whom</p>
-
-        <div class="w8">
-          <div class="w8r"><h4>OEE</h4>
-            <p><b>Maintenance and shop-floor execution</b></p>
-            <p>Answers: when we told this asset to run, how effectively did operators and maintenance run it? It is the right measure for a crew, because it holds them to account only for the time they were given.</p>
-            <p>World class is roughly 85 percent for discrete manufacturing and 90 percent or better for continuous process. A caster at 76 percent has real work to do; a caster at 94 percent probably has a measurement problem.</p>
-          </div>
-          <div class="w8r"><h4>OOE</h4>
-            <p><b>Operations and shift scheduling</b></p>
-            <p>Answers: how much of the shift capacity we staffed and paid for is consumed by planned activity? Planned PMs, scheduled tundish and mould-width changeovers, breaks and handoffs are all inside this denominator.</p>
-            <p>This is the metric that makes sequence length and changeover duration visible as capacity decisions rather than as maintenance arrangements.</p>
-          </div>
-          <div class="w8r"><h4>TEEP</h4>
-            <p><b>Capital planning, sales and executives</b></p>
-            <p>Answers: of the whole clock we own this asset for, how much produced saleable first-pass product? It is the only one of the three that exposes scheduling as a choice.</p>
-            <p>This is the number to put in front of anyone proposing capital for capacity, because it frequently shows the plant already owns what is being asked for.</p>
-          </div>
-          <div class="w8r"><h4>Anti-gaming</h4>
-            <p><b>Why three metrics, not one</b></p>
-            <p>OEE can be inflated by moving unplanned downtime into planned downtime. A breakdown reclassified as "planned maintenance" leaves the OEE denominator entirely and the number rises.</p>
-            <p>It does not touch OOE and it does not touch TEEP, because the hour is still inside both of those denominators. Reporting all three makes the manipulation visible as a divergence rather than invisible as an improvement.</p>
-          </div>
-        </div>
-
-        <p>That last point deserves emphasis, because it is the single best reason to report all three. A plant whose OEE climbs four points while OOE and TEEP stay flat has not improved. It has reclassified. The gap between the metrics is a diagnostic, and watching the gap is more informative than watching any one of the numbers.</p>
-
-        <p class="sec">Part 5 &middot; Worked examples &middot; single-strand continuous slab caster</p>
-
-        <h3>Example 1 &mdash; Weekly baseline</h3>
-        <p>One full calendar week. Ideal design rate 185 t/h.</p>
-
-        <div class="calc">
-          <h4>The waterfall, hour by hour</h4>
-          <table>
-            <tr><td>Total calendar time</td><td>168.0 h</td></tr>
-            <tr><td>Less unscheduled closure: weekend shutdown, no orders</td><td>&minus; 24.0 h</td></tr>
-            <tr class="tot"><td>Operations time &nbsp;(OOE denominator)</td><td>144.0 h</td></tr>
-            <tr><td>Less scheduled tundish change PM</td><td>&minus; 6.0 h</td></tr>
-            <tr><td>Less scheduled mould-width changes</td><td>&minus; 4.0 h</td></tr>
-            <tr><td>Less scheduled breaks and shift handoffs</td><td>&minus; 6.0 h</td></tr>
-            <tr class="tot"><td>Planned production time &nbsp;(OEE denominator)</td><td>128.0 h</td></tr>
-            <tr><td>Less ladle crane delays</td><td>&minus; 7.5 h</td></tr>
-            <tr><td>Less breakout and equipment failure</td><td>&minus; 4.5 h</td></tr>
-            <tr><td>Less unplanned setup adjustment</td><td>&minus; 2.0 h</td></tr>
-            <tr class="tot"><td>Operating time</td><td>114.0 h</td></tr>
-          </table>
-        </div>
-
-        <div class="calc">
-          <h4>The three factors</h4>
-          <table>
-            <tr><td>Availability = 114.0 &divide; 128.0</td><td>89.1%</td></tr>
-            <tr><td>Total tonnes cast in operating time</td><td>18,870 t</td></tr>
-            <tr><td>Actual run rate = 18,870 &divide; 114.0</td><td>165.5 t/h</td></tr>
-            <tr><td>Ideal design rate</td><td>185.0 t/h</td></tr>
-            <tr><td>Performance = 165.5 &divide; 185.0</td><td>89.5%</td></tr>
-            <tr><td>Head and tail crop</td><td>410 t</td></tr>
-            <tr><td>Surface-crack scarfing and downgrade</td><td>395 t</td></tr>
-            <tr><td>Good tonnes, first pass = 18,870 &minus; 805</td><td>18,065 t</td></tr>
-            <tr class="tot"><td>Quality = 18,065 &divide; 18,870</td><td>95.7%</td></tr>
-          </table>
-          <span class="eq">Net operating time = 114.0 &times; 0.895 = 102.0 h</span>
-          <span class="eq">Fully productive time = 102.0 &times; 0.957 = 97.6 h</span>
-        </div>
-
-        <div class="calc">
-          <h4>The three metrics</h4>
-          <table>
-            <tr><td>OEE &nbsp;= 0.891 &times; 0.895 &times; 0.957</td><td>76.3%</td></tr>
-            <tr><td>OEE check &nbsp;= 97.6 &divide; 128.0</td><td>76.3%</td></tr>
-            <tr><td>OOE &nbsp;= 97.6 &divide; 144.0</td><td>67.8%</td></tr>
-            <tr><td>OOE check &nbsp;= 0.763 &times; (128 &divide; 144)</td><td>67.8%</td></tr>
-            <tr><td>Utilization = 128.0 &divide; 168.0</td><td>76.2%</td></tr>
-            <tr class="tot"><td>TEEP &nbsp;= 0.763 &times; 0.762 &nbsp;=&nbsp; 97.6 &divide; 168.0</td><td>58.1%</td></tr>
-          </table>
-        </div>
-
-        <div class="calcx">
-  <h4>Work it yourself &middot; the full waterfall</h4>
-  <p class="cx-sub">Move an hour from unplanned into planned downtime and watch OEE rise while OOE and TEEP do not. That is the gaming test.</p>
-  <div class="cx-grid">
-    <div class="cx-f"><label for="c7_cal">Calendar hours</label><input type="number" id="c7_cal" value="168" step="1" min="1"></div><div class="cx-f"><label for="c7_cl">Unscheduled closure, h</label><input type="number" id="c7_cl" value="24" step="1" min="0"></div><div class="cx-f"><label for="c7_pl">Planned PM &amp; changeover, h</label><input type="number" id="c7_pl" value="16" step="0.5" min="0"></div><div class="cx-f"><label for="c7_un">Unplanned downtime, h</label><input type="number" id="c7_un" value="14" step="0.5" min="0"></div>
-    <div class="cx-f"><label for="c7_id">Ideal rate, t/h</label><input type="number" id="c7_id" value="185" step="1" min="1"></div><div class="cx-f"><label for="c7_ca">Tonnes cast</label><input type="number" id="c7_ca" value="18870" step="100" min="0"></div><div class="cx-f"><label for="c7_cr">Crop tonnes</label><input type="number" id="c7_cr" value="410" step="10" min="0"></div><div class="cx-f"><label for="c7_dg">Downgraded tonnes</label><input type="number" id="c7_dg" value="395" step="10" min="0"></div>
-  </div>
-  <div class="cx-res">
-    <div class="cx-kpi alt"><b id="c7_ot">144.0</b><span>Operations time, h</span></div><div class="cx-kpi alt"><b id="c7_ppt">128.0</b><span>Planned production, h</span></div><div class="cx-kpi alt"><b id="c7_op">114.0</b><span>Operating time, h</span></div><div class="cx-kpi alt"><b id="c7_fpt">97.6</b><span>Fully productive, h</span></div>
-  </div>
-  <div class="cx-res" style="margin-top:1px">
-    <div class="cx-kpi"><b id="c7_a">89.1%</b><span>Availability</span></div><div class="cx-kpi"><b id="c7_p">89.5%</b><span>Performance</span></div><div class="cx-kpi"><b id="c7_q">95.7%</b><span>Quality</span></div><div class="cx-kpi alt"><b id="c7_ut">76.2%</b><span>Utilization</span></div>
-  </div>
-  <div class="cx-res" style="margin-top:1px">
-    <div class="cx-kpi"><b id="c7_oee">76.3%</b><span>OEE</span></div><div class="cx-kpi"><b id="c7_ooe">67.8%</b><span>OOE</span></div><div class="cx-kpi"><b id="c7_teep">58.1%</b><span>TEEP</span></div><div class="cx-kpi alt"><b id="c7_gap">18.2</b><span>OEE to TEEP gap, points</span></div>
-  </div>
-  <div class="cx-track"><div class="lbl"><span>OEE</span><span id="c7_s1">76.3%</span></div><div class="cx-rail"><div class="cx-fill" id="c7_b1" style="width:76%"></div></div></div>
-  <div class="cx-track"><div class="lbl"><span>OOE</span><span id="c7_s2">67.8%</span></div><div class="cx-rail"><div class="cx-fill b" id="c7_b2" style="width:68%"></div></div></div>
-  <div class="cx-track"><div class="lbl"><span>TEEP</span><span id="c7_s3">58.1%</span></div><div class="cx-rail"><div class="cx-fill c" id="c7_b3" style="width:58%"></div></div></div>
-  <p class="cx-note" id="c7_note"></p>
-</div>
-
-        <p><strong>Interpretation.</strong> The crew ran the asset at 76.3 percent of the time they were given, which is below world class for a continuous process and is a real but ordinary improvement agenda. The plant converted 58.1 percent of the clock into saleable first-pass steel. The 18 point gap between OEE and TEEP is not an operating failure, it is a scheduling and planned-time decision, and it belongs to a different set of people entirely.</p>
-
-        <h3>Example 2 &mdash; The high-OEE, low-TEEP trap</h3>
-        <p>A different caster, operating five days a week on two twelve-hour shifts, with long scheduled mould-width changeovers.</p>
-
-        <div class="calc">
-          <table>
-            <tr><td>Total calendar time</td><td>168.0 h</td></tr>
-            <tr><td>Operations time &nbsp;(5 days &times; 2 &times; 12 h)</td><td>120.0 h</td></tr>
-            <tr><td>Planned PM, scheduled changeovers, breaks</td><td>&minus; 36.0 h</td></tr>
-            <tr><td>Planned production time</td><td>84.0 h</td></tr>
-            <tr><td>OEE during running shifts</td><td>84.0%</td></tr>
-            <tr><td>Fully productive time = 0.84 &times; 84.0</td><td>70.6 h</td></tr>
-            <tr><td>OOE = 70.6 &divide; 120.0</td><td>58.8%</td></tr>
-            <tr><td>Utilization = 84.0 &divide; 168.0</td><td>50.0%</td></tr>
-            <tr class="tot"><td>TEEP = 0.84 &times; 0.50</td><td>42.0%</td></tr>
-          </table>
-        </div>
-
-        <p>This caster is being run well. Eighty-four percent OEE is a crew doing a competent job, and on an OEE-only scorecard this asset looks like one of the better performers in the business.</p>
-        <p>It is also producing saleable steel for 42 percent of the hours it exists. Fifty-eight percent of the capital asset's life is consumed by a scheduling choice and a planned-time load that no operating improvement will touch.</p>
-
-        <div class="calc">
-          <h4>Two ways to unlock capacity without a second strand</h4>
-          <table>
-            <tr><td><strong>A &middot; Move to six-day operation</strong></td><td>&nbsp;</td></tr>
-            <tr><td>Operations time rises to 144 h, planned stays 36 h</td><td>PPT 108.0 h</td></tr>
-            <tr><td>Fully productive time at the same 84% OEE</td><td>90.7 h</td></tr>
-            <tr><td>TEEP</td><td>54.0%</td></tr>
-            <tr><td>Additional productive hours per week</td><td>+20.2 h</td></tr>
-            <tr><td><strong>B &middot; Halve planned changeover time instead</strong></td><td>&nbsp;</td></tr>
-            <tr><td>Planned falls from 36 h to 18 h, 5-day schedule unchanged</td><td>PPT 102.0 h</td></tr>
-            <tr><td>Fully productive time at the same 84% OEE</td><td>85.7 h</td></tr>
-            <tr><td>TEEP</td><td>51.0%</td></tr>
-            <tr class="tot"><td>Additional productive hours per week</td><td>+15.1 h</td></tr>
-          </table>
-          <span class="eq">At 185 t/h: option A = +3,737 t/week &nbsp;|&nbsp; option B = +2,794 t/week, with no capital at all</span>
-        </div>
-
-        <p>Option B is the one worth noticing. It adds roughly 145,000 tonnes a year of capacity through SMED work on mould-width changes, and it does so without adding a shift, without hiring, and without capital. An organization looking only at OEE would never find it, because none of those 18 hours ever appeared in the OEE denominator.</p>
-
-        <h3>Example 3 &mdash; Sequence length and SMED sensitivity</h3>
-        <p>Return to the Example 1 caster. Two changes, both to planned time: extend the casting sequence from six heats per tundish to nine, and cut mould-width changeover from 90 minutes to 35 using SMED.</p>
-
-        <div class="calc">
-          <h4>Planned time released</h4>
-          <table>
-            <tr><td>Heats cast per week &nbsp;(18,870 t &divide; 165 t per heat)</td><td>114 heats</td></tr>
-            <tr><td>Tundish changes at 6 heats per sequence</td><td>19</td></tr>
-            <tr><td>Tundish changes at 9 heats per sequence</td><td>13</td></tr>
-            <tr><td>Time saved at 55 min per change</td><td>5.5 h</td></tr>
-            <tr><td>Mould-width changes per week</td><td>4</td></tr>
-            <tr><td>Time saved at 55 min per change</td><td>3.7 h</td></tr>
-            <tr class="tot"><td>Total planned time released</td><td>9.2 h</td></tr>
-          </table>
-        </div>
-
-        <div class="calc">
-          <h4>All three metrics, before and after</h4>
-          <table>
-            <tr><td>Planned production time</td><td>128.0 &rarr; 137.2 h</td></tr>
-            <tr><td>Operating time &nbsp;(unplanned losses unchanged at 14.0 h)</td><td>114.0 &rarr; 123.2 h</td></tr>
-            <tr><td>Availability</td><td>89.1% &rarr; 89.8%</td></tr>
-            <tr><td>Performance and Quality, unchanged</td><td>89.5% &middot; 95.7%</td></tr>
-            <tr><td>Fully productive time</td><td>97.6 &rarr; 105.5 h</td></tr>
-            <tr><td>OEE</td><td>76.3% &rarr; 76.9%</td></tr>
-            <tr><td>OOE</td><td>67.8% &rarr; 73.3%</td></tr>
-            <tr class="tot"><td>TEEP</td><td>58.1% &rarr; 62.8%</td></tr>
-          </table>
-          <span class="eq">Additional output: 7.9 productive hours &times; 185 t/h = 1,462 t per week &nbsp;&asymp;&nbsp; 76,000 t per year</span>
-        </div>
-
-        <p>This is the most instructive arithmetic in the module, so read the movements rather than the absolute values.</p>
-        <p><strong>OEE moved 0.6 points.</strong> Almost nothing. An improvement worth 76,000 tonnes a year is nearly invisible to the metric most plants report, because the hours released left the OEE denominator rather than entering the numerator. A maintenance manager judged on OEE has no incentive to pursue this work at all.</p>
-        <p><strong>OOE moved 5.5 points and TEEP moved 4.7.</strong> Both saw the whole gain, because in both cases the released hours stayed inside the denominator and became productive.</p>
-        <p>Which is the entire argument for reporting all three. Extending sequence length and attacking scheduled changeover are among the highest-return actions available on a caster, and OEE alone is structurally blind to them.</p>
-
-        <p class="sec">Part 6 &middot; Waterfall and loss-breakdown diagrams</p>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 460" role="img" aria-label="Complete OEE OOE TEEP time waterfall from 168 calendar hours down to fully productive time">
-            <rect width="760" height="460" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B" letter-spacing="1"><text x="40" y="24">WEEKLY TIME WATERFALL &middot; SINGLE-STRAND SLAB CASTER</text></g>
-            <rect x="150" y="42" width="520" height="34" fill="#8A9AA0" opacity=".3" stroke="#5A5248"/>
-            <text x="158" y="64" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="11">Total calendar time &nbsp;168.0 h</text>
-            <rect x="150" y="90" width="446" height="34" fill="#8A9AA0" opacity=".35" stroke="#5A5248"/>
-            <rect x="596" y="90" width="74" height="34" fill="#5A5248" opacity=".5"/>
-            <text x="158" y="112" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="11">Operations time &nbsp;144.0 h</text>
-            <text x="604" y="111" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="9">closure 24</text>
-            <rect x="150" y="138" width="396" height="34" fill="#8A9AA0" opacity=".4" stroke="#5A5248"/>
-            <rect x="546" y="138" width="50" height="34" fill="#5A5248" opacity=".5"/>
-            <text x="158" y="160" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="11">Planned production time &nbsp;128.0 h</text>
-            <text x="551" y="159" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="9">PM 16</text>
-            <rect x="150" y="186" width="353" height="34" fill="#8A9AA0" opacity=".5" stroke="#5A5248"/>
-            <rect x="503" y="186" width="43" height="34" fill="#C2563F" opacity=".6"/>
-            <text x="158" y="208" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="11">Operating time &nbsp;114.0 h</text>
-            <text x="508" y="207" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="9">A 14</text>
-            <rect x="150" y="234" width="316" height="34" fill="#8A9AA0" opacity=".62" stroke="#5A5248"/>
-            <rect x="466" y="234" width="37" height="34" fill="#D7B64A" opacity=".55"/>
-            <text x="158" y="256" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="11">Net operating time &nbsp;102.0 h</text>
-            <text x="470" y="255" fill="#EFEBE4" font-family="IBM Plex Sans, sans-serif" font-size="9">P 12</text>
-            <rect x="150" y="282" width="302" height="34" fill="#C9A961" opacity=".85" stroke="#C9A961"/>
-            <rect x="452" y="282" width="14" height="34" fill="#7FA86B" opacity=".6"/>
-            <text x="158" y="304" fill="#17120A" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600">Fully productive time &nbsp;97.6 h</text>
-            <text x="470" y="304" fill="#9A938B" font-family="IBM Plex Sans, sans-serif" font-size="9">Q 4.4</text>
-            <g stroke="#C9A961" stroke-width="1.2" fill="none">
-              <path d="M136 42 H126 V316 H136"/><path d="M110 90 H100 V316 H110"/><path d="M84 138 H74 V316 H84"/>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#C9A961" text-anchor="middle">
-              <text x="126" y="186" transform="rotate(-90 126 186)">TEEP 58.1%</text>
-              <text x="100" y="210" transform="rotate(-90 100 210)">OOE 67.8%</text>
-              <text x="74" y="232" transform="rotate(-90 74 232)">OEE 76.3%</text>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B">
-              <text x="150" y="350">SIX BIG LOSSES</text>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#B5ADA3">
-              <rect x="150" y="362" width="10" height="10" fill="#C2563F" opacity=".6"/><text x="168" y="371">1 breakdowns &nbsp; 2 setup and adjustment</text>
-              <rect x="150" y="382" width="10" height="10" fill="#D7B64A" opacity=".55"/><text x="168" y="391">3 idling and minor stops &nbsp; 4 reduced speed</text>
-              <rect x="150" y="402" width="10" height="10" fill="#7FA86B" opacity=".6"/><text x="168" y="411">5 process defects &nbsp; 6 reduced yield, crop and transition</text>
-              <rect x="150" y="422" width="10" height="10" fill="#5A5248" opacity=".5"/><text x="168" y="431">not a Nakajima loss: scheduling and planned time</text>
-            </g>
-          </svg>
-          <figcaption>Figure T.1 — The three brackets on the left are the three denominators. Everything else is identical between the metrics.</figcaption>
-        </figure>
-
-        <figure class="fig">
-          <svg viewBox="0 0 760 300" role="img" aria-label="Bar comparison of hours lost by category in Example 1">
-            <rect width="760" height="300" fill="none"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#9A938B" letter-spacing="1"><text x="40" y="24">EXAMPLE 1 &middot; WHERE THE 168 HOURS WENT</text></g>
-            <path d="M190 252 H720" stroke="#5A5248" stroke-width="1"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#B5ADA3" text-anchor="end">
-              <text x="180" y="62">Net productive</text><text x="180" y="94">Scheduled off-time</text><text x="180" y="126">Planned PM &amp; changeover</text><text x="180" y="158">Availability loss</text><text x="180" y="190">Performance loss</text><text x="180" y="222">Quality loss</text>
-            </g>
-            <rect x="190" y="48" width="388" height="20" fill="#C9A961" opacity=".85"/>
-            <rect x="190" y="80" width="95" height="20" fill="#5A5248" opacity=".6"/>
-            <rect x="190" y="112" width="64" height="20" fill="#5A5248" opacity=".45"/>
-            <rect x="190" y="144" width="56" height="20" fill="#C2563F" opacity=".7"/>
-            <rect x="190" y="176" width="48" height="20" fill="#D7B64A" opacity=".6"/>
-            <rect x="190" y="208" width="18" height="20" fill="#7FA86B" opacity=".6"/>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="10" fill="#EFEBE4">
-              <text x="588" y="63">97.6 h</text><text x="295" y="95">24.0 h</text><text x="264" y="127">16.0 h</text><text x="256" y="159">14.0 h</text><text x="248" y="191">12.0 h</text><text x="218" y="223">4.4 h</text>
-            </g>
-            <g font-family="IBM Plex Sans, sans-serif" font-size="9" fill="#7E766C">
-              <text x="190" y="272">The two largest losses on this caster are scheduling decisions, not operating failures.</text>
-              <text x="190" y="288">Only the bottom three bars are inside the OEE denominator at all.</text>
-            </g>
-          </svg>
-          <figcaption>Figure T.2 — Forty hours of the week never enter the OEE calculation. A plant measuring only OEE is improving the smaller half of its problem.</figcaption>
-        </figure>
-
-        <p class="sec">Part 7 &middot; Gemba coaching challenge</p>
-
-        <div class="gemba">
-          <b>The log &middot; single-strand slab caster, week 34</b>
-          <p><strong>Calendar and schedule.</strong> 168 calendar hours. No orders Saturday night through Sunday, 16 hours unscheduled closure. Scheduled PM 8.0 h. Three scheduled mould-width changes at 1.5 h each. Scheduled breaks and shift handoffs 5.5 h.</p>
-          <p><strong>Unplanned events.</strong> Breakout and recovery 3.2 h. Ladle crane delays 6.4 h. Unplanned SEN change 1.9 h.</p>
-          <p><strong>Production.</strong> Ideal design rate 185 t/h. Total tonnes cast 19,420 t. Average casting speed ran below design for much of Tuesday and Wednesday following a superheat deviation.</p>
-          <p><strong>Quality.</strong> Head and tail crop 505 t. Slabs scarfed for surface cracks or downgraded to commercial grade 640 t. All of the downgraded material was subsequently sold.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 1 &middot; Calculation</b>
-          <p>Build the full waterfall from 168 hours down to fully productive time. Calculate Availability, Performance, Quality, OEE, OOE, Utilization and TEEP. Show every intermediate number.</p>
-          <p>Then prove your OEE twice, once multiplicatively and once as a time ratio, and state what you would check first if the two disagreed.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 2 &middot; Diagnostic</b>
-          <p>Rank the six big losses by hours lost on this caster this week. Identify which single loss category is the largest and say what you would go and look at, physically, on Monday morning.</p>
-          <p>The melt shop manager argues the 640 tonnes of scarfed and downgraded material should count as good, because every tonne was sold. Answer him, in terms he will accept, and explain what happens to the metric's usefulness if you concede.</p>
-        </div>
-
-        <div class="gemba">
-          <b>Part 3 &middot; The CapEx dilemma</b>
-          <p>Sales is forecasting demand 14 percent above current output for the next three years. The capital proposal on the table is a second strand at $34 million with an eighteen month lead time, justified on the grounds that the caster "is running flat out at 91 percent availability".</p>
-          <p>Using your TEEP figure, state how much additional annual tonnage is theoretically available from the existing asset before any capital is spent. Identify the three largest recoverable blocks of time, estimate what each is worth in tonnes per year, and say which you would pursue first and why.</p>
-          <p>Then write the recommendation you would actually put to the steering committee, including what you would commit to, by when, and the one condition under which you would support the second strand after all.</p>
-        </div>
+    <div id="jd-root">
+      <div id="jd-main" role="main" aria-label="OEE, OOE and TEEP training">
+        <p class="eyebrow">Lean Sensei &middot; Chapter seven &middot; Interactive training module</p>
+        <h1 class="jd-h1">OEE, OOE and TEEP, <em>trained and simulated.</em></h1>
+        <p class="jd-lead">Three metrics that differ only in their denominator. Six levels, twelve activities, a week simulator and a capstone.</p>
+        <noscript><p class="jd-flash">This module is interactive and needs JavaScript.</p></noscript>
+        <p class="jd-sub">Loading the training dashboard&hellip;</p>
       </div>
-      <aside class="spec">
-        <dl>
-          <dt>Chapter</dt><dd>Seven of seven &middot; TPM</dd>
-          <dt>Core identities</dt><dd>OEE = A &times; P &times; Q<br>OOE = OEE &times; (PPT &divide; OT)<br>TEEP = OEE &times; Utilization</dd>
-          <dt>Ground</dt><dd>Single-strand continuous slab caster</dd>
-          <dt>Parts</dt><dd>1 waterfall &middot; 2 proofs &middot; 3 six losses &middot; 4 decision matrix &middot; 5 worked examples &middot; 6 diagrams &middot; 7 challenge</dd>
-          <dt>Figures</dt><dd>Time waterfall with three denominators, loss breakdown bars</dd>
-          <dt></dt><dd><a href="/lean-sensei/">Back to the program &rarr;</a></dd>
-        </dl>
-      </aside>
     </div>
     <div class="pager wrap" style="padding-left:0;padding-right:0;max-width:none">
       <a href="/lean-sensei/kaizen-and-sustainment/"><span class="lbl">Previous</span>Kaizen events and sustainment</a>
@@ -1885,5 +1511,26 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
+<script src="ls/ls-core.js"></script>
+<script src="ls/cfg.js"></script>
+<script src="ls/ls-viz.js"></script>
+<script src="ls/ls-blocks.js"></script>
+<script src="ls/oee-calc.js"></script>
+<script src="ls/oee-sim.js"></script>
+<script src="ls/oee-viz.js"></script>
+<script src="ls/oee-widgets.js"></script>
+<script src="ls/ls-store.js"></script>
+<script src="ls/content1.js"></script>
+<script src="ls/content2.js"></script>
+<script src="ls/content3.js"></script>
+<script src="ls/acts.js"></script>
+<script src="ls/ls-assess.js"></script>
+<script src="ls/bank.js"></script>
+<script src="ls/ls-capstone.js"></script>
+<script src="ls/capstone.js"></script>
+<script src="ls/ls-ui.js"></script>
+<script src="ls/oee-simui.js"></script>
+<script src="ls/ls-ui2.js"></script>
+<script>JD.ui.start(document.getElementById("jd-main"));</script>
 </body>
 </html>
