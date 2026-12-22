@@ -14,7 +14,7 @@
     function box(w, h, stroke) { return rc(x - w / 2, y - h / 2, w, h, PANEL, sel || stroke || col.line, 4); }
     switch (n.type) {
       case 'supplier': case 'customer':
-        b += '<path d="M' + (x - 34) + ' ' + (y + 24) + 'L' + (x - 34) + ' ' + (y - 4) + 'L' + (x - 18) + ' ' + (y - 14) + 'L' + (x - 18) + ' ' + (y - 4) + 'L' + (x - 2) + ' ' + (y - 14) + 'L' + (x - 2) + ' ' + (y - 4) + 'L' + (x + 14) + ' ' + (y - 14) + 'L' + (x + 14) + ' ' + (y - 24) + 'L' + (x + 22) + ' ' + (y - 24) + 'L' + (x + 22) + ' ' + (y + 24) + 'Z" fill="' + PANEL + '" stroke="' + (sel || col.line) + '" stroke-width="1.5"/>';
+        b += '<path d="M' + (x - 34) + ' ' + (y + 24) + 'L' + (x - 34) + ' ' + (y - 4) + 'L' + (x - 18) + ' ' + (y - 14) + 'L' + (x - 18) + ' ' + (y - 4) + 'L' + (x - 2) + ' ' + (y - 14) + 'L' + (x - 2) + ' ' + (y - 4) + 'L' + (x + 14) + ' ' + (y - 14) + 'L' + (x + 14) + ' ' + (y - 24) + 'L' + (x + 22) + ' ' + (y - 24) + 'L' + (x + 22) + ' ' + (y + 24) + 'Z" fill="' + PANEL + '" stroke="' + (sel || '#B5ADA2') + '" stroke-width="1.5"/>';
         b += T(x, y + 42, cut(p.name, 16), { size: 11, bold: 1 });
         if (n.type === 'customer') b += T(x, y + 55, (isFinite(Number(p.demand)) ? p.demand : '?') + ' / day', { size: 10, fill: col.yellow }); else if (p.freq) b += T(x, y + 55, cut(p.freq, 18), { size: 10, fill: '#9A9288' });
         break;
@@ -33,20 +33,21 @@
         if (o.demand && isFinite(Number(p.qty))) b += T(x, y + 45, f1(Number(p.qty) / o.demand) + ' d', { size: 10, fill: '#9A9288' });
         break;
       case 'supermarket':
-        b += '<path d="M' + (x - 28) + ' ' + (y - 20) + 'L' + (x - 28) + ' ' + (y + 20) + 'M' + (x + 28) + ' ' + (y - 20) + 'L' + (x + 28) + ' ' + (y + 20) + 'M' + (x - 28) + ' ' + (y - 6) + 'L' + (x + 28) + ' ' + (y - 6) + 'M' + (x - 28) + ' ' + (y + 8) + 'L' + (x + 28) + ' ' + (y + 8) + '" stroke="' + (sel || col.green) + '" stroke-width="2" fill="none"/>' + T(x, y + 36, 'Supermarket', { size: 9.5, fill: col.green });
+        b += '<path d="M' + (x - 26) + ' ' + (y - 22) + 'L' + (x + 26) + ' ' + (y - 22) + 'L' + (x + 26) + ' ' + (y + 22) + 'L' + (x - 26) + ' ' + (y + 22) + 'M' + (x - 26) + ' ' + (y - 7) + 'L' + (x + 26) + ' ' + (y - 7) + 'M' + (x - 26) + ' ' + (y + 8) + 'L' + (x + 26) + ' ' + (y + 8) + '" stroke="' + (sel || col.green) + '" stroke-width="2.2" fill="none" stroke-linejoin="miter"/>' + T(x, y + 38, 'Supermarket', { size: 9.5, fill: col.green });
         b += T(x, y + 48, (p.qty === '' || p.qty == null ? '?' : p.qty) + ' / max ' + (p.max || '?'), { size: 10, bold: 1 });
         break;
       case 'fifo':
-        b += rc(x - 42, y - 13, 84, 26, PANEL, sel || col.green, 3) + '<path d="M' + (x - 34) + ' ' + y + 'L' + (x + 34) + ' ' + y + '" stroke="' + col.green + '" stroke-width="2" marker-end="url(#vmA)"/>' + T(x, y - 18, 'FIFO', { size: 10, bold: 1, fill: col.green }) + T(x, y + 30, (p.qty === '' || p.qty == null ? '?' : p.qty) + ' / max ' + (p.cap || '?'), { size: 10, bold: 1 });
+        b += '<path d="M' + (x - 44) + ' ' + (y - 13) + 'L' + (x + 44) + ' ' + (y - 13) + 'M' + (x - 44) + ' ' + (y + 13) + 'L' + (x + 44) + ' ' + (y + 13) + '" stroke="' + (sel || col.green) + '" stroke-width="2.4" fill="none"/><path d="M' + (x - 38) + ' ' + y + 'L' + (x + 38) + ' ' + y + '" stroke="' + col.green + '" stroke-width="1.6" marker-end="url(#vmA)"/>' + T(x - 6, y - 3, 'FIFO', { size: 9, bold: 1, fill: col.green }) + T(x, y + 30, (p.qty === '' || p.qty == null ? '?' : p.qty) + ' / max ' + (p.cap || '?'), { size: 10, bold: 1 });
         break;
       case 'control':
-        b += box(120, 40, col.blue) + T(x, y + 4, cut(p.name, 20), { size: 11, bold: 1 });
+        b += rc(x - 60, y - 24, 120, 34, PANEL, sel || col.blue, 3) + rc(x - 72, y + 10, 144, 10, PANEL, sel || col.blue, 2) + T(x, y - 3, cut(p.name, 20), { size: 11, bold: 1 });
         break;
       case 'shipment':
         b += rc(x - 32, y - 12, 40, 24, PANEL, sel || col.line, 3) + rc(x + 8, y - 5, 20, 17, PANEL, sel || col.line, 3) + '<circle cx="' + (x - 20) + '" cy="' + (y + 14) + '" r="4" fill="' + col.ink + '"/><circle cx="' + (x + 18) + '" cy="' + (y + 14) + '" r="4" fill="' + col.ink + '"/>' + T(x, y + 36, 'Shipment' + (Number(p.trans) > 0 ? ' ' + p.trans + ' min' : ''), { size: 10 }) + (p.freq ? T(x, y + 48, cut(p.freq, 16), { size: 9.5, fill: '#9A9288' }) : '');
         break;
       case 'kanban':
-        b += rc(x - 16, y - 12, 32, 24, p.kind === 'withdrawal' ? '#243040' : '#2C3A2A', sel || (p.kind === 'withdrawal' ? col.blue : col.green), 2) + T(x, y + 4, p.kind === 'withdrawal' ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y + 26, p.kind === 'withdrawal' ? 'withdrawal' : 'production', { size: 9, fill: '#9A9288' });
+        var kc = p.kind === 'withdrawal' ? col.blue : col.green;
+        b += '<path d="M' + (x - 18) + ' ' + (y - 13) + 'L' + (x + 8) + ' ' + (y - 13) + 'L' + (x + 18) + ' ' + (y - 3) + 'L' + (x + 18) + ' ' + (y + 13) + 'L' + (x - 18) + ' ' + (y + 13) + 'Z" fill="' + (p.kind === 'withdrawal' ? '#243040' : '#2C3A2A') + '" stroke="' + (sel || kc) + '" stroke-width="1.8"/>' + T(x - 2, y + 5, p.kind === 'withdrawal' ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y + 28, p.kind === 'withdrawal' ? 'withdrawal' : 'production', { size: 9, fill: '#9A9288' });
         break;
       case 'kaizen': {
         var pts = [], r1 = 36, r2 = 22; for (var i = 0; i < 16; i++) { var a = Math.PI * i / 8, r = i % 2 ? r2 : r1; pts.push((x + Math.cos(a) * r * 1.2).toFixed(1) + ',' + (y + Math.sin(a) * r * .8).toFixed(1)); }
@@ -72,9 +73,9 @@
     var sel = o && o.selLink === l.id ? ' filter="drop-shadow(0 0 3px #D9A441)"' : '';
     switch (l.kind) {
       case 'material': st = 'stroke="#8A8378" stroke-width="4"'; mk = 'marker-end="url(#vmA)"'; break;
-      case 'push': st = 'stroke="#E3B341" stroke-width="5" stroke-dasharray="9 5"'; mk = 'marker-end="url(#vmY)"'; break;
-      case 'pull': st = 'stroke="#5FB37C" stroke-width="3"'; mk = 'marker-end="url(#vmA)"'; extra = '<circle cx="' + ((x1 + x2) / 2) + '" cy="' + ((y1 + y2) / 2) + '" r="5" fill="' + BG + '" stroke="#5FB37C" stroke-width="2"/>'; break;
-      case 'einfo': st = 'stroke="#6BA7D6" stroke-width="1.8" stroke-dasharray="3 3"'; mk = 'marker-end="url(#vmB)"'; extra = '<path d="M' + ((x1 + x2) / 2 - 4) + ' ' + ((y1 + y2) / 2 - 7) + 'l-4 8h8l-4 8" fill="none" stroke="#6BA7D6" stroke-width="1.6"/>'; break;
+      case 'push': st = 'stroke="#E3B341" stroke-width="9" stroke-dasharray="7 5"'; mk = 'marker-end="url(#vmY)"'; break;
+      case 'pull': st = 'stroke="#5FB37C" stroke-width="3"'; mk = 'marker-end="url(#vmA)"'; var pcx = (x1 + x2) / 2, pcy = (y1 + y2) / 2; extra = '<circle cx="' + pcx + '" cy="' + pcy + '" r="10" fill="' + BG + '" stroke="none"/><path d="M' + (pcx + 7) + ' ' + (pcy - 4) + 'A8 8 0 1 0 ' + (pcx + 7.5) + ' ' + (pcy + 2) + '" fill="none" stroke="#5FB37C" stroke-width="2.2"/><path d="M' + (pcx + 3) + ' ' + (pcy - 5) + 'L' + (pcx + 9) + ' ' + (pcy - 5) + 'L' + (pcx + 8) + ' ' + (pcy + 1) + 'Z" fill="#5FB37C"/>'; break;
+      case 'einfo': st = 'stroke="#6BA7D6" stroke-width="1.8"'; mk = 'marker-end="url(#vmB)"'; extra = '<path d="M' + ((x1 + x2) / 2 - 7) + ' ' + ((y1 + y2) / 2 - 1) + 'l5 -8l4 14l5 -8" fill="none" stroke="#6BA7D6" stroke-width="2"/>'; break;
       default: st = 'stroke="#C5BDB2" stroke-width="1.6"'; mk = 'marker-end="url(#vmA)"';
     }
     return '<g data-link="' + esc(l.id) + '"' + sel + '><path d="' + d + '" fill="none" ' + st + ' ' + mk + '/>' + extra + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
@@ -124,17 +125,19 @@
     if (['material', 'push', 'info', 'einfo', 'flow'].indexOf(t) >= 0) {
       var m = { nodes: [{ id: 'a', type: 'process', x: 20, y: 48, props: {} }, { id: 'b', type: 'process', x: 110, y: 48, props: {} }], links: [] };
       var kind = t === 'flow' ? 'material' : t; var a = { type: 'inventory', x: 25, y: 48 }, bb = { type: 'inventory', x: 105, y: 48 };
-      var st = { material: 'stroke="#8A8378" stroke-width="4" marker-end="url(#vmA)"', push: 'stroke="#E3B341" stroke-width="5" stroke-dasharray="9 5" marker-end="url(#vmY)"', info: 'stroke="#C5BDB2" stroke-width="1.6" marker-end="url(#vmA)"', einfo: 'stroke="#6BA7D6" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#vmB)"', flow: 'stroke="#8A8378" stroke-width="4" marker-end="url(#vmA)"' }[t];
-      b = '<path d="M10 48L112 48" fill="none" ' + st + '/>' + (t === 'einfo' ? '<path d="M56 38l-4 10h8l-4 10" fill="none" stroke="#6BA7D6" stroke-width="1.6"/>' : '') + (t === 'flow' ? rc(18, 32, 38, 32, PANEL, col.line, 3) + rc(72, 32, 38, 32, PANEL, col.line, 3) : '');
+      var st = { material: 'stroke="#8A8378" stroke-width="4" marker-end="url(#vmA)"', push: 'stroke="#E3B341" stroke-width="9" stroke-dasharray="7 5" marker-end="url(#vmY)"', info: 'stroke="#C5BDB2" stroke-width="1.6" marker-end="url(#vmA)"', einfo: 'stroke="#6BA7D6" stroke-width="1.8" marker-end="url(#vmB)"', flow: 'stroke="#8A8378" stroke-width="4" marker-end="url(#vmA)"' }[t];
+      b = '<path d="M10 48L112 48" fill="none" ' + st + '/>' + (t === 'einfo' ? '<path d="M52 49l5 -8l4 14l5 -8" fill="none" stroke="#6BA7D6" stroke-width="2"/>' : '') + (t === 'flow' ? rc(18, 32, 38, 32, PANEL, col.line, 3) + rc(72, 32, 38, 32, PANEL, col.line, 3) : '');
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + MARK + b + '</svg>';
     }
     if (t === 'timeline') { b = '<path d="M10 30L40 30L40 60L70 60L70 30L100 30L100 60L122 60" fill="none" stroke="' + col.ink + '" stroke-width="1.6"/>' + T(25, 24, '2.1 d', { size: 9, fill: col.yellow }) + T(55, 76, '8 min', { size: 9, fill: col.green }); return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + b + '</svg>'; }
-    if (t === 'operator') { b = '<circle cx="65" cy="30" r="10" fill="none" stroke="' + col.ink + '" stroke-width="2"/><path d="M45 70Q65 36 85 70" fill="none" stroke="' + col.ink + '" stroke-width="2"/>'; return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + b + '</svg>'; }
+    if (t === 'operator') { b = '<path d="M40 58A25 25 0 0 1 90 58Z" fill="' + col.ink + '"/><circle cx="65" cy="60" r="9" fill="' + col.ink + '" stroke="' + BG + '" stroke-width="3"/>'; return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + b + '</svg>'; }
     var props = Object.assign(M.defaultProps(t === 'pacemaker' ? 'process' : t), t === 'pacemaker' ? { pace: true, name: 'Coating' } : {}, t === 'inventory' || t === 'supermarket' || t === 'fifo' ? { qty: 120, max: 200, cap: 20 } : {});
     if (t === 'kanban') props.kind = id === 'wkanban' ? 'withdrawal' : 'production';
     n = { type: t === 'pacemaker' ? 'process' : t, x: 65, y: t === 'process' || t === 'pacemaker' ? 20 : 40, props: props };
-    var sc = t === 'process' || t === 'pacemaker' ? .82 : 1;
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + MARK + '<g transform="translate(' + (65 - 65 * sc) + ' ' + (t === 'process' || t === 'pacemaker' ? 20 : 0) + ') scale(' + sc + ')">' + V.sym(n, { demand: 100 }) + '</g></svg>';
+    var sc = t === 'process' || t === 'pacemaker' ? .8 : 1, H2 = t === 'process' || t === 'pacemaker' ? 124 : H;
+    if (t === 'kaizen') props.text = 'Kaizen';
+    n.props = props;
+    return '<svg viewBox="0 0 ' + W + ' ' + H2 + '" width="' + W + '" height="' + H2 + '" aria-hidden="true" focusable="false">' + MARK + '<g transform="translate(' + (65 - 65 * sc) + ' ' + (t === 'process' || t === 'pacemaker' ? 20 : 0) + ') scale(' + sc + ')">' + V.sym(n, { demand: 100, bottleneck: '__none__' }) + '</g></svg>';
   };
   V.figs.map = function (a) { var m = JD.vmData.get(a.key, a.state || 'current'); return V.mapSVG(m, {}); };
   V.figs.symbolsStrip = function () { return '<div class="vm-strip">' + ['customer', 'process', 'inventory', 'supermarket', 'fifo', 'kaizen'].map(function (i) { return '<span>' + V.symbolIcon(i) + '</span>'; }).join('') + '</div>'; };
