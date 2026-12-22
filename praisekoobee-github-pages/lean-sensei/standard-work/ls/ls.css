@@ -196,3 +196,6 @@ textarea{width:100%;background:#1A1715;border:1px solid #3B352F;color:var(--pape
 @media (prefers-reduced-motion:reduce){.jd-sim *{animation:none!important;transition:none!important}}
 
 .jd-steps{margin:.8rem 0;padding:.7rem .9rem;border:1px solid var(--line,#4A443C);border-radius:6px;background:rgba(255,255,255,.03)}.jd-steps-h{margin:0 0 .3rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#D9A441}.jd-steps ol{margin:0;padding-left:1.2rem}.jd-steps li{margin:.15rem 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem}.jd-interp{margin:.6rem 0}.jd-vars{margin:.5rem 0;font-size:.88rem}.jd-vars summary{cursor:pointer;color:#D9A441}.jd-vars li{margin:.2rem 0}
+
+/* standard work chart figures were scaled to the full column width (fix 2026-12-22) */
+.fig svg[viewBox="0 0 360 300"]{max-width:440px;margin-left:auto;margin-right:auto}

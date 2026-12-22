@@ -257,3 +257,12 @@ textarea{width:100%;background:#1A1715;border:1px solid #3B352F;color:var(--pape
 .vm-tgt{outline:2px dashed var(--accent)}
 @media (max-width:900px){.vm-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"pal" "canvas" "side"}.vm-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.vm-pal h4,.vm-pal .vm-hint{grid-column:1/-1}.vm-sym{margin:0}.vm-canvas{max-height:480px}}
 @media (max-width:520px){.vm-row{align-items:stretch}.vm-row>*{max-width:100%}.vm-studio input[type=text]{width:100%}}
+
+/* symbol strip and oversized figures (fix 2026-12-22): icons keep a sensible size instead of filling the column */
+.vm-strip{display:flex;flex-wrap:wrap;gap:14px 18px;justify-content:center;align-items:flex-end;padding:14px;background:#fff;overflow-x:auto}
+.vm-strip span{flex:0 0 auto}
+.fig .vm-strip svg{width:140px;max-width:100%;height:auto;border:0;background:#1B1815}
+
+/* symbols sit on the dark panel so their light labels stay readable */
+.vm-strip{background:#1B1815}
+.vm-sym svg,.vm-symbig{background:#1B1815}
