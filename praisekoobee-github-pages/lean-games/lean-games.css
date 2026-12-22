@@ -101,3 +101,57 @@
 @media (max-width:560px){#lf-switches,#lf-tiles{grid-template-columns:1fr}.lf-urow{grid-template-columns:110px 1fr 64px}.lf-hud{min-width:0;padding:6px 9px}.lf-hint{display:none}}
 
 @media (max-width:640px){.lf-plate .nm{display:none}.lf-plate{padding:3px 7px}}
+
+/* ===== Lean Factory Floor v2: full-window scene with floating panels ===== */
+.lf-page{padding:0}
+.lf-app{position:relative;height:calc(100vh - 86px);min-height:640px;max-height:1100px;background:#14181c;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif}
+.lf-app .lf-stage{position:absolute;inset:0;border:0;line-height:0;background:#14181c}
+.lf-app canvas{width:100%;height:100%;display:block}
+.lf-topbar{position:absolute;top:12px;left:340px;right:352px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;z-index:3}
+.lf-chip{font:500 .8rem/1 'IBM Plex Sans',sans-serif;color:#f2eee6;background:rgba(17,16,15,.8);border:1px solid rgba(201,169,97,.4);padding:9px 13px;cursor:pointer;backdrop-filter:blur(6px)}
+.lf-chip:hover{border-color:#c9a961}.lf-chip-s{border-style:dashed}
+.lf-mbtn{display:none;font:600 .8rem/1 'IBM Plex Sans',sans-serif;color:#17130d;background:#c9a961;border:0;padding:9px 13px;cursor:pointer}
+.lf-panel{position:absolute;top:12px;max-height:calc(100% - 24px);width:316px;overflow-y:auto;background:rgba(17,16,15,.86);backdrop-filter:blur(8px);border:1px solid rgba(201,169,97,.35);color:#e8e2d6;padding:14px 16px 16px;z-index:2;font-size:.85rem;line-height:1.45}
+.lf-left{left:12px}.lf-right{right:12px;width:332px}
+.nopanels .lf-panel,.nopanels .lf-topbar .lf-mbtn{display:none}
+.lf-panel .lf-kick{margin:0;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#c9a961}
+.lf-panel h1{font:500 1.7rem/1.1 'Cormorant Garamond',Georgia,serif;margin:4px 0 2px;color:#f2eee6}
+.lf-panel .lf-sub{margin:0 0 10px;color:#a9a298;font-size:.78rem}
+.lf-ph{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9a961;margin:16px 0 8px}
+.lf-clock{margin:6px 0 10px}.lf-clock span{display:block;font:500 .64rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9a298}.lf-clock b{display:block;font:600 1.1rem/1.4 'IBM Plex Sans',sans-serif;color:#f2eee6}
+.lf-panel .lf-grp{margin:8px 0}.lf-panel .lf-grp>span{color:#a9a298}
+.lf-panel .lf-btn{color:#f2eee6;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);padding:9px 11px;font-size:.82rem}
+.lf-panel .lf-btn.pri{background:#c9a961;color:#17130d;border-color:#c9a961}
+.lf-panel .lf-btn[aria-pressed=true]{border-color:#c9a961;color:#e0c786}
+.lf-panel #lf-done{background:rgba(201,169,97,.12);border-left:3px solid #c9a961;margin:8px 0;padding:8px 10px}.lf-panel #lf-done p,.lf-panel #lf-motion{font-size:.8rem;color:#e8e2d6}
+.lf-fine{font-size:.72rem;color:#a9a298;margin:10px 0 0}
+.lf-left #lf-switches{display:block;margin:0}
+.lf-left .lf-sw{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.12)}
+.lf-left .lf-sw.on{border-color:rgba(255,255,255,.12);background:rgba(201,169,97,.08)}
+.lf-left .lf-swbtn{padding:10px 0 4px}
+.lf-left .lf-swname{color:#f2eee6;font-size.9rem;font-size:.9rem}.lf-left .lf-state{color:#a9a298}.lf-left .lf-sw.on .lf-state{color:#c9a961}
+.lf-left .lf-swno{color:#a9a298;border-color:rgba(255,255,255,.25)}
+.lf-left .lf-knob{background:rgba(255,255,255,.22)}.lf-left .lf-knob:after{background:#f2eee6}.lf-left .lf-sw.on .lf-knob{background:#c9a961}.lf-left .lf-sw.on .lf-knob:after{background:#17130d}
+.lf-left .lf-swwhat{padding:2px 0 10px;color:#a9a298;font-size:.76rem;line-height:1.45}
+.lf-tabs{display:flex;gap:6px;margin-bottom:10px}.lf-tab{flex:1;font:600 .8rem/1 'IBM Plex Sans',sans-serif;color:#e8e2d6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:10px;cursor:pointer}.lf-tab.on{background:#c9a961;color:#17130d;border-color:#c9a961}
+.lf-right #lf-tiles{display:block}
+.lf-right .lf-tile{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:7px 0}
+.lf-right .lf-tl{color:#d6cfc3;font-size:.78rem;letter-spacing:0;text-transform:none}
+.lf-right .lf-tv{font:600 1.05rem/1.2 'IBM Plex Sans',sans-serif;color:#f2eee6;margin:0;text-align:right}
+.lf-right .lf-ts{grid-column:1/3;color:#8e877d;font-size:.7rem}
+.lf-right .lf-urow{grid-template-columns:104px 1fr 56px;color:#d6cfc3;font-size:.76rem;margin-bottom:8px}
+.lf-right .lf-ubar{background:rgba(255,255,255,.12)}.lf-right .lf-up{color:#a9a298;font-size:.7rem}
+.lf-right .lf-legend{color:#a9a298;font-size:.7rem}
+.lf-right #lf-log{color:#d6cfc3;font-size:.78rem;min-height:0}.lf-right #lf-log li{border-color:rgba(255,255,255,.1)}.lf-right .lf-logempty{color:#8e877d}
+#lf-pt .lf-terms{grid-template-columns:1fr}#lf-pt .lf-terms dt{color:#f2eee6;margin-top:10px;font-size:.84rem}#lf-pt .lf-terms dd{color:#b9b2a8;font-size:.78rem}
+.lf-app .lf-hint{position:absolute;left:50%;bottom:10px;right:auto;transform:translateX(-50%);z-index:1;white-space:nowrap}
+.lf-tag.ok{background:rgba(22,96,58,.92);color:#fff}.lf-tag-n{background:rgba(14,14,13,.72)!important;color:#f2eee6!important}
+@media (max-width:1100px){.lf-topbar{left:12px;right:12px;top:auto;bottom:40px}.lf-app{min-height:720px}}
+@media (max-width:900px){
+ .lf-app{height:calc(100vh - 72px);min-height:560px}
+ .lf-panel{display:none;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62%}.lf-right{width:auto}
+ .lf-panel.open{display:block}.lf-mbtn{display:inline-block}
+ .lf-topbar{left:8px;right:8px;top:8px;bottom:auto;justify-content:flex-start}
+ .lf-chip{padding:8px 10px;font-size:.74rem}.lf-app .lf-hint{display:none}
+ .lf-lbl{font-size:10px;padding:3px 6px}
+}

@@ -14,7 +14,7 @@
   var SW = [
     { key: "balance", name: "Balance the line", what: "Spread the same 240 seconds of work evenly: 48 s at each of the five stations instead of 38, 52, 34, 66 and 50. Nobody works faster. The work moves.", term: "Line balancing" },
     { key: "pull", name: "Pull, with two cards between stations", what: "A station starts only when the next one has room. Space between stations drops from " + P.pushCap + " units to " + P.pullCap + ", so the first station is paced by the last and the customer.", term: "Pull and kanban" },
-    { key: "pou", name: "Parts at the point of use (5S)", what: "Parts sit at the bench in marked bins. The " + P.walk + " s walk to the central store each cycle drops to " + P.pouWalk + " s, and a part that is not where it should be goes from " + pct(P.searchProb) + " of cycles to " + pct(P.pouSearchProb) + ".", term: "5S and point of use" },
+    { key: "pou", name: "Parts at the point of use (5S)", what: "Parts sit at the bench in marked bins. The " + P.walk + " s walk to the parts store each cycle drops to " + P.pouWalk + " s, and a part that is not where it should be goes from " + pct(P.searchProb) + " of cycles to " + pct(P.pouSearchProb) + ".", term: "5S and point of use" },
     { key: "jidoka", name: "Stop and fix at the source (jidoka)", what: "Each station checks its own work (" + P.checkTime + " s a cycle). A defect it catches stops the station for " + P.andonStop + " s to fix, and " + pct(P.detectProb) + " of defects are caught. Without it, a defect travels to the end of the line.", term: "Jidoka and andon" }
   ];
   var ROWS = [
@@ -43,7 +43,7 @@
   function buildTiles() {
     var defs = [["orders", "Orders filled on time"], ["shipped", "Good units shipped"], ["wip", "Work in process"], ["lead", "Lead time, last 30 units"], ["fpy", "First-pass yield"], ["stock", "Finished stock"], ["walk", "Walking for parts"], ["andon", "Stops to fix a defect"]];
     var host = $("lf-tiles");
-    defs.forEach(function (d) { var t = el("div", "lf-tile"); t.appendChild(el("div", "lf-tl", d[1])); var v = el("div", "lf-tv", "-"); v.id = "lf-t-" + d[0]; t.appendChild(v); var s = el("div", "lf-ts", ""); s.id = "lf-s-" + d[0]; t.appendChild(s); host.appendChild(t); });
+    defs.forEach(function (d) { var t = el("div", "lf-tile"); var l = el("div", "lf-tl", d[1]); t.appendChild(l); var v = el("div", "lf-tv", "-"); v.id = "lf-t-" + d[0]; t.appendChild(v); var s = el("div", "lf-ts", ""); s.id = "lf-s-" + d[0]; t.appendChild(s); host.appendChild(t); });
     var ub = $("lf-util");
     P.names.forEach(function (n, i) {
       var r = el("div", "lf-urow"); r.appendChild(el("span", "lf-un", (i + 1) + "  " + n));
@@ -145,6 +145,14 @@
     $("lf-reset").addEventListener("click", function () { running = false; restart(false); });
     $("lf-skip").addEventListener("click", function () { sim.run(P.shiftSeconds); running = false; syncButtons(); });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (b) { b.addEventListener("click", function () { speed = +b.dataset.speed; Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); }); });
+    var terms = doc.querySelector(".lf-terms"); if (terms) $("lf-pt").appendChild(terms.cloneNode(true));
+    function tab(n) { $("lf-pn").hidden = !n; $("lf-pt").hidden = n; $("lf-tab-n").classList.toggle("on", n); $("lf-tab-t").classList.toggle("on", !n); $("lf-tab-n").setAttribute("aria-selected", n ? "true" : "false"); $("lf-tab-t").setAttribute("aria-selected", n ? "false" : "true"); }
+    $("lf-tab-n").addEventListener("click", function () { tab(true); }); $("lf-tab-t").addEventListener("click", function () { tab(false); });
+    var app = $("lf-app");
+    function hidePanels(on) { app.classList.toggle("nopanels", on); $("lf-hide").setAttribute("aria-pressed", on ? "true" : "false"); $("lf-hide").textContent = on ? "Show panels" : "Hide panels"; }
+    $("lf-hide").addEventListener("click", function () { hidePanels(!app.classList.contains("nopanels")); });
+    doc.addEventListener("keydown", function (e) { if ((e.key === "h" || e.key === "H") && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) hidePanels(!app.classList.contains("nopanels")); });
+    [["lf-open-left", "lf-left", "lf-open-right", "lf-right"], ["lf-open-right", "lf-right", "lf-open-left", "lf-left"]].forEach(function (a) { $(a[0]).addEventListener("click", function () { var p = $(a[1]), on = !p.classList.contains("open"); p.classList.toggle("open", on); $(a[2]).setAttribute("aria-expanded", "false"); $(a[3]).classList.remove("open"); this.setAttribute("aria-expanded", on ? "true" : "false"); }); });
     $("lf-combo-btn").addEventListener("click", function () { if (!comboBuilt) buildCombos(); var h = $("lf-combos"); h.hidden = !h.hidden; this.setAttribute("aria-expanded", h.hidden ? "false" : "true"); this.textContent = h.hidden ? "Show all 16 combinations" : "Hide the 16 combinations"; });
     root.addEventListener("resize", function () { view.resize(); });
     if (root.ResizeObserver) new ResizeObserver(function () { view.resize(); }).observe($("lf-stage"));

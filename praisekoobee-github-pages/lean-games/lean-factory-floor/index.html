@@ -676,43 +676,46 @@ footer{padding:72px 0 40px}
   </div>
 </div>
 
-<article class="page" id="view-lg-1">
-  <div class="wrap">
-    <a class="back" href="/lean-games/">&larr; Lean Games</a>
-    <div id="lf-root">
-      <p class="eyebrow">Lean Games &middot; Simulation</p>
-      <h1 class="lf-h1">Lean Factory Floor, <em>one shift at a time.</em></h1>
-      <p class="lf-lead">Five stations, 450 orders to fill, seven hours and fifteen minutes to do it. The line starts the way many do: uneven work, parts pushed forward, walking for materials, defects found at the end. Switch on four changes and see what each one does on the floor and in the numbers.</p>
-      <p class="lf-model">Illustrative model. Station times, defect rates and walking distances are assumptions chosen to show how the mechanisms work. They are not measurements from a real plant, and your numbers will differ.</p>
-
-      <noscript><p class="lf-model">This simulation runs in the browser and needs JavaScript and WebGL. The description below still applies: five stations, four switches, and a table that compares the results.</p></noscript>
-      <div class="lf-stage" id="lf-stage">
-        <canvas id="lf-canvas" role="img" aria-label="A 3D assembly line with five stations, operators, a central store, a forklift, finished stock and a customer truck. A text summary of the shift is below."></canvas>
-        <div id="lf-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The simulation numbers and tables below still work.</div>
-        <div class="lf-hud"><span>Shift time</span><b id="lf-clock">0:00 of 7:15</b><div class="lf-progbar" aria-hidden="true"><i id="lf-prog"></i></div></div>
-        <p class="lf-hint">Drag to turn &middot; scroll to zoom &middot; arrow keys move</p>
-      </div>
-      <p class="sr-only" id="lf-sr" aria-live="polite"></p>
-
-      <div class="lf-bar">
-        <div class="lf-grp"><button class="lf-btn pri" id="lf-run" type="button">Run</button><button class="lf-btn" id="lf-reset" type="button">Restart shift</button><button class="lf-btn" id="lf-skip" type="button">Finish the shift now</button></div>
-        <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="true">120&times;</button><button class="lf-btn" data-speed="480" type="button" aria-pressed="false">480&times;</button></div>
-        <div class="lf-grp"><span>View</span><button class="lf-btn" data-cam="floor" type="button">Whole floor</button><button class="lf-btn" data-cam="assembly" type="button">Final assembly</button><button class="lf-btn" data-cam="store" type="button">Central store</button><button class="lf-btn" data-cam="dock" type="button">Customer dock</button></div>
-      </div>
+<article class="lf-page" id="view-lg-1">
+  <section class="lf-app" id="lf-app" aria-label="Lean Factory Floor simulation">
+    <div class="lf-stage" id="lf-stage">
+      <canvas id="lf-canvas" role="img" aria-label="A 3D pump-set plant: weld, paint, motor mounting, pump fitting, test and pack, with a parts store at each area, finished goods and two dock doors. A text summary of the shift is in the Numbers panel."></canvas>
+      <div id="lf-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The simulation numbers and tables still work.</div>
+    </div>
+    <div class="lf-topbar" role="toolbar" aria-label="Camera views">
+      <button class="lf-mbtn" id="lf-open-left" type="button" aria-expanded="false">Controls</button>
+      <button class="lf-chip" data-cam="plant" type="button">Whole plant</button><button class="lf-chip" data-cam="fab" type="button">Weld</button><button class="lf-chip" data-cam="paint" type="button">Paint</button><button class="lf-chip" data-cam="assembly" type="button">Assembly</button><button class="lf-chip" data-cam="fg" type="button">Finished goods</button><button class="lf-chip" data-cam="dock" type="button">Dock</button><button class="lf-chip lf-chip-s" id="lf-hide" type="button" aria-pressed="false">Hide panels</button>
+      <button class="lf-mbtn" id="lf-open-right" type="button" aria-expanded="false">Numbers</button>
+    </div>
+    <aside class="lf-panel lf-left" id="lf-left" aria-label="Controls">
+      <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>Lean Factory Floor</h1><p class="lf-sub">Pump sets, one shift. Illustrative model.</p></header>
+      <div class="lf-clock"><span>Shift time</span><b id="lf-clock">0:00 of 7:15</b><div class="lf-progbar" aria-hidden="true"><i id="lf-prog"></i></div></div>
+      <div class="lf-grp"><button class="lf-btn pri" id="lf-run" type="button">Run</button><button class="lf-btn" id="lf-reset" type="button">Restart</button><button class="lf-btn" id="lf-skip" type="button">Finish shift</button></div>
+      <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="true">120&times;</button><button class="lf-btn" data-speed="480" type="button" aria-pressed="false">480&times;</button></div>
       <p id="lf-motion" hidden>Your device asks for reduced motion, so the shift starts paused. Press Run to start it.</p>
       <div id="lf-done" hidden><p id="lf-donetxt"></p></div>
-
-      <h2 class="lf-h2">Four switches</h2>
-      <p class="lf-p">Each switch is one change you would make on a real floor. Changing a switch restarts the shift with the same random numbers, so the difference you see comes from the switch and not from luck.</p>
+      <h2 class="lf-ph">Four changes</h2>
       <div id="lf-switches"></div>
-
-      <h2 class="lf-h2">This shift, live</h2>
-      <div id="lf-tiles"></div>
-      <div class="lf-twocol">
-        <div class="lf-box"><h3>Where each station spends its time</h3><div id="lf-util"></div>
-          <p class="lf-legend"><i style="background:var(--accent)"></i>Busy<i style="background:#c0564a"></i>Blocked, the next station is full<i style="background:#6e7a84"></i>Starved, nothing to work on</p></div>
-        <div class="lf-box"><h3>What happened</h3><ol id="lf-log" reversed></ol></div>
+      <p class="lf-fine">Changing a switch restarts the shift with the same random numbers, so any difference comes from the switch.</p>
+    </aside>
+    <aside class="lf-panel lf-right" id="lf-right" aria-label="Numbers and terms">
+      <div class="lf-tabs" role="tablist"><button class="lf-tab on" id="lf-tab-n" role="tab" aria-selected="true" aria-controls="lf-pn" type="button">Numbers</button><button class="lf-tab" id="lf-tab-t" role="tab" aria-selected="false" aria-controls="lf-pt" type="button">Terms</button></div>
+      <div id="lf-pn" role="tabpanel" aria-labelledby="lf-tab-n">
+        <div id="lf-tiles"></div>
+        <h2 class="lf-ph">Where each station spends its time</h2><div id="lf-util"></div>
+        <p class="lf-legend"><i style="background:#c9a961"></i>Busy<i style="background:#c0564a"></i>Blocked<i style="background:#6e7a84"></i>Starved</p>
+        <h2 class="lf-ph">What happened</h2><ol id="lf-log" reversed></ol>
       </div>
+      <div id="lf-pt" role="tabpanel" aria-labelledby="lf-tab-t" hidden></div>
+    </aside>
+    <p class="lf-hint">Drag to turn &middot; scroll to zoom &middot; arrow keys move &middot; H hides the panels</p>
+    <p class="sr-only" id="lf-sr" aria-live="polite"></p>
+  </section>
+  <div class="wrap">
+    <div id="lf-root">
+      <p class="lf-lead" style="margin-top:34px">A plant that makes small pump sets: weld the frame, paint it, mount the motor, fit the pump and pipework, test and pack. 450 orders to fill, seven hours and fifteen minutes to do it. It starts the way many plants do: uneven work, parts pushed forward, walking for materials, defects found at the end. Switch on four changes and see what each one does on the floor and in the numbers.</p>
+      <p class="lf-model">Illustrative model. Station times, defect rates and walking distances are assumptions chosen to show how the mechanisms work. They are not measurements from a real plant, and your numbers will differ.</p>
+      <noscript><p class="lf-model">This simulation runs in the browser and needs JavaScript and WebGL.</p></noscript>
 
       <h2 class="lf-h2">Average of ten shifts</h2>
       <p class="lf-p">One shift is one roll of the dice. This table runs ten shifts with different random numbers for the switches you have set, and compares them with the same line with everything off.</p>
@@ -724,7 +727,7 @@ footer{padding:72px 0 40px}
 
       <h2 class="lf-h2">What the model shows</h2>
       <ul class="lf-p">
-        <li><strong>The constraint sets the pace.</strong> With everything off, the final assembly station is busy 99% of the time and the others wait on it. Faster work anywhere else does nothing for the order count.</li>
+        <li><strong>The constraint sets the pace.</strong> With everything off, the pump-fitting station (station 4) is busy 99% of the time and the others wait on it. Faster work anywhere else does nothing for the order count.</li>
         <li><strong>Balancing gets the output, pull controls the inventory.</strong> Balancing alone lifts on-time orders from 75% to 94%. Balance plus parts at the point of use, without pull, makes 515 units for 450 orders and leaves 69 finished units in stock. With all four on, the stock at the end of the shift is 4.</li>
         <li><strong>Pull is mostly about lead time and work in process.</strong> On its own it takes work in process from about 41 units to about 10 and lead time from 53 minutes to 12, while on-time orders move from 75% to 76%. It makes the problems visible; it does not remove them.</li>
         <li><strong>Stop-and-fix costs output until the line has room for it.</strong> On its own it lowers orders filled slightly (327 against 337), because each stop takes time. First-pass yield goes from 88% to 99.6%. Combined with the other three, the line fills every order and rework drops from about 15 hours to under one.</li>

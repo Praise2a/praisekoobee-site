@@ -5,15 +5,16 @@
   "use strict";
   var LF = root.LF = root.LF || {};
 
-  var P = LF.params = {
+  var P = LF.params = {   // product: a small pump set (frame, motor, pump, pipework)
     shiftSeconds: 26100,          // 7 h 15 min of available time
     demand: 450,                  // customer orders per shift
     takt: 58,                     // 26100 / 450
-    names: ["Cut and prep", "Sub-assembly", "Fit and seal", "Final assembly", "Test and pack"],
+    names: ["Weld frame", "Paint and cure", "Mount motor", "Fit pump and pipes", "Test and pack"],
+    verbs: ["Welding the frame", "Spraying the frame", "Mounting the motor", "Fitting pump and pipes", "Testing the unit"],
     meanUnbalanced: [38, 52, 34, 66, 50],   // total 240 s of work content
     meanBalanced: [48, 48, 48, 48, 48],     // same 240 s of work content, spread evenly
     cv: 0.15,                     // variation of a work cycle
-    walk: 9,                      // s per cycle fetching parts from the central store
+    walk: 9,                      // s per cycle fetching parts from the area parts store
     searchProb: 0.08, searchTime: 30,       // part not where it should be
     pouWalk: 1, pouSearchProb: 0.01,        // parts at the point of use, 5S in place
     checkTime: 2,                 // s per cycle for the stop-and-fix check
@@ -91,7 +92,7 @@
         if (S.andon > 0) S.andon--;
         if (S.unit && !S.hold) {
           S.rem--; S.busy++;
-          if (S.rem <= 0) S.hold = true;
+          if (S.rem <= 0) { S.hold = true; S.unit.stage = i + 1; }
         }
         if (S.unit && S.hold) {
           var u = S.unit, moved = false;
@@ -110,7 +111,7 @@
         if (!S.unit) {
           var nu = null;
           if (i === 0) {
-            if (!s.cfg.pull || s.q[1].length < cap) nu = { id: s.nextId++, start: s.t, defect: false };
+            if (!s.cfg.pull || s.q[1].length < cap) nu = { id: s.nextId++, start: s.t, defect: false, stage: 0 };
           } else if (s.q[i].length) nu = s.q[i].shift();
           if (nu) { S.unit = nu; S.dur = S.rem = cycleTime(i, nu); S.hold = false; }
           else { S.starved++; S.state = "starved"; continue; }
@@ -135,7 +136,7 @@
         onTime: s.orders ? s.filled / s.orders : 1,
         stock: fgTotal, andons: s.andons, walkMin: s.walkSeconds / 60, searches: s.searches,
         cycle: s.produced > 1 ? s.t / s.produced : 0,
-        reworkHours: s.reworkHours
+        reworkHours: s.reworkHours, plan: Math.min(P.demand, Math.floor(s.t / P.takt))
       };
     };
     return s;
