@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lean Sensei. | Praise Koobee</title>
-<meta name="description" content="Seven chapters on Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one chapter at a time, in full depth, with the…">
+<meta name="description" content="Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one topic at a time, in full depth, with the arithmetic worked out and a Gemba challenge.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-sensei/">
@@ -16,11 +16,11 @@
 -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lean Sensei. | Praise Koobee">
-<meta property="og:description" content="Seven chapters on Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one chapter at a time, in full depth, with the…">
+<meta property="og:description" content="Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one topic at a time, in full depth, with the arithmetic worked out and a Gemba challenge.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Lean Sensei. | Praise Koobee">
-<meta name="twitter:description" content="Seven chapters on Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one chapter at a time, in full depth, with the…">
+<meta name="twitter:description" content="Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one topic at a time, in full depth, with the arithmetic worked out and a Gemba challenge.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131110'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%23C9A961' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -670,332 +670,239 @@ footer{padding:72px 0 40px}
   </div>
 </div>
 
+<style>
+/* Lean Sensei landing: catalogue layout. To add a topic, copy one <article class="lsx-card"> block in #lsx-grid. */
+.lsx-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:end}
+.lsx-hero .standfirst{max-width:56ch}
+.lsx-actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lsx-facts{border:1px solid var(--line);background:var(--panel);padding:22px 24px;display:grid;gap:0}
+.lsx-facts div{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.lsx-facts div:first-child{border-top:0;padding-top:0}.lsx-facts div:last-child{padding-bottom:0}
+.lsx-facts b{font-family:var(--display);font-weight:300;font-size:2.1rem;line-height:1;color:var(--accent);min-width:2.4ch}
+.lsx-facts span{font-size:.9rem;color:var(--muted)}
+.lsx-bar{position:sticky;top:64px;z-index:5;background:rgba(19,17,16,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 30px;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
+.lsx-bar input{flex:1 1 220px;max-width:340px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:.9rem;padding:10px 14px;border-radius:999px}
+.lsx-bar input::placeholder{color:#6f6962}.lsx-bar input:focus{border-color:var(--accent);outline:none}
+.lsx-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.lsx-tabs button{font:inherit;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;transition:.16s}
+.lsx-tabs button:hover{color:var(--paper);border-color:#5A5248}
+.lsx-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#17120A}
+.lsx-count{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.lsx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.lsx-card{position:relative;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--panel);padding:22px 22px 18px;transition:border-color .18s,transform .18s}
+.lsx-card:hover{border-color:#5A4E36;transform:translateY(-2px)}
+.lsx-card[hidden]{display:none}
+.lsx-top{display:flex;justify-content:space-between;align-items:baseline}
+.lsx-num{font-family:var(--display);font-size:2.3rem;font-weight:300;line-height:.9;color:var(--accent)}
+.lsx-fmt{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.lsx-card[data-fmt^=Interactive] .lsx-fmt{color:var(--accent-2);border-color:#5A4E36}
+.lsx-track{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel)}
+.lsx-card h3{font-size:1.45rem;line-height:1.15}
+.lsx-card h3 a{text-decoration:none}.lsx-card h3 a:hover{color:var(--accent-2)}
+.lsx-card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.lsx-hook{font-size:.92rem;color:var(--muted);line-height:1.55}
+.lsx-chips{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lsx-chips li{font-size:.74rem;color:#C9C5BE;background:#1A1715;border:1px solid #3B352F;border-radius:5px;padding:3px 9px}
+.lsx-more{position:relative;z-index:2;margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+.lsx-more summary{cursor:pointer;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);list-style:none}
+.lsx-more summary::-webkit-details-marker{display:none}
+.lsx-more summary::after{content:" +";color:var(--accent)}.lsx-more[open] summary::after{content:" \2212"}
+.lsx-more summary:hover{color:var(--paper)}
+.lsx-det{display:grid;gap:14px;margin-top:14px}
+.lsx-det h4{font-family:var(--body);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;font-weight:500}
+.lsx-det ul{margin:0;padding-left:16px;font-size:.84rem;color:#B9B2A8}.lsx-det li{margin:0 0 5px}
+.lsx-det .formula{font-size:.78rem;padding:5px 9px;margin:0}
+.lsx-go{position:relative;z-index:2;margin-top:6px;align-self:flex-start;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.lsx-go:hover{color:var(--accent-2)}
+.lsx-none{display:none;color:var(--muted);padding:30px 0}
+.lsx-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);margin-top:56px}
+.lsx-method div{padding:24px 24px 24px 0}
+.lsx-method h3{font-family:var(--body);font-size:.95rem;font-weight:600;margin-bottom:6px}
+.lsx-method p{font-size:.88rem;color:var(--muted)}
+.lsx-why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;border-top:1px solid var(--line);padding:48px 0 0;margin-top:24px;align-items:start}
+.lsx-why h2{font-size:1.75rem;margin-bottom:14px}.lsx-why p{color:#C9C5BE;font-size:.95rem;margin-bottom:12px;max-width:64ch}
+.lsx-why .pull{margin:0;font-size:1.45rem}
+.lsx-fold{border-top:1px solid var(--line);margin-top:48px}
+.lsx-fold details{border-bottom:1px solid var(--line);padding:18px 0}
+.lsx-fold summary{cursor:pointer;font-family:var(--display);font-size:1.5rem;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.lsx-fold summary::-webkit-details-marker{display:none}.lsx-fold summary::after{content:"+";color:var(--accent);font-family:var(--body)}
+.lsx-fold details[open] summary::after{content:"\2212"}
+.lsx-fold .in{padding-top:14px;max-width:70ch;color:#C9C5BE;font-size:.95rem}.lsx-fold .in p{margin-bottom:10px}
+.lsx-fold ul{padding-left:18px;margin:0}.lsx-fold li{margin-bottom:8px}
+@media (max-width:900px){.lsx-hero,.lsx-why{grid-template-columns:1fr;gap:28px}.lsx-bar{top:56px}.lsx-count{margin-left:0;width:100%}}
+</style>
 <article class="page" id="view-lean-sensei">
   <div class="wrap">
     <a class="back" href="/#services">&larr; Home</a>
     <div class="page-head">
-      <span class="status-label"><i></i>Curriculum &middot; Lean and TPM</span>
-      <h1 style="margin-top:20px">Lean <em>Sensei.</em></h1>
-      <p class="standfirst">Seven chapters on Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one chapter at a time, in full depth, with the arithmetic worked out and a Gemba challenge you answer before the next one opens.</p>
-      <p style="margin-top:28px"><a class="btn btn-solid" href="/lean-sensei/eight-wastes-and-flow/">Start with chapter 1</a></p>
+      <div class="lsx-hero">
+        <div>
+          <span class="status-label"><i></i>Curriculum &middot; Lean and TPM</span>
+          <h1 style="margin-top:20px">Lean <em>Sensei.</em></h1>
+          <p class="standfirst">Lean manufacturing, shop-floor flow and TPM, taught the way it was taught on the line: one topic at a time, in full depth, with the arithmetic worked out and a Gemba challenge you answer before moving on. New topics are added as they are finished.</p>
+          <div class="lsx-actions">
+            <a class="btn btn-solid" id="lsx-start" href="/lean-sensei/eight-wastes-and-flow/">Start at topic 01</a>
+            <a class="btn btn-ghost" href="#lsx-topics">Browse all topics</a>
+          </div>
+        </div>
+        <div class="lsx-facts" aria-label="At a glance">
+          <div><b id="lsx-total">9</b><span>topics available now, and the list grows</span></div>
+          <div><b id="lsx-int">4</b><span>interactive modules with simulators, graded levels and a capstone</span></div>
+          <div><b id="lsx-trk">4</b><span>tracks, from flow and standards to equipment and improvement</span></div>
+        </div>
+      </div>
     </div>
 
+    <div id="lsx-topics" style="scroll-margin-top:90px"></div>
+    <div class="lsx-bar" role="search">
+      <input id="lsx-q" type="search" placeholder="Search a topic, metric or tool" aria-label="Search topics">
+      <div class="lsx-tabs" id="lsx-tabs" role="group" aria-label="Filter by track"></div>
+      <span class="lsx-count" id="lsx-count" aria-live="polite"></span>
+    </div>
 
-    <div class="doc" style="grid-template-columns:1fr;gap:0;padding-bottom:0">
-      <div class="prose" style="max-width:72ch">
+    <!-- ADD A TOPIC: copy one card below, change data-n, data-track, data-fmt, the title, link and text.
+         Counts, filters and the Start button update themselves. data-search can hold extra keywords. -->
+    <div class="lsx-grid" id="lsx-grid">
+
+      <!-- topic 01 -->
+      <article class="lsx-card" data-n="01" data-track="Flow" data-fmt="Interactive module" data-search="eight wastes and flow flow why overproduction is the mother of all wastes, and why attacking the other seven first is the most common wasted year in a lean program. little&#x27;s law lead time = wip ÷ throughput concepts muda, mura and muri, and why unevenness and overburden create most of the waste you can see the full downtime taxonomy: defects, overproduction, waiting, non-utilized talent, transportation, inventory, motion, extra processing transportation versus motion, a distinction almost every audit gets wrong ohno&#x27;s river and rocks: inventory as the water level hiding the problems calculations little&#x27;s law worked through on a real line lead time = wip ÷ throughput proving a wip cap compresses lead time without making any machine run faster, which is the argument you will need with operations visuals causal loop diagram: how overproduction triggers the other seven wastes river and rocks wip reduction illustration before and after spaghetti diagram of operator motion ">
+        <div class="lsx-top"><span class="lsx-num">01</span><span class="lsx-fmt">Interactive module</span></div>
+        <p class="lsx-track">Flow</p>
+        <h3><a href="/lean-sensei/eight-wastes-and-flow/">Eight wastes and flow</a></h3>
+        <p class="lsx-hook">Why overproduction is the mother of all wastes, and why attacking the other seven first is the most common wasted year in a Lean program.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Little&#x27;s Law</li><li>Lead time = WIP ÷ Throughput</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Muda, Mura and Muri, and why unevenness and overburden create most of the waste you can see</li><li>The full DOWNTIME taxonomy: defects, overproduction, waiting, non-utilized talent, transportation, inventory, motion, extra processing</li><li>Transportation versus motion, a distinction almost every audit gets wrong</li><li>Ohno's river and rocks: inventory as the water level hiding the problems</li></ul></div><div><h4>Calculations</h4><ul><li>Little's Law worked through on a real line</li><li><span class="formula">Lead Time = WIP &divide; Throughput</span></li><li>Proving a WIP cap compresses lead time without making any machine run faster, which is the argument you will need with operations</li></ul></div><div><h4>Visuals</h4><ul><li>Causal loop diagram: how overproduction triggers the other seven wastes</li><li>River and rocks WIP reduction illustration</li><li>Before and after spaghetti diagram of operator motion</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/eight-wastes-and-flow/">Open the module <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 02 -->
+      <article class="lsx-card" data-n="02" data-track="Flow" data-fmt="Chapter" data-search="value streams, push and pull flow mapping upstream in three layers, and learning where flow is possible and where you have no choice but to pull. takt time process cycle efficiency minimum workstations concepts the three strict criteria separating value-added from necessary non-value-added (type 1 muda) and pure waste (type 2) three-layer value stream mapping: material flow, information flow, and the sawtooth time ladder flow where you can, pull where you must pacemaker process scheduling, and takt time versus cycle time calculations process cycle efficiency takt time, correctly excluding unplanned downtime from available time planned cycle time at 85 to 90 percent of takt, and why the buffer is not optional theoretical minimum number of workstations visuals current state versus future state vsm with process boxes, inventory triangles and the time ladder yamazumi chart before and after, stacking value-added, necessary non-value-added and waste against the takt line ">
+        <div class="lsx-top"><span class="lsx-num">02</span><span class="lsx-fmt">Chapter</span></div>
+        <p class="lsx-track">Flow</p>
+        <h3><a href="/lean-sensei/value-streams-push-and-pull/">Value streams, push and pull</a></h3>
+        <p class="lsx-hook">Mapping upstream in three layers, and learning where flow is possible and where you have no choice but to pull.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Takt time</li><li>Process cycle efficiency</li><li>Minimum workstations</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>The three strict criteria separating value-added from necessary non-value-added (type 1 muda) and pure waste (type 2)</li><li>Three-layer value stream mapping: material flow, information flow, and the sawtooth time ladder</li><li>Flow where you can, pull where you must</li><li>Pacemaker process scheduling, and takt time versus cycle time</li></ul></div><div><h4>Calculations</h4><ul><li>Process cycle efficiency</li><li>Takt time, correctly excluding unplanned downtime from available time</li><li>Planned cycle time at 85 to 90 percent of takt, and why the buffer is not optional</li><li>Theoretical minimum number of workstations</li></ul></div><div><h4>Visuals</h4><ul><li>Current state versus future state VSM with process boxes, inventory triangles and the time ladder</li><li>Yamazumi chart before and after, stacking value-added, necessary non-value-added and waste against the takt line</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/value-streams-push-and-pull/">Read chapter 2 <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 03 -->
+      <article class="lsx-card" data-n="03" data-track="Standards" data-fmt="Chapter" data-search="5s+1 and visual management standards cleaning is inspection. sort before you set in order, or you will organize things you should have thrown away. cost of tool hunting 5s audit variance by shift concepts seiri, seiton, seiso, seiketsu, shitsuke, and safety as the sixth s thirty-day red tagging and the under-ten-second retrieval rule the golden strike zone: waist to chest, eighteen-inch reach the three-second rule of visual management: gauge green zones, shinkansen bolt witness stripes, min and max kanban lines, colour-coded floor tape, andon stack lights calculations annual machine capacity and labour hours lost to tool hunting, converted to cost scoring a layered 5s audit rubric on a 0 to 4 scale across a, b and c shifts, and reading the variance between them visuals workstation layout showing the golden strike zone thirty-day red-tag quarantine flowchart andon escalation matrix, green to yellow to red ">
+        <div class="lsx-top"><span class="lsx-num">03</span><span class="lsx-fmt">Chapter</span></div>
+        <p class="lsx-track">Standards</p>
+        <h3><a href="/lean-sensei/5s-and-visual-management/">5S+1 and visual management</a></h3>
+        <p class="lsx-hook">Cleaning is inspection. Sort before you set in order, or you will organize things you should have thrown away.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Cost of tool hunting</li><li>5S audit variance by shift</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Seiri, seiton, seiso, seiketsu, shitsuke, and safety as the sixth S</li><li>Thirty-day red tagging and the under-ten-second retrieval rule</li><li>The golden strike zone: waist to chest, eighteen-inch reach</li><li>The three-second rule of visual management: gauge green zones, Shinkansen bolt witness stripes, min and max kanban lines, colour-coded floor tape, andon stack lights</li></ul></div><div><h4>Calculations</h4><ul><li>Annual machine capacity and labour hours lost to tool hunting, converted to cost</li><li>Scoring a layered 5S audit rubric on a 0 to 4 scale across A, B and C shifts, and reading the variance between them</li></ul></div><div><h4>Visuals</h4><ul><li>Workstation layout showing the golden strike zone</li><li>Thirty-day red-tag quarantine flowchart</li><li>Andon escalation matrix, green to yellow to red</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/5s-and-visual-management/">Read chapter 3 <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 04 -->
+      <article class="lsx-card" data-n="04" data-track="Standards" data-fmt="Chapter" data-search="standard work and twi standards where there is no standard, there can be no kaizen. most plants have work instructions and no standard work. minimum standard wip combination sheet concepts the three elements: takt time, the exact work sequence covering what, how and why, and standard work-in-process the three documents: time observation sheet, standard work combination sheet, standard work chart twi job instruction in four steps, with side-by-side positioning, three trainer passes and four learner teach-back passes the sdca to pdca stabilization loop, and why improving an unstable process produces noise calculations minimum standard work-in-process for a multi-machine cell, accounting for automatic machine cycles and operator walking time visuals standard work combination sheet plotting manual work, automatic machine time and walking time against takt bird&#x27;s-eye standard work chart showing the operator path, swip locations, safety pinch points and quality checks ">
+        <div class="lsx-top"><span class="lsx-num">04</span><span class="lsx-fmt">Chapter</span></div>
+        <p class="lsx-track">Standards</p>
+        <h3><a href="/lean-sensei/standard-work-and-twi/">Standard work and TWI</a></h3>
+        <p class="lsx-hook">Where there is no standard, there can be no kaizen. Most plants have work instructions and no standard work.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Minimum standard WIP</li><li>Combination sheet</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>The three elements: takt time, the exact work sequence covering what, how and why, and standard work-in-process</li><li>The three documents: time observation sheet, standard work combination sheet, standard work chart</li><li>TWI job instruction in four steps, with side-by-side positioning, three trainer passes and four learner teach-back passes</li><li>The SDCA to PDCA stabilization loop, and why improving an unstable process produces noise</li></ul></div><div><h4>Calculations</h4><ul><li>Minimum standard work-in-process for a multi-machine cell, accounting for automatic machine cycles and operator walking time</li></ul></div><div><h4>Visuals</h4><ul><li>Standard work combination sheet plotting manual work, automatic machine time and walking time against takt</li><li>Bird's-eye standard work chart showing the operator path, SWIP locations, safety pinch points and quality checks</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/standard-work-and-twi/">Read chapter 4 <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 05 -->
+      <article class="lsx-card" data-n="05" data-track="Flow" data-fmt="Chapter" data-search="pull, kanban and heijunka flow sizing a loop properly, levelling volume and mix, and why smed is a prerequisite rather than a separate initiative. k = d × l × (1 + α) ÷ c heijunka pitch concepts withdrawal and production kanbans, supermarkets, two-bin systems, and toyota&#x27;s six rules of kanban heijunka levelling of both volume and mix why mixed-model levelling is impossible without changeover reduction the water spider: fixed-interval milk-run logistics calculations kanban sizing, worked repeatedly and always rounded up k = [d × l × (1 + α)] ÷ c sensitivity of the loop to lead time and to container size, which is where most sizing errors live heijunka pitch interval visuals dual-card kanban diagram showing the physical loop and the information loop heijunka box: time-pitch columns against product-family rows bullwhip comparison: unlevelled batching versus levelled production ">
+        <div class="lsx-top"><span class="lsx-num">05</span><span class="lsx-fmt">Chapter</span></div>
+        <p class="lsx-track">Flow</p>
+        <h3><a href="/lean-sensei/pull-kanban-and-heijunka/">Pull, kanban and heijunka</a></h3>
+        <p class="lsx-hook">Sizing a loop properly, levelling volume and mix, and why SMED is a prerequisite rather than a separate initiative.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>K = D × L × (1 + α) ÷ C</li><li>Heijunka pitch</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Withdrawal and production kanbans, supermarkets, two-bin systems, and Toyota's six rules of kanban</li><li>Heijunka levelling of both volume and mix</li><li>Why mixed-model levelling is impossible without changeover reduction</li><li>The water spider: fixed-interval milk-run logistics</li></ul></div><div><h4>Calculations</h4><ul><li>Kanban sizing, worked repeatedly and always rounded up</li><li><span class="formula">K = [D &times; L &times; (1 + &alpha;)] &divide; C</span></li><li>Sensitivity of the loop to lead time and to container size, which is where most sizing errors live</li><li>Heijunka pitch interval</li></ul></div><div><h4>Visuals</h4><ul><li>Dual-card kanban diagram showing the physical loop and the information loop</li><li>Heijunka box: time-pitch columns against product-family rows</li><li>Bullwhip comparison: unlevelled batching versus levelled production</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/pull-kanban-and-heijunka/">Read chapter 5 <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 06 -->
+      <article class="lsx-card" data-n="06" data-track="Improvement" data-fmt="Chapter" data-search="kaizen and sustainment improvement a three-to-five-day event that implements rather than recommends, and the 30, 60 and 90 days that decide whether any of it survives. changeover reduction capacity gained payback period concepts pre-event preparation: charter, baseline pulled from the mes, video, a cross-functional team with fresh eyes, hardware pre-staged before day one event week: gemba mapping, converting internal setup to external, and 85 percent or more implemented physically during the week day five gemba report-out, delivered on the floor the thirty-day kaizen newspaper, twi cross-training across shifts, and layered process audits at thirty, sixty and ninety days calculations changeover reduction percentage annual machine capacity gained, in hours per year oee availability lift hard financial return and payback period visuals five-day kaizen event gantt and execution roadmap before and after smed conversion chart, internal against external setup thirty-day kaizen newspaper and the 30-60-90 day sustainment scorecard ">
+        <div class="lsx-top"><span class="lsx-num">06</span><span class="lsx-fmt">Chapter</span></div>
+        <p class="lsx-track">Improvement</p>
+        <h3><a href="/lean-sensei/kaizen-and-sustainment/">Kaizen and sustainment</a></h3>
+        <p class="lsx-hook">A three-to-five-day event that implements rather than recommends, and the 30, 60 and 90 days that decide whether any of it survives.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Changeover reduction</li><li>Capacity gained</li><li>Payback period</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Pre-event preparation: charter, baseline pulled from the MES, video, a cross-functional team with fresh eyes, hardware pre-staged before day one</li><li>Event week: gemba mapping, converting internal setup to external, and 85 percent or more implemented physically during the week</li><li>Day five gemba report-out, delivered on the floor</li><li>The thirty-day kaizen newspaper, TWI cross-training across shifts, and layered process audits at thirty, sixty and ninety days</li></ul></div><div><h4>Calculations</h4><ul><li>Changeover reduction percentage</li><li>Annual machine capacity gained, in hours per year</li><li>OEE availability lift</li><li>Hard financial return and payback period</li></ul></div><div><h4>Visuals</h4><ul><li>Five-day kaizen event Gantt and execution roadmap</li><li>Before and after SMED conversion chart, internal against external setup</li><li>Thirty-day kaizen newspaper and the 30-60-90 day sustainment scorecard</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/kaizen-and-sustainment/">Read chapter 6 <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 07 -->
+      <article class="lsx-card" data-n="07" data-track="Equipment and quality" data-fmt="Interactive module" data-search="oee, ooe and teep equipment and quality three metrics that share a numerator and differ only in their denominator, and why that decides what a plant thinks it needs to buy. oee = a × p × q teep = oee × utilization concepts the time waterfall: calendar time, operations time, planned production time, and the three denominators they define nakajima&#x27;s six big losses mapped onto the waterfall what defect-free strictly means, and why salvaged or downgraded product is still a quality loss which metric belongs to maintenance, to scheduling and to capital planning, and how hiding breakdowns in planned downtime inflates one and not the others calculations availability, performance and quality from a real caster log oee proved both multiplicatively and as a time ratio teep = oee × utilization three worked examples on a single-strand slab caster, including a plant at 84% oee and 42% teep visuals complete time waterfall from 168 hours to fully productive time, with all three denominators bracketed loss-breakdown bars showing where the week actually went ">
+        <div class="lsx-top"><span class="lsx-num">07</span><span class="lsx-fmt">Interactive module</span></div>
+        <p class="lsx-track">Equipment and quality</p>
+        <h3><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP</a></h3>
+        <p class="lsx-hook">Three metrics that share a numerator and differ only in their denominator, and why that decides what a plant thinks it needs to buy.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>OEE = A × P × Q</li><li>TEEP = OEE × Utilization</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>The time waterfall: calendar time, operations time, planned production time, and the three denominators they define</li><li>Nakajima's six big losses mapped onto the waterfall</li><li>What defect-free strictly means, and why salvaged or downgraded product is still a quality loss</li><li>Which metric belongs to maintenance, to scheduling and to capital planning, and how hiding breakdowns in planned downtime inflates one and not the others</li></ul></div><div><h4>Calculations</h4><ul><li>Availability, Performance and Quality from a real caster log</li><li>OEE proved both multiplicatively and as a time ratio</li><li><span class="formula">TEEP = OEE &times; Utilization</span></li><li>Three worked examples on a single-strand slab caster, including a plant at 84% OEE and 42% TEEP</li></ul></div><div><h4>Visuals</h4><ul><li>Complete time waterfall from 168 hours to fully productive time, with all three denominators bracketed</li><li>Loss-breakdown bars showing where the week actually went</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/oee-ooe-and-teep/">Open the module <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 08 -->
+      <article class="lsx-card" data-n="08" data-track="Flow" data-fmt="Interactive module" data-search="line balancing flow how to divide the work of a line among stations, and how to tell a balancing problem from an equipment-capacity problem. ranked positional weight balance delay smoothness index concepts takt, cycle, throughput and lead time, and which one each decision uses bottlenecks, precedence, equipment, zoning and ergonomic constraints heuristic, feasible and optimal solutions, and what each does and does not prove calculations takt, work content, minimum stations, efficiency, balance delay, idle time, smoothness index ranked positional weight, largest candidate rule and kilbridge and wester, worked by hand and by simulator mixed-model, parallel stations, variability and bottleneck migration visuals and practice a drag-and-drop simulator with feasibility checks and a keyboard alternative five case studies, six level assessments at an 80% pass mark, and a final capstone ">
+        <div class="lsx-top"><span class="lsx-num">08</span><span class="lsx-fmt">Interactive module</span></div>
+        <p class="lsx-track">Flow</p>
+        <h3><a href="/lean-sensei/line-balancing/">Line balancing</a></h3>
+        <p class="lsx-hook">How to divide the work of a line among stations, and how to tell a balancing problem from an equipment-capacity problem.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>Ranked Positional Weight</li><li>Balance delay</li><li>Smoothness index</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Takt, cycle, throughput and lead time, and which one each decision uses</li><li>Bottlenecks, precedence, equipment, zoning and ergonomic constraints</li><li>Heuristic, feasible and optimal solutions, and what each does and does not prove</li></ul></div><div><h4>Calculations</h4><ul><li>Takt, work content, minimum stations, efficiency, balance delay, idle time, smoothness index</li><li>Ranked Positional Weight, Largest Candidate Rule and Kilbridge and Wester, worked by hand and by simulator</li><li>Mixed-model, parallel stations, variability and bottleneck migration</li></ul></div><div><h4>Visuals and practice</h4><ul><li>A drag-and-drop simulator with feasibility checks and a keyboard alternative</li><li>Five case studies, six level assessments at an 80% pass mark, and a final capstone</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/line-balancing/">Open the module <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <!-- topic 09 -->
+      <article class="lsx-card" data-n="09" data-track="Equipment and quality" data-fmt="Interactive module" data-search="jidoka equipment and quality how a process detects an abnormality, stops, brings help and prevents the defect travelling on. first-pass yield escape rate cost of poor quality concepts jidoka and just-in-time as the two pillars of the toyota production system, with the history traced to toyota&#x27;s own sources normal and abnormal, control limits against specification limits, detection at the source andon, stop-the-line decisions, containment and controlled restart calculations first-pass yield, defect rate, escape rate, response time, containment effectiveness and repeat rate downtime, oee, cost of poor quality, detection trade-offs, process capability practice a six-station line simulator with and without jidoka controls on the same seed twelve activities, root-cause analysis, six assessments at an 80% pass mark and a final capstone ">
+        <div class="lsx-top"><span class="lsx-num">09</span><span class="lsx-fmt">Interactive module</span></div>
+        <p class="lsx-track">Equipment and quality</p>
+        <h3><a href="/lean-sensei/jidoka/">Jidoka</a></h3>
+        <p class="lsx-hook">How a process detects an abnormality, stops, brings help and prevents the defect travelling on.</p>
+        <ul class="lsx-chips" aria-label="Key calculations"><li>First-pass yield</li><li>Escape rate</li><li>Cost of poor quality</li></ul>
+        <details class="lsx-more"><summary>What is inside</summary><div class="lsx-det"><div><h4>Concepts</h4><ul><li>Jidoka and Just-in-Time as the two pillars of the Toyota Production System, with the history traced to Toyota's own sources</li><li>Normal and abnormal, control limits against specification limits, detection at the source</li><li>Andon, stop-the-line decisions, containment and controlled restart</li></ul></div><div><h4>Calculations</h4><ul><li>First-pass yield, defect rate, escape rate, response time, containment effectiveness and repeat rate</li><li>Downtime, OEE, cost of poor quality, detection trade-offs, process capability</li></ul></div><div><h4>Practice</h4><ul><li>A six-station line simulator with and without Jidoka controls on the same seed</li><li>Twelve activities, root-cause analysis, six assessments at an 80% pass mark and a final capstone</li></ul></div></div></details>
+        <a class="lsx-go" href="/lean-sensei/jidoka/">Open the module <span aria-hidden="true">&rarr;</span></a>
+      </article>
+    </div>
+    <p class="lsx-none" id="lsx-none">No topic matches that search. Clear the filter to see everything.</p>
+
+    <div class="lsx-method">
+      <div><h3>Philosophy and mechanics</h3><p>The engineering underneath the idea, not the high-level version.</p></div>
+      <div><h3>Heavy manufacturing examples</h3><p>Slab casting, pipe and tube finishing, crane logistics, high-mix fabrication, multi-shift plants.</p></div>
+      <div><h3>Worked calculations</h3><p>Full formulas, every variable defined, shop-floor numbers that behave like real ones.</p></div>
+      <div><h3>Diagrams you can redraw</h3><p>For your own line, rather than admire on a slide.</p></div>
+      <div><h3>A Gemba challenge</h3><p>A realistic diagnostic or calculation problem. It is graded, and the next topic opens when the answer holds up.</p></div>
+    </div>
+
+    <div class="lsx-why">
+      <div>
         <h2>Why this exists</h2>
-        <p>Most Lean training in heavy industry fails for the same reason most Lean rollouts do. It teaches the vocabulary without the mechanics. People leave able to name the eight wastes and unable to size a kanban loop, calculate standard work-in-process for a multi-machine cell, or tell you why their takt calculation is wrong because they included unplanned downtime in available time.</p>
-        <p>The second failure is the examples. Lean is almost always taught from automotive assembly, where the cycle times are short, the mix is stable and the equipment does what the plan says. A caster does not behave like a body shop. Neither does a tube finishing line with a changeover measured in hours, a crane that serves four processes, or a mill running three shifts with different crews and different habits on each.</p>
-        <p>So every example here comes from heavy manufacturing, every calculation is shown in full with its variables defined and realistic numbers, and nothing is summarized to fit a slide.</p>
-        <div class="pull">Where there is no standard, there can be no kaizen. The same is true of teaching: where there is no calculation, there is no understanding.</div>
-
-        <h2>How it is taught</h2>
-        <p>One chapter at a time. Each one carries five things, with no exceptions:</p>
-        <ul>
-          <li><strong>The core philosophy and the technical depth underneath it.</strong> The engineering mechanics, not the high-level version.</li>
-          <li><strong>Heavy manufacturing examples throughout.</strong> Slab casting, continuous casters, pipe and tube finishing mills, crane logistics, high-mix fabrication, multi-shift operations.</li>
-          <li><strong>Step-by-step worked calculations.</strong> Full formulas, every variable defined, shop-floor numbers that behave like real ones.</li>
-          <li><strong>Diagrams and charts you can redraw yourself</strong> for your own line, rather than admire on a slide.</li>
-          <li><strong>A Gemba coaching challenge</strong> at the end: a hard, realistic diagnostic or calculation problem.</li>
-        </ul>
-        <p>The challenge is not optional and it is not self-marked. It gets graded, the blind spots get named, and the next chapter opens when the answer holds up. That pacing is deliberate. Chapter 5 cannot be understood by anyone who has not actually done the Little's Law work in Chapter 1.</p>
-        <p>Everything is anchored in Genchi Genbutsu. Go and see. If a question can only be answered from the office, it has been asked wrongly.</p>
+        <p>Most Lean training in heavy industry teaches the vocabulary without the mechanics. People leave able to name the eight wastes and unable to size a kanban loop, calculate standard work-in-process for a multi-machine cell, or tell you why their takt calculation is wrong.</p>
+        <p>Lean is also almost always taught from automotive assembly, where cycle times are short and the mix is stable. A caster does not behave like a body shop. So every example here comes from heavy manufacturing, and every calculation is shown in full.</p>
       </div>
+      <div class="pull">Where there is no standard, there can be no kaizen. The same is true of teaching: where there is no calculation, there is no understanding.</div>
     </div>
 
-    <div style="padding:56px 0 0">
-      <h2 class="band-head" style="margin-bottom:8px">The seven <em>chapters.</em></h2>
-      <p style="color:var(--muted);max-width:62ch;margin-bottom:26px">Concepts, the calculations you will work through, and the visuals you will build. Each one opens in full, with the arithmetic done and the diagrams drawn.</p>
-      <div class="ch-nav" style="margin-bottom:38px">
-        <a href="/lean-sensei/eight-wastes-and-flow/">01 &middot; Eight wastes</a><a href="/lean-sensei/value-streams-push-and-pull/">02 &middot; Value stream</a><a href="/lean-sensei/5s-and-visual-management/">03 &middot; 5S+1</a><a href="/lean-sensei/standard-work-and-twi/">04 &middot; Standard work</a><a href="/lean-sensei/pull-kanban-and-heijunka/">05 &middot; Pull &amp; kanban</a><a href="/lean-sensei/kaizen-and-sustainment/">06 &middot; Kaizen</a><a href="/lean-sensei/oee-ooe-and-teep/">07 &middot; OEE &amp; TEEP</a><a href="/lean-sensei/line-balancing/">08 &middot; Line balancing</a><a href="/lean-sensei/jidoka/">09 &middot; Jidoka</a>
-      </div>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">01</span>
-          <div>
-            <h3>The eight wastes and systemic flow dynamics</h3>
-            <p>Why overproduction is the mother of all wastes, and why attacking the other seven first is the most common wasted year in a Lean program.</p>
-          </div>
+    <div class="lsx-fold">
+      <details>
+        <summary>Who it is for</summary>
+        <div class="in">
+          <p>Operations leaders, engineers, supervisors and belt candidates in heavy manufacturing who need the mechanics rather than the awareness session. It assumes you work in a plant, have access to your own data, and can go and stand at the process being discussed.</p>
+          <p>It is not an introduction to Lean for an office audience, and it is not a certification course.</p>
         </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Muda, Mura and Muri, and why unevenness and overburden create most of the waste you can see</li>
-            <li>The full DOWNTIME taxonomy: defects, overproduction, waiting, non-utilized talent, transportation, inventory, motion, extra processing</li>
-            <li>Transportation versus motion, a distinction almost every audit gets wrong</li>
-            <li>Ohno's river and rocks: inventory as the water level hiding the problems</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Little's Law worked through on a real line</li>
-            <li><span class="formula">Lead Time = WIP &divide; Throughput</span></li>
-            <li>Proving a WIP cap compresses lead time without making any machine run faster, which is the argument you will need with operations</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Causal loop diagram: how overproduction triggers the other seven wastes</li>
-            <li>River and rocks WIP reduction illustration</li>
-            <li>Before and after spaghetti diagram of operator motion</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/eight-wastes-and-flow/">Read chapter 1 &rarr;</a></p>
-      </section>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">02</span>
-          <div>
-            <h3>Value stream engineering, push versus pull, takt balancing</h3>
-            <p>Mapping upstream, in three layers, and learning where flow is possible and where you have no choice but to pull.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>The three strict criteria separating value-added from necessary non-value-added (type 1 muda) and pure waste (type 2)</li>
-            <li>Three-layer value stream mapping: material flow, information flow, and the sawtooth time ladder</li>
-            <li>Flow where you can, pull where you must</li>
-            <li>Pacemaker process scheduling, and takt time versus cycle time</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Process cycle efficiency</li>
-            <li>Takt time, correctly excluding unplanned downtime from available time</li>
-            <li>Planned cycle time at 85 to 90 percent of takt, and why the buffer is not optional</li>
-            <li>Theoretical minimum number of workstations</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Current state versus future state VSM with process boxes, inventory triangles and the time ladder</li>
-            <li>Yamazumi chart before and after, stacking value-added, necessary non-value-added and waste against the takt line</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/value-streams-push-and-pull/">Read chapter 2 &rarr;</a></p>
-      </section>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">03</span>
-          <div>
-            <h3>Workplace organization (5S+1) and visual management</h3>
-            <p>Cleaning is inspection. Sort before you set in order, or you will organize things you should have thrown away.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Seiri, seiton, seiso, seiketsu, shitsuke, and safety as the sixth S</li>
-            <li>Thirty-day red tagging and the under-ten-second retrieval rule</li>
-            <li>The golden strike zone: waist to chest, eighteen-inch reach</li>
-            <li>The three-second rule of visual management: gauge green zones, Shinkansen bolt witness stripes, min and max kanban lines, colour-coded floor tape, andon stack lights</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Annual machine capacity and labour hours lost to tool hunting, converted to cost</li>
-            <li>Scoring a layered 5S audit rubric on a 0 to 4 scale across A, B and C shifts, and reading the variance between them</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Workstation layout showing the golden strike zone</li>
-            <li>Thirty-day red-tag quarantine flowchart</li>
-            <li>Andon escalation matrix, green to yellow to red</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/5s-and-visual-management/">Read chapter 3 &rarr;</a></p>
-      </section>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">04</span>
-          <div>
-            <h3>Standard work and TWI job instruction</h3>
-            <p>Where there is no standard, there can be no kaizen. Most plants have work instructions and no standard work, and cannot tell the difference.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>The three elements: takt time, the exact work sequence covering what, how and why, and standard work-in-process</li>
-            <li>The three documents: time observation sheet, standard work combination sheet, standard work chart</li>
-            <li>TWI job instruction in four steps, with side-by-side positioning, three trainer passes and four learner teach-back passes</li>
-            <li>The SDCA to PDCA stabilization loop, and why improving an unstable process produces noise</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Minimum standard work-in-process for a multi-machine cell, accounting for automatic machine cycles and operator walking time</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Standard work combination sheet plotting manual work, automatic machine time and walking time against takt</li>
-            <li>Bird's-eye standard work chart showing the operator path, SWIP locations, safety pinch points and quality checks</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/standard-work-and-twi/">Read chapter 4 &rarr;</a></p>
-      </section>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">05</span>
-          <div>
-            <h3>Pull systems, kanban sizing, heijunka and water spiders</h3>
-            <p>Sizing a loop properly, levelling volume and mix, and why SMED is a prerequisite rather than a separate initiative.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Withdrawal and production kanbans, supermarkets, two-bin systems, and Toyota's six rules of kanban</li>
-            <li>Heijunka levelling of both volume and mix</li>
-            <li>Why mixed-model levelling is impossible without changeover reduction</li>
-            <li>The water spider: fixed-interval milk-run logistics</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Kanban sizing, worked repeatedly and always rounded up</li>
-            <li><span class="formula">K = [D &times; L &times; (1 + &alpha;)] &divide; C</span></li>
-            <li>Sensitivity of the loop to lead time and to container size, which is where most sizing errors live</li>
-            <li>Heijunka pitch interval</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Dual-card kanban diagram showing the physical loop and the information loop</li>
-            <li>Heijunka box: time-pitch columns against product-family rows</li>
-            <li>Bullwhip comparison: unlevelled batching versus levelled production</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/pull-kanban-and-heijunka/">Read chapter 5 &rarr;</a></p>
-      </section>
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">06</span>
-          <div>
-            <h3>Kaizen events and sustainment</h3>
-            <p>A three-to-five-day event that implements rather than recommends, and the thirty, sixty and ninety days that decide whether any of it survives.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Pre-event preparation: charter, baseline pulled from the MES, video, a cross-functional team with fresh eyes, hardware pre-staged before day one</li>
-            <li>Event week: gemba mapping, converting internal setup to external, and 85 percent or more implemented physically during the week</li>
-            <li>Day five gemba report-out, delivered on the floor</li>
-            <li>The thirty-day kaizen newspaper, TWI cross-training across shifts, and layered process audits at thirty, sixty and ninety days</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Changeover reduction percentage</li>
-            <li>Annual machine capacity gained, in hours per year</li>
-            <li>OEE availability lift</li>
-            <li>Hard financial return and payback period</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Five-day kaizen event Gantt and execution roadmap</li>
-            <li>Before and after SMED conversion chart, internal against external setup</li>
-            <li>Thirty-day kaizen newspaper and the 30-60-90 day sustainment scorecard</li>
-          </ul></div>
-        </div>
-        <p class="chapfoot"><a class="chaplink" href="/lean-sensei/kaizen-and-sustainment/">Read chapter 6 &rarr;</a></p>
-      </section>
-    
-
-
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">07</span>
-          <div>
-            <h3>OEE, OOE and TEEP</h3>
-            <p>Three metrics that share a numerator and differ only in their denominator, and why that difference decides whether a plant buys a second caster strand or discovers it already owns the capacity.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>The time waterfall: calendar time, operations time, planned production time, and the three denominators they define</li>
-            <li>Nakajima's six big losses mapped onto the waterfall</li>
-            <li>What defect-free strictly means, and why salvaged or downgraded product is still a quality loss</li>
-            <li>Which metric belongs to maintenance, to scheduling and to capital planning, and how hiding breakdowns in planned downtime inflates one and not the others</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Availability, Performance and Quality from a real caster log</li>
-            <li>OEE proved both multiplicatively and as a time ratio</li>
-            <li><span class="formula">TEEP = OEE &times; Utilization</span></li>
-            <li>Three worked examples on a single-strand slab caster, including a plant at 84% OEE and 42% TEEP</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals</h4><ul>
-            <li>Complete time waterfall from 168 hours to fully productive time, with all three denominators bracketed</li>
-            <li>Loss-breakdown bars showing where the week actually went</li>
-          </ul></div>
-        </div>
-          <p class="chapfoot"><a class="chaplink" href="/lean-sensei/oee-ooe-and-teep/">Read chapter 7 &rarr;</a></p>
-      </section>
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">08</span>
-          <div>
-            <h3>Line balancing: an interactive training module</h3>
-            <p>How to divide the work of a line among stations, how to tell a balancing problem from an equipment-capacity problem, and how to prove that a layout cannot be improved. Six levels, a simulator and a capstone, on fictional data.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Takt, cycle, throughput and lead time, and which one each decision uses</li>
-            <li>Bottlenecks, precedence, equipment, zoning and ergonomic constraints</li>
-            <li>Heuristic, feasible and optimal solutions, and what each does and does not prove</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>Takt, work content, minimum stations, efficiency, balance delay, idle time, smoothness index</li>
-            <li>Ranked Positional Weight, Largest Candidate Rule and Kilbridge and Wester, worked by hand and by simulator</li>
-            <li>Mixed-model, parallel stations, variability and bottleneck migration</li>
-          </ul></div>
-          <div class="chap-col"><h4>Visuals and practice</h4><ul>
-            <li>A drag-and-drop simulator with feasibility checks and a keyboard alternative</li>
-            <li>Five case studies, six level assessments at an 80% pass mark, and a final capstone</li>
-          </ul></div>
-        </div>
-          <p class="chapfoot"><a class="chaplink" href="/lean-sensei/line-balancing/">Open the training module &rarr;</a></p>
-      </section>
-      <section class="chap">
-        <div class="chap-head">
-          <span class="chap-num">09</span>
-          <div>
-            <h3>Jidoka: an interactive training module</h3>
-            <p>How a process detects an abnormality, stops, brings help and prevents the defect travelling on. Six levels, a line simulator, five case studies and a capstone, on fictional data.</p>
-          </div>
-        </div>
-        <div class="chap-cols">
-          <div class="chap-col"><h4>Concepts</h4><ul>
-            <li>Jidoka and Just-in-Time as the two pillars of the Toyota Production System, with the history traced to Toyota's own sources</li>
-            <li>Normal and abnormal, control limits against specification limits, detection at the source</li>
-            <li>Andon, stop-the-line decisions, containment and controlled restart</li>
-          </ul></div>
-          <div class="chap-col"><h4>Calculations</h4><ul>
-            <li>First-pass yield, defect rate, escape rate, response time, containment effectiveness and repeat rate</li>
-            <li>Downtime, OEE, cost of poor quality, detection trade-offs, process capability</li>
-          </ul></div>
-          <div class="chap-col"><h4>Practice</h4><ul>
-            <li>A six-station line simulator with and without Jidoka controls on the same seed</li>
-            <li>Twelve activities, root-cause analysis, six assessments at an 80% pass mark and a final capstone</li>
-          </ul></div>
-        </div>
-          <p class="chapfoot"><a class="chaplink" href="/lean-sensei/jidoka/">Open the training module &rarr;</a></p>
-      </section>
-    </div>
-
-    <div class="doc" style="padding:56px 0 0;align-items:start">
-      <div class="prose" style="max-width:none">
-        <h2>Who it is for</h2>
-        <p>Operations leaders, engineers, supervisors and belt candidates in heavy manufacturing who need the mechanics rather than the awareness session. It assumes you work in a plant, have access to your own data, and can go and stand at the process being discussed.</p>
-        <p>It is not an introduction to Lean for an office audience, and it is not a certification course. Anyone wanting a wall certificate without the Gemba challenges will find this frustrating.</p>
-
-        <h2>What you leave with</h2>
-        <ul>
+      </details>
+      <details>
+        <summary>What you leave with</summary>
+        <div class="in"><ul>
           <li>The calculations worked for <strong>your</strong> line, not a case study: takt, PCE, minimum SWIP, kanban loop sizes, OEE lift and payback</li>
           <li>A current-state and future-state value stream map you drew yourself</li>
           <li>A standard work combination sheet and standard work chart for at least one real process</li>
           <li>A 5S audit rubric scored across your actual shifts, with the shift-to-shift variance exposed</li>
-          <li>A sized kanban loop with the sensitivity to lead time and container size understood rather than assumed</li>
-          <li>Six graded Gemba challenges, with the blind spots named</li>
-        </ul>
-      </div>
-      <aside class="spec">
-        <dl>
-          <dt>Format</dt><dd>Six chapters, taught one at a time, each gated by a graded Gemba challenge</dd>
-          <dt>Grounded in</dt><dd>Steel, tubular and heavy fabrication operations</dd>
-          <dt>Prerequisite</dt><dd>Access to a plant and its data. Go and see is not optional</dd>
-          <dt>Pacing</dt><dd>Set by the challenges, not by a calendar</dd>
-          <dt></dt><dd><a class="jump" href="#enrol" data-jump="enrol">Get in touch &rarr;</a></dd>
-        </dl>
-      </aside>
+          <li>A sized kanban loop, with the sensitivity to lead time and container size understood rather than assumed</li>
+          <li>Graded Gemba challenges, with the blind spots named</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>Format and pacing</summary>
+        <div class="in"><p>Topics are taught one at a time and gated by a graded challenge. Pacing is set by the challenges, not by a calendar. Examples are grounded in steel, tubular and heavy fabrication operations, and the interactive modules use fictional data. The one prerequisite is access to a plant and its data: go and see is not optional.</p></div>
+      </details>
     </div>
 
     <div style="padding:56px 0 24px" id="enrol">
       <div class="terms">
         <h3>Compare notes</h3>
-        <p style="color:#C5BDB2;max-width:60ch;margin-bottom:22px">If you are working through one of these chapters on your own line, or you are stuck on a problem one of them covers, I am glad to compare notes.</p>
+        <p style="color:#C5BDB2;max-width:60ch;margin-bottom:22px">If you are working through one of these topics on your own line, or you are stuck on a problem one of them covers, I am glad to compare notes.</p>
         <p><a class="btn btn-solid" href="/advisory/">Get in touch</a></p>
       </div>
     </div>
@@ -1005,6 +912,26 @@ footer{padding:72px 0 40px}
       <a href="/advisory/" style="text-align:right"><span class="lbl">Next</span>Advisory</a>
     </div>
   </div>
+  <script>
+  (function(){
+    var grid=document.getElementById('lsx-grid'),cards=[].slice.call(grid.querySelectorAll('.lsx-card')),
+        q=document.getElementById('lsx-q'),tabs=document.getElementById('lsx-tabs'),cnt=document.getElementById('lsx-count'),none=document.getElementById('lsx-none'),track='All';
+    cards.sort(function(a,b){return a.dataset.n.localeCompare(b.dataset.n,undefined,{numeric:true})}).forEach(function(c){grid.appendChild(c)});
+    var names=['All'];cards.forEach(function(c){if(names.indexOf(c.dataset.track)<0)names.push(c.dataset.track)});
+    names.forEach(function(n){var bt=document.createElement('button');bt.type='button';bt.textContent=n;bt.setAttribute('aria-pressed',n==='All');
+      bt.addEventListener('click',function(){track=n;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed',x===bt)});apply()});tabs.appendChild(bt)});
+    function apply(){var t=q.value.trim().toLowerCase(),n=0;
+      cards.forEach(function(c){var ok=(track==='All'||c.dataset.track===track)&&(!t||c.dataset.search.indexOf(t)>-1);c.hidden=!ok;if(ok)n++});
+      cnt.textContent=n===cards.length?cards.length+' topics':n+' of '+cards.length+' topics';none.style.display=n?'none':'block'}
+    q.addEventListener('input',apply);
+    document.getElementById('lsx-total').textContent=cards.length;
+    document.getElementById('lsx-int').textContent=cards.filter(function(c){return /^Interactive/.test(c.dataset.fmt)}).length;
+    document.getElementById('lsx-start').href=cards[0].querySelector('h3 a').getAttribute('href');
+    document.getElementById('lsx-start').textContent='Start at topic '+cards[0].dataset.n;
+    document.getElementById('lsx-trk').textContent=names.length-1;
+    apply();
+  })();
+  </script>
 </article><section class="crossbar">
   <div class="wrap">
     <p>Running an improvement system that is not holding, or standing one up from scratch?</p>
