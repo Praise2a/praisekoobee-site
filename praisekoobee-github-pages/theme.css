@@ -1,7 +1,7 @@
 /* Light theme: warm off-white. Values come from the site's existing .band.light palette. */
 :root[data-theme="light"]{
-  --ink:#F2EDE6; --panel:#E9E2D8; --panel-2:#E3DBD0; --line:#D6CCBE;
-  --paper:#211D19; --muted:#6B635A; --accent:#9A7B33; --accent-2:#7A5C24; --steel:#5F6F75;
+  --ink:#F2EDE6; --panel:#E9E2D8; --panel-2:#E3DBD0; --line:#C7BBA9;
+  --paper:#211D19; --muted:#5A5248; --accent:#7A5C24; --accent-2:#6B4F1C; --steel:#4F5E64;
   --t1:#4A443C; --t2:#3B3530; --t3:#45403A; --t4:#5A5248; --atext:#7A5C24; color-scheme:light;
 }
 :root[data-theme="light"] .nav,:root[data-theme="light"] .menu{background:rgba(242,237,230,.95)}
@@ -25,10 +25,10 @@
 .menu .themetoggle{width:auto;height:auto;border-radius:0;border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:16px 0;justify-content:flex-start;gap:12px;font:inherit;font-size:1rem;width:100%}
 
 /* per-level badge colours are set inline in dark-tuned shades; darken them on light */
-:root[data-theme="light"] .jd-lvn,:root[data-theme="light"] .lb-lvn{filter:brightness(.62) saturate(1.3)}
+:root[data-theme="light"] .jd-lvn,:root[data-theme="light"] .lb-lvn{color:#5A5248!important}
 :root[data-theme="light"] .cfg .no{color:#A84A38}:root[data-theme="light"] .cfg .yes{color:#2F6B47}
 /* remapped hard-coded colours */
-:root[data-theme="light"]{--c-c5bdb2:#45403A;--c-c9c5be:#3B3530;--c-b5ada3:#5A5248;--c-b9b2a8:#5A5248;--c-7c766c:#6B635A;--c-6f695f:#6B635A;--c-3b352f:#CFC4B4;--c-4a443c:#C2B6A5;--c-1a1715:#FBF8F3;--c-221f1d:#E3DBD0;--c-221f1c:#E3DBD0;--c-171513:#F6F1EA;--c-15110e:#F6F1EA;--c-2a1a16:#F6E3DC;--c-241f17:#F3EAD3;--c-3a3020:#EFE2BF;--c-2a2521:#E3DBD0;--c-9ad6b0:#2F6B47;--c-9fd39f:#2F6B47;--c-f2b8a9:#8A3524;--c-f08a7c:#A84A38;--c-e5c06a:#7A5C24;--c-d9a441:#8A6414;--c-e3b341:#8A6A10;--c-e5604d:#B03A28;--c-e0705a:#B04A32;--c-6fb58a:#2F7A4D;--c-5fb37c:#2F7A4D;--c-6ba7d6:#2F6E9E;--c-6fb36f:#2F7A4D;--c-9ccfa8:#2F6B47;--c-e39a84:#A84A38;--c-6a5a33:#B49A55;--c-2f4a38:#9CC4A8;--c-5a2c22:#D9A89C;--c-241f1c:#EDE6DB;--c-16251c:#E4EFE4;--c-201b13:#F3EAD3;--c-5a4e36:#CBB98F;--c-5a5248:#C2B6A5;--c-45403a:#CFC4B4;--c-6e7376:#5C6266;--c-7e766c:#6B635A;--c-857c71:#6B635A;--c-6e5a2e:#D4C08F;--c-46545a:#AAB8BD;}
+:root[data-theme="light"]{--c-c5bdb2:#45403A;--c-c9c5be:#3B3530;--c-b5ada3:#5A5248;--c-b9b2a8:#5A5248;--c-7c766c:#6B635A;--c-6f695f:#5A5248;--c-3b352f:#CFC4B4;--c-4a443c:#C2B6A5;--c-1a1715:#FBF8F3;--c-221f1d:#E3DBD0;--c-221f1c:#E3DBD0;--c-171513:#F6F1EA;--c-15110e:#F6F1EA;--c-2a1a16:#F6E3DC;--c-241f17:#F3EAD3;--c-3a3020:#EFE2BF;--c-2a2521:#E3DBD0;--c-9ad6b0:#2F6B47;--c-9fd39f:#2F6B47;--c-f2b8a9:#8A3524;--c-f08a7c:#A84A38;--c-e5c06a:#7A5C24;--c-d9a441:#8A6414;--c-e3b341:#8A6A10;--c-e5604d:#B03A28;--c-e0705a:#B04A32;--c-6fb58a:#2F7A4D;--c-5fb37c:#2F7A4D;--c-6ba7d6:#2F6E9E;--c-6fb36f:#2F7A4D;--c-9ccfa8:#2F6B47;--c-e39a84:#A84A38;--c-6a5a33:#B49A55;--c-2f4a38:#9CC4A8;--c-5a2c22:#D9A89C;--c-241f1c:#EDE6DB;--c-16251c:#E4EFE4;--c-201b13:#F3EAD3;--c-5a4e36:#CBB98F;--c-5a5248:#C2B6A5;--c-45403a:#CFC4B4;--c-6e7376:#555B5F;--c-7e766c:#5A5248;--c-857c71:#5A5248;--c-6e5a2e:#D4C08F;--c-46545a:#AAB8BD;}
 
 /* Figures, diagrams and simulators are drawn in colours made for a dark panel, so on the light theme they stay dark insets. */
 :root[data-theme="light"] .fig,
@@ -41,3 +41,25 @@
 /* white drawing surfaces keep the dark-theme ink */
 :root[data-theme="light"] .vm-canvas,:root[data-theme="light"] .vm-sym svg,:root[data-theme="light"] .vm-symbig,:root[data-theme="light"] .vm-strip,:root[data-theme="light"] canvas{--ink:#131110;--panel:#1B1917;--panel-2:#221F1D;--line:#2E2A27;--paper:#EFEBE4;--muted:#9A938B;--accent:#C9A961;--accent-2:#E0C786;--steel:#8A9AA0;--t1:#CFC8BE;--t2:#C9C5BE;--t3:#C5BDB2;--t4:#B5ADA3;--atext:#C9A961;color-scheme:dark;--c-c5bdb2:#c5bdb2;--c-c9c5be:#c9c5be;--c-b5ada3:#b5ada3;--c-b9b2a8:#b9b2a8;--c-7c766c:#7c766c;--c-6f695f:#6f695f;--c-3b352f:#3b352f;--c-4a443c:#4a443c;--c-1a1715:#1a1715;--c-221f1d:#221f1d;--c-221f1c:#221f1c;--c-171513:#171513;--c-15110e:#15110e;--c-2a1a16:#2a1a16;--c-241f17:#241f17;--c-3a3020:#3a3020;--c-2a2521:#2a2521;--c-9ad6b0:#9ad6b0;--c-9fd39f:#9fd39f;--c-f2b8a9:#f2b8a9;--c-f08a7c:#f08a7c;--c-e5c06a:#e5c06a;--c-d9a441:#d9a441;--c-e3b341:#e3b341;--c-e5604d:#e5604d;--c-e0705a:#e0705a;--c-6fb58a:#6fb58a;--c-5fb37c:#5fb37c;--c-6ba7d6:#6ba7d6;--c-6fb36f:#6fb36f;--c-9ccfa8:#9ccfa8;--c-e39a84:#e39a84;--c-6a5a33:#6a5a33;--c-2f4a38:#2f4a38;--c-5a2c22:#5a2c22;--c-241f1c:#241f1c;--c-16251c:#16251c;--c-201b13:#201b13;--c-5a4e36:#5a4e36;--c-5a5248:#5a5248;--c-45403a:#45403a;--c-6e7376:#6e7376;--c-7e766c:#7e766c;--c-857c71:#857c71;--c-6e5a2e:#6e5a2e;--c-46545a:#46545a;}
 @media(max-width:900px){.nav .themetoggle{margin-left:auto}}
+
+/* second pass: small and faded text, card separation, padlocks */
+:root[data-theme="light"] .jd-card,:root[data-theme="light"] .lb-card{background:#F8F4EE;border-color:#C7BBA9;box-shadow:0 1px 2px rgba(33,29,25,.08)}
+:root[data-theme="light"] .jd-card.locked,:root[data-theme="light"] .lb-card.locked{opacity:1;background:#ECE5DA;border-style:dashed}
+:root[data-theme="light"] .jd-card.locked h3,:root[data-theme="light"] .lb-card.locked h3{color:#3B3530}
+:root[data-theme="light"] .jd-card p,:root[data-theme="light"] .lb-card p{color:#3B3530}
+:root[data-theme="light"] .jd-card small,:root[data-theme="light"] .lb-card small{color:#4A443C}
+:root[data-theme="light"] .cx-kpi{background:#F8F4EE;border-color:#C7BBA9}
+:root[data-theme="light"] .cx-kpi span{color:#4A443C;font-size:.68rem}
+:root[data-theme="light"] .jd-path li.lock b,:root[data-theme="light"] .lb-path li.lock b{filter:grayscale(1);opacity:.75}
+:root[data-theme="light"] .jd-path a,:root[data-theme="light"] .jd-path small,:root[data-theme="light"] .lb-path a,:root[data-theme="light"] .lb-path small{color:#4A443C}
+:root[data-theme="light"] .jd-box,:root[data-theme="light"] .jd-method,:root[data-theme="light"] .jd-stbox,:root[data-theme="light"] .cx-res{border-color:#C7BBA9}
+:root[data-theme="light"] .jd-meter,:root[data-theme="light"] .jd-prog{background:#DDD3C4;border-color:#C7BBA9}
+
+:root[data-theme="light"] .lsx-bar{background:rgba(242,237,230,.95)}
+:root[data-theme="light"] .band.light{--accent:#7A5C24;--muted:#5A5248}
+:root[data-theme="light"] .jd-path li.lock b,:root[data-theme="light"] .lb-path li.lock b{color:#4A443C}
+
+:root[data-theme="light"] .ac-card{color:#211D19;--ink:#211D19;--muted:#5A5248}
+:root[data-theme="light"] .band.light .eyebrow,:root[data-theme="light"] .band.light em,:root[data-theme="light"] .band.light .pillar .pfw a{color:#7A5C24}
+:root[data-theme="light"] .lsx-bar button[aria-pressed="true"],:root[data-theme="light"] .lsx-bar .on{color:#FBF8F3}
+:root[data-theme="light"] .jd-path b,:root[data-theme="light"] .lb-path b{position:relative;z-index:1}
