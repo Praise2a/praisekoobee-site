@@ -320,7 +320,7 @@ SDV.create = function (canvas, stage, labelRoot) {
       else if (working) { op.legL.rotation.x = op.legR.rotation.x = 0; op.armL.rotation.x = -0.95 + 0.3 * Math.sin(op.ph); op.armR.rotation.x = -0.95 - 0.3 * Math.sin(op.ph); op.body.rotation.x = 0.16; op.body.position.y = 0; }
       else { op.legL.rotation.x = op.legR.rotation.x = 0; op.armL.rotation.x = 0.05 * Math.sin(op.ph * 0.3); op.armR.rotation.x = -0.05 * Math.sin(op.ph * 0.3); op.body.rotation.x = 0; op.body.position.y = 0; }
       const tag = placeLbls[k];
-      const txt = working ? "Operator " + k + ": " + tg.seg.name : "Operator " + k + ": waiting";
+      const txt = working ? "Operator " + k + " · " + (tg.seg.stopped ? "INTERNAL" : "EXTERNAL") + ": " + tg.seg.name : "Operator " + k + ": waiting";
       if (tag._t !== txt) { tag.textContent = txt; tag._t = txt; }
       const cls = "lf-lbl lf-tag " + (working ? (tg.seg.stopped ? "bad" : "ok") : "lf-tag-n"); if (tag._c !== cls) { tag.className = cls; tag._c = cls; }
       place(tag, op.pos.x, k === "A" ? 2.1 : 2.75, op.pos.z);

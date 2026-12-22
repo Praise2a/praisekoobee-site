@@ -684,41 +684,67 @@ footer{padding:72px 0 40px}
       <canvas id="sd-canvas" role="img" aria-label="A 3D press cell. A straight-side press stands in the middle of a hall with a lockout panel, a staging bay, a die store with racking, a tool crib, a quality bench, a forklift, an overhead crane and two operators. A board shows how long the press has been stopped."></canvas>
       <div id="sd-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The plan, the numbers, the timeline and the step table still work, but there is no picture of the press cell.</div>
       <div class="lf-lbls" id="sd-lbls" aria-hidden="true"></div>
-      <div class="of-modal" id="sd-predict" role="dialog" aria-modal="true" aria-labelledby="sd-pq" hidden>
-        <div class="of-card">
-          <h2 id="sd-pq">Before you watch</h2>
-          <p>The crew will do this die change with the press stopped for all 119 minutes. How many of those minutes does the press really have to be stopped for?</p>
-          <div class="of-pick"><button type="button" data-pick="40">About 40</button><button type="button" data-pick="85">About 85</button><button type="button" data-pick="119">All 119</button></div>
-          <button class="of-link" id="sd-nopredict" type="button">Just watch it</button>
-        </div>
-      </div>
     </div>
     <div class="lf-topbar" role="toolbar" aria-label="Camera views">
       <button class="lf-mbtn" id="sd-open-left" type="button" aria-expanded="false">Plan</button>
       <button class="lf-chip" data-cam="all" type="button">Whole hall</button><button class="lf-chip" data-cam="press" type="button">The press</button><button class="lf-chip" data-cam="store" type="button">Die store</button><button class="lf-chip" data-cam="tools" type="button">Kit and tools</button><button class="lf-chip lf-chip-s" data-cam="top" type="button">From above</button>
       <button class="lf-mbtn" id="sd-open-right" type="button" aria-expanded="false">Numbers</button>
     </div>
-    <aside class="lf-panel lf-left" id="sd-left" aria-label="Plan and controls">
-      <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>SMED changeover</h1><p class="lf-sub">One die change on a press, 119 minutes. Cut the stop. Illustrative model.</p></header>
-      <div class="sd-clocks"><div><span>Changeover clock</span><b id="sd-clock">0:00</b></div><div><span>Press stopped</span><b id="sd-stopped">0:00</b></div></div>
-      <div class="lf-grp"><button class="lf-btn pri" id="sd-run-base" type="button">Watch the baseline</button><button class="lf-btn pri" id="sd-run-plan" type="button">Run my plan</button></div>
-      <div class="lf-grp"><button class="lf-btn" id="sd-skip" type="button">Skip to the end</button><button class="lf-btn" id="sd-reset" type="button">Start over</button></div>
+    <aside class="lf-panel lf-left" id="sd-left" aria-label="Guide and plan">
+      <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>SMED changeover</h1><p class="lf-sub">Cut the time a press is stopped for a die change. Five short steps. Illustrative model.</p></header>
+      <ol class="sd-prog" id="sd-prog" aria-label="Steps of the game"></ol>
+      <div class="sd-clocks"><div><span>Changeover clock</span><b id="sd-clock">0:00</b></div><div><span>Press stopped</span><b id="sd-stopped">0:00 of 119:00</b></div></div>
       <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="60" type="button" aria-pressed="true">60&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="false">120&times;</button><button class="lf-btn" data-speed="240" type="button" aria-pressed="false">240&times;</button></div>
       <p id="sd-motion" hidden>Your device asks for reduced motion, so nothing runs until you press a Run button.</p>
-      <div id="sd-done" hidden aria-label="Result of the changeover"></div>
-      <div id="sd-best" hidden><button class="lf-btn" id="sd-best-stop" type="button">Show the shortest stop</button><button class="lf-btn" id="sd-best-year" type="button">Show the best first year</button></div>
-      <h2 class="lf-ph">Pick the situation</h2>
-      <div id="sd-scen"></div>
-      <h2 class="lf-ph">Your plan</h2>
-      <div class="sd-budget"><span id="sd-spent"></span><div class="sd-track"><i id="sd-bar"></i></div><span id="sd-stopnow"></span></div>
-      <p id="sd-flash" hidden role="status"></p>
-      <div id="sd-plan"></div>
-      <p class="lf-fine">Any change to the plan restarts the run. There are no random numbers, so the same plan always gives the same result. Lockout, guards and first-piece approval are never shortened.</p>
+
+      <section class="sd-sec" id="sd-s1">
+        <h2 class="sd-h">1. Watch the changeover as it is</h2>
+        <p class="sd-p">The crew changes the die the way many crews do. The press is stopped from the last good part to the first good part of the next die. Watch what they do and how long the press is down.</p>
+        <div class="lf-grp"><button class="lf-btn pri" id="sd-run-base" type="button">Watch the changeover</button><button class="lf-btn" id="sd-skip" type="button">Skip to the end</button></div>
+        <div class="sd-done" id="sd-done1" hidden aria-label="Result of the baseline changeover"></div>
+        <div class="sd-nav"><span></span><button class="lf-btn pri" id="sd-next1" type="button">Next: sort the activities</button></div>
+      </section>
+
+      <section class="sd-sec" id="sd-s2" hidden>
+        <h2 class="sd-h">2. Sort the activities</h2>
+        <p class="sd-p">For each activity, does the press have to be stopped? <b>Internal</b> means yes. <b>External</b> means it could be done while the press is running. Choose one for each of the 16, then check.</p>
+        <div id="sd-sort"></div>
+        <p class="sd-msg" id="sd-sortmsg" role="status"></p>
+        <div class="lf-grp"><button class="lf-btn pri" id="sd-check" type="button">Check my sorting</button></div>
+        <div class="sd-nav"><button class="lf-btn" id="sd-back2" type="button">Back</button><button class="lf-btn pri" id="sd-next2" type="button" disabled>Next: improve it</button></div>
+      </section>
+
+      <section class="sd-sec" id="sd-s3" hidden>
+        <h2 class="sd-h">3. Improve the changeover</h2>
+        <p class="sd-p">Tick what you will do. Work from the top: moving work outside costs little and saves the most. Prices are placeholders. You have a budget.</p>
+        <div class="sd-budget"><span id="sd-spent"></span><div class="sd-track"><i id="sd-bar"></i></div><span id="sd-stopnow"></span></div>
+        <p id="sd-flash" hidden role="status"></p>
+        <div id="sd-plan"></div>
+        <p class="lf-fine">Lockout, guards and first-piece approval are never shortened.</p>
+        <div class="sd-nav"><button class="lf-btn" id="sd-back3" type="button">Back</button><button class="lf-btn pri" id="sd-next3" type="button">Next: run it</button></div>
+      </section>
+
+      <section class="sd-sec" id="sd-s4" hidden>
+        <h2 class="sd-h">4. Run your improved changeover</h2>
+        <p class="sd-p">The same crew, the same press, with your plan. Green work happens while the press is running. Red work needs it stopped.</p>
+        <div class="lf-grp"><button class="lf-btn pri" id="sd-run-plan" type="button">Run my plan</button><button class="lf-btn" id="sd-skip4" type="button">Skip to the end</button></div>
+        <div class="sd-nav"><button class="lf-btn" id="sd-back4" type="button">Back to the plan</button><span></span></div>
+      </section>
+
+      <section class="sd-sec" id="sd-s5" hidden>
+        <h2 class="sd-h">5. Before and after</h2>
+        <div class="sd-done" id="sd-done" hidden aria-label="Result of your plan"></div>
+        <p class="sd-p">The Before and after tab on the right shows every activity that moved outside, got shorter or stayed put.</p>
+        <div id="sd-best"><button class="lf-btn" id="sd-best-stop" type="button">Show the shortest stop</button><button class="lf-btn" id="sd-best-year" type="button">Show the best first year</button></div>
+        <details class="sd-more"><summary>Try a different situation</summary><div id="sd-scen"></div></details>
+        <div class="sd-nav"><button class="lf-btn" id="sd-back5" type="button">Change my plan</button><button class="lf-btn" id="sd-reset" type="button">Start over</button></div>
+      </section>
     </aside>
     <aside class="lf-panel lf-right" id="sd-right" aria-label="Numbers and terms">
-      <div class="lf-tabs" role="tablist"><button class="lf-tab on" id="sd-tab-n" role="tab" aria-selected="true" aria-controls="sd-pn" data-tab type="button">Numbers</button><button class="lf-tab" id="sd-tab-s" role="tab" aria-selected="false" aria-controls="sd-ps" data-tab type="button">Steps</button><button class="lf-tab" id="sd-tab-c" role="tab" aria-selected="false" aria-controls="sd-pc" data-tab type="button">Timeline</button><button class="lf-tab" id="sd-tab-t" role="tab" aria-selected="false" aria-controls="sd-pt" data-tab type="button">Terms</button></div>
-      <div id="sd-pn" role="tabpanel" aria-labelledby="sd-tab-n"><table id="sd-table"></table><p class="lf-fine">Green marks the better figure for your plan. Dollars are placeholders I chose, not quotes.</p></div>
-      <div id="sd-ps" role="tabpanel" aria-labelledby="sd-tab-s" hidden><div id="sd-steps"></div><p class="lf-fine">Minutes. &ldquo;Outside&rdquo; means the step now happens while the press runs. A red row is being worked now.</p></div>
+      <div class="lf-tabs" role="tablist"><button class="lf-tab" id="sd-tab-n" role="tab" aria-selected="false" aria-controls="sd-pn" data-tab type="button">Numbers</button><button class="lf-tab" id="sd-tab-m" role="tab" aria-selected="false" aria-controls="sd-pm" data-tab type="button">Compare</button><button class="lf-tab on" id="sd-tab-s" role="tab" aria-selected="true" aria-controls="sd-ps" data-tab type="button">Steps</button><button class="lf-tab" id="sd-tab-c" role="tab" aria-selected="false" aria-controls="sd-pc" data-tab type="button">Timeline</button><button class="lf-tab" id="sd-tab-t" role="tab" aria-selected="false" aria-controls="sd-pt" data-tab type="button">Terms</button></div>
+      <div id="sd-pn" role="tabpanel" aria-labelledby="sd-tab-n" hidden><table id="sd-table"></table><p class="lf-fine">Green marks the better figure for your plan. Dollars are placeholders I chose, not quotes.</p></div>
+      <div id="sd-pm" role="tabpanel" aria-labelledby="sd-tab-m" hidden><div id="sd-cmp"></div><p class="lf-fine">Before is the baseline crew, who do every step with the press stopped. After is your plan. Internal steps need the press stopped. External steps are done while it runs.</p></div>
+      <div id="sd-ps" role="tabpanel" aria-labelledby="sd-tab-s"><div id="sd-steps"></div><p class="lf-fine">Minutes. INT is internal, done with the press stopped. EXT is external, done while it runs. A red row is being worked now.</p></div>
       <div id="sd-pc" role="tabpanel" aria-labelledby="sd-tab-c" hidden>
         <canvas id="sd-chart" width="600" height="320" role="img" aria-label="Timeline of the changeover: what operator A, operator B and the press are doing against time. Red is the press stopped, green is work done while it runs."></canvas>
         <p class="sd-key"><i style="background:#c8503f"></i>Press stopped<i style="background:#3fa76b"></i>Running or work outside the stop</p><p class="lf-fine">The scale along the bottom is minutes. Both plans are drawn to the same scale.</p>
@@ -740,11 +766,11 @@ footer{padding:72px 0 40px}
   </section>
 
   <div id="sd-root">
-    <p class="lf-lead">One press, one die change. The crew does it the way many crews do: with the press stopped from the last part to the first good one, including the walk to the die store, the hunt for clamps and the trip to the tool crib. It takes 119 minutes. You decide what to move outside the stop, what to shorten, and what to spend, then watch two operators carry it out.</p>
+    <p class="lf-lead">One press, one die change. The crew does it the way many crews do: with the press stopped from the last part to the first good one, including the walk to the die store, the hunt for clamps and the trip to the tool crib. It takes 119 minutes. You sort the work into internal and external, move and shorten it within a budget, then watch two operators carry it out and compare before and after.</p>
     <p class="lf-model">Illustrative model. The sixteen steps, their times, the prices and the value of a stopped minute are assumptions I chose to show the mechanisms. They are not data from a plant, and your press will differ. A press makes 12 parts a minute when it runs. A stopped minute is worth $28 on a sold-out press and $2.40 on one with spare time. The prices are placeholders, not quotes.</p>
 
     <h2 class="lf-h2">How the game works</h2>
-    <p class="lf-p">The plan on the left follows the usual order of the method, and the order matters. First move work outside the stop. Then shorten what is left. Then write down how two people do it together. Safety steps stay as they are.</p>
+    <p class="lf-p">The game has five steps, and the order is the method. You watch the changeover as it is. You sort each activity into internal (the press must be stopped) or external (it can be done while the press runs). You move work outside the stop, then shorten what is left, then write down how two people do it together. You run your plan and compare it with the original. Safety steps stay as they are.</p>
     <ul class="lf-p">
       <li><strong>Convert first.</strong> Five of the sixteen steps, 35 minutes, never needed the press stopped: finding the die, bringing it over, finding the clamps, fetching tools, cleaning and checking the die. That leaves 84 minutes that do need it.</li>
       <li><strong>Streamline what is left.</strong> Clamps, rolling the die in and out, locating pins, a shut height written on the die card, quick couplings and stored first-piece settings each take minutes out of specific steps. The left panel says which steps and by how much.</li>
