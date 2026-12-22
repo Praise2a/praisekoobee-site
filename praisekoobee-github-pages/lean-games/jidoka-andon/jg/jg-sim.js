@@ -27,7 +27,7 @@
 
   function build() {
     var host = $("jg-sim"); host.innerHTML = "";
-    var intro = el("p", "jg-p"); intro.innerHTML = "The plant runs one shift by itself, twice: once <b>without Jidoka</b>, once <b>with</b> it. Watch one of them in 3D. The panel on the right compares both live. Change the conditions below and see what moves."; host.appendChild(intro);
+    var intro = el("p", "jg-p"); intro.innerHTML = "The plant runs one shift by itself, twice: once <b>without Jidoka</b>, once <b>with</b> it. Watch one of them in 3D. Every bottle has a white ring at the correct fill level, and a bad bottle (low fill, loose cap or wrong label) carries a red arrow. The panel on the right compares both live. Change the conditions below and see what moves."; host.appendChild(intro);
     var tr = el("div", "jg-fault", "The four steps of Jidoka"); host.appendChild(tr);
     var ol = el("ol", "jg-steps"); refs.steps = []; for (var k = 0; k < 4; k++) { var li = el("li"); li.appendChild(el("b", null, String(k + 1))); li.appendChild(el("span", null, TERMS[k])); ol.appendChild(li); refs.steps.push(li); } host.appendChild(ol);
     refs.now = el("p", "jg-now"); host.appendChild(refs.now);
@@ -43,7 +43,7 @@
     var fc = el("label", "jg-chk"), fcb = el("input"); fcb.type = "checkbox"; fcb.checked = true; fc.appendChild(fcb); var fs = el("span"); fs.innerHTML = "<b>Move the camera to the action.</b>"; fc.appendChild(fs); fcb.addEventListener("change", function () { follow = fcb.checked; }); host.appendChild(fc);
     host.appendChild(el("h3", "jg-h3", "Change the conditions"));
     host.appendChild(group("Faults in the shift", [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]], CFG.n, function (v) { CFG.n = v; changed(); }));
-    host.appendChild(check("Station checks.", "Fill-level camera, torque monitor, barcode scanner: detect in about 20 seconds instead of about 2.5 minutes.", "checks"));
+    host.appendChild(check("Station checks.", "Fill-level camera, torque monitor, barcode scanner: the first bad bottle is flagged at the station exit instead of about 2.5 minutes later, so about 150 fewer bottles pass.", "checks"));
     host.appendChild(group("Stop rule", [["station", "Stop the station"], ["plant", "Stop the plant"], ["none", "Keep running"]], CFG.stop, function (v) { CFG.stop = v; changed(); }));
     host.appendChild(group("Responder arrives", [[1, "1 min"], [3, "3 min"], [6, "6 min"], [10, "10 min"]], CFG.resp, function (v) { CFG.resp = v; changed(); }));
     host.appendChild(check("Check bottle before restart.", "3 minutes. Without it, every third fault comes back straight away: 5 more minutes of bad bottles and 10 minutes stopped.", "verify"));
@@ -66,8 +66,8 @@
       return "<b>Found by inspection.</b> A quick fix, then the line runs again. Nobody checks the first bottle or looks for the cause, and the suspect bottles are not pulled back.";
     }
     var c = CFG;
-    if (ph === "unseen") return "<b>Step 1, Detect.</b> " + inc.story.replace(/^At \d\d:\d\d /, "") + " " + (c.checks ? "The " + inc.sensorName + " compares every bottle with the standard and sees it in about 20 seconds." : "The operator and the written standard at the station catch it, on average in about 2.5 minutes.");
-    if (ph === "stop") return c.stop === "none" ? "<b>Step 2, Stop.</b> Your rule is to keep running. The Andon is lit, but the " + st.toLowerCase() + " keeps making bad bottles until the team leader arrives in " + c.resp + " min." : "<b>Step 2, Stop.</b> " + (c.stop === "plant" ? "The whole plant stops. Nothing bad moves on, but every station is idle and restart adds 6 minutes." : "The " + st.toLowerCase() + " stops at once and the Andon light goes red. A red gate holds the bottles behind it, and the bottles in it stay put. Stations after it keep working only until the bottles already past it run out, then they idle too.") + " The team leader walks over (" + c.resp + " min).";
+    if (ph === "unseen") return "<b>Step 1, Detect.</b> " + inc.story.replace(/^At \d\d:\d\d /, "") + " " + (c.checks ? "The " + inc.sensorName + " at the station exit checks every bottle. The first bad bottle reaches it and is flagged, and it is held at the sensor." : "By eye, with the written standard, it takes about 2.5 minutes. In that time about " + n0(inc.rate * JG.BPS * 150) + " bad bottles get past the station before anyone sees it.");
+    if (ph === "stop") return c.stop === "none" ? "<b>Step 2, Stop.</b> Your rule is to keep running. The Andon is lit, but the " + st.toLowerCase() + " keeps making bad bottles until the team leader arrives in " + c.resp + " min." : "<b>Step 2, Stop.</b> " + (c.stop === "plant" ? "The whole plant stops. Nothing bad moves on, but every station is idle and restart adds 6 minutes." : "The " + st.toLowerCase() + " stops at once, with the flagged bottle held (red arrow), and the Andon light goes red. A red gate holds the bottles behind it, and the bottles in it stay put. Stations after it keep working only until the bottles already past it run out, then they idle too.") + " The team leader walks over (" + c.resp + " min).";
     if (ph === "correct") return "<b>Step 3, Correct.</b> " + inc.fixes.filter(function (f) { return f.solves; })[0].t + ". " + (c.contain ? "The suspect bottles go to the hold area for checking." : "No one holds the suspect bottles, so the bad ones can reach customers.") + " " + (c.verify ? "A check bottle is run before the line restarts." : (e.fail ? "Restarted without a check: the fix did not hold, and 5 more minutes of bad bottles come off the line." : "Restarted without a check."));
     if (ph === "prevent") return c.prevent ? "<b>Step 4, Prevent.</b> The line is running. The team looks at the evidence and finds the cause: " + inc.causes.filter(function (x) { return x.ok; })[0].t.toLowerCase() + ". They install the countermeasure: " + inc.counters.filter(function (x) { return x.ok; })[0].t.toLowerCase() + "." : "<b>Step 4, Prevent</b> is skipped. Nobody looks for the cause, so this fault will come back.";
     return "";
@@ -82,6 +82,7 @@
   }
   function drawNow(force) {
     if (!active) return;
+    if (force) tlOn.ev.forEach(function (x) { if (x.tDet > t) delete window.JGV.detected[x.k]; });
     var tl = watch === "on" ? tlOn : tlOff, M = JG.at(tl, t), cur = M.cur, e = cur && cur.e, ph = cur ? cur.phase : "", sp = JG.at(tlOn, t);
     refs.slide.value = Math.round(t);
     // state in the 3D plant
@@ -89,7 +90,7 @@
     tl.ev.forEach(function (x) {
       if (t < x.on) return;
       var prod = t <= x.prodEnd || (x.extraMin && t >= x.extraStart && t <= x.extraStart + x.extraMin);
-      if (prod) { fault = { kind: x.kind, st: x.st, active: true }; if (x.kind === "label") mango = false; }
+      if (prod) { fault = { kind: x.kind, st: x.st, active: true, id: x.k }; if (x.kind === "label") mango = false; }
       if (t >= x.downStart && t < x.downEnd) { if (x.jidoka && CFG.stop === "plant") { mode = "plant"; st = ["r", "r", "r", "r", "r"]; } else { mode = "station"; stopSt = x.st; st[x.st] = "r"; } msg = "Stopped: " + x.name + " at " + JG.STATIONS[x.st].short; }
       if (x.jidoka && t >= x.tDet && t < x.restart) leader = x.st;
       if (x.jidoka && x.cfgStop === "none" && t >= x.tDet && t < x.tFix0) { st[x.st] = "a"; msg = "Andon lit, line still running: " + x.name; }
@@ -101,7 +102,7 @@
     else if (cur && cur.phase !== "prevent" && cur.phase !== "quick") tag = { st: e.st, text: e.name };
     var sk = tl.skipped.filter(function (s) { return t >= s.on && t < s.on + 20; })[0];
     if (sk && !cur) { msg = "Same fault did not come back"; tag = { st: sk.st, text: "Countermeasure held: " + sk.name.toLowerCase() + " did not recur" }; }
-    V.set({ fault: fault, mode: mode, stopSt: stopSt, leader: leader, mango: mango, hold: watch === "on" ? M.held : 0, tag: tag, board: { title: watch === "off" ? "NO JIDOKA  |  NOTHING STOPS THIS LINE ON ITS OWN" : "WITH JIDOKA  |  MANGO LINE 2  |  ANDON", nojd: watch === "off", clock: clk(t), step: cur ? cur.step : 0, msg: msg, status: st, made: Math.round(M.made), bad: Math.round(M.bad) } });
+    V.set({ markers: true, checks: watch === "on" && CFG.checks, fault: fault, mode: mode, stopSt: stopSt, leader: leader, mango: mango, hold: watch === "on" ? M.held : 0, tag: tag, board: { title: watch === "off" ? "NO JIDOKA  |  NOTHING STOPS THIS LINE ON ITS OWN" : "WITH JIDOKA  |  MANGO LINE 2  |  ANDON", nojd: watch === "off", clock: clk(t), step: cur ? cur.step : 0, msg: msg, status: st, made: Math.round(M.made), bad: Math.round(M.bad) } });
     // camera follows the action when the phase changes
     var key = (cur ? cur.e.k + ph : "") + (sk ? "s" : "");
     if (key !== lastKey) { lastKey = key; if (follow && (force || playing)) { if (cur && ph !== "quick" && ph !== "") V.goto("s" + e.st); else if (!cur) V.goto("all"); } if (step && playing && key) { playing = false; refs.play.textContent = "Play"; } }
@@ -120,7 +121,7 @@
   }
   function tick() {
     var now = performance.now(), dt = Math.min(0.2, (now - last) / 1000); last = now;
-    if (active && playing) { var sp = speed; if (slow) { var cc = JG.at(watch === "on" ? tlOn : tlOff, t).cur; if (cc) sp = Math.min(speed, cc.phase === "prevent" ? 3 : cc.phase === "unseen" ? 1.2 : 0.8); } t = Math.min(480, t + sp * dt); if (t >= 480) { playing = false; refs.play.textContent = "Play"; } }
+    if (active && playing) { var sp = speed; if (slow) { var cc = JG.at(watch === "on" ? tlOn : tlOff, t).cur; if (cc) sp = Math.min(speed, cc.phase === "prevent" ? 3 : cc.phase === "unseen" ? 1.2 : 0.8); } t = Math.min(480, t + sp * dt); if (watch === "on" && CFG.checks) { tlOn.ev.forEach(function (x) { if (t >= x.tDet && t - sp * dt < x.tDet && !window.JGV.detected[x.k]) t = x.tDet - 0.0005; }); } if (t >= 480) { playing = false; refs.play.textContent = "Play"; } }
     if (active && (playing || now - lastUi > 1000)) { lastUi = now; drawNow(false); }
     requestAnimationFrame(tick);
   }
@@ -128,7 +129,7 @@
     var A = $("jg-tab-sim"), C = $("jg-tab-ch"); A.classList.toggle("on", sim); C.classList.toggle("on", !sim); A.setAttribute("aria-selected", sim); C.setAttribute("aria-selected", !sim);
     $("jg-sim").hidden = !sim; $("jg-simright").hidden = !sim; $("jg-track").hidden = sim; $("jg-card").hidden = sim; $("jg-chright").hidden = sim; $("jg-cap").style.display = "none"; $("jg-badge").style.display = "none";
     active = sim; playing = false; if (refs.play) refs.play.textContent = "Play";
-    window.JGUI.stop(); V.reset(); V.set({ fault: null, mode: "run", stopSt: -1, leader: -1, hold: 0, tag: null, mango: true, highlight: -1 }); V.goto("all");
+    window.JGUI.stop(); V.reset(); V.set({ markers: sim, checks: false, fault: null, mode: "run", stopSt: -1, leader: -1, hold: 0, tag: null, mango: true, highlight: -1 }); V.goto("all");
     if (sim) { lastKey = ""; rebuild(); drawNow(true); } else window.JGUI.setup();
   }
   function init() {

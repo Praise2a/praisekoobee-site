@@ -128,6 +128,9 @@ JGV.create = function (canvas, stage, labelRoot) {
   const cap = new THREE.InstancedMesh(capG, new THREE.MeshStandardMaterial({ roughness: 0.45 }), NB);
   const labG = new THREE.CylinderGeometry(0.1475, 0.1475, 0.2, 18, 1, true).translate(0, 0.19, 0);
   const lab = new THREE.InstancedMesh(labG, new THREE.MeshStandardMaterial({ roughness: 0.6, side: THREE.DoubleSide }), NB);
+  const ringM = new THREE.InstancedMesh(new THREE.TorusGeometry(0.1475, 0.007, 6, 24).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff }), NB);
+  const markM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.26, 10).rotateX(Math.PI), new THREE.MeshStandardMaterial({ color: 0xe0412f, emissive: 0xe0412f, emissiveIntensity: 0.9, roughness: 0.4 }), NB);
+  [ringM, markM].forEach((m) => { m.frustumCulled = false; m.count = NB; scene.add(m); });
   [glass, juice, cap, lab].forEach((m) => { m.frustumCulled = false; m.count = NB; scene.add(m); });
   glass.renderOrder = 2; juice.castShadow = true; cap.castShadow = true; lab.castShadow = true;
   const B = []; for (let i = 0; i < NB; i++) B.push({ on: false, x: START, n: 0, fill: 0, juiceOn: false, capped: false, loose: false, labelled: false, wrongLabel: false });
@@ -154,6 +157,7 @@ JGV.create = function (canvas, stage, labelRoot) {
   const towers = [];
   SX.forEach((x, i) => { const tx = x + (i === 3 ? 1.9 : 1.6), tz = 2.2; const L = []; cyl(L, 0.06, 0.06, 2.6, tx, 1.3, tz, 0x8a9399); box(L, 0.4, 0.1, 0.4, tx, 0.05, tz, 0x39424b); scene.add(merged(L, MAT.metal)); const lampSet = [0xd94a2b, 0xf0b323, 0x35c27a].map((c, k) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.26, 18), new THREE.MeshStandardMaterial({ color: c, roughness: 0.3, emissive: c, emissiveIntensity: 0 })); m.position.set(tx, 2.9 + k * 0.28, tz); scene.add(m); return m; }); towers.push({ x: tx, z: tz, lamps: lampSet }); /* lamp order: red, amber, green bottom to top */ const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 6), mat(0xd94a2b)); cord.position.set(tx - 0.5, 2.3, tz); scene.add(cord); const pull = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), mat(0xd94a2b, 0.4)); pull.position.set(tx - 0.5, 1.75, tz); scene.add(pull); });
   const gates = SX.map((x) => { const g = new THREE.Group(); const bar = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 1.1), mat(0xd94a2b, 0.5, 0, 0xd94a2b, 0.5)); bar.position.y = 0.55; g.add(bar); const p1 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.7, 0.1), mat(0xffffff, 0.5)); p1.position.set(0, 0.35, 0.55); const p2 = p1.clone(); p2.position.z = -0.55; g.add(p1, p2); g.position.set(x - 1.5, BELT_Y, 0); g.visible = false; scene.add(g); return g; });
+  const sensors = SX.map((x) => { const g = new THREE.Group(); const hd = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.5), mat(0x39424b, 0.4, 0.6)); hd.position.set(0, 1.5, 0); const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.5, 0.08), mat(0x8a9399, 0.4, 0.8)); post.position.set(0, 0.75, -0.55); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.6), mat(0x8a9399, 0.4, 0.8)); arm.position.set(0, 1.5, -0.3); const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshStandardMaterial({ color: 0x35c27a, emissive: 0x35c27a, emissiveIntensity: 1.2 })); lamp.position.set(0, 1.64, 0); g.add(hd, post, arm, lamp); g.position.set(x + 0.6, BELT_Y, 0); g.visible = false; scene.add(g); return { g, lamp }; });
   /* ---------- Andon board on the back wall ---------- */
   const board = canvasTex(2048, 640, () => {}); const boardMesh = new THREE.Mesh(new THREE.PlaneGeometry(22, 6.9), new THREE.MeshBasicMaterial({ map: board.t })); boardMesh.position.set(6, 6.6, -18.2); scene.add(boardMesh);
   { const L = []; box(L, 22.4, 0.3, 0.3, 6, 10.2, -18.2, 0x1c2024); box(L, 22.4, 0.3, 0.3, 6, 3.0, -18.2, 0x1c2024); box(L, 0.3, 7.5, 0.3, -5.2, 6.6, -18.2, 0x1c2024); box(L, 0.3, 7.5, 0.3, 17.2, 6.6, -18.2, 0x1c2024); scene.add(merged(L, MAT.metal)); }
@@ -206,7 +210,8 @@ JGV.create = function (canvas, stage, labelRoot) {
   function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [3, 38, 56], t: [3, 0, 0] }; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
 
   /* ---------- state from the game ---------- */
-  const state = { fault: null, mode: "run", stopSt: -1, mango: true, hold: 0, leader: -1, highlight: -1, tag: null };
+  JGV.detected = {};
+  const state = { checks: false, markers: false, fault: null, mode: "run", stopSt: -1, mango: true, hold: 0, leader: -1, highlight: -1, tag: null };
   JGV.set = function (o) {
     Object.assign(state, o);
     if (o.hold != null) placeCrates(Math.min(NH, Math.ceil(o.hold / 40)));
@@ -230,7 +235,7 @@ JGV.create = function (canvas, stage, labelRoot) {
     for (const b of act) {
       let lim = ahead ? ahead.x - GAP : 1e9, allow = SPEED * dt;
       if (mode === "plant") allow = 0;
-      else if (mode === "station" && ss >= 0) { if (b.x < SX[ss] - 1.1) lim = Math.min(lim, SX[ss] - 1.1); else if (b.x < SX[ss] + 0.7) allow = 0; }
+      else if (mode === "station" && ss >= 0) { if (b.x < SX[ss] - 1.1) lim = Math.min(lim, SX[ss] - 1.1); else if (b.x < SX[ss] + 1.0) allow = 0; }
       if (mode === "plant") lim = b.x;
       const nx = Math.min(b.x + allow, Math.max(b.x, lim)); b.mv = nx - b.x > 1e-4; b.x = nx;
       applyStages(b);
@@ -244,13 +249,16 @@ JGV.create = function (canvas, stage, labelRoot) {
   }
   function drawBottles() {
     B.forEach((b, i) => {
-      if (!b.on) { glass.setMatrixAt(i, hide); juice.setMatrixAt(i, hide); cap.setMatrixAt(i, hide); lab.setMatrixAt(i, hide); return; }
+      if (!b.on) { ringM.setMatrixAt(i, hide); markM.setMatrixAt(i, hide); glass.setMatrixAt(i, hide); juice.setMatrixAt(i, hide); cap.setMatrixAt(i, hide); lab.setMatrixAt(i, hide); return; }
       dummy.position.set(b.x, BELT_Y, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(K, K, K); dummy.updateMatrix(); glass.setMatrixAt(i, dummy.matrix);
+      const bad = (b.filled && b.fill < 0.8) || b.loose || (b.labelled && b.wrong);
+      if (b.juiceOn) { dummy.position.set(b.x, BELT_Y + (0.02 + 0.4 * 0.93) * K, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(K, K, K); dummy.updateMatrix(); ringM.setMatrixAt(i, dummy.matrix); } else ringM.setMatrixAt(i, hide);
+      if (bad && state.markers) { dummy.position.set(b.x, BELT_Y + 1.5 * K * 0.62 + 0.15 * Math.sin(performance.now() / 200 + i), 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); markM.setMatrixAt(i, dummy.matrix); } else markM.setMatrixAt(i, hide);
       if (b.juiceOn) { dummy.position.set(b.x, BELT_Y + 0.02 * K, 0); dummy.scale.set(K, K * 0.4 * b.fill, K); dummy.updateMatrix(); juice.setMatrixAt(i, dummy.matrix); juice.setColorAt(i, cJ); } else juice.setMatrixAt(i, hide);
       if (b.capped) { dummy.position.set(b.x, BELT_Y + (0.55 + (b.loose ? 0.035 : 0)) * K, 0); dummy.rotation.set(b.loose ? 0.45 : 0, 0, b.loose ? (b.n % 4 === 1 ? 0.3 : -0.3) : 0); dummy.scale.set(K, K, K); dummy.updateMatrix(); cap.setMatrixAt(i, dummy.matrix); cap.setColorAt(i, cCap); } else cap.setMatrixAt(i, hide);
       if (b.labelled) { dummy.position.set(b.x, BELT_Y + 0.05 * K, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(K, K, K); dummy.updateMatrix(); lab.setMatrixAt(i, dummy.matrix); lab.setColorAt(i, b.wrong ? cO : cL); } else lab.setMatrixAt(i, hide);
     });
-    [glass, juice, cap, lab].forEach((m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+    [glass, juice, cap, lab, ringM, markM].forEach((m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
   }
   JGV.reset();
 
@@ -273,6 +281,8 @@ JGV.create = function (canvas, stage, labelRoot) {
     people.forEach((p) => { const d = tmpV.subVectors(p.tgt, p.grp.position); d.y = 0; const L = d.length(); if (L > 0.05) { const s = Math.min(L, dt * 2.6); d.normalize(); p.grp.position.addScaledVector(d, s); p.grp.rotation.y = Math.atan2(d.x, d.z); p.grp.children[0].rotation.z = Math.sin(tt * 12) * 0.03; p.grp.position.y = Math.abs(Math.sin(tt * 10)) * 0.04; } else { p.grp.position.y = 0; p.grp.rotation.y += (p.ry - p.grp.rotation.y) * Math.min(1, dt * 4); p.grp.rotation.y = p.ry; } });
     ring.material.opacity = 0.45 + 0.3 * Math.sin(tt * 4);
     gates.forEach((g, i) => { g.visible = stopped(i); });
+    if (state.checks && f && f.active && f.id != null && !JGV.detected[f.id] && mode === "run") { const hit = B.find((b) => b.on && b.x >= SX[f.st] + 0.45 && b.x < SX[f.st] + 1.0 && ((f.kind === "fill" && b.filled && b.fill < 0.8) || (f.kind === "cap" && b.loose) || (f.kind === "label" && b.labelled && b.wrong))); if (hit) JGV.detected[f.id] = true; }
+    sensors.forEach((s, i) => { s.g.visible = state.checks; const bad = stopped(i) || (f && f.id != null && JGV.detected[f.id] && f.st === i && f.active); s.lamp.material.color.setHex(bad ? 0xe0412f : 0x35c27a); s.lamp.material.emissive.setHex(bad ? 0xe0412f : 0x35c27a); });
     drawBoard();
     stLbl.forEach((d, i) => place(d, SX[i], 3.9 + (i === 1 ? 1.2 : 0.4), -0.5));
     place(holdLbl, HX, 3.4, HZ);

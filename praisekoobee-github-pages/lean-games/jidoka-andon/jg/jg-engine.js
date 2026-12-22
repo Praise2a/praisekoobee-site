@@ -184,7 +184,7 @@
       if (jidoka && cfg.prevent && inst[inc.kind] != null && inst[inc.kind] <= on) { res.push({ skipped: true, on: on, kind: inc.kind, name: inc.name, st: inc.st }); return; }
       var e = { i: k % 3, k: k, kind: inc.kind, st: inc.st, name: inc.name, on: on, jidoka: !!jidoka, rate: inc.rate, extraMin: 0 };
       if (jidoka) {
-        var lag = (cfg.checks ? 20 : 150) / 60, none = cfg.stop === "none", fail = !cfg.verify && (k % 3 === 0);
+        var lag = (cfg.checks ? 1.5 / inc.rate : 150) / 60, none = cfg.stop === "none", fail = !cfg.verify && (k % 3 === 0);
         e.tDet = on + lag; e.tFix0 = e.tDet + cfg.resp; e.prodEnd = none ? e.tFix0 : e.tDet;
         e.fixEnd = e.tFix0 + rf.min; e.restart = e.fixEnd + (cfg.verify ? 3 : 0) + (cfg.stop === "plant" ? 6 : 0);
         e.downStart = none ? e.tFix0 : e.tDet; e.downEnd = e.restart; e.buffer = cfg.stop === "station" ? 3 : 0;
