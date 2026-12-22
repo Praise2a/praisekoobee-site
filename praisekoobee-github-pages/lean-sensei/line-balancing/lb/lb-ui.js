@@ -11,7 +11,7 @@
   var ALL = []; (function () { for (var n = 1; n <= 6; n++) C.levels[n].lessons.forEach(function (l) { ALL.push({ level: n, lesson: l }); }); })();
   U.allLessons = ALL;
   function findLesson(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].lesson.id === id) return i; return -1; }
-  function reviewer() { try { return g.sessionStorage.getItem('lb.review') === '1'; } catch (e) { return false; } }
+  function reviewer() { try { if (/[?&]review=1(&|$)/.test(g.location.search)) g.sessionStorage.setItem('lb.review', '1'); if (/[?&]review=0(&|$)/.test(g.location.search)) g.sessionStorage.removeItem('lb.review'); return g.sessionStorage.getItem('lb.review') === '1'; } catch (e) { return false; } }
   U.isOpen = function (level) { return reviewer() || A.unlocked(ST.get(), level); };
 
   function fmt(o) { if (o.text) return esc(o.value); if (!isFinite(o.value)) return '–'; var dp = o.dp == null ? 2 : o.dp; var s = (Math.round((o.value + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp); return s.replace(/\B(?=(\d{3})+(?!\d))/g, function (m, off) { return s.indexOf('.') >= 0 && off > s.indexOf('.') ? m : ','; }); }
@@ -210,9 +210,7 @@
     var mbox = h('div', { class: 'lb-two' }, '<section class="lb-box"><h4>Topics mastered (80% or more on the latest attempt)</h4>' + (mast.length ? '<ul>' + mast.sort().map(function (l) { return '<li><a href="#/lesson/' + l + '">' + esc(lessonTitle(l)) + '</a></li>'; }).join('') + '</ul>' : '<p class="lb-sub">None yet. Take a level assessment.</p>') + '</section><section class="lb-box"><h4>Topics that need improvement</h4>' + (need.length ? '<ul>' + need.sort().map(function (l) { return '<li><a href="#/lesson/' + l + '">' + esc(lessonTitle(l)) + '</a></li>'; }).join('') + '</ul>' : '<p class="lb-sub">Nothing flagged.</p>') + '</section>');
     wrap.appendChild(mbox);
     wrap.appendChild(h('div', { class: 'lb-row' }, '<a class="btn btn-ghost" href="#/sim">Open the free simulator</a>'));
-    var rv = h('p', { class: 'lb-sub' }); rv.innerHTML = reviewer() ? 'Reviewer mode is on: level gates are skipped. <button type="button" class="lb-link" id="rvoff">Turn it off</button>' : '<button type="button" class="lb-link" id="rvon">Reviewer mode</button> skips the level gates so a site owner can inspect every page. It does not record passes.'; wrap.appendChild(rv);
-    var on = rv.querySelector('#rvon'), off = rv.querySelector('#rvoff');
-    if (on) on.onclick = function () { try { g.sessionStorage.setItem('lb.review', '1'); } catch (e) {} route(); }; if (off) off.onclick = function () { try { g.sessionStorage.removeItem('lb.review'); } catch (e) {} route(); };
+    if (reviewer()) wrap.appendChild(h('p', { class: 'lb-sub' }, 'Reviewer mode is on for this browser session (address flag). Level gates are skipped and nothing is recorded. Add ?review=0 to the address to turn it off.'));
     wrap.appendChild(h('p', { class: 'lb-sub' }, '<button type="button" class="lb-link" id="rst">Reset all progress on this browser</button>')).querySelector('#rst').onclick = function () { if (g.confirm('Delete all saved progress and scenarios on this browser?')) { ST.reset(); route(); } };
   };
   U.levelPage = function (n) {

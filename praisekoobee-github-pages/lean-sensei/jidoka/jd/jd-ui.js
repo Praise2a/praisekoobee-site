@@ -10,7 +10,7 @@
   var ALL = []; (function () { for (var n = 1; n <= 6; n++) C.levels[n].lessons.forEach(function (l) { ALL.push({ level: n, lesson: l }); }); })();
   U.allLessons = ALL;
   function findLesson(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].lesson.id === id) return i; return -1; }
-  function reviewer() { try { return g.sessionStorage.getItem('jd.review') === '1'; } catch (e) { return false; } }
+  function reviewer() { try { if (/[?&]review=1(&|$)/.test(g.location.search)) g.sessionStorage.setItem('jd.review', '1'); if (/[?&]review=0(&|$)/.test(g.location.search)) g.sessionStorage.removeItem('jd.review'); return g.sessionStorage.getItem('jd.review') === '1'; } catch (e) { return false; } }
   U.reviewer = reviewer;
   U.isOpen = function (level) { return reviewer() || A.unlocked(ST.get(), level); };
   function fmt(o) { if (o.text) return esc(o.value); if (!isFinite(o.value)) return '–'; var dp = o.dp == null ? 2 : o.dp; var s = (Math.round((o.value + Number.EPSILON) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp); return s.replace(/\B(?=(\d{3})+(?!\d))/g, function (m, off) { return s.indexOf('.') >= 0 && off > s.indexOf('.') ? m : ','; }); }
@@ -115,9 +115,7 @@
     function lt(id) { var i = findLesson(id); return i < 0 ? id : id + ' ' + ALL[i].lesson.title; }
     wrap.appendChild(h('div', { class: 'jd-two' }, '<section class="jd-box"><h4>Topics mastered (80% or more on the latest attempt)</h4>' + (mast.length ? '<ul>' + mast.sort().map(function (l) { return '<li><a href="#/lesson/' + l + '">' + esc(lt(l)) + '</a></li>'; }).join('') + '</ul>' : '<p class="jd-sub">None yet. Take a level assessment.</p>') + '</section><section class="jd-box"><h4>Topics that need improvement</h4>' + (need.length ? '<ul>' + need.sort().map(function (l) { return '<li><a href="#/lesson/' + l + '">' + esc(lt(l)) + '</a></li>'; }).join('') + '</ul>' : '<p class="jd-sub">Nothing flagged.</p>') + '</section>'));
     wrap.appendChild(h('div', { class: 'jd-row' }, '<a class="btn btn-ghost" href="#/sim">Open the free simulator</a><a class="btn btn-ghost" href="#/activities">All twelve activities</a>'));
-    var rv = h('p', { class: 'jd-sub' }); rv.innerHTML = reviewer() ? 'Reviewer mode is on: level gates are skipped. <button type="button" class="jd-link" id="rvoff">Turn it off</button>' : '<button type="button" class="jd-link" id="rvon">Reviewer mode</button> skips the level gates so a site owner can inspect every page. It does not record passes.'; wrap.appendChild(rv);
-    if (rv.querySelector('#rvon')) rv.querySelector('#rvon').onclick = function () { try { g.sessionStorage.setItem('jd.review', '1'); } catch (e) {} route(); };
-    if (rv.querySelector('#rvoff')) rv.querySelector('#rvoff').onclick = function () { try { g.sessionStorage.removeItem('jd.review'); } catch (e) {} route(); };
+    if (reviewer()) wrap.appendChild(h('p', { class: 'jd-sub' }, 'Reviewer mode is on for this browser session (address flag). Level gates are skipped and nothing is recorded. Add ?review=0 to the address to turn it off.'));
     var rs = h('p', { class: 'jd-sub' }, '<button type="button" class="jd-link" id="rst">Reset all progress on this browser</button>'); wrap.appendChild(rs); rs.querySelector('#rst').onclick = function () { if (g.confirm('Delete all saved progress on this browser?')) { ST.reset(); route(); } };
   };
   U.levelPage = function (n) {
