@@ -682,6 +682,7 @@ footer{padding:72px 0 40px}
   <section class="lf-app" id="jg-app" aria-label="Jidoka, a 3D juice bottling plant">
     <div class="lf-stage" id="jg-stage">
       <canvas id="jg-canvas" role="img" aria-label="A 3D juice bottling plant. A bottle conveyor runs the length of the hall past a rinser, a rotary filler with six nozzles, a capper, a labeller and a case packer. Each station has an Andon light tower. Stainless juice tanks stand behind the filler, a hold area with crates is at the back, and a large Andon board on the back wall shows the status of each station and which of the four Jidoka steps is current."></canvas>
+      <div class="jg-cap" id="jg-cap" aria-live="polite"></div>
       <div id="jg-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The steps, the numbers and the result still work, but there is no picture of the plant.</div>
       <div class="lf-lbls" id="jg-lbls" aria-hidden="true"></div>
     </div>
@@ -691,16 +692,21 @@ footer{padding:72px 0 40px}
       <button class="lf-mbtn" id="jg-open-right" type="button" aria-expanded="false">Numbers</button>
     </div>
     <aside class="lf-panel lf-left jg-left" id="jg-left" aria-label="The four steps">
-      <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>Jidoka at the Andon</h1><p class="lf-sub">One shift in a juice plant. Three faults. Four steps each. Illustrative model.</p></header>
-      <div id="jg-track" aria-live="off"></div>
-      <div id="jg-card"></div>
+      <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>Jidoka at the Andon</h1><p class="lf-sub">One shift in a juice plant, run with and without Jidoka. Illustrative model.</p></header>
+      <div class="jg-tabs" role="tablist" aria-label="Mode"><button class="lf-tab on" id="jg-tab-sim" role="tab" aria-selected="true" type="button">Simulation</button><button class="lf-tab" id="jg-tab-ch" role="tab" aria-selected="false" type="button">Challenge</button></div>
+      <div id="jg-sim"></div>
+      <div id="jg-track" aria-live="off" hidden></div>
+      <div id="jg-card" hidden></div>
       <p class="sr-only" id="jg-sr" role="status" aria-live="polite"></p>
     </aside>
     <aside class="lf-panel lf-right" id="jg-right" aria-label="Numbers and log">
+      <div id="jg-simright"></div>
+      <div id="jg-chright" hidden>
       <h2 class="lf-ph">The shift so far</h2>
       <div id="jg-tiles"></div>
       <h2 class="lf-ph">What has happened</h2>
       <ol id="jg-log"></ol>
+      </div>
       <p class="lf-hint" style="display:none"></p>
     </aside>
     <p class="lf-hint">Drag to look around. Scroll to zoom. In step 1 you can click a station.</p>
@@ -708,7 +714,10 @@ footer{padding:72px 0 40px}
 
   <div class="wrap" id="jg-root" style="padding:40px 24px 24px;max-width:1180px;margin:0 auto">
     <p class="eyebrow">Lean Games</p>
-    <h2 class="lf-h2" style="margin-top:12px">What the game teaches</h2>
+    <h2 class="lf-h2" style="margin-top:12px">What it shows</h2>
+    <p class="lf-p"><strong>Simulation.</strong> The plant runs one shift by itself, twice from the same faults: once with no Jidoka and once with it. Watch either in 3D while the panel names the step that is happening, the board on the wall lights the same step, and the table and chart on the right compare the two runs. Change the number of faults, station checks, the stop rule, how long the team leader takes, the check bottle, containment and the cause search, and see which numbers move. Drag the time slider to any point in the shift.</p>
+    <p class="lf-p"><strong>Challenge.</strong> The same plant, but you make the choices at each step and then see your shift against the other two.</p>
+    <h2 class="lf-h2">What the game teaches</h2>
     <p class="lf-p">A line that cannot stop itself keeps making bad product at full speed, and the problem is found by an inspector, a customer or an audit, hours later. The game puts you at the Andon with three faults on a Mango juice line and walks you through the same four steps the Lean Sensei chapter on Jidoka uses.</p>
     <ol class="lf-p">
       <li><strong>Detect an abnormality.</strong> You have to know what normal looks like first. You find the station by looking at the bottles, or with station checks on, a sensor finds it for you.</li>
@@ -720,7 +729,8 @@ footer{padding:72px 0 40px}
 
     <h2 class="lf-h2">What is in the model</h2>
     <ul class="lf-p">
-      <li>A line making 40 bottles a minute. Filler fault from 08:10 (one nozzle in six, so one bottle in six is low), capper fault from 10:20 (two heads of four, so every second cap is loose), labeller fault from 12:35 (wrong roll, so every bottle is mislabelled).</li>
+      <li>The simulation spaces up to six faults through the shift, cycling filler, capper and labeller. With the cause search on, a fault of a kind already fixed does not come back; with it off, it does. Detection with Jidoka is about 2.5 minutes by eye or 20 seconds with station checks, against 45, 60 or 120 minutes with no Jidoka. The fix times are 8, 18 and 10 minutes.</li>
+      <li>The Challenge uses a line making 40 bottles a minute. Filler fault from 08:10 (one nozzle in six, so one bottle in six is low), capper fault from 10:20 (two heads of four, so every second cap is loose), labeller fault from 12:35 (wrong roll, so every bottle is mislabelled).</li>
       <li>Detection: by eye, bad bottles are made at the fault rate for as long as it takes you to find the station, 15 seconds of plant time for each second you take. A wrong click costs 20 seconds. With station checks on, detection takes 20 seconds. With no one finding it, the operators notice after 10, 15 or 7 minutes.</li>
       <li>Stopping: running on adds 15 more minutes of bad bottles. Stopping only the station lets the rest of the line run on its buffer for about 3 minutes. Stopping the plant adds 6 minutes for restarting in sequence.</li>
       <li>Containment: 12 bottles, everything made since the fault plus one case, or everything since the start of the shift. Checking costs about 3 seconds a bottle.</li>
@@ -951,6 +961,7 @@ footer{padding:72px 0 40px}
 </script>
 <script src="jg/jg-engine.js"></script>
 <script type="module" src="jg/jg-view.js"></script>
+<script src="jg/jg-sim.js"></script>
 <script src="jg/jg-ui.js"></script>
 <script src="/theme.js"></script></body>
 </html>

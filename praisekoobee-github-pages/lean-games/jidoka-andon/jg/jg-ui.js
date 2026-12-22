@@ -260,8 +260,9 @@
     function toggle(p, btn, other, obtn) { var o = p.classList.toggle("open"); btn.setAttribute("aria-expanded", o); if (o) { other.classList.remove("open"); obtn.setAttribute("aria-expanded", "false"); } }
     ol.addEventListener("click", function () { toggle(L, ol, R, or); }); or.addEventListener("click", function () { toggle(R, or, L, ol); });
     if (window.innerWidth <= 900) { L.classList.add("open"); ol.setAttribute("aria-expanded", "true"); }
-    window.JGUI = { S: S, setup: setup };
-    setup();
+    window.JGUI = { S: S, setup: setup, V: V, stop: function () { clearInterval(timer); clearInterval(runT); S.phase = "off"; window.JGV.onPick = null; } };
+    doc.dispatchEvent(new Event("jgui-ready"));
+    if (!/[?&]mode=sim/.test(location.search) && /[?&]mode=challenge/.test(location.search)) setup(); else if (!window.JGSIM) setup();
   }
   if (window.JGV && window.JGV.create) init(); else doc.addEventListener("jgv-ready", init);
 })();

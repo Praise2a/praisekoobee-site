@@ -172,6 +172,57 @@
       return { lagS: 150, wrong: 0, stop: 1, fix: fi, restart: 0, contain: 1, cause: ci(inc.causes), counter: ci(inc.counters) };
     });
   }
-  root.JG = { BPS: BPS, SHIFT_MIN: SHIFT_MIN, STATIONS: STATIONS, INC: INC, STOPS: STOPS, CONTAIN: CONTAIN, RESTART: RESTART, resolve: resolve, total: total, baseline: baseline, best: best, hhmm: hhmm, r1: r1 };
+
+  /* ---------- the running simulation: a whole shift laid out on a timeline ---------- */
+  var ONSETS = { 1: [130], 2: [130, 330], 3: [130, 260, 395], 4: [90, 190, 290, 390], 5: [70, 150, 230, 310, 390], 6: [60, 130, 200, 270, 340, 410] };
+  var SIMDEF = { checks: false, stop: "station", resp: 3, verify: true, contain: true, prevent: true, n: 6 };
+  function ov(a0, a1, t) { return Math.max(0, Math.min(a1, t) - a0); }
+  function timeline(cfg, jidoka) {
+    cfg = Object.assign({}, SIMDEF, cfg || {}); var ev = [], inst = {}, res = [];
+    ONSETS[cfg.n].forEach(function (on, k) {
+      var inc = INC[k % 3], rf = rightFix(inc);
+      if (jidoka && cfg.prevent && inst[inc.kind] != null && inst[inc.kind] <= on) { res.push({ skipped: true, on: on, kind: inc.kind, name: inc.name, st: inc.st }); return; }
+      var e = { i: k % 3, k: k, kind: inc.kind, st: inc.st, name: inc.name, on: on, jidoka: !!jidoka, rate: inc.rate, extraMin: 0 };
+      if (jidoka) {
+        var lag = (cfg.checks ? 20 : 150) / 60, none = cfg.stop === "none", fail = !cfg.verify && (k % 3 === 0);
+        e.tDet = on + lag; e.tFix0 = e.tDet + cfg.resp; e.prodEnd = none ? e.tFix0 : e.tDet;
+        e.fixEnd = e.tFix0 + rf.min; e.restart = e.fixEnd + (cfg.verify ? 3 : 0) + (cfg.stop === "plant" ? 6 : 0);
+        e.downStart = none ? e.tFix0 : e.tDet; e.downEnd = e.restart; e.buffer = cfg.stop === "station" ? 3 : 0;
+        if (fail) { e.extraStart = e.restart; e.extraMin = 5; e.downEnd = e.restart + 10; e.restart = e.downEnd; }
+        e.invEnd = e.restart + 25; e.fail = fail; if (cfg.prevent) inst[inc.kind] = e.invEnd;
+      } else {
+        e.tDet = on + inc.baseLagMin; e.tFix0 = e.tDet; e.prodEnd = e.tDet; e.downStart = e.tDet; e.downEnd = e.tDet + inc.baseDownMin; e.fixEnd = e.downEnd; e.restart = e.downEnd; e.invEnd = e.downEnd; e.buffer = 0;
+      }
+      var prodMin = Math.max(0, Math.min(SHIFT_MIN, e.prodEnd) - on) + e.extraMin;
+      e.defects = inc.rate * BPS * 60 * prodMin; e.suspect = BPS * 60 * prodMin;
+      if (jidoka && cfg.contain) { e.held = Math.round(e.suspect) + 12; e.escapes = 0; } else { e.held = 0; e.escapes = e.defects * (1 - inc.baseCatch); }
+      e.cfgStop = cfg.stop; ev.push(e);
+    });
+    return { cfg: cfg, jidoka: !!jidoka, ev: ev, skipped: res };
+  }
+  /* State of one timeline at plant minute t (0 to 480). */
+  function at(tl, t) {
+    t = Math.max(0, Math.min(SHIFT_MIN, t));
+    var M = { bad: 0, escaped: 0, held: 0, down: 0, lost: 0, detectSum: 0, detected: 0, repeats: 0, faults: 0 }, cur = null;
+    tl.ev.forEach(function (e) {
+      if (t < e.on) return; M.faults++;
+      var pm = ov(e.on, e.prodEnd, t) + (e.extraMin ? ov(e.extraStart, e.extraStart + e.extraMin, t) : 0), tot = Math.max(1e-9, Math.max(0, Math.min(SHIFT_MIN, e.prodEnd) - e.on) + e.extraMin), fr = Math.min(1, pm / tot);
+      M.bad += e.rate * BPS * 60 * pm; M.escaped += e.escapes * fr;
+      if (t >= e.downStart) M.held += e.held;
+      var dn = ov(e.downStart, e.downEnd, t); M.down += dn; M.lost += BPS * 60 * Math.max(0, dn - (dn >= e.downEnd - e.downStart ? e.buffer : 0));
+      if (t >= e.tDet && e.tDet <= SHIFT_MIN) { M.detectSum += e.tDet - e.on; M.detected++; }
+      var ph = null, step = 0;
+      if (t < e.tDet) { ph = "unseen"; step = e.jidoka ? 1 : 0; }
+      else if (e.jidoka) {
+        if (t < e.tFix0) { ph = "stop"; step = 2; } else if (t < e.restart) { ph = "correct"; step = 3; } else if (t < e.invEnd) { ph = "prevent"; step = 4; }
+      } else if (t < e.downEnd) { ph = "quick"; step = 0; }
+      if (ph && !cur) cur = { e: e, phase: ph, step: step };
+      if (!e.jidoka && t >= e.tDet) M.repeats += 0;
+    });
+    var seen = {}; tl.ev.forEach(function (e) { if (t >= e.on) { if (seen[e.kind]) M.repeats++; seen[e.kind] = 1; } });
+    M.made = BPS * 60 * t - M.lost; M.avgDetect = M.detected ? M.detectSum / M.detected : 0; M.cur = cur; M.t = t;
+    return M;
+  }
+  root.JG = { ONSETS: ONSETS, SIMDEF: SIMDEF, timeline: timeline, at: at, BPS: BPS, SHIFT_MIN: SHIFT_MIN, STATIONS: STATIONS, INC: INC, STOPS: STOPS, CONTAIN: CONTAIN, RESTART: RESTART, resolve: resolve, total: total, baseline: baseline, best: best, hhmm: hhmm, r1: r1 };
   if (typeof module !== "undefined") module.exports = root.JG;
 })(typeof window !== "undefined" ? window : globalThis);
