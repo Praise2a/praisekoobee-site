@@ -163,14 +163,14 @@ def index_page():
 <header class="pk-page"><div class="wrap">
   <p class="eyebrow">Learning Hub</p>
   <h1>Articles</h1>
-  <p class="lede">Longer writing on strategy deployment and operational excellence in heavy industry. Each piece says what it rests on, where it breaks, and what is still unmeasured. For shorter notes, subscribe to <a href="/learning-hub/#brief" style="color:var(--accent)">The Operating Brief</a>.</p>
+  <p class="lede">Longer writing on strategy deployment and operational excellence. Each piece says what it rests on, where it breaks, and what is still unmeasured. For shorter notes, subscribe to <a href="/learning-hub/#brief" style="color:var(--accent)">The Operating Brief</a>.</p>
 </div></header>
 <section class="pk-sec first"><div class="wrap">
 <ul class="ar-list">
 {rows}</ul>
 </div></section>
 </main>'''
-    return HEAD % dict(title='Articles', desc='Longer writing on strategy deployment, sustainment and operational excellence in heavy industry.',
+    return HEAD % dict(title='Articles', desc='Longer writing on strategy deployment, sustainment and operational excellence.',
                        robots='index, follow', site=SITE, path='/learning-hub/articles/', ogtype='website', extra='', body=body)
 
 
