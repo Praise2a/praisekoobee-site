@@ -1,0 +1,277 @@
++ a-b-control
+purpose: To stop overproduction between two linked operations and balance their use.
+how: Three conditions are checked before a cycle: the upstream machine is full, the buffer holds exactly the standard WIP, and the downstream machine is empty. When all hold, they cycle together.
+when: Between two machines or operations that are close and run at similar cycle times.
+apply: Fix the standard WIP between the two; Set the start conditions; Make them visible with lights or sensors; Test the stop; Train the operators
+benefits: A hard limit on WIP and visible coupling of two steps.
+limits: Suits only closely linked steps. A fault in one stops both.
+mistakes: Letting parts pile above the standard; Bypassing the interlock; Using it between steps with very different cycle times
+ref: lexicon
+
++ tsurube-system
+purpose: To keep flow and sequence with a separate process that cannot be put in the line.
+how: A fixed number of parts, such as ten, go out to the process and ten come back in the same order. A new set leaves only when a set returns.
+when: For external or oversized processes such as plating, painting or heat treatment.
+apply: Fix the set size and the number of sets; Mark the carriers; Define the loop route and timing; Hold the sequence; Review the loop size against demand
+benefits: Sequence and WIP are controlled even for a remote process.
+limits: Requires a reliable loop time and fixed set sizes.
+mistakes: Letting sets out of sequence; Changing set size without recalculating
+ref: lexicon
+
++ isolated-islands
+purpose: To spot work arrangements that break flow so they can be joined.
+how: On a floor walk or value stream map, look for processes with their own schedule, large stock before and after, and operators who cannot reach one another.
+when: At the start of a layout or value stream study.
+apply: Walk the flow; Mark each isolated process; Count the stock around it; Find the link to the customer process; Plan flow or pull to join it
+benefits: Makes hidden stock and delay visible.
+limits: Not every island can be joined, for example an outside supplier.
+mistakes: Calling any separate process an island; Joining without checking capacity
+ref: lexicon
+
++ monument-equipment
+purpose: To identify equipment whose size forces batching and long queues.
+how: A monument is found where products must be taken to a large machine, which runs in large lots with long changeovers.
+when: In layout and flow design.
+apply: List large shared equipment; Measure the queue and lot size; Study changeover time; Consider smaller machines or a dedicated cell; Compare the total cost
+benefits: Opens a path to flow by right-sizing.
+limits: Replacing big equipment costs money, and scale may suit some products.
+mistakes: Keeping the monument because it is paid for; Replacing it without cutting changeover
+ref: lexicon
+
++ process-village
+purpose: To show where layout by process forces batches and travel.
+how: Compare the route of a product through the village layout with a sequence layout, counting trips and waits.
+when: In a layout study.
+apply: Draw the product route; Count the moves and the distance; Find the families; Design a cell; Compare lead time
+benefits: A clear picture of travel and waiting.
+limits: Some processes, like heat treatment, may still need to be shared.
+mistakes: Moving machines without balancing the work; Breaking the village without a plan for shared equipment
+ref: lexicon
+
++ paced-withdrawal
+purpose: To release work and collect finished product at a steady, short interval.
+how: A handler runs a fixed route at a set time, collects signals from the levelled schedule, delivers them and takes finished goods away.
+when: Where a pacemaker with a levelling board needs a regular rhythm of release.
+apply: Set the interval from pitch; Define the route; Place a levelling board; Standardise the handler's work; Check the loop each interval
+benefits: Quick feedback on delays and a steady load.
+limits: The handler is a single point of failure.
+mistakes: Skipping a round; Letting the route grow; No standard for the handler
+ref: lexicon
+
++ fill-up-system
+purpose: To keep a supermarket at its stated level.
+how: Each period the supplier produces only the amount drawn from the supermarket.
+when: Between a supplying process and a store with clear levels.
+apply: Mark the levels; Define the review time; Produce the drawn amount only; Record shortages; Review levels
+benefits: Stock stays within limits and production follows use.
+limits: Levels must match demand and the lead time.
+mistakes: Filling above the level; Not recording shortages
+ref: lexicon
+
++ shipping-stock
+purpose: To hold completed product ready for the carrier within a limit.
+how: Lanes or locations are marked by customer or route and sized to the shipping pattern.
+when: At the end of the value stream.
+apply: Define lanes; Size from daily orders and truck times; Mark limits; Fill by pull; Review
+benefits: Orderly dispatch and limited finished stock.
+limits: Level depends on the pattern of orders.
+mistakes: Using the area for overflow; No limits
+ref: lexicon
+
++ withdrawal-loop
+purpose: To get material to the point of use on a fixed, predictable rhythm.
+how: A handler follows a defined route at set times, takes signals and delivers.
+when: Where many parts are supplied to a line from a store.
+apply: Define route and time; List the stops; Standardise the handler's work; Measure the loop time; Review
+benefits: Predictable supply and small stock at the line.
+limits: Needs discipline to keep the time.
+mistakes: Changing the route; Overloading the handler
+ref: lexicon
+
++ sequential-pull
+purpose: To supply many variants in the order used without holding stock of each.
+how: The downstream schedule is sent to the upstream process, which builds in that order.
+when: For bulky or highly variable items made close to the line.
+apply: Define the sequence signal; Fix the lead time; Build in the sequence; Check mismatches; Review
+benefits: Little stock and a match to the final order.
+limits: Needs a short and stable lead time.
+mistakes: Changing the sequence late; Long lead time
+ref: lexicon
+
++ pack-out-quantity
+purpose: To make the container size match the use and signalling.
+how: The customer states the quantity, and the packing and containers follow it.
+when: When designing kanban, pitch and containers.
+apply: Ask the customer for a quantity; Check handling and weight; Link to pitch; Fix the container; Review
+formula: Pitch = Takt time x Pack-out quantity
+worked: Takt 30 s, pack-out 40. // Pitch = 30 x 40 = 1,200 s = 20 min.
+benefits: Simple signalling and handling.
+limits: Too large a quantity delays feedback.
+mistakes: Using the supplier's convenient size; Changing without updating the cards
+ref: rotherharris
+
++ production-control
+purpose: To keep production close to the plan without overproduction.
+how: Controllers watch progress, adjust support and the schedule, and call for help early.
+when: In plants with a flow and a levelled schedule.
+apply: Define the schedule interval; Track actual against plan; Define the actions for late and early; Review daily
+benefits: Early action on gaps.
+limits: Depends on reliable data.
+mistakes: Pushing output to hit the plan; Scheduling every process
+ref: lexicon
+
++ pitch-board
+purpose: To check output against plan each pitch.
+how: A column per pitch interval shows planned and actual, with the reason for a miss.
+when: At a pacemaker process.
+apply: Compute the pitch; Make the board; Record each interval; Note the reason; Review in the huddle
+benefits: Misses are seen within minutes.
+limits: Needs the team to fill it in honestly.
+mistakes: Recording at shift end; No reasons
+ref: rotherharris
+
++ capacity-leveling
+purpose: To avoid wide swings in load and in staffing.
+how: Load is spread in time, and the remainder is covered by flexible staff or equipment.
+when: When demand varies and capacity is partly flexible.
+apply: Chart demand by period; Level what can be moved; Plan flexible staffing; Set rules for overtime
+benefits: Stable work and lower overtime.
+limits: Needs flexible people and some stock.
+mistakes: Levelling without a stock rule; Using overtime as the first response
+ref: liker
+
++ takt-based-scheduling
+purpose: To plan work in the rhythm of the customer.
+how: The schedule is laid out in takt slots and checked at each.
+when: On lines and in cells with repeating work.
+apply: Compute takt; Fill the slots; Show the plan; Check at each takt; Respond to a miss
+benefits: A simple pace to manage to.
+limits: Needs stable demand and work content.
+mistakes: Setting takt from capacity; Not rechecking after demand changes
+ref: rotherharris
+
++ build-to-order
+purpose: To avoid finished stock by building against orders.
+how: Orders trigger the final build from stocked components.
+when: Where products are varied and lead time is short enough.
+apply: Define the order lead time; Stock common components; Schedule by order; Level the load; Track delivery
+benefits: Little finished stock and a match to demand.
+limits: Needs short lead time and flexible capacity.
+mistakes: Promising lead time the plant cannot meet; Stocking many variants
+ref: womack
+
++ replenishment-loops
+purpose: To define how material is refilled for each point of use.
+how: Each loop sets signal, container, route and times.
+when: In material supply design.
+apply: Map the loops; Set signals and routes; Size containers; Standardise the loop; Review
+formula: Containers in loop = Usage during loop time / Container quantity, plus one in use
+worked: Usage 120 per hour, loop 30 min, container 30. // 120 x 0.5 / 30 = 2 plus 1 = 3 containers.
+benefits: A clear, small system for each part.
+limits: Needs maintaining as demand changes.
+mistakes: Mixing loops; Not updating sizes
+ref: rotherharris
+
++ replenishment-lead-time
+purpose: To size the stock needed in a replenishment loop.
+how: Time from signal to arrival is measured and its variation noted.
+when: When setting card counts or stock levels.
+apply: Define start and end; Measure repeatedly; Take the average and the range; Use in the sizing
+formula: Stock to cover lead time = Demand rate x Replenishment lead time
+worked: Demand 50 per hour, lead time 4 hours. // Cover = 200 units, plus safety stock.
+benefits: Tells why the stock is as it is and what cutting lead time would save.
+limits: Must be measured, not assumed.
+mistakes: Using the planned time; Ignoring variation
+ref: lexicon
+
++ production-sequencing
+purpose: To run mixed work in an order that meets dates and limits changeovers.
+how: A rule or pattern orders the jobs and is released at a set pace.
+when: In mixed-model lines and shared processes.
+apply: List jobs and constraints; Choose the rule; Fix the pattern; Release at pitch; Review
+benefits: Fewer changeovers and steady load.
+limits: A rule can conflict with urgent orders.
+mistakes: Changing the order daily; Ignoring setup-dependent steps
+ref: lexicon
+
++ flow-production
+purpose: To cut lead time and WIP by moving product continuously.
+how: Steps are placed in sequence and work moves one unit, or a small batch, at a time at takt.
+when: Where steps can be linked and balanced.
+apply: Define the product family; Place steps in sequence; Balance to takt; Remove stops; Add pull where flow breaks
+benefits: Short lead time, less WIP and quick defect feedback.
+limits: Needs short changeovers, reliable equipment and balanced work.
+mistakes: Forcing flow without reliability; Ignoring unbalanced steps
+ref: womack
+
++ batch-and-queue
+purpose: To describe the method lean works to replace.
+how: Items run in large lots and wait for the next step.
+when: Present in plants with long changeovers and functional layouts.
+apply: Measure the queue time; Find the cause of large batches; Reduce changeover; Move toward flow
+benefits: High utilisation of each machine and few changeovers.
+limits: Long lead time, large WIP and late detection of defects.
+mistakes: Judging by utilisation alone; Splitting batches without cutting changeover
+ref: womack
+
++ process-observation
+purpose: To get facts about how work is actually done.
+how: The observer watches, times and records without interrupting, and checks the record with the operators.
+when: Before changing a process and when standards are set.
+apply: Define the question; Get permission and explain; Record steps and times; Repeat several cycles; Review with the operator
+benefits: A factual base for change.
+limits: People may work differently when watched.
+mistakes: Observing too briefly; Judging the operator; Not feeding back
+ref: liker
+
++ production-flow-analysis
+purpose: To find families of parts and machines for cell design.
+how: A parts-machine matrix is sorted so that blocks of parts using the same machines appear.
+when: Before forming cells in a plant with many routings.
+apply: Collect routings; Build the matrix; Sort rows and columns; Mark blocks; Resolve exceptions; Design cells
+benefits: A data-based way to form cells.
+limits: Needs accurate routings and handles only part of the design.
+mistakes: Using out-of-date routings; Forcing exceptions into cells
+ref: lexicon
+
++ production-capacity-analysis
+purpose: To show whether capacity meets demand and where it falls short.
+how: Effective capacity of each step is calculated and compared with demand.
+when: Before commitments, before purchase and in line design.
+apply: List the steps; Find rated speed; Subtract losses; Compute capacity; Compare with demand
+formula: Effective capacity = Available time / (Cycle time + Changeover per piece) x Yield
+worked: 20 h available, 25 min per charge of 12 pieces, 94 percent yield. // 1,200 min / 25 min = 48 charges x 12 = 576 pieces x 0.94 = 541 per day.
+benefits: Shows constraints early.
+limits: Relies on correct losses.
+mistakes: Using rated speed; Ignoring yield
+ref: lexicon
+
++ inventory-replenishment-systems
+purpose: To choose how each item is refilled.
+how: Items are grouped by usage and value, and a method such as kanban, two-bin or reorder point is assigned.
+when: When designing material control.
+apply: Classify items; Match method; Set parameters; Train; Review
+benefits: The right method for each type.
+limits: Needs upkeep.
+mistakes: One method for all; No review of parameters
+ref: lexicon
+
++ finished-goods-inventory
+purpose: To hold only the stock the customer pattern requires.
+how: Level is set from demand variation, shipping frequency and production lead time.
+when: Between production and the customer.
+apply: Measure demand variation; Set a level; Mark it; Replenish by pull; Review
+benefits: Service with limited stock.
+limits: Hides production problems if too large.
+mistakes: Building ahead; No limit
+ref: lexicon
+
++ raw-material-inventory
+purpose: To hold the material needed between deliveries.
+how: Level is set from use and the delivery frequency and variation.
+when: At the start of the value stream.
+apply: Measure usage; Agree delivery frequency; Set min and max; Mark; Review
+benefits: Security of supply at limited cost.
+limits: High stock covers supplier problems.
+mistakes: Buying in large lots for price; No levels
+ref: lexicon
