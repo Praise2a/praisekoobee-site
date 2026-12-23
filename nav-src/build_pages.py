@@ -107,7 +107,7 @@ HOME_MAIN = '''<main id="view-home">
    <div class="pk-herotext">
     <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I work with plant managers, operations executives and operational excellence leaders in heavy industry. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <p class="lede">I work with executives, operations and plant managers, and improvement leaders in organizations that run on complex operations. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
@@ -226,7 +226,7 @@ HOME_MAIN = '''<main id="view-home">
     <div>
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
-      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
+      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in complex operations, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
       <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
