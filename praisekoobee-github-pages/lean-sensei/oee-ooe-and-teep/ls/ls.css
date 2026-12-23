@@ -206,3 +206,4 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .oee-w3-fb{min-height:1.4em;margin:6px 0}
 @media (max-width:560px){.oee-w3-view{aspect-ratio:4/3;min-height:240px}}
 .oee-w3-leg i{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px;vertical-align:-1px;border:1px solid #0006}.oee-w3-leg i:first-child{margin-left:0}
+.oee-w3-chart{margin:8px 0}

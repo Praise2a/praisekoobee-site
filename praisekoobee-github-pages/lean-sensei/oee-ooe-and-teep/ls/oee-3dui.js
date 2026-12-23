@@ -8,7 +8,7 @@
     var ui = { speed: 4, guess: '', fix: 'mttr', run: false, which: 'A', done: false }, view = null, raf = 0, lastT = 0, tm = 0, A = null, B = null, cur = null, root;
     function opt(list, cur2) { return list.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (String(v[0]) === String(cur2) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
     var lossNames = S.losses(S.create(S.defaults('caster')).run().metrics()).filter(function (l) { return l.kind !== 'closure'; }).map(function (l) { return [l.name, l.name]; });
-    host.innerHTML = '<section class="jd-box oee-w3"><h4>3D week</h4><p class="jd-sub oee-w3-q"></p><div class="oee-w3-view"></div>' +
+    host.innerHTML = '<section class="jd-box oee-w3"><h4>3D week</h4><p class="jd-sub oee-w3-q"></p><div class="oee-w3-chart"></div><div class="oee-w3-view"></div>' +
       '<div class="oee-w3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="machine">Machine</button><button type="button" class="jd-btn" data-c="board">Hour board</button><button type="button" class="jd-btn" data-c="bars">Time bars</button><button type="button" class="jd-btn" data-c="top">From above</button><span class="oee-gap"></span><button type="button" class="jd-btn" data-n="l" aria-label="Turn left">&#8630;</button><button type="button" class="jd-btn" data-n="r" aria-label="Turn right">&#8631;</button><button type="button" class="jd-btn" data-n="i" aria-label="Zoom in">+</button><button type="button" class="jd-btn" data-n="o" aria-label="Zoom out">&minus;</button></div>' +
       '<div class="oee-w3-row"><label>Your guess: which loss takes the most hours this week? <select data-s="guess"><option value="">choose a loss</option>' + opt(lossNames, '') + '</select></label></div>' +
       '<div class="oee-w3-row"><button type="button" class="jd-btn solid oee-w3-run" data-a="runA">Run the week</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label><span class="oee-w3-clock" role="status" aria-live="off"></span></div>' +
@@ -44,10 +44,14 @@
       view = g.OEE3D.create(vh, { label: 'Real-time 3D view of a machine running a simulated week, with its output, scrap, an hour-by-hour board and six time bars. The result table below the view lists the same week.' });
       if (!view) { vh.innerHTML = '<p class="jd-sub" style="padding:12px">3D is not available in this browser. The simulator below shows the same week.</p>'; $('.oee-w3-row').style.display = 'none'; return; }
       var c = api.cfg(); if (!api.validate(c).length) { view.setRun(S.record(c)); view.at(0); } }
+    var lastCh = -9;
+    function chart(c) { var K = g.LS3D, pct = function (a, b) { return b > 0 ? Math.round(a / b * 1000) / 10 + '%' : '-'; }, rows = [['Calendar time', 'calendarH', '#7d868c'], ['Operations time', 'operationsH', '#6d8aa6'], ['Planned production', 'pptH', '#5f94b8'], ['Operating time', 'operatingH', '#5aa9a0'], ['Net operating', 'netOperatingH', '#7fbf6f'], ['Fully productive', 'fptH', '#3ddc6a']];
+      K.barChart($('.oee-w3-chart'), { title: 'Hours so far this week: OEE ' + pct(c.fptH, c.pptH) + ' of planned production, OOE ' + pct(c.fptH, c.operationsH) + ' of operations time, TEEP ' + pct(c.fptH, c.calendarH) + ' of calendar time', unit: 'hours', max: cur.rec.cfg.calendarH * 1.02, bars: rows.map(function (r) { return { label: r[0], value: c[r[1]], color: r[2], text: (Math.round(c[r[1]] * 10) / 10) + ' h' }; }) }); }
     function frame(ts) {
       raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; }
       var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
       if (ui.run && cur) { tm += dt * ui.speed * MIN_PER_S; if (tm >= cur.rec.n) { tm = cur.rec.n - 0.001; finish(); } var d = Math.floor(tm / 1440) + 1; $('.oee-w3-clock').textContent = 'Run ' + ui.which + ': day ' + d + ' of ' + Math.round(cur.rec.cfg.calendarH / 24 * 10) / 10; if (view) view.at(tm); }
+      if (cur && Math.abs(tm - lastCh) > 25) { lastCh = tm; try { chart(cur.rec.cum(tm)); } catch (e) {} }
       if (view) view.render(dt); raf = g.requestAnimationFrame(frame); }
     q(); btns(); mk(); raf = g.requestAnimationFrame(frame);
     host.week3d = { state: function () { return { ui: ui, A: A, B: B, tm: tm }; }, finish: function () { if (cur) { tm = cur.rec.n - 0.01; ui.speed = 1; } }, start: start, get view() { return view; } };

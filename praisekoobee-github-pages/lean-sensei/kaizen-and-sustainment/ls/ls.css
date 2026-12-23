@@ -270,3 +270,4 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .kz-f3-fb{min-height:1.4em;margin:6px 0}
 @media (max-width:560px){.kz-f3-view{aspect-ratio:4/3;min-height:240px}}
 .kz-f3-clock{margin-left:auto;font-size:.85rem}
+.kz-f3-chart{margin:8px 0}

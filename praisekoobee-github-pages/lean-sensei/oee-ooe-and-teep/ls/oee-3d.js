@@ -15,6 +15,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a machine running a simulated week, with its output, scrap, an hour-by-hour board and six time bars. The figures beside it list the same week.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
+  kit.caption(host, { text: "One machine runs a simulated week. The stack light shows what it is doing now, the totes hold good output, the bin holds scrap, and the six bars shrink from calendar time to fully productive time. The chart above the scene gives the hours.", key: KC.map((c, i) => [c, KN[i].toLowerCase()]).reverse() });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   S.scene.fog.near = 90; S.scene.fog.far = 200;
   let rec = null, ghost = null, tm = 0, t = 0, bars = [], barLabels = [], ghosts = [], mover = null, lamp = null, lampBeam = null, labs = {}, cells = null, totes = null, scrapFill = null, hourData = null, scen = "caster", toteSize = 1, lastKey = "";
@@ -44,9 +45,9 @@ function create(host, opts) {
     /* bars */
     BARS.forEach((b, i) => { const x = BAR_X0 + i * BAR_DX, m = new THREE.Mesh(new THREE.BoxGeometry(BAR_W, 1, BAR_W), new THREE.MeshStandardMaterial({ color: BAR_COL[i], roughness: 0.5, metalness: 0.15, transparent: i === 0, opacity: i === 0 ? 0.85 : 1 })); m.castShadow = true; m.position.set(x, 0.12, BAR_Z); dyn.add(m); bars.push(m);
       const gh = new THREE.Mesh(new THREE.BoxGeometry(BAR_W + 0.25, 1, BAR_W + 0.25), new THREE.MeshBasicMaterial({ color: 0xffe28a, wireframe: true })); gh.visible = false; gh.position.set(x, 0.12, BAR_Z); dyn.add(gh); ghosts.push(gh);
-      const lb = kit.labelSprite(); lb.scale.set(3.3, 1.02, 1); lb.position.set(x, 8.6 + (i % 2) * 1.5, BAR_Z + 1.6); dyn.add(lb); barLabels.push(lb); });
+      const lb = kit.labelSprite(); lb.position.set(x, 8.6, BAR_Z + 1.6); barLabels.push(lb); });
     labs.machine = kit.labelSprite(); labs.machine.position.set(-21, 5.0, 2); dyn.add(labs.machine);
-    labs.kpi = [0, 1, 2].map((q) => { const l = kit.labelSprite(); l.scale.set(4.1, 1.26, 1); l.position.set(BAR_X0 + (0.5 + q * 2.4) * BAR_DX, 12.3, BAR_Z); dyn.add(l); return l; });
+    labs.kpi = [0, 1, 2].map((q) => { const l = kit.labelSprite(); l.position.set(BAR_X0 + (0.5 + q * 2.4) * BAR_DX, 12.3, BAR_Z); return l; });
     labs.out = kit.labelSprite(); labs.out.position.set(-3, 5.6, 4); dyn.add(labs.out);
     labs.board = kit.labelSprite(); labs.board.position.set(BOARD.x + 11.5 * BOARD.cw, 9.6, BOARD.z + 0.2); dyn.add(labs.board);
     /* hour board: 168 cells, instanced */
@@ -97,7 +98,7 @@ function create(host, opts) {
       else if (name === "board") S.camera([-10, 6.5, 2], [-4, 4.8, -11]);
       else if (name === "bars") S.camera([14, 8, 16], [15, 3.4, -1]);
       else if (name === "top") S.camera([0, 56, 0.01], [0, 0, -2]);
-      else S.camera([-2, 26, 34], [1, 2, -2]);
+      else S.camera([0, 19, 31], [-1, 2, -2]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };

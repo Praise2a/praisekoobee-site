@@ -9,13 +9,13 @@
   function opt(list, cur) { return list.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (String(v[0]) === String(cur) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
   JD.kzFloor = function (host, api) {
     var ui = { guess: '', speed: 1, fix: 'twi', A: null, B: null }, view = null, raf = 0, lastT = 0, failed = false, play = null, root, sig = '';
-    host.innerHTML = '<section class="jd-box kz-f3"><h4>3D: the gain over 26 weeks</h4><p class="jd-sub kz-f3-q"></p><div class="kz-f3-view"></div>' +
-      '<div class="kz-f3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="bars">Shift bars</button><button type="button" class="jd-btn" data-c="board">Wall board</button><button type="button" class="jd-btn" data-c="top">Top</button><button type="button" class="jd-btn" data-n="l" aria-label="Rotate left">\u21b6</button><button type="button" class="jd-btn" data-n="r" aria-label="Rotate right">\u21b7</button></div>' +
+    host.innerHTML = '<section class="jd-box kz-f3"><h4>3D: the gain over 26 weeks</h4><p class="jd-sub kz-f3-q"></p><div class="kz-f3-chart"></div><div class="kz-f3-view"></div>' +
+      '<div class="kz-f3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="bars">Shift bars</button><button type="button" class="jd-btn" data-c="top">Top</button><button type="button" class="jd-btn" data-n="l" aria-label="Rotate left">\u21b6</button><button type="button" class="jd-btn" data-n="r" aria-label="Rotate right">\u21b7</button></div>' +
       '<div class="kz-f3-row"><label>Your guess: the cell\'s mean changeover at week 26 with no sustainment controls (minutes) <input type="number" min="0" step="1" data-s="guess" inputmode="decimal"></label></div>' +
       '<div class="kz-f3-row"><button type="button" class="jd-btn solid" data-a="runA">Watch 26 weeks with no controls</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label><span class="kz-f3-clock" aria-hidden="true"></span></div>' +
       '<div class="kz-f3-fix" hidden><div class="kz-f3-row"><label>Now add one thing: <select data-s="fix">' + opt(FIXES, ui.fix) + '</select></label><button type="button" class="jd-btn solid" data-a="runB">Watch it again</button></div></div>' +
       '<p class="kz-f3-fb" role="status" aria-live="polite"></p><div class="kz-f3-res"></div>' +
-      '<p class="jd-sub">The changeover times come from the Changeover before and after figures on the Sustainment tab. Each week every shift changes over once. Shift A is the event team and slips back slowly; the night shift slips fastest and is not trained unless you add training. Red line: the old method. Green line: what the event achieved. Wall board columns: the cell mean each week, green once at least 75% of the gain is kept. The slip rates are assumptions for teaching, not measurements.</p></section>';
+      '<p class="jd-sub">The changeover times come from the Changeover before and after figures on the Sustainment tab. Each week every shift changes over once. Shift A is the event team and slips back slowly; the night shift slips fastest and is not trained unless you add training. Red line: the old method. Green line: what the event achieved. The chart above the scene shows the same weeks, with the cell mean as a dashed white line. The slip rates are assumptions for teaching, not measurements.</p></section>';
     root = host.querySelector('.kz-f3'); function $(q) { return root.querySelector(q); }
     function st() { return api.state(); }
     function nums() { var s = st().sus, b = parseFloat(s.before), a = parseFloat(s.after); return { b: b, a: a }; }
@@ -27,7 +27,7 @@
       var n = nums(), r = which === 'B' ? runModel(ctrlFor(ui.fix)) : runModel({});
       if (!r.ok) { $('.kz-f3-fb').textContent = r.errors[0]; return; }
       if (which === 'A') { ui.A = r; ui.B = null; sig = JSON.stringify(st().sus); $('.kz-f3-fix').hidden = true; $('.kz-f3-res').innerHTML = ''; } else ui.B = r;
-      play = { r: r, which: which, w: 0, done: false }; if (view) view.setRun(r, n.b, n.a);
+      play = { r: r, which: which, w: 0, done: false }; lastWk = -1; if (view) view.setRun(r, n.b, n.a);
       $('.kz-f3-fb').textContent = which === 'B' ? 'Replaying with: ' + FIXES.filter(function (f) { return f[0] === ui.fix; })[0][1].toLowerCase() + '.' : 'Replaying 26 weeks with no sustainment controls.'; q();
     }
     function finish(P) {
@@ -40,9 +40,14 @@
       [['Cell mean (min)', function (x) { return r0(x.final); }], ['Shift A (min)', function (x) { return r0(x.shifts.A); }], ['Shift B (min)', function (x) { return r0(x.shifts.B); }], ['Shift C, nights (min)', function (x) { return r0(x.shifts.C); }], ['Gain kept (%)', function (x) { return r0(x.kept); }], ['Holding (75% or more)', function (x) { return x.holding ? 'yes' : 'no'; }]].forEach(function (rw) { h += '<tr><th scope="row">' + rw[0] + '</th><td>' + esc(rw[1](A)) + '</td>' + (B ? '<td>' + esc(rw[1](B)) + '</td>' : '') + '</tr>'; });
       $('.kz-f3-res').innerHTML = h + '</tbody></table></div>'; q();
     }
+    var lastWk = -1;
+    function chart(w) { var P = play || { r: null }, r = P.r; if (!r) return; var i = Math.min(26, Math.floor(w)), K = g.LS3D, n = nums(), mk = function (key) { return r.series[key].slice(0, i + 1).map(function (v, k) { return [k, v]; }); };
+      K.lineChart($('.kz-f3-chart'), { title: 'Changeover minutes by week (model, illustrative)', xLabel: 'Week after the event', yLabel: 'Changeover (min)', xMax: 26, yMax: Math.ceil(n.b * 1.08 / 20) * 20, cursorX: i, cursorLabel: 'week ' + i,
+        series: [{ name: 'Shift A (event team)', color: '#f08a2a', pts: mk('A') }, { name: 'Shift B', color: '#4fd1c5', pts: mk('B') }, { name: 'Shift C (nights)', color: '#e06aa8', pts: mk('C') }, { name: 'Cell mean', color: '#ffffff', dash: '6 4', pts: mk('cell'), w: 2 }],
+        hlines: [{ y: n.b, label: 'Old method ' + n.b + ' min', color: '#ff7a5c' }, { y: n.a, label: 'After the event ' + n.a + ' min', color: '#3ddc6a' }] }); }
     function frame(ts) { raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; } var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
       if (play && !play.done) { play.w += dt / ui.speed; if (play.w >= 27) { play.w = 26.99; play.done = true; finish(play); } $('.kz-f3-clock').textContent = 'Week ' + Math.floor(play.w) + ' of 26'; }
-      if (view) { if (play) view.at(play.w); view.render(dt); } raf = g.requestAnimationFrame(frame); }
+      if (play && Math.floor(play.w) !== lastWk) { lastWk = Math.floor(play.w); chart(play.w); } if (view) { if (play) view.at(play.w); view.render(dt); } raf = g.requestAnimationFrame(frame); }
     root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c'), n = b.getAttribute('data-n'), a = b.getAttribute('data-a');
       if (c && view) view.camera(c); else if (n && view) view.nudge(n === 'l' ? 0.25 : -0.25); else if (a === 'runA') run('A'); else if (a === 'runB') run('B'); });
     function onSet(e) { var k = e.target.getAttribute && e.target.getAttribute('data-s'); if (!k) return; ui[k] = (k === 'speed') ? Number(e.target.value) : e.target.value; }

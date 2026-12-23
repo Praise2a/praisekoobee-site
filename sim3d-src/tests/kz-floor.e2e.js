@@ -17,7 +17,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
     const r = await p.evaluate(() => { const u = document.querySelector('.kz-f3-host').kzfloor.state(); return { a: u.A.final, b: u.B.final }; });
     ok(r.b <= r.a + 1e-9 || fix === 'newspaper', fix + ': ' + r.a.toFixed(0) + ' to ' + r.b.toFixed(0) + ' min');
   }
-  for (const c of ['overview', 'bars', 'board', 'top']) await p.click('.kz-f3 [data-c="' + c + '"]');
+  for (const c of ['overview', 'bars', 'top']) await p.click('.kz-f3 [data-c="' + c + '"]');
   await p.click('[data-tab="sust"]'); ok(await p.locator('.sw-svg').count() >= 1, 'Sustainment tab still works');
   const bad = errs.filter(e => !/GPU stall|GL Driver/.test(e)); ok(bad.length === 0, 'no console errors ' + JSON.stringify(bad.slice(0, 3)));
   await b.close(); console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);

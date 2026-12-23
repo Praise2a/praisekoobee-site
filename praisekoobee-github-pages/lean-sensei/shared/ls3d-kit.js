@@ -1,6 +1,6 @@
 /* Lean Sensei shared 3D kit: textures, geometry builder, people, forklift, machine models and an industrial hall, built from basic shapes and canvas drawing.
    three.js r188 (MIT) from /lean-games/vendor/three/. The models are taken from the Theory of Constraints academy view (tc-3d.js) so every course looks like the same plant.
-   window.LS3D = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, stage, hall, webglOK } */
+   window.LS3D = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK } */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -62,10 +62,10 @@ function toGroup(B, M, shadow) { const grp = new THREE.Group(); Object.keys(B.L)
 
 /* ---------- people, forklift, pallets ---------- */
 function person(B, x, z, ry, vest) {
-  const c = Math.cos(ry || 0), s = Math.sin(ry || 0), P = (dx, dz) => [x + dx * c + dz * s, z - dx * s + dz * c];
-  let q = P(-0.11, 0); B.bx("x", 0.13, 0.82, 0.16, q[0], 0.41, q[1], 0x2b3036, ry); q = P(0.11, 0); B.bx("x", 0.13, 0.82, 0.16, q[0], 0.41, q[1], 0x2b3036, ry);
-  B.bx("p", 0.46, 0.62, 0.26, x, 1.14, z, vest || 0xd8e02a, ry); q = P(-0.3, 0.04); B.bx("p", 0.11, 0.56, 0.12, q[0], 1.13, q[1], 0x2b3036, ry); q = P(0.3, 0.04); B.bx("p", 0.11, 0.56, 0.12, q[0], 1.13, q[1], 0x2b3036, ry);
-  B.cy("p", 0.12, 0.12, 0.22, x, 1.6, z, 0xc99a7a); B.cy("p", 0.15, 0.16, 0.1, x, 1.74, z, 0xf0f0ea); B.bx("x", 0.02, 0.06, 0.02, x, 1.8, z, 0xf0f0ea);
+  const K = 1.35, c = Math.cos(ry || 0), s = Math.sin(ry || 0), P = (dx, dz) => [x + (dx * c + dz * s) * K, z + (-dx * s + dz * c) * K];
+  let q = P(-0.11, 0); B.bx("x", 0.13 * K, 0.82 * K, 0.16 * K, q[0], 0.41 * K, q[1], 0x2b3036, ry); q = P(0.11, 0); B.bx("x", 0.13 * K, 0.82 * K, 0.16 * K, q[0], 0.41 * K, q[1], 0x2b3036, ry);
+  B.bx("p", 0.46 * K, 0.62 * K, 0.26 * K, x, 1.14 * K, z, vest || 0xd8e02a, ry); q = P(-0.3, 0.04); B.bx("p", 0.11 * K, 0.56 * K, 0.12 * K, q[0], 1.13 * K, q[1], 0x2b3036, ry); q = P(0.3, 0.04); B.bx("p", 0.11 * K, 0.56 * K, 0.12 * K, q[0], 1.13 * K, q[1], 0x2b3036, ry);
+  B.cy("p", 0.12 * K, 0.12 * K, 0.22 * K, x, 1.6 * K, z, 0xc99a7a); B.cy("p", 0.15 * K, 0.16 * K, 0.1 * K, x, 1.74 * K, z, 0xf0f0ea); B.bx("x", 0.02 * K, 0.06 * K, 0.02 * K, x, 1.8 * K, z, 0xf0f0ea);
 }
 function forkliftModel(M) {
   const B = builder();
@@ -155,15 +155,80 @@ function moverFor(kind, M, mx, mz) {
   return { group: g, tick };
 }
 /* ---------- label sprites ---------- */
-function labelSprite() {
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 320; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(4.6, 1.42, 1); s.renderOrder = 10; s.userData = { c, t, key: "", label: true };
-  const fit = (g, txt, px, weight, maxW) => { let f = px; for (; f > 34; f -= 2) { g.font = weight + f + "px Arial, Helvetica, sans-serif"; if (g.measureText(txt).width <= maxW) break; } g.font = weight + f + "px Arial, Helvetica, sans-serif"; };
-  s.draw = (title, line, warn) => { const key = title + "|" + line + "|" + warn; if (key === s.userData.key) return; s.userData.key = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 320);
-    g.fillStyle = warn ? "rgba(120,24,18,.92)" : "rgba(16,15,14,.86)"; g.beginPath(); g.roundRect(12, 12, 1000, 296, 36); g.fill(); g.strokeStyle = warn ? "#ff8a73" : "rgba(201,169,97,.9)"; g.lineWidth = 8; g.stroke();
-    g.textAlign = "center"; g.fillStyle = "#f6f1ea"; fit(g, title, line ? 104 : 120, "700 ", 940); g.fillText(title, 512, line ? 138 : 190);
-    if (line) { g.fillStyle = warn ? "#ffd6cc" : "#e3d9c3"; fit(g, line, 84, "", 940); g.fillText(line, 512, 248); } t.needsUpdate = true; };
-  return s;
+
+const CSS = `
+.ls3d-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.ls3d-lab{position:absolute;left:0;top:0;background:rgba(16,15,14,.92);border:1px solid rgba(201,169,97,.85);border-radius:6px;padding:3px 8px 4px;color:#f6f1ea;font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;white-space:nowrap;max-width:230px;visibility:hidden;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ls3d-lab b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.ls3d-lab i{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:#e3d9c3;overflow:hidden;text-overflow:ellipsis}
+.ls3d-lab.warn{background:rgba(120,24,18,.95);border-color:#ff8a73}.ls3d-lab.warn i{color:#ffd6cc}
+.ls3d-cap{background:#1d2023;color:#eee8dc;border:1px solid #2e2a27;border-bottom:0;padding:8px 12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ls3d-cap p{margin:0 0 6px;font-weight:600}
+.ls3d-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}.ls3d-key span{display:inline-flex;align-items:center;gap:5px}.ls3d-key u{display:inline-block;width:12px;height:12px;border-radius:2px;text-decoration:none}
+.ls3d-chart{background:#1d2023;color:#eee8dc;border:1px solid #2e2a27;border-radius:4px;padding:10px 12px;margin:8px 0;font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ls3d-chart h5{margin:0 0 6px;font-size:14px;font-weight:700;color:#f3ecdc}
+.ls3d-chart svg{display:block;width:100%;height:auto}
+.ls3d-chart text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ls3d-bars{position:relative;padding-left:170px;padding-top:20px}
+.ls3d-brow{position:relative;display:flex;align-items:center;height:30px;margin-bottom:5px}
+.ls3d-bname{position:absolute;left:-170px;width:160px;font-size:12.5px;line-height:1.2}
+.ls3d-bar{height:22px;border-radius:2px;min-width:2px}.ls3d-bval{margin-left:8px;font-weight:700;white-space:nowrap;font-size:12.5px}
+.ls3d-baxis{position:relative;height:20px;border-top:1px solid #555;font-size:11.5px;opacity:.9}.ls3d-baxis span{position:absolute;top:3px;transform:translateX(-50%)}.ls3d-baxis b{position:absolute;right:0;top:3px;font-weight:400;opacity:.7}
+.ls3d-bline{position:absolute;top:20px;bottom:20px;border-left:2px dashed #ffb000}.ls3d-bline span{position:absolute;top:-19px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;background:#1d2023;padding:0 4px}
+@media (max-width:640px){.ls3d-bars{padding-left:104px}.ls3d-bname{left:-104px;width:98px;font-size:11.5px}.ls3d-lab{font-size:12px}.ls3d-lab i{font-size:11px}}
+`;
+function injectCss() { if (document.getElementById("ls3d-css")) return; const st = document.createElement("style"); st.id = "ls3d-css"; st.textContent = CSS; document.head.appendChild(st); }
+function labelSprite() { const o = new THREE.Object3D(); o.userData = { label: true, t: { title: "", line: "", warn: false } }; o.draw = (title, line, warn, color) => { o.userData.t = { title: title == null ? "" : String(title), line: line == null ? "" : String(line), warn: !!warn, color: color || "" }; }; return o; }
+/* real-text labels over a 3D view: projected each frame, kept clear of each other, sharp at any size */
+function attachLabels(host, scene, cam) {
+  injectCss(); if (getComputedStyle(host).position === "static") host.style.position = "relative";
+  const layer = document.createElement("div"); layer.className = "ls3d-labs"; host.appendChild(layer); const els = new Map(), v = new THREE.Vector3();
+  function update() {
+    const W = host.clientWidth, H = host.clientHeight, seen = new Set(), items = [];
+    scene.traverse((o) => { if (!o.userData || !o.userData.label) return; for (let p = o; p; p = p.parent) if (!p.visible) return; o.getWorldPosition(v); v.project(cam); if (v.z > 1 || v.z < -1) return; items.push({ o, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, z: v.z }); });
+    items.forEach((it) => { let e = els.get(it.o); const t = it.o.userData.t, key = t.title + "|" + t.line + "|" + t.warn + "|" + t.color;
+      if (!e) { e = { d: document.createElement("div"), key: "", w: 0, h: 0 }; e.d.className = "ls3d-lab"; layer.appendChild(e.d); els.set(it.o, e); }
+      if (e.key !== key) { e.key = key; e.d.className = "ls3d-lab" + (t.warn ? " warn" : ""); e.d.style.borderLeft = t.color ? "6px solid " + t.color : ""; e.d.textContent = ""; const b = document.createElement("b"); b.textContent = t.title; e.d.appendChild(b); if (t.line) { const i = document.createElement("i"); i.textContent = t.line; e.d.appendChild(i); } e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; }
+      it.e = e; seen.add(it.o); });
+    els.forEach((e, o) => { if (!seen.has(o)) { e.d.remove(); els.delete(o); } });
+    items.sort((a, b) => (b.o.userData.t.warn ? 1 : 0) - (a.o.userData.t.warn ? 1 : 0) || a.z - b.z); const placed = [];
+    items.forEach((it) => { const w = it.e.w || 80, h = it.e.h || 30, x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, it.x)); let best = null;
+      for (const k of [0, -1, 1, -2, 2, -3, 3, -4]) { const yy = Math.max(h + 2, Math.min(H - 2, it.y - 6 + k * (h + 4))), r = [x - w / 2, yy - h, x + w / 2, yy]; if (!placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1])) { best = [yy, r]; break; } }
+      if (!best) { const yy = Math.max(h + 2, Math.min(H - 2, it.y - 6)); best = [yy, [x - w / 2, yy - h, x + w / 2, yy]]; }
+      placed.push(best[1]); it.e.d.style.transform = "translate(" + Math.round(x - w / 2) + "px," + Math.round(best[0] - h) + "px)"; it.e.d.style.visibility = "visible"; });
+  }
+  return { update, dispose() { layer.remove(); els.clear(); } };
+}
+/* one plain line saying what the scene shows, and a colour key (one meaning per colour) */
+function caption(viewEl, o) {
+  injectCss(); const d = document.createElement("div"); d.className = "ls3d-cap"; const p = document.createElement("p"); p.textContent = o.text || ""; d.appendChild(p);
+  if (o.key && o.key.length) { const kk = document.createElement("div"); kk.className = "ls3d-key"; o.key.forEach((q) => { const s = document.createElement("span"), u = document.createElement("u"); u.style.background = typeof q[0] === "number" ? "#" + q[0].toString(16).padStart(6, "0") : q[0]; s.appendChild(u); s.appendChild(document.createTextNode(q[1])); kk.appendChild(s); }); d.appendChild(kk); }
+  viewEl.parentNode.insertBefore(d, viewEl); return d;
+}
+const nice = (max, n) => { const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p, m = f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10; return m * p; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* flat horizontal bar chart with axis, unit, optional reference lines. o: {title, unit, max, bars:[{label,value,color,text}], lines:[{value,label,color}]} */
+function barChart(el, o) {
+  injectCss(); const max = o.max || Math.max(1e-9, ...o.bars.map((b) => b.value), ...(o.lines || []).map((l) => l.value)) * 1.08, step = nice(max, 5), pc = (v) => (Math.min(v, max) / max * 100).toFixed(2) + "%";
+  let h = (o.title ? "<h5>" + esc(o.title) + "</h5>" : "") + '<div class="ls3d-bars">';
+  o.bars.forEach((b) => { h += '<div class="ls3d-brow"><div class="ls3d-bname">' + esc(b.label) + '</div><div style="flex:1;display:flex;align-items:center;min-width:0"><div class="ls3d-bar" style="width:' + pc(Math.max(0, b.value)) + ';background:' + (b.color || "#4aa3ff") + '"></div><span class="ls3d-bval">' + esc(b.text != null ? b.text : Math.round(b.value * 10) / 10 + (o.unit ? " " + o.unit : "")) + "</span></div></div>"; });
+  h += '<div class="ls3d-baxis">'; for (let t = 0; t <= max + 1e-9; t += step) h += '<span style="left:' + pc(t) + '">' + Math.round(t * 100) / 100 + "</span>"; h += "<b>" + esc(o.unit || "") + "</b></div>";
+  (o.lines || []).forEach((l) => { h += '<div style="position:absolute;left:170px;right:0;top:0;bottom:0;pointer-events:none"><div class="ls3d-bline" style="left:' + pc(l.value) + (l.color ? ";border-color:" + l.color : "") + '"><span style="' + (l.color ? "color:" + l.color : "") + '">' + esc(l.label) + "</span></div></div>"; });
+  el.className = (el.className.replace(/\bls3d-chart\b/g, "") + " ls3d-chart").trim(); el.innerHTML = h + "</div>";
+}
+/* flat line chart as inline SVG sized to its box, so text is real pixels. o: {title, xLabel, yLabel, xMax, yMax, series:[{name,color,pts,dash,w}], hlines:[{y,label,color}], cursorX} */
+function lineChart(el, o) {
+  injectCss(); const W = Math.max(320, el.clientWidth - 24 || 600), H = o.height || 270, L = 58, R = 18, T = 14, Bm = 46, pw = W - L - R, ph = H - T - Bm, X = (v) => L + v / o.xMax * pw, Y = (v) => T + ph - Math.min(v, o.yMax) / o.yMax * ph, xs = nice(o.xMax, 7), ys = nice(o.yMax, 5);
+  let s = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(o.title || "chart") + '">';
+  for (let t = 0; t <= o.yMax + 1e-9; t += ys) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="#3a3a3a"/><text x="' + (L - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end" font-size="12" fill="#cfc8b8">' + Math.round(t * 100) / 100 + "</text>";
+  for (let t = 0; t <= o.xMax + 1e-9; t += xs) s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (T + ph) + '" y2="' + (T + ph + 5) + '" stroke="#888"/><text x="' + X(t) + '" y="' + (T + ph + 19) + '" text-anchor="middle" font-size="12" fill="#cfc8b8">' + Math.round(t * 100) / 100 + "</text>";
+  s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (T + ph) + '" y2="' + (T + ph) + '" stroke="#888"/><line x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#888"/>';
+  s += '<text x="' + (L + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12.5" fill="#eee8dc">' + esc(o.xLabel || "") + '</text><text transform="translate(14 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="12.5" fill="#eee8dc">' + esc(o.yLabel || "") + "</text>";
+  (o.hlines || []).forEach((l) => { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(l.y) + '" y2="' + Y(l.y) + '" stroke="' + l.color + '" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - R - 4) + '" y="' + (Y(l.y) - 5) + '" text-anchor="end" font-size="12.5" font-weight="700" fill="' + l.color + '">' + esc(l.label) + "</text>"; });
+  (o.series || []).forEach((q) => { if (!q.pts.length) return; s += '<polyline fill="none" stroke="' + q.color + '" stroke-width="' + (q.w || 2.5) + '"' + (q.dash ? ' stroke-dasharray="' + q.dash + '"' : "") + ' points="' + q.pts.map((p) => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ") + '"/>'; const e = q.pts[q.pts.length - 1]; s += '<circle cx="' + X(e[0]) + '" cy="' + Y(e[1]) + '" r="4" fill="' + q.color + '"/>'; });
+  if (o.cursorX != null) s += '<line x1="' + X(o.cursorX) + '" x2="' + X(o.cursorX) + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="#fff" stroke-width="2"/><text x="' + X(o.cursorX) + '" y="' + (T + 11) + '" text-anchor="' + (o.cursorX > o.xMax * 0.8 ? "end" : "start") + '" font-size="12.5" font-weight="700" fill="#fff"> ' + esc(o.cursorLabel || "now") + " </text>";
+  let lg = '<div class="ls3d-key" style="margin-top:4px">' + (o.series || []).map((q) => '<span><u style="background:' + q.color + '"></u>' + esc(q.name) + "</span>").join("") + "</div>";
+  el.className = (el.className.replace(/\bls3d-chart\b/g, "") + " ls3d-chart").trim(); el.innerHTML = (o.title ? "<h5>" + esc(o.title) + "</h5>" : "") + s + "</svg>" + lg;
 }
 
 
@@ -190,11 +255,9 @@ function stage(host, opts) {
   S.camera = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); ctl.update(); };
   S.nudge = (dAz, dZoom, dUp) => { const off = cam.position.clone().sub(ctl.target), sph = new THREE.Spherical().setFromVector3(off); sph.theta += dAz || 0; sph.phi = Math.max(0.15, Math.min(Math.PI * 0.47, sph.phi + (dUp || 0))); sph.radius = Math.max(ctl.minDistance, Math.min(ctl.maxDistance, sph.radius * (dZoom || 1))); off.setFromSpherical(sph); cam.position.copy(ctl.target).add(off); ctl.update(); };
   S.resize = () => { const w = host.clientWidth || 640, h = host.clientHeight || 400, pr = renderer.getPixelRatio(); if (cv.width !== Math.round(w * pr) || cv.height !== Math.round(h * pr)) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
-  const _wp = new THREE.Vector3();
-  S.draw = () => { if (S.disposed) return; S.resize(); ctl.update(); const H = host.clientHeight || 400, k = 2 * Math.tan(cam.fov * Math.PI / 360) / H;
-    scene.traverse((o) => { if (!o.isSprite || !o.userData || !o.userData.label) return; const u = o.userData; if (!u.bs) u.bs = [o.scale.x, o.scale.y]; o.getWorldPosition(_wp); const d = _wp.distanceTo(cam.position), px = u.bs[1] / (d * k), want = Math.max(28, Math.min(H * 0.095, 40)), f = px < want ? Math.min(2.2, want / px) : 1; o.scale.set(u.bs[0] * f, u.bs[1] * f, 1); });
-    renderer.render(scene, cam); };
-  S.dispose = () => { if (S.disposed) return; S.disposed = true; ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); };
+  const labs = attachLabels(host, scene, cam);
+  S.draw = () => { if (S.disposed) return; S.resize(); ctl.update(); renderer.render(scene, cam); labs.update(); };
+  S.dispose = () => { if (S.disposed) return; S.disposed = true; labs.dispose(); ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); };
   S.clear = () => { clearGroup(statics); clearGroup(dyn); S.pickBoxes = []; };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
   cv.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
@@ -228,6 +291,6 @@ function hall(S, xa, xb, w, opts) {
   statics.add(toGroup(B, M)); return { cx, L, half };
 }
 
-const kit = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, stage, hall, webglOK, clearGroup, mergeGeometries, version: 1 };
+const kit = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK, clearGroup, mergeGeometries, version: 1 };
 window.LS3D = kit; window.dispatchEvent(new Event("ls3d-ready"));
 export default kit;
