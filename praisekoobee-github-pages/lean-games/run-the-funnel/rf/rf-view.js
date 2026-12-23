@@ -11,11 +11,11 @@ const DEP = [24, 18, 13, 7.2, 11, 17];                                      // h
 const ZCOL = [0x2c3946, 0x2b4152, 0x2a4a60, 0x44494d, 0x2b4d47, 0x2c5640];
 const DRV = { safety: 0xe5533d, quality: 0x3f8fe0, cost: 0x2fb870, delivery: 0x9a6ee0, people: 0xe8b83a, none: 0x8d949b };
 const PRESETS = {
-  all: { p: [0, 66, 38], t: [0, 0, 1.5] },
-  intake: { p: [-15, 30, 18], t: [-15, 0, 1] },
-  neck: { p: [4.75, 17, 19], t: [4.75, 0.5, 0] },
-  after: { p: [19, 30, 18], t: [19, 0, 1] },
-  top: { p: [0, 76, 8], t: [0, 0, 0.01] }
+  all: { p: [-3, 58, 34], t: [-3, 0, 1.5] },
+  intake: { p: [-19, 30, 18], t: [-19, 0, 1] },
+  neck: { p: [1.5, 17, 19], t: [1.5, 0.5, 0] },
+  after: { p: [15, 30, 18], t: [15, 0, 1] },
+  top: { p: [-7, 80, 8], t: [-7, 0, 0.01] }
 };
 const ease = (u) => u * u * (3 - 2 * u);
 function depthAt(x) { if (x <= XC[0]) return DEP[0]; if (x >= XC[5]) return DEP[5]; for (let i = 0; i < 5; i++) if (x <= XC[i + 1]) { const u = (x - XC[i]) / (XC[i + 1] - XC[i]); return DEP[i] + (DEP[i + 1] - DEP[i]) * u; } return DEP[5]; }
@@ -121,7 +121,7 @@ RFV.create = function (canvas, stage, labelRoot) {
   const fl = lbl("lf-lbl lf-tag info"); fl.style.visibility = "hidden";
   let W = 1000, H = 600;
   function place(el, x, y, z) { v3.set(x, y, z).project(camera); if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.15 || Math.abs(v3.y) > 1.15) { el.style.visibility = "hidden"; return; } el.style.visibility = "visible"; el.style.transform = "translate(" + ((v3.x * 0.5 + 0.5) * W - el.offsetWidth / 2).toFixed(1) + "px," + ((-v3.y * 0.5 + 0.5) * H - el.offsetHeight - 4).toFixed(1) + "px)"; }
-  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 34; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H);
+  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 34; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H); camera.zoom = W >= 900 && W < 1330 ? Math.min(1, Math.max(0.8, (W - 500) / 800)) : 1; camera.updateProjectionMatrix();
     if (W < 900) { const sheet = document.querySelector(".lf-panel.open"); let bottom = H; if (sheet) { const r = sheet.getBoundingClientRect(), sr = stage.getBoundingClientRect(); bottom = Math.max(160, r.top - sr.top); } const top = 70, cy = top + (bottom - top) / 2; camera.setViewOffset(W, H, 0, H / 2 - cy, W, H); camera.updateProjectionMatrix(); }
     renderer.shadowMap.needsUpdate = true; }
   resize(); watchPanels(stage, resize); if (camera.aspect < 1) { camera.position.set(0, 86, 58); controls.target.set(0, 0, 0.5); }
