@@ -1,0 +1,75 @@
++ flow-production
+detail: The Lean Lexicon uses flow production for the system Henry Ford introduced at Highland Park, Michigan, in 1913, aimed at cutting throughput time and human effort with interchangeable parts and linked, paced work. Toyota later built on the idea with takt time, pull and flexible lines, and Womack and Jones made flow the third of the five lean principles: after value and the value stream, make value flow. It contrasts with batch-and-queue production.
+ref: lexicon lex:flow-production womack ohno
+
++ safety-stock
+ref: lexicon lex:safety-stock
+note: The Lean Lexicon defines it as goods held at any point to keep downstream customers from being starved by upstream capability problems, and also calls it emergency stock.
+
++ nemawashi
+detail: The Lean Lexicon describes nemawashi as gaining acceptance and preapproval for a proposal by testing first the idea and then the plan with management and stakeholders, to get input, anticipate resistance and align the change with other priorities. Formal approval comes later, in a meeting where the decision is confirmed. The word means preparing the roots of a tree before it is moved.
+ref: lexicon lex:nemawashi liker
+
++ chief-engineer-system
+ref: morgan lexicon lex:chief-engineer
+note: Entries 299 and 300 are one concept. The Lean Lexicon says shusa is the earlier Japanese term for the chief engineer at Toyota, the program manager with total responsibility for a product line, leading a small dedicated team.
+
++ set-based-concurrent-engineering
+ref: ward lexicon lex:set-based-concurrent-engineering
+
++ qfd
+ref: akao lexicon lex:quality-function-deployment
+
++ lean-enterprise
+detail: The Lean Lexicon describes a lean enterprise as a continuing agreement among all the firms sharing the value stream for a product family, to specify value from the end customer's point of view, remove wasteful actions from the stream, and make the actions that create value occur in continuous flow as pulled by the customer. It goes beyond the plant to suppliers, distributors and customers, and needs trust and open sharing of information.
+ref: womacksol lexicon lex:lean-enterprise
+
++ lean-thinking
+detail: Lean thinking is the five-step thought process proposed by Womack and Jones in 1996 to guide managers through a lean transformation: specify value from the customer's view, identify the value stream, make value flow, let the customer pull, and pursue perfection. In 2007 they restated it more simply as purpose, process and people. It describes the ideas behind the Toyota system in a form that can be applied outside manufacturing.
+ref: womack lexicon lex:lean-thinking
+
++ lean-consumption
+ref: womacksol lexicon lex:lean-consumption
+
++ greenfield
+detail: The Lean Lexicon describes a greenfield as a new production facility that gives the chance to introduce lean working methods in a new work culture, where the inertia of the past is not a barrier. It also gives the chance to design flow, supply and building together. The risk is building to demand assumptions that later change, so flow is designed first, the building around it, with room to grow.
+ref: lexicon lex:greenfield
+
++ brownfield
+detail: The Lean Lexicon describes a brownfield as an existing production facility, usually run on mass production thinking. The work is to improve flow step by step while production continues, and constraints such as column positions, utilities and shared equipment shape the options. It is the usual case for lean improvement.
+ref: lexicon lex:brownfield
+
++ point-of-use-storage
+ref: lexicon lex:point-of-use-storage
+
++ 3p
+ref: lexicon lex:production-preparation-process
+detail: The Lean Lexicon describes the Production Preparation Process, 3P, as a disciplined method for designing a lean production process for a new product, or for redesigning the process of an existing one when the design or demand changes a lot. A cross-functional team examines the total production process and develops a number of alternatives, using mock-ups to test them. The team includes operators and the best option is chosen against takt, cost and quality.
+
++ lppd
+ref: ward lexicon lex:lean-product-and-process-development
+
++ resident-engineer
+short: A component engineer from a supplier who is sent to the customer, at Toyota, to work jointly with its engineers on development projects or to solve problems, also called a guest engineer.
+detail: The Lean Lexicon defines the resident engineer as a component engineer from a supplier who is sent to Toyota to work jointly with Toyota's engineers on development projects or to solve problems, sometimes called a guest engineer. The arrangement puts people who know the part next to those who know the vehicle, shortens the loop between supplier and customer design, and carries knowledge both ways.
+purpose: To solve problems and develop parts jointly, with the supplier's knowledge in the room.
+how: The supplier sends an engineer to work at the customer's site for a project or a problem, and the engineer reports back to both sides.
+when: During development of a part and when a supplier problem needs close work.
+apply: Define the aim and period; Choose an engineer with authority to decide for the supplier; Give access to the team; Record learning on both sides; Update standards at the supplier
+example: A seat supplier sends an engineer to the customer's design centre for the six months of a new seat project, who resolves fit questions with the vehicle team on the spot.
+benefits: Fast decisions on interfaces and shared knowledge.
+limits: Needs a supplier who can spare skilled people and a customer who shares information.
+mistakes: Sending a junior with no authority; Using the arrangement only to receive requests
+rel: supplier-development cross-functional-teams concurrent-engineering knowledge-reuse
+ref: morgan lexicon lex:resident-engineer
+note: This entry follows the Lean Lexicon definition, in which the resident engineer comes from a supplier to the customer. Some companies use the same title for their own engineers placed at a plant or a supplier.
+
++ team-leader
+detail: The Lean Lexicon defines the team leader at Toyota as an hourly worker who leads a team of five to eight other workers, called hancho in Japanese. Team leaders form the first line of support for workers: they cover absences, answer andon calls, help with problems and training, and take part in improvement. The role gives the team ready help on the spot and a path for development.
+jp: hancho | team leader at Toyota
+ref: liker lexicon lex:team-leader
+
++ group-leader
+detail: The Lean Lexicon describes the group leader at Toyota as a front-line supervisor who typically leads a group of four teams, about 20 workers, called kumicho in Japanese. Duties include planning production, reporting results, coordinating improvement activities and scheduling. The group leader coaches the team leaders and handles issues they cannot.
+jp: kumicho | group leader at Toyota
+ref: liker lexicon lex:group-leader
