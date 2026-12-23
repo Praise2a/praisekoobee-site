@@ -55,7 +55,7 @@ function create(host, opts) {
         const col = new THREE.Color(j === 0 ? 0x8a9aa8 : (tr.caps[j] && isFinite(tr.caps[j]) && cnt >= tr.caps[j]) ? 0xe0b020 : 0xc9a24b);
         for (let q = 0; q < show; q++) { const lay = Math.floor(q / (cols * 6)), rem = q % (cols * 6); tmp.position.set(base + (rem % cols) * 0.7, 0.25 + lay * 0.52, z0 + Math.floor(rem / cols) * 0.7); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, 1, 1); tmp.updateMatrix(); im.setMatrixAt(k, tmp.matrix); im.setColorAt(k, col); k++; }
         im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
-        const cap = tr.caps[j]; bufLabs[j].draw(j === 0 ? "Raw material" : j === n ? "Finished goods" : (tr.bufNames[j] || "Stock"), cnt + " units" + (cap && isFinite(cap) && j > 0 ? " of " + cap : ""), !!(cap && isFinite(cap) && j > 0 && cnt >= cap));
+        const cap = tr.caps[j]; bufLabs[j].visible = !((tr.bufNames[j] || "") === "direct hand-off" && cnt === 0); bufLabs[j].draw(j === 0 ? "Raw material" : j === n ? "Finished goods" : (tr.bufNames[j] || "Stock"), cnt + " units" + (cap && isFinite(cap) && j > 0 ? " of " + cap : ""), !!(cap && isFinite(cap) && j > 0 && cnt >= cap));
       }
       for (let i = 0; i < n; i++) {
         const down = r.down[i], busy = r.busy[i], inQ = i === 0 ? 1 : r.q[i], outFull = (() => { const c = tr.caps[i + 1]; return c && isFinite(c) && r.q[i + 1] + busy >= c; })();

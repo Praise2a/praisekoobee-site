@@ -44,9 +44,9 @@ function create(host, opts) {
     /* bars */
     BARS.forEach((b, i) => { const x = BAR_X0 + i * BAR_DX, m = new THREE.Mesh(new THREE.BoxGeometry(BAR_W, 1, BAR_W), new THREE.MeshStandardMaterial({ color: BAR_COL[i], roughness: 0.5, metalness: 0.15, transparent: i === 0, opacity: i === 0 ? 0.85 : 1 })); m.castShadow = true; m.position.set(x, 0.12, BAR_Z); dyn.add(m); bars.push(m);
       const gh = new THREE.Mesh(new THREE.BoxGeometry(BAR_W + 0.25, 1, BAR_W + 0.25), new THREE.MeshBasicMaterial({ color: 0xffe28a, wireframe: true })); gh.visible = false; gh.position.set(x, 0.12, BAR_Z); dyn.add(gh); ghosts.push(gh);
-      const lb = kit.labelSprite(); lb.scale.set(3.3, 1.02, 1); lb.position.set(x, 8.6, BAR_Z + 1.6); dyn.add(lb); barLabels.push(lb); });
+      const lb = kit.labelSprite(); lb.scale.set(3.3, 1.02, 1); lb.position.set(x, 8.6 + (i % 2) * 1.5, BAR_Z + 1.6); dyn.add(lb); barLabels.push(lb); });
     labs.machine = kit.labelSprite(); labs.machine.position.set(-21, 5.0, 2); dyn.add(labs.machine);
-    labs.kpi = [0, 1, 2].map((q) => { const l = kit.labelSprite(); l.scale.set(4.1, 1.26, 1); l.position.set(BAR_X0 + (1.2 + q * 1.8) * BAR_DX - 1.0, 12.3, BAR_Z); dyn.add(l); return l; });
+    labs.kpi = [0, 1, 2].map((q) => { const l = kit.labelSprite(); l.scale.set(4.1, 1.26, 1); l.position.set(BAR_X0 + (0.5 + q * 2.4) * BAR_DX, 12.3, BAR_Z); dyn.add(l); return l; });
     labs.out = kit.labelSprite(); labs.out.position.set(-3, 5.6, 4); dyn.add(labs.out);
     labs.board = kit.labelSprite(); labs.board.position.set(BOARD.x + 11.5 * BOARD.cw, 9.6, BOARD.z + 0.2); dyn.add(labs.board);
     /* hour board: 168 cells, instanced */
@@ -87,7 +87,7 @@ function create(host, opts) {
       labs.board.draw("Each cell is one hour", "depth = share of the hour fully productive", false);
       /* the six bars */
       let prev = null; const names = ["closure", "planned stops", "stops and adjustments", "minor stops and slow running", "defects and restarts"];
-      BARS.forEach((b, q) => { const v = Math.max(0, c[b[1]]), hgt = Math.max(0.05, v * HSCALE); bars[q].scale.y = hgt; bars[q].position.y = 0.12 + hgt / 2; barLabels[q].position.y = 0.12 + hgt + 1.1; barLabels[q].draw(b[0], v.toFixed(1) + " h" + (prev != null ? "  \u2212" + Math.max(0, prev - v).toFixed(1) : ""), false); prev = v; });
+      BARS.forEach((b, q) => { const v = Math.max(0, c[b[1]]), hgt = Math.max(0.05, v * HSCALE); bars[q].scale.y = hgt; bars[q].position.y = 0.12 + hgt / 2; barLabels[q].position.y = 0.12 + hgt + 1.1 + (q % 2) * 1.5; barLabels[q].draw(b[0], v.toFixed(1) + " h" + (prev != null ? "  \u2212" + Math.max(0, prev - v).toFixed(1) : ""), false); prev = v; });
       const OEE = c.pptH > 0 ? c.fptH / c.pptH * 100 : 0, OOE = c.operationsH > 0 ? c.fptH / c.operationsH * 100 : 0, TEEP = c.calendarH > 0 ? c.fptH / c.calendarH * 100 : 0;
       labs.kpi[0].draw("OEE " + OEE.toFixed(1) + "%", "of planned production", false); labs.kpi[1].draw("OOE " + OOE.toFixed(1) + "%", "of operations time", false); labs.kpi[2].draw("TEEP " + TEEP.toFixed(1) + "%", "of calendar time", false);
       S.draw();

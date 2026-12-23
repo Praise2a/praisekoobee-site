@@ -30,7 +30,7 @@
     var A0 = S.analyze(st.p);
     if (!A0.ok) { host.innerHTML = '<p class="fs-err">Fix the errors on the Process tab first.</p>'; return; }
     var view = null, raf = 0, lastT = 0, tm = 0, playing = false, cur = null, failed = false, fixes = S.cell3dFixes(st, A0); if (!ui.fix || !fixes.some(function (x) { return x[0] === ui.fix; })) ui.fix = fixes[0][0];
-    host.innerHTML = '<section class="jd-box sw-f3"><h4>3D cell</h4><p class="jd-sub sw-f3-q"></p><div class="sw-f3-view"></div>' +
+    host.innerHTML = '<section class="jd-box sw-f3"><h4>3D cell</h4><p class="jd-sub sw-f3-q"></p><div class="sw-f3-chart" aria-label="Time chart of one cycle: one row per operator"></div><div class="sw-f3-view"></div>' +
       '<div class="sw-f3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="wall">Timeline wall</button><button type="button" class="jd-btn" data-c="operator">First operator</button><button type="button" class="jd-btn" data-c="top">Top</button><button type="button" class="jd-btn" data-n="l" aria-label="Rotate left">\u21b6</button><button type="button" class="jd-btn" data-n="r" aria-label="Rotate right">\u21b7</button></div>' +
       '<div class="sw-f3-row"><label>Your guess: which operator sets the cell cycle? <select data-s="guess"><option value="">choose an operator</option>' + opt(st.p.ops.map(function (o) { return [o, o]; }), ui.guess) + '</select></label></div>' +
       '<div class="sw-f3-row"><button type="button" class="jd-btn solid sw-f3-run" data-a="runA">Watch one cycle</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label></div>' +
@@ -38,10 +38,30 @@
       '<p class="sw-f3-fb" role="status" aria-live="polite"></p><div class="sw-f3-res"></div><div class="sw-f3-keep" hidden><button type="button" class="jd-btn" data-a="keep">Keep the changed process in the studio</button></div>' +
       '<p class="jd-sub">Each operator walks between stations and works, inspects or waits when the timeline says. A green lamp on a machine means its automatic element is running. The wall shows every operator\'s cycle as coloured blocks: red is waiting, amber is walking. The white line is the clock, the orange line is takt.</p></section>';
     var root = host.querySelector('.sw-f3'); function $(q) { return root.querySelector(q); }
+
+    var TCOL = { manual: '#4aa3ff', auto: '#7a8a99', walk: '#ffb000', wait: '#ff3b2f', inspect: '#a06ad8', handling: '#2d8f9f' }, TNAME = { manual: 'Manual work', auto: 'Machine running', walk: 'Walking', wait: 'Waiting', inspect: 'Inspection', handling: 'Material handling' };
+    var chartSpan = 1;
+    function chart(an, p) {
+      var el = $('.sw-f3-chart'); if (!an || !an.ok) { el.innerHTML = ''; return; }
+      var span = Math.max(an.takt, an.cell) * 1.06, step = span <= 3 ? 0.25 : span <= 6 ? 0.5 : span <= 14 ? 1 : span <= 40 ? 2 : span <= 100 ? 5 : 10; chartSpan = span;
+      var pc = function (t) { return (t / span * 100).toFixed(3) + '%'; }, h = '<div class="sw-ch-legend">' + Object.keys(TCOL).map(function (k) { return '<span><i style="background:' + TCOL[k] + '"></i>' + TNAME[k] + '</span>'; }).join('') + '<span class="sw-ch-note">Hover a block for its name and minutes. The thin grey strip under a row is a machine running on its own.</span></div>';
+      h += '<div class="sw-ch-body"><div class="sw-ch-plot">';
+      an.ops.forEach(function (o) {
+        var main = o.segs.filter(function (s) { return s.type !== 'auto'; }), auto = o.segs.filter(function (s) { return s.type === 'auto'; });
+        h += '<div class="sw-ch-row"><div class="sw-ch-name"><b>' + esc(o.name) + '</b><span>cycle ' + f2(o.cycle) + ' min' + (o.over ? ' (over takt)' : '') + '</span></div><div class="sw-ch-lanes"><div class="sw-ch-lane">';
+        main.forEach(function (s) { var w = s.end - s.start, imp = s.implied || String(s.id).charAt(0) === '~', nm = imp ? 'Waiting (implied)' : s.name, wpx = w / span; var txt = wpx > 0.11 ? '<em>' + esc(nm.length > 26 ? nm.slice(0, 25) + '\u2026' : nm) + '</em><u>' + f2(w) + '</u>' : wpx > 0.045 ? '<u>' + f2(w) + '</u>' : '';
+          h += '<div class="sw-ch-blk" style="left:' + pc(s.start) + ';width:' + pc(w) + ';background:' + TCOL[s.type] + '" title="' + esc(nm + ': ' + f2(w) + ' min (' + f2(s.start) + ' to ' + f2(s.end) + '), ' + TNAME[s.type]) + '">' + txt + '</div>'; });
+        h += '</div><div class="sw-ch-lane sw-ch-auto">'; auto.forEach(function (s) { h += '<div class="sw-ch-blk" style="left:' + pc(s.start) + ';width:' + pc(s.end - s.start) + ';background:' + TCOL.auto + '" title="' + esc(s.name + ': ' + f2(s.end - s.start) + ' min, machine running') + '"></div>'; });
+        h += '</div></div></div>'; });
+      h += '<div class="sw-ch-axis">'; for (var t = 0; t <= span + 1e-9; t += step) h += '<span style="left:' + pc(t) + '">' + (Math.round(t * 100) / 100) + '</span>'; h += '<b>minutes</b></div>';
+      h += '<div class="sw-ch-ov"><div class="sw-ch-line sw-ch-takt" style="left:' + pc(an.takt) + '"><span>Takt ' + f2(an.takt) + ' min</span></div><div class="sw-ch-line sw-ch-now" style="left:0%"><span>Now 0.00</span></div></div>';
+      el.innerHTML = h + '</div></div>';
+    }
+    function chartNow(m) { var ln = root.querySelector('.sw-ch-now'); if (!ln) return; ln.style.left = (Math.min(m, chartSpan) / chartSpan * 100).toFixed(3) + '%'; ln.firstChild.textContent = 'Now ' + f2(m); ln.classList.toggle('flip', m / chartSpan > 0.85); }
     function q() { var m = ui.B ? 'Compare the two runs. What changed in the constraint, and what did it cost somewhere else?' : ui.A && ui.A.done ? 'Now change one thing and watch the cell again. What do you expect to happen to the cell cycle?' : 'Before you run it: which operator will take longest per cycle, and will the cell meet takt (' + f2(A0.takt) + ' min)?'; $('.sw-f3-q').textContent = q_(m); }
     function q_(m) { return m; }
     function curAn() { return ui.which === 'B' && ui.B ? ui.B.an : ui.A ? ui.A.an : A0; }
-    function show(which) { var r = which === 'B' ? ui.B : (ui.A || { p: st.p, an: A0 }); ui.which = which; cur = r; if (view) view.setProcess(r.p, r.an); }
+    function show(which) { var r = which === 'B' ? ui.B : (ui.A || { p: st.p, an: A0 }); ui.which = which; cur = r; if (view) view.setProcess(r.p, r.an); chart(r.an, r.p); }
     function mk() {
       if (view || failed || !host.isConnected) return; if (!g.SW3D) { g.addEventListener('sw3d-ready', mk, { once: true }); return; }
       view = g.SW3D.create($('.sw-f3-view'), {}); if (!view) { failed = true; $('.sw-f3-view').hidden = true; root.querySelector('[role=group]').hidden = true; $('.sw-f3-fb').textContent = '3D is not available in this browser. The results below still use the same model.'; return; }
@@ -49,7 +69,7 @@
     }
     function frame(ts) { raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; } var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
       if (playing && cur) { tm += dt * cur.an.cell / ui.speed; if (tm >= cur.an.cell) { tm = cur.an.cell; playing = false; finish(); } }
-      if (view) { view.at(tm); view.render(dt); } raf = g.requestAnimationFrame(frame); }
+      chartNow(tm); if (view) { view.at(tm); view.render(dt); } raf = g.requestAnimationFrame(frame); }
     function row(label, a, b, fmt, better) { var d = b ? (b - a) : 0; return '<tr><th scope="row">' + esc(label) + '</th><td>' + fmt(a) + '</td>' + (b == null ? '' : '<td>' + fmt(b) + '</td>') + '</tr>'; }
     function finish() {
       var r = ui.which === 'B' ? ui.B : ui.A; r.done = true; var an = r.an, hi = an.ops.slice().sort(function (a, b) { return b.cycle - a.cycle; })[0], lo = an.ops.slice().sort(function (a, b) { return a.cycle - b.cycle; })[0];
@@ -75,7 +95,7 @@
     root.addEventListener('input', onSet); root.addEventListener('change', onSet);
     function onSet(e) { var k = e.target.getAttribute && e.target.getAttribute('data-s'); if (!k) return; ui[k] = k === 'speed' ? Number(e.target.value) : e.target.value; }
     if (ui.A && ui.A.done) { $('.sw-f3-fix').hidden = false; }
-    mk(); q(); raf = g.requestAnimationFrame(frame);
+    chart(A0, st.p); mk(); q(); raf = g.requestAnimationFrame(frame);
     host.sw3d = { start: start, state: function () { return ui; }, finish: function () { tm = (cur || { an: A0 }).an.cell; playing = false; finish(); }, at: function (m) { tm = m; } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

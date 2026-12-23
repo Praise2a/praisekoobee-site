@@ -4,7 +4,7 @@
    API: window.KZ3D.create(host, opts) -> view | null.  view.setRun(res, before, after), view.at(week), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
-const SH = [["A", "Shift A (event team)", 0xf08a2a, -4], ["B", "Shift B", 0x4fd1c5, 0], ["C", "Shift C (nights)", 0xe06aa8, 4]];
+const SH = [["A", "Shift A: event team", 0xf08a2a, -6], ["B", "Shift B", 0x4fd1c5, 0], ["C", "Shift C: nights", 0xe06aa8, 6]];
 const BZ = 2.2, BW = 2.2, HMAX = 6.4, BX = 0, HX = -10.4, HZ = -9.2;
 
 function create(host, opts) {
@@ -26,12 +26,12 @@ function create(host, opts) {
     SH.forEach((s, i) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(BW, 1, BW), new THREE.MeshStandardMaterial({ color: s[2], roughness: 0.5, metalness: 0.1 })); m.position.set(s[3], 0.12, BZ); m.castShadow = true; dyn.add(m); bars.push(m);
       const lb = kit.labelSprite(); lb.scale.set(3.6, 1.12, 1); lb.position.set(s[3], 8.3, BZ + 1.2); dyn.add(lb); barLabs.push(lb);
-      const nm = kit.labelSprite(); nm.scale.set(3.4, 1.05, 1); nm.position.set(s[3], 0.9, BZ + 2.3); nm.draw(s[1], "", false); dyn.add(nm);
+      const nm = kit.labelSprite(); nm.scale.set(3.4, 1.05, 1); nm.position.set(s[3], 0.9, BZ + 2.6); nm.draw(s[1], "", false); dyn.add(nm);
       const pb = kit.builder(); kit.person(pb, 0, 0, 0, s[2]); const p = kit.toGroup(pb, M); p.position.set(s[3] + 2.0, 0, BZ + 1.2); dyn.add(p); people.push(p);
     });
     /* reference lines: the old method and the event result, across all three bars */
-    [[before, 0xff5b3f, "Old method: " + before + " min"], [after, 0x3ddc6a, "After the event: " + after + " min"]].forEach((q) => { const ln = new THREE.Mesh(new THREE.BoxGeometry(14, 0.07, 0.07), new THREE.MeshBasicMaterial({ color: q[1] })); ln.position.set(0, 0.12 + q[0] * unit, BZ - 1.3); dyn.add(ln);
-      const lb = kit.labelSprite(); lb.scale.set(3.9, 1.2, 1); lb.position.set(8.9, 0.12 + q[0] * unit + 0.1, BZ - 1.3); lb.draw(q[2], "", false); dyn.add(lb); });
+    [[before, 0xff5b3f, "Old method: " + before + " min"], [after, 0x3ddc6a, "After the event: " + after + " min"]].forEach((q) => { const ln = new THREE.Mesh(new THREE.BoxGeometry(18, 0.07, 0.07), new THREE.MeshBasicMaterial({ color: q[1] })); ln.position.set(0, 0.12 + q[0] * unit, BZ - 1.3); dyn.add(ln);
+      const lb = kit.labelSprite(); lb.scale.set(3.9, 1.2, 1); lb.position.set(11.4, 0.12 + q[0] * unit + 0.1, BZ - 1.3); lb.draw(q[2], "", false); dyn.add(lb); });
     lamp = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12), new THREE.MeshStandardMaterial({ color: 0x3ddc6a, emissive: 0x3ddc6a, emissiveIntensity: 2 })); lamp.position.set(-9.4, 5.6, 1.5); dyn.add(lamp);
     mlab = kit.labelSprite(); mlab.position.set(-12, 6.4, 3.5); dyn.add(mlab);
     wlab = kit.labelSprite(); wlab.scale.set(5.4, 1.65, 1); wlab.position.set(HX + 13 * 0.8, 9.4, HZ + 0.3); dyn.add(wlab);

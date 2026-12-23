@@ -156,11 +156,13 @@ function moverFor(kind, M, mx, mz) {
 }
 /* ---------- label sprites ---------- */
 function labelSprite() {
-  const c = document.createElement("canvas"); c.width = 512; c.height = 160; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(4.6, 1.42, 1); s.renderOrder = 10; s.userData = { c, t, key: "" };
-  s.draw = (title, line, warn) => { const key = title + "|" + line + "|" + warn; if (key === s.userData.key) return; s.userData.key = key; const g = c.getContext("2d"); g.clearRect(0, 0, 512, 160);
-    g.fillStyle = warn ? "rgba(120,24,18,.88)" : "rgba(16,15,14,.78)"; g.beginPath(); g.roundRect(6, 6, 500, 148, 18); g.fill(); g.strokeStyle = warn ? "#ff8a73" : "rgba(201,169,97,.8)"; g.lineWidth = 4; g.stroke();
-    g.fillStyle = "#f2ede6"; g.font = "600 44px Arial, Helvetica, sans-serif"; g.textAlign = "center"; g.fillText(title, 256, 66); g.fillStyle = warn ? "#ffd6cc" : "#d9cfb9"; g.font = "36px Arial, Helvetica, sans-serif"; g.fillText(line, 256, 120); t.needsUpdate = true; };
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 320; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(4.6, 1.42, 1); s.renderOrder = 10; s.userData = { c, t, key: "", label: true };
+  const fit = (g, txt, px, weight, maxW) => { let f = px; for (; f > 34; f -= 2) { g.font = weight + f + "px Arial, Helvetica, sans-serif"; if (g.measureText(txt).width <= maxW) break; } g.font = weight + f + "px Arial, Helvetica, sans-serif"; };
+  s.draw = (title, line, warn) => { const key = title + "|" + line + "|" + warn; if (key === s.userData.key) return; s.userData.key = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 320);
+    g.fillStyle = warn ? "rgba(120,24,18,.92)" : "rgba(16,15,14,.86)"; g.beginPath(); g.roundRect(12, 12, 1000, 296, 36); g.fill(); g.strokeStyle = warn ? "#ff8a73" : "rgba(201,169,97,.9)"; g.lineWidth = 8; g.stroke();
+    g.textAlign = "center"; g.fillStyle = "#f6f1ea"; fit(g, title, line ? 104 : 120, "700 ", 940); g.fillText(title, 512, line ? 138 : 190);
+    if (line) { g.fillStyle = warn ? "#ffd6cc" : "#e3d9c3"; fit(g, line, 84, "", 940); g.fillText(line, 512, 248); } t.needsUpdate = true; };
   return s;
 }
 
@@ -188,7 +190,10 @@ function stage(host, opts) {
   S.camera = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); ctl.update(); };
   S.nudge = (dAz, dZoom, dUp) => { const off = cam.position.clone().sub(ctl.target), sph = new THREE.Spherical().setFromVector3(off); sph.theta += dAz || 0; sph.phi = Math.max(0.15, Math.min(Math.PI * 0.47, sph.phi + (dUp || 0))); sph.radius = Math.max(ctl.minDistance, Math.min(ctl.maxDistance, sph.radius * (dZoom || 1))); off.setFromSpherical(sph); cam.position.copy(ctl.target).add(off); ctl.update(); };
   S.resize = () => { const w = host.clientWidth || 640, h = host.clientHeight || 400, pr = renderer.getPixelRatio(); if (cv.width !== Math.round(w * pr) || cv.height !== Math.round(h * pr)) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
-  S.draw = () => { if (S.disposed) return; S.resize(); ctl.update(); renderer.render(scene, cam); };
+  const _wp = new THREE.Vector3();
+  S.draw = () => { if (S.disposed) return; S.resize(); ctl.update(); const H = host.clientHeight || 400, k = 2 * Math.tan(cam.fov * Math.PI / 360) / H;
+    scene.traverse((o) => { if (!o.isSprite || !o.userData || !o.userData.label) return; const u = o.userData; if (!u.bs) u.bs = [o.scale.x, o.scale.y]; o.getWorldPosition(_wp); const d = _wp.distanceTo(cam.position), px = u.bs[1] / (d * k), want = Math.max(28, Math.min(H * 0.095, 40)), f = px < want ? Math.min(2.2, want / px) : 1; o.scale.set(u.bs[0] * f, u.bs[1] * f, 1); });
+    renderer.render(scene, cam); };
   S.dispose = () => { if (S.disposed) return; S.disposed = true; ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); };
   S.clear = () => { clearGroup(statics); clearGroup(dyn); S.pickBoxes = []; };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
