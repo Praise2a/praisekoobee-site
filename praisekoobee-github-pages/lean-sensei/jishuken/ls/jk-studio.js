@@ -17,7 +17,7 @@
     o = o || {}; host.innerHTML = '';
     var all = load(), envId = (o.env && J.ENVS[o.env]) ? o.env : (all.current && J.ENVS[all.current] ? all.current : J.ORDER[0]);
     var st = (o.state && typeof o.state === 'object') ? o.state : (all.runs && all.runs[envId]) || X.newState(envId), env = J.ENVS[st.env], root = h('div', { class: 'jk-studio', role: 'region', 'aria-label': 'Gemba learning studio' }), msg = '';
-    host.appendChild(root);
+    host.appendChild(root); var f3 = null;
     function persist() { if (o.noSave) return; var a = load(); a.current = st.env; a.runs = a.runs || {}; a.runs[st.env] = st; save(a); }
     function spend(hrs) { if (st.hours + hrs > BUDGET + 1e-9) { msg = 'Not enough study time left this cycle (' + f(BUDGET - st.hours) + ' h). Reflect, start the next cycle, or reset.'; return false; } st.hours += hrs; return true; }
     function curModel() { return J.model(env, ctx(st)); }
@@ -126,7 +126,7 @@
     }
     function render() {
       persist(); var panels = [panelA, panelB, panelC, panelD, panelE, panelF, panelG]; root.innerHTML = header() + tabs() + '<div class="jk-panel" role="tabpanel">' + panels[st.mode]() + '</div><details class="jd-vars"><summary>Simulation assumptions</summary><ul>' + J.ASSUME.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></details>';
-      msg = ''; bind();
+      msg = ''; bind(); if (f3) f3.update();
     }
     function sel(id) { return root.querySelector(id); }
     function bind() {
@@ -177,6 +177,7 @@
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { /* no modal */ } });
     X.state = function () { return st; };
     host.jkStudio = { get: function () { return st; }, set: function (s) { st = s; env = J.ENVS[st.env]; render(); }, render: render, setMode: function (i) { st.mode = i; render(); }, setEnv: setEnv, handle: handle, model: curModel };
+    if (o.floor3d !== false && JD.line3d) { var f3h = h('div', { class: 'jk-f3-host' }); host.appendChild(f3h); f3 = JD.line3d(f3h, { state: function () { return st; }, env: function () { return env; } }); }
     render();
   };
 })(typeof window !== 'undefined' ? window : globalThis);
