@@ -1,6 +1,6 @@
 ## heijunka | Heijunka | 64,74 | 5 | Principle | 3
 alt: Production leveling; Production Smoothing; Level production; Leveled production
-jp: 平準化 | heijunka | leveling, smoothing
+jp: heijunka | leveling, smoothing
 short: Leveling the volume and mix of production over time so that each process works at a steady pace instead of following the swings of orders.
 detail: Heijunka means making level. Instead of building what arrives in the order it arrives, the plant sets a fixed daily quantity and spreads the product mix evenly through the day or week. A level schedule lets upstream processes and suppliers plan steady loads, which reduces overtime, idle time and the need for buffers. It is one of the foundations of the Toyota Production System and a precondition for stable pull. Production smoothing, listed separately in the catalog, is the same idea and is treated here as a synonym.
 purpose: To cut the unevenness (mura) that drives overburden and waste, and to allow pull systems to work with small inventories.

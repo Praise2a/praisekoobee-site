@@ -17,7 +17,7 @@ note: TPM is a complementary method originated by the Japan Institute of Plant M
 
 ## autonomous-maintenance | Autonomous Maintenance | 109 | 8 | Method | 1
 alt: Jishu hozen; AM; Operator maintenance
-jp: 自主保全 | jishu hozen | autonomous maintenance
+jp: jishu hozen | autonomous maintenance
 short: Operators take responsibility for basic care of their equipment: cleaning, inspecting, lubricating and tightening, and for noticing early signs of trouble.
 detail: Autonomous maintenance is the first pillar of TPM. It is taught in steps, typically starting with an initial cleaning that doubles as inspection, then removing sources of contamination and hard-to-reach places, writing cleaning and lubrication standards, general inspection training, and finally autonomous management of the work area. Cleaning is used to find abnormalities such as leaks, loosened bolts and wear. Operators tag what they find and maintenance repairs what they cannot.
 purpose: To prevent deterioration and to find problems early through the people who know the machine best.
@@ -50,7 +50,7 @@ ref: nakajima lexicon
 
 ## focused-improvement | Focused Improvement | 111 | 8 | Method | 11
 alt: Kobetsu kaizen; Individual improvement
-jp: 個別改善 | kobetsu kaizen | individual improvement
+jp: kobetsu kaizen | individual improvement
 short: Targeted improvement projects, run by cross-functional teams, that go after specific equipment losses to raise OEE.
 detail: Focused improvement is a TPM pillar. Teams pick a loss on a defined machine or line, analyse its causes using tools such as five whys and Pareto, plan and carry out countermeasures, and check the results. It makes use of loss data and aims to reduce the six big losses.
 purpose: To remove chronic losses.

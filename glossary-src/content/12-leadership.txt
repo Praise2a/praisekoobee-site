@@ -60,7 +60,7 @@ ref: mann
 
 ## hoshin-kanri | Hoshin Kanri | 177,178,292 | 12 | Framework | 15
 alt: Strategy Deployment; Policy Deployment; Hoshin planning
-jp: 方針管理 | hoshin kanri | policy management
+jp: hoshin kanri | policy management
 short: A method for setting a small number of strategic objectives and cascading them through the organization with plans, measures and regular review.
 detail: Hoshin kanri, often translated policy deployment or strategy deployment, is a way of aligning an organization to a few vital targets. Objectives are set by leadership, discussed with each level (catchball), turned into plans and measures and reviewed regularly with PDCA. The X-matrix is a common one-page tool. In this glossary, the three catalog names Hoshin Kanri, Strategy Deployment and Policy Deployment are treated as one concept, as they are widely used for the same approach, though some authors give them distinct shades.
 purpose: To focus effort and keep people aligned.
@@ -227,7 +227,7 @@ ref: liker3
 
 ## nemawashi | Nemawashi | 279 | 12 | Practice | 12
 alt: Laying the groundwork; Consensus building
-jp: 根回し | nemawashi | preparing the ground
+jp: nemawashi | preparing the ground
 short: Informal preparation of a decision with the people affected, before a formal meeting, so that concerns are heard early.
 detail: The word comes from preparing a tree's roots before transplanting it. In practice, proposers talk to stakeholders, gather input and revise. It is used in Toyota's decision making.
 purpose: To build agreement.
@@ -243,7 +243,7 @@ ref: liker
 
 ## sensei | Sensei | 280 | 12 | Manufacturing Concept | 11
 alt: Teacher; Lean sensei
-jp: 先生 | sensei | teacher
+jp: sensei | teacher
 short: A teacher or coach with deep experience, who guides others by challenging them and teaching at the gemba.
 detail: In lean, a sensei is usually a person with long experience of the Toyota system who develops others. The relationship is one of student and teacher.
 purpose: To learn.

@@ -153,7 +153,7 @@ note: Entries 236 (Chaku-Chaku) and 278 (Chaku-Chaku Line) are one concept: the 
 
 ## karakuri | Karakuri Kaizen | 237 | 15 | Technique | 11
 alt: Karakuri; Karakuri kaizen
-jp: からくり | karakuri | mechanism, mechanical trick
+jp: karakuri | mechanism, mechanical trick
 short: Low-cost mechanical devices, often using gravity, springs or levers, that perform simple work such as moving or feeding parts without power.
 detail: The word karakuri refers to traditional Japanese mechanical dolls. In lean, it describes simple gravity or lever mechanisms that do work. Examples include gravity chutes and cam-driven feeders. They are made by the people at the line.
 purpose: To automate cheaply.
@@ -199,7 +199,6 @@ ref: lexicon
 
 ## flexible-manpower | Flexible Manpower Systems | 240,276 | 15 | Principle | 6
 alt: Shojinka; Flexible manpower line; Flexible staffing
-jp: 少人化 | flexible-manpower | flexible manpower
 short: The ability to change the number of operators in a line or cell to match demand while keeping the work balanced.
 detail: The Lean Lexicon says flexible-manpower means a flexible manpower line, sometimes called labor linearity, and distinguishes it from shoninka and shoryokuka. It depends on cross-trained operators, U-shaped layouts and standard work for each staffing level.
 purpose: To flex labour with demand.
@@ -456,7 +455,7 @@ ref: lexicon
 
 ## chief-engineer-system | Chief Engineer System | 299,300 | 15 | Management System | 12
 alt: Shusa; Chief engineer; Shusa system
-jp: 主査 | shusa | chief engineer
+jp: shusa | chief engineer
 short: A product development leadership role in which one chief engineer, the shusa, holds responsibility for the whole product from concept to launch.
 detail: Toyota's chief engineer is responsible for the vehicle's concept, customer value and profit, with authority through technical leadership rather than formal power. Morgan and Liker describe the system. Chief Engineer System and Shusa are one concept here.
 purpose: To keep integrity.

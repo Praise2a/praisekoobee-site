@@ -89,7 +89,7 @@ ref: dennis lexicon
 
 ## yamazumi | Yamazumi Charts | 36,46 | 3 | Tool | 6
 alt: Operator Balance Chart; Operator balance charts; Yamazumi; Stacked bar work balance chart
-jp: 山積み | yamazumi | piled up
+jp: yamazumi | piled up
 short: A stacked bar chart that shows each operator's or station's work elements as blocks against the takt time line.
 detail: Yamazumi means pile up. Each bar stands for an operator or station and each block in it for a work element, often coloured by value-adding, necessary non-value-adding and waste. A horizontal line marks takt time. The chart makes imbalance and waste visible, and is used to plan how to move elements between operators. Operator balance chart is a common name for the same chart.
 purpose: To see and improve the balance of work between operators.
@@ -159,7 +159,7 @@ ref: goldratt hopp
 
 ## takt-time | Takt Time | 40,190,336 | 3 | Metric | 13,5
 alt: Takt; Customer takt; Customer takt time
-jp: タクト | takt | pace or beat
+jp: takt | pace or beat
 short: The available production time divided by customer demand for that time, which is the pace at which the customer buys.
 detail: Takt time is calculated from net available production time and customer demand in the same period. It sets the rhythm at which a process must complete one unit to meet demand, and is the reference for balancing work, sizing cells and judging cycle times. The word is German for a musical beat. Takt time is not the same as cycle time. Customer takt, listed separately in the catalog, is the same value, emphasising that the demand comes from the customer; if the plant works to a different internal pace, that is a planned pace and not takt.
 purpose: To align the pace of production with demand.

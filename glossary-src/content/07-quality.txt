@@ -1,6 +1,6 @@
 ## jidoka | Jidoka | 93 | 7 | Principle | 15
 alt: Autonomation; Automation with a human touch; Built-in stop
-jp: 自働化 | jidoka | automation with a human touch
+jp: jidoka | automation with a human touch
 short: Giving machines and people the ability to detect an abnormality and stop at once, so that defects are not passed on.
 detail: Jidoka is one of the two pillars of the Toyota Production System, with just-in-time. It originated with the automatic looms of Sakichi Toyoda, which stopped when a thread broke. Ohno extended it to machines and lines in general: equipment stops itself when a defect or fault occurs, and operators can stop the line. The characters used in Toyota are 自働化, which include the human radical to stress that the automation includes human judgment. Jidoka also separates people from machines, so one operator can watch several machines, and it creates the problem signals that andon displays.
 purpose: To stop defect production early, protect the next process and make problems visible for correction.
@@ -19,7 +19,7 @@ note: Some sources translate jidoka as autonomation. The Toyota writing 自働�
 
 ## poka-yoke | Poka-Yoke | 94 | 7 | Technique | 15
 alt: Mistake-proofing; Error-proofing; Baka-yoke
-jp: ポカヨケ | poka-yoke | mistake proofing
+jp: poka-yoke | mistake proofing
 short: A device or design feature that prevents an error from happening or makes it obvious at once.
 detail: Shigeo Shingo developed poka-yoke at Toyota suppliers and wrote it up in the 1980s. The idea is to stop a mistake at its source, since people will sometimes err. Shingo's approach had two functions: prevention, which makes the error impossible, and detection, which signals the error immediately so it can be corrected. Typical forms include guide pins, fixtures that accept a part only in the right orientation, sensors that detect a missing part, counting devices and checklists. Control methods are contact, fixed-value and motion-step.
 purpose: To make the right way the only way and to prevent defects instead of finding them.

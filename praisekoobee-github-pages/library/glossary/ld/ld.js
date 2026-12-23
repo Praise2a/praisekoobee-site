@@ -115,7 +115,7 @@ function renderList(s){
           n++;
           var star=saved.indexOf(c.id)>-1;
           var matched=''; if(searching){ var low=norm(s.q); for(var i=1;i<c._names.length;i++){ if(norm(c._names[i]).indexOf(low)>-1){matched='<span class="m"> also known as '+esc(c._names[i])+'</span>';break} } }
-          h+='<li class="gl-row"><div class="t"><a class="n" href="#/term/'+c.id+'">'+esc(c.n)+'</a>'+(c.jp?'<span class="jp">'+esc(c.jp.split('|')[0].trim()+(c.jp.split('|')[1]?' ('+c.jp.split('|')[1].trim()+')':''))+'</span>':'')+'<span class="k">'+esc(c.cls)+' &middot; '+esc(CAT[c.cat][1])+'</span><button class="gl-star" type="button" data-star="'+c.id+'" aria-pressed="'+star+'" aria-label="'+(star?'Remove bookmark: ':'Bookmark ')+esc(c.n)+'">'+(star?'\u2605':'\u2606')+'</button></div><div class="s">'+esc(c.short)+'</div>'+matched+'</li>';
+          h+='<li class="gl-row"><div class="t"><a class="n" href="#/term/'+c.id+'">'+esc(c.n)+'</a>'+(c.jp?'<span class="jp">'+esc(c.jp.split('|')[0].trim()+(c.jp.split('|')[1]&&/[^\x00-\x7f]/.test(c.jp.split('|')[0])?' ('+c.jp.split('|')[1].trim()+')':''))+'</span>':'')+'<span class="k">'+esc(c.cls)+' &middot; '+esc(CAT[c.cat][1])+'</span><button class="gl-star" type="button" data-star="'+c.id+'" aria-pressed="'+star+'" aria-label="'+(star?'Remove bookmark: ':'Bookmark ')+esc(c.n)+'">'+(star?'\u2605':'\u2606')+'</button></div><div class="s">'+esc(c.short)+'</div>'+matched+'</li>';
         }
       });
       h+='</ul>';
@@ -161,7 +161,7 @@ function renderTerm(id){
     h+='<div class="gl-def" id="gl-short">'+esc(c.short)+'</div>';
     if(d.brief) h+='<p class="gl-note"><b>Short reference entry.</b> This term has a concise write-up. A fuller explanation is planned.</p>';
     h+='<div class="gl-acts"><button class="gl-btn" type="button" id="gl-copy">Copy definition</button><button class="gl-btn" type="button" id="gl-save" aria-pressed="'+saved+'">'+(saved?'\u2605 Saved':'\u2606 Save')+'</button><button class="gl-btn" type="button" id="gl-link">Copy link</button><button class="gl-btn" type="button" id="gl-print">Print</button></div>';
-    if(c.jp){ var j=c.jp.split('|').map(function(x){return x.trim()}); h+=sec('Japanese term','<div class="gl-jp"><b lang="ja">'+esc(j[0])+'</b> '+(j[1]?esc(j[1]):'')+(j[2]?' &mdash; '+esc(j[2]):'')+'</div>'); }
+    if(c.jp){ var j=c.jp.split('|').map(function(x){return x.trim()}); var ja=/[^\x00-\x7f]/.test(j[0]); h+=sec('Japanese term','<div class="gl-jp">'+(ja?'<b lang="ja">'+esc(j[0])+'</b> '+(j[1]?esc(j[1]):'')+(j[2]?' &mdash; '+esc(j[2]):''):'<b>'+esc(j[0])+'</b>'+(j[1]?' &mdash; '+esc(j[1]):'')+' <span class="gl-nokanji">(romanised; script not independently verified)</span>')+'</div>'); }
     h+=sec('Explanation',para(d.detail));
     h+=sec('Purpose',para(d.purpose));
     h+=sec('How it works',para(d.how));

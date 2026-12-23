@@ -17,7 +17,7 @@ ref: ohno womack lexicon lex:muda
 
 ## muda-mura-muri | Muda, Mura, Muri | 17 | 2 | Principle | 11
 alt: Three Ms; 3M; Waste, unevenness, overburden
-jp: 無駄・斑・無理 | muda, mura, muri | waste, unevenness, overburden
+jp: muda, mura, muri | waste, unevenness, overburden
 short: Three Japanese terms for waste, unevenness and overburden, treated as three linked sources of poor performance.
 detail: Muda is activity that consumes resources without creating value. Mura is unevenness in volume, pace or quality, such as swings in demand or workload. Muri is overburden on people or equipment, pushing beyond what is reasonable and safe. They are connected: uneven demand (mura) forces equipment and people to be loaded beyond their capacity at some times (muri) and idle at others, which creates waste (muda). Removing only muda while leaving mura and muri in place often moves the problem elsewhere. The three terms are used in Toyota-influenced training and in the literature on leveling.
 purpose: To widen the focus of improvement from the visible waste to the unevenness and overload that cause it.
@@ -51,7 +51,7 @@ ref: liker lexicon lex:gemba-walk
 
 ## genchi-genbutsu | Genchi Genbutsu | 19 | 2 | Principle | 12
 alt: Go and see; Go to the source
-jp: 現地現物 | genchi genbutsu | actual place, actual thing
+jp: genchi genbutsu | actual place, actual thing
 short: The principle of going to the actual place and examining the actual thing to understand a situation before deciding.
 detail: Genchi genbutsu is widely translated as go and see for yourself. It is one of the principles in the Toyota Way, where it is used to mean that decisions should rest on personal observation of facts, not on reports. In problem solving, it means going to where the problem occurred, looking at the part or process, and collecting facts before proposing causes. A gemba walk is one way to practise it, but genchi genbutsu applies to any decision, including product development and supplier issues.
 purpose: To prevent decisions based on assumption, secondhand reports or averages.

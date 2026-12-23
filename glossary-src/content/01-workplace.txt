@@ -1,6 +1,6 @@
 ## 5s | 5S | 1 | 1 | Method | 6
 alt: Five S; Seiri, Seiton, Seiso, Seiketsu, Shitsuke; Sort, Set in order, Shine, Standardize, Sustain
-jp: 整理・整頓・清掃・清潔・躾 | seiri, seiton, seiso, seiketsu, shitsuke | the five steps of workplace organization
+jp: seiri, seiton, seiso, seiketsu, shitsuke | the five steps of workplace organization
 short: A five-step method for keeping a workplace sorted, laid out, clean, standardized and disciplined, so that problems show up and work starts without searching.
 detail: 5S takes its name from five Japanese words that are usually translated as Sort, Set in order, Shine, Standardize and Sustain. Sort removes what is not needed in the area. Set in order gives every remaining item a defined place, sized and located by how often it is used. Shine means cleaning as inspection: leaks, wear and missing parts are found while wiping. Standardize captures the first three steps in rules, pictures and checklists. Sustain is the habit and audit routine that stops the area drifting back. The English words are one common translation, and some sites use different wording for the same five ideas.
 purpose: To remove the small, constant losses of searching, walking, waiting and mistaking one item for another, and to make abnormal conditions visible before they cause a stop or a defect.
@@ -69,7 +69,7 @@ ref: hirano lexicon
 
 ## visual-management | Visual Management | 5 | 1 | Principle | 12,3
 alt: Visual workplace; Mieruka; Visual factory
-jp: 見える化 | mieruka | making things visible
+jp: mieruka | making things visible
 short: Arranging the workplace so that the status of work, standards and problems can be seen at a glance, without asking anyone or opening a system.
 detail: Visual management is the broader idea behind many lean tools. The aim is that anyone walking through an area can tell what is happening, what should be happening, and whether the two agree. It uses layout, signals, boards, labels, and colour to turn information into something that is seen, not looked up. A visual display tells a viewer something; a visual control, discussed separately, also prompts or restricts an action. Hirano's work on the visual workplace is the common reference, and the Japanese term mieruka expresses the same intention of making something visible.
 purpose: To shorten the time between a problem occurring and someone noticing it, and to give teams and leaders a common picture of status.
@@ -105,7 +105,7 @@ ref: hirano lexicon
 
 ## andon | Andon | 7 | 1 | Tool | 7
 alt: Andon light; Andon board; Andon cord
-jp: 行灯 | andon | signal lamp
+jp: andon | signal lamp
 short: A visual and audible signal that shows a line or station is running normally or needs help, and that lets any operator call for support or stop the line.
 detail: Andon means signal lamp in Japanese. In the Toyota system it forms part of jidoka: a machine or an operator detects an abnormality, signals it, and work stops until the cause is dealt with. Typical systems include coloured lights, boards showing the station, sounds or melodies, and a pull cord or button at each station. How the line responds, and whether it stops at once or at a fixed position, is a design choice described separately under automatic line stop and fixed-position stop systems. What matters most is the response: a team leader reaches the station quickly and the problem is solved or escalated.
 purpose: To bring problems to the surface immediately, stop defects from moving downstream, and give operators the authority to call for help.
@@ -207,7 +207,7 @@ note: Entries 12 and 327 are treated as one concept because the Lean Lexicon des
 
 ## kamishibai | Kamishibai Boards | 13 | 1 | Tool | 12
 alt: Kamishibai; Kamishibai audit board; Layered process audit cards
-jp: 紙芝居 | kamishibai | paper theatre
+jp: kamishibai | paper theatre
 short: A board of audit cards, usually red on one side and green on the other, used by leaders to check key standards on a rotating schedule.
 detail: The name comes from a form of Japanese street storytelling that used picture cards. In lean, a kamishibai board holds cards that each describe one check: a standard to verify, where to look and what good looks like. Leaders and team members take the day's cards, perform the checks at the process and turn each card to green or red. Red cards produce an action with an owner. The board gives a quick view of audit completion and gaps in the routine, and it supports sustaining standards such as 5S, safety and quality.
 purpose: To keep standards alive through frequent, short audits by several levels of the organization.
@@ -224,7 +224,7 @@ ref: lexicon mann
 
 ## obeya | Obeya Rooms | 14,181 | 1 | Management System | 12,15
 alt: Obeya; Big room; Obeya Management; War room
-jp: 大部屋 | obeya | big room
+jp: obeya | big room
 short: A dedicated room with walls of visual information where a cross-functional team reviews progress, problems and decisions together.
 detail: Obeya means big room. It was used in Toyota product development for the chief engineer's team and has since been adopted for managing projects, value streams, daily production and transformation programmes. The walls hold the plan, key measures, open issues, countermeasures and responsible people. The team meets in front of the information, so decisions are made with everything in view. As a management system, obeya also covers the routine of the meetings, the roles, and the escalation of issues that cannot be settled in the room.
 purpose: To reduce delay and misunderstanding between functions by putting people and information in one place.

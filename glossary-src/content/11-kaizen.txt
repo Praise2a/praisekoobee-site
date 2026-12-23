@@ -1,6 +1,6 @@
 ## kaizen | Kaizen | 154 | 11 | Principle | 15
 alt: Continuous improvement; Continual improvement; Gradual improvement
-jp: 改善 | kaizen | change for the better
+jp: kaizen | change for the better
 short: Continuous, incremental improvement by everyone, every day, aimed at removing waste and raising the standard of work.
 detail: Kaizen is the Japanese word for improvement, from characters meaning change and good. Masaaki Imai popularised it in the West as the key to Japanese competitiveness, describing it as involving everyone from managers to workers. In the Toyota system, kaizen is built on standards: a standard is set, followed, and then improved. Large changes (kaikaku) are sometimes distinguished from kaizen, though many lean teachers use kaizen for both.
 purpose: To keep processes improving and to develop people's ability to solve problems.
@@ -95,7 +95,7 @@ note: Entries 159 and 160 are treated as one concept. Some authors reserve blitz
 
 ## jishuken | Jishuken | 161 | 11 | Method | 12
 alt: Self-study; Management kaizen; Jishuken kaizen
-jp: 自主研 | jishuken | self-study, self-directed study
+jp: jishuken | self-study, self-directed study
 short: A management-led improvement activity in which senior managers study a real problem at the gemba, with their staff, and develop people through it.
 detail: Jishuken is a Toyota practice. A senior manager chooses a challenge, a team studies it on the shop floor, and the manager coaches and reviews. It is used to develop managers' ability to see and solve problems. The Lean Sensei Jishuken chapter covers it in depth.
 purpose: To develop managers and solve difficult problems.
@@ -112,7 +112,7 @@ ref: lexicon lex:jishuken liker
 
 ## toyota-kata | Toyota Kata | 162 | 11 | Framework | 12
 alt: Kata; Improvement kata and coaching kata
-jp: 型 | kata | form, pattern
+jp: kata | form, pattern
 short: A way of developing scientific thinking in everyday work through two routines: the improvement kata practised by learners and the coaching kata practised by coaches.
 detail: Mike Rother described Toyota Kata in 2009 after studying the thinking patterns behind Toyota's improvement. The improvement kata has four steps: understand the direction, grasp the current condition, set the next target condition, and move toward it with experiments. The coaching kata uses five questions to guide the learner. Rother presents these as routines to practise, not as tools.
 purpose: To build the habit of structured experimentation.
@@ -159,7 +159,7 @@ ref: rother
 
 ## hansei | Hansei | 165 | 11 | Practice | 12
 alt: Reflection; Self-reflection; Reflection with commitment to improve
-jp: 反省 | hansei | reflection
+jp: hansei | reflection
 short: Honest reflection on what went wrong or could be better, followed by a commitment to improve.
 detail: Hansei is part of Toyota culture. After a project, a mistake or a milestone, the team looks back, names its own part, and states what it will do differently. It is not blame. The Lean Lexicon describes it as a practice expected after events.
 purpose: To learn from experience.
@@ -175,7 +175,7 @@ ref: liker lexicon lex:hansei
 
 ## yokoten | Yokoten | 166,298 | 11 | Practice | 12
 alt: Horizontal deployment; Yokoten Deployment; Lateral deployment; Sharing across
-jp: 横展 | yokoten | across everywhere
+jp: yokoten | across everywhere
 short: Sharing a good practice or lesson across the organization so that other areas can apply it.
 detail: The word is usually translated as horizontal deployment or across everywhere. It means that a countermeasure found in one area is spread to similar processes, so the same problem is not met again. It is a team decision on whether and how to adapt, not an order. Yokoten deployment is the same practice and is listed separately in the catalog.
 purpose: To spread learning.
@@ -330,7 +330,7 @@ ref: rother liker
 
 ## kaikaku | Kaikaku | 339 | 11 | Principle | 15
 alt: Radical improvement; Breakthrough improvement
-jp: 改革 | kaikaku | reform, radical change
+jp: kaikaku | reform, radical change
 short: A radical change in a process, layout or system, usually made in a short time and with significant investment or effort.
 detail: Kaikaku is contrasted with kaizen. It may be a new layout, a new technology or a new product line. The Lean Lexicon notes the term is used for breakthrough improvement. Each kaikaku needs kaizen afterwards to refine it.
 purpose: To make a step change.

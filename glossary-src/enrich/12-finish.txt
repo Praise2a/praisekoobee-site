@@ -212,7 +212,7 @@ benefits: Quality and safety protection at low cost.
 limits: Sensors need checking and a clear response to each stop.
 
 + flexible-manpower
-detail: Flexible manpower, or shojinka in Japanese usage, is the ability to change the number of operators in a line or cell to match demand while the work stays balanced. It needs standard work for each staffing level, multi-skilled operators and a layout that lets people move easily. It makes labour cost follow volume and avoids idle people when demand is low.
+detail: Flexible manpower is the ability to change the number of operators in a line or cell to match demand while the work stays balanced. It needs standard work for each staffing level, multi-skilled operators and a layout that lets people move easily. It makes labour cost follow volume and avoids idle people when demand is low.
 example: A cell is designed for two, three or four operators, with a standard work sheet for each, and moves between them as demand changes through the quarter.
 benefits: Staffing that follows demand with little cost.
 limits: Needs a trained, flexible workforce and balanced work at each level.

@@ -1,6 +1,6 @@
 ## standardized-work | Standardized Work | 75 | 6 | Method | 11
 alt: Standard work; Standardised work; Hyojun sagyo
-jp: 標準作業 | hyojun sagyo | standard work
+jp: hyojun sagyo | standard work
 short: The current best-known way of doing a job, documented by sequence, timing and standard in-process stock, and used as the base for improvement.
 detail: Standardized work in the Toyota sense is defined by three elements: takt time, the work sequence that each operator follows, and the standard quantity of work in process needed to make the sequence run. It is documented on charts such as the production capacity sheet, the combination table and the work chart. It is made by the people who do the work, and it is expected to change: a standard is the baseline for kaizen, and each improvement becomes the new standard. It is different from a procedure written by a remote office to control people.
 purpose: To make work repeatable and predictable, to provide a base for improvement, and to train others on the best known method.

@@ -1,6 +1,6 @@
 ## kanban | Kanban | 49 | 4 | Tool | 5
 alt: Kanban card; Signal card; Pull signal
-jp: 看板 | kanban | signboard, signal
+jp: kanban | signboard, signal
 short: A signal, often a card, that authorises a process to make or move a defined quantity, so production follows actual consumption.
 detail: In the Toyota system, kanban is the means by which the just-in-time rules are carried out on the shop floor. A card or other signal travels with a container. When the container is used downstream, the signal goes upstream and tells the supplying process what and how much to replace. Rules matter more than the cards: no production or movement without a kanban, never send defects downstream, produce only the quantity withdrawn, level production, and use kanban to fine-tune. Cards can be paper, containers, empty spaces or electronic signals.
 purpose: To control production and inventory by consumption instead of by forecast schedules.
@@ -139,7 +139,7 @@ ref: spearman hopp
 
 ## jit | Just-in-Time | 57 | 4 | Principle | 15
 alt: JIT; Just in time
-jp: ジャストインタイム | jasuto in taimu | just in time
+jp: jasuto in taimu | just in time
 short: Producing and delivering only what is needed, when it is needed and in the quantity needed.
 detail: Just-in-time is one of the two pillars of the Toyota Production System, alongside jidoka. Kiichiro Toyoda is credited with the idea in the 1930s, and Taiichi Ohno developed the system to put it into practice. In its demand-driven form it needs takt time, flow, pull and levelled production, together with stable processes. The term is sometimes applied loosely to deliveries only. In the system it means that each process receives what it needs at the time and quantity needed.
 purpose: To eliminate overproduction and inventory and reveal problems.
