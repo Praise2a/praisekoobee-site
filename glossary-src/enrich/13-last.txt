@@ -1,0 +1,16 @@
++ strategic-alignment
+purpose: To make sure each level's work supports the organisation's aims.
++ material-handling-optimization
+purpose: To cut handling, travel and double moves of material.
++ flexible-manpower
+purpose: To match the number of operators to demand with balanced work.
++ digital-lean-management
+detail: Digital lean management uses screens, apps and data feeds to support lean routines such as performance boards, audits and problem solving, while keeping their purpose. Data can be collected automatically and shared across sites. The risks are replacing the conversation at the gemba and hiding problems behind a dashboard, so the usual practice is to make the manual routine work first and digitise it afterwards.
++ hanedashi
+benefits: Frees operator time and supports flow in multi-machine cells.
+limits: Part shape may limit use, and a failed ejection must stop the machine.
++ labor-linearity
+benefits: Labour per unit stays level as volume changes.
+limits: Needs a cell designed for several crew sizes and multi-skilled operators.
++ lean-provision
+purpose: To serve the customer's need as it arises with little waste.
