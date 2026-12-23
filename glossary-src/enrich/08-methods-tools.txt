@@ -1,0 +1,402 @@
++ sops
+purpose: To make the controlled, safe and compliant method clear and the same for everyone.
+how: A controlled document gives scope, roles, steps, checks and records, and is issued only after review and training.
+when: For safety, regulatory and quality-critical tasks.
+apply: Choose tasks needing a controlled procedure; Draft with the people doing the job; Add pictures and checks; Review and approve; Train and sign off; Review at set dates
+benefits: A consistent, auditable method.
+limits: Long text procedures are not read at the work place, and can drift from practice.
+mistakes: Writing at a desk; Not controlling versions; Making it too long to use
+rel: standardized-work-chart job-instruction-breakdown-sheet twi-job-instruction process-control-plans
+learn: std
+ref: lexicon
+
++ time-studies
+detail: A time study measures how long the elements of a job take, with a stopwatch or video, so that a time can be set for planning, balancing and standard work. It was developed by Frederick Taylor and refined by others, and has long been part of industrial engineering. In lean work the times are used for takt comparison and line balancing, and operators take part in the study so that it is accepted. A study is only valid for the method observed, and the method should be stabilised first.
+purpose: To get reliable times for work elements.
+how: The job is divided into elements, each is timed over several cycles, and the times are reviewed and averaged, with a rating and allowances if a standard time is set.
+when: For standard work, balancing and cost estimates.
+apply: Fix the method; Divide into elements; Time many cycles; Remove outliers with reasons; Average; Rate; Add allowances; Record
+example: Timing a bearing press-fit in 30 cycles gives an average element time of 14.2 s.
+benefits: Data for balancing and capacity.
+limits: Observer effect, rating judgement and a changing method.
+mistakes: Timing an unstable method; Timing too few cycles; Hiding the study from operators
+rel: stopwatch-time-study work-element-analysis standard-time-calculation takt-time
+learn: std
+ref: lexicon
+
++ stopwatch-time-study
+detail: A stopwatch time study measures the elements of a task by continuous or snapback timing, recording the time of each element in several cycles. The observer notes irregular events and unusual conditions. In lean practice the aim is a repeatable standard and not an exact measure, and the study is carried out with the operator's agreement. Video can reduce errors and let the operator review the result.
+purpose: To find how long each element of the job takes.
+how: The observer times each element for the cycle, repeats it, and calculates the mean and the range.
+when: When a method is stable and a time is needed.
+apply: Prepare an element list; Explain to the operator; Time cycles; Record irregulars; Calculate means; Review with the operator
+formula: Mean element time = Sum of observed times / Number of observations
+worked: Observed 13.8, 14.5, 14.0, 14.4, 14.3 s. // Sum = 71.0, mean = 71.0 / 5 = 14.2 s.
+example: A packing element timed over five cycles has a mean of 14.2 s.
+benefits: Simple and direct.
+limits: Needs care with rating and sample size.
+mistakes: Timing from memory; Using the fastest cycle; Not noting irregular events
+rel: time-studies work-element-analysis standard-time-calculation operator-machine-charts
+learn: std
+ref: lexicon
+
++ work-element-analysis
+detail: Work element analysis breaks a job into its smallest steps of work that can be timed, and classifies each as manual, machine, walking or waiting, and as value-adding, necessary non-value-adding or waste. It is the base for combination tables, balancing and kaizen. The elements need a clear start and end point that an observer can recognise.
+purpose: To give a detailed list of the work and its type.
+how: The job is observed and listed in sequence, each element is timed and classified.
+when: Before balancing and before improvement of a job.
+apply: Observe the job; List elements with clear start and end; Time them; Classify each; Sum by class; Look for waste
+example: A weld cell job divided into 18 elements, of which 5 are walking and 3 are waiting.
+benefits: Shows where the time goes.
+limits: Takes time and observer skill.
+mistakes: Elements too large; Missing the waiting; Judging the operator and not the work
+rel: time-studies combination-table value-added-analysis ecrs
+learn: std
+ref: lexicon
+
++ work-sequence-analysis
+detail: Work sequence analysis records the order in which an operator carries out the work, the route taken and the points at which each step is done. The aim is to find a best sequence, to compare operators and to define the standard. Different operators often use different sequences on the same job, which is a source of variation in time and quality. Choosing the sequence goes with the layout and the standard WIP.
+purpose: To define the order of work that is safe, accurate and quick.
+how: Each operator's sequence is recorded, compared, and the best is selected and tested.
+when: When setting standard work and when results vary between operators.
+apply: Record each operator's sequence; Compare; Identify the best; Test; Write as the standard; Train
+example: Three operators use three different orders for loading a fixture, with times of 22, 25 and 19 s, and the third is adopted after a safety check.
+benefits: Lower variation and a shared standard.
+limits: The best sequence depends on layout and on the person.
+mistakes: Choosing the fastest without a quality check; Not involving operators
+rel: standardized-work-chart combination-table standard-wip work-element-analysis
+learn: std
+ref: lexicon
+
++ operator-machine-charts
+detail: An operator-machine chart shows on a time scale what the operator and the machine are doing, so idle time and the number of machines one operator can run can be seen. It is a long-standing industrial engineering chart. It shows that when the machine runs and the operator waits, or the reverse, there is scope to assign more work.
+purpose: To balance operator and machine time.
+how: Time bars for each are drawn in parallel and idle periods are marked.
+when: When designing multimachine work and looking at idle times.
+apply: List the operator and machine activities; Time them; Draw bars in parallel; Mark idle; Try different assignments
+formula: Machines per operator n = (l + m) / (l + w) // l = load/unload time, m = machine run time, w = walking time, same units
+worked: l = 20 s, m = 40 s, w = 5 s. // n = (20 + 40) / (20 + 5) = 2.4, so 2 machines, with idle time on the operator, or 3 if the cycle is extended.
+example: A machining operator who loads for 20 s while the machine runs for 40 s can tend two lathes.
+benefits: Makes idle time clear.
+limits: Assumes constant times. Not helpful for complex work.
+mistakes: Ignoring walk time; Not allowing for machine faults
+rel: multimachine-handling multi-activity-charts combination-table methods-engineering
+learn: std
+ref: lexicon
+
++ multi-activity-charts
+detail: A multi-activity chart extends the operator-machine chart to several operators and machines, drawn as parallel bars on one time scale. It is used to see how a team and its equipment work together, for example in a changeover with several people, or a cell with two operators. It shows idle time for each resource and where people wait for each other.
+purpose: To plan and balance work for several resources.
+how: Each person and machine has a column, and the activity for each time is drawn.
+when: In changeover design, team tasks and cells.
+apply: List resources; Record activities with times; Draw bars; Find waits; Reassign tasks; Redraw
+example: A two-person die change charted in four columns shows one person idle for 6 minutes while the other waits for the crane.
+benefits: Shows team interaction clearly.
+limits: Needs accurate timing.
+mistakes: Missing the waiting; Not trying alternatives
+rel: operator-machine-charts internal-setup-analysis combination-table work-element-analysis
+learn: std
+ref: lexicon
+
++ standard-time-calculation
+detail: Standard time is the time allowed to a qualified worker, working at a normal pace and by the standard method, to complete a task, including allowances for personal needs, fatigue and delays. It is found from the observed time, a rating of pace and an allowance. It is used in planning and costing, while takt and cycle time work for flow. A rating involves judgement and can be disputed, so it should be explained to the people concerned.
+purpose: To set a fair, repeatable time for a task.
+how: The mean observed time is adjusted by a rating to normal time, and an allowance is added.
+when: For planning, costing and balancing.
+apply: Take the mean observed time; Apply the pace rating; Add allowances; Check with the operator; Record the method
+formula: Normal time = Observed time x Rating // Standard time = Normal time x (1 + Allowance)
+worked: Observed 40 s, rating 110 percent, allowance 15 percent. // Normal = 40 x 1.10 = 44 s. Standard = 44 x 1.15 = 50.6 s.
+example: A press fit with a 40 s observed time has a standard time of 50.6 s.
+benefits: A consistent basis for planning.
+limits: Ratings differ between observers. Not the same as takt time.
+mistakes: Using the best time; Treating allowance as slack to cut; Forgetting to update with method changes
+rel: time-studies stopwatch-time-study takt-time work-element-analysis
+learn: std
+ref: lexicon
+
++ methods-engineering
+purpose: To find and set the simplest, safest method of work.
+how: The job is studied by asking about each step: whether it is needed, can be combined, reordered or simplified, and then timed.
+when: Before setting standards and when work content is too high.
+apply: Observe and record; Question each step; Develop the new method; Test with operators; Time; Standardise
+benefits: Less work content and a documented method.
+limits: A method designed away from the operators will not be used.
+mistakes: Designing without operators; Not testing; Not training
+rel: ecrs time-studies work-element-analysis twi-job-methods
+learn: std
+ref: lexicon
+
++ twi-job-instruction
+detail: Job Instruction is one of the Training Within Industry programs developed in the United States in the 1940s, to train new workers quickly. It uses a four-step method: prepare the worker, present the operation, try out performance, and follow up. The trainer works from a job breakdown with steps, key points and reasons. Toyota is known to have used TWI methods, and they are an influence on standard work training.
+purpose: To train a worker to do a job correctly, safely and conscientiously.
+how: The trainer prepares the breakdown, tells and shows the job, has the learner do it while explaining, and then checks at intervals.
+when: When a person is taught a new job.
+apply: Prepare the breakdown; Put the learner at ease; Show each step with key points; Have the learner do it and explain; Put them on their own and check
+example: A trainer teaches a flange torque sequence in four steps, with the learner stating the key points after the demonstration.
+benefits: Fast, consistent training and fewer errors.
+limits: Needs a good breakdown and a trained instructor.
+mistakes: Skipping the try-out; Telling and not showing; No follow-up
+rel: job-instruction-breakdown-sheet twi-job-methods twi-job-relations sops
+learn: std
+ref: twi
+
++ twi-job-methods
+purpose: To improve how a job is done, by the supervisor and the team.
+how: The job is broken down, each detail is questioned, a new method is developed and then applied and checked.
+when: When a job has waste or when supervisors need a way to work on method.
+apply: Break down the job; Question every detail; Develop the new method; Apply it; Check; Take credit and give credit
+benefits: A structured, small-scale improvement method.
+limits: Gains are local and need a standard to hold.
+mistakes: Skipping the question step; Not asking the operator
+rel: methods-engineering ecrs twi-job-instruction kaizen
+learn: std
+ref: twi
+
++ twi-job-relations
+detail: Job Relations is a TWI program that teaches supervisors a four-step method for handling people problems: get the facts, weigh and decide, take action, and check results. Its foundations include letting each person know how they are doing, giving credit when due, telling people in advance about changes that affect them, and making best use of each person's ability.
+purpose: To handle problems with people fairly, with facts.
+how: The supervisor gathers facts, including feelings, weighs options with attention to policy and effect on others, acts, and checks the result.
+when: When a people issue arises.
+apply: Get the facts and review the record; Weigh and decide; Take action; Check results; Follow up
+example: A supervisor separates facts from opinion in a dispute over shift handover and agrees a short written handover form.
+benefits: Fair handling and fewer repeat issues.
+limits: Needs practice and time.
+mistakes: Deciding before getting facts; Not checking results
+rel: twi-job-instruction twi-job-methods respect-for-people lean-coaching
+learn: std
+ref: twi
+
++ multimachine-handling
+purpose: To use the operator's time while machines run.
+how: Human work is separated from machine work, so the operator loads one machine and moves to the next while the first runs, with auto-eject and stop devices.
+when: Where machine time is long compared with loading.
+apply: Chart operator and machine; Separate the tasks; Add auto-stop and auto-eject; Layout machines to cut walking; Train; Check safety
+formula: Machines per operator n = (l + m) / (l + w)
+worked: l = 20 s, m = 40 s, w = 5 s. // n = 60 / 25 = 2.4, so 2 machines.
+benefits: Higher labour productivity.
+limits: Needs reliable machines. Can lead to batching if the layout is a process village.
+mistakes: Giving more machines than the operator can service; No stop devices
+rel: multiprocess-handling operator-machine-charts jidoka flexible-manpower
+learn: std
+ref: lexicon
+
++ multiprocess-handling
+purpose: To make one operator capable of several steps in sequence, so flow is smooth.
+how: Machines are laid out in the process order, and the operator follows the product through them.
+when: In cells with one-piece flow.
+apply: Arrange in order; Balance to takt; Train the operator on all steps; Standardise the route; Check the quality at each step
+benefits: Flow and flexibility in staffing.
+limits: Needs multi-skilled people.
+mistakes: Skipping training; Uneven work content
+rel: multimachine-handling flexible-manpower one-piece-flow multi-skilled-operator-development
+learn: std
+ref: lexicon
+
++ out-of-cycle-work
+purpose: To protect the operator's cycle and takt.
+how: Tasks such as fetching material, changeover and cleaning are listed and moved to a handler or team leader.
+when: When an operator's cycle is disturbed by other tasks.
+apply: List non-cycle tasks; Measure their time; Assign them to support roles; Define the routes; Check the effect on the cycle
+benefits: Steadier cycles and less walking.
+limits: Needs support people and routes.
+mistakes: Leaving tasks to the operator; Not counting them in staffing
+rel: standardized-work-chart team-leader withdrawal-loop point-of-use-delivery
+learn: std
+ref: lexicon
+
++ flexible-manufacturing-cells
+purpose: To make a range of parts with little setup.
+how: Pallets, tool magazines and programs allow changes with little stop time.
+when: For families of parts with medium volumes and many variants.
+apply: Group by family; Design fixtures; Set tool and program standards; Cut changeover; Cross-train
+benefits: Short lead time and variety.
+limits: Investment and skills.
+mistakes: Automating before simplifying; Adding variants without limit
+rel: setup-conversion production-flow-analysis right-sized-equipment
+ref: lexicon
+
++ pdsa
+purpose: To plan a change with a prediction and learn from the gap.
+how: Predict the result, test on a small scale, study the difference between prediction and result, and act.
+when: For improvement and testing of changes.
+apply: State the objective; Predict; Test small; Study; Act; Repeat
+benefits: Emphasises learning.
+limits: Can be treated as a slogan.
+mistakes: No prediction; Only inspecting
+rel: pdca sdca a3-problem-solving kaizen
+learn: kaizen
+ref: deming
+
++ sdca
+purpose: To hold gains and keep the standard.
+how: Follow the standard, check outputs against it, find the cause of deviations and act.
+when: After an improvement and in daily management.
+apply: Define the standard; Train; Follow; Check; Act on deviation; Raise the standard by PDCA when stable
+benefits: Stable gains.
+limits: Can freeze practice if standards are never improved.
+mistakes: No check; Treating deviations as blame
+rel: pdca kaizen-sustainability-audits daily-management-system management-by-means
+learn: kaizen
+ref: imai
+
++ eight-step-problem-solving
+purpose: To give a full path from problem to standard.
+how: The eight steps are done in order, each with a record, with checks by a coach.
+when: For significant problems needing analysis.
+apply: Clarify the problem; Break it down; Set the target; Analyse root cause; Develop countermeasures; Implement; Evaluate results and process; Standardise and share
+benefits: Complete cycle with learning.
+limits: Heavy for small problems.
+mistakes: Skipping to countermeasures; No standardising
+rel: pdca a3-problem-solving root-cause-analysis countermeasure-matrix
+learn: kaizen
+ref: liker
+
++ is-is-not
+purpose: To narrow the search by contrasts.
+how: Describe what, where, when and extent of the problem and the same where it could occur but does not, then look for differences.
+when: At the start of root cause work.
+apply: State the problem; Fill what, where, when, extent; Fill the is not column; Note differences; Test the differences
+benefits: Focus.
+limits: Needs good data.
+mistakes: Guessing; Treating a difference as the cause without test
+rel: root-cause-analysis five-whys stratification fishbone
+ref: tague
+
++ affinity-diagram
+detail: An affinity diagram groups a large number of ideas or facts by natural relationships. People write items on cards, silently sort them into groups, and name each group. The method comes from Jiro Kawakita, the KJ method, and is listed among the seven management and planning tools. It is used to organise complex or unclear issues and to bring out patterns from interviews or brainstorms.
+purpose: To find themes in a large set of items.
+how: Items are put on cards, sorted by the team and each group is given a header.
+when: When there are many ideas or observations in no order.
+apply: State the question; Write items on cards; Sort in silence; Discuss and name groups; Look for links; Choose the priorities
+example: Forty operator comments on changeovers are grouped into tooling, information, staging and safety.
+benefits: Brings order to unstructured input.
+limits: Groups depend on the team.
+mistakes: Sorting by discussion; Too coarse headers
+rel: fishbone countermeasure-matrix 5w1h four-ms
+ref: tague
+
++ 5w1h
+purpose: To describe a situation or a plan completely and simply.
+how: Six questions are answered: what, why, where, when, who and how.
+when: To define a problem, plan an action or write a standard.
+apply: State the topic; Answer what; Answer why; Answer where and when; Answer who; Answer how; Check the gaps
+detail: 5W1H uses the six questions what, why, where, when, who and how to make sure a description or plan has no gap. It is common in problem definition and in action plans. It is simple, so it is easy to teach and use at the gemba. It describes the situation and does not by itself find the cause.
+example: For a leak on a press, what is the leak, where on the machine, when it started, who found it, why it matters and how it was found.
+benefits: Complete, quick descriptions.
+limits: Does not find the cause.
+mistakes: Vague answers; Stopping at description
+rel: 5w2h five-whys is-is-not continuous-improvement-action-plans
+ref: tague
+
++ 5w2h
+detail: 5W2H adds a seventh question to 5W1H, how much, so a plan includes cost or quantity as well as the other six answers. It is often used for action plans where resources matter. As with 5W1H, it describes and plans and does not search for cause.
+purpose: To make a plan complete, including cost or quantity.
+how: Seven questions are answered: what, why, where, when, who, how and how much.
+when: In action planning and project definition.
+apply: Answer the six questions; Add how much; Check against budget; Assign the owner; Date
+example: An action to replace a worn guide lists what, why, where, when, who, how and the cost of 400.
+benefits: Plans that cover cost.
+limits: As for 5W1H.
+mistakes: Skipping how much; Vague owners
+rel: 5w1h continuous-improvement-action-plans countermeasure-matrix a3-problem-solving
+ref: tague
+
++ check-sheets
+detail: A check sheet is a form for collecting data in a consistent way at the place where it occurs, with tally marks or counts by category, time and location. It is one of the basic quality tools. A good sheet is designed for the question: which categories, which period, who records. Data collected on one is easy to show on a Pareto chart or a histogram.
+purpose: To collect data simply and reliably.
+how: Categories are listed on a form and marks are made as events occur.
+when: At the start of an analysis or a measurement.
+apply: Define the question; Define the categories; Design the form; Train the recorders; Collect; Review
+example: A tally of film jams by shift and cause over two weeks.
+benefits: Facts in a form ready for analysis.
+limits: Depends on the care of those recording.
+mistakes: Too many categories; Filling afterwards; Not stating the period
+rel: pareto histograms run-charts stratification
+ref: tague
+
++ run-charts
+detail: A run chart plots a measure in time order with the median or target, to show trends, shifts and cycles. It is the simplest way to see change over time. Statistical process control charts add limits calculated from the data, and are the next step when more is required. Interpretation of runs rules varies between texts and should be stated.
+purpose: To see how a measure changes over time.
+how: Points are plotted in order, with a centre line, and examined for patterns.
+when: To track performance and to see whether a change had an effect.
+apply: Choose the measure; Plot in time order; Add the median or target; Mark changes; Review for patterns
+example: Daily scrap rate plotted for 30 days with a marker at the day a fixture changed.
+benefits: Easy to build and read.
+limits: No limits for common variation, so it can lead to over-reaction.
+mistakes: Reacting to every point; Not marking changes; Using too few points
+rel: histograms check-sheets pareto sdca
+ref: montgomery
+
++ scatter-diagrams
+detail: A scatter diagram plots pairs of values, one on each axis, to see whether two variables seem related. A pattern, such as a rising line of points, suggests a relationship that can be tested, though it does not show that one causes the other. It is used to check a suspected cause against an effect, such as oven temperature against defect rate.
+purpose: To test for a relationship between two variables.
+how: Pairs of measurements are plotted and the shape is examined, with a correlation coefficient if needed.
+when: When a cause has been suspected for a measured effect.
+apply: Choose the pair; Collect paired data; Plot; Look at the pattern; Test the suspected cause by experiment
+example: Plotting weld current against bead width over 40 samples shows wider beads at higher current.
+benefits: Quick check of a cause.
+limits: Correlation is not cause. Outliers mislead.
+mistakes: Concluding cause from the plot; Using too few points; Mixing groups
+rel: root-cause-verification fishbone stratification histograms
+ref: tague montgomery
+
++ histograms
+detail: A histogram shows the distribution of measured data as bars for ranges of values. It shows the centre, spread and shape of the variation and whether it fits the specification. It is used for capability studies and to spot mixed sources, such as two peaks. The number of bins affects the look, and a common guide is Sturges rule.
+purpose: To see the shape of variation.
+how: Data is grouped into bins and the counts are drawn as bars.
+when: When looking at measured data such as dimensions or times.
+apply: Collect 50 or more measurements; Choose the number of bins; Count each bin; Draw the bars; Mark the limits; Read the shape
+formula: Number of bins k = 1 + 3.3 x log10(n) // n = number of observations
+worked: n = 100. // k = 1 + 3.3 x 2 = 7.6, so 8 bins.
+example: Bore diameters of 100 parts show a peak near the upper limit and some outside it.
+benefits: Shows the process pattern.
+limits: Depends on bin choice and sample size.
+mistakes: Too few data; Mixing data from several machines; Ignoring time order
+rel: run-charts check-sheets stratification pareto
+ref: montgomery
+
++ stratification
+purpose: To find differences hidden in totals.
+how: Data is recorded with the factors to split by, and then sorted by each in turn.
+when: When a total looks the same but the problem is not evenly spread.
+apply: List possible factors; Record them with the data; Split by each; Compare; Follow up the differences
+benefits: Directs the search.
+limits: Needs data with the factor recorded.
+mistakes: Not recording the factors; Splitting into very small groups
+rel: pareto check-sheets is-is-not root-cause-analysis
+ref: tague
+
++ countermeasure-matrix
+purpose: To choose countermeasures by clear criteria.
+how: Each option is rated on effect, cost, time and risk, and the best is chosen and assigned.
+when: After root cause is verified.
+apply: List options; Define criteria; Score; Discuss; Choose; Assign owner and date; Define the expected result
+formula: Weighted score = Sum of (criterion weight x option rating)
+worked: Effect weight 3, cost weight 2. Option A effect 5, cost 2; B effect 3, cost 5. // A = 3x5 + 2x2 = 19; B = 3x3 + 2x5 = 19. A tie, so discuss risk.
+benefits: Transparent choice.
+limits: Scores are judgement.
+mistakes: Skipping options; Weights set to favour a choice
+rel: a3-problem-solving root-cause-verification five-whys eight-step-problem-solving
+ref: liker
+
++ root-cause-verification
+purpose: To make sure the countermeasure acts on the real cause.
+how: The suspected cause is switched on and off, compared with data, or tested in an experiment.
+when: Before spending on a countermeasure.
+apply: State the hypothesis; Design a test; Run it; Compare results; Accept or reject
+benefits: Avoids wasted fixes.
+limits: Testing can be hard on live process.
+mistakes: Using opinion; Testing several factors at once
+rel: root-cause-analysis five-whys scatter-diagrams fishbone
+ref: tague
+
++ four-ms
+purpose: To cover the main sources of variation in a study.
+how: Causes or checks are grouped under manpower, machine, material and method.
+when: In cause analysis and in checking stability.
+apply: List items under each M; Check each against the problem; Add measurement and environment if needed; Verify
+benefits: A common checklist.
+limits: Categories overlap.
+mistakes: Blaming manpower first; Using it without verification
+rel: fishbone basic-stability root-cause-analysis five-whys
+ref: ishikawa
