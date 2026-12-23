@@ -141,6 +141,53 @@ for i,n in enumerate(names):
     x=14+(i%4)*94;y=40+(i//4)*80;b+=[R(x,y,86,56,'p'),T(x+43,y+24,str(i+1),'a'),T(x+43,y+44,n,'t')]
 b+=[T(200,222,'Teaching list; TIMWOODS is a later mnemonic','m')]
 fig('eight-wastes','The eight wastes as a checklist. Illustration.',b)
+
+# --- batch 2 ---
+b=[R(20,60,70,50,'p'),T(55,90,'Load','t'),R(120,60,70,50,'p'),T(155,90,'Machine','t'),R(220,60,70,50,'p'),T(255,90,'Check','t'),R(320,60,60,50,'p'),T(350,90,'Next','t'),AR(90,85,120,85),AR(190,85,220,85),AR(290,85,320,85),
+ C(255,140,9,'fa'),T(255,144,'!','t'),AR(255,150,255,172,'a'),R(150,172,210,34,'p'),T(255,194,'Machine stops itself and calls for help','t'),T(200,236,'Stop on abnormality, so no defect travels on','m')]
+fig('jidoka','Jidoka: the process stops itself when it detects an abnormality. Illustration.',b)
+b=[R(20,70,110,70,'p'),T(75,100,'Part','t'),T(75,120,'wrong way','m'),R(170,60,60,90,'s'),R(170,60,60,38,'p'),T(200,84,'Pin','t'),AR(130,105,168,105,'a'),L(262,40,262,170,'a','4 3'),R(262,70,118,70,'p'),T(321,100,'Fixture only','t'),T(321,120,'accepts one way','t'),T(200,215,'The design makes the mistake impossible or obvious','m')]
+fig('poka-yoke','Poka-yoke: a fixture feature that stops a part going in the wrong way. Illustration.',b)
+b=[R(20,15,360,220,'s',4)]
+for k,(x,y,w,h,n) in enumerate([(30,25,170,40,'1 Background'),(30,70,170,50,'2 Current condition'),(30,125,170,50,'3 Goal'),(30,180,170,45,'4 Root cause'),(205,25,165,70,'5 Countermeasures'),(205,100,165,60,'6 Check results'),(205,165,165,60,'7 Follow-up')]):
+    b+=[R(x,y,w,h,'p'),T(x+w/2,y+h/2+4,n,'t')]
+fig('a3-problem-solving','An A3 sheet: problem on the left, plan and follow-up on the right. Illustration.',b)
+b=[R(145,12,110,34,'fa'),T(200,34,'Problem','t')]
+for k,w in enumerate(['Why 1','Why 2','Why 3','Why 4','Why 5']):
+    y=60+k*32;b+=[R(145,y,110,26,'p'),T(200,y+18,w,'t'),AR(200,y-14 if k else 46,200,y,'a')]
+b+=[T(340,222,'Root cause','a'),AR(300,216,255,205,'a')]
+fig('five-whys','5 Whys: asking why repeatedly until a cause you can act on appears. Illustration.',b)
+b=[R(15,50,100,60,'p'),T(65,76,'Process A','t'),R(150,50,100,60,'p'),T(200,76,'Process B','t'),R(285,50,100,60,'p'),T(335,76,'Process C','t'),AR(115,80,150,80),AR(250,80,285,80),T(200,140,'Each step makes only what the next one needs, when it needs it','t'),L(65,160,335,160,'m'),T(200,190,'Little stock between steps, steady flow','m')]
+fig('jit','Just-in-time: each step supplies only what the next step needs, when it needs it. Illustration.',b)
+b=[R(20,40,360,150,'s',4)]
+for k,(n,w) in enumerate([('1 Load',60),('2 Drill',90),('3 Clamp',50),('4 Check',70)]):
+    y=52+k*32;b+=[R(130,y,w,22,'fa' if k==1 else 'p'),T(100,y+16,n,'t','end'),T(140+w,y+16,'s','m','start')]
+b+=[T(200,222,'Same order, same times, same way, every cycle','m')]
+fig('standardized-work','Standardized work: the best known sequence and timing, written down. Illustration.',b)
+b=[]
+for k,(n,h) in enumerate([('A',60),('B',80),('C',150),('D',70)]):
+    x=40+k*85;b+=[R(x,200-h,60,h,'fa' if n=='C' else 'p'),T(x+30,218,n,'t')]
+b+=[L(20,200,380,200,'s'),T(335,50,'Slowest step','a'),AR(300,55,262,100,'a'),T(200,24,'The line cannot run faster than step C','t')]
+fig('bottleneck-analysis','Bottleneck analysis: the slowest step sets the pace of the whole line. Illustration.',b)
+b=[R(150,70,100,110,'s',4),R(152,120,96,58,'p',2),AR(60,95,150,95),T(60,85,'In','m'),AR(250,165,340,165),T(340,155,'Out','m'),T(200,50,'Work in process','t'),T(200,160,'WIP = rate x time','t'),T(200,225,'More WIP at the same output means a longer lead time','m')]
+fig('littles-law','Little\'s law: work in process equals throughput times lead time. Illustration.',b)
+b=[R(30,30,340,160,'s',4),R(60,60,60,40,'p'),R(160,60,60,40,'p'),R(260,60,60,40,'p'),R(60,130,60,40,'p'),R(160,130,60,40,'p'),R(260,130,60,40,'p'),P('M50,50 L200,115 L330,60 L330,150 L200,150 L90,150','a'),C(200,115,8,'fa'),T(200,222,'Go to the place, watch the work, ask why','m')]
+fig('gemba-walks','A gemba walk: going to where the work happens to see and ask. Illustration.',b)
+b=[R(20,20,360,200,'s',6),T(80,45,'Area','t'),T(160,45,'Mon','t'),T(220,45,'Tue','t'),T(280,45,'Wed','t'),T(340,45,'Thu','t')]
+for r,n in enumerate(['Press','Weld','Pack','Store']):
+    y=65+r*38;b+=[T(80,y+18,n,'t')]
+    for c in range(4): b+=[R(135+c*60,y,50,28,'fa' if (r+c)%3==0 else 'p',3)]
+b+=[T(200,238,'Highlighted cards mark a check that failed or is due','m')]
+fig('kamishibai','Kamishibai board: audit cards by area and day. Illustration.',b)
+b=[R(20,70,360,40,'s',4),R(20,70,120,40,'fa'),T(80,95,'Cycle time','t'),T(255,95,'Next item starts after this','m'),L(20,130,380,130,'m'),T(200,160,'Time from start of one unit to the start of the next','t'),T(200,226,'Cycle time compares with takt time to see if you keep up','m')]
+fig('cycle-time','Cycle time: how long one unit takes at a step. Illustration.',b)
+b=[R(20,70,360,40,'s',4)]
+x=20
+for w,c in [(14,'fa'),(70,'p'),(16,'fa'),(90,'p'),(12,'fa'),(110,'p'),(18,'fa')]:
+    b+=[R(x,70,w,40,c,0)];x+=w
+b+=[T(200,140,'Gold: work being done. Dark: waiting.','t'),AR(20,170,380,170,'a'),T(200,195,'Lead time: order in, product out','t'),T(200,226,'Most of lead time is usually waiting','m')]
+fig('lead-time','Lead time: the whole elapsed time, most of it waiting. Illustration.',b)
+
 # line balancing alias to yamazumi
 F['line-balancing']={'cap':'Balanced work content below takt. Illustration.','svg':F['yamazumi']['svg']}
 js='(function(){var F='+json.dumps(F)+';window.LD=window.LD||{};LD.fig=F;if(LD.onfig)LD.onfig();})();'

@@ -179,3 +179,32 @@ comp: Lean Six Sigma foundation | Frameworks, processes and tools | Best practic
 std: Honeywell describes standardizing operations across four business models: products, aftermarket services, projects and software.
 deploy: One system that centralizes tools, platforms and learning programs.
 learn: kaizen
+
+## nissan-production-way | Nissan Production Way | - | 16 | Production System | 15
+alt: NPW, Douki-Seisan
+short: Nissan's own manufacturing know-how, collected in a book called the Nissan Production Way and built on synchronizing quality, cost and time with the customer.
+org: Nissan Motor Co., Ltd.
+acro: NPW
+detail: Nissan's own page describes the Nissan Production Way as the "bible" the company created to hold all its know-how on making vehicles. It is a production system in the plain sense: a written body of manufacturing practice that Nissan carries to its plants around the world. Nissan's page describes two never-ending efforts: staying synchronized with customers, and finding and fixing problems.
+hist: Nissan's page says the NPW book was created in 1994, when its overseas plants were expanding, and that Douki-Seisan (synchronized production) was introduced company-wide in 1997. It says the book has been revised twice in nineteen years and that Hiroshi Ichikawa, who joined Nissan in 1982, has led NPW from the start.
+philo: Two "never endings": never-ending synchronization with customers, and never-ending work to identify problems and implement solutions.
+princ: Three synchronizations, as Nissan describes them: quality (no defect overlooked, even in ten thousand vehicles), cost (no process without customer merit) and time (the shortest possible period to delivery). A 1997 motto set zero defects and zero breakdowns.
+struct: An NPW Promotion Department takes the book, videos and presentations to plants worldwide, per Nissan's page. Further structure is not publicly documented.
+ci: The second never-ending effort is to identify problems and implement solutions. The method is not described on the page.
+tools: The NPW book and training material. Specific lean tools are Not publicly verified.
+lead: Not publicly documented in the sources reviewed.
+engage: Not publicly documented in the sources reviewed.
+perf: Zero defects and zero breakdowns was the 1997 motto. No current metrics are published on the page reviewed.
+strat: Not publicly documented in the sources reviewed.
+qual: "No defect overlooked" is the quality synchronization as Nissan words it.
+cust: Synchronization with the customer is the first never-ending effort, and cost is tested by customer merit.
+appl: Planning is based on customer order information with a fixed time and sequence schedule, not on forecasts, according to Nissan's page. Plant-level detail is not published there.
+distinct: Nissan frames NPW as a written book of know-how that is revised and carried to plants worldwide, with planning built on customer orders.
+tps: Nissan's page does not mention Toyota or lean manufacturing, so I am not stating a relationship.
+benefits: One written standard for plants in many countries, with quality, cost and time tied to the customer.
+limits: The book is internal, so its detail is not available. The public page gives principles and dates but no methods, results or tools.
+verified: Everything attributed to Nissan comes from its NPW page on nissan-global.com. The comparison notes and limits are my own reading.
+rel: toyota-production-system just-in-time jidoka standardized-work
+learn: pull
+comp: Synchronized quality | Synchronized cost | Synchronized time | Planning from customer orders
+ref: nissan-npw

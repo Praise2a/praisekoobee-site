@@ -20,7 +20,14 @@ MIN={'short':50,'detail':120,'purpose':50,'how':50,'when':30,'example':80,'benef
 for c in cons:
     i=c['id']
     if c['cls'] not in ns['CLASSES']: errs.append(i+': class '+c['cls'])
-    if not 1<=c['cat']<=15: errs.append(i+': cat')
+    if not 1<=c['cat']<=16: errs.append(i+': cat')
+    SYS=bool(c.get('org'))
+    if c['cat']==16 and not SYS: errs.append(i+': cat 16 needs org')
+    if SYS:
+        for k in ['short','detail','org','hist','philo','tps','benefits','limits','verified','ref']+[k for k in ns['SYSKEYS'] if k not in ('solve','innov','std','deploy')]:
+            if not c.get(k,'').strip(): errs.append(i+': missing '+k)
+        if c['nums'] and c['cat']==16: errs.append(i+': system entries carry no catalog number')
+        continue
     for k in ns['req']:
         if not c.get(k,'').strip(): errs.append(i+': missing '+k)
     for k,m in MIN.items():

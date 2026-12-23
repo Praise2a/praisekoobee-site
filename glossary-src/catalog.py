@@ -14,7 +14,8 @@ CATS=[
 (12,"Lean Leadership and Daily Management"),
 (13,"Lean Performance Measurement"),
 (14,"Lean Supply Chain and Logistics"),
-(15,"Advanced Lean Systems and Complementary Methods")]
+(15,"Advanced Lean Systems and Complementary Methods"),
+(16,"Lean Production Systems and Business Operating Systems")]
 RAW={
 1:"5S|6S (5S + Safety)|Red Tagging|Shadow Boards|Visual Management|Visual Controls|Andon|Floor Marking|Color Coding|Visual Work Instructions|Production Status Boards|Hour-by-Hour Production Boards|Kamishibai Boards|Obeya Rooms|Visual KPI Dashboards",
 2:"Eight Wastes (TIMWOODS)|Muda, Mura, Muri|Gemba Walks|Genchi Genbutsu|Value Stream Mapping (VSM)|Process Mapping|Spaghetti Diagrams|Swimlane Diagrams|Process Activity Mapping|Value-Added Analysis|Non-Value-Added Analysis|Process Cycle Efficiency|Process Observation|Work Sampling|Waste Walks",

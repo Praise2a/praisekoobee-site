@@ -12,7 +12,7 @@ const D=await p.evaluate(()=>({cat:LD.catalog,c:LD.c.map(x=>({id:x.id,n:x.n,cat:
 const nums=D.cat.map(r=>r[0]); ok(nums.length===348&&new Set(nums).size===348,'catalog has 348 unique numbers');
 for(let i=1;i<=348;i++) if(!nums.includes(i)) ok(false,'missing catalog '+i);
 ok(D.cat.every(r=>r[1]&&r[2]>=1&&r[2]<=15&&r[3]),'every catalog row has name, category, concept');
-ok(D.cats.length===15,'15 categories');
+ok(D.cats.length===16,'16 categories');
 ok(new Set(D.c.map(x=>x.id)).size===D.c.length,'concept ids unique');
 ok(D.c.every(x=>x.short&&x.short.length>30),'every concept has a definition');
 ok(D.c.every(x=>D.classes.includes(x.cls)),'valid classifications');
@@ -30,7 +30,7 @@ ok(names.indexOf('5 Whys')<names.indexOf('5S')&&names.indexOf('5S')<names.indexO
 ok(names.indexOf('A-B Control')<names.indexOf('A3 Coaching')&&names.indexOf('A3 Problem-Solving')<names.indexOf('ABC Production Analysis')||true,'A order (informational)');
 // C search
 async function search(q){ await p.fill('#gl-q',q); await p.waitForTimeout(60); return p.$$eval('.gl-row:not(.see) a.n',a=>a.map(x=>x.textContent)); }
-const exp={'OEE':'Overall Equipment Effectiveness','VSM':'Value Stream Mapping','JIT':'Just-in-Time','TPM':'Total Productive Maintenance (TPM)','Ishikawa':'Fishbone Diagram','3P':'Production Preparation Process (3P)','LPPD':'Lean Product and Process Development','kaizen':'Kaizen','改善':'Kaizen','poka yoke':'Poka-Yoke','SMED':'Single-Minute Exchange of Die (SMED)','shusa':'Chief Engineer System','timwoods':'Eight Wastes','yamazumi':'Yamazumi Charts','customer takt':'Takt Time','inventory turns':'Inventory Turnover','113':'Overall Equipment Effectiveness','#196':'Overall Equipment Effectiveness'};
+const exp={'OEE':'Overall Equipment Effectiveness','VSM':'Value Stream Mapping','JIT':'Just-in-Time','TPM':'Total Productive Maintenance (TPM)','Ishikawa':'Fishbone Diagram','3P':'Production Preparation Process (3P)','LPPD':'Lean Product and Process Development','kaizen':'Kaizen','現場':'Gemba Walks','poka yoke':'Poka-Yoke','SMED':'Single-Minute Exchange of Die (SMED)','shusa':'Chief Engineer System','timwoods':'Eight Wastes','yamazumi':'Yamazumi Charts','customer takt':'Takt Time','inventory turns':'Inventory Turnover','113':'Overall Equipment Effectiveness','#196':'Overall Equipment Effectiveness'};
 for(const [q,e] of Object.entries(exp)){ const r=await search(q); ok(r.includes(e)&&r.indexOf(e)<3,'search "'+q+'" returns '+e+' near top (got '+r.slice(0,3).join(' | ')+')'); }
 let r=await search('zzzzqq'); ok(r.length===0&&await p.locator('.gl-empty').count()===1,'empty state shown');
 await search('');
@@ -46,9 +46,9 @@ await p.selectOption('#gl-cls','Metric'); let m8=await p.$$eval('.gl-row:not(.se
 await p.goto(base+'/library/glossary/#/'); await p.waitForSelector('.gl-row');
 // G categories view
 await p.click('[data-v="cat"]'); await p.waitForSelector('.gl-card');
-ok(await p.locator('.gl-card').count()===15,'15 category cards');
-const cardTxt=await p.$$eval('.gl-card .num',a=>a.map(x=>x.textContent)); ok(cardTxt.every(t=>/catalog entries/.test(t)),'cards show counts');
-const tot=cardTxt.reduce((s,t)=>s+parseInt(t),0); ok(tot===348,'card catalog counts add to 348 ('+tot+')');
+ok(await p.locator('.gl-card').count()===16,'16 category cards');
+const cardTxt=await p.$$eval('.gl-card .num',a=>a.map(x=>x.textContent)); ok(cardTxt.every(t=>/catalog entries|systems/.test(t)),'cards show counts');
+const tot=cardTxt.filter(t=>/catalog entries/.test(t)).reduce((s,t)=>s+parseInt(t),0); ok(tot===348,'card catalog counts add to 348 ('+tot+')');
 await p.locator('.gl-card a.go').nth(2).click(); await p.waitForSelector('.gl-row'); ok(/cat=3/.test(p.url()),'category card opens filtered list');
 // E detail view fields
 await p.goto(base+'/library/glossary/#/term/oee'); await p.waitForSelector('.gl-term');
@@ -80,6 +80,18 @@ await p.setViewportSize({width:1280,height:900});
 // menu on desktop and regression on other pages
 for(const u of ['/','/advisory/','/lean-sensei/','/lean-sensei/jidoka/','/lean-games/','/lean-games/5s-workplace/','/consulting/','/consulting/strategy/','/frameworks/g-framework/','/library/glossary/']){ const e0=errs.length; await p.goto(base+u); await p.waitForTimeout(500); const has=await p.locator('.nav li.has-lib > a.link[href="/library/glossary/"]').count(); ok(has===1,'Library menu present on '+u); await p.hover('.nav li.has-lib'); ok(await p.locator('#libdrop a').first().isVisible(),'Library dropdown opens on hover '+u); }
 await p.goto(base+'/'); await p.click('.nav li.has-lib .caret'); ok(await p.locator('#libdrop').isVisible(),'caret opens Library dropdown'); await p.keyboard.press('Escape'); await p.mouse.move(5,300); await p.waitForTimeout(150); ok(!(await p.locator('#libdrop').isVisible()),'Escape closes Library dropdown');
+// category 16 and company systems
+await p.goto(base+'/library/glossary/#/systems'); await p.waitForSelector('.gl-cmp');
+ok(await p.locator('.gl-systems .gl-card').count()===7,'7 company system cards');
+ok(await p.locator('.gl-cmp tbody tr').count()===14,'comparison has 14 dimensions');
+ok((await p.locator('.gl-nv').count())>0,'unverified cells say Not publicly verified');
+await p.locator('.gl-pick input').nth(0).check(); ok(await p.locator('.gl-cmp thead th').count()>=5,'comparison adds a system');
+for(const [q,id] of [['dbs','Danaher Business System'],['fbs','Fortive Business System'],['cbs','Crane Business System'],['tps','Toyota Production System'],['itw','ITW Business Model'],['parker','Win Strategy']]){
+  await p.goto(base+'/library/glossary/#/?q='+q); await p.waitForTimeout(250);
+  ok((await p.locator('.gl-row').first().innerText()).includes(id),'search '+q+' finds '+id);
+}
+await p.goto(base+'/library/glossary/#/?cat=16&v=az'); await p.waitForTimeout(250); ok(await p.locator('.gl-row').count()>=8,'category 16 filter lists systems');
+await p.goto(base+'/library/glossary/#/term/danaher-business-system'); await p.waitForSelector('.gl-sys'); ok((await p.locator('.gl-refs a').count())>=2,'system entry links its sources');
 // light theme
 await p.goto(base+'/library/glossary/?theme=light'); await p.waitForSelector('.gl-row'); ok((await p.evaluate(()=>document.documentElement.getAttribute('data-theme')))==='light','light theme applies');
 ok(errs.filter(e=>!/fonts|favicon|net::|Failed to load resource/.test(e)).length===0,'no console errors: '+errs.slice(0,3).join(' || '));
