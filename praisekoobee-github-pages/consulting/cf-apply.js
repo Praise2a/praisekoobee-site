@@ -343,6 +343,178 @@ mount:function(b,st,upd){
     holder.appendChild(t);holder.appendChild(h('button',{'class':'btn2',type:'button',text:'Add a failure mode',style:'margin-top:10px',onclick:function(){st.r.push(['',5,5,5]);upd();draw();calc()}}))}
   draw();calc()}};
 
+/* ---------- batch 2: strategy, execution, operations, change ---------- */
+function rowTable(holder,heads,rows,mk,onAdd,addLabel,after){
+  holder.innerHTML='';var t=h('table'),tr=h('tr');heads.concat(['']).forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+  rows.forEach(function(r,i){var row=h('tr');mk(r,i).forEach(function(c){row.appendChild(c)});row.appendChild(h('td',{},h('button',{'class':'x',type:'button','aria-label':'Remove row',text:'\u00d7',onclick:function(){rows.splice(i,1);after(true)}})));t.appendChild(row)});
+  holder.appendChild(t);if(onAdd)holder.appendChild(h('button',{'class':'btn2',type:'button',text:addLabel,style:'margin-top:10px',onclick:function(){onAdd();after(true)}}))}
+function T2(id,o){T[id]=o}
+
+T2('fw-pestel',{name:'Rate and sort the outside forces',
+init:function(){return {r:[['Import duty change on steel','Political',5,2,'Reprice the import-exposed lines'],['Interest rates stay high','Economic',3,4,''],['Skilled trades shortage','Social',4,5,'Start the apprenticeship intake early'],['Remote monitoring spreads','Technological',3,4,''],['Carbon pricing tightens','Environmental',5,3,'Run a cost scenario']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Rate impact (how much it would change a decision) and certainty (how sure you are it will happen), 1 to 5. High impact and high certainty means plan for it. High impact and low certainty means build a scenario and set a trigger. Low impact: delete it.'}));
+  var C=['Political','Economic','Social','Technological','Environmental','Legal'],cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),chart=h('div'),lst=h('div');
+  var cls=function(r){return r[2]>=4?(r[3]>=4?['Plan for it','bad']:['Scenario and trigger','warn']):['Delete','good']};
+  function table(){rowTable(left,['Factor','Type','Impact','Certainty','So what'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();draw()},'Factor')),h('td',{},sel(C,r[1],function(v){r[1]=v;upd();draw()},'Type')),h('td',{},sel([1,2,3,4,5],r[2],function(v){r[2]=+v;upd();draw()},'Impact')),h('td',{},sel([1,2,3,4,5],r[3],function(v){r[3]=+v;upd();draw()},'Certainty')),h('td',{},txtIn(r[4],function(v){r[4]=v;upd();draw()},'So what'))]},function(){st.r.push(['New factor','Economic',3,3,''])},'Add a factor',function(re){table();draw()})}
+  function draw(){chart.innerHTML='';var S=svg(300,300),o=34,c=52;
+    for(var i=1;i<=5;i++)for(var k=1;k<=5;k++)S.appendChild(s('rect',{x:o+(i-1)*c,y:8+(5-k)*c,width:c,height:c,'class':k>=4?(i>=4?'bd':'wn'):'gd','fill-opacity':.18,stroke:'var(--line)'}));
+    var cnt={};st.r.forEach(function(r,i){var key=r[3]+'_'+r[2],n=cnt[key]=(cnt[key]||0)+1;n--;var x=o+(r[3]-1)*c+14+(n%3)*12,y=8+(5-r[2])*c+14+Math.floor(n/3)*14;S.appendChild(s('circle',{cx:x,cy:y,r:8,'class':'ac'}));S.appendChild(s('text',{x:x,y:y+4,'text-anchor':'middle',style:'fill:var(--cf-ink);font-weight:700;font-size:10px'},r[1].charAt(0)==='E'&&r[1]==='Environmental'?'En':r[1].charAt(0)))});
+    S.appendChild(s('text',{x:o+2.5*c,y:292,'text-anchor':'middle'},'Certainty'));S.appendChild(s('text',{x:10,y:8+2.5*c,'text-anchor':'middle',transform:'rotate(-90 10 '+(8+2.5*c)+')'},'Impact'));chart.appendChild(S);
+    lst.innerHTML='';var keep=st.r.filter(function(r){return cls(r)[1]!=='good'}).sort(function(a,b){return b[2]*b[3]-a[2]*a[3]});
+    lst.appendChild(out([['Factors kept',keep.length+' of '+st.r.length],['Plan for',String(st.r.filter(function(r){return cls(r)[0]==='Plan for it'}).length),'bad']]));
+    keep.forEach(function(r){lst.appendChild(verdict(r[0]+' ('+r[1]+'): '+cls(r)[0].toLowerCase()+(r[4]?'. So what: '+r[4]:'. So what: not written yet. Write it before you keep this factor.'),cls(r)[1]))})}
+  right.appendChild(chart);right.appendChild(lst);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();draw()}});
+
+T2('fw-blue-ocean',{name:'Draw your strategy canvas',
+init:function(){return {r:[['Price',4,3],['Product range',5,2],['Custom sizes',4,1],['Lead time',3,5],['Technical support',2,4],['Online ordering',1,5]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'List the factors the industry competes on. Score the industry average and your new offer from 0 (none) to 5 (high). The tool reads the four actions from the gap: eliminate, reduce, raise, create.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),chart=h('div'),res=h('div');
+  var act=function(r){var i=r[1],n=r[2];return n===i?['Keep','']:(n===0&&i>0)?['Eliminate','bad']:(i===0&&n>0)?['Create','good']:n<i?['Reduce','warn']:['Raise','good']};
+  function table(){rowTable(left,['Factor','Industry','New offer','Action'],st.r,function(r){var at=h('td');function f(){var a=act(r);at.innerHTML='';at.appendChild(h('span',{'class':'pill '+a[1],text:a[0]}))}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();draw()},'Factor')),h('td',{},sel([0,1,2,3,4,5],r[1],function(v){r[1]=+v;upd();f();draw()},'Industry score')),h('td',{},sel([0,1,2,3,4,5],r[2],function(v){r[2]=+v;upd();f();draw()},'New offer score')),at]},function(){st.r.push(['New factor',3,3])},'Add a factor',function(){table();draw()})}
+  function draw(){chart.innerHTML='';var n=st.r.length,W=460,H=260,L=36,Rr=14,S=svg(W,H),x=function(i){return n>1?L+(W-L-Rr)*i/(n-1):W/2},y=function(v){return 14+(H-70)*(1-v/5)};
+    S.appendChild(s('line',{x1:L,y1:y(0),x2:W-Rr,y2:y(0),'class':'ax'}));[0,5].forEach(function(v){S.appendChild(s('text',{x:L-6,y:y(v)+3,'text-anchor':'end','class':'lb'},v?'High':'Low'))});
+    [['mu',1],['acs',2]].forEach(function(p){var pts=st.r.map(function(r,i){return x(i)+','+y(r[p[1]])}).join(' ');S.appendChild(s('polyline',{points:pts,'class':p[0]==='acs'?'acs':'',fill:'none',stroke:p[0]==='mu'?'var(--steel)':'',style:p[0]==='mu'?'stroke-width:2;stroke-dasharray:5 4':''}))});
+    st.r.forEach(function(r,i){S.appendChild(s('circle',{cx:x(i),cy:y(r[2]),r:4,'class':'ac'}));var t=s('text',{x:x(i),y:H-40,'text-anchor':'end',transform:'rotate(-30 '+x(i)+' '+(H-40)+')'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]);S.appendChild(t)});
+    S.appendChild(s('text',{x:W-Rr,y:12,'text-anchor':'end','class':'lb'},'dashed: industry average | solid: new curve'));chart.appendChild(S);
+    var ch=st.r.filter(function(r){return r[1]!==r[2]}).length,big=st.r.filter(function(r){return Math.abs(r[1]-r[2])>=2}).length;res.innerHTML='';
+    res.appendChild(out([['Factors changed',ch+' of '+n],['Changed by 2 or more',String(big),big?'good':'warn']]));
+    res.appendChild(verdict(big<2?'The new curve is close to the industry curve. A real blue ocean usually shows a few bold moves, not many small ones, and a shape that is clearly different.':'The curve breaks from the industry pattern in '+big+' places. Check it has focus (a few factors), divergence from rivals, and a tagline you can say in one line. Then test whether rivals could copy it.',big<2?'warn':'good'))}
+  right.appendChild(chart);right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();draw()}});
+
+T2('fw-ten-tests',{name:'Score a draft strategy against the ten tests',
+init:function(){return {r:['Will it beat the market?','Does it tap a true source of advantage?','Is it granular about where to compete?','Does it put you ahead of trends?','Does it rest on privileged insights?','Does it embrace uncertainty?','Does it balance commitment and flexibility?','Is it contaminated by bias?','Is there conviction to act?','Has it been translated into an action plan?'].map(function(q,i){return [q,[1,0,0,1,0,0,1,1,1,1][i]===1?'Pass':'Partial','']})}},
+mount:function(b,st,upd){
+  b.appendChild(h('p',{'class':'hint',text:'Have someone who did not write the strategy score it: pass, partial or fail, with a one-line reason. For the bias test, pass means the draft is NOT contaminated by bias. The pre-filled scores are an invented example.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var p=st.r.filter(function(r){return r[1]==='Pass'}).length,pa=st.r.filter(function(r){return r[1]==='Partial'}).length,f=st.r.filter(function(r){return r[1]==='Fail'}).length;
+    res.appendChild(out([['Pass',String(p),'good'],['Partial',String(pa),'warn'],['Fail',String(f),f?'bad':'good']]));
+    st.r.forEach(function(r,i){if(r[1]!=='Pass')res.appendChild(verdict((i+1)+'. '+r[0]+' '+r[1].toLowerCase()+'. '+(r[2]||'Write what analysis or decision would fix it.'),r[1]==='Fail'?'bad':'warn'))});
+    res.appendChild(h('p',{'class':'hint',text:'Fix the fails before the board meeting, or state them openly as known gaps. Use the tests as a review, not as a template to write to.'}))}
+  var t=h('table'),tr=h('tr');['#','Test','Score','Reason'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+  st.r.forEach(function(r,i){var row=h('tr');[h('td',{text:String(i+1)}),h('td',{text:r[0]}),h('td',{},sel(['Pass','Partial','Fail'],r[1],function(v){r[1]=v;upd();calc()},'Score for test '+(i+1))),h('td',{},txtIn(r[2],function(v){r[2]=v;upd();calc()},'Reason'))].forEach(function(c){row.appendChild(c)});t.appendChild(row)});
+  holder.appendChild(t);calc()}});
+
+T2('fw-four-dx',{name:'Keep a compelling scoreboard',
+init:function(){return {start:60,target:30,weeks:12,lead:'Preventive work orders on the five worst assets, done',lag:'Breakdown hours a month',w:[[58,70],[55,80],[56,90],[52,100],[50,100]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Write the wildly important goal as from X to Y by when. Each week enter the lag measure (the result) and the lead measure (what the team did, as a percent of its commitment). If the lead measure is near 100 percent and the result is not moving, change the lead measure.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div'),ch=h('div'),holder=h('div',{'class':'scroll'});
+  left.appendChild(field('Lag measure',txtIn(st.lag,function(v){st.lag=v;upd()},'Lag measure')));
+  left.appendChild(h('div',{'class':'row'},field('From',numIn(st.start,function(v){st.start=v;upd();calc()},{label:'Start'})),field('To',numIn(st.target,function(v){st.target=v;upd();calc()},{label:'Target'})),field('Weeks to deadline',numIn(st.weeks,function(v){st.weeks=Math.max(2,Math.round(v));upd();calc()},{min:2,label:'Weeks'}))));
+  left.appendChild(field('Lead measure',txtIn(st.lead,function(v){st.lead=v;upd()},'Lead measure')));left.appendChild(holder);
+  function tab(){rowTable(holder,['Week','Result (lag)','Lead measure %'],st.w,function(r,i){return [h('td',{text:String(i+1)}),h('td',{},numIn(r[0],function(v){r[0]=v;upd();calc()},{label:'Result week '+(i+1)})),h('td',{},numIn(r[1],function(v){r[1]=v;upd();calc()},{min:0,max:100,label:'Lead week '+(i+1)}))]},function(){var l=st.w[st.w.length-1]||[st.start,100];st.w.push([l[0],l[1]])},'Add a week',function(){tab();calc()})}
+  function calc(){var n=st.w.length,last=n?st.w[n-1][0]:st.start,pace=st.start+(st.target-st.start)*Math.min(1,n/st.weeks),dir=st.target<st.start?-1:1,ahead=dir*(last-pace)>=0,prog=(last-st.start)/((st.target-st.start)||1),leadAvg=n?st.w.reduce(function(a,w){return a+w[1]},0)/n:0;
+    res.innerHTML='';res.appendChild(out([['Latest result',fmt(last,1)],['Where the pace line is',fmt(pace,1),ahead?'good':'bad'],['Progress to goal',fmt(clamp(prog,-1,2)*100,0)+'%'],['Lead measure, average',fmt(leadAvg,0)+'%']]));
+    var stuck=n>=3&&leadAvg>=90&&prog<0.5*Math.min(1,n/st.weeks);
+    res.appendChild(verdict(stuck?'The team is hitting its lead measure ('+fmt(leadAvg,0)+'%) but the result is behind the pace line. The lead measure probably does not predict the result. Look at where the result is actually coming from and choose a new one.':ahead?'On or ahead of the pace line. Keep the weekly commitments going.':'Behind the pace line. Look at last week\u2019s commitments: were they made, kept, and aimed at the right place?',stuck?'bad':ahead?'good':'warn'));
+    ch.innerHTML='';var S=svg(460,230),W=460,L=40,Rr=16,x=function(i){return L+(W-L-Rr)*i/st.weeks},lo=Math.min(st.start,st.target,last)-2,hi=Math.max(st.start,st.target,last)+2,y=function(v){return 16+150*(hi-v)/(hi-lo||1)};
+    S.appendChild(s('line',{x1:x(0),y1:y(st.start),x2:x(st.weeks),y2:y(st.target),'class':'gr',style:'stroke-dasharray:6 5;stroke:var(--steel)'}));
+    st.w.forEach(function(w,i){S.appendChild(s('rect',{x:x(i+1)-6,y:200-30*w[1]/100,width:12,height:30*w[1]/100,'class':'mu','fill-opacity':.5}))});
+    S.appendChild(s('polyline',{points:[[0,st.start]].concat(st.w.map(function(w,i){return [i+1,w[0]]})).map(function(p){return x(p[0])+','+y(p[1])}).join(' '),'class':'acs'}));
+    st.w.forEach(function(w,i){S.appendChild(s('circle',{cx:x(i+1),cy:y(w[0]),r:4,'class':'ac'}))});
+    S.appendChild(s('text',{x:x(0),y:222,'class':'lb'},'Week 0'));S.appendChild(s('text',{x:x(st.weeks),y:222,'text-anchor':'end','class':'lb'},'Week '+st.weeks));S.appendChild(s('text',{x:W-Rr,y:12,'text-anchor':'end','class':'lb'},'dashed: pace line | line: result | bars: lead measure'));
+    ch.appendChild(S)}
+  right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);tab();calc()}});
+
+T2('fw-execution-myths',{name:'Test priority agreement',
+init:function(){return {m:[['Cut cost','Safety','Delivery'],['Safety','Cut cost','New grade launch'],['Delivery','Digital rollout','Cut cost'],['Cut cost','Safety','Delivery'],['Quality','Safety','Cut cost']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Ask managers two levels down to name the company\u2019s top three priorities, without a prompt. Enter their answers using the same wording for the same priority. If the answers differ, the problem is understanding, not tracking.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var cnt={},n=st.m.length;st.m.forEach(function(m){var seen={};m.forEach(function(p){var k=p.trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;cnt[k]=(cnt[k]||0)+1}})});
+    var ks=Object.keys(cnt).sort(function(a,b2){return cnt[b2]-cnt[a]}),top3=ks.slice(0,3).reduce(function(a,k){return a+cnt[k]},0),ag=n?top3/(3*n)*100:0;
+    res.appendChild(out([['Managers asked',String(n)],['Different priorities named',String(ks.length),ks.length>5?'bad':'warn'],['Agreement on the top three',fmt(ag,0)+'%',ag>=80?'good':ag>=50?'warn':'bad']]));
+    var S=svg(460,20+ks.slice(0,8).length*26);ks.slice(0,8).forEach(function(k,i){var y=8+i*26;S.appendChild(s('text',{x:150,y:y+14,'text-anchor':'end'},k.length>22?k.slice(0,21)+'\u2026':k));S.appendChild(s('rect',{x:158,y:y,width:Math.max(2,250*cnt[k]/n),height:18,'class':i<3?'gd':'mu'}));S.appendChild(s('text',{x:158+250*cnt[k]/n+6,y:y+14,'class':'lb'},cnt[k]+' of '+n))});res.appendChild(S);
+    res.appendChild(verdict(ag>=80?'Managers largely name the same priorities. Look next at handoffs between units and whether resources moved last year.':'Managers name different priorities. Fix understanding first: cut the list to a few named priorities before buying another tracking tool.',ag>=80?'good':'warn'))}
+  function tab(){rowTable(holder,['Manager','Priority 1','Priority 2','Priority 3'],st.m,function(m,i){return [h('td',{text:'Manager '+(i+1)}),h('td',{},txtIn(m[0],function(v){m[0]=v;upd();calc()},'Priority 1')),h('td',{},txtIn(m[1],function(v){m[1]=v;upd();calc()},'Priority 2')),h('td',{},txtIn(m[2],function(v){m[2]=v;upd();calc()},'Priority 3'))]},function(){st.m.push(['','',''])},'Add a manager',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-vsm',{name:'Lead time and process cycle efficiency',
+init:function(){return {r:[['Slitting',0.5,2.0],['Tube mill',0.8,3.0],['Cut and face',0.3,1.5],['Hydrotest',0.4,2.5],['Inspection',0.3,1.0],['Bundling',0.2,1.0]],tk:8}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'For one product family, enter the value-adding time at each step and the time the work waits before it (inventory days, in elapsed days). Value-added time is converted from hours. Use mapped, counted numbers, not estimates.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),res=h('div'),ch=h('div');
+  function table(){rowTable(left,['Step','Value-added time (hours)','Wait before it (days)'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();calc()},'Step')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Value-added hours'})),h('td',{},numIn(r[2],function(v){r[2]=Math.max(0,v);upd();calc()},{min:0,label:'Wait days'}))]},function(){st.r.push(['New step',0.5,1])},'Add a step',function(){table();calc()});
+    left.appendChild(h('div',{'class':'row'},field('Hours in a working day',numIn(st.tk,function(v){st.tk=Math.max(1,v);upd();calc()},{min:1,label:'Hours per day'}))))}
+  function calc(){var va=st.r.reduce(function(a,r){return a+r[1]},0),wd=st.r.reduce(function(a,r){return a+r[2]},0),lt=wd*st.tk+va,pce=lt?va/lt*100:0;
+    res.innerHTML='';res.appendChild(out([['Lead time',fmt(wd+va/st.tk,1)+' days'],['Value-added time',fmt(va,1)+' h'],['Process cycle efficiency',fmt(pce,1)+'%',pce<10?'bad':'warn']]));
+    var big=st.r.slice().sort(function(a,b2){return b2[2]-a[2]})[0];
+    res.appendChild(verdict(big?'Most of the lead time is waiting, not working. The longest wait is before '+big[0]+' ('+fmt(big[2],1)+' days). Ask why the work sits there: batch size, changeover, schedule or a bottleneck downstream.':'',pce<10?'warn':''));
+    ch.innerHTML='';var S=svg(460,40+st.r.length*34),W=250,x0=120,mx=Math.max.apply(null,st.r.map(function(r){return r[2]*st.tk+r[1]}).concat([1]));
+    st.r.forEach(function(r,i){var y=10+i*34,w1=W*r[2]*st.tk/mx,w2=W*r[1]/mx;S.appendChild(s('text',{x:x0-8,y:y+15,'text-anchor':'end'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]));S.appendChild(s('rect',{x:x0,y:y,width:Math.max(1,w1),height:22,'class':'wn'}));S.appendChild(s('rect',{x:x0+w1,y:y,width:Math.max(2,w2),height:22,'class':'gd'}))});
+    S.appendChild(s('text',{x:x0,y:34*st.r.length+26,'class':'lb'},'amber: waiting | green: value-added time'));ch.appendChild(S)}
+  right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();calc()}});
+
+T2('fw-dmaic',{name:'Convert defects to DPMO and sigma level',
+init:function(){return {d:310,u:5000,o:4}},
+mount:function(b,st,upd){
+  b.appendChild(sample());var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div');
+  [['Defects found','d'],['Units checked','u'],['Defect opportunities per unit','o']].forEach(function(f){left.appendChild(h('div',{style:'margin:0 0 10px'},field(f[0],numIn(st[f[1]],function(v){st[f[1]]=Math.max(0,v);upd();calc()},{min:0,label:f[0]}))))});
+  left.appendChild(h('p',{'class':'hint',text:'An opportunity is a distinct way the unit could be wrong that you actually check. Count them the same way every time, or the number cannot be compared. The sigma level uses the common 1.5 sigma shift convention and the standard approximation formula; for baselines in a charter, check it against your own tables.'}));
+  function calc(){var dpmo=(st.u&&st.o)?st.d/(st.u*st.o)*1e6:0,sg=dpmo>0&&dpmo<1e6?0.8406+Math.sqrt(29.37-2.221*Math.log(dpmo)):NaN,dpu=st.u?st.d/st.u:0,y=Math.exp(-dpu)*100;
+    res.innerHTML='';res.appendChild(out([['DPMO',fmt(dpmo)],['Sigma level (short term)',isFinite(sg)?fmt(sg,2):'-'],['Defects per unit',fmt(dpu,3)],['First-pass yield (Poisson)',fmt(y,1)+'%']]));
+    res.appendChild(verdict('This is the Measure baseline. Before relying on it, check the measurement system (gauge R and R). The number only matters if finance agrees what each defect costs.',''))}
+  right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-kraljic',{name:'Place purchase categories on the matrix',
+init:function(){return {r:[['Coil and plate',9,6],['Alloy additives',6,9],['Refractory',7,8],['Office supplies',1,2],['Electricity',8,4],['Safety consumables',3,2]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Score each category 1 to 10 on profit impact (spend, effect on quality and cost) and on supply risk (few suppliers, long lead time, no substitutes). The cut-off between low and high is 5.5. Then set a strategy for each quadrant.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),chart=h('div'),res=h('div');
+  var Q=function(r){var hi=r[1]>5.5,rk=r[2]>5.5;return hi?(rk?['Strategic','Partner and plan jointly']:['Leverage','Use buying power and bid']):(rk?['Bottleneck','Secure supply, find alternatives']:['Non-critical','Simplify and automate buying'])};
+  function table(){rowTable(left,['Category','Profit impact','Supply risk','Quadrant'],st.r,function(r){var qt=h('td');function f(){qt.innerHTML='';qt.appendChild(h('span',{'class':'pill',text:Q(r)[0]}))}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();draw()},'Category')),h('td',{},sel([1,2,3,4,5,6,7,8,9,10],r[1],function(v){r[1]=+v;upd();f();draw()},'Profit impact')),h('td',{},sel([1,2,3,4,5,6,7,8,9,10],r[2],function(v){r[2]=+v;upd();f();draw()},'Supply risk')),qt]},function(){st.r.push(['New category',5,5])},'Add a category',function(){table();draw()})}
+  function draw(){chart.innerHTML='';var S=svg(380,340),L=40,T0=14,W=330,H=270,x=function(v){return L+W*v/10.5},y=function(v){return T0+H*(1-v/10.5)};
+    S.appendChild(s('rect',{x:L,y:T0,width:W,height:H,'class':'ax'}));S.appendChild(s('line',{x1:x(5.5),y1:T0,x2:x(5.5),y2:T0+H,'class':'gr'}));S.appendChild(s('line',{x1:L,y1:y(5.5),x2:L+W,y2:y(5.5),'class':'gr'}));
+    [['Bottleneck',L+6,T0+14],['Strategic',L+W-6,T0+14,'end'],['Non-critical',L+6,T0+H-8],['Leverage',L+W-6,T0+H-8,'end']].forEach(function(q){S.appendChild(s('text',{x:q[1],y:q[2],'class':'lb','text-anchor':q[3]||'start'},q[0]))});
+    st.r.forEach(function(r){S.appendChild(s('circle',{cx:x(r[1]),cy:y(r[2]),r:6,'class':'ac'}));S.appendChild(s('text',{x:x(r[1]),y:y(r[2])-9,'text-anchor':'middle'},r[0].length>14?r[0].slice(0,13)+'\u2026':r[0]))});
+    S.appendChild(s('text',{x:L+W/2,y:T0+H+24,'text-anchor':'middle'},'Profit impact (low to high)'));S.appendChild(s('text',{x:12,y:T0+H/2,'text-anchor':'middle',transform:'rotate(-90 12 '+(T0+H/2)+')'},'Supply risk'));chart.appendChild(S);
+    res.innerHTML='';['Strategic','Leverage','Bottleneck','Non-critical'].forEach(function(q){var items=st.r.filter(function(r){return Q(r)[0]===q});if(items.length)res.appendChild(verdict(q+': '+items.map(function(r){return r[0]}).join(', ')+'. Strategy: '+Q(items[0])[1]+'.',''))})}
+  right.appendChild(chart);right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();draw()}});
+
+T2('fw-kotter',{name:'Check for skipped steps',
+init:function(){return {s:['Done','Done','Partial','Not started','Not started','Done','Not started','Not started']}},
+mount:function(b,st,upd){
+  var N=['Create a sense of urgency','Build a guiding coalition','Form a strategic vision','Enlist a volunteer army','Enable action by removing barriers','Generate short-term wins','Sustain acceleration','Institute change'];
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Mark where your change stands on each step. The tool flags a later step marked done while an earlier one is not, which is the usual way big changes stall.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var gaps=[];st.s.forEach(function(v,i){if(v==='Done'){for(var k=0;k<i;k++)if(st.s[k]!=='Done'&&gaps.indexOf(k)<0)gaps.push(k)}});
+    var done=st.s.filter(function(x){return x==='Done'}).length;res.appendChild(out([['Steps done',done+' of 8'],['Earlier steps skipped',String(gaps.length),gaps.length?'bad':'good']]));
+    gaps.sort().forEach(function(k){res.appendChild(verdict('Step '+(k+1)+', '+N[k].toLowerCase()+', is '+st.s[k].toLowerCase()+' while a later step is marked done. Go back to it before pushing on.','bad'))});
+    if(!gaps.length)res.appendChild(verdict('No later step is done ahead of an earlier one. Keep pushing after the first wins and do not declare victory early.','good'))}
+  var t=h('table');N.forEach(function(n,i){var row=h('tr');row.appendChild(h('td',{text:(i+1)+'. '+n}));row.appendChild(h('td',{},sel(['Not started','Partial','Done'],st.s[i],function(v){st.s[i]=v;upd();calc()},n)));t.appendChild(row)});holder.appendChild(t);calc()}});
+
+T2('fw-lewin',{name:'Draw the force field',
+init:function(){return {goal:'Move from visual inspection to camera inspection',d:[['Customer complaints on surface defects',4],['Camera system is available',3],['Plant manager backing',4]],r:[['Operators trust their own eyes',4],['Fear the camera will blame crews',5],['No time to learn during runs',3]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(field('Change',txtIn(st.goal,function(v){st.goal=v;upd()},'Change')));
+  b.appendChild(h('p',{'class':'hint',text:'Rate each force 1 (weak) to 5 (strong). Reducing the strongest restraining force usually works better than pushing harder on the driving ones.'}));
+  var cols=h('div',{'class':'cols'}),L=h('div',{'class':'scroll'}),R=h('div'),res=h('div'),ch=h('div');
+  function tabs(){L.innerHTML='';var a=h('div'),c=h('div');L.appendChild(h('h5',{text:'Driving forces (for the change)',style:'margin:10px 0 0;color:var(--accent);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase'}));L.appendChild(a);L.appendChild(h('h5',{text:'Restraining forces (against)',style:'margin:14px 0 0;color:var(--accent);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase'}));L.appendChild(c);
+    [[a,st.d,'driver'],[c,st.r,'restraint']].forEach(function(g){rowTable(g[0],['Force','Strength'],g[1],function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();calc()},'Force')),h('td',{},sel([1,2,3,4,5],r[1],function(v){r[1]=+v;upd();calc()},'Strength'))]},function(){g[1].push(['New force',3])},'Add a force',function(){tabs();calc()})})}
+  function calc(){var sd=st.d.reduce(function(a,r){return a+r[1]},0),sr=st.r.reduce(function(a,r){return a+r[1]},0),top=st.r.slice().sort(function(a,b2){return b2[1]-a[1]})[0];
+    res.innerHTML='';res.appendChild(out([['Driving, total',String(sd),'good'],['Restraining, total',String(sr),'bad']]));
+    if(top)res.appendChild(verdict('Strongest restraint: '+top[0]+' ('+top[1]+'). Plan how to reduce it first, with the people affected, rather than adding pressure.','warn'));
+    ch.innerHTML='';var rows=st.d.map(function(r){return [r,1]}).concat(st.r.map(function(r){return [r,-1]})),S=svg(640,20+Math.max(st.d.length,st.r.length)*30);
+    st.d.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:315-r[1]*30,y:y,width:r[1]*30,height:20,'class':'gd'}));S.appendChild(s('text',{x:315-r[1]*30-4,y:y+14,'text-anchor':'end','class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
+    st.r.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:325,y:y,width:r[1]*30,height:20,'class':'bd'}));S.appendChild(s('text',{x:325+r[1]*30+4,y:y+14,'class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
+    S.appendChild(s('line',{x1:320,x2:320,y1:0,y2:20+Math.max(st.d.length,st.r.length)*30,'class':'ax'}));ch.appendChild(S)}
+  R.appendChild(res);R.appendChild(ch);cols.appendChild(L);cols.appendChild(R);b.appendChild(cols);tabs();calc()}});
+
+T2('fw-value-capture',{name:'Track value from target to the P&L',
+init:function(){return {r:[['Scrap reduction',3.0,2.6,1.8,1.2],['Energy per tonne',2.0,1.5,1.0,0.4],['Procurement savings',4.0,3.5,3.0,2.2],['Maintenance planning',1.5,1.0,0.5,0]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Annual value in your currency units (for example $ million). Track each initiative through the stages: target, identified plan approved, delivered in operations, and visible in the P&L signed off by finance.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div'),ch=h('div');b.appendChild(holder);b.appendChild(res);b.appendChild(ch);
+  function calc(){var S=[0,1,2,3,4].map(function(k){return k?st.r.reduce(function(a,r){return a+r[k]},0):0});S.shift();var tg=S[0];
+    res.innerHTML='';res.appendChild(out([['Target',fmt(S[0],1)],['Approved plan',fmt(S[1],1)],['Delivered',fmt(S[2],1)],['In the P&L',fmt(S[3],1),S[3]<S[0]*.6?'bad':'warn'],['Kept from target',fmt(tg?S[3]/tg*100:0,0)+'%']]));
+    var L=[['target and approved plan',S[0]-S[1]],['approved plan and delivered',S[1]-S[2]],['delivered and the P&L',S[2]-S[3]]].sort(function(a,b2){return b2[1]-a[1]})[0];
+    res.appendChild(verdict('The biggest leak is between '+L[0]+': '+fmt(L[1],1)+'. Ask what happens to value at that handoff, and who owns it.','warn'));
+    ch.innerHTML='';var W=460,sv=svg(W,150),mx=Math.max.apply(null,S.concat([1]));['Target','Approved plan','Delivered','In the P&L'].forEach(function(n,i){var y=8+i*34;sv.appendChild(s('text',{x:112,y:y+15,'text-anchor':'end'},n));sv.appendChild(s('rect',{x:120,y:y,width:Math.max(1,300*S[i]/mx),height:22,'class':i===3?'gd':'mu'}));sv.appendChild(s('text',{x:120+300*S[i]/mx+6,y:y+15,'class':'lb'},fmt(S[i],1)))});ch.appendChild(sv)}
+  function tab(){rowTable(holder,['Initiative','Target','Approved plan','Delivered','In the P&L'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Initiative'))].concat([1,2,3,4].map(function(k){return h('td',{},numIn(r[k],function(v){r[k]=Math.max(0,v);upd();calc()},{min:0,label:['','Target','Approved plan','Delivered','In the P&L'][k]}))}))},function(){st.r.push(['New initiative',1,1,0,0])},'Add an initiative',function(){tab();calc()})}
+  tab();calc()}});
+
 /* ---------- worksheet from steps ---------- */
 function worksheet(art,id,count){
   var steps=[].slice.call(art.querySelectorAll('ol.steps li')),r=rec(id);if(!steps.length)return null;
