@@ -99,8 +99,8 @@ rel: twi-job-instruction standardized-work visual-work-instructions
 learn: std
 ref: twi dinero
 
-## time-studies | Time Studies | 81 | 6 | Technique | 2
-alt: Time study; Work measurement
+## time-studies | Time Studies | 81,82 | 6 | Technique | 2
+alt: Time study; Work measurement; Stopwatch Time Study; Stopwatch study; Direct time study
 short: The measurement of the time taken to do work elements, used to set standards, balance work and find improvements.
 detail: Time studies break a job into elements, observe each several times and record times. Methods include stopwatch study, video analysis and predetermined time systems. Rating, allowance and sampling decisions affect the results. Lean practice uses time studies mainly to improve work and balance lines, and not only for incentive or labour cost standards.
 purpose: To provide reliable time data.
@@ -111,27 +111,10 @@ example: A 14-element assembly is timed over 10 cycles by two observers.
 benefits: Sound basis for decisions.
 limits: People behave differently when watched.
 mistakes: Timing without explaining; Using a single cycle
-rel: stopwatch-time-study standard-time-calculation work-element-analysis process-observation
+rel: standard-time-calculation work-element-analysis process-observation
 learn: std
 ref: dennis montgomery
-
-## stopwatch-time-study | Stopwatch Time Study | 82 | 6 | Technique | 2
-alt: Stopwatch study; Direct time study
-short: A time study in which an observer times each work element with a stopwatch or timer over repeated cycles.
-detail: The observer uses a form to record element times for a number of cycles, notes unusual events, and computes averages. Continuous or snapback timing may be used. Operators should know about and accept the study.
-purpose: To measure element times directly.
-how: Observe 10 or more cycles and record.
-when: Repetitive work.
-apply: Prepare form; Define elements; Time; Remove outliers with reasons; Average
-example: Element times for a 'load part' step are 6.2, 6.0, 6.5, 6.1, 6.3 s.
-formula: Mean element time = Sum of observations / Number of observations
-worked: Sum 31.1 over 5. // 6.22 s.
-benefits: Direct and clear.
-limits: Observer effect.
-mistakes: Poor element definition
-rel: time-studies work-element-analysis standard-time-calculation
-learn: std
-ref: dennis montgomery
+note: Also listed as Stopwatch Time Study in the original catalog; merged here because it is the same concept.
 
 ## work-element-analysis | Work Element Analysis | 83 | 6 | Technique | 2
 alt: Work element breakdown; Element breakdown
@@ -231,7 +214,7 @@ worked: 50 x 1.10 = 55 s. // 55 x 1.12 = 61.6 s.
 benefits: Consistent basis.
 limits: Rating is judgement.
 mistakes: Using pace of the fastest
-rel: time-studies stopwatch-time-study production-capacity-sheet labor-productivity
+rel: time-studies production-capacity-sheet labor-productivity
 learn: std
 ref: montgomery dennis
 
@@ -341,5 +324,5 @@ example: Fetching bins moved to a handler.
 benefits: Stable cycle.
 limits: Needs support staff.
 mistakes: Leaving the tasks with operators
-rel: standardized-work withdrawal-loop point-of-use-delivery
+rel: standardized-work material-handling-route point-of-use-delivery
 ref: lex:out-of-cycle-work lexicon

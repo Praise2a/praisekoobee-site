@@ -485,8 +485,8 @@ mistakes: Long papers
 rel: chief-engineer-system customer-gemba lppd
 ref: ward lexicon
 
-## concurrent-engineering | Concurrent Engineering | 302 | 15 | Method | 15
-alt: Simultaneous engineering
+## concurrent-engineering | Concurrent Engineering | 302,303 | 15 | Method | 15
+alt: Simultaneous engineering; Concurrent and Continuous Flow; Development flow
 short: Developing product and process at the same time with cross-functional teams, so that production issues are found early.
 detail: Functions overlap their work and exchange information early.
 purpose: To cut time.
@@ -499,22 +499,7 @@ limits: Risk of rework.
 mistakes: Poor communication
 rel: set-based-concurrent-engineering cross-functional-teams lppd
 ref: ward
-
-## concurrent-continuous-flow | Concurrent and Continuous Flow | 303 | 15 | Principle | 3
-alt: Development flow
-short: Letting development tasks overlap and move in small batches through the team, instead of in large phases handed off between functions.
-detail: Sources use this phrase loosely for flow in product development. Definitions vary.
-purpose: To speed development.
-how: Small batches.
-when: Development.
-apply: Break work; Overlap
-example: Weekly releases.
-benefits: Speed.
-limits: Needs coordination.
-mistakes: Big handoffs
-rel: concurrent-engineering rapid-learning-cycles lppd
-ref: ward
-note: This term is used loosely in the literature. The description here is general and should be checked against the source Praise has in mind.
+note: Also listed as Concurrent and Continuous Flow in the original catalog; merged here because it is the same concept.
 
 ## cross-functional-teams | Cross-Functional Teams | 304 | 15 | Practice | 12
 alt: 

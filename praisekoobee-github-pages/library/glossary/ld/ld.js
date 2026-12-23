@@ -146,6 +146,7 @@ function loadDetail(c,cb){
   var s=document.createElement('script'); s.src=LD.base+'ld-d'+(c.cat<10?'0':'')+c.cat+'.js?v='+LD.ver; s.onload=cb; s.onerror=function(){ app.innerHTML='<div class="gl-empty" role="alert">The full entry could not be loaded. Check your connection and <a href="">reload</a>.</div>' }; document.head.appendChild(s);
 }
 function renderTerm(id){
+  if(LD.redir&&LD.redir[id]){ location.replace('#/term/'+LD.redir[id]); return; }
   var c=BYID[id];
   if(!c){ app.innerHTML='<div class="gl-empty" role="status"><b>That term is not in the glossary.</b><p><a class="gl-btn" href="#/">Back to the A to Z index</a></p></div>'; return }
   document.title=c.n+' | Lean Glossary | Praise Koobee';

@@ -46,7 +46,7 @@ example: A line operator places the withdrawal card of an empty bin in a box. Th
 benefits: Controls movement.
 limits: Depends on route discipline.
 mistakes: Moving without a card
-rel: kanban production-kanban withdrawal-loop paced-withdrawal
+rel: kanban production-kanban material-handling-route paced-withdrawal
 learn: pull
 ref: monden lexicon
 
@@ -98,7 +98,7 @@ worked: 3 kanbans x 40 pieces. // 120 pieces maximum.
 benefits: Controls stock and simplifies scheduling.
 limits: It still holds inventory.
 mistakes: Overstocking; No visible minimum
-rel: kanban production-kanban withdrawal-kanban supermarket-replenishment fill-up-system sequential-pull
+rel: kanban production-kanban withdrawal-kanban fill-up-system sequential-pull
 learn: pull
 play: floor
 ref: rothershook lexicon lex:supermarket
@@ -218,7 +218,7 @@ example: A 30-minute loop takes empty bins from the line to the supermarket and 
 benefits: Clear responsibility.
 limits: Many loops add complexity.
 mistakes: Loops without owners
-rel: withdrawal-loop supermarket kanban fill-up-system milk-runs
+rel: material-handling-route supermarket kanban fill-up-system milk-runs
 learn: pull
 ref: lexicon rothershook
 
@@ -313,11 +313,11 @@ example: Painted frames leave for an external paint shop in sets of ten and ten 
 benefits: Preserves flow.
 limits: Needs discipline on sequence.
 mistakes: Letting the count drift
-rel: fifo-lanes supermarket withdrawal-loop isolated-islands
+rel: fifo-lanes supermarket material-handling-route isolated-islands
 ref: lex:tsurube-system lexicon
 
-## fill-up-system | Fill-Up System | 320 | 4 | Technique | 14
-alt: Fill-up; Replenishment to level
+## fill-up-system | Fill-Up System | 221,320 | 4 | Technique | 14
+alt: Fill-up; Replenishment to level; Supermarket Replenishment; Supermarket refill
 short: A pull system in which the supplying process produces only enough to replace, or fill up, what the customer process withdrew.
 detail: The Lean Lexicon describes a fill-up system as one in which preceding processes produce just enough to replace what following processes withdrew. It works with kanban and supermarkets.
 purpose: To keep stock at a fixed level.
@@ -330,6 +330,7 @@ limits: Needs level discipline.
 mistakes: Filling above level
 rel: kanban supermarket pull-production replenishment-loops
 ref: lex:fill-up-system lexicon
+note: Also listed as Supermarket Replenishment in the original catalog; merged here because it is the same concept.
 
 ## finished-goods-inventory | Finished Goods Inventory | 321 | 4 | Manufacturing Concept | 13
 alt: Finished goods; FG inventory
@@ -393,21 +394,6 @@ benefits: Smooth loading.
 limits: Space.
 mistakes: Using it as storage
 rel: finished-goods-inventory cross-docking paced-withdrawal
-ref: lexicon
-
-## withdrawal-loop | Withdrawal Loop | 332 | 4 | Manufacturing Concept | 14
-alt: Withdrawal route
-short: The route and routine by which a material handler collects withdrawal signals and delivers material to the using process.
-detail: A withdrawal loop is the customer side of replenishment, a regular route with fixed timing.
-purpose: To move material at a pace.
-how: Handler follows a standard route.
-when: Delivery design.
-apply: Plan route; Set interval; Document
-example: A handler circulates every 20 minutes.
-benefits: Predictable.
-limits: Route time.
-mistakes: Ad hoc moves
-rel: withdrawal-kanban paced-withdrawal replenishment-loops milk-runs
 ref: lexicon
 
 ## replenishment-lead-time | Replenishment Lead Time | 333 | 4 | Metric | 13

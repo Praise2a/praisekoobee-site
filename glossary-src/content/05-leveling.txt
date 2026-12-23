@@ -163,7 +163,7 @@ example: Two shifts in peak weeks and one in low weeks, with the cell able to ru
 benefits: Stable cost.
 limits: Needs cross-training.
 mistakes: Using overtime as the plan
-rel: level-loading flexible-manpower flexible-manpower workload-leveling
+rel: level-loading flexible-manpower workload-leveling
 ref: hopp lexicon
 
 ## build-to-order | Build-to-Order | 254 | 5 | Manufacturing Concept | 15
@@ -193,7 +193,7 @@ example: A 20-minute route delivers cards to four cells and returns finished bin
 benefits: Rhythm and visibility.
 limits: Needs a dedicated handler.
 mistakes: Skipping rounds
-rel: heijunka-box pitch withdrawal-loop milk-runs
+rel: heijunka-box pitch material-handling-route milk-runs
 ref: lex:paced-withdrawal lexicon
 
 ## production-control | Production Control | 272 | 5 | Management System | 12

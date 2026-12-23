@@ -223,7 +223,7 @@ example: Small parts are delivered every 30 minutes to flow racks on an assembly
 benefits: Higher time spent on value-adding work.
 limits: Requires handlers and routes.
 mistakes: Overstocking at the line; Changing the route often
-rel: point-of-use-storage withdrawal-loop material-presentation pfep
+rel: point-of-use-storage material-handling-route material-presentation pfep
 ref: lexicon
 
 + material-presentation
@@ -238,20 +238,6 @@ limits: Needs checking when parts change.
 mistakes: Mixing parts in a bin; Using supplier packaging as presentation
 rel: point-of-use-delivery point-of-use-storage 5s work-element-analysis
 ref: lexicon
-
-+ supermarket-replenishment
-detail: Supermarket replenishment is the routine by which a supermarket is refilled from its supplying process or supplier, on signal, to its set level. The routine includes who collects the signals, how often, and the route. It is the supply side of a supermarket pull system, and its reliability sets the stock needed.
-purpose: To keep the supermarket at the right level.
-how: Signals are collected at set times and the supply process or supplier refills the items.
-when: Where supermarkets are used.
-apply: Define the signals; Fix the times; Define the route; Standardise the work; Track shortages
-example: A handler collects cards each hour and refills the shelves from the machining cell, and shortages are recorded on a board.
-benefits: Predictable refill.
-limits: Depends on discipline.
-mistakes: Refilling above the level; Skipping rounds
-rel: supermarket production-kanban withdrawal-loop fill-up-system
-learn: pull
-ref: rotherharris
 
 + inventory-reduction
 detail: Inventory reduction in lean means lowering stock by removing the reasons it was needed, such as long changeovers, unreliable equipment, long lead times and variation, and not by cutting it by order. Lowering stock without fixing the cause leads to stockouts. A useful approach is to cut stock in steps and respond to each problem exposed, like lowering water to see the rocks.
@@ -345,7 +331,7 @@ example: A 20 minute loop delivers parts to four cells and returns empty contain
 benefits: Reliable supply and less operator walking.
 limits: Needs discipline and stable demand.
 mistakes: Letting the route grow; No standard work for the handler
-rel: withdrawal-loop point-of-use-delivery out-of-cycle-work team-leader
+rel: point-of-use-delivery out-of-cycle-work team-leader
 ref: lexicon
 
 + demand-amplification

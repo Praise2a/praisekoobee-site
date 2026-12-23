@@ -29,11 +29,6 @@ detail: Shipping stock is the finished product staged for shipping, in a defined
 example: A dispatch yard has one lane for each daily truck route, each marked with the number of pallets it holds, and loading starts from the lane that is full.
 purpose: To hold completed product ready for the carrier within a limit.
 
-+ withdrawal-loop
-detail: A withdrawal loop is the customer side of a replenishment system: a regular route and timing by which a handler collects withdrawal signals from the point of use and brings material back. The loop time sets how often a signal is answered, so it sets the stock needed at the point of use. A short, fixed loop keeps stock small and lets a delay be seen at once.
-example: A handler circulates through four cells every 20 minutes, collecting empty bins and cards, and returns with full bins from the supermarket.
-purpose: To keep a regular, predictable supply to the point of use.
-
 + replenishment-lead-time
 detail: Replenishment lead time is the elapsed time from the moment a replenishment signal is sent until the replacement material is ready at the point of use. It includes waiting for the signal to be collected, the time to make or pick the item, transport and delivery. It sets the quantity that must be held to cover use during the wait, so cutting it cuts stock directly.
 example: A bin of brackets takes four hours from the signal being collected to the full bin returning, and the point of use holds enough to cover about five hours of use.
@@ -156,11 +151,6 @@ example: A pipe mill's finishing line accepted 1,920 pipes over two 8-hour shift
 + rework-rate
 purpose: To show the share of work done twice.
 
-+ supermarket-replenishment
-example: A handler collects cards every hour and refills the shelves from the machining cell, and shortages are written on a board by the cell leader.
-benefits: A predictable refill with a visible stock limit.
-limits: Depends on discipline to keep the route and the levels.
-
 + material-handling-optimization
 example: Moving a staging area next to the line cuts two forklift moves per pallet and about 60 metres of travel per load.
 benefits: Less travel, damage and handling cost.
@@ -273,10 +263,6 @@ limits: Needs time, space and a skilled facilitator.
 + concept-paper
 detail: A concept paper is a short document, written by the chief engineer, that states the product concept, the customer, key targets and the approach. It is the team's reference for decisions throughout development. The Lean Enterprise Institute describes it as a way to align a development team. It is brief, and is written after study of customers at the gemba.
 example: A chief engineer writes a five-page concept for a new pump, listing the customer, the target cost, efficiency and size, and the main design choices, and the team uses it to settle disputes.
-
-+ concurrent-continuous-flow
-detail: This phrase is used loosely for flow in product development: letting tasks overlap and move in small batches through the team, instead of large phases handed from one function to the next. Authors define it differently, so the description here is general, and the source in use should be checked.
-example: A design team releases preliminary dimensions in weekly batches to tooling, who start work early, instead of waiting for a full release at the end of the design phase.
 
 + customer-gemba
 detail: Customer gemba means visiting the place where the customer uses the product to understand real needs, instead of relying only on surveys. Engineers observe how the product is installed, used and maintained, and note problems the customer may not report. The findings go into the concept paper and design targets.

@@ -78,16 +78,6 @@ limits: Level depends on the pattern of orders.
 mistakes: Using the area for overflow; No limits
 ref: lexicon
 
-+ withdrawal-loop
-purpose: To get material to the point of use on a fixed, predictable rhythm.
-how: A handler follows a defined route at set times, takes signals and delivers.
-when: Where many parts are supplied to a line from a store.
-apply: Define route and time; List the stops; Standardise the handler's work; Measure the loop time; Review
-benefits: Predictable supply and small stock at the line.
-limits: Needs discipline to keep the time.
-mistakes: Changing the route; Overloading the handler
-ref: lexicon
-
 + sequential-pull
 purpose: To supply many variants in the order used without holding stock of each.
 how: The downstream schedule is sent to the upstream process, which builds in that order.

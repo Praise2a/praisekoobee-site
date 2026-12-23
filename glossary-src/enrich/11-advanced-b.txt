@@ -134,18 +134,8 @@ example: Tooling design starts while the product design is 70 percent complete, 
 benefits: Shorter schedule and fewer late changes.
 limits: Needs good communication. Preliminary data can cause rework if it changes.
 mistakes: Starting without shared information; No decision rule for conflicts
-rel: cross-functional-teams set-based-concurrent-engineering lppd concurrent-continuous-flow
+rel: cross-functional-teams set-based-concurrent-engineering lppd
 ref: ward
-
-+ concurrent-continuous-flow
-purpose: To move development work along without large handoffs.
-how: Tasks overlap, work moves in small batches, and decisions are made as information becomes available.
-when: In development programmes with long delays between functions.
-apply: Map the handoffs; Cut batch size; Overlap tasks; Limit work in progress; Review flow
-benefits: Shorter development time.
-limits: The term is used loosely, so its meaning here should be checked against the source being used.
-mistakes: Overlap without communication
-rel: concurrent-engineering design-for-flow wip-control lppd
 
 + cross-functional-teams
 purpose: To bring all needed skills to a problem or product together.

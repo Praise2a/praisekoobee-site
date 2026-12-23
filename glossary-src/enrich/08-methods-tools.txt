@@ -20,23 +20,7 @@ example: Timing a bearing press-fit in 30 cycles gives an average element time o
 benefits: Data for balancing and capacity.
 limits: Observer effect, rating judgement and a changing method.
 mistakes: Timing an unstable method; Timing too few cycles; Hiding the study from operators
-rel: stopwatch-time-study work-element-analysis standard-time-calculation takt-time
-learn: std
-ref: lexicon
-
-+ stopwatch-time-study
-detail: A stopwatch time study measures the elements of a task by continuous or snapback timing, recording the time of each element in several cycles. The observer notes irregular events and unusual conditions. In lean practice the aim is a repeatable standard and not an exact measure, and the study is carried out with the operator's agreement. Video can reduce errors and let the operator review the result.
-purpose: To find how long each element of the job takes.
-how: The observer times each element for the cycle, repeats it, and calculates the mean and the range.
-when: When a method is stable and a time is needed.
-apply: Prepare an element list; Explain to the operator; Time cycles; Record irregulars; Calculate means; Review with the operator
-formula: Mean element time = Sum of observed times / Number of observations
-worked: Observed 13.8, 14.5, 14.0, 14.4, 14.3 s. // Sum = 71.0, mean = 71.0 / 5 = 14.2 s.
-example: A packing element timed over five cycles has a mean of 14.2 s.
-benefits: Simple and direct.
-limits: Needs care with rating and sample size.
-mistakes: Timing from memory; Using the fastest cycle; Not noting irregular events
-rel: time-studies work-element-analysis standard-time-calculation operator-machine-charts
+rel: work-element-analysis standard-time-calculation takt-time
 learn: std
 ref: lexicon
 
@@ -110,7 +94,7 @@ example: A press fit with a 40 s observed time has a standard time of 50.6 s.
 benefits: A consistent basis for planning.
 limits: Ratings differ between observers. Not the same as takt time.
 mistakes: Using the best time; Treating allowance as slack to cut; Forgetting to update with method changes
-rel: time-studies stopwatch-time-study takt-time work-element-analysis
+rel: time-studies takt-time work-element-analysis
 learn: std
 ref: lexicon
 
@@ -200,7 +184,7 @@ apply: List non-cycle tasks; Measure their time; Assign them to support roles; D
 benefits: Steadier cycles and less walking.
 limits: Needs support people and routes.
 mistakes: Leaving tasks to the operator; Not counting them in staffing
-rel: standardized-work-chart team-leader withdrawal-loop point-of-use-delivery
+rel: standardized-work-chart team-leader material-handling-route point-of-use-delivery
 learn: std
 ref: lexicon
 

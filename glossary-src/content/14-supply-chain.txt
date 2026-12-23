@@ -10,7 +10,7 @@ example: A truck collects from five suppliers within 80 km, three times a day on
 benefits: Lower inventory, lower freight cost per stop and steady flow.
 limits: Needs steady volumes and reliable timing.
 mistakes: Letting routes drift; Not standardising containers
-rel: replenishment-loops withdrawal-loop supplier-kanban paced-withdrawal logistics-flow-mapping
+rel: replenishment-loops material-handling-route supplier-kanban paced-withdrawal logistics-flow-mapping
 ref: lexicon lex:milk-run jones
 note: Entries 62 and 215 are the same practice listed under pull systems and under logistics.
 
@@ -102,7 +102,7 @@ example: Bins at the station.
 benefits: Time saved.
 limits: Space.
 mistakes: Overstocking line-side
-rel: point-of-use-storage material-presentation supermarket-replenishment out-of-cycle-work
+rel: point-of-use-storage material-presentation fill-up-system out-of-cycle-work
 ref: lexicon
 
 ## material-presentation | Material Presentation | 220 | 14 | Practice | 1
@@ -119,21 +119,6 @@ limits: Design effort.
 mistakes: Deep bins
 rel: point-of-use-delivery 5s standardized-work
 ref: lexicon
-
-## supermarket-replenishment | Supermarket Replenishment | 221 | 14 | Practice | 4
-alt: Supermarket refill
-short: The routine of refilling a supermarket from the supplying process or supplier, on signal, to its set level.
-detail: A handler collects signals, picks stock or collects production and refills on a route.
-purpose: To keep supermarkets stocked.
-how: Route and signal.
-when: Supermarkets.
-apply: Define route; Time; Check levels
-example: A refill route every hour.
-benefits: Availability.
-limits: Needs handlers.
-mistakes: Late
-rel: supermarket kanban withdrawal-loop replenishment-loops
-ref: rothershook lexicon
 
 ## inventory-reduction | Inventory Reduction | 222 | 14 | Practice | 4
 alt: Inventory reduction programme
@@ -225,8 +210,8 @@ mistakes: Overstock
 rel: point-of-use-delivery 5s two-bin-kanban
 ref: lexicon
 
-## material-handling-route | Material Handling Route | 338 | 14 | Practice | 3
-alt: Handling route; Delivery route (internal)
+## material-handling-route | Material Handling Route | 332,338 | 14 | Practice | 3
+alt: Handling route; Delivery route (internal); Withdrawal Loop; Withdrawal route
 short: A defined path and timetable for a material handler carrying material between storage and points of use.
 detail: Routes are designed with fixed times and standard loads, so deliveries are regular.
 purpose: To make handling predictable.
@@ -237,8 +222,9 @@ example: A 20-minute loop.
 benefits: Predictable.
 limits: Needs discipline.
 mistakes: Ad hoc
-rel: withdrawal-loop milk-runs paced-withdrawal
+rel: milk-runs paced-withdrawal
 ref: lexicon
+note: Also listed as Withdrawal Loop in the original catalog; merged here because it is the same concept.
 
 ## demand-amplification | Demand Amplification | 256 | 14 | Principle | 5
 alt: Bullwhip effect; Forrester effect

@@ -73,3 +73,8 @@ ref: liker lexicon lex:team-leader
 detail: The Lean Lexicon describes the group leader at Toyota as a front-line supervisor who typically leads a group of four teams, about 20 workers, called kumicho in Japanese. Duties include planning production, reporting results, coordinating improvement activities and scheduling. The group leader coaches the team leaders and handles issues they cannot.
 jp: kumicho | group leader at Toyota
 ref: liker lexicon lex:group-leader
+
++ time-studies
+formula: Mean element time = Sum of observed times / Number of observations
+worked: Observed 13.8, 14.5, 14.0, 14.4, 14.3 s. // Sum = 71.0, mean = 71.0 / 5 = 14.2 s.
+note: Entries 81 and 82 (Time Studies and Stopwatch Time Study) are the same practice and are merged here; stopwatch timing is the usual method.
