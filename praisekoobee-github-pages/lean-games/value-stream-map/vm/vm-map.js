@@ -18,9 +18,31 @@
   function factory(x, y, name, sub, hl) {
     return '<g data-sym="' + (hl || "") + '">' + '<path d="M' + (x - 36) + " " + (y + 26) + "L" + (x - 36) + " " + (y - 4) + "L" + (x - 19) + " " + (y - 15) + "L" + (x - 19) + " " + (y - 4) + "L" + (x - 2) + " " + (y - 15) + "L" + (x - 2) + " " + (y - 4) + "L" + (x + 15) + " " + (y - 15) + "L" + (x + 15) + " " + (y - 26) + "L" + (x + 24) + " " + (y - 26) + "L" + (x + 24) + " " + (y + 26) + 'Z" fill="' + PANEL + '" stroke="' + LINE + '" stroke-width="1.6"/>' + t(x, y + 44, name, { size: 12, bold: 1 }) + (sub ? t(x, y + 58, sub, { size: 10.5, fill: YEL }) : "") + "</g>";
   }
+  function bolt(x1, y, x2, y2) {   // electronic information: line with a lightning kink in the middle, head at x2
+    var mx = (x1 + x2) / 2, d = x2 < x1 ? -1 : 1;
+    return '<path d="M' + x1 + " " + y + "L" + (mx + 14 * d) + " " + y + "L" + (mx + 4 * d) + " " + (y - 9) + "L" + (mx - 4 * d) + " " + (y + 9) + "L" + (mx - 14 * d) + " " + y + "L" + (x2 + 4 * d) + " " + y + '" fill="none" stroke="' + BLU + '" stroke-width="1.7" marker-end="url(#mB)"/>';
+  }
+  function sched(sx, sy, tx, lvl, ty) {   // electronic arrow from the control box down to one process
+    var p = "M" + sx + " " + sy, yk = ty - 17;
+    if (!lvl) lvl = sy;
+    p += "L" + sx + " " + lvl; if (tx !== sx) p += "L" + tx + " " + lvl;
+    p += "L" + tx + " " + (yk - 8) + "L" + (tx + 6) + " " + (yk - 2) + "L" + (tx - 6) + " " + (yk + 2) + "L" + tx + " " + (yk + 8) + "L" + tx + " " + ty;
+    return '<path d="' + p + '" fill="none" stroke="' + BLU + '" stroke-width="1.5" marker-end="url(#mB)"/>';
+  }
   function truck(x, y, label, sub) {
     return '<g>' + r(x - 34, y - 14, 42, 26, PANEL, LINE, 3, 1.6) + r(x + 8, y - 6, 22, 18, PANEL, LINE, 3, 1.6) + '<circle cx="' + (x - 20) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/><circle cx="' + (x + 18) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/>' + t(x, y + 36, label, { size: 10.5 }) + (sub ? t(x, y + 49, sub, { size: 10, fill: MUTE }) : "") + "</g>";
   }
+  function vbar(x, y1, y2, head) {   // vertical striped shipment bar, optional arrowhead at the top
+    var h = 8, top = head ? y1 + 13 : y1, s = '<rect x="' + (x - h) + '" y="' + top + '" width="' + (2 * h) + '" height="' + (y2 - top) + '" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
+    if (head) s += '<path d="M' + (x - h - 5) + " " + (y1 + 13) + "L" + x + " " + y1 + "L" + (x + h + 5) + " " + (y1 + 13) + 'Z" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
+    return s;
+  }
+  function hbar(x1, x2, ya, yb) { return '<rect x="' + x1 + '" y="' + ya + '" width="' + (x2 - x1) + '" height="' + (yb - ya) + '" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>'; }
+  function truckOn(x, y, label, sub, anc) {   // truck symbol with its frequency above it, sitting beside or on the shipment bar
+    var lx = anc === "start" ? 31 : x;
+    return '<g data-sym="truck">' + truckBody(x, y) + t(lx, y - 34, label, { size: 10.5, anchor: anc }) + t(lx, y - 21, sub, { size: 9.5, fill: MUTE, anchor: anc }) + "</g>";
+  }
+  function truckBody(x, y) { return r(x - 34, y - 14, 42, 26, PANEL, LINE, 3, 1.6) + r(x + 8, y - 6, 22, 18, PANEL, LINE, 3, 1.6) + '<circle cx="' + (x - 20) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/><circle cx="' + (x + 18) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/>'; }
   function tri(x, y, qty, days, label, hot) {
     return '<g>' + '<path d="M' + x + " " + (y - 21) + "L" + (x + 23) + " " + (y + 18) + "L" + (x - 23) + " " + (y + 18) + 'Z" fill="' + PANEL + '" stroke="' + (hot ? GOLD : YEL) + '" stroke-width="' + (hot ? 2.6 : 1.8) + '"/>' + t(x, y + 11, "I", { size: 14, bold: 1, fill: YEL }) + t(x, y + 34, qty == null ? "?" : fmt(qty), { size: 11.5, bold: 1 }) + t(x, y + 47, days == null ? "" : f1(days) + " d", { size: 10.5, fill: MUTE }) + "</g>";
   }
@@ -56,36 +78,38 @@
     // customer, supplier, production control
     var D = A.demand, unit = s.unit || "chairs", cn = s.custName || VM.PLANT.customer.name, sn = s.supName || VM.PLANT.supplier.name, pn = s.ctrlName || "Production control";
     if (has("cust")) b += factory(1470, 95, cn, D + " " + unit + " a day", "cust");
-    if (has("sup")) b += factory(95, 95, sn, null, "sup");
+    if (has("sup")) b += factory(120, 95, sn, null, "sup");
     var ctrlX = 700, ctrlY = 62;
     if (has("ctrl")) b += '<g>' + r(ctrlX - 95, ctrlY - 22, 190, 38, PANEL, BLU, 3, 1.8) + r(ctrlX - 105, ctrlY + 16, 210, 10, PANEL, BLU, 2, 1.8) + t(ctrlX, ctrlY + 2, pn, { size: 12.5, bold: 1 }) + "</g>";
-    // trucks
+    // shipment lines: supplier to first stock, last stock to customer, each with a truck and its frequency
+    var y0s = PY + 17, ship = "";
     if (has("truck")) {
-      b += truck(95, 290, "Delivery in", s.supplier.every === 1 ? "1 truck a day" : (s.supplier.every === 5 ? "1 truck a week" : "1 truck every " + s.supplier.every + " days"));
-      b += truck(1385, 290, "Shipment out", "1 truck a day");
+      var inEvery = s.supplier.every, outEvery = s.shipEvery || 1;
+      function every(n, w) { return n === 1 ? "1 truck a day" : (n === 5 && w ? "1 truck a week" : "1 truck every " + n + " days"); }
+      var pushIn = s.links[0].type === "push", pushOut = s.links[5].type === "push";
+      if (pushIn) ship += vbar(120, 172, y0s + 8, null); else ship += ln(120, 172, 120, y0s, LINE, 2.2);
+      if (pushOut) ship += vbar(1470, 172, y0s + 8, "up") + hbar(1200, 1478, y0s - 8, y0s + 8); else ship += ln(1470, y0s, 1470, 172, LINE, 2.2, 'marker-end="url(#mA)"') + ln(1200, y0s, 1470, y0s, LINE, 2.2);
+      ship += truckOn(70, 205, "Delivery in", every(inEvery, true), "start") + truckOn(1395, 205, "Shipment out", every(outEvery, false), "middle");
+      b += ship;
     }
-    // information flow
+    // information flow. Straight thin arrow = manual information, bolt arrow = electronic information. Every arrow ends in a head at the receiver.
     if (has("info")) {
-      b += zig(1425, 62, ctrlX + 105, 62) + t(1262, 52, "Forecast", { size: 10.5, fill: BLU }) + t(1262, 78, "and firm orders", { size: 10.5, fill: BLU });
-      b += ln(ctrlX - 105, 62, 150, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 52, "Order to supplier", { size: 10.5, fill: LINE });
-      if (s.control.mode === "mrp") {
-        b += ln(ctrlX, ctrlY + 26, ctrlX, 150, LINE, 1.5);
-        b += ln(PX[0], 150, PX[4], 150, LINE, 1.5);
-        for (var i = 0; i < 5; i++) b += ln(PX[i], 150, PX[i], PY - 4, LINE, 1.5, 'marker-end="url(#mA)"');
-        b += t(ctrlX + 10, 143, "Weekly schedule to every process", { size: 10.5, anchor: "start", fill: LINE });
-      } else {
-        var pc = s.control.pace;
-        b += ln(ctrlX, ctrlY + 26, ctrlX, 150, LINE, 1.5);
-        b += ln(Math.min(ctrlX, PX[pc]), 150, Math.max(ctrlX, PX[pc]), 150, LINE, 1.5);
-        b += ln(PX[pc], 150, PX[pc], PY - 4, LINE, 1.5, 'marker-end="url(#mA)"');
-        b += t(ctrlX + 10, 143, "One schedule, to the pacemaker only", { size: 10.5, anchor: "start", fill: LINE });
-      }
+      var ctl = "Production control";
+      b += bolt(1425, 62, ctrlX + 105, 62, "inf") + t(1262, 38, "Forecast and", { size: 10.5, fill: BLU }) + t(1262, 51, "firm orders, daily", { size: 10.5, fill: BLU });
+      b += ln(ctrlX - 105, 62, 176, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 49, s.supplier.every === 5 ? "Order to supplier, weekly" : (s.supplier.every === 1 ? "Order to supplier, daily" : "Order to supplier, every " + s.supplier.every + " days"), { size: 10.5, fill: LINE });
+      var tgt = s.control.mode === "mrp" ? [0, 1, 2, 3, 4] : [s.control.pace];
+      var st = { 0: [630, 106], 1: [662, 120], 2: [715, 0], 3: [768, 120], 4: [800, 106] }, ptop = PY - 20;
+      tgt.forEach(function (i) {
+        var sp = s.control.mode === "mrp" ? st[i] : [PX[i] < ctrlX - 20 ? 660 : (PX[i] > ctrlX + 20 ? 745 : PX[i]), 118];
+        b += sched(sp[0], 88, PX[i], sp[1], ptop);
+      });
+      b += t(ctrlX - 120, 100, s.control.mode === "mrp" ? "Weekly schedule to every process" : "One schedule, to the pacemaker only", { size: 10.5, anchor: "end", fill: BLU });
     }
     // stock points and arrows
     var links = s.links, qty = A.stocks;
     function stockAt(k) { return all || (R.stock && R.stock[k]); }
     var sx = [172, 392, 607, 822, 1037, 1262];                        // x of stock symbol k
-    var ax = [[125, 225], [340, 445], [555, 660], [770, 875], [985, 1090], [1200, 1335]]; // arrows after stock point ... into the next thing
+    var ax = [[125, 225], [340, 445], [555, 660], [770, 875], [985, 1090], [1200, 1335]]; var tk = has("truck"); // arrows after stock point ... into the next thing
     var arrowsOn = all || R.flow;
     for (var k = 0; k < 6; k++) {
       var l = links[k], sy = PY - 64, y0 = PY + 17;
@@ -93,16 +117,17 @@
       var q = (V && V.stock) ? V.stock[k] : qty[k];
       if (k === 5 && !has("truck") && !all) { }
       var drawStock = showQty;
-      if (arrowsOn && (k < 5 || has("truck"))) { var a = ax[k]; b += l.type === "push" ? pushArrow(a[0], a[1], y0) : flowArrow(a[0], a[1], y0); }
+      if (arrowsOn && k === 5) { if (!tk) { b += l.type === "push" ? pushArrow(1200, 1335, y0) : flowArrow(1200, 1335, y0); } }
+      else if (arrowsOn) { var a = ax[k]; if (k === 0 && tk) a = [l.type === "push" ? 112 : 120, 225]; b += l.type === "push" ? pushArrow(a[0], a[1], y0) : flowArrow(a[0], a[1], y0); }
       if (drawStock) {
         var hot = hl === "stock" + k;
         if (l.type === "push") b += tri(sx[k], sy, q, q / D, "", hot);
-        else if (l.type === "super") { b += supermarket(sx[k], sy, q, l.max, hot, D); if (k > 0) b += kanbanCard(sx[k] - 25, y0 + 36, "w") + t(sx[k] - 25, y0 + 58, "withdrawal", { size: 9.5, fill: BLU }); }
+        else if (l.type === "super") { b += supermarket(sx[k], sy, q, l.max, hot, D); if (k > 0 && k < 5) b += '<line x1="' + (PX[k] - 58) + '" y1="' + (y0 + 38) + '" x2="' + (PX[k - 1] + 58) + '" y2="' + (y0 + 38) + '" stroke="' + BLU + '" stroke-width="1.5" marker-end="url(#mB)"/>' + kanbanCard(sx[k], y0 + 38, "w") + t(sx[k], y0 + 62, "withdrawal kanban", { size: 9.5, fill: BLU }); }
         else if (l.type === "fifo") b += fifo(sx[k], y0, l.max);
       }
     }
     // process boxes and data boxes
-    for (i = 0; i < 5; i++) {
+    for (var i = 0; i < 5; i++) {
       var p = s.procs[i], x = PX[i], bn = !!(o.mark && o.mark.bottleneck === i) && !!o.showCap;
       if (has("proc", i)) {
         b += '<g data-sym="proc' + i + '">' + r(x - 56, PY - 17, 112, 34, PANEL, hl === "proc" + i ? GOLD : (bn ? RED : LINE), 3, hl === "proc" + i ? 2.8 : 1.8) + t(x, PY + 5, p.name, { size: p.name.length > 14 ? 9.2 : 11.5, bold: 1 }) + "</g>";
@@ -120,7 +145,7 @@
     if (fut && s.level) { var hx = PX[4] + 70, hy = PY - 128; b += '<g>' + r(hx - 4, hy, 64, 24, PANEL, GOLD, 2, 1.6) + ln(hx + 12, hy, hx + 12, hy + 24, GOLD, 1.2) + ln(hx + 28, hy, hx + 28, hy + 24, GOLD, 1.2) + ln(hx + 44, hy, hx + 44, hy + 24, GOLD, 1.2) + t(hx + 28, hy - 6, "Load levelling", { size: 9.5, fill: GOLD }) + "</g>"; }
     // kaizen bursts under the data boxes
     if (fut) { var by = {}; (s.kaizen || []).forEach(function (kz) { var m = /^p(\d)$/.exec(kz.at); var key = m ? +m[1] : "L0"; (by[key] = by[key] || []).push(kz.text); });
-      Object.keys(by).forEach(function (key) { var lines = by[key], x = key === "L0" ? 100 : PX[+key], n = lines.length; b += burst(x, 372 + 15 + n * 7.5 + 12, lines); }); }
+      Object.keys(by).forEach(function (key) { var lines = by[key], x = key === "L0" ? 120 : PX[+key], n = lines.length; b += burst(x, 372 + 15 + n * 7.5 + 12, lines); }); }
     // timeline
     if (has("time")) {
       var ty = 520, up = 34, tx0 = 115, b2 = "", cx = tx0, d = A.stockDays, pcs = s.procs;

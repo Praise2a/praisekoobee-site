@@ -18,7 +18,7 @@
   var cur = VM.current(), curA = VM.analyze(cur);
   var view = null, last = null; window.VMX = window.VMX || {};
   var Z = 1;
-  function zoom(z) { Z = z; var m = document.querySelector("#vm-dockbody .vm-map"); if (m) { m.classList.toggle("z", z > 1); var sv = m.querySelector("svg"); if (sv) sv.style.width = z > 1 ? z * 100 + "%" : "100%"; } }
+  function zoom(z) { Z = z; var zb = document.getElementById("vm-zin"), fb = document.getElementById("vm-zfit"); if (zb) zb.textContent = z > 1 ? "Zoom in (" + Math.round(z * 100) + "%)" : "Zoom in"; if (fb) { fb.setAttribute("aria-pressed", String(z === 1)); fb.classList.toggle("on", z === 1); } var m = document.querySelector("#vm-dockbody .vm-map"); if (m) { m.classList.toggle("z", z > 1); var sv = m.querySelector("svg"); if (sv) sv.style.width = z > 1 ? z * 100 + "%" : "100%"; } }
   window.VMX.applyZoom = function () { zoom(Z); };
   function announce(t) { var s = $("vm-sr"); if (s) s.textContent = t; }
 
@@ -68,8 +68,8 @@
   function hasStocks() { return Object.keys(U.collected).some(function (k) { return k.charAt(0) === "s" && k.length === 2; }); }
 
   /* ---------- the dock: map, future map, run ---------- */
-  function dockView(v) { var d = $("vm-dock"); d.setAttribute("data-view", v); $("vm-app").classList.toggle("mapfull", v === "map" && U.mode !== "free"); insets(v); $("vm-v-plant").setAttribute("aria-pressed", String(v === "plant")); $("vm-v-split").setAttribute("aria-pressed", String(v === "split")); $("vm-v-map").setAttribute("aria-pressed", String(v === "map")); }
-  function setTab(t) { U.tab = t; ["cur", "fut", "run"].forEach(function (k) { var b = $("vm-t-" + k); b.setAttribute("aria-selected", String(k === t)); b.classList.toggle("on", k === t); }); drawDock(); }
+  function dockView(v) { Z = 1; var d = $("vm-dock"); d.setAttribute("data-view", v); $("vm-app").classList.toggle("mapfull", v === "map" && U.mode !== "free"); insets(v); $("vm-v-plant").setAttribute("aria-pressed", String(v === "plant")); $("vm-v-split").setAttribute("aria-pressed", String(v === "split")); $("vm-v-map").setAttribute("aria-pressed", String(v === "map")); }
+  function setTab(t) { if (t !== U.tab) Z = 1; U.tab = t; ["cur", "fut", "run"].forEach(function (k) { var b = $("vm-t-" + k); b.setAttribute("aria-selected", String(k === t)); b.classList.toggle("on", k === t); }); drawDock(); }
   function futureState() { U.fut = VM.future(U.choices); return U.fut; }
   function drawDock() {
     if (U.mode === "free" && window.VMF) return window.VMF.drawDock();
@@ -357,7 +357,7 @@
     document.body.appendChild(d); document.body.classList.add("vm-printing");
     var done = function () { document.body.classList.remove("vm-printing"); d.remove(); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); window.print(); setTimeout(done, 1500);
   }
-  function setMode(m) {
+  function setMode(m) { Z = 1;
     U.mode = m; $("vm-m-guided").classList.toggle("on", m === "guided"); $("vm-m-free").classList.toggle("on", m === "free"); $("vm-m-guided").setAttribute("aria-selected", String(m === "guided")); $("vm-m-free").setAttribute("aria-selected", String(m === "free"));
     ["vm-undo", "vm-redo"].forEach(function (id) { $(id).hidden = m !== "free"; }); $("vm-prog").style.display = m === "free" ? "none" : "";
     if (m === "free") { U.playing = false; view && view.setHot([]); window.VMF.enter(); }

@@ -111,3 +111,4 @@
 #vm-app.free .lf-topbar.vm-top{left:12px}#vm-app.free.pnl .lf-topbar.vm-top{left:364px}
 @media (max-width:900px){#vm-app.free .vm-dock,#vm-app.free.pnl .vm-dock{left:8px}#vm-app.free.pnl .vm-dock{display:none}}
 #vm-app.free .vm-state{display:none}
+#vm-zfit.on{background:#C9A961;color:#111}
