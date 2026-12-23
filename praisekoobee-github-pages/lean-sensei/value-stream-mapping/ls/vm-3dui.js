@@ -8,7 +8,7 @@
   function opt(list, cur) { return list.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (String(v[0]) === String(cur) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
   JD.flow3d = function (host, api) {
     var ui = { guess: '', speed: 1, fix: 'pull', A: null, B: null }, view = null, raf = 0, lastT = 0, failed = false, play = null, root, sig = '';
-    host.innerHTML = '<section class="jd-box vm-f3"><h4>3D flow</h4><p class="jd-sub vm-f3-q"></p><div class="vm-f3-view"></div>' +
+    host.innerHTML = '<section class="jd-box vm-f3"><h4>3D flow</h4><p class="jd-sub vm-f3-q"></p><div class="vm-f3-chart"></div><div class="vm-f3-view"></div>' +
       '<div class="vm-f3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="left">Left half</button><button type="button" class="jd-btn" data-c="right">Right half</button><button type="button" class="jd-btn" data-c="customer">Customer</button><button type="button" class="jd-btn" data-c="top">Top</button><button type="button" class="jd-btn" data-n="l" aria-label="Rotate left">\u21b6</button><button type="button" class="jd-btn" data-n="r" aria-label="Rotate right">\u21b7</button></div>' +
       '<div class="vm-f3-row"><label>Your guess: where will the most stock sit, on average? <select data-s="guess"></select></label></div>' +
       '<div class="vm-f3-row"><button type="button" class="jd-btn solid" data-a="runA">Run the map and watch it</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label><span class="vm-f3-clock" aria-hidden="true"></span></div>' +
@@ -23,12 +23,14 @@
     function q() { $('.vm-f3-q').textContent = ui.B ? 'Compare the two runs. What happened to the stock, to the lead time, and to the customer?' : ui.A ? 'Change one thing and run again. What do you expect to happen to lead time and to service?' : 'Before you run it: where in this value stream will the most stock sit, and will the customer be served?'; }
     function mk() { if (view || failed || !host.isConnected) return; if (!g.VM3D) { g.addEventListener('vm3d-ready', mk, { once: true }); return; }
       view = g.VM3D.create($('.vm-f3-view'), {}); if (!view) { failed = true; $('.vm-f3-view').hidden = true; root.querySelector('[role=group]').hidden = true; $('.vm-f3-fb').textContent = '3D is not available in this browser. The results below still use the same model.'; return; } }
+    var restSig = '', restN = 0;
+    function rest() { if (!view || play) return; var w = work(), sg = JSON.stringify(w); if (sg === restSig) return; restSig = sg; var r = S.run(w, base()); if (r.ok) { view.setRun(r); view.at(0); } }
     function settingsFor(fix) { var s = base(); if (fix === 'pull') s.mode = 'pull'; else if (fix === 'push') s.mode = 'push'; else if (fix === 'nobreak') s.breakdowns = false; else if (fix === 'novar') s.cv = 0; return s; }
     function run(which) {
       var w = work(), s = which === 'B' ? settingsFor(ui.fix) : base(), r = S.run(w, s);
       if (!r.ok) { $('.vm-f3-fb').textContent = 'The map cannot be simulated yet: ' + r.errors[0]; return; }
       if (which === 'A') { ui.A = r; ui.B = null; sig = JSON.stringify(w); $('.vm-f3-fix').hidden = true; $('.vm-f3-res').innerHTML = ''; } else ui.B = r;
-      play = { r: r, which: which, tm: 0, done: false }; if (view) view.setRun(r);
+      play = { r: r, which: which, tm: 0, done: false }; chartRow = -2; if (view) view.setRun(r);
       $('.vm-f3-fb').textContent = which === 'B' ? 'Replaying the same map with: ' + FIXES.filter(function (f) { return f[0] === ui.fix; })[0][1].toLowerCase() + '.' : 'Replaying 12 days of the map (' + r.mode + ').'; q();
     }
     function finish(P) {
@@ -43,9 +45,13 @@
       [['Scheduling', function (x) { return x.mode; }], ['Lead time (days)', function (x) { return r2(x.leadDays); }], ['Stock in the stream (units)', function (x) { return r1(x.avgWip); }], ['Shipped a day', function (x) { return r1(x.throughput); }], ['Service level (%)', function (x) { return r1(x.serviceLevel); }], ['Backorders at the end', function (x) { return String(x.backlog); }]].forEach(function (rw) { h += '<tr><th scope="row">' + rw[0] + '</th><td>' + esc(rw[1](A)) + '</td>' + (B ? '<td>' + esc(rw[1](B)) + '</td>' : '') + '</tr>'; });
       $('.vm-f3-res').innerHTML = h + '</tbody></table></div>'; q();
     }
+    var chartRow = -2;
+    function chart() { var el = host.querySelector('.vm-f3-chart'); if (!el || !g.LS3D || !play) return; var tr = play.r.trace, rows = tr.rows, k = 0; while (k + 1 < rows.length && rows[k + 1].t <= play.tm) k++; if (k === chartRow && el.firstChild) return; chartRow = k;
+      var q = rows[k].q, n = tr.names.length, mx = 10, bars = q.map(function (c, j) { if (c > mx) mx = c; var cap = tr.caps && tr.caps[j]; return { label: j === 0 ? 'Raw material' : j === n ? 'Finished goods' : 'Before ' + tr.names[j], value: c, color: j === 0 || j === n ? '#8c8f94' : '#e0b25a', text: c + ' units' + (cap && isFinite(cap) ? ' (limit ' + cap + ')' : '') }; });
+      g.LS3D.barChart(el, { title: 'Stock at each stock point, day ' + (Math.floor(rows[k].t / tr.avail) + 1) + ' (model)', unit: 'units', max: mx * 1.1, bars: bars }); }
     function frame(ts) { raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; } var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
       if (play && !play.done && view) { var rows = play.r.trace.rows, end = rows[rows.length - 1].t, perDay = play.r.trace.avail; play.tm += dt * perDay / ui.speed; if (play.tm >= end) { play.tm = end; play.done = true; finish(play); } $('.vm-f3-clock').textContent = 'Day ' + (Math.floor(play.tm / perDay) + 1) + ' of ' + play.r.settings.days; }
-      if (view) { if (play) view.at(play.tm); view.render(dt); } raf = g.requestAnimationFrame(frame); }
+      if (view) { if (play) { view.at(play.tm); chart(); } else if (++restN % 45 === 1) rest(); view.render(dt); } raf = g.requestAnimationFrame(frame); }
     root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c'), n = b.getAttribute('data-n'), a = b.getAttribute('data-a');
       if (c && view) view.camera(c); else if (n && view) view.nudge(n === 'l' ? 0.25 : -0.25); else if (a === 'runA') run('A'); else if (a === 'runB') run('B'); });
     function onSet(e) { var k = e.target.getAttribute && e.target.getAttribute('data-s'); if (!k) return; ui[k] = (k === 'speed') ? Number(e.target.value) : e.target.value; }

@@ -11,6 +11,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a mapped value stream. Each process is lit by its state and each stock point shows the units waiting. The tables beside it list the same run." });
   if (!S) return null;
+  kit.caption(host, { text: "The mapped value stream, left to right. The lamp over each process shows what it is doing right now. Crates are the stock waiting in front of a process; once the run starts, the chart above gives the count at each stock point. The customer is at the right.", key: [["#3ddc6a", "running"], ["#ffb000", "starved: waiting for parts"], ["#4aa3ff", "blocked: next buffer full"], ["#ff3b2f", "down"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], truck = null, lastShip = 0, truckT = -1;
   const bufX = (j) => (j === 0 ? px[0] - 5.2 : j === n ? px[n - 1] + 5.2 : (px[j - 1] + px[j]) / 2);
@@ -55,13 +56,13 @@ function create(host, opts) {
         const col = new THREE.Color(j === 0 ? 0x8a9aa8 : (tr.caps[j] && isFinite(tr.caps[j]) && cnt >= tr.caps[j]) ? 0xe0b020 : 0xc9a24b);
         for (let q = 0; q < show; q++) { const lay = Math.floor(q / (cols * 6)), rem = q % (cols * 6); tmp.position.set(base + (rem % cols) * 0.7, 0.25 + lay * 0.52, z0 + Math.floor(rem / cols) * 0.7); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, 1, 1); tmp.updateMatrix(); im.setMatrixAt(k, tmp.matrix); im.setColorAt(k, col); k++; }
         im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
-        const cap = tr.caps[j]; bufLabs[j].visible = !((tr.bufNames[j] || "") === "direct hand-off" && cnt === 0); bufLabs[j].draw(j === 0 ? "Raw material" : j === n ? "Finished goods" : (tr.bufNames[j] || "Stock"), cnt + " units" + (cap && isFinite(cap) && j > 0 ? " of " + cap : ""), !!(cap && isFinite(cap) && j > 0 && cnt >= cap));
+        const cap = tr.caps[j]; bufLabs[j].visible = false; bufLabs[j].draw(j === 0 ? "Raw material" : j === n ? "Finished goods" : (tr.bufNames[j] || "Stock"), cnt + " units" + (cap && isFinite(cap) && j > 0 ? " of " + cap : ""), !!(cap && isFinite(cap) && j > 0 && cnt >= cap));
       }
       for (let i = 0; i < n; i++) {
         const down = r.down[i], busy = r.busy[i], inQ = i === 0 ? 1 : r.q[i], outFull = (() => { const c = tr.caps[i + 1]; return c && isFinite(c) && r.q[i + 1] + busy >= c; })();
         const st = down ? "down" : busy > 0 ? "run" : (inQ <= 0 ? "starved" : "blocked"), c = LC[st];
         lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); wipBoxes[i].visible = busy > 0 && !down;
-        procLabs[i].draw(tr.names[i], down ? "BROKEN DOWN" : busy > 0 ? "working, " + busy + " in process" : st === "starved" ? "waiting for input" : "waiting: output is full", down || (st === "blocked"));
+        procLabs[i].draw(tr.names[i], down ? "BROKEN DOWN" : busy > 0 ? "working" : st === "starved" ? "waiting for parts" : "blocked: output full", down || (st === "blocked"));
       }
       const sh = r.ship; dockLab.draw("Customer", "shipped " + sh + (r.back > 0 ? " \u00b7 backorder " + r.back : ""), r.back > 0);
       clockLab.draw("Day " + day + " of " + res.settings.days, "minute " + Math.floor(tm % avail) + " of " + avail + (day <= res.settings.warmDays ? " \u00b7 warm-up" : ""), false);
@@ -75,7 +76,7 @@ function create(host, opts) {
       else if (name === "left") S.camera([-hx, 8, 17], [-hx, 1.2, -0.5]);
       else if (name === "right") S.camera([hx * 0.8, 8, 17], [hx * 0.8, 1.2, -0.5]);
       else if (name === "customer") S.camera([bufX(n) + 6, 6, 13], [bufX(n) + 5, 1.4, -1]);
-      else S.camera([0, w * 0.24, w * 0.36], [0, 1.2, -0.5]);
+      else S.camera([0, w * 0.26, w * 0.42], [0, 1.2, -0.5]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };

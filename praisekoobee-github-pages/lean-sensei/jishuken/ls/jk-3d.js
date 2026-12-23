@@ -10,6 +10,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a production line. Each station shows the queue in front of it and a lamp for how busy it is. The constraint is marked on the floor, and a board shows output, lead time and OEE. The tables beside it list the same figures." });
   if (!S) return null;
+  kit.caption(host, { text: "The line as the model sees it: stations in order, the queue of work in front of each, and a lamp for how busy each one is. The ring on the floor marks the constraint. The chart above gives the figures. Use this to check an investigation, not instead of one.", key: [["#3ddc6a", "lamp green: busy under 80%"], ["#ffb000", "amber: 80 to 97%"], ["#ff3b2f", "red: 97% or more"], ["#ff5b3f", "ring on floor: the constraint"], ["#c9a24b", "work waiting"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   let env = null, m = null, tag = "", built = "", n = 0, px = [], lamps = [], labs = [], qs = [], ring = null, board = [], flow = null, t = 0, speed = 1, tagLab = null;
   const bx = (i) => px[i] - SP / 2 + 0.2;
@@ -31,8 +32,8 @@ function create(host, opts) {
       const lb = kit.labelSprite(); lb.scale.set(4.2, 1.3, 1); lb.position.set(x, 6.1, -1.2); dyn.add(lb); labs.push(lb);
     });
     ring = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.4, 40), new THREE.MeshBasicMaterial({ color: 0xff5b3f, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; dyn.add(ring);
-    for (let k = 0; k < 3; k++) { const l = kit.labelSprite(); l.scale.set(5.6, 1.75, 1); l.position.set((k - 1) * 6.2, 8.2, -9.3); dyn.add(l); board.push(l); }
-    tagLab = kit.labelSprite(); tagLab.scale.set(5.2, 1.6, 1); tagLab.position.set(0, 11.0, -9.3); dyn.add(tagLab);
+    for (let k = 0; k < 3; k++) { const l = kit.labelSprite(); l.scale.set(5.6, 1.75, 1); l.position.set((k - 1) * 6.2, 8.2, -9.3); l.visible = false; dyn.add(l); board.push(l); }
+    tagLab = kit.labelSprite(); tagLab.scale.set(5.2, 1.6, 1); tagLab.position.set(0, 11.0, -9.3); tagLab.visible = false; dyn.add(tagLab);
     const fg = new THREE.BoxGeometry(0.5, 0.3, 0.5); kit.tint(fg, 0xffffff); flow = new THREE.InstancedMesh(fg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 }), 24); flow.count = 24; flow.frustumCulled = false; dyn.add(flow);
     built = env.id; if (!S._cam) { view.camera("overview"); S._cam = 1; }
   }
@@ -66,7 +67,7 @@ function create(host, opts) {
       if (name === "top") S.camera([0, Math.max(34, w * 0.7), 0.01], [0, 0, 0]);
       else if (name === "constraint" && m) S.camera([px[m.constraint], 8, 19], [px[m.constraint], 2.6, -1]);
       else if (name === "board") S.camera([0, 7.5, 6], [0, 7.6, -9.5]);
-      else S.camera([0, w * 0.22, w * 0.34], [0, 1.2, -0.5]);
+      else S.camera([0, w * 0.18, w * 0.29], [0, 1.2, -0.5]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };

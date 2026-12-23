@@ -12,6 +12,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a six-station line with an andon light at each station. The event history and figures beside it list the same run.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
+  kit.caption(host, { text: "Six stations in a row, left to right. The lamp over each station is its andon light. When a station stops, the responder walks out from the team leader's desk. Scrap, rework and shipped units collect at the right.", key: [["#3ddc6a", "green: running"], ["#ffb000", "amber: calling for help"], ["#ff3b2f", "red: line stopped"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D(), col = new THREE.Color();
   let sim = null, reveal = false, t = 0, lamps = [], labs = {}, rings = [], resp = null, smooth = {}, goneUnits = [], flights = [], prevM = null, sx = null, builtFor = "";
   const unitG = (() => { const b = kit.builder(); b.bx("p", 1.5, 0.7, 1.1, 0, 0.35, 0, 0xffffff); b.bx("p", 0.9, 0.1, 0.7, 0, 0.75, 0, 0xffffff); return kit.mergeGeometries(b.L.p, false); })();
@@ -96,7 +97,7 @@ function create(host, opts) {
       else if (name === "inspection") S.camera([4, 6, 14], [4, 1.5, 0]);
       else if (name === "dock") S.camera([22, 8, 14], [29, 1, 0]);
       else if (name === "top") S.camera([3, 58, 0.01], [3, 0, 0]);
-      else S.camera([2, 24, 36], [3, 0, 0]);
+      else S.camera([3, 17, 28], [3, 0, 0]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };

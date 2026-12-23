@@ -15,6 +15,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import kit from "/lean-sensei/shared/ls3d-kit.js";
 
 const PITCH = 10, QLEN = 3.6, BAY_W = 26, BAY_H = 11.5;
 const COL = { steel: 0x8f979c, dsteel: 0x4a5257, black: 0x1d2023, yellow: 0xe0ac2b, safety: 0xd9a21f, green: 0x3f8f5a, red: 0xb83a2e, blue: 0x2d5f8f, grey: 0x6d7478, cream: 0xd8d2c4, orange: 0xd27a1e, conc: 0x8a8782 };
@@ -169,17 +170,8 @@ function moverFor(kind, M, mx, mz) {
 }
 const STATE_COL = { busy: 0x3ddc6a, setup: 0x4aa3ff, down: 0xff3b2f, blocked: 0xffb000, idle: 0x404448 };
 
-/* ---------- label sprites ---------- */
-function labelSprite() {
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 320; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(5.2, 1.62, 1); s.renderOrder = 10; s.userData = { c, t, key: "", label: true };
-  const fit = (g, txt, px, weight, maxW) => { let f = px; for (; f > 34; f -= 2) { g.font = weight + f + "px Arial, Helvetica, sans-serif"; if (g.measureText(txt).width <= maxW) break; } g.font = weight + f + "px Arial, Helvetica, sans-serif"; };
-  s.draw = (title, line, warn) => { const key = title + "|" + line + "|" + warn; if (key === s.userData.key) return; s.userData.key = key; const g = c.getContext("2d"); g.clearRect(0, 0, 1024, 320);
-    g.fillStyle = warn ? "rgba(120,24,18,.92)" : "rgba(16,15,14,.86)"; g.beginPath(); g.roundRect(12, 12, 1000, 296, 36); g.fill(); g.strokeStyle = warn ? "#ff8a73" : "rgba(201,169,97,.9)"; g.lineWidth = 8; g.stroke();
-    g.textAlign = "center"; g.fillStyle = "#f6f1ea"; fit(g, title, line ? 104 : 120, "700 ", 940); g.fillText(title, 512, line ? 138 : 190);
-    if (line) { g.fillStyle = warn ? "#ffd6cc" : "#e3d9c3"; fit(g, line, 84, "", 940); g.fillText(line, 512, 248); } t.needsUpdate = true; };
-  return s;
-}
+/* ---------- label sprites: real text over the view (shared kit) ---------- */
+const labelSprite = () => kit.labelSprite();
 
 /* ---------- the view ---------- */
 function create(host, opts) {
@@ -193,6 +185,7 @@ function create(host, opts) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1917); scene.fog = new THREE.Fog(0x1a1917, 60, 150);
   const pm = opts.renderer ? { dispose() {} } : new THREE.PMREMGenerator(renderer); if (!opts.renderer) { scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35; } /* a test renderer has no GPU */
   const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+  const labs = kit.attachLabels(host, scene, cam);
   const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.maxPolarAngle = Math.PI * 0.47; ctl.minDistance = 6; ctl.maxDistance = 120; ctl.screenSpacePanning = true;
   const M = MATS();
   const hemi = new THREE.HemisphereLight(0xcfd9e6, 0x3a3128, 0.9); scene.add(hemi);
@@ -340,9 +333,7 @@ function create(host, opts) {
       /* parts in flight */
       for (let f = flying.length - 1; f >= 0; f--) { const p = flying[f]; p.t += dt / p.d; if (p.t >= 1) { flying.splice(f, 1); continue; } const u = p.t, y = p.a[1] + (p.b[1] - p.a[1]) * u + Math.sin(u * Math.PI) * 0.4; placePart(cA, cB, p.fam, [p.a[0] + (p.b[0] - p.a[0]) * u, y, p.a[2] + (p.b[2] - p.a[2]) * u]); }
       if (partsA) { partsA.count = cA.n; partsA.instanceMatrix.needsUpdate = true; partsB.count = cB.n; partsB.instanceMatrix.needsUpdate = true; }
-      { const H = host.clientHeight || 400, kk = 2 * Math.tan(cam.fov * Math.PI / 360) / H, wp = new THREE.Vector3();
-        scene.traverse((o) => { if (!o.isSprite || !o.userData || !o.userData.label) return; const u = o.userData; if (!u.bs) u.bs = [o.scale.x, o.scale.y]; o.getWorldPosition(wp); const d = wp.distanceTo(cam.position), px = u.bs[1] / (d * kk), want = Math.max(28, Math.min(H * 0.095, 40)), f = px < want ? Math.min(2.2, want / px) : 1; o.scale.set(u.bs[0] * f, u.bs[1] * f, 1); }); }
-      renderer.render(scene, cam);
+      renderer.render(scene, cam); labs.update();
     },
     camera(name) {
       const L = Math.max(30, st.length * PITCH), mid = 0;
@@ -350,7 +341,7 @@ function create(host, opts) {
       if (name === "line") { p = [x0 - PITCH * 1.3, 4.5, 9]; tg = [x0 + PITCH * 2, 1.4, 0]; }
       else if (name === "top") { p = [mid, L * 0.95, 0.01]; tg = [mid, 0, 0]; }
       else if (typeof name === "number" || name === "constraint") { const i = name === "constraint" ? (info.constraint >= 0 ? info.constraint : 0) : name, sx = stationX(Math.max(0, Math.min(st.length - 1, i))); p = [sx - 7, 6.5, 11]; tg = [sx, 1.4, 0]; }
-      else { p = [mid - L * 0.32, L * 0.42, L * 0.62]; tg = [mid, 0.5, 0]; }
+      else { p = [mid - L * 0.26, L * 0.34, L * 0.52]; tg = [mid, 0.5, 0]; }
       cam.position.set(p[0], p[1], p[2]); ctl.target.set(tg[0], tg[1], tg[2]); ctl.update();
     },
     nudge(dAz, dZoom, dUp) {
@@ -360,7 +351,7 @@ function create(host, opts) {
     },
     onPick(fn) { pickFn = fn; },
     snapshotPNG() { try { return cv.toDataURL("image/png"); } catch (e) { return null; } },
-    dispose() { if (disposed) return; disposed = true; ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); }
+    dispose() { if (disposed) return; disposed = true; labs.dispose(); ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); }
   };
   /* picking: a click or tap on a station */
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
