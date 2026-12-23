@@ -88,7 +88,7 @@ play: floor
 ref: dennis lexicon
 
 ## yamazumi | Yamazumi Charts | 36,46 | 3 | Tool | 6
-alt: Operator Balance Chart; Operator balance charts; Yamazumi; Stacked bar work balance chart
+alt: Operator Balance Chart; Yamazumi; Stacked bar work balance chart
 jp: yamazumi | piled up
 short: A stacked bar chart that shows each operator's or station's work elements as blocks against the takt time line.
 detail: Yamazumi means pile up. Each bar stands for an operator or station and each block in it for a work element, often coloured by value-adding, necessary non-value-adding and waste. A horizontal line marks takt time. The chart makes imbalance and waste visible, and is used to plan how to move elements between operators. Operator balance chart is a common name for the same chart.
@@ -216,7 +216,7 @@ learn: oee
 ref: hopp lexicon
 
 ## littles-law | Little's Law | 43 | 3 | Principle | 13
-alt: Littles law; L = lambda W
+alt: L = lambda W
 short: In a stable system, average work in process equals average throughput multiplied by average lead time.
 detail: Little's Law, proved by John D. C. Little in 1961, states that the average number of items in a stable system equals the average arrival rate times the average time each item spends in the system. For production, it links WIP, throughput rate and lead time. It holds without assumptions about distribution, provided the system is stable and measures use consistent units. It explains why cutting WIP cuts lead time at constant throughput.
 purpose: To calculate any one of WIP, throughput and lead time when the other two are known.
@@ -252,7 +252,7 @@ learn: pull kaizen
 ref: hopp lexicon
 
 ## fifo-lanes | FIFO Lanes | 45 | 3 | Tool | 4
-alt: FIFO lane; First-in first-out lane; FIFO
+alt: First-in first-out lane; FIFO
 short: A limited-length lane between two processes in which work is processed in the order it arrives.
 detail: A FIFO lane connects steps that cannot flow one piece at a time. It has a maximum capacity, so when it is full the upstream process stops. This keeps the flow ordered and bounded, and the oldest work leaves first. The lane can be a conveyor, a marked floor area or a rack. FIFO lanes are used in value stream maps as a way of linking processes where a supermarket is not needed.
 purpose: To control inventory and preserve order between steps.
@@ -268,7 +268,7 @@ learn: pull
 ref: rothershook lexicon
 
 ## workload-leveling | Workload Leveling | 47 | 3 | Technique | 5
-alt: Workload balancing; Load leveling
+alt: Workload balancing
 short: Spreading work evenly across people, machines or time periods so that none is overloaded while others wait.
 detail: Workload leveling applies the idea of balance to the loads placed on resources. It includes balancing work content between operators, distributing orders evenly across a week, and scheduling maintenance and other support work. It limits muri and mura. It differs from heijunka, which levels the type and volume of production over time at the scheduling level, though the aims are related.
 purpose: To make the use of people and equipment steady.
@@ -302,7 +302,7 @@ learn: vsm
 ref: lexicon hopp
 
 ## a-b-control | A-B Control | 249 | 3 | Technique | 4,7
-alt: A-B control
+alt: 
 short: A way of linking two machines or operations so that neither cycles unless the first is full, the second is empty and the buffer between them holds the standard amount of work.
 detail: The Lean Lexicon describes A-B control as a way of regulating the working relationship between two machines or operations in order to control overproduction and balance the use of resources. In its illustration, neither machine nor the conveyor between them cycles unless Machine A is full, the conveyor holds the standard amount of WIP, and Machine B is empty. When all conditions are met, all cycle once and wait. It is a physical form of pull between adjacent steps.
 purpose: To prevent overproduction and keep work in process at the standard amount.
@@ -317,7 +317,7 @@ rel: wip-control conwip kanban jidoka
 ref: lex:a-b-control lexicon
 
 ## batch-and-queue | Batch-and-Queue | 252 | 3 | Manufacturing Concept | 4
-alt: Batch and queue; Batch production; Large-lot production
+alt: Batch production; Large-lot production
 short: A way of working in which large batches are made at one step then moved to wait for the next step, so most of the lead time is spent in queues.
 detail: Batch-and-queue is the method lean was designed to replace. Items are produced in lots, moved when the lot is complete, and wait for the next process. It creates inventory, long lead times and late discovery of defects. It often arises from long changeovers, large equipment and a push schedule. Womack and Jones present flow as its alternative.
 purpose: In practice, it is an efficiency measure at the local step. The concept helps to describe what lean seeks to change.
@@ -335,7 +335,7 @@ learn: pull vsm
 ref: womack lexicon lex:batch-and-queue
 
 ## flow-production | Flow Production | 258 | 3 | Principle | 15
-alt: Flow; Product flow
+alt: Flow
 short: Making product in a continuous sequence with minimal waiting, so that it moves from raw material to finished goods with only value-adding stops.
 detail: Flow is the third step of the five lean principles by Womack and Jones: after value and value stream, make value flow. Ohno applied it to the Toyota production lines as the path from raw material to product with minimal stoppage. It contrasts with batch-and-queue production.
 purpose: To shorten lead time and reduce inventory.
@@ -366,7 +366,7 @@ rel: process-village batch-and-queue cellular-manufacturing value-stream-mapping
 ref: lex:isolated-islands lexicon
 
 ## monument-equipment | Monument Equipment | 265 | 3 | Manufacturing Concept | 15
-alt: Monument; Monuments
+alt: Monument
 short: Large-scale equipment or technology with long changeovers that forces work to be brought to it and wait in a queue.
 detail: The Lean Lexicon defines a monument as any design, scheduling or production technology with large-scale requirements and lengthy changeover times that requires products to be brought to it. A big press, a furnace or a central scheduling system can all be monuments. They encourage batching. Alternatives include smaller right-sized machines placed in the flow.
 purpose: To flag equipment that shapes flow badly.

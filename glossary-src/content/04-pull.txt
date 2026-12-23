@@ -69,7 +69,7 @@ learn: pull 5s
 ref: lexicon
 
 ## e-kanban | Electronic Kanban | 53 | 4 | Tool | 15
-alt: E-kanban; Digital kanban; Electronic kanban
+alt: E-kanban; Digital kanban
 short: A kanban signal sent electronically, by scanner, sensor or system message, instead of by physical card.
 detail: Electronic kanban uses barcodes, RFID, sensors or software to send replenishment signals, especially to external suppliers or over large distances. It keeps the rules of kanban: a signal is sent when material is used, and a defined quantity is replenished. The risk is that it hides the physical limit on inventory and tempts people to bypass the rules, so the loop limits must still be set and visible.
 purpose: To extend kanban across distance and suppliers and to reduce handling of cards.
@@ -121,7 +121,7 @@ learn: pull
 ref: lexicon
 
 ## conwip | CONWIP | 56 | 4 | Method | 3
-alt: Constant work-in-process; CONstant Work In Process
+alt: Constant work-in-process
 short: A pull method that keeps the total work in process in a line at a fixed number by releasing new work only when a finished unit leaves.
 detail: Spearman, Woodruff and Hopp described CONWIP in 1990 as an alternative to kanban. Instead of limiting WIP at each step, it limits total WIP over a routing. A card or token travels with a job, and when the job completes, the card returns to the start and releases the next. It is simple to run, suits products that differ between steps, and can be applied to a whole line or to part of one.
 purpose: To limit WIP and lead time without setting limits at every station.
@@ -138,7 +138,7 @@ rel: kanban wip-control littles-law toc
 ref: spearman hopp
 
 ## jit | Just-in-Time | 57 | 4 | Principle | 15
-alt: JIT; Just in time
+alt: JIT
 jp: jasuto in taimu | just in time
 short: Producing and delivering only what is needed, when it is needed and in the quantity needed.
 detail: Just-in-time is one of the two pillars of the Toyota Production System, alongside jidoka. Kiichiro Toyoda is credited with the idea in the 1930s, and Taiichi Ohno developed the system to put it into practice. In its demand-driven form it needs takt time, flow, pull and levelled production, together with stable processes. The term is sometimes applied loosely to deliveries only. In the system it means that each process receives what it needs at the time and quantity needed.
@@ -223,7 +223,7 @@ learn: pull
 ref: lexicon rothershook
 
 ## pfep | Plan for Every Part (PFEP) | 63 | 4 | Tool | 14
-alt: PFEP; Plan For Every Part
+alt: PFEP
 short: A table that records, for every part used, how it is packed, stored, delivered and replenished, so that material flow is planned for each part.
 detail: PFEP is a data tool used to design lean logistics. For each part number it holds supplier, pack quantity, container, usage rate, lead time, storage location, point of use and replenishment method. Using it, planners can size supermarkets, design routes and review inventory. The method is described in Lean Lexicon and in lean logistics practice.
 purpose: To plan how every part flows and is stored.

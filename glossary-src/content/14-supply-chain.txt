@@ -1,5 +1,5 @@
 ## milk-runs | Milk Runs | 62,215 | 14 | Technique | 4
-alt: Milk run; Milk-run delivery; Routed pickup
+alt: Milk-run delivery; Routed pickup
 short: A scheduled route in which a vehicle collects or delivers small quantities from or to several points in a fixed cycle.
 detail: The name comes from dairy collection. In lean logistics, one truck picks up from several suppliers or delivers to several lines on a set route and timetable, instead of each supplier sending a full truck. Internal milk runs by tuggers serve line locations. Frequency and fixed timing allow small batches and low inventory.
 purpose: To enable frequent small deliveries at reasonable cost.
@@ -211,7 +211,7 @@ rel: spaghetti-diagrams material-handling-route point-of-use-delivery
 ref: lexicon
 
 ## point-of-use-storage | Point-of-Use Storage | 324 | 14 | Practice | 1
-alt: POUS; Point-of-use storage
+alt: POUS
 short: Keeping material, tools or supplies where they are used so they can be picked without travel.
 detail: Storage is sized for the usage between replenishments. Items are labelled and in sequence.
 purpose: To cut travel.

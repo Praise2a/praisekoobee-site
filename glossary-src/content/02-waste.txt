@@ -33,7 +33,7 @@ learn: waste pull
 ref: ohno liker lexicon
 
 ## gemba-walks | Gemba Walks | 18 | 2 | Practice | 12
-alt: Gemba walk; Go and see; Management by walking around at the gemba
+alt: Management by walking around at the gemba
 jp: 現場 | gemba | the actual place
 short: A deliberate visit to where the work is done, to observe, ask questions and understand the process and its problems first hand.
 detail: Gemba means the actual place where work happens. A gemba walk has a purpose, such as following a product, checking a standard, or studying a problem. The walker observes the process, asks open questions, and respects the people doing the work. It is not an inspection or a social tour, and it is not a time to give instructions or solve the problem on the spot. Observations are noted and followed up with the team, often with a topic and a theme for the walk.
@@ -174,7 +174,7 @@ ref: womack lexicon
 note: Entries 25 and 26 are two halves of the same analysis. Sources use slightly different names for the middle class (necessary non-value-adding, business-value-adding, or incidental work).
 
 ## pce | Process Cycle Efficiency | 27,195,210 | 2 | Metric | 13
-alt: PCE; Value-Added Ratio; Flow efficiency; Value-added ratio
+alt: PCE; Value-Added Ratio; Flow efficiency
 short: The share of total lead time during which value is actually added to the product or service.
 detail: Process cycle efficiency compares value-adding time with total lead time. Because most of a typical lead time is waiting, PCE is usually small in traditional processes, often in the low single digits. It is a measure of flow rather than of how fast people work. The catalog lists value-added ratio as a separate item, but in practice it is the same calculation, and this entry treats them as one concept. Some organizations define the numerator or denominator differently, for example using cycle time instead of lead time, so definitions should be stated beside the figure.
 purpose: To show how much of the lead time is value-adding and to track the effect of improvement on flow.
@@ -227,7 +227,7 @@ learn: waste std
 ref: montgomery dennis
 
 ## waste-walks | Waste Walks | 30 | 2 | Practice | 11
-alt: Muda walk; Waste hunt; Waste walk
+alt: Muda walk; Waste hunt
 short: A short, team-based walk through an area to spot and list wastes, using the eight-waste categories as a guide.
 detail: A waste walk is a structured observation exercise. A small group walks the process, each person looks for one or two waste types, and findings are written on notes with location and a simple size estimate. The group meets after the walk to group findings and pick the biggest. It is useful as training and as the first step of a kaizen event. A Toyota practice associated with the term is Ohno's chalk circle, where a person stands in a drawn circle and observes a process for an extended time.
 purpose: To train eyes and generate improvement ideas quickly.
@@ -307,7 +307,7 @@ learn: vsm
 ref: rothershook lexicon lex:product-family-matrix
 
 ## value-stream-improvement | Value Stream Improvement | 346 | 2 | Practice | 15
-alt: Value stream improvement plan; Value stream kaizen
+alt: Value stream improvement plan
 short: The ongoing work of improving a value stream step by step from the current state to a future state, using a plan reviewed regularly.
 detail: Value stream improvement follows value stream mapping. The future-state map is broken into steps that are planned, assigned and reviewed, often as yearly value stream plans with loops such as flow and pull. Some authors call the system-level work flow kaizen and the process-level work process kaizen. Reviews are held by the value stream manager and leaders on a regular schedule. Improvement is complete only when the new state is in place and standard.
 purpose: To turn a future-state design into results.

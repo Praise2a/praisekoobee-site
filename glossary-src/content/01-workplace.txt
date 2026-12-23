@@ -51,7 +51,7 @@ play: 5sg
 ref: hirano lexicon lex:red-tag
 
 ## shadow-boards | Shadow Boards | 4 | 1 | Tool | -
-alt: Tool shadow board; Shadow board
+alt: Tool shadow board
 short: A board or foam insert with an outline of each tool, so that missing items are seen at once and every tool has one place.
 detail: A shadow board shows the shape of each tool in a contrasting colour behind or around it. The outline serves as a label, and the empty outline shows what is missing and who might have it. Boards sit at the point of use, at working height, with the most-used tools closest. Shadowing also exists as foam-cut drawers or tool chests, and the same idea works for fixtures, gauges and cleaning equipment.
 purpose: To cut the time spent looking for tools and to make missing, damaged or misplaced items visible within seconds.
@@ -87,7 +87,7 @@ ref: hirano lexicon lex:visual-management
 note: Sources use visual management, visual workplace and visual control with overlapping meaning. Here, visual management is the overall approach and visual controls are the devices that prompt or limit actions.
 
 ## visual-controls | Visual Controls | 6 | 1 | Tool | -
-alt: Visual control
+alt: 
 short: A device or marking in the work area that tells people, at a glance, how work should be done or whether something is out of its normal condition.
 detail: A visual control goes beyond showing information. A min-max line on a container, a coloured gauge zone, a kanban card rail, a floor outline for a pallet, or a lamp on a machine each indicate what the standard is and prompt a person to act when it is not met. The device sits in the work and is understood without training in a system. Strong visual controls make the right action the easy one and the wrong one obvious.
 purpose: To guide and constrain work through the environment, so that correct behaviour does not depend on memory or supervision.

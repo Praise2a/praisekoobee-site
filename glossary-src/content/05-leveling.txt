@@ -119,7 +119,7 @@ rel: heijunka capacity-leveling workload-leveling
 ref: hopp lexicon
 
 ## epei | EPEI (Every Part Every Interval) | 71 | 5 | Metric | 9
-alt: EPEI; EPEx; Every Part Every Interval; Every Product Every Interval
+alt: EPEx; Every Part Every Interval; Every Product Every Interval
 short: The time interval in which all products on a shared process can be run once, which shows how often each can be produced and how small the batch can be.
 detail: EPEI states the cycle at which a process can make every product it makes. If a machine makes 10 products and the cycle takes one week, its EPEI is one week. Shortening it requires shorter changeovers or more capacity. EPEI helps to size batches and decide how often a supermarket is replenished. The Lean Lexicon uses the form EPEx (every part every x).
 purpose: To set the smallest sensible batch size and the replenishment frequency.
@@ -182,7 +182,7 @@ rel: sequential-pull finished-goods-inventory heijunka
 ref: lexicon lex:build-to-order
 
 ## paced-withdrawal | Paced Withdrawal | 269 | 5 | Technique | 4
-alt: Paced withdrawal; Pitch-based withdrawal
+alt: Pitch-based withdrawal
 short: Releasing production instructions to work areas and withdrawing completed product from them at a fixed, frequent pace.
 detail: The Lean Lexicon describes paced withdrawal as a way of linking material flow with information flow. In its illustration, a handler circulates through the whole route every 20 minutes. The handler starts by taking production kanban from a heijunka box, delivers them to the production process, and picks up the finished product to take to the supermarket.
 purpose: To control release and withdrawal at a steady rhythm.
@@ -212,7 +212,7 @@ rel: heijunka-box information-flow pacemaker-process
 ref: lex:production-control lexicon
 
 ## pitch-board | Pitch Board | 337 | 5 | Tool | 1
-alt: Pitch board; Pitch chart
+alt: Pitch chart
 short: A visual board that shows planned and actual output for each pitch interval.
 detail: A pitch board shows, for each pitch, the planned and actual quantity and the reason for any gap. It is used with the heijunka box and gives the team a short interval to check.
 purpose: To check pace at pitch.

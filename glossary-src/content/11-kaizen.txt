@@ -128,7 +128,7 @@ learn: kaizen
 ref: rother
 
 ## improvement-kata | Improvement Kata | 163 | 11 | Method | 12
-alt: IK; Improvement kata
+alt: IK
 short: A four-step pattern: understand the direction, grasp the current condition, establish the next target condition, and experiment toward it.
 detail: The learner uses a storyboard to show the challenge, current condition, target condition and the obstacles, and records each experiment with expected and actual results.
 purpose: To teach improvement.
@@ -221,7 +221,7 @@ rel: employee-suggestion-systems daily-kaizen kaizen-newspapers
 ref: mann
 
 ## kaizen-newspapers | Kaizen Newspapers | 169 | 11 | Tool | 1
-alt: Kaizen newspaper; Kaizen action sheet
+alt: Kaizen action sheet
 short: A one-page sheet kept during a kaizen event that lists tasks to do, who owns them and their status, so that follow-up is not lost.
 detail: The sheet is posted in the work area and updated during and after the event. It lists items still open, owners and dates. It acts as the follow-up list.
 purpose: To track actions.
@@ -314,7 +314,7 @@ rel: hansei yokoten pdca a3-management
 ref: liker
 
 ## reflection-learning-cycles | Reflection and Learning Cycles | 297 | 11 | Practice | 12
-alt: Learning cycles; Reflection cycles
+alt: Reflection cycles
 short: Regular, scheduled reflection on results and methods so that each cycle of work leads to improvement in the next.
 detail: These are periodic reviews, such as end-of-shift, end-of-week or end-of-project reflections. They use questions such as what went well, what did not, and what will we change. They are the group form of hansei.
 purpose: To learn.

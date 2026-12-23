@@ -16,7 +16,7 @@ learn: std
 ref: ohno monden lexicon lex:standardized-work
 
 ## sops | Standard Operating Procedures (SOPs) | 76 | 6 | Tool | 7
-alt: SOP; SOPs; Standard operating procedure; Work procedure
+alt: SOP; Work procedure
 short: Written instructions that define how a task is to be carried out, including steps, responsibilities and controls.
 detail: An SOP is a controlled document. It may describe safe, regulatory or quality-critical tasks, such as lockout, cleaning, calibration or batch release. In lean systems the SOP is paired with visual work instructions and standardized work so that the written control and the shop-floor reality agree. Document control matters: the version at the point of use must be the current one.
 purpose: To make critical tasks consistent and auditable.
@@ -184,7 +184,7 @@ learn: std
 ref: dennis
 
 ## operator-machine-charts | Operator-Machine Charts | 86 | 6 | Tool | 2
-alt: Man-machine chart; Operator machine chart; Worker-machine chart
+alt: Man-machine chart; Worker-machine chart
 short: A time chart showing what an operator and one or more machines are doing at each moment of a cycle, to find idle time.
 detail: Two or more columns, such as operator and machine, are plotted against time. Working and idle periods are shaded. The chart reveals waiting of the operator or the machine and how many machines an operator can handle. It is a classic industrial engineering tool also used in multimachine handling design.
 purpose: To balance operator and machine.
@@ -202,7 +202,7 @@ learn: std lb
 ref: dennis montgomery
 
 ## multi-activity-charts | Multi-Activity Charts | 87 | 6 | Tool | 2
-alt: Multiple activity chart; Multi-activity chart
+alt: Multiple activity chart
 short: A time chart that shows the activities of several people or machines together to find idle time and coordinate work.
 detail: A multi-activity chart extends the operator-machine chart to teams. Each column is a person or machine and bars show work and idle periods. It is used to plan changeover teams, maintenance work and group tasks.
 purpose: To coordinate work between several resources.
@@ -300,7 +300,7 @@ learn: std
 ref: twi dinero
 
 ## multimachine-handling | Multimachine Handling | 266 | 6 | Technique | 3
-alt: Multi-machine handling; Multiple machine operation
+alt: Multiple machine operation
 short: Assigning one operator to run more than one machine, usually in a process-village layout, by separating human work from machine work.
 detail: The Lean Lexicon describes it as the work practice of assigning operators to operate more than one machine in a process village layout. It needs human work to be separated from machine work and is helped by jidoka and auto-eject.
 purpose: To raise labour productivity.
@@ -315,7 +315,7 @@ rel: multiprocess-handling jidoka operator-machine-charts hanedashi
 ref: lex:multimachine-handling lexicon
 
 ## multiprocess-handling | Multiprocess Handling | 267 | 6 | Technique | 3
-alt: Multi-process handling
+alt: 
 short: Assigning one operator to run several different process steps in sequence, as in a cell.
 detail: The operator follows the product through a series of machines. It supports one-piece flow and flexible manpower.
 purpose: To flow work with few people.

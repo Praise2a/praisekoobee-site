@@ -1,5 +1,5 @@
 ## tpm | Total Productive Maintenance (TPM) | 108 | 8 | Management System | 11
-alt: TPM; Total Productive Maintenance
+alt: TPM
 short: A company-wide approach to maintenance in which operators and maintenance staff together aim at zero breakdowns, zero defects and zero accidents by caring for the equipment and removing its losses.
 detail: TPM was developed in Japan and formalised by the Japan Institute of Plant Maintenance, with Seiichi Nakajima as a leading author. It grew out of the preventive maintenance work at Nippondenso, a Toyota group company. The common model has eight pillars: autonomous maintenance, focused improvement, planned maintenance, quality maintenance, early equipment management, training, office TPM, and safety and environment. The measure of progress is overall equipment effectiveness. TPM is a complementary method rather than a part of the original Toyota Production System, though the two are used together.
 purpose: To maximise the effectiveness of equipment over its life by involving everyone who touches it.
@@ -81,7 +81,7 @@ rel: tpm 3p autonomous-maintenance design-for-flow
 ref: nakajima
 
 ## oee | Overall Equipment Effectiveness | 113,196 | 8 | Metric | 13,3
-alt: OEE; Overall Equipment Effectiveness (OEE)
+alt: OEE
 short: The share of planned production time that equipment spends making good parts at the ideal rate, equal to availability times performance times quality.
 detail: OEE comes from TPM and was set out by Seiichi Nakajima. It is a single measure that combines three ways in which the planned time is lost: stops (availability), slow running and minor stops (performance) and defects (quality). It can be written as fully productive time divided by planned production time. Because it is a ratio of times, the same figure comes from multiplying the three factors. The ideal rate must be agreed and stated, since changing it changes OEE. OEE is a diagnostic, not a target to maximise for its own sake.
 purpose: To expose the losses of equipment, rank them and track improvement.
@@ -101,7 +101,7 @@ ref: nakajima iso22400 lexicon lex:overall-equipment-effectiveness
 note: Entries 113 and 196 are the same metric listed under maintenance and under performance measurement. The worked example uses the same caster week as the Lean Sensei OEE, OOE and TEEP chapter.
 
 ## ooe | Overall Operations Effectiveness | 114,197 | 8 | Metric | 13
-alt: OOE; Overall Operations Effectiveness (OOE); Overall Operational Effectiveness
+alt: OOE; Overall Operational Effectiveness
 short: Fully productive time divided by operations time, where operations time is calendar time less unscheduled plant closures.
 detail: OOE uses a broader time base than OEE. The base is the time the plant is scheduled to be open, which includes planned stops such as meetings, planned maintenance and changeovers that OEE leaves out of its planned production time. Because the numerator is the same fully productive time, OOE is always at or below OEE. The difference shows how much of the open time is taken by planned stops. Definitions of OOE are less standard than OEE, so the base should be stated beside the figure.
 purpose: To show the effect of planned stops that OEE excludes.
@@ -120,7 +120,7 @@ ref: iso22400 nakajima
 note: Entries 114 and 197 are the same metric. Operations time here follows the Lean Sensei chapter, calendar time less unscheduled closure.
 
 ## teep | Total Effective Equipment Performance | 115,198 | 8 | Metric | 13
-alt: TEEP; Total Effective Equipment Performance (TEEP)
+alt: TEEP
 short: Fully productive time divided by total calendar time, showing how much of the whole clock the asset spends making good product.
 detail: TEEP uses all calendar time as its base, including time when the plant is closed or the equipment is not scheduled. It equals OEE times utilization, where utilization is planned production time over calendar time. TEEP is useful for capacity planning and capital decisions, because it shows how much more output the asset could give before new equipment is needed.
 purpose: To show how fully the asset is used over its whole life.

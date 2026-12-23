@@ -1,5 +1,5 @@
 ## pdca | PDCA | 133 | 10 | Method | 11
-alt: Plan-Do-Check-Act; Plan Do Check Act; Deming cycle; Shewhart cycle
+alt: Plan-Do-Check-Act; Deming cycle; Shewhart cycle
 short: A four-step cycle for improvement: plan a change, do it on a small scale, check the results against the plan, and act to standardise or adjust.
 detail: The cycle is associated with Walter Shewhart and W. Edwards Deming, and was widely taught in Japan after the Second World War. In Toyota, PDCA is the basis of the A3 process and daily management. Check is the step most often skipped, and act means either to standardise what worked or to go around again with what was learned. Deming later preferred Study to Check, which gave PDSA.
 purpose: To make improvement a repeated learning routine.
@@ -16,7 +16,7 @@ ref: deming sobek liker
 note: Many sources attribute the cycle to Shewhart or Deming. Toyota practice uses the plan-do-check-act wording.
 
 ## pdsa | PDSA | 134 | 10 | Method | 11
-alt: Plan-Do-Study-Act; Plan Do Study Act
+alt: Plan-Do-Study-Act
 short: A version of PDCA in which the third step is Study, emphasising learning from the gap between prediction and result.
 detail: Deming used Study instead of Check in his later writing, because check suggested only inspection. The PDSA form is common in healthcare improvement. The structure and use are the same as PDCA.
 purpose: To emphasise learning.
@@ -80,7 +80,7 @@ ref: liker sobek
 note: Toyota's own wording of the eight steps differs slightly across publications. The list here follows commonly cited versions.
 
 ## five-whys | 5 Whys | 138 | 10 | Technique | 7
-alt: Five Whys; 5-Why; Why-why analysis
+alt: Five Whys; Why-why analysis
 short: Asking why repeatedly, usually about five times, to move from a symptom to a cause that can be fixed.
 detail: The technique is associated with Taiichi Ohno, who wrote about it in his description of the Toyota system. The point is not the number five but to continue until a cause is found that can be acted on. Each answer must be verified by facts, and branches can appear. Poor use leads to blaming people.
 purpose: To find the cause.
@@ -205,7 +205,7 @@ ref: tague ishikawa
 note: Entries 104 (Quality Check Sheets) and 147 (Check Sheets) are treated as one tool.
 
 ## run-charts | Run Charts | 148 | 10 | Tool | 13
-alt: Run chart; Trend chart
+alt: Trend chart
 short: A line graph of a measure plotted in time order, used to see trends, shifts and cycles.
 detail: A run chart shows data with a median line. Patterns such as a sustained run of points on one side of the median suggest a real change. Run charts are simpler than control charts.
 purpose: To see change.
@@ -237,7 +237,7 @@ rel: histograms run-charts root-cause-verification fishbone
 ref: tague montgomery
 
 ## histograms | Histograms | 150 | 10 | Tool | -
-alt: Histogram; Frequency distribution
+alt: Frequency distribution
 short: A bar chart showing how often measured values fall into ranges, which reveals the shape and spread of a process.
 detail: Data are grouped into bins and counted. The shape shows centring, spread, skew and multiple peaks that suggest mixed sources. With specification limits, a histogram shows how much of the output is out of tolerance.
 purpose: To see variation.

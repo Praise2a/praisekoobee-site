@@ -89,7 +89,7 @@ play: smed
 ref: shingo dennis
 
 ## ecrs | ECRS (Eliminate, Combine, Rearrange, Simplify) | 129 | 9 | Technique | 6,11
-alt: ECRS; Eliminate Combine Rearrange Simplify
+alt: Eliminate Combine Rearrange Simplify
 short: A four-question checklist for improving any step of a process: can it be eliminated, combined, rearranged or simplified.
 detail: ECRS comes from industrial engineering methods improvement. Questions are asked in order: eliminate steps that are not needed, combine steps that can be done together, rearrange the sequence, simplify what remains. It is used in SMED, in motion study and in kaizen.
 purpose: To structure improvement thinking.

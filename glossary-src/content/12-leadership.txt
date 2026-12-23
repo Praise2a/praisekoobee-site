@@ -1,5 +1,5 @@
 ## leader-standard-work | Leader Standard Work | 173 | 12 | Practice | 6
-alt: LSW; Leader standard work
+alt: LSW
 short: A defined routine of regular tasks for each leader, such as gemba checks, board reviews and coaching, so that supervision follows a standard like other work.
 detail: Leader standard work lists what a leader does each shift, day and week at the process and in meetings, with timing and a checklist. David Mann describes it as a core element of a lean management system. It is built from the leader's role, reviewed with their manager, and changed as the system matures. A visible routine also gives teams a predictable time to raise problems.
 purpose: To make leadership behaviours consistent and to keep standards in place.
@@ -76,7 +76,7 @@ ref: lexicon lex:hoshin-kanri liker3
 note: Entries 177, 178 and 292 are treated as one concept. Sources differ on whether hoshin kanri means more than strategy deployment, for example by including the management of daily work.
 
 ## catchball | Catchball | 179 | 12 | Practice | 12
-alt: Catch ball
+alt: 
 short: A two-way exchange in which targets and plans are passed between levels, discussed and revised until they are agreed.
 detail: In hoshin kanri, a draft objective is passed down with its reasoning, the receiving level considers what is feasible and the resources needed, and returns a proposal. The back-and-forth is repeated until both sides agree. It builds understanding and commitment.
 purpose: To make objectives realistic and owned.
@@ -91,7 +91,7 @@ rel: hoshin-kanri x-matrix strategic-alignment nemawashi
 ref: lexicon
 
 ## x-matrix | X-Matrix | 180 | 12 | Tool | 15
-alt: Hoshin X matrix; X-matrix
+alt: Hoshin X matrix
 short: A one-page matrix that links long-term objectives, annual objectives, improvement priorities and metrics, with owners, in a single view.
 detail: The four corners of the X hold long-term objectives, annual objectives, top-level improvement priorities and targets to improve. The cells between them show relationships. Owners are listed on the right.
 purpose: To show alignment.
@@ -106,7 +106,7 @@ rel: hoshin-kanri catchball strategic-alignment
 ref: lexicon
 
 ## gemba-coaching | Gemba Coaching | 182 | 12 | Practice | 11
-alt: Coaching at the gemba; Gemba coaching
+alt: Coaching at the gemba
 short: Coaching people at the place where work is done, by observing the process with them and asking questions that develop their thinking.
 detail: Instead of giving solutions, the coach goes to the gemba, watches, asks about target and obstacles, and agrees a next step. It is the main vehicle for developing problem-solving skill.
 purpose: To develop people.
@@ -258,7 +258,7 @@ rel: lean-coaching gemba-coaching jishuken
 ref: lexicon lex:sensei
 
 ## true-north | True North | 281 | 12 | Principle | 15
-alt: True north; Direction of improvement
+alt: Direction of improvement
 short: A statement of the ideal state an organization is moving toward, used to align improvement.
 detail: The Lean Enterprise Institute describes true north as the direction. Examples include zero defects, one-piece flow, 100 percent value added. It is a direction, not a goal to reach.
 purpose: To align.
@@ -288,7 +288,7 @@ rel: improvement-governance lean-coaching lean-transformation
 ref: liker
 
 ## group-leader | Group Leader | 283 | 12 | Manufacturing Concept | 12
-alt: Group leader (Toyota)
+alt: 
 short: A Toyota shop-floor leadership role above the team leader, responsible for a group of teams and for problem solving and development.
 detail: At Toyota, team members work in teams led by team leaders, and several teams form a group under a group leader. The group leader supports team leaders and responds to andon, handling larger problems.
 purpose: To support teams.
@@ -304,7 +304,7 @@ ref: liker liker2
 note: Role titles differ between Toyota sites and other companies. The description here is general.
 
 ## team-leader | Team Leader | 284 | 12 | Manufacturing Concept | 12
-alt: Team leader (Toyota)
+alt: 
 short: The first-line leader of a small team, who helps with problems, fills in for absent members and trains the team.
 detail: The team leader is the first to respond to andon, supports members and keeps standards. Spans of control are small in Toyota, so the leader can help.
 purpose: To support.

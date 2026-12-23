@@ -1,5 +1,5 @@
 ## lean-transformation | Lean Transformation | 227 | 15 | Framework | 12
-alt: Lean transformation; Lean journey
+alt: Lean journey
 short: The company-wide change, over years, from traditional management to a lean system of operations, management and culture.
 detail: The Lean Enterprise Institute describes the transformation as a change in how an organization thinks and works, including purpose, process, people, and the management system that supports them. It is not a collection of tools. It takes years and visible leadership.
 purpose: To change how the organization works.
@@ -91,7 +91,7 @@ rel: a3-problem-solving a3-coaching hoshin-kanri
 ref: shook sobek
 
 ## rapid-learning-cycles | Rapid Learning Cycles | 233 | 15 | Method | 11
-alt: Learning cycles; Rapid experimentation
+alt: Rapid experimentation
 short: Short build-test-learn loops used to reduce uncertainty early, in product development and improvement.
 detail: Each cycle states what is to be learned, runs a test and records the result. Cycles are short and many.
 purpose: To learn fast.
@@ -121,7 +121,7 @@ rel: lppd cellular-manufacturing 3p design-in-quality
 ref: ward
 
 ## lean-automation | Lean Automation | 235 | 15 | Principle | 7
-alt: Lean automation; Smart automation
+alt: Smart automation
 short: Automation that is simple, right-sized and built on stable processes, so it supports people and flow instead of replacing judgment.
 detail: Toyota prefers to automate after the process is stable and to use low-cost devices. Jidoka, chaku-chaku and karakuri are examples.
 purpose: To automate wisely.
@@ -152,7 +152,7 @@ ref: lex:chaku-chaku lexicon
 note: Entries 236 (Chaku-Chaku) and 278 (Chaku-Chaku Line) are one concept: the technique and the line built with it.
 
 ## karakuri | Karakuri Kaizen | 237 | 15 | Technique | 11
-alt: Karakuri; Karakuri kaizen
+alt: Karakuri
 jp: karakuri | mechanism, mechanical trick
 short: Low-cost mechanical devices, often using gravity, springs or levers, that perform simple work such as moving or feeding parts without power.
 detail: The word karakuri refers to traditional Japanese mechanical dolls. In lean, it describes simple gravity or lever mechanisms that do work. Examples include gravity chutes and cam-driven feeders. They are made by the people at the line.
@@ -319,7 +319,7 @@ rel: value-stream-manager value-stream-improvement value-stream-mapping lean-man
 ref: rothershook womack
 
 ## continuous-improvement-management-systems | Continuous Improvement Management Systems | 248 | 15 | Management System | 12
-alt: CIMS; CI management system; Lean management system
+alt: CIMS; CI management system
 short: The combined set of routines, roles, boards and reviews through which an organization directs and sustains improvement.
 detail: It links daily management, improvement projects, governance and training. Names differ by company.
 purpose: To sustain improvement.
@@ -349,7 +349,7 @@ rel: four-ms jit heijunka tpm
 ref: lex:basic-stability lexicon
 
 ## capital-linearity | Capital Linearity | 255 | 15 | Principle | 3
-alt: Capital linearity
+alt: 
 short: Buying equipment so that capacity can be added or removed in small steps, keeping capital per unit nearly constant as volume changes.
 detail: The Lean Lexicon contrasts one large line with several small cells. Small units give flexibility.
 purpose: To scale.
@@ -424,7 +424,7 @@ rel: flexible-manpower capital-linearity u-cells
 ref: lex:labor-linearity lexicon
 
 ## 3p | Production Preparation Process (3P) | 273 | 15 | Method | 3
-alt: 3P; Production Preparation Process
+alt: 3P
 short: A method for designing a production process from scratch using cardboard mock-ups and cross-functional teams to explore several options.
 detail: The Lean Lexicon describes 3P as a way of designing products and processes to use the least resources. Teams build full-scale models, test flow and choose among alternatives.
 purpose: To design lean processes.
@@ -471,7 +471,7 @@ ref: morgan ward
 note: Entries 299 and 300 are one concept (Shusa is the Japanese title for the chief engineer).
 
 ## concept-paper | Concept Paper | 301 | 15 | Tool | 15
-alt: Concept paper
+alt: 
 short: A short document, written by the chief engineer, that states the product concept, the customer, key targets and the approach.
 detail: The Lean Enterprise Institute describes the concept paper as a powerful tool to align a development team.
 purpose: To align.
@@ -517,7 +517,7 @@ ref: ward
 note: This term is used loosely in the literature. The description here is general and should be checked against the source Praise has in mind.
 
 ## cross-functional-teams | Cross-Functional Teams | 304 | 15 | Practice | 12
-alt: Cross-functional team
+alt: 
 short: Teams made of people from different functions who work together on a shared goal.
 detail: Teams include design, production, quality and supply.
 purpose: To integrate.
@@ -593,7 +593,7 @@ rel: rapid-learning-cycles set-based-concurrent-engineering 3p
 ref: ward ries
 
 ## study-phase-kentou | Study Phase (Kentou) | 311 | 15 | Method | 15
-alt: Kentou; Study phase
+alt: Kentou
 short: An early phase of product development where options are explored and knowledge is built before a design is selected.
 detail: Kentou refers to study. Kanji not confirmed here.
 purpose: To explore.
@@ -625,7 +625,7 @@ rel: qfd lppd lean-management-accounting
 ref: ward lexicon
 
 ## trade-off-curves | Trade-Off Curves | 313 | 15 | Tool | 15
-alt: Limit curves; Tradeoff curves
+alt: Limit curves
 short: Charts that show how one design characteristic varies with another, so teams can make informed trade-offs.
 detail: They store knowledge from tests.
 purpose: To decide.
@@ -670,7 +670,7 @@ rel: design-in-quality customer-gemba lppd target-costing
 ref: akao
 
 ## resident-engineer | Resident Engineer | 317 | 15 | Practice | 15
-alt: Resident engineers
+alt: 
 short: An engineer from the development team placed at a production or supplier site to solve problems and carry knowledge both ways.
 detail: Resident engineers link design and plants.
 purpose: To connect.
@@ -715,7 +715,7 @@ rel: lean-thinking value-stream-management supplier-development
 ref: womack
 
 ## lean-consumption | Lean Consumption | 341 | 15 | Principle | 15
-alt: Lean consumption
+alt: 
 short: Applying lean thinking to the customer's side: making it easy for customers to get what they need with little time and effort.
 detail: Womack and Jones wrote about lean consumption and lean provision in Lean Solutions. The Lean Lexicon describes lean consumption as providing exactly what the customer wants.
 purpose: To serve customers.
@@ -730,7 +730,7 @@ rel: lean-provision lean-thinking
 ref: womacksol lex:lean-consumption
 
 ## lean-provision | Lean Provision | 342 | 15 | Principle | 15
-alt: Lean provision
+alt: 
 short: Applying lean thinking to the supplier's side of a product or service, so that provision serves the customer with little waste.
 detail: Lean provision mirrors lean consumption. The Lean Lexicon describes it as a way for providers to deliver with minimal waste.
 purpose: To serve.
