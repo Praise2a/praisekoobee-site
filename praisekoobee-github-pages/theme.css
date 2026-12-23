@@ -159,7 +159,7 @@
 /* ===== Graphs and pictures sit on warm white in both themes (glossary figures, consulting diagrams) ===== */
 :root .gl-fig,:root .cfg figure{background:#FFFCF7;border-color:#C9BBA7;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--panel:#F3ECDD;--panel-2:#EAE2D6;--line:#C9BBA7;--steel:#51483D;--accent:#74551F;--accent-2:#5E4519;--t1:#29241F;--t2:#29241F;--t3:#51483D;--t4:#51483D}
 .gl-fig figcaption,.cfg figure figcaption{color:#51483D}
-:root .gl-fig .f-fa+text.f-t,:root .gl-fig .f-fa+text.f-m,:root .gl-fig .f-fa+text.f-a{fill:#FFFCF7}
+:root .gl-fig rect.f-fa+text.f-t,:root .gl-fig rect.f-fa+text.f-m,:root .gl-fig rect.f-fa+text.f-a,:root .gl-fig rect.f-fa+text.f-t+text.f-t{fill:#FFFCF7}
 
 /* ===== Dark insets (simulators, figures) keep dark form fields and tiles on the light theme ===== */
 :root:root[data-theme="light"] :is(.fig,.jd-simhost,.jd-sim,.lb-simhost,.fs-sim) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:#0F0D0B;color:#F2EDE6;border-color:#4A433B}
@@ -178,3 +178,4 @@
 
 /* Active tab labels on the light page */
 :root:root[data-theme="light"] .jk-tabs .jk-tab.on{color:#29241F;border-color:#74551F}
+:root:root[data-theme="light"] .gl-az button[aria-pressed="true"]:hover:not(:disabled){background:#74551F;border-color:#74551F;color:#FFFCF7}
