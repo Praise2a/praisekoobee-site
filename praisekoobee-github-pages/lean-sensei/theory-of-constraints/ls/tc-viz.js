@@ -9,12 +9,26 @@
 
   /* A line of stations with capacity bars. items: [{name, cap, q?}] demand: number. The lowest capacity is marked. */
   V.lineCaps = function (items, o) {
-    o = o || {}; var n = items.length, W = 640, bw = Math.min(96, (W - 60) / n - 14), max = Math.max.apply(null, items.map(function (i) { return i.cap; }).concat([o.demand || 0])) * 1.12, H = 250, b = '', mi = 0;
+    o = o || {}; var n = items.length, W = 640, bw = Math.min(96, (W - 60) / n - 14), max = Math.max.apply(null, items.map(function (i) { return i.cap; }).concat([o.demand || 0])) * 1.12, H = 290, b = '', mi = 0, TOP = 40;
+    var yLine = o.demand ? 190 - o.demand / max * 150 : null;
     items.forEach(function (it, i) { if (it.cap < items[mi].cap) mi = i; });
-    items.forEach(function (it, i) { var x = 40 + i * (bw + 14), h = it.cap / max * 150, isC = i === mi && !o.noMark; b += rect(x, 190 - h, bw, h, isC ? RED : BLU, 'none', 2) + txt(x + bw / 2, 184 - h, fmt(it.cap, o.dp == null ? 1 : o.dp), { size: 11, bold: isC }) + multi(x + bw / 2, 208, it.name, 13, { size: 10 }); if (i < n - 1) b += arrow(x + bw + 1, 120, x + bw + 13, 120, MUT); });
-    if (o.demand) { var y = 190 - o.demand / max * 150; b += '<line x1="30" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" stroke="' + ACC + '" stroke-dasharray="6 4"/>' + txt(W - 12, y - 6, 'demand ' + o.demand, { anchor: 'end', size: 10.5, fill: ACC }); }
-    b += txt(20, 22, o.unit || 'units per day', { anchor: 'start', size: 10.5, fill: MUT });
-    return svg(W, H, o.title || 'Capacity of each station', 'Capacity per station: ' + items.map(function (i) { return i.name + ' ' + fmt(i.cap); }).join(', ') + (o.demand ? '. Demand ' + o.demand + '.' : '') + ' The lowest is ' + items[mi].name + '.', b);
+    items.forEach(function (it, i) {
+      var x = 40 + i * (bw + 14), h = it.cap / max * 150, isC = i === mi && !o.noMark, top = 190 - h, ly = 184 - h, inside = yLine != null && Math.abs(ly - yLine) < 16 + 3;
+      b += rect(x, top, bw, h, isC ? RED : BLU, 'none', 2);
+      /* a bar value that would sit on the demand line goes inside the bar, in dark type */
+      b += inside ? txt(x + bw / 2, top + 17, fmt(it.cap, o.dp == null ? 1 : o.dp), { size: 12, bold: true, fill: '#131110' }) : txt(x + bw / 2, ly, fmt(it.cap, o.dp == null ? 1 : o.dp), { size: 11, bold: isC });
+      b += multi(x + bw / 2, 208, it.name, 13, { size: 10 }); if (i < n - 1) b += arrow(x + bw + 1, 120, x + bw + 13, 120, MUT);
+    });
+    var dem = o.demand ? Math.round(o.demand * 10) / 10 : 0, takt = o.demand && o.minPerDay ? Math.round(o.minPerDay / o.demand * 100) / 100 : null;
+    if (o.demand) {
+      /* dark halo under a thicker, brighter dashed line so it shows on bars and background in both looks */
+      b += '<line x1="30" x2="' + (W - 10) + '" y1="' + yLine + '" y2="' + yLine + '" stroke="#131110" stroke-width="5" opacity=".85"/><line x1="30" x2="' + (W - 10) + '" y1="' + yLine + '" y2="' + yLine + '" stroke="#F2D27A" stroke-width="2.4" stroke-dasharray="9 5"/>';
+      var l1 = 'Demand rate: ' + dem + ' ' + (o.demandUnit || 'units a day'), l2 = takt ? 'Takt time = ' + o.minPerDay + ' min \u00F7 ' + dem + ' = ' + takt + ' min a unit' : 'Takt time = available minutes \u00F7 this rate';
+      b += rect(W - 290, 36 - TOP + 4, 280, 36, '#131110', '#F2D27A', 4) + '<line x1="' + (W - 280) + '" x2="' + (W - 258) + '" y1="' + (36 - TOP + 15) + '" y2="' + (36 - TOP + 15) + '" stroke="#F2D27A" stroke-width="2.4" stroke-dasharray="6 3"/>' + txt(W - 250, 36 - TOP + 19, l1, { anchor: 'start', size: 11, fill: '#F2D27A', bold: true }) + txt(W - 280, 36 - TOP + 35, l2, { anchor: 'start', size: 10, fill: '#E7DFD2' });
+    }
+    b += txt(20, 22 - TOP + 12, o.unit || 'units per day', { anchor: 'start', size: 10.5, fill: MUT });
+    var body = '<g transform="translate(0,' + TOP + ')">' + b + '</g>';
+    return svg(W, H, o.title || 'Capacity of each station', 'Capacity per station: ' + items.map(function (i) { return i.name + ' ' + fmt(i.cap); }).join(', ') + (o.demand ? '. Demand rate ' + dem + ' units a day' + (takt ? ', which is a takt time of ' + takt + ' minutes a unit' : '') + '.' : '') + ' The lowest is ' + items[mi].name + '.', body);
   };
   /* Two bars per station: formula capacity and simulated output, so the learner can see the difference. */
   V.formulaVsSim = function (names, formula, sim, o) {
@@ -136,5 +150,5 @@
   F.ecfig = function (a) { return F.ec(a); };
   F.lineCaps = function (a) { return V.lineCaps(a.items, a); };
   F.timeSplit = function (a) { return V.timeSplit(a.rows, a); };
-  F.factoryPlan = function () { var p = JD.toc.plan(JD.toc.factory()); return V.lineCaps(p.stations.map(function (s) { return { name: s.name, cap: s.relCap }; }), { demand: p.demand, title: 'The steel cell: capacity of each station in units released a day', unit: 'units of release a day the station can handle (formula)' }); };
+  F.factoryPlan = function () { var p = JD.toc.plan(JD.toc.factory()); return V.lineCaps(p.stations.map(function (s) { return { name: s.name, cap: s.relCap }; }), { demand: p.demand, minPerDay: JD.toc.factory().minPerDay, title: 'The steel cell: capacity of each station in units released a day', unit: 'units of release a day the station can handle (formula)' }); };
 })(typeof window !== 'undefined' ? window : globalThis);
