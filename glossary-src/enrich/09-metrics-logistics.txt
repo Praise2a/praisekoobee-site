@@ -1,0 +1,364 @@
++ on-time-delivery
+detail: On-time delivery is the share of orders, order lines or shipments delivered by the date the customer asked for or was promised. The definition must say which date counts, whether early deliveries count as on time, and whether it is measured by order or by line. A figure that is high with a wide window can still hide a poor customer experience, so many plants also track lateness in days.
+purpose: To measure how reliably the plant delivers.
+how: Each delivery is compared with the agreed date and counted as on time or late under a written rule.
+when: In weekly and monthly performance reviews and in daily delivery boards.
+apply: Define the date and the window; Define the unit counted; Record each delivery; Calculate the rate; Review late items by cause
+formula: On-time delivery = Deliveries made on time / Total deliveries x 100
+worked: 188 of 200 order lines shipped by the promised date. // OTD = 188 / 200 x 100 = 94 percent.
+example: A pipe fittings plant ships 188 of 200 order lines on the promised date in a week, and the 12 late lines are reviewed by cause.
+benefits: Plain and meaningful to customers.
+limits: Depends on the definition and the date used. Does not show how late.
+mistakes: Using an internal date; Counting early as on time without saying so; Not looking at causes of the late lines
+rel: schedule-adherence service-level sqcdme-metrics pitch-board
+ref: iso22400
+
++ schedule-adherence
+detail: Schedule adherence measures how closely production follows the plan, in quantity, timing and sometimes sequence. A common form counts the planned units made in the planned period, and counts neither extra units nor units made out of plan as a success, so that overproduction does not improve the figure. It is checked at short intervals, such as hourly on a pitch board, so that a miss is seen while it can be corrected.
+purpose: To show whether the plan is being met without overproduction.
+how: Actual output to the plan for each interval is compared and capped at the planned amount.
+when: In daily management at the pacemaker and in cells.
+apply: Define the interval; Set the plan from the levelled schedule; Record actual; Cap at plan; Record the reason for a miss; Review daily
+formula: Schedule adherence = Sum of (smaller of actual and planned per interval) / Sum of planned x 100
+worked: 16 half-hour intervals, planned 20 each (320). Actual: 10 intervals made 20, 4 made 15, 2 made 25. // Capped total = 10 x 20 + 4 x 15 + 2 x 20 = 300. Adherence = 300 / 320 x 100 = 93.8 percent.
+example: A cell makes the planned quantity in 10 of its 16 half-hour intervals and falls short in 6, which the board records with reasons.
+benefits: Quick feedback and no reward for overproduction.
+limits: Needs a stable plan. Definitions differ between companies.
+mistakes: Counting overproduction as good; Measuring only by shift; Not recording reasons
+rel: pitch-board on-time-delivery level-loading takt-based-scheduling
+ref: iso22400
+
++ capacity-utilization
+detail: Capacity utilisation is the share of the available capacity or time that is used. It can be measured against design capacity, effective capacity or calendar time, and the basis must be stated. In lean, high utilisation is not a goal in itself: pushing every machine to a high figure builds inventory in front of the next step. It is useful to know where capacity is scarce, and how much room remains for growth.
+purpose: To show how much capacity is in use and how much is free.
+how: Actual output or time used is divided by the capacity or time available on a stated basis.
+when: In planning, investment decisions and balancing.
+apply: Choose the basis; Measure actual use; Calculate; Compare machines; Look at the bottleneck first
+formula: Utilisation = Time used for production / Time available x 100 // or Actual output / Effective capacity x 100
+worked: A press runs 5,000 of 8,000 available hours. // Utilisation = 5,000 / 8,000 x 100 = 62.5 percent.
+example: A press runs 5,000 of 8,000 available hours in a year, and the planner checks whether the idle hours are real spare capacity.
+benefits: A base for capacity decisions.
+limits: Does not show whether the time was used well. High figures can mean overproduction.
+mistakes: Using it as a target for every machine; Mixing bases; Ignoring that high use gives long queues
+rel: teep oee production-capacity-analysis bottleneck-analysis
+ref: iso22400
+
++ labor-productivity
+detail: Labour productivity is output per hour of labour. It can be units per person-hour, or value added per person-hour. It shows the effect of improvements in method, layout and balance. It should be measured with attention to the denominator: direct hours only, or all hours including indirect and support. A rise from overproduction or from skipping quality checks is not a real gain.
+purpose: To track the output of labour.
+how: Good output is divided by the labour hours used to make it in the period.
+when: In reviews of cells, lines and plants.
+apply: Define output as good units; Define hours; Collect both; Calculate; Trend; Compare with a baseline
+formula: Labour productivity = Good units produced / Labour hours
+worked: 1,440 good units with 18 operators for 8 hours (144 h). // Productivity = 1,440 / 144 = 10 units per labour hour.
+example: A cell of 18 operators produces 1,440 good units in a shift, which is 10 units per labour hour.
+benefits: A simple view of the effect of improvement.
+limits: Can mislead if quality or overproduction is not controlled.
+mistakes: Counting units not good; Excluding support staff without saying so; Using it to cut people after kaizen
+rel: ole work-element-analysis line-balancing throughput
+ref: iso22400
+
++ downtime
+detail: Downtime is time during which equipment or a line is not producing when it was planned to. It is recorded with start and stop times and a reason code, and is grouped into planned and unplanned stops. Some companies include changeovers and minor stops, others record them separately, so the plant's definition must be written. A small number of reason codes that the operators can use with no argument is better than a long list.
+purpose: To measure and reduce lost time.
+how: Stops are logged with a reason, and totalled by cause and equipment.
+when: In daily review and OEE work.
+apply: Define the minimum stop to record; Set the reason codes; Log; Total by cause; Pareto; Act on the top cause
+formula: Downtime percent = Downtime / Planned production time x 100
+worked: 36 minutes of stops in a 480 minute planned shift. // 36 / 480 x 100 = 7.5 percent.
+example: A packaging line logs 36 minutes of stops in a 480 minute shift, of which 22 minutes are film jams.
+benefits: Shows the largest causes of lost time.
+limits: Depends on honest and consistent recording.
+mistakes: Using vague codes such as other; Not recording short stops; Mixing planned and unplanned
+rel: six-big-losses mttr oee breakdown-analysis
+ref: nakajima iso22400
+
++ cost-of-poor-quality
+detail: The cost of poor quality is the cost caused by defects and the effort to prevent and find them. In the prevention, appraisal and failure model, associated with Juran and Feigenbaum, quality cost is the sum of prevention, appraisal, internal failure and external failure costs. Many companies use the term cost of poor quality for the failure costs, and sometimes appraisal. The definition used should be written. The figure is usually larger than expected, since it includes rework time, sorting and customer returns.
+purpose: To put a cost on quality problems and to rank them.
+how: Scrap, rework, warranty, inspection and prevention costs are collected and grouped.
+when: In reviews and when justifying improvement.
+apply: Define the categories; Collect costs from scrap, rework hours, returns and inspection; Sum; Rank; Track by period
+formula: Cost of poor quality = Internal failure cost + External failure cost (+ Appraisal cost, if the definition includes it)
+worked: Scrap 40,000, rework labour 25,000, customer returns 15,000. // Failure cost = 40,000 + 25,000 + 15,000 = 80,000.
+example: A fittings plant totals 80,000 in a month for scrap, rework and returns, and 60 percent comes from one product family.
+benefits: Money terms for priority setting.
+limits: Some costs are estimated and hidden, such as lost sales.
+mistakes: Counting only scrap; Mixing definitions between periods; Using it to blame
+rel: scrap-rate rework-rate fpy defect-rate-analysis
+ref: montgomery
+
++ ole
+detail: Overall Labour Effectiveness is a measure of how well labour is used, formed by analogy with OEE. It multiplies the availability of labour, its performance against the standard and the quality of its output. Definitions vary between users, since there is no standard, so each plant should write out how each factor is counted. It is used in labour-intensive processes where the machine is not the limit.
+purpose: To show the effectiveness of labour in manual operations.
+how: Paid or scheduled time, productive time, output against standard and good output are measured and multiplied.
+when: In manual assembly and packing.
+apply: Define the factors; Collect hours and output; Compute each; Multiply; Review the biggest loss
+formula: OLE = Availability x Performance x Quality // Availability = Productive time / Scheduled time; Performance = Standard time x Units / Productive time; Quality = Good units / Total units
+worked: Scheduled 480 min, productive 420 min, 400 units at 1.0 min standard, 392 good. // A = 420 / 480 = 0.875; P = 400 / 420 = 0.952; Q = 392 / 400 = 0.98. OLE = 0.875 x 0.952 x 0.98 = 0.816, or 81.6 percent.
+example: A manual assembly cell with 480 scheduled minutes, 420 productive, 400 units against a 1 minute standard and 392 good units has an OLE of 81.6 percent.
+benefits: Brings the OEE logic to labour.
+limits: Depends on a sound standard time. Not a Toyota measure and not used for people evaluation.
+mistakes: Using it to rank operators; Setting a loose standard; Mixing with OEE
+rel: oee labor-productivity standard-time-calculation six-big-losses
+ref: lexicon
+note: OLE is an analogy to OEE and there is no single standard definition.
+
++ sqcdme-metrics
+detail: SQCDME metrics are the measures chosen for each of safety, quality, cost, delivery, morale and environment, so that performance is seen in balance. Typical examples are injuries or near misses, first-pass yield, cost per unit, on-time delivery, absence or participation, and waste or energy use. Each area chooses a few that it can influence and that update at a useful interval. The letters vary between companies.
+purpose: To keep a balanced set of measures.
+how: One or two measures are chosen for each letter, with targets, and shown on the board.
+when: In setting up daily management.
+apply: Choose the letters; Pick measures that the team can influence; Define each; Set targets; Update; Review
+example: A cell's six measures are days since last injury, first-pass yield, scrap cost per unit, schedule adherence, number of ideas per person, and waste per unit.
+benefits: Avoids the trap of managing one measure at the cost of the rest.
+limits: Too many measures dilute attention.
+mistakes: Measures the team cannot influence; No targets; Changing definitions
+rel: sqcdme-boards daily-management-system on-time-delivery fpy
+ref: mann
+
++ service-level
+detail: Service level measures how well supply meets demand, in two common forms: the cycle service level, the share of replenishment cycles with no stockout, and the fill rate, the share of demand met from stock. They are different figures for the same stock, so the definition matters. Service level is set with safety stock, as the stock needed rises steeply as the target nears 100 percent.
+purpose: To state the availability promised to the customer.
+how: Orders or units filled from stock are divided by those requested.
+when: In inventory planning and customer agreements.
+apply: Choose cycle service or fill rate; Measure for each item; Set targets by importance; Set safety stock; Review
+formula: Fill rate = Units shipped from stock / Units ordered x 100
+worked: 9,700 of 10,000 ordered units shipped from stock. // Fill rate = 9,700 / 10,000 x 100 = 97 percent.
+example: A spare parts store fills 9,700 of 10,000 units ordered from stock in a month.
+benefits: A clear target for stock decisions.
+limits: Higher targets need disproportionately more stock.
+mistakes: Same target for every item; Confusing cycle service level and fill rate
+rel: safety-stock reorder-point on-time-delivery buffer-stock
+ref: lexicon
+
++ lean-management-accounting
+detail: Lean accounting adapts cost reporting to lean operations. Standard costing rewards output and can show a gain from building inventory, since overhead is absorbed into stock. Lean accounting methods include value stream costing, which collects costs by value stream rather than by department, simple box scores that show operating, capacity and financial measures together, and use of actual costs. The approach was set out by Maskell and Baggaley in Practical Lean Accounting.
+purpose: To report results in a way that matches lean aims.
+how: Costs are gathered for each value stream, and measures such as lead time and inventory are shown with cost.
+when: When standard cost variances drive behaviours that conflict with flow.
+apply: Define value streams; Collect direct costs by stream; Build a box score; Review weekly; Reduce transactions
+example: A plant reports a box score by value stream with sales, cost, lead time, inventory days and capacity used.
+benefits: Reports that agree with lean decisions and less transaction effort.
+limits: Needs agreement with auditors and finance, and external reporting may still require standard costing.
+mistakes: Dropping controls; Not involving finance early
+rel: cost-of-poor-quality inventory-turnover value-stream-management throughput
+ref: maskell
+
++ lean-logistics
+detail: Lean logistics applies lean principles to moving and storing material, in and between plants. It favours small, frequent, scheduled deliveries, defined routes, standard containers, and replenishment by pull signals instead of large, irregular lots. The aim is to cut inventory and handling and to make material reach the point of use as needed. It depends on levelled demand and reliable suppliers.
+purpose: To supply material in small amounts at the right time with little handling.
+how: Routes and schedules are fixed, loads are mixed, and signals govern what is delivered.
+when: In material supply to lines and between sites.
+apply: Map the material flow; Set a delivery frequency; Define routes and containers; Use pull signals; Measure delivery reliability
+example: A plant changes from a weekly truck of fasteners to a daily milk run with returnable bins, cutting stock from five days to one.
+benefits: Less inventory and space, and faster response.
+limits: Transport cost per delivery can rise, so loads must be mixed.
+mistakes: Cutting stock without reliable delivery; Not including the carrier in planning
+rel: just-in-time-delivery supplier-kanban replenishment-loops
+ref: lexicon
+
++ just-in-time-delivery
+detail: Just-in-time delivery supplies parts to the plant in the quantity needed and close to the time of use, in small and frequent lots. It needs reliable suppliers and carriers, stable schedules and agreed delivery windows. Cutting the delivery lot without these conditions only moves stock into expediting. Some suppliers deliver in the sequence the line will use them.
+purpose: To cut stock at the receiving plant and to link supply to use.
+how: Delivery windows, quantities and frequency are agreed and driven by signals or the levelled schedule.
+when: With suppliers who can deliver reliably and where transport is not too long.
+apply: Agree the schedule; Set the container and quantity; Define the window; Link to pull signals; Measure delivery performance; Resolve misses
+example: A seat supplier delivers to the assembly plant every two hours, in the order of the vehicles on the line.
+benefits: Low stock and space, and a quick signal when something fails.
+limits: A late truck can stop a line. Costs of frequent transport.
+mistakes: Forcing small deliveries without supplier readiness; Ignoring transport risk
+rel: lean-logistics supplier-kanban point-of-use-delivery
+ref: monden
+
++ cross-docking
+detail: In cross-docking, incoming goods are unloaded and moved directly to outbound vehicles, with little or no storage. It reduces handling and stock, and is used in distribution, for example when mixed loads must be built from many suppliers. It needs good information on what is arriving and where it goes, and tight scheduling of inbound and outbound trucks.
+purpose: To cut storage and handling in the distribution step.
+how: Inbound pallets are sorted at the dock and loaded onto outbound trucks on a timed plan.
+when: Where flows are predictable and volumes justify the dock design.
+apply: Plan inbound and outbound schedules; Share advance shipping data; Label by destination; Stage near the outbound door; Measure dwell time
+example: A truck of mixed pallets from a supplier is split at the dock and reloaded onto three vehicles for different plants within two hours.
+benefits: Short dwell time and less storage.
+limits: Depends on reliable schedules. Poor information causes delays.
+mistakes: Using it where arrivals are random; No dock space to stage
+rel: lean-logistics just-in-time-delivery logistics-flow-mapping
+ref: lexicon
+
++ supplier-kanban
+detail: A supplier kanban carries the pull signal to a supplier, so the supplier makes and delivers what the customer used. It can be a card on the returned container, a scan or an electronic message. The system defines the part, quantity, container, and delivery time. It extends pull beyond the plant wall, and its cards limit the stock held between supplier and customer.
+purpose: To control supply by the customer's actual use.
+how: When a container is used, its card or signal returns to the supplier, who sends a replacement within the agreed lead time.
+when: With suppliers who deliver frequently and have a stable demand.
+apply: Choose parts; Set container size and cards; Define return route and time; Agree lead time; Review loops
+formula: Number of kanban = Demand x (Delivery lead time + Safety time) / Container quantity, rounded up
+worked: Demand 400 per day, lead time 2 days, safety 0.5 day, container 100. // Cards = 400 x 2.5 / 100 = 10.
+example: A supplier of brake housings gets ten cards that circulate with the returned bins.
+benefits: A supplier signal tied to use and stock limited.
+limits: Needs a reliable supplier and a regular transport loop.
+mistakes: Adding cards instead of fixing lead time; Not controlling the number of cards
+rel: withdrawal-kanban e-kanban just-in-time-delivery supplier-performance-management
+learn: pull
+ref: monden
+
++ supplier-development
+detail: Supplier development is working with suppliers to raise their capability, through shared methods, training, joint projects and a long-term relationship. Toyota is known for teaching its production system to suppliers in groups. The aim is better quality, delivery and cost for both. It differs from pressing for price cuts. A customer can ask a supplier for improvement when it has shown its own commitment to it.
+purpose: To improve the supply base for both parties.
+how: Teams visit, study together, run improvement projects and share practices.
+when: With key suppliers whose performance affects the customer's flow.
+apply: Choose suppliers; Agree the aim; Set up joint teams; Carry out a project; Review results; Share practice
+example: A customer team spends a week with a casting supplier to cut changeover, reducing the supplier's lead time from 18 to 9 days.
+benefits: More reliable supply and shared gain.
+limits: Takes time and trust.
+mistakes: Treating it as a way of cutting price; Doing it for one supplier only
+rel: supplier-performance-management lean-logistics jishuken toyota-way
+ref: liker
+
++ point-of-use-delivery
+detail: Point-of-use delivery brings material directly to where it is used, in the quantity and form needed, so that the operator does not leave the station. It requires a defined route and schedule for material handlers, standard containers and a location at the station. It removes walking and searching from the operator's work.
+purpose: To keep operators at the work and cut walking.
+how: Handlers deliver on a set route and replace used containers.
+when: For lines and cells with many parts.
+apply: List parts and locations; Set containers; Set the route and times; Give each part a place; Train handlers
+example: Small parts are delivered every 30 minutes to flow racks on an assembly line, and the operators never leave the station.
+benefits: Higher time spent on value-adding work.
+limits: Requires handlers and routes.
+mistakes: Overstocking at the line; Changing the route often
+rel: point-of-use-storage withdrawal-loop material-presentation pfep
+ref: lexicon
+
++ material-presentation
+detail: Material presentation is the way parts are placed within the operator's reach: orientation, height, container type and sequence. Good presentation shortens reaching and searching, reduces errors and protects against damage. It is designed with the operator, with the use frequency, weight and size in mind, and is part of the work place design.
+purpose: To make the next part easy to take and use.
+how: Parts are presented in the same orientation and location every time, in suitable containers.
+when: In workstation design.
+apply: List parts by frequency; Choose the container; Set height and reach; Orient the part; Test with the operator
+example: Fasteners are presented in tilted bins at hand height next to the fixture, and large parts on a gravity rack at waist height.
+benefits: Shorter cycle, less strain and fewer picking errors.
+limits: Needs checking when parts change.
+mistakes: Mixing parts in a bin; Using supplier packaging as presentation
+rel: point-of-use-delivery point-of-use-storage 5s work-element-analysis
+ref: lexicon
+
++ supermarket-replenishment
+detail: Supermarket replenishment is the routine by which a supermarket is refilled from its supplying process or supplier, on signal, to its set level. The routine includes who collects the signals, how often, and the route. It is the supply side of a supermarket pull system, and its reliability sets the stock needed.
+purpose: To keep the supermarket at the right level.
+how: Signals are collected at set times and the supply process or supplier refills the items.
+when: Where supermarkets are used.
+apply: Define the signals; Fix the times; Define the route; Standardise the work; Track shortages
+example: A handler collects cards each hour and refills the shelves from the machining cell, and shortages are recorded on a board.
+benefits: Predictable refill.
+limits: Depends on discipline.
+mistakes: Refilling above the level; Skipping rounds
+rel: supermarket production-kanban withdrawal-loop fill-up-system
+learn: pull
+ref: rotherharris
+
++ inventory-reduction
+detail: Inventory reduction in lean means lowering stock by removing the reasons it was needed, such as long changeovers, unreliable equipment, long lead times and variation, and not by cutting it by order. Lowering stock without fixing the cause leads to stockouts. A useful approach is to cut stock in steps and respond to each problem exposed, like lowering water to see the rocks.
+purpose: To cut the cost and delay from holding stock.
+how: Stock levels are lowered in steps while causes are found and removed.
+when: As part of flow and pull design.
+apply: Map the stock; Find why each is held; Choose the reason to remove; Lower the level; Fix what is exposed; Repeat
+example: A plant lowers the buffer before a heat treatment step from 12 to 8 trays, finding that a late truck was the cause of gaps, and fixes that first.
+benefits: Cash, space and quicker detection of problems.
+limits: Risk of stockout if done without cause removal.
+mistakes: Cutting for an inventory target at year end; Pushing stock to suppliers
+rel: inventory-turnover buffer-stock safety-stock wip-control
+ref: ohno
+
++ logistics-flow-mapping
+detail: Logistics flow mapping draws the path of parts, containers and information from supplier to point of use, with quantities, frequencies, times and distances. It shows the stock points, the handling steps and the signals. It is done with a similar notation to value stream mapping, and is the basis for designing loops, routes and containers.
+purpose: To see and design the material flow.
+how: The team walks the route and records each step and stock point on a map.
+when: In planning of material supply.
+apply: Choose the part family; Walk the route; Record quantities and times; Draw the map; Mark waste; Design the future flow
+example: A map of fastener supply shows three storage points and two handling steps between the supplier and the line, which the future map reduces to one.
+benefits: Shows waste in handling and stock.
+limits: Needs real data and a clear scope.
+mistakes: Mapping from the system alone; Too wide a scope
+rel: value-stream-improvement replenishment-loops material-handling-route pfep
+ref: rotherharris
+
++ delivery-route-optimization
+detail: Delivery route optimization plans the routes of vehicles to serve the pick-up or delivery stops at the lowest cost while meeting the time windows. It is a standard problem in operations research, called the vehicle routing problem. In lean logistics, fixed routes with regular times are common, and the optimization is applied to the design of those routes, then standardised.
+purpose: To cut distance, time and cost of deliveries.
+how: Stops, volumes, time windows and vehicle capacity are put into a plan, by simple methods or software, and the best route is fixed.
+when: When designing a milk run or reviewing delivery cost.
+apply: List the stops and quantities; Set the windows; Compute route options; Pick the best; Fix and standardise; Review when volumes change
+formula: Route load = Sum of stop quantities // Must not exceed vehicle capacity
+worked: A route has four stops of 12, 18, 9 and 14 pallets. // Load = 53 pallets, which exceeds a 48-pallet truck, so the route is split.
+example: A milk run is cut from 120 to 95 km by changing the order of three stops, and the load is checked against truck capacity.
+benefits: Lower cost and more reliable delivery.
+limits: Assumes stable volumes and traffic.
+mistakes: Optimising for distance alone; Not checking dock windows
+rel: lean-logistics material-handling-route just-in-time-delivery
+ref: lexicon
+
++ supplier-performance-management
+detail: Supplier performance management tracks how suppliers do against agreed measures, usually quality, delivery, cost and responsiveness, and uses the results to decide on action. Reviews are held at regular intervals with each key supplier. Used well it leads to joint problem-solving. Used only as a scorecard to punish, it leads to hidden problems.
+purpose: To track and improve supplier results.
+how: Measures are agreed, data is collected and reviewed with the supplier, and actions are set.
+when: For all key suppliers.
+apply: Choose measures; Agree targets; Collect data; Review monthly; Agree actions; Escalate persistent gaps
+example: A plant reviews on-time delivery and defects per million for its top 15 suppliers every month and visits those below target.
+benefits: Early warning and focus.
+limits: A score may not capture capability or risk.
+mistakes: Using only price; Surprising the supplier with data; No follow-up
+rel: supplier-development on-time-delivery fpy supplier-kanban
+ref: liker
+
++ material-handling-optimization
+detail: Material handling optimization looks for ways to cut the handling of material: fewer moves, shorter distance, better containers and less double handling. Study uses flow maps, spaghetti diagrams and counts of moves. The aim is to move material once, directly, and to use the equipment well. The change can be in layout, equipment, containers or the way work is scheduled.
+purpose: To cut handling and travel.
+how: Moves are listed with distance and frequency and the largest are redesigned.
+when: In layout and logistics improvement.
+apply: Map the moves; Measure distance and frequency; Find double handling; Design alternatives; Test; Standardise
+example: Moving a staging area next to the line cuts two forklift moves per pallet and 60 metres of travel.
+benefits: Less travel, damage and cost.
+limits: Layout changes cost money.
+mistakes: Buying equipment before removing moves; Ignoring safety
+rel: material-handling-route logistics-flow-mapping spaghetti-diagrams point-of-use-storage
+ref: lexicon
+
++ point-of-use-storage
+detail: Point-of-use storage keeps material at or very near where it is used, in small amounts, instead of in a central store. It cuts walking and search time and makes stock visible. It needs a limit and a signal for refilling, otherwise the stock grows. Common devices are flow racks, bins and carts.
+purpose: To give quick access to parts and make stock visible.
+how: Each part has a marked place at the station with a maximum quantity and a refill signal.
+when: At assembly lines and cells.
+apply: Choose the parts for local storage; Set quantities; Mark locations; Define the refill signal; Review the limits
+example: A cell stores one shift of small parts in a flow rack, with a two-bin signal.
+benefits: Less walking and better visibility.
+limits: Space is limited at the line.
+mistakes: Storing too much; No refill rule
+rel: point-of-use-delivery two-bin-kanban material-presentation 5s
+ref: lexicon
+
++ material-handling-route
+detail: A material handling route is the defined path and timetable that a handler follows between stores and points of use, collecting signals and delivering. It is also called a water spider or mizusumashi route in some plants. A fixed route with a fixed interval makes supply predictable and lets problems show as a delay. The route is part of standard work for the handler.
+purpose: To make material delivery regular and predictable.
+how: The route and the stop times are fixed, the work is written as standard work, and the loop time is checked.
+when: For supply of material to lines.
+apply: List stops; Set the loop time; Define the work at each stop; Test; Standardise; Review when demand changes
+formula: Handlers needed = Total work content per loop / Loop interval
+worked: Work content of 54 minutes per loop and a loop interval of 30 minutes. // Handlers = 54 / 30 = 1.8, so 2 handlers or a shorter route.
+example: A 20 minute loop delivers parts to four cells and returns empty containers.
+benefits: Reliable supply and less operator walking.
+limits: Needs discipline and stable demand.
+mistakes: Letting the route grow; No standard work for the handler
+rel: withdrawal-loop point-of-use-delivery out-of-cycle-work team-leader
+ref: lexicon
+
++ demand-amplification
+detail: Demand amplification, also called the bullwhip effect, is the increase of variation in orders as they move up the supply chain from the customer. Jay Forrester described it in 1961 in work on industrial dynamics, and Lee, Padmanabhan and Whang analysed its causes in 1997: demand signal processing, order batching, price fluctuations and rationing. Small changes in retail demand become large swings at the supplier. Sharing real demand, smaller batches and shorter lead times reduce it.
+purpose: To name and reduce the distortion of demand in a chain.
+how: Order variation at each stage is compared with the customer demand it serves.
+when: In supply chain design and when upstream sees swings.
+apply: Compare variation of orders and demand; Find the causes; Share demand data; Cut batch size and lead time; Use pull and levelling
+formula: Amplification ratio = Variance of orders placed / Variance of demand received
+worked: Demand variance 100, order variance 250. // Ratio = 250 / 100 = 2.5.
+example: A steel service centre sees monthly orders from a pipe plant swing between 200 and 900 tonnes while end demand varies between 400 and 600.
+benefits: Explains a common cause of excess stock and shortage.
+limits: Measurement needs good data.
+mistakes: Blaming the customer; Reacting to each order change
+rel: level-loading heijunka inventory-reduction lean-logistics
+ref: forrester
