@@ -34,7 +34,7 @@
 #of-table .lf-better{color:#7fd09c!important;font-weight:600}
 #of-chart{width:100%;height:auto;display:block;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
 .of-key{font-size:.72rem;color:#a9a298;margin:8px 0}.of-key i{display:inline-block;width:10px;height:10px;margin:0 5px 0 0;vertical-align:-1px}.of-key i+i{margin-left:12px}
-#of-pt .lf-terms{grid-template-columns:1fr}#of-pt .lf-terms dt{color:#f2eee6;margin-top:10px;font-size:.84rem}#of-pt .lf-terms dd{color:#b9b2a8;font-size:.78rem;margin:2px 0 0}
+#of-pt .lf-terms{grid-template-columns:1fr}#of-pt .lf-terms dt{color:#f2eee6;margin-top:10px;font-size:.84rem}#of-pt .lf-terms dd{color:var(--c-b9b2a8,#b9b2a8);font-size:.78rem;margin:2px 0 0}
 #of-nogl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:420px;background:#1a1816;color:#e8e2d6;border:1px solid #c9a961;padding:18px;line-height:1.5;z-index:3;font-size:.9rem}
 #of-root{padding:40px 24px 24px;max-width:1180px;margin:0 auto}
 #of-root .lf-scroll{margin:10px 0 6px}

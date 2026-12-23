@@ -250,15 +250,15 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media print{.jk-tabs,.jk-btns,.jd-nav{display:none}.jk-panel,.jk-studio{background:#fff;color:#000;border:1px solid #000}}
 
 /* On the light look the studio and tool panels stay dark insets, like the other simulators. */
-:root[data-theme="light"] .jk-studio,:root[data-theme="light"] .jk-panel{--ink:#131110;--panel:#1B1917;--panel-2:#221F1D;--line:#2E2A27;--paper:#EFEBE4;--muted:#9A938B;--accent:#C9A961;--accent-2:#E0C786;--steel:#8A9AA0;--t1:#CFC8BE;--t2:#C9C5BE;--t3:#C5BDB2;--t4:#B5ADA3;--atext:#C9A961;color-scheme:dark;color:var(--paper);--c-c5bdb2:#c5bdb2;--c-c9c5be:#c9c5be;--c-b5ada3:#b5ada3;--c-b9b2a8:#b9b2a8;--c-7c766c:#7c766c;--c-6f695f:#6f695f;--c-3b352f:#3b352f;--c-4a443c:#4a443c;--c-1a1715:#1a1715;--c-221f1d:#221f1d;--c-221f1c:#221f1c;--c-171513:#171513;--c-15110e:#15110e;--c-2a1a16:#2a1a16;--c-241f17:#241f17;--c-3a3020:#3a3020;--c-2a2521:#2a2521;--c-9ad6b0:#9ad6b0;--c-9fd39f:#9fd39f;--c-f2b8a9:#f2b8a9;--c-f08a7c:#f08a7c;--c-e5c06a:#e5c06a;--c-d9a441:#d9a441;--c-e3b341:#e3b341;--c-e5604d:#e5604d;--c-e0705a:#e0705a;--c-6fb58a:#6fb58a;--c-5fb37c:#5fb37c;--c-6ba7d6:#6ba7d6;--c-6fb36f:#6fb36f;--c-9ccfa8:#9ccfa8;--c-e39a84:#e39a84;--c-6a5a33:#6a5a33;--c-2f4a38:#2f4a38;--c-5a2c22:#5a2c22;--c-241f1c:#241f1c;--c-16251c:#16251c;--c-201b13:#201b13;--c-5a4e36:#5a4e36;--c-5a5248:#5a5248;--c-45403a:#45403a;--c-6e7376:#6e7376;--c-7e766c:#7e766c;--c-857c71:#857c71;--c-6e5a2e:#6e5a2e;--c-46545a:#46545a;background:#1B1917;border-radius:4px}
+:root[data-theme="light"] .jk-studio,:root[data-theme="light"] .jk-panel{--ink:#131110;--panel:#1B1917;--panel-2:var(--c-221f1d,#221F1D);--line:#2E2A27;--paper:#EFEBE4;--muted:#9A938B;--accent:#C9A961;--accent-2:#E0C786;--steel:#8A9AA0;--t1:#CFC8BE;--t2:var(--c-c9c5be,#C9C5BE);--t3:var(--c-c5bdb2,#C5BDB2);--t4:var(--c-b5ada3,#B5ADA3);--atext:#C9A961;color-scheme:dark;color:var(--paper);--c-c5bdb2:var(--c-c5bdb2,#c5bdb2);--c-c9c5be:var(--c-c9c5be,#c9c5be);--c-b5ada3:var(--c-b5ada3,#b5ada3);--c-b9b2a8:var(--c-b9b2a8,#b9b2a8);--c-7c766c:var(--c-7c766c,#7c766c);--c-6f695f:var(--c-6f695f,#6f695f);--c-3b352f:var(--c-3b352f,#3b352f);--c-4a443c:var(--c-4a443c,#4a443c);--c-1a1715:var(--c-1a1715,#1a1715);--c-221f1d:var(--c-221f1d,#221f1d);--c-221f1c:var(--c-221f1c,#221f1c);--c-171513:var(--c-171513,#171513);--c-15110e:var(--c-15110e,#15110e);--c-2a1a16:var(--c-2a1a16,#2a1a16);--c-241f17:var(--c-241f17,#241f17);--c-3a3020:var(--c-3a3020,#3a3020);--c-2a2521:var(--c-2a2521,#2a2521);--c-9ad6b0:var(--c-9ad6b0,#9ad6b0);--c-9fd39f:var(--c-9fd39f,#9fd39f);--c-f2b8a9:var(--c-f2b8a9,#f2b8a9);--c-f08a7c:var(--c-f08a7c,#f08a7c);--c-e5c06a:var(--c-e5c06a,#e5c06a);--c-d9a441:var(--c-d9a441,#d9a441);--c-e3b341:var(--c-e3b341,#e3b341);--c-e5604d:var(--c-e5604d,#e5604d);--c-e0705a:var(--c-e0705a,#e0705a);--c-6fb58a:var(--c-6fb58a,#6fb58a);--c-5fb37c:var(--c-5fb37c,#5fb37c);--c-6ba7d6:var(--c-6ba7d6,#6ba7d6);--c-6fb36f:var(--c-6fb36f,#6fb36f);--c-9ccfa8:var(--c-9ccfa8,#9ccfa8);--c-e39a84:var(--c-e39a84,#e39a84);--c-6a5a33:var(--c-6a5a33,#6a5a33);--c-2f4a38:var(--c-2f4a38,#2f4a38);--c-5a2c22:var(--c-5a2c22,#5a2c22);--c-241f1c:var(--c-241f1c,#241f1c);--c-16251c:var(--c-16251c,#16251c);--c-201b13:var(--c-201b13,#201b13);--c-5a4e36:var(--c-5a4e36,#5a4e36);--c-5a5248:var(--c-5a5248,#5a5248);--c-45403a:var(--c-45403a,#45403a);--c-6e7376:var(--c-6e7376,#6e7376);--c-7e766c:var(--c-7e766c,#7e766c);--c-857c71:var(--c-857c71,#857c71);--c-6e5a2e:var(--c-6e5a2e,#6e5a2e);--c-46545a:var(--c-46545a,#46545a);background:#1B1917;border-radius:4px}
 :root[data-theme="light"] .jk-studio,:root[data-theme="light"] .jk-panel{padding:16px}
 /* Studio and panels keep their dark palette in both looks (specificity beats the light theme's form rules). */
 :root:root .jk-studio .cx-kpi,:root:root .jk-panel .cx-kpi{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);color:#F2EDE6}
 :root:root .jk-studio .cx-kpi b,:root:root .jk-panel .cx-kpi b{color:#E0C786}
 :root:root .jk-studio .cx-kpi span,:root:root .jk-panel .cx-kpi span{color:#A79F94}
 :root:root .jk-studio .cx-f select,:root:root .jk-studio .cx-f input,:root:root .jk-studio .cx-f textarea,:root:root .jk-panel .cx-f select,:root:root .jk-panel .cx-f input,:root:root .jk-panel .cx-f textarea{background:#0F0D0B;color:#F2EDE6;border-color:#4A433B}
-:root:root .jk-studio .cx-f label,:root:root .jk-panel .cx-f label{color:#C5BDB2}
-:root:root .jk-studio .jd-btn,:root:root .jk-panel .jd-btn{background:#1A1715;color:#F2EDE6;border-color:#3B352F}
+:root:root .jk-studio .cx-f label,:root:root .jk-panel .cx-f label{color:var(--c-c5bdb2,#C5BDB2)}
+:root:root .jk-studio .jd-btn,:root:root .jk-panel .jd-btn{background:var(--c-1a1715,#1A1715);color:#F2EDE6;border-color:var(--c-3b352f,#3B352F)}
 :root:root .jk-studio .jd-btn.solid,:root:root .jk-panel .jd-btn.solid{background:linear-gradient(100deg,#B4915320,#D8BE7E 28%,#C9A961 72%,#A98C4D);color:#17120A}
 
 /* Theory of Constraints academy: simulator, 3D view, studios and tools. The simulator and diagrams stay dark insets in the light look,
@@ -274,7 +274,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .tc-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .tc-view canvas.tc3d-canvas:focus-visible{outline:3px solid var(--accent-2,#E0C786);outline-offset:-3px}
 .tc-cam{grid-area:cam;display:flex;flex-wrap:wrap;gap:6px}
-.tc-cam button{background:#221f1c;color:#efebe4;border:1px solid #4a443c;border-radius:999px;padding:6px 12px;font:inherit;font-size:.8rem;cursor:pointer;min-height:34px;min-width:34px}
+.tc-cam button{background:var(--c-221f1c,#221f1c);color:#efebe4;border:1px solid var(--c-4a443c,#4a443c);border-radius:999px;padding:6px 12px;font:inherit;font-size:.8rem;cursor:pointer;min-height:34px;min-width:34px}
 .tc-cam button:hover{border-color:#c9a961;color:#e0c786}
 .tc-cam .tc-gap{flex:1}
 .tc-side{grid-area:side;font-size:.86rem}
@@ -286,7 +286,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .l-busy{background:#3ddc6a}.l-setup{background:#4aa3ff}.l-down{background:#ff3b2f}.l-blocked{background:#ffb000}.l-idle{background:#55504a}
 .tc-ctl{margin:14px 0 4px;align-items:center}
 .tc-speed{font-size:.8rem;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
-.tc-speed select{background:#1a1715;color:#efebe4;border:1px solid #4a443c;border-radius:6px;padding:6px}
+.tc-speed select{background:var(--c-1a1715,#1a1715);color:#efebe4;border:1px solid var(--c-4a443c,#4a443c);border-radius:6px;padding:6px}
 .tc-clock{margin:6px 0 10px}
 .tc-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .tc-kpis .cx-kpi b{font-size:1.25rem}
@@ -317,7 +317,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .tc-prod .jd-table input{max-width:90px}
 .tc-game-score{font-size:1.1rem;color:var(--paper);margin:10px 0}
 .tc-pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.78rem;margin:0 4px 4px 0;color:var(--t3,#C5BDB2)}
-.tc-pill.red{border-color:#E5604D;color:#F2B8A9}.tc-pill.yellow{border-color:#E3B341;color:#E5C06A}.tc-pill.green{border-color:#5FB37C;color:#9AD6B0}
+.tc-pill.red{border-color:var(--c-e5604d,#E5604D);color:var(--c-f2b8a9,#F2B8A9)}.tc-pill.yellow{border-color:var(--c-e3b341,#E3B341);color:var(--c-e5c06a,#E5C06A)}.tc-pill.green{border-color:var(--c-5fb37c,#5FB37C);color:var(--c-9ad6b0,#9AD6B0)}
 :root[data-theme="light"] .tc-pill.red{color:#A84A38}:root[data-theme="light"] .tc-pill.yellow{color:#6B4F1C}:root[data-theme="light"] .tc-pill.green{color:#2F6B47}
 .tc-steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 .tc-steps5 span{border:1px solid var(--line);padding:6px 8px;font-size:.78rem;color:var(--muted);text-align:center}
