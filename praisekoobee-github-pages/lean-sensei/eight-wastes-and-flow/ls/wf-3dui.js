@@ -7,7 +7,7 @@
   JD.bay3d = function (host, api) {
     var ui = { speed: 4, fix: 'cap60', guess: '', run: false, which: 'A' }, view = null, raf = 0, lastT = 0, A = null, B = null, cur = null, root, carry = 0;
     function opt(list, c2) { return list.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (String(v[0]) === String(c2) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
-    host.innerHTML = '<section class="jd-box wf-b3"><h4>3D bay</h4><p class="jd-sub wf-b3-q"></p><div class="wf-b3-view"></div>' +
+    host.innerHTML = '<section class="jd-box wf-b3"><h4>3D bay</h4><p class="jd-sub wf-b3-q"></p><div class="wf-b3-chart"></div><div class="wf-b3-view"></div>' +
       '<div class="wf-b3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="bay">The bay</button><button type="button" class="jd-btn" data-c="booth">Inspection</button><button type="button" class="jd-btn" data-c="release">Release</button><button type="button" class="jd-btn" data-c="top">From above</button><span class="wf-gap"></span><button type="button" class="jd-btn" data-n="l" aria-label="Turn left">&#8630;</button><button type="button" class="jd-btn" data-n="r" aria-label="Turn right">&#8631;</button><button type="button" class="jd-btn" data-n="i" aria-label="Zoom in">+</button><button type="button" class="jd-btn" data-n="o" aria-label="Zoom out">&minus;</button></div>' +
       '<div class="wf-b3-row"><label>Your guess: hours a joint waits in the bay, start to finish <input type="number" data-s="guess" min="0" step="0.5" size="5"></label></div>' +
       '<div class="wf-b3-row"><button type="button" class="jd-btn solid wf-b3-run" data-a="runA">Run the bay</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label><span class="wf-b3-clock" role="status" aria-live="off"></span></div>' +
@@ -22,7 +22,7 @@
       var c = api.cfg(), er = api.validate(c); if (er.length) { $('.wf-b3-fb').textContent = er.join(' '); return; }
       var cfg = which === 'B' ? M.applyFix(c, ui.fix) : c, sim; try { sim = S.create(cfg); } catch (x) { $('.wf-b3-fb').textContent = x.message; return; }
       var o = { sim: sim, cfg: cfg, done: false }; if (which === 'A') { A = o; B = null; $('.wf-b3-fix').hidden = true; $('.wf-b3-res').innerHTML = ''; } else B = o;
-      cur = o; ui.which = which; ui.run = true; carry = 0; $('.wf-b3-fb').textContent = ''; if (view) view.setSim(sim); btns(); }
+      cur = o; lastHist = -9; ui.which = which; ui.run = true; carry = 0; $('.wf-b3-fb').textContent = ''; if (view) view.setSim(sim); btns(); }
     function btns() { var a = $('[data-a="runA"]'), b = $('[data-a="runB"]'); a.textContent = ui.run && ui.which === 'A' ? 'Running...' : (A && A.done ? 'Run the bay again' : 'Run the bay'); a.disabled = ui.run; if (b) b.disabled = ui.run || !(A && A.done); }
     function finish() {
       ui.run = false; cur.done = true; var m = cur.sim.metrics(), fb = $('.wf-b3-fb');
@@ -40,10 +40,14 @@
       view = g.WF3D.create(vh, { label: 'Real-time 3D view of a pipe bay: joints waiting in front of one inspection booth. The result table below the view lists the same run.' });
       if (!view) { vh.innerHTML = '<p class="jd-sub" style="padding:12px">3D is not available in this browser. The simulator below shows the same bay.</p>'; $('.wf-b3-row').style.display = 'none'; return; }
       var c = api.cfg(); if (!api.validate(c).length) view.setSim(S.create(c)); }
+    function chart() { var K = g.LS3D, c = cur; if (!c || !c.hist) return; var pa = (A && A !== c && A.hist) ? A.hist : null, mx = 10; c.hist.concat(pa || []).forEach(function (p) { if (p[1] > mx) mx = p[1]; });
+      var ser = []; if (pa) ser.push({ name: 'Run A', color: '#9aa7b2', pts: pa, dash: '5 4', w: 2 }); ser.push({ name: 'Run ' + (ui.which || 'A') + ' (now)', color: '#ffb000', pts: c.hist });
+      K.lineChart($('.wf-b3-chart'), { title: 'Joints waiting in the bay (model)', xLabel: 'Hour of the run', yLabel: 'Joints waiting', xMax: c.cfg.hours, yMax: Math.ceil(mx * 1.1 / 50) * 50, cursorX: c.sim.t / 60, cursorLabel: 'now', series: ser }); }
+    var lastHist = -9;
     function frame(ts) {
       raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; }
       var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
-      if (ui.run && cur) { carry += dt * ui.speed * MIN_PER_S; var k = Math.floor(carry); carry -= k; if (k > 0) cur.sim.step(k); $('.wf-b3-clock').textContent = 'Run ' + ui.which + ': hour ' + f1(cur.sim.t / 60) + ' of ' + cur.cfg.hours; if (cur.sim.done) finish(); }
+      if (ui.run && cur) { carry += dt * ui.speed * MIN_PER_S; var k = Math.floor(carry); carry -= k; if (k > 0) cur.sim.step(k); { var hr = cur.sim.t / 60; if (!cur.hist) cur.hist = []; if (!cur.hist.length || hr - cur.hist[cur.hist.length - 1][0] >= 0.5) { cur.hist.push([hr, cur.sim.peek().queue.length]); } if (hr - lastHist >= 0.5) { lastHist = hr; chart(); } } $('.wf-b3-clock').textContent = 'Run ' + ui.which + ': hour ' + f1(cur.sim.t / 60) + ' of ' + cur.cfg.hours; if (cur.sim.done) finish(); }
       if (view) view.render(dt); raf = g.requestAnimationFrame(frame); }
     q(); btns(); mk(); raf = g.requestAnimationFrame(frame);
     host.bay3d = { state: function () { return { ui: ui, A: A, B: B }; }, start: start, finish: function () { if (cur && !cur.done) { cur.sim.run(); } }, get view() { return view; } };

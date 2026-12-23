@@ -16,6 +16,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a machining cell, a kanban supermarket and a customer line. The figures below list the same state.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
+  kit.caption(host, { text: "Parts flow left to right: machining cell, then the supermarket rack, then the customer line. Boxes on the floor are stock nobody asked for. In pull, the cards on the board limit how many parts can exist.", key: [["#4aa3df", "parts in the rack"], ["#e0832a", "parts on the floor (overflow)"], ["#d23a2e", "customer line short"], ["#3f8f5a", "kanban card free"]] });
   const { statics, dyn, M, scene } = S, tmp = new THREE.Object3D();
   S.scene.fog.near = 80; S.scene.fog.far = 190;
   const h = kit.hall(S, -26, 26, 24, { open: true, noRoof: true });
@@ -116,7 +117,7 @@ function create(host, opts) {
       else if (name === "board") S.camera([-5, 4, 7], [-7.4, 1.7, -7.2]);
       else if (name === "customer") S.camera([6, 5, 12], [14, 1.2, 0]);
       else if (name === "top") S.camera([0, 52, 0.01], [0, 0, 0]);
-      else S.camera([-4, 24, 32], [-1, 0, -1]);
+      else S.camera([-3, 17, 25], [-1, 0, -1]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }, snapshotPNG() { try { return S.canvas.toDataURL("image/png"); } catch (e) { return null; } }
   };

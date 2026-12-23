@@ -7,12 +7,13 @@ const { THREE, COL } = kit;
 const TC = { manual: 0x4aa3ff, auto: 0x7a8a99, walk: 0xffb000, wait: 0xff3b2f, inspect: 0xa06ad8, handling: 0x2d8f9f };
 const TN = { manual: "Manual work", auto: "Machine running", walk: "Walking", wait: "Waiting", inspect: "Inspection", handling: "Material handling" };
 const VEST = [0xf08a2a, 0xd8e02a, 0x4fd1c5, 0xe06aa8, 0x9bd16a];
-const WY = 4.4, DX = 7.2, ZS = -2.2, ZA = 2.6, WALL_Z = -12.4;
+const WY = 4.4, DX = 5.8, ZS = -2.2, ZA = 2.6, WALL_Z = -12.4;
 
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a work cell. Operators walk between stations and work, inspect or wait as the timeline says, and a wall shows each operator's cycle against takt. The tables beside it list the same figures." });
   if (!S) return null;
+  kit.caption(host, { text: "Operators walk between the stations and work, inspect or wait exactly as the time chart above says. A red ring under an operator means waiting; a green lamp on a machine means it is running on its own.", key: [[0x3ddc6a, "machine running"], ["#ff3b2f", "operator waiting"], [0xf08a2a, "operator 1"], [0xd8e02a, "operator 2"], [0x4fd1c5, "operator 3"]] });
   const { statics, dyn, M } = S;
   let proc = null, an = null, tm = 0, t = 0, stNames = [], stX = {}, ops = [], lamps = {}, curs = null, curW = 0, stLabs = [], tk = null, scale = 1, hall = null;
   const stOf = {}; // element id -> station
@@ -33,28 +34,18 @@ function create(host, opts) {
     });
     /* aisle line and the wall board frame */
     B.bx("e", (n - 1) * DX + 8, 0.012, 0.1, 0, 0.006, ZA + 0.9, 0x2d8f9f);
-    const rows = proc.ops.length, bw = 30, bh = rows * 1.7 + 2.4;
-    B.bx("x", bw + 1.4, bh, 0.2, 0, WY + bh / 2, WALL_Z, 0x1d2023);
+    const bh = 0;
     statics.add(kit.toGroup(B, M));
-    stNames.forEach((s) => { const l = kit.labelSprite(); l.scale.set(3.6, 1.1, 1); l.position.set(stX[s], 5.4, ZS); l.draw(s, "", false); dyn.add(l); stLabs.push(l); });
+    stNames.forEach((s) => { const l = kit.labelSprite(); l.position.set(stX[s], 4.4, ZS); l.draw(s, "", false); dyn.add(l); stLabs.push(l); });
     /* machine lamps */
     stNames.forEach((s) => { if (!proc.els.some((e) => (e.st || "Station") === s && e.type === "auto")) return;
       const m = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0x000000, emissiveIntensity: 2 })); m.position.set(stX[s] + 1.6, 4.6, ZS); dyn.add(m); lamps[s] = m; });
     /* operators */
     proc.ops.forEach((o, i) => { const pb = kit.builder(); kit.person(pb, 0, 0, 0, VEST[i % VEST.length]); const g = kit.toGroup(pb, M); g.position.set(stX[stNames[0]], 0, ZA); dyn.add(g);
-      const lb = kit.labelSprite(); lb.scale.set(4.2, 1.3, 1); lb.position.set(0, 3.2, 0); g.add(lb);
+      const lb = kit.labelSprite(); lb.position.set(0, 3.0, 0); g.add(lb);
       const ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.7, 28), new THREE.MeshBasicMaterial({ color: 0xff3b2f, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; ring.visible = false; g.add(ring);
       ops.push({ g, lb, ring, name: o, i, x: stX[stNames[0]], z: ZA, vest: VEST[i % VEST.length] }); });
-    /* timeline wall: one row per operator, a box per segment, takt line, moving cursor */
-    const span = Math.max(an.takt, an.cell) * 1.08; scale = bw / span; const bx0 = -bw / 2;
-    an.ops.forEach((o, r) => { const y = WY + bh - 1.9 - r * 1.7;
-      const nm = kit.labelSprite(); nm.scale.set(3.6, 1.1, 1); nm.position.set(bx0 - 0.4, y + 0.1, WALL_Z + 0.5); nm.draw(o.name, "cycle " + o.cycle.toFixed(2) + " min", o.over); dyn.add(nm);
-      o.segs.forEach((s) => { const w = Math.max(0.04, (s.end - s.start) * scale), m = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, s.type === "auto" ? 0.3 : 0.9, s.type === "auto" ? 0.12 : 0.2), new THREE.MeshStandardMaterial({ color: TC[s.type] || 0x888888, roughness: 0.6, metalness: 0.05 }));
-        m.position.set(bx0 + (s.start + (s.end - s.start) / 2) * scale, y, WALL_Z + 0.2); if (s.type === "auto") { m.position.y -= 0.62; m.position.z += 0.1; } dyn.add(m); }); });
-    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.1, bh - 1.2, 0.3), new THREE.MeshBasicMaterial({ color: 0xff5b3f })); tl.position.set(bx0 + an.takt * scale, WY + bh / 2, WALL_Z + 0.35); dyn.add(tl);
-    const tlab = kit.labelSprite(); tlab.scale.set(3.4, 1.05, 1); tlab.position.set(bx0 + an.takt * scale, WY + bh + 0.9, WALL_Z + 0.5); tlab.draw("Takt " + an.takt.toFixed(2) + " min", "", false); dyn.add(tlab);
-    curs = new THREE.Mesh(new THREE.BoxGeometry(0.09, bh - 1.2, 0.3), new THREE.MeshBasicMaterial({ color: 0xffffff })); curs.position.set(bx0, WY + bh / 2, WALL_Z + 0.4); dyn.add(curs); curW = bx0;
-    tk = kit.labelSprite(); tk.scale.set(5.2, 1.6, 1); tk.position.set(0, WY + bh + 2.4, WALL_Z + 0.5); dyn.add(tk);
+    tk = kit.labelSprite(); tk.position.set(0, 8.2, ZS); dyn.add(tk);
     view.camera("overview");
   }
 
@@ -88,17 +79,15 @@ function create(host, opts) {
         o.ring.visible = !!waiting; if (waiting) o.ring.scale.setScalar(1 + 0.12 * Math.sin(t * 6));
       });
       Object.keys(lamps).forEach((s) => { const on = an.ops.some((o) => o.segs.some((q) => q.type === "auto" && tm >= q.start && tm < q.end && stOf[q.id] === s)); lamps[s].material.color.setHex(on ? 0x3ddc6a : 0x333333); lamps[s].material.emissive.setHex(on ? 0x3ddc6a : 0x000000); });
-      curs.position.x = curW + tm * scale;
       const over = tm > an.takt + 1e-9, done = tm >= an.cell - 1e-9;
       tk.draw("Clock " + Math.min(tm, an.cell).toFixed(2) + " min", over ? "past takt (" + an.takt.toFixed(2) + ")" : "takt " + an.takt.toFixed(2) + " min", over && !done || (done && !an.meets));
       S.draw();
     },
     camera(name) {
-      const n = stNames.length, w = Math.max(28, (n - 1) * DX + 22);
-      if (name === "wall") S.camera([0, 12, 19], [0, 9.5, WALL_Z]);
-      else if (name === "top") S.camera([0, Math.max(40, w * 0.9), 0.01], [0, 0, -2]);
-      else if (name === "operator") S.camera([stX[stNames[0]] - 6, 4.2, 10], [stX[stNames[0]] + 3, 1.6, 0]);
-      else S.camera([0, w * 0.34, w * 0.52], [0, 2.5, -3]);
+      const n = stNames.length, w = (n - 1) * DX + 8;
+      if (name === "top") S.camera([0, Math.max(26, w * 0.8), 0.01], [0, 0, -1]);
+      else if (name === "operator") S.camera([stX[stNames[0]] - 3, 4.2, 9], [stX[stNames[0]] + 3, 1.6, 0]);
+      else S.camera([0, Math.max(8, w * 0.3), Math.max(16, w * 0.68)], [0, 1.6, -0.5]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };
