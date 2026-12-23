@@ -1,0 +1,249 @@
++ lean-transformation
+detail: A lean transformation is the long-running change of how a company operates and is managed, so that flow, pull, standard work and problem solving become the normal way of working, and not a set of projects. It takes years and depends on leaders changing their own habits. Practitioners describe common stages: stabilise the basics, create flow in a pilot, spread it, and build the management system that holds it.
+purpose: To change the whole system of work and management, not just single processes.
+how: A direction is set, a pilot value stream is improved, learning is spread by coaching, and management routines are changed to support the new way of working.
+when: When a company wants sustained gains in safety, quality, delivery, cost and people development.
+apply: Set the direction; Choose a pilot stream; Build capability with a coach; Improve and standardise; Change management routines; Spread to other streams; Review annually
+example: A pipe plant begins with one product family, builds a cell and a pull loop, trains area leaders as coaches, then adds daily management to three more areas over two years.
+benefits: Changes that last, since management practice is changed with the tools.
+limits: Slow and demands consistent leadership. No fixed recipe fits every firm.
+mistakes: Treating it as a tool roll-out; Starting everywhere at once; Leaders delegating it entirely
+rel: lean-transformation-roadmap true-north lean-leadership-development lean-maturity-assessment
+ref: womacksol liker
+
++ toyota-production-system
+detail: The Toyota Production System was developed at Toyota in the decades after the Second World War, led by Taiichi Ohno with Kiichiro Toyoda's just-in-time idea and Sakichi Toyoda's jidoka. It is often shown as a house: just-in-time and jidoka as the two pillars, with levelled production, standard work and kaizen as the foundation. Ohno described its aim as the elimination of waste. TPS is a system of thinking and management and not only a set of tools.
+purpose: To make the product the customer wants, in the shortest time with the highest quality and lowest cost, by removing waste.
+how: Flow, pull, takt, levelling, built-in quality and standard work are combined with continuous improvement by the people in the process.
+when: As the reference model for lean in manufacturing and beyond.
+apply: Level the schedule; Create flow and pull; Build quality in; Standardise work; Improve continuously; Develop people
+example: An engine line builds to takt, pulls parts by kanban, stops on a fault by andon, and has a team leader supporting each group.
+benefits: A coherent system of tools and principles.
+limits: Copying the tools without the management approach does not give the same result.
+mistakes: Treating it as a toolbox; Cutting the foundation to speed output
+rel: jit jidoka toyota-way heijunka standardized-work
+learn: pull jidoka
+ref: ohno monden liker
+
++ toyota-way
+detail: The Toyota Way is how Toyota stated its values in 2001: two pillars, continuous improvement and respect for people. Continuous improvement includes challenge, kaizen and genchi genbutsu. Respect for people includes respect and teamwork. Jeffrey Liker later set out fourteen principles in his book of the same name, as his interpretation from study of Toyota. The two should be kept apart: the company statement has the five values, the fourteen principles are Liker's.
+purpose: To state the values behind Toyota's practice.
+how: Values are taught and shown through daily management, coaching and decisions.
+when: As the base for culture in a lean programme.
+apply: Read the source statement; Discuss what each value means in the workplace; Link to leader behaviour; Check decisions against the values
+example: A plant manager spends time at the line each day (genchi genbutsu) and asks operators to design a fixture (respect and teamwork).
+benefits: A shared reference for behaviour.
+limits: A statement of values does not change practice alone.
+mistakes: Using posters instead of practice; Confusing the company statement with the book's fourteen principles
+rel: respect-for-people genchi-genbutsu kaizen toyota-production-system
+ref: liker
+
++ lppd
+purpose: To make product and process development more predictable and to build knowledge that carries to the next product.
+how: A chief engineer leads, alternatives are explored in parallel, knowledge is captured in trade-off curves and checklists, and work flows through cross-functional teams.
+when: In organisations that design new products and the processes to make them.
+apply: Appoint a chief engineer; Write the concept paper; Explore alternatives in parallel; Test early and often; Capture knowledge; Integrate manufacturing early
+benefits: Shorter development, fewer late changes and reuse of knowledge.
+limits: Needs a change in how engineers and managers work. Takes years to build.
+mistakes: Applying manufacturing tools to design; Dropping the chief engineer role
+rel: set-based-concurrent-engineering chief-engineer-system rapid-learning-cycles knowledge-reuse
+ref: ward sobek
+
++ set-based-concurrent-engineering
+purpose: To avoid committing to a poor design early and to learn about the trade-offs.
+how: Teams develop and test several options for each subsystem and remove the weakest as data comes in.
+when: Where early decisions are risky and rework is costly.
+apply: Define the constraints; Develop several options; Test; Eliminate weak options with data; Converge on the final design
+benefits: Fewer late surprises and better knowledge of the design space.
+limits: Needs more early effort and discipline in narrowing.
+mistakes: Never converging; Eliminating options on opinion
+rel: lppd rapid-learning-cycles trade-off-curves concurrent-engineering
+ref: ward sobek
+
++ a3-management
+purpose: To make thinking visible and to coach it across the organisation.
+how: Managers and staff use A3s to propose, discuss and agree, and managers coach the thinking.
+when: Where decisions and problems need shared understanding.
+apply: Teach the A3 logic; Use it for proposals and problems; Review with a coach; Store and share
+benefits: Shared logic and development of people.
+limits: Needs coaching skill.
+mistakes: Using the A3 as a report; Not coaching
+rel: a3-problem-solving a3-coaching hoshin-kanri organizational-learning
+learn: kaizen
+ref: sobek
+
++ rapid-learning-cycles
+purpose: To reduce uncertainty quickly.
+how: A question is chosen, a quick test is built, results are reviewed and the next cycle follows.
+when: Early in development and in improvement with unknowns.
+apply: State the question; Build the cheapest test; Run; Review; Record the learning; Repeat
+benefits: Early learning and low cost of mistakes.
+limits: Needs short feedback loops.
+mistakes: Testing too much at once; Not recording learning
+rel: set-based-concurrent-engineering rapid-prototyping pdca reflection-learning-cycles
+ref: ward
+
++ design-for-flow
+purpose: To make flow possible by design instead of by later fixes.
+how: Product families, parts, tolerances and process steps are designed to share work content and tooling.
+when: In product and process design.
+apply: Group variants into families; Standardise parts and fixtures; Match work content across variants; Check changeovers; Prove with trials
+benefits: Short lead time and flexibility.
+limits: Needs early involvement from manufacturing.
+mistakes: Adding variants without checking flow; Late involvement of production
+rel: lppd design-in-quality mixed-model-scheduling right-sized-equipment
+ref: ward
+
++ lean-automation
+purpose: To use automation where it supports flow and people without adding complexity.
+how: A stable manual process is first improved, then simple devices take over repetitive or hazardous tasks.
+when: After the process is stable and understood.
+apply: Stabilise the manual process; Identify the task to automate; Choose the simplest device; Test; Keep a manual fallback
+benefits: Lower cost and easier maintenance.
+limits: Not for every task.
+mistakes: Automating waste; Using complex equipment where a simple device would do
+rel: jidoka low-cost-intelligent-automation karakuri right-sized-equipment
+ref: liker
+
++ chaku-chaku
+purpose: To use the operator's time well while machines cycle.
+how: Machines unload automatically at the end of the cycle, and the operator moves from machine to machine loading each.
+when: In cells with machines of similar cycle times.
+apply: Fit auto-eject devices; Arrange machines in sequence; Balance cycle times; Mark the route; Train operators
+benefits: Efficient use of people and flow.
+limits: Needs reliable machines and similar cycle times.
+mistakes: Mismatched cycles; No auto-stop
+rel: hanedashi multimachine-handling multiprocess-handling flexible-manpower
+ref: lexicon
+
++ karakuri
+purpose: To do simple movements without power at low cost.
+how: Gravity, springs, counterweights and levers are used to move, feed or tilt parts.
+when: For simple repeated moves where a powered device would cost more than it is worth.
+apply: Find a simple move; Study the force and path; Build a prototype; Test the safety; Standardise
+benefits: Very low cost and low maintenance.
+limits: Good only for light, simple tasks.
+mistakes: Making it too complex; Ignoring safety
+rel: lean-automation low-cost-intelligent-automation hanedashi point-of-use-delivery
+ref: lexicon
+
++ right-sized-equipment
+purpose: To let machines fit in the flow.
+how: Machines are chosen for the capacity needed, not the biggest available, and are small and mobile with fast changeovers.
+when: When buying or building a cell.
+apply: Set the takt; Define the needed capacity; Select a machine to match; Design for quick changeover; Place in the flow
+benefits: Flow, flexibility and lower investment.
+limits: Cost per unit of capacity can be higher for smaller machines.
+mistakes: Choosing by price per unit of capacity; Forcing small machines into a shared role
+rel: monument-equipment capital-linearity lean-automation flexible-manufacturing-cells
+ref: lexicon
+
++ low-cost-intelligent-automation
+purpose: To add judgement to a machine cheaply.
+how: Sensors, simple controls and fixtures detect conditions and stop or signal.
+when: Where a defect or a stop can be detected by a simple sensor.
+apply: List the conditions to detect; Choose the sensor; Add the response; Test; Check regularly
+benefits: Quality and safety at low cost.
+limits: Sensors need care.
+mistakes: Overlooking maintenance; Adding sensors with no response
+rel: jidoka poka-yoke lean-automation automatic-line-stop
+ref: lexicon
+
++ flexible-manpower
+purpose: To match staffing to demand.
+how: Work is arranged so that operators can be added or removed with the work still balanced.
+when: Where demand varies.
+apply: Design the cell for several staffing levels; Train multi-skilled operators; Write standard work for each level; Plan the changes
+benefits: Responds to demand with little cost.
+limits: Needs a trained, flexible workforce.
+mistakes: Cutting people without balanced work; No standard for each level
+rel: labor-linearity multi-skilled-operator-development multiprocess-handling takt-time
+ref: lexicon
+
++ multi-skilled-operator-development
+purpose: To have the skills available to flex staffing and cover absences.
+how: A skills matrix shows who can do which job, and a plan trains the gaps.
+when: In any team that needs flexibility.
+apply: List jobs; Make the matrix; Set targets; Train using job instruction; Update; Rotate
+benefits: Flexibility and development.
+limits: Needs time for training.
+mistakes: Not tracking; Training without practice
+rel: flexible-manpower twi-job-instruction labor-linearity team-leader
+ref: twi
+
++ basic-stability
+purpose: To make sure improvement can hold.
+how: Manpower, machines, materials and methods are made capable, available and flexible.
+when: Before and during flow and pull implementation.
+apply: Assess each of the four; Fix the largest gap; Standardise; Reassess
+benefits: Gives the base for pull and flow.
+limits: Takes time to build.
+mistakes: Starting pull without stability; Measuring once
+rel: four-ms sdca standardized-work planned-maintenance
+ref: lexicon
+
++ capital-linearity
+purpose: To avoid big capital steps when volume changes.
+how: Small machines are added or removed as demand changes.
+when: In capacity planning.
+apply: Choose a capacity step; Select equipment of that step; Plan the layout for adding units; Review
+benefits: Capital follows demand.
+limits: Needs small, affordable machines.
+mistakes: Buying big for unit price; No space plan
+rel: right-sized-equipment labor-linearity capacity-leveling monument-equipment
+ref: lexicon
+
++ labor-linearity
+purpose: To keep labour per unit level as volume changes.
+how: A cell is designed so that people can be added or removed with the work rebalanced.
+when: In cell design and staffing.
+apply: Design for different volumes; Write standard work for each staffing; Train; Check cost per unit at each volume
+benefits: Level productivity.
+limits: Needs flexibility in the work.
+mistakes: Keeping full crew at low volume; No balanced plans
+rel: flexible-manpower capital-linearity multi-skilled-operator-development line-balancing
+ref: lexicon
+
++ greenfield
+purpose: To use the freedom of a new site for a lean design.
+how: The plant is designed around flow with no constraints from existing buildings.
+when: When building a new plant.
+apply: Define the product and volume; Design flow first; Design the building around it; Plan for growth
+benefits: A chance to design flow, supply and layout together.
+limits: Cost and time. Assumptions about demand may change.
+mistakes: Copying the old layout; Building before designing flow
+rel: brownfield 3p kaikaku lean-transformation
+ref: lexicon
+
++ brownfield
+purpose: To improve flow within the limits of an existing site.
+how: Layout and supply are changed step by step in an operating plant.
+when: When improving an existing plant.
+apply: Map flow; Plan moves in stages; Keep production going; Standardise each step
+benefits: Lower cost and less risk.
+limits: Existing buildings limit design.
+mistakes: Moving without a flow plan; Disrupting supply
+rel: greenfield flow-kaizen kaikaku 3p
+ref: lexicon
+
++ hanedashi
+purpose: To let the operator move on without waiting for the machine.
+how: A device pushes or lifts the part out at the end of the cycle.
+when: On machines in chaku-chaku or multi-machine cells.
+apply: Choose the device; Fit it; Check parts are not damaged; Include in the maintenance plan
+benefits: Frees operator time.
+limits: Part shape may limit use.
+mistakes: Damaged parts; No stop on a failed ejection
+rel: chaku-chaku multimachine-handling karakuri lean-automation
+ref: lexicon
+
++ 3p
+purpose: To design the best process and layout before building.
+how: Teams build cardboard models of several processes and layouts, test them with simulated work, and choose.
+when: When designing a new line, cell or plant.
+apply: Define the product and demand; Assemble the team; Build mock-ups of several options; Simulate the work; Evaluate with takt and cost; Choose and detail; Trial
+benefits: Better designs and wide involvement.
+limits: Needs time and a skilled facilitator.
+mistakes: Starting with a preferred solution; Leaving out operators
+rel: greenfield design-for-flow early-equipment-management cross-functional-teams
+ref: lexicon
