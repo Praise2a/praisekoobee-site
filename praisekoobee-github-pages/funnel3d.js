@@ -22,7 +22,7 @@
     GATES.forEach(function (g) { if (xs.indexOf(g) < 0) xs.push(g); });
     xs.sort(function (a, b) { return a - b; });
     var GOLD = [201, 169, 97], STEEL = [138, 154, 160], PAPER = [239, 235, 228], MUTED = [176, 168, 158];
-    var W = 0, H = 0, dpr = 1, yaw = 0.55, pitch = 0.24, drag = null, offYaw = 0, offPitch = 0, visible = false, raf = 0, spin = !REDUCED, lastT = 0;
+    var W = 0, H = 0, dpr = 1, yaw = 0.55, pitch = 0.24, drag = null, offYaw = 0, offPitch = 0, visible = false, raf = 0, spin = false, lastT = 0;
     var focus = null, rings = false, fade = 1, fadeTo = 1;
 
     function readFocus() {
