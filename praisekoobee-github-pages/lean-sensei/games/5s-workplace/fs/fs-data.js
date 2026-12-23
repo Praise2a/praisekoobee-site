@@ -41,7 +41,7 @@
   /* Where the clutter starts. Rectangles in scene units. */
   FS.REGIONS = {
     bench: { x: 296, y: 296, w: 330, h: 26 },
-    floor: { x: 250, y: 592, w: 150, h: 70, alt: [{ x: 740, y: 590, w: 150, h: 60 }, { x: 410, y: 612, w: 120, h: 60 }] },
+    floor: { x: 640, y: 596, w: 150, h: 60, alt: [{ x: 800, y: 600, w: 120, h: 55 }, { x: 560, y: 636, w: 150, h: 42 }] },
     cabinet: { x: 70, y: 190, w: 140, h: 210 },
     shelfMid: { x: 700, y: 226, w: 220, h: 70 },
     cart: { x: 610, y: 478, w: 100, h: 44 }

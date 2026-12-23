@@ -35,10 +35,10 @@
   U.begin = function (level) { U.st = E.newGame(level); U.sel = null; U.zone = null; U.save(); U.enter(); };
   U.enter = function () {
     $("#fs-start").hidden = true; $("#fs-final").hidden = true; $("#fs-game").hidden = false;
-    if (!U.scene) { U.scene = new FS.Scene($("#fs-scene"), { interactive: true, label: "The maintenance workshop. Use the panel on the left or click items in the picture." }); U.bindScene(); }
+    if (!U.scene) { U.scene = new FS.Scene($("#fs-scene"), { interactive: true, label: "The maintenance workshop. Use the panel on the left or click items in the 3D view." }); U.bindScene(); }
     U.scene.setView(FS.Scene.VIEWS.all, false); U.say("");
     if (U.st.status === "done") { U.finishGame(); return; }
-    U.render(); if (U.st.stage === 1 && U.st.order.every((i) => !U.st.items[i].final)) U.say("Click an item in the picture or in the list. Look at what it is, what shape it is in, and how often it is used.", "info");
+    U.render(); if (U.st.stage === 1 && U.st.order.every((i) => !U.st.items[i].final)) U.say("Click an item in the 3D view or in the list. Look at what it is, what shape it is in, and how often it is used.", "info");
   };
 
   /* ---------- shell ---------- */
@@ -147,7 +147,7 @@
     const rows = ids.map((id) => { const it = st.items[id], d = E.def(id); const where = it.placed ? FS.LOCS[it.loc].short : "needs a home"; const q = it.placed ? Math.round(it.q * 100) : null;
       return `<li><button type="button" class="fs-row ${U.sel === id ? "sel" : ""} ${it.placed ? "done" : ""}" data-item="${id}"><span>${esc(d.name)}</span><em class="${it.placed ? "ok" : ""}">${where}${q != null && L.reasons ? " \u00B7 " + q + "%" : ""}</em></button></li>`; }).join("");
     const locs = FS.HOMES.map((k) => { const Lc = FS.LOCS[k]; const occ = E.occupancy(st, k); return `<li><button type="button" class="fs-row loc" data-loc="${k}" ${U.sel ? "" : "disabled"}><span>${Lc.name}</span><em>${occ}/${Lc.cap} \u00B7 ${Lc.dist} m</em></button></li>`; }).join("");
-    return `<p class="fs-how">Drag an item onto a location in the picture, or select an item and then a location below.</p><h4 class="fs-sub">Items that need a home</h4><ul class="fs-list">${rows}</ul><h4 class="fs-sub">Locations</h4><ul class="fs-list">${locs}</ul>
+    return `<p class="fs-how">Drag an item onto a storage unit in the 3D view, or select an item and then a location below.</p><h4 class="fs-sub">Items that need a home</h4><ul class="fs-list">${rows}</ul><h4 class="fs-sub">Locations</h4><ul class="fs-list">${locs}</ul>
       <p class="fs-dnote">Distance is from the main workstation, an assumption of the model. Unsafe placements are refused with the reason.</p>`;
   };
   U.place = function (id, loc) {
@@ -204,36 +204,38 @@
     const st = U.st, sc = U.scene; if (!sc) return; const opts = {};
     if (st.stage === 2 && U.sel) { const L = FS.LEVELS[st.level]; opts.locs = FS.HOMES.map((k) => { const r = E.checkPlace(st, U.sel, k); return { id: k, ok: L.reasons ? r.ok : null }; }); opts.sel = true; }
     if (st.stage === 3) { opts.clean = true; }
-    sc.setHot(opts); sc.svg.classList.toggle("is-place", st.stage === 2); sc.svg.classList.toggle("is-clean", st.stage === 3); sc.select(U.sel && st.stage <= 2 ? U.sel : null);
+    sc.setHot(opts); sc.canvas.classList.toggle("is-place", st.stage === 2); sc.canvas.classList.toggle("is-clean", st.stage === 3); sc.select(U.sel && st.stage <= 2 ? U.sel : null);
   };
   U.bindScene = function () {
-    const sc = U.scene, svg = sc.svg; let drag = null;
-    const itemOf = (t) => t.closest && t.closest(".it");
-    svg.addEventListener("click", (e) => {
+    const sc = U.scene, cv = sc.canvas; if (!sc.ok) return; let drag = null, orb = null;
+    cv.addEventListener("click", (e) => {
       if (U.suppress) { U.suppress = false; return; }
-      const st = U.st; const it = itemOf(e.target); const spot = e.target.closest && e.target.closest(".spot"); const ab = e.target.closest && e.target.closest(".abn"); const loc = e.target.closest && e.target.closest(".hot-loc");
-      if (st.stage === 3 && ab) { U.openAb = ab.dataset.ab; U.renderTask(); $("#fs-task").scrollTop = 99999; return; }
-      if (st.stage === 3 && spot && !spot.classList.contains("clean")) { U.cleanSpot(spot.dataset.spot); return; }
-      if (st.stage === 2 && loc && U.sel) { U.place(U.sel, loc.dataset.loc); return; }
-      if (it && st.stage <= 2) { U.selectItem(it.dataset.id); if (st.stage === 2) U.hotMode(); }
+      const st = U.st; const p = sc.pick(e);
+      if (st.stage === 3 && p.ab) { U.openAb = p.ab; U.renderTask(); $("#fs-task").scrollTop = 99999; return; }
+      if (st.stage === 3 && p.spot) { U.cleanSpot(p.spot); return; }
+      if (st.stage === 2 && p.loc && U.sel) { U.place(U.sel, p.loc); return; }
+      if (p.item && st.stage <= 2) { U.selectItem(p.item); if (st.stage === 2) U.hotMode(); }
     });
-    svg.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[tabindex]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
-    svg.addEventListener("pointerdown", (e) => {
-      const st = U.st; if (st.stage !== 2 || e.button) return; const it = itemOf(e.target); if (!it) return; const id = it.dataset.id; const o = st.items[id]; if (!o || !o.final || ["keep", "relocate"].indexOf(E.def(id).best) < 0) return;
-      drag = { id, el: it, x0: e.clientX, y0: e.clientY, moved: false, ox: o.x, oy: o.y, p0: sc.svgPoint(e) }; it.setPointerCapture && it.setPointerCapture(e.pointerId);
+    cv.addEventListener("pointerdown", (e) => {
+      const st = U.st; if (e.button) return; const p = sc.pick(e);
+      if (st.stage === 2 && p.item) { const id = p.item; const o = st.items[id]; if (o && o.final && ["keep", "relocate"].indexOf(E.def(id).best) >= 0) { drag = { id, x0: e.clientX, y0: e.clientY, moved: false }; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); return; } }
+      if (!p.item && !p.spot && !p.ab && !p.loc && e.pointerType === "mouse") { orb = { x: e.clientX, y: e.clientY, moved: false }; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); cv.classList.add("orbiting"); }
     });
-    svg.addEventListener("pointermove", (e) => {
-      if (!drag) return; const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-      if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; U.selectItem(drag.id); U.hotMode(); drag.el.classList.add("drag"); svg.classList.add("dragging"); }
-      if (drag.moved) { const p = sc.svgPoint(e); const o = U.st.items[drag.id]; drag.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(0deg) scale(${Math.max(o.sc, 0.8)})`; e.preventDefault(); }
+    cv.addEventListener("pointermove", (e) => {
+      if (drag) { const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+        if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; U.selectItem(drag.id); U.hotMode(); sc.dragStart(drag.id); cv.classList.add("dragging"); }
+        if (drag.moved) { sc.dragMove(e); e.preventDefault(); } return; }
+      if (orb) { const dx = e.clientX - orb.x, dy = e.clientY - orb.y; if (Math.abs(dx) + Math.abs(dy) > 3) { orb.moved = true; sc.orbit(dx, dy); orb.x = e.clientX; orb.y = e.clientY; } return; }
+      if (e.pointerType === "mouse") sc.hover(e);
     });
     const end = (e) => {
-      if (!drag) return; const d = drag; drag = null; d.el.classList.remove("drag"); svg.classList.remove("dragging");
-      if (!d.moved) return; U.suppress = true; setTimeout(() => { U.suppress = false; }, 50);
-      const p = sc.svgPoint(e); const hit = FS.HOMES.find((k) => { const L = FS.LOCS[k]; return p.x >= L.x - 6 && p.x <= L.x + L.w + 6 && p.y >= L.y - 6 && p.y <= L.y + L.h + 6; });
-      if (hit) U.place(d.id, hit); else { U.say("Dropped in the open. Drop an item onto a storage location.", "info"); U.render(); }
+      if (orb) { const m = orb.moved; orb = null; cv.classList.remove("orbiting"); if (m) { U.suppress = true; setTimeout(() => { U.suppress = false; }, 50); } return; }
+      if (!drag) return; const d = drag; drag = null; cv.classList.remove("dragging"); if (!d.moved) return;
+      U.suppress = true; setTimeout(() => { U.suppress = false; }, 50);
+      const r = sc.dragEnd(e); if (r.loc) U.place(d.id, r.loc); else { U.say("Dropped in the open. Drop an item onto a storage location.", "info"); U.render(); }
     };
-    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", (e) => { if (drag) { drag.el.classList.remove("drag"); drag = null; U.render(); } });
+    cv.addEventListener("pointerup", end);
+    cv.addEventListener("pointercancel", () => { if (drag) { drag = null; cv.classList.remove("dragging"); sc.dragCancel(); U.render(); } if (orb) { orb = null; cv.classList.remove("orbiting"); } });
     $$("#fs-views button").forEach((b) => b.addEventListener("click", () => { sc.setView(FS.Scene.VIEWS[b.dataset.v], true); $$("#fs-views button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
   };
 
@@ -249,7 +251,7 @@
   };
   U.closeModal = function () { const m = $("#fs-modal"); if (m) { m.hidden = true; m.innerHTML = ""; } document.body.classList.remove("fs-lock"); };
   U.help = function () {
-    U.modal(`<h2>How this game works</h2><p>The workshop starts in a bad state. You move through five stages in order, and each one changes the same objects in the same picture.</p><ol class="fs-hl"><li><b>Sort.</b> Decide each item: keep, relocate, red tag, request repair or request disposal. Reasons matter. A duplicate is not always surplus.</li><li><b>Set in Order.</b> Drag each necessary item to a home (or select it and pick a location). Unsafe placements are refused with the reason.</li><li><b>Shine.</b> Choose a tool, clean the soiled spots and look at what was hiding. Respond to each abnormality. Never work around a hazard.</li><li><b>Standardize.</b> Write the standard: labels, floor colours, owners, frequencies, escalation and tool return.</li><li><b>Sustain.</b> Eight operating periods, then verification, a follow-up plan and a 25-question audit.</li></ol><p>Pass mark: 80 out of 100 and all five stages complete, with no safety-critical condition left open. Everything you can do with the mouse can be done with the keyboard from the panel.</p><button type="button" class="fs-btn gold" id="fs-mclose">Close</button>`); $("#fs-mclose").onclick = U.closeModal;
+    U.modal(`<h2>How this game works</h2><p>The workshop starts in a bad state. You move through five stages in order, and each one changes the same objects in the same 3D workshop.</p><ol class="fs-hl"><li><b>Sort.</b> Decide each item: keep, relocate, red tag, request repair or request disposal. Reasons matter. A duplicate is not always surplus.</li><li><b>Set in Order.</b> Drag each necessary item to a home (or select it and pick a location). Unsafe placements are refused with the reason.</li><li><b>Shine.</b> Choose a tool, clean the soiled spots and look at what was hiding. Respond to each abnormality. Never work around a hazard.</li><li><b>Standardize.</b> Write the standard: labels, floor colours, owners, frequencies, escalation and tool return.</li><li><b>Sustain.</b> Eight operating periods, then verification, a follow-up plan and a 25-question audit.</li></ol><p>Pass mark: 80 out of 100 and all five stages complete, with no safety-critical condition left open. Everything you can do with the mouse can be done with the keyboard from the panel.</p><button type="button" class="fs-btn gold" id="fs-mclose">Close</button>`); $("#fs-mclose").onclick = U.closeModal;
   };
   U.confirmReset = function () {
     U.modal(`<h2>Reset the game?</h2><p>This clears your current game and takes you back to the start. Your past attempts stay in the history.</p><div class="fs-mbtn"><button type="button" class="fs-btn gold" id="fs-yes">Reset</button><button type="button" class="fs-btn" id="fs-no">Keep playing</button></div>`);
