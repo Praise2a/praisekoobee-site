@@ -39,7 +39,7 @@
       for (var m = 0; m < c.machines; m++) st.machines.push({ st: 'idle', unit: null, lastFam: null, ttf: c.mtbf > 0 ? expo(st.rFail, c.mtbf) : Infinity, busy: 0, setup: 0, down: 0, blocked: 0, bSince: 0, fam: null, svcEnd: 0 });
       return st;
     });
-    S.yard = []; S.wip = 0; S.wipArea = 0; S.yardArea = 0; S.lastT = 0;
+    S.pend = new Map(); S.yard = []; S.wip = 0; S.wipArea = 0; S.yardArea = 0; S.lastT = 0;
     S.released = 0; S.shipped = 0; S.good = {}; S.scrapped = 0; S.units = [];
     S.dayShip = []; S.lastShipDay = -1; S.shipTimes = [];
     S.flow = []; S.toC = []; S.samples = []; S.stopRelease = 0; S.warm = null; S.nextSample = 0;
@@ -74,10 +74,10 @@
   function acc(S, t) { var dt = t - S.lastT; if (dt > 0) { S.wipArea += S.wip * dt; S.yardArea += S.yard.length * dt; S.stations.forEach(function (st) { st.qArea += st.queue.length * dt; }); S.lastT = t; } S.now = t; }
 
   function nextFam(S) { var f = S.seqCycle[S.relIdx % S.seqCycle.length]; S.relIdx++; return f; }
-  function newUnit(S) { var u = { id: ++S.uid, fam: nextFam(S), rel: S.now, enter: -1, arrC: -1, stage: 0, a: [] }; S.released++; emit(S, { type: 'release', unit: u, t: S.now }); return u; }
+  function newUnit(S) { var u = { id: ++S.uid, fam: nextFam(S), rel: S.now, enter: -1, arrC: -1, stage: 0, a: [] }; S.released++; if (S.relMode === 'dbr' || S.relMode === 'sdbr') S.pend.set(u.id, u); emit(S, { type: 'release', unit: u, t: S.now }); return u; }
   function admit(S, u) { /* into the yard, then into station 0 if space */ S.yard.push(u); fill0(S); }
   function fill0(S) { var s0 = S.stations[0]; while (S.yard.length && s0.queue.length < s0.c.cap) { var u = S.yard.shift(); u.enter = S.now; S.wip++; arrive(S, 0, u); } }
-  function arrive(S, i, u) { var st = S.stations[i]; u.stage = i; u.a[i] = S.now; if (i === S.cIdx) u.arrC = S.now; st.queue.push(u); emit(S, { type: 'arrive', i: i, unit: u, t: S.now }); start(S, i); }
+  function arrive(S, i, u) { var st = S.stations[i]; u.stage = i; u.a[i] = S.now; if (i === S.cIdx) { u.arrC = S.now; if (S.relMode === 'dbr') S.pend.delete(u.id); } st.queue.push(u); emit(S, { type: 'arrive', i: i, unit: u, t: S.now }); start(S, i); }
   function wipNow(S) { return S.wip; }
   function tryConwip(S) { while (S.cap && S.wip + S.yard.length < S.cap && !S.stopRelease) { var u = newUnit(S); admit(S, u); if (S.wip + S.yard.length >= S.cap) break; } }
 
@@ -106,8 +106,8 @@
     var st = S.stations[d.i], mc = st.machines[d.m], u = mc.unit, c = mc.cur, i = d.i, last = i === S.stations.length - 1;
     mc.busy += c.proc; mc.setup += c.setup; mc.down += c.rep; st.finished++;
     if (c.rep > 0) emit(S, { type: 'repair', i: i, m: d.m, min: c.rep, t: S.now });
-    if (st.rScrap() < st.c.scrap) { st.scrap++; S.scrapped++; S.wip--; mc.unit = null; mc.st = 'idle'; emit(S, { type: 'scrap', i: i, unit: u, t: S.now }); start(S, i); fillAfter(S); return; }
-    if (last) { S.shipped++; S.good[u.fam]++; S.wip--; u.ship = S.now; S.shipTimes.push(S.now); S.flow.push({ t: S.now, lt: S.now - u.enter, lr: S.now - u.rel, fam: u.fam, toC: u.arrC >= 0 && u.enter >= 0 ? u.arrC - u.rel : null }); mc.unit = null; mc.st = 'idle'; emit(S, { type: 'ship', unit: u, t: S.now }); start(S, i); fillAfter(S); return; }
+    if (st.rScrap() < st.c.scrap) { st.scrap++; S.scrapped++; S.wip--; S.pend.delete(u.id); mc.unit = null; mc.st = 'idle'; emit(S, { type: 'scrap', i: i, unit: u, t: S.now }); start(S, i); fillAfter(S); return; }
+    if (last) { S.pend.delete(u.id); S.shipped++; S.good[u.fam]++; S.wip--; u.ship = S.now; S.shipTimes.push(S.now); S.flow.push({ t: S.now, lt: S.now - u.enter, lr: S.now - u.rel, fam: u.fam, toC: u.arrC >= 0 && u.enter >= 0 ? u.arrC - u.rel : null }); mc.unit = null; mc.st = 'idle'; emit(S, { type: 'ship', unit: u, t: S.now }); start(S, i); fillAfter(S); return; }
     var nx = S.stations[i + 1];
     if (nx.queue.length < nx.c.cap) { mc.unit = null; mc.st = 'idle'; emit(S, { type: 'move', from: i, to: i + 1, unit: u, t: S.now }); arrive(S, i + 1, u); start(S, i); }
     else { mc.st = 'blocked'; mc.bSince = S.now; st.blocked.push(mc); emit(S, { type: 'blocked', i: i, m: d.m, t: S.now }); }
@@ -132,10 +132,11 @@
   }
   /* buffer status for the drum: units released but not yet at the constraint, by planned-time penetration */
   function bufferStatus(S) {
-    var R = S.cfg.release, B = S.relMode === 'sdbr' ? R.shipBuffer : R.buffer, g1 = 0, y = 0, r = 0, worst = 0;
-    S.units; var pending = S.pendingC || [];
-    return { g: g1, y: y, r: r, worst: worst };
+    var R = S.cfg.release, B = S.relMode === 'sdbr' ? R.shipBuffer : R.buffer, g1 = 0, y = 0, r = 0, worst = 0, n = 0;
+    S.pend.forEach(function (u) { var p = (S.now - u.rel) / B; n++; if (p > worst) worst = p; if (p < 1 / 3) g1++; else if (p < 2 / 3) y++; else r++; });
+    return { g: g1, y: y, r: r, worst: worst, n: n };
   }
+  P.bufferStatus = function () { return bufferStatus(this); };
   P.runUntil = function (t) { var S = this; while (S.heap.a.length && S.heap.a[0].t <= t) S.step(); acc(S, t); return S; };
   P.run = function () { var S = this; return S.runUntil(S.cfg.days * S.cfg.minPerDay); };
   P.end = function () { return this.cfg.days * this.cfg.minPerDay; };
@@ -166,11 +167,11 @@
     });
     /* constraint by evidence: highest busy+setup+down share with the longest queue ahead of it */
     var best = 0; o.stations.forEach(function (s, i) { var sc = s.busyShare + s.avgQueue * 0.5; if (sc > o.stations[best].busyShare + o.stations[best].avgQueue * 0.5) best = i; }); o.evidenceConstraint = best;
-    /* delivery performance: shipped units serve the oldest unmet demand first; only units shipped on the day they were due count as on time */
-    var dd = Math.floor(S.now / cfg.minPerDay + 1e-9), per = [], back = 0, ontime = 0, dem = 0, start = Math.round(cfg.warmup);
+    /* delivery performance: each day, units shipped up to that day's demand count as delivered on time; extra units do not help and a shortfall is late */
+    var dd = Math.floor(S.now / cfg.minPerDay + 1e-9), per = [], ontime = 0, dem = 0, start = Math.round(cfg.warmup);
     for (var d = 0; d < dd; d++) per[d] = 0; S.shipTimes.forEach(function (t) { var dy = Math.min(dd - 1, Math.floor(t / cfg.minPerDay)); if (dy >= 0) per[dy]++; });
-    for (var d2 = 0; d2 < dd; d2++) { var need = S.demandAt(d2), s2 = per[d2], toBack = Math.min(back, s2); s2 -= toBack; back -= toBack; var on = Math.min(need, s2); s2 -= on; if (d2 >= start) { ontime += on; dem += need; } back += need - on; }
-    o.demandPerDay = dem / Math.max(1, dd - start); o.onTimePct = dem > 0 ? ontime / dem * 100 : 100; o.backlog = back;
+    for (var d2 = start; d2 < dd; d2++) { var need = S.demandAt(d2); ontime += Math.min(need, per[d2]); dem += need; }
+    o.demandPerDay = dem / Math.max(1, dd - start); o.onTimePct = dem > 0 ? ontime / dem * 100 : 100; o.backlog = Math.max(0, dem - ontime);
     /* money (estimates from the stated prices and costs) */
     var Tm = 0; cfg.products.forEach(function (p) { Tm += (o.good[p.id] || 0) * (p.price - p.tvc); }); o.Tday = Tm / days; o.OEday = cfg.oePerDay; o.netDay = o.Tday - o.OEday; o.scrapCostDay = cfg.products.length ? (o.scrapUnits / days) * (cfg.products.reduce(function (a, p) { return a + p.tvc * p.mix; }, 0) / cfg.products.reduce(function (a, p) { return a + p.mix; }, 0)) : 0;
     o.downMinPerDay = o.stations.map(function (s, i) { return s.down / 100 * cfg.minPerDay * S.stations[i].machines.length; });
