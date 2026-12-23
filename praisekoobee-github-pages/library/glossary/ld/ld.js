@@ -23,14 +23,14 @@ LD.c.forEach(function(c){
   c._cat=cat;
   var names=[c.n].concat(c.alt||[]);
   cat.forEach(function(r){names.push(r[1])});
-  var seen={}, uniq=[]; names.forEach(function(n){var k=norm(n); if(k&&!seen[k]){seen[k]=1;uniq.push(n)}});
+  var seen={}, uniq=[]; names.forEach(function(n){var k=norm(n.replace(/\([^)]*\)/g,'')); if(k&&!seen[k]){seen[k]=1;uniq.push(n)}});
   c._names=uniq;
   c._nn=uniq.map(norm);
   c._hay=' '+norm(uniq.join(' | ')+' | '+(c.jp||'')+' | '+c.cls+' | '+catNames.join(' | ')+' | '+c.short)+' ';
   c._nums=c.nums.map(String);
   c._letter=letterOf(c.n);
   rows.push({k:norm(c.n),label:c.n,c:c,alias:false,letter:c._letter});
-  uniq.slice(1).forEach(function(n){ if(norm(n)!==norm(c.n)) rows.push({k:norm(n),label:n,c:c,alias:true,letter:letterOf(n)}) });
+  uniq.slice(1).forEach(function(n){ rows.push({k:norm(n),label:n,c:c,alias:true,letter:letterOf(n)}) });
 });
 function cmp(a,b){var x=a.label.toLowerCase(),y=b.label.toLowerCase();return x<y?-1:x>y?1:0}
 rows.sort(cmp);

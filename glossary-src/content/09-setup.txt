@@ -1,0 +1,157 @@
+## smed | Single-Minute Exchange of Die (SMED) | 123,127 | 9 | Method | 3
+alt: SMED; Quick Changeover; QCO; Quick die change; Rapid changeover
+short: A method for cutting changeover time by separating internal setup from external setup, converting internal work to external, and streamlining what remains.
+detail: Shigeo Shingo developed SMED at Toyota and its suppliers in the 1950s and 1960s, and described it in A Revolution in Manufacturing. The name refers to a goal of changeovers under ten minutes, meaning a single digit of minutes, not a target for every case. The method has stages: separate internal from external activities, convert internal to external where possible, and then streamline both. Quick changeover is the general name for the aim, and SMED is the best-known method for reaching it. Both catalog entries are treated as one concept here.
+purpose: To make small batches economic, raise equipment availability and increase flexibility.
+how: The changeover is observed and each activity is classed as internal (machine stopped) or external (machine running). External work is prepared ahead. Internal work is converted, simplified, done in parallel and standardised.
+when: When changeovers limit batch size, flow or capacity.
+apply: Record the current changeover on video or sheet; Separate internal and external activities; Move external work before and after; Convert internal work to external; Streamline with quick clamps, standard heights and parallel work; Standardise and train
+example: A 120-minute die change on a forming press is cut to 45 minutes by preparing the next die and tools beforehand, using a pre-heated die, switching bolts to quick clamps and using two people in parallel.
+formula: Changeover time = Last good part of the old product to first good part of the new product // Reduction (%) = (Before - After) / Before x 100
+worked: Before 120 min, after 45 min. // (120 - 45) / 120 x 100 = 62.5 percent.
+benefits: Smaller batches, shorter lead times and more usable machine time.
+limits: Gains vary with equipment. The first-piece quality after a change still needs to be right.
+mistakes: Rushing safety steps such as lockout; Counting only part of the changeover; No standard after improvement
+rel: internal-setup-analysis external-setup-analysis setup-conversion ecrs changeover-observation-sheets changeover-time epei
+learn: kaizen
+play: smed
+ref: shingo lexicon lex:smed
+note: Entries 123 (SMED) and 127 (Quick Changeover) are treated as one concept because sources use the terms for the same aim; SMED names the structured method.
+
+## internal-setup-analysis | Internal Setup Analysis | 124 | 9 | Technique | -
+alt: Internal setup; Internal elements; Internal activities
+short: Identifying the changeover activities that can be done only while the machine is stopped.
+detail: Internal setup, in Shingo's terms, covers actions such as removing and mounting the die, which require the machine to stop. Analysis lists them with times and asks which could be made external or shortened. It is the first step in deciding where to work.
+purpose: To find the stopped-machine time to attack.
+how: List, time and challenge every internal element.
+when: In SMED studies.
+apply: List internal activities; Time each; Mark those that could be prepared outside; Rank by time; Plan actions
+example: Of 22 elements in a 95-minute change, 14 are internal and take 70 minutes.
+formula: Internal share = Internal time / Total changeover time x 100
+worked: 70 / 95 x 100. // 73.7 percent.
+benefits: Targets the stopped time.
+limits: Needs accurate classification.
+mistakes: Classifying out of habit
+rel: smed external-setup-analysis setup-conversion changeover-observation-sheets
+learn: kaizen
+play: smed
+ref: shingo
+
+## external-setup-analysis | External Setup Analysis | 125 | 9 | Technique | -
+alt: External setup; External elements; External activities
+short: Identifying the changeover activities that can be done while the machine is still running the previous job, and organising them to happen before and after.
+detail: External work includes fetching tools, preparing the next die, heating, staging material and cleaning the removed die. It becomes a checklist and a prepared cart so that nothing is missed at the machine.
+purpose: To move work out of stopped time.
+how: List, prepare and check.
+when: SMED.
+apply: List external tasks; Prepare checklists; Stage items; Assign owners
+example: A changeover cart holds the next die, bolts and gauges and is checked during the run.
+benefits: Cuts stop time quickly.
+limits: Needs discipline.
+mistakes: Forgetting to check the cart
+rel: smed internal-setup-analysis setup-standardization shadow-boards
+learn: kaizen
+play: smed
+ref: shingo
+
+## setup-conversion | Setup Conversion | 126 | 9 | Technique | -
+alt: Converting internal to external; Internal to external conversion
+short: Redesigning the changeover so that work that used to need the machine to be stopped can be done outside machine time.
+detail: In Shingo's second SMED stage, internal elements are converted to external ones. Examples are preheating dies off-line, standardising die heights so no adjustment is needed, and using pre-set tooling. Conversion often needs a small investment or fixture change.
+purpose: To shorten stopped time.
+how: Challenge each internal element and find a way to prepare it ahead.
+when: After separation.
+apply: Take each internal element; Ask why it must be internal; Design a fix; Test
+example: Die heating moves to an oven next to the press.
+benefits: Large time savings.
+limits: May need investment.
+mistakes: Accepting current design
+rel: smed internal-setup-analysis external-setup-analysis
+learn: kaizen
+play: smed
+ref: shingo
+
+## changeover-observation-sheets | Changeover Observation Sheets | 128 | 9 | Tool | 2
+alt: Changeover sheet; Setup observation sheet
+short: A form on which each activity in a changeover is recorded with start and end times, who did it and whether it was internal or external.
+detail: The sheet captures the sequence of activities, durations, people involved, waiting and walking. Video helps. It is the data base for SMED work and later becomes the standard.
+purpose: To make the real changeover visible.
+how: Observe and record.
+when: Start of SMED.
+apply: Prepare form; Observe; Record; Review with team
+example: A sheet shows 31 activities and 14 minutes of looking for tools.
+benefits: Fact-based.
+limits: Observer effect.
+mistakes: Timing only the total
+rel: smed process-observation multi-activity-charts internal-setup-analysis
+learn: kaizen
+play: smed
+ref: shingo dennis
+
+## ecrs | ECRS (Eliminate, Combine, Rearrange, Simplify) | 129 | 9 | Technique | 6,11
+alt: ECRS; Eliminate Combine Rearrange Simplify
+short: A four-question checklist for improving any step of a process: can it be eliminated, combined, rearranged or simplified.
+detail: ECRS comes from industrial engineering methods improvement. Questions are asked in order: eliminate steps that are not needed, combine steps that can be done together, rearrange the sequence, simplify what remains. It is used in SMED, in motion study and in kaizen.
+purpose: To structure improvement thinking.
+how: Apply the four questions to each step in order.
+when: Process improvement.
+apply: List steps; Ask E; Ask C; Ask R; Ask S; Trial
+example: In a changeover, two fastener steps are combined and a check is eliminated.
+benefits: Simple and widely applicable.
+limits: Depends on knowledge.
+mistakes: Skipping eliminate
+rel: smed methods-engineering kaizen process-activity-mapping
+learn: kaizen
+ref: dennis
+
+## setup-standardization | Setup Standardization | 130 | 9 | Practice | 6
+alt: Standard changeover; Standard setup
+short: Writing down the best known changeover sequence, with roles, tools and times, so it is done the same way each time.
+detail: A standard changeover is a version of standardized work. It lists steps, who does them, tools and settings, and target times, and is shown at the machine. It is improved over time.
+purpose: To keep the gains.
+how: Document, train and audit.
+when: After SMED improvement.
+apply: Write steps; Assign roles; Train; Audit; Improve
+example: A two-person die-change standard lists 18 steps and a 40-minute target.
+benefits: Repeatable.
+limits: Needs updating.
+mistakes: Not auditing
+rel: smed standardized-work changeover-time visual-work-instructions
+learn: kaizen std
+play: smed
+ref: shingo lexicon
+
+## changeover-time | Changeover Time Analysis | 131,207 | 9 | Metric | 13
+alt: Changeover Time; Setup time; Changeover time measurement
+short: Measuring the time from the last good unit of one product to the first good unit of the next, and breaking it into its parts.
+detail: Changeover time is a performance measure and also the subject of analysis. Defining the end as the first good part, not first part, matters. It is tracked per machine and product pair and trended.
+purpose: To track and reduce.
+how: Time from last good to first good.
+when: Always.
+apply: Define; Record; Break down; Trend; Target
+example: Changeover from product A to B averages 52 minutes.
+formula: Changeover time = Time of first good part of new product - Time of last good part of old product
+worked: Last good 10:05, first good 10:57. // 52 min.
+benefits: Clear baseline.
+limits: Varies by pair.
+mistakes: Stopping the clock too early
+rel: smed epei oee six-big-losses
+learn: kaizen oee
+play: smed
+ref: shingo iso22400
+note: Entries 131 and 207 are one concept: the measure and its analysis.
+
+## flexible-manufacturing-cells | Flexible Manufacturing Cells | 132 | 9 | Manufacturing Concept | 3
+alt: FMC; Flexible cells
+short: Cells that can produce a range of products with short changeovers, often with automated tool or part handling.
+detail: A flexible manufacturing cell groups machines, handling and controls so that different parts of a family can be made in sequence with little setup. It may include pallets, tool magazines and robots. In lean use, flexibility comes from quick changeover and cross-trained operators as well as from automation.
+purpose: To give variety with short lead times.
+how: Design around the family and changeover.
+when: Mix is high.
+apply: Define family; Cut changeover; Choose automation; Train; Run
+example: A machining cell makes eight housings with pallet changes under 5 minutes.
+benefits: Flexibility.
+limits: Cost.
+mistakes: Automating before simplifying
+rel: cellular-manufacturing smed right-sized-equipment mixed-model-scheduling
+ref: lexicon

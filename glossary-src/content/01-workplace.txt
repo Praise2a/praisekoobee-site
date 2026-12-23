@@ -1,0 +1,257 @@
+## 5s | 5S | 1 | 1 | Method | 6
+alt: Five S; Seiri, Seiton, Seiso, Seiketsu, Shitsuke; Sort, Set in order, Shine, Standardize, Sustain
+jp: 整理・整頓・清掃・清潔・躾 | seiri, seiton, seiso, seiketsu, shitsuke | the five steps of workplace organization
+short: A five-step method for keeping a workplace sorted, laid out, clean, standardized and disciplined, so that problems show up and work starts without searching.
+detail: 5S takes its name from five Japanese words that are usually translated as Sort, Set in order, Shine, Standardize and Sustain. Sort removes what is not needed in the area. Set in order gives every remaining item a defined place, sized and located by how often it is used. Shine means cleaning as inspection: leaks, wear and missing parts are found while wiping. Standardize captures the first three steps in rules, pictures and checklists. Sustain is the habit and audit routine that stops the area drifting back. The English words are one common translation, and some sites use different wording for the same five ideas.
+purpose: To remove the small, constant losses of searching, walking, waiting and mistaking one item for another, and to make abnormal conditions visible before they cause a stop or a defect.
+how: Each step builds on the one before. Without sorting, the layout is cluttered. Without a fixed layout, cleaning cannot show what has moved. Without standards, gains depend on one person. Audits and leader attention carry the fifth step, because the first four decay when no one looks.
+when: At the start of a lean effort in any area, before changing flow or equipment, and again whenever an area is rearranged. Offices, warehouses and maintenance shops use it as well as production cells.
+apply: Define the area and photograph it before starting; Red-tag items that are not needed and move them to a holding area; Decide a home for each remaining item by frequency of use and mark it; Clean the area and fix the sources of dirt; Write the standard in pictures and a short checklist; Audit on a schedule and review results at the team board
+example: A pipe-finishing station keeps gauges, wrenches, marking paint and thread protectors in the aisle, on the machine and in three cabinets. After sorting, 40 percent of the items are removed. The rest get labelled positions on a shadow board next to the machine, and the floor around it is cleaned and marked. Operators stop walking to the tool crib for a missing gauge, and an oil leak that had been hidden under clutter is found during the first clean.
+benefits: Less time lost searching and walking. Safer aisles. Easier detection of leaks, wear and missing items. A base that other lean methods such as standard work and TPM depend on.
+limits: 5S does not change the process itself. An area can be spotless and still have poor flow. Gains fade without leader audits. Scoring audits can turn into a ritual of cleaning for the audit.
+mistakes: Treating it as a one-time cleanup event; Buying labels and boards before sorting; Letting the audit team do the cleaning for the area; Skipping the fifth step; Scoring the area but not acting on the findings
+rel: 6s red-tagging shadow-boards visual-management floor-marking autonomous-maintenance
+learn: 5s
+play: 5sg
+ref: hirano lexicon lex:5s
+
+## 6s | 6S | 2 | 1 | Method | -
+alt: 5S plus Safety; Six S
+short: 5S with safety added as a sixth element, so that hazard removal is checked in the same routine as order and cleanliness.
+detail: 6S is not one fixed standard. The common version adds Safety to the five steps of 5S, either as a separate sixth step or as a lens applied to every step. Under sorting, it asks whether items are hazardous or in the wrong place. Under setting in order, it checks that heavy items are stored low and that walkways, exits and emergency equipment are clear. Under shining, it looks for guarding defects, leaks and slip hazards while cleaning. Some organizations use the sixth S for other words such as Security or Spirit, so the term should be defined when used.
+purpose: To make safety part of the daily workplace routine instead of a separate programme with its own audits.
+how: The 5S audit sheet gains safety questions per area, and findings go on the same action board. Near misses and unsafe conditions are treated as items to fix, with an owner and a date.
+when: In plants where the work involves moving equipment, hot work, pressure, chemicals, or heavy materials, and in any area that already runs 5S well enough to take on more.
+apply: Add safety questions to each 5S audit step; Mark pedestrian routes, forklift lanes and exclusion zones; Check guards, lockout points and emergency equipment during the clean; Log unsafe conditions on the area board with an owner; Review incidents and near misses in the daily meeting
+example: In a steel service centre, the 6S walk of a slitting line finds a coil stored on its edge near a walkway, a missing interlock label and oil on the floor under a hydraulic hose. The first is moved, the label replaced and the hose clamped, and all three are closed on the area board within the week.
+benefits: Keeps safety visible in routine work and gives operators a simple way to raise hazards.
+limits: It does not replace the site's formal safety management system, risk assessments or legal compliance work.
+mistakes: Using 6S audits instead of proper hazard assessment; Adding safety as a score line without follow-up; Leaving the definition of the sixth S unclear
+rel: 5s visual-management floor-marking
+learn: 5s
+play: 5sg
+ref: hirano lexicon
+
+## red-tagging | Red Tagging | 3 | 1 | Technique | -
+alt: Red tag strategy; Red tag area
+short: Marking items that may not be needed in a work area with a red tag, then reviewing and removing or relocating them by a set date.
+detail: Red tagging is the practical tool used in the Sort step of 5S. Every item in the area that is not clearly needed daily gets a tag stating what it is, why it is tagged, and the proposed action. Tagged items move to a holding area where anyone can look for them for a limited time. At the review date, the owner disposes of, relocates, or returns each item. The tag creates a record and removes the argument about whether something is needed.
+purpose: To make sorting decisions quickly and visibly without anyone having to decide on the spot, and to stop the area from filling up with unused items.
+how: A team tags items during a walk through the area. Tag information is logged so that a dated list of items and decisions exists. Items sit in a holding area for a fixed period. Unclaimed items are removed or sold according to site rules.
+when: At the start of 5S in an area, or after a change in product or layout.
+apply: Agree the criteria for what counts as needed; Tag every item that does not meet them; Move tagged items to a holding area; Set a review date and an owner; Decide and record the disposal of every item; Keep a small flow of tagging going through the audit routine
+example: In a maintenance workshop, the team tags 63 items on a first sweep: old jigs, boxes of obsolete seals, two unused vices. After two weeks in the holding area, 41 are scrapped, 12 go to the main store, and 10 are returned to the shop with a defined location.
+benefits: A fast, fair way to sort and a visible record of what was decided.
+limits: Items with legal, warranty or customer-ownership rules may need approval before disposal. Red tagging deals with what is in the area, not the process that put it there.
+mistakes: Tagging without a review date; Moving items into a corner instead of a holding area; Tagging other people's items without involving them; Discarding items before checking ownership rules
+rel: 5s shadow-boards
+learn: 5s
+play: 5sg
+ref: hirano lexicon lex:red-tag
+
+## shadow-boards | Shadow Boards | 4 | 1 | Tool | -
+alt: Tool shadow board; Shadow board
+short: A board or foam insert with an outline of each tool, so that missing items are seen at once and every tool has one place.
+detail: A shadow board shows the shape of each tool in a contrasting colour behind or around it. The outline serves as a label, and the empty outline shows what is missing and who might have it. Boards sit at the point of use, at working height, with the most-used tools closest. Shadowing also exists as foam-cut drawers or tool chests, and the same idea works for fixtures, gauges and cleaning equipment.
+purpose: To cut the time spent looking for tools and to make missing, damaged or misplaced items visible within seconds.
+how: The outline gives a visible standard for what should be there. A gap means an item is missing. Because everything has one place, return to place becomes the default habit and borrowing becomes visible.
+when: Where tools are shared and used repeatedly, such as maintenance benches, changeover carts, assembly stations and quality checkpoints.
+apply: Keep only the tools that are used often; Group them by task and sequence of use; Mount the board near the point of use; Draw outlines and label each tool; Add a check that the board is complete at shift start and end; Review the tool list when the process changes
+example: A die-change cart carries 22 tools in a numbered shadow board. Before the board, each changeover included two or three trips to the tool crib. With the board, the setter checks completeness in under a minute and a missing torque wrench is noticed before the die is lifted.
+benefits: Less searching and fewer lost tools. Quick detection of tools left in a machine, which is a safety and foreign-object concern.
+limits: Boards hold fixed tool sets and need rework when tools change. A shadow board is not a control for tool calibration or condition.
+mistakes: Shadowing every tool, including rarely used ones; Placing the board far from the work; Letting outlines go out of date; Using it to blame people instead of to find causes
+rel: 5s red-tagging visual-controls
+learn: 5s
+play: 5sg
+ref: hirano lexicon lex:shadow-board
+
+## visual-management | Visual Management | 5 | 1 | Principle | 12,3
+alt: Visual workplace; Mieruka; Visual factory
+jp: 見える化 | mieruka | making things visible
+short: Arranging the workplace so that the status of work, standards and problems can be seen at a glance, without asking anyone or opening a system.
+detail: Visual management is the broader idea behind many lean tools. The aim is that anyone walking through an area can tell what is happening, what should be happening, and whether the two agree. It uses layout, signals, boards, labels, and colour to turn information into something that is seen, not looked up. A visual display tells a viewer something; a visual control, discussed separately, also prompts or restricts an action. Hirano's work on the visual workplace is the common reference, and the Japanese term mieruka expresses the same intention of making something visible.
+purpose: To shorten the time between a problem occurring and someone noticing it, and to give teams and leaders a common picture of status.
+how: Standard conditions are defined first. Displays then show actual against standard, and a deviation triggers a defined response. The display only has value if the response exists.
+when: In any process where speed of detection matters: production lines, warehouses, maintenance shops, project work and offices.
+apply: Decide what must be known at a glance; Define the standard and the abnormal condition; Choose the simplest display that shows it; Place it where the work happens; Define who responds and how; Review the display regularly and remove what no one uses
+example: A pipe mill puts a board at the end of each finishing line showing hourly target, hourly actual, and the three reasons for shortfall. A supervisor walking the line sees a missing hour in seconds and goes to the cell instead of waiting for the shift report.
+benefits: Faster detection, shared understanding, less reliance on reports and meetings, and a quicker response to problems.
+limits: Displays can grow into clutter, and a display with no standard or no response produces only decoration.
+mistakes: Showing data nobody needs; Using computer screens in places where operators cannot see them from the work; Not updating the display; Mixing standards and results without clear marking
+rel: visual-controls andon production-status-boards visual-kpi-dashboards 5s kamishibai
+learn: 5s
+play: 5sg
+ref: hirano lexicon lex:visual-management
+note: Sources use visual management, visual workplace and visual control with overlapping meaning. Here, visual management is the overall approach and visual controls are the devices that prompt or limit actions.
+
+## visual-controls | Visual Controls | 6 | 1 | Tool | -
+alt: Visual control
+short: A device or marking in the work area that tells people, at a glance, how work should be done or whether something is out of its normal condition.
+detail: A visual control goes beyond showing information. A min-max line on a container, a coloured gauge zone, a kanban card rail, a floor outline for a pallet, or a lamp on a machine each indicate what the standard is and prompt a person to act when it is not met. The device sits in the work and is understood without training in a system. Strong visual controls make the right action the easy one and the wrong one obvious.
+purpose: To guide and constrain work through the environment, so that correct behaviour does not depend on memory or supervision.
+how: Standards are translated into marks, colours, positions or signals. The deviation is visible as a gap, a different colour or an alarm. A response rule then tells the team what to do.
+when: Where a standard can be expressed physically: levels, positions, limits, sequences, and settings.
+apply: List the conditions that matter in the area; Choose one physical signal for each; Mark the standard clearly; State what to do when the signal is abnormal; Test it with someone who does not know the area; Repair or remove controls that are ignored
+example: A hydraulic press has green and red zones painted on its pressure gauge, and a line on the oil sight glass for minimum level. An operator sees at a glance that the gauge needle sits in the red and calls the maintenance technician under the response rule on the board.
+benefits: Quick, consistent response without reading procedures, and fewer errors from guessing.
+limits: Controls depend on being kept accurate. A control that has not been checked against the standard can mislead.
+mistakes: Marking limits that have not been verified; Overusing colours until they lose meaning; Placing controls where they are hidden by machines or product
+rel: visual-management color-coding floor-marking andon poka-yoke
+learn: 5s
+play: 5sg
+ref: hirano lexicon lex:visual-control
+
+## andon | Andon | 7 | 1 | Tool | 7
+alt: Andon light; Andon board; Andon cord
+jp: 行灯 | andon | signal lamp
+short: A visual and audible signal that shows a line or station is running normally or needs help, and that lets any operator call for support or stop the line.
+detail: Andon means signal lamp in Japanese. In the Toyota system it forms part of jidoka: a machine or an operator detects an abnormality, signals it, and work stops until the cause is dealt with. Typical systems include coloured lights, boards showing the station, sounds or melodies, and a pull cord or button at each station. How the line responds, and whether it stops at once or at a fixed position, is a design choice described separately under automatic line stop and fixed-position stop systems. What matters most is the response: a team leader reaches the station quickly and the problem is solved or escalated.
+purpose: To bring problems to the surface immediately, stop defects from moving downstream, and give operators the authority to call for help.
+how: A signal is raised by a person or a sensor. The signal shows the location and type of the problem. A defined responder goes to the station within a target time. The line is released only when the condition is safe and the product is good. Calls are logged and reviewed for the causes behind them.
+when: On assembly lines, machining cells and any process where abnormalities can be detected at the station and the response can be organised.
+apply: Define what operators may signal; Install signals that show the station and type; Define the response time and responder; Agree the stop rule; Log each call and its cause; Review the most frequent causes daily
+example: On an automotive door-assembly line, an operator who cannot fit a clip pulls the cord. The station lamp turns yellow and the line board shows the position. The team leader arrives within the target time and fixes the issue before the part moves on, and the call is logged against the supplier of the misshaped clip.
+benefits: Faster detection and response, fewer defects passed downstream, and data on the real causes of disruption.
+limits: Without a reliable response, an andon system teaches people that calling does not help. Signals alone do not solve the underlying causes.
+mistakes: Punishing operators for pulling the cord; Having too few responders; Never reviewing the call log; Silencing the signals to keep the line running
+rel: andon-response automatic-line-stop fixed-position-stop jidoka visual-controls
+learn: jidoka
+play: andon
+ref: ohno lexicon lex:andon
+
+## floor-marking | Floor Marking | 8 | 1 | Practice | -
+alt: Floor tape; Aisle marking; Location marking
+short: Painted or taped lines, outlines and labels on the floor that define aisles, storage positions, work zones and hazards.
+detail: Floor marking uses colour, line type and shape to define where things belong and where people and vehicles move. Lines can mark aisle boundaries, pallet positions, WIP limits for a lane, tool and cart locations, and hazard areas. Colours should follow a site standard that is documented and explained to everyone, since there is no single universal convention for all uses. Where national or local safety regulations specify colours for specific hazards, those take priority.
+purpose: To make the correct location of items and the safe path of people and equipment obvious and to show when something is out of place.
+how: Locations are decided during the Set in order step. Lines, corners and labels then show the position. Items outside the lines are an immediate visible abnormality.
+when: After sorting in an area and agreeing the layout, and wherever aisles and storage need to be kept clear.
+apply: Agree the layout and the colour code; Mark aisles, storage positions, hazards and equipment access; Label locations with item identity or purpose; Use durable materials in high-traffic areas; Include marking in audits
+example: A warehouse marks each rack bay and staging lane with a label and a pallet outline, and places yellow lines around a forklift charging area. Mis-staged pallets are spotted from the aisle and the packing team no longer blocks the safe path to the fire exit.
+benefits: Cleaner layouts, safer movement and a simple rule for where things go.
+limits: Marking fixes location but does not prove that the location is a good one. Lines that no one maintains soon become noise.
+mistakes: Marking before the layout is agreed; Using many colours with unclear meaning; Ignoring worn markings; Marking over areas that need to change frequently
+rel: 5s color-coding visual-controls
+learn: 5s
+play: 5sg
+ref: hirano lexicon
+
+## color-coding | Color Coding | 9 | 1 | Practice | -
+alt: Colour coding
+short: Using a consistent colour system to identify items, locations, product types, lubricants, tools or conditions so that mix-ups are avoided.
+detail: Colour coding assigns a colour to a meaning and uses it consistently across labels, tags, tapes, containers and equipment. Common uses include lubricant points and grease guns, pipe contents, product variants, tooling by line, and priority of work orders. The rule works only when the colour scheme is limited, documented and visible at the point of use. Because some people have colour-vision deficiency, colour should be paired with a shape, letter or text for anything where a mistake has safety or quality consequences.
+purpose: To speed identification and prevent mix-ups without relying on reading text or memory.
+how: Each colour is tied to one meaning in a published chart. Items and locations that match share the colour. A mismatch is spotted by eye.
+when: Where items look alike but must not be interchanged, or where many things need to be sorted quickly.
+apply: List what needs identification; Choose few, distinct colours; Publish the chart in the area; Add shapes or text where errors matter; Apply the colour to both item and location; Audit the match
+example: In a maintenance programme, each lubricant gets a colour. Oil cans, grease guns and the point on the machine carry the same colour tag. A technician who picks a blue can for a yellow point sees the mismatch before applying the wrong grease to a gearbox.
+benefits: Faster identification, fewer mix-ups and an easier time training new people.
+limits: Too many colours, or colours that vary by area, lose their value. Colour alone is not a reliable control for safety-critical distinctions.
+mistakes: Letting each area choose its own colours; Using colour alone for safety-critical items; Using shades that are hard to tell apart under shop lighting
+rel: visual-controls floor-marking 5s poka-yoke
+learn: 5s
+ref: hirano lexicon
+
+## visual-work-instructions | Visual Work Instructions | 10 | 1 | Tool | 6
+alt: Visual instructions; Work instruction pictures; One-point lessons
+short: Short instructions that show a task with photographs, drawings and a few words, placed at the point of use.
+detail: Visual work instructions replace long text procedures with images and brief steps. They show key points, quality checks, safety points and the order of work. Photographs of the actual workstation help, and arrows or circles highlight the critical part. A one-point lesson is a single-page form of the same idea, used for one skill, one failure or one change. Visual instructions support standardized work but do not replace the standardized work chart or the training that goes with it.
+purpose: To make the current standard quickly understandable, especially for new, temporary or rotating operators.
+how: Operators and team leaders select the steps where errors occur, photograph them, and mark the points that matter. The document is placed at the workstation and revised whenever the standard changes.
+when: Where tasks are changed often, staff rotate, or mistakes are costly, and for changeovers, inspections and maintenance routines.
+apply: Pick the tasks with the most variation or errors; Photograph each key step; Add the minimum text for sequence, key point and reason; Review with the operators who do the work; Place at the point of use; Control revision and remove old copies
+example: At a packaging line, a one-page sheet at the film-change station shows six photographs of the threading path, with the fault that occurs if step four is skipped. New operators change film correctly without calling the lead hand.
+benefits: Faster onboarding, fewer errors and a simple way to keep the standard in front of the operator.
+limits: Documents that are not updated become misleading. Instructions do not remove the need for hands-on training and follow-up.
+mistakes: Writing procedures that are too long; Using generic stock photos; Not controlling revisions; Posting them away from the work
+rel: standardized-work sops visual-management twi-job-instruction
+learn: std 5s
+ref: hirano lexicon dinero
+
+## production-status-boards | Production Status Boards | 11 | 1 | Tool | -
+alt: Production boards; Status board
+short: A board at a line or cell that shows the current state of production against plan, with quality, safety and issues.
+detail: A production status board gives a team and its leaders a shared picture of how the shift or day is going. Typical contents include the plan, actual output, downtime or stoppage reasons, quality problems, safety items, staffing and the actions in progress. Updated by the team at set times, it acts as a base for the daily meeting at the cell. The board should show only what the team can act on and should be updated by hand or digitally close to the work.
+purpose: To keep the plan visible, detect deviations while they are small and prompt action in the same shift.
+how: The team records actual against plan at set intervals, notes causes of shortfalls and assigns actions. A supervisor reviews the board during regular rounds.
+when: In production areas with a daily plan, and in other areas where output and issues need to be shared.
+apply: Define the few measures that matter; Set the update interval; Add a place for reasons and actions; Position the board where the team gathers; Review it in the daily meeting; Remove unused fields
+example: A pipe-coating line board shows planned lengths per hour, actual lengths, three stoppage categories and an action list. At the 10 am huddle, the team sees two hours behind plan due to a coating-material delay and escalates it to the supply desk.
+benefits: Early awareness of problems and shared ownership of results.
+limits: Boards that nobody reads, or that show data which operators cannot influence, add work without value.
+mistakes: Filling in the board at the end of the shift only; Showing too many measures; Treating the board as a report for management instead of a tool for the team
+rel: hour-by-hour visual-kpi-dashboards sqcdme-boards tier-meetings visual-management
+learn: 5s
+ref: mann lexicon
+
+## hour-by-hour | Hour-by-Hour Production Boards | 12,327 | 1 | Tool | 13
+alt: Production Analysis Board; Hourly production board; Hourly tracking board
+short: A board that records planned and actual output for each hour, with the reason for any shortfall written next to it.
+detail: The board divides the shift into hourly rows or columns. For each period, the team records the target, the actual output and the cause of any gap. The hourly interval is short enough that a lost hour is noticed while the cause is still fresh. Over days, the written reasons form a Pareto of causes that the team and supervisor use to select improvements. The Lean Lexicon uses production analysis board for the same device, and this entry treats the two names as one tool.
+purpose: To make the gap between plan and actual visible at the time it happens and to build a record of causes.
+how: Operators record actual output and the stoppage reason at the end of each hour. Supervisors respond to an hour that missed target, and the reasons are tallied each day or week.
+when: In repetitive production with a stable hourly rate, such as assembly lines, packing lines and machining cells.
+apply: Set the hourly target from takt or pitch; Create the board with columns for target, actual, gap and reason; Agree on a short list of reason codes; Fill it in on the hour; Respond to gaps in the same shift; Analyse reasons weekly
+example: A packaging line with a target of 600 cartons per hour records 480 in the second hour with the reason film jam. By Friday, the board shows film jams as 11 of 19 lost hours, and the team asks maintenance to review the film guide.
+formula: Hourly gap = Target per hour - Actual per hour // Shift attainment (%) = Total actual / Total target x 100
+worked: Target 600 per hour for 8 hours = 4,800. Actual by hour: 600, 480, 600, 590, 540, 600, 600, 560 = 4,570. // Gap = 4,800 - 4,570 = 230 cartons. Attainment = 4,570 / 4,800 x 100 = 95.2 percent.
+benefits: Faster reaction to problems, causes captured while memory is fresh, and a data source for improvement work.
+limits: It needs a stable target to be meaningful, and in high-mix work an hourly rate may mislead. Reasons recorded loosely give poor data.
+mistakes: Filling in the board at the end of the shift; Writing vague reasons such as 'machine problem'; Setting a target that is not based on takt or proven rate; Using the board to blame operators
+rel: production-status-boards pitch takt-time visual-kpi-dashboards pareto
+learn: 5s
+ref: lexicon lex:production-analysis-board mann
+note: Entries 12 and 327 are treated as one concept because the Lean Lexicon describes the production analysis board as the hourly plan-versus-actual board with reasons.
+
+## kamishibai | Kamishibai Boards | 13 | 1 | Tool | 12
+alt: Kamishibai; Kamishibai audit board; Layered process audit cards
+jp: 紙芝居 | kamishibai | paper theatre
+short: A board of audit cards, usually red on one side and green on the other, used by leaders to check key standards on a rotating schedule.
+detail: The name comes from a form of Japanese street storytelling that used picture cards. In lean, a kamishibai board holds cards that each describe one check: a standard to verify, where to look and what good looks like. Leaders and team members take the day's cards, perform the checks at the process and turn each card to green or red. Red cards produce an action with an owner. The board gives a quick view of audit completion and gaps in the routine, and it supports sustaining standards such as 5S, safety and quality.
+purpose: To keep standards alive through frequent, short audits by several levels of the organization.
+how: Cards are assigned to roles and frequencies. Audits take only a few minutes. A card that shows a problem is flipped and an action is raised, then the board is reviewed at the tiered meeting.
+when: After a standard has been set, to check that it is followed, in 5S, safety, quality and maintenance routines.
+apply: Select the standards that matter most; Write one card per check with a clear pass criterion; Assign card owners and frequency; Place the board at the area; Flip cards when checks are done; Review red cards daily and close actions
+example: A forming cell has 12 cards for tooling storage, guard checks and first-piece sign-off. The cell leader checks four each shift, the manager checks two per week. A red card for a missing first-piece record leads to a fix of the shift checklist.
+benefits: Regular standard checks, a visible record of audit performance and fast feedback.
+limits: Without action on red cards, the audit becomes a formality. Cards need to be rewritten when standards change.
+mistakes: Making cards too detailed; Letting only supervisors do the audits; Turning cards green without checking; Not following up on reds
+rel: leader-standard-work 5s tier-meetings visual-management kaizen-sustainability-audits
+learn: 5s kaizen
+ref: lexicon mann
+
+## obeya | Obeya Rooms | 14,181 | 1 | Management System | 12,15
+alt: Obeya; Big room; Obeya Management; War room
+jp: 大部屋 | obeya | big room
+short: A dedicated room with walls of visual information where a cross-functional team reviews progress, problems and decisions together.
+detail: Obeya means big room. It was used in Toyota product development for the chief engineer's team and has since been adopted for managing projects, value streams, daily production and transformation programmes. The walls hold the plan, key measures, open issues, countermeasures and responsible people. The team meets in front of the information, so decisions are made with everything in view. As a management system, obeya also covers the routine of the meetings, the roles, and the escalation of issues that cannot be settled in the room.
+purpose: To reduce delay and misunderstanding between functions by putting people and information in one place.
+how: Information is updated before each meeting. The meeting walks through the walls in a fixed order, and each red item has an owner and a date. Cross-functional representatives can commit on behalf of their function.
+when: For complex programmes with many functions, such as a new product launch, a plant start-up, or a lean transformation across a site.
+apply: Define the purpose and the members; Choose the few measures and plans that belong on the walls; Standardize the layout and the meeting agenda; Update before the meeting; Record actions with owners and dates; Review and remove clutter
+example: A plant launching a new pipe size sets up an obeya with the schedule, tooling readiness, quality results and supplier deliveries. In the weekly walk, a late die from a supplier is flagged red and the purchasing and engineering representatives agree an expedite plan in the room.
+benefits: Faster decisions, shared understanding and fewer handoff delays.
+limits: It takes time from senior people, and walls become stale when not updated. It does not substitute for individual accountability.
+mistakes: Making the room a presentation space; Letting attendance lapse; Showing every measure; Updating only after the meeting
+rel: tier-meetings visual-management strategy-deployment concept-paper daily-management-system
+learn: 5s
+ref: liker lexicon lex:obeya
+note: Entries 14 (Obeya Rooms) and 181 (Obeya Management) are one concept: the room, and the way it is used to manage.
+
+## visual-kpi-dashboards | Visual KPI Dashboards | 15 | 1 | Tool | 13,12
+alt: KPI dashboard; Performance dashboard; Management dashboard
+short: A display of the few key performance indicators for an area, shown against target with a clear signal of whether they are on track.
+detail: A visual KPI dashboard presents measures such as safety, quality, delivery, cost and people in a layout that can be read at a glance. It can be a printed board updated by hand, a screen fed from a system, or a combination. Good dashboards show target and actual, indicate trend, and mark deviations with a clear colour or symbol. The best ones are built from measures the team controls and are updated at the pace of the decisions they support.
+purpose: To give teams and leaders the same picture of performance and prompt timely action on gaps.
+how: Measures are chosen against the objectives of the area. Targets and thresholds are defined. Data are collected at a set frequency and displayed. Deviations trigger a response in the daily meeting.
+when: For any area or value stream with defined targets, from a cell to a plant.
+apply: Select a handful of measures linked to objectives; Define targets and the red threshold; Decide who updates and when; Display in the area where the team meets; Add the response rule for red; Review and prune measures yearly
+example: A plant dashboard for the finishing department shows safety incidents, first-pass yield, on-time shipment, cost per tonne and absenteeism as green, amber or red against monthly targets, with a line for the last 12 weeks. A red yield triggers a review of the top three defect causes at the daily meeting.
+benefits: A clear picture of performance, quick escalation of problems and a basis for daily discussion.
+limits: Lagging measures show results after the fact, so they need to be paired with leading ones. Digital dashboards can be seen by managers but not by the people doing the work.
+mistakes: Showing too many measures; Using colours without defined thresholds; Updating monthly; Displaying measures no one can influence
+rel: sqcdme-boards production-status-boards visual-performance-reviews daily-management-system
+learn: oee 5s
+ref: mann lexicon iso22400

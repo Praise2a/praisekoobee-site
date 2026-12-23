@@ -1,0 +1,227 @@
+## heijunka | Heijunka | 64,74 | 5 | Principle | 3
+alt: Production leveling; Production Smoothing; Level production; Leveled production
+jp: 平準化 | heijunka | leveling, smoothing
+short: Leveling the volume and mix of production over time so that each process works at a steady pace instead of following the swings of orders.
+detail: Heijunka means making level. Instead of building what arrives in the order it arrives, the plant sets a fixed daily quantity and spreads the product mix evenly through the day or week. A level schedule lets upstream processes and suppliers plan steady loads, which reduces overtime, idle time and the need for buffers. It is one of the foundations of the Toyota Production System and a precondition for stable pull. Production smoothing, listed separately in the catalog, is the same idea and is treated here as a synonym.
+purpose: To cut the unevenness (mura) that drives overburden and waste, and to allow pull systems to work with small inventories.
+how: Demand is converted into fixed quantities per period, often by product family, and the mix is sequenced in repeating patterns. A finished goods stock absorbs the difference between the level schedule and actual orders, and its size is managed.
+when: In repetitive production with mixed products, especially in final assembly, where it can be passed upstream through pull.
+apply: Analyse demand by product and period; Choose the leveling period, such as a day; Set a repeating pattern for the mix; Hold a small finished goods stock to absorb variation; Release work by pitch; Review pattern when demand changes
+example: A coupling line receives orders heavily on Mondays. A weekly demand of 5,000 couplings of three sizes is converted to 1,000 per day in a repeating 3-1-1 pattern of sizes, and finished stock covers the difference. Operators stop working overtime on Mondays.
+formula: Leveled daily quantity = Total demand in the period / Number of working days
+worked: Weekly demand 5,000 across 5 days. // 5,000 / 5 = 1,000 per day. If sizes A, B and C are 3,000, 1,000 and 1,000 per week, the daily mix is 600, 200, 200.
+benefits: Steadier workloads, shorter lead times, lower inventory and more stable supplier schedules.
+limits: Needs short changeovers to run a mix and a finished goods buffer, and it can hide real demand signals if not reviewed.
+mistakes: Levelling before basic stability exists; Ignoring long changeovers; Leaving the pattern unchanged when demand shifts
+rel: heijunka-box mixed-model-scheduling level-loading muda-mura-muri pitch pacemaker-process
+learn: pull
+play: floor
+ref: smalley liker lexicon lex:heijunka
+note: Entries 64 (Heijunka) and 74 (Production Smoothing) are treated as the same concept, since production smoothing is the usual English rendering of heijunka.
+
+## heijunka-box | Heijunka Box | 65 | 5 | Tool | 4
+alt: Leveling box; Heijunka board; Level scheduling box
+short: A box or board with rows for products and columns for pitch intervals, into which kanban cards are placed to release a level mix of work.
+detail: The heijunka box is a physical schedule. Each row is a product or product type, each column a time interval equal to pitch. Kanban cards are placed in the slots that match the planned mix. A material handler withdraws the cards for each interval and brings them to the production processes as instructions. If a card remains in its slot, the shortfall is immediately visible. The box converts a leveled plan into a pull signal and ties production to a defined rhythm.
+purpose: To release work in a leveled sequence and to see at once whether the plan is being met.
+how: The cards are loaded according to the leveled schedule. Each interval, the handler withdraws the cards and delivers them to the pacemaker process. Completed product is taken back to the supermarket.
+when: In plants that have defined a pacemaker process and a pitch.
+apply: Define pitch; Set rows and columns; Load cards by the level plan; Assign a handler to withdraw cards each interval; Review unmet slots each shift
+example: A box for a fitting line has three rows and 16 columns of 30 minutes. At 8:30, the handler withdraws the cards for the 8:00 to 8:30 slot, delivers them to the line and returns with the finished bins.
+benefits: Makes plan and pace visible and ties information flow to material flow.
+limits: Needs stable pitch and reliable handlers.
+mistakes: Loading cards beyond capacity; Skipping withdrawal during problems; Letting the box become a decoration
+rel: heijunka pitch pacemaker-process kanban paced-withdrawal
+learn: pull
+ref: smalley lexicon lex:heijunka-box
+
+## pitch | Production Pitch | 66 | 5 | Metric | 3
+alt: Pitch; Pack-out pitch
+short: The takt time multiplied by the pack-out quantity, which defines the time interval for releasing and withdrawing one container of work.
+detail: Pitch sets the beat for managing the pacemaker process and for the material handler's route. If takt is 1 minute and the pack-out quantity is 20, pitch is 20 minutes. At each pitch, one container is expected to be completed. It gives the team a short interval to check whether it is on schedule and to react while the gap is small.
+purpose: To manage production in intervals that are short enough to react, but long enough to be practical.
+how: Calculate pitch, set the schedule board and route times to it, and check the output at each interval.
+when: In leveled pull systems with a pacemaker.
+apply: Compute takt; Choose the pack-out quantity; Compute pitch; Set heijunka box columns; Set handler route time; Check each pitch
+example: A line with takt 45 s and a container of 40 has a pitch of 30 minutes.
+formula: Pitch = Takt time x Pack-out quantity
+worked: Takt 45 s, pack-out 40. // 45 x 40 = 1,800 s = 30 min.
+benefits: A rhythm for production control and a quick check on pace.
+limits: Needs steady takt.
+mistakes: Using a pitch so long that problems hide
+rel: takt-time pack-out-quantity heijunka-box pitch-board paced-withdrawal
+learn: pull
+ref: smalley lexicon lex:pitch
+
+## pacemaker-process | Pacemaker Process | 67 | 5 | Manufacturing Concept | 4
+alt: Pacemaker; Schedule point
+short: The single point in a value stream where production is scheduled, which sets the pace for all upstream processes.
+detail: In value stream mapping, the pacemaker is the downstream process that receives the schedule. Everything upstream is pulled to it, by flow or supermarkets, and everything downstream of it flows in sequence. Choosing it well, usually at or near the end of the continuous flow, limits the number of places that need scheduling. Pacemaker processes usually sit before the point where flow turns into push, or at the end of a continuous-flow section.
+purpose: To reduce scheduling to one point and set the pace for the stream.
+how: Select the process, release schedule or kanban to it at pitch, and run upstream by pull.
+when: In design of future-state maps and scheduling.
+apply: Look for the end of continuous flow; Choose a point; Define the signal; Set pitch; Remove schedules from others
+example: Final coating is chosen as the pacemaker for a pipe family, with upstream processes pulling on kanban.
+benefits: Simple control.
+limits: Wrong choice leads to two scheduling points.
+mistakes: Scheduling several processes
+rel: heijunka-box pitch information-flow value-stream-mapping
+learn: vsm pull
+ref: rothershook lexicon lex:pacemaker-process
+
+## mixed-model-scheduling | Mixed-Model Scheduling | 68 | 5 | Technique | 3
+alt: Mixed-model production; Mixed model sequencing
+short: Scheduling different products or variants through the same line in small, repeating mixes instead of in large batches of each.
+detail: In mixed-model production, the line makes each model in small quantities in a repeating pattern during a day or shift. It requires flexible equipment and short changeovers. The mix is chosen to follow demand proportions, so that each model is made at about the rate it is bought.
+purpose: To respond to demand without large stocks of each model.
+how: Compute the ratio of models to demand, build a pattern and set the line to it.
+when: Assembly lines with variants, or cells with short changeover.
+apply: Calculate ratios; Design pattern; Check workloads per model; Trial; Adjust
+example: A line with models A, B and C at 6:3:1 builds A-B-A-C-A-B-A-A-B-A.
+formula: Pattern share = Model demand / Total demand
+worked: A 600, B 300, C 100 per week. // 60, 30 and 10 percent, which gives six A, three B and one C per ten units.
+benefits: Short lead time and low stock.
+limits: Needs flexibility.
+mistakes: Ignoring workload differences between models
+rel: heijunka production-sequencing level-loading line-balancing
+learn: pull lb
+ref: monden lexicon
+
+## production-sequencing | Production Sequencing | 69 | 5 | Technique | 3
+alt: Sequencing; Build sequence
+short: Deciding the order in which jobs are run through a process, to meet due dates while limiting changeovers and workload peaks.
+detail: Sequencing sets the order of different products or variants through a process. Rules include fixed repeating patterns, first-in first-out and due-date based rules. In a leveled system, it is the repeating pattern in the heijunka box.
+purpose: To control the order of work.
+how: Define the rule, fix the pattern, and review when demand changes.
+when: In scheduling and mixed production.
+apply: Pick rule; Check changeovers; Check workloads; Publish; Review
+example: A coating line sequences light to dark colours to cut cleaning time.
+benefits: Fewer changeovers and clear order.
+limits: Sequence can conflict with due dates.
+mistakes: Frequent resequencing
+rel: mixed-model-scheduling epei heijunka sequential-pull
+learn: pull
+ref: hopp lexicon
+
+## level-loading | Level Loading | 70 | 5 | Technique | 4
+alt: Load leveling; Leveled loading
+short: Scheduling so that the load on a resource is spread evenly across periods, without peaks above its capacity.
+detail: Level loading is a planning technique. Orders are released and sequenced so that the load on each resource stays near an even level. It is related to heijunka, which is the lean method of leveling volume and mix at the scheduling and pacemaker level.
+purpose: To avoid overload and idle time.
+how: Plot load against capacity and move work from peaks.
+when: In planning.
+apply: Plot load; Find peaks; Shift; Confirm
+example: Orders for a press are moved from a peak week to two light weeks.
+benefits: Steady use of capacity.
+limits: Needs flexible due dates.
+mistakes: Averaging over periods that hide peaks
+rel: heijunka capacity-leveling workload-leveling
+ref: hopp lexicon
+
+## epei | EPEI (Every Part Every Interval) | 71 | 5 | Metric | 9
+alt: EPEI; EPEx; Every Part Every Interval; Every Product Every Interval
+short: The time interval in which all products on a shared process can be run once, which shows how often each can be produced and how small the batch can be.
+detail: EPEI states the cycle at which a process can make every product it makes. If a machine makes 10 products and the cycle takes one week, its EPEI is one week. Shortening it requires shorter changeovers or more capacity. EPEI helps to size batches and decide how often a supermarket is replenished. The Lean Lexicon uses the form EPEx (every part every x).
+purpose: To set the smallest sensible batch size and the replenishment frequency.
+how: Compute the total changeover and run time of one cycle of all products and divide the available time.
+when: When scheduling shared equipment.
+apply: List products; Gather changeover and run times; Compute; Compare with the needed frequency; Reduce changeover; Re-compute
+example: A shared forming press with 6 products has changeover 45 min each and runs 4.2 h of production per day demand.
+formula: EPEI = (Sum of changeover times + Sum of run times to meet demand per interval) / (Available time per day x OEE factor, if used) // in days
+worked: Changeovers 6 x 45 min = 270 min. Daily demand run time 252 min. Available 480 min per day. // Per day of demand: 252 min run. Cycle of 1 day demand = 270 + 252 = 522 min > 480, so EPEI cannot be 1 day. With 2 days of demand: 270 + 504 = 774 min, over 2 days (960 min) fits, so EPEI = 2 days.
+benefits: Shows the link between changeover and batch size.
+limits: Assumes steady demand.
+mistakes: Ignoring unplanned stops
+rel: smed heijunka changeover-time mixed-model-scheduling
+learn: pull
+ref: lexicon lex:every-part-every-interval smalley
+
+## takt-based-scheduling | Takt-Based Scheduling | 72 | 5 | Technique | 3
+alt: Takt-paced scheduling; Takt scheduling
+short: Scheduling production to run at the pace of takt time, with work released and checked at takt-based intervals.
+detail: Production is planned in units of takt: each takt interval is a slot to complete one unit, and the schedule is laid out in that rhythm. It is used on assembly lines and in cells, and is also used for project-type work, such as aircraft or building assembly.
+purpose: To ensure output follows demand.
+how: Compute takt, set slots and track completion.
+when: Repetitive work.
+apply: Compute takt; Lay out slots; Assign work; Track
+example: A bus line moves one bus every 40 minutes by takt.
+benefits: Simple and visible.
+limits: Needs stable work.
+mistakes: Takt not updated
+rel: takt-time pitch heijunka line-balancing
+ref: lexicon
+
+## capacity-leveling | Capacity Leveling | 73 | 5 | Technique | 3
+alt: Capacity levelling; Leveling capacity
+short: Adjusting capacity, or the load, so that capacity matches demand over time without wide swings.
+detail: Capacity leveling can be done by shifting work in time, as in level loading, or by flexing capacity, with flexible workforce, overtime or shared equipment. Lean organizations aim to level the load first, and to use flexible capacity for the remainder.
+purpose: To meet demand without idle capacity or overload.
+how: Compare load and capacity by period; use shifting and flexing.
+when: In planning.
+apply: Plot; Level the load; Add flex; Review
+example: Two shifts in peak weeks and one in low weeks, with the cell able to run with two to four people.
+benefits: Stable cost.
+limits: Needs cross-training.
+mistakes: Using overtime as the plan
+rel: level-loading shojinka flexible-manpower workload-leveling
+ref: hopp lexicon
+
+## build-to-order | Build-to-Order | 254 | 5 | Manufacturing Concept | 15
+alt: BTO; Make-to-order
+short: A way of producing only against confirmed customer orders, so no finished goods stock of the product is kept.
+detail: In build-to-order the customer order triggers production. The approach avoids finished goods inventory but requires short lead time and flexibility. In practice, plants keep stocks of common components or semi-finished goods and build the final product to order.
+purpose: To supply customised products without stock of finished goods.
+how: Orders are received, scheduled and built, with common parts held in a supermarket.
+when: High variety and customised products.
+apply: Decide the decoupling point; Hold common parts; Level orders; Build in sequence
+example: A heat exchanger plant builds to order from stocked tubes and plates.
+benefits: No finished stock risk.
+limits: Lead time is the customer's wait.
+mistakes: Taking orders beyond capacity
+rel: sequential-pull finished-goods-inventory heijunka
+ref: lexicon lex:build-to-order
+
+## paced-withdrawal | Paced Withdrawal | 269 | 5 | Technique | 4
+alt: Paced withdrawal; Pitch-based withdrawal
+short: Releasing production instructions to work areas and withdrawing completed product from them at a fixed, frequent pace.
+detail: The Lean Lexicon describes paced withdrawal as a way of linking material flow with information flow. In its illustration, a handler circulates through the whole route every 20 minutes. The handler starts by taking production kanban from a heijunka box, delivers them to the production process, and picks up the finished product to take to the supermarket.
+purpose: To control release and withdrawal at a steady rhythm.
+how: A handler follows a fixed route at a set interval.
+when: With a heijunka box and pacemaker.
+apply: Set interval; Define route; Train handler; Review
+example: A 20-minute route delivers cards to four cells and returns finished bins.
+benefits: Rhythm and visibility.
+limits: Needs a dedicated handler.
+mistakes: Skipping rounds
+rel: heijunka-box pitch withdrawal-loop milk-runs
+ref: lex:paced-withdrawal lexicon
+
+## production-control | Production Control | 272 | 5 | Management System | 12
+alt: Production control department; Production planning and control
+short: The function that controls and paces production so product flows smoothly and quickly to meet customer requirements.
+detail: The Lean Lexicon notes that at Toyota the production control department evolved as a key function: it speeds up production when behind and restrains it when ahead. In typical mass-production firms, production control is responsible for isolated tasks such as material requirements planning and logistics.
+purpose: To keep production aligned with demand.
+how: It sets the schedule, watches pace and decides on corrective action.
+when: In plant management.
+apply: Define role; Watch pace; Respond; Report
+example: A controller calls extra support for a late line.
+benefits: Single point of control.
+limits: Can centralise too much.
+mistakes: Overriding the pull signals
+rel: heijunka-box information-flow pacemaker-process mrp
+ref: lex:production-control lexicon
+
+## pitch-board | Pitch Board | 337 | 5 | Tool | 1
+alt: Pitch board; Pitch chart
+short: A visual board that shows planned and actual output for each pitch interval.
+detail: A pitch board shows, for each pitch, the planned and actual quantity and the reason for any gap. It is used with the heijunka box and gives the team a short interval to check.
+purpose: To check pace at pitch.
+how: Team updates at each pitch.
+when: Pacemaker area.
+apply: Draw; Fill; Review
+example: A board with 16 half-hour cells.
+benefits: Fast feedback.
+limits: Needs discipline.
+mistakes: Late update
+rel: pitch hour-by-hour heijunka-box
+ref: lexicon

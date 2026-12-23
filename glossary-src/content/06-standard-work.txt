@@ -1,0 +1,345 @@
+## standardized-work | Standardized Work | 75 | 6 | Method | 11
+alt: Standard work; Standardised work; Hyojun sagyo
+jp: 標準作業 | hyojun sagyo | standard work
+short: The current best-known way of doing a job, documented by sequence, timing and standard in-process stock, and used as the base for improvement.
+detail: Standardized work in the Toyota sense is defined by three elements: takt time, the work sequence that each operator follows, and the standard quantity of work in process needed to make the sequence run. It is documented on charts such as the production capacity sheet, the combination table and the work chart. It is made by the people who do the work, and it is expected to change: a standard is the baseline for kaizen, and each improvement becomes the new standard. It is different from a procedure written by a remote office to control people.
+purpose: To make work repeatable and predictable, to provide a base for improvement, and to train others on the best known method.
+how: Operators and team leaders observe and time the work, agree on the sequence and the key points, write them on the charts, post them at the process, and check adherence. Deviations are treated as signals to learn from.
+when: After basic stability is reached in a process, and whenever a process is changed.
+apply: Calculate takt time; Observe and time the work elements; Define the sequence and standard WIP; Write the charts with the operators; Train and confirm the standard can be followed; Audit and improve the standard
+example: A pipe-end threading operation has two operators with a sequence of 14 elements each. After standard work was written, cycle time varied from 52 to 58 seconds between shifts instead of 48 to 70, and new operators were trained in two shifts.
+benefits: Stable quality and output, quicker training and a baseline for improvement.
+limits: A standard that is not followed or not updated adds paperwork. It does not suit work with high variation unless set at a suitable level.
+mistakes: Writing standards from the office; Treating the standard as fixed; No audit of adherence; Setting times from the best performer
+rel: standardized-work-combination-table standardized-work-chart production-capacity-sheet sops kaizen takt-time twi-job-instruction
+learn: std
+ref: ohno monden lexicon lex:standardized-work
+
+## sops | Standard Operating Procedures (SOPs) | 76 | 6 | Tool | 7
+alt: SOP; SOPs; Standard operating procedure; Work procedure
+short: Written instructions that define how a task is to be carried out, including steps, responsibilities and controls.
+detail: An SOP is a controlled document. It may describe safe, regulatory or quality-critical tasks, such as lockout, cleaning, calibration or batch release. In lean systems the SOP is paired with visual work instructions and standardized work so that the written control and the shop-floor reality agree. Document control matters: the version at the point of use must be the current one.
+purpose: To make critical tasks consistent and auditable.
+how: A person who does the task drafts, reviews and approves the SOP, which is then controlled and trained.
+when: For tasks with safety, regulatory or quality consequences.
+apply: Select the tasks; Draft with the operators; Review and approve; Train and sign off; Control revisions; Audit use
+example: A lockout SOP for a press line lists energy sources, steps and checks and is posted at the machine in short form.
+benefits: Consistency and compliance.
+limits: Long text procedures are not read, and they can drift from practice.
+mistakes: Writing for the auditor; Not involving operators; Keeping old versions in circulation
+rel: standardized-work visual-work-instructions twi-job-instruction process-control-plans
+learn: std
+ref: lexicon iso22400
+
+## combination-table | Standardized Work Combination Table | 77 | 6 | Tool | 3
+alt: Standard work combination sheet; Combination table
+short: A chart that shows manual work, walking and machine time for each element of a job on a time axis, with takt time marked.
+detail: The table lists work elements down the left and time along the top. Bars show manual time, automatic machine time and walking. It shows how the operator's work and the machine's cycle overlap, whether the total work fits within takt, and where waiting occurs. It is one of the three main charts of standardized work.
+purpose: To check that the sequence of manual and machine work fits takt and to find waiting.
+how: The observer times each element, plots the bars in sequence and compares with takt.
+when: Setting and improving standardized work for operators who work with machines.
+apply: Time elements; Separate manual, auto and walk; Plot; Mark takt; Look for waiting and overload; Revise sequence
+example: A lathe operator loads for 8 s, runs auto 35 s, unloads 6 s, gauges 9 s and walks 4 s. Total 62 s against takt 70 s.
+formula: Total operator time = Manual + Walking time (machine time overlaps) // Cycle time = max(Operator time, Operator time with waiting for machine)
+worked: Manual 8 + 6 + 9 = 23 s, walking 4 s. // Operator time 27 s. Machine auto 35 s plus load and unload 14 s = 49 s per cycle for the machine. The cycle is set by the machine at about 49 s, so the operator waits about 22 s and can handle a second machine.
+benefits: Shows relation between operator and machine.
+limits: Needs careful timing.
+mistakes: Using estimated times; Forgetting walking
+rel: standardized-work standardized-work-chart operator-machine-charts multimachine-handling takt-time
+learn: std
+ref: lexicon lex:standardized-work-combination-table dennis
+
+## standardized-work-chart | Standardized Work Chart | 78 | 6 | Tool | 3
+alt: Standard work layout; Work chart; Standardized work diagram
+short: A drawing of the workstation layout showing the operator's path, the sequence of work, quality and safety checks and the standard WIP.
+detail: The chart is a layout view with numbers marking the sequence of work. It shows where each element is done, where the operator walks, where quality checks and safety points are, and the location of standard WIP. It is posted at the process and is read together with the combination table.
+purpose: To show the work sequence in space.
+how: Draw the layout, add numbers, marks and takt.
+when: With other standard work documents.
+apply: Draw layout; Add path; Mark checks; Add standard WIP; Post; Update after change
+example: A drawing of a cell with 11 numbered positions and a quality check at position 7.
+benefits: Quick understanding of the work.
+limits: Static.
+mistakes: Outdated charts
+rel: standardized-work standardized-work-combination-table standard-wip spaghetti-diagrams
+learn: std
+ref: lexicon lex:standardized-work-chart
+
+## production-capacity-sheet | Production Capacity Sheet | 79 | 6 | Tool | 3
+alt: Process capacity table; Capacity sheet
+short: A table for each machine in a process listing its time elements and the output it can deliver per shift.
+detail: For each machine or process step, the sheet lists manual time, machine time, tool-change time and the resulting cycle time. Capacity is computed from available time and these times. It is used to check whether processes can meet takt and to identify bottlenecks. It is part of the Toyota standard work set.
+purpose: To calculate true capacity.
+how: Compile times, losses and tool-change data and compute.
+when: Standard work and capacity checks.
+apply: List machines; Time elements; Add tool-change data; Compute capacity; Compare to demand
+example: A machining process has a 62 s cycle, 40 s tool change every 100 pieces and 420 min per shift.
+formula: Capacity per shift = Available time / (Cycle time + Tool-change time / Pieces between changes)
+worked: Available 25,200 s. Cycle 62 s, tool change 40 s per 100 pieces = 0.4 s per piece. // 25,200 / 62.4 = 403 pieces.
+benefits: Realistic capacity.
+limits: Needs data.
+mistakes: Ignoring tool changes
+rel: production-capacity-analysis standardized-work bottleneck-analysis takt-time
+learn: std
+ref: lexicon lex:production-capacity-sheet monden
+
+## job-instruction-breakdown-sheet | Job Instruction Breakdown Sheet | 80 | 6 | Tool | 3
+alt: JI breakdown sheet; Job breakdown sheet
+short: A sheet used in TWI job instruction that lists the important steps of a job, the key points for each and the reasons for the key points.
+detail: The breakdown sheet is the preparation tool of the TWI Job Instruction method. It has three columns: important steps, key points and reasons. A step is a logical segment of the job that advances the work. A key point is anything that might make or break the job, injure the worker or make the work easier. The sheet makes tacit knowledge explicit.
+purpose: To prepare an instructor to teach a job well.
+how: The experienced operator and the instructor list the steps, add key points and the reasons.
+when: Before training.
+apply: Select a job; List steps; Add key points; Add reasons; Test with a new person; Revise
+example: A sheet for changing a blade has seven steps. For the step 'fit the blade' the key point is 'tighten in a cross pattern' and the reason is 'avoids a warped seat'.
+benefits: Captures how and why.
+limits: Needs a skilled author.
+mistakes: Too many steps; Key points without reasons
+rel: twi-job-instruction standardized-work visual-work-instructions
+learn: std
+ref: twi dinero
+
+## time-studies | Time Studies | 81 | 6 | Technique | 2
+alt: Time study; Work measurement
+short: The measurement of the time taken to do work elements, used to set standards, balance work and find improvements.
+detail: Time studies break a job into elements, observe each several times and record times. Methods include stopwatch study, video analysis and predetermined time systems. Rating, allowance and sampling decisions affect the results. Lean practice uses time studies mainly to improve work and balance lines, and not only for incentive or labour cost standards.
+purpose: To provide reliable time data.
+how: Define elements, observe, record, analyse, review with the operator.
+when: When data are needed for balancing or standards.
+apply: Define elements; Brief operator; Observe cycles; Record; Calculate; Review
+example: A 14-element assembly is timed over 10 cycles by two observers.
+benefits: Sound basis for decisions.
+limits: People behave differently when watched.
+mistakes: Timing without explaining; Using a single cycle
+rel: stopwatch-time-study standard-time-calculation work-element-analysis process-observation
+learn: std
+ref: dennis montgomery
+
+## stopwatch-time-study | Stopwatch Time Study | 82 | 6 | Technique | 2
+alt: Stopwatch study; Direct time study
+short: A time study in which an observer times each work element with a stopwatch or timer over repeated cycles.
+detail: The observer uses a form to record element times for a number of cycles, notes unusual events, and computes averages. Continuous or snapback timing may be used. Operators should know about and accept the study.
+purpose: To measure element times directly.
+how: Observe 10 or more cycles and record.
+when: Repetitive work.
+apply: Prepare form; Define elements; Time; Remove outliers with reasons; Average
+example: Element times for a 'load part' step are 6.2, 6.0, 6.5, 6.1, 6.3 s.
+formula: Mean element time = Sum of observations / Number of observations
+worked: Sum 31.1 over 5. // 6.22 s.
+benefits: Direct and clear.
+limits: Observer effect.
+mistakes: Poor element definition
+rel: time-studies work-element-analysis standard-time-calculation
+learn: std
+ref: dennis montgomery
+
+## work-element-analysis | Work Element Analysis | 83 | 6 | Technique | 2
+alt: Work element breakdown; Element breakdown
+short: Breaking a job into its smallest practical work elements and classifying them, to understand the content of the work.
+detail: Each element is a distinct action, such as pick up, position, fasten or inspect. Elements are described, timed and classified as value-adding, necessary or waste. The breakdown is the base for balancing, standard work and kaizen.
+purpose: To expose the content of the work.
+how: Observe and list elements, then time and classify.
+when: Before balancing or standardising.
+apply: Observe; List; Time; Classify; Review
+example: A 90-second assembly is broken into 22 elements, 5 of which are walking.
+benefits: Detailed picture.
+limits: Takes time.
+mistakes: Elements too coarse
+rel: time-studies yamazumi standardized-work work-sequence-analysis
+learn: std lb
+ref: dennis
+
+## standard-wip | Standard Work-in-Process | 84 | 6 | Manufacturing Concept | 3
+alt: Standard WIP; Standard in-process stock
+short: The minimum number of parts, including those in machines, needed to keep a process running in its standard sequence.
+detail: Standard WIP is the third element of standardized work. It includes the pieces in equipment and the few needed between steps for the operator to follow the sequence. A cell that works with machines that hold parts, for example, has WIP equal to the pieces in the machines plus any hand-over stock. Setting it keeps WIP bounded.
+purpose: To allow the work sequence to run without excess stock.
+how: Count the pieces needed by the sequence and mark their positions.
+when: Standard work design.
+apply: Walk the sequence; Count; Mark; Audit
+example: A U-cell with four machines holds one piece each plus one at hand-over: 5 pieces.
+formula: Standard WIP = Pieces in machines + Pieces in hand-over positions
+worked: 4 + 1. // 5 pieces.
+benefits: Bounded WIP.
+limits: Machine design drives the minimum.
+mistakes: Letting WIP creep up
+rel: standardized-work wip-control standardized-work-chart one-piece-flow
+learn: std
+ref: lexicon lex:standard-work-in-process monden
+
+## work-sequence-analysis | Work Sequence Analysis | 85 | 6 | Technique | 2
+alt: Work sequence review; Sequence analysis
+short: Studying the order of work elements to find a sequence with less walking, waiting and backtracking.
+detail: Sequence analysis looks at the order of the work elements and the path of the operator. Elements may be rearranged, combined or split between operators. The sequence is checked against takt time and quality requirements.
+purpose: To shorten and smooth the work.
+how: Record sequence and path; test alternatives.
+when: Redesign.
+apply: Record; Chart; Rearrange; Trial; Standardise
+example: Moving the gauge check to follow unloading saves a return trip of 3 s.
+benefits: Less motion.
+limits: Needs trial.
+mistakes: Skipping safety checks
+rel: work-element-analysis spaghetti-diagrams standardized-work
+learn: std
+ref: dennis
+
+## operator-machine-charts | Operator-Machine Charts | 86 | 6 | Tool | 2
+alt: Man-machine chart; Operator machine chart; Worker-machine chart
+short: A time chart showing what an operator and one or more machines are doing at each moment of a cycle, to find idle time.
+detail: Two or more columns, such as operator and machine, are plotted against time. Working and idle periods are shaded. The chart reveals waiting of the operator or the machine and how many machines an operator can handle. It is a classic industrial engineering tool also used in multimachine handling design.
+purpose: To balance operator and machine.
+how: Time activities and plot.
+when: Machine-paced work.
+apply: List activities; Time; Plot; Find idle; Redesign
+example: An operator is idle 22 s while a machine runs 35 s.
+formula: Machines per operator = (Machine auto time + Operator time per cycle) / Operator time per cycle
+worked: Auto 35 s, operator time 14 s. // (35 + 14) / 14 = 3.5, so up to 3 machines.
+benefits: Clear view of idle time.
+limits: Assumes steady cycles.
+mistakes: Ignoring walking
+rel: combination-table multimachine-handling multi-activity-charts jidoka
+learn: std lb
+ref: dennis montgomery
+
+## multi-activity-charts | Multi-Activity Charts | 87 | 6 | Tool | 2
+alt: Multiple activity chart; Multi-activity chart
+short: A time chart that shows the activities of several people or machines together to find idle time and coordinate work.
+detail: A multi-activity chart extends the operator-machine chart to teams. Each column is a person or machine and bars show work and idle periods. It is used to plan changeover teams, maintenance work and group tasks.
+purpose: To coordinate work between several resources.
+how: Observe, plot, redistribute.
+when: Team tasks.
+apply: List resources; Time; Plot; Rebalance
+example: A four-person die change is charted and one person is idle for 10 minutes.
+benefits: Shows team balance.
+limits: Needs good time data.
+mistakes: Ignoring dependencies
+rel: operator-machine-charts changeover-observation-sheets setup-standardization
+learn: std
+ref: dennis
+
+## standard-time-calculation | Standard Time Calculation | 88 | 6 | Technique | 13
+alt: Standard time; Normal time
+short: Calculating the time a trained operator needs to do a job at a normal pace, including allowances.
+detail: Standard time is normally computed from observed time, a performance rating and allowances for personal needs, fatigue and delays. The rating adjusts the observed time to a normal pace. The result is used for capacity and cost, and in lean practice for balancing, not for pressure.
+purpose: To set realistic time standards.
+how: Compute average observed time, apply rating, add allowance.
+when: Capacity and balance.
+apply: Time; Rate; Normalise; Add allowance; Review
+example: Observed 50 s, rating 110 percent, allowance 12 percent.
+formula: Normal time = Observed time x Rating // Standard time = Normal time x (1 + Allowance)
+worked: 50 x 1.10 = 55 s. // 55 x 1.12 = 61.6 s.
+benefits: Consistent basis.
+limits: Rating is judgement.
+mistakes: Using pace of the fastest
+rel: time-studies stopwatch-time-study production-capacity-sheet labor-productivity
+learn: std
+ref: montgomery dennis
+
+## methods-engineering | Methods Engineering | 89 | 6 | Method | 15
+alt: Method study; Motion and time study; Work study
+short: The systematic study of how work is done in order to find and standardise the easiest and most effective method.
+detail: Methods engineering comes from industrial engineering. It asks whether each step is necessary, whether it can be combined, simplified, or done by someone else. It uses charts, motion study and time study. Lean uses it in a participative form where operators take part, and the same questions appear in ECRS.
+purpose: To improve methods.
+how: Record, examine, develop, install and maintain.
+when: Process design.
+apply: Select; Record; Challenge; Develop; Install; Follow up
+example: A packing method is re-sequenced and saves 6 seconds per box.
+benefits: Disciplined improvement.
+limits: Can ignore people if done from the office.
+mistakes: Imposed methods
+rel: time-studies ecrs standardized-work work-sequence-analysis
+learn: std
+ref: dennis montgomery
+
+## twi-job-instruction | TWI Job Instruction | 90 | 6 | Method | 12
+alt: JI; TWI JI; Job Instruction
+short: A four-step method for teaching a job quickly and correctly: prepare the worker, present the operation, try out performance and follow up.
+detail: Job Instruction is one of the three Training Within Industry programmes developed in the United States in the 1940s. The four steps are: prepare the worker, present the operation, try out performance, and follow up. Preparation uses the job breakdown sheet. It remains a core method for training operators and is cited in the lean literature as a foundation of standard work.
+purpose: To train workers fast with fewer errors and less scrap.
+how: The instructor prepares a breakdown sheet and follows the four steps with each learner.
+when: Whenever a job must be taught.
+apply: Prepare the breakdown; Put the worker at ease; Show, tell and illustrate; Have the learner do it and explain; Check back
+example: A new operator learns the setup check in an hour using the four steps.
+benefits: Faster training and fewer errors.
+limits: Needs a prepared sheet.
+mistakes: Skipping follow up
+rel: job-instruction-breakdown-sheet twi-job-methods twi-job-relations standardized-work
+learn: std
+ref: twi dinero lexicon
+
+## twi-job-methods | TWI Job Methods | 91 | 6 | Method | 11
+alt: JM; TWI JM; Job Methods
+short: A four-step method for improving the way a job is done: break down the job, question every detail, develop a new method and apply it.
+detail: Job Methods trains supervisors to examine each detail of a job with questions such as why, what, where, when, who and how, and to develop an improved method. It is a structured form of kaizen described in the TWI reports.
+purpose: To improve methods using the knowledge of those closest to the job.
+how: Break down, question, develop, apply.
+when: Improvement.
+apply: List details; Question each; Develop new; Apply; Check
+example: A supervisor questions each step of a packing task and drops two.
+benefits: Structured improvement.
+limits: Needs coaching.
+mistakes: Skipping questions
+rel: twi-job-instruction methods-engineering kaizen ecrs
+learn: std kaizen
+ref: twi dinero
+
+## twi-job-relations | TWI Job Relations | 92 | 6 | Method | 12
+alt: JR; TWI JR; Job Relations
+short: A method for supervisors to handle people problems fairly: get the facts, weigh and decide, take action and check results.
+detail: Job Relations teaches supervisors a four-step routine for working with people: determine objectives, get the facts, weigh and decide, and take action and check. The foundations include letting people know how they are doing and giving credit where it is due.
+purpose: To build good working relationships.
+how: Follow the four steps.
+when: Supervision.
+apply: Define objective; Get facts; Weigh and decide; Act and check
+example: A supervisor resolves a shift handover dispute by separating facts from opinions.
+benefits: Fair handling.
+limits: Needs practice.
+mistakes: Deciding before facts
+rel: twi-job-instruction twi-job-methods lean-leadership-behaviors respect-for-people
+learn: std
+ref: twi dinero
+
+## multimachine-handling | Multimachine Handling | 266 | 6 | Technique | 3
+alt: Multi-machine handling; Multiple machine operation
+short: Assigning one operator to run more than one machine, usually in a process-village layout, by separating human work from machine work.
+detail: The Lean Lexicon describes it as the work practice of assigning operators to operate more than one machine in a process village layout. It needs human work to be separated from machine work and is helped by jidoka and auto-eject.
+purpose: To raise labour productivity.
+how: Chart operator and machine times, add auto-stop and auto-eject.
+when: Machines run automatically for part of the cycle.
+apply: Chart cycles; Add auto-eject; Plan route; Write standard work
+example: One operator tends three lathes in sequence.
+benefits: Higher productivity.
+limits: Needs reliable machines.
+mistakes: Adding machines without jidoka
+rel: multiprocess-handling jidoka operator-machine-charts hanedashi
+ref: lex:multimachine-handling lexicon
+
+## multiprocess-handling | Multiprocess Handling | 267 | 6 | Technique | 3
+alt: Multi-process handling
+short: Assigning one operator to run several different process steps in sequence, as in a cell.
+detail: The operator follows the product through a series of machines. It supports one-piece flow and flexible manpower.
+purpose: To flow work with few people.
+how: Cross-train and set the route.
+when: In cells.
+apply: Train; Set route; Write standard work
+example: One operator runs saw, drill and chamfer.
+benefits: Flow.
+limits: Needs skill.
+mistakes: Not cross-training
+rel: multimachine-handling cellular-manufacturing u-cells
+ref: lex:multiprocess-handling lexicon
+
+## out-of-cycle-work | Out-of-Cycle Work | 268 | 6 | Practice | 3
+alt: Non-cyclic work
+short: Tasks that force an operator to break the pace of work or leave the area, such as fetching parts, which should be given to support staff.
+detail: The Lean Lexicon says these tasks should be removed from operator standard work and given to material handlers or team leaders who work outside takt-based flow.
+purpose: To protect the cycle.
+how: Identify and reassign.
+when: Standard work design.
+apply: List; Reassign; Check
+example: Fetching bins moved to a handler.
+benefits: Stable cycle.
+limits: Needs support staff.
+mistakes: Leaving the tasks with operators
+rel: standardized-work withdrawal-loop point-of-use-delivery
+ref: lex:out-of-cycle-work lexicon
