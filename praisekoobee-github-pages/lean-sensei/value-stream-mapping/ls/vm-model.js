@@ -37,7 +37,7 @@
   /* ---- Map construction ---- */
   M.NODE_TYPES = ['supplier', 'process', 'inventory', 'supermarket', 'fifo', 'control', 'shipment', 'customer', 'kanban', 'kaizen'];
   M.LINK_KINDS = ['material', 'push', 'pull', 'info', 'einfo'];
-  M.SIZE = { process: [100, 34], inventory: [44, 40], supermarket: [60, 44], fifo: [86, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52] };
+  M.SIZE = { process: [104, 36], inventory: [44, 40], supermarket: [60, 44], fifo: [86, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52] };
   var seq = 0;
   M.uid = function (p) { seq++; return p + '_' + seq + '_' + Math.floor(Math.random() * 1e4); };
   M.clone = function (m) { return JSON.parse(JSON.stringify(m)); };
@@ -60,7 +60,7 @@
   M.build = function (o) {
     var nodes = [], links = [], x = 70, prev = null, id2n = {};
     o.steps.forEach(function (s) {
-      var t = s[0], n = { id: s[1], type: ({ S: 'supplier', P: 'process', I: 'inventory', SM: 'supermarket', F: 'fifo', SH: 'shipment', C: 'customer' })[t], x: x, y: 300, props: {} };
+      var t = s[0], n = { id: s[1], type: ({ S: 'supplier', P: 'process', I: 'inventory', SM: 'supermarket', F: 'fifo', SH: 'shipment', C: 'customer' })[t], x: 0, y: 300, props: {} };
       var d = M.defaultProps(n.type);
       if (t === 'S') d.name = s[2], d.freq = s[3] || '';
       if (t === 'P') { d.name = s[2]; d.ct = s[3]; d.co = s[4]; d.up = s[5]; d.ops = s[6]; d.batch = s[7]; d.scrap = s[8] || 0; d.va = s[9] == null ? 100 : s[9]; d.tu = s[10] || 'min'; }
@@ -70,18 +70,18 @@
       if (t === 'SH') { d.trans = s[2]; d.freq = s[3] || ''; d.name = 'Shipment'; }
       if (t === 'C') { d.name = s[2]; d.demand = s[3]; }
       n.props = d; nodes.push(n); id2n[n.id] = n;
-      var w = M.SIZE[n.type][0];
+      var w = M.SIZE[n.type][0]; n.x = prev ? prev.x + M.SIZE[prev.type][0] / 2 + 48 + w / 2 : 40 + w / 2;
       if (prev) { var kind = (o.kinds && o.kinds[prev.id + '>' + n.id]) || (o.flow && o.flow.indexOf(prev.id) >= 0 ? 'material' : o.flowAll ? 'material' : o.pull ? (prev.type === 'supermarket' ? 'pull' : 'material') : 'push'); links.push({ id: 'L' + links.length, from: prev.id, to: n.id, kind: kind }); }
-      x += Math.max(62, w) + 22; prev = n;
+      x = n.x + w / 2; prev = n;
     });
-    var ctl = { id: 'ctl', type: 'control', x: Math.max(300, x / 2), y: 90, props: { name: o.control || 'Production control' } };
+    var ctl = { id: 'ctl', type: 'control', x: Math.max(300, x / 2), y: 66, props: { name: o.control || 'Production control' } };
     nodes.push(ctl);
     var cust = nodes.filter(function (n) { return n.type === 'customer'; })[0], sup = nodes.filter(function (n) { return n.type === 'supplier'; })[0];
     if (cust) links.push({ id: 'Lc', from: cust.id, to: 'ctl', kind: o.custInfo || 'einfo' });
     if (sup) links.push({ id: 'Ls', from: 'ctl', to: sup.id, kind: o.supInfo || 'einfo' });
     (o.sched || []).forEach(function (pid, i) { links.push({ id: 'Lp' + i, from: 'ctl', to: pid, kind: o.schedKind || 'info' }); });
-    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x, y: 205, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
-    (o.kanban || []).forEach(function (k, i) { var t = id2n[k[0]], tg = id2n[k[2]]; if (t) { nodes.push({ id: 'kb' + i, type: 'kanban', x: t.x + 30, y: 235, props: { name: 'Kanban', kind: k[1] } }); if (tg) links.push({ id: 'Lk' + i, from: 'kb' + i, to: k[2], kind: 'info' }); } });
+    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x, y: 248, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
+    (o.kanban || []).forEach(function (k, i) { var t = id2n[k[0]], tg = id2n[k[2]]; if (t) { nodes.push({ id: 'kb' + i, type: 'kanban', x: t.x + 70, y: 236, props: { name: 'Kanban', kind: k[1] } }); if (tg) links.push({ id: 'Lk' + i, from: 'kb' + i, to: k[2], kind: 'info' }); } });
     (o.extra || []).forEach(function (n) { nodes.push(n); });
     return { name: o.name, state: o.state || 'current', demandUnit: o.unit || 'units', avail: o.avail, variants: o.variants || 1, showTimeline: true, nodes: nodes, links: links, note: o.note || '' };
   };

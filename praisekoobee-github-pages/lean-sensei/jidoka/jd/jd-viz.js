@@ -13,9 +13,9 @@
 
   /* The two pillars of TPS, as a house. */
   V.house = function () {
-    var b = '<polygon points="30,70 310,70 170,16" fill="' + PANEL + '" stroke="' + ACC + '"/>' + txt(170, 58, 'Quality, cost, delivery, safety, people', { size: 11, fill: ACC });
-    b += rect(40, 82, 120, 150, PANEL, BLU) + txt(100, 108, 'Just-in-Time', { bold: 1, size: 13 }) + multi(100, 128, 'Make what is needed, when it is needed, in the amount needed', 20, { size: 10 }) + txt(100, 190, 'Takt, flow, pull', { size: 10, fill: BLU });
-    b += rect(180, 82, 120, 150, PANEL, GRN) + txt(240, 108, 'Jidoka', { bold: 1, size: 13 }) + multi(240, 128, 'Machines and people stop when an abnormality occurs; defects are not passed on', 20, { size: 10 }) + txt(240, 190, 'Detect, stop, fix, prevent', { size: 10, fill: GRN });
+    var b = '<polygon points="30,70 310,70 170,16" fill="' + PANEL + '" stroke="' + ACC + '"/>' + txt(170, 64, 'Quality, cost, delivery, safety, people', { size: 9.5, fill: ACC });
+    b += rect(40, 82, 120, 150, PANEL, BLU) + txt(100, 108, 'Just-in-Time', { bold: 1, size: 13 }) + multi(100, 128, 'Make what is needed, when it is needed, in the amount needed', 20, { size: 10 }) + txt(100, 218, 'Takt, flow, pull', { size: 10, fill: BLU });
+    b += rect(180, 82, 120, 150, PANEL, GRN) + txt(240, 108, 'Jidoka', { bold: 1, size: 13 }) + multi(240, 128, 'Machines and people stop when an abnormality occurs; defects are not passed on', 20, { size: 10 }) + txt(240, 218, 'Detect, stop, fix, prevent', { size: 10, fill: GRN });
     b += rect(30, 240, 280, 38, PANEL, LINE) + txt(170, 255, 'Standardized work, levelled production (heijunka),', { size: 10 }) + txt(170, 270, 'stable processes, continuous improvement (kaizen)', { size: 10 });
     return svg(340, 290, 'Two pillars of the Toyota Production System', 'A house diagram. The roof is the goal, the two pillars are Just-in-Time and Jidoka, and the base is standardized work, levelled production, stable processes and kaizen.', b);
   };
@@ -55,7 +55,7 @@
     o = o || { seg: [['Detection', 2], ['Notification', 1], ['Response', 4], ['Containment', 6], ['Fix', 10], ['Restart check', 3]] };
     var tot = o.seg.reduce(function (a, s) { return a + s[1]; }, 0), x = 20, W = 520, b = '', cols = [BLU, ACC, YEL, GRN, RED, '#A58BD6'];
     o.seg.forEach(function (s, i) { var w = s[1] / tot * W; b += rect(x, 40, w, 36, cols[i % cols.length], 'none', 2) + (w > 46 ? txt(x + w / 2, 62, s[1] + ' min', { fill: '#111', size: 11, bold: 1 }) : '') + txt(x + w / 2, i % 2 ? 98 : 32, s[0], { size: 10.5 }); x += w; });
-    return svg(560, 112, o.title || 'Response timeline', 'Segments of one response: ' + o.seg.map(function (s) { return s[0] + ' ' + s[1] + ' minutes'; }).join(', ') + '.', b + txt(280, 110, 'Illustrative minutes. Total ' + tot + ' min.', { size: 10, fill: '#9A9288' }));
+    return svg(560, 128, o.title || 'Response timeline', 'Segments of one response: ' + o.seg.map(function (s) { return s[0] + ' ' + s[1] + ' minutes'; }).join(', ') + '.', b + txt(280, 122, 'Illustrative minutes. Total ' + tot + ' min.', { size: 10, fill: '#9A9288' }));
   };
   /* Horizontal bars: items [[label, value, color?]] */
   V.hbars = function (items, o) {
@@ -67,8 +67,8 @@
   V.pareto = function (items, o) {
     var tot = items.reduce(function (a, i) { return a + i[1]; }, 0), W = 520, H = 230, bw = 380 / items.length, cum = 0, b = '', pts = [];
     var max = Math.max.apply(null, items.map(function (i) { return i[1]; }));
-    items.forEach(function (it, i) { var h = it[1] / max * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + txt(x + bw / 2, 196, it[0], { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
-    b += '<polyline fill="none" stroke="' + BLU + '" stroke-width="2" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + BLU + '"/>'; }).join('') + txt(445, 22, 'cumulative %', { size: 10, fill: BLU, anchor: 'start' }) + txt(250, 220, (o && o.caption) || '', { size: 10, fill: '#9A9288' });
+    items.forEach(function (it, i) { var h = it[1] / tot * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + txt(x + bw / 2, 196, it[0], { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
+    b += '<polyline fill="none" stroke="' + BLU + '" stroke-width="2" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + BLU + '"/>'; }).join('') + txt(438, 14, 'cumulative %', { size: 10, fill: BLU, anchor: 'start' }) + ['100%|30', '50%|105', '0|180'].map(function (t) { t = t.split('|'); return '<line x1="432" x2="437" y1="' + t[1] + '" y2="' + t[1] + '" stroke="' + BLU + '"/>' + txt(441, +t[1] + 4, t[0], { size: 9.5, fill: BLU, anchor: 'start' }); }).join('') + txt(250, 220, (o && o.caption) || '', { size: 10, fill: '#9A9288' });
     return svg(W, H, (o && o.title) || 'Pareto chart', 'Bars sorted by count with a cumulative line. ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join(', '), b);
   };
   /* Fishbone */
