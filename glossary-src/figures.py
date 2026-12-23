@@ -375,6 +375,90 @@ b+=[R(60,100,60,100,'p'),T(90,90,'Stock','m'),R(180,140,60,60,'fa'),T(210,130,'S
 b=[b[0],b[1]]+[R(60,100,60,100,'p'),T(90,90,'Stock','m'),R(200,150,60,50,'fa'),T(230,140,'Stock','m'),T(90,218,'4 turns','t'),T(230,218,'8 turns','t'),AR(130,150,190,175,'a'),T(200,26,'Same sales on half the stock doubles the turns (illustrative)','t')]
 fig('inventory-turnover','Inventory turnover: the same sales on half the stock doubles the turns. Illustrative numbers.',b)
 
+
+# --- batch 5 ---
+def bars(vals,y0=200,x0=40,w=40,g=14,hl=()):
+    o=[]
+    for k,v in enumerate(vals): o+=[R(x0+k*(w+g),y0-v,w,v,'fa' if k in hl else 'p',1)]
+    return o+[L(30,y0,380,y0,'s')]
+b=bars([100,40,100,40,100,40],hl=(0,2,4))+[T(130,30,'Uneven: big swings week to week','t'),R(0,0,0,0,'p')]
+b=[T(110,24,'Before: uneven','t'),T(300,24,'After: levelled','t')]+[R(20+k*30,120-h,24,h,'fa' if h>60 else 'p',1) for k,h in enumerate([90,30,100,25,95,30])]+[R(215+k*30,120-60,24,60,'p',1) for k in range(6)]+[L(15,120,380,120,'s'),T(200,160,'Same total load, spread evenly across the periods','t'),T(200,226,'Level loading: smooth the mix and volume released to the line','m')]
+fig('level-loading','Level loading: the same total work spread evenly across periods. Illustration.',b)
+b=[R(20,20,360,60,'p'),T(200,56,'TEEP: all calendar time (24 hours x 365 days)','t'),R(20,90,260,60,'p'),T(150,126,'OOE: scheduled operating time','t'),R(20,160,160,60,'fa'),T(100,196,'OEE: fully productive time','t')]
+fig('teep','TEEP, OOE and OEE as nested time: calendar time, scheduled time and fully productive time. Illustration.',b)
+F['ooe']=F['teep']
+b=[T(20,40,'Sequential','m','start'),R(20,50,70,24,'p'),R(95,50,70,24,'p'),R(170,50,70,24,'p'),R(245,50,70,24,'p'),T(20,120,'Concurrent','m','start'),R(20,130,120,24,'fa'),R(60,160,140,24,'p'),R(100,190,150,24,'p'),T(330,200,'Shorter total time','t'),T(200,236,'Overlapping design, tooling and planning cuts the schedule','m')]
+fig('concurrent-engineering','Concurrent engineering: overlapping development work instead of finishing each stage first. Illustration.',b)
+b=[P('M20,40 L380,100 L380,140 L20,200Z','s'),L(20,70,380,110,'a'),L(20,100,380,115,'a'),L(20,130,380,125,'a'),L(20,160,380,120,'a'),T(70,222,'Many options early','t'),T(330,222,'One chosen late','t'),T(200,24,'Keep several design options open, narrow as knowledge grows','m')]
+fig('set-based-concurrent-engineering','Set-based concurrent engineering: several design options kept open and narrowed as knowledge grows. Illustration.',b)
+b=[R(20,70,100,60,'p'),T(70,105,'Market price','t'),T(140,105,'-','t'),R(160,70,80,60,'p'),T(200,105,'Profit','t'),T(260,105,'=','t'),R(280,70,100,60,'fa'),T(330,105,'Target cost','t'),T(200,175,'Design to the cost the market allows, not cost-plus','t'),T(200,226,'Illustrative: price less required profit leaves the cost target','m')]
+fig('target-costing','Target costing: market price less required profit gives the cost the design must meet. Illustration.',b)
+b=[R(20,70,60,50,'p'),T(50,100,'Material','t'),R(110,70,60,50,'p'),T(140,100,'Step A','t'),R(200,70,70,50,'fa'),T(235,92,'Constraint','t'),T(235,108,'(drum)','t'),R(300,70,70,50,'p'),T(335,100,'Ship','t'),AR(80,95,110,95),AR(170,95,200,95),AR(270,95,300,95),R(165,140,70,26,'s'),T(200,158,'Buffer','m'),P('M50,70 C50,30 235,30 235,70','a'),T(140,26,'Rope: release only what the drum can take','m'),T(200,226,'Drum sets the pace, buffer protects it, rope limits release','m')]
+fig('drum-buffer-rope','Drum-buffer-rope: the constraint sets the pace, a buffer protects it and a rope limits material release. Illustration.',b)
+b=[]
+for k,n in enumerate(['1 Identify','2 Exploit','3 Subordinate','4 Elevate','5 Repeat']):
+    y=24+k*40;b+=[R(110,y,180,30,'fa' if k==0 else 'p'),T(200,y+20,n,'t')]
+b+=[T(200,236,'The five focusing steps of the theory of constraints','m')]
+fig('toc','Theory of constraints: the five focusing steps. Illustration.',b)
+b=[C(110,110,60,'s'),T(110,100,'PDCA','t'),T(110,120,'improve','m'),C(290,110,60,'s'),T(290,100,'SDCA','t'),T(290,120,'hold the gain','m'),T(200,200,'Standardize, then improve, then standardize again','t'),T(200,226,'SDCA keeps the standard; PDCA raises it','m')]
+fig('sdca','SDCA and PDCA: standardize and hold the gain, then improve and raise the standard. Illustration.',b)
+F['pdsa']=F['pdca']
+b=[]
+for k,n in enumerate(['Understand direction','Grasp current condition','Set next target condition','Experiment toward it']):
+    y=22+k*50;b+=[R(100,y,200,38,'fa' if k==3 else 'p'),T(200,y+24,n,'t')]
+    if k: b+=[AR(200,y-12,200,y,'a')]
+b+=[AR(310,190,310,40,'a'),T(335,120,'Repeat','m')]
+fig('toyota-kata','The four steps of the improvement kata routine. Illustration.',b)
+b=[R(20,90,70,50,'fa'),T(55,120,'Area 1','t'),R(150,40,70,40,'p'),R(150,100,70,40,'p'),R(150,160,70,40,'p'),R(280,40,70,40,'p'),R(280,100,70,40,'p'),R(280,160,70,40,'p'),AR(90,110,150,60),AR(90,115,150,120),AR(90,120,150,180),AR(220,60,280,60),AR(220,120,280,120),AR(220,180,280,180),T(200,226,'Yokoten: a good practice is copied across to other areas','m')]
+fig('yokoten','Yokoten: a proven practice is deployed across to other areas. Illustration.',b)
+b=[C(200,100,34,'fa'),T(200,105,'True north','t')]
+for k,(x,y,n) in enumerate([(200,25,'Safety'),(330,100,'Quality'),(200,185,'Delivery'),(70,100,'Cost')]): b+=[R(x-40,y-14,80,28,'p'),T(x,y+4,n,'t'),AR(200+(x-200)*0.36,100+(y-100)*0.36,x-(x-200)*0.25,y-(y-100)*0.25,'a')]
+b+=[T(200,238,'A long-term direction that guides goals; the four aims are an example','m')]
+fig('true-north','True north: a long-term direction that guides goals; the aims shown are an example. Illustration.',b)
+b=[T(100,24,'End-of-line inspection','t'),R(20,40,50,34,'p'),R(80,40,50,34,'p'),R(140,40,50,34,'p'),R(200,40,50,34,'fa'),T(225,62,'Check','t'),T(45,62,'Make','t'),T(105,62,'Make','t'),T(165,62,'Make','t'),T(200,120,'Defect found late: many bad parts already made','m'),T(100,150,'Source inspection','t'),R(20,166,50,34,'p'),R(80,166,50,34,'fa'),R(140,166,50,34,'p'),R(200,166,50,34,'p'),T(105,188,'Check','t'),T(200,228,'Check where the defect is made so the cause is fixed at once','m')]
+fig('source-inspection','Source inspection: checking at the step that makes the defect, not at the end. Illustration.',b)
+b=[R(20,50,100,60,'p'),T(70,85,'Supplying','t'),R(280,50,100,60,'p'),T(330,85,'Using','t'),AR(120,70,280,70),T(200,62,'parts','m'),P('M330,110 C330,170 70,170 70,110','a'),T(200,188,'Card tells the supplier what to make','t'),T(200,226,'Production kanban: authorizes making; withdrawal kanban: authorizes moving','m')]
+fig('production-kanban','Production kanban: a card that authorizes the upstream process to make a quantity. Illustration.',b)
+b=[R(20,50,100,60,'p'),T(70,85,'Store','t'),R(280,50,100,60,'p'),T(330,85,'Using process','t'),AR(120,80,280,80),T(200,72,'parts moved','m'),P('M330,110 C330,170 70,170 70,110','a'),T(200,188,'Card authorizes taking parts from the store','t'),T(200,226,'Moves only what was used','m')]
+fig('withdrawal-kanban','Withdrawal kanban: a card that authorizes moving parts from the store to the user. Illustration.',b)
+b=[T(60,28,'Time','m','start'),T(110,28,'Plan','m'),T(170,28,'Actual','m'),T(230,28,'Gap','m'),T(300,28,'Reason','m')]
+for r in range(5):
+    y=40+r*34;b+=[T(60,y+20,'%02d:00'%(6+r),'t','start'),T(110,y+20,'20','t'),T(170,y+20,'20' if r!=2 else '14','t'),T(230,y+20,'0' if r!=2 else '-6','fa' if False else 't'),T(300,y+20,'' if r!=2 else 'Missing part','m'),L(50,y+30,380,y+30,'m')]
+b+=[T(200,225,'Hour-by-hour board: plan, actual and reason for each hour','m')]
+fig('hour-by-hour','Hour-by-hour board: planned and actual output each hour, with the reason for any gap. Illustrative numbers.',b)
+b=[R(20,40,100,50,'p'),T(70,70,'Red','t'),R(150,40,100,50,'p'),T(200,70,'Yellow','t'),R(280,40,100,50,'p'),T(330,70,'Green','t'),T(70,110,'Stop','m'),T(200,110,'Check','m'),T(330,110,'OK','m'),T(200,170,'Use a few colors with one fixed meaning each','t'),T(200,226,'Meanings must be written, posted and the same everywhere','m')]
+fig('color-coding','Color coding: a small set of colors, each with one posted meaning. Illustration.',b)
+b=[R(20,20,360,200,'s',4),L(200,20,200,220,'m'),L(20,70,380,70,'m'),T(110,48,'IS','t'),T(290,48,'IS NOT','t'),T(30,110,'What','m','start'),T(30,150,'Where','m','start'),T(30,190,'When','m','start'),T(115,120,'Weld 2','t'),T(295,120,'Weld 1','t'),T(115,160,'Left side','t'),T(295,160,'Right side','t'),T(115,200,'Night shift','t'),T(295,200,'Day shift','t')]
+fig('is-is-not','Is / is not analysis: comparing where a problem occurs with where it could but does not. Illustrative.',b)
+b=[R(20,20,110,90,'p'),R(150,20,110,90,'p'),R(280,20,100,90,'p'),T(75,70,'Group A','t'),T(205,70,'Group B','t'),T(330,70,'Group C','t')]
+for k in range(5): b+=[R(30+(k%3)*30,120+(k//3)*30,26,22,'fa',2)]
+b+=[T(250,160,'Sort many ideas or facts into groups by affinity','t'),T(200,226,'Then name each group and decide what to act on','m')]
+fig('affinity-diagram','Affinity diagram: many items sorted into named groups. Illustration.',b)
+b=[]
+for k,n in enumerate(['Initial clean','Eliminate sources','Standards','General inspection','Autonomous inspection']):
+    y=20+k*40;b+=[R(40+k*28,y,200,30,'fa' if k==0 else 'p'),T(140+k*28,y+20,n,'t')]
+b+=[T(200,232,'Operators take on cleaning, inspecting and basic care step by step (example sequence)','m')]
+fig('autonomous-maintenance','Autonomous maintenance: operators take on care of their equipment step by step. Example sequence.',b)
+b=[R(30,40,340,34,'s',3),R(30,40,300,34,'fa',3),T(200,62,'Delivered on time: 300 of 340 orders','t'),T(200,120,'On-time delivery = Orders on time / Orders due x 100','t'),T(200,146,'300 / 340 = 88 percent (illustrative)','t'),T(200,226,'Count against the promised date, not the plant\'s schedule','m')]
+fig('on-time-delivery','On-time delivery: orders shipped on the promised date as a share of orders due. Illustrative numbers.',b)
+b=[R(30,40,340,34,'s',3),R(30,40,255,34,'fa',3),T(200,62,'Used 255 of 340 min','t'),T(200,120,'Utilization = Time used / Time available x 100','t'),T(200,146,'255 / 340 = 75 percent (illustrative)','t'),T(200,226,'High utilization is not the goal if it builds unneeded stock','m')]
+fig('capacity-utilization','Capacity utilization: time used as a share of time available. Illustrative numbers.',b)
+b=[R(20,20,360,200,'s',4),R(150,60,100,100,'p'),T(200,115,'Strategy','t'),R(150,20,100,40,'p'),T(200,45,'Targets','m'),R(250,60,40,100,'p'),R(110,60,40,100,'p'),R(150,160,100,40,'p'),T(200,185,'Actions','m'),T(130,115,'Metrics','m'),T(270,115,'Owners','m'),T(200,238,'X-matrix: strategy, targets, actions and owners on one page','m')]
+fig('x-matrix','X-matrix: strategy, targets, actions and owners on one page. Illustration.',b)
+b=[R(20,40,70,50,'p'),T(55,70,'Load','t'),R(100,40,70,50,'p'),T(135,70,'Machine','t'),R(180,40,70,50,'p'),T(215,70,'Unload','t'),R(260,40,70,50,'p'),T(295,70,'Next','t'),AR(90,65,100,65),AR(170,65,180,65),AR(250,65,260,65),T(200,130,'The operator loads each machine and walks on','t'),T(200,150,'Machines finish and unload themselves','t'),T(200,226,'Load, load: parts move with little handling','m')]
+fig('chaku-chaku','Chaku-chaku: the operator loads each machine and walks on while machines finish and eject parts. Illustration.',b)
+b=[R(40,40,100,36,'p'),T(90,63,'Full tote','t'),P('M140,58 L300,170','a'),R(250,160,110,40,'p'),T(305,185,'Lower level','t'),T(200,225,'Karakuri: simple mechanisms using gravity or springs, with no power','m')]
+fig('karakuri','Karakuri: a simple mechanism, here gravity, moves material without power. Illustration.',b)
+b=[R(20,20,360,200,'s',4),P('M100,90 L200,40 L300,90Z','p'),T(200,78,'Relationships','m'),R(100,90,200,110,'p'),T(200,128,'Customer needs','t'),T(200,150,'rated against','m'),T(200,172,'design features','t'),T(200,238,'House of quality: needs on one side, design features on the other','m')]
+fig('qfd','Quality function deployment: customer needs matched against design features in a house layout. Illustration.',b)
+b=[R(20,20,360,200,'s',4),T(70,45,'Task','t'),T(160,45,'R','t'),T(210,45,'A','t'),T(260,45,'C','t'),T(310,45,'I','t')]
+for r,(n,a) in enumerate([('Plan',['A','','','C']),('Build',['','A','R','']),('Review',['C','','A','I'])]):
+    y=65+r*45;b+=[T(70,y+18,n,'t')]+[T(160+k*50,y+18,v,'fa' if False else 't') for k,v in enumerate(a)]
+b+=[T(200,236,'R responsible, A accountable, C consulted, I informed; one A per task','m')]
+fig('raci','RACI chart: who is responsible, accountable, consulted and informed for each task. Illustration.',b)
+b=[R(20,70,360,40,'s',4),R(20,70,200,40,'p'),R(220,70,110,40,'fa'),R(330,70,50,40,'p'),T(120,95,'Running','t'),T(275,95,'Stopped','t'),T(355,95,'Idle','t'),T(200,150,'Downtime: any time the equipment is not producing when it should be','t'),T(200,226,'Planned (changeovers, meetings) and unplanned (breakdowns, shortages)','m')]
+fig('downtime','Downtime: time lost to planned and unplanned stoppages. Illustration.',b)
+
 # line balancing alias to yamazumi
 F['line-balancing']={'cap':'Balanced work content below takt. Illustration.','svg':F['yamazumi']['svg']}
 js='(function(){var F='+json.dumps(F)+';window.LD=window.LD||{};LD.fig=F;if(LD.onfig)LD.onfig();})();'
