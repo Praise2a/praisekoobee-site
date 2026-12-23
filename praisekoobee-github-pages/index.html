@@ -112,7 +112,8 @@ img{max-width:100%}
   ]
 }
 </script>
-<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"></head>
+<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/pk.css">
+<link rel="stylesheet" href="/theme.css"></head>
 <body data-route="home">
 <style>
 .nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
@@ -664,425 +665,235 @@ footer{padding:72px 0 40px}
 </style>
 
 
-<nav class="nav">
+<!-- pk-nav:start -->
+<link rel="stylesheet" href="/nav.css">
+<nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
     <ul>
-      <li class="has-drop"><a class="link" href="#services" data-also="lean-games lg-0 lg-1 lean-sensei ls-1 ls-2 ls-3 ls-4 ls-5 ls-6 ls-7 ls-8 ls-9 frameworks dift-index profit asymmetric-funnel petrol higher-sid post-at-lab four-d consulting cf-strategy cf-growth cf-problem-solving cf-organization cf-operations cf-finance cf-marketing cf-digital cf-people cf-change cf-risk cf-execution">Explore</a><button class="caret" type="button" aria-expanded="false" aria-controls="svcdrop" aria-label="Show the Explore menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
-        <div class="drop" id="svcdrop"><div class="dp">
-          <div class="sub"><div class="subrow"><a class="top" href="#frameworks">The Koobee Method</a><button class="subt" type="button" aria-expanded="false" aria-controls="fwsub" aria-label="Show The Koobee Method"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-            <div class="subp" id="fwsub"><div class="dp">
-              <a class="ch" href="/frameworks/dift-index/">DIFT Index</a><a class="ch" href="/frameworks/profit/">PROFIT</a><a class="ch" href="/frameworks/g-framework/">The G-Framework</a><a class="ch" href="/frameworks/petrol/">PETROL</a><a class="ch" href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a><a class="ch" href="/frameworks/post-at-lab/">POST AT LAB</a><a class="ch" href="/frameworks/4d-approach/">The 4D Approach</a>
-              <hr><a class="all" href="#frameworks">All Koobee Method Frameworks &rarr;</a>
-            </div></div>
-          </div>
-          <div class="sub"><div class="subrow"><a class="top" href="/lean-sensei/">Lean Sensei</a><button class="subt" type="button" aria-expanded="false" aria-controls="lssub" aria-label="Show Lean Sensei chapters"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-            <div class="subp" id="lssub"><div class="dp">
-              <a class="ch" href="/lean-sensei/eight-wastes-and-flow/"><b>01</b> The Eight Wastes and Flow</a><a class="ch" href="/lean-sensei/value-stream-mapping/"><b>02</b> Value Stream Mapping</a><a class="ch" href="/lean-sensei/5s-visual-management/"><b>03</b> 5S and Visual Management</a><a class="ch" href="/lean-sensei/standard-work/"><b>04</b> Standard Work</a><a class="ch" href="/lean-sensei/pull-kanban-and-heijunka/"><b>05</b> Pull, Kanban and Heijunka</a><a class="ch" href="/lean-sensei/kaizen-and-sustainment/"><b>06</b> Kaizen and Sustainment</a><a class="ch" href="/lean-sensei/oee-ooe-and-teep/"><b>07</b> OEE, OOE and TEEP</a><a class="ch" href="/lean-sensei/line-balancing/"><b>08</b> Line Balancing</a><a class="ch" href="/lean-sensei/jidoka/"><b>09</b> Jidoka</a><a class="ch" href="/lean-sensei/jishuken/"><b>10</b> Jishuken</a><a class="ch" href="/lean-sensei/theory-of-constraints/"><b>11</b> Theory of Constraints</a>
-            </div></div>
-          </div>
-          <div class="sub"><div class="subrow"><a class="top" href="/lean-games/">Lean Games</a><button class="subt" type="button" aria-expanded="false" aria-controls="lgsub" aria-label="Show Lean Games"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-            <div class="subp" id="lgsub"><div class="dp">
-              <a class="ch" href="/lean-games/lean-factory-floor/"><b>01</b> Lean Factory Floor</a>
-              <a class="ch" href="/lean-games/one-piece-flow/"><b>02</b> One-Piece Flow vs Batch</a>
-              <a class="ch" href="/lean-games/smed-changeover/"><b>03</b> SMED Changeover</a><a class="ch" href="/lean-games/jidoka-andon/"><b>04</b> Jidoka at the Andon</a><a class="ch" href="/lean-games/value-stream-map/"><b>05</b> Value Stream Map Builder</a><a class="ch" href="/lean-games/5s-workplace/"><b>06</b> 5S Workplace Transformation</a>
-            </div></div>
-          </div>
-          <div class="sub"><div class="subrow"><a class="top" href="/consulting/">Industry Toolkits</a><button class="subt" type="button" aria-expanded="false" aria-controls="cfsub" aria-label="Show the Industry Toolkits areas"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-            <div class="subp" id="cfsub"><div class="dp">
-              <a class="ch" href="/consulting/#cf-chooser"><b>?</b> Which Framework Do I Need?</a><a class="ch" href="/consulting/strategy/"><b>01</b> Corporate and Competitive Strategy</a><a class="ch" href="/consulting/growth/"><b>02</b> Growth and Portfolio</a><a class="ch" href="/consulting/problem-solving/"><b>03</b> Problem Solving and Structured Thinking</a><a class="ch" href="/consulting/organization/"><b>04</b> Organization and Operating Model</a><a class="ch" href="/consulting/operations/"><b>05</b> Operations, Lean, Quality and Supply Chain</a><a class="ch" href="/consulting/finance/"><b>06</b> Finance and Value Creation</a><a class="ch" href="/consulting/marketing/"><b>07</b> Marketing, Customer and Pricing</a><a class="ch" href="/consulting/digital/"><b>08</b> Digital, Technology and Innovation</a><a class="ch" href="/consulting/people/"><b>09</b> People, Talent and Leadership</a><a class="ch" href="/consulting/change/"><b>10</b> Change Management and Transformation</a><a class="ch" href="/consulting/risk/"><b>11</b> Risk, Governance and ESG</a><a class="ch" href="/consulting/execution/"><b>12</b> Performance Management and Execution</a>
-              <hr><a class="all" href="/consulting/">All 99 Industry Toolkit Frameworks &rarr;</a>
-            </div></div>
-          </div>
-          <hr><a class="all" href="#services">Back to the Practice &rarr;</a>
-        </div></div>
+      <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="drop" id="dd-method"><div class="dp"><a href="/frameworks/"><b>Overview</b><small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel"><b>The Asymmetric Funnel</b><small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/"><b>DIFT Index</b><small>Downtime prioritization</small></a><a href="/frameworks/profit/"><b>PROFIT</b><small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/"><b>The G-Framework</b><small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/"><b>PETROL</b><small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/"><b>H.I.G.H.E.R. S.I.D.</b><small>Systems thinking and maturity</small></a><a href="/frameworks/post-at-lab/"><b>POST AT LAB</b><small>KPI design</small></a><a href="/frameworks/4d-approach/"><b>The 4D Approach</b><small>Capital programs and commissioning</small></a></div></div>
       </li>
-      <li class="has-drop has-lib"><a class="link" href="/library/glossary/" data-also="library-glossary">Library</a><button class="caret" type="button" aria-expanded="false" aria-controls="libdrop" aria-label="Show the Library menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
-        <div class="drop" id="libdrop"><div class="dp"><a class="ch" href="/library/glossary/">Glossary</a><a class="ch" href="/library/templates/">Templates</a><a class="ch" href="/library/qa/">Q&amp;A</a></div></div>
+      <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols"><div class="dcol"><p class="dh">LEARN</p><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses with worked arithmetic</small></a><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, explained</small></a><a href="/learning-hub/#publications"><b>Articles and Publications</b><small>Writing and published work</small></a></div><div class="dcol"><p class="dh">PRACTICE</p><a href="/lean-games/"><b>Lean Games</b><small>Six 3D games to play against a clock</small></a><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses and games</small></a><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></div><div class="dcol"><p class="dh">REFERENCE</p><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a><p class="dh">NEWSLETTER</p><a href="/#brief"><b>The Operating Brief</b><small>Notes on operational excellence in heavy industry</small></a></div></div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
       </li>
-      <li><a class="link" href="/advisory/">Advisory</a></li>
-      <!-- <li><a class="link" href="#insights">Insights</a></li> -->
-      <li><a class="link" href="#about">About</a></li>
-        <li><a class="link" href="#contact">Contact</a></li>
+      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
+      <li><a class="link" data-sec="about" href="/#about">About</a></li>
     </ul>
-    <a class="btn btn-solid" href="#brief">The Operating Brief</a>
+    <a class="btn btn-solid navcta" data-contact href="/#contact">Get in Touch</a>
     <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
   </div>
 </nav>
 <div class="menu" id="menu" hidden>
   <div class="inner">
-    <a class="m" href="/">Home</a>
-    <div class="mrow"><a class="m" href="#services">Explore</a><button class="msubt" type="button" aria-expanded="false" aria-controls="msub" aria-label="Show the Explore menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-    <div class="msub" id="msub" hidden><div class="msrow"><a class="top" href="#frameworks">The Koobee Method</a><button class="mss" type="button" aria-expanded="false" aria-controls="mfw" aria-label="Show The Koobee Method"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mfw" hidden><a href="/frameworks/dift-index/">DIFT Index</a><a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/g-framework/">The G-Framework</a><a href="/frameworks/petrol/">PETROL</a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a><a href="/frameworks/post-at-lab/">POST AT LAB</a><a href="/frameworks/4d-approach/">The 4D Approach</a></div><div class="msrow"><a class="top" href="/lean-sensei/">Lean Sensei</a><button class="mss" type="button" aria-expanded="false" aria-controls="mls" aria-label="Show Lean Sensei chapters"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mls" hidden><a href="/lean-sensei/eight-wastes-and-flow/"><b>01</b> The Eight Wastes and Flow</a><a href="/lean-sensei/value-stream-mapping/"><b>02</b> Value Stream Mapping</a><a href="/lean-sensei/5s-visual-management/"><b>03</b> 5S and Visual Management</a><a href="/lean-sensei/standard-work/"><b>04</b> Standard Work</a><a href="/lean-sensei/pull-kanban-and-heijunka/"><b>05</b> Pull, Kanban and Heijunka</a><a href="/lean-sensei/kaizen-and-sustainment/"><b>06</b> Kaizen and Sustainment</a><a href="/lean-sensei/oee-ooe-and-teep/"><b>07</b> OEE, OOE and TEEP</a><a href="/lean-sensei/line-balancing/"><b>08</b> Line Balancing</a><a href="/lean-sensei/jidoka/"><b>09</b> Jidoka</a><a href="/lean-sensei/jishuken/"><b>10</b> Jishuken</a><a href="/lean-sensei/theory-of-constraints/"><b>11</b> Theory of Constraints</a></div><div class="msrow"><a class="top" href="/lean-games/">Lean Games</a><button class="mss" type="button" aria-expanded="false" aria-controls="mlg" aria-label="Show Lean Games"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mlg" hidden><a href="/lean-games/lean-factory-floor/"><b>01</b> Lean Factory Floor</a><a href="/lean-games/one-piece-flow/"><b>02</b> One-Piece Flow vs Batch</a><a href="/lean-games/smed-changeover/"><b>03</b> SMED Changeover</a><a href="/lean-games/jidoka-andon/"><b>04</b> Jidoka at the Andon</a><a href="/lean-games/value-stream-map/"><b>05</b> Value Stream Map Builder</a><a href="/lean-games/5s-workplace/"><b>06</b> 5S Workplace Transformation</a></div><div class="msrow"><a class="top" href="/consulting/">Industry Toolkits</a><button class="mss" type="button" aria-expanded="false" aria-controls="mcf" aria-label="Show the Industry Toolkits areas"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div><div class="mls" id="mcf" hidden><a href="/consulting/#cf-chooser"><b>?</b> Which Framework Do I Need?</a><a href="/consulting/strategy/"><b>01</b> Corporate and Competitive Strategy</a><a href="/consulting/growth/"><b>02</b> Growth and Portfolio</a><a href="/consulting/problem-solving/"><b>03</b> Problem Solving and Structured Thinking</a><a href="/consulting/organization/"><b>04</b> Organization and Operating Model</a><a href="/consulting/operations/"><b>05</b> Operations, Lean, Quality and Supply Chain</a><a href="/consulting/finance/"><b>06</b> Finance and Value Creation</a><a href="/consulting/marketing/"><b>07</b> Marketing, Customer and Pricing</a><a href="/consulting/digital/"><b>08</b> Digital, Technology and Innovation</a><a href="/consulting/people/"><b>09</b> People, Talent and Leadership</a><a href="/consulting/change/"><b>10</b> Change Management and Transformation</a><a href="/consulting/risk/"><b>11</b> Risk, Governance and ESG</a><a href="/consulting/execution/"><b>12</b> Performance Management and Execution</a></div></div>
-    <div class="mrow"><a class="m" href="/library/glossary/">Library</a><button class="msubt" type="button" aria-expanded="false" aria-controls="mlibsub" aria-label="Show the Library menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-    <div class="msub" id="mlibsub" hidden><div class="mls" id="mlib"><a href="/library/glossary/">Glossary</a><a href="/library/templates/">Templates</a><a href="/library/qa/">Q&amp;A</a></div></div>
+    <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="msub" id="m-method" hidden><a href="/frameworks/">Overview<small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel">The Asymmetric Funnel<small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/">DIFT Index<small>Downtime prioritization</small></a><a href="/frameworks/profit/">PROFIT<small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/">The G-Framework<small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/">PETROL<small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.<small>Systems thinking and maturity</small></a><a href="/frameworks/post-at-lab/">POST AT LAB<small>KPI design</small></a><a href="/frameworks/4d-approach/">The 4D Approach<small>Capital programs and commissioning</small></a></div>
+    <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="msub" id="m-hub" hidden><p class="mh">LEARN</p><a href="/lean-sensei/">Lean Sensei<small>Eleven courses with worked arithmetic</small></a><a href="/consulting/">Industry Toolkits<small>99 consulting frameworks, explained</small></a><a href="/learning-hub/#publications">Articles and Publications<small>Writing and published work</small></a><p class="mh">PRACTICE</p><a href="/lean-games/">Lean Games<small>Six 3D games to play against a clock</small></a><a href="/learning-hub/#simulations">Interactive Simulations<small>Simulators inside the courses and games</small></a><a href="/library/templates/">Templates and Tools<small>Audit and A3 templates, free to download</small></a><p class="mh">REFERENCE</p><a href="/library/glossary/">Glossary<small>Lean terms with diagrams</small></a><a href="/library/qa/">Questions and Answers<small>Short answers to common questions</small></a><p class="mh">NEWSLETTER</p><a href="/#brief">The Operating Brief<small>Notes on operational excellence in heavy industry</small></a></div>
     <a class="m" href="/advisory/">Advisory</a>
-    <!-- <a class="m" href="#insights">Insights</a> -->
-    <a class="m" href="#about">About</a>
-      <a class="m" href="#contact">Contact</a>
-    <a class="btn btn-solid" href="#brief">The Operating Brief</a>
+    <a class="m" href="/#about">About</a>
+    <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>
   </div>
 </div>
+<!-- pk-nav:end -->
 
 <main id="view-home">
-<header class="hero" id="top">
-    <div class="hero-text">
-      <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
-      <h1 style="margin-top:22px">Strategy that reaches <em>the shift that runs it.</em></h1>
-      <p class="lede">Objectives turned into targets a plant can act on, cascaded to where the work actually happens, then delivered through gates that hold after the launch energy wears off.</p>
-      <div class="cta">
-        <a class="btn btn-solid" href="#contact">Get in touch</a>
-        <a class="btn btn-ghost" href="#frameworks">The Koobee Method</a>
-      </div>
-    </div>
-    <div class="hero-list">
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Strategy planning &amp; target setting</span></div>
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Business system &amp; stage gate design</span></div>
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Portfolio governance &amp; WIP control</span></div>
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Measurement &amp; KPI architecture</span></div>
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Change management &amp; sustainment</span></div>
-      <div><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" stroke="#C9A961" stroke-width="1"/><path d="M4.8 8.2 7 10.3l4.2-4.4" stroke="#C9A961" stroke-width="1.2"/></svg><span>Capability building &amp; belt coaching</span></div>
-    </div>
-    <!-- G-Framework hero diagram removed Dec 18 at Praise's request. To restore, uncomment:
-    <div class="plate" role="img" aria-label="Schematic of a dual opposing funnel: a short converging selection funnel narrowing from G0 through G2 into G3 at the neck, then a long diverging deployment funnel widening through G4 to G5">
-      <svg class="art" viewBox="0 0 400 500" aria-hidden="true">
-        <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#332E28" stroke-width="1"/></pattern></defs>
-        <rect width="400" height="500" fill="url(#grid)" opacity=".5"/>
-        <path d="M202 226 L374 140 L374 360 L202 274 Z" fill="#C9A961" opacity=".10"/>
-        <g fill="none" stroke="#C9A961" stroke-width="1.6">
-          <path d="M30 100 L202 226 L202 274 L30 400 Z"/>
-          <path d="M202 226 L374 140 L374 360 L202 274 Z"/>
-        </g>
-        <g stroke="#8A9AA0" stroke-width="1" opacity=".7">
-          <path d="M87 142 V358"/><path d="M145 184 V316"/>
-          <path d="M288 183 V317"/><path d="M374 140 V360"/>
-        </g>
-        <rect x="196" y="220" width="12" height="60" fill="#C9A961"/>
-        <text x="202" y="206" fill="#C9A961" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle" letter-spacing="1.4">WIP CAP</text>
-        <path d="M202 280 V434" stroke="#C9A961" stroke-width="1" stroke-dasharray="3 4" opacity=".75"/>
-        <g font-family="IBM Plex Sans, sans-serif" font-size="12" text-anchor="middle" letter-spacing="1">
-          <text x="58" y="452" fill="#969B9E">G0</text><text x="116" y="452" fill="#969B9E">G1</text><text x="172" y="452" fill="#969B9E">G2</text>
-          <text x="202" y="452" fill="#C9A961" font-size="13" font-weight="600">G3</text>
-          <text x="245" y="452" fill="#969B9E">G4</text><text x="331" y="452" fill="#969B9E">G5</text>
-        </g>
-        <g fill="#8A9AA0" font-family="IBM Plex Sans, sans-serif" font-size="11" letter-spacing="1.6">
-          <text x="30" y="80">SELECT</text><text x="292" y="122">SUSTAIN</text>
-        </g>
-        <path d="M30 462 H374" stroke="#272B2E" stroke-width="1"/>
-      </svg>
-      <span class="tag">The G-Framework &middot; G0&ndash;G5</span>
-    </div>
-    -->
-</header>
 
-<section class="proof">
-  <div class="wrap">
-    <span class="eyebrow">Built and run across eight processing areas</span>
-    <div class="row">
-      <div class="stat"><b>8</b><span>Processing areas</span></div>
-      <div class="stat"><b>1,200+</b><span>Projects in portfolio</span></div>
-      <div class="stat"><b>$20M+</b><span>Documented savings</span></div>
-      <div class="stat"><b>7</b><span>Original frameworks</span></div>
+<!-- 01 HERO AND IMPACT -->
+<section class="pk-sec first pk-hero" id="top" aria-labelledby="h-hero">
+  <div class="wrap pk-herogrid">
+   <div class="pk-herotext">
+    <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
+    <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
+    <p class="lede">I work with plant managers, operations executives and operational excellence leaders in heavy industry. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <div class="cta">
+      <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
+      <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
     </div>
+   </div>
+    <ul class="pk-metrics" aria-label="Track record">
+      <li><b>8</b><span>Processing areas</span></li>
+      <li><b>1,200+</b><span>Projects in portfolio</span></li>
+      <li><b>$20M+</b><span>Documented savings</span></li>
+      <li><b>7</b><span>Original frameworks</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="band" id="frameworks">
+<!-- 02 THE KOOBEE METHOD -->
+<section class="pk-sec" id="method" aria-labelledby="h-method"><span id="frameworks"></span>
   <div class="wrap">
-    <div class="band-head">
-      <p class="eyebrow">Original frameworks</p>
-      <h2 style="margin-top:14px">The Koobee Method</h2>
-      <p class="kf-sub"><em>Applied in steel and tubular operations.</em></p>
-      <p>Built on the floor, not in a workshop. Each of these came out of a real problem on a real line, then got generalized once it held up across sites. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>.</p>
+    <div class="pk-head">
+      <p class="eyebrow">The Koobee Method</p>
+      <h2 id="h-method">Seven frameworks, <em>one way of working.</em></h2>
+      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the Asymmetric Funnel at the centre. Choose a framework to see the problem it was built for.</p>
     </div>
-    <div class="grid3">
-      <a class="card" href="/frameworks/dift-index/">
-        <span class="kicker">Prioritization</span>
-        <h3>DIFT Index</h3>
-        <p>Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Stops the loudest breakdown from beating the most expensive one. Validated across two weld line sites.</p>
-        <span class="expand">Downtime prioritization &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/profit/">
-        <span class="kicker">Business case</span>
-        <h3>PROFIT</h3>
-        <p>A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second, before the options, because a decision maker reads the answer first. Problem impact is scored against SCQDPCME so nothing gets justified on cost alone.</p>
-        <span class="expand">Article in progress for ASQ Lean &amp; Six Sigma Review &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/g-framework/">
-        <span class="kicker">Portfolio management</span>
-        <h3>The G-Framework</h3>
-        <p>Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit: work is pulled from G2 only when something in execution finishes. Nothing enters G1 at all without a business case tied to a strategic objective.</p>
-        <span class="expand">In production across 8 sites &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/petrol/">
-        <span class="kicker">Feasibility</span>
-        <h3>PETROL</h3>
-        <p>A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. Catches the one that is technically sound and operationally impossible before it consumes a scarce execution slot.</p>
-        <span class="expand">G2 gate instrument &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/higher-sid/">
-        <span class="kicker">Systems thinking</span>
-        <h3>H.I.G.H.E.R. S.I.D.</h3>
-        <p>A systems thinking construct for seeing a plant as a connected system rather than a set of departments defending their own numbers. Used alongside Prosci's 4P's in the business system rollout, with a PDPCESS maturity matrix for assessing where a site actually sits.</p>
-        <span class="expand">Systems thinking and maturity &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/post-at-lab/">
-        <span class="kicker">Measurement</span>
-        <h3>POST AT LAB</h3>
-        <p>A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts.</p>
-        <span class="expand">KPI design &rarr;</span>
-      </a>
-      <a class="card" href="/frameworks/4d-approach/">
-        <span class="kicker">Program delivery</span>
-        <h3>The 4D Approach</h3>
-        <p>Discover, Design, Decide, Deliver. Four phases and four gates for revalidating a requirements set with the people who will have to live with it, built for capital programs where the specification was fixed years before the doors open.</p>
-        <span class="expand">Capital programs and commissioning &rarr;</span>
-      </a>
-      <a class="card card-fit" href="/advisory/">
-        <span class="kicker">How they connect</span>
-        <h3>How the seven fit together</h3>
-        <p>Seven frameworks, one way of working. The advisory page shows how I use them together.</p>
-        <span class="expand">See how I work &rarr;</span>
-      </a>
-    </div>
+    <div class="pk-map ">
+  <svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
+  <rect class="neck" x="368" y="0" width="24" height="160"/>
+  <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
+  <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
+  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="440" y="154" style="text-anchor:start">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
+</svg>
+  <div class="pk-cols">
+    <div class="pk-col"><h3>Strategy planning</h3><button class="pk-fw" type="button" aria-pressed="false" data-name="POST AT LAB" data-stage="Strategy planning" data-problem="A scorecard nobody trusts." data-text="A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts." data-href="/frameworks/post-at-lab/" data-link="POST AT LAB"><b>POST AT LAB</b><span>A scorecard nobody trusts.</span></button><button class="pk-fw" type="button" aria-pressed="false" data-name="PROFIT" data-stage="Strategy planning" data-problem="A business case that makes the decision maker hunt for the answer." data-text="A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. An article on PROFIT is in progress for ASQ’s Lean &amp; Six Sigma Review." data-href="/frameworks/profit/" data-link="PROFIT"><b>PROFIT</b><span>A business case that makes the decision maker hunt for the answer.</span></button></div>
+    <div class="pk-col"><h3>Strategy deployment</h3><button class="pk-fw" type="button" aria-pressed="false" data-name="H.I.G.H.E.R. S.I.D." data-stage="Strategy deployment" data-problem="Departments defending their own numbers instead of the plant as a system." data-text="A systems thinking construct for seeing a plant as a connected system. Used alongside Prosci’s 4P’s in the business system rollout, with a PDPCESS maturity matrix for assessing where a site actually sits." data-href="/frameworks/higher-sid/" data-link="H.I.G.H.E.R. S.I.D."><b>H.I.G.H.E.R. S.I.D.</b><span>Departments defending their own numbers instead of the plant as a system.</span></button></div>
+    <div class="pk-col"><h3>Strategy execution</h3><button class="pk-fw" type="button" aria-pressed="false" data-name="The G-Framework" data-stage="Strategy execution" data-problem="Too many initiatives started and too few finished." data-text="Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 sites." data-href="/frameworks/g-framework/" data-link="The G-Framework"><b>The G-Framework</b><span>Too many initiatives started and too few finished.</span></button><button class="pk-fw" type="button" aria-pressed="false" data-name="PETROL" data-stage="Strategy execution" data-problem="An initiative that is technically sound and operationally impossible." data-text="A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot." data-href="/frameworks/petrol/" data-link="PETROL"><b>PETROL</b><span>An initiative that is technically sound and operationally impossible.</span></button><button class="pk-fw" type="button" aria-pressed="false" data-name="DIFT Index" data-stage="Strategy execution" data-problem="The loudest breakdown beating the most expensive one." data-text="Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. The worked example on its page uses synthetic data and is not any company’s performance." data-href="/frameworks/dift-index/" data-link="DIFT Index"><b>DIFT Index</b><span>The loudest breakdown beating the most expensive one.</span></button></div>
+  </div>
+  <div class="pk-spine">
+    <button class="pk-fw" type="button" aria-pressed="false" data-name="The Asymmetric Funnel" data-stage="Central concept" data-problem="Strategy, deployment and execution that do not connect." data-text="The G-Framework’s stage-gate portfolio, and the thread through the other six. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more." data-href="/frameworks/g-framework/#asymmetric-funnel" data-link="The Asymmetric Funnel"><b>The Asymmetric Funnel</b><span>Where the other six connect</span></button>
+    <button class="pk-fw" type="button" aria-pressed="false" data-name="The 4D Approach" data-stage="Capital programs" data-problem="Requirements that were fixed years before the doors open." data-text="Discover, Design, Decide, Deliver. Four phases and four gates for revalidating a requirements set with the people who will have to live with it, built for capital programs where the specification was fixed years before the doors open." data-href="/frameworks/4d-approach/" data-link="The 4D Approach"><b>The 4D Approach</b><span>Capital programs</span></button>
+  </div>
+  <div class="pk-detail" aria-live="polite">
+    <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
+    <a class="pk-link" href="/frameworks/"></a>
+  </div>
+</div>
+    <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>
   </div>
 </section>
 
-<section class="band" id="services">
+<!-- 03 LEARNING HUB -->
+<section class="pk-sec" id="learning-hub" aria-labelledby="h-hub"><span id="services"></span>
   <div class="wrap">
-    <div class="band-head">
-      <p class="eyebrow">Practice</p>
-      <h2 style="margin-top:14px">Taught on the floor, <em>not in a classroom.</em></h2>
-      <p>Everything here is built around the same principle: you do not learn a system by hearing it described. You learn it by standing in front of the problem with someone who has solved it before.</p>
+    <div class="pk-head">
+      <p class="eyebrow">Learning Hub</p>
+      <h2 id="h-hub">Learn it, <em>then practise it.</em></h2>
+      <p class="lede">You do not learn a system by hearing it described. Study the courses, run the games against a clock, then take the templates to your own floor.</p>
     </div>
-    <div class="svc">
-      <div class="svc-main">
-        <h3>Lean Sensei</h3>
-        <p>An intensive masterclass in Lean manufacturing, shop-floor flow systems and TPM, grounded entirely in heavy industry. Slab casting, continuous casters, pipe and tube finishing, crane logistics, high-mix fabrication and multi-shift operations. Every concept carries the engineering mechanics, the full worked arithmetic and a Gemba challenge you have to answer before moving on.</p>
-        <ol class="svc-chaps">
-          <li><b>1</b><span>The eight wastes and flow</span></li>
-          <li><b>2</b><span>Value stream mapping</span></li>
-          <li><b>3</b><span>5S and visual management</span></li>
-          <li><b>4</b><span>Standard work</span></li>
-          <li><b>5</b><span>Pull, kanban and heijunka</span></li>
-          <li><b>6</b><span>Kaizen and sustainment</span></li>
-          <li><b>7</b><span>OEE, OOE and TEEP</span></li>
-          <li><b>8</b><span>Line balancing</span></li>
-          <li><b>9</b><span>Jidoka</span></li>
-          <li><b>10</b><span>Jishuken</span></li>
-          <li><b>11</b><span>Theory of Constraints</span></li>
-        </ol>
-        <a class="btn btn-solid" href="/lean-sensei/">The full curriculum</a>
-        <p style="margin-top:16px">Six interactive <a href="/lean-games/">Lean Games</a> sit alongside it, for practising the same ideas against a clock.</p>
-      </div>
-      <div class="svc-side">
-        <a href="#frameworks">
-          <span class="kicker">Original &middot; built on the floor</span>
-          <h4>The Koobee Method</h4>
-          <p>The frameworks I built where the standard answer did not fit: the G-Framework, DIFT Index, PROFIT, PETROL, POST AT LAB, H.I.G.H.E.R. S.I.D. and The 4D Approach.</p>
-          <span class="go">The Koobee Method &rarr;</span>
-        </a>
-        <a href="/advisory/">
-          <span class="kicker">Practice &middot; six areas</span>
-          <h4>Areas of work</h4>
-          <p>Strategy and targets, business system design, portfolio governance, measurement, change management and capability building.</p>
-          <span class="go">How I work &rarr;</span>
-        </a>
-        <a href="/consulting/">
-          <span class="kicker">Library &middot; 99 frameworks</span>
-          <h4>Industry Toolkits</h4>
-          <p>The tools strategy and operations consultants reach for, from Five Forces to OKRs, each explained with a diagram, the steps to run it and a worked example.</p>
-          <span class="go">Explore the library &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Insights is unpublished: every article below is a draft. Remove the hidden attribute on this section,
-     and uncomment the Insights links in the header, phone menu and footer, to restore it. -->
-<section class="band" id="insights" hidden data-unpublished="true">
-  <div class="wrap">
-    <div class="band-head">
-      <p class="eyebrow">Insights</p>
-      <h2 style="margin-top:14px">Notes from inside <em>the system.</em></h2>
-      <p>Written for the people who have to make improvement stick: plant leadership, CI practitioners, and the engineers who get handed the framework. Filter by what you are dealing with.</p>
-    </div>
-
-    <div class="ins-tags" role="group" aria-label="Filter insights by category">
-      <button class="tagbtn" aria-pressed="true" data-filter="all">All</button>
-      <button class="tagbtn" aria-pressed="false" data-filter="prioritization">Prioritization</button>
-      <button class="tagbtn" aria-pressed="false" data-filter="governance">Governance</button>
-      <button class="tagbtn" aria-pressed="false" data-filter="measurement">Measurement</button>
-      <button class="tagbtn" aria-pressed="false" data-filter="leadership">Leadership</button>
-      <button class="tagbtn" aria-pressed="false" data-filter="capital">Capital</button>
-    </div>
-
-    <div class="posts" id="postgrid">
-      <article class="post" data-cat="prioritization">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#C9A961" stroke-width="1.5" fill="none"><path d="M30 165 L80 120 L130 140 L180 70 L230 95 L290 45"/></g><g stroke="#272B2E" stroke-width="1"><path d="M30 40 H290 M30 80 H290 M30 120 H290 M30 160 H290"/></g><circle cx="290" cy="45" r="4" fill="#C9A961"/></svg><span class="cat">Prioritization</span></div>
-        <div class="body">
-          <h3>Why your top ten downtime list is wrong</h3>
-          <p>Ranking by hours lost rewards the long single failure and hides the short repeating one. What changes when you score duration, impact, frequency and trend together.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-
-      <article class="post" data-cat="capital">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#8A9AA0" stroke-width="1.5"><rect x="40" y="40" width="240" height="120"/><path d="M40 70 H280 M100 70 V160 M190 70 V160"/></g><g fill="#C9A961"><rect x="48" y="48" width="60" height="14"/></g></svg><span class="cat">Capital</span></div>
-        <div class="body">
-          <h3>One page, six elements, no appendix</h3>
-          <p>Most capital requests fail at the gate because they answer the wrong question first. The structure I use to get a decision in a single page, and why Threats goes last instead of never.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-
-      <article class="post" data-cat="governance">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M160 92 L290 56 L290 144 L160 108 Z" fill="#C9A961" opacity=".12"/><g fill="none" stroke="#C9A961" stroke-width="1.5"><path d="M30 44 L160 92 L160 108 L30 156 Z"/><path d="M160 92 L290 56 L290 144 L160 108 Z"/></g><g stroke="#8A9AA0" stroke-width="1" opacity=".7"><path d="M95 68 V132"/><path d="M225 74 V126"/></g><rect x="157" y="88" width="6" height="24" fill="#C9A961"/></svg><span class="cat">Governance</span></div>
-        <div class="body">
-          <h3>Stage gates starve the wrong end</h3>
-          <p>Every gated system I have inherited spends its effort on approval and almost none on sustainment. The case for building the funnel asymmetrically on purpose.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-
-      <article class="post" data-cat="measurement">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><g fill="#272B2E"><rect x="40" y="110" width="34" height="50"/><rect x="88" y="80" width="34" height="80"/><rect x="136" y="125" width="34" height="35"/><rect x="184" y="60" width="34" height="100"/><rect x="232" y="95" width="34" height="65"/></g><rect x="184" y="60" width="34" height="100" fill="#C9A961"/><path d="M30 160 H290" stroke="#8A9AA0" stroke-width="1.5"/></svg><span class="cat">Measurement</span></div>
-        <div class="body">
-          <h3>A scorecard nobody trusts is worse than none</h3>
-          <p>How KPI sets lose credibility, usually within two quarters, and what has to be true of a measure before you put it on a wall.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-
-      <article class="post" data-cat="leadership">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#8A9AA0" stroke-width="1.5"><circle cx="100" cy="100" r="42"/><circle cx="195" cy="100" r="42"/></g><path d="M147 68 A42 42 0 0 1 147 132 A42 42 0 0 1 147 68" fill="#C9A961" opacity=".35"/></svg><span class="cat">Leadership</span></div>
-        <div class="body">
-          <h3>The change model is not the problem</h3>
-          <p>Prosci, Kotter, pick one. They all work and none of them survive contact with a plant that has been through four rollouts. What actually carries the change.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-
-      <article class="post" data-cat="governance">
-        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#C9A961" stroke-width="1.5"><rect x="46" y="46" width="52" height="52"/><rect x="134" y="46" width="52" height="52"/><rect x="222" y="46" width="52" height="52"/><rect x="46" y="112" width="52" height="52"/><rect x="134" y="112" width="52" height="52"/></g><rect x="222" y="112" width="52" height="52" fill="#272B2E"/></svg><span class="cat">Governance</span></div>
-        <div class="body">
-          <h3>950 initiatives is a reporting problem</h3>
-          <p>What happens to a continuous improvement portfolio once it outgrows the spreadsheet, and the tradeoffs in moving it into a real work tracking system.</p>
-          <div class="foot"><span class="status">Draft</span><a href="#brief">Get it first</a></div>
-        </div>
-      </article>
-    </div>
-    <p class="empty" id="noposts" hidden>Nothing filed under that category yet.</p>
-    <!-- Article titles and summaries above are placeholders for pieces in progress. -->
-  </div>
-</section>
-
-<section class="band light" id="practice">
-  <div class="wrap">
-    <div class="band-head">
-      <p class="eyebrow">Advisory</p>
-      <h2 style="margin-top:14px">Strategy planning, deployment <em>and execution.</em></h2>
-      <p>Three stages of the same problem. Most organizations are competent at one of them, tolerable at a second, and lose the plan somewhere in the third. The work is making all three hold together, because a strategy that cannot be deployed is a document, and a deployment nobody executes is a training record.</p>
-    </div>
-
-    <div class="pillars">
-      <section class="pillar">
-        <span class="pnum">01</span>
-        <h3>Strategy planning</h3>
-        <p>Turning direction into something a plant can act on. Objectives translated into measurable targets, targets set against benchmark rather than last year, and the gap expressed as a number people can prioritize against.</p>
-        <ul>
-          <li>Objective and target setting against external benchmark</li>
-          <li>Gap quantified in cost, not percentage</li>
-          <li>Portfolio shaping and capital prioritization</li>
-          <li>Business case structure for the gate committee</li>
-        </ul>
-        <p class="pfw">Frameworks: <a href="/frameworks/post-at-lab/">POST AT LAB</a>, <a href="/frameworks/profit/">PROFIT</a></p>
-      </section>
-
-      <section class="pillar">
-        <span class="pnum">02</span>
-        <h3>Deployment</h3>
-        <p>Getting the plan from the executive room to the shift. This is where most strategy dies, usually quietly, and usually because the cascade stopped at the level where everyone already agreed with it.</p>
-        <ul>
-          <li>Cascading objectives to site, area and crew level</li>
-          <li>Business system rollout across multiple plants</li>
-          <li>Change management on Prosci, carried through to sustainment</li>
-          <li>Maturity assessment, so support goes where a site actually is</li>
-        </ul>
-        <p class="pfw">Frameworks: <a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a></p>
-      </section>
-
-      <section class="pillar">
-        <span class="pnum">03</span>
-        <h3>Execution</h3>
-        <p>The part that has to survive after the launch. Gated delivery, honest validation against the original baseline, and sustainment that is demonstrated rather than declared.</p>
-        <ul>
-          <li>Stage gate design, exit criteria and gate discipline</li>
-          <li>WIP limited execution on a Scrum and Scrumban pull</li>
-          <li>Initiative portfolio tracking at several hundred live items</li>
-          <li>Feasibility testing before capital is committed</li>
-          <li>Loss prioritization and DMAIC delivery</li>
-        </ul>
-        <p class="pfw">Frameworks: <a href="/frameworks/g-framework/">The G-Framework</a>, <a href="/frameworks/petrol/">PETROL</a>, <a href="/frameworks/dift-index/">DIFT Index</a></p>
-      </section>
-    </div>
-
-    <div class="split" style="margin-top:48px">
-      <div class="note">
-        <p><strong style="color:var(--paper)">How I work.</strong></p>
-        <p>I work against a defined problem with a measurable exit, and I stay with it until the result holds after the project team has moved on.</p>
-        <p>If the problem cannot be stated that way yet, the first piece of work is figuring out what it actually is.</p>
-      </div>
-      <div class="note">
-        <p><strong style="color:var(--paper)">Credentials.</strong></p>
-        <p>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM</p>
-        <p>ASQ Master Black Belt portfolio in progress.</p>
-      </div>
-    </div>
-    <p style="margin-top:36px"><a class="btn btn-solid" href="/advisory/">How I work</a></p>
-  </div>
-</section>
-
-<section class="band" id="about">
-  <div class="wrap">
-    <div class="split">
+    <div class="pk-hubgrid">
       <div>
-        <p class="eyebrow">About</p>
-        <h2 style="margin-top:14px">Built from the plant, <em>published for the people who run one.</em></h2>
-        <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
-        <p class="bio">The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, six <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
-        <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
-        <p class="bio">In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
-        <p class="bio">My strength is carrying a project from scope to sustainment. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change. Around that I build business cases, rank capital projects, run quality assurance and internal audits, and lead the change management that gets a system adopted across sites. The reporting behind it runs on Power BI, SQL Server and Azure DevOps.</p>
-        <p class="bio">I have done this work in safety-critical settings: steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; freight rail terminal operations; and oil and gas field operations on well testing in Grande Prairie and Sylvan Lake. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
-        <p class="creds">P.Eng. (APEGS) &middot; PMP &middot; ASQ CSSBB, CMQ/OE, CQE &middot; Prosci CCP &middot; DASSM<br>Based in Regina, Saskatchewan</p>
-        <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#contact">Get in touch</a><a class="btn btn-ghost" href="#frameworks">Explore The Koobee Method</a></p>
+        <h3>Learn</h3>
+        <ul class="pk-list">
+          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses grounded in heavy industry, with worked arithmetic</small></a></li>
+          <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
+          <li><a href="/learning-hub/#publications"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
+        </ul>
       </div>
-      <!-- Portrait hidden until a real photo is supplied. To restore:
-      <div class="portrait"><img src="YOUR-PHOTO.jpg" alt="Praise Koobee"></div>
-      -->
+      <div>
+        <h3>Practice</h3>
+        <div class="pk-games">
+          <div><p>Six interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li></ol></div>
+          <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
+        </div>
+        <ul class="pk-list" style="margin-top:12px">
+          <li><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses</small></a></li>
+          <li><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reference</h3>
+        <ul class="pk-list">
+          <li><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a></li>
+          <li><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pk-brieftie">Short notes on operational excellence in heavy industry arrive in <a href="#brief">The Operating Brief</a>.</p>
+    <a class="btn btn-ghost pk-more" href="/learning-hub/">Explore the Learning Hub</a>
+  </div>
+</section>
+
+<!-- 04 ADVISORY -->
+<section class="pk-sec" id="advisory" aria-labelledby="h-adv"><span id="practice"></span>
+  <div class="wrap">
+    <div class="pk-head">
+      <p class="eyebrow">Advisory</p>
+      <h2 id="h-adv">Strategy planning, deployment <em>and execution.</em></h2>
+      <p class="lede">Most organizations are competent at one of these, tolerable at a second, and lose the plan somewhere in the third. The work is making all three hold together.</p>
+    </div>
+    <div class="pk-adv">
+      <div>
+        <span class="n">01</span><h3>Strategy Planning</h3>
+        <p>Establish priorities, define objectives, identify performance gaps and quantify improvement opportunities.</p>
+        <p class="when"><b>The problem:</b> targets set from last year&rsquo;s numbers, and a gap nobody has put a cost on.</p>
+      </div>
+      <div>
+        <span class="n">02</span><h3>Strategy Deployment</h3>
+        <p>Translate objectives into actionable portfolios, governance systems, measurable targets and organizational accountability.</p>
+        <p class="when"><b>The problem:</b> the cascade stops at the level where everyone already agreed with it.</p>
+      </div>
+      <div>
+        <span class="n">03</span><h3>Strategy Execution</h3>
+        <p>Deliver improvements, manage execution capacity, build capability and sustain measurable results.</p>
+        <p class="when"><b>The problem:</b> gains that fade after the launch, once the project team has moved on.</p>
+      </div>
+    </div>
+    <div class="pk-engage">
+      <div>
+        <h3>When to bring me in</h3>
+        <ul>
+          <li>An improvement system launched with energy and is not holding.</li>
+          <li>You are standing one up across several sites and need it to survive the first year.</li>
+          <li>More initiatives are started than finished, and nobody can say which to stop.</li>
+          <li>The problem cannot be stated as something measurable yet. The first piece of work is finding out what it is.</li>
+        </ul>
+      </div>
+      <div class="act">
+        <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenges</a>
+        <p>I work against a defined problem with a measurable exit. The detailed service descriptions are on <a href="/advisory/">the Advisory page</a>.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="brief">
-  <div class="wrap">
-    <div class="inner">
-      <p class="eyebrow">The Operating Brief</p>
-      <h2 style="margin-top:14px">One note a week, <em>from the plant floor up.</em></h2>
-      <p class="sub">A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
-      <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
-        <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
-        <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
-        <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-        <label class="consent" for="bf-consent"><input type="checkbox" id="bf-consent" name="consent" value="yes"><span>Yes, email me The Operating Brief, about one note a week. I can unsubscribe from any email, and I will get a confirmation email first.</span></label>
-        <button type="submit" class="btn btn-solid">Subscribe</button>
+<!-- 05 ABOUT AND CONNECT -->
+<section class="pk-sec" id="about" aria-labelledby="h-about">
+  <div class="wrap pk-about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
+      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
+      <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
+      <ul class="pk-facts">
+        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
+        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; freight rail terminal operations; oil and gas field operations on well testing in Grande Prairie and Sylvan Lake.</span></li>
+        <li><b>Location</b><span>Regina, Saskatchewan</span></li>
+        <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
+      </ul>
+      <details class="pk-more-bio">
+        <summary>Read the full background</summary>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, six <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
+        <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
+        <p>My strength is carrying a project from scope to sustainment. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change. Around that I build business cases, rank capital projects, run quality assurance and internal audits, and lead the change management that gets a system adopted across sites. The reporting behind it runs on Power BI, SQL Server and Azure DevOps.</p>
+        <p>I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+      </details>
+    </div>
+    <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
+    <div class="pk-connect" id="contact">
+      <h3>Get in touch</h3>
+      <p class="pk-sub">Whether you are hiring, working on a similar problem or want to compare notes on one of the frameworks, send me a message and I will reply by email.</p>
+      <form id="enquireform" name="enquiry" method="POST" novalidate>
+        <div class="formgrid">
+          <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
+          <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
+          <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
+          <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send</button></p>
       </form>
-      <p id="signupmsg" role="status" hidden></p>
+      <p id="enquiremsg" role="status" hidden></p>
+      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
+      <div class="pk-brief" id="brief">
+        <h4>The Operating Brief</h4>
+        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+        <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
+          <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
+          <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <label class="consent" for="bf-consent"><input type="checkbox" id="bf-consent" name="consent" value="yes"><span>Yes, email me The Operating Brief, about one note a week. I can unsubscribe from any email, and I will get a confirmation email first.</span></label>
+          <button type="submit" class="btn btn-solid">Subscribe</button>
+        </form>
+        <p id="signupmsg" role="status" hidden></p>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Unpublished: the Insights section (six draft article teasers). It was removed from the page when the five-section layout went in.
+     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/#publications. -->
 
 </main>
 
@@ -1119,12 +930,6 @@ footer{padding:72px 0 40px}
 
 
 
-<section class="crossbar">
-  <div class="wrap">
-    <p>Running an improvement system that is not holding, or standing one up from scratch?</p>
-    <a href="/advisory/">How I work &rarr;</a>
-  </div>
-</section>
 
 
 
@@ -1139,48 +944,24 @@ footer{padding:72px 0 40px}
 
 
 
+
+<!-- pk-footer:start -->
 <footer>
   <div class="wrap">
-    <div class="fgrid">
-      <div class="fbrand">
+    <div class="ft">
+      <div class="ft-brand">
         <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
         <p>Strategy planning, deployment and execution for multi-site heavy industry. Based in Regina, Saskatchewan.</p>
       </div>
-      <div>
-        <h4>Practice</h4>
-        <ul>
-          <li><a href="#frameworks">The Koobee Method</a></li>
-          <li><a href="/lean-sensei/">Lean Sensei</a></li>
-          <li><a href="/advisory/">Advisory</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Writing</h4>
-        <ul>
-          <li><a href="#brief">The Operating Brief</a></li>
-          <li><a href="#about">About</a></li>
-          <!-- Unpublished until an article is live. Restore these two links with the Insights section:
-          <li><a href="#insights">Insights</a></li>
-          <li><a href="#insights">Published work</a></li>
-          -->
-        </ul>
-      </div>
-      <div id="contact">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></li>
-          <!-- Add your LinkedIn profile address here, then uncomment:
-          <li><a href="https://www.linkedin.com/in/YOUR-PROFILE/">LinkedIn</a></li>
-          -->
-        </ul>
-      </div>
+      <div><h4>The Koobee Method</h4><ul><li><a href="/frameworks/">Method Overview</a></li><li><a href="/frameworks/#frameworks">Original Frameworks</a></li></ul></div><div><h4>Learning Hub</h4><ul><li><a href="/lean-sensei/">Lean Sensei</a></li><li><a href="/lean-games/">Lean Games</a></li><li><a href="/consulting/">Industry Toolkits</a></li><li><a href="/library/templates/">Templates and Tools</a></li><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/qa/">Questions and Answers</a></li><li><a href="/#brief">The Operating Brief</a></li></ul></div><div><h4>Advisory</h4><ul><li><a href="/advisory/">How I Work</a></li><li><a href="/advisory/#areas-of-work">Services</a></li><li><a href="/#contact" data-contact>Get in Touch</a></li></ul></div><div><h4>About</h4><ul><li><a href="/#about">Praise Koobee</a></li><li><a href="/#credentials">Professional Credentials</a></li><li><a href="/#contact" data-contact>Contact</a></li></ul></div>
     </div>
     <div class="fbot">
       <span>&copy; 2026 Praise Koobee</span>
-      <span><a href="#contact">Contact</a></span>
+      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
     </div>
   </div>
 </footer>
+<!-- pk-footer:end -->
 
 
 <script>
@@ -1190,9 +971,6 @@ footer{padding:72px 0 40px}
   /* Old single-page links such as /#petrol now forward to the real page. */
   var raw = (location.hash || '').replace(/^#/, '');
   if (ROUTE === 'home' && LEGACY.hasOwnProperty(raw)) { location.replace(LEGACY[raw]); return; }
-  document.querySelectorAll('.nav a.link').forEach(function(l){
-    l.classList.toggle('on', (l.dataset.also || '').split(' ').indexOf(ROUTE) > -1 || l.getAttribute('href') === location.pathname);
-  });
 
   // In-page anchors on a routed page scroll without changing the hash,
   // which would otherwise send the router back to the home view.
@@ -1205,57 +983,7 @@ footer{padding:72px 0 40px}
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  var toggle = document.getElementById('navtoggle');
-  var menu = document.getElementById('menu');
-  function setMenu(open){
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.classList.toggle('locked', open);
-  }
-  toggle.addEventListener('click', function(){
-    setMenu(menu.hidden);
-  });
-  menu.addEventListener('click', function(e){
-    if (e.target.closest('a')) setMenu(false);
-  });
-
-  // Explore dropdown: hover opens it on desktop; the caret opens it for touch and keyboard.
-  var dli = document.querySelector('.nav li.has-drop');
-  if (dli) {
-    var caret = dli.querySelector('.caret');
-    var subs = Array.prototype.slice.call(dli.querySelectorAll('.drop .sub'));
-    // Each submenu opens to the right, or to the left where the window is too narrow.
-    var place = function(sub){ var r = sub.getBoundingClientRect(); sub.classList.toggle('flip', r.right + 310 > window.innerWidth); };
-    var setSub = function(sub, open){
-      if (open) { place(sub); subs.forEach(function(o){ if (o !== sub) setSub(o, false); }); }
-      sub.classList.toggle('open', open); sub.querySelector('.subt').setAttribute('aria-expanded', String(open));
-    };
-    var closeSubs = function(){ subs.forEach(function(o){ setSub(o, false); }); };
-    var setDrop = function(open){ dli.classList.toggle('open', open); caret.setAttribute('aria-expanded', String(open)); if (!open) closeSubs(); };
-    caret.addEventListener('click', function(e){ e.stopPropagation(); setDrop(!dli.classList.contains('open')); });
-    dli.querySelector('.drop').addEventListener('click', function(e){
-      if (e.target.closest('a')) { setDrop(false); if (document.activeElement) document.activeElement.blur(); dli.classList.add('shut'); }
-    });
-    dli.addEventListener('mouseleave', function(){ dli.classList.remove('shut'); closeSubs(); });
-    subs.forEach(function(sub){
-      sub.addEventListener('mouseenter', function(){ place(sub); subs.forEach(function(o){ if (o !== sub) setSub(o, false); }); });
-      sub.querySelector('.subt').addEventListener('click', function(e){ e.stopPropagation(); setSub(sub, !sub.classList.contains('open')); });
-    });
-    document.addEventListener('click', function(e){ if (!dli.contains(e.target)) setDrop(false); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dli.classList.contains('open')) { setDrop(false); caret.focus(); } });
-  }
-  // Phone menu: each arrow opens the list it names.
-  Array.prototype.forEach.call(menu.querySelectorAll('.msubt, .mss'), function(b){
-    var t = document.getElementById(b.getAttribute('aria-controls'));
-    if (t) b.addEventListener('click', function(){ var open = t.hidden; t.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); }
-  });
-  window.addEventListener('resize', function(){
-    if (window.innerWidth > 980 && !menu.hidden) setMenu(false);
-  });
+  /* Navigation and phone menu: see /nav.js */
 
   /* Form delivery: Web3Forms (https://web3forms.com). Paste the access key sent to praisekoobee@gmail.com between the quotes. Until then the forms say they are not switched on instead of claiming a send. */
   var FORM_KEY = 'd6ca0f79-00b8-4f52-b9a0-059021ac6b99';
@@ -1968,5 +1696,7 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
+<script src="/nav.js"></script>
+<script src="/pk.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>

@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Writes the home page body (five sections), /frameworks/ (Koobee Method overview) and /learning-hub/.
+
+Run:  python3 -I nav-src/build_pages.py praisekoobee-github-pages   (then nav-src/build_nav.py to add nav and footer)
+Text that makes a factual claim is taken from pages already on the site; see the notes in the thread report.
+"""
+import os, re, sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
+SITE = 'https://praisekoobee.com'
+
+# ------------------------------------------------------------------ framework data
+# key: (name, stage, problem, text, href, link label)
+FW = {
+    'postatlab': ('POST AT LAB', 'Strategy planning',
+                  'A scorecard nobody trusts.',
+                  'A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts.',
+                  '/frameworks/post-at-lab/', 'POST AT LAB'),
+    'profit': ('PROFIT', 'Strategy planning',
+               'A business case that makes the decision maker hunt for the answer.',
+               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
+               '/frameworks/profit/', 'PROFIT'),
+    'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
+               'Departments defending their own numbers instead of the plant as a system.',
+               'A systems thinking construct for seeing a plant as a connected system. Used alongside Prosci\u2019s 4P\u2019s in the business system rollout, with a PDPCESS maturity matrix for assessing where a site actually sits.',
+               '/frameworks/higher-sid/', 'H.I.G.H.E.R. S.I.D.'),
+    'gframe': ('The G-Framework', 'Strategy execution',
+               'Too many initiatives started and too few finished.',
+               'Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 sites.',
+               '/frameworks/g-framework/', 'The G-Framework'),
+    'petrol': ('PETROL', 'Strategy execution',
+               'An initiative that is technically sound and operationally impossible.',
+               'A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot.',
+               '/frameworks/petrol/', 'PETROL'),
+    'dift': ('DIFT Index', 'Strategy execution',
+             'The loudest breakdown beating the most expensive one.',
+             'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. The worked example on its page uses synthetic data and is not any company\u2019s performance.',
+             '/frameworks/dift-index/', 'DIFT Index'),
+    'funnel': ('The Asymmetric Funnel', 'Central concept',
+               'Strategy, deployment and execution that do not connect.',
+               'The G-Framework\u2019s stage-gate portfolio, and the thread through the other six. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.',
+               '/frameworks/g-framework/#asymmetric-funnel', 'The Asymmetric Funnel'),
+    'fourd': ('The 4D Approach', 'Capital programs',
+              'Requirements that were fixed years before the doors open.',
+              'Discover, Design, Decide, Deliver. Four phases and four gates for revalidating a requirements set with the people who will have to live with it, built for capital programs where the specification was fixed years before the doors open.',
+              '/frameworks/4d-approach/', 'The 4D Approach'),
+}
+
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+
+
+def fw_btn(k, sub=None):
+    n, st, pr, tx, hr, lk = FW[k]
+    return ('<button class="pk-fw" type="button" aria-pressed="false" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
+            % (esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
+
+
+FUNNEL_SVG = '''<svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
+  <rect class="neck" x="368" y="0" width="24" height="160"/>
+  <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
+  <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
+  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="440" y="154" style="text-anchor:start">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
+</svg>'''
+
+
+def method_map(extra_class=''):
+    return f'''<div class="pk-map {extra_class}">
+  {FUNNEL_SVG}
+  <div class="pk-cols">
+    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('postatlab')}{fw_btn('profit')}</div>
+    <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
+    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}{fw_btn('petrol')}{fw_btn('dift')}</div>
+  </div>
+  <div class="pk-spine">
+    {fw_btn('funnel', 'Where the other six connect')}
+    {fw_btn('fourd', 'Capital programs')}
+  </div>
+  <div class="pk-detail" aria-live="polite">
+    <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
+    <a class="pk-link" href="/frameworks/"></a>
+  </div>
+</div>'''
+
+
+# ------------------------------------------------------------------ home page
+HOME_MAIN = '''<main id="view-home">
+
+<!-- 01 HERO AND IMPACT -->
+<section class="pk-sec first pk-hero" id="top" aria-labelledby="h-hero">
+  <div class="wrap pk-herogrid">
+   <div class="pk-herotext">
+    <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
+    <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
+    <p class="lede">I work with plant managers, operations executives and operational excellence leaders in heavy industry. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <div class="cta">
+      <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
+      <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
+    </div>
+   </div>
+    <ul class="pk-metrics" aria-label="Track record">
+      <li><b>8</b><span>Processing areas</span></li>
+      <li><b>1,200+</b><span>Projects in portfolio</span></li>
+      <li><b>$20M+</b><span>Documented savings</span></li>
+      <li><b>7</b><span>Original frameworks</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 THE KOOBEE METHOD -->
+<section class="pk-sec" id="method" aria-labelledby="h-method"><span id="frameworks"></span>
+  <div class="wrap">
+    <div class="pk-head">
+      <p class="eyebrow">The Koobee Method</p>
+      <h2 id="h-method">Seven frameworks, <em>one way of working.</em></h2>
+      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the Asymmetric Funnel at the centre. Choose a framework to see the problem it was built for.</p>
+    </div>
+    ''' + method_map() + '''
+    <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>
+  </div>
+</section>
+
+<!-- 03 LEARNING HUB -->
+<section class="pk-sec" id="learning-hub" aria-labelledby="h-hub"><span id="services"></span>
+  <div class="wrap">
+    <div class="pk-head">
+      <p class="eyebrow">Learning Hub</p>
+      <h2 id="h-hub">Learn it, <em>then practise it.</em></h2>
+      <p class="lede">You do not learn a system by hearing it described. Study the courses, run the games against a clock, then take the templates to your own floor.</p>
+    </div>
+    <div class="pk-hubgrid">
+      <div>
+        <h3>Learn</h3>
+        <ul class="pk-list">
+          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses grounded in heavy industry, with worked arithmetic</small></a></li>
+          <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
+          <li><a href="/learning-hub/#publications"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Practice</h3>
+        <div class="pk-games">
+          <div><p>Six interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li></ol></div>
+          <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
+        </div>
+        <ul class="pk-list" style="margin-top:12px">
+          <li><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses</small></a></li>
+          <li><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reference</h3>
+        <ul class="pk-list">
+          <li><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a></li>
+          <li><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="pk-brieftie">Short notes on operational excellence in heavy industry arrive in <a href="#brief">The Operating Brief</a>.</p>
+    <a class="btn btn-ghost pk-more" href="/learning-hub/">Explore the Learning Hub</a>
+  </div>
+</section>
+
+<!-- 04 ADVISORY -->
+<section class="pk-sec" id="advisory" aria-labelledby="h-adv"><span id="practice"></span>
+  <div class="wrap">
+    <div class="pk-head">
+      <p class="eyebrow">Advisory</p>
+      <h2 id="h-adv">Strategy planning, deployment <em>and execution.</em></h2>
+      <p class="lede">Most organizations are competent at one of these, tolerable at a second, and lose the plan somewhere in the third. The work is making all three hold together.</p>
+    </div>
+    <div class="pk-adv">
+      <div>
+        <span class="n">01</span><h3>Strategy Planning</h3>
+        <p>Establish priorities, define objectives, identify performance gaps and quantify improvement opportunities.</p>
+        <p class="when"><b>The problem:</b> targets set from last year&rsquo;s numbers, and a gap nobody has put a cost on.</p>
+      </div>
+      <div>
+        <span class="n">02</span><h3>Strategy Deployment</h3>
+        <p>Translate objectives into actionable portfolios, governance systems, measurable targets and organizational accountability.</p>
+        <p class="when"><b>The problem:</b> the cascade stops at the level where everyone already agreed with it.</p>
+      </div>
+      <div>
+        <span class="n">03</span><h3>Strategy Execution</h3>
+        <p>Deliver improvements, manage execution capacity, build capability and sustain measurable results.</p>
+        <p class="when"><b>The problem:</b> gains that fade after the launch, once the project team has moved on.</p>
+      </div>
+    </div>
+    <div class="pk-engage">
+      <div>
+        <h3>When to bring me in</h3>
+        <ul>
+          <li>An improvement system launched with energy and is not holding.</li>
+          <li>You are standing one up across several sites and need it to survive the first year.</li>
+          <li>More initiatives are started than finished, and nobody can say which to stop.</li>
+          <li>The problem cannot be stated as something measurable yet. The first piece of work is finding out what it is.</li>
+        </ul>
+      </div>
+      <div class="act">
+        <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenges</a>
+        <p>I work against a defined problem with a measurable exit. The detailed service descriptions are on <a href="/advisory/">the Advisory page</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ABOUT AND CONNECT -->
+<section class="pk-sec" id="about" aria-labelledby="h-about">
+  <div class="wrap pk-about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
+      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
+      <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
+      <ul class="pk-facts">
+        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
+        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; freight rail terminal operations; oil and gas field operations on well testing in Grande Prairie and Sylvan Lake.</span></li>
+        <li><b>Location</b><span>Regina, Saskatchewan</span></li>
+        <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
+      </ul>
+      <details class="pk-more-bio">
+        <summary>Read the full background</summary>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, six <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
+        <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
+        <p>My strength is carrying a project from scope to sustainment. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change. Around that I build business cases, rank capital projects, run quality assurance and internal audits, and lead the change management that gets a system adopted across sites. The reporting behind it runs on Power BI, SQL Server and Azure DevOps.</p>
+        <p>I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+      </details>
+    </div>
+    <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
+    <div class="pk-connect" id="contact">
+      <h3>Get in touch</h3>
+      <p class="pk-sub">Whether you are hiring, working on a similar problem or want to compare notes on one of the frameworks, send me a message and I will reply by email.</p>
+      <form id="enquireform" name="enquiry" method="POST" novalidate>
+        <div class="formgrid">
+          <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
+          <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
+          <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
+          <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send</button></p>
+      </form>
+      <p id="enquiremsg" role="status" hidden></p>
+      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
+      <div class="pk-brief" id="brief">
+        <h4>The Operating Brief</h4>
+        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+        <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
+          <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
+          <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <label class="consent" for="bf-consent"><input type="checkbox" id="bf-consent" name="consent" value="yes"><span>Yes, email me The Operating Brief, about one note a week. I can unsubscribe from any email, and I will get a confirmation email first.</span></label>
+          <button type="submit" class="btn btn-solid">Subscribe</button>
+        </form>
+        <p id="signupmsg" role="status" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Unpublished: the Insights section (six draft article teasers). It was removed from the page when the five-section layout went in.
+     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/#publications. -->
+
+</main>
+'''
+
+# ------------------------------------------------------------------ shell for new pages
+HEAD = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(title)s | Praise Koobee</title>
+<meta name="description" content="%(desc)s">
+<meta name="author" content="Praise Koobee">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#131110">
+<link rel="canonical" href="%(site)s%(path)s">
+<meta property="og:url" content="%(site)s%(path)s">
+<meta property="og:site_name" content="Praise Koobee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%(title)s | Praise Koobee">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="%(title)s | Praise Koobee">
+<meta name="twitter:description" content="%(desc)s">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' fill='%%23131110'/%%3E%%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%%23C9A961' stroke-width='2'/%%3E%%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%%23C9A961' text-anchor='middle'%%3EPK%%3C/text%%3E%%3C/svg%%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
+<link rel="stylesheet" href="/pk.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body data-route="%(route)s">
+<nav class="nav"></nav>
+%(body)s
+<footer></footer>
+<script src="/nav.js"></script>
+<script src="/pk.js"></script>
+<script src="/theme.js"></script>
+</body>
+</html>
+'''
+
+
+def frameworks_page():
+    rows = ''
+    order = [('funnel', 'The organizing concept'), ('dift', 'Prioritization'), ('profit', 'Business case'), ('gframe', 'Portfolio management'),
+             ('petrol', 'Feasibility'), ('higher', 'Systems thinking'), ('postatlab', 'Measurement'), ('fourd', 'Program delivery')]
+    for k, kick in order:
+        n, st, pr, tx, hr, lk = FW[k]
+        rows += ('<li><div><span class="k">%s</span><h3><a href="%s">%s</a></h3></div><div><p>%s</p><span class="pr">The problem: %s</span></div><a class="pk-link" href="%s">Open &rarr;</a></li>\n'
+                 % (kick, hr, n, tx.replace('&', '&amp;'), pr.rstrip('.').lower() if False else pr, hr))
+    body = f'''<main id="main">
+<header class="pk-page"><div class="wrap">
+  <p class="eyebrow">The Koobee Method</p>
+  <h1>Seven frameworks, <em>one way of working.</em></h1>
+  <p class="lede">The Koobee Method is the set of frameworks I built where the standard answer did not fit. Each came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. This page shows how they fit together. Each framework keeps its own page with the full detail.</p>
+  <nav class="pk-jump" aria-label="On this page"><a href="#how-they-fit">How they fit</a><a href="#frameworks">The frameworks</a><a href="#applications">Practical applications</a></nav>
+</div></header>
+
+<section class="pk-sec first pk-block" id="how-they-fit"><div class="wrap">
+  <div class="pk-head"><h2>How they fit together</h2>
+  <p class="lede">The Asymmetric Funnel is the centre. It is a stage-gate portfolio with a selection funnel that narrows from G0 to G2 into a WIP limit at G3, then a longer deployment funnel through G4 and G5. The other frameworks plug into the work around it: planning before the gate, deployment through the rollout, execution behind the neck. Choose a framework to see the problem it was built for.</p></div>
+  {method_map()}
+</div></section>
+
+<section class="pk-sec pk-block" id="frameworks"><div class="wrap">
+  <div class="pk-head"><h2>The original frameworks</h2>
+  <p class="lede">Seven original frameworks, with the Asymmetric Funnel as the idea that organizes them. Start with the problem you recognize.</p></div>
+  <ul class="pk-rows">
+{rows}  </ul>
+</div></section>
+
+<section class="pk-sec pk-block" id="applications"><div class="wrap">
+  <div class="pk-head"><h2>Practical applications</h2>
+  <p class="lede">What is documented today, and what is not.</p></div>
+  <ul class="pk-rows">
+    <li><div><span class="k">In production</span><h3>The G-Framework</h3></div><div><p>In production across 8 sites, applied in steel and tubular operations.</p></div><a class="pk-link" href="/frameworks/g-framework/">Open &rarr;</a></li>
+    <li><div><span class="k">Worked example</span><h3>DIFT Index</h3></div><div><p>The worked example on the DIFT page uses synthetic data to show how the method ranks downtime. It illustrates the structure and is not any company&rsquo;s actual performance.</p></div><a class="pk-link" href="/frameworks/dift-index/">Open &rarr;</a></li>
+    <li><div><span class="k">In progress</span><h3>PROFIT</h3></div><div><p>An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>.</p></div><a class="pk-link" href="/frameworks/profit/">Open &rarr;</a></li>
+  </ul>
+  <p class="pk-note">Client case studies are not published here. Where a page uses an illustrative example, it says so.</p>
+  <p style="margin-top:34px"><a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a></p>
+</div></section>
+</main>'''
+    return HEAD % dict(title='The Koobee Method: seven frameworks, one way of working',
+                       desc='The Koobee Method: seven original frameworks organized around the Asymmetric Funnel, each introduced through the operational problem it solves.',
+                       path='/frameworks/', site=SITE, route='frameworks', body=body)
+
+
+def hub_page():
+    def lst(items):
+        return '<div class="pk-cards">' + ''.join('<a href="%s"><b>%s</b><small>%s</small></a>' % i for i in items) + '</div>'
+    sensei = [('/lean-sensei/eight-wastes-and-flow/', '01 The Eight Wastes and Flow'), ('/lean-sensei/value-stream-mapping/', '02 Value Stream Mapping'),
+              ('/lean-sensei/5s-visual-management/', '03 5S and Visual Management'), ('/lean-sensei/standard-work/', '04 Standard Work'),
+              ('/lean-sensei/pull-kanban-and-heijunka/', '05 Pull, Kanban and Heijunka'), ('/lean-sensei/kaizen-and-sustainment/', '06 Kaizen and Sustainment'),
+              ('/lean-sensei/oee-ooe-and-teep/', '07 OEE, OOE and TEEP'), ('/lean-sensei/line-balancing/', '08 Line Balancing'),
+              ('/lean-sensei/jidoka/', '09 Jidoka'), ('/lean-sensei/jishuken/', '10 Jishuken'), ('/lean-sensei/theory-of-constraints/', '11 Theory of Constraints')]
+    games = [('/lean-games/lean-factory-floor/', '01 Lean Factory Floor', 'Run a plant and switch lean practices on and off'),
+             ('/lean-games/one-piece-flow/', '02 One-Piece Flow vs Batch', 'Predict the winner, then watch the line'),
+             ('/lean-games/smed-changeover/', '03 SMED Changeover', 'Plan a die change under a budget'),
+             ('/lean-games/jidoka-andon/', '04 Jidoka at the Andon', 'Stop the line when something is wrong'),
+             ('/lean-games/value-stream-map/', '05 Value Stream Map Builder', 'Draw the map, then calculate it'),
+             ('/lean-games/5s-workplace/', '06 5S Workplace Transformation', 'Sort, set in order and sustain')]
+    body = f'''<main id="main">
+<header class="pk-page"><div class="wrap">
+  <p class="eyebrow">Learning Hub</p>
+  <h1>Find it, learn it, <em>practise it.</em></h1>
+  <p class="lede">Everything I have published for people who run or improve operations in heavy industry, in one place. Read the courses, play the games against a clock, look up a term, and take the templates to your own floor. Nothing here is a sales funnel; the downloads are free.</p>
+  <nav class="pk-jump" aria-label="On this page"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#reference">Reference</a><a href="#brief">The Operating Brief</a></nav>
+</div></header>
+
+<section class="pk-sec first" id="learn"><div class="wrap">
+  <div class="pk-block"><p class="eyebrow">Learn</p>
+  <h2 style="margin-top:10px">Lean Sensei</h2>
+  <p>Eleven courses in Lean manufacturing, shop-floor flow systems and TPM, grounded in heavy industry. Every concept carries the engineering mechanics, the worked arithmetic and a Gemba challenge.</p>
+  {lst([(a, b, '') for a, b in sensei])}
+  <p style="margin-top:20px"><a class="pk-link" href="/lean-sensei/">All courses &rarr;</a></p></div>
+
+  <div class="pk-block"><h2>Industry Toolkits</h2>
+  <p>The tools strategy and operations consultants reach for, from Five Forces to OKRs: 99 frameworks across twelve areas, each explained with a diagram, the steps to run it and a worked example, with tools and worksheets where they exist.</p>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/consulting/">Open Industry Toolkits</a></p></div>
+
+  <div class="pk-block" id="publications"><h2>Articles and Publications</h2>
+  <p>Nothing is published here yet. One article is in progress: PROFIT, for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Until articles are live, new writing goes out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p></div>
+</div></section>
+
+<section class="pk-sec" id="practice"><div class="wrap">
+  <div class="pk-block"><p class="eyebrow">Practice</p>
+  <h2 style="margin-top:10px">Lean Games</h2>
+  <p>Six interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
+  {lst(games)}
+  <p style="margin-top:20px"><a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a></p></div>
+
+  <div class="pk-block" id="simulations"><h2>Interactive Simulations</h2>
+  <p>The Lean Games are simulations, and the Lean Sensei courses carry simulators and calculators of their own, such as the Theory of Constraints, Jidoka, line balancing, pull and kanban, and value stream mapping simulators. They sit inside the courses, next to the arithmetic they test.</p>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/lean-sensei/">Open the courses</a></p></div>
+
+  <div class="pk-block"><h2>Templates and Tools</h2>
+  <p>Free to download: a 5S audit workbook, an A3 problem-solving report, and the pair as a starter set.</p>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/library/templates/">Open Templates</a></p></div>
+</div></section>
+
+<section class="pk-sec" id="reference"><div class="wrap">
+  <div class="pk-block"><p class="eyebrow">Reference</p>
+  <h2 style="margin-top:10px">Look it up</h2>
+  {lst([('/library/glossary/', 'Glossary', 'Lean terms with our own diagrams and worked steps'), ('/library/qa/', 'Questions and Answers', 'Short answers to common questions, grouped by topic'), ('/consulting/', 'Industry Toolkits', 'Frameworks as reference, with diagrams and examples')])}</div>
+</div></section>
+
+<section class="pk-sec" id="brief-hub"><div class="wrap">
+  <div class="pk-block"><p class="eyebrow">Newsletter</p>
+  <h2 style="margin-top:10px" id="brief">The Operating Brief</h2>
+  <p>A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+  <p style="margin-top:16px"><a class="btn btn-solid" href="/#brief">Subscribe</a></p></div>
+</div></section>
+</main>'''
+    return HEAD % dict(title='Learning Hub: courses, games, templates and reference',
+                       desc='Lean Sensei courses, Lean Games, interactive simulations, templates, the glossary and Q&A, and The Operating Brief, in one place.',
+                       path='/learning-hub/', site=SITE, route='learning-hub', body=body)
+
+
+def write(path, s):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8').write(s)
+
+
+def main():
+    # home page: keep head, nav, footer and scripts; replace <main> ... </main> and the closing call-to-action bar
+    p = os.path.join(ROOT, 'index.html')
+    s = open(p, encoding='utf-8').read()
+    i = s.find('<main id="view-home">')
+    j = s.find('</main>') + len('</main>')
+    s = s[:i] + HOME_MAIN.rstrip('\n') + s[j:]
+    s = re.sub(r'<section class="crossbar">.*?</section>', '', s, count=1, flags=re.S)
+    for css in ('/pk.css',):
+        if css not in s:
+            s = s.replace('<link rel="stylesheet" href="/theme.css">', '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="/theme.css">' % css, 1)
+    if 'src="/pk.js"' not in s:
+        s = s.replace('<script src="/nav.js"></script>', '<script src="/nav.js"></script>\n<script src="/pk.js"></script>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    write(os.path.join(ROOT, 'frameworks', 'index.html'), frameworks_page())
+    write(os.path.join(ROOT, 'learning-hub', 'index.html'), hub_page())
+    print('home, /frameworks/, /learning-hub/ written')
+
+
+if __name__ == '__main__':
+    main()
