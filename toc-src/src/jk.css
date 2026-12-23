@@ -1,0 +1,59 @@
+/* Jishuken academy: studio, tools and forms. Works with the site light and dark looks: panels stay dark insets. */
+.jk-embed{margin:20px 0}
+.jk-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.jk-tab{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);color:var(--c-c5bdb2,#C5BDB2);font:inherit;font-size:.9rem;padding:8px 12px;cursor:pointer;border-radius:2px;min-height:40px}
+.jk-tab:hover{border-color:var(--accent,var(--c-c9a961,#C9A961))}
+.jk-tab.on,.jk-tab[aria-selected=true]{border-color:var(--accent-2,var(--c-d9b97a,#D9B97A));background:var(--c-241f17,#241f17);color:var(--c-f2ede6,#F2EDE6)}
+.jk-tab[disabled]{opacity:.45;cursor:not-allowed}
+.jk-tab:focus-visible,.jk-btns button:focus-visible{outline:2px solid var(--accent-2,var(--c-d9b97a,#D9B97A));outline-offset:2px}
+.jk-panel,.jk-studio{background:var(--c-14110f,#14110F);border:1px solid var(--c-3b352f,#3B352F);padding:16px;margin:12px 0;color:var(--c-e8e1d6,#E8E1D6)}
+.jk-panel p,.jk-studio p,.jk-panel li,.jk-studio li{color:var(--c-c5bdb2,#C5BDB2)}
+.jk-panel h3,.jk-panel h4,.jk-studio h3,.jk-studio h4{color:var(--c-f2ede6,#F2EDE6)}
+.jk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jk-btns .jd-btn.done{border-color:var(--c-6fb58a,#6FB58A);color:var(--c-9ad6b0,#9AD6B0)}
+.jk-env{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.jk-card{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);padding:12px;text-align:left;color:var(--c-c5bdb2,#C5BDB2);cursor:pointer;font:inherit}
+.jk-card:hover,.jk-card[aria-pressed=true]{border-color:var(--accent-2,var(--c-d9b97a,#D9B97A))}
+.jk-blurb{font-size:.88rem;color:var(--c-a79f94,#A79F94);margin:6px 0 0}
+.jk-head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;margin:0 0 10px}
+.jk-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.jk-kpis .cx-kpi{min-width:110px;flex:0 0 auto}
+.jk-metric{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);padding:10px}
+.jk-metric b{display:block;font-size:1.25rem;color:var(--c-f2ede6,#F2EDE6)}
+.jk-metric span{font-size:.8rem;color:var(--c-a79f94,#A79F94)}
+.jk-obs{display:grid;gap:10px;margin:12px 0}
+.jk-ob,.jk-hy,.jk-ev,.jk-ep,.jk-exp,.jk-cm,.jk-loss,.jk-req,.jk-rq,.jk-th{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);padding:10px 12px;margin:8px 0}
+.jk-ob p{margin:0 0 8px}
+.jk-tags{display:flex;gap:8px;flex-wrap:wrap}
+.jk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}
+.jk-row>*{flex:1 1 160px}
+.jk-input{width:100%}
+.jk-form label{display:block;font-size:.9rem;margin:10px 0 4px;color:var(--c-c5bdb2,#C5BDB2)}
+.jk-form input,.jk-form select,.jk-form textarea,.cx-f input,.cx-f select,.cx-f textarea{width:100%;font:inherit;background:var(--c-0f0d0b,#0F0D0B);color:var(--c-f2ede6,#F2EDE6);border:1px solid var(--c-4a433b,#4A433B);padding:8px;border-radius:2px;min-height:40px}
+.jk-form input:focus-visible,.jk-form select:focus-visible,.jk-form textarea:focus-visible,.cx-f input:focus-visible,.cx-f textarea:focus-visible,.cx-f select:focus-visible{outline:2px solid var(--accent-2,var(--c-d9b97a,#D9B97A));outline-offset:1px}
+.jk-cmp{width:100%;border-collapse:collapse;font-size:.9rem}
+.jk-cmp th,.jk-cmp td{border-bottom:1px solid var(--c-3b352f,#3B352F);padding:6px 8px;text-align:left}
+.jk-dis{opacity:.55}
+.jk-pred,.jk-ca,.jk-cb,.jk-ck,.jk-lab,.jk-mode{margin:6px 0}
+.jk-doclist{list-style:none;margin:10px 0;padding:0}
+.jk-doclist li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--c-3b352f,#3B352F);padding:8px 0}
+.jk-checks{margin:10px 0;padding-left:0;list-style:none}
+.jk-checks li{padding:3px 0}
+.jk-rows table{width:100%}
+.jk-link{color:var(--accent-2,var(--c-d9b97a,#D9B97A))}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jd-fb.ok::before{content:"✓ "}.jd-fb.bad::before{content:"✕ "}
+@media (max-width:640px){.jk-tab{flex:1 1 46%}.jk-row>*{flex-basis:100%}}
+@media print{.jk-tabs,.jk-btns,.jd-nav{display:none}.jk-panel,.jk-studio{background:#fff;color:#000;border:1px solid #000}}
+
+/* On the light look the studio and tool panels stay dark insets, like the other simulators. */
+:root[data-theme="light"] .jk-studio,:root[data-theme="light"] .jk-panel{--ink:#131110;--panel:#1B1917;--panel-2:#221F1D;--line:#2E2A27;--paper:#EFEBE4;--muted:#9A938B;--accent:#C9A961;--accent-2:#E0C786;--steel:#8A9AA0;--t1:#CFC8BE;--t2:#C9C5BE;--t3:#C5BDB2;--t4:#B5ADA3;--atext:#C9A961;color-scheme:dark;color:var(--paper);--c-c5bdb2:#c5bdb2;--c-c9c5be:#c9c5be;--c-b5ada3:#b5ada3;--c-b9b2a8:#b9b2a8;--c-7c766c:#7c766c;--c-6f695f:#6f695f;--c-3b352f:#3b352f;--c-4a443c:#4a443c;--c-1a1715:#1a1715;--c-221f1d:#221f1d;--c-221f1c:#221f1c;--c-171513:#171513;--c-15110e:#15110e;--c-2a1a16:#2a1a16;--c-241f17:#241f17;--c-3a3020:#3a3020;--c-2a2521:#2a2521;--c-9ad6b0:#9ad6b0;--c-9fd39f:#9fd39f;--c-f2b8a9:#f2b8a9;--c-f08a7c:#f08a7c;--c-e5c06a:#e5c06a;--c-d9a441:#d9a441;--c-e3b341:#e3b341;--c-e5604d:#e5604d;--c-e0705a:#e0705a;--c-6fb58a:#6fb58a;--c-5fb37c:#5fb37c;--c-6ba7d6:#6ba7d6;--c-6fb36f:#6fb36f;--c-9ccfa8:#9ccfa8;--c-e39a84:#e39a84;--c-6a5a33:#6a5a33;--c-2f4a38:#2f4a38;--c-5a2c22:#5a2c22;--c-241f1c:#241f1c;--c-16251c:#16251c;--c-201b13:#201b13;--c-5a4e36:#5a4e36;--c-5a5248:#5a5248;--c-45403a:#45403a;--c-6e7376:#6e7376;--c-7e766c:#7e766c;--c-857c71:#857c71;--c-6e5a2e:#6e5a2e;--c-46545a:#46545a;background:#1B1917;border-radius:4px}
+:root[data-theme="light"] .jk-studio,:root[data-theme="light"] .jk-panel{padding:16px}
+/* Studio and panels keep their dark palette in both looks (specificity beats the light theme's form rules). */
+:root:root .jk-studio .cx-kpi,:root:root .jk-panel .cx-kpi{background:var(--c-1a1715,#1A1715);border:1px solid var(--c-3b352f,#3B352F);color:#F2EDE6}
+:root:root .jk-studio .cx-kpi b,:root:root .jk-panel .cx-kpi b{color:#E0C786}
+:root:root .jk-studio .cx-kpi span,:root:root .jk-panel .cx-kpi span{color:#A79F94}
+:root:root .jk-studio .cx-f select,:root:root .jk-studio .cx-f input,:root:root .jk-studio .cx-f textarea,:root:root .jk-panel .cx-f select,:root:root .jk-panel .cx-f input,:root:root .jk-panel .cx-f textarea{background:#0F0D0B;color:#F2EDE6;border-color:#4A433B}
+:root:root .jk-studio .cx-f label,:root:root .jk-panel .cx-f label{color:#C5BDB2}
+:root:root .jk-studio .jd-btn,:root:root .jk-panel .jd-btn{background:#1A1715;color:#F2EDE6;border-color:#3B352F}
+:root:root .jk-studio .jd-btn.solid,:root:root .jk-panel .jd-btn.solid{background:linear-gradient(100deg,#B4915320,#D8BE7E 28%,#C9A961 72%,#A98C4D);color:#17120A}
