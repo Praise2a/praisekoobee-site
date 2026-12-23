@@ -18,7 +18,7 @@ FW = {
                   '/frameworks/post-at-lab/', 'POST AT LAB'),
     'profit': ('PROFIT', 'Strategy planning',
                'A business case that makes the decision maker hunt for the answer.',
-               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
+               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. Applied in all eight mills. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
                '/frameworks/profit/', 'PROFIT'),
     'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
                'Departments defending their own numbers instead of the plant as a system.',
