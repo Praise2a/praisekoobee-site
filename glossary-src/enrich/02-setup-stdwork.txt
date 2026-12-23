@@ -1,0 +1,175 @@
++ internal-setup-analysis
+detail: Internal setup is every changeover activity that can be done only while the machine is stopped, such as removing a die, fitting a new one and adjusting position. The term comes from Shigeo Shingo's SMED. Analysis lists each internal step with its time, so the team can see which ones must stay and which can be moved outside or shortened. After separating the external work, the internal time is the part that actually costs production.
+purpose: To identify the steps that stop the machine and to shorten that time.
+how: A changeover is observed or filmed, each step is timed and tagged internal or external, and the internal steps are ranked by duration.
+when: At the start of a setup reduction project and after each improvement round.
+apply: Film or observe a full changeover; List every step with its time; Tag each step internal or external; Total the internal time; Rank the steps; Look for ones to convert, combine, rearrange or simplify
+example: On a 400-tonne press, internal steps include unclamping the die, lifting it out, placing the new die, clamping and first-piece adjustment, which together take 62 minutes.
+formula: Internal setup time = Sum of the durations of the steps done with the machine stopped
+worked: Unclamp 8 min, remove die 10 min, place new die 12 min, clamp and align 18 min, first piece adjust 14 min. // Internal time = 8 + 10 + 12 + 18 + 14 = 62 min.
+benefits: Shows exactly how much stop time can be addressed and in what order.
+limits: Only as good as the observation. Safety steps must not be shortened.
+mistakes: Timing from memory; Counting preparation as internal because it has always been done during the stop; Skipping safety steps in the analysis
+rel: external-setup-analysis setup-conversion ecrs changeover-time smed
+play: smed
+ref: shingo
+
++ external-setup-analysis
+detail: External setup is changeover work that can be done while the machine is still running, such as fetching the next die, tools and material, pre-heating and preparing documents. In SMED, one of the first findings is that a large share of the work done during the stop is external in nature. Analysis lists these tasks, assigns them to a person or time before the stop, and checks that everything is ready before the machine is stopped.
+purpose: To move preparation out of the stop time.
+how: Tasks that do not need the machine stopped are listed, assigned and prepared in advance against a checklist.
+when: In the first stage of a setup reduction project and in standard changeover planning.
+apply: List the preparation tasks; Mark those that can be done while running; Assign an owner and a time; Make a checklist and staging area; Check readiness before the stop; Check after the changeover for missing items
+example: Before a die change on a stamping press, the next die, bolts, gauges and the first-piece check sheet are staged at the press while the previous lot is running.
+benefits: Quick gain with little investment.
+limits: Depends on the run schedule and on a person being free. It does not reduce the internal work.
+mistakes: Starting the stop before the cart is ready; Moving tasks outside without a checklist; Leaving tools to be searched for
+rel: internal-setup-analysis setup-conversion setup-standardization smed
+play: smed
+ref: shingo
+
++ setup-conversion
+detail: Setup conversion is turning internal setup steps into external ones by changing how the work is done, so that it can be completed while the machine runs. It is the second stage of SMED. Examples are pre-heating a die on a stand, preassembling a tooling set, and fixing a jig so that adjustments are made off the machine. It needs design thinking and sometimes small purchases, which is why it comes after the free gains from external preparation.
+purpose: To cut machine stop time by changing the method of work.
+how: Each internal step is asked whether the machine really needs to be stopped. Where a change in tooling, fixtures or method removes the need, the step is moved outside.
+when: After external preparation is in place and internal time is still high.
+apply: Take the internal steps in order of time; Ask what is needed to do each outside; Test the change on a trial; Update the standard; Record the time saved
+example: A mould shop preheats the next mould on a stand beside the machine, which removes a 20 minute wait for the mould to reach temperature from the stop time.
+benefits: Large cuts in stop time that do not need faster work.
+limits: May need tooling changes or investment. Safety features must be kept.
+mistakes: Converting a step that is needed with the machine stopped for safety; Making a change without testing the result; Not updating the standard
+rel: internal-setup-analysis external-setup-analysis ecrs changeover-time
+play: smed
+ref: shingo
+
++ ecrs
+detail: ECRS stands for Eliminate, Combine, Rearrange and Simplify. It is a question sequence used in method and setup improvement: first ask whether a step can be dropped, then whether it can be combined with another, then whether the order can be changed, and last how to make the remaining step easier. The order matters because eliminating a step saves more than simplifying it. It is widely used in industrial engineering and in SMED work, though it is not a Toyota original.
+purpose: To work through improvement options in the order that saves most.
+how: Each step in a process is put through the four questions in order.
+when: When reviewing a changeover, an operator sequence or a process flow.
+apply: List the steps; Ask if the step is needed; Ask if it can be combined; Ask if the order can change; Ask how to simplify; Test the new method
+example: In a die change, a team removes a separate alignment check by using locating pins, combines two tightening operations with a multi-bolt clamp, and moves the gauge fetch to before the stop.
+benefits: A simple prompt that is easy to teach.
+limits: It does not find the improvement itself. Any change still needs trial.
+mistakes: Going straight to simplify; Combining steps that need different skills; Dropping a safety or quality check
+rel: setup-conversion internal-setup-analysis work-element-analysis
+play: smed
+note: ECRS comes from industrial engineering and method study; it is used in lean but did not originate at Toyota.
+
++ setup-standardization
+detail: Standardising a setup means writing down the best known sequence, roles, tools and timing for a changeover and using it every time. A standard setup has the steps in order, who does what, what is ready before the stop, the checks at the end and the target time. It is reviewed against actual times, and updated when a better way is found, so the gain is kept.
+purpose: To keep the shorter changeover and make it repeatable by any trained team.
+how: The agreed method is documented on a sheet or board, taught, and each changeover is timed against it.
+when: After setup improvements are tested and the team agrees the method.
+apply: Write the step sequence; Assign roles; List tools and parts by station; Add safety and quality checks; Train the team; Time each changeover; Review deviations
+example: A packaging line changes format with a two-person standard that shows the sequence on a board at the machine and a 25 minute target.
+benefits: Consistent times and fewer errors.
+limits: Needs checking and a way to update the standard. A standard that is not followed has no value.
+mistakes: Writing the standard but not training; Ignoring deviations; Letting the standard fall behind improvements
+rel: setup-conversion changeover-observation-sheets sops
+play: smed
+ref: shingo
+
++ changeover-time
+detail: Changeover time is measured from the last good piece of the previous product to the first good piece of the next product at normal rate. This definition includes the adjustment and the settling-in after restart, not only the mechanical swap. The shorter definition, to the first piece, understates the loss. Changeover time is tracked for each product pair, since it often differs a lot.
+purpose: To measure the true time lost to product changes.
+how: A stopwatch or machine data records the time of the last good piece and the first good piece at rate.
+when: In scheduling, setup reduction and calculating batch size.
+apply: Define start and end; Record each changeover; Separate by product pair; Calculate the average and range; Show the split into internal and external; Set the target
+example: A coating line changes colour from 14:05, last good panel, to 14:53, first good panel at line speed.
+formula: Changeover time = Time of first good piece at rate - Time of last good piece of the previous run
+worked: Last good panel at 14:05, first good panel at normal speed at 14:53. // Changeover = 48 min.
+benefits: Gives a single clear figure to improve and to use in planning.
+limits: Needs agreement on what good at rate means. Averages hide the range.
+mistakes: Stopping the clock when the machine restarts; Mixing planned and unplanned stops; Using one average for all products
+rel: internal-setup-analysis epei level-loading smed
+play: smed
+ref: shingo
+
++ changeover-observation-sheets
+detail: A changeover observation sheet records each step of a changeover as it happens, with start and finish times, who did it, and whether it was done with the machine stopped or running. It is the working document of SMED analysis, and can be paired with video. Done properly it gives a factual picture of how the changeover is actually done, which usually differs from the written procedure.
+purpose: To collect the facts for the analysis.
+how: An observer times every step and records it in sequence, including waiting and walking.
+when: At the start of a setup reduction project and when checking progress.
+apply: Prepare the sheet with columns for step, start, end, person and type; Brief the team; Observe at least one full changeover; Record waiting and searching; Review with the team
+example: An observer on a pipe mill roll change records 34 steps, of which 9 were walking or searching for tools.
+benefits: Facts in place of opinion and a base for ranking the work.
+limits: Needs a trained observer and the team's agreement to be observed.
+mistakes: Filling the sheet afterwards; Leaving out waiting time; Observing only the best crew
+rel: internal-setup-analysis external-setup-analysis setup-standardization
+play: smed
+ref: shingo
+
++ combination-table
+detail: The standardized work combination table shows, for each work element, the manual time, the machine time and the walking time, on a time scale, so the operator's work and the machine cycles can be combined into one sequence. It is used to see whether the operator can complete all work within takt time and where waiting occurs. It is one of the three standardized work documents used at Toyota with the production capacity sheet and the work chart.
+purpose: To show how manual work, machine work and walking fit within the takt time.
+how: Elements are listed with their times and drawn as bars against time, with a line for takt time.
+when: When setting or revising an operator's work sequence, and when balancing a cell.
+apply: List the work elements in sequence; Time manual, machine and walk for each; Draw the bars on a time scale; Mark takt time; Look for waiting and overload; Change the sequence or the element split
+example: An operator loads a lathe by hand for 8 s, the machine runs 40 s while the operator loads two other machines, and the total manual and walk time of 52 s is compared with a takt of 60 s.
+formula: Operator cycle = Sum of manual times + Sum of walking times + Any waiting // Compare with takt time
+worked: Manual 38 s, walking 14 s, waiting 3 s. // Operator cycle = 38 + 14 + 3 = 55 s against a takt of 60 s, leaving 5 s of margin.
+benefits: A clear picture of the operator and machine timing.
+limits: Needs accurate time observations and a stable work method.
+mistakes: Using estimated times; Ignoring walk time; Drawing the table once and never updating it
+rel: standardized-work-chart production-capacity-sheet takt-time operator-machine-charts
+learn: std
+ref: lexicon
+
++ standardized-work-chart
+detail: The standardized work chart is a layout drawing of the work area showing the path of the operator, the sequence of work, the quality check points, the safety points and the standard work in process. It is displayed at the station. It gives a supervisor a way to compare actual work with the standard at a glance, and gives a new operator a picture of the job.
+purpose: To show the standard sequence and layout of work at the station.
+how: The layout of machines and the operator's route are drawn, with numbered steps, check points and the position of standard stock.
+when: When a work sequence is established and displayed at the station.
+apply: Draw the layout to scale; Mark each step in order; Show the route; Mark quality and safety points; Show the standard stock; Show cycle and takt time; Post it and keep it current
+example: A weld cell chart shows a route through 4 stations, a quality check for weld height at step 3 and a safety point at the clamp.
+benefits: Quick visual reference for the standard.
+limits: Out of date charts mislead. Needs the combination table to show time.
+mistakes: Posting a chart no one follows; Not showing quality and safety points; Letting it become out of date
+rel: combination-table production-capacity-sheet standard-wip job-instruction-breakdown-sheet
+learn: std
+ref: lexicon
+
++ production-capacity-sheet
+detail: The production capacity sheet calculates the capacity of each machine or process in a flow from its cycle time, its changeover and its tool change time. It is used to find the process with the lowest capacity, and to check against takt time. Tool change time is spread over the pieces made between tool changes, so that the true time per piece includes it.
+purpose: To calculate and compare the real capacity of each process.
+how: For each process, machine time, manual time, and tool change time per piece are summed and the available time is divided by it.
+when: When designing a line or cell, and when investigating a shortfall.
+apply: List the processes; Record manual and machine cycle times; Record tool change time and the pieces between changes; Compute time per piece; Compute capacity per shift; Compare with demand
+formula: Time per piece = Cycle time + Tool change time / Pieces per tool change // Capacity per shift = Operating time per shift / Time per piece
+worked: Cycle time 45 s, tool change 300 s every 500 pieces, operating time 27,000 s. // Time per piece = 45 + 300 / 500 = 45.6 s. Capacity = 27,000 / 45.6 = 592 pieces per shift.
+example: A machining operation with a 45 s cycle and a 5 minute insert change every 500 pieces has a capacity of 592 pieces per shift, below a demand of 600.
+benefits: Shows which process limits output and by how much.
+limits: Relies on correct times and on tool life figures that may vary.
+mistakes: Leaving out tool change time; Using the best observed cycle time; Not updating after changes
+rel: combination-table standardized-work-chart bottleneck-analysis takt-time
+learn: std
+ref: lexicon
+
++ standard-wip
+detail: Standard work-in-process is the smallest quantity of parts, including those in the machines, that the operator needs so that the work can be repeated in the same sequence every cycle. It does not mean extra stock. In a cell where the operator moves against the flow, parts need to be held between processes. Where the path follows the flow, it can be only the parts in the machines. It is shown on the standardized work chart.
+purpose: To keep the sequence of work repeatable with the least stock.
+how: The sequence of work is reviewed to find the parts that must be present at each point for the next cycle to start.
+when: When the standard sequence and cell layout are set.
+apply: Write the work sequence; Mark where parts must be held; Count the minimum; Show it on the chart; Mark the locations; Check each cycle
+example: A four-machine cell where the operator follows the flow has one part in each machine, and the standard WIP is four pieces.
+benefits: Low WIP and a clear definition of normal.
+limits: The number depends on layout and work direction. It does not fix an unbalanced line.
+mistakes: Adding stock to cover instability; Not marking the locations; Counting finished stock as standard WIP
+rel: standardized-work-chart wip-control combination-table work-sequence-analysis
+learn: std
+ref: lexicon
+
++ job-instruction-breakdown-sheet
+detail: The job instruction breakdown sheet comes from TWI Job Instruction. It breaks a job into important steps, and for each step lists the key points, which are what make or break the job, cover safety, or make the work easier, and the reason for each key point. It is the document used by a trainer to teach the job using the four step method: prepare, present, try out and follow up.
+purpose: To teach a job quickly and correctly by writing down the steps, key points and reasons.
+how: The job is observed and written as steps. Key points are added where a step could be done wrongly or where there is a trick.
+when: When training a new operator and when documenting a standard method.
+apply: List the important steps; Add key points for each; Add a reason for each key point; Check with an expert operator; Use it in the four-step training; Revise when the method changes
+example: For a flange bolting job, steps include seating the gasket, tightening in star sequence and checking torque, each with key points and reasons.
+benefits: Consistent training and a record of the best known method.
+limits: Quality depends on who writes it. Needs refreshing as the method changes.
+mistakes: Listing every motion as a step; Leaving out reasons; Writing it at a desk without watching the job
+rel: twi-job-instruction sops standardized-work-chart
+learn: std
+ref: twi
