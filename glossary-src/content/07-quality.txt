@@ -36,7 +36,7 @@ play: andon
 ref: shingozqc lexicon lex:poka-yoke
 
 ## built-in-quality | Built-in Quality | 95 | 7 | Principle | 15
-alt: Quality built in; Build quality in; Tsukurikomi
+alt: Quality built in; Build quality in; Tsukurikomi; Building in Quality
 short: The principle that quality is created in the process by design, standards and immediate response to problems, instead of being inspected in afterwards.
 detail: Built-in quality is part of the Toyota Way and the House of TPS. It relies on stable processes, standard work, poka-yoke, jidoka and quick response to problems. Each process is responsible for the quality of its output and does not pass defects on. Final inspection is a check on the system, not the main control.
 purpose: To prevent defects at the source.
@@ -180,7 +180,7 @@ rel: five-whys fishbone is-is-not root-cause-verification a3-problem-solving
 ref: tague sobek
 
 ## quality-control-circles | Quality Control Circles | 105 | 7 | Practice | 11
-alt: QC circles; Quality circles; QCC
+alt: QC circles; Quality circles; QCC; Quality Control Circle
 short: Small voluntary groups of workers from the same area who meet regularly to find and solve quality and work problems.
 detail: QC circles grew in Japan after the 1950s with the support of JUSE and Kaoru Ishikawa. A circle selects a theme, uses basic quality tools, presents results to management and implements the solution. They are a participation method more than a technique.
 purpose: To use people's knowledge for improvement.

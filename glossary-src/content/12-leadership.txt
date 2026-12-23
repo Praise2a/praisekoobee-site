@@ -273,7 +273,7 @@ rel: hoshin-kanri perfection lean-thinking
 ref: lexicon lex:true-north
 
 ## lean-promotion-office | Lean Promotion Office | 282 | 12 | Management System | 15
-alt: LPO; Lean office; Operations excellence office
+alt: LPO; Lean office; Operations excellence office; Kaizen Promotion Office
 short: A small group that supports lean deployment by training, coaching and coordinating, without taking ownership of improvement from the line.
 detail: Toyota and others use a promotion office to support. The line owns improvement; the office helps.
 purpose: To support.
@@ -288,7 +288,7 @@ rel: improvement-governance lean-coaching lean-transformation
 ref: liker
 
 ## group-leader | Group Leader | 283 | 12 | Manufacturing Concept | 12
-alt: 
+alt: Group Leaders
 short: A Toyota shop-floor leadership role above the team leader, responsible for a group of teams and for problem solving and development.
 detail: At Toyota, team members work in teams led by team leaders, and several teams form a group under a group leader. The group leader supports team leaders and responds to andon, handling larger problems.
 purpose: To support teams.

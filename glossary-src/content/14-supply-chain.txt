@@ -1,5 +1,5 @@
 ## milk-runs | Milk Runs | 62,215 | 14 | Technique | 4
-alt: Milk-run delivery; Routed pickup
+alt: Milk-run delivery; Routed pickup; Milk Run
 short: A scheduled route in which a vehicle collects or delivers small quantities from or to several points in a fixed cycle.
 detail: The name comes from dairy collection. In lean logistics, one truck picks up from several suppliers or delivers to several lines on a set route and timetable, instead of each supplier sending a full truck. Internal milk runs by tuggers serve line locations. Frequency and fixed timing allow small batches and low inventory.
 purpose: To enable frequent small deliveries at reasonable cost.
@@ -181,7 +181,7 @@ rel: supplier-development on-time-delivery fpy
 ref: liker
 
 ## material-handling-optimization | Material Handling Optimization | 226 | 14 | Practice | 3
-alt: Material handling improvement
+alt: Material handling improvement; Material Handling; Waterspider
 short: Reducing the number, distance and effort of moves of material and choosing suitable equipment and containers.
 detail: Steps include removing moves, shortening distances, using gravity, and standard containers and carts.
 purpose: To cut handling.

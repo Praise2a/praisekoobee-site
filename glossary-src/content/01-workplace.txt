@@ -1,5 +1,5 @@
 ## 5s | 5S | 1 | 1 | Method | 6
-alt: Five S; Seiri, Seiton, Seiso, Seiketsu, Shitsuke; Sort, Set in order, Shine, Standardize, Sustain
+alt: Five S; Seiri, Seiton, Seiso, Seiketsu, Shitsuke; Sort, Set in order, Shine, Standardize, Sustain; Five Ss
 jp: seiri, seiton, seiso, seiketsu, shitsuke | the five steps of workplace organization
 short: A five-step method for keeping a workplace sorted, laid out, clean, standardized and disciplined, so that problems show up and work starts without searching.
 detail: 5S takes its name from five Japanese words that are usually translated as Sort, Set in order, Shine, Standardize and Sustain. Sort removes what is not needed in the area. Set in order gives every remaining item a defined place, sized and located by how often it is used. Shine means cleaning as inspection: leaks, wear and missing parts are found while wiping. Standardize captures the first three steps in rules, pictures and checklists. Sustain is the habit and audit routine that stops the area drifting back. The English words are one common translation, and some sites use different wording for the same five ideas.
@@ -241,7 +241,7 @@ ref: liker lexicon lex:obeya
 note: Entries 14 (Obeya Rooms) and 181 (Obeya Management) are one concept: the room, and the way it is used to manage.
 
 ## visual-kpi-dashboards | Visual KPI Dashboards | 15 | 1 | Tool | 13,12
-alt: KPI dashboard; Performance dashboard; Management dashboard
+alt: KPI dashboard; Performance dashboard; Management dashboard; Dashboard
 short: A display of the few key performance indicators for an area, shown against target with a clear signal of whether they are on track.
 detail: A visual KPI dashboard presents measures such as safety, quality, delivery, cost and people in a layout that can be read at a glance. It can be a printed board updated by hand, a screen fed from a system, or a combination. Good dashboards show target and actual, indicate trend, and mark deviations with a clear colour or symbol. The best ones are built from measures the team controls and are updated at the pace of the decisions they support.
 purpose: To give teams and leaders the same picture of performance and prompt timely action on gaps.

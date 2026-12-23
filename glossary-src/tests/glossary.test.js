@@ -66,7 +66,7 @@ await p.goto(base+'/library/glossary/#/?saved=1'); await p.waitForSelector('.gl-
 await ctx.grantPermissions(['clipboard-read','clipboard-write']);
 await p.goto(base+'/library/glossary/#/term/kanban'); await p.waitForSelector('#gl-copy'); await p.click('#gl-copy'); const clip=await p.evaluate(()=>navigator.clipboard.readText()); ok(/^Kanban: /.test(clip),'copy definition');
 // every detail page renders (sample all quickly via evaluate)
-let bad=[]; for(const c of D.c){ await p.goto(base+'/library/glossary/#/term/'+c.id); await p.waitForSelector('.gl-term h1'); const t=await p.textContent('.gl-term h1'); if(t!==c.n) bad.push(c.id); const n=await p.locator('.gl-term h2').count(); if(n<9) bad.push(c.id+':sections'); }
+let bad=[]; for(const c of D.c){ await p.goto(base+'/library/glossary/#/term/'+c.id); await p.waitForSelector('.gl-term h1'); const t=await p.textContent('.gl-term h1'); if(t!==c.n) bad.push(c.id); const n=await p.locator('.gl-term h2').count(); if(n<(c.cls==='Historical Term'?3:9)) bad.push(c.id+':sections'); }
 ok(bad.length===0,'all term pages render with required sections ('+bad.slice(0,5).join(',')+')');
 // I keyboard and focus
 await p.goto(base+'/library/glossary/'); await p.waitForSelector('.gl-row'); await p.focus('#gl-q'); await p.keyboard.press('Tab'); const f=await p.evaluate(()=>document.activeElement.id||document.activeElement.tagName); ok(!!f,'keyboard focus moves');
@@ -96,7 +96,6 @@ await p.goto(base+'/library/glossary/#/term/danaher-business-system'); await p.w
 await p.goto(base+'/library/glossary/'); await p.waitForSelector('.gl-row, .gl-card');
 const opts=await p.$$eval('#gl-cls option',a=>a.map(o=>o.value).filter(Boolean));
 for(const o of opts){ await p.goto(base+'/library/glossary/#/?cls='+encodeURIComponent(o)+'&v=az'); await p.waitForTimeout(150); ok(await p.locator('.gl-row').count()>0,'classification "'+o+'" lists entries'); }
-ok(!opts.includes('Historical Term'),'no empty classification offered');
 // light theme
 await p.goto(base+'/library/glossary/?theme=light'); await p.waitForSelector('.gl-row'); ok((await p.evaluate(()=>document.documentElement.getAttribute('data-theme')))==='light','light theme applies');
 ok(errs.filter(e=>!/fonts|favicon|net::|Failed to load resource/.test(e)).length===0,'no console errors: '+errs.slice(0,3).join(' || '));

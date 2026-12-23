@@ -1,5 +1,5 @@
 ## eight-wastes | Eight Wastes | 16 | 2 | Framework | 11
-alt: TIMWOODS; Seven wastes plus unused talent; 7 wastes; Eight deadly wastes
+alt: TIMWOODS; Seven wastes plus unused talent; 7 wastes; Eight deadly wastes; Seven Wastes
 short: Eight categories of waste in a process: transportation, inventory, motion, waiting, overproduction, overprocessing, defects and unused talent.
 detail: Taiichi Ohno described seven types of waste in the Toyota Production System: overproduction, waiting, transportation, overprocessing, inventory, motion and defects. Many lean teachers add an eighth, unused employee creativity or skill. The TIMWOODS mnemonic (Transportation, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects, Skills) is a later teaching aid and is not Toyota terminology. Ohno treated overproduction as the root waste because it creates the others. The list helps people see activities that consume resources and add nothing the customer would pay for.
 purpose: To give teams common words for what to look for and remove when they study a process.
@@ -68,7 +68,7 @@ ref: liker lexicon lex:genchi-genbutsu
 note: The Japanese term is written 現地現物 and is translated here as go and see. Praise should have a native speaker confirm the characters if the page is used for training material.
 
 ## value-stream-mapping | Value Stream Mapping | 20 | 2 | Method | 3
-alt: VSM; Material and information flow mapping
+alt: VSM; Material and information flow mapping; Current-State Map; Future-State Map; Ideal-State Map
 short: A method of drawing the flow of material and information for a product family from customer to supplier, with times, inventories and processes, to find waste and design a better flow.
 detail: Value stream mapping, as taught by Rother and Shook in Learning to See, uses a simple set of icons to draw the current state of a product family. The map shows processes with cycle time, changeover time, uptime and operators, inventory between processes, and the information that schedules production. A timeline at the bottom compares total lead time with value-added time. The team then draws a future state that applies lean principles such as takt time, flow, pull and leveling, and plans the steps needed to reach it. The method is a means to see the whole flow, not only single processes.
 purpose: To see the entire flow, find where delay and inventory build up, and agree a future state and plan.

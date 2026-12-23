@@ -78,7 +78,7 @@ def main():
         if c.get('worked'): d['worked']=c['worked'].replace(' // ','\n')
         if c.get('note'): d['note']=c['note']
         d['refs']=[refobj(k) for k in c.get('ref','').split()]
-        if c.get('org'): pass
+        if c.get('org') or c['cls']=='Historical Term': pass
         elif len(c.get('detail',''))<200 or len(c.get('benefits',''))+len(c.get('limits',''))<50 or len(c.get('example',''))<60 or len(c.get('how',''))<40 or len(c.get('purpose',''))<30 or not c.get('apply'): d['brief']=True
         det.setdefault(c['cat'],{})[c['id']]=d
     num2c={}

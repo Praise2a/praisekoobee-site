@@ -329,7 +329,7 @@ rel: hansei pdca rapid-learning-cycles organizational-learning
 ref: rother liker
 
 ## kaikaku | Kaikaku | 339 | 11 | Principle | 15
-alt: Radical improvement; Breakthrough improvement
+alt: Radical improvement; Breakthrough improvement; Kakushin
 jp: kaikaku | reform, radical change
 short: A radical change in a process, layout or system, usually made in a short time and with significant investment or effort.
 detail: Kaikaku is contrasted with kaizen. It may be a new layout, a new technology or a new product line. The Lean Lexicon notes the term is used for breakthrough improvement. Each kaikaku needs kaizen afterwards to refine it.

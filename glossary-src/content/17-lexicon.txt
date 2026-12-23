@@ -1,0 +1,475 @@
+## change-agent | Change Agent | - | 12 | Practice | -
+short: The leader of a lean conversion who has the will to start fundamental change and make it stick.
+detail: A change agent is the person who drives a lean conversion. The Lean Lexicon says this person often comes from outside the organization and does not need deep lean knowledge at the start; the knowledge can come from a lean expert, but the change agent must have the will to see that it is applied and becomes the normal way of working.
+purpose: To make sure someone owns the change and keeps pressure on it long enough to become habit, instead of leaving lean as a set of projects.
+how: The change agent sets direction, picks the first value streams or areas, brings in teaching (a sensei or internal experts), removes obstacles and checks that new methods are used after the event, not only during it.
+when: At the start of a lean conversion, and any time improvements keep slipping back because nobody owns the follow-up.
+apply: Name one accountable leader with authority over the area; agree the first target and the review rhythm; bring in a lean expert to teach; go to the work weekly to check that new standards are used; escalate blockers the same day
+example: In a pipe mill, the plant manager takes the role for the finishing line, asks a lean coach to teach the team, and visits the line each Monday to check whether the new changeover standard is being followed.
+benefits: Gives the conversion an owner, keeps follow-up regular, and separates the push for change from the technical teaching.
+limits: One person cannot change a culture alone. If the change agent leaves or loses support, the effort can stall.
+mistakes: Treating lean as a staff project with no line ownership; choosing someone with knowledge but no authority or drive; stopping the follow-up after the first events
+rel: sensei lean-transformation lean-leadership-development lean-promotion-office
+learn: kaizen
+ref: lexicon4
+
+## design-in | Design-In | - | 15 | Practice | -
+short: A customer and supplier design a component and its manufacturing process together, instead of the supplier simply building to a finished drawing.
+detail: In design-in, the customer sets cost and performance targets (sometimes called an envelope) and the supplier does the detailed design of the component and its manufacturing process, including tooling, layout and quality methods. The Lean Lexicon says the supplier often places a resident engineer at the customer so the part works properly with the finished product at the lowest total cost. It contrasts with work-to-print, where the supplier is handed a complete design and told to tool and produce it.
+purpose: To lower total cost and avoid late redesign by using the supplier's process knowledge while the product is still being designed.
+how: The customer states targets for cost, performance and interfaces. The supplier proposes designs that suit its process. Engineers meet often and settle trade-offs early.
+when: For components where the supplier's process strongly affects cost, quality or fit, and where the relationship is long term.
+apply: Share targets and the envelope early; name a resident engineer; agree how design changes are decided; review manufacturability at each design stage; fix cost targets jointly
+example: A pipe fitting supplier works with an automotive customer on a bracket, proposing a stamped design that its presses make cheaply, while the customer confirms fit on the vehicle.
+benefits: Earlier cost and manufacturability fixes, fewer late changes, and shared learning between companies.
+limits: Needs trust, open cost discussion and a stable relationship. It is harder when the customer changes targets often.
+mistakes: Calling it design-in while still sending a finished drawing; sharing targets but not cost data; changing the envelope late without telling the supplier
+rel: resident-engineer supplier-development concurrent-engineering target-costing
+ref: lexicon4
+
+## efficiency | Efficiency | - | 13 | Principle | -
+alt: Apparent Efficiency vs. True Efficiency; Total Efficiency vs. Local Efficiency
+short: Meeting exact customer requirements with the least resources. Lean separates true efficiency from apparent efficiency and total efficiency from local efficiency.
+detail: The Lean Lexicon defines efficiency as meeting exact customer requirements with the minimum amount of resources. It repeats Taiichi Ohno's example: if ten people make 100 units a day and improvements raise output to 120, efficiency has apparently risen by 20 percent, but that is true only if demand also rises by 20 percent. If demand stays at 100, the extra 20 units are overproduction and the gain is not real. The Lexicon also notes that Toyota distinguishes total efficiency, the performance of a whole process or value stream, from local efficiency, the performance of one step, and prefers total efficiency.
+purpose: To stop teams from improving a machine or step in a way that makes the whole flow worse or builds stock nobody ordered.
+how: Compare output to what the customer actually needs, not to what the machine can make. Judge a change by its effect on the whole value stream.
+when: When a project reports higher utilization or output at one step, or when a team is rewarded for machine utilization.
+apply: Write down customer demand per shift; compare output to demand; check what happens to stock and lead time upstream and downstream; count a gain only if the whole flow improves; review the measures that reward local output
+example: A press runs 20 percent faster and its operators are praised, but the downstream weld cell needs the same quantity as before; the press now builds a pile of parts and lead time grows.
+formula: Apparent efficiency gain = (New output - Old output) / Old output. True gain applies only to the part of the output that demand requires. // Units are percent.
+worked: Old output 100 per day, new output 120 per day, demand 100 per day. Apparent gain = (120 - 100) / 100 = 20 percent. Output needed = 100, so true gain in useful output = 0 percent. The extra 20 units are overproduction.
+benefits: Keeps improvement tied to customer demand and flow, and exposes hidden stock.
+limits: Needs a clear view of real demand. A short dip in demand can make a good change look useless.
+mistakes: Rewarding utilization of single machines; counting extra output as savings; looking at one step without the value stream
+rel: overproduction value-stream labor-productivity capacity-utilization lean-thinking
+learn: waste
+ref: lexicon4 ohno
+
+## fulfillment-stream | Fulfillment Stream | - | 14 | Manufacturing Concept | -
+short: A supply chain run on lean principles so that it flows to customer demand like a stream instead of a chain of separate links.
+detail: The Lean Lexicon describes a lean fulfillment stream as a supply chain that flows collaboratively and smoothly, with suppliers and producers focused on cutting lead time by removing nonvalue-creating activity. It relies on process discipline, lower inventory and first-time quality, and everything in it is triggered by pull from the customer. The Lexicon credits the description to Martichenko and Von Grabe (2008).
+purpose: To deliver the highest value to the customer at the lowest total cost to everyone involved.
+how: Companies along the chain share demand information, shorten and level deliveries, cut stock between them and fix quality at the source, so that material moves at the pace of the end customer.
+when: When lead times, stock and expediting between companies are the main problem, not only inside one plant.
+apply: Map the flow from raw material to customer; share real demand signals up the chain; level and shorten deliveries; reduce stock between partners; agree quality checks at the source; review total cost, not each company's cost
+example: A pipe maker, a coating shop and a distributor share weekly consumption data, move to smaller frequent deliveries and cut the stock held at each stage.
+benefits: Shorter total lead time and less stock and expediting across the whole chain.
+limits: Depends on trust and data sharing between independent companies.
+mistakes: Optimizing one company's cost at the others' expense; sharing forecasts instead of actual consumption; changing delivery frequency without fixing quality
+rel: lean-logistics milk-runs supplier-development logistics-flow-mapping value-stream
+learn: pull
+ref: lexicon4
+
+## gemba | Gemba | - | 2 | Manufacturing Concept | -
+alt: Genba; Actual place
+short: The Japanese word for the actual place where value-creating work happens, often the shop floor.
+jp: Gemba | actual place
+detail: The Lean Lexicon explains gemba (also spelled genba) as Japanese for "actual place", used for the shop floor or any place where value-creating work occurs. It stresses that real improvement needs a shop-floor focus based on direct observation of current conditions. For example, standardized work for a machine operator cannot be written at a desk in an engineering office; it has to be defined and revised at the gemba.
+purpose: To keep decisions tied to what actually happens in the work, not to reports or assumptions.
+how: Go to the place, watch the work, talk to the people doing it and measure on the spot before deciding.
+when: Before writing a standard, choosing a countermeasure, or judging a problem someone has reported second-hand.
+apply: Go to the place at the time the work happens; watch before asking; talk with the operator about what gets in the way; record what you saw in numbers and short notes; return later to check the change
+example: A planner investigating late orders stands at the pipe finishing line for a shift and sees that pallets wait for a forklift, a cause the schedule data did not show.
+benefits: Facts replace opinion; people at the work are heard; changes fit the real conditions.
+limits: Observation takes time and can be biased by what you expect to see.
+mistakes: Visiting without watching the actual work; using the visit to inspect people rather than learn; forgetting to follow up
+rel: gemba-walks genchi-genbutsu gemba-management gemba-coaching
+learn: kaizen
+ref: lexicon4
+
+## inspection | Inspection | - | 7 | Practice | -
+alt: Quality Assurance
+short: Checking product quality. Mass production uses specialist inspectors after the process; lean builds checking into the work and stops to fix causes.
+detail: The Lean Lexicon describes inspection in mass production as checking products by specialized inspectors outside the process that makes them. Lean producers instead give quality assurance to operators and error-proofing devices inside the process so problems are found at the source. Rather than passing defects to later steps to be found and reworked, the process is stopped, the cause is found and corrective action is taken.
+purpose: To find defects where they are made so that causes are fixed and defective work does not travel on.
+how: Move checks to the operator and to devices at the step, use error-proofing, and stop the process when something is wrong.
+when: Whenever quality is being checked mainly by a separate inspection step at the end.
+apply: List where defects are found today versus where they are made; move simple checks to the operator; add error-proofing at the step; define a stop rule; track defects by step of origin
+example: A weld cell used to send parts to final inspection; the operator now gauges each weld at the station and the line stops when a gauge fails.
+benefits: Faster feedback, less rework and scrap, and less inspection handling.
+limits: Some checks still need specialized equipment or independent verification, especially where safety or regulation requires it.
+mistakes: Moving the check without teaching operators the standard; keeping final inspection to catch what the process lets through; not stopping when the check fails
+rel: jidoka poka-yoke source-inspection self-inspection built-in-quality
+learn: jidoka
+ref: lexicon4
+
+## inventory | Inventory | - | 4 | Manufacturing Concept | -
+short: Material, and information, sitting between processing steps along a value stream.
+detail: The Lean Lexicon defines inventory as materials (and information) present along a value stream between processing steps. It groups physical inventory by position (raw materials, work-in-process and finished goods) and by purpose (buffer stock, safety stock and shipping stock).
+purpose: To name and classify stock so each type can be sized deliberately, not left to grow.
+how: Classify stock by where it is and why it is held, set a target for each type, and reduce it by removing the cause it covers for, such as long changeovers or unreliable machines.
+when: When mapping a value stream, setting pull-system sizes, or reviewing stock levels.
+apply: Count stock at each point in the stream; label each by position and purpose; ask what problem each one covers; set a limit; remove the cause and lower the limit
+example: A coil store, in-process pipe lengths and a finished goods yard are each counted and linked to the cause they hide: slow changeovers, a bottleneck, and uneven shipping.
+benefits: Makes hidden problems visible and gives a basis for pull sizing.
+limits: Cutting stock without fixing the cause creates shortages.
+mistakes: Treating all inventory as the same; reducing stock without fixing its cause; ignoring information inventory such as queued orders
+rel: buffer-stock safety-stock shipping-stock work-in-process finished-goods-inventory raw-material-inventory inventory-reduction
+learn: waste pull
+ref: lexicon4
+
+## lamda-cycle | LAMDA Cycle | - | 15 | Method | -
+alt: Look, Ask, Model, Discuss, Act
+short: The learning cycle of lean product and process development: Look, Ask, Model, Discuss, Act.
+detail: The Lean Lexicon calls LAMDA the basic learning cycle of lean product and process development, with five kinds of developer activity. Look is first-hand observation, go and see for yourself. Ask poses probing questions such as asking why repeatedly. Model uses engineering analysis, simulation or prototypes to predict performance. Discuss shares observations, models and hypotheses with others. Act applies what was learned. It is closely related to PDCA.
+purpose: To make learning in development fast and based on direct observation and testing.
+how: Go and see the real situation, ask why, build a quick model or prototype, talk it through with the team, act and repeat.
+when: In product and process development where uncertainty is high and learning speed matters.
+apply: Look at the real use or process; ask why until the issue is clear; build a quick model or prototype; review with people from other functions; act on what the model showed
+example: A fixture designer watches how operators load a part (Look), asks why it takes two hands (Ask), builds a cardboard mock-up (Model), reviews it with the operators (Discuss) and adjusts the design (Act).
+benefits: Shorter learning loops and fewer late surprises.
+limits: A model is only as good as the observation behind it.
+mistakes: Modeling without first looking at the real work; skipping the discussion step; treating one pass as finished learning
+rel: pdca lppd rapid-learning-cycles genchi-genbutsu
+ref: lexicon4 ward
+
+## lean-consumption-provision-maps | Lean Consumption and Lean Provision Maps | - | 2 | Tool | -
+alt: Consumption map; Provision map
+short: Two paired diagrams: one shows every action a customer must take to get a good or service, the other every action the provider must perform to deliver it.
+detail: The Lean Lexicon describes a consumption map as a diagram of all the actions customers take to acquire goods or services, and a provision map as a similar drawing of all the actions producers and service companies perform to deliver them. On both maps, action boxes run left to right in process sequence, and each box is drawn in proportion to the time it takes.
+purpose: To see the customer's effort and the provider's effort side by side and find time and steps that add nothing for the customer.
+how: List the customer's steps from need to use, draw them to time scale, then draw the provider's matching actions and compare them.
+when: When customers or service staff report hassle, delay or repeat contact, such as ordering, repair or spare-part supply.
+apply: Walk through the customer's path yourself; list each action and its time; draw the provider actions below; mark steps the customer would not pay for; redesign to remove or combine them
+example: A distributor maps how a maintenance planner orders a spare coupling: six calls and two days from need to delivery, against two minutes of picking work on the provider side.
+benefits: Puts the customer's time and effort on the same page as the provider's.
+limits: Needs real observation of customers, not assumptions; timing for many customers varies.
+mistakes: Drawing only the provider side; using planned times instead of observed ones; ignoring the customer's wait
+rel: lean-consumption lean-provision value-stream-mapping process-mapping
+learn: vsm
+ref: lexicon4 womacksol
+
+## lean-production | Lean Production | - | 15 | Manufacturing Concept | -
+short: A business system for product development, operations, suppliers and customers that needs less effort, space, capital, material and time than mass production.
+detail: The Lean Lexicon defines lean production as a business system for organizing and managing product development, operations, suppliers and customer relations that needs less human effort, space, capital, material and time to make products with fewer defects, to precise customer wishes, compared with mass production. It says Toyota pioneered it after the Second World War, and quotes Womack, Jones and Roos (1990) that by 1990 it needed about half the human effort, half the space and investment for a given capacity and a fraction of development and lead time. John Krafcik, a research assistant on MIT's International Motor Vehicle Program, coined the term in the late 1980s.
+purpose: To name the whole management system built around flow, pull, quality at the source and continuous improvement, not just its tools.
+how: It combines value defined by the customer, flow and pull, built-in quality, standardized work and people who improve their own processes.
+when: When describing or comparing production approaches, or deciding the scope of a lean effort.
+apply: Define value from the customer's side; map the value stream; create flow and pull; build quality in; give teams the standards and time to improve
+example: A plant moves from large batches and end-of-line inspection to smaller lots, cells, andon and daily kaizen.
+benefits: A shared description of the system, not only a list of tools.
+limits: The 1990 comparison figures are historical and describe the vehicle industry; they are not a promise for any plant.
+mistakes: Treating it as a set of tools to install; copying Toyota's practices without understanding the principles
+rel: toyota-production-system mass-production lean-thinking lean-enterprise
+learn: waste
+ref: lexicon4 womack
+
+## level-selling | Level Selling | - | 5 | Principle | -
+short: Removing artificial sales spikes so demand reaching production is steady.
+detail: The Lean Lexicon describes level selling as a stance toward customers that assumes demand for many products is fairly stable but is disturbed by production and sales systems. Examples are monthly or quarterly sales bonuses that bunch orders at period end, promotions that create spikes and troughs in demand for service parts, and large forecast-based batches that leave surpluses which are then pushed with special offers. Level selling removes such created demand by changing incentives, ending promotions, producing small batches to replace what customers just bought and forming long-term relationships.
+purpose: To give production steady demand, which makes levelling and low stock possible.
+how: Change sales incentives and promotions so they do not bunch orders, and replenish what customers actually consume.
+when: When demand at the plant is much more uneven than end-customer demand.
+apply: Compare end-customer demand with orders received by week; find the spikes and what triggers them; change the incentive or promotion causing them; share consumption data with sales; recheck the order pattern
+example: A pipe distributor ends a quarter-end volume discount and orders become steady from week to week, allowing the mill to level its schedule.
+benefits: Steadier loads, less overtime and less stock to hold.
+limits: Some demand is truly seasonal. Changing sales incentives needs commercial agreement.
+mistakes: Levelling production while sales keeps creating spikes; treating all variation as created demand
+rel: heijunka level-loading workload-leveling demand-amplification
+learn: pull
+ref: lexicon4 womack
+
+## machine-cycle-time | Machine Cycle Time | - | 3 | Metric | -
+short: The time a machine needs to complete all its operations on one piece.
+detail: The Lean Lexicon defines machine cycle time as the time a machine requires to complete all of its operations on one piece. It differs from operator cycle time, which is the operator's own time through all work elements, and from the cycle time at which a process actually completes parts.
+purpose: To see whether a machine can meet takt time and how it should be paired with operators.
+how: Time the machine from start of one piece to the end of its automatic work, then compare it with takt time and operator time.
+when: When balancing a line or cell, sizing equipment, or deciding how many machines one operator can run.
+apply: Time several cycles of the machine alone; include automatic movements but not operator waiting; compare with takt time; compare with operator time at that station; record the result on the capacity sheet
+example: A drill takes 42 seconds per part; takt time is 50 seconds, so the machine meets takt but leaves 8 seconds of margin.
+formula: Machine cycle time = time from machine start to completion of all machine operations on one piece. // Units: seconds per piece.
+worked: Timed cycles: 41, 43, 42 seconds. Average = (41 + 43 + 42) / 3 = 42 seconds per piece.
+benefits: Separates machine limits from operator limits.
+limits: Does not include loading, unloading or changeover unless they are part of the machine's automatic cycle.
+mistakes: Mixing it with operator time; using a nameplate rate instead of timing; ignoring tool changes inside the cycle
+rel: cycle-time operator-cycle-time takt-time production-capacity-sheet multimachine-handling
+learn: lb
+ref: lexicon4
+
+## operator-cycle-time | Operator Cycle Time | - | 6 | Metric | -
+short: The time an operator needs to complete all the work elements at a station before repeating them, found by direct observation.
+detail: The Lean Lexicon defines operator cycle time as the time it takes an operator to complete all the work elements at a station before repeating them, timed by direct observation. It sits alongside machine cycle time and takt time in line balancing.
+purpose: To compare each operator's work with takt time and find imbalance.
+how: Time complete cycles by observation, break them into work elements, and plot them against takt time.
+when: When balancing a line, writing standardized work or checking that an operator can keep up with takt.
+apply: Time at least ten cycles; split each cycle into work elements; record the lowest repeatable time; compare with takt time; show it on an operator balance chart
+example: An assembler's measured cycle is 58 seconds against a takt of 60, leaving no room for variation.
+formula: Operator cycle time = sum of the times of all work elements in one cycle. // Units: seconds per cycle.
+worked: Elements: 12 + 20 + 14 + 12 = 58 seconds.
+benefits: A common basis for balancing work among operators.
+limits: Observed times vary between people and days; use repeatable times, not best-ever times.
+mistakes: Timing only once; including waiting time caused by the machine without noting it; using the fastest cycle as the standard
+rel: cycle-time work-element takt-time line-balancing time-studies standardized-work-chart
+learn: std lb
+ref: lexicon4
+
+## processing-time | Processing Time | - | 13 | Metric | -
+short: The time a product is actually being worked on in design or production, or an order is actually being processed.
+detail: The Lean Lexicon defines processing time as the time a product actually is being worked on in design or production and the time an order actually is being processed, and notes that it is typically a small fraction of production lead time.
+purpose: To show how little of total lead time is spent on actual work, and where the waiting is.
+how: Record the hands-on or machine time at each step and compare it with the whole elapsed time through the process.
+when: When mapping a value stream and filling in the time ladder.
+apply: Time the work at each step; record the elapsed time including waiting; sum both; compare the totals; target the waiting first
+example: A pipe order has 95 minutes of cutting, threading and testing but moves through the plant in 6 days.
+formula: Processing share = Total processing time / Production lead time x 100. // Both in the same unit.
+worked: 95 minutes / (6 days x 480 minutes) = 95 / 2,880 = about 3.3 percent.
+benefits: Makes the scale of waiting clear.
+limits: Processing time is not the same as value-creating time; some processing is still waste.
+mistakes: Treating all processing time as value-added; measuring only machine time and ignoring order handling
+rel: lead-time value-creating-time nonvalue-creating-time cycle-time value-stream-mapping
+learn: vsm waste
+ref: lexicon4
+
+## nonvalue-creating-time | Nonvalue-Creating Time | - | 2 | Metric | -
+short: Time spent on activities that add cost but no value from the customer's point of view, such as storage, inspection and rework.
+detail: The Lean Lexicon defines nonvalue-creating time as time spent on activities that add costs but no value to an item from the customer's perspective, typically storage, inspection and rework.
+purpose: To identify time that can be removed or cut without changing what the customer receives.
+how: Split the time in a process into what transforms the product for the customer and what does not, then work on the second group.
+when: When analyzing a process or a value stream for waste.
+apply: List each activity; ask whether the customer would pay for it; mark storage, inspection and rework; time them; set targets to remove or reduce them
+example: Coated pipes wait two days in a yard before inspection and a further half day for rework.
+benefits: Points directly at waste to remove.
+limits: Some nonvalue-creating work is required for safety or regulation and cannot be dropped, only reduced.
+mistakes: Calling required checks pure waste; ignoring waiting time because no one is working
+rel: value-creating-time processing-time value-added-analysis eight-wastes lead-time
+learn: waste
+ref: lexicon4
+
+## value-creating-time | Value-Creating Time | - | 2 | Metric | -
+alt: Value-Creating Time (VCT)
+short: The time of those work elements that actually transform the product in a way the customer will pay for.
+detail: The Lean Lexicon defines value-creating time as the time of the work elements that actually transform the product in a way the customer is willing to pay for, and says it is usually less than cycle time, which is usually less than production lead time.
+purpose: To measure how much of the time in a process is real value work.
+how: Break the cycle into work elements, keep those that change the product as the customer values it, and add their times.
+when: When calculating process cycle efficiency or comparing cycle time to lead time.
+apply: Split the work into elements; mark which transform the product; time them; add the marked times; compare to cycle time and lead time
+example: Of a 58-second station cycle, 36 seconds are welding and 22 seconds are handling and walking.
+formula: Value-creating time = sum of the times of value-creating work elements. // Units: seconds.
+worked: Welding 36 seconds of a 58-second cycle: share = 36 / 58 = 62 percent.
+benefits: Shows where improvement will matter.
+limits: Depends on a clear view of what the customer values.
+mistakes: Counting required handling as value work; mixing machine and operator time
+rel: nonvalue-creating-time cycle-time pce work-element value
+learn: waste
+ref: lexicon4
+
+## work-element | Work Element | - | 6 | Manufacturing Concept | -
+short: One of the distinct steps needed to complete a cycle at a workstation; the smallest piece of work that can be moved to another operator.
+detail: The Lean Lexicon defines a work element as a distinct step required to complete one cycle at a workstation and the smallest increment of work that can be moved to another operator. Breaking work into elements helps expose waste inside an operator's cycle, and the elements can be spread in relation to takt time to create continuous flow.
+purpose: To balance work and find hidden waste.
+how: List the steps of a cycle, time each, classify them as value-creating, incidental or waste, and redistribute them.
+when: When writing standardized work, balancing a line or reducing an operator's cycle.
+apply: Observe a full cycle; write each element; time each; classify it; plot on an operator balance chart; redistribute against takt
+example: Weld flange, bolt part and walk to get parts are three elements with different value.
+benefits: Lets work be moved in small increments.
+limits: Too fine a breakdown makes measurement unreliable.
+mistakes: Elements too large to move; mixing waiting with work
+rel: operator-cycle-time line-balancing standardized-work-chart work-element-analysis yamazumi
+learn: std lb
+ref: lexicon4
+
+## operation | Operation | - | 2 | Manufacturing Concept | -
+short: Work done on an item by a machine or a person.
+detail: The Lean Lexicon defines an operation as work that is done on an item by a machine or person, and refers readers to process. An operation is one step within a process; a process is the series of operations that takes material to a finished item.
+purpose: To keep the vocabulary clear when mapping and timing work.
+how: Treat each distinct piece of work on the item as one operation and the sequence of them as the process.
+when: Whenever steps are listed in a process map or a standardized work sheet.
+apply: List the operations in order; name each by what is done to the item; time each separately; mark which are done by people and which by machines
+example: Cut, thread, test and paint are four operations in a pipe finishing process.
+benefits: Consistent units for analysis.
+limits: Different plants split work differently, so compare carefully.
+mistakes: Mixing operations and processes; combining unrelated actions in one step
+rel: process-mapping work-element value-stream-mapping
+learn: std
+ref: lexicon4
+
+## mass-production | Mass Production | - | 15 | Manufacturing Concept | -
+short: The business system developed early in the 20th century that lean production is compared against: sequential design, rigid hierarchy, large batches and inspection after the fact.
+detail: The Lean Lexicon describes mass production as a business system developed early in the 20th century to organize product development, operations, purchasing and customer relations. Its typical features include a sequential design process, a rigid hierarchy that divides thinking and planning from doing, taking the product to the process, suppliers who work to print and are chosen by piece price, and materials delivered infrequently in large batches. It is the contrast to lean production.
+purpose: To give a clear baseline when explaining what lean changes.
+how: Compare how a plant designs, schedules, buys, moves and inspects against each of these features.
+when: When explaining lean to a team or diagnosing which habits come from batch-and-queue thinking.
+apply: List the plant's current habits against the features; mark which cause waiting, stock or rework; pick one to change first; check the effect on lead time
+example: A mill makes large lots to save changeovers, stores them, and uses end-of-line inspection, all typical of mass production habits.
+benefits: A shared contrast for discussion.
+limits: Real plants mix both systems, and mass production gave real low unit costs at scale.
+mistakes: Treating it as a caricature; blaming people instead of the system
+rel: lean-production batch-and-queue push-production inspection
+learn: waste pull
+ref: lexicon4 womack
+
+## operational-availability-vs-operating-rate | Operational Availability versus Operating Rate | - | 8 | Metric | -
+alt: Operable rate; Operational availability
+short: Operational availability is the share of time a machine works properly when needed; operating rate is the share of time it is actually used to make something.
+detail: The Lean Lexicon defines operational availability (also called operable rate) as the fraction of time a machine functions properly when needed, and operating rate as the amount of time in a period that a machine is used to make something. It illustrates the difference with a car: availability is the percentage of time the car runs properly when needed, while operating rate is the percentage of the day it is actually driven.
+purpose: To avoid pushing utilization up when the real need is reliability.
+how: Measure availability against the time the machine is needed, and operating rate against calendar or scheduled time.
+when: When reviewing equipment performance or deciding whether to add capacity.
+apply: Define the time the machine is needed; record stoppages in that time; calculate availability; calculate operating rate separately; act on reliability before utilization
+example: A press is needed for 400 minutes and breaks down for 40 of them; it is used for 300 minutes of a 480-minute shift.
+formula: Operational availability = (Time needed - Stoppage time) / Time needed. Operating rate = Time used to produce / Time period. // Both as percent.
+worked: Availability = (400 - 40) / 400 = 90 percent. Operating rate = 300 / 480 = 62.5 percent.
+benefits: Keeps reliability and utilization separate.
+limits: Needs a clear definition of the time a machine is needed.
+mistakes: Using one number for both; pushing operating rate and overproducing
+rel: oee downtime tpm capacity-utilization
+learn: oee
+ref: lexicon4
+
+## overproduction | Overproduction | - | 2 | Manufacturing Concept | -
+short: Producing more, sooner or faster than the next process requires; Ohno called it the worst waste.
+detail: The Lean Lexicon defines overproduction as producing more, sooner or faster than the next process requires. It says Taiichi Ohno considered it the most grievous form of waste because it generates and hides other wastes such as inventory, defects and excess transport.
+purpose: To make the plant produce only what is needed so that problems show up.
+how: Link production to downstream demand with pull and levelling, and stop machines when the signal says enough.
+when: When stock is growing, machines are kept busy for utilization or batches are larger than needed.
+apply: Compare production to what the next process consumed; find where stock builds up; find why the step makes extra (batches, utilization targets); change the signal to a pull; check stock falls
+example: A saw makes a full week of lengths on Monday to avoid changeovers; the next step uses a day's worth, so lengths sit in the yard and some are damaged.
+benefits: Less stock, earlier problem detection and shorter lead time.
+limits: Making less than demand can cause shortages if changeovers and reliability are not improved first.
+mistakes: Keeping machines running to look efficient; treating stock as an asset
+rel: eight-wastes efficiency batch-and-queue pull-production jit
+learn: waste
+ref: lexicon4 ohno
+
+## plan-for-every-person | Plan For Every Person | - | 12 | Tool | -
+alt: Skills matrix; Training matrix
+short: A training and development schedule showing which skills each employee needs and has.
+detail: The Lean Lexicon describes a plan for every person as a training and development schedule for employees, showing needed skills across the top and employees down the left side, with shading to show whether each person cannot do the operation, can generally do it or can do it well.
+purpose: To plan cross-training and make sure each task is covered by enough skilled people.
+how: List the skills a team needs, rate each person, set targets and dates and update the chart as training happens.
+when: When building flexible teams, covering absences or planning training.
+apply: List the operations; rate each person; set target levels and dates; assign trainers; update the chart monthly and display it
+example: A packing team lists six operations and finds only one person can run the strapping machine, so two others are scheduled for training.
+benefits: Visible skill gaps and a plan to close them.
+limits: Ratings are judgments and need a clear standard for each level.
+mistakes: Rating without a standard; letting the chart go out of date
+rel: pfep multi-skilled-operator-development flexible-manpower lean-leadership-development
+learn: std
+ref: lexicon4
+
+## six-sigma | Six Sigma | - | 10 | Method | -
+alt: Six Sigma quality; DMAIC
+short: A statistical approach to improving process quality; the standard is 3.4 defects per million opportunities, followed in five steps: define, measure, analyze, improve, control.
+detail: The Lean Lexicon describes six sigma as a quality standard of 3.4 defects per million opportunities (99.9996 percent perfect), and its methods as emphasizing mathematical and statistical tools to improve processes that are already under control. Application follows five steps, define, measure, analyze, improve and control (DMAIC). The Lexicon says Motorola conceived it in 1986. Six sigma is not a Toyota method; it complements lean's focus on flow and waste.
+purpose: To reduce variation and defects using data and statistics.
+how: Define the problem and customer requirement, measure the current performance, analyze causes, improve the process and control it.
+when: When a process is stable but still produces too much variation or too many defects.
+apply: Define the defect and customer need; measure with a capable gauge; analyze causes with data; test improvements; set controls and a response plan
+example: A coating line has paint thickness varying beyond limits; DMAIC finds the spray gun pressure drifts with temperature and a control is added.
+formula: Defects per million opportunities (DPMO) = Defects / (Units x Opportunities per unit) x 1,000,000. // Units: defects per million.
+worked: 17 defects in 5,000 units with 4 opportunities each: 17 / 20,000 x 1,000,000 = 850 DPMO.
+benefits: Strong tools for reducing variation and settling causes with data.
+limits: Needs a stable process and good data. The sigma level depends on how opportunities are defined.
+mistakes: Using it on unstable processes; counting opportunities in ways that flatter the result; ignoring flow and waste
+rel: fpy defect-rate-analysis root-cause-analysis lean-enterprise
+learn: kaizen
+ref: lexicon4 montgomery
+
+## takt-image | Takt Image | - | 3 | Practice | -
+short: Creating a sense of takt time in areas that cannot deliver and take away product at the takt rhythm.
+detail: The Lean Lexicon describes takt image as creating awareness of takt time in parts of a process where products cannot be delivered and taken away at takt frequency. On a final assembly line takt is easy to feel because the line makes product at that rate. In upstream cells and shared processes such as stamping it is hard. The Lexicon says takt image often can be created by removing finished goods and delivering them at the takt-based interval.
+purpose: To keep upstream areas linked to customer demand even when they run in batches.
+how: Set a regular interval for removal or delivery of product in that area and show it on a board or with a signal.
+when: In shared or batch processes that feed a takt-paced line.
+apply: Calculate takt time; choose a removal interval that is a multiple of it; set a clock or signal at that interval; display plan versus actual; react when the interval is missed
+example: A stamping press makes batches; a handler removes finished parts every 30 minutes, a multiple of takt, so the press crew sees the pace they need.
+benefits: Brings demand rhythm to areas that otherwise lose it.
+limits: Does not replace levelling or pull; it gives awareness, not control.
+mistakes: Choosing intervals unrelated to takt; not showing the result
+rel: takt-time pacemaker-process paced-withdrawal heijunka
+learn: pull
+ref: lexicon4
+
+## total-quality-control | Total Quality Control (TQC) | - | 7 | Management System | -
+alt: TQC; TQM; Total Quality Management
+short: A management approach where every department and employee is responsible for continuously improving quality, using PDCA and statistical tools.
+detail: The Lean Lexicon defines total quality control as a management approach in which all departments, employees and managers are responsible for continuously improving quality so that products and services meet or exceed customer expectations. It relies on the plan-do-check-act cycle to manage processes and on statistical tools when problems arise, both of which are used in kaizen activities and form an important subsystem of lean. The Lexicon says the term was coined in 1957 by Armand Feigenbaum, and that total quality management (TQM) refers to the same idea.
+purpose: To make quality everyone's work, not the quality department's alone.
+how: Teams use PDCA, data and the basic quality tools to manage their processes and fix problems.
+when: When quality is treated as a separate function or when improvement lacks a common method.
+apply: Define customer quality needs; set measures for each process; use PDCA and basic tools to fix problems; share results across departments; review regularly
+example: Production, maintenance and purchasing teams each track defects tied to their work and meet weekly to act on the top causes.
+benefits: Quality ownership across functions and a common method.
+limits: Without leadership follow-up it becomes slogans and paperwork.
+mistakes: Leaving quality to inspectors; training in tools without applying them
+rel: pdca quality-control-circles pareto fishbone six-sigma
+learn: kaizen
+ref: lexicon4 ishikawa
+
+## value-stream | Value Stream | - | 2 | Manufacturing Concept | -
+short: All the actions, value-creating and not, needed to bring a product from raw material to the customer or from concept to launch.
+detail: A value stream is the full set of steps, those that create value for the customer and those that do not, required to bring a product or service through the main flows of production from raw material to customer and of design from concept to launch. Looking at the whole stream, not single steps, is the basis of value-stream mapping and of judging total versus local efficiency. This entry follows the Lean Lexicon's usage; the wording is ours.
+purpose: To see and improve the whole flow rather than isolated steps.
+how: Follow one product family from customer order back to raw material, list every step, wait and handoff, and look at them together.
+when: Before improving a process, so effort goes to the whole flow.
+apply: Choose a product family; follow it from shipping back to supply; record steps, times, stock and information; mark value-creating steps; decide where to improve
+example: The stream for a seamless pipe family runs from billet receipt through heating, piercing, finishing, coating, inspection and shipping, with several waits between.
+benefits: Shows where time and stock really sit.
+limits: Streams that cross organizations are harder to see and change.
+mistakes: Mapping a single department; mapping everything at once
+rel: value-stream-mapping product-family value-stream-manager lead-time efficiency
+learn: vsm
+ref: lexicon4 rothershook
+
+## value | Value | - | 2 | Principle | -
+short: The worth of a product as the customer judges it, reflected in its price and market demand.
+detail: The Lean Lexicon defines value as the inherent worth of a product as judged by the customer and reflected in its selling price and market demand. Producers create it through a mix of actions: some give value as customers see it, and others are only needed because of the current design and production process. The objective of lean thinking is to eliminate the second group while keeping or improving the first.
+purpose: To start improvement from what the customer actually pays for.
+how: Define value in the customer's terms for each product, then sort activities into those that create it and those that do not.
+when: At the start of any lean analysis and when deciding what counts as waste.
+apply: Ask what the customer pays for; list each product's value features; classify each step as value-creating or not; target the others
+example: A customer of coated pipe values correct length, coating thickness and on-time delivery, but not the days the pipe waits for inspection.
+benefits: A clear test for waste.
+limits: Different customers value different things; value definitions change.
+mistakes: Defining value from internal cost; assuming all customers want the same
+rel: lean-thinking value-added-analysis value-creating-time nonvalue-creating-time eight-wastes
+learn: waste
+ref: lexicon4 womack
+
+## work-categories | Work (Value-Creating, Incidental and Waste) | - | 2 | Manufacturing Concept | -
+alt: Value-creating work; Incidental work; Motion waste
+short: The Lean Lexicon sorts the work elements an operator does into value-creating work, incidental work and waste.
+detail: The Lean Lexicon sorts operator work into three categories. Value-creating work transforms the product in a way the customer will pay for, for example welding a flange onto a part. Incidental work is needed in the current process but does not transform the product, for example pulling down a tool or unclamping and clamping a fixture. Waste is motion that creates no value and can be removed, such as walking to get parts or tools that could be placed within reach.
+purpose: To decide what to keep, shorten or remove in an operator's cycle.
+how: Observe a cycle, split it into elements and mark each as one of the three kinds.
+when: When writing standardized work or reducing cycle time.
+apply: Observe and time the cycle; list elements; mark each category; remove waste first; shorten incidental work; protect value-creating work
+example: At a welding station, 36 seconds are welding, 14 seconds are clamping and 8 seconds are walking to get parts.
+benefits: Gives a clear order of attack.
+limits: The line between incidental work and waste depends on current design and may change.
+mistakes: Treating incidental work as value; blaming operators for waste that comes from layout
+rel: work-element value-creating-time nonvalue-creating-time eight-wastes standardized-work-chart
+learn: std waste
+ref: lexicon4
+
+## ohno-taiichi | Taiichi Ohno | - | 15 | Historical Term | -
+alt: Ohno, Taiichi
+short: Toyota executive (1912-1990) widely credited as the chief architect of the Toyota Production System and author of several books about it.
+detail: The Lean Lexicon describes Taiichi Ohno (1912 to 1990) as the Toyota executive widely credited as the chief architect of the Toyota Production System and as the author of several important books about it. Toyota's own production-system page credits Eiji Toyoda and Taiichi Ohno with establishing TPS.
+purpose: Gives context for terms such as overproduction, seven wastes and kanban.
+rel: toyota-production-system overproduction eight-wastes toyoda-kiichiro
+ref: lexicon4 ohno toyota-tps
+
+## shingo-shigeo | Shigeo Shingo | - | 15 | Historical Term | -
+alt: Shingo, Shigeo
+short: Engineer and consultant (1909-1990) whose teaching spread the Toyota Production System and who coined and developed SMED.
+detail: The Lean Lexicon describes Shigeo Shingo (1909 to 1990) as an engineer and consultant whose books and teaching helped spread the Toyota Production System. It says he taught industrial engineering methods to plant supervisors and engineers at Toyota from roughly 1955 to 1980, contributed to Toyota's internal kaizen training, and made key contributions to setup reduction, coining the phrase single minute exchange of die (SMED) and developing the steps to achieve it.
+purpose: Gives context for SMED and for the history of poka-yoke and setup reduction.
+rel: smed toyota-production-system poka-yoke
+ref: lexicon4 shingo
+
+## toyoda-kiichiro | Kiichiro Toyoda | - | 15 | Historical Term | -
+alt: Toyoda, Kiichiro
+short: Son of Sakichi Toyoda (1894-1952) who led Toyota's entry into automobiles and conceived just-in-time.
+detail: The Lean Lexicon describes Kiichiro Toyoda (1894 to 1952) as the son of Toyota Group founder Sakichi Toyoda who led the move into the auto industry in the 1930s. He believed the whole production process could be kept supplied if each preceding process simply responded to the exact needs of the next downstream process, and called this just-in-time, one of the two pillars of the Toyota Production System.
+purpose: Gives the origin of the just-in-time idea.
+rel: jit toyota-production-system toyoda-sakichi
+ref: lexicon4 toyota-tps
+
+## toyoda-sakichi | Sakichi Toyoda | - | 15 | Historical Term | -
+alt: Toyoda, Sakichi
+short: Founder of the Toyota Group (1867-1930) who invented a self-stopping loom device, the root of jidoka.
+detail: The Lean Lexicon describes Sakichi Toyoda (1867 to 1930) as the founder of the Toyota Group who invented, in the early 1900s, a self-monitoring device for textile looms that stopped the loom if a thread broke. That allowed one operator to tend several machines and led to the idea of jidoka, automation with human intelligence, one of the two pillars of the Toyota Production System. Toyota's own page also traces TPS to his automatic loom.
+purpose: Gives the origin of jidoka.
+rel: jidoka toyota-production-system toyoda-kiichiro
+ref: lexicon4 toyota-tps

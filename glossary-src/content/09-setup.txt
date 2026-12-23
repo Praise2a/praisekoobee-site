@@ -1,5 +1,5 @@
 ## smed | Single-Minute Exchange of Die (SMED) | 123,127 | 9 | Method | 3
-alt: SMED; Quick Changeover; QCO; Quick die change; Rapid changeover
+alt: SMED; Quick Changeover; QCO; Quick die change; Rapid changeover; Setup Reduction; Single Minute Exchange of Die
 short: A method for cutting changeover time by separating internal setup from external setup, converting internal work to external, and streamlining what remains.
 detail: Shigeo Shingo developed SMED at Toyota and its suppliers in the 1950s and 1960s, and described it in A Revolution in Manufacturing. The name refers to a goal of changeovers under ten minutes, meaning a single digit of minutes, not a target for every case. The method has stages: separate internal from external activities, convert internal to external where possible, and then streamline both. Quick changeover is the general name for the aim, and SMED is the best-known method for reaching it. Both catalog entries are treated as one concept here.
 purpose: To make small batches economic, raise equipment availability and increase flexibility.
@@ -122,7 +122,7 @@ play: smed
 ref: shingo lexicon
 
 ## changeover-time | Changeover Time Analysis | 131,207 | 9 | Metric | 13
-alt: Changeover Time; Setup time; Changeover time measurement
+alt: Changeover Time; Setup time; Changeover time measurement; Changeover
 short: Measuring the time from the last good unit of one product to the first good unit of the next, and breaking it into its parts.
 detail: Changeover time is a performance measure and also the subject of analysis. Defining the end as the first good part, not first part, matters. It is tracked per machine and product pair and trended.
 purpose: To track and reduce.

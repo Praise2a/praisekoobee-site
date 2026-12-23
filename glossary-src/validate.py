@@ -28,7 +28,7 @@ for c in cons:
             if not c.get(k,'').strip(): errs.append(i+': missing '+k)
         if c['nums'] and c['cat']==16: errs.append(i+': system entries carry no catalog number')
         continue
-    for k in ns['req']:
+    for k in (['short','detail','purpose','ref'] if c['cls']=='Historical Term' else ns['req']):
         if not c.get(k,'').strip(): errs.append(i+': missing '+k)
     for k,m in MIN.items():
         if len(c.get(k,''))<m: warn.append('%s: thin %s (%d)'%(i,k,len(c.get(k,''))))

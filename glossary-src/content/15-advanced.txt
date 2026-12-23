@@ -424,7 +424,7 @@ rel: flexible-manpower capital-linearity u-cells
 ref: lex:labor-linearity lexicon
 
 ## 3p | Production Preparation Process (3P) | 273 | 15 | Method | 3
-alt: 3P
+alt: 3P; Three Ps; Production Preparation Process
 short: A method for designing a production process from scratch using cardboard mock-ups and cross-functional teams to explore several options.
 detail: The Lean Lexicon describes 3P as a way of designing products and processes to use the least resources. Teams build full-scale models, test flow and choose among alternatives.
 purpose: To design lean processes.
@@ -548,7 +548,7 @@ ref: lexicon
 note: The term is not defined in the Lean Lexicon. This entry is a general description.
 
 ## knowledge-reuse | Knowledge Reuse | 307 | 15 | Practice | 11
-alt: Reusable knowledge
+alt: Reusable knowledge; Useable Knowledge
 short: Capturing what has been learned in a form that later projects can reuse, such as checklists and trade-off curves.
 detail: Checklists store lessons.
 purpose: To reuse.

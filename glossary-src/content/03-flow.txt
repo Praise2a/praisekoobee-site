@@ -34,7 +34,7 @@ learn: pull vsm
 ref: rotherharris lexicon lex:continuous-flow
 
 ## cellular-manufacturing | Cellular Manufacturing | 33 | 3 | Method | 3
-alt: Manufacturing cells; Cell layout; Work cells
+alt: Manufacturing cells; Cell layout; Work cells; Cell
 short: Arranging equipment and people in the sequence of processing for a product family so that work flows through in small quantities.
 detail: A cell groups the machines and workstations needed to make a product family close together, in process order, and staffs them by cross-trained people. Parts move through by hand or small transfers. Cells replace process villages where parts travel between departments in batches. Design uses a product family matrix, takt time and cycle times to decide the number of operators and the layout, and often takes a U shape.
 purpose: To shorten lead time, cut handling, and give a team ownership of the whole product.
@@ -88,7 +88,7 @@ play: floor
 ref: dennis lexicon
 
 ## yamazumi | Yamazumi Charts | 36,46 | 3 | Tool | 6
-alt: Operator Balance Chart; Yamazumi; Stacked bar work balance chart
+alt: Operator Balance Chart; Yamazumi; Stacked bar work balance chart; Yamazumi Board
 jp: yamazumi | piled up
 short: A stacked bar chart that shows each operator's or station's work elements as blocks against the takt time line.
 detail: Yamazumi means pile up. Each bar stands for an operator or station and each block in it for a work element, often coloured by value-adding, necessary non-value-adding and waste. A horizontal line marks takt time. The chart makes imbalance and waste visible, and is used to plan how to move elements between operators. Operator balance chart is a common name for the same chart.
@@ -252,7 +252,7 @@ learn: pull kaizen
 ref: hopp lexicon
 
 ## fifo-lanes | FIFO Lanes | 45 | 3 | Tool | 4
-alt: First-in first-out lane; FIFO
+alt: First-in first-out lane; FIFO; First In, First Out; FIFO Lane
 short: A limited-length lane between two processes in which work is processed in the order it arrives.
 detail: A FIFO lane connects steps that cannot flow one piece at a time. It has a maximum capacity, so when it is full the upstream process stops. This keeps the flow ordered and bounded, and the oldest work leaves first. The lane can be a conveyor, a marked floor area or a rack. FIFO lanes are used in value stream maps as a way of linking processes where a supermarket is not needed.
 purpose: To control inventory and preserve order between steps.

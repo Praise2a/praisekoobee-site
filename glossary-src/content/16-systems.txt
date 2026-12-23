@@ -61,7 +61,7 @@ deploy: An FBS Office, FBS University and the FBS Ignite program are named on Fo
 learn: kaizen
 
 ## parker-win-strategy | The Win Strategy (Parker Hannifin) | - | 16 | Business Operating System | 15
-alt: Win Strategy, Parker Win Strategy, Parker Hannifin Win Strategy
+alt: Win Strategy; Parker Win Strategy; Parker Hannifin Win Strategy
 short: Parker Hannifin's business system. Parker defines it as the goals and initiatives that drive growth, transformation and success.
 org: Parker Hannifin
 acro: Not publicly documented as an acronym; the name is The Win Strategy.
@@ -119,7 +119,7 @@ comp: Safety | Quality | Delivery | Cost | Growth
 learn: kaizen
 
 ## itw-business-model | ITW Business Model | - | 16 | Business Operating System | 15
-alt: ITW, 80/20 Front-to-Back, Customer-Back Innovation
+alt: ITW; 80/20 Front-to-Back; Customer-Back Innovation
 short: Illinois Tool Works' operating model built on 80/20 Front-to-Back, customer-back innovation and a decentralized, entrepreneurial culture.
 org: Illinois Tool Works (ITW)
 acro: Not publicly documented as an acronym.
@@ -150,7 +150,7 @@ std: ITW describes the 80/20 Front-to-Back Process as how it operates, but treat
 deploy: Decentralized, with flexibility within the framework, per ITW. A company-wide Enterprise Strategy began in the 2010s.
 
 ## honeywell-accelerator | Honeywell Accelerator | - | 16 | Business Operating System | 15
-alt: Honeywell Accelerator Operating System, Accelerator 3.0
+alt: Honeywell Accelerator Operating System; Accelerator 3.0
 short: Honeywell's enterprise operating system, which brings its frameworks, processes and tools into one approach with Lean Six Sigma as its foundation.
 org: Honeywell
 acro: Not publicly documented as an acronym.
@@ -181,7 +181,7 @@ deploy: One system that centralizes tools, platforms and learning programs.
 learn: kaizen
 
 ## nissan-production-way | Nissan Production Way | - | 16 | Production System | 15
-alt: NPW, Douki-Seisan
+alt: NPW; Douki-Seisan
 short: Nissan's own manufacturing know-how, collected in a book called the Nissan Production Way and built on synchronizing quality, cost and time with the customer.
 org: Nissan Motor Co., Ltd.
 acro: NPW
@@ -210,7 +210,7 @@ comp: Synchronized quality | Synchronized cost | Synchronized time | Planning fr
 ref: nissan-npw
 
 ## world-class-manufacturing | World Class Manufacturing (Stellantis) | - | 16 | Management System | 15
-alt: WCM, Stellantis WCM
+alt: WCM; Stellantis WCM
 short: An integrated management system for improving performance through waste elimination, used across Stellantis plants and developed in the Fiat and Chrysler lineage.
 org: Stellantis
 acro: WCM
