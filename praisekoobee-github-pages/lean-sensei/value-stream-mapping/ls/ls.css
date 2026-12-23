@@ -219,8 +219,8 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-sym{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 6px;padding:6px 4px;background:var(--c-15110e,#15110E);color:var(--paper);border:1px solid var(--line);cursor:grab;font:inherit;font-size:.74rem}
 .vm-sym svg{max-width:100%;height:40px;width:auto;background:#fff;padding:2px}
 .vm-sym:hover,.vm-sym:focus-visible{border-color:var(--accent)}
-.vm-canvas{grid-area:canvas;overflow:auto;border:1px solid var(--line);background:#fff;max-height:640px;min-width:0}
-.vm-canvas svg{display:block;min-width:900px;width:100%;height:auto}
+.vm-canvas{grid-area:canvas;overflow:auto;border:1px solid var(--line);background:#FFFCF7;max-height:720px;min-width:0}
+.vm-canvas svg{display:block;width:auto;max-width:none;height:auto}
 .vm-node{cursor:move}
 .vm-node:focus{outline:3px solid var(--c-d9a441,#D9A441);outline-offset:2px}
 .vm-hit{cursor:pointer}
@@ -248,7 +248,13 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-simout,.vm-cmp,.vm-ref{overflow-x:auto;min-width:0}
 .vm-ref svg,.vm-cmp svg,.vm-simout svg{max-width:100%;height:auto}
 .vm-mode{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.vm-maps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.vm-maps2{display:block}
+.vm-mapbox{background:#FFFCF7;border:1px solid #C9BBA7;padding:12px 14px 10px;margin:0 0 18px;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--line:#C9BBA7}
+.vm-mapbox h4{margin:0;font-size:14px;color:#29241F}
+.vm-maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.vm-mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vm-mapscroll svg{display:block;width:auto;min-width:0;max-width:none;height:auto}
+.vm-mapscroll.fit svg{width:100%}
 .vm-planform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .vm-dataset{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin:12px 0}
 .vm-check{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin-top:14px}
@@ -276,3 +282,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-f3-fb{min-height:1.4em;margin:6px 0}
 @media (max-width:560px){.vm-f3-view{aspect-ratio:4/3;min-height:240px}}
 .vm-f3-clock{margin-left:auto;font-size:.85rem}
+
+.fig .vm-map{width:auto;max-width:none;min-width:0;background:#FFFCF7}.fig:has(.vm-map){overflow-x:auto}
+.vm-mapbox .vm-zoom{background:#EAE2D6;color:#29241F;border:1px solid #8A7757;border-radius:3px;padding:6px 12px;font-size:12px}.vm-mapbox .vm-zoom:hover{background:#DDD0BB}
+.fig:has(.vm-map)::before{content:"Scroll sideways to see the whole map.";display:block;font-size:.78rem;color:var(--muted);margin:0 0 6px;padding:8px 14px 0}
