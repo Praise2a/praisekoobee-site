@@ -74,14 +74,14 @@
       { id: '4.2', title: 'Reading the result and the Little check', blocks: [
         p(`When a run ends you get average WIP, throughput, measured lead time and a check figure: average WIP divided by throughput. If the flow was steady, the check should be close to the measured lead time.`),
         ul([`<strong>Measured lead time</strong> is the average time joints spent in the bay, from entry to leaving inspection, counted after the warm-up.`, `<strong>The Little check</strong> uses the averages of WIP and output in the same window.`, `If the two figures differ by a lot, the bay was filling or draining during the window, or the window was too short. Both are real effects and the first one is common: a bay that starts at 630 and is capped at 210 is draining during the early hours.`]),
-        sim({ id: 'tight', preset: 'tight' }),
+        sim({ id: 'tight', preset: 'tight', bay3d: false }),
         p(`Try this. Run the "cap of 210 already in place" start. The Little check and the measured lead time should be within a few percent. Then run the first start with a cap of 210 for run B. The measured lead time in run B will be longer than the check because the bay was draining from 630 for part of the window.`)
       ] },
       { id: '4.3', title: 'Finding where the cap starts to cost output', blocks: [
         p(`Set the cap lower and lower and watch the percentage of time inspection is starved. At first output does not change. Somewhere it starts to fall. That is the stop rule for a real reduction.`),
         table([`Cap`, `What you would expect`], [[`210`, `Output unchanged, lead time near 5 h at 42 an hour`], [`60`, `Output unchanged if variability is small; lead time about 1.4 h`], [`8`, `The constraint is starved after any slow joint or short stop, so output falls`]]),
         p(`The cap has to cover more than the queue. Joints released from the cutoff line take time to reach the bay (20 minutes by default here) and count against the cap while they travel, so at 42 an hour about 14 joints are always in transit. A cap below that starves inspection however smooth the process is. The point at which output falls depends on that transfer time, variability, breakdowns and rework. Use the compare button with a cap of 8 and the "unreliable inspection" start to see how much further out the cliff is when the process is rough.`),
-        sim({ id: 'rough', preset: 'rough' }),
+        sim({ id: 'rough', preset: 'rough', bay3d: false }),
         act(9), act(10)
       ] },
       { id: '4.4', title: 'What the simulator cannot show', blocks: [

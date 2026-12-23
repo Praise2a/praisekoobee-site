@@ -58,6 +58,8 @@
       s.t = t; if (t >= N) s.done = true; return s;
     };
     s.run = function () { return s.step(N - t); };
+    /* read-only look at the bay for the 3D view: the queue (oldest first), joints in transit, the joint being inspected */
+    s.peek = function () { return { t: t, queue: queue, pending: pending, cur: cur, rem: rem, down: down, warm: warm }; };
     s.metrics = function () {
       var m = s.m, win = (t - warm) / 60, wip = m.wipN ? m.wipSum / m.wipN : NaN, tp = win > 0 ? m.doneW / win : NaN, lt = m.ltN ? m.ltSum / m.ltN : NaN;
       return { hours: t / 60, window: Math.max(0, win), wipNow: queue.length + pending.length + (cur ? 1 : 0), avgWip: wip, throughput: tp, leadTime: lt, leadMax: m.ltMax, little: tp > 0 ? wip / tp : NaN, utilization: t > 0 ? m.busyMin / t * 100 : NaN, idlePct: t > 0 ? m.idleMin / t * 100 : NaN, downPct: t > 0 ? m.downMin / t * 100 : NaN, completed: m.completed, released: m.released, failed: m.failed, heldMin: m.held, ratePossible: c.rate, done: s.done };
