@@ -149,7 +149,7 @@ HOME_MAIN = '''<main id="view-home">
         <ul class="pk-list">
           <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses grounded in heavy industry, with worked arithmetic</small></a></li>
           <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
-          <li><a href="/learning-hub/#publications"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
+          <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
         </ul>
       </div>
       <div>
@@ -275,7 +275,7 @@ HOME_MAIN = '''<main id="view-home">
 </section>
 
 <!-- Unpublished: the Insights section (six draft article teasers). It was removed from the page when the five-section layout went in.
-     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/#publications. -->
+     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/articles/. -->
 
 </main>
 '''
@@ -402,7 +402,8 @@ def hub_page():
   <p style="margin-top:16px"><a class="btn btn-ghost" href="/consulting/">Open Industry Toolkits</a></p></div>
 
   <div class="pk-block" id="publications"><h2>Articles and Publications</h2>
-  <p>Nothing is published here yet. One article is in progress: PROFIT, for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Until articles are live, new writing goes out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p></div>
+  <p>Longer writing on strategy deployment and sustainment. The latest is <a href="/learning-hub/articles/why-improvements-slip-back/" style="color:var(--accent)">Why improvements slip back after the project team leaves</a>. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Shorter notes go out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/learning-hub/articles/">All articles</a></p></div>
 </div></section>
 
 <section class="pk-sec" id="practice"><div class="wrap">
