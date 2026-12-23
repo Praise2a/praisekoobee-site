@@ -196,6 +196,7 @@ function renderTerm(id){
     var i=concepts.indexOf(c), p=concepts[i-1], n=concepts[i+1];
     h+='<nav class="gl-pn" aria-label="Neighbouring terms"><span>'+(p?'<a href="#/term/'+p.id+'">&larr; '+esc(p.n)+'</a>':'')+'</span><span>'+(n?'<a href="#/term/'+n.id+'">'+esc(n.n)+' &rarr;</a>':'')+'</span></nav></article>';
     app.innerHTML=h;
+    (function(){ var first=document.querySelector('.gl-term > section'); Array.prototype.slice.call(document.querySelectorAll('.gl-term > figure.gl-fig')).forEach(function(f){ if(first) first.parentNode.insertBefore(f,first); }); })();
     $('#gl-copy').addEventListener('click',function(){ copy(c.n+': '+c.short,'Definition copied') });
     $('#gl-link').addEventListener('click',function(){ copy(location.href,'Link copied') });
     $('#gl-print').addEventListener('click',function(){ window.print() });
