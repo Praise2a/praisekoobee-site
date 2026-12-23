@@ -77,7 +77,9 @@ body.locked{overflow:hidden}
 .pk-funnel .gate{stroke:var(--line);stroke-width:1}
 .pk-funnel .gl{fill:var(--muted);font:500 10px var(--body);letter-spacing:.12em;text-anchor:middle}
 .pk-funnel .neck{fill:var(--accent);opacity:.16}
-.pk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px}
+.pk-cols{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:0;margin-top:8px}
+.pk-col:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-content:start}
+.pk-col:first-child h3{grid-column:1/-1}
 .pk-col{padding:18px 22px 6px 0}
 .pk-col+.pk-col{padding-left:22px;border-left:1px solid var(--line)}
 .pk-col h3{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:12px}
@@ -259,3 +261,4 @@ body.locked{overflow:hidden}
  .pk-herogrid .pk-metrics li{border:0!important;padding:22px 0 18px!important;border-top:1px solid var(--line)!important}
 }
 @media (max-width:560px){.pk-spine{flex-direction:column;align-items:stretch}.pk-hubgrid>div{margin-bottom:18px}}
+@media (max-width:600px){.pk-col:first-child{grid-template-columns:1fr}}
