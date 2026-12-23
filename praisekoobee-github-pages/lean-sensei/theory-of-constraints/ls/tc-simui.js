@@ -63,7 +63,7 @@
       if (view && !keepView) view.layout(stationsList());
       draw(true);
     }
-    function stationsList() { return cfg.stations.map(function (s) { return { name: s.name, kind: s.kind || s.id, machines: s.machines, cap: s.cap }; }); }
+    function stationsList() { return (cfg || baseCfg).stations.map(function (s) { return { name: s.name, kind: s.kind || s.id, machines: s.machines, cap: s.cap }; }); }
     function plan() { return T.plan(cfg); }
     function cIndex() { return cfg.release.mode === 'dbr' || cfg.release.mode === 'sdbr' ? (cfg.release.constraint >= 0 ? cfg.release.constraint : plan().constraint) : plan().constraint; }
     function showC() { return mode !== 'A' && mode !== 'B' && !(mode === 'G' && !gAnswered); }
