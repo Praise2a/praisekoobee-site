@@ -160,3 +160,21 @@
 :root .gl-fig,:root .cfg figure{background:#FFFCF7;border-color:#C9BBA7;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--panel:#F3ECDD;--panel-2:#EAE2D6;--line:#C9BBA7;--steel:#51483D;--accent:#74551F;--accent-2:#5E4519;--t1:#29241F;--t2:#29241F;--t3:#51483D;--t4:#51483D}
 .gl-fig figcaption,.cfg figure figcaption{color:#51483D}
 :root .gl-fig .f-fa+text.f-t,:root .gl-fig .f-fa+text.f-m,:root .gl-fig .f-fa+text.f-a{fill:#FFFCF7}
+
+/* ===== Dark insets (simulators, figures) keep dark form fields and tiles on the light theme ===== */
+:root:root[data-theme="light"] :is(.fig,.jd-simhost,.jd-sim,.lb-simhost,.fs-sim) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background:#0F0D0B;color:#F2EDE6;border-color:#4A433B}
+:root:root[data-theme="light"] :is(.fig,.jd-simhost,.jd-sim,.lb-simhost,.fs-sim) :is(input,textarea)::placeholder{color:#9A938B}
+:root:root[data-theme="light"] :is(.fig,.jd-simhost,.jd-sim,.lb-simhost,.fs-sim) .cx-kpi{background:#221F1D;border-color:#2E2A27}
+:root:root[data-theme="light"] :is(.fig,.jd-simhost,.jd-sim,.lb-simhost,.fs-sim) .cx-kpi span{color:#C5BDB2}
+
+/* Station load status text drawn in pale tones: darker equivalents on the light page (not inside dark insets) */
+:root[data-theme="light"] :is(.lb-st,.lb-stbox em)[style*="#E0C786" i]:not(:is(.lb-simhost,.fig,.jd-simhost,.fs-sim) *){color:#7A5B0F !important}
+:root[data-theme="light"] :is(.lb-st,.lb-stbox em)[style*="#6FB58A" i]:not(:is(.lb-simhost,.fig,.jd-simhost,.fs-sim) *){color:#285943 !important}
+:root[data-theme="light"] :is(.lb-st,.lb-stbox em)[style*="#E0705A" i]:not(:is(.lb-simhost,.fig,.jd-simhost,.fs-sim) *){color:#A8321F !important}
+
+/* ===== Game panels are dark overlays: keep their headings and labels light on the light theme ===== */
+:root[data-theme="light"] :is(.lf-panel,.fs-app) :is(h1,h2,h3,h4){color:#F2EEE6}
+:root:root[data-theme="light"] .lf-panel label,:root:root[data-theme="light"] .lf-panel label span{color:#E8E2D6}
+
+/* Active tab labels on the light page */
+:root:root[data-theme="light"] .jk-tabs .jk-tab.on{color:#29241F;border-color:#74551F}
