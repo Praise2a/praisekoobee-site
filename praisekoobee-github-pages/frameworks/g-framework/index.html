@@ -1530,7 +1530,7 @@ footer{padding:72px 0 40px}
     var gold=hex(cs.getPropertyValue('--accent'),[201,169,97]),steel=hex(cs.getPropertyValue('--steel'),[138,154,160]),paper=hex(cs.getPropertyValue('--paper'),[239,235,228]),muted=hex(cs.getPropertyValue('--muted'),[154,147,139]);
     if(spin){if(lastT)offYaw+=Math.min(0.1,(time-lastT)/1000)*0.13;lastT=time;}else lastT=0;
     var a=yaw+offYaw,b=pitch+offPitch;
-    var ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),S=W*0.345,cx=W*0.5,cy=H*0.5,D=6;
+    var ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),S=W*0.28,cx=W*0.5,cy=H*0.5,D=6;
     function rot(x,y,z){var x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*cb-z1*sb,z2=y*sb+z1*cb;return [x1,y2,z2];}
     function proj(v){var f=D/(D-v[2]);return [cx+v[0]*f*S,cy-v[1]*f*S,v[2]];}
     var L=(function(){var v=[-0.45,0.75,0.6],n=Math.hypot(v[0],v[1],v[2]);return [v[0]/n,v[1]/n,v[2]/n];})();

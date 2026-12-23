@@ -48,7 +48,7 @@
   V.andon = function () {
     var items = [[GRN, 'Green', 'Normal operation'], [YEL, 'Yellow', 'Assistance requested'], [RED, 'Red', 'Line stopped or critical abnormality'], ['#F0F0F0', 'White (some sites)', 'Cycle complete or other local meaning']], b = '';
     items.forEach(function (it, i) { var x = 20 + i * 130; b += '<circle cx="' + (x + 40) + '" cy="40" r="22" fill="' + it[0] + '"/>' + txt(x + 40, 84, it[1], { bold: 1, size: 12 }) + multi(x + 40, 100, it[2], 18, { size: 10 }); });
-    return svg(540, 140, 'Illustrative Andon colour conventions', 'Four coloured lamps: green normal, yellow assistance, red stopped, white site-specific. Meanings vary by site.', b + txt(270, 134, 'Illustrative only. Use your site\'s own standard.', { size: 10, fill: '#9A9288' }));
+    return svg(540, 158, 'Illustrative Andon colour conventions', 'Four coloured lamps: green normal, yellow assistance, red stopped, white site-specific. Meanings vary by site.', b + txt(270, 152, 'Illustrative only. Use your site\'s own standard.', { size: 10, fill: '#9A9288' }));
   };
   /* Timeline of response: detection, notification, response, containment, recovery. */
   V.timeline = function (o) {
