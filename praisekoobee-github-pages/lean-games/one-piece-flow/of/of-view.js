@@ -13,7 +13,7 @@ const ACCS = ["#c9a961", "#4c93ea"];
 const NAMES = ["SAW", "PRESS", "WELD", "INSPECT"];
 const TOPY = 0.84;                    // conveyor top
 const PRESETS = {
-  all:   { p: [31, 34, 50], t: [31, 0, -1] },
+  all:   { p: [31, 42, 66], t: [31, 0, -1] },
   a:     { p: [30, 17, 20], t: [30, 0, -7.5] },
   b:     { p: [30, 17, 36], t: [30, 0, 7.5] },
   top:   { p: [31, 66, 3], t: [31, 0, 0.01] },

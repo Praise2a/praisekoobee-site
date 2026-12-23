@@ -24,7 +24,7 @@ const BUF = [
 const ENDBUF = [[25.4, 4], [24.1, 4]];
 const RAW_SPAWN = new THREE.Vector3(5.5, TOP + 0.02, -12);
 const PRESETS = {
-  plant:   { p: [31, 36, 48], t: [31, 0, -2] },
+  plant:   { p: [31, 44, 62], t: [31, 0, -2] },
   wide:    { p: [31, 52, 78], t: [31, 0, -1] },
   fab:     { p: [10, 7.5, -2], t: [11, 1.2, -13] },
   paint:   { p: [28, 10, 0], t: [28, 1.6, -12.5] },
