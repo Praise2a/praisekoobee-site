@@ -1,23 +1,18 @@
-# Theory of Constraints academy: handover
-Branch claude/project-thread-fbp3td (NOT main, nothing published). Source in toc-src/ (outside the deployed folder).
-Brief: message cmsg_01LdHZTXPJEjQf1XEdkGo1gS86f6Spw1VN4iSUmTeMeAxa. Praise approved publishing once tested.
-Plan: fork of the Jishuken engine (toc-src/engine, copied from lean-sensei/jishuken), chapter files in src/ prefixed tc-,
-build into praisekoobee-github-pages/lean-sensei/theory-of-constraints/ with build/build_chapter.py (shell = live standard-work page,
-see jishuken build scripts in /mnt/project-files/jishuken/build and memory /channel_private/jishuken.md).
+# Theory of Constraints academy: build notes
 
-## Done (tested only by quick scripts, no unit tests written yet)
-- src/tc-sim.js: discrete-event simulator, six-station steel line, seeded, breakdowns, changeovers, blocking, scrap,
-  release modes free / rate / dbr / sdbr / conwip, disruptions, buffer penetration, KPIs, Little's law check.
-- src/tc-core.js: factory dataset (TOC.FACTORY), capacity plan, drum, Little, Kingman, throughput accounting, TPCM,
-  LP + integer product-mix optimiser with setups, CCPM scheduler and buffers, thinking-tree logic checks, improvement actions (TOC.ACTIONS).
-- tests/quick.js, tests/quick2.js: scenario tables. Story works: baseline constraint Welding ~79/day; exploit x1-x4 -> ~93;
-  third cell -> Forming becomes the constraint; press brake -> next constraint is Cutting/market. Non-constraint fixes n1-n4 add nothing.
+Live page: https://praisekoobee.com/lean-sensei/theory-of-constraints/ (built output in praisekoobee-github-pages/lean-sensei/theory-of-constraints/).
 
-## Known issues to fix
-- DBR drum load 0.95 leaves throughput ~1-2% below free-run; fine but check wording. 'elev cell3+exploit' lower than cell3 alone (DBR planning vs forming); investigate.
-- Cutting shows as next constraint after press brake (Cutting relCap ~136); check order in lessons.
+## How it is built
+- Engine: a copy of the Jishuken academy engine in `engine/` (ls-*.js). The TOC copy differs only in button labels (Title Case) and the Practice Exercise and Back to Dashboard links on lesson pages.
+- Course files in `src/`: configuration (tc-cfg), calculations (tc-core), discrete-event model (tc-sim), 3D bay (tc-3d, three.js from /lean-games/vendor/three/), simulator screen (tc-simui), figures (tc-viz), widgets, templates, Thinking Processes studio (tc-tp), tools (tc-tools), lessons (tc-content1 to 5, tc-cases), activities (tc-acts), question banks (tc-bank1, tc-bank2) and capstone (tc-capstone). Load order is in `scripts.txt`.
+- `python3 toc-src/build/build_toc.py` writes the page from the live Jishuken page's shell. `python3 toc-src/build/integrate.py` adds menu entry 11, the landing card and the sitemap entry (idempotent; skips library/glossary, whose build copies its menu from lean-sensei/index.html).
 
-## Next
-tests/unit.test.js; 3D view (three.js from /lean-games/vendor/three), simulator UI (modes A-H, compare, export); tools (bottleneck analyser, five-steps game,
-product mix game, DBR configurator, CCPM exercise, management studio); Thinking Processes studio; 20 templates; content 10 levels;
-20 activities; 200 questions; capstone; menu link on all pages + landing card + sitemap; browser tests; then merge to main.
+## Tests
+- `node --test toc-src/tests/unit.test.js toc-src/tests/content.test.js` (30 tests: calculations, LP and ILP, CCPM, simulator conservation and behaviour, every simulation figure quoted in lessons, all 200 questions, grading and gates, capstone, case studies).
+- `NODE_PATH=<tools>/node_modules node toc-src/tests/page.harness.js` (jsdom: 163 routes, buttons on heavy pages) and `acts.harness.js` (completes all 20 activities through the page, three assessments and the capstone at 100%, checks every lesson for missing pieces).
+- `node toc-src/tests/tc3d.harness.mjs` (builds the 3D bay with a stub renderer and drives 400 frames from the model).
+
+## Known limits
+- No real browser in the build container; WebGL rendering is checked on the live page after publishing.
+- Simulation figures in lessons are reference results for the default settings (three seeds, 22 days); content.test.js fails if the model changes and they no longer match.
+- Thinking Process feedback checks structure and some reservations automatically; the rest are prompts for the learner.

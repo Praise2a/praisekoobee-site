@@ -179,7 +179,7 @@
 
   /* 15. Optimize product mix */
   var MR = JD.MIXREF;
-  def(15, { title: 'Optimize product mix', intro: 'Four products share the weld cells (4,800 minutes a week) and Forming (2,400). Use the optimiser below if you want, then answer.',
+  def(15, { title: 'Optimize product mix', intro: 'Four products share the weld cells (4,800 minutes a week) and Forming (2,400). Use the optimizer below if you want, then answer.',
     lead: function (host) { var d = el('details', { class: 'jd-vars' }, '<summary>Open the product mix game</summary>'); var gh = el('div'); d.appendChild(gh); host.appendChild(d); var once = false; d.addEventListener('toggle', function () { if (d.open && !once) { once = true; JD.tools.mix(gh, { game: true }); } }); },
     steps: [num('With only the weld cells limiting, what is the best weekly throughput?', '$', MR.best1.obj, 'Rank by weld TPCM: P4 400, P2 300, P3 141 = 36,000 + 66,000 + 25,380 = ' + MR.best1.obj, 'With one constraint the TPCM ranking is optimal.', 1),
       choice('Forming\u2019s 2,400 minutes are added. Is the weld ranking still feasible?', [['No: it needs about 3,295 Forming minutes', 1, ''], ['Yes', 0, ''], ['Only if P1 is dropped', 0, '']], 'P4 uses 3.5 Forming minutes a unit; filling it first overloads Forming.'),

@@ -129,8 +129,8 @@
   C.payback = function (invest, netPerPeriod) { return netPerPeriod > 0 ? invest / netPerPeriod : Infinity; };
   C.unitCostAllocated = function (matl, laborRate, minutes, overheadRate) { return matl + (laborRate + overheadRate) * minutes / 60; };
 
-  /* ---------- product mix optimisation ---------- */
-  /* Maximise sum(t_i x_i) subject to sum_i(a_ri x_i) <= cap_r for each resource r, lb_i <= x_i <= ub_i. Simplex with Bland's rule after shifting lower bounds. */
+  /* ---------- product mix optimization ---------- */
+  /* Maximize sum(t_i x_i) subject to sum_i(a_ri x_i) <= cap_r for each resource r, lb_i <= x_i <= ub_i. Simplex with Bland's rule after shifting lower bounds. */
   C.lp = function (c, A, b, lb, ub) {
     var n = c.length, m = A.length, i, j, k; lb = lb || c.map(function () { return 0; }); ub = ub || c.map(function () { return Infinity; });
     var bb = b.slice(); for (i = 0; i < m; i++) for (j = 0; j < n; j++) bb[i] -= A[i][j] * lb[j];

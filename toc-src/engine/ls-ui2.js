@@ -121,7 +121,7 @@
   /* ---------- capstone ---------- */
   U.capstonePage = function () {
     var host = main(); host.innerHTML = ''; var all = Array.apply(null, Array(U.NL)).map(function (_, i) { return i + 1; }).every(function (n) { return ST.levelPassed(n); });
-    if (!all && !U.reviewer()) { host.appendChild(h('div', { class: 'jd-locked' }, U.crumbs([['Dashboard', '#/'], ['Capstone']]) + '<h2>The capstone is locked</h2><p>Pass all level assessments (80% each) to open it.</p><p><a class="btn btn-solid" href="#/">Back to the dashboard</a></p>')); return; }
+    if (!all && !U.reviewer()) { host.appendChild(h('div', { class: 'jd-locked' }, U.crumbs([['Dashboard', '#/'], ['Capstone']]) + '<h2>The capstone is locked</h2><p>Pass all level assessments (80% each) to open it.</p><p><a class="btn btn-solid" href="#/">Back to Dashboard</a></p>')); return; }
     document.title = 'Capstone | ' + JD.cfg.name + ' | Lean Sensei | Praise Koobee'; var D = K.data, wrap = h('div'), key = JD.cfg.key + '.cap', ans = {}; host.appendChild(wrap); try { ans = JSON.parse(g.sessionStorage.getItem(key) || '{}'); } catch (e) {}
     function save() { try { g.sessionStorage.setItem(key, JSON.stringify(ans)); } catch (e) {} }
     K.intro(wrap, { h: h, esc: esc, V: V, U: U, Cc: Cc });
