@@ -37,6 +37,20 @@
   };
 
 
+  /* Other illustrative lines used in lessons and activities. */
+  TOC.LINES = {
+    factory: function () { return TOC.factory(); },
+    /* Level 2: the station with the longest cycle time is not the constraint; frequent press stops make Forming the lowest effective capacity. */
+    five: function () { return TOC.normalize({ name: 'Illustrative bracket line', days: 20, warmup: 2, minPerDay: 480, seed: 5, campaign: 1, oePerDay: 9000,
+      products: [{ id: 'A', name: 'Bracket', price: 240, tvc: 95, mix: 100 }],
+      stations: [{ id: 'saw', kind: 'cut', name: 'Saw', machines: 1, t: { A: 4.0 }, cv: 0.2, mtbf: 300, mttr: 10, scrap: 0.005, setup: 0, cap: 25 },
+        { id: 'press', kind: 'form', name: 'Press', machines: 1, t: { A: 4.4 }, cv: 0.3, mtbf: 90, mttr: 30, scrap: 0.01, setup: 0, cap: 25 },
+        { id: 'weld', kind: 'weld', name: 'Weld', machines: 2, t: { A: 10.4 }, cv: 0.25, mtbf: 400, mttr: 10, scrap: 0.01, setup: 0, cap: 25 },
+        { id: 'grind', kind: 'insp', name: 'Grind and inspect', machines: 1, t: { A: 4.6 }, cv: 0.2, mtbf: 500, mttr: 8, scrap: 0.005, setup: 0, cap: 25 },
+        { id: 'pack', kind: 'pack', name: 'Pack', machines: 1, t: { A: 3.0 }, cv: 0.2, mtbf: 600, mttr: 6, scrap: 0, setup: 0, cap: 25 }],
+      demand: { perDay: 95, cv: 0 }, release: { mode: 'free', rate: 110 } }); }
+  };
+
   /* ---------- improvement actions (every effect is a stated assumption, not a percentage claim) ---------- */
   TOC.ACTIONS = [
     { id: 'x1', group: 'exploit', title: 'Move the weld fit-up gauge check to Forming', st: 'weld', why: 'Assumes the 0.6 minute fit-up check now done at the weld cell moves to the end of Forming, where it costs 0.15 minute and Forming has spare capacity.', mods: [['weld', 't.A', 'add', -0.6], ['weld', 't.B', 'add', -0.5], ['form', 't.A', 'add', 0.15], ['form', 't.B', 'add', 0.15]], invest: 0, oe: 100 },
