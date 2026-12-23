@@ -290,6 +290,9 @@ CSS='''<style>
 .qa-q[open] summary::after{content:"\\2212"}
 .qa-a{padding:0 0 20px;max-width:72ch;color:var(--t2);font-size:.97rem}.qa-a p{margin:0 0 12px}
 .qa-none{display:none;color:var(--muted);padding:26px 0}
+:root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
+:root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
+:root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
