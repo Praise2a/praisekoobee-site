@@ -154,7 +154,7 @@ fig('a3-problem-solving','An A3 sheet: problem on the left, plan and follow-up o
 b=[R(145,12,110,34,'fa'),T(200,34,'Problem','t')]
 for k,w in enumerate(['Why 1','Why 2','Why 3','Why 4','Why 5']):
     y=60+k*34;b+=[R(145,y,110,22,'p'),T(200,y+15,w,'t'),AR(200,y-12 if k else 46,200,y,'a')]
-b+=[T(335,211,'Root cause','t'),AR(300,207,255,207,'a')]
+b+=[AR(255,207,296,207,'a'),T(340,211,'Root cause','t')]
 fig('five-whys','5 Whys: asking why repeatedly until a cause you can act on appears. Illustration.',b)
 b=[R(15,50,100,60,'p'),T(65,76,'Process A','t'),R(150,50,100,60,'p'),T(200,76,'Process B','t'),R(285,50,100,60,'p'),T(335,76,'Process C','t'),AR(115,80,150,80),AR(250,80,285,80),T(200,140,'Each step makes only what the next one needs, when it needs it','t'),L(65,160,335,160,'m'),T(200,190,'Little stock between steps, steady flow','m')]
 fig('jit','Just-in-time: each step supplies only what the next step needs, when it needs it. Illustration.',b)
