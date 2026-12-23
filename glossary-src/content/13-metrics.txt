@@ -14,7 +14,7 @@ limits: Averages hide variation, and definitions differ.
 mistakes: Confusing lead time with cycle time; Measuring only processing time; Mixing definitions
 rel: cycle-time littles-law pce throughput work-in-process takt-time
 learn: vsm pull
-ref: rothershook hopp lexicon lex:lead-time
+ref: rothershook hopp lexicon
 
 ## throughput | Throughput | 193 | 13 | Metric | 3
 alt: Throughput rate; Output rate

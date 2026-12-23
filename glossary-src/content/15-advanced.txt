@@ -11,7 +11,7 @@ benefits: Durable change.
 limits: Takes years and leadership attention.
 mistakes: Tool deployment without management change; Declaring victory early
 rel: lean-transformation-roadmap toyota-production-system hoshin-kanri continuous-improvement-culture
-ref: womack lexicon lex:lean-transformation-model
+ref: womack lexicon
 
 ## toyota-production-system | Toyota Production System | 228 | 15 | Framework | 3
 alt: TPS; Toyota system
@@ -437,7 +437,7 @@ benefits: Early learning.
 limits: Needs time.
 mistakes: Skipping options
 rel: design-for-flow early-equipment-management greenfield lppd
-ref: lex:3p lexicon
+ref: lexicon
 
 ## lean-transformation-roadmap | Lean Transformation Roadmap | 294 | 15 | Framework | 12
 alt: Lean roadmap; Lean deployment plan

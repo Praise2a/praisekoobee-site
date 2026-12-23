@@ -32,7 +32,7 @@ limits: Needs discipline on card handling.
 mistakes: Making ahead of cards
 rel: kanban withdrawal-kanban supermarket heijunka-box
 learn: pull
-ref: monden lexicon lex:production-kanban
+ref: monden lexicon
 
 ## withdrawal-kanban | Withdrawal Kanban | 51 | 4 | Tool | -
 alt: Conveyance kanban; Move kanban
@@ -48,7 +48,7 @@ limits: Depends on route discipline.
 mistakes: Moving without a card
 rel: kanban production-kanban withdrawal-loop paced-withdrawal
 learn: pull
-ref: monden lexicon lex:withdrawal-kanban
+ref: monden lexicon
 
 ## two-bin-kanban | Two-Bin Kanban | 52 | 4 | Tool | 14
 alt: Two-bin system; Two bin
@@ -66,7 +66,7 @@ limits: Not for high-value items.
 mistakes: Mixing items; Making bins too large
 rel: kanban supermarket inventory-replenishment-systems point-of-use-delivery
 learn: pull 5s
-ref: lexicon lex:two-bin-system
+ref: lexicon
 
 ## e-kanban | Electronic Kanban | 53 | 4 | Tool | 15
 alt: E-kanban; Digital kanban; Electronic kanban
@@ -82,7 +82,7 @@ limits: Needs reliable data and discipline.
 mistakes: Automating a poor loop; Letting the system override limits
 rel: kanban supplier-kanban digital-lean-management supermarket
 learn: pull
-ref: lexicon lex:electronic-kanban
+ref: lexicon
 
 ## supermarket | Supermarket Pull Systems | 54,331 | 4 | Tool | 14
 alt: Supermarket; Supermarket Inventory; Kanban supermarket
@@ -118,7 +118,7 @@ limits: Needs short, reliable lead time.
 mistakes: Long horizons
 rel: supermarket pull-production heijunka mixed-model-scheduling
 learn: pull
-ref: lexicon lex:sequential-pull
+ref: lexicon
 
 ## conwip | CONWIP | 56 | 4 | Method | 3
 alt: Constant work-in-process; CONstant Work In Process

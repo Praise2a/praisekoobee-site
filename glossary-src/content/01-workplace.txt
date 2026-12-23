@@ -14,7 +14,7 @@ mistakes: Treating it as a one-time cleanup event; Buying labels and boards befo
 rel: 6s red-tagging shadow-boards visual-management floor-marking autonomous-maintenance
 learn: 5s
 play: 5sg
-ref: hirano lexicon lex:5s
+ref: hirano lexicon
 
 ## 6s | 6S | 2 | 1 | Method | -
 alt: 5S plus Safety; Six S
@@ -65,7 +65,7 @@ mistakes: Shadowing every tool, including rarely used ones; Placing the board fa
 rel: 5s red-tagging visual-controls
 learn: 5s
 play: 5sg
-ref: hirano lexicon lex:shadow-board
+ref: hirano lexicon
 
 ## visual-management | Visual Management | 5 | 1 | Principle | 12,3
 alt: Visual workplace; Mieruka; Visual factory
@@ -101,7 +101,7 @@ mistakes: Marking limits that have not been verified; Overusing colours until th
 rel: visual-management color-coding floor-marking andon poka-yoke
 learn: 5s
 play: 5sg
-ref: hirano lexicon lex:visual-control
+ref: hirano lexicon
 
 ## andon | Andon | 7 | 1 | Tool | 7
 alt: Andon light; Andon board; Andon cord

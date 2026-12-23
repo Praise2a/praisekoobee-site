@@ -30,7 +30,7 @@ limits: Takes operator time that must be planned. Not every task suits operators
 mistakes: Handing over tasks without training; No time allowed in the schedule; Tags not acted on
 rel: tpm 5s planned-maintenance maintenance-visual-management equipment-condition-monitoring
 learn: oee 5s
-ref: nakajima lexicon lex:autonomous-maintenance
+ref: nakajima lexicon
 
 ## planned-maintenance | Planned Maintenance | 110 | 8 | Method | -
 alt: Scheduled maintenance; Preventive maintenance; Planned maintenance pillar

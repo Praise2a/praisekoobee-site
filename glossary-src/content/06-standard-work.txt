@@ -47,7 +47,7 @@ limits: Needs careful timing.
 mistakes: Using estimated times; Forgetting walking
 rel: standardized-work standardized-work-chart operator-machine-charts multimachine-handling takt-time
 learn: std
-ref: lexicon lex:combination-table dennis
+ref: lexicon dennis
 
 ## standardized-work-chart | Standardized Work Chart | 78 | 6 | Tool | 3
 alt: Standard work layout; Work chart; Standardized work diagram
@@ -63,7 +63,7 @@ limits: Static.
 mistakes: Outdated charts
 rel: standardized-work combination-table standard-wip spaghetti-diagrams
 learn: std
-ref: lexicon lex:standardized-work-chart
+ref: lexicon
 
 ## production-capacity-sheet | Production Capacity Sheet | 79 | 6 | Tool | 3
 alt: Process capacity table; Capacity sheet
@@ -81,7 +81,7 @@ limits: Needs data.
 mistakes: Ignoring tool changes
 rel: production-capacity-analysis standardized-work bottleneck-analysis takt-time
 learn: std
-ref: lexicon lex:production-capacity-sheet monden
+ref: lexicon monden
 
 ## job-instruction-breakdown-sheet | Job Instruction Breakdown Sheet | 80 | 6 | Tool | 3
 alt: JI breakdown sheet; Job breakdown sheet
@@ -165,7 +165,7 @@ limits: Machine design drives the minimum.
 mistakes: Letting WIP creep up
 rel: standardized-work wip-control standardized-work-chart one-piece-flow
 learn: std
-ref: lexicon lex:standard-work-in-process monden
+ref: lexicon monden
 
 ## work-sequence-analysis | Work Sequence Analysis | 85 | 6 | Technique | 2
 alt: Work sequence review; Sequence analysis

@@ -15,7 +15,7 @@ mistakes: Forcing flow before balancing; Ignoring changeover; Moving machines wi
 rel: continuous-flow cellular-manufacturing u-cells batch-and-queue line-balancing
 learn: pull vsm
 play: opf
-ref: rotherharris womack lexicon lex:one-piece-flow
+ref: rotherharris womack lexicon
 
 ## continuous-flow | Continuous Flow | 32 | 3 | Principle | -
 alt: Continuous flow production
@@ -66,7 +66,7 @@ limits: Needs floor space shaped for it and equipment that can be placed this wa
 mistakes: Shape without balance; Blocking the centre with material
 rel: cellular-manufacturing flexible-manpower multiprocess-handling combination-table
 learn: lb std
-ref: lexicon lex:u-shaped-cell monden
+ref: lexicon monden
 
 ## line-balancing | Line Balancing | 35 | 3 | Method | 6
 alt: Work balancing; Assembly line balancing
@@ -85,7 +85,7 @@ mistakes: Balancing to averages for a mix with large variation; Ignoring walking
 rel: yamazumi takt-time workload-leveling standardized-work cycle-time bottleneck-analysis
 learn: lb
 play: floor
-ref: dennis lexicon lex:line-balancing
+ref: dennis lexicon
 
 ## yamazumi | Yamazumi Charts | 36,46 | 3 | Tool | 6
 alt: Operator Balance Chart; Operator balance charts; Yamazumi; Stacked bar work balance chart
@@ -265,7 +265,7 @@ limits: The lane works only if the rules are followed.
 mistakes: Lanes without a limit; Skipping the order
 rel: wip-control continuous-flow kanban supermarket
 learn: pull
-ref: rothershook lexicon lex:fifo-lane
+ref: rothershook lexicon
 
 ## workload-leveling | Workload Leveling | 47 | 3 | Technique | 5
 alt: Workload balancing; Load leveling

@@ -118,7 +118,7 @@ limits: It shows distance but not whether the work done is needed. One observati
 mistakes: Using unscaled drawings; Tracing a single non-typical cycle; Optimising walking while ignoring the reason for it
 rel: process-mapping eight-wastes material-handling-route cellular-manufacturing 5s
 learn: waste 5s
-ref: lexicon lex:spaghetti-diagram dennis
+ref: lexicon dennis
 
 ## swimlane-diagrams | Swimlane Diagrams | 23 | 2 | Tool | -
 alt: Swimlane chart; Cross-functional flowchart; Deployment flowchart
@@ -170,7 +170,7 @@ limits: Judging value is subjective. Not everything non-value-adding can be remo
 mistakes: Calling people's work non-value-adding in a way that demotivates; Removing steps that protect safety or quality; Counting rework as value-adding
 rel: eight-wastes pce process-activity-mapping value-stream-mapping
 learn: waste vsm
-ref: womack lexicon lex:value-added
+ref: womack lexicon
 note: Entries 25 and 26 are two halves of the same analysis. Sources use slightly different names for the middle class (necessary non-value-adding, business-value-adding, or incidental work).
 
 ## pce | Process Cycle Efficiency | 27,195,210 | 2 | Metric | 13
@@ -189,7 +189,7 @@ limits: Depends on how value is defined. It can be improved by a slight change i
 mistakes: Mixing time units; Comparing PCE across processes defined differently; Using it as a target for individuals
 rel: value-stream-mapping value-added-analysis lead-time littles-law
 learn: vsm waste
-ref: rothershook lexicon lex:process-cycle-efficiency
+ref: rothershook lexicon
 note: Entries 27, 195 and 210 (Process Cycle Efficiency and Value-Added Ratio) are merged as one calculation. Some authors use value-added ratio for a different base such as cost.
 
 ## process-observation | Process Observation | 28 | 2 | Technique | -

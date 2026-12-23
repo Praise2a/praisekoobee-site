@@ -15,7 +15,7 @@ mistakes: Rushing safety steps such as lockout; Counting only part of the change
 rel: internal-setup-analysis external-setup-analysis setup-conversion ecrs changeover-observation-sheets changeover-time epei
 learn: kaizen
 play: smed
-ref: shingo lexicon lex:smed
+ref: shingo lexicon
 note: Entries 123 (SMED) and 127 (Quick Changeover) are treated as one concept because sources use the terms for the same aim; SMED names the structured method.
 
 ## internal-setup-analysis | Internal Setup Analysis | 124 | 9 | Technique | -

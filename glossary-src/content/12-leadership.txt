@@ -88,7 +88,7 @@ benefits: Commitment.
 limits: Takes time.
 mistakes: One-way cascade
 rel: hoshin-kanri x-matrix strategic-alignment nemawashi
-ref: lexicon lex:catchball
+ref: lexicon
 
 ## x-matrix | X-Matrix | 180 | 12 | Tool | 15
 alt: Hoshin X matrix; X-matrix
@@ -103,7 +103,7 @@ benefits: Compact.
 limits: Needs care.
 mistakes: Overcrowding
 rel: hoshin-kanri catchball strategic-alignment
-ref: lexicon lex:x-matrix
+ref: lexicon
 
 ## gemba-coaching | Gemba Coaching | 182 | 12 | Practice | 11
 alt: Coaching at the gemba; Gemba coaching

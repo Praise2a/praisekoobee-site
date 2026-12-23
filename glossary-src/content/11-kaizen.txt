@@ -90,7 +90,7 @@ limits: Gains may not last if daily management does not hold them.
 mistakes: No follow-up; Choosing too wide a scope; Using events as the only improvement route
 rel: kaizen daily-kaizen kaizen-sustainability-audits jishuken waste-walks
 learn: kaizen
-ref: lexicon lex:kaizen-event imai
+ref: lexicon imai
 note: Entries 159 and 160 are treated as one concept. Some authors reserve blitz for shorter or more intense events.
 
 ## jishuken | Jishuken | 161 | 11 | Method | 12

@@ -156,7 +156,7 @@ function renderTerm(id){
     var back=''; try{back=sessionStorage.getItem('pk-gl-last')||''}catch(e){} back=back||'#/';
     var h='<article class="gl-term"><p><a class="gl-btn" href="'+esc(back)+'" id="gl-back">&larr; Back to results</a></p>';
     h+='<span class="status-label"><i></i>'+esc(c.cls)+' &middot; Category '+c.cat+'</span><h1>'+esc(c.n)+'</h1>';
-    var alt=(c.alt||[]).join(', '); if(alt) h+='<p class="gl-note">Also called: '+esc(alt)+'</p>';
+    var alt=(c.alt||[]).filter(function(x){return norm(x.replace(/\([^)]*\)/g,''))!==norm(c.n.replace(/\([^)]*\)/g,''))}).join(', '); if(alt) h+='<p class="gl-note">Also called: '+esc(alt)+'</p>';
     h+='<div class="gl-meta"><a class="gl-chip" href="'+href({cat:c.cat,v:'az'})+'">'+esc(CAT[c.cat][1])+'</a>'+(c.sec||[]).map(function(i){return '<a class="gl-chip" href="'+href({cat:i,v:'az'})+'">'+esc(CAT[i][1])+'</a>'}).join('')+'<span class="gl-chip">Catalog '+c.nums.map(function(n){return '#'+n}).join(', ')+'</span></div>';
     h+='<div class="gl-def" id="gl-short">'+esc(c.short)+'</div>';
     if(d.brief) h+='<p class="gl-note"><b>Short reference entry.</b> This term has a concise write-up. A fuller explanation is planned.</p>';

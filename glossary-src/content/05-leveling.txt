@@ -134,7 +134,7 @@ limits: Assumes steady demand.
 mistakes: Ignoring unplanned stops
 rel: smed heijunka changeover-time mixed-model-scheduling
 learn: pull
-ref: lexicon lex:every-part-every-interval smalley
+ref: lexicon smalley
 
 ## takt-based-scheduling | Takt-Based Scheduling | 72 | 5 | Technique | 3
 alt: Takt-paced scheduling; Takt scheduling
