@@ -1,0 +1,397 @@
++ digital-lean-management
+purpose: To support lean routines with timely data and shared access, not to replace them.
+how: A manual routine is first made to work, then screens, apps or data feeds replace the paper for collection and display.
+when: After the manual routine is stable and when sites are far apart.
+apply: Make the manual routine work; Choose what to digitise; Keep the board at the gemba; Automate data capture; Train; Review use
+example: A multi-site firm moves its daily performance boards to screens at the line fed from machine counters, and keeps the daily huddle at the screen.
+benefits: Faster data and shared view across sites.
+limits: Can replace talk at the gemba and hide problems.
+mistakes: Digitising a routine that does not work; Making reports for managers only
+rel: visual-management daily-management-system digital-vsm process-mining
+ref: mann
+
++ digital-vsm
+detail: Digital value stream mapping uses software to draw and update the map, and can link it to live data such as cycle times, stock and lead times from the plant systems. It makes maps easy to share and revise and supports simulation of future states. The risk is that the map is built from system data without walking the flow, so that what is actually happening on the floor is missed.
+purpose: To keep value stream maps current and data-backed.
+how: A map is built in software with process data fed from the systems, and checked against a walk of the flow.
+when: Where maps are used often and data is available.
+apply: Walk the flow first; Draw in the tool; Connect data sources; Check numbers against the floor; Update on a schedule
+example: A plant links its map to the production system so that inventory days and cycle times update daily, and verifies them in a monthly walk.
+benefits: Maps stay current and are easily shared.
+limits: System data may be wrong. Tool cost.
+mistakes: Skipping the walk; Detail beyond what is useful
+rel: value-stream-improvement logistics-flow-mapping digital-lean-management discrete-event-simulation
+learn: vsm
+ref: rotherharris
+
++ discrete-event-simulation
+detail: Discrete-event simulation builds a model of a system in which things change at separate points in time, such as a part arriving, a machine finishing or a breakdown. The model is run many times with random durations to give distributions of output, queues and lead times. It is used to test a future state, a layout or a staffing plan before changes are made. Its value depends on the inputs: durations, failure and arrival patterns taken from real observation.
+purpose: To test a design with variation before building it.
+how: Arrivals, processes, queues and resources are defined with their distributions, and the model is run for many replications.
+when: Where variation matters and the cost of an error is high.
+apply: Define the question; Collect data; Build the model; Check it against the real system; Run replications; Compare options
+example: A model of a three-step cell with random breakdowns shows that adding one operator raises output only if the buffer is increased from 2 to 4 parts.
+benefits: Shows effects of variation that simple calculations miss.
+limits: Needs data and skill. A bad model gives false confidence.
+mistakes: Not validating the model; Using averages instead of distributions
+rel: digital-vsm bottleneck-analysis littles-law line-balancing
+ref: hopp
+
++ process-mining
+detail: Process mining uses event logs from information systems, with a case identifier, an activity and a timestamp, to reconstruct how a process is actually carried out. It shows the paths taken, the variants, and where time is lost. The field was developed by Wil van der Aalst and others. In lean work it is useful for office and order-flow processes where much of the work is in systems, and it complements a walk of the flow.
+purpose: To see the real process from data.
+how: Event logs are extracted, a process model is discovered and variants and delays are analysed.
+when: Where the process is run through a system with good logging.
+apply: Define the case and activities; Extract the log; Discover the model; Find variants and waits; Check with the people; Act
+example: Order handling logs show 40 variants of the same process and a typical two-day wait before credit approval.
+benefits: Objective view of actual paths.
+limits: Only sees what is logged. Needs data quality.
+mistakes: Trusting the log without a walk; Looking only at averages
+rel: digital-vsm process-mapping value-stream-improvement digital-lean-management
+ref: lexicon
+
++ lean-portfolio-management
+purpose: To make sure limited improvement and development capacity goes to the most valuable work.
+how: Projects are listed, scored for value and effort, limited in number and reviewed regularly.
+when: Where projects compete for the same people.
+apply: List all projects; Score against strategy; Set a limit on work in progress; Fund and review; Stop what does not link
+example: A plant limits itself to six active improvement projects, each tied to a plant objective, and stops one that no longer links.
+benefits: Focus and finished projects.
+limits: Scoring is a judgement.
+mistakes: No limit; Never stopping projects
+rel: hoshin-kanri improvement-governance wip-control strategic-alignment
+ref: lexicon
+
++ value-stream-management
+detail: Value stream management organises management and measures around value streams and not only departments. Each stream has a leader, a plan and measures such as lead time, delivery, inventory and cost. Departments still exist as sources of skill, but the stream sets priorities. It links improvement and daily management and gives clear ownership across functions.
+purpose: To give the flow from supplier to customer an owner and a plan.
+how: Streams are defined, a manager is named, and reviews are held by stream.
+when: When functions optimise separately and the flow suffers.
+apply: Define the streams; Name the managers; Set stream measures; Review the plan monthly; Link to costing
+example: A plant defines three value streams by product family and the stream managers review lead time and delivery weekly.
+benefits: Clear ownership and focus on the customer.
+limits: Needs a change in authority and accounting.
+mistakes: Naming a manager without authority; Keeping the functional measures only
+rel: value-stream-manager lean-management-accounting flow-kaizen hoshin-kanri
+learn: vsm
+ref: rotherharris
+
++ continuous-improvement-management-systems
+purpose: To direct and sustain improvement as a system.
+how: Roles, boards, reviews and training are tied together, and reviewed.
+when: When improvement activities exist but are not connected.
+apply: List the existing routines; Link to daily management and projects; Define roles; Set review cycles; Train
+example: A plant links its area boards, monthly project review, annual plan and coach training into one system with an owner.
+benefits: Improvement that continues beyond individuals.
+limits: Can become bureaucratic.
+mistakes: Building the system before the practice; No owner
+rel: daily-management-system improvement-governance lean-promotion-office hoshin-kanri
+ref: mann
+
++ lean-transformation-roadmap
+detail: A lean transformation roadmap sets out the stages and steps of a change over time, such as stabilise, create flow in a pilot, spread, and build the management system. It states the order, owners and checkpoints. There are many published versions and each company adapts one. The roadmap is a plan to be revised as learning accumulates, not a fixed recipe.
+purpose: To plan the sequence of the change.
+how: Stages and milestones are agreed with leaders and reviewed on a schedule.
+when: At the start of a programme and in annual reviews.
+apply: Assess the current state; Define stages; Assign owners; Set checkpoints; Review and revise
+example: A three-year plan sets a pilot cell in year one, spread to the plant in year two and daily management across the site in year three.
+benefits: Shared plan and expectations.
+limits: Plans change with learning.
+mistakes: Using another company's roadmap unchanged; Never revising
+rel: lean-transformation lean-maturity-assessment improvement-governance true-north
+ref: womacksol
+
++ chief-engineer-system
+purpose: To give a product one accountable leader who keeps the whole in view.
+how: The chief engineer writes the concept, sets targets, leads the team across functions and decides trade-offs, by technical leadership.
+when: In product development of complex products.
+apply: Appoint the chief engineer; Write the concept paper; Set targets; Lead the integration; Resolve trade-offs; Stay through launch
+example: A chief engineer on a new pump platform sets the cost and performance targets, and decides between a lighter casing and a lower unit cost.
+benefits: Coherent products and faster decisions.
+limits: Needs a person with wide skill. Authority is informal.
+mistakes: Making the role administrative; Naming too many chiefs
+rel: concept-paper lppd cross-functional-teams towering-technical-competencies
+ref: morgan
+
++ concept-paper
+purpose: To align the team on what the product is for and what it must achieve.
+how: The chief engineer writes a short statement of customer, concept, targets and approach, and the team uses it for decisions.
+when: At the start of development.
+apply: Study customers; Write the concept in a few pages; Review with the team; Update; Refer to it in decisions
+benefits: Shared direction and fewer arguments.
+limits: Only works if it is used.
+mistakes: Writing too long; Writing without customer study
+rel: chief-engineer-system customer-gemba lppd target-costing
+ref: morgan
+
++ concurrent-engineering
+detail: Concurrent engineering has design, manufacturing, quality, purchasing and other functions work in parallel on the product and its process, rather than passing the design in sequence. Early input from manufacturing reduces later change. It requires shared information, early release of preliminary data and teams that sit together or meet often. It is related to, but not the same as, set-based design.
+purpose: To shorten development and avoid late changes.
+how: Functions work at the same time with frequent exchange of preliminary information.
+when: In product development with many interfaces.
+apply: Form the team; Define interfaces; Share preliminary data; Review jointly; Resolve conflicts early
+example: Tooling design starts while the product design is 70 percent complete, using preliminary dimensions, and changes are reviewed weekly.
+benefits: Shorter schedule and fewer late changes.
+limits: Needs good communication. Preliminary data can cause rework if it changes.
+mistakes: Starting without shared information; No decision rule for conflicts
+rel: cross-functional-teams set-based-concurrent-engineering lppd concurrent-continuous-flow
+ref: ward
+
++ concurrent-continuous-flow
+purpose: To move development work along without large handoffs.
+how: Tasks overlap, work moves in small batches, and decisions are made as information becomes available.
+when: In development programmes with long delays between functions.
+apply: Map the handoffs; Cut batch size; Overlap tasks; Limit work in progress; Review flow
+benefits: Shorter development time.
+limits: The term is used loosely, so its meaning here should be checked against the source being used.
+mistakes: Overlap without communication
+rel: concurrent-engineering design-for-flow wip-control lppd
+
++ cross-functional-teams
+purpose: To bring all needed skills to a problem or product together.
+how: People from different functions work on a shared goal, with a clear leader.
+when: In development, launch and improvement across departments.
+apply: Define the goal; Choose members; Give time; Appoint a leader; Meet regularly; Review
+detail: A cross-functional team brings together people from different departments, such as design, production, quality and purchasing, to work on one goal. It reduces handoffs and the delays between functions. Success needs a clear aim, time released from other duties, and authority to decide.
+example: A team of a design engineer, a process engineer, a buyer, a quality engineer and an operator develop a new fixture together over six weeks.
+benefits: Faster decisions and shared ownership.
+limits: Conflicts between functional and team priorities.
+mistakes: Part-time members with no authority; No leader
+rel: concurrent-engineering lppd 3p raci
+ref: morgan
+
++ customer-gemba
+purpose: To understand real use before designing.
+how: Engineers visit and observe customers using the product in their own setting.
+when: At the start of development and for improvements.
+apply: Plan visits; Observe without leading; Record; Share with the team; Turn into requirements
+example: Engineers watch operators in a customer plant clean a filter and find that the cover takes too long to remove.
+benefits: Real needs and fewer assumptions.
+limits: Visits are limited in number.
+mistakes: Relying on surveys; Visiting only friendly customers
+rel: genchi-genbutsu concept-paper qfd lean-consumption
+ref: morgan
+
++ decision-flow
+purpose: To make clear who decides what and with what information.
+how: Key decisions are listed in the order they occur with the owner and input.
+when: In development and process design.
+apply: List decisions; Assign the decider; List information needed; Map the timing; Remove waiting
+benefits: Fewer delays and rework.
+limits: General description; not a standard defined term.
+mistakes: Too many decisions listed
+rel: raci chief-engineer-system cross-functional-teams a3-management
+note: The term is not defined in the Lean Lexicon; this entry is a general description.
+
++ knowledge-reuse
+purpose: To avoid solving the same problem again.
+how: Lessons, checklists and trade-off data are stored and reviewed at the start of new work.
+when: In product development and process design.
+apply: Capture lessons at project end; Store in a findable form; Review at start; Update checklists
+detail: Knowledge reuse means making what was learned in one project available in the next, through checklists, trade-off curves, standard designs and A3s. The Toyota development system puts weight on it, since much cost comes from repeating known errors. It needs a way to find and trust the knowledge.
+example: A design team checks the lessons file for each fixture family at the start, and finds the fastener spacing rule that caused rework before.
+benefits: Fewer repeated errors and faster starts.
+limits: Knowledge goes out of date.
+mistakes: Storing without using; No owner
+rel: organizational-learning trade-off-curves a3-management lppd
+ref: ward morgan
+
++ rapid-prototyping
+purpose: To learn from physical or digital tests early.
+how: Quick models are made and tested to answer a specific question.
+when: Early in design and in process planning.
+apply: State the question; Build the simplest model; Test; Record the result; Decide
+detail: Rapid prototyping builds simple models of the product or process quickly, such as printed parts, cardboard mock-ups or software mock-ups, to test a design question at low cost. The purpose is learning, so the prototype only needs to answer the question asked.
+example: A team 3D prints three handle designs and has operators test them for grip in one afternoon.
+benefits: Fast learning, low cost.
+limits: Prototype may differ from the final product.
+mistakes: Polishing the prototype; Not recording learning
+rel: rapid-learning-cycles set-based-concurrent-engineering 3p lppd
+ref: ward
+
++ study-phase-kentou
+purpose: To learn what is possible before choosing.
+how: Alternatives are studied by the team, with tests, until knowledge is enough to decide.
+when: At the start of development.
+apply: Define the questions; Explore options; Test; Record the learning; Decide
+benefits: A decision based on knowledge.
+limits: Needs discipline to end the study.
+mistakes: Never ending; Choosing before study
+rel: set-based-concurrent-engineering lppd concept-paper rapid-learning-cycles
+note: The Japanese kanji for the term are not confirmed and are left out.
+
++ target-costing
+detail: Target costing sets the allowable cost of a product from the market price and the profit the company needs, and then designs to reach it. The allowable cost equals the target selling price minus the target profit. It reverses the cost-plus approach. Gaps between the target and the estimate are closed by design changes, not by squeezing suppliers at the end.
+purpose: To design a product that can be made at a cost the market accepts.
+how: The target price and profit give the target cost, which is split to subsystems and tracked against estimates.
+when: At product planning and design.
+apply: Set the target price; Set the profit; Compute the allowable cost; Allocate to parts; Track estimates; Close gaps by design
+formula: Target cost = Target selling price - Target profit
+worked: Target price 100, target profit 12. // Target cost = 100 - 12 = 88.
+example: A pump with a target price of 100 and required profit of 12 has a cost target of 88, split among casing, motor and assembly.
+benefits: Cost decided at design, where most of it is set.
+limits: Needs reliable estimates and a market view.
+mistakes: Cutting supplier price at the end; Setting targets with no design plan
+rel: concept-paper design-in-quality lppd qfd
+ref: lexicon
+
++ trade-off-curves
+purpose: To show engineers the effect of design choices so they can choose with facts.
+how: Test data is plotted as a curve of performance against a design parameter, and used at design decisions.
+when: In product development.
+apply: Choose the parameters; Test; Plot; Store with conditions; Use in design reviews
+detail: Trade-off curves show how a performance measure changes with a design parameter, for example airflow against fan diameter. They store knowledge from tests in a form that engineers can use in the next design. They are a key part of Toyota's knowledge capture in product development as described by Ward and Sobek.
+example: A curve of seal life against groove depth lets the designer see the effect of a deeper groove on life and leakage.
+benefits: Quick, data-based design choices.
+limits: Valid only in the tested range.
+mistakes: Extrapolating; Losing the test conditions
+rel: set-based-concurrent-engineering knowledge-reuse lppd rapid-learning-cycles
+ref: ward
+
++ towering-technical-competencies
+purpose: To keep the design depth needed for sound decisions.
+how: Engineers develop deep skill through years of assignments, coaching and practice.
+when: As a long-term aim in engineering organisations.
+apply: Define the technical areas; Plan assignments; Coach; Review skills; Keep specialists in the line
+benefits: Better decisions and credibility.
+limits: Slow to build.
+mistakes: Moving engineers too often; Rewarding only generalists
+rel: chief-engineer-system lean-leadership-development sensei knowledge-reuse
+ref: morgan
+
++ qfd
+detail: Quality Function Deployment is a method for turning customer requirements into design and production requirements through linked matrices, the best known being the house of quality. It was developed in Japan, with Yoji Akao as a leading figure, from the late 1960s. A requirement is weighted by importance and linked to technical characteristics, so that effort goes to what matters to the customer. The matrices are only as good as the customer data behind them.
+purpose: To link customer needs to design decisions.
+how: Customer needs are listed with weights and related in a matrix to technical characteristics and targets.
+when: In concept and early design.
+apply: Collect customer needs; Rate importance; List technical characteristics; Fill the relationship matrix; Calculate priorities; Set targets
+formula: Priority of a characteristic = Sum of (customer importance x relationship strength)
+worked: Importance 5 and 3, relationship strengths 9 and 3 for one characteristic. // Priority = 5 x 9 + 3 x 3 = 54.
+example: A pump team finds that the sealing characteristic scores highest because leakage is important to customers.
+benefits: A traceable link from need to design.
+limits: Can become bulky and subjective.
+mistakes: Skipping customer study; Over-detailed matrices
+rel: customer-gemba concept-paper target-costing design-in-quality
+ref: akao
+
++ resident-engineer
+purpose: To solve problems close to the source and bring back knowledge.
+how: An engineer is placed at the plant or supplier for a period, works with the people there and reports back.
+when: During launch and for supplier problems.
+apply: Define the aim; Select the engineer; Set the period; Record learning; Update standards
+benefits: Fast problem solving and knowledge exchange.
+limits: Needs people who can be spared.
+mistakes: Remote management; No learning recorded
+rel: lean-product-launch supplier-development cross-functional-teams knowledge-reuse
+ref: morgan
+
++ lean-product-launch
+purpose: To start production smoothly and learn fast.
+how: Pilot builds, early problem solving and close contact between design and plant are used.
+when: At new product introduction.
+apply: Plan trial builds; Assign problem solvers; Record issues; Fix quickly; Update standards; Review
+detail: A lean launch uses pilot builds with the real process and team, finds problems early and fixes them at once, and carries lessons to the next launch. The aim is a steady ramp-up with built-in quality. Resident engineers and cross-functional teams are common features.
+example: Three trial builds of a new pump with the production crew each end with a problem list closed before the next build.
+benefits: Smoother ramp-up.
+limits: Needs time in the plan for trials.
+mistakes: Skipping trials; Not closing the problem list
+rel: resident-engineer 3p cross-functional-teams knowledge-reuse
+ref: morgan
+
++ lean-enterprise
+detail: The lean enterprise, as set out by Womack and Jones, is the set of firms that together create and deliver a product, working to cut waste across the whole value stream and sharing the gain. It goes beyond the plant to include suppliers, distributors and customers. Management of it requires trust and open sharing of information.
+purpose: To apply lean across the full chain.
+how: Partners map the whole flow, agree on improvements and share benefits.
+when: Where the chain, not one firm, sets cost and lead time.
+apply: Map the chain; Agree aims; Share data; Improve jointly; Share gains
+example: A manufacturer, its two main suppliers and a distributor map the flow of one product family and agree on a shared delivery schedule.
+benefits: Gains that single firms cannot get alone.
+limits: Needs trust and aligned incentives.
+mistakes: Pushing cost onto partners; Sharing no data
+rel: value-stream-management supplier-development lean-logistics lean-thinking
+ref: womacksol
+
++ lean-consumption
+purpose: To cut customer time and effort in getting what they want.
+how: The customer's whole process of finding, ordering, receiving and using is mapped and simplified.
+when: In service and product supply to customers.
+apply: Map the customer's process; Find the waste; Redesign; Test with customers
+example: A parts supplier adds a single order line and a confirmed delivery window, cutting a customer's time chasing orders.
+benefits: Better customer experience.
+limits: May need change at the provider.
+mistakes: Mapping only the provider's side
+rel: lean-provision customer-gemba lean-thinking value-stream-improvement
+ref: womacksol
+
++ lean-provision
+purpose: To supply with little waste.
+how: Provider processes are built to meet the need as it arises.
+when: In service and product supply.
+apply: Define the customer need; Map provision; Remove waste; Link to demand; Review
+benefits: Better service at lower cost.
+limits: Depends on knowledge of customer use.
+mistakes: Improving only internal cost
+rel: lean-consumption lean-enterprise lean-thinking build-to-order
+ref: womacksol
+
++ lean-startup
+detail: Lean Startup is a method set out by Eric Ries for building new products under uncertainty. It centres on a build, measure, learn loop: make a minimum viable product, test it with customers, measure and decide whether to persevere or change direction. It borrows ideas from lean manufacturing, though it applies to new business ventures and not to production. It is a complementary method.
+purpose: To learn quickly what customers want before investing heavily.
+how: A hypothesis is tested with a minimum product, and the result decides the next step.
+when: For new products and ventures with high uncertainty.
+apply: State the hypothesis; Build the minimum test; Measure; Learn; Persevere or pivot
+example: A firm tests a customer ordering portal with ten customers using a simple form before building a full system.
+benefits: Cheap early learning.
+limits: Not made for known, repetitive production.
+mistakes: Treating the minimum product as a final product; Not measuring
+rel: rapid-learning-cycles pdca lean-thinking rapid-prototyping
+ref: ries
+note: Lean Startup is a complementary method and did not originate at Toyota.
+
++ lean-thinking
+detail: Lean thinking is the term from the 1996 book by James Womack and Daniel Jones, which set out five principles: specify value from the customer's view, identify the value stream, make value flow, let the customer pull, and pursue perfection. It describes the ideas behind the Toyota system in a form that can be applied outside manufacturing.
+purpose: To give a general set of principles for removing waste.
+how: The five principles are applied in order to a product family or a service.
+when: As the framework for a lean programme in any industry.
+apply: Define value; Map the stream; Create flow; Establish pull; Seek perfection
+example: A repair centre defines value as a fast, right repair, maps the flow of a unit, removes waits, and moves to pull for parts.
+benefits: A short, general framework.
+limits: Principles need tools and practice.
+mistakes: Treating it as theory; Skipping the value step
+rel: perfection toyota-production-system lean-enterprise lean-transformation
+ref: womack
+
++ perfection
+purpose: To keep improvement going toward an ideal.
+how: After the first improvements, the process is re-examined for the next level of waste.
+when: Continually.
+apply: Define the ideal; Compare the present; Choose the next step; Improve; Repeat
+benefits: A long-term direction.
+limits: Never reached, which can discourage.
+mistakes: Declaring victory; Treating it as a target number
+rel: lean-thinking true-north kaizen toyota-way
+ref: womack
+
++ product-family
+purpose: To decide what stream to map and improve.
+how: Products are grouped by shared process steps and equipment in a matrix.
+when: At the start of a value stream study.
+apply: List products and steps; Build the matrix; Group by shared steps; Choose a family by volume or importance; Map it
+benefits: Maps that are simple and relevant.
+limits: A poor grouping gives a confusing map.
+mistakes: Grouping by appearance; Choosing too many products
+rel: value-stream-improvement flow-kaizen production-flow-analysis
+learn: vsm
+ref: rotherharris
+
++ value-stream-improvement
+purpose: To move from the current to the future state in planned steps.
+how: The future state is divided into loops, and each is planned, resourced and reviewed.
+when: After mapping.
+apply: Draw the future state; Divide into steps; Assign owners and dates; Review monthly; Update
+benefits: A path from map to change.
+limits: Needs a manager's time.
+mistakes: A map and no plan; No reviews
+rel: flow-kaizen process-kaizen value-stream-manager product-family
+learn: vsm
+ref: rotherharris
