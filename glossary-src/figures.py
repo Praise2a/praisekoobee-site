@@ -188,6 +188,92 @@ for w,c in [(14,'fa'),(70,'p'),(16,'fa'),(90,'p'),(12,'fa'),(110,'p'),(18,'fa')]
 b+=[T(200,140,'Gold: work being done. Dark: waiting.','t'),AR(20,170,380,170,'a'),T(200,195,'Lead time: order in, product out','t'),T(200,226,'Most of lead time is usually waiting','m')]
 fig('lead-time','Lead time: the whole elapsed time, most of it waiting. Illustration.',b)
 
+
+# --- batch 3 ---
+def row(y,n,lab,x0=20,w=44,g=10,hl=None):
+    o=[]
+    for k in range(n): o+=[R(x0+k*(w+g),y,w,34,'fa' if hl and k in hl else 'p'),T(x0+k*(w+g)+w/2,y+21,lab[k] if isinstance(lab,list) else lab,'t')]
+    return o
+b=[R(20,30,90,60,'p'),T(65,64,'Make big lot','t'),AR(110,60,150,60),R(150,30,100,60,'s'),T(200,56,'Stock','t'),T(200,74,'waiting','m'),AR(250,60,290,60),R(290,30,90,60,'p'),T(335,64,'Next step','t'),T(200,130,'Schedule says make it; the next step may not need it yet','t'),L(20,150,380,150,'m'),T(200,185,'Push: work is released by plan, not by use','m')]
+fig('push-production','Push production: work is released by the plan, whether or not the next step needs it. Illustration.',b)
+b=[R(20,40,90,60,'p'),T(65,74,'Supplier step','t'),AR(110,60,290,60),T(200,52,'material moves only when asked','m'),R(290,40,90,60,'p'),T(335,74,'Customer step','t'),P('M335,100 C335,150 65,150 65,100','a'),P('M65,100L59,111L71,111Z','fa'),T(200,168,'Signal: use triggers the next making','t'),T(200,215,'Pull: the customer step sends the signal back','m')]
+fig('pull-production','Pull production: use at the downstream step triggers making upstream. Illustration.',b)
+b=[R(20,40,80,50,'p'),T(60,70,'Process 1','t'),R(160,40,80,50,'p'),T(200,70,'Process 2','t'),R(300,40,80,50,'p'),T(340,70,'Process 3','t')]
+for k in range(5): b+=[R(104+k*10,100,8,14,'s',1),R(244+k*10,100,8,14,'s',1)]
+b+=[T(200,150,'Large lots move together, then queue before the next step','t'),T(200,200,'Parts wait far longer than they are worked on','m')]
+fig('batch-and-queue','Batch-and-queue: large lots move together and wait in queues between steps. Illustration.',b)
+b=[]
+names=['Breakdowns','Setup and adjust','Idling and stops','Reduced speed','Process defects','Startup yield']
+for k,n in enumerate(names):
+    y=22+k*34;w=[120,90,70,55,45,30][k];b+=[T(150,y+14,n,'t','end'),R(160,y,w,22,'fa' if k<3 else 'p'),]
+b+=[T(200,232,'Shapes of the six big losses; sizes are illustrative','m')]
+fig('six-big-losses','The six big equipment losses as bars. Sizes are illustrative.',b)
+b=[L(20,120,380,120,'s')]
+for x,w in [(30,110),(170,40),(250,90)]: b+=[R(x,100,w,40,'p')]
+b+=[T(85,124,'Running','t'),T(190,124,'Down','t'),T(295,124,'Running','t'),P('M30,90 L140,90','a'),T(85,78,'Time to failure','m'),P('M170,160 L210,160','a'),T(190,180,'Time to repair','m'),T(200,225,'MTBF averages the running spans; MTTR averages the repairs','m')]
+fig('mtbf','MTBF and MTTR: average running time between failures and average repair time. Illustration.',b)
+F['mttr']=F['mtbf']
+b=[R(40,60,150,110,'p'),R(55,80,50,70,'s'),R(125,80,50,70,'fa'),T(80,115,'Bin 1','t'),T(150,115,'Bin 2','t'),AR(200,115,260,115),R(260,80,110,70,'p'),T(315,112,'Use','t'),T(315,130,'Bin 1 first','t'),T(200,200,'When bin 1 is empty, send it back to be refilled','t'),T(200,226,'Bin 2 covers the supply time','m')]
+fig('two-bin-kanban','Two-bin kanban: when the first bin empties, send it back for refill while using the second. Illustration.',b)
+b=[R(20,70,50,50,'p'),T(45,100,'In','t'),R(100,70,200,50,'s'),T(200,100,'Fixed number of cards in the loop','t'),R(330,70,50,50,'p'),T(355,100,'Out','t'),AR(70,95,100,95),AR(300,95,330,95),P('M355,120 C355,175 45,175 45,120','a'),P('M45,120L39,131L51,131Z','fa'),T(200,200,'A job enters only when a finished one leaves','t'),T(200,226,'Total work in process stays constant','m')]
+fig('conwip','CONWIP: a fixed number of cards limits total work in process in a loop. Illustration.',b)
+b=[R(150,20,100,40,'p'),T(200,45,'Plant','t'),C(60,150,18,'p'),C(340,150,18,'p'),C(200,210,18,'p'),P('M185,60 L68,134','a'),P('M68,166 L185,204','a'),P('M215,204 L332,166','a'),P('M332,134 L215,60','a'),T(60,155,'A','t'),T(340,155,'B','t'),T(200,215,'C','t'),T(200,120,'Fixed route, fixed time','t'),T(200,138,'every cycle','m')]
+fig('milk-runs','A milk run: one vehicle follows a fixed route and schedule to collect or deliver from several points. Illustration.',b)
+b=[R(20,40,70,36,'p'),R(20,90,70,36,'p'),R(20,140,70,36,'p'),T(55,63,'Supplier 1','t'),T(55,113,'Supplier 2','t'),T(55,163,'Supplier 3','t'),R(160,70,90,100,'s',6),T(205,115,'Cross-dock','t'),T(205,133,'no storage','m'),R(310,60,70,36,'p'),R(310,120,70,36,'p'),T(345,83,'Customer 1','t'),T(345,143,'Customer 2','t'),AR(90,58,160,95),AR(90,108,160,115),AR(90,158,160,140),AR(250,100,310,80),AR(250,140,310,138),T(200,215,'Goods move from receiving to shipping with little or no storage','m')]
+fig('cross-docking','Cross-docking: inbound goods go straight to outbound loads with little storage. Illustration.',b)
+b=[R(20,40,360,150,'s',4),R(50,60,90,50,'p'),T(95,90,'Line','t'),R(160,60,70,50,'fa'),T(195,90,'Parts','t'),R(250,60,100,50,'p'),T(300,90,'Operator','t'),AR(195,110,195,140,'a'),T(195,158,'Within arm\'s reach at the place of use','t'),T(200,226,'Less walking, less handling, less searching','m')]
+fig('point-of-use-storage','Point-of-use storage: material stored where it is used. Illustration.',b)
+b=[]
+for k in range(5): b+=[R(30+k*70,70,54,40,'p'),T(57+k*70,94,'T%d'%(k+1),'t')]
+b+=[L(30,130,380,130,'m'),T(200,160,'Release work and collect finished product at a fixed interval','t'),T(200,226,'Each box is one release interval (the pitch)','m')]
+fig('paced-withdrawal','Paced withdrawal: work released and finished product collected at a fixed, frequent interval. Illustration.',b)
+b=[R(20,70,70,50,'p'),T(55,100,'Upstream','t'),R(130,70,90,50,'fa'),T(175,92,'Pacemaker','t'),T(175,108,'process','t'),R(260,70,70,50,'p'),T(295,100,'Shipping','t'),AR(90,95,130,95),AR(220,95,260,95),P('M60,60 C60,30 175,30 175,70','a'),T(120,25,'Schedule goes only here','m'),T(200,175,'The one point where the schedule is set; others follow by flow or pull','t')]
+fig('pacemaker-process','Pacemaker process: the single point in the stream where production is scheduled. Illustration.',b)
+b=[]
+seq='ABACABAC'
+for k,ch in enumerate(seq): b+=[R(22+k*45,80,40,40,'fa' if ch=='A' else 'p'),T(42+k*45,106,ch,'t')]
+b+=[T(200,150,'Models mixed in a repeating sequence instead of long runs of one model','t'),T(200,226,'Demand A:B:C = 4:2:2 in this example','m')]
+fig('mixed-model-scheduling','Mixed-model scheduling: a repeating sequence of models instead of long single-model runs. Illustration.',b)
+b=[C(200,115,70,'s'),T(200,112,'Every part','t'),T(200,130,'every interval','t')]
+for k,n in enumerate(['A','B','C','D']):
+    x=200+70*[0,1,0,-1][k];y=115+70*[-1,0,1,0][k];b+=[C(x,y,16,'fa' if k==0 else 'p'),T(x,y+4,n,'t')]
+b+=[T(200,232,'EPEI: how often each product is made, in time units, as a cycle','m')]
+fig('epei','EPEI: how often every product is made, as a repeating cycle. Illustration.',b)
+b=[T(60,40,'Walk','t','end'),T(60,70,'Load','t','end'),T(60,100,'Machine run','t','end'),T(60,130,'Unload','t','end'),T(60,160,'Walk back','t','end'),R(70,28,40,18,'p'),R(110,58,30,18,'p'),R(140,88,150,18,'fa'),R(290,118,30,18,'p'),R(320,148,40,18,'p'),T(200,200,'Operator works while the machine runs on its own','t'),T(200,226,'Takt time must cover the longest path','m')]
+fig('combination-table','Combination table: operator and machine times laid out against time. Illustration.',b)
+b=[T(200,28,'Tier 3: plant','t'),R(110,38,180,36,'p'),T(200,60,'Weekly','t'),T(200,100,'Tier 2: area','t'),R(70,110,260,36,'p'),T(200,132,'Daily','t'),T(200,172,'Tier 1: team','t'),R(30,182,340,36,'p'),T(200,204,'Every shift','t'),AR(380,200,380,50,'a'),T(335,16,'Escalate','m')]
+fig('tier-meetings','Tier meetings: short meetings at each level, with problems escalated up. Illustration.',b)
+b=[R(20,20,360,200,'s',4),L(40,120,370,120,'m','4 3'),P('M40,150 L90,110 L140,130 L190,90 L240,120 L290,80 L340,100','a'),T(40,235,'Time','m','start'),T(30,16,'Value','m','start'),T(200,38,'Plot over time, look for trend and runs around the mean','t')]
+fig('run-charts','Run chart: results plotted over time around the average. Illustration.',b)
+b=[L(30,200,380,200,'s')]
+for k,h in enumerate([20,45,80,120,95,60,30,12]): b+=[R(40+k*42,200-h,36,h,'fa' if h==120 else 'p',1)]
+b+=[T(200,36,'Histogram: how often each range of values occurs','t'),T(200,226,'The shape shows spread and centering','m')]
+fig('histograms','Histogram: how often each range of values occurs. Illustration.',b)
+b=[L(50,30,50,200,'s'),L(50,200,370,200,'s')]
+import random
+random.seed(3)
+for k in range(18):
+    x=70+k*16;y=190-k*8+random.randint(-18,18);b+=[C(x,y,4,'fa')]
+b+=[T(210,226,'Two measures plotted together: does one move with the other?','m'),T(210,20,'Scatter diagram','t')]
+fig('scatter-diagrams','Scatter diagram: two measures plotted against each other to see a relationship. Illustration.',b)
+b=[R(20,20,360,200,'s',4),T(110,45,'Defect type','t'),T(220,45,'Mon','t'),T(270,45,'Tue','t'),T(320,45,'Wed','t')]
+for r,n in enumerate(['Scratch','Dent','Burr','Wrong size']):
+    y=65+r*36;b+=[T(110,y+18,n,'t')]
+    for c,cnt in enumerate([2,1,3] if r%2==0 else [1,3,0]): b+=[T(220+c*50,y+18,'|'*cnt if cnt else '-','t')]
+b+=[T(200,238,'Tally marks recorded at the place and time of the event','m')]
+fig('check-sheets','Check sheet: tally marks recorded at the place and time events occur. Illustration.',b)
+b=[R(150,15,100,36,'p'),T(200,38,'Item in area','t'),AR(200,51,200,75),R(140,75,120,36,'p'),T(200,98,'Needed now?','t'),AR(130,93,60,93),T(95,85,'No','m'),R(10,140,100,40,'fa'),T(60,165,'Red tag','t'),AR(260,93,290,93),T(285,85,'Yes','m'),R(290,75,100,36,'p'),T(340,98,'Keep, mark','t'),T(200,222,'Tagged items are moved to a holding area for decision','m')]
+fig('red-tagging','Red tagging: items not needed now are tagged, moved and then decided on. Illustration.',b)
+b=[R(20,20,360,200,'s',4),L(60,40,60,200,'m'),L(340,40,340,200,'m'),R(130,60,140,100,'p'),T(200,115,'Equipment','t'),L(130,60,270,60,'fa'),L(130,160,270,160,'fa'),T(200,200,'Lines mark where things belong and where to walk','m')]
+fig('floor-marking','Floor marking: lines show where equipment, material and walkways belong. Illustration.',b)
+b=[C(140,100,60,'s'),C(260,100,60,'s'),C(200,160,60,'s'),T(112,85,'Muda: waste','t'),T(288,85,'Mura: unevenness','t'),T(200,190,'Muri: overburden','t'),T(200,235,'Three ideas that overlap: remove one and you often expose another','m')]
+fig('muda-mura-muri','Muda, mura and muri: waste, unevenness and overburden. Illustration.',b)
+b=[R(20,70,360,40,'s',4),R(20,70,36,40,'fa'),R(142,70,26,40,'fa'),R(300,70,30,40,'fa'),T(200,140,'Value-creating time: 36 + 26 + 30 = 92 s of a 480 s lead time','t'),T(200,170,'PCE = 92 / 480 = 19 percent (illustrative numbers)','t'),T(200,226,'Process cycle efficiency: share of lead time that is value-creating','m')]
+fig('pce','Process cycle efficiency: value-creating time as a share of lead time. Illustrative numbers.',b)
+b=[R(20,100,360,30,'s',3),L(60,100,60,40,'a'),L(130,100,130,40,'a'),L(200,100,200,40,'a'),L(270,100,270,40,'a'),L(340,100,340,40,'a'),L(60,40,340,40,'a'),T(200,28,'Pull cord along the line','t'),T(200,170,'Operator pulls the cord or presses a button','t'),T(200,190,'Line stops at the end of the work cycle if the problem cannot be fixed','t'),T(200,232,'Fixed-position stop','m')]
+fig('fixed-position-stop-system','Fixed-position stop system: a cord or button lets an operator stop the line at the end of the cycle. Illustration.',b)
+F['cellular-manufacturing']=F['u-cells']
+
 # line balancing alias to yamazumi
 F['line-balancing']={'cap':'Balanced work content below takt. Illustration.','svg':F['yamazumi']['svg']}
 js='(function(){var F='+json.dumps(F)+';window.LD=window.LD||{};LD.fig=F;if(LD.onfig)LD.onfig();})();'
