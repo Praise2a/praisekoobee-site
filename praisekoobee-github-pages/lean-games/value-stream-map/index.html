@@ -693,6 +693,7 @@ footer{padding:72px 0 40px}
     </div>
     <aside class="lf-panel lf-left vm-left" id="vm-left" aria-label="Steps">
       <header><p class="lf-kick">Lean Games &middot; Value stream mapping</p><h1>Map the chair plant</h1><p class="lf-sub">Walk it, draw it, redesign it, run it. Illustrative model.</p></header>
+      <div class="lf-tabs" role="tablist" aria-label="Mode" id="vm-mode"><button class="lf-tab on" id="vm-m-guided" role="tab" aria-selected="true" type="button">Guided</button><button class="lf-tab" id="vm-m-free" role="tab" aria-selected="false" type="button">Free build</button></div>
       <ol class="vm-prog" id="vm-prog" aria-label="Progress"></ol>
       <div id="vm-body"></div>
       <p class="sr-only" id="vm-sr" role="status" aria-live="polite"></p>
@@ -705,8 +706,8 @@ footer{padding:72px 0 40px}
           <button class="lf-tab" id="vm-t-run" role="tab" aria-selected="false" type="button">Run</button>
         </div>
         <span class="sp"></span>
-        <button class="lf-btn" id="vm-png-btn" type="button">Save as PNG</button>
-        <span style="display:flex;gap:4px"><button class="lf-btn" id="vm-v-plant" type="button" aria-pressed="true">Plant</button><button class="lf-btn" id="vm-v-split" type="button" aria-pressed="false">Split</button><button class="lf-btn" id="vm-v-map" type="button" aria-pressed="false">Map</button></span>
+        <button class="lf-btn" id="vm-undo" type="button" hidden>Undo</button><button class="lf-btn" id="vm-redo" type="button" hidden>Redo</button><button class="lf-btn" id="vm-zin" type="button">Zoom in</button><button class="lf-btn" id="vm-zfit" type="button">Fit</button><button class="lf-btn" id="vm-png-btn" type="button">Save as PNG</button><button class="lf-btn" id="vm-print" type="button">Print</button>
+        <span style="display:flex;gap:4px"><button class="lf-btn" id="vm-v-plant" type="button" aria-pressed="true">Plant</button><button class="lf-btn" id="vm-v-split" type="button" aria-pressed="false">Split</button><button class="lf-btn" id="vm-v-map" type="button" aria-pressed="false" title="The map takes the whole width. Use Steps to bring the panel back.">Map, full width</button></span>
       </div>
       <div class="vm-dockbody" id="vm-dockbody"></div>
     </section>
@@ -722,6 +723,7 @@ footer{padding:72px 0 40px}
       <li><strong>Draw the current-state map.</strong> One symbol at a time: customer, supplier, production control, process boxes, data boxes, inventory triangles, push arrows, information flow, and the timeline. The data boxes and counts have to match what you collected.</li>
       <li><strong>Read it.</strong> Takt time, which process cannot make what is ordered, and where the days go.</li>
       <li><strong>Design the future state.</strong> The questions come in the order used in <em>Learning to See</em> by Mike Rother and John Shook (Lean Enterprise Institute, 1998): finished goods, flow, supermarkets, the pacemaker, levelling, and the improvements the design needs. The map and the plant change as you answer.</li>
+      <li><strong>Free build.</strong> The second tab in the panel gives you a blank map or three ready examples (the chair plant, a bracket shop and a carton line). Every name and number is editable on the current and the future map, with undo, redo, PNG and print, and the same 40-day run.</li>
       <li><strong>Run both plants for 40 days</strong> from today's stock, on the same orders, with an option for two breakdowns. Compare lead time, chairs in the plant and chairs shipped against ordered.</li>
     </ol>
     <h2 class="lf-h2">What is in the model</h2>
@@ -958,5 +960,5 @@ footer{padding:72px 0 40px}
 })();
 </script>
 
-<script src="vm/vm-engine.js"></script><script src="vm/vm-map.js"></script><script type="module" src="vm/vm-view.js"></script><script src="vm/vm-ui.js"></script><script src="/theme.js"></script></body>
+<script src="vm/vm-engine.js"></script><script src="vm/vm-map.js"></script><script type="module" src="vm/vm-view.js"></script><script src="vm/vm-ui.js"></script><script src="vm/vm-free.js"></script><script src="/theme.js"></script></body>
 </html>

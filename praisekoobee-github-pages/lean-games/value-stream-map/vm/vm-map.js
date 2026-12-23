@@ -6,7 +6,7 @@
   var MAP = {}, VM = g.VM;
   var W = 1560, H = 640, BG = "#1A1816", PANEL = "#2A2622", LINE = "#C5BDB2", INK = "#E8E2D6", MUTE = "#A39B90", GOLD = "#C9A961", YEL = "#E3B341", GRN = "#6FB58A", BLU = "#6BA7D6", RED = "#E0705A";
   var PX = [285, 500, 715, 930, 1145], PY = 250, GAPX = [177, 392, 607, 822, 1037];   // process centres; stock x on the arrow after each (index 0 is in front of cut)
-  MAP.W = W; MAP.H = H - 74; MAP.PX = PX;
+  MAP.W = W - 40; MAP.H = H - 74; MAP.PX = PX;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function t(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + Math.round((o.size || 12) * 1.14 * 10) / 10 + '" fill="' + (o.fill || INK) + '" text-anchor="' + (o.anchor || "middle") + '" font-weight="' + (o.bold ? 600 : 400) + '" font-family="IBM Plex Sans,Arial,sans-serif"' + (o.cls ? ' class="' + o.cls + '"' : "") + '>' + esc(s) + "</text>"; }
   function r(x, y, w, h, fill, stroke, rx, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + (fill || "none") + '" stroke="' + (stroke || "none") + '" stroke-width="' + (sw || 1.5) + '"/>'; }
@@ -29,8 +29,8 @@
     return '<path d="M' + x1 + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h - 5) + "L" + x2 + " " + y + "L" + (x2 - hd) + " " + (y + h + 5) + "L" + (x2 - hd) + " " + (y + h) + "L" + x1 + " " + (y + h) + 'Z" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
   }
   function flowArrow(x1, x2, y) { return ln(x1, y, x2, y, LINE, 2.2, 'marker-end="url(#mA)"'); }
-  function supermarket(x, y, qty, max, hot) {
-    return '<g><path d="M' + (x - 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y + 22) + "L" + (x - 24) + " " + (y + 22) + "M" + (x - 24) + " " + (y - 7) + "L" + (x + 24) + " " + (y - 7) + "M" + (x - 24) + " " + (y + 8) + "L" + (x + 24) + " " + (y + 8) + '" stroke="' + (hot ? GOLD : GRN) + '" stroke-width="2.4" fill="none"/>' + t(x, y + 38, "max " + fmt(max), { size: 11, bold: 1 }) + t(x, y + 51, f1(max / VM.DEMAND) + " d", { size: 10.5, fill: MUTE }) + "</g>";
+  function supermarket(x, y, qty, max, hot, dem) {
+    return '<g><path d="M' + (x - 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y + 22) + "L" + (x - 24) + " " + (y + 22) + "M" + (x - 24) + " " + (y - 7) + "L" + (x + 24) + " " + (y - 7) + "M" + (x - 24) + " " + (y + 8) + "L" + (x + 24) + " " + (y + 8) + '" stroke="' + (hot ? GOLD : GRN) + '" stroke-width="2.4" fill="none"/>' + t(x, y + 38, "max " + fmt(max), { size: 11, bold: 1 }) + t(x, y + 51, f1(max / dem) + " d", { size: 10.5, fill: MUTE }) + "</g>";
   }
   function fifo(x, y, max) {
     return '<g>' + ln(x - 42, y - 12, x + 42, y - 12, GRN, 2.6) + ln(x - 42, y + 12, x + 42, y + 12, GRN, 2.6) + ln(x - 34, y, x + 34, y, GRN, 1.6, 'marker-end="url(#mG)"') + t(x, y - 17, "FIFO", { size: 10.5, bold: 1, fill: GRN }) + t(x, y + 30, "max " + fmt(max), { size: 11, bold: 1 }) + "</g>";
@@ -54,19 +54,20 @@
     var b = DEFS + r(0, 0, W, H, BG);
     var hl = o.hl || "";
     // customer, supplier, production control
-    if (has("cust")) b += factory(1470, 95, VM.PLANT.customer.name, VM.DEMAND + " chairs a day", "cust");
-    if (has("sup")) b += factory(95, 95, VM.PLANT.supplier.name, null, "sup");
+    var D = A.demand, unit = s.unit || "chairs", cn = s.custName || VM.PLANT.customer.name, sn = s.supName || VM.PLANT.supplier.name, pn = s.ctrlName || "Production control";
+    if (has("cust")) b += factory(1470, 95, cn, D + " " + unit + " a day", "cust");
+    if (has("sup")) b += factory(95, 95, sn, null, "sup");
     var ctrlX = 700, ctrlY = 62;
-    if (has("ctrl")) b += '<g>' + r(ctrlX - 95, ctrlY - 22, 190, 38, PANEL, BLU, 3, 1.8) + r(ctrlX - 105, ctrlY + 16, 210, 10, PANEL, BLU, 2, 1.8) + t(ctrlX, ctrlY + 2, "Production control", { size: 12.5, bold: 1 }) + "</g>";
+    if (has("ctrl")) b += '<g>' + r(ctrlX - 95, ctrlY - 22, 190, 38, PANEL, BLU, 3, 1.8) + r(ctrlX - 105, ctrlY + 16, 210, 10, PANEL, BLU, 2, 1.8) + t(ctrlX, ctrlY + 2, pn, { size: 12.5, bold: 1 }) + "</g>";
     // trucks
     if (has("truck")) {
-      b += truck(95, 290, "Tube delivery", s.supplier.every === 1 ? "1 truck a day" : "1 truck a week");
-      b += truck(1385, 290, "Chairs to customer", "1 truck a day");
+      b += truck(95, 290, "Delivery in", s.supplier.every === 1 ? "1 truck a day" : (s.supplier.every === 5 ? "1 truck a week" : "1 truck every " + s.supplier.every + " days"));
+      b += truck(1385, 290, "Shipment out", "1 truck a day");
     }
     // information flow
     if (has("info")) {
-      b += zig(1425, 62, ctrlX + 105, 62) + t(1262, 52, "90-day forecast", { size: 10.5, fill: BLU }) + t(1262, 78, "and weekly firm orders", { size: 10.5, fill: BLU });
-      b += ln(ctrlX - 105, 62, 150, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 52, "Weekly tube order", { size: 10.5, fill: LINE });
+      b += zig(1425, 62, ctrlX + 105, 62) + t(1262, 52, "Forecast", { size: 10.5, fill: BLU }) + t(1262, 78, "and firm orders", { size: 10.5, fill: BLU });
+      b += ln(ctrlX - 105, 62, 150, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 52, "Order to supplier", { size: 10.5, fill: LINE });
       if (s.control.mode === "mrp") {
         b += ln(ctrlX, ctrlY + 26, ctrlX, 150, LINE, 1.5);
         b += ln(PX[0], 150, PX[4], 150, LINE, 1.5);
@@ -95,8 +96,8 @@
       if (arrowsOn && (k < 5 || has("truck"))) { var a = ax[k]; b += l.type === "push" ? pushArrow(a[0], a[1], y0) : flowArrow(a[0], a[1], y0); }
       if (drawStock) {
         var hot = hl === "stock" + k;
-        if (l.type === "push") b += tri(sx[k], sy, q, q / VM.DEMAND, "", hot);
-        else if (l.type === "super") { b += supermarket(sx[k], sy, q, l.max, hot); if (k > 0) b += kanbanCard(sx[k] - 25, y0 + 36, "w") + t(sx[k] - 25, y0 + 58, "withdrawal", { size: 9.5, fill: BLU }); }
+        if (l.type === "push") b += tri(sx[k], sy, q, q / D, "", hot);
+        else if (l.type === "super") { b += supermarket(sx[k], sy, q, l.max, hot, D); if (k > 0) b += kanbanCard(sx[k] - 25, y0 + 36, "w") + t(sx[k] - 25, y0 + 58, "withdrawal", { size: 9.5, fill: BLU }); }
         else if (l.type === "fifo") b += fifo(sx[k], y0, l.max);
       }
     }
@@ -112,7 +113,7 @@
         var v = (V && V.data && V.data[i]) || null, rows = [["C/T", v ? v.ct : p.ct, " s"], ["C/O", v ? v.co : p.co, " s"], ["Uptime", v ? v.up : Math.round(p.up * 100), " %"], ["Operators", v ? v.ops : p.ops, ""], ["Lot", v ? v.batch : p.batch, " pcs"]];
         b += r(x - 56, PY + 17, 112, 6 + rows.length * 15 + (o.showCap ? 16 : 0), "none", hl === "data" + i ? GOLD : (bn ? RED : LINE), 0, hl === "data" + i ? 2.8 : 1.6);
         rows.forEach(function (row, j) { b += t(x - 50, PY + 34 + j * 15, row[0], { size: 10.5, anchor: "start", fill: MUTE }) + t(x + 50, PY + 34 + j * 15, (row[1] === "" || row[1] == null ? "—" : fmt(row[1])) + (row[1] === "" || row[1] == null ? "" : row[2]), { size: 11, anchor: "end", bold: 1 }); });
-        if (o.showCap) b += t(x - 50, PY + 34 + 5 * 15 + 1, "Per day", { size: 10.5, anchor: "start", fill: MUTE }) + t(x + 50, PY + 34 + 5 * 15 + 1, fmt(A.caps[i]) + "/d", { size: 11, anchor: "end", bold: 1, fill: A.caps[i] >= VM.DEMAND ? GRN : RED });
+        if (o.showCap) b += t(x - 50, PY + 34 + 5 * 15 + 1, "Per day", { size: 10.5, anchor: "start", fill: MUTE }) + t(x + 50, PY + 34 + 5 * 15 + 1, fmt(A.caps[i]) + "/d", { size: 11, anchor: "end", bold: 1, fill: A.caps[i] >= D ? GRN : RED });
       }
     }
     // heijunka box
@@ -137,7 +138,7 @@
       b += '<path d="' + path + '" fill="none" stroke="' + LINE + '" stroke-width="1.8"/>' + b2;
       b += r(1398, 490, 148, 84, "#0f0e0d", GOLD, 2, 1.4) + t(1408, 509, "Lead time", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 509, f1(A.ltDays) + " days", { size: 12, anchor: "end", bold: 1 }) + t(1408, 529, "Process time", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 529, A.ptSec + " s", { size: 12, anchor: "end", bold: 1 }) + t(1408, 549, "Value-adding", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 549, (A.vaPct < 1 ? A.vaPct.toFixed(2) : f1(A.vaPct)) + " %", { size: 12, anchor: "end", bold: 1 }) + t(1408, 568, "Takt", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 568, f1(A.takt) + " s", { size: 12, anchor: "end", bold: 1 });
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 ' + W + " " + (H - 74) + '" role="img" aria-label="' + esc((fut ? "Future" : "Current") + " state value stream map of the Prairie Seating chair plant. Lead time " + f1(A.ltDays) + " days, process time " + A.ptSec + " seconds, takt time " + f1(A.takt) + " seconds.") + '">' + b + "</svg>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 24 ' + (W - 40) + " " + (H - 74) + '" role="img" aria-label="' + esc((fut ? "Future" : "Current") + " state value stream map. Lead time " + f1(A.ltDays) + " days, process time " + A.ptSec + " seconds, takt time " + f1(A.takt) + " seconds.") + '">' + b + "</svg>";
   };
   g.MAP = MAP;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -54,6 +54,9 @@
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   VM.clone = clone;
+  function DM(s) { return (s && s.demand) || VM.DEMAND; }
+  function AV(s) { return (s && s.avail) || VM.AVAIL; }
+  VM.dem = DM; VM.av = AV;
   /* A state is everything that changes between the current map and a future map. */
   VM.current = function () {
     return {
@@ -114,17 +117,17 @@
 
   /* The numbers on the map. */
   VM.analyze = function (s) {
-    var A = { takt: VM.AVAIL / VM.DEMAND, demand: VM.DEMAND };
-    A.caps = s.procs.map(function (p) { return VM.cap(p); });
+    var dm = DM(s), av = AV(s), A = { takt: av / dm, demand: dm, avail: av };
+    A.caps = s.procs.map(function (p) { return VM.cap(p, av); });
     A.bottleneck = -1; var worst = 1e9;
     A.caps.forEach(function (c, i) { if (c < worst) { worst = c; A.bottleneck = i; } });
-    A.meets = A.caps.map(function (c) { return c >= VM.DEMAND; });
+    A.meets = A.caps.map(function (c) { return c >= dm; });
     A.stocks = (s.mapStocks || s.stocks).slice();
-    A.stockDays = A.stocks.map(function (q) { return q / VM.DEMAND; });
+    A.stockDays = A.stocks.map(function (q) { return q / dm; });
     A.ptSec = s.procs.reduce(function (a, p) { return a + p.ct; }, 0);
     A.waitDays = A.stockDays.reduce(function (a, d) { return a + d; }, 0);
-    A.ltDays = A.waitDays + A.ptSec / VM.AVAIL;
-    A.vaPct = 100 * (A.ptSec / VM.AVAIL) / A.ltDays;
+    A.ltDays = A.waitDays + A.ptSec / av;
+    A.vaPct = A.ltDays > 0 ? 100 * (A.ptSec / av) / A.ltDays : 0;
     A.ops = s.procs.reduce(function (a, p) { return a + p.ops; }, 0);
     A.pitchMin = s.level ? s.pitch * A.takt / 60 : null;
     return A;
@@ -133,18 +136,18 @@
   /* The run. Steps of one minute of a 15-hour day. Downstream first, so a lane that is full holds the process behind it. */
   VM.simulate = function (s, days, o) {
     o = o || {}; days = days || 30;
-    var N = s.procs.length, st = s.stocks.slice(), lim = [], mrp = s.control.mode === "mrp";
+    var N = s.procs.length, st = s.stocks.slice(), lim = [], mrp = s.control.mode === "mrp", dm = DM(s), av = AV(s), dscale = dm / VM.DEMAND;
     for (var i = 0; i < 6; i++) lim.push(s.links[i].type === "push" ? Infinity : s.links[i].max);
     // a supermarket or lane that sits downstream of the pacemaker cannot be pulled: the pacemaker sets the pace, so treat it as push
     var pace = s.control.pace;
     var effLim = lim.map(function (m, k) { return (!mrp && pace != null && k > pace + 1) ? Infinity : m; });
-    var caps = s.procs.map(function (p) { return VM.cap(p) / DAY_MIN; });
+    var caps = s.procs.map(function (p) { return VM.cap(p, av) / DAY_MIN; });
     var ev = o.disrupt === false ? [] : VM.EVENTS;
     var out = { days: days, hourly: [], daily: [], shortDays: 0 };
     var backlog = 0, shippedTot = 0, demandTot = 0, produced = new Array(N).fill(0);
     var blocked = new Array(N).fill(0), starved = new Array(N).fill(0), busy = new Array(N).fill(0);
     for (var d = 0; d < days; d++) {
-      var dem = VM.WEEK[d % 5], dayShip = 0, dayProd = new Array(N).fill(0), dayStarve = 0;
+      var dem = VM.WEEK[d % 5] * dscale, dayShip = 0, dayProd = new Array(N).fill(0), dayStarve = 0;
       for (var m = 0; m < DAY_MIN; m++) {
         // customer takes chairs from finished stock through the day
         var want = dem / DAY_MIN, take = Math.min(want, st[5]); st[5] -= take; dayShip += take;
@@ -152,7 +155,7 @@
           var q = caps[k];
           for (var e = 0; e < ev.length; e++) if (ev[e].day === d && ev[e].proc === k && m >= ev[e].from * 60 && m < (ev[e].from + ev[e].hours) * 60) q = 0;
           var avail = st[k];
-          var rel = (mrp || effLim[k + 1] === Infinity) ? VM.RELEASE * VM.DEMAND / DAY_MIN : Infinity;
+          var rel = (mrp || effLim[k + 1] === Infinity) ? VM.RELEASE * dm / DAY_MIN : Infinity;
           var space = mrp ? Infinity : (effLim[k + 1] === Infinity ? Infinity : Math.max(0, effLim[k + 1] - st[k + 1]));
           var f = Math.min(q, avail, rel, space);
           if (k === 0 && avail <= 0) f = 0;
@@ -178,14 +181,14 @@
     };
     var stockTail = L.reduce(function (a, x) { return a + x.st.reduce(function (b, q) { return b + q; }, 0); }, 0) / n;
     out.tail.stock = stockTail + (s.stocks[0] > 0 ? 0 : 0);
-    out.tail.ltDays = (out.tail.stock - 0) / VM.DEMAND + s.procs.reduce(function (a, p) { return a + p.ct; }, 0) / VM.AVAIL; // stock in the run counts tube store as held level
+    out.tail.ltDays = out.tail.stock / dm + s.procs.reduce(function (a, p) { return a + p.ct; }, 0) / av; // stock in the run counts tube store as held level
     return out;
   };
 
   /* What the run shows, in words, from the numbers. */
   VM.diagnose = function (s, r) {
-    var A = VM.analyze(s), msgs = [], N = s.procs.length;
-    A.caps.forEach(function (c, i) { if (c < VM.DEMAND) { var fgm = s.links[5].type === "push" ? s.stocks[5] : s.links[5].max, dd = Math.round(fgm / (VM.DEMAND - c)); msgs.push({ k: "bad", t: s.procs[i].name + " can make " + Math.round(c) + " chairs a day and demand is " + VM.DEMAND + ". Finished stock covers the gap for about " + dd + " days, then the plant ships less than is ordered.", at: i }); } });
+    var A = VM.analyze(s), msgs = [], N = s.procs.length, dm = DM(s);
+    A.caps.forEach(function (c, i) { if (c < dm) { var fgm = s.links[5].type === "push" ? s.stocks[5] : s.links[5].max, dd = Math.round(fgm / (dm - c)); msgs.push({ k: "bad", t: s.procs[i].name + " can make " + Math.round(c) + " a day and demand is " + dm + ". Finished stock covers the gap for about " + dd + " days, then the plant ships less than is ordered.", at: i }); } });
     s.links.forEach(function (l, i) { if (l.type !== "push" && s.control.mode === "mrp" && i > 0) { msgs.push({ k: "bad", t: "A " + (l.type === "fifo" ? "lane" : "supermarket") + " is drawn after " + s.procs[i - 1].name + " but production control still releases a schedule to every process, so nothing stops the process when the lane or supermarket is full. Choose one point to schedule in step 5.", at: i }); } });
     var pace = s.control.pace;
     if (s.control.mode !== "mrp" && pace != null) { for (var k = pace + 2; k < s.links.length; k++) if (s.links[k].type === "super") msgs.push({ k: "bad", t: "A supermarket sits downstream of the pacemaker (" + s.procs[pace].name + "). Chairs that pass the pacemaker should flow in sequence, so that point cannot be pulled.", at: k }); }

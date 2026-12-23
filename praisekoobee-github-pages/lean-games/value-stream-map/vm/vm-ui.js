@@ -16,7 +16,10 @@
     showCap: false, answered: {}, choices: VM.noChoices(), fut: null, runs: null, hour: 0, playing: false, speed: 1, tab: "cur", plant: "cur", disrupt: true, mood: ""
   };
   var cur = VM.current(), curA = VM.analyze(cur);
-  var view = null, last = null;
+  var view = null, last = null; window.VMX = window.VMX || {};
+  var Z = 1;
+  function zoom(z) { Z = z; var m = document.querySelector("#vm-dockbody .vm-map"); if (m) { m.classList.toggle("z", z > 1); var sv = m.querySelector("svg"); if (sv) sv.style.width = z > 1 ? z * 100 + "%" : "100%"; } }
+  window.VMX.applyZoom = function () { zoom(Z); };
   function announce(t) { var s = $("vm-sr"); if (s) s.textContent = t; }
 
   /* ---------- small symbol icons for the choices ---------- */
@@ -65,18 +68,19 @@
   function hasStocks() { return Object.keys(U.collected).some(function (k) { return k.charAt(0) === "s" && k.length === 2; }); }
 
   /* ---------- the dock: map, future map, run ---------- */
-  function dockView(v) { var d = $("vm-dock"); d.setAttribute("data-view", v); insets(v); $("vm-v-plant").setAttribute("aria-pressed", String(v === "plant")); $("vm-v-split").setAttribute("aria-pressed", String(v === "split")); $("vm-v-map").setAttribute("aria-pressed", String(v === "map")); }
+  function dockView(v) { var d = $("vm-dock"); d.setAttribute("data-view", v); $("vm-app").classList.toggle("mapfull", v === "map" && U.mode !== "free"); insets(v); $("vm-v-plant").setAttribute("aria-pressed", String(v === "plant")); $("vm-v-split").setAttribute("aria-pressed", String(v === "split")); $("vm-v-map").setAttribute("aria-pressed", String(v === "map")); }
   function setTab(t) { U.tab = t; ["cur", "fut", "run"].forEach(function (k) { var b = $("vm-t-" + k); b.setAttribute("aria-selected", String(k === t)); b.classList.toggle("on", k === t); }); drawDock(); }
   function futureState() { U.fut = VM.future(U.choices); return U.fut; }
   function drawDock() {
+    if (U.mode === "free" && window.VMF) return window.VMF.drawDock();
     var body = $("vm-dockbody");
     if (U.tab === "cur") {
       var o = { reveal: U.reveal, vals: { data: U.vals.data, stock: U.vals.stock.length ? U.vals.stock : null }, showCap: U.showCap, mark: { bottleneck: curA.bottleneck }, hl: U.hl || "" };
       if (U.phase === "design" || U.phase === "run" || U.phase === "done" || U.phase === "read") { o = { reveal: { all: true }, showCap: true, mark: { bottleneck: curA.bottleneck } }; }
-      body.innerHTML = '<div class="vm-map" id="vm-svgwrap">' + MAP.render(cur, curA, o) + "</div>";
+      body.innerHTML = '<div class="vm-map" id="vm-svgwrap">' + MAP.render(cur, curA, o) + "</div>"; zoom(Z);
     } else if (U.tab === "fut") {
       var f = futureState(), fa = VM.analyze(f);
-      body.innerHTML = '<div class="vm-map" id="vm-svgwrap">' + MAP.render(f, fa, { reveal: { all: true }, future: true, showCap: true, mark: { bottleneck: fa.bottleneck } }) + "</div>";
+      body.innerHTML = '<div class="vm-map" id="vm-svgwrap">' + MAP.render(f, fa, { reveal: { all: true }, future: true, showCap: true, mark: { bottleneck: fa.bottleneck } }) + "</div>"; zoom(Z);
     } else { drawRun(); }
   }
   function mapBlob(cb) {
@@ -86,7 +90,7 @@
     img.src = url;
   }
 
-  function insets(v) { if (!view || !view.setInset) return; var w = window.innerWidth, h = $("vm-stage").clientHeight; if (w <= 1100) { view.setInset(0, v === "split" ? h * 0.4 : 0); return; } view.setInset(440, v === "split" ? h * 0.54 : 0); }
+  function insets(v) { if (!view || !view.setInset) return; var w = window.innerWidth, h = $("vm-stage").clientHeight; if (w <= 900) { view.setInset(0, v === "split" ? h * 0.4 : 0); return; } view.setInset(v === "map" ? 0 : $("vm-left").offsetWidth + 56, v === "split" ? h * 0.54 : 0); }
   window.addEventListener("resize", function () { insets($("vm-dock").getAttribute("data-view")); });
   /* ---------- left panel helpers ---------- */
   function progress() {
@@ -320,7 +324,7 @@
     var stockC = c.daily.map(function (d) { return d.st.reduce(function (a, q) { return a + q; }, 0); }), stockF = f.daily.map(function (d) { return d.st.reduce(function (a, q) { return a + q; }, 0); });
     var ymax = Math.max(500, Math.ceil(Math.max.apply(null, stockC.concat(stockF)) / 5000) * 5000);
     var fillC = c.daily.map(function (d) { return 100 * d.shipped / d.dem; }), fillF = f.daily.map(function (d) { return 100 * d.shipped / d.dem; });
-    body.innerHTML = '<div class="vm-run"><div>' + lineChart("Chairs in the plant, by day (all stock points)", [{ v: stockC, c: "#e0705a" }, { v: stockF, c: "#7fd09c" }], ymax, function (v) { return fmt(v); }, true) + '<p class="vm-key"><i style="background:#e0705a"></i>Current plant<i style="background:#7fd09c"></i>Future plant <i style="background:#e3b341"></i>Today</p>' + lineChart("Chairs shipped as a percent of chairs ordered, by day", [{ v: fillC.map(function (v) { return v; }), c: "#e0705a" }, { v: fillF, c: "#7fd09c" }], 100, function (v) { return Math.round(v) + "%"; }, false) + '</div><div>' + resultTable() + '<p class="vm-p" id="vm-readout" aria-live="off"></p></div></div>';
+    body.innerHTML = '<div class="vm-run"><div>' + lineChart("Chairs in the plant, by day (all stock points)", [{ v: stockC, c: "#e0705a" }, { v: stockF, c: "#7fd09c" }], ymax, function (v) { return fmt(v); }, U.mode !== "free") + '<p class="vm-key"><i style="background:#e0705a"></i>Current plant<i style="background:#7fd09c"></i>Future plant <i style="background:#e3b341"></i>Today</p>' + lineChart("Chairs shipped as a percent of chairs ordered, by day", [{ v: fillC.map(function (v) { return v; }), c: "#e0705a" }, { v: fillF, c: "#7fd09c" }], 100, function (v) { return Math.round(v) + "%"; }, false) + '</div><div>' + resultTable() + '<p class="vm-p" id="vm-readout" aria-live="off"></p></div></div>';
   }
   function resultTable() {
     var R = U.runs, c = R.cur.tail, f = R.fut.tail, A = R.curA, B = R.futA;
@@ -347,15 +351,31 @@
   }
   function dl(blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
+  function printMap() {
+    var w = $("vm-svgwrap"); if (!w) { setTab(U.tab === "run" ? "cur" : U.tab); w = $("vm-svgwrap"); if (!w) return; }
+    var d = document.createElement("div"); d.id = "vm-print-sheet"; d.innerHTML = "<h1 style=\"font:600 18px Arial;margin:0 0 6px\">" + (U.tab === "fut" ? "Future" : "Current") + " state value stream map</h1>" + w.innerHTML + "<p style=\"font:11px Arial\">praisekoobee.com/lean-games/value-stream-map/ &middot; illustrative model</p>";
+    document.body.appendChild(d); document.body.classList.add("vm-printing");
+    var done = function () { document.body.classList.remove("vm-printing"); d.remove(); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); window.print(); setTimeout(done, 1500);
+  }
+  function setMode(m) {
+    U.mode = m; $("vm-m-guided").classList.toggle("on", m === "guided"); $("vm-m-free").classList.toggle("on", m === "free"); $("vm-m-guided").setAttribute("aria-selected", String(m === "guided")); $("vm-m-free").setAttribute("aria-selected", String(m === "free"));
+    ["vm-undo", "vm-redo"].forEach(function (id) { $(id).hidden = m !== "free"; }); $("vm-prog").style.display = m === "free" ? "none" : "";
+    if (m === "free") { U.playing = false; view && view.setHot([]); window.VMF.enter(); }
+    else { window.VMF && window.VMF.leave(); resume(); }
+  }
+  function resume() { var ph = U.phase; if (ph === "intro") intro(); else if (ph === "walk") { walkPanel(); } else if (ph === "draw") { dockView("split"); setTab("cur"); drawStep(); } else if (ph === "read") { setTab("cur"); readStep(); } else if (ph === "design") { setTab("fut"); designStep(); } else if (ph === "run") { setTab("run"); runPanel(); runFrame(0); } else { startReview(); } }
   /* ---------- boot ---------- */
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view && view.goto(b.getAttribute("data-cam")); }); });
     $("vm-v-plant").addEventListener("click", function () { dockView("plant"); }); $("vm-v-split").addEventListener("click", function () { dockView("split"); }); $("vm-v-map").addEventListener("click", function () { dockView("map"); });
-    $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { if (U.phase === "design" || U.phase === "run" || U.phase === "done") setTab("fut"); }); $("vm-t-run").addEventListener("click", function () { if (U.runs) setTab("run"); });
-    $("vm-open-left").addEventListener("click", function () { var l = $("vm-left"), o = !l.classList.contains("open"); l.classList.toggle("open", o); this.setAttribute("aria-expanded", String(o)); });
+    $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { if (U.mode === "free" || U.phase === "design" || U.phase === "run" || U.phase === "done") setTab("fut"); }); $("vm-t-run").addEventListener("click", function () { if (U.runs || U.mode === "free") setTab("run"); });
+    $("vm-open-left").addEventListener("click", function () { var l = $("vm-left"), o = !l.classList.contains("open"); l.classList.toggle("open", o); $("vm-app").classList.toggle("pnl", o); if (U.mode === "free") this.textContent = o ? "Hide editor" : "Show editor"; this.setAttribute("aria-expanded", String(o)); });
     $("vm-png-btn").addEventListener("click", function () { mapBlob(function (b) { dl(b, "value-stream-map.png"); }); });
     $("vm-st-cur").addEventListener("click", function () { U.plant = "cur"; syncScene(); $("vm-st-cur").setAttribute("aria-pressed", "true"); $("vm-st-fut").setAttribute("aria-pressed", "false"); });
     $("vm-st-fut").addEventListener("click", function () { if (!U.fut) futureState(); U.plant = "fut"; syncScene(); $("vm-st-cur").setAttribute("aria-pressed", "false"); $("vm-st-fut").setAttribute("aria-pressed", "true"); });
+    $("vm-print").addEventListener("click", printMap);
+    $("vm-zin").addEventListener("click", function () { zoom(Z >= 2 ? 2 : (Z < 1.25 ? 1.25 : (Z < 1.5 ? 1.5 : 2))); }); $("vm-zfit").addEventListener("click", function () { zoom(1); });
+    $("vm-m-guided").addEventListener("click", function () { setMode("guided"); }); $("vm-m-free").addEventListener("click", function () { setMode("free"); });
     if (window.innerWidth <= 900) { dockView("plant"); $("vm-left").classList.add("open"); $("vm-open-left").setAttribute("aria-expanded", "true"); }
   }
   var tmark = performance.now();
@@ -363,7 +383,7 @@
   function init() {
     wire();
     var q = location.search;
-    function ready(v) { view = v; insets($("vm-dock").getAttribute("data-view")); var ld = $("vm-load"); if (ld) ld.remove(); intro(); requestAnimationFrame(tick); if (/[?&]review=1/.test(q)) { VM.WALK.forEach(function (w) { U.collected[w.id] = true; }); fillAllDraw(); startRead(); } window.VMUI = { U: U, startWalk: startWalk, startDraw: startDraw, startRead: startRead, startDesign: startDesign, startRun: startRun, startReview: startReview, fillAllDraw: fillAllDraw, DRAW: DRAW, setTab: setTab, dockView: dockView }; }
+    function ready(v) { view = v; insets($("vm-dock").getAttribute("data-view")); var ld = $("vm-load"); if (ld) ld.remove(); intro(); requestAnimationFrame(tick); if (/[?&]review=1/.test(q)) { VM.WALK.forEach(function (w) { U.collected[w.id] = true; }); fillAllDraw(); startRead(); } window.VMX = window.VMX || {}; Object.assign(window.VMX, { U: U, $: $, esc: esc, fmt: fmt, f1: f1, btn: btn, on: on, panel: panel, setTab: setTab, dockView: dockView, drawRun: drawRun, getView: function () { return view; }, resetUi: function () { } }); window.VMUI = { U: U, startWalk: startWalk, startDraw: startDraw, startRead: startRead, startDesign: startDesign, startRun: startRun, startReview: startReview, fillAllDraw: fillAllDraw, DRAW: DRAW, setTab: setTab, dockView: dockView }; }
     var vv = null; try { vv = window.VMV && window.VMV.create ? window.VMV.create($("vm-canvas"), $("vm-stage"), $("vm-lbls")) : null; } catch (e) { vv = null; }
     if (vv) ready(vv); else if (window.VMV && window.VMV.create) { $("vm-nogl").hidden = false; ready(null); } else document.addEventListener("vmv-ready", function () { var v2 = null; try { v2 = window.VMV.create($("vm-canvas"), $("vm-stage"), $("vm-lbls")); } catch (e) { } if (v2) ready(v2); else { $("vm-nogl").hidden = false; ready(null); } });
   }
