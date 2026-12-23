@@ -22,8 +22,8 @@
   V.pareto = function (items, o) {
     var tot = items.reduce(function (a, i) { return a + i[1]; }, 0), W = 520, H = 230, bw = 380 / items.length, cum = 0, b = '', pts = [];
     var max = Math.max.apply(null, items.map(function (i) { return i[1]; }));
-    items.forEach(function (it, i) { var h = it[1] / max * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + multi(x + bw / 2, 196, it[0], 11, { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
-    b += '<polyline fill="none" stroke="' + BLU + '" stroke-width="2" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + BLU + '"/>'; }).join('') + txt(445, 22, 'cumulative %', { size: 10, fill: BLU, anchor: 'start' }) + txt(250, 220, (o && o.caption) || '', { size: 10, fill: '#9A9288' });
+    items.forEach(function (it, i) { var h = it[1] / tot * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + multi(x + bw / 2, 196, it[0], 11, { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
+    b += '<polyline fill="none" stroke="' + BLU + '" stroke-width="2" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + BLU + '"/>'; }).join('') + txt(438, 14, 'cumulative %', { size: 10, fill: BLU, anchor: 'start' }) + ['100%|30', '50%|105', '0|180'].map(function (t) { t = t.split('|'); return '<line x1="432" x2="437" y1="' + t[1] + '" y2="' + t[1] + '" stroke="' + BLU + '"/>' + txt(441, +t[1] + 4, t[0], { size: 9.5, fill: BLU, anchor: 'start' }); }).join('') + txt(250, 220, (o && o.caption) || '', { size: 10, fill: '#9A9288' });
     return svg(W, H, (o && o.title) || 'Pareto chart', 'Bars sorted by count with a cumulative line. ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join(', '), b);
   };
   /* Fishbone */

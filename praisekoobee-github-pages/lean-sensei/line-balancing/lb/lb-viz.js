@@ -18,6 +18,7 @@
     var maxL = Math.max.apply(null, loads), s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.title || 'Workstation workload chart') + '">';
     s += '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#6b645c" stroke-width="2"/></pattern></defs>';
     for (var t = 0; t <= 4; t++) { var yv = mx * t / 4, y = top + ph - yv / mx * ph; s += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + y + '" y2="' + y + '" stroke="#2E2A27"/><text x="' + (left - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#9A938B">' + E.round(yv, 1) + '</text>'; }
+    if (cycle > 0) { var cy = top + ph - cycle / mx * ph; s += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + cy + '" y2="' + cy + '" stroke="#C9A961" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - right) + '" y="14" text-anchor="end" font-size="11" fill="#C9A961">- - target ' + cycle + ' ' + unit + '</text>'; }
     loads.forEach(function (l, i) {
       var x = left + pw / n * i + (pw / n - bw) / 2, h = l / mx * ph, y = top + ph - h, st = V.status(l, cycle || maxL);
       var isB = Math.abs(l - maxL) < 1e-9 && maxL > 0;
@@ -27,7 +28,6 @@
       s += '<text x="' + (x + bw / 2) + '" y="' + (H - 34) + '" text-anchor="middle" font-size="11" fill="#C5BDB2">' + esc((o.labels && o.labels[i]) || 'S' + (i + 1)) + '</text>';
       s += '<text x="' + (x + bw / 2) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="11" fill="' + st.color + '">' + st.icon + ' ' + (isB && maxL > 0 ? 'bottleneck' : st.key === 'over' ? 'over' : st.key === 'near' ? 'near' : 'ok') + '</text>';
     });
-    if (cycle > 0) { var cy = top + ph - cycle / mx * ph; s += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + cy + '" y2="' + cy + '" stroke="#C9A961" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - right) + '" y="14" text-anchor="end" font-size="11" fill="#C9A961">- - target ' + cycle + ' ' + unit + '</text>'; }
     s += '</svg>'; return s;
   };
   V.legend = function () { return '<p class="lb-legend"><span><b style="color:#6FB58A">✓</b> within target (below 90% of the target)</span><span><b style="color:#E0C786">!</b> near target (90% to 100%)</span><span><b style="color:#E0705A">✕</b> over target</span><span><svg width="16" height="10" aria-hidden="true"><rect width="16" height="10" fill="#3a3530"/><path d="M0 10L10 0M6 10L16 0" stroke="#8a8279" stroke-width="2"/></svg> idle time up to the target</span></p>'; };
