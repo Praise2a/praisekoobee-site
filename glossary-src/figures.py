@@ -274,6 +274,107 @@ b=[R(20,100,360,30,'s',3),L(60,100,60,40,'a'),L(130,100,130,40,'a'),L(200,100,20
 fig('fixed-position-stop-system','Fixed-position stop system: a cord or button lets an operator stop the line at the end of the cycle. Illustration.',b)
 F['cellular-manufacturing']=F['u-cells']
 
+
+# --- batch 4 ---
+b=[R(20,60,70,50,'p'),T(55,90,'Step','t'),R(120,60,70,50,'p'),T(155,90,'Step','t'),R(220,60,70,50,'p'),T(255,90,'Step','t'),AR(90,85,120,85),AR(190,85,220,85),P('M290,85 L330,85','a'),C(255,40,10,'fa'),T(255,44,'!','t'),AR(255,128,255,150,'a'),R(120,150,270,36,'p'),T(255,173,'Sensor or switch stops the whole line','t'),T(200,226,'Stops at the first problem so defects are not passed on','m')]
+fig('automatic-line-stop','Automatic line stop: a sensor or switch stops the line when it detects a problem. Illustration.',b)
+b=[R(20,60,60,50,'p'),T(50,90,'A','t'),R(110,60,60,50,'p'),T(140,90,'B','t'),R(200,60,60,50,'p'),T(230,90,'C','t'),R(290,60,60,50,'p'),T(320,90,'D','t'),AR(80,85,110,85),AR(170,85,200,85),AR(260,85,290,85),T(200,150,'One piece at a time, no stops between steps','t'),T(200,226,'Compare batch-and-queue: parts wait between every step','m')]
+fig('continuous-flow','Continuous flow: parts move one at a time with no waiting between steps. Illustration.',b)
+F['heijunka']=F['heijunka-box']
+b=[R(20,30,50,40,'p'),T(45,55,'Op 1','t'),R(20,100,50,40,'p'),T(45,125,'Op 2','t'),R(20,170,50,40,'p'),T(45,195,'Op 3','t'),R(110,90,70,70,'s',35),T(145,130,'Op','t'),R(110,30,0,0,'p')]
+b=[R(40,70,70,50,'p'),T(75,100,'Machine 1','t'),R(150,70,70,50,'p'),T(185,100,'Machine 2','t'),R(260,70,70,50,'p'),T(295,100,'Machine 3','t'),P('M75,150 L185,150 L295,150','a'),C(75,150,8,'fa'),C(185,150,8,'p'),C(295,150,8,'p'),T(200,185,'One operator walks a loop and tends several machines','t'),T(200,226,'Works when machines run automatically after loading','m')]
+fig('multimachine-handling','Multimachine handling: one operator tends several machines of the same kind. Illustration.',b)
+b=[R(40,70,70,50,'p'),T(75,92,'Cut','t'),R(150,70,70,50,'p'),T(185,92,'Drill','t'),R(260,70,70,50,'p'),T(295,92,'Weld','t'),AR(110,95,150,95),AR(220,95,260,95),P('M75,150 L295,150','a'),C(185,150,8,'fa'),T(200,185,'One operator moves along the sequence of different steps','t'),T(200,226,'Different machines, in process order','m')]
+fig('multiprocess-handling','Multiprocess handling: one operator works several different steps in process order. Illustration.',b)
+b=[R(20,20,360,200,'s',4),R(40,40,100,60,'p'),T(90,75,'Press','t'),R(160,40,100,60,'p'),T(210,75,'Weld','t'),R(280,40,80,60,'p'),T(320,75,'Paint','t'),R(40,130,100,60,'p'),T(90,165,'Press','t'),R(160,130,100,60,'p'),T(210,165,'Weld','t'),R(280,130,80,60,'p'),T(320,165,'Paint','t'),T(200,235,'Process village: like machines grouped by type, so parts travel between groups','m')]
+fig('process-village','Process village: machines grouped by type, so product travels between groups. Illustration.',b)
+b=[R(20,60,110,60,'p'),T(75,95,'Supplying line','t'),R(270,60,110,60,'p'),T(325,95,'Using line','t'),AR(130,80,270,80),T(200,72,'full containers','m'),AR(270,105,130,105),T(200,122,'empty containers','m'),R(160,150,80,34,'fa'),T(200,172,'Hook / lift','t'),T(200,226,'Tsurube: containers raised and lowered between two levels, like a well bucket','m')]
+fig('tsurube-system','Tsurube system: containers move between two levels in a loop, like a well bucket. Illustration.',b)
+b=[T(200,22,'Product family matrix','t')]
+steps=['Cut','Weld','Paint','Test','Pack']
+for j,s in enumerate(steps): b+=[T(110+j*52,48,s,'m')]
+for i,pn in enumerate(['A','B','C','D']):
+    y=62+i*36;b+=[T(70,y+20,pn,'t','end')]
+    for j in range(5):
+        on=(j!=2 or i<2) and (j!=3 or i!=3)
+        b+=[R(84+j*52,y,44,28,'fa' if on else 'p',2)]
+b+=[T(200,225,'Products that share most steps form a family and a value stream','m')]
+fig('product-family','Product family matrix: products grouped by the steps they share. Illustration.',b)
+F['product-family-matrix']=F['product-family']
+b=[]
+for k in range(6): b+=[R(25+k*58,60,50,40,'fa' if k==2 else 'p'),T(50+k*58,85,'P%d'%(k+1),'t')]
+b+=[L(25,120,375,120,'m'),T(200,148,'Pitch = takt time x pack-out quantity','t'),T(200,172,'Example: 60 s takt x 20 pieces = 20 minutes per pitch','t'),T(200,226,'One pitch is one release of work; the interval is steady','m')]
+fig('pitch','Pitch: takt time multiplied by the pack-out quantity, a steady release interval. Illustrative numbers.',b)
+b=[L(50,30,50,200,'s'),L(50,200,370,200,'s'),P('M70,50 C120,150 220,185 360,195','a'),P('M70,100 C130,150 240,160 360,170','s'),T(210,222,'Design variable','m'),T(30,28,'Cost','m','start'),T(210,20,'Trade-off curves: knowledge captured as how performance changes','t')]
+fig('trade-off-curves','Trade-off curves: how one design measure changes as another is varied. Illustration.',b)
+b=[R(30,30,340,40,'p'),T(200,55,'Operator: clean, check, lubricate (daily)','t'),R(30,85,340,40,'p'),T(200,110,'Maintenance: planned service on a schedule','t'),R(30,140,340,40,'p'),T(200,165,'Engineering: fix repeat causes','t'),T(200,215,'Planned work prevents failures instead of reacting to them','m')]
+fig('planned-maintenance','Planned maintenance: daily operator care, scheduled service and engineering fixes. Illustration.',b)
+b=[R(20,40,160,150,'p'),T(100,30,'Before','m'),R(220,40,160,150,'p'),T(300,30,'After','m'),AR(180,115,220,115),R(35,60,60,30,'s'),R(110,80,60,30,'s'),R(50,130,60,30,'s'),R(235,60,60,30,'s'),R(305,60,60,30,'s'),R(270,110,60,30,'s'),T(200,226,'Small, steady changes to how work is done, made by the people doing it','m')]
+fig('kaizen','Kaizen: small steady changes made by the people who do the work, before and after. Illustration.',b)
+b=[P('M20,110 L200,20 L380,110Z','a'),T(200,102,'Goal: best quality, lowest cost, shortest lead time','t'),R(40,125,150,60,'p'),T(115,160,'Just-in-time','t'),R(210,125,150,60,'p'),T(285,160,'Jidoka','t'),R(40,190,320,34,'p'),T(200,212,'Stability, standardized work, heijunka, kaizen','t')]
+fig('toyota-production-system','The usual house drawing of TPS: goal on top, two pillars, foundation below. Original drawing.',b)
+b=[]
+for k,n in enumerate(['Value','Stream','Flow','Pull','Perfection']):
+    x=30+k*72;b+=[R(x,80,64,50,'fa' if k==4 else 'p'),T(x+32,110,n,'t')]
+    if k: b+=[AR(x-8,105,x,105)]
+b+=[T(200,170,'Five principles of lean thinking','t'),T(200,226,'Define value, map the stream, create flow, let the customer pull, repeat','m')]
+fig('lean-thinking','The five principles of lean thinking in sequence. Illustration.',b)
+b=[R(20,20,360,200,'s',4),R(40,40,100,70,'p'),T(90,70,'Status board','t'),T(90,90,'plan / actual','m'),R(160,40,100,70,'p'),T(210,70,'Shadow board','t'),T(210,90,'tool outlines','m'),R(280,40,80,70,'p'),T(320,70,'Andon','t'),L(40,150,360,150,'fa'),T(200,180,'Anyone can see normal and abnormal at a glance','t'),T(200,236,'Information placed at the work, not in a file','m')]
+fig('visual-management','Visual management: status, tools and alerts shown where the work happens. Illustration.',b)
+b=[L(50,30,50,200,'s'),L(50,200,370,200,'s'),P('M60,190 L360,60','a'),P('M60,190 C120,140 250,120 360,80','s'),T(210,222,'Capacity added','m'),T(40,30,'Cost','m','end'),T(300,50,'Linear: cost rises with capacity','t')]
+fig('capital-linearity','Capital linearity: equipment cost rising in step with capacity, not in large jumps. Illustration.',b)
+b=[L(50,30,50,200,'s'),L(50,200,370,200,'s'),P('M60,190 L360,60','a'),T(210,222,'Output','m'),T(40,30,'Labor','m','end'),T(220,40,'Labor scales in small steps with output','t')]
+fig('labor-linearity','Labor linearity: staffing that rises smoothly with volume. Illustration.',b)
+b=[R(40,60,320,90,'s',4),R(120,75,160,60,'p'),T(200,110,'Large shared machine','t'),T(200,190,'Monument: serves many products, so it forces batching and long travel','t'),T(200,226,'Prefer smaller machines that fit the flow','m')]
+fig('monument-equipment','Monument: a large shared machine that forces batching and travel. Illustration.',b)
+b=[R(20,30,100,70,'s',4),R(150,30,100,70,'s',4),R(280,30,100,70,'s',4),R(20,130,100,70,'s',4),T(70,70,'Island 1','t'),T(200,70,'Island 2','t'),T(330,70,'Island 3','t'),T(70,170,'Island 4','t'),T(260,170,'Flow stops at each island','t'),T(260,190,'and stock piles up between','t')]
+fig('isolated-islands','Isolated islands: separate cells with stock piling up between them. Illustration.',b)
+b=[L(30,200,380,200,'s')]
+for k,(h,n) in enumerate([(30,'Customer'),(55,'Retailer'),(90,'Wholesaler'),(140,'Factory')]):
+    b+=[R(50+k*85,200-h,60,h,'fa' if k==3 else 'p'),T(80+k*85,218,n,'m')]
+b+=[T(200,26,'Small change in customer demand grows as it moves upstream','t')]
+fig('demand-amplification','Demand amplification: small changes at the customer become large swings upstream. Illustration.',b)
+b=[R(20,70,80,50,'p'),T(60,100,'Supplier','t'),R(160,70,80,50,'s'),T(200,90,'Fill-up','t'),T(200,106,'point','t'),R(300,70,80,50,'p'),T(340,100,'User','t'),AR(100,95,160,95),AR(240,95,300,95),T(200,160,'Refilled in fixed amounts at set times','t'),T(200,226,'Fill-up system: a set stock level is topped up on a schedule','m')]
+fig('fill-up-system','Fill-up system: a set stock level is topped up in fixed amounts on a schedule. Illustration.',b)
+b=[R(20,60,70,50,'p'),T(55,90,'Step 1','t'),R(110,60,70,50,'p'),T(145,90,'Step 2','t'),R(200,60,70,50,'p'),T(235,90,'Step 3','t'),R(290,60,70,50,'p'),T(325,90,'Step 4','t'),T(200,150,'Product flows through steps placed in process order','t'),T(200,226,'Single product or family, short distances, little stock','m')]
+fig('flow-production','Flow production: steps placed in process order so product moves with little waiting. Illustration.',b)
+b=[R(20,70,100,60,'p'),T(70,105,'Process A','t'),R(280,70,100,60,'p'),T(330,105,'Process B','t'),AR(120,100,280,100),R(165,140,70,30,'fa'),T(200,160,'Limit','t'),T(200,215,'A-B control: A stops when the buffer between A and B is full','t')]
+fig('a-b-control','A-B control: the upstream process stops when the buffer to the downstream process is full. Illustration.',b)
+b=[L(30,200,380,200,'s')]
+for k,h in enumerate([130,60,30,20,12,8,5,3]): b+=[R(40+k*42,200-h,36,h,'fa' if k<2 else 'p',1)]
+b+=[T(200,30,'A items: few products, most volume. B: middle. C: many, low volume.','t'),T(200,226,'Decide which items to hold stock for and how','m')]
+fig('abc-analysis','ABC analysis: products ranked by volume, a few carry most of the demand. Illustration.',b)
+b=[L(40,30,40,200,'s'),L(40,200,370,200,'s'),P('M50,60 L110,160 L110,60 L180,160 L180,60 L250,160 L250,60 L320,160','a'),L(40,170,370,170,'m','4 3'),T(300,186,'Safety stock level','m'),T(210,222,'Time','m'),T(200,22,'Stock falls with use, is refilled, and never goes below safety stock in normal times','t')]
+fig('safety-stock','Safety stock: a reserve that normal use does not touch. Illustration.',b)
+F['buffer-stock']=F['safety-stock']
+b=[L(40,30,40,200,'s'),L(40,200,370,200,'s'),P('M50,60 L130,190','a'),P('M130,190 L130,60 L210,190','a'),L(40,150,370,150,'m','4 3'),T(300,142,'Reorder point','m'),T(210,222,'Time','m'),T(200,22,'Order when stock falls to the reorder point; the order arrives after the lead time','t')]
+fig('reorder-point','Reorder point: stock level at which a replenishment order is placed. Illustration.',b)
+b=[R(30,40,70,70,'p'),T(65,80,'100','t'),R(130,40,70,70,'p'),T(165,80,'95','t'),R(230,40,70,70,'p'),T(265,80,'90','t'),R(330,40,50,70,'fa'),T(355,80,'81','t'),AR(100,75,130,75),AR(200,75,230,75),AR(300,75,330,75),T(200,150,'First-pass yield per step: 95%, 95%, 90%','t'),T(200,172,'Rolled yield = 0.95 x 0.95 x 0.90 = 81% (illustrative)','t'),T(200,226,'Each step\'s losses multiply along the process','m')]
+fig('fpy','First-pass yield and rolled yield: good-first-time output falls at each step. Illustrative numbers.',b)
+b=[R(20,20,360,200,'s',4),L(130,30,130,210,'m'),L(250,30,250,210,'m'),T(75,40,'Sales','t'),T(190,40,'Planning','t'),T(315,40,'Plant','t'),R(40,60,70,30,'p'),R(150,100,70,30,'p'),R(270,140,70,30,'p'),AR(110,75,150,115),AR(220,115,270,155),T(200,236,'Swimlane: who does each step, and the handoffs between them','m')]
+fig('swimlane-diagrams','Swimlane diagram: steps arranged by who performs them, showing handoffs. Illustration.',b)
+b=[R(20,70,70,40,'p'),T(55,95,'Start','t'),P('M130,70 L180,90 L130,110 L80,90Z','s'),T(130,94,'OK?','t'),R(220,70,70,40,'p'),T(255,95,'Step','t'),R(310,70,70,40,'p'),T(345,95,'End','t'),AR(90,90,80,90) if False else AR(90,90,100,90),AR(180,90,220,90),AR(290,90,310,90),AR(130,110,130,150),R(90,150,80,34,'p'),T(130,172,'Rework','t'),T(200,226,'Common symbols: boxes for steps, diamonds for decisions, arrows for flow','m')]
+fig('process-mapping','Process map: boxes for steps, diamonds for decisions and arrows for flow. Illustration.',b)
+b=[R(20,70,360,40,'s',4),R(20,70,70,40,'fa'),R(150,70,50,40,'fa'),R(290,70,40,40,'fa'),T(200,140,'Gold: steps the customer would pay for','t'),T(200,162,'Dark: everything else, such as waiting and handling','t'),T(200,226,'Value-added analysis separates the two for every step','m')]
+fig('value-added-analysis','Value-added analysis: marking the time that creates value versus everything else. Illustration.',b)
+b=[R(20,40,160,150,'p'),T(100,100,'Working 62','t'),T(100,125,'Waiting 24','t'),T(100,150,'Walking 14','t'),T(100,30,'Observations (%)','m'),L(200,115,230,115,'a'),R(240,40,140,150,'p'),T(310,70,'Many random','t'),T(310,90,'spot checks','t'),T(310,110,'give the share','t'),T(310,130,'of time by activity','t'),T(200,226,'Work sampling: random spot observations estimate how time is split','m')]
+fig('work-sampling','Work sampling: random spot observations estimate how time is divided between activities. Illustrative numbers.',b)
+b=[C(70,110,40,'s'),L(70,110,70,80,'a'),L(70,110,92,124,'a'),T(70,170,'Stopwatch','m'),R(150,40,230,150,'p'),T(265,62,'Element','m'),T(265,92,'1: 12 s, 13 s, 12 s','t'),T(265,117,'2: 21 s, 20 s, 22 s','t'),T(265,142,'3: 14 s, 15 s, 14 s','t'),T(265,172,'Use repeatable times','m'),T(200,226,'Time each element over several cycles and agree the repeatable time','m')]
+fig('time-studies','Time study: timing each work element over several cycles. Illustrative numbers.',b)
+b=[R(20,30,360,40,'p'),T(40,55,'Part','t','start'),T(150,55,'Location','t','start'),T(260,55,'Container','t','start'),T(340,55,'Qty','t','start')]
+for r in range(3): b+=[R(20,80+r*40,360,32,'s'),T(40,101+r*40,'P-%d'%(100+r),'m','start'),T(150,101+r*40,'Line %d'%(r+1),'m','start'),T(260,101+r*40,'Bin %s'%'ABC'[r],'m','start'),T(340,101+r*40,str(20+r*10),'m','start')]
+b+=[T(200,226,'Plan for every part: one row per part with source, route and quantity','m')]
+fig('pfep','Plan for every part: one row per part with source, location and container. Illustration.',b)
+b=[R(20,50,100,60,'p'),T(70,85,'Step 1','t'),R(150,50,100,60,'p'),T(200,85,'Step 2','t'),R(280,50,100,60,'p'),T(330,85,'Step 3','t'),R(120,60,24,20,'fa'),R(250,60,24,20,'fa'),T(200,150,'Minimum work in process kept between steps so the standard work works','t'),T(200,226,'Standard WIP: the least stock the operator needs to follow the sequence','m')]
+fig('standard-wip','Standard work in process: the least stock needed between steps to run the standard sequence. Illustration.',b)
+b=[T(60,40,'Operator','t','end'),R(70,28,60,18,'p'),R(130,28,70,18,'fa'),R(200,28,60,18,'p'),T(60,80,'Machine','t','end'),R(100,68,100,18,'p'),R(200,68,0,0,'p'),R(150,68,0,0,'p'),T(200,150,'Operator and machine bars show who is working or waiting','t'),T(200,226,'Waiting shows up as gaps','m')]
+b+=[R(70,68,30,18,'s'),R(270,68,60,18,'fa')]
+fig('operator-machine-charts','Operator-machine chart: parallel bars show who is working and who waits. Illustration.',b)
+b=[L(40,30,40,200,'s'),L(40,200,370,200,'s'),T(210,222,'Inventory turns = Annual cost of goods sold / Average inventory','m')]
+b+=[R(60,100,60,100,'p'),T(90,90,'Stock','m'),R(180,140,60,60,'fa'),T(210,130,'Stock','m'),T(90,220,'Before: 4 turns','t'),T(210,220,'After: 8 turns','t')]
+b=[b[0],b[1]]+[R(60,100,60,100,'p'),T(90,90,'Stock','m'),R(200,150,60,50,'fa'),T(230,140,'Stock','m'),T(90,218,'4 turns','t'),T(230,218,'8 turns','t'),AR(130,150,190,175,'a'),T(200,26,'Same sales on half the stock doubles the turns (illustrative)','t')]
+fig('inventory-turnover','Inventory turnover: the same sales on half the stock doubles the turns. Illustrative numbers.',b)
+
 # line balancing alias to yamazumi
 F['line-balancing']={'cap':'Balanced work content below takt. Illustration.','svg':F['yamazumi']['svg']}
 js='(function(){var F='+json.dumps(F)+';window.LD=window.LD||{};LD.fig=F;if(LD.onfig)LD.onfig();})();'
