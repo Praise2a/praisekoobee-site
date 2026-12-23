@@ -168,9 +168,9 @@ mount:function(b,st,upd){
     res.innerHTML='';res.appendChild(out([['Availability',fmt(A*100,1)+'%'],['Performance',fmt(P*100,1)+'%',P>1?'warn':''],['Quality',fmt(Q*100,1)+'%'],['OEE',fmt(O*100,1)+'%',O>=.85?'good':O>=.6?'warn':'bad']]));
     if(P>1)res.appendChild(verdict('Performance is above 100 percent, so the ideal cycle time is probably too slow or the stop time is under-recorded. Fix the data before reading the result.','warn'));
     var tl=st.p,al=st.d,pl=P<=1?run*(1-P):0,ql=P<=1?run*P*(1-Q):0,good=Math.max(0,tl-al-pl-ql);
-    ch.innerHTML='';var S=svg(420,230),W=300,x0=100,rows=[['Planned time',tl,0,'mu'],['Stops',al,tl-al,'bd'],['Slow running',pl,tl-al-pl,'wn'],['Rejects',ql,tl-al-pl-ql,'wn'],['Fully productive',good,0,'gd']];
+    ch.innerHTML='';var S=svg(420,250),W=240,x0=100,rows=[['Planned time',tl,0,'mu'],['Stops',al,tl-al,'bd'],['Slow running',pl,tl-al-pl,'wn'],['Rejects',ql,tl-al-pl-ql,'wn'],['Fully productive',good,0,'gd']];
     rows.forEach(function(r,i){var y=16+i*40;S.appendChild(s('text',{x:x0-8,y:y+16,'text-anchor':'end'},r[0]));S.appendChild(s('rect',{x:x0+W*r[2]/tl,y:y,width:Math.max(1,W*r[1]/tl),height:24,'class':r[3]}));S.appendChild(s('text',{x:x0+W*(r[2]+r[1])/tl+6,y:y+16,'class':'lb'},fmt(r[1])+' min'))});
-    ch.appendChild(S);
+    S.appendChild(s('text',{x:x0,y:238,'class':'lb'},'Fully productive time / planned time = OEE '+fmt(O*100,1)+'%'));ch.appendChild(S);
     var big=[['Stops',al],['Slow running',pl],['Rejects',ql]].sort(function(a,b){return b[1]-a[1]})[0];
     res.appendChild(verdict('Biggest loss in this period: '+big[0].toLowerCase()+', about '+fmt(big[1])+' minutes of the '+fmt(tl)+' planned. Attack that one first.','warn'))}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}};
@@ -199,21 +199,32 @@ init:function(){return {inv:1200,cf:[300,380,420,420,380],w:9,g:0,tv:0}},
 mount:function(b,st,upd){
   b.appendChild(sample());var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div'),ch=h('div');
   left.appendChild(h('div',{'class':'row'},field('Up-front investment (year 0)',numIn(st.inv,function(v){st.inv=v;upd();calc()},{label:'Investment'}))));
-  var rw=h('div',{'class':'row'});st.cf.forEach(function(c,i){rw.appendChild(field('Cash flow, year '+(i+1),numIn(c,function(v){st.cf[i]=v;upd();calc()},{label:'Cash flow year '+(i+1)})))});left.appendChild(rw);
+  var rw=h('div',{style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:12px 0'});st.cf.forEach(function(c,i){rw.appendChild(field('Cash flow, year '+(i+1),numIn(c,function(v){st.cf[i]=v;upd();calc()},{label:'Cash flow year '+(i+1)})))});left.appendChild(rw);
   var tvc=h('input',{type:'checkbox','aria-label':'Include terminal value'});tvc.checked=!!st.tv;tvc.addEventListener('change',function(){st.tv=tvc.checked?1:0;upd();calc()});
   left.appendChild(h('div',{'class':'row'},field('Discount rate, WACC (%)',numIn(st.w,function(v){st.w=v;upd();calc()},{label:'WACC'})),field('Long-run growth after year 5 (%)',numIn(st.g,function(v){st.g=v;upd();calc()},{label:'Growth'})),h('label',{},tvc,' Include terminal value')));
   left.appendChild(h('p',{'class':'hint',text:'Enter free cash flow: operating cash less capital spending and working capital. Terminal value uses the growing-perpetuity formula on year 5 cash flow, and often dominates the answer, so look at the sensitivity table.'}));
-  function npv(w,f,tv){var r=w/100,tot=-st.inv;st.cf.forEach(function(c,i){tot+=c*f/Math.pow(1+r,i+1)});if(tv&&r>st.g/100){var n=st.cf.length;tot+=st.cf[n-1]*f*(1+st.g/100)/(r-st.g/100)/Math.pow(1+r,n)}return tot}
-  function calc(){var N=npv(st.w,1,st.tv),I=irr([-st.inv].concat(st.cf)),cum=-st.inv,pb=NaN;st.cf.forEach(function(c,i){var prev=cum;cum+=c/Math.pow(1+st.w/100,i+1);if(isNaN(pb)&&cum>=0)pb=i+(-prev)/(c/Math.pow(1+st.w/100,i+1))});
+  function tvOf(w,f){var r=w/100,n=st.cf.length;return r>st.g/100?st.cf[n-1]*f*(1+st.g/100)/(r-st.g/100)/Math.pow(1+r,n):NaN}
+  function npv(w,f,tv){var r=w/100,tot=-st.inv;st.cf.forEach(function(c,i){tot+=c*f/Math.pow(1+r,i+1)});if(tv){var t=tvOf(w,f);if(isFinite(t))tot+=t}return tot}
+  function calc(){var N=npv(st.w,1,st.tv),I=irr([-st.inv].concat(st.cf)),cum=-st.inv,pb=NaN,tvv=tvOf(st.w,1);st.cf.forEach(function(c,i){var prev=cum,d=c/Math.pow(1+st.w/100,i+1);cum+=d;if(isNaN(pb)&&cum>=0)pb=i+(-prev)/d});
     res.innerHTML='';res.appendChild(out([['Net present value',fmt(N),N>=0?'good':'bad'],['IRR (forecast years only)',isFinite(I)?fmt(I*100,1)+'%':'n/a'],['Discounted payback',isFinite(pb)?fmt(pb,1)+' yrs':'beyond forecast']]));
-    var t=h('table'),tr=h('tr');['NPV at','-20% cash','Base','+20% cash'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
-    [st.w-2,st.w,st.w+2].forEach(function(w){var row=h('tr');row.appendChild(h('td',{text:'WACC '+fmt(w,1)+'%'}));[.8,1,1.2].forEach(function(f){var v=npv(w,f,st.tv);row.appendChild(h('td',{'class':'num',style:'color:var(--'+(v>=0?'cf-good':'cf-bad')+')',text:fmt(v)}))});t.appendChild(row)});res.appendChild(t);
-    res.appendChild(verdict(N>=0?'At '+st.w+'% the project earns more than its cost of capital in this case. Check the red cells in the table: those are the assumptions that would change the decision.':'At '+st.w+'% the project does not cover its cost of capital in this case. Look for what must be true for it to work, then test whether that is believable.',N>=0?'good':'bad'));
-    ch.innerHTML='';var S=svg(420,200),n=st.cf.length+1,vals=[-st.inv].concat(st.cf.map(function(c,i){return c/Math.pow(1+st.w/100,i+1)})),run=0,pts=vals.map(function(v){run+=v;return run}),mx=Math.max.apply(null,vals.concat(pts).concat([1])),mn=Math.min.apply(null,vals.concat(pts).concat([-1])),y=function(v){return 14+(172-14)*(mx-v)/(mx-mn)},bw=44,gap=(420-40-n*bw)/(n-1);
-    S.appendChild(s('line',{x1:30,x2:410,y1:y(0),y2:y(0),'class':'ax'}));
-    vals.forEach(function(v,i){var x=34+i*(bw+gap);S.appendChild(s('rect',{x:x,y:v>=0?y(v):y(0),width:bw,height:Math.max(1,Math.abs(y(v)-y(0))),'class':v>=0?'gd':'bd'}));S.appendChild(s('text',{x:x+bw/2,y:195,'text-anchor':'middle','class':'lb'},'Yr '+i))});
-    S.appendChild(s('polyline',{points:pts.map(function(p,i){return (34+i*(bw+gap)+bw/2)+','+y(p)}).join(' '),'class':'acs'}));
-    ch.innerHTML='';ch.appendChild(S);ch.appendChild(h('p',{'class':'hint',text:'Bars: discounted cash each year. Line: running total. The line crosses zero at discounted payback.'}))}
+    var t=h('table'),tr=h('tr'),neg=0,pos=0;['NPV at','-20% cash','Base','+20% cash'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+    [st.w-2,st.w,st.w+2].forEach(function(w){var row=h('tr');row.appendChild(h('td',{text:'WACC '+fmt(w,1)+'%'}));[.8,1,1.2].forEach(function(f){var v=npv(w,f,st.tv);if(v<0)neg++;else pos++;row.appendChild(h('td',{'class':'num',style:'color:var(--'+(v>=0?'cf-good':'cf-bad')+')',text:fmt(v)}))});t.appendChild(row)});res.appendChild(t);
+    var msg=N>=0?'At '+st.w+'% the project earns more than its cost of capital in this case. '+(neg?'The red cells in the table show where it would not: those are the assumptions that could change the decision.':'No cell in the table turns negative, so the decision holds across cash flows 20% lower and a WACC up to 2 points higher.'):'At '+st.w+'% the project does not cover its cost of capital in this case. '+(pos?'The green cells show what would have to be true for it to work; test whether that is believable.':'It stays negative in every cell of the table. Look for what must be true for it to work.');
+    if(st.tv&&isFinite(tvv)){var pvIn=st.cf.reduce(function(q,c,i){return q+c/Math.pow(1+st.w/100,i+1)},0)+tvv;msg+=' Terminal value is '+fmt(pvIn?tvv/pvIn*100:0,0)+'% of the present value of all future cash, so test the growth rate.'}
+    if(st.tv&&!isFinite(tvv))msg+=' Terminal value is left out because growth is not below the discount rate.';
+    res.appendChild(verdict(msg,N>=0?'good':'bad'));
+    var showTV=st.tv&&isFinite(tvv),vals=[-st.inv].concat(st.cf.map(function(c,i){return c/Math.pow(1+st.w/100,i+1)})),labs=vals.map(function(_,i){return 'Yr '+i});if(showTV){vals.push(tvv);labs.push('Terminal')}
+    var run=0,pts=vals.map(function(v){run+=v;return run}),n=vals.length,W=460,H=300,L=44,Rr=16,top=30,bot=44,mx=Math.max.apply(null,vals.concat(pts).concat([1])),mn=Math.min.apply(null,vals.concat(pts).concat([-1])),pad=(mx-mn)*.08;mx+=pad;mn-=pad;
+    var y=function(v){return top+(H-top-bot)*(mx-v)/(mx-mn)},step=(W-L-Rr)/n,bw=Math.min(46,step*.7),xc=function(i){return L+step*(i+.5)},S=svg(W,H);
+    [mx,0,mn].forEach(function(v,k){if(k===1)return;S.appendChild(s('text',{x:L-6,y:y(v)+3,'text-anchor':'end','class':'lb'},fmt(v)))});
+    S.appendChild(s('line',{x1:L,x2:W-Rr,y1:y(0),y2:y(0),'class':'ax',style:'stroke:var(--t2)'}));S.appendChild(s('text',{x:L-6,y:y(0)+3,'text-anchor':'end'},'0'));
+    vals.forEach(function(v,i){var tvbar=showTV&&i===n-1;S.appendChild(s('rect',{x:xc(i)-bw/2,y:v>=0?y(v):y(0),width:bw,height:Math.max(1,Math.abs(y(v)-y(0))),'class':tvbar?'mu':(v>=0?'gd':'bd')}));
+      S.appendChild(s('text',{x:xc(i),y:tvbar?y(v)+34:(v>=0?y(v)-5:y(v)+13),'text-anchor':'middle',style:tvbar?'fill:var(--cf-ink);font-weight:700':''},fmt(v)));S.appendChild(s('text',{x:xc(i),y:H-26,'text-anchor':'middle','class':'lb'},labs[i]))});
+    S.appendChild(s('polyline',{points:pts.map(function(p,i){return xc(i)+','+y(p)}).join(' '),'class':'acs'}));pts.forEach(function(p,i){S.appendChild(s('circle',{cx:xc(i),cy:y(p),r:3.5,'class':'ac'}))});
+    if(isFinite(pb)){var px=xc(0)+pb*step;S.appendChild(s('line',{x1:px,x2:px,y1:y(0),y2:y(0)+26,stroke:'var(--paper)','stroke-width':1.5,'stroke-dasharray':'3 3'}));S.appendChild(s('text',{x:px,y:y(0)+40,'text-anchor':'middle',style:'font-weight:700'},'Payback '+fmt(pb,1)+' yrs'))}
+    S.appendChild(s('text',{x:showTV?xc(n-1)-bw/2-8:W-Rr,y:showTV?Math.max(14,y(pts[n-1])+4):y(pts[n-1])+(pts[n-1]>=0?-26:30),'text-anchor':'end',style:'font-weight:700;fill:var(--accent)'},'NPV '+fmt(pts[n-1])));
+    S.appendChild(s('text',{x:W-Rr,y:H-6,'text-anchor':'end','class':'lb'},'Bars: discounted cash. Line: running total.'+(showTV?' Terminal value shown as its own bar.':(st.tv?'':' Terminal value not included.'))));
+    ch.innerHTML='';ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}};
 
 /* ---------- marketing ---------- */
@@ -228,10 +239,10 @@ mount:function(b,st,upd){
     left.appendChild(h('p',{'class':'hint',text:'Include the off-invoice items: rebates, freight, payment terms, co-op money. Those are the ones nobody sees on the invoice.'}))}
   function calc(){var lp=st.lp,tot=st.r.reduce(function(a,r){return a+r[1]},0),pp=lp*(1-tot/100);res.innerHTML='';
     res.appendChild(out([['Pocket price',fmt(pp,2),tot>25?'bad':tot>12?'warn':'good'],['Leaked from list',fmt(tot,1)+'%'],['Biggest leak',(st.r.slice().sort(function(a,b){return b[1]-a[1]})[0]||['-'])[0]]]));
-    ch.innerHTML='';var n=st.r.length+2,S=svg(460,60+n*30),W=260,x0=170,run=lp,y=10;
+    ch.innerHTML='';var n=st.r.length+2,S=svg(520,80+n*30),W=260,x0=170,run=lp,y=10;
     function bar(l,a,b2,cls){S.appendChild(s('text',{x:x0-8,y:y+16,'text-anchor':'end'},l.length>26?l.slice(0,25)+'\u2026':l));S.appendChild(s('rect',{x:x0+W*a/lp,y:y,width:Math.max(1,W*(b2-a)/lp),height:22,'class':cls}));y+=30}
-    bar('List price',0,lp,'mu');st.r.forEach(function(r){var amt=lp*r[1]/100;run-=amt;bar(r[0],run,run+amt,'bd');S.appendChild(s('text',{x:x0+W*(run+amt)/lp+6,y:y-14,'class':'lb'},'-'+fmt(amt,2)))});
-    bar('Pocket price',0,run,'gd');ch.appendChild(S)}
+    bar('List price',0,lp,'mu');S.appendChild(s('text',{x:x0+W+6,y:y-14,'class':'lb'},fmt(lp,2)));st.r.forEach(function(r){var amt=lp*r[1]/100;run-=amt;bar(r[0],run,run+amt,'bd');S.appendChild(s('text',{x:x0+W*(run+amt)/lp+6,y:y-14,'class':'lb'},'-'+fmt(amt,2)))});
+    bar('Pocket price',0,run,'gd');S.appendChild(s('text',{x:x0+W*run/lp+6,y:y-14,style:'font-weight:700'},fmt(run,2)));S.appendChild(s('text',{x:x0,y:y+12,'class':'lb'},'list price '+fmt(lp,2)+', pocket price '+fmt(run,2)+' ('+fmt(tot,1)+'% leaked)'));ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();calc()}};
 
 T['fw-nps']={name:'Work out your Net Promoter Score',
@@ -244,8 +255,8 @@ mount:function(b,st,upd){
   function calc(){var tot=st.c.reduce(function(a,c){return a+c},0),pr=st.c[9]+st.c[10],pa=st.c[7]+st.c[8],de=st.c.slice(0,7).reduce(function(a,c){return a+c},0),nps=tot?(pr-de)/tot*100:0;
     res.innerHTML='';res.appendChild(out([['NPS',fmt(nps),nps>=50?'good':nps>=0?'warn':'bad'],['Promoters (9-10)',fmt(tot?pr/tot*100:0,0)+'%'],['Detractors (0-6)',fmt(tot?de/tot*100:0,0)+'%'],['Responses',fmt(tot)]]));
     res.appendChild(verdict('The score only counts if someone calls the '+fmt(de)+' detractors back, asks why, and fixes what they say. Compare it with retention and share of wallet, not on its own.',''));
-    ch.innerHTML='';var S=svg(420,190),mx=Math.max.apply(null,st.c.concat([1]));
-    st.c.forEach(function(c,i){var x=14+i*37,hh=140*c/mx;S.appendChild(s('rect',{x:x,y:150-hh,width:30,height:Math.max(1,hh),'class':i>=9?'gd':i>=7?'mu':'bd'}));S.appendChild(s('text',{x:x+15,y:168,'text-anchor':'middle','class':'lb'},String(i)))});
+    ch.innerHTML='';var S=svg(420,196),mx=Math.max.apply(null,st.c.concat([1]));
+    st.c.forEach(function(c,i){var x=14+i*37,hh=118*c/mx;S.appendChild(s('rect',{x:x,y:150-hh,width:30,height:Math.max(1,hh),'class':i>=9?'gd':i>=7?'mu':'bd'}));S.appendChild(s('text',{x:x+15,y:168,'text-anchor':'middle','class':'lb'},String(i)));S.appendChild(s('text',{x:x+15,y:144-hh,'text-anchor':'middle','class':'lb'},String(c)))});S.appendChild(s('text',{x:210,y:186,'text-anchor':'middle'},'Score given (0 to 10): responses at each score. Red 0-6, grey 7-8, green 9-10'));
     ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}};
 
@@ -257,7 +268,7 @@ mount:function(b,st,upd){
   function calc(){var tot=0,by={Core:0,Adjacent:0,Transformational:0};st.r.forEach(function(r){by[r[2]]+=r[1];tot+=r[1]});res.innerHTML='';
     var pct=L.map(function(k){return tot?by[k]/tot*100:0});
     res.appendChild(out(L.map(function(k,i){return [k,fmt(pct[i],0)+'%']})));
-    var bar=h('div',{'class':'stack'});['mu','wn','bd'];[['var(--steel)',pct[0]],['var(--cf-warn)',pct[1]],['var(--cf-bad)',pct[2]]].forEach(function(p){bar.appendChild(h('i',{style:'width:'+p[1]+'%;background:'+p[0]}))});res.appendChild(bar);
+    var bar=h('div',{'class':'stack'});['mu','wn','bd'];[['var(--steel)',pct[0]],['var(--cf-warn)',pct[1]],['var(--cf-bad)',pct[2]]].forEach(function(p){bar.appendChild(h('i',{style:'width:'+p[1]+'%;background:'+p[0]}))});res.appendChild(bar);res.appendChild(h('p',{'class':'hint',text:'Bar: dark = core, amber = adjacent, red = transformational.'}));
     res.appendChild(verdict('A common starting split is about 70 core, 20 adjacent and 10 transformational. Yours is '+Math.round(pct[0])+' / '+Math.round(pct[1])+' / '+Math.round(pct[2])+'. Compare it with your growth ambition and industry before moving money, and give each level its own measures and leaders.',pct[0]>85?'warn':''))}
   function draw(){holder.innerHTML='';var t=h('table'),tr=h('tr');['Initiative','Budget','Level',''].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
     st.r.forEach(function(r,i){var row=h('tr');[h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Initiative')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Budget'})),h('td',{},sel(L,r[2],function(v){r[2]=v;upd();calc()},'Level')),h('td',{},h('button',{'class':'x',type:'button','aria-label':'Remove',text:'\u00d7',onclick:function(){st.r.splice(i,1);upd();draw();calc()}}))].forEach(function(c){row.appendChild(c)});t.appendChild(row)});
@@ -374,9 +385,9 @@ mount:function(b,st,upd){
   var act=function(r){var i=r[1],n=r[2];return n===i?['Keep','']:(n===0&&i>0)?['Eliminate','bad']:(i===0&&n>0)?['Create','good']:n<i?['Reduce','warn']:['Raise','good']};
   function table(){rowTable(left,['Factor','Industry','New offer','Action'],st.r,function(r){var at=h('td');function f(){var a=act(r);at.innerHTML='';at.appendChild(h('span',{'class':'pill '+a[1],text:a[0]}))}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();draw()},'Factor')),h('td',{},sel([0,1,2,3,4,5],r[1],function(v){r[1]=+v;upd();f();draw()},'Industry score')),h('td',{},sel([0,1,2,3,4,5],r[2],function(v){r[2]=+v;upd();f();draw()},'New offer score')),at]},function(){st.r.push(['New factor',3,3])},'Add a factor',function(){table();draw()})}
   function draw(){chart.innerHTML='';var n=st.r.length,W=460,H=260,L=36,Rr=14,S=svg(W,H),x=function(i){return n>1?L+(W-L-Rr)*i/(n-1):W/2},y=function(v){return 14+(H-70)*(1-v/5)};
-    S.appendChild(s('line',{x1:L,y1:y(0),x2:W-Rr,y2:y(0),'class':'ax'}));[0,5].forEach(function(v){S.appendChild(s('text',{x:L-6,y:y(v)+3,'text-anchor':'end','class':'lb'},v?'High':'Low'))});
+    S.appendChild(s('line',{x1:L,y1:y(0),x2:W-Rr,y2:y(0),'class':'ax'}));[0,5].forEach(function(v){S.appendChild(s('text',{x:L-6,y:y(v)+3,'text-anchor':'end','class':'lb'},v?'5 high':'0 none'))});
     [['mu',1],['acs',2]].forEach(function(p){var pts=st.r.map(function(r,i){return x(i)+','+y(r[p[1]])}).join(' ');S.appendChild(s('polyline',{points:pts,'class':p[0]==='acs'?'acs':'',fill:'none',stroke:p[0]==='mu'?'var(--steel)':'',style:p[0]==='mu'?'stroke-width:2;stroke-dasharray:5 4':''}))});
-    st.r.forEach(function(r,i){S.appendChild(s('circle',{cx:x(i),cy:y(r[2]),r:4,'class':'ac'}));var t=s('text',{x:x(i),y:H-40,'text-anchor':'end',transform:'rotate(-30 '+x(i)+' '+(H-40)+')'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]);S.appendChild(t)});
+    st.r.forEach(function(r,i){S.appendChild(s('circle',{cx:x(i),cy:y(r[2]),r:4,'class':'ac'}));S.appendChild(s('text',{x:x(i),y:y(r[2])-8,'text-anchor':'middle','class':'lb'},String(r[2])));var t=s('text',{x:x(i),y:H-40,'text-anchor':'end',transform:'rotate(-30 '+x(i)+' '+(H-40)+')'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]);S.appendChild(t)});
     S.appendChild(s('text',{x:W-Rr,y:12,'text-anchor':'end','class':'lb'},'dashed: industry average | solid: new curve'));chart.appendChild(S);
     var ch=st.r.filter(function(r){return r[1]!==r[2]}).length,big=st.r.filter(function(r){return Math.abs(r[1]-r[2])>=2}).length;res.innerHTML='';
     res.appendChild(out([['Factors changed',ch+' of '+n],['Changed by 2 or more',String(big),big?'good':'warn']]));
@@ -414,7 +425,7 @@ mount:function(b,st,upd){
     st.w.forEach(function(w,i){S.appendChild(s('rect',{x:x(i+1)-6,y:200-30*w[1]/100,width:12,height:30*w[1]/100,'class':'mu','fill-opacity':.5}))});
     S.appendChild(s('polyline',{points:[[0,st.start]].concat(st.w.map(function(w,i){return [i+1,w[0]]})).map(function(p){return x(p[0])+','+y(p[1])}).join(' '),'class':'acs'}));
     st.w.forEach(function(w,i){S.appendChild(s('circle',{cx:x(i+1),cy:y(w[0]),r:4,'class':'ac'}))});
-    S.appendChild(s('text',{x:x(0),y:222,'class':'lb'},'Week 0'));S.appendChild(s('text',{x:x(st.weeks),y:222,'text-anchor':'end','class':'lb'},'Week '+st.weeks));S.appendChild(s('text',{x:W-Rr,y:12,'text-anchor':'end','class':'lb'},'dashed: pace line | line: result | bars: lead measure'));
+    S.appendChild(s('text',{x:L-6,y:y(st.start)+3,'text-anchor':'end','class':'lb'},fmt(st.start)));S.appendChild(s('text',{x:W-Rr,y:y(st.target)+14,'text-anchor':'end','class':'lb'},'goal '+fmt(st.target)));st.w.forEach(function(w,i){S.appendChild(s('text',{x:x(i+1),y:y(w[0])-8,'text-anchor':'middle','class':'lb'},fmt(w[0])))});S.appendChild(s('text',{x:x(0),y:222,'class':'lb'},'Week 0'));S.appendChild(s('text',{x:x(st.weeks),y:222,'text-anchor':'end','class':'lb'},'Week '+st.weeks));S.appendChild(s('text',{x:W-Rr,y:12,'text-anchor':'end','class':'lb'},'dashed: pace line | line: result | bars: lead measure'));
     ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);tab();calc()}});
 
@@ -442,8 +453,8 @@ mount:function(b,st,upd){
     res.innerHTML='';res.appendChild(out([['Lead time',fmt(wd+va/st.tk,1)+' days'],['Value-added time',fmt(va,1)+' h'],['Process cycle efficiency',fmt(pce,1)+'%',pce<10?'bad':'warn']]));
     var big=st.r.slice().sort(function(a,b2){return b2[2]-a[2]})[0];
     res.appendChild(verdict(big?'Most of the lead time is waiting, not working. The longest wait is before '+big[0]+' ('+fmt(big[2],1)+' days). Ask why the work sits there: batch size, changeover, schedule or a bottleneck downstream.':'',pce<10?'warn':''));
-    ch.innerHTML='';var S=svg(460,40+st.r.length*34),W=250,x0=120,mx=Math.max.apply(null,st.r.map(function(r){return r[2]*st.tk+r[1]}).concat([1]));
-    st.r.forEach(function(r,i){var y=10+i*34,w1=W*r[2]*st.tk/mx,w2=W*r[1]/mx;S.appendChild(s('text',{x:x0-8,y:y+15,'text-anchor':'end'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]));S.appendChild(s('rect',{x:x0,y:y,width:Math.max(1,w1),height:22,'class':'wn'}));S.appendChild(s('rect',{x:x0+w1,y:y,width:Math.max(2,w2),height:22,'class':'gd'}))});
+    ch.innerHTML='';var S=svg(540,40+st.r.length*34),W=250,x0=120,mx=Math.max.apply(null,st.r.map(function(r){return r[2]*st.tk+r[1]}).concat([1]));
+    st.r.forEach(function(r,i){var y=10+i*34,w1=W*r[2]*st.tk/mx,w2=W*r[1]/mx;S.appendChild(s('text',{x:x0-8,y:y+15,'text-anchor':'end'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]));S.appendChild(s('rect',{x:x0,y:y,width:Math.max(1,w1),height:22,'class':'wn'}));S.appendChild(s('rect',{x:x0+w1,y:y,width:Math.max(2,w2),height:22,'class':'gd'}));S.appendChild(s('text',{x:x0+w1+Math.max(2,w2)+6,y:y+15,'class':'lb'},fmt(r[2],1)+' d wait, '+fmt(r[1],1)+' h work'))});
     S.appendChild(s('text',{x:x0,y:34*st.r.length+26,'class':'lb'},'amber: waiting | green: value-added time'));ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();calc()}});
 
@@ -497,8 +508,8 @@ mount:function(b,st,upd){
     res.innerHTML='';res.appendChild(out([['Driving, total',String(sd),'good'],['Restraining, total',String(sr),'bad']]));
     if(top)res.appendChild(verdict('Strongest restraint: '+top[0]+' ('+top[1]+'). Plan how to reduce it first, with the people affected, rather than adding pressure.','warn'));
     ch.innerHTML='';var rows=st.d.map(function(r){return [r,1]}).concat(st.r.map(function(r){return [r,-1]})),S=svg(640,20+Math.max(st.d.length,st.r.length)*30);
-    st.d.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:315-r[1]*30,y:y,width:r[1]*30,height:20,'class':'gd'}));S.appendChild(s('text',{x:315-r[1]*30-4,y:y+14,'text-anchor':'end','class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
-    st.r.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:325,y:y,width:r[1]*30,height:20,'class':'bd'}));S.appendChild(s('text',{x:325+r[1]*30+4,y:y+14,'class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
+    st.d.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:315-r[1]*30,y:y,width:r[1]*30,height:20,'class':'gd'}));S.appendChild(s('text',{x:315-r[1]*30+r[1]*15,y:y+14,'text-anchor':'middle',style:'fill:var(--cf-ink);font-weight:700'},String(r[1])));S.appendChild(s('text',{x:315-r[1]*30-4,y:y+14,'text-anchor':'end','class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
+    st.r.forEach(function(r,i){var y=8+i*30;S.appendChild(s('rect',{x:325,y:y,width:r[1]*30,height:20,'class':'bd'}));S.appendChild(s('text',{x:325+r[1]*15,y:y+14,'text-anchor':'middle',style:'fill:var(--cf-ink);font-weight:700'},String(r[1])));S.appendChild(s('text',{x:325+r[1]*30+4,y:y+14,'class':'lb'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]))});
     S.appendChild(s('line',{x1:320,x2:320,y1:0,y2:20+Math.max(st.d.length,st.r.length)*30,'class':'ax'}));ch.appendChild(S)}
   R.appendChild(res);R.appendChild(ch);cols.appendChild(L);cols.appendChild(R);b.appendChild(cols);tabs();calc()}});
 
@@ -590,7 +601,7 @@ mount:function(b,st,upd){
   N.forEach(function(n,i){var row=h('tr');row.appendChild(h('td',{text:n}));row.appendChild(h('td',{},numIn(st.now[i],function(v){st.now[i]=Math.max(0,v);upd();calc()},{min:0,label:n+' now'})));row.appendChild(h('td',{},numIn(st.tgt[i],function(v){st.tgt[i]=Math.max(0,v);upd();calc()},{min:0,label:n+' target'})));t.appendChild(row)});left.appendChild(t);
   function calc(){var tn=st.now.reduce(function(a,c){return a+c},0),tg=st.tgt.reduce(function(a,c){return a+c},0),fail=st.now[2]+st.now[3];
     res.innerHTML='';res.appendChild(out([['Total cost of quality now',fmt(tn),'bad'],['Share of sales',fmt(tn/st.sales*100,1)+'%'],['Failure share of the total',fmt(tn?fail/tn*100:0,0)+'%'],['Saving at target',fmt(tn-tg),'good']]));
-    var S=svg(420,120);[[st.now,'Now',8],[st.tgt,'Target',64]].forEach(function(g){var tot=g[0].reduce(function(a,c){return a+c},0)||1,x=70;S.appendChild(s('text',{x:62,y:g[2]+22,'text-anchor':'end'},g[1]));g[0].forEach(function(v,i){var w=330*v/Math.max(tn,tg,1);S.appendChild(s('rect',{x:x,y:g[2],width:Math.max(0,w),height:30,'class':['gd','mu','wn','bd'][i]}));x+=w})});
+    var S=svg(460,120);[[st.now,'Now',8],[st.tgt,'Target',64]].forEach(function(g){var tot=g[0].reduce(function(a,c){return a+c},0)||1,x=70;S.appendChild(s('text',{x:62,y:g[2]+22,'text-anchor':'end'},g[1]));g[0].forEach(function(v,i){var w=330*v/Math.max(tn,tg,1);S.appendChild(s('rect',{x:x,y:g[2],width:Math.max(0,w),height:30,'class':['gd','mu','wn','bd'][i]}));if(w>26)S.appendChild(s('text',{x:x+w/2,y:g[2]+19,'text-anchor':'middle',style:'fill:var(--cf-ink);font-weight:600'},fmt(v)));x+=w});S.appendChild(s('text',{x:x+6,y:g[2]+19,style:'font-weight:700'},'total '+fmt(tot===1&&!g[0].some(Boolean)?0:tot)))});
     S.appendChild(s('text',{x:70,y:112,'class':'lb'},'green prevention | grey appraisal | amber internal failure | red external failure'));res.appendChild(S);
     res.appendChild(verdict('Choose prevention spending that targets the largest failure costs, then track the four buckets each quarter. Add lost orders to external failure where you can estimate them.',''))}
   right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
@@ -636,7 +647,7 @@ init:function(){return {r:[['Lead the changeover improvement project',120,'Exper
 mount:function(b,st,upd){
   b.appendChild(sample());var L=['Experience','Relationships','Courses'],holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
   function calc(){var by={Experience:0,Relationships:0,Courses:0},tot=0;st.r.forEach(function(r){by[r[2]]+=r[1];tot+=r[1]});var p=L.map(function(k){return tot?by[k]/tot*100:0});res.innerHTML='';
-    res.appendChild(out(L.map(function(k,i){return [k,fmt(p[i],0)+'%']})));var bar=h('div',{'class':'stack'});[['var(--steel)',p[0]],['var(--cf-warn)',p[1]],['var(--cf-bad)',p[2]]].forEach(function(x){bar.appendChild(h('i',{style:'width:'+x[1]+'%;background:'+x[0]}))});res.appendChild(bar);
+    res.appendChild(out(L.map(function(k,i){return [k,fmt(p[i],0)+'%']})));var bar=h('div',{'class':'stack'});[['var(--steel)',p[0]],['var(--cf-warn)',p[1]],['var(--cf-bad)',p[2]]].forEach(function(x){bar.appendChild(h('i',{style:'width:'+x[1]+'%;background:'+x[0]}))});res.appendChild(bar);res.appendChild(h('p',{'class':'hint',text:'Bar: dark = experience, amber = relationships, red = courses.'}));
     res.appendChild(verdict('The model is a rough guide: build leaders mostly through work (about 70), then relationships (about 20), then courses (about 10). Yours is '+Math.round(p[0])+' / '+Math.round(p[1])+' / '+Math.round(p[2])+'. A plan that is mostly courses is the usual gap.',p[2]>40?'warn':''))}
   function tab(){rowTable(holder,['Activity','Hours','Type'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Activity')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Hours'})),h('td',{},sel(L,r[2],function(v){r[2]=v;upd();calc()},'Type'))]},function(){st.r.push(['New activity',10,'Experience'])},'Add an activity',function(){tab();calc()})}
   tab();calc()}});
@@ -687,7 +698,7 @@ mount:function(b,st,upd){
     res.appendChild(out([['Activities that miss their objective',gaps.length+' of '+st.r.length,gaps.length?'bad':'good']]));
     gaps.forEach(function(r){res.appendChild(verdict(r[0]+': recovery takes about '+fmt(r[2]-r[1],0)+' hours longer than the business can tolerate. Look at a continuity strategy: backup supplier, spare capacity, alternate site or a manual workaround.','bad'))});
     if(!gaps.length)res.appendChild(verdict('Every activity meets its objective on paper. Prove it with a realistic exercise at least once a year.','good'));
-    ch.innerHTML='';var S=svg(420,st.r.length*34+10),mx=Math.max.apply(null,st.r.map(function(r){return Math.max(r[1],r[2])}).concat([1]));st.r.forEach(function(r,i){var y=6+i*34;S.appendChild(s('text',{x:128,y:y+16,'text-anchor':'end'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]));S.appendChild(s('rect',{x:136,y:y,width:Math.max(1,270*r[2]/mx),height:20,'class':r[2]>r[1]?'bd':'gd','fill-opacity':.8}));S.appendChild(s('line',{x1:136+270*r[1]/mx,x2:136+270*r[1]/mx,y1:y-3,y2:y+23,stroke:'var(--paper)','stroke-width':2}))});
+    ch.innerHTML='';var S=svg(480,st.r.length*34+10),mx=Math.max.apply(null,st.r.map(function(r){return Math.max(r[1],r[2])}).concat([1]))*1.15;st.r.forEach(function(r,i){var y=6+i*34;S.appendChild(s('text',{x:128,y:y+16,'text-anchor':'end'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]));S.appendChild(s('rect',{x:136,y:y,width:Math.max(1,270*r[2]/mx),height:20,'class':r[2]>r[1]?'bd':'gd','fill-opacity':.8}));S.appendChild(s('line',{x1:136+270*r[1]/mx,x2:136+270*r[1]/mx,y1:y-3,y2:y+23,stroke:'var(--paper)','stroke-width':2}));S.appendChild(s('text',{x:Math.min(396,136+270*Math.max(r[1],r[2])/mx+6),y:y+14,'class':'lb'},fmt(r[2])+' h vs '+fmt(r[1])+' h'))});
     S.appendChild(s('text',{x:136,y:st.r.length*34+8,'class':'lb'},'bar: recovery today | line: objective'));ch.appendChild(S)}
   right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);tab();calc()}});
 
