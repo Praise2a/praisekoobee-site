@@ -13,7 +13,7 @@ mistakes: Tool deployment without management change; Declaring victory early
 rel: lean-transformation-roadmap toyota-production-system hoshin-kanri continuous-improvement-culture
 ref: womack lexicon
 
-## toyota-production-system | Toyota Production System | 228 | 15 | Framework | 3
+## toyota-production-system | Toyota Production System | 228 | 15 | Framework | 3,16
 alt: TPS; Toyota system
 short: The production and management system developed at Toyota, built on just-in-time and jidoka, with standardized work, leveling and kaizen as foundations.
 detail: Taiichi Ohno and others developed TPS from the 1940s to the 1970s. It is often drawn as a house with the goal of quality, cost, delivery and safety, two pillars (just-in-time and jidoka), and a base of leveling, standardized work and stability. Many lean methods derive from it. Not all lean methods came from Toyota, and TPS is a whole system, not a toolbox.

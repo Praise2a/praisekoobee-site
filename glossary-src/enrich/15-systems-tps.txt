@@ -1,0 +1,23 @@
++ toyota-production-system
+org: Toyota Motor Corporation
+acro: TPS
+hist: Toyota's own page says TPS has roots in the automatic loom invented by Sakichi Toyoda, credits Kiichiro Toyoda with developing the Just-in-Time concept, and credits Eiji Toyoda and Taiichi Ohno with establishing TPS.
+philo: Toyota describes TPS as a way of making things based on making work easier for workers, with the aim of thoroughly eliminating waste and shortening lead times.
+princ: Two pillars on Toyota's page: jidoka ("automation with a human touch": stop when an abnormality is detected) and just-in-time (make only what is needed, when it is needed, in the amount needed). Kaizen by all employees runs through both.
+ci: Toyota says all employees implement daily incremental kaizen, which it calls the bedrock of jidoka, and names muda, mura and muri as what kaizen removes.
+tools: Beyond jidoka and just-in-time, the tools usually listed with TPS (kanban, heijunka, standardized work, andon) are covered in their own entries here. Toyota's page does not list them, so that list is general lean knowledge.
+lead: Toyota's page stresses developing people who can think independently and implement kaizen. Leadership practice is covered under the Toyota Way entry.
+engage: Same page: the development of people who can think for themselves and carry out kaizen.
+tps: TPS is the reference point for the other systems in this category. The Toyota Way is a separate, broader statement of values and management principles; Toyota's production system page does not mention it, so the relationship drawn in the Toyota Way entry is general lean teaching, not a Toyota statement.
+distinct: It is a production system that grew out of one company's plants and suppliers, with people development built in. Corporate business systems such as DBS or the ITW Business Model add strategy, growth and portfolio management on top.
+verified: Toyota statements come from global.toyota. Tool lists and the Toyota Way comparison are general lean knowledge and are labelled as such.
+ref: toyota-tps ohno monden liker
+struct: Toyota's page describes two pillars and kaizen. Organisation, supplier and plant structure are not covered on that page.
+perf: Not covered on Toyota's production system page. Lead time reduction and waste elimination are the aims it states.
+strat: Not covered on Toyota's production system page.
+qual: Jidoka stops the machine or the worker when an abnormality is detected, which Toyota says prevents defective products from being made.
+cust: Toyota's page frames just-in-time as making only what is needed, when it is needed, in the amount needed, which is the customer's pull in practice. The wording about the customer is mine.
+appl: Toyota's page gives no plant examples. Applications elsewhere in this glossary (flow, pull, standard work, andon) are general lean teaching.
+comp: Jidoka | Just-in-Time | Kaizen by all employees
+learn: pull jidoka kaizen
+rel: jit jidoka toyota-way heijunka standardized-work kanban kaizen danaher-business-system fortive-business-system parker-win-strategy crane-business-system itw-business-model honeywell-accelerator

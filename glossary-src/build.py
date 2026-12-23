@@ -6,7 +6,8 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from catalog import CATS,build as catalog
 from refs import REFS
 SITE=sys.argv[1]
-CLASSES=["Tool","Technique","Method","Principle","Metric","Framework","Management System","Practice","Manufacturing Concept","Historical Term"]
+SYSKEYS=['org','acro','hist','philo','princ','struct','ci','tools','lead','engage','perf','strat','qual','cust','appl','distinct','tps','verified','comp','solve','innov','std','deploy']
+CLASSES=["Tool","Technique","Method","Principle","Metric","Framework","Management System","Practice","Manufacturing Concept","Historical Term","Production System","Business Operating System"]
 CAT_DESC={
 1:"Keeping the workplace ordered so that normal and abnormal conditions can be seen at a glance, from 5S to boards and dashboards.",
 2:"Seeing and measuring waste: how work, material and information actually move, and how much of the time adds value.",
@@ -22,7 +23,8 @@ CAT_DESC={
 12:"How leaders run a lean system: standard work for leaders, tiered meetings, policy deployment and coaching at the gemba.",
 13:"The measures lean systems use to steer by: time, flow, quality, delivery, cost, people and equipment metrics.",
 14:"Applying lean outside the plant walls: deliveries, supplier relationships, material presentation and handling.",
-15:"The wider system and its complementary methods: TPS, product development, lean automation, digital tools and strategy-level ideas."}
+15:"The wider system and its complementary methods: TPS, product development, lean automation, digital tools and strategy-level ideas.",
+16:"Corporate lean production systems and business operating systems, such as TPS and company systems built on lean thinking, described from public sources."}
 req=['short','detail','purpose','how','when','apply','example','benefits','limits','mistakes','ref']
 def split(v,sep=';'): return [x.strip() for x in v.split(sep) if x.strip()]
 def parse_all():
@@ -38,7 +40,7 @@ def parse_all():
             if line.startswith('## '):
                 p=[x.strip() for x in line[3:].split('|')]
                 assert len(p)==6,(f,ln,line)
-                cur=dict(id=p[0],n=p[1],nums=[int(x) for x in p[2].split(',')],cat=int(p[3]),cls=p[4],sec=[int(x) for x in p[5].split(',')] if p[5]!='-' else [],src=os.path.basename(f))
+                cur=dict(id=p[0],n=p[1],nums=[int(x) for x in p[2].split(',') if x.strip().isdigit()],cat=int(p[3]),cls=p[4],sec=[int(x) for x in p[5].split(',')] if p[5]!='-' else [],src=os.path.basename(f))
                 concepts.append(cur); continue
             m=re.match(r'^([a-z]+):\s?(.*)$',line)
             assert m and cur,(f,ln,line[:60])
@@ -48,7 +50,9 @@ def refobj(k):
     if k.startswith('lex:'):
         slug=k[4:]; return {'t':'Lean Enterprise Institute, Lean Lexicon term: '+slug.replace('-',' ').title(),'u':'https://www.lean.org/lexicon-terms/'+slug+'/'}
     assert k in REFS,'unknown ref '+k
-    return {'t':REFS[k]}
+    v=REFS[k]
+    if isinstance(v,(tuple,list)): return {'t':v[0],'u':v[1]}
+    return {'t':v}
 def main():
     cat=catalog(); cons=parse_all()
     byname={n:(c,nm) for n,c,nm in cat}
@@ -60,18 +64,22 @@ def main():
         o=dict(id=c['id'],n=c['n'],nums=c['nums'],cat=c['cat'],cls=c['cls'],sec=c['sec'])
         if c.get('alt'): o['alt']=split(c['alt'])
         if c.get('jp'): o['jp']=c['jp']
+        if c.get('org'): o['org']=c['org']; o['acro']=c.get('acro','')
         o['short']=c.get('short','')
         o['rel']=c.get('rel','').split()
         o['learn']=c.get('learn','').split(); o['play']=c.get('play','').split()
         out.append(o)
         d={k:c.get(k,'') for k in ['detail','purpose','how','when','example','benefits','limits']}
+        for k in SYSKEYS:
+            if c.get(k): d[k]=c[k]
         d['apply']=split(c.get('apply',''))
         d['mistakes']=split(c.get('mistakes',''))
         if c.get('formula'): d['formula']=c['formula'].replace(' // ','\n')
         if c.get('worked'): d['worked']=c['worked'].replace(' // ','\n')
         if c.get('note'): d['note']=c['note']
         d['refs']=[refobj(k) for k in c.get('ref','').split()]
-        if len(c.get('detail',''))<200 or len(c.get('benefits',''))+len(c.get('limits',''))<50 or len(c.get('example',''))<60 or len(c.get('how',''))<40 or len(c.get('purpose',''))<30 or not c.get('apply'): d['brief']=True
+        if c.get('org'): pass
+        elif len(c.get('detail',''))<200 or len(c.get('benefits',''))+len(c.get('limits',''))<50 or len(c.get('example',''))<60 or len(c.get('how',''))<40 or len(c.get('purpose',''))<30 or not c.get('apply'): d['brief']=True
         det.setdefault(c['cat'],{})[c['id']]=d
     num2c={}
     for c in cons:
@@ -114,7 +122,7 @@ def page():
         <div>
           <span class="status-label"><i></i>Library &middot; Glossary</span>
           <h1 style="margin-top:20px">Lean <em>Glossary.</em></h1>
-          <p class="standfirst">The terms, tools, metrics and Japanese words used on the shop floor and in lean management, defined in plain language with the arithmetic worked out. Search by name, acronym, Japanese term or catalog number, browse A to Z, or explore the fifteen categories. Entries link to the Lean Sensei courses and games that teach them.</p>
+          <p class="standfirst">The terms, tools, metrics and Japanese words used on the shop floor and in lean management, defined in plain language with the arithmetic worked out. Search by name, acronym, Japanese term or catalog number, browse A to Z, or explore the sixteen categories. Entries link to the Lean Sensei courses and games that teach them.</p>
         </div>
         <div class="gl-facts" aria-label="At a glance">
           <div><b id="gl-n-terms">0</b><span>unique concepts, each with one authoritative explanation</span></div>
