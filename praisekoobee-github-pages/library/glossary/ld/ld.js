@@ -201,7 +201,13 @@ function renderTerm(id){
     $('#gl-link').addEventListener('click',function(){ copy(location.href,'Link copied') });
     $('#gl-print').addEventListener('click',function(){ window.print() });
     $('#gl-save').addEventListener('click',function(){ var on=toggleSave(c.id); this.setAttribute('aria-pressed',on); this.textContent=on?'\u2605 Saved':'\u2606 Save'; toast(on?'Saved':'Removed from saved') });
-    if(hasFig){ var putFig=function(){ var f=LD.fig&&LD.fig[c.id], el=$('#gl-fig'); if(f&&el) el.innerHTML=f.svg+'<figcaption>'+esc(f.cap)+'</figcaption>'; else if(el) el.remove(); };
+    /* Label ink follows the shape underneath: cream on filled dark shapes, dark ink elsewhere, so no label is drawn cream on cream. */
+    function fixInk(root){ try{ var lum=function(c){var m=c.match(/[\d.]+/g); if(!m||m.length<3) return null; var g=function(v){v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}; return .2126*g(+m[0])+.7152*g(+m[1])+.0722*g(+m[2])};
+      Array.prototype.slice.call(root.querySelectorAll('svg')).forEach(function(svg){ var shapes=Array.prototype.slice.call(svg.querySelectorAll('rect,circle,ellipse,polygon,path')).map(function(e){ var b=e.getBBox(); return {e:e,b:b}; }).filter(function(o){ return o.b.width>8&&o.b.height>6; });
+        Array.prototype.slice.call(svg.querySelectorAll('text')).forEach(function(t){ var b=t.getBBox(), cx=b.x+b.width/2, cy=b.y+b.height/2, bg=null;
+          for(var i=shapes.length-1;i>=0;i--){ var o=shapes[i]; if(cx>=o.b.x&&cx<=o.b.x+o.b.width&&cy>=o.b.y&&cy<=o.b.y+o.b.height){ var fl=getComputedStyle(o.e).fill; if(fl&&fl!=='none'&&fl.indexOf('url')<0){ bg=lum(fl); break; } } }
+          if(bg===null) bg=1; t.style.fill = bg<0.3 ? '#FFFCF7' : (t.getAttribute('class')==='f-m'?'#51483D':'#29241F'); }); }); }catch(e){} }
+    if(hasFig){ var putFig=function(){ var f=LD.fig&&LD.fig[c.id], el=$('#gl-fig'); if(f&&el){ el.innerHTML=f.svg+'<figcaption>'+esc(f.cap)+'</figcaption>'; fixInk(el); } else if(el) el.remove(); };
       if(LD.fig) putFig(); else { var sc=document.createElement('script'); sc.src=LD.base+'ld-fig.js?v='+LD.ver; sc.onload=putFig; sc.onerror=function(){var el=$('#gl-fig'); if(el) el.remove()}; document.head.appendChild(sc); } }
     var hd=$('.gl-term h1'); hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true});
   });

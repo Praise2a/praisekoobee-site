@@ -34,7 +34,7 @@ lines=[
 ('How the numbers work','Each block: subtotal = sum of its scores; average = subtotal / number of scored questions. Category table: score = block average (0 to 5). Total points = sum of all scores. 5S score = total points / (5 x number of scored questions), as a percentage. Previous score: type in the last audit\'s block averages and 5S score; % change is worked out for you.'),
 ('Findings','Scores of 2 or lower turn red. Log each one on the Actions sheet with an action, an owner and a target date. Overdue items are flagged.'),
 ('History','After each audit, copy the "Row for History" next to the form (columns M to U) and use Paste Special, Values only, into the next empty row of the History sheet.'),
-('Limits','The scale wording and the red threshold are my working choices. Agree with your site what score is acceptable before the first audit, and audit one area together before auditors score separately: two people looking at the same area often differ by a point. Scores describe the evidence you recorded; they do not show compliance with any standard or regulation.'),
+('Limits','The scale wording and the red threshold are working choices. Agree with your site what score is acceptable before the first audit, and audit one area together before auditors score separately: two people looking at the same area often differ by a point. Scores describe the evidence you recorded; they do not show compliance with any standard or regulation.'),
 ('Edit freely','Sheets are not locked. If you change the number of questions, update the ranges in the formulas.'),
 ]
 r.column_dimensions['A'].width=24; r.column_dimensions['B'].width=110
