@@ -99,3 +99,6 @@ body .jd-cards,body .lb-cards{grid-template-columns:repeat(auto-fit,minmax(min(3
 body .lsx-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 body .lt-cols{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 body .lt-cols>*,body .lsx-grid>*,body .jd-cards>*,body .lb-cards>*{min-width:0}
+body .lg-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+body .lg-grid>*{min-width:0}
+.note span[style*="display:flex"],.note>span{flex-wrap:wrap}
