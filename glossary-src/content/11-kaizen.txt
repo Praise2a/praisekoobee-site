@@ -1,0 +1,345 @@
+## kaizen | Kaizen | 154 | 11 | Principle | 15
+alt: Continuous improvement; Continual improvement; Gradual improvement
+jp: 改善 | kaizen | change for the better
+short: Continuous, incremental improvement by everyone, every day, aimed at removing waste and raising the standard of work.
+detail: Kaizen is the Japanese word for improvement, from characters meaning change and good. Masaaki Imai popularised it in the West as the key to Japanese competitiveness, describing it as involving everyone from managers to workers. In the Toyota system, kaizen is built on standards: a standard is set, followed, and then improved. Large changes (kaikaku) are sometimes distinguished from kaizen, though many lean teachers use kaizen for both.
+purpose: To keep processes improving and to develop people's ability to solve problems.
+how: People see a gap between the standard and the actual or the ideal, try a change, check the result and update the standard.
+when: Every day, in every area, and through focused events when a bigger gain is needed.
+apply: Make the standard visible; Find gaps and problems; Try small changes; Check the result; Update the standard; Share the learning
+example: An operator moves a label printer 2 metres closer to the packing bench, which removes 4 seconds of walking per carton. The new position becomes the standard for the station.
+benefits: Builds problem-solving skill, makes gains cumulative and keeps people engaged in the work.
+limits: Small changes alone may not deliver a step change, and gains fade without standards and leader support.
+mistakes: Treating it as a programme of events only; Counting ideas, not results; No standard to hold the gain
+rel: daily-kaizen kaizen-events kaikaku standardized-work continuous-improvement-culture hansei
+learn: kaizen
+ref: imai liker lexicon lex:kaizen
+
+## daily-kaizen | Daily Kaizen | 155 | 11 | Practice | 12
+alt: Everyday kaizen; Kaizen in daily work
+short: Small improvements made by teams as part of normal work, supported by time, a place to record ideas and quick leader response.
+detail: Daily kaizen treats improvement as a daily routine. Teams review problems at their board, pick one or two actions they can complete within days, and close them. Leaders coach and remove obstacles. It complements events and projects.
+purpose: To make improvement routine.
+how: Short daily meetings and quick follow-up.
+when: Always.
+apply: Collect problems at the board; Choose small actions; Assign owners; Close quickly; Recognise results
+example: A cell closes an average of three small actions per week, such as relocating a gauge.
+benefits: Steady gains and involvement.
+limits: Needs leader attention.
+mistakes: Letting actions pile up
+rel: kaizen improvement-idea-boards daily-huddles employee-suggestion-systems
+learn: kaizen
+ref: mann imai
+
+## point-kaizen | Point Kaizen | 156 | 11 | Practice | -
+alt: Spot kaizen; Quick kaizen; Just-do-it kaizen
+short: A quick, local fix to a specific problem, usually done by one person or a small team in a short time without a formal project.
+detail: Point kaizen addresses an individual issue at one place, such as a hard-to-reach tool or a missing guide. It is faster than process or flow kaizen. The term is used by several lean authors, and definitions differ slightly between sources.
+purpose: To fix obvious problems fast.
+how: See, fix, check.
+when: Obvious local problems.
+apply: Spot the problem; Fix; Check; Record
+example: A bracket added to hold a gauge at the machine.
+benefits: Quick wins.
+limits: Do not scale.
+mistakes: Ignoring bigger issues
+rel: kaizen daily-kaizen process-kaizen flow-kaizen
+ref: imai
+
+## process-kaizen | Process Kaizen | 157 | 11 | Practice | 3
+alt: Process-level kaizen
+short: Improvement of a single process or workstation: its method, layout and time, usually by the team who run it.
+detail: Process kaizen studies the work at a process: sequence, motions, tooling and layout. It uses standard work, time studies and waste identification. In the Toyota literature it is paired with flow kaizen, which addresses the whole value stream.
+purpose: To improve a process.
+how: Observe, analyse, change, standardise.
+when: After flow is set.
+apply: Observe; Time; Challenge; Change; Standardise
+example: A threading station is reworked to reduce cycle time by 12 percent.
+benefits: Raises productivity.
+limits: Can optimise parts only.
+mistakes: Ignoring flow
+rel: flow-kaizen point-kaizen standardized-work kaizen-events
+ref: imai dennis
+
+## flow-kaizen | Flow Kaizen | 158 | 11 | Practice | 2
+alt: System kaizen; Value stream kaizen; Flow-level kaizen
+short: Improvement of the flow of material and information across several processes, aimed at lead time and inventory.
+detail: Flow kaizen works at the value stream or product family level and is led by management. It addresses layout, pull, leveling and scheduling. It sets the context for process kaizen.
+purpose: To improve flow.
+how: Map, design, implement.
+when: At the start.
+apply: Map; Design future flow; Implement loops; Review
+example: Linking sawing, finishing and coating with a FIFO lane cuts lead time.
+benefits: Large gains in lead time.
+limits: Needs management.
+mistakes: Skipping process kaizen
+rel: process-kaizen value-stream-improvement value-stream-mapping kaizen-events
+ref: rothershook imai
+
+## kaizen-events | Kaizen Events | 159,160 | 11 | Practice | 12
+alt: Kaizen Blitz; Kaizen workshop; Rapid improvement event; Kaizen week
+short: A short, focused improvement effort, usually three to five days, by a cross-functional team that studies a process, changes it and standardises the result.
+detail: A kaizen event brings a team away from normal duties to work on a defined target. It has a charter, a measured baseline, a plan for the days and a report at the end with follow-up actions. Blitz is a name for the same format, with emphasis on speed. The format is useful for breakthroughs, but it needs preparation and follow-up, or gains fade.
+purpose: To make a step change quickly and build skills.
+how: Prepare scope and data; train; study; trial; standardise; report; follow up in 30 days.
+when: When a defined process needs a fast change.
+apply: Write a charter; Collect baseline; Train; Observe; Try changes; Standardise; Present; Follow up
+example: A five-day event on a packaging line cuts changeover from 50 to 30 minutes and leaves ten actions with owners.
+benefits: Fast results and learning.
+limits: Gains may not last if daily management does not hold them.
+mistakes: No follow-up; Choosing too wide a scope; Using events as the only improvement route
+rel: kaizen daily-kaizen kaizen-sustainability-audits jishuken waste-walks
+learn: kaizen
+ref: lexicon lex:kaizen-event imai
+note: Entries 159 and 160 are treated as one concept. Some authors reserve blitz for shorter or more intense events.
+
+## jishuken | Jishuken | 161 | 11 | Method | 12
+alt: Self-study; Management kaizen; Jishuken kaizen
+jp: 自主研 | jishuken | self-study, self-directed study
+short: A management-led improvement activity in which senior managers study a real problem at the gemba, with their staff, and develop people through it.
+detail: Jishuken is a Toyota practice. A senior manager chooses a challenge, a team studies it on the shop floor, and the manager coaches and reviews. It is used to develop managers' ability to see and solve problems. The Lean Sensei Jishuken chapter covers it in depth.
+purpose: To develop managers and solve difficult problems.
+how: Select a theme; team studies at the gemba; report to sponsor; follow up.
+when: Large problems.
+apply: Select theme; Form team; Study at gemba; Present; Follow up
+example: A plant manager sponsors a study of finishing line flow.
+benefits: Develops leaders.
+limits: Needs leader time.
+mistakes: Delegating the study
+rel: kaizen-events gemba-coaching toyota-kata lean-leadership-development
+learn: jishuken
+ref: lexicon lex:jishuken liker
+
+## toyota-kata | Toyota Kata | 162 | 11 | Framework | 12
+alt: Kata; Improvement kata and coaching kata
+jp: 型 | kata | form, pattern
+short: A way of developing scientific thinking in everyday work through two routines: the improvement kata practised by learners and the coaching kata practised by coaches.
+detail: Mike Rother described Toyota Kata in 2009 after studying the thinking patterns behind Toyota's improvement. The improvement kata has four steps: understand the direction, grasp the current condition, set the next target condition, and move toward it with experiments. The coaching kata uses five questions to guide the learner. Rother presents these as routines to practise, not as tools.
+purpose: To build the habit of structured experimentation.
+how: Learner and coach meet daily, the learner reports on the last step, and the coach asks questions.
+when: To develop capability.
+apply: Set challenge; Grasp current condition; Set next target condition; Run experiments; Coach daily
+example: A cell sets a target condition of 90 percent output at takt and runs one experiment per day.
+benefits: Develops thinking.
+limits: Takes time to learn.
+mistakes: Using it as a tool, not a practice
+rel: improvement-kata coaching-kata pdca gemba-coaching
+learn: kaizen
+ref: rother
+
+## improvement-kata | Improvement Kata | 163 | 11 | Method | 12
+alt: IK; Improvement kata
+short: A four-step pattern: understand the direction, grasp the current condition, establish the next target condition, and experiment toward it.
+detail: The learner uses a storyboard to show the challenge, current condition, target condition and the obstacles, and records each experiment with expected and actual results.
+purpose: To teach improvement.
+how: Cycle through steps.
+when: Daily.
+apply: Direction; Current; Target; Experiment
+example: A target of a 20 percent reduction in scrap.
+benefits: Structure.
+limits: Needs practice.
+mistakes: Skipping experiments
+rel: toyota-kata coaching-kata pdca
+ref: rother
+
+## coaching-kata | Coaching Kata | 164 | 11 | Method | 12
+alt: Five coaching questions; CK
+short: A routine in which a coach asks the learner five questions about the target, the actual, the obstacles, the next step and when to see results.
+detail: The questions are asked at a short, regular meeting at the process. The coach listens for gaps in understanding and does not give answers.
+purpose: To develop the learner.
+how: Ask in order.
+when: Daily.
+apply: Ask five; Listen; Agree next step
+example: A supervisor coaches an operator.
+benefits: Consistent coaching.
+limits: Needs coaches.
+mistakes: Telling
+rel: toyota-kata improvement-kata lean-coaching gemba-coaching
+ref: rother
+
+## hansei | Hansei | 165 | 11 | Practice | 12
+alt: Reflection; Self-reflection; Reflection with commitment to improve
+jp: 反省 | hansei | reflection
+short: Honest reflection on what went wrong or could be better, followed by a commitment to improve.
+detail: Hansei is part of Toyota culture. After a project, a mistake or a milestone, the team looks back, names its own part, and states what it will do differently. It is not blame. The Lean Lexicon describes it as a practice expected after events.
+purpose: To learn from experience.
+how: Review, own, commit.
+when: After events.
+apply: Review facts; Name own contribution; Agree actions; Share
+example: After a late launch the team writes a hansei A3.
+benefits: Learning.
+limits: Needs trust.
+mistakes: Using it to blame
+rel: reflection-learning-cycles kaizen yokoten organizational-learning
+ref: liker lexicon lex:hansei
+
+## yokoten | Yokoten | 166,298 | 11 | Practice | 12
+alt: Horizontal deployment; Yokoten Deployment; Lateral deployment; Sharing across
+jp: 横展 | yokoten | across everywhere
+short: Sharing a good practice or lesson across the organization so that other areas can apply it.
+detail: The word is usually translated as horizontal deployment or across everywhere. It means that a countermeasure found in one area is spread to similar processes, so the same problem is not met again. It is a team decision on whether and how to adapt, not an order. Yokoten deployment is the same practice and is listed separately in the catalog.
+purpose: To spread learning.
+how: Share the practice, adapt, apply and report.
+when: After a result.
+apply: Document the learning; Identify similar areas; Share; Adapt; Report back
+example: A guard fix on one press is applied to five similar presses.
+benefits: Multiplies gains.
+limits: Needs adaptation.
+mistakes: Copying without understanding
+rel: hansei organizational-learning kaizen toyota-production-system
+ref: lexicon lex:yokoten
+note: Entries 166 and 298 are the same practice. The kanji given here (横展) is the short form commonly used in Toyota writing; confirm with a native speaker if used in print.
+
+## employee-suggestion-systems | Employee Suggestion Systems | 167 | 11 | Management System | 12
+alt: Suggestion scheme; Suggestion system; Idea system
+short: A routine for collecting, evaluating and acting on employee ideas, with quick response and recognition.
+detail: Suggestion systems exist in many companies. Lean versions favour simple forms, fast answers by the team leader and implementation by the suggester. The measure of success is the share of ideas implemented, not the count of ideas submitted.
+purpose: To use everyone's ideas.
+how: Submit, review, decide, implement, recognise.
+when: Always.
+apply: Make submission easy; Respond within days; Implement; Recognise
+example: A team receives 60 ideas a month and implements 70 percent.
+benefits: Engagement.
+limits: Fades if ignored.
+mistakes: Slow response
+rel: improvement-idea-boards daily-kaizen kaizen-newspapers quality-control-circles
+ref: imai mann
+
+## improvement-idea-boards | Improvement Idea Boards | 168 | 11 | Tool | 1
+alt: Idea board; Kaizen board
+short: A visible board where team members post ideas and where the status of each idea can be followed from raised to done.
+detail: Columns often read idea, planned, doing and done. Each card has a name and date. The board is reviewed at the team meeting.
+purpose: To track ideas.
+how: Post, review, move.
+when: Team areas.
+apply: Set columns; Post; Review; Close
+example: A board with 12 cards moves 3 each week.
+benefits: Visibility.
+limits: Stale boards.
+mistakes: No review
+rel: employee-suggestion-systems daily-kaizen kaizen-newspapers
+ref: mann
+
+## kaizen-newspapers | Kaizen Newspapers | 169 | 11 | Tool | 1
+alt: Kaizen newspaper; Kaizen action sheet
+short: A one-page sheet kept during a kaizen event that lists tasks to do, who owns them and their status, so that follow-up is not lost.
+detail: The sheet is posted in the work area and updated during and after the event. It lists items still open, owners and dates. It acts as the follow-up list.
+purpose: To track actions.
+how: Write items; update daily.
+when: Kaizen events.
+apply: List; Assign; Update; Close
+example: 14 actions with owners remain after day 5.
+benefits: Follow-up.
+limits: Needs a keeper.
+mistakes: Letting it age
+rel: kaizen-events continuous-improvement-action-plans before-after-kaizen-reports
+ref: lexicon
+
+## continuous-improvement-action-plans | Continuous Improvement Action Plans | 170 | 11 | Tool | 12
+alt: CI action plan; Improvement action plan
+short: A list of improvement actions with owner, date, expected result and status, reviewed regularly.
+detail: The plan lists countermeasures from kaizen work. Each line states the problem, the action, the owner, the due date, and the measure of success. It is reviewed in the area meeting.
+purpose: To ensure actions are done.
+how: List and review.
+when: Always.
+apply: List; Assign; Review; Close
+example: An area plan with 20 items.
+benefits: Discipline.
+limits: Too long lists.
+mistakes: No review
+rel: kaizen-newspapers 5w2h tier-meetings improvement-governance
+ref: mann
+
+## before-after-kaizen-reports | Before-and-After Kaizen Reports | 171 | 11 | Tool | 1
+alt: Before and after sheet; Kaizen sheet; Kaizen report
+short: A one-page record of an improvement showing the situation before, the change made, the situation after and the measured result.
+detail: Photos and numbers are placed side by side. The report is posted and shared so others can adopt the idea.
+purpose: To record and share.
+how: Capture before and after.
+when: After each improvement.
+apply: Photograph before; Make change; Photograph after; Measure; Share
+example: Cycle time 62 s before, 54 s after.
+formula: Improvement (%) = (Before - After) / Before x 100
+worked: (62 - 54) / 62 x 100. // 12.9 percent.
+benefits: Shareable.
+limits: Needs real measure.
+mistakes: Estimating
+rel: yokoten kaizen-newspapers kaizen
+ref: imai
+
+## kaizen-sustainability-audits | Kaizen Sustainability Audits | 172 | 11 | Practice | 12
+alt: Sustain audit; Kaizen audit
+short: Follow-up checks, at set intervals after an improvement, to confirm that the new standard is still being followed and the gain holds.
+detail: Typical checks are at 30, 60 and 90 days. The audit checks the standard, the measure and any slippage, and raises actions. Without it, gains often fade.
+purpose: To keep gains.
+how: Audit at intervals.
+when: After improvement.
+apply: Set dates; Check standard; Check measure; Act
+example: A 30-day audit finds the changeover cart is missing items.
+benefits: Holds gains.
+limits: Needs time.
+mistakes: Skipping
+rel: kamishibai sdca kaizen-events leader-standard-work
+learn: kaizen
+ref: mann lexicon
+
+## continuous-improvement-culture | Continuous Improvement Culture | 290 | 11 | Principle | 12
+alt: CI culture; Culture of improvement
+short: A workplace where people at every level routinely look for problems and fix them, supported by leaders who coach and give time.
+detail: Culture here means shared habits and expectations shaped by what leaders do. A strong improvement culture shows up as many small changes, open discussion of problems, and managers who ask about process and learning, not only results.
+purpose: To make improvement normal.
+how: Leaders model, coach, give time and recognise.
+when: Always.
+apply: Model behaviours; Make problems welcome; Coach; Give time; Recognise
+example: Operators raise problems at the board without fear.
+benefits: Durable results.
+limits: Slow.
+mistakes: Slogans
+rel: kaizen respect-for-people lean-leadership-behaviors organizational-learning
+ref: mann liker
+
+## organizational-learning | Organizational Learning | 291 | 11 | Principle | 12
+alt: Learning organization
+short: The way an organization captures, shares and uses what its people learn, so that learning stays when people move.
+detail: Practices include standard work updates, A3 reports, yokoten, hansei and coaching. In lean writing, a learning organization is one that makes problems visible and learns through repeated PDCA.
+purpose: To keep knowledge.
+how: Record and share.
+when: Always.
+apply: Document; Share; Review
+example: A lesson from one plant enters standards at another.
+benefits: Retention.
+limits: Needs discipline.
+mistakes: Filing reports unread
+rel: hansei yokoten pdca a3-management
+ref: liker
+
+## reflection-learning-cycles | Reflection and Learning Cycles | 297 | 11 | Practice | 12
+alt: Learning cycles; Reflection cycles
+short: Regular, scheduled reflection on results and methods so that each cycle of work leads to improvement in the next.
+detail: These are periodic reviews, such as end-of-shift, end-of-week or end-of-project reflections. They use questions such as what went well, what did not, and what will we change. They are the group form of hansei.
+purpose: To learn.
+how: Schedule and run.
+when: Regularly.
+apply: Schedule; Ask; Record; Act
+example: A Friday review of the week's problems.
+benefits: Continuous learning.
+limits: Needs facilitation.
+mistakes: Skipping
+rel: hansei pdca rapid-learning-cycles organizational-learning
+ref: rother liker
+
+## kaikaku | Kaikaku | 339 | 11 | Principle | 15
+alt: Radical improvement; Breakthrough improvement
+jp: 改革 | kaikaku | reform, radical change
+short: A radical change in a process, layout or system, usually made in a short time and with significant investment or effort.
+detail: Kaikaku is contrasted with kaizen. It may be a new layout, a new technology or a new product line. The Lean Lexicon notes the term is used for breakthrough improvement. Each kaikaku needs kaizen afterwards to refine it.
+purpose: To make a step change.
+how: Plan, change, refine.
+when: When incremental change is not enough.
+apply: Define target; Plan; Implement; Refine with kaizen
+example: Rearranging a department into cells over a weekend.
+benefits: Big gain.
+limits: Risk.
+mistakes: Skipping stabilisation
+rel: kaizen kaizen-events cellular-manufacturing lean-transformation
+ref: lexicon lex:kaikaku

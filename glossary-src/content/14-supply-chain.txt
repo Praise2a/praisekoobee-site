@@ -1,0 +1,256 @@
+## milk-runs | Milk Runs | 62,215 | 14 | Technique | 4
+alt: Milk run; Milk-run delivery; Routed pickup
+short: A scheduled route in which a vehicle collects or delivers small quantities from or to several points in a fixed cycle.
+detail: The name comes from dairy collection. In lean logistics, one truck picks up from several suppliers or delivers to several lines on a set route and timetable, instead of each supplier sending a full truck. Internal milk runs by tuggers serve line locations. Frequency and fixed timing allow small batches and low inventory.
+purpose: To enable frequent small deliveries at reasonable cost.
+how: Design the route, the pickup windows, the containers and the signals, then run to the timetable.
+when: With several suppliers or locations in the same area.
+apply: Map volumes and locations; Design the route and time; Standardise containers; Set signals; Run and review; Adjust
+example: A truck collects from five suppliers within 80 km, three times a day on a fixed route, and delivers to the line supermarket on a time schedule.
+benefits: Lower inventory, lower freight cost per stop and steady flow.
+limits: Needs steady volumes and reliable timing.
+mistakes: Letting routes drift; Not standardising containers
+rel: replenishment-loops withdrawal-loop supplier-kanban paced-withdrawal logistics-flow-mapping
+ref: lexicon lex:milk-run jones
+note: Entries 62 and 215 are the same practice listed under pull systems and under logistics.
+
+## lean-logistics | Lean Logistics | 213 | 14 | Framework | 4
+alt: Lean supply chain logistics
+short: Applying lean principles to the movement and storage of material, aiming at frequent small deliveries, leveled flows and no excess handling.
+detail: Lean logistics covers supplier deliveries, internal transport and storage. Typical elements are milk runs, kanban supply, point-of-use delivery and supermarkets.
+purpose: To support flow.
+how: Design flows and routes.
+when: Supply design.
+apply: Map; Design; Pilot
+example: Frequent small deliveries replace weekly trucks.
+benefits: Low stock.
+limits: Needs partners.
+mistakes: Pushing stock to suppliers
+rel: milk-runs just-in-time-delivery supplier-kanban point-of-use-delivery
+ref: jones lexicon
+
+## just-in-time-delivery | Just-in-Time Delivery | 214 | 14 | Practice | 4
+alt: JIT delivery; JIT supply
+short: Supplier delivery of the quantity needed, at the time needed, to the place of use, usually in small frequent shipments.
+detail: Delivery times are agreed within narrow windows and quantities follow signals. It needs reliable suppliers and transport.
+purpose: To cut inventory.
+how: Agree windows and signals.
+when: Stable supply.
+apply: Agree; Signal; Monitor
+example: Deliveries every four hours.
+benefits: Low stock.
+limits: Risk of disruption.
+mistakes: Cutting buffers first
+rel: jit supplier-kanban milk-runs supplier-development
+ref: monden jones
+
+## cross-docking | Cross-Docking | 216 | 14 | Technique | 4
+alt: Cross dock
+short: Moving goods straight from receiving to shipping with little or no storage in between.
+detail: Goods arrive, are sorted, and leave for onward delivery within hours. It reduces storage and handling and needs good information on what is coming and where it goes.
+purpose: To cut storage.
+how: Plan and sync.
+when: Distribution.
+apply: Plan; Sort; Ship
+example: A truck of mixed pallets is split on a dock and reloaded.
+benefits: Speed.
+limits: Needs coordination.
+mistakes: Poor timing
+rel: lean-logistics milk-runs shipping-stock
+ref: jones
+
+## supplier-kanban | Supplier Kanban | 217 | 14 | Tool | 4
+alt: Supplier pull signal; External kanban
+short: A kanban loop that signals a supplier to deliver replacement parts when the customer uses them.
+detail: Cards or electronic signals go to the supplier and the supplier delivers on a regular route. It extends pull beyond the plant. Loop sizes are set for the delivery interval.
+purpose: To pull from suppliers.
+how: Signal, deliver, return.
+when: Repeat parts.
+apply: Size loops; Agree rules; Run
+example: A bin of seals refilled weekly.
+benefits: Low stock.
+limits: Needs supplier discipline.
+mistakes: Ignoring supplier lead time
+rel: kanban e-kanban milk-runs supplier-development
+learn: pull
+ref: lexicon monden
+
+## supplier-development | Supplier Development | 218 | 14 | Practice | 15
+alt: Supplier partnership; Supplier improvement
+short: Working with suppliers to improve their capability, through shared methods, coaching and long-term relationships.
+detail: Toyota built supplier associations and sends teams to help. The Toyota Way describes treating suppliers as partners to be developed.
+purpose: To raise supplier performance.
+how: Teach and support.
+when: Always.
+apply: Select; Teach; Review
+example: A team visits a supplier to run a kaizen.
+benefits: Quality and supply.
+limits: Time.
+mistakes: Using only price pressure
+rel: supplier-performance-management jishuken respect-for-people
+ref: liker
+
+## point-of-use-delivery | Point-of-Use Delivery | 219 | 14 | Practice | 1
+alt: Line-side delivery; POU delivery
+short: Delivering material directly to the place where it will be used, in the right quantity and presentation.
+detail: Material is delivered to line-side positions in small containers, avoiding central storage and searching.
+purpose: To cut handling.
+how: Design delivery and signals.
+when: Assembly.
+apply: Define positions; Containers; Routes
+example: Bins at the station.
+benefits: Time saved.
+limits: Space.
+mistakes: Overstocking line-side
+rel: point-of-use-storage material-presentation supermarket-replenishment out-of-cycle-work
+ref: lexicon
+
+## material-presentation | Material Presentation | 220 | 14 | Practice | 1
+alt: Part presentation
+short: How material is presented to the operator at the point of use: orientation, position and container, so the pick is quick and error-free.
+detail: Good presentation puts parts within easy reach, in the sequence used, in containers that suit the part. It reduces motion and mistakes.
+purpose: To ease pick.
+how: Design.
+when: Workstation design.
+apply: Study motion; Design containers; Test
+example: Angled bins.
+benefits: Speed.
+limits: Design effort.
+mistakes: Deep bins
+rel: point-of-use-delivery 5s standardized-work
+ref: lexicon
+
+## supermarket-replenishment | Supermarket Replenishment | 221 | 14 | Practice | 4
+alt: Supermarket refill
+short: The routine of refilling a supermarket from the supplying process or supplier, on signal, to its set level.
+detail: A handler collects signals, picks stock or collects production and refills on a route.
+purpose: To keep supermarkets stocked.
+how: Route and signal.
+when: Supermarkets.
+apply: Define route; Time; Check levels
+example: A refill route every hour.
+benefits: Availability.
+limits: Needs handlers.
+mistakes: Late
+rel: supermarket kanban withdrawal-loop replenishment-loops
+ref: rothershook lexicon
+
+## inventory-reduction | Inventory Reduction | 222 | 14 | Practice | 4
+alt: Inventory reduction programme
+short: Lowering stock in a planned way by cutting the causes that need it, such as long lead times, variation and large lots.
+detail: The water-and-rocks analogy shows that inventory hides problems. Reduction proceeds by lowering levels step by step and fixing what is exposed.
+purpose: To free cash and show problems.
+how: Lower and fix.
+when: Always.
+apply: Measure; Lower a level; Fix problems; Repeat
+example: A supermarket count is cut from 4 to 3 containers.
+benefits: Cash.
+limits: Needs stability.
+mistakes: Cutting without fixing
+rel: kanban safety-stock inventory-turnover buffer-stock
+ref: hall lexicon
+
+## logistics-flow-mapping | Logistics Flow Mapping | 223 | 14 | Tool | 2
+alt: Logistics mapping; Material flow map
+short: Drawing the flow of parts and containers between suppliers, storage and points of use, with quantities, times and routes.
+detail: A logistics flow map shows where each part is stored, how it moves and how often. It supports design of routes and supermarkets.
+purpose: To see logistics.
+how: Draw.
+when: Design.
+apply: Draw; Measure; Redesign
+example: A map of the fastener supply.
+benefits: Clear view.
+limits: Detail.
+mistakes: Too broad
+rel: pfep milk-runs material-flow value-stream-mapping
+ref: rothershook jones
+
+## delivery-route-optimization | Delivery Route Optimization | 224 | 14 | Technique | 4
+alt: Route planning; Route optimisation
+short: Planning delivery or pickup routes to meet time windows at the lowest total distance, time and cost.
+detail: Inputs are locations, volumes, time windows and vehicle capacity. Solutions use rules or software. For internal routes, balance between workload and timing is important.
+purpose: To cut cost.
+how: Plan.
+when: Routes.
+apply: Collect; Plan; Test
+example: A route is shortened from 120 to 95 km.
+benefits: Savings.
+limits: Variability.
+mistakes: Ignoring windows
+rel: milk-runs lean-logistics material-handling-route
+ref: jones
+
+## supplier-performance-management | Supplier Performance Management | 225 | 14 | Management System | 13
+alt: Supplier scorecard; Supplier rating
+short: Measuring and reviewing supplier results, such as quality, delivery and responsiveness, and agreeing actions.
+detail: Scorecards list measures such as defect rates and on-time delivery. Reviews are held regularly with the supplier.
+purpose: To keep suppliers on target.
+how: Measure and review.
+when: Always.
+apply: Choose measures; Share data; Review
+example: Quarterly scorecards.
+benefits: Clarity.
+limits: Data quality.
+mistakes: Penalty only
+rel: supplier-development on-time-delivery fpy
+ref: liker
+
+## material-handling-optimization | Material Handling Optimization | 226 | 14 | Practice | 3
+alt: Material handling improvement
+short: Reducing the number, distance and effort of moves of material and choosing suitable equipment and containers.
+detail: Steps include removing moves, shortening distances, using gravity, and standard containers and carts.
+purpose: To cut handling.
+how: Map and change.
+when: Layout.
+apply: Map moves; Remove; Shorten; Standardise
+example: Moves reduced from nine to four.
+benefits: Savings.
+limits: Space.
+mistakes: Automating first
+rel: spaghetti-diagrams material-handling-route point-of-use-delivery
+ref: lexicon
+
+## point-of-use-storage | Point-of-Use Storage | 324 | 14 | Practice | 1
+alt: POUS; Point-of-use storage
+short: Keeping material, tools or supplies where they are used so they can be picked without travel.
+detail: Storage is sized for the usage between replenishments. Items are labelled and in sequence.
+purpose: To cut travel.
+how: Place near use.
+when: Always.
+apply: Size; Place; Label
+example: A cart of fasteners at the bay.
+benefits: Time saved.
+limits: Space.
+mistakes: Overstock
+rel: point-of-use-delivery 5s two-bin-kanban
+ref: lexicon
+
+## material-handling-route | Material Handling Route | 338 | 14 | Practice | 3
+alt: Handling route; Delivery route (internal)
+short: A defined path and timetable for a material handler carrying material between storage and points of use.
+detail: Routes are designed with fixed times and standard loads, so deliveries are regular.
+purpose: To make handling predictable.
+how: Design and run.
+when: Always.
+apply: Design; Time; Standardise
+example: A 20-minute loop.
+benefits: Predictable.
+limits: Needs discipline.
+mistakes: Ad hoc
+rel: withdrawal-loop milk-runs paced-withdrawal
+ref: lexicon
+
+## demand-amplification | Demand Amplification | 256 | 14 | Principle | 5
+alt: Bullwhip effect; Forrester effect
+short: The tendency for orders to become more erratic as they move upstream through a supply chain, even when end-customer demand is steady.
+detail: Jay Forrester described the effect in the 1950s. Causes include order batching, delays and multiple decision points. Lean reduces it by sharing real demand, shortening delays and leveling.
+purpose: To understand variability.
+how: Share demand data and shorten delays.
+when: Supply design.
+apply: Map decision points; Share data; Shorten delays
+example: A weekly MRP run converts steady use into lumpy orders.
+benefits: Understanding.
+limits: Needs supplier cooperation.
+mistakes: Blaming suppliers
+rel: heijunka information-flow lean-logistics supplier-kanban
+ref: forrester lexicon lex:demand-amplification

@@ -1,0 +1,270 @@
+## lead-time | Lead Time | 192 | 13 | Metric | 3
+alt: Production lead time; Throughput time; Order-to-delivery lead time
+short: The total elapsed time for one unit or order to move through a process or value stream, from start to finish, including waiting.
+detail: Lead time is measured on the item, not on the machine: it begins when the order or material enters the process and ends when it leaves. In a typical batch process most of it is waiting. Terms vary: some authors use throughput time for the time in the plant and lead time for the time from customer order to delivery, so the boundaries should be stated. On a value stream map, it is the sum of inventory waiting times and processing times.
+purpose: To measure responsiveness and the time that money is tied up in the flow.
+how: Mark an item at the start, record when it leaves, and repeat for a sample. Or compute it from WIP and throughput with Little's Law.
+when: In mapping, flow improvement and delivery quotes.
+apply: Define start and end; Mark a sample of items; Record times; Average and note the range; Compare with processing time; Target the longest waits
+example: Coils entering slitting on Monday leave the shipping dock on Friday of the following week, 9 working days, while processing time totals 6 hours.
+formula: Lead time = WIP / Throughput (Little's Law, stable system) // Lead time = Sum of waiting times + Sum of processing times
+worked: WIP 240 pipes, throughput 60 per day. // Lead time = 240 / 60 = 4 days.
+benefits: Captures delays that machine measures miss.
+limits: Averages hide variation, and definitions differ.
+mistakes: Confusing lead time with cycle time; Measuring only processing time; Mixing definitions
+rel: cycle-time littles-law pce throughput work-in-process takt-time
+learn: vsm pull
+ref: rothershook hopp lexicon lex:lead-time
+
+## throughput | Throughput | 193 | 13 | Metric | 3
+alt: Throughput rate; Output rate
+short: The rate at which a process produces good units, measured over a period.
+detail: Throughput can be stated per hour, shift or day. In theory of constraints, throughput is the rate at which the system generates money through sales, and in operations it is usually units of good output per time. The bottleneck limits it.
+purpose: To measure output.
+how: Count good units out per period.
+when: Always.
+apply: Define good; Count; Divide by time; Trend
+example: A line ships 1,440 good pipes in a 24-hour day.
+formula: Throughput = Good units out / Time period
+worked: 1,440 / 24 h. // 60 per hour.
+benefits: Simple view of output.
+limits: Needs quality definition.
+mistakes: Counting rework or WIP
+rel: lead-time work-in-process littles-law bottleneck-analysis toc
+ref: goldratt hopp
+
+## work-in-process | Work-in-Process | 194 | 13 | Metric | 4
+alt: WIP; Work in progress
+short: The quantity of material or work that has started a process but is not yet complete, including items waiting between steps.
+detail: WIP is counted in units, value or days of production. It ties up cash, hides problems and lengthens lead time. By Little's Law, average WIP equals throughput times lead time. Standard WIP, in contrast, is the minimum needed for standard work.
+purpose: To measure and limit.
+how: Count regularly.
+when: Always.
+apply: Define the boundary; Count; Convert; Trend
+example: A finishing area holds 240 pipes.
+formula: WIP (days) = WIP units / Daily throughput
+worked: 240 / 60. // 4 days of WIP.
+benefits: Shows inventory in flow.
+limits: Counting boundary matters.
+mistakes: Excluding queues
+rel: wip-control standard-wip littles-law lead-time
+ref: hopp lexicon
+
+## scrap-rate | Scrap Rate | 200 | 13 | Metric | 7
+alt: Scrap percentage; Scrap
+short: The share of units or material started that ends up as scrap, which cannot be reworked or sold.
+detail: Scrap is counted in units, weight or cost. For a process it equals units scrapped over units started. It is a part of the cost of poor quality and enters the quality factor of OEE.
+purpose: To track loss.
+how: Count and divide.
+when: Always.
+apply: Define scrap; Count; Divide; Trend
+example: A press scraps 18 of 1,200 parts.
+formula: Scrap rate (%) = Units scrapped / Units started x 100
+worked: 18 / 1,200 x 100. // 1.5 percent.
+benefits: Direct cost link.
+limits: Needs a clear definition.
+mistakes: Hiding scrap as rework
+rel: rework-rate fpy cost-of-poor-quality defect-rate-analysis
+ref: iso22400 montgomery
+
+## rework-rate | Rework Rate | 201 | 13 | Metric | 7
+alt: Rework percentage; Repair rate
+short: The share of units that need extra work to meet the requirement after the first pass.
+detail: Rework consumes labour and time, may damage product and hides problems. It is part of first-pass yield. Counting reworked units separately from scrap shows the hidden factory.
+purpose: To expose hidden cost.
+how: Count and divide.
+when: Always.
+apply: Define rework; Count; Divide
+example: 60 of 1,000 coated pipes are recoated.
+formula: Rework rate (%) = Units reworked / Units started x 100
+worked: 60 / 1,000 x 100. // 6 percent.
+benefits: Highlights cost.
+limits: Needs records.
+mistakes: Not recording rework
+rel: scrap-rate fpy cost-of-poor-quality
+ref: iso22400
+
+## on-time-delivery | On-Time Delivery | 202 | 13 | Metric | 14
+alt: OTD; On-time in full; OTIF
+short: The share of orders or lines delivered by the date the customer was promised or asked for.
+detail: Definitions vary: the date used (promised or requested), the window allowed, and whether quantity must also be complete. State them beside the figure.
+purpose: To measure delivery.
+how: Compare delivery dates with the standard.
+when: Always.
+apply: Define the date and window; Count; Divide
+example: 188 of 200 orders delivered on time.
+formula: OTD (%) = Orders delivered on time / Orders due x 100
+worked: 188 / 200 x 100. // 94 percent.
+benefits: Customer view.
+limits: Definitions vary.
+mistakes: Changing the promise date
+rel: schedule-adherence service-level lead-time sqcdme-metrics
+ref: iso22400
+
+## schedule-adherence | Schedule Adherence | 203 | 13 | Metric | 5
+alt: Schedule attainment; Plan adherence; Production plan attainment
+short: How closely production followed the plan, measured as the share of planned items made in the planned time and sequence.
+detail: Schedule adherence can be measured on quantity, mix or both. A plan met by building the wrong items is not adherence. For hour-by-hour boards, it is the share of hours that hit their targets.
+purpose: To measure reliability of the plan.
+how: Compare plan and actual.
+when: Always.
+apply: Define; Count; Divide
+example: 10 of 16 pitches on target.
+formula: Adherence (%) = Items made as planned / Items planned x 100
+worked: 10 / 16 x 100. // 62.5 percent.
+benefits: Stability.
+limits: Depends on definition.
+mistakes: Counting extra output
+rel: hour-by-hour pitch on-time-delivery heijunka
+ref: iso22400
+
+## capacity-utilization | Capacity Utilization | 204 | 13 | Metric | 3
+alt: Utilisation; Utilization; Equipment utilization
+short: The share of available time or capacity actually used for production.
+detail: Utilization measures how much of the time or capacity is used. High utilization is not always good: in a lean system pushing everything to full utilization builds inventory. Utilization in the OEE chapter is planned production time over calendar time.
+purpose: To measure use.
+how: Used divided by available.
+when: Planning.
+apply: Define the base; Measure; Divide
+example: A press runs 5,000 hours of the 8,000 available.
+formula: Utilization (%) = Time used for production / Time available x 100
+worked: 5,000 / 8,000 x 100. // 62.5 percent.
+benefits: Capacity view.
+limits: Can drive overproduction.
+mistakes: Targeting 100 percent
+rel: oee teep production-capacity-analysis bottleneck-analysis
+ref: iso22400 nakajima
+
+## labor-productivity | Labor Productivity | 205 | 13 | Metric | 6
+alt: Labour productivity; Productivity per labour hour
+short: Output per unit of labour input, usually good units per labour hour.
+detail: It can be measured per person or per hour. Improving it without raising output means freeing people for other work. In lean it is used with care, since chasing individual productivity can lead to overproduction.
+purpose: To measure labour use.
+how: Output divided by hours.
+when: Always.
+apply: Define output; Count hours; Divide
+example: 1,440 pipes with 30 labour hours.
+formula: Productivity = Good output / Labour hours
+worked: 1,440 / 30. // 48 per hour.
+benefits: Simple.
+limits: Can mislead.
+mistakes: Individual targets
+rel: ole standard-time-calculation line-balancing work-sampling
+ref: iso22400
+
+## inventory-turnover | Inventory Turnover | 206,334 | 13 | Metric | 4
+alt: Inventory Turns; Stock turns; Turns
+short: How many times the average inventory is used up and replaced in a year.
+detail: Higher turns mean less cash tied up for the same sales. It can be computed from cost of goods sold or from usage and average inventory. Different bases give different numbers, so the basis should be stated.
+purpose: To measure inventory efficiency.
+how: Divide.
+when: Always.
+apply: Choose base; Compute
+example: Cost of goods sold 24 million, average inventory 3 million.
+formula: Turns = Annual cost of goods sold / Average inventory value // Days of inventory = 365 / Turns
+worked: 24 / 3. // 8 turns, or 365 / 8 = 45.6 days.
+benefits: Cash view.
+limits: Averages.
+mistakes: Mixed bases
+rel: finished-goods-inventory inventory-reduction supermarket safety-stock
+ref: hopp lexicon
+note: Entries 206 (Inventory Turnover) and 334 (Inventory Turns) are the same metric.
+
+## downtime | Downtime | 208 | 13 | Metric | 8
+alt: Equipment downtime; Machine stoppage
+short: The time that equipment is not running when it was scheduled to run, split into planned and unplanned stops.
+detail: Downtime includes breakdowns, setups, adjustments and waiting for material or people. In OEE, stops of significant length reduce availability. Reason codes are needed for analysis.
+purpose: To track losses.
+how: Record start, end and reason.
+when: Always.
+apply: Define; Record; Code; Pareto
+example: A press stops 14 hours in a week.
+formula: Downtime % = Stop time / Planned production time x 100
+worked: 14 / 128. // 10.9 percent.
+benefits: Shows losses.
+limits: Needs reasons.
+mistakes: Not coding
+rel: oee six-big-losses breakdown-analysis mttr
+ref: nakajima iso22400
+
+## cost-of-poor-quality | Cost of Poor Quality | 209 | 13 | Metric | 7
+alt: COPQ; Cost of quality
+short: The cost of all the work and loss caused by products or services that do not meet requirements, such as scrap, rework, warranty and inspection to find defects.
+detail: Cost of poor quality is often grouped into internal failure, external failure, appraisal and prevention, as in the cost of quality models. Many costs are hidden. The figure helps to rank projects.
+purpose: To show the money.
+how: Collect costs by category.
+when: Quality reviews.
+apply: List categories; Gather data; Total; Rank
+example: Scrap 120k, rework 90k, warranty 60k per year.
+formula: COPQ = Internal failure + External failure + Appraisal (+ Prevention in the full cost-of-quality model)
+worked: 120 + 90 + 60 = 270k per year before appraisal costs.
+benefits: Business language.
+limits: Hidden costs.
+mistakes: Counting only scrap
+rel: scrap-rate rework-rate fpy built-in-quality
+ref: montgomery iso22400
+
+## ole | Overall Labor Effectiveness (OLE) | 211 | 13 | Metric | 6
+alt: OLE; Overall Labour Effectiveness
+short: A measure of how effectively labour time is used, combining availability of labour, performance and quality in a way parallel to OEE.
+detail: OLE is not a single standard. It is generally built like OEE: the share of paid labour time that is used productively, at standard rate and with good output. Definitions vary, so the user should state them. It helps to highlight waiting and rework of people.
+purpose: To track labour use.
+how: Compute factors.
+when: Labour-driven processes.
+apply: Define; Record; Compute
+example: A manual assembly cell.
+formula: OLE = Labour availability x Performance x Quality
+worked: 0.90 x 0.92 x 0.97. // 0.803, or 80.3 percent.
+benefits: Parallel to OEE.
+limits: Not standard.
+mistakes: Using it to push individuals
+rel: oee labor-productivity work-sampling line-balancing
+ref: iso22400
+note: There is no single standard definition of OLE. Confirm the definition before comparing figures.
+
+## sqcdme-metrics | SQCDME Metrics | 212 | 13 | Metric | 12
+alt: SQDC metrics; SQCDM
+short: The measures chosen for safety, quality, cost, delivery, morale and environment, tracked together to give a balanced view of an area.
+detail: Examples are recordable incidents, first-pass yield, cost per unit, on-time delivery, absenteeism or engagement, and waste or energy use. The set is chosen by the organization.
+purpose: To balance.
+how: Pick few measures per category.
+when: Always.
+apply: Select; Target; Track
+example: Six measures on a board.
+benefits: Balance.
+limits: Too many.
+mistakes: Conflicting measures
+rel: sqcdme-boards visual-kpi-dashboards on-time-delivery fpy
+ref: mann
+
+## service-level | Service Level | 335 | 13 | Metric | 14
+alt: Fill rate; Customer service level
+short: The share of customer demand met from stock or on time, used to set safety stock.
+detail: Two common forms are the share of cycles without a stockout and the share of units filled (fill rate). They are different measures and should not be mixed.
+purpose: To set service.
+how: Measure and set.
+when: Inventory design.
+apply: Define; Measure; Set safety stock
+example: 98 of 100 orders filled.
+formula: Fill rate (%) = Units shipped from stock / Units demanded x 100
+worked: 980 / 1,000. // 98 percent.
+benefits: Customer link.
+limits: Definitions.
+mistakes: Mixing forms
+rel: safety-stock on-time-delivery finished-goods-inventory reorder-point
+ref: hopp
+
+## lean-management-accounting | Lean Management Accounting | 343 | 13 | Framework | 15
+alt: Lean accounting; Value stream costing
+short: Accounting methods that suit lean operations, such as value stream costing and simple box scores, instead of standard cost variances that reward overproduction.
+detail: Maskell and Baggaley describe lean accounting. Costs are collected by value stream, the measures are simple, and decisions use lean-based information. It avoids rewarding inventory build.
+purpose: To align accounting with lean.
+how: Cost by value stream.
+when: Lean maturity.
+apply: Define streams; Collect; Report
+example: A box score of throughput, cost and inventory.
+benefits: Aligned.
+limits: Change.
+mistakes: Dual systems
+rel: value-stream-management inventory-turnover cost-of-poor-quality
+ref: maskell
