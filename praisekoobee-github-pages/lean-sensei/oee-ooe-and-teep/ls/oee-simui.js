@@ -18,9 +18,14 @@
     return s;
   };
   var FIELDS = [['calendarH', 'Calendar hours', 24, 168, 1], ['closureH', 'Unscheduled closure (h)', 0, 168, 0.5], ['pmH', 'Scheduled maintenance (h)', 0, 168, 0.5], ['changeoverH', 'Scheduled changeover (h)', 0, 168, 0.5], ['breakH', 'Breaks and handoffs (h)', 0, 168, 0.5], ['idealRate', 'Ideal rate (units per hour)', 1, 100000, 1], ['mtbfH', 'Time between failures (h)', 0.5, 500, 0.5], ['mttrMin', 'Repair time (min)', 1, 600, 1], ['minorPerH', 'Minor stops per running hour', 0, 20, 0.1], ['speed', 'Speed ratio when running (0.3 to 1)', 0.3, 1, 0.01], ['startupLoss', 'Startup loss per restart (units)', 0, 100000, 1], ['defectPct', 'Steady defect rate (%)', 0, 50, 0.1], ['adjMin', 'Adjustment after changeover (min)', 0, 120, 1]];
+  /* The fixes the learner can try in run B. on: {smed, seq, minor, mttr, speed, defect, reclass} */
+  M.LEVERS = [['smed', 'Halve scheduled changeover time'], ['seq', 'Cut scheduled maintenance by one third (longer sequences)'], ['minor', 'Remove 70% of minor stops'], ['mttr', 'Cut repair time by 40%'], ['speed', 'Raise speed ratio to 0.95'], ['defect', 'Halve the steady defect rate'], ['reclass', 'Reclassify 50% of unplanned stops as planned (gaming test)']];
+  M.applyLevers = function (c, on) { var d = {}; Object.keys(c).forEach(function (k) { d[k] = c[k]; });
+    if (on.smed) d.changeoverH = c.changeoverH / 2; if (on.seq) d.pmH = c.pmH * 2 / 3; if (on.minor) d.minorPerH = c.minorPerH * 0.3; if (on.mttr) d.mttrMin = Math.max(1, c.mttrMin * 0.6); if (on.speed) d.speed = Math.max(c.speed, 0.95); if (on.defect) d.defectPct = c.defectPct / 2; if (on.reclass) d.reclass = 50; return d; };
   M.mount = function (host, opts) {
     opts = opts || {}; var id = uid('sm'), sim = null, timer = null, saved = [], animate = !(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches), logCount = 0;
     host.innerHTML = '';
+    var weekHost = null; if (opts.week3d !== false && JD.week3d) { weekHost = h('div', { class: 'oee-week3d' }); host.appendChild(weekHost); }
     var root = h('div', { class: 'jd-sim', role: 'region', 'aria-label': 'OEE simulator' }); host.appendChild(root);
     root.innerHTML = '<p class="jd-flash">SIMULATED DATA. Every figure comes from a teaching model with the assumptions listed below. It does not describe a real plant.</p>' +
       '<div class="jd-simgrid"><form class="jd-controls" aria-label="Simulator settings" onsubmit="return false">' +
@@ -41,8 +46,7 @@
     function $(s) { return root.querySelector('#' + id + s); }
     function fillDefaults(sc) { var d = S.defaults(sc); FIELDS.forEach(function (f) { $(f[0]).value = d[f[0]]; }); $('reclass').value = 0; $('reclasso').textContent = '0'; }
     function readCfg() { var c = S.defaults($('sc').value); c.seed = Math.max(1, Math.min(999999, parseInt($('seed').value, 10) || 2026)); FIELDS.forEach(function (f) { c[f[0]] = $(f[0]).value === '' ? NaN : +$(f[0]).value; }); c.reclass = +$('reclass').value; return c; }
-    function levers(c) { var d = {}; Object.keys(c).forEach(function (k) { d[k] = c[k]; }); var on = {}; root.querySelectorAll('[data-lv]').forEach(function (x) { on[x.dataset.lv] = x.checked; });
-      if (on.smed) d.changeoverH = c.changeoverH / 2; if (on.seq) d.pmH = c.pmH * 2 / 3; if (on.minor) d.minorPerH = c.minorPerH * 0.3; if (on.mttr) d.mttrMin = Math.max(1, c.mttrMin * 0.6); if (on.speed) d.speed = Math.max(c.speed, 0.95); if (on.defect) d.defectPct = c.defectPct / 2; if (on.reclass) d.reclass = 50; return { cfg: d, on: on }; }
+    function levers(c) { var on = {}; root.querySelectorAll('[data-lv]').forEach(function (x) { on[x.dataset.lv] = x.checked; }); return { cfg: M.applyLevers(c, on), on: on }; }
     function showErr(e) { $('err').innerHTML = e ? '<p>✕ ' + esc(e) + '</p>' : ''; }
     function create() { var c = readCfg(), e = S.validate(c); if (e.length) { showErr(e.join(' ')); return null; } showErr(''); return S.create(c); }
     function kpis(m) { var t = [['OEE', m.OEE], ['OOE', m.OOE], ['TEEP', m.TEEP], ['Availability', m.A], ['Performance', m.P], ['Quality', m.Q]]; $('kpi').innerHTML = t.map(function (x) { return '<div class="cx-kpi"><b>' + f1(x[1]) + ' %</b><span>' + x[0] + '</span></div>'; }).join(''); }
@@ -68,6 +72,7 @@
       $('vis').innerHTML = V.waterfall(a, { title: 'Run A' }) + V.waterfall(b, { title: 'Run B' }); kpis(b); $('clock').textContent = 'Run A against run B, same seed.';
       $('res').innerHTML = '<section class="jd-box"><h4>Run A against run B</h4><p class="jd-sub">Run B levers: ' + (names.length ? names.join(', ') : 'none selected, so B equals A') + '.</p>' + M.compareTable([{ name: 'Run A', m: a }, { name: 'Run B', m: b }]) + '<ul>' + M.explain(a, b).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>'; };
     fillDefaults('caster'); reset();
+    if (weekHost) JD.week3d(weekHost, { cfg: readCfg, validate: S.validate, form: root });
     if (opts.scenario) { $('sc').value = opts.scenario; fillDefaults(opts.scenario); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
