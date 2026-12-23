@@ -84,10 +84,11 @@ function renderList(s){
     rows.forEach(function(r){ if(ok(r.c)&&(!s.l||r.letter===s.l)) list.push({c:r.c,row:r}) });
   }
   var avail={}; rows.forEach(function(r){ if(ok(r.c)&&(!searching||score(r.c,toks))) avail[r.letter]=1 });
+  var clsCount={}; LD.c.forEach(function(c){ if(!s.cat||c.cat===s.cat||(c.sec||[]).indexOf(s.cat)>-1||c._cat.some(function(r){return r[2]===s.cat})) clsCount[c.cls]=(clsCount[c.cls]||0)+1 });
   var h='';
   h+='<div class="gl-bar" role="search"><label class="gl-sr" for="gl-q">Search all Lean terms</label><input id="gl-q" type="search" autocomplete="off" placeholder="Search a term, acronym, Japanese word or catalog number" value="'+esc(s.q)+'">';
   h+='<label class="gl-sr" for="gl-cat">Category</label><select id="gl-cat"><option value="0">All '+LD.cats.length+' categories</option>'+LD.cats.map(function(c){return '<option value="'+c[0]+'"'+(s.cat===c[0]?' selected':'')+'>'+c[0]+'. '+esc(c[1])+'</option>'}).join('')+'</select>';
-  h+='<label class="gl-sr" for="gl-cls">Classification</label><select id="gl-cls"><option value="">All classifications</option>'+CLS_ORDER.map(function(c){return '<option'+(s.cls===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select>';
+  h+='<label class="gl-sr" for="gl-cls">Classification</label><select id="gl-cls"><option value="">All classifications</option>'+CLS_ORDER.map(function(c){var n=clsCount[c]||0; return (n||s.cls===c)?'<option value="'+esc(c)+'"'+(s.cls===c?' selected':'')+'>'+esc(c)+' ('+n+')</option>':''}).join('')+'</select>';
   h+='<div class="gl-views" role="group" aria-label="View"><button class="gl-btn" type="button" data-v="az" aria-pressed="'+(s.v==='az')+'">A to Z</button><button class="gl-btn" type="button" data-v="cat" aria-pressed="'+(s.v==='cat')+'">'+LD.cats.length+' Categories</button><a class="gl-btn" href="#/systems">Company Systems</a><button class="gl-btn" type="button" data-saved aria-pressed="'+s.saved+'">Saved ('+saved.length+')</button></div>';
   h+='<span class="gl-count" id="gl-count" aria-live="polite"></span></div>';
   var count;

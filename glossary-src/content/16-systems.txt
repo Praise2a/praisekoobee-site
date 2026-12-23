@@ -204,7 +204,36 @@ tps: Nissan's page does not mention Toyota or lean manufacturing, so I am not st
 benefits: One written standard for plants in many countries, with quality, cost and time tied to the customer.
 limits: The book is internal, so its detail is not available. The public page gives principles and dates but no methods, results or tools.
 verified: Everything attributed to Nissan comes from its NPW page on nissan-global.com. The comparison notes and limits are my own reading.
-rel: toyota-production-system just-in-time jidoka standardized-work
+rel: toyota-production-system jit jidoka standardized-work
 learn: pull
 comp: Synchronized quality | Synchronized cost | Synchronized time | Planning from customer orders
 ref: nissan-npw
+
+## world-class-manufacturing | World Class Manufacturing (Stellantis) | - | 16 | Management System | 15
+alt: WCM, Stellantis WCM
+short: An integrated management system for improving performance through waste elimination, used across Stellantis plants and developed in the Fiat and Chrysler lineage.
+org: Stellantis
+acro: WCM
+detail: Stellantis' May 2026 press release calls World Class Manufacturing "an integrated management system aimed at improving performance through waste elimination" and says its principles are "fully aligned with Stellantis' industrial approach and lean production culture". The release names waste elimination, quality enhancement and efficiency as core principles. Stellantis says it has joined the WCM Association, with a commitment that applies across its global manufacturing footprint.
+hist: A 2014 Chrysler Group blog post on the Stellantis North America site says WCM is the system that guides operations at Chrysler Group and Fiat, and that Fiat brought it to Chrysler when it took management control in 2009. The post quotes Sergio Marchionne calling it non-negotiable and saying waste is unethical. The sources I read do not describe how WCM began, so I give no earlier history.
+philo: The 2014 post condenses WCM to two words, "People and Zero".
+princ: Waste elimination, quality enhancement and efficiency (2026 release). The 2014 post lists pillar abbreviations such as WPI, WO, SA, CD and FI without explaining them, so I do not expand them here.
+struct: Stellantis says its membership of the WCM Association will include collaborative working groups and strategic initiatives. Plant-level structure is not covered in the sources reviewed.
+ci: Continuous improvement is named as a goal of the Association work. The method is not described in the sources reviewed.
+tools: Not publicly verified beyond Workplace Integration (WPI), which the 2014 post describes as designing and refining assembly lines and tools before a new product launch.
+lead: Not publicly documented in the sources reviewed.
+engage: "People" is one of the two words used to describe it in 2014. Methods are not described.
+perf: Not publicly documented in the sources reviewed.
+strat: Not publicly documented in the sources reviewed.
+qual: Quality enhancement is named as a core principle.
+cust: Not publicly documented in the sources reviewed.
+appl: Workplace Integration for assembly lines, per the 2014 post. Other applications are not described.
+distinct: It is run with an outside body, the WCM Association, and Stellantis describes it as aligned with its lean production culture. The Association's own scope was not reviewed here.
+tps: Stellantis says WCM is aligned with its lean production culture. Neither source mentions Toyota, so I state no direct relationship.
+benefits: A common management system across plants that came from different companies.
+limits: The public pages are short and name few tools. Results and detailed methods are not in the sources reviewed, and the history before 2009 was not covered.
+verified: Statements come from a Stellantis press release dated 13 May 2026 and a 2014 post on the Stellantis North America blog. I did not review the WCM Association's own site. The comparison notes are mine.
+rel: toyota-production-system lean-enterprise kaizen
+learn: waste
+comp: People | Zero | Waste elimination | Quality enhancement | Efficiency
+ref: stellantis-wcm stellantis-wcm14

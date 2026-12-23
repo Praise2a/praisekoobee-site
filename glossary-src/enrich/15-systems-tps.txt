@@ -20,4 +20,4 @@ cust: Toyota's page frames just-in-time as making only what is needed, when it i
 appl: Toyota's page gives no plant examples. Applications elsewhere in this glossary (flow, pull, standard work, andon) are general lean teaching.
 comp: Jidoka | Just-in-Time | Kaizen by all employees
 learn: pull jidoka kaizen
-rel: jit jidoka toyota-way heijunka standardized-work kanban kaizen danaher-business-system fortive-business-system parker-win-strategy crane-business-system itw-business-model honeywell-accelerator nissan-production-way
+rel: jit jidoka toyota-way heijunka standardized-work kanban kaizen danaher-business-system fortive-business-system parker-win-strategy crane-business-system itw-business-model honeywell-accelerator nissan-production-way world-class-manufacturing

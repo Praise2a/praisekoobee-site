@@ -82,7 +82,7 @@ for(const u of ['/','/advisory/','/lean-sensei/','/lean-sensei/jidoka/','/lean-g
 await p.goto(base+'/'); await p.click('.nav li.has-lib .caret'); ok(await p.locator('#libdrop').isVisible(),'caret opens Library dropdown'); await p.keyboard.press('Escape'); await p.mouse.move(5,300); await p.waitForTimeout(150); ok(!(await p.locator('#libdrop').isVisible()),'Escape closes Library dropdown');
 // category 16 and company systems
 await p.goto(base+'/library/glossary/#/systems'); await p.waitForSelector('.gl-cmp');
-ok(await p.locator('.gl-systems .gl-card').count()===7,'7 company system cards');
+ok(await p.locator('.gl-systems .gl-card').count()===9,'9 company system cards');
 ok(await p.locator('.gl-cmp tbody tr').count()===14,'comparison has 14 dimensions');
 ok((await p.locator('.gl-nv').count())>0,'unverified cells say Not publicly verified');
 await p.locator('.gl-pick input').nth(0).check(); ok(await p.locator('.gl-cmp thead th').count()>=5,'comparison adds a system');
@@ -92,6 +92,11 @@ for(const [q,id] of [['dbs','Danaher Business System'],['fbs','Fortive Business 
 }
 await p.goto(base+'/library/glossary/#/?cat=16&v=az'); await p.waitForTimeout(250); ok(await p.locator('.gl-row').count()>=8,'category 16 filter lists systems');
 await p.goto(base+'/library/glossary/#/term/danaher-business-system'); await p.waitForSelector('.gl-sys'); ok((await p.locator('.gl-refs a').count())>=2,'system entry links its sources');
+// every classification option has entries
+await p.goto(base+'/library/glossary/'); await p.waitForSelector('.gl-row, .gl-card');
+const opts=await p.$$eval('#gl-cls option',a=>a.map(o=>o.value).filter(Boolean));
+for(const o of opts){ await p.goto(base+'/library/glossary/#/?cls='+encodeURIComponent(o)+'&v=az'); await p.waitForTimeout(150); ok(await p.locator('.gl-row').count()>0,'classification "'+o+'" lists entries'); }
+ok(!opts.includes('Historical Term'),'no empty classification offered');
 // light theme
 await p.goto(base+'/library/glossary/?theme=light'); await p.waitForSelector('.gl-row'); ok((await p.evaluate(()=>document.documentElement.getAttribute('data-theme')))==='light','light theme applies');
 ok(errs.filter(e=>!/fonts|favicon|net::|Failed to load resource/.test(e)).length===0,'no console errors: '+errs.slice(0,3).join(' || '));

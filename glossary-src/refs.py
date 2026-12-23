@@ -1,4 +1,6 @@
 REFS={
+'stellantis-wcm':('Stellantis, Stellantis joins the WCM Association (press release, 13 May 2026)','https://www.media.stellantis.com/em-en/corporate/press/stellantis-joins-the-wcm-association'),
+'stellantis-wcm14':('Chrysler Group blog, World Class Manufacturing focuses on people (29 April 2014)','https://blog.stellantisnorthamerica.com/2014/04/29/world-class-manufacturing-focuses-on-people/'),
 'nissan-npw':('Nissan Motor Co., Ltd., Nissan Production Way (NPW)','https://www.nissan-global.com/EN/SUSTAINABILITY/SOCIAL/QUALITY/STORY/NPW/'),
 'dbs-approach':('Danaher Corporation, Our Approach (Danaher Business System)','https://danaher.com/approach'),
 'dbs-sb':('Strategy+business, Danaher\'s Instruments of Change (history and elements of DBS)','https://www.strategy-business.com/article/danahers-instruments-of-change'),
