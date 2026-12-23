@@ -58,16 +58,18 @@
     setBoard(0, "Running normally. Shift starts 06:00.");
     tracker(0);
     var c = card();
-    c.appendChild(html("h2", "jg-h", "A juice plant, one shift, three faults"));
-    c.appendChild(html("p", "jg-p", "You are the shift leader on a Mango juice line. Bottles go through a rinser, filler, capper, labeller and case packer. Three things will go wrong today. Each time, you work through the four steps of Jidoka, one choice at a time. The board on the back wall and the panel above always show which step you are on."));
-    c.appendChild(html("h3", "jg-h3", "Step 0: know what normal looks like"));
-    var ul = el("ul", "jg-norm"); JG.INC.forEach(function (inc) { ul.appendChild(html("li", null, "<b>" + JG.STATIONS[inc.st].name + ":</b> " + inc.normal)); }); c.appendChild(ul);
-    c.appendChild(html("p", "jg-p", "Without a standard like this, nobody can say whether something is wrong. That is why Detect needs it first."));
+    c.appendChild(html("h2", "jg-h", "Your job: stop bad bottles reaching customers"));
+    c.appendChild(html("p", "jg-p", "You are the shift leader on a Mango juice line. Three things will go wrong today. Each time you work through the four steps of Jidoka, one choice at a time."));
+    var ol = el("ol", "jg-how"); ["Press <b>Start the shift</b>.", "Watch the line. When a fault starts, <b>click the station that has gone wrong</b> (in the 3D plant or in the list).", "Then <b>pick an option</b> at each step: Stop, Correct, Prevent. Every screen tells you what to pick.", "At the end you see your shift against a plant with no Jidoka."].forEach(function (t) { ol.appendChild(html("li", null, t)); }); c.appendChild(ol);
+    var go = el("button", "lf-btn pri jg-next jg-start", "Start the shift"); go.type = "button"; go.addEventListener("click", function () { S.log = []; renderLog(); logAdd("Shift started. Station checks " + (S.checks ? "on" : "off") + ".", ""); startIncident(); }); c.appendChild(go);
+    c.appendChild(html("h3", "jg-h3", "Optional: station checks"));
     var lab = el("label", "jg-chk"); var cb = el("input"); cb.type = "checkbox"; cb.checked = S.checks; cb.id = "jg-checks"; lab.appendChild(cb);
     lab.appendChild(html("span", null, "<b>Station checks on.</b> A fill-level camera, torque monitor and barcode scanner flag the fault within about 20 seconds. Leave it off to find it by eye, as most plants do today. Try both."));
     cb.addEventListener("change", function () { S.checks = cb.checked; });
     c.appendChild(lab);
-    var go = el("button", "lf-btn pri jg-next", "Start the shift"); go.type = "button"; go.addEventListener("click", function () { S.log = []; renderLog(); logAdd("Shift started. Station checks " + (S.checks ? "on" : "off") + ".", ""); startIncident(); }); c.appendChild(go);
+    c.appendChild(html("h3", "jg-h3", "What normal looks like"));
+    c.appendChild(html("p", "jg-p", "Bottles go through a rinser, filler, capper, labeller and case packer. Without a standard, nobody can say whether something is wrong, so Detect starts here:"));
+    var ul = el("ul", "jg-norm"); JG.INC.forEach(function (inc) { ul.appendChild(html("li", null, "<b>" + JG.STATIONS[inc.st].name + ":</b> " + inc.normal)); }); c.appendChild(ul);
   }
 
   /* ---------- one fault ---------- */
@@ -85,6 +87,7 @@
     var t0 = performance.now(); S.t0 = t0; S.live = 0; logAdd(inc.story.replace(/^At \d\d:\d\d /, "") , "warn");
     tracker(1); var c = card();
     c.appendChild(html("h2", "jg-h", "Something is wrong. Where?"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> click the station where the fault is. Click it in the 3D plant or press its button below."));
     c.appendChild(html("p", "jg-p", S.checks ? "A station check has raised a signal. Confirm which station it is." : "Look at the bottles as they leave each station, then click the station in the 3D plant or choose it below. Every second counts: bad bottles are being made."));
     var stBtns = el("div", "jg-opts");
     var wrongNote = el("p", "jg-wrong"); wrongNote.hidden = true;
@@ -137,6 +140,7 @@
   function stepStop() {
     var inc = JG.INC[S.i]; S.phase = "stop"; tracker(2); var c = card();
     c.appendChild(html("h2", "jg-h", "Pull the Andon: how much do you stop?"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> pick one of the three options."));
     c.appendChild(html("p", "jg-p", "Choose the least you need to stop to protect the customer and the people. The bad bottles must not be passed on to the next station."));
     choices(c, JG.STOPS, function (k) {
       S.ch[S.i].stop = k; var R = JG.resolve(S.i, S.ch[S.i], { checks: S.checks }), s = JG.STOPS[k];
@@ -150,6 +154,7 @@
   function stepFix() {
     var inc = JG.INC[S.i]; S.phase = "fix"; S.live = 0; tracker(3, "part 1 of 3: fix it now"); var c = card();
     c.appendChild(html("h2", "jg-h", "Correct the condition"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> pick the fix."));
     c.appendChild(html("p", "jg-p", "Fix what is wrong right now. This is the correction, not yet the solution. Evidence at the station:"));
     var ul = el("ul", "jg-ev"); inc.evidence.slice(0, 3).forEach(function (e) { ul.appendChild(html("li", null, e)); }); c.appendChild(ul);
     choices(c, inc.fixes, function (k) {
@@ -162,6 +167,7 @@
     var inc = JG.INC[S.i]; S.phase = "contain"; tracker(3, "part 2 of 3: suspect bottles"); var c = card();
     var base = JG.resolve(S.i, { lagS: S.ch[S.i].lagS, wrong: S.ch[S.i].wrong, stop: S.ch[S.i].stop, fix: S.ch[S.i].fix }, { checks: S.checks });
     c.appendChild(html("h2", "jg-h", "Contain the suspect bottles"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> pick how many bottles to hold."));
     c.appendChild(html("p", "jg-p", "Bottles made since the fault began could be bad, and good ones are mixed in with them. Roughly <b>" + n0(base.suspect) + "</b> bottles were made between onset and the stop. Which do you pull into the hold area to check? Checking costs about 3 seconds a bottle."));
     choices(c, JG.CONTAIN, function (k) {
       S.ch[S.i].contain = k; var R = JG.resolve(S.i, S.ch[S.i], { checks: S.checks }); V.set({ hold: (S.cum.held || 0) + R.held });
@@ -172,6 +178,7 @@
   function stepRestart() {
     var inc = JG.INC[S.i]; S.phase = "restart"; tracker(3, "part 3 of 3: restart"); var c = card();
     c.appendChild(html("h2", "jg-h", "Restart"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> pick how to restart."));
     c.appendChild(html("p", "jg-p", "The fix is in. Do you prove it worked before the line runs?"));
     choices(c, JG.RESTART, function (k) {
       S.ch[S.i].restart = k; var R = JG.resolve(S.i, S.ch[S.i], { checks: S.checks }), f = inc.fixes[S.ch[S.i].fix], fail = R.restartFail;
@@ -190,6 +197,7 @@
   function stepCause() {
     var inc = JG.INC[S.i]; S.phase = "cause"; tracker(4, "part 1 of 2: find the cause"); var c = card();
     c.appendChild(html("h2", "jg-h", "Find the cause with evidence"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> read the evidence, then pick the cause that fits it."));
     c.appendChild(html("p", "jg-p", "The line is running again. Without this step you will be stopping for the same reason next week. Which cause fits all of the evidence?"));
     var ul = el("ul", "jg-ev"); inc.evidence.forEach(function (e) { ul.appendChild(html("li", null, e)); }); c.appendChild(ul);
     setBoard(4, "Investigating: " + inc.name);
@@ -201,6 +209,7 @@
   function stepCounter() {
     var inc = JG.INC[S.i]; S.phase = "counter"; tracker(4, "part 2 of 2: change the process"); var c = card();
     c.appendChild(html("h2", "jg-h", "Change the process so it cannot come back"));
+    c.appendChild(html("p", "jg-todo", "<b>Your move:</b> pick the countermeasure."));
     c.appendChild(html("p", "jg-p", "Pick the countermeasure that goes after the cause and that does not depend on someone remembering."));
     choices(c, inc.counters, function (k) {
       S.ch[S.i].counter = k; var R = JG.resolve(S.i, S.ch[S.i], { checks: S.checks }), o = inc.counters[k];
