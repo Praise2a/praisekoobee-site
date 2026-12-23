@@ -23,6 +23,7 @@
     st = fresh(opts.ds, opts.start);
     var uid = 'sim' + (opts.id || Math.random().toString(36).slice(2, 7));
     el.innerHTML = ''; el.classList.add('lb-sim');
+    var L3 = null, lineHost = null; if (opts.line3d && LB.line3d) { lineHost = h('div', { class: 'lb-line3d' }); el.appendChild(lineHost); }
 
     var root = h('div', { class: 'lb-sim-in' }); el.appendChild(root);
     var live = h('div', { class: 'sr-only', 'aria-live': 'polite', id: uid + '-live' }); el.appendChild(live);
@@ -166,6 +167,7 @@
       if (saved.length) sbox.appendChild(h('div', { class: 'lb-row' }, saved.map(function (sc) { var gi = LB.store.scenarios().indexOf(sc); return '<span class="lb-tag">' + esc(sc.name) + ' <button type="button" class="lb-link" data-load="' + gi + '">Load</button> <button type="button" class="lb-link" data-del="' + gi + '" aria-label="Delete scenario ' + esc(sc.name) + '">Delete</button></span>'; }).join(' ')));
       root.appendChild(sbox);
 
+      if (L3) L3.update();
       wire(); if (focusId) { var f = document.getElementById(focusId); if (f && f.focus) { try { f.focus(); } catch (e) {} } }
     }
     S.storageOk = true;
@@ -234,6 +236,8 @@
       root.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { LB.store.deleteScenario(+b.dataset.del); render(); say('Scenario deleted.'); }; });
     }
     render();
+    if (lineHost) { L3 = LB.line3d(lineHost, { st: function () { return st; }, move: move, pick: function (id) { st.sel = st.sel === id ? null : id; render(); } }); L3.update(); }
+    el.lbSim = { getState: function () { return st; }, render: render, setState: function (x) { st = x; render(); } };
     return { getState: function () { return st; }, render: render, validate: assignmentValid, metrics: function () { return E.metrics(st.tasks, st.assign, st.stations, st.cycle); }, setState: function (s) { st = s; render(); } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);

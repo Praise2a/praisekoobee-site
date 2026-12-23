@@ -86,6 +86,8 @@
         h('What imbalance does'),
         ul(['<strong>Uneven loads.</strong> Wire has 4.5 minutes of work, Prep has 2.0.', '<strong>Overload and underload.</strong> Against a 4.0 minute target, Wire is over and Prep is well under.', '<strong>Excess idle time.</strong> Total idle per unit at a 4.5 min cycle is ' + r(5 * 4.5 - E.totalWork(L1t)) + ' min of ' + r(5 * 4.5) + ' paid.', '<strong>Work-in-process.</strong> If upstream stations run faster than 4.5 minutes per unit and nothing stops them, units queue in front of Wire.', '<strong>Reduced throughput.</strong> Output is limited to ' + r(60 / 4.5) + ' units per hour in theory, however fast the other stations are.']),
         { t: 'fig', kind: 'bars', loads: [2.0, 3.5, 2.5, 4.5, 3.0], labels: D.level1.names, cycle: 3.5, caption: 'Same line with a 3.5 minute target (a customer needing more). Wire is now over target, and four of five stations are within or near it.' },
+        p('Now see it run. The control panel line below starts with an unbalanced layout. Press Run and watch where parts wait and which operators stand idle, then move tasks until the waiting goes away.'),
+        { t: 'sim', ds: 'caseE', start: true, id: 'imb', line3d: true },
         { t: 'practice', id: 'level1' }
       ] }
     ]

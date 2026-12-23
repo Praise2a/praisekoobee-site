@@ -18,7 +18,7 @@ function create(host, opts) {
   if (!S) return null;
   const { statics, dyn, M, scene } = S, tmp = new THREE.Object3D();
   S.scene.fog.near = 80; S.scene.fog.far = 190;
-  const h = kit.hall(S, -26, 26, 24, { open: true });
+  const h = kit.hall(S, -26, 26, 24, { open: true, noRoof: true });
   const B = kit.builder();
   /* ---- upstream machining cell (left) ---- */
   kit.machineModel("form", B, -21.5, 2.6); kit.machineModel("cut", B, -21.5, -4.8);

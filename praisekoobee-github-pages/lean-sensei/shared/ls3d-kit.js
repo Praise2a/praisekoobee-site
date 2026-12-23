@@ -206,17 +206,17 @@ function hall(S, xa, xb, w, opts) {
   (opts.open ? [-half + 1.8, -half + 3.0] : [-half + 1.8, -half + 3.0, half - 3.0, half - 1.8]).forEach((z) => B.bx("e", L, 0.012, 0.12, cx, 0.006, z, z < 0 ? 0xd9a21f : 0x3f8f5a));
   for (let x = xa; x <= xb + 0.1; x += 9) {
     (opts.open ? [-half] : [-half, half]).forEach((z) => { B.ibeam("m", BAY_H, 0.6, 0.45, x, BAY_H / 2, z, 0x4f6570, "y"); B.bx("p", 0.7, 1.1, 0.7, x, 0.55, z + (z < 0 ? 0.45 : -0.45), COL.safety); });
-    B.ibeam("m", w, 0.9, 0.3, x, BAY_H + 0.45, 0, 0x55636b, "z");
-    for (let k = -4; k <= 4; k++) B.bx("m", 0.12, 0.12, 1.8, x, BAY_H + 1.2 + (4 - Math.abs(k)) * 0.22, k * (w / 9), 0x55636b);
+    if (!opts.noRoof) { B.ibeam("m", w, 0.9, 0.3, x, BAY_H + 0.45, 0, 0x55636b, "z");
+    for (let k = -4; k <= 4; k++) B.bx("m", 0.12, 0.12, 1.8, x, BAY_H + 1.2 + (4 - Math.abs(k)) * 0.22, k * (w / 9), 0x55636b); }
   }
-  (opts.open ? [-half + 0.9] : [-half + 0.9, half - 0.9]).forEach((z) => B.ibeam("m", L, 0.7, 0.4, cx, 8.85, z, 0x3e4b52, "x"));
-  for (let z = -half; z <= half; z += 3.2) B.bx("m", L, 0.18, 0.12, cx, BAY_H + 1.7 + (1 - Math.abs(z) / half) * 1.0, z, 0x55636b);
+  if (!opts.noRoof) { (opts.open ? [-half + 0.9] : [-half + 0.9, half - 0.9]).forEach((z) => B.ibeam("m", L, 0.7, 0.4, cx, 8.85, z, 0x3e4b52, "x"));
+  for (let z = -half; z <= half; z += 3.2) B.bx("m", L, 0.18, 0.12, cx, BAY_H + 1.7 + (1 - Math.abs(z) / half) * 1.0, z, 0x55636b); }
   const clad = new THREE.MeshStandardMaterial({ map: cladding(), roughness: 0.6, metalness: 0.35 }), wall = new THREE.Mesh(new THREE.PlaneGeometry(L + 10, BAY_H + 2), clad);
   wall.position.set(cx, (BAY_H + 2) / 2, -half - 0.5); wall.receiveShadow = true; statics.add(wall);
   const wall2 = wall.clone(); wall2.position.z = half + 0.5; wall2.rotation.y = Math.PI; statics.add(wall2);
   B.bx("x", L + 10, 1.2, 0.3, cx, 0.6, -half - 0.35, 0x6f6c67); if (!opts.open) B.bx("x", L + 10, 1.2, 0.3, cx, 0.6, half + 0.35, 0x6f6c67);
   const end = new THREE.Mesh(new THREE.PlaneGeometry(w + 2, BAY_H + 2), clad); end.position.set(xa - 5, (BAY_H + 2) / 2, 0); end.rotation.y = Math.PI / 2; statics.add(end);
-  for (let x = xa + 4.5; x < xb; x += 9) { B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, -4, 0xa7b4bd); B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, 4, 0xa7b4bd); [-7, 0, 7].forEach((z) => { B.cy("m", 0.35, 0.5, 0.45, x, BAY_H - 0.5, z, 0x5e676c); B.cy("e", 0.42, 0.42, 0.04, x, BAY_H - 0.75, z, 0xfff3d6); B.bx("m", 0.02, 1.0, 0.02, x, BAY_H + 0.05, z, 0x333333); }); }
+  for (let x = xa + 4.5; x < xb && !opts.noRoof; x += 9) { B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, -4, 0xa7b4bd); B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, 4, 0xa7b4bd); [-7, 0, 7].forEach((z) => { B.cy("m", 0.35, 0.5, 0.45, x, BAY_H - 0.5, z, 0x5e676c); B.cy("e", 0.42, 0.42, 0.04, x, BAY_H - 0.75, z, 0xfff3d6); B.bx("m", 0.02, 1.0, 0.02, x, BAY_H + 0.05, z, 0x333333); }); }
   for (let x = xa; x < xb; x += 3) { if (Math.floor((x - xa) / 3) % 4 === 3) continue; B.bx("p", 0.1, 1.0, 0.1, x, 0.5, -half + 2.4, COL.safety); B.bx("p", 3.0, 0.1, 0.12, x + 1.5, 0.95, -half + 2.4, COL.safety); B.bx("p", 3.0, 0.1, 0.12, x + 1.5, 0.45, -half + 2.4, COL.safety); }
   for (let x = xa + 6; x < xb - 4; x += 18) { B.bx("p", 1.0, 2.0, 0.5, x, 1.0, -half + 1.0, 0x8f9a9e); B.bx("e", 0.25, 0.25, 0.02, x, 1.7, -half + 1.26, 0xffcc33); B.cy("p", 0.12, 0.12, 0.55, x + 1.6, 0.9, -half + 0.8, 0xc03930); }
   const sun = S.sun; sun.position.set(cx - 25, 38, 22); sun.target.position.set(cx, 0, 0); const sc = sun.shadow.camera; sc.left = -L / 2 - 8; sc.right = L / 2 + 8; sc.top = 22; sc.bottom = -22; sc.near = 1; sc.far = 120; sc.updateProjectionMatrix();

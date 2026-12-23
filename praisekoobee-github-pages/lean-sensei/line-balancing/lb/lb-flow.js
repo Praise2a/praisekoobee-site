@@ -39,6 +39,8 @@
     var t0 = D[warm - 1 >= 0 ? warm - 1 : 0][m - 1], t1 = D[N - 1][m - 1];
     var thr = (N - 1 - (warm - 1 >= 0 ? warm - 1 : 0)) / (t1 - t0);
     var util = busy.map(function (b) { return b / (t1 - t0) * 100; });
-    return { throughput: thr, utilization: util, jobs: N };
+    var out = { throughput: thr, utilization: util, jobs: N };
+    if (cfg.trace) { out.S = S; out.D = D; out.p = p; }
+    return out;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
