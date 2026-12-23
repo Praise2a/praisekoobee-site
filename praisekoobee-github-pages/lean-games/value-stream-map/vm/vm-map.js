@@ -70,12 +70,17 @@
   function card(x, y, kind) {   // kanban card: withdrawal is hatched, production is plain
     return '<g><path d="M' + (x - 11) + " " + (y - 9) + "L" + (x + 5) + " " + (y - 9) + "L" + (x + 11) + " " + (y - 3) + "L" + (x + 11) + " " + (y + 9) + "L" + (x - 11) + " " + (y + 9) + 'Z" fill="' + (kind === "w" ? "url(#hatchl)" : "#fff") + '" stroke="' + LINE + '" stroke-width="1.5"/>' + r(x - 5, y - 6, 10, 12, "#fff", "none", 0) + t(x, y + 4.5, kind === "w" ? "W" : "P", { size: 10, bold: 1 }) + "</g>";
   }
-  function burstSize(lines) { var m = 0; lines.forEach(function (l) { m = Math.max(m, l.length); }); return { rx: Math.max(62, m * 3.3 + 30), ry: 17 + lines.length * 8 }; }
-  function burst(x, y, lines) {   // the star is sized from its longest line, so the text sits inside it
+  function wrap(txts, n) {   // wrap each kaizen entry to lines of at most n characters
+    var out = [];
+    txts.forEach(function (tx) { var w = String(tx).split(/\s+/), cur = ""; w.forEach(function (word) { if (cur && (cur + " " + word).length > n) { out.push(cur); cur = word; } else cur = cur ? cur + " " + word : word; }); if (cur) out.push(cur); });
+    return out.slice(0, 6);
+  }
+  function burstSize(lines) { return { rx: 58, ry: 12 + lines.length * 7.5 }; }
+  function burst(x, y, lines) {   // the star is as wide as a process box; text is wrapped to fit inside it
     var z = burstSize(lines), n = lines.length, rx = z.rx, ry = z.ry, pts = [], i, a, rr;
     for (i = 0; i < 20; i++) { a = Math.PI * i / 10; rr = i % 2 ? 0.8 : 1; pts.push((x + Math.cos(a) * rx * rr).toFixed(1) + "," + (y + Math.sin(a) * ry * rr).toFixed(1)); }
     var s = '<polygon points="' + pts.join(" ") + '" fill="' + BURST + '" stroke="' + LINE + '" stroke-width="1.5"/>';
-    lines.forEach(function (l, k) { s += t(x, y - (n - 1) * 5.5 + k * 11 + 3.5, l, { size: 9.5 }); });
+    lines.forEach(function (l, k) { s += t(x, y - (n - 1) * 5 + k * 10 + 3.5, l, { size: 9 }); });
     return s;
   }
   function person(x, y) { return '<g><circle cx="' + x + '" cy="' + (y - 8) + '" r="4" fill="none" stroke="' + LINE + '" stroke-width="1.4"/><path d="M' + (x - 6) + " " + (y + 7) + "Q" + x + " " + (y - 7) + " " + (x + 6) + " " + (y + 7) + 'Z" fill="none" stroke="' + LINE + '" stroke-width="1.4"/></g>'; }
@@ -120,16 +125,19 @@
       b += info(cL, 80, sRight, 80, el("ord"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 80, supOrd);
       var org = [ctrlX, 96], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
       targets.forEach(function (i) {
-        var tx = PX[i], ty = ptop;
+        var tx = PX[i] - 48, ty = ptop;
         if (pace != null && fut && s.level) {   // the load levelling box sits on the line to the pacemaker
-          var bx = org[0] + 0.62 * (tx - org[0]), by = org[1] + 0.62 * (ty - org[1]);
+          var bx = tx - 100, by = ty - 76;
           b += info(org[0], org[1], bx - 32, by - 2, esch, 0.55) + info(bx + 32, by + 6, tx, ty, esch, 0.5);
-          b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx, by + 28, "Load levelling", { size: 9.5 }) + "</g>";
-        } else b += info(org[0], org[1], tx, ty, esch, pace != null ? 0.62 : 0.7);
+          b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx, by - 18, "Load levelling", { size: 9.5 }) + "</g>";
+        } else if (pace != null) {   // one schedule to the pacemaker: bend the line above the previous process, so a kaizen burst there stays clear
+          var wx = tx - 100, wy = ty - 76;
+          b += ln(org[0], org[1], wx, wy, LINE, 1.5) + info(wx, wy, tx, ty, esch, 0.5);
+        } else b += info(org[0], org[1], tx, ty, esch, 0.7);
       });
       if (pace == null) b += info(org[0], org[1], SH, ptop, !mn.ship, 0.78);   // daily ship schedule; with a pacemaker, shipping pulls from the finished-goods supermarket instead
       if (pace == null) b += lbox(705, 150, s.lblSch || "Weekly schedule", { fill: INK });
-      else b += lbox(Math.round(org[0] + 0.32 * (PX[pace] - org[0])), Math.round(org[1] + 0.32 * (ptop - org[1])) - 12, s.lblSch || "Schedule to pacemaker");
+      else b += lbox(Math.round(org[0] + 0.3 * (PX[pace] - 148 - org[0])) + 50, Math.round(org[1] + 0.3 * (ptop - 76 - org[1])) + 8, s.lblSch || "Schedule to pacemaker");
       if (pace == null) b += lbox(Math.round(org[0] + 0.62 * (SH - org[0])) + 20, Math.round(org[1] + 0.62 * (ptop - org[1])) - 4, s.lblShip || "Daily ship schedule");
     }
 
@@ -144,9 +152,9 @@
           b += supermarket(sxk, y0, q, l.max, hot, D);
           if (arrowsOn) {
             kan = true;
-            var cxp = k === 5 ? SH - 34 : PX[k] - 18, yW = PY - 62, yP = PY - 86, px = k === 0 ? null : PX[k - 1] + 18;
-            b += dashed("M" + cxp + " " + ptop + "L" + cxp + " " + yW + "L" + (sxk + 10) + " " + yW + "L" + (sxk + 10) + " " + (y0 - 25), hot) + card(cxp, (ptop + yW) / 2 + 2, "w");
-            if (px != null) b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " " + yP + "L" + px + " " + yP + "L" + px + " " + ptop, hot) + card(px, (ptop + yP) / 2 + 2, "p");
+            var ce = k === 5 ? SH - 56 : PX[k] - 56, xv = ce - 16, yW = PY - 62, yP = PY - 86, ty8 = ptop + 8;
+            b += dashed("M" + ce + " " + ty8 + "L" + xv + " " + ty8 + "L" + xv + " " + yW + "L" + (sxk + 10) + " " + yW + "L" + (sxk + 10) + " " + (y0 - 25), hot) + card(xv, (ty8 + yW) / 2, "w");
+            if (k > 0) { var pe = PX[k - 1] + 56, xp = pe + 32; b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " " + yP + "L" + xp + " " + yP + "L" + xp + " " + ty8 + "L" + pe + " " + ty8, hot) + card(xp, (yP + ty8) / 2, "p"); }
             else b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " 168L" + (ctrlX - 86) + " 96") + card(sxk - 10, 205, "p");
           }
         }
@@ -163,7 +171,7 @@
     for (var i = 0; i < 5; i++) {
       var p = s.procs[i], x = PX[i], short = A.caps[i] < D, bn = !!(o.showCap) && short;
       if (has("proc", i)) {
-        b += '<g data-sym="proc' + i + '">' + r(x - 56, ptop, 112, 56, PANEL, hl === "proc" + i ? HIL : (bn ? RED : LINE), 0, hl === "proc" + i ? 3 : (bn ? 2.6 : 1.8)) + t(x, ptop + 20, p.name, { size: p.name.length > 14 ? 9.4 : 11.5, bold: 1 }) + ln(x - 56, ptop + 28, x + 56, ptop + 28, LINE, 0.8) + person(x - 38, ptop + 46) + t(x - 28, ptop + 49, "x" + p.ops, { size: 10, anchor: "start" }) + "</g>";
+        b += '<g data-sym="proc' + i + '">' + r(x - 56, ptop, 112, 56, PANEL, hl === "proc" + i ? HIL : (bn ? RED : LINE), 0, hl === "proc" + i ? 3 : (bn ? 2.6 : 1.8)) + t(x, ptop + 20, p.name, { size: p.name.length > 14 ? 9.4 : 11.5, bold: 1 }) + person(x - 38, ptop + 46) + t(x - 28, ptop + 49, "x" + p.ops, { size: 10, anchor: "start" }) + "</g>";
         if (pace === i && has("info")) b += '<path d="M' + (x + 40) + " " + (ptop + 32) + "L" + (x + 40) + " " + (ptop + 50) + "L" + (x + 54) + " " + (ptop + 45) + "L" + (x + 40) + " " + (ptop + 40) + '" fill="#222" stroke="' + LINE + '" stroke-width="1.3"/>' + t(x + 36, ptop + 49, "Pacemaker", { size: 8.5, anchor: "end", bold: 1 });
       }
       if (has("data", i)) {
@@ -174,21 +182,20 @@
       }
     }
 
-    // kaizen bursts: each touches the data box of the process it improves; the timeline moves down to make room
-    var maxRy = 0;
+    // kaizen bursts sit on top of the process box they improve, shifted a little to the right so the schedule arrow and the kanban loops stay clear
     if (fut) {
       var by = {}; (s.kaizen || []).forEach(function (kz) { var m = /^p(\d)$/.exec(kz.at); var key = m ? +m[1] : "L0"; (by[key] = by[key] || []).push(kz.text); });
       Object.keys(by).forEach(function (key) {
-        var lines = by[key], z = burstSize(lines);
+        var lines = wrap(by[key], 15), z = burstSize(lines);
         if (key === "L0") b += burst(cx0 - 20, 330, lines);
-        else { b += burst(PX[+key], dbot + z.ry - 3, lines); maxRy = Math.max(maxRy, z.ry); }
+        else b += burst(PX[+key] + 18, ptop - z.ry + 4, lines);
       });
     }
 
     // timeline directly under the data boxes: days on the raised steps, seconds on the lowered steps
     var bottom = dbot + 60;
     if (has("time")) {
-      var ty = dbot + (maxRy ? Math.round(maxRy * 2) + 24 : 34), d = A.stockDays, pcs = s.procs, tx0 = 80, b2 = "", base = ty + 28;
+      var ty = dbot + 34, d = A.stockDays, pcs = s.procs, tx0 = 80, b2 = "", base = ty + 28;
       b += ln(tx0, base, VBW - 226, base, "#B5B5B5", 1);
       var seq = [["w", d[0], SX[0]], ["p", pcs[0].ct, PX[0]], ["w", d[1], SX[1]], ["p", pcs[1].ct, PX[1]], ["w", d[2], SX[2]], ["p", pcs[2].ct, PX[2]], ["w", d[3], SX[3]], ["p", pcs[3].ct, PX[3]], ["w", d[4], SX[4]], ["p", pcs[4].ct, PX[4]], ["w", d[5], SX[5]]];
       var path = "M" + tx0 + " " + base;
