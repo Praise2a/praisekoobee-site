@@ -34,7 +34,7 @@ FW = {
                '/frameworks/petrol/', 'PETROL'),
     'dift': ('DIFT Index', 'Strategy execution',
              'The loudest breakdown beating the most expensive one.',
-             'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. The worked example on its page uses synthetic data and is not any company\u2019s performance.',
+             'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site.',
              '/frameworks/dift-index/', 'DIFT Index'),
     'funnel': ('The Asymmetric Funnel', 'Central concept',
                'Strategy, deployment and execution that do not connect.',
@@ -100,7 +100,7 @@ HOME_MAIN = '''<main id="view-home">
     </div>
    </div>
     <ul class="pk-metrics" aria-label="Track record">
-      <li><b>8</b><span>Processing areas</span></li>
+      <li><b>8</b><span>Mills</span></li>
       <li><b>1,200+</b><span>Projects in portfolio</span></li>
       <li><b>$20M+</b><span>Documented savings</span></li>
       <li><b>7</b><span>Original frameworks</span></li>
@@ -341,7 +341,7 @@ def frameworks_page():
   <p class="lede">What is documented today, and what is not.</p></div>
   <ul class="pk-rows">
     <li><div><span class="k">In production</span><h3>The G-Framework</h3></div><div><p>In production across 8 sites, applied in steel and tubular operations.</p></div><a class="pk-link" href="/frameworks/g-framework/">Open &rarr;</a></li>
-    <li><div><span class="k">Worked example</span><h3>DIFT Index</h3></div><div><p>The worked example on the DIFT page uses synthetic data to show how the method ranks downtime. It illustrates the structure and is not any company&rsquo;s actual performance.</p></div><a class="pk-link" href="/frameworks/dift-index/">Open &rarr;</a></li>
+    <li><div><span class="k">Worked example</span><h3>DIFT Index</h3></div><div><p>DIFT has been validated on three weld lines. The worked example on the DIFT page uses synthetic data, so it does not reflect the real site; it shows how the method ranks downtime.</p></div><a class="pk-link" href="/frameworks/dift-index/">Open &rarr;</a></li>
     <li><div><span class="k">In progress</span><h3>PROFIT</h3></div><div><p>An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>.</p></div><a class="pk-link" href="/frameworks/profit/">Open &rarr;</a></li>
   </ul>
   <p class="pk-note">Client case studies are not published here. Where a page uses an illustrative example, it says so.</p>
