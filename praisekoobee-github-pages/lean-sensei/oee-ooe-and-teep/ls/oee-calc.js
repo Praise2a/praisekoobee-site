@@ -33,6 +33,14 @@
     var ppt1 = v.ppt + v.released, ot1 = v.ot + v.released, f0 = v.ot * v.P / 100 * v.Q / 100, f1 = ot1 * v.P / 100 * v.Q / 100;
     return { ppt1: ppt1, ot1: ot1, fpt0: f0, fpt1: f1, A0: v.ot / v.ppt * 100, A1: ot1 / ppt1 * 100, OEE0: f0 / v.ppt * 100, OEE1: f1 / ppt1 * 100, OOE0: f0 / v.ops * 100, OOE1: f1 / v.ops * 100, TEEP0: f0 / v.cal * 100, TEEP1: f1 / v.cal * 100, extraH: f1 - f0 };
   };
+  /* High-mix, low-volume: rows of {ct (ideal min per piece), made, scrap}. Everything is converted to hours at each part's own ideal cycle time before adding. */
+  C.mix = function (rows) {
+    var n = 0, good = 0, nop = 0, fpt = 0, rs = 0;
+    rows.forEach(function (r) { n += r.made; good += r.made - r.scrap; nop += r.made * r.ct / 60; fpt += (r.made - r.scrap) * r.ct / 60; rs += 60 / r.ct; });
+    return { made: n, good: good, nop: nop, fpt: fpt, rate: nop > 0 ? n / nop : NaN, avgCt: n > 0 ? nop * 60 / n : NaN, plainRate: rs / rows.length, Q: nop > 0 ? fpt / nop * 100 : NaN };
+  };
+  /* Ideal cycle time standard for one part: programmed cycle plus handling plus tool-index time, all per piece, in minutes. */
+  C.idealCT = function (cycle, handling, index) { return cycle + handling + index; };
   C.weeksToYear = function (perWeek, weeks) { return perWeek * (weeks == null ? 52 : weeks); };
   C.pct = pc;
 })(typeof window !== 'undefined' ? window : globalThis);
