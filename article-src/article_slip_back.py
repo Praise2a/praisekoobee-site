@@ -108,5 +108,5 @@ ARTICLE = dict(
     topic='Sustainment', date='2026-12-23', minutes=8,
     body=BODY, refs=REFS,
     next_text='The G-Framework page sets out G4 and G5 in full, and the glossary has the three audit and routine mechanisms with worked steps.',
-    next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/layered-process-audit">Layered process audit</a><a href="/library/glossary/#/term/leader-standard-work">Leader standard work</a><a href="/learning-hub/articles/why-your-project-list-never-gets-shorter/">Why your project list never gets shorter</a><a href="/learning-hub/#brief">The Operating Brief</a>',
+    next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/layered-process-audit">Layered process audit</a><a href="/library/glossary/#/term/leader-standard-work">Leader standard work</a><a href="/learning-hub/articles/why-your-project-list-never-gets-shorter/">Why your project list never gets shorter</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/#brief">The Operating Brief</a>',
 )

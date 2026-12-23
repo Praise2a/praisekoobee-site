@@ -95,5 +95,5 @@ ARTICLE = dict(
     topic='Portfolio', date='2026-12-23', minutes=8,
     body=BODY, refs=REFS,
     next_text='The G-Framework page sets out the gates and the WIP limit in full, and the glossary has the pull and flow terms used here.',
-    next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/littles-law">Little&rsquo;s law</a><a href="/library/glossary/#/term/kanban">Kanban</a><a href="/learning-hub/#brief">The Operating Brief</a>',
+    next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/littles-law">Little&rsquo;s law</a><a href="/library/glossary/#/term/kanban">Kanban</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/#brief">The Operating Brief</a>',
 )
