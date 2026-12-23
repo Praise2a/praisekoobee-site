@@ -1,0 +1,246 @@
+/* Run the Funnel: panels, the four steps each month, numbers, and the year-end comparison. */
+(function () {
+  "use strict";
+  var RF = window.RF, doc = document, V = null;
+  function $(id) { return doc.getElementById(id); }
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function html(tag, cls, h) { var e = doc.createElement(tag); if (cls) e.className = cls; e.innerHTML = h; return e; }
+  function k$(x) { return "$" + Math.round(x).toLocaleString("en-US") + "k"; }
+  function cw(x) { x = Math.round(x * 10) / 10; return (x % 1 === 0 ? x.toFixed(0) : x.toFixed(1)); }
+  var DRV = { safety: "#e5533d", quality: "#3f8fe0", cost: "#2fb870", delivery: "#9a6ee0", people: "#e8b83a" };
+  var STEPS = ["New ideas", "Pull into G3", "Hand over", "Run the month"];
+  var S = { mode: "intro", g: null, frames: [], notes: [], sel: null, replay: null, lastMsg: "" };
+  var timer = null;
+  function sr(m) { $("rf-sr").textContent = m; }
+  function chip(drv) { var c = el("span", "rf-chip", drv ? RF.DRIVERS[drv] : "No case"); c.style.borderColor = drv ? DRV[drv] : "#8d949b"; c.style.color = drv ? DRV[drv] : "#b9b2a8"; return c; }
+  function btn(txt, cls, fn) { var b = el("button", "lf-btn " + (cls || ""), txt); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function push() { var g = S.g; V.set(RF.snapshot(g)); V.setZones(RF.zoneText(g)); }
+
+  /* ---------- chart (flat, with axes, units and a legend) ---------- */
+  function chart(series, opt) {
+    var w = 320, h = 200, L = 46, R = 10, T = 12, B = 34, n = RF.MONTHS, max = opt.max || 100;
+    series.forEach(function (s) { s.v.forEach(function (v) { if (v > max) max = v; }); });
+    var step = opt.step || 200; max = Math.ceil(max / step) * step || step;
+    function X(i) { return L + (w - L - R) * (i / (n - 1)); }
+    function Y(v) { return T + (h - T - B) * (1 - v / max); }
+    var o = '<svg class="rf-chart" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + opt.label + '">';
+    for (var t = 0; t <= 4; t++) { var v = max * t / 4; o += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.14)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="#d6cfc3">' + Math.round(v) + "</text>"; }
+    for (var i = 0; i < n; i += 1) if (i === 0 || i === 5 || i === 11 || i === 2 || i === 8) o += '<text x="' + X(i) + '" y="' + (h - 17) + '" text-anchor="middle" font-size="12" fill="#d6cfc3">' + (i + 1) + "</text>";
+    o += '<text x="' + ((L + w - R) / 2) + '" y="' + (h - 3) + '" text-anchor="middle" font-size="12" fill="#a9a298">Month</text>';
+    series.forEach(function (s) { if (!s.v.length) return; var d = s.v.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" "); o += '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="' + (s.w || 2.5) + '"' + (s.dash ? ' stroke-dasharray="5 4"' : "") + "/>"; var li = s.v.length - 1; o += '<circle cx="' + X(li) + '" cy="' + Y(s.v[li]) + '" r="3.5" fill="' + s.c + '"/>'; });
+    return o + "</svg>";
+  }
+  function legend(series) { var d = el("p", "rf-key"); series.forEach(function (s) { var i = el("i"); i.style.background = s.c; d.appendChild(i); d.appendChild(doc.createTextNode(s.n)); }); return d; }
+
+  /* ---------- panels that always show ---------- */
+  function head() {
+    var host = $("rf-track"); host.innerHTML = "";
+    var g = S.g, m = g ? Math.min(g.month + 1, RF.MONTHS) : 1;
+    host.appendChild(el("div", "rf-fault", S.mode === "play" ? "Month " + m + " of " + RF.MONTHS : S.mode === "result" ? "Year finished" : S.mode === "replay" ? "Replay" : "Before the year"));
+    if (S.mode === "play") {
+      var ph = g.phase, cur = ph === "ideas" ? 1 : ph === "pull" ? 2 : ph === "close" ? 3 : 4;
+      var ol = el("ol", "rf-steps"); STEPS.forEach(function (t, i) { var li = el("li", cur === i + 1 ? "on" : cur > i + 1 ? "past" : ""); li.appendChild(el("b", null, String(i + 1))); li.appendChild(el("span", null, t)); ol.appendChild(li); }); host.appendChild(ol);
+      var bar = el("div", "rf-bar"); var f = el("i"); f.style.width = (g.month / RF.MONTHS * 100) + "%"; bar.appendChild(f); host.appendChild(bar);
+    }
+    limitCtl(host);
+  }
+  function limitCtl(host) {
+    var g = S.g; if (!g || S.mode !== "play") return;
+    var box = el("div", "rf-limit"); box.appendChild(html("div", "rf-ll", "<b>G3 limit</b> projects running at once"));
+    var row = el("div", "rf-lrow"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "G3 work-in-progress limit");
+    [1, 2, 3, 4, 5, 6, Infinity].forEach(function (n) {
+      var b = el("button", "lf-btn rf-lb", n === Infinity ? "None" : String(n)); b.type = "button"; b.setAttribute("aria-pressed", String(g.limit === n));
+      b.addEventListener("click", function () { RF.setLimit(g, n); push(); card(); head(); numbers(); }); row.appendChild(b);
+    });
+    box.appendChild(row); box.appendChild(el("p", "rf-fine2", "Work moves from G2 to G3 only while G3 is under this number. You can change it any month."));
+    host.appendChild(box);
+  }
+
+  /* ---------- the step card ---------- */
+  function card() {
+    var host = $("rf-card"); host.innerHTML = ""; var g = S.g; if (S.mode !== "play") return;
+    if (S.lastMsg) { host.appendChild(html("p", "rf-last", S.lastMsg)); }
+    var ph = g.phase;
+    if (ph === "ideas") ideaCard(host); else if (ph === "pull") pullCard(host); else if (ph === "close") closeCard(host); else runCard(host);
+  }
+  function ideaCard(host) {
+    var g = S.g, list = RF.of(g, "g0"), p = list[0]; V.focus(p.id);
+    host.appendChild(html("h2", "rf-h", "New idea: stop or go to G1"));
+    host.appendChild(el("p", "rf-meta", "Idea 1 of " + list.length + " this month. Step 1 of 4."));
+    host.appendChild(el("p", "rf-name", p.name)); var r = el("div", "rf-row"); r.appendChild(chip(p.driver)); host.appendChild(r);
+    host.appendChild(html("p", "rf-p", "<b>Why it is needed (DIFT view):</b> " + p.why + "."));
+    if (p.nocase) {
+      host.appendChild(html("p", "rf-warn", "<b>No business case.</b> Nothing enters G1 without a case tied to safety, quality, cost, delivery or people, so it cannot go forward as it stands."));
+      var o = el("div", "rf-opts");
+      o.appendChild(btn("Ask for a business case. It comes back next month.", "rf-opt", function () { var q = p.name; RF.askCase(g, p.id); after("Sent back for a business case: " + q + "."); }));
+      o.appendChild(btn("Park it", "rf-opt", function () { RF.park(g, p.id); after("Parked: " + p.name + "."); }));
+      host.appendChild(o);
+    } else {
+      host.appendChild(html("p", "rf-p", "<b>Business case (PROFIT):</b> " + RF.DRIVERS[p.driver] + ". Estimated benefit " + k$(p.benefit) + " a year, effort about " + cw(p.effort) + " crew-weeks. Illustrative."));
+      host.appendChild(html("p", "rf-p2", "Taking it to G1 gives it an owner. It then waits in G2 for feasibility. Crews are limited, so every idea you take on is one more that has to wait or be pulled."));
+      var o2 = el("div", "rf-opts");
+      o2.appendChild(btn("Take it to G1", "pri rf-opt", function () { RF.admit(g, p.id); after("Taken to G1: " + p.name + "."); }));
+      o2.appendChild(btn("Park it", "rf-opt", function () { RF.park(g, p.id); after("Parked: " + p.name + "."); }));
+      host.appendChild(o2);
+    }
+  }
+  function pullCard(host) {
+    var g = S.g, list = RF.of(g, "g2"), wip = RF.wip(g); V.focus(null);
+    host.appendChild(html("h2", "rf-h", "Pull a project into G3"));
+    var lim = g.limit === Infinity ? "no limit" : "limit " + g.limit;
+    host.appendChild(html("p", "rf-meta", "Step 2 of 4. G3 has <b>" + wip + "</b> running (" + lim + "). " + (wip >= g.limit ? "It is full. Finish work, or raise the limit." : "You can pull " + (g.limit === Infinity ? "any number" : (g.limit - wip) + " more") + ".")));
+    var ul = el("ul", "rf-list");
+    list.slice().sort(function (a, b) { return (RF.feasible(b) - RF.feasible(a)) || (RF.ratio(b) - RF.ratio(a)); }).forEach(function (p) {
+      var li = el("li"); var top = el("div", "rf-ltop"); top.appendChild(chip(p.driver)); top.appendChild(el("b", null, p.name)); li.appendChild(top);
+      var feas = RF.feasible(p), known = RF.known(p);
+      var d = feas ? "Feasibility finished (PETROL). " + (p.hidden ? "It found that " + p.finding + ", so effort is " + cw(known) + " crew-weeks, not " + cw(p.effort) + "." : "Effort " + cw(known) + " crew-weeks.") : "Feasibility not finished. Estimate " + cw(p.effort) + " crew-weeks, unchecked.";
+      li.appendChild(el("p", feas ? "rf-lt ok" : "rf-lt warn", d));
+      li.appendChild(el("p", "rf-lt", k$(p.benefit) + " a year \u00b7 " + k$(p.benefit / known) + " a year per crew-week"));
+      var b = btn(wip >= g.limit ? "G3 is full" : "Pull into G3", wip >= g.limit ? "" : "pri", function () { RF.pull(g, p.id); after("Pulled into G3" + (feas ? "" : " before feasibility was finished") + ": " + p.name + "."); }); b.disabled = wip >= g.limit; li.appendChild(b);
+      li.addEventListener("mouseenter", function () { V.focus(p.id); }); li.addEventListener("focusin", function () { V.focus(p.id); });
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+    host.appendChild(html("p", "rf-p2", "A project that has not finished feasibility can be pulled, but if it hides a problem you find it halfway through G3 and pay 60% more effort instead of 30%."));
+    host.appendChild(btn("Pull nothing more this month", "rf-opt", function () { RF.endPull(g); after(""); }));
+  }
+  function closeCard(host) {
+    var g = S.g, list = RF.of(g, "g4"), p = list[0]; V.focus(p.id);
+    host.appendChild(html("h2", "rf-h", "Finished: hand it over or close it?"));
+    host.appendChild(el("p", "rf-meta", "Step 3 of 4. Project " + 1 + " of " + list.length + " now in G4."));
+    host.appendChild(el("p", "rf-name", p.name)); var r = el("div", "rf-row"); r.appendChild(chip(p.driver)); host.appendChild(r);
+    host.appendChild(html("p", "rf-p", "Case: " + k$(p.benefit) + " a year. Execution is done. Can the line run it without the project team?"));
+    var o = el("div", "rf-opts");
+    o.appendChild(btn("Hold it through G4 and G5", "pri rf-opt", function () { RF.hold(g, p.id); after("Held for Knowledge, Ability and Reinforcement: " + p.name + "."); }));
+    o.appendChild(el("p", "rf-os", "Costs " + cw(RF.KAR_COST) + " crew-weeks a month for " + RF.KAR_MONTHS + " months. The line owns it, the measure stays live, and the gain keeps running."));
+    o.appendChild(btn("Close it now", "rf-opt", function () { RF.closeNow(g, p.id); after("Closed at G4: " + p.name + "."); }));
+    o.appendChild(el("p", "rf-os", "Crews move on at once. In this model the gain slips back over three months to " + Math.round(RF.SLIP[RF.SLIP.length - 1] * 100) + "% of the case."));
+    host.appendChild(o);
+  }
+  function runCard(host) {
+    var g = S.g; V.focus(null);
+    host.appendChild(html("h2", "rf-h", "Run month " + (g.month + 1)));
+    var n = RF.wip(g), kar = RF.of(g, "g5").length, pool = Math.max(0, RF.CAP - RF.KAR_COST * kar) * RF.eff(n), per = n ? Math.min(RF.PERPROJ, pool / n) : 0;
+    host.appendChild(el("p", "rf-meta", "Step 4 of 4."));
+    host.appendChild(html("p", "rf-p", n ? "<b>" + n + " project" + (n > 1 ? "s" : "") + " in G3</b> share " + cw(pool) + " crew-weeks of capacity" + (kar ? " (after " + cw(RF.KAR_COST * kar) + " for held projects)" : "") + ". Each gets about <b>" + cw(per) + "</b> crew-weeks this month." + (n > 1 ? " Each extra project running at once costs " + Math.round(RF.SWITCH * 100) + "% of capacity in switching." : "") : "<b>Nothing is running in G3.</b> The crews have no work this month."));
+    host.appendChild(btn(g.month + 1 >= RF.MONTHS ? "Run month 12 and finish the year" : "Run month " + (g.month + 1), "pri rf-opt", function () { runMonth(); }));
+  }
+  function after(note) {
+    var g = S.g; if (note) S.notes.push(note); logAdd(note); push();
+    head(); card(); numbers(); sr(note + " " + $("rf-card").textContent.slice(0, 120));
+  }
+  function runMonth() {
+    var g = S.g; S.frames.push(RF.snapshot(g)); var m = g.month, rec = RF.run(g);
+    var msg = "Month " + (m + 1) + ": " + (rec.wip ? rec.wip + " in G3 got " + cw(rec.per) + " crew-weeks each. " : "No work in G3. ") + (rec.fin.length ? rec.fin.length + " finished: " + rec.fin.map(function (id) { return g.p[id].name; }).join("; ") + ". " : "") + "Gain running " + k$(rec.rate) + " a year.";
+    logAdd(msg, rec.fin.length ? "ok" : ""); S.lastMsg = "<b>Month " + (m + 1) + " result.</b> " + (rec.wip ? rec.wip + " running in G3 got " + cw(rec.per) + " crew-weeks each" : "Nothing ran in G3") + (rec.fin.length ? "; " + rec.fin.length + " finished" : "") + ".";
+    push();
+    if (g.phase === "done") { S.frames.push(RF.snapshot(g)); S.lastMsg = ""; return result(); }
+    head(); card(); numbers(); sr(msg);
+  }
+
+  /* ---------- numbers panel ---------- */
+  var LOG = [];
+  function logAdd(m, c) { if (!m) return; var g = S.g; LOG.unshift({ t: "M" + (g ? Math.min(g.month + 1, RF.MONTHS) : 1), m: m, c: c || "" }); if (LOG.length > 40) LOG.pop(); var ol = $("rf-log"); ol.innerHTML = ""; LOG.forEach(function (l) { var li = el("li", l.c); li.appendChild(el("b", null, l.t + "  ")); li.appendChild(doc.createTextNode(l.m)); ol.appendChild(li); }); }
+  function numbers() {
+    var g = S.g, host = $("rf-tiles"); host.innerHTML = ""; if (!g) return;
+    var last = g.hist[g.hist.length - 1], sm = RF.summary(g);
+    var rows = [["Gain running now", k$(sm.rate), "a year, from finished projects"], ["Banked so far", k$(g.banked), "earned in the months so far"], ["Running in G3", RF.wip(g) + (g.limit === Infinity ? "" : " of " + g.limit), "limit set by you"], ["Finished so far", String(sm.finished), "through G3"], ["Half-done in G3", k$(sm.stuck), "of yearly benefit not running yet"], ["Waiting in G2", String(RF.of(g, "g2").length), "feasibility finished or in progress"]];
+    rows.forEach(function (r) { var d = el("div", "lf-tile"); d.appendChild(el("span", "lf-tl", r[0])); d.appendChild(el("span", "lf-tv", r[1])); d.appendChild(el("span", "lf-ts", r[2])); host.appendChild(d); });
+    var ch = $("rf-chartbox"); ch.innerHTML = "";
+    if (g.hist.length) {
+      var ser = [{ n: "Gain running, $k a year", c: "#e0c786", v: sm.rateByMonth }]; ch.appendChild(html("h3", "rf-ph2", "Gain running, by month")); ch.appendChild(html("div", "", chart(ser, { label: "Gain running by month, in thousands of dollars a year", max: 400, step: 200 }))); ch.appendChild(legend(ser));
+      var wser = [{ n: "Projects running in G3", c: "#6fb3ff", v: sm.wipByMonth }]; ch.appendChild(html("h3", "rf-ph2", "Projects running in G3, by month")); ch.appendChild(html("div", "", chart(wser, { label: "Projects running in G3 by month", max: 4, step: 4 }))); ch.appendChild(legend(wser));
+    }
+  }
+
+  /* ---------- intro, result, replay ---------- */
+  function intro() {
+    S.mode = "intro"; S.g = null; V.focus(null); clearInterval(timer); S.lastMsg = "";
+    var preview = RF.newGame(4); V.set(RF.snapshot(preview)); V.setZones(RF.zoneText(preview)); LOG = []; $("rf-log").innerHTML = ""; $("rf-tiles").innerHTML = ""; $("rf-chartbox").innerHTML = "";
+    head();
+    var c = $("rf-card"); c.innerHTML = "";
+    c.appendChild(html("h2", "rf-h", "You run the portfolio for a year"));
+    c.appendChild(html("p", "rf-p", "Ideas keep arriving and the crews are limited. Each month you decide what enters G1, what gets pulled from G2 into G3, and whether a finished project is closed or held until it sticks. Twelve months, about four decisions a month."));
+    c.appendChild(html("p", "rf-p", "Two things punish you. <b>Too much running at once</b> slows every project, and past a point none of them finish. <b>Closing too early</b> lets the gain slip back. At the end, the same year is played again with and without a G3 limit."));
+    c.appendChild(html("p", "rf-p2", "The crates are projects. A filled crate is work done. The colour is the business case driver. Everything here is illustrative."));
+    c.appendChild(btn("Start the year", "pri rf-opt", start));
+    c.appendChild(el("p", "rf-ph3", "Or just watch one first"));
+    var d = RF.sampleDecisions(17);
+    c.appendChild(btn("Watch a year with a G3 limit of 3", "rf-opt", function () { watch(d, { limit: 3, early: false, order: "ratio" }, "A sample year with a G3 limit of 3"); }));
+    c.appendChild(btn("Watch the same year with no G3 limit", "rf-opt", function () { watch(d, { limit: Infinity, early: false, order: "ratio" }, "The same year with no G3 limit"); }));
+  }
+  function start() { S.mode = "play"; S.g = RF.newGame(4); S.frames = []; S.notes = []; LOG = []; S.lastMsg = ""; logAdd("The year starts. Two projects are already in G3 and four are waiting in G2."); push(); head(); card(); numbers(); V.goto("all"); }
+  function stats(s) { return RF.summary(s); }
+  function result() {
+    S.mode = "result"; var g = S.g; V.focus(null); clearInterval(timer); head();
+    var A = g, B = RF.play(g.dec, { limit: Infinity, early: false, order: "ratio" }), C = RF.play(g.dec, { limit: 3, early: false, order: "ratio" });
+    S.cmp = { A: A, B: B, C: C }; var a = stats(A), b = stats(B), c3 = stats(C);
+    var host = $("rf-card"); host.innerHTML = "";
+    host.appendChild(html("h2", "rf-h", "Your year: " + k$(a.rate) + " a year running"));
+    host.appendChild(html("p", "rf-p", "The same ideas you took on, played three ways. Only the pulling into G3 differs."));
+    var rows = [["Gain running at year end", a.rate, b.rate, c3.rate, k$, 1], ["Gain banked during the year", a.banked, b.banked, c3.banked, k$, 1], ["Projects finished", a.finished, b.finished, c3.finished, String, 1], ["Average months in G3", a.cycle, b.cycle, c3.cycle, function (x) { return x ? cw(x) : "none"; }, -1], ["Most running at once", a.peak, b.peak, c3.peak, String, 0], ["Half-done in G3 at the end", a.stuck, b.stuck, c3.stuck, k$, -1]];
+    var tb = el("table", "rf-tab"); tb.innerHTML = "<thead><tr><th></th><th>Your year</th><th>No G3 limit</th><th>Limit of 3</th></tr></thead>"; var tbd = el("tbody");
+    rows.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("th", null, r[0])); [r[1], r[2], r[3]].forEach(function (v, i) { var td = el("td", null, r[4](v)); if (i === 0 && r[5] !== 0 && !(r[5] === -1 && r[2] === 0)) { var diff = (v - r[2]) * r[5]; if (v !== r[2]) td.className = diff > 0 ? "lf-better" : "lf-worse"; } tr.appendChild(td); }); tbd.appendChild(tr); });
+    tb.appendChild(tbd); var sc = el("div", "lf-scroll"); sc.appendChild(tb); host.appendChild(sc);
+    host.appendChild(html("p", "rf-fine2", "Green or red on your column compares you with the no-limit year."));
+    var lines = [], p = A.order.map(function (id) { return A.p[id]; });
+    var closedNow = p.filter(function (q) { return q.closeMode === "now"; }), lost = closedNow.reduce(function (t, q) { return t + q.benefit * (1 - RF.retention(q, RF.MONTHS)); }, 0);
+    lines.push("With no G3 limit, up to " + b.peak + " projects ran at once and " + (b.finished ? b.finished + " finished" : "none finished") + ". With a limit of 3, " + c3.finished + " finished.");
+    lines.push("You took " + a.admitted + " new ideas into G1 and parked " + a.parked + ".");
+    lines.push("The most you had running in G3 was " + a.peak + (A.limit === Infinity ? " with no limit set" : " with a limit of " + A.limit + " at the end") + ".");
+    if (a.early) lines.push(a.early + " project" + (a.early > 1 ? "s" : "") + " went into G3 before feasibility was finished and hit a hidden problem halfway through.");
+    if (closedNow.length) lines.push(closedNow.length + " finished project" + (closedNow.length > 1 ? "s" : "") + " closed at G4. Their gain slips back, which costs about " + k$(lost) + " a year by month 12.");
+    if (a.stuck) lines.push("At year end " + a.wipEnd + " project" + (a.wipEnd > 1 ? "s are" : " is") + " still in G3, holding " + k$(a.stuck) + " a year of benefit that is not running.");
+    var ul = el("ul", "rf-norm"); lines.filter(Boolean).forEach(function (t) { ul.appendChild(el("li", null, t)); }); host.appendChild(ul);
+    host.appendChild(el("h3", "rf-ph3", "Watch it in 3D"));
+    host.appendChild(btn("Watch your year again", "rf-opt", function () { replay(S.frames, "Your year"); }));
+    host.appendChild(btn("Same choices, no G3 limit", "rf-opt", function () { watch(A.dec, { limit: Infinity, early: false, order: "ratio" }, "Your choices with no G3 limit"); }));
+    host.appendChild(btn("Same choices, G3 limit of 3", "rf-opt", function () { watch(A.dec, { limit: 3, early: false, order: "ratio" }, "Your choices with a G3 limit of 3"); }));
+    host.appendChild(btn("Play again", "pri rf-opt", start));
+    host.appendChild(html("p", "rf-fine2", "Illustrative model. Capacity, effort, benefit and slip-back figures are assumptions chosen to show the mechanisms, not data from any site."));
+    // right panel chart
+    var ch = $("rf-chartbox"); ch.innerHTML = ""; $("rf-tiles").innerHTML = "";
+    var ser = [{ n: "Your year", c: "#e0c786", v: a.rateByMonth, w: 3 }, { n: "No G3 limit", c: "#e5533d", v: b.rateByMonth, dash: true }, { n: "Limit of 3", c: "#6fd29c", v: c3.rateByMonth, dash: true }];
+    ch.appendChild(html("h3", "rf-ph2", "Gain running, by month")); ch.appendChild(html("div", "", chart(ser, { label: "Gain running by month in thousands of dollars a year, your year against no limit and a limit of 3", max: 400, step: 200 }))); ch.appendChild(legend(ser));
+    ch.appendChild(html("p", "rf-read", "Read it as: the line shows the yearly benefit of projects that have finished and stuck. Where it stays flat at zero, nothing finished."));
+    sr("Year finished. Gain running " + k$(a.rate) + " a year, against " + k$(b.rate) + " with no G3 limit and " + k$(c3.rate) + " with a limit of 3.");
+  }
+  function watch(dec, pol, title) { var fr = []; RF.play(dec, pol, fr); replay(fr, title); }
+  function replay(frames, title) {
+    clearInterval(timer); S.mode = "replay"; S.replay = { f: frames, i: 0, title: title, playing: true }; head();
+    var c = $("rf-card"); c.innerHTML = "";
+    c.appendChild(html("h2", "rf-h", title)); var now = el("p", "rf-now"); now.id = "rf-now"; c.appendChild(now);
+    var sl = el("input"); sl.type = "range"; sl.min = 0; sl.max = frames.length - 1; sl.value = 0; sl.className = "rf-slide"; sl.setAttribute("aria-label", "Month"); c.appendChild(sl);
+    var row = el("div", "rf-tport"); var pp = btn("Pause", "", function () { S.replay.playing = !S.replay.playing; pp.textContent = S.replay.playing ? "Pause" : "Play"; }); row.appendChild(pp); row.appendChild(btn("Back to start", "", function () { intro(); })); c.appendChild(row);
+    c.appendChild(html("p", "rf-p2", "Crates move from G0 on the left to G5 on the right. Filled crates are work done."));
+    function show(i) { var f = frames[i]; S.replay.i = i; sl.value = i; V.set(f); V.setZones(f.zones); var lim = f.limit == null ? "no limit" : "limit " + f.limit; now.innerHTML = "<b>Month " + Math.min(i + 1, RF.MONTHS) + " of " + RF.MONTHS + "</b>. G3: " + f.wip + " running, " + lim + ". Finished so far: " + f.items.filter(function (it) { return it.st === "g4" || it.st === "g5" || it.st === "closed"; }).length + "."; }
+    sl.addEventListener("input", function () { S.replay.playing = false; pp.textContent = "Play"; show(+sl.value); });
+    show(0); V.goto("all");
+    timer = setInterval(function () { if (!S.replay.playing) return; if (S.replay.i >= frames.length - 1) { S.replay.playing = false; pp.textContent = "Play again"; pp.onclick = null; return; } show(S.replay.i + 1); }, 1800);
+    pp.addEventListener("click", function () { if (S.replay.playing && S.replay.i >= frames.length - 1) show(0); });
+  }
+
+  /* ---------- selected project ---------- */
+  function selected(id) {
+    var g = S.g, box = $("rf-sel"); box.innerHTML = ""; if (!id || !g) { V.select(null); return; } var p = g.p[id]; if (!p) return; V.select(id);
+    var st = { g0: "G0 Concept", g1: "G1 Initiation", g2: "G2 Planned", g3: "G3 Execution", g4: "G4 Transfer and tracking", g5: "G5 Sustainment", closed: "Closed" }[p.status] || "Not in the funnel";
+    box.appendChild(html("h3", "rf-ph2", "Selected project")); box.appendChild(el("p", "rf-name", p.name)); var r = el("div", "rf-row"); r.appendChild(chip(p.driver)); r.appendChild(el("span", "rf-chip2", st)); box.appendChild(r);
+    box.appendChild(el("p", "rf-p2", p.nocase ? "No business case yet." : k$(p.benefit) + " a year \u00b7 effort " + cw(p.real > p.effort ? p.real : p.effort) + " crew-weeks" + (p.status === "g3" ? " \u00b7 " + Math.round(p.done / p.real * 100) + "% done" : "")));
+  }
+
+  /* ---------- page wiring ---------- */
+  function init() {
+    V = window.RFV.create($("rf-canvas"), $("rf-stage"), $("rf-lbls"));
+    if (!V) { $("rf-nogl").hidden = false; V = { set: function () {}, setZones: function () {}, goto: function () {}, focus: function () {}, select: function () {} }; }
+    else V.onPick = function (id) { if (S.g) selected(id); };
+    doc.querySelectorAll("[data-cam]").forEach(function (b) { b.addEventListener("click", function () { V.goto(b.getAttribute("data-cam")); }); });
+    $("rf-hide").addEventListener("click", function () { var a = $("rf-app"), on = a.classList.toggle("nopanels"); this.textContent = on ? "Show panels" : "Hide panels"; this.setAttribute("aria-pressed", String(on)); });
+    var L = $("rf-left"), R = $("rf-right"), ol = $("rf-open-left"), or = $("rf-open-right");
+    function toggle(p, btn2, other, obtn) { var o = p.classList.toggle("open"); btn2.setAttribute("aria-expanded", o); if (o) { other.classList.remove("open"); obtn.setAttribute("aria-expanded", "false"); } }
+    ol.addEventListener("click", function () { toggle(L, ol, R, or); }); or.addEventListener("click", function () { toggle(R, or, L, ol); });
+    if (window.innerWidth <= 900) { L.classList.add("open"); ol.setAttribute("aria-expanded", "true"); }
+    window.RFUI = { S: S, start: start, intro: intro, runMonth: runMonth, watch: watch, result: result };
+    intro(); doc.dispatchEvent(new Event("rfui-ready"));
+  }
+  if (window.RFV && window.RFV.create) init(); else doc.addEventListener("rfv-ready", init);
+})();

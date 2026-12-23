@@ -1,0 +1,51 @@
+/* Run the Funnel: extras on top of lean-games.css */
+.rf-fault{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9a961;margin:2px 0 8px}
+.rf-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px;padding:0}
+.rf-steps li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-top:3px solid rgba(255,255,255,.2);color:#a9a298;font:600 .68rem/1.15 'IBM Plex Sans',sans-serif;text-align:center}
+.rf-steps li b{font-size:.95rem}.rf-steps li.past{color:#d6cfc3;border-top-color:#3fa76b}.rf-steps li.on{background:#c9a961;border-color:#c9a961;color:#17130d}
+.rf-bar{height:5px;background:rgba(255,255,255,.14);margin:0 0 10px}.rf-bar i{display:block;height:100%;background:#c9a961}
+.rf-limit{border:1px solid rgba(201,169,97,.4);background:rgba(201,169,97,.08);padding:9px 10px;margin:0 0 12px}
+.rf-ll{font-size:.78rem;color:#e8e2d6;margin-bottom:6px}.rf-ll b{color:#e0c786;margin-right:5px}
+.rf-lrow{display:flex;gap:4px;flex-wrap:wrap}.rf-lb{padding:8px 0!important;min-width:34px;flex:1;text-align:center}
+.rf-lb:last-child{flex:2}
+.rf-fine2{font-size:.72rem;color:#a9a298;margin:8px 0 0;line-height:1.45}
+.rf-h{font:500 1.35rem/1.2 'Cormorant Garamond',Georgia,serif;color:#f2eee6;margin:4px 0 6px}
+.rf-meta{font-size:.78rem;color:#c9c2b6;margin:0 0 8px}.rf-meta b{color:#f2eee6}
+.rf-name{font:600 1rem/1.3 'IBM Plex Sans',sans-serif;color:#f2eee6;margin:2px 0 6px}
+.rf-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.rf-chip{display:inline-block;font:600 .68rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid;padding:4px 7px;border-radius:99px;margin-right:6px}
+.rf-chip2{font-size:.72rem;color:#d6cfc3;border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:99px}
+.rf-p{font-size:.82rem;line-height:1.5;color:#e8e2d6;margin:0 0 10px}.rf-p b{color:#f2eee6}
+.rf-p2{font-size:.76rem;line-height:1.5;color:#b9b2a8;margin:0 0 10px}
+.rf-warn{font-size:.8rem;line-height:1.5;color:#f2eee6;margin:0 0 10px;padding:8px 10px;border-left:3px solid #e0705a;background:rgba(224,112,90,.14)}
+.rf-last{font-size:.78rem;line-height:1.45;color:#f2eee6;margin:0 0 10px;padding:7px 9px;border-left:3px solid #c9a961;background:rgba(201,169,97,.12)}
+.rf-opts{display:grid;gap:6px;margin:8px 0}
+.rf-card .rf-opt,#rf-card .rf-opt{display:block;width:100%;text-align:left;margin:6px 0 2px;padding:11px 12px;font-size:.84rem;line-height:1.35}
+.rf-os{font-size:.74rem;line-height:1.45;color:#b9b2a8;margin:0 0 8px}
+.rf-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.rf-list li{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);padding:9px 10px}
+.rf-ltop{margin-bottom:4px}.rf-ltop b{display:block;color:#f2eee6;font-size:.84rem;line-height:1.3;margin-top:5px}
+.rf-lt{font-size:.74rem;line-height:1.45;color:#c9c2b6;margin:2px 0 4px}.rf-lt.ok{color:#8fdcae}.rf-lt.warn{color:#f0c27a}
+.rf-list .lf-btn{margin-top:4px;width:100%}.rf-list .lf-btn:disabled{opacity:.5;cursor:default}
+.rf-ph3{font:600 .7rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a961;margin:14px 0 4px}
+.rf-ph2{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a961;margin:14px 0 6px}
+.rf-norm{margin:10px 0;padding-left:16px;font-size:.78rem;line-height:1.5;color:#e8e2d6}.rf-norm li{margin-bottom:5px}
+.rf-tab{border-collapse:collapse;width:100%;font-size:.76rem}
+.rf-tab th,.rf-tab td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;color:#e8e2d6;font-variant-numeric:tabular-nums}
+.rf-tab th:first-child{text-align:left;font-weight:400;color:#d6cfc3}
+.rf-tab thead th{font:600 .62rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c9a961}
+.rf-tab .lf-better{color:#7fd09c!important;font-weight:600}.rf-tab .lf-worse{color:#f0907a!important;font-weight:600}
+.rf-chart{width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.18)}
+.rf-key{font-size:.72rem;color:#c9c2b6;margin:6px 0}.rf-key i{display:inline-block;width:12px;height:4px;margin:0 6px 2px 0;vertical-align:middle}.rf-key i+i,.rf-key i:not(:first-child){margin-left:12px}
+.rf-read{font-size:.76rem;color:#d6cfc3;line-height:1.45;margin:8px 0}
+.rf-now{font-size:.82rem;line-height:1.5;color:#f2eee6;margin:4px 0 10px;padding:8px 10px;border-left:3px solid #c9a961;background:rgba(201,169,97,.1)}
+.rf-slide{width:100%;accent-color:#c9a961;margin:2px 0 8px}.rf-tport{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#rf-log{list-style:none;margin:0;padding:0;font-size:.76rem;color:#d6cfc3}#rf-log li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);line-height:1.4}#rf-log li.ok b{color:#7fd09c}#rf-log b{color:#c9a961}
+#rf-tiles{display:block}
+#rf-nogl{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:420px;background:#1a1816;color:#e8e2d6;border:1px solid #c9a961;padding:18px;line-height:1.5;z-index:3;font-size:.9rem}
+.rf-left{width:360px}.lf-topbar{left:392px}
+.rf-key2{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:2;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;background:rgba(14,14,13,.82);border:1px solid rgba(201,169,97,.4);padding:7px 12px;font:500 .78rem/1.3 'IBM Plex Sans',Arial,sans-serif;color:#f2eee6;max-width:calc(100% - 780px);min-width:300px}
+.rf-key2 i{display:inline-block;width:11px;height:11px;margin:0 5px -1px 0}
+.rf-line{position:absolute;left:50%;transform:translateX(-50%);top:58px;z-index:2;background:rgba(14,14,13,.82);border:1px solid rgba(201,169,97,.4);padding:8px 14px;font:500 .84rem/1.45 'IBM Plex Sans',Arial,sans-serif;color:#f2eee6;max-width:min(560px,calc(100% - 780px));min-width:280px;text-align:center}
+@media (max-width:1100px){.lf-topbar{left:12px}.rf-key2,.rf-line{max-width:calc(100% - 24px)}.rf-line{top:92px}}
+@media (max-width:900px){.rf-left{width:auto}.lf-topbar{left:8px}.rf-key2{bottom:8px;font-size:.72rem;gap:8px}.rf-line{display:none}}
