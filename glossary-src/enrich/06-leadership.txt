@@ -1,0 +1,382 @@
++ daily-management-system
+detail: A daily management system is the set of routines by which a team and its leaders check performance against the plan each day, respond to what is off standard, and raise what cannot be solved locally. Typical parts are a performance board, a short meeting at the board, standard work for leaders, and an escalation path. It links the daily work to the improvement plan, and it gives leaders a reason to go to the gemba.
+purpose: To keep performance visible and problems answered every day.
+how: Measures are updated on a board, reviewed in a short meeting, and gaps lead to actions with owners.
+when: In every area, from teams to the plant.
+apply: Choose a few measures; Make a board; Fix a time and place for the daily review; Define response and escalation; Give leaders standard work; Review the system itself
+example: Each cell reviews hourly output, safety and quality at 8:00 at its board for ten minutes, and open issues go to the area manager at 8:30.
+benefits: Fast response and less drift from standard.
+limits: Becomes a reporting ritual if issues are not acted on.
+mistakes: Too many measures; Leaders not attending; Using the board for blame
+rel: tier-meetings daily-huddles escalation-management sqcdme-boards
+ref: mann
+
++ tier-meetings
+detail: Tiered meetings are a stack of short daily meetings at successive levels, from the team, to the area, to the plant. Each one reviews the same kind of measures and passes up the issues that the level below could not resolve, and passes down decisions. The meetings are short and standing, with a fixed agenda. The system allows a problem on the floor to reach the person who can solve it within a day.
+purpose: To link the team to the plant management through fast escalation.
+how: Meetings run in sequence, with team first, then supervisors, then managers, each with a board and a defined agenda.
+when: Where problems cross levels or functions.
+apply: Define the tiers and times; Set a standard agenda; Use common measures; Record actions with owners; Track escalations to closure
+example: Team huddles at 7:45, area at 8:15 and plant at 9:00. A tooling shortage raised by a team is resolved by the plant meeting before lunch.
+benefits: Speed of response and shared awareness.
+limits: Time cost if meetings run long.
+mistakes: Long meetings; Passing everything up; No feedback to the lower level
+rel: daily-management-system escalation-management daily-huddles sqcdme-boards
+ref: mann
+
++ daily-accountability
+detail: Daily accountability is the practice of checking each day, at the place of work, that agreed actions are done and that performance matches the plan. It uses boards, short meetings and leader standard work. Accountability here means asking about and supporting actions, not blame. When an action is late, the leader asks what stopped it and helps remove it.
+purpose: To make sure agreed actions happen.
+how: Open actions are reviewed each day against due dates and owners, and obstacles are raised.
+when: In daily management at every level.
+apply: Keep one visible action list; Review at the daily meeting; Ask for the status and the obstacle; Escalate what is stuck; Close with evidence
+example: A supervisor reviews six open actions at the area board each morning and finds that a missing gauge has delayed two of them.
+benefits: Actions are finished and obstacles surface.
+limits: Can feel like pressure unless leaders help remove obstacles.
+mistakes: Using it to blame; Too many actions; No closing evidence
+rel: daily-management-system tier-meetings continuous-improvement-action-plans gemba-coaching
+ref: mann
+
++ hoshin-kanri
+detail: Hoshin kanri is a method of policy deployment in which a few strategic priorities are set by top management, broken down into targets and means at each level through discussion, and reviewed regularly. The name is often translated as direction management. It is typically summarised on a one-page matrix, the X-matrix. The discussion, called catchball, tests the plan with the people who must carry it out. The method has links to Japanese quality management in the 1960s and later use at Toyota and other firms.
+purpose: To align the organisation to a small number of objectives and to review progress against them.
+how: Annual priorities are cascaded as objectives, targets and measures through catchball, with regular reviews.
+when: In annual planning in organisations with several levels.
+apply: Review last year; Choose breakthrough objectives; Cascade by catchball; Define targets and means; Build the X-matrix; Review monthly; Review the year
+example: A plant sets three priorities for the year, safety, delivery and cost, and each department defines its own targets that support them.
+benefits: Focus and agreement on priorities.
+limits: Demanding of time. Fails if only a top-down plan.
+mistakes: Too many objectives; No real discussion; Reviewing only at year-end
+rel: catchball x-matrix strategic-alignment management-by-means
+ref: lexicon
+note: Entries 177, 178 and 292 (strategy deployment variants) are merged into this concept.
+
++ catchball
+detail: Catchball is the back and forth exchange in hoshin kanri in which targets and plans are passed down and the response is passed back up, each side improving them. Leaders propose, the team says what is feasible and what it needs, and the plan is adjusted. It builds agreement and tests the plan. The word is the image of throwing a ball and having it thrown back.
+purpose: To test and refine objectives with those who must achieve them.
+how: A target is shared, the receiving level gives its view and resources needed, and the target and the plan are revised.
+when: During planning in hoshin kanri.
+apply: Share the objective and its reason; Ask for the response; Discuss resources and risks; Revise; Agree; Repeat at the next level
+example: A plant manager proposes a 10 percent scrap cut. The foundry manager shows the needed pattern repairs and the target is set at 8 with a repair budget.
+benefits: Realistic plans and commitment.
+limits: Slower than top-down orders.
+mistakes: Using it as a formality; Ignoring the response
+rel: hoshin-kanri x-matrix nemawashi strategic-alignment
+ref: lexicon
+
++ x-matrix
+detail: The X-matrix is a one-page layout for hoshin kanri that shows, on its four sides, the long-term objectives, the annual objectives, the priorities or means and the measures. The corners show the relationship between the lists, and the people responsible. It lets a reader see how each target links to others, and where gaps lie. It takes its name from the shape of the diagonals.
+purpose: To show on one page how objectives, means and measures link.
+how: Items are listed in each quadrant and the links are marked by symbols in the matrix.
+when: In annual planning and reviews.
+apply: List long-term objectives; List annual objectives; List priorities; List measures; Mark links; Assign owners; Review
+example: A plant X-matrix lists four annual objectives, six priorities and eight measures, with a symbol showing which priorities support which objective.
+benefits: One page to see the whole plan.
+limits: Can get crowded and is a tool, not a plan in itself.
+mistakes: Filling it without discussion; Too many items
+rel: hoshin-kanri catchball strategic-alignment lean-maturity-assessment
+ref: lexicon
+
++ gemba-coaching
+detail: Gemba coaching means a leader goes to the place of work, observes, asks questions and helps the person solve problems, rather than giving the answer. It develops people and checks that standards are followed. A coach asks what the standard is, what the actual is and what the person plans to do about the gap.
+purpose: To develop people through real work.
+how: The coach observes at the gemba, asks questions and agrees next steps with the person.
+when: In daily leader standard work.
+apply: Go to the place; Observe; Ask about the standard and the gap; Listen; Agree the next step; Follow up
+example: A supervisor watches a changeover, asks the operator what the target time is and what is slowing it, and agrees to try a pre-staged cart.
+benefits: Faster solutions and growth of people.
+limits: Takes time and skill.
+mistakes: Telling and not asking; Coaching away from the gemba; Walking through without a purpose
+rel: lean-coaching gemba-management coaching-kata sensei
+ref: mann liker
+
++ visual-performance-reviews
+detail: A visual performance review is a meeting held at a board showing the current performance and problems, so that the discussion refers to real data and not reports. The board shows target, actual, trend and actions. It lets managers see the status in a few minutes, and lets teams show their work.
+purpose: To review performance with facts at the place.
+how: The team reviews the board in turn: measure, gap, cause, action.
+when: In daily and weekly reviews.
+apply: Update the board before the meeting; Review each measure; Discuss only the gaps; Assign actions; Close actions
+example: A weekly area review at the board shows on-time delivery at 91 percent against 95, with a missing tool causing the gap and an action to purchase one.
+benefits: Shared facts and quick discussion.
+limits: Boards must be updated.
+mistakes: Presenting slides instead; Too many measures; No actions
+rel: sqcdme-boards daily-management-system obeya visual-kpi-dashboards
+ref: mann
+
++ escalation-management
+detail: Escalation management defines how a problem that cannot be fixed at one level is passed to the next, with time limits. For example, if a team cannot fix a problem in 15 minutes, the team leader is called, and if not solved in an hour, the area manager. Each level knows what it can decide. It prevents problems sitting unseen and prevents leaders being flooded with minor items.
+purpose: To get problems to the right level in the right time.
+how: Triggers and time limits are set, and records are kept of each escalation.
+when: In daily management and for andon systems.
+apply: Define levels; Set triggers and times; Name the roles; Record each escalation; Review the pattern of escalations
+example: A packaging line escalates any stop over 10 minutes to the team leader and over 30 minutes to the maintenance supervisor.
+benefits: Faster resolution.
+limits: Triggers set wrongly cause either overload or delay.
+mistakes: No time limits; Escalating without information; No feedback
+rel: andon-response tier-meetings daily-management-system sqcdme-boards
+ref: mann
+
++ sqcdme-boards
+detail: SQCDME boards show performance in safety, quality, cost, delivery, morale and environment, in various orders such as SQDCM. Each has a measure, a target and a current figure, and problem and action lists. The set is chosen to balance short-term results with people and safety. Some companies use fewer letters. The board is the focus of daily meetings.
+purpose: To keep balanced performance visible.
+how: Measures are updated daily or hourly, and gaps are discussed in the meeting at the board.
+when: In daily management of cells, areas and plants.
+apply: Choose a few measures for each letter; Define targets; Update at set times; Review gaps; Assign actions; Keep it simple
+example: A cell's board shows days since last injury, first-pass yield, scrap cost, schedule attainment, absences, and waste handling.
+benefits: A balanced view and shared language.
+limits: Becomes a reporting task if not used to act.
+mistakes: Too many measures; Not showing trends; Updating by a clerk and not the team
+rel: sqcdme-metrics visual-performance-reviews daily-management-system tier-meetings
+ref: mann
+
++ raci
+detail: RACI is a responsibility assignment matrix in which each task or decision is given a Responsible person who does it, an Accountable person who answers for it, people who are Consulted and people who are Informed. It is a general project management tool and not a lean tool, but it is used in lean programmes to clear up roles for improvement projects and standards.
+purpose: To make roles for each task clear.
+how: Tasks are listed in rows and roles in columns, and one letter is assigned in each cell, with only one A per task.
+when: When roles are unclear or overlap.
+apply: List tasks; List roles; Assign R, A, C and I; Check for a single A; Agree with the people; Publish
+example: A matrix for a changeover standard assigns the process engineer as responsible, the production manager as accountable, operators as consulted and quality as informed.
+benefits: Fewer gaps and overlaps.
+limits: Can become heavy if too detailed.
+mistakes: More than one accountable; Not agreeing with those named
+rel: improvement-governance lean-promotion-office cross-functional-teams
+ref: lexicon
+note: RACI is a general project management tool and did not originate at Toyota.
+
++ improvement-governance
+detail: Improvement governance is how an organisation decides on, resources, tracks and reviews its improvement work: who sets priorities, how projects are chosen and how results are checked. It links improvement to strategy and prevents duplicate or conflicting work. A light version suits a small plant, such as a monthly review of the project list with the plant manager.
+purpose: To direct improvement work to what matters and to check results.
+how: A review body meets at set intervals to approve projects, remove obstacles and check results.
+when: When several improvement activities compete for resources.
+apply: Define roles; Set criteria for projects; Keep one list; Review monthly; Check results against targets; Close and share
+example: A plant manager and department heads review a single list of twelve projects monthly and stop two that no longer link to the plan.
+benefits: Focus and clarity.
+limits: Can add bureaucracy.
+mistakes: Too many projects; No closure; Reporting only activity
+rel: hoshin-kanri strategic-alignment lean-promotion-office raci
+ref: lexicon
+
++ lean-maturity-assessment
+detail: A lean maturity assessment compares an organisation's practices with a defined scale to show where it stands and where to improve. Scales vary: some score practices such as 5S or standard work, and some look at management behaviour and results. Any score depends on the model used, so results are not comparable between models. The value lies in the discussion of gaps and the action plan.
+purpose: To identify strengths and gaps in lean practice.
+how: Teams score each area using agreed criteria with evidence from observation, and the scores are discussed.
+when: At the start of a programme and at intervals after.
+apply: Choose or write the model; Define criteria and evidence; Train assessors; Observe at the gemba; Score; Discuss gaps; Plan actions
+example: A plant scores five areas from 1 to 5 on visual management, standard work and problem solving, finding standard work the weakest.
+benefits: A shared view of strengths and gaps.
+limits: The numbers can be gamed, and a score is not a result.
+mistakes: Chasing the score; Assessing from documents only; Comparing different models
+rel: lean-transformation-roadmap hoshin-kanri improvement-governance
+ref: lexicon
+
++ lean-leadership-development
+detail: Developing lean leaders means teaching leaders to coach, to go to the gemba, to solve problems with the scientific method and to develop others. At Toyota this is done mainly on the job, with a more experienced leader as teacher, over many years. Courses help but the learning takes place in real problems with feedback. Success shows in leaders' behaviour and in their teams' results.
+purpose: To build leaders who can sustain and improve the system.
+how: Leaders take on real problems under a coach, with feedback and increasing responsibility.
+when: Continuously, and especially when introducing lean.
+apply: Define the behaviours; Assess the gap; Assign real problems; Provide a coach; Review; Rotate
+example: A new supervisor leads a changeover reduction with a mentor, reporting weekly on an A3.
+benefits: Capability that lasts.
+limits: Slow and relies on good coaches.
+mistakes: Training only; No follow up; Leaders who do not practise it
+rel: sensei lean-coaching jishuken lean-leadership-behaviors
+ref: liker mann
+
++ nemawashi
+detail: Nemawashi literally means going around the roots, the preparation of a tree before moving it. In Japanese management it means informal groundwork before a decision: talking to those affected, hearing their views and adjusting the proposal, so that the decision is accepted when it is made. It takes time at the start and saves time in implementation.
+purpose: To build agreement before a decision is formalised.
+how: The proposer meets each stakeholder, hears concerns and revises the plan.
+when: Before decisions that affect many people.
+apply: Identify stakeholders; Meet each one; Listen; Adjust the proposal; Confirm support; Then decide
+example: Before moving a cell, the engineer talks to the operators, maintenance and logistics, and changes the plan twice.
+benefits: Fewer surprises and faster adoption.
+limits: Takes time and can be slow.
+mistakes: Using it to push a decision already made; Skipping those who disagree
+rel: catchball hoshin-kanri cross-functional-teams a3-management
+ref: liker
+
++ sensei
+detail: Sensei is the Japanese word for teacher. In lean it refers to an experienced practitioner who teaches by having a learner work on real problems and by questions and feedback, and not by giving the answer. A sensei at Toyota is often a senior manager or a person from the training group, and the relationship may last for years.
+purpose: To develop capability through teaching on real work.
+how: The sensei sets a challenge, observes, asks, and corrects the learner's thinking.
+when: In lean transformations and in management development.
+apply: Set a real challenge; Go to the gemba together; Ask questions; Give feedback; Review progress
+example: A plant manager is set a challenge to cut changeover on one line, with the sensei visiting monthly to review the learning.
+benefits: Fast learning and avoidance of common errors.
+limits: Good teachers are scarce.
+mistakes: Treating the sensei as a consultant who does the work; Choosing on reputation alone
+rel: jishuken lean-coaching lean-leadership-development gemba-coaching
+ref: liker mann
+
++ true-north
+detail: True North in lean usage is a statement of the long-term direction of the organisation, often as aims such as safety, quality, short lead time, low cost and developing people. It is a guide to which way to improve and not a target to reach. The term is used by the Lean Enterprise Institute and others. Companies write their own version.
+purpose: To give a common direction for improvement.
+how: Leaders define a few long-term aims and use them to judge priorities and projects.
+when: In strategy setting and at the start of a lean programme.
+apply: Define the aims; Link to measures; Share; Use to select projects; Review each year
+example: A plant states its true north as zero injuries, zero defects, one-piece flow and people developed, and checks all projects against it.
+benefits: Consistent direction.
+limits: Becomes slogan if not used in decisions.
+mistakes: Writing it and not using; Making it a target
+rel: strategic-alignment hoshin-kanri lean-transformation toyota-way
+ref: womack
+note: True North is the common lean usage and is not a Toyota-specific standard definition.
+
++ lean-promotion-office
+detail: A lean promotion office is a small group that supports the lean programme: it trains, coaches, helps plan and tracks progress. It is not meant to do the improvement for the operations, which must own it. Its role should shrink as line leaders take over. Many companies have a function of this kind under various names.
+purpose: To support but not replace line management in improvement.
+how: Specialists teach and coach and help set up systems and reviews.
+when: In the early and growth stages of a lean programme.
+apply: Define the role; Staff it with capable people; Link to line managers; Plan the handover; Review its value
+example: A three-person team trains area leaders on standard work and attends monthly reviews.
+benefits: Skills and consistency.
+limits: Can become a department that owns lean instead of operations.
+mistakes: Doing the work for the line; Staying forever
+rel: improvement-governance lean-leadership-development raci lean-transformation
+ref: liker
+
++ group-leader
+detail: At Toyota, the group leader is a first-line management role above team leaders, responsible for a group of teams, their safety, quality, output and improvement. The group leader coaches team leaders, handles issues the team leaders cannot, and takes part in problem solving. The roles in other companies vary under similar names.
+purpose: To lead several teams and develop the team leaders.
+how: The group leader spends time at the gemba, coaching, reviewing standards and handling escalations.
+when: In plants organised with the team leader and group leader structure.
+apply: Define the span; Define standard work; Give time at the gemba; Develop team leaders; Review results
+example: A group leader over four teams on an assembly line walks the line each hour and reviews andon calls with the team leaders.
+benefits: Support for team leaders and a link to management.
+limits: Span of control must be sized.
+mistakes: Using the role for administration; Too large a span
+rel: team-leader lean-leadership-behaviors gemba-management daily-management-system
+ref: liker
+
++ team-leader
+detail: In the Toyota model, a team leader is a hourly worker with extra responsibility, who supports a small team by covering absences, answering andon calls, helping with problems and training. The team leader acts as a link to the group leader and does not have disciplinary authority in the usual sense. The idea is to give the team ready help on the spot.
+purpose: To give production teams immediate support.
+how: The team leader rotates between stations to help, and answers andon signals.
+when: In line and cell production.
+apply: Define the role and number per team; Train in problem solving and training; Give time away from the line; Review the work
+example: On a chassis line, a team leader answers andon calls within seconds, fills in for breaks and updates the work instructions.
+benefits: Fast help and a development path.
+limits: Needs spare capacity.
+mistakes: Making the team leader a regular operator; No training
+rel: group-leader andon-response lean-coaching daily-huddles
+ref: liker
+
++ lean-coaching
+detail: Lean coaching is the practice of helping a person improve through observation and questions, with the aim that they develop their own ability to solve problems. The coach works at the gemba and starts with the learner's own situation. Methods include the coaching kata and A3 coaching. It differs from consulting in that the coach does not supply the solution.
+purpose: To develop problem solvers.
+how: The coach asks about the target, actual condition and obstacles, and checks the learner's next step.
+when: In day-to-day work and projects.
+apply: Agree the learner's challenge; Meet at fixed times; Ask and listen; Review the experiment; Agree the next step
+example: A manager meets a supervisor weekly at the line to discuss an A3 on rework, asking only questions about evidence and next steps.
+benefits: Capability grows inside the organisation.
+limits: Needs time and trained coaches.
+mistakes: Giving answers; Coaching in an office; Too few sessions
+rel: coaching-kata a3-coaching gemba-coaching sensei
+learn: kaizen
+ref: rother mann
+
++ a3-coaching
+detail: A3 coaching is the use of the A3 report as the basis of a coaching conversation. The coach asks the author about each section: whether the problem is clear, whether the current condition is supported by data, whether the cause is verified and whether the countermeasures follow from it. The coach looks at the author's thinking, not at the format.
+purpose: To improve the logic of the author's problem solving.
+how: The coach reviews the A3 with the author at the gemba, asks questions and the author revises.
+when: During the preparation and review of an A3.
+apply: Meet early; Ask about the problem statement; Ask for the evidence; Ask how the countermeasure links to cause; Agree the follow up
+example: A manager asks an engineer how they know that the burr is the cause of leaks, and the engineer runs a test to find out.
+benefits: Better analysis and a developing author.
+limits: Needs a coach who knows the method.
+mistakes: Correcting the format; Rewriting the A3 for the author
+rel: a3-problem-solving a3-management lean-coaching sensei
+learn: kaizen
+ref: sobek
+
++ gemba-management
+detail: Gemba management is managing from the place where the work is done: leaders go there, see the facts, and use them in decisions and coaching. It rests on the principle of going to see. Leaders have standard work that includes time at the gemba, and use what they see to ask questions and support improvement.
+purpose: To base management on direct observation.
+how: Leaders plan regular gemba time with a purpose and follow up.
+when: Always, in daily management.
+apply: Schedule gemba time; Know what to look for; Ask questions; Follow up; Record
+example: A plant manager spends the first hour each day on the floor, following up on the previous day's issues.
+benefits: Better decisions and credibility with teams.
+limits: Unfocused walks achieve little.
+mistakes: Walking without a purpose; Telling and not asking
+rel: gemba-walks genchi-genbutsu gemba-coaching lean-leadership-behaviors
+ref: mann liker
+
++ lean-leadership-behaviors
+detail: Lean leadership behaviours are the day-to-day acts that support the system: going to see, asking questions, respecting people, challenging, coaching and learning from mistakes. The set differs between authors. The point is that behaviours, more than tools, make lean last. Leaders' behaviour can be observed and developed.
+purpose: To make the behaviours of leaders match lean principles.
+how: Behaviours are defined, observed and coached, using standard work for leaders.
+when: In leadership development and daily management.
+apply: Define a few behaviours; Observe them; Give feedback; Include in standard work; Review
+example: A plant defines three: visit the gemba daily, ask before telling, and respond to problems with curiosity, and managers receive feedback on them.
+benefits: A match between the words and the actions.
+limits: Hard to measure.
+mistakes: Making a list without feedback; Exempting senior leaders
+rel: lean-leadership-development gemba-management respect-for-people continuous-improvement-culture
+ref: mann liker
+
++ respect-for-people
+detail: Respect for people is one of the two pillars of the Toyota Way as published by Toyota in 2001, with continuous improvement. It includes respect for others, as in building trust and taking responsibility, and teamwork, as in developing people and sharing opportunities. In practice it means giving people the chance to use their abilities, and asking for their ideas, not only treating them politely.
+purpose: To build trust and capability.
+how: Leaders involve people in improvement, explain reasons and develop their skills.
+when: Always.
+apply: Involve people in changes; Explain the why; Train; Listen; Share results
+example: Operators design the new layout of their station with the engineer, and the plan is changed on their input.
+benefits: Engagement and better solutions.
+limits: Not a soft goal: standards still apply.
+mistakes: Treating it as a slogan; Cutting staff after improvement
+rel: toyota-way lean-leadership-behaviors continuous-improvement-culture kaizen
+ref: liker
+
++ strategic-alignment
+detail: Strategic alignment means that each level's objectives and actions support the organisation's aims, and that the work seen on the floor can be traced to a priority. Hoshin kanri is one method. Alignment is tested by asking a team how its measures link to the plant objectives, and a leader how the project list was chosen.
+purpose: To make sure efforts add up.
+how: Objectives are cascaded and linked, with regular review.
+when: In planning and in selection of improvement projects.
+apply: State the strategy; Cascade; Link projects; Review; Stop work that does not link
+example: Each area board shows which plant objective its top measure supports.
+benefits: Focus and less waste of effort.
+limits: Can become rigid.
+mistakes: Cascading targets without discussion; Many priorities
+rel: hoshin-kanri true-north x-matrix improvement-governance
+ref: lexicon
+
++ management-by-means
+detail: Management by means puts attention on the process that produces results as well as the results, so that leaders ask whether the right methods are in place and followed, and not only whether the numbers were met. A missed number points to a gap in the method, which is then studied. It contrasts with managing only by results targets, where a gap leads to pressure instead of learning.
+purpose: To improve results by managing the methods behind them.
+how: Leaders review the process standards and their use, along with the outcomes.
+when: In daily management and reviews.
+apply: Define the process measures; Review both outcome and process; Ask what in the method caused the gap; Update the method
+example: A leader finds that a missed output target came from a skipped setup check, and works on the check method.
+benefits: Learning from gaps.
+limits: Needs good process knowledge.
+mistakes: Ignoring results; Using the process as a means of control
+rel: daily-management-system gemba-management sdca strategic-alignment
+ref: mann
+
++ daily-huddles
+detail: A daily huddle is a short standing meeting of a team at its board, usually ten to fifteen minutes, to review yesterday's results, plan today, and raise problems. It is the lowest tier in a system of tiered meetings. The meeting is led by the team leader or supervisor, and the focus is on what needs help.
+purpose: To start the day with a shared view and to surface problems.
+how: At the board at a fixed time, the team reviews safety, quality and output, the plan and open issues.
+when: At the start of each shift.
+apply: Fix time and place; Follow a standard agenda; Keep it short; Record actions; Escalate what the team cannot solve
+example: A cell team stands at its board at 7:50 and reviews yesterday's scrap and today's changeovers before starting.
+benefits: Shared awareness and quick response.
+limits: Becomes a talk if not kept tight.
+mistakes: Sitting and long meetings; No actions; Leaders talking
+rel: tier-meetings daily-management-system sqcdme-boards improvement-idea-boards
+ref: mann
+
++ value-stream-manager
+detail: A value stream manager is a person responsible for the whole value stream of a product family, across departments, and for planning and leading its improvement. The role is described by Rother and Shook in Learning to See, because without an owner nobody has the overall view. The person may have no formal authority over every department, but is accountable for the future state plan.
+purpose: To give one person ownership of the flow from supplier to customer.
+how: The manager maps the stream, sets the plan, and leads reviews with the departments.
+when: When improving a product family across functions.
+apply: Define the product family; Appoint the manager; Map the current state; Build the plan; Review monthly
+example: A value stream manager for pump housings reviews the plan with casting, machining and assembly heads each month.
+benefits: A single owner of the whole.
+limits: Authority needs to be agreed.
+mistakes: Naming a manager without authority; Making it part-time with no time
+rel: flow-kaizen value-stream-improvement improvement-governance
+learn: vsm
+ref: rothershook
