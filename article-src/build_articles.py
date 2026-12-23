@@ -9,13 +9,16 @@ Add an article: append to ARTICLES (slug, title, dek, topic, date, minutes, body
 import os, re, sys, importlib.util
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'praisekoobee-github-pages'
-PUBLISH = '--publish' in sys.argv
 SITE = 'https://praisekoobee.com'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 spec = importlib.util.spec_from_file_location('slip', os.path.join(HERE, 'article_slip_back.py'))
 slip = importlib.util.module_from_spec(spec); spec.loader.exec_module(slip)
-ARTICLES = [slip.ARTICLE]
+spec2 = importlib.util.spec_from_file_location('plist', os.path.join(HERE, 'article_project_list.py'))
+plist = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(plist)
+ARTICLES = [slip.ARTICLE, plist.ARTICLE]
+# An article with draft=True is built as a noindex draft with a banner, and is left out of the index and sitemap.
+# Remove draft (or set False) to publish it.
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -123,6 +126,7 @@ def fmt_date(d):
 
 def article_page(a):
     gaps = a['body'].count('class="ar-gap"')
+    PUBLISH = not a.get('draft')
     if PUBLISH and gaps:
         sys.exit('Refusing to publish: %d GAP box(es) left in %s' % (gaps, a['slug']))
     draft = '' if PUBLISH else ('<p class="ar-draft"><b>Draft for review</b>Not published. This page is hidden from search engines until it is published.</p>')
@@ -152,7 +156,7 @@ def article_page(a):
 
 def index_page():
     rows = ''
-    for a in ARTICLES:
+    for a in [x for x in ARTICLES if not x.get('draft')]:
         rows += ('<li><a href="%s"><span class="k">%s</span><div><h3>%s</h3><p>%s</p></div><span class="m">%s &middot; %d min</span></a></li>\n'
                  % (a['path'], a['topic'], a['title'], a['dek'], fmt_date(a['date']), a['minutes']))
     body = f'''<main id="main">
@@ -167,7 +171,7 @@ def index_page():
 </div></section>
 </main>'''
     return HEAD % dict(title='Articles', desc='Longer writing on strategy deployment, sustainment and operational excellence in heavy industry.',
-                       robots='index, follow' if PUBLISH else 'noindex, nofollow', site=SITE, path='/learning-hub/articles/', ogtype='website', extra='', body=body)
+                       robots='index, follow', site=SITE, path='/learning-hub/articles/', ogtype='website', extra='', body=body)
 
 
 def write(p, s):
@@ -179,4 +183,4 @@ write(os.path.join(ROOT, 'article.css'), CSS)
 write(os.path.join(ROOT, 'learning-hub', 'articles', 'index.html'), index_page())
 for a in ARTICLES:
     write(os.path.join(ROOT, a['path'].strip('/'), 'index.html'), article_page(a))
-print('articles written (%s)' % ('PUBLISH' if PUBLISH else 'draft'))
+print('articles written')
