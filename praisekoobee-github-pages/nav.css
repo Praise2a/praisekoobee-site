@@ -93,3 +93,9 @@ footer .fbot a{color:var(--muted)}
 .prose{min-width:0}
 .prose table{display:block;max-width:100%;overflow-x:auto}
 :root[data-theme="light"] .menu{background:#F5F1EA}
+
+/* grids whose minimum column width is wider than a small phone */
+body .jd-cards,body .lb-cards{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+body .lsx-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+body .lt-cols{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+body .lt-cols>*,body .lsx-grid>*,body .jd-cards>*,body .lb-cards>*{min-width:0}
