@@ -1317,7 +1317,7 @@ footer{padding:72px 0 40px}
     var fd = new FormData();
     fd.append('email_address', v);
     fetch('https://app.kit.com/forms/10372818/subscriptions', {method:'POST', mode:'no-cors', body:fd})
-      .then(function(){ msg.textContent = 'Almost done. Check your inbox for a confirmation email from me and click the link in it. Look in spam if it does not arrive.'; form.reset(); })
+      .then(function(){ msg.textContent = 'Almost done. Check your inbox for a confirmation email from me and click the link in it. It comes from brief@praisekoobee.com. If you do not see it within a few minutes, check Spam and Promotions, and move it to your inbox so the Brief reaches you.'; form.reset(); })
       .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
   });
 })();
