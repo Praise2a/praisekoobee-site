@@ -1,0 +1,358 @@
++ production-capacity-analysis
+example: A heat-treatment furnace has 20 hours a day available, 25 minutes per charge and 12 pieces per charge, giving 48 charges and about 576 pieces a day before yield loss.
+benefits: Shows constraints early and what capacity is spare.
+limits: Relies on correct loss figures, and on stable products and mix.
+
++ inventory-replenishment-systems
+example: A maintenance store uses reorder points for motors, two-bin for fasteners, and a card kanban for the line's high-use bearings, each chosen by usage and value.
+benefits: Each item gets the method that suits its usage and cost.
+limits: Several methods need clear rules and regular review of parameters.
+purpose: To choose and run the right way of refilling each item.
+
++ fill-up-system
+detail: In a fill-up system the supplying process makes only enough to bring a supermarket back to its marked level, after the customer process has taken from it. The level is the limit. It is the simplest form of replenishment pull and is usually run with kanban cards or marked shelf positions. The review interval and the level are set from demand and the replenishment lead time.
+example: A shelf of coupling sizes has a marked level for each size, and at each shift change the cell makes only what is missing from each marked level.
+purpose: To keep a supermarket at its stated level and no higher.
+
++ finished-goods-inventory
+detail: Finished goods inventory is completed product held before shipment to the customer. Lean work sizes it to cover the variation in demand and the production lead time, and aims to hold only that. It is often the largest single inventory by value, and it hides problems upstream, since a plant that can always ship from stock has little reason to improve its flow. Levelled production lets it shrink without hurting service.
+example: A fittings plant holds three days of stock for its top 20 items and builds the rest to order, with a limit marked on the shipping rack for each item.
+purpose: To hold only the stock needed to serve the customer between production runs.
+
++ raw-material-inventory
+detail: Raw material inventory is purchased material waiting to enter production. Its level depends on how often suppliers deliver, how reliable they are and how much the use varies. Reducing it means more frequent deliveries, a reliable supplier and levelled use. Large raw stock bought for a price break has to be set against its cost of holding, damage and cash tied up.
+example: A packaging plant used to hold three weeks of film and moved to weekly deliveries with a marked minimum and maximum rack, cutting stock to one week.
+purpose: To keep supply of material to production without too much stock.
+
++ shipping-stock
+detail: Shipping stock is the finished product staged for shipping, in a defined place, until the carrier collects it. It is the last supermarket in the stream. Its size follows the shipping frequency and order sizes, and lanes marked by customer or route make it easy to see what is ready and what is missing.
+example: A dispatch yard has one lane for each daily truck route, each marked with the number of pallets it holds, and loading starts from the lane that is full.
+purpose: To hold completed product ready for the carrier within a limit.
+
++ withdrawal-loop
+detail: A withdrawal loop is the customer side of a replenishment system: a regular route and timing by which a handler collects withdrawal signals from the point of use and brings material back. The loop time sets how often a signal is answered, so it sets the stock needed at the point of use. A short, fixed loop keeps stock small and lets a delay be seen at once.
+example: A handler circulates through four cells every 20 minutes, collecting empty bins and cards, and returns with full bins from the supermarket.
+purpose: To keep a regular, predictable supply to the point of use.
+
++ replenishment-lead-time
+detail: Replenishment lead time is the elapsed time from the moment a replenishment signal is sent until the replacement material is ready at the point of use. It includes waiting for the signal to be collected, the time to make or pick the item, transport and delivery. It sets the quantity that must be held to cover use during the wait, so cutting it cuts stock directly.
+example: A bin of brackets takes four hours from the signal being collected to the full bin returning, and the point of use holds enough to cover about five hours of use.
+purpose: To size the stock in a replenishment loop and to find where time can be cut.
+
++ takt-based-scheduling
+example: A bus line moves one bus every 40 minutes by takt, and the schedule board has a slot for each bus with its model and options.
+benefits: A simple pace to manage to, with quick sight of a miss.
+purpose: To plan work in the rhythm of the customer.
+
++ production-control
+example: A controller sees that one line is behind by two pitches at 10:00, sends two material handlers to help and asks the next shift to be ready for overtime, before the gap grows.
+benefits: Early action on gaps in output.
+limits: Depends on reliable and timely data, and on the authority to move people.
+
++ pitch-board
+detail: A pitch board shows, for each pitch interval, the planned quantity, the actual quantity and the reason for any gap. It is used with a levelling box at the pacemaker and gives the team a short interval to check against, so that a miss is seen in minutes. The recorded reasons are reviewed daily and the most frequent are tackled first.
+example: A board has 16 half-hour cells for the shift, and in each one the team writes the actual output and, if short, a short reason code such as tool, material or quality.
+purpose: To check output against plan every pitch and record why it was missed.
+
++ multimachine-handling
+example: One operator on a lathe cell loads lathe 1, starts it, moves to lathe 2 and then lathe 3, and comes back to unload lathe 1 as it finishes, with walking kept to a few metres.
+purpose: To use the operator's time well while the machines run.
+
++ multiprocess-handling
+detail: In multiprocess handling one operator runs several different steps in sequence, following the product through a line of machines, as in a cell. It supports one-piece flow, because the same person moves the part along, and it allows staffing to change with demand when operators are multi-skilled. It needs a layout in process order and balanced work content.
+example: One operator in a pump shaft cell runs saw, drill and chamfer in order, carrying each shaft along the route, and a second operator can join at higher volume.
+benefits: Flow, flexibility and an operator who sees the whole sequence.
+limits: Needs multi-skilled people and a layout in process order.
+
++ out-of-cycle-work
+detail: Out-of-cycle work is any task that breaks the operator's cycle or takes them away from the station, such as fetching parts, clearing scrap or changing a bin. In standard work it is given to a material handler or team leader so that the operator's cycle repeats at takt. It is counted when staffing is planned, as it is real work that someone must do.
+example: Fetching empty bins from a cell is moved from the operators to a handler on a 20 minute loop, and each operator's cycle becomes a steady 58 seconds.
+purpose: To keep the operator's cycle regular by moving other tasks to support roles.
+
++ design-in-quality
+purpose: To prevent defects by designing quality into the product and process.
+example: A pump housing is changed to have a locating feature that prevents it being assembled in the wrong position, so the error cannot occur on the line.
+
++ breakdown-analysis
+purpose: To cut repeat failures by studying them.
+example: A month of logs on a rolling mill shows drive bearing failures at 38 percent of lost time, leading to a change in the lubrication method.
+benefits: Targets effort at the largest losses and feeds the MTBF and MTTR figures.
+limits: Depends on honest and consistent logging of stops.
+
++ pdsa
+detail: PDSA, Plan-Do-Study-Act, is the form of the improvement cycle that Deming favoured in his later work. The Study step compares the result with the prediction made in the Plan step, and asks what was learned, which is more than checking that a target was met. It is widely used in healthcare improvement, and the steps and use are otherwise the same as PDCA.
+example: A clinic predicts that a new check-in step will cut waiting by five minutes, tests it for a week with one nurse, studies the actual times and adapts the step.
+benefits: Emphasises learning and the use of predictions.
+limits: As with PDCA, it becomes a slogan if each step is not done.
+
++ is-is-not
+example: A defect appears on line 2, second shift, with material lot B, but not on line 1, first shift or lot A, so the team looks at what differs on line 2 at night.
+benefits: Focuses the search for cause on real differences.
+limits: Needs good data on where the problem is not found.
+
++ 5w2h
+benefits: Complete plans that include cost or quantity.
+limits: Describes and plans only and does not find causes.
+example: To replace a worn guide: what is the guide, why it matters, where on the filler, when at Saturday stop, who the maintenance fitter, how by bolted swap, and how much 400 in parts.
+
++ check-sheets
+example: A tally sheet for film jams by shift, cause and day over two weeks shows that most jams occur in the first hour after a roll change.
+
++ stratification
+detail: Stratification means splitting data into groups, such as by shift, machine, supplier, material lot or operator, to see differences that the total hides. It is one of the basic quality tools. The grouping factors must be recorded with the data when it is collected, since they cannot be added afterwards.
+example: Scrap by shift shows the night shift at twice the rate of the day shift, which leads the team to look at the night changeover method.
+benefits: Shows where the problem is concentrated.
+limits: Needs data collected with the grouping factors recorded.
+
++ countermeasure-matrix
+example: Three options for cutting rework are compared on effect, cost, time and risk, and the cheapest option with an acceptable effect is chosen, with an owner and a date.
+benefits: A clear, shared basis for the choice.
+limits: Scores are judgement and can be shaped to favour a choice.
+detail: A countermeasure matrix compares candidate countermeasures against agreed criteria such as effect on the cause, cost, time and risk, and records the chosen ones with owner, date and expected result. The word countermeasure is used at Toyota because an action addresses a cause and may need adjustment, unlike a final fix.
+
++ root-cause-verification
+detail: A cause on a fishbone diagram or a why chain is a hypothesis until it has been tested. Verification may compare data from good and bad conditions, switch the factor on and off, or run a controlled trial. Only verified causes should get a countermeasure. It stops effort and money being spent on a plausible but wrong cause.
+example: Changing the preheat setting on one line makes the weld cracks disappear there and not on the line left unchanged, which confirms the preheat as the cause.
+
++ four-ms
+benefits: A common checklist that covers the main sources of variation.
+limits: The categories overlap and the list does not verify a cause.
+example: A defect study checks operators and training, machine settings and wear, material lots and the work method in turn.
+detail: The four Ms are manpower, machine, material and method. They are used as a checklist to study a process or the possible causes of a problem, and as the branches of a fishbone diagram, sometimes extended with measurement and environment. In the Lean Lexicon, basic stability means that the four Ms are capable, available and flexible.
+
++ flow-kaizen
+detail: Flow kaizen, also called system kaizen, improves the whole flow of material and information from supplier to customer, using the value stream map. It is led by management, since it crosses departments, and it aims at shorter lead time, lower WIP and more reliable delivery. In Rother and Shook's scheme it is the top level, with process kaizen below it.
+purpose: To improve the whole stream, not just single processes.
+example: A plant links casting, machining and assembly with a supermarket and a pacemaker, cutting lead time from 12 days to 5.
+
++ kaizen-newspapers
+benefits: Items are completed and visible to all.
+limits: Needs a reviewer and a regular check.
+
++ improvement-governance
+benefits: Focus on the work that matters and clear closure.
+limits: Can add bureaucracy if the meetings grow.
+example: A plant manager and department heads review one list of twelve projects monthly, and stop two that no longer link to the annual plan.
+
++ lean-coaching
+purpose: To develop people who can solve problems themselves.
+example: A manager meets a supervisor weekly at the line to discuss an A3 on rework, asking only about evidence and the next step, and the supervisor finds the cause herself.
+
++ strategic-alignment
+detail: Strategic alignment means that each level's objectives and actions support the organisation's aims, and that any work seen on the floor can be traced to a priority. Hoshin kanri is one method of doing this. Alignment can be tested by asking a team how its measures link to the plant objectives, and a leader how the project list was chosen.
+example: Each area board shows which plant objective its top measure supports, and an improvement project is accepted only if it links to one of them.
+benefits: Focus and less wasted effort.
+limits: Can become rigid if the plan is never revisited.
+
++ management-by-means
+example: A leader finds that a missed output target came from a skipped setup check, and works on the check method with the team before asking for a recovery plan.
+benefits: Learning from gaps and not pressure on people.
+limits: Needs good knowledge of the process by the leader.
+
++ throughput
+purpose: To measure how many good units a process completes in a period.
+example: A pipe mill's finishing line accepted 1,920 pipes over two 8-hour shifts, which is 120 pipes per hour.
+
++ rework-rate
+purpose: To show the share of work done twice.
+
++ supermarket-replenishment
+example: A handler collects cards every hour and refills the shelves from the machining cell, and shortages are written on a board by the cell leader.
+benefits: A predictable refill with a visible stock limit.
+limits: Depends on discipline to keep the route and the levels.
+
++ material-handling-optimization
+example: Moving a staging area next to the line cuts two forklift moves per pallet and about 60 metres of travel per load.
+benefits: Less travel, damage and handling cost.
+limits: Layout changes cost money and time.
+
++ a3-management
+detail: A3 management uses the A3 report as the standard way managers and staff think and talk about problems, proposals and plans. Each A3 tells the story on one sheet, from background to follow-up, and the manager coaches the thinking rather than the format. Over time the reports build a record of what was tried and learned, and a common way of reasoning across levels.
+example: A department head and a supervisor review the supervisor's A3 on changeover each fortnight at the line, and the page changes as the data and the plan develop.
+benefits: A shared logic and development of the authors.
+limits: Needs coaching skill and time from managers.
+
++ rapid-learning-cycles
+detail: Rapid learning cycles are short build-test-learn loops used to cut uncertainty early. Each cycle asks a specific question, builds the cheapest test that can answer it, runs the test and records what was learned. In product development they replace long plans with fast experiments, and in improvement work they match the PDCA cycle at a small scale.
+example: A design team tests three bracket shapes on a rig over three days to learn which one cracks first, and uses the result in the next design review.
+benefits: Early learning at low cost.
+limits: Needs a short feedback loop and discipline to record learning.
+
++ design-for-flow
+detail: Design for flow means designing products and processes so that they can be made in continuous flow, with little changeover and low variation between variants. It includes grouping variants into families, using common parts and fixtures, matching the work content between variants, and checking the changeover during design. Many flow problems in production begin in design choices made years before.
+example: A pump family is redesigned so that three sizes use the same mounting pattern and the same fixture, which removes a changeover from the assembly cell.
+benefits: Short lead time and flexibility at low cost.
+limits: Needs manufacturing involved from the start of design.
+
++ lean-automation
+detail: Lean automation means automation that is simple, right-sized and built on a stable process. It supports people and flow, for example by moving a heavy part or detecting a fault, and does not replace judgement. It follows the order stabilise first, then automate, and prefers low-cost devices, such as simple sensors and mechanical feeders, to complex systems, with a manual fallback.
+example: A cell adds a pneumatic pusher to move finished parts onto a roller track and a sensor to stop the machine on a missing part, after the manual process is stable.
+benefits: Lower cost, easier maintenance and quick change.
+limits: Not suited to every task, and it needs a stable process first.
+
++ chaku-chaku
+detail: Chaku-chaku, roughly load-load, is a cell design in which the operator loads one machine after another while each machine runs and unloads itself at the end of the cycle. The operator walks a fixed route and does only the loading and any quick check, with no waiting. It needs machines fitted with automatic ejection and stopping, and cycle times that match.
+example: In a small-parts cell, one operator loads five machines in turn along a short U-shaped route, and each machine ejects the part and stops at the end of its cycle.
+
++ karakuri
+detail: Karakuri kaizen uses simple mechanisms such as gravity, springs, counterweights and levers to do work like feeding, moving or tilting parts without powered equipment. The name comes from karakuri, a Japanese word for a mechanical device or trick. The devices cost little, are easy to maintain and are often built by the workers using the process, and they suit light and simple repeated tasks.
+example: A gravity-fed chute with a spring stop presents the next bracket to the operator's hand at a fixed point, which removes a reach and a bend from each cycle.
+limits: Only suits light, simple tasks, and safety must be checked.
+
++ right-sized-equipment
+detail: Right-sized equipment is sized to fit the flow: small enough to sit in a cell and run at takt, with short changeovers, and not the largest machine that capacity per unit price might favour. It can be added or removed in small steps as volume changes. It is the alternative to monument equipment that forces batching and long queues.
+example: Two small furnaces are placed in product cells instead of one large shared furnace, and each runs small loads at the pace of its cell.
+benefits: Flow, flexibility and lower investment per step.
+limits: Cost per unit of capacity can be higher for smaller machines.
+
++ low-cost-intelligent-automation
+detail: Low-cost intelligent automation adds basic judgement to equipment with simple sensors, fixtures and controls, so that it can detect a condition and stop or signal. Examples are a sensor that checks a part is present, a limit switch that confirms a clamp is closed and a counter that stops a machine at a set number. It costs a small fraction of full automation and supports jidoka and error proofing.
+example: A drilling machine gets a sensor that stops the cycle if the part is not seated, which costs a few hundred and removes a damaged-part defect.
+benefits: Quality and safety protection at low cost.
+limits: Sensors need checking and a clear response to each stop.
+
++ flexible-manpower
+detail: Flexible manpower, or shojinka in Japanese usage, is the ability to change the number of operators in a line or cell to match demand while the work stays balanced. It needs standard work for each staffing level, multi-skilled operators and a layout that lets people move easily. It makes labour cost follow volume and avoids idle people when demand is low.
+example: A cell is designed for two, three or four operators, with a standard work sheet for each, and moves between them as demand changes through the quarter.
+benefits: Staffing that follows demand with little cost.
+limits: Needs a trained, flexible workforce and balanced work at each level.
+
++ multi-skilled-operator-development
+detail: Developing multi-skilled operators means training people to do several jobs and tracking the skills in a matrix, so staffing can flex and absences are covered. The matrix shows who can do each job at what level, and sets targets for the gaps. Training uses a structured method such as TWI Job Instruction, with practice time.
+example: A skills matrix for a ten-person cell shows that only two can run the final test, and a plan trains three more over a quarter.
+benefits: Flexibility, cover for absence and development of people.
+limits: Takes time for training and practice.
+
++ digital-lean-management
+purpose: To support lean routines with timely data and shared access.
+
++ lean-portfolio-management
+detail: Lean portfolio management manages the set of improvement and development projects as a whole: choosing them against strategy and capacity, limiting how many run at once, funding them and reviewing results. A limit on work in progress applies to projects as it does to parts. It parallels hoshin kanri and keeps scarce people on the work that matters most.
+example: A plant limits itself to six active improvement projects, each tied to a plant objective, and stops one that no longer links when a new priority appears.
+
++ continuous-improvement-management-systems
+detail: A continuous improvement management system is the set of routines, roles, boards and reviews by which an organisation directs and sustains improvement. It links daily management, improvement projects, governance and training, so that effort is not scattered. Names and forms differ by company, and the test of the system is whether improvement continues when individual champions leave.
+example: A plant links its area boards, monthly project review, annual plan and coach training under one owner, with a single list of projects and one review calendar.
+
++ basic-stability
+detail: Basic stability means that manpower, machines, materials and methods, the four Ms, are capable, available and flexible enough that improvements can happen and last. A line that breaks down every shift or runs on shifting methods cannot hold a pull system or a level schedule. Stability work, such as maintenance, standard work and supplier reliability, comes before or alongside flow and pull.
+example: Before starting a pull system, a plant fixes the most frequent breakdowns on a press, writes standard work for the two main jobs and sets up a reliable supply of the key steel coil.
+benefits: Gives the base for flow, pull and levelling.
+limits: Takes time and must be maintained.
+
++ capital-linearity
+detail: Capital linearity means buying equipment so that capacity can be added or removed in small steps, keeping capital per unit about constant as volume changes. It avoids large capital steps that are underused when demand is low. It goes with right-sized equipment and layouts that allow another machine to be added.
+example: A plant buys a small welding cell for each 50,000 units of annual demand, and adds a second as volume grows, rather than one large cell with twice the needed capacity.
+benefits: Capital follows demand.
+limits: Needs small affordable machines and space to add them.
+
++ greenfield
+detail: A greenfield is a new site or plant built from scratch, with no existing buildings, layout or habits to work around. It offers the chance to design the flow, supply and building together, but also the risk of building to assumptions about demand that change. Lean practice is to design the flow first, then the building around it, and to plan for growth.
+example: A company building a new plant designs product cells and supply routes with cardboard mock-ups before choosing the building size.
+
++ brownfield
+detail: A brownfield is an existing site, with buildings, equipment and routines in place, that is changed rather than built new. The work is to improve flow step by step while production continues, and constraints such as column positions, utilities and shared equipment shape the options. It is the usual case for lean improvement.
+example: A plant moves one product family into a cell over a weekend, keeping the rest of the layout untouched, and then moves the next family a month later.
+benefits: Lower cost and less risk than a new build.
+limits: Existing buildings limit the design.
+
++ hanedashi
+detail: Hanedashi is a device that ejects the finished part from a machine automatically at the end of the cycle. It frees the operator from waiting to unload, and allows the operator to move to the next machine. It is used with auto-stop in chaku-chaku and multi-machine cells. The device must not damage the part and should stop the machine if it fails to eject.
+example: A pneumatic pusher lifts the finished casting out of a milling fixture at the end of each cycle and slides it onto a short chute.
+
++ labor-linearity
+detail: Labour linearity means manning a process, usually a cell, so that the number of operators rises and falls with volume while labour per unit stays about level. It needs a cell designed for several staffing levels, standard work for each, and multi-skilled operators. It avoids the loss of efficiency when a fixed crew is kept at low volume.
+example: A cell makes 400 units a shift with two operators and 600 with three, with the same labour per unit, using standard work sheets for each crew size.
+
++ 3p
+detail: The Production Preparation Process, or 3P, designs a production process from scratch by exploring several options with cardboard mock-ups, using a cross-functional team that includes operators. The team builds models of different processes and layouts, simulates the work, evaluates them against takt, cost and quality, and chooses and details the best. It was developed at Toyota and is used for new products and new plants.
+example: A team building a new assembly line makes three full-size cardboard layouts, has operators act out the work in each, and picks the one with the shortest walking and best quality access.
+benefits: Better designs, found early, with wide involvement.
+limits: Needs time, space and a skilled facilitator.
+
++ concept-paper
+detail: A concept paper is a short document, written by the chief engineer, that states the product concept, the customer, key targets and the approach. It is the team's reference for decisions throughout development. The Lean Enterprise Institute describes it as a way to align a development team. It is brief, and is written after study of customers at the gemba.
+example: A chief engineer writes a five-page concept for a new pump, listing the customer, the target cost, efficiency and size, and the main design choices, and the team uses it to settle disputes.
+
++ concurrent-continuous-flow
+detail: This phrase is used loosely for flow in product development: letting tasks overlap and move in small batches through the team, instead of large phases handed from one function to the next. Authors define it differently, so the description here is general, and the source in use should be checked.
+example: A design team releases preliminary dimensions in weekly batches to tooling, who start work early, instead of waiting for a full release at the end of the design phase.
+
++ customer-gemba
+detail: Customer gemba means visiting the place where the customer uses the product to understand real needs, instead of relying only on surveys. Engineers observe how the product is installed, used and maintained, and note problems the customer may not report. The findings go into the concept paper and design targets.
+example: Engineers watch operators in a customer plant clean a filter and find that the cover takes too long to remove, which leads to a quick-release design.
+
++ decision-flow
+detail: A decision flow is a map of the key decisions in a process, showing who makes each one, what information is needed and when. It is used in development and management work to find where decisions wait, and where information arrives too late. The term is not defined in the Lean Lexicon, and the description here is general.
+example: A team maps the ten main decisions in launching a product, and finds that the tooling release waits two weeks for a cost sign-off that could be given earlier.
+
++ study-phase-kentou
+detail: The study phase is an early part of product development in which the team explores options and builds knowledge before a design is chosen. The Japanese word kentou means study or examination, and its kanji are not confirmed here and are left out. The aim is to decide with knowledge and not by early commitment to one concept.
+example: A team spends six weeks testing three actuator concepts on a rig before deciding which to design in detail.
+
++ towering-technical-competencies
+detail: Towering technical competence means deep technical skill in engineers, built over many years of assignments and coaching. Morgan and Liker describe it as part of Toyota's product development system, where chief engineers and managers are expected to be technical leaders. It supports sound decisions and the respect of the team.
+example: A senior engineer reviews a casting design and spots a feeding problem from experience, saving a tooling change after the first trial.
+benefits: Better decisions and credibility with teams.
+limits: Takes many years to build.
+
++ resident-engineer
+detail: A resident engineer is an engineer from the development team who is placed at a production plant or supplier for a period to solve problems and carry knowledge both ways. The engineer sees the actual process, helps with launch problems and brings the lessons back to design. It shortens the loop between design and production.
+example: A design engineer spends the first six weeks of a new product launch at the plant, solving fit problems with the assembly team and noting design changes for the next version.
+
++ lean-consumption
+detail: Lean consumption applies lean thinking to the customer's side: making it easy for customers to get what they need, with little time and effort. Womack and Jones set it out in Lean Solutions, looking at the whole of the customer's process of finding, ordering, receiving, installing and using. The aim is to provide exactly what is wanted, when and where it is wanted.
+benefits: Better customer experience and less wasted customer time.
+limits: Needs change at the provider as well as the customer.
+
++ lean-provision
+detail: Lean provision is the provider's side of lean consumption: delivering a product or service to meet the customer's need as it arises, with little waste. It means shaping the provider's processes around the customer's time and effort. Womack and Jones paired the two ideas in Lean Solutions.
+example: A parts supplier delivers repair kits directly to the customer's line at the time of a planned repair, instead of shipping them to a store.
+benefits: Better service at lower cost.
+limits: Depends on knowing how the customer uses the product.
+
++ perfection
+detail: Perfection is the fifth lean principle in the work of Womack and Jones: the continual drive toward an ideal in which value flows without waste. It is a direction, not an end state, and it is the aim of the other four principles. In practice it means that after each improvement the process is examined again for the next level of waste.
+example: After a cell reaches one-piece flow, the team looks at the remaining walking and waiting, and sets a new target for the next quarter.
+benefits: A long-term direction.
+limits: Never reached, which can discourage if it is treated as a target number.
+
++ value-stream-improvement
+benefits: A path from the map to the change, with ownership.
+limits: Needs a manager's regular time.
+
++ lean-startup
+purpose: To learn quickly what customers want before investing heavily.
+example: A firm tests a customer ordering portal with ten customers using a simple form and a spreadsheet before building a full system.
+
++ lean-thinking
+purpose: To give a general set of principles for removing waste.
+example: A repair centre defines value as a fast, right repair, maps the flow of a unit, removes waits, and moves to pull for parts.
+
++ lean-product-launch
+example: Three trial builds of a new pump with the production crew each end with a problem list that is closed before the next build.
+purpose: To start production smoothly and to learn fast from early builds.
+
++ qfd
+benefits: A traceable link from customer need to design.
+limits: Can become bulky and subjective if the customer data is weak.
+
++ knowledge-reuse
+benefits: Fewer repeated errors and faster starts.
+limits: Knowledge goes out of date and must be maintained.
+purpose: To avoid solving the same problem twice.
+
++ rapid-prototyping
+purpose: To learn from early physical or digital tests.
+
++ trade-off-curves
+benefits: Fast, data-based design choices.
+limits: Valid only in the tested range, and the test conditions must be kept with the curve.
+
++ lean-transformation-roadmap
+benefits: A shared plan and expectations.
+limits: Plans change with learning and need regular revision.
+
++ customer-gemba
+benefits: Real needs found and fewer assumptions.
+limits: The number of visits is limited.
