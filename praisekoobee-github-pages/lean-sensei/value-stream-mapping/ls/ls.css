@@ -286,3 +286,4 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .fig .vm-map{width:auto;max-width:none;min-width:0;background:#FFFCF7}.fig:has(.vm-map){overflow-x:auto}
 .vm-mapbox .vm-zoom{background:#EAE2D6;color:#29241F;border:1px solid #8A7757;border-radius:3px;padding:6px 12px;font-size:12px}.vm-mapbox .vm-zoom:hover{background:#DDD0BB}
 .fig:has(.vm-map)::before{content:"Scroll sideways to see the whole map.";display:block;font-size:.78rem;color:var(--muted);margin:0 0 6px;padding:8px 14px 0}
+.vm-f3-chart{margin:8px 0}

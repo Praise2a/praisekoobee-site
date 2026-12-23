@@ -234,3 +234,4 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .sw-ch-line span{position:absolute;top:-20px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;font-weight:700;background:#1d2023;padding:0 4px}
 .sw-ch-takt span{color:#ff9a78}.sw-ch-now span{color:#fff;top:-20px}
 @media (max-width:640px){.sw-ch-ov{left:92px}.sw-ch-plot{padding-left:92px}.sw-ch-name{left:-92px;width:86px;font-size:.7rem}.sw-ch-blk{font-size:.66rem}}
+.sw-f3 .sw-ch-blk em,.sw-f3 .sw-ch-blk u{color:#0b0b0b!important}

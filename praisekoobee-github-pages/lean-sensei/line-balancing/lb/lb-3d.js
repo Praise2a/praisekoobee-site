@@ -18,6 +18,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of an assembly line with a stack of task blocks behind each station. The figures beside it list the same loads.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
+  kit.caption(host, { text: "Blocks are tasks stacked on their station, and a block's height is its time. Click a block, then a station, to move it. Below, the line runs on your layout: work queues in front of the slowest station.", key: [["#ff3b2f", "red cap: station is over the target cycle"], ["#d9a441", "task block"], ["#ffe28a", "selected task"], ["#e0b25a", "work waiting at a station"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   let model = null, N = 0, x0 = 0, hallInfo = null, lamps = [], labels = [], tools = [], blocks = [], selMat = null, trace = null, tNow = 0, flowFx = null, pickFn = null, t = 0, tray = null;
   const MAXI = 600;
@@ -152,7 +153,7 @@ function create(host, opts) {
       if (name === "line") S.camera([cx - w * 0.3, 4.5, 10], [cx + w * 0.1, 1.2, 0]);
       else if (name === "bars") S.camera([cx, 5, -1], [cx, 2.5, BAR_Z]);
       else if (name === "top") S.camera([cx, Math.max(30, w * 0.9), 0.01], [cx, 0, -4]);
-      else S.camera([cx - 2, 10 + w * 0.42, 13 + w * 0.6], [cx - 3, 1.2, -4]);
+      else S.camera([cx - 1, 8 + w * 0.3, 12 + w * 0.5], [cx - 1, 1.5, -3]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }, _pick(id) { if (pickFn) pickFn(id); }
   };

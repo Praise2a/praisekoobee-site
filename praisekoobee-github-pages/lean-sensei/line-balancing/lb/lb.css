@@ -186,3 +186,4 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .lb-k{background:#211f1d;border:1px solid #38332f;padding:8px 10px;display:flex;flex-direction:column;gap:2px;color:#f2ede6}.lb-k span{font-size:.74rem;color:#a9a196;text-transform:uppercase;letter-spacing:.04em}.lb-k b{font-size:1rem}
 .lb-l3-fb{min-height:1.4em;margin:6px 0}
 @media (max-width:560px){.lb-l3-view{aspect-ratio:4/3;min-height:240px}}
+.lb-l3-chart{margin:8px 0}

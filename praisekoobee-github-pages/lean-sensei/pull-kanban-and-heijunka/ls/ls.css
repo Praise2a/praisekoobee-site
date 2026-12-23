@@ -284,3 +284,21 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .pk-fb{min-height:1.4em;font-size:.92rem;margin:6px 0}
 .pk-cap{font-size:.82rem;color:#a9a196}
 @media (max-width:560px){.pk-view{aspect-ratio:4/3;min-height:240px}.pk-clock{margin-left:0;width:100%}}
+.pk-chart{margin:8px 0}
+/* Kanban signals tab */
+.pk-sigpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:6px;margin:0 0 12px}
+.pk-sigpick button{background:#24211f;color:#f2ede6;border:1px solid #4a443f;padding:6px 9px;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:52px}
+.pk-sigpick button b{font-size:.9rem}.pk-sigpick button span{font-size:.76rem;color:#b9b09f}
+.pk-sigpick button:hover{border-color:var(--accent-2,#E0C786)}
+.pk-sigpick button[aria-pressed="true"]{background:#c9a961;color:#1a1917;border-color:#c9a961}.pk-sigpick button[aria-pressed="true"] span{color:#3b3426}
+.pk-siginfo{background:#211f1d;border:1px solid #38332f;padding:10px 14px;margin:0 0 12px;color:#f2ede6}
+.pk-siginfo h4{margin:0 0 6px;font-size:1.02rem}.pk-siginfo dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 14px;margin:0;font-size:.88rem}
+.pk-siginfo dt{color:#e0c786;font-weight:600}.pk-siginfo dd{margin:0}
+.pk-sizing{font-size:.84rem;color:#d9cfb9;margin:8px 0 0;border-top:1px solid #38332f;padding-top:8px}
+.pk-ctl .pk-break[aria-pressed="true"]{background:#9b3a2b;color:#fff;border-color:#c85a49;font-weight:600}
+.pk-cmp{margin:8px 0}
+@media (max-width:620px){.pk-siginfo dl{grid-template-columns:1fr}.pk-siginfo dt{margin-top:4px}}
+/* readable on both looks: the tiles stay dark panels, the text around them follows the page */
+.pk-k b{color:#f2ede6}
+[data-theme="light"] .pk-clock{color:#4f4638}
+[data-theme="light"] .pk-note,[data-theme="light"] .pk-cap{color:#5a5142}

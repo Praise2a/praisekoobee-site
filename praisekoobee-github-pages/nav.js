@@ -1,0 +1,90 @@
+/* Shared navigation behaviour: dropdowns (mouse, touch, keyboard), phone menu, current-page marker.
+   Loaded on every page after the markup written by nav-src/build_nav.py. */
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  var path = location.pathname.replace(/index\.html$/, '');
+
+  /* Mark the section the visitor is in. */
+  var SECTIONS = [
+    ['method', /^\/frameworks\//],
+    ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library)\//],
+    ['advisory', /^\/advisory\//]
+  ];
+  var cur = '';
+  SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
+  nav.querySelectorAll('a.link[data-sec]').forEach(function (a) {
+    a.classList.toggle('on', a.getAttribute('data-sec') === cur);
+  });
+
+  /* Pages that carry their own contact form keep the visitor there. */
+  var local = document.getElementById('contact') && document.getElementById('enquireform') ? '#contact'
+            : document.getElementById('enquire') ? '#enquire' : '';
+  if (local) document.querySelectorAll('a[data-contact]').forEach(function (a) { a.setAttribute('href', local); });
+
+  /* Desktop dropdowns */
+  var items = Array.prototype.slice.call(nav.querySelectorAll('li.has-drop'));
+  function place(li) {
+    var d = li.querySelector('.drop'); if (!d) return;
+    d.style.transform = '';
+    var shown = d.style.display; d.style.display = 'block';
+    var r = d.getBoundingClientRect(), vw = document.documentElement.clientWidth, shift = 0;
+    if (r.right > vw - 16) shift = vw - 16 - r.right;
+    if (r.left + shift < 16) shift = 16 - r.left;
+    d.style.display = shown;
+    if (shift) d.style.transform = 'translateX(' + Math.round(shift) + 'px)';
+  }
+  function setDrop(li, open) {
+    var c = li.querySelector('.caret');
+    if (open) { items.forEach(function (o) { if (o !== li) setDrop(o, false); }); place(li); }
+    li.classList.toggle('open', open);
+    if (c) c.setAttribute('aria-expanded', String(open));
+  }
+  items.forEach(function (li) {
+    var c = li.querySelector('.caret');
+    c.addEventListener('click', function (e) { e.stopPropagation(); setDrop(li, !li.classList.contains('open')); });
+    li.addEventListener('mouseenter', function () { place(li); });
+    li.addEventListener('mouseleave', function () { li.classList.remove('shut'); });
+    li.querySelector('.drop').addEventListener('click', function (e) {
+      if (e.target.closest('a')) { setDrop(li, false); li.classList.add('shut'); }
+    });
+    /* Arrow keys move through the links of an open panel. */
+    li.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var links = Array.prototype.slice.call(li.querySelectorAll('.drop a'));
+      if (!links.length) return;
+      var i = links.indexOf(document.activeElement);
+      if (e.target === c && e.key === 'ArrowDown') { setDrop(li, true); links[0].focus(); e.preventDefault(); return; }
+      if (i < 0) return;
+      e.preventDefault();
+      var n = e.key === 'ArrowDown' ? Math.min(links.length - 1, i + 1) : Math.max(0, i - 1);
+      links[n].focus();
+    });
+  });
+  document.addEventListener('click', function (e) { items.forEach(function (li) { if (!li.contains(e.target)) setDrop(li, false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    items.forEach(function (li) {
+      if (li.classList.contains('open')) { setDrop(li, false); var c = li.querySelector('.caret'); if (c) c.focus(); }
+    });
+  });
+
+  /* Phone menu */
+  var toggle = document.getElementById('navtoggle');
+  var menu = document.getElementById('menu');
+  if (!toggle || !menu) return;
+  function setMenu(open) {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('locked', open);
+  }
+  toggle.addEventListener('click', function () { setMenu(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  Array.prototype.forEach.call(menu.querySelectorAll('.msubt'), function (b) {
+    var t = document.getElementById(b.getAttribute('aria-controls'));
+    if (t) b.addEventListener('click', function () { var o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1040 && !menu.hidden) setMenu(false); });
+})();

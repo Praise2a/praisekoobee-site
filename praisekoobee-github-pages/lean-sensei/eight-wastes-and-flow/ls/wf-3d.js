@@ -14,6 +14,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a pipe bay: joints waiting in front of one inspection booth. The figures beside it list the same state.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
+  kit.caption(host, { text: "Each block is a pipe joint waiting in the bay; the oldest are nearest the inspection booth. Colour is how long the joint has waited. The chart above the scene counts the joints waiting, hour by hour.", key: [[0x7fb4d8, "under 2 hours"], [0xd9c24a, "2 to 8 hours"], [0xe0832a, "8 to 16 hours"], [0xd23a2e, "16 hours or more"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D(), col = new THREE.Color();
   let sim = null, t = 0, flights = [], prev = null, lamp = null, labs = {}, moverI = null, finished = 0, view;
   const joints = (() => { const g = new THREE.CylinderGeometry(0.22, 0.22, 3.0, 12); g.rotateZ(Math.PI / 2); return new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.6 }), MAXI); })();
@@ -83,7 +84,7 @@ function create(host, opts) {
       else if (name === "booth") S.camera([8, 5.5, 10], [15, 1.4, 0]);
       else if (name === "release") S.camera([-14, 6, -1], [-18, 1, -8]);
       else if (name === "top") S.camera([0, 60, 0.01], [0, 0, -1]);
-      else S.camera([-4, 25, 36], [2, 0, -1]);
+      else S.camera([-3, 19, 29], [2, 0, -1]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }
   };

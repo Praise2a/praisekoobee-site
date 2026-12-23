@@ -12,6 +12,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a workstation. Tools sit where the simulator has put them. An operator walks out to fetch each tool and searches for it as long as the model says. The plan and the figures beside it list the same arrangement." });
   if (!S) return null;
+  kit.caption(host, { text: "One workstation seen from the operator's side. Each item sits where the learner put it. The operator walks to fetch each tool and searches as long as the model says. The bubble over the operator names what is being fetched.", key: [["#4aa3ff", "item needed"], ["#8c8f94", "not needed: still in the way"], ["#c9a24b", "tagged to relocate"], ["#d98a2a", "damaged"], ["#d0402f", "flammable"], ["#e0b020", "marked place"]] });
   const { statics, dyn, M } = S;
   let Dd = null, Ff = null, env = null, st = null, builtFor = "", items = {}, op = null, bub = null, focusId = null, t = 0, ring = null, ringOn = false, cache = {}, pend = null;
   const geo = (w, h, d) => { const k = w + "|" + h + "|" + d; return cache[k] || (cache[k] = new THREE.BoxGeometry(w, h, d)); };
@@ -76,7 +77,7 @@ function create(host, opts) {
       ring.visible = ringOn; if (ringOn) ring.scale.setScalar(1 + 0.12 * Math.sin(t * 6));
       S.draw();
     },
-    camera(name) { if (name === "bench") S.camera([-1.5, 4.4, 7.4], [0.4, 0.8, 0.2]); else if (name === "storage") S.camera([-3.2, 4.2, 5.6], [-1.6, 1.0, -1.6]); else if (name === "top") S.camera([0, 13, 0.01], [0, 0, 0.2]); else S.camera([1.5, 7.2, 12.5], [0, 0.6, 0.0]); },
+    camera(name) { if (name === "bench") S.camera([-1.5, 4.4, 7.4], [0.4, 0.8, 0.2]); else if (name === "storage") S.camera([-3.2, 4.2, 5.6], [-1.6, 1.0, -1.6]); else if (name === "top") S.camera([0, 13, 0.01], [0, 0, 0.2]); else S.camera([1.2, 6.0, 10], [0, 0.6, 0.0]); },
     nudge: S.nudge, dispose() { S.dispose(); }
   };
   return view;

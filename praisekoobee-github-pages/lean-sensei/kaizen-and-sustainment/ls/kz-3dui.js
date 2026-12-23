@@ -23,6 +23,8 @@
     function q() { $('.kz-f3-q').textContent = ui.B ? 'Compare the two runs. Which shift moved most, and which one still slipped?' : ui.A ? 'Add one control and watch again. Which shift will it help most?' : 'Before you run it: the event cut the changeover from ' + nums().b + ' to ' + nums().a + ' minutes. With nothing done to sustain it, where will the cell mean be after 26 weeks?'; }
     function mk() { if (view || failed || !host.isConnected) return; if (!g.KZ3D) { g.addEventListener('kz3d-ready', mk, { once: true }); return; }
       view = g.KZ3D.create($('.kz-f3-view'), {}); if (!view) { failed = true; $('.kz-f3-view').hidden = true; root.querySelector('[role=group]').hidden = true; $('.kz-f3-fb').textContent = '3D is not available in this browser. The results below still use the same model.'; } }
+    var restSig = '', restN = 0;
+    function rest() { if (!view || play) return; var n = nums(), sg = JSON.stringify(n); if (sg === restSig) return; restSig = sg; var f = []; for (var k = 0; k < 27; k++) f.push(n.a), 0; var fr = { ok: true, series: { A: f.slice(), B: f.slice(), C: f.slice(), cell: f.slice() } }; view.setRun(fr, n.b, n.a); view.at(0.7); }
     function run(which) {
       var n = nums(), r = which === 'B' ? runModel(ctrlFor(ui.fix)) : runModel({});
       if (!r.ok) { $('.kz-f3-fb').textContent = r.errors[0]; return; }
@@ -47,7 +49,7 @@
         hlines: [{ y: n.b, label: 'Old method ' + n.b + ' min', color: '#ff7a5c' }, { y: n.a, label: 'After the event ' + n.a + ' min', color: '#3ddc6a' }] }); }
     function frame(ts) { raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; } var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
       if (play && !play.done) { play.w += dt / ui.speed; if (play.w >= 27) { play.w = 26.99; play.done = true; finish(play); } $('.kz-f3-clock').textContent = 'Week ' + Math.floor(play.w) + ' of 26'; }
-      if (play && Math.floor(play.w) !== lastWk) { lastWk = Math.floor(play.w); chart(play.w); } if (view) { if (play) view.at(play.w); view.render(dt); } raf = g.requestAnimationFrame(frame); }
+      if (play && Math.floor(play.w) !== lastWk) { lastWk = Math.floor(play.w); chart(play.w); } if (view) { if (play) view.at(play.w); else if (++restN % 45 === 1) rest(); view.render(dt); } raf = g.requestAnimationFrame(frame); }
     root.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.getAttribute('data-c'), n = b.getAttribute('data-n'), a = b.getAttribute('data-a');
       if (c && view) view.camera(c); else if (n && view) view.nudge(n === 'l' ? 0.25 : -0.25); else if (a === 'runA') run('A'); else if (a === 'runB') run('B'); });
     function onSet(e) { var k = e.target.getAttribute && e.target.getAttribute('data-s'); if (!k) return; ui[k] = (k === 'speed') ? Number(e.target.value) : e.target.value; }

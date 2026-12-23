@@ -1,5 +1,6 @@
 /* Lean Factory Floor v2: a large 3D plant. three.js (MIT, vendored). Every model, texture and layout here is built for this page from basic shapes. */
 import * as THREE from "three";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -359,9 +360,9 @@ LF.View = function (canvas, stage) {
   /* ---- sizing, presets, adaptive quality ---- */
   function resize() {
     W = stage.clientWidth || 1000; H = stage.clientHeight || Math.round(W * 0.5625); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%";
-    camera.aspect = W / H; camera.fov = W / H < 1 ? 60 : 36; camera.updateProjectionMatrix();
+    camera.aspect = W / H; camera.fov = W / H < 1 ? 60 : 36; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H);
   }
-  resize();
+  resize(); watchPanels(stage, resize);
   let tween = null;
   function goto(name) { const p = PRESETS[name]; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
   let lastFilled = 0, lastMissed = 0, clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, pickT = 0;

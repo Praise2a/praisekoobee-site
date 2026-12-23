@@ -1,5 +1,6 @@
 /* One-piece flow vs batch: the 3D hall. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
 import * as THREE from "three";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -244,8 +245,8 @@ OFV.create = function (canvas, stage, labelRoot) {
   function place(el, x, y, z) { v3.set(x, y, z).project(camera); if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.15 || Math.abs(v3.y) > 1.15) { el.style.visibility = "hidden"; return; } el.style.visibility = "visible"; el.style.transform = "translate(" + ((v3.x * 0.5 + 0.5) * W).toFixed(1) + "px," + ((-v3.y * 0.5 + 0.5) * H).toFixed(1) + "px) translate(-50%,-100%)"; }
   function setTag(el, txt, cls) { if (el._t !== txt || el._c !== cls) { el.textContent = txt; el.className = "lf-lbl lf-tag " + cls; el._t = txt; el._c = cls; } }
 
-  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 36; camera.updateProjectionMatrix(); }
-  resize(); if (camera.aspect < 1) { camera.position.set(26, 58, 36); controls.target.set(26, 0, 0); }
+  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 36; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H); }
+  resize(); watchPanels(stage, resize); if (camera.aspect < 1) { camera.position.set(26, 58, 36); controls.target.set(26, 0, 0); }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   let tween = null;
   function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [26, 58, 36], t: [26, 0, 0] }; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }

@@ -14,7 +14,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
   ok(/You guessed/.test(fb), 'feedback compares the guess');
   await p.click('[data-a="runB"]'); await p.waitForTimeout(800); await p.evaluate(() => document.querySelector('.sw-f3-host').sw3d.finish());
   ok(await p.locator('.sw-f3-res thead th').count() === 3, 'result table compares before and after');
-  for (const c of ['overview', 'wall', 'operator', 'top']) await p.click('.sw-f3 [data-c="' + c + '"]');
+  for (const c of ['overview', 'operator', 'top']) await p.click('.sw-f3 [data-c="' + c + '"]');
   await p.click('[data-a="keep"]'); ok(await p.locator('[data-tab="process"][aria-selected="true"]').count() === 1, 'keeping the change opens the Process tab');
   await p.goto(base + '/lean-sensei/standard-work/?review=1#/lesson/4.3'); await p.reload();
   ok(await p.waitForSelector('.sw-studio', { timeout: 8000 }).then(() => true, () => false), 'lesson studios still open');

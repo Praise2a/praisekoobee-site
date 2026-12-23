@@ -21,10 +21,13 @@
       res = { thr: r.throughput, util: r.utilization, times: times, act: act, maxT: maxT, end: D[JOBS - 1][times.length - 1] };
       tNow = 0; ui.finished = false;
     }
+    function chart() { var el = root && root.querySelector('.lb-l3-chart'); if (!el || !g.LS3D || !model) return; var mx = model.cycle || 1;
+      var bars = model.stations.map(function (s) { mx = Math.max(mx, s.load); return { label: 'Station ' + s.no, value: s.load, color: s.load > model.cycle + 1e-9 ? '#ff6b5b' : '#e0b25a', text: r2(s.load) + ' ' + model.unit }; });
+      g.LS3D.barChart(el, { title: 'Work content per station against the target cycle (' + model.unit + ')', unit: model.unit, max: mx * 1.1, bars: bars, lines: [{ value: model.cycle, label: 'Target cycle ' + model.cycle + ' ' + model.unit, color: '#ffffff' }] }); }
     function sigOf() { return JSON.stringify([model.stations.map(function (s) { return s.load; }), model.cycle, ui.cv, ui.buf]); }
     function opt(list, cur) { return list.map(function (v) { return '<option value="' + v[0] + '"' + (String(v[0]) === String(cur) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
     function dom() {
-      host.innerHTML = '<section class="lb-box lb-l3"><h4>3D line</h4><p class="lb-sub lb-l3-q"></p><div class="lb-l3-view" tabindex="-1"></div>' +
+      host.innerHTML = '<section class="lb-box lb-l3"><h4>3D line</h4><p class="lb-sub lb-l3-q"></p><div class="lb-l3-chart"></div><div class="lb-l3-view" tabindex="-1"></div>' +
         '<div class="lb-l3-cam" role="group" aria-label="Camera"><button type="button" class="lb-btn" data-c="overview">Overview</button><button type="button" class="lb-btn" data-c="line">Along the line</button><button type="button" class="lb-btn" data-c="bars">Task stacks</button><button type="button" class="lb-btn" data-c="top">From above</button><span class="lb-gap"></span><button type="button" class="lb-btn" data-n="l" aria-label="Turn left">&#8630;</button><button type="button" class="lb-btn" data-n="r" aria-label="Turn right">&#8631;</button><button type="button" class="lb-btn" data-n="i" aria-label="Zoom in">+</button><button type="button" class="lb-btn" data-n="o" aria-label="Zoom out">&minus;</button></div>' +
         '<div class="lb-l3-ctl"><label>Your guess: which station will pile up work? <select data-s="guess"></select></label><label>Part times vary <select data-s="cv">' + opt(CVS, ui.cv) + '</select></label><label>Space between stations <select data-s="buf">' + opt(BUFS, ui.buf) + '</select></label></div>' +
         '<div class="lb-l3-ctl"><button type="button" class="lb-btn lb-l3-run" data-a="run">Run</button><button type="button" class="lb-btn" data-a="restart">Restart</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label></div>' +
@@ -51,7 +54,7 @@
       if (ui.guess) msg += ' You guessed station ' + ui.guess + (Number(ui.guess) === slow ? ': right, that is the one that limits the line.' : ': the slowest is station ' + slow + '. Look at where the parts queued.');
       fb(msg); btn(); }
     function update() {
-      model = mkModel(); var s = sigOf(), gs = root.querySelector('[data-s="guess"]'); if (gs) gs.innerHTML = guessOpts();
+      model = mkModel(); chart(); var s = sigOf(), gs = root.querySelector('[data-s="guess"]'); if (gs) gs.innerHTML = guessOpts();
       if (s !== sig) { sig = s; ui.run = false; build(); fb(''); if (view) { view.layout(model); view.play(tr); view.at(0); } else if (!view && viewHost) mkView(); }
       else if (view) { view.layout(model); view.play(tr); view.at(tNow); }
       question(); kpi(); btn();
@@ -64,13 +67,14 @@
       view.onPick(function (id) { if (id.type === 'task') api.pick(id.id); else if (id.type === 'station') { var sel = api.st().sel; if (sel) api.move(sel, id.no); } });
       view.layout(model); view.play(tr); view.at(tNow);
     }
+    var chartOk = false;
     function frame(ts) {
       raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; }
-      var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
+      var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts; if (!chartOk && g.LS3D) { chartOk = true; chart(); }
       if (ui.run && tr) { tNow += dt * ui.speed * tr.cycle / 1.2; if (tNow >= res.end + tr.cycle) { tNow = res.end + tr.cycle; finish(); } if (view) view.at(tNow); }
       if (view) view.render(dt); raf = g.requestAnimationFrame(frame);
     }
-    dom(); model = mkModel(); sig = sigOf(); build(); root.querySelector('[data-s="guess"]').innerHTML = guessOpts(); question(); kpi(); btn(); mkView(); raf = g.requestAnimationFrame(frame);
+    dom(); model = mkModel(); chart(); sig = sigOf(); build(); root.querySelector('[data-s="guess"]').innerHTML = guessOpts(); question(); kpi(); btn(); mkView(); raf = g.requestAnimationFrame(frame);
     host.line3d = { update: update, state: function () { return { ui: ui, tr: tr, res: res, tNow: tNow, model: model }; }, run: function (b) { ui.run = b !== false; btn(); }, seek: function (t) { tNow = t; if (view) view.at(t); }, finish: function () { tNow = res.end + tr.cycle - 0.001; ui.run = true; }, get view() { return view; } };
     return host.line3d;
   };

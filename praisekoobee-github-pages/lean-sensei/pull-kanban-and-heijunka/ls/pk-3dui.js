@@ -6,7 +6,7 @@
   X.plant = function (host, st, onChange) {
     var sim = st.sim, ui = st.plant = st.plant || { mode: 'push', speed: 3, done: {}, msg: '' }, view = null, raf = 0, pos = 0, lastT = 0, lastS = -2, run = false, tr = null, finished = false, root = host;
     var sized = function () { return C.kanban(sim.D, sim.L, 0.2, sim.C).cards; };
-    function build() { tr = P.trace(sim, ui.mode); pos = 0; lastS = -2; finished = false; if (view) { view.show(initial(), 0, inf()); } }
+    function build() { tr = P.trace(sim, ui.mode); pos = 0; lastS = -2; lastChart = -2; finished = false; if (view) { view.show(initial(), 0, inf()); } }
     function inf() { return { mode: ui.mode, C: Number(sim.C), K: Number(sim.K), L: Number(sim.L) }; }
     function initial() {
       if (ui.mode === 'push') { var pipe = []; for (var i = 0; i < sim.L; i++) pipe.push(Number(sim.D)); return { t: -1, d: 0, x: 0, short: 0, stock: sim.D * sim.L, arrived: 0, started: 0, pipe: pipe, free: 0, inUse: 0, wip: sim.D * sim.L * 2 }; }
@@ -14,8 +14,7 @@
     }
     function opt(list, cur) { return list.map(function (v) { return '<option value="' + v[0] + '"' + (String(v[0]) === String(cur) ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join(''); }
     function mkDom() {
-      root.innerHTML = '<div class="pk-plant"><div class="pk-note">The plant makes one part number in a machining cell. The customer line takes a different quantity each period. Everything on screen is illustrative: a period is one hour on the clock, and demand is a fixed pattern that is the same for push and pull.</div>' +
-        '<ol class="pk-steps" aria-label="Guided steps"><li data-k="push"><b>Run push.</b> Mode Push, press Run. The cell releases a fixed quantity every period, whatever the stock.</li><li data-k="pull"><b>Run pull with the sized loop.</b> Mode Pull, cards set to the sizing formula (button below), press Run.</li><li data-k="tight"><b>Take cards out.</b> Remove one card at a time and run again until the customer line stops, rule six.</li></ol>' +
+      root.innerHTML = '<div class="pk-plant">' +
         '<div class="pk-view" tabindex="-1"></div>' +
         '<div class="pk-cam" role="group" aria-label="Camera"><button type="button" data-c="overview">Overview</button><button type="button" data-c="rack">Supermarket</button><button type="button" data-c="board">Kanban board</button><button type="button" data-c="customer">Customer</button><button type="button" data-c="top">From above</button><span class="pk-gap"></span><button type="button" data-n="l" aria-label="Turn left">&#8630;</button><button type="button" data-n="r" aria-label="Turn right">&#8631;</button><button type="button" data-n="i" aria-label="Zoom in">+</button><button type="button" data-n="o" aria-label="Zoom out">&minus;</button></div>' +
         '<div class="pk-ctl"><div class="pk-seg" role="group" aria-label="Mode"><button type="button" data-m="push">Push</button><button type="button" data-m="pull">Pull</button></div>' +
@@ -24,7 +23,9 @@
         '<label>Lead time <select data-s="L">' + opt([[1, '1 period'], [2, '2 periods'], [4, '4 periods'], [6, '6 periods']], sim.L) + '</select></label>' +
         '<label>Demand swing <select data-s="v">' + opt([[0, '0%'], [0.2, '20%'], [0.4, '40%'], [0.6, '60%']], sim.v) + '</select></label></div>' +
         '<div class="pk-ctl"><button type="button" class="pk-run" data-a="run">Run</button><button type="button" data-a="restart">Restart</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label><span class="pk-clock" role="status" aria-live="off"></span></div>' +
-        '<div class="pk-kpi"></div><p class="pk-fb" role="status" aria-live="polite"></p><div class="pk-tbl"></div><p class="pk-cap">Bins on the rack are stock; bins on the roller conveyor are containers being made; cards on the board are free cards, each one a signal to make a container. In push there is no board, so the stock that nobody asked for goes to the overflow area on the floor. Drag to turn the view, scroll or pinch to zoom.</p></div>';
+        '<div class="pk-note">The plant makes one part number in a machining cell. The customer line takes a different quantity each period. Everything on screen is illustrative: a period is one hour on the clock, and demand is a fixed pattern that is the same for push and pull.</div>' +
+        '<ol class="pk-steps" aria-label="Guided steps"><li data-k="push"><b>Run push.</b> Mode Push, press Run. The cell releases a fixed quantity every period, whatever the stock.</li><li data-k="pull"><b>Run pull with the sized loop.</b> Mode Pull, cards set to the sizing formula (button below), press Run.</li><li data-k="tight"><b>Take cards out.</b> Remove one card at a time and run again until the customer line stops, rule six.</li></ol>' +
+        '<div class="pk-chart"></div><div class="pk-kpi"></div><p class="pk-fb" role="status" aria-live="polite"></p><div class="pk-tbl"></div><p class="pk-cap">Bins on the rack are stock; bins on the roller conveyor are containers being made; cards on the board are free cards, each one a signal to make a container. In push there is no board, so the stock that nobody asked for goes to the overflow area on the floor. Drag to turn the view, scroll or pinch to zoom.</p></div>';
       root.querySelector('.pk-plant').addEventListener('click', onClick); root.querySelector('.pk-plant').addEventListener('change', onSet); root.querySelector('.pk-plant').addEventListener('input', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-s') === 'K' && e.target.type === 'number') { /* wait for change */ } });
     }
     function mkView() {
@@ -56,7 +57,13 @@
     function runBtn() { var b = root.querySelector('.pk-run'); if (b) b.textContent = run ? 'Pause' : (finished ? 'Run again' : (pos > 0 ? 'Resume' : 'Run')); }
     function fb(m) { var e = root.querySelector('.pk-fb'); if (e) e.textContent = m || ''; }
     function sofar(s) { var d = 0, x = 0, w = 0, sh = 0, n = 0, pk = 0; for (var i = 0; i <= s && i < tr.steps.length; i++) { var q = tr.steps[i]; d += q.d; x += q.x; w += q.wip; sh += q.short; n++; if (q.wip > pk) pk = q.wip; } return { fill: d ? x / d * 100 : 100, avg: n ? w / n : 0, short: sh, peak: pk, n: n }; }
+    function chart() { var el = root.querySelector('.pk-chart'); if (!el || !g.LS3D || !tr || !tr.ok) return; var s = pos > 0 ? Math.min(Math.floor(pos), tr.steps.length - 1) : -1, pts = [], sh = [], mx = 10;
+      tr.steps.forEach(function (q) { if (q.stock > mx) mx = q.stock; });
+      for (var i = 0; i <= s; i++) { pts.push([i + 1, tr.steps[i].stock]); sh.push([i + 1, tr.steps[i].short]); }
+      g.LS3D.lineChart(el, { title: 'Stock and customer shortage, period by period (model)', xLabel: 'Period (hours)', yLabel: 'Units', xMax: tr.o.n, yMax: Math.ceil(mx * 1.1 / 10) * 10, cursorX: s >= 0 ? s + 1 : undefined, cursorLabel: 'now', series: [{ name: 'Stock', color: '#ffb000', pts: pts }, { name: 'Short at customer line', color: '#ff6b5b', pts: sh }] }); }
+    var lastChart = -2;
     function kpi() {
+      { var cs = Math.floor(pos); if (cs !== lastChart) { lastChart = cs; chart(); } }
       if (!tr || !tr.ok) return; var s = Math.min(Math.floor(pos), tr.steps.length - 1), q = s >= 0 && pos > 0 ? tr.steps[s] : initial(), a = pos > 0 ? sofar(s) : { fill: 100, avg: 0, short: 0, peak: 0, n: 0 }, push = ui.mode === 'push';
       var kp = root.querySelector('.pk-kpi'); if (!kp) return;
       kp.innerHTML = [['Period', (pos > 0 ? s + 1 : 0) + ' of ' + tr.o.n], ['Stock now', f0(q.stock) + ' units'], ['In the pipeline', f0(push ? C.sum(q.pipe) : q.pipe.length * sim.C) + ' units'], [push ? 'Cards' : 'Free cards', push ? 'none' : String(q.free) + ' of ' + sim.K], ['Fill rate so far', f1(a.fill) + '%'], ['Average WIP', f1(a.avg) + ' units'], ['Short so far', f0(a.short) + ' units']].map(function (k) { return '<div class="pk-k"><span>' + esc(k[0]) + '</span><b>' + esc(k[1]) + '</b></div>'; }).join('');
