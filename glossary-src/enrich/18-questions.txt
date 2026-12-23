@@ -1,0 +1,251 @@
++ 5w1h
+how: Each question closes a different gap. What and where describe the thing, when gives the time, who gives the owner, why gives the reason, how gives the method. A gap in any one answer is a place where the description is not yet usable.
+apply: Write the topic as one sentence, for example "Seal leaks on press 4"; What is happening, and what should be happening instead? Say what you saw or measured, not what you suspect.; Why does it matter? Name the effect on safety, quality, cost, delivery or people.; Where exactly does it happen? Name the machine, station, part or location, and where it does not happen.; When does it happen? Give the date, shift, step in the cycle and how often.; Who is involved? Name who finds it, who is affected and who owns the fix.; How is it done or how was it found? Describe the method, the measure or the steps of the work.; Read the six answers aloud. Which one is vague or missing? Go and get that fact before you act.
+example: Illustration (invented numbers): Topic: seal leaks on press 4. What: oil drips from the lower rod seal, 3 to 4 drops a minute, and the standard is dry. Why it matters: a slip hazard and 6 litres of oil a week. Where: press 4 only, presses 2 and 5 are dry. When: since the 12 November night shift, mostly after the first hour. Who: the operator found it, maintenance owns the seal. How found: the operator's start-up check sheet. Gap noticed: nobody knows what changed on 12 November, so the next step is to ask that question at the press.
+mistakes: Writing answers such as "leaking" or "sometimes", which pass the checklist but add nothing. Answering why with a cause that nobody has verified. Stopping when all six boxes are full instead of asking whether the answers are facts.
+
++ 5w2h
+how: It is the 5W1H set plus a question on size: how much, how many or how long. The extra question forces the plan to say what it costs and how big it is.
+apply: Answer the 5W1H questions first. What is the action, in one verb and one object? Why are we doing it?; Where will it be done, and when does it start and finish?; Who will do it, and who must agree or be told?; How will it be done? List the method or the steps, and the check that shows it worked.; How much will it cost, and how much time, material or quantity does it need? Give a number and a unit.; Does the answer fit the budget and the time we have? If not, which question do we change, the scope or the date?; Who owns the whole action, and on what date will we look at it together?
+example: Illustration (invented numbers): Action: replace the lower rod seal on press 4. Why: oil leak, 6 litres a week. Where: press 4. When: Friday, 06:00 to 08:00 stop. Who: two maintenance fitters, the shift leader signs off. How: standard seal kit, work instruction M-14, leak check at 20 strokes a minute. How much: 2 hours, one kit at 85, two people. Owner: maintenance supervisor, review on Monday.
+mistakes: Leaving how much blank because the number is small. Giving a cost without a unit. Splitting owner and doer so that no one is accountable.
+
++ five-whys
+how: Start from the problem as seen at the place. Ask why it happened, check the answer against the facts, then ask why again about that answer. Stop when you reach a cause you can remove or control, not when you have asked five times.
+apply: State the problem as one fact, for example "Line 2 stopped for 40 minutes at 10:15". What exactly happened, where, and when?; Why did it happen? Write the answer as a fact that you can check, not an opinion.; How do we know? Go to the machine, the record or the person and check this answer before you go on.; Why did that happen? Ask about the last answer only, and write it down.; Repeat until the answer is something the team can fix, or until the next why leaves your control. Is this a cause you can act on?; Run the chain backwards. If the cause is removed, would the problem not have happened? Read each link as "therefore".; Which countermeasure removes the cause, and which one only deals with the symptom? Who does it, and by when?; Ask one more question: why did our system let this happen? That often shows the cause in the process.
+example: Illustration (invented): Problem: the hydraulic press stopped at 10:15. Why? The motor tripped. How do we know? The log shows an overload trip. Why? The pump drew high current. Why? The oil was thick and dirty. Why? The filter was blocked. Why? The filter change was missed. Why? The weekly task was not on the maintenance schedule after the machine was moved. Countermeasure: put the filter change back on the schedule, and add a step so that moved machines carry their schedule with them.
+mistakes: Answering with an opinion that is never checked. Following a single path when a problem has several causes. Stopping at a person ("operator forgot") instead of asking what in the system allowed it. Counting to five and stopping.
+
++ is-is-not
+how: A table with two columns. In the first column you write where and when the problem is. In the second you write where and when it could be but is not. The difference between the two columns points at the cause.
+apply: Write the problem in one line with the object and the fault, for example "Burr on part 118, edge B".; What is affected? Which parts, lines, shifts or batches have the fault, and which similar ones do not?; Where is it found? On the part, in the process, on which machine, and where could it be found but is not?; When did it start? First date, first shift or first batch, and what was the last good one?; How big is it? How many, what share, and is it growing, steady or falling?; For each IS answer, what is different about it compared with the IS NOT? List the differences only, no cause yet.; What changed at each difference? Tool, material, person, method, setting, supplier, date.; Which change could explain every row in the table? Write it as a cause to test, then test it with the root cause verification steps.
+example: Illustration (invented): Burrs found on part 118 from the day shift on line 2, not on line 1, not on nights. The difference: line 2 changed to a new supplier's bar stock on Monday, and nights have not yet used it. The suspected cause to test is the new bar stock hardness, so the team cuts a short run from the old stock on line 2.
+mistakes: Filling only the IS column. Naming a cause before the table is complete. Treating each difference as a cause when only the changes that fit every row can be one.
+
++ a3-problem-solving
+how: One side of A3 paper tells the story from problem to follow-up. The author drafts it with the people in the process, a mentor asks questions at each box, and the sheet is rewritten as the facts come in.
+apply: Background: why are we working on this, and how does it link to a goal of the area?; Current condition: what does the process do today? Show it with a drawing or map and with data, and mark the gap.; Goal: what level do we want, by when, measured how? Is it a number with a unit and a date?; Root cause: why is there a gap? Show the chain of whys or the tests that point to the cause, and say what you did to verify it.; Countermeasures: what will we change, and which cause does each change address? Which did we choose and why?; Plan: who does what, by when? Who has agreed to it?; Check and follow-up: how will we know it worked, and when do we look? What if it did not?; Ask the mentor's question at the end: if someone read only this sheet, could they follow the thinking and challenge it?
+example: Illustration (invented numbers): Theme: scrap at the cutting station. Current condition: 4.2 percent against a 2 percent target, Pareto shows 61 percent from edge burrs. Root cause: blade changed on hours, not on cut count. Countermeasures: change on cut count, add a burr gauge at the station. Follow-up: scrap rate reviewed each week for six weeks.
+mistakes: Writing the solution first and the problem after. Filling the sheet at a desk without going to the process. Using the sheet as a report instead of a tool for discussion.
+
++ a3-coaching
+how: The coach reads the A3 with the author and asks questions on each box rather than giving answers. The author goes back to the process and returns with more facts.
+apply: What is the problem, in the author's words? Can you say it in one sentence?; What do you know, and how do you know it? Where is the data from, and when did you see it?; What is the target, and how was it set? Who agreed it?; What have you tested to find the cause? What did the test show?; What other causes did you consider, and why did you rule them out?; What will you try first, and what do you expect to happen? How will you check?; What do you need from me or from someone else? When can we look at the sheet again?
+example: Illustration: A coach reads a draft that says "operators are careless". The coach asks "How do you know that?" and "What did you see at the machine?" The author goes back to watch two shifts and finds that the fixture can be fitted both ways.
+mistakes: Correcting the sheet instead of asking. Asking leading questions with the coach's answer inside them. Coaching only when the sheet is finished.
+
++ gemba-walks
+how: The walker goes to the place the work is done with a theme, watches the work, asks open questions and notes the gap between the standard and what happens. Findings go back to the area leader and are followed up.
+apply: What is the theme of this walk? Choose one, such as safety, flow of one order, or standard work at one station.; Who do I tell, and why am I there? Say it is to understand the process, not to check people.; What is happening here right now? Watch at least one full cycle before you speak.; What should be happening? Compare with the standard, the board or the plan and mark the gaps.; What do you do when that happens? Ask the person doing the work, and listen to the whole answer.; Why is it done that way? Ask once, respectfully, and do not defend the answer for them.; What is the one thing to follow up, who owns it and by when? Tell the team before you leave.; What did I see that I did not expect? Write it down, as an observation and not a solution.
+example: Illustration (invented): A plant manager walks the mill exit every Tuesday following one order from coil to dispatch. After two walks the manager notes that dispatch waits for paperwork printed in the office, and asks the team to try printing at the exit station for a week.
+mistakes: Walking at the same time and route every week so that people prepare. Giving instructions on the spot. Taking photos without asking. Never telling the team what happened to the findings.
+
++ waste-walks
+how: A short walk with a list of the wastes in hand. The walkers watch the process and mark each waste where it occurs.
+apply: What is the area and the process, and how long will we walk? Fix the time before you start.; Which wastes are we looking for? Use the eight wastes and put one box per waste on the sheet.; What do I see in this step that the customer would not pay for? Write the place and a few words.; Which waste is it? Waiting, motion, transport, overproduction, over-processing, inventory, defects or unused skills.; How big does it look? Estimate the time, distance or quantity so that findings can be ranked.; After the walk, which three would give the biggest gain for the least effort? Rank them as a group.; Who owns each, and when do we check it?
+example: Illustration (invented): Walking a packing area for 30 minutes, a team of three marks 17 items. Eleven are waiting for a forklift or for labels. They rank the label wait first, because it stops three stations twice a shift.
+mistakes: Listing wastes without a place or size. Blaming a person for what the process makes happen. Walking once and never checking.
+
++ toyota-kata
+how: Four steps repeat. The learner sets a direction, grasps the current condition, sets a target condition, and runs small experiments toward it. A coach asks fixed questions each day.
+apply: What is the direction or challenge? Write it as a long-term aim, for example "flow one piece at takt".; What is the actual condition now? Go and see the process, and write facts and numbers.; What is the next target condition, and by when? Choose one that is hard but within reach, usually one to four weeks.; What obstacles stand between the actual and the target? List them and choose one to work on.; What is the next step, and what do you expect? Write the prediction before you try.; When can we go and see what you learned? Agree a date, usually the next day.; At that next meeting, what did you do, what happened and what did you learn? Start from what was predicted.
+example: Illustration (invented numbers): A cell has a target condition of 90 percent of output at takt within three weeks. The obstacle chosen today is a 6 minute wait for material. Step: move one bin to the station. Expectation: wait falls to 2 minutes. They look again tomorrow at 09:00.
+mistakes: Setting a target that is a solution instead of a condition. Working on several obstacles at once. Skipping the daily meeting because nothing changed.
+
++ improvement-kata
+how: A repeatable routine of four steps. It teaches people to move toward a target by running one small experiment at a time and learning from each.
+apply: What is the direction? State the challenge in one sentence.; What is the current condition? Measure it at the process and write the numbers.; What is the next target condition? Say what the process will do, and by when.; What is the obstacle, and which one will you work on first? Choose one.; What is your next experiment, and what do you predict? Write the prediction down.; What happened? Compare with the prediction and note what you learned.; What is the next step, given what you learned?
+example: Illustration (invented numbers): Direction: scrap near zero. Current: 4.2 percent. Target in four weeks: 3 percent. Obstacle: burr from a worn blade. Experiment: change the blade at 800 cuts instead of 1,200. Prediction: burrs fall by half. Result noted tomorrow.
+mistakes: Treating it as a project plan. Changing several things in one experiment so that nothing is learned. Not writing predictions.
+
++ coaching-kata
+how: The coach asks five fixed questions in the same order at each meeting, listens to the answers and agrees the next step. The learner does the thinking.
+apply: What is the target condition? Ask the learner to read it out, with the date.; What is the actual condition now? Ask for facts and numbers, and what changed since the last meeting.; What obstacles are stopping you from reaching the target, and which one are you working on now? Let the learner name it.; What is your next step, and what do you expect to happen? Ask for a small step and a prediction.; When can we go and see what you have learned from that step? Fix a time.; Before you close, ask about the last step. What did you plan, what happened, and what did you learn? Check that the learner can say it without help.; Which questions did I skip or lead? The coach reviews their own questions afterwards.
+example: Illustration: A supervisor coaches an operator at the station. The operator says the cause is the pallet height. The coach asks "What did you see that tells you that?" The operator says "I have not measured it", and the next step becomes a measurement for tomorrow.
+mistakes: Giving the answer. Skipping a question. Coaching at the desk instead of at the process. Ending without a date for the next meeting.
+
++ hansei
+how: After a task the team looks at what happened, each person says what they could have done differently, and the group agrees what changes. The focus is on the person's own part, not on blaming others.
+apply: What did we plan to happen, and what actually happened? State the facts and the dates.; What was the gap, and who felt it? Name the effect on customer, team and cost.; What did I do or not do that contributed to it? Each person answers for themselves.; What did I know then that I did not use, and what did I not know?; What will I do differently next time? Make it a specific action.; What should the system change so this is easier next time? Standard, check or training.; Who will check that the changes were made, and when?
+example: Illustration: After a late launch the team writes a short reflection. The project lead writes that they accepted a drawing release date without checking it with the toolroom. The agreed change is a step in the launch checklist to confirm dates with the toolroom first.
+mistakes: Using it to find someone to blame. Writing "communication" as the cause without a specific action. Leaders not going first.
+
++ eight-step-problem-solving
+how: The steps run in order, and each one has a question to answer before the next. The method keeps the team from jumping to solutions.
+apply: What is the problem? Compare the actual with the standard and state the gap with numbers.; Where does it occur? Break the problem down by product, process, shift or place and choose one point to attack.; What is the target? State it with a measure and a date.; Why does the gap occur? Analyse the root cause by asking why until you can verify the cause.; What could we do about it? List countermeasures and choose using effect and effort.; What will we implement, who does it, by when? Make a plan and carry it out.; Did it work? Compare results with the target and with what you predicted.; What do we standardise and share? Update the standard, train, and check other areas for the same cause.
+example: Illustration (invented numbers): Late deliveries are 18 percent against a 5 percent goal. Break-down shows 70 percent come from product family B on nights. The team analyses causes for that point only, tests a changed schedule, and writes the new schedule into the standard.
+mistakes: Choosing a countermeasure in step 2. Skipping step 3 so no one can tell if it worked. Closing at step 6 without evaluation and standardisation.
+
++ root-cause-analysis
+how: Describe the problem, go to the place, collect facts, trace the cause chain, test the likely cause, then act and check.
+apply: What is the problem, exactly? Describe what, where, when and how much.; What should be happening instead? Name the standard.; What facts do we have from the place? Go and look at the part, the machine and the record.; What are all the possible causes? Use a diagram or a why chain and list them.; Which causes fit all the facts? Rule out those that do not.; How will we test the likely cause? Change it on purpose and see whether the problem follows.; What countermeasure removes the cause, and who does it?; How will we know it stayed fixed? Choose a measure and a date.
+example: Illustration: Cracked welds trace back to a preheat setting that drifted. The team confirms it by setting the preheat low on one test plate and seeing cracks, then fixes it on the set point and adds a daily check.
+mistakes: Stopping at the first cause. Treating a person as the root cause. Skipping the test of the cause.
+
++ root-cause-verification
+how: A suspected cause is treated as a hypothesis. You design a test that could show it is wrong, run it, and accept or reject the cause on the result.
+apply: What is the suspected cause, stated as "If X, then Y"? Write it in one line.; If this is the cause, what else must be true? Predict at least two things you can check.; What is the smallest test that could prove it wrong? Change only one factor.; How will we measure the result, and what result would reject the cause?; What did the test show? Compare with the prediction and write the numbers.; Does the cause explain all the occurrences, including the good ones? If not, what is missing?; Do we accept, reject or need more tests?
+example: Illustration (invented numbers): Suspected cause: worn blade. Prediction: burrs go down with a new blade. Test: run 200 parts on a new blade and 200 on the worn one. Burrs: 2 against 31. The cause is accepted for those parts.
+mistakes: Testing more than one change at once. Using a test that cannot fail. Accepting a cause because the countermeasure worked once.
+
++ fishbone
+how: The effect is drawn at the head. Main branches are categories, and the team writes causes on each branch, asking why under each one until it reaches something that can be checked.
+apply: What is the effect? Write the problem precisely with a measure, at the head.; Which categories fit? Common sets are man, machine, material, method, measurement and environment. Choose those that fit.; What could cause the effect in each category? Brainstorm one branch at a time and write each cause on it.; Why does that happen? Ask why under each cause and add sub-causes.; Which causes appear more than once, and which are within our control?; Which three or four do we think are most likely, and what evidence supports each?; How will we check them? Assign a test or a data check to each.
+example: Illustration: A diagram for cracked welds lists preheat, wire storage, joint fit-up, operator skill and gauge calibration. The team agrees to check preheat records and wire storage first, because both changed in the last month.
+mistakes: Using it as a list of opinions without checking. Putting solutions on the branches. Too many causes with no ranking.
+
++ countermeasure-matrix
+how: Options are scored against a few criteria and the team discusses the scores before choosing.
+apply: What cause does each option address? List the options against the root cause.; What are the criteria? Choose three to five, such as effect, cost, time, risk and ease.; How does each option score against each criterion? Score together and agree on the scale.; What does the team think when the totals are close? Discuss the risks.; Which option, or which combination, do we choose?; Who will do it, and by when?; How will we measure the effect, and when do we check?
+example: Illustration (invented): For burrs, the team scores blade change on cut count, a new blade grade and a deburring step. Change on cut count scores highest on effect and cost, and they choose it with a burr gauge as a backup.
+mistakes: Letting the score decide without discussion. Scoring options that treat different causes. Choosing without an owner and date.
+
++ gemba-coaching
+how: The coach goes to the place, watches the work, asks about the standard and the gap, listens, and agrees one next step with the person.
+apply: What are you working on now? Ask the person to show it at the place.; What should be happening here? Ask them to describe the standard.; What is happening? Watch before you answer, and ask them to show the gap.; What do you think is behind that? Ask for their view first.; What could you try next, and what do you expect? Help them choose a small step.; When shall we look at it again? Fix a time.; What did I learn about how I coach? Reflect afterwards.
+example: Illustration: A manager spends 20 minutes with a team leader watching a changeover. The team leader notes that two tools were missing. The next step is to build a kit before the next changeover, and the manager returns on Thursday.
+mistakes: Telling instead of asking. Coaching too many topics at once. Using the visit to inspect.
+
++ gemba-management
+how: Managers spend planned time where the work is done, learn the process, ask questions and follow up on what they see.
+apply: When will I go to the gemba, how often and for how long? Put it in the calendar.; What am I looking for this time? Choose a theme or a measure.; What is happening, and how does it compare with the standard?; What problems do the people see, and what do they need?; What can they do themselves, and what do I need to do?; What will I do before I come back, and what will I tell the team?; What did I find that I need to check with the data?
+example: Illustration: A production manager visits each line for 15 minutes before the morning meeting. On line 3 an operator mentions that a gauge is often missing. The manager arranges a second gauge and reports it at the next visit.
+mistakes: Visits only when something goes wrong. Fixing everything personally. Leaving without telling the team what happens next.
+
++ nemawashi
+how: Before a formal decision, the proposer meets each affected person one by one, listens, adjusts the proposal and builds support so that the decision meeting confirms what is already understood.
+apply: Who is affected or must agree? List them and the effect on each.; What do I want to propose, and why? Write the problem and the idea in a few lines.; What does this person think about the problem? Ask before you present.; What concerns do they have, and what would they change?; What have I changed after hearing them? Show the change next time.; Who still disagrees, and what would convince them? Return with facts.; Is the proposal now ready to decide, and who will speak for it at the meeting?
+example: Illustration: A planner wants to change the shift pattern. Before the meeting the planner talks to each team leader and learns that the packing team cannot start earlier because of the dock schedule. The proposal is changed before it goes to the meeting.
+mistakes: Treating it as lobbying for a fixed answer. Skipping people who are affected but have little power.
+
++ catchball
+how: An objective passes between levels. Each level hears it, asks questions, proposes what it can commit to, and sends back what it needs.
+apply: What is the objective and why is it needed? Share the reason with the next level.; What does this mean for our area? The receiving group says in their own words.; What can we commit to, and what number do we propose?; What do we need, such as people, time or decisions?; What does the upper level change after hearing this? Adjust the target or the support.; Have we agreed? Record the target, the owner and the date.; When will we review it?
+example: Illustration: Plant target: cut scrap by 25 percent. The cutting area proposes 15 percent for this year because blades are on a 12 week lead time. After discussion the plant agrees 20 percent and orders blades earlier.
+mistakes: One-way cascade with a deadline. Accepting a target that nobody believes.
+
++ customer-gemba
+how: The team visits the customer where the product is used, watches how it is used and records what the customer does, not only what they say.
+apply: Who do we visit and what is the purpose? Choose users, not only buyers.; What do we want to learn? Write two or three questions beforehand.; What do you do with the product, and in what order? Ask them to show it.; What gets in the way or takes time? Watch for workarounds.; What would you change? Ask once after you have watched.; What did we see and what did we hear? Record them separately.; What does the team change or test because of this visit?
+example: Illustration: A pipe maker visits a fabricator and sees workers cutting off the pipe ends because of a coating on the thread. The team asks whether a different end finish could remove that step.
+mistakes: Leading questions. Meeting only the buyer. Not sharing what was learned.
+
++ lean-coaching
+how: The coach and learner meet at fixed times. The learner brings a real challenge, the coach asks questions, and the learner runs the next experiment.
+apply: What is your challenge, and why does it matter?; What is the current condition? Show me.; What have you tried and what did you learn?; What will you try next, and what do you expect?; What help do you need? What is in your control?; When shall we meet again?; What went well in the coaching and what would I do differently?
+example: Illustration: A team leader says walking time is the problem. The coach asks "How long is the walk?" The leader has not measured it, so the next step is to time ten walks.
+mistakes: Solving the problem for the learner. Cancelling when things are busy.
+
++ sensei
+how: The sensei sets a real challenge, goes to the place with the learner, asks questions, gives feedback and checks progress, until the learner can do it unaided.
+apply: What real challenge will the learner work on?; Go and see it together. What do you see?; What is happening, and what should be happening?; What will you try, and what do you expect?; What did you learn, and what is your next step?; What did you do that you could not do before?; What is the next challenge?
+example: Illustration: A sensei sets a cell the challenge of one-piece flow. On each visit the sensei asks "What did you observe?" and "What will you try next?" and gives only the feedback needed.
+mistakes: Giving the answer to save time. Setting a challenge that is not real.
+
++ respect-for-people
+how: It shows in how work and change are organised: people are asked, informed, trained and given the chance to improve their own work.
+apply: Who is affected by this change, and have I asked them?; Have I explained why we need it, and what the problem is?; What do they see that I do not? Ask and listen.; What training or tools do they need?; How can they test the idea themselves?; How will I share the results, including what did not work?; What did I do that reduced trust, and what will I change?
+example: Illustration: Before a layout change a manager asks the operators of the cell to mark up the plan. Their changes add a bench at the entry and save a long walk.
+mistakes: Using the word without the practice. Asking after the decision is made.
+
++ pdsa
+how: A small change is planned with a prediction, tried at small scale, studied against the prediction, then adopted, changed or dropped.
+apply: What is the objective, and what question will this test answer?; What do you predict will happen, and how will you know?; Who does what, when and where? Plan a small test.; Run the test and write down what happened, including surprises.; What do the data show compared with the prediction? Study the difference.; What did you learn?; What next? Adopt, adapt or abandon, and plan the next cycle.
+example: Illustration (invented): A nurse unit tests a new handover sheet with one nurse on one shift. They predict handover takes 5 minutes rather than 8. It took 6 and two items were missing, so they adapt the sheet and test again.
+mistakes: Testing at full scale. Skipping the prediction.
+
++ sdca
+how: Once a process is stable, the standard is followed, deviations are checked and corrected, and the standard is raised only after a PDCA cycle shows a better method.
+apply: What is the current standard, and where is it posted?; Is everybody trained and following it? Check at the place.; What is the result against the standard, and what is the deviation?; What caused the deviation? Fix the cause, not only the symptom.; Is the standard itself wrong? If so, run a PDCA to change it.; Update the standard, and train.; Who will check again, and when?
+example: Illustration: A packing cell checks the tape count per box daily. One shift deviates, and the team finds the new operator was not trained. After training, the count returns to standard.
+mistakes: Changing the standard to match the deviation. Not auditing.
+
++ pareto
+how: Causes or categories are counted, sorted from largest to smallest and drawn as bars with a cumulative line, so that the few biggest items stand out.
+apply: What are we measuring, and over what period? Choose count, time or cost.; What are the categories? Define them before collecting.; What are the totals for each category? Collect the data at the place.; Sort from largest to smallest and add the cumulative percentage.; Which few categories account for most of the total?; Is the chart for the right level? Break the largest bar down again.; What will we work on first, and who owns it?
+example: Illustration (invented numbers): Scrap of 420 pieces in a month: burrs 190, cracks 110, dimension 60, others 60. Burrs and cracks are 71 percent, so the team starts with burrs.
+mistakes: Too many categories. Using counts when cost matters. Drawing it once and not re-drawing after the change.
+
++ check-sheets
+how: A simple form is designed so that data are recorded at the time and place the event occurs, in the same way each time.
+apply: What question will this data answer? Write it at the top.; What are the categories or locations? Define each so that two people record the same.; What does the form look like? Draw it with tally boxes or a diagram of the part.; Does it work? Test with one operator for a day and fix what they find hard.; Who records, when and how often? Train them.; Who looks at the sheet, and when? Summarise at fixed times.; What did we learn and what do we change in the form?
+example: Illustration: A tally sheet by defect type and shift for a cutting line. After a week the sheet shows 60 percent of burrs on nights, and the team looks at the night blade change.
+mistakes: Recording at the end of the shift from memory. Categories that overlap.
+
++ stratification
+how: Data are split by a factor, such as shift, machine or supplier, and each group is compared to find where the difference is.
+apply: What do I want to explain? State the problem measure.; What factors could matter? List shift, machine, supplier, operator, time and product.; Is the factor recorded with the data? If not, start recording it.; Split by each factor and compare. Where is the difference large?; Is the difference real? Check the sample size in each group.; What could explain it? Go to the place.; What do we test next?
+example: Illustration (invented numbers): Late orders are 12 percent. By shift: days 6 percent, nights 18 percent. By product: no difference. The team then looks at the night shift's schedule.
+mistakes: Combining all data into one average. Splitting into groups too small to compare.
+
++ affinity-diagram
+how: Ideas are written on cards, grouped silently by similarity, and named by the group, so that a large set of items becomes a few themes.
+apply: What question are we answering? Write it so everyone can see it.; Write one idea on each card, in short plain words.; Place all cards on a wall and sort without talking.; Move a card as often as you like. Which cards belong together?; Name each group with a header card that says what the group is about.; Look across the groups. Which themes are largest or surprising?; Which theme will we work on first, and who owns it?
+example: Illustration: A team puts 42 cards for "why do changeovers take so long" on the wall. They fall into five groups, and tool searching is the largest.
+mistakes: Naming groups before sorting. Discussing while sorting.
+
++ kaizen-events
+how: A team works for a few days on one defined process, studies it, tries changes, and leaves with new standards and an action list.
+apply: What is the scope and the target? Write them with a measure.; Who should be on the team? Include the people who do the work.; What data do we need? Collect before the event.; What do we see at the place? Observe on day one.; What will we try? Test changes during the event.; What do we standardise? Write it before you leave.; Who does what is open, and when do we review?
+example: Illustration (invented): A three-day event on a coil slitter changeover. The team moves tools to a cart and does two tasks while the machine runs. The changeover falls from 70 to 48 minutes on day three, and a follow-up date is set for week two.
+mistakes: No follow-up. Gains that fade because the standard was not written.
+
++ kaikaku
+how: A rapid, large change to a process or layout, usually designed in advance and implemented in a short time.
+apply: What is the target state and why is small change not enough?; What will the new state look like? Draw it.; What must be true before we move? List people, tools and training.; What will we trial before the full move?; When do we change and for how long will production be affected?; What will we measure in the first weeks?; Who owns the follow-up?
+example: Illustration: A plant moves three machines into a U-shaped cell over a weekend. Output is checked each shift for the next two weeks.
+mistakes: Moving without trial. Not planning for the dip after the change.
+
++ tier-meetings
+how: Short, standard meetings at each level of the organisation, from team to site, use common measures. Problems that cannot be solved at one level go to the next.
+apply: When and where is each tier meeting held? Set times so the lower one finishes before the next one starts.; What is the standard agenda? For example safety, quality, delivery, cost, people.; What measures do we review? Use the same ones at every tier.; What is off target, and what is the cause?; What action do we agree, who owns it and by when?; What do we need from the next level? Escalate with the facts.; Which action from the last meeting is still open?
+example: Illustration: Tier 1 at 06:30 in the cell, tier 2 at 07:00 with the supervisors, tier 3 at 08:30 with the plant manager. A gauge shortage raised at tier 1 is solved at tier 2 the same morning.
+mistakes: Meetings that run long. Discussing solutions instead of recording actions.
+
++ daily-huddles
+how: A short stand-up at the board, on the same time and place, reviews yesterday, today and problems.
+apply: Is it at the same time and place every day, and how long does it take?; What happened yesterday against the plan?; What is the plan for today, and what could stop it?; What problems need help, and who owns each?; What actions are open, and are they on track?; What must be escalated, and to whom?; What do we need to prepare for tomorrow?
+example: Illustration: A team of eight stands at the board for ten minutes. Yesterday's output was 94 percent of plan, with a shortage of labels. The team leader takes the label action to the supervisor.
+mistakes: Sitting down and wandering off topic. Not updating the board.
+
++ escalation-management
+how: Problems have set times and levels. If a problem is not solved in that time, it goes to the next level with the facts.
+apply: At what point does a problem become an escalation? Write the trigger as a time or a measure.; Who is the first responder, and the next?; How long do they have before the next level? Write each time.; What information goes with the escalation? State what happened, what was done and what is needed.; Who decides and who is told?; What do we record about each escalation?; What does the review say about repeat causes?
+example: Illustration (invented): If a line stop lasts more than 10 minutes the team leader calls the supervisor. At 30 minutes the supervisor calls maintenance management. Each call is logged on the board.
+mistakes: Escalating without facts. Treating escalation as blame.
+
++ true-north
+how: A few lasting aims are stated, linked to measures, shared widely and used to choose projects.
+apply: What are the aims we want for people, customers and the business?; What measure shows progress for each?; What is the current level against each?; Do all our projects link to at least one aim?; What do we stop because it does not link?; How do we share it in a way that people can use?; When do we review?
+example: Illustration: A plant states safety, quality, delivery and people as its aims, with one measure each. New project proposals must name the aim they serve.
+mistakes: A long list. Words on a wall with no measures.
+
++ lean-leadership-behaviors
+how: A few behaviours are chosen, observed, discussed and added to standard work.
+apply: Which three or four behaviours do we want? Describe each in what you can see someone do.; How will we observe them? Choose a method and a time.; What did I see, and what was the effect?; What did the person say about it?; What will I do differently, and when will we look again?; Is it in the leader's standard work?; What do we learn across leaders?
+example: Illustration: One chosen behaviour is "asks before telling". A manager is observed during a line walk and notes that three of five conversations began with a question.
+mistakes: Rating people without discussion. Too many behaviours.
+
++ rapid-learning-cycles
+how: A question is tested with the cheapest test, the result is reviewed and the learning recorded before the next test.
+apply: What is the question we need to answer?; What is the cheapest test that could answer it?; What do we predict?; Run the test and record the result.; What did we learn, and what was different from the prediction?; Where is the learning recorded so others can find it?; What is the next question?
+example: Illustration: A team tests a cardboard mock-up of a workstation before building a fixture. Operators show that reaching the second bin is awkward, and the layout is changed before any metal is cut.
+mistakes: Testing without a question. Not recording what was learned.
+
++ point-kaizen
+how: A single, local problem is found and fixed quickly by the people on the spot.
+apply: What is the problem, and where exactly is it?; What is the effect on the work or on the customer?; What is the simplest change we can try today?; What do we expect, and how will we measure?; Did it work?; What is the new standard, and who needs to know?; Where else could the same fix be used?
+example: Illustration: An operator keeps reaching across a bin to get a part. The team moves the bin 30 cm closer, and the operator says it saves a reach on each cycle.
+mistakes: Not updating the standard. Not sharing with similar areas.
+
++ quality-at-source
+how: The person doing the work checks it and stops when it is not right, so that defects are not passed on.
+apply: What does good look like at this station? Show a sample or a gauge.; What does not good look like?; How does the operator check, and how often?; What does the operator do if the check fails? Define the stop and the call.; Who is called, and how soon do they respond?; What happens to the part?; How do we confirm that the check is done? Audit at the place.
+example: Illustration: At a threading station the operator checks every tenth pipe with a go/no-go gauge. If the gauge fails, the operator stops and calls the leader, and the last ten pipes are checked.
+mistakes: Checking with no clear stop rule. Passing suspect parts on.
+
++ self-inspection
+how: The operator inspects their own work against a defined check and acts on failure.
+apply: Which characteristics must be checked at this step?; What means do we give? Gauge, sample, photo or fixture.; How often is the check done?; What does the operator do when the check fails?; How is the result recorded?; Who audits that the check is real?; What do we change if the check shows problems?
+example: Illustration: A welder checks bead width against a limit sample after each seam. If it is out, the welder stops and calls the supervisor.
+mistakes: Check made after the batch. Giving the check but not the means.
