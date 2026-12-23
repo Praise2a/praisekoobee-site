@@ -1241,7 +1241,7 @@ footer{padding:72px 0 40px}
   });
 
   /* Form delivery: Web3Forms (https://web3forms.com). Paste the access key sent to praisekoobee@gmail.com between the quotes. Until then the forms say they are not switched on instead of claiming a send. */
-  var FORM_KEY = '';
+  var FORM_KEY = 'd6ca0f79-00b8-4f52-b9a0-059021ac6b99';
   function sendForm(form, subject, ok, bad){
     return new Promise(function(resolve){
       if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email praisekoobee@gmail.com directly.'}); return; }
