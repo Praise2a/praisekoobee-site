@@ -36,9 +36,11 @@
     o = o || {}; var w = Math.max(44, String(text).length * 6.1 + 14);
     return '<g>' + r(x - w / 2, y - 9, w, 18, "#fff", LINE, 0, 1.1) + t(x, y + 4, text, { size: 9.5, fill: o.fill || INK }) + "</g>";
   }
-  function bolt(x1, y, x2) {   // electronic information: a straight thin arrow with a lightning kink in the middle
-    var mx = (x1 + x2) / 2, d = x2 < x1 ? -1 : 1;
-    return '<path d="M' + x1 + " " + y + "L" + (mx + 12 * d) + " " + y + "L" + (mx + 3 * d) + " " + (y - 8) + "L" + (mx - 3 * d) + " " + (y + 8) + "L" + (mx - 12 * d) + " " + y + "L" + (x2 + 3 * d) + " " + y + '" fill="none" stroke="' + LINE + '" stroke-width="1.5" marker-end="url(#mA)"/>';
+  function info(x1, y1, x2, y2, electronic, t0) {   // information arrow: straight thin line (paper) or the same line with a clear zigzag (electronic); the head touches the receiver at (x2, y2)
+    if (!electronic) return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + LINE + '" stroke-width="1.5" marker-end="url(#mA)"/>';
+    var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, m = L * (t0 == null ? 0.3 : t0), hl = 15, hw = 11;
+    function P(a, n) { return (x1 + ux * (m + a) + nx * n).toFixed(1) + " " + (y1 + uy * (m + a) + ny * n).toFixed(1); }
+    return '<path d="M' + x1 + " " + y1 + "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0) + "L" + x2 + " " + y2 + '" fill="none" stroke="' + LINE + '" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#mA)"/>';
   }
   function arrow(x1, y1, x2, y2, extra) { return ln(x1, y1, x2, y2, LINE, 1.5, 'marker-end="url(#mA)" ' + (extra || "")); }
   function dashed(d, hot) { return '<path d="' + d + '" fill="none" stroke="' + (hot ? HIL : LINE) + '" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#mA)"/>'; }
@@ -109,21 +111,23 @@
 
     // information flow: straight thin arrow = manual, arrow with a bolt = electronic. Every arrow ends in a head at the receiver, every label sits in a box on its line.
     if (has("info")) {
-      var supOrd = s.lblOrd || (inEvery === 5 ? "Order, weekly" : (inEvery === 1 ? "Order, daily" : "Order, every " + inEvery + " d"));
-      b += bolt(1428, 54, ctrlX + 86) + lbox(1110, 54, s.lblFc || "Forecast, weekly");
-      b += bolt(1428, 80, ctrlX + 86) + lbox(1110, 80, s.lblFo || "Firm order, daily");
-      b += bolt(ctrlX - 86, 54, 176) + lbox(395, 54, s.lblSf || "Forecast, monthly");
-      b += arrow(ctrlX - 86, 80, 176, 80) + lbox(395, 80, supOrd);
-      var org = [ctrlX, 96], targets = pace != null ? [pace] : [0, 1, 2, 3, 4];
+      var supOrd = s.lblOrd || (inEvery === 5 ? "Order, weekly" : (inEvery === 1 ? "Order, daily" : "Order, every " + inEvery + " d")), mn = s.paper || {};
+      function el(k) { return !mn[k]; }   // electronic unless the plant has marked the flow as paper
+      var cL = ctrlX - 85, cR = ctrlX + 85, sRight = cx0 + 28, cLeft = cx1 - 38;
+      b += info(cLeft, 54, cR, 54, el("fc"), 0.18) + lbox(Math.round(cLeft - 0.6 * (cLeft - cR)), 54, s.lblFc || "Forecast, weekly");
+      b += info(cLeft, 80, cR, 80, el("fo"), 0.18) + lbox(Math.round(cLeft - 0.6 * (cLeft - cR)), 80, s.lblFo || "Firm order, daily");
+      b += info(cL, 54, sRight, 54, el("sf"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 54, s.lblSf || "Forecast, monthly");
+      b += info(cL, 80, sRight, 80, el("ord"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 80, supOrd);
+      var org = [ctrlX, 96], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
       targets.forEach(function (i) {
         var tx = PX[i], ty = ptop;
         if (pace != null && fut && s.level) {   // the load levelling box sits on the line to the pacemaker
           var bx = org[0] + 0.62 * (tx - org[0]), by = org[1] + 0.62 * (ty - org[1]);
-          b += arrow(org[0], org[1], bx - 32, by - 2) + arrow(bx + 32, by + 6, tx, ty);
+          b += info(org[0], org[1], bx - 32, by - 2, esch, 0.55) + info(bx + 32, by + 6, tx, ty, esch, 0.5);
           b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx, by + 28, "Load levelling", { size: 9.5 }) + "</g>";
-        } else b += arrow(org[0], org[1], tx, ty);
+        } else b += info(org[0], org[1], tx, ty, esch, pace != null ? 0.62 : 0.7);
       });
-      if (pace == null) b += arrow(org[0], org[1], SH, ptop);   // daily ship schedule; with a pacemaker, shipping pulls from the finished-goods supermarket instead
+      if (pace == null) b += info(org[0], org[1], SH, ptop, !mn.ship, 0.78);   // daily ship schedule; with a pacemaker, shipping pulls from the finished-goods supermarket instead
       if (pace == null) b += lbox(705, 150, s.lblSch || "Weekly schedule", { fill: INK });
       else b += lbox(Math.round(org[0] + 0.32 * (PX[pace] - org[0])), Math.round(org[1] + 0.32 * (ptop - org[1])) - 12, s.lblSch || "Schedule to pacemaker");
       if (pace == null) b += lbox(Math.round(org[0] + 0.62 * (SH - org[0])) + 20, Math.round(org[1] + 0.62 * (ptop - org[1])) - 4, s.lblShip || "Daily ship schedule");
@@ -185,7 +189,7 @@
     var bottom = dbot + 60;
     if (has("time")) {
       var ty = dbot + (maxRy ? Math.round(maxRy * 2) + 24 : 34), d = A.stockDays, pcs = s.procs, tx0 = 80, b2 = "", base = ty + 28;
-      b += ln(tx0, base, 1450, base, "#B5B5B5", 1);
+      b += ln(tx0, base, VBW - 226, base, "#B5B5B5", 1);
       var seq = [["w", d[0], SX[0]], ["p", pcs[0].ct, PX[0]], ["w", d[1], SX[1]], ["p", pcs[1].ct, PX[1]], ["w", d[2], SX[2]], ["p", pcs[2].ct, PX[2]], ["w", d[3], SX[3]], ["p", pcs[3].ct, PX[3]], ["w", d[4], SX[4]], ["p", pcs[4].ct, PX[4]], ["w", d[5], SX[5]]];
       var path = "M" + tx0 + " " + base;
       seq.forEach(function (e) {
@@ -193,11 +197,12 @@
         if (e[0] === "w") { path += "L" + x1 + " " + base + "L" + x1 + " " + ty + "L" + x2 + " " + ty + "L" + x2 + " " + base; b2 += t(xc, ty - 7, f1(e[1]) + " d", { size: 11, bold: 1 }); }
         else { path += "L" + x1 + " " + base + "L" + x1 + " " + (base + 14) + "L" + x2 + " " + (base + 14) + "L" + x2 + " " + base; b2 += t(xc, base + 30, e[1] + " s", { size: 11, bold: 1 }); }
       });
-      path += "L1450 " + base;
+      path += "L" + (VBW - 226) + " " + base;
       b += '<path d="' + path + '" fill="none" stroke="' + LINE + '" stroke-width="1.7"/>' + b2;
-      var bx = 1400, bt = base - 40;
-      b += r(bx, bt, 146, 88, PANEL, LINE, 0, 1.5) + t(bx + 7, bt + 16, "Production lead time", { size: 9.5, anchor: "start", fill: MUTE }) + t(bx + 139, bt + 32, f1(A.ltDays) + " days", { size: 12, anchor: "end", bold: 1 }) + t(bx + 7, bt + 48, "Processing time", { size: 9.5, anchor: "start", fill: MUTE }) + t(bx + 139, bt + 64, A.ptSec + " s", { size: 12, anchor: "end", bold: 1 }) + t(bx + 7, bt + 80, "Value-adding", { size: 9.5, anchor: "start", fill: MUTE }) + t(bx + 139, bt + 80, (A.vaPct < 1 ? A.vaPct.toFixed(2) : f1(A.vaPct)) + " %", { size: 10.5, anchor: "end", bold: 1 });
-      bottom = Math.max(base + 52, bt + 96);
+      var bw = 208, bx = VBW - bw - 4, bt = base - 52, rowY = function (j) { return bt + 22 + j * 20; };
+      function row(j, lab, val, col) { return t(bx + 10, rowY(j), lab, { size: 10, anchor: "start", fill: MUTE }) + t(bx + bw - 10, rowY(j), val, { size: 11.5, anchor: "end", bold: 1, fill: col || INK }); }
+      b += r(bx, bt, bw, 118, PANEL, LINE, 0, 1.5) + row(0, "Production lead time", f1(A.ltDays) + " days") + row(1, "Processing time", A.ptSec + " s") + row(2, "Value-adding share", (A.vaPct < 1 ? A.vaPct.toFixed(2) : f1(A.vaPct)) + " %") + ln(bx + 10, rowY(2) + 8, bx + bw - 10, rowY(2) + 8, "#B5B5B5", 0.8) + t(bx + 10, rowY(2) + 22, "Processing time as a share of lead time,", { size: 8.5, anchor: "start", fill: MUTE }) + t(bx + 10, rowY(2) + 33, "where lead time = " + f1(A.ltDays) + " days x " + fmt(A.avail) + " s", { size: 8.5, anchor: "start", fill: MUTE }) + t(bx + 10, rowY(2) + 44, "of available time a day", { size: 8.5, anchor: "start", fill: MUTE });
+      bottom = Math.max(base + 52, bt + 130);
     }
     // key for the pull signals, only when the map has any
     if (kan && arrowsOn) { b += '<g>' + dashed("M30 " + (bottom + 14) + "L70 " + (bottom + 14)) + t(76, bottom + 18, "Pull", { size: 10, anchor: "start" }) + card(140, bottom + 14, "w") + t(156, bottom + 18, "Withdrawal kanban", { size: 10, anchor: "start" }) + card(296, bottom + 14, "p") + t(312, bottom + 18, "Production kanban", { size: 10, anchor: "start" }) + "</g>"; bottom += 28; }
