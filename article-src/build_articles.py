@@ -16,7 +16,9 @@ spec = importlib.util.spec_from_file_location('slip', os.path.join(HERE, 'articl
 slip = importlib.util.module_from_spec(spec); spec.loader.exec_module(slip)
 spec2 = importlib.util.spec_from_file_location('plist', os.path.join(HERE, 'article_project_list.py'))
 plist = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(plist)
-ARTICLES = [slip.ARTICLE, plist.ARTICLE]
+spec3 = importlib.util.spec_from_file_location('bcase', os.path.join(HERE, 'article_business_case.py'))
+bcase = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(bcase)
+ARTICLES = [slip.ARTICLE, plist.ARTICLE, bcase.ARTICLE]
 # An article with draft=True is built as a noindex draft with a banner, and is left out of the index and sitemap.
 # Remove draft (or set False) to publish it.
 
