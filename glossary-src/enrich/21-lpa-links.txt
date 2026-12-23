@@ -1,0 +1,16 @@
++ kamishibai
+alt: Kamishibai; Kamishibai audit board
+rel: leader-standard-work 5s tier-meetings visual-management kaizen-sustainability-audits layered-process-audit
+
++ kaizen-newspapers
+alt: Kaizen action sheet; Kaizen newsletter
+how: A sheet is posted in the work area during the event. Every open item gets one owner and one due date, and the sheet is checked at a fixed time each day until the last item is closed.
+apply: Which items are still open at the end of the event? List every one, including the small ones.; Who owns each item? Put one name against it, not a team.; By what date will it be done? Write the date, not "soon".; Where is the sheet posted, and who updates it? Put it in the work area where the team passes it.; When do we look at it? Fix a time each day or each week and check each item: done, on track or late.; What do we do about a late item? Ask what is blocking it and who can remove the block.; When is the sheet closed? Close it when every item has evidence of completion, and keep the sheet for the 30, 60 and 90 day audits.
+
++ kaizen-sustainability-audits
+alt: Sustain audit; Kaizen audit; 30-60-90 day audit; Follow-up audits at 30, 60 and 90 days
+how: After an improvement, the area is checked again at set dates, commonly 30, 60 and 90 days. At each date someone goes to the place, checks the new standard and the measure, and raises an action for anything that has slipped.
+apply: What are the audit dates? Put the 30, 60 and 90 day dates in the calendar when the event ends, with a named auditor for each.; What are we checking? Take the standard from the event: is it posted, is it followed at the place, and is the tool, the layout or the card still as designed?; What does the measure say? Compare the number now with the number before the change and the number at the end of the event.; Where is it slipping, and what do the people say? Ask the operator why it is hard to follow before you decide who is at fault.; What is the cause? Ask why until you find something the team can change, such as a missing tool, a changed material or a new person who was not trained.; What is the action, who owns it, and by when? Record it on the same sheet as the event actions.; Do we need the next audit? Keep the 90 day audit even if the first two pass, and hand the standard to the regular audits, such as the kamishibai board, once it holds.
+example: Illustration (invented): After a changeover event on a press, the team sets audits at 30, 60 and 90 days. At 30 days the changeover cart is missing two spanners and the time has gone from 32 to 41 minutes. The team adds a shadow board to the cart and a card to the start-of-shift check. At 60 days the time is 34 minutes and at 90 days it is 33.
+mistakes: Setting no date at the end of the event; auditing only the measure and not the standard; letting the auditor be the person who ran the event and not someone who is independent; skipping an audit because the area is busy; ending the audits without handing the standard to a regular check.
+rel: kamishibai sdca kaizen-events leader-standard-work layered-process-audit kaizen-newspapers
