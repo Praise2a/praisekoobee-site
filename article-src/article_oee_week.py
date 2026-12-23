@@ -90,7 +90,7 @@ BODY = '''
 <li><b>Not enough data for the trend.</b> A direction drawn from three weeks is weak evidence. Say so, and wait for more data when the decision is not urgent.</li>
 </ul>
 
-<p>On evidence: the formulas and definitions here are the site&rsquo;s own, and the week is invented. The article does not report a measured improvement from any of the habits it describes. The arithmetic can be checked by hand, which is the only claim it makes for itself.</p>
+<p>On evidence: the week is invented, and the article does not report a measured improvement from any of the habits it describes. It rests on arithmetic that can be checked by hand.</p>
 
 <h2>Six questions before the next OEE review</h2>
 
@@ -106,8 +106,7 @@ BODY = '''
 <p>If question 3 gets a pause, the number is not yet comparable to anything. Fix that before debating the target.</p>
 '''
 
-REFS = '''<p>The OEE, OOE and TEEP formulas, the Six Big Losses and the common mistakes quoted here come from the site&rsquo;s own pages: the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/glossary/">glossary</a>. The glossary traces OEE to TPM and Seiichi Nakajima. That book was not consulted for this article. The DIFT Index, G-Framework and business-case points come from <a href="/frameworks/dift-index/">DIFT Index</a> and <a href="/frameworks/g-framework/">the G-Framework</a>. The packing line and its week are invented, and every figure in the illustration was checked by hand against the formulas above.</p>
-<p>No outside source is cited. Two journal papers on OEE were looked for and could not be opened from here, so they are left out.</p>'''
+REFS = '''<p>The OEE, OOE and TEEP formulas, the Six Big Losses and the common mistakes quoted here come from the site&rsquo;s own pages: the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/glossary/">glossary</a>. The DIFT Index and G-Framework points come from <a href="/frameworks/dift-index/">DIFT Index</a> and <a href="/frameworks/g-framework/">the G-Framework</a>. The packing line and its week are invented. The article rests on its own worked arithmetic, which can be checked by hand.</p>'''
 
 ARTICLE = dict(
     slug='when-a-good-oee-hides-a-bad-week',
@@ -117,6 +116,6 @@ ARTICLE = dict(
     desc='How a weekly OEE figure can meet its target while one day fails, worked with checked arithmetic, and how DIFT and the G-Framework take over at G0 to G2.',
     topic='OEE', date='2026-12-23', minutes=8, draft=True,
     body=BODY, refs=REFS,
-    next_text='The OEE course and the glossary hold the formulas in full. DIFT ranks downtime reasons, and the earlier articles cover the business case and what happens after a project closes.',
-    next_links='<a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP</a><a href="/frameworks/dift-index/">DIFT Index</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/articles/why-improvements-slip-back/">Why improvements slip back</a><a href="/learning-hub/#brief">The Operating Brief</a>',
+    next_text='The OEE course and the glossary hold the formulas in full. DIFT ranks downtime reasons, and the business case article covers what a project has to prove before it starts.',
+    next_links='<a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP</a><a href="/glossary/">Glossary</a><a href="/frameworks/dift-index/">DIFT Index</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/#brief">The Operating Brief</a>',
 )
