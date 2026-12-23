@@ -92,7 +92,7 @@ ARTICLE = dict(
     title='Why your project list never gets shorter',
     dek='Every project on the list is in progress, so none of them is close to done. A limit on work in progress is what turns starting into a trade.',
     desc='Why improvement portfolios keep growing, the Little\'s Law arithmetic behind it, and how a WIP limit at G3, a ready backlog at G2 and a business-case gate at G1 keep the list short.',
-    topic='Portfolio', date='2026-12-23', minutes=8, draft=True,
+    topic='Portfolio', date='2026-12-23', minutes=8,
     body=BODY, refs=REFS,
     next_text='The G-Framework page sets out the gates and the WIP limit in full, and the glossary has the pull and flow terms used here.',
     next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/littles-law">Little&rsquo;s law</a><a href="/library/glossary/#/term/kanban">Kanban</a><a href="/learning-hub/#brief">The Operating Brief</a>',
