@@ -114,3 +114,8 @@
 #vm-zfit.on{background:#C9A961;color:#111}
 
 .vm-map{background:#fff}.vm-map svg{background:#fff}
+.vm-peekwrap{display:flex;flex-direction:column;height:100%}.vm-peekwrap .vm-map{flex:1;min-height:0}
+.vm-peek{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 12px;background:#2a2622;border-bottom:1px solid rgba(201,169,97,.5);color:#e8e2d6;font-size:.82rem;flex:none}
+.vm-peek .lf-btn{flex:none}
+.vm-tab{border-collapse:collapse;width:100%;max-width:640px;margin-bottom:12px;color:#e8e2d6}.vm-tab th,.vm-tab td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;font-size:.9rem}.vm-tab td{font-weight:600}
+.vm-peekwrap{background:#17140f}

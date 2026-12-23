@@ -71,9 +71,26 @@
   function dockView(v) { Z = 1; var d = $("vm-dock"); d.setAttribute("data-view", v); $("vm-app").classList.toggle("mapfull", v === "map" && U.mode !== "free"); insets(v); $("vm-v-plant").setAttribute("aria-pressed", String(v === "plant")); $("vm-v-split").setAttribute("aria-pressed", String(v === "split")); $("vm-v-map").setAttribute("aria-pressed", String(v === "map")); }
   function setTab(t) { if (t !== U.tab) Z = 1; U.tab = t; ["cur", "fut", "run"].forEach(function (k) { var b = $("vm-t-" + k); b.setAttribute("aria-selected", String(k === t)); b.classList.toggle("on", k === t); }); drawDock(); }
   function futureState() { U.fut = VM.future(U.choices); return U.fut; }
+  /* Future state and Run before the player has reached them: show a finished example, labelled as such, and a way back. Nothing of the player's own answers is touched. */
+  function futLocked() { return !(U.phase === "design" || U.phase === "run" || U.phase === "done"); }
+  function peekBar(what) { return '<div class="vm-peek"><span><b>Example, not your answer.</b> ' + what + '</span><button class="lf-btn" id="vm-peekback" type="button">Back to my step</button></div>'; }
+  function peekBack() { var v = U.peekView; setTab("cur"); if (v && v !== $("vm-dock").getAttribute("data-view")) dockView(v); }
+  function drawPeekFut(body) {
+    var f = VM.future(VM.reference()), fa = VM.analyze(f);
+    body.innerHTML = '<div class="vm-peekwrap">' + peekBar("A finished future-state map for this plant, drawn from one design that works. You will design your own at step 4.") + '<div class="vm-map" id="vm-svgwrap">' + MAP.render(f, fa, { reveal: { all: true }, future: true, showCap: true, mark: { bottleneck: fa.bottleneck } }) + "</div></div>"; zoom(Z);
+    $("vm-peekback").addEventListener("click", peekBack);
+  }
+  function drawPeekRun(body) {
+    var c = VM.simulate(VM.current(), 40, { disrupt: true }), f = VM.simulate(VM.future(VM.reference()), 40, { disrupt: true });
+    function stock(r) { return f1(r.tail.ltDays); }
+    body.innerHTML = '<div class="vm-peekwrap">' + peekBar("The run opens at step 5, after you have designed your future state. This is what it shows for the current plant and for one design that works, over 40 days.") + '<div class="vm-run" style="padding:18px"><table class="vm-tab"><thead><tr><th></th><th>Current plant</th><th>Example design</th></tr></thead><tbody><tr><th>Lead time in the last ten days</th><td>' + stock(c) + ' days</td><td>' + stock(f) + ' days</td></tr><tr><th>Shipped of what was ordered</th><td>' + Math.round(100 * c.tail.fill) + ' %</td><td>' + Math.round(100 * f.tail.fill) + ' %</td></tr></tbody></table><p class="vm-p">Your own run adds the day-by-day charts, the two breakdowns and the play button.</p></div></div>';
+    $("vm-peekback").addEventListener("click", peekBack);
+  }
   function drawDock() {
     if (U.mode === "free" && window.VMF) return window.VMF.drawDock();
     var body = $("vm-dockbody");
+    if (U.tab === "fut" && futLocked()) { drawPeekFut(body); return; }
+    if (U.tab === "run" && !U.runs) { drawPeekRun(body); return; }
     if (U.tab === "cur") {
       var o = { reveal: U.reveal, vals: { data: U.vals.data, stock: U.vals.stock.length ? U.vals.stock : null }, showCap: U.showCap, mark: { bottleneck: curA.bottleneck }, hl: U.hl || "" };
       if (U.phase === "design" || U.phase === "run" || U.phase === "done" || U.phase === "read") { o = { reveal: { all: true }, showCap: true, mark: { bottleneck: curA.bottleneck } }; }
@@ -97,7 +114,7 @@
     var idx = PH_KEY.indexOf(U.phase === "intro" ? "walk" : U.phase);
     $("vm-prog").innerHTML = PHASES.map(function (n, i) { return '<li class="' + (U.phase !== "intro" && i < idx ? "past" : (U.phase !== "intro" && i === idx ? "on" : "")) + '"><b>' + (i + 1) + "</b>" + n + "</li>"; }).join("");
   }
-  function panel(html) { $("vm-body").innerHTML = html; progress(); var h = $("vm-body").querySelector("h2"); }
+  function panel(html) { if (U.mode !== "free" && ((U.tab === "fut" && futLocked()) || (U.tab === "run" && !U.runs))) peekBack(); $("vm-body").innerHTML = html; progress(); var h = $("vm-body").querySelector("h2"); }
   function opts(list, sel, fn) {
     return '<div class="vm-opts" role="group">' + list.map(function (o, i) { return '<button type="button" class="vm-opt' + (sel === i ? " picked" : "") + '" data-i="' + i + '">' + (o.icon ? ico(o.icon) : "") + "<span>" + o.t + (o.s ? "<small>" + o.s + "</small>" : "") + "</span></button>"; }).join("") + "</div>";
   }
@@ -365,10 +382,15 @@
   }
   function resume() { var ph = U.phase; if (ph === "intro") intro(); else if (ph === "walk") { walkPanel(); } else if (ph === "draw") { dockView("split"); setTab("cur"); drawStep(); } else if (ph === "read") { setTab("cur"); readStep(); } else if (ph === "design") { setTab("fut"); designStep(); } else if (ph === "run") { setTab("run"); runPanel(); runFrame(0); } else { startReview(); } }
   /* ---------- boot ---------- */
+  function peekOpen(t) {
+    var locked = U.mode !== "free" && (t === "fut" ? futLocked() : !U.runs);
+    if (locked) { var d = $("vm-dock"); if (U.tab === "cur" || !U.peekView) U.peekView = d.getAttribute("data-view"); if (d.getAttribute("data-view") === "plant") dockView("split"); }
+    setTab(t);
+  }
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view && view.goto(b.getAttribute("data-cam")); }); });
     $("vm-v-plant").addEventListener("click", function () { dockView("plant"); }); $("vm-v-split").addEventListener("click", function () { dockView("split"); }); $("vm-v-map").addEventListener("click", function () { dockView("map"); });
-    $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { if (U.mode === "free" || U.phase === "design" || U.phase === "run" || U.phase === "done") setTab("fut"); }); $("vm-t-run").addEventListener("click", function () { if (U.runs || U.mode === "free") setTab("run"); });
+    $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { peekOpen("fut"); }); $("vm-t-run").addEventListener("click", function () { peekOpen("run"); });
     $("vm-open-left").addEventListener("click", function () { var l = $("vm-left"), o = !l.classList.contains("open"); l.classList.toggle("open", o); $("vm-app").classList.toggle("pnl", o); if (U.mode === "free") this.textContent = o ? "Hide editor" : "Show editor"; this.setAttribute("aria-expanded", String(o)); });
     $("vm-png-btn").addEventListener("click", function () { mapBlob(function (b) { dl(b, "value-stream-map.png"); }); });
     $("vm-st-cur").addEventListener("click", function () { U.plant = "cur"; syncScene(); $("vm-st-cur").setAttribute("aria-pressed", "true"); $("vm-st-fut").setAttribute("aria-pressed", "false"); });
