@@ -48,6 +48,8 @@
         formula('Two-bin', 'Bin = D x L x (1 + alpha), rounded up', ['<em>L:</em> the time for an empty bin to return full.'], 'Pieces.'),
         worked('Fasteners at a threading cell', ['D = 120 pieces a day. L = 2 days. alpha = 0.25.', 'Bin = 120 x 2 x 1.25 = 300 pieces.', 'Total held = 2 x 300 = 600 pieces.'], 'Two bins of 300.'),
         widget('twobin'),
+        p('Now see the signals work. Pick the triangle or the two-bin, run it as designed, then break its rule and compare. The same tab shows five other signals.'),
+        sim({ tool: 'studio', tab: 'signals' }),
         check('A signal kanban has D = 200 per day, L = 3 days, alpha = 0.2. Where does the triangle go?', '720 units.', ['600 units.', '200 units.', '1,200 units.'], '200 x 3 x 1.2 = 720.'),
         SRC
       ] },
