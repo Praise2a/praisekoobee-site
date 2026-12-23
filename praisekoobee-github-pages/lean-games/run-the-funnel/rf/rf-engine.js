@@ -8,7 +8,7 @@
   RF.PERPROJ = 2.5;      // most crew-weeks one project can use in a month
   RF.SWITCH = 0.05;      // capacity lost for every extra project running at the same time
   RF.FLOOR = 0.6;       // capacity never drops below this share
-  RF.KAR_COST = 0.5;     // crew-weeks a month for each project held for Reinforcement
+  RF.KAR_COST = 0.4;     // crew-weeks a month for each project held for Reinforcement
   RF.KAR_MONTHS = 3;
   RF.SLIP = [1, 0.8, 0.6, 0.45, 0.4];   // share of the gain kept, by months after an early close
   RF.PLANNED = 1.3;      // effort multiplier for a hidden problem that G2 feasibility found
@@ -18,6 +18,8 @@
 
   // [id, name, driver|null, arrive month, effort crew-weeks, benefit $k a year, hidden problem, why it is needed (DIFT view), start]
   // start: null = a new idea. "g2" = already planned and feasibility done. A number = already in G3 with that share done.
+  RF.WEAK = { i9: 1, i21: 1, i24: 1 };   // projects whose measured gain at G4 comes in far under the case
+  RF.WEAKSHARE = 0.25; RF.REWORK = 0.5;
   var RAW = [
     ["c1", "Replace worn guard rails at the loading dock", "safety", 0, 6, 90, 0, "Two near-misses on the dock this year", 0.4],
     ["c2", "Fix the leak on the cooling water header", "cost", 0, 8, 140, 0, "Make-up water use is 30% above plan", 0.3],
@@ -66,9 +68,9 @@
   RF.ratio = function (p) { return p.benefit / RF.known(p); };
 
   RF.newGame = function (limit) {
-    var s = { month: 0, phase: "ideas", limit: limit == null ? 4 : limit, p: {}, order: [], hist: [], dec: { admit: {}, ask: {}, close: {} }, log: [], banked: 0, peak: 0, early: 0, slipped: 0 };
+    var s = { month: 0, phase: "ideas", limit: limit == null ? 4 : limit, p: {}, order: [], hist: [], dec: { admit: {}, ask: {}, close: {}, fail: {} }, log: [], banked: 0, peak: 0, early: 0, slipped: 0 };
     RF.IDEAS.forEach(function (d) {
-      var p = { id: d.id, name: d.name, driver: d.driver, arrive: d.arrive, effort: d.effort, real: d.effort, benefit: d.benefit, hidden: d.hidden, why: d.why, finding: d.finding, nocase: d.driver == null, caseBenefit: d.caseBenefit, status: "future", done: 0, g2m: 0, startMonth: null, finishMonth: null, closeMode: null, closeMonth: null, karLeft: 0, early: false, asked: false };
+      var p = { id: d.id, name: d.name, driver: d.driver, arrive: d.arrive, effort: d.effort, real: d.effort, benefit: d.benefit, hidden: d.hidden, why: d.why, finding: d.finding, nocase: d.driver == null, caseBenefit: d.caseBenefit, status: "future", done: 0, g2m: 0, startMonth: null, finishMonth: null, closeMode: null, closeMonth: null, karLeft: 0, early: false, asked: false, weak: !!RF.WEAK[d.id], failType: null, reworked: false };
       if (d.start === "g2") { p.status = "g2"; p.g2m = 1; }
       else if (typeof d.start === "number") { p.status = "g3"; p.g2m = 1; p.startMonth = 0; p.real = d.effort * (d.hidden ? RF.PLANNED : 1); p.done = d.start * p.real; }
       s.p[d.id] = p; s.order.push(d.id);
@@ -101,25 +103,45 @@
     s.peak = Math.max(s.peak, RF.wip(s)); next(s); return true;
   };
   RF.endPull = function (s) { if (s.phase === "pull") { s.phase = "close"; next(s); } };
-  RF.closeNow = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g4") return false; p.status = "closed"; p.closeMode = "now"; p.closeMonth = s.month; s.dec.close[id] = "now"; next(s); return true; };
-  RF.hold = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g4") return false; p.status = "g5"; p.closeMode = "hold"; p.closeMonth = s.month; p.karLeft = RF.KAR_MONTHS; s.dec.close[id] = "hold"; next(s); return true; };
-
-  RF.retention = function (p, m) {
-    if (p.finishMonth == null || p.finishMonth >= m) return 1;
-    if (p.closeMode === "now") { var k = Math.max(0, m - p.closeMonth); return RF.SLIP[Math.min(k, RF.SLIP.length - 1)]; }
-    return 1;
+  // Sign off G4 with the activities chosen: k = Knowledge (train the line, write the standard), a = Ability (the line runs it, measured against the baseline), r = Reinforcement (G5: ownership, audits and a live measure for three months)
+  RF.ACT = { k: 0.3, a: 0.3 };
+  RF.signoff = function (s, id, k, a, r) {
+    var p = s.p[id]; if (!p || p.status !== "g4") return false; k = !!k; a = !!a; r = !!r;
+    p.k = k; p.a = a; p.r = r; p.floor = 0.4 + 0.2 * (k + a + r); p.once = RF.ACT.k * k + RF.ACT.a * a; p.closeMonth = s.month; p.closeMode = k && a && r ? "hold" : "now";
+    p.status = r ? "g5" : "closed"; p.karLeft = r ? RF.KAR_MONTHS : 0; s.dec.close[id] = { k: k, a: a, r: r }; next(s); return true;
   };
-  RF.runRate = function (s, m) { var t = 0; s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && p.finishMonth <= m) t += p.benefit * RF.retention(p, m); }); return t; };
+  // A project that fails the G4 check: back to G2 for proper planning, or out of the funnel
+  RF.measured = function (p) { return p.failType === "case" ? Math.round(p.benefit * RF.WEAKSHARE) : 0; };
+  RF.sendBack = function (s, id) {
+    var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
+    if (p.failType === "case") p.benefit = Math.round(p.benefit * RF.WEAKSHARE);
+    p.effort = Math.round(p.effort * RF.REWORK * 10) / 10; p.real = p.effort; p.done = 0; p.hidden = false; p.early = false; p.failType = null; p.reworked = true;
+    p.status = "g2"; p.g2m = 0; p.finishMonth = null; p.startMonth = null; s.sent = (s.sent || 0) + 1; s.dec.fail[id] = "back"; next(s); return true;
+  };
+  RF.removeOut = function (s, id) {
+    var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
+    p.status = "out"; p.finishMonth = null; p.failType = null; s.out = (s.out || 0) + 1; s.dec.fail[id] = "out"; next(s); return true;
+  };
+  RF.closeNow = function (s, id) { return RF.signoff(s, id, 0, 0, 0); };
+  RF.hold = function (s, id) { return RF.signoff(s, id, 1, 1, 1); };
+
+  RF.DECAY = [1, 0.67, 0.33, 0];
+  RF.retention = function (p, m) {
+    if (p.finishMonth == null || p.finishMonth >= m || p.floor == null) return 1;
+    var k = Math.max(0, m - p.closeMonth); return p.floor + (1 - p.floor) * RF.DECAY[Math.min(k, RF.DECAY.length - 1)];
+  };
+  RF.runRate = function (s, m) { var t = 0; s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && !p.failType && p.finishMonth <= m) t += p.benefit * RF.retention(p, m); }); return t; };
   RF.run = function (s) {
     if (s.phase !== "run") return null;
     var m = s.month, g3 = RF.of(s, "g3"), n = g3.length, kar = RF.of(s, "g5").length;
-    var pool = Math.max(0, RF.CAP - RF.KAR_COST * kar) * eff(n), per = n ? Math.min(RF.PERPROJ, pool / n) : 0;
+    var once = 0; s.order.forEach(function (id) { var q = s.p[id]; if (q.once) { once += q.once; q.once = 0; } });
+    var pool = Math.max(0, RF.CAP - RF.KAR_COST * kar - once) * eff(n), per = n ? Math.min(RF.PERPROJ, pool / n) : 0;
     s.peak = Math.max(s.peak, n);
     var gain = 0;
-    s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && p.finishMonth < m) { var r = RF.retention(p, m); gain += p.benefit / 12 * r; if (p.closeMode === "now") s.slipped += p.benefit / 12 * (1 - r); } });
+    s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && !p.failType && p.finishMonth < m) { var r = RF.retention(p, m); gain += p.benefit / 12 * r; s.slipped += p.benefit / 12 * (1 - r); } });
     s.banked += gain;
     var fin = [];
-    g3.forEach(function (p) { p.done += per; if (p.done >= p.real - 1e-9) { p.done = p.real; p.status = "g4"; p.finishMonth = m; fin.push(p.id); } });
+    g3.forEach(function (p) { p.done += per; if (p.done >= p.real - 1e-9) { p.done = p.real; p.status = "g4"; p.finishMonth = m; fin.push(p.id); p.failType = p.early ? "plan" : p.weak && !p.reworked ? "case" : null; } });
     RF.of(s, "g5").forEach(function (p) { p.karLeft--; if (p.karLeft <= 0) p.status = "closed"; });
     RF.of(s, "g2").forEach(function (p) { p.g2m++; });
     RF.of(s, "g1").forEach(function (p) { p.status = "g2"; p.g2m = 0; });
@@ -138,7 +160,7 @@
     return {
       rate: last ? last.rate : 0, banked: s.banked, finished: fin.length, cycle: cyc, peak: s.peak,
       wipEnd: g3.length, stuck: g3.reduce(function (a, p) { return a + p.benefit; }, 0), stuckDone: g3.reduce(function (a, p) { return a + p.done; }, 0),
-      early: s.early, slipped: s.slipped, admitted: Object.keys(s.dec.admit).length,
+      early: s.early, slipped: s.slipped, sent: s.sent || 0, out: s.out || 0, admitted: Object.keys(s.dec.admit).length,
       parked: s.order.filter(function (id) { return s.p[id].status === "parked"; }).length,
       rateByMonth: s.hist.map(function (h) { return h.rate; }), wipByMonth: s.hist.map(function (h) { return h.wip; })
     };
@@ -147,7 +169,7 @@
   RF.snapshot = function (s) {
     return {
       month: s.month, limit: s.limit === Infinity ? null : s.limit, wip: RF.wip(s), zones: RF.zoneText(s),
-      items: s.order.map(function (id) { var p = s.p[id]; return { id: id, st: p.status, name: p.name, drv: p.driver, effort: p.real > p.effort ? p.real : p.effort, fill: p.real ? Math.min(1, p.done / p.real) : 0, noCase: p.nocase, ret: RF.retention(p, s.month), mode: p.closeMode }; })
+      items: s.order.map(function (id) { var p = s.p[id]; return { id: id, st: p.status, name: p.name, drv: p.driver, effort: p.real > p.effort ? p.real : p.effort, fill: p.real ? Math.min(1, p.done / p.real) : 0, noCase: p.nocase, ret: RF.retention(p, s.month), mode: p.closeMode, fail: !!p.failType }; })
     };
   };
   RF.zoneText = function (s) {
@@ -169,7 +191,7 @@
         c.forEach(function (p) { RF.pull(s, p.id); });
         RF.endPull(s);
       } else if (s.phase === "close") {
-        RF.of(s, "g4").forEach(function (p) { if ((dec.close[p.id] || "hold") === "now") RF.closeNow(s, p.id); else RF.hold(s, p.id); });
+        RF.of(s, "g4").forEach(function (p) { if (p.failType) { var f = (dec.fail && dec.fail[p.id]) || (p.failType === "plan" ? "back" : "out"); if (f === "back") RF.sendBack(s, p.id); else RF.removeOut(s, p.id); return; } var c = dec.close[p.id]; if (c === "now") c = { k: 0, a: 0, r: 0 }; else if (!c || c === "hold") c = { k: 1, a: 1, r: 1 }; RF.signoff(s, p.id, c.k, c.a, c.r); });
         next(s);
       } else if (s.phase === "run") { if (frames) frames.push(RF.snapshot(s)); RF.run(s); }
     }

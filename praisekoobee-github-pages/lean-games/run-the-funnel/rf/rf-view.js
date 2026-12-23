@@ -147,7 +147,7 @@ RFV.create = function (canvas, stage, labelRoot) {
       const col = DRV[it.drv || "none"]; c.shell.material.color.setHex(col); c.fillM.material.color.setHex(col); c.edges.material.color.setHex(col); c.drv = it.drv;
       c.h = 0.9 + it.effort * 0.2; c.fill = it.st === "g0" || it.st === "g1" || it.st === "g2" ? 0 : (it.st === "g3" ? it.fill : 1); c.ret = it.ret == null ? 1 : it.ret; c.st = it.st; c.vis = show; c.name = it.name; c.noCase = !!it.noCase;
       c.shell.material.opacity = it.st === "g0" && it.noCase ? 0.12 : 0.22; c.fillM.material.color.setHex(it.st === "g0" && it.noCase ? 0x8d949b : col);
-      const fg = it.st === "g4" ? "amber" : it.st === "g5" ? "green" : it.st === "closed" ? (it.mode === "now" ? "red" : "green") : null;
+      const fg = it.st === "g4" ? (it.fail ? "red" : "amber") : it.st === "g5" ? "green" : it.st === "closed" ? (it.mode === "now" ? "red" : "green") : null;
       c.flag.visible = !!fg; if (fg) c.cloth.material = flagMat[fg];
       if (show) zones[STX[it.st]].push(c); else { c.g.visible = false; c.shown = false; }
     });
