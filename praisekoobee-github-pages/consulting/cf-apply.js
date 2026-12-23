@@ -515,6 +515,193 @@ mount:function(b,st,upd){
   function tab(){rowTable(holder,['Initiative','Target','Approved plan','Delivered','In the P&L'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Initiative'))].concat([1,2,3,4].map(function(k){return h('td',{},numIn(r[k],function(v){r[k]=Math.max(0,v);upd();calc()},{min:0,label:['','Target','Approved plan','Delivered','In the P&L'][k]}))}))},function(){st.r.push(['New initiative',1,1,0,0])},'Add an initiative',function(){tab();calc()})}
   tab();calc()}});
 
+/* ---------- batch 3: growth, finance, marketing, digital, people, organization, risk, problem solving ---------- */
+function stagesOf(v){return v<2.34?0:v<3.67?1:2}
+T2('fw-ge-nine-box',{name:'Score a business on the nine-box',
+init:function(){return {a:[['Market growth',30,4],['Profit pool',25,3],['Cyclicality',20,2],['Regulatory risk',25,3]],c:[['Relative share',30,4],['Cost position',30,3],['Product quality',20,4],['Channel strength',20,2]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Agree the factors and weights before scoring anything. Score each 1 to 5 with evidence. Weights are rescaled to 100 percent. The sensitivity check moves each weight by 10 percent and sees whether the business changes cell.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),res=h('div'),grid=h('div'),ha=h('div'),hc=h('div');
+  var stance=[['Harvest or divest','Harvest or divest','Selective investment'],['Harvest or divest','Selective investment','Invest and grow'],['Selective investment','Invest and grow','Invest and grow']]; /* [attractiveness 0..2][strength 0..2] */
+  function wsum(L,mult){var tw=0,sc=0;L.forEach(function(r,i){var w=r[1]*(mult&&mult[0]===i?mult[1]:1);tw+=w;sc+=w*r[2]});return tw?sc/tw:0}
+  function mk(box,L,label){rowTable(box,[label,'Weight','Score 1-5'],L,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Factor')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Weight'})),h('td',{},sel([1,2,3,4,5],r[2],function(v){r[2]=+v;upd();calc()},'Score'))]},function(){L.push(['New factor',10,3])},'Add a factor',function(){mk(box,L,label);calc()})}
+  function calc(){var A=wsum(st.a),C=wsum(st.c),cell=[stagesOf(A),stagesOf(C)],unstable=0,tests=0;
+    [[st.a,0],[st.c,1]].forEach(function(g){g[0].forEach(function(_,i){[1.1,.9].forEach(function(m){tests++;var a2=g[1]===0?wsum(st.a,[i,m]):A,c2=g[1]===1?wsum(st.c,[i,m]):C;if(stagesOf(a2)!==cell[0]||stagesOf(c2)!==cell[1])unstable++})})});
+    res.innerHTML='';res.appendChild(out([['Industry attractiveness',fmt(A,2)],['Competitive strength',fmt(C,2)],['Stance',stance[cell[0]][cell[1]],'warn']]));
+    res.appendChild(verdict(unstable?'The cell changes under '+unstable+' of '+tests+' weight changes of 10 percent. Treat the stance as borderline and look at the evidence behind the scores nearest the cut-off.':'The cell holds under all '+tests+' weight changes of 10 percent, so the stance does not depend on the exact weights.',unstable?'warn':'good'));
+    grid.innerHTML='';var nm=['Low','Medium','High'],nc=['Weak','Medium','Strong'],box=h('div',{'class':'box9'});
+    for(var i=2;i>=0;i--)for(var k=0;k<3;k++){var c=h('div',{style:(i===cell[0]&&k===cell[1])?'border-color:var(--accent);border-width:2px':''});c.appendChild(h('h5',{text:'Attractiveness '+nm[i]+' | Strength '+nc[k]}));c.appendChild(h('span',{text:stance[i][k],style:'border-color:var(--line);font-size:.7rem'}));if(i===cell[0]&&k===cell[1])c.appendChild(h('span',{text:'\u25CF this business'}));box.appendChild(c)}
+    grid.appendChild(box)}
+  mk(ha,st.a,'Industry attractiveness factor');mk(hc,st.c,'Competitive strength factor');left.appendChild(ha);left.appendChild(hc);
+  right.appendChild(res);right.appendChild(grid);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-experience-curve',{name:'Fit a learning rate and project cost',
+init:function(){return {v1:1000,c1:100,v2:4000,c2:72,vt:32000,p:70}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Use real unit cost, adjusted for inflation and raw material, at two points in cumulative volume. The slope on log-log axes gives the cost reduction per doubling. Two points are a sketch: fit more years before you rely on it.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div'),ch=h('div');
+  [['Cumulative volume, earlier point','v1'],['Unit cost at that point','c1'],['Cumulative volume, later point','v2'],['Unit cost at that point','c2'],['Cumulative volume to project to','vt'],['Price per unit today','p']].forEach(function(f){left.appendChild(h('div',{style:'margin:0 0 8px'},field(f[0],numIn(st[f[1]],function(v){st[f[1]]=Math.max(.0001,v);upd();calc()},{min:0,label:f[0]}))))});
+  function calc(){var bb=Math.log(st.c2/st.c1)/Math.log(st.v2/st.v1),rate=1-Math.pow(2,bb),ct=st.c2*Math.pow(st.vt/st.v2,bb),dbl=Math.log(st.vt/st.v2)/Math.log(2);
+    res.innerHTML='';res.appendChild(out([['Cost falls per doubling',isFinite(rate)?fmt(rate*100,1)+'%':'-',rate>0?'good':'bad'],['Doublings to target',fmt(dbl,1)],['Projected unit cost',fmt(ct,1)],['Margin at today\u2019s price',fmt((st.p-ct)/st.p*100,0)+'%',ct<st.p?'good':'bad']]));
+    res.appendChild(verdict(rate>0?'If the pattern holds, cost reaches about '+fmt(ct,1)+' at '+fmt(st.vt)+' units. Check where learning has stalled before you plan on it, and remember a new process starts a new curve.':'Cost is not falling with volume in these two points, so there is no curve to project. Check the cost data is real and adjusted for inflation.',rate>0?'':'warn'));
+    ch.innerHTML='';var S=svg(420,230),L=44,W=360,xl=Math.log(st.v1*.7),xh=Math.log(Math.max(st.vt,st.v2)*1.3),all=[st.c1,st.c2,ct],yl=Math.log(Math.min.apply(null,all)*.85),yh=Math.log(Math.max.apply(null,all)*1.1),X=function(v){return L+W*(Math.log(v)-xl)/(xh-xl)},Y=function(c){return 14+170*(yh-Math.log(c))/(yh-yl)};
+    S.appendChild(s('line',{x1:X(st.v1),y1:Y(st.c1),x2:X(st.vt),y2:Y(st.c2*Math.pow(st.vt/st.v2,bb)),'class':'acs',style:'stroke-dasharray:6 4'}));S.appendChild(s('line',{x1:X(st.v1),y1:Y(st.c1),x2:X(st.v2),y2:Y(st.c2),'class':'acs'}));
+    S.appendChild(s('line',{x1:L,x2:L+W,y1:Y(st.p),y2:Y(st.p),'class':'gr'}));S.appendChild(s('text',{x:L+W,y:Y(st.p)-4,'text-anchor':'end','class':'lb'},'price'));
+    [[st.v1,st.c1],[st.v2,st.c2],[st.vt,ct]].forEach(function(p){S.appendChild(s('circle',{cx:X(p[0]),cy:Y(p[1]),r:4,'class':'ac'}));S.appendChild(s('text',{x:X(p[0]),y:Y(p[1])-8,'text-anchor':'middle','class':'lb'},fmt(p[1],1)))});
+    S.appendChild(s('text',{x:L+W/2,y:222,'text-anchor':'middle'},'Cumulative volume (log scale)'));S.appendChild(s('text',{x:12,y:100,'text-anchor':'middle',transform:'rotate(-90 12 100)'},'Unit cost (log)'));ch.appendChild(S)}
+  right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-value-driver-tree',{name:'Rank the drivers of ROIC',
+init:function(){return {vol:400000,price:900,mat:520,conv:210,fix:40000000,cap:300000000,tax:26}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'A simple operating model: ROIC = after-tax operating profit / invested capital. Enter this year\u2019s actuals for a product family or site. The table shows what a 1 percent improvement in each driver is worth, in percentage points of ROIC.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div');
+  [['Volume sold (units)','vol'],['Price per unit','price'],['Material cost per unit','mat'],['Conversion cost per unit (variable)','conv'],['Fixed costs for the year','fix'],['Invested capital','cap'],['Tax rate (%)','tax']].forEach(function(f){left.appendChild(h('div',{style:'margin:0 0 8px'},field(f[0],numIn(st[f[1]],function(v){st[f[1]]=Math.max(0,v);upd();calc()},{min:0,label:f[0]}))))});
+  function roic(o){var v=st.vol*(o.vol||1),p=st.price*(o.price||1),m=st.mat*(o.mat||1),c=st.conv*(o.conv||1),f=st.fix*(o.fix||1),k=st.cap*(o.cap||1),ebit=v*(p-m-c)-f;return {r:st.cap?ebit*(1-st.tax/100)/k*100:0,ebit:ebit,rev:v*p,k:k}}
+  function calc(){var base=roic({}),dr=[['Price +1%',{price:1.01}],['Volume +1%',{vol:1.01}],['Material cost -1%',{mat:.99}],['Conversion cost -1%',{conv:.99}],['Fixed costs -1%',{fix:.99}],['Invested capital -1%',{cap:.99}]].map(function(d){return [d[0],roic(d[1]).r-base.r]}).sort(function(a,b2){return b2[1]-a[1]});
+    res.innerHTML='';res.appendChild(out([['ROIC',fmt(base.r,1)+'%',base.r>0?'good':'bad'],['Operating margin',fmt(base.rev?base.ebit/base.rev*100:0,1)+'%'],['Capital turnover',fmt(st.cap?base.rev/st.cap:0,2)+'x']]));
+    var t=h('table'),tr=h('tr');['Driver','ROIC gain, points'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);var mx=dr[0][1]||1;
+    dr.forEach(function(d){var row=h('tr');row.appendChild(h('td',{text:d[0]}));row.appendChild(h('td',{},h('div',{style:'display:flex;gap:8px;align-items:center'},h('div',{'class':'cfa-bar',style:'margin:0;flex:1'},h('i',{style:'width:'+Math.max(0,100*d[1]/mx)+'%'})),h('span',{text:'+'+fmt(d[1],2)}))));t.appendChild(row)});res.appendChild(t);
+    res.appendChild(verdict('Rank the drivers by value here and by how much the team can actually move them. The top of this list is where to look first, but volume gains assume fixed costs do not rise with it.',''))}
+  right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-abc-tdabc',{name:'Cost products by the time they use',
+init:function(){return {pool:1200000,mins:640000,a:[['Setup and changeover',90],['Inspection of a batch',25],['Order handling',15]],p:[['Grade A',50000,[1200,2400,9000]],['Grade B',8000,[1500,1200,6000]]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Step 1: cost per minute of capacity = cost of the resource pool / practical capacity minutes. Step 2: minutes each activity takes. Step 3: how many times each product uses each activity in the year. The comparison is against spreading the same overhead evenly by unit.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),res=h('div'),ha=h('div'),hp=h('div');
+  left.appendChild(h('div',{'class':'row'},field('Cost of the resource pool for the year',numIn(st.pool,function(v){st.pool=Math.max(0,v);upd();calc()},{min:0,label:'Pool cost'})),field('Practical capacity (minutes)',numIn(st.mins,function(v){st.mins=Math.max(1,v);upd();calc()},{min:1,label:'Capacity minutes'}))));
+  function acts(){rowTable(ha,['Activity','Minutes each time'],st.a,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();prods()},'Activity')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Minutes'}))]},function(){st.a.push(['New activity',10]);st.p.forEach(function(p){p[2].push(0)})},'Add an activity',function(rm){acts();prods();calc()})}
+  function prods(){rowTable(hp,['Product','Units a year'].concat(st.a.map(function(a){return a[0]+' (times)'})),st.p,function(p){while(p[2].length<st.a.length)p[2].push(0);return [h('td',{},txtIn(p[0],function(v){p[0]=v;upd();calc()},'Product')),h('td',{},numIn(p[1],function(v){p[1]=Math.max(1,v);upd();calc()},{min:1,label:'Units'}))].concat(st.a.map(function(a,k){return h('td',{},numIn(p[2][k],function(v){p[2][k]=Math.max(0,v);upd();calc()},{min:0,label:a[0]+' times'}))}))},function(){st.p.push(['New product',1000,st.a.map(function(){return 0})])},'Add a product',function(){prods();calc()})}
+  function calc(){var rate=st.pool/st.mins,tot=0,units=0,rows=st.p.map(function(p){var m=0;st.a.forEach(function(a,k){m+=a[1]*(p[2][k]||0)});tot+=m*rate;units+=p[1];return {n:p[0],c:m*rate,u:p[1]}}),vb=units?st.pool/units:0;
+    res.innerHTML='';res.appendChild(out([['Cost per minute',fmt(rate,2)],['Capacity used',fmt(st.pool?tot/st.pool*100:0,0)+'%'],['Unused capacity cost',fmt(st.pool-tot),'warn']]));
+    var t=h('table'),tr=h('tr');['Product','Time-driven per unit','Even spread per unit','Difference'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+    rows.forEach(function(r){var tu=r.u?r.c/r.u:0,d=vb?(tu-vb)/vb*100:0,row=h('tr');row.appendChild(h('td',{text:r.n}));[fmt(tu,2),fmt(vb,2)].forEach(function(x){row.appendChild(h('td',{'class':'num',text:x}))});row.appendChild(h('td',{'class':'num',style:'color:var(--'+(d>5?'cf-bad':d<-5?'cf-good':'t2')+')',text:(d>0?'+':'')+fmt(d,0)+'%'}));t.appendChild(row)});res.appendChild(t);
+    res.appendChild(verdict('A product costed higher than the even spread was being subsidised by the others. Use the result in pricing and mix decisions, and update the time estimates each year. Unused capacity is shown apart so it is not loaded onto products.',''))}
+  left.appendChild(ha);left.appendChild(hp);right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);acts();prods();calc()}});
+
+T2('fw-coq',{name:'Add up the cost of quality',
+init:function(){return {sales:20000,now:[40,150,400,400],tgt:[140,120,200,140]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Agree the four buckets with finance, pull the costs from the ledger, scrap records, claims and inspection labour, then enter the annual amounts in one currency unit (for example thousands).'}));
+  var N=['Prevention (training, design)','Appraisal (inspection)','Internal failure (scrap, rework)','External failure (returns, claims)'],cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div');
+  left.appendChild(field('Annual sales (same unit)',numIn(st.sales,function(v){st.sales=Math.max(1,v);upd();calc()},{min:1,label:'Sales'})));
+  var t=h('table'),tr=h('tr');['Bucket','Now','Target'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+  N.forEach(function(n,i){var row=h('tr');row.appendChild(h('td',{text:n}));row.appendChild(h('td',{},numIn(st.now[i],function(v){st.now[i]=Math.max(0,v);upd();calc()},{min:0,label:n+' now'})));row.appendChild(h('td',{},numIn(st.tgt[i],function(v){st.tgt[i]=Math.max(0,v);upd();calc()},{min:0,label:n+' target'})));t.appendChild(row)});left.appendChild(t);
+  function calc(){var tn=st.now.reduce(function(a,c){return a+c},0),tg=st.tgt.reduce(function(a,c){return a+c},0),fail=st.now[2]+st.now[3];
+    res.innerHTML='';res.appendChild(out([['Total cost of quality now',fmt(tn),'bad'],['Share of sales',fmt(tn/st.sales*100,1)+'%'],['Failure share of the total',fmt(tn?fail/tn*100:0,0)+'%'],['Saving at target',fmt(tn-tg),'good']]));
+    var S=svg(420,120);[[st.now,'Now',8],[st.tgt,'Target',64]].forEach(function(g){var tot=g[0].reduce(function(a,c){return a+c},0)||1,x=70;S.appendChild(s('text',{x:62,y:g[2]+22,'text-anchor':'end'},g[1]));g[0].forEach(function(v,i){var w=330*v/Math.max(tn,tg,1);S.appendChild(s('rect',{x:x,y:g[2],width:Math.max(0,w),height:30,'class':['gd','mu','wn','bd'][i]}));x+=w})});
+    S.appendChild(s('text',{x:70,y:112,'class':'lb'},'green prevention | grey appraisal | amber internal failure | red external failure'));res.appendChild(S);
+    res.appendChild(verdict('Choose prevention spending that targets the largest failure costs, then track the four buckets each quarter. Add lost orders to external failure where you can estimate them.',''))}
+  right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-kano',{name:'Classify features from survey answers',
+init:function(){return {r:[['Works with our existing system','Expect','Dislike'],['Faster delivery','Like','Dislike'],['Automatic order reminders','Like','Neutral'],['Printed manual','Neutral','Neutral'],['Custom colour','Like','Neutral']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'For each feature ask two questions: how would you feel if it were present (functional), and if it were absent (dysfunctional). The answer pair gives the category. Use the most common category across respondents, not one person\u2019s answer.'}));
+  var A=['Like','Expect','Neutral','Live with','Dislike'],tbl=[['Q','A','A','A','O'],['R','I','I','I','M'],['R','I','I','I','M'],['R','I','I','I','M'],['R','R','R','R','Q']],NM={A:['Attractive (delighter)','good'],O:['Performance','warn'],M:['Must-be','bad'],I:['Indifferent',''],R:['Reverse',''],Q:['Questionable answer','']};
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var c={};st.r.forEach(function(r){var k=tbl[A.indexOf(r[1])][A.indexOf(r[2])];c[k]=(c[k]||0)+1});
+    res.appendChild(out([['Must-be',String(c.M||0),'bad'],['Performance',String(c.O||0),'warn'],['Attractive',String(c.A||0),'good']]));
+    res.appendChild(verdict('Make sure every must-be is fully met before investing elsewhere. Improve performance features where it pays and add one or two attractive features. Repeat as the market matures: delighters become basics.',''))}
+  function tab(){rowTable(holder,['Feature','If present, I would feel','If absent, I would feel','Category'],st.r,function(r){var ct=h('td');function f(){var k=tbl[A.indexOf(r[1])][A.indexOf(r[2])];ct.innerHTML='';ct.appendChild(h('span',{'class':'pill '+NM[k][1],text:NM[k][0]}))}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Feature')),h('td',{},sel(A,r[1],function(v){r[1]=v;upd();f();calc()},'Functional answer')),h('td',{},sel(A,r[2],function(v){r[2]=v;upd();f();calc()},'Dysfunctional answer')),ct]},function(){st.r.push(['New feature','Like','Neutral'])},'Add a feature',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-stage-gate',{name:'Run a gate scorecard',
+init:function(){return {thr:3.5,r:[['Strategic fit',20,4,1],['Market attractiveness',20,3,0],['Technical feasibility',20,4,1],['Competitive advantage',20,3,0],['Financial return',20,3,0]],gate:'Gate 3: business case'}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Set the criteria before the meeting: must-meet items are pass or fail, should-meet items are scored 1 to 5 and weighted. The pass mark is yours to set for your own business; the example value is not a standard.'}));
+  b.appendChild(h('div',{'class':'row'},field('Gate',txtIn(st.gate,function(v){st.gate=v;upd()},'Gate')),field('Pass mark for should-meet (1-5)',numIn(st.thr,function(v){st.thr=clamp(v,1,5);upd();calc()},{min:1,max:5,step:.1,label:'Pass mark'}))));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){var tw=0,sc=0,fails=[];st.r.forEach(function(r){if(r[3]){if(r[2]<3)fails.push(r[0])}else{}});st.r.forEach(function(r){tw+=r[1];sc+=r[1]*r[2]});var avg=tw?sc/tw:0;
+    res.innerHTML='';res.appendChild(out([['Weighted score',fmt(avg,2)+' / 5',avg>=st.thr?'good':'bad'],['Must-meet failed',String(fails.length),fails.length?'bad':'good']]));
+    var dec=fails.length?'A must-meet criterion is below 3 ('+fails.join(', ')+'). The gate should not say go: decide between kill, hold and recycle, and record why.':avg>=st.thr?'All must-meets hold and the score clears the pass mark. The gatekeepers can decide go, with the reason written down.':'Must-meets hold but the score is under the pass mark. Hold or recycle with the specific gaps named.';
+    res.appendChild(verdict(dec,fails.length?'bad':avg>=st.thr?'good':'warn'));res.appendChild(h('p',{'class':'hint',text:'Here a must-meet criterion fails when it scores below 3. The score informs the decision; gatekeepers with authority over resources make it.'}))}
+  function tab(){rowTable(holder,['Criterion','Weight','Score 1-5','Must-meet'],st.r,function(r){var c=h('input',{type:'checkbox','aria-label':'Must-meet: '+r[0]});c.checked=!!r[3];c.addEventListener('change',function(){r[3]=c.checked?1:0;upd();calc()});return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Criterion')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Weight'})),h('td',{},sel([1,2,3,4,5],r[2],function(v){r[2]=+v;upd();calc()},'Score')),h('td',{style:'text-align:center'},c)]},function(){st.r.push(['New criterion',10,3,0])},'Add a criterion',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-lean-startup',{name:'Find the riskiest assumption',
+init:function(){return {r:[['Plant managers will pay for remote condition monitoring',5,2,'6 of 10 interviewed ask for a pilot'],['We can read the sensors at the plant gateway',4,3,'Two weeks on one line'],['Maintenance will act on the alerts',5,1,'Five calls with supervisors']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'List the assumptions behind the idea. Rate impact if wrong (5 = the idea dies) and the evidence you have today (5 = measured behaviour, 1 = a guess). The riskiest is high impact with little evidence. Write it as a testable hypothesis with a pass mark.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var o=st.r.map(function(r,i){return {r:r,i:i,k:r[1]*(6-r[2])}}).sort(function(a,b2){return b2.k-a.k});if(!o.length)return;
+    res.appendChild(verdict('Test first: '+o[0].r[0]+'. Build the smallest thing that tests it (a landing page, a manual service or a prototype), measure real behaviour, then persevere, pivot or stop.','warn'));
+    o.slice(1,3).forEach(function(x,k){res.appendChild(verdict((k+2)+'. '+x.r[0],''))})}
+  function tab(){rowTable(holder,['Assumption','Impact if wrong','Evidence today','Pass mark for the test'],st.r,function(r){if(r.length<4)r.push('');return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();calc()},'Assumption')),h('td',{},sel([1,2,3,4,5],r[1],function(v){r[1]=+v;upd();calc()},'Impact')),h('td',{},sel([1,2,3,4,5],r[2],function(v){r[2]=+v;upd();calc()},'Evidence')),h('td',{},txtIn(r[3],function(v){r[3]=v;upd()},'Pass mark'))]},function(){st.r.push(['New assumption',3,3,''])},'Add an assumption',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-seventy-twenty-ten',{name:'Check a development plan against 70-20-10',
+init:function(){return {r:[['Lead the changeover improvement project',120,'Experience'],['Shadow the plant manager on site reviews',24,'Relationships'],['Quarterly mentoring sessions',16,'Relationships'],['Maintenance planning course',40,'Courses'],['Cover the superintendent role for a month',80,'Experience']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());var L=['Experience','Relationships','Courses'],holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){var by={Experience:0,Relationships:0,Courses:0},tot=0;st.r.forEach(function(r){by[r[2]]+=r[1];tot+=r[1]});var p=L.map(function(k){return tot?by[k]/tot*100:0});res.innerHTML='';
+    res.appendChild(out(L.map(function(k,i){return [k,fmt(p[i],0)+'%']})));var bar=h('div',{'class':'stack'});[['var(--steel)',p[0]],['var(--cf-warn)',p[1]],['var(--cf-bad)',p[2]]].forEach(function(x){bar.appendChild(h('i',{style:'width:'+x[1]+'%;background:'+x[0]}))});res.appendChild(bar);
+    res.appendChild(verdict('The model is a rough guide: build leaders mostly through work (about 70), then relationships (about 20), then courses (about 10). Yours is '+Math.round(p[0])+' / '+Math.round(p[1])+' / '+Math.round(p[2])+'. A plan that is mostly courses is the usual gap.',p[2]>40?'warn':''))}
+  function tab(){rowTable(holder,['Activity','Hours','Type'],st.r,function(r){return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd()},'Activity')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();calc()},{min:0,label:'Hours'})),h('td',{},sel(L,r[2],function(v){r[2]=v;upd();calc()},'Type'))]},function(){st.r.push(['New activity',10,'Experience'])},'Add an activity',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-rapid',{name:'Check decision rights',
+init:function(){return {r:[['Approve the capital request','Plant manager, Finance','Corporate counsel','Maintenance lead','Operations lead','Plant manager'],['Change the production schedule','Planner','','Operations lead','Shift supervisors','Operations lead'],['Select the coil supplier','Purchasing','','Operations lead','Quality lead','Purchasing, Operations lead']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'For each decision, name who Recommends, who must Agree (formal veto only), who Performs, who gives Input, and the one person who Decides. Separate several names with commas.'}));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);var cnt=function(x){return x.split(',').map(function(s2){return s2.trim()}).filter(Boolean).length};
+  function calc(){res.innerHTML='';var bad=0;st.r.forEach(function(r,i){var m=[];if(cnt(r[5])===0)m.push('no one decides');if(cnt(r[5])>1)m.push('more than one person decides');if(cnt(r[1])===0)m.push('no one recommends');if(cnt(r[2])>2)m.push('more than two Agree roles, which slows the decision');if(m.length){bad++;res.appendChild(verdict((r[0]||'Decision '+(i+1))+': '+m.join(', ')+'.','bad'))}});
+    res.insertBefore(out([['Decisions with a problem',String(bad),bad?'bad':'good']]),res.firstChild);if(!bad)res.appendChild(verdict('Every decision has one decider and a recommender. Write the rights on one page, share them, and review after three months: are decisions faster and better?','good'))}
+  function tab(){rowTable(holder,['Decision','Recommend','Agree','Perform','Input','Decide'],st.r,function(r){return [0,1,2,3,4,5].map(function(k){return h('td',{},txtIn(r[k],function(v){r[k]=v;upd();calc()},['Decision','Recommend','Agree','Perform','Input','Decide'][k]))})},function(){st.r.push(['New decision','','','','',''])},'Add a decision',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-iso-31000',{name:'Evaluate a risk register against your criteria',
+init:function(){return {tol:9,r:[['Unplanned outage of the main furnace',3,5,'Maintenance manager'],['Key supplier insolvency',2,4,'Purchasing'],['Contractor injury at shutdown',3,5,'Safety lead'],['Software licence audit finding',2,2,'IT']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'Rate likelihood and consequence 1 to 5 with the best information you have. Set the level of risk you accept (the criteria) first: anything with a score above it is treated and gets an owner. The tolerance value in the example is invented; set yours.'}));
+  b.appendChild(h('div',{'class':'row'},field('Accepted level (score up to)',numIn(st.tol,function(v){st.tol=clamp(v,1,25);upd();calc()},{min:1,max:25,label:'Accepted level'}))));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var o=st.r.map(function(r){return {r:r,k:r[1]*r[2]}}).sort(function(a,b2){return b2.k-a.k}),ab=o.filter(function(x){return x.k>st.tol});
+    res.appendChild(out([['Above the accepted level',String(ab.length),ab.length?'bad':'good'],['Highest score',o.length?String(o[0].k):'-']]));
+    ab.forEach(function(x){res.appendChild(verdict('Treat: '+x.r[0]+' (score '+x.k+'). '+(x.r[3]?'Owner: '+x.r[3]+'.':'No owner yet. Assign one.'),'bad'))});res.appendChild(h('p',{'class':'hint',text:'Monitor, review and communicate on a set cadence, and re-rate after each treatment is in place.'}))}
+  function tab(){rowTable(holder,['Risk','Likelihood','Consequence','Score','Owner'],st.r,function(r){var sc=h('td',{'class':'num'});function f(){sc.textContent=r[1]*r[2];sc.style.color='var(--'+(r[1]*r[2]>st.tol?'cf-bad':'t2')+')'}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();calc()},'Risk')),h('td',{},sel([1,2,3,4,5],r[1],function(v){r[1]=+v;upd();f();calc()},'Likelihood')),h('td',{},sel([1,2,3,4,5],r[2],function(v){r[2]=+v;upd();f();calc()},'Consequence')),sc,h('td',{},txtIn(r[3],function(v){r[3]=v;upd();calc()},'Owner'))]},function(){st.r.push(['New risk',3,3,''])},'Add a risk',function(){tab();calc()})}
+  tab();calc()}});
+
+T2('fw-nist-csf',{name:'Profile the six functions',
+init:function(){return {cur:[2,3,2,1,2,1],tgt:[3,3,3,3,3,3]}},
+mount:function(b,st,upd){
+  var N=['Govern','Identify','Protect','Detect','Respond','Recover'],TN=['','Partial','Risk Informed','Repeatable','Adaptive'];
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'A self-rating of how well each function is run today, and the level your risk and business needs call for, using the four Tier names as a guide: 1 Partial, 2 Risk Informed, 3 Repeatable, 4 Adaptive. It is a conversation starter for the current and target profile, not an audit. Include plant control systems in scope.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div'),right=h('div'),res=h('div'),ch=h('div');
+  var t=h('table'),tr=h('tr');['Function','Today','Target'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+  N.forEach(function(n,i){var row=h('tr');row.appendChild(h('td',{text:n}));[['cur','Today'],['tgt','Target']].forEach(function(k){row.appendChild(h('td',{},sel([[1,'1 Partial'],[2,'2 Risk Informed'],[3,'3 Repeatable'],[4,'4 Adaptive']],st[k[0]][i],function(v){st[k[0]][i]=+v;upd();calc()},n+' '+k[1])))});t.appendChild(row)});left.appendChild(t);
+  function calc(){var gaps=N.map(function(n,i){return [n,st.tgt[i]-st.cur[i]]}).filter(function(g){return g[1]>0}).sort(function(a,b2){return b2[1]-a[1]});
+    res.innerHTML='';res.appendChild(out([['Functions with a gap',String(gaps.length),gaps.length?'warn':'good'],['Largest gap',gaps.length?gaps[0][0]+' ('+gaps[0][1]+')':'none']]));
+    res.appendChild(verdict(gaps.length?'Rank the gaps, build a plan with owners and budget, and report progress to the board in the six-function structure. Pick a control catalogue underneath, such as NIST SP 800-53 or ISO/IEC 27001.':'No function sits below its target. Re-check the targets against current risk.',gaps.length?'warn':'good'));
+    ch.innerHTML='';var S=svg(420,N.length*32+10);N.forEach(function(n,i){var y=6+i*32;S.appendChild(s('text',{x:80,y:y+14,'text-anchor':'end'},n));S.appendChild(s('rect',{x:88,y:y,width:60*st.tgt[i],height:20,fill:'none',stroke:'var(--accent)','stroke-dasharray':'4 3'}));S.appendChild(s('rect',{x:88,y:y+4,width:60*st.cur[i],height:12,'class':st.cur[i]<st.tgt[i]?'wn':'gd'}));S.appendChild(s('text',{x:88+60*Math.max(st.cur[i],st.tgt[i])+6,y:y+14,'class':'lb'},TN[st.cur[i]]+' to '+TN[st.tgt[i]]))});ch.appendChild(S)}
+  right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);calc()}});
+
+T2('fw-iso-22301',{name:'Compare recovery time with what the business can tolerate',
+init:function(){return {r:[['Order entry and dispatch',8,12],['Hot end casting',24,18],['Quality lab release',48,24],['Payroll',72,48],['Customer service line',24,2]]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(h('p',{'class':'hint',text:'From the business impact analysis: the recovery time objective for each activity, and your honest estimate of how long recovery would take today. A positive gap means the plan does not meet the objective.'}));
+  var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),res=h('div'),ch=h('div');
+  function tab(){rowTable(left,['Activity','Objective (hours)','Today (hours)','Gap'],st.r,function(r){var g=h('td',{'class':'num'});function f(){var d=r[2]-r[1];g.textContent=(d>0?'+':'')+fmt(d,0);g.style.color='var(--'+(d>0?'cf-bad':'cf-good')+')'}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();calc()},'Activity')),h('td',{},numIn(r[1],function(v){r[1]=Math.max(0,v);upd();f();calc()},{min:0,label:'Objective'})),h('td',{},numIn(r[2],function(v){r[2]=Math.max(0,v);upd();f();calc()},{min:0,label:'Today'})),g]},function(){st.r.push(['New activity',24,24])},'Add an activity',function(){tab();calc()})}
+  function calc(){var gaps=st.r.filter(function(r){return r[2]>r[1]}).sort(function(a,b2){return (b2[2]-b2[1])-(a[2]-a[1])});res.innerHTML='';
+    res.appendChild(out([['Activities that miss their objective',gaps.length+' of '+st.r.length,gaps.length?'bad':'good']]));
+    gaps.forEach(function(r){res.appendChild(verdict(r[0]+': recovery takes about '+fmt(r[2]-r[1],0)+' hours longer than the business can tolerate. Look at a continuity strategy: backup supplier, spare capacity, alternate site or a manual workaround.','bad'))});
+    if(!gaps.length)res.appendChild(verdict('Every activity meets its objective on paper. Prove it with a realistic exercise at least once a year.','good'));
+    ch.innerHTML='';var S=svg(420,st.r.length*34+10),mx=Math.max.apply(null,st.r.map(function(r){return Math.max(r[1],r[2])}).concat([1]));st.r.forEach(function(r,i){var y=6+i*34;S.appendChild(s('text',{x:128,y:y+16,'text-anchor':'end'},r[0].length>20?r[0].slice(0,19)+'\u2026':r[0]));S.appendChild(s('rect',{x:136,y:y,width:Math.max(1,270*r[2]/mx),height:20,'class':r[2]>r[1]?'bd':'gd','fill-opacity':.8}));S.appendChild(s('line',{x1:136+270*r[1]/mx,x2:136+270*r[1]/mx,y1:y-3,y2:y+23,stroke:'var(--paper)','stroke-width':2}))});
+    S.appendChild(s('text',{x:136,y:st.r.length*34+8,'class':'lb'},'bar: recovery today | line: objective'));ch.appendChild(S)}
+  right.appendChild(res);right.appendChild(ch);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);tab();calc()}});
+
+T2('fw-kepner-tregoe',{name:'Fill in the IS / IS NOT grid',
+init:function(){return {p:'Weld cracks on 8 inch pipe',r:[['What','8 inch pipe','6 and 10 inch pipe','Thicker wall','New weld head'],['Where','Line 2 only','Line 1','Different weld head','Weld head installed on Line 2'],['When','Since March 3','Before March','Coil supplier changed','New coil supplier from March 1'],['Extent','4 percent of pipes','All pipes','Some coil lots only','']]}},
+mount:function(b,st,upd){
+  b.appendChild(sample());b.appendChild(field('Problem statement: the object and the defect',txtIn(st.p,function(v){st.p=v;upd()},'Problem statement')));
+  var holder=h('div',{'class':'scroll'}),res=h('div');b.appendChild(holder);b.appendChild(res);
+  function calc(){res.innerHTML='';var c=[];st.r.forEach(function(r){if(r[3]&&r[3].trim())c.push(r[0]+': '+r[3].trim());if(r[4]&&r[4].trim())c.push(r[0]+': '+r[4].trim())});
+    res.appendChild(h('p',{'class':'hint',text:'Possible causes come from what is distinctive about each IS compared with its IS NOT, and what changed. Test each against every row: the true cause explains every IS and every IS NOT. Then verify it in practice.'}));
+    c.forEach(function(x,i){res.appendChild(verdict((i+1)+'. '+x,''))});if(!c.length)res.appendChild(verdict('Fill the "What is distinctive" and "What changed" columns to list candidate causes.','warn'))}
+  var t=h('table'),tr=h('tr');['','Problem IS','Could be but IS NOT','What is distinctive?','What changed?'].forEach(function(x){tr.appendChild(h('th',{text:x}))});t.appendChild(tr);
+  st.r.forEach(function(r){var row=h('tr');row.appendChild(h('td',{text:r[0]}));for(var k=1;k<=4;k++)(function(k){row.appendChild(h('td',{},txtIn(r[k],function(v){r[k]=v;upd();calc()},r[0]+' '+['','IS','IS NOT','distinctive','changed'][k])))})(k);t.appendChild(row)});holder.appendChild(t);calc()}});
+
 /* ---------- worksheet from steps ---------- */
 function worksheet(art,id,count){
   var steps=[].slice.call(art.querySelectorAll('ol.steps li')),r=rec(id);if(!steps.length)return null;
