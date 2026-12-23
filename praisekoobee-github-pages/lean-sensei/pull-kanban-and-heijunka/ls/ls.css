@@ -259,3 +259,27 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (max-width:760px){.sw-svg svg{min-width:520px}}
 .pk-studio .vm-tab{white-space:nowrap}
 .pk-studio svg{max-width:100%;height:auto}
+
+/* 3D plant tab (pull and heijunka simulator) */
+.pk-plant{color:var(--paper)}
+.pk-note{font-size:.88rem;color:var(--muted,#a9a196);margin:0 0 10px}
+.pk-steps{margin:0 0 12px;padding-left:22px;font-size:.9rem;display:grid;gap:4px}
+.pk-steps li.done{color:#7fd69a}.pk-steps li.done::marker{content:"\2713  "}
+.pk-view{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#1a1917;border:1px solid #2e2a27;overflow:hidden}
+.pk-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.pk-view canvas.tc3d-canvas:focus-visible{outline:3px solid var(--accent-2,#E0C786);outline-offset:-3px}
+.pk-nogl{padding:14px;color:#d9cfb9}
+.pk-cam,.pk-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.pk-cam button,.pk-ctl button,.pk-ctl select,.pk-ctl input{background:#24211f;color:#f2ede6;border:1px solid #4a443f;padding:6px 10px;font:inherit;font-size:.86rem;min-height:36px;cursor:pointer}
+.pk-ctl input{width:64px;cursor:text}.pk-ctl label{display:flex;gap:6px;align-items:center;font-size:.86rem}
+.pk-cam button:hover,.pk-ctl button:hover{border-color:var(--accent-2,#E0C786)}
+.pk-ctl button:disabled,.pk-ctl input:disabled{opacity:.4;cursor:not-allowed}
+.pk-ctl .pk-run{background:#c9a961;color:#1a1917;border-color:#c9a961;font-weight:600;min-width:90px}
+.pk-seg{display:inline-flex}.pk-seg button[aria-pressed="true"]{background:#c9a961;color:#1a1917;border-color:#c9a961;font-weight:600}
+.pk-gap{flex:1}
+.pk-clock{font-size:.84rem;color:#d9cfb9;margin-left:auto}
+.pk-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.pk-k{background:#211f1d;border:1px solid #38332f;padding:8px 10px;display:flex;flex-direction:column;gap:2px}.pk-k span{font-size:.74rem;color:#a9a196;text-transform:uppercase;letter-spacing:.04em}.pk-k b{font-size:1.02rem}
+.pk-fb{min-height:1.4em;font-size:.92rem;margin:6px 0}
+.pk-cap{font-size:.82rem;color:#a9a196}
+@media (max-width:560px){.pk-view{aspect-ratio:4/3;min-height:240px}.pk-clock{margin-left:0;width:100%}}

@@ -1,0 +1,155 @@
++ takt-time
+apply: What period are we planning for, such as one shift or one day? Write it down.; How many minutes can the line actually work in that period? Take the shift and subtract breaks, meetings and planned stops. That is the net available time.; How many good units does the customer need in that period? Use the firm demand or the levelled forecast, and say which.; Divide the available time by the demand. What is the result in minutes or seconds per unit? That is takt.; Which station has a cycle time longer than takt? That station cannot keep up, so mark it.; What do we change for each marked station, work content or people? Move work, add a person or remove waste.; What would make takt change, and when do we recompute it? Demand, shift pattern or breaks.
+
++ cycle-time
+apply: Where does one cycle start and end at this station? Pick one visible event for each, such as the operator touching the part and the part leaving the station.; How many cycles will we time? Take at least ten, in normal conditions, with the usual operator.; What are the elements inside the cycle, and how long does each take? Write them on the sheet.; What is the average, and how far apart are the fastest and the slowest cycles? Add up the times and divide by the number of cycles.; Is the average below takt? If it is above, this station sets the pace of the line.; Why is the slowest cycle slower than the fastest? Go back and see what happened in that cycle.
+
++ line-balancing
+apply: What is takt? Divide the available time by the demand for the same period.; What are the work elements and the time of each? Time them at the line and add them to get the total work content.; Which elements must come before which? Draw the order, so you know what can move.; How many stations do we need at least? Divide the total work content by takt and round up.; Which elements go to which station without passing takt? Fill each station up to takt, in the order allowed.; What is the balance efficiency? Divide the total work content by the number of stations times the longest station time, then multiply by 100.; Which station is the longest, and what could move from it? Try moving or splitting an element, and recalculate.; Does it still work at the line with real people? Run it for a shift and watch.
+
++ yamazumi
+apply: What are the work elements at each station, and how long does each one take? Time them at the line.; Which elements add value, which are required but add none, and which are waste? Mark each with a colour.; Stack the bars by station. Which station is highest, and which is lowest?; Draw the takt line across the chart. Which stations are above it?; What can move from the tallest bar to a shorter one? Move waste out first, then move work.; What does the chart look like after the move? Redraw and compare.; Does it still work in a trial run?
+
++ cellular-manufacturing
+apply: Which product family will the cell make? Choose products that share most of their process steps.; What is takt for that family? Divide the available time by the demand.; What is the total work content per piece? Add up the element times for all steps.; How many operators does the cell need? Divide the work content by takt. Round to the next whole person and check the balance.; Where should the machines stand so that the operator moves in a loop and parts never wait? Draw it before you move anything.; What does each operator do, and in what order? Write it as standard work.; What did the cell achieve? Compare lead time, WIP and output after a week with those before.
+
++ workload-leveling
+apply: What is each operator's work and the time of each element? Time at the line.; Which elements can be moved, and which depend on others? Draw the order.; What does the stacked chart show? Plot each operator's time as a bar.; How does each bar compare to takt? Which operator is over, and which has spare time?; What can move from the highest to the lowest? Move one element, then check.; What is the balance efficiency now? Divide the sum of all operator work content by the number of operators times takt, and multiply by 100.; Does it work when you try it for a shift?
+
++ production-capacity-analysis
+apply: What are the steps in the flow, and what is each one's cycle time?; What is the available time at each step? Take the shift and subtract planned stops.; What is lost to changeovers? Divide the changeover time by the pieces made between changeovers.; What share of pieces is good? Count good over total at that step.; What can each step make in a day? Divide the available time by the cycle time plus the changeover per piece, and multiply by yield.; Which step has the lowest capacity? That is the bottleneck.; Is the capacity at the bottleneck above demand? If not, what could add capacity or remove a loss there?
+
++ work-sampling
+apply: Which activities do we want to know about? List the categories, such as working, waiting, walking.; How many observations do we need? Use the sample-size formula with the share you expect and the error you accept.; When will you observe? Pick random times so that the pattern does not follow the cycle.; At each time, what is the person doing? Record only the category you see.; What share of observations fall in each category? Divide the count in the category by the total count.; Is the sample big enough? Check the error against what you accepted.; What does the result tell us? Show it to the people and ask whether it matches what they know.
+
++ value-added-analysis
+apply: What are the steps in the process? Walk it and list them in order.; What would the customer pay for? Define value in the customer's terms before you classify.; Does each step change the product or service in a way the customer wants? Mark it value added, required but not value added, or waste.; How long does each step take, including waiting? Time them.; What share of the total is value added? Divide the value added time by the total time and multiply by 100.; Why is each required step needed? Ask whether the rule, the check or the move is still necessary.; Which waste steps will we remove first, and who will do it?
+
++ process-activity-mapping
+apply: Which stretch of the process are we mapping, from where to where?; What happens at each step? Follow the work and write every step, including moves, waits and checks.; What class is each step? Operation, transport, inspection, delay or storage.; How long does each take, and how far does the item move?; Add up time and distance by class. What share of the total is in each class?; Why do we need each step that is not an operation? Ask whether we can remove, combine or shorten it.; What does the map show after the redesign? Measure again and compare.
+
++ reorder-point
+apply: How much do we use per day on average? Measure over a period that includes busy and quiet days.; How many days does it take from the order to the delivery? Use the real time, not the quoted time.; How much safety stock do we need to cover variation? Calculate it, as in safety stock.; What is the reorder point? Multiply average daily use by the lead time in days and add the safety stock.; How will the signal be given? A mark on the shelf, a card or a system alert.; What stock level triggers an order, and who places it? Write it on the bin.; When did demand or lead time last change? Review the point when either does.
+
++ safety-stock
+apply: How much does daily demand vary? Take the daily figures and calculate the standard deviation.; What service level do we want? 95 percent means we accept a stock-out in 1 cycle in 20.; What is the lead time in days, and how variable is it?; What is the number? Multiply the z value for that service level by the standard deviation of daily demand and the square root of the lead time.; Is the level marked on the shelf or bin? Mark it.; What happens when the stock goes below it? Who is told?; How often do we re-check? Review when demand or lead time changes.
+
++ abc-analysis
+apply: What are the items, and how many of each did we use or sell in a year?; What does each item cost? Use the unit cost.; What is the annual value of each? Multiply the quantity by the unit cost.; Sort from highest to lowest and add up. Which few items make most of the total value?; Where are the class limits? A common choice is the top 70 to 80 percent of value as A, but choose limits that fit.; How do we manage each class? For example, tight control and frequent review for A, simple rules and bulk orders for C.; When do we re-sort? Review at least once a year.
+
++ replenishment-loops
+apply: Where do parts come from and where do they go? Draw each loop with its start and end.; What signal tells the supplier to send more? Card, empty bin or system alert.; How long does one trip around the loop take?; How much will the user consume in that time? Multiply the usage per hour by the loop time.; How many containers does the loop need? Divide the usage in the loop time by the container quantity and add one in use.; What is the standard route and time? Write it down.; Which loop has shortages or surplus? Look weekly and adjust.
+
++ pack-out-quantity
+apply: What quantity does the customer want in one pack? Ask them what suits their handling.; Can the operator lift and move that pack? Check weight and reach.; How long will the cell take to make one pack? Multiply takt by the pack quantity.; Does that time suit the delivery route? Compare with the route interval.; What container will hold it, and how is it marked?; What happens when the customer needs a different quantity? Review the number.
+
++ pitch
+apply: What is takt? Divide the available time by the demand.; What is the pack-out quantity? Agree it with the next process.; What is the pitch? Multiply takt by the pack-out quantity.; What is made in each interval, and where is it shown? Mark a board with the times.; Who releases the next pack and takes away the finished one?; Did we make it in the interval? Record yes or no at each pitch, with the reason for a miss.
+
++ level-loading
+apply: What is the demand for the period, by product? Use real orders or a stable forecast.; What interval will we use, such as one hour or one shift?; How many intervals are in the period? Count them.; What is the level quantity per interval? Divide the total demand by the number of intervals.; How do we release the work? A levelling box or board with one slot per interval.; What happens when the actual differs from the plan? Record it and the reason.; Is the load now flat across the period? Compare the chart with the one before.
+
++ finished-goods-inventory
+apply: How does demand vary from day to day? Collect daily shipments.; How many days of stock do we hold now? Divide the stock on hand by average daily demand.; What level do we want, and why? Set it from the variation and the replenishment time.; Is it marked on the floor or shelf? Mark minimum and maximum.; What triggers production? Withdrawal by the customer should trigger the replenishment.; What happens when stock goes below the minimum?; When do we review? Check monthly.
+
++ replenishment-lead-time
+apply: Where does the clock start and stop? For example from the empty signal to the full container being at the point of use.; How many replenishments will we time? Take enough to see the range.; What are the average and the longest times?; What is the demand during that time? Multiply the demand rate by the lead time.; Which part of the time is waiting, and which is work? Look for the longest wait.; Does the stock level cover the lead time with a margin? If not, change the level or shorten the time.
+
++ standard-wip
+apply: What is the work sequence, and where do parts sit? Write the steps in order.; Where must a part wait, such as inside a machine or at a hand-over?; How many pieces are in each place when the cell runs on standard work? Count them.; What is the total standard WIP? Add pieces in machines and pieces at hand-over positions.; Where is it shown on the floor? Mark each place.; At the start of each cycle, is the count the same? Check and write down the difference.
+
++ operator-machine-charts
+apply: What does the operator do in each step, and what does the machine do? List both in order.; How long does each take? Time the load and unload, the machine run, and the walk.; Draw bars for the operator and the machine side by side. Where is the operator idle, and where is the machine idle?; How many machines can one operator run? Add load and machine run times, and divide by load plus walking time.; What happens if you assign the operator differently? Try it on paper first.; Did the trial give the output you expected?
+
++ multimachine-handling
+apply: What does the operator do at each machine, and for how long?; What does the machine do on its own, and for how long?; Can the machine stop and eject on its own? If not, what device would let it?; How many machines can one operator run? Divide load plus run time by load plus walking time.; Where should machines stand so that the walk is short?; Is the work safe if one machine stops while the operator is at another?; What does the standard work for this job look like?
+
++ standard-time-calculation
+apply: How long did the operator take on average? Time at least ten cycles and take the mean.; How fast was the operator against a normal pace? Rate it and say who agreed the rating.; What is the normal time? Multiply the observed time by the rating.; What allowances are needed? Personal needs, fatigue and delays, as a percentage.; What is the standard time? Multiply the normal time by one plus the allowance.; Does the operator agree it is fair? Show the figures and discuss.; Which method is it for? Record the method so that the standard changes when the method does.
+
++ time-studies
+apply: Which method are we timing? Write it down and check it is the standard method.; What are the elements, and where does each begin and end?; How many cycles will we time? Take enough to see the spread.; Which times are outliers, and why? Remove them only with a reason.; What is the mean of each element? Add the times and divide by the number of observations.; What was the operator's pace against normal? Record the rating.; What allowance do we add? Record it.; What is the standard time, and who has checked it with the operator?
+
++ oee
+apply: What is the planned production time? Take the scheduled time and remove planned stops.; What stopped the line, and for how long? Record each stop with its reason.; What share of the planned time was the machine running? Divide the operating time by the planned time. That is availability.; How fast did it run? Multiply the ideal cycle time by the total count and divide by the operating time. That is performance.; How many were good? Divide the good count by the total count. That is quality.; What is OEE? Multiply the three numbers.; Which of the three is lowest? Rank the losses and work on the biggest.; Calculate again after the change and compare.
+
++ ooe
+apply: What is the operations time? Take the time the plant operates, including time when no demand or no shift is planned if you include it.; How much of that time was fully productive? That is good parts at the ideal rate.; What is OOE? Divide the fully productive time by the operations time.; How does it compare with OEE for the same line? The gap is the time lost to planned stops.; What does the gap say about the schedule? Ask whether the plan loses more than the machine does.
+
++ ole
+apply: What is the scheduled time of the people on this job?; How much was productive? Divide productive time by scheduled time. That is availability.; How did they work against the standard? Multiply the standard time by the units made and divide by the productive time. That is performance.; How many units were good? Divide good by total. That is quality.; What is OLE? Multiply the three.; Which factor is the lowest, and what is behind it?; What do we change, and when do we measure again?
+
++ six-big-losses
+apply: What are the six losses for this machine? Breakdowns, setups and adjustments, minor stops, reduced speed, startup rejects and production rejects.; How do we record each loss event? Time and reason, at the machine.; How many hours were lost in each category? Add them up.; What share of planned production time is each? Divide hours by planned production time and multiply by 100.; Which loss is the biggest? Rank them.; What caused the largest loss? Go and see before you choose an action.; What changed after the action? Measure the same loss again.
+
++ mtbf
+apply: What counts as a failure for this machine? Write the definition.; How long did the machine run in the period, excluding planned stops?; How many failures were there? Count each one with its date.; What is the MTBF? Divide the operating time by the number of failures, in the same time unit.; Is it getting better or worse? Compare periods.; Which machines have the lowest MTBF? Rank them.; What will we do about the worst one, and when do we check again?
+
++ defect-rate-analysis
+apply: What is a defect here, and what is the unit? Write the definition so two inspectors agree.; How many units were inspected, and how many were defective?; What is the defect rate? Divide defective units by inspected units.; What types of defects are there, and where on the part? Record each.; Which type is biggest? Draw a Pareto.; Is the rate rising or falling? Plot it by period.; What will we change for the biggest type, and who owns it?
+
++ lead-time
+apply: Where does the clock start and stop? From order received to goods shipped, for example.; Which items will we follow? Mark a sample.; When did each item pass each step? Record the times.; What is the average, and what is the range? Add up the times and divide by the number of items.; How much of it was processing and how much was waiting? Add each up.; What does Little's Law give? Divide WIP by throughput and compare it with what you measured.; Where is the longest wait, and what is behind it?
+
++ throughput
+apply: What is the unit we count, and what counts as good? Write it.; Over what period do we count? An hour, a shift or a day.; How many good units were completed in the period?; What is the throughput? Divide the good units by the period.; How does it compare with takt and capacity?; What is stopping it from being higher?
+
++ work-in-process
+apply: Where are the boundaries of the process? Define the start and the end.; When do we count? Pick fixed times, such as the start of each shift.; How many items are in each place? Count and write it down by location.; What is the total? Add them up.; Does it match throughput times lead time? Check.; What is the limit, and what do we do when we go over it?; What caused the rise, if there was one?
+
++ scrap-rate
+apply: What do we count as scrap? Write the definition.; What is the base, units started or units completed?; How many pieces were scrapped, and for what reason? Record the reason code at the point of scrapping.; What is the rate? Divide the scrapped quantity by the quantity started and multiply by 100.; What is the cost? Multiply by the value added so far.; Which cause is the biggest? Rank them.; What do we change, and when do we measure again?
+
++ rework-rate
+apply: What counts as rework? Anything that is done more than once to get a good part.; How many units went to rework, and how many hours did it take?; What is the rework rate? Divide units reworked by units produced and multiply by 100.; What are the causes? Record a reason for each.; Which cause is the biggest?; What do we change to stop it happening?
+
++ schedule-adherence
+apply: What is the interval, such as one hour or one pitch?; What was planned in each interval?; What was made? Record it.; For each interval take the smaller of planned and actual.; Add them up and divide by the total planned, then multiply by 100.; Why was the plan missed in each interval? Write the reason on the board.; What happens to the reasons? Review daily and act on the top one.
+
++ capacity-utilization
+apply: What is the basis, available time or rated output? Choose one and keep it.; How much time did the machine run for production?; How much was available? Use the scheduled time.; What is the utilisation? Divide time used by time available and multiply by 100.; Which machine has the highest and lowest? Compare.; What is utilisation at the bottleneck? Look there first.; Is high utilisation useful here? Ask whether it builds stock that nobody needs.
+
++ labor-productivity
+apply: What is the output? Count good units only.; How many labour hours were used? Include everyone who worked on the job.; What is productivity? Divide the good units by the labour hours.; How does it compare with the baseline or last month?; What explains a change? Go and see.; What do we do about it?
+
++ downtime
+apply: What is the smallest stop we record? Set a minimum, such as one minute.; What are the reason codes? Keep them few and clear.; When does a stop get logged and by whom?; What is the total by cause? Add them up.; What percentage of planned time is lost? Divide downtime by planned production time and multiply by 100.; Which cause is the largest? Draw a Pareto.; What action addresses it, and who owns it?
+
++ cost-of-poor-quality
+apply: What are the categories? Internal failure, external failure, and appraisal if you include it.; What did each cost? Collect from scrap, rework hours, returns and inspection time.; What is the total? Add them up.; Which category is the biggest, and which cause?; What is the trend by month?; What will we change, and what saving do we expect?
+
++ service-level
+apply: What do we mean by service level, the share of cycles without a stock-out or the share of units delivered?; How many orders or units were filled from stock in the period?; What is the number? Divide the units shipped from stock by the units ordered and multiply by 100.; What target does each item need? Set higher for the important ones.; What safety stock gives that target?; Which items are below target, and why?
+
++ supplier-kanban
+apply: What is the demand per day for this part?; How long does a delivery take from the signal to the container arriving?; What safety time do we add?; What is the container quantity?; How many kanban do we need? Multiply the demand by the delivery lead time plus safety time, divide by the container quantity and round up.; Where do the cards travel, and who handles them?; Is any card late? Review the loop weekly.
+
++ material-handling-route
+apply: What are the stops and what is delivered at each?; How long is one loop? Time it.; What work is done at each stop? Write it as standard work.; How many handlers do we need? Divide the work content per loop by the loop interval.; Does the route run on time? Test for a week.; What changed in demand since the route was set? Review.
+
++ target-costing
+apply: What price will the customer pay? Use the market, not our cost.; What profit do we need? Set it.; What is the allowable cost? Subtract the target profit from the target selling price.; How is it split across parts and processes?; What is the current estimate against each part?; Where is the gap, and what design change closes it?; Who tracks it, and when?
+
++ qfd
+apply: What do customers need, in their words? Collect it from visits and complaints.; How important is each need? Ask customers to rate it.; What technical characteristics could meet the needs?; How strongly does each characteristic relate to each need? Use a scale, such as 9, 3 and 1.; What is the priority of each characteristic? Multiply importance by relationship strength and add up.; What target will we set for the top ones?
+
++ histograms
+apply: What do we measure, and how many readings do we have? Collect at least 50.; How many bins? Use the formula, 1 plus 3.3 times the log of n, as a starting point.; What are the bin limits?; How many readings fall in each bin? Count and draw bars.; Where are the specification limits? Mark them.; What does the shape tell us? Look for centring, spread, two humps or a cut-off.; What do we look into next?
+
++ scatter-diagrams
+apply: Which two things might be related? Choose the pair.; What are the paired readings? Collect them at the same times.; Plot them and look. Do the points go up, down or nowhere together?; How strong is the relationship? Calculate the correlation if needed.; Could something else explain it? Think about a third factor.; What test will show whether one causes the other? Change one on purpose.
+
++ breakdown-analysis
+apply: Which stops will we log? Every stop over the minimum.; What failed, and what was the cause code?; How long was each stop?; What share of downtime is each failure type? Divide the hours of that type by the total breakdown hours.; Which is the biggest? Study it first.; What caused it? Go to the machine and verify.; What action will stop it coming back, and when do we check?
+
++ before-after-kaizen-reports
+apply: What was the situation before? Measure it and write the number.; What did we change? Describe it in a sentence.; What is the measure after? Measure the same thing the same way.; What is the improvement? Subtract after from before, divide by before and multiply by 100.; What did it cost?; What is the new standard?; Who else could use it? Share it.
+
++ delivery-route-optimization
+apply: What are the stops and the quantity at each?; What are the delivery windows?; What is the vehicle capacity? Check the route load against it.; What are the route options? Compare distance and time.; Which route meets all windows with the least distance?; What is the standard route and time? Write it.; When do volumes change enough to review?
+
++ batch-and-queue
+apply: How long does a batch wait before the next step? Measure the queue time.; How big is the batch, and why?; What is the delay at the next step? About the batch size less one, times the cycle time.; What causes large batches? Often changeover time or transport.; What can reduce the batch? Shorten the changeover or move the steps together.; What does the lead time look like after?
+
++ run-charts
+apply: What are we measuring?; In what order do we plot it? In time order.; What is the target or the median? Draw a line.; What changes were made, and when? Mark them.; What patterns do we see? A run on one side of the median, a trend or a shift.; What does it tell us? Ask whether the change made a difference.
