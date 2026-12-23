@@ -20,9 +20,13 @@
   var FIELDS = [['hours', 'Run length (h)', 12, 240, 1], ['warm', 'Warm-up not counted (h)', 0, 120, 1], ['rate', 'Inspection rate (joints/h)', 5, 500, 1], ['pressure', 'Release pressure (x inspection rate)', 0.5, 4, 0.05], ['startWip', 'Starting WIP in the bay (joints)', 0, 5000, 10], ['cap', 'WIP cap (0 = none)', 0, 5000, 5], ['batch', 'Transfer batch (joints)', 1, 200, 1], ['lagMin', 'Transfer time into the bay (min)', 0, 240, 1], ['cv', 'Variability of inspection time (0 to 0.9)', 0, 0.9, 0.05], ['rework', 'Failed and sent back (%)', 0, 50, 1], ['mtbfH', 'Time between breakdowns (h, 0 = none)', 0, 500, 1], ['mttrMin', 'Repair time (min)', 1, 600, 5]];
   var PRESETS = { bay: { name: 'Pipe bay: 630 joints in front of inspection', o: {} }, tight: { name: 'Bay with a cap of 210 already in place', o: { cap: 210, startWip: 210 } }, rough: { name: 'Unreliable inspection (breakdowns and rework)', o: { cap: 210, startWip: 210, mtbfH: 4, mttrMin: 40, rework: 8, cv: 0.4 } } };
   M.PRESETS = PRESETS;
+  /* the fixes the learner can try in run B (same changes as the lever boxes of the simulator form) */
+  M.FIXES = [['cap210', 'Cap the bay at 210 joints'], ['cap120', 'Cap the bay at 120 joints'], ['cap60', 'Cap the bay at 60 joints'], ['cap30', 'Cap the bay at 30 joints'], ['cap8', 'Cap the bay at 8 joints'], ['batch1', 'Transfer joints one at a time'], ['rework', 'Halve the failures sent back'], ['mttr', 'Cut repair time by 40%'], ['cv', 'Halve the variation in inspection time']];
+  M.applyFix = function (c, key) { var d = {}; Object.keys(c).forEach(function (k) { d[k] = c[k]; }); if (/^cap/.test(key)) d.cap = +key.slice(3); else if (key === 'batch1') d.batch = 1; else if (key === 'rework') d.rework = c.rework / 2; else if (key === 'mttr') d.mttrMin = Math.max(1, c.mttrMin * 0.6); else if (key === 'cv') d.cv = c.cv / 2; return d; };
   M.mount = function (host, opts) {
     opts = opts || {}; var id = uid('sm'), sim = null, timer = null, saved = [], animate = !(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches), logCount = 0;
     host.innerHTML = '';
+    var bayHost = null; if (opts.bay3d !== false && JD.bay3d) { bayHost = h('div', { class: 'wf-bay3d' }); host.appendChild(bayHost); }
     var root = h('div', { class: 'jd-sim', role: 'region', 'aria-label': 'Flow simulator' }); host.appendChild(root);
     root.innerHTML = '<p class="jd-flash">SIMULATED DATA. Every figure comes from a teaching model with the assumptions listed below. It does not describe a real plant.</p>' +
       '<div class="jd-simgrid"><form class="jd-controls" aria-label="Simulator settings" onsubmit="return false">' +
@@ -66,5 +70,6 @@
       $('vis').innerHTML = V.wipChart(r.A.series, { title: 'Run A: WIP over time', cap: c.cap, warm: c.warm }) + V.wipChart(r.B.series, { title: 'Run B: WIP over time', cap: lv.cfg.cap, warm: c.warm }); kpis(b); $('clock').textContent = 'Run A against run B, same seed.';
       $('res').innerHTML = '<section class="jd-box"><h4>Run A against run B</h4><p class="jd-sub">Run B changes: ' + (names.length ? names.join(', ') : 'none selected, so B equals A') + '.</p>' + M.compareTable([{ name: 'Run A', m: a }, { name: 'Run B', m: b }]) + '<ul>' + M.explain(a, b).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>'; };
     fillDefaults(opts.preset || 'bay'); if (opts.preset) $('sc').value = opts.preset; reset();
+    if (bayHost) JD.bay3d(bayHost, { cfg: readCfg, validate: S.validate });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
