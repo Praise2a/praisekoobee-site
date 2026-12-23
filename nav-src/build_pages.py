@@ -18,7 +18,7 @@ FW = {
                   '/frameworks/post-at-lab/', 'POST AT LAB'),
     'profit': ('PROFIT', 'Strategy planning',
                'A business case that makes the decision maker hunt for the answer.',
-               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
+               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. Applied in all eight mills. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
                '/frameworks/profit/', 'PROFIT'),
     'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
                'Departments defending their own numbers instead of the plant as a system.',
@@ -107,7 +107,7 @@ HOME_MAIN = '''<main id="view-home">
    <div class="pk-herotext">
     <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I work with plant managers, operations executives and operational excellence leaders in heavy industry. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <p class="lede">I work with executives, operations and plant managers, and improvement leaders in organizations that run on complex operations. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
@@ -193,12 +193,12 @@ HOME_MAIN = '''<main id="view-home">
       </div>
       <div>
         <span class="n">02</span><h3>Strategy Deployment</h3>
-        <p>Translate objectives into actionable portfolios, governance systems, measurable targets and organizational accountability.</p>
+        <p>Turn objectives into a governed portfolio of initiatives, with clear decision criteria, accountability and execution capacity.</p>
         <p class="when"><b>The problem:</b> the cascade stops at the level where everyone already agreed with it.</p>
       </div>
       <div>
         <span class="n">03</span><h3>Strategy Execution</h3>
-        <p>Deliver improvements, manage execution capacity, build capability and sustain measurable results.</p>
+        <p>Execute improvement initiatives, embed new ways of working and build the internal capability to sustain performance.</p>
         <p class="when"><b>The problem:</b> gains that fade after the launch, once the project team has moved on.</p>
       </div>
     </div>
@@ -226,11 +226,11 @@ HOME_MAIN = '''<main id="view-home">
     <div>
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
-      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
+      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in complex operations, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
       <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
       <ul class="pk-facts">
-        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
-        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; freight rail terminal operations; oil and gas field operations on well testing in Grande Prairie and Sylvan Lake.</span></li>
+        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
+        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy.</span></li>
         <li><b>Location</b><span>Regina, Saskatchewan</span></li>
         <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
       </ul>
