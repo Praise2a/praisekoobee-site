@@ -317,7 +317,7 @@ function shared() {
 
 /* ---------- Scene ---------- */
 function Scene(host, opt) {
-  opt = opt || {}; this.opt = opt; this.host = host; this.itemObj = {}; this.spotObj = {}; this.sig = {}; this.orb = { y: 0, p: 0 }; this.hotOn = {}; this.sel = null;
+  opt = opt || {}; this.opt = opt; this.host = host; this.itemObj = {}; this.spotObj = {}; this.sig = {}; this.orb = { y: 0, p: 0 }; this.hotOn = {}; this.sel = null; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.lim = opt.nav ? { y: 1.3, p0: -.35, p1: .7 } : { y: .5, p0: -.22, p1: .3 };
   const sh = shared();
   const cv = document.createElement("canvas"); cv.className = "fs-cv" + (opt.animate === false ? " noanim" : ""); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", opt.label || "The maintenance workshop");
   host.innerHTML = ""; host.appendChild(cv); this.canvas = cv; this.svg = cv; this.ctx = cv.getContext("2d");
@@ -327,6 +327,7 @@ function Scene(host, opt) {
   this.camera = new THREE.PerspectiveCamera(42, 1200 / 720, 0.1, 60);
   this.cam = { p: new THREE.Vector3(), t: new THREE.Vector3(), fov: 42 }; this.setCamNow(opt.view || "all");
   this.build(); this.raycaster = new THREE.Raycaster(); this.pending = true; this.kick();
+  if (opt.nav) this.setupNav();
   if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { this.need = true; this.kick(); }); this.ro.observe(host); }
 }
 Scene.VIEWS = { all: "all", bench: "bench", cabinet: "cabinet", shelves: "shelves", floor: "floor", machines: "machines", tags: "tags" };
@@ -367,10 +368,27 @@ Scene.prototype.setView = function (name, animate) {
   if (!animate || this.opt.animate === false || matchMedia("(prefers-reduced-motion: reduce)").matches) { this.cam.p.copy(to.p); this.cam.t.copy(to.t); this.cam.fov = to.fov; this.camTo = null; this.need = true; this.kick(); return; }
   this.camTo = { from: { p: this.cam.p.clone(), t: this.cam.t.clone() }, to, t0: performance.now(), dur: 650 }; this.kick();
 };
-Scene.prototype.orbit = function (dx, dy) { this.orb.y = Math.max(-.5, Math.min(.5, this.orb.y - dx * .005)); this.orb.p = Math.max(-.22, Math.min(.3, this.orb.p + dy * .003)); this.need = true; this.kick(); };
+Scene.prototype.orbit = function (dx, dy) { const L = this.lim; this.orb.y = Math.max(-L.y, Math.min(L.y, this.orb.y - dx * .005)); this.orb.p = Math.max(L.p0, Math.min(L.p1, this.orb.p + dy * .004)); this.changed(); };
+Scene.prototype.zoomBy = function (f) { this.zoom = Math.max(.3, Math.min(1.7, this.zoom * f)); this.changed(); };
+Scene.prototype.panBy = function (dx, dy) { const k = this.cam.p.distanceTo(this.cam.t) * this.zoom * .0016; this.pan.x = Math.max(-2.5, Math.min(2.5, this.pan.x - dx * k)); this.pan.y = Math.max(-1.5, Math.min(1.5, this.pan.y + dy * k)); this.changed(); };
+Scene.prototype.resetCam = function () { this.orb = { y: 0, p: 0 }; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.changed(); };
+Scene.prototype.changed = function () { this.need = true; this.kick(); if (this.peers) this.peers.forEach((q) => { if (q.ok) { q.orb = Object.assign({}, this.orb); q.zoom = this.zoom; q.pan = Object.assign({}, this.pan); q.need = true; q.kick(); } }); };
+Scene.link = function (list) { list.forEach((a) => { a.peers = list.filter((b) => b !== a); }); };
+Scene.prototype.setupNav = function () {
+  const cv = this.canvas, self = this; cv.classList.add("nav"); cv.tabIndex = 0; const ptr = new Map(); let mode = null, pd = 0;
+  cv.addEventListener("pointerdown", (e) => { ptr.set(e.pointerId, e); cv.setPointerCapture && cv.setPointerCapture(e.pointerId); mode = e.button === 2 || e.shiftKey ? "pan" : "orbit"; if (ptr.size === 2) { const a = [...ptr.values()]; pd = Math.hypot(a[0].clientX - a[1].clientX, a[0].clientY - a[1].clientY); } cv.classList.add("orbiting"); });
+  cv.addEventListener("pointermove", (e) => { if (!ptr.has(e.pointerId)) return; const o = ptr.get(e.pointerId); const dx = e.clientX - o.clientX, dy = e.clientY - o.clientY; ptr.set(e.pointerId, e);
+    if (ptr.size >= 2) { const a = [...ptr.values()]; const d = Math.hypot(a[0].clientX - a[1].clientX, a[0].clientY - a[1].clientY); if (pd) self.zoomBy(pd / d); pd = d; } else if (mode === "pan") self.panBy(dx, dy); else self.orbit(dx, dy); });
+  const up = (e) => { ptr.delete(e.pointerId); pd = 0; if (!ptr.size) cv.classList.remove("orbiting"); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("wheel", (e) => { e.preventDefault(); self.zoomBy(Math.exp(e.deltaY * .0012)); }, { passive: false });
+  cv.addEventListener("contextmenu", (e) => e.preventDefault()); cv.addEventListener("dblclick", () => self.resetCam());
+  cv.addEventListener("keydown", (e) => { const k = e.key; const m = { ArrowLeft: () => self.orbit(-14, 0), ArrowRight: () => self.orbit(14, 0), ArrowUp: () => self.orbit(0, -14), ArrowDown: () => self.orbit(0, 14), "+": () => self.zoomBy(.9), "=": () => self.zoomBy(.9), "-": () => self.zoomBy(1.1), Home: () => self.resetCam() }[k]; if (m) { e.preventDefault(); m(); } });
+};
 Scene.prototype.applyCamera = function () {
-  const d = this.cam.p.clone().sub(this.cam.t); const sph = new THREE.Spherical().setFromVector3(d); sph.theta += this.orb.y; sph.phi = Math.max(.35, Math.min(1.9, sph.phi - this.orb.p)); d.setFromSpherical(sph);
-  this.camera.position.copy(this.cam.t).add(d); this.camera.lookAt(this.cam.t); this.camera.fov = this.cam.fov; this.camera.updateProjectionMatrix();
+  const d = this.cam.p.clone().sub(this.cam.t).multiplyScalar(this.zoom); const sph = new THREE.Spherical().setFromVector3(d); sph.theta += this.orb.y; sph.phi = Math.max(.35, Math.min(1.9, sph.phi - this.orb.p)); d.setFromSpherical(sph);
+  this.camera.position.copy(this.cam.t).add(d); this.camera.lookAt(this.cam.t);
+  if (this.pan.x || this.pan.y) { this.camera.updateMatrixWorld(); const m = this.camera.matrixWorld.elements; const off = new THREE.Vector3(m[0] * this.pan.x + m[4] * this.pan.y, m[1] * this.pan.x + m[5] * this.pan.y, m[2] * this.pan.x + m[6] * this.pan.y); this.camera.position.add(off); this.camera.lookAt(this.cam.t.clone().add(off)); } this.camera.fov = this.cam.fov; this.camera.updateProjectionMatrix();
 };
 
 /* update from a saved state */

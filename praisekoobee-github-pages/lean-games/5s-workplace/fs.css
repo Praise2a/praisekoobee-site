@@ -123,3 +123,8 @@
 
 .fs-cmpv{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs-cmpv button{font:500 .7rem 'IBM Plex Sans',sans-serif;color:#efebe4;background:transparent;border:1px solid rgba(255,255,255,.2);padding:6px 9px;cursor:pointer}.fs-cmpv button[aria-pressed=true]{border-color:#c9a961;color:#e0c786;background:rgba(201,169,97,.14)}.fs-cmpv button:focus-visible{outline:3px solid #e0c786}
 .fs-mbox{position:relative}.fs-mx{position:absolute;top:8px;right:10px;width:38px;height:38px;font:400 1.7rem/1 Arial,sans-serif;color:#efebe4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);cursor:pointer;z-index:2}.fs-mx:hover{background:#c9a961;color:#17130d}.fs-mbox h2{padding-right:44px}
+.fs-cmpt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 8px}.fs-hint{font-size:.74rem;color:#a9a298;line-height:1.4;flex:1 1 260px}
+.fs-tbtn{display:flex;gap:6px}.fs-tbtn button{font:600 .72rem 'IBM Plex Sans',sans-serif;color:#efebe4;background:transparent;border:1px solid rgba(201,169,97,.6);padding:7px 11px;cursor:pointer;min-width:36px}.fs-tbtn button:hover{background:rgba(201,169,97,.16)}.fs-tbtn button:focus-visible{outline:3px solid #e0c786}
+.fs-cv.nav{cursor:grab;touch-action:pan-y}.fs-cv.nav.orbiting{cursor:grabbing}.fs-cv.nav:focus-visible{outline:3px solid #e0c786;outline-offset:-3px}
+.fs-max{position:fixed;inset:0;z-index:500;background:#141211;overflow:auto;padding:14px 18px;color:#efebe4}.fs-max .fs-slider,.fs-max .fs-sv.big{max-width:min(100%,calc((100vh - 190px)*1.667));margin:0 auto}
+@media (max-width:700px){.fs-side{grid-template-columns:1fr}}

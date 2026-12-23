@@ -102,20 +102,21 @@
   };
 
   /* ---------- comparison ---------- */
-  const sceneOf = (host, snap, label, view) => { const sc = new FS.Scene(host, { animate: false, label, view }); sc.update(snap.state, { hints: false }); return sc; };
+  const sceneOf = (host, snap, label, view) => { const sc = new FS.Scene(host, { animate: false, label, view, nav: true }); sc.update(snap.state, { hints: false }); return sc; };
   const CAMS = [["all", "Whole bay"], ["bench", "Bench and board"], ["shelves", "Shelves"], ["machines", "Machines"], ["floor", "Floor"], ["tags", "Red-tag area"]];
   U.mountCompare = function (host, snaps, from, to, labels, modes, view) {
-    modes = modes || ["side", "slider"]; let cur = view || "all"; let stageSc = null; const names = { side: "Side by side", slider: "Slider", stages: "Stage by stage" };
-    host.innerHTML = `<div class="fs-tabs" role="tablist" aria-label="Comparison view">${modes.map((m, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-m="${m}">${names[m]}</button>`).join("")}</div><div class="fs-cmpv" role="group" aria-label="Camera, the same for both views">${CAMS.map((c) => `<button type="button" data-cv="${c[0]}" aria-pressed="${c[0] === cur}">${c[1]}</button>`).join("")}</div><div class="fs-cmp"></div>`;
+    modes = modes || ["side", "slider"]; let cur = view || "all"; let stageSc = null; let scs = []; const navAll = (f) => { const l = scs.length ? scs : stageSc ? [stageSc] : []; if (l[0]) f(l[0]); }; const names = { side: "Side by side", slider: "Slider", stages: "Stage by stage" };
+    host.innerHTML = `<div class="fs-tabs" role="tablist" aria-label="Comparison view">${modes.map((m, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-m="${m}">${names[m]}</button>`).join("")}</div><div class="fs-cmpv" role="group" aria-label="Camera, the same for both views">${CAMS.map((c) => `<button type="button" data-cv="${c[0]}" aria-pressed="${c[0] === cur}">${c[1]}</button>`).join("")}</div><div class="fs-cmpt"><span class="fs-hint">Drag to turn the bay, scroll or pinch to zoom, Shift-drag or right-drag to move. Both sides move together. Double-click resets.</span><span class="fs-tbtn"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset">Reset</button><button type="button" data-z="max" aria-pressed="false">Full screen</button></span></div><div class="fs-cmp"></div>`;
     const body = $(".fs-cmp", host); let timer = null;
     const show = (m) => {
-      clearInterval(timer); $$("[role=tab]", host).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.m === m)));
-      if (m === "side") { body.innerHTML = `<div class="fs-side"><figure><figcaption>${labels[0]}</figcaption><div class="fs-sv" data-i="0"></div></figure><figure><figcaption>${labels[1]}</figcaption><div class="fs-sv" data-i="1"></div></figure></div>`; sceneOf($(".fs-sv[data-i='0']", body), snaps[from], labels[0], cur); sceneOf($(".fs-sv[data-i='1']", body), snaps[to], labels[1], cur); }
+      clearInterval(timer); scs = []; stageSc = null; $$("[role=tab]", host).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.m === m)));
+      if (m === "side") { body.innerHTML = `<div class="fs-side"><figure><figcaption>${labels[0]}</figcaption><div class="fs-sv" data-i="0"></div></figure><figure><figcaption>${labels[1]}</figcaption><div class="fs-sv" data-i="1"></div></figure></div>`; scs = [sceneOf($(".fs-sv[data-i='0']", body), snaps[from], labels[0], cur), sceneOf($(".fs-sv[data-i='1']", body), snaps[to], labels[1], cur)]; FS.Scene.link(scs); }
       else if (m === "slider") {
         body.innerHTML = `<div class="fs-slider" style="--p:50%"><div class="fs-sl a"></div><div class="fs-sl b"></div><div class="fs-sh" aria-hidden="true"><i></i></div><span class="fs-sb l">${labels[0]}</span><span class="fs-sb r">${labels[1]}</span></div><label class="fs-range">Drag to compare <input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></label>`;
-        sceneOf($(".fs-sl.a", body), snaps[to], labels[1], cur); sceneOf($(".fs-sl.b", body), snaps[from], labels[0], cur);
+        scs = [sceneOf($(".fs-sl.a", body), snaps[to], labels[1], cur), sceneOf($(".fs-sl.b", body), snaps[from], labels[0], cur)]; FS.Scene.link(scs);
         const sl = $(".fs-slider", body), r = $("input", body); const set = (v) => sl.style.setProperty("--p", v + "%"); r.oninput = () => set(r.value);
-        let dr = false; const mv = (e) => { const bb = sl.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (e.clientX - bb.left) / bb.width * 100)); r.value = v; set(v); }; sl.onpointerdown = (e) => { dr = true; sl.setPointerCapture(e.pointerId); mv(e); }; sl.onpointermove = (e) => { if (dr) mv(e); }; sl.onpointerup = () => { dr = false; };
+        let dr = false; const mv = (e) => { const bb = sl.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (e.clientX - bb.left) / bb.width * 100)); r.value = v; set(v); }; const nearHandle = (e) => { const bb = sl.getBoundingClientRect(); const hx = bb.left + bb.width * (+r.value) / 100; return Math.abs(e.clientX - hx) < 30; };
+        sl.onpointerdown = (e) => { if (!nearHandle(e)) return; dr = true; sl.setPointerCapture(e.pointerId); mv(e); e.stopPropagation(); }; sl.onpointermove = (e) => { if (dr) mv(e); }; sl.onpointerup = () => { dr = false; };
       } else {
         const lab = ["Original workplace", "After Sort", "After Set in Order", "After Shine", "After Standardize", "After Sustain"];
         body.innerHTML = `<div class="fs-stbtn" role="group" aria-label="Choose a stage">${snaps.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${lab[i]}</button>`).join("")}<button type="button" class="play" id="fs-play">\u25B6 Play</button></div><div class="fs-sv big"></div><div class="fs-mini" aria-live="polite"></div>`;
@@ -127,6 +128,8 @@
     };
     let mode = modes[0]; $$("[role=tab]", host).forEach((t) => t.onclick = () => { mode = t.dataset.m; show(mode); });
     $$(".fs-cmpv [data-cv]", host).forEach((b) => b.onclick = () => { cur = b.dataset.cv; $$(".fs-cmpv [data-cv]", host).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (mode === "stages" && stageSc) stageSc.setView(cur, true); else show(mode); });
+    $$(".fs-tbtn [data-z]", host).forEach((b) => b.onclick = () => { const z = b.dataset.z; if (z === "max") { const on = host.classList.toggle("fs-max"); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Exit full screen" : "Full screen"; window.dispatchEvent(new Event("resize")); return; } navAll((q) => z === "in" ? q.zoomBy(.85) : z === "out" ? q.zoomBy(1.18) : q.resetCam()); });
+    host.addEventListener("keydown", (e) => { if (e.key === "Escape" && host.classList.contains("fs-max")) { e.stopPropagation(); $(".fs-tbtn [data-z=max]", host).click(); } });
     show(modes[0]);
   };
 
