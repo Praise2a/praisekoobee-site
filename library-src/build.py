@@ -42,6 +42,22 @@ TEMPLATES=[
          'Nothing here is locked, and the example prompts are only prompts. No data is pre-filled.'],
   links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Pareto','/library/glossary/#/term/pareto'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching')],
   preview=False),
+ dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 concept selection',short='Compare solution options against a baseline on weighted criteria. Working scores, counts, a ranking and a check on whether the weights decide the result.',kind='Excel \u00b7 1 page',spec='Excel workbook, 7 criteria, up to 4 concepts, scores and ranking',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
+  desc='A concept selection matrix for choosing between solution options. Compare up to four concepts against a baseline on seven weighted criteria, then read the scores, counts and ranking, which work themselves out.',
+  inside=[('Pugh Matrix','The sheet. Seven criteria with weights from 1 to 5, a baseline (the datum), and Concepts A to D scored with S, +, -, ++ or -- from a drop-down list. Better cells turn green and worse cells red. A notes column holds the reason for each score. It prints on one landscape page.'),
+          ('Results','Weighted score for each concept, the count of criteria better, worse and the same, an unweighted score, the score as a percentage of the best possible, a rank, the leading concept (it says so when there is a tie) and a score chart.'),
+          ('Read Me','The steps, the scoring rule and the limits.')],
+  use=['Name the datum, usually the current way or the best-known alternative, and name the concepts.',
+       'Check the criteria and set a weight from 1 to 5 for each one, as a team, before any scoring.',
+       'Compare each concept with the datum one criterion at a time and pick a symbol. Judge every criterion so that + always means better for the project (cheaper, safer, lower risk).',
+       'Read the counts and the - cells as well as the total, then see whether the unweighted ranking agrees with the weighted one.'],
+  notes=['Scoring: S = 0, + = +1, - = -1, ++ = +2, -- = -2, each multiplied by the weight. The symbols have no fixed numbers, so the +2 and -2 values for ++ and -- are a convention chosen for this template. Change the formulas if your team uses another scale.',
+         'The criteria and the layout of the sheet come from the Pugh analysis tab in the DMAIC toolkit used for this site. Rename or replace the criteria to suit your decision.',
+         'Scores are judgement. Write the reason for each symbol in the Notes column so another team can see why you scored it that way.',
+         'A concept can lead on points and still fail on a criterion that matters, such as safety. The sheet warns when there are - or -- cells, and when the weights change the ranking.',
+         'It is a screening tool. A common next step is to take the leader, improve it with the best features of the others, and run the matrix again.'],
+  links=[('Glossary: Countermeasure matrix','/library/glossary/#/term/countermeasure-matrix'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving')],
+  preview=False),
 ]
 
 _SID=[0]
@@ -63,6 +79,12 @@ def _cover(x,y,w,h,kind,lines,ed):
         pts='M%.1f %.1f'%(dx,dy)
         for i in range(5): pts+=' L%.1f %.1f L%.1f %.1f'%(dx+i*.085*w,dy-i*5.2*s,dx+(i+1)*.085*w,dy-i*5.2*s)
         g+='<path d="%s" fill="none" stroke="#8D816C" stroke-width=".8"/><circle cx="%.1f" cy="%.1f" r="1.5" fill="#CDB894"/>'%(pts,dx+5*.085*w,dy-4*5.2*s)
+    elif kind=='grid':
+        gx=dx; gy=dy-24*s; cw=.1*w; ch_=8*s
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'
+        for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
+        for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
+        g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
     else:
         bw=.17*w; bh=22*s
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
@@ -73,9 +95,10 @@ def _scene(label,covers):
             '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
 L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
+    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, concept selection'))
     if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
-SCENE_SET=_scene('Covers of the 5S Audit Workbook and the A3 Problem-Solving Report standing together',_cover(82,76,128,180,'stairs',L5,'Excel workbook')+_cover(206,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
+SCENE_SET=_scene('Covers of the 5S Audit Workbook, the Pugh Matrix and the A3 Problem-Solving Report standing together',_cover(44,92,116,164,'stairs',L5,'Excel workbook')+_cover(152,72,130,184,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(262,44,150,212,'sheet',L3,'Excel workbook, prints on A3'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -199,6 +222,9 @@ QA=[
   ('How do I know I have found the root cause?',
    '<p>A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures.</p><p>Watch for confirmation bias, where you only look for evidence that fits. The A3 template has a box for how the cause was verified.</p>',
    [('Glossary: Root cause verification',G+'root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')]),
+  ('How do I choose between several possible fixes?',
+   '<p>Use a decision matrix so the comparison is explicit. In a Pugh matrix you pick a baseline, usually the current way, agree the criteria and their weights first, then compare each option with the baseline one criterion at a time as better, the same or worse. Add up the weighted scores, then read the - cells as well as the total.</p><p>Treat the result as a screening step. Scores are judgement, so write the reason for each one, check whether the weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
+   [('Pugh Matrix template','/library/templates/pugh-matrix/'),('Glossary: Countermeasure matrix',G+'countermeasure-matrix')]),
   ('Why does every 5 Whys end at "human error"?',
    '<p>Because the chain stopped too early. "Human error" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people.</p><p>Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful.</p>',
    [('Glossary: 5 Whys',G+'five-whys'),('Glossary: Poka-yoke',G+'poka-yoke')]),
@@ -243,7 +269,7 @@ CSS='''<style>
 .lt-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .lt-foot span{color:var(--muted)}.lt-foot b{color:var(--accent);font-weight:500}
 .lt-item{padding:0;border:0;background:none}
-.lt-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:10px}
+.lt-pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:10px}
 .lt-prod{display:flex;flex-direction:column;background:#1B1917;border:1px solid rgba(205,184,148,.14);border-radius:18px;overflow:hidden;color:#D9CFC3}
 .lt-shot{display:block;background:#ECE6DE;line-height:0}.lt-shot svg{width:100%;height:auto;display:block}
 .lt-pbody{flex:1;display:flex;flex-direction:column;padding:26px}
@@ -261,7 +287,6 @@ CSS='''<style>
 .lt-pbody .lt-dl{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:0 30px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#0F0E0D!important;background:linear-gradient(100deg,#8A7350 0%,#D9C6A0 28%,#F4E9CF 46%,#B49A72 64%,#8A7350 100%);box-shadow:0 10px 30px -12px rgba(138,115,80,.6),inset 0 1px 0 rgba(255,255,255,.5);margin:0}
 .lt-pbody .lt-items{list-style:none;margin:0 0 14px;padding:0}.lt-items li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(205,184,148,.18);padding:10px 0;font-size:14px}.lt-items li:last-child{border-bottom:1px solid rgba(205,184,148,.18)}.lt-items a{color:#F3EDE4!important;text-decoration:none}.lt-items a:hover{color:#E0C786!important}.lt-items span{color:#9A938B;font-size:12px;white-space:nowrap}
 .lt-detail{display:grid;grid-template-columns:minmax(300px,453px) minmax(0,1fr);gap:40px;align-items:start}.lt-one{max-width:453px}
-@media (max-width:1000px){.lt-pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.lt-pgrid{grid-template-columns:1fr}.lt-detail{grid-template-columns:1fr}.lt-one{max-width:none}}
 .lt-item{scroll-margin-top:90px}
 .lt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:10px}
@@ -290,6 +315,9 @@ CSS='''<style>
 .qa-q[open] summary::after{content:"\\2212"}
 .qa-a{padding:0 0 20px;max-width:72ch;color:var(--t2);font-size:.97rem}.qa-a p{margin:0 0 12px}
 .qa-none{display:none;color:var(--muted);padding:26px 0}
+:root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
+:root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
+:root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
@@ -320,12 +348,12 @@ def main():
     spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); QM=importlib.util.module_from_spec(spec); spec.loader.exec_module(QM)
     FD=SITE+'/library/templates/files/'
     # one zip with every template plus a short readme
-    zname='audit-and-a3-starter-set.zip'
+    zname='template-starter-set.zip'
     with zipfile.ZipFile(FD+zname,'w',zipfile.ZIP_DEFLATED) as z:
         for t_ in TEMPLATES:
             zi=zipfile.ZipInfo(t_['file'],(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED; z.writestr(zi,open(FD+t_['file'],'rb').read())
         zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
-        z.writestr(zi,'Audit and A3 Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
+        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
     zsize=os.path.getsize(FD+zname)//1024
     def cover_of(t_): return scene_single(t_['cover'])
     def card(t_):
@@ -333,7 +361,7 @@ def main():
                 '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
                 t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Audit and A3 Starter Set</h2><p class="lt-sub">Two Excel workbooks</p><p class="lt-desc">Both templates in one download: a one-page 5S audit for checking an area, and an A3 report for working the problems the audit turns up.</p>'
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel workbooks, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit for checking an area, the A3 report for working the problems it finds, and the Pugh matrix for choosing between the fixes.</p>'
             '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
@@ -352,7 +380,7 @@ def main():
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
            '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
-           '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n<p class="lt-note">Also available in the <a href="/library/templates/">Audit and A3 Starter Set</a>, one download with both templates.</p></div></article>\n')%(
+           '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n<p class="lt-note">Also available in the <a href="/library/templates/">Template Starter Set</a>, one download with every template.</p></div></article>\n')%(
            E(t_['title']),E(t_['desc']),t_['slug'],cover_of(t_),E(t_['tag']),E(t_['sub']),E(t_['spec']),E(t_['fmt']),os.path.getsize(FD+t_['file'])//1024,t_['file'],prev,inside,use,notes,links)
         w('/library/templates/%s/index.html'%t_['slug'],page(head,foot,script,'library-templates',t_['title']+' | Templates',t_['desc'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'],[('Praise Koobee','https://praisekoobee.com/'),('Templates','https://praisekoobee.com/library/templates/'),(t_['title'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'])],b))
     for old,new_ in (('audits-and-checklists','5s-audit-workbook'),('problem-solving','a3-problem-solving-report')):

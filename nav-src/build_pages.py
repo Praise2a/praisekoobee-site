@@ -18,7 +18,7 @@ FW = {
                   '/frameworks/post-at-lab/', 'POST AT LAB'),
     'profit': ('PROFIT', 'Strategy planning',
                'A business case that makes the decision maker hunt for the answer.',
-               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
+               'A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. Applied in all eight mills. An article on PROFIT is in progress for ASQ\u2019s Lean & Six Sigma Review.',
                '/frameworks/profit/', 'PROFIT'),
     'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
                'Departments defending their own numbers instead of the plant as a system.',
@@ -47,27 +47,41 @@ FW = {
 }
 
 
+FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
+    'postatlab': ('-1,-0.06', 0, 'Strategy planning: the intake side of the funnel, G0 to G2'),
+    'profit': ('-1,-0.06', 1, 'Strategy planning: the intake side, and the business case reviewed at each gate'),
+    'higher': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
+    'gframe': ('all', 0, 'The whole funnel, G0 to G5'),
+    'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
+    'dift': ('-0.06,0.06', 0, 'Strategy execution: the neck at G3'),
+    'funnel': ('all', 1, 'The whole funnel and every gate'),
+    'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
+}
+
+
 def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
 def fw_btn(k, sub=None):
     n, st, pr, tx, hr, lk = FW[k]
-    return ('<button class="pk-fw" type="button" aria-pressed="false" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
-            % (esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
+    fo, ri, wh = FOCUS[k]
+    return ('<button class="pk-fw" type="button" aria-pressed="false" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
+            % (fo, ri, esc(wh), esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
 
 
 FUNNEL_SVG = '''<svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
   <rect class="neck" x="368" y="0" width="24" height="160"/>
   <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
   <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
-  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="440" y="154" style="text-anchor:start">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
+  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="380" y="154">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
 </svg>'''
 
 
 def method_map(extra_class=''):
     return f'''<div class="pk-map {extra_class}">
-  {FUNNEL_SVG}
+  <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
+  <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
   <div class="pk-cols">
     <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('postatlab')}{fw_btn('profit')}</div>
     <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
@@ -93,7 +107,7 @@ HOME_MAIN = '''<main id="view-home">
    <div class="pk-herotext">
     <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I work with plant managers, operations executives and operational excellence leaders in heavy industry. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <p class="lede">I work with executives, operations and plant managers, and improvement leaders in organizations that run on complex operations. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
@@ -179,12 +193,12 @@ HOME_MAIN = '''<main id="view-home">
       </div>
       <div>
         <span class="n">02</span><h3>Strategy Deployment</h3>
-        <p>Translate objectives into actionable portfolios, governance systems, measurable targets and organizational accountability.</p>
+        <p>Turn objectives into a governed portfolio of initiatives, with clear decision criteria, accountability and execution capacity.</p>
         <p class="when"><b>The problem:</b> the cascade stops at the level where everyone already agreed with it.</p>
       </div>
       <div>
         <span class="n">03</span><h3>Strategy Execution</h3>
-        <p>Deliver improvements, manage execution capacity, build capability and sustain measurable results.</p>
+        <p>Execute improvement initiatives, embed new ways of working and build the internal capability to sustain performance.</p>
         <p class="when"><b>The problem:</b> gains that fade after the launch, once the project team has moved on.</p>
       </div>
     </div>
@@ -212,11 +226,11 @@ HOME_MAIN = '''<main id="view-home">
     <div>
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
-      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in heavy industry, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
+      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in complex operations, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
       <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
       <ul class="pk-facts">
-        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
-        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; freight rail terminal operations; oil and gas field operations on well testing in Grande Prairie and Sylvan Lake.</span></li>
+        <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
+        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy.</span></li>
         <li><b>Location</b><span>Regina, Saskatchewan</span></li>
         <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
       </ul>
@@ -301,6 +315,7 @@ HEAD = '''<!DOCTYPE html>
 <footer></footer>
 <script src="/nav.js"></script>
 <script src="/pk.js"></script>
+<script src="/funnel3d.js" defer></script>
 <script src="/theme.js"></script>
 </body>
 </html>
@@ -442,6 +457,8 @@ def main():
             s = s.replace('<link rel="stylesheet" href="/theme.css">', '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="/theme.css">' % css, 1)
     if 'src="/pk.js"' not in s:
         s = s.replace('<script src="/nav.js"></script>', '<script src="/nav.js"></script>\n<script src="/pk.js"></script>', 1)
+    if 'src="/funnel3d.js"' not in s:
+        s = s.replace('<script src="/pk.js"></script>', '<script src="/pk.js"></script>\n<script src="/funnel3d.js" defer></script>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     write(os.path.join(ROOT, 'frameworks', 'index.html'), frameworks_page())
     write(os.path.join(ROOT, 'learning-hub', 'index.html'), hub_page())

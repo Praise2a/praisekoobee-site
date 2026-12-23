@@ -135,7 +135,7 @@ def footer_html():
     <div class="ft">
       <div class="ft-brand">
         <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
-        <p>Strategy planning, deployment and execution for multi-site heavy industry. Based in Regina, Saskatchewan.</p>
+        <p>Strategy planning, deployment and execution for organizations that run on complex operations. Based in Regina, Saskatchewan.</p>
       </div>
       {cols}
     </div>

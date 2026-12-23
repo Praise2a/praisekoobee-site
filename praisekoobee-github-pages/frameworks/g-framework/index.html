@@ -809,7 +809,7 @@ footer{padding:72px 0 40px}
     <div class="ft">
       <div class="ft-brand">
         <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
-        <p>Strategy planning, deployment and execution for multi-site heavy industry. Based in Regina, Saskatchewan.</p>
+        <p>Strategy planning, deployment and execution for organizations that run on complex operations. Based in Regina, Saskatchewan.</p>
       </div>
       <div><h4>The Koobee Method</h4><ul><li><a href="/frameworks/">Method Overview</a></li><li><a href="/frameworks/#frameworks">Original Frameworks</a></li></ul></div><div><h4>Learning Hub</h4><ul><li><a href="/lean-sensei/">Lean Sensei</a></li><li><a href="/lean-games/">Lean Games</a></li><li><a href="/consulting/">Industry Toolkits</a></li><li><a href="/library/templates/">Templates and Tools</a></li><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/qa/">Questions and Answers</a></li><li><a href="/#brief">The Operating Brief</a></li></ul></div><div><h4>Advisory</h4><ul><li><a href="/advisory/">How I Work</a></li><li><a href="/advisory/#areas-of-work">Services</a></li><li><a href="/#contact" data-contact>Get in Touch</a></li></ul></div><div><h4>About</h4><ul><li><a href="/#about">Praise Koobee</a></li><li><a href="/#credentials">Professional Credentials</a></li><li><a href="/#contact" data-contact>Contact</a></li></ul></div>
     </div>
@@ -1417,7 +1417,7 @@ footer{padding:72px 0 40px}
   var NS=56,xs=[],k;for(k=0;k<=64;k++)xs.push(-1+2*k/64);
   GATES.forEach(function(g){if(xs.indexOf(g)<0)xs.push(g);});xs.sort(function(a,b){return a-b;});
   function hex(v,f){v=(v||'').trim();var m=/^#?([0-9a-f]{6})$/i.exec(v);if(!m)return f;var n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255];}
-  var W=0,H=0,dpr=1,yaw=0.55,pitch=0.24,drag=null,offYaw=0,offPitch=0,t0=0,visible=true,raf=0,spin=!REDUCED,lastT=0;
+  var W=0,H=0,dpr=1,yaw=0.55,pitch=0.24,drag=null,offYaw=0,offPitch=0,t0=0,visible=true,raf=0,spin=false,lastT=0;
   function size(){var b=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,b.width);H=Math.max(1,b.height||W*0.7);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
   function draw(time){
     if(!W)size(); var cs=getComputedStyle(document.documentElement);

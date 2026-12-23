@@ -44,7 +44,7 @@ REFS={
 'deming':'Deming, W. E. Out of the Crisis. MIT Center for Advanced Engineering Study, 1982.',
 'ishikawa':'Ishikawa, K. Guide to Quality Control. Asian Productivity Organization, 1976.',
 'tague':'Tague, N. R. The Quality Toolbox, 2nd ed. ASQ Quality Press, 2005.',
-'mann':'Mann, D. Creating a Lean Culture: Tools to Sustain Lean Conversions, 3rd ed. CRC Press, 2014.',
+'mann':'Mann, D. Creating a Lean Culture: Tools to Sustain Lean Conversions, 3rd ed. Productivity Press (CRC Press, Taylor & Francis), 2015. Released October 2014; the copyright page reads 2015.',
 'ries':'Ries, E. The Lean Startup. Crown Business, 2011.',
 'akao':'Akao, Y. (ed.) Quality Function Deployment: Integrating Customer Requirements into Product Design. Productivity Press, 1990.',
 'maskell':'Maskell, B. H. and Baggaley, B. Practical Lean Accounting. Productivity Press, 2004.',
