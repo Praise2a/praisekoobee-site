@@ -149,7 +149,7 @@ example: For a flange machining step, the plan shows bore diameter measured with
 benefits: Clear, shared control rules and reaction to deviation.
 limits: A plan that is not followed or updated has no effect.
 mistakes: Copying the plan for a similar part without review; No reaction plan; Not involving operators
-rel: error-proofing-verification sops fmea built-in-quality
+rel: error-proofing-verification sops built-in-quality
 ref: montgomery
 
 + error-proofing-verification
