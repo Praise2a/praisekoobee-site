@@ -226,7 +226,7 @@
     function chk(label, ok, detail) { out.push({ label: label, ok: !!ok, detail: detail || '' }); }
     var inc = {}, outc = {}; n.forEach(function (x) { inc[x.id] = 0; outc[x.id] = 0; }); e.forEach(function (x) { if (ids[x.from] && ids[x.to]) { outc[x.from]++; inc[x.to]++; } });
     chk('Every box has a sentence of at least 3 words', n.length > 0 && n.every(function (x) { return C.wordCount(x.text) >= 3; }));
-    chk('Every box is connected to the diagram', n.length > 1 && n.every(function (x) { return inc[x.id] + outc[x.id] > 0; }));
+    if (kind !== 'ec') chk('Every box is connected to the diagram', n.length > 1 && n.every(function (x) { return inc[x.id] + outc[x.id] > 0; }));
     /* cycles */
     var state = {}, cyc = false; function dfs(id) { if (state[id] === 1) { cyc = true; return; } if (state[id] === 2) return; state[id] = 1; e.forEach(function (x) { if (x.from === id && ids[x.to]) dfs(x.to); }); state[id] = 2; } if (kind !== 'ec') n.forEach(function (x) { dfs(x.id); });
     if (kind === 'crt' || kind === 'frt' || kind === 'tt') chk('No circular cause and effect (a loop needs a separate analysis)', !cyc);
