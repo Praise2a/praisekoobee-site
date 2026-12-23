@@ -153,7 +153,7 @@
   /* KPIs over the window after warm-up */
   P.results = function () {
     var S = this, cfg = S.cfg, W = S.warm || { t: 0, wipArea: 0, yardArea: 0, shipped: 0, scrapped: 0, released: 0, good: {}, st: S.stations.map(function (s) { return { qArea: 0, scrap: 0, finished: 0, m: s.machines.map(function () { return { busy: 0, setup: 0, down: 0, blocked: 0 }; }) }; }), shipN: 0 };
-    var T = S.now - W.t, days = T / cfg.minPerDay, o = { windowDays: days, minutes: T };
+    var T = Math.max(S.now - W.t, 1e-6), days = T / cfg.minPerDay, o = { windowDays: days, minutes: T };
     o.shipped = (S.shipped - W.shipped) / days; o.good = {}; cfg.products.forEach(function (p) { o.good[p.id] = ((S.good[p.id] || 0) - (W.good[p.id] || 0)); }); o.goodTotal = S.shipped - W.shipped;
     o.throughput = o.goodTotal / days; o.released = (S.released - W.released) / days; o.scrapUnits = S.scrapped - W.scrapped; o.scrapPerDay = o.scrapUnits / days;
     o.wip = (S.wipArea - W.wipArea) / T; o.yard = (S.yardArea - W.yardArea) / T; o.wipEnd = S.wip;
