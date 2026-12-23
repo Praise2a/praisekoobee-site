@@ -1,5 +1,6 @@
 /* Lean Factory Floor v2: a large 3D plant. three.js (MIT, vendored). Every model, texture and layout here is built for this page from basic shapes. */
 import * as THREE from "three";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -24,7 +25,7 @@ const BUF = [
 const ENDBUF = [[25.4, 4], [24.1, 4]];
 const RAW_SPAWN = new THREE.Vector3(5.5, TOP + 0.02, -12);
 const PRESETS = {
-  plant:   { p: [31, 44, 62], t: [31, 0, -2] },
+  plant:   { p: [31, 36, 48], t: [31, 0, -2] },
   wide:    { p: [31, 52, 78], t: [31, 0, -1] },
   fab:     { p: [10, 7.5, -2], t: [11, 1.2, -13] },
   paint:   { p: [28, 10, 0], t: [28, 1.6, -12.5] },
@@ -359,9 +360,9 @@ LF.View = function (canvas, stage) {
   /* ---- sizing, presets, adaptive quality ---- */
   function resize() {
     W = stage.clientWidth || 1000; H = stage.clientHeight || Math.round(W * 0.5625); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%";
-    camera.aspect = W / H; camera.fov = W / H < 1 ? 60 : 36; camera.updateProjectionMatrix();
+    camera.aspect = W / H; camera.fov = W / H < 1 ? 60 : 36; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H);
   }
-  resize();
+  resize(); watchPanels(stage, resize);
   let tween = null;
   function goto(name) { const p = PRESETS[name]; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
   let lastFilled = 0, lastMissed = 0, clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, pickT = 0;

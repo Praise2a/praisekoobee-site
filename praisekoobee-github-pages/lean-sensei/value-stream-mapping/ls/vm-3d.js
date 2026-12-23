@@ -11,7 +11,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a mapped value stream. Each process is lit by its state and each stock point shows the units waiting. The tables beside it list the same run." });
   if (!S) return null;
-  kit.caption(host, { text: "The mapped value stream, left to right. The lamp over each process shows what it is doing right now. Crates are the stock waiting in front of a process; the chart above gives the exact count at each stock point. The customer is at the right.", key: [["#3ddc6a", "running"], ["#ffb000", "starved: waiting for parts"], ["#4aa3ff", "blocked: next buffer full"], ["#ff3b2f", "down"]] });
+  kit.caption(host, { text: "The mapped value stream, left to right. The lamp over each process shows what it is doing right now. Crates are the stock waiting in front of a process; once the run starts, the chart above gives the count at each stock point. The customer is at the right.", key: [["#3ddc6a", "running"], ["#ffb000", "starved: waiting for parts"], ["#4aa3ff", "blocked: next buffer full"], ["#ff3b2f", "down"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], truck = null, lastShip = 0, truckT = -1;
   const bufX = (j) => (j === 0 ? px[0] - 5.2 : j === n ? px[n - 1] + 5.2 : (px[j - 1] + px[j]) / 2);
