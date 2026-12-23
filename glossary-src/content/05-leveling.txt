@@ -126,9 +126,9 @@ purpose: To set the smallest sensible batch size and the replenishment frequency
 how: Compute the total changeover and run time of one cycle of all products and divide the available time.
 when: When scheduling shared equipment.
 apply: List products; Gather changeover and run times; Compute; Compare with the needed frequency; Reduce changeover; Re-compute
-example: A shared forming press with 6 products has changeover 45 min each and runs 4.2 h of production per day demand.
-formula: EPEI = (Sum of changeover times + Sum of run times to meet demand per interval) / (Available time per day x OEE factor, if used) // in days
-worked: Changeovers 6 x 45 min = 270 min. Daily demand run time 252 min. Available 480 min per day. // Per day of demand: 252 min run. Cycle of 1 day demand = 270 + 252 = 522 min > 480, so EPEI cannot be 1 day. With 2 days of demand: 270 + 504 = 774 min, over 2 days (960 min) fits, so EPEI = 2 days.
+example: A shared forming press makes six products, each needing a 45-minute changeover. Demand takes 4.2 hours of run time per day. The team asks how often it can make every product.
+formula: EPEI (days) = (Sum of changeover times for all products + Run time needed to build one interval of demand) / Available time per day
+worked: 6 products, changeover 45 min each = 270 min. Run time to build 2 days of demand = 504 min. Available time = 480 min per day. // EPEI = (270 + 504) / 480 = 1.6 days, so a 2-day cycle fits, with about 0.4 day spare. A 1-day cycle would need 270 + 252 = 522 min, over the 480 available.
 benefits: Shows the link between changeover and batch size.
 limits: Assumes steady demand.
 mistakes: Ignoring unplanned stops
@@ -163,7 +163,7 @@ example: Two shifts in peak weeks and one in low weeks, with the cell able to ru
 benefits: Stable cost.
 limits: Needs cross-training.
 mistakes: Using overtime as the plan
-rel: level-loading shojinka flexible-manpower workload-leveling
+rel: level-loading flexible-manpower flexible-manpower workload-leveling
 ref: hopp lexicon
 
 ## build-to-order | Build-to-Order | 254 | 5 | Manufacturing Concept | 15
@@ -208,7 +208,7 @@ example: A controller calls extra support for a late line.
 benefits: Single point of control.
 limits: Can centralise too much.
 mistakes: Overriding the pull signals
-rel: heijunka-box information-flow pacemaker-process mrp
+rel: heijunka-box information-flow pacemaker-process
 ref: lex:production-control lexicon
 
 ## pitch-board | Pitch Board | 337 | 5 | Tool | 1

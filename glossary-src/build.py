@@ -68,6 +68,7 @@ def main():
         if c.get('worked'): d['worked']=c['worked'].replace(' // ','\n')
         if c.get('note'): d['note']=c['note']
         d['refs']=[refobj(k) for k in c.get('ref','').split()]
+        if any(len(c.get(k,''))<m for k,m in [('detail',120),('purpose',50),('how',50),('example',80),('benefits',40),('limits',40)]): d['brief']=True
         det.setdefault(c['cat'],{})[c['id']]=d
     num2c={}
     for c in cons:

@@ -159,6 +159,7 @@ function renderTerm(id){
     var alt=(c.alt||[]).join(', '); if(alt) h+='<p class="gl-note">Also called: '+esc(alt)+'</p>';
     h+='<div class="gl-meta"><a class="gl-chip" href="'+href({cat:c.cat,v:'az'})+'">'+esc(CAT[c.cat][1])+'</a>'+(c.sec||[]).map(function(i){return '<a class="gl-chip" href="'+href({cat:i,v:'az'})+'">'+esc(CAT[i][1])+'</a>'}).join('')+'<span class="gl-chip">Catalog '+c.nums.map(function(n){return '#'+n}).join(', ')+'</span></div>';
     h+='<div class="gl-def" id="gl-short">'+esc(c.short)+'</div>';
+    if(d.brief) h+='<p class="gl-note"><b>Short reference entry.</b> This term has a concise write-up. A fuller explanation is planned.</p>';
     h+='<div class="gl-acts"><button class="gl-btn" type="button" id="gl-copy">Copy definition</button><button class="gl-btn" type="button" id="gl-save" aria-pressed="'+saved+'">'+(saved?'\u2605 Saved':'\u2606 Save')+'</button><button class="gl-btn" type="button" id="gl-link">Copy link</button><button class="gl-btn" type="button" id="gl-print">Print</button></div>';
     if(c.jp){ var j=c.jp.split('|').map(function(x){return x.trim()}); h+=sec('Japanese term','<div class="gl-jp"><b lang="ja">'+esc(j[0])+'</b> '+(j[1]?esc(j[1]):'')+(j[2]?' &mdash; '+esc(j[2]):'')+'</div>'); }
     h+=sec('Explanation',para(d.detail));

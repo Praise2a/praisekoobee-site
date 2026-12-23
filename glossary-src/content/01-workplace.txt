@@ -116,7 +116,7 @@ example: On an automotive door-assembly line, an operator who cannot fit a clip 
 benefits: Faster detection and response, fewer defects passed downstream, and data on the real causes of disruption.
 limits: Without a reliable response, an andon system teaches people that calling does not help. Signals alone do not solve the underlying causes.
 mistakes: Punishing operators for pulling the cord; Having too few responders; Never reviewing the call log; Silencing the signals to keep the line running
-rel: andon-response automatic-line-stop fixed-position-stop jidoka visual-controls
+rel: andon-response automatic-line-stop fixed-position-stop-system jidoka visual-controls
 learn: jidoka
 play: andon
 ref: ohno lexicon lex:andon
@@ -235,7 +235,7 @@ example: A plant launching a new pipe size sets up an obeya with the schedule, t
 benefits: Faster decisions, shared understanding and fewer handoff delays.
 limits: It takes time from senior people, and walls become stale when not updated. It does not substitute for individual accountability.
 mistakes: Making the room a presentation space; Letting attendance lapse; Showing every measure; Updating only after the meeting
-rel: tier-meetings visual-management strategy-deployment concept-paper daily-management-system
+rel: tier-meetings visual-management hoshin-kanri concept-paper daily-management-system
 learn: 5s
 ref: liker lexicon lex:obeya
 note: Entries 14 (Obeya Rooms) and 181 (Obeya Management) are one concept: the room, and the way it is used to manage.

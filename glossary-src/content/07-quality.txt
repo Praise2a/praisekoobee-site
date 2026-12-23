@@ -268,5 +268,5 @@ example: A fitting is designed with a tolerance that the plant can hold.
 benefits: Lower cost of quality.
 limits: Needs knowledge.
 mistakes: Late involvement
-rel: qfd lean-product-development built-in-quality concurrent-engineering
+rel: qfd lppd built-in-quality concurrent-engineering
 ref: morgan ward

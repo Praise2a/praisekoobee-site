@@ -11,7 +11,7 @@ example: A pipe-end threading operation has two operators with a sequence of 14 
 benefits: Stable quality and output, quicker training and a baseline for improvement.
 limits: A standard that is not followed or not updated adds paperwork. It does not suit work with high variation unless set at a suitable level.
 mistakes: Writing standards from the office; Treating the standard as fixed; No audit of adherence; Setting times from the best performer
-rel: standardized-work-combination-table standardized-work-chart production-capacity-sheet sops kaizen takt-time twi-job-instruction
+rel: combination-table standardized-work-chart production-capacity-sheet sops kaizen takt-time twi-job-instruction
 learn: std
 ref: ohno monden lexicon lex:standardized-work
 
@@ -47,7 +47,7 @@ limits: Needs careful timing.
 mistakes: Using estimated times; Forgetting walking
 rel: standardized-work standardized-work-chart operator-machine-charts multimachine-handling takt-time
 learn: std
-ref: lexicon lex:standardized-work-combination-table dennis
+ref: lexicon lex:combination-table dennis
 
 ## standardized-work-chart | Standardized Work Chart | 78 | 6 | Tool | 3
 alt: Standard work layout; Work chart; Standardized work diagram
@@ -61,7 +61,7 @@ example: A drawing of a cell with 11 numbered positions and a quality check at p
 benefits: Quick understanding of the work.
 limits: Static.
 mistakes: Outdated charts
-rel: standardized-work standardized-work-combination-table standard-wip spaghetti-diagrams
+rel: standardized-work combination-table standard-wip spaghetti-diagrams
 learn: std
 ref: lexicon lex:standardized-work-chart
 

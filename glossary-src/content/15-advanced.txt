@@ -1,0 +1,792 @@
+## lean-transformation | Lean Transformation | 227 | 15 | Framework | 12
+alt: Lean transformation; Lean journey
+short: The company-wide change, over years, from traditional management to a lean system of operations, management and culture.
+detail: The Lean Enterprise Institute describes the transformation as a change in how an organization thinks and works, including purpose, process, people, and the management system that supports them. It is not a collection of tools. It takes years and visible leadership.
+purpose: To change how the organization works.
+how: Set direction, build capability, run improvement and align management.
+when: Whenever an organization commits to lean.
+apply: Define purpose and true north; Choose a pilot value stream; Build coaching capability; Install daily management; Spread by yokoten; Review and adjust
+example: A pipe plant starts with one value stream, then adds daily management and expands across three years.
+benefits: Durable change.
+limits: Takes years and leadership attention.
+mistakes: Tool deployment without management change; Declaring victory early
+rel: lean-transformation-roadmap toyota-production-system hoshin-kanri continuous-improvement-culture
+ref: womack lexicon lex:lean-transformation-model
+
+## toyota-production-system | Toyota Production System | 228 | 15 | Framework | 3
+alt: TPS; Toyota system
+short: The production and management system developed at Toyota, built on just-in-time and jidoka, with standardized work, leveling and kaizen as foundations.
+detail: Taiichi Ohno and others developed TPS from the 1940s to the 1970s. It is often drawn as a house with the goal of quality, cost, delivery and safety, two pillars (just-in-time and jidoka), and a base of leveling, standardized work and stability. Many lean methods derive from it. Not all lean methods came from Toyota, and TPS is a whole system, not a toolbox.
+purpose: To make high-quality product at low cost with short lead time.
+how: Flow, pull, jidoka, leveling and kaizen working together.
+when: As a reference system.
+apply: Study the house; Build stability; Add flow and pull; Add jidoka; Keep improving
+example: Toyota assembly lines show takt-paced flow with andon and kanban supply.
+benefits: Integrated approach.
+limits: Cannot be copied tool by tool.
+mistakes: Tool picking
+rel: jit jidoka heijunka standardized-work toyota-way lean-thinking
+ref: ohno liker spear lexicon lex:toyota-production-system
+
+## toyota-way | Toyota Way | 229 | 15 | Principle | 12
+alt: The Toyota Way; Toyota Way 2001
+short: The set of values and principles of Toyota, built on two pillars: continuous improvement and respect for people.
+detail: Toyota published The Toyota Way 2001 as an internal statement. Jeffrey Liker later organised the practices into fourteen principles in four groups: philosophy, process, people and partners, and problem solving.
+purpose: To state the values.
+how: Lived through leadership.
+when: Always.
+apply: Study; Reflect; Practise
+example: Toyota's problem-solving expects genchi genbutsu.
+benefits: Cultural depth.
+limits: Interpretations vary.
+mistakes: Quoting without practising
+rel: respect-for-people genchi-genbutsu kaizen toyota-production-system
+ref: liker
+
+## lppd | Lean Product and Process Development | 230,308 | 15 | Framework | 15
+alt: LPPD; Lean Product Development; Toyota product development system
+short: The approach to developing products and the processes that make them that applies lean principles, centred on knowledge creation, set-based design, a chief engineer and cross-functional flow.
+detail: Ward and Sobek describe LPPD from the study of Toyota. It treats development as knowledge creation and reuse, with learning cycles, set-based concurrent engineering and a chief engineer who owns the product concept. Lean product development and LPPD are used here as one concept.
+purpose: To develop better products faster.
+how: Build knowledge, explore sets of options, converge late.
+when: Development.
+apply: Define value; Create a concept paper; Set up teams; Run learning cycles
+example: A pump design team explores three impeller concepts in parallel.
+benefits: Better products.
+limits: Different from manufacturing lean.
+mistakes: Copying manufacturing tools
+rel: set-based-concurrent-engineering chief-engineer-system concept-paper rapid-learning-cycles
+ref: ward morgan
+note: Entries 230 and 308 are treated as one concept.
+
+## set-based-concurrent-engineering | Set-Based Concurrent Engineering | 231,310 | 15 | Method | 15
+alt: SBCE; Set-Based Design; Set-based engineering
+short: A design approach that keeps several alternatives open in parallel and narrows them as knowledge grows, instead of choosing one early.
+detail: Ward and others describe it from Toyota. Teams define feasible sets of solutions, explore them, share what they learn across functions and eliminate options with data. Later choices cost less to change.
+purpose: To avoid costly rework.
+how: Explore sets and narrow.
+when: Development with uncertainty.
+apply: Define criteria; Explore sets; Eliminate; Converge
+example: Three material options are tested in parallel for a coupling.
+benefits: Robust designs.
+limits: Needs resources.
+mistakes: Not killing options
+rel: lppd rapid-prototyping trade-off-curves concurrent-engineering
+ref: ward morgan
+note: Entries 231 and 310 are treated as one concept.
+
+## a3-management | A3 Management | 232 | 15 | Management System | 10
+alt: A3 management process
+short: Using A3 reports as the way managers and staff discuss problems, proposals and plans, so that thinking is visible and coached.
+detail: Shook describes A3 management as a process of learning and agreement, with the A3 as the tool. Managers coach authors and decisions are reached by reviewing the sheet together.
+purpose: To manage by learning.
+how: Coach A3s.
+when: Always.
+apply: Write; Coach; Agree; Follow up
+example: A manager reviews A3s weekly.
+benefits: Alignment.
+limits: Time.
+mistakes: Using as report
+rel: a3-problem-solving a3-coaching hoshin-kanri
+ref: shook sobek
+
+## rapid-learning-cycles | Rapid Learning Cycles | 233 | 15 | Method | 11
+alt: Learning cycles; Rapid experimentation
+short: Short build-test-learn loops used to reduce uncertainty early, in product development and improvement.
+detail: Each cycle states what is to be learned, runs a test and records the result. Cycles are short and many.
+purpose: To learn fast.
+how: Test and review.
+when: Uncertainty.
+apply: State question; Test; Record; Next
+example: Weekly prototype tests.
+benefits: Speed.
+limits: Needs rigour.
+mistakes: No question
+rel: rapid-prototyping pdca lean-startup lppd
+ref: ward ries
+
+## design-for-flow | Design for Flow | 234 | 15 | Principle | 3
+alt: Design for manufacturing flow
+short: Designing products and processes so that they can be made in continuous flow with little setup and low variation.
+detail: Choices include part count, standard parts, tolerance and process capability. It links product design to cell design.
+purpose: To ease flow.
+how: Involve production early.
+when: Design.
+apply: Review designs; Reduce variants
+example: Common bolt sizes.
+benefits: Easier flow.
+limits: Trade-offs.
+mistakes: Late input
+rel: lppd cellular-manufacturing 3p design-in-quality
+ref: ward
+
+## lean-automation | Lean Automation | 235 | 15 | Principle | 7
+alt: Lean automation; Smart automation
+short: Automation that is simple, right-sized and built on stable processes, so it supports people and flow instead of replacing judgment.
+detail: Toyota prefers to automate after the process is stable and to use low-cost devices. Jidoka, chaku-chaku and karakuri are examples.
+purpose: To automate wisely.
+how: Standardise first.
+when: Always.
+apply: Stabilise; Choose simple; Test
+example: A simple auto-eject.
+benefits: Low cost.
+limits: Limited scope.
+mistakes: Automating waste
+rel: jidoka chaku-chaku karakuri low-cost-intelligent-automation
+ref: lexicon liker
+
+## chaku-chaku | Chaku-Chaku | 236,278 | 15 | Technique | 3
+alt: Chaku-Chaku Line; Load-load; Load-load line
+short: A cell design where the operator loads each machine in turn and moves on while the machine runs and unloads automatically.
+detail: The Lean Lexicon describes chaku-chaku as load-load: operators only load, and machines complete the cycle and eject the piece. It is used in U-shaped lines with auto-eject and often with jidoka. The Japanese kanji are omitted here because they are not confirmed.
+purpose: To cut walking and make operators more productive.
+how: Machines auto-eject; operator moves in sequence.
+when: Machining cells.
+apply: Add auto-eject; Set sequence; Balance
+example: A cell with five machines is served by two operators.
+benefits: Productivity.
+limits: Needs reliable machines.
+mistakes: No jidoka
+rel: hanedashi multimachine-handling lean-automation u-cells
+ref: lex:chaku-chaku lexicon
+note: Entries 236 (Chaku-Chaku) and 278 (Chaku-Chaku Line) are one concept: the technique and the line built with it.
+
+## karakuri | Karakuri Kaizen | 237 | 15 | Technique | 11
+alt: Karakuri; Karakuri kaizen
+jp: からくり | karakuri | mechanism, mechanical trick
+short: Low-cost mechanical devices, often using gravity, springs or levers, that perform simple work such as moving or feeding parts without power.
+detail: The word karakuri refers to traditional Japanese mechanical dolls. In lean, it describes simple gravity or lever mechanisms that do work. Examples include gravity chutes and cam-driven feeders. They are made by the people at the line.
+purpose: To automate cheaply.
+how: Design simple mechanisms.
+when: Material movement.
+apply: Find a motion; Design; Test
+example: A weighted lever that feeds bins.
+benefits: Low cost.
+limits: Limited tasks.
+mistakes: Safety
+rel: lean-automation low-cost-intelligent-automation chaku-chaku
+ref: lexicon
+
+## right-sized-equipment | Right-Sized Equipment | 238 | 15 | Principle | 3
+alt: Right-sized tools; Right-sizing
+short: Equipment sized to fit the flow, small enough to sit in a cell and run at takt with short changeovers.
+detail: The Lean Lexicon uses right-sized tools. They avoid monuments, allow flexible capacity and support capital linearity.
+purpose: To fit flow.
+how: Specify for takt.
+when: Purchasing.
+apply: Define needs; Specify; Compare
+example: Two small ovens replace one big oven.
+benefits: Flexibility.
+limits: Unit cost.
+mistakes: Buying by cost per unit of capacity only
+rel: monument-equipment capital-linearity flexible-manufacturing-cells
+ref: lex:right-sized-tools lexicon
+
+## low-cost-intelligent-automation | Low-Cost Intelligent Automation | 239 | 15 | Technique | 7
+alt: LCIA; Low-cost automation
+short: Simple sensors, fixtures and controls added to equipment to give it basic judgement, at a cost far below full automation.
+detail: Examples include a limit switch that detects a missing part, a timer that stops a feed, or a simple counter. They are used for jidoka and poka-yoke.
+purpose: To add intelligence cheaply.
+how: Add sensors.
+when: Jidoka.
+apply: Identify need; Fit sensor; Test
+example: A sensor that stops a press if a part is missing.
+benefits: Cheap.
+limits: Basic.
+mistakes: Bypass
+rel: lean-automation jidoka poka-yoke karakuri
+ref: lexicon
+
+## flexible-manpower | Flexible Manpower Systems | 240,276 | 15 | Principle | 6
+alt: Shojinka; Flexible manpower line; Flexible staffing
+jp: 少人化 | flexible-manpower | flexible manpower
+short: The ability to change the number of operators in a line or cell to match demand while keeping the work balanced.
+detail: The Lean Lexicon says flexible-manpower means a flexible manpower line, sometimes called labor linearity, and distinguishes it from shoninka and shoryokuka. It depends on cross-trained operators, U-shaped layouts and standard work for each staffing level.
+purpose: To flex labour with demand.
+how: Cross-train and plan routes.
+when: Variable demand.
+apply: Train; Write standard work per level; Practise
+example: A cell runs with 2 to 4 operators.
+benefits: Flexibility.
+limits: Training.
+mistakes: Not rebalancing
+rel: labor-linearity u-cells multi-skilled-operator-development multiprocess-handling
+ref: lex:shojinka lexicon
+note: Entries 240 and 276 are treated as one concept; the Lean Lexicon distinguishes flexible-manpower from two similar Japanese words.
+
+## multi-skilled-operator-development | Multi-Skilled Operator Development | 241 | 15 | Practice | 6
+alt: Cross-training; Skill matrix; Multi-skilling
+short: Training operators to do several jobs and tracking the skills in a matrix so staffing can flex.
+detail: A skills matrix shows each person's level for each job. Training is planned to fill gaps, using job instruction.
+purpose: To build flexibility.
+how: Assess, train, track.
+when: Always.
+apply: Build matrix; Plan training; Review
+example: A matrix for a cell.
+benefits: Flexibility.
+limits: Time.
+mistakes: No time for training
+rel: flexible-manpower twi-job-instruction standardized-work
+ref: twi dinero
+
+## digital-lean-management | Digital Lean Management | 242 | 15 | Method | 13
+alt: Digital lean; Lean 4.0
+short: Using digital tools, such as screens, apps and data feeds, to support lean routines such as boards, audits and problem solving, while keeping their purpose.
+detail: Digital tools can collect data and share boards across sites. Risks include replacing talk at the gemba and hiding problems. Practice is to digitise after the manual routine works.
+purpose: To support.
+how: Digitise carefully.
+when: Mature routines.
+apply: Start manual; Digitise; Review
+example: A screen shows live OEE.
+benefits: Data.
+limits: Can displace gemba.
+mistakes: Digitising a poor routine
+rel: digital-vsm visual-kpi-dashboards e-kanban process-mining
+ref: lexicon
+
+## digital-vsm | Digital Value Stream Mapping | 243 | 15 | Method | 2
+alt: Digital VSM
+short: Building and updating value stream maps from system data, and sometimes simulating them, instead of by hand only.
+detail: Tools may combine ERP, MES and sensor data. Hand mapping at the gemba remains a way of understanding.
+purpose: To refresh maps.
+how: Link data.
+when: Large systems.
+apply: Map by hand; Link data; Update
+example: A live map shows inventory days.
+benefits: Speed.
+limits: Data quality.
+mistakes: Skipping gemba
+rel: value-stream-mapping discrete-event-simulation digital-lean-management
+ref: rothershook
+
+## discrete-event-simulation | Discrete-Event Simulation | 244 | 15 | Method | 15
+alt: DES; Simulation
+short: A computer model of a process in which events such as arrivals and completions occur at points in time, used to test changes before making them.
+detail: Models include queues, resources and variation. They help test staffing, batch sizes and layouts. They complement mapping.
+purpose: To test.
+how: Build, validate, run.
+when: Complex flows.
+apply: Model; Validate; Experiment
+example: A model of a finishing line tests three buffer sizes.
+benefits: Low risk.
+limits: Model quality.
+mistakes: Unvalidated models
+rel: digital-vsm littles-law line-balancing bottleneck-analysis
+ref: hopp
+
+## process-mining | Process Mining | 245 | 15 | Method | 2
+alt: Process discovery from logs
+short: Analysing event logs from systems to reconstruct how a process actually runs, including variations, loops and delays.
+detail: Tools take timestamps and case numbers and show the paths taken. It is useful for office processes and order flows.
+purpose: To see real flow.
+how: Extract logs.
+when: System data.
+apply: Extract; Discover; Analyse
+example: Order approvals.
+benefits: Facts.
+limits: Data.
+mistakes: Ignoring gemba
+rel: process-mapping digital-vsm digital-lean-management
+ref: lexicon
+
+## lean-portfolio-management | Lean Portfolio Management | 246 | 15 | Framework | 12
+alt: Lean portfolio; Improvement portfolio
+short: Managing the set of improvement and development projects as a whole, choosing, funding and reviewing them against strategy and capacity.
+detail: Limits on work in progress apply to projects. Selection uses value and effort. It parallels hoshin kanri.
+purpose: To focus.
+how: Rank and limit.
+when: Always.
+apply: List; Rank; Limit; Review
+example: A site limits itself to ten projects.
+benefits: Focus.
+limits: Needs data.
+mistakes: Too many
+rel: improvement-governance hoshin-kanri
+ref: lexicon
+
+## value-stream-management | Value Stream Management | 247 | 15 | Management System | 12
+alt: VSM (management); Value stream-based management
+short: Organizing management and measures around value streams instead of functions, with a manager and a plan for each.
+detail: Each value stream has a leader, a plan and performance measures. It links improvement and daily management.
+purpose: To manage flow.
+how: Organise.
+when: Org.
+apply: Define streams; Assign; Review
+example: Three streams in a plant.
+benefits: Flow.
+limits: Change.
+mistakes: Function silos
+rel: value-stream-manager value-stream-improvement value-stream-mapping lean-management-accounting
+ref: rothershook womack
+
+## continuous-improvement-management-systems | Continuous Improvement Management Systems | 248 | 15 | Management System | 12
+alt: CIMS; CI management system; Lean management system
+short: The combined set of routines, roles, boards and reviews through which an organization directs and sustains improvement.
+detail: It links daily management, improvement projects, governance and training. Names differ by company.
+purpose: To sustain improvement.
+how: Install and review.
+when: Always.
+apply: Define; Install; Review
+example: A plant's operating system.
+benefits: Sustain.
+limits: Takes years.
+mistakes: Bolt-on
+rel: daily-management-system improvement-governance lean-transformation
+ref: mann
+
+## basic-stability | Basic Stability | 251 | 15 | Principle | 3
+alt: Stable process; Stability
+short: Having capable, available and flexible manpower, machines, materials and methods, so that improvements can happen and last.
+detail: The Lean Lexicon says a process with basic stability is capable (can reliably make good parts), available (can produce when needed at takt) and flexible (can change over between a few items). It is required for effective JIT.
+purpose: To prepare.
+how: Build in 4Ms.
+when: Before pull.
+apply: Assess; Fix; Review
+example: A press with reliable uptime.
+benefits: Foundation.
+limits: Takes work.
+mistakes: Starting pull before stability
+rel: four-ms jit heijunka tpm
+ref: lex:basic-stability lexicon
+
+## capital-linearity | Capital Linearity | 255 | 15 | Principle | 3
+alt: Capital linearity
+short: Buying equipment so that capacity can be added or removed in small steps, keeping capital per unit nearly constant as volume changes.
+detail: The Lean Lexicon contrasts one large line with several small cells. Small units give flexibility.
+purpose: To scale.
+how: Choose small.
+when: Investment.
+apply: Compare; Choose
+example: Ten cells instead of one line.
+benefits: Flexibility.
+limits: Unit cost.
+mistakes: Ignoring
+rel: right-sized-equipment labor-linearity monument-equipment
+ref: lex:capital-linearity lexicon
+
+## greenfield | Greenfield | 260 | 15 | Manufacturing Concept | 15
+alt: Greenfield site
+short: A new site or plant built from scratch, with no existing buildings, layout or habits to work around.
+detail: Greenfield gives freedom to design for flow. It also carries risk because there is no experience at the site.
+purpose: To design freely.
+how: Use 3P.
+when: New plants.
+apply: Define needs; Design; Build
+example: A new plant.
+benefits: Freedom.
+limits: Cost.
+mistakes: Copying old layouts
+rel: brownfield 3p design-for-flow
+ref: lexicon
+
+## brownfield | Brownfield | 261 | 15 | Manufacturing Concept | 15
+alt: Brownfield site
+short: An existing site, with buildings, equipment and routines in place, that is changed rather than built new.
+detail: Constraints include building layout and equipment. Lean changes happen within them, step by step.
+purpose: To plan change.
+how: Work within constraints.
+when: Existing plants.
+apply: Map; Plan steps
+example: Cells in an old hall.
+benefits: Lower capital.
+limits: Constraints.
+mistakes: Ignoring building
+rel: greenfield cellular-manufacturing kaikaku
+ref: lexicon
+
+## hanedashi | Hanedashi | 262 | 15 | Technique | 7
+alt: Auto-eject; Part ejector
+short: A device that ejects the finished part from a machine automatically at the end of the cycle.
+detail: The Lean Lexicon refers to hanedashi as auto-eject. It frees the operator, who loads and moves on, and supports chaku-chaku and multi-machine work. Kanji are omitted because they are not confirmed.
+purpose: To free operators.
+how: Add ejection.
+when: Machines.
+apply: Design; Test
+example: A lathe ejects parts to a chute.
+benefits: Time.
+limits: Design.
+mistakes: Part damage
+rel: chaku-chaku multimachine-handling jidoka
+ref: lexicon
+
+## labor-linearity | Labor Linearity | 264 | 15 | Principle | 6
+alt: Labour linearity
+short: Manning a process, usually a cell, so that the number of operators rises and falls with volume while labour per unit stays nearly level.
+detail: The Lean Lexicon notes Toyota calls this a flexible manpower line.
+purpose: To flex.
+how: Cross-train.
+when: Variable demand.
+apply: Train; Rebalance
+example: A cell with 2 to 5 operators.
+benefits: Cost stable.
+limits: Training.
+mistakes: Fixed staffing
+rel: flexible-manpower capital-linearity u-cells
+ref: lex:labor-linearity lexicon
+
+## 3p | Production Preparation Process (3P) | 273 | 15 | Method | 3
+alt: 3P; Production Preparation Process
+short: A method for designing a production process from scratch using cardboard mock-ups and cross-functional teams to explore several options.
+detail: The Lean Lexicon describes 3P as a way of designing products and processes to use the least resources. Teams build full-scale models, test flow and choose among alternatives.
+purpose: To design lean processes.
+how: Mock up and test.
+when: New processes.
+apply: Define needs; Mock up; Test; Select
+example: A team builds a cell from cartons.
+benefits: Early learning.
+limits: Needs time.
+mistakes: Skipping options
+rel: design-for-flow early-equipment-management greenfield lppd
+ref: lex:3p lexicon
+
+## lean-transformation-roadmap | Lean Transformation Roadmap | 294 | 15 | Framework | 12
+alt: Lean roadmap; Lean deployment plan
+short: A staged plan for a lean transformation, showing phases, milestones and capability to build over several years.
+detail: Roadmaps list pilot areas, training, systems and reviews.
+purpose: To plan.
+how: Phase.
+when: Start.
+apply: Phase; Milestone; Review
+example: A three-year plan.
+benefits: Direction.
+limits: Must adapt.
+mistakes: Rigid plan
+rel: lean-transformation lean-maturity-assessment hoshin-kanri
+ref: lexicon
+
+## chief-engineer-system | Chief Engineer System | 299,300 | 15 | Management System | 12
+alt: Shusa; Chief engineer; Shusa system
+jp: 主査 | shusa | chief engineer
+short: A product development leadership role in which one chief engineer, the shusa, holds responsibility for the whole product from concept to launch.
+detail: Toyota's chief engineer is responsible for the vehicle's concept, customer value and profit, with authority through technical leadership rather than formal power. Morgan and Liker describe the system. Chief Engineer System and Shusa are one concept here.
+purpose: To keep integrity.
+how: Lead the concept.
+when: Development.
+apply: Appoint; Define role; Support
+example: A chief engineer for a new valve line.
+benefits: Integrity.
+limits: Needs a strong person.
+mistakes: No authority
+rel: concept-paper lppd cross-functional-teams resident-engineer
+ref: morgan ward
+note: Entries 299 and 300 are one concept (Shusa is the Japanese title for the chief engineer).
+
+## concept-paper | Concept Paper | 301 | 15 | Tool | 15
+alt: Concept paper
+short: A short document, written by the chief engineer, that states the product concept, the customer, key targets and the approach.
+detail: The Lean Enterprise Institute describes the concept paper as a powerful tool to align a development team.
+purpose: To align.
+how: Write and share.
+when: Concept.
+apply: Study customer; Write; Review
+example: A one-page paper.
+benefits: Alignment.
+limits: Needs insight.
+mistakes: Long papers
+rel: chief-engineer-system customer-gemba lppd
+ref: ward lexicon
+
+## concurrent-engineering | Concurrent Engineering | 302 | 15 | Method | 15
+alt: Simultaneous engineering
+short: Developing product and process at the same time with cross-functional teams, so that production issues are found early.
+detail: Functions overlap their work and exchange information early.
+purpose: To cut time.
+how: Overlap.
+when: Development.
+apply: Form team; Share; Overlap
+example: Tooling starts before design is frozen.
+benefits: Speed.
+limits: Risk of rework.
+mistakes: Poor communication
+rel: set-based-concurrent-engineering cross-functional-teams lppd
+ref: ward
+
+## concurrent-continuous-flow | Concurrent and Continuous Flow | 303 | 15 | Principle | 3
+alt: Development flow
+short: Letting development tasks overlap and move in small batches through the team, instead of in large phases handed off between functions.
+detail: Sources use this phrase loosely for flow in product development. Definitions vary.
+purpose: To speed development.
+how: Small batches.
+when: Development.
+apply: Break work; Overlap
+example: Weekly releases.
+benefits: Speed.
+limits: Needs coordination.
+mistakes: Big handoffs
+rel: concurrent-engineering rapid-learning-cycles lppd
+ref: ward
+note: This term is used loosely in the literature. The description here is general and should be checked against the source Praise has in mind.
+
+## cross-functional-teams | Cross-Functional Teams | 304 | 15 | Practice | 12
+alt: Cross-functional team
+short: Teams made of people from different functions who work together on a shared goal.
+detail: Teams include design, production, quality and supply.
+purpose: To integrate.
+how: Form.
+when: Always.
+apply: Choose members; Set goal
+example: A launch team.
+benefits: Integration.
+limits: Conflict.
+mistakes: No leader
+rel: obeya chief-engineer-system concurrent-engineering
+ref: morgan
+
+## customer-gemba | Customer Gemba | 305 | 15 | Practice | 2
+alt: Go and see the customer
+short: Visiting the place where the customer uses the product to understand real needs.
+detail: Engineers observe use, not only survey.
+purpose: To learn.
+how: Visit.
+when: Concept.
+apply: Plan; Visit; Report
+example: Engineers visit a plant that uses their pumps.
+benefits: Insight.
+limits: Time.
+mistakes: Sales-only visits
+rel: genchi-genbutsu concept-paper qfd
+ref: ward
+
+## decision-flow | Decision Flow | 306 | 15 | Tool | 2
+alt: Decision map
+short: A map of key decisions in a process, who makes them and what information they need.
+detail: Used in development and management.
+purpose: To clarify.
+how: Map.
+when: Design.
+apply: List; Order; Assign
+example: Release approvals.
+benefits: Clarity.
+limits: Detail.
+mistakes: Too many
+rel: swimlane-diagrams raci lppd
+ref: lexicon
+note: The term is not defined in the Lean Lexicon. This entry is a general description.
+
+## knowledge-reuse | Knowledge Reuse | 307 | 15 | Practice | 11
+alt: Reusable knowledge
+short: Capturing what has been learned in a form that later projects can reuse, such as checklists and trade-off curves.
+detail: Checklists store lessons.
+purpose: To reuse.
+how: Capture.
+when: Development.
+apply: Capture; Store
+example: A design checklist.
+benefits: Speed.
+limits: Upkeep.
+mistakes: Unused
+rel: trade-off-curves organizational-learning lppd
+ref: ward
+
+## rapid-prototyping | Rapid Prototyping | 309 | 15 | Technique | 15
+alt: Prototyping
+short: Quickly making physical or digital models to test ideas and learn early.
+detail: Cheap prototypes shorten learning cycles.
+purpose: To test.
+how: Build quickly.
+when: Early.
+apply: Plan; Build; Test
+example: 3D-printed fixture.
+benefits: Speed.
+limits: Limits.
+mistakes: Over-polish
+rel: rapid-learning-cycles set-based-concurrent-engineering 3p
+ref: ward ries
+
+## study-phase-kentou | Study Phase (Kentou) | 311 | 15 | Method | 15
+alt: Kentou; Study phase
+short: An early phase of product development where options are explored and knowledge is built before a design is selected.
+detail: Kentou refers to study. Kanji not confirmed here.
+purpose: To explore.
+how: Study.
+when: Early.
+apply: Explore; Learn
+example: Concept trials.
+benefits: Better choices.
+limits: Time.
+mistakes: Rushing
+rel: set-based-concurrent-engineering concept-paper lppd
+ref: ward
+
+## target-costing | Target Costing | 312 | 15 | Method | 13
+alt: Target cost
+short: Setting the allowable cost from the selling price and required profit, then designing the product to meet it.
+detail: Allowable cost equals price minus profit. The design team works to the target.
+purpose: To control cost.
+how: Subtract and design.
+when: Design.
+apply: Set price; Set profit; Compute; Design
+example: Price 100, profit 15, target 85.
+formula: Target cost = Selling price - Required profit
+worked: 100 - 15. // 85.
+benefits: Cost discipline.
+limits: Needs market data.
+mistakes: Cost-plus thinking
+rel: qfd lppd lean-management-accounting
+ref: ward lexicon
+
+## trade-off-curves | Trade-Off Curves | 313 | 15 | Tool | 15
+alt: Limit curves; Tradeoff curves
+short: Charts that show how one design characteristic varies with another, so teams can make informed trade-offs.
+detail: They store knowledge from tests.
+purpose: To decide.
+how: Plot.
+when: Design.
+apply: Test; Plot
+example: Pressure drop against pipe diameter.
+benefits: Fast decisions.
+limits: Test cost.
+mistakes: Outdated
+rel: knowledge-reuse set-based-concurrent-engineering lppd
+ref: ward
+
+## towering-technical-competencies | Towering Technical Competencies | 314 | 15 | Principle | 11
+alt: Technical excellence
+short: Deep technical skill in engineers, built over years, valued in lean product development.
+detail: Morgan and Liker discuss it as a part of Toyota's system.
+purpose: To keep skill.
+how: Develop.
+when: Always.
+apply: Mentor; Rotate
+example: Senior mentoring.
+benefits: Quality.
+limits: Slow.
+mistakes: Neglect
+rel: lppd chief-engineer-system lean-leadership-development
+ref: morgan
+
+## qfd | Quality Function Deployment (QFD) | 315 | 15 | Method | 7
+alt: QFD; House of quality
+short: A method that translates customer requirements into design and process characteristics through a series of matrices.
+detail: Yoji Akao developed QFD in Japan in the 1960s. The first matrix links customer needs to technical characteristics.
+purpose: To link needs.
+how: Matrices.
+when: Design.
+apply: List needs; List specs; Relate
+example: A matrix for a valve.
+benefits: Focus.
+limits: Effort.
+mistakes: Too big
+rel: design-in-quality customer-gemba lppd target-costing
+ref: akao
+
+## resident-engineer | Resident Engineer | 317 | 15 | Practice | 15
+alt: Resident engineers
+short: An engineer from the development team placed at a production or supplier site to solve problems and carry knowledge both ways.
+detail: Resident engineers link design and plants.
+purpose: To connect.
+how: Place.
+when: Launch.
+apply: Assign; Report
+example: An engineer at the plant.
+benefits: Learning.
+limits: Cost.
+mistakes: Isolation
+rel: chief-engineer-system lean-product-launch design-in-quality
+ref: morgan
+
+## lean-product-launch | Lean Product Launch | 318 | 15 | Practice | 15
+alt: Launch
+short: Preparing and starting production of a new product with trial builds, early problem solving and quick learning.
+detail: Launch uses pilot builds and close problem solving.
+purpose: To launch well.
+how: Pilot.
+when: Launch.
+apply: Pilot; Review
+example: Three trial builds.
+benefits: Smooth start.
+limits: Time.
+mistakes: Skipping pilots
+rel: resident-engineer 3p early-equipment-management
+ref: ward
+
+## lean-enterprise | Lean Enterprise | 340 | 15 | Framework | 15
+alt: Extended enterprise; Lean extended enterprise
+short: An organization, with its suppliers and customers, working together to create value and remove waste across the whole value stream.
+detail: Womack and Jones describe the lean enterprise as firms aligned to the stream.
+purpose: To align.
+how: Share.
+when: Mature.
+apply: Align; Share
+example: Shared planning.
+benefits: Flow.
+limits: Trust.
+mistakes: Forcing
+rel: lean-thinking value-stream-management supplier-development
+ref: womack
+
+## lean-consumption | Lean Consumption | 341 | 15 | Principle | 15
+alt: Lean consumption
+short: Applying lean thinking to the customer's side: making it easy for customers to get what they need with little time and effort.
+detail: Womack and Jones wrote about lean consumption and lean provision in Lean Solutions. The Lean Lexicon describes lean consumption as providing exactly what the customer wants.
+purpose: To serve customers.
+how: Analyse customer time.
+when: Services.
+apply: Map; Cut effort
+example: Easy ordering.
+benefits: Value.
+limits: Needs data.
+mistakes: Shifting work to customers
+rel: lean-provision lean-thinking
+ref: womacksol lex:lean-consumption
+
+## lean-provision | Lean Provision | 342 | 15 | Principle | 15
+alt: Lean provision
+short: Applying lean thinking to the supplier's side of a product or service, so that provision serves the customer with little waste.
+detail: Lean provision mirrors lean consumption. The Lean Lexicon describes it as a way for providers to deliver with minimal waste.
+purpose: To serve.
+how: Streamline.
+when: Services.
+apply: Map; Redesign
+example: Single-visit repair.
+benefits: Efficiency.
+limits: Needs data.
+mistakes: Ignoring customer
+rel: lean-consumption lean-thinking
+ref: womacksol lex:lean-provision
+
+## lean-startup | Lean Startup | 344 | 15 | Framework | 15
+alt: Build-measure-learn
+short: A method for building new ventures through short build-measure-learn loops and validated learning.
+detail: Eric Ries developed it, drawing on lean ideas. It is a complementary method, not part of the Toyota system.
+purpose: To reduce risk.
+how: Build minimum products.
+when: Uncertainty.
+apply: Hypothesis; Build; Measure; Learn
+example: A minimum offer.
+benefits: Learning.
+limits: Context.
+mistakes: Skipping measure
+rel: rapid-learning-cycles pdca lean-thinking
+ref: ries
+note: Lean Startup is a complementary method developed by Eric Ries and inspired by lean thinking. It did not originate at Toyota.
+
+## lean-thinking | Lean Thinking | 345 | 15 | Principle | 15
+alt: Five lean principles
+short: The approach described by Womack and Jones in five principles: specify value, identify the value stream, make value flow, let the customer pull and pursue perfection.
+detail: Lean Thinking (1996) generalised the study of Toyota. The five principles are used as a guide for any business.
+purpose: To guide.
+how: Apply in order.
+when: Always.
+apply: Define value; Map stream; Flow; Pull; Perfect
+example: A service redesign.
+benefits: Simple frame.
+limits: General.
+mistakes: Skipping value
+rel: perfection value-stream-mapping pull-production flow-production
+ref: womack lexicon
+
+## perfection | Perfection | 348 | 15 | Principle | 11
+alt: Pursuit of perfection
+short: The fifth lean principle: the continual drive toward an ideal in which value flows without waste.
+detail: Perfection is a direction, not an end state. Womack and Jones present it as the goal of the other four principles.
+purpose: To direct.
+how: Keep improving.
+when: Always.
+apply: Set direction; Improve
+example: Zero defects as a direction.
+benefits: Direction.
+limits: Never reached.
+mistakes: Treating it as a target date
+rel: lean-thinking true-north kaizen
+ref: womack

@@ -64,7 +64,7 @@ example: A tube-cutting and deburring cell in a U runs with two operators at 80 
 benefits: Short walking, easy rebalance, close teamwork.
 limits: Needs floor space shaped for it and equipment that can be placed this way.
 mistakes: Shape without balance; Blocking the centre with material
-rel: cellular-manufacturing shojinka multiprocess-handling standardized-work-combination-table
+rel: cellular-manufacturing flexible-manpower multiprocess-handling combination-table
 learn: lb std
 ref: lexicon lex:u-shaped-cell monden
 
@@ -102,7 +102,7 @@ worked: Operator times 52, 61, 58, 49 s at takt 60 s. // Loads: 86.7, 101.7, 96.
 benefits: Clear picture and a common basis for balancing discussions.
 limits: A snapshot of average times; does not show variation.
 mistakes: Using estimated times; Mixing walking with work; Ignoring skills
-rel: line-balancing takt-time standardized-work-combination-table eight-wastes
+rel: line-balancing takt-time combination-table eight-wastes
 learn: lb
 ref: lexicon lex:yamazumi-board dennis
 note: Entries 36 (Operator Balance Charts) and 46 (Yamazumi Charts) are the same chart under two names.
@@ -277,6 +277,7 @@ when: When loads fluctuate and cause overtime and idle time.
 apply: Chart load; Find peaks; Shift work to troughs; Add rules for release; Review weekly
 example: A coating booth is loaded 120 percent on Mondays and 60 percent on Fridays. Releasing a fixed number of orders per day lowers Monday to 95 percent and raises Friday to 90.
 formula: Load % = Work content assigned / Capacity x 100
+worked: Work assigned 54 h against capacity 60 h. // 54 / 60 x 100 = 90 percent.
 benefits: Less overtime and steadier output.
 limits: Needs flexibility in release dates.
 mistakes: Levelling averages while ignoring peaks
