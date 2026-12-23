@@ -1,0 +1,143 @@
+/* Value stream map drawing. Returns an SVG string from a state and its analysis. No DOM, no randomness.
+   Symbols follow the common value stream mapping set (Rother and Shook, Learning to See): customer and supplier, process box with data box,
+   inventory triangle, push arrow, supermarket, FIFO lane, truck, kanban, load levelling box, kaizen burst, production control, information flow. */
+(function (g) {
+  "use strict";
+  var MAP = {}, VM = g.VM;
+  var W = 1560, H = 640, BG = "#1A1816", PANEL = "#2A2622", LINE = "#C5BDB2", INK = "#E8E2D6", MUTE = "#A39B90", GOLD = "#C9A961", YEL = "#E3B341", GRN = "#6FB58A", BLU = "#6BA7D6", RED = "#E0705A";
+  var PX = [285, 500, 715, 930, 1145], PY = 250, GAPX = [177, 392, 607, 822, 1037];   // process centres; stock x on the arrow after each (index 0 is in front of cut)
+  MAP.W = W; MAP.H = H - 74; MAP.PX = PX;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function t(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + Math.round((o.size || 12) * 1.14 * 10) / 10 + '" fill="' + (o.fill || INK) + '" text-anchor="' + (o.anchor || "middle") + '" font-weight="' + (o.bold ? 600 : 400) + '" font-family="IBM Plex Sans,Arial,sans-serif"' + (o.cls ? ' class="' + o.cls + '"' : "") + '>' + esc(s) + "</text>"; }
+  function r(x, y, w, h, fill, stroke, rx, sw) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + (fill || "none") + '" stroke="' + (stroke || "none") + '" stroke-width="' + (sw || 1.5) + '"/>'; }
+  function ln(x1, y1, x2, y2, c, w, extra) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (c || LINE) + '" stroke-width="' + (w || 1.5) + '" ' + (extra || "") + "/>"; }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function f1(n) { return (Math.round(n * 10) / 10).toString(); }
+  var DEFS = '<defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + LINE + '"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + BLU + '"/></marker><marker id="mG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + GRN + '"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="' + LINE + '" stroke-width="2"/></pattern></defs>';
+
+  function factory(x, y, name, sub, hl) {
+    return '<g data-sym="' + (hl || "") + '">' + '<path d="M' + (x - 36) + " " + (y + 26) + "L" + (x - 36) + " " + (y - 4) + "L" + (x - 19) + " " + (y - 15) + "L" + (x - 19) + " " + (y - 4) + "L" + (x - 2) + " " + (y - 15) + "L" + (x - 2) + " " + (y - 4) + "L" + (x + 15) + " " + (y - 15) + "L" + (x + 15) + " " + (y - 26) + "L" + (x + 24) + " " + (y - 26) + "L" + (x + 24) + " " + (y + 26) + 'Z" fill="' + PANEL + '" stroke="' + LINE + '" stroke-width="1.6"/>' + t(x, y + 44, name, { size: 12, bold: 1 }) + (sub ? t(x, y + 58, sub, { size: 10.5, fill: YEL }) : "") + "</g>";
+  }
+  function truck(x, y, label, sub) {
+    return '<g>' + r(x - 34, y - 14, 42, 26, PANEL, LINE, 3, 1.6) + r(x + 8, y - 6, 22, 18, PANEL, LINE, 3, 1.6) + '<circle cx="' + (x - 20) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/><circle cx="' + (x + 18) + '" cy="' + (y + 14) + '" r="4.5" fill="' + INK + '"/>' + t(x, y + 36, label, { size: 10.5 }) + (sub ? t(x, y + 49, sub, { size: 10, fill: MUTE }) : "") + "</g>";
+  }
+  function tri(x, y, qty, days, label, hot) {
+    return '<g>' + '<path d="M' + x + " " + (y - 21) + "L" + (x + 23) + " " + (y + 18) + "L" + (x - 23) + " " + (y + 18) + 'Z" fill="' + PANEL + '" stroke="' + (hot ? GOLD : YEL) + '" stroke-width="' + (hot ? 2.6 : 1.8) + '"/>' + t(x, y + 11, "I", { size: 14, bold: 1, fill: YEL }) + t(x, y + 34, qty == null ? "?" : fmt(qty), { size: 11.5, bold: 1 }) + t(x, y + 47, days == null ? "" : f1(days) + " d", { size: 10.5, fill: MUTE }) + "</g>";
+  }
+  function pushArrow(x1, x2, y) {   // striped block arrow
+    var h = 8, hd = 12;
+    return '<path d="M' + x1 + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h - 5) + "L" + x2 + " " + y + "L" + (x2 - hd) + " " + (y + h + 5) + "L" + (x2 - hd) + " " + (y + h) + "L" + x1 + " " + (y + h) + 'Z" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
+  }
+  function flowArrow(x1, x2, y) { return ln(x1, y, x2, y, LINE, 2.2, 'marker-end="url(#mA)"'); }
+  function supermarket(x, y, qty, max, hot) {
+    return '<g><path d="M' + (x - 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y - 22) + "L" + (x + 24) + " " + (y + 22) + "L" + (x - 24) + " " + (y + 22) + "M" + (x - 24) + " " + (y - 7) + "L" + (x + 24) + " " + (y - 7) + "M" + (x - 24) + " " + (y + 8) + "L" + (x + 24) + " " + (y + 8) + '" stroke="' + (hot ? GOLD : GRN) + '" stroke-width="2.4" fill="none"/>' + t(x, y + 38, "max " + fmt(max), { size: 11, bold: 1 }) + t(x, y + 51, f1(max / VM.DEMAND) + " d", { size: 10.5, fill: MUTE }) + "</g>";
+  }
+  function fifo(x, y, max) {
+    return '<g>' + ln(x - 42, y - 12, x + 42, y - 12, GRN, 2.6) + ln(x - 42, y + 12, x + 42, y + 12, GRN, 2.6) + ln(x - 34, y, x + 34, y, GRN, 1.6, 'marker-end="url(#mG)"') + t(x, y - 17, "FIFO", { size: 10.5, bold: 1, fill: GRN }) + t(x, y + 30, "max " + fmt(max), { size: 11, bold: 1 }) + "</g>";
+  }
+  function kanbanCard(x, y, kind) { var c = kind === "w" ? BLU : GRN; return '<path d="M' + (x - 11) + " " + (y - 9) + "L" + (x + 5) + " " + (y - 9) + "L" + (x + 11) + " " + (y - 3) + "L" + (x + 11) + " " + (y + 9) + "L" + (x - 11) + " " + (y + 9) + 'Z" fill="#232A22" stroke="' + c + '" stroke-width="1.6"/>' + t(x, y + 5, kind === "w" ? "W" : "P", { size: 11, bold: 1 }); }
+  function burst(x, y, lines) {
+    var n = lines.length, ry = 15 + n * 7.5, rx = 66, pts = [], i, a, rr;
+    for (i = 0; i < 20; i++) { a = Math.PI * i / 10; rr = i % 2 ? 0.72 : 1; pts.push((x + Math.cos(a) * rx * rr).toFixed(1) + "," + (y + Math.sin(a) * ry * rr).toFixed(1)); }
+    var s = '<polygon points="' + pts.join(" ") + '" fill="#3A2F1A" stroke="' + GOLD + '" stroke-width="1.6"/>';
+    lines.forEach(function (l, k) { s += t(x, y - (n - 1) * 5.5 + k * 11 + 3.5, l, { size: 9.5, fill: "#F0E4C8" }); });
+    return s;
+  }
+  function person(x, y) { return '<g><circle cx="' + x + '" cy="' + (y - 9) + '" r="4" fill="none" stroke="' + LINE + '" stroke-width="1.5"/><path d="M' + (x - 6) + " " + (y + 8) + "Q" + x + " " + (y - 8) + " " + (x + 6) + " " + (y + 8) + 'Z" fill="none" stroke="' + LINE + '" stroke-width="1.5"/></g>'; }
+  function zig(x1, y1, x2, y2) { var mx = (x1 + x2) / 2; return '<path d="M' + x1 + " " + y1 + "L" + (mx + 12) + " " + y1 + "L" + (mx - 12) + " " + y2 + "L" + x2 + " " + y2 + '" fill="none" stroke="' + BLU + '" stroke-width="1.7" marker-end="url(#mB)"/>'; }
+
+  /* o.reveal says what the player has drawn so far. o.vals holds what they typed into the data boxes. */
+  MAP.render = function (s, A, o) {
+    o = o || {};
+    var R = o.reveal || { all: true }, all = !!R.all, V = o.vals || null, fut = !!o.future;
+    function has(k, i) { if (all) return true; var v = R[k]; return i == null ? !!v : !!(v && v[i]); }
+    var b = DEFS + r(0, 0, W, H, BG);
+    var hl = o.hl || "";
+    // customer, supplier, production control
+    if (has("cust")) b += factory(1470, 95, VM.PLANT.customer.name, VM.DEMAND + " chairs a day", "cust");
+    if (has("sup")) b += factory(95, 95, VM.PLANT.supplier.name, null, "sup");
+    var ctrlX = 700, ctrlY = 62;
+    if (has("ctrl")) b += '<g>' + r(ctrlX - 95, ctrlY - 22, 190, 38, PANEL, BLU, 3, 1.8) + r(ctrlX - 105, ctrlY + 16, 210, 10, PANEL, BLU, 2, 1.8) + t(ctrlX, ctrlY + 2, "Production control", { size: 12.5, bold: 1 }) + "</g>";
+    // trucks
+    if (has("truck")) {
+      b += truck(95, 290, "Tube delivery", s.supplier.every === 1 ? "1 truck a day" : "1 truck a week");
+      b += truck(1385, 290, "Chairs to customer", "1 truck a day");
+    }
+    // information flow
+    if (has("info")) {
+      b += zig(1425, 62, ctrlX + 105, 62) + t(1262, 52, "90-day forecast", { size: 10.5, fill: BLU }) + t(1262, 78, "and weekly firm orders", { size: 10.5, fill: BLU });
+      b += ln(ctrlX - 105, 62, 150, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 52, "Weekly tube order", { size: 10.5, fill: LINE });
+      if (s.control.mode === "mrp") {
+        b += ln(ctrlX, ctrlY + 26, ctrlX, 150, LINE, 1.5);
+        b += ln(PX[0], 150, PX[4], 150, LINE, 1.5);
+        for (var i = 0; i < 5; i++) b += ln(PX[i], 150, PX[i], PY - 4, LINE, 1.5, 'marker-end="url(#mA)"');
+        b += t(ctrlX + 10, 143, "Weekly schedule to every process", { size: 10.5, anchor: "start", fill: LINE });
+      } else {
+        var pc = s.control.pace;
+        b += ln(ctrlX, ctrlY + 26, ctrlX, 150, LINE, 1.5);
+        b += ln(Math.min(ctrlX, PX[pc]), 150, Math.max(ctrlX, PX[pc]), 150, LINE, 1.5);
+        b += ln(PX[pc], 150, PX[pc], PY - 4, LINE, 1.5, 'marker-end="url(#mA)"');
+        b += t(ctrlX + 10, 143, "One schedule, to the pacemaker only", { size: 10.5, anchor: "start", fill: LINE });
+      }
+    }
+    // stock points and arrows
+    var links = s.links, qty = A.stocks;
+    function stockAt(k) { return all || (R.stock && R.stock[k]); }
+    var sx = [172, 392, 607, 822, 1037, 1262];                        // x of stock symbol k
+    var ax = [[125, 225], [340, 445], [555, 660], [770, 875], [985, 1090], [1200, 1335]]; // arrows after stock point ... into the next thing
+    var arrowsOn = all || R.flow;
+    for (var k = 0; k < 6; k++) {
+      var l = links[k], sy = PY - 64, y0 = PY + 17;
+      var showQty = all || (R.stock && R.stock[k]);
+      var q = (V && V.stock) ? V.stock[k] : qty[k];
+      if (k === 5 && !has("truck") && !all) { }
+      var drawStock = showQty;
+      if (arrowsOn && (k < 5 || has("truck"))) { var a = ax[k]; b += l.type === "push" ? pushArrow(a[0], a[1], y0) : flowArrow(a[0], a[1], y0); }
+      if (drawStock) {
+        var hot = hl === "stock" + k;
+        if (l.type === "push") b += tri(sx[k], sy, q, q / VM.DEMAND, "", hot);
+        else if (l.type === "super") { b += supermarket(sx[k], sy, q, l.max, hot); if (k > 0) b += kanbanCard(sx[k] - 25, y0 + 36, "w") + t(sx[k] - 25, y0 + 58, "withdrawal", { size: 9.5, fill: BLU }); }
+        else if (l.type === "fifo") b += fifo(sx[k], y0, l.max);
+      }
+    }
+    // process boxes and data boxes
+    for (i = 0; i < 5; i++) {
+      var p = s.procs[i], x = PX[i], bn = !!(o.mark && o.mark.bottleneck === i) && !!o.showCap;
+      if (has("proc", i)) {
+        b += '<g data-sym="proc' + i + '">' + r(x - 56, PY - 17, 112, 34, PANEL, hl === "proc" + i ? GOLD : (bn ? RED : LINE), 3, hl === "proc" + i ? 2.8 : 1.8) + t(x, PY + 5, p.name, { size: p.name.length > 14 ? 9.2 : 11.5, bold: 1 }) + "</g>";
+        b += person(x - 40, PY - 34) + t(x - 30, PY - 31, "x" + p.ops, { size: 10.5, anchor: "start", fill: MUTE });
+        if (s.control.mode !== "mrp" && s.control.pace === i && has("info")) b += '<path d="M' + (x + 30) + " " + (PY - 17) + "L" + (x + 30) + " " + (PY - 44) + "L" + (x + 52) + " " + (PY - 37) + "L" + (x + 30) + " " + (PY - 30) + '" fill="' + GOLD + '" stroke="' + GOLD + '" stroke-width="1.5"/>' + t(x + 31, PY - 49, "Pacemaker", { size: 10, anchor: "start", fill: GOLD, bold: 1 });
+      }
+      if (has("data", i)) {
+        var v = (V && V.data && V.data[i]) || null, rows = [["C/T", v ? v.ct : p.ct, " s"], ["C/O", v ? v.co : p.co, " s"], ["Uptime", v ? v.up : Math.round(p.up * 100), " %"], ["Operators", v ? v.ops : p.ops, ""], ["Lot", v ? v.batch : p.batch, " pcs"]];
+        b += r(x - 56, PY + 17, 112, 6 + rows.length * 15 + (o.showCap ? 16 : 0), "none", hl === "data" + i ? GOLD : (bn ? RED : LINE), 0, hl === "data" + i ? 2.8 : 1.6);
+        rows.forEach(function (row, j) { b += t(x - 50, PY + 34 + j * 15, row[0], { size: 10.5, anchor: "start", fill: MUTE }) + t(x + 50, PY + 34 + j * 15, (row[1] === "" || row[1] == null ? "—" : fmt(row[1])) + (row[1] === "" || row[1] == null ? "" : row[2]), { size: 11, anchor: "end", bold: 1 }); });
+        if (o.showCap) b += t(x - 50, PY + 34 + 5 * 15 + 1, "Per day", { size: 10.5, anchor: "start", fill: MUTE }) + t(x + 50, PY + 34 + 5 * 15 + 1, fmt(A.caps[i]) + "/d", { size: 11, anchor: "end", bold: 1, fill: A.caps[i] >= VM.DEMAND ? GRN : RED });
+      }
+    }
+    // heijunka box
+    if (fut && s.level) { var hx = PX[4] + 70, hy = PY - 128; b += '<g>' + r(hx - 4, hy, 64, 24, PANEL, GOLD, 2, 1.6) + ln(hx + 12, hy, hx + 12, hy + 24, GOLD, 1.2) + ln(hx + 28, hy, hx + 28, hy + 24, GOLD, 1.2) + ln(hx + 44, hy, hx + 44, hy + 24, GOLD, 1.2) + t(hx + 28, hy - 6, "Load levelling", { size: 9.5, fill: GOLD }) + "</g>"; }
+    // kaizen bursts under the data boxes
+    if (fut) { var by = {}; (s.kaizen || []).forEach(function (kz) { var m = /^p(\d)$/.exec(kz.at); var key = m ? +m[1] : "L0"; (by[key] = by[key] || []).push(kz.text); });
+      Object.keys(by).forEach(function (key) { var lines = by[key], x = key === "L0" ? 100 : PX[+key], n = lines.length; b += burst(x, 372 + 15 + n * 7.5 + 12, lines); }); }
+    // timeline
+    if (has("time")) {
+      var ty = 520, up = 34, tx0 = 115, b2 = "", cx = tx0, d = A.stockDays, pcs = s.procs;
+      var pts = [[tx0, ty]];
+      b += ln(tx0, ty + 28, 1450, ty + 28, "#4a443d", 1);
+      var xs = [172, 285, 392, 500, 607, 715, 822, 930, 1037, 1145, 1262];
+      var seq = [["w", d[0], 172], ["p", pcs[0].ct, 285], ["w", d[1], 392], ["p", pcs[1].ct, 500], ["w", d[2], 607], ["p", pcs[2].ct, 715], ["w", d[3], 822], ["p", pcs[3].ct, 930], ["w", d[4], 1037], ["p", pcs[4].ct, 1145], ["w", d[5], 1262]];
+      var path = "M" + tx0 + " " + (ty + 28), x0;
+      seq.forEach(function (e, j) {
+        var xc = e[2], x1 = xc - 40, x2 = xc + 40;
+        if (e[0] === "w") { path += "L" + x1 + " " + (ty + 28) + "L" + x1 + " " + ty + "L" + x2 + " " + ty + "L" + x2 + " " + (ty + 28); b2 += t(xc, ty - 8, f1(e[1]) + " d", { size: 11.5, bold: 1, fill: RED }); }
+        else { path += "L" + x1 + " " + (ty + 28) + "L" + x1 + " " + (ty + 28 + 14) + "L" + x2 + " " + (ty + 28 + 14) + "L" + x2 + " " + (ty + 28); b2 += t(xc, ty + 28 + 30, e[1] + " s", { size: 11.5, bold: 1, fill: GRN }); }
+      });
+      path += "L1450 " + (ty + 28);
+      b += '<path d="' + path + '" fill="none" stroke="' + LINE + '" stroke-width="1.8"/>' + b2;
+      b += r(1398, 490, 148, 84, "#0f0e0d", GOLD, 2, 1.4) + t(1408, 509, "Lead time", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 509, f1(A.ltDays) + " days", { size: 12, anchor: "end", bold: 1 }) + t(1408, 529, "Process time", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 529, A.ptSec + " s", { size: 12, anchor: "end", bold: 1 }) + t(1408, 549, "Value-adding", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 549, (A.vaPct < 1 ? A.vaPct.toFixed(2) : f1(A.vaPct)) + " %", { size: 12, anchor: "end", bold: 1 }) + t(1408, 568, "Takt", { size: 10.5, anchor: "start", fill: MUTE }) + t(1538, 568, f1(A.takt) + " s", { size: 12, anchor: "end", bold: 1 });
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 24 ' + W + " " + (H - 74) + '" role="img" aria-label="' + esc((fut ? "Future" : "Current") + " state value stream map of the Prairie Seating chair plant. Lead time " + f1(A.ltDays) + " days, process time " + A.ptSec + " seconds, takt time " + f1(A.takt) + " seconds.") + '">' + b + "</svg>";
+  };
+  g.MAP = MAP;
+})(typeof window !== "undefined" ? window : globalThis);
