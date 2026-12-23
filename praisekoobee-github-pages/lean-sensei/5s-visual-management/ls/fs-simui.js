@@ -11,7 +11,7 @@
     o = o || {}; host.innerHTML = '';
     var envId = o.env || 'steel', st = F.fresh(envId), env = F.env(envId), base = F.metrics(env, F.fresh(envId)), sel = null, msg = '', fb = null, u = uid('fs');
     if (o.mode) st.mode = o.mode;
-    var root = h('div', { class: 'fs-sim', role: 'region', 'aria-label': '5S workplace transformation simulator' }); host.appendChild(root);
+    var f3 = null, root = h('div', { class: 'fs-sim', role: 'region', 'aria-label': '5S workplace transformation simulator' }); host.appendChild(root);
     host.fsSim = { get: function () { return st; }, set: function (s) { st = F.clone(s); envId = st.env; env = F.env(envId); base = F.metrics(env, F.fresh(envId)); sel = null; fb = null; render(); }, env: function () { return env; }, metrics: function () { return F.metrics(env, st); }, base: function () { return base; }, render: function () { render(); } };
     function itemById(id) { return env.items.filter(function (i) { return i.id === id; })[0]; }
     function slotOpts(it) { return D.SLOTS.map(function (s) { var bad = F.placeCheck(env, it, s.id, st); return '<option value="' + s.id + '"' + (st.items[it.id].slot === s.id ? ' selected' : '') + '>' + esc(s.name) + (s.type === 'messy' ? ' (loose storage)' : '') + (bad ? ' (not allowed)' : ' (' + r1(F.dist(s.id)) + ' m)') + '</option>'; }).join(''); }
@@ -62,7 +62,7 @@
         '<p class="fs-msg" role="status" aria-live="polite">' + esc(msg) + '</p>' + (st.mode === 'G' ? '' : metricsTable()) +
         '<div class="fs-bar"><div class="cx-f"><label for="' + u + 'nm">Scenario name</label><input id="' + u + 'nm" type="text" maxlength="40" value="' + esc(st.notes || '') + '"></div><button type="button" class="jd-btn" id="' + u + 'save">Save scenario</button><div class="cx-f"><label for="' + u + 'ld">Saved scenarios</label><select id="' + u + 'ld"><option value="">' + (saved.length ? 'Choose' : 'None saved yet') + '</option>' + saved.map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('') + '</select></div><button type="button" class="jd-btn" id="' + u + 'load">Load</button><button type="button" class="jd-btn" id="' + u + 'del">Delete saved</button><button type="button" class="jd-btn" id="' + u + 'model">Show a model arrangement</button><button type="button" class="jd-btn" id="' + u + 'reset">Reset simulation</button></div>' +
         '<details class="fs-det"><summary>Assumptions used in every estimate</summary><ul>' + F.ASSUMPTIONS.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></details>';
-      wire();
+      wire(); if (f3) f3.update();
     }
     function q(id) { return root.querySelector('#' + u + id); }
     function wire() {
@@ -89,6 +89,7 @@
       function mv(e) { if (!drag) return; if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 4) drag.moved = true; if (drag.moved) { var p = pos(e), r = n.getBBox(); n.setAttribute('transform', 'translate(' + (p.x - (r.x + r.width / 2)) + ',' + (p.y - (r.y + r.height / 2)) + ')'); } }
       function up(e) { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); if (drag && drag.moved) { var p = pos(e), s = F.nearestSlot(p.x, p.y), r = F.move(env, st, drag.id, s.id); msg = r || 'Moved to ' + s.name + '.'; sel = drag.id; var d = drag; setTimeout(function () { drag = null; }, 0); render(); } else drag = null; }
       g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); }
+    var f3h = null; if (o.floor3d !== false && (o.floor3d || !o.mode) && JD.floor3d) { f3h = h('div', { class: 'fs-f3-host' }); host.appendChild(f3h); f3 = JD.floor3d(f3h, { sim: host.fsSim }); }
     render(); return host.fsSim;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
