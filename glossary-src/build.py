@@ -27,11 +27,14 @@ req=['short','detail','purpose','how','when','apply','example','benefits','limit
 def split(v,sep=';'): return [x.strip() for x in v.split(sep) if x.strip()]
 def parse_all():
     concepts=[]
-    for f in sorted(glob.glob(HERE+'/content/*.txt')):
+    for f in (sorted(glob.glob(HERE+'/content/*.txt'))+sorted(glob.glob(HERE+'/enrich/*.txt'))):
         cur=None
         for ln,line in enumerate(open(f,encoding='utf8'),1):
             line=line.rstrip('\n')
             if not line.strip() or line.startswith('#!'): continue
+            if line.startswith('+ '):
+                tid=line[2:].strip(); cur=[c for c in concepts if c['id']==tid]
+                assert cur,('enrich unknown id',tid); cur=cur[0]; continue
             if line.startswith('## '):
                 p=[x.strip() for x in line[3:].split('|')]
                 assert len(p)==6,(f,ln,line)

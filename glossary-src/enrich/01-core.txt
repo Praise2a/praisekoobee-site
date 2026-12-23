@@ -1,0 +1,260 @@
++ bottleneck-analysis
+detail: A bottleneck is the step whose capacity limits the output of the whole flow. Analysis starts by comparing the capacity of each step on the same basis, in units per hour at realistic availability, and then confirming the suspect by observation: work queues in front of it, the steps after it wait for parts, and an hour lost there is an hour lost for the whole line. The bottleneck can move when demand mix, staffing or a breakdown changes, so the check is repeated. Any improvement at a step that is not the bottleneck adds inventory or idle time but not output.
+purpose: To find where an improvement hour will raise output and where it will not.
+how: Capacity of each step is calculated from its cycle time, changeover and expected availability. The step with the lowest capacity sets the rate of the line. Queues and starved downstream steps confirm it.
+when: Before spending on equipment or overtime, when output is below demand, and when the product mix changes.
+apply: List the steps in the flow; Measure cycle time, changeover and availability for each; Convert to capacity per hour on one basis; Rank the steps; Confirm by watching queues and starvation for at least a full shift; Protect and improve the constraint; Re-check after every change
+example: In a pipe mill finishing line, the saw cuts 60 pipes per hour, the end-facer 48 and the hydrotest bench 36. The test bench is the bottleneck. Adding a second saw changes nothing, while shortening the test cycle raises output of the line.
+formula: Step capacity = 3,600 / Cycle time (s) x Availability // Line capacity = lowest step capacity
+worked: Saw: 3,600 / 55 s x 0.92 = 60 per hour. Facer: 3,600 / 68 s x 0.91 = 48 per hour. Test bench: 3,600 / 90 s x 0.90 = 36 per hour. // The line cannot exceed 36 pipes per hour, whatever the saw can do.
+benefits: Directs effort and capital to the step that limits output.
+limits: The constraint can be a policy, a supplier or demand and not only a machine. Capacity figures built from standard times can hide the real availability.
+mistakes: Using nameplate speed instead of real availability; Naming the busiest step as the bottleneck when it is only fed first; Improving a step upstream and expecting more output; Not re-checking after the constraint moves
+ref: goldratt
+
++ toc
+detail: The Theory of Constraints was set out by Eliyahu Goldratt, first in the novel The Goal. Its position is that every system has at least one constraint that limits what it can achieve, and that improvement effort should go there first. The method is usually given as five focusing steps: identify the constraint, exploit it, subordinate everything else to that decision, elevate it, and when it moves go back to the start without letting inertia become the new constraint. It is a complementary method to lean, with a shared interest in flow, and it uses its own measures of throughput, inventory and operating expense.
+purpose: To raise the output of the whole system by working on its limiting factor.
+how: The constraint is found, kept fully busy on useful work, and protected by a time buffer. Other steps are scheduled to serve it. Only then is capacity added.
+when: Where a clear constraint exists and output or lead time is the problem, in plants, projects and supply chains.
+apply: Identify the constraint; Exploit it by removing idle time and rework; Subordinate other steps to its schedule; Elevate by adding capacity if still needed; Repeat when the constraint moves
+example: A steel forging shop finds the heat treatment furnace limits output. Forging is slowed to the furnace pace, the furnace is not allowed to wait for parts, and only when it is stable is a second furnace considered.
+benefits: A clear focus for scarce improvement effort and a strong link between local work and system output.
+limits: Needs a stable, identifiable constraint. The throughput measures are not the usual cost accounting measures, which can cause friction in the finance function. Not a Toyota method.
+mistakes: Treating the first constraint found as permanent; Letting non-constraints run flat out and build stock; Counting a policy constraint as a machine one
+rel: bottleneck-analysis takt-time wip-control
+ref: goldratt
+note: The Theory of Constraints is a complementary method and did not originate at Toyota.
+
++ littles-law
+detail: Little's Law is a result from queueing theory proved by John D. C. Little in 1961. For a stable system, the average number of items in the system equals the average arrival rate multiplied by the average time each item spends in it. In a plant it links work-in-process, throughput and lead time. If two are known the third follows, so it shows why cutting WIP cuts lead time at the same output. It holds for averages over a long enough period in a stable system, not for a single day.
+purpose: To connect WIP, throughput and lead time with one relation.
+how: The average of any two quantities is measured over the same period and the third is calculated.
+when: When estimating lead time from WIP counts, setting WIP limits, or checking a claim about lead time reduction.
+apply: Choose the system boundary; Count average WIP over a stable period; Measure average throughput over the same period; Compute lead time; Compare with measured lead time
+example: A packaging line has 1,200 cartons between the filler and the shipping dock on average and ships 400 cartons per hour. Average time in the line is 3 hours.
+formula: WIP = Throughput x Lead time, so Lead time = WIP / Throughput // WIP in units, throughput in units per hour, lead time in hours
+worked: WIP 1,200 cartons, throughput 400 cartons per hour. // Lead time = 1,200 / 400 = 3 hours. Cutting WIP to 800 at the same throughput gives 800 / 400 = 2 hours.
+benefits: Simple and exact for averages, and it needs no assumption about the distribution.
+limits: Requires a stable system and consistent boundaries. It does not say how to reduce WIP.
+mistakes: Using peak instead of average WIP; Mixing units of throughput and WIP; Applying it to a system that is growing or shrinking
+rel: wip-control throughput cycle-time
+ref: little
+
++ production-kanban
+detail: A production kanban is a card or signal that authorises a process to make a stated quantity of one item. It is released when the downstream process has taken product from the supermarket and returned the signal. Production is only started for items whose signals are waiting, so the process replaces what was consumed and no more. A signal board can be sequenced by the order the cards arrive, or can be coloured to show urgency by how much stock is left.
+purpose: To start production only when the customer process has used material.
+how: A downstream withdrawal frees the card. The card goes back to the supplying process, is placed on its board, and triggers production of the batch it shows.
+when: In a supermarket pull system between a supplying process and its customer, where the product runs often enough to justify a fixed place and quantity.
+apply: Define the item, container and quantity; Calculate the number of cards; Set the board and its rules; Train the operators to build only what is signalled; Review card counts regularly
+example: A press makes bracket B-114 in lots of 200. A card with that quantity comes back from the weld cell when a full container is taken. The press builds one lot, fills the container and sends the card with it.
+formula: Number of kanban = Demand per day x (Lead time + Safety time) / Container quantity, rounded up
+worked: Demand 800 per day, replenishment lead time 0.5 day, safety allowance 10 percent of lead time, container 200. // Cards = 800 x (0.5 + 0.05) / 200 = 2.2, so 3 cards.
+benefits: Limits overproduction and makes the stock limit visible.
+limits: Works best with stable, repeated items. Cards must be controlled or the stock limit is lost.
+mistakes: Adding cards when a problem shows up instead of finding the cause; Producing without a card; Setting the quantity from the machine batch size and not demand
+rel: withdrawal-kanban supermarket pull-production
+ref: monden lexicon
+
++ withdrawal-kanban
+detail: A withdrawal kanban authorises the movement of a stated quantity of a part from the supplying process to the user process. It travels with the empty container from the point of use to the supermarket, is attached to a full container, and goes back with it. It says what the part is, how many, where it comes from and where it goes. It is the signal that moves material, where the production kanban is the signal that makes it.
+purpose: To move material only when the user process needs it.
+how: When an operator starts a full container, the card is detached and sent upstream. At the supermarket it is matched to a full container which is delivered to the point of use.
+when: Where a user process draws from a supermarket and material moves in fixed containers on a regular route.
+apply: List the parts and their points of use; Define container quantities and routes; Print cards with part, quantity, source and destination; Collect cards at fixed times; Match each card to a full container
+example: In an automotive seat cell, a card on each container of seat frames is pulled when the container is opened. The tugger driver collects cards each 30 minutes and brings back the frames shown.
+benefits: Links part movement to actual consumption and cuts stock at the line.
+limits: Needs standard containers and a reliable route. The number of cards must be reviewed as demand changes.
+mistakes: Moving material without a card; Mixing part numbers in one container; Letting cards pile up unprocessed
+rel: production-kanban supermarket two-bin-kanban
+ref: monden lexicon
+
++ two-bin-kanban
+detail: In a two-bin system the item is held in two containers at the point of use. When the first is empty it is the signal to refill, and the operator moves to the second while the first is replenished. The empty bin, or a card on it, acts as the kanban. It suits small, low-cost, high-use parts such as fasteners and consumables, where a card system for each part would cost more than the item.
+purpose: To keep a part available at low cost and without counting.
+how: Each bin holds enough for the replenishment lead time plus a safety margin. An empty bin triggers a refill of that quantity.
+when: For standard small parts, consumables and tools at point of use.
+apply: Choose the parts; Set the bin quantity from usage and lead time; Mark each bin with part and quantity; Set the pick-up route and time; Check that the second bin is never emptied before refill
+example: Weld wire tips used at 120 per shift are kept in two bins of 300. When the first is empty, the store replaces it within a shift.
+formula: Bin quantity = Daily use x (Replenishment lead time + Safety time) in the same time unit
+worked: Use 120 per shift, lead time 2 shifts, safety 0.5 shift. // Bin = 120 x 2.5 = 300.
+benefits: Very simple signalling with little administration.
+limits: Not suited to high-value or customised parts. Needs discipline on bin size.
+mistakes: Refilling a bin early so the signal is lost; Making bins larger than needed; Letting both bins run empty
+rel: withdrawal-kanban supermarket point-of-use-storage
+ref: monden
+
++ supermarket
+detail: A supermarket is a controlled stock of items held at a fixed location, sized and labelled so a customer process can take what it needs and the supplier replaces only what has been taken. The term comes from the idea of a shop where the customer chooses and the shelf is refilled. Each item has a place, a minimum and a maximum quantity and a signal that triggers replenishment. It is the central device of pull systems between processes that cannot flow continuously.
+purpose: To decouple two processes that cannot be linked in flow while limiting the stock between them.
+how: The customer process draws from the shelf. Each withdrawal releases a signal, such as a card, empty bin or board position, to the supplier, who replenishes that item.
+when: Where a supplier changes over or runs in batches, or serves several customers, and direct flow is not feasible.
+apply: Choose the items; Set the quantity from demand, lead time and variation; Define the location and labels; Decide the signal; Set the rules for who replenishes and when; Review levels at set intervals
+example: A paint shop holds coated panels in a lane-marked supermarket before assembly. Assembly takes panels as needed and each missing position shows the paint shop what to coat next.
+benefits: Visible stock limits and a clear replenishment rule.
+limits: Needs discipline to keep to the limits. An oversized supermarket hides problems.
+mistakes: Setting levels once and never reviewing; Letting items be stored outside their location; Using it where continuous flow would be possible
+rel: production-kanban withdrawal-kanban pull-production fifo-lanes
+learn: pull
+play: floor
+ref: rotherharris lexicon
+
++ jit
+detail: Just-in-Time is one of the two pillars of the Toyota Production System, the other being jidoka. It means making and moving only what the next process needs, when it needs it and in the quantity it needs. The idea was developed at Toyota under Taiichi Ohno, and Kiichiro Toyoda is credited with the phrase. It rests on levelled production, takt time, flow and pull, and it exposes problems because there is little stock to hide them.
+purpose: To supply the right items at the right time in the right amount while cutting inventory and lead time.
+how: Demand sets the pace through takt time. Work is arranged in flow where possible, and where not it is linked by pull signals such as kanban.
+when: As a design aim for production and supply, applied step by step and not by simply removing stock.
+apply: Calculate takt; Level the schedule; Arrange continuous flow where feasible; Use pull between the rest; Reduce changeover and batch size; Strengthen quality and equipment reliability
+example: An engine plant delivers cylinder heads to the assembly line in the order and at the hour they are fitted, with two hours of stock at the line.
+benefits: Lower inventory, shorter lead time and faster feedback on defects.
+limits: Needs stable quality, equipment and supply. Removing stock without fixing causes leads to stoppages.
+mistakes: Cutting inventory before stabilising the process; Pushing stock back to suppliers; Treating JIT as a delivery contract only
+rel: pull-production takt-time jidoka toyota-production-system
+learn: pull
+play: floor
+ref: ohno monden
+
++ pull-production
+detail: In pull production a process makes only what the process after it has used, as signalled, and does not follow a forecast schedule. The signal can be a kanban card, an empty container, a lane position or a board. The purpose is to stop work arriving faster than it can be used and to limit work-in-process. A pull system is defined by its stock limit: when the limit is reached, the supplier stops.
+purpose: To tie production to actual consumption and cap WIP.
+how: The customer process uses material and releases a signal. The supplier replenishes only what was taken, up to the stock limit.
+when: Between processes that cannot be joined in flow, and where demand is reasonably steady.
+apply: Map the value stream; Find where flow breaks; Place supermarkets or FIFO lanes there; Define signals and limits; Schedule only the pacemaker; Review the limits against demand
+example: Between a machining cell and assembly, a lane holds a maximum of 6 trays. When the lane is full the cell stops, and when assembly takes a tray the cell starts the next.
+benefits: Lower WIP, shorter lead time and problems that show up early.
+limits: Difficult for very low-volume or highly variable items, which may need other control.
+mistakes: Calling any kanban card system pull without a stock limit; Scheduling every process separately as well; Letting limits creep up
+rel: push-production supermarket production-kanban jit
+learn: pull
+play: floor
+ref: rotherharris lexicon
+
++ andon-response
+detail: An andon response system defines what happens when an operator signals a problem: who comes, how fast, what they do, and when the line stops. The andon itself, a light, board or cord, only reports. The response is what makes it useful. At Toyota the team leader is expected to arrive within a short set time, to help the operator and to decide whether to stop the line. Without a clear response, operators learn that pulling the cord changes nothing.
+purpose: To make sure every signalled abnormality is answered, fast and in a standard way.
+how: Each signal state has a defined meaning, a responder and a target response time. The response is recorded and abnormalities are followed through to cause.
+when: On assembly and processing lines where quality and flow problems must be handled at once.
+apply: Define signal states; Name the responder at each level; Set response times; Define the stop rule; Record each call and result; Review the causes daily
+example: On a pump assembly line, a yellow light calls the team leader, who comes to the station in under a minute. If the fault is not cleared by takt end, the light goes red and the line stops.
+benefits: Faster reaction and a record of recurring problems.
+limits: Needs team leaders who have time to respond and a culture where calling is not blamed.
+mistakes: Using the andon as a performance alarm; Ignoring signals until the end of shift; Pressing leaders to avoid stops
+rel: andon automatic-line-stop jidoka built-in-quality
+learn: jidoka
+play: andon
+ref: liker lexicon
+
++ automatic-line-stop
+detail: An automatic line stop halts a line or machine when an abnormality is detected, without waiting for an operator. It is the machine side of jidoka: equipment that can detect a defect or fault and stop prevents bad parts from moving on. It is distinct from a pulled cord, which depends on a person. The stop is useful only if someone responds and the cause is found, otherwise the line is restarted and the fault repeats.
+purpose: To stop the flow of defects and protect equipment at the moment a fault appears.
+how: Sensors, interlocks or checks detect a condition such as a missing part, torque out of range or jam, and trigger the stop and an andon signal.
+when: Where a defect can be detected by a machine and where passing it on would be costly.
+apply: List the abnormalities that must stop the machine; Choose the detection method; Define the stop and the signal; Define who responds; Test the stop with a known fault; Track stops by cause
+example: A tightening station on an automotive assembly line stops the conveyor when the torque tool reports a value outside its range, and the station light calls the team leader.
+benefits: Prevents defects reaching the next process and shows faults when they occur.
+limits: Stops cost output, so the response and the cause removal must follow. Sensors need checking.
+mistakes: Bypassing stops to keep output; Restarting without finding the cause; Not testing the detection
+rel: jidoka andon-response poka-yoke built-in-quality
+learn: jidoka
+play: andon
+ref: ohno liker
+
++ pdca
+detail: PDCA stands for Plan, Do, Check, Act. It is a repeating cycle for improvement: a plan with a prediction, a small trial, a check of the result against the prediction, and a decision to adopt, adapt or abandon. It is traced to Walter Shewhart and was taught in Japan by W. Edwards Deming, who is why it is often called the Deming cycle. Deming himself later preferred the name PDSA, with Study in place of Check. Toyota uses it at every level, including A3 reports.
+purpose: To make improvement a repeated, checked learning step and not a one-off change.
+how: A theory about cause and effect is written down, tested on a small scale, measured and then standardised or revised.
+when: For any improvement, from a change on one workstation to a plant initiative.
+apply: State the problem and target; Plan the countermeasure and what result is expected; Try it on a small scale; Check the measure against the expectation; Standardise what works or revise the plan; Repeat
+example: A weld cell trials a new fixture on one shift, with a target to cut loading time from 22 s to 15 s. Measured at 16 s over 5 shifts, the fixture is adopted and the work instruction updated.
+benefits: Keeps changes small, tested and learned from.
+limits: Can turn into a form-filling routine if the check step is skipped.
+mistakes: Planning without a measurable prediction; Skipping Check; Not standardising after success
+rel: pdsa sdca a3-problem-solving kaizen
+learn: kaizen
+ref: deming imai
+
++ five-whys
+detail: Five Whys asks why a problem occurred, and then why that cause occurred, repeatedly, until a cause is reached that can be acted on to prevent recurrence. Five is a guide, not a rule. The method is associated with Taiichi Ohno, who described it in the Toyota Production System. It works best on a problem that has one chain of cause and where the answers are checked at the place and not guessed in a meeting. For complex problems with several causes it is used with other tools.
+purpose: To move from the symptom to a cause that can be fixed.
+how: At the place of the problem, the team asks why, checks each answer with facts, and follows it until the answer is a process or system condition.
+when: For specific, repeatable problems with a traceable cause.
+apply: State the problem precisely; Go to the place; Ask why and record the answer; Check each answer with evidence; Continue until a controllable cause; Define the countermeasure; Check the chain in reverse with therefore
+example: A hydraulic press stops. Why: the pump overheated. Why: the cooler is blocked. Why: filter is clogged. Why: it is not on the cleaning schedule. Why: the schedule was written before the filter was added. Countermeasure: add it to the planned maintenance list.
+benefits: Quick, needs no software, and encourages checking facts.
+limits: Quality depends on the team. It can stop at a blame answer or follow a single chain when there are several.
+mistakes: Stopping at human error; Answering from opinion; Taking exactly five steps; Naming a cause that has no countermeasure
+rel: root-cause-analysis fishbone a3-problem-solving pareto
+learn: kaizen
+ref: ohno liker
+
++ a3-problem-solving
+detail: An A3 is a structured report on one sheet of A3 paper that tells the story of a problem: the background, the current condition, the target, the analysis of cause, the countermeasures, a plan and the follow-up. It is a Toyota practice and a thinking discipline more than a form. The author's manager acts as coach, and the sheet is used to agree the thinking before action. The layout follows PDCA.
+purpose: To work a problem through a clear logic and to communicate it on a single page.
+how: The author fills in the sections in order, checks facts at the gemba, and reviews the sheet with a coach, who asks questions to improve the thinking.
+when: For problems that need analysis and agreement, and for proposals and status reports.
+apply: State the background and why it matters; Describe the current condition with data; Set a measurable target; Analyse root cause; Propose countermeasures; Plan actions with owners and dates; Define follow-up and check results
+example: A pipe finishing line has 4 percent rework from weld marks. The A3 shows the Pareto of defect types, the five whys on the top cause, a fixture countermeasure and the follow-up chart.
+benefits: Clarity, a shared view of the problem and development of the author.
+limits: Of little value as a form filled after the decision is made.
+mistakes: Jumping to countermeasures; Treating it as a template exercise; A coach who gives answers
+rel: pdca five-whys root-cause-analysis a3-management a3-coaching
+learn: kaizen
+ref: sobek liker
+
++ pareto
+detail: A Pareto chart ranks causes or categories by size, with the cumulative percentage drawn as a line, to separate the few that account for most of the effect from the many that do not. It is named after the economist Vilfredo Pareto. Joseph Juran applied the idea to quality as the vital few and the useful many. In improvement work it is used to choose where to start, and it is repeated after a change to see what moved.
+purpose: To focus effort on the largest contributors.
+how: Counts or costs are collected by category, sorted in descending order and plotted with a cumulative line.
+when: At the start of a problem solving effort and when reviewing defects, downtime or complaints.
+apply: Decide the measure and period; Define the categories; Collect data; Sort largest to smallest; Calculate cumulative percentage; Plot; Pick the top category; Redo after the change
+example: Downtime on a packaging line in a month: film jam 310 min, sensor 120 min, changeover 90 min, other 80 min. Film jam is 52 percent of 600 min, and film jam with sensor is 72 percent.
+formula: Cumulative percent for category k = sum of the first k categories / total x 100
+worked: Total 600 min. Film jam 310 / 600 = 51.7 percent. Plus sensor 430 / 600 = 71.7 percent. Plus changeover 520 / 600 = 86.7 percent.
+benefits: Quick and clear, and it works with any countable data.
+limits: Shows where, not why. Depends on how the categories are defined.
+mistakes: Too many or too vague categories; Using one period only; Ranking by count when cost is what matters
+rel: root-cause-analysis fishbone check-sheets stratification
+ref: tague
+
++ fishbone
+detail: The fishbone, or Ishikawa, diagram sorts the possible causes of an effect into branches off a central line. The branches are chosen to suit the problem, often the six Ms in manufacturing: man, machine, material, method, measurement and mother nature, and the four Ms in a lean setting. It was developed by Kaoru Ishikawa in Japan in the 1960s as a quality control tool. It organises the ideas of a team but does not prove any of them, so the likely causes still need checking.
+purpose: To organise possible causes and make sure none of the main areas has been missed.
+how: The effect is written at the head. The team brainstorms causes by category, places them on branches and then marks those to be verified.
+when: When a problem has many possible causes and the team needs a structured start for investigation.
+apply: State the effect precisely; Choose categories; Brainstorm causes on each branch; Ask why for the main ones; Mark the likely causes; Verify with data; Record what was ruled out
+example: A paint line has orange peel on pump housings. The branches include spray gun pressure, paint viscosity, oven ramp, operator technique and humidity, and viscosity and oven ramp are checked first.
+benefits: Broad view and a shared picture of the problem.
+limits: Lists possibilities only. Can grow too big to use.
+mistakes: Treating the diagram as the answer; Using it for vague effects; No verification step
+rel: five-whys root-cause-analysis pareto four-ms
+ref: ishikawa tague
+
++ mtbf
+detail: Mean Time Between Failures is the average operating time between one failure and the next for a repairable item. It is a measure of reliability. It is calculated from operating hours and the number of failures over a period. It describes an average and does not predict when a particular failure will occur, and a high MTBF does not mean a machine will run that long without failure.
+purpose: To measure how often equipment fails and to track reliability.
+how: Operating time is divided by the number of failures for the same equipment and period.
+when: In maintenance performance reviews and when ranking equipment for improvement.
+apply: Define failure; Record operating time; Count failures; Calculate MTBF; Trend it; Rank equipment; Act on the worst
+example: A caster segment drive runs 720 hours in a month with 3 failures.
+formula: MTBF = Total operating time / Number of failures // In the same time unit as the operating time
+worked: Operating time 720 h, failures 3. // MTBF = 720 / 3 = 240 h.
+benefits: Simple and easy to trend.
+limits: An average, and sensitive to the definition of a failure and to short samples. Does not show the pattern of failures.
+mistakes: Counting calendar time not operating time; Mixing minor stops with failures; Using too few failures
+rel: mttr six-big-losses breakdown-analysis planned-maintenance
+ref: nakajima iso22400
+
++ mttr
+detail: Mean Time To Repair is the average time taken to restore equipment to work after a failure, from the moment it stops to the moment it is back in service. Whether it includes waiting for the technician, for parts and for testing must be agreed and stated. It is used with MTBF to describe availability, and it tells where improvement lies in repair speed, parts availability and diagnosis.
+purpose: To measure how quickly failures are recovered from.
+how: Total repair time is divided by the number of repairs in the period.
+when: In maintenance reviews, in planning spares and technician cover.
+apply: Define start and end of repair; Record each event; Sum the repair time; Divide by the number of events; Split the time into waiting, diagnosis, repair and test; Act on the largest part
+example: Three failures of a drive in a month took 40 min, 95 min and 25 min to repair.
+formula: MTTR = Total repair time / Number of repairs // Availability (steady state) = MTBF / (MTBF + MTTR)
+worked: Repair time 40 + 95 + 25 = 160 min, 3 repairs. // MTTR = 160 / 3 = 53.3 min. With MTBF 240 h = 14,400 min, availability = 14,400 / (14,400 + 53.3) = 99.6 percent.
+benefits: Shows how fast the response is and where time goes.
+limits: Depends on definition. One long repair can dominate the average.
+mistakes: Excluding waiting time from repair time; Averaging unlike failures; Using it to push technicians to rush
+rel: mtbf downtime six-big-losses planned-maintenance
+ref: nakajima iso22400
