@@ -1,0 +1,312 @@
+## pdca | PDCA | 133 | 10 | Method | 11
+alt: Plan-Do-Check-Act; Plan Do Check Act; Deming cycle; Shewhart cycle
+short: A four-step cycle for improvement: plan a change, do it on a small scale, check the results against the plan, and act to standardise or adjust.
+detail: The cycle is associated with Walter Shewhart and W. Edwards Deming, and was widely taught in Japan after the Second World War. In Toyota, PDCA is the basis of the A3 process and daily management. Check is the step most often skipped, and act means either to standardise what worked or to go around again with what was learned. Deming later preferred Study to Check, which gave PDSA.
+purpose: To make improvement a repeated learning routine.
+how: State the problem and the target, plan the countermeasure with predicted results, do it, check actual against prediction, and act.
+when: In any improvement or problem solving.
+apply: Define the problem and target; Plan the countermeasure and the measure; Try it small; Compare results with prediction; Standardise or revise; Repeat
+example: A team plans to cut paint rework by changing the booth airflow, tries it on one shift, checks rework per 100 parts and then standardises it.
+benefits: Disciplined learning and a common language.
+limits: Can be reduced to a slogan unless predictions are written down.
+mistakes: Skipping check; Planning too big; Treating act as a reporting step
+rel: pdsa sdca a3-problem-solving toyota-kata kaizen
+learn: kaizen
+ref: deming sobek liker
+note: Many sources attribute the cycle to Shewhart or Deming. Toyota practice uses the plan-do-check-act wording.
+
+## pdsa | PDSA | 134 | 10 | Method | 11
+alt: Plan-Do-Study-Act; Plan Do Study Act
+short: A version of PDCA in which the third step is Study, emphasising learning from the gap between prediction and result.
+detail: Deming used Study instead of Check in his later writing, because check suggested only inspection. The PDSA form is common in healthcare improvement. The structure and use are the same as PDCA.
+purpose: To emphasise learning.
+how: As PDCA with explicit predictions and review.
+when: Improvement.
+apply: Plan with predictions; Do; Study the difference; Act
+example: A clinic trial or a cell change is planned with predictions and reviewed.
+benefits: Learning focus.
+limits: Same as PDCA.
+mistakes: No predictions
+rel: pdca sdca kaizen
+learn: kaizen
+ref: deming
+
+## sdca | SDCA | 135 | 10 | Method | 12
+alt: Standardize-Do-Check-Act; Standardise Do Check Act
+short: A cycle that holds the gains of improvement: follow the standard, do the work, check against the standard and act on deviations.
+detail: SDCA is the maintenance counterpart of PDCA. Imai describes improvement as alternating between innovation and maintenance cycles, where SDCA keeps a new standard in place and PDCA raises it. In daily management, the team follows standards, checks results against them and corrects deviations.
+purpose: To sustain.
+how: Follow the standard, check daily and respond.
+when: After improvement.
+apply: Standardise; Follow; Check; Act on gaps
+example: After a cycle-time improvement, the daily board checks that standard is met.
+benefits: Keeps gains.
+limits: Standards must be real.
+mistakes: Treating deviations as faults
+rel: pdca standardized-work daily-management-system kaizen-sustainability-audits
+learn: kaizen std
+ref: imai
+
+## a3-problem-solving | A3 Problem-Solving | 136 | 10 | Method | 15
+alt: A3; A3 report; A3 thinking
+short: A structured problem-solving method written on one A3 sheet, following the logic of PDCA from background to follow-up.
+detail: The A3 gets its name from the paper size. A typical layout has background, current condition, goal, root cause analysis, countermeasures, implementation plan and follow-up. The author builds the story by visiting the gemba and talking to people, and the sheet is a tool for discussion with a coach. Sobek and Smalley describe A3 thinking as the real value, more than the format.
+purpose: To solve problems by learning and to communicate the thinking.
+how: The author drafts, the mentor questions, and the sheet evolves.
+when: Problems of medium complexity.
+apply: State the background; Describe the current condition with data; Set a goal; Analyse root cause; Propose countermeasures; Plan and follow up
+example: An A3 on a high scrap rate in a cutting station shows a Pareto, five whys, three countermeasures and results.
+benefits: Clear thinking and coaching.
+limits: Needs coaching skill.
+mistakes: Filling the form without going to see
+rel: a3-management a3-coaching pdca five-whys root-cause-analysis
+learn: kaizen
+ref: sobek shook lexicon lex:a3-report
+
+## eight-step-problem-solving | Toyota Eight-Step Problem-Solving | 137 | 10 | Method | 11
+alt: Toyota Business Practices; Eight-step method
+short: An eight-step method used by Toyota: clarify the problem, break it down, set a target, analyse root cause, develop countermeasures, implement, evaluate and standardise.
+detail: The steps are often listed as: clarify the problem, break down the problem, set a target, analyse the root cause, develop countermeasures, see countermeasures through, evaluate both results and process, and standardise and share success. They map onto PDCA with plan covering the first five. Different sources number or word them slightly differently.
+purpose: To give a repeatable path.
+how: Follow in order.
+when: Problem solving.
+apply: Clarify; Break down; Set target; Analyse cause; Counter; Implement; Evaluate; Standardise
+example: A late delivery problem is broken down by product and shift.
+benefits: Complete.
+limits: Wording varies.
+mistakes: Jumping to solutions
+rel: pdca a3-problem-solving root-cause-analysis five-whys
+ref: liker sobek
+note: Toyota's own wording of the eight steps differs slightly across publications. The list here follows commonly cited versions.
+
+## five-whys | 5 Whys | 138 | 10 | Technique | 7
+alt: Five Whys; 5-Why; Why-why analysis
+short: Asking why repeatedly, usually about five times, to move from a symptom to a cause that can be fixed.
+detail: The technique is associated with Taiichi Ohno, who wrote about it in his description of the Toyota system. The point is not the number five but to continue until a cause is found that can be acted on. Each answer must be verified by facts, and branches can appear. Poor use leads to blaming people.
+purpose: To find the cause.
+how: Ask why, check the answer at the gemba, and repeat.
+when: Specific problems with a clear event.
+apply: State the problem; Ask why; Verify; Repeat until actionable; Set countermeasure
+example: A machine stopped because a fuse blew because the bearing was overloaded because the lubrication failed because the pump shaft was worn because there was no strainer.
+benefits: Simple.
+limits: Can oversimplify.
+mistakes: Stopping at human error; Not verifying
+rel: root-cause-analysis fishbone a3-problem-solving root-cause-verification
+learn: kaizen
+ref: ohno lexicon lex:five-whys
+
+## fishbone | Fishbone Diagram | 139,140,143 | 10 | Tool | 7
+alt: Ishikawa Diagram; Cause-and-Effect Diagram; Cause-and-Effect Analysis; Fishbone
+short: A diagram that sorts possible causes of a problem into categories branching from a central line toward the effect.
+detail: Kaoru Ishikawa developed the cause-and-effect diagram in Japan in the 1940s and 1950s. The head of the fish states the problem; bones show categories such as man, machine, material, method, measurement and environment; and sub-causes are added to each. The diagram organises a team's ideas; it does not show which cause is real, so it is followed by data collection and verification. All three catalog names, fishbone, Ishikawa and cause-and-effect analysis, describe this tool.
+purpose: To list and organise possible causes.
+how: Brainstorm by category, then select and test the likely causes.
+when: Complex problems with many possible causes.
+apply: State effect; Choose categories; Brainstorm causes; Group; Select likely; Verify
+example: A diagram for cracked welds lists preheat, wire storage, joint fit-up, operator skill and gauge calibration.
+benefits: Team view.
+limits: Not proof.
+mistakes: Treating all branches as equal
+rel: five-whys root-cause-analysis pareto four-ms root-cause-verification
+ref: ishikawa tague
+note: Entries 139, 140 and 143 are the same tool under three names.
+
+## pareto | Pareto Analysis | 141 | 10 | Tool | 7
+alt: Pareto chart; Pareto diagram; 80/20
+short: A bar chart that ranks causes or categories by size, with a cumulative line, to show which few account for most of the effect.
+detail: The tool is named after the economist Vilfredo Pareto, and its quality use was popularised by Joseph Juran. Bars are in descending order and a cumulative percentage line shows contribution. The common claim of 80 percent from 20 percent is a rule of thumb, not a law.
+purpose: To focus effort.
+how: Count, rank, plot.
+when: Choosing problems.
+apply: Define categories; Collect counts; Sort; Plot with cumulative line; Pick the top
+example: Of 250 scrap pieces, scratches 110, dents 60, dimension 45, other 35.
+formula: Cumulative % = Running total / Grand total x 100
+worked: 110 / 250 = 44 percent; 170 / 250 = 68; 215 / 250 = 86. // The top three categories account for 86 percent.
+benefits: Focus.
+limits: Depends on categories.
+mistakes: Too many categories
+rel: defect-rate-analysis check-sheets fishbone abc-analysis
+ref: tague montgomery
+
+## is-is-not | Is/Is Not Analysis | 142 | 10 | Technique | -
+alt: Is-Is Not; Is and is not; Kepner-Tregoe problem specification
+short: A comparison of where, when and what a problem is and is not, to narrow the search for its cause.
+detail: The team writes what the problem is and a comparable thing where it is not, across what, where, when and extent. Differences between the two columns point to causes. The structure appears in the Kepner-Tregoe problem analysis method.
+purpose: To narrow down causes.
+how: Fill in and find distinctions.
+when: Early analysis.
+apply: Describe the problem; List is and is-not; Find differences; List changes; Test
+example: Defect appears on line 2, second shift, not line 1.
+benefits: Narrows.
+limits: Needs data.
+mistakes: No comparable is-not
+rel: root-cause-analysis fishbone stratification five-whys
+ref: tague
+
+## affinity-diagram | Affinity Diagram | 144 | 10 | Tool | 11
+alt: KJ method; Affinity chart
+short: A way to sort many ideas or facts into groups by natural relationship and name each group.
+detail: The method is associated with Jiro Kawakita (the KJ method). Ideas are written on cards, grouped silently and given header titles. It is used to organise ideas from brainstorming and to find themes in a large amount of qualitative information.
+purpose: To make sense of many ideas.
+how: Write, group, name.
+when: Idea generation.
+apply: Brainstorm; Write on cards; Group silently; Name; Discuss
+example: 60 improvement ideas from operators are sorted into 7 themes.
+benefits: Shared understanding.
+limits: Subjective.
+mistakes: Naming groups too early
+rel: fishbone employee-suggestion-systems kaizen-events
+ref: tague
+
+## 5w1h | 5W1H | 145 | 10 | Tool | 11
+alt: Who, What, Where, When, Why, How
+short: A checklist of six questions that describe a problem or plan completely: who, what, where, when, why and how.
+detail: The questions ensure that facts are complete. In problem statements, they prevent vague descriptions. In action plans, they define the task.
+purpose: To be complete.
+how: Answer each.
+when: Problem statements and plans.
+apply: Ask six; Record; Check gaps
+example: An action reads: Who maintenance, What replace seal, Where press 4, When Friday, Why leak, How standard kit.
+benefits: Clarity.
+limits: Not analysis.
+mistakes: Vague answers
+rel: 5w2h a3-problem-solving countermeasure-matrix
+ref: tague
+
+## 5w2h | 5W2H | 146 | 10 | Tool | 11
+alt: Five W two H
+short: The 5W1H checklist with a second H for how much or how many, so that cost or quantity is also stated.
+detail: The added question covers cost, quantity or effort. It is used in action plans.
+purpose: To define scope and cost.
+how: Answer seven.
+when: Action planning.
+apply: Ask seven; Record
+example: How much: two hours and one seal kit.
+benefits: Complete plan.
+limits: Not analysis.
+mistakes: Skipping how much
+rel: 5w1h countermeasure-matrix a3-problem-solving
+ref: tague
+
+## check-sheets | Check Sheets | 147,104 | 10 | Tool | 7
+alt: Quality Check Sheets; Tally sheet; Data collection sheet
+short: A simple form for recording how often events occur, designed so that the data are collected the same way each time.
+detail: Check sheets are one of the basic seven quality tools. They can count defects by type or location, or record measurements. Good design makes it easy to record at the time and place. Quality check sheets are the same tool used on quality data.
+purpose: To collect usable data.
+how: Define, design, collect.
+when: Data collection.
+apply: Define events; Design form; Test; Collect; Summarise
+example: A tally sheet by defect type and shift.
+benefits: Easy.
+limits: Design matters.
+mistakes: Recording at the end of the shift
+rel: pareto histograms run-charts defect-rate-analysis
+ref: tague ishikawa
+note: Entries 104 (Quality Check Sheets) and 147 (Check Sheets) are treated as one tool.
+
+## run-charts | Run Charts | 148 | 10 | Tool | 13
+alt: Run chart; Trend chart
+short: A line graph of a measure plotted in time order, used to see trends, shifts and cycles.
+detail: A run chart shows data with a median line. Patterns such as a sustained run of points on one side of the median suggest a real change. Run charts are simpler than control charts.
+purpose: To see change.
+how: Plot in time order.
+when: Tracking.
+apply: Choose measure; Plot; Mark median; Interpret
+example: Weekly scrap percent with the date of a change.
+benefits: Simple.
+limits: No control limits.
+mistakes: Overreacting to single points
+rel: check-sheets histograms pdca visual-kpi-dashboards
+ref: tague montgomery
+
+## scatter-diagrams | Scatter Diagrams | 149 | 10 | Tool | -
+alt: Scatter plot; Scatter chart
+short: A plot of paired measurements to see whether two variables are related.
+detail: Each point has an x and a y value. A pattern shows possible relationship but not cause. The correlation coefficient measures linear relation.
+purpose: To test a relation.
+how: Collect pairs and plot.
+when: Cause analysis.
+apply: Collect; Plot; Interpret
+example: Furnace temperature against hardness.
+formula: Correlation r = Sxy / sqrt(Sxx x Syy)
+worked: Computed from the paired data in a spreadsheet; r near +1 or -1 means a strong linear relation, near 0 means none.
+benefits: Shows relationship.
+limits: Correlation is not cause.
+mistakes: Reading cause into correlation
+rel: histograms run-charts root-cause-verification fishbone
+ref: tague montgomery
+
+## histograms | Histograms | 150 | 10 | Tool | -
+alt: Histogram; Frequency distribution
+short: A bar chart showing how often measured values fall into ranges, which reveals the shape and spread of a process.
+detail: Data are grouped into bins and counted. The shape shows centring, spread, skew and multiple peaks that suggest mixed sources. With specification limits, a histogram shows how much of the output is out of tolerance.
+purpose: To see variation.
+how: Choose bins, count and plot.
+when: Process study.
+apply: Collect 50+ values; Choose bins; Count; Plot; Interpret
+example: Pipe wall thickness values show two peaks from two machines.
+benefits: Shows shape.
+limits: Needs enough data.
+mistakes: Bins too few
+rel: check-sheets scatter-diagrams run-charts stratification
+ref: tague montgomery
+
+## stratification | Process Stratification | 151 | 10 | Technique | 7
+alt: Stratification; Data stratification
+short: Splitting data into groups, such as by shift, machine or supplier, to see differences that are hidden in the total.
+detail: Stratification is one of the basic quality tools. Mixed data can hide a pattern that appears when it is split. Data collection must record the grouping variables.
+purpose: To reveal patterns.
+how: Group and compare.
+when: Analysis.
+apply: Pick factors; Split; Compare
+example: Scrap by shift shows night shift at twice the rate.
+benefits: Uncovers patterns.
+limits: Needs data on groups.
+mistakes: Not recording groups
+rel: pareto check-sheets histograms is-is-not
+ref: tague ishikawa
+
+## countermeasure-matrix | Countermeasure Matrix | 152 | 10 | Tool | 11
+alt: Countermeasure table; Action selection matrix
+short: A table that compares candidate countermeasures against criteria such as effect, cost, time and risk to choose which to implement.
+detail: The word countermeasure in Toyota usage signals that an action addresses a cause and may need adjustment, not a final fix. The matrix scores options and lists owner, date and expected result.
+purpose: To choose actions.
+how: Score and select.
+when: A3 step.
+apply: List options; Choose criteria; Score; Select; Assign
+example: Three options for reducing rework compared on effect and cost.
+benefits: Transparent.
+limits: Scores are judgement.
+mistakes: Skipping evaluation
+rel: a3-problem-solving 5w2h root-cause-verification pdca
+ref: sobek
+
+## root-cause-verification | Root Cause Verification | 153 | 10 | Technique | 7
+alt: Cause verification; Verifying root cause
+short: Testing a suspected cause with evidence, by observation, data or experiment, before acting.
+detail: A cause on a diagram is a hypothesis. Verification may use data comparison, switching the factor on and off, or a controlled test. Only verified causes get countermeasures.
+purpose: To avoid acting on guesses.
+how: Predict an outcome, test and compare.
+when: After analysis.
+apply: State hypothesis; Design test; Run; Compare
+example: Changing the preheat setting on one line shows the weld cracks disappear.
+benefits: Right fix.
+limits: May be hard.
+mistakes: Confirming bias
+rel: root-cause-analysis fishbone five-whys countermeasure-matrix
+ref: sobek tague
+
+## four-ms | Four Ms (4M) | 259 | 10 | Framework | 15
+alt: 4M; Man, Machine, Material, Method; Manpower, Machines, Materials, Methods
+short: Four categories used to study a process or its causes of problems: manpower, machines, materials and methods.
+detail: The Lean Lexicon defines basic stability as capability, availability and flexibility in the 4Ms. In problem solving, they are branches of a fishbone diagram, sometimes extended to include measurement and environment. People often say 'man', but manpower or people is preferred.
+purpose: To cover the main factors systematically.
+how: Check each in turn.
+when: Problem solving.
+apply: List each; Check each; Note differences
+example: A defect study checks operators, machine settings, material lots and work method.
+benefits: Completeness.
+limits: Coarse.
+mistakes: Stopping at people
+rel: fishbone basic-stability root-cause-analysis
+ref: lex:four-ms lexicon

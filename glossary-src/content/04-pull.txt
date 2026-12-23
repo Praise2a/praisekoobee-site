@@ -1,0 +1,428 @@
+## kanban | Kanban | 49 | 4 | Tool | 5
+alt: Kanban card; Signal card; Pull signal
+jp: 看板 | kanban | signboard, signal
+short: A signal, often a card, that authorises a process to make or move a defined quantity, so production follows actual consumption.
+detail: In the Toyota system, kanban is the means by which the just-in-time rules are carried out on the shop floor. A card or other signal travels with a container. When the container is used downstream, the signal goes upstream and tells the supplying process what and how much to replace. Rules matter more than the cards: no production or movement without a kanban, never send defects downstream, produce only the quantity withdrawn, level production, and use kanban to fine-tune. Cards can be paper, containers, empty spaces or electronic signals.
+purpose: To control production and inventory by consumption instead of by forecast schedules.
+how: The number of kanbans in a loop sets the maximum inventory. Each kanban in circulation represents a container in the loop, in production, in transit, or waiting.
+when: For repetitive items with reasonably stable demand, and where upstream and downstream processes can be connected by signals.
+apply: Choose items and loops; Define container size; Calculate the number of kanbans; Write the rules and train; Start with a trial; Review and adjust the count
+example: A fastener supermarket for a valve line holds three containers of 200 for each item. When a container is emptied, its card goes to the cell that refills it within the replenishment time.
+formula: Number of kanbans N = D x (L + S) / C // D demand per day, L replenishment lead time in days, S safety allowance in days, C container quantity
+worked: D = 400 per day, L = 0.5 day, S = 0.25 day, C = 100. // N = 400 x 0.75 / 100 = 3 kanbans.
+benefits: Limits inventory, simple control, and exposes problems when the count is reduced.
+limits: Less suited to low-volume, highly variable items.
+mistakes: Adding cards when problems appear; Letting cards get lost; Ignoring the rules
+rel: production-kanban withdrawal-kanban supermarket two-bin-kanban e-kanban jit pull-production
+learn: pull
+play: floor
+ref: ohno monden lexicon lex:kanban
+
+## production-kanban | Production Kanban | 50 | 4 | Tool | -
+alt: In-process kanban; Production-ordering kanban
+short: A kanban that tells a process what to make and how much, issued when product is taken from the supermarket.
+detail: A production kanban authorises the supplying process to make a stated quantity of an item. It stays with the container while it is full and is detached when the container is withdrawn. It returns to the producing process, where it forms the work order. It is a specific application of kanban, distinct from the withdrawal kanban that authorises moving.
+purpose: To trigger production only when stock has been used.
+how: Cards are posted on a board in the order received. The process makes the items and attaches the card to the full container.
+when: At the supplying side of a supermarket loop.
+apply: Define the item and quantity; Issue cards; Post on a board; Set rules for sequence; Return card with full container
+example: When a bin of 50 couplings is withdrawn from the supermarket, its production card goes to the threading cell's board.
+benefits: Makes production follow use.
+limits: Needs discipline on card handling.
+mistakes: Making ahead of cards
+rel: kanban withdrawal-kanban supermarket heijunka-box
+learn: pull
+ref: monden lexicon
+
+## withdrawal-kanban | Withdrawal Kanban | 51 | 4 | Tool | -
+alt: Conveyance kanban; Move kanban
+short: A kanban that authorises moving a container from the supplying process to the using process.
+detail: A withdrawal kanban carries the identity of the item, the quantity and the locations to take from and bring to. A material handler collects it when the customer process starts using a container, takes it to the supermarket, and attaches it to a full container when withdrawing. It differs from the production kanban, which authorises making.
+purpose: To move only what has been consumed.
+how: Cards circulate between the using process and the supermarket on a defined route.
+when: Between supermarket and consuming process.
+apply: Define route and timing; Issue cards; Train handlers; Audit card count
+example: A line operator places the withdrawal card of an empty bin in a box. The handler collects the box each 30 minutes and returns with full bins.
+benefits: Controls movement.
+limits: Depends on route discipline.
+mistakes: Moving without a card
+rel: kanban production-kanban withdrawal-loop paced-withdrawal
+learn: pull
+ref: monden lexicon
+
+## two-bin-kanban | Two-Bin Kanban | 52 | 4 | Tool | 14
+alt: Two-bin system; Two bin
+short: A replenishment system with two bins of the same item, where emptying the first triggers a refill while the second bin is used.
+detail: The user works from one bin. When it is empty, the user starts the second bin and sends the empty one, or its card, to be refilled. Bin size covers the usage during replenishment lead time plus a safety allowance. It is often used for low-cost items such as fasteners, labels and consumables, at the point of use or in the stockroom.
+purpose: To guarantee supply of small items with little administration.
+how: The bin quantity is calculated from usage and lead time and the empty bin acts as the signal.
+when: For low-value, high-use parts.
+apply: Choose items; Size bins; Mark bins; Define the signal and route; Audit
+example: Two bins of 500 M10 bolts sit at an assembly station. When the front bin is empty it is placed on a return shelf and the back bin is used.
+formula: Bin quantity = Daily usage x (Replenishment lead time in days + Safety allowance in days)
+worked: Usage 300 per day, lead time 1 day, safety 0.5 day. // 300 x 1.5 = 450 per bin, rounded to 500.
+benefits: Simple and reliable.
+limits: Not for high-value items.
+mistakes: Mixing items; Making bins too large
+rel: kanban supermarket inventory-replenishment-systems point-of-use-delivery
+learn: pull 5s
+ref: lexicon
+
+## e-kanban | Electronic Kanban | 53 | 4 | Tool | 15
+alt: E-kanban; Digital kanban; Electronic kanban
+short: A kanban signal sent electronically, by scanner, sensor or system message, instead of by physical card.
+detail: Electronic kanban uses barcodes, RFID, sensors or software to send replenishment signals, especially to external suppliers or over large distances. It keeps the rules of kanban: a signal is sent when material is used, and a defined quantity is replenished. The risk is that it hides the physical limit on inventory and tempts people to bypass the rules, so the loop limits must still be set and visible.
+purpose: To extend kanban across distance and suppliers and to reduce handling of cards.
+how: Consumption is scanned or sensed. The signal goes to the supplier or to the supplying process. Receipt closes the loop.
+when: For remote or external loops and large numbers of items.
+apply: Set loop sizes first; Choose the signal method; Test accuracy; Define fallback; Monitor loop counts
+example: An outside supplier of seals receives a message when an empty container's barcode is scanned at the line and ships a replacement within a day.
+benefits: Extends pull and saves handling.
+limits: Needs reliable data and discipline.
+mistakes: Automating a poor loop; Letting the system override limits
+rel: kanban supplier-kanban digital-lean-management supermarket
+learn: pull
+ref: lexicon
+
+## supermarket | Supermarket Pull Systems | 54,331 | 4 | Tool | 14
+alt: Supermarket; Supermarket Inventory; Kanban supermarket
+short: A controlled stock of items, located near the upstream process, from which the downstream process takes what it needs, and which the upstream process then refills.
+detail: A supermarket holds a defined minimum and maximum of each item at a marked location. The customer process withdraws as needed and the supplying process makes only what was withdrawn, on a signal. The idea comes from the way supermarkets restock shelves. It is used where continuous flow is not possible, for example where a process has long changeovers or serves several customers. Supermarket inventory is the stock held in it, the cost of decoupling the steps.
+purpose: To link processes by pull when flow cannot be continuous.
+how: Locations and quantities are fixed, signals trigger refills, and inventory is limited by the number of signals.
+when: Between processes with different cycle times, batch sizes or schedules.
+apply: Select items; Fix locations; Size inventory; Define signals; Train; Review stock levels
+example: A machining shop holds finished housings in a supermarket of three bins per type. Assembly takes from it and machining refills on kanban.
+formula: Maximum stock = Number of kanbans x Container quantity
+worked: 3 kanbans x 40 pieces. // 120 pieces maximum.
+benefits: Controls stock and simplifies scheduling.
+limits: It still holds inventory.
+mistakes: Overstocking; No visible minimum
+rel: kanban production-kanban withdrawal-kanban supermarket-replenishment fill-up-system sequential-pull
+learn: pull
+play: floor
+ref: rothershook lexicon lex:supermarket
+note: Entries 54 (Supermarket Pull Systems) and 331 (Supermarket Inventory) are treated as one concept: the pull system and the stock it holds.
+
+## sequential-pull | Sequential Pull | 55 | 4 | Technique | 5
+alt: Sequential pull system; Sequence pull
+short: A pull system for items that vary widely, where the downstream process sends a signal in the sequence in which units will be needed, rather than refilling a stock.
+detail: Where variety is too large to hold a supermarket of every item, upstream processes receive a build sequence from downstream, for example from the final assembly schedule, and produce in that sequence. It is used for large or made-to-order components such as seats or engines. Lean Lexicon describes the use of sequenced pull for products with many variants.
+purpose: To link processes by pull for items with high variety.
+how: The sequence is released with a limited horizon. Upstream builds to it. Parts are delivered in order.
+when: With high variety and large size.
+apply: Define the sequence point; Set the horizon; Create the signal; Deliver in sequence; Check accuracy
+example: Frame stations of a bus line get the sequence of the next ten buses so seat frames are made in that order.
+benefits: Handles variety.
+limits: Needs short, reliable lead time.
+mistakes: Long horizons
+rel: supermarket pull-production heijunka mixed-model-scheduling
+learn: pull
+ref: lexicon
+
+## conwip | CONWIP | 56 | 4 | Method | 3
+alt: Constant work-in-process; CONstant Work In Process
+short: A pull method that keeps the total work in process in a line at a fixed number by releasing new work only when a finished unit leaves.
+detail: Spearman, Woodruff and Hopp described CONWIP in 1990 as an alternative to kanban. Instead of limiting WIP at each step, it limits total WIP over a routing. A card or token travels with a job, and when the job completes, the card returns to the start and releases the next. It is simple to run, suits products that differ between steps, and can be applied to a whole line or to part of one.
+purpose: To limit WIP and lead time without setting limits at every station.
+how: A fixed number of cards circulates in the loop. Release is controlled by returning cards.
+when: In flow lines and cells with variable routing, or where kanban at every step is hard.
+apply: Define the loop; Set the card count using Little's Law; Release only when a card returns; Monitor WIP and throughput
+example: A finishing line with throughput 12 jobs per hour and a target lead time of 1.5 hours has 18 cards.
+formula: Cards = Throughput x Target lead time
+worked: 12 per hour x 1.5 h. // 18 cards.
+benefits: Limits WIP and is simple.
+limits: The bottleneck can hold queue.
+mistakes: Adding cards when delayed
+rel: kanban wip-control littles-law toc
+ref: spearman hopp
+
+## jit | Just-in-Time | 57 | 4 | Principle | 15
+alt: JIT; Just in time
+jp: ジャストインタイム | jasuto in taimu | just in time
+short: Producing and delivering only what is needed, when it is needed and in the quantity needed.
+detail: Just-in-time is one of the two pillars of the Toyota Production System, alongside jidoka. Kiichiro Toyoda is credited with the idea in the 1930s, and Taiichi Ohno developed the system to put it into practice. In its demand-driven form it needs takt time, flow, pull and levelled production, together with stable processes. The term is sometimes applied loosely to deliveries only. In the system it means that each process receives what it needs at the time and quantity needed.
+purpose: To eliminate overproduction and inventory and reveal problems.
+how: Production is paced by takt and triggered by pull. Small lots and short lead times come from reduced changeover and balanced flow.
+when: As a design aim for the whole value stream.
+apply: Stabilise processes; Level production; Set takt; Create flow and pull; Reduce lot sizes; Review problems revealed
+example: Door panels arrive at the line at the rate of use, not in weekly shipments.
+benefits: Lower inventory and lead time.
+limits: Needs stability and reliable suppliers; weak against disruption without buffers.
+mistakes: Cutting inventory before stability; Pushing stock to suppliers
+rel: jidoka kanban just-in-time-delivery heijunka basic-stability
+learn: pull
+play: floor
+ref: ohno monden liker lexicon lex:just-in-time
+
+## inventory-replenishment-systems | Inventory Replenishment Systems | 58 | 4 | Method | 14
+alt: Replenishment systems; Replenishment methods
+short: The rules that decide when to order or make more stock and how much, such as kanban, reorder point and periodic review.
+detail: Replenishment systems include signal-based methods like kanban and two-bin, reorder point systems, periodic review where stock is topped up to a level at fixed intervals, and MRP-driven requirements. Lean favours simple, visible, signal-based methods based on actual consumption for repeated items, and planned methods for irregular items.
+purpose: To keep the right stock available at low cost.
+how: Items are classified by usage and variability and matched to a method.
+when: When designing inventory control.
+apply: Classify items; Choose method; Set parameters; Make visible; Review
+example: Fasteners use two bins, long-lead castings use reorder points, and custom items are planned.
+benefits: Fit between item and method.
+limits: Parameters need review.
+mistakes: One method for everything
+rel: reorder-point two-bin-kanban kanban pfep abc-analysis fill-up-system
+learn: pull
+ref: hopp lexicon
+
+## reorder-point | Reorder Point Systems | 59 | 4 | Method | 14
+alt: ROP; Reorder point; Min-max
+short: An inventory rule where an order is placed when stock falls to a set level, equal to demand during lead time plus safety stock.
+detail: Stock is monitored continuously or at checks. When the position reaches the reorder point, a fixed quantity is ordered. The reorder point covers expected demand during the replenishment lead time and a buffer for variation. It is a standard method for items with irregular demand and is used alongside kanban for other items.
+purpose: To avoid stockouts with a simple rule.
+how: Compute the point, set the order quantity, check the stock position.
+when: For items with independent demand and measurable lead time.
+apply: Gather demand and lead time; Set safety stock; Compute ROP; Set quantity; Monitor
+example: A roll of strapping averages 8 per day with 5-day lead time and safety stock 12.
+formula: ROP = Average daily demand x Lead time + Safety stock
+worked: 8 x 5 + 12. // ROP = 52 rolls.
+benefits: Simple and widely understood.
+limits: Needs stable lead time and accurate stock data.
+mistakes: Not updating parameters
+rel: safety-stock inventory-replenishment-systems kanban replenishment-lead-time
+ref: hopp lexicon
+
+## abc-analysis | Inventory ABC Analysis | 60,319 | 4 | Technique | 13
+alt: ABC Production Analysis; ABC analysis; Pareto of inventory
+short: Ranking items by annual usage value and dividing them into A, B and C classes to decide how closely each should be controlled.
+detail: The A class is a small number of items that make up most of the value, B is a middle group and C is a large number of low-value items. Typical splits are about 80 percent of value in 20 percent of items, though the exact figures vary and the cut-offs are chosen by the user. A items get tight control and frequent review, C items get simple rules such as two-bin. In production, ABC is also used on products or part numbers by volume to decide scheduling method, for example make to stock for high-volume runners.
+purpose: To match the effort of control to the value at stake.
+how: Compute usage x cost for each item, sort, compute cumulative percentages and cut classes.
+when: In inventory policy design and production planning.
+apply: List items; Multiply usage and cost; Sort; Compute cumulative share; Set class cut-offs; Assign methods
+example: A plant ranks 500 parts and finds 60 account for 80 percent of annual usage value.
+formula: Annual usage value = Annual units x Unit cost // Cumulative % = Running total / Grand total x 100
+worked: Items sorted: 40k, 25k, 15k, 10k, 10k of 100k total. // Top item 40 percent, top two 65 percent, top three 80 percent.
+benefits: Focus.
+limits: Value is not the only factor: criticality and lead time matter.
+mistakes: Ignoring critical low-cost items
+rel: pareto inventory-replenishment-systems pfep safety-stock
+ref: hopp lexicon
+note: Entries 60 (Inventory ABC Analysis) and 319 (ABC Production Analysis) are one technique applied to inventory or to products.
+
+## replenishment-loops | Material Replenishment Loops | 61 | 4 | Practice | 14
+alt: Replenishment loop; Material loop
+short: A defined cycle in which material is consumed, a signal is sent, the supplier process refills, and the refilled item returns to the point of use.
+detail: Each loop has a set of signals, containers, routes and times. Designing loops one at a time, for example supermarket to line, or supplier to supermarket, keeps the system understandable. The size of the loop is set by the demand, lead time and containers.
+purpose: To make replenishment a standard routine.
+how: Draw the loop, define signal, route, time and quantity, and audit the loop.
+when: In pull system design.
+apply: Draw loops; Set quantities; Define time; Assign people; Audit
+example: A 30-minute loop takes empty bins from the line to the supermarket and returns full ones.
+benefits: Clear responsibility.
+limits: Many loops add complexity.
+mistakes: Loops without owners
+rel: withdrawal-loop supermarket kanban fill-up-system milk-runs
+learn: pull
+ref: lexicon rothershook
+
+## pfep | Plan for Every Part (PFEP) | 63 | 4 | Tool | 14
+alt: PFEP; Plan For Every Part
+short: A table that records, for every part used, how it is packed, stored, delivered and replenished, so that material flow is planned for each part.
+detail: PFEP is a data tool used to design lean logistics. For each part number it holds supplier, pack quantity, container, usage rate, lead time, storage location, point of use and replenishment method. Using it, planners can size supermarkets, design routes and review inventory. The method is described in Lean Lexicon and in lean logistics practice.
+purpose: To plan how every part flows and is stored.
+how: Data are collected and kept up to date. Calculations produce inventory and container requirements.
+when: Designing material flow and supermarkets.
+apply: List parts; Gather data; Decide methods; Compute space and inventory; Update
+example: A PFEP row for a bracket gives a pack of 100, two containers at the line, replenishment by kanban from a supplier with 3-day lead time.
+benefits: Single source of data.
+limits: Needs maintenance.
+mistakes: Letting it go stale
+rel: abc-analysis point-of-use-delivery supermarket milk-runs
+learn: pull
+ref: lexicon lex:plan-for-every-part
+
+## buffer-stock | Buffer Stock | 253 | 4 | Manufacturing Concept | -
+alt: Buffer; Buffer inventory
+short: Inventory held to protect a process from variation in supply or demand, set and sized deliberately.
+detail: The Lean Lexicon distinguishes buffer stock, held against unexpected demand or supply changes, from safety stock held against uncertainty and from other inventories. Lean seeks to reduce the need for buffers by reducing variation, while accepting that some are required at constraints and at points where flow cannot yet be continuous.
+purpose: To protect output where variation exists.
+how: Size from variation and recovery time, and review as variation falls.
+when: At constraints and unstable steps.
+apply: Identify the risk; Size the buffer; Mark the limit; Monitor use; Reduce as causes are fixed
+example: A two-hour buffer of rolled sheet sits before the press.
+benefits: Protects flow.
+limits: Hides problems if not reviewed.
+mistakes: Letting the buffer grow
+rel: safety-stock supermarket drum-buffer-rope shipping-stock
+ref: lex:buffer-stock lexicon
+
+## pack-out-quantity | Pack-Out Quantity | 270 | 4 | Manufacturing Concept | 5
+alt: Pack-out; Standard pack
+short: The number of items a customer wants packed in one container for movement and shipping.
+detail: Pack-out quantity is set by the customer, internal or external, and is often tied to pitch so that each container represents a set amount of work. A pallet may hold several containers. Setting it sensibly makes both signalling and handling manageable.
+purpose: To define the unit of movement.
+how: Set from customer need, container size and handling.
+when: Designing kanban loops and pitch.
+apply: Ask the customer; Set the quantity; Match to containers; Review
+example: A fastener supplier packs 200 per box to match one hour of use.
+benefits: Standard unit for flow.
+limits: Poor choices cause handling problems.
+mistakes: Packing to supplier convenience
+rel: pitch kanban supermarket point-of-use-delivery
+ref: lex:pack-out-quantity lexicon
+
+## pull-production | Pull Production | 274 | 4 | Principle | 5
+alt: Pull system; Pull
+short: A system in which a process makes only what the next process has used, with the customer's consumption triggering production.
+detail: In a pull system, upstream production is authorised by downstream consumption, usually through a signal like a kanban. It contrasts with push, where production is scheduled in advance by forecast or plan. Pull limits inventory and ties production to real demand. It is the fourth step in the five lean principles of Womack and Jones.
+purpose: To avoid overproduction.
+how: Signals travel upstream, with limits on stock.
+when: Where flow cannot be continuous.
+apply: Define customers; Choose signals; Limit stock; Train; Monitor
+example: A paint line makes only the colours withdrawn from its supermarket.
+benefits: Low inventory.
+limits: Needs stable demand pattern.
+mistakes: Pull without leveling
+rel: push-production kanban supermarket heijunka jit
+learn: pull
+play: floor
+ref: womack lexicon lex:pull-production
+
+## push-production | Push Production | 275 | 4 | Manufacturing Concept | 5
+alt: Push system; Push
+short: A system in which production is scheduled in advance from forecast or plan and pushed to the next step whether or not it is needed.
+detail: Push is typical of MRP-based planning and batch scheduling. Each process works to its own schedule and passes output on. Overproduction, inventory and long lead times result when the plan differs from use. Push is not always wrong, it suits make-to-order products with unique routings, and lean systems may use planning for the long term while using pull for day-to-day control.
+purpose: To plan for demand in advance.
+how: Plan releases orders on schedule.
+when: Variable or unique products.
+apply: Mark push and pull points in the value stream; Limit push to where necessary
+example: A weekly schedule sends cut lengths to the coating line regardless of its stock.
+benefits: Planning visibility.
+limits: Inventory growth.
+mistakes: Believing the schedule over the floor
+rel: pull-production batch-and-queue information-flow
+learn: pull
+ref: lexicon lex:push-production
+
+## tsurube-system | Tsurube System | 277 | 4 | Technique | 3
+alt: Tsurube houshiki; Well-bucket system
+short: A method for keeping flow between processes that must stay separate, using a pull-FIFO loop that keeps a standard number of parts moving out and back in order.
+detail: The Lean Lexicon describes the tsurube system as a method for maintaining flow between decoupled processes, for example where a step is outside the line or too big or costly to move. A pull-FIFO technique keeps a standard number of parts exiting and returning to the system in sequence. The term comes from a two-bucket well system, in which one empty bucket goes down as a full one comes up.
+purpose: To keep flow and sequence between decoupled steps.
+how: A fixed number of parts leaves for the remote step and the same number returns in order.
+when: Where a process cannot join the line.
+apply: Set the standard quantity; Mark sequence; Define transport; Check order and count
+example: Painted frames leave for an external paint shop in sets of ten and ten return in sequence.
+benefits: Preserves flow.
+limits: Needs discipline on sequence.
+mistakes: Letting the count drift
+rel: fifo-lanes supermarket withdrawal-loop isolated-islands
+ref: lex:tsurube-system lexicon
+
+## fill-up-system | Fill-Up System | 320 | 4 | Technique | 14
+alt: Fill-up; Replenishment to level
+short: A pull system in which the supplying process produces only enough to replace, or fill up, what the customer process withdrew.
+detail: The Lean Lexicon describes a fill-up system as one in which preceding processes produce just enough to replace what following processes withdrew. It works with kanban and supermarkets.
+purpose: To keep stock at a fixed level.
+how: Withdrawals create replacement orders.
+when: Supermarket loops.
+apply: Fix levels; Track withdrawals; Replace; Audit
+example: A supermarket of coupling sizes is refilled to its marked level each shift.
+benefits: Simple.
+limits: Needs level discipline.
+mistakes: Filling above level
+rel: kanban supermarket pull-production replenishment-loops
+ref: lex:fill-up-system lexicon
+
+## finished-goods-inventory | Finished Goods Inventory | 321 | 4 | Manufacturing Concept | 13
+alt: Finished goods; FG inventory
+short: Completed product held after the last process and before shipment to the customer.
+detail: Finished goods decouple production from customer orders. In lean it is sized for the demand variation and the replenishment lead time and managed in a supermarket where products are made to stock. Large stocks hide planning errors and tie up cash.
+purpose: To meet customer demand reliably.
+how: Level set from demand and lead time.
+when: Make-to-stock products.
+apply: Compute needs; Set min and max; Manage by signal
+example: A standard pipe size is kept at 3 days of demand.
+formula: Days of stock = Stock on hand / Average daily demand
+worked: 1,800 / 300. // 6 days.
+benefits: Service.
+limits: Cost and obsolescence.
+mistakes: Using stock to cover poor flow
+rel: shipping-stock safety-stock inventory-turnover supermarket
+ref: hopp lexicon
+
+## raw-material-inventory | Raw Material Inventory | 328 | 4 | Manufacturing Concept | 14
+alt: Raw material stock; Incoming material
+short: Material purchased and held before the first process, from receipt to release into production.
+detail: Raw material inventory is sized from supplier lead time, delivery frequency and use. Lean aims for frequent small deliveries, with stock at or near the point of use.
+purpose: To supply the first process.
+how: Size from usage and delivery cycle.
+when: Planning supply.
+apply: Review deliveries; Move toward frequency; Size
+example: Steel coils for a mill are received twice a week.
+benefits: Supply security.
+limits: Cost.
+mistakes: Buying in bulk
+rel: supplier-kanban safety-stock inventory-reduction milk-runs
+ref: hopp lexicon
+
+## safety-stock | Safety Stock | 329 | 4 | Manufacturing Concept | 14
+alt: Safety inventory
+short: Extra inventory held to protect against uncertainty in demand or supply during replenishment lead time.
+detail: Safety stock is added to expected demand over lead time so that stockouts are rare. It is sized by the variability and the service level wanted. Lean works to reduce it by reducing variation and lead time.
+purpose: To maintain service despite variation.
+how: Size from the standard deviation of demand during lead time and the service factor.
+when: Reorder point and kanban design.
+apply: Collect data; Choose service level; Calculate; Review
+example: Weekly use of a fitting varies with a standard deviation of 20 units.
+formula: Safety stock = z x sigma_d x sqrt(L) // z service factor, sigma_d standard deviation of demand per period, L lead time in periods
+worked: z = 1.65 (about 95 percent), sigma_d = 20 per week, L = 4 weeks. // 1.65 x 20 x 2 = 66 units.
+benefits: Protects service.
+limits: Assumes normal demand.
+mistakes: Setting arbitrary levels
+rel: reorder-point buffer-stock service-level replenishment-lead-time
+ref: hopp lexicon
+
+## shipping-stock | Shipping Stock | 330 | 4 | Manufacturing Concept | 14
+alt: Shipping inventory; Dispatch stock
+short: Finished product staged for shipping, held in a defined area until the carrier or customer pick-up.
+detail: Shipping stock is the last supermarket. It is sized to the shipping frequency and order sizes.
+purpose: To release product to carriers smoothly.
+how: Stage in lanes by route and time.
+when: Dispatch design.
+apply: Mark lanes; Match to routes; Review
+example: A dispatch yard has lanes per daily truck.
+benefits: Smooth loading.
+limits: Space.
+mistakes: Using it as storage
+rel: finished-goods-inventory cross-docking paced-withdrawal
+ref: lexicon
+
+## withdrawal-loop | Withdrawal Loop | 332 | 4 | Manufacturing Concept | 14
+alt: Withdrawal route
+short: The route and routine by which a material handler collects withdrawal signals and delivers material to the using process.
+detail: A withdrawal loop is the customer side of replenishment, a regular route with fixed timing.
+purpose: To move material at a pace.
+how: Handler follows a standard route.
+when: Delivery design.
+apply: Plan route; Set interval; Document
+example: A handler circulates every 20 minutes.
+benefits: Predictable.
+limits: Route time.
+mistakes: Ad hoc moves
+rel: withdrawal-kanban paced-withdrawal replenishment-loops milk-runs
+ref: lexicon
+
+## replenishment-lead-time | Replenishment Lead Time | 333 | 4 | Metric | 13
+alt: Replenishment time; Resupply time
+short: The elapsed time from the moment a replenishment signal is sent until the replacement material is ready at the point of use.
+detail: Replenishment lead time includes signal, waiting, production or transport and delivery. It sets the stock needed in the loop.
+purpose: To size loops.
+how: Measure from signal to receipt.
+when: Kanban sizing.
+apply: Measure; Reduce; Use
+example: A bin takes 4 hours from signal to return.
+formula: Lead time = Signal time + Wait + Make or ship time + Delivery
+worked: 0.5 + 1.5 + 1 + 1 h. // 4 h.
+benefits: Shorter loops lower stock.
+limits: Varies.
+mistakes: Using average only
+rel: kanban reorder-point littles-law safety-stock
+ref: hopp lexicon
