@@ -1056,9 +1056,8 @@ footer{padding:72px 0 40px}
       <p class="eyebrow">The Operating Brief</p>
       <h2 style="margin-top:14px">One note a week, <em>from the plant floor up.</em></h2>
       <p class="sub">A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
-      <form class="signup" id="signupform" name="brief-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="brief-signup">
-        <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="bot-field" tabindex="-1" autocomplete="off"></div>
+      <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
+        <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
         <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
         <button type="submit" class="btn btn-solid">Subscribe</button>
@@ -1241,6 +1240,20 @@ footer{padding:72px 0 40px}
     if (window.innerWidth > 980 && !menu.hidden) setMenu(false);
   });
 
+  /* Form delivery: Web3Forms (https://web3forms.com). Paste the access key sent to praisekoobee@gmail.com between the quotes. Until then the forms say they are not switched on instead of claiming a send. */
+  var FORM_KEY = '';
+  function sendForm(form, subject, ok, bad){
+    return new Promise(function(resolve){
+      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email praisekoobee@gmail.com directly.'}); return; }
+      var data = {}; new FormData(form).forEach(function(v,k){ data[k]=v; });
+      data.access_key = FORM_KEY; data.subject = subject; data.from_name = 'praisekoobee.com';
+      fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){ return {r:r,j:j}; }); })
+        .then(function(x){ if (x.r.ok && x.j.success) resolve({ok:true, text:ok}); else resolve({ok:false, text:bad}); })
+        .catch(function(){ resolve({ok:false, text:bad}); });
+    });
+  }
+
   var eform = document.getElementById('enquireform');
   if (eform) {
     eform.addEventListener('submit', function(e){
@@ -1259,10 +1272,8 @@ footer{padding:72px 0 40px}
       }
       if (document.getElementById('eq-hp').value) { msg.textContent = 'Thanks. Your message is on its way.'; eform.reset(); return; }
       msg.textContent = 'Sending...';
-      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(eform)).toString()})
-        .then(function(r){ if (!r.ok) throw new Error(r.status);
-          msg.textContent = 'Thanks. Your message is on its way, and I will reply by email.'; eform.reset(); })
-        .catch(function(){ msg.textContent = 'Your message did not go through. Please email praisekoobee@gmail.com instead.'; });
+      sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', 'Your message did not go through. Please email praisekoobee@gmail.com instead.')
+        .then(function(x){ msg.textContent = x.text; if (x.ok) eform.reset(); });
     });
   }
 
@@ -1295,10 +1306,8 @@ footer{padding:72px 0 40px}
     msg.hidden = false;
     if (document.getElementById('bf-hp').value) { msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); return; }
     msg.textContent = 'Sending...';
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){ if (!r.ok) throw new Error(r.status);
-        msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); })
-      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
+    sendForm(form, 'Operating Brief sign-up', 'Thanks. You are on the list for The Operating Brief.', 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.')
+      .then(function(x){ msg.textContent = x.text; if (x.ok) form.reset(); });
   });
 })();
 </script>

@@ -733,14 +733,13 @@ footer{padding:72px 0 40px}
     <div style="padding:64px 0 24px" id="enquire">
       <h2 class="band-head" style="margin-bottom:10px">Get <em>in touch.</em></h2>
       <p style="color:var(--muted);max-width:60ch;margin-bottom:30px">Whether you are hiring, working on a similar problem or want to compare notes on one of the frameworks, send me a message and I will reply by email.</p>
-      <form id="enquireform" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company_website" novalidate>
-        <input type="hidden" name="form-name" value="enquiry">
+      <form id="enquireform" name="enquiry" method="POST" novalidate>
         <div class="formgrid">
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
           <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
           <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
           <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
-          <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+          <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
         <p style="margin-top:22px"><button type="submit" class="btn btn-solid">Send</button></p>
       </form>
@@ -891,6 +890,20 @@ footer{padding:72px 0 40px}
     if (window.innerWidth > 980 && !menu.hidden) setMenu(false);
   });
 
+  /* Form delivery: Web3Forms (https://web3forms.com). Paste the access key sent to praisekoobee@gmail.com between the quotes. Until then the forms say they are not switched on instead of claiming a send. */
+  var FORM_KEY = '';
+  function sendForm(form, subject, ok, bad){
+    return new Promise(function(resolve){
+      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email praisekoobee@gmail.com directly.'}); return; }
+      var data = {}; new FormData(form).forEach(function(v,k){ data[k]=v; });
+      data.access_key = FORM_KEY; data.subject = subject; data.from_name = 'praisekoobee.com';
+      fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){ return {r:r,j:j}; }); })
+        .then(function(x){ if (x.r.ok && x.j.success) resolve({ok:true, text:ok}); else resolve({ok:false, text:bad}); })
+        .catch(function(){ resolve({ok:false, text:bad}); });
+    });
+  }
+
   var eform = document.getElementById('enquireform');
   if (eform) {
     eform.addEventListener('submit', function(e){
@@ -909,10 +922,8 @@ footer{padding:72px 0 40px}
       }
       if (document.getElementById('eq-hp').value) { msg.textContent = 'Thanks. Your message is on its way.'; eform.reset(); return; }
       msg.textContent = 'Sending...';
-      fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(eform)).toString()})
-        .then(function(r){ if (!r.ok) throw new Error(r.status);
-          msg.textContent = 'Thanks. Your message is on its way, and I will reply by email.'; eform.reset(); })
-        .catch(function(){ msg.textContent = 'Your message did not go through. Please email praisekoobee@gmail.com instead.'; });
+      sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', 'Your message did not go through. Please email praisekoobee@gmail.com instead.')
+        .then(function(x){ msg.textContent = x.text; if (x.ok) eform.reset(); });
     });
   }
 
@@ -945,10 +956,8 @@ footer{padding:72px 0 40px}
     msg.hidden = false;
     if (document.getElementById('bf-hp').value) { msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); return; }
     msg.textContent = 'Sending...';
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){ if (!r.ok) throw new Error(r.status);
-        msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); })
-      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
+    sendForm(form, 'Operating Brief sign-up', 'Thanks. You are on the list for The Operating Brief.', 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.')
+      .then(function(x){ msg.textContent = x.text; if (x.ok) form.reset(); });
   });
 })();
 </script>
