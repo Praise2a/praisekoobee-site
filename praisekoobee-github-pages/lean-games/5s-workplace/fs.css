@@ -5,6 +5,7 @@
 .fs-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 .fs-page h1{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:6px 0 10px}
 .fs-sublead{font-size:1.08rem;color:var(--c-c5bdb2,#C5BDB2);max-width:72ch;margin:0}
+.fs-modal{--g:#c9a961;--g2:#e0c786;--bg:#141211;--pn:#1b1917;--ln:#2e2a27;--tx:#efebe4;--mt:#a9a298}
 .fs-app{--g:#c9a961;--g2:#e0c786;--bg:#141211;--pn:#1b1917;--ln:#2e2a27;--tx:#efebe4;--mt:#a9a298;max-width:1520px;margin:0 auto;background:var(--bg);color:var(--tx);border:1px solid var(--ln);font-family:'IBM Plex Sans',-apple-system,Segoe UI,Arial,sans-serif;font-size:.9rem;line-height:1.5}
 .fs-app *{box-sizing:border-box}
 .fs-app h2,.fs-app h3,.fs-app h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0;color:#f2eee6}
@@ -119,3 +120,6 @@
 .fs-cv{width:100%;height:auto;aspect-ratio:1200/720;display:block;user-select:none;-webkit-user-select:none;touch-action:pan-y;outline:none}
 .fs-cv.is-place{touch-action:none}.fs-cv.dragging{cursor:grabbing}.fs-cv.orbiting{cursor:move}
 .fs-nogl{line-height:1.5;padding:40px 24px;color:#efebe4;font-size:.95rem;text-align:center}
+
+.fs-cmpv{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.fs-cmpv button{font:500 .7rem 'IBM Plex Sans',sans-serif;color:#efebe4;background:transparent;border:1px solid rgba(255,255,255,.2);padding:6px 9px;cursor:pointer}.fs-cmpv button[aria-pressed=true]{border-color:#c9a961;color:#e0c786;background:rgba(201,169,97,.14)}.fs-cmpv button:focus-visible{outline:3px solid #e0c786}
+.fs-mbox{position:relative}.fs-mx{position:absolute;top:8px;right:10px;width:38px;height:38px;font:400 1.7rem/1 Arial,sans-serif;color:#efebe4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);cursor:pointer;z-index:2}.fs-mx:hover{background:#c9a961;color:#17130d}.fs-mbox h2{padding-right:44px}

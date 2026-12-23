@@ -102,29 +102,32 @@
   };
 
   /* ---------- comparison ---------- */
-  const sceneOf = (host, snap, label) => { const sc = new FS.Scene(host, { animate: false, label }); sc.update(snap.state, { hints: false }); return sc; };
-  U.mountCompare = function (host, snaps, from, to, labels, modes) {
-    modes = modes || ["side", "slider"]; const names = { side: "Side by side", slider: "Slider", stages: "Stage by stage" };
-    host.innerHTML = `<div class="fs-tabs" role="tablist" aria-label="Comparison view">${modes.map((m, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-m="${m}">${names[m]}</button>`).join("")}</div><div class="fs-cmp"></div>`;
+  const sceneOf = (host, snap, label, view) => { const sc = new FS.Scene(host, { animate: false, label, view }); sc.update(snap.state, { hints: false }); return sc; };
+  const CAMS = [["all", "Whole bay"], ["bench", "Bench and board"], ["shelves", "Shelves"], ["machines", "Machines"], ["floor", "Floor"], ["tags", "Red-tag area"]];
+  U.mountCompare = function (host, snaps, from, to, labels, modes, view) {
+    modes = modes || ["side", "slider"]; let cur = view || "all"; let stageSc = null; const names = { side: "Side by side", slider: "Slider", stages: "Stage by stage" };
+    host.innerHTML = `<div class="fs-tabs" role="tablist" aria-label="Comparison view">${modes.map((m, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-m="${m}">${names[m]}</button>`).join("")}</div><div class="fs-cmpv" role="group" aria-label="Camera, the same for both views">${CAMS.map((c) => `<button type="button" data-cv="${c[0]}" aria-pressed="${c[0] === cur}">${c[1]}</button>`).join("")}</div><div class="fs-cmp"></div>`;
     const body = $(".fs-cmp", host); let timer = null;
     const show = (m) => {
       clearInterval(timer); $$("[role=tab]", host).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.m === m)));
-      if (m === "side") { body.innerHTML = `<div class="fs-side"><figure><figcaption>${labels[0]}</figcaption><div class="fs-sv" data-i="0"></div></figure><figure><figcaption>${labels[1]}</figcaption><div class="fs-sv" data-i="1"></div></figure></div>`; sceneOf($(".fs-sv[data-i='0']", body), snaps[from], labels[0]); sceneOf($(".fs-sv[data-i='1']", body), snaps[to], labels[1]); }
+      if (m === "side") { body.innerHTML = `<div class="fs-side"><figure><figcaption>${labels[0]}</figcaption><div class="fs-sv" data-i="0"></div></figure><figure><figcaption>${labels[1]}</figcaption><div class="fs-sv" data-i="1"></div></figure></div>`; sceneOf($(".fs-sv[data-i='0']", body), snaps[from], labels[0], cur); sceneOf($(".fs-sv[data-i='1']", body), snaps[to], labels[1], cur); }
       else if (m === "slider") {
         body.innerHTML = `<div class="fs-slider" style="--p:50%"><div class="fs-sl a"></div><div class="fs-sl b"></div><div class="fs-sh" aria-hidden="true"><i></i></div><span class="fs-sb l">${labels[0]}</span><span class="fs-sb r">${labels[1]}</span></div><label class="fs-range">Drag to compare <input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></label>`;
-        sceneOf($(".fs-sl.a", body), snaps[to], labels[1]); sceneOf($(".fs-sl.b", body), snaps[from], labels[0]);
+        sceneOf($(".fs-sl.a", body), snaps[to], labels[1], cur); sceneOf($(".fs-sl.b", body), snaps[from], labels[0], cur);
         const sl = $(".fs-slider", body), r = $("input", body); const set = (v) => sl.style.setProperty("--p", v + "%"); r.oninput = () => set(r.value);
         let dr = false; const mv = (e) => { const bb = sl.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (e.clientX - bb.left) / bb.width * 100)); r.value = v; set(v); }; sl.onpointerdown = (e) => { dr = true; sl.setPointerCapture(e.pointerId); mv(e); }; sl.onpointermove = (e) => { if (dr) mv(e); }; sl.onpointerup = () => { dr = false; };
       } else {
         const lab = ["Original workplace", "After Sort", "After Set in Order", "After Shine", "After Standardize", "After Sustain"];
         body.innerHTML = `<div class="fs-stbtn" role="group" aria-label="Choose a stage">${snaps.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${lab[i]}</button>`).join("")}<button type="button" class="play" id="fs-play">\u25B6 Play</button></div><div class="fs-sv big"></div><div class="fs-mini" aria-live="polite"></div>`;
-        const sc = new FS.Scene($(".fs-sv", body), { animate: true, label: "The workshop at the chosen stage" }); const mini = $(".fs-mini", body);
+        const sc = new FS.Scene($(".fs-sv", body), { animate: true, label: "The workshop at the chosen stage", view: cur }); stageSc = sc; const mini = $(".fs-mini", body);
         const go = (i) => { sc.update(snaps[i].state, { hints: false }); $$(".fs-stbtn [data-i]", body).forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i))); const m = snaps[i].m; mini.innerHTML = `<b>${lab[i]}</b>: unnecessary items ${m.unnecessary}, tool search ${fmtT(m.searchSec)}, walking ${m.walkM} m per shift, organisation ${m.org}%, visual management ${m.visual}%, audit reference ${m.audit}%, abnormalities found ${m.found} of ${m.abn}.`; go.i = i; };
         go(0); $$(".fs-stbtn [data-i]", body).forEach((b) => b.onclick = () => { clearInterval(timer); go(+b.dataset.i); });
         $("#fs-play", body).onclick = () => { clearInterval(timer); let i = 0; go(0); timer = setInterval(() => { i++; if (i >= snaps.length) { clearInterval(timer); return; } go(i); }, 2200); };
       }
     };
-    $$("[role=tab]", host).forEach((t) => t.onclick = () => show(t.dataset.m)); show(modes[0]);
+    let mode = modes[0]; $$("[role=tab]", host).forEach((t) => t.onclick = () => { mode = t.dataset.m; show(mode); });
+    $$(".fs-cmpv [data-cv]", host).forEach((b) => b.onclick = () => { cur = b.dataset.cv; $$(".fs-cmpv [data-cv]", host).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); if (mode === "stages" && stageSc) stageSc.setView(cur, true); else show(mode); });
+    show(modes[0]);
   };
 
   /* ---------- stage modal ---------- */
@@ -136,7 +139,7 @@
   U.stageModal = function (n, score, review) {
     const st = U.st; const a = st.snaps[n - 1], b = st.snaps[n]; const mist = st.log.filter((l) => l.stage === n);
     const box = U.modal(`<p class="fs-kick">${review ? "Review" : "Stage complete"}</p><h2>${FS.STAGES[n - 1].name.toUpperCase()} <i>${FS.STAGES[n - 1].jp}</i> &middot; ${st.scores[n - 1]} / 20</h2><div id="fs-mcmp"></div><p class="fs-why">${WHY[n]}</p><ul class="fs-diff">${U.diffBullets(a.m, b.m)}</ul>${mist.length ? `<details class="fs-mist"><summary>${mist.length} wrong decision(s) in this stage</summary><ul>${mist.slice(0, 12).map((l) => `<li><b>${esc(l.item)}</b>: you chose ${esc(l.chosen)}; better: ${esc(l.correct)}. ${esc(l.why)}</li>`).join("")}</ul></details>` : '<p class="fs-settled">No wrong decisions in this stage.</p>'}<div class="fs-mbtn">${review ? '<button type="button" class="fs-btn" id="fs-replay">Replay this stage</button>' : ""}<button type="button" class="fs-btn gold" id="fs-mcont">${review ? "Close" : n === 5 ? "See the final result" : "Continue to " + FS.STAGES[n].name}</button></div>`, "wide");
-    U.mountCompare($("#fs-mcmp", box), st.snaps, n - 1, n, [n === 1 ? "BEFORE SORT" : "BEFORE " + FS.STAGES[n - 1].name.toUpperCase(), "AFTER " + FS.STAGES[n - 1].name.toUpperCase()], ["side", "slider"]);
+    U.mountCompare($("#fs-mcmp", box), st.snaps, n - 1, n, [n === 1 ? "BEFORE SORT" : "BEFORE " + FS.STAGES[n - 1].name.toUpperCase(), "AFTER " + FS.STAGES[n - 1].name.toUpperCase()], ["side", "slider"], { 1: "floor", 2: "all", 3: "machines", 4: "all", 5: "all" }[n]);
     $("#fs-mcont").onclick = () => { U.closeModal(); if (!review) { if (n === 5) U.finishGame(); else { U.sel = null; U.openTask = null; U.lastAns = null; U.scene.setView(FS.Scene.VIEWS.all, true); U.say("Stage " + (n + 1) + ": " + FS.STAGES[n].name + ". " + FS.STAGES[n].obj, "info"); U.render(); } } };
     const rp = $("#fs-replay"); if (rp) rp.onclick = () => { U.closeModal(); U.st = E.replay(st, n); U.sel = null; U.openTask = null; U.lastAns = null; U.scene.setView(FS.Scene.VIEWS.all, false); if (U.st.status === "done") U.st.status = "play"; U.enter(); };
   };
