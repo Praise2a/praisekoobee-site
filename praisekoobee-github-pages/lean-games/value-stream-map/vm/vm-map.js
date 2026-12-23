@@ -18,6 +18,11 @@
   function factory(x, y, name, sub, hl) {
     return '<g data-sym="' + (hl || "") + '">' + '<path d="M' + (x - 36) + " " + (y + 26) + "L" + (x - 36) + " " + (y - 4) + "L" + (x - 19) + " " + (y - 15) + "L" + (x - 19) + " " + (y - 4) + "L" + (x - 2) + " " + (y - 15) + "L" + (x - 2) + " " + (y - 4) + "L" + (x + 15) + " " + (y - 15) + "L" + (x + 15) + " " + (y - 26) + "L" + (x + 24) + " " + (y - 26) + "L" + (x + 24) + " " + (y + 26) + 'Z" fill="' + PANEL + '" stroke="' + LINE + '" stroke-width="1.6"/>' + t(x, y + 44, name, { size: 12, bold: 1 }) + (sub ? t(x, y + 58, sub, { size: 10.5, fill: YEL }) : "") + "</g>";
   }
+  function lbl2(x, y, txt, col) {   // a label of up to two lines, split near the middle at a space
+    var w = String(txt), i = w.length > 22 ? w.lastIndexOf(" ", Math.ceil(w.length / 2) + 4) : -1;
+    if (i < 8) return t(x, y + 6, w, { size: 10.5, fill: col });
+    return t(x, y, w.slice(0, i), { size: 10.5, fill: col }) + t(x, y + 13, w.slice(i + 1), { size: 10.5, fill: col });
+  }
   function bolt(x1, y, x2, y2) {   // electronic information: line with a lightning kink in the middle, head at x2
     var mx = (x1 + x2) / 2, d = x2 < x1 ? -1 : 1;
     return '<path d="M' + x1 + " " + y + "L" + (mx + 14 * d) + " " + y + "L" + (mx + 4 * d) + " " + (y - 9) + "L" + (mx - 4 * d) + " " + (y + 9) + "L" + (mx - 14 * d) + " " + y + "L" + (x2 + 4 * d) + " " + y + '" fill="none" stroke="' + BLU + '" stroke-width="1.7" marker-end="url(#mB)"/>';
@@ -84,26 +89,26 @@
     // shipment lines: supplier to first stock, last stock to customer, each with a truck and its frequency
     var y0s = PY + 17, ship = "";
     if (has("truck")) {
-      var inEvery = s.supplier.every, outEvery = s.shipEvery || 1;
+      var inEvery = s.supplier.every, outEvery = Math.max(1, Math.round(s.shipEvery || 1));
       function every(n, w) { return n === 1 ? "1 truck a day" : (n === 5 && w ? "1 truck a week" : "1 truck every " + n + " days"); }
       var pushIn = s.links[0].type === "push", pushOut = s.links[5].type === "push";
       if (pushIn) ship += vbar(120, 172, y0s + 8, null); else ship += ln(120, 172, 120, y0s, LINE, 2.2);
       if (pushOut) ship += vbar(1470, 172, y0s + 8, "up") + hbar(1200, 1478, y0s - 8, y0s + 8); else ship += ln(1470, y0s, 1470, 172, LINE, 2.2, 'marker-end="url(#mA)"') + ln(1200, y0s, 1470, y0s, LINE, 2.2);
-      ship += truckOn(70, 205, "Delivery in", every(inEvery, true), "start") + truckOn(1395, 205, "Shipment out", every(outEvery, false), "middle");
+      ship += truckOn(70, 205, "Delivery in", every(inEvery, true), "start") + truckOn(1395, 205, "Shipment out", every(outEvery, true), "middle");
       b += ship;
     }
     // information flow. Straight thin arrow = manual information, bolt arrow = electronic information. Every arrow ends in a head at the receiver.
     if (has("info")) {
       var ctl = "Production control";
-      b += bolt(1425, 62, ctrlX + 105, 62, "inf") + t(1262, 38, "Forecast and", { size: 10.5, fill: BLU }) + t(1262, 51, "firm orders, daily", { size: 10.5, fill: BLU });
-      b += ln(ctrlX - 105, 62, 176, 62, LINE, 1.5, 'marker-end="url(#mA)"') + t(400, 49, s.supplier.every === 5 ? "Order to supplier, weekly" : (s.supplier.every === 1 ? "Order to supplier, daily" : "Order to supplier, every " + s.supplier.every + " days"), { size: 10.5, fill: LINE });
+      b += bolt(1425, 62, ctrlX + 105, 62, "inf") + lbl2(1262, 38, (s.lblFc || "Forecast and firm orders, daily"), BLU);
+      b += ln(ctrlX - 105, 62, 176, 62, LINE, 1.5, 'marker-end="url(#mA)"') + lbl2(400, 36, (s.lblOrd || (s.supplier.every === 5 ? "Order to supplier, weekly" : (s.supplier.every === 1 ? "Order to supplier, daily" : "Order to supplier, every " + s.supplier.every + " days"))), LINE);
       var tgt = s.control.mode === "mrp" ? [0, 1, 2, 3, 4] : [s.control.pace];
       var st = { 0: [630, 106], 1: [662, 120], 2: [715, 0], 3: [768, 120], 4: [800, 106] }, ptop = PY - 20;
       tgt.forEach(function (i) {
         var sp = s.control.mode === "mrp" ? st[i] : [PX[i] < ctrlX - 20 ? 660 : (PX[i] > ctrlX + 20 ? 745 : PX[i]), 118];
         b += sched(sp[0], 88, PX[i], sp[1], ptop);
       });
-      b += t(ctrlX - 120, 100, s.control.mode === "mrp" ? "Weekly schedule to every process" : "One schedule, to the pacemaker only", { size: 10.5, anchor: "end", fill: BLU });
+      b += t(ctrlX - 120, 100, s.lblSch || (s.control.mode === "mrp" ? "Weekly schedule to every process" : "One schedule, to the pacemaker only"), { size: 10.5, anchor: "end", fill: BLU });
     }
     // stock points and arrows
     var links = s.links, qty = A.stocks;

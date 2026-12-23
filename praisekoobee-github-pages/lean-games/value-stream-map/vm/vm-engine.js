@@ -144,13 +144,16 @@
     var caps = s.procs.map(function (p) { return VM.cap(p, av) / DAY_MIN; });
     var ev = o.disrupt === false ? [] : VM.EVENTS;
     var out = { days: days, hourly: [], daily: [], shortDays: 0 };
+    var se = Math.max(1, Math.round(s.shipEvery || 1)), pend = 0, carry = 0, due = 0;
     var backlog = 0, shippedTot = 0, demandTot = 0, produced = new Array(N).fill(0);
     var blocked = new Array(N).fill(0), starved = new Array(N).fill(0), busy = new Array(N).fill(0);
     for (var d = 0; d < days; d++) {
       var dem = VM.WEEK[d % 5] * dscale, dayShip = 0, dayProd = new Array(N).fill(0), dayStarve = 0;
+      if (se > 1) { pend += dem; dem = (d % se === 0) ? pend : 0; if (dem > 0) { pend = 0; due = dem + carry; } else due = 0; }   // one truck every se days carries what has been ordered since the last one
       for (var m = 0; m < DAY_MIN; m++) {
         // customer takes chairs from finished stock through the day
-        var want = dem / DAY_MIN, take = Math.min(want, st[5]); st[5] -= take; dayShip += take;
+        if (se === 1) { var want = dem / DAY_MIN, take = Math.min(want, st[5]); st[5] -= take; dayShip += take; }
+        else if (m === 0 && dem > 0) { var lump = Math.min(due, st[5]); st[5] -= lump; dayShip += lump; carry = due - lump; }
         for (var k = N - 1; k >= 0; k--) {
           var q = caps[k];
           for (var e = 0; e < ev.length; e++) if (ev[e].day === d && ev[e].proc === k && m >= ev[e].from * 60 && m < (ev[e].from + ev[e].hours) * 60) q = 0;
@@ -193,6 +196,8 @@
     var pace = s.control.pace;
     if (s.control.mode !== "mrp" && pace != null) { for (var k = pace + 2; k < s.links.length; k++) if (s.links[k].type === "super") msgs.push({ k: "bad", t: "A supermarket sits downstream of the pacemaker (" + s.procs[pace].name + "). Chairs that pass the pacemaker should flow in sequence, so that point cannot be pulled.", at: k }); }
     s.procs.forEach(function (p, i) { if (VM.effCT(p) > p.ct * 1.5 && s.links[i + 1].type !== "push") msgs.push({ k: "warn", t: p.name + " now runs lots of " + p.batch + " but the changeover is " + Math.round(p.co / 60) + " min, so " + Math.round(100 * (1 - p.ct / VM.effCT(p))) + "% of its time goes to changeovers. Cut the changeover first, or use a bigger lot here.", at: i }); });
+    var se = Math.max(1, Math.round(s.shipEvery || 1)), fgc = s.links[5].type === "push" ? s.stocks[5] : s.links[5].max;
+    if (se > 1 && fgc < se * dm) msgs.push({ k: "bad", t: "Trucks leave every " + se + " days, so each carries about " + Math.round(se * dm).toLocaleString("en-US") + " " + (s.unit || "chairs") + ", but finished goods hold at most " + Math.round(fgc).toLocaleString("en-US") + ". Make the stock point bigger or ship more often.", at: 5 });
     if (r && r.tail.fill < 0.99) msgs.push({ k: "bad", t: "In the last ten days the plant shipped " + Math.round(100 * r.tail.fill) + "% of what was ordered.", at: -1 });
     return msgs;
   };

@@ -49,5 +49,12 @@ for (const fg of fgs) for (const pace of paces) for (let m = 0; m < 128; m++) {
   VM.analyze(s); VM.diagnose(s, r);
 }
 ok(bad === 0, bad + " of " + n + " combinations gave an invalid run");
+{ // shipment frequency: trucks every N days carry what was ordered; the plant must hold that much finished stock
+  const f = VM.future(VM.reference());
+  ok(near(VM.simulate(f, 40, { disrupt: true }).tail.fill, 1, 1e-9), "reference ships everything with a daily truck");
+  const f5 = VM.future(VM.reference()); f5.shipEvery = 5; f5.links[5] = { type: "super", max: 5600 }; f5.stocks[5] = 5600;
+  const r5 = VM.simulate(f5, 40, { disrupt: false }); ok(r5.tail.fill > 0.9 && isFinite(r5.tail.fill), "a weekly truck with a big enough stock point still ships: " + r5.tail.fill);
+  const f5s = VM.future(VM.reference()); f5s.shipEvery = 5; ok(VM.diagnose(f5s, VM.simulate(f5s, 40, { disrupt: true })).some((m) => /Trucks leave every 5 days/.test(m.t)), "small stock point flagged for weekly trucks");
+}
 console.log(n + " design combinations run; " + (fails ? fails + " checks failed" : "all checks passed"));
 process.exit(fails ? 1 : 0);
