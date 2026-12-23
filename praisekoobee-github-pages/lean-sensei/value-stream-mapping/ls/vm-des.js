@@ -60,7 +60,7 @@
       return { id: n.id, name: p.name, ct: ct, co: co, n: Number(p.ops), batch: Number(p.batch), scrap: Number(p.scrap || 0) / 100, va: ct * Number(p.va == null ? 100 : p.va) / 100, busy: 0, down: false, cnt: 0, finEv: [], mtbf: mtbf, mttr: mttr, busyA: 0, downA: 0, starvA: 0, blockA: 0, scrapped: 0, started: 0 };
     });
     var T0 = set.warmDays * avail, T1 = set.days * avail, now = 0, lastT = 0, area = B.map(function () { return 0; }), inProcA = 0, rawA = 0;
-    var shipped = 0, unmet = 0, dEvents = 0, backlog = 0, leadSum = 0, leadN = 0, scrapAll = 0, seq = 0, firstB = pr[0] ? pr[0].batch : 1;
+    var shipAll = 0, shipped = 0, unmet = 0, dEvents = 0, backlog = 0, leadSum = 0, leadN = 0, scrapAll = 0, seq = 0, firstB = pr[0] ? pr[0].batch : 1;
     function cap(i) { return B[i].has ? (pull ? B[i].cap : Infinity) : Math.max(1, pr[i - 1].n, i < nP ? pr[i].n : 1); }
     function accumulate(t) {
       var a = Math.max(lastT, T0), b = Math.min(t, T1); if (b > a) { var dt = b - a;
@@ -77,15 +77,17 @@
       var e = ev(t + st, 'fin', i, u); p.finEv.push(e);
     }
     function dispatch(t) { var again = true, guard = 0; while (again && guard++ < 10000) { again = false; for (var i = nP - 1; i >= 0; i--) { var p = pr[i]; if (p.down) continue; while (p.busy < p.n && inputAvail(i) && outRoom(i)) { start(i, t); again = true; } } } }
-    function ship(u, t) { shipped += (t >= T0 && t <= T1) ? 1 : 0; if (u.rel >= 0 && t >= T0 && t <= T1) { leadSum += t - u.rel + mod.trans; leadN++; } }
+    function ship(u, t) { shipAll++; shipped += (t >= T0 && t <= T1) ? 1 : 0; if (u.rel >= 0 && t >= T0 && t <= T1) { leadSum += t - u.rel + mod.trans; leadN++; } }
     function demandEvent(t) { if (t >= T0 && t <= T1) dEvents++; var fg = q[B.length - 1]; if (fg.length) ship(fg.shift(), t); else { backlog++; if (t >= T0 && t <= T1) unmet++; } }
     /* seed events */
     var gap0 = takt; ev(takt, 'dem'); if (!pull) ev(takt / (1 + set.over / 100), 'rel');
     pr.forEach(function (p, i) { if (p.mtbf < Infinity) ev(expo(p.mtbf), 'fail', i); });
     ev(T1, 'end'); dispatch(0);
-    var e, guardN = 0;
+    var e, guardN = 0, tr = set.trace ? { dt: avail / (set.traceN || 48), next: 0, rows: [] } : null;
+    function snap(t) { tr.rows.push({ t: t, q: q.map(function (a) { return a.length; }), busy: pr.map(function (p) { return p.busy; }), down: pr.map(function (p) { return p.down ? 1 : 0; }), ship: shipAll, back: backlog }); }
     while ((e = H.pop()) && guardN++ < 5e6) {
-      if (e.dead) continue; if (e.t > T1) { accumulate(T1); break; }
+      if (e.dead) continue; if (tr) while (tr.next <= Math.min(e.t, T1)) { snap(tr.next); tr.next += tr.dt; }
+      if (e.t > T1) { accumulate(T1); break; }
       accumulate(e.t); now = e.t;
       if (e.type === 'end') break;
       if (e.type === 'dem') { demandEvent(now); var gp = takt * Math.max(0.1, 1 + set.demCv * gauss()); ev(now + gp, 'dem'); }
@@ -110,6 +112,7 @@
     res.bottleneck = res.procs[bi] || null;
     if (wipStart > 0 && wipEnd < 0.8 * wipStart && res.serviceLevel > 90) res.warnings.push('Shipments held up, but stock fell from ' + Math.round(wipStart) + ' to ' + Math.round(wipEnd) + ' units. The run is partly living on starting stock; a longer run would show whether it lasts.');
     var va = pr.reduce(function (a, p) { return a + p.va; }, 0); res.va = va; res.pce = va / (isFinite(res.leadMin) ? res.leadMin : NaN) * 100;
+    if (tr) { while (tr.next <= T1) { snap(tr.next); tr.next += tr.dt; } res.trace = { dt: tr.dt, avail: avail, warmDays: set.warmDays, rows: tr.rows, names: P.map(function (n) { return n.props.name; }), bufNames: B.map(function (b) { return b.name; }), caps: B.map(function (b) { return b.has ? b.cap : null; }) }; }
     res.assumptions = S.ASSUMPTIONS; return res;
   };
   S.ASSUMPTIONS = [

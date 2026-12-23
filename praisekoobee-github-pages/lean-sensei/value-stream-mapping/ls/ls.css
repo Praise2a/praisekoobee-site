@@ -266,3 +266,13 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 /* symbols sit on the dark panel so their light labels stay readable */
 .vm-strip{background:#1B1815}
 .vm-sym svg,.vm-symbig{background:#1B1815}
+/* 3D flow tab */
+.vm-f3-view{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#1a1917;border:1px solid #2e2a27;overflow:hidden}
+.vm-f3-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.vm-f3-view canvas.tc3d-canvas:focus-visible{outline:3px solid #E0C786;outline-offset:-3px}
+.vm-f3-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.vm-f3-row label{display:flex;gap:6px;align-items:center;font-size:.9rem;flex-wrap:wrap}
+.vm-f3 select{min-height:36px;max-width:100%}
+.vm-f3-fb{min-height:1.4em;margin:6px 0}
+@media (max-width:560px){.vm-f3-view{aspect-ratio:4/3;min-height:240px}}
+.vm-f3-clock{margin-left:auto;font-size:.85rem}

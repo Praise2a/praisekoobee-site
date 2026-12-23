@@ -60,8 +60,8 @@
     o = o || {}; host.innerHTML = '';
     if (o.tool === 'plan') { X.mountPlan(host, o); return; }
     var u = uid('tabs'), root = h('div', { class: 'vm-tabs' }); host.appendChild(root);
-    root.innerHTML = '<div class="vm-tabbar" role="tablist" aria-label="Studio sections">' + [['map', 'Map studio'], ['sim', 'Simulation'], ['cmp', 'Compare maps']].map(function (t, i) { return '<button type="button" role="tab" id="' + u + 't' + t[0] + '" aria-selected="' + (i === 0) + '" aria-controls="' + u + 'p' + t[0] + '" class="vm-tab">' + t[1] + '</button>'; }).join('') + '</div><div id="' + u + 'pmap" role="tabpanel" aria-labelledby="' + u + 'tmap"></div><div id="' + u + 'psim" role="tabpanel" aria-labelledby="' + u + 'tsim" hidden></div><div id="' + u + 'pcmp" role="tabpanel" aria-labelledby="' + u + 'tcmp" hidden></div>';
-    var pm = root.querySelector('#' + u + 'pmap'), ps = root.querySelector('#' + u + 'psim'), pc = root.querySelector('#' + u + 'pcmp'), studio = Z.mount(pm, { scenario: o.scenario || (o.preset && o.preset.length === 1 ? o.preset : 'A'), state: o.state || 'current', blank: !!o.blank });
+    root.innerHTML = '<div class="vm-tabbar" role="tablist" aria-label="Studio sections">' + [['map', 'Map studio'], ['sim', 'Simulation'], ['flow', '3D flow'], ['cmp', 'Compare maps']].map(function (t, i) { return '<button type="button" role="tab" id="' + u + 't' + t[0] + '" aria-selected="' + (i === 0) + '" aria-controls="' + u + 'p' + t[0] + '" class="vm-tab">' + t[1] + '</button>'; }).join('') + '</div><div id="' + u + 'pmap" role="tabpanel" aria-labelledby="' + u + 'tmap"></div><div id="' + u + 'psim" role="tabpanel" aria-labelledby="' + u + 'tsim" hidden></div><div id="' + u + 'pflow" role="tabpanel" aria-labelledby="' + u + 'tflow" hidden></div><div id="' + u + 'pcmp" role="tabpanel" aria-labelledby="' + u + 'tcmp" hidden></div>';
+    var pm = root.querySelector('#' + u + 'pmap'), ps = root.querySelector('#' + u + 'psim'), pf = root.querySelector('#' + u + 'pflow'), pc = root.querySelector('#' + u + 'pcmp'), studio = Z.mount(pm, { scenario: o.scenario || (o.preset && o.preset.length === 1 ? o.preset : 'A'), state: o.state || 'current', blank: !!o.blank });
     var simInit = false;
     function cmpDraw() {
       var a = pc.ma || 'A:current', b = pc.mb || 'A:future', work = studio.get(), A = Z.resolve(a, work), B = Z.resolve(b, work);
@@ -75,9 +75,9 @@
     }
     root.querySelectorAll('.vm-tab').forEach(function (b) { b.onclick = function () {
       var id = b.id.replace(u + 't', ''); root.querySelectorAll('.vm-tab').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
-      pm.hidden = id !== 'map'; ps.hidden = id !== 'sim'; pc.hidden = id !== 'cmp';
-      if (id === 'sim') { simPane(ps, studio.get); } if (id === 'cmp') cmpDraw(); }; });
-    host.vmStudio = studio; if (o.tab) { var tb = root.querySelector('#' + u + 't' + o.tab); if (tb) tb.click(); }
+      pm.hidden = id !== 'map'; ps.hidden = id !== 'sim'; pf.hidden = id !== 'flow'; pc.hidden = id !== 'cmp';
+      if (id === 'sim') { simPane(ps, studio.get); } if (id === 'flow') { if (!pf.flow && JD.flow3d) pf.flow = JD.flow3d(pf, { work: studio.get }); else if (pf.flow) pf.flow.refresh(); } if (id === 'cmp') cmpDraw(); }; });
+    host.vmStudio = studio; host.vmFlowPane = pf; if (o.tab) { var tb = root.querySelector('#' + u + 't' + o.tab); if (tb) tb.click(); }
   };
   /* ---- Transformation planner ---- */
   var PKEY = 'vm.plan.v1';
