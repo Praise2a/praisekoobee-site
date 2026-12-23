@@ -161,7 +161,7 @@
     var c = $("rf-card"); c.innerHTML = "";
     c.appendChild(html("h2", "rf-h", "You run the portfolio for a year"));
     c.appendChild(html("p", "rf-p", "Ideas keep arriving and the crews are limited. Each month you decide what enters G1, what gets pulled from G2 into G3, and whether a finished project is closed or held until it sticks. Twelve months, about four decisions a month."));
-    c.appendChild(html("p", "rf-p", "Two things punish you. <b>Too much running at once</b> slows every project, and past a point none of them finish. <b>Closing too early</b> lets the gain slip back. At the end, the same year is played again with and without a G3 limit."));
+    c.appendChild(html("p", "rf-p", "Two things punish you. <b>Too much running at once</b> slows every project, and past a point almost none of them finish. <b>Closing too early</b> lets the gain slip back. At the end, the same year is played again with and without a G3 limit."));
     c.appendChild(html("p", "rf-p2", "The crates are projects. A filled crate is work done. The colour is the business case driver. Everything here is illustrative."));
     c.appendChild(btn("Start the year", "pri rf-opt", start));
     c.appendChild(el("p", "rf-ph3", "Or just watch one first"));

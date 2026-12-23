@@ -6,8 +6,8 @@
   RF.MONTHS = 12;
   RF.CAP = 6;            // crew-weeks of capacity each month
   RF.PERPROJ = 2.5;      // most crew-weeks one project can use in a month
-  RF.SWITCH = 0.07;      // capacity lost for every extra project running at the same time
-  RF.FLOOR = 0.45;       // capacity never drops below this share
+  RF.SWITCH = 0.05;      // capacity lost for every extra project running at the same time
+  RF.FLOOR = 0.6;       // capacity never drops below this share
   RF.KAR_COST = 0.5;     // crew-weeks a month for each project held for Reinforcement
   RF.KAR_MONTHS = 3;
   RF.SLIP = [1, 0.8, 0.6, 0.45, 0.4];   // share of the gain kept, by months after an early close
