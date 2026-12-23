@@ -20,6 +20,7 @@
 .gl-az button{font:inherit;font-size:.82rem;min-width:34px;height:34px;padding:0 8px;color:var(--paper);background:none;border:1px solid var(--line);cursor:pointer}
 .gl-az button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .gl-az button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.gl-az button[aria-pressed=true]:hover:not(:disabled){background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .gl-az button:disabled{opacity:.3;cursor:default}
 .gl-note{font-size:.85rem;color:var(--muted);margin:0 0 18px;max-width:80ch}
 .gl-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-size:.8rem;color:var(--muted)}

@@ -160,7 +160,7 @@
         case 'method': n = U.methodCard(b.o); break;
         case 'practice': n = U.practice1(); break;
         case 'topic': n = U.topic(b); break;
-        case 'sim': n = h('div', { class: 'lb-simhost' }); (function (node, bb) { setTimeout(function () { LB.sim.mount(node, { ds: bb.ds, start: bb.start, id: bb.id }); }, 0); })(n, b); break;
+        case 'sim': n = h('div', { class: 'lb-simhost' }); (function (node, bb) { setTimeout(function () { LB.sim.mount(node, { ds: bb.ds, start: bb.start, id: bb.id, line3d: bb.line3d }); }, 0); })(n, b); break;
         case 'act': n = LB.ui.activity(b.n); break;
         default: n = h('p', null, 'Unknown block ' + esc(b.t));
       }
@@ -242,7 +242,7 @@
   U.simPage = function () {
     setTitle('Simulator'); main.innerHTML = ''; var w = h('div'); main.appendChild(w);
     w.appendChild(h('div', null, crumbs([['Dashboard', '#/'], ['Simulator']]) + '<h1 class="lb-h1">Line balancing <em>simulator.</em></h1><p class="lb-lead">Build or load a line, assign tasks to stations and compare layouts. All data is fictional example data. Nothing leaves your browser.</p>'));
-    var host = h('div'); w.appendChild(host); LB.sim.mount(host, { ds: 'ex10', id: 'free' });
+    var host = h('div'); w.appendChild(host); LB.sim.mount(host, { ds: 'ex10', id: 'free', line3d: true });
   };
 
   /* ---------- router ---------- */

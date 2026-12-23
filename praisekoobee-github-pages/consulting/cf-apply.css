@@ -1,5 +1,5 @@
 /* Consulting frameworks: worksheet and tool layer. Colours use site variables so both looks work. */
-:root{--cf-good:#6FB38A;--cf-warn:#D9A441;--cf-bad:#D2675A;--cf-ink:#17120A}
+:root{--cf-good:#6FB38A;--cf-warn:var(--c-d9a441,#D9A441);--cf-bad:#D2675A;--cf-ink:#17120A}
 :root[data-theme="light"]{--cf-good:#2F7A4D;--cf-warn:#8A5E0C;--cf-bad:#A8382C;--cf-ink:#FBF8F3}
 .cfa{margin:26px 0 8px;border:1px solid var(--line);border-top:2px solid var(--accent);background:var(--panel)}
 .cfa+.cfa{margin-top:14px}

@@ -194,3 +194,16 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .jd-simhost{margin:22px 0}
 @media (max-width:860px){.jd-simgrid{grid-template-columns:1fr}.jd-log{max-height:220px}}
 @media (prefers-reduced-motion:reduce){.jd-sim *{animation:none!important;transition:none!important}}
+
+/* 3D week panel */
+.oee-w3-view{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#1a1917;border:1px solid #2e2a27;overflow:hidden}
+.oee-w3-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.oee-w3-view canvas.tc3d-canvas:focus-visible{outline:3px solid #E0C786;outline-offset:-3px}
+.oee-w3-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.oee-w3-row label{display:flex;gap:6px;align-items:center;font-size:.9rem;flex-wrap:wrap}
+.oee-w3 select{min-height:36px;max-width:100%}
+.oee-gap{flex:1}.oee-w3-clock{font-size:.85rem;margin-left:auto}
+.oee-w3-fb{min-height:1.4em;margin:6px 0}
+@media (max-width:560px){.oee-w3-view{aspect-ratio:4/3;min-height:240px}}
+.oee-w3-leg i{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px;vertical-align:-1px;border:1px solid #0006}.oee-w3-leg i:first-child{margin-left:0}
+.oee-w3-chart{margin:8px 0}

@@ -7,84 +7,212 @@ E=lambda s: html.escape(s,quote=True)
 
 CATS={
  'audits-and-checklists':('Audits and Checklists','Scored audit sheets and checklists you can take into an area, with space for evidence and follow-up actions.'),
+ 'problem-solving':('Problem Solving','Structured reports and worksheets for working a problem from facts to cause to action to check.'),
 }
 TEMPLATES=[
- dict(cat='audits-and-checklists',slug='5s-audit-workbook',title='5S Audit Workbook',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='21 KB',
-  desc='A 25-question 5S audit for one work area, with scoring by pillar, a findings log with owners and dates, and a score history.',
-  inside=[('Audit','25 questions, five for each of Sort, Set in Order, Shine, Standardize and Sustain. Score 0 to 4, mark a question not applicable with a reason, and record the evidence you saw. Scores of 2 or lower turn red.'),
-          ('Summary','Points, applicable maximum and percentage for each pillar and overall, the weakest and strongest pillar, a count of unanswered questions and a bar chart.'),
+ dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Workbook',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit form with a score table, totals and a radar chart. Five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, scored 0 to 5.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items, radar chart, action log',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='19 KB',
+  desc='A one-page 5S audit form for a single work area: five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, with a score table, totals and a radar chart that work themselves out.',
+  inside=[('5S Audit','The form. Area, manager, auditor and date at the top. Five blocks of five check items, each scored 0 to 5 with a column for the evidence you saw. Each block gives a subtotal and an average. Scores of 2 or lower turn red, 4 and 5 turn green. It prints on one landscape page.'),
+          ('Category table and radar chart','Average score for each of the five categories, the previous score you type in, and the % change, plus total points, the 5S score as a percentage of the maximum, and a five-axis radar chart.'),
           ('Actions','A log for 40 findings: question number, finding, action, owner, target date and status. Overdue items and items with no owner or date are flagged.'),
-          ('History','One row per audit, pasted from the Summary sheet, with a trend chart by pillar.')],
-  use=['Print the Audit sheet, or use a laptop or tablet in the area. Score what you can see, and write down where you saw it.',
-       'Finish all 25 questions. The Summary sheet tells you how many are still open.',
-       'Log every question scored 2 or lower on the Actions sheet with an owner and a target date.',
-       'Paste the result row into History so the next audit has something to be compared with.'],
-  notes=['The questions and the 0 to 4 scale are the same as the audit tool in Lean Sensei 03, 5S and Visual Management, so a team can practise there before auditing a real area.',
-         'Agree before the first audit what score your site treats as acceptable. The workbook does not set a pass mark, because any number I put there would be arbitrary.',
-         'Calibrate the auditors. Two people scoring the same area often differ by a point, so audit the same area together once before scoring separately.',
-         'The workbook is blank and the sheets are not locked. Rename pillars, add questions or change the wording to fit your site, and update the ranges on the Summary sheet if you add rows.'],
+          ('History','One row per audit, pasted from the form, with a trend chart for each category.')],
+  use=['Print the form, or use a laptop or tablet in the area. Score what you can see, and write down where you saw it.',
+       'Score all 25 check items. Leave one blank only if it truly does not apply, and say why. The form shows how many are scored.',
+       'Log every item scored 2 or lower on the Actions sheet with an owner and a target date.',
+       'At the next audit, type the previous category averages and 5S score into the Previous score column to see the change.'],
+  notes=['The scale is 0 to 5: 0 nothing in place, up to 5 done, routine, and checked by someone outside the team, with evidence. The wording is a working convention, not a standard.',
+         'The audit tool in the Lean Sensei 5S course uses a 0 to 4 scale. Do not compare scores between the two.',
+         'The workbook sets no pass mark. Agree with your site what score is acceptable before the first audit.',
+         'Calibrate the auditors. Two people scoring the same area often differ by a point, so audit one area together before scoring separately.',
+         'The workbook is blank and the sheets are not locked. Change the check items to fit your site, and update the formula ranges if you add or remove rows.'],
   links=[('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/'),('5S Workplace Transformation game','/lean-games/5s-workplace/'),('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging')],
   preview=True),
+ dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Excel workbook \u00b7 prints on A3',short='A one-sheet problem-solving report in the A3 style, from background and current condition to root cause, countermeasures and follow-up, with a mentor notes box.',kind='Excel \u00b7 A3',spec='Excel workbook, one A3 sheet, seven sections, Pareto helper',fmt='Excel workbook (.xlsx)',file='a3-problem-solving-report.xlsx',size='13 KB',
+  desc='A one-sheet problem-solving report in the A3 style: background, current condition, goal, root cause analysis, countermeasures, implementation plan and follow-up, with a box for your mentor\'s questions.',
+  inside=[('A3 Report','One sheet set up for landscape A3 (it also prints on A4 or Letter at a smaller scale). Left side: background, current condition with a measures table and space for a chart, and the goal with a gap column. Right side: a five-why table with evidence, the root cause and how it was verified, countermeasures, an implementation plan with a status list and late dates in red, and follow-up against the goal.'),
+          ('Pareto','Enter causes or defect types and counts. It works out the cumulative percentage and draws a bar chart to paste into the current-condition section.'),
+          ('Read Me','How to use the sheet, and its limits.')],
+  use=['Go and see the problem where it happens, and talk to the people who do the work, before you write anything.',
+       'Fill in the sections in order. Goal and root cause both depend on facts you collected.',
+       'Take the draft to your mentor and write the questions you get in the notes box. Revise the sheet.',
+       'Do not choose countermeasures until the root cause has been checked. Come back to section 7 once the actions have had time to show a result.'],
+  notes=['The sheet is a tool for a conversation. Filling it in at a desk without going to see the problem is the commonest way to waste it.',
+         'The seven sections are the common layout. Teams vary them, so rename headings to match your site, but keep the order: facts, goal, cause, action, check.',
+         'The tables have room for 3 to 6 rows. If you need many more actions, the problem is probably too broad for one sheet.',
+         'Nothing here is locked, and the example prompts are only prompts. No data is pre-filled.'],
+  links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Pareto','/library/glossary/#/term/pareto'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching')],
+  preview=False),
 ]
 
+_SID=[0]
+def _cover(x,y,w,h,kind,lines,ed):
+    s=w/168.0; F='font-family="IBM Plex Sans,Arial,sans-serif"'; S='font-family="Cormorant Garamond,Georgia,serif"'
+    g='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#000" opacity=".30" filter="url(#sh)"/>'%(x+3*s,y+5*s,w,h)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F3EEE6"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#0F0E0D"/>'%(x+1.8*s,y+1.8*s,w,h,x,y,w,h)
+    lx=x+.13*w
+    g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#CDB894" stroke-width=".7"/>'%(lx,y+.17*h,lx+.07*w,y+.17*h)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" letter-spacing="%.1f" fill="#8D816C">PRAISE KOOBEE &#183; TEMPLATE</text>'%(lx,y+.215*h,F,3.4*s,.9*s)
+    for i,l in enumerate(lines): g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#F3EDE4">%s</text>'%(lx,y+.30*h+i*19.5*s,S,18.5*s,l)
+    ty=y+.30*h+len(lines)*19.5*s
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" font-style="italic" fill="#A8977A">%s</text>'%(lx,ty-3*s+8*s,S,7.4*s,ed)
+    by=ty+17*s
+    for i,wd in enumerate((.74,.70,.52)): g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#34302B"/>'%(lx,by+i*5.2*s,wd*w*.9,1.1*s)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#38332D" stroke-width=".7"/>'%(lx,by+22*s,.74*w,6.5*s)
+    dx=x+.52*w; dy=y+.90*h
+    if kind=='stairs':
+        pts='M%.1f %.1f'%(dx,dy)
+        for i in range(5): pts+=' L%.1f %.1f L%.1f %.1f'%(dx+i*.085*w,dy-i*5.2*s,dx+(i+1)*.085*w,dy-i*5.2*s)
+        g+='<path d="%s" fill="none" stroke="#8D816C" stroke-width=".8"/><circle cx="%.1f" cy="%.1f" r="1.5" fill="#CDB894"/>'%(pts,dx+5*.085*w,dy-4*5.2*s)
+    else:
+        bw=.17*w; bh=22*s
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#9A8F7D">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
+    return g
+def _scene(label,covers):
+    return ('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+            '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
+L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
+def scene_single(k):
+    if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
+SCENE_SET=_scene('Covers of the 5S Audit Workbook and the A3 Problem-Solving Report standing together',_cover(82,76,128,180,'stairs',L5,'Excel workbook')+_cover(206,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
+
+G='/library/glossary/#/term/'
 QA=[
+ ('Strategy and the Asymmetric Funnel',[
+  ('What does a project need to enter the Asymmetric Funnel?',
+   '<p>A strong business case tied to a company strategic objective, across safety, quality, cost, delivery and people. Nothing enters at G1 without one. G2 is the project backlog, where feasibility is finished. G3 is the neck: a hard work-in-process limit, run with Scrumban. Knowledge and Ability are built and shown at G4, and Reinforcement is G5.</p><p>The G-Framework page walks through all six gates.</p>',
+   [('G-Framework','/frameworks/g-framework/')]),
+  ('How many projects should we run at once?',
+   '<p>The framework does not give a number, because the right one depends on who actually executes the work. What it does say is that G3 has an explicit limit, that work is pulled from G2 only when something in G3 finishes, and that the pull follows resource availability.</p><p>A common starting point, which the framework does not set: start from the crews or people who do the execution, set the cap lower than feels comfortable, and watch how long items sit in G3. Raise it only when work finishes steadily and nothing is waiting on the same few people. The framework page names queue aging, rather than sprint completion, as the health measure.</p>',
+   [('G-Framework: the neck is a WIP limit','/frameworks/g-framework/'),('Glossary: WIP control',G+'wip-control'),('Glossary: Little\'s Law',G+'littles-law')]),
+  ('What belongs in a business case before a project starts?',
+   '<p>The G-Framework page sets the requirement but no template: the case must tie the work to a company strategic objective, in the five dimensions of safety, quality, cost, delivery and people. A project that serves cost and nothing else should say so openly.</p><p>Beyond that, the page implies three things you can put in the case: a named owner (G1 is where someone owns it), a baseline measure, because G4 compares results against the original baseline, and a statement of what the line will have to keep doing once the project team leaves. Feasibility comes later, at G2.</p>',
+   [('G-Framework','/frameworks/g-framework/'),('PETROL feasibility checklist','/frameworks/petrol/')]),
+  ('Why finish feasibility before a project waits in the backlog?',
+   '<p>Because execution slots are scarce by design. If a project is pulled into G3 and then cannot land, for example the outage window is not available or the crew was never committed, it uses a slot while everything behind it waits. The queue pays for the project that was not ready.</p><p>That is why G2 holds only work that is ready to start, and why PETROL runs there as a required step.</p>',
+   [('G-Framework','/frameworks/g-framework/'),('PETROL','/frameworks/petrol/')]),
+  ('How do I stop a project that is not working?',
+   '<p>Treat stopping as a decision made in the same place and by the same people as starting. The framework page says that if you want something started, something has to finish or has to be explicitly stopped. A project stopped at G0 or G1 costs a few hours. One that drags on inside G3 holds a scarce slot.</p><p>It helps to agree, when the project enters, what result by when would make you stop it. Then stopping is applying a rule, not an accusation.</p>',
+   [('G-Framework','/frameworks/g-framework/')]),
+  ('Why do improvements slip back after the project team leaves?',
+   '<p>The G-Framework page gives a structural reason: change effort is spent on the launch (Awareness and Desire), and it withdraws just when Knowledge, Ability and Reinforcement are due. A result that the project team is still producing has been demonstrated, not validated.</p><p>Its answer is to make G4 ask two questions, did the numbers move and can the people who own the work produce the result without us, and to make G5 auditable: a named line owner, a review that actually runs, a live measure and a way to catch drift.</p>',
+   [('G-Framework','/frameworks/g-framework/'),('Glossary: Kamishibai boards',G+'kamishibai'),('Glossary: Leader standard work',G+'leader-standard-work')]),
+ ]),
  ('5S and Visual Management',[
   ('Where do I start 5S in an area that is already cluttered?',
    '<p>Start with one area, not the whole plant. Photograph it first, so you have a before picture and can show what changed. Then sort: put a red tag on everything you cannot say is needed for the work done there, and move tagged items to a holding area for a set period (two weeks is common, but the length is your call). Only after that decide fixed places for what remains.</p><p>Do not start with painting lines or buying shadow boards. Those only make a cluttered layout look tidy.</p>',
-   [('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging'),('Play the 5S game','/lean-games/5s-workplace/')]),
+   [('Glossary: 5S',G+'5s'),('Glossary: Red tagging',G+'red-tagging'),('Play the 5S game','/lean-games/5s-workplace/')]),
   ('Why do 5S results fade after a few weeks?',
-   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit workbook has questions on each of these.</p>',
-   [('5S Audit Workbook','/library/templates/audits-and-checklists/#5s-audit-workbook'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
+   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit workbook has check items on each of these.</p>',
+   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
   ('What is the difference between 5S and visual management?',
    '<p>5S is the discipline of keeping the workplace sorted, laid out, clean and standardized. Visual management is the use of signs, boards, colours and signals so that anyone can tell at a glance whether the work is normal or abnormal. 5S makes visual management possible: a fixed place for every item is what makes a missing item visible.</p>',
-   [('Glossary: Visual management','/library/glossary/#/term/visual-management'),('Glossary: Andon','/library/glossary/#/term/andon')]),
+   [('Glossary: Visual management',G+'visual-management'),('Glossary: Andon',G+'andon')]),
+  ('How do I run a 5S audit without it turning into a score chase?',
+   '<p>Make the score the start of a conversation. Write down the evidence for every score, log each low score as an action with an owner and a date, and look at the trend and the weakest category rather than the total. Calibrate auditors by auditing one area together first, because two people often differ by a point.</p><p>If a low score leads to blame, people will start to score generously or hide problems. The audit questions in the course treat that as a Sustain failure: low scores should lead to action, not blame.</p>',
+   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Glossary: Kamishibai boards',G+'kamishibai')]),
  ]),
  ('Flow and Pull',[
   ('How do I calculate takt time?',
    '<p>Takt time is the net available production time divided by customer demand for the same period. Net available time is the shift less planned breaks, meetings and other planned stops.</p><p>Example with made-up numbers: a shift of 8 hours has 60 minutes of breaks and meetings, so 420 minutes, or 25,200 seconds, are available. Demand is 420 units per shift. Takt time is 25,200 / 420 = 60 seconds. Takt is not cycle time: takt is what the customer needs, cycle time is what the process does.</p>',
-   [('Glossary: Takt time','/library/glossary/#/term/takt-time'),('Glossary: Cycle time','/library/glossary/#/term/cycle-time')]),
+   [('Glossary: Takt time',G+'takt-time'),('Glossary: Cycle time',G+'cycle-time')]),
+  ('Does takt time still work when every order is different?',
+   '<p>Takt still exists, because it only needs time and demand: net available time divided by total demand for the period. What changes is that the work content differs by product, so one takt number does not tell you whether a given order will fit.</p><p>Two things help. Build a yamazumi chart for the heaviest variants as well as the average, and look at the peaks. And level the mix: heijunka and mixed-model scheduling spread the heavy and light orders through the day so that stations are not hit with a run of heavy ones. The limit is real: if the variation is very large, balancing to averages fails, and you are better off with flexible, cross-trained crews than a tight balance.</p>',
+   [('Glossary: Yamazumi charts',G+'yamazumi'),('Glossary: Mixed-model scheduling',G+'mixed-model-scheduling'),('Glossary: Heijunka',G+'heijunka')]),
   ('How many kanban cards do I need?',
    '<p>A common sizing formula is N = D x (L + S) / C, where D is demand per day, L is the replenishment lead time in days, S is a safety allowance in days and C is the quantity in one container. Round up to a whole number of cards.</p><p>The formula gives you a starting number, not the right one. The safety allowance is a judgement about how stable the process is, so treat the first number as a trial, watch how the cards move, and reduce it as the causes of delay are removed.</p>',
-   [('Glossary: Kanban','/library/glossary/#/term/kanban'),('Lean Sensei: Pull, Kanban and Heijunka','/lean-sensei/pull-kanban-and-heijunka/')]),
+   [('Glossary: Kanban',G+'kanban'),('Lean Sensei: Pull, Kanban and Heijunka','/lean-sensei/pull-kanban-and-heijunka/')]),
   ('What is the difference between push and pull?',
    '<p>In a push system a process makes what the schedule says and sends it on whether or not the next process needs it. In a pull system a process makes only what the downstream process has used, and the signal to make it comes from that use, often through a kanban or a supermarket. Push piles up inventory between steps. Pull limits it to the amount you set.</p>',
-   [('Glossary: Pull production','/library/glossary/#/term/pull-production'),('Glossary: Push production','/library/glossary/#/term/push-production')]),
+   [('Glossary: Pull production',G+'pull-production'),('Glossary: Push production',G+'push-production')]),
   ('Why does cutting WIP shorten lead time?',
    '<p>Little\'s Law: in a stable system, work in process equals throughput multiplied by lead time. Rearranged, lead time is WIP divided by throughput. If throughput stays the same and you halve the WIP, you halve the lead time.</p><p>The condition matters: the system has to be stable and you have to measure in consistent units. It is also why a WIP limit is one of the cheapest lean controls you can put in place.</p>',
-   [('Glossary: Little\'s Law','/library/glossary/#/term/littles-law'),('Glossary: WIP control','/library/glossary/#/term/wip-control')]),
+   [('Glossary: Little\'s Law',G+'littles-law'),('Glossary: WIP control',G+'wip-control')]),
   ('What is the difference between cycle time, takt time and lead time?',
    '<p>Cycle time is how long a process takes to complete one unit. Takt time is how often the customer needs one. Lead time is how long a unit spends in the whole system from order to delivery, including all the waiting. A process can have a cycle time well under takt and still have a long lead time, because most of lead time is queues, not work.</p>',
-   [('Glossary: Lead time','/library/glossary/#/term/lead-time'),('Value stream mapping course','/lean-sensei/value-stream-mapping/')]),
+   [('Glossary: Lead time',G+'lead-time'),('Value stream mapping course','/lean-sensei/value-stream-mapping/')]),
+  ('When is it too early to level the schedule with heijunka?',
+   '<p>When the basics are not stable. Levelling before basic stability exists is one of the common mistakes: if the process breaks down or makes defects unpredictably, a level schedule just spreads the disruption. Heijunka also needs changeovers short enough to run a mix, and a small finished-goods stock to absorb the difference between the level plan and actual orders.</p><p>Review the pattern when demand shifts, or it will drift away from what customers actually buy.</p>',
+   [('Glossary: Heijunka',G+'heijunka'),('Lean Sensei: Pull, Kanban and Heijunka','/lean-sensei/pull-kanban-and-heijunka/')]),
+ ]),
+ ('Line Balancing and Changeovers',[
+  ('How do I balance a line against takt?',
+   '<p>Compute takt, list the work elements with their times and the order they must be done in, then assign elements to stations without letting any station exceed takt. The minimum number of stations is the total work content divided by takt, rounded up. Balance efficiency is the total work content divided by the number of stations times the longest station time.</p><p>Example with made-up numbers: total work content 270 seconds, takt 60 seconds, so at least 5 stations (4.5 rounded up). If the longest station ends up at 58 seconds, balance efficiency is 270 / (5 x 58) = 93%. Draw it as a yamazumi chart, try the moves on paper, then verify on the floor.</p>',
+   [('Lean Sensei: Line Balancing','/lean-sensei/line-balancing/'),('Glossary: Line balancing',G+'line-balancing'),('Glossary: Yamazumi charts',G+'yamazumi')]),
+  ('Why does the balance look fine on paper but operators are still overloaded?',
+   '<p>Usually one of the mistakes listed for line balancing: times were taken from standards that nobody observed, walking was left out, or the balance used average times for a mix with a lot of variation. A yamazumi chart is a snapshot of average times and does not show variation.</p><p>Go and time the work again at the station, include the walking, and check the heaviest variant, not the average one.</p>',
+   [('Glossary: Line balancing',G+'line-balancing'),('Glossary: Time studies',G+'time-studies')]),
+  ('Where do I start with a long changeover?',
+   '<p>Separate the steps into internal (done while the machine is stopped) and external (can be done while it runs), and move everything you can to external first. That is usually the cheapest gain. Then shorten what is left by simplifying and standardizing the internal steps, and watch a real changeover, ideally on video, rather than relying on the procedure as written.</p>',
+   [('Glossary: SMED',G+'smed'),('SMED changeover game','/lean-games/smed-changeover/')]),
+  ('How short does a changeover have to be?',
+   '<p>There is no universal figure. The name SMED points at a goal of single-digit minutes, but the glossary notes that is a goal, not a target for every case. Measure from the last good part of the old product to the first good part of the new one, and judge the result by what it lets you do.</p><p>A useful test is EPEI, every part every interval: the time in which you can run every product once. If the interval is longer than customers or your supermarkets need, changeovers (or capacity) are still too long.</p>',
+   [('Glossary: EPEI',G+'epei'),('Glossary: Changeover time',G+'changeover-time')]),
  ]),
  ('Equipment and Quality',[
   ('What is the difference between OEE and TEEP?',
    '<p>Both measure how much of the time an asset spends making good product at the ideal rate. OEE uses planned production time as its base: OEE = availability x performance x quality. TEEP uses all calendar time as its base, so TEEP = OEE x utilization, where utilization is planned production time divided by calendar time.</p><p>Use OEE to find losses inside the time you planned to run. Use TEEP when the question is whether you need more equipment, because it shows how much of the clock the asset is not scheduled at all.</p>',
-   [('Glossary: OEE','/library/glossary/#/term/oee'),('Glossary: TEEP','/library/glossary/#/term/teep'),('Lean Sensei: OEE, OOE and TEEP','/lean-sensei/oee-ooe-and-teep/')]),
+   [('Glossary: OEE',G+'oee'),('Glossary: TEEP',G+'teep'),('Lean Sensei: OEE, OOE and TEEP','/lean-sensei/oee-ooe-and-teep/')]),
+  ('Our OEE is low. Where do I look first?',
+   '<p>Split the loss into its three parts: availability (stops), performance (slow running and minor stops) and quality (defects), then into the six big losses behind them. The part with the largest loss is where to look, and a stop log or run chart will tell you more than the headline number.</p><p>Check the ideal cycle time before you trust the result. If it is set wrongly, performance is wrong, and so is OEE.</p>',
+   [('Glossary: Six big losses',G+'six-big-losses'),('Glossary: OEE',G+'oee'),('Lean Sensei: OEE, OOE and TEEP','/lean-sensei/oee-ooe-and-teep/')]),
+  ('Why track first-pass yield as well as scrap?',
+   '<p>Scrap counts only the units thrown away. First-pass yield counts only units that were good the first time, so reworked units count as failures. A process can have little scrap and still spend a lot of time on rework. For a chain of processes, rolled throughput yield is the product of each step\'s first-pass yield, which shows how quickly small losses add up.</p>',
+   [('Glossary: First-pass yield',G+'fpy'),('Glossary: Rework rate',G+'rework-rate')]),
   ('What is the difference between jidoka and poka-yoke?',
    '<p>Jidoka means the process stops itself, or the operator can stop it, when an abnormality occurs, so a defect is not passed on. Poka-yoke is a device or method that makes an error impossible or immediately obvious. They work together: a poka-yoke detects the error, and jidoka is the rule that the line stops and the problem is dealt with instead of being worked around.</p>',
-   [('Glossary: Jidoka','/library/glossary/#/term/jidoka'),('Glossary: Poka-yoke','/library/glossary/#/term/poka-yoke'),('Jidoka game','/lean-games/jidoka-andon/')]),
-  ('Where do I start with a long changeover?',
-   '<p>Separate the steps into internal (done while the machine is stopped) and external (can be done while it runs), and move everything you can to external first. That is usually the cheapest gain. Then shorten what is left by simplifying and standardizing the internal steps, and watch a real changeover, ideally on video, rather than relying on the procedure as written.</p>',
-   [('Glossary: SMED','/library/glossary/#/term/smed'),('SMED changeover game','/lean-games/smed-changeover/')]),
+   [('Glossary: Jidoka',G+'jidoka'),('Glossary: Poka-yoke',G+'poka-yoke'),('Jidoka game','/lean-games/jidoka-andon/')]),
+ ]),
+ ('Theory of Constraints',[
+  ('Which constraint do I work on first?',
+   '<p>In Theory of Constraints terms, the one that limits the output of the whole system. Find the bottleneck, get all it can produce out of it (no idle time, no defects in front of it), make everything else follow its pace, then add capacity at the bottleneck if that is still not enough. When it stops being the limit, find the next one. Improving a step that is not the constraint does not raise system output.</p>',
+   [('Glossary: Bottleneck analysis',G+'bottleneck-analysis'),('Lean Sensei: Theory of Constraints','/lean-sensei/theory-of-constraints/')]),
+  ('How do I find the real bottleneck?',
+   '<p>Use capacity and queue analysis. Compare each step\'s capacity with the demand it has to meet, and look at where work piles up: a queue in front of a step, with starved steps after it, points at the constraint. Check it against what you see over a representative period, not one bad day.</p><p>Remember to look again after you improve it. The glossary lists not re-checking as a common mistake, because the constraint moves.</p>',
+   [('Glossary: Bottleneck analysis',G+'bottleneck-analysis'),('Glossary: Theory of Constraints',G+'toc')]),
+  ('Why not push every machine to full utilization?',
+   '<p>Because utilization above what the constraint can absorb only builds inventory. In a lean system, running every resource flat out is a way of making work-in-process, not output. Keep the constraint working on the right tasks, and pace the other steps to it. That is the "subordinate" step in the five focusing steps.</p><p>Targeting 100 percent utilization is listed as a common mistake in the glossary.</p>',
+   [('Glossary: Capacity utilization',G+'capacity-utilization'),('Glossary: Theory of Constraints',G+'toc')]),
+  ('What is drum-buffer-rope in plain words?',
+   '<p>The drum is the schedule of the constraint, which sets the pace for everyone. The buffer is a cushion of work or time placed before the constraint so that it never starves. The rope is the signal that links the release of material at the first step to the drum, so that work-in-process does not build up in between.</p><p>It needs a stable, identifiable constraint, and the common mistakes are making the buffer too large and ignoring how often the buffer is being used up.</p>',
+   [('Glossary: Drum-buffer-rope',G+'drum-buffer-rope'),('Lean Sensei: Theory of Constraints','/lean-sensei/theory-of-constraints/')]),
  ]),
  ('Standard Work and Improvement',[
   ('What is the difference between standardized work and an SOP?',
    '<p>An SOP describes how a task should be done. Standardized work, as used in the Toyota system, is built on takt time, a fixed sequence of work and the standard amount of work in process, and it is written from observation of the actual work. It is also expected to change: when someone finds a better way, the standard is revised.</p>',
-   [('Glossary: Standardized work','/library/glossary/#/term/standardized-work'),('Glossary: SOPs','/library/glossary/#/term/sops'),('Lean Sensei: Standard Work','/lean-sensei/standard-work/')]),
+   [('Glossary: Standardized work',G+'standardized-work'),('Glossary: SOPs',G+'sops'),('Lean Sensei: Standard Work','/lean-sensei/standard-work/')]),
+  ('How do I write standard work that operators will actually use?',
+   '<p>Write it from watching the real work, with the operators, not from the office. Time the elements, agree the best known sequence, and put the standard where the work is done. Operators who take part in setting the standard are the ones most likely to notice when it no longer matches the job. Then audit it and revise it, because an unreviewed standard soon stops matching the job.</p>',
+   [('Lean Sensei: Standard Work','/lean-sensei/standard-work/'),('Glossary: Standardized work',G+'standardized-work'),('5S Audit Workbook','/library/templates/5s-audit-workbook/')]),
   ('How do I run a gemba walk that is more than a tour?',
    '<p>Pick a purpose before you go: a process, a metric that is off, or a standard you want to check. Go to where the work is done, watch it long enough to see the cycle, and ask questions about what you see rather than giving instructions. Write down what you saw and follow up on what you said you would do, or people stop taking the walks seriously.</p>',
-   [('Glossary: Gemba walks','/library/glossary/#/term/gemba-walks'),('Glossary: Genchi genbutsu','/library/glossary/#/term/genchi-genbutsu')]),
+   [('Glossary: Gemba walks',G+'gemba-walks'),('Glossary: Genchi genbutsu',G+'genchi-genbutsu')]),
   ('When should I use a kaizen event and when daily kaizen?',
    '<p>Daily kaizen is small improvement by the people doing the work, in the normal week. A kaizen event is a short, focused effort by a cross-functional team on one process, used when the change needs several functions in the room at once, such as a layout change or a changeover reduction. Events are not a substitute for the daily habit. If the event gains fade, the usual reason is that there is no daily routine to keep them.</p>',
-   [('Glossary: Kaizen events','/library/glossary/#/term/kaizen-events'),('Glossary: Daily kaizen','/library/glossary/#/term/daily-kaizen')]),
-  ('Which constraint do I work on first?',
-   '<p>In Theory of Constraints terms, the one that limits the output of the whole system. Find the bottleneck, get all it can produce out of it (no idle time, no defects in front of it), make everything else follow its pace, then add capacity at the bottleneck if that is still not enough. When it stops being the limit, find the next one. Improving a step that is not the constraint does not raise system output.</p>',
-   [('Glossary: Bottleneck analysis','/library/glossary/#/term/bottleneck-analysis'),('Lean Sensei: Theory of Constraints','/lean-sensei/theory-of-constraints/')]),
+   [('Glossary: Kaizen events',G+'kaizen-events'),('Glossary: Daily kaizen',G+'daily-kaizen')]),
  ]),
- ('Strategy and Deployment',[
-  ('What does a project need to enter the Asymmetric Funnel?',
-   '<p>A business case tied to safety, quality, cost, delivery or people. Nothing enters at L1 without one. L2 is the project backlog, where feasibility is finished. L3 is the split point and works as a WIP limit, run with Scrumban, so only as many projects start as the organization can finish. L5 is change management, using the Knowledge, Ability and Reinforcement parts of ADKAR.</p><p>The G-Framework page describes all the levels.</p>',
-   [('G-Framework','/frameworks/g-framework/')]),
+ ('Problem Solving',[
+  ('When do I use 5 Whys, and when an A3?',
+   '<p>5 Whys is a technique: you ask why repeatedly, checking each answer at the gemba, until you reach a cause you can act on. An A3 is the whole report, from background and current condition through goal, root cause, countermeasures and plan to follow-up, written on one sheet and discussed with a coach.</p><p>Use 5 Whys by itself for a short, fresh problem with a clear chain of causes. Use an A3 for a problem of medium complexity, where you need data, several people to agree, and a record of how you got there. The 5 Whys then sits inside the root cause section.</p>',
+   [('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving',G+'a3-problem-solving'),('Glossary: 5 Whys',G+'five-whys')]),
+  ('How do I know I have found the root cause?',
+   '<p>A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures.</p><p>Watch for confirmation bias, where you only look for evidence that fits. The A3 template has a box for how the cause was verified.</p>',
+   [('Glossary: Root cause verification',G+'root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')]),
+  ('Why does every 5 Whys end at "human error"?',
+   '<p>Because the chain stopped too early. "Human error" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people.</p><p>Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful.</p>',
+   [('Glossary: 5 Whys',G+'five-whys'),('Glossary: Poka-yoke',G+'poka-yoke')]),
+ ]),
+ ('People and Change',[
+  ('What do I do when operators do not want the change?',
+   '<p>Find out what is actually missing before treating it as resistance. ADKAR gives five things to check: do they know why (Awareness), do they want it (Desire), do they know how (Knowledge), can they do it under real conditions (Ability), and does something keep asking for it afterwards (Reinforcement).</p><p>Ask them directly, in the area, and listen. The G-Framework page argues the gap is often in the later elements: training that stayed with supervisors instead of the crews, or nobody checking the new way after launch. Involving operators in writing the standard also closes part of the gap.</p>',
+   [('G-Framework: change management','/frameworks/g-framework/'),('Glossary: Respect for people',G+'respect-for-people')]),
+  ('How do I keep supervisors doing their daily checks?',
+   '<p>Give the checks a standard and a reviewer. Leader standard work lists what each leader does each shift and week, with timing and a checklist, and adherence is reviewed with the next level up. A kamishibai board makes the checks visible, and tier meetings create a regular place to raise problems.</p><p>The common failures are writing the routine from the office, overfilling the day, and not acting on red cards. If a red card produces no action, the checks become a formality and people stop doing them.</p>',
+   [('Glossary: Leader standard work',G+'leader-standard-work'),('Glossary: Kamishibai boards',G+'kamishibai'),('Glossary: Tier meetings',G+'tier-meetings')]),
+  ('How do I make sure training carries over to the floor?',
+   '<p>The G-Framework page separates Knowledge from Ability. Knowledge is the classroom: standards updated, work instructions rewritten, training delivered to the crews who will run the process, not only to the supervisors who sat in the project meetings. Ability is the floor: can they do it on nights, short-handed, with the usual variation in material and schedule pressure.</p><p>Check ability by watching real work, and treat the project as not finished until the line can produce the result without the project team.</p>',
+   [('G-Framework','/frameworks/g-framework/'),('Lean Sensei: Standard Work','/lean-sensei/standard-work/')]),
  ]),
 ]
 
@@ -114,12 +242,28 @@ CSS='''<style>
 .lt-card p{font-size:.92rem;color:var(--muted);line-height:1.55}
 .lt-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .lt-foot span{color:var(--muted)}.lt-foot b{color:var(--accent);font-weight:500}
-.lt-item{border:1px solid var(--line);background:var(--panel);padding:28px 30px;margin:0 0 24px;scroll-margin-top:90px}
-.lt-item h2{font-size:2rem;margin-bottom:6px}
-.lt-fmt{display:inline-block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.lt-item .lead{color:var(--t2);max-width:68ch;margin-bottom:18px}
-.lt-dl{display:inline-block;background:var(--accent);color:#17120A;text-decoration:none;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:13px 22px;margin:0 14px 18px 0}
-.lt-dl:hover{background:var(--accent-2)}
+.lt-item{padding:0;border:0;background:none}
+.lt-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:10px}
+.lt-prod{display:flex;flex-direction:column;background:#1B1917;border:1px solid rgba(205,184,148,.14);border-radius:18px;overflow:hidden;color:#D9CFC3}
+.lt-shot{display:block;background:#ECE6DE;line-height:0}.lt-shot svg{width:100%;height:auto;display:block}
+.lt-pbody{flex:1;display:flex;flex-direction:column;padding:26px}
+.lt-tag{align-self:flex-start;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;border:1px solid #CDB894;padding:6px 10px;margin-bottom:16px}
+.lt-pbody h2{font-size:26px;line-height:1.15;margin:0;color:#F3EDE4!important}
+.lt-pbody h2 a{color:inherit!important;text-decoration:none}
+.lt-sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;margin:4px 0 14px}
+.lt-desc{font-size:15px;line-height:1.6;color:#D9CFC3!important;margin:0 0 18px;flex:1}
+.lt-spec{font-size:12px;line-height:1.5;color:#F3EDE4!important;background:#131110;padding:8px 10px;margin:0 0 4px}
+.lt-look{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;text-decoration:none}
+.lt-look i{font-style:normal;transition:transform .35s}.lt-look:hover i{transform:translateX(6px)}
+.lt-buy{margin-top:auto;border-top:1px solid rgba(205,184,148,.18);padding-top:16px}
+.lt-free{font-size:13px;color:#9A938B!important;margin:0 0 12px;text-align:center}
+.lt-dl i{display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
+.lt-pbody .lt-dl{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:0 30px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#0F0E0D!important;background:linear-gradient(100deg,#8A7350 0%,#D9C6A0 28%,#F4E9CF 46%,#B49A72 64%,#8A7350 100%);box-shadow:0 10px 30px -12px rgba(138,115,80,.6),inset 0 1px 0 rgba(255,255,255,.5);margin:0}
+.lt-pbody .lt-items{list-style:none;margin:0 0 14px;padding:0}.lt-items li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(205,184,148,.18);padding:10px 0;font-size:14px}.lt-items li:last-child{border-bottom:1px solid rgba(205,184,148,.18)}.lt-items a{color:#F3EDE4!important;text-decoration:none}.lt-items a:hover{color:#E0C786!important}.lt-items span{color:#9A938B;font-size:12px;white-space:nowrap}
+.lt-detail{display:grid;grid-template-columns:minmax(300px,453px) minmax(0,1fr);gap:40px;align-items:start}.lt-one{max-width:453px}
+@media (max-width:1000px){.lt-pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.lt-pgrid{grid-template-columns:1fr}.lt-detail{grid-template-columns:1fr}.lt-one{max-width:none}}
+.lt-item{scroll-margin-top:90px}
 .lt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:10px}
 .lt-cols h3{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:10px}
 .lt-cols ul,.lt-cols ol{margin:0;padding-left:18px;font-size:.92rem;color:var(--t2)}.lt-cols li{margin:0 0 9px}
@@ -132,7 +276,7 @@ CSS='''<style>
 .lt-prev th,.lt-prev td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;color:var(--t2)}
 .lt-prev th{color:var(--paper);white-space:nowrap}
 .qa-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 26px}
-.qa-bar input{flex:1 1 240px;max-width:380px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:.92rem;padding:11px 16px;border-radius:999px}
+.lt-ask{order:3;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-left:auto}.qa-bar input{flex:1 1 240px;max-width:380px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:.92rem;padding:11px 16px;border-radius:999px}
 .qa-bar input:focus{border-color:var(--accent);outline:none}
 .qa-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .qa-tabs button{font:inherit;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer}
@@ -171,37 +315,49 @@ def w(path,txt):
 
 def main():
     head,foot,script=shell(); cats=link_templates()
-    # landing
-    cards=''
-    for k,name,desc,items in cats:
-        n=len(items)
-        cards+=('<article class="lt-card"><h2><a href="/library/templates/%s/">%s</a></h2><p>%s</p><div class="lt-foot"><span>%d item%s</span><b>Browse &rarr;</b></div></article>\n'%(k,E(name),E(desc),n,'' if n==1 else 's'))
-    total=sum(len(c[3]) for c in cats)
+    # templates: landing (cards) + one page per template; old category addresses redirect
+    import zipfile,importlib.util
+    spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); QM=importlib.util.module_from_spec(spec); spec.loader.exec_module(QM)
+    FD=SITE+'/library/templates/files/'
+    # one zip with every template plus a short readme
+    zname='audit-and-a3-starter-set.zip'
+    with zipfile.ZipFile(FD+zname,'w',zipfile.ZIP_DEFLATED) as z:
+        for t_ in TEMPLATES:
+            zi=zipfile.ZipInfo(t_['file'],(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED; z.writestr(zi,open(FD+t_['file'],'rb').read())
+        zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
+        z.writestr(zi,'Audit and A3 Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
+    zsize=os.path.getsize(FD+zname)//1024
+    def cover_of(t_): return scene_single(t_['cover'])
+    def card(t_):
+        return ('<article class="lt-prod"><a class="lt-shot" href="/library/templates/%s/" tabindex="-1" aria-hidden="true">%s</a><div class="lt-pbody"><span class="lt-tag">%s</span><h2><a href="/library/templates/%s/">%s</a></h2><p class="lt-sub">%s</p><p class="lt-desc">%s</p><p class="lt-spec">%s</p>'
+                '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
+                t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
+    rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Audit and A3 Starter Set</h2><p class="lt-sub">Two Excel workbooks</p><p class="lt-desc">Both templates in one download: a one-page 5S audit for checking an area, and an A3 report for working the problems the audit turns up.</p>'
+            '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
+    cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
-          '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable files for the routines this site teaches: audits, checklists and logs you can take into an area and use. %d template%s so far, and the list will grow. Each one says what it is for and where it is weak.</p></div>\n'
-          '<div class="lt-grid">\n%s</div>\n<p class="lt-note" style="margin-top:30px">Only categories that have a template in them are listed. Missing one you need? <a href="/advisory/#enquire">Tell me</a>.</p></div></article>\n')%(total,'' if total==1 else 's',cards)
-    w('/library/templates/index.html',page(head,foot,script,'library-templates','Templates','Blank, editable templates for lean audits, checklists and logs: download an Excel workbook and use it in your own area.','https://praisekoobee.com/library/templates/',[('Praise Koobee','https://praisekoobee.com/'),('Library','https://praisekoobee.com/library/glossary/'),('Templates','https://praisekoobee.com/library/templates/')],body))
-    # category pages
-    for k,name,desc,items in cats:
-        b=('<article class="page" id="view-templates-cat"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates &middot; %s</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n')%(E(name),E(name),E(desc))
-        for t in items:
-            inside=''.join('<li><b>%s.</b> %s</li>'%(E(a),E(c)) for a,c in t['inside'])
-            use=''.join('<li>%s</li>'%E(x) for x in t['use'])
-            notes=''.join('<li>%s</li>'%E(x) for x in t['notes'])
-            links=''.join('<a href="%s">%s</a>'%(u,E(n)) for n,u in t['links'])
-            prev=''
-            if t.get('preview'):
-                import importlib.util
-                spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-                rows=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p),E(q)) for i,(p,qs) in enumerate(m.AUDIT) for j,q in enumerate(qs))
-                prev='<details class="lt-prev"><summary>Preview the 25 questions</summary><table><thead><tr><th>Q</th><th>Pillar</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rows
-            b+=('<section class="lt-item" id="%s"><span class="lt-fmt">%s &middot; %s</span><h2>%s</h2><p class="lead">%s</p>'
-                '<a class="lt-dl" href="/library/templates/files/%s" download>Download the template</a>%s'
-                '<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
-                '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div>'
-                '<div class="lt-links">%s</div></section>\n')%(t['slug'],E(t['fmt']),t['size'],E(t['title']),E(t['desc']),t['file'],prev,inside,use,notes,links)
-        b+='<p class="lt-note">No sign-up is needed to download.</p></div></article>\n'
-        w('/library/templates/%s/index.html'%k,page(head,foot,script,'library-templates',name+' | Templates',desc,'https://praisekoobee.com/library/templates/%s/'%k,[('Praise Koobee','https://praisekoobee.com/'),('Templates','https://praisekoobee.com/library/templates/'),(name,'https://praisekoobee.com/library/templates/%s/'%k)],b))
+          '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable Excel files for the routines this site teaches. Download one and use it in your own area. Each template has a page that says what is in it and where it is weak.</p></div>\n'
+          '<div class="lt-pgrid">\n%s</div>\n<p class="lt-note" style="margin-top:30px">Missing one you need? <a href="/advisory/#enquire">Ask for it</a>.</p></div></article>\n')%cards
+    w('/library/templates/index.html',page(head,foot,script,'library-templates','Templates','Blank, editable Excel templates for lean work: a one-page 5S audit and an A3 problem-solving report, free to download.','https://praisekoobee.com/library/templates/',[('Praise Koobee','https://praisekoobee.com/'),('Library','https://praisekoobee.com/library/glossary/'),('Templates','https://praisekoobee.com/library/templates/')],body))
+    for t_ in TEMPLATES:
+        inside=''.join('<li><b>%s.</b> %s</li>'%(E(a_),E(c_)) for a_,c_ in t_['inside'])
+        use=''.join('<li>%s</li>'%E(x_) for x_ in t_['use'])
+        notes=''.join('<li>%s</li>'%E(x_) for x_ in t_['notes'])
+        links=''.join('<a href="%s">%s</a>'%(u_,E(n_)) for n_,u_ in t_['links'])
+        prev=''
+        if t_.get('preview'):
+            rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p_),E(l_),E(q_)) for i,(p_,qs_) in enumerate(QM.AUDIT) for j,(l_,q_) in enumerate(qs_))
+            prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
+        b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
+           '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
+           '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
+           '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n<p class="lt-note">Also available in the <a href="/library/templates/">Audit and A3 Starter Set</a>, one download with both templates.</p></div></article>\n')%(
+           E(t_['title']),E(t_['desc']),t_['slug'],cover_of(t_),E(t_['tag']),E(t_['sub']),E(t_['spec']),E(t_['fmt']),os.path.getsize(FD+t_['file'])//1024,t_['file'],prev,inside,use,notes,links)
+        w('/library/templates/%s/index.html'%t_['slug'],page(head,foot,script,'library-templates',t_['title']+' | Templates',t_['desc'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'],[('Praise Koobee','https://praisekoobee.com/'),('Templates','https://praisekoobee.com/library/templates/'),(t_['title'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'])],b))
+    for old,new_ in (('audits-and-checklists','5s-audit-workbook'),('problem-solving','a3-problem-solving-report')):
+        w('/library/templates/%s/index.html'%old,'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Praise Koobee</title><meta name="robots" content="noindex"><link rel="canonical" href="https://praisekoobee.com/library/templates/%s/"><meta http-equiv="refresh" content="0; url=/library/templates/%s/"><script>location.replace("/library/templates/%s/"+location.hash.replace(/^#[a-z0-9-]+$/,""))</script></head><body><p><a href="/library/templates/%s/">This template has moved</a>.</p></body></html>\n'%(new_,new_,new_,new_))
+    cats=TEMPLATES
     # Q&A
     tabs='<button type="button" aria-pressed="true" data-g="">All</button>'
     grp=''; n=0
@@ -218,10 +374,27 @@ function run(){var s=q.value.trim().toLowerCase(),any=false;gs.forEach(function(
 q.addEventListener('input',run);tabs.forEach(function(b){b.addEventListener('click',function(){g=b.getAttribute('data-g');tabs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});run()})});run()})();</script>
 '''
     body=('<article class="page" id="view-qa"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Q&amp;A</span>\n'
-          '<h1 style="margin-top:20px">Lean <em>Q&amp;A.</em></h1>\n<p class="standfirst">Questions that come up again and again when a team starts using lean tools, answered briefly and linked to the course, game or glossary entry that goes deeper. These are questions I chose, not reader submissions. Numbers in examples are made up.</p></div>\n'
-          '<div class="qa-bar"><label class="visually-hidden" for="qa-s" style="position:absolute;left:-9999px">Search the questions</label><input id="qa-s" type="search" placeholder="Search the questions" autocomplete="off"><div class="qa-tabs" role="group" aria-label="Topic">%s</div></div>\n'
-          '<div>%s</div><p class="qa-none" id="qa-none" role="status">No question matches. <a href="/advisory/#enquire">Ask me yours.</a></p>\n'
+          '<h1 style="margin-top:20px">Lean <em>Q&amp;A.</em></h1>\n<p class="standfirst">Questions that come up again and again when a team starts using lean tools, answered briefly and linked to the course, game or glossary entry that goes deeper. These questions were chosen for this page, not sent in by readers. Numbers in examples are made up.</p></div>\n'
+          '<div class="qa-bar"><a class="lt-ask" href="/advisory/#enquire">Ask a question &rarr;</a><label class="visually-hidden" for="qa-s" style="position:absolute;left:-9999px">Search the questions</label><input id="qa-s" type="search" placeholder="Search the questions" autocomplete="off"><div class="qa-tabs" role="group" aria-label="Topic">%s</div></div>\n'
+          '<div>%s</div><p class="qa-none" id="qa-none" role="status">No question matches. <a href="/advisory/#enquire">Ask yours.</a></p>\n'
           '<p class="lt-note" style="margin-top:34px">%d questions so far. Have one that is not here? <a href="/advisory/#enquire">Send it through the contact form</a> and it may be added to this page.</p></div></article>\n%s')%(tabs,grp,n,js)
     w('/library/qa/index.html',page(head,foot,script,'library-qa','Lean Q&A','Short answers to common lean questions on 5S, takt time, kanban, OEE, changeovers, standard work and more, linked to the courses and glossary.','https://praisekoobee.com/library/qa/',[('Praise Koobee','https://praisekoobee.com/'),('Library','https://praisekoobee.com/library/glossary/'),('Q&A','https://praisekoobee.com/library/qa/')],body))
+    import glob as _g
+    ids=set()
+    for f_ in _g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','glossary-src','content','*.txt')):
+        for ln in open(f_,encoding='utf8'):
+            if ln.startswith('## '): ids.add(ln[3:].split('|')[0].strip())
+    red=__import__('json').load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','glossary-src','redirects.json')))
+    bad=[]
+    for g_,qs_ in QA:
+        for q_,a_,ls_ in qs_:
+            for n_,u_ in ls_:
+                if u_.startswith('/library/glossary/#/term/'):
+                    i_=u_.split('/term/')[1]
+                    if i_ not in ids and i_ not in red: bad.append((q_,u_))
+                else:
+                    pth=SITE+u_.split('#')[0]
+                    if not os.path.exists(pth+('index.html' if pth.endswith('/') else '')): bad.append((q_,u_))
+    print('BAD LINKS',bad)
     print('built',len(cats),'categories',n,'questions')
 main()

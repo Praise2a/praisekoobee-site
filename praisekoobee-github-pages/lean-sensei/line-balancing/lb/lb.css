@@ -172,3 +172,17 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (prefers-reduced-motion:reduce){.lb-card{transition:none}}
 #lb-main select,#lb-main input{max-width:100%;min-width:0;box-sizing:border-box}
 #lb-main select{text-overflow:ellipsis}
+
+/* 3D line panel */
+.lb-l3-view{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#1a1917;border:1px solid #2e2a27;overflow:hidden}
+.lb-l3-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.lb-l3-view canvas.tc3d-canvas:focus-visible{outline:3px solid #E0C786;outline-offset:-3px}
+.lb-l3-cam,.lb-l3-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.lb-l3-ctl label{display:flex;gap:6px;align-items:center;font-size:.88rem}
+.lb-l3 select{min-height:36px}
+.lb-gap{flex:1}
+.lb-l3-run{min-width:90px;font-weight:600}
+.lb-l3-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.lb-k{background:#211f1d;border:1px solid #38332f;padding:8px 10px;display:flex;flex-direction:column;gap:2px;color:#f2ede6}.lb-k span{font-size:.74rem;color:#a9a196;text-transform:uppercase;letter-spacing:.04em}.lb-k b{font-size:1rem}
+.lb-l3-fb{min-height:1.4em;margin:6px 0}
+@media (max-width:560px){.lb-l3-view{aspect-ratio:4/3;min-height:240px}}

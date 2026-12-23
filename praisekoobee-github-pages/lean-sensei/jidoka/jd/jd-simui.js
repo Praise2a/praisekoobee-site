@@ -45,11 +45,12 @@
       '<label class="jd-rd"><input type="checkbox" id="' + id + 'anim"' + (animate ? ' checked' : '') + '> Animate (turn off for instant results and a text-only view)</label>' +
       '<div class="jd-row"><button type="button" class="jd-btn solid" id="' + id + 'go">Start simulation</button><button type="button" class="jd-btn" id="' + id + 'pause" disabled>Pause simulation</button><button type="button" class="jd-btn" id="' + id + 'reset">Reset simulation</button><button type="button" class="jd-btn" id="' + id + 'fin">Run to end</button></div>' +
       '<div class="jd-row"><button type="button" class="jd-btn solid" id="' + id + 'cmp">Compare results (without vs with)</button><button type="button" class="jd-btn" id="' + id + 'save">Save this run for comparison</button></div></form>' +
-      '<div class="jd-stage"><div id="' + id + 'vis" aria-hidden="true"></div><p class="jd-sub" id="' + id + 'clock" role="status" aria-live="off"></p><div id="' + id + 'dec" class="jd-decision" aria-live="assertive"></div><div id="' + id + 'kpi" class="cx-res jd-res"></div></div></div>' +
+      '<div class="jd-stage"><div id="' + id + 'v3"></div><div id="' + id + 'vis" aria-hidden="true"></div><p class="jd-sub" id="' + id + 'clock" role="status" aria-live="off"></p><div id="' + id + 'dec" class="jd-decision" aria-live="assertive"></div><div id="' + id + 'kpi" class="cx-res jd-res"></div></div></div>' +
       '<section class="jd-box"><h4>Event history (what the operator and the line saw)</h4><ol class="jd-log" id="' + id + 'log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Event history"></ol></section>' +
       '<div id="' + id + 'res"></div>' +
       '<details class="jd-det"><summary>Assumptions of this simulation</summary><ol class="jd-trace">' + S.ASSUMPTIONS.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol><div class="jd-scroll"><table class="jd-table"><caption>Abnormality types: station, base rate and chance each unit is affected</caption><thead><tr><th>Type</th><th>Station</th><th>Base rate per hour</th><th>Affects each unit</th><th>Defect disposition</th></tr></thead><tbody>' + S.TYPE_IDS.map(function (k) { var t = S.TYPES[k]; return '<tr><th scope="row">' + esc(t.name) + '</th><td>' + (t.st + 1) + '</td><td>' + t.rate + '</td><td>' + (t.p ? Math.round(t.p * 100) + '%' : 'none (changes inspection)') + '</td><td>' + (t.rework ? 'rework' : 'scrap') + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
     function $(s) { return root.querySelector('#' + id + s); }
+    var v3 = (JD.sim3d && opts.line3d !== false) ? JD.sim3d($('v3'), { onReady: function () { if (sim) drawVis(); } }) : null;
     function readCfg() {
       cfg = S.defaults(); cfg.scenario = $('sc').value; cfg.mode = $('mode').value; cfg.seed = Math.max(1, Math.min(999999, parseInt($('seed').value, 10) || 12345)); cfg.rate = +$('rate').value; cfg.occurrence = +$('occ').value; cfg.sens = +$('sens').value;
       cfg.methods = {}; root.querySelectorAll('[data-m]').forEach(function (c) { cfg.methods[c.dataset.m] = c.checked; });
@@ -59,6 +60,7 @@
     function fresh() { readCfg(); sim = S.create(cfg); lastCfgKey = JSON.stringify(cfg); logCount = 0; $('log').innerHTML = ''; $('dec').innerHTML = ''; $('res').innerHTML = ''; draw(); }
     var logCount = 0;
     function drawVis() {
+      if (v3 && v3.ok()) { $('vis').innerHTML = ''; v3.show(sim, reveal); return; }
       var names = sim.stations, w = 118, b = '';
       names.forEach(function (nm, i) {
         var x = 10 + i * (w + 10), open = sim.events.filter(function (e) { return e.phase !== 'closed' && e.station === i; }), stopped = sim.events.some(function (e) { return e.phase !== 'closed' && e.stops; }) || sim.forced > sim.t, light = open.length ? (open.some(function (e) { return e.stops; }) ? COL.red : COL.yellow) : (stopped ? COL.red : COL.green);

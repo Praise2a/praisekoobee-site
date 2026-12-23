@@ -237,6 +237,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .fs-edit{background:var(--panel);border:1px solid var(--line);padding:12px 14px;min-width:0;overflow-x:auto}
 .fs-prev{border:1px solid var(--line);background:#fff;color:#111;overflow:auto;max-width:100%;padding:8px}
 .fs-prev svg{max-width:100%;height:auto}
+.fs-prev.sw-svg{background:#1B1917;color:#EFEBE4;border-color:#2E2A27}
 @media (max-width:760px){.fs-grid{grid-template-columns:minmax(0,1fr)}.fs-svg svg{min-width:520px}.fs-big{font-size:1.8rem}}
 
 .sw-studio .vm-tabbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}

@@ -77,7 +77,7 @@
       { id: '4.1', title: 'A tour of the simulator', blocks: [
         p('The simulator holds six workplaces: a steel forming-mill station, a maintenance workshop bench, a tool storage area, a packaging workstation, a warehouse pick station and a production control area. Each has 14 items, a machine with inspection points, and a set of storage places.'),
         p('Seven modes follow the order of the work. A shows the starting condition. B to F are the five steps. G compares before and after. Everything is illustrative: the times, distances and scores come from assumptions you can read under the simulator.'),
-        sim({ tool: 'sim', mode: 'A', env: 'steel' }),
+        sim({ tool: 'sim', mode: 'A', env: 'steel', floor3d: true }),
         h('Reading the numbers'),
         ul(['Time getting tools: the sum, over the tools the work needs, of uses per shift times retrieval time, for one operator position.', 'Search time: from the assumptions list, depends on whether the item is in a place, labelled and marked, and on how much clutter is around.', 'Walking distance: round trips from the working position to where each item is stored.', 'Organisation score and 5S audit score: weighted measures of how many items were handled correctly. They are teaching scores, not a standard audit.']),
         note('These are estimates for training. A change in the simulator is not a measured saving. In real life you measure the baseline, make the change and measure again.'),
@@ -85,7 +85,7 @@
       ] },
       { id: '4.2', title: 'Sort and set in order in the simulator', blocks: [
         p('Start with mode B. For each item decide: keep, relocate, red tag and hold, repair, or dispose through the approved procedure. Disposal needs the owner\'s approval recorded before the simulator accepts it. Then use mode C to give every needed item a place, a label and a marked location.'),
-        sim({ tool: 'sim', mode: 'B', env: 'steel' }),
+        sim({ tool: 'sim', mode: 'B', env: 'steel', floor3d: true }),
         p('Unsafe arrangements are rejected: flammables must be in the cabinet, heavy items stay low, and nothing may sit in the walkway or the hot-work corner.'),
         h('Practise'),
         p('Activity 9 gives you a layout to improve. Rearrange the workplace to cut the time getting tools without breaking a safety rule.'),

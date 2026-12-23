@@ -76,7 +76,7 @@
   F.fivesteps = function () {
     var steps = ['1 Identify the constraint', '2 Decide how to exploit it', '3 Subordinate everything else', '4 Elevate the constraint', '5 If it moved, go back to 1. Do not let inertia become the constraint'], b = '', cx = 300, cy = 160, rx = 200, ry = 108, pos = [];
     steps.forEach(function (s, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a); pos.push([x, y]); b += rect(x - 85, y - 29, 170, 58, PANEL, i === 0 ? RED : ACC, 6) + multi(x, y + 4 - ((multi(0, 0, s, 26, { size: 10.5 }).match(/<text/g) || []).length - 1) * 6.75, s, 26, { size: 10.5 }); });
-    pos.forEach(function (p, i) { var q = pos[(i + 1) % 5], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, px = cx + 0.55 * (mx - cx), py = cy + 0.55 * (my - cy), dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy); dx /= d; dy /= d; b += arrow(px - 13 * dx, py - 13 * dy, px + 13 * dx, py + 13 * dy, MUT); });
+    for (var k = 0; k < 5; k++) { var am = -Math.PI / 2 + (k + 0.5) * 2 * Math.PI / 5, ax = cx + rx * Math.cos(am), ay = cy + ry * Math.sin(am), tx = -rx * Math.sin(am), ty = ry * Math.cos(am), tl = Math.sqrt(tx * tx + ty * ty); tx /= tl; ty /= tl; b += arrow(ax - 11 * tx, ay - 11 * ty, ax + 11 * tx, ay + 11 * ty, MUT); }
     b += txt(cx, cy + 4, 'Goal: more', { size: 11, fill: ACC }) + txt(cx, cy + 20, 'throughput', { size: 11, fill: ACC });
     return svg(600, 320, 'The Five Focusing Steps as a cycle', 'Identify, exploit, subordinate, elevate, and go back to identify when the constraint moves, without letting inertia become the constraint.', b);
   };

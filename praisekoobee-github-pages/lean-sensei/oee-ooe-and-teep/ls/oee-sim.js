@@ -96,6 +96,29 @@
     };
     return s;
   };
+  /* Minute-by-minute record of one week for the 3D view. It runs the same simulation one minute at a time and reads which bucket each minute landed in,
+     so the record and S.create(cfg).run().metrics() are the same run. kinds: 0 closure, 1 maintenance, 2 changeover, 3 break, 4 breakdown, 5 adjustment, 6 minor stop, 7 running.
+     Returns { cfg, n, kinds, units, bad, speed, sim, metrics, cum(t) } where cum(t) gives the cumulative hours of every bucket after t minutes. */
+  S.record = function (cfg) {
+    var sim = S.create(cfg), N = sim.n, kinds = new Uint8Array(N), units = new Float64Array(N), bad = new Float64Array(N), speed = new Float32Array(N), b = sim.bucket, st = sim.state;
+    for (var t = 0; t < N; t++) {
+      var p0 = b.pm, c0 = b.changeover, k0 = b.brk, d0 = b.breakdown, a0 = b.adjust, m0 = b.minor, u0 = b.upMin, un0 = st.units, bd0 = st.steady + st.scrap;
+      sim.step(1);
+      kinds[t] = b.pm > p0 ? 1 : b.changeover > c0 ? 2 : b.brk > k0 ? 3 : b.breakdown > d0 ? 4 : b.adjust > a0 ? 5 : b.minor > m0 ? 6 : b.upMin > u0 ? 7 : 0;
+      units[t] = st.units - un0; bad[t] = st.steady + st.scrap - bd0; speed[t] = st.hourSpeed;
+    }
+    var c = sim.cfg, ideal = c.idealRate, pre = { cnt: [], un: [], bd: [] };
+    /* prefix sums per kind so cum(t) is fast */
+    var cnt = []; for (var k = 0; k < 8; k++) cnt.push(new Int32Array(N + 1)); var cu = new Float64Array(N + 1), cb = new Float64Array(N + 1);
+    for (var i = 0; i < N; i++) { for (k = 0; k < 8; k++) cnt[k][i + 1] = cnt[k][i] + (kinds[i] === k ? 1 : 0); cu[i + 1] = cu[i] + units[i]; cb[i + 1] = cb[i] + bad[i]; }
+    function cum(t) {
+      t = Math.max(0, Math.min(N, Math.floor(t))); var h = function (x) { return x / 60; };
+      var clo = h(cnt[0][t] + 0), pl = h(cnt[1][t] + cnt[2][t] + cnt[3][t]), unpl = h(cnt[4][t] + cnt[5][t]), moved = unpl * (c.reclass || 0) / 100;
+      var ops = h(t) - clo, ppt = ops - pl - moved, ot = ppt - (unpl - moved), tot = cu[t], bd = Math.min(tot, cb[t]), good = Math.max(0, tot - bd);
+      return { calendarH: h(t), operationsH: ops, pptH: ppt, operatingH: ot, netOperatingH: tot / ideal, fptH: good / ideal, units: tot, good: good, bad: bd, breakdownH: h(cnt[4][t]), minorH: h(cnt[6][t]), adjustH: h(cnt[5][t]), plannedH: pl + moved };
+    }
+    return { cfg: c, n: N, kinds: kinds, units: units, bad: bad, speed: speed, sim: sim, metrics: sim.metrics(), cum: cum };
+  };
   S.compare = function (cA, cB) { var a = S.create(cA), b = S.create(cB); a.run(); b.run(); return { A: a, B: b }; };
   /* Loss ranking in hours, with the Nakajima six losses. Scheduling is shown separately because it is not one of the six. */
   S.losses = function (m) {

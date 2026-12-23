@@ -194,3 +194,10 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .jd-simhost{margin:22px 0}
 @media (max-width:860px){.jd-simgrid{grid-template-columns:1fr}.jd-log{max-height:220px}}
 @media (prefers-reduced-motion:reduce){.jd-sim *{animation:none!important;transition:none!important}}
+
+/* 3D line */
+.jd-v3-view{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:#1a1917;border:1px solid #2e2a27;overflow:hidden}
+.jd-v3-view canvas.tc3d-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.jd-v3-view canvas.tc3d-canvas:focus-visible{outline:3px solid #E0C786;outline-offset:-3px}
+.jd-v3-cam{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.jd-gap{flex:1}
+@media (max-width:560px){.jd-v3-view{aspect-ratio:4/3;min-height:240px}}
