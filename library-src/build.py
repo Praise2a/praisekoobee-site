@@ -10,7 +10,7 @@ CATS={
  'problem-solving':('Problem Solving','Structured reports and worksheets for working a problem from facts to cause to action to check.'),
 }
 TEMPLATES=[
- dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Workbook',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit form with a score table, totals and a radar chart. Five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, scored 0 to 5.',kind='Excel \u00b7 1 page',spec='Excel workbook, one printable page, 25 check items scored 0 to 5, radar chart, action log and score history',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='19 KB',
+ dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Workbook',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit form with a score table, totals and a radar chart. Five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, scored 0 to 5.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items, radar chart, action log',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='19 KB',
   desc='A one-page 5S audit form for a single work area: five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, with a score table, totals and a radar chart that work themselves out.',
   inside=[('5S Audit','The form. Area, manager, auditor and date at the top. Five blocks of five check items, each scored 0 to 5 with a column for the evidence you saw. Each block gives a subtotal and an average. Scores of 2 or lower turn red, 4 and 5 turn green. It prints on one landscape page.'),
           ('Category table and radar chart','Average score for each of the five categories, the previous score you type in, and the % change, plus total points, the 5S score as a percentage of the maximum, and a five-axis radar chart.'),
@@ -27,7 +27,7 @@ TEMPLATES=[
          'The workbook is blank and the sheets are not locked. Change the check items to fit your site, and update the formula ranges if you add or remove rows.'],
   links=[('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/'),('5S Workplace Transformation game','/lean-games/5s-workplace/'),('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging')],
   preview=True),
- dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Excel workbook \u00b7 prints on A3',short='A one-sheet problem-solving report in the A3 style, from background and current condition to root cause, countermeasures and follow-up, with a mentor notes box.',kind='Excel \u00b7 A3',spec='Excel workbook, one A3 sheet with seven sections, Pareto helper',fmt='Excel workbook (.xlsx)',file='a3-problem-solving-report.xlsx',size='13 KB',
+ dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Excel workbook \u00b7 prints on A3',short='A one-sheet problem-solving report in the A3 style, from background and current condition to root cause, countermeasures and follow-up, with a mentor notes box.',kind='Excel \u00b7 A3',spec='Excel workbook, one A3 sheet, seven sections, Pareto helper',fmt='Excel workbook (.xlsx)',file='a3-problem-solving-report.xlsx',size='13 KB',
   desc='A one-sheet problem-solving report in the A3 style: background, current condition, goal, root cause analysis, countermeasures, implementation plan and follow-up, with a box for your mentor\'s questions.',
   inside=[('A3 Report','One sheet set up for landscape A3 (it also prints on A4 or Letter at a smaller scale). Left side: background, current condition with a measures table and space for a chart, and the goal with a gap column. Right side: a five-why table with evidence, the root cause and how it was verified, countermeasures, an implementation plan with a status list and late dates in red, and follow-up against the goal.'),
           ('Pareto','Enter causes or defect types and counts. It works out the cumulative percentage and draws a bar chart to paste into the current-condition section.'),
@@ -44,9 +44,38 @@ TEMPLATES=[
   preview=False),
 ]
 
-COVER5='''<svg class="lt-cover" viewBox="0 0 300 400" role="img" aria-label="Cover of the 5S Audit Workbook: a dark sheet with five rising bars labelled Sort, Set in Order, Shine, Standardize, Sustain"><rect width="300" height="400" fill="#131110"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#C9A961" stroke-opacity=".45"/><text x="34" y="52" font-family="IBM Plex Sans,Arial,sans-serif" font-size="9" letter-spacing="2.6" fill="#C9A961">PRAISE KOOBEE &#183; TEMPLATE</text><line x1="34" y1="66" x2="64" y2="66" stroke="#C9A961"/><text x="34" y="112" font-family="Cormorant Garamond,Georgia,serif" font-size="38" fill="#EFEBE4">5S Audit</text><text x="34" y="152" font-family="Cormorant Garamond,Georgia,serif" font-size="38" font-style="italic" fill="#C9A961">Workbook</text><text x="34" y="182" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">25 check items, scored 0 to 5,</text><text x="34" y="198" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">on one printable page.</text><g fill="#C9A961"><rect x="40" y="318" width="34" height="14" opacity=".35"/><rect x="82" y="302" width="34" height="30" opacity=".5"/><rect x="124" y="286" width="34" height="46" opacity=".65"/><rect x="166" y="270" width="34" height="62" opacity=".8"/><rect x="208" y="254" width="34" height="78"/></g><g font-family="IBM Plex Sans,Arial,sans-serif" font-size="7.5" fill="#B5ADA3" text-anchor="middle"><text x="57" y="346">Sort</text><text x="99" y="346">Set in Order</text><text x="141" y="346">Shine</text><text x="183" y="346">Standardize</text><text x="225" y="346">Sustain</text></g><text x="34" y="372" font-family="IBM Plex Sans,Arial,sans-serif" font-size="8" letter-spacing="1.8" fill="#8A8278">EXCEL WORKBOOK</text></svg>'''
-
-COVER3='''<svg class="lt-cover" viewBox="0 0 300 400" role="img" aria-label="Cover of the A3 Problem-Solving Report: a dark sheet with a two-column page layout"><rect width="300" height="400" fill="#131110"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#C9A961" stroke-opacity=".45"/><text x="34" y="52" font-family="IBM Plex Sans,Arial,sans-serif" font-size="9" letter-spacing="2.6" fill="#C9A961">PRAISE KOOBEE &#183; TEMPLATE</text><line x1="34" y1="66" x2="64" y2="66" stroke="#C9A961"/><text x="34" y="112" font-family="Cormorant Garamond,Georgia,serif" font-size="38" fill="#EFEBE4">A3 Problem-</text><text x="34" y="152" font-family="Cormorant Garamond,Georgia,serif" font-size="38" font-style="italic" fill="#C9A961">Solving Report</text><text x="34" y="182" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">Background to follow-up,</text><text x="34" y="198" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">on one sheet.</text><g fill="none" stroke="#C9A961" stroke-opacity=".75"><rect x="40" y="226" width="102" height="30"/><rect x="40" y="262" width="102" height="52"/><rect x="40" y="320" width="102" height="30"/><rect x="152" y="226" width="108" height="42"/><rect x="152" y="274" width="108" height="34"/><rect x="152" y="314" width="108" height="36"/></g><g fill="#C9A961"><rect x="40" y="226" width="102" height="4"/><rect x="40" y="262" width="102" height="4"/><rect x="40" y="320" width="102" height="4"/><rect x="152" y="226" width="108" height="4"/><rect x="152" y="274" width="108" height="4"/><rect x="152" y="314" width="108" height="4"/></g><text x="34" y="372" font-family="IBM Plex Sans,Arial,sans-serif" font-size="8" letter-spacing="1.8" fill="#8A8278">EXCEL WORKBOOK &#183; PRINTS ON A3</text></svg>'''
+_SID=[0]
+def _cover(x,y,w,h,kind,lines,ed):
+    s=w/168.0; F='font-family="IBM Plex Sans,Arial,sans-serif"'; S='font-family="Cormorant Garamond,Georgia,serif"'
+    g='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#000" opacity=".30" filter="url(#sh)"/>'%(x+3*s,y+5*s,w,h)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F3EEE6"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#0F0E0D"/>'%(x+1.8*s,y+1.8*s,w,h,x,y,w,h)
+    lx=x+.13*w
+    g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#CDB894" stroke-width=".7"/>'%(lx,y+.17*h,lx+.07*w,y+.17*h)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" letter-spacing="%.1f" fill="#8D816C">PRAISE KOOBEE &#183; TEMPLATE</text>'%(lx,y+.215*h,F,3.4*s,.9*s)
+    for i,l in enumerate(lines): g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#F3EDE4">%s</text>'%(lx,y+.30*h+i*19.5*s,S,18.5*s,l)
+    ty=y+.30*h+len(lines)*19.5*s
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" font-style="italic" fill="#A8977A">%s</text>'%(lx,ty-3*s+8*s,S,7.4*s,ed)
+    by=ty+17*s
+    for i,wd in enumerate((.74,.70,.52)): g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#34302B"/>'%(lx,by+i*5.2*s,wd*w*.9,1.1*s)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#38332D" stroke-width=".7"/>'%(lx,by+22*s,.74*w,6.5*s)
+    dx=x+.52*w; dy=y+.90*h
+    if kind=='stairs':
+        pts='M%.1f %.1f'%(dx,dy)
+        for i in range(5): pts+=' L%.1f %.1f L%.1f %.1f'%(dx+i*.085*w,dy-i*5.2*s,dx+(i+1)*.085*w,dy-i*5.2*s)
+        g+='<path d="%s" fill="none" stroke="#8D816C" stroke-width=".8"/><circle cx="%.1f" cy="%.1f" r="1.5" fill="#CDB894"/>'%(pts,dx+5*.085*w,dy-4*5.2*s)
+    else:
+        bw=.17*w; bh=22*s
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#9A8F7D">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
+    return g
+def _scene(label,covers):
+    return ('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+            '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
+L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
+def scene_single(k):
+    if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
+SCENE_SET=_scene('Covers of the 5S Audit Workbook and the A3 Problem-Solving Report standing together',_cover(82,76,128,180,'stairs',L5,'Excel workbook')+_cover(206,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
 
 QA=[
  ('5S and Visual Management',[
@@ -136,32 +165,27 @@ CSS='''<style>
 .lt-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .lt-foot span{color:var(--muted)}.lt-foot b{color:var(--accent);font-weight:500}
 .lt-item{padding:0;border:0;background:none}
-.lt-prod{border:1px solid #2E2A27;border-radius:18px;overflow:hidden;background:#1B1917;display:flex;flex-direction:column}.lt-one{max-width:430px}
-.lt-pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;margin-bottom:10px}
-.lt-bundle{grid-column:1/-1;flex-direction:row}.lt-bundle .lt-shelf{flex:0 0 46%}.lt-bundle .lt-pbody{flex:1}
-.lt-detail{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:40px;align-items:start}
-.lt-shelf2{gap:0;align-items:flex-end}.lt-shelf2 .lt-c-a{height:210px;margin-right:-28px;position:relative;z-index:1}.lt-shelf2 .lt-c-b{height:250px;position:relative;z-index:2;margin-bottom:0}
-.lt-items{list-style:none;margin:0 0 16px;padding:0}.lt-items li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #2E2A27;padding:11px 0;font-size:.92rem}.lt-items li:last-child{border-bottom:1px solid #2E2A27}.lt-items a{color:#EFEBE4;text-decoration:none}.lt-items a:hover{color:#E0C786}.lt-items span{color:#9A938B;font-size:.82rem}
-.lt-free{font-size:.78rem;color:#9A938B!important;margin:0 0 12px;text-align:center}
-.lt-dl i{display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
+.lt-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:10px}
+.lt-prod{display:flex;flex-direction:column;background:#1B1917;border:1px solid rgba(205,184,148,.14);border-radius:18px;overflow:hidden;color:#D9CFC3}
+.lt-shot{display:block;background:#ECE6DE;line-height:0}.lt-shot svg{width:100%;height:auto;display:block}
+.lt-pbody{flex:1;display:flex;flex-direction:column;padding:26px}
+.lt-tag{align-self:flex-start;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;border:1px solid #CDB894;padding:6px 10px;margin-bottom:16px}
+.lt-pbody h2{font-size:26px;line-height:1.15;margin:0;color:#F3EDE4!important}
 .lt-pbody h2 a{color:inherit!important;text-decoration:none}
-@media (max-width:860px){.lt-pgrid{grid-template-columns:1fr}.lt-bundle{flex-direction:column}.lt-bundle .lt-shelf{flex:none}.lt-detail{grid-template-columns:1fr}.lt-one{max-width:none}}
-.lt-shelf{display:flex;justify-content:center;align-items:center;min-height:330px;padding:36px 20px;background:linear-gradient(180deg,#EFE8DC,#E3D9C9)}
-.lt-cover{height:250px;width:auto;box-shadow:0 14px 28px rgba(0,0,0,.35),0 0 0 2px rgba(255,252,247,.85)}
-.lt-pbody{flex:1;display:flex;flex-direction:column;padding:28px 30px 30px;background:#1B1917;color:#CFC8BE}.lt-pbody h2{color:#EFEBE4!important}.lt-pbody .lt-tag,.lt-pbody .lt-sub,.lt-pbody .lt-look{color:#C9A961!important}.lt-pbody .lt-tag{border-color:#C9A961}
-.lt-pbody .lt-dl{background:linear-gradient(90deg,#9C8760,#EBE0C8 52%,#B49A66);color:#17120A!important;box-shadow:0 8px 22px rgba(201,169,97,.18)}.lt-pbody .lt-dl:hover{background:linear-gradient(90deg,#B49A66,#F3EAD6 52%,#C9AE78)}.lt-desc{flex:1}.lt-tag{display:inline-block;align-self:flex-start;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:5px 10px;margin-bottom:14px}
-.lt-pbody h2{font-size:1.9rem;margin:0}
-.lt-sub{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:4px 0 14px}
-.lt-desc{font-size:.95rem;color:#CFC8BE;margin-bottom:16px}
-.lt-spec{font-size:.8rem;color:#CFC8BE;background:#131110;border:1px solid #2E2A27;padding:11px 14px;margin-bottom:18px}
-.lt-look{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #2E2A27}
-.lt-dl{display:block;text-align:center;margin:0}
-.lt-pbody .lt-dl{display:block;text-align:center;border-radius:999px;padding:16px 22px;margin:0}
+.lt-sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;margin:4px 0 14px}
+.lt-desc{font-size:15px;line-height:1.6;color:#D9CFC3!important;margin:0 0 18px;flex:1}
+.lt-spec{font-size:12px;line-height:1.5;color:#F3EDE4!important;background:#131110;padding:8px 10px;margin:0 0 4px}
+.lt-look{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;text-decoration:none}
+.lt-look i{font-style:normal;transition:transform .35s}.lt-look:hover i{transform:translateX(6px)}
+.lt-buy{margin-top:auto;border-top:1px solid rgba(205,184,148,.18);padding-top:16px}
+.lt-free{font-size:13px;color:#9A938B!important;margin:0 0 12px;text-align:center}
+.lt-dl i{display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin-left:10px}
+.lt-pbody .lt-dl{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:0 30px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:#0F0E0D!important;background:linear-gradient(100deg,#8A7350 0%,#D9C6A0 28%,#F4E9CF 46%,#B49A72 64%,#8A7350 100%);box-shadow:0 10px 30px -12px rgba(138,115,80,.6),inset 0 1px 0 rgba(255,255,255,.5);margin:0}
+.lt-pbody .lt-items{list-style:none;margin:0 0 14px;padding:0}.lt-items li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(205,184,148,.18);padding:10px 0;font-size:14px}.lt-items li:last-child{border-bottom:1px solid rgba(205,184,148,.18)}.lt-items a{color:#F3EDE4!important;text-decoration:none}.lt-items a:hover{color:#E0C786!important}.lt-items span{color:#9A938B;font-size:12px;white-space:nowrap}
+.lt-detail{display:grid;grid-template-columns:minmax(300px,453px) minmax(0,1fr);gap:40px;align-items:start}.lt-one{max-width:453px}
+@media (max-width:1000px){.lt-pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.lt-pgrid{grid-template-columns:1fr}.lt-detail{grid-template-columns:1fr}.lt-one{max-width:none}}
 .lt-item{scroll-margin-top:90px}
-.lt-fmt{display:inline-block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.lt-item .lead{color:var(--t2);max-width:68ch;margin-bottom:18px}
-.lt-dl{display:inline-block;background:var(--accent);color:#17120A;text-decoration:none;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:13px 22px;margin:0 14px 18px 0}
-.lt-dl:hover{background:var(--accent-2)}
 .lt-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:10px}
 .lt-cols h3{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:10px}
 .lt-cols ul,.lt-cols ol{margin:0;padding-left:18px;font-size:.92rem;color:var(--t2)}.lt-cols li{margin:0 0 9px}
@@ -225,16 +249,14 @@ def main():
         zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
         z.writestr(zi,'Audit and A3 Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
     zsize=os.path.getsize(FD+zname)//1024
-    def cover_of(t_): return COVER5 if t_['cover']=='5' else COVER3
+    def cover_of(t_): return scene_single(t_['cover'])
     def card(t_):
-        return ('<article class="lt-prod"><div class="lt-shelf">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><h2><a href="/library/templates/%s/">%s</a></h2><p class="lt-sub">%s</p><p class="lt-desc">%s</p><p class="lt-spec">%s</p>'
-                '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside &rarr;</a><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></article>\n')%(
-                cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
-    names=' and '.join(t_['title'] for t_ in TEMPLATES)
+        return ('<article class="lt-prod"><a class="lt-shot" href="/library/templates/%s/" tabindex="-1" aria-hidden="true">%s</a><div class="lt-pbody"><span class="lt-tag">%s</span><h2><a href="/library/templates/%s/">%s</a></h2><p class="lt-sub">%s</p><p class="lt-desc">%s</p><p class="lt-spec">%s</p>'
+                '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
+                t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    shelf2='<div class="lt-shelf lt-shelf2">%s%s</div>'%(COVER5.replace('class="lt-cover"','class="lt-cover lt-c-a"'),COVER3.replace('class="lt-cover"','class="lt-cover lt-c-b"'))
-    bundle=('<article class="lt-prod lt-bundle">%s<div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Audit and A3 Starter Set</h2><p class="lt-desc">Both templates in one download: a one-page 5S audit for checking an area, and an A3 report for working the problems the audit turns up.</p>'
-            '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></article>\n')%(shelf2,len(TEMPLATES),rows,len(TEMPLATES),zname)
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Audit and A3 Starter Set</h2><p class="lt-sub">Two Excel workbooks</p><p class="lt-desc">Both templates in one download: a one-page 5S audit for checking an area, and an A3 report for working the problems the audit turns up.</p>'
+            '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
           '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable Excel files for the routines this site teaches. Download one and use it in your own area. Each template has a page that says what is in it and where it is weak.</p></div>\n'
@@ -250,7 +272,7 @@ def main():
             rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p_),E(l_),E(q_)) for i,(p_,qs_) in enumerate(QM.AUDIT) for j,(l_,q_) in enumerate(qs_))
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
-           '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shelf">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div>'
+           '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
            '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n<p class="lt-note">Also available in the <a href="/library/templates/">Audit and A3 Starter Set</a>, one download with both templates.</p></div></article>\n')%(
            E(t_['title']),E(t_['desc']),t_['slug'],cover_of(t_),E(t_['tag']),E(t_['sub']),E(t_['spec']),E(t_['fmt']),os.path.getsize(FD+t_['file'])//1024,t_['file'],prev,inside,use,notes,links)
