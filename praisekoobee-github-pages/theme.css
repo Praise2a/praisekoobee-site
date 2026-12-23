@@ -155,3 +155,8 @@
 :root[data-theme="light"] .btn-solid{box-shadow:inset 0 0 0 1px rgba(116,85,31,.5),0 4px 12px rgba(168,134,69,.35)}
 @media (prefers-reduced-motion:reduce){:root[data-theme="light"] .card:hover,:root[data-theme="light"] .lsx-card:hover,:root[data-theme="light"] .gl-card:hover,:root[data-theme="light"] .jd-card:hover{transform:none}}
 :root[data-theme="light"] footer .fbot,:root[data-theme="light"] footer .fbot span,:root[data-theme="light"] footer .fbot a{color:#D2C7B5}
+
+/* ===== Graphs and pictures sit on warm white in both themes (glossary figures, consulting diagrams) ===== */
+:root .gl-fig,:root .cfg figure{background:#FFFCF7;border-color:#C9BBA7;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--panel:#F3ECDD;--panel-2:#EAE2D6;--line:#C9BBA7;--steel:#51483D;--accent:#74551F;--accent-2:#5E4519;--t1:#29241F;--t2:#29241F;--t3:#51483D;--t4:#51483D}
+.gl-fig figcaption,.cfg figure figcaption{color:#51483D}
+:root .gl-fig .f-fa+text.f-t,:root .gl-fig .f-fa+text.f-m,:root .gl-fig .f-fa+text.f-a{fill:#FFFCF7}
