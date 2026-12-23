@@ -4,14 +4,13 @@ G = '/library/glossary/#/term/'
 BODY = '''
 <p>The numbers move, the project closes, the team goes to the next site, and some weeks later the line is back near where it started. Anyone who has run improvement work has seen it. Nobody faked the result. It was real while the team was standing on the line, and it was never handed over.</p>
 
-<p>The usual explanations are that people resist change or that the standard was weak. Both happen, but neither explains why the same thing shows up on well-run projects with good standards. The explanation I work from is structural, and it comes from how the G-Framework treats the end of a project: a gate that asks only whether the numbers moved can be answered yes while the project team is still making the result happen.</p>
+<p>The usual explanations are that people resist change or that the standard was weak. Both happen, but neither explains why the same thing shows up on well-run projects with good standards. A more useful explanation is structural, and it comes from how the G-Framework treats the end of a project: a gate that asks only whether the numbers moved can be answered yes while the project team is still making the result happen.</p>
 
 <p class="ar-pull">A result the project team is still producing has not been validated. It has been demonstrated.</p>
 
-<aside class="ar-gap"><span class="tag">Gap 1 for Praise: a real example</span>
-<p>One real case would make this point land harder than any argument. Only use something you can describe without naming the site or the people.</p>
-<p><b>Questions:</b> Which improvement held for a few weeks and then slipped? What was the measure, roughly how far did it move, and how far did it fall back (a range or a percentage is fine, an exact figure is not needed)? What had changed on the floor by the time you noticed? Who noticed first?</p>
-<p>If you would rather not use a real case, delete this box and the article stands on the argument alone.</p></aside>
+<div class="ar-ill"><span class="tag">Illustration, invented</span>
+<p>A press line cuts its changeover from 50 minutes to 35 over eight weeks. The project team ran every changeover during the trial, kept the kit cart stocked and corrected steps as they went. The project closes with the measure on target. Over the next two months the cart loses items nobody replaces, a new operator is trained by a colleague who learned the old sequence, and the team is no longer there to catch either. Changeover time creeps back to 44 minutes. No one decided to go back, and the monthly report shows a slow drift, not an event.</p>
+<p>The numbers are made up. The pattern is the point: the gain depended on people who were not on the line any more.</p></div>
 
 <h2>What leaves with the team</h2>
 
@@ -42,10 +41,14 @@ BODY = '''
 
 <p>The second question at G4 is the one that is usually skipped, because the evidence for it is awkward to collect. Training records prove that people were told. They do not prove that people can do it. The check that does is watching the work on the shift the project team never attended, with the team out of the area. How long the team stays out is a site decision; what matters is that the period includes at least one ordinary bad week.</p>
 
-<aside class="ar-gap"><span class="tag">Gap 2 for Praise: what counts as proof</span>
-<p>Here a reader wants to know what you accept as evidence that a crew can do the work without the project team.</p>
-<p><b>Questions:</b> What do you actually ask to see before signing off G4 (a crew you did not train running a changeover, a night-shift run, an operator explaining why a step exists)? Is there a minimum period with the team out of the area, and what is it? Has a gate ever been held open for this reason, and what happened?</p>
-<p>Leave the numbers out if you do not use a fixed one.</p></aside>
+<p>Practical criteria worth requiring before G4 is signed off:</p>
+<ul>
+<li>A crew that was not part of the project has run the new method on its own, including on the least-supported shift.</li>
+<li>An operator can say why each critical step is there, not only what it is.</li>
+<li>The measure held through at least one ordinary bad week with the project team out of the area.</li>
+<li>The line owner has named the first thing they expect to drift, and has a check booked for it.</li>
+</ul>
+<p>These are recommendations, not a checklist from a standard. Each site should set its own period and its own evidence.</p>
 
 <h2>What reinforcement looks like on the floor</h2>
 
@@ -61,7 +64,7 @@ BODY = '''
 
 <h2>Where this breaks</h2>
 
-<p>The same weak points show up repeatedly, and some of them are in the design itself.</p>
+<p>These are the weak points, and some of them are in the design itself.</p>
 
 <ul>
 <li><b>G5 gets declared rather than demonstrated.</b> Nobody wants to tell a plant that its finished project is not finished. Narrowing the gate to reinforcement gives it a standard that can be checked, but a review cadence can run on paper and be dead in practice.</li>
@@ -70,9 +73,8 @@ BODY = '''
 <li><b>It costs capacity.</b> Holding a project open at G4 until the line can run it uses the team&rsquo;s time and, under the WIP limit at G3, a scarce execution slot. The framework&rsquo;s position is that an improvement that decays over eighteen months costs everything it was meant to save, which is worth more than the slot. That is reasoning, not a measurement, and a site with very low slip-back would reasonably choose a lighter gate.</li>
 </ul>
 
-<aside class="ar-gap"><span class="tag">Gap 3 for Praise: what has been measured</span>
-<p>Readers will ask whether this works. The site says the G-Framework is in production across 8 mills. The article should say exactly what you know and no more.</p>
-<p><b>Questions:</b> Do you have any before-and-after measure, even rough, of how many gains were still holding at six or twelve months once G4 and G5 were applied? If you do, give the measure and the period. If you do not, say so and I will add one sentence stating that no measured comparison has been published yet.</p></aside>
+<p>There is outside evidence that sustainment is the weak point. Grigg, Goodyer and Frater followed 20 New Zealand manufacturers that had taken part in a government-backed lean programme, assessing them at least two years and again at least eight years after implementation. Lean was being sustained in only one of the 20. Two were trying to sustain it, two were trying to re-implement it, four had abandoned it, and several had gone out of business.<sup><a href="#r5">5</a></sup> The authors point to strategy, leadership, and behaviour and engagement, and conclude that quick-win tools do not create the cultural shift lasting lean needs.</p>
+<p>Two limits on that. The firms were small and medium-sized, the programme was lean as a whole and not single projects, and the study says nothing about G4 or G5. And the G-Framework itself has no published before-and-after comparison of how many gains were still holding at six or twelve months. Its case rests on the mechanism described above and on its use in production across 8 mills, not on a measured result.</p>
 
 <h2>Six questions before you close the next project</h2>
 
@@ -92,7 +94,8 @@ REFS = '''<ol>
 <li id="r1">Kotter, J. P. &ldquo;Leading Change: Why Transformation Efforts Fail.&rdquo; <em>Harvard Business Review</em>, spring 1995. Read as a <a href="https://fcm.ucsf.edu/sites/g/files/tkssra17611/files/Kotter_WhyTransformationEffortsFail.pdf" rel="noopener">copy hosted by UCSF</a>. The sections are Error 7, declaring victory too soon, and Error 8, not anchoring changes in the corporation&rsquo;s culture.</li>
 <li id="r2">Prosci. <a href="https://prosci.com/blog/adkar-model-reinforcement" rel="noopener">Reinforcement, the Prosci ADKAR Model</a>. Reinforcement is the fifth ADKAR element; the page says it should be designed in from the start and that a single event or a project-close celebration is not enough.</li>
 <li id="r3">AIAG. <a href="https://blog.aiag.org/aiag-simplifies-layered-process-audits" rel="noopener">&ldquo;AIAG simplifies layered process audits,&rdquo;</a> 1 June 2015, on the CQI-8 Layered Process Audit Guideline, 2nd edition.</li>
-<li id="r4">Mann, D. <a href="https://www.routledge.com/Creating-a-Lean-Culture-Tools-to-Sustain-Lean-Conversions-Third/Mann/p/book/9781482243239" rel="noopener"><em>Creating a Lean Culture: Tools to Sustain Lean Conversions</em></a>, 3rd ed. Productivity Press. The chapter &ldquo;Standard Work for Leaders&rdquo; covers leader standard work.</li>
+<li id="r4">Mann, D. (2015) <a href="https://www.routledge.com/Creating-a-Lean-Culture-Tools-to-Sustain-Lean-Conversions-Third/Mann/p/book/9781482243239" rel="noopener"><em>Creating a Lean Culture: Tools to Sustain Lean Conversions</em></a>, 3rd ed. Productivity Press. The chapter &ldquo;Standard Work for Leaders&rdquo; covers leader standard work.</li>
+<li id="r5">Grigg, N. P., Goodyer, J. E. and Frater, T. G. <a href="https://www.researchgate.net/publication/323209215_Sustaining_lean_in_SMEs_key_findings_from_a_10-year_study_involving_New_Zealand_manufacturers" rel="noopener">&ldquo;Sustaining lean in SMEs: key findings from a 10-year study involving New Zealand manufacturers.&rdquo;</a> <em>Total Quality Management &amp; Business Excellence</em>, first published online 2018 (DOI 10.1080/14783363.2018.1436964); listed as volume 31, issues 5&ndash;6, 2020. The counts above come from the abstract.</li>
 </ol>
 <p>The G-Framework material is on <a href="/frameworks/g-framework/">its own page</a>. ADKAR is a Prosci model; the G-Framework uses its Knowledge, Ability and Reinforcement elements at G4 and G5.</p>'''
 
@@ -102,7 +105,7 @@ ARTICLE = dict(
     title='Why improvements slip back after the project team leaves',
     dek='The result was real while the team was on the line. The question a gate should ask is whether the people who own the work can produce it without them.',
     desc='Why gains fade after the project team leaves, and what a transfer gate and a sustainment gate need to check: Knowledge, Ability and Reinforcement, follow-up audits, leader standard work and layered process audits.',
-    topic='Sustainment', date='2026-12-23', minutes=7,
+    topic='Sustainment', date='2026-12-23', minutes=8,
     body=BODY, refs=REFS,
     next_text='The G-Framework page sets out G4 and G5 in full, and the glossary has the three audit and routine mechanisms with worked steps.',
     next_links='<a href="/frameworks/g-framework/">The G-Framework</a><a href="/library/glossary/#/term/layered-process-audit">Layered process audit</a><a href="/library/glossary/#/term/leader-standard-work">Leader standard work</a><a href="/learning-hub/#brief">The Operating Brief</a>',

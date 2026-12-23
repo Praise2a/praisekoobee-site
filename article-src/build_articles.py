@@ -84,6 +84,10 @@ CSS = r'''/* Article pages under /learning-hub/articles/. Uses the site variable
 .ar-gap .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 .ar-gap p{margin:0 0 .6em;color:var(--t2)}
 .ar-gap p:last-child{margin-bottom:0}
+.ar-ill{margin:28px 0;padding:18px 22px;background:var(--panel);border-left:2px solid var(--steel);font-size:.97rem}
+.ar-ill .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:8px}
+.ar-ill p{margin:0 0 .6em;color:var(--t2)}
+.ar-ill p:last-child{margin:0}
 .ar-refs{margin-top:50px;padding-top:26px;border-top:1px solid var(--line);font-size:.9rem;color:var(--t3)}
 .ar-refs h2{font-family:var(--body);font-size:.7rem!important;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);margin:0 0 14px!important;font-weight:600}
 .ar-refs ol{padding-left:1.3em}
@@ -121,7 +125,7 @@ def article_page(a):
     gaps = a['body'].count('class="ar-gap"')
     if PUBLISH and gaps:
         sys.exit('Refusing to publish: %d GAP box(es) left in %s' % (gaps, a['slug']))
-    draft = '' if PUBLISH else ('<p class="ar-draft"><b>Draft for review</b>Not published. Dashed boxes mark %d places where a real example or number from Praise is needed. This page is hidden from search engines until it is published.</p>' % gaps)
+    draft = '' if PUBLISH else ('<p class="ar-draft"><b>Draft for review</b>Not published. This page is hidden from search engines until it is published.</p>')
     body = f'''<main id="main">
 <header class="ar-head"><div class="ar-col">
   <p class="ar-crumb"><a href="/learning-hub/">Learning Hub</a> &nbsp;/&nbsp; <a href="/learning-hub/articles/">Articles</a></p>

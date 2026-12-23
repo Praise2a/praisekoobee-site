@@ -27,6 +27,10 @@
 .ar-gap .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 .ar-gap p{margin:0 0 .6em;color:var(--t2)}
 .ar-gap p:last-child{margin-bottom:0}
+.ar-ill{margin:28px 0;padding:18px 22px;background:var(--panel);border-left:2px solid var(--steel);font-size:.97rem}
+.ar-ill .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:8px}
+.ar-ill p{margin:0 0 .6em;color:var(--t2)}
+.ar-ill p:last-child{margin:0}
 .ar-refs{margin-top:50px;padding-top:26px;border-top:1px solid var(--line);font-size:.9rem;color:var(--t3)}
 .ar-refs h2{font-family:var(--body);font-size:.7rem!important;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);margin:0 0 14px!important;font-weight:600}
 .ar-refs ol{padding-left:1.3em}
