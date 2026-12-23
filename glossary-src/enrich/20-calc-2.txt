@@ -1,0 +1,32 @@
++ process-observation
+apply: What question are we trying to answer? Write it before you go.; Who needs to know, and have they agreed? Explain the purpose to the operator.; What happens, step by step, and how long does each take? Record exactly what you see.; How many cycles will you watch? Repeat enough to see the spread.; What did the operator do differently on different cycles, and why?; What do you think you saw? Check it with the operator before you leave.
+
++ product-family
+apply: What products do we make, and what steps does each one use? List them.; Which products share most of the steps? Put them in a grid and group them.; Which group has the most volume or matters most to the customer?; What do we call this family, and where does its flow start and end?; Who owns the family end to end?
+
++ product-family-matrix
+apply: What is the routing for each product? Collect from the floor, not only the system.; Draw a grid with the products down the side and the steps across the top.; Mark each step that a product uses.; Sort rows and columns so that marks cluster together. Which blocks appear?; Which blocks are families? Outline them.; What is the volume of each? Choose the family to start with.
+
++ continuous-flow
+apply: Which steps can be linked without a batch between them?; Are their cycle times close to takt? If not, which one needs balancing?; How many pieces move at a time? Agree on one or a small number.; How should the machines stand so that parts move directly?; What happens when one step has a problem? Agree the rule for stopping and for calling help.; How much WIP is between the steps? Watch it and act if it grows.
+
++ flow-production
+apply: What is the product family, and what steps does it use?; In what order should the steps be placed? Lay them out in the process order.; What is takt, and does each step fit it? Balance to takt.; What stops the flow today? Remove those stops.; Where can flow not be achieved? Put a pull system there.
+
++ process-village
+apply: What is the route of one product through the plant? Draw it.; How many moves does it make and how far does it travel?; Which products share the same route? Group them into families.; What cell could serve each family?; What is the lead time before and after? Compare.
+
++ e-kanban
+apply: Which parts and quantities will we run on e-kanban?; How will the signal be sent? Scan, button or system alert.; What are the limits in the system? Set the number of containers.; How does the supplier or delivery route respond?; How is status shown at the point of use?; Which signals were not answered? Review daily.
+
++ jit
+apply: What is takt?; What does the levelled schedule look like?; Where can parts move in continuous flow?; Where is pull needed between steps?; What stops us from making small batches? Reduce the changeover and the batch size.; What quality or equipment problems would stop the flow? Strengthen them first.
+
++ inventory-replenishment-systems
+apply: Which items do we have, and how do they differ in value and demand? Classify them.; Which method suits each class? For example two-bin, min-max or kanban.; What parameters does each method need? Set them with the formula.; Who is trained to use them?; What happens when the method does not work? Review it every few months.
+
++ fill-up-system
+apply: What is the stock level in the store, and what are the minimum and maximum? Mark them.; When do we check the level? Set the review time.; How much did the store lose since last time? Produce only that amount.; Which items ran short? Record it.; Is the level right? Review the numbers each month.
+
++ shipping-stock
+apply: What lanes do we need? One for each truck or destination.; How many orders go to each each day, and when do trucks arrive?; How big should each lane be? Size it from daily orders and the truck times.; Where are the limits marked?; How is the lane filled? By pull from the cell, not by push.; When do we review?
