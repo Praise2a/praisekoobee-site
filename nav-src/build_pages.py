@@ -26,7 +26,7 @@ FW = {
                '/frameworks/higher-sid/', 'H.I.G.H.E.R. S.I.D.'),
     'gframe': ('The G-Framework', 'Strategy execution',
                'Too many initiatives started and too few finished.',
-               'Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 sites.',
+               'Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 mills.',
                '/frameworks/g-framework/', 'The G-Framework'),
     'petrol': ('PETROL', 'Strategy execution',
                'An initiative that is technically sound and operationally impossible.',
@@ -340,7 +340,7 @@ def frameworks_page():
   <div class="pk-head"><h2>Practical applications</h2>
   <p class="lede">What is documented today, and what is not.</p></div>
   <ul class="pk-rows">
-    <li><div><span class="k">In production</span><h3>The G-Framework</h3></div><div><p>In production across 8 sites, applied in steel and tubular operations.</p></div><a class="pk-link" href="/frameworks/g-framework/">Open &rarr;</a></li>
+    <li><div><span class="k">In production</span><h3>The G-Framework</h3></div><div><p>In production across 8 mills, applied in steel and tubular operations.</p></div><a class="pk-link" href="/frameworks/g-framework/">Open &rarr;</a></li>
     <li><div><span class="k">Worked example</span><h3>DIFT Index</h3></div><div><p>DIFT has been validated on three weld lines. The worked example on the DIFT page uses synthetic data, so it does not reflect the real site; it shows how the method ranks downtime.</p></div><a class="pk-link" href="/frameworks/dift-index/">Open &rarr;</a></li>
     <li><div><span class="k">In progress</span><h3>PROFIT</h3></div><div><p>An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>.</p></div><a class="pk-link" href="/frameworks/profit/">Open &rarr;</a></li>
   </ul>
