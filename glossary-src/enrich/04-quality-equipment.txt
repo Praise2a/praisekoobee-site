@@ -1,0 +1,337 @@
++ built-in-quality
+detail: Built-in quality, or jikoutei kanketsu in the Toyota literature, is the principle that quality is made in the process and not checked in at the end. Each process is responsible for not passing on a defect. It is supported by standard work, error proofing, stop-and-fix rules such as andon, and fast feedback to the source. Inspection stays, but its purpose is to find where the process fails so that the process can be corrected.
+purpose: To prevent defects at the source and stop them moving on.
+how: Conditions that cause defects are controlled in the process, abnormalities are detected at once, and the process stops or the operator is alerted until corrected.
+when: In process design and daily production on lines where defects are costly.
+apply: Find the critical quality points; Define the standard for each; Add detection and error proofing; Define the stop and response rule; Feed defects back to their source; Verify with audits
+example: On a pump assembly line, an operator checks the seal seating before the next step, and a fixture does not let the housing close if the seal is missing.
+benefits: Fewer defects reaching customers and quick learning at the source.
+limits: Needs time for stops and a culture where stopping is supported.
+mistakes: Relying on a final inspector; Passing defects on to keep output; Treating error proofing as a replacement for process control
+rel: quality-at-source jidoka poka-yoke andon-response
+learn: jidoka
+ref: liker ohno
+
++ quality-at-source
+detail: Quality at the source means that the person or machine doing the work checks it and does not pass on a defect. The operator has the standard, the means to check, and the authority to stop. It moves the point of detection to the earliest possible step, which shortens the time between cause and discovery and makes the cause easier to find.
+purpose: To find and fix defects where and when they occur.
+how: Each station has a clear standard, a check against it, and a rule to stop and call for help on a failure.
+when: In any process where defects found later are more costly to fix.
+apply: Define good and not good at the station; Provide gauges or samples; Define the stop rule; Train; Audit; Record defects by cause
+example: A tube bender checks the bend angle with a go/no-go gauge after every part and holds the part if it fails.
+benefits: Faster detection and less sorting downstream.
+limits: Depends on operators having time, training and gauges, and on a no-blame response.
+mistakes: Giving the check but not the time; Punishing the report of a defect; Using unclear standards
+rel: built-in-quality self-inspection source-inspection poka-yoke
+learn: jidoka
+ref: shingo liker
+
++ source-inspection
+detail: In Shingo's scheme of inspection, source inspection checks the conditions that give rise to a defect, before the defect is made, and not the finished result. A fixture that checks part orientation before a machine runs, or a check of the settings after a changeover, are examples. It is used with error proofing to give feedback and action in time. It is one of three types he described, with self-inspection and successive inspection.
+purpose: To prevent defects by controlling their causes before work is done.
+how: The conditions that must be right, such as position, settings, material or tool, are checked, and work is stopped if they are not.
+when: Where the cause of defects is known and can be checked before the operation.
+apply: Identify the conditions that lead to defects; Define the check for each; Make the check automatic where possible; Stop the process on failure; Record
+example: Before a weld cycle starts, a sensor checks that the clamp has closed and the gas flow is present, and the cycle is blocked if not.
+benefits: Prevents the defect and does not only detect it.
+limits: Requires knowledge of the causes. Sensors need verification.
+mistakes: Checking the product and calling it source inspection; Leaving out the stop; Not verifying the check works
+rel: self-inspection successive-inspection poka-yoke quality-at-source
+learn: jidoka
+ref: shingo shingozqc
+
++ successive-inspection
+detail: In successive inspection, each process checks the work of the previous one as part of its own task, and sends defects back at once. It is one of Shingo's three types of inspection. It gives quick feedback, because the defect is found within one cycle of being made, though it is detection and not prevention. It works well in a cell or line where processes are close and the checks are simple.
+purpose: To find defects one step after they are made and return them quickly.
+how: The next operator checks defined features of the received part and returns or flags those that fail.
+when: Where self-inspection or source inspection is not yet possible and processes are close together.
+apply: Define the features to check; Provide gauges or samples; Define how defects are returned; Feed back to the source; Move toward self-inspection and source inspection
+example: In an assembly line each operator checks the label and torque marks from the previous station before adding a part.
+benefits: Quick feedback with little investment.
+limits: The defect is still made. Checks add time and can be skipped.
+mistakes: Letting defects pass on; Not telling the source; Making the check too long
+rel: self-inspection source-inspection quality-at-source poka-yoke
+learn: jidoka
+ref: shingo shingozqc
+
++ self-inspection
+detail: In self-inspection, the operator checks their own work immediately after doing it. It is the fastest feedback of the three types of inspection described by Shingo, though it depends on the person and so is more reliable when combined with error proofing. It requires clear standards and means of checking, such as gauges and limit samples, and a culture where reporting a defect is encouraged.
+purpose: To catch defects at once, by the person who can find the cause.
+how: After the operation, the operator checks defined features against the standard and acts on any failure.
+when: Where the operator can check and has time to do so.
+apply: Define the checks; Provide the means; Define the action on failure; Train; Audit the checks by sampling
+example: A machine operator measures a bore diameter on the first and then every tenth part and adjusts or stops on a drift.
+benefits: Fast and cheap feedback.
+limits: Subject to human error and pressure. Needs backup by audits or error proofing.
+mistakes: Not allowing time to check; No gauge; Treating failed checks as the operator's fault
+rel: successive-inspection source-inspection quality-at-source built-in-quality
+learn: jidoka
+ref: shingo shingozqc
+
++ defect-rate-analysis
+detail: Defect rate analysis measures the proportion of units that have defects over a period and breaks it down by type, location, shift, machine and cause. It is used to rank problems with a Pareto chart and to see changes after improvement. It can be expressed as a percentage, as parts per million, or as defects per unit, and the basis should be stated. A rate alone does not say how severe the defects are.
+purpose: To find where defects arise and whether they are falling.
+how: Defects are recorded with their type and place, the rate is calculated, and the data is sorted.
+when: In quality reviews and in the start of a problem solving effort.
+apply: Define defect and unit; Record by type and place; Calculate the rate; Draw a Pareto; Trend by period; Act on the top item
+formula: Defect rate = Defective units / Units inspected // Parts per million = Defect rate x 1,000,000
+worked: 18 defective in 12,000 inspected. // Rate = 18 / 12,000 = 0.0015 = 0.15 percent = 1,500 ppm.
+example: A paint line reports 1.5 percent defective panels, with runs and orange peel making up 70 percent.
+benefits: Gives a base to prioritise and track.
+limits: Depends on a stable definition and consistent inspection.
+mistakes: Changing the definition; Counting defects and defective units as the same; Ignoring severity
+rel: fpy pareto scrap-rate rework-rate
+ref: montgomery tague
+
++ scrap-rate
+detail: Scrap rate is the proportion of material or units that cannot be reworked or sold and are discarded. It can be calculated by units, weight or cost. Cost is the most useful for priorities, since a scrapped finished item is worth more than a scrapped blank. The measure should be tied to the cause, such as process, material or handling.
+purpose: To measure the loss from unusable output.
+how: Scrapped quantity is divided by total quantity started or produced in the same period.
+when: In quality, cost and yield reviews.
+apply: Define the base; Record scrap with reason code; Calculate by units and cost; Rank causes; Act on the largest
+formula: Scrap rate = Scrapped quantity / Total quantity started x 100
+worked: 36 scrapped of 4,800 started. // Rate = 36 / 4,800 x 100 = 0.75 percent.
+example: A casting line scraps 36 castings out of 4,800 poured, mainly for porosity.
+benefits: Direct link to cost and a clear target.
+limits: A low rate may hide a high rework rate. Needs a stable base.
+mistakes: Using different bases month to month; Not recording reasons; Ignoring material scrap such as trim
+rel: rework-rate fpy defect-rate-analysis cost-of-poor-quality
+ref: montgomery
+
++ rework-rate
+detail: Rework rate is the share of units that need extra work to meet the standard after the first pass. Rework is waste, since it adds cost and time without adding value, and it often hides behind output figures because the unit is eventually shipped. Tracking it by cause shows where first-pass quality fails, and it is the counterpart of first-pass yield.
+purpose: To show the work done twice.
+how: Units sent for rework are divided by units produced, and recorded with cause and time spent.
+when: In quality reviews and for finding hidden capacity loss.
+apply: Define rework; Record units and labour hours; Calculate the rate; Rank by cause; Act on top causes
+formula: Rework rate = Units reworked / Units produced x 100
+worked: 240 of 4,000 units reworked, 0.25 h each. // Rate = 6 percent. Rework labour = 240 x 0.25 = 60 h.
+example: A welding line reworks 6 percent of fittings for porosity, costing 60 labour hours in the month.
+benefits: Makes hidden cost visible.
+limits: Needs rework to be recorded honestly. Does not show severity.
+mistakes: Letting rework go unrecorded; Counting only scrap; Treating rework as normal
+rel: fpy scrap-rate cost-of-poor-quality defect-rate-analysis
+ref: montgomery
+
++ root-cause-analysis
+detail: Root cause analysis is any structured approach to finding why a problem occurred so that the cause can be removed and not just the symptom. It includes the five whys, fishbone diagrams, fault tree analysis and data analysis. A root cause is one that, if removed, prevents recurrence, and which can be acted on. The cause should be checked by testing, and more than one cause may be present.
+purpose: To prevent recurrence by acting on the cause.
+how: The problem is stated precisely, facts are collected, causes are traced and tested, and countermeasures are chosen for the verified cause.
+when: When a problem recurs or its cost justifies study.
+apply: Define the problem; Collect facts at the place; Trace causes; Verify with evidence or test; Choose countermeasures; Check results
+example: Seal leaks on a pump line traced to a burr on a machined groove from a worn tool, with a tool-life rule as the countermeasure.
+benefits: Prevents repeat problems.
+limits: Takes time and skill. The root cause may be found to lie outside the team's control.
+mistakes: Stopping at an operator error; Accepting the first plausible cause; Not verifying
+rel: five-whys fishbone a3-problem-solving root-cause-verification
+ref: tague liker
+
++ quality-control-circles
+detail: A QC circle is a small group of workers from the same workplace who meet voluntarily and regularly to study and solve quality and related problems in their own work. The movement began in Japan, supported by the Union of Japanese Scientists and Engineers from 1962, and Kaoru Ishikawa was a leading promoter. Circles use the basic quality tools and present results to management. The voluntary aspect is part of the idea, though practice differs between companies.
+purpose: To involve workers in improving their own process.
+how: The circle chooses a theme, collects data, finds causes, tests changes and presents results with a leader and support from a facilitator.
+when: In organisations that want a structured way for workers to improve their areas.
+apply: Form the circle and train in the basic tools; Choose a theme; Set a target; Analyse; Implement; Standardise; Present
+example: A circle in a packaging plant cuts film jams by changing a guide roller, supported by the maintenance team.
+benefits: Local knowledge applied to local problems, and development of people.
+limits: Needs time and management support. Circles can fade if ideas are not acted on.
+mistakes: Making participation mandatory without support; Not giving time; Ignoring the results
+rel: kaizen-events daily-kaizen employee-suggestion-systems pareto
+ref: ishikawa imai
+
++ process-control-plans
+detail: A control plan documents what is controlled in a process to keep product quality stable. For each step it lists the characteristic, the specification, the method of measurement, the sample size and frequency, the control method and the reaction plan if the result is out of limits. It is a standard output of the advanced product quality planning approach used in automotive, and is linked to the process flow and FMEA.
+purpose: To define how each critical characteristic is kept under control.
+how: The characteristics from the design and the failure analysis are listed with their controls and reaction plans.
+when: At launch of a new process and when it changes.
+apply: List process steps; List characteristics and specifications; Define measurement and frequency; Define the reaction plan; Review with operators; Update after changes or problems
+example: For a flange machining step, the plan shows bore diameter measured with an air gauge on every 10th part, with the part and the previous 10 held if out of limit.
+benefits: Clear, shared control rules and reaction to deviation.
+limits: A plan that is not followed or updated has no effect.
+mistakes: Copying the plan for a similar part without review; No reaction plan; Not involving operators
+rel: error-proofing-verification sops fmea built-in-quality
+ref: montgomery
+
++ error-proofing-verification
+detail: Error-proofing devices fail like any equipment, so they must be checked. Verification means testing each device with a known bad condition at set intervals, to confirm that it detects the error and blocks or alerts. It is common to use a master or limit sample and a check sheet. Without it, a bypassed or failed device can go unnoticed for a long time.
+purpose: To make sure error-proofing devices still work.
+how: A known defect, or a simulated condition, is presented to the device and the result is recorded.
+when: At the start of shifts or at set intervals, and after any change or repair.
+apply: List the devices; Make a test sample for each; Set the frequency; Record the check; Define the action if a device fails; Audit
+example: At the start of each shift, an operator passes a part with a missing hole through a vision check, which must reject it.
+benefits: Keeps protection reliable.
+limits: Adds time. Samples can be mishandled.
+mistakes: Not testing; Using a sample that no longer represents the defect; Letting bypasses become common
+rel: poka-yoke automatic-line-stop process-control-plans source-inspection
+learn: jidoka
+ref: shingo
+
++ fixed-position-stop-system
+detail: In a fixed-position stop system, when an operator pulls the andon, the line does not stop at once but continues to a fixed point, usually the end of the station, where it stops if the problem is not solved. The leader answers the call and tries to fix the problem within the time left. It is a Toyota practice described by Jeffrey Liker. It gives the leader a short time to respond without stopping the line, and ensures the stop happens in the right place if needed.
+purpose: To give a chance to fix a problem without stopping the line, while making sure the line does stop if needed.
+how: The cord pull lights the andon. If the problem is not cleared before the fixed position, the line stops.
+when: On moving assembly lines with andon.
+apply: Define the stop position; Set the response time; Train operators and leaders; Record each call; Review causes
+example: An operator pulls the cord at 20 seconds into a 60-second cycle. The leader fixes it in 25 seconds and the line does not stop. If not, it stops at the 60-second point.
+benefits: Fewer stops from quick fixes, and a defined stop point.
+limits: Needs a good response time and an easy-to-reach cord.
+mistakes: Making the stop position too late; Discouraging pulls; Not recording the calls
+rel: andon-response automatic-line-stop andon jidoka
+learn: jidoka
+play: andon
+ref: liker
+
++ design-in-quality
+detail: Design-in quality means that quality is made part of the design of the product and the process before production, so that production does not depend on inspection. It uses methods such as failure mode and effects analysis, design for manufacturing, tolerance study and trials on the real process. Most of the cost of quality is set at design, so changes there have the most effect.
+purpose: To prevent defects by design.
+how: Failure modes are listed and ranked early, designs are changed to remove them, and the process is proven before launch.
+when: In product and process development.
+apply: Define critical characteristics; Analyse failure modes; Design out or add error proofing; Prove the process; Hand over to production with control plans
+example: A pump housing is changed to have a locating feature that prevents it being assembled in the wrong position.
+benefits: Removes whole classes of defects.
+limits: Needs early involvement of manufacturing and time in development.
+mistakes: Passing the design problem to production; Skipping process proving; Not feeding back field data
+rel: lppd process-control-plans poka-yoke target-costing
+ref: ward liker2
+
++ planned-maintenance
+detail: Planned maintenance, a pillar of Total Productive Maintenance, is the scheduling of maintenance based on time, usage or condition to prevent failures. It includes inspection, lubrication, part replacement and overhaul. In TPM, operators carry out basic care through autonomous maintenance, and the maintenance department concentrates on planned and specialist work. It should be balanced with analysis of the failures that still occur.
+purpose: To reduce unplanned failures and keep equipment in working condition.
+how: Tasks and intervals are defined from the manufacturer's advice and failure history, scheduled in maintenance windows and recorded.
+when: For equipment where failure causes loss or risk.
+apply: List equipment by criticality; Define tasks and intervals; Schedule in planned windows; Order parts in advance; Record and review failures; Adjust intervals
+example: A caster's cooling pumps are overhauled every 4,000 hours during the planned shutdown, replacing seals before they fail.
+benefits: Fewer unplanned stops and more predictable cost.
+limits: Too frequent tasks waste effort and can introduce faults. Not every failure is time based.
+mistakes: Fixed intervals never reviewed; Skipping maintenance for output; Not recording findings
+rel: autonomous-maintenance tpm predictive-maintenance breakdown-analysis mtbf
+learn: oee
+ref: nakajima
+
++ focused-improvement
+detail: Focused improvement, or kobetsu kaizen, is a TPM pillar in which a cross-functional team attacks a specific loss on a specific piece of equipment, for example minor stops on a filler. The loss is measured, analysed to cause, and removed, and the result is standardised. It is the part of TPM that most closely matches OEE improvement, since it works on the six big losses.
+purpose: To remove the largest equipment losses by project.
+how: A team picks a loss from the OEE data, studies it, proposes and tests countermeasures and standardises.
+when: When OEE data show a large loss on a key machine.
+apply: Choose the equipment and loss; Set a target; Analyse causes; Test countermeasures; Standardise; Track OEE
+example: A team cuts minor stops on a labeller by redesigning a guide, lifting performance from 85 to 91 percent.
+benefits: Targeted gains and learning.
+limits: Needs time from operators, maintenance and engineering.
+mistakes: Choosing losses from opinion and not data; Not standardising; Declaring success without remeasuring
+rel: six-big-losses oee tpm breakdown-analysis
+learn: oee
+ref: nakajima
+
++ early-equipment-management
+detail: Early equipment management, a TPM pillar, uses what has been learned from operating and maintaining existing equipment to design new equipment so that it is easy to operate and maintain, and reaches stable running quickly. It looks to reduce the time to stable production after installation. Maintenance prevention design is closely related.
+purpose: To reach stable running of new equipment fast, and with low maintenance.
+how: Lessons from the operating history are fed into specifications, and commissioning is done with defined targets.
+when: When specifying and installing new equipment.
+apply: Collect the lessons from existing equipment; Write them into the specification; Review the design with operators and maintenance; Commission with targets; Record the start-up problems
+example: A new filler is specified with quick-release guards and a lubrication point at floor level, based on faults on the old machine.
+benefits: Faster start-up and lower life cost.
+limits: Depends on the lessons being recorded and shared.
+mistakes: Specifying on price alone; Not involving operators; Not recording lessons
+rel: tpm planned-maintenance 3p design-for-flow
+learn: oee
+ref: nakajima
+
++ ooe
+detail: Overall Operations Effectiveness is fully productive time divided by operations time, where operations time is the calendar time minus time when the plant is not scheduled, such as closures. It shows how well the plant uses the time it is open and is a way to separate the effect of planning decisions on closed time from the losses in running time.
+purpose: To measure effectiveness over all the time the operation is open.
+how: Fully productive time is divided by operations time.
+when: When comparing across plants with different operating patterns.
+apply: Define operations time; Calculate fully productive time; Divide; Compare with OEE and TEEP
+formula: OOE = Fully productive time / Operations time
+worked: Caster week: operations time 144 h, fully productive time 97.6 h. // OOE = 97.6 / 144 = 67.8 percent.
+example: Same caster week as in the Lean Sensei OEE, OOE and TEEP chapter, giving 67.8 percent.
+benefits: Includes the loss from unscheduled time inside the operating period.
+limits: Needs a clear definition of operations time.
+mistakes: Mixing it with OEE; Not stating the time basis
+rel: oee teep six-big-losses
+learn: oee
+ref: iso22400 nakajima
+
++ teep
+detail: Total Effective Equipment Performance is fully productive time divided by calendar time, 24 hours a day for every day. It shows how much of the total time available the equipment is making good product at the ideal rate, and so how much capacity is open before buying more equipment. A low TEEP with high OEE means the equipment is idle by scheduling.
+purpose: To show the use of all possible time.
+how: Fully productive time is divided by calendar time for the same equipment and period.
+when: When judging whether more capacity is needed.
+apply: Use the calendar hours; Take the fully productive time; Divide; Compare with OEE; Look for scheduling and demand reasons for the difference
+formula: TEEP = Fully productive time / Calendar time
+worked: Calendar 168 h, fully productive 97.6 h. // TEEP = 97.6 / 168 = 58.1 percent.
+example: The same caster week gives OEE 76.3, OOE 67.8 and TEEP 58.1 percent.
+benefits: Shows the full capacity available.
+limits: Low values can be the right plan when demand is low.
+mistakes: Using it as a target for every machine; Mixing with OEE
+rel: oee ooe six-big-losses capacity-utilization
+learn: oee
+ref: iso22400 nakajima
+
++ six-big-losses
+detail: Seiichi Nakajima defined six major equipment losses in TPM: breakdowns, setup and adjustment, idling and minor stops, reduced speed, process defects, and reduced yield from start-up. The first two cause availability loss, the next two performance loss, and the last two quality loss. They give the structure of OEE and a checklist for improvement work.
+purpose: To classify why equipment loses time, speed and quality.
+how: Every loss event is recorded under one of the six, and the time or output lost is totalled.
+when: In OEE analysis and focused improvement.
+apply: Define the six losses for the equipment; Record loss events; Total by loss; Rank; Act on the largest
+example: A filler's week has breakdowns 4 h, changeover 6 h, minor stops 3 h, speed loss 5 h, rejects 2 h and start-up scrap 1 h.
+benefits: Standard grouping of loss that supports ranking.
+limits: Categories overlap at the edges and must be defined.
+mistakes: Combining minor stops with breakdowns; Not recording small stops; Mixing the types
+rel: oee focused-improvement breakdown-analysis downtime
+learn: oee
+ref: nakajima
+
++ breakdown-analysis
+detail: Breakdown analysis records each equipment failure with its time, duration, part and cause, so that the frequency and cost of failure can be ranked and the causes removed. Pareto and the five whys are used to select and study. The target is to remove the cause and not only to speed up repair. The data also feeds MTBF and MTTR.
+purpose: To reduce repeat failures.
+how: Failures are logged with a standard code, then ranked by time or count, and the largest studied.
+when: Where unplanned stops are a large loss.
+apply: Log every stop; Code the cause; Rank by lost time; Study the top item; Find the cause; Implement and check
+example: A month of logs on a rolling mill shows drive bearing failures as 38 percent of lost time, leading to a lubrication change.
+benefits: Targets effort at the largest losses.
+limits: Needs honest logging.
+mistakes: Logging only long stops; Using vague codes; Fixing without finding cause
+rel: mtbf mttr six-big-losses pareto five-whys
+learn: oee
+ref: nakajima tague
+
++ equipment-condition-monitoring
+detail: Condition monitoring measures the state of equipment, such as vibration, temperature, oil condition and current, either by regular rounds or by sensors. The readings are compared with limits or trends to find a developing fault before failure. It is the data base for predictive maintenance, and it also helps operators notice abnormal conditions on routine rounds.
+purpose: To detect deterioration before it causes a failure.
+how: Measurements are taken at set points and intervals, compared with limits and trended.
+when: For critical equipment where a fault gives a measurable signal.
+apply: Choose critical equipment; Choose the signals; Set baselines and limits; Set the interval; Record and trend; Define the action on alarm
+example: Vibration on a fan bearing is read weekly, and a rise above the alarm level leads to a bearing change in the next stop.
+benefits: Earlier warning and fewer surprise failures.
+limits: Not every failure gives a signal. Needs good baselines.
+mistakes: Collecting data no one reviews; Alarm limits set by guess; Ignoring trends
+rel: predictive-maintenance planned-maintenance mtbf maintenance-visual-management
+ref: nakajima
+
++ predictive-maintenance
+detail: Predictive maintenance bases maintenance on the measured condition of equipment and an estimate of when it will reach a limit, and not on a fixed calendar. It uses condition monitoring data and in some cases analytics. It reduces unneeded work and catches faults between scheduled tasks, but it needs good data, a defined failure signal and the organisation to act on a warning in time.
+purpose: To do maintenance when needed and before failure.
+how: Condition data is trended, a threshold or model gives an alert, and the work is scheduled in the next opportunity.
+when: For equipment where failure is costly and gives a measurable warning.
+apply: Choose equipment; Choose the signal; Set thresholds from history; Define the response; Review hits and misses
+example: A thermographic check of electrical cabinets each quarter finds a hot connection, repaired in the weekend stop.
+benefits: Less unplanned downtime and fewer unnecessary tasks.
+limits: Cost of sensors and skill. False alarms or missed faults.
+mistakes: Installing sensors without a response plan; Trusting a model without checking
+rel: planned-maintenance equipment-condition-monitoring mtbf breakdown-analysis
+ref: nakajima
+
++ maintenance-visual-management
+detail: Maintenance visual management makes the condition and care of equipment visible at the equipment: gauge ranges marked in green and red, lubrication points colour-coded, filter change dates, and tags for abnormalities found by operators. It supports autonomous maintenance, because an operator can see at a glance what is normal and what is not.
+purpose: To make normal and abnormal equipment condition obvious.
+how: Limits and conditions are marked on equipment and a tag system records and tracks abnormalities.
+when: In TPM and autonomous maintenance.
+apply: Mark gauge ranges; Colour code lubrication points and oil types; Mark flow direction and valve positions; Tag abnormalities; Track tags to closure
+example: Hydraulic pressure gauges on a press have green and red zones, and a red tag marks a leaking fitting until it is repaired.
+benefits: Quick detection by operators and consistent care.
+limits: Marks must be kept current.
+mistakes: Marking without training; Leaving tags open; Wrong ranges
+rel: visual-management autonomous-maintenance planned-maintenance 5s
+learn: 5s
+ref: nakajima hirano
