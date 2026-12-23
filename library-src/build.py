@@ -9,7 +9,7 @@ CATS={
  'audits-and-checklists':('Audits and Checklists','Scored audit sheets and checklists you can take into an area, with space for evidence and follow-up actions.'),
 }
 TEMPLATES=[
- dict(cat='audits-and-checklists',slug='5s-audit-workbook',title='5S Audit Workbook',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='21 KB',
+ dict(cat='audits-and-checklists',slug='5s-audit-workbook',tag='Template',sub='Excel workbook · for one work area',spec='Excel workbook, 25 questions, scoring by pillar, action log and score history',title='5S Audit Workbook',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='21 KB',
   desc='A 25-question 5S audit for one work area, with scoring by pillar, a findings log with owners and dates, and a score history.',
   inside=[('Audit','25 questions, five for each of Sort, Set in Order, Shine, Standardize and Sustain. Score 0 to 4, mark a question not applicable with a reason, and record the evidence you saw. Scores of 2 or lower turn red.'),
           ('Summary','Points, applicable maximum and percentage for each pillar and overall, the weakest and strongest pillar, a count of unanswered questions and a bar chart.'),
@@ -26,6 +26,8 @@ TEMPLATES=[
   links=[('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/'),('5S Workplace Transformation game','/lean-games/5s-workplace/'),('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging')],
   preview=True),
 ]
+
+COVER='''<svg class="lt-cover" viewBox="0 0 300 400" role="img" aria-label="Cover of the 5S Audit Workbook: a dark sheet with five rising bars labelled Sort, Set in Order, Shine, Standardize, Sustain"><rect width="300" height="400" fill="#131110"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#C9A961" stroke-opacity=".45"/><text x="34" y="52" font-family="IBM Plex Sans,Arial,sans-serif" font-size="9" letter-spacing="2.6" fill="#C9A961">PRAISE KOOBEE &#183; TEMPLATE</text><line x1="34" y1="66" x2="64" y2="66" stroke="#C9A961"/><text x="34" y="112" font-family="Cormorant Garamond,Georgia,serif" font-size="38" fill="#EFEBE4">5S Audit</text><text x="34" y="152" font-family="Cormorant Garamond,Georgia,serif" font-size="38" font-style="italic" fill="#C9A961">Workbook</text><text x="34" y="182" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">25 questions, scored 0 to 4,</text><text x="34" y="198" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10.5" fill="#B5ADA3">with findings log and history.</text><g fill="#C9A961"><rect x="40" y="318" width="34" height="14" opacity=".35"/><rect x="82" y="302" width="34" height="30" opacity=".5"/><rect x="124" y="286" width="34" height="46" opacity=".65"/><rect x="166" y="270" width="34" height="62" opacity=".8"/><rect x="208" y="254" width="34" height="78"/></g><g font-family="IBM Plex Sans,Arial,sans-serif" font-size="7.5" fill="#B5ADA3" text-anchor="middle"><text x="57" y="346">Sort</text><text x="99" y="346">Set in Order</text><text x="141" y="346">Shine</text><text x="183" y="346">Standardize</text><text x="225" y="346">Sustain</text></g><text x="34" y="372" font-family="IBM Plex Sans,Arial,sans-serif" font-size="8" letter-spacing="1.8" fill="#8A8278">EXCEL WORKBOOK</text></svg>'''
 
 QA=[
  ('5S and Visual Management',[
@@ -114,8 +116,20 @@ CSS='''<style>
 .lt-card p{font-size:.92rem;color:var(--muted);line-height:1.55}
 .lt-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
 .lt-foot span{color:var(--muted)}.lt-foot b{color:var(--accent);font-weight:500}
-.lt-item{border:1px solid var(--line);background:var(--panel);padding:28px 30px;margin:0 0 24px;scroll-margin-top:90px}
-.lt-item h2{font-size:2rem;margin-bottom:6px}
+.lt-item{padding:0;border:0;background:none}
+.lt-prod{max-width:520px;border:1px solid #2E2A27;border-radius:14px;overflow:hidden;background:var(--panel);margin-bottom:34px}
+.lt-shelf{display:flex;justify-content:center;padding:38px 20px 30px;background:linear-gradient(180deg,#EFE8DC,#E3D9C9)}
+.lt-cover{width:min(210px,56%);height:auto;box-shadow:0 14px 28px rgba(0,0,0,.35),0 0 0 2px rgba(255,252,247,.85)}
+.lt-pbody{padding:26px 28px 28px;background:#1B1917;color:#CFC8BE}.lt-pbody h2{color:#EFEBE4!important}.lt-pbody .lt-tag,.lt-pbody .lt-sub,.lt-pbody .lt-look{color:#C9A961!important}.lt-pbody .lt-tag{border-color:#C9A961}
+.lt-pbody .lt-dl{background:#C9A961;color:#17120A}.lt-tag{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:5px 10px;margin-bottom:14px}
+.lt-pbody h2{font-size:1.9rem;margin:0}
+.lt-sub{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:4px 0 14px}
+.lt-desc{font-size:.95rem;color:#CFC8BE;margin-bottom:16px}
+.lt-spec{font-size:.8rem;color:#CFC8BE;background:#131110;border:1px solid #2E2A27;padding:11px 14px;margin-bottom:18px}
+.lt-look{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #2E2A27}
+.lt-dl{display:block;text-align:center;margin:0}
+.lt-pbody .lt-dl{border-radius:999px;padding:15px 22px}
+.lt-item{scroll-margin-top:90px}
 .lt-fmt{display:inline-block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;margin-bottom:14px}
 .lt-item .lead{color:var(--t2);max-width:68ch;margin-bottom:18px}
 .lt-dl{display:inline-block;background:var(--accent);color:#17120A;text-decoration:none;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:13px 22px;margin:0 14px 18px 0}
@@ -195,11 +209,11 @@ def main():
                 spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
                 rows=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p),E(q)) for i,(p,qs) in enumerate(m.AUDIT) for j,q in enumerate(qs))
                 prev='<details class="lt-prev"><summary>Preview the 25 questions</summary><table><thead><tr><th>Q</th><th>Pillar</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rows
-            b+=('<section class="lt-item" id="%s"><span class="lt-fmt">%s &middot; %s</span><h2>%s</h2><p class="lead">%s</p>'
-                '<a class="lt-dl" href="/library/templates/files/%s" download>Download the template</a>%s'
-                '<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
+            b+=('<section class="lt-item" id="%s"><div class="lt-prod"><div class="lt-shelf">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><h2>%s</h2><p class="lt-sub">%s</p><p class="lt-desc">%s</p><p class="lt-spec">%s</p>'
+                '<a class="lt-look" href="#%s-in">See what&#8217;s inside &rarr;</a><a class="lt-dl" href="/library/templates/files/%s" download>Download &middot; Free</a></div></div>'
+                '<div id="%s-in" style="scroll-margin-top:90px">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
                 '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div>'
-                '<div class="lt-links">%s</div></section>\n')%(t['slug'],E(t['fmt']),t['size'],E(t['title']),E(t['desc']),t['file'],prev,inside,use,notes,links)
+                '<div class="lt-links">%s</div></div></section>\n')%(t['slug'],COVER,E(t['tag']),E(t['title']),E(t['sub']),E(t['desc']),E(t['spec']),t['slug'],t['file'],t['slug'],prev,inside,use,notes,links)
         b+='<p class="lt-note">No sign-up is needed to download.</p></div></article>\n'
         w('/library/templates/%s/index.html'%k,page(head,foot,script,'library-templates',name+' | Templates',desc,'https://praisekoobee.com/library/templates/%s/'%k,[('Praise Koobee','https://praisekoobee.com/'),('Templates','https://praisekoobee.com/library/templates/'),(name,'https://praisekoobee.com/library/templates/%s/'%k)],b))
     # Q&A
