@@ -156,6 +156,7 @@ function renderTerm(id){
     var rec=lget(KEY_R).filter(function(x){return x!==c.id}); rec.unshift(c.id); lset(KEY_R,rec.slice(0,8));
     var back=''; try{back=sessionStorage.getItem('pk-gl-last')||''}catch(e){} back=back||'#/';
     var h='<article class="gl-term"><p><a class="gl-btn" href="'+esc(back)+'" id="gl-back">&larr; Back to results</a></p>';
+    var hasFig=(LD.figs||[]).indexOf(c.id)>-1; if(hasFig) h+='<figure class="gl-fig" id="gl-fig"></figure>';
     h+='<span class="status-label"><i></i>'+esc(c.cls)+' &middot; Category '+c.cat+'</span><h1>'+esc(c.n)+'</h1>';
     var alt=(c.alt||[]).filter(function(x){return norm(x.replace(/\([^)]*\)/g,''))!==norm(c.n.replace(/\([^)]*\)/g,''))}).join(', '); if(alt) h+='<p class="gl-note">Also called: '+esc(alt)+'</p>';
     h+='<div class="gl-meta"><a class="gl-chip" href="'+href({cat:c.cat,v:'az'})+'">'+esc(CAT[c.cat][1])+'</a>'+(c.sec||[]).map(function(i){return '<a class="gl-chip" href="'+href({cat:i,v:'az'})+'">'+esc(CAT[i][1])+'</a>'}).join('')+'<span class="gl-chip">Catalog '+c.nums.map(function(n){return '#'+n}).join(', ')+'</span></div>';
@@ -189,6 +190,8 @@ function renderTerm(id){
     $('#gl-link').addEventListener('click',function(){ copy(location.href,'Link copied') });
     $('#gl-print').addEventListener('click',function(){ window.print() });
     $('#gl-save').addEventListener('click',function(){ var on=toggleSave(c.id); this.setAttribute('aria-pressed',on); this.textContent=on?'\u2605 Saved':'\u2606 Save'; toast(on?'Saved':'Removed from saved') });
+    if(hasFig){ var putFig=function(){ var f=LD.fig&&LD.fig[c.id], el=$('#gl-fig'); if(f&&el) el.innerHTML=f.svg+'<figcaption>'+esc(f.cap)+'</figcaption>'; else if(el) el.remove(); };
+      if(LD.fig) putFig(); else { var sc=document.createElement('script'); sc.src=LD.base+'ld-fig.js?v='+LD.ver; sc.onload=putFig; sc.onerror=function(){var el=$('#gl-fig'); if(el) el.remove()}; document.head.appendChild(sc); } }
     var hd=$('.gl-term h1'); hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true});
   });
 }

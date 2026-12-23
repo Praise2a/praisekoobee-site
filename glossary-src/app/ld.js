@@ -115,7 +115,7 @@ function renderList(s){
           n++;
           var star=saved.indexOf(c.id)>-1;
           var matched=''; if(searching){ var low=norm(s.q); for(var i=1;i<c._names.length;i++){ if(norm(c._names[i]).indexOf(low)>-1){matched='<span class="m"> also known as '+esc(c._names[i])+'</span>';break} } }
-          h+='<li class="gl-row"><div class="t"><a class="n" href="#/term/'+c.id+'">'+esc(c.n)+'</a>'+(c.jp?'<span class="jp">'+esc(c.jp.split('|')[0].trim()+(c.jp.split('|')[1]?' ('+c.jp.split('|')[1].trim()+')':''))+'</span>':'')+'<span class="k">'+esc(c.cls)+' &middot; '+esc(CAT[c.cat][1])+'</span><button class="gl-star" type="button" data-star="'+c.id+'" aria-pressed="'+star+'" aria-label="'+(star?'Remove bookmark: ':'Bookmark ')+esc(c.n)+'">'+(star?'\u2605':'\u2606')+'</button></div><div class="s">'+esc(c.short)+'</div>'+matched+'</li>';
+          h+='<li class="gl-row"><div class="t"><a class="n" href="#/term/'+c.id+'">'+esc(c.n)+'</a>'+(c.jp?'<span class="jp">'+esc(c.jp.split('|')[0].trim()+(c.jp.split('|')[1]&&/[^\x00-\x7f]/.test(c.jp.split('|')[0])?' ('+c.jp.split('|')[1].trim()+')':''))+'</span>':'')+'<span class="k">'+esc(c.cls)+' &middot; '+esc(CAT[c.cat][1])+'</span><button class="gl-star" type="button" data-star="'+c.id+'" aria-pressed="'+star+'" aria-label="'+(star?'Remove bookmark: ':'Bookmark ')+esc(c.n)+'">'+(star?'\u2605':'\u2606')+'</button></div><div class="s">'+esc(c.short)+'</div>'+matched+'</li>';
         }
       });
       h+='</ul>';
@@ -146,6 +146,7 @@ function loadDetail(c,cb){
   var s=document.createElement('script'); s.src=LD.base+'ld-d'+(c.cat<10?'0':'')+c.cat+'.js?v='+LD.ver; s.onload=cb; s.onerror=function(){ app.innerHTML='<div class="gl-empty" role="alert">The full entry could not be loaded. Check your connection and <a href="">reload</a>.</div>' }; document.head.appendChild(s);
 }
 function renderTerm(id){
+  if(LD.redir&&LD.redir[id]){ location.replace('#/term/'+LD.redir[id]); return; }
   var c=BYID[id];
   if(!c){ app.innerHTML='<div class="gl-empty" role="status"><b>That term is not in the glossary.</b><p><a class="gl-btn" href="#/">Back to the A to Z index</a></p></div>'; return }
   document.title=c.n+' | Lean Glossary | Praise Koobee';
@@ -155,13 +156,14 @@ function renderTerm(id){
     var rec=lget(KEY_R).filter(function(x){return x!==c.id}); rec.unshift(c.id); lset(KEY_R,rec.slice(0,8));
     var back=''; try{back=sessionStorage.getItem('pk-gl-last')||''}catch(e){} back=back||'#/';
     var h='<article class="gl-term"><p><a class="gl-btn" href="'+esc(back)+'" id="gl-back">&larr; Back to results</a></p>';
+    var hasFig=(LD.figs||[]).indexOf(c.id)>-1; if(hasFig) h+='<figure class="gl-fig" id="gl-fig"></figure>';
     h+='<span class="status-label"><i></i>'+esc(c.cls)+' &middot; Category '+c.cat+'</span><h1>'+esc(c.n)+'</h1>';
     var alt=(c.alt||[]).filter(function(x){return norm(x.replace(/\([^)]*\)/g,''))!==norm(c.n.replace(/\([^)]*\)/g,''))}).join(', '); if(alt) h+='<p class="gl-note">Also called: '+esc(alt)+'</p>';
     h+='<div class="gl-meta"><a class="gl-chip" href="'+href({cat:c.cat,v:'az'})+'">'+esc(CAT[c.cat][1])+'</a>'+(c.sec||[]).map(function(i){return '<a class="gl-chip" href="'+href({cat:i,v:'az'})+'">'+esc(CAT[i][1])+'</a>'}).join('')+'<span class="gl-chip">Catalog '+c.nums.map(function(n){return '#'+n}).join(', ')+'</span></div>';
     h+='<div class="gl-def" id="gl-short">'+esc(c.short)+'</div>';
     if(d.brief) h+='<p class="gl-note"><b>Short reference entry.</b> This term has a concise write-up. A fuller explanation is planned.</p>';
     h+='<div class="gl-acts"><button class="gl-btn" type="button" id="gl-copy">Copy definition</button><button class="gl-btn" type="button" id="gl-save" aria-pressed="'+saved+'">'+(saved?'\u2605 Saved':'\u2606 Save')+'</button><button class="gl-btn" type="button" id="gl-link">Copy link</button><button class="gl-btn" type="button" id="gl-print">Print</button></div>';
-    if(c.jp){ var j=c.jp.split('|').map(function(x){return x.trim()}); h+=sec('Japanese term','<div class="gl-jp"><b lang="ja">'+esc(j[0])+'</b> '+(j[1]?esc(j[1]):'')+(j[2]?' &mdash; '+esc(j[2]):'')+'</div>'); }
+    if(c.jp){ var j=c.jp.split('|').map(function(x){return x.trim()}); var ja=/[^\x00-\x7f]/.test(j[0]); h+=sec('Japanese term','<div class="gl-jp">'+(ja?'<b lang="ja">'+esc(j[0])+'</b> '+(j[1]?esc(j[1]):'')+(j[2]?' &mdash; '+esc(j[2]):''):'<b>'+esc(j[0])+'</b>'+(j[1]?' &mdash; '+esc(j[1]):'')+' <span class="gl-nokanji">(romanised; script not independently verified)</span>')+'</div>'); }
     h+=sec('Explanation',para(d.detail));
     h+=sec('Purpose',para(d.purpose));
     h+=sec('How it works',para(d.how));
@@ -188,6 +190,8 @@ function renderTerm(id){
     $('#gl-link').addEventListener('click',function(){ copy(location.href,'Link copied') });
     $('#gl-print').addEventListener('click',function(){ window.print() });
     $('#gl-save').addEventListener('click',function(){ var on=toggleSave(c.id); this.setAttribute('aria-pressed',on); this.textContent=on?'\u2605 Saved':'\u2606 Save'; toast(on?'Saved':'Removed from saved') });
+    if(hasFig){ var putFig=function(){ var f=LD.fig&&LD.fig[c.id], el=$('#gl-fig'); if(f&&el) el.innerHTML=f.svg+'<figcaption>'+esc(f.cap)+'</figcaption>'; else if(el) el.remove(); };
+      if(LD.fig) putFig(); else { var sc=document.createElement('script'); sc.src=LD.base+'ld-fig.js?v='+LD.ver; sc.onload=putFig; sc.onerror=function(){var el=$('#gl-fig'); if(el) el.remove()}; document.head.appendChild(sc); } }
     var hd=$('.gl-term h1'); hd.setAttribute('tabindex','-1'); hd.focus({preventScroll:true});
   });
 }

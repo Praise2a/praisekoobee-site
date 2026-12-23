@@ -71,21 +71,22 @@ def main():
         if c.get('worked'): d['worked']=c['worked'].replace(' // ','\n')
         if c.get('note'): d['note']=c['note']
         d['refs']=[refobj(k) for k in c.get('ref','').split()]
-        if any(len(c.get(k,''))<m for k,m in [('detail',120),('purpose',50),('how',50),('example',80),('benefits',40),('limits',40)]): d['brief']=True
+        if len(c.get('detail',''))<200 or len(c.get('benefits',''))+len(c.get('limits',''))<50 or len(c.get('example',''))<60 or len(c.get('how',''))<40 or len(c.get('purpose',''))<30 or not c.get('apply'): d['brief']=True
         det.setdefault(c['cat'],{})[c['id']]=d
     num2c={}
     for c in cons:
         for n in c['nums']: num2c.setdefault(n,[]).append(c['id'])
     catalog_rows=[[n,nm,cc,(num2c.get(n) or [''])[0]] for n,cc,nm in cat]
     ver=str(abs(hash(json.dumps(out,sort_keys=True)))%10**6) if False else __import__('hashlib').md5(json.dumps([out,det],sort_keys=True).encode()).hexdigest()[:8]
-    idx={'ver':ver,'classes':CLASSES,'cats':[[i,n,CAT_DESC[i]] for i,n in CATS],'catalog':catalog_rows,'c':out}
+    FIGS=json.loads(re.search(r'var F=(\{.*?\});window',open(HERE+'/app/ld-fig.js',encoding='utf8').read(),re.S).group(1)).keys()
+    idx={'figs':sorted(FIGS),'redir':(json.load(open(HERE+'/redirects.json')) if os.path.exists(HERE+'/redirects.json') else {}),'ver':ver,'classes':CLASSES,'cats':[[i,n,CAT_DESC[i]] for i,n in CATS],'catalog':catalog_rows,'c':out}
     d=SITE+'/library/glossary/ld'; os.makedirs(d,exist_ok=True)
     for f in glob.glob(d+'/ld-*.js'): os.remove(f)
     js='(function(){var s=document.currentScript;window.LD=Object.assign('+json.dumps(idx,ensure_ascii=False,separators=(',',':'))+',{det:{},base:s?s.src.replace(/[^\\/]*$/,\'\'):\'ld/\'});})();'
     open(d+'/ld-index.js','w',encoding='utf8').write(js)
     for cat_id,dd in det.items():
         open(d+'/ld-d%02d.js'%cat_id,'w',encoding='utf8').write('(function(){var D=window.LD.det,x='+json.dumps(dd,ensure_ascii=False,separators=(',',':'))+';for(var k in x)D[k]=x[k];})();')
-    for fn in ['ld.js','ld.css']: open(d+'/'+fn,'w',encoding='utf8').write(open(HERE+'/app/'+fn,encoding='utf8').read())
+    for fn in ['ld.js','ld.css','ld-fig.js']: open(d+'/'+fn,'w',encoding='utf8').write(open(HERE+'/app/'+fn,encoding='utf8').read())
     page()
     print('concepts',len(cons),'catalog',len(catalog_rows),'unmapped',[n for n,_,_,c in catalog_rows if not c])
 def page():

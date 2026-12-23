@@ -76,3 +76,13 @@ a.gl-chip:hover{border-color:var(--accent);color:var(--accent)}
 
 .gl-term h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.1}.gl-term h1:focus{outline:none}
 .gl-nokanji{font-size:.78rem;color:var(--muted)}
+
+.gl-fig{float:right;width:min(400px,38%);margin:6px 0 22px 36px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.gl-fig svg{display:block;width:100%;height:auto}
+.gl-fig figcaption{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.5}
+.f-s{fill:none;stroke:var(--steel,#8a8f98);stroke-width:1.5}.f-p{fill:var(--panel);stroke:var(--line);stroke-width:1.5}.f-m{fill:var(--line);stroke:var(--steel,#8a8f98);stroke-width:1}
+.f-a{fill:none;stroke:var(--accent);stroke-width:2}.f-fa{fill:var(--accent);stroke:none}
+text.f-t{fill:var(--paper);font:11px/1.2 system-ui,sans-serif;stroke:none}text.f-m{fill:var(--muted);font:10px system-ui,sans-serif;stroke:none}text.f-a{fill:var(--accent);font:600 14px system-ui,sans-serif;stroke:none}
+@media(max-width:900px){.gl-fig{float:none;width:100%;margin:16px 0}}
+@media print{.gl-fig{float:none;width:60%}}
+.gl-term .gl-def,.gl-term .gl-jp,.gl-term .gl-math{overflow:hidden}
