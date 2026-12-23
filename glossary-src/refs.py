@@ -60,3 +60,6 @@ REFS={
 'forrester':'Forrester, J. W. "Industrial Dynamics: A Major Breakthrough for Decision Makers." Harvard Business Review, July-August 1958.',
 'kaplan':'Kaplan, R. S. and Cooper, R. Cost and Effect: Using Integrated Cost Systems to Drive Profitability and Performance. Harvard Business School Press, 1998.',
 }
+
+REFS['cqi8']=('AIAG, CQI-8 Layered Process Audit Guideline, 2nd edition (Version 2, January 2014; revises the 2005 edition)','https://webstore.ansi.org/Standards/AIAG/AIAGCQI2014')
+REFS['aiag-lpa-blog']=('AIAG, "AIAG simplifies layered process audits", 1 June 2015','https://blog.aiag.org/aiag-simplifies-layered-process-audits')

@@ -460,6 +460,21 @@ fig('downtime','Downtime: time lost to planned and unplanned stoppages. Illustra
 
 # line balancing alias to yamazumi
 F['line-balancing']={'cap':'Balanced work content below takt. Illustration.','svg':F['yamazumi']['svg']}
+
+# layered process audit
+b=[R(14,54,150,40,'p'),T(89,71,'Layer 1: supervisor','t'),T(89,86,'daily','a'),R(14,100,150,40,'p'),T(89,117,'Layer 2: engineer','t'),T(89,132,'weekly','a'),R(14,146,150,40,'p'),T(89,163,'Layer 3: plant leader','t'),T(89,178,'monthly','a'),
+ R(242,76,144,88,'s',5),T(314,100,'One process','t'),T(314,118,'Short yes/no','m'),T(314,132,'checks while','m'),T(314,146,'work is running','m'),
+ AR(164,74,242,100,'a'),AR(164,120,242,120,'a'),AR(164,166,242,140,'a'),
+ T(200,34,'Same process, three layers, three frequencies','t'),R(40,204,320,30,'p'),T(200,223,'Failed check: contain, fix, raise action, review at tier meeting','m')]
+fig('layered-process-audit','Layered process audit: several levels of management audit the same process on different frequencies. The frequencies shown are an example. Illustration.',b)
+# 30-60-90 follow-up audits
+b=[L(30,120,370,120,'s')]
+for x,n in [(60,'Event ends'),(150,'30 days'),(240,'60 days'),(330,'90 days')]:
+    b+=[C(x,120,9,'fa' if x>60 else 's'),T(x,150,n,'t')]
+b+=[R(120,56,60,36,'p'),T(150,78,'Check','m'),R(210,56,60,36,'p'),T(240,78,'Check','m'),R(300,56,60,36,'p'),T(330,78,'Check','m'),
+ AR(150,92,150,110,'a'),AR(240,92,240,110,'a'),AR(330,92,330,110,'a'),
+ T(200,190,'At each date: is the standard in use, what does the measure say, what slipped?','m'),T(200,210,'Then hand the standard to the regular audits','m'),T(200,30,'Follow-up audits after an improvement','t')]
+fig('kaizen-sustainability-audits','Follow-up audits at 30, 60 and 90 days after an improvement. Illustration.',b)
 js='(function(){var F='+json.dumps(F)+';window.LD=window.LD||{};LD.fig=F;if(LD.onfig)LD.onfig();})();'
 open('/mnt/project-files/glossary/app/ld-fig.js','w',encoding='utf8').write(js)
 print(len(F),sorted(F))
