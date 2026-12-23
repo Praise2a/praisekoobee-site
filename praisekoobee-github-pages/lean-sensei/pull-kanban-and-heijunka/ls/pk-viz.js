@@ -38,9 +38,9 @@
   };
   fig.loops = function () {
     var b = T(380, 20, 'Two loops, two authorities', { bold: true, size: 13, anchor: 'middle' }) + R(40, 70, 190, 90, DK.panel, DK.line) + T(135, 100, 'PRODUCING', { anchor: 'middle', size: 11, fill: DK.acc, bold: true }) + T(135, 125, 'process', { anchor: 'middle', size: 13 }) + R(285, 70, 190, 90, DK.panel, DK.acc) + T(380, 100, 'SUPERMARKET', { anchor: 'middle', size: 11, fill: DK.acc, bold: true }) + T(380, 125, 'K cards, C units each', { anchor: 'middle', size: 12 }) + R(530, 70, 190, 90, DK.panel, DK.line) + T(625, 100, 'USING', { anchor: 'middle', size: 11, fill: DK.acc, bold: true }) + T(625, 125, 'process', { anchor: 'middle', size: 13 });
-    b += L(230, 105, 285, 105, DK.ink, 2) + T(257, 98, 'material', { anchor: 'middle', size: 9 }) + L(475, 105, 530, 105, DK.ink, 2) + T(502, 98, 'material', { anchor: 'middle', size: 9 });
-    b += '<path d="M 625 160 L 625 205 L 380 205 L 380 160" fill="none" stroke="' + DK.a + '" stroke-width="2" stroke-dasharray="6 3"/>' + T(500, 222, 'withdrawal kanban: authorises movement only', { anchor: 'middle', size: 10, fill: DK.a });
-    b += '<path d="M 380 70 L 380 35 L 135 35 L 135 70" fill="none" stroke="' + DK.d + '" stroke-width="2" stroke-dasharray="6 3"/>' + T(257, 52, 'production kanban: authorises making only', { anchor: 'middle', size: 10, fill: DK.d });
+    b += L(230, 105, 285, 105, DK.ink, 2) + T(257, 98, 'material', { anchor: 'middle', size: 9 }) + L(475, 105, 530, 105, DK.ink, 2) + '<path d="M285,105 L277,101 L277,109Z M530,105 L522,101 L522,109Z" fill="' + DK.ink + '"/>' + T(502, 98, 'material', { anchor: 'middle', size: 9 });
+    b += '<path d="M 625 160 L 625 205 L 380 205 L 380 160" fill="none" stroke="' + DK.a + '" stroke-width="2" stroke-dasharray="6 3"/><path d="M380,160 L376,169 L384,169Z" fill="' + DK.a + '"/>' + T(500, 222, 'withdrawal kanban: authorises movement only', { anchor: 'middle', size: 10, fill: DK.a });
+    b += '<path d="M 380 70 L 380 35 L 135 35 L 135 70" fill="none" stroke="' + DK.d + '" stroke-width="2" stroke-dasharray="6 3"/><path d="M135,70 L131,61 L139,61Z" fill="' + DK.d + '"/>' + T(257, 52, 'production kanban: authorises making only', { anchor: 'middle', size: 10, fill: DK.d });
     b += T(380, 256, 'Merge the two cards and the milk run becomes a scheduler.', { anchor: 'middle', size: 11, fill: DK.red });
     return wrap(760, 270, 'Two kanban loops', 'A producing process, a supermarket and a using process joined by material flow and two card loops.', b);
   };

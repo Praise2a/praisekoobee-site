@@ -15,14 +15,14 @@
   /* Horizontal bars: items [[label, value, color?]] */
   V.hbars = function (items, o) {
     o = o || {}; var max = o.max || Math.max.apply(null, items.map(function (i) { return i[1]; })) * 1.1 || 1, rowH = 28, b = '';
-    items.forEach(function (it, i) { var y = 10 + i * rowH, w = it[1] / max * 280; b += txt(150, y + 16, it[0], { anchor: 'end', size: 11 }) + rect(160, y + 3, Math.max(1, w), 18, it[2] || ACC, 'none', 2) + txt(166 + w, y + 17, (o.fmt ? o.fmt(it[1]) : it[1]) + (o.unit ? ' ' + o.unit : ''), { anchor: 'start', size: 11 }); });
+    items.forEach(function (it, i) { var y = 10 + i * rowH, w = it[1] / max * 280; b += (String(it[0]).length > 26 ? multi(150, y + 10, it[0], 28, { anchor: 'end', size: 10 }) : txt(150, y + 16, it[0], { anchor: 'end', size: 11 })) + rect(160, y + 3, Math.max(1, w), 18, it[2] || ACC, 'none', 2) + txt(166 + w, y + 17, (o.fmt ? o.fmt(it[1]) : it[1]) + (o.unit ? ' ' + o.unit : ''), { anchor: 'start', size: 11 }); });
     return svg(520, 20 + items.length * rowH, o.title || 'Bar chart', (o.title || 'Bar chart') + ': ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join('; '), b);
   };
   /* Pareto */
   V.pareto = function (items, o) {
     var tot = items.reduce(function (a, i) { return a + i[1]; }, 0), W = 520, H = 230, bw = 380 / items.length, cum = 0, b = '', pts = [];
     var max = Math.max.apply(null, items.map(function (i) { return i[1]; }));
-    items.forEach(function (it, i) { var h = it[1] / max * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + txt(x + bw / 2, 196, it[0], { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
+    items.forEach(function (it, i) { var h = it[1] / max * 150, x = 50 + i * bw; b += rect(x + 4, 180 - h, bw - 8, h, ACC, 'none', 2) + multi(x + bw / 2, 196, it[0], 11, { size: 9.5 }) + txt(x + bw / 2, 176 - h, it[1], { size: 10 }); cum += it[1]; pts.push([x + bw / 2, 180 - cum / tot * 150]); });
     b += '<polyline fill="none" stroke="' + BLU + '" stroke-width="2" points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + BLU + '"/>'; }).join('') + txt(445, 22, 'cumulative %', { size: 10, fill: BLU, anchor: 'start' }) + txt(250, 220, (o && o.caption) || '', { size: 10, fill: '#9A9288' });
     return svg(W, H, (o && o.title) || 'Pareto chart', 'Bars sorted by count with a cumulative line. ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join(', '), b);
   };

@@ -74,18 +74,19 @@
   };
   F.funnel = function () { var b = '', st = [['Saw', 120], ['Press', 110], ['Weld', 80], ['Paint', 140], ['Pack', 160]]; st.forEach(function (s, i) { var x = 30 + i * 120, w = s[1] / 160 * 90; b += '<path d="M' + (x + 50 - 45) + ',30 L' + (x + 50 + 45) + ',30 L' + (x + 50 + w / 2) + ',110 L' + (x + 50 - w / 2) + ',110 Z" fill="' + (s[1] === 80 ? RED : BLU) + '" opacity=".85"/>' + txt(x + 50, 132, s[0] + ' ' + s[1] + '/day', { size: 11 }); if (i < 4) b += arrow(x + 98, 70, x + 118, 70, MUT); }); b += txt(330, 160, 'Output of the whole line = 80 a day, the narrowest neck.', { size: 11.5, fill: ACC }); return svg(660, 172, 'Five funnels in series', 'Saw 120, press 110, weld 80, paint 140, pack 160 units a day; the line delivers 80.', b); };
   F.fivesteps = function () {
-    var steps = ['1 Identify the constraint', '2 Decide how to exploit it', '3 Subordinate everything else', '4 Elevate the constraint', '5 If it moved, go back to 1. Do not let inertia become the constraint'], b = '', cx = 300, cy = 160, r = 112;
-    steps.forEach(function (s, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); b += rect(x - 78, y - 26, 156, 52, PANEL, i === 0 ? RED : ACC, 6) + multi(x, y - 4, s, 22, { size: 10.5 }); var a2 = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / 5; b += arrow(cx + (r - 28) * Math.cos(a2 - 0.18), cy + (r - 28) * Math.sin(a2 - 0.18), cx + (r - 28) * Math.cos(a2 + 0.18), cy + (r - 28) * Math.sin(a2 + 0.18), MUT); });
+    var steps = ['1 Identify the constraint', '2 Decide how to exploit it', '3 Subordinate everything else', '4 Elevate the constraint', '5 If it moved, go back to 1. Do not let inertia become the constraint'], b = '', cx = 300, cy = 160, rx = 200, ry = 108, pos = [];
+    steps.forEach(function (s, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a); pos.push([x, y]); b += rect(x - 85, y - 29, 170, 58, PANEL, i === 0 ? RED : ACC, 6) + multi(x, y + 4 - ((multi(0, 0, s, 26, { size: 10.5 }).match(/<text/g) || []).length - 1) * 6.75, s, 26, { size: 10.5 }); });
+    pos.forEach(function (p, i) { var q = pos[(i + 1) % 5], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, px = cx + 0.55 * (mx - cx), py = cy + 0.55 * (my - cy), dx = q[0] - p[0], dy = q[1] - p[1], d = Math.sqrt(dx * dx + dy * dy); dx /= d; dy /= d; b += arrow(px - 13 * dx, py - 13 * dy, px + 13 * dx, py + 13 * dy, MUT); });
     b += txt(cx, cy + 4, 'Goal: more', { size: 11, fill: ACC }) + txt(cx, cy + 20, 'throughput', { size: 11, fill: ACC });
     return svg(600, 320, 'The Five Focusing Steps as a cycle', 'Identify, exploit, subordinate, elevate, and go back to identify when the constraint moves, without letting inertia become the constraint.', b);
   };
   F.dbr = function () {
-    var b = '', xs = [40, 150, 260, 380, 490], names = ['Release', 'Cut', 'Form', 'Weld (drum)', 'Pack'];
-    xs.forEach(function (x, i) { b += rect(x, 90, 86, 46, i === 3 ? '#3A1F1A' : PANEL, i === 3 ? RED : LINE, 4) + multi(x + 43, 117, names[i], 12, { size: 11, bold: i === 3 }); if (i < 4) b += arrow(x + 88, 113, xs[i + 1] - 2, 113, MUT); });
-    b += rect(318, 96, 56, 34, 'none', YEL, 3) + txt(346, 117, 'buffer', { size: 10, fill: YEL });
-    b += '<path d="M423,90 C423,30 83,30 83,88" fill="none" stroke="' + ACC + '" stroke-width="2.2" stroke-dasharray="7 5"/>' + txt(250, 36, 'Rope: release is tied to the drum, one buffer-length ahead', { size: 11, fill: ACC });
-    b += txt(423, 160, 'Drum: the constraint\u2019s schedule sets the pace', { size: 10.5 }) + txt(346, 176, 'Buffer: time that protects the drum', { size: 10.5, fill: YEL });
-    b += rect(560, 90, 66, 46, PANEL, GRN, 4) + txt(593, 117, 'Ship', { size: 11 }) + arrow(578, 113, 558, 113, MUT);
+    var b = '', xs = [10, 102, 194, 358, 450, 542], names = ['Release', 'Cut', 'Form', 'Weld (drum)', 'Pack', 'Ship'];
+    xs.forEach(function (x, i) { b += rect(x, 90, 78, 46, i === 3 ? '#3A1F1A' : i === 5 ? PANEL : PANEL, i === 3 ? RED : i === 5 ? GRN : LINE, 4) + multi(x + 39, 117, names[i], 12, { size: 11, bold: i === 3 }); });
+    b += rect(286, 96, 62, 34, 'none', YEL, 3) + txt(317, 117, 'buffer', { size: 10, fill: YEL });
+    [[88, 102], [180, 194], [272, 286], [348, 358], [436, 450], [528, 542]].forEach(function (p) { b += arrow(p[0], 113, p[1] - 1, 113, MUT); });
+    b += '<path d="M397,90 C397,30 49,30 49,86" fill="none" stroke="' + ACC + '" stroke-width="2.2" stroke-dasharray="7 5"/><path d="M49,90 L44,79 L54,79Z" fill="' + ACC + '"/>' + txt(223, 36, 'Rope: release is tied to the drum, one buffer-length ahead', { size: 11, fill: ACC });
+    b += txt(397, 160, 'Drum: the constraint\u2019s schedule sets the pace', { size: 10.5 }) + txt(317, 178, 'Buffer: time that protects the drum', { size: 10.5, fill: YEL });
     return svg(650, 190, 'Drum-Buffer-Rope', 'The constraint is the drum, a time buffer sits in front of it, and a rope ties material release to the drum schedule.', b);
   };
   F.sdbr = function () {
@@ -110,11 +111,11 @@
   };
   F.vati = function () {
     var b = '', y = 150; function node(x, yy, c) { return '<circle cx="' + x + '" cy="' + yy + '" r="8" fill="' + (c || BLU) + '"/>'; }
-    /* V */ b += node(70, 150) + node(40, 90) + node(100, 90) + node(20, 40) + node(60, 40) + node(80, 40) + node(120, 40) + '<path d="M70,150 L40,90 L20,40 M40,90 L60,40 M70,150 L100,90 L80,40 M100,90 L120,40" stroke="' + INK + '" fill="none"/>' + txt(70, 185, 'V: one material, many products', { size: 10 });
-    /* A */ b += node(230, 40) + node(200, 100) + node(260, 100) + node(180, 150) + node(215, 150) + node(245, 150) + node(280, 150) + '<path d="M230,40 L200,100 L180,150 M200,100 L215,150 M230,40 L260,100 L245,150 M260,100 L280,150" stroke="' + INK + '" fill="none"/>' + txt(230, 185, 'A: many parts, one assembly', { size: 10 });
-    /* T */ b += [340, 370, 400, 430].map(function (x) { return node(x, 150) + node(x, 110); }).join('') + node(385, 60) + '<path d="M340,150 L340,110 M370,150 L370,110 M400,150 L400,110 M430,150 L430,110 M340,110 L385,60 M370,110 L385,60 M400,110 L385,60 M430,110 L385,60" stroke="' + INK + '" fill="none"/>' + txt(385, 185, 'T: common parts, many final assemblies', { size: 10 });
+    /* V */ b += node(70, 150) + node(40, 90) + node(100, 90) + node(20, 40) + node(60, 40) + node(80, 40) + node(120, 40) + '<path d="M70,150 L40,90 L20,40 M40,90 L60,40 M70,150 L100,90 L80,40 M100,90 L120,40" stroke="' + INK + '" fill="none"/>' + txt(70, 185, 'V: one material,', { size: 10 }) + txt(70, 198, 'many products', { size: 10 });
+    /* A */ b += node(230, 40) + node(200, 100) + node(260, 100) + node(180, 150) + node(215, 150) + node(245, 150) + node(280, 150) + '<path d="M230,40 L200,100 L180,150 M200,100 L215,150 M230,40 L260,100 L245,150 M260,100 L280,150" stroke="' + INK + '" fill="none"/>' + txt(230, 185, 'A: many parts,', { size: 10 }) + txt(230, 198, 'one assembly', { size: 10 });
+    /* T */ b += [340, 370, 400, 430].map(function (x) { return node(x, 150) + node(x, 110); }).join('') + node(385, 60) + '<path d="M340,150 L340,110 M370,150 L370,110 M400,150 L400,110 M430,150 L430,110 M340,110 L385,60 M370,110 L385,60 M400,110 L385,60 M430,110 L385,60" stroke="' + INK + '" fill="none"/>' + txt(385, 185, 'T: common parts,', { size: 10 }) + txt(385, 198, 'many final assemblies', { size: 10 });
     /* I */ b += [40, 80, 120, 160].map(function (x) { return node(520, 30 + x / 1.2); }).join('') + '<line x1="520" y1="63" x2="520" y2="163" stroke="' + INK + '"/>' + txt(520, 185, 'I: one line', { size: 10 });
-    return svg(600, 200, 'V, A, T and I plant structures', 'Four product-flow structures with different constraint behaviour.', b);
+    return svg(600, 212, 'V, A, T and I plant structures', 'Four product-flow structures with different constraint behaviour.', b);
   };
   F.kingman = function () {
     var pts = []; for (var u = 0.3; u <= 0.96; u += 0.02) pts.push([u * 100, JD.calc.kingman(u, 1, 1, 1)]);

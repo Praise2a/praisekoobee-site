@@ -45,7 +45,7 @@
   };
   /* Before and after distances. a: {before, after} */
   V.spaghetti = function (a) {
-    a = a || { before: 212, after: 48 }; var b = '', mx = 640 - 190, x1 = 140, w1 = mx * a.before / Math.max(a.before, a.after), w2 = mx * a.after / Math.max(a.before, a.after);
+    a = a || { before: 212, after: 48 }; var b = '', mx = 640 - 280, x1 = 140, w1 = mx * a.before / Math.max(a.before, a.after), w2 = mx * a.after / Math.max(a.before, a.after);
     b += tx(10, 40, 'Before', { anchor: 'start', size: 12, bold: 1 }) + rc(x1, 24, w1, 24, col.red, 'none', 3) + tx(x1 + w1 + 8, 41, f0(a.before) + ' m per cycle', { anchor: 'start', size: 11 });
     b += tx(10, 84, 'After', { anchor: 'start', size: 12, bold: 1 }) + rc(x1, 68, w2, 24, col.green, 'none', 3) + tx(x1 + w2 + 8, 85, f0(a.after) + ' m per cycle', { anchor: 'start', size: 11 });
     b += tx(320, 120, f0(a.before - a.after) + ' m saved per cycle', { size: 11, fill: col.acc, bold: 1 });

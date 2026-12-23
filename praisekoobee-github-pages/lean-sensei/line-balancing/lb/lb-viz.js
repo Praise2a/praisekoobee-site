@@ -23,11 +23,11 @@
       var isB = Math.abs(l - maxL) < 1e-9 && maxL > 0;
       if (cycle > 0 && l < cycle) { var ih = (cycle - l) / mx * ph; s += '<rect x="' + x + '" y="' + (top + ph - cycle / mx * ph) + '" width="' + bw + '" height="' + ih + '" fill="url(#hatch)" opacity=".55"><title>Idle time ' + E.round(cycle - l, 2) + ' ' + unit + '</title></rect>'; }
       s += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" fill="' + st.color + '" ' + (isB ? 'stroke="#EFEBE4" stroke-width="2"' : '') + '><title>Station ' + (i + 1) + ': ' + E.round(l, 2) + ' ' + unit + ', ' + st.label + (isB ? ', bottleneck' : '') + '</title></rect>';
-      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" fill="#EFEBE4">' + E.round(l, 2) + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" fill="#EFEBE4" stroke="#1B1917" stroke-width="3" paint-order="stroke">' + E.round(l, 2) + '</text>';
       s += '<text x="' + (x + bw / 2) + '" y="' + (H - 34) + '" text-anchor="middle" font-size="11" fill="#C5BDB2">' + esc((o.labels && o.labels[i]) || 'S' + (i + 1)) + '</text>';
       s += '<text x="' + (x + bw / 2) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="11" fill="' + st.color + '">' + st.icon + ' ' + (isB && maxL > 0 ? 'bottleneck' : st.key === 'over' ? 'over' : st.key === 'near' ? 'near' : 'ok') + '</text>';
     });
-    if (cycle > 0) { var cy = top + ph - cycle / mx * ph; s += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + cy + '" y2="' + cy + '" stroke="#C9A961" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - right) + '" y="' + (cy - 5) + '" text-anchor="end" font-size="11" fill="#C9A961">target ' + cycle + ' ' + unit + '</text>'; }
+    if (cycle > 0) { var cy = top + ph - cycle / mx * ph; s += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + cy + '" y2="' + cy + '" stroke="#C9A961" stroke-width="2" stroke-dasharray="6 4"/><text x="' + (W - right) + '" y="14" text-anchor="end" font-size="11" fill="#C9A961">- - target ' + cycle + ' ' + unit + '</text>'; }
     s += '</svg>'; return s;
   };
   V.legend = function () { return '<p class="lb-legend"><span><b style="color:#6FB58A">✓</b> within target (below 90% of the target)</span><span><b style="color:#E0C786">!</b> near target (90% to 100%)</span><span><b style="color:#E0705A">✕</b> over target</span><span><svg width="16" height="10" aria-hidden="true"><rect width="16" height="10" fill="#3a3530"/><path d="M0 10L10 0M6 10L16 0" stroke="#8a8279" stroke-width="2"/></svg> idle time up to the target</span></p>'; };
