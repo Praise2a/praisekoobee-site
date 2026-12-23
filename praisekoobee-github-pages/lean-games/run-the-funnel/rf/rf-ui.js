@@ -12,6 +12,9 @@
   var S = { mode: "intro", g: null, frames: [], notes: [], sel: null, replay: null, lastMsg: "" };
   var timer = null;
   function sr(m) { $("rf-sr").textContent = m; }
+  function pct(x) { return Math.round(x * 100) + "%"; }
+  function pay(m) { return m === Infinity ? "never" : (m < 10 ? (Math.round(m * 10) / 10) : Math.round(m)) + " months"; }
+  function finLine(f, lead) { return "<b>" + lead + "</b> cost " + k$(f.cost) + " \u00b7 benefit " + k$(f.benefit) + " a year \u00b7 ROI " + pct(f.roi) + " \u00b7 payback " + pay(f.pay); }
   function chip(drv) { var c = el("span", "rf-chip", drv ? RF.DRIVERS[drv] : "No case"); c.style.borderColor = drv ? DRV[drv] : "#8d949b"; c.style.color = drv ? DRV[drv] : "#b9b2a8"; return c; }
   function btn(txt, cls, fn) { var b = el("button", "lf-btn " + (cls || ""), txt); b.type = "button"; b.addEventListener("click", fn); return b; }
   function push() { var g = S.g; V.set(RF.snapshot(g)); V.setZones(RF.zoneText(g)); }
@@ -76,7 +79,8 @@
       o.appendChild(btn("Park it", "rf-opt", function () { RF.park(g, p.id); after("Parked: " + p.name + "."); }));
       host.appendChild(o);
     } else {
-      host.appendChild(html("p", "rf-p", "<b>Business case (PROFIT):</b> " + RF.DRIVERS[p.driver] + ". Estimated benefit " + k$(p.benefit) + " a year, effort about " + cw(p.effort) + " crew-weeks. Illustrative."));
+      host.appendChild(html("p", "rf-p", "<b>Business case (PROFIT):</b> " + RF.DRIVERS[p.driver] + ". Effort about " + cw(p.effort) + " crew-weeks."));
+      host.appendChild(html("p", "rf-fin", finLine(RF.fin(p.estCost, p.estBenefit), "Estimated financial impact:") + ". Illustrative: crews at $" + RF.CREW + "k a crew-week plus materials."));
       host.appendChild(html("p", "rf-p2", "Taking it to G1 gives it an owner. It then waits in G2 for feasibility. Crews are limited, so every idea you take on is one more that has to wait or be pulled."));
       var o2 = el("div", "rf-opts");
       o2.appendChild(btn("Take it to G1", "pri rf-opt", function () { RF.admit(g, p.id); after("Taken to G1: " + p.name + "."); }));
@@ -95,7 +99,7 @@
       var feas = RF.feasible(p), known = RF.known(p);
       var d = feas ? "Feasibility finished (PETROL). " + (p.hidden ? "It found that " + p.finding + ", so effort is " + cw(known) + " crew-weeks, not " + cw(p.effort) + "." : "Effort " + cw(known) + " crew-weeks.") : "Feasibility not finished. Estimate " + cw(p.effort) + " crew-weeks, unchecked.";
       if (p.reworked) d = "Back from G4 for proper planning. " + d; li.appendChild(el("p", feas ? "rf-lt ok" : "rf-lt warn", d));
-      li.appendChild(el("p", "rf-lt", k$(p.benefit) + " a year \u00b7 " + k$(p.benefit / known) + " a year per crew-week"));
+      var ef = RF.est(p); li.appendChild(el("p", "rf-lt", "Estimated: cost " + k$(ef.cost) + " \u00b7 benefit " + k$(ef.benefit) + " a year \u00b7 ROI " + pct(ef.roi) + " \u00b7 payback " + pay(ef.pay)));
       var b = btn(wip >= g.limit ? "G3 is full" : "Pull into G3", wip >= g.limit ? "" : "pri", function () { RF.pull(g, p.id); after("Pulled into G3" + (feas ? "" : " before feasibility was finished") + ": " + p.name + "."); }); b.disabled = wip >= g.limit; li.appendChild(b);
       li.addEventListener("mouseenter", function () { V.focus(p.id); }); li.addEventListener("focusin", function () { V.focus(p.id); });
       ul.appendChild(li);
@@ -118,6 +122,7 @@
     host.appendChild(html("p", "rf-warn", plan
       ? "<b>What the check found.</b> The line cannot hold the result: it works on some shifts and not others. The cause traces to <b>" + p.finding + "</b>, which planning did not cover because it was pulled into G3 before feasibility was finished. Measured gain so far: $0k."
       : "<b>What the check found.</b> The work was done to plan and it runs, but the measured gain is <b>" + k$(meas) + " a year</b> against " + k$(p.benefit) + " in the business case. The case overstated the benefit. Nothing is wrong with the execution."));
+    host.appendChild(html("p", "rf-p2", "Spent so far: about " + k$((p.sunk + p.real) * RF.CREW) + " in crew time."));
     var o = el("div", "rf-opts");
     o.appendChild(btn("Send it back to G2 for proper planning", "pri rf-opt", function () { var q = p.name; RF.sendBack(g, p.id); after("Sent back to G2 for proper planning: " + q + "."); }));
     o.appendChild(html("p", "rf-os", "<b>Cost:</b> about " + cw(rew) + " crew-weeks of rework (half the original effort), a month in G2 for the plan, then it waits for a free G3 slot again. <b>Benefit:</b> " + (plan ? "the cause is fixed, so the full " + k$(gainBack) + " a year is still there to earn." : "only " + k$(gainBack) + " a year, because the case was overstated. The rework buys little.")));
@@ -159,7 +164,8 @@
   function runMonth() {
     var g = S.g; S.frames.push(RF.snapshot(g)); var m = g.month, rec = RF.run(g);
     var msg = "Month " + (m + 1) + ": " + (rec.wip ? rec.wip + " in G3 got " + cw(rec.per) + " crew-weeks each. " : "No work in G3. ") + (rec.fin.length ? rec.fin.length + " finished: " + rec.fin.map(function (id) { return g.p[id].name; }).join("; ") + ". " : "") + "Gain running " + k$(rec.rate) + " a year.";
-    logAdd(msg, rec.fin.length ? "ok" : ""); S.lastMsg = "<b>Month " + (m + 1) + " result.</b> " + (rec.wip ? rec.wip + " running in G3 got " + cw(rec.per) + " crew-weeks each" : "Nothing ran in G3") + (rec.fin.length ? "; " + rec.fin.length + " finished" : "") + ".";
+    logAdd(msg, rec.fin.length ? "ok" : "");
+    (rec.ver || []).forEach(function (id) { var q = g.p[id], e = RF.fin(q.estCost, q.estBenefit), a = RF.fin(q.actCost, q.actBenefit); logAdd("Verified in G5 after transfer to Operations: " + q.name + ". Estimated ROI " + pct(e.roi) + ", payback " + pay(e.pay) + ". Actual ROI " + pct(a.roi) + ", payback " + pay(a.pay) + " (cost " + k$(q.actCost) + ", gain " + k$(q.actBenefit) + " a year).", "ok"); }); S.lastMsg = "<b>Month " + (m + 1) + " result.</b> " + (rec.wip ? rec.wip + " running in G3 got " + cw(rec.per) + " crew-weeks each" : "Nothing ran in G3") + (rec.fin.length ? "; " + rec.fin.length + " finished" : "") + ".";
     push();
     if (g.phase === "done") { S.frames.push(RF.snapshot(g)); S.lastMsg = ""; return result(); }
     head(); card(); numbers(); sr(msg);
@@ -171,7 +177,7 @@
   function numbers() {
     var g = S.g, host = $("rf-tiles"); host.innerHTML = ""; if (!g) return;
     var last = g.hist[g.hist.length - 1], sm = RF.summary(g);
-    var rows = [["Gain running now", k$(sm.rate), "a year, from finished projects"], ["Banked so far", k$(g.banked), "earned in the months so far"], ["Running in G3", RF.wip(g) + (g.limit === Infinity ? "" : " of " + g.limit), "limit set by you"], ["Finished so far", String(sm.finished), "through G3"], ["Half-done in G3", k$(sm.stuck), "of yearly benefit not running yet"], ["Waiting in G2", String(RF.of(g, "g2").length), "feasibility finished or in progress"]];
+    var rows = [["Gain running now", k$(sm.rate), "a year, from finished projects"], ["Banked so far", k$(g.banked), "earned in the months so far"], ["Running in G3", RF.wip(g) + (g.limit === Infinity ? "" : " of " + g.limit), "limit set by you"], ["Finished so far", String(sm.finished), "through G3"], ["Half-done in G3", k$(sm.stuck), "of yearly benefit not running yet"], ["Waiting in G2", String(RF.of(g, "g2").length), "feasibility finished or in progress"], ["Verified at G5", String(RF.finance(g).ver.length), RF.finance(g).ver.length ? "portfolio ROI " + pct(RF.finance(g).act.roi) + ", payback " + pay(RF.finance(g).act.pay) : "after Reinforcement ends in G5"]];
     rows.forEach(function (r) { var d = el("div", "lf-tile"); d.appendChild(el("span", "lf-tl", r[0])); d.appendChild(el("span", "lf-tv", r[1])); d.appendChild(el("span", "lf-ts", r[2])); host.appendChild(d); });
     var ch = $("rf-chartbox"); ch.innerHTML = "";
     if (g.hist.length) {
@@ -220,6 +226,16 @@
     if (closedNow.length) lines.push(closedNow.length + " finished project" + (closedNow.length > 1 ? "s were" : " was") + " signed off without all of Knowledge, Ability and Reinforcement. Their gain slips back, which costs about " + k$(lost) + " a year by month 12.");
     if (a.stuck) lines.push("At year end " + a.wipEnd + " project" + (a.wipEnd > 1 ? "s are" : " is") + " still in G3, holding " + k$(a.stuck) + " a year of benefit that is not running.");
     var ul = el("ul", "rf-norm"); lines.filter(Boolean).forEach(function (t) { ul.appendChild(el("li", null, t)); }); host.appendChild(ul);
+    var F = RF.finance(A);
+    host.appendChild(el("h3", "rf-ph3", "Financial metrics"));
+    if (F.ver.length) {
+      var ft = el("table", "rf-tab"); ft.innerHTML = "<thead><tr><th></th><th>Estimated at G1</th><th>Verified at G5</th></tr></thead>"; var fb = el("tbody");
+      [["Implementation cost", k$(F.est.cost), k$(F.act.cost)], ["Benefit a year", k$(F.est.benefit), k$(F.act.benefit)], ["ROI, first year", pct(F.est.roi), pct(F.act.roi)], ["Payback", pay(F.est.pay), pay(F.act.pay)]].forEach(function (r) { var tr = el("tr"); r.forEach(function (c, i) { tr.appendChild(el(i ? "td" : "th", null, c)); }); fb.appendChild(tr); });
+      ft.appendChild(fb); var fs = el("div", "lf-scroll"); fs.appendChild(ft); host.appendChild(fs);
+      host.appendChild(html("p", "rf-fine2", "Across " + F.ver.length + " project" + (F.ver.length > 1 ? "s" : "") + " verified in G5 after transfer to Operations. Estimates come from the business case; actuals count real crew time, including rework and the G4 and G5 activities."));
+    } else host.appendChild(html("p", "rf-fine2", "No project was verified in G5 this year. Verification needs Reinforcement, and enough months left in the year."));
+    if (F.unv.length) host.appendChild(html("p", "rf-fine2", "<b>" + F.unv.length + " finished project" + (F.unv.length > 1 ? "s were" : " was") + " not verified</b> (" + k$(F.unv.reduce(function (t, q) { return t + q.estBenefit; }, 0)) + " a year of estimated benefit). Nobody measured the actual result, so the estimate is all you have."));
+    if (F.writeOff) host.appendChild(html("p", "rf-fine2", "<b>Written off:</b> " + k$(F.writeOff) + " of crew time spent on projects taken out of the funnel."));
     host.appendChild(el("h3", "rf-ph3", "Watch it in 3D"));
     host.appendChild(btn("Watch your year again", "rf-opt", function () { replay(S.frames, "Your year"); }));
     host.appendChild(btn("Same choices, no G3 limit", "rf-opt", function () { watch(A.dec, { limit: Infinity, early: false, order: "ratio" }, "Your choices with no G3 limit"); }));

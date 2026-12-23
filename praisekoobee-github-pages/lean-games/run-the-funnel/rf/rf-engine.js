@@ -18,6 +18,9 @@
 
   // [id, name, driver|null, arrive month, effort crew-weeks, benefit $k a year, hidden problem, why it is needed (DIFT view), start]
   // start: null = a new idea. "g2" = already planned and feasibility done. A number = already in G3 with that share done.
+  RF.CREW = 5;           // $k a crew-week, used for every cost figure
+  RF.MATSHARE = 0.25;    // materials and equipment as a share of yearly benefit, rounded to $5k
+  RF.ASKDRV = { i2: "people", i5: "people", i10: "delivery", i15: "people", i22: "delivery" };
   RF.WEAK = { i9: 1, i21: 1, i24: 1 };   // projects whose measured gain at G4 comes in far under the case
   RF.WEAKSHARE = 0.25; RF.REWORK = 0.5;
   var RAW = [
@@ -65,12 +68,15 @@
   RF.wip = function (s) { return RF.of(s, "g3").length; };
   RF.feasible = function (p) { return p.g2m >= 1; };
   RF.known = function (p) { return p.hidden && RF.feasible(p) ? p.effort * RF.PLANNED : p.effort; };
+  RF.fin = function (cost, benefit) { return { cost: cost, benefit: benefit, roi: cost ? (benefit - cost) / cost : 0, pay: benefit > 0 ? cost / (benefit / 12) : Infinity }; };
+  RF.est = function (p) { var cost = RF.known(p) * RF.CREW + p.mat; if (p.reworked) cost = p.estCost; return RF.fin(p.estCost > cost && !p.reworked ? p.estCost : cost, p.estBenefit); };
   RF.ratio = function (p) { return p.benefit / RF.known(p); };
 
   RF.newGame = function (limit) {
     var s = { month: 0, phase: "ideas", limit: limit == null ? 4 : limit, p: {}, order: [], hist: [], dec: { admit: {}, ask: {}, close: {}, fail: {} }, log: [], banked: 0, peak: 0, early: 0, slipped: 0 };
     RF.IDEAS.forEach(function (d) {
-      var p = { id: d.id, name: d.name, driver: d.driver, arrive: d.arrive, effort: d.effort, real: d.effort, benefit: d.benefit, hidden: d.hidden, why: d.why, finding: d.finding, nocase: d.driver == null, caseBenefit: d.caseBenefit, status: "future", done: 0, g2m: 0, startMonth: null, finishMonth: null, closeMode: null, closeMonth: null, karLeft: 0, early: false, asked: false, weak: !!RF.WEAK[d.id], failType: null, reworked: false };
+      var p = { id: d.id, name: d.name, driver: d.driver, arrive: d.arrive, effort: d.effort, real: d.effort, benefit: d.benefit, hidden: d.hidden, why: d.why, finding: d.finding, nocase: d.driver == null, caseBenefit: d.caseBenefit, status: "future", done: 0, g2m: 0, startMonth: null, finishMonth: null, closeMode: null, closeMonth: null, karLeft: 0, early: false, asked: false, weak: !!RF.WEAK[d.id], failType: null, reworked: false, sunk: 0, actCw: 0, verified: false, actCost: null, actBenefit: null };
+      p.estBenefit = d.benefit; p.mat = Math.round((d.benefit || d.caseBenefit) * RF.MATSHARE / 5) * 5; p.estCost = d.effort * RF.CREW + p.mat;
       if (d.start === "g2") { p.status = "g2"; p.g2m = 1; }
       else if (typeof d.start === "number") { p.status = "g3"; p.g2m = 1; p.startMonth = 0; p.real = d.effort * (d.hidden ? RF.PLANNED : 1); p.done = d.start * p.real; }
       s.p[d.id] = p; s.order.push(d.id);
@@ -95,7 +101,7 @@
   RF.setLimit = function (s, n) { s.limit = n; if (s.phase === "ideas" || s.phase === "done") return; s.phase = "pull"; next(s); };
   RF.admit = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0" || p.nocase) return false; p.status = "g1"; p.admitMonth = s.month; s.dec.admit[id] = true; next(s); return true; };
   RF.park = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0") return false; p.status = "parked"; next(s); return true; };
-  RF.askCase = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0" || !p.nocase) return false; p.status = "future"; p.arrive = s.month + 1; p.asked = true; s.dec.ask[id] = true; if (p.arrive >= RF.MONTHS) p.status = "parked"; next(s); return true; };
+  RF.askCase = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0" || !p.nocase) return false; p.status = "future"; p.arrive = s.month + 1; p.asked = true; p.nocase = false; p.driver = RF.ASKDRV[id] || "delivery"; p.benefit = p.caseBenefit; p.estBenefit = p.caseBenefit; p.mat = Math.round(p.benefit * RF.MATSHARE / 5) * 5; p.estCost = p.effort * RF.CREW + p.mat; s.dec.ask[id] = true; if (p.arrive >= RF.MONTHS) p.status = "parked"; next(s); return true; };
   RF.pull = function (s, id) {
     var p = s.p[id]; if (!p || p.status !== "g2" || RF.wip(s) >= s.limit) return false;
     p.status = "g3"; p.startMonth = s.month;
@@ -107,7 +113,7 @@
   RF.ACT = { k: 0.3, a: 0.3 };
   RF.signoff = function (s, id, k, a, r) {
     var p = s.p[id]; if (!p || p.status !== "g4") return false; k = !!k; a = !!a; r = !!r;
-    p.k = k; p.a = a; p.r = r; p.floor = 0.4 + 0.2 * (k + a + r); p.once = RF.ACT.k * k + RF.ACT.a * a; p.closeMonth = s.month; p.closeMode = k && a && r ? "hold" : "now";
+    p.k = k; p.a = a; p.r = r; p.floor = 0.4 + 0.2 * (k + a + r); p.once = RF.ACT.k * k + RF.ACT.a * a; p.actCw = p.once + (r ? RF.KAR_COST * RF.KAR_MONTHS : 0); p.closeMonth = s.month; p.closeMode = k && a && r ? "hold" : "now";
     p.status = r ? "g5" : "closed"; p.karLeft = r ? RF.KAR_MONTHS : 0; s.dec.close[id] = { k: k, a: a, r: r }; next(s); return true;
   };
   // A project that fails the G4 check: back to G2 for proper planning, or out of the funnel
@@ -115,12 +121,12 @@
   RF.sendBack = function (s, id) {
     var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
     if (p.failType === "case") p.benefit = Math.round(p.benefit * RF.WEAKSHARE);
-    p.effort = Math.round(p.effort * RF.REWORK * 10) / 10; p.real = p.effort; p.done = 0; p.hidden = false; p.early = false; p.failType = null; p.reworked = true;
+    p.sunk += p.real + p.actCw; p.effort = Math.round(p.effort * RF.REWORK * 10) / 10; p.real = p.effort; p.done = 0; p.hidden = false; p.early = false; p.failType = null; p.reworked = true;
     p.status = "g2"; p.g2m = 0; p.finishMonth = null; p.startMonth = null; s.sent = (s.sent || 0) + 1; s.dec.fail[id] = "back"; next(s); return true;
   };
   RF.removeOut = function (s, id) {
     var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
-    p.status = "out"; p.finishMonth = null; p.failType = null; s.out = (s.out || 0) + 1; s.dec.fail[id] = "out"; next(s); return true;
+    p.status = "out"; p.writeOff = (p.sunk + p.real) * RF.CREW; p.finishMonth = null; p.failType = null; s.out = (s.out || 0) + 1; s.dec.fail[id] = "out"; next(s); return true;
   };
   RF.closeNow = function (s, id) { return RF.signoff(s, id, 0, 0, 0); };
   RF.hold = function (s, id) { return RF.signoff(s, id, 1, 1, 1); };
@@ -142,16 +148,24 @@
     s.banked += gain;
     var fin = [];
     g3.forEach(function (p) { p.done += per; if (p.done >= p.real - 1e-9) { p.done = p.real; p.status = "g4"; p.finishMonth = m; fin.push(p.id); p.failType = p.early ? "plan" : p.weak && !p.reworked ? "case" : null; } });
-    RF.of(s, "g5").forEach(function (p) { p.karLeft--; if (p.karLeft <= 0) p.status = "closed"; });
+    RF.of(s, "g5").forEach(function (p) { p.karLeft--; if (p.karLeft <= 0) { p.status = "closed"; p.verified = true; p.vMonth = m; p.actBenefit = Math.round(p.benefit * RF.retention(p, m + 4)); p.actCost = Math.round((p.sunk + p.real + p.actCw) * RF.CREW + p.mat); s.verifiedNow = s.verifiedNow || []; s.verifiedNow.push(p.id); } });
     RF.of(s, "g2").forEach(function (p) { p.g2m++; });
     RF.of(s, "g1").forEach(function (p) { p.status = "g2"; p.g2m = 0; });
-    var rec = { month: m, wip: n, per: per, pool: pool, kar: kar, gain: gain, banked: s.banked, rate: RF.runRate(s, m), fin: fin };
+    var rec = { ver: (s.verifiedNow || []).splice(0), month: m, wip: n, per: per, pool: pool, kar: kar, gain: gain, banked: s.banked, rate: RF.runRate(s, m), fin: fin };
     s.hist.push(rec);
     s.month++;
     if (s.month >= RF.MONTHS) { s.phase = "done"; return rec; }
     openMonth(s); return rec;
   };
 
+  RF.finance = function (s) {
+    var ps = s.order.map(function (id) { return s.p[id]; }), done = ps.filter(function (p) { return p.finishMonth != null && !p.failType; });
+    var ver = done.filter(function (p) { return p.verified; }), unv = done.filter(function (p) { return !p.verified; });
+    var sum = function (a, f) { return a.reduce(function (t, p) { return t + f(p); }, 0); };
+    var vEstC = sum(ver, function (p) { return p.estCost; }), vEstB = sum(ver, function (p) { return p.estBenefit; }), vActC = sum(ver, function (p) { return p.actCost; }), vActB = sum(ver, function (p) { return p.actBenefit; });
+    return { ver: ver, unv: unv, est: RF.fin(vEstC, vEstB), act: RF.fin(vActC, vActB), unvBenefit: sum(unv, function (p) { return p.benefit; }), unvCost: sum(unv, function (p) { return p.estCost; }),
+      writeOff: sum(ps.filter(function (p) { return p.status === "out"; }), function (p) { return p.writeOff || 0; }) };
+  };
   RF.summary = function (s) {
     var fin = s.order.map(function (id) { return s.p[id]; }).filter(function (p) { return p.finishMonth != null; });
     var started = fin.filter(function (p) { return p.startMonth != null; });
