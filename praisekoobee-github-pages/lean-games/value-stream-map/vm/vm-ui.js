@@ -86,7 +86,7 @@
   function mapBlob(cb) {
     var wrap = $("vm-svgwrap"); if (!wrap) return; var svg = wrap.querySelector("svg"); var s = new XMLSerializer().serializeToString(svg);
     var img = new Image(), url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml" }));
-    img.onload = function () { var c = document.createElement("canvas"); c.width = MAP.W * 1.5; c.height = MAP.H * 1.5; var g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(cb, "image/png"); };
+    img.onload = function () { var c = document.createElement("canvas"); var vb = svg.viewBox.baseVal; c.width = Math.round(vb.width * 1.5); c.height = Math.round(vb.height * 1.5); var g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(cb, "image/png"); };
     img.src = url;
   }
 

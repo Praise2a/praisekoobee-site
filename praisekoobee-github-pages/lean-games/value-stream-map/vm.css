@@ -103,7 +103,7 @@
 @media (max-width:1100px){.lf-topbar.vm-top{left:12px}.vm-dock{left:12px}.vm-left{width:340px}}
 @media (max-width:900px){.vm-left{width:auto}}
 #vm-print-sheet{display:none}
-@media print{body.vm-printing>*:not(#vm-print-sheet){display:none!important}body.vm-printing #vm-print-sheet{display:block}#vm-print-sheet svg{width:100%;height:auto}@page{size:landscape;margin:8mm}}
+@media print{body.vm-printing>*:not(#vm-print-sheet){display:none!important}body.vm-printing #vm-print-sheet{display:block}#vm-print-sheet svg{width:100%;height:auto}@page{size:landscape;margin:8mm}:root,html:root{color-scheme:light!important}html,html:root,html body.vm-printing,html:root body{background:#fff!important;color:#000!important}body.vm-printing #vm-print-sheet{background:#fff;color:#000}#vm-print-sheet svg{max-height:175mm}}
 
 #vm-app.free .lf-mbtn{display:inline-block}
 #vm-app.free .vm-left{display:none}#vm-app.free.pnl .vm-left{display:block}
@@ -112,3 +112,5 @@
 @media (max-width:900px){#vm-app.free .vm-dock,#vm-app.free.pnl .vm-dock{left:8px}#vm-app.free.pnl .vm-dock{display:none}}
 #vm-app.free .vm-state{display:none}
 #vm-zfit.on{background:#C9A961;color:#111}
+
+.vm-map{background:#fff}.vm-map svg{background:#fff}
