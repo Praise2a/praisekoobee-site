@@ -63,12 +63,21 @@ body.locked{overflow:hidden}
 
 /* ---------- 02 the koobee method ---------- */
 .pk-map{position:relative;margin-top:6px}
-.pk-funnel{display:block;width:100%;height:auto}
+.pk-fwrap{position:relative;aspect-ratio:1000/330;background:#131110;border:1px solid var(--line);overflow:hidden}
+.pk-funnel{position:absolute;inset:0;display:block;width:100%;height:100%;padding:6px 10px}
+.pk-f3d{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y;background:#131110}
+.pk-f3d:active{cursor:grabbing}
+.pk-map.has3d .pk-f3d{display:block}
+.pk-map.has3d .pk-funnel{display:none}
+.pk-fcap{margin:10px 0 0;font-size:.84rem;color:var(--t3)}
+.pk-fcap b{font-weight:500;color:var(--paper)}
+.pk-fcap i{font-style:normal;color:var(--t4);margin-left:6px}
+.pk-funnel .gl{fill:#B0A89E}
 .pk-funnel .shape{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.55}
 .pk-funnel .gate{stroke:var(--line);stroke-width:1}
 .pk-funnel .gl{fill:var(--muted);font:500 10px var(--body);letter-spacing:.12em;text-anchor:middle}
 .pk-funnel .neck{fill:var(--accent);opacity:.16}
-.pk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:-6px}
+.pk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px}
 .pk-col{padding:18px 22px 6px 0}
 .pk-col+.pk-col{padding-left:22px;border-left:1px solid var(--line)}
 .pk-col h3{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:12px}
@@ -198,7 +207,7 @@ body.locked{overflow:hidden}
   .pk-metrics li:nth-child(n+3){border-top:1px solid var(--line)}
   .pk-cols{grid-template-columns:1fr;margin-top:10px}
   .pk-col,.pk-col+.pk-col{padding:14px 0;border-left:0;border-top:1px solid var(--line)}
-  .pk-funnel{display:none}
+  .pk-fwrap{aspect-ratio:1/.78}
   .pk-hubgrid{grid-template-columns:1fr 1fr}
   .pk-hubgrid>div,.pk-hubgrid>div+div{padding:4px 0;border-left:0}
   .pk-hubgrid .pk-games{grid-column:1/-1;margin:0 0 24px}

@@ -47,27 +47,41 @@ FW = {
 }
 
 
+FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
+    'postatlab': ('-1,-0.06', 0, 'Strategy planning: the intake side of the funnel, G0 to G2'),
+    'profit': ('-1,-0.06', 1, 'Strategy planning: the intake side, and the business case reviewed at each gate'),
+    'higher': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
+    'gframe': ('all', 0, 'The whole funnel, G0 to G5'),
+    'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
+    'dift': ('-0.06,0.06', 0, 'Strategy execution: the neck at G3'),
+    'funnel': ('all', 1, 'The whole funnel and every gate'),
+    'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
+}
+
+
 def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
 def fw_btn(k, sub=None):
     n, st, pr, tx, hr, lk = FW[k]
-    return ('<button class="pk-fw" type="button" aria-pressed="false" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
-            % (esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
+    fo, ri, wh = FOCUS[k]
+    return ('<button class="pk-fw" type="button" aria-pressed="false" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
+            % (fo, ri, esc(wh), esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
 
 
 FUNNEL_SVG = '''<svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
   <rect class="neck" x="368" y="0" width="24" height="160"/>
   <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
   <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
-  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="440" y="154" style="text-anchor:start">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
+  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="380" y="154">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
 </svg>'''
 
 
 def method_map(extra_class=''):
     return f'''<div class="pk-map {extra_class}">
-  {FUNNEL_SVG}
+  <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
+  <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
   <div class="pk-cols">
     <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('postatlab')}{fw_btn('profit')}</div>
     <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
@@ -301,6 +315,7 @@ HEAD = '''<!DOCTYPE html>
 <footer></footer>
 <script src="/nav.js"></script>
 <script src="/pk.js"></script>
+<script src="/funnel3d.js" defer></script>
 <script src="/theme.js"></script>
 </body>
 </html>
@@ -442,6 +457,8 @@ def main():
             s = s.replace('<link rel="stylesheet" href="/theme.css">', '<link rel="stylesheet" href="%s">\n<link rel="stylesheet" href="/theme.css">' % css, 1)
     if 'src="/pk.js"' not in s:
         s = s.replace('<script src="/nav.js"></script>', '<script src="/nav.js"></script>\n<script src="/pk.js"></script>', 1)
+    if 'src="/funnel3d.js"' not in s:
+        s = s.replace('<script src="/pk.js"></script>', '<script src="/pk.js"></script>\n<script src="/funnel3d.js" defer></script>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     write(os.path.join(ROOT, 'frameworks', 'index.html'), frameworks_page())
     write(os.path.join(ROOT, 'learning-hub', 'index.html'), hub_page())
