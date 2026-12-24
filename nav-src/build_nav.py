@@ -28,7 +28,7 @@ HUB = [
     ('Learn', [
         ('Lean Sensei', '/lean-sensei/', 'Eleven courses with worked arithmetic'),
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
-        ('Articles and Publications', '/learning-hub/#publications', 'Writing and published work'),
+        ('Articles and Publications', '/learning-hub/articles/', 'Writing and published work'),
     ]),
     ('Practice', [
         ('Lean Games', '/lean-games/', 'Six 3D games to play against a clock'),
@@ -178,7 +178,7 @@ REWRITES = [
     ('href="/#frameworks"', 'href="/frameworks/"'),
     ('href="/#services"', 'href="/learning-hub/"'),
     ('href="/#practice"', 'href="/advisory/"'),
-    ('href="/#insights"', 'href="/learning-hub/#publications"'),
+    ('href="/#insights"', 'href="/learning-hub/articles/"'),
 ]
 
 

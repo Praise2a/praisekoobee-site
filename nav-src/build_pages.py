@@ -28,11 +28,11 @@ FW = {
                'Too many initiatives started and too few finished.',
                'Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 mills.',
                '/frameworks/g-framework/', 'The G-Framework'),
-    'petrol': ('PETROL', 'Strategy execution',
+    'petrol': ('PETROL', 'Strategy planning',
                'An initiative that is technically sound and operationally impossible.',
                'A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot.',
                '/frameworks/petrol/', 'PETROL'),
-    'dift': ('DIFT Index', 'Strategy execution',
+    'dift': ('DIFT Index', 'Strategy planning',
              'The loudest breakdown beating the most expensive one.',
              'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site.',
              '/frameworks/dift-index/', 'DIFT Index'),
@@ -53,7 +53,7 @@ FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
     'higher': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
     'gframe': ('all', 0, 'The whole funnel, G0 to G5'),
     'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
-    'dift': ('-0.06,0.06', 0, 'Strategy execution: the neck at G3'),
+    'dift': ('-1,-0.06', 0, 'G0 to G2: DIFT shows why a project is needed'),
     'funnel': ('all', 1, 'The whole funnel and every gate'),
     'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
 }
@@ -83,9 +83,9 @@ def method_map(extra_class=''):
   <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
   <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
   <div class="pk-cols">
-    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('postatlab')}{fw_btn('profit')}</div>
+    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}{fw_btn('petrol')}</div>
     <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
-    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}{fw_btn('petrol')}{fw_btn('dift')}</div>
+    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}</div>
   </div>
   <div class="pk-spine">
     {fw_btn('funnel', 'Where the other six connect')}
@@ -149,7 +149,7 @@ HOME_MAIN = '''<main id="view-home">
         <ul class="pk-list">
           <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses grounded in heavy industry, with worked arithmetic</small></a></li>
           <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
-          <li><a href="/learning-hub/#publications"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
+          <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
         </ul>
       </div>
       <div>
@@ -275,7 +275,7 @@ HOME_MAIN = '''<main id="view-home">
 </section>
 
 <!-- Unpublished: the Insights section (six draft article teasers). It was removed from the page when the five-section layout went in.
-     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/#publications. -->
+     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/articles/. -->
 
 </main>
 '''
@@ -402,7 +402,9 @@ def hub_page():
   <p style="margin-top:16px"><a class="btn btn-ghost" href="/consulting/">Open Industry Toolkits</a></p></div>
 
   <div class="pk-block" id="publications"><h2>Articles and Publications</h2>
-  <p>Nothing is published here yet. One article is in progress: PROFIT, for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Until articles are live, new writing goes out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p></div>
+  <p>Longer writing on strategy deployment and sustainment. The latest are <a href="/learning-hub/articles/what-a-business-case-must-prove/" style="color:var(--accent)">What a business case must prove before a project starts</a>, <a href="/learning-hub/articles/why-your-project-list-never-gets-shorter/" style="color:var(--accent)">Why your project list never gets shorter</a> and <a href="/learning-hub/articles/why-improvements-slip-back/" style="color:var(--accent)">Why improvements slip back after the project team leaves</a>. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Shorter notes go out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p>
+  <p style="margin-top:12px">Case study: <a href="/learning-hub/case-studies/operational-readiness/" style="color:var(--accent)">Getting a new site ready to operate, gate by gate</a>, a worked example with invented figures that applies the 4D Approach along capital gates G0 to G5.</p>
+  <p style="margin-top:16px"><a class="btn btn-ghost" href="/learning-hub/articles/">All articles</a></p></div>
 </div></section>
 
 <section class="pk-sec" id="practice"><div class="wrap">
