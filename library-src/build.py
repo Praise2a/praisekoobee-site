@@ -58,6 +58,20 @@ TEMPLATES=[
          'The criteria, weights and thresholds are starting points. Replace them with the ones that fit your decision.'],
   links=[('Glossary: Countermeasure matrix','/library/glossary/#/term/countermeasure-matrix'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving')],
   preview=False),
+ dict(cat='decision-tools',slug='swot-analysis',cover='W',tag='Template',title='SWOT Analysis',sub='Excel workbook \u00b7 one page',short='List strengths, weaknesses, opportunities and threats on one printable page, mark what matters most, and turn the top items into three actions.',kind='Excel \u00b7 1 page',spec='Excel workbook, four boxes of ten items, priority rating, action list, guiding questions',fmt='Excel workbook (.xlsx)',file='swot-analysis.xlsx',size='X KB',
+  desc='A one-page SWOT worksheet. Internal factors (strengths and weaknesses) sit above external factors (opportunities and threats), each item gets a priority, and the page ends with the three actions that follow from them. A second sheet of guiding questions helps a group get started.',
+  inside=[('SWOT','The working page. Scope, date, facilitator and participants at the top, four boxes of ten items each, a High, Medium or Low priority drop-down on every item with a count of the High items in each box, and space for the top three actions with an owner and a due date. It prints on one portrait page.'),
+          ('Guiding Questions','Eight prompts for each of the four boxes, to start a group conversation. Use the ones that fit your scope and add your own.')],
+  use=['Name the scope: one site, one process, one product or one decision. A SWOT of a whole organization is too broad to act on.',
+       'Ask the group the guiding questions for each box and write what comes up, one idea per line.',
+       'Rate each item High, Medium or Low priority and look at the count of High items in each box.',
+       'Choose up to three actions at the bottom: build on a strength, fix a weakness, take an opportunity or guard against a threat. Give each an owner and a date.'],
+  notes=['Strengths and weaknesses are inside your control, and opportunities and threats are outside it. If you can change it yourself, it belongs in the top half.',
+         'A SWOT records views, not facts. Where you can, add the data behind an item before it drives a decision.',
+         'The sheet does not score or weight items. The priority rating is a prompt for discussion, so agree what High means before you start.',
+         'The Industry Toolkits page for SWOT explains the method in more depth.'],
+  links=[('Industry Toolkits: SWOT','/consulting/strategy/#fw-swot'),('Pugh Matrix template','/library/templates/pugh-matrix/'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')],
+  preview=False),
 ]
 
 _SID=[0]
@@ -85,6 +99,9 @@ def _cover(x,y,w,h,kind,lines,ed):
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
         g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+    elif kind=='quad':
+        qx=dx; qy=dy-22*s; qs=9*s
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(qx,qy,qs,qs,qx+qs+2*s,qy,qs,qs,qx,qy+qs+2*s,qs,qs,qx+qs+2*s,qy+qs+2*s,qs,qs,qx+qs*.5,qy+qs*.5)
     else:
         bw=.17*w; bh=22*s
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
@@ -101,8 +118,9 @@ L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
     if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
     if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
-SCENE_SET=_scene('Covers of the 5S Audit Workbook, the Pugh Matrix and the A3 Problem-Solving Report standing together',_cover(44,92,116,164,'stairs',L5,'Excel workbook')+_cover(152,72,130,184,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(262,44,150,212,'sheet',L3,'Excel workbook, prints on A3'))
+SCENE_SET=_scene('Covers of the 5S Audit Workbook, the A3 Problem-Solving Report, the Pugh Matrix and the SWOT Analysis standing together',_cover(20,112,100,141,'stairs',L5,'Excel workbook')+_cover(106,86,112,158,'sheet',L3,'Excel workbook, prints on A3')+_cover(200,62,124,175,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(300,36,136,192,'quad',['SWOT','Analysis'],'Excel workbook'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -229,6 +247,9 @@ QA=[
   ('How do I choose between several possible fixes?',
    '<p>Use a decision matrix so the comparison is explicit. Agree the criteria and their weights first, before anyone has a favourite, then score each option against every criterion. A classic Pugh matrix compares each option with a baseline as better, the same or worse. A weighted scoring matrix, like the template here, scores each option 1 to 5 and ranks the weighted totals.</p><p>Treat the result as a screening step. Scores are judgement, so write the evidence for each one, check whether different weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
    [('Pugh Matrix template','/library/templates/pugh-matrix/'),('Glossary: Countermeasure matrix',G+'countermeasure-matrix')]),
+  ('How do I run a SWOT so it leads to something?',
+   '<p>Start with a narrow scope: one site, one process or one decision. List the items in four boxes, then ask the group which few matter most, because an unranked list of thirty points leads nowhere. Strengths and weaknesses are inside your control, opportunities and threats are outside it.</p><p>Finish with up to three actions, each with an owner and a date. Without that step a SWOT is a discussion, not a plan. Treat the items as views to be tested with data, not as facts.</p>',
+   [('SWOT Analysis template','/library/templates/swot-analysis/'),('Industry Toolkits: SWOT','/consulting/strategy/#fw-swot')]),
   ('Why does every 5 Whys end at "human error"?',
    '<p>Because the chain stopped too early. "Human error" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people.</p><p>Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful.</p>',
    [('Glossary: 5 Whys',G+'five-whys'),('Glossary: Poka-yoke',G+'poka-yoke')]),
@@ -365,7 +386,7 @@ def main():
                 '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
                 t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel workbooks, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit for checking an area, the A3 report for working the problems it finds, and the Pugh matrix for choosing between the fixes.</p>'
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel workbooks, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit for checking an area, the A3 report for working the problems it finds, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
             '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
