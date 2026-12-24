@@ -139,6 +139,8 @@ def fmt(v, dp):
 
 
 def build():
+    global GLN
+    GLN = glossary_names()
     fams, refs, bms, raw, rels, cmps, steel = load()
     ids = [b for b, _ in raw]
     dup = {x for x in ids if ids.count(x) > 1}
@@ -239,6 +241,8 @@ def build():
             if not f.get('wex'): err('%s: no worked example (wex:) for a KPI without a calculator' % bid)
             if not f.get('req'): err('%s: no required data (req:) for a KPI without a calculator' % bid)
         if f.get('gl') and not isinstance(f['gl'], list): f['gl'] = [f['gl']]
+        for g in f.get('gl', []) or []:
+            if GLN and g not in GLN: err('%s: glossary term %s does not exist' % (bid, g))
         if f.get('learn'):
             u = f['learn'].split('|')[0].strip() if isinstance(f['learn'], str) else f['learn'][0]
             if not (u.startswith('/') and u.endswith('/') and os.path.isfile(os.path.join(ROOT, u.strip('/'), 'index.html'))): err('%s: learn link %s has no page' % (bid, u))
@@ -368,6 +372,16 @@ def page(K, R):
 
 
 # ------------------------------------------------------------------ report
+def glossary_names():
+    """Term names from the Glossary's own index, so links read as the Glossary names them."""
+    p = os.path.join(ROOT, 'library', 'glossary', 'ld', 'ld-index.js')
+    out = {}
+    if os.path.isfile(p):
+        for gid, name in re.findall(r'\{"id":"([a-z0-9-]+)","n":"([^"]+)"', open(p, encoding='utf-8').read()):
+            out.setdefault(gid, json.loads('"%s"' % name))
+    return out
+
+
 def report(K, R, B, edges, comps, areas, calc_n):
     by_ind = {i: 0 for i, _ in INDUSTRIES}; uni = 0
     for f in K.values():
@@ -420,7 +434,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'km'), exist_ok=True)
     data = dict(ind=INDUSTRIES, cat=CATEGORIES, sq=SQCDME, dep=DEPARTMENTS, src=SOURCES, viz=VIZ, types=TYPES, dirs=DIRS, routes=ROUTES,
                 k=[record_json(b, f) for b, f in sorted(K.items(), key=lambda x: x[1]['n'].lower())], refs=R, bm=B, edges=edges,
-                comps=comps, steel=areas, report=rep)
+                comps=comps, steel=areas, report=rep, gln=glossary_names())
     js = 'window.KM=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
     open(os.path.join(OUT, 'km', 'km-data.js'), 'w', encoding='utf-8').write(js)
     for fn in ('km.js', 'km.css'):

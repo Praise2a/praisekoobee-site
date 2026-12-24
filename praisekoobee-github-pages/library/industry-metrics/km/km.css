@@ -4,6 +4,7 @@
 .km-crumb{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 26px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .km-crumb a{color:var(--muted);text-decoration:none}.km-crumb a:hover{color:var(--paper)}
 .km-crumb [aria-current]{color:var(--paper)}
+#km-crumb-tail{display:contents}
 .km-static h3{margin:26px 0 8px}.km-static ul{padding-left:18px}.km-static li{margin:0 0 6px;color:var(--t2)}
 .km-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end}
 .km-head .standfirst,.km .standfirst{max-width:68ch;color:var(--t2)}
