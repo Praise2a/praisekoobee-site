@@ -89,7 +89,7 @@ ABOUT = """<section class="pg"><div class="wrap">
 <p>The figures above are employment results, not separate client engagements, and no employer or site is named. I have not attributed the savings or project counts to any single framework. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
 
 <h2 id="industries">Industry experience</h2>
-<p>Steel and tubular manufacturing, including melt shop, casting, rolling mill, scrap processing and shipping operations; supply chain and energy.</p>
+<ul class="pg-list"><li>Steel and tubular manufacturing: melt shop, casting, rolling mill, scrap processing and shipping operations</li><li>Supply chain</li><li>Energy</li></ul>
 
 <h2 id="credentials">Credentials</h2>
 <p>Held credentials, with ASQ shown in front of the ASQ certifications. An ASQ Master Black Belt portfolio is in progress.</p>

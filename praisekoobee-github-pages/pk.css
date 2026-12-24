@@ -313,3 +313,4 @@ body.locked{overflow:hidden}
 .hx-m{display:block;margin-top:6px;font-size:.76rem;letter-spacing:.04em;color:var(--t4)}
 .pk-more-bio h4{font-family:var(--sans,inherit);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--t2,var(--t3));margin:22px 0 0}
 .pk-more-bio h4+p{margin-top:6px}
+.pk-facts .pk-ln{display:block}.pk-facts .pk-ln+.pk-ln{margin-top:3px}
