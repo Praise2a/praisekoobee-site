@@ -151,7 +151,7 @@ def build_overview(b):
   <p class="ss-note">Handbooks are used as references for coverage only. Nothing in these courses is copied from them. For application, eligibility and fees for any ASQ certification, go to ASQ's own site.</p>
   <div style="margin:16px 0 40px">%s</div></section>
 </div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
-              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full 250-question attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.'), mb['url'], 'Open practice', E(NOTICE),
+              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full 250-question attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else ('A draft bank is being written in batches and is machine-checked only. A full 250-question attempt cannot be drawn until every domain has enough questions, and the practice page says so.' if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
     if b['id'] == 'yellow':
@@ -168,7 +168,7 @@ def build_overview(b):
 
 # ---------------------------------------------------------------- practice
 def build_practice(b):
-    mb = mbelt(b['id']); has = b['id'] == 'green'
+    mb = mbelt(b['id']); has = b['id'] in ('green', 'yellow')
     main = '''<header class="pk-page"><div class="wrap" style="--bc:%s">
   %s
   <p class="eyebrow">Practice</p><h1>%s practice</h1>
@@ -177,7 +177,7 @@ def build_practice(b):
 <div class="wrap" style="--bc:%s;padding-bottom:60px"><section class="ss-sec" style="border:0"><div id="ssp-root"><p>Loading practice. This page needs JavaScript.</p></div>%s</section></div>''' % (
         b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), ('Practice', None)]), E(b['name']), b['colour'], '')
     d = os.path.join(OUT, b['slug'], 'practice'); os.makedirs(d, exist_ok=True)
-    extra = '<script src="%sss-engine.js"></script>\n%s<script src="%sss-practice.js"></script>\n' % (BASE, ('<script src="%sbank-green.js"></script>\n' % BASE) if has else '', BASE)
+    extra = '<script src="%sss-engine.js"></script>\n%s<script src="%sss-practice.js"></script>\n' % (BASE, ('<script src="%sbank-' + b['id'] + '.js"></script>\n') % BASE if has else '', BASE)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s practice | Six Sigma Sensei' % b['name'], 'Practice questions for the %s course, drawn by domain without repeating recent questions. Preview.' % b['name'], mb['url'] + 'practice/', 'ss', main, 'practice:' + b['id'], extra))
 
 # ---------------------------------------------------------------- lesson
@@ -365,11 +365,10 @@ def build_data():
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 
 def build_banks():
-    import bank_green
-    bank = dict(version='sample-0.1', belt='green', items=bank_green.ITEMS)
-    open(os.path.join(OUT, 'bank-green.js'), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.green=' + json.dumps(bank, ensure_ascii=False) + ';\n')
-
-os.makedirs(OUT, exist_ok=True)
+    import bank_green, bank_yellow
+    for belt, items, ver in (('green', bank_green.ITEMS, 'sample-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1')):
+        bank = dict(version=ver, belt=belt, items=items)
+        open(os.path.join(OUT, 'bank-%s.js' % belt), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.%s=' % belt + json.dumps(bank, ensure_ascii=False) + ';\n')
 build_banks(); build_data(); build_library()
 for b in C.BELTS: build_overview(b); build_practice(b)
 build_lesson()
