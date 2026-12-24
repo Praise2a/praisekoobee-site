@@ -109,7 +109,7 @@ HOME_MAIN = '''<main id="view-home">
     <p class="eyebrow">Operational Excellence &amp; Strategy Execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
     <p class="lede">I help organizations translate strategy into measurable operational results, prioritize the right improvement initiatives and sustain performance across complex operations.</p>
-    <p class="pk-proof">My background is in steel and tubular manufacturing, where most recently I led the business system across eight mills. I work with executives, operations and plant managers, and improvement leaders.</p>
+    <p class="pk-proof">My background is in steel and tubular manufacturing, where I led the business system across eight mills. I work with executives, operations and plant managers, and improvement leaders.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenge</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
@@ -241,9 +241,9 @@ HOME_MAIN = '''<main id="view-home">
     <div>
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Grounded in operations.<br><em>Driven by strategy and execution.</em></h2>
-      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. My work brings together engineering, business strategy, continuous improvement and organizational change to help organizations translate strategic priorities into measurable and sustainable performance.</p>
+      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. My work brings together engineering, business strategy, continuous improvement and organizational change to translate strategic priorities into measurable and sustainable performance.</p>
       <p class="bio">My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. The portfolio encompassed more than 1,200 improvement projects and over $20 million in documented savings.</p>
-      <p class="bio">I developed the <a href="/frameworks/">Koobee Method</a> to address recurring challenges in complex operations. Through this platform, I share my original frameworks, practical tools and professional insights to help leaders, practitioners and organizations strengthen their ability to execute strategy and sustain improvement.</p>
+      <p class="bio">My approach is grounded in systems thinking, evidence-based decision-making and the practical realities of industrial operations. These experiences shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution and operational excellence.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span>Steel and tubular manufacturing, including melt shop, casting, rolling mill, scrap processing and shipping operations; supply chain and energy.</span></li>

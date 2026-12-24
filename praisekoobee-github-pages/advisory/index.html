@@ -87,7 +87,9 @@ img{max-width:100%}
 .adv-hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:64px;align-items:end}
 .adv-hero h1{font-size:clamp(2.7rem,6vw,4.8rem)}
 .adv-hero .lede{margin-top:26px;font-size:1.08rem;color:var(--t1);max-width:62ch}
-.adv-hero .cta{margin-top:34px}
+.adv-hero .cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.adv-ch{margin-top:16px;font-size:.93rem;color:var(--t2,var(--t3))}.adv-ch b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:4px}
+.adv-det p a{color:var(--accent)}
 .adv-for{border-left:1px solid var(--line);padding-left:32px;display:grid;gap:22px}
 .adv-for h2{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0 0 8px}
 .adv-for p{color:var(--t1);font-size:.95rem;line-height:1.55}
@@ -721,10 +723,10 @@ footer{padding:72px 0 40px}
     <a class="brand" href="/" aria-label="Praise Koobee – Home"><span class="mono" aria-hidden="true">PK</span><span class="bname" aria-hidden="true">Praise<small>Koobee</small></span></a>
     <ul>
       <li><a class="link" data-sec="about" href="/about/">About</a></li>
-      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
         <div class="drop" id="dd-method"><div class="dp"><a href="/frameworks/"><b>Overview</b><small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel"><b>The Asymmetric Funnel</b><small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/"><b>DIFT Index</b><small>Downtime prioritization</small></a><a href="/frameworks/profit/"><b>PROFIT</b><small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/"><b>The G-Framework</b><small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/"><b>PETROL</b><small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/"><b>H.I.G.H.E.R. S.I.D.</b><small>Systems thinking</small></a><a href="/frameworks/post-at-lab/"><b>POST AT LAB</b><small>KPI design</small></a><a href="/frameworks/4d-approach/"><b>The 4D Approach</b><small>Capital programs and commissioning</small></a></div></div>
       </li>
+      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
         <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols"><div class="dcol"><p class="dh">LEARN</p><a href="/lean-sensei/"><b>Lean Sensei</b><small>Twelve courses with worked arithmetic</small></a><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, explained</small></a></div><div class="dcol"><p class="dh">PRACTICE</p><a href="/lean-games/"><b>Lean Games</b><small>Eight 3D games to play against a clock</small></a><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses and games</small></a><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a><a href="/assessment/"><b>Self-Assessment</b><small>How mature is your operational excellence system?</small></a></div><div class="dcol"><p class="dh">REFERENCE</p><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></div></div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
       </li>
@@ -739,9 +741,9 @@ footer{padding:72px 0 40px}
 <div class="menu" id="menu" hidden>
   <div class="inner">
     <a class="m" href="/about/">About</a>
-    <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
     <div class="msub" id="m-method" hidden><a href="/frameworks/">Overview<small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel">The Asymmetric Funnel<small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/">DIFT Index<small>Downtime prioritization</small></a><a href="/frameworks/profit/">PROFIT<small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/">The G-Framework<small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/">PETROL<small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.<small>Systems thinking</small></a><a href="/frameworks/post-at-lab/">POST AT LAB<small>KPI design</small></a><a href="/frameworks/4d-approach/">The 4D Approach<small>Capital programs and commissioning</small></a></div>
+    <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
     <div class="msub" id="m-hub" hidden><p class="mh">LEARN</p><a href="/lean-sensei/">Lean Sensei<small>Twelve courses with worked arithmetic</small></a><a href="/consulting/">Industry Toolkits<small>99 consulting frameworks, explained</small></a><p class="mh">PRACTICE</p><a href="/lean-games/">Lean Games<small>Eight 3D games to play against a clock</small></a><a href="/learning-hub/#simulations">Interactive Simulations<small>Simulators inside the courses and games</small></a><a href="/library/templates/">Templates and Tools<small>Audit and A3 templates, free to download</small></a><a href="/assessment/">Self-Assessment<small>How mature is your operational excellence system?</small></a><p class="mh">REFERENCE</p><a href="/library/glossary/">Glossary<small>Lean terms with diagrams</small></a><a href="/library/qa/">Questions and Answers<small>Short answers to common questions</small></a></div>
     <div class="mrow"><a class="m" href="/learning-hub/articles/">Insights</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-insights" aria-label="Show the Insights links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
@@ -756,41 +758,49 @@ footer{padding:72px 0 40px}
   <div class="wrap">
     <div class="grid">
       <div>
-        <span class="num">01 &mdash; Introduction and impact</span>
-        <h1 id="h-intro">Where the plan <em>meets the plant.</em></h1>
-        <p class="lede">I help organizations translate strategic priorities into measurable operational results. From setting targets and designing business systems to governing execution and building internal capability, I work alongside leadership and frontline teams to make improvement last.</p>
-        <p class="cta"><a class="btn btn-solid jump" href="#enquire" data-jump="enquire">Discuss Your Operational Challenge</a></p>
+        <span class="num">Advisory</span>
+        <h1 id="h-intro">From strategic priorities<br><em>to operational performance.</em></h1>
+        <p class="lede">I work with executives, operational leaders and improvement teams to strengthen strategy execution, improve organizational performance and build sustainable management systems.</p>
+        <p class="lede" style="margin-top:16px">My advisory approach combines engineering discipline, systems thinking and practical operational experience to help organizations identify performance gaps, establish priorities and translate improvement opportunities into measurable action.</p>
+        <p class="cta"><a class="btn btn-solid jump" href="#enquire" data-jump="enquire">Discuss Your Operational Challenge</a> <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a></p>
       </div>
       <div class="adv-for">
         <div><h2>Who I work with</h2><p>Executives, operations and plant managers, and improvement leaders in organizations that run on complex operations.</p></div>
         <div><h2>What I fix</h2><p>Targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on.</p></div>
       </div>
     </div>
-    <p class="adv-note">Track record: the figures from my work leading a business system across eight mills, and what each one covers, are under <a href="/about/#impact">Professional Impact</a> on the About page.</p>
+    <p class="adv-note">For my professional background and credentials, see <a href="/about/">About</a>.</p>
   </div>
 </section>
 
 <section class="as" id="services" aria-labelledby="h-services"><span id="areas-of-work"></span>
   <div class="wrap">
     <div class="adv-head">
-      <span class="num">02 &mdash; Advisory services</span>
+      <span class="num">Advisory services</span>
       <h2 id="h-services">From strategy <em>to execution.</em></h2>
-      <p>Six areas of work, grouped the way a plan actually travels: set the targets, put governance around the work, then make the results hold.</p>
+      <p>Three core areas, grouped the way a plan actually travels: set the targets, put governance around the work, then make the results hold.</p>
       <p class="adv-flow" aria-label="Progression">Strategy Planning<i aria-hidden="true">&rarr;</i>Strategy Deployment<i aria-hidden="true">&rarr;</i>Strategy Execution</p>
     </div>
+    <!-- NEW COPY (Claude, 24 Dec 2026): challenge, benefits and framework lines below are newly written from existing site wording. Praise to confirm. -->
     <div class="adv-cols">
       <article class="adv-col" aria-labelledby="c1">
         <span class="k">01</span>
         <h3 id="c1">Strategy Planning</h3>
         <p class="tl">Define what matters.</p>
         <p>I help leadership teams establish priorities, quantify performance gaps and translate strategic objectives into measurable operational targets.</p>
-        <ul class="adv-caps"><li>Strategy Planning and Target Setting</li><li>Measurement and KPI Architecture</li></ul>
-        <details><summary>Details and typical outputs</summary>
+        <p class="adv-ch"><b>The business challenge</b>Targets nobody can act on, priorities that shift between reviews, and measures that report results without explaining them.</p>
+        <ul class="adv-caps" aria-label="Relevant areas"><li>Operational performance assessments</li><li>Strategic priority development</li><li>Benchmarking and gap analysis</li><li>Business case development</li><li>Improvement opportunity identification</li><li>Performance measurement and KPI design</li></ul>
+        <details><summary>Approach, deliverables and benefits</summary>
           <div class="adv-det">
+            <h4>Approach</h4>
             <p><b>Strategy Planning and Target Setting</b>Establish priorities against credible benchmarks, quantify the financial and operational consequences of performance gaps, and define targets that plant teams can act on.</p>
             <p><b>Measurement and KPI Architecture</b>Design performance measures with clear definitions, accountable owners and a direct connection to business objectives and operational decisions.</p>
-            <h4>Typical outputs</h4>
+            <h4>Potential deliverables</h4>
             <ul><li>Strategic priorities and measurable objectives</li><li>Performance gap assessments</li><li>KPI architecture and target-setting criteria</li></ul>
+            <h4>Potential organizational benefits</h4>
+            <p>Priorities leadership can defend, targets plant teams can act on, and measures tied to decisions.</p>
+            <h4>Relevant Koobee frameworks</h4>
+            <p><a href="/frameworks/dift-index/">DIFT Index</a>, <a href="/frameworks/post-at-lab/">POST AT LAB</a>, <a href="/frameworks/profit/">PROFIT</a> and <a href="/frameworks/petrol/">PETROL</a>.</p>
           </div>
         </details>
       </article>
@@ -799,13 +809,19 @@ footer{padding:72px 0 40px}
         <h3 id="c2">Strategy Deployment</h3>
         <p class="tl">Turn priorities into governed work.</p>
         <p>I help organizations translate strategic objectives into a manageable portfolio of initiatives, supported by clear decision criteria, accountability and execution capacity.</p>
-        <ul class="adv-caps"><li>Business System and Stage-Gate Design</li><li>Portfolio Governance and WIP Control</li></ul>
-        <details><summary>Details and typical outputs</summary>
+        <p class="adv-ch"><b>The business challenge</b>More initiatives started than finished, and nobody able to say which to stop.</p>
+        <ul class="adv-caps" aria-label="Relevant areas"><li>Strategy deployment</li><li>Portfolio prioritization</li><li>Initiative selection</li><li>Governance and accountability</li><li>Resource and capacity alignment</li><li>Organizational change management</li></ul>
+        <details><summary>Approach, deliverables and benefits</summary>
           <div class="adv-det">
+            <h4>Approach</h4>
             <p><b>Business System and Stage-Gate Design</b>Design an operating system with clear governance, evidence-based decision gates, defined responsibilities and practical requirements for moving work forward.</p>
             <p><b>Portfolio Governance and WIP Control</b>Prioritize initiatives, manage execution capacity, establish work-in-progress limits and make stalled projects visible before they consume additional resources.</p>
-            <h4>Typical outputs</h4>
+            <h4>Potential deliverables</h4>
             <ul><li>Strategy deployment architecture</li><li>Stage-gate governance frameworks</li><li>Portfolio prioritization and capacity controls</li></ul>
+            <h4>Potential organizational benefits</h4>
+            <p>A shorter, ranked portfolio, named ownership, and work matched to the capacity the plant has to finish it.</p>
+            <h4>Relevant Koobee frameworks</h4>
+            <p><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.</a> and the Asymmetric Funnel within <a href="/frameworks/g-framework/#asymmetric-funnel">The G-Framework</a>.</p>
           </div>
         </details>
       </article>
@@ -814,13 +830,19 @@ footer{padding:72px 0 40px}
         <h3 id="c3">Strategy Execution</h3>
         <p class="tl">Deliver results that hold.</p>
         <p>I work with leaders and frontline teams to execute improvement initiatives, embed new ways of working and develop the internal capability required to sustain performance.</p>
-        <ul class="adv-caps"><li>Change Management and Sustainment</li><li>Capability Building and Coaching</li></ul>
-        <details><summary>Details and typical outputs</summary>
+        <p class="adv-ch"><b>The business challenge</b>Gains that fade once the project team moves on.</p>
+        <ul class="adv-caps" aria-label="Relevant areas"><li>Operational excellence</li><li>Continuous improvement</li><li>Lean Six Sigma</li><li>Project and program governance</li><li>Benefits realization</li><li>Performance management</li><li>Sustainability and control systems</li></ul>
+        <details><summary>Approach, deliverables and benefits</summary>
           <div class="adv-det">
+            <h4>Approach</h4>
             <p><b>Change Management and Sustainment</b>Prosci-structured adoption carried through reinforcement, ownership and performance monitoring, so results continue after implementation.</p>
             <p><b>Capability Building and Coaching</b>Develop internal problem-solving capability through practical coaching, Green Belt and Black Belt mentoring on live projects, standardized methods and knowledge transfer.</p>
-            <h4>Typical outputs</h4>
+            <h4>Potential deliverables</h4>
             <ul><li>Implementation and sustainment plans</li><li>Change adoption and reinforcement plans</li><li>Coaching, training and knowledge-transfer materials</li></ul>
+            <h4>Potential organizational benefits</h4>
+            <p>Improvements that hold after handover, with internal owners who can run the system without outside help.</p>
+            <h4>Relevant Koobee frameworks</h4>
+            <p><a href="/frameworks/g-framework/">The G-Framework</a> and, for capital programs, the <a href="/frameworks/4d-approach/">4D Approach</a>.</p>
           </div>
         </details>
       </article>
@@ -843,7 +865,7 @@ footer{padding:72px 0 40px}
 <section class="as" id="how-i-work" aria-labelledby="h-how">
   <div class="wrap">
     <div class="adv-head" style="margin-bottom:34px">
-      <span class="num">03 &mdash; How I work</span>
+      <span class="num">How I work</span>
       <h2 id="h-how">How <em>I work.</em></h2>
     </div>
     <div class="adv-work">
@@ -857,7 +879,7 @@ footer{padding:72px 0 40px}
     <dl class="adv-facts">
       <div><dt>Based in</dt><dd>Regina, Saskatchewan, Canada</dd></div>
       <div><dt>Sectors</dt><dd>Open to all sectors. Experience includes manufacturing, supply chain and energy.</dd></div>
-      <div><dt>Credentials</dt><dd class="adv-creds"><span><abbr title="Professional Engineer, APEGS">P.Eng.</abbr>,</span> <span><abbr title="Project Management Professional">PMP</abbr>,</span> <span><abbr title="ASQ Certified Six Sigma Black Belt">ASQ CSSBB</abbr>,</span> <span><abbr title="ASQ Certified Manager of Quality / Organizational Excellence">ASQ CMQ/OE</abbr>,</span> <span><abbr title="ASQ Certified Quality Engineer">ASQ CQE</abbr>,</span> <span>ASQ Lean Specialized Credential,</span> <span><abbr title="Prosci Certified Change Practitioner">Prosci CCP</abbr>,</span> <span>DASSM</span></dd></div>
+
     </dl>
     <p class="adv-more"><a href="/frameworks/">Explore the frameworks behind my approach.</a></p>
   </div>
@@ -866,7 +888,7 @@ footer{padding:72px 0 40px}
 <section class="as" id="enquire" aria-labelledby="h-contact">
   <div class="wrap">
     <div class="adv-contact">
-      <span class="num">04 &mdash; Get in touch</span>
+      <span class="num">Get in touch</span>
       <h2 id="h-contact">Let&rsquo;s discuss your <em>operational challenge.</em></h2>
       <p>Whether you are establishing an improvement system, addressing a struggling portfolio or working to sustain operational results, tell me what you are trying to achieve and where the challenges are.</p>
       <p>Professional, employment and collaboration enquiries are welcome too.</p>
@@ -875,11 +897,11 @@ footer{padding:72px 0 40px}
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name" required aria-describedby="eq-name-err"><span class="err" id="eq-name-err">Please enter your name.</span></div>
           <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="eq-email-err"><span class="err" id="eq-email-err">That email address does not look right. Check it and try again.</span></div>
           <div class="field full"><label for="eq-org">Organization <span class="opt">(optional)</span></label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
-          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Strategy planning</option><option>Strategy deployment</option><option>Strategy execution</option><option>Improvement portfolio or KPI design</option><option>Downtime prioritization</option><option>Capital project governance</option><option>The Koobee Method or learning resources</option><option>Employment or collaboration</option><option>Something else</option></select></div>
+          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Leadership Opportunities</option><option>Advisory Services</option><option>Strategy and Operational Excellence</option><option>The Koobee Method</option><option>Learning and Professional Development</option><option>Speaking and Collaboration</option><option>General Enquiry</option></select></div>
           <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" required placeholder="What are you trying to improve, and what is getting in the way?" aria-describedby="eq-detail-err"></textarea><span class="err" id="eq-detail-err">Add a line or two on what you are trying to improve so I can tell whether I am the right person.</span></div>
           <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
-        <p style="margin-top:22px"><button type="submit" class="btn btn-solid" id="eq-send">Send Enquiry</button></p>
+        <p style="margin-top:22px"><button type="submit" class="btn btn-solid" id="eq-send">Send Message</button></p>
       </form>
       <p id="enquiremsg" role="status" aria-live="polite" hidden></p>
       <p class="adv-alt">Prefer email? Write to <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
@@ -971,7 +993,7 @@ footer{padding:72px 0 40px}
       eqMsg.hidden = false; eqMsg.textContent = 'Sending your message\u2026';
       sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', '')
         .then(function(x){
-          eqBusy = false; eqBtn.disabled = false; eqBtn.textContent = 'Send Enquiry'; eform.removeAttribute('aria-busy');
+          eqBusy = false; eqBtn.disabled = false; eqBtn.textContent = 'Send Message'; eform.removeAttribute('aria-busy');
           if (x.ok) { eqMsg.textContent = x.text; eform.reset(); }
           else { eqMsg.innerHTML = 'Your message did not go through, and nothing was lost on your side. Please try again, or email <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.'; }
         });
