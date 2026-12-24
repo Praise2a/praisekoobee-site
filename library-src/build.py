@@ -42,20 +42,20 @@ TEMPLATES=[
          'Nothing here is locked, and the example prompts are only prompts. No data is pre-filled.'],
   links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Pareto','/library/glossary/#/term/pareto'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching')],
   preview=False),
- dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 concept selection',short='Compare solution options against a baseline on weighted criteria. Working scores, counts, a ranking and a check on whether the weights decide the result.',kind='Excel \u00b7 1 page',spec='Excel workbook, 7 criteria, up to 4 concepts, scores and ranking',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
-  desc='A concept selection matrix for choosing between solution options. Compare up to four concepts against a baseline on seven weighted criteria, then read the scores, counts and ranking, which work themselves out.',
-  inside=[('Pugh Matrix','The sheet. Seven criteria with weights from 1 to 5, a baseline (the datum), and Concepts A to D scored with S, +, -, ++ or -- from a drop-down list. Better cells turn green and worse cells red. A notes column holds the reason for each score. It prints on one landscape page.'),
-          ('Results','Weighted score for each concept, the count of criteria better, worse and the same, an unweighted score, the score as a percentage of the best possible, a rank, the leading concept (it says so when there is a tie) and a score chart.'),
-          ('Read Me','The steps, the scoring rule and the limits.')],
-  use=['Name the datum, usually the current way or the best-known alternative, and name the concepts.',
-       'Check the criteria and set a weight from 1 to 5 for each one, as a team, before any scoring.',
-       'Compare each concept with the datum one criterion at a time and pick a symbol. Judge every criterion so that + always means better for the project (cheaper, safer, lower risk).',
-       'Read the counts and the - cells as well as the total, then see whether the unweighted ranking agrees with the weighted one.'],
-  notes=['Scoring: S = 0, + = +1, - = -1, ++ = +2, -- = -2, each multiplied by the weight. The symbols have no fixed numbers, so the +2 and -2 values for ++ and -- are a convention chosen for this template. Change the formulas if your team uses another scale.',
-         'The criteria and the layout of the sheet come from the Pugh analysis tab in the DMAIC toolkit used for this site. Rename or replace the criteria to suit your decision.',
-         'Scores are judgement. Write the reason for each symbol in the Notes column so another team can see why you scored it that way.',
-         'A concept can lead on points and still fail on a criterion that matters, such as safety. The sheet warns when there are - or -- cells, and when the weights change the ranking.',
-         'It is a screening tool. A common next step is to take the leader, improve it with the best features of the others, and run the matrix again.'],
+ dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 project prioritisation',short='Score up to ten projects 1 to 5 against eight weighted criteria. Weighted scores and ranks work themselves out, and a rubric defines every score.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, 10 projects, 8 weighted criteria, weighted score and rank',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
+  desc='A weighted scoring matrix for ranking competing projects or options. Score each against eight criteria, 1 to 5, and the sheet gives a weighted score and a rank. A rubric and detailed definitions say what each score means.',
+  inside=[('Scoring','The working sheet. A weight row you can change, then up to ten projects scored 1 to 5 against eight criteria. The weighted score and the rank fill in by themselves, the top rank turns green and a check warns if the weights do not add up to 100. It prints on one landscape page.'),
+          ('Rubric','The thresholds for scores 5 to 1 on every criterion, the weight of each criterion with the reason for it, and a note on the two criteria that run in opposite directions.'),
+          ('Detailed Definitions','A plain-language definition of every score level, for use in a scoring session.')],
+  use=['Agree the criteria and the weights as a team before any project is scored, and change the orange weight row if you need to. The weights should total 100.',
+       'List the projects or options in the first column.',
+       'Score each project 1 to 5 on every criterion, using the Rubric. Write down the evidence behind each score.',
+       'Read the rank, then look at the individual scores behind it: a project can rank well and still score 1 on a criterion that matters.'],
+  notes=['This sheet scores every option 1 to 5 on a common scale and ranks the weighted totals. A classic Pugh matrix instead compares each option with a baseline using better, same or worse. The criteria and layout follow a scoring workbook built for capital project prioritisation; the rubric and definitions here are written to be general.',
+         'Operational Risk Reduction and Project Execution Risk run in opposite directions: 5 means the risk you carry today is critical, and 5 on execution means the project is easy to deliver.',
+         'Scores are judgement. A weighted total looks precise, so check whether a different set of weights would change the ranking before you act on it.',
+         'Projects with the same weighted score share a rank. A project with an empty score is still ranked, so finish scoring before you read the rank.',
+         'The criteria, weights and thresholds are starting points. Replace them with the ones that fit your decision.'],
   links=[('Glossary: Countermeasure matrix','/library/glossary/#/term/countermeasure-matrix'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving')],
   preview=False),
 ]
@@ -99,7 +99,7 @@ def _scene(label,covers):
     return s
 L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
-    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, concept selection'))
+    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
     if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
 SCENE_SET=_scene('Covers of the 5S Audit Workbook, the Pugh Matrix and the A3 Problem-Solving Report standing together',_cover(44,92,116,164,'stairs',L5,'Excel workbook')+_cover(152,72,130,184,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(262,44,150,212,'sheet',L3,'Excel workbook, prints on A3'))
@@ -227,7 +227,7 @@ QA=[
    '<p>A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures.</p><p>Watch for confirmation bias, where you only look for evidence that fits. The A3 template has a box for how the cause was verified.</p>',
    [('Glossary: Root cause verification',G+'root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')]),
   ('How do I choose between several possible fixes?',
-   '<p>Use a decision matrix so the comparison is explicit. In a Pugh matrix you pick a baseline, usually the current way, agree the criteria and their weights first, then compare each option with the baseline one criterion at a time as better, the same or worse. Add up the weighted scores, then read the - cells as well as the total.</p><p>Treat the result as a screening step. Scores are judgement, so write the reason for each one, check whether the weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
+   '<p>Use a decision matrix so the comparison is explicit. Agree the criteria and their weights first, before anyone has a favourite, then score each option against every criterion. A classic Pugh matrix compares each option with a baseline as better, the same or worse. A weighted scoring matrix, like the template here, scores each option 1 to 5 and ranks the weighted totals.</p><p>Treat the result as a screening step. Scores are judgement, so write the evidence for each one, check whether different weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
    [('Pugh Matrix template','/library/templates/pugh-matrix/'),('Glossary: Countermeasure matrix',G+'countermeasure-matrix')]),
   ('Why does every 5 Whys end at "human error"?',
    '<p>Because the chain stopped too early. "Human error" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people.</p><p>Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful.</p>',
@@ -357,7 +357,7 @@ def main():
         for t_ in TEMPLATES:
             zi=zipfile.ZipInfo(t_['file'],(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED; z.writestr(zi,open(FD+t_['file'],'rb').read())
         zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
-        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
+        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'These are blank Excel workbooks. Start with the instructions at the top of each main sheet, and read the Read Me or Rubric sheet where there is one.\n')
     zsize=os.path.getsize(FD+zname)//1024
     def cover_of(t_): return scene_single(t_['cover'])
     def card(t_):
