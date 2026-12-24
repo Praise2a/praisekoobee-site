@@ -10,21 +10,19 @@ CATS={
  'problem-solving':('Problem Solving','Structured reports and worksheets for working a problem from facts to cause to action to check.'),
 }
 TEMPLATES=[
- dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Workbook',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit form with a score table, totals and a radar chart. Five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, scored 0 to 5.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items, radar chart, action log',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='19 KB',
-  desc='A one-page 5S audit form for a single work area: five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, with a score table, totals and a radar chart that work themselves out.',
-  inside=[('5S Audit','The form. Area, manager, auditor and date at the top. Five blocks of five check items, each scored 0 to 5 with a column for the evidence you saw. Each block gives a subtotal and an average. Scores of 2 or lower turn red, 4 and 5 turn green. It prints on one landscape page.'),
-          ('Category table and radar chart','Average score for each of the five categories, the previous score you type in, and the % change, plus total points, the 5S score as a percentage of the maximum, and a five-axis radar chart.'),
-          ('Actions','A log for 40 findings: question number, finding, action, owner, target date and status. Overdue items and items with no owner or date are flagged.'),
-          ('History','One row per audit, pasted from the form, with a trend chart for each category.')],
-  use=['Print the form, or use a laptop or tablet in the area. Score what you can see, and write down where you saw it.',
-       'Score all 25 check items. Leave one blank only if it truly does not apply, and say why. The form shows how many are scored.',
-       'Log every item scored 2 or lower on the Actions sheet with an owner and a target date.',
-       'At the next audit, type the previous category averages and 5S score into the Previous score column to see the change.'],
-  notes=['The scale is 0 to 5: 0 nothing in place, up to 5 done, routine, and checked by someone outside the team, with evidence. The wording is a working convention, not a standard.',
-         'The audit tool in the Lean Sensei 5S course uses a 0 to 4 scale. Do not compare scores between the two.',
-         'The workbook sets no pass mark. Agree with your site what score is acceptable before the first audit.',
+ dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Checklist',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit checklist for any plant: 25 check items in five blocks, each scored 0 to 4, with subtotals, a total out of 100 and a target score of 80.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items scored 0 to 4, target score, filled-in example',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='X KB',
+  desc='A one-page 5S audit checklist for a single work area. Twenty-five plain-language check items sit in five blocks: Sort, Set Locations and Limits, Shine and Sweep, Standardise and Sustain. You score each 0 to 4 and the sheet adds up the subtotals and the total against a target of 80 out of 100.',
+  inside=[('5S Audit (blank)','The working sheet. Audit area, auditor and date at the top, then 25 check items, each with a question that can be answered by looking or by asking an operator. A 0 to 4 score is entered in the column for that score. Subtotals for each of the five blocks and the actual score out of 100 fill in themselves, and the actual score turns green when it reaches the target. It prints on one landscape page.'),
+          ('5S Audit (example)','The same sheet with invented sample scores and a note, so you can see how a finished audit reads. The names and scores are made up. Do not use it for a real audit.')],
+  use=['Print the sheet, or use a laptop or tablet in the area. Write the area and the date, and walk the area with the checklist.',
+       'Score each check item 0 to 4 by typing the score in its own column. Score what you can see, and ask an operator where the item says to.',
+       'Compare the actual score with the target. The target of 80 is editable, so agree the number with your site before the first audit.',
+       'Write the findings under Notes, give each an owner and a date, and audit the area again to see whether the score moved.'],
+  notes=['The scale is 0 to 4: 0 very poor, 1 poor, 2 average, 3 good, 4 very good. It is the same 0 to 4 range as the audit tool in the Lean Sensei 5S course.',
+         'The maximum is 100 (25 items at 4 points). The target of 80 is a starting figure, not a standard, so change it to the level your site agrees.',
+         'The sheet has no action log or history. Keep findings in the Notes box or in your own action tracker.',
          'Calibrate the auditors. Two people scoring the same area often differ by a point, so audit one area together before scoring separately.',
-         'The workbook is blank and the sheets are not locked. Change the check items to fit your site, and update the formula ranges if you add or remove rows.'],
+         'The sheets are not locked. Change the check items to fit your site, and update the subtotal formulas if you add or remove rows.'],
   links=[('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/'),('5S Workplace Transformation game','/lean-games/5s-workplace/'),('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging')],
   preview=True),
  dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Word document \u00b7 one landscape page',short='The A3 problem-solving layout on one landscape page, from background and current conditions to analysis, countermeasures, plan and follow-up. Layout by John Shook and David Verble.',kind='Word \u00b7 1 page',spec='Word document, one landscape page, seven sections with prompts',fmt='Word document (.docx)',file='a3-problem-solving-report.docx',size='X KB',
@@ -115,13 +113,13 @@ def _scene(label,covers):
             '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
     for k in ('bg','fl','sh'): s=s.replace('id="%s"'%k,'id="%s%d"'%(k,n)).replace('url(#%s)'%k,'url(#%s%d)'%(k,n))
     return s
-L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
+L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
     if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
-    if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
     if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
-SCENE_SET=_scene('Covers of the 5S Audit Workbook, the A3 Problem-Solving Report, the Pugh Matrix and the SWOT Analysis standing together',_cover(20,112,100,141,'stairs',L5,'Excel workbook')+_cover(106,86,112,158,'sheet',L3,'Word document, one page')+_cover(200,62,124,175,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(300,36,136,192,'quad',['SWOT','Analysis'],'Excel workbook'))
+SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Pugh Matrix and the SWOT Analysis standing together',_cover(20,112,100,141,'stairs',L5,'Excel workbook')+_cover(106,86,112,158,'sheet',L3,'Word document, one page')+_cover(200,62,124,175,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(300,36,136,192,'quad',['SWOT','Analysis'],'Excel workbook'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -150,14 +148,14 @@ QA=[
    '<p>Start with one area, not the whole plant. Photograph it first, so you have a before picture and can show what changed. Then sort: put a red tag on everything you cannot say is needed for the work done there, and move tagged items to a holding area for a set period (two weeks is common, but the length is your call). Only after that decide fixed places for what remains.</p><p>Do not start with painting lines or buying shadow boards. Those only make a cluttered layout look tidy.</p>',
    [('Glossary: 5S',G+'5s'),('Glossary: Red tagging',G+'red-tagging'),('Play the 5S game','/lean-games/5s-workplace/')]),
   ('Why do 5S results fade after a few weeks?',
-   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit workbook has check items on each of these.</p>',
-   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
+   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit checklist has check items on each of these.</p>',
+   [('5S Audit Checklist','/library/templates/5s-audit-workbook/'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
   ('What is the difference between 5S and visual management?',
    '<p>5S is the discipline of keeping the workplace sorted, laid out, clean and standardized. Visual management is the use of signs, boards, colours and signals so that anyone can tell at a glance whether the work is normal or abnormal. 5S makes visual management possible: a fixed place for every item is what makes a missing item visible.</p>',
    [('Glossary: Visual management',G+'visual-management'),('Glossary: Andon',G+'andon')]),
   ('How do I run a 5S audit without it turning into a score chase?',
    '<p>Make the score the start of a conversation. Write down the evidence for every score, log each low score as an action with an owner and a date, and look at the trend and the weakest category rather than the total. Calibrate auditors by auditing one area together first, because two people often differ by a point.</p><p>If a low score leads to blame, people will start to score generously or hide problems. The audit questions in the course treat that as a Sustain failure: low scores should lead to action, not blame.</p>',
-   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Glossary: Kamishibai boards',G+'kamishibai')]),
+   [('5S Audit Checklist','/library/templates/5s-audit-workbook/'),('Glossary: Kamishibai boards',G+'kamishibai')]),
  ]),
  ('Flow and Pull',[
   ('How do I calculate takt time?',
@@ -230,7 +228,7 @@ QA=[
    [('Glossary: Standardized work',G+'standardized-work'),('Glossary: SOPs',G+'sops'),('Lean Sensei: Standard Work','/lean-sensei/standard-work/')]),
   ('How do I write standard work that operators will actually use?',
    '<p>Write it from watching the real work, with the operators, not from the office. Time the elements, agree the best known sequence, and put the standard where the work is done. Operators who take part in setting the standard are the ones most likely to notice when it no longer matches the job. Then audit it and revise it, because an unreviewed standard soon stops matching the job.</p>',
-   [('Lean Sensei: Standard Work','/lean-sensei/standard-work/'),('Glossary: Standardized work',G+'standardized-work'),('5S Audit Workbook','/library/templates/5s-audit-workbook/')]),
+   [('Lean Sensei: Standard Work','/lean-sensei/standard-work/'),('Glossary: Standardized work',G+'standardized-work'),('5S Audit Checklist','/library/templates/5s-audit-workbook/')]),
   ('How do I run a gemba walk that is more than a tour?',
    '<p>Pick a purpose before you go: a process, a metric that is off, or a standard you want to check. Go to where the work is done, watch it long enough to see the cycle, and ask questions about what you see rather than giving instructions. Write down what you saw and follow up on what you said you would do, or people stop taking the walks seriously.</p>',
    [('Glossary: Gemba walks',G+'gemba-walks'),('Glossary: Genchi genbutsu',G+'genchi-genbutsu')]),
@@ -371,7 +369,11 @@ def main():
     head,foot,script=shell(); cats=link_templates()
     # templates: landing (cards) + one page per template; old category addresses redirect
     import zipfile,importlib.util
-    spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); QM=importlib.util.module_from_spec(spec); spec.loader.exec_module(QM)
+    import openpyxl
+    _ws=openpyxl.load_workbook(SITE+'/library/templates/files/5s-audit-workbook.xlsx')['5S Audit (blank)']
+    AUD=[]
+    _blocks=[('Sort',7,11,'B','C','D'),('Set Locations and Limits',12,16,'B','C','D'),('Shine and Sweep',17,21,'B','C','D'),('Standardise',7,11,'K','L','M'),('Sustain',12,16,'K','L','M')]
+    for _nm,_r0,_r1,_n,_l,_d in _blocks: AUD.append((_nm,[(_ws['%s%d'%(_n,_r)].value,_ws['%s%d'%(_l,_r)].value,_ws['%s%d'%(_d,_r)].value) for _r in range(_r0,_r1+1)]))
     FD=SITE+'/library/templates/files/'
     # one zip with every template plus a short readme
     zname='template-starter-set.zip'
@@ -387,7 +389,7 @@ def main():
                 '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
                 t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit for checking an area, the A3 report for working the problems it finds, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
             '<ul class="lt-items">%s</ul><p class="lt-spec">%d files in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
@@ -401,7 +403,7 @@ def main():
         links=''.join('<a href="%s">%s</a>'%(u_,E(n_)) for n_,u_ in t_['links'])
         prev=''
         if t_.get('preview'):
-            rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p_),E(l_),E(q_)) for i,(p_,qs_) in enumerate(QM.AUDIT) for j,(l_,q_) in enumerate(qs_))
+            rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(n_,E(p_),E(l_),E(q_)) for p_,qs_ in AUD for n_,l_,q_ in qs_)
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
            '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
