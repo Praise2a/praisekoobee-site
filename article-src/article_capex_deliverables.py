@@ -224,7 +224,7 @@ ARTICLE = dict(
     dek='What a project team prepares and puts in front of the approvers at each of the six gates, followed through an invented construction project and an invented IT project.',
     desc='Deliverables for gates G0 to G5 of a capital project, side by side for a construction project and an IT project, with FEL 0 to 3 marked against G0 to G2.',
     topic='Reference', date='2026-12-24', minutes=12,
-    body=BODY, refs=REFS, draft=True,
+    body=BODY, refs=REFS,
     next_text='The main article sets out the argument, the evidence and how FEL works with the funnel. PROFIT and PETROL are the two instruments at G1 and G2.',
     next_links='<a href="/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/">Front-end loading and the Asymmetric Funnel</a><a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/petrol/">PETROL</a><a href="/learning-hub/case-studies/operational-readiness/">Operational readiness case study</a>',
 )

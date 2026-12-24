@@ -162,7 +162,7 @@ ARTICLE = dict(
     dek='Front-end loading means doing the planning before construction starts. Here is what each step does, how it fits with the funnel, and what the research says.',
     desc='What each step of front-end loading does and produces, where it sits on gates G0 to G3, and one invented project followed through all of them.',
     topic='Capital projects', date='2026-12-24', minutes=11,
-    body=BODY, refs=REFS, draft=True,
+    body=BODY, refs=REFS,
     next_text='PROFIT and PETROL set out the business case and feasibility steps. The readiness case study follows one capital project from G0 to G5.',
     next_links='<a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/petrol/">PETROL</a><a href="/frameworks/g-framework/">The G-Framework</a><a href="/learning-hub/case-studies/operational-readiness/">Operational readiness case study</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a>',
 )
