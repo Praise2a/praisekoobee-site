@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the home page body (five sections), /frameworks/ (Koobee Method overview) and /learning-hub/.
 
+NOTE: /frameworks/ and /learning-hub/ were edited by hand after this generator last ran; run it for the home page only and `git checkout -- praisekoobee-github-pages/frameworks/index.html praisekoobee-github-pages/learning-hub/index.html` afterwards.
 Run:  python3 -I nav-src/build_pages.py praisekoobee-github-pages   (then nav-src/build_nav.py to add nav and footer)
 Text that makes a factual claim is taken from pages already on the site; see the notes in the thread report.
 """
@@ -322,6 +323,7 @@ HEAD = '''<!DOCTYPE html>
 <script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
 <link rel="stylesheet" href="/pk.css">
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/dark-shop.css">
 </head>
 <body data-route="%(route)s">
 <nav class="nav"></nav>
