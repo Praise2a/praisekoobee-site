@@ -25,3 +25,6 @@
 :root:not([data-theme="light"]) .pk-games{background:linear-gradient(160deg,#1F1D1A,#0D0C0B)}
 :root:not([data-theme="light"]) footer,:root:not([data-theme="light"]) .foot,:root:not([data-theme="light"]) .footer{background:#0D0C0B;border-top:1px solid #26231F}
 :root:not([data-theme="light"]) .pager .lbl{color:#948F84}
+/* Q&A topic headings: gold, same size and weight as the light theme, so each topic stands apart from its questions */
+:root:not([data-theme="light"]) .qa-group h2{font-size:1.95rem;font-weight:600;color:var(--accent);border-top:2px solid #937D59;padding-top:20px;margin:54px 0 6px}
+:root:not([data-theme="light"]) .qa-group:first-child h2{margin-top:30px}
