@@ -60,6 +60,10 @@
     function onField() { }
 
     /* revision history for long text */
+    $$('table[data-calc=rpn]').forEach(function (tb) {
+      function upd() { $$('tbody tr', tb).forEach(function (tr) { var n = $$('input.ss-n', tr).map(function (i) { return parseFloat(i.value); }), c = $('.ss-rpn', tr); if (!c) return; c.textContent = n.length === 3 && n.every(function (v) { return v >= 1 && v <= 10; }) ? String(n[0] * n[1] * n[2]) : '\u2013'; }); }
+      tb.addEventListener('input', upd); setTimeout(upd, 0);
+    });
     $$('[data-rev]').forEach(function (box) {
       var k = box.getAttribute('data-rev'), ta = $('[data-field="' + k + '"]'), list = $('.lab-revlist', box);
       function paint() {

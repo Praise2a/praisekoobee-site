@@ -180,3 +180,11 @@ main table td:last-child,main table th:last-child{padding-right:0}
 .ss-fill td{padding:8px 10px 8px 0!important;border-bottom:0!important}.ss-fill th{white-space:nowrap}
 .ss-deftab th[scope=row]{width:26%;min-width:130px}
 @media(max-width:720px){.ss-fill{display:block!important;overflow-x:auto}.ss-fill input{min-width:130px}}
+.ss-rowform th[scope=row]{width:30%;min-width:150px;font-weight:600;vertical-align:top}.ss-hint{display:block;font-weight:400;font-size:.82rem;color:var(--t3);margin-top:4px;line-height:1.4}
+.ss-rowform textarea{min-height:60px;resize:vertical}.ss-tableform input.ss-n{max-width:84px}.ss-rpn{font-weight:600;color:var(--accent);white-space:nowrap}
+.ss-tableform{min-width:560px}
+.ss-rowform{table-layout:fixed}.ss-rowform th[scope=row]{width:32%}.ss-rowform td{width:68%}.ss-rowform .ss-hint{border:0;padding:0;margin:4px 0 0;background:none}
+.ss-rowform textarea{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;font-size:.94rem;background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:3px}
+.ss-tableform textarea,.ss-tableform input[type=text]{min-width:150px}
+@media(max-width:720px){.ss-rowform,.ss-rowform tbody,.ss-rowform tr,.ss-rowform th,.ss-rowform td{display:block!important;width:100%!important}.ss-rowform thead{display:none}.ss-rowform th[scope=row]{padding-bottom:4px!important;border-bottom:0!important}}
+.ss-rowform th{white-space:normal!important}.ss-rowform th label{display:block}

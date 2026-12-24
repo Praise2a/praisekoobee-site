@@ -2,7 +2,8 @@
 and the lesson list. Lesson I.A is the hand-built lab in lessons2.py; the others come from yc1.py and yc2.py."""
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-import yc1, yc2
+import yc1, yc2, yc_forms
+yc_forms.apply(yc1.LESSONS + yc2.LESSONS)
 
 CH = {('I', 'A'): (1, 2, 'Six Sigma foundations and principles'), ('I', 'B'): (2, 13, 'Lean foundations and principles'), ('I', 'C'): (3, 28, 'Six Sigma roles and responsibilities'),
       ('I', 'D'): (4, 33, 'Team basics'), ('I', 'E'): (5, 52, 'Quality tools and Six Sigma metrics'),

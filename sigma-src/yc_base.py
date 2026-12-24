@@ -40,6 +40,40 @@ def num(field, label, answer, tol, hint, unit=''):
 def mc(ans):  # tolerance helper: half a unit in the last printed digit, plus a hair
     return ans
 
+def _fid(s): return re.sub(r'[^a-z0-9]+', '_', s.lower()).strip('_')
+def form_html(f):
+    """Ready-made table for a fixed-shape exercise. All fields are saved and exported like the free text box."""
+    out = ''
+    def one(key, label, hint, rows=2, req=3, area=True):
+        tag = '<textarea rows="%d" id="f_%s" class="ss-wide" data-field="%s" data-required="%d" data-export="%s"></textarea>' % (rows, key, key, req, E(label)) if area else \
+              '<input type="text" id="f_%s" class="ss-wide" data-field="%s" data-required="%d" data-export="%s">' % (key, key, req, E(label))
+        return tag
+    for key, label in f.get('head', []):
+        out += '<p><label for="f_%s"><b>%s</b></label><br>%s</p>' % (key, E(label), one(key, label, '', area=False))
+    if f['kind'] == 'rows':
+        out += '<table class="ss-fill ss-rowform"><caption>%s</caption><thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead><tbody>' % E(f['caption'])
+        for key, label, hint in f['rows']:
+            out += '<tr><th scope="row"><label for="f_%s">%s</label>%s</th><td>%s</td></tr>' % (key, E(label), ('<span class="ss-hint">%s</span>' % E(hint)) if hint else '', one(key, label, hint))
+        out += '</tbody></table>'
+    else:
+        cols = f['cols']; calc = f.get('calc'); num = f.get('numeric', [])
+        out += '<table class="ss-fill ss-tableform"%s><caption>%s</caption><thead><tr>' % (' data-calc="%s"' % calc if calc else '', E(f['caption']))
+        if f.get('rowlabel'): out += '<th scope="col">No.</th>'
+        out += ''.join('<th scope="col">%s</th>' % E(c) for c in cols) + ('<th scope="col">RPN</th>' if calc == 'rpn' else '') + '</tr></thead><tbody>'
+        for r in range(f['rows']):
+            out += '<tr>'
+            if f.get('rowlabel'): out += '<th scope="row">%s %d</th>' % (E(f['rowlabel']), r + 1)
+            for ci, c in enumerate(cols):
+                isnum = ci in num
+                req = (' data-required="%d"' % (1 if isnum else 2)) if r < f.get('req', 1) else ''
+                out += '<td><input type="%s" id="t_%d_%d" data-field="t_%d_%d" data-export="%s, row %d" aria-label="%s, row %d"%s%s></td>' % ('number' if isnum else 'text', r, ci, r, ci, E(c), r + 1, E(c), r + 1, ' min="1" max="10" step="1" class="ss-n"' if isnum else '', req)
+            if calc == 'rpn': out += '<td class="ss-rpn" aria-live="polite">&ndash;</td>'
+            out += '</tr>'
+        out += '</tbody></table>'
+        for key, label in f.get('tail', []):
+            out += '<p><label for="f_%s"><b>%s</b></label><br>%s</p>' % (key, E(label), one(key, label, '', area=False))
+    return out + '<p class="ss-dim">Your entries are saved on this device as you type.</p>'
+
 def render(les):
     """les keys: id, title, level, minutes, minutes_text, eyebrow, scenario, predict, objective, learn, example, data, nums,
     decide, write, check, assign, review"""
@@ -62,7 +96,9 @@ def render(les):
     t += '<h3>Step %d. Decide</h3>%s' % (n, L2.decide(d[0], d[1], d[2], d[3], d[4]))
     n += 1
     w = les['write']
-    if les.get('write_grid'):
+    if les.get('form'):
+        t += '<h3>Step %d. Write it up</h3><p>%s</p>%s' % (n, w[0], form_html(les['form']))
+    elif les.get('write_grid'):
         cols = les['write_grid']; rows = les.get('write_rows', 3)
         g = '<table class="ss-fill"><caption>Fill in your own process. Two entries per column at least.</caption><thead><tr>%s</tr></thead><tbody>' % ''.join('<th scope="col">%s</th>' % E(c) for c in cols)
         for r in range(rows):
