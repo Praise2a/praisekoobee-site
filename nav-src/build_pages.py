@@ -28,7 +28,7 @@ FW = {
                'Too many initiatives started and too few finished.',
                'Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 mills.',
                '/frameworks/g-framework/', 'The G-Framework'),
-    'petrol': ('PETROL', 'Strategy execution',
+    'petrol': ('PETROL', 'Strategy planning',
                'An initiative that is technically sound and operationally impossible.',
                'A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot.',
                '/frameworks/petrol/', 'PETROL'),
@@ -83,9 +83,9 @@ def method_map(extra_class=''):
   <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
   <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
   <div class="pk-cols">
-    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}</div>
+    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}{fw_btn('petrol')}</div>
     <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
-    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}{fw_btn('petrol')}</div>
+    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}</div>
   </div>
   <div class="pk-spine">
     {fw_btn('funnel', 'Where the other six connect')}
