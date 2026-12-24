@@ -19,7 +19,7 @@ METHOD = [
     ('PROFIT', '/frameworks/profit/', 'Business cases for gate and capital reviews'),
     ('The G-Framework', '/frameworks/g-framework/', 'Gates G0 to G5 and the WIP limit at G3'),
     ('PETROL', '/frameworks/petrol/', 'Feasibility check at G2'),
-    ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/', 'Systems thinking and maturity'),
+    ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/', 'Systems thinking'),
     ('POST AT LAB', '/frameworks/post-at-lab/', 'KPI design'),
     ('The 4D Approach', '/frameworks/4d-approach/', 'Capital programs and commissioning'),
 ]

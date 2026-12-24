@@ -10,53 +10,85 @@ CATS={
  'problem-solving':('Problem Solving','Structured reports and worksheets for working a problem from facts to cause to action to check.'),
 }
 TEMPLATES=[
- dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Workbook',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit form with a score table, totals and a radar chart. Five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, scored 0 to 5.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items, radar chart, action log',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='19 KB',
-  desc='A one-page 5S audit form for a single work area: five check items for each of Sort, Set in Order, Shine, Standardize and Sustain, with a score table, totals and a radar chart that work themselves out.',
-  inside=[('5S Audit','The form. Area, manager, auditor and date at the top. Five blocks of five check items, each scored 0 to 5 with a column for the evidence you saw. Each block gives a subtotal and an average. Scores of 2 or lower turn red, 4 and 5 turn green. It prints on one landscape page.'),
-          ('Category table and radar chart','Average score for each of the five categories, the previous score you type in, and the % change, plus total points, the 5S score as a percentage of the maximum, and a five-axis radar chart.'),
-          ('Actions','A log for 40 findings: question number, finding, action, owner, target date and status. Overdue items and items with no owner or date are flagged.'),
-          ('History','One row per audit, pasted from the form, with a trend chart for each category.')],
-  use=['Print the form, or use a laptop or tablet in the area. Score what you can see, and write down where you saw it.',
-       'Score all 25 check items. Leave one blank only if it truly does not apply, and say why. The form shows how many are scored.',
-       'Log every item scored 2 or lower on the Actions sheet with an owner and a target date.',
-       'At the next audit, type the previous category averages and 5S score into the Previous score column to see the change.'],
-  notes=['The scale is 0 to 5: 0 nothing in place, up to 5 done, routine, and checked by someone outside the team, with evidence. The wording is a working convention, not a standard.',
-         'The audit tool in the Lean Sensei 5S course uses a 0 to 4 scale. Do not compare scores between the two.',
-         'The workbook sets no pass mark. Agree with your site what score is acceptable before the first audit.',
+ dict(cat='audits-and-checklists',slug='5s-audit-workbook',cover='5',tag='Template',title='5S Audit Checklist',sub='Excel workbook \u00b7 one-page audit form',short='A one-page 5S audit checklist for any plant: 25 check items in five blocks, each scored 0 to 4, with subtotals, a total out of 100 and a target score of 80.',kind='Excel \u00b7 1 page',spec='Excel workbook, one page, 25 check items scored 0 to 4, target score, filled-in example',fmt='Excel workbook (.xlsx)',file='5s-audit-workbook.xlsx',size='X KB',
+  desc='A one-page 5S audit checklist for a single work area. Twenty-five plain-language check items sit in five blocks: Sort, Set Locations and Limits, Shine and Sweep, Standardise and Sustain. You score each 0 to 4 and the sheet adds up the subtotals and the total against a target of 80 out of 100.',
+  inside=[('5S Audit (blank)','The working sheet. Audit area, auditor and date at the top, then 25 check items, each with a question that can be answered by looking or by asking an operator. A 0 to 4 score is entered in the column for that score. Subtotals for each of the five blocks and the actual score out of 100 fill in themselves, and the actual score turns green when it reaches the target. It prints on one landscape page.'),
+          ('5S Audit (example)','The same sheet with invented sample scores and a note, so you can see how a finished audit reads. The names and scores are made up. Do not use it for a real audit.')],
+  use=['Print the sheet, or use a laptop or tablet in the area. Write the area and the date, and walk the area with the checklist.',
+       'Score each check item 0 to 4 by typing the score in its own column. Score what you can see, and ask an operator where the item says to.',
+       'Compare the actual score with the target. The target of 80 is editable, so agree the number with your site before the first audit.',
+       'Write the findings under Notes, give each an owner and a date, and audit the area again to see whether the score moved.'],
+  notes=['The scale is 0 to 4: 0 very poor, 1 poor, 2 average, 3 good, 4 very good. It is the same 0 to 4 range as the audit tool in the Lean Sensei 5S course.',
+         'The maximum is 100 (25 items at 4 points). The target of 80 is a starting figure, not a standard, so change it to the level your site agrees.',
+         'The sheet has no action log or history. Keep findings in the Notes box or in your own action tracker.',
          'Calibrate the auditors. Two people scoring the same area often differ by a point, so audit one area together before scoring separately.',
-         'The workbook is blank and the sheets are not locked. Change the check items to fit your site, and update the formula ranges if you add or remove rows.'],
+         'The sheets are not locked. Change the check items to fit your site, and update the subtotal formulas if you add or remove rows.'],
   links=[('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/'),('5S Workplace Transformation game','/lean-games/5s-workplace/'),('Glossary: 5S','/library/glossary/#/term/5s'),('Glossary: Red tagging','/library/glossary/#/term/red-tagging')],
   preview=True),
- dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Excel workbook \u00b7 prints on A3',short='A one-sheet problem-solving report in the A3 style, from background and current condition to root cause, countermeasures and follow-up, with a mentor notes box.',kind='Excel \u00b7 A3',spec='Excel workbook, one A3 sheet, seven sections, Pareto helper',fmt='Excel workbook (.xlsx)',file='a3-problem-solving-report.xlsx',size='13 KB',
-  desc='A one-sheet problem-solving report in the A3 style: background, current condition, goal, root cause analysis, countermeasures, implementation plan and follow-up, with a box for your mentor\'s questions.',
-  inside=[('A3 Report','One sheet set up for landscape A3 (it also prints on A4 or Letter at a smaller scale). Left side: background, current condition with a measures table and space for a chart, and the goal with a gap column. Right side: a five-why table with evidence, the root cause and how it was verified, countermeasures, an implementation plan with a status list and late dates in red, and follow-up against the goal.'),
-          ('Pareto','Enter causes or defect types and counts. It works out the cumulative percentage and draws a bar chart to paste into the current-condition section.'),
-          ('Read Me','How to use the sheet, and its limits.')],
+ dict(cat='problem-solving',slug='a3-problem-solving-report',cover='3',tag='Template',title='A3 Problem-Solving Report',sub='Word document \u00b7 one landscape page',short='The A3 problem-solving layout on one landscape page, from background and current conditions to analysis, countermeasures, plan and follow-up. Layout by John Shook and David Verble.',kind='Word \u00b7 1 page',spec='Word document, one landscape page, seven sections with prompts',fmt='Word document (.docx)',file='a3-problem-solving-report.docx',size='X KB',
+  desc='The A3 problem-solving layout as an editable Word page: title and owner and date, then seven boxes that follow the flow of the report. The prompts in each box are the ones printed on the original form, and the layout is credited to John Shook and David Verble.',
+  inside=[('The A3 page','One landscape page. The title and an owner and date strip at the top. On the left: I. Background, II. Current Conditions (with a dotted line above \u201cWhat is the problem?\u201d), III. Goals/Targets and IV. Analysis. On the right: V. Proposed Countermeasures, VI. Plan and VII. Followup. Arrows show the reading order, and a line carries the analysis across to the countermeasures.'),
+          ('Prompts','Each box carries the question it answers, for example \u201cWhy are you talking about it?\u201d for Background and \u201cWhat is the root cause(s) of the problem?\u201d for Analysis. Replace or delete them as you fill the box in.'),
+          ('Source line','The form ends with \u201cSource: John Shook and David Verble\u201d. Keep it if you share the page.')],
   use=['Go and see the problem where it happens, and talk to the people who do the work, before you write anything.',
-       'Fill in the sections in order. Goal and root cause both depend on facts you collected.',
-       'Take the draft to your mentor and write the questions you get in the notes box. Revise the sheet.',
-       'Do not choose countermeasures until the root cause has been checked. Come back to section 7 once the actions have had time to show a result.'],
-  notes=['The sheet is a tool for a conversation. Filling it in at a desk without going to see the problem is the commonest way to waste it.',
-         'The seven sections are the common layout. Teams vary them, so rename headings to match your site, but keep the order: facts, goal, cause, action, check.',
-         'The tables have room for 3 to 6 rows. If you need many more actions, the problem is probably too broad for one sheet.',
-         'Nothing here is locked, and the example prompts are only prompts. No data is pre-filled.'],
-  links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Pareto','/library/glossary/#/term/pareto'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching')],
+       'Fill in the boxes in order, I to VII. Charts, graphs and drawings can be pasted into the Current Conditions box.',
+       'Choose the simplest analysis tool that shows cause and effect clearly, and put it in Analysis, for example a five-why chain or a fishbone.',
+       'Take the draft to your mentor and revise it. Do not settle on countermeasures until the root cause has been checked, and come back to Followup once the actions have had time to show a result.'],
+  notes=['Layout and prompts follow the A3 template credited on the form to John Shook and David Verble. This is not an original design of this site, and the source line stays in the file.',
+         'The page is set up as US Letter landscape. For A4 or A3 paper, change the paper size in Word under Layout, or choose \u201cScale to paper size\u201d in the print settings.',
+         'The A3 is a tool for a conversation. Filling it in at a desk without going to see the problem is the commonest way to waste it.',
+         'The boxes are fixed in size. If a box fills up, the problem is probably too broad for one page.',
+         'Teams vary the headings. Rename them to suit your site, but keep the order: facts, goal, cause, action, check.'],
+  links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching'),('LEI: A3 Problem-Solving resource guide','https://www.lean.org/lexicon-terms/a3-report/')],
   preview=False),
- dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 concept selection',short='Compare solution options against a baseline on weighted criteria. Working scores, counts, a ranking and a check on whether the weights decide the result.',kind='Excel \u00b7 1 page',spec='Excel workbook, 7 criteria, up to 4 concepts, scores and ranking',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
-  desc='A concept selection matrix for choosing between solution options. Compare up to four concepts against a baseline on seven weighted criteria, then read the scores, counts and ranking, which work themselves out.',
-  inside=[('Pugh Matrix','The sheet. Seven criteria with weights from 1 to 5, a baseline (the datum), and Concepts A to D scored with S, +, -, ++ or -- from a drop-down list. Better cells turn green and worse cells red. A notes column holds the reason for each score. It prints on one landscape page.'),
-          ('Results','Weighted score for each concept, the count of criteria better, worse and the same, an unweighted score, the score as a percentage of the best possible, a rank, the leading concept (it says so when there is a tie) and a score chart.'),
-          ('Read Me','The steps, the scoring rule and the limits.')],
-  use=['Name the datum, usually the current way or the best-known alternative, and name the concepts.',
-       'Check the criteria and set a weight from 1 to 5 for each one, as a team, before any scoring.',
-       'Compare each concept with the datum one criterion at a time and pick a symbol. Judge every criterion so that + always means better for the project (cheaper, safer, lower risk).',
-       'Read the counts and the - cells as well as the total, then see whether the unweighted ranking agrees with the weighted one.'],
-  notes=['Scoring: S = 0, + = +1, - = -1, ++ = +2, -- = -2, each multiplied by the weight. The symbols have no fixed numbers, so the +2 and -2 values for ++ and -- are a convention chosen for this template. Change the formulas if your team uses another scale.',
-         'The criteria and the layout of the sheet come from the Pugh analysis tab in the DMAIC toolkit used for this site. Rename or replace the criteria to suit your decision.',
-         'Scores are judgement. Write the reason for each symbol in the Notes column so another team can see why you scored it that way.',
-         'A concept can lead on points and still fail on a criterion that matters, such as safety. The sheet warns when there are - or -- cells, and when the weights change the ranking.',
-         'It is a screening tool. A common next step is to take the leader, improve it with the best features of the others, and run the matrix again.'],
+ dict(cat='problem-solving',slug='root-cause-analysis-workbook',cover='F',tag='Template',title='Root Cause Analysis Workbook',sub='Fishbone, 5 Whys and Action Tracker',short='Three connected sheets for working a problem to its cause and to action: a fishbone diagram that draws itself, a 5 Whys chain of one to ten steps, and an action tracker with status counts and a chart.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, fishbone with sub-causes, 5 Whys (1 to 10), action tracker, no macros',fmt='Excel workbook (.xlsx)',file='root-cause-analysis-workbook.xlsx',size='X KB',
+  desc='A root cause workbook in three connected sheets. Type the problem and the causes and the fishbone diagram draws itself. Work the 5 Whys on a sheet that opens as many steps as you choose. Carry the result to an action tracker that counts progress by status. There are no macros, and every sheet prints on one page.',
+  inside=[('Fishbone Diagram','Type the problem in one cell and it appears at the head of the fish. There are six categories (Machine, Man, Material, Method, Measurement and Environment, which you can rename) with up to three causes in each, and next to each cause you pick how many sub-causes it has, from 0 to 5. Those rows open for typing and are drawn on the diagram with their lines and arrows. Empty causes are skipped, so what you type stacks with no gaps. It prints the diagram only, without the entry table.'),
+          ('5 Whys','Choose how many whys you need, from 1 to 10 (it starts at 5). That many Why and Reason boxes open as a staircase, with a Measure box after the last reason. The problem box starts from the fishbone problem statement. Text left in a step you have closed turns red with a \u201cNot used\u201d note.'),
+          ('Action Items','A tracker for up to 30 actions with project name and manager, department, owner, priority and status from drop-down lists, assigned and due dates, and a progress percentage. Counts by status and a chart update by themselves. The first action carries over the Measure from the 5 Whys sheet.'),
+          ('How to use','Step-by-step instructions for each sheet, the printing notes and the limits of the workbook.')],
+  use=['Go and see the problem first. Type a clear problem statement on the Fishbone sheet, with what, where and how much.',
+       'Fill the fishbone with the team. Rename the six categories if they do not suit, type causes and say how many sub-causes each has.',
+       'Pick the most likely cause and take it to the 5 Whys sheet. Choose how many whys you need and stop when you reach a cause you can act on and check.',
+       'Turn the countermeasure into actions with an owner, a due date and a status, and review the tracker at every meeting until the actions are closed.'],
+  notes=['Each cause can have up to five sub-causes. Keep each cause and sub-cause to about 40 characters so it fits on one line of the diagram. Longer text runs over the lines.',
+         'The 5 Whys sheet takes 1 to 10 whys. The sheets print on one page each: Letter works for typical use, but for ten whys or a full 30-row action list use Legal or 11 x 17 paper, because the type gets small.',
+         'There are no macros. Everything is built from cells, formulas and conditional formatting, so it opens in Excel or Excel for the web. Closed rows and boxes cannot be hidden without a macro, so they stay as blank space.',
+         'Do not insert or delete rows or columns on the Fishbone sheet: the diagram is aligned to the grid. A hidden Calc sheet supports the diagram and should not be edited.',
+         'The pictures on this page are printed pages from the workbook with invented example data. The workbook you download is blank.',
+         'A fishbone lists possible causes, not proven ones. Check a cause against facts before you act on it.'],
+  links=[('Glossary: Fishbone diagram','/library/glossary/#/term/fishbone'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Root cause verification','/library/glossary/#/term/root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')],
+  gallery=[('rca-1-fishbone.png','A fishbone diagram with six categories and sub-causes, printed from the workbook, for an invented sealing problem','Fishbone Diagram (invented example)'),('rca-2-5whys.png','A five-step 5 Whys staircase printed from the workbook, with an invented example','5 Whys (invented example)'),('rca-3-action-items.png','The action items tracker printed from the workbook, with invented actions','Action Items (invented example)')],
+  preview=False),
+ dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 project prioritisation',short='Score up to ten projects 1 to 5 against eight weighted criteria. Weighted scores and ranks work themselves out, and a rubric defines every score.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, 10 projects, 8 weighted criteria, weighted score and rank',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
+  desc='A weighted scoring matrix for ranking competing projects or options. Score each against eight criteria, 1 to 5, and the sheet gives a weighted score and a rank. A rubric and detailed definitions say what each score means.',
+  inside=[('Scoring','The working sheet. A weight row you can change, then up to ten projects scored 1 to 5 against eight criteria. The weighted score and the rank fill in by themselves, the top rank turns green and a check warns if the weights do not add up to 100. It prints on one landscape page.'),
+          ('Rubric','The thresholds for scores 5 to 1 on every criterion, the weight of each criterion with the reason for it, and a note on the two criteria that run in opposite directions.'),
+          ('Detailed Definitions','A plain-language definition of every score level, for use in a scoring session.')],
+  use=['Agree the criteria and the weights as a team before any project is scored, and change the orange weight row if you need to. The weights should total 100.',
+       'List the projects or options in the first column.',
+       'Score each project 1 to 5 on every criterion, using the Rubric. Write down the evidence behind each score.',
+       'Read the rank, then look at the individual scores behind it: a project can rank well and still score 1 on a criterion that matters.'],
+  notes=['This sheet scores every option 1 to 5 on a common scale and ranks the weighted totals. A classic Pugh matrix instead compares each option with a baseline using better, same or worse. The criteria and layout follow a scoring workbook built for capital project prioritisation; the rubric and definitions here are written to be general.',
+         'Operational Risk Reduction and Project Execution Risk run in opposite directions: 5 means the risk you carry today is critical, and 5 on execution means the project is easy to deliver.',
+         'Scores are judgement. A weighted total looks precise, so check whether a different set of weights would change the ranking before you act on it.',
+         'Projects with the same weighted score share a rank. A project with an empty score is still ranked, so finish scoring before you read the rank.',
+         'The criteria, weights and thresholds are starting points. Replace them with the ones that fit your decision.'],
   links=[('Glossary: Countermeasure matrix','/library/glossary/#/term/countermeasure-matrix'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving')],
+  preview=False),
+ dict(cat='decision-tools',slug='swot-analysis',cover='W',tag='Template',title='SWOT Analysis',sub='Excel workbook \u00b7 one page',short='List strengths, weaknesses, opportunities and threats on one printable page, mark what matters most, and turn the top items into three actions.',kind='Excel \u00b7 1 page',spec='Excel workbook, four boxes of ten items, priority rating, action list, guiding questions',fmt='Excel workbook (.xlsx)',file='swot-analysis.xlsx',size='X KB',
+  desc='A one-page SWOT worksheet. Internal factors (strengths and weaknesses) sit above external factors (opportunities and threats), each item gets a priority, and the page ends with the three actions that follow from them. A second sheet of guiding questions helps a group get started.',
+  inside=[('SWOT','The working page. Scope, date, facilitator and participants at the top, four boxes of ten items each, a High, Medium or Low priority drop-down on every item with a count of the High items in each box, and space for the top three actions with an owner and a due date. It prints on one portrait page.'),
+          ('Guiding Questions','Eight prompts for each of the four boxes, to start a group conversation. Use the ones that fit your scope and add your own.')],
+  use=['Name the scope: one site, one process, one product or one decision. A SWOT of a whole organization is too broad to act on.',
+       'Ask the group the guiding questions for each box and write what comes up, one idea per line.',
+       'Rate each item High, Medium or Low priority and look at the count of High items in each box.',
+       'Choose up to three actions at the bottom: build on a strength, fix a weakness, take an opportunity or guard against a threat. Give each an owner and a date.'],
+  notes=['Strengths and weaknesses are inside your control, and opportunities and threats are outside it. If you can change it yourself, it belongs in the top half.',
+         'A SWOT records views, not facts. Where you can, add the data behind an item before it drives a decision.',
+         'The sheet does not score or weight items. The priority rating is a prompt for discussion, so agree what High means before you start.',
+         'The Industry Toolkits page for SWOT explains the method in more depth.'],
+  links=[('Industry Toolkits: SWOT','/consulting/strategy/#fw-swot'),('Pugh Matrix template','/library/templates/pugh-matrix/'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')],
   preview=False),
 ]
 
@@ -85,20 +117,36 @@ def _cover(x,y,w,h,kind,lines,ed):
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
         g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+    elif kind=='fish':
+        fx=dx; fy=dy-13*s; fw=.30*w
+        ln='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+ln%(fx,fy,fx+fw,fy)
+        for fr in (.25,.58):
+            g+=ln%(fx+fw*fr,fy-10*s,fx+fw*(fr+.17),fy)+ln%(fx+fw*fr,fy+10*s,fx+fw*(fr+.17),fy)
+        g+='</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(fx+fw,fy)
+    elif kind=='quad':
+        qx=dx; qy=dy-22*s; qs=9*s
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(qx,qy,qs,qs,qx+qs+2*s,qy,qs,qs,qx,qy+qs+2*s,qs,qs,qx+qs+2*s,qy+qs+2*s,qs,qs,qx+qs*.5,qy+qs*.5)
     else:
         bw=.17*w; bh=22*s
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
     g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#9A8F7D">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
     return g
+_SN=[0]
 def _scene(label,covers):
-    return ('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+    _SN[0]+=1; n=_SN[0]
+    s=('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
             '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
-L5=['5S Audit','Workbook']; L3=['A3 Problem-','Solving Report']
+    for k in ('bg','fl','sh'): s=s.replace('id="%s"'%k,'id="%s%d"'%(k,n)).replace('url(#%s)'%k,'url(#%s%d)'%(k,n))
+    return s
+L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
-    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, concept selection'))
-    if k=='5': return _scene('Cover of the 5S Audit Workbook, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
-    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Excel workbook, prints on A3'))
-SCENE_SET=_scene('Covers of the 5S Audit Workbook, the Pugh Matrix and the A3 Problem-Solving Report standing together',_cover(44,92,116,164,'stairs',L5,'Excel workbook')+_cover(152,72,130,184,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(262,44,150,212,'sheet',L3,'Excel workbook, prints on A3'))
+    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
+    if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
+    if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
+    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
+SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Root Cause Analysis Workbook, the Pugh Matrix and the SWOT Analysis standing together',_cover(6,138,84,118,'stairs',L5,'Excel workbook')+_cover(72,118,96,136,'sheet',L3,'Word document')+_cover(146,96,108,152,'fish',['Root Cause','Analysis'],'Excel workbook')+_cover(232,72,120,169,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(316,46,132,186,'quad',['SWOT','Analysis'],'Excel workbook'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -127,14 +175,14 @@ QA=[
    '<p>Start with one area, not the whole plant. Photograph it first, so you have a before picture and can show what changed. Then sort: put a red tag on everything you cannot say is needed for the work done there, and move tagged items to a holding area for a set period (two weeks is common, but the length is your call). Only after that decide fixed places for what remains.</p><p>Do not start with painting lines or buying shadow boards. Those only make a cluttered layout look tidy.</p>',
    [('Glossary: 5S',G+'5s'),('Glossary: Red tagging',G+'red-tagging'),('Play the 5S game','/lean-games/5s-workplace/')]),
   ('Why do 5S results fade after a few weeks?',
-   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit workbook has check items on each of these.</p>',
-   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
+   '<p>Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it.</p><p>Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit checklist has check items on each of these.</p>',
+   [('5S Audit Checklist','/library/templates/5s-audit-workbook/'),('Lean Sensei 03: 5S and Visual Management','/lean-sensei/5s-visual-management/')]),
   ('What is the difference between 5S and visual management?',
    '<p>5S is the discipline of keeping the workplace sorted, laid out, clean and standardized. Visual management is the use of signs, boards, colours and signals so that anyone can tell at a glance whether the work is normal or abnormal. 5S makes visual management possible: a fixed place for every item is what makes a missing item visible.</p>',
    [('Glossary: Visual management',G+'visual-management'),('Glossary: Andon',G+'andon')]),
   ('How do I run a 5S audit without it turning into a score chase?',
    '<p>Make the score the start of a conversation. Write down the evidence for every score, log each low score as an action with an owner and a date, and look at the trend and the weakest category rather than the total. Calibrate auditors by auditing one area together first, because two people often differ by a point.</p><p>If a low score leads to blame, people will start to score generously or hide problems. The audit questions in the course treat that as a Sustain failure: low scores should lead to action, not blame.</p>',
-   [('5S Audit Workbook','/library/templates/5s-audit-workbook/'),('Glossary: Kamishibai boards',G+'kamishibai')]),
+   [('5S Audit Checklist','/library/templates/5s-audit-workbook/'),('Glossary: Kamishibai boards',G+'kamishibai')]),
  ]),
  ('Flow and Pull',[
   ('How do I calculate takt time?',
@@ -207,7 +255,7 @@ QA=[
    [('Glossary: Standardized work',G+'standardized-work'),('Glossary: SOPs',G+'sops'),('Lean Sensei: Standard Work','/lean-sensei/standard-work/')]),
   ('How do I write standard work that operators will actually use?',
    '<p>Write it from watching the real work, with the operators, not from the office. Time the elements, agree the best known sequence, and put the standard where the work is done. Operators who take part in setting the standard are the ones most likely to notice when it no longer matches the job. Then audit it and revise it, because an unreviewed standard soon stops matching the job.</p>',
-   [('Lean Sensei: Standard Work','/lean-sensei/standard-work/'),('Glossary: Standardized work',G+'standardized-work'),('5S Audit Workbook','/library/templates/5s-audit-workbook/')]),
+   [('Lean Sensei: Standard Work','/lean-sensei/standard-work/'),('Glossary: Standardized work',G+'standardized-work'),('5S Audit Checklist','/library/templates/5s-audit-workbook/')]),
   ('How do I run a gemba walk that is more than a tour?',
    '<p>Pick a purpose before you go: a process, a metric that is off, or a standard you want to check. Go to where the work is done, watch it long enough to see the cycle, and ask questions about what you see rather than giving instructions. Write down what you saw and follow up on what you said you would do, or people stop taking the walks seriously.</p>',
    [('Glossary: Gemba walks',G+'gemba-walks'),('Glossary: Genchi genbutsu',G+'genchi-genbutsu')]),
@@ -220,11 +268,14 @@ QA=[
    '<p>5 Whys is a technique: you ask why repeatedly, checking each answer at the gemba, until you reach a cause you can act on. An A3 is the whole report, from background and current condition through goal, root cause, countermeasures and plan to follow-up, written on one sheet and discussed with a coach.</p><p>Use 5 Whys by itself for a short, fresh problem with a clear chain of causes. Use an A3 for a problem of medium complexity, where you need data, several people to agree, and a record of how you got there. The 5 Whys then sits inside the root cause section.</p>',
    [('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/'),('Glossary: A3 problem-solving',G+'a3-problem-solving'),('Glossary: 5 Whys',G+'five-whys')]),
   ('How do I know I have found the root cause?',
-   '<p>A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures.</p><p>Watch for confirmation bias, where you only look for evidence that fits. The A3 template has a box for how the cause was verified.</p>',
+   '<p>A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures.</p><p>Watch for confirmation bias, where you only look for evidence that fits. On an A3, say in the Analysis box how the cause was verified before you move on to countermeasures.</p>',
    [('Glossary: Root cause verification',G+'root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')]),
   ('How do I choose between several possible fixes?',
-   '<p>Use a decision matrix so the comparison is explicit. In a Pugh matrix you pick a baseline, usually the current way, agree the criteria and their weights first, then compare each option with the baseline one criterion at a time as better, the same or worse. Add up the weighted scores, then read the - cells as well as the total.</p><p>Treat the result as a screening step. Scores are judgement, so write the reason for each one, check whether the weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
+   '<p>Use a decision matrix so the comparison is explicit. Agree the criteria and their weights first, before anyone has a favourite, then score each option against every criterion. A classic Pugh matrix compares each option with a baseline as better, the same or worse. A weighted scoring matrix, like the template here, scores each option 1 to 5 and ranks the weighted totals.</p><p>Treat the result as a screening step. Scores are judgement, so write the evidence for each one, check whether different weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date.</p>',
    [('Pugh Matrix template','/library/templates/pugh-matrix/'),('Glossary: Countermeasure matrix',G+'countermeasure-matrix')]),
+  ('How do I run a SWOT so it leads to something?',
+   '<p>Start with a narrow scope: one site, one process or one decision. List the items in four boxes, then ask the group which few matter most, because an unranked list of thirty points leads nowhere. Strengths and weaknesses are inside your control, opportunities and threats are outside it.</p><p>Finish with up to three actions, each with an owner and a date. Without that step a SWOT is a discussion, not a plan. Treat the items as views to be tested with data, not as facts.</p>',
+   [('SWOT Analysis template','/library/templates/swot-analysis/'),('Industry Toolkits: SWOT','/consulting/strategy/#fw-swot')]),
   ('Why does every 5 Whys end at "human error"?',
    '<p>Because the chain stopped too early. "Human error" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people.</p><p>Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful.</p>',
    [('Glossary: 5 Whys',G+'five-whys'),('Glossary: Poka-yoke',G+'poka-yoke')]),
@@ -318,6 +369,7 @@ CSS='''<style>
 :root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
 :root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
 :root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
+.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal{grid-template-columns:1fr}}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
@@ -345,7 +397,11 @@ def main():
     head,foot,script=shell(); cats=link_templates()
     # templates: landing (cards) + one page per template; old category addresses redirect
     import zipfile,importlib.util
-    spec=importlib.util.spec_from_file_location('mw',os.path.join(os.path.dirname(os.path.abspath(__file__)),'questions.py')); QM=importlib.util.module_from_spec(spec); spec.loader.exec_module(QM)
+    import openpyxl
+    _ws=openpyxl.load_workbook(SITE+'/library/templates/files/5s-audit-workbook.xlsx')['5S Audit (blank)']
+    AUD=[]
+    _blocks=[('Sort',7,11,'B','C','D'),('Set Locations and Limits',12,16,'B','C','D'),('Shine and Sweep',17,21,'B','C','D'),('Standardise',7,11,'K','L','M'),('Sustain',12,16,'K','L','M')]
+    for _nm,_r0,_r1,_n,_l,_d in _blocks: AUD.append((_nm,[(_ws['%s%d'%(_n,_r)].value,_ws['%s%d'%(_l,_r)].value,_ws['%s%d'%(_d,_r)].value) for _r in range(_r0,_r1+1)]))
     FD=SITE+'/library/templates/files/'
     # one zip with every template plus a short readme
     zname='template-starter-set.zip'
@@ -353,7 +409,7 @@ def main():
         for t_ in TEMPLATES:
             zi=zipfile.ZipInfo(t_['file'],(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED; z.writestr(zi,open(FD+t_['file'],'rb').read())
         zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
-        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'Both files are blank Excel workbooks. Cells with a pale yellow fill are for you to fill in. Read the Read Me sheet in each first.\n')
+        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'These are blank Excel and Word templates. Start with the instructions at the top of each main sheet, and read the Read Me or Rubric sheet where there is one.\n')
     zsize=os.path.getsize(FD+zname)//1024
     def cover_of(t_): return scene_single(t_['cover'])
     def card(t_):
@@ -361,13 +417,13 @@ def main():
                 '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
                 t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel workbooks, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit for checking an area, the A3 report for working the problems it finds, and the Pugh matrix for choosing between the fixes.</p>'
-            '<ul class="lt-items">%s</ul><p class="lt-spec">%d Excel workbooks in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the root cause workbook for finding the cause, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
+            '<ul class="lt-items">%s</ul><p class="lt-spec">%d files in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
-          '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable Excel files for the routines this site teaches. Download one and use it in your own area. Each template has a page that says what is in it and where it is weak.</p></div>\n'
+          '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable Excel and Word files for the routines this site teaches. Download one and use it in your own area. Each template has a page that says what is in it and where it is weak.</p></div>\n'
           '<div class="lt-pgrid">\n%s</div>\n<p class="lt-note" style="margin-top:30px">Missing one you need? <a href="/advisory/#enquire">Ask for it</a>.</p></div></article>\n')%cards
-    w('/library/templates/index.html',page(head,foot,script,'library-templates','Templates','Blank, editable Excel templates for lean work: a one-page 5S audit and an A3 problem-solving report, free to download.','https://praisekoobee.com/library/templates/',[('Praise Koobee','https://praisekoobee.com/'),('Library','https://praisekoobee.com/library/glossary/'),('Templates','https://praisekoobee.com/library/templates/')],body))
+    w('/library/templates/index.html',page(head,foot,script,'library-templates','Templates','Blank, editable Excel and Word templates for lean work: a one-page 5S audit and an A3 problem-solving report, free to download.','https://praisekoobee.com/library/templates/',[('Praise Koobee','https://praisekoobee.com/'),('Library','https://praisekoobee.com/library/glossary/'),('Templates','https://praisekoobee.com/library/templates/')],body))
     for t_ in TEMPLATES:
         inside=''.join('<li><b>%s.</b> %s</li>'%(E(a_),E(c_)) for a_,c_ in t_['inside'])
         use=''.join('<li>%s</li>'%E(x_) for x_ in t_['use'])
@@ -375,8 +431,10 @@ def main():
         links=''.join('<a href="%s">%s</a>'%(u_,E(n_)) for n_,u_ in t_['links'])
         prev=''
         if t_.get('preview'):
-            rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(i*5+j+1,E(p_),E(l_),E(q_)) for i,(p_,qs_) in enumerate(QM.AUDIT) for j,(l_,q_) in enumerate(qs_))
+            rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(n_,E(p_),E(l_),E(q_)) for p_,qs_ in AUD for n_,l_,q_ in qs_)
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
+        if t_.get('gallery'):
+            prev=('<div class="lt-gal">%s</div>'%''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" width="1320" height="1020"></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery']))
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
            '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'

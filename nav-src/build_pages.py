@@ -22,7 +22,7 @@ FW = {
                '/frameworks/profit/', 'PROFIT'),
     'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
                'Departments defending their own numbers instead of the plant as a system.',
-               'A systems thinking construct for seeing a plant as a connected system. Used alongside Prosci\u2019s 4P\u2019s in the business system rollout, with a PDPCESS maturity matrix for assessing where a site actually sits.',
+               'A systems thinking framework for seeing a plant as a connected system. Used alongside Prosci\u2019s 4P\u2019s in the business system rollout.',
                '/frameworks/higher-sid/', 'H.I.G.H.E.R. S.I.D.'),
     'gframe': ('The G-Framework', 'Strategy execution',
                'Too many initiatives started and too few finished.',
@@ -227,7 +227,7 @@ HOME_MAIN = '''<main id="view-home">
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
       <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in complex operations, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
-      <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 Lean Six Sigma projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
+      <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy.</span></li>
