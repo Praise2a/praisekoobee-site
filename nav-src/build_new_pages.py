@@ -64,7 +64,7 @@ CREDS = [
     ('ASQ CQE', 'ASQ Certified Quality Engineer'),
     ('ASQ Lean Specialized Credential', 'Issued by ASQ. A credential, not a certification, in ASQ\u2019s own terms'),
     ('Prosci CCP', 'Prosci Certified Change Practitioner'),
-    ('DASSM', ''),
+    ('DASSM', 'Disciplined Agile Senior Scrum Master'),
 ]
 
 
