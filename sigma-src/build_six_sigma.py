@@ -423,6 +423,13 @@ for _les in green_course.ALL:
     _m = yc_base.render(dict(_les, eyebrow='Green Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _gsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('green', _les['id'], _m)
+import black_course
+_bsec = {(d, c): t for d, secs in _C.BLACK_SECTIONS.items() for (c, t, _s) in secs}
+for _les in black_course.ALL:
+    _ = black_course.lessons()
+    _m = yc_base.render(dict(_les, eyebrow='Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _bsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
+    build_lesson2('black', _les['id'], _m)
 import green_extras as GX
 def build_green_extras():
     mb = mbelt('green'); b = belt('green'); gbase = BASE + 'green-belt/'
