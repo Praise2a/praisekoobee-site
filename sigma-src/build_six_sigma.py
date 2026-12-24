@@ -154,6 +154,10 @@ def build_overview(b):
               '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full 250-question attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.'), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
+    if b['id'] == 'yellow':
+        main = main.replace('An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.', 'An optional eight-question check with links to the lessons that revisit each skill is on the <a href="%syellow-belt/start-here/">Start here</a> page, with the study plan. Nothing is stored.' % BASE)
+        main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%syellow-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
+        main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%syellow-belt/start-here/">Start here</a>, <a href="%syellow-belt/project/">project</a>, <a href="%syellow-belt/facilitator-guide/">facilitator guide</a>, <a href="%syellow-belt/reference/">formulas and glossary</a>, <a href="%syellow-belt/manual/">printable manual</a>, <a href="%syellow-belt/workbook/">printable workbook</a>, and the <a href="%syellow-belt/data/prairie-works-shipments.csv" download>simulated shipment data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 7))
     d = os.path.join(OUT, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Six Sigma Sensei' % b['name'], '%s: %s' % (b['name'], b['role']), mb['url'], 'ss', main, 'overview:' + b['id']))
 
@@ -373,4 +377,38 @@ for _les in yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS:
     _m = yc_base.render(dict(_les, eyebrow='Yellow Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _secname[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('yellow', _les['id'], _m)
+
+# ---------------------------------------------------------------- Yellow supporting pages
+import yellow_extras as YX, shipments
+def build_yellow_extras():
+    mb = mbelt('yellow'); b = belt('yellow'); ybase = BASE + 'yellow-belt/'
+    parts = []; lurl = {}
+    for dom in mb['domains']:
+        ls = [l for sec in dom['sections'] for l in sec['lessons']]
+        parts.append(('%s. %s' % (dom['roman'], dom['name']), ls))
+        for l in ls: lurl[l['id'].split('.')[-1]] = l['url']
+    def content_of(lid):
+        if lid == 'yellow.i-a.variation-customer':
+            c = lessons2.yellow(); return dict(learn=c['learn'], example=c['example'], write_prompt='In two or three sentences, write what you would tell the customer. Say what changed, in terms of their tolerance.', assign='Pick a measurement from your own area. Write down its target, its tolerance, and how much it varies from run to run.', review='How would your answer change if the customer cared only about the average?')
+        c = yellow_course.content(lid); return dict(learn=c['learn'], example=c['example'], write_prompt=c['write'][0], assign=c['assign'], review=c['review'])
+    # fall back for lesson urls used by the diagnostic
+    for k, v in list(lurl.items()): pass
+    for k in ('defects-and-defective-units', 'centre-and-spread', 'six-sigma-metrics', 'the-seven-basic-quality-tools', 'waste-and-flow', 'the-project-charter'):
+        if k not in lurl: lurl[k] = ybase + 'start-here/'
+    gl = {}
+    for les in yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS:
+        for a, d in les['terms']: gl.setdefault(a, d)
+    keyed = [(l['title'], l.get('checked', '')) for l in yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS if l.get('checked')]
+    pages = [('start-here', YX.start_here(lurl, parts), 'Prerequisite check, study plan and how long the course takes.'), ('project', YX.project(lurl), 'The one-page Yellow Belt project with a rubric, a model submission and a borderline one with feedback.'),
+             ('facilitator-guide', YX.facilitator(parts, keyed), 'Timing, practicals, debrief questions and misconceptions for each part of the Yellow Belt course.'), ('reference', YX.reference(gl), 'Formulas, tool chooser and glossary for the Yellow Belt course.'),
+             ('manual', YX.manual(parts, content_of), 'All Yellow Belt lessons in one printable page.'), ('workbook', YX.workbook(parts, content_of), 'Printable workbook with write-up prompts and workplace assignments.')]
+    for slug, (title, body), desc in pages:
+        main = '<header class="pk-page"><div class="wrap" style="--bc:%s">%s<p class="eyebrow">Yellow Belt</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p></div></header><div class="wrap ss-doc" style="--bc:%s;padding-bottom:60px"><p class="ss-sim">%s</p>%s<p class="ss-note"><b>Notice.</b> %s</p></div>' % (
+            b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), ('Yellow Belt', mb['url']), (title, None)]), E(title), E(desc), b['colour'], YX.NOTICE_MIN, body, NOTICE)
+        d = os.path.join(OUT, 'yellow-belt', slug); os.makedirs(d, exist_ok=True)
+        extra = '<script src="%sss-extra.js"></script>\n' % BASE if slug == 'start-here' else ''
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Yellow Belt | Six Sigma Sensei' % title, desc, ybase + slug + '/', 'ss', main, 'yellow-extra:' + slug, extra))
+    shipments.write_csv(os.path.join(OUT, 'yellow-belt', 'data', 'prairie-works-shipments.csv'))
+    shipments.check_sheet_template(os.path.join(OUT, 'yellow-belt', 'data', 'check-sheet-template.csv'))
+build_yellow_extras()
 print('built', OUT)

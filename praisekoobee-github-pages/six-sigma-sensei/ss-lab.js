@@ -130,7 +130,28 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics })[W.getAttribute('data-widget')](W);
+
+    function wMetrics(w) {
+      var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
+      function f(v, nd) { return v.toLocaleString('en-CA', { minimumFractionDigits: nd, maximumFractionDigits: nd }); }
+      function calc() {
+        var N = +n.value, D = +d.value, X = +x.value, K = +k.value;
+        if (!(N >= 1 && K >= 1 && D >= 0 && X >= 0)) { msg.textContent = 'Enter whole numbers: at least 1 shipment and 1 check.'; return; }
+        if (D > N) { msg.textContent = 'Defective shipments cannot exceed the shipments inspected.'; return; }
+        if (X < D) { msg.textContent = 'Every defective shipment has at least one defect, so defects cannot be fewer than defective shipments.'; return; }
+        if (X > N * K) { msg.textContent = 'There are only ' + (N * K) + ' chances for a defect (shipments times checks).'; return; }
+        msg.textContent = '';
+        var rows = [['Percent defective shipments', f(100 * D / N, 1) + '%'], ['First-pass yield', f(100 * (N - D) / N, 1) + '%'], ['Defects per unit (DPU)', f(X / N, 3)], ['DPMO', f(X / (N * K) * 1e6, 0)]];
+        out.innerHTML = '';
+        rows.forEach(function (r, i) {
+          var tr = document.createElement('tr'), a = document.createElement('th'), b = document.createElement('td'), c = document.createElement('td');
+          a.scope = 'row'; a.textContent = r[0]; b.textContent = r[1]; c.textContent = prev && prev[i] !== r[1] ? 'changed' : ''; tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); out.appendChild(tr);
+        });
+        prev = rows.map(function (r) { return r[1]; });
+      }
+      [n, d, x, k].forEach(function (e) { e.addEventListener('input', calc); }); calc();
+    }
 
     function wVariation(w) {
       var m = $('#v-mean'), s = $('#v-sd'), out = $('#v-out'), svg = $('#v-svg'), L = -2, U = 2;
