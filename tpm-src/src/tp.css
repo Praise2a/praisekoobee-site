@@ -17,3 +17,9 @@
 @media (max-width:900px){.tp-ba{grid-template-columns:1fr}.tp-steps9{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.tp-steps9{grid-template-columns:1fr 1fr}}
 .tp-origin{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.02em;padding:.1rem .5rem;margin-right:.35rem;border:1px solid var(--line,#3a4150);border-radius:999px;color:var(--accent,#D9A441)}
+/* the simulator panel is dark in both themes: keep the selected mode tab readable in the light theme too */
+#jd-main .jk-tab.on,#jd-main .jk-tab[aria-selected=true]{background:#2a2418;color:#F2EDE6;border-color:#D9B97A}
+.tp-formula .tp-expr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;padding:.6rem .8rem;border-left:3px solid var(--accent,#D9A441);margin:.4rem 0 .6rem;overflow-x:auto}
+.tp-formula .tp-vars{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .9rem;margin:0}
+.tp-formula .tp-vars dt{font-weight:600}.tp-formula .tp-vars dd{margin:0}
+@media (max-width:520px){.tp-formula .tp-vars{grid-template-columns:1fr}.tp-formula .tp-vars dd{margin-bottom:.35rem}}

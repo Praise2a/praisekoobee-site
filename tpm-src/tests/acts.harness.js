@@ -9,7 +9,7 @@ const { open, sleep } = require('./page.harness.js');
   /* lessons: no missing pieces */
   if (process.env.SKIPL) {} else for (let n = 1; n <= 10; n++) for (const l of JD.content.levels[n].lessons) {
     const m = await go('#/lesson/' + l.id), t = m.textContent;
-    if (/Missing figure|Unknown activity|Unknown widget|undefined|NaN/.test(t)) fail('lesson ' + l.id + ': ' + (t.match(/.{40}(Missing figure|Unknown activity|Unknown widget|undefined|NaN).{40}/) || [''])[0]);
+    if (/Missing figure|Unknown block|Unknown activity|Unknown widget|undefined|NaN/.test(t)) fail('lesson ' + l.id + ': ' + (t.match(/.{40}(Missing figure|Unknown block|Unknown activity|Unknown widget|undefined|NaN).{40}/) || [''])[0]);
     if (l.case && m.querySelectorAll('h2.jd-h2').length !== 12) fail('case ' + l.id + ' sections ' + m.querySelectorAll('h2.jd-h2').length);
   }
   console.log('lessons checked');

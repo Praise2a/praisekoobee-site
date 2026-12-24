@@ -17,7 +17,8 @@ for (let l = 1; l <= 10; l++) { const P = A.prepare(l, 12345), right = P.map(p =
 ok(A.unlocked({ levels: {} }, 1) && !A.unlocked({ levels: {} }, 2) && A.unlocked({ levels: { 1: { passed: true } } }, 2), 'progression gate');
 /* blocks: figures, widgets, tools, activities */
 const figs = new Set(), widgets = new Set(), tools = new Set(), acts = new Set();
-function walk(bs) { bs.forEach(b => { if (b.t === 'fig') figs.add(b.kind); if (b.t === 'widget') widgets.add(b.id); if (b.t === 'tool') tools.add(b.name); if (b.t === 'act') acts.add(b.n); if (b.t === 'topic') { if (b.ex.t === 'widget') widgets.add(b.ex.id); } }); }
+const KNOWN = new Set(['p', 'h', 'ul', 'ol', 'note', 'table', 'box', 'worked', 'src', 'check', 'widget', 'fig', 'topic', 'sim', 'act', 'tool', 'formula']);
+function walk(bs) { bs.forEach(b => { ok(KNOWN.has(b.t), 'block type is rendered: ' + b.t); if (b.t === 'fig') figs.add(b.kind); if (b.t === 'widget') widgets.add(b.id); if (b.t === 'tool') tools.add(b.name); if (b.t === 'act') acts.add(b.n); if (b.t === 'topic') { if (b.ex.t === 'widget') widgets.add(b.ex.id); } }); }
 for (let l = 1; l <= 10; l++) C.levels[l].lessons.forEach(x => { if (x.case) C.cases[x.case].forEach(s => walk(s.blocks)); else walk(x.blocks); });
 figs.forEach(f => { ok(typeof JD.viz.figs[f] === 'function', 'figure ' + f); });
 widgets.forEach(w => ok(JD.widgets[w], 'widget ' + w));
