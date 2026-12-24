@@ -74,6 +74,7 @@ FOOTER = [
         ('Professional Impact', '/about/#impact'),
         ('Professional Credentials', '/about/#credentials'),
         ('Contact', '/#contact'),
+        ('LinkedIn', 'https://www.linkedin.com/in/praisekoobee/'),
     ]),
 ]
 
@@ -144,7 +145,7 @@ def footer_html():
     cols = ''
     for h, ls in FOOTER:
         cols += '<div><p class="fh">%s</p><ul>%s</ul></div>' % (e(h), ''.join(
-            '<li><a href="%s"%s>%s</a></li>' % (a, ' data-contact' if a == '/#contact' else '', e(l)) for l, a in ls))
+            '<li><a href="%s"%s>%s</a></li>' % (a, ' data-contact' if a == '/#contact' else (' rel="me noopener" target="_blank"' if a.startswith('http') else ''), e(l)) for l, a in ls))
     return f'''<!-- pk-footer:start -->
 <footer>
   <div class="wrap">
