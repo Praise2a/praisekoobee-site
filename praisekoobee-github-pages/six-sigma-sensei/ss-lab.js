@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne, cpm: wCpm })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne, cpm: wCpm, stats: wStats })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -180,6 +180,34 @@
         out.textContent = 'Project length: ' + end + ' days. Critical path (no slack): ' + crit.join(', ') + '. A delay on any of these moves the finish date.';
       }
       calc();
+    }
+
+    function wStats(w) {
+      var unit = w.getAttribute('data-unit') || '', NS = 'http://www.w3.org/2000/svg';
+      var lab = document.createElement('label'), inp = document.createElement('input'), out = document.createElement('table'), svg = document.createElementNS(NS, 'svg'), st = document.createElement('p'); st.setAttribute('role', 'status');
+      lab.textContent = 'Values, separated by commas '; inp.type = 'text'; inp.value = w.getAttribute('data-vals'); inp.setAttribute('aria-label', 'Values'); inp.style.minWidth = '70%'; lab.appendChild(inp);
+      svg.setAttribute('viewBox', '0 0 560 110'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Dot plot of the values with the mean marked');
+      w.appendChild(lab); w.appendChild(out); w.appendChild(svg); w.appendChild(st); inp.addEventListener('input', go);
+      function f(x) { return (Math.round(x * 100) / 100).toString(); }
+      function go() {
+        var v = inp.value.split(/[ ,;]+/).map(Number).filter(function (x) { return isFinite(x) && x !== 0 || x === 0; }), t = inp.value.split(/[ ,;]+/).filter(function (x) { return x !== ''; });
+        v = t.map(Number).filter(function (x) { return isFinite(x); });
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        if (v.length < 2) { out.innerHTML = ''; st.textContent = 'Enter at least two numbers.'; return; }
+        var n = v.length, s = v.slice().sort(function (a, b) { return a - b; }), mean = v.reduce(function (a, b) { return a + b; }, 0) / n;
+        var med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2, sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (n - 1));
+        var cnt = {}, best = 0, modes = []; v.forEach(function (x) { cnt[x] = (cnt[x] || 0) + 1; best = Math.max(best, cnt[x]); }); Object.keys(cnt).forEach(function (k) { if (cnt[k] === best && best > 1) modes.push(k); });
+        out.className = 'ss-fill'; out.innerHTML = '<thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Count</th><td>' + n + '</td></tr><tr><th scope="row">Mean</th><td>' + f(mean) + ' ' + unit + '</td></tr><tr><th scope="row">Median</th><td>' + f(med) + ' ' + unit + '</td></tr><tr><th scope="row">Mode</th><td>' + (modes.length ? modes.join(', ') : 'none') + '</td></tr><tr><th scope="row">Range</th><td>' + f(s[n - 1] - s[0]) + ' ' + unit + '</td></tr><tr><th scope="row">Sample standard deviation</th><td>' + f(sd) + ' ' + unit + '</td></tr></tbody>';
+        var lo = s[0], hi = s[n - 1], span = (hi - lo) || 1, x0 = 30, x1 = 530;
+        function X(x) { return x0 + (x - lo) / span * (x1 - x0); }
+        function el(nm, a, tx) { var e = document.createElementNS(NS, nm); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; svg.appendChild(e); return e; }
+        el('line', { x1: x0, y1: 70, x2: x1, y2: 70, stroke: '#B9B0A0' });
+        var stack = {}; s.forEach(function (x) { var key = Math.round(X(x) / 8); stack[key] = (stack[key] || 0) + 1; el('circle', { cx: X(x), cy: 64 - 9 * (stack[key] - 1), r: 4, fill: '#C9A66B' }); });
+        el('line', { x1: X(mean), y1: 20, x2: X(mean), y2: 76, stroke: '#EDE6D8', 'stroke-dasharray': '4 3' }); el('text', { x: X(mean), y: 14, 'text-anchor': 'middle', 'font-size': 12, fill: '#EDE6D8' }, 'mean ' + f(mean));
+        el('text', { x: x0, y: 94, 'font-size': 12, fill: '#B9B0A0' }, f(lo)); el('text', { x: x1, y: 94, 'text-anchor': 'end', 'font-size': 12, fill: '#B9B0A0' }, f(hi));
+        st.textContent = 'Mean ' + f(mean) + ', median ' + f(med) + '. ' + (Math.abs(mean - med) > 0.1 * sd ? 'The mean and median differ: look for an unusual value or two groups.' : 'The mean and median are close.');
+      }
+      go();
     }
 
     function wPareto(w) {
