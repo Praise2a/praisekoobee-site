@@ -34,6 +34,7 @@ HUB = [
         ('Lean Games', '/lean-games/', 'Eight 3D games to play against a clock'),
         ('Interactive Simulations', '/learning-hub/#simulations', 'Simulators inside the courses and games'),
         ('Templates and Tools', '/library/templates/', 'Audit and A3 templates, free to download'),
+        ('Self-Assessment', '/assessment/', 'How mature is your operational excellence system?'),
     ]),
     ('Reference', [
         ('Glossary', '/library/glossary/', 'Lean terms with diagrams'),
@@ -56,6 +57,7 @@ FOOTER = [
         ('Templates and Tools', '/library/templates/'),
         ('Glossary', '/library/glossary/'),
         ('Questions and Answers', '/library/qa/'),
+        ('Self-Assessment', '/assessment/'),
         ('The Operating Brief', '/#brief'),
     ]),
     ('Advisory', [
@@ -64,8 +66,9 @@ FOOTER = [
         ('Get in Touch', '/#contact'),
     ]),
     ('About', [
-        ('Praise Koobee', '/#about'),
-        ('Professional Credentials', '/#credentials'),
+        ('Praise Koobee', '/about/'),
+        ('Results', '/results/'),
+        ('Professional Credentials', '/about/#credentials'),
         ('Contact', '/#contact'),
     ]),
 ]
@@ -104,7 +107,8 @@ def nav_html():
         <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols">{cols}</div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
       </li>
       <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
-      <li><a class="link" data-sec="about" href="/#about">About</a></li>
+      <li><a class="link" data-sec="results" href="/results/">Results</a></li>
+      <li><a class="link" data-sec="about" href="/about/">About</a></li>
     </ul>
     <a class="btn btn-solid navcta" data-contact href="/#contact">Get in Touch</a>
     <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
@@ -117,7 +121,8 @@ def nav_html():
     <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links">{CARET}</button></div>
     <div class="msub" id="m-hub" hidden>{''.join('<p class="mh">%s</p>' % n.upper() + ''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in ls) for n, ls in HUB)}</div>
     <a class="m" href="/advisory/">Advisory</a>
-    <a class="m" href="/#about">About</a>
+    <a class="m" href="/results/">Results</a>
+    <a class="m" href="/about/">About</a>
     <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>
   </div>
 </div>

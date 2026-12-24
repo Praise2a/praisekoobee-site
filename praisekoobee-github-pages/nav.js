@@ -8,8 +8,10 @@
   /* Mark the section the visitor is in. */
   var SECTIONS = [
     ['method', /^\/frameworks\//],
-    ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library)\//],
-    ['advisory', /^\/advisory\//]
+    ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library|assessment)\//],
+    ['advisory', /^\/advisory\//],
+    ['results', /^\/results\//],
+    ['about', /^\/about\//]
   ];
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
