@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne, cpm: wCpm })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -155,6 +155,31 @@
         prev = rows.map(function (r) { return r[1]; });
       }
       [n, d, x, k].forEach(function (e) { e.addEventListener('input', calc); }); calc();
+    }
+
+    function wCpm(w) {
+      var net = JSON.parse(w.getAttribute('data-net')), inputs = [];
+      var tbl = document.createElement('table'), body = document.createElement('tbody'), out = document.createElement('p'); out.setAttribute('role', 'status');
+      tbl.className = 'ss-fill'; tbl.innerHTML = '<caption>Change a duration in days (whole numbers, 1 or more)</caption><thead><tr><th scope="col">Task</th><th scope="col">After</th><th scope="col">Days</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Slack</th></tr></thead>';
+      var cells = [];
+      net.forEach(function (t, i) {
+        var tr = document.createElement('tr'), th = document.createElement('th'), a = document.createElement('td'), d = document.createElement('td'), inp = document.createElement('input');
+        th.scope = 'row'; th.textContent = t[0]; a.textContent = t[2].length ? t[2].join(', ') : 'none'; inp.type = 'number'; inp.min = '1'; inp.step = '1'; inp.value = t[1]; inp.setAttribute('aria-label', 'Task ' + t[0] + ' days');
+        inp.addEventListener('input', calc); inputs.push(inp); d.appendChild(inp); tr.appendChild(th); tr.appendChild(a); tr.appendChild(d);
+        var c = [document.createElement('td'), document.createElement('td'), document.createElement('td')]; c.forEach(function (x) { tr.appendChild(x); }); cells.push(c); body.appendChild(tr);
+      });
+      tbl.appendChild(body); w.appendChild(tbl); w.appendChild(out);
+      function calc() {
+        var es = {}, ef = {}, ls = {}, lf = {}, dur = {};
+        net.forEach(function (t, i) { var v = Math.floor(+inputs[i].value); dur[t[0]] = v >= 1 ? v : 1; });
+        net.forEach(function (t) { es[t[0]] = Math.max.apply(null, [0].concat(t[2].map(function (p) { return ef[p]; }))); ef[t[0]] = es[t[0]] + dur[t[0]]; });
+        var end = Math.max.apply(null, Object.keys(ef).map(function (k) { return ef[k]; }));
+        for (var i = net.length - 1; i >= 0; i--) { var n = net[i][0], succ = net.filter(function (m) { return m[2].indexOf(n) >= 0; }); lf[n] = succ.length ? Math.min.apply(null, succ.map(function (m) { return ls[m[0]]; })) : end; ls[n] = lf[n] - dur[n]; }
+        var crit = [];
+        net.forEach(function (t, i) { var sl = ls[t[0]] - es[t[0]]; cells[i][0].textContent = es[t[0]]; cells[i][1].textContent = ef[t[0]]; cells[i][2].textContent = sl + (sl === 0 ? ' (critical)' : ''); if (sl === 0) crit.push(t[0]); });
+        out.textContent = 'Project length: ' + end + ' days. Critical path (no slack): ' + crit.join(', ') + '. A delay on any of these moves the finish date.';
+      }
+      calc();
     }
 
     function wPareto(w) {
