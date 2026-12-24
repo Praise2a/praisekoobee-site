@@ -1,0 +1,68 @@
+"""Single authoritative curriculum for Six Sigma Sensei. Pages, progress, counts and reports all read this.
+Source facts (handbook chapter titles, printed page numbers) come from the private source check, not copied text.
+A section 'code' is shown only where the Body of Knowledge numbering was seen in the supplied handbook; never invent one.
+"""
+V = 'preview-0.1'   # content version, stored with every submission
+
+def largest_remainder(counts, total=250):
+    s = sum(counts); raw = [c * total / s for c in counts]; fl = [int(r) for r in raw]
+    rem = sorted(range(len(counts)), key=lambda i: (-(raw[i] - fl[i]), i))   # ties in domain order
+    for i in rem[:total - sum(fl)]: fl[i] += 1
+    return fl
+
+LESSON_ID = 'green.iii-a.map-release'
+
+BELTS = [
+ dict(id='yellow', name='Yellow Belt', slug='yellow-belt', colour='#E3C14B', tag='Recognize, measure and contribute',
+  role='Contribute to an improvement team: collect data, read basic charts, escalate when evidence is thin.',
+  product='A one-page problem statement, process map, check sheet, Pareto chart and a proposed next observation.',
+  audience='Operators, supervisors, analysts and new team members.',
+  prereq='Basic arithmetic. No statistics background.', maths='Percentages, ratios and reading simple charts.', project='Supports a project led by someone else.',
+  bok='2022 CSSYB (public insert; to be re-checked)', insert=[20, 14, 15, 17, 14], source='Ramu (ed.), The ASQ Certified Six Sigma Yellow Belt Handbook, 2nd ed., 2022',
+  domains=[('I', 'Six Sigma Fundamentals'), ('II', 'Define Phase'), ('III', 'Measure Phase'), ('IV', 'Analyze Phase'), ('V', 'Improve and Control Phases')]),
+ dict(id='green', name='Green Belt', slug='green-belt', colour='#4E9A62', tag='Lead a bounded improvement project',
+  role='Lead a bounded DMAIC project in your own area, alongside a day job.',
+  product='A DMAIC project file: charter, measurement check, baseline, verified or unresolved causes, pilot recommendation, financial assumptions and a reaction plan with owners.',
+  audience='Project leads and process owners.',
+  prereq='Yellow Belt knowledge or the statistics refresher in this course.', maths='Descriptive statistics, simple probability, confidence intervals and comparing two proportions or means.', project='Leads one project end to end.',
+  bok='2022 CSSGB (public insert; to be re-checked)', insert=[11, 20, 20, 18, 16, 15], source='Munro, Ramu and Zrymiak (eds.), The ASQ Certified Six Sigma Green Belt Handbook, 3rd ed., 2022',
+  domains=[('I', 'Overview: Six Sigma and the Organization'), ('II', 'Define Phase'), ('III', 'Measure Phase'), ('IV', 'Analyze Phase'), ('V', 'Improve Phase'), ('VI', 'Control Phase')]),
+ dict(id='black', name='Black Belt', slug='black-belt', colour='#15130F', tag='Make and defend technical decisions',
+  role='Lead complex projects, choose and defend a statistical method, and coach Green Belts.',
+  product='A technical review pack: reproducible analysis, experimental plan, limitations, control strategy and a one-page executive recommendation.',
+  audience='Experienced project leads.',
+  prereq='A completed improvement project. Comfort with a spreadsheet or statistical script.', maths='Regression, designed experiments, power and sample size, non-normal data.', project='Leads complex or cross-functional projects and coaches others.',
+  bok='2022 CSSBB (public insert; to be re-checked)', insert=[12, 12, 15, 20, 25, 22, 21, 17, 6], source='McShane-Vaughn (ed.), The ASQ Certified Six Sigma Black Belt Handbook, 4th ed., 2022',
+  domains=[('I', 'Organization-Wide Planning and Deployment'), ('II', 'Organizational Process Management and Measures'), ('III', 'Team Management'), ('IV', 'Define'), ('V', 'Measure'), ('VI', 'Analyze'), ('VII', 'Improve'), ('VIII', 'Control'), ('IX', 'Design for Six Sigma Framework and Methodologies')]),
+ dict(id='master', name='Master Black Belt', slug='master-black-belt', colour='#B4332E', tag='Design deployment and coach leaders',
+  role='Design a deployment, manage a project portfolio, train and coach belts, and review technical work.',
+  product='A deployment plan with a portfolio defence, a coaching plan, a technical critique and a 90-day learning-transfer check, plus four written performance tasks.',
+  audience='Senior practitioners, deployment leaders and coaches.',
+  prereq='Black Belt knowledge and experience coaching others.', maths='Advanced data management and analytic methods, selection of method under constraints.', project='Designs the programme and reviews other people\'s projects.',
+  bok='2018 CMBB (public insert; the supplied handbook is dated 2012, see source check)', insert=[20, 20, 15, 10, 10, 25], source='Kubiak, The Certified Six Sigma Master Black Belt Handbook, 2012 (supplied copy)',
+  domains=[('I', 'Enterprise-wide Planning'), ('II', 'Organizational Competencies for Deployment'), ('III', 'Project Portfolio Management'), ('IV', 'Training Design and Delivery'), ('V', 'Coaching and Mentoring Responsibilities'), ('VI', 'Advanced Data Management and Analytic Methods')]),
+]
+for b in BELTS:
+    b['alloc'] = largest_remainder(b['insert'])
+    assert sum(b['alloc']) == 250 and len(b['alloc']) == len(b['domains'])
+EXPECTED = {'yellow': [62, 44, 47, 53, 44], 'green': [28, 50, 50, 45, 40, 37], 'black': [20, 20, 25, 33, 42, 37, 35, 28, 10], 'master': [50, 50, 38, 25, 25, 62]}
+for b in BELTS: assert b['alloc'] == EXPECTED[b['id']], b['id']   # matches the brief's proposed allocation
+
+# Green Belt topic outline: handbook chapter titles only. Code shown only where seen in the book (III.A).
+GREEN_SECTIONS = {
+ 'I':  [(None, 'Six Sigma and Organizational Goals', 'Handbook chapter 1'), (None, 'Lean Principles in the Organization', 'Handbook chapter 2'), (None, 'Design for Six Sigma (DFSS) Methodologies', 'Handbook chapter 3')],
+ 'II': [(None, 'Project Identification', 'Handbook chapter 4'), (None, 'Voice of the Customer (VOC)', 'Handbook chapter 5'), (None, 'Project Management Basics', 'Handbook chapter 6'),
+        (None, 'Management and Planning Tools', 'Handbook chapter 7'), (None, 'Business Results for Projects', 'Handbook chapter 8'), (None, 'Team Dynamics and Performance', 'Handbook chapter 9')],
+ 'III': [('A', 'Process Analysis and Documentation', 'Handbook chapter 10, printed pages 168 to 181'), (None, 'Probability and Statistics', 'Handbook chapter 11'), (None, 'Statistical Distributions', 'Handbook chapter 12'),
+         (None, 'Collecting and Summarizing Data', 'Handbook chapter 13'), (None, 'Measurement System Analysis', 'Handbook chapter 14'), (None, 'Process and Performance Capability', 'Handbook chapter 15')],
+ 'IV': [(None, 'Exploratory Data Analysis', 'Handbook chapter 16'), (None, 'Hypothesis Testing', 'Handbook chapter 17'), (None, 'Additional Analysis Methods', 'Handbook chapter 18')],
+ 'V':  [(None, 'Design of Experiments (DOE)', 'Handbook chapter 19'), (None, 'Implementation Planning', 'Handbook chapter 20'), (None, 'Lean Tools', 'Handbook chapter 21')],
+ 'VI': [(None, 'Statistical Process Control (SPC)', 'Handbook chapter 22'), (None, 'Sustain Improvements', 'Handbook chapter 23'), (None, 'Total Productive Maintenance', 'Handbook chapter 24')],
+}
+LESSONS = {   # section key -> list of written lessons
+ ('green', 'III', 'A'): [dict(id=LESSON_ID, slug='map-the-release-process', title='Map the release process', level='Create', minutes=40,
+      summary='Draw the route an urgent order really took, compare it with the written procedure, and propose a decision point.')],
+}
+def section_slug(title):
+    import re
+    return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
