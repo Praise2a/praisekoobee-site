@@ -52,7 +52,7 @@ DATA = {
    learn=[('Operational readiness worked example', '/learning-hub/case-studies/operational-readiness/'), ('CAPEX gate deliverables (article)', '/learning-hub/articles/capex-gate-deliverables/')],
    adv='Capital project governance and operational readiness.'),
 }
-ALL = [('The Asymmetric Funnel', '/frameworks/g-framework/#asymmetric-funnel'), ('The G-Framework', '/frameworks/g-framework/'), ('DIFT Index', '/frameworks/dift-index/'), ('PROFIT', '/frameworks/profit/'),
+ALL = [('The G-Framework', '/frameworks/g-framework/'), ('DIFT Index', '/frameworks/dift-index/'), ('PROFIT', '/frameworks/profit/'),
        ('PETROL', '/frameworks/petrol/'), ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/'), ('POST AT LAB', '/frameworks/post-at-lab/'), ('The 4D Approach', '/frameworks/4d-approach/')]
 CSS = '''<style>
 .fx-more{padding:64px 0 56px;border-top:1px solid var(--line)}
