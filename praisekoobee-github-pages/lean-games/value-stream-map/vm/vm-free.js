@@ -67,7 +67,7 @@
     var ms = VM.diagnose(s, null), h = '<div class="vm-live"><span>Takt time</span><b>' + f1(A.takt) + " s</b><span>Lead time</span><b>" + f1(A.ltDays) + " days</b><span>Process time</span><b>" + fmt(A.ptSec) + " s</b><span>Value-adding share</span><b>" + (A.vaPct < 1 ? A.vaPct.toFixed(2) : f1(A.vaPct)) + " %</b><span>Slowest process</span><b class=\"" + (A.caps[A.bottleneck] >= A.demand ? "good" : "bad") + '">' + esc(s.procs[A.bottleneck].name) + " " + fmt(A.caps[A.bottleneck]) + " a day</b></div>";
     ms.forEach(function (m) { h += '<div class="vm-fb ' + (m.k === "bad" ? "bad" : "warn") + '"><p>' + esc(m.t) + "</p></div>"; });
     el.innerHTML = h;
-    var cm = $("fb-cap"); if (cm) { var c = A.caps[F.sel]; cm.innerHTML = "Can make <b class=\"" + (c >= A.demand ? "good" : "bad") + '">' + fmt(c) + "</b> a day (needs " + fmt(A.demand) + ")"; }
+    var cm = $("fb-cap"); if (cm) { var c = A.caps[F.sel]; cm.innerHTML = esc(s.procs[F.sel].name) + " can make <b class=\"" + (c >= A.demand ? "good" : "bad") + '">' + fmt(c) + "</b> a day (plant needs " + fmt(A.demand) + ")"; }
   }
   function refresh() { norm(S()); results(); if (F.tab !== "run") drawMap(); }
 
