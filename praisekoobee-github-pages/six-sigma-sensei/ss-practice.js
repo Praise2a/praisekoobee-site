@@ -51,7 +51,7 @@
       w.appendChild(el('div', { class: 'ss-callout' }, [el('p', {}, [el('b', { text: 'No questions released yet for this belt. ' }), 'The bank is still being written and reviewed, so a practice attempt cannot be started. Nothing here is a placeholder: no questions are shown until they have been checked.'])]));
       return mount(w);
     }
-    w.appendChild(el('p', { text: 'Released questions: ' + nfam + ' in ' + Object.keys(bd).length + ' of ' + B.domains.length + ' domains. This is a small sample bank for the preview, not the planned 750 families. All are marked machine-checked: the arithmetic was recomputed by code, and no person other than the author has reviewed them yet. Difficulty labels are provisional.' }));
+    w.appendChild(el('p', { text: 'Released questions: ' + nfam + ' in ' + Object.keys(bd).length + ' of ' + B.domains.length + ' domains. This is a draft bank for the preview. The plan is three times the length of a full attempt in each domain, so no question repeats across three attempts in a row. All are marked machine-checked: the arithmetic was recomputed by code, and no person other than the author has reviewed them yet. Difficulty labels are provisional.' }));
     if (msg) w.appendChild(el('p', { class: 'ss-warn', role: 'alert', tabindex: '-1', text: msg }));
     var cur = S.cur;
     if (cur && !cur.submitted) {
@@ -70,7 +70,7 @@
     }
     var f = el('form', { class: 'ss-form', id: 'ssp-form' });
     var fs1 = el('fieldset'); fs1.appendChild(el('legend', { text: 'Format' }));
-    [['full', 'Full practice exam: 250 questions drawn across all domains'], ['10', 'Drill: 10 questions'], ['25', 'Drill: 25 questions'], ['50', 'Drill: 50 questions'], ['topic', 'Topic practice: choose domains and a count']].forEach(function (o, i) {
+    [['full', 'Full practice exam: ' + alloc.reduce(function (a, n) { return a + n; }, 0) + ' questions drawn across all domains'], ['10', 'Drill: 10 questions'], ['25', 'Drill: 25 questions'], ['50', 'Drill: 50 questions'], ['topic', 'Topic practice: choose domains and a count']].forEach(function (o, i) {
       var r = el('input', { type: 'radio', name: 'fmt', value: o[0], id: 'fmt' + i }); if (i === 1) r.checked = true; fs1.appendChild(el('label', { for: 'fmt' + i, class: 'ssp-opt' }, [r, ' ' + o[1]]));
     });
     f.appendChild(fs1);
@@ -90,7 +90,7 @@
     w.appendChild(el('h3', { text: 'History' }));
     if (!S.past.length) w.appendChild(el('p', { class: 'ss-dim', text: 'No attempts yet. Your scores will appear here after your first submitted attempt.' }));
     else { var t = el('table', { class: 'ss-tab' }); t.appendChild(el('thead', {}, [el('tr', {}, ['When', 'Attempt', 'Score'].map(function (h) { return el('th', { scope: 'col', text: h }); }))])); var tb = el('tbody'); S.past.slice().reverse().forEach(function (p) { tb.appendChild(el('tr', {}, [el('td', { text: fmtD(p.at) }), el('td', { text: p.label + (p.mode === 'exam' ? ', exam mode' : ', study mode') }), el('td', { text: p.correct + ' of ' + p.total + ' (' + Math.round(100 * p.correct / p.total) + '%)' })])); }); t.appendChild(tb); w.appendChild(t); }
-    w.appendChild(el('p', { class: 'ss-note', text: 'A practice percentage is not a certification result. 250 is this programme\u2019s practice length and not an ASQ exam length. Saved on this device only; clearing site data erases it. With a bank this size, questions will repeat across attempts, and the full bank is planned to hold enough families for three different 250-question forms in a row.' }));
+    w.appendChild(el('p', { class: 'ss-note', text: 'A practice percentage is not a certification result. The question counts follow the public ASQ topic counts, but this is practice for study and not an official or equivalent exam. Saved on this device only; clearing site data erases it. With a bank this size, questions will repeat across attempts, and the full bank is planned to hold enough families for three different 250-question forms in a row.' }));
     mount(w, msg ? '.ss-warn' : 'h2');
     function readSpec() {
       var fmt = f.fmt.value, doms = [].slice.call(f.querySelectorAll('input[name=dom]:checked')).map(function (x) { return x.value; });

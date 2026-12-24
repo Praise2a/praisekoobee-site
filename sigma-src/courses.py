@@ -42,12 +42,11 @@ BELTS = [
   bok='2018 CMBB (public insert; the supplied handbook is dated 2012, see source check)', insert=[20, 20, 15, 10, 10, 25], source='Kubiak, The Certified Six Sigma Master Black Belt Handbook, 2012 (supplied copy)',
   domains=[('I', 'Enterprise-wide Planning'), ('II', 'Organizational Competencies for Deployment'), ('III', 'Project Portfolio Management'), ('IV', 'Training Design and Delivery'), ('V', 'Coaching and Mentoring Responsibilities'), ('VI', 'Advanced Data Management and Analytic Methods')]),
 ]
+TOTALS = {'yellow': 80, 'green': 100, 'black': 150, 'master': 100}   # scored questions on ASQ's public insert for each belt
 for b in BELTS:
-    b['alloc'] = largest_remainder(b['insert'])
-    assert sum(b['alloc']) == 250 and len(b['alloc']) == len(b['domains'])
-EXPECTED = {'yellow': [62, 44, 47, 53, 44], 'green': [28, 50, 50, 45, 40, 37], 'black': [20, 20, 25, 33, 42, 37, 35, 28, 10], 'master': [50, 50, 38, 25, 25, 62]}
-for b in BELTS: assert b['alloc'] == EXPECTED[b['id']], b['id']   # matches the brief's proposed allocation
-
+    b['alloc'] = list(b['insert'])          # a full practice attempt uses the insert's topic counts (Praise's decision 2026-12-24 21:06 UTC)
+    b['bank_target'] = [3 * x for x in b['alloc']]   # three full attempts without a repeated question
+    assert sum(b['alloc']) == TOTALS[b['id']] and len(b['alloc']) == len(b['domains'])
 # Green Belt topic outline: handbook chapter titles only. Code shown only where seen in the book (III.A).
 GREEN_SECTIONS = {   # codes confirmed against the public ASQ CSSGB insert (2026-12-24); chapter numbers from the handbook contents pages
  'I':  [('A', 'Six Sigma and Organizational Goals', 'Handbook chapter 1'), ('B', 'Lean Principles in the Organization', 'Handbook chapter 2'), ('C', 'Design for Six Sigma (DFSS) Methodologies', 'Handbook chapter 3')],
