@@ -22,7 +22,9 @@ spec4 = importlib.util.spec_from_file_location('oeew', os.path.join(HERE, 'artic
 oeew = importlib.util.module_from_spec(spec4); spec4.loader.exec_module(oeew)
 spec5 = importlib.util.spec_from_file_location('fel', os.path.join(HERE, 'article_fel.py'))
 fel = importlib.util.module_from_spec(spec5); spec5.loader.exec_module(fel)
-ARTICLES = [slip.ARTICLE, plist.ARTICLE, bcase.ARTICLE, oeew.ARTICLE, fel.ARTICLE]
+spec6 = importlib.util.spec_from_file_location('capex', os.path.join(HERE, 'article_capex_deliverables.py'))
+capex = importlib.util.module_from_spec(spec6); spec6.loader.exec_module(capex)
+ARTICLES = [slip.ARTICLE, plist.ARTICLE, bcase.ARTICLE, oeew.ARTICLE, fel.ARTICLE, capex.ARTICLE]
 # An article with draft=True is built as a noindex draft with a banner, and is left out of the index and sitemap.
 # Remove draft (or set False) to publish it.
 
@@ -93,6 +95,7 @@ CSS = r'''/* Article pages under /learning-hub/articles/. Uses the site variable
 .ar-gap .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 .ar-gap p{margin:0 0 .6em;color:var(--t2)}
 .ar-gap p:last-child{margin-bottom:0}
+.ar-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.ar-two>div{background:var(--panel);padding:14px 18px;border-left:2px solid var(--steel)}.ar-two h4{font-family:'IBM Plex Sans',sans-serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t4);font-weight:600;margin:0 0 10px}.ar-two ul{margin:0;padding-left:1.1em;font-size:.93rem;color:var(--t2)}.ar-two li{margin:0 0 .5em}.ar-dec{margin:6px 0 14px;color:var(--t2)}.ar-dec b,.ar-sub{color:var(--accent)}.ar-sub{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:18px 0 6px}.ar-note{font-size:.93rem;color:var(--t3);margin:10px 0 0}@media(max-width:720px){.ar-two{grid-template-columns:1fr}}
 .ar-tbl{overflow-x:auto;margin:26px 0}.ar-tbl table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}.ar-tbl th,.ar-tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;color:var(--t2)}.ar-tbl th{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t4);font-weight:600}
 .ar-ill{margin:28px 0;padding:18px 22px;background:var(--panel);border-left:2px solid var(--steel);font-size:.97rem}
 .ar-ill .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:8px}
