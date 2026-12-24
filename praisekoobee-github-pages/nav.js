@@ -5,11 +5,18 @@
   if (!nav) return;
   var path = location.pathname.replace(/index\.html$/, '');
 
+  /* Skip link target: give the page's main landmark the id the link points to. */
+  var mn = document.querySelector('main');
+  if (mn && !document.getElementById('main')) mn.id = 'main';
+
   /* Mark the section the visitor is in. */
   var SECTIONS = [
+    ['home', /^\/$/],
     ['method', /^\/frameworks\//],
-    ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library)\//],
-    ['advisory', /^\/advisory\//]
+    ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library|assessment)\//],
+    ['insights', /^\/learning-hub\/articles\//],
+    ['advisory', /^\/advisory\//],
+    ['about', /^\/about\//]
   ];
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
@@ -86,5 +93,5 @@
     if (t) b.addEventListener('click', function () { var o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1040 && !menu.hidden) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1279 && !menu.hidden) setMenu(false); });
 })();

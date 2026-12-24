@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the home page body (five sections), /frameworks/ (Koobee Method overview) and /learning-hub/.
 
+NOTE: /frameworks/ and /learning-hub/ were edited by hand after this generator last ran; run it for the home page only and `git checkout -- praisekoobee-github-pages/frameworks/index.html praisekoobee-github-pages/learning-hub/index.html` afterwards.
 Run:  python3 -I nav-src/build_pages.py praisekoobee-github-pages   (then nav-src/build_nav.py to add nav and footer)
 Text that makes a factual claim is taken from pages already on the site; see the notes in the thread report.
 """
@@ -105,11 +106,12 @@ HOME_MAIN = '''<main id="view-home">
 <section class="pk-sec first pk-hero" id="top" aria-labelledby="h-hero">
   <div class="wrap pk-herogrid">
    <div class="pk-herotext">
-    <p class="eyebrow">Strategy planning &middot; deployment &middot; execution</p>
+    <p class="eyebrow">Operational Excellence &amp; Strategy Execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I work with executives, operations and plant managers, and improvement leaders in organizations that run on complex operations. The problem is rarely the strategy. It is the distance between the executive room and the shift: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on. I set targets against benchmark, run the portfolio through gates with a WIP limit, and measure the result against the original baseline, so it holds after handover.</p>
+    <p class="lede">I help organizations translate strategy into measurable operational results, prioritize the right improvement initiatives and sustain performance across complex operations.</p>
+    <p class="pk-proof">My background is in steel and tubular manufacturing, where most recently I led the business system across eight mills. I work with executives, operations and plant managers, and improvement leaders.</p>
     <div class="cta">
-      <a class="btn btn-solid" data-contact href="#contact">Get in Touch</a>
+      <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenge</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
     </div>
    </div>
@@ -119,6 +121,19 @@ HOME_MAIN = '''<main id="view-home">
       <li><b>$20M+</b><span>Documented savings</span></li>
       <li><b>7</b><span>Original frameworks</span></li>
     </ul>
+    <p class="pk-metnote">Results from my role leading the business system at a Canadian steel and tubular producer. They are employment results, not separate client engagements.</p>
+  </div>
+</section>
+
+<!-- 01b PATHWAYS -->
+<section class="pk-sec pk-paths-sec" id="pathways" aria-labelledby="h-paths">
+  <div class="wrap">
+    <h2 id="h-paths" class="sr-only">Where to start</h2>
+    <div class="pk-paths">
+      <a class="pk-path" href="/advisory/"><span class="k">For organizations</span><h3>Improve Operational Performance</h3><p>Help organizations translate strategic priorities into measurable and sustainable operational results.</p><span class="go">Explore Advisory Services <i aria-hidden="true">&rarr;</i></span></a>
+      <a class="pk-path" href="/frameworks/"><span class="k">For leaders and practitioners</span><h3>Discover the Koobee Method</h3><p>Explore original frameworks developed to address practical challenges in strategy execution, performance management and complex operations.</p><span class="go">Explore the Method <i aria-hidden="true">&rarr;</i></span></a>
+      <a class="pk-path" href="/learning-hub/"><span class="k">For learners</span><h3>Build Your Capabilities</h3><p>Develop practical operational excellence skills through interactive courses, simulations, games, templates and professional resources.</p><span class="go">Explore the Learning Hub <i aria-hidden="true">&rarr;</i></span></a>
+    </div>
   </div>
 </section>
 
@@ -147,7 +162,7 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Learn</h3>
         <ul class="pk-list">
-          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses grounded in heavy industry, with worked arithmetic</small></a></li>
+          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses with worked arithmetic</small></a></li>
           <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
           <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
         </ul>
@@ -155,8 +170,8 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Practice</h3>
         <div class="pk-games">
-          <div><p>Six interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
-          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li></ol></div>
+          <div><p>Eight interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li></ol></div>
           <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
         </div>
         <ul class="pk-list" style="margin-top:12px">
@@ -172,7 +187,7 @@ HOME_MAIN = '''<main id="view-home">
         </ul>
       </div>
     </div>
-    <p class="pk-brieftie">Short notes on operational excellence in heavy industry arrive in <a href="#brief">The Operating Brief</a>.</p>
+    <p class="pk-brieftie">Short notes on operational excellence arrive in <a href="#brief">The Operating Brief</a>.</p>
     <a class="btn btn-ghost pk-more" href="/learning-hub/">Explore the Learning Hub</a>
   </div>
 </section>
@@ -213,7 +228,7 @@ HOME_MAIN = '''<main id="view-home">
         </ul>
       </div>
       <div class="act">
-        <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenges</a>
+        <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenge</a>
         <p>I work against a defined problem with a measurable exit. The detailed service descriptions are on <a href="/advisory/">the Advisory page</a>.</p>
       </div>
     </div>
@@ -236,7 +251,7 @@ HOME_MAIN = '''<main id="view-home">
       </ul>
       <details class="pk-more-bio">
         <summary>Read the full background</summary>
-        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, six <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, eight <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
         <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
         <p>My strength is carrying a project from scope to sustainment. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change. Around that I build business cases, rank capital projects, run quality assurance and internal audits, and lead the change management that gets a system adopted across sites. The reporting behind it runs on Power BI, SQL Server and Azure DevOps.</p>
         <p>I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
@@ -251,6 +266,7 @@ HOME_MAIN = '''<main id="view-home">
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
           <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
           <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
+          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Strategy planning</option><option>Strategy deployment</option><option>Strategy execution</option><option>Improvement portfolio or KPI design</option><option>Downtime prioritization</option><option>Capital project governance</option><option>The Koobee Method or learning resources</option><option>Employment or collaboration</option><option>Something else</option></select></div>
           <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
           <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
@@ -260,7 +276,7 @@ HOME_MAIN = '''<main id="view-home">
       <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
       <div class="pk-brief" id="brief">
         <h4>The Operating Brief</h4>
-        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
         <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
           <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
           <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
@@ -308,6 +324,7 @@ HEAD = '''<!DOCTYPE html>
 <script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
 <link rel="stylesheet" href="/pk.css">
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/dark-shop.css">
 </head>
 <body data-route="%(route)s">
 <nav class="nav"></nav>
@@ -386,14 +403,14 @@ def hub_page():
 <header class="pk-page"><div class="wrap">
   <p class="eyebrow">Learning Hub</p>
   <h1>Find it, learn it, <em>practise it.</em></h1>
-  <p class="lede">Everything I have published for people who run or improve operations in heavy industry, in one place. Read the courses, play the games against a clock, look up a term, and take the templates to your own floor. Nothing here is a sales funnel; the downloads are free.</p>
+  <p class="lede">Everything I have published for people who run or improve complex operations, in one place. Read the courses, play the games against a clock, look up a term, and take the templates to your own floor. Nothing here is a sales funnel; the downloads are free.</p>
   <nav class="pk-jump" aria-label="On this page"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#reference">Reference</a><a href="#brief">The Operating Brief</a></nav>
 </div></header>
 
 <section class="pk-sec first" id="learn"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Learn</p>
   <h2 style="margin-top:10px">Lean Sensei</h2>
-  <p>Eleven courses in Lean manufacturing, shop-floor flow systems and TPM, grounded in heavy industry. Every concept carries the engineering mechanics, the worked arithmetic and a Gemba challenge.</p>
+  <p>Eleven courses in Lean manufacturing, shop-floor flow systems and TPM, with worked arithmetic. Every concept carries the engineering mechanics, the worked arithmetic and a Gemba challenge.</p>
   {lst([(a, b, '') for a, b in sensei])}
   <p style="margin-top:20px"><a class="pk-link" href="/lean-sensei/">All courses &rarr;</a></p></div>
 
@@ -410,7 +427,7 @@ def hub_page():
 <section class="pk-sec" id="practice"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Practice</p>
   <h2 style="margin-top:10px">Lean Games</h2>
-  <p>Six interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
+  <p>Eight interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
   {lst(games)}
   <p style="margin-top:20px"><a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a></p></div>
 
@@ -432,7 +449,7 @@ def hub_page():
 <section class="pk-sec" id="brief-hub"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Newsletter</p>
   <h2 style="margin-top:10px" id="brief">The Operating Brief</h2>
-  <p>A short brief on operational excellence in heavy industry: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+  <p>A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
   <p style="margin-top:16px"><a class="btn btn-solid" href="/#brief">Subscribe</a></p></div>
 </div></section>
 </main>'''

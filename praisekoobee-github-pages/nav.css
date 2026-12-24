@@ -3,8 +3,8 @@
    Colours come from the page variables (--ink, --panel, --line, --paper, --muted, --accent), so the light look needs no extra rules. */
 
 .nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
-.nav .wrap{display:flex;align-items:center;gap:26px;height:80px;position:relative}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:nowrap}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:80px;position:relative}
+.nav ul{display:flex;gap:36px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:nowrap}
 .nav ul>li{display:flex;align-items:center;gap:4px;position:relative}
 .nav a.link{text-decoration:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);opacity:.82;padding:6px 0 4px;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
 .nav a.link:hover,.nav a.link:focus-visible{opacity:1}
@@ -67,16 +67,16 @@
 .menu .btn::after{display:none}
 body.locked{overflow:hidden}
 
-@media (max-width:1180px){.nav .wrap{gap:18px}.nav ul{gap:18px}.nav a.link{letter-spacing:.1em}.nav .navcta{padding:11px 16px}}
-@media (max-width:1040px){.nav ul{display:none}.nav .wrap{height:68px}.navtoggle{display:inline-flex}.nav .btn-solid.navcta{display:none}.nav .themetoggle{margin-left:auto}}
-@media (min-width:1041px){.menu{display:none}}
+@media (max-width:1439px){.nav ul{gap:28px}.nav .wrap{gap:24px}}
+@media (max-width:1279px){.nav ul{display:none}.nav .wrap{height:68px}.navtoggle{display:inline-flex}.nav .btn-solid.navcta{display:none}.nav .themetoggle{margin-left:auto}}
+@media (min-width:1280px){.menu{display:none}}
 @media (max-width:520px){.mono{width:34px;height:34px;font-size:.9rem}.brand{font-size:1.05rem;gap:10px}}
 
 /* footer */
 footer{padding:56px 0 30px;border-top:1px solid var(--line)}
-footer .ft{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:34px 28px;padding-bottom:36px}
+footer .ft{display:grid;grid-template-columns:1.25fr repeat(5,1fr);gap:34px 28px;padding-bottom:36px}
 footer .ft-brand p{color:var(--muted);font-size:.9rem;margin-top:12px;max-width:30ch;line-height:1.55}
-footer .ft h4{font-family:var(--body);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);margin:0 0 14px;font-weight:600}
+footer .ft h4,footer .ft .fh{font-family:var(--body);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);margin:0 0 14px;font-weight:600}
 footer .ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 footer .ft a{color:var(--muted);text-decoration:none;font-size:.9rem}
 footer .ft a:hover,footer .ft a:focus-visible{color:var(--accent)}
@@ -102,3 +102,6 @@ body .lt-cols>*,body .lsx-grid>*,body .jd-cards>*,body .lb-cards>*{min-width:0}
 body .lg-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 body .lg-grid>*{min-width:0}
 .note span[style*="display:flex"],.note>span{flex-wrap:wrap}
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:var(--accent);color:#161513;padding:10px 16px;font-weight:600;text-decoration:none}
+.skip-link:focus{top:8px}
