@@ -3,6 +3,12 @@ and the lesson list. Lesson I.A is the hand-built lab in lessons2.py; the others
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import yc1, yc2, yc_forms
+# deep lessons replace the first-pass ones, matched by slug
+import ydeep1 as _d1, ydeep2 as _d2, ydeep3 as _d3, ydeep4 as _d4, ydeep5 as _d5, ydeep6 as _d6, ydeep7 as _d7, ydeep8 as _d8
+_deep = {m.LESSON['slug']: m.LESSON for m in (_d1, _d2, _d3)}
+_deep[_d4.LESSON1['slug']] = _d4.LESSON1; _deep[_d4.LESSON2['slug']] = _d4.LESSON2
+for _l in _d5.LESSONS + _d6.LESSONS + _d7.LESSONS + _d8.LESSONS: _deep[_l['slug']] = _l
+for _L in (yc1.LESSONS, yc2.LESSONS): _L[:] = [_deep.get(l.get('slug'), l) for l in _L]
 yc_forms.apply(yc1.LESSONS + yc2.LESSONS)
 
 CH = {('I', 'A'): (1, 2, 'Six Sigma foundations and principles'), ('I', 'B'): (2, 13, 'Lean foundations and principles'), ('I', 'C'): (3, 28, 'Six Sigma roles and responsibilities'),

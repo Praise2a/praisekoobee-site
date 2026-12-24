@@ -1,36 +1,51 @@
 """Small SVG figure helpers for lessons. Original drawings, no outside assets. Every figure comes with a text description
 (figcaption) so it can be read without seeing the picture. Colours use CSS variables so both themes work."""
-import math
+import math, re
 from html import escape as E
 
 W, H = 560, 300
-INK = 'var(--paper,#222)'; MUTED = 'var(--muted,#777)'; ACC = 'var(--accent,#a88645)'; LINE = 'var(--line,#bbb)'
+# Figure panels are dark in both themes, so the drawing uses fixed light colours (never the page theme variables).
+INK = '#EDE6D8'; MUTED = '#B9B0A0'; ACC = '#C9A66B'; LINE = '#5A5348'; PANEL = '#1B1917'
+_VARMAP = {'paper': INK, 'ink': INK, 'muted': MUTED, 'accent': ACC, 'line': LINE, 'bg': '#111111'}
+
+def _fix(svg): return re.sub(r'var\(--([a-z]+),\s*(#[0-9a-fA-F]{3,6})\)', lambda m: _VARMAP.get(m.group(1), m.group(2)), svg)
 
 def _wrap(svg, title, caption, w=W, h=H):
+    svg = _fix(svg)
     return ('<figure class="ss-fig"><svg viewBox="0 0 %d %d" role="img" aria-label="%s" xmlns="http://www.w3.org/2000/svg" style="width:100%%;max-width:%dpx;height:auto;font-family:inherit">%s</svg>'
             '<figcaption><b>%s.</b> %s</figcaption></figure>') % (w, h, E(title), w, svg, E(title), E(caption))
 
 def _axes(x0, y0, x1, y1, xlabel='', ylabel=''):
     s = '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/><line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (x0, y1, x1, y1, MUTED, x0, y0, x0, y1, MUTED)
-    if xlabel: s += '<text x="%d" y="%d" fill="%s" font-size="11" text-anchor="middle">%s</text>' % ((x0 + x1) // 2, y1 + 36, MUTED, E(xlabel))
-    if ylabel: s += '<text transform="translate(14,%d) rotate(-90)" fill="%s" font-size="11" text-anchor="middle">%s</text>' % ((y0 + y1) // 2, MUTED, E(ylabel))
+    if xlabel: s += '<text x="%d" y="%d" fill="%s" font-size="12" text-anchor="middle">%s</text>' % ((x0 + x1) // 2, y1 + 36, MUTED, E(xlabel))
+    if ylabel: s += '<text transform="translate(14,%d) rotate(-90)" fill="%s" font-size="12" text-anchor="middle">%s</text>' % ((y0 + y1) // 2, MUTED, E(ylabel))
     return s
+
+def _lines(t, width, maxlines=3):
+    words = t.split(); out = []; cur = ''
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width: out.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    out.append(cur)
+    return out[:maxlines]
 
 def pareto(title, cats, vals, caption, ylabel='Count'):
     tot = sum(vals); x0, y0, x1, y1 = 56, 24, 508, 230; n = len(vals); bw = (x1 - x0) / n
-    ymax = max(vals) * 1.15 if max(vals) else 1; s = _axes(x0, y0, x1, y1, '', ylabel)
+    ymax = tot or 1; s = _axes(x0, y0, x1, y1, '', ylabel)
     cum = 0; pts = []
     for i, (c, v) in enumerate(zip(cats, vals)):
         hh = (y1 - y0) * v / ymax; x = x0 + i * bw + bw * .15
-        s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity=".85"/>' % (x, y1 - hh, bw * .7, hh, ACC)
-        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" text-anchor="middle">%d</text>' % (x + bw * .35, y1 - hh - 4, INK, v)
-        s += '<text x="%.1f" y="%d" fill="%s" font-size="10.5" text-anchor="middle">%s</text>' % (x + bw * .35, y1 + 16, MUTED, E(c if len(c) < 13 else c[:12] + '.'))
+        s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x, y1 - hh, bw * .7, hh, ACC)
+        inside = hh >= 22
+        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="13" font-weight="700" text-anchor="middle">%d</text>' % (x + bw * .35, (y1 - hh + 16) if inside else (y1 - hh - 5), '#111111' if inside else INK, v)
+        for k, ln in enumerate(_lines(c, max(8, int(bw / 6.4)))):
+            s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%s</text>' % (x + bw * .35, y1 + 17 + 13 * k, INK, E(ln))
         cum += v; pts.append((x + bw * .35, y1 - (y1 - y0) * cum / tot))
     s += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (INK, ' '.join('%.1f,%.1f' % p for p in pts))
     for px, py in pts: s += '<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>' % (px, py, INK)
     y80 = y1 - (y1 - y0) * .8
-    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="4 4"/><text x="%d" y="%.1f" fill="%s" font-size="10.5">80%%</text>' % (x0, y80, x1, y80, MUTED, x1 + 4, y80 + 4, MUTED)
-    s += '<text x="%d" y="%d" fill="%s" font-size="10.5">Cumulative %% (line, right scale to 100%%)</text>' % (x0 + 6, y0 - 8, MUTED)
+    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="4 4"/><text x="%d" y="%.1f" fill="%s" font-size="12">80%%</text>' % (x0, y80, x1, y80, MUTED, x1 + 4, y80 + 4, MUTED)
+    s += '<text x="%d" y="%d" fill="%s" font-size="11.5">Bars and line share one scale: the top is the total (100%%)</text>' % (x0 + 6, y0 - 8, MUTED)
     return _wrap(s, title, caption)
 
 def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None):
@@ -39,14 +54,14 @@ def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None):
     for i, c in enumerate(counts):
         hh = (y1 - y0) * c / ymax
         s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity=".85" stroke="var(--bg,#fff)"/>' % (x0 + i * bw, y1 - hh, bw, hh, ACC)
-        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="10.5" text-anchor="middle">%d</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, c)
+        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="middle">%d</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, c)
     for i, e in enumerate(edges):
-        s += '<text x="%.1f" y="%d" fill="%s" font-size="10" text-anchor="middle">%g</text>' % (x0 + i * bw, y1 + 14, MUTED, e)
+        s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (x0 + i * bw, y1 + 14, MUTED, e)
     lo, hi = edges[0], edges[-1]
     for lim, lab in ((lsl, 'LSL'), (usl, 'USL')):
         if lim is not None:
             x = x0 + (lim - lo) / (hi - lo) * (x1 - x0)
-            s += '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="2" stroke-dasharray="5 4"/><text x="%.1f" y="%d" fill="%s" font-size="11" text-anchor="middle">%s</text>' % (x, y0, x, y1, INK, x, y0 - 6, INK, lab)
+            s += '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="2" stroke-dasharray="5 4"/><text x="%.1f" y="%d" fill="%s" font-size="12" text-anchor="middle">%s</text>' % (x, y0, x, y1, INK, x, y0 - 6, INK, lab)
     return _wrap(s, title, caption)
 
 def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None):
@@ -56,8 +71,8 @@ def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None):
     for xv, yv in zip(xs, ys): s += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" opacity=".85"/>' % (px(xv), py(yv), ACC)
     if fit:
         a, b = fit; s += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2"/>' % (px(xl), py(a + b * xl), px(xh), py(a + b * xh), INK)
-    for v in (xl, xh): s += '<text x="%.1f" y="%d" fill="%s" font-size="10" text-anchor="middle">%g</text>' % (px(v), y1 + 14, MUTED, v)
-    for v in (yl, yh): s += '<text x="%d" y="%.1f" fill="%s" font-size="10" text-anchor="end">%g</text>' % (x0 - 4, py(v) + 3, MUTED, v)
+    for v in (xl, xh): s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (px(v), y1 + 14, MUTED, v)
+    for v in (yl, yh): s += '<text x="%d" y="%.1f" fill="%s" font-size="11.5" text-anchor="end">%g</text>' % (x0 - 4, py(v) + 3, MUTED, v)
     return _wrap(s, title, caption)
 
 def runchart(title, ys, caption, xlabel='Day', ylabel='Value', median=None, mark=None):
@@ -68,9 +83,9 @@ def runchart(title, ys, caption, xlabel='Day', ylabel='Value', median=None, mark
     for i, v in enumerate(ys):
         hot = mark and mark[0] <= i + 1 <= mark[1]
         s += '<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>' % (px(i), py(v), 5 if hot else 3.5, ACC if hot else INK)
-        if (i + 1) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="10" text-anchor="middle">%d</text>' % (px(i), y1 + 14, MUTED, i + 1)
+        if (i + 1) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, MUTED, i + 1)
     if median is not None:
-        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="5 4"/><text x="%d" y="%.1f" fill="%s" font-size="10.5">median %.1f</text>' % (x0, py(median), x1, py(median), MUTED, x1 - 70, py(median) - 5, MUTED, median)
+        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="5 4"/><text x="%d" y="%.1f" fill="%s" font-size="12">median %.1f</text>' % (x0, py(median), x1, py(median), MUTED, x1 - 70, py(median) - 5, MUTED, median)
     return _wrap(s, title, caption)
 
 def fishbone(title, effect, bones, caption):
@@ -81,13 +96,13 @@ def fishbone(title, effect, bones, caption):
     top = bones[:len(bones) // 2 + len(bones) % 2]; bot = bones[len(top):]
     for row, sign in ((top, -1), (bot, 1)):
         for i, (cat, causes) in enumerate(row):
-            xr = 150 + i * 150; xa = xr - 50
+            xr = 200 + i * 135; xa = xr - 50
             ya = 160 + sign * 110
             s += '<line x1="%d" y1="%d" x2="%d" y2="160" stroke="%s" stroke-width="1.8"/>' % (xa, ya, xr, INK)
             s += '<text x="%d" y="%d" fill="%s" font-size="12" font-weight="600" text-anchor="middle">%s</text>' % (xa, ya + (-8 if sign < 0 else 18), ACC, E(cat))
             for j, c in enumerate(causes):
                 fy = 160 + sign * (28 + j * 26); fx = xr - (xr - xa) * (28 + j * 26) / 110
-                s += '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s"/><text x="%.1f" y="%d" fill="%s" font-size="10.5" text-anchor="end">%s</text>' % (fx, fy, fx - 18, fy, MUTED, fx - 21, fy + 4, INK, E(c))
+                s += '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s"/><text x="%.1f" y="%d" fill="%s" font-size="12" text-anchor="end">%s</text>' % (fx, fy, fx - 18, fy, MUTED, fx - 21, fy + 4, INK, E(c))
     return _wrap(s, title, caption, w, h)
 
 def flowchart(title, steps, caption):
@@ -107,7 +122,7 @@ def flowchart(title, steps, caption):
             if len(cur) + len(wd) + 1 > 18: lines.append(cur); cur = wd
             else: cur = (cur + ' ' + wd).strip()
         lines.append(cur)
-        for li, t in enumerate(lines): s += '<text x="%d" y="%.1f" fill="%s" font-size="11" text-anchor="middle">%s</text>' % (cx, cy + 4 - (len(lines) - 1) * 6 + li * 12, INK, E(t))
+        for li, t in enumerate(lines): s += '<text x="%d" y="%.1f" fill="%s" font-size="12" text-anchor="middle">%s</text>' % (cx, cy + 4 - (len(lines) - 1) * 6 + li * 12, INK, E(t))
     for i in range(len(pos) - 1):
         (ax, ay), (bx, by) = pos[i], pos[i + 1]
         if ay == by:

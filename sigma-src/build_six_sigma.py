@@ -482,6 +482,16 @@ def build_yellow_extras():
         d = os.path.join(OUT, 'yellow-belt', slug); os.makedirs(d, exist_ok=True)
         extra = '<script src="%sss-extra.js"></script>\n' % BASE if slug == 'start-here' else ''
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Yellow Belt | Six Sigma Sensei' % title, desc, ybase + slug + '/', 'ss', main, 'yellow-extra:' + slug, extra))
+    import ydeep1_files
+    ydeep1_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'basic-quality-tools'))
+    import ydeep8_files
+    ydeep8_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'improve-and-select'))
+    import ydeep7_files
+    ydeep7_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'improve-and-control'))
+    import ydeep6_files
+    ydeep6_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'measure-and-analyze'))
+    import ydeep2_files
+    ydeep2_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'yield-and-cost'))
     shipments.write_csv(os.path.join(OUT, 'yellow-belt', 'data', 'prairie-works-shipments.csv'))
     shipments.check_sheet_template(os.path.join(OUT, 'yellow-belt', 'data', 'check-sheet-template.csv'))
 if live('yellow'): build_yellow_extras()

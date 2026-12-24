@@ -1,0 +1,32 @@
+"""Excel workbook for Yellow batch 5 (jams before and after, RPN, repair times, speed and rejects, two-group test). Calculated values are stored in the cells."""
+import os, xlsxwriter, statistics as st
+import ydeep7 as D
+CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
+def write(outdir):
+    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'improve-and-control-workbook.xlsx'))
+    wb.set_properties({'title': 'Yellow Belt improve and control workbook (simulated data)', 'author': 'Praise Koobee'})
+    H = wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); T = wb.add_format({'bold': True, 'font_size': 16}); B = wb.add_format({'border': 1})
+    IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); N2 = wb.add_format({'border': 1, 'num_format': '0.00'}); N3 = wb.add_format({'border': 1, 'num_format': '0.000'}); W = wb.add_format({'text_wrap': True, 'valign': 'top'}); NOTE = wb.add_format({'italic': True, 'font_color': '#555555', 'text_wrap': True})
+    def pg(ws): ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2); ws.set_footer('&L' + CREDIT + '&R&A')
+    s = wb.add_worksheet('Steps'); pg(s); s.set_column('A:A', 4); s.set_column('B:B', 100); s.write('A1', 'Improve and control workbook (simulated data)', T)
+    for i, t in enumerate(['Jams: weekly counts before and after the alignment standard, medians and the value of the action.', 'RPN: before and after the interlock.', 'Repair times: 40 stops, mean and median.', 'Speed and rejects: correlation, slope and intercept with Excel functions.', 'Late orders: before and after the splice standard; the p-value from a Fisher exact test is given as text because Excel has no built-in function for it.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
+    j = wb.add_worksheet('Jams'); pg(j); j.set_column('A:D', 18); j.write('A1', 'Guide roll jams per week', T); j.write_row('A3', ['Week', 'Jams', 'Period'], H)
+    for k, v in enumerate(D.JAMS): j.write(3 + k, 0, k + 1, B); j.write(3 + k, 1, v, IN); j.write(3 + k, 2, 'Before' if k < 12 else 'After', B)
+    j.write('E3', 'Median before', H); j.write_formula('F3', '=MEDIAN(B4:B15)', N2, D.mb); j.write('E4', 'Median after', H); j.write_formula('F4', '=MEDIAN(B16:B23)', N2, D.ma)
+    j.write('E5', 'Mean before', H); j.write_formula('F5', '=AVERAGE(B4:B15)', N2, st.mean(D.BEF)); j.write('E6', 'Mean after', H); j.write_formula('F6', '=AVERAGE(B16:B23)', N2, st.mean(D.AFT))
+    j.write('E8', 'Minutes per jam', H); j.write('F8', D.MIN_PER_JAM, IN); j.write('E9', 'Downtime $ per hour', H); j.write('F9', D.COST_PER_H, IN); j.write('E10', 'Action cost $', H); j.write('F10', D.ACT_COST, IN)
+    j.write('E11', 'Hours saved a year', H); j.write_formula('F11', '=(F5-F6)*52*F8/60', N2, D.HRS_SAVED_YR); j.write('E12', 'Saving a year $', H); j.write_formula('F12', '=F11*F9', N2, D.SAVING); j.write('E13', 'Payback (weeks)', H); j.write_formula('F13', '=F10/(F12/52)', N2, D.PAYBACK_WEEKS)
+    j.set_column('E:E', 22); j.set_column('F:F', 16)
+    r = wb.add_worksheet('RPN'); pg(r); r.set_column('A:A', 34); r.set_column('B:E', 14); r.write('A1', 'Skipped length check: before and after', T); r.write_row('A3', ['', 'Severity', 'Occurrence', 'Detection', 'RPN'], H)
+    for k, (lab, s_, o, d) in enumerate([('Before', 7, 5, 8), ('After the interlock', 7, 2, 2)]): r.write(3 + k, 0, lab, B); r.write(3 + k, 1, s_, IN); r.write(3 + k, 2, o, IN); r.write(3 + k, 3, d, IN); r.write_formula(3 + k, 4, '=B%d*C%d*D%d' % (4 + k, 4 + k, 4 + k), B, s_ * o * d)
+    p = wb.add_worksheet('Repair times'); pg(p); p.set_column('A:C', 18); p.write('A1', 'Repair time per stop (hours)', T); p.write_row('A3', ['Stop', 'Hours'], H)
+    for k, v in enumerate(D.REP): p.write(3 + k, 0, k + 1, B); p.write(3 + k, 1, v, IN)
+    p.write('D3', 'Mean', H); p.write_formula('E3', '=AVERAGE(B4:B43)', N2, D.rm); p.write('D4', 'Median', H); p.write_formula('E4', '=MEDIAN(B4:B43)', N2, D.rmed); p.set_column('D:E', 14)
+    q = wb.add_worksheet('Speed and rejects'); pg(q); q.set_column('A:C', 18); q.write('A1', 'Mill speed and reject rate by shift', T); q.write_row('A3', ['Shift', 'Speed t/h', 'Reject %'], H)
+    for k in range(24): q.write(3 + k, 0, k + 1, B); q.write(3 + k, 1, float(D.SPD[k]), IN); q.write(3 + k, 2, float(D.REJ[k]), IN)
+    q.write('E3', 'r', H); q.write_formula('F3', '=CORREL(B4:B27,C4:C27)', N3, float(D.r)); q.write('E4', 'Slope', H); q.write_formula('F4', '=SLOPE(C4:C27,B4:B27)', N3, float(D.sl)); q.write('E5', 'Intercept', H); q.write_formula('F5', '=INTERCEPT(C4:C27,B4:B27)', N3, float(D.ic)); q.write('E6', 'R squared', H); q.write_formula('F6', '=F3^2', N3, float(D.R2))
+    q.write('E8', 'Predict at speed', H); q.write('F8', 38, IN); q.write('E9', 'Predicted reject %', H); q.write_formula('F9', '=F5+F4*F8', N2, float(D.PRED38)); q.set_column('E:F', 18)
+    l = wb.add_worksheet('Late orders'); pg(l); l.set_column('A:D', 24); l.write('A1', 'Late orders before and after the splice standard', T); l.write_row('A3', ['Period', 'Orders', 'Late', 'Late %'], H)
+    for k, (n, o, la) in enumerate([('Before', D.B_N, D.B_LATE), ('After', D.A_N, D.A_LATE)]): l.write(3 + k, 0, n, B); l.write(3 + k, 1, o, IN); l.write(3 + k, 2, la, IN); l.write_formula(3 + k, 3, '=100*C%d/B%d' % (4 + k, 4 + k), N2, 100 * la / o)
+    l.write('A8', 'Fisher exact test, one-sided p-value (computed outside Excel): %.4f. Excel has no built-in function for it; use a statistics add-in or compare the late rates with their sample sizes.' % D.P_F, NOTE)
+    wb.close()
