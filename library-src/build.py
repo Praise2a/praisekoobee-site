@@ -41,6 +41,25 @@ TEMPLATES=[
          'Teams vary the headings. Rename them to suit your site, but keep the order: facts, goal, cause, action, check.'],
   links=[('Glossary: A3 problem-solving','/library/glossary/#/term/a3-problem-solving'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: PDCA','/library/glossary/#/term/pdca'),('Glossary: A3 coaching','/library/glossary/#/term/a3-coaching'),('LEI: A3 Problem-Solving resource guide','https://www.lean.org/lexicon-terms/a3-report/')],
   preview=False),
+ dict(cat='problem-solving',slug='root-cause-analysis-workbook',cover='F',tag='Template',title='Root Cause Analysis Workbook',sub='Fishbone, 5 Whys and Action Tracker',short='Three connected sheets for working a problem to its cause and to action: a fishbone diagram that draws itself, a 5 Whys chain of one to ten steps, and an action tracker with status counts and a chart.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, fishbone with sub-causes, 5 Whys (1 to 10), action tracker, no macros',fmt='Excel workbook (.xlsx)',file='root-cause-analysis-workbook.xlsx',size='X KB',
+  desc='A root cause workbook in three connected sheets. Type the problem and the causes and the fishbone diagram draws itself. Work the 5 Whys on a sheet that opens as many steps as you choose. Carry the result to an action tracker that counts progress by status. There are no macros, and every sheet prints on one page.',
+  inside=[('Fishbone Diagram','Type the problem in one cell and it appears at the head of the fish. There are six categories (Machine, Man, Material, Method, Measurement and Environment, which you can rename) with up to three causes in each, and next to each cause you pick how many sub-causes it has, from 0 to 5. Those rows open for typing and are drawn on the diagram with their lines and arrows. Empty causes are skipped, so what you type stacks with no gaps. It prints the diagram only, without the entry table.'),
+          ('5 Whys','Choose how many whys you need, from 1 to 10 (it starts at 5). That many Why and Reason boxes open as a staircase, with a Measure box after the last reason. The problem box starts from the fishbone problem statement. Text left in a step you have closed turns red with a \u201cNot used\u201d note.'),
+          ('Action Items','A tracker for up to 30 actions with project name and manager, department, owner, priority and status from drop-down lists, assigned and due dates, and a progress percentage. Counts by status and a chart update by themselves. The first action carries over the Measure from the 5 Whys sheet.'),
+          ('How to use','Step-by-step instructions for each sheet, the printing notes and the limits of the workbook.')],
+  use=['Go and see the problem first. Type a clear problem statement on the Fishbone sheet, with what, where and how much.',
+       'Fill the fishbone with the team. Rename the six categories if they do not suit, type causes and say how many sub-causes each has.',
+       'Pick the most likely cause and take it to the 5 Whys sheet. Choose how many whys you need and stop when you reach a cause you can act on and check.',
+       'Turn the countermeasure into actions with an owner, a due date and a status, and review the tracker at every meeting until the actions are closed.'],
+  notes=['Each cause can have up to five sub-causes. Keep each cause and sub-cause to about 40 characters so it fits on one line of the diagram. Longer text runs over the lines.',
+         'The 5 Whys sheet takes 1 to 10 whys. The sheets print on one page each: Letter works for typical use, but for ten whys or a full 30-row action list use Legal or 11 x 17 paper, because the type gets small.',
+         'There are no macros. Everything is built from cells, formulas and conditional formatting, so it opens in Excel or Excel for the web. Closed rows and boxes cannot be hidden without a macro, so they stay as blank space.',
+         'Do not insert or delete rows or columns on the Fishbone sheet: the diagram is aligned to the grid. A hidden Calc sheet supports the diagram and should not be edited.',
+         'The pictures on this page are printed pages from the workbook with invented example data. The workbook you download is blank.',
+         'A fishbone lists possible causes, not proven ones. Check a cause against facts before you act on it.'],
+  links=[('Glossary: Fishbone diagram','/library/glossary/#/term/fishbone'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Root cause verification','/library/glossary/#/term/root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')],
+  gallery=[('rca-1-fishbone.png','A fishbone diagram with six categories and sub-causes, printed from the workbook, for an invented sealing problem','Fishbone Diagram (invented example)'),('rca-2-5whys.png','A five-step 5 Whys staircase printed from the workbook, with an invented example','5 Whys (invented example)'),('rca-3-action-items.png','The action items tracker printed from the workbook, with invented actions','Action Items (invented example)')],
+  preview=False),
  dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 project prioritisation',short='Score up to ten projects 1 to 5 against eight weighted criteria. Weighted scores and ranks work themselves out, and a rubric defines every score.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, 10 projects, 8 weighted criteria, weighted score and rank',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
   desc='A weighted scoring matrix for ranking competing projects or options. Score each against eight criteria, 1 to 5, and the sheet gives a weighted score and a rank. A rubric and detailed definitions say what each score means.',
   inside=[('Scoring','The working sheet. A weight row you can change, then up to ten projects scored 1 to 5 against eight criteria. The weighted score and the rank fill in by themselves, the top rank turns green and a check warns if the weights do not add up to 100. It prints on one landscape page.'),
@@ -98,6 +117,13 @@ def _cover(x,y,w,h,kind,lines,ed):
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
         g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+    elif kind=='fish':
+        fx=dx; fy=dy-13*s; fw=.30*w
+        ln='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+ln%(fx,fy,fx+fw,fy)
+        for fr in (.25,.58):
+            g+=ln%(fx+fw*fr,fy-10*s,fx+fw*(fr+.17),fy)+ln%(fx+fw*fr,fy+10*s,fx+fw*(fr+.17),fy)
+        g+='</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(fx+fw,fy)
     elif kind=='quad':
         qx=dx; qy=dy-22*s; qs=9*s
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(qx,qy,qs,qs,qx+qs+2*s,qy,qs,qs,qx,qy+qs+2*s,qs,qs,qx+qs+2*s,qy+qs+2*s,qs,qs,qx+qs*.5,qy+qs*.5)
@@ -117,9 +143,10 @@ L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
     if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
     if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
     if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
-SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Pugh Matrix and the SWOT Analysis standing together',_cover(20,112,100,141,'stairs',L5,'Excel workbook')+_cover(106,86,112,158,'sheet',L3,'Word document, one page')+_cover(200,62,124,175,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(300,36,136,192,'quad',['SWOT','Analysis'],'Excel workbook'))
+SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Root Cause Analysis Workbook, the Pugh Matrix and the SWOT Analysis standing together',_cover(6,138,84,118,'stairs',L5,'Excel workbook')+_cover(72,118,96,136,'sheet',L3,'Word document')+_cover(146,96,108,152,'fish',['Root Cause','Analysis'],'Excel workbook')+_cover(232,72,120,169,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(316,46,132,186,'quad',['SWOT','Analysis'],'Excel workbook'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -342,6 +369,7 @@ CSS='''<style>
 :root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
 :root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
 :root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
+.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal{grid-template-columns:1fr}}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
@@ -389,7 +417,7 @@ def main():
                 '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
                 t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
     rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the root cause workbook for finding the cause, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
             '<ul class="lt-items">%s</ul><p class="lt-spec">%d files in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
@@ -405,6 +433,8 @@ def main():
         if t_.get('preview'):
             rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(n_,E(p_),E(l_),E(q_)) for p_,qs_ in AUD for n_,l_,q_ in qs_)
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
+        if t_.get('gallery'):
+            prev=('<div class="lt-gal">%s</div>'%''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" width="1320" height="1020"></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery']))
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
            '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
