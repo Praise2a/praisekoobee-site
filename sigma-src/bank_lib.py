@@ -3,8 +3,8 @@ Q(...) takes the correct option first and three distractors; the stored position
 number so keys are balanced (the engine shuffles again at draw time)."""
 from collections import Counter
 
-def make(belt, prefix, dom):
-    n = [0]
+def make(belt, prefix, dom, start=0):
+    n = [start]
     def Q(level, diff, topic, stem, correct, wrongs, why_ok, whys_bad, calc='', concept='', data=''):
         assert len(wrongs) == 3 and len(whys_bad) == 3, stem
         n[0] += 1; fam = '%s-%s-%03d' % (prefix, dom, n[0])
