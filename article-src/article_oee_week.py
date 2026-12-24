@@ -2,7 +2,7 @@
 BODY = '''
 <p>A weekly OEE figure that meets its target is easy to report and easy to believe. It is also an average, and an average is the one thing a bad day cannot be seen through. A line can hit its number while one shift lost more than half its output, and nothing on the weekly chart will say so.</p>
 
-<p>This article works through one invented week to show how that happens, then through three habits that make a good number say less than it appears to: averaging percentages, moving the ideal rate, and trimming the planned time. It uses the OEE formulas from the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/glossary/">glossary</a> without change. The last section covers where DIFT and the G-Framework take over, because a weekly OEE figure on its own does not tell anyone whether a project is needed.</p>
+<p>This article works through one invented week to show how that happens, then through three habits that make a good number say less than it appears to: averaging percentages, moving the ideal rate, and trimming the planned time. It uses the OEE formulas from the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/library/glossary/">glossary</a> without change. The last section covers where DIFT and the G-Framework take over, because a weekly OEE figure on its own does not tell anyone whether a project is needed.</p>
 
 <p class="ar-pull">OEE is a diagnostic. The week gives the average, the day gives the problem, and the downtime record gives the cause.</p>
 
@@ -106,7 +106,7 @@ BODY = '''
 <p>If question 3 gets a pause, the number is not yet comparable to anything. Fix that before debating the target.</p>
 '''
 
-REFS = '''<p>The OEE, OOE and TEEP formulas, the Six Big Losses and the common mistakes quoted here come from the site&rsquo;s own pages: the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/glossary/">glossary</a>. The DIFT Index and G-Framework points come from <a href="/frameworks/dift-index/">DIFT Index</a> and <a href="/frameworks/g-framework/">the G-Framework</a>. The packing line and its week are invented. The article rests on its own worked arithmetic, which can be checked by hand.</p>'''
+REFS = '''<p>The OEE, OOE and TEEP formulas, the Six Big Losses and the common mistakes quoted here come from the site&rsquo;s own pages: the <a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP course</a> and the <a href="/library/glossary/">glossary</a>. The DIFT Index and G-Framework points come from <a href="/frameworks/dift-index/">DIFT Index</a> and <a href="/frameworks/g-framework/">the G-Framework</a>. The packing line and its week are invented. The article rests on its own worked arithmetic, which can be checked by hand.</p>'''
 
 ARTICLE = dict(
     slug='when-a-good-oee-hides-a-bad-week',
@@ -114,8 +114,8 @@ ARTICLE = dict(
     title='When a good OEE hides a bad week',
     dek='A weekly OEE that meets target can hide a day that lost most of its output. One invented week shows how, and how averaging, the ideal rate and planned time change the answer.',
     desc='How a weekly OEE figure can meet its target while one day fails, worked with checked arithmetic, and how DIFT and the G-Framework take over at G0 to G2.',
-    topic='OEE', date='2026-12-23', minutes=8, draft=True,
+    topic='OEE', date='2026-12-24', minutes=8,
     body=BODY, refs=REFS,
     next_text='The OEE course and the glossary hold the formulas in full. DIFT ranks downtime reasons, and the business case article covers what a project has to prove before it starts.',
-    next_links='<a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP</a><a href="/glossary/">Glossary</a><a href="/frameworks/dift-index/">DIFT Index</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/#brief">The Operating Brief</a>',
+    next_links='<a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP</a><a href="/library/glossary/">Glossary</a><a href="/frameworks/dift-index/">DIFT Index</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a><a href="/learning-hub/#brief">The Operating Brief</a>',
 )
