@@ -14,10 +14,9 @@ CARET = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3
 # (label, address, one line of description)
 METHOD = [
     ('Overview', '/frameworks/', 'How the seven frameworks work as one method'),
-    ('The Asymmetric Funnel', '/frameworks/g-framework/#asymmetric-funnel', 'The stage-gate portfolio at the centre of the method'),
     ('DIFT Index', '/frameworks/dift-index/', 'Downtime prioritization'),
     ('PROFIT', '/frameworks/profit/', 'Business cases for gate and capital reviews'),
-    ('The G-Framework', '/frameworks/g-framework/', 'Gates G0 to G5 and the WIP limit at G3'),
+    ('The G-Framework', '/frameworks/g-framework/', 'Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3'),
     ('PETROL', '/frameworks/petrol/', 'Feasibility check at G2'),
     ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/', 'Systems thinking'),
     ('POST AT LAB', '/frameworks/post-at-lab/', 'KPI design'),

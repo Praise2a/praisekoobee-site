@@ -16,7 +16,7 @@ TITLES = {  # path: (title, description)
  '/advisory/': ('Operational Excellence Advisory and Strategy Execution | Praise Koobee',
        'Advisory on strategy planning, strategy deployment and execution for organizations with complex operations: improvement portfolios, KPIs, downtime and capital project governance.'),
  '/frameworks/': ('The Koobee Method | Operational Excellence Frameworks',
-       'Seven original frameworks for strategy planning, deployment and execution, connected through the Asymmetric Funnel stage-gate portfolio.'),
+       'Seven original frameworks for strategy planning, deployment and execution, connected through the G-Framework and its Asymmetric Funnel stage-gate portfolio.'),
  '/frameworks/dift-index/': ('Manufacturing Downtime Prioritization | DIFT Index',
        'The DIFT Index scores unscheduled downtime on Duration, Impact, Frequency and Trend, so the most costly breakdown is fixed first, not the loudest one.'),
  '/frameworks/g-framework/': ('Improvement Portfolio Governance | The G-Framework',
