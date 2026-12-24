@@ -93,5 +93,5 @@
     if (t) b.addEventListener('click', function () { var o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1040 && !menu.hidden) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1279 && !menu.hidden) setMenu(false); });
 })();
