@@ -10,6 +10,7 @@ References, benchmarks, connections, comparisons and steel process areas each ha
 The build stops with an error list if a record is incomplete, refers to an unknown id, or its
 worked example does not evaluate. It also writes kpi-src/REPORT.md, the completeness report.
 """
+import hashlib
 import os, re, sys, json, ast, math, html, glob, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -445,7 +446,11 @@ def main():
         for g in f.get('gl', []): glmap.setdefault(g, []).append([b, f['n']])
     gljs = open(os.path.join(HERE, 'app', 'gl-link.js'), encoding='utf-8').read().replace('/*MAP*/{}', json.dumps(glmap, ensure_ascii=False, separators=(',', ':')))
     open(os.path.join(OUT, 'km', 'gl-link.js'), 'w', encoding='utf-8').write(gljs)
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page(K, R))
+    pg = page(K, R)
+    for fn in ('km.css', 'km.js', 'km-data.js'):  # version the asset links so a browser never runs new data with an old script
+        v = hashlib.sha1(open(os.path.join(OUT, 'km', fn), 'rb').read()).hexdigest()[:10]
+        pg = pg.replace('/library/industry-metrics/km/%s"' % fn, '/library/industry-metrics/km/%s?v=%s"' % (fn, v))
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(pg)
     os.makedirs(os.path.join(HERE, 'tests'), exist_ok=True)
     json.dump({b: f['_res'] for b, f in K.items() if '_res' in f}, open(os.path.join(HERE, 'tests', 'expected.json'), 'w'), indent=0)
     # hook the glossary page (idempotent)
