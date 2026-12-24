@@ -240,37 +240,50 @@ HOME_MAIN = '''<main id="view-home">
   <div class="wrap pk-about">
     <div>
       <p class="eyebrow">About</p>
-      <h2 id="h-about" style="margin-top:12px">Built from the plant, <em>published for the people who run one.</em></h2>
-      <p class="bio">This site is for operations leaders, business-system and continuous improvement managers, project leads and engineers in complex operations, and for anyone building the skills to do that work. It is where I publish the methods I use, and where I describe the advisory work I take on.</p>
-      <p class="bio">I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
+      <h2 id="h-about" style="margin-top:12px">Grounded in operations.<br><em>Driven by strategy and execution.</em></h2>
+      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. My work brings together engineering, business strategy, continuous improvement and organizational change to help organizations translate strategic priorities into measurable and sustainable performance.</p>
+      <p class="bio">My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. The portfolio encompassed more than 1,200 improvement projects and over $20 million in documented savings.</p>
+      <p class="bio">I developed the <a href="/frameworks/">Koobee Method</a> to address recurring challenges in complex operations. Through this platform, I share my original frameworks, practical tools and professional insights to help leaders, practitioners and organizations strengthen their ability to execute strategy and sustain improvement.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
-        <li><b>Industries</b><span>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy.</span></li>
-        <li><b>Location</b><span>Regina, Saskatchewan</span></li>
+        <li><b>Industries</b><span>Steel and tubular manufacturing, including melt shop, casting, rolling mill, scrap processing and shipping operations; supply chain and energy.</span></li>
+        <li><b>Location</b><span>Regina, Saskatchewan, Canada</span></li>
         <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
       </ul>
       <details class="pk-more-bio">
         <summary>Read the full background</summary>
-        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, eight <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
-        <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
-        <p>My strength is carrying a project from scope to sustainment. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change. Around that I build business cases, rank capital projects, run quality assurance and internal audits, and lead the change management that gets a system adopted across sites. The reporting behind it runs on Power BI, SQL Server and Azure DevOps.</p>
-        <p>I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+        <h4>Professional experience</h4>
+        <p>My leadership experience is in steel and tubular manufacturing. The business system I led covered eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran it, and I took the results to the executive table every week. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+        <h4>Engineering and industrial operations</h4>
+        <p>I was on the equipment before I was in the framework. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change.</p>
+        <h4>Strategy planning, deployment and execution</h4>
+        <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
+        <h4>Operational excellence and continuous improvement</h4>
+        <p>The portfolio passed 1,200 projects and documented over $20 million in savings. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.</p>
+        <h4>Project and portfolio management</h4>
+        <p>My strength is carrying a project from scope to sustainment. I build business cases and rank capital projects, and the reporting behind the portfolio runs on Power BI, SQL Server and Azure DevOps.</p>
+        <h4>Leadership and organizational change</h4>
+        <p>Prosci change management drove adoption at each plant, and I lead the change management that gets a system adopted across sites.</p>
+        <h4>Quality and performance management</h4>
+        <p>I run quality assurance and internal audits, and keep people, velocity, quality and cost on a single scorecard.</p>
+        <h4>Development of the Koobee Method</h4>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, eight <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
       </details>
     </div>
     <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
     <div class="pk-connect" id="contact">
       <h3>Get in touch</h3>
-      <p class="pk-sub">Whether you are hiring, working on a similar problem or want to compare notes on one of the frameworks, send me a message and I will reply by email.</p>
+      <p class="pk-sub">I welcome conversations about leadership opportunities, strategic advisory, operational excellence and professional collaboration. If you have an opportunity to discuss or a challenge to explore, I would be pleased to hear from you.</p>
       <form id="enquireform" name="enquiry" method="POST" novalidate>
         <div class="formgrid">
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
           <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
           <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
-          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Strategy planning</option><option>Strategy deployment</option><option>Strategy execution</option><option>Improvement portfolio or KPI design</option><option>Downtime prioritization</option><option>Capital project governance</option><option>The Koobee Method or learning resources</option><option>Employment or collaboration</option><option>Something else</option></select></div>
+          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Leadership Opportunities</option><option>Advisory Services</option><option>Strategy and Operational Excellence</option><option>The Koobee Method</option><option>Learning and Professional Development</option><option>Speaking and Collaboration</option><option>General Enquiry</option></select></div>
           <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
           <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
-        <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send</button></p>
+        <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send message</button></p>
       </form>
       <p id="enquiremsg" role="status" hidden></p>
       <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>

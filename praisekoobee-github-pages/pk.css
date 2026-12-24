@@ -311,3 +311,5 @@ body.locked{overflow:hidden}
 .pg-crumb a,.pg p a:not(.btn),.pk-brieftie a,.adv-more a,.hx-path a{text-decoration:underline;text-underline-offset:3px}
 .pg-crumb a{color:var(--t2)}
 .hx-m{display:block;margin-top:6px;font-size:.76rem;letter-spacing:.04em;color:var(--t4)}
+.pk-more-bio h4{font-family:var(--sans,inherit);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--t2,var(--t3));margin:22px 0 0}
+.pk-more-bio h4+p{margin-top:6px}
