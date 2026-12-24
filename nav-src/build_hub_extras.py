@@ -27,12 +27,16 @@ def listdirs(base):
 SPECS = [('Course', '/lean-sensei/', {'shared'}), ('Game', '/lean-games/', set()), ('Template', '/library/templates/', {'files', 'img'}),
          ('Article', '/learning-hub/articles/', set()), ('Case study', '/learning-hub/case-studies/', set())]
 SINGLE = [('Reference', '/library/glossary/'), ('Reference', '/library/qa/'), ('Toolkit', '/consulting/'), ('Self-assessment', '/assessment/'), ('Method', '/frameworks/')]
+LEVELS = dict(re.findall(r"^ '(/[^']+/)': \('(\w+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_related.py')).read(), re.M))
+def minread(u):
+    m = re.search(r'(\d+) min read', open(os.path.join(ROOT, u.strip('/'), 'index.html'), encoding='utf-8').read())
+    return m.group(1) + ' min read' if m else ''
 items = []
 for typ, base, skip in SPECS:
     for slug in listdirs(base):
         if slug in skip: continue
         u = base + slug + '/'; pg = page(u)
-        if pg: items.append({'t': typ, 'n': pg[0], 'd': pg[1], 'u': u})
+        if pg: items.append({'t': typ, 'n': pg[0], 'd': pg[1], 'u': u, 'l': LEVELS.get(u, ''), 'm': minread(u) if typ in ('Article', 'Case study') else ''})
 for typ, u in SINGLE:
     pg = page(u)
     if pg: items.append({'t': typ, 'n': pg[0], 'd': pg[1], 'u': u})

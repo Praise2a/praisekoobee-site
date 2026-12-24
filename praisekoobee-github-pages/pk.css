@@ -310,3 +310,4 @@ body.locked{overflow:hidden}
 /* links inside running text must not rely on colour alone */
 .pg-crumb a,.pg p a:not(.btn),.pk-brieftie a,.adv-more a,.hx-path a{text-decoration:underline;text-underline-offset:3px}
 .pg-crumb a{color:var(--t2)}
+.hx-m{display:block;margin-top:6px;font-size:.76rem;letter-spacing:.04em;color:var(--t4)}
