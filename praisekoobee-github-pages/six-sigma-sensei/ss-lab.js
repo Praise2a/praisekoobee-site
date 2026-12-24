@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -194,6 +194,29 @@
         out.textContent = 'Total ' + tot + '. Largest: ' + top.c + ' at ' + share.toFixed(1) + '%. ' + hit + ' of ' + data.length + ' categories reach 80% of the total.' + (share < 100 / data.length * 1.3 ? ' The bars are close to even, so this chart gives little priority; try another breakdown.' : '');
       }
       draw();
+    }
+
+    function wCostTonne(w) {
+      var A = function (n) { return +w.getAttribute('data-' + n); };
+      var fields = [['charged', 'Tonnes charged', A('charged')], ['good', 'Good tonnes shipped', A('good')], ['scrap', 'Scrap remelted (t)', A('scrap')], ['rmprice', 'Raw material price ($ per tonne charged)', A('rmprice')], ['credit', 'Scrap credit ($ per tonne)', A('credit')], ['sell', 'Selling price ($ per good tonne)', A('sell')], ['labour', 'Direct labour for the week ($)', A('labour')], ['varconv', 'Energy and consumables ($)', A('varconv')], ['fixoh', 'Other fixed overhead ($)', A('fixoh')]];
+      var tbl = document.createElement('table'), body = document.createElement('tbody'), inp = {}, out = document.createElement('table'), msg = document.createElement('p');
+      tbl.className = 'ss-fill'; tbl.innerHTML = '<caption>Change any input (simulated data)</caption><thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead>';
+      fields.forEach(function (f) { var tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'), i = document.createElement('input'); th.scope = 'row'; th.textContent = f[1]; i.type = 'number'; i.step = 'any'; i.min = '0'; i.value = f[2]; i.setAttribute('aria-label', f[1]); i.addEventListener('input', calc); inp[f[0]] = i; td.appendChild(i); tr.appendChild(th); tr.appendChild(td); body.appendChild(tr); });
+      tbl.appendChild(body); out.className = 'ss-fill'; out.innerHTML = '<caption>Results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>'; var ob = document.createElement('tbody'); out.appendChild(ob);
+      msg.setAttribute('role', 'status'); w.appendChild(tbl); w.appendChild(msg); w.appendChild(out);
+      function f2(v, d) { return v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+      function calc() {
+        var v = {}; for (var k in inp) v[k] = +inp[k].value;
+        if (!(v.charged > 0 && v.good > 0)) { msg.textContent = 'Charged and good tonnes must be above zero.'; return; }
+        if (v.good > v.charged) { msg.textContent = 'Good tonnes cannot exceed tonnes charged.'; return; }
+        if (v.scrap > v.charged - v.good) { msg.textContent = 'Scrap remelted cannot be more than the tonnes lost (' + f2(v.charged - v.good, 0) + ').'; return; }
+        msg.textContent = '';
+        var rm = v.charged * v.rmprice - v.scrap * v.credit, rmT = rm / v.good, conv = v.labour + v.varconv + v.fixoh, convT = conv / v.good, cost = rmT + convT, cm = v.sell - rmT - v.varconv / v.good, gm = v.sell - cost;
+        var rows = [['Material yield', f2(100 * v.good / v.charged, 1) + '%'], ['Net raw material per good tonne', '$' + f2(rmT, 2)], ['Conversion cost per good tonne', '$' + f2(convT, 2)], ['Total cost per good tonne', '$' + f2(cost, 2)], ['Contribution margin per good tonne', '$' + f2(cm, 2)], ['Gross margin per good tonne', '$' + f2(gm, 2)]];
+        ob.innerHTML = ''; rows.forEach(function (r) { var tr = document.createElement('tr'), a = document.createElement('th'), b = document.createElement('td'); a.scope = 'row'; a.textContent = r[0]; b.textContent = r[1]; tr.appendChild(a); tr.appendChild(b); ob.appendChild(tr); });
+        if (gm < 0) msg.textContent = 'Gross margin is negative at these inputs.';
+      }
+      calc();
     }
 
     function wVariation(w) {
