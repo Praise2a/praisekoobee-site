@@ -24,3 +24,4 @@
 :root:not([data-theme="light"]) .btn-ghost:hover{border-color:#D6C5A4;color:#EFE3C6}
 :root:not([data-theme="light"]) .pk-games{background:linear-gradient(160deg,#1F1D1A,#0D0C0B)}
 :root:not([data-theme="light"]) footer,:root:not([data-theme="light"]) .foot,:root:not([data-theme="light"]) .footer{background:#0D0C0B;border-top:1px solid #26231F}
+:root:not([data-theme="light"]) .pager .lbl{color:#948F84}
