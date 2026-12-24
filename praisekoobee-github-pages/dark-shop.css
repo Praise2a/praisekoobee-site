@@ -1,0 +1,26 @@
+/* Dark look, palette taken from the colours Praise picked on the modernacademic.co.za shop page.
+   Colours only: layouts, art and wording stay ours. Scoped so the light theme is untouched. */
+:root:not([data-theme="light"]){
+  /* near-black page, warm-grey lines, warm cream type */
+  --ink:#161513; --ink-deep:#0D0C0B;
+  --panel:#1E1C19; --panel-2:#252320; --line:#363330;
+  --paper:#ECE3DA; --t1:#D9D1C7; --t2:#D2CAC0; --t3:#C4BCB1; --t4:#B2AA9F;
+  --muted:#A19B8F; --steel:#948F84;
+  --accent:#D1B676; --accent-2:#EFE3C6; --atext:#D1B676;
+  --gold-btn:linear-gradient(100deg,#937D59 0%,#B39E79 22%,#EFE3C6 62%,#D6C5A4 100%);
+  /* hard-coded greys that pages wrap as var(--c-xxxxxx, fallback) */
+  --c-1a1715:#1E1C19; --c-221f1d:#252320; --c-221f1c:#252320; --c-171513:#161513; --c-15110e:#161513;
+  --c-3b352f:#413D38; --c-4a443c:#4A463F; --c-45403a:#44403B; --c-2a2521:#2A2724;
+  --c-c9c5be:#D2CAC0; --c-c5bdb2:#C4BCB1; --c-b5ada3:#B2AA9F; --c-b9b2a8:#B8B0A5;
+  --c-7c766c:#8F897E; --c-6f695f:#8F897E; --c-7e766c:#8F897E; --c-857c71:#9A948A;
+}
+:root:not([data-theme="light"]) body{background:var(--ink);color:var(--paper)}
+:root:not([data-theme="light"]) .nav{background:rgba(13,12,11,.94);border-bottom:1px solid #26231F}
+:root:not([data-theme="light"]) .menu{background:rgba(13,12,11,.98)}
+:root:not([data-theme="light"]) h1,:root:not([data-theme="light"]) h2,:root:not([data-theme="light"]) h3{color:#ECE3DA}
+:root:not([data-theme="light"]) .btn-solid{background:var(--gold-btn);color:#17120A;box-shadow:0 0 0 1px rgba(147,125,89,.5),0 8px 22px rgba(0,0,0,.35);font-weight:600}
+:root:not([data-theme="light"]) .btn-solid:hover{filter:brightness(1.06)}
+:root:not([data-theme="light"]) .btn-ghost{border-color:#848076;color:#ECE3DA}
+:root:not([data-theme="light"]) .btn-ghost:hover{border-color:#D6C5A4;color:#EFE3C6}
+:root:not([data-theme="light"]) .pk-games{background:linear-gradient(160deg,#1F1D1A,#0D0C0B)}
+:root:not([data-theme="light"]) footer,:root:not([data-theme="light"]) .foot,:root:not([data-theme="light"]) .footer{background:#0D0C0B;border-top:1px solid #26231F}
