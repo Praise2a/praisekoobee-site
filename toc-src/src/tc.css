@@ -64,3 +64,4 @@
 @media (max-width:900px){.tc-stage{grid-template-columns:1fr;grid-template-areas:"view" "cam" "side"}.tp-wrap{grid-template-columns:1fr}.tc-two{grid-template-columns:1fr}.tc-steps5{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tc-view{aspect-ratio:4/3;min-height:240px}.tc-sim{padding:10px}.tc-kpis{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.tc-view canvas{scroll-behavior:auto}}
+#jd-main .jk-tab.on,#jd-main .jk-tab[aria-selected=true]{background:#2a2418;color:#F2EDE6;border-color:#D9B97A}
