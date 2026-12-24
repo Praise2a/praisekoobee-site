@@ -7,7 +7,7 @@
 'use strict';
 var D=window.KM, app=document.getElementById('km-app'); if(!D||!app) return;
 var st=document.getElementById('km-static'); if(st) st.hidden=true;
-var K={}, ORDER=D.k.map(function(k){K[k.id]=k; return k.id});
+var K={}, ORDER=D.k.map(function(k){K[k.id]=k; return k.id}), ORD={}; ORDER.forEach(function(id,i){ORD[id]=i});
 var IND={}, CAT={}, SQ={}, DEP={}, SRC={};
 D.ind.forEach(function(x){IND[x[0]]=x[1]}); D.cat.forEach(function(x){CAT[x[0]]=x}); D.sq.forEach(function(x){SQ[x[0]]=x[1]});
 D.dep.forEach(function(x){DEP[x[0]]=x[1]}); D.src.forEach(function(x){SRC[x[0]]=x[1]});
@@ -55,17 +55,28 @@ var IDX=D.k.map(function(k){
    prob:norm((k.bad||[]).join(' ')+' '+(k.why||'')+' '+(k.q||'')),ind:norm(k.ind.map(indName).join(' ')),dep:norm(k.dept.map(function(d){return DEP[d]}).join(' ')),
    cat:norm(k.cat.map(function(c){return CAT[c][2]}).join(' '))};
 });
-function score(ix,q){if(!q)return 1;var ws=q.split(' '),s=0;for(var i=0;i<ws.length;i++){var w=ws[i],t=0;if(!w)continue;
+var STOP={why:1,are:1,we:1,our:1,is:1,the:1,a:1,an:1,of:1,to:1,in:1,on:1,for:1,and:1,how:1,what:1,do:1,does:1,i:1,my:1,so:1,too:1,keep:1,getting:1,it:1,its:1,with:1,at:1,by:1,much:1,many:1,can:1,should:1,which:1,metric:1,metrics:1,kpi:1,kpis:1};
+function stem(w){if(w.length<5)return w;var r=w.replace(/ies$/,'y').replace(/(ing|ed|es|s)$/,'');if(/([a-z])\1$/.test(r)&&r.length>4)r=r.slice(0,-1);return r.length>=3?r:w}
+function has(t,w){return (' '+t).indexOf(' '+w)>-1}
+function score(ix,q){if(!q)return 1;var all=q.split(' ').filter(Boolean),ws=all.filter(function(w){return !STOP[w]});if(!ws.length)ws=all;var s=0,hits=0;
+  for(var i=0;i<ws.length;i++){var w=ws[i],t=0;
   if(ix.ab===w)t+=60;if(ix.n===q)t+=80;if((' '+ix.n+' ').indexOf(' '+w)>-1)t+=25;if(ix.ab&&(' '+ix.ab+' ').indexOf(' '+w+' ')>-1)t+=30;
-  if(ix.aka.indexOf(w)>-1)t+=15;if(ix.def.indexOf(w)>-1)t+=8;if(ix.f.indexOf(w)>-1)t+=6;if(ix.prob.indexOf(w)>-1)t+=3;if(ix.ind.indexOf(w)>-1)t+=2;if(ix.dep.indexOf(w)>-1)t+=2;if(ix.cat.indexOf(w)>-1)t+=2;
-  if(!t)return 0;s+=t}return s}
-function filter(q){var qq=norm(q.q),res=[];
+  if(has(ix.aka,w))t+=15;if(has(ix.def,w))t+=8;if(has(ix.f,w))t+=6;if(has(ix.prob,w))t+=3;if(has(ix.ind,w))t+=2;if(has(ix.dep,w))t+=2;if(has(ix.cat,w))t+=2;
+  if(!t){var st=stem(w);if(st!==w){if((' '+ix.n+' ').indexOf(' '+st)>-1)t+=20;if(has(ix.aka,st))t+=12;if(has(ix.def,st))t+=6;if(has(ix.f,st))t+=4;if(has(ix.prob,st))t+=3}}
+  if(t){hits++;s+=t}}
+  return (hits===ws.length||(ws.length>1&&hits*2>=ws.length))?s*hits/ws.length:0}
+function filter(q){var qq=norm(q.q),res=[],pass={},sc={};
   IDX.forEach(function(ix){var k=K[ix.id];
     if(q.ind&&k.ind.indexOf(q.ind)<0&&!(q.u!=='0'&&k.ind.indexOf('all')>-1&&q.v!=='industry'))return;
     if(q.cat&&k.cat.indexOf(q.cat)<0)return; if(q.sq&&k.sq.indexOf(q.sq)<0)return; if(q.dep&&k.dept.indexOf(q.dep)<0)return;
     if(q.t&&!(k.type===q.t||(q.t!=='both'&&k.type==='both')))return; if(q.l&&k.n.charAt(0).toUpperCase()!==q.l)return;
-    var s=score(ix,qq); if(s>0)res.push({id:ix.id,s:s})});
-  if(qq)res.sort(function(a,b){return b.s-a.s||K[a.id].n.localeCompare(K[b.id].n)});
+    pass[ix.id]=1; var s=score(ix,qq); if(s>0)sc[ix.id]=s});
+  if(qq){ // bring in metrics joined by a connection to the strongest matches, so "downtime" also finds availability, MTBF, MTTR and OEE
+    var hit=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}), best=hit.length?sc[hit[0]]:0, front=hit.filter(function(id){return sc[id]>=best*0.6}).slice(0,6);
+    [['math','corr'],['math']].forEach(function(kinds){var next=[];front.forEach(function(id){(OUT[id]||[]).concat(IN[id]||[]).forEach(function(e){if(kinds.indexOf(e.k)<0)return;var o=e.a===id?e.b:e.a,v=sc[id]*(e.k==='math'?0.7:0.4);
+      if(pass[o]&&(!sc[o]||sc[o]<v)){sc[o]=v;next.push(o)}})});front=next});}
+  res=Object.keys(sc).map(function(id){return {id:id,s:sc[id]}});
+  if(qq)res.sort(function(a,b){return b.s-a.s||K[a.id].n.localeCompare(K[b.id].n)}); else res.sort(function(a,b){return ORD[a.id]-ORD[b.id]});
   return res.map(function(r){return r.id})}
 
 /* ---------- cards ---------- */

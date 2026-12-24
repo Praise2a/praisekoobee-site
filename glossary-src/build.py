@@ -143,7 +143,7 @@ def page():
 </section>
 
 '''
-    tail='\n'+script+'\n<script src="ld/ld-index.js"></script>\n<script src="ld/ld.js"></script>\n<script src="/theme.js"></script><script src="/library-nav.js"></script></body></html>\n'
+    tail='\n'+script+'\n<script src="ld/ld-index.js"></script>\n<script src="ld/ld.js"></script>\n<script src="/library/industry-metrics/km/gl-link.js" defer></script>\n<script src="/theme.js"></script><script src="/library-nav.js"></script></body></html>\n'
     os.makedirs(SITE+'/library/glossary',exist_ok=True)
     out=head+body+foot+tail
     out=out.replace('href="ld/ld.css"','href="ld/ld.css"')

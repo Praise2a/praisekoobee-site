@@ -26,7 +26,7 @@ def listdirs(base):
 # (type, base, skip slugs)
 SPECS = [('Course', '/lean-sensei/', {'shared'}), ('Game', '/lean-games/', set()), ('Template', '/library/templates/', {'files', 'img'}),
          ('Article', '/learning-hub/articles/', set()), ('Case study', '/learning-hub/case-studies/', set())]
-SINGLE = [('Reference', '/library/glossary/'), ('Reference', '/library/qa/'), ('Toolkit', '/consulting/'), ('Self-assessment', '/assessment/'), ('Method', '/frameworks/')]
+SINGLE = [('Reference', '/library/glossary/'), ('Reference', '/library/industry-metrics/'), ('Reference', '/library/qa/'), ('Toolkit', '/consulting/'), ('Self-assessment', '/assessment/'), ('Method', '/frameworks/')]
 LEVELS = dict(re.findall(r"^ '(/[^']+/)': \('(\w+)'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_related.py')).read(), re.M))
 def minread(u):
     m = re.search(r'(\d+) min read', open(os.path.join(ROOT, u.strip('/'), 'index.html'), encoding='utf-8').read())

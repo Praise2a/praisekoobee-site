@@ -37,6 +37,7 @@ HUB = [
     ]),
     ('Reference', [
         ('Glossary', '/library/glossary/', 'Lean terms with diagrams'),
+        ('Industry Metrics', '/library/industry-metrics/', 'Formulas, examples and what drives each one'),
         ('Questions and Answers', '/library/qa/', 'Short answers to common questions'),
     ]),
 ]
@@ -58,6 +59,7 @@ FOOTER = [
         ('Industry Toolkits', '/consulting/'),
         ('Templates and Tools', '/library/templates/'),
         ('Glossary', '/library/glossary/'),
+        ('Industry Metrics', '/library/industry-metrics/'),
         ('Questions and Answers', '/library/qa/'),
         ('Self-Assessment', '/assessment/'),
     ]),

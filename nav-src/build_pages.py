@@ -183,6 +183,7 @@ HOME_MAIN = '''<main id="view-home">
         <h3>Reference</h3>
         <ul class="pk-list">
           <li><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a></li>
+          <li><a href="/library/industry-metrics/"><b>Industry Metrics</b><small>Formulas, examples and what drives each one</small></a></li>
           <li><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></li>
         </ul>
       </div>
@@ -456,7 +457,7 @@ def hub_page():
 <section class="pk-sec" id="reference"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Reference</p>
   <h2 style="margin-top:10px">Look it up</h2>
-  {lst([('/library/glossary/', 'Glossary', 'Lean terms with our own diagrams and worked steps'), ('/library/qa/', 'Questions and Answers', 'Short answers to common questions, grouped by topic'), ('/consulting/', 'Industry Toolkits', 'Frameworks as reference, with diagrams and examples')])}</div>
+  {lst([('/library/glossary/', 'Glossary', 'Lean terms with our own diagrams and worked steps'), ('/library/industry-metrics/', 'Industry Metrics', 'Formulas, worked examples and calculators for 354 metrics'), ('/library/qa/', 'Questions and Answers', 'Short answers to common questions, grouped by topic'), ('/consulting/', 'Industry Toolkits', 'Frameworks as reference, with diagrams and examples')])}</div>
 </div></section>
 
 <section class="pk-sec" id="brief-hub"><div class="wrap">

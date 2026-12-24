@@ -45,11 +45,13 @@ TITLES = {  # path: (title, description)
        'Lean courses, 3D games, simulations, templates, a glossary and articles for people who run or improve complex operations.'),
  '/consulting/': ('Industry Toolkits | Consulting Frameworks Explained',
        'Consulting frameworks explained in plain English, each with a diagram, when to use it, the steps and a worked example.'),
+ '/library/industry-metrics/': ('Industry Metrics | KPI Formulas, Worked Examples and Calculators',
+       'A KPI and metrics dictionary across 30 industries: definitions, formulas, worked examples, calculators, comparisons and how each metric connects to the others.'),
  '/library/glossary/': ('Lean Manufacturing Glossary | Terms with Diagrams',
        'A Lean and operational excellence glossary with a picture and a worked definition for each term.'),
 }
 LABELS = {'frameworks':'The Koobee Method','learning-hub':'Learning Hub','lean-sensei':'Lean Sensei','six-sigma-sensei':'Six Sigma Sensei','yellow-belt':'Yellow Belt','lean-games':'Lean Games','library':'Library',
- 'templates':'Templates','glossary':'Glossary','qa':'Questions and Answers','consulting':'Industry Toolkits','articles':'Articles','case-studies':'Case Studies',
+ 'templates':'Templates','glossary':'Glossary','industry-metrics':'Industry Metrics','qa':'Questions and Answers','consulting':'Industry Toolkits','articles':'Articles','case-studies':'Case Studies',
  'advisory':'Advisory','results':'Results','about':'About','assessment':'Self-Assessment'}
 PARENT = {'library':'/learning-hub/','lean-sensei':'/learning-hub/','six-sigma-sensei':'/learning-hub/','lean-games':'/learning-hub/','consulting':'/learning-hub/'}
 
