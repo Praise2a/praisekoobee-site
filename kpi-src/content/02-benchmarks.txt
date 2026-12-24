@@ -1,0 +1,65 @@
+// Benchmarks. Only values read in the cited source on 2026-12-24. Each must also be listed in its KPI's bm: line.
+
+## ws-energy
+kpi: energy-per-tonne
+value: 20.95 GJ per tonne of crude steel
+ind: Steel manufacturing, reporting worldsteel members
+ref: worldsteel-si
+date: 2024 (published 2025)
+cond: Weighted average across the EAF and BOF routes for the companies that reported. An EAF plant and an integrated plant sit far apart, so compare like with like.
+
+## ws-co2
+kpi: co2-per-tonne
+value: 1.92 tonnes CO2 per tonne of crude steel
+ind: Steel manufacturing, reporting worldsteel members
+ref: worldsteel-si
+date: 2024 (published 2025)
+cond: worldsteel's own CO2 method, covering Scope 1, Scope 2 and some Scope 3. worldsteel also reports a wider GHG intensity of 2.18 t CO2e per tonne that adds methane, nitrous oxide and upstream mining.
+
+## ws-material
+kpi: material-efficiency-steel
+value: 92.79%
+ind: Steel manufacturing, reporting worldsteel members
+ref: worldsteel-si
+date: 2024 (published 2025)
+cond: Crude steel plus co-products as a share of all solid output, where waste sent to landfill or incineration is the rest.
+
+## ws-ltifr
+kpi: ltifr
+value: 0.72 lost time injuries per million hours worked
+ind: Steel manufacturing, reporting worldsteel members
+ref: worldsteel-si
+date: 2024 (published 2025)
+cond: worldsteel counts lost time injuries plus fatalities, per million hours. Rates from other bodies that use 200,000 hours are not comparable without converting.
+
+## ws-training
+kpi: training-hours-per-employee
+value: 6.77 training days per employee per year
+ind: Steel manufacturing, reporting worldsteel members
+ref: worldsteel-si
+date: 2024 (published 2025)
+cond: Reported in days, not hours. Total training days divided by total employees.
+
+## bls-trc
+kpi: trir
+value: 2.3 recordable cases per 100 full-time equivalent workers
+ind: All United States private industry
+ref: bls-2025
+date: 2025 (released November 2026)
+cond: Employer-reported OSHA recordable injuries and illnesses, rate per 200,000 hours. United States only; Canadian provinces report on other bases.
+
+## eia-nuclear
+kpi: capacity-factor
+value: Nuclear 91.1%; conventional hydropower 34.4%; wind 33.8%; solar photovoltaic 24.0%
+ind: United States utility-scale generators
+ref: eia-cf-nf
+date: 2025
+cond: Annual average by energy source. Wind and solar factors depend on the resource at the site, not only on how well the plant is run.
+
+## eia-fossil
+kpi: capacity-factor
+value: Coal 48.8%; natural gas combined cycle 58.7%
+ind: United States utility-scale generators
+ref: eia-cf-f
+date: 2025
+cond: Annual average by energy source. Fossil units are dispatched against price, so a low factor can be a market choice rather than poor reliability.

@@ -1,0 +1,357 @@
+// Food and beverage, pharmaceutical, agriculture.
+
+## batch-yield
+n: Batch Yield
+fam: yield
+cat: quality | cost | process
+sq: Q | C
+ind: food | pharma | chem
+unit: %
+def: The quantity of finished product from a batch as a percentage of the theoretical quantity the batch's ingredients should produce.
+simple: Of what the recipe should make, how much good product did we get?
+why: Ingredient losses in transfers, hold-ups and rejects are paid-for material. Tracking each batch finds where it goes.
+f: Batch yield = actual good output / theoretical output x 100
+fx: Actual good output = finished product released from the batch | Theoretical output = what the recipe should give from the ingredients charged
+v: a | Actual good output | kg | 9,520
+v: t | Theoretical output | kg | 10,000 | 0.01-
+x: a / t * 100
+r: The batch yielded {r}% of its theoretical output.
+ex: A sauce batch charged for a theoretical 10,000 kg produces 9,520 kg of released product.
+int: Yields above 100% usually mean an error in weighing or in the theoretical figure; investigate them too.
+q: How much of each batch's ingredients ends up as product?
+rel: yield | product-giveaway | batch-right-first-time
+
+## product-giveaway
+n: Product Giveaway
+aka: Overfill
+fam: yield
+cat: cost | quality
+sq: C
+dir: lower
+ind: food | pharma | chem | retail
+unit: % of declared quantity
+def: The amount of product packed above the declared or labelled quantity, as a percentage of the declared quantity.
+simple: How much extra product we give away free by overfilling packs.
+why: Packs must not be under the declared quantity, so lines overfill to be safe. Better control lets the average come closer to the target.
+f: Giveaway = (average actual fill - declared fill) / declared fill x 100
+fx: Average actual fill = mean net weight from checkweigher | Declared fill = quantity on the label
+v: a | Average actual fill | g | 509
+v: d | Declared fill | g | 500 | 0.01-
+x: (a - d) / d * 100
+r: The line gave away {r}% extra product per pack.
+ex: A snack line with a declared 500 g pack averages 509 g on the checkweigher.
+int: Lowering giveaway needs a tighter fill spread first; cutting the target without that risks underweight packs and legal non-compliance.
+q: How much free product are we giving away?
+rel: batch-yield | process-capability-cpk | scrap-rate
+
+## food-safety-compliance
+n: Food Safety Audit Score
+aka: Food safety compliance rate
+fam: quality
+cat: quality | risk | safety
+sq: Q | S
+dir: higher
+ind: food | hospitality | retail | agri
+unit: % of requirements met
+def: The percentage of food safety requirements (from the plant's food safety plan, regulatory rules or a certification scheme) found compliant in audits and inspections.
+simple: How well we meet our food safety rules when audited.
+why: Failures can harm consumers and lead to recalls, loss of certification and loss of customers.
+f: Compliance = requirements found compliant / requirements audited x 100
+fx: Requirements audited = clauses or checks covered | Found compliant = no nonconformity raised
+v: c | Requirements found compliant | requirements | 286
+v: a | Requirements audited | requirements | 300 | 1-
+x: c / a * 100
+r: {r}% of the food safety requirements audited were compliant.
+ex: An internal audit covers 300 requirements of the food safety plan and finds 14 nonconformities.
+int: Weight by severity; one critical control point failure outweighs many minor findings.
+q: Are we meeting our food safety requirements?
+rel: corrective-action-closure-rate | customer-complaints | audit-finding-repeat-rate
+
+## shelf-life-compliance
+n: Shelf-Life Compliance
+aka: Remaining shelf life at delivery
+fam: delivery
+cat: quality | customer | inventory
+sq: Q | D
+ind: food | pharma | retail
+unit: %
+def: The percentage of deliveries (or units) that reach the customer with at least the minimum remaining shelf life agreed with them.
+simple: How often our product arrives with enough life left on it.
+why: Retailers reject or mark down short-dated product, and short-dated product is more often wasted.
+f: Shelf-life compliance = deliveries meeting minimum remaining life / deliveries x 100
+fx: Minimum remaining life = days of shelf life the customer requires at receipt | Deliveries = shipments in the period
+v: m | Deliveries meeting minimum remaining life | deliveries | 3,840
+v: d | Deliveries | deliveries | 4,000 | 1-
+x: m / d * 100
+r: {r}% of deliveries met the customer's shelf-life requirement.
+ex: A dairy ships 4,000 deliveries in a month; 160 arrive with less remaining shelf life than the retailer requires.
+int: First-expired-first-out stock rotation and shorter lead times raise it.
+q: Is our product arriving fresh enough?
+rel: otif | food-waste-percentage | inventory-turnover
+
+## food-waste-percentage
+n: Waste Percentage (Food)
+aka: Food loss rate
+fam: environment
+cat: environment | cost | sustain
+sq: E | C
+ind: food | retail | hospitality | agri
+unit: %
+def: Food material discarded (as product, ingredient or work in process) as a percentage of total food material handled.
+simple: How much of the food we handle is thrown away.
+why: Wasted food is lost money and a large source of avoidable emissions. Many companies have public reduction targets.
+f: Waste percentage = food waste / total food material handled x 100
+fx: Food waste = mass discarded, by destination | Total food material handled = ingredients plus product mass
+v: w | Food waste | tonnes | 380
+v: t | Total food material handled | tonnes | 9,600 | 0.01-
+x: w / t * 100
+r: {r}% of food material was wasted.
+ex: A bakery handles 9,600 tonnes of ingredients and product in a year and discards 380 tonnes.
+int: Track by stage and cause: changeovers, expired stock and rejects each need different fixes.
+q: How much food are we throwing away?
+rel: batch-yield | shelf-life-compliance | waste-recycling-rate
+
+## cip-time-percentage
+n: Cleaning Time Percentage
+aka: CIP time share
+fam: maint
+cat: capacity | quality | process
+sq: Q | D
+dir: lower
+ind: food | pharma
+unit: % of scheduled time
+def: Time spent on cleaning and sanitation (including clean-in-place cycles) as a percentage of scheduled production time.
+simple: How much of the line's time goes on cleaning.
+why: Cleaning is essential for food and product safety but takes capacity. Shorter, validated cycles return time to production.
+f: Cleaning time % = cleaning hours / scheduled hours x 100
+fx: Cleaning hours = time from production stop to release after cleaning | Scheduled hours = time the line was scheduled
+v: c | Cleaning hours | hours | 46
+v: s | Scheduled hours | hours | 336 | 0.01-
+x: c / s * 100
+r: Cleaning took {r}% of scheduled time.
+ex: A dairy line scheduled for 336 hours in two weeks spends 46 hours on cleaning.
+int: Never shorten cleaning without validating that it still meets hygiene requirements.
+q: How much capacity does cleaning take, and can it be done faster safely?
+rel: changeover-time | equipment-availability | oee
+
+## batch-right-first-time
+n: Batch Right First Time
+aka: Batch RFT
+fam: quality
+cat: quality | risk | process
+sq: Q
+dir: higher
+ind: pharma | food | chem
+unit: %
+def: The percentage of manufactured batches that meet all specifications and documentation requirements without deviation, rework, reprocessing or investigation.
+simple: How many batches are made exactly right, with no deviation or fix.
+why: In regulated manufacturing, every deviation needs investigation before release, which adds cost and delays supply.
+f: Batch RFT = batches with no deviation or rework / batches made x 100
+fx: Batches with no deviation or rework = no deviation record, no reprocessing and no documentation correction | Batches made = batches completed
+v: r | Batches right first time | batches | 211
+v: n | Batches made | batches | 240 | 1-
+x: r / n * 100
+r: {r}% of batches were right first time.
+ex: A tablet facility makes 240 batches in a quarter; 29 have at least one deviation or correction.
+int: A low rate usually traces to a few process steps or documentation errors; Pareto them.
+q: How many batches do we make without any deviation?
+rel: right-first-time | deviation-rate | batch-release-cycle-time | capa-closure-rate
+
+## batch-release-cycle-time
+n: Batch Release Cycle Time
+fam: flowtime
+cat: delivery | quality | inventory
+sq: D | Q
+ind: pharma | food
+unit: days
+def: The average elapsed time from the end of manufacture of a batch to its release by quality assurance for sale or use.
+simple: How long finished batches wait before they can be shipped.
+why: Product waiting for release is inventory with no value to the customer. Long release times hide in testing queues and review backlogs.
+f: Release cycle time = sum of (release date - manufacture completion date) / batches released
+fx: Release date = quality release | Manufacture completion date = end of the final manufacturing step
+v: s | Sum of completion-to-release days | days | 2,640
+v: n | Batches released | batches | 240 | 1-
+x: s / n
+r: Batches waited {r} days on average for release.
+ex: The 240 batches above took 2,640 days in total from completion to release.
+int: Batches with deviations take far longer; review-by-exception and right-first-time records shorten it.
+q: How long does finished product wait before release?
+rel: batch-right-first-time | deviation-rate | lead-time
+
+## deviation-rate
+n: Deviation Rate
+fam: quality
+cat: quality | risk
+sq: Q
+ind: pharma | food | chem
+unit: deviations per 100 batches
+def: The number of recorded deviations (departures from approved procedures or specifications) per 100 batches produced.
+simple: How often something does not go as written in our procedures.
+why: Deviations show where the process or the documentation is not under control. Each one needs investigation.
+f: Deviation rate = deviations / batches x 100
+fx: Deviations = deviation records opened | Batches = batches produced
+v: d | Deviations opened | deviations | 38
+v: b | Batches produced | batches | 240 | 1-
+x: d / b * 100
+r: There were {r} deviations per 100 batches.
+ex: The facility above opens 38 deviations in a quarter for 240 batches.
+int: A falling rate is good only if reporting stays honest; check that deviations are not being missed.
+q: How often do we depart from the approved process?
+rel: batch-right-first-time | capa-closure-rate | batch-release-cycle-time
+
+## capa-closure-rate
+n: CAPA Closure Rate
+aka: Corrective and preventive action on-time closure
+fam: safelead
+cat: quality | risk | ci
+sq: Q
+unit: %
+ind: pharma | food | aero | elec | health | auto
+def: The percentage of corrective and preventive actions (CAPAs) due in the period that were closed on time, with effectiveness verified where required.
+simple: When we commit to fix the cause of a quality problem, do we do it on time?
+why: Regulators look closely at CAPA systems. Late or ineffective CAPAs let the same problems recur.
+f: CAPA closure rate = CAPAs closed on time / CAPAs due x 100
+fx: Closed on time = completed and verified by the due date | CAPAs due = with a due date in the period
+v: c | CAPAs closed on time | CAPAs | 54
+v: d | CAPAs due | CAPAs | 62 | 1-
+x: c / d * 100
+r: {r}% of CAPAs due were closed on time.
+ex: 62 CAPAs fall due in a quarter and 54 are closed with effectiveness checks on time.
+int: Check effectiveness, not just closure: a repeat deviation means the CAPA did not work.
+q: Are we fixing the causes of our quality problems on time?
+rel: corrective-action-closure-rate | deviation-rate | audit-finding-repeat-rate
+
+## process-validation-compliance
+n: Process Validation Compliance
+fam: quality
+cat: quality | risk
+sq: Q
+dir: higher
+type: leading
+ind: pharma
+unit: %
+def: The percentage of commercial processes (or validated systems) with current, approved validation status, including ongoing process verification where required.
+simple: How many of our processes have up-to-date proof that they work as intended.
+why: Regulators expect processes to be validated and kept in a state of control over their life. Gaps are compliance risks.
+f: Validation compliance = processes with current validation / processes requiring validation x 100
+fx: Current validation = approved and not overdue for review | Requiring validation = processes in scope
+v: c | Processes with current validation | processes | 47
+v: r | Processes requiring validation | processes | 50 | 1-
+x: c / r * 100
+r: {r}% of in-scope processes have current validation.
+ex: A site has 50 commercial processes in scope; 3 are overdue for revalidation after changes.
+int: FDA's 2011 guidance describes validation as a life cycle (design, qualification and continued verification), not a one-time event.
+q: Can we show that every process still works as intended?
+rel: deviation-rate | batch-right-first-time | capa-closure-rate
+ref: fda-pv
+
+## line-clearance-time
+n: Line Clearance Time
+fam: maint
+cat: capacity | quality | risk
+sq: Q | D
+dir: lower
+ind: pharma | food
+unit: minutes per batch change
+def: The average time to complete line clearance (removing all materials, labels and documents of the previous batch and verifying the line is clear) between batches.
+simple: How long it takes to clear a line properly between batches.
+why: Line clearance prevents mix-ups, a serious quality risk, but it takes line time. Standardizing it saves time without weakening the check.
+f: Line clearance time = total clearance minutes / clearances performed
+fx: Total clearance minutes = from last unit of the old batch to clearance sign-off | Clearances = batch changes
+v: t | Total clearance minutes | minutes | 2,280
+v: n | Clearances performed | clearances | 38 | 1-
+x: t / n
+r: Line clearances took {r} minutes on average.
+ex: A packaging line completes 38 batch changes in a month with 2,280 minutes of clearance between them.
+int: Never cut the verification steps; shorten the search and removal work through 5S and design of the line.
+q: How long do batch changes take on our lines?
+rel: changeover-time | cip-time-percentage | oee
+
+## crop-yield
+n: Crop Yield
+fam: agri
+cat: productivity | quality
+sq: D
+ind: agri
+unit: tonnes per hectare
+def: Harvested crop mass divided by harvested area, at a stated moisture basis.
+simple: How much crop each hectare produces.
+why: It is the basic productivity measure in crop farming and the base for input decisions and land value.
+f: Crop yield = harvested mass at standard moisture / harvested area
+fx: Harvested mass = weighed at the elevator or by yield monitor, adjusted to the standard moisture | Harvested area = hectares harvested
+v: m | Harvested mass at standard moisture | tonnes | 1,620
+v: a | Harvested area | ha | 450 | 0.01-
+x: m / a
+r: The field yielded {r} tonnes per hectare.
+ex: A farm harvests 1,620 tonnes of canola at standard moisture from 450 hectares.
+int: Compare within a crop, region and season, and against the field's own history.
+q: How productive is our land this season?
+rel: input-cost-per-hectare | feed-conversion-ratio
+app.agri: Yield maps by field zone show where inputs pay off.
+
+## input-cost-per-hectare
+n: Input Cost per Hectare
+fam: agri
+cat: cost
+sq: C
+dir: lower
+ind: agri
+unit: $ per hectare
+def: The total cost of seed, fertilizer, crop protection and fuel applied to a field, divided by its area.
+simple: What we spend on inputs for each hectare.
+why: Margins in crop farming depend on matching input spending to yield response. Cost per hectare and per tonne show where it pays.
+f: Input cost per hectare = total input cost / hectares
+fx: Total input cost = seed, fertilizer, crop protection and field fuel | Hectares = area farmed
+v: c | Total input cost | $ | 292,500
+v: a | Hectares | ha | 450 | 0.01-
+x: c / a
+r: Inputs cost ${r} per hectare.
+ex: The farm above spends $292,500 on inputs for its 450 hectares.
+int: Divide by yield too: cost per tonne shows whether the spending paid off.
+q: Are we spending on inputs in line with the yield they produce?
+rel: crop-yield | unit-cost
+
+## feed-conversion-ratio
+n: Feed Conversion Ratio
+ab: FCR
+fam: agri
+cat: productivity | cost
+sq: C
+dir: lower
+ind: agri | food
+unit: kg feed per kg gain
+def: The mass of feed consumed by livestock divided by the live weight gained over the same period.
+simple: How many kilograms of feed it takes to put on one kilogram of animal weight.
+why: Feed is the largest cost in livestock production. Small changes in FCR move margins a great deal.
+f: FCR = feed consumed / live weight gained
+fx: Feed consumed = feed delivered minus feed remaining | Live weight gained = final weight minus starting weight (including weight of animals lost, by the farm's rule)
+v: f | Feed consumed | kg | 168,000
+v: g | Live weight gained | kg | 96,000 | 0.01-
+x: f / g
+r: The flock converted feed at {r} kg of feed per kg of gain.
+ex: A broiler barn uses 168,000 kg of feed and the birds gain 96,000 kg of live weight.
+int: Compare within species, breed and age; mortality and feed waste distort it.
+q: How efficiently do our animals turn feed into weight?
+rel: crop-yield | unit-cost
+
+## mortality-rate-livestock
+n: Livestock Mortality Rate
+fam: agri
+cat: productivity | quality | risk
+sq: Q | C
+dir: lower
+ind: agri
+unit: %
+def: Animals that died during a production cycle as a percentage of animals placed at the start.
+simple: How many animals we lose during a cycle.
+why: Losses waste feed and space, and a rise is often the first sign of a disease or welfare problem.
+f: Mortality = deaths / animals placed x 100
+fx: Deaths = animals that died or were culled for health | Animals placed = at the start of the cycle
+v: d | Deaths | animals | 1,140
+v: p | Animals placed | animals | 38,000 | 1-
+x: d / p * 100
+r: Mortality was {r}% for the cycle.
+ex: A barn places 38,000 chicks and loses 1,140 over the cycle.
+int: Watch the daily pattern; early losses point to placement and brooding, later ones to disease.
+q: Are we keeping our animals healthy?
+rel: feed-conversion-ratio

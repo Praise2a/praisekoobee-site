@@ -1,0 +1,115 @@
+// Steel by process area. route: integrated, eaf, both, downstream, support.
+// k lists metrics already in the dictionary; every one must be tagged steel or all.
+
+## raw-materials
+n: Raw materials and scrap yard
+route: both
+why: Ore, coal, fluxes, scrap and alloys are the largest cost in steelmaking, so stock accuracy, stock days and supply reliability decide both cost and continuity.
+k: scrap-inventory-days | material-efficiency-steel | inventory-accuracy | days-inventory-outstanding | supplier-otd | supplier-lead-time | spend-under-contract | truck-turnaround-time
+note: An integrated plant stocks ore, coal and fluxes; an EAF plant stocks scrap, DRI or pig iron. The metrics are the same, the materials differ.
+
+## coke-making
+n: Coke making
+route: integrated
+why: Coke quality sets blast furnace permeability and fuel rate, and coke ovens are a large source of emissions.
+k: coke-yield | coke-csr | energy-per-tonne | air-emissions | equipment-availability | refractory-lining-life
+note: Only plants with their own coke batteries. Plants that buy coke track coke quality through supplier metrics instead.
+
+## sintering
+n: Sintering
+route: integrated
+why: Sinter is usually the main iron-bearing burden for the blast furnace, so its output and strength feed straight into hot metal.
+k: sinter-productivity | sinter-return-fines | energy-per-tonne | air-emissions | equipment-availability | unplanned-downtime
+
+## pelletizing
+n: Pelletizing
+route: both
+why: Pellets feed blast furnaces and DRI plants, and their strength decides how much breaks down before it reaches the reactor.
+k: pellet-compression-strength | energy-per-tonne | equipment-availability | throughput
+note: Many plants buy pellets from a mine site; the strength measure then sits with incoming inspection.
+
+## blast-furnace
+n: Blast furnace
+route: integrated
+why: The blast furnace makes the hot metal for the whole integrated route and is the main source of its CO2, so fuel rate and productivity matter most.
+k: coke-rate | pci-rate | fuel-rate-bf | hot-metal-productivity | co2-per-tonne | refractory-lining-life | unplanned-downtime
+
+## dri
+n: Direct reduced iron
+route: eaf
+why: DRI gives EAF plants clean iron units, and its metallization decides how much energy the furnace needs to finish the job.
+k: dri-metallization | energy-per-tonne | natural-gas-consumption | equipment-availability | co2-per-tonne
+note: DRI can also be charged to a blast furnace or BOF, but most goes to EAFs.
+
+## eaf
+n: Electric arc furnace
+route: eaf
+why: The EAF melts scrap and DRI with electricity, so arc time, power per tonne and electrode use drive both cost and output.
+k: tap-to-tap-time | power-on-time | electrical-energy-eaf | electrode-consumption | scrap-charge-density | heats-per-day | heat-size | metallic-yield | refractory-consumption | scope-2-emissions
+
+## bof
+n: Basic oxygen furnace
+route: integrated
+why: The BOF turns hot metal and scrap into steel with oxygen, and hitting end-point chemistry and temperature first time protects yield and ladle time.
+k: hot-metal-ratio | end-point-hit-rate | oxygen-consumption | slag-rate | metallic-yield | heats-per-day | refractory-lining-life
+
+## ladle-metallurgy
+n: Ladle metallurgy
+route: both
+why: Secondary metallurgy trims chemistry and temperature for the caster, so first-time chemistry hits and alloy use decide cost and casting stability.
+k: ladle-chemistry-hit-rate | alloy-consumption | ladle-turnaround-time | refractory-consumption | first-pass-yield
+
+## continuous-casting
+n: Continuous casting
+route: both
+why: The caster turns liquid steel into slabs, blooms or billets; long sequences and no breakouts protect yield and keep the melt shop moving.
+k: casting-speed | casting-yield | sequence-length | breakout-frequency | tundish-life | surface-defect-rate | equipment-availability
+
+## hot-rolling
+n: Hot rolling
+route: downstream
+why: Hot rolling is usually the first step that sets shape and size for the customer, and reheat fuel, cobbles and yield drive its cost.
+k: mill-throughput | rolling-yield | cobble-rate | fuel-rate-reheat-furnace | roll-consumption | dimensional-compliance | changeover-time | oee
+
+## cold-rolling
+n: Cold rolling
+route: downstream
+why: Cold rolling sets final thickness and surface, so surface quality and dimensional control decide what can be sold as prime.
+k: rolling-yield | surface-defect-rate | dimensional-compliance | roll-consumption | mill-throughput | electricity-consumption | first-pass-yield
+
+## heat-treatment
+n: Heat treatment and annealing
+route: downstream
+why: Heat treatment sets mechanical properties, so tests passed first time and fuel per tonne are the core measures.
+k: mechanical-test-first-pass | energy-per-tonne | natural-gas-consumption | first-pass-yield | throughput | equipment-availability
+note: The dictionary has no separate furnace-specific heat treatment measure yet; these general metrics are read for the furnace line.
+
+## pipe-and-tube
+n: Pipe and tube making
+route: downstream
+why: Pipe and tube mills form and weld strip or pierce billets, so weld integrity, dimensions and testing decide what ships.
+k: weld-seam-reject-rate | first-pass-yield | dimensional-compliance | mechanical-test-first-pass | changeover-time | scrap-rate | oee
+
+## finishing-inspection
+n: Finishing and inspection
+route: downstream
+why: Finishing, cutting, testing and inspection are the last chance to catch defects before the customer does.
+k: surface-defect-rate | internal-reject-rate | customer-reject-rate | first-pass-yield | dimensional-compliance | metallurgical-yield | customer-complaints
+
+## utilities
+n: Utilities and energy
+route: support
+why: Power, gas, water, oxygen and compressed air serve every area, and losses here show up in every cost per tonne.
+k: electricity-consumption | natural-gas-consumption | compressed-air-leak-rate | water-per-tonne | water-recycling-rate | energy-per-tonne | scope-1-emissions | scope-2-emissions
+
+## maintenance
+n: Maintenance and reliability
+route: support
+why: Heavy, continuous equipment fails expensively, so how often it fails, how fast it is restored and how much work is planned matter in every area.
+k: mtbf | mttr | pm-compliance | planned-maintenance-percentage | maintenance-cost-per-tonne | maintenance-backlog | wrench-time | unplanned-downtime
+
+## shipping-logistics
+n: Shipping and logistics
+route: support
+why: Finished steel is heavy and bulky, so loading speed, delivery reliability and freight cost per tonne are a large part of what the customer sees.
+k: truck-turnaround-time | on-time-delivery | otif | carrier-on-time | cost-per-tonne-km | inventory-accuracy

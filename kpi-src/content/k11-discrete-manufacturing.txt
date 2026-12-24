@@ -1,0 +1,405 @@
+// Automotive, aerospace and defence, electronics and semiconductors, plastics and packaging, textiles and apparel.
+
+## jobs-per-hour
+n: Jobs Per Hour
+ab: JPH
+fam: output
+cat: productivity | capacity
+sq: D
+ind: auto
+unit: jobs per hour
+def: The number of vehicles or assemblies (jobs) completed by an assembly line per hour of operation.
+simple: How many vehicles come off the line each hour.
+why: Vehicle assembly lines are designed and staffed to a line rate. JPH is the language of capacity planning, line speed and labour standards in automotive plants.
+f: JPH = jobs completed / operating hours
+fx: Jobs completed = vehicles or assemblies off the end of the line | Operating hours = hours the line ran
+v: j | Jobs completed | jobs | 452
+v: h | Operating hours | hours | 7.6 | 0.01-
+x: j / h
+r: The line built {r} jobs per hour.
+ex: A body shop completes 452 bodies in 7.6 hours of operation on day shift.
+int: Compare with the designed line rate; the gap comes from stops, starved and blocked time.
+q: Is the line building at its designed rate?
+rel: throughput | takt-time | oee | first-pass-yield
+
+## warranty-claims-rate
+n: Warranty Claims Rate
+aka: Claims per thousand vehicles | Repairs per thousand
+fam: quality
+cat: quality | customer
+sq: Q
+ind: auto | aero | elec | mfg | retail
+unit: claims per 1,000 units
+def: The number of warranty claims received in a period per 1,000 units in service under warranty (or sold in a reference period).
+simple: How many warranty repairs we pay for, for every thousand products out there.
+why: It is the customer's view of reliability and a direct cost. Early claims show manufacturing and supplier problems.
+f: Claims rate = warranty claims / units in warranty x 1,000
+fx: Warranty claims = accepted claims in the period | Units in warranty = units sold and still within warranty
+v: c | Warranty claims | claims | 1,860
+v: u | Units in warranty | units | 240,000 | 1-
+x: c / u * 1000
+r: There were {r} claims per 1,000 units in warranty.
+ex: A vehicle maker has 240,000 vehicles within warranty and receives 1,860 accepted claims in a quarter.
+int: Measure by months in service (for example claims at 3 months in service) so that new and old models compare fairly.
+q: How often do our products fail in customers' hands?
+rel: warranty-cost-rate | customer-reject-rate | supplier-ppm
+
+## warranty-cost-rate
+n: Warranty Cost Rate
+aka: Warranty cost as a percentage of sales
+fam: quality
+cat: quality | cost | customer
+sq: Q | C
+ind: auto | aero | elec | mfg | retail
+unit: % of sales
+def: Warranty cost (repairs, parts, labour, goodwill) incurred in a period as a percentage of sales revenue.
+simple: What warranty repairs cost us as a share of sales.
+why: It turns field failures into money, and it is part of the external failure cost of quality.
+f: Warranty cost rate = warranty cost / sales x 100
+fx: Warranty cost = claims paid plus administration | Sales = revenue in the period
+v: w | Warranty cost | $ | 2,900,000
+v: s | Sales | $ | 410,000,000 | 1-
+x: w / s * 100
+r: Warranty cost {r}% of sales.
+ex: A component maker pays $2.9 million in warranty costs on $410 million of sales.
+int: Accruals and actual claims differ; state which is used.
+q: How much do field failures cost us?
+rel: warranty-claims-rate | cost-of-poor-quality
+
+## direct-run-rate
+n: Direct Run Rate
+aka: Direct run | Straight-through rate (vehicle assembly)
+fam: quality
+cat: quality | productivity
+sq: Q | D
+dir: higher
+ind: auto
+unit: %
+def: The percentage of vehicles that pass through assembly, inspection and testing to the end of the line without any repair, rework or off-line work.
+simple: How many vehicles go from start to finish without anything needing fixing.
+why: It is how vehicle plants measure first-pass quality for the whole vehicle, because a vehicle needs only one repair to fail.
+f: Direct run rate = vehicles with no repair / vehicles built x 100
+fx: Vehicles with no repair = vehicles with no repair ticket at any stage | Vehicles built = vehicles completed
+v: d | Vehicles with no repair | vehicles | 1,690
+v: b | Vehicles built | vehicles | 2,000 | 1-
+x: d / b * 100
+r: {r}% of vehicles ran straight through with no repair.
+ex: A plant builds 2,000 vehicles in a week and 310 need a repair at some stage.
+int: Track repairs by area; each area's first time through multiplies into the vehicle figure, like rolled throughput yield.
+q: How many vehicles do we build right without any repair?
+rel: first-pass-yield | rolled-throughput-yield | jobs-per-hour
+alt: Plants use "direct run", "first time through" and "straight through" for this; check whether audit and test station failures count.
+
+## build-to-schedule
+n: Build to Schedule
+fam: output
+cat: delivery | process
+sq: D
+ind: auto | aero | elec
+unit: %
+def: The product of volume, mix and sequence performance against the build schedule, showing how closely the plant built what was scheduled, in the order scheduled.
+simple: Did we build the right vehicles, in the right number and the right order?
+why: Sequenced supply means suppliers deliver parts in build order. Building out of sequence disrupts the whole supply chain.
+f: Build to schedule = volume performance x mix performance x sequence performance
+fx: Volume = units built / units scheduled (capped at 100%) | Mix = units built to the right model / units built | Sequence = units built in sequence / units built to mix
+v: v | Volume performance | % | 97 | 0-100
+v: m | Mix performance | % | 94 | 0-100
+v: s | Sequence performance | % | 88 | 0-100
+x: v * m * s / 10000
+r: The plant built {r}% to schedule.
+ex: A plant achieves 97% of scheduled volume, 94% of it in the right models and 88% of that in sequence.
+int: The weakest of the three factors shows where to look.
+q: Are we building exactly what the schedule asked for?
+rel: schedule-adherence | plan-attainment | jobs-per-hour
+
+## press-strokes-per-minute
+n: Press Strokes per Minute
+ab: SPM
+fam: output
+cat: productivity | process
+sq: D
+ind: auto | gen | aero
+unit: strokes per minute
+def: The average number of strokes a stamping press or line makes per minute of running.
+simple: How fast a press line is running.
+why: Press shops run at speeds set by the part and the die. Speed losses are a large share of press OEE.
+f: SPM = strokes made / running minutes
+fx: Strokes made = from the press counter | Running minutes = time the press was running
+v: s | Strokes made | strokes | 6,300
+v: m | Running minutes | minutes | 450 | 0.01-
+x: s / m
+r: The press averaged {r} strokes a minute.
+ex: A transfer press makes 6,300 strokes in 450 minutes of running.
+int: Compare with the die's rated speed for each part.
+q: Are our presses running at their rated speed?
+rel: performance-rate | changeover-time | oee
+
+## mtbur
+n: Mean Time Between Unscheduled Removals
+ab: MTBUR
+fam: reliability
+cat: reliability | quality | asset
+sq: D | C
+ind: aero
+unit: flight hours
+def: Total operating (flight) hours of a component population divided by the number of unscheduled removals of that component, whether or not a failure is later confirmed.
+simple: How long a part flies, on average, before it is taken off unexpectedly.
+why: Unscheduled removals drive maintenance cost and aircraft availability, even when a removed part turns out to have no fault.
+f: MTBUR = component operating hours / unscheduled removals
+fx: Component operating hours = flight hours x number of installed units | Unscheduled removals = removals not on the maintenance plan
+v: h | Component operating hours | hours | 1,260,000
+v: r | Unscheduled removals | removals | 180 | 1-
+x: h / r
+r: The part flew {r} hours on average between unscheduled removals.
+ex: A fleet's 420 installed units of one component fly 1,260,000 unit hours in a year and 180 are removed unscheduled.
+int: The gap between MTBUR and mean time between confirmed failures shows how many removals find no fault.
+q: How reliable is the component in service, as maintenance experiences it?
+rel: mtbf | no-fault-found-rate | operational-availability
+
+## no-fault-found-rate
+n: No Fault Found Rate
+ab: NFF
+fam: quality
+cat: quality | maintenance | cost
+sq: C | Q
+ind: aero | elec | auto | telecom
+unit: %
+def: Components removed or returned as faulty in which testing finds no fault, as a percentage of all components removed or returned.
+simple: How often a part we thought was broken turns out to work fine.
+why: No-fault-found removals waste spares, labour and logistics, and they hide an intermittent fault or a diagnosis problem.
+f: NFF rate = units tested with no fault found / units tested x 100
+fx: Units tested = removed or returned units through test | No fault found = units passing all tests
+v: n | Units with no fault found | units | 54
+v: t | Units tested | units | 180 | 1-
+x: n / t * 100
+r: {r}% of removed units had no fault.
+ex: Of 180 units removed and tested at the repair shop, 54 pass every test.
+int: A high rate is a reason to review troubleshooting procedures and test coverage.
+q: Are we removing parts that are not actually faulty?
+rel: mtbur | warranty-claims-rate
+
+## first-article-pass-rate
+n: First Article Inspection Pass Rate
+ab: FAI pass rate
+fam: quality
+cat: quality | process
+sq: Q
+ind: aero | auto | elec | gen
+unit: %
+def: The percentage of first article inspections (full verification of the first part made from a new or changed process against every drawing requirement) that pass without a nonconformance.
+simple: How often the first part from a new or changed process meets every requirement on the drawing.
+why: First article inspection is a gate before production. Failures delay launches and point to gaps in process planning.
+f: FAI pass rate = first articles passed / first articles inspected x 100
+fx: First articles inspected = FAIs completed in the period | Passed = no nonconforming characteristic
+v: p | First articles passed | inspections | 63
+v: t | First articles inspected | inspections | 75 | 1-
+x: p / t * 100
+r: {r}% of first article inspections passed.
+ex: A supplier completes 75 first article inspections in a year and 12 find at least one nonconformance.
+int: Track the characteristics that fail most; they show where planning misses requirements.
+q: Do new and changed processes produce right parts from the start?
+rel: first-pass-yield | defect-rate | process-capability-cpk
+alt: In aerospace, first article inspection follows customer and industry requirements, such as the AS9102 standard used across the aerospace supply chain.
+
+## wafer-yield
+n: Die Yield
+aka: Wafer yield (die level) | Probe yield
+fam: yield
+cat: quality | cost | process
+sq: Q | C
+ind: elec
+unit: %
+def: The percentage of die on a wafer that pass electrical testing at wafer probe.
+simple: Of the chips on a wafer, how many work?
+why: In semiconductor manufacturing, die yield drives cost per good chip more than almost anything else, because the wafer cost is fixed.
+f: Die yield = good die / total die tested x 100
+fx: Good die = die passing probe test | Total die tested = all die tested on the wafers
+v: g | Good die | die | 47,300
+v: t | Total die tested | die | 52,000 | 1-
+x: g / t * 100
+r: {r}% of die passed probe test.
+ex: A lot of 25 wafers carries 52,000 testable die; 47,300 pass.
+int: Look at wafer maps; clustered failures point to process or equipment problems, random ones to defects.
+q: How many good chips does each wafer give us?
+rel: yield | defect-density | first-pass-yield
+app.elec: Line yield (wafers completed out of wafers started) and final test yield are reported separately.
+
+## defect-density
+n: Defect Density
+fam: quality
+cat: quality | process
+sq: Q
+ind: elec | software
+unit: defects per cm2
+def: The number of defects per unit area of product, such as defects per square centimetre of wafer, or per thousand lines of code in software.
+simple: How many defects there are for each unit of area or size.
+why: Normalising by area or size lets products of different size be compared, and in semiconductors it links directly to yield.
+f: Defect density = defects / inspected area
+fx: Defects = defects found by inspection | Inspected area = area inspected (cm2)
+v: d | Defects found | defects | 168
+v: a | Inspected area | cm2 | 1,400 | 0.0001-
+x: d / a
+r: The wafers carried {r} defects per square centimetre.
+ex: Inspection of a sample of wafers covering 1,400 square centimetres finds 168 defects.
+int: Not every defect kills a die; yield models link density, die size and yield.
+q: How clean is our process, per unit of product?
+rel: wafer-yield | defect-rate | defect-escape-rate
+alt: In software, defect density is usually defects per thousand lines of code, which depends heavily on how lines are counted.
+
+## smt-placement-defects
+n: SMT Placement Defects
+aka: Assembly defects per million placements
+fam: quality
+cat: quality | process
+sq: Q
+ind: elec
+unit: defects per million placements
+def: The number of surface mount assembly defects (missing, misaligned, tombstoned or bridged components) per million components placed.
+simple: How many component placement mistakes per million parts placed on boards.
+why: Boards carry thousands of placements, so defects per board hide how good the process is. DPMO-style counting shows it.
+f: Placement defects = defects / placements x 1,000,000
+fx: Defects = placement defects found by inspection | Placements = components placed
+v: d | Placement defects | defects | 96
+v: p | Components placed | placements | 3,200,000 | 1-
+x: d / p * 1000000
+r: The line made {r} placement defects per million placements.
+ex: An SMT line places 3.2 million components in a week and inspection finds 96 placement defects.
+int: Separate printing, placement and reflow defect types; their causes differ.
+q: How accurate is our board assembly process?
+rel: dpmo | first-pass-yield | defect-rate
+
+## cycle-time-per-layer
+n: Fab Cycle Time per Mask Layer
+aka: Days per mask layer
+fam: flowtime
+cat: process | delivery
+sq: D
+ind: elec
+unit: days per layer
+def: The average elapsed days for a wafer lot to move through the fab, divided by the number of mask layers in the process.
+simple: How many days the fab takes for each layer of a chip.
+why: Processes have different numbers of layers. Dividing by layers allows fair comparison of fab speed.
+f: Days per layer = average fab cycle time (days) / mask layers
+fx: Average fab cycle time = from lot start to lot out | Mask layers = lithography layers in the process
+v: c | Average fab cycle time | days | 54
+v: l | Mask layers | layers | 36 | 1-
+x: c / l
+r: The fab took {r} days per mask layer.
+ex: Lots of a 36-layer process take 54 days on average to get through the fab.
+int: Queueing at bottleneck tools drives most of it; WIP control shortens it.
+q: How fast does work flow through the fab?
+rel: lead-time | wip | process-cycle-efficiency
+
+## regrind-ratio
+n: Regrind Ratio
+aka: Regrind usage | Recycled runner ratio
+fam: yield
+cat: quality | cost | sustain
+sq: C | E
+dir: context
+ind: plastics
+unit: %
+def: Reground scrap, runners and sprues fed back into production as a percentage of total resin used.
+simple: How much of the plastic we feed the machines is our own ground-up scrap.
+why: Regrind saves resin but can affect part properties. It also signals how much scrap and runner material the process makes.
+f: Regrind ratio = regrind used / total resin used x 100
+fx: Regrind used = reground material blended into the feed | Total resin used = virgin plus regrind
+v: r | Regrind used | kg | 6,400
+v: t | Total resin used | kg | 80,000 | 0.01-
+x: r / t * 100
+r: Regrind made up {r}% of the resin used.
+ex: A moulding shop uses 80,000 kg of resin in a month, 6,400 kg of it regrind.
+int: Keep within the limit the part specification allows. Hot runner tooling reduces runner regrind at the source.
+q: How much of our scrap goes back into the product, and is that within limits?
+rel: scrap-rate | yield | material-efficiency-steel
+
+## cavity-utilization
+n: Cavity Utilization
+aka: Active cavity ratio
+fam: output
+cat: capacity | productivity
+sq: D | C
+ind: plastics
+unit: %
+def: The number of mould cavities producing good parts as a percentage of the cavities in the mould.
+simple: How many of the mould's cavities are actually making good parts.
+why: Blocked or faulty cavities cut output and raise part cost while the machine time stays the same.
+f: Cavity utilization = cavities producing good parts / cavities in the mould x 100
+fx: Cavities producing good parts = cavities not blocked and passing quality | Cavities in the mould = total cavities
+v: a | Cavities producing good parts | cavities | 30
+v: t | Cavities in the mould | cavities | 32 | 1-
+x: a / t * 100
+r: {r}% of the mould's cavities are producing good parts.
+ex: A 32-cavity cap mould runs with two cavities blocked for a damaged gate.
+int: Schedule cavity repairs; running with blocked cavities for weeks quietly costs capacity.
+q: Is each mould delivering all the parts it was built for?
+rel: oee | performance-rate | production-rate
+
+## gauge-variation
+n: Gauge Variation
+aka: Film thickness variation | Two-sigma gauge band
+fam: quality
+cat: quality | cost
+sq: Q | C
+ind: plastics | pulp
+unit: % of nominal
+def: The spread of thickness (gauge) across and along a film or sheet, often expressed as two standard deviations as a percentage of nominal thickness.
+simple: How even the thickness of film or sheet is.
+why: Uneven gauge forces the process to run thicker on average to keep thin spots in specification, which wastes material.
+f: Gauge variation = 2 x standard deviation of thickness / nominal thickness x 100
+fx: Standard deviation = from gauge scanner readings | Nominal thickness = target thickness
+v: s | Standard deviation of thickness | micrometres | 1.1 | 0-
+v: n | Nominal thickness | micrometres | 25 | 0.0001-
+x: 2 * s / n * 100
+r: The two-sigma gauge band is {r}% of nominal.
+ex: A blown film line making 25-micrometre film shows a thickness standard deviation of 1.1 micrometres.
+int: Tighter variation allows down-gauging, which saves resin.
+q: How uniform is our product thickness?
+rel: process-capability-cpk | yield
+
+## fabric-defect-points
+n: Fabric Defect Points per 100 Square Metres
+aka: Four-point system score
+fam: quality
+cat: quality
+sq: Q
+ind: textile
+unit: points per 100 m2
+def: Penalty points from fabric inspection (where each defect earns points by its length) normalised per 100 square metres of fabric.
+simple: How many defect points the fabric scores for every hundred square metres inspected.
+why: The point system is common in textiles. Normalising for area lets rolls of different size be compared and accepted or rejected.
+f: Points per 100 m2 = total penalty points x 100 / (length inspected x width)
+fx: Penalty points = points from the inspection scale | Length and width = metres inspected and fabric width in metres
+v: p | Total penalty points | points | 42
+v: l | Length inspected | m | 120 | 0.01-
+v: w | Fabric width | m | 1.5 | 0.01-
+x: p * 100 / (l * w)
+r: The roll scored {r} points per 100 square metres.
+ex: A 120-metre roll of 1.5-metre-wide fabric scores 42 penalty points.
+int: Buyers set the acceptance limit. The four-point system in this example is common, but some buyers use other scales.
+q: Does the fabric meet the buyer's quality limit?
+rel: defect-rate | first-pass-yield
+alt: The original four-point system was defined per 100 linear yards; many mills now report per 100 square metres or square yards. State the basis.
+
+## sewing-efficiency
+n: Sewing Line Efficiency
+fam: output
+cat: productivity | people
+sq: C | M
+ind: textile
+unit: %
+def: Standard minutes of garments produced divided by the operator minutes available on the line.
+simple: How much of the sewing time paid for turns into finished garments at the standard rate.
+why: Apparel costing and pricing are built on standard minute values, so efficiency drives the cost of each garment.
+f: Efficiency = (garments produced x standard minute value) / (operators x minutes worked) x 100
+fx: Standard minute value = time a garment should take at standard pace | Operators x minutes worked = operator minutes available
+v: g | Garments produced | garments | 1,200
+v: smv | Standard minute value | minutes | 12.5 | 0-
+v: o | Operators | operators | 40 | 1-
+v: m | Minutes worked | minutes | 480 | 0.01-
+x: g * smv / (o * m) * 100
+r: The line ran at {r}% efficiency.
+ex: A 40-operator line makes 1,200 shirts with a standard minute value of 12.5 in a 480-minute shift.
+int: Line balancing, style changes and machine breakdowns are the usual causes of low efficiency.
+q: How productive is our sewing line against standard?
+rel: line-efficiency | line-balance-efficiency | labour-productivity

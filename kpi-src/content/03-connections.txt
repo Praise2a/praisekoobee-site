@@ -1,0 +1,561 @@
+// KPI connections. "## a > b" means a moves b.
+// kind: math = a is part of b's formula; corr = the two usually move together in operations;
+// cause = a is a plausible cause of b that has to be tested on your own data.
+// sign: + means b rises when a rises; - means b falls when a rises.
+
+// ---- downtime, availability and OEE
+## unplanned-downtime > equipment-availability
+kind: math
+sign: -
+note: Unplanned stops are part of the downtime subtracted from required time.
+## planned-downtime > equipment-availability
+kind: math
+sign: -
+note: Only if your site counts planned stops inside required time. Many sites exclude them, so check the definition before reading the link.
+## planned-downtime > teep
+kind: math
+sign: -
+note: TEEP is measured against calendar time, so every planned hour lowers it.
+## mtbf > equipment-availability
+kind: math
+sign: +
+note: Longer runs between failures mean fewer stops in the same required time.
+## mttr > equipment-availability
+kind: math
+sign: -
+note: Each repair hour is a downtime hour.
+## mtbf > inherent-availability
+kind: math
+sign: +
+note: MTBF is the numerator of Ai = MTBF / (MTBF + MTTR).
+## mttr > inherent-availability
+kind: math
+sign: -
+note: MTTR sits in the denominator of Ai.
+## breakdown-frequency > mtbf
+kind: math
+sign: -
+note: Breakdowns per operating hour is close to the reciprocal of MTBF when every breakdown counts as a failure.
+## breakdown-frequency > unplanned-downtime
+kind: corr
+sign: +
+note: More breakdowns usually means more unplanned hours, though a few long stops can outweigh many short ones.
+## equipment-availability > oee
+kind: math
+sign: +
+note: Availability is one of the three factors of OEE.
+## performance-rate > oee
+kind: math
+sign: +
+note: Performance is one of the three factors of OEE.
+## quality-rate > oee
+kind: math
+sign: +
+note: Quality rate is one of the three factors of OEE.
+## oee > teep
+kind: math
+sign: +
+note: TEEP = OEE x loading, so OEE carries straight through.
+## oee > ooe
+kind: corr
+sign: +
+note: Both share the same losses on running equipment; OOE also counts stops in the time base that OEE leaves out.
+## oee > throughput
+kind: corr
+sign: +
+note: On the bottleneck, higher OEE means more good units per hour. On a non-constraint it may only build inventory.
+## bottleneck-utilization > throughput
+kind: corr
+sign: +
+note: Output of the whole line is set by the constraint, so time gained there tends to show up as throughput.
+## throughput > plan-attainment
+kind: corr
+sign: +
+note: More good output per period makes the plan easier to meet, provided the plan itself is realistic.
+## throughput > capacity-utilization
+kind: math
+sign: +
+note: Actual output is the numerator of capacity utilization.
+## production-rate > throughput
+kind: corr
+sign: +
+note: Production rate counts all units per run hour; throughput counts good units per period, so the two part when scrap or stops rise.
+## unplanned-downtime > manufacturing-cost-per-tonne
+kind: corr
+sign: +
+note: Fixed costs are spread over fewer tonnes and repair costs rise. Size the effect from your own cost data.
+## unplanned-downtime > on-time-delivery
+kind: cause
+sign: -
+note: Lost hours on a constrained asset can push orders late when there is no buffer stock.
+## unplanned-downtime > overtime-percentage
+kind: cause
+sign: +
+note: Recovering lost output often takes extra shifts.
+## changeover-time > equipment-availability
+kind: math
+sign: -
+note: Counted as downtime when changeovers sit inside required time, which is the usual OEE convention.
+## changeover-time > epei
+kind: math
+sign: +
+note: Total changeover time is the numerator of EPEI.
+## epei > wip
+kind: corr
+sign: +
+note: Longer product cycles mean bigger batches, and bigger batches sit as more WIP.
+
+// ---- maintenance practice to reliability
+## pm-compliance > mtbf
+kind: cause
+sign: +
+note: Planned work done on time is meant to catch failure modes early. Check that the PM tasks target real failure modes, or the link will not appear.
+## planned-maintenance-percentage > emergency-maintenance-percentage
+kind: math
+sign: -
+note: Both are shares of the same total maintenance hours, so one rises as the other falls.
+## emergency-maintenance-percentage > mttr
+kind: corr
+sign: +
+note: Emergency jobs start without parts, permits or plans, which tends to lengthen repairs.
+## corrective-maintenance-ratio > unplanned-downtime
+kind: corr
+sign: +
+note: A high share of corrective work usually reflects more failures in service.
+## spare-parts-fill-rate > mttr
+kind: cause
+sign: -
+note: Waiting for parts is often the longest part of a repair.
+## wrench-time > maintenance-backlog
+kind: cause
+sign: -
+note: More hands-on time per crew hour works open jobs down faster.
+## maintenance-backlog > pm-compliance
+kind: corr
+sign: -
+note: A large backlog usually pushes PM work past its due date.
+## mtbf > maintenance-cost-per-unit
+kind: corr
+sign: -
+note: Fewer failures usually means fewer repair hours and parts per unit made.
+
+// ---- quality chain
+## first-pass-yield > rolled-throughput-yield
+kind: math
+sign: +
+note: RTY multiplies the FPY of every step.
+## scrap-rate > yield
+kind: math
+sign: -
+note: Scrapped material is input that never becomes good output.
+## scrap-rate > quality-rate
+kind: math
+sign: -
+note: Scrapped units are counted in total count but not good count.
+## rework-rate > first-pass-yield
+kind: math
+sign: -
+note: A reworked unit did not pass the first time.
+## internal-reject-rate > first-pass-yield
+kind: math
+sign: -
+note: An internal reject is a unit that failed on its first pass.
+## scrap-rate > scrap-cost
+kind: corr
+sign: +
+note: More scrap tonnes cost more, offset by whatever recovery value the scrap earns.
+## scrap-cost > cost-of-poor-quality
+kind: math
+sign: +
+note: Scrap is an internal failure cost.
+## rework-rate > cost-of-poor-quality
+kind: math
+sign: +
+note: Rework labour, energy and handling are internal failure costs.
+## customer-reject-rate > cost-of-poor-quality
+kind: math
+sign: +
+note: Returns, credits and replacements are external failure costs.
+## cost-of-poor-quality > cost-of-quality
+kind: math
+sign: +
+note: Failure costs are two of the four parts of cost of quality.
+## customer-reject-rate > customer-complaints
+kind: corr
+sign: +
+note: Most rejections come with a complaint, though not every complaint is a rejection.
+## customer-complaints > customer-satisfaction
+kind: cause
+sign: -
+note: Complaints, and how they are handled, shape satisfaction scores.
+## warranty-claims-rate > cost-of-poor-quality
+kind: math
+sign: +
+note: Warranty cost is an external failure cost.
+## process-capability-cpk > ppm-defective
+kind: corr
+sign: -
+note: Higher Cpk predicts fewer parts outside the limits, if the process is stable and roughly normal.
+## process-capability-cpk > defect-rate
+kind: corr
+sign: -
+note: A centred, capable process produces fewer out-of-specification units.
+## ppm-defective > defect-rate
+kind: corr
+sign: +
+note: Both count defective units; PPM is per million parts made and defect rate per hundred inspected, so they match only when everything is inspected.
+## dpmo > ppm-defective
+kind: corr
+sign: +
+note: Both rise with defects; DPMO counts opportunities, PPM counts whole defective parts.
+## first-pass-yield > unit-cost
+kind: cause
+sign: -
+note: Every unit that needs a second pass costs labour, energy and capacity.
+## standard-work-adherence > first-pass-yield
+kind: cause
+sign: +
+note: Following the agreed method removes one common source of variation.
+## lpa-compliance > standard-work-adherence
+kind: cause
+sign: +
+note: Layered audits are a check that the standard is being followed.
+## quality-rate > throughput
+kind: math
+sign: +
+note: Throughput counts good units only.
+
+// ---- flow and delivery
+## wip > lead-time
+kind: math
+sign: +
+note: Little's Law: lead time = WIP / throughput, for a stable system.
+## throughput > lead-time
+kind: math
+sign: -
+note: Little's Law: at the same WIP, faster throughput shortens lead time.
+## lead-time > process-cycle-efficiency
+kind: math
+sign: -
+note: Total lead time is the denominator of PCE.
+## lead-time > order-cycle-time
+kind: corr
+sign: +
+note: Factory lead time is usually the largest part of an order's cycle time.
+## takt-time > line-balance-efficiency
+kind: corr
+sign: +
+note: Line balance is judged against takt; a change in demand changes the balance target.
+## schedule-adherence > on-time-delivery
+kind: cause
+sign: +
+note: Running the plan as written is how promised dates are met.
+## plan-attainment > on-time-delivery
+kind: corr
+sign: +
+note: Meeting the plan usually means shipping on time, if the plan was built from customer dates.
+## on-time-delivery > otif
+kind: math
+sign: +
+note: An OTIF order must also be on time.
+## order-fill-rate > otif
+kind: corr
+sign: +
+note: Shipping complete orders is the in-full half of OTIF.
+## otif > perfect-order-rate
+kind: math
+sign: +
+note: On time and complete are two of the factors in a perfect order.
+## on-time-delivery > customer-satisfaction
+kind: cause
+sign: +
+note: Delivery reliability is one of the things customers rate.
+## forecast-accuracy > inventory-turnover
+kind: cause
+sign: +
+note: Better forecasts let you hold less safety stock for the same service level.
+## forecast-accuracy > order-fill-rate
+kind: cause
+sign: +
+note: Stock planned to the right forecast is more often on hand when ordered.
+## supplier-otd > schedule-adherence
+kind: cause
+sign: +
+note: Late materials are a common reason a schedule breaks.
+## supplier-lead-time > days-inventory-outstanding
+kind: corr
+sign: +
+note: Longer supplier lead times usually call for more stock on hand.
+## inventory-accuracy > order-fill-rate
+kind: cause
+sign: +
+note: Orders are promised from the system count; when it is wrong, shipments come up short.
+
+// ---- inventory and cash
+## days-inventory-outstanding > cash-conversion-cycle
+kind: math
+sign: +
+note: DIO is one term of the cash conversion cycle.
+## days-sales-outstanding > cash-conversion-cycle
+kind: math
+sign: +
+note: DSO is one term of the cash conversion cycle.
+## inventory-turnover > days-inventory-outstanding
+kind: math
+sign: -
+note: Over a year, DIO is about 365 divided by turnover.
+## wip > working-capital
+kind: math
+sign: +
+note: WIP is part of the inventory in trade working capital.
+## days-sales-outstanding > working-capital
+kind: corr
+sign: +
+note: Slower collection leaves more money tied up in receivables.
+## inventory-turnover > inventory-carrying-cost
+kind: corr
+sign: -
+note: Faster turns mean less average stock to finance, store and insure.
+
+// ---- cost and finance
+## unit-cost > gross-margin
+kind: math
+sign: -
+note: Unit cost builds cost of goods sold.
+## manufacturing-cost-per-tonne > gross-margin
+kind: corr
+sign: -
+note: For a mill selling at market prices, cost per tonne largely decides margin.
+## conversion-cost-per-tonne > manufacturing-cost-per-tonne
+kind: math
+sign: +
+note: Conversion cost is total cost less the main raw material.
+## energy-cost-per-unit > unit-cost
+kind: math
+sign: +
+note: Energy is part of manufacturing cost.
+## labour-cost-per-unit > unit-cost
+kind: math
+sign: +
+note: Labour is part of manufacturing cost.
+## maintenance-cost-per-unit > unit-cost
+kind: math
+sign: +
+note: Maintenance is part of manufacturing cost.
+## ebitda > ebitda-margin
+kind: math
+sign: +
+note: EBITDA is the numerator.
+## gross-margin > operating-margin
+kind: corr
+sign: +
+note: Operating margin is gross margin less operating expenses as a share of revenue.
+## cost-savings-realization > operating-margin
+kind: cause
+sign: +
+note: Confirmed savings lower cost; whether margin moves depends on prices and volumes in the same period.
+// ---- energy and emissions
+## electricity-consumption > scope-2-emissions
+kind: math
+sign: +
+note: Scope 2 is electricity consumed times the emission factor.
+## energy-per-tonne > co2-per-tonne
+kind: corr
+sign: +
+note: Burning fuel and buying power both emit, so energy and CO2 intensity usually move together. Switching fuels can break the link.
+## natural-gas-consumption > scope-1-emissions
+kind: math
+sign: +
+note: Gas burned on site is a direct, Scope 1 emission.
+## energy-per-tonne > energy-cost-per-unit
+kind: corr
+sign: +
+note: Energy used per unit times price per unit of energy.
+## compressed-air-leak-rate > electricity-consumption
+kind: cause
+sign: +
+note: Compressors run longer to make up for leaks.
+## renewable-energy-share > scope-2-emissions
+kind: cause
+sign: -
+note: Under the market-based method, contracted renewable power lowers reported Scope 2.
+## unplanned-downtime > energy-per-tonne
+kind: corr
+sign: +
+note: Furnaces and auxiliaries keep drawing power while output stops.
+
+// ---- safety
+## lost-time-injuries > ltifr
+kind: math
+sign: +
+note: LTIs are the numerator of LTIFR.
+## lost-time-injuries > severity-rate
+kind: corr
+sign: +
+note: More lost time injuries usually means more days lost, though one serious case can move severity alone.
+## dart-rate > trir
+kind: math
+sign: +
+note: Every DART case is also a recordable case.
+## near-miss-reporting-rate > trir
+kind: cause
+sign: -
+note: More reporting can surface hazards before anyone is hurt. It can also reflect a reporting campaign, so read it with the hazards that were closed.
+## safety-observations > high-potential-incidents
+kind: cause
+sign: -
+note: Observations that lead to fixes can remove the conditions behind serious events. Count the fixes, not only the cards.
+## safety-training-compliance > trir
+kind: cause
+sign: -
+note: Plausible, but training on its own rarely moves injury rates; check what changed on the floor.
+## overtime-percentage > trir
+kind: corr
+sign: +
+note: Long hours and fatigue are linked to more injuries in many settings. Test it on your own data.
+
+// ---- people
+## absenteeism-rate > overtime-percentage
+kind: corr
+sign: +
+note: Gaps are often covered with overtime.
+## employee-turnover > skills-matrix-coverage
+kind: cause
+sign: -
+note: Experienced leavers take skills with them before replacements are trained.
+## employee-engagement > employee-turnover
+kind: corr
+sign: -
+note: Disengaged employees are more likely to leave.
+## skills-matrix-coverage > changeover-time
+kind: cause
+sign: -
+note: More trained people means the right person is on shift for the changeover.
+## labour-productivity > labour-cost-per-unit
+kind: corr
+sign: -
+note: More output per hour at the same wage means less labour cost per unit.
+
+// ---- continuous improvement
+## ideas-per-employee > idea-implementation-rate
+kind: corr
+sign: -
+note: A surge of ideas can outrun the capacity to act on them.
+## improvement-portfolio-wip > improvement-project-completion
+kind: corr
+sign: -
+note: Too many projects open at once slows each one down.
+## sustainment-rate > cost-savings-realization
+kind: cause
+sign: +
+note: Savings are only confirmed when the change holds.
+
+// ---- steel
+## power-on-time > tap-to-tap-time
+kind: corr
+sign: +
+note: Power-on time is the largest part of tap-to-tap in most EAF shops.
+## tap-to-tap-time > heats-per-day
+kind: corr
+sign: -
+note: Shorter heats mean more heats in the same operating hours, if casting keeps up.
+## heats-per-day > throughput
+kind: corr
+sign: +
+note: Heats per day times heat size sets melt shop output.
+## heat-size > throughput
+kind: corr
+sign: +
+note: Larger heats add tonnes per tap.
+## electrical-energy-eaf > energy-per-tonne
+kind: math
+sign: +
+note: Electricity is the main term of melt shop energy per tonne on the EAF route.
+## electrical-energy-eaf > scope-2-emissions
+kind: math
+sign: +
+note: Purchased power times the grid factor.
+## power-on-time > electrode-consumption
+kind: corr
+sign: +
+note: Electrodes wear while the arc is on.
+## scrap-charge-density > power-on-time
+kind: corr
+sign: -
+note: Light scrap needs more back-charges and more arc time.
+## coke-rate > fuel-rate-bf
+kind: math
+sign: +
+note: Coke is one term of the fuel rate.
+## pci-rate > fuel-rate-bf
+kind: math
+sign: +
+note: PCI is one term of the fuel rate.
+## pci-rate > coke-rate
+kind: corr
+sign: -
+note: Injected coal replaces part of the coke, within the limits of furnace permeability.
+## coke-csr > coke-rate
+kind: corr
+sign: -
+note: Stronger hot coke keeps the burden permeable and tends to lower the coke rate.
+## fuel-rate-bf > co2-per-tonne
+kind: corr
+sign: +
+note: Most CO2 on the integrated route comes from carbon charged to the blast furnace.
+## sinter-return-fines > sinter-productivity
+kind: corr
+sign: -
+note: Fines returned to the strand take capacity that new sinter could use.
+## metallic-yield > manufacturing-cost-per-tonne
+kind: corr
+sign: -
+note: Metallics are the largest cost in steelmaking, so each lost point of yield costs money.
+## casting-yield > metallic-yield
+kind: corr
+sign: +
+note: Both measure metal lost along the route; casting yield is the next step downstream.
+## sequence-length > casting-yield
+kind: cause
+sign: +
+note: Fewer starts and tails per tonne cast.
+## breakout-frequency > casting-yield
+kind: corr
+sign: -
+note: A breakout scraps metal and stops the strand.
+## breakout-frequency > unplanned-downtime
+kind: corr
+sign: +
+note: Each breakout stops the caster for clean-up and repair.
+## casting-speed > throughput
+kind: corr
+sign: +
+note: Faster casting adds tonnes per hour, within quality and breakout limits.
+## cobble-rate > rolling-yield
+kind: corr
+sign: -
+note: A cobble scraps the bar or strip in the mill.
+## cobble-rate > unplanned-downtime
+kind: corr
+sign: +
+note: Clearing a cobble stops the mill.
+## surface-defect-rate > rolling-yield
+kind: corr
+sign: -
+note: Product rejected for surface defects is lost yield.
+## mill-throughput > conversion-cost-per-tonne
+kind: corr
+sign: -
+note: More tonnes per hour spread fixed cost thinner.
+## ladle-chemistry-hit-rate > first-pass-yield
+kind: cause
+sign: +
+note: Heats on chemistry the first time avoid trim additions, re-sampling and downgrades.
+## refractory-lining-life > unplanned-downtime
+kind: cause
+sign: -
+note: Longer campaigns mean fewer relines and fewer unplanned repairs.
+## weld-seam-reject-rate > first-pass-yield
+kind: math
+sign: -
+note: A seam reject is a pipe that failed first inspection.

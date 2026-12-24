@@ -1,0 +1,357 @@
+// Safety. Rates per million hours and rates per 200,000 hours are different scales; each entry says which it uses.
+
+## ltifr
+n: Lost Time Injury Frequency Rate
+ab: LTIFR
+aka: LTI frequency rate
+fam: safety
+cat: safety | people
+sq: S
+unit: injuries per million hours worked
+ind: all
+def: The number of lost time injuries (injuries that cause the worker to miss at least one shift after the day of injury) per million hours worked.
+simple: How many injuries bad enough to keep someone off work, for every million hours worked.
+why: It is the most widely reported lagging safety measure across mining, steel, construction and energy, and the basis of many company and industry comparisons.
+f: LTIFR = number of lost time injuries x 1,000,000 / total hours worked
+fx: Lost time injuries = injuries causing at least one full shift lost, by the stated definition | Total hours worked = all hours worked by employees (and contractors, if included) in the period
+v: n | Lost time injuries | injuries | 3
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 1000000 / h
+r: The site had {r} lost time injuries per million hours worked.
+ex: A plant of about 1,200 people works 2,450,000 hours in a year and records 3 lost time injuries.
+int: With few injuries one case moves the rate a lot. Read it as a rolling 12-month figure and alongside high-potential incidents.
+q: How often are people being hurt badly enough to lose time?
+rel: trifr | trir | lost-time-injuries | high-potential-incidents | severity-rate
+bm: ws-ltifr
+ref: worldsteel-si
+mis: Comparing a rate per million hours with a rate per 200,000 hours | Leaving contractors out in one site and in at another | Moving injured people to light duty to avoid a lost time case
+alt: worldsteel counts fatalities in its LTIFR. Some organizations use 200,000 hours as the base, which gives a number one fifth as large.
+
+## trifr
+n: Total Recordable Injury Frequency Rate
+ab: TRIFR
+fam: safety
+cat: safety
+sq: S
+unit: injuries per million hours worked
+ind: all
+def: The number of recordable injuries (fatalities, lost time, restricted work and medical treatment cases) per million hours worked.
+simple: How many injuries needing more than first aid, for every million hours worked.
+why: It counts more cases than LTIFR, so it is less sensitive to how lost time is managed and shows trends sooner.
+f: TRIFR = recordable injuries x 1,000,000 / total hours worked
+fx: Recordable injuries = fatalities + lost time injuries + restricted work injuries + medical treatment injuries | Total hours worked = hours in the period
+v: n | Recordable injuries | injuries | 11
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 1000000 / h
+r: There were {r} recordable injuries per million hours.
+ex: The same plant records 11 injuries that needed more than first aid in its 2,450,000 hours.
+int: Use the same case definitions every year. A sudden drop after a definition change is not an improvement.
+q: How often are people injured badly enough to need medical treatment?
+rel: ltifr | trir | first-aid-rate | near-miss-reporting-rate
+alt: In the United States the same idea is usually reported per 200,000 hours as the total recordable incident rate.
+
+## trir
+n: Total Recordable Incident Rate
+ab: TRIR
+aka: Total recordable case rate | TRC rate | OSHA incidence rate
+fam: safety
+cat: safety | risk
+sq: S
+unit: cases per 100 full-time workers (200,000 hours)
+ind: all
+def: The number of OSHA-recordable injuries and illnesses multiplied by 200,000 and divided by total hours worked. 200,000 hours represents 100 full-time workers for a year.
+simple: How many recordable injuries and illnesses for every 100 full-time workers in a year.
+why: It is the standard rate in the United States, used by regulators, customers and contractor pre-qualification.
+f: TRIR = recordable cases x 200,000 / total hours worked
+fx: Recordable cases = injuries and illnesses that meet OSHA recordkeeping criteria | 200,000 = 100 employees x 40 hours a week x 50 weeks
+v: n | Recordable cases | cases | 11
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 200000 / h
+r: The rate is {r} recordable cases per 100 full-time workers.
+ex: The same 11 cases and 2,450,000 hours as the TRIFR example, on the 200,000-hour base.
+int: TRIR equals TRIFR divided by 5 when the case definitions are the same. Do not compare across the two bases.
+q: How does our recordable injury rate compare on the common US basis?
+rel: trifr | ltifr | dart-rate
+bm: bls-trc
+ref: bls-rate | bls-2025
+
+## dart-rate
+n: Days Away, Restricted or Transferred Rate
+ab: DART
+fam: safety
+cat: safety
+sq: S
+unit: cases per 100 full-time workers
+ind: all
+def: The number of recordable cases that resulted in days away from work, restricted work or job transfer, multiplied by 200,000 and divided by hours worked.
+simple: How many injuries serious enough to keep people off work or off their normal job, per 100 full-time workers.
+why: It focuses on more serious cases than TRIR and is used alongside it in US reporting and contractor checks.
+f: DART = DART cases x 200,000 / total hours worked
+fx: DART cases = cases with days away, restricted duty or job transfer | Total hours worked = hours in the period
+v: n | DART cases | cases | 5
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 200000 / h
+r: The DART rate is {r} per 100 full-time workers.
+ex: Of the 11 recordable cases above, 5 involved days away or restricted duty.
+int: A gap between DART and TRIR shows how many cases were medical treatment only.
+q: How often do injuries take people off their normal work?
+rel: trir | ltifr | severity-rate
+ref: bls-rate
+
+## severity-rate
+n: Injury Severity Rate
+aka: Lost day rate
+fam: safety
+cat: safety
+sq: S
+unit: days lost per million hours worked
+ind: all
+def: The number of working days lost to injuries per million hours worked (some organizations use 200,000 hours).
+simple: How much work time injuries are costing, not just how many happen.
+why: Frequency counts every case the same. Severity shows whether injuries are getting worse even when their number falls.
+f: Severity rate = days lost x 1,000,000 / total hours worked
+fx: Days lost = scheduled working days lost to injury in the period | Total hours worked = hours in the period
+v: d | Days lost | days | 74
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: d * 1000000 / h
+r: Injuries cost {r} days per million hours worked.
+ex: The 3 lost time injuries at the plant led to 74 days off work.
+int: One long case dominates. Keep the case list with the rate.
+q: How serious are the injuries we have?
+rel: ltifr | dart-rate
+
+## lost-time-injuries
+n: Lost Time Injuries
+ab: LTI
+fam: safety
+cat: safety
+sq: S
+unit: count
+ind: all
+def: The count of work-related injuries in the period that caused the worker to lose at least one full shift after the day of the injury.
+simple: How many people were hurt badly enough to miss work.
+why: The raw count is what leaders and workers remember. It is the numerator of LTIFR.
+f: LTI = count of injuries meeting the lost time definition in the period
+fx: Lost time definition = at least one full shift lost after the day of injury, or as the organization's standard states
+nocalc: A count, not a ratio. See LTIFR for the rate.
+wex: In a year the plant records 3 lost time injuries: a hand laceration in maintenance, a back strain in shipping and an ankle fracture in the yard. The count is 3.
+req: Injury records with the days lost for each case | The organization's lost time definition
+int: Always report with hours worked or headcount; a count alone cannot be compared between sites.
+q: How many people lost time to injury this period?
+rel: ltifr | fatalities | severity-rate
+
+## fatalities
+n: Work-Related Fatalities
+aka: Fatality count | Fatal incidents
+fam: safety
+cat: safety | risk
+sq: S
+unit: count
+ind: all
+def: The number of deaths caused by work-related incidents or illness in the period, for employees and, where stated, contractors.
+simple: How many people died because of work.
+why: It is the measure that matters most. Many organizations report it separately, with the fatality frequency rate, and investigate every case at the highest level.
+f: Fatalities = count of work-related deaths in the period
+fx: Work-related = the death arose from an incident or exposure at work, by the organization's and regulator's definitions
+nocalc: A count. Rates are possible but a single case is a failure to investigate, not a trend to chart.
+wex: A company with 12,000 workers reports no fatalities in two years and one in the third, a contractor on a crane lift. The count for that year is 1, and the investigation and the controls it found missing matter more than the number.
+req: Incident records for employees and contractors | Cause of death determination
+int: Zero is the only target. Track high-potential incidents to see the risk before it becomes a fatality.
+q: Has anyone lost their life at work, and why?
+rel: high-potential-incidents | ltifr | critical-control-verification
+
+## near-miss-reporting-rate
+n: Near-Miss Reporting Rate
+aka: Near miss frequency
+fam: safelead
+cat: safety
+sq: S
+unit: reports per 100 workers per month
+ind: all
+def: The number of near misses (events that could have caused harm but did not) reported in a period, per 100 workers or per 200,000 hours.
+simple: How often people tell us about the close calls.
+why: Near misses outnumber injuries and come from the same causes. A healthy reporting rate gives the chance to fix hazards before anyone is hurt.
+f: Near-miss reporting rate = near misses reported / average workers x 100
+fx: Near misses reported = reports logged in the period | Average workers = average headcount in the period
+v: n | Near misses reported | reports | 84
+v: w | Average workers | people | 1,200 | 1-
+x: n / w * 100
+r: People reported {r} near misses per 100 workers this month.
+ex: A plant of 1,200 people logs 84 near-miss reports in a month.
+int: Higher is usually better, at least at first: it reflects trust. Check that reports lead to action, or reporting will fall again.
+q: Are people telling us about the hazards they see?
+rel: high-potential-incidents | safety-observations | corrective-action-closure-rate | trifr
+
+## high-potential-incidents
+n: High-Potential Incidents
+ab: HPI
+aka: Potentially serious incidents | Serious injury and fatality potential (SIF) events
+fam: safety
+cat: safety | risk
+sq: S
+unit: count per million hours
+ind: all
+def: The number of incidents, including near misses, that could reasonably have resulted in a fatality or life-changing injury, whatever the actual outcome, per million hours worked.
+simple: How often something happened that could have killed or seriously injured someone.
+why: Frequency rates are driven by minor injuries; serious ones have different causes. Counting high-potential events focuses effort on the controls that prevent fatalities.
+f: HPI rate = high-potential incidents x 1,000,000 / total hours worked
+fx: High-potential incidents = events judged by a defined screen to have had fatality or serious injury potential | Total hours worked = hours in the period
+v: n | High-potential incidents | incidents | 9
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 1000000 / h
+r: There were {r} high-potential incidents per million hours.
+ex: The plant's screening of all incidents finds 9 in the year with fatal potential, including two dropped loads and an uncontrolled energy release.
+int: Each one deserves a full investigation of which critical control failed.
+q: How often are we close to a fatal or life-changing event?
+rel: fatalities | near-miss-reporting-rate | critical-control-verification | ltifr
+
+## safety-observations
+n: Safety Observations
+aka: Behavioural safety observations | Safety conversations
+fam: safelead
+cat: safety
+sq: S | M
+unit: observations per leader per month
+ind: all
+def: The number of planned field observations or safety conversations completed in a period, usually per leader or per 100 workers.
+simple: How often leaders and workers go and look at how work is done safely.
+why: It is a leading indicator of attention to safety. Done well, it finds hazards and unsafe conditions before they hurt anyone.
+f: Observations per leader = observations completed / number of leaders
+fx: Observations completed = recorded observations that met the standard | Number of leaders = leaders expected to complete them
+v: o | Observations completed | observations | 310
+v: l | Number of leaders | leaders | 62 | 1-
+x: o / l
+r: Each leader completed {r} observations this month.
+ex: 62 supervisors and managers complete 310 field observations in a month.
+int: Quantity is easy to game. Sample the quality: did the observation find something and lead to a change?
+q: Are leaders out where the work is, looking at how it is done?
+rel: near-miss-reporting-rate | corrective-action-closure-rate | safety-audit-completion
+
+## corrective-action-closure-rate
+n: Corrective Action Closure Rate
+aka: Action closure rate | On-time action closure
+fam: safelead
+cat: safety | quality | risk | ci
+sq: S | Q
+unit: %
+ind: all
+def: The percentage of corrective actions (from incidents, audits, inspections and observations) due in the period that were closed by their due date, with evidence of completion.
+simple: When we promise to fix a hazard, do we fix it on time?
+why: Reporting and investigating only matter if the fixes get done. Overdue actions are risks the organization knows about and has left in place.
+f: Closure rate = actions closed on time / actions due x 100
+fx: Actions closed on time = actions completed and verified by the due date | Actions due = actions with a due date in the period
+v: c | Actions closed on time | actions | 132
+v: d | Actions due | actions | 150 | 1-
+x: c / d * 100
+r: {r}% of corrective actions due were closed on time.
+ex: 150 corrective actions fall due in a quarter; 132 are completed and verified by their dates.
+int: Watch the overdue list as well as the rate, and check a sample of closed actions in the field.
+q: Are we fixing the problems we find, on time?
+rel: near-miss-reporting-rate | safety-observations | capa-closure-rate | high-potential-incidents
+
+## safety-training-compliance
+n: Safety Training Compliance
+fam: safelead
+cat: safety | people | risk
+sq: S
+unit: %
+ind: all
+def: The percentage of required safety training assignments that are complete and current for the people who need them.
+simple: Do people have the safety training their job requires, and is it up to date?
+why: Untrained people doing high-risk tasks is a direct path to serious injury, and many trainings are legal requirements.
+f: Training compliance = required trainings current / required trainings assigned x 100
+fx: Required trainings assigned = person-course combinations required by role | Current = completed and not expired
+v: c | Required trainings current | assignments | 4,680
+v: a | Required trainings assigned | assignments | 4,900 | 1-
+x: c / a * 100
+r: {r}% of required safety trainings are current.
+ex: Roles in a plant require 4,900 person-course trainings in total; 4,680 are complete and in date.
+int: Look at the gaps by task risk. A missing confined-space or isolation course matters more than a missing general refresher.
+q: Are people trained for the hazards in their work?
+rel: competency-compliance | safety-observations | training-hours-per-employee
+
+## risk-assessment-compliance
+n: Risk Assessment Compliance
+aka: JHA completion rate | Job safety analysis compliance
+fam: safelead
+cat: safety | risk
+sq: S
+unit: %
+ind: all
+def: The percentage of tasks that require a documented risk assessment (job hazard analysis, permit, take-5) for which one was completed to standard before work started.
+simple: Did people check the risks before starting the jobs that needed it?
+why: Most serious incidents happen during non-routine work. A completed, good-quality assessment is a key barrier.
+f: Compliance = assessments completed to standard / tasks requiring assessment x 100
+fx: Tasks requiring assessment = jobs in the period that the standard says need one | Completed to standard = done before work, signed, with hazards and controls listed
+v: c | Assessments completed to standard | assessments | 452
+v: t | Tasks requiring assessment | tasks | 480 | 1-
+x: c / t * 100
+r: {r}% of the tasks that needed a risk assessment had one done to standard.
+ex: Field audits sample 480 jobs that needed a job hazard analysis; 452 had one completed properly before work.
+int: Measure from field audits of quality, not from the count of forms in the system.
+q: Are risks assessed before high-risk work starts?
+rel: safety-audit-completion | critical-control-verification | high-potential-incidents
+
+## safety-audit-completion
+n: Safety Audit Completion Rate
+fam: safelead
+cat: safety | risk
+sq: S
+unit: %
+ind: all
+def: Scheduled safety audits and inspections completed in the period as a percentage of those scheduled.
+simple: Did we carry out the safety checks we planned?
+why: Audits and inspections find failing controls. A schedule that slips leaves those failures in place.
+f: Completion rate = audits completed / audits scheduled x 100
+fx: Audits completed = audits done and reported | Audits scheduled = audits planned for the period
+v: c | Audits completed | audits | 46
+v: s | Audits scheduled | audits | 50 | 1-
+x: c / s * 100
+r: {r}% of scheduled safety audits were completed.
+ex: A site schedules 50 safety audits and inspections for the quarter and completes 46.
+int: Completion is only the start: track findings and whether they are closed.
+q: Are we carrying out the safety audits we committed to?
+rel: corrective-action-closure-rate | risk-assessment-compliance | safety-observations
+
+## critical-control-verification
+n: Critical Control Verification Rate
+aka: Critical risk control checks
+fam: safelead
+cat: safety | risk
+sq: S
+unit: %
+ind: all
+def: The percentage of planned field checks on critical controls (the barriers that prevent fatal events, such as isolation, fall protection or crane exclusion zones) that found the control in place and working.
+simple: When we check the controls that keep people alive, are they working?
+why: Injury rates do not show whether fatal risks are controlled. Verifying critical controls in the field does.
+f: Verification rate = checks finding the control effective / checks completed x 100
+fx: Checks completed = field verifications done against a control checklist | Effective = all checklist items met
+v: e | Checks finding the control effective | checks | 188
+v: c | Checks completed | checks | 204 | 1-
+x: e / c * 100
+r: Critical controls were found working in {r}% of checks.
+ex: Supervisors complete 204 critical control checks in a month; 16 find a gap, such as a missing isolation lock.
+int: Every failed check needs immediate action. A 100% result every time may mean the checks are not searching hard.
+q: Are the controls that prevent fatalities actually in place?
+rel: high-potential-incidents | fatalities | risk-assessment-compliance
+
+## first-aid-rate
+n: First Aid Case Rate
+fam: safety
+cat: safety
+sq: S
+unit: cases per million hours
+ind: all
+def: The number of injuries treated with first aid only, per million hours worked.
+simple: How often people get minor injuries that only need first aid.
+why: Minor injuries are frequent and share causes with serious ones. They show where hazards cluster.
+f: First aid rate = first aid cases x 1,000,000 / total hours worked
+fx: First aid cases = injuries treated with first aid only | Total hours worked = hours in the period
+v: n | First aid cases | cases | 47
+v: h | Total hours worked | hours | 2,450,000 | 1-
+x: n * 1000000 / h
+r: There were {r} first aid cases per million hours.
+ex: The plant logs 47 first aid cases in its 2,450,000 hours.
+int: A sudden drop may mean under-reporting. Look at the locations and tasks, not only the rate.
+q: Where are the minor injuries happening?
+rel: trifr | near-miss-reporting-rate

@@ -1,0 +1,142 @@
+// Comparisons. k lists the metrics side by side; diff and sim are lists split by |.
+// Worked examples use invented figures and the page labels them as illustrative.
+
+## oee-ooe-teep
+n: OEE vs OOE vs TEEP
+k: oee | ooe | teep
+purpose: Three ways to measure the same productive time against a different clock, and why the answers differ.
+diff: OEE divides fully productive time by planned production time, so planned stops and idle shifts do not count against it. | OOE divides by operating time, the hours the operation is open and staffed, so breaks, meetings and planned maintenance inside those hours count as losses. | TEEP divides by calendar time, so unstaffed nights, weekends and holidays count as losses too. | For the same week, OEE is always the highest of the three and TEEP the lowest.
+sim: All three share the same numerator: fully productive time, or good units at ideal cycle time. | All three include availability, performance and quality losses on the running equipment. | None of them tells you which loss to fix first; that needs the loss breakdown behind the number.
+ex: A line has 168 calendar hours in a week. It is open and staffed for 120 hours, and after breaks and planned maintenance 110 hours are planned for production. Good units at ideal cycle time add up to 77 hours of fully productive time. OEE = 77 / 110 = 70.0%. OOE = 77 / 120 = 64.2%. TEEP = 77 / 168 = 45.8%. The 70% says the running equipment is losing 30% of its planned time; the 45.8% says there is still a lot of unused calendar time if demand ever needs it.
+use.oee: You want to improve the equipment during the time you have planned to run it.
+use.ooe: You want planned stops inside the shift, such as breaks and meetings, to show up as losses.
+use.teep: You are deciding whether to add shifts or buy capacity, and want to see unused calendar time.
+
+## mtbf-mttr
+n: MTBF vs MTTR
+k: mtbf | mttr
+purpose: How often something fails, against how long it takes to put right.
+diff: MTBF measures reliability: the average operating time between failures. Higher is better. | MTTR measures maintainability and response: the average time to restore after a failure. Lower is better. | MTBF is improved by removing failure causes; MTTR is improved by faster diagnosis, parts on hand and better access. | MTBF needs operating hours; MTTR needs repair durations with a clear start and end.
+sim: Both depend on the same agreed definition of a failure. | Both are averages that can hide a few very long or very short events, so look at the spread as well. | Together they give inherent availability: MTBF / (MTBF + MTTR).
+ex: A pump runs 600 hours in a quarter and fails 4 times. The four repairs take 10 hours in total. MTBF = 600 / 4 = 150 hours. MTTR = 10 / 4 = 2.5 hours. Inherent availability = 150 / (150 + 2.5) = 98.4%. Halving MTTR would lift that to 99.2%; doubling MTBF would lift it to 99.2% as well, but with half the number of failures, which also means fewer upsets downstream.
+use.mtbf: You are working on reliability: root causes, design changes and the maintenance strategy.
+use.mttr: You are working on how fast the team restores the asset: diagnosis, spares, permits and skills.
+
+## fpy-rty
+n: FPY vs RTY
+k: first-pass-yield | rolled-throughput-yield
+purpose: Yield at one step, against the chance a unit gets through every step without rework.
+diff: First pass yield is measured at one step or for the whole process, and counts units that pass the first time. | Rolled throughput yield multiplies the first pass yields of every step, so it shows how many units travel the whole route clean. | RTY is always at or below the lowest step FPY, and drops fast as steps are added. | A final yield taken after rework can look high while RTY shows the hidden factory of repairs.
+sim: Both count only units that passed without rework or repair. | Both are expressed as a percentage or a fraction. | Both need the same discipline in recording rework, or they will overstate quality.
+ex: A part goes through three steps with first pass yields of 95%, 90% and 98%. RTY = 0.95 x 0.90 x 0.98 = 0.838, or 83.8%. So about 16 of every 100 parts need at least one repair somewhere, even if the final inspection yield after rework reads 99%. The 90% step is where to start.
+use.first-pass-yield: You are managing a single step or comparing steps with each other.
+use.rolled-throughput-yield: You want one number for how clean the whole route runs, and where rework is hiding.
+
+## capacity-equipment-utilization
+n: Capacity Utilization vs Equipment Utilization
+k: capacity-utilization | equipment-utilization
+purpose: Output against what the plant could make, compared with time in use against time available.
+diff: Capacity utilization compares output with capacity, so it falls when the equipment runs slowly, not only when it stops. | Equipment utilization compares time in productive use with time available, so slow running does not lower it. | Capacity utilization is a planning and commercial measure; equipment utilization is mostly an asset and scheduling measure. | Each depends on its own base: the rated or demonstrated capacity, and the calendar or scheduled hours.
+sim: Both are percentages of a theoretical maximum. | Both can be raised by running more hours. | Both need the base stated, or comparisons between plants mean little.
+ex: In a 720-hour month a rolling mill is in productive use for 500 hours and rolls 18,000 tonnes. Its demonstrated rate is 40 tonnes per productive hour, so monthly capacity is 40 x 720 = 28,800 tonnes. Capacity utilization = 18,000 / 28,800 = 62.5%. Equipment utilization = 500 / 720 = 69.4%. The mill was in use 69% of the time but delivered only 62.5% of what it could, because it ran below its demonstrated rate while running.
+use.capacity-utilization: You are planning volume, pricing capacity or deciding on investment.
+use.equipment-utilization: You are looking at how many hours an asset is actually put to work.
+
+## throughput-production-rate
+n: Throughput vs Production Rate
+k: throughput | production-rate
+purpose: Good output over the whole period, against output per hour while running.
+diff: Throughput counts good units over the whole period, stopped time included. | Production rate counts all units produced, good or bad, per hour of run time only. | A machine can have a high production rate and low throughput if it stops often or makes scrap. | Throughput is what the customer and the plan see; production rate is a speed measure for the equipment.
+sim: Both are output per unit of time. | Both should be measured at the same point in the process to compare. | Both rise when the bottleneck runs faster.
+ex: In an 8-hour shift a line runs for 6 hours and makes 1,200 units, of which 60 are scrapped. Production rate = 1,200 / 6 = 200 units per run hour. Throughput = 1,140 / 8 = 142.5 good units per hour. The 57.5-unit gap comes from 2 hours of stops and 60 scrapped units.
+use.throughput: You are checking what the operation delivers against plan or demand.
+use.production-rate: You are checking running speed against the ideal or rated speed.
+
+## lead-cycle-takt
+n: Lead Time vs Cycle Time vs Takt Time
+k: lead-time | cycle-time | takt-time
+purpose: Three times that are often mixed up: how long an order takes, how often a unit comes off, and how often the customer needs one.
+diff: Takt time is set by demand: available time divided by customer demand. It is a target, not a measurement. | Cycle time is measured: how often a unit comes off a station or line. | Lead time is measured too: how long one unit or order takes from start to finish, waiting included. | Lead time is usually far longer than cycle time, because most of it is waiting in queues.
+sim: All three are expressed as time. | All three are tied to flow: cycle time has to be at or below takt, and lead time grows with the work waiting between steps. | All three need the same start and stop points agreed, or they will be argued over.
+ex: Customers need 460 units a day and the line has two 7.5-hour shifts, or 54,000 seconds. Takt time = 54,000 / 460 = 117 seconds. The slowest station has a cycle time of 110 seconds, so the line can keep up. There are 1,380 units in process and the line ships 460 a day, so lead time = 1,380 / 460 = 3 days. Each unit spends minutes being worked on and most of three days waiting.
+use.lead-time: You are answering how long a customer waits, or why orders take so long.
+use.cycle-time: You are checking whether a station or line can keep up with takt.
+use.takt-time: You are setting the pace a line has to run at to meet demand.
+
+## scrap-rework-reject
+n: Scrap Rate vs Rework Rate vs Reject Rate
+k: scrap-rate | rework-rate | internal-reject-rate | customer-reject-rate
+purpose: What happens to a unit that fails: rejected first, then either repaired or thrown away, and where the failure was found.
+diff: A reject is a unit that failed a check; it is the starting point for both rework and scrap. | Rework is a reject that was repaired and passed; it costs time and capacity but the material is saved. | Scrap is a reject that could not be saved; the material and all the work in it are lost, less any recovery value. | Internal rejects are found inside the plant; customer rejects are found after shipment, which costs far more and damages trust.
+sim: All four count failures, so all four are improved by the same root cause work. | All four need agreed definitions of what counts, or units get moved between categories to make a number look better. | All four feed cost of poor quality.
+ex: Of 10,000 units checked inside the plant, 300 fail. 220 of those are reworked and pass, and 80 are scrapped. Internal reject rate = 300 / 10,000 = 3.0%. Rework rate = 220 / 10,000 = 2.2%. Scrap rate = 80 / 10,000 = 0.8%. Of the 9,920 good units shipped, customers reject 5, a customer reject rate of 0.05%, or about 504 PPM.
+use.scrap-rate: You are tracking material loss and its cost.
+use.rework-rate: You are tracking the hidden factory: capacity used to fix work already done.
+use.internal-reject-rate: You are tracking how often the process fails its own checks.
+use.customer-reject-rate: You are tracking failures that escaped to the customer.
+
+## savings-avoidance
+n: Cost Savings vs Cost Avoidance
+k: cost-savings-realization | cost-avoidance
+purpose: Money that comes off the cost line, against cost that never arrived.
+diff: A cost saving lowers spend against a baseline and shows up in the accounts. | A cost avoidance prevents a cost that would have come, such as a price increase or a failure, and never shows as lower spend. | Savings can be confirmed by finance; avoidance has to rest on an agreed estimate of what would have happened. | Adding the two into one total overstates the effect on profit.
+sim: Both are real value to the business. | Both need a documented baseline and method agreed before the project starts. | Both should be reported with who confirmed them.
+ex: A combustion project is forecast to cut gas use on a furnace that spends $2.5 million a year by 4%, a saving of $100,000. After a year, finance confirms $85,000 against the baseline, so realization = 85,000 / 100,000 = 85%. Separately, a supplier asks for a 6% increase on a $500,000 contract and agrees to 2%. That avoids $500,000 x (6% - 2%) = $20,000, but spend still rises by $10,000, so it is reported as avoidance, not saving.
+use.cost-savings-realization: You need to show what reached the profit and loss statement.
+use.cost-avoidance: You need to show the value of preventing a cost that has not happened yet.
+
+## injury-rates
+n: TRIR vs DART vs LTIFR
+k: trir | dart-rate | ltifr
+purpose: Three injury rates with different case definitions and different multipliers, which are often compared by mistake.
+diff: TRIR counts all recordable cases; DART counts only cases with days away, restricted work or transfer; LTIFR counts only injuries that cost at least one shift. | TRIR and DART use 200,000 hours (100 full-time workers for a year); LTIFR uses 1,000,000 hours. | TRIR and DART follow OSHA recordkeeping rules; LTIFR definitions vary by company and country. | The same site will show a different number for each, so state the measure and its multiplier every time.
+sim: All three are lagging measures of harm. | All three divide by hours worked, so they need accurate hours, contractors included if the cases are. | None of them predicts a fatality well; serious-potential events need their own measure.
+ex: A site works 1,200,000 hours in a year. It has 14 recordable cases, of which 6 involve days away or restricted work, and 3 are lost time injuries. TRIR = 14 x 200,000 / 1,200,000 = 2.33. DART = 6 x 200,000 / 1,200,000 = 1.00. LTIFR = 3 x 1,000,000 / 1,200,000 = 2.50. LTIFR looks higher than DART only because of the bigger multiplier.
+use.trir: You report to a regulator or benchmark against published North American rates.
+use.dart-rate: You want to focus on the more serious recordable cases.
+use.ltifr: You report on a per-million-hours basis, as many international companies and steel associations do.
+
+## availability-types
+n: Availability vs Inherent Availability vs Operational Availability
+k: equipment-availability | inherent-availability | operational-availability
+purpose: Three availability figures that include more or less of the real delays.
+diff: Equipment availability, as used in OEE, is measured from recorded uptime against required time. | Inherent availability counts only repair time, so it shows what the design could achieve with perfect support. | Operational availability adds waiting for parts, people, permits and planned maintenance, so it shows what operations actually get. | The gap between inherent and operational availability is the support delay that maintenance management can remove.
+sim: All three are percentages of time the asset can run. | All three improve when failures fall. | All three need the same definition of downtime across shifts.
+ex: A compressor has an MTBF of 150 hours and an MTTR of 2.5 hours, so inherent availability = 150 / 152.5 = 98.4%. Counting planned maintenance and the wait for parts, mean time between maintenance is 120 hours and mean downtime is 6 hours, so operational availability = 120 / 126 = 95.2%. Over one week of 120 required hours it was down 9 hours, so recorded availability = 111 / 120 = 92.5%.
+use.equipment-availability: You are working inside OEE on a production line.
+use.inherent-availability: You are comparing designs or setting a reliability target.
+use.operational-availability: You want to see the cost of support delays such as parts and permits.
+
+## capability-indices
+n: Cp vs Cpk vs Pp vs Ppk
+k: process-capability-cp | process-capability-cpk | process-performance-pp | process-performance-ppk
+purpose: Capability indices that differ in two ways: whether they allow for an off-centre mean, and whether they use short-term or overall variation.
+diff: Cp and Pp compare the specification width with the spread only; they assume the process is centred. | Cpk and Ppk use the distance from the mean to the nearer limit, so they drop when the process drifts off centre. | Cp and Cpk use within-subgroup (short-term) sigma; Pp and Ppk use overall sigma, which includes shifts between subgroups. | A large gap between Cpk and Ppk means the process moves between subgroups and is not stable.
+sim: All four compare the voice of the process with the voice of the customer. | All four assume roughly normal data and a stable process for the numbers to mean what they say. | Higher is better for all four.
+ex: A shaft diameter has limits of 9.7 and 10.3 mm. The mean is 10.1 mm, within-subgroup sigma is 0.06 mm and overall sigma is 0.08 mm. Cp = 0.6 / (6 x 0.06) = 1.67. Cpk = (10.3 - 10.1) / (3 x 0.06) = 1.11. Pp = 0.6 / (6 x 0.08) = 1.25. Ppk = (10.3 - 10.1) / (3 x 0.08) = 0.83. Centring the process would do more than reducing spread.
+use.process-capability-cp: You want the potential of the process if it were centred.
+use.process-capability-cpk: You want the short-term capability of the process where it actually runs.
+use.process-performance-pp: You want the spread over a longer period, shifts included.
+use.process-performance-ppk: You want what customers actually received over the period.
+
+## delivery-measures
+n: OTD vs OTIF vs Perfect Order Rate
+k: on-time-delivery | otif | perfect-order-rate
+purpose: Delivery measures that add one condition at a time.
+diff: On-time delivery checks only the date. | OTIF also checks that the full quantity arrived. | Perfect order rate also checks condition and documents, so it is the strictest. | Each needs an agreed window for on time, such as the promised day or the requested day.
+sim: All three are shares of orders or lines. | All three are lagging measures seen by the customer. | All three get worse when any upstream step slips.
+ex: In a month 200 orders are delivered. 184 arrive on time, 172 arrive on time and complete, and 165 of those are also undamaged with correct documents. OTD = 184 / 200 = 92.0%. OTIF = 172 / 200 = 86.0%. Perfect order rate = 165 / 200 = 82.5%.
+use.on-time-delivery: You want a simple date measure, often by order line.
+use.otif: Customers count short shipments as failures, as many retailers and automotive customers do.
+use.perfect-order-rate: You want the whole customer experience of an order in one number.
+
+## emission-scopes
+n: Scope 1 vs Scope 2 vs Scope 3 Emissions
+k: scope-1-emissions | scope-2-emissions | scope-3-emissions
+purpose: Where greenhouse gas emissions sit in the value chain under the GHG Protocol.
+diff: Scope 1 is direct: fuel burned and process emissions from sources the company owns or controls. | Scope 2 is indirect from purchased electricity, steam, heat and cooling. | Scope 3 is everything else in the value chain, upstream and downstream, in 15 categories. | Scope 1 and 2 are usually measured from meters and invoices; Scope 3 relies heavily on estimates and emission factors.
+sim: All three are reported in tonnes of CO2 equivalent. | All three need the organizational boundary stated. | Reductions in one scope can move emissions into another, such as buying a part instead of making it.
+ex: A plant burns natural gas that emits 40,000 t CO2e, buys 60,000 MWh of electricity at an illustrative grid factor of 0.5 t CO2e per MWh (30,000 t), and estimates 250,000 t CO2e from purchased materials and transport. Scope 1 = 40,000 t, Scope 2 = 30,000 t, Scope 3 = 250,000 t. Most of the footprint sits outside the plant fence.
+use.scope-1-emissions: You are working on fuel, furnaces and process emissions you control.
+use.scope-2-emissions: You are working on electricity use or power purchasing.
+use.scope-3-emissions: You are working with suppliers, logistics or product design.

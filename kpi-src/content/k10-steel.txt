@@ -1,0 +1,985 @@
+// Steel process metrics. Worked examples are invented and use round numbers for clarity; real values depend on the plant, grade and route.
+@set fam: steelprocess
+@set ind: steel
+
+## scrap-charge-density
+n: Scrap Charge Density
+aka: Bucket density
+cat: process | productivity
+sq: D | C
+dir: higher
+unit: t per m3
+def: The mass of scrap loaded into a charging bucket divided by the bucket's volume.
+simple: How tightly packed the scrap is in the charging bucket.
+why: Light, bulky scrap needs more buckets per heat, and each extra charge opens the furnace roof and adds power-off time and heat loss.
+f: Charge density = scrap mass in bucket / bucket volume
+fx: Scrap mass = weighed load | Bucket volume = rated volume of the bucket
+v: m | Scrap mass in the bucket | tonnes | 72
+v: vol | Bucket volume | m3 | 110 | 0.01-
+x: m / vol
+r: The bucket was loaded at {r} t per cubic metre.
+ex: A charging bucket of 110 cubic metres is loaded with 72 tonnes of mixed scrap.
+int: Higher density usually means fewer charges per heat. The scrap mix and the yard's layering practice drive it.
+q: Is our scrap mix letting us charge each heat in as few buckets as possible?
+rel: tap-to-tap-time | power-on-time | scrap-inventory-days
+src: weigh | manual
+freq: Shift | Daily
+
+## scrap-inventory-days
+n: Scrap Inventory Days
+aka: Days of scrap supply
+cat: inventory | supplychain
+sq: D | C
+dir: range
+unit: days
+def: Tonnes of scrap on hand in the yard divided by average daily scrap consumption.
+simple: How many days the furnace could run on the scrap we have.
+why: Too little risks stopping the melt shop; too much ties up cash in a commodity whose price moves.
+f: Scrap inventory days = scrap on hand / average daily consumption
+fx: Scrap on hand = tonnes in the yard by grade | Average daily consumption = tonnes charged per day over a recent period
+v: s | Scrap on hand | tonnes | 54,000
+v: c | Average daily consumption | tonnes per day | 4,000 | 0.01-
+x: s / c
+r: The yard holds about {r} days of scrap.
+ex: A melt shop's yard holds 54,000 tonnes and charges about 4,000 tonnes a day.
+int: Track it by grade; a large total can hide a shortage of the low-residual grades a product needs.
+q: Do we have enough of the right scrap without tying up too much cash?
+rel: scrap-charge-density | inventory-turnover | days-inventory-outstanding
+src: erp | weigh
+owner: Raw materials or scrap yard manager
+dept: sc | ops | proc
+
+## coke-yield
+n: Coke Yield
+cat: process | quality
+sq: C
+dir: higher
+unit: %
+def: The mass of coke produced as a percentage of the mass of dry coal charged to the coke ovens.
+simple: How much coke we get from each tonne of coal.
+why: Coal is the main cost of coke making; the rest of the coal leaves as gas and by-products, which have value but less than coke.
+f: Coke yield = coke produced / dry coal charged x 100
+fx: Coke produced = coke pushed and screened | Dry coal charged = coal fed, corrected for moisture
+v: c | Coke produced | tonnes | 152,000
+v: k | Dry coal charged | tonnes | 200,000 | 0.01-
+x: c / k * 100
+r: The ovens produced {r}% of the coal charge as coke.
+ex: A coke plant charges 200,000 dry tonnes of coal in a month and produces 152,000 tonnes of coke.
+int: Coal blend volatile matter largely sets it. Changes in blend must be allowed for before judging the plant.
+q: Are we getting the expected coke from our coal?
+rel: coke-csr | coke-rate
+owner: Coke plant manager
+
+## coke-csr
+n: Coke Strength After Reaction
+ab: CSR
+cat: quality
+sq: Q
+dir: higher
+type: leading
+unit: % (test result)
+def: A laboratory index of how strong coke remains after it has reacted with carbon dioxide at high temperature, measured by tumbling the reacted coke and weighing the fraction that stays above a set size.
+simple: How well the coke will hold together inside the blast furnace.
+why: Weak coke breaks down in the furnace, blocks gas flow and raises the coke rate. CSR is one of the main coke quality measures blast furnace operators watch.
+f: CSR = mass of reacted coke retained above the set size after tumbling / mass of reacted coke x 100
+fx: Reacted coke = sample after the reaction step of the test | Retained above the set size = after the specified tumbling
+nocalc: A standardized laboratory test, such as ASTM D5341, produces the value. It is not calculated from production data.
+wex: A coke sample is reacted with CO2 under the test conditions, tumbled and screened. 63% of the reacted mass stays on the screen, so CSR is 63 for that sample. The plant tracks the daily average and the spread.
+req: Laboratory CSR results by sample | Coal blend and coking time for each sample
+int: Read it with the coke reactivity index (CRI) from the same test; low CSR usually comes with high CRI.
+q: Is our coke strong enough for stable furnace operation?
+rel: coke-rate | coke-yield | fuel-rate-bf
+src: lab
+viz: control
+owner: Coke plant manager with blast furnace process engineering
+
+## sinter-productivity
+n: Sinter Plant Productivity
+cat: productivity | capacity
+sq: D
+dir: higher
+unit: t per m2 per day
+def: Tonnes of sinter produced per day divided by the sintering grate area.
+simple: How much sinter each square metre of the machine makes in a day.
+why: It lets sinter machines of different sizes be compared, and it falls when the bed burns unevenly or the raw mix is poorly prepared.
+f: Sinter productivity = sinter produced per day / grate area
+fx: Sinter produced per day = product sinter after screening | Grate area = suction area of the strand
+v: s | Sinter produced per day | tonnes | 12,600
+v: a | Grate area | m2 | 400 | 0.01-
+x: s / a
+r: The machine produced {r} tonnes per square metre per day.
+ex: A sinter machine with a 400 square metre grate produces 12,600 tonnes of product sinter a day.
+int: Rising return fines usually lower it; look at the two together.
+q: Is the sinter plant producing to its capability?
+rel: sinter-return-fines | hot-metal-productivity
+owner: Sinter plant manager
+
+## sinter-return-fines
+n: Sinter Return Fines Ratio
+cat: quality | process
+sq: Q | C
+unit: %
+def: Undersize sinter screened out and returned to the mix, as a percentage of the total sinter cake leaving the machine.
+simple: How much of the sinter is too fine and has to go round again.
+why: Return fines use machine capacity and fuel twice. A rising ratio points to bed permeability, burn-through or mix problems.
+f: Return fines ratio = return fines / (product sinter + return fines) x 100
+fx: Return fines = undersize screened out | Product sinter = sinter sent to the blast furnace
+v: rf | Return fines | tonnes | 4,200
+v: ps | Product sinter | tonnes | 12,600
+x: rf / (ps + rf) * 100
+r: {r}% of the sinter cake came back as return fines.
+ex: The machine above returns 4,200 tonnes of fines a day while producing 12,600 tonnes of product.
+int: A stable ratio within the plant's normal band is what matters; spikes need same-day investigation.
+q: How much sinter are we making twice?
+rel: sinter-productivity | yield
+owner: Sinter plant manager
+
+## pellet-compression-strength
+n: Pellet Cold Compression Strength
+cat: quality
+sq: Q
+dir: higher
+type: leading
+unit: daN per pellet (test result)
+def: The average force needed to crush individual fired iron ore pellets in a compression test, reported per pellet.
+simple: How hard the pellets are, so they survive handling and the furnace.
+why: Weak pellets break into fines during shipping and in the furnace, which hurts gas flow and productivity.
+f: Compression strength = average crushing force over the pellets tested
+fx: Crushing force = force at which a single pellet breaks in the test press
+nocalc: The value is the average of a laboratory test on a sample of pellets, done to a standard method.
+wex: A sample of 60 fired pellets is crushed one at a time; the forces average 260 daN per pellet and 4 pellets break below the plant's lower limit. The shift reports the average and the share below the limit.
+req: Laboratory crushing results for each sample | Pellet size distribution of the sample
+int: Report the share of weak pellets as well as the average; a few weak ones cause the fines.
+q: Will our pellets survive the trip to and through the furnace?
+rel: hot-metal-productivity | fuel-rate-bf
+src: lab
+viz: control
+owner: Pellet plant manager
+
+## hot-metal-productivity
+n: Blast Furnace Productivity
+aka: Hot metal productivity
+cat: productivity | capacity
+sq: D
+dir: higher
+unit: t per m3 per day
+def: Tonnes of hot metal produced per day divided by the furnace's working (or inner) volume.
+simple: How much iron each cubic metre of furnace makes in a day.
+why: It compares furnaces of different sizes and shows the effect of burden quality, blast conditions and fuel injection.
+f: Productivity = hot metal per day / working volume
+fx: Hot metal per day = tonnes tapped per day | Working volume = the stated furnace volume (working or inner; say which)
+v: hm | Hot metal per day | tonnes | 10,000
+v: vol | Working volume | m3 | 4,200 | 0.01-
+x: hm / vol
+r: The furnace produced {r} tonnes per cubic metre of working volume per day.
+ex: A blast furnace with 4,200 cubic metres of working volume taps 10,000 tonnes of hot metal a day.
+int: Working and inner volume differ, so state the basis before comparing furnaces.
+q: Is the blast furnace producing to its capability?
+rel: coke-rate | fuel-rate-bf | pci-rate | equipment-availability
+owner: Blast furnace manager
+
+## coke-rate
+n: Coke Rate
+cat: process | cost | energy
+sq: C | E
+unit: kg per tonne of hot metal
+def: The mass of coke charged to the blast furnace per tonne of hot metal produced.
+simple: How much coke it takes to make a tonne of iron.
+why: Coke is the furnace's largest cost and main source of CO2. Lowering it, often by injecting coal, cuts both.
+f: Coke rate = coke charged (kg) / hot metal produced (t)
+fx: Coke charged = dry coke fed to the furnace | Hot metal produced = tonnes tapped
+v: c | Coke charged | kg | 3,500,000
+v: hm | Hot metal produced | tonnes | 10,000 | 0.01-
+x: c / hm
+r: The furnace used {r} kg of coke per tonne of hot metal.
+ex: In a day the furnace above is charged with 3,500 tonnes of dry coke.
+int: Read with the injection rate; coke and coal partly replace each other, so the fuel rate is the fairer efficiency measure.
+q: How much coke does each tonne of iron cost us?
+rel: fuel-rate-bf | pci-rate | coke-csr | co2-per-tonne
+owner: Blast furnace manager
+app.steel: An integrated-route measure only; EAF plants have no blast furnace.
+
+## pci-rate
+n: Pulverized Coal Injection Rate
+ab: PCI rate
+cat: process | cost
+sq: C
+dir: context
+unit: kg per tonne of hot metal
+def: The mass of pulverized coal injected through the tuyeres per tonne of hot metal.
+simple: How much coal we blow into the furnace for each tonne of iron.
+why: Injected coal replaces part of the more expensive coke. The rate the furnace can take depends on coke quality, oxygen enrichment and burden.
+f: PCI rate = coal injected (kg) / hot metal produced (t)
+fx: Coal injected = dry pulverized coal through the tuyeres | Hot metal produced = tonnes tapped
+v: c | Coal injected | kg | 1,600,000
+v: hm | Hot metal produced | tonnes | 10,000 | 0.01-
+x: c / hm
+r: The furnace took {r} kg of injected coal per tonne of hot metal.
+ex: The furnace above injects 1,600 tonnes of pulverized coal in a day.
+int: Higher is good only while the furnace stays stable and the coke saved is worth more than the coal used.
+q: How much coke are we replacing with cheaper injected coal?
+rel: coke-rate | fuel-rate-bf
+owner: Blast furnace manager
+
+## fuel-rate-bf
+n: Blast Furnace Fuel Rate
+aka: Reductant rate
+cat: process | energy | cost
+sq: C | E
+unit: kg per tonne of hot metal
+def: The total carbon-bearing fuel (coke plus injected coal and other injectants) charged per tonne of hot metal.
+simple: All the fuel it takes to make a tonne of iron, coke and coal together.
+why: It is the overall efficiency measure of the furnace and a main driver of its CO2 emissions.
+f: Fuel rate = coke rate + PCI rate + other injectant rate
+fx: Coke rate = kg coke per tonne of hot metal | PCI rate = kg injected coal per tonne | Other injectants = natural gas, oil or plastics, as kg per tonne
+v: c | Coke rate | kg per tHM | 350
+v: p | PCI rate | kg per tHM | 160
+v: o | Other injectants | kg per tHM | 0
+x: c + p + o
+r: The total fuel rate was {r} kg per tonne of hot metal.
+ex: The furnace above runs at 350 kg of coke and 160 kg of coal per tonne, with no other injectants.
+int: Lower is better at stable operation. Burden quality and blast temperature move it more than day-to-day practice.
+q: How efficiently does the furnace turn fuel into iron?
+rel: coke-rate | pci-rate | co2-per-tonne | energy-per-tonne
+owner: Blast furnace manager
+
+## slag-rate
+n: Slag Rate
+aka: Slag volume
+cat: process | cost | environment
+sq: C | E
+unit: kg per tonne
+def: The mass of slag produced per tonne of hot metal (blast furnace) or per tonne of liquid steel (steelmaking).
+simple: How much slag we make for each tonne of metal.
+why: Slag takes energy to melt and carries iron loss; more slag means more fuel and lower yield. Most slag is sold or reused.
+f: Slag rate = slag produced (kg) / metal produced (t)
+fx: Slag produced = weighed or calculated slag mass | Metal produced = hot metal or liquid steel tonnes
+v: s | Slag produced | kg | 2,800,000
+v: m | Metal produced | tonnes | 10,000 | 0.01-
+x: s / m
+r: The process made {r} kg of slag per tonne of metal.
+ex: The blast furnace above makes 2,800 tonnes of slag in a day.
+int: Burden chemistry largely sets it; a rising trend with the same burden needs a look at practice.
+q: How much slag do we make, and what does it cost us?
+rel: fuel-rate-bf | metallic-yield | waste-recycling-rate
+owner: Ironmaking or steelmaking manager
+
+## dri-metallization
+n: DRI Metallization
+cat: quality | process
+sq: Q
+dir: higher
+unit: %
+def: Metallic iron in direct reduced iron as a percentage of its total iron content.
+simple: How much of the iron in the DRI has been fully reduced to metal.
+why: Unreduced iron oxide must be reduced in the furnace, using energy and carbon. Metallization is the main quality measure of DRI.
+f: Metallization = metallic Fe / total Fe x 100
+fx: Metallic Fe = iron present as metal, by chemical analysis | Total Fe = all iron in the sample
+v: mf | Metallic Fe | % of sample | 86.2
+v: tf | Total Fe | % of sample | 92.4 | 0.01-
+x: mf / tf * 100
+r: The DRI was {r}% metallized.
+ex: A DRI sample assays 92.4% total iron and 86.2% metallic iron.
+int: Higher metallization lowers EAF energy and raises yield. Carbon content is reported alongside.
+q: Is our DRI reduced enough to melt efficiently?
+rel: metallic-yield | electrical-energy-eaf
+src: lab
+owner: DRI plant manager
+
+## tap-to-tap-time
+n: Tap-to-Tap Time
+cat: productivity | process
+sq: D | C
+unit: minutes
+def: The average elapsed time from one tap of a steelmaking furnace to the next, covering charging, melting, refining, tapping and any delays.
+simple: How long one heat takes, from one tap to the next.
+why: It sets how many heats the melt shop can make. A few minutes saved per heat add up to many extra heats a year.
+f: Tap-to-tap time = total time between taps / number of heats
+fx: Total time between taps = time from the first tap to the last in the period, less any planned shutdown | Number of heats = heats tapped after the first
+v: t | Total time between taps | minutes | 1,380
+v: n | Number of heats | heats | 24 | 1-
+x: t / n
+r: The furnace averaged {r} minutes from tap to tap.
+ex: An EAF taps 24 heats in a day with 1,380 minutes of operating time between taps.
+int: Split it into power-on time and power-off time. Power-off time (charging, delays, tapping, repairs) is often where the gains are.
+q: How quickly does the furnace turn out heats?
+rel: power-on-time | heat-size | heats-per-day | ladle-turnaround-time
+app.steel: Used for both EAF and BOF; BOF heats are usually much shorter, so compare like with like.
+
+## power-on-time
+n: Power-On Time
+aka: Arc-on time
+cat: productivity | energy
+sq: D | E
+unit: minutes per heat
+def: The average time per heat that an electric arc furnace has its arc on and is melting or refining.
+simple: How long the furnace is actually melting in each heat.
+why: Power-on time depends on transformer power, scrap mix and chemical energy. The gap to tap-to-tap time is the power-off time, which is lost melting time.
+f: Power-on time = total arc-on minutes / number of heats
+fx: Total arc-on minutes = from the furnace control system | Number of heats = heats in the period
+v: p | Total arc-on minutes | minutes | 984
+v: n | Number of heats | heats | 24 | 1-
+x: p / n
+r: The arc was on for {r} minutes per heat.
+ex: The same 24 heats had 984 minutes of arc-on time in total.
+int: Read as a share of tap-to-tap time. A low share means delays and charging dominate.
+q: How much of each heat is spent actually melting?
+rel: tap-to-tap-time | electrical-energy-eaf | electrode-consumption
+app.steel: EAF only.
+
+## electrical-energy-eaf
+n: EAF Electrical Energy per Tonne
+aka: Electrical energy consumption (EAF)
+fam: energy
+cat: energy | cost
+sq: E | C
+unit: kWh per tonne of liquid steel
+def: Electrical energy delivered to an electric arc furnace divided by the tonnes of liquid steel tapped.
+simple: How much electricity it takes to melt a tonne of steel.
+why: Electricity is the EAF's largest variable cost after scrap. The figure responds to chemical energy, scrap preheating, slag practice and delays.
+f: Electrical energy per tonne = electrical energy (MWh) x 1,000 / liquid steel tapped (t)
+fx: Electrical energy = metered at the furnace transformer | Liquid steel tapped = tonnes tapped in the period
+v: e | Electrical energy | MWh | 1,440
+v: t | Liquid steel tapped | tonnes | 3,600 | 0.01-
+x: e * 1000 / t
+r: The furnace used {r} kWh per tonne of liquid steel.
+ex: The 24 heats above, averaging 150 tonnes each, used 1,440 MWh.
+int: Compare at similar charge mix; DRI and hot metal in the charge change the figure a lot.
+q: How much electricity does each tonne of steel take?
+rel: power-on-time | energy-per-tonne | electrode-consumption | oxygen-consumption
+app.steel: EAF route only.
+
+## electrode-consumption
+n: Electrode Consumption
+cat: cost | process
+sq: C
+dir: lower
+unit: kg per tonne of liquid steel
+def: The mass of graphite electrode consumed (by tip burn-off, side oxidation and breakage) per tonne of liquid steel tapped.
+simple: How much electrode we burn up for each tonne of steel.
+why: Graphite electrodes are a large consumable cost in EAF steelmaking, and breakages also cause delays.
+f: Electrode consumption = electrode consumed (kg) / liquid steel tapped (t)
+fx: Electrode consumed = mass of electrode added to the columns, adjusted for stock | Liquid steel tapped = tonnes in the same period
+v: e | Electrode consumed | kg | 5,760
+v: t | Liquid steel tapped | tonnes | 3,600 | 0.01-
+x: e / t
+r: The furnace consumed {r} kg of electrode per tonne.
+ex: The 24 heats above used 5,760 kg of electrode.
+int: Separate breakages from normal consumption; they have different causes.
+q: How much are we spending on electrodes per tonne?
+rel: power-on-time | electrical-energy-eaf
+app.steel: EAF and ladle furnace.
+
+## oxygen-consumption
+n: Oxygen Consumption
+cat: process | cost | energy
+sq: C
+dir: context
+unit: Nm3 per tonne of liquid steel
+def: Volume of oxygen injected or lanced into a steelmaking furnace per tonne of liquid steel tapped.
+simple: How much oxygen we blow for each tonne of steel.
+why: Oxygen supplies chemical energy and removes carbon. Too little lengthens the heat; too much oxidizes iron into the slag and lowers yield.
+f: Oxygen consumption = oxygen used (Nm3) / liquid steel tapped (t)
+fx: Oxygen used = metered at standard conditions | Liquid steel tapped = tonnes in the period
+v: o | Oxygen used | Nm3 | 126,000
+v: t | Liquid steel tapped | tonnes | 3,600 | 0.01-
+x: o / t
+r: The furnace used {r} Nm3 of oxygen per tonne.
+ex: The 24 heats above used 126,000 normal cubic metres of oxygen.
+int: Optimize with electrical energy and yield; it is not a figure to minimize on its own.
+q: Are we using oxygen to the right level for energy and yield?
+rel: electrical-energy-eaf | metallic-yield | tap-to-tap-time
+app.steel: Both routes. In a BOF, oxygen is the main refining agent and the rate per tonne is higher.
+
+## metallic-yield
+n: Metallic Yield
+aka: Liquid steel yield | Scrap-to-liquid-steel ratio (its inverse)
+fam: yield
+cat: quality | cost | process
+sq: C | Q
+unit: %
+def: Tonnes of liquid steel tapped as a percentage of the metallic charge (scrap, DRI, pig iron and hot metal) fed to the furnace.
+simple: Of the metal we charged, how much came out as liquid steel?
+why: The metallic charge is the largest cost in steelmaking. Each point of yield lost is metal paid for and sent to the slag or fume.
+f: Metallic yield = liquid steel tapped / metallic charge x 100
+fx: Liquid steel tapped = tonnes tapped | Metallic charge = tonnes of scrap, DRI, pig iron and hot metal charged
+v: ls | Liquid steel tapped | tonnes | 3,600
+v: mc | Metallic charge | tonnes | 3,960 | 0.01-
+x: ls / mc * 100
+r: {r}% of the metallic charge came out as liquid steel.
+ex: The 24 heats above charged 3,960 tonnes of scrap and pig iron to tap 3,600 tonnes.
+int: Scrap cleanliness, oxidation in the slag and accuracy of scale weights all move it.
+q: How much of the metal we buy ends up as liquid steel?
+rel: yield | metallurgical-yield | oxygen-consumption | slag-rate
+alt: Many plants report the scrap-to-liquid-steel ratio instead: metallic charge divided by liquid steel (1.10 in this example). It is the same information inverted, so this dictionary keeps one record.
+
+## heat-size
+n: Heat Size
+aka: Tap weight
+cat: productivity | capacity
+sq: D
+dir: context
+unit: tonnes per heat
+def: The average tonnes of liquid steel tapped per heat.
+simple: How much steel each heat makes.
+why: Together with tap-to-tap time it sets melt shop capacity, and it must match ladle and caster capacity downstream.
+f: Heat size = liquid steel tapped / number of heats
+fx: Liquid steel tapped = tonnes tapped in the period | Number of heats = heats tapped
+v: t | Liquid steel tapped | tonnes | 3,600
+v: n | Number of heats | heats | 24 | 1-
+x: t / n
+r: Heats averaged {r} tonnes.
+ex: The furnace above tapped 3,600 tonnes in 24 heats.
+int: Hold it steady close to ladle capacity; under-sized heats waste capacity and over-sized ones risk ladle problems.
+q: Are our heats at the size the plant is designed for?
+rel: tap-to-tap-time | heats-per-day | casting-yield
+
+## heats-per-day
+n: Heats per Day
+cat: productivity | capacity
+sq: D
+dir: higher
+unit: heats per day
+def: The number of heats tapped by a furnace or melt shop per operating day.
+simple: How many heats we make in a day.
+why: It is the everyday output measure of a melt shop and the first figure checked against the caster's needs.
+f: Heats per day = heats tapped / operating days
+fx: Heats tapped = heats in the period | Operating days = days the melt shop was scheduled to operate
+v: h | Heats tapped | heats | 690
+v: d | Operating days | days | 30 | 0.01-
+x: h / d
+r: The melt shop averaged {r} heats a day.
+ex: A melt shop taps 690 heats in a 30-day month.
+int: Track it with heat size; tonnes per day is the product of the two.
+q: Is the melt shop keeping pace with the plan and the caster?
+rel: tap-to-tap-time | heat-size | sequence-length
+
+## alloy-consumption
+n: Alloy Consumption
+aka: Ferroalloy consumption
+cat: cost | quality
+sq: C | Q
+unit: kg per tonne of liquid steel
+def: The mass of ferroalloys and alloying additions used per tonne of liquid steel, often split by alloy.
+simple: How much alloy we add to each tonne of steel.
+why: Alloys are expensive. Using more than the chemistry needs, because of poor recovery or overshooting the aim, wastes money.
+f: Alloy consumption = alloy added (kg) / liquid steel (t)
+fx: Alloy added = mass of each ferroalloy charged | Liquid steel = tonnes treated
+v: a | Alloy added | kg | 43,200
+v: t | Liquid steel | tonnes | 3,600 | 0.01-
+x: a / t
+r: The heats used {r} kg of alloy per tonne.
+ex: The 24 heats above used 43,200 kg of silicomanganese and ferrosilicon together.
+int: Compare with the theoretical requirement for the grades made. The gap is alloy lost to slag or to overshooting.
+q: Are we using more alloy than the chemistry requires?
+rel: ladle-chemistry-hit-rate | metallic-yield
+owner: Steelmaking or ladle metallurgy manager
+
+## refractory-consumption
+n: Refractory Consumption
+cat: cost | maintenance
+sq: C
+dir: lower
+unit: kg per tonne of liquid steel
+def: Mass of refractory materials (bricks, castables and gunning mixes) used per tonne of liquid steel.
+simple: How much furnace and ladle lining we wear out for each tonne of steel.
+why: Refractories are a significant consumable cost and their condition decides when vessels must come out of service.
+f: Refractory consumption = refractory used (kg) / liquid steel (t)
+fx: Refractory used = mass installed or gunned in the period | Liquid steel = tonnes produced
+v: r | Refractory used | kg | 10,800
+v: t | Liquid steel | tonnes | 3,600 | 0.01-
+x: r / t
+r: The shop used {r} kg of refractory per tonne.
+ex: The melt shop uses 10,800 kg of refractory for the 3,600 tonnes above.
+int: Slag chemistry, temperature and practice drive wear. Track it with lining life.
+q: How much lining do we use up for each tonne?
+rel: refractory-lining-life | tundish-life | maintenance-cost-per-tonne
+dept: ops | maint
+owner: Steelmaking manager with refractory engineering
+
+## refractory-lining-life
+n: Refractory Lining Life
+aka: Campaign life | Vessel life | Ladle life
+cat: maintenance | asset | cost
+sq: C | D
+dir: higher
+unit: heats per lining
+def: The number of heats a furnace, converter or ladle lining lasts before it must be relined.
+simple: How many heats a lining survives.
+why: Longer lining life cuts refractory cost and time out of service for relining.
+f: Lining life = heats completed / linings worn out
+fx: Heats completed = heats on the linings that were retired in the period | Linings worn out = linings retired
+v: h | Heats completed on retired linings | heats | 1,320
+v: l | Linings retired | linings | 12 | 1-
+x: h / l
+r: Linings lasted {r} heats on average.
+ex: A shop retires 12 ladle linings in a quarter after 1,320 heats between them.
+int: Longer is better only while it stays safe; a breakout of liquid steel is the risk to avoid.
+q: How long do our linings last?
+rel: refractory-consumption | tundish-life | ladle-turnaround-time
+dept: ops | maint
+
+## hot-metal-ratio
+n: Hot Metal Ratio
+cat: process
+sq: C
+dir: context
+unit: %
+def: Liquid hot metal as a percentage of the total metallic charge to a basic oxygen furnace, the rest being scrap and other solids.
+simple: How much of the converter charge is liquid iron, versus scrap.
+why: It sets the heat balance and cost of each heat. More scrap lowers CO2 and cost when scrap is cheap, but needs energy to melt.
+f: Hot metal ratio = hot metal charged / total metallic charge x 100
+fx: Hot metal charged = tonnes of liquid iron | Total metallic charge = hot metal plus scrap and other metallics
+v: hm | Hot metal charged | tonnes | 270
+v: tm | Total metallic charge | tonnes | 330 | 0.01-
+x: hm / tm * 100
+r: Hot metal made up {r}% of the charge.
+ex: A converter heat is charged with 270 tonnes of hot metal and 60 tonnes of scrap.
+int: Set by economics and the heat balance; the aim is consistency at the planned level.
+q: Are we charging the planned balance of iron and scrap?
+rel: end-point-hit-rate | oxygen-consumption | co2-per-tonne
+app.steel: Integrated route (BOF) only.
+
+## end-point-hit-rate
+n: End-Point Hit Rate
+aka: Turndown hit rate | Blow end-point accuracy
+cat: quality | process
+sq: Q | D
+dir: higher
+unit: %
+def: The percentage of converter heats where carbon and temperature at the end of the oxygen blow are both within the aim range at the first turndown.
+simple: How often the converter heat is right first time at the end of the blow.
+why: A miss means a reblow or cooling, which adds time, oxidizes iron and wears the lining.
+f: Hit rate = heats within aim at first turndown / heats blown x 100
+fx: Within aim = carbon and temperature both inside the target window | Heats blown = all heats in the period
+v: h | Heats within aim at first turndown | heats | 1,284
+v: n | Heats blown | heats | 1,500 | 1-
+x: h / n * 100
+r: {r}% of heats hit both carbon and temperature at first turndown.
+ex: A shop blows 1,500 converter heats in a month and 1,284 are on target at first turndown.
+int: Usually improved by better charge data and process models. Track carbon and temperature misses separately.
+q: Are our heats right first time at the end of the blow?
+rel: hot-metal-ratio | tap-to-tap-time | refractory-lining-life
+app.steel: BOF only.
+
+## ladle-chemistry-hit-rate
+n: Ladle Chemistry First-Hit Rate
+cat: quality | process
+sq: Q | C
+dir: higher
+unit: %
+def: The percentage of heats whose chemistry is within the grade's aim range at the first sample after alloying in the ladle furnace or secondary metallurgy station.
+simple: How often the steel chemistry is right at the first check after alloying.
+why: Misses add trim additions, extra treatment time and alloy cost, and can delay the caster.
+f: First-hit rate = heats within aim at first sample / heats treated x 100
+fx: Within aim = all controlled elements inside the target range | Heats treated = heats through the station
+v: h | Heats within aim at first sample | heats | 610
+v: n | Heats treated | heats | 690 | 1-
+x: h / n * 100
+r: {r}% of heats were on chemistry at the first sample.
+ex: 690 heats go through the ladle furnace in a month; 610 are within aim on the first sample.
+int: Alloy recovery, slag carryover and sample timing drive misses.
+q: Are we hitting chemistry first time at the ladle?
+rel: alloy-consumption | ladle-turnaround-time
+app.steel: Both routes.
+
+## ladle-turnaround-time
+n: Ladle Turnaround Time
+aka: Ladle cycle time
+cat: process | productivity
+sq: D | E
+dir: lower
+unit: minutes
+def: The average time for a steel ladle to complete one cycle from tapping, through treatment and casting, emptying and preparation, back to the furnace for the next tap.
+simple: How long a ladle takes to go round once.
+why: A shorter cycle means a hotter ladle at tap, so less heat loss and lower tapping temperatures, and fewer ladles needed in circulation.
+f: Ladle turnaround = total ladle cycle time / number of ladle cycles
+fx: Total ladle cycle time = sum of tap-to-next-tap times for each ladle | Number of ladle cycles = cycles completed
+v: t | Total ladle cycle time | minutes | 4,320
+v: n | Number of ladle cycles | cycles | 24 | 1-
+x: t / n
+r: Ladles took {r} minutes on average to go round.
+ex: Ladles complete 24 cycles in a day with 4,320 minutes of cycle time between them.
+int: Look at where ladles wait: at the preparation area, the caster or the furnace.
+q: Are ladles moving through the shop without waiting?
+rel: tap-to-tap-time | refractory-lining-life | casting-speed
+app.steel: Both routes.
+
+## casting-speed
+n: Casting Speed
+cat: productivity | process
+sq: D | Q
+dir: context
+unit: m per minute
+def: The speed at which the solidifying strand is withdrawn from the mould of a continuous caster.
+simple: How fast the steel moves out of the caster mould.
+why: Speed and section size set caster throughput. Running too fast risks breakouts and internal defects; too slow loses output.
+f: Casting speed = strand length cast / casting time
+fx: Strand length cast = metres of strand produced | Casting time = minutes the strand was casting
+v: l | Strand length cast | m | 1,350
+v: t | Casting time | minutes | 900 | 0.01-
+x: l / t
+r: The strand cast at {r} metres a minute on average.
+ex: A slab strand casts 1,350 metres in 900 minutes of casting.
+int: Compare with the speed allowed for the grade and section. Speed reductions for delays show up here.
+q: Is the caster running at the speed the grade allows?
+rel: casting-yield | breakout-frequency | sequence-length | throughput
+app.steel: Both routes.
+
+## casting-yield
+n: Casting Yield
+aka: Caster yield
+fam: yield
+cat: quality | cost | process
+sq: Q | C
+unit: %
+def: Tonnes of good cast product (slabs, blooms or billets) as a percentage of liquid steel delivered to the caster.
+simple: Of the liquid steel we bring to the caster, how much becomes good cast product?
+why: Losses at the caster (ladle skulls, tundish remainders, crop ends, rejects) are paid for at full liquid steel cost.
+f: Casting yield = good cast tonnes / liquid steel to caster x 100
+fx: Good cast tonnes = accepted slabs, blooms or billets | Liquid steel to caster = tonnes delivered in ladles
+v: c | Good cast tonnes | tonnes | 3,500
+v: l | Liquid steel to caster | tonnes | 3,600 | 0.01-
+x: c / l * 100
+r: {r}% of the liquid steel became good cast product.
+ex: The caster receives 3,600 tonnes of liquid steel in a day and produces 3,500 tonnes of good slabs.
+int: Longer sequences raise it because start-up and end losses are spread over more heats.
+q: How much liquid steel do we lose at the caster?
+rel: sequence-length | tundish-life | metallurgical-yield | metallic-yield
+app.steel: Both routes.
+
+## sequence-length
+n: Sequence Length
+aka: Heats per sequence | Cast length
+cat: productivity | cost
+sq: D | C
+dir: higher
+unit: heats per sequence
+def: The average number of heats cast without stopping the caster (from one start-up to the next shutdown) in a period.
+simple: How many heats we cast in a row before restarting the caster.
+why: Each restart costs time, yield and consumables. Longer sequences mean better caster utilization and yield.
+f: Sequence length = heats cast / sequences
+fx: Heats cast = heats in the period | Sequences = caster start-ups in the period
+v: h | Heats cast | heats | 96
+v: s | Sequences | sequences | 8 | 1-
+x: h / s
+r: Sequences averaged {r} heats.
+ex: A caster casts 96 heats in a week in 8 sequences.
+int: Grade changes, tundish life and melt shop supply limit it. Plan the grade sequence to keep compatible grades together.
+q: How long can we keep the caster running between restarts?
+rel: tundish-life | casting-yield | breakout-frequency | heats-per-day
+app.steel: Both routes.
+
+## tundish-life
+n: Tundish Life
+cat: maintenance | cost
+sq: C | D
+dir: higher
+unit: heats per tundish
+def: The average number of heats cast through one tundish before it is changed.
+simple: How many heats one tundish lasts.
+why: Tundish changes interrupt or slow the caster and use refractory. Longer life supports longer sequences.
+f: Tundish life = heats cast / tundishes used
+fx: Heats cast = heats in the period | Tundishes used = tundishes put in service
+v: h | Heats cast | heats | 96
+v: t | Tundishes used | tundishes | 10 | 1-
+x: h / t
+r: Each tundish lasted {r} heats on average.
+ex: The caster above uses 10 tundishes for its 96 heats.
+int: A flying tundish change can keep a sequence going, so tundish life can be shorter than sequence length.
+q: How long do our tundishes last?
+rel: sequence-length | refractory-lining-life | casting-yield
+dept: ops | maint
+app.steel: Both routes.
+
+## breakout-frequency
+n: Breakout Frequency
+cat: safety | reliability | quality
+sq: S | D | C
+unit: breakouts per 1,000 heats
+def: The number of strand breakouts (liquid steel escaping through a ruptured shell below the mould) per 1,000 heats cast.
+simple: How often molten steel breaks through the shell under the mould.
+why: A breakout is a serious safety hazard and causes long downtime and equipment damage. Breakout prediction systems are fitted to prevent them.
+f: Breakout frequency = breakouts / heats cast x 1,000
+fx: Breakouts = events where liquid steel escaped the strand | Heats cast = heats in the period
+v: b | Breakouts | events | 1
+v: h | Heats cast | heats | 2,880 | 1-
+x: b / h * 1000
+r: The caster had {r} breakouts per 1,000 heats.
+ex: A caster has one breakout in a year of 2,880 heats.
+int: Count prevented breakouts (alarms acted on) as well; they show how often the system was at risk.
+q: How often does the caster lose containment of liquid steel?
+rel: casting-speed | sequence-length | high-potential-incidents | unplanned-downtime
+app.steel: Both routes.
+
+## metallurgical-yield
+n: Metallurgical Yield
+aka: Liquid-to-shipped yield | Route yield
+fam: yield
+cat: quality | cost
+sq: Q | C
+unit: %
+def: Tonnes of prime finished product as a percentage of the liquid steel produced to make it, across casting, rolling and finishing.
+simple: Of the liquid steel we make, how much ends up as product we can sell as prime?
+why: It shows the total loss from liquid steel to saleable product, so each area's losses can be ranked against one base.
+f: Metallurgical yield = prime finished tonnes / liquid steel tonnes x 100
+fx: Prime finished tonnes = product shipped or ready to ship as first grade | Liquid steel tonnes = liquid steel that fed that product
+v: p | Prime finished tonnes | tonnes | 3,240
+v: l | Liquid steel tonnes | tonnes | 3,600 | 0.01-
+x: p / l * 100
+r: {r}% of the liquid steel became prime product.
+ex: The 3,600 tonnes of liquid steel above become 3,500 tonnes cast and 3,240 tonnes of prime pipe.
+int: It is the product of the casting, rolling and finishing yields. Track each step to see where the losses are.
+q: How much of our liquid steel do we actually sell as prime product?
+rel: casting-yield | rolling-yield | metallic-yield | yield
+alt: In mining and mineral processing, "metallurgical recovery" means the share of a metal in the ore that the plant recovers; see mill recovery. The two are different measures.
+app.steel: Both routes.
+
+## material-efficiency-steel
+n: Material Efficiency (Steel)
+cat: sustain | environment | quality
+sq: E | C
+dir: higher
+unit: %
+def: Crude steel plus co-products (such as slag and dust that are sold or reused) as a percentage of all solid output, where the rest is waste sent to landfill or incineration. This is the worldsteel sustainability indicator.
+simple: How much of everything solid leaving the plant is product or useful by-product, rather than waste.
+why: It shows progress toward zero waste and is reported in a common way by steel companies to worldsteel.
+f: Material efficiency = (crude steel + co-products) / (crude steel + co-products + waste to landfill or incineration) x 100
+fx: Crude steel = steel produced | Co-products = by-products reused or sold | Waste = solid output sent to landfill or incineration
+v: c | Crude steel | tonnes | 1,200,000
+v: p | Co-products | tonnes | 420,000
+v: w | Waste to landfill or incineration | tonnes | 95,000
+x: (c + p) / (c + p + w) * 100
+r: {r}% of solid output was steel or a useful co-product.
+ex: A plant makes 1.2 million tonnes of crude steel and 420,000 tonnes of co-products, and sends 95,000 tonnes to landfill.
+int: Follows worldsteel's definition, so results can be compared with the members' average.
+q: How much of our solid output avoids being waste?
+rel: waste-recycling-rate | slag-rate | co2-per-tonne
+bm: ws-material
+ref: worldsteel-si
+fam: environment
+app.steel: Both routes.
+
+## rolling-yield
+n: Rolling Yield
+aka: Mill yield
+fam: yield
+cat: quality | cost
+sq: Q | C
+unit: %
+def: Tonnes of good rolled product as a percentage of the tonnes of semi-finished product (slabs, blooms, billets or coils) charged to the mill.
+simple: Of the steel we put into the mill, how much comes out as good product?
+why: Scale loss, crops, cobbles and rejects all reduce it, and each lost tonne has already paid for melting and casting.
+f: Rolling yield = good rolled tonnes / tonnes charged x 100
+fx: Good rolled tonnes = prime product from the mill | Tonnes charged = semi-finished product fed to the reheat furnace or mill
+v: g | Good rolled tonnes | tonnes | 3,300
+v: c | Tonnes charged | tonnes | 3,450 | 0.01-
+x: g / c * 100
+r: The mill turned {r}% of its charge into good product.
+ex: A hot strip mill charges 3,450 tonnes of slabs in a shift and produces 3,300 tonnes of prime coil.
+int: Split the losses into scale, crop, cobble and quality rejects to know which to work on.
+q: How much steel do we lose in rolling?
+rel: cobble-rate | metallurgical-yield | mill-throughput | fuel-rate-reheat-furnace
+app.steel: Hot and cold rolling, pipe and tube mills; downstream of either route.
+
+## mill-throughput
+n: Mill Throughput
+aka: Rolling rate
+fam: output
+cat: productivity | capacity
+sq: D
+unit: tonnes per hour
+def: Tonnes rolled per hour of mill operating time.
+simple: How many tonnes the mill rolls in an hour.
+why: Product size and mix set most of it; the rest is pacing and short delays that are easy to miss.
+f: Mill throughput = tonnes rolled / mill operating hours
+fx: Tonnes rolled = good and reject tonnes out of the mill | Mill operating hours = hours the mill was rolling or ready to roll
+v: t | Tonnes rolled | tonnes | 3,450
+v: h | Mill operating hours | hours | 7.4 | 0.01-
+x: t / h
+r: The mill rolled {r} tonnes an hour.
+ex: The hot strip mill above rolls 3,450 tonnes in 7.4 operating hours.
+int: Compare against the standard rate for the product mix, not against a single target.
+q: Is the mill rolling at the rate the product mix allows?
+rel: rolling-yield | throughput | production-rate | equipment-availability
+ind: steel
+app.steel: Both routes; also pipe, tube and section mills.
+
+## cobble-rate
+n: Cobble Rate
+cat: quality | reliability | safety
+sq: Q | D | S
+dir: lower
+unit: cobbles per 1,000 tonnes
+def: The number of cobbles (steel that leaves the rolling line and jams or piles up) per 1,000 tonnes rolled.
+simple: How often the steel goes off track in the mill.
+why: Each cobble stops the mill, scraps steel, can damage equipment and exposes people to hot steel during clean-up.
+f: Cobble rate = cobbles / tonnes rolled x 1,000
+fx: Cobbles = events recorded as cobbles | Tonnes rolled = tonnes in the period
+v: c | Cobbles | events | 9
+v: t | Tonnes rolled | tonnes | 72,000 | 0.01-
+x: c / t * 1000
+r: The mill had {r} cobbles per 1,000 tonnes.
+ex: A bar mill has 9 cobbles in a month in which it rolls 72,000 tonnes.
+int: Record where each cobble happened and the immediate cause; most come from a few stands or guides.
+q: How often does the steel come off the line?
+rel: rolling-yield | unplanned-downtime | high-potential-incidents
+app.steel: Hot rolling of long products and strip.
+
+## roll-consumption
+n: Roll Consumption
+cat: cost | maintenance
+sq: C
+dir: lower
+unit: kg per tonne rolled
+def: The mass of work roll material consumed (by wear, regrinding and scrapping) per tonne of product rolled.
+simple: How much roll we wear away for each tonne we roll.
+why: Rolls are expensive, and the way they wear affects surface quality and size control.
+f: Roll consumption = roll mass consumed (kg) / tonnes rolled
+fx: Roll mass consumed = diameter loss by regrinding and scrapped rolls converted to mass | Tonnes rolled = output in the period
+v: r | Roll mass consumed | kg | 18,000
+v: t | Tonnes rolled | tonnes | 72,000 | 0.01-
+x: r / t
+r: The mill consumed {r} kg of roll per tonne.
+ex: A mill consumes 18,000 kg of roll material in a month of 72,000 tonnes.
+int: Track by stand; a single stand with high consumption points to cooling, material or practice issues.
+q: How much are rolls costing us per tonne?
+rel: rolling-yield | maintenance-cost-per-tonne
+dept: ops | maint
+app.steel: Hot and cold rolling.
+
+## fuel-rate-reheat-furnace
+n: Reheat Furnace Fuel Rate
+aka: Specific fuel consumption (reheating)
+fam: energy
+cat: energy | cost
+sq: E | C
+unit: GJ per tonne heated
+def: Fuel energy used by a reheat furnace divided by the tonnes of steel heated.
+simple: How much fuel it takes to heat each tonne for rolling.
+why: Reheating is one of the largest fuel users in a rolling mill. Hot charging and good combustion control lower it.
+f: Fuel rate = fuel energy (GJ) / tonnes heated
+fx: Fuel energy = gas or fuel oil metered and converted to GJ | Tonnes heated = tonnes discharged from the furnace
+v: f | Fuel energy | GJ | 160,000
+v: t | Tonnes heated | tonnes | 120,000 | 0.01-
+x: f / t
+r: The furnace used {r} GJ per tonne heated.
+ex: A reheat furnace uses 160,000 GJ of natural gas to heat 120,000 tonnes in a month.
+int: Hot charge share, furnace loading and delays move it. Compare at similar conditions.
+q: How efficiently do we reheat steel?
+rel: natural-gas-consumption | energy-per-tonne | rolling-yield
+app.steel: Rolling mills; downstream of either route.
+
+## dimensional-compliance
+n: Dimensional Compliance
+aka: Within-tolerance rate | Size compliance
+fam: quality
+cat: quality | customer
+sq: Q
+dir: higher
+unit: %
+ind: steel | mfg
+def: The percentage of measured product (length, coils, pieces or pipes) with all measured dimensions inside the specified tolerance.
+simple: How much of our product is the right size.
+why: Off-size product is downgraded or rejected, and customers in construction, energy and automotive depend on tight tolerances.
+f: Dimensional compliance = measurements within tolerance / measurements taken x 100
+fx: Measurements within tolerance = readings inside the specified limits | Measurements taken = readings from gauges or inspection
+v: w | Pieces within tolerance | pieces | 11,820
+v: m | Pieces measured | pieces | 12,000 | 1-
+x: w / m * 100
+r: {r}% of pieces were within dimensional tolerance.
+ex: A tube mill measures wall thickness and diameter on 12,000 pipes in a week; 180 have at least one dimension out of tolerance.
+int: Use capability indices to see how close the process runs to the limits, not only whether it stays inside.
+q: Are we making product to the size the customer specified?
+rel: process-capability-cpk | first-pass-yield | customer-reject-rate
+app.steel: Thickness and width on strip, diameter and wall on pipe, straightness on bars.
+
+## surface-defect-rate
+n: Surface Defect Rate
+fam: quality
+cat: quality
+sq: Q
+unit: %
+ind: steel | mfg
+def: Product rejected or downgraded for surface defects (scale, scratches, seams, slivers) as a percentage of product inspected.
+simple: How much product has surface faults bad enough to reject or downgrade.
+why: Surface quality matters for coated, exposed and critical-service products, and defects often trace back to casting or rolling.
+f: Surface defect rate = product rejected for surface defects / product inspected x 100
+fx: Rejected for surface defects = tonnes or pieces downgraded or scrapped for surface reasons | Product inspected = tonnes or pieces inspected
+v: r | Tonnes rejected for surface defects | tonnes | 42
+v: i | Tonnes inspected | tonnes | 3,300 | 0.01-
+x: r / i * 100
+r: {r}% of product was rejected for surface defects.
+ex: Automatic surface inspection on a strip line rejects or downgrades 42 tonnes of 3,300 tonnes inspected.
+int: Classify by defect type and trace each to the process step that causes it.
+q: How much product do we lose to surface defects?
+rel: rolling-yield | first-pass-yield | customer-reject-rate
+app.steel: Strip, plate and pipe finishing.
+
+## mechanical-test-first-pass
+n: Mechanical Test First-Pass Rate
+cat: quality
+sq: Q
+dir: higher
+unit: %
+def: The percentage of heat-treated or rolled lots that meet their mechanical property requirements (strength, hardness, toughness) at the first test, without retest or re-treatment.
+simple: How often a lot passes its mechanical tests the first time.
+why: Failed tests mean retests, re-heat-treatment or downgrades, which add cost and delay shipment.
+f: First-pass rate = lots passing first test / lots tested x 100
+fx: Lots passing first test = all required properties met on the first set of specimens | Lots tested = lots tested in the period
+v: p | Lots passing first test | lots | 456
+v: t | Lots tested | lots | 480 | 1-
+x: p / t * 100
+r: {r}% of lots passed mechanical testing first time.
+ex: A heat-treatment line tests 480 lots of pipe in a month; 456 pass all mechanical tests on the first specimens.
+int: Look at which property fails most and link it to chemistry and heat-treatment records.
+q: Are our heat-treatment and rolling practices delivering the properties first time?
+rel: first-pass-yield | ladle-chemistry-hit-rate
+src: lab | mes
+app.steel: Heat treatment of pipe, bar and plate; quench and temper lines.
+
+## weld-seam-reject-rate
+n: Weld Seam Reject Rate
+cat: quality
+sq: Q
+dir: lower
+unit: %
+def: Pipes rejected or cut back for weld seam defects (found by ultrasonic testing, hydrotest or visual inspection) as a percentage of pipes inspected.
+simple: How many welded pipes have a seam defect.
+why: The weld seam is the critical feature of electric resistance welded and submerged arc welded pipe. Seam defects are a major yield and customer risk.
+f: Weld seam reject rate = pipes rejected for seam defects / pipes inspected x 100
+fx: Rejected for seam defects = pipes failed or cut back for seam indications | Pipes inspected = pipes through seam inspection
+v: r | Pipes rejected for seam defects | pipes | 66
+v: i | Pipes inspected | pipes | 12,000 | 1-
+x: r / i * 100
+r: {r}% of pipes had a weld seam defect.
+ex: A pipe mill inspects 12,000 pipes in a week; 66 are rejected or cut back for seam indications.
+int: Classify by defect type (lack of fusion, inclusions, cracks) and link to welding parameters and strip edge condition.
+q: How often do our welds fail inspection?
+rel: first-pass-yield | dimensional-compliance | rolling-yield
+app.steel: Pipe and tube manufacturing.
+
+## compressed-air-leak-rate
+n: Compressed Air Leak Rate
+fam: energy
+cat: energy | cost | maintenance
+sq: E | C
+unit: % of compressed air output
+ind: steel | mfg | mining | food | plastics
+def: The share of compressed air production lost to leaks, estimated from a leak-down test or flow measurement when no production equipment is drawing air.
+simple: How much of the compressed air we make simply leaks away.
+why: Compressed air is one of the most expensive forms of energy in a plant, and leaks are common and cheap to fix.
+f: Leak rate = air flow with production idle / normal production air flow x 100
+fx: Air flow with production idle = flow the compressors supply when no equipment is using air | Normal production flow = average flow when the plant runs
+v: l | Air flow with production idle | m3 per minute | 38
+v: n | Normal production air flow | m3 per minute | 150 | 0.01-
+x: l / n * 100
+r: About {r}% of compressed air output is being lost to leaks.
+ex: On a shutdown weekend the compressors still deliver 38 cubic metres a minute; normal demand is 150.
+int: Repeat after a leak campaign and on a schedule; leaks return without a routine.
+q: How much compressed air, and energy, are we wasting?
+rel: electricity-consumption | energy-per-tonne
+src: meter | manual
+owner: Plant engineer or utilities supervisor
+dept: energy | maint
+app.steel: Plants have large compressed air networks across melt, mill and finishing areas.

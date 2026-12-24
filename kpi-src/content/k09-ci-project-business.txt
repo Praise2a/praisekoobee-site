@@ -1,0 +1,514 @@
+// Operational excellence, continuous improvement, projects, assets, risk, digital, innovation and business performance.
+
+## improvement-project-completion
+n: Improvement Project Completion Rate
+aka: Project closure rate (improvement portfolio)
+fam: ci
+cat: ci | opex | project
+sq: C | D
+unit: %
+ind: all
+def: Improvement projects completed (passed their final gate with results verified) in a period as a percentage of projects planned to complete in that period.
+simple: Of the improvement projects due to finish, how many did?
+why: Portfolios fill up with projects that start and never finish. Completion shows whether the system turns effort into results.
+f: Completion rate = projects completed / projects due to complete x 100
+fx: Projects completed = projects that passed their closing gate with verified results | Projects due = projects with a planned completion date in the period
+v: c | Projects completed | projects | 31
+v: d | Projects due to complete | projects | 44 | 1-
+x: c / d * 100
+r: {r}% of improvement projects due this quarter were completed.
+ex: An improvement portfolio has 44 projects due to close in a quarter; 31 pass their final gate.
+int: Pair with work in progress: completing more while starting fewer is the usual path, as Little's Law predicts.
+q: Are we finishing the improvement work we start?
+rel: improvement-portfolio-wip | cost-savings-realization | sustainment-rate
+learn: /frameworks/g-framework/ | The G-Framework
+
+## improvement-portfolio-wip
+n: Improvement Portfolio Work in Progress
+aka: Projects in execution | Portfolio WIP
+fam: ci
+cat: ci | project | opex
+sq: D
+dir: lower
+type: leading
+unit: projects per improvement lead
+ind: all
+def: The number of improvement projects in active execution at one time, often divided by the number of people who lead them, or set against a WIP limit.
+simple: How many improvement projects we are trying to run at once.
+why: Too many projects in progress spread people thin and slow every project down. A WIP limit makes the portfolio finish work.
+f: Portfolio WIP per lead = projects in execution / improvement leads
+fx: Projects in execution = projects past their go decision and not yet closed | Improvement leads = people who lead projects
+v: p | Projects in execution | projects | 58
+v: l | Improvement leads | people | 9 | 1-
+x: p / l
+r: Each lead carries {r} projects in execution.
+ex: A plant has 58 improvement projects in execution and nine people leading them.
+int: Compare with the agreed WIP limit. If the number keeps rising, new starts are outpacing completions.
+q: Are we running more improvement work than we can finish?
+rel: improvement-project-completion | lead-time | wip
+learn: /lean-games/run-the-funnel/ | Run the Funnel game
+
+## ideas-per-employee
+n: Improvement Ideas per Employee
+aka: Suggestion rate | Kaizen ideas per person
+fam: ci
+cat: ci | people
+sq: M
+type: leading
+unit: ideas per employee per year
+ind: all
+def: The number of improvement ideas submitted in a period divided by the average number of employees, usually annualised.
+simple: How many improvement ideas each person puts forward in a year.
+why: It is a leading indicator of engagement with daily improvement. Plants with strong idea systems fix many small problems quickly.
+f: Ideas per employee = ideas submitted / average employees
+fx: Ideas submitted = ideas logged in the system | Average employees = average headcount
+v: i | Ideas submitted | ideas | 1,540
+v: e | Average employees | people | 640 | 1-
+x: i / e
+r: Each employee submitted {r} ideas this year.
+ex: A plant of 640 people logs 1,540 improvement ideas in a year.
+int: Pair it with the implementation rate; many ideas that go nowhere teach people to stop suggesting.
+q: Are people putting forward ideas to improve their work?
+rel: idea-implementation-rate | employee-engagement | improvement-project-completion
+
+## idea-implementation-rate
+n: Idea Implementation Rate
+fam: ci
+cat: ci | people
+sq: M
+unit: %
+ind: all
+def: The percentage of submitted improvement ideas that were implemented in the period.
+simple: Of the ideas people gave us, how many did we actually do?
+why: It shows whether the idea system responds. Low rates kill participation.
+f: Implementation rate = ideas implemented / ideas submitted x 100
+fx: Ideas implemented = ideas put into practice | Ideas submitted = ideas logged in the same period
+v: i | Ideas implemented | ideas | 1,080
+v: s | Ideas submitted | ideas | 1,540 | 1-
+x: i / s * 100
+r: {r}% of ideas were implemented.
+ex: Of 1,540 ideas logged, 1,080 were implemented within the year.
+int: Track time to respond to each idea as well; a quick yes or no matters to the person who raised it.
+q: Do we act on the ideas people bring?
+rel: ideas-per-employee | improvement-project-completion
+
+## sustainment-rate
+n: Improvement Sustainment Rate
+aka: Gains sustained
+fam: ci
+cat: ci | opex
+sq: C | Q
+unit: %
+ind: all
+def: The percentage of completed improvements that still hold their target result at a follow-up check, typically three to twelve months after handover.
+simple: Of the improvements we finished, how many are still working months later?
+why: Many gains fade once the project team leaves. A follow-up audit shows whether the organization keeps what it fixed.
+f: Sustainment rate = improvements holding at follow-up / improvements checked x 100
+fx: Holding at follow-up = metric still at or better than the target set at closure | Improvements checked = completed projects audited in the period
+v: h | Improvements holding at follow-up | projects | 22
+v: c | Improvements checked | projects | 28 | 1-
+x: h / c * 100
+r: {r}% of improvements were still holding at their follow-up check.
+ex: 28 projects closed six months ago are re-audited; 22 still meet their targets.
+int: Look at why the others slipped: missing standards, training gaps or a change in the process.
+q: Do our improvements last?
+rel: improvement-project-completion | cost-savings-realization | lpa-compliance
+learn: /learning-hub/articles/why-improvements-slip-back/ | Why improvements slip back
+
+## lpa-compliance
+n: Layered Process Audit Compliance
+ab: LPA
+aka: LPA conformance
+fam: safelead
+cat: opex | quality | risk
+sq: Q | S
+unit: %
+ind: mfg
+def: The percentage of questions answered "conforming" across completed layered process audits, where leaders at several levels check the same key process steps on a schedule.
+simple: When leaders check the critical steps, how often are they done right?
+why: LPAs check that standards are followed on the floor, and they bring leaders to where the work is. Both conformance and completion matter.
+f: LPA compliance = conforming answers / total audit questions answered x 100
+fx: Conforming answers = items found as required | Total answered = all items checked in completed audits
+v: c | Conforming answers | answers | 2,870
+v: t | Total questions answered | answers | 3,060 | 1-
+x: c / t * 100
+r: {r}% of audit items were found as required.
+ex: Leaders complete 255 layered audits of 12 questions in a month (3,060 answers); 2,870 are conforming.
+int: Track audit completion separately; a high conformance rate from few audits is weak evidence.
+q: Are the critical process steps being done to standard?
+rel: standard-work-adherence | sustainment-rate | safety-audit-completion
+
+## standard-work-adherence
+n: Standard Work Adherence
+aka: Standard work compliance
+fam: ci
+cat: opex | quality | process
+sq: Q | D
+unit: %
+ind: mfg | health | warehouse | logistics
+def: The percentage of observed work cycles in which the operator followed the documented standard work (sequence, timing and key points).
+simple: When we watch the job, is it done the standard way?
+why: Without a stable standard there is no baseline for improvement and variation in quality and safety grows.
+f: Adherence = observed cycles following the standard / observed cycles x 100
+fx: Observed cycles = cycles watched by leaders or auditors | Following the standard = sequence and key points met
+v: f | Cycles following the standard | cycles | 171
+v: o | Observed cycles | cycles | 200 | 1-
+x: f / o * 100
+r: The standard was followed in {r}% of observed cycles.
+ex: Team leaders observe 200 work cycles in a month; 171 follow the standard work sheet.
+int: A low result is a question about the standard as well as the operator: can it be done as written?
+q: Is the work done the way the standard says?
+rel: lpa-compliance | 5s-audit-score | first-pass-yield
+learn: /lean-sensei/standard-work/ | Standard work course
+
+## 5s-audit-score
+n: 5S Audit Score
+fam: ci
+cat: opex | safety | ci
+sq: S | Q | M
+unit: % of maximum score
+ind: mfg | warehouse | health | logistics
+def: The score from a 5S audit of a work area against a checklist of Sort, Set in order, Shine, Standardize and Sustain items, as a percentage of the maximum possible.
+simple: How organized and orderly a work area is, against a checklist.
+why: An ordered workplace makes abnormal conditions visible, saves searching and reduces trips and falls.
+f: 5S score = points scored / maximum points x 100
+fx: Points scored = sum of item scores on the checklist | Maximum points = items x top score per item
+v: p | Points scored | points | 78
+v: m | Maximum points | points | 100 | 1-
+x: p / m * 100
+r: The area scored {r}% on its 5S audit.
+ex: A maintenance workshop scores 78 out of 100 on the 25-item 5S checklist.
+int: Trend each area and fix the lowest-scoring items; comparing areas with different checklists says little.
+q: Is the workplace organized so that problems are easy to see?
+rel: standard-work-adherence | lpa-compliance
+learn: /library/templates/5s-audit-workbook/ | 5S audit workbook
+
+## schedule-performance-index
+n: Schedule Performance Index
+ab: SPI
+fam: project
+cat: project
+sq: D
+unit: ratio
+ind: constr | utilities | oilgas | aero | software | public | mfg | prof
+def: Earned value divided by planned value at a point in time: the share of the scheduled work, in budget terms, that has actually been done.
+simple: Are we doing the work as fast as planned? 1.0 is on plan.
+why: It gives an early, objective signal of schedule slippage across a whole project, based on work completed rather than time spent.
+f: SPI = earned value / planned value
+fx: Earned value = budgeted cost of the work completed | Planned value = budgeted cost of the work scheduled to be complete by now
+v: ev | Earned value | $ | 4,320,000
+v: pv | Planned value | $ | 4,800,000 | 1-
+x: ev / pv
+r: The project has done {r} of the work it should have done by now (1.0 is on plan).
+ex: Halfway through a capital project, the work scheduled by now is budgeted at $4.8 million; the work actually done is worth $4.32 million.
+int: Below 1.0 means behind schedule. SPI always returns to 1.0 at the end, so late in a project use the critical path instead.
+q: Is the project progressing as fast as planned?
+rel: cost-performance-index | capex-budget-variance | milestone-on-time-rate
+mis: Taking earned value from spend instead of from work installed | Ignoring the critical path, since SPI can be fine while a critical task slips | Trusting SPI in the last part of the project
+
+## cost-performance-index
+n: Cost Performance Index
+ab: CPI
+fam: project
+cat: project | cost
+sq: C
+unit: ratio
+ind: constr | utilities | oilgas | aero | software | public | mfg | prof
+def: Earned value divided by actual cost: the budgeted value of work done for each dollar spent.
+simple: How much planned work we get for each dollar spent. 1.0 is on budget.
+why: CPI tends to settle early in a project and is a strong predictor of final cost overrun.
+f: CPI = earned value / actual cost
+fx: Earned value = budgeted cost of the work completed | Actual cost = cost incurred for that work
+v: ev | Earned value | $ | 4,320,000
+v: ac | Actual cost | $ | 4,950,000 | 1-
+x: ev / ac
+r: Each dollar spent has bought {r} dollars of planned work.
+ex: The same project has spent $4.95 million to complete work budgeted at $4.32 million.
+int: Below 1.0 means over budget. Estimate at completion is often projected as budget divided by CPI.
+q: Are we getting the planned value for the money spent?
+rel: schedule-performance-index | capex-budget-variance
+
+## capex-budget-variance
+n: Capital Budget Variance
+aka: CAPEX variance | Cost variance at completion
+fam: project
+cat: project | financial
+sq: C
+dir: range
+unit: % of budget
+ind: all
+def: The difference between the actual or forecast final cost of capital projects and their approved budgets, as a percentage of the approved budget.
+simple: How far our capital projects end up over or under budget.
+why: Large variances in either direction erode trust in business cases and tie up capital that could have funded other projects.
+f: Budget variance = (actual or forecast final cost - approved budget) / approved budget x 100
+fx: Actual or forecast final cost = cost at completion | Approved budget = budget at the funding decision
+v: a | Actual or forecast final cost | $ | 13,400,000
+v: b | Approved budget | $ | 12,000,000 | 1-
+x: (a - b) / b * 100
+r: The project finished {r}% over its approved budget (a negative value means under).
+ex: A plant upgrade approved at $12 million finishes at $13.4 million.
+int: Look at the portfolio as well as single projects. Consistent overruns point to optimistic estimating at the funding gate.
+q: Do our capital projects come in on budget?
+rel: cost-performance-index | capital-expenditure | roi
+learn: /learning-hub/articles/capex-gate-deliverables/ | CAPEX gate deliverables
+
+## milestone-on-time-rate
+n: Milestone On-Time Rate
+aka: Milestone hit rate
+fam: project
+cat: project | delivery
+sq: D
+unit: %
+ind: all
+def: The percentage of project milestones due in the period that were achieved on or before their baseline date.
+simple: How often we hit the dates we set for key points in a project.
+why: It is simple to understand and to collect, and it shows schedule health across many projects at once.
+f: Milestone on-time rate = milestones met on time / milestones due x 100
+fx: Milestones met on time = milestones achieved by the baseline date | Milestones due = milestones with a baseline date in the period
+v: m | Milestones met on time | milestones | 37
+v: d | Milestones due | milestones | 52 | 1-
+x: m / d * 100
+r: {r}% of milestones were met on time.
+ex: A portfolio of projects has 52 milestones due in a quarter and meets 37 on time.
+int: Milestones vary in importance; weight or list the ones on the critical path.
+q: Are our projects hitting their key dates?
+rel: schedule-performance-index | improvement-project-completion
+
+## asset-turnover
+n: Asset Turnover
+fam: finance
+cat: asset | financial | business
+sq: C
+unit: ratio
+ind: all
+def: Revenue divided by average total assets for the period.
+simple: How many dollars of sales each dollar of assets produces.
+why: It shows how intensively the business uses its assets, and with margin it explains return on assets.
+f: Asset turnover = revenue / average total assets
+fx: Revenue = sales in the period | Average total assets = average of opening and closing total assets
+v: rv | Revenue | $ | 152,000,000
+v: a | Average total assets | $ | 140,000,000 | 1-
+x: rv / a
+r: Each dollar of assets produced ${r} of revenue.
+ex: A manufacturer with $140 million of average assets has $152 million of revenue.
+int: Capital-heavy industries have low turnover by nature. Compare within an industry.
+q: Are our assets generating enough sales?
+rel: return-on-assets | capacity-utilization | operating-margin
+
+## audit-finding-repeat-rate
+n: Repeat Audit Finding Rate
+fam: safelead
+cat: risk | quality
+sq: Q | S
+dir: lower
+type: lagging
+unit: %
+ind: all
+def: The percentage of audit findings in a period that repeat a finding raised in a previous audit of the same area and requirement.
+simple: How often audits find the same problem again.
+why: Repeat findings show that corrective actions treated the symptom, not the cause. Regulators and certification bodies treat them seriously.
+f: Repeat rate = repeat findings / total findings x 100
+fx: Repeat findings = findings matching an earlier finding on the same requirement and area | Total findings = all findings in the period
+v: r | Repeat findings | findings | 9
+v: t | Total findings | findings | 60 | 1-
+x: r / t * 100
+r: {r}% of findings were repeats.
+ex: Internal and external audits raise 60 findings in a year, and 9 repeat earlier findings.
+int: Any repeat finding should trigger a review of the earlier corrective action.
+q: Are our corrective actions fixing the cause?
+rel: corrective-action-closure-rate | capa-closure-rate | lpa-compliance
+
+## data-quality-score
+n: Data Quality Score
+aka: Data accuracy rate
+fam: ci
+cat: digital | risk
+sq: Q
+unit: %
+ind: all
+def: The percentage of records that pass a set of defined data quality rules (complete, valid, consistent and current) for a dataset.
+simple: How much of our data is fit to use.
+why: Dashboards, planning and analytics are only as good as the data under them. A measured score shows where to clean up and where to fix the source.
+f: Data quality score = records passing all rules / records checked x 100
+fx: Records checked = records tested against the rules | Passing all rules = no rule failed
+v: p | Records passing all rules | records | 46,300
+v: c | Records checked | records | 50,000 | 1-
+x: p / c * 100
+r: {r}% of records passed every data quality rule.
+ex: A maintenance system's asset register has 50,000 records; 3,700 fail at least one rule, such as a missing criticality code.
+int: The score depends on the rules; publish them and add rules as uses grow.
+q: Can we trust the data we decide with?
+rel: inventory-accuracy | digital-adoption-rate
+
+## digital-adoption-rate
+n: Digital Adoption Rate
+aka: Digital channel share | System adoption rate
+fam: ci
+cat: digital | customer | process
+sq: C | D
+unit: %
+ind: all
+def: Transactions, orders or tasks completed through a digital channel or new system as a percentage of all such transactions in the period.
+simple: How much of the work has moved onto the new digital way.
+why: Digital projects pay back only when people use them. Adoption shows whether the old paper or phone process is still running alongside.
+f: Adoption rate = transactions through the digital channel / total transactions x 100
+fx: Transactions through the digital channel = completed in the new system or channel | Total transactions = all of that type
+v: d | Transactions through the digital channel | transactions | 18,200
+v: t | Total transactions | transactions | 26,000 | 1-
+x: d / t * 100
+r: {r}% of transactions went through the digital channel.
+ex: A plant rolls out electronic work orders; 18,200 of 26,000 work orders in a quarter are raised and closed in the new system.
+int: Look at who is not adopting and why; it is often a usability or access problem.
+q: Are people using the digital tools we invested in?
+rel: data-quality-score | automation-rate
+
+## automation-rate
+n: Process Automation Rate
+aka: Straight-through processing rate | Touchless rate
+fam: ci
+cat: digital | process | productivity
+sq: C
+unit: %
+ind: finance | public | retail | logistics | prof | health | telecom
+def: Transactions processed end to end without manual intervention as a percentage of all transactions of that type.
+simple: How many cases go through the system with nobody touching them.
+why: Every manual touch adds cost, delay and the chance of error. The rate shows how much routine work has been automated.
+f: Automation rate = transactions with no manual touch / total transactions x 100
+fx: No manual touch = processed from start to finish by systems | Total transactions = all of that type
+v: a | Transactions with no manual touch | transactions | 61,000
+v: t | Total transactions | transactions | 84,000 | 1-
+x: a / t * 100
+r: {r}% of transactions were processed with no manual touch.
+ex: An accounts payable team receives 84,000 invoices in a quarter; 61,000 are matched and paid with no manual step.
+int: Track exceptions by cause; fixing input data often raises automation more than new software.
+q: How much routine work still needs a person to touch it?
+rel: digital-adoption-rate | right-first-time | cost-to-income-ratio
+
+## new-product-revenue-share
+n: New Product Revenue Share
+aka: Vitality index | Innovation revenue rate
+fam: finance
+cat: innovation | business
+sq: C
+unit: %
+ind: mfg | elec | software | pharma | food | retail | telecom
+def: Revenue from products or services launched within a stated recent period (often three or five years) as a percentage of total revenue.
+simple: How much of our sales come from things we launched recently.
+why: It shows whether innovation turns into revenue, not just activity.
+f: New product share = revenue from products launched in the window / total revenue x 100
+fx: Launch window = the stated number of years, often 3 or 5 | Total revenue = all revenue in the period
+v: n | Revenue from recent products | $ | 27,400,000
+v: t | Total revenue | $ | 152,000,000 | 1-
+x: n / t * 100
+r: {r}% of revenue came from products launched in the window.
+ex: A manufacturer earns $27.4 million of its $152 million revenue from products launched in the last five years.
+int: State the window and the rule for what counts as a new product; minor variants can inflate it.
+q: Is innovation producing revenue?
+rel: time-to-market | rd-intensity
+
+## time-to-market
+n: Time to Market
+fam: flowtime
+cat: innovation | delivery
+sq: D
+unit: months
+ind: mfg | elec | software | pharma | auto | aero | food | telecom
+def: The elapsed time from the approval of a product concept to its commercial launch, averaged over projects.
+simple: How long it takes to get a new product from idea to customers.
+why: Faster launches capture market windows and return development spending sooner.
+f: Time to market = sum of (launch date - concept approval date) / number of products
+fx: Launch date = first commercial sale | Concept approval date = formal start of development
+v: s | Sum of concept-to-launch months | months | 186
+v: n | Number of products launched | products | 12 | 1-
+x: s / n
+r: Products took {r} months from approval to launch on average.
+ex: 12 products launched in two years took 186 months in total from concept approval.
+int: Compare similar product types; a regulated product and a packaging change follow very different paths.
+q: How quickly do we bring new products to market?
+rel: new-product-revenue-share | rd-intensity | lead-time
+
+## rd-intensity
+n: R&D Intensity
+aka: Research and development intensity
+fam: finance
+cat: innovation | financial
+sq: C
+dir: context
+unit: % of revenue
+ind: mfg | elec | pharma | software | aero | auto | chem | telecom
+def: Research and development spending as a percentage of revenue.
+simple: How much of our sales we put back into research and development.
+why: It is the standard input measure of innovation effort, used to compare companies and sectors.
+f: R&D intensity = R&D expenditure / revenue x 100
+fx: R&D expenditure = spending classified as research and development | Revenue = sales in the period
+v: r | R&D expenditure | $ | 4,600,000
+v: t | Revenue | $ | 152,000,000 | 1-
+x: r / t * 100
+r: The company spent {r}% of revenue on R&D.
+ex: A manufacturer spends $4.6 million on R&D on revenue of $152 million.
+int: An input, not an output. Read it with new product revenue share.
+q: Are we investing enough in the future?
+rel: new-product-revenue-share | time-to-market
+
+## revenue-growth
+n: Revenue Growth Rate
+fam: finance
+cat: business | financial
+sq: C
+unit: %
+ind: all
+def: The percentage change in revenue from one period to the same period a year earlier.
+simple: How much our sales grew compared with last year.
+why: It is the headline measure of business momentum, read with margin to see whether growth is profitable.
+f: Revenue growth = (revenue this period - revenue prior period) / revenue prior period x 100
+fx: Revenue this period = sales in the current period | Revenue prior period = sales in the comparable earlier period
+v: c | Revenue this period | $ | 152,000,000
+v: p | Revenue prior period | $ | 141,000,000 | 1-
+x: (c - p) / p * 100
+r: Revenue grew {r}% on the prior year.
+ex: A company's revenue rises from $141 million to $152 million.
+int: Split growth into price, volume and mix; price-only growth can hide shrinking volume.
+q: Is the business growing?
+rel: operating-margin | market-share | ebitda
+
+## market-share
+n: Market Share
+fam: finance
+cat: business | customer
+sq: C
+unit: %
+ind: all
+def: The organization's sales in a defined market as a percentage of total sales in that market, by value or volume.
+simple: Of all the sales in our market, how much is ours?
+why: It shows competitive position independent of whether the whole market is growing or shrinking.
+f: Market share = company sales in the market / total market sales x 100
+fx: Company sales = sales in the defined market | Total market sales = from industry data for the same market and period
+v: c | Company sales in the market | tonnes | 352,000
+v: t | Total market sales | tonnes | 2,900,000 | 1-
+x: c / t * 100
+r: The company holds {r}% of the defined market.
+ex: A producer ships 352,000 tonnes into a regional market of 2.9 million tonnes.
+int: The market definition decides the number; keep it fixed over time.
+q: Are we gaining or losing ground against competitors?
+rel: revenue-growth | customer-retention-rate
+
+## gross-margin
+n: Gross Margin
+fam: finance
+cat: financial | business
+sq: C
+unit: %
+ind: all
+def: Revenue minus cost of goods sold, as a percentage of revenue.
+simple: Of each sales dollar, how much is left after the direct cost of the product.
+why: It shows pricing power and production efficiency before overheads.
+f: Gross margin = (revenue - cost of goods sold) / revenue x 100
+fx: Revenue = sales | Cost of goods sold = direct cost of the products sold
+v: rv | Revenue | $ | 152,000,000 | 1-
+v: c | Cost of goods sold | $ | 126,000,000
+x: (rv - c) / rv * 100
+r: The gross margin was {r}%.
+ex: A manufacturer has $152 million of revenue and $126 million of cost of goods sold.
+int: Mix shifts move it; analyse by product family.
+q: How much do we make on each sale before overheads?
+rel: operating-margin | unit-cost | ebitda-margin

@@ -1,0 +1,592 @@
+// Mining, oil and gas, chemicals, cement and pulp and paper.
+
+## ore-grade
+n: Head Grade
+aka: Ore grade | Feed grade
+fam: yield
+cat: quality | process
+sq: Q | C
+dir: higher
+ind: mining
+unit: % or g per tonne
+def: The concentration of the valuable metal or mineral in ore fed to the processing plant, measured by sampling and assay.
+simple: How rich the ore going into the mill is.
+why: Grade multiplies everything: at the same tonnage, higher grade means more metal and lower cost per unit of metal.
+f: Head grade = mass of metal in feed / mass of ore fed (from weighted assays)
+fx: Mass of metal in feed = sum of (tonnes x assay) across the feed | Mass of ore fed = dry tonnes milled
+v: m | Metal contained in feed | tonnes of copper | 1,620
+v: o | Dry ore milled | tonnes | 300,000 | 0.01-
+x: m / o * 100
+r: The mill was fed ore at {r}% copper.
+ex: A concentrator mills 300,000 dry tonnes in a week; weighted assays show 1,620 tonnes of copper in the feed.
+int: Compare with the mine plan; grade below plan with tonnage on plan still misses metal targets.
+q: Are we feeding the mill the grade the plan expects?
+rel: mill-recovery | ore-dilution | mining-cost-per-tonne
+alt: Precious metals are reported in grams per tonne rather than percent.
+
+## mill-recovery
+n: Mill Recovery
+aka: Metallurgical recovery | Plant recovery
+fam: yield
+cat: quality | process | cost
+sq: Q | C
+ind: mining
+unit: %
+def: The mass of valuable metal reporting to concentrate (or final product) as a percentage of the metal contained in the ore fed to the plant.
+simple: Of the metal in the ore, how much the plant actually captures.
+why: Every point of recovery is metal already mined and paid for. Small gains are worth a great deal.
+f: Recovery = metal in concentrate / metal in feed x 100
+fx: Metal in concentrate = concentrate tonnes x concentrate grade | Metal in feed = ore tonnes x head grade
+v: c | Metal in concentrate | tonnes | 1,445
+v: f | Metal in feed | tonnes | 1,620 | 0.01-
+x: c / f * 100
+r: The plant recovered {r}% of the metal fed to it.
+ex: The concentrator above produces concentrate containing 1,445 tonnes of copper.
+int: Recovery and concentrate grade trade off; report both together.
+q: How much of the metal we mine do we actually recover?
+rel: ore-grade | concentrate-grade | yield
+alt: Recovery can also be calculated from feed, concentrate and tailings assays alone (the two-product formula), which avoids weighing errors.
+
+## concentrate-grade
+n: Concentrate Grade
+fam: yield
+cat: quality | customer
+sq: Q
+dir: higher
+ind: mining
+unit: %
+def: The concentration of valuable metal in the concentrate produced, from assays of the product.
+simple: How rich our concentrate is.
+why: Smelters pay for contained metal and penalize low grade and impurities, so grade affects the price received.
+f: Concentrate grade = metal in concentrate / concentrate tonnes x 100
+fx: Metal in concentrate = from assays | Concentrate tonnes = dry tonnes produced
+v: m | Metal in concentrate | tonnes | 1,445
+v: c | Concentrate tonnes | dry tonnes | 5,200 | 0.01-
+x: m / c * 100
+r: The concentrate graded {r}% metal.
+ex: The plant produces 5,200 dry tonnes of concentrate containing 1,445 tonnes of copper.
+int: Read with recovery and penalty elements; a higher grade bought with lost recovery can lose money.
+q: Is our product grade where the sales contract wants it?
+rel: mill-recovery | ore-grade
+
+## stripping-ratio
+n: Stripping Ratio
+aka: Waste-to-ore ratio
+fam: unitcost
+cat: cost | process
+sq: C
+ind: mining
+unit: tonnes of waste per tonne of ore
+def: The tonnes of waste rock removed for each tonne of ore mined in an open pit.
+simple: How much rock we have to move to get each tonne of ore.
+why: Waste moving is a cost with no direct revenue. The ratio drives mining cost per tonne of ore and is set by the pit design.
+f: Stripping ratio = waste tonnes / ore tonnes
+fx: Waste tonnes = material mined and sent to waste dumps | Ore tonnes = material mined and sent to the plant or stockpile
+v: w | Waste tonnes | tonnes | 5,400,000
+v: o | Ore tonnes | tonnes | 1,500,000 | 0.01-
+x: w / o
+r: The pit moved {r} tonnes of waste per tonne of ore.
+ex: An open pit mines 5.4 million tonnes of waste and 1.5 million tonnes of ore in a quarter.
+int: Compare with the plan for the pit stage; ratios change over the life of a pit.
+q: How much waste are we moving for each tonne of ore?
+rel: mining-cost-per-tonne | ore-dilution
+
+## mining-cost-per-tonne
+n: Mining Cost per Tonne
+fam: unitcost
+cat: cost
+sq: C
+ind: mining
+unit: $ per tonne mined
+def: Total mining cost (drilling, blasting, loading, hauling and support) divided by total tonnes moved (ore plus waste) in the period.
+simple: What it costs to dig and move each tonne of rock.
+why: It is the main efficiency measure for mining operations, driven by haul distance, equipment productivity and labour.
+f: Mining cost per tonne = mining cost / tonnes moved
+fx: Mining cost = all costs of drill, blast, load, haul and mine support | Tonnes moved = ore plus waste
+v: c | Mining cost | $ | 21,600,000
+v: t | Tonnes moved | tonnes | 6,900,000 | 0.01-
+x: c / t
+r: Mining cost ${r} per tonne moved.
+ex: The pit above spends $21.6 million to move 6.9 million tonnes of ore and waste.
+int: Cost per tonne of ore (dividing by ore only) is also used; it moves with the stripping ratio.
+q: How efficiently are we moving rock?
+rel: stripping-ratio | equipment-utilization | maintenance-cost-per-operating-hour
+app.mining: Usually split by activity (drill, blast, load, haul) to see where cost sits.
+
+## ore-dilution
+n: Ore Dilution
+fam: quality
+cat: quality | process | cost
+sq: Q | C
+ind: mining
+unit: %
+def: The tonnes of waste mined and sent to the plant with the ore, as a percentage of total tonnes sent to the plant.
+simple: How much worthless rock gets mixed in with the ore we send to the mill.
+why: Dilution lowers head grade and uses processing capacity on waste.
+f: Dilution = waste tonnes in ore feed / total tonnes to plant x 100
+fx: Waste tonnes in ore feed = estimated from reconciliation of planned and actual grade | Total tonnes to plant = ore plus included waste
+v: w | Waste tonnes in feed | tonnes | 120,000
+v: t | Total tonnes to plant | tonnes | 1,500,000 | 0.01-
+x: w / t * 100
+r: Dilution was {r}%.
+ex: Reconciliation of a quarter's ore shows about 120,000 tonnes of waste in 1.5 million tonnes sent to the plant.
+int: Dilution is estimated, not weighed; the method (reconciliation, grade control models) must be stated.
+q: How much waste are we processing as if it were ore?
+rel: ore-grade | stripping-ratio | ore-recovery-mining
+
+## ore-recovery-mining
+n: Mining Recovery
+aka: Ore recovery (mining)
+fam: yield
+cat: quality | process
+sq: Q | C
+ind: mining
+unit: %
+def: Ore actually mined as a percentage of the ore in the planned mining block or design, reflecting ore left behind or lost.
+simple: Of the ore we planned to dig, how much did we actually get out?
+why: Ore left in place is lost value and can shorten the life of the mine.
+f: Mining recovery = ore tonnes mined / ore tonnes planned in the design x 100
+fx: Ore tonnes mined = from reconciliation | Ore tonnes planned = in the mine design or block model
+v: m | Ore tonnes mined | tonnes | 1,380,000
+v: p | Ore tonnes planned | tonnes | 1,450,000 | 0.01-
+x: m / p * 100
+r: The mine recovered {r}% of the planned ore.
+ex: Blocks planned to hold 1.45 million tonnes of ore yield 1.38 million tonnes mined.
+int: Mining recovery is not mill recovery: one is about ore in the ground, the other about metal in the plant.
+q: Are we getting out the ore we planned?
+rel: ore-dilution | mill-recovery
+
+## powder-factor
+n: Powder Factor
+fam: unitcost
+cat: cost | process | safety
+sq: C | S
+dir: context
+ind: mining | constr
+unit: kg of explosive per tonne (or m3) of rock
+def: The mass of explosive used per tonne or per cubic metre of rock blasted.
+simple: How much explosive it takes to break each tonne of rock.
+why: Too little leaves oversize rock that slows loading and crushing; too much wastes explosive and raises vibration and flyrock risk.
+f: Powder factor = explosive mass / rock blasted
+fx: Explosive mass = kg loaded in the blast | Rock blasted = tonnes (or bank cubic metres) in the blast
+v: e | Explosive mass | kg | 36,000
+v: r | Rock blasted | tonnes | 120,000 | 0.01-
+x: e / r
+r: The blast used {r} kg of explosive per tonne.
+ex: A bench blast uses 36,000 kg of explosive to break 120,000 tonnes of rock.
+int: Optimize with fragmentation results and downstream crusher throughput, not alone.
+q: Is the blast design giving good fragmentation at sensible cost and risk?
+rel: mining-cost-per-tonne | throughput
+
+## production-efficiency-oilgas
+n: Production Efficiency
+fam: utility
+cat: productivity | reliability | capacity
+sq: D
+ind: oilgas
+unit: %
+def: Actual production as a percentage of the maximum production potential of a facility or field over a period, so all losses (planned, unplanned and export constraints) count.
+simple: Of what the facility could produce, how much did it produce?
+why: It brings all production losses into one measure, so the largest loss categories can be ranked and worked on.
+f: Production efficiency = actual production / production potential x 100
+fx: Actual production = oil and gas produced, in barrels of oil equivalent | Production potential = maximum the wells and facilities could deliver in the period
+v: a | Actual production | boe | 1,690,000
+v: p | Production potential | boe | 1,920,000 | 1-
+x: a / p * 100
+r: The asset achieved {r}% production efficiency.
+ex: An offshore asset could have produced 1.92 million barrels of oil equivalent in a quarter and produced 1.69 million.
+int: The definition of potential must be agreed and stable; changing it can move the figure without any operational change.
+q: How much of our production potential are we delivering?
+rel: boe-per-day | unplanned-shutdowns | equipment-availability
+
+## boe-per-day
+n: Barrels of Oil Equivalent per Day
+ab: BOE/d
+fam: output
+cat: productivity | business
+sq: D
+ind: oilgas
+unit: boe per day
+def: Average daily production of oil, natural gas liquids and gas, with gas converted to barrels of oil equivalent by a stated energy ratio.
+simple: How much oil and gas we produce a day, on one scale.
+why: It lets oil and gas production be combined and compared. It is the main volume figure in the industry.
+f: BOE/d = (oil barrels + NGL barrels + gas volume / conversion factor) / days
+fx: Oil and NGL barrels = liquid production | Gas volume = thousand cubic feet (mcf) produced | Conversion factor = mcf per boe, commonly 6
+v: o | Oil and NGL produced | barrels | 920,000
+v: g | Gas produced | mcf | 4,620,000
+v: cf | Conversion factor | mcf per boe | 6 | 0.01-
+v: d | Days | days | 92 | 1-
+x: (o + g / cf) / d
+r: The field produced {r} barrels of oil equivalent a day.
+ex: A field produces 920,000 barrels of liquids and 4.62 billion cubic feet of gas in a 92-day quarter.
+int: The 6:1 ratio is an energy equivalence, not a price equivalence; gas is often worth much less per boe.
+q: How much are we producing each day?
+rel: production-efficiency-oilgas | lifting-cost
+
+## lifting-cost
+n: Lifting Cost per Barrel
+aka: Production cost per boe | Operating cost per barrel
+fam: unitcost
+cat: cost
+sq: C
+ind: oilgas
+unit: $ per boe
+def: Operating costs of producing oil and gas from wells (labour, power, chemicals, maintenance, field overhead) divided by barrels of oil equivalent produced.
+simple: What it costs to get each barrel out of the ground, after the wells are built.
+why: It is the main cost competitiveness measure for producing assets, excluding capital and finding costs.
+f: Lifting cost = production operating cost / boe produced
+fx: Production operating cost = lease operating costs in the period | boe produced = production in the period
+v: c | Production operating cost | $ | 24,000,000
+v: b | boe produced | boe | 1,690,000 | 1-
+x: c / b
+r: Lifting cost was ${r} per barrel of oil equivalent.
+ex: The asset above spends $24 million on operating costs in the quarter.
+int: Companies draw the boundary differently (for example transport, taxes); compare only like definitions.
+q: What does each barrel cost us to produce?
+rel: boe-per-day | production-efficiency-oilgas
+
+## refinery-utilization
+n: Refinery Utilization
+fam: output
+cat: capacity | productivity
+sq: D | C
+ind: oilgas | chem
+unit: %
+def: Crude oil processed by a refinery as a percentage of its rated crude distillation capacity over the period.
+simple: How much of the refinery's crude capacity we used.
+why: Refinery margins depend on running full. Low utilization means unplanned outages, turnarounds or poor margins.
+f: Utilization = crude processed / crude distillation capacity x 100
+fx: Crude processed = barrels per day run | Crude distillation capacity = rated barrels per calendar day
+v: c | Crude processed | barrels per day | 168,000
+v: k | Crude distillation capacity | barrels per day | 190,000 | 1-
+x: c / k * 100
+r: The refinery ran at {r}% of capacity.
+ex: A refinery rated at 190,000 barrels per calendar day processes an average of 168,000.
+int: Turnaround years lower it; compare multi-year averages.
+q: Are we using our refining capacity?
+rel: capacity-utilization | unplanned-shutdowns
+
+## unplanned-shutdowns
+n: Unplanned Shutdowns
+aka: Trips | Unplanned process shutdowns
+fam: utility
+cat: reliability | safety | capacity
+sq: S | D
+dir: lower
+ind: oilgas | chem | utilities | pulp
+unit: events per year
+def: The number of unplanned shutdowns or trips of a process unit or facility in a period.
+simple: How often the plant stops without being planned to.
+why: Each trip loses production and creates start-up risk; start-ups and shutdowns are when many process safety incidents happen.
+f: Unplanned shutdowns = count of unplanned trips in the period (often also per unit per year)
+fx: Unplanned trip = a stop not in the operating plan, by the facility's definition
+nocalc: A count of events, read by unit and cause.
+wex: A gas plant records 7 unplanned shutdowns in a year: 3 from instrument faults, 2 from compressor failures, 1 from a power dip and 1 from a high-level trip. The headline is 7, and the cause split shows instruments as the first target.
+req: Shutdown log with time, unit and cause | Production lost per event
+int: Track lost production and start-up hours per trip as well as the count.
+q: How often do our units stop unexpectedly?
+rel: unplanned-downtime | production-efficiency-oilgas | process-safety-events
+
+## process-safety-events
+n: Process Safety Event Rate
+aka: Loss of primary containment rate | Tier 1 process safety events
+fam: safety
+cat: safety | risk | environment
+sq: S | E
+ind: oilgas | chem | pharma | pulp | utilities
+unit: events per 200,000 hours
+def: The number of process safety events (unplanned releases of material or energy from primary containment above a severity threshold) per 200,000 hours worked.
+simple: How often hazardous material or energy escapes from pipes, vessels and equipment.
+why: Process safety incidents can be catastrophic and are not predicted by personal injury rates. A specific measure keeps attention on containment.
+f: PSE rate = process safety events x 200,000 / hours worked
+fx: Process safety events = releases meeting the stated severity tier | Hours worked = employee and contractor hours
+v: e | Process safety events | events | 3
+v: h | Hours worked | hours | 1,800,000 | 1-
+x: e * 200000 / h
+r: The site had {r} process safety events per 200,000 hours.
+ex: A chemical site records 3 releases above its tier threshold in a year with 1.8 million hours worked.
+int: The industry uses tiered definitions published by industry bodies; state which definition and tier is used. Lower tiers give more data for trend.
+q: Are we keeping hazardous material inside the equipment?
+rel: high-potential-incidents | unplanned-shutdowns | trir
+alt: Some companies normalise per million hours or per unit of throughput. The tier thresholds, not the arithmetic, decide what counts.
+
+## methane-intensity
+n: Methane Emissions Intensity
+fam: environment
+cat: environment | sustain
+sq: E
+ind: oilgas | agri | water
+unit: % of gas produced
+def: Methane emitted (from venting, flaring inefficiency, leaks and incomplete combustion) as a percentage of natural gas produced or marketed.
+simple: What share of the gas we produce leaks or is vented into the air as methane.
+why: Methane is a powerful greenhouse gas, and leaked gas is lost product. Investors and regulators ask for this figure.
+f: Methane intensity = methane emitted (volume) / natural gas produced (volume) x 100
+fx: Methane emitted = from measurement and estimation across sources | Natural gas produced = gas volume in the period
+v: m | Methane emitted | thousand m3 | 340
+v: g | Natural gas produced | thousand m3 | 130,000 | 0.01-
+x: m / g * 100
+r: Methane emissions were {r}% of gas produced.
+ex: A gas producer estimates 340 thousand cubic metres of methane emitted against 130 million cubic metres produced in a year.
+int: Measurement-based estimates often come in higher than factor-based ones; state the method.
+q: How much of our gas escapes as methane?
+rel: scope-1-emissions | co2-per-tonne
+
+## reactor-conversion
+n: Reactor Conversion
+aka: Conversion rate
+fam: yield
+cat: process | quality
+sq: Q | C
+ind: chem | pharma | oilgas | plastics
+unit: %
+def: The fraction of a key reactant fed to a reactor that is consumed by reaction, whatever products it forms.
+simple: How much of the main ingredient the reactor uses up.
+why: Low conversion means more unreacted material to separate and recycle, which uses energy and capacity.
+f: Conversion = (reactant in - reactant out) / reactant in x 100
+fx: Reactant in = moles or mass of key reactant fed | Reactant out = unreacted reactant leaving
+v: i | Reactant fed | kmol | 1,000 | 0.0001-
+v: o | Reactant leaving unreacted | kmol | 140
+x: (i - o) / i * 100
+r: The reactor converted {r}% of the reactant.
+ex: A reactor is fed 1,000 kmol of reactant per hour and 140 kmol leaves unreacted.
+int: High conversion with poor selectivity makes by-products instead; read the two together.
+q: How much of our feed is reacting?
+rel: selectivity | yield | catalyst-life
+
+## selectivity
+n: Selectivity
+fam: yield
+cat: process | quality | cost
+sq: Q | C
+ind: chem | pharma | oilgas | plastics
+unit: %
+def: The share of the reactant consumed that forms the desired product, rather than by-products.
+simple: Of the ingredient that reacts, how much turns into what we want.
+why: Poor selectivity wastes feedstock and creates by-products to separate or dispose of.
+f: Selectivity = reactant converted to desired product / reactant converted x 100
+fx: Reactant converted to desired product = from product analysis and stoichiometry | Reactant converted = total reactant consumed
+v: d | Reactant converted to desired product | kmol | 790
+v: c | Reactant converted in total | kmol | 860 | 0.0001-
+x: d / c * 100
+r: {r}% of the converted reactant formed the desired product.
+ex: Of the 860 kmol converted above, 790 kmol formed the desired product.
+int: Overall yield equals conversion times selectivity (as fractions).
+q: Is our reaction making the product we want?
+rel: reactor-conversion | yield | catalyst-life
+
+## catalyst-life
+n: Catalyst Life
+aka: Catalyst run length
+fam: reliability
+cat: asset | cost | process
+sq: C
+ind: chem | oilgas | plastics
+unit: tonnes of product per kg of catalyst
+def: The amount of product made per unit of catalyst over its useful life, or the run length in months before the catalyst must be changed.
+simple: How much product a load of catalyst makes before it wears out.
+why: Catalyst changes cost money and stop the unit. Longer life with stable performance lowers cost.
+f: Catalyst productivity = product made over the catalyst's life / catalyst charged
+fx: Product made = tonnes produced on the catalyst load | Catalyst charged = kg of catalyst loaded
+v: p | Product made on the catalyst load | tonnes | 54,000
+v: c | Catalyst charged | kg | 18,000 | 0.01-
+x: p / c
+r: The catalyst load made {r} tonnes of product per kg.
+ex: A reactor's 18,000 kg catalyst load produced 54,000 tonnes of product before replacement.
+int: Watch conversion and selectivity as the catalyst ages; changing too late costs more than the catalyst saves.
+q: How productive is our catalyst over its life?
+rel: reactor-conversion | selectivity
+
+## clinker-factor
+n: Clinker Factor
+aka: Clinker-to-cement ratio
+fam: environment
+cat: environment | cost | quality
+sq: E | C
+ind: cement
+unit: %
+def: Clinker as a percentage of the cement produced, the rest being gypsum and supplementary materials such as slag, fly ash or limestone.
+simple: How much clinker goes into each tonne of cement.
+why: Clinker production causes most of cement's CO2 and energy use. Lowering the factor, within product standards, cuts both.
+f: Clinker factor = clinker consumed / cement produced x 100
+fx: Clinker consumed = clinker ground into cement | Cement produced = cement tonnes
+v: c | Clinker consumed | tonnes | 744,000
+v: p | Cement produced | tonnes | 1,000,000 | 0.01-
+x: c / p * 100
+r: The clinker factor was {r}%.
+ex: A plant grinds 744,000 tonnes of clinker into 1 million tonnes of cement.
+int: Limited by product standards and customer acceptance of blended cements.
+q: How much clinker are we using for each tonne of cement?
+rel: kiln-thermal-energy | co2-per-tonne | energy-per-tonne
+
+## kiln-thermal-energy
+n: Kiln Specific Thermal Energy
+fam: energy
+cat: energy | cost
+sq: E | C
+ind: cement
+unit: GJ per tonne of clinker
+def: Fuel energy fired in the kiln and precalciner divided by tonnes of clinker produced.
+simple: How much fuel it takes to make each tonne of clinker.
+why: It is the core energy efficiency measure of a cement kiln and a main driver of fuel cost.
+f: Thermal energy = fuel energy fired / clinker produced
+fx: Fuel energy fired = fuel mass x heating value, all fuels | Clinker produced = tonnes in the period
+v: f | Fuel energy fired | GJ | 2,880,000
+v: c | Clinker produced | tonnes | 800,000 | 0.01-
+x: f / c
+r: The kiln used {r} GJ per tonne of clinker.
+ex: A kiln fires 2.88 million GJ of fuel to make 800,000 tonnes of clinker in a year.
+int: Kiln technology (number of preheater stages) sets the achievable range; stability and alternative fuel moisture move it day to day.
+q: How efficiently does our kiln use fuel?
+rel: clinker-factor | energy-per-tonne | kiln-run-factor
+
+## kiln-run-factor
+n: Kiln Run Factor
+aka: Kiln operating factor
+fam: reliability
+cat: reliability | capacity
+sq: D
+ind: cement
+unit: %
+def: The hours the kiln was producing clinker as a percentage of calendar hours in the period.
+simple: Of all the hours in the year, how many was the kiln making clinker?
+why: Kiln stops are costly: restarts burn fuel and stress refractory. Run factor is a key reliability figure in cement.
+f: Run factor = kiln operating hours / calendar hours x 100
+fx: Kiln operating hours = hours feeding raw meal and producing clinker | Calendar hours = all hours
+v: o | Kiln operating hours | hours | 7,700
+v: c | Calendar hours | hours | 8,760 | 0.01-
+x: o / c * 100
+r: The kiln ran {r}% of the year.
+ex: A kiln produces clinker for 7,700 hours in a year.
+int: Separate planned stops (refractory work) from unplanned ones.
+q: How reliably does our kiln run?
+rel: equipment-availability | kiln-thermal-energy | unplanned-downtime
+
+## free-lime
+n: Clinker Free Lime
+fam: quality
+cat: quality | process
+sq: Q
+dir: range
+ind: cement
+unit: % (lab result)
+def: The percentage of uncombined calcium oxide in clinker, measured by laboratory analysis, used to control kiln burning.
+simple: How much lime in the clinker has not combined as it should.
+why: Too high means under-burned clinker and poor cement quality; too low means over-burning and wasted fuel.
+f: Free lime = mass of uncombined CaO / mass of clinker sample x 100
+fx: Uncombined CaO = from the laboratory method | Clinker sample = sample mass
+nocalc: Produced by laboratory analysis of each clinker sample; the plant controls to a target band.
+wex: Hourly clinker samples average 1.4% free lime against a target band of 1.0 to 2.0%. Three samples above 2.5% in one shift lead the operators to raise burning-zone temperature.
+req: Laboratory free lime results by sample time | Kiln operating data for the same period
+int: Control the spread, not just the average.
+q: Is the kiln burning the clinker correctly?
+rel: kiln-thermal-energy | process-capability-cpk
+src: lab
+viz: control
+
+## pulp-yield
+n: Pulp Yield
+fam: yield
+cat: quality | cost | process
+sq: C
+ind: pulp
+unit: %
+def: Oven-dry pulp produced as a percentage of oven-dry wood (or other fibre) fed to the pulping process.
+simple: How much pulp we get from each tonne of wood.
+why: Wood is the largest cost in pulp making. Chemical pulping dissolves much of the wood, so yield varies by process and is closely managed.
+f: Pulp yield = oven-dry pulp / oven-dry wood x 100
+fx: Oven-dry pulp = pulp mass with moisture removed | Oven-dry wood = chips fed, with moisture removed
+v: p | Oven-dry pulp | tonnes | 48,000
+v: w | Oven-dry wood | tonnes | 102,000 | 0.01-
+x: p / w * 100
+r: The process yielded {r}% pulp from the wood.
+ex: A kraft mill cooks 102,000 oven-dry tonnes of chips in a month and makes 48,000 tonnes of pulp.
+int: Mechanical pulping yields far more than chemical pulping. Compare within a process.
+q: How much pulp do we get from our wood?
+rel: yield | paper-machine-efficiency | broke-rate
+
+## paper-machine-efficiency
+n: Paper Machine Efficiency
+aka: Overall machine efficiency
+fam: output
+cat: productivity | reliability
+sq: D | Q
+ind: pulp
+unit: %
+def: Saleable paper produced as a percentage of the maximum the machine could produce at its design speed and width over calendar time, combining time, speed and quality losses.
+simple: How much saleable paper the machine made compared with its maximum.
+why: Paper machines are capital-heavy and run continuously, so every loss in time, speed or broke is lost revenue.
+f: Efficiency = saleable production / maximum possible production x 100
+fx: Saleable production = tonnes shipped or ready to ship | Maximum possible production = design speed x width x basis weight x calendar time
+v: s | Saleable production | tonnes | 26,400
+v: m | Maximum possible production | tonnes | 31,000 | 1-
+x: s / m * 100
+r: The machine achieved {r}% of its maximum output.
+ex: A paper machine could make 31,000 tonnes of its grade in a month at design conditions and makes 26,400 saleable tonnes.
+int: It is close to TEEP in structure. Break it into time efficiency, speed and broke to act on it.
+q: How much of our machine's capacity becomes saleable paper?
+rel: broke-rate | sheet-breaks | teep | oee
+
+## broke-rate
+n: Broke Rate
+fam: quality
+cat: quality | cost
+sq: Q | C
+ind: pulp
+unit: %
+def: Paper or board produced but not saleable (machine broke, trim and rejected rolls) as a percentage of total production.
+simple: How much of the paper we make gets thrown back into the pulper.
+why: Broke uses fibre, energy and machine time. It is repulped, but every tonne of it lowers saleable output.
+f: Broke rate = broke tonnes / total tonnes produced x 100
+fx: Broke tonnes = off-spec, trim and machine broke | Total tonnes produced = all paper made
+v: b | Broke tonnes | tonnes | 1,900
+v: t | Total tonnes produced | tonnes | 28,300 | 0.01-
+x: b / t * 100
+r: {r}% of production became broke.
+ex: The machine above produces 28,300 tonnes in total in the month, of which 1,900 tonnes are broke.
+int: Split by cause: breaks, grade changes, trim and quality rejects.
+q: How much paper do we make twice?
+rel: paper-machine-efficiency | sheet-breaks | scrap-rate
+
+## sheet-breaks
+n: Sheet Breaks per Day
+fam: reliability
+cat: reliability | quality
+sq: D | Q
+dir: lower
+ind: pulp | plastics
+unit: breaks per day
+def: The number of times the paper (or film) web breaks on the machine per day of operation.
+simple: How often the paper sheet breaks on the machine.
+why: Each break stops production, creates broke and needs operators to rethread the machine, which carries safety risk.
+f: Sheet breaks per day = number of breaks / operating days
+fx: Number of breaks = web breaks recorded by the machine | Operating days = days the machine ran
+v: b | Number of breaks | breaks | 46
+v: d | Operating days | days | 30 | 0.01-
+x: b / d
+r: The machine had {r} breaks a day.
+ex: A paper machine records 46 web breaks in a 30-day month.
+int: Record the position and cause of each break; a few causes usually dominate.
+q: How often does our web break?
+rel: broke-rate | paper-machine-efficiency | unplanned-downtime
+
+## chemical-recovery-efficiency
+n: Chemical Recovery Efficiency
+aka: Soda recovery efficiency
+fam: yield
+cat: environment | cost | process
+sq: E | C
+ind: pulp
+unit: %
+def: The share of pulping chemicals (such as sodium) recovered by the recovery cycle and returned for reuse, compared with the chemicals that entered it.
+simple: How much of the cooking chemicals we get back and reuse.
+why: Chemical recovery makes kraft pulping economic and limits emissions. Losses must be replaced with purchased make-up chemicals.
+f: Recovery efficiency = chemical recovered / chemical entering the recovery cycle x 100
+fx: Chemical recovered = returned in white liquor | Chemical entering = in black liquor to the recovery boiler
+v: r | Chemical recovered | tonnes Na2O | 1,940
+v: e | Chemical entering recovery | tonnes Na2O | 2,000 | 0.01-
+x: r / e * 100
+r: The recovery cycle returned {r}% of the chemical.
+ex: Black liquor carries 2,000 tonnes of sodium (as Na2O) into recovery in a month and 1,940 tonnes come back as white liquor.
+int: Small losses are expensive at scale; trace them to washing, spills and recovery boiler performance.
+q: How much of our cooking chemical do we recover?
+rel: pulp-yield | environmental-compliance-rate

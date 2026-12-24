@@ -1,0 +1,328 @@
+// Transportation and logistics, warehousing and distribution, construction and infrastructure.
+
+## freight-cost-per-shipment
+n: Freight Cost per Shipment
+fam: unitcost
+cat: cost | supplychain
+sq: C
+ind: logistics | warehouse | retail | mfg
+unit: $ per shipment
+def: Total freight cost in a period divided by the number of shipments.
+simple: What it costs, on average, to send each shipment.
+why: Freight is a large and visible cost. Per-shipment cost shows the effect of consolidation, mode choice and rates.
+f: Freight cost per shipment = total freight cost / shipments
+fx: Total freight cost = carrier charges, fuel surcharges and accessorials | Shipments = shipments in the period
+v: c | Total freight cost | $ | 1,240,000
+v: n | Shipments | shipments | 5,800 | 1-
+x: c / n
+r: Each shipment cost ${r} in freight.
+ex: A distributor pays $1.24 million to carriers for 5,800 shipments in a quarter.
+int: Shipment size changes it; cost per kilogram or per unit shipped is fairer when size varies.
+q: How much does it cost us to ship each order?
+rel: vehicle-utilization | cost-per-tonne-km | on-time-delivery
+
+## cost-per-tonne-km
+n: Freight Cost per Tonne-Kilometre
+fam: unitcost
+cat: cost | supplychain
+sq: C
+ind: logistics | mining | steel | agri | oilgas
+unit: $ per tonne-km
+def: Total freight cost divided by tonne-kilometres moved (each tonne times the distance it travelled).
+simple: What it costs to move one tonne one kilometre.
+why: It removes the effect of shipment size and distance, so carriers, modes and lanes can be compared fairly.
+f: Cost per tonne-km = freight cost / tonne-kilometres
+fx: Freight cost = all charges for the moves | Tonne-kilometres = sum of (tonnes x km) for each shipment
+v: c | Freight cost | $ | 1,240,000
+v: tk | Tonne-kilometres | tonne-km | 18,600,000 | 1-
+x: c / tk
+r: Freight cost ${r} per tonne-kilometre.
+ex: The distributor above moved 18.6 million tonne-kilometres for its $1.24 million.
+int: Rail and water are usually far cheaper per tonne-km than road; compare within a mode.
+q: How efficiently are we moving freight?
+rel: freight-cost-per-shipment | vehicle-utilization | scope-3-emissions
+
+## vehicle-utilization
+n: Vehicle Utilization
+aka: Load factor | Fleet utilization
+fam: logistics
+cat: capacity | cost | sustain
+sq: C | E
+ind: logistics | warehouse | retail | constr | public
+unit: %
+def: The load carried as a percentage of the vehicle's capacity (by weight, volume or pallet positions), averaged over trips.
+simple: How full our trucks are.
+why: Partly empty vehicles cost almost as much to run as full ones. Better loading cuts cost and emissions per unit moved.
+f: Vehicle utilization = load carried / vehicle capacity x 100
+fx: Load carried = weight, volume or pallets on the trip | Vehicle capacity = maximum in the same unit
+v: l | Pallets carried | pallets | 3,960
+v: c | Pallet capacity offered | pallets | 5,200 | 1-
+x: l / c * 100
+r: Vehicles ran {r}% full.
+ex: A fleet makes 200 trips in a month with 26 pallet positions each and carries 3,960 pallets.
+int: Count empty return trips; a vehicle full outbound and empty back runs at about half.
+q: Are we running our trucks full?
+rel: freight-cost-per-shipment | cost-per-tonne-km | equipment-utilization
+
+## truck-turnaround-time
+n: Truck Turnaround Time
+aka: Dock turnaround | Dwell time
+fam: flowtime
+cat: delivery | process
+sq: D | C
+ind: logistics | warehouse | mfg | retail | steel | mining | agri
+unit: minutes
+def: The average time a truck spends on site from arrival at the gate to departure, including waiting, loading or unloading and paperwork.
+simple: How long trucks spend at our site.
+why: Long waits cost detention charges, annoy carriers and limit the trucks a dock can handle in a day.
+f: Turnaround time = sum of (departure time - arrival time) / trucks
+fx: Arrival time = gate in | Departure time = gate out
+v: s | Sum of gate-to-gate minutes | minutes | 30,600
+v: n | Trucks | trucks | 340 | 1-
+x: s / n
+r: Trucks spent {r} minutes on site on average.
+ex: A plant's shipping gate logs 340 trucks in a week with 30,600 gate-to-gate minutes between them.
+int: Split waiting from loading time; appointments and loads ready before arrival cut waiting.
+q: How long do trucks wait at our site?
+rel: dock-to-stock-time | on-time-delivery | lead-time
+
+## carrier-on-time
+n: Carrier On-Time Performance
+aka: On-time pickup and delivery (carrier)
+fam: logistics
+cat: delivery | supplychain
+sq: D
+ind: logistics | retail | mfg | warehouse
+unit: %
+def: The percentage of carrier pickups and deliveries made within the appointment or agreed window.
+simple: How often the carrier shows up and delivers on time.
+why: Carrier delays pass straight to customers. Scoring carriers is the basis for allocating freight.
+f: Carrier on-time = moves on time / total moves x 100
+fx: Moves on time = pickups or deliveries within the window | Total moves = all pickups and deliveries measured
+v: o | Moves on time | moves | 2,760
+v: t | Total moves | moves | 3,000 | 1-
+x: o / t * 100
+r: The carrier was on time for {r}% of moves.
+ex: A carrier makes 3,000 pickups and deliveries in a quarter; 240 miss their window.
+int: Separate delays caused by the shipper (late loads) from carrier delays.
+q: Can we rely on our carriers?
+rel: on-time-delivery | truck-turnaround-time
+
+## fleet-fuel-efficiency
+n: Fleet Fuel Efficiency
+fam: energy
+cat: energy | cost | environment
+sq: E | C
+ind: logistics | retail | constr | public | mining | agri
+unit: L per 100 km
+def: Fuel consumed by a fleet divided by distance travelled, expressed per 100 kilometres.
+simple: How much fuel our vehicles burn for every hundred kilometres.
+why: Fuel is one of the largest fleet costs and the main source of fleet emissions.
+f: Fuel efficiency = fuel used (L) / distance (km) x 100
+fx: Fuel used = from fuel cards or telematics | Distance = odometer or telematics kilometres
+v: f | Fuel used | L | 186,000
+v: d | Distance travelled | km | 520,000 | 1-
+x: f / d * 100
+r: The fleet used {r} litres per 100 km.
+ex: A trucking fleet burns 186,000 litres of diesel over 520,000 km in a quarter.
+int: Payload, route and idling all affect it; compare like vehicles and duty cycles.
+q: How efficiently are our vehicles using fuel?
+rel: scope-1-emissions | vehicle-utilization
+
+## picking-accuracy
+n: Picking Accuracy
+aka: Order picking accuracy | Pick accuracy
+fam: warehouse
+cat: quality | customer | process
+sq: Q
+ind: warehouse | retail | logistics | health | mfg
+unit: %
+def: The percentage of order lines picked with the correct item and quantity, as found by checks or customer feedback.
+simple: How often we pick the right thing in the right amount.
+why: Picking errors cause returns, re-shipping and unhappy customers, and they distort inventory records.
+f: Picking accuracy = lines picked correctly / lines picked x 100
+fx: Lines picked correctly = right item and quantity | Lines picked = order lines picked in the period
+v: c | Lines picked correctly | lines | 99,640
+v: t | Lines picked | lines | 100,000 | 1-
+x: c / t * 100
+r: {r}% of lines were picked correctly.
+ex: A distribution centre picks 100,000 lines in a week and 360 errors are found.
+int: At high accuracy, express errors per 10,000 lines; small percentage changes are large in customer terms.
+q: Are we sending customers exactly what they ordered?
+rel: inventory-accuracy | perfect-order-rate | order-fill-rate
+
+## dock-to-stock-time
+n: Dock-to-Stock Time
+fam: flowtime
+cat: inventory | process
+sq: D
+ind: warehouse | retail | mfg | health
+unit: hours
+def: The average elapsed time from goods arriving at the receiving dock to their being put away and available for picking in the system.
+simple: How long it takes to get received goods onto the shelf and available.
+why: Goods on the dock cannot be sold or used. Long times cause stockouts while stock is actually in the building.
+f: Dock-to-stock time = sum of (available time - arrival time) / receipts
+fx: Arrival time = truck at the dock | Available time = put away and released in the system
+v: s | Sum of dock-to-stock hours | hours | 4,320
+v: n | Receipts | receipts | 960 | 1-
+x: s / n
+r: Received goods took {r} hours to become available.
+ex: A warehouse handles 960 receipts in a month with 4,320 hours in total from arrival to available.
+int: Advance shipping notices and quality checks at the supplier shorten it.
+q: How quickly do received goods become available?
+rel: truck-turnaround-time | inventory-accuracy
+
+## warehouse-space-utilization
+n: Warehouse Space Utilization
+aka: Storage utilization
+fam: warehouse
+cat: capacity | asset | cost
+sq: C
+dir: range
+ind: warehouse | retail | mfg | logistics
+unit: %
+def: Occupied storage positions (or cubic capacity) as a percentage of total usable storage positions.
+simple: How full the warehouse storage is.
+why: Too low wastes rented or owned space; too high slows work, raises damage and blocks putaway.
+f: Space utilization = occupied positions / usable positions x 100
+fx: Occupied positions = pallet or bin locations in use | Usable positions = locations available for storage
+v: o | Occupied positions | positions | 10,200
+v: u | Usable positions | positions | 12,000 | 1-
+x: o / u * 100
+r: Storage is {r}% full.
+ex: A warehouse with 12,000 usable pallet positions has 10,200 occupied.
+int: Many operations find work slows down well before 100%; agree a practical working range for the site.
+q: Are we using our storage space well without choking the operation?
+rel: inventory-turnover | dock-to-stock-time
+
+## lines-picked-per-hour
+n: Lines Picked per Hour
+aka: Pick rate | Picking productivity
+fam: warehouse
+cat: productivity | people
+sq: C | M
+ind: warehouse | retail | health | mfg
+unit: lines per labour hour
+def: Order lines picked divided by labour hours spent picking.
+simple: How many order lines a picker completes in an hour.
+why: Picking is often the largest labour cost in a warehouse. Pick rate drives staffing and shows the effect of slotting and technology.
+f: Pick rate = lines picked / picking labour hours
+fx: Lines picked = order lines completed | Picking labour hours = hours booked to picking
+v: l | Lines picked | lines | 100,000
+v: h | Picking labour hours | hours | 1,250 | 0.01-
+x: l / h
+r: Pickers averaged {r} lines an hour.
+ex: The distribution centre above spends 1,250 labour hours picking its 100,000 lines.
+int: Order profile (lines per order, units per line) changes it; compare like with like, and never at the expense of accuracy.
+q: How productive is our picking?
+rel: picking-accuracy | labour-productivity
+
+## order-fulfilment-time
+n: Order Fulfilment Time
+aka: Click-to-ship time | Order-to-ship time
+fam: flowtime
+cat: delivery | customer
+sq: D
+ind: warehouse | retail | logistics
+unit: hours
+def: The average elapsed time from an order being released to the warehouse to its being shipped.
+simple: How long orders take to leave the building once we have them.
+why: Customer promises (same day, next day) depend on it, and it shows where orders wait inside the warehouse.
+f: Fulfilment time = sum of (ship time - release time) / orders shipped
+fx: Release time = order released for picking | Ship time = order loaded and confirmed shipped
+v: s | Sum of release-to-ship hours | hours | 33,600
+v: n | Orders shipped | orders | 8,400 | 1-
+x: s / n
+r: Orders took {r} hours from release to shipment.
+ex: An e-commerce warehouse ships 8,400 orders in a week with 33,600 hours in total from release to shipment.
+int: Report the share shipped within the promise (for example same day) as well as the average.
+q: How quickly do orders leave the warehouse?
+rel: order-cycle-time | lines-picked-per-hour | on-time-delivery
+
+## percent-plan-complete
+n: Percent Plan Complete
+ab: PPC
+fam: construction
+cat: project | delivery | process
+sq: D
+ind: constr | utilities | oilgas
+unit: %
+def: The percentage of tasks committed to in a weekly work plan that were fully completed by the end of the week.
+simple: Of the jobs the crews said they would finish this week, how many did they finish?
+why: It is the core measure of the Last Planner System of production control used in lean construction. It shows plan reliability, and the reasons for misses point to constraints to remove.
+f: PPC = tasks completed as planned / tasks planned x 100
+fx: Tasks planned = commitments in the weekly work plan | Tasks completed = fully finished, not partly done
+v: c | Tasks completed as planned | tasks | 58
+v: p | Tasks planned | tasks | 80 | 1-
+x: c / p * 100
+r: Crews completed {r}% of their weekly commitments.
+ex: Trade crews commit to 80 tasks in the weekly plan and fully complete 58.
+int: Record a reason for every miss (design, materials, prior work, weather) and work on the top reasons.
+q: Can we rely on the weekly plan?
+rel: schedule-performance-index | construction-rework-rate | schedule-adherence
+
+## construction-rework-rate
+n: Construction Rework Cost Rate
+fam: construction
+cat: quality | cost | project
+sq: Q | C
+dir: lower
+ind: constr | utilities | oilgas
+unit: % of contract value
+def: The cost of redoing construction work that did not meet requirements (from errors, omissions or changes) as a percentage of total contract value.
+simple: What it costs us to redo work on site, as a share of the job's value.
+why: Rework in construction is costly, delays the project and often causes safety incidents. Making it visible is the first step to cutting it.
+f: Rework cost rate = rework cost / contract value x 100
+fx: Rework cost = labour, material and equipment to redo work | Contract value = value of work in the period or project
+v: r | Rework cost | $ | 1,350,000
+v: c | Contract value | $ | 30,000,000 | 1-
+x: r / c * 100
+r: Rework cost {r}% of contract value.
+ex: A $30 million project records $1.35 million of rework costs.
+int: Rework is under-recorded on most sites; a simple log at the work face gives far better data than cost codes.
+q: How much are we paying to do work twice?
+rel: rework-rate | cost-of-poor-quality | percent-plan-complete
+
+## change-order-rate
+n: Change Order Rate
+fam: construction
+cat: project | cost | risk
+sq: C
+dir: lower
+ind: constr | utilities | oilgas | public
+unit: % of original contract value
+def: The value of approved change orders as a percentage of the original contract value.
+simple: How much the job grew through changes after it was signed.
+why: Changes add cost and time and often point to incomplete design or unclear scope at the start.
+f: Change order rate = approved change order value / original contract value x 100
+fx: Approved change order value = sum of approved changes | Original contract value = value at award
+v: c | Approved change order value | $ | 2,700,000
+v: o | Original contract value | $ | 30,000,000 | 1-
+x: c / o * 100
+r: Approved changes added {r}% to the original contract.
+ex: Approved change orders on the $30 million project total $2.7 million.
+int: Split owner-requested changes from those caused by design errors or site conditions.
+q: How much is our scope changing after award?
+rel: capex-budget-variance | construction-rework-rate | cost-performance-index
+
+## construction-labour-productivity
+n: Construction Labour Productivity
+aka: Installed quantity per work-hour | Productivity factor
+fam: construction
+cat: productivity | people | project
+sq: C | M
+ind: constr | utilities | oilgas
+unit: units installed per work-hour
+def: Quantity of work installed (metres of pipe, cubic metres of concrete, tonnes of steel) per work-hour spent installing it.
+simple: How much work crews put in place for each hour worked.
+why: Labour is the most variable cost in construction. Comparing installed rates with the estimate shows overruns early.
+f: Productivity = installed quantity / work-hours
+fx: Installed quantity = measured quantity in place | Work-hours = hours charged to the activity
+v: q | Installed quantity | m of pipe | 2,400
+v: h | Work-hours | hours | 1,600 | 0.01-
+x: q / h
+r: Crews installed {r} metres per work-hour.
+ex: A pipe crew installs 2,400 metres of pipe using 1,600 work-hours.
+int: Compare with the estimate's planned rate; a productivity factor (planned rate / actual rate) above 1.0 means hours are running over.
+q: Are crews installing work at the planned rate?
+rel: percent-plan-complete | cost-performance-index | labour-productivity

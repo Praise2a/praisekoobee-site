@@ -1,0 +1,350 @@
+// Energy, emissions, water and waste.
+
+## energy-per-tonne
+n: Energy Consumption per Tonne
+aka: Specific energy consumption (SEC) | Energy per unit of output
+fam: energy
+cat: energy | sustain | cost
+sq: E | C
+unit: GJ per tonne
+ind: steel | cement | pulp | chem | mining | plastics | food | gen
+def: Total energy used by a process or site, converted to a common unit, divided by the tonnes of product made in the same period.
+simple: How much energy it takes to make one tonne.
+why: It separates how efficiently energy is used from how much is produced, and it is the base for energy targets and for comparing plants of different size.
+f: Energy per tonne = total energy consumed / tonnes produced
+fx: Total energy consumed = electricity, fuels and purchased steam converted to GJ with stated factors | Tonnes produced = good output in the period
+v: e | Total energy consumed | GJ | 1,860,000
+v: t | Tonnes produced | tonnes | 88,000 | 0.01-
+x: e / t
+r: The plant used {r} GJ for each tonne produced.
+ex: A plant uses 1,860,000 GJ of electricity and gas in a quarter and produces 88,000 tonnes.
+int: Normalise for product mix and weather before calling a change an improvement, as ISO 50006 sets out. Yield losses raise the figure because scrapped tonnes used energy too.
+q: Are we using less energy for each tonne we make?
+rel: energy-intensity | electricity-consumption | natural-gas-consumption | co2-per-tonne | energy-cost-per-unit | yield
+bm: ws-energy
+ref: iso50006 | iso22400 | worldsteel-si
+alt: Electricity can be counted at the meter (final energy) or converted back to the fuel used to generate it (primary energy). The choice changes the figure a great deal; state it.
+app.steel: worldsteel reports energy intensity per tonne of crude steel across EAF and BOF routes. An EAF plant uses far less energy per tonne than an integrated plant, so route matters.
+app.cement: Usually split into thermal energy per tonne of clinker and electrical energy per tonne of cement.
+app.pulp: Reported per air-dried tonne of pulp or per tonne of paper.
+
+## energy-intensity
+n: Energy Intensity
+aka: Energy intensity of revenue
+fam: energy
+cat: energy | sustain | business
+sq: E
+unit: GJ per $ million of revenue
+ind: all
+def: Total energy used by an organization divided by an economic measure of output, usually revenue or value added.
+simple: How much energy the organization uses for each dollar of business it does.
+why: Where output is not counted in tonnes (services, mixed product portfolios), an economic denominator lets energy use be tracked and compared over time.
+f: Energy intensity = total energy consumed / revenue (in $ million)
+fx: Total energy consumed = all energy, converted to GJ | Revenue = revenue for the same period and boundary, in millions
+v: e | Total energy consumed | GJ | 46,000
+v: rv | Revenue | $ million | 210 | 0.001-
+x: e / rv
+r: The organization used {r} GJ for every $1 million of revenue.
+ex: A distribution business uses 46,000 GJ of electricity and fuel in a year with $210 million of revenue.
+int: Price changes move revenue without any change in energy use. Use a physical denominator wherever one exists.
+q: Is our energy use falling relative to the business we do?
+rel: energy-per-tonne | scope-1-emissions | scope-2-emissions
+alt: In sustainability reporting "energy intensity" is used for both physical and economic denominators. This entry is the economic version; energy consumption per tonne is the physical one.
+
+## electricity-consumption
+n: Electricity Consumption
+aka: Electrical energy use
+fam: energy
+cat: energy | cost
+sq: E | C
+unit: MWh
+ind: all
+def: Total electrical energy drawn from the grid and on-site generation in the period, measured at the meters, often also per unit of output.
+simple: How much electricity we used.
+why: Electricity is often the largest controllable energy cost and the main source of Scope 2 emissions.
+f: Electricity per unit = electricity consumed (MWh) / output
+fx: Electricity consumed = sum of utility and sub-meter readings | Output = good units or tonnes in the period
+v: e | Electricity consumed | MWh | 41,500
+v: t | Output | tonnes | 88,000 | 0.01-
+x: e / t * 1000
+r: The plant used {r} kWh of electricity per tonne.
+ex: A plant draws 41,500 MWh in a quarter while producing 88,000 tonnes.
+int: Peak demand charges can cost as much as energy. Track kW peaks as well as MWh.
+q: How much electricity are we using, and for each unit we make?
+rel: energy-per-tonne | scope-2-emissions | energy-cost-per-unit
+dp: 1
+
+## natural-gas-consumption
+n: Natural Gas Consumption
+fam: energy
+cat: energy | cost | environment
+sq: E | C
+unit: GJ per tonne
+ind: steel | cement | chem | food | pulp | plastics | gen | utilities
+def: Natural gas used for heating, reheating, drying and steam raising, measured at the meters and usually divided by output.
+simple: How much gas we burn for each tonne.
+why: Gas use drives fuel cost and Scope 1 emissions. Furnaces and dryers are where most savings are found.
+f: Gas per tonne = natural gas consumed (GJ) / tonnes produced
+fx: Natural gas consumed = metered volume converted to GJ with the supplier's heating value | Tonnes produced = output from the gas-using process
+v: g | Natural gas consumed | GJ | 160,000
+v: t | Tonnes heated | tonnes | 120,000 | 0.01-
+x: g / t
+r: The furnace used {r} GJ of gas per tonne heated.
+ex: A reheat furnace burns 160,000 GJ of gas in a month to heat 120,000 tonnes of steel.
+int: Hot charging, burner tuning and door losses move it. Compare at similar throughput, since furnaces lose efficiency at low load.
+q: How efficiently are we using fuel in our furnaces and boilers?
+rel: energy-per-tonne | scope-1-emissions | fuel-rate-reheat-furnace
+
+## co2-per-tonne
+n: CO2 Emissions per Tonne
+aka: Emissions intensity | Carbon intensity of product
+fam: environment
+cat: environment | sustain | energy
+sq: E
+unit: t CO2 per tonne
+ind: steel | cement | chem | pulp | mining | plastics | gen | oilgas
+def: Carbon dioxide (or CO2 equivalent) emitted within a stated boundary, divided by tonnes of product made.
+simple: How much CO2 goes into the air for each tonne we make.
+why: Customers, regulators and lenders increasingly ask for it, and carbon prices make it a cost. It shows progress independent of output volume.
+f: CO2 per tonne = CO2 emitted within the boundary / tonnes produced
+fx: CO2 emitted = direct emissions plus, if stated, purchased electricity and upstream inputs | Tonnes produced = product in the same period and boundary
+v: e | CO2 emitted within the boundary | t CO2 | 52,800
+v: t | Tonnes produced | tonnes | 88,000 | 0.01-
+x: e / t
+r: Each tonne carried {r} t of CO2 within the stated boundary.
+ex: A plant's direct and electricity emissions are 52,800 t of CO2 in a quarter for 88,000 tonnes of product.
+int: The boundary decides the number. A figure that includes Scope 2 and upstream inputs cannot be compared with one that covers only the stack.
+q: How much carbon is in each tonne of our product?
+rel: scope-1-emissions | scope-2-emissions | scope-3-emissions | energy-per-tonne
+bm: ws-co2
+ref: ghg-corp | worldsteel-si
+app.steel: worldsteel's indicator covers Scope 1, Scope 2 and some Scope 3 per tonne of crude steel, so it includes purchased iron and electricity.
+app.cement: Reported per tonne of cementitious product; clinker ratio and fuel mix drive most of it.
+
+## scope-1-emissions
+n: Scope 1 Emissions
+fam: environment
+cat: environment | sustain
+sq: E
+unit: t CO2e
+ind: all
+def: Direct greenhouse gas emissions from sources the organization owns or controls, such as fuel burned in its furnaces, boilers and vehicles, and process emissions.
+simple: The greenhouse gas that comes out of our own chimneys, tailpipes and processes.
+why: It is the part of the footprint the organization controls most directly, and the part most carbon pricing covers.
+f: Scope 1 = sum over sources of (activity data x emission factor x global warming potential)
+fx: Activity data = fuel burned or material processed | Emission factor = tonnes of gas per unit of activity | Global warming potential = conversion to CO2 equivalent
+v: g | Natural gas burned | GJ | 640,000
+v: ef | Emission factor for natural gas | t CO2e per GJ | 0.0561 | 0-
+v: d | Diesel burned | GJ | 18,000
+v: ed | Emission factor for diesel | t CO2e per GJ | 0.0741 | 0-
+x: g * ef + d * ed
+r: Direct emissions from these two fuels were {r} t CO2e.
+ex: A plant burns 640,000 GJ of natural gas and 18,000 GJ of diesel in a year. The emission factors here are illustrative; use the factors your regulator or the GHG Protocol tools publish.
+int: Process emissions (from limestone, electrodes, chemistry) can be large in heavy industry and must be added to fuel emissions.
+q: How much greenhouse gas do our own operations emit?
+rel: scope-2-emissions | scope-3-emissions | co2-per-tonne | natural-gas-consumption
+ref: ghg-corp
+mis: Using out-of-date or wrong emission factors | Leaving out process emissions and refrigerant leaks | Changing the organizational boundary without restating the base year
+
+## scope-2-emissions
+n: Scope 2 Emissions
+fam: environment
+cat: environment | sustain | energy
+sq: E
+unit: t CO2e
+ind: all
+def: Indirect greenhouse gas emissions from the generation of purchased electricity, steam, heat and cooling that the organization consumes.
+simple: The greenhouse gas released at the power plant to make the electricity we buy.
+why: For electrified operations it is often the largest part of the footprint, and it can be cut by efficiency or by buying lower-carbon energy.
+f: Scope 2 = electricity consumed x grid emission factor (location-based method)
+fx: Electricity consumed = MWh purchased | Grid emission factor = t CO2e per MWh for the grid where it is used
+v: e | Electricity consumed | MWh | 166,000
+v: f | Grid emission factor | t CO2e per MWh | 0.55 | 0-
+x: e * f
+r: Location-based Scope 2 emissions were {r} t CO2e.
+ex: A plant buys 166,000 MWh in a year from a grid with an illustrative factor of 0.55 t CO2e per MWh.
+int: The GHG Protocol Scope 2 Guidance asks for both a location-based and a market-based figure. They can differ widely when contracts for renewable power are in place.
+q: How much greenhouse gas is behind the energy we buy?
+rel: scope-1-emissions | electricity-consumption | renewable-energy-share
+ref: ghg-s2
+alt: Market-based Scope 2 uses the emission factors of the energy contracts the organization holds, not the grid average.
+
+## scope-3-emissions
+n: Scope 3 Emissions
+fam: environment
+cat: environment | sustain | supplychain
+sq: E
+unit: t CO2e
+ind: all
+def: All other indirect greenhouse gas emissions in the value chain, upstream and downstream, in the 15 categories of the GHG Protocol Scope 3 Standard, such as purchased goods, transport and use of sold products.
+simple: The greenhouse gas from everything around us: what we buy, how it is shipped and how customers use what we sell.
+why: For many companies it is most of the footprint. Customers ask suppliers for it to build their own Scope 3 figures.
+f: Scope 3 = sum over categories of (activity data x emission factor)
+fx: Activity data = tonnes bought, tonne-kilometres shipped, spend, and so on, by category | Emission factor = emissions per unit of activity for that category
+v: m | Purchased material | tonnes | 120,000
+v: fm | Emission factor for purchased material | t CO2e per tonne | 0.35 | 0-
+v: tk | Inbound freight | thousand tonne-km | 38,000
+v: ft | Emission factor for freight | t CO2e per thousand tonne-km | 0.06 | 0-
+x: m * fm + tk * ft
+r: These two categories add {r} t CO2e.
+ex: A fabricator buys 120,000 tonnes of material and moves it 38 million tonne-kilometres by truck and rail. The factors are illustrative only.
+int: Estimates rest on factors and averages; the quality of the data matters as much as the number. Report the methods by category.
+q: How much greenhouse gas sits in our supply chain and in our products' use?
+rel: scope-1-emissions | scope-2-emissions | co2-per-tonne
+ref: ghg-s3
+
+## renewable-energy-share
+n: Renewable Energy Share
+aka: Renewable electricity percentage
+fam: energy
+cat: energy | sustain
+sq: E
+dir: higher
+unit: %
+ind: all
+def: Energy (or electricity) from renewable sources as a percentage of total energy (or electricity) consumed.
+simple: How much of our energy comes from renewable sources.
+why: It tracks progress on decarbonizing purchased and on-site energy.
+f: Renewable share = renewable energy consumed / total energy consumed x 100
+fx: Renewable energy consumed = from on-site generation or backed by contracts for renewable supply | Total energy consumed = all energy in the same unit
+v: re | Renewable energy consumed | MWh | 52,000
+v: t | Total energy consumed | MWh | 166,000 | 0.01-
+x: re / t * 100
+r: {r}% of the electricity used was renewable.
+ex: A plant buys 166,000 MWh and holds contracts for 52,000 MWh of wind power.
+int: State whether the share covers electricity only or all energy, and how contracts are counted.
+q: How much of our energy is renewable?
+rel: scope-2-emissions | electricity-consumption
+
+## water-per-tonne
+n: Water Consumption per Tonne
+aka: Water intensity
+fam: environment
+cat: environment | sustain
+sq: E | C
+unit: m3 per tonne
+ind: steel | pulp | chem | food | mining | cement | textile | pharma | elec | oilgas
+def: Fresh water withdrawn (or consumed) by a site divided by tonnes of product made.
+simple: How much water it takes to make each tonne.
+why: Water is a cost and, in many regions, a constraint on operating permits and community relations.
+f: Water per tonne = fresh water withdrawn / tonnes produced
+fx: Fresh water withdrawn = water taken from municipal supply, surface or ground | Tonnes produced = output in the period
+v: w | Fresh water withdrawn | m3 | 420,000
+v: t | Tonnes produced | tonnes | 88,000 | 0.01-
+x: w / t
+r: The plant withdrew {r} m3 of fresh water per tonne.
+ex: A plant withdraws 420,000 cubic metres of fresh water in a quarter.
+int: Withdrawal and consumption are different: water returned clean to the source is withdrawn but not consumed. State which.
+q: How much water do we take to make each tonne?
+rel: water-recycling-rate | environmental-compliance-rate
+
+## water-recycling-rate
+n: Water Recycling Rate
+aka: Water reuse rate
+fam: environment
+cat: environment | sustain
+sq: E
+dir: higher
+unit: %
+ind: steel | pulp | chem | food | mining | cement | textile | elec | oilgas | water
+def: Water recirculated or reused within the site as a percentage of total water used by the processes.
+simple: How much of the water we use, we use again.
+why: Recirculation cuts withdrawal, discharge and treatment cost, and is often required where water is scarce.
+f: Recycling rate = water recirculated / (water recirculated + fresh water withdrawn) x 100
+fx: Water recirculated = flow through closed or reuse circuits | Fresh water withdrawn = make-up water from outside
+v: rc | Water recirculated | m3 | 9,200,000
+v: w | Fresh water withdrawn | m3 | 420,000
+x: rc / (rc + w) * 100
+r: {r}% of the water used was recirculated.
+ex: Cooling circuits at a plant recirculate 9.2 million cubic metres in a quarter, with 420,000 cubic metres of make-up.
+int: High recycling with poor water quality control can cause scaling and corrosion. Watch treatment chemistry alongside the rate.
+q: How much of our water use is recycled?
+rel: water-per-tonne
+
+## waste-recycling-rate
+n: Waste Recycling Rate
+aka: Waste diversion rate
+fam: environment
+cat: environment | sustain
+sq: E
+dir: higher
+unit: %
+ind: all
+def: Waste recycled, reused or recovered as a percentage of total waste generated.
+simple: How much of our waste avoids landfill.
+why: Landfill costs money and permits. Many by-products (slag, dust, scale, packaging) have value if separated.
+f: Recycling rate = waste recycled or recovered / total waste generated x 100
+fx: Waste recycled or recovered = tonnes sent for reuse, recycling or recovery | Total waste generated = all solid waste in the period
+v: r | Waste recycled or recovered | tonnes | 31,200
+v: t | Total waste generated | tonnes | 36,500 | 0.01-
+x: r / t * 100
+r: {r}% of waste was recycled or recovered.
+ex: A plant generates 36,500 tonnes of solid waste and by-products in a year; 31,200 tonnes go to recycling or sale.
+int: Whether energy recovery counts as recovery varies by jurisdiction; state the rule.
+q: How much of our waste do we keep out of landfill?
+rel: material-efficiency-steel | scrap-rate
+
+## air-emissions
+n: Air Emissions Intensity
+aka: Particulate emissions per tonne | Dust emissions
+fam: environment
+cat: environment | risk
+sq: E
+unit: kg per tonne
+ind: steel | cement | pulp | chem | mining | utilities | oilgas
+def: Mass of a regulated air pollutant (particulate matter, sulphur dioxide, nitrogen oxides) emitted per tonne of product, from stack monitoring or calculation.
+simple: How much of a pollutant goes into the air for each tonne we make.
+why: Air permits set limits on these emissions, and they affect the health of neighbours and workers.
+f: Emissions intensity = pollutant emitted (kg) / tonnes produced
+fx: Pollutant emitted = measured concentration x stack flow x hours, or a permitted calculation | Tonnes produced = output in the period
+v: e | Particulate emitted | kg | 6,600
+v: t | Tonnes produced | tonnes | 88,000 | 0.01-
+x: e / t
+r: The plant emitted {r} kg of particulate per tonne.
+ex: Stack monitoring shows 6,600 kg of particulate in a quarter at a plant producing 88,000 tonnes.
+int: Permit compliance is judged against concentration and mass limits over set averaging periods, not against this ratio.
+q: How much air pollution do we produce for each tonne?
+rel: environmental-compliance-rate | environmental-incidents
+
+## environmental-incidents
+n: Environmental Incidents
+aka: Reportable environmental incidents | Spills and releases
+fam: environment
+cat: environment | risk
+sq: E
+unit: count per period
+ind: all
+def: The number of unplanned releases, spills or permit exceedances in a period, usually split by severity and by whether they were reportable to the regulator.
+simple: How many times something escaped that should not have.
+why: Incidents carry fines, cleanup cost and loss of community trust. Counting minor ones finds weak controls before a major one.
+f: Environmental incidents = count of incidents by severity class in the period
+fx: Severity class = the organization's scale, often with "reportable to regulator" as the top level
+nocalc: A count by severity class. The worked example shows how it is reported.
+wex: A plant records 14 environmental incidents in a year: 11 minor spills contained on site, 2 permit exceedances on a stack and 1 reportable release to a creek. The headline figure is 3 reportable or exceedance events, with 11 minor events tracked for trend.
+req: Incident reports with severity and regulatory status | Permit limits and monitoring data
+int: Track minor incidents for trend, and investigate every reportable incident to its root cause.
+q: How often do we lose control of something that harms the environment?
+rel: environmental-compliance-rate | air-emissions | high-potential-incidents
+
+## environmental-compliance-rate
+n: Environmental Compliance Rate
+aka: Permit compliance rate
+fam: environment
+cat: environment | risk
+sq: E
+dir: higher
+unit: %
+ind: all
+def: The percentage of permit conditions, monitoring results or compliance checks in a period that met their limits or requirements.
+simple: How often we met the environmental rules we operate under.
+why: Repeated non-compliance can lead to fines, orders and loss of the licence to operate.
+f: Compliance rate = compliant results / total results x 100
+fx: Compliant results = monitoring results or condition checks within limits | Total results = all results required in the period
+v: c | Compliant results | results | 1,446
+v: t | Total required results | results | 1,460 | 1-
+x: c / t * 100
+r: {r}% of required results were within limits.
+ex: A site's permits require 1,460 monitoring results in a year; 1,446 are within limits and 14 exceed them.
+int: Weight by seriousness; one exceedance of a toxic limit matters more than a late report.
+q: Are we operating within our environmental permits?
+rel: environmental-incidents | air-emissions | water-per-tonne

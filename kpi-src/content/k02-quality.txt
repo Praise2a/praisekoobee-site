@@ -1,0 +1,478 @@
+// Quality metrics shared across industries.
+
+## first-pass-yield
+n: First Pass Yield
+ab: FPY
+aka: First Time Through (FTT) | Throughput yield (single step)
+fam: yield
+cat: quality | process
+sq: Q
+unit: %
+ind: mfg | mining
+def: The percentage of units that complete a process step, or a whole process, to specification the first time, without scrap, rework, repair or retest.
+simple: Of the units that started, how many came out right without any fixing?
+why: Rework hides in normal yield figures because the unit is eventually good. FPY counts the fixing as a failure, so the hidden factory of repair and retest becomes visible.
+f: FPY = units passing first time / units entering x 100
+fx: Units entering = units that started the step | Units passing first time = units that met specification with no scrap, rework, repair or retest
+v: ent | Units entering | units | 1,000 | 0.0001-
+v: ok | Units passing first time | units | 926
+x: ok / ent * 100
+r: {r}% of units went through right first time; the rest needed scrap, rework or retest.
+ex: 1,000 welded assemblies enter final inspection; 926 pass with no repair or retest.
+int: Use it per step and multiply the steps to get rolled throughput yield for the whole process.
+q: How much of our output is right without any fixing?
+rel: rolled-throughput-yield | rework-rate | scrap-rate | quality-rate | right-first-time
+ref: iso22400
+gl: fpy
+alt: Automotive plants often call this First Time Through and subtract scrap, rework, retests and out-of-line repairs from units entering. The arithmetic is the same.
+app.auto: Reported as First Time Through for each line and the whole plant.
+app.elec: Measured at each test station (in-circuit, functional) as first-pass test yield.
+app.steel: Used for finishing lines such as hydrotest and ultrasonic testing, where retests are common.
+
+## right-first-time
+n: Right First Time
+ab: RFT
+aka: First Time Right (FTR) | Done right first time
+fam: quality
+cat: quality | opex
+sq: Q
+dir: higher
+unit: %
+ind: all
+def: The percentage of completed jobs, orders, batches or documents that needed no correction at any stage, counting every error that had to be fixed, including paperwork.
+simple: Of all the jobs we finished, how many needed nothing redone?
+why: It applies the first-pass idea to whole jobs, including transactions and records, so errors in paperwork and approvals are counted alongside physical defects.
+f: RFT = jobs completed with no correction / jobs completed x 100
+fx: Jobs completed = orders, batches, documents or tasks finished in the period | Jobs with no correction = those that needed no rework, amendment or repeat step
+v: ok | Jobs completed with no correction | jobs | 361
+v: all | Jobs completed | jobs | 400 | 1-
+x: ok / all * 100
+r: {r}% of the jobs were done right first time.
+ex: A pharmaceutical packaging area completes 400 batch records in a quarter; 39 needed a correction before release.
+int: The definition of "correction" must be written down. If small corrections are excluded, the figure looks better than the work.
+q: How often do we have to go back and fix work we thought was done?
+rel: first-pass-yield | batch-right-first-time | defect-rate | cost-of-poor-quality
+alt: Some organizations use FTR and RFT for unit-level first pass yield. This entry uses the job-level meaning, where one error anywhere fails the whole job.
+
+## rolled-throughput-yield
+n: Rolled Throughput Yield
+ab: RTY
+fam: yield
+cat: quality | process
+sq: Q
+unit: %
+ind: mfg
+def: The probability that a unit passes through every step of a process without a defect, found by multiplying the first pass yields of the steps.
+simple: The chance one unit gets through all the steps with nothing going wrong.
+why: A process of several steps with good-looking yields can still lose many units overall. RTY shows the compound effect.
+f: RTY = FPY1 x FPY2 x ... x FPYn
+fx: FPYi = first pass yield of step i, as a fraction
+v: y1 | FPY of step 1 | % | 98 | 0-100
+v: y2 | FPY of step 2 | % | 95 | 0-100
+v: y3 | FPY of step 3 | % | 97 | 0-100
+v: y4 | FPY of step 4 | % | 92 | 0-100
+x: y1 * y2 * y3 * y4 / 1000000
+r: Only {r}% of units get through all four steps with no defect, although no single step is below 92%.
+ex: A four-step process (forming, welding, heat treatment, testing) has first pass yields of 98%, 95%, 97% and 92%.
+int: The lowest single yield is not the whole story. Improving the worst step raises RTY most.
+q: What share of units get through the whole process with no defect at all?
+rel: first-pass-yield | dpmo | scrap-rate
+mis: Multiplying final yields that already include rework, which overstates RTY | Leaving out inspection or test steps | Comparing RTY of processes with very different numbers of steps
+
+## scrap-rate
+n: Scrap Rate
+aka: Scrap ratio
+fam: quality
+cat: quality | cost
+sq: Q | C | E
+unit: %
+ind: mfg | mining | constr
+def: Material or units scrapped as a percentage of total material or units processed in the period.
+simple: How much of what we made we had to throw away or remelt.
+why: Scrap is paid for twice: once to buy and process the material, and again in the time lost making it. It also drives material and energy intensity.
+f: Scrap rate = scrapped quantity / total quantity processed x 100
+fx: Scrapped quantity = units or mass rejected and not recoverable as first-grade product | Total quantity processed = all units or mass that entered the step
+v: sc | Scrapped quantity | tonnes | 36
+v: tot | Total quantity processed | tonnes | 1,200 | 0.01-
+x: sc / tot * 100
+r: {r}% of the material processed was scrapped.
+ex: A press shop processes 1,200 tonnes of coil in a month and scraps 36 tonnes of parts and offcuts.
+int: Separate engineered scrap (offcuts, crop ends) from defect scrap. Only the second is a quality problem, but both are cost.
+q: How much material and work are we throwing away?
+rel: rework-rate | first-pass-yield | cost-of-poor-quality | yield
+ref: iso22400
+gl: scrap-rate
+app.steel: Separated into process scrap (crops, trims) and quality downgrades; process scrap returns to the melt shop.
+app.food: Often called waste or giveaway when product is over weight; see product giveaway.
+
+## rework-rate
+n: Rework Rate
+aka: Rework ratio | Repair rate
+fam: quality
+cat: quality | cost | process
+sq: Q | C
+unit: %
+ind: mfg | constr | software
+def: Units that needed rework or repair to meet specification, as a percentage of units produced.
+simple: How many units we had to fix before they were good enough to ship.
+why: Rework uses capacity and labour without adding output, and reworked units can carry hidden risk.
+f: Rework rate = units reworked / units produced x 100
+fx: Units reworked = units that went through any repair or extra operation to pass | Units produced = all units completed
+v: rw | Units reworked | units | 58
+v: pr | Units produced | units | 1,450 | 0.0001-
+x: rw / pr * 100
+r: {r}% of units needed rework.
+ex: An assembly line produces 1,450 units in a week and sends 58 to the repair bay.
+int: Track the hours of rework as well as the count, since one complex repair can cost more than many simple ones.
+q: How much capacity are we spending fixing our own defects?
+rel: scrap-rate | first-pass-yield | cost-of-poor-quality
+ref: iso22400
+gl: rework-rate
+app.constr: Rework on site is often measured as the cost of rework as a share of contract value.
+
+## defect-rate
+n: Defect Rate
+aka: Defective rate | Nonconformance rate
+fam: quality
+cat: quality
+sq: Q
+unit: %
+ind: all
+def: The number of defective units as a percentage of units inspected or produced.
+simple: What share of units have at least one defect?
+why: It is the basic quality measure for counting how often the process produces bad output.
+f: Defect rate = defective units / units inspected x 100
+fx: Defective units = units with one or more nonconformities | Units inspected = units checked in the period
+v: d | Defective units | units | 42
+v: n | Units inspected | units | 3,000 | 1-
+x: d / n * 100
+r: {r}% of units inspected were defective.
+ex: An electronics line inspects 3,000 boards and finds 42 with at least one defect.
+int: Defective units and defects are different: one unit can carry several defects. Use DPMO when units have many opportunities for error.
+q: How often does our process make a bad unit?
+rel: dpmo | ppm-defective | first-pass-yield | scrap-rate
+
+## dpmo
+n: Defects Per Million Opportunities
+ab: DPMO
+fam: quality
+cat: quality | ci
+sq: Q
+unit: defects per million opportunities
+ind: mfg | finance | health | software
+def: The number of defects found, divided by the total opportunities for a defect (units times opportunities per unit), scaled to one million.
+simple: How many mistakes per million chances to make one.
+why: It lets processes of very different complexity be compared on one scale, and it is the base for the Six Sigma "sigma level".
+f: DPMO = defects / (units x opportunities per unit) x 1,000,000
+fx: Defects = all nonconformities found | Units = units inspected | Opportunities per unit = the number of distinct ways a unit can fail that are measured
+v: d | Defects found | defects | 57
+v: u | Units inspected | units | 2,000 | 1-
+v: o | Opportunities per unit | opportunities | 12 | 1-
+x: d / (u * o) * 1000000
+r: The process makes {r} defects per million opportunities.
+ex: 2,000 insurance claim forms are checked. Each has 12 fields that can be wrong, and 57 errors are found.
+int: The count of opportunities must be fixed and honest. Inflating it makes DPMO look better without any real change.
+q: How often does the process make a mistake, per chance to make one?
+rel: defect-rate | ppm-defective | rolled-throughput-yield | process-capability-cpk
+learn: /six-sigma-sensei/yellow-belt/ | Six Sigma Yellow Belt
+mis: Counting opportunities that are never checked | Changing the opportunity count between periods | Converting to a sigma level without saying whether the 1.5 sigma shift convention was used
+
+## ppm-defective
+n: Parts Per Million Defective
+ab: PPM
+aka: Defective PPM | Quality PPM
+fam: quality
+cat: quality | customer
+sq: Q
+unit: parts per million
+ind: mfg
+def: The number of defective parts per million parts produced, shipped or received.
+simple: How many bad parts in every million.
+why: Where defect rates are very low, percentages become awkward. PPM is the usual scale between suppliers and customers in automotive, aerospace and electronics.
+f: PPM = defective parts / total parts x 1,000,000
+fx: Defective parts = parts rejected | Total parts = parts produced, shipped or received in the period
+v: d | Defective parts | parts | 18
+v: n | Total parts | parts | 240,000 | 1-
+x: d / n * 1000000
+r: {r} parts per million were defective.
+ex: A supplier ships 240,000 brackets in a quarter and the customer rejects 18.
+int: Always say whose count is used. Customer PPM counts what the customer rejected, which is what the customer will judge you on.
+q: How many defective parts reach the next process or the customer?
+rel: supplier-ppm | customer-reject-rate | defect-rate | dpmo
+app.auto: The standard supplier quality figure in automotive supply chains.
+
+## cost-of-poor-quality
+n: Cost of Poor Quality
+ab: COPQ
+fam: quality
+cat: quality | cost | financial
+sq: Q | C
+unit: % of sales
+ind: all
+def: The internal and external failure costs of poor quality (scrap, rework, warranty, returns, complaint handling and related costs), usually stated as a percentage of sales.
+simple: What our mistakes cost us, in money.
+why: It translates quality problems into the language of the profit and loss statement, which is how improvement work gets funded.
+f: COPQ % = (internal failure cost + external failure cost) / sales x 100
+fx: Internal failure cost = scrap, rework, re-inspection and downtime from defects found before shipment | External failure cost = warranty, returns, field repair, complaints and penalties | Sales = revenue in the same period
+v: inf | Internal failure cost | $ | 1,450,000
+v: ext | External failure cost | $ | 620,000
+v: s | Sales | $ | 92,000,000 | 1-
+x: (inf + ext) / s * 100
+r: Poor quality cost {r}% of sales this year.
+ex: A components plant with sales of $92 million totals $1.45 million of internal failure costs and $0.62 million of external failure costs.
+int: Most organizations undercount COPQ because many failure costs sit in other budgets. Start with the categories you can measure and add others as data allows.
+q: How much money do quality failures cost us?
+rel: cost-of-quality | scrap-rate | rework-rate | warranty-cost-rate
+ref: asq-coq
+gl: cost-of-poor-quality
+mis: Counting only scrap and leaving out rework labour, extra freight and lost capacity | Treating a published "typical" percentage as a benchmark; ASQ does not publish one on its cost of quality page | Moving a cost from one category to another and calling it a saving
+
+## cost-of-quality
+n: Cost of Quality
+ab: COQ
+fam: quality
+cat: quality | cost
+sq: Q | C
+unit: % of sales
+ind: all
+def: The total of prevention, appraisal, internal failure and external failure costs, usually stated as a percentage of sales.
+simple: Everything quality costs us: preventing problems, checking for them and paying for the ones we miss.
+why: It shows the balance between spending to prevent and spending to fix. Moving money into prevention usually lowers the total.
+f: COQ % = (prevention + appraisal + internal failure + external failure) / sales x 100
+fx: Prevention = training, quality planning, process design | Appraisal = inspection, testing, audits | Internal and external failure = as in cost of poor quality
+v: p | Prevention cost | $ | 380,000
+v: a | Appraisal cost | $ | 910,000
+v: i | Internal failure cost | $ | 1,450,000
+v: e | External failure cost | $ | 620,000
+v: s | Sales | $ | 92,000,000 | 1-
+x: (p + a + i + e) / s * 100
+r: Quality cost {r}% of sales in total, of which failure costs are the larger part.
+ex: The same plant as the cost of poor quality example also spends $380,000 on prevention and $910,000 on inspection and testing.
+int: Watch the mix, not only the total. A rising share in prevention with falling failure costs is the pattern to aim for.
+q: Is our spending on quality going into prevention or into fixing failures?
+rel: cost-of-poor-quality | scrap-rate | inspection-cost-ratio
+ref: asq-coq
+
+## internal-reject-rate
+n: Internal Reject Rate
+aka: In-process reject rate
+fam: quality
+cat: quality
+sq: Q
+unit: %
+ind: mfg
+def: Units rejected at internal inspection points before shipment, as a percentage of units inspected.
+simple: How many units our own checks catch as bad.
+why: It shows how well the process holds quality before the customer sees it, and where inspection is catching problems that should be prevented.
+f: Internal reject rate = units rejected internally / units inspected internally x 100
+fx: Units rejected internally = rejects at any internal inspection or test | Units inspected internally = units passed through those checks
+v: r | Units rejected internally | units | 96
+v: n | Units inspected internally | units | 4,800 | 1-
+x: r / n * 100
+r: Internal checks rejected {r}% of units.
+ex: A forging line's three inspection points check 4,800 parts in a week and reject 96.
+int: A rising internal rate with a flat customer rate means inspection is working but the process is not. Fix the process.
+q: How often do our own checks stop a bad unit?
+rel: customer-reject-rate | first-pass-yield | defect-rate
+
+## customer-reject-rate
+n: Customer Reject Rate
+aka: Customer return rate | External reject rate
+fam: quality
+cat: quality | customer
+sq: Q
+unit: %
+ind: mfg
+def: Units rejected or returned by customers as a percentage of units shipped in the period.
+simple: How many of the units we shipped did customers send back?
+why: It is the quality the customer actually experiences, and it carries the highest cost per defect.
+f: Customer reject rate = units rejected by customers / units shipped x 100
+fx: Units rejected by customers = units returned or rejected for quality | Units shipped = units delivered in the period
+v: r | Units rejected by customers | units | 7
+v: n | Units shipped | units | 52,000 | 1-
+x: r / n * 100
+r: Customers rejected {r}% of shipped units.
+ex: A plant ships 52,000 units in a quarter and customers reject 7.
+int: At low levels express it as PPM. Match rejects to the shipment period they came from, not the month they were reported.
+q: How much bad product are we shipping to customers?
+rel: ppm-defective | customer-complaints | warranty-cost-rate | internal-reject-rate
+
+## customer-complaints
+n: Customer Complaints
+aka: Complaint rate | Complaints per million units
+fam: customer
+cat: customer | quality
+sq: Q
+dir: lower
+unit: complaints per million units shipped
+ind: all
+def: The number of formal customer complaints received in a period, often normalised per million units, per thousand orders or per thousand customers.
+simple: How often customers tell us something went wrong.
+why: Complaints show problems from the customer's side, including delivery, documents and service, not only product defects.
+f: Complaint rate = complaints received / units shipped x 1,000,000
+fx: Complaints received = formal complaints logged in the period | Units shipped = units delivered in the same period
+v: c | Complaints received | complaints | 14
+v: u | Units shipped | units | 2,600,000 | 1-
+x: c / u * 1000000
+r: There were {r} complaints for every million units shipped.
+ex: A food producer ships 2.6 million cases in a quarter and logs 14 formal complaints.
+int: A rise can mean worse performance or easier complaining. Read the categories, not only the count.
+q: How often are customers unhappy enough to complain?
+rel: customer-reject-rate | net-promoter-score | customer-satisfaction | otif
+
+## process-capability-cp
+n: Process Capability Cp
+ab: Cp
+fam: quality
+cat: quality | process
+sq: Q
+dir: higher
+type: leading
+unit: ratio
+ind: mfg
+def: The ratio of the specification width to six times the short-term (within-subgroup) standard deviation of the process. It measures potential capability if the process were centred.
+simple: How many times the natural spread of the process fits inside the tolerance.
+why: It shows whether a process is precise enough to meet its tolerance at all, before asking whether it is aimed in the right place.
+f: Cp = (USL - LSL) / (6 x sigma within)
+fx: USL = upper specification limit | LSL = lower specification limit | sigma within = short-term standard deviation, estimated from subgroups (for example R-bar / d2)
+v: usl | Upper specification limit | mm | 7.40
+v: lsl | Lower specification limit | mm | 6.70
+v: s | Within-subgroup standard deviation | mm | 0.09 | 0.000001-
+x: (usl - lsl) / (6 * s)
+r: The tolerance is {r} times the process's natural spread.
+ex: A pipe wall thickness specification runs from 6.70 to 7.40 mm. Subgroup data give a within-subgroup standard deviation of 0.09 mm.
+int: Cp of 1.0 means the spread just fills the tolerance. Many customers ask for 1.33 or more, but the required value is set by the customer or the control plan, not by this dictionary.
+q: Is our process precise enough for the tolerance?
+rel: process-capability-cpk | process-performance-pp | process-performance-ppk | dpmo
+ref: nist-cap
+mis: Calculating capability on a process that is not in statistical control | Using overall standard deviation and calling it Cp | Ignoring non-normal data
+alt: Cp uses within-subgroup variation. When the overall standard deviation is used instead, the index is Pp.
+
+## process-capability-cpk
+n: Process Capability Cpk
+ab: Cpk
+fam: quality
+cat: quality | process
+sq: Q
+dir: higher
+type: leading
+unit: ratio
+ind: mfg
+def: The distance from the process mean to the nearer specification limit, divided by three times the short-term standard deviation. It measures capability allowing for how well the process is centred.
+simple: How safely the process sits inside the tolerance, counting how far off-centre it is.
+why: A precise process aimed at the wrong place still makes defects. Cpk captures both spread and centring.
+f: Cpk = min[(USL - mean) / (3 x sigma within), (mean - LSL) / (3 x sigma within)]
+fx: USL, LSL = specification limits | mean = process average | sigma within = short-term standard deviation
+v: usl | Upper specification limit | mm | 7.40
+v: lsl | Lower specification limit | mm | 6.70
+v: m | Process mean | mm | 7.18
+v: s | Within-subgroup standard deviation | mm | 0.09 | 0.000001-
+st: cu | Upper side | (usl - m) / (3 * s) |
+st: cl | Lower side | (m - lsl) / (3 * s) |
+x: min(cu, cl)
+r: Cpk is {r}, set by the side nearer its limit.
+ex: The same wall thickness process runs at a mean of 7.18 mm with a within-subgroup standard deviation of 0.09 mm.
+int: Cpk below Cp means the process is off-centre; re-centring raises Cpk up to Cp. Cpk below 1.0 means some product falls outside a limit.
+q: Is our process both precise enough and centred well enough?
+rel: process-capability-cp | process-performance-ppk | first-pass-yield
+ref: nist-cap
+mis: Reporting Cpk from a short trial run as if it described production | Mixing data from different machines or tools | Quoting Cpk without the sample size
+
+## process-performance-pp
+n: Process Performance Pp
+ab: Pp
+fam: quality
+cat: quality | process
+sq: Q
+dir: higher
+unit: ratio
+ind: mfg
+def: The specification width divided by six times the overall (long-term) standard deviation of all the data, including shifts and drift between subgroups.
+simple: How the tolerance compares with the spread the customer has actually received.
+why: Pp shows actual past performance. A big gap between Cp and Pp means the process moves around between subgroups.
+f: Pp = (USL - LSL) / (6 x sigma overall)
+fx: sigma overall = the sample standard deviation of all individual values
+v: usl | Upper specification limit | mm | 7.40
+v: lsl | Lower specification limit | mm | 6.70
+v: s | Overall standard deviation | mm | 0.12 | 0.000001-
+x: (usl - lsl) / (6 * s)
+r: Over the whole period the tolerance was {r} times the actual spread.
+ex: Over a month of wall-thickness data, including roll changes, the overall standard deviation is 0.12 mm.
+int: Pp at or below Cp. If Pp is much lower, find the between-subgroup causes (tool wear, material lots, shifts).
+q: How well did the process actually perform against the tolerance over time?
+rel: process-capability-cp | process-performance-ppk | process-capability-cpk
+alt: Terminology for Pp and Ppk follows the AIAG statistical process control approach used in automotive supply chains; some texts use the Cp names for both.
+
+## process-performance-ppk
+n: Process Performance Ppk
+ab: Ppk
+fam: quality
+cat: quality | process
+sq: Q
+dir: higher
+unit: ratio
+ind: mfg
+def: The distance from the overall mean to the nearer specification limit divided by three times the overall standard deviation.
+simple: How safely the delivered product sat inside the tolerance, counting drift and off-centre running.
+why: It is the honest picture of what shipped. Customers often ask for Ppk in initial approval and Cpk for ongoing control.
+f: Ppk = min[(USL - mean) / (3 x sigma overall), (mean - LSL) / (3 x sigma overall)]
+fx: mean = overall average | sigma overall = standard deviation of all values
+v: usl | Upper specification limit | mm | 7.40
+v: lsl | Lower specification limit | mm | 6.70
+v: m | Overall mean | mm | 7.18
+v: s | Overall standard deviation | mm | 0.12 | 0.000001-
+st: pu | Upper side | (usl - m) / (3 * s) |
+st: pl | Lower side | (m - lsl) / (3 * s) |
+x: min(pu, pl)
+r: Ppk is {r}: the delivered product sat that far inside the nearer limit, in units of three overall standard deviations.
+ex: The wall-thickness month above has an overall mean of 7.18 mm and an overall standard deviation of 0.12 mm.
+int: Below 1.0, defects reached the customer or were caught by inspection. Compare with Cpk to see how much is drift.
+q: How capable was what we actually shipped?
+rel: process-performance-pp | process-capability-cpk | ppm-defective
+
+## yield
+n: Yield
+aka: Process yield | Material yield
+fam: yield
+cat: quality | process | cost
+sq: Q | C
+unit: %
+ind: mfg | mining | oilgas | agri
+def: Good output as a percentage of input, measured in mass, volume or units across a stated process boundary.
+simple: Of what went in, how much came out as good product?
+why: Yield links quality to material cost. A one-point yield gain on an expensive input is often worth more than a large labour saving.
+f: Yield = good output / input x 100
+fx: Good output = first-grade product leaving the boundary | Input = material entering the boundary, in the same unit
+v: out | Good output | tonnes | 946
+v: inp | Input | tonnes | 1,000 | 0.01-
+x: out / inp * 100
+r: The process turned {r}% of its input into good product.
+ex: A rolling mill charges 1,000 tonnes of slabs and produces 946 tonnes of prime coil.
+int: Always state the boundary and the unit. Yields at several steps can be multiplied for the whole route.
+q: How much of what we buy and process ends up as saleable product?
+rel: scrap-rate | first-pass-yield | metallic-yield | batch-yield | material-efficiency-steel
+app.steel: Measured at each step (melt, cast, roll, finish) and multiplied for the route yield from raw material to shipped product.
+app.food: Batch yield compares finished product weight with ingredient weight.
+app.mining: Mill recovery and ore recovery are yield measures with their own definitions.
+
+## inspection-cost-ratio
+n: Inspection Cost Ratio
+aka: Appraisal cost ratio
+fam: quality
+cat: quality | cost
+sq: C | Q
+unit: % of conversion cost
+ind: mfg
+def: Appraisal cost (inspection, testing, laboratory and audit) as a percentage of total conversion cost.
+simple: How much we spend checking, compared with what we spend making.
+why: Heavy inspection usually means the process cannot be trusted. Falling appraisal cost with stable quality shows quality being built in.
+f: Inspection cost ratio = appraisal cost / conversion cost x 100
+fx: Appraisal cost = inspection, testing, laboratory and audit cost | Conversion cost = labour plus overhead to turn material into product
+v: a | Appraisal cost | $ | 910,000
+v: c | Conversion cost | $ | 21,000,000 | 1-
+x: a / c * 100
+r: Checking costs {r}% of what it costs to convert material into product.
+ex: A plant with $21 million of conversion cost spends $910,000 on inspection and testing.
+int: Do not cut inspection before the process is capable. Lower the ratio by improving capability, then reducing checks.
+q: Are we paying to inspect quality in?
+rel: cost-of-quality | process-capability-cpk | conversion-cost-per-tonne

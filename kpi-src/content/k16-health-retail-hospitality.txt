@@ -1,0 +1,395 @@
+// Healthcare and hospitals, retail and e-commerce, hospitality and tourism.
+
+## patient-waiting-time
+n: Patient Waiting Time
+aka: Door-to-provider time | Time to first assessment
+fam: health
+cat: customer | delivery | process
+sq: D | Q
+ind: health
+unit: minutes
+def: The average (or median) time from a patient's arrival or registration to first assessment by a physician or other qualified provider.
+simple: How long patients wait before they are seen.
+why: Long waits delay treatment, raise the risk that patients leave without being seen and crowd waiting areas.
+f: Waiting time = sum of (first assessment time - arrival time) / patients
+fx: Arrival time = registration or triage | First assessment time = first seen by a provider
+v: s | Sum of arrival-to-assessment minutes | minutes | 702,000
+v: n | Patients | patients | 7,800 | 1-
+x: s / n
+r: Patients waited {r} minutes on average to be seen.
+ex: An emergency department sees 7,800 patients in a month with 702,000 minutes of waiting between them.
+int: Report the median and the 90th percentile; averages hide the long waits patients remember.
+q: How long do patients wait to be seen?
+rel: average-length-of-stay | bed-occupancy | left-without-being-seen
+app.health: Health systems publish waiting-time measures with their own definitions; use the local definition when reporting.
+
+## left-without-being-seen
+n: Left Without Being Seen Rate
+ab: LWBS
+fam: health
+cat: customer | quality | risk
+sq: Q | S
+ind: health
+unit: %
+def: Patients who registered at an emergency department or clinic and left before being assessed by a provider, as a percentage of all patients who registered.
+simple: How many patients gave up waiting and left.
+why: These patients may need care they did not receive. The rate rises with crowding and long waits.
+f: LWBS rate = patients who left before assessment / patients registered x 100
+fx: Patients who left before assessment = recorded as left without being seen | Patients registered = all registrations
+v: l | Patients who left before assessment | patients | 312
+v: r | Patients registered | patients | 7,800 | 1-
+x: l / r * 100
+r: {r}% of registered patients left before being seen.
+ex: Of 7,800 patients registered in a month, 312 left before seeing a provider.
+int: Follow up where possible; some patients who leave are at risk.
+q: Are patients leaving before we can treat them?
+rel: patient-waiting-time | bed-occupancy
+
+## bed-occupancy
+n: Bed Occupancy Rate
+fam: health
+cat: capacity | asset
+sq: D | C
+dir: range
+ind: health
+unit: %
+def: Occupied bed-days as a percentage of available bed-days in the period.
+simple: How full the hospital's beds are.
+why: Very high occupancy leaves no room for surges, slows admissions from emergency and is linked with infection risk; low occupancy wastes resources.
+f: Bed occupancy = occupied bed-days / available bed-days x 100
+fx: Occupied bed-days = sum of patients in beds each day (midnight count) | Available bed-days = staffed beds x days
+v: o | Occupied bed-days | bed-days | 26,500
+v: a | Available bed-days | bed-days | 28,500 | 1-
+x: o / a * 100
+r: Beds were {r}% occupied.
+ex: A hospital with 950 staffed beds records 26,500 occupied bed-days in a 30-day month.
+int: Midnight counts understate daytime occupancy. Many systems aim for a working range below 100% to keep flow.
+q: Do we have room for the next patient?
+rel: average-length-of-stay | patient-waiting-time | capacity-utilization
+
+## average-length-of-stay
+n: Average Length of Stay
+ab: ALOS
+fam: health
+cat: process | cost | capacity
+sq: D | C
+ind: health
+unit: days
+def: Total inpatient days of patients discharged in a period divided by the number of discharges.
+simple: How long patients stay in hospital, on average.
+why: Length of stay drives bed capacity and cost. Delays waiting for tests, specialists or discharge arrangements add days that do not help the patient.
+f: ALOS = inpatient days of discharged patients / discharges
+fx: Inpatient days = days from admission to discharge for patients discharged | Discharges = patients discharged in the period
+v: d | Inpatient days of discharged patients | days | 26,000
+v: n | Discharges | discharges | 4,700 | 1-
+x: d / n
+r: Patients stayed {r} days on average.
+ex: The hospital above discharges 4,700 patients in a month who had 26,000 inpatient days between them.
+int: Compare by diagnosis group; case mix explains much of the difference between hospitals.
+q: Are patients staying longer than their care requires?
+rel: bed-occupancy | readmission-rate | patient-waiting-time
+
+## readmission-rate
+n: 30-Day Readmission Rate
+fam: health
+cat: quality | customer | cost
+sq: Q
+ind: health
+unit: %
+def: Patients readmitted (unplanned) within 30 days of discharge as a percentage of discharges in the period.
+simple: How many patients come back to hospital soon after going home.
+why: Some readmissions point to care or discharge planning that could be better. Payers use the measure in quality programs.
+f: Readmission rate = unplanned readmissions within 30 days / index discharges x 100
+fx: Unplanned readmissions within 30 days = readmissions to any acute hospital, by the stated rule | Index discharges = discharges that start a 30-day window
+v: r | Unplanned readmissions within 30 days | readmissions | 470
+v: d | Index discharges | discharges | 4,700 | 1-
+x: r / d * 100
+r: {r}% of discharges were followed by an unplanned readmission within 30 days.
+ex: Of 4,700 discharges, 470 patients are readmitted unplanned within 30 days.
+int: Risk adjustment is needed to compare hospitals. The US CMS program uses risk-standardized 30-day measures for six conditions and procedures.
+q: Are patients going home ready, with the support they need?
+rel: average-length-of-stay | medication-error-rate
+ref: cms-hrrp
+
+## medication-error-rate
+n: Medication Error Rate
+fam: health
+cat: quality | safety | risk
+sq: Q | S
+ind: health
+unit: errors per 1,000 doses
+def: Reported medication errors (wrong drug, dose, patient, route or time) per 1,000 doses administered.
+simple: How often a medication mistake happens, per thousand doses given.
+why: Medication errors are a leading preventable cause of patient harm. Measuring them guides safer systems such as barcode checking.
+f: Error rate = medication errors / doses administered x 1,000
+fx: Medication errors = errors reported or detected | Doses administered = from the medication administration record
+v: e | Medication errors | errors | 54
+v: d | Doses administered | doses | 180,000 | 1-
+x: e / d * 1000
+r: There were {r} medication errors per 1,000 doses.
+ex: A hospital gives 180,000 doses in a month and 54 errors are reported.
+int: Reported rates depend on reporting culture. Rising reports after a safety campaign can be good news.
+q: How safely are we giving medicines?
+rel: readmission-rate | near-miss-reporting-rate
+
+## operating-room-utilization
+n: Operating Room Utilization
+fam: health
+cat: capacity | productivity
+sq: D | C
+ind: health
+unit: %
+def: Patient-in-room time (plus turnover time, by the hospital's rule) as a percentage of staffed operating room time allocated.
+simple: How much of the staffed operating room time is used for surgery.
+why: Operating rooms are among the most expensive resources in a hospital; idle staffed time and late starts are costly.
+f: OR utilization = in-room time used / staffed time allocated x 100
+fx: In-room time used = patient in to patient out, plus allowed turnover | Staffed time allocated = block hours scheduled
+v: u | In-room time used | hours | 1,180
+v: a | Staffed time allocated | hours | 1,440 | 0.01-
+x: u / a * 100
+r: Operating rooms were used {r}% of staffed time.
+ex: A surgical suite allocates 1,440 staffed hours in a month and uses 1,180.
+int: First-case on-time starts and turnover time are the levers. Very high utilization can mean overruns and cancellations.
+q: Are we using our staffed operating room time?
+rel: bed-occupancy | capacity-utilization | changeover-time
+
+## sales-per-square-metre
+n: Sales per Square Metre
+fam: retail
+cat: business | productivity | asset
+sq: C
+ind: retail
+unit: $ per m2 per year
+def: Store sales in a period divided by selling floor area.
+simple: How much each square metre of store earns.
+why: Space is a retailer's main fixed cost. Sales density compares stores and guides layout and range decisions.
+f: Sales per m2 = sales / selling area
+fx: Sales = net sales in the period | Selling area = floor area open to customers
+v: s | Annual net sales | $ | 9,600,000
+v: a | Selling area | m2 | 1,600 | 0.01-
+x: s / a
+r: The store earned ${r} per square metre.
+ex: A store with 1,600 square metres of selling space has annual net sales of $9.6 million.
+int: Compare stores of similar format and location.
+q: Is our store space earning its keep?
+rel: conversion-rate | average-transaction-value | gross-margin
+
+## conversion-rate
+n: Conversion Rate
+fam: retail
+cat: customer | business
+sq: C
+ind: retail | hospitality
+unit: %
+def: The number of transactions (orders) as a percentage of visitors (store footfall or website sessions) in the same period.
+simple: Of the people who came in or visited the site, how many bought something?
+why: It shows how well the store or site turns interest into sales, separate from how many people it attracts.
+f: Conversion rate = transactions / visitors x 100
+fx: Transactions = completed sales or orders | Visitors = counted footfall or sessions
+v: t | Transactions | transactions | 3,240
+v: v | Visitors | visitors | 18,000 | 1-
+x: t / v * 100
+r: {r}% of visitors bought something.
+ex: A store counts 18,000 visitors in a week and records 3,240 transactions.
+int: Counting methods differ (people counters, sessions); keep them consistent.
+q: Are we turning visitors into customers?
+rel: average-transaction-value | sales-per-square-metre
+
+## average-transaction-value
+n: Average Transaction Value
+aka: Average order value | Basket size (value)
+fam: retail
+cat: business | customer
+sq: C
+ind: retail | hospitality
+unit: $ per transaction
+def: Total sales divided by the number of transactions in the period.
+simple: How much customers spend each time they buy.
+why: Revenue is visitors times conversion times average value. Each part needs its own actions.
+f: Average transaction value = sales / transactions
+fx: Sales = net sales | Transactions = number of sales
+v: s | Net sales | $ | 186,000
+v: t | Transactions | transactions | 3,240 | 1-
+x: s / t
+r: Customers spent ${r} per transaction on average.
+ex: The store above takes $186,000 from its 3,240 transactions in the week.
+int: Promotions can lift it while cutting margin; read it with gross margin.
+q: How much do customers spend each time?
+rel: conversion-rate | sales-per-square-metre
+
+## on-shelf-availability
+n: On-Shelf Availability
+ab: OSA
+aka: In-stock rate
+fam: retail
+cat: inventory | customer | delivery
+sq: D
+ind: retail
+unit: %
+def: The percentage of products (or product-store combinations) that are on the shelf and available to buy when checked.
+simple: How often what customers want is actually on the shelf.
+why: An empty shelf is a lost sale, and customers who find gaps may switch store.
+f: On-shelf availability = items available on shelf / items checked x 100
+fx: Items checked = SKUs audited on the shelf | Available = at least one sellable unit present
+v: a | Items available on the shelf | items | 4,610
+v: c | Items checked | items | 4,800 | 1-
+x: a / c * 100
+r: {r}% of items checked were on the shelf.
+ex: A shelf audit checks 4,800 products and finds 190 with no stock on the shelf.
+int: Often the stock is in the back room or the system shows stock that is not there; check both.
+q: Can customers find what they came for?
+rel: inventory-accuracy | order-fill-rate | backorder-rate
+
+## inventory-shrinkage
+n: Inventory Shrinkage
+aka: Shrink rate
+fam: retail
+cat: inventory | cost | risk
+sq: C
+dir: lower
+ind: retail | warehouse
+unit: % of sales
+def: The value of inventory lost to theft, damage, errors and fraud (the difference between book and physical inventory) as a percentage of sales.
+simple: How much stock disappears without being sold.
+why: Shrink comes straight off the bottom line. Its causes range from theft to receiving and pricing errors.
+f: Shrinkage = (book inventory value - physical inventory value) / sales x 100
+fx: Book inventory value = what the system says should be on hand | Physical inventory value = what the count finds
+v: b | Book inventory value | $ | 1,240,000
+v: p | Physical inventory value | $ | 1,198,000
+v: s | Sales in the period | $ | 9,600,000 | 1-
+x: (b - p) / s * 100
+r: Shrinkage was {r}% of sales.
+ex: A store's book inventory is $1.24 million and the year-end count finds $1.198 million; annual sales are $9.6 million.
+int: Split into known causes (damage, expired stock) and unknown loss.
+q: How much stock are we losing without a sale?
+rel: inventory-accuracy | on-shelf-availability
+
+## return-rate
+n: Return Rate
+fam: retail
+cat: customer | quality | cost
+sq: Q | C
+dir: lower
+ind: retail
+unit: %
+def: Units (or order value) returned by customers as a percentage of units (or value) sold in the same period.
+simple: How much of what we sell comes back.
+why: Returns cost freight, handling and often the product's value. Reasons point to sizing, descriptions or quality problems.
+f: Return rate = units returned / units sold x 100
+fx: Units returned = returns received | Units sold = units shipped in the matching period
+v: r | Units returned | units | 6,300
+v: s | Units sold | units | 42,000 | 1-
+x: r / s * 100
+r: {r}% of units sold were returned.
+ex: An online apparel shop sells 42,000 units in a quarter and receives 6,300 returns.
+int: Match returns to the sale period; track return reasons by product.
+q: Why are customers sending products back, and how often?
+rel: customer-complaints | customer-satisfaction | picking-accuracy
+
+## revpar
+n: Revenue per Available Room
+ab: RevPAR
+fam: hospitality
+cat: business | capacity
+sq: C
+ind: hospitality
+unit: $ per available room-night
+def: Room revenue divided by room-nights available in the period; equivalently, average daily rate times occupancy.
+simple: How much room revenue each room earns per night, whether or not it was sold.
+why: It combines price and occupancy, so a hotel cannot look good by filling rooms at a loss or by pricing rooms out of reach.
+f: RevPAR = room revenue / available room-nights
+fx: Room revenue = revenue from rooms | Available room-nights = rooms x nights
+v: r | Room revenue | $ | 1,650,000
+v: a | Available room-nights | room-nights | 9,000 | 1-
+x: r / a
+r: RevPAR was ${r}.
+ex: A 300-room hotel earns $1.65 million in room revenue in a 30-day month.
+int: Compare with the competitive set of similar hotels in the same market.
+q: How much revenue does each room generate?
+rel: hotel-occupancy | adr
+
+## hotel-occupancy
+n: Hotel Occupancy Rate
+fam: hospitality
+cat: capacity | business
+sq: C
+ind: hospitality
+unit: %
+def: Room-nights sold as a percentage of room-nights available.
+simple: How many of our rooms were filled.
+why: It is the basic demand measure for a hotel, read with price to manage revenue.
+f: Occupancy = room-nights sold / room-nights available x 100
+fx: Room-nights sold = paid rooms occupied per night, summed | Room-nights available = rooms x nights
+v: s | Room-nights sold | room-nights | 6,900
+v: a | Room-nights available | room-nights | 9,000 | 1-
+x: s / a * 100
+r: The hotel was {r}% occupied.
+ex: The 300-room hotel sells 6,900 room-nights in the month.
+int: Complimentary rooms are usually excluded; state the rule.
+q: How full is the hotel?
+rel: revpar | adr | bed-occupancy
+
+## adr
+n: Average Daily Rate
+ab: ADR
+fam: hospitality
+cat: business | customer
+sq: C
+ind: hospitality
+unit: $ per room-night sold
+def: Room revenue divided by room-nights sold.
+simple: The average price we got for each room sold.
+why: Together with occupancy it explains RevPAR and shows pricing power.
+f: ADR = room revenue / room-nights sold
+fx: Room revenue = revenue from rooms | Room-nights sold = paid room-nights
+v: r | Room revenue | $ | 1,650,000
+v: s | Room-nights sold | room-nights | 6,900 | 1-
+x: r / s
+r: The average rate was ${r} per room-night.
+ex: The 300-room hotel's 6,900 room-nights brought $1.65 million.
+int: Discounting can raise occupancy and lower ADR; RevPAR shows the net effect.
+q: What price are we achieving for our rooms?
+rel: revpar | hotel-occupancy
+
+## table-turnover
+n: Table Turnover Rate
+aka: Table turns
+fam: hospitality
+cat: capacity | productivity
+sq: C | D
+ind: hospitality
+unit: turns per table per service
+def: The number of parties seated in a service divided by the number of tables.
+simple: How many times each table is used in a meal service.
+why: Restaurant capacity is tables times turns. Faster service with a good experience raises revenue without more space.
+f: Table turnover = parties seated / tables
+fx: Parties seated = groups served in the service | Tables = tables available
+v: p | Parties seated | parties | 132
+v: t | Tables | tables | 40 | 1-
+x: p / t
+r: Each table turned {r} times in the service.
+ex: A restaurant with 40 tables seats 132 parties during a dinner service.
+int: Pushing turns too hard hurts reviews; balance with guest satisfaction.
+q: Are we using our tables fully during service?
+rel: capacity-utilization | customer-satisfaction
+
+## guest-review-score
+n: Guest Review Score
+fam: customer
+cat: customer | quality
+sq: Q
+ind: hospitality | retail | health
+unit: score out of 5 (or 10)
+def: The average rating guests give in online reviews or post-stay surveys over a period, on the platform's scale.
+simple: How guests rate us, on average.
+why: Review scores influence booking decisions and price. Comments point to what to fix.
+f: Review score = sum of ratings / number of ratings
+fx: Ratings = scores given by guests | Number of ratings = reviews in the period
+v: s | Sum of ratings | points | 2,232
+v: n | Number of ratings | reviews | 520 | 1-
+x: s / n
+r: Guests rated the property {r} on average.
+ex: A hotel receives 520 reviews in a quarter with ratings adding up to 2,232 on a 5-point scale.
+int: Read the comments and respond; small samples swing the average.
+q: What do guests think of their stay?
+rel: customer-satisfaction | net-promoter-score | revpar

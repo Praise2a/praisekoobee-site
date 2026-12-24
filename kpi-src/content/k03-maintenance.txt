@@ -1,0 +1,527 @@
+// Maintenance and equipment reliability.
+
+## equipment-availability
+n: Equipment Availability
+aka: Availability | Uptime ratio
+fam: reliability
+cat: reliability | maintenance | capacity
+sq: D
+unit: %
+ind: mfg | mining | oilgas | utilities | renew | logistics | telecom | water
+def: The time equipment was able to run (not down for failure or other stops counted against it) as a percentage of the time it was required to run.
+simple: Of the time we needed the machine, how much of it was the machine working or ready to work?
+why: It is the first factor of OEE and the measure maintenance is most often judged on, because downtime turns straight into lost output.
+f: Availability = (required time - downtime) / required time x 100
+fx: Required time = time the equipment was planned to be available | Downtime = time it was unable to run, by the plant's stated rules
+v: req | Required time | hours | 720 | 0.01-
+v: dt | Downtime | hours | 46
+x: (req - dt) / req * 100
+r: The equipment was available {r}% of the time it was required.
+ex: A caster is required for 720 hours in a month and is down for 46 hours of breakdowns and delays.
+int: Which stops count as downtime (planned maintenance, changeovers, waiting for material) varies by plant. Compare only figures built to the same rule.
+q: When we needed the equipment, could we use it?
+rel: oee | mtbf | mttr | unplanned-downtime | operational-availability | inherent-availability
+ref: iso22400 | en15341
+gl: operational-availability-vs-operating-rate
+alt: In OEE, availability is run time divided by planned production time. Reliability engineering uses inherent and operational availability, built from MTBF and repair and support times.
+app.utilities: Plant availability follows IEEE 762 definitions in many utilities.
+app.mining: Physical availability of mobile fleets excludes time waiting for operators, which counts in utilization instead.
+
+## inherent-availability
+n: Inherent Availability
+ab: Ai
+fam: reliability
+cat: reliability | asset
+sq: D
+unit: %
+ind: mfg | mining | oilgas | aero | utilities | renew
+def: The availability a system would achieve with only corrective maintenance time counted, in an ideal support environment: MTBF divided by the sum of MTBF and MTTR.
+simple: How available the design is, if spares, people and tools were always ready.
+why: It shows the limit set by the equipment's reliability and maintainability, which design and engineering change, rather than logistics.
+f: Ai = MTBF / (MTBF + MTTR) x 100
+fx: MTBF = mean time between failures | MTTR = mean active repair time
+v: mtbf | Mean time between failures | hours | 410 | 0.01-
+v: mttr | Mean time to repair | hours | 3.5
+x: mtbf / (mtbf + mttr) * 100
+r: With perfect support, the equipment could be available {r}% of the time.
+ex: A pump has an MTBF of 410 hours and an active repair time of 3.5 hours.
+int: If operational availability is far below inherent availability, the losses are in logistics and waiting, not in the equipment.
+q: How available can this equipment be, at best?
+rel: operational-availability | equipment-availability | mtbf | mttr
+
+## operational-availability
+n: Operational Availability
+ab: Ao
+fam: reliability
+cat: reliability | asset | maintenance
+sq: D
+unit: %
+ind: mfg | mining | oilgas | aero | utilities | renew | logistics
+def: The availability experienced in real operation, including delays for parts, people, access and administration: mean time between maintenance divided by the sum of that and mean downtime.
+simple: How available the equipment really is, counting all the waiting around a repair.
+why: It is what operations gets. The gap from inherent availability measures how much the support system costs in lost time.
+f: Ao = MTBM / (MTBM + MDT) x 100
+fx: MTBM = mean time between maintenance actions, planned and unplanned | MDT = mean downtime per action, including logistics and admin delay
+v: mtbm | Mean time between maintenance | hours | 260 | 0.01-
+v: mdt | Mean downtime per action | hours | 9
+x: mtbm / (mtbm + mdt) * 100
+r: In practice the equipment was available {r}% of the time.
+ex: A packaging line has a maintenance action every 260 hours on average, and each action keeps it down 9 hours including waiting for parts.
+int: Shrinking waiting time for parts and people often raises Ao faster than any reliability project.
+q: How available is the equipment once real-world delays are counted?
+rel: inherent-availability | equipment-availability | mttr | spare-parts-fill-rate
+
+## mtbf
+n: Mean Time Between Failures
+ab: MTBF
+fam: reliability
+cat: reliability | maintenance | asset
+sq: D | C
+unit: hours
+ind: mfg | mining | oilgas | utilities | renew | aero | elec | logistics | telecom | water | health
+def: The average operating time between failures of a repairable item over a stated period.
+simple: How long the equipment runs, on average, before it breaks.
+why: It tracks whether reliability work is working, and it feeds spare parts, staffing and preventive maintenance intervals.
+f: MTBF = total operating time / number of failures
+fx: Total operating time = time the item was running in the period | Number of failures = failures that stopped or degraded the item, by the stated definition
+v: op | Total operating time | hours | 1,640
+v: n | Number of failures | failures | 4 | 1-
+x: op / n
+r: The item ran an average of {r} hours between failures.
+ex: A conveyor drive runs 1,640 hours in a quarter and fails 4 times.
+int: Needs a written failure definition. With very few failures the figure swings a lot; report the count too.
+q: How often does our equipment break down?
+rel: mttr | mttf | equipment-availability | inherent-availability | breakdown-frequency
+ref: iso22400 | iso14224
+gl: mtbf
+learn: /lean-sensei/total-productive-maintenance/ | Total Productive Maintenance course
+mis: Using calendar time instead of operating time | Counting stops that were not failures | Reporting MTBF as the expected life of a single item, which it is not
+
+## mttr
+n: Mean Time to Repair
+ab: MTTR
+aka: Mean time to restore
+fam: reliability
+cat: reliability | maintenance
+sq: D | C
+dir: lower
+unit: hours
+ind: mfg | mining | oilgas | utilities | renew | aero | elec | logistics | telecom | water | software | health
+def: The average time to restore a failed item to working condition, over a stated set of failures.
+simple: How long a breakdown lasts, on average.
+why: Repair time is the half of availability that maintenance controls most directly, through spares, skills, tools and diagnosis.
+f: MTTR = total repair time / number of repairs
+fx: Total repair time = sum of repair durations, by the stated start and stop points | Number of repairs = repairs in the period
+v: t | Total repair time | hours | 13.6
+v: n | Number of repairs | repairs | 4 | 1-
+x: t / n
+r: Each repair took {r} hours on average.
+ex: The four conveyor failures above took 13.6 hours in total to repair.
+int: Say where the clock starts and stops. Including waiting for parts and people gives a mean downtime, not an active repair time.
+q: How fast do we get equipment running again after it fails?
+rel: mtbf | equipment-availability | service-restore-time | inherent-availability
+ref: iso22400 | iso14224
+gl: mttr
+alt: In software and IT, MTTR usually means mean time to restore service, which DORA now calls failed deployment recovery time for changes.
+
+## mttf
+n: Mean Time to Failure
+ab: MTTF
+fam: reliability
+cat: reliability | asset
+sq: D | C
+unit: hours
+ind: mfg | aero | elec | utilities | renew
+def: The average operating time to failure for items that are not repaired but replaced, such as bearings, seals, lamps or electronic parts.
+simple: How long a non-repairable part lasts, on average.
+why: It sets replacement intervals and spare stock for consumable components.
+f: MTTF = total operating time of all items / number of items failed
+fx: Total operating time = sum of hours each item ran until it failed | Number failed = items that failed in the study
+v: t | Total operating time of all items | hours | 96,000
+v: n | Number of items failed | items | 24 | 1-
+x: t / n
+r: The part lasted {r} hours on average before failing.
+ex: 24 bearings of one type, all run to failure, logged 96,000 hours between them.
+int: With early or wear-out failures, the average alone misleads. Look at the distribution of failure times as well.
+q: How long do our replaceable parts last?
+rel: mtbf | mttr | critical-asset-reliability
+ref: iso22400
+
+## unplanned-downtime
+n: Unplanned Downtime
+aka: Breakdown downtime | Unscheduled downtime
+fam: reliability
+cat: reliability | maintenance | capacity
+sq: D | C
+dir: lower
+unit: hours or % of scheduled time
+ind: mfg | mining | oilgas | utilities | renew | logistics | telecom | water | software
+def: Time equipment was not available when scheduled to run, because of failures or other stops not in the plan.
+simple: Time lost to stoppages nobody planned.
+why: It is usually the largest single loss in OEE and the most disruptive, because it upsets schedules, quality and safety at the same time.
+f: Unplanned downtime % = unplanned stop hours / scheduled hours x 100
+fx: Unplanned stop hours = hours of stops not on the schedule | Scheduled hours = hours the equipment was scheduled to run
+v: u | Unplanned stop hours | hours | 38
+v: s | Scheduled hours | hours | 600 | 0.01-
+x: u / s * 100
+r: Unplanned stops took {r}% of scheduled time.
+ex: A tube mill scheduled for 600 hours loses 38 hours to breakdowns and unplanned delays.
+int: Rank causes by hours, frequency and trend, not only by total. The DIFT Index on this site does this for downtime.
+q: How much time do we lose to stoppages we did not plan?
+rel: equipment-availability | planned-downtime | mtbf | mttr | oee | breakdown-frequency
+gl: downtime
+learn: /frameworks/dift-index/ | DIFT Index, downtime prioritization
+
+## planned-downtime
+n: Planned Downtime
+aka: Scheduled downtime
+fam: maint
+cat: maintenance | capacity
+sq: D
+dir: context
+type: lagging
+unit: % of calendar time
+ind: mfg | mining | oilgas | utilities | renew | telecom | water
+def: Time equipment is deliberately taken out of service for planned maintenance, inspection, changeovers or other scheduled activities, as a share of calendar time.
+simple: Time we chose to stop, for maintenance and other planned work.
+why: Planned downtime is the price of avoiding breakdowns. Too little leads to failures; too much wastes capacity. Tracking it lets the balance be managed.
+f: Planned downtime % = planned stop hours / calendar hours x 100
+fx: Planned stop hours = hours stopped for scheduled work | Calendar hours = all hours in the period
+v: p | Planned stop hours | hours | 52
+v: c | Calendar hours | hours | 744 | 0.01-
+x: p / c * 100
+r: {r}% of the month was planned downtime.
+ex: A furnace has two planned maintenance shutdowns in a 744-hour month totalling 52 hours.
+int: Watch it with unplanned downtime. Planned downtime rising while unplanned falls can be a good trade; both rising means the planned work is not effective.
+q: Are we spending the right amount of time on planned work?
+rel: unplanned-downtime | equipment-availability | pm-compliance | planned-maintenance-percentage
+
+## breakdown-frequency
+n: Breakdown Frequency
+aka: Failure rate | Failures per 1,000 operating hours
+fam: reliability
+cat: reliability | maintenance
+sq: D
+dir: lower
+unit: failures per 1,000 operating hours
+ind: mfg | mining | oilgas | utilities | logistics | water
+def: The number of breakdowns per unit of operating time.
+simple: How often things break, for each thousand hours of running.
+why: Frequent short breakdowns can cost more than one long one, and they erode trust in the plan. Frequency shows the pattern that hours alone hide.
+f: Breakdown frequency = number of breakdowns / operating hours x 1,000
+fx: Number of breakdowns = failures meeting the plant's definition | Operating hours = hours the equipment ran
+v: n | Number of breakdowns | breakdowns | 23
+v: h | Operating hours | hours | 4,100 | 0.01-
+x: n / h * 1000
+r: The line broke down {r} times per thousand operating hours.
+ex: A bottling line records 23 breakdowns in 4,100 operating hours.
+int: It is the inverse of MTBF times 1,000. Use whichever the team finds easier to read.
+q: How often do our assets fail?
+rel: mtbf | unplanned-downtime | emergency-maintenance-percentage
+
+## pm-compliance
+n: Preventive Maintenance Compliance
+ab: PM compliance
+aka: PM completion rate
+fam: maint
+cat: maintenance | reliability
+sq: D
+unit: %
+ind: mfg | mining | oilgas | utilities | renew | logistics | water | health | aero
+def: Preventive maintenance work orders completed within their allowed window, as a percentage of preventive work orders due in the period.
+simple: Did we do the preventive jobs we planned, on time?
+why: Preventive work only prevents failures if it is done. Late or skipped jobs are an early warning of breakdowns to come.
+f: PM compliance = PM work orders completed on time / PM work orders due x 100
+fx: Completed on time = finished within the grace window the plant has set, often plus or minus 10% of the interval | Due = PM work orders scheduled to be done in the period
+v: ok | PM work orders completed on time | work orders | 168
+v: due | PM work orders due | work orders | 190 | 1-
+x: ok / due * 100
+r: {r}% of preventive jobs were done on time.
+ex: A plant has 190 preventive work orders due in a month and completes 168 within their window.
+int: High compliance with rising breakdowns means the PM content is wrong, not that it is being skipped.
+q: Are we doing the preventive work we planned?
+rel: maintenance-schedule-compliance | planned-maintenance-percentage | mtbf | maintenance-backlog
+ref: smrp
+mis: Closing work orders without doing the work | Counting late completion as compliant | Leaving PM work orders that were cancelled out of the "due" count
+
+## maintenance-schedule-compliance
+n: Maintenance Schedule Compliance
+aka: Schedule compliance (maintenance) | Schedule attainment (maintenance)
+fam: maint
+cat: maintenance
+sq: D
+unit: %
+ind: mfg | mining | oilgas | utilities | water
+def: Scheduled maintenance hours (or jobs) completed in the week as a percentage of the hours (or jobs) on the frozen weekly schedule.
+simple: Did maintenance do the week's plan?
+why: It measures the discipline of planned work. A low figure usually means reactive work is breaking into the schedule.
+f: Schedule compliance = scheduled hours completed / scheduled hours x 100
+fx: Scheduled hours completed = hours of work on the frozen schedule that were done | Scheduled hours = hours on the frozen weekly schedule
+v: d | Scheduled hours completed | hours | 1,210
+v: s | Scheduled hours | hours | 1,480 | 0.01-
+x: d / s * 100
+r: Maintenance completed {r}% of its weekly schedule.
+ex: The maintenance crews schedule 1,480 hours of planned work for the week and complete 1,210 of them.
+int: Measure against the schedule frozen at the start of the week. Emergency work done instead does not count.
+q: Are we doing the planned maintenance week we committed to?
+rel: pm-compliance | maintenance-backlog | emergency-maintenance-percentage
+ref: smrp
+
+## maintenance-backlog
+n: Maintenance Backlog
+aka: Backlog weeks | Ready backlog
+fam: maint
+cat: maintenance
+sq: D
+dir: range
+unit: crew-weeks
+ind: mfg | mining | oilgas | utilities | water | health
+def: The total estimated labour hours of approved maintenance work not yet done, divided by the weekly labour hours available to do it.
+simple: How many weeks of work maintenance has waiting.
+why: Too little backlog means crews will be idle or that work is not being identified; too much means the plant is falling behind and risk is growing.
+f: Backlog = estimated hours of open work / available crew hours per week
+fx: Estimated hours of open work = sum of estimates on approved, not completed work orders | Available crew hours per week = hours the crews can spend on that work each week
+v: h | Estimated hours of open work | hours | 4,400
+v: c | Available crew hours per week | hours per week | 1,100 | 0.01-
+x: h / c
+r: There are {r} weeks of maintenance work waiting.
+ex: Approved, open work orders add up to 4,400 estimated hours and the crews have 1,100 hours a week for this work.
+int: Many plants aim for a band of a few weeks. Split ready backlog (planned and kitted) from total backlog.
+q: Is maintenance keeping up with the work the plant needs?
+rel: maintenance-schedule-compliance | pm-compliance | emergency-maintenance-percentage
+ref: smrp
+
+## emergency-maintenance-percentage
+n: Emergency Maintenance Percentage
+aka: Reactive maintenance percentage | Unplanned work percentage
+fam: maint
+cat: maintenance | reliability
+sq: D | C | S
+dir: lower
+type: lagging
+unit: % of maintenance hours
+ind: mfg | mining | oilgas | utilities | water | health
+def: Labour hours spent on emergency or break-in work (work that interrupted the schedule) as a percentage of total maintenance labour hours.
+simple: How much of maintenance time goes on firefighting.
+why: Emergency work is slower, costlier and riskier than planned work. Its share shows how reactive the operation is.
+f: Emergency maintenance % = emergency work hours / total maintenance hours x 100
+fx: Emergency work hours = hours on work that broke into the schedule | Total maintenance hours = all maintenance labour hours
+v: e | Emergency work hours | hours | 1,560
+v: t | Total maintenance hours | hours | 5,200 | 0.01-
+x: e / t * 100
+r: {r}% of maintenance hours went on emergency work.
+ex: Of 5,200 maintenance hours in a month, 1,560 were spent on breakdowns and urgent call-outs.
+int: Falling emergency work is one of the clearest signs a reliability program is taking hold.
+q: How much of our maintenance effort is reactive?
+rel: planned-maintenance-percentage | breakdown-frequency | maintenance-schedule-compliance
+ref: smrp
+
+## planned-maintenance-percentage
+n: Planned Maintenance Percentage
+ab: PMP
+fam: maint
+cat: maintenance | reliability
+sq: D | C
+unit: % of maintenance hours
+ind: mfg | mining | oilgas | utilities | water
+def: Hours spent on planned maintenance (preventive, predictive and planned corrective) as a percentage of total maintenance hours.
+simple: How much of maintenance time is on work we planned.
+why: It is the positive mirror of emergency work and a common way to track a move from reactive to planned maintenance.
+f: PMP = planned maintenance hours / total maintenance hours x 100
+fx: Planned maintenance hours = hours on work that was planned before it started | Total maintenance hours = all maintenance labour hours
+v: p | Planned maintenance hours | hours | 3,640
+v: t | Total maintenance hours | hours | 5,200 | 0.01-
+x: p / t * 100
+r: {r}% of maintenance hours were spent on planned work.
+ex: The same month as the emergency example: 3,640 of 5,200 hours were planned work.
+int: Planned work that is low value (over-frequent PM) can raise this figure without improving reliability.
+q: How much of our maintenance work is planned rather than reactive?
+rel: emergency-maintenance-percentage | pm-compliance | maintenance-schedule-compliance
+ref: smrp
+gl: planned-maintenance
+
+## maintenance-cost-per-tonne
+n: Maintenance Cost per Tonne
+fam: unitcost
+cat: maintenance | cost
+sq: C
+unit: $ per tonne
+ind: steel | mining | cement | pulp | chem
+def: Total maintenance cost (labour, materials, contractors) divided by tonnes produced in the period.
+simple: What maintenance costs us for each tonne we make.
+why: It ties maintenance spending to output, so a plant can see whether it is getting more reliable per dollar or just spending more.
+f: Maintenance cost per tonne = total maintenance cost / tonnes produced
+fx: Total maintenance cost = maintenance labour, parts, materials and contracted services | Tonnes produced = good output in the period
+v: c | Total maintenance cost | $ | 2,480,000
+v: t | Tonnes produced | tonnes | 155,000 | 0.01-
+x: c / t
+r: Maintenance cost ${r} for each tonne produced.
+ex: A mill spends $2.48 million on maintenance in a quarter and produces 155,000 tonnes.
+int: Falls with higher volume even when nothing improves. Read it with availability and with cost as a share of replacement asset value.
+q: Is our maintenance spending efficient for the output we get?
+rel: maintenance-cost-per-operating-hour | maintenance-cost-rav | equipment-availability | manufacturing-cost-per-tonne
+
+## maintenance-cost-per-operating-hour
+n: Maintenance Cost per Operating Hour
+fam: unitcost
+cat: maintenance | cost | asset
+sq: C
+unit: $ per operating hour
+ind: mining | constr | logistics | oilgas | aero | utilities
+def: Total maintenance cost of an asset or fleet divided by its operating hours in the period.
+simple: What it costs to keep a machine running, per hour it runs.
+why: For mobile fleets and assets with variable duty, cost per hour is fairer than cost per tonne, and it feeds own-or-replace decisions.
+f: Maintenance cost per operating hour = maintenance cost / operating hours
+fx: Maintenance cost = labour, parts and contractor cost for the asset | Operating hours = hours from the hour meter or telematics
+v: c | Maintenance cost | $ | 186,000
+v: h | Operating hours | hours | 4,650 | 0.01-
+x: c / h
+r: Maintenance cost ${r} per operating hour.
+ex: A haul truck costs $186,000 to maintain in a year in which it operates 4,650 hours.
+int: A rising trend as the asset ages is the signal to compare with the cost of replacement.
+q: How much does each hour of running cost us in maintenance?
+rel: maintenance-cost-per-tonne | maintenance-cost-rav | equipment-utilization
+app.mining: Standard for trucks, shovels and loaders, compared by model and age.
+app.aero: Airlines and maintainers track maintenance cost per flight hour.
+
+## maintenance-cost-rav
+n: Maintenance Cost as a Percentage of Replacement Asset Value
+ab: RAV
+aka: Maintenance cost to RAV
+fam: unitcost
+cat: maintenance | asset | cost
+sq: C
+unit: %
+ind: mfg | mining | oilgas | utilities | water
+def: Annual maintenance cost as a percentage of the estimated cost to replace the maintained assets today.
+simple: How much we spend each year keeping assets going, compared with what they would cost to replace.
+why: It allows plants of different size and output to compare maintenance spending, independent of volume.
+f: Maintenance cost % RAV = annual maintenance cost / replacement asset value x 100
+fx: Annual maintenance cost = all maintenance spend in the year | Replacement asset value = current cost to replace the production assets, not book value
+v: c | Annual maintenance cost | $ | 9,600,000
+v: rav | Replacement asset value | $ | 380,000,000 | 1-
+x: c / rav * 100
+r: Maintenance cost {r}% of replacement asset value this year.
+ex: A plant spends $9.6 million on maintenance; its production assets would cost $380 million to replace.
+int: The estimate of replacement value must be consistent. Low spending with poor availability means under-maintenance, not efficiency.
+q: Is our maintenance spending in proportion to the assets we have?
+rel: maintenance-cost-per-tonne | asset-health-index | equipment-availability
+ref: smrp
+
+## critical-asset-reliability
+n: Critical Asset Reliability
+aka: Reliability of critical equipment
+fam: reliability
+cat: reliability | asset | risk
+sq: S | D
+unit: %
+ind: mfg | mining | oilgas | utilities | water | health
+def: The share of critical assets (those ranked high on consequence of failure) that ran through the period without a functional failure.
+simple: Of the machines we cannot afford to lose, how many got through the month with no failure?
+why: A plant average hides the assets that matter most. Tracking the critical list keeps attention on safety, environmental and production risk.
+f: Critical asset reliability = critical assets with no functional failure / critical assets x 100
+fx: Critical assets = assets ranked in the top criticality class | Functional failure = loss of the function the asset is required to deliver
+v: ok | Critical assets with no failure | assets | 57
+v: n | Critical assets | assets | 62 | 1-
+x: ok / n * 100
+r: {r}% of critical assets ran the month without a functional failure.
+ex: A plant has 62 assets in its top criticality class and 5 of them had a functional failure this month.
+int: Needs an agreed criticality ranking. Review the failures one by one; they are few and each matters.
+q: Are the assets we depend on most staying reliable?
+rel: mtbf | asset-health-index | unplanned-downtime
+
+## asset-health-index
+n: Asset Health Index
+ab: AHI
+fam: reliability
+cat: asset | reliability | risk
+sq: D
+unit: score (0 to 100)
+ind: utilities | water | mining | oilgas | mfg | renew
+def: A weighted score that combines condition indicators (inspection findings, test results, age, failure history) into one number for an asset or a class of assets.
+simple: A health score for each asset, built from its test and inspection results.
+why: It helps rank assets for renewal and maintenance when budgets are limited, and it tracks whether the fleet is getting healthier or older.
+f: AHI = sum of (weight x indicator score) / sum of weights
+fx: Indicator score = each condition measure scaled from 0 (poor) to 100 (as new) | Weight = the importance assigned to the indicator
+v: s1 | Condition score from inspection | score | 70 | 0-100
+v: w1 | Weight on inspection | weight | 0.4 | 0-
+v: s2 | Condition score from tests (for example oil or vibration) | score | 55 | 0-100
+v: w2 | Weight on tests | weight | 0.4 | 0-
+v: s3 | Age score | score | 40 | 0-100
+v: w3 | Weight on age | weight | 0.2 | 0-
+x: (w1 * s1 + w2 * s2 + w3 * s3) / (w1 + w2 + w3)
+r: The asset scores {r} out of 100.
+ex: A transformer scores 70 on visual inspection, 55 on oil analysis and 40 on age, weighted 0.4, 0.4 and 0.2.
+int: There is no standard index; each organization sets its own indicators and weights. Compare scores only within one method.
+q: Which assets are in the worst condition and need attention first?
+rel: critical-asset-reliability | maintenance-cost-rav | mtbf
+alt: Utilities often band the score (very good to very poor) rather than use the number. Weights are a judgement and should be reviewed against actual failures.
+
+## spare-parts-fill-rate
+n: Spare Parts Fill Rate
+aka: Stores service level
+fam: inventory
+cat: maintenance | inventory
+sq: D
+unit: %
+ind: mfg | mining | oilgas | utilities | aero | logistics
+def: The percentage of requests for maintenance parts that the storeroom fills from stock at the time of the request.
+simple: When maintenance asks for a part, how often is it on the shelf?
+why: A missing part turns a short repair into a long outage. Fill rate links stores performance to equipment availability.
+f: Fill rate = requests filled from stock / total requests x 100
+fx: Requests filled from stock = issues made immediately, in full | Total requests = all requests for stocked items
+v: f | Requests filled from stock | requests | 1,812
+v: t | Total requests | requests | 1,920 | 1-
+x: f / t * 100
+r: The storeroom filled {r}% of part requests on the spot.
+ex: The storeroom receives 1,920 requests for stocked items in a quarter and fills 1,812 immediately.
+int: High fill rates bought with large stock are costly. Look at fill rate for critical spares separately.
+q: Are the parts on the shelf when maintenance needs them?
+rel: operational-availability | mttr | inventory-turnover
+
+## corrective-maintenance-ratio
+n: Corrective Maintenance Ratio
+fam: maint
+cat: maintenance
+sq: C
+dir: lower
+type: lagging
+unit: %
+ind: mfg | mining | oilgas | utilities
+def: Corrective maintenance time (repairing failures) as a percentage of total maintenance time.
+simple: How much of maintenance time is spent fixing things that broke.
+why: It is a broader cousin of emergency maintenance: it includes planned repairs of failures found, not only break-ins. ISO 22400-2 defines a corrective maintenance ratio.
+f: Corrective maintenance ratio = corrective maintenance time / total maintenance time x 100
+fx: Corrective maintenance time = time repairing failed or defective items | Total maintenance time = corrective plus preventive time
+v: c | Corrective maintenance time | hours | 2,100
+v: t | Total maintenance time | hours | 5,200 | 0.01-
+x: c / t * 100
+r: {r}% of maintenance time went on corrective work.
+ex: Of 5,200 maintenance hours, 2,100 were spent repairing failures.
+int: Falling as preventive and predictive work rises is the expected pattern of a maturing program.
+q: How much maintenance effort is spent on repair rather than prevention?
+rel: emergency-maintenance-percentage | planned-maintenance-percentage
+ref: iso22400
+
+## wrench-time
+n: Wrench Time
+aka: Tool time | Direct work time
+fam: maint
+cat: maintenance | productivity
+sq: C
+unit: % of paid time
+ind: mfg | mining | oilgas | utilities
+def: The share of a maintenance technician's paid time spent on hands-on work at the job, as found by work sampling.
+simple: How much of a technician's day is spent actually fixing things.
+why: Travel, waiting for parts, permits and instructions take much of the day. Raising wrench time adds capacity without hiring.
+f: Wrench time = observations of hands-on work / total observations x 100
+fx: Observations = random work-sampling snapshots of technicians across the day
+v: w | Observations of hands-on work | observations | 290
+v: t | Total observations | observations | 1,000 | 1-
+x: w / t * 100
+r: Technicians were doing hands-on work in {r}% of observations.
+ex: A work-sampling study takes 1,000 random observations of maintenance technicians; 290 show hands-on work.
+int: Use it to find delays (parts, permits, travel), not to blame technicians. Repeat the same method to track change.
+q: How much of our maintenance labour is spent on the job itself?
+rel: maintenance-schedule-compliance | maintenance-backlog
+mis: Running the study so people know when they are watched | Counting safety briefings and permit work as waste, when some of it is necessary | Comparing studies that used different categories

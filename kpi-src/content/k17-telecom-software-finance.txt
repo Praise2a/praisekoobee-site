@@ -1,0 +1,413 @@
+// Telecommunications, technology and software, financial services and banking.
+
+## network-availability
+n: Network Availability
+aka: Service availability (network)
+fam: telecom
+cat: reliability | customer
+sq: D
+ind: telecom | utilities
+unit: %
+def: The time a network, network element or service was available to customers as a percentage of the measurement period, by the operator's definition of an outage.
+simple: Of all the time in the month, how much was the network working for customers?
+why: Customers and regulators expect near-continuous service; small percentages mean many minutes of outage.
+f: Availability = (period minutes - outage minutes) / period minutes x 100
+fx: Outage minutes = minutes the service was unavailable, weighted by customers affected if stated | Period minutes = minutes in the period
+v: o | Outage minutes | minutes | 26
+v: p | Period minutes | minutes | 43,200 | 1-
+x: (p - o) / p * 100
+r: The service was available {r}% of the month.
+ex: A regional mobile network records 26 minutes of service outage in a 30-day month.
+int: 99.9% availability still allows about 43 minutes of outage a month; show the minutes as well as the percentage.
+q: How reliably is our network serving customers?
+rel: dropped-call-rate | mttr | service-availability
+dp: 3
+
+## dropped-call-rate
+n: Dropped Call Rate
+fam: telecom
+cat: quality | customer
+sq: Q
+dir: lower
+ind: telecom
+unit: %
+def: Calls that end abnormally (dropped by the network) as a percentage of calls successfully set up.
+simple: How often calls cut out.
+why: It is a direct measure of network quality as customers experience it.
+f: Dropped call rate = dropped calls / successfully established calls x 100
+fx: Dropped calls = calls released abnormally by the network | Established calls = calls connected
+v: d | Dropped calls | calls | 18,400
+v: e | Established calls | calls | 2,300,000 | 1-
+x: d / e * 100
+r: {r}% of calls were dropped.
+ex: A network connects 2.3 million calls in a day and 18,400 drop.
+int: Look at the worst cells; a network average hides local problems.
+q: How often do calls fail once connected?
+rel: network-availability | churn-rate
+
+## churn-rate
+n: Monthly Churn Rate
+aka: Subscriber churn
+fam: telecom
+cat: customer | business
+sq: Q | C
+dir: lower
+ind: telecom | software | finance | retail
+unit: % per month
+def: Subscribers (or accounts) who cancelled in a month as a percentage of subscribers at the start of the month.
+simple: What share of our customers leave each month.
+why: In subscription businesses, small monthly churn compounds into large yearly losses, and replacing customers is costly.
+f: Churn = subscribers who cancelled / subscribers at start x 100
+fx: Subscribers who cancelled = voluntary and involuntary cancellations, by the stated rule | Subscribers at start = active at the start of the month
+v: c | Subscribers who cancelled | subscribers | 14,800
+v: s | Subscribers at start | subscribers | 1,120,000 | 1-
+x: c / s * 100
+r: {r}% of subscribers left this month.
+ex: A carrier starts the month with 1.12 million subscribers and 14,800 cancel.
+int: It is the complement of retention for a single period. Separate voluntary from non-payment churn.
+q: How fast are we losing subscribers?
+rel: customer-retention-rate | arpu | net-promoter-score
+
+## arpu
+n: Average Revenue per User
+ab: ARPU
+fam: telecom
+cat: business | customer
+sq: C
+ind: telecom | software | hospitality
+unit: $ per user per month
+def: Total service revenue in a period divided by the average number of users or subscribers in the period.
+simple: How much each customer pays us, on average, each month.
+why: It tracks the value of the customer base as plans, prices and mix change.
+f: ARPU = service revenue / average subscribers
+fx: Service revenue = revenue from services, usually excluding device sales | Average subscribers = average active in the period
+v: r | Monthly service revenue | $ | 61,600,000
+v: s | Average subscribers | subscribers | 1,112,000 | 1-
+x: r / s
+r: ARPU was ${r} a month.
+ex: The carrier above earns $61.6 million in service revenue in the month.
+int: Mix shifts (more prepaid, more family plans) move ARPU without any price change.
+q: What is each customer worth to us each month?
+rel: churn-rate | revenue-growth
+
+## first-contact-resolution
+n: First Contact Resolution
+ab: FCR
+fam: service
+cat: customer | quality | process
+sq: Q
+dir: higher
+ind: telecom | software | finance | retail | utilities | public | health
+unit: %
+def: Customer contacts resolved in the first interaction, with no follow-up contact needed for the same issue within a stated window, as a percentage of contacts.
+simple: How often we fix the customer's problem the first time they call.
+why: Repeat contacts cost money and frustrate customers. FCR is closely linked with satisfaction.
+f: FCR = contacts resolved first time / total contacts x 100
+fx: Resolved first time = no repeat contact on the same issue within the window (often 7 days) | Total contacts = contacts handled
+v: r | Contacts resolved first time | contacts | 18,700
+v: t | Total contacts | contacts | 26,000 | 1-
+x: r / t * 100
+r: {r}% of contacts were resolved first time.
+ex: A contact centre handles 26,000 contacts in a month; 18,700 need no repeat contact within 7 days.
+int: Agent-reported resolution overstates it; measure through repeat contacts.
+q: Do we solve customers' problems the first time?
+rel: customer-satisfaction | average-handle-time | right-first-time
+
+## average-handle-time
+n: Average Handle Time
+ab: AHT
+fam: service
+cat: productivity | customer
+sq: C | D
+dir: context
+ind: telecom | software | finance | retail | utilities | public | health
+unit: seconds
+def: The average time an agent spends on a customer contact, including talk, hold and after-contact work.
+simple: How long each customer contact takes us.
+why: It drives staffing in contact centres. Pushing it down too hard can hurt resolution.
+f: AHT = (talk time + hold time + after-contact work) / contacts handled
+fx: Talk, hold and after-contact work = seconds from the telephony or contact platform | Contacts handled = completed contacts
+v: t | Total talk, hold and wrap time | seconds | 9,880,000
+v: n | Contacts handled | contacts | 26,000 | 1-
+x: t / n
+r: Contacts took {r} seconds on average.
+ex: The contact centre above spends 9.88 million seconds on its 26,000 contacts.
+int: Read with first contact resolution; a short call that needs a second call is not efficient.
+q: How much agent time does each contact take?
+rel: first-contact-resolution | customer-satisfaction
+
+## deployment-frequency
+n: Deployment Frequency
+fam: software
+cat: delivery | digital | process
+sq: D
+ind: software | finance | telecom | retail
+unit: deployments per day
+def: How often an organization deploys code changes to production, as a count per period or as the time between deployments. DORA lists it as a software delivery throughput metric.
+simple: How often we release changes to users.
+why: Frequent small releases carry less risk each and get value and feedback to users sooner.
+f: Deployment frequency = production deployments / days in period
+fx: Production deployments = successful deployments to production | Days in period = calendar days
+v: d | Production deployments | deployments | 84
+v: n | Days in period | days | 28 | 1-
+x: d / n
+r: The team deployed {r} times a day on average.
+ex: A team makes 84 production deployments in four weeks.
+int: Use it with change fail rate; speed without stability is not the goal.
+q: How often do we get changes into users' hands?
+rel: lead-time-for-changes | change-failure-rate | service-restore-time
+ref: dora
+
+## lead-time-for-changes
+n: Lead Time for Changes
+aka: Change lead time
+fam: software
+cat: delivery | process | digital
+sq: D
+dir: lower
+ind: software | finance | telecom | retail
+unit: hours
+def: The time it takes for a change to go from being committed to version control to being deployed in production, as DORA defines change lead time.
+simple: How long a finished code change waits before users get it.
+why: Long lead times delay value and make fixes slow. They usually come from manual testing, approvals and large batches.
+f: Lead time for changes = sum of (deploy time - commit time) / changes deployed
+fx: Commit time = change committed | Deploy time = change running in production
+v: s | Sum of commit-to-deploy hours | hours | 2,016
+v: n | Changes deployed | changes | 420 | 1-
+x: s / n
+r: Changes took {r} hours from commit to production.
+ex: 420 changes are deployed in a month with 2,016 hours in total from commit to production.
+int: Report the median; a few very old changes skew the mean.
+q: How quickly does finished work reach production?
+rel: deployment-frequency | change-failure-rate | lead-time
+ref: dora
+
+## change-failure-rate
+n: Change Failure Rate
+aka: Change fail rate
+fam: software
+cat: quality | reliability | digital
+sq: Q
+dir: lower
+ind: software | finance | telecom | retail
+unit: %
+def: The ratio of deployments that require immediate intervention (rollback, hotfix or remediation) following a deployment, as DORA defines change fail rate.
+simple: How often a release breaks something we have to fix right away.
+why: It is DORA's main instability measure. High rates mean releases are risky and slow everyone down.
+f: Change failure rate = deployments needing immediate intervention / total deployments x 100
+fx: Needing immediate intervention = rolled back, hotfixed or remediated | Total deployments = production deployments
+v: f | Deployments needing intervention | deployments | 9
+v: t | Total deployments | deployments | 84 | 1-
+x: f / t * 100
+r: {r}% of deployments needed immediate intervention.
+ex: Of the team's 84 deployments, 9 need a rollback or hotfix.
+int: Agree what counts as a failure and apply it consistently.
+q: How often do our releases cause problems?
+rel: deployment-frequency | service-restore-time | defect-escape-rate
+ref: dora
+
+## service-restore-time
+n: Failed Deployment Recovery Time
+aka: Time to restore service | Mean time to restore (software)
+fam: software
+cat: reliability | customer | digital
+sq: D
+dir: lower
+ind: software | finance | telecom | retail
+unit: minutes
+def: The time it takes to recover from a deployment that fails and requires immediate intervention, as DORA defines failed deployment recovery time.
+simple: How fast we recover when a release goes wrong.
+why: Failures will happen; fast recovery limits the harm to users.
+f: Recovery time = sum of recovery minutes / failed deployments
+fx: Recovery minutes = from detection of the failure to service restored | Failed deployments = those needing intervention
+v: s | Sum of recovery minutes | minutes | 486
+v: n | Failed deployments | deployments | 9 | 1-
+x: s / n
+r: Recovery took {r} minutes on average.
+ex: The 9 failed deployments took 486 minutes in total to recover.
+int: Earlier versions of DORA's metrics called a broader measure "time to restore service"; check which definition a comparison uses.
+q: How quickly do we recover from failed changes?
+rel: change-failure-rate | mttr | service-availability
+ref: dora
+
+## service-availability
+n: Service Availability
+aka: Uptime | SLO attainment
+fam: software
+cat: reliability | customer | digital
+sq: D
+ind: software | finance | telecom | retail | public
+unit: %
+def: The proportion of time (or of requests) in which a service met its availability definition, usually measured against a service level objective.
+simple: How much of the time the service worked for users.
+why: Users notice outages directly. Measuring against an objective sets how much unreliability is acceptable.
+f: Availability = good minutes / total minutes x 100 (or successful requests / total requests)
+fx: Good minutes = minutes the service met its definition | Total minutes = minutes in the period
+v: g | Good minutes | minutes | 43,157
+v: t | Total minutes | minutes | 43,200 | 1-
+x: g / t * 100
+r: The service was available {r}% of the time.
+ex: A payment API meets its availability definition in all but 43 minutes of a 30-day month.
+int: Request-based availability weights outages at busy times more, which is closer to user experience.
+q: Is our service reliable enough for its users?
+rel: network-availability | service-restore-time | change-failure-rate
+dp: 3
+
+## defect-escape-rate
+n: Defect Escape Rate
+fam: software
+cat: quality | customer
+sq: Q
+dir: lower
+ind: software | elec | aero
+unit: %
+def: Defects found after release (by users or in production) as a percentage of all defects found for that release.
+simple: How many bugs get past our testing to users.
+why: It shows how well testing catches defects before they reach customers, where they cost far more to fix.
+f: Escape rate = defects found after release / total defects found x 100
+fx: Defects found after release = production and customer-reported defects | Total defects = found before and after release
+v: e | Defects found after release | defects | 14
+v: t | Total defects found | defects | 160 | 1-
+x: e / t * 100
+r: {r}% of defects escaped to production.
+ex: A release has 146 defects found in testing and 14 found by users afterwards.
+int: Count escapes over a fixed window after release, so later releases are not judged early.
+q: How many defects reach our users?
+rel: change-failure-rate | defect-density | customer-complaints
+
+## cost-to-income-ratio
+n: Cost-to-Income Ratio
+aka: Efficiency ratio
+fam: bank
+cat: financial | cost | business
+sq: C
+ind: finance
+unit: %
+def: Operating expenses divided by operating income (net interest income plus non-interest income) for a bank or financial institution.
+simple: How much a bank spends to earn each dollar of income.
+why: It is the standard efficiency measure in banking; lower means more of each dollar of income is left before credit losses and tax.
+f: Cost-to-income = operating expenses / operating income x 100
+fx: Operating expenses = staff, premises, technology and other costs | Operating income = net interest income + fees and other income
+v: c | Operating expenses | $ million | 1,140
+v: i | Operating income | $ million | 2,000 | 0.01-
+x: c / i * 100
+r: The bank spent {r} cents for each dollar of income.
+ex: A bank's operating expenses are $1,140 million on operating income of $2,000 million.
+int: Business mix matters: a wealth manager and a retail bank have different structures.
+q: How efficiently do we turn costs into income?
+rel: operating-expenses | automation-rate | return-on-assets
+
+## npl-ratio
+n: Nonperforming Loan Ratio
+ab: NPL ratio
+fam: bank
+cat: risk | financial
+sq: C
+ind: finance
+unit: %
+def: Loans classified as nonperforming (commonly 90 days or more past due, or unlikely to be repaid) as a percentage of total gross loans.
+simple: How much of our lending is not being paid back on time.
+why: It is a key measure of credit quality and of losses to come.
+f: NPL ratio = nonperforming loans / total gross loans x 100
+fx: Nonperforming loans = by the regulator's or accounting definition | Total gross loans = loans before provisions
+v: n | Nonperforming loans | $ million | 620
+v: t | Total gross loans | $ million | 48,000 | 0.01-
+x: n / t * 100
+r: {r}% of loans were nonperforming.
+ex: A bank has $48 billion of gross loans, of which $620 million are nonperforming.
+int: Definitions differ by country and accounting standard; compare like definitions.
+q: How healthy is our loan book?
+rel: raroc | loan-processing-time
+
+## loan-processing-time
+n: Loan Processing Time
+aka: Application-to-decision time | Time to fund
+fam: service
+cat: delivery | customer | process
+sq: D
+ind: finance
+unit: days
+def: The average elapsed time from a complete loan application to a credit decision (or to funding, if stated).
+simple: How long customers wait for an answer on a loan.
+why: Speed wins business, especially in mortgages and small business lending, and long times often reflect rework from incomplete files.
+f: Processing time = sum of (decision date - complete application date) / decisions
+fx: Complete application date = all required documents received | Decision date = approval or decline
+v: s | Sum of application-to-decision days | days | 9,600
+v: n | Decisions | decisions | 1,600 | 1-
+x: s / n
+r: Decisions took {r} days on average.
+ex: A lender makes 1,600 decisions in a quarter with 9,600 days in total from complete application.
+int: Measure from first contact as well; customers count the days spent gathering documents.
+q: How quickly do we give customers an answer?
+rel: right-first-time | automation-rate | npl-ratio
+
+## raroc
+n: Risk-Adjusted Return on Capital
+ab: RAROC
+fam: bank
+cat: financial | risk
+sq: C
+dir: higher
+ind: finance
+unit: %
+def: Risk-adjusted income (revenue minus costs minus expected losses) divided by the economic capital allocated to the activity.
+simple: The return an activity earns for the risk capital it ties up.
+why: It lets businesses with different risk be compared, and it guides pricing and capital allocation.
+f: RAROC = (revenue - costs - expected loss) / economic capital x 100
+fx: Expected loss = average credit loss expected | Economic capital = capital held against unexpected loss, from the bank's model
+v: r | Revenue | $ million | 260
+v: c | Costs | $ million | 120
+v: e | Expected loss | $ million | 35
+v: k | Economic capital | $ million | 700 | 0.01-
+x: (r - c - e) / k * 100
+r: RAROC was {r}%.
+ex: A lending unit earns $260 million of revenue with $120 million of costs and $35 million of expected losses, using $700 million of economic capital.
+int: Compare with the bank's hurdle rate. The capital figure depends on the bank's internal model.
+q: Is this business earning enough for the risk it takes?
+rel: npl-ratio | return-on-assets | roi
+alt: Definitions differ: some institutions add a return on the capital itself to the numerator, or deduct tax.
+
+## loss-ratio
+n: Loss Ratio
+aka: Claims ratio
+fam: bank
+cat: financial | risk
+sq: C
+ind: finance
+unit: %
+def: Claims incurred (paid plus change in reserves, often including claim handling cost) as a percentage of premiums earned, for an insurer.
+simple: How much of each premium dollar goes back out as claims.
+why: It is the core underwriting measure in insurance.
+f: Loss ratio = claims incurred / premiums earned x 100
+fx: Claims incurred = paid claims plus change in claim reserves | Premiums earned = premiums for the cover provided in the period
+v: c | Claims incurred | $ million | 412
+v: p | Premiums earned | $ million | 620 | 0.01-
+x: c / p * 100
+r: Claims took {r}% of premiums earned.
+ex: An insurer earns $620 million of premiums and incurs $412 million of claims.
+int: Add the expense ratio to get the combined ratio; above 100% means an underwriting loss.
+q: Are our premiums covering our claims?
+rel: cost-to-income-ratio | raroc
+
+## days-to-close
+n: Days to Close
+aka: Month-end close time
+fam: finance
+cat: process | financial
+sq: D
+dir: lower
+ind: all
+unit: working days
+def: The number of working days after period end needed to complete and approve the financial close.
+simple: How long finance takes to close the books each month.
+why: A fast close gives leaders numbers in time to act and frees finance staff for analysis.
+f: Days to close = working days from period end to close sign-off (averaged over periods)
+fx: Close sign-off = approval of the period's financial statements | Working days = business days
+v: s | Sum of close days over the year | days | 66
+v: n | Number of closes | closes | 12 | 1-
+x: s / n
+r: The close took {r} working days on average.
+ex: A company's twelve monthly closes take 66 working days in total.
+int: Speed must not cost accuracy; track post-close adjustments too.
+q: How quickly do we produce reliable financial results?
+rel: automation-rate | data-quality-score

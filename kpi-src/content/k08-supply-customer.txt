@@ -1,0 +1,444 @@
+// Inventory, supply chain, delivery, procurement and customer.
+
+## inventory-turnover
+n: Inventory Turnover
+aka: Inventory turns | Stock turns
+fam: inventory
+cat: inventory | financial | supplychain
+sq: C | D
+unit: turns per year
+ind: mfg | retail | warehouse | logistics | health | food | agri | constr
+def: Cost of goods sold for a period divided by the average inventory value at cost over the same period.
+simple: How many times a year the stock is used up and replaced.
+why: Higher turns mean less cash tied up, less space, less obsolescence and usually shorter lead times.
+f: Inventory turnover = annual cost of goods sold / average inventory at cost
+fx: Cost of goods sold = cost of the product sold in the year | Average inventory at cost = average of period-end inventory values
+v: c | Annual cost of goods sold | $ | 126,000,000
+v: i | Average inventory at cost | $ | 18,000,000 | 1-
+x: c / i
+r: The stock turned over {r} times in the year.
+ex: A manufacturer's cost of goods sold is $126 million and its inventory averages $18 million.
+int: Compare within an industry and product type. Raw material, WIP and finished goods each have their own story.
+q: How quickly does our inventory turn into sales?
+rel: days-inventory-outstanding | wip | inventory-carrying-cost | working-capital | inventory-accuracy
+ref: iso22400
+gl: inventory-turnover
+mis: Using sales at selling price over inventory at cost | Using year-end inventory only | Mixing consignment stock in or out without saying so
+
+## days-inventory-outstanding
+n: Days Inventory Outstanding
+ab: DIO
+aka: Days of inventory | Days on hand
+fam: inventory
+cat: inventory | financial
+sq: C
+dir: lower
+unit: days
+ind: mfg | retail | warehouse | food | health | agri
+def: Average inventory divided by daily cost of goods sold: the number of days the current stock would last at the current rate of use.
+simple: How many days of stock we are holding.
+why: Days are easier to act on than turns, and they feed the cash conversion cycle.
+f: DIO = average inventory / (cost of goods sold / days in period)
+fx: Average inventory = average stock at cost | Cost of goods sold = cost of product sold in the period | Days in period = 365 for a year
+v: i | Average inventory at cost | $ | 18,000,000
+v: c | Cost of goods sold | $ | 126,000,000 | 1-
+v: d | Days in period | days | 365 | 1-
+x: i / (c / d)
+r: The business holds about {r} days of inventory.
+ex: The same manufacturer as the inventory turnover example.
+int: It is 365 divided by turns. Use forward demand instead of past cost if demand is changing quickly.
+q: How many days of stock are we carrying?
+rel: inventory-turnover | cash-conversion-cycle | working-capital
+
+## inventory-accuracy
+n: Inventory Accuracy
+aka: Inventory record accuracy | Stock accuracy
+fam: warehouse
+cat: inventory | supplychain
+sq: Q | D
+unit: %
+ind: mfg | warehouse | retail | logistics | health | utilities
+def: The percentage of counted locations or items where the physical quantity matches the system record within the stated tolerance.
+simple: When we count the stock, how often does it match what the system says?
+why: Planning, replenishment and promising orders all rely on the record. Inaccurate stock causes both shortages and excess.
+f: Inventory accuracy = items counted within tolerance / items counted x 100
+fx: Items counted = locations or SKUs counted in cycle counts | Within tolerance = physical count matches the record within the allowed variance
+v: ok | Items within tolerance | items | 1,904
+v: n | Items counted | items | 2,000 | 1-
+x: ok / n * 100
+r: {r}% of counted items matched the system.
+ex: A distribution centre cycle-counts 2,000 locations in a month and finds 96 outside tolerance.
+int: Measure before adjusting the record, and fix the process cause of each error.
+q: Can we trust our stock records?
+rel: picking-accuracy | inventory-turnover | spare-parts-fill-rate
+mis: Counting accuracy after adjustments have been made | Using a value-based tolerance that hides unit errors on cheap items | Counting only easy locations
+
+## on-time-delivery
+n: On-Time Delivery
+ab: OTD
+fam: delivery
+cat: delivery | customer
+sq: D
+unit: %
+ind: mfg | logistics | warehouse | retail | constr | agri | oilgas
+def: The percentage of orders or order lines delivered on or before the date promised to the customer (or within the agreed window).
+simple: How often we deliver when we said we would.
+why: It is one of the measures customers judge suppliers on most, and late deliveries stop their operations.
+f: OTD = orders delivered on time / orders delivered x 100
+fx: Orders delivered on time = orders received by the customer within the promised window | Orders delivered = all orders delivered in the period
+v: ot | Orders delivered on time | orders | 1,722
+v: n | Orders delivered | orders | 1,880 | 1-
+x: ot / n * 100
+r: {r}% of orders arrived on time.
+ex: A pipe plant delivers 1,880 orders in a quarter; 1,722 arrive within the promised window.
+int: Measure against the first date promised, not a revised one, and say whether early deliveries count as on time.
+q: Do customers get their orders when we promised?
+rel: otif | schedule-adherence | order-cycle-time | perfect-order-rate | supplier-otd
+gl: on-time-delivery
+alt: Measured at shipment (on-time shipping) or at receipt by the customer. Customers measure at receipt.
+
+## otif
+n: On-Time In-Full
+ab: OTIF
+fam: delivery
+cat: delivery | customer | supplychain
+sq: D
+unit: %
+ind: mfg | logistics | warehouse | retail | food | agri
+def: The percentage of orders delivered both within the promised window and in the full quantity ordered.
+simple: How often the whole order arrives on time.
+why: An order can be on time but short. OTIF counts only deliveries that fully meet the commitment, which is what customers need.
+f: OTIF = orders delivered on time and in full / orders delivered x 100
+fx: On time and in full = all lines in the agreed quantity, within the window | Orders delivered = all orders delivered
+v: ok | Orders on time and in full | orders | 1,618
+v: n | Orders delivered | orders | 1,880 | 1-
+x: ok / n * 100
+r: {r}% of orders were delivered on time and in full.
+ex: Of the 1,880 orders above, 1,618 were both on time and complete.
+int: Always below OTD. Large retailers often set OTIF requirements in supplier contracts with their own definitions.
+q: How often do we deliver exactly what we promised, when we promised it?
+rel: on-time-delivery | perfect-order-rate | order-fill-rate | backorder-rate
+alt: Some customers measure at the line level, some at the order level, and some allow a tolerance on quantity. Use the customer's definition when reporting to them.
+
+## order-cycle-time
+n: Order Cycle Time
+aka: Order-to-delivery time | Order lead time
+fam: flowtime
+cat: delivery | customer | supplychain
+sq: D
+unit: days
+ind: mfg | logistics | warehouse | retail | finance | public
+def: The average elapsed time from receipt of a customer order to delivery of that order.
+simple: How long customers wait from ordering to receiving.
+why: Shorter order cycles win orders and reduce the stock customers have to hold.
+f: Order cycle time = sum of (delivery date - order date) / number of orders
+fx: Delivery date = date the customer received the order | Order date = date the order was received and accepted
+v: s | Sum of order-to-delivery days | days | 26,320
+v: n | Number of orders | orders | 1,880 | 1-
+x: s / n
+r: Orders took {r} days from order to delivery on average.
+ex: The 1,880 orders above took 26,320 days in total from order to delivery.
+int: Report the spread or a high percentile too; customers remember the long waits.
+q: How long do customers wait for their orders?
+rel: lead-time | on-time-delivery | otif
+
+## perfect-order-rate
+n: Perfect Order Rate
+aka: Perfect order fulfilment
+fam: delivery
+cat: delivery | customer | quality | supplychain
+sq: D | Q
+unit: %
+ind: mfg | logistics | warehouse | retail | health
+def: The percentage of orders delivered complete, on time, undamaged and with correct documentation and invoice.
+simple: How many orders had nothing at all wrong with them.
+why: It combines the separate ways an order can fail into one customer-centred measure. SCOR uses order fulfilment measures of this kind.
+f: Perfect order rate = %complete x %on time x %damage-free x %correct documentation (as fractions), or perfect orders / total orders
+fx: Each factor = share of orders meeting that condition
+v: c | Complete | % | 96 | 0-100
+v: t | On time | % | 92 | 0-100
+v: d | Damage-free | % | 99 | 0-100
+v: p | Correct documentation | % | 97 | 0-100
+x: c * t * d * p / 1000000
+r: An estimated {r}% of orders were perfect.
+ex: A distributor's orders are 96% complete, 92% on time, 99% damage-free and 97% correctly documented.
+int: Multiplying factors assumes failures are independent; counting perfect orders directly is more accurate where the data allows.
+q: How often does an order arrive with nothing wrong?
+rel: otif | on-time-delivery | picking-accuracy | customer-complaints
+ref: ascm-scor
+
+## order-fill-rate
+n: Order Fill Rate
+aka: Line fill rate | Unit fill rate
+fam: delivery
+cat: delivery | customer | inventory
+sq: D
+unit: %
+ind: mfg | warehouse | retail | logistics | health
+def: The percentage of customer demand (units, lines or orders) shipped from available stock on the first shipment.
+simple: How much of what customers ordered we could send straight away.
+why: It shows whether inventory is in the right place to meet demand without backorders.
+f: Fill rate = units shipped on first shipment / units ordered x 100
+fx: Units shipped on first shipment = units sent without backorder | Units ordered = units requested
+v: s | Units shipped on first shipment | units | 47,600
+v: o | Units ordered | units | 49,000 | 1-
+x: s / o * 100
+r: {r}% of units ordered shipped first time.
+ex: Customers order 49,000 units in a week and 47,600 ship from stock on the first shipment.
+int: Unit, line and order fill rates differ; order fill rate is the strictest.
+q: Can we fill orders from stock?
+rel: backorder-rate | otif | inventory-turnover
+gl: service-level
+
+## backorder-rate
+n: Backorder Rate
+fam: delivery
+cat: delivery | inventory | customer
+sq: D
+dir: lower
+unit: %
+ind: mfg | warehouse | retail | health
+def: The percentage of orders (or lines) that could not be filled at the time of order and were placed on backorder.
+simple: How often a customer has to wait because we are out of stock.
+why: Backorders delay customers and add handling cost, and they can lose sales to competitors.
+f: Backorder rate = orders backordered / total orders x 100
+fx: Orders backordered = orders with at least one line not available | Total orders = orders received
+v: b | Orders backordered | orders | 74
+v: t | Total orders | orders | 2,300 | 1-
+x: b / t * 100
+r: {r}% of orders went on backorder.
+ex: A distributor receives 2,300 orders and has to backorder 74 of them.
+int: Look at which items cause backorders; a few items usually cause most of them.
+q: How often are customers kept waiting by stockouts?
+rel: order-fill-rate | inventory-accuracy
+
+## forecast-accuracy
+n: Forecast Accuracy
+aka: 1 minus MAPE | Demand forecast accuracy
+fam: supply
+cat: supplychain | inventory
+sq: D | C
+unit: %
+ind: mfg | retail | warehouse | utilities | food | health | logistics
+def: One minus the mean absolute percentage error of the forecast against actual demand, over the items and periods measured.
+simple: How close our demand forecast came to what customers actually ordered.
+why: Forecast error is what safety stock and capacity buffers are sized to cover. Better forecasts mean less stock and fewer shortages.
+f: Forecast accuracy = 100 - (sum of |actual - forecast| / sum of actual x 100)
+fx: Actual = demand in the period | Forecast = demand forecast made at the agreed lag | Absolute error = |actual - forecast|, summed across items
+v: e | Sum of absolute errors | units | 13,800
+v: a | Sum of actual demand | units | 92,000 | 1-
+x: 100 - e / a * 100
+r: The forecast was {r}% accurate on a volume-weighted basis.
+ex: Across 400 items in a month, actual demand totals 92,000 units and absolute forecast errors add to 13,800 units.
+int: State the lag (how far ahead the forecast was made) and the level (item, family, region). The same forecast scores very differently at each.
+q: How well do we predict what customers will buy?
+rel: order-fill-rate | inventory-turnover | backorder-rate
+alt: The calculator uses weighted absolute percentage error (WAPE), which weights large items more. Simple MAPE averages each item's percentage error and is distorted by small items.
+
+## supplier-otd
+n: Supplier On-Time Delivery
+aka: Supplier delivery performance
+fam: supply
+cat: supplychain | procurement | delivery
+sq: D
+unit: %
+ind: mfg | constr | health | retail | utilities | aero | auto
+def: The percentage of purchase order lines received on or within the agreed window of the supplier's committed date.
+simple: How often suppliers deliver when they promised.
+why: Late supply stops production and forces expediting and extra stock. Measuring it is the start of managing it.
+f: Supplier OTD = PO lines received on time / PO lines received x 100
+fx: On time = received within the agreed window of the confirmed date | PO lines received = all purchase order lines received
+v: ot | PO lines received on time | lines | 3,410
+v: n | PO lines received | lines | 3,800 | 1-
+x: ot / n * 100
+r: Suppliers delivered {r}% of lines on time.
+ex: A plant receives 3,800 purchase order lines in a quarter; 3,410 arrive within the window.
+int: Measure against the supplier's confirmed date, not the date first requested, unless the contract says otherwise.
+q: Can we rely on our suppliers' delivery dates?
+rel: supplier-ppm | supplier-lead-time | on-time-delivery
+
+## supplier-ppm
+n: Supplier PPM
+aka: Supplier defect rate | Incoming quality PPM
+fam: supply
+cat: supplychain | quality | procurement
+sq: Q
+dir: lower
+unit: parts per million
+ind: auto | aero | elec | mfg | pharma | food
+def: Parts rejected from a supplier per million parts received from that supplier.
+simple: How many bad parts each supplier sends us per million.
+why: Supplier defects flow straight into the plant's scrap, rework and customer complaints. PPM is the standard way to rank and manage suppliers on quality.
+f: Supplier PPM = parts rejected / parts received x 1,000,000
+fx: Parts rejected = parts found nonconforming at receipt or in production | Parts received = parts delivered by the supplier
+v: r | Parts rejected | parts | 41
+v: n | Parts received | parts | 620,000 | 1-
+x: r / n * 1000000
+r: The supplier's quality was {r} PPM.
+ex: A supplier delivers 620,000 fasteners in a quarter and 41 are rejected.
+int: Agree in the contract how rejects found later in production are counted.
+q: Which suppliers are sending us defects?
+rel: ppm-defective | supplier-otd | cost-of-poor-quality
+app.auto: Part of every supplier scorecard, often with a target agreed per commodity.
+
+## supplier-lead-time
+n: Supplier Lead Time
+aka: Procurement lead time | Replenishment lead time
+fam: supply
+cat: supplychain | procurement
+sq: D
+dir: lower
+unit: days
+ind: mfg | constr | health | retail | utilities | aero
+def: The average elapsed time from placing a purchase order to receiving the goods.
+simple: How long suppliers take to deliver after we order.
+why: Lead time sets how much safety stock and planning horizon the plant needs. Long and variable lead times force high inventory.
+f: Supplier lead time = sum of (receipt date - order date) / number of orders
+fx: Receipt date = date goods were received | Order date = date the purchase order was placed
+v: s | Sum of order-to-receipt days | days | 9,450
+v: n | Number of orders | orders | 450 | 1-
+x: s / n
+r: Suppliers took {r} days on average.
+ex: 450 purchase orders in a quarter took 9,450 days in total from order to receipt.
+int: Report variability too: a steady 21 days is easier to plan than 10 to 40.
+q: How long do we wait for what we buy?
+rel: supplier-otd | inventory-turnover | forecast-accuracy
+gl: replenishment-lead-time
+
+## procurement-savings
+n: Procurement Savings
+aka: Purchase price variance savings | Sourcing savings
+fam: procurement
+cat: procurement | cost | financial
+sq: C
+unit: % of addressable spend
+ind: all
+def: Reductions in the price paid (or total cost of ownership) against an agreed baseline, as a percentage of the spend they apply to.
+simple: How much less we pay for the same things, compared with before.
+why: Purchased goods and services are often more than half of total cost, so small percentage savings are large in dollars.
+f: Savings % = (baseline price - new price) x volume / baseline spend x 100
+fx: Baseline price = last price paid, or the agreed reference | New price = negotiated price | Volume = annual quantity | Baseline spend = baseline price x volume
+v: b | Baseline price | $ per unit | 48.00
+v: p | New price | $ per unit | 45.60
+v: q | Annual volume | units | 60,000
+st: sav | Annual saving | (b - p) * q | $
+x: sav / (b * q) * 100
+r: The new contract saves {r}% of the baseline spend.
+ex: A plant renegotiates a consumable from $48.00 to $45.60 for 60,000 units a year.
+int: Count savings against an agreed baseline, and only once they appear in the price actually paid.
+q: Are we paying less for what we buy?
+rel: cost-avoidance | spend-under-contract | cost-savings-realization
+
+## spend-under-contract
+n: Spend Under Contract
+aka: Contract compliance | Spend under management
+fam: procurement
+cat: procurement | risk
+sq: C
+unit: %
+ind: all
+def: The percentage of addressable spend placed with suppliers through negotiated contracts or catalogues, rather than one-off purchases.
+simple: How much of our buying goes through agreements we negotiated.
+why: Spend outside contracts usually pays more and carries more risk. This measure shows how much spend procurement actually controls.
+f: Spend under contract = spend through contracts / addressable spend x 100
+fx: Spend through contracts = invoices matched to active contracts | Addressable spend = spend procurement can influence
+v: c | Spend through contracts | $ | 71,000,000
+v: a | Addressable spend | $ | 94,000,000 | 1-
+x: c / a * 100
+r: {r}% of addressable spend went through contracts.
+ex: A company has $94 million of addressable spend; $71 million goes through negotiated contracts.
+int: Look at what sits outside contracts by category; urgent maintenance buys are a common gap.
+q: How much of our spending is under agreed terms?
+rel: procurement-savings | purchase-order-cycle-time
+
+## purchase-order-cycle-time
+n: Purchase Order Cycle Time
+aka: Requisition-to-order time
+fam: procurement
+cat: procurement | process
+sq: D
+dir: lower
+unit: days
+ind: all
+def: The average time from an approved requisition to a purchase order sent to the supplier.
+simple: How long it takes us to turn a request into an order.
+why: Slow internal buying adds directly to supply lead time and pushes people to work around the process.
+f: PO cycle time = sum of (PO date - requisition approval date) / number of POs
+fx: PO date = date the order was issued | Requisition approval date = date the request was approved
+v: s | Sum of requisition-to-PO days | days | 7,200
+v: n | Number of POs | POs | 1,600 | 1-
+x: s / n
+r: It took {r} days on average to turn an approved request into an order.
+ex: 1,600 purchase orders in a quarter took 7,200 days in total from approval to order.
+int: Separate catalogue buys, which should be near zero, from sourced items.
+q: How quickly do we place orders once a need is approved?
+rel: supplier-lead-time | spend-under-contract
+
+## customer-satisfaction
+n: Customer Satisfaction Score
+ab: CSAT
+fam: customer
+cat: customer
+sq: Q | D
+unit: % satisfied
+ind: all
+def: The percentage of survey respondents who rate their satisfaction in the top categories (for example 4 or 5 on a 5-point scale).
+simple: Of the customers who answered, how many said they were satisfied?
+why: It measures the customer's view of a product, order or interaction directly, and it is easy to collect after each transaction.
+f: CSAT = satisfied responses / total responses x 100
+fx: Satisfied responses = ratings in the top categories | Total responses = all ratings received
+v: s | Satisfied responses | responses | 412
+v: t | Total responses | responses | 480 | 1-
+x: s / t * 100
+r: {r}% of respondents were satisfied.
+ex: 480 customers answer a post-delivery survey and 412 rate 4 or 5 out of 5.
+int: Watch the response rate; a few responses from the most motivated customers can mislead.
+q: How satisfied are customers with what we delivered?
+rel: net-promoter-score | customer-complaints | customer-retention-rate
+
+## net-promoter-score
+n: Net Promoter Score
+ab: NPS
+fam: customer
+cat: customer | business
+sq: Q
+unit: score (-100 to +100)
+ind: all
+def: The percentage of respondents who rate their likelihood to recommend at 9 or 10 (promoters) minus the percentage who rate 0 to 6 (detractors), on a 0 to 10 scale.
+simple: More customers who would recommend us, minus those who would warn people off.
+why: It is a simple, widely used measure of customer loyalty that can be tracked over time and compared within an industry.
+f: NPS = % promoters - % detractors
+fx: Promoters = 9 or 10 | Passives = 7 or 8, not counted | Detractors = 0 to 6
+v: p | Promoters | responses | 210
+v: d | Detractors | responses | 90
+v: t | Total responses | responses | 480 | 1-
+x: (p - d) / t * 100
+r: The Net Promoter Score is {r}.
+ex: Of 480 survey responses, 210 are promoters, 180 passives and 90 detractors.
+int: The score is noisy at small samples; read the reasons customers give, not only the number.
+q: Would our customers recommend us?
+rel: customer-satisfaction | customer-retention-rate | customer-complaints
+alt: The Industry Toolkits library explains NPS as a management framework. Survey wording and timing vary, which limits comparisons between companies.
+
+## customer-retention-rate
+n: Customer Retention Rate
+aka: Retention rate | Churn (its complement)
+fam: customer
+cat: customer | business
+sq: Q
+unit: %
+ind: all
+def: The percentage of customers at the start of a period who are still customers at the end, excluding new customers gained during the period.
+simple: Of the customers we had, how many did we keep?
+why: Keeping a customer usually costs less than winning a new one. Retention reflects product, service and price together.
+f: Retention = (customers at end - new customers) / customers at start x 100
+fx: Customers at end = active customers at the end | New customers = customers gained in the period | Customers at start = active customers at the start
+v: e | Customers at end | customers | 1,920
+v: nw | New customers gained | customers | 240
+v: s | Customers at start | customers | 1,850 | 1-
+x: (e - nw) / s * 100
+r: The business kept {r}% of its starting customers.
+ex: A distributor starts the year with 1,850 active customers, gains 240 and ends with 1,920.
+int: Define "active" clearly. Revenue retention (dollars kept) can differ a lot from customer counts.
+q: Are we keeping our customers?
+rel: net-promoter-score | customer-satisfaction | customer-complaints

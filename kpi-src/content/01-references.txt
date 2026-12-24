@@ -1,0 +1,167 @@
+// References. Every entry here was opened and read on 2026-12-24 before it was listed.
+// Fields: t title, pub publisher, year, url, note (optional), checked (date read).
+
+## iso22400
+t: ISO 22400-2:2014 Automation systems and integration, Key performance indicators (KPIs) for manufacturing operations management, Part 2: Definitions and descriptions
+pub: International Organization for Standardization
+year: 2014
+url: https://www.iso.org/standard/54497.html
+note: Amendment 1 (2017) adds energy KPIs. ISO lists a second edition in its approval stage that will replace the 2014 edition.
+checked: 2026-12-24
+
+## iso14224
+t: ISO 14224:2016 Petroleum, petrochemical and natural gas industries, Collection and exchange of reliability and maintenance data for equipment
+pub: International Organization for Standardization
+year: 2016
+url: https://www.iso.org/standard/64076.html
+note: Defines the failure and maintenance data behind MTBF, MTTR and availability figures.
+checked: 2026-12-24
+
+## iso50006
+t: ISO 50006:2023 Energy management systems, Evaluating energy performance using energy performance indicators and energy baselines
+pub: International Organization for Standardization
+year: 2023
+url: https://www.iso.org/standard/79367.html
+checked: 2026-12-24
+
+## en15341
+t: BS EN 15341:2019 Maintenance, Maintenance Key Performance Indicators
+pub: BSI (European standard EN 15341)
+year: 2019
+url: https://knowledge.bsigroup.com/products/maintenance-maintenance-key-performance-indicators
+checked: 2026-12-24
+
+## smrp
+t: SMRP Best Practices, Metrics and Guidelines (6th edition)
+pub: Society for Maintenance and Reliability Professionals
+year: 6th edition
+url: https://smrp.org/Resources/SMRP-Library/Best-Practices-Metrics-Guidelines
+note: More than 70 maintenance and reliability metrics, each with a definition, formula and sample calculation.
+checked: 2026-12-24
+
+## bls-rate
+t: How To Compute Your Firm's Incidence Rate for Safety Management
+pub: U.S. Bureau of Labor Statistics
+year: current page
+url: https://www.bls.gov/iif/overview/compute-nonfatal-incidence-rates.htm
+note: Incidence rate = cases x 200,000 / hours worked; 200,000 is 100 full-time workers at 40 hours a week for 50 weeks.
+checked: 2026-12-24
+
+## bls-2025
+t: Employer-Reported Workplace Injuries and Illnesses, 2025
+pub: U.S. Bureau of Labor Statistics
+year: 2026
+url: https://www.bls.gov/news.release/osh.nr0.htm
+note: Released November 18, 2026, for calendar year 2025.
+checked: 2026-12-24
+
+## nist-cap
+t: NIST/SEMATECH e-Handbook of Statistical Methods, 6.1.6 What is Process Capability?
+pub: National Institute of Standards and Technology
+year: current page
+url: https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm
+checked: 2026-12-24
+
+## asq-coq
+t: Cost of Quality (COQ)
+pub: ASQ
+year: current page
+url: https://www.asq.org/quality-resources/cost-of-quality
+note: Prevention, appraisal, internal failure and external failure; ASQ treats internal and external failure as the cost of poor quality.
+checked: 2026-12-24
+
+## lei-takt
+t: Takt Time, Lean Lexicon
+pub: Lean Enterprise Institute
+year: current page
+url: https://www.lean.org/lexicon-terms/takt-time/
+checked: 2026-12-24
+
+## ghg-corp
+t: GHG Protocol Corporate Accounting and Reporting Standard
+pub: World Resources Institute and WBCSD (GHG Protocol)
+year: current page
+url: https://ghgprotocol.org/corporate-standard
+checked: 2026-12-24
+
+## ghg-s2
+t: GHG Protocol Scope 2 Guidance
+pub: World Resources Institute and WBCSD (GHG Protocol)
+year: current page
+url: https://ghgprotocol.org/scope-2-guidance
+checked: 2026-12-24
+
+## ghg-s3
+t: GHG Protocol Corporate Value Chain (Scope 3) Standard
+pub: World Resources Institute and WBCSD (GHG Protocol)
+year: current page
+url: https://ghgprotocol.org/corporate-value-chain-scope-3-standard
+checked: 2026-12-24
+
+## dora
+t: DORA's software delivery performance metrics
+pub: DORA (DevOps Research and Assessment)
+year: current page
+url: https://dora.dev/guides/dora-metrics-four-keys
+note: Names five metrics: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate.
+checked: 2026-12-24
+
+## worldsteel-si
+t: Sustainability Indicators 2025 report
+pub: World Steel Association
+year: 2025
+url: https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2025.pdf
+note: 2024 data from 93 steel companies and associations, about 51% of world crude steel output.
+checked: 2026-12-24
+
+## eia-cf-nf
+t: Electric Power Annual, Table 4.08.B Capacity Factors for Utility Scale Generators Primarily Using Non-Fossil Fuels
+pub: U.S. Energy Information Administration
+year: current table
+url: https://eia.gov/electricity/annual/html/epa_04_08_b.html
+checked: 2026-12-24
+
+## eia-cf-f
+t: Electric Power Annual, Table 4.08.A Capacity Factors for Utility Scale Generators Primarily Using Fossil Fuels
+pub: U.S. Energy Information Administration
+year: current table
+url: https://www.eia.gov/electricity/annual/html/epa_04_08_a.html
+checked: 2026-12-24
+
+## ieee762
+t: IEEE 762-2023 Standard Definitions for Use in Reporting Electric Generating Unit Reliability, Availability, and Productivity
+pub: IEEE
+year: 2023
+url: https://standards.ieee.org/ieee/762/6856/
+checked: 2026-12-24
+
+## cms-hrrp
+t: Hospital Readmissions Reduction Program (HRRP)
+pub: Centers for Medicare and Medicaid Services
+year: current page
+url: https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/hospital-readmissions-reduction-program-hrrp
+note: Uses 30-day risk-standardized unplanned readmission measures for six conditions and procedures.
+checked: 2026-12-24
+
+## fda-pv
+t: Process Validation: General Principles and Practices (Guidance for Industry)
+pub: U.S. Food and Drug Administration
+year: 2011
+url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices
+checked: 2026-12-24
+
+## statcan-abs
+t: Work absence of full-time employees by industry, annual (Table 14-10-0191)
+pub: Statistics Canada
+year: current table
+url: https://open.canada.ca/data/en/dataset/d8be571e-0491-4472-946f-7040ec8d5bfd
+note: Days lost per full-time employee per year, by industry.
+checked: 2026-12-24
+
+## ascm-scor
+t: The SCOR Digital Standard (SCOR DS)
+pub: ASCM
+year: current page
+url: https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
+note: The supply chain reference model whose performance metrics include order fulfilment and cycle-time measures.
+checked: 2026-12-24

@@ -1,0 +1,268 @@
+// Public sector and government, education, professional services.
+
+## service-standard-attainment
+n: Service Standard Attainment
+aka: Service standard compliance | Timeliness standard met
+fam: public
+cat: delivery | customer
+sq: D
+ind: public | health | utilities | finance
+unit: %
+def: The percentage of applications, requests or cases completed within the published service standard (for example, a permit decided within 20 working days).
+simple: How often we meet the timeline we promised the public.
+why: Published standards set expectations; attainment shows whether people can plan around the service.
+f: Attainment = cases completed within the standard / cases completed x 100
+fx: Within the standard = completed in the published time | Cases completed = cases closed in the period
+v: w | Cases completed within the standard | cases | 3,450
+v: c | Cases completed | cases | 4,100 | 1-
+x: w / c * 100
+r: {r}% of cases were completed within the service standard.
+ex: A permitting office completes 4,100 applications in a year; 3,450 are decided within the 20-day standard.
+int: Watch whether the clock stops while waiting for the applicant; that can hide delays.
+q: Are we delivering services in the time we promised?
+rel: case-processing-time | case-backlog | first-contact-resolution
+
+## case-processing-time
+n: Case Processing Time
+aka: Application processing time
+fam: public
+cat: delivery | process
+sq: D
+dir: lower
+ind: public | finance | prof | health
+unit: working days
+def: The average (or median) working days from receipt of a complete application or case to its decision or closure.
+simple: How long a case takes from start to finish.
+why: It is what applicants experience; long times often reflect queues, not the work itself.
+f: Processing time = sum of (closure date - receipt date) / cases closed
+fx: Receipt date = complete application received | Closure date = decision issued
+v: s | Sum of receipt-to-closure working days | days | 61,500
+v: n | Cases closed | cases | 4,100 | 1-
+x: s / n
+r: Cases took {r} working days on average.
+ex: The 4,100 applications above took 61,500 working days in total.
+int: Use the median and the 90th percentile; a long tail of complex cases distorts the mean.
+q: How long do people wait for a decision?
+rel: service-standard-attainment | case-backlog | lead-time | process-cycle-efficiency
+
+## case-backlog
+n: Case Backlog
+aka: Backlog in weeks of work
+fam: public
+cat: delivery | capacity
+sq: D
+dir: lower
+ind: public | finance | prof | health | software
+unit: weeks
+def: Open cases divided by the average number of cases closed per week: how many weeks it would take to clear the queue at the current rate.
+simple: How many weeks of work are waiting.
+why: A growing backlog predicts longer waits. Expressing it in weeks shows how serious it is.
+f: Backlog weeks = open cases / cases closed per week
+fx: Open cases = cases received and not closed | Cases closed per week = recent average
+v: o | Open cases | cases | 1,240
+v: w | Cases closed per week | cases per week | 80 | 0.01-
+x: o / w
+r: The backlog is {r} weeks of work.
+ex: A benefits office has 1,240 open cases and closes about 80 a week.
+int: Rising backlog with flat arrivals means capacity fell; with rising arrivals, demand grew.
+q: How far behind are we, in weeks?
+rel: case-processing-time | maintenance-backlog | wip
+
+## cost-per-transaction
+n: Cost per Transaction
+fam: public
+cat: cost | digital
+sq: C
+dir: lower
+ind: public | finance | utilities | telecom
+unit: $ per transaction
+def: The total cost of delivering a service (staff, systems, premises) divided by the number of transactions completed, often reported by channel.
+simple: What each transaction costs us to deliver, in person, by phone or online.
+why: It shows the value of moving routine transactions to cheaper channels and of simplifying processes.
+f: Cost per transaction = total service cost / transactions completed
+fx: Total service cost = cost of the channel or service | Transactions completed = completed in the period
+v: c | Total service cost | $ | 2,460,000
+v: t | Transactions completed | transactions | 82,000 | 1-
+x: c / t
+r: Each transaction cost ${r}.
+ex: A licensing service costs $2.46 million a year and completes 82,000 transactions.
+int: Allocating shared costs to channels takes judgement; state the method.
+q: What does each transaction cost us to deliver?
+rel: digital-adoption-rate | automation-rate | case-processing-time
+
+## budget-execution-rate
+n: Budget Execution Rate
+aka: Budget utilization
+fam: public
+cat: financial | project
+sq: C
+dir: range
+ind: public | edu | health
+unit: %
+def: Actual spending in a period as a percentage of the approved budget for that period.
+simple: How much of the approved budget we actually spent.
+why: Underspending can mean programs are not delivered; overspending breaks financial control.
+f: Execution rate = actual spending / approved budget x 100
+fx: Actual spending = expenditure recorded | Approved budget = appropriation for the period
+v: a | Actual spending | $ | 44,600,000
+v: b | Approved budget | $ | 48,000,000 | 1-
+x: a / b * 100
+r: The program spent {r}% of its approved budget.
+ex: A program with a $48 million budget spends $44.6 million in the year.
+int: Read with outputs delivered; spending on time is not the same as delivering on time.
+q: Are we spending as planned, and delivering what the money was for?
+rel: capex-budget-variance | operating-expenses
+
+## graduation-rate
+n: Graduation Rate
+aka: Completion rate
+fam: edu
+cat: customer | business
+sq: Q
+ind: edu
+unit: %
+def: Students in an entering cohort who complete their program within a stated time (for example 150% of normal program length) as a percentage of the cohort.
+simple: Of the students who started together, how many finished within the expected time?
+why: It is the headline outcome measure for most institutions and programs.
+f: Graduation rate = cohort members who completed within the time / cohort size x 100
+fx: Cohort = students entering in a given term | Time limit = stated, often 150% of normal length
+v: g | Completed within the time | students | 1,420
+v: c | Cohort size | students | 2,000 | 1-
+x: g / c * 100
+r: {r}% of the cohort graduated within the time limit.
+ex: Of 2,000 students entering a program, 1,420 complete within 150% of normal length.
+int: Transfers out are usually not failures; state how they are treated.
+q: Are our students finishing their programs?
+rel: student-retention-rate | student-teacher-ratio
+
+## student-retention-rate
+n: Student Retention Rate
+aka: First-year retention | Persistence
+fam: edu
+cat: customer
+sq: Q
+ind: edu
+unit: %
+def: Students enrolled in a term who return (or complete) by the same point in the following year, as a percentage of those enrolled.
+simple: Of the students we had, how many came back next year?
+why: Most students who leave do so early. Retention gives an earlier signal than graduation.
+f: Retention = students returning or completed / students enrolled x 100
+fx: Students enrolled = cohort at the start | Returning or completed = enrolled again next year or graduated
+v: r | Students returning or completed | students | 1,680
+v: e | Students enrolled | students | 2,000 | 1-
+x: r / e * 100
+r: {r}% of students returned or completed.
+ex: Of 2,000 first-year students, 1,680 are enrolled again the next fall.
+int: Look at which groups leave and when; early alerts from attendance and grades help.
+q: Are students staying with us?
+rel: graduation-rate | customer-retention-rate
+
+## student-teacher-ratio
+n: Student-to-Instructor Ratio
+fam: edu
+cat: productivity | cost | people
+sq: C | Q
+dir: context
+ind: edu
+unit: students per instructor
+def: Full-time equivalent students divided by full-time equivalent instructional staff.
+simple: How many students there are for each teacher.
+why: It is a basic resourcing measure that affects both cost and the attention each student gets.
+f: Ratio = FTE students / FTE instructors
+fx: FTE students = students converted to full-time load | FTE instructors = teaching staff converted to full-time
+v: s | FTE students | FTE | 9,600
+v: i | FTE instructors | FTE | 480 | 0.01-
+x: s / i
+r: There are {r} students per instructor.
+ex: A college has 9,600 full-time equivalent students and 480 full-time equivalent instructors.
+int: Program mix matters a lot: labs and clinical programs need lower ratios.
+q: Is our teaching capacity matched to enrolment?
+rel: graduation-rate | labour-productivity
+
+## utilization-rate-professional
+n: Billable Utilization
+aka: Utilization rate (professional services) | Chargeability
+fam: prof
+cat: productivity | people | financial
+sq: C | M
+dir: range
+ind: prof | software | constr | health
+unit: %
+def: Billable hours as a percentage of available working hours for professional staff in the period.
+simple: How much of people's working time is spent on work clients pay for.
+why: In professional services, revenue is billable hours times rate. Utilization is the main operational driver of profit.
+f: Utilization = billable hours / available hours x 100
+fx: Billable hours = hours charged to client work | Available hours = standard working hours minus holidays and approved leave
+v: b | Billable hours | hours | 11,700
+v: a | Available hours | hours | 15,600 | 1-
+x: b / a * 100
+r: Staff were {r}% utilized.
+ex: A team of 10 has 15,600 available hours in a year and bills 11,700.
+int: Targets differ by role; very high utilization leaves no time for development, sales or rest, and burnout follows.
+q: How much of our people's time is going to client work?
+rel: realization-rate | labour-utilization | employee-turnover
+
+## realization-rate
+n: Realization Rate
+aka: Billing realization
+fam: prof
+cat: financial | customer
+sq: C
+ind: prof
+unit: %
+def: Fees billed (or collected) as a percentage of the value of time worked at standard rates.
+simple: Of the value of the hours we worked, how much did we actually bill?
+why: Discounts, write-offs and fixed fees that overrun all reduce realization. It shows pricing and scope discipline.
+f: Realization = fees billed / standard value of time worked x 100
+fx: Fees billed = amounts invoiced | Standard value = hours worked x standard rates
+v: f | Fees billed | $ | 1,980,000
+v: s | Standard value of time worked | $ | 2,250,000 | 1-
+x: f / s * 100
+r: The team billed {r}% of the standard value of its time.
+ex: A team works hours worth $2.25 million at standard rates and invoices $1.98 million.
+int: Split into billing realization and collection realization; unpaid invoices are a separate problem.
+q: Are we being paid for the work we do?
+rel: utilization-rate-professional | days-sales-outstanding | project-margin
+
+## project-margin
+n: Project Margin
+fam: prof
+cat: financial | project
+sq: C
+ind: prof | constr | software
+unit: %
+def: Project revenue minus direct project costs (staff time at cost, subcontractors and expenses), as a percentage of project revenue.
+simple: How much we keep from each project after paying for the work.
+why: It shows which clients, services and pricing models make money.
+f: Project margin = (project revenue - direct costs) / project revenue x 100
+fx: Project revenue = fees recognized | Direct costs = staff cost, subcontractors and project expenses
+v: r | Project revenue | $ | 640,000 | 1-
+v: c | Direct costs | $ | 448,000
+x: (r - c) / r * 100
+r: The project earned a {r}% margin.
+ex: A consulting project brings $640,000 of revenue and $448,000 of direct cost.
+int: Compare against the margin assumed in the proposal.
+q: Which projects make us money?
+rel: realization-rate | utilization-rate-professional | gross-margin
+
+## proposal-win-rate
+n: Proposal Win Rate
+aka: Bid win rate | Hit rate
+fam: prof
+cat: business | customer
+sq: C
+ind: prof | constr | software | mfg
+unit: %
+def: Proposals won as a percentage of proposals decided (won plus lost) in the period, by count or by value.
+simple: Of the bids that were decided, how many did we win?
+why: It shows how well the business chooses and prices its pursuits, and it drives the sales effort needed.
+f: Win rate = proposals won / proposals decided x 100
+fx: Proposals won = awarded | Proposals decided = won plus lost, excluding those still open or withdrawn
+v: w | Proposals won | proposals | 21
+v: d | Proposals decided | proposals | 60 | 1-
+x: w / d * 100
+r: The firm won {r}% of decided proposals.
+ex: A firm has 60 proposals decided in a year and wins 21.
+int: Track by value too; winning many small bids and losing the large ones changes the picture.
+q: Are we bidding for the right work?
+rel: revenue-growth | project-margin

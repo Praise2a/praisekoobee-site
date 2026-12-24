@@ -1,0 +1,235 @@
+// People and workforce.
+
+## employee-productivity
+n: Employee Productivity
+aka: Revenue per employee | Output per employee
+fam: people
+cat: people | productivity | business
+sq: M | C
+dir: higher
+unit: $ per employee
+ind: all
+def: Revenue (or value added, or output) divided by the average number of full-time equivalent employees in the period.
+simple: How much business each person's work supports.
+why: It compares organizations and years on how well the workforce is used, and it moves with automation, outsourcing and process improvement.
+f: Employee productivity = revenue / average FTE employees
+fx: Revenue = sales in the period | Average FTE employees = average headcount converted to full-time equivalents
+v: rv | Revenue | $ | 152,000,000
+v: fte | Average FTE employees | FTE | 610 | 0.01-
+x: rv / fte
+r: Each full-time equivalent employee supported ${r} of revenue.
+ex: A manufacturer with 610 full-time equivalents has $152 million of revenue.
+int: Outsourcing work raises it without any real change. Value added per employee is a fairer basis when outsourcing changes.
+q: How much value does each person's work support?
+rel: labour-productivity | tonnes-per-fte | employee-turnover
+
+## tonnes-per-fte
+n: Tonnes per Full-Time Equivalent
+aka: Tonnes per man-year | Tonnes per employee
+fam: people
+cat: people | productivity
+sq: M | C
+dir: higher
+unit: tonnes per FTE per year
+ind: steel | mining | cement | pulp | chem
+def: Annual tonnes of output divided by the average number of full-time equivalent employees (and, where stated, contractors).
+simple: How many tonnes each person's work produces in a year.
+why: It is the standard labour productivity measure in bulk industries and a common basis for comparing plants.
+f: Tonnes per FTE = annual tonnes produced / average FTE
+fx: Annual tonnes produced = output in the year | Average FTE = employees (and contractors if included) as full-time equivalents
+v: t | Annual tonnes produced | tonnes | 352,000
+v: f | Average FTE | FTE | 610 | 0.01-
+x: t / f
+r: Each full-time equivalent produced {r} tonnes this year.
+ex: A pipe and tube plant with 610 full-time equivalents produces 352,000 tonnes in a year.
+int: Route and product matter: an EAF mini-mill and an integrated plant are not comparable. State whether contractors are included.
+q: How productive is our workforce in tonnes?
+rel: labour-productivity | employee-productivity | labour-cost-per-unit
+
+## absenteeism-rate
+n: Absenteeism Rate
+aka: Absence rate
+fam: people
+cat: people
+sq: M
+unit: % of scheduled time
+ind: all
+def: Unplanned absence (sickness and other unscheduled leave) as a percentage of scheduled working time.
+simple: How much of the time we expected people at work they were not there, unplanned.
+why: Absence drives overtime, untrained cover and missed output, and a rise can be an early sign of fatigue or poor morale.
+f: Absenteeism rate = unplanned absence hours / scheduled hours x 100
+fx: Unplanned absence hours = hours of sickness and unscheduled leave | Scheduled hours = hours employees were scheduled to work
+v: a | Unplanned absence hours | hours | 38,500
+v: s | Scheduled hours | hours | 1,190,000 | 1-
+x: a / s * 100
+r: Unplanned absence took {r}% of scheduled time.
+ex: A plant schedules 1,190,000 hours in a year and records 38,500 hours of unplanned absence.
+int: Planned leave (vacation, training) is excluded. Statistics Canada publishes days lost per full-time employee by industry, which can be converted for comparison.
+q: How much scheduled time are we losing to unplanned absence?
+rel: overtime-percentage | employee-turnover | labour-utilization
+ref: statcan-abs
+
+## employee-turnover
+n: Employee Turnover
+aka: Attrition rate | Staff turnover
+fam: people
+cat: people
+sq: M | C
+unit: % per year
+ind: all
+def: The number of employees who left in a period divided by the average number of employees, usually annualised; often split into voluntary and involuntary.
+simple: What share of our people left during the year.
+why: Each leaver takes skill with them and costs money to replace and train. High turnover in a team is often the first sign of a leadership or workload problem.
+f: Turnover = leavers in period / average headcount x 100
+fx: Leavers = employees who left, by the stated scope (voluntary only or all) | Average headcount = (start + end) / 2, or the monthly average
+v: l | Leavers in the year | people | 74
+v: h | Average headcount | people | 640 | 1-
+x: l / h * 100
+r: Turnover was {r}% for the year.
+ex: A plant averages 640 employees and 74 leave during the year, 51 of them by choice.
+int: Track voluntary turnover and early turnover (leavers in their first year) separately; they point to different fixes.
+q: Are we keeping the people we hire and train?
+rel: employee-engagement | absenteeism-rate | training-hours-per-employee
+
+## training-hours-per-employee
+n: Training Hours per Employee
+aka: Training days per employee
+fam: people
+cat: people | ci
+sq: M | S
+dir: higher
+type: leading
+unit: hours per employee per year
+ind: all
+def: Total hours of formal training delivered in the period divided by the average number of employees.
+simple: How much training each person gets in a year.
+why: It is a leading indicator of capability. Too little leaves people unprepared; it says nothing on its own about whether training works.
+f: Training hours per employee = total training hours / average employees
+fx: Total training hours = hours of recorded formal training | Average employees = average headcount
+v: t | Total training hours | hours | 33,600
+v: e | Average employees | people | 640 | 1-
+x: t / e
+r: Each employee received {r} hours of training on average.
+ex: A plant records 33,600 hours of formal training for an average of 640 employees.
+int: Pair with skills coverage and competency checks, which show whether training produced capability.
+q: Are we investing enough in developing our people?
+rel: skills-matrix-coverage | competency-compliance | safety-training-compliance
+bm: ws-training
+ref: worldsteel-si
+
+## employee-engagement
+n: Employee Engagement Score
+aka: Engagement index
+fam: people
+cat: people
+sq: M
+dir: higher
+type: leading
+unit: % favourable or index score
+ind: all
+def: The share of employees answering favourably to a set of survey questions about commitment, motivation and intent to stay, or an index built from those answers.
+simple: How committed and motivated people say they are.
+why: Engagement tends to move before turnover, absence and quality do, so it gives early warning. It also shows which teams need leadership support.
+f: Engagement = favourable responses to engagement items / total responses to those items x 100
+fx: Favourable responses = answers in the top categories (for example agree and strongly agree) | Engagement items = the questions the survey defines as the engagement index
+v: f | Favourable responses | responses | 3,960
+v: t | Total responses to the engagement items | responses | 6,000 | 1-
+x: f / t * 100
+r: {r}% of responses to the engagement questions were favourable.
+ex: 500 employees answer 12 engagement questions (6,000 answers); 3,960 are favourable.
+int: Survey providers define indexes differently, so compare only within one survey. The comments and the follow-up actions matter more than the score.
+q: How committed are our people, and where is that weakest?
+rel: employee-turnover | absenteeism-rate | near-miss-reporting-rate
+alt: Several commercial survey models exist, each with its own items and scoring, such as the Gallup Q12 described in the Industry Toolkits library. Scores from different models are not comparable.
+
+## overtime-percentage
+n: Overtime Percentage
+fam: people
+cat: people | cost
+sq: M | C | S
+unit: % of hours worked
+ind: all
+def: Overtime hours as a percentage of total hours worked (or of regular hours) in the period.
+simple: How much of the work is done on overtime.
+why: Overtime costs a premium and, when sustained, causes fatigue, absence and errors. It also signals that capacity or staffing is short.
+f: Overtime % = overtime hours / regular hours x 100
+fx: Overtime hours = hours paid at overtime rates | Regular hours = hours paid at normal rates
+v: o | Overtime hours | hours | 96,000
+v: r | Regular hours | hours | 1,150,000 | 1-
+x: o / r * 100
+r: Overtime equalled {r}% of regular hours.
+ex: A plant pays 96,000 overtime hours in a year against 1,150,000 regular hours.
+int: Look at overtime by person. A plant average of 8% can include people working 25%.
+q: Are we relying on overtime, and who is carrying it?
+rel: absenteeism-rate | labour-cost-per-unit | labour-utilization
+
+## labour-utilization
+n: Labour Utilization
+aka: Direct labour utilization | Labor utilization
+fam: people
+cat: people | productivity
+sq: M | C
+dir: higher
+unit: %
+ind: mfg | warehouse | logistics | constr | health
+def: Hours spent on productive (direct) work as a percentage of total paid hours.
+simple: How much of the time we pay people for is spent on the work itself.
+why: Waiting, travel and indirect tasks absorb paid time. Utilization shows how much capacity is lost to them.
+f: Labour utilization = productive hours / paid hours x 100
+fx: Productive hours = hours booked to direct work | Paid hours = all hours paid, including breaks and waiting
+v: p | Productive hours | hours | 6,950
+v: t | Paid hours | hours | 8,400 | 1-
+x: p / t * 100
+r: {r}% of paid hours were spent on direct work.
+ex: A fabrication shop pays 8,400 hours in a month and books 6,950 to jobs.
+int: Not every non-direct hour is waste: training, safety meetings and improvement work are needed. Look at what fills the gap.
+q: How much of our paid labour time goes into productive work?
+rel: labour-productivity | ole | utilization-rate-professional
+
+## skills-matrix-coverage
+n: Skills Matrix Coverage
+aka: Cross-training coverage | Flexibility index
+fam: people
+cat: people | opex
+sq: M | D
+dir: higher
+type: leading
+unit: %
+ind: mfg | warehouse | health | logistics | utilities
+def: The share of required skill positions (role-by-task combinations a team needs) covered by at least the target number of qualified people.
+simple: For every job on the line, do we have enough people who can do it?
+why: Thin coverage means one absence can stop a line. A skills matrix makes the gaps visible and directs cross-training.
+f: Coverage = skill positions at or above target cover / skill positions required x 100
+fx: Skill positions required = tasks in the matrix that need cover | Target cover = number of qualified people each task needs, often three per shift
+v: c | Skill positions at target cover | positions | 34
+v: r | Skill positions required | positions | 42 | 1-
+x: c / r * 100
+r: {r}% of the line's tasks have enough qualified people.
+ex: A line's skills matrix lists 42 task positions that each need three qualified people per shift; 34 have them.
+int: Use the gaps to plan training, starting with tasks that have one or no qualified person.
+q: Could we still run if key people were away?
+rel: competency-compliance | training-hours-per-employee | absenteeism-rate
+
+## competency-compliance
+n: Competency Compliance
+aka: Qualified workforce percentage
+fam: people
+cat: people | risk | safety
+sq: M | S | Q
+dir: higher
+type: leading
+unit: %
+ind: all
+def: The percentage of people in roles with defined competency requirements who have been assessed and found competent for all requirements of their role.
+simple: Are the people doing each job qualified to do it?
+why: Training records show attendance; competency checks show ability. Regulated work (pressure systems, electrical, clinical) often requires it.
+f: Competency compliance = people assessed competent for all role requirements / people in those roles x 100
+fx: Assessed competent = passed a practical or written assessment against the role standard | People in those roles = headcount in roles with defined requirements
+v: c | People assessed competent | people | 512
+v: n | People in roles with requirements | people | 560 | 1-
+x: c / n * 100
+r: {r}% of people are assessed competent for their roles.
+ex: 560 people work in roles with competency standards; 512 are fully assessed and signed off.
+int: Gaps should be closed before people work alone on high-risk tasks.
+q: Is everyone doing a job proven able to do it?
+rel: skills-matrix-coverage | safety-training-compliance | training-hours-per-employee

@@ -1,0 +1,503 @@
+// Cost and financial performance.
+
+## unit-cost
+n: Manufacturing Cost per Unit
+aka: Unit cost | Cost per unit
+fam: unitcost
+cat: cost | financial
+sq: C
+unit: $ per unit
+ind: mfg
+def: Total manufacturing cost (materials, labour and overhead) in a period divided by the good units produced.
+simple: What it costs us to make one good unit.
+why: Margin depends on it, and it rolls up every operational loss (yield, downtime, labour, energy) into one money figure.
+f: Cost per unit = total manufacturing cost / good units produced
+fx: Total manufacturing cost = direct material + direct labour + manufacturing overhead | Good units produced = units that passed quality
+v: c | Total manufacturing cost | $ | 4,350,000
+v: u | Good units produced | units | 290,000 | 1-
+x: c / u
+r: Each good unit cost ${r} to make.
+ex: A component plant spends $4.35 million in a month and makes 290,000 good parts.
+int: Split it into fixed and variable parts before comparing months of different volume.
+q: How much does each good unit cost us to make?
+rel: manufacturing-cost-per-tonne | conversion-cost-per-tonne | labour-cost-per-unit | energy-cost-per-unit | scrap-cost
+
+## manufacturing-cost-per-tonne
+n: Manufacturing Cost per Tonne
+fam: unitcost
+cat: cost | financial
+sq: C
+unit: $ per tonne
+ind: steel | mining | cement | pulp | chem | plastics | food
+def: Total manufacturing cost in a period divided by tonnes of good product made.
+simple: What each tonne of good product costs us.
+why: The standard cost measure in bulk and process industries, where output is sold by weight.
+f: Cost per tonne = total manufacturing cost / good tonnes produced
+fx: Total manufacturing cost = materials, conversion and overhead | Good tonnes produced = prime output in the period
+v: c | Total manufacturing cost | $ | 61,400,000
+v: t | Good tonnes produced | tonnes | 88,000 | 0.01-
+x: c / t
+r: Each good tonne cost ${r}.
+ex: A rolling and pipe plant spends $61.4 million in a quarter and produces 88,000 good tonnes.
+int: Raw material usually dominates; track conversion cost separately so plant performance is not hidden by input prices.
+q: What does a tonne of our product cost to make?
+rel: conversion-cost-per-tonne | unit-cost | maintenance-cost-per-tonne | yield
+app.steel: Usually reported per tonne of liquid steel, per tonne cast and per tonne shipped, which differ by the yield losses between them.
+app.mining: Often expressed per tonne of ore milled and per unit of metal produced.
+
+## conversion-cost-per-tonne
+n: Conversion Cost per Tonne
+fam: unitcost
+cat: cost
+sq: C
+unit: $ per tonne
+ind: steel | cement | pulp | chem | plastics | mining | food
+def: The cost of turning raw material into product (labour, energy, consumables, maintenance and plant overhead) per tonne produced, excluding the cost of the main raw material.
+simple: What we spend to process each tonne, leaving out what we paid for the raw material.
+why: It isolates the part of cost the plant controls. A raw material price rise does not hide a conversion improvement.
+f: Conversion cost per tonne = (total cost - main raw material cost) / good tonnes produced
+fx: Total cost = all manufacturing cost | Main raw material cost = cost of scrap, ore, pulp or polymer charged | Good tonnes produced = prime output
+v: c | Total manufacturing cost | $ | 61,400,000
+v: m | Main raw material cost | $ | 44,900,000
+v: t | Good tonnes produced | tonnes | 88,000 | 0.01-
+x: (c - m) / t
+r: Conversion cost ${r} per tonne.
+ex: In the plant above, $44.9 million of the $61.4 million is steel feedstock.
+int: Yield losses push raw material cost into conversion cost in some systems; state how scrap credit is treated.
+q: What does our process cost per tonne, excluding raw material?
+rel: manufacturing-cost-per-tonne | energy-cost-per-unit | maintenance-cost-per-tonne
+
+## labour-cost-per-unit
+n: Labour Cost per Unit
+aka: Labor cost per unit
+fam: unitcost
+cat: cost | people
+sq: C
+unit: $ per unit
+ind: all
+def: Total labour cost (wages, overtime and benefits) in a period divided by the units produced or served.
+simple: What our people cost for each unit we produce.
+why: In labour-intensive work it is the largest controllable cost. It responds to productivity, overtime and staffing decisions.
+f: Labour cost per unit = total labour cost / units produced
+fx: Total labour cost = wages, overtime premiums and benefits | Units produced = output in the period
+v: c | Total labour cost | $ | 640,000
+v: u | Units produced | units | 290,000 | 1-
+x: c / u
+r: Labour cost ${r} per unit.
+ex: The component plant above spends $640,000 on labour in the month.
+int: Rising with flat wages means productivity fell or overtime rose. Check both.
+q: How much labour cost goes into each unit?
+rel: labour-productivity | overtime-percentage | unit-cost
+
+## energy-cost-per-unit
+n: Energy Cost per Unit
+fam: unitcost
+cat: cost | energy
+sq: C | E
+unit: $ per unit
+ind: mfg | mining | utilities | water | logistics
+def: Total energy cost (electricity, gas, fuel, steam) in a period divided by units or tonnes produced.
+simple: What energy costs us for each unit of output.
+why: Energy can be a large share of conversion cost in heavy industry. It is driven both by price and by how efficiently the plant uses energy.
+f: Energy cost per unit = total energy cost / units produced
+fx: Total energy cost = all purchased energy in the period | Units produced = good output
+v: c | Total energy cost | $ | 3,900,000
+v: u | Good tonnes produced | tonnes | 88,000 | 0.01-
+x: c / u
+r: Energy cost ${r} per tonne.
+ex: The plant above spends $3.9 million on electricity and gas in the quarter.
+int: Split price from consumption: energy intensity (energy per tonne) shows consumption.
+q: How much does energy add to the cost of each unit?
+rel: energy-intensity | conversion-cost-per-tonne | electricity-consumption
+
+## maintenance-cost-per-unit
+n: Maintenance Cost per Unit
+fam: unitcost
+cat: maintenance | cost
+sq: C
+unit: $ per unit
+ind: mfg | logistics | warehouse
+def: Total maintenance cost in a period divided by units produced or handled.
+simple: What maintenance costs us for each unit.
+why: Used where output is counted in units rather than tonnes, so maintenance spending can be compared with output.
+f: Maintenance cost per unit = total maintenance cost / units produced
+fx: Total maintenance cost = labour, parts and contractors | Units produced = good output
+v: c | Total maintenance cost | $ | 410,000
+v: u | Units produced | units | 290,000 | 1-
+x: c / u
+r: Maintenance cost ${r} per unit.
+ex: The component plant above spends $410,000 on maintenance in the month.
+int: Read with availability; cutting maintenance can lower this while raising breakdowns.
+q: How much maintenance cost goes into each unit?
+rel: maintenance-cost-per-tonne | maintenance-cost-rav | unit-cost
+
+## scrap-cost
+n: Scrap Cost
+aka: Cost of scrap
+fam: quality
+cat: cost | quality
+sq: C | Q
+unit: $ or % of production cost
+ind: mfg
+def: The value of material, labour and overhead lost in scrapped product, less any recovery value, usually also shown as a share of production cost.
+simple: What the material we throw away actually cost us.
+why: Turning scrap into money makes it easier to rank against other improvement opportunities.
+f: Scrap cost % = (scrap at cost - recovery value) / total production cost x 100
+fx: Scrap at cost = units scrapped x their cost to the point of scrapping | Recovery value = sale or remelt credit
+v: s | Scrap at cost | $ | 220,000
+v: rv | Recovery value | $ | 48,000
+v: c | Total production cost | $ | 4,350,000 | 1-
+x: (s - rv) / c * 100
+r: Net scrap cost {r}% of production cost.
+ex: The component plant scraps parts worth $220,000 at cost in a month and recovers $48,000 by selling the metal.
+int: Value scrap at the cost to the point of loss, not at raw material cost only.
+q: How much money are we losing in scrap?
+rel: scrap-rate | cost-of-poor-quality | yield
+
+## cost-savings-realization
+n: Cost Savings Realization
+aka: Savings realization rate | Realized savings
+fam: ci
+cat: ci | financial | opex
+sq: C
+unit: %
+ind: all
+def: Savings confirmed in the accounts (realized) as a percentage of the savings forecast in the approved business cases for the same projects and period.
+simple: Of the savings we promised, how much actually showed up in the numbers?
+why: Forecast savings are easy to claim. Realization shows whether the improvement portfolio is delivering money the business can use.
+f: Realization = savings confirmed by finance / savings forecast x 100
+fx: Savings confirmed = reductions in spend or increases in margin against the baseline, signed off by finance | Savings forecast = the value in the approved business cases for the period
+v: r | Savings confirmed by finance | $ | 1,740,000
+v: f | Savings forecast | $ | 2,450,000 | 1-
+x: r / f * 100
+r: {r}% of forecast savings were realized.
+ex: Improvement projects forecast $2.45 million of savings for the year; finance confirms $1.74 million against the baseline.
+int: Low realization usually means savings were counted before the change was sustained, or volume changes swamped them.
+q: Are the savings we claim real?
+rel: cost-avoidance | roi | improvement-project-completion
+mis: Counting cost avoidance as savings | Measuring against a baseline that was not agreed in advance | Letting a volume rise take credit for a cost reduction
+
+## cost-avoidance
+n: Cost Avoidance
+fam: ci
+cat: ci | financial
+sq: C
+dir: higher
+unit: $
+ind: all
+def: Costs that would have been incurred without an action but were prevented, such as a price increase resisted, a failure prevented or a purchase made unnecessary. They do not reduce current spend.
+simple: Money we did not have to spend because of something we did.
+why: Many good decisions show up only as costs that never happen. Tracking them separately keeps them from being lost or counted as savings.
+f: Cost avoidance = expected cost without the action - expected cost with the action
+fx: Expected cost without the action = documented quote, price notice or failure cost | Expected cost with the action = what is now expected to be paid
+v: w | Expected cost without the action | $ | 380,000
+v: a | Expected cost with the action | $ | 290,000
+x: w - a
+r: The action avoided ${r} of cost that would otherwise have been incurred.
+ex: A supplier notified a price increase that would have cost $380,000 a year; renegotiation holds the new cost at $290,000.
+int: Keep it separate from hard savings. Finance can verify a reduction in spend; avoidance rests on a documented counterfactual.
+q: What costs did we prevent, and how solid is the evidence?
+rel: cost-savings-realization | procurement-savings | roi
+
+## operating-expenses
+n: Operating Expenses
+ab: OPEX
+aka: Operating cost
+fam: finance
+cat: financial | cost
+sq: C
+dir: lower
+unit: $ or % of revenue
+ind: all
+def: The ongoing costs of running the business (labour, materials, energy, maintenance, administration), as opposed to capital spending, often shown as a share of revenue.
+simple: What it costs to keep the business running day to day.
+why: It is the base for margin and for most cost targets.
+f: OPEX ratio = operating expenses / revenue x 100
+fx: Operating expenses = costs charged to the income statement in the period, excluding interest and tax | Revenue = sales in the period
+v: o | Operating expenses | $ | 81,000,000
+v: rv | Revenue | $ | 92,000,000 | 1-
+x: o / rv * 100
+r: Operating expenses were {r}% of revenue.
+ex: A plant group with $92 million of revenue has $81 million of operating expenses in the year.
+int: Read with volume and price; a falling ratio from higher prices is not a cost improvement.
+q: How much does it cost us to run the business?
+rel: operating-margin | ebitda | capital-expenditure
+
+## capital-expenditure
+n: Capital Expenditure
+ab: CAPEX
+fam: finance
+cat: financial | asset | project
+sq: C
+dir: context
+unit: $ or % of depreciation
+ind: all
+def: Money spent to acquire, upgrade or extend the life of long-term assets in the period, often compared with depreciation.
+simple: What we spend on equipment and buildings that will last years.
+why: Spending below depreciation for long periods means the asset base is shrinking; spending far above it means a growth or renewal program the business must fund.
+f: CAPEX to depreciation = capital expenditure / depreciation x 100
+fx: Capital expenditure = cash spent on capitalised assets | Depreciation = depreciation charged in the same period
+v: c | Capital expenditure | $ | 14,000,000
+v: d | Depreciation | $ | 11,500,000 | 1-
+x: c / d * 100
+r: Capital spending was {r}% of depreciation.
+ex: A manufacturer spends $14 million of capital in a year with $11.5 million of depreciation.
+int: There is no right value; it depends on growth plans and asset age. Track spend against the approved capital plan as well.
+q: Are we investing enough to keep our assets productive?
+rel: roi | return-on-assets | asset-health-index | capex-budget-variance
+
+## roi
+n: Return on Investment
+ab: ROI
+fam: finance
+cat: financial | project | ci
+sq: C
+unit: %
+ind: all
+def: The net gain from an investment as a percentage of its cost, over a stated period.
+simple: What we got back compared with what we put in.
+why: It is the simplest way to compare investments of different size, and the most common hurdle in business cases.
+f: ROI = (gain from investment - cost of investment) / cost of investment x 100
+fx: Gain from investment = cash benefit over the stated period | Cost of investment = total cost, including installation and training
+v: g | Gain from investment | $ | 1,250,000
+v: c | Cost of investment | $ | 800,000 | 1-
+x: (g - c) / c * 100
+r: The investment returned {r}% over the period.
+ex: A $800,000 automation project produces $1.25 million of verified savings over three years.
+int: ROI ignores timing. Use payback and net present value alongside it for projects with long lives.
+q: Did this investment pay off, and by how much?
+rel: payback-period | npv | return-on-assets | cost-savings-realization
+learn: /frameworks/profit/ | PROFIT business case framework
+
+## payback-period
+n: Payback Period
+fam: finance
+cat: financial | project
+sq: C
+dir: lower
+unit: years
+ind: all
+def: The time it takes for the cumulative cash benefits of an investment to equal its initial cost.
+simple: How long until the project has paid for itself.
+why: It is easy to explain and it captures risk: the sooner money comes back, the less exposed the business is.
+f: Payback period = initial investment / annual net cash benefit (for even cash flows)
+fx: Initial investment = up-front cost | Annual net cash benefit = yearly saving or extra margin, after running costs
+v: i | Initial investment | $ | 800,000 | 0-
+v: b | Annual net cash benefit | $ per year | 420,000 | 0.01-
+x: i / b
+r: The project pays for itself in {r} years.
+ex: The automation project costs $800,000 and saves $420,000 a year.
+int: Payback ignores what happens after the money is returned and the time value of money. Use it as a screen, not the decision.
+q: How quickly do we get our money back?
+rel: roi | npv
+mis: Using uneven cash flows with the simple formula | Leaving out running costs from the benefit | Comparing projects of very different life on payback alone
+
+## npv
+n: Net Present Value
+ab: NPV
+fam: finance
+cat: financial | project
+sq: C
+unit: $
+ind: all
+def: The sum of an investment's future cash flows discounted to today at a required rate of return, minus the initial investment.
+simple: What the project is worth today, in today's dollars, after paying for itself.
+why: It accounts for timing and the cost of capital, so it is the standard measure for comparing long-lived investments.
+f: NPV = sum of CF_t / (1 + r)^t for t = 1 to n, minus initial investment (shown here for an even annual cash flow)
+fx: CF = annual net cash flow | r = discount rate per year | n = number of years | Initial investment = cost at year 0
+v: i | Initial investment | $ | 800,000 | 0-
+v: cf | Annual net cash flow | $ | 420,000
+v: rt | Discount rate | % | 9 | 0-100
+v: n | Number of years | years | 5 | 1-50
+st: d | Annuity factor | (1 - (1 + rt / 100) ^ (-n)) / (rt / 100) |
+x: cf * d - i
+r: At a {rt}% discount rate the project is worth ${r} today. A positive value means it earns more than the required return.
+ex: The automation project ($800,000) saves $420,000 a year for five years; the business requires a 9% return.
+int: Positive NPV means the project beats the required return. The answer is sensitive to the discount rate and to the cash flow forecast, so test both.
+q: Is this investment worth more than it costs, allowing for the time value of money?
+rel: roi | payback-period
+alt: The calculator assumes the same cash flow each year. Real business cases discount each year's cash flow separately and often include a terminal value.
+
+## return-on-assets
+n: Return on Assets
+ab: ROA
+fam: finance
+cat: financial | asset
+sq: C
+unit: %
+ind: all
+def: Net income divided by average total assets for the period.
+simple: How much profit each dollar of assets earns.
+why: It shows how well a capital-heavy business uses its asset base, which matters most in plants, mines and utilities.
+f: ROA = net income / average total assets x 100
+fx: Net income = profit after tax | Average total assets = (assets at start + assets at end) / 2
+v: ni | Net income | $ | 6,800,000
+v: a | Average total assets | $ | 140,000,000 | 1-
+x: ni / a * 100
+r: The business earned {r}% on its assets.
+ex: A manufacturer earns $6.8 million after tax on average assets of $140 million.
+int: Compare within an industry; asset-light and asset-heavy businesses differ widely.
+q: Are we earning enough on the assets we hold?
+rel: roi | operating-margin | asset-turnover
+
+## ebitda
+n: Earnings Before Interest, Taxes, Depreciation and Amortization
+ab: EBITDA
+fam: finance
+cat: financial | business
+sq: C
+unit: $
+ind: all
+def: Operating profit before deducting interest, income taxes, depreciation and amortization.
+simple: The cash-like profit from operations, before financing and accounting charges for past investment.
+why: It is widely used to compare operating performance across businesses with different debt and asset ages, and in many lending covenants.
+f: EBITDA = net income + interest + taxes + depreciation + amortization
+fx: Net income = profit after tax | Interest = net interest expense | Taxes = income tax expense | Depreciation and amortization = non-cash charges for long-term assets
+v: ni | Net income | $ | 6,800,000
+v: it | Interest | $ | 1,900,000
+v: tx | Taxes | $ | 2,300,000
+v: da | Depreciation and amortization | $ | 11,500,000
+x: ni + it + tx + da
+r: EBITDA was ${r}.
+ex: The manufacturer above has $1.9 million of interest, $2.3 million of tax and $11.5 million of depreciation and amortization.
+int: It is not a cash flow: it ignores capital spending and working capital. It is not defined by accounting standards, so companies calculate it differently.
+q: How much profit do operations generate before financing and depreciation?
+rel: operating-margin | ebitda-margin | capital-expenditure
+alt: Companies often report "adjusted EBITDA" that removes items they consider one-off. Always read the reconciliation.
+
+## ebitda-margin
+n: EBITDA Margin
+fam: finance
+cat: financial | business
+sq: C
+unit: %
+ind: all
+def: EBITDA as a percentage of revenue.
+simple: How many cents of operating profit, before depreciation and financing, each dollar of sales produces.
+why: It makes EBITDA comparable between businesses and periods of different size.
+f: EBITDA margin = EBITDA / revenue x 100
+fx: EBITDA = as defined for EBITDA | Revenue = sales in the period
+v: e | EBITDA | $ | 22,500,000
+v: rv | Revenue | $ | 152,000,000 | 1-
+x: e / rv * 100
+r: The EBITDA margin was {r}%.
+ex: A company with $152 million of revenue reports EBITDA of $22.5 million.
+int: Compare only within an industry and with consistent adjustments.
+q: How profitable are our operations relative to sales?
+rel: ebitda | operating-margin
+
+## operating-margin
+n: Operating Margin
+aka: EBIT margin
+fam: finance
+cat: financial | business
+sq: C
+unit: %
+ind: all
+def: Operating income (revenue minus operating expenses, including depreciation) as a percentage of revenue.
+simple: Of each dollar of sales, how much is left after running the business.
+why: It shows whether the business makes money from its core operations, before financing and tax.
+f: Operating margin = operating income / revenue x 100
+fx: Operating income = revenue minus cost of sales and operating expenses | Revenue = sales
+v: oi | Operating income | $ | 11,000,000
+v: rv | Revenue | $ | 152,000,000 | 1-
+x: oi / rv * 100
+r: The operating margin was {r}%.
+ex: The company above has operating income of $11 million.
+int: Falling margin with rising sales means costs are growing faster than prices.
+q: How much do we earn on each dollar of sales from operations?
+rel: ebitda-margin | operating-expenses | return-on-assets
+
+## working-capital
+n: Working Capital
+fam: finance
+cat: financial | inventory
+sq: C
+dir: context
+unit: $ or days of sales
+ind: all
+def: Current assets minus current liabilities. Operations teams usually focus on the trade part: inventory plus receivables minus payables.
+simple: Cash tied up in running the business day to day.
+why: Every dollar in stock or unpaid invoices is a dollar not available for investment. Lean improvements in inventory release it.
+f: Trade working capital = inventory + accounts receivable - accounts payable
+fx: Inventory = raw material, WIP and finished goods at cost | Accounts receivable = money owed by customers | Accounts payable = money owed to suppliers
+v: inv | Inventory | $ | 18,000,000
+v: ar | Accounts receivable | $ | 21,000,000
+v: ap | Accounts payable | $ | 14,500,000
+x: inv + ar - ap
+r: Trade working capital is ${r}.
+ex: A manufacturer holds $18 million of inventory, is owed $21 million by customers and owes suppliers $14.5 million.
+int: Too little working capital can mean stockouts and strained suppliers. Express it in days of sales to compare across sizes.
+q: How much cash is tied up in running the business?
+rel: cash-conversion-cycle | inventory-turnover | days-sales-outstanding | inventory-carrying-cost
+
+## cash-conversion-cycle
+n: Cash Conversion Cycle
+ab: CCC
+fam: finance
+cat: financial | inventory | supplychain
+sq: C
+dir: lower
+unit: days
+ind: all
+def: Days of inventory plus days sales outstanding minus days payables outstanding: the time between paying for inputs and collecting cash from customers.
+simple: How many days our cash is tied up between paying suppliers and getting paid.
+why: It links operations (inventory), sales (collections) and purchasing (payment terms) in one number.
+f: CCC = DIO + DSO - DPO
+fx: DIO = days inventory outstanding | DSO = days sales outstanding | DPO = days payables outstanding
+v: dio | Days inventory outstanding | days | 62
+v: dso | Days sales outstanding | days | 48
+v: dpo | Days payables outstanding | days | 41
+x: dio + dso - dpo
+r: Cash is tied up for {r} days.
+ex: A manufacturer holds 62 days of inventory, collects in 48 days and pays suppliers in 41.
+int: Cutting inventory days is the part operations controls. Stretching suppliers too far moves the problem upstream.
+q: How long is our cash tied up in operations?
+rel: working-capital | days-inventory-outstanding | days-sales-outstanding
+
+## days-sales-outstanding
+n: Days Sales Outstanding
+ab: DSO
+fam: finance
+cat: financial | customer
+sq: C
+dir: lower
+unit: days
+ind: all
+def: Average accounts receivable divided by revenue, times the number of days in the period.
+simple: How many days, on average, customers take to pay.
+why: Slow collection ties up cash and can signal customer distress or billing errors.
+f: DSO = accounts receivable / revenue x days in period
+fx: Accounts receivable = average balance owed by customers | Revenue = credit sales in the period
+v: ar | Accounts receivable | $ | 21,000,000
+v: rv | Revenue in period | $ | 160,000,000 | 1-
+v: d | Days in period | days | 365 | 1-
+x: ar / rv * d
+r: Customers take about {r} days to pay.
+ex: A manufacturer with $160 million of annual sales has $21 million owed by customers.
+int: Compare with payment terms. DSO well above terms points to disputes, billing errors or credit risk.
+q: How quickly do customers pay us?
+rel: cash-conversion-cycle | working-capital
+
+## inventory-carrying-cost
+n: Inventory Carrying Cost
+aka: Holding cost
+fam: inventory
+cat: inventory | cost | financial
+sq: C
+dir: lower
+unit: $ per year
+ind: mfg | retail | warehouse | logistics | health
+def: The annual cost of holding inventory (capital, storage, handling, insurance, obsolescence and shrinkage), usually expressed as a rate times average inventory value.
+simple: What it costs us each year to keep stock on hand.
+why: Stock looks free on the shelf. Putting a yearly cost on it makes the case for smaller lots and shorter lead times.
+f: Carrying cost = average inventory value x carrying cost rate
+fx: Average inventory value = average stock at cost | Carrying cost rate = annual cost of holding as a % of value, built from capital, storage, risk and handling
+v: i | Average inventory value | $ | 18,000,000
+v: rt | Carrying cost rate | % per year | 22 | 0-100
+x: i * rt / 100
+r: Holding the stock costs about ${r} a year.
+ex: A manufacturer holds $18 million of inventory and estimates its carrying cost rate at 22% a year.
+int: The rate is an estimate built by each company; state what is in it.
+q: What is our inventory costing us to hold?
+rel: inventory-turnover | working-capital | days-inventory-outstanding

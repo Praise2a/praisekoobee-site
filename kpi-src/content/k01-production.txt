@@ -1,0 +1,619 @@
+// Core production metrics, shared across manufacturing.
+
+## production-volume
+n: Production Volume
+aka: Output | Production quantity
+fam: output
+cat: productivity | capacity
+sq: D
+unit: units or tonnes per period
+ind: mfg | mining | oilgas | agri
+def: The quantity of product made in a period, counted at a stated point in the process and in a stated unit.
+simple: How much we made: the tonnes, cases, parts or barrels that came off the end of the process this shift, day or month.
+why: Every other output measure is built on it. It drives revenue, unit cost and whether customers get what they ordered, and it is the first number a plant manager is asked for.
+f: Production volume = sum of good units (or mass) counted at the reporting point during the period
+fx: Good units = output that passed the quality check at the reporting point | Reporting point = the step where output is counted, for example after final inspection
+nocalc: A count, not a ratio. The worked example shows how it is assembled.
+wex: A finishing bay records 1,265 pipe joints over five day shifts. 31 joints were rejected at hydrotest and 9 are on hold. If the reporting point is after inspection, production volume is 1,265 minus 31 minus 9 = 1,225 joints. Held joints are added when released.
+req: Count or mass of output at the reporting point | Quality status of each unit | Period start and end
+int: Read it against the plan and against the available time. A higher volume on a longer week says nothing about performance; a higher volume per available hour does.
+q: How much did we actually make?
+rel: plan-attainment | throughput | production-rate | capacity-utilization | first-pass-yield
+app.steel: Usually reported in tonnes at several points (liquid steel, cast, rolled, shipped) so the losses between them are visible.
+app.food: Often counted in cases or litres after the filler and checkweigher.
+app.mining: Reported as tonnes mined, tonnes milled and tonnes of concentrate or metal, which are three different numbers.
+
+## plan-attainment
+n: Production Plan Attainment
+aka: Plan attainment | Plan adherence (volume)
+fam: output
+cat: productivity | delivery
+sq: D
+unit: %
+ind: mfg | mining | oilgas
+def: Actual good production in a period as a percentage of the planned production for the same period.
+simple: Did we make what we said we would? 100% means the plan was met.
+why: It tells the plant whether customers' orders and downstream processes can rely on the plan, and it shows the gap that loss analysis has to explain.
+f: Plan attainment = actual good production / planned production x 100
+fx: Actual good production = output that passed quality at the reporting point | Planned production = the quantity in the frozen plan for the period
+v: act | Actual good production | tonnes | 920
+v: plan | Planned production | tonnes | 1000
+x: act / plan * 100
+r: The operation made {r}% of its planned volume, a shortfall of {plan} minus {act} tonnes to explain.
+ex: A rolling mill plans 1,000 tonnes for the day shift and produces 920 tonnes of good product.
+int: Near 100% is the aim. Well above 100% usually means the plan was set low or the plant ran ahead of demand, which builds stock. Well below means losses that need a cause.
+q: Are we producing the planned volume with the resources available?
+rel: production-volume | schedule-adherence | oee | throughput
+alt: Some plants cap each product at 100% before averaging, so overproduction of one item cannot hide a shortfall of another. That version is closer to schedule adherence.
+gl: schedule-adherence
+app.steel: Measured by mill and by product family; a mill that meets tonnage by running easy sizes can still miss customer orders.
+app.auto: Often counted as vehicles or assemblies against the line build plan for the shift.
+app.mining: Tracked against the mine plan for ore tonnes and grade together, since tonnes at low grade do not meet the plan.
+
+## throughput
+n: Throughput
+aka: Throughput rate | Output rate
+fam: output
+cat: productivity | capacity | process
+sq: D
+unit: units per hour
+ind: mfg | mining | oilgas | warehouse | logistics | health
+def: The rate at which a process delivers finished, good output, measured over a stated period of time.
+simple: How fast good product comes out of the end of the system.
+why: The system can only move as fast as its constraint. Throughput is the number that shows whether improvement work has made the whole system faster, not just one step.
+f: Throughput = good units completed / time period
+fx: Good units completed = units that left the end of the process and passed quality | Time period = the elapsed time the count covers
+v: good | Good units completed | units | 2,880
+v: hrs | Time period | hours | 24 | 0.01-
+x: good / hrs
+r: The system delivered {r} good units an hour over the period.
+ex: A packaging line ships 2,880 good cases in one 24-hour day.
+int: Compare with the constraint's rate and with demand. Throughput above demand builds stock; below it builds backlog.
+q: How fast is the whole system producing good output?
+rel: production-rate | bottleneck-utilization | lead-time | wip | takt-time
+ref: iso22400
+gl: throughput
+alt: In throughput accounting, "throughput" means money: sales revenue minus truly variable cost, per unit of time. The Theory of Constraints course uses both meanings and keeps them apart.
+learn: /lean-sensei/theory-of-constraints/ | Theory of Constraints course
+app.warehouse: Counted as order lines or cases shipped per hour.
+app.health: Counted as patients treated or discharged per day in a unit.
+
+## production-rate
+n: Production Rate
+aka: Run rate | Line rate
+fam: output
+cat: productivity | process
+sq: D
+unit: units per run hour
+ind: mfg | mining
+def: The quantity produced per hour while the equipment is actually running, excluding time when it is stopped.
+simple: How fast the line goes when it is going.
+why: Separates speed from uptime. A line with a good production rate but low output has a stoppage problem; a line with a low rate has a speed or minor-stop problem.
+f: Production rate = units produced / run time
+fx: Units produced = all output, good and bad, during the run | Run time = time the equipment was producing, with stops removed
+v: units | Units produced | units | 5,400
+v: run | Run time | hours | 7.2 | 0.01-
+x: units / run
+r: While running, the line made {r} units an hour.
+ex: A bottling line makes 5,400 bottles in a shift that had 7.2 hours of actual running.
+int: Compare with the rated or ideal rate. The gap is the speed loss inside OEE performance.
+q: When the equipment runs, does it run at the speed it should?
+rel: throughput | performance-rate | cycle-time | oee
+
+## capacity-utilization
+n: Capacity Utilization
+aka: Capacity use
+fam: output
+cat: capacity | productivity
+sq: C | D
+unit: %
+ind: mfg | mining | oilgas | utilities | health | logistics | telecom
+def: Actual output in a period as a percentage of the maximum output the operation could deliver in that period at its demonstrated or rated capacity.
+simple: How much of what we could make did we make?
+why: It shows how much headroom the operation has before it needs more equipment, people or shifts, and how well fixed costs are being spread.
+f: Capacity utilization = actual output / available capacity x 100
+fx: Actual output = output in the period | Available capacity = maximum sustainable output in the same period, stated as rated or demonstrated
+v: out | Actual output | tonnes | 41,000
+v: cap | Available capacity | tonnes | 50,000 | 0.01-
+x: out / cap * 100
+r: The plant used {r}% of its capacity this month.
+ex: A tube mill rated at 50,000 tonnes a month ships 41,000 tonnes.
+int: High utilization lowers unit cost but leaves no room for variation, so queues and lead times grow quickly above about 85 to 90% on a variable process. Low utilization means idle fixed cost.
+q: How much of our capacity are we turning into output?
+rel: equipment-utilization | oee | teep | bottleneck-utilization | unit-cost
+gl: capacity-utilization
+alt: Capacity can be rated (nameplate), demonstrated (best sustained) or budgeted. The figure changes a lot with the choice, so always state it.
+app.utilities: In power generation the same idea is called capacity factor.
+app.health: Applied to beds, operating rooms and imaging equipment.
+
+## equipment-utilization
+n: Equipment Utilization
+aka: Machine utilization | Asset utilization (time)
+fam: output
+cat: capacity | asset
+sq: C
+unit: %
+ind: mfg | mining | constr | logistics
+def: The time a piece of equipment is in productive use as a percentage of the total time it could be used, usually calendar or scheduled time.
+simple: Of all the hours the machine exists, how many is it working?
+why: It shows whether capital equipment is earning its keep and whether a fleet is too large or too small.
+f: Equipment utilization = productive operating hours / available hours x 100
+fx: Productive operating hours = hours the equipment was doing its job | Available hours = calendar hours, or scheduled hours, as stated
+v: op | Productive operating hours | hours | 5,256
+v: av | Available hours | hours | 8,760 | 0.01-
+x: op / av * 100
+r: The asset worked {r}% of the hours it could have.
+ex: A haul truck logs 5,256 productive hours in a year of 8,760 calendar hours.
+int: Use it with availability. Low utilization with high availability means the asset is idle by choice or for lack of work; low utilization with low availability means it is broken.
+q: Are we getting the use we paid for from this equipment?
+rel: capacity-utilization | equipment-availability | teep | oee
+app.mining: Central to fleet sizing for trucks, shovels and drills, often on a time model that splits standby, delay and operating hours.
+app.constr: Used for cranes and earthmoving fleets to decide between owning and renting.
+
+## oee
+n: Overall Equipment Effectiveness
+ab: OEE
+fam: output
+cat: productivity | reliability | opex
+sq: Q | D | C
+unit: %
+ind: mfg | mining
+def: The share of planned production time that is fully productive: making only good parts, as fast as possible, with no stop time. It is the product of availability, performance and quality.
+simple: Of the time we planned to run, how much made good product at full speed?
+why: It puts the three equipment losses (stops, slow running and defects) into one number, so a team can see which loss is largest and track whether its work removes it.
+f: OEE = Availability x Performance x Quality
+fx: Availability = run time / planned production time | Performance = (ideal cycle time x total count) / run time | Quality = good count / total count | Run time = planned production time minus stop time
+v: ppt | Planned production time | minutes | 420 | 0.01-
+v: stop | Stop time (breakdowns, changeovers, waits) | minutes | 47
+v: ict | Ideal cycle time | seconds per unit | 30 | 0.0001-
+v: tc | Total count | units | 640 | 0.0001-
+v: gc | Good count | units | 612
+st: run | Run time | ppt - stop | min
+st: A | Availability | run / ppt * 100 | %
+st: P | Performance | ict * tc / (run * 60) * 100 | %
+st: Q | Quality | gc / tc * 100 | %
+x: A * P * Q / 10000
+r: The cell turned {r}% of its planned time into good parts at ideal speed. The largest of the three losses is the place to start.
+ex: A machining cell plans 420 minutes. It stops for 47 minutes, has an ideal cycle time of 30 seconds, makes 640 parts and 612 are good.
+int: Read the three factors, not only the product. An OEE of 72% from 89% availability, 86% performance and 96% quality says the speed loss is the largest.
+q: How much of our planned time produced good output at the speed the equipment was designed for?
+rel: equipment-availability | performance-rate | quality-rate | ooe | teep | unplanned-downtime | first-pass-yield
+ref: iso22400
+gl: oee
+learn: /lean-sensei/oee-ooe-and-teep/ | OEE, OOE and TEEP course
+alt: ISO 22400-2 calls the three factors availability, effectiveness and quality ratio. Plants also differ on whether planned maintenance, changeovers and no-demand time are removed from planned production time; the figure is only comparable when those rules match.
+mis: Using a nameplate speed nobody has ever run, or an easy speed, as the ideal cycle time | Removing changeovers from planned time so they never count as a loss | Comparing OEE between plants that set planned time by different rules | Treating 85% as a world standard; it is a figure often attributed to early TPM writing, not a measured benchmark
+app.steel: Applied by line (caster strand, rolling mill, tube mill). Ideal rate depends on product size, so the performance factor is built from a rate per product.
+app.auto: Applied to presses, body welding cells and machining lines, often from automatic counts in the line controller.
+app.food: Fillers and packers, where changeovers for cleaning and allergens are a large availability loss.
+app.pharma: Packaging lines, where line clearance between batches is a major availability loss.
+
+## performance-rate
+n: Performance Rate
+aka: Performance efficiency | Speed efficiency | Effectiveness (ISO 22400)
+fam: output
+cat: productivity | process
+sq: D
+unit: %
+ind: mfg | mining
+def: The ratio of the ideal time needed to make the total output to the actual run time, so it captures slow running and short stops.
+simple: When running, how close to full speed are we?
+why: Speed losses are the hardest to see because the line is moving. This factor of OEE makes them visible.
+f: Performance = ideal cycle time x total count / run time x 100
+fx: Ideal cycle time = the fastest time per unit the process is designed or proven to achieve | Total count = all units, good and bad | Run time = time not stopped
+v: ict | Ideal cycle time | seconds per unit | 2.4 | 0.0001-
+v: tc | Total count | units | 9,000
+v: run | Run time | minutes | 400 | 0.01-
+x: ict * tc / (run * 60) * 100
+r: While running, the line delivered {r}% of its ideal output.
+ex: A filler with an ideal cycle of 2.4 seconds a bottle makes 9,000 bottles in 400 minutes of run time.
+int: Above 100% means the ideal cycle time is set too slow. Persistent gaps point to minor stops, jams and slow starts.
+q: Are we losing output to slow running and short stops?
+rel: oee | production-rate | equipment-availability | quality-rate
+ref: iso22400
+
+## quality-rate
+n: Quality Rate
+aka: Quality ratio | Quality factor (OEE)
+fam: quality
+cat: quality | productivity
+sq: Q
+dir: higher
+unit: %
+ind: mfg | mining
+def: Good units as a percentage of total units produced, as used in the quality factor of OEE.
+simple: Of everything we made, how much was good?
+why: It is the quality factor of OEE. It turns defects into lost time so they can be compared with stops and slow running.
+f: Quality rate = good count / total count x 100
+fx: Good count = units that met specification first time | Total count = all units produced
+v: gc | Good count | units | 612
+v: tc | Total count | units | 640 | 0.0001-
+x: gc / tc * 100
+r: {r}% of the units made were good first time.
+ex: A cell makes 640 parts in a shift and 612 pass inspection without rework.
+int: Use first-time good count. If reworked units are counted as good, the quality loss is understated.
+q: How much of what we make is good the first time?
+rel: oee | first-pass-yield | scrap-rate | rework-rate
+ref: iso22400
+
+## teep
+n: Total Effective Equipment Performance
+ab: TEEP
+fam: output
+cat: capacity | asset | productivity
+sq: D | C
+unit: %
+ind: mfg | mining
+def: Fully productive time as a percentage of all calendar time, so it counts unscheduled time as well as the OEE losses. It equals OEE multiplied by schedule loading.
+simple: Of every hour in the year, how many made good product at full speed?
+why: It shows the hidden capacity in time the plant does not schedule, which matters when deciding whether to add a shift or buy equipment.
+f: TEEP = fully productive time / calendar time x 100 = OEE x loading
+fx: Fully productive time = good count x ideal cycle time | Calendar time = all hours in the period | Loading = planned production time / calendar time
+v: cal | Calendar time | hours | 168 | 0.01-
+v: ppt | Planned production time | hours | 120 | 0.01-
+v: oee | OEE for the period | % | 72.8 | 0-100
+st: L | Loading | ppt / cal * 100 | %
+x: oee * L / 100
+r: The equipment turned {r}% of all hours in the week into good output at ideal speed.
+ex: A cell running five days of three shifts plans 120 of the week's 168 hours and achieves an OEE of 72.8% in that time.
+int: The gap between OEE and TEEP is time the plant chose not to schedule. Filling it may be cheaper than buying a new machine.
+q: How much capacity are we leaving unused in unscheduled time?
+rel: oee | ooe | capacity-utilization | equipment-utilization
+learn: /lean-sensei/oee-ooe-and-teep/ | OEE, OOE and TEEP course
+gl: teep
+
+## ooe
+n: Overall Operations Effectiveness
+ab: OOE
+aka: Overall operating effectiveness
+fam: output
+cat: productivity | opex
+sq: D | C
+unit: %
+ind: mfg | mining
+def: Fully productive time as a percentage of operating time, the time the operation is open and staffed, so planned stops inside that time (breaks, meetings, planned maintenance) count as losses.
+simple: Of the time the plant is open, how much made good product at full speed?
+why: OEE removes planned stops from its base, so they can grow without the number noticing. OOE keeps them in view.
+f: OOE = fully productive time / operating time x 100
+fx: Fully productive time = good count x ideal cycle time | Operating time = hours the operation is open, including planned stops
+v: ot | Operating time | minutes | 480 | 0.01-
+v: ict | Ideal cycle time | seconds per unit | 30 | 0.0001-
+v: gc | Good count | units | 612
+st: fpt | Fully productive time | gc * ict / 60 | min
+x: fpt / ot * 100
+r: Of the time the cell was open, {r}% made good parts at ideal speed.
+ex: The same cell as the OEE example is open 480 minutes, including a 60-minute block of breaks and a meeting, and makes 612 good parts at an ideal 30 seconds each.
+int: OOE is always at or below OEE for the same period. A widening gap means planned stops are growing.
+q: How much of the time we are open is productive?
+rel: oee | teep | equipment-availability
+gl: ooe
+learn: /lean-sensei/oee-ooe-and-teep/ | OEE, OOE and TEEP course
+alt: Some sources define OOE with operating time that excludes holidays but includes all planned stops; others subtract only breaks. State the rule.
+
+## cycle-time
+n: Cycle Time
+aka: Actual cycle time | Operator cycle time
+fam: flowtime
+cat: process | productivity
+sq: D
+unit: seconds per unit
+ind: mfg | health | warehouse | logistics | software | prof
+def: The time it takes to complete one unit at a process step, measured from the start of one unit to the start of the next under normal running.
+simple: How often one piece comes out of a step.
+why: Set against takt time, it shows whether each step can keep up with demand and where the line needs balancing.
+f: Cycle time = net production time / units produced
+fx: Net production time = time the step was working on units | Units produced = units completed at that step in the same time
+v: t | Net production time | seconds | 25,200 | 0.01-
+v: u | Units produced | units | 655 | 0.0001-
+x: t / u
+r: The step completes a unit every {r} seconds.
+ex: An end-finishing station works 25,200 seconds in a shift and completes 655 joints.
+int: Compare with takt. A step with cycle time above takt cannot meet demand without overtime, more people or a second machine.
+q: Can each step keep pace with demand?
+rel: takt-time | lead-time | line-balance-efficiency | production-rate
+gl: cycle-time
+learn: /lean-sensei/standard-work/ | Standard work course
+alt: In software and service work, "cycle time" often means the elapsed time from starting work on an item to finishing it, which is closer to lead time for that step. Say which you mean.
+
+## takt-time
+n: Takt Time
+fam: flowtime
+cat: delivery | process
+sq: D
+type: leading
+dir: context
+unit: seconds per unit
+ind: mfg | warehouse | health | constr
+def: The available production time divided by customer demand. It is the rate at which product must be finished to meet demand.
+simple: How often we need to finish one unit to keep up with customers.
+why: It sets the pace for the whole line. Every step's cycle time, the number of operators and the size of buffers are designed against it.
+f: Takt time = available production time / customer demand
+fx: Available production time = scheduled time minus breaks and planned stops | Customer demand = units required in the same period
+v: avail | Available production time | seconds | 25,200 | 0.01-
+v: dem | Customer demand | units | 630 | 0.0001-
+x: avail / dem
+r: To meet demand the line must finish one unit every {r} seconds.
+ex: A finishing bay has 420 minutes (25,200 seconds) of available time per shift and customers need 630 joints per shift.
+int: Takt is set by demand, not by the process. Design so every step's cycle time is a little below takt to leave room for variation.
+q: How fast do we need to produce to meet demand exactly?
+rel: cycle-time | line-balance-efficiency | lead-time | throughput
+ref: lei-takt
+gl: takt-time
+learn: /lean-sensei/standard-work/ | Standard work course
+mis: Calculating takt from capacity instead of demand | Using total shift time without removing breaks | Changing takt every day instead of levelling demand over a planning period
+
+## lead-time
+n: Lead Time
+aka: Manufacturing lead time | Throughput time
+fam: flowtime
+cat: delivery | process
+sq: D
+unit: days
+ind: mfg | logistics | warehouse | health | constr | software | finance | public | prof
+def: The elapsed time from when a unit or order enters the process to when it leaves, including all waiting, moving and processing.
+simple: How long a piece takes to get all the way through.
+why: Customers feel lead time, not cycle time. Long lead times tie up cash in inventory and make the plant slow to respond to change.
+f: Lead time = work in process / throughput (Little's Law, for a stable system)
+fx: Work in process = average units in the system | Throughput = average units leaving per day
+v: wip | Average work in process | units | 1,800
+v: thr | Throughput | units per day | 300 | 0.0001-
+x: wip / thr
+r: On average a unit spends {r} days in the system.
+ex: A fabrication shop holds about 1,800 parts in process and completes 300 a day.
+int: Lead time far above the sum of cycle times means most of the time is waiting. Cutting WIP cuts lead time directly.
+q: How long does work take to get through the system?
+rel: cycle-time | wip | throughput | process-cycle-efficiency | order-cycle-time
+gl: lead-time
+alt: Measured directly by timestamping each unit in and out, or derived from Little's Law. The two agree only when the system is stable over the period.
+
+## wip
+n: Work in Process
+ab: WIP
+aka: Work in progress
+fam: flowtime
+cat: inventory | process
+sq: D | C
+unit: units
+ind: mfg | software | constr | prof | health
+def: Units or orders that have entered the process but are not yet finished, counted at a point in time or as an average over a period.
+simple: How much work is sitting between the start and the finish.
+why: WIP drives lead time, hides problems and ties up cash. Capping it is one of the fastest ways to shorten lead time.
+f: Average WIP = sum of WIP counts / number of counts
+fx: WIP count = units started and not finished at the time of the count
+v: s | Sum of WIP counts | units | 9,000
+v: n | Number of counts | counts | 5 | 1-
+x: s / n
+r: On average {r} units were in process.
+ex: Five daily counts of a weld shop's WIP add up to 9,000 parts.
+int: Lower is better as long as the constraint never starves. Rising WIP with flat output means lead time is growing.
+q: How much work is waiting in the system?
+rel: lead-time | throughput | inventory-turnover
+gl: work-in-process
+
+## bottleneck-utilization
+n: Bottleneck Utilization
+aka: Constraint utilization
+fam: output
+cat: capacity | productivity
+sq: D
+unit: %
+ind: mfg | health | logistics | software
+def: The time the system constraint spends producing good output as a percentage of the time available to it.
+simple: How busy is the one step that limits everything?
+why: An hour lost at the constraint is an hour lost for the whole system. This is the measure the Theory of Constraints manages most closely.
+f: Bottleneck utilization = productive time at the constraint / available time at the constraint x 100
+fx: Productive time = time the constraint made good units | Available time = time the constraint could have worked
+v: pt | Productive time at the constraint | hours | 19.2
+v: at | Available time at the constraint | hours | 22.5 | 0.01-
+x: pt / at * 100
+r: The constraint was productive {r}% of its available time; the rest is lost output for the whole plant.
+ex: A heat-treat furnace that limits the plant is available 22.5 hours a day and treats good product for 19.2 hours.
+int: Push this as high as possible with buffers in front, standard breaks covered and quality checks before the constraint. Non-constraints should not run at 100%.
+q: Is the step that limits the system ever idle or wasted?
+rel: throughput | capacity-utilization | oee | lead-time
+learn: /lean-sensei/theory-of-constraints/ | Theory of Constraints course
+
+## schedule-adherence
+n: Schedule Adherence
+aka: Schedule attainment | Production schedule compliance
+fam: output
+cat: delivery | process
+sq: D
+unit: %
+ind: mfg | health | logistics
+def: The share of scheduled items (orders, jobs or products) completed in the quantity and in the time slot the schedule set.
+simple: Did we make the right things at the right time, not just enough in total?
+why: Volume can be met by making easy products. Schedule adherence shows whether the mix and sequence were kept, which downstream steps and customers depend on.
+f: Schedule adherence = items completed as scheduled / items scheduled x 100
+fx: Items completed as scheduled = items finished in the right slot and quantity | Items scheduled = items in the frozen schedule
+v: ok | Items completed as scheduled | items | 42
+v: sch | Items scheduled | items | 48 | 1-
+x: ok / sch * 100
+r: {r}% of the schedule was completed as planned.
+ex: A press shop schedules 48 die runs for the week and completes 42 in the right slot and quantity.
+int: Low adherence with good plan attainment means the plant made the volume but not the mix.
+q: Are we making what was scheduled, when it was scheduled?
+rel: plan-attainment | on-time-delivery | otif
+gl: schedule-adherence
+
+## line-efficiency
+n: Line Efficiency
+aka: Assembly line efficiency
+fam: output
+cat: productivity | process
+sq: D | C
+unit: %
+ind: mfg
+def: The ratio of standard hours earned by the output of a line to the hours the line was manned or scheduled.
+simple: How much of the time we paid the line for turned into standard output?
+why: It combines speed, stops and staffing into one figure for a whole line and is a common basis for labour planning.
+f: Line efficiency = standard hours earned / actual hours worked x 100
+fx: Standard hours earned = units produced x standard hours per unit | Actual hours worked = hours the line was manned
+v: u | Units produced | units | 1,150
+v: sh | Standard hours per unit | hours | 0.06
+v: ah | Actual hours worked | hours | 80 | 0.01-
+x: u * sh / ah * 100
+r: The line earned {r}% of the hours it worked.
+ex: A line with ten people for eight hours (80 hours) builds 1,150 units with a standard of 0.06 hours each.
+int: Depends on accurate standards. If standards are loose, the figure will look high without the line being good.
+q: Is the line producing what its staffing should produce?
+rel: line-balance-efficiency | labour-productivity | ole
+app.auto: Common at assembly and sub-assembly lines, alongside jobs per hour.
+
+## line-balance-efficiency
+n: Line Balance Efficiency
+aka: Balance efficiency
+fam: flowtime
+cat: process | productivity
+sq: D | C
+dir: higher
+unit: %
+ind: mfg
+def: The total work content of a line divided by the number of stations times the cycle time of the slowest station.
+simple: How evenly the work is spread across the stations.
+why: Uneven stations waste labour: everyone waits for the slowest. Balance efficiency shows how much of the paid time is idle because of the split of work.
+f: Balance efficiency = sum of station times / (number of stations x longest station time) x 100
+fx: Sum of station times = total work content per unit | Number of stations = stations or operators on the line | Longest station time = cycle time of the bottleneck station
+v: sum | Sum of station times | seconds | 251
+v: n | Number of stations | stations | 4 | 1-
+v: mx | Longest station time | seconds | 72 | 0.01-
+x: sum / (n * mx) * 100
+r: The line's work is balanced to {r}%; the rest is waiting at the faster stations.
+ex: A pump sub-assembly has 251 seconds of work split over four stations, the longest taking 72 seconds.
+int: 100% means every station is equally loaded. The complement is called balance delay.
+q: Is the work split fairly across the line?
+rel: line-efficiency | cycle-time | takt-time
+learn: /lean-sensei/line-balancing/ | Line balancing course
+mis: Using the takt time instead of the longest station time in the denominator without saying so | Balancing to averages when some elements vary a lot | Forgetting walking and handling time in the station times
+
+## process-cycle-efficiency
+n: Process Cycle Efficiency
+ab: PCE
+aka: Process efficiency | Value-added ratio | Flow efficiency
+fam: flowtime
+cat: process | ci
+sq: D
+dir: higher
+unit: %
+ind: mfg | health | finance | public | software | prof | constr
+def: Value-added time as a percentage of total lead time.
+simple: Of all the time a piece spends in the process, how much is spent actually adding value?
+why: It exposes waiting. Most processes have a very low figure, which shows that improvement should target the queues rather than the work steps.
+f: PCE = value-added time / total lead time x 100
+fx: Value-added time = time spent on steps the customer would pay for | Total lead time = elapsed time from start to finish
+v: va | Value-added time | hours | 3.2
+v: lt | Total lead time | hours | 96 | 0.01-
+x: va / lt * 100
+r: Only {r}% of the lead time adds value; the rest is waiting, moving and checking.
+ex: An order needs 3.2 hours of work and takes 96 hours to get through the plant.
+int: Use it to aim effort at queues. Small gains in value-added speed barely move it; cutting waiting does.
+q: How much of the elapsed time is spent on work the customer pays for?
+rel: lead-time | wip | cycle-time
+gl: pce
+alt: "Process efficiency" is also used loosely for output against input (yield or energy efficiency). This entry uses the Lean value-added meaning.
+learn: /lean-sensei/value-stream-mapping/ | Value stream mapping course
+
+## ole
+n: Overall Labour Effectiveness
+ab: OLE
+aka: Overall labor effectiveness
+fam: output
+cat: people | productivity
+sq: M | C
+unit: %
+ind: mfg | warehouse | logistics
+def: A labour counterpart of OEE: the product of labour availability, labour performance and the quality of the output the labour produced.
+simple: How much of the time people were scheduled turned into good work at standard pace?
+why: Where output depends on people more than machines, it shows whether lost time comes from absence and waiting, slow work or defects.
+f: OLE = labour availability x labour performance x quality
+fx: Labour availability = time working / time scheduled | Labour performance = standard time of output / time working | Quality = good output / total output
+v: sch | Scheduled labour hours | hours | 400 | 0.01-
+v: work | Hours spent working | hours | 340 | 0.01-
+v: std | Standard hours of output | hours | 300
+v: q | Quality rate | % | 97 | 0-100
+st: A | Labour availability | work / sch * 100 | %
+st: P | Labour performance | std / work * 100 | %
+x: A * P * q / 10000
+r: The team turned {r}% of its scheduled hours into good work at standard pace.
+ex: A packing team is scheduled for 400 hours, works 340 (the rest is waiting for material and meetings), earns 300 standard hours and 97% of output is good.
+int: Look at the three factors separately. Waiting for material is a planning problem, not a people problem.
+q: Where are our labour hours going?
+rel: oee | labour-productivity | line-efficiency | labour-utilization
+gl: ole
+
+## changeover-time
+n: Changeover Time
+aka: Setup time | Changeover duration
+fam: flowtime
+cat: process | productivity | ci
+sq: D | C
+unit: minutes
+ind: mfg | health
+def: The elapsed time from the last good unit of one product to the first good unit of the next, at normal speed.
+simple: How long the line is out of action when we switch products.
+why: Long changeovers force large batches, which raise inventory and lead time. Cutting them is the basis of SMED and of mixed-model production.
+f: Changeover time = time of first good unit of the new product minus time of last good unit of the old product
+fx: Last good unit = the final unit of the previous run that met specification | First good unit = the first unit of the new run that met specification at normal speed
+v: t1 | Clock time of last good unit (minutes after shift start) | minutes | 212
+v: t2 | Clock time of first good unit at normal speed | minutes | 331
+x: t2 - t1
+r: The changeover took {r} minutes, good part to good part.
+ex: A press makes its last good part 212 minutes into the shift and the first good part of the next die at normal speed at 331 minutes.
+int: Count the run-up to full speed and good quality, not only the mechanical swap. The SMED game on this site starts from a 119-minute changeover.
+q: How long do we lose each time we switch products?
+rel: epei | oee | equipment-availability | lead-time
+gl: changeover-time
+learn: /lean-games/smed-changeover/ | SMED changeover game
+mis: Stopping the clock when the new die is in, before the first good part | Leaving the adjustment and trial time out | Reporting the best changeover rather than the typical one
+app.steel: In rolling and tube mills, a size or roll change; measured from last good bar or tube to first good one.
+app.food: Includes cleaning and allergen changeover, which can dominate the time.
+app.pharma: Includes line clearance and documentation between batches.
+
+## epei
+n: Every Part Every Interval
+ab: EPEI
+fam: flowtime
+cat: process | delivery
+sq: D
+unit: days
+ind: mfg
+def: The shortest period in which a process can make every product it runs, given its demand, run rates and changeover times.
+simple: How often we can cycle through the whole product range.
+why: It links changeover time to batch size and inventory. A shorter EPEI means smaller batches, less stock and faster response.
+f: EPEI = total changeover time for one cycle of all products / (available time per day minus run time needed per day)
+fx: Total changeover time = sum of the changeovers needed to make every product once | Available time = time per day the process can work | Run time needed = time per day to make the day's demand of all products
+v: co | Total changeover time per cycle | minutes | 240
+v: av | Available time per day | minutes | 960
+v: run | Run time needed per day | minutes | 840
+x: co / (av - run)
+r: The process can cycle through every product about every {r} days.
+ex: A machining cell runs eight products with a total of 240 minutes of changeover per full cycle, has 960 minutes a day available and needs 840 minutes a day to make demand.
+int: If the spare time per day is near zero, EPEI goes up very fast, so a little extra capacity or shorter changeovers make a large difference.
+q: How often can we afford to make each product?
+rel: changeover-time | inventory-turnover | lead-time
+gl: epei
+learn: /lean-sensei/pull-kanban-and-heijunka/ | Pull, kanban and heijunka course
+
+## labour-productivity
+n: Labour Productivity
+aka: Output per labour hour | Labor productivity
+fam: people
+cat: productivity | people
+sq: C | M
+dir: higher
+unit: units per labour hour
+ind: all
+def: Output produced per hour of labour worked in the period.
+simple: How much each hour of work produces.
+why: It is the basic efficiency measure for people, used for staffing, cost and comparing methods.
+f: Labour productivity = output / labour hours worked
+fx: Output = units, tonnes or another measure of output | Labour hours worked = paid hours actually worked, including overtime
+v: out | Output | units | 12,400
+v: hrs | Labour hours worked | hours | 1,640 | 0.01-
+x: out / hrs
+r: Each labour hour produced {r} units.
+ex: A distribution team ships 12,400 cases using 1,640 labour hours in a week.
+int: Changes in product mix, automation and outsourcing move it without anyone working harder. Compare like with like.
+q: Is our output per hour of work going up?
+rel: tonnes-per-fte | ole | line-efficiency | labour-cost-per-unit
+gl: labor-productivity

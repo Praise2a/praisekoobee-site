@@ -1,0 +1,446 @@
+// Families: shared guidance that a KPI inherits for any field it leaves out.
+// A KPI page says when part of its guidance comes from its family.
+
+## output
+owner: Production or area manager
+dept: ops | planning
+src: mes | erp | manual
+viz: trend
+freq: Shift | Daily | Weekly
+type: lagging
+dir: higher
+bad: Unplanned stops and slow running on the constraint | Material, labour or tooling not ready at the start of the shift | Plan built on capacity the line has not shown it can deliver | Quality holds and rework taking line time
+act: Run a daily loss review on the constraint and act on the largest loss first | Make start-of-shift readiness (material, crew, tooling) a checklist item | Plan to demonstrated rates and update them when the process changes | Stop and fix quality problems at the source instead of reworking downstream
+mis: Counting output that later fails inspection as good output | Comparing periods with different available time without normalising | Letting the plan drift down to whatever was achieved, so the ratio always looks good
+
+## flowtime
+owner: Operations or process engineering manager
+dept: ops | eng | ci | planning
+src: mes | erp | manual
+viz: run
+freq: Daily | Weekly
+type: lagging
+dir: lower
+bad: Large batches and queues between steps | Long changeovers that push the plant to run big lots | Waiting for approvals, inspection, material or information | Rework loops that send work back upstream
+act: Map the flow and measure waiting time separately from working time | Cut batch sizes as changeovers get shorter | Cap work in process so new work starts only when finished work leaves | Remove approval and inspection steps that do not catch defects
+mis: Using averages that hide a long tail of late orders | Mixing calendar and working time in the same figure | Measuring one step and calling it the whole process
+
+## quality
+owner: Quality manager
+dept: quality | ops | eng
+src: qms | mes | lims | manual
+viz: control
+freq: Shift | Daily | Weekly
+type: lagging
+dir: lower
+bad: Process not capable of holding the specification | Incoming material outside its specification | Unclear or untrained standard work | Measurement systems that cannot tell good from bad
+act: Find the largest defect type with a Pareto chart and solve it to root cause | Put mistake-proofing at the step where the defect is made | Check the measurement system before acting on the numbers | Feed supplier defects back with data and agree containment
+mis: Recording a defect only when it is scrapped, so rework disappears from view | Changing the defect definitions without restating history | Reporting a percentage without the volume behind it
+
+## yield
+owner: Quality or process engineering manager
+dept: quality | ops | eng
+src: mes | qms | weigh | manual
+viz: trend
+freq: Shift | Daily | Weekly
+type: lagging
+dir: higher
+bad: Scrap from start-up, changeover and end-of-run material | Process drift that pushes product outside its specification | Material lost to trimming, cropping or handling damage | Inaccurate weighing or counting at the input or output
+act: Measure losses by type and location, then work on the biggest one | Standardize start-up and changeover to cut transition losses | Tighten process control on the variables that drive rejection | Calibrate the scales and counters the figure depends on
+mis: Mixing mass yield and count yield in one figure | Counting reworked product as first-pass good | Leaving recovered or recycled material in the input total twice
+
+## reliability
+owner: Maintenance or reliability manager
+dept: maint | ops | eng
+src: cmms | scada | mes
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+bad: Preventive maintenance missed or done late | Failures repaired without finding the cause, so they repeat | Running equipment outside its design conditions | Poor lubrication, contamination and loose fasteners
+act: Run root cause analysis on repeat and high-impact failures | Move from fixed-interval work to condition monitoring on critical assets | Let operators do the basic cleaning, inspection and lubrication | Keep critical spares on hand and record failure codes properly
+mis: Recording stops shorter than a few minutes as zero, so small losses vanish | Mixing failures and planned stops in the same count | Reporting a plant average that hides the one asset that keeps failing
+
+## maint
+owner: Maintenance manager
+dept: maint
+src: cmms | erp
+viz: bar
+freq: Weekly | Monthly
+type: leading
+dir: higher
+bad: Too much reactive work crowding out planned work | Work orders without parts, permits or access ready | Planners pulled into firefighting | Production not releasing the equipment for its window
+act: Protect a weekly schedule agreed with production | Kit parts and permits before a job is scheduled | Separate planning from execution supervision | Review the backlog weekly and close or cancel stale work orders
+mis: Counting a job as done when it was only started | Letting the schedule be rewritten during the week, so compliance is measured against the revised version | Leaving emergency jobs off the count
+
+## unitcost
+owner: Plant controller and operations manager
+dept: finance | ops
+src: fin | erp | mes
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: lower
+bad: Fixed costs spread over low volume | Yield losses that turn bought material into scrap | Overtime, contractors and expediting to recover lost output | Energy and consumables used while equipment idles
+act: Separate fixed and variable cost so volume effects are visible | Attack yield and downtime losses, which raise every unit cost | Hold weekly cost reviews on the few largest drivers | Price consumables per unit of output and track them like production
+mis: Comparing periods with very different volume without explaining the fixed-cost effect | Leaving out costs carried in another department's budget | Using standard costs and calling them actual
+
+## finance
+owner: Chief financial officer or finance manager
+dept: finance | exec
+src: fin | erp
+viz: trend
+freq: Monthly | Quarterly | Annually
+type: lagging
+dir: higher
+bad: Prices that do not recover input cost increases | Low capacity use that leaves fixed cost unabsorbed | Working capital tied up in stock and receivables | Projects approved on optimistic cases
+act: Tie the improvement portfolio to the value drivers in the profit and loss statement | Review pricing against cost to serve | Release working capital by cutting stock and collecting faster | Check approved projects against their business case after delivery
+mis: Comparing figures prepared under different accounting policies | Treating a one-time gain as a lasting improvement | Reading a ratio without the absolute numbers behind it
+
+## safety
+owner: Health and safety manager, with every line leader accountable
+dept: safety | ops | hr
+src: ehs | hris | manual
+viz: run
+freq: Monthly | Quarterly | Annually
+type: lagging
+dir: lower
+bad: Hazards accepted as normal and not reported | Weak control of energy isolation, work at height and mobile equipment | Contractors and new starters not inducted or supervised | Pressure on output overriding safe procedures
+act: Report and investigate near misses as seriously as injuries | Verify critical controls in the field, not on paper | Supervise new and transferred workers closely for their first weeks | Make leaders responsible for safety walks and closing actions
+mis: Treating a low injury rate as proof the high-potential risks are controlled | Pressuring people not to report, which lowers the number and raises the risk | Using a small hours base that makes one case swing the rate wildly
+
+## safelead
+owner: Health and safety manager, with every line leader accountable
+dept: safety | ops
+src: ehs | manual
+viz: bar
+freq: Weekly | Monthly
+type: leading
+dir: higher
+bad: Activities done to meet a count rather than to find hazards | Actions raised but not closed | Leaders too busy to take part | Reporting seen as getting someone in trouble
+act: Check the quality of observations and audits, not only the number | Give every action an owner and a due date and review overdue items weekly | Put safety activities in leader standard work | Thank people for reports and show what changed because of them
+mis: Setting a target so high that people log trivial items | Counting activity without checking whether risk went down | Comparing sites with very different reporting cultures
+
+## energy
+owner: Energy manager or plant engineer
+dept: energy | eng | ops
+src: meter | scada | fin
+viz: trend
+freq: Daily | Monthly
+type: lagging
+dir: lower
+bad: Equipment left running while idle | Poor insulation, leaks and lost heat recovery | Low yield, so energy is spent on product that is scrapped | Running at part load, where efficiency is poor
+act: Meter the large users separately and review daily | Switch off or turn down idle equipment by standard | Fix compressed air, steam and heat losses | Normalise for output and weather before judging a change, as ISO 50006 describes
+mis: Comparing raw energy use across periods with different output | Mixing energy units without a stated conversion | Ignoring the energy bought in through purchased intermediates
+
+## environment
+owner: Environmental manager
+dept: env | ops
+src: meter | ehs | lab | manual
+viz: trend
+freq: Monthly | Quarterly | Annually
+type: lagging
+dir: lower
+bad: Process upsets and leaks | Waste not separated at the source | Old equipment with poor emission control | Water and material used once and discarded
+act: Find the largest sources and reduce them first | Separate waste streams where they are made | Add closed loops for water and material where the process allows | Train operators on the environmental controls in their area
+mis: Changing the boundary or method without restating past years | Reporting totals without normalising for output | Counting offsets as reductions
+
+## people
+owner: Human resources manager and line leaders
+dept: hr | ops
+src: hris | timesheet | manual
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: lower
+bad: Poor supervision and unclear expectations | Heavy overtime and fatigue | Few chances to learn or progress | Pay or conditions behind the local market
+act: Train supervisors in how to lead a shift and run a conversation | Watch overtime by person and spread it before fatigue sets in | Build skills matrices and give people a path to progress | Ask leavers and stayers why, and act on the common themes
+mis: Averaging across departments, which hides the one team with a problem | Changing definitions (what counts as absence) without restating history | Treating the number as the problem instead of what drives it
+
+## inventory
+owner: Supply chain or materials manager
+dept: sc | finance | warehouse
+src: erp | wms
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+bad: Ordering in large lots to save on unit price or freight | Unreliable supply, so safety stock is padded | Forecasts that miss, leaving slow-moving stock | Long changeovers that force long runs
+act: Set stock levels from demand and lead time variability, not habit | Shorten supplier and internal lead times | Review slow-moving and obsolete stock monthly and act on it | Shorten changeovers so smaller lots are economic
+mis: Using year-end stock, which may be dressed down, instead of an average | Mixing cost and selling price in the same ratio | Treating every item the same instead of by value and demand class
+
+## delivery
+owner: Customer service or supply chain manager
+dept: sales | sc | logistics | planning
+src: erp | tms | wms | crm
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: higher
+bad: Plans that load more than capacity | Late material from suppliers | Promise dates set without checking capacity | Quality holds just before shipment
+act: Promise dates from a capacity check, not from the standard lead time | Track the reason for every late or short order | Protect the constraint so it keeps the plan | Hold a daily review of orders at risk this week
+mis: Measuring against the latest revised date instead of the first promise | Counting lines rather than orders, or the reverse, without saying so | Leaving out orders the customer collected late
+
+## supply
+owner: Supply chain manager
+dept: sc | proc
+src: erp | manual
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+bad: Single sources with no backup | Poor forecasts shared with suppliers | Long and variable lead times | Weak supplier quality systems
+act: Share forecasts and schedules with key suppliers | Score suppliers monthly on quality, delivery and cost | Qualify a second source for critical items | Run joint improvement with the worst performers
+mis: Scoring suppliers on cost alone | Accepting the supplier's own delivery data without checking receipts | Changing the measure every year so trends cannot be read
+
+## procurement
+owner: Procurement manager
+dept: proc | finance
+src: erp | fin
+viz: bar
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+bad: Purchases made outside contracts | Demand not pooled across sites | Specifications that lock in one supplier | Slow approval steps
+act: Put frequently bought items on contracts and catalogues | Pool demand across sites before tendering | Write specifications around function, not brand | Simplify approval for low-value, low-risk buys
+mis: Claiming savings against an inflated starting price | Counting a price cut that is offset by higher freight or lower quality | Ignoring the cost of carrying the extra stock bought to win a discount
+
+## customer
+owner: Customer service or commercial manager
+dept: sales | quality | marketing
+src: crm | survey | qms
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+bad: Late or incomplete deliveries | Quality problems reaching the customer | Slow or unclear answers to enquiries and complaints | Promises that the operation cannot keep
+act: Close the loop with every unhappy customer | Track the reasons behind complaints and fix the top ones | Set response time standards and staff to meet them | Share customer feedback with the people who make the product
+mis: Surveying only customers who are easy to reach | Reading small changes in a score as real | Using one number without the comments that explain it
+
+## project
+owner: Project manager or project management office
+dept: pmo | finance | eng
+src: pm | fin
+viz: trend
+freq: Weekly | Monthly
+type: leading
+dir: higher
+bad: Scope not fixed before execution starts | Estimates built without enough engineering | Too many projects running at once, so people are shared thinly | Changes approved without updating the baseline
+act: Hold gates where a project proceeds only when its case holds | Limit the number of projects in execution | Re-baseline only through formal change control | Review the critical path and the largest risks every week
+mis: Reporting percent complete from spend instead of from work done | Hiding a slip by moving the baseline | Treating an index near 1.0 early in a project as proof it will finish on budget
+
+## ci
+owner: Continuous improvement manager
+dept: ci | ops | finance
+src: pm | fin | manual
+viz: bar
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+bad: Ideas started but not finished | Savings claimed but not checked by finance | Gains that fade after the project team leaves | Improvement work squeezed out by daily firefighting
+act: Limit work in progress in the improvement portfolio | Have finance sign off savings against a baseline | Check results again three to six months after handover | Give leaders standard work that includes improvement time
+mis: Counting forecast savings as realized | Counting the same saving in two projects | Rewarding the number of ideas instead of the results
+
+## service
+owner: Service operations manager
+dept: ops | sales
+src: crm | itsm | manual
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: lower
+bad: Demand peaks that are not staffed | Work arriving incomplete, so it waits for information | Too many handoffs between teams | Systems that are slow or down
+act: Staff to the demand pattern by hour and day | Fix the inputs so work arrives complete | Reduce handoffs by giving one team the whole job | Measure the time customers wait, not only the time staff work
+mis: Reporting the average when most complaints come from the long tail | Stopping the clock while waiting for the customer, which hides delays | Comparing channels with different definitions
+
+## health
+owner: Hospital operations or clinical quality lead
+dept: clinical | ops | quality
+src: ehr | manual
+viz: run
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: lower
+bad: Beds blocked by patients waiting for discharge or transfer | Peaks in demand that staffing does not match | Delays in tests, results and specialist reviews | Weak handovers between shifts and units
+act: Plan discharges from admission and discharge earlier in the day | Match staffing to arrival patterns | Shorten the time from test order to result | Standardize handover communication
+mis: Comparing hospitals without adjusting for case mix | Using averages that hide long waits | Changing the clock start or stop without saying so
+
+## software
+owner: Engineering manager or head of platform
+dept: it
+src: cicd | itsm
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: higher
+bad: Large batches of change released together | Manual testing and release steps | Weak monitoring, so failures are found late | Fragile architecture where one change breaks another
+act: Ship smaller changes more often | Automate build, test and deployment | Add monitoring and alerting tied to user impact | Run blameless reviews of failed changes and fix the causes
+mis: Using the metric to rank teams, which invites gaming | Counting only some deployments or some services | Mixing environments (test and production) in one figure
+
+## bank
+owner: Chief financial officer or chief risk officer
+dept: finance | risk
+src: core | fin
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: lower
+bad: Lending standards loosened to grow volume | Economic downturn in a concentrated sector | Slow collections and weak early warning | Manual processes that add cost
+act: Monitor early-warning signs on the loan book | Diversify the portfolio by sector and region | Automate routine processing | Review pricing against risk and cost
+mis: Comparing institutions that use different accounting or regulatory definitions | Reading a ratio without the trend in its parts | Treating a one-off provision release as lasting improvement
+
+## steelprocess
+owner: Area production manager
+dept: ops | eng | quality
+src: scada | mes | lab
+viz: control
+freq: Shift | Daily
+type: lagging
+dir: lower
+bad: Variable raw material, such as scrap mix or ore chemistry | Equipment condition, such as worn refractories or electrodes | Practice differences between crews | Delays upstream or downstream that break the rhythm of the process
+act: Standardize the operating practice and train every crew to it | Control the input chemistry and size more tightly | Track the figure per heat, per shift and per crew to find the best practice | Plan refractory and equipment maintenance before condition limits are reached
+mis: Comparing heats of different grade or size without adjusting | Averaging across the whole month and missing the bad heats | Changing measurement points (where the clock starts or stops) without saying so
+
+## logistics
+owner: Logistics or transport manager
+dept: logistics | sc
+src: tms | telematics | erp
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: higher
+bad: Poor route planning and empty return trips | Loading delays at shipping and receiving docks | Breakdowns and unavailable drivers | Orders released late in the day
+act: Plan routes and loads together | Book dock appointments and measure turnaround | Maintain the fleet to a schedule | Release orders earlier and level them across the day
+mis: Measuring against the carrier's own data without checking | Excluding delays the carrier blames on the customer | Using averages that hide the worst lanes
+
+## warehouse
+owner: Warehouse or distribution centre manager
+dept: warehouse | sc
+src: wms | erp
+viz: trend
+freq: Daily | Weekly
+type: lagging
+dir: higher
+bad: Poor slotting, so pickers walk too far | Unclear location labels and mixed stock | Untrained or temporary staff without standard work | System and physical stock out of step
+act: Slot fast movers near the dispatch area | Label and audit locations, and count by cycle | Train to standard work and check the first weeks | Fix the cause of every stock variance, not only the number
+mis: Measuring by line when customers judge by order | Counting a corrected error as never having happened | Comparing sites with very different product profiles
+
+## utility
+owner: Plant manager or generation and network operations
+dept: ops | maint | eng
+src: scada | cmms | meter
+viz: trend
+freq: Daily | Monthly | Annually
+type: lagging
+dir: higher
+bad: Forced outages and deratings | Planned outages that overrun | Ageing assets and deferred maintenance | Fuel, water or resource limits
+act: Analyse forced outages by cause and fix the top ones | Plan outages to a firm scope and track overrun | Prioritize asset renewal by risk | Monitor condition on critical components
+mis: Mixing planned and forced outages | Comparing units with very different duty cycles | Reading resource-driven changes (wind, water) as performance changes
+
+## public
+owner: Program or service director
+dept: ops | exec
+src: crm | manual | fin
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+bad: Demand above the resources funded | Complex rules and forms that cause rework | Old systems and manual handoffs | Unclear accountability between agencies
+act: Simplify forms and rules where policy allows | Track the reasons cases are delayed or returned | Digitize the common transactions | Publish the measure and review it with the people doing the work
+mis: Counting cases closed rather than outcomes achieved | Measuring the parts of the process that are easy to see | Changing definitions between years
+
+## edu
+owner: Academic or student services director
+dept: ops | exec
+src: sis | survey
+viz: trend
+freq: Annually | Quarterly
+type: lagging
+dir: higher
+bad: Students who struggle early and are not supported | Course scheduling that blocks progress | Financial and personal barriers | Weak advising
+act: Flag students at risk early from attendance and grades | Fix the course bottlenecks that delay completion | Connect students with support services | Track cohorts, not single years
+mis: Comparing institutions with different intakes without adjustment | Counting transfers out as failures | Using one year as a trend
+
+## water
+owner: Utility operations manager
+dept: ops | maint | env
+src: scada | meter | lab | gis
+viz: trend
+freq: Daily | Monthly | Annually
+type: lagging
+dir: lower
+bad: Ageing pipes and joints | Pressure surges that cause breaks | Meter error and unmetered use | Slow detection and repair of leaks
+act: Manage pressure by zone | Find and fix leaks with district metering | Replace pipes by risk, not by age alone | Calibrate and replace meters on a schedule
+mis: Reporting a percentage of supply that moves with consumption rather than with losses | Ignoring meter accuracy | Changing zone boundaries without restating history
+
+## prof
+owner: Practice or delivery leader
+dept: ops | finance
+src: timesheet | fin | crm
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+bad: Time not recorded or recorded late | Work done but not billed | Scope creep without change orders | Staff on the bench between assignments
+act: Make time entry a daily habit | Review work in progress and unbilled time weekly | Agree change orders before doing extra work | Plan staffing ahead of project starts
+mis: Treating high utilization as good when quality and retention fall | Counting non-billable internal work as utilization | Comparing roles with different expected rates
+
+## retail
+owner: Store, e-commerce or merchandising manager
+dept: sales | ops | sc
+src: pos | erp | wms
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: higher
+bad: Stock not on the shelf or not in the right place | Poor range for the local customer | Slow checkout and poor service | Prices out of line with the market
+act: Fix out-of-stocks at the shelf and in replenishment | Tailor the range by store or channel | Staff to traffic patterns | Review prices and promotions on their margin, not only their volume
+mis: Comparing stores of very different size without normalising | Including returns inconsistently | Treating a promotion spike as underlying growth
+
+## telecom
+owner: Network operations or customer operations manager
+dept: ops | it | sales
+src: netmon | crm | itsm
+viz: trend
+freq: Daily | Monthly
+type: lagging
+dir: higher
+bad: Network congestion and equipment faults | Slow fault repair | Billing errors | Poor first contact resolution
+act: Monitor network load and add capacity ahead of demand | Track repair time by fault type | Fix the root causes of repeat calls | Simplify plans and bills
+mis: Reporting network averages that hide the worst cells | Excluding planned maintenance from availability without saying so | Comparing operators with different definitions
+
+## hospitality
+owner: General manager or revenue manager
+dept: sales | ops | finance
+src: pms | pos | fin
+viz: trend
+freq: Daily | Weekly | Monthly
+type: lagging
+dir: higher
+bad: Prices set without reading demand | Poor reviews that cut bookings | Rooms out of order | Distribution costs too high
+act: Price by demand and booking pace | Answer reviews and fix the issues they raise | Turn rooms quickly and track out-of-order rooms | Shift bookings toward lower-cost channels
+mis: Comparing properties of different classes | Pushing occupancy with discounts that cut revenue per room | Mixing gross and net revenue
+
+## agri
+owner: Farm or operations manager
+dept: ops | finance
+src: manual | erp | lab
+viz: bar
+freq: Per batch | Annually
+type: lagging
+dir: higher
+bad: Weather and pests | Soil condition and nutrient deficits | Late planting or harvest | Equipment breakdowns in critical windows
+act: Test soil and plan inputs from the results | Maintain equipment before the season | Time operations to the crop window | Record results by field and compare practices
+mis: Comparing seasons without the weather context | Mixing moisture bases when reporting yield | Leaving out land or inputs that are hard to cost
+
+## construction
+owner: Project or site manager
+dept: pmo | ops | safety
+src: pm | manual | fin
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+bad: Late design information | Materials and trades not ready when the work face opens | Rework from errors and changes | Weather and site constraints
+act: Plan work weekly with the trades who do it and track what was completed | Make sure each task is ready (design, materials, access) before it is scheduled | Track the reasons tasks fail to complete and fix the top ones | Inspect early so defects are found before they are covered
+mis: Measuring progress by spend instead of by work installed | Excluding delays blamed on others | Comparing projects of very different type

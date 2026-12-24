@@ -1,0 +1,345 @@
+// Energy and utilities, renewable energy, water and wastewater.
+
+## capacity-factor
+n: Capacity Factor
+fam: utility
+cat: capacity | productivity | asset
+sq: D
+ind: utilities | renew
+unit: %
+def: The electrical energy a generating unit produced in a period as a percentage of the energy it would have produced running at its full rated capacity for every hour of that period.
+simple: How much a power plant generated, compared with running flat out all the time.
+why: It shows how hard an asset works, combining reliability, dispatch and, for wind and solar, the resource.
+f: Capacity factor = net generation (MWh) / (rated capacity (MW) x hours in period) x 100
+fx: Net generation = energy delivered after station use | Rated capacity = nameplate or net dependable capacity, stated | Hours in period = 8,760 for a non-leap year
+v: g | Net generation | MWh | 3,154,000
+v: c | Rated capacity | MW | 400 | 0.0001-
+v: h | Hours in period | hours | 8,760 | 1-
+x: g / (c * h) * 100
+r: The unit's capacity factor was {r}%.
+ex: A 400 MW gas-fired unit generates 3,154,000 MWh in a year.
+int: A low factor can mean poor reliability, low demand, low prices or (for wind and solar) the weather. Read it with availability.
+q: How much energy is our generating fleet delivering against its capacity?
+rel: plant-availability | forced-outage-rate | heat-rate | capacity-utilization
+bm: eia-nuclear | eia-fossil
+ref: eia-cf-nf | eia-cf-f | ieee762
+app.renew: Driven mainly by the wind or solar resource at the site; availability shows how well the plant is run.
+
+## plant-availability
+n: Plant Availability Factor
+aka: Availability factor (generation)
+fam: utility
+cat: reliability | capacity
+sq: D
+ind: utilities | renew
+unit: %
+def: The hours a generating unit was available to produce power (whether or not it ran) as a percentage of hours in the period.
+simple: Of all the hours in the year, how many could the plant have run if asked?
+why: It measures reliability separate from dispatch, so a plant that was ready but not needed is not penalized.
+f: Availability factor = available hours / period hours x 100
+fx: Available hours = period hours minus planned and forced outage hours | Period hours = hours in the period
+v: a | Available hours | hours | 7,980
+v: p | Period hours | hours | 8,760 | 1-
+x: a / p * 100
+r: The unit was available {r}% of the year.
+ex: A unit has 780 hours of planned and forced outages in a year.
+int: IEEE 762 defines availability measures for generating units, including equivalent factors that allow for deratings.
+q: Is our plant ready to run when needed?
+rel: capacity-factor | forced-outage-rate | equipment-availability
+ref: ieee762
+
+## forced-outage-rate
+n: Forced Outage Rate
+ab: FOR
+fam: utility
+cat: reliability | risk
+sq: D
+dir: lower
+ind: utilities | renew
+unit: %
+def: Forced outage hours as a percentage of the sum of forced outage hours and service hours, showing how often a unit fails when it is needed.
+simple: Of the time the plant should have been running, how much was lost to unexpected outages?
+why: It is a core reliability measure for planning reserve margins and comparing units.
+f: FOR = forced outage hours / (forced outage hours + service hours) x 100
+fx: Forced outage hours = hours out of service unexpectedly | Service hours = hours online
+v: f | Forced outage hours | hours | 310
+v: s | Service hours | hours | 6,900
+x: f / (f + s) * 100
+r: The forced outage rate was {r}%.
+ex: A unit runs 6,900 hours in a year and has 310 hours of forced outages.
+int: IEEE 762 also defines an equivalent forced outage rate that counts forced deratings.
+q: How often does our plant fail when it is needed?
+rel: plant-availability | capacity-factor | unplanned-downtime
+ref: ieee762
+
+## heat-rate
+n: Heat Rate
+fam: energy
+cat: energy | cost | environment
+sq: C | E
+ind: utilities
+unit: GJ per MWh
+def: The fuel energy input to a thermal power plant per unit of net electricity generated.
+simple: How much fuel the plant burns for each unit of electricity it sends out.
+why: It is the efficiency of a thermal plant. A lower heat rate means less fuel cost and lower emissions per MWh.
+f: Heat rate = fuel energy input (GJ) / net generation (MWh)
+fx: Fuel energy input = fuel burned x heating value | Net generation = MWh sent out
+v: f | Fuel energy input | GJ | 22,700,000
+v: g | Net generation | MWh | 3,154,000 | 1-
+x: f / g
+r: The plant's heat rate was {r} GJ per MWh.
+ex: The 400 MW gas unit above burns 22.7 million GJ of gas to generate 3,154,000 MWh.
+int: Efficiency is 3.6 divided by heat rate in GJ per MWh. State the heating value basis (higher or lower).
+q: How efficiently does our plant turn fuel into electricity?
+rel: capacity-factor | energy-per-tonne | scope-1-emissions
+
+## transmission-losses
+n: Transmission and Distribution Losses
+aka: Line losses | Network losses
+fam: utility
+cat: energy | cost | asset
+sq: C | E
+dir: lower
+ind: utilities
+unit: %
+def: Electricity lost in the transmission and distribution networks as a percentage of electricity entering them.
+simple: How much electricity is lost between the power plant and the customer's meter.
+why: Losses are energy paid for and not sold, and they rise with network loading and age.
+f: Losses = (energy entering the network - energy delivered to customers) / energy entering x 100
+fx: Energy entering = metered at generation and import points | Energy delivered = metered at customers
+v: e | Energy entering the network | GWh | 12,400
+v: d | Energy delivered to customers | GWh | 11,550 | 0-
+x: (e - d) / e * 100
+r: The network lost {r}% of the energy entering it.
+ex: A utility's network receives 12,400 GWh in a year and delivers 11,550 GWh to customers.
+int: Losses include technical losses (heating of lines and transformers) and non-technical losses (meter error and theft).
+q: How much energy do we lose in our network?
+rel: non-revenue-water | saidi
+
+## saidi
+n: System Average Interruption Duration Index
+ab: SAIDI
+fam: utility
+cat: reliability | customer
+sq: D
+dir: lower
+ind: utilities | water
+unit: minutes per customer per year
+def: The total minutes of sustained interruption experienced by customers in a period, divided by the total number of customers served.
+simple: How many minutes, on average, each customer was without power this year.
+why: It is the standard network reliability measure from the customer's point of view, and regulators often set targets for it.
+f: SAIDI = sum of customer interruption minutes / total customers served
+fx: Customer interruption minutes = for each outage, customers affected x minutes | Total customers served = customer count
+v: m | Customer interruption minutes | customer-minutes | 46,800,000
+v: c | Total customers served | customers | 360,000 | 1-
+x: m / c
+r: Each customer was without power for {r} minutes on average.
+ex: A distribution utility's outages in a year add up to 46.8 million customer-minutes for 360,000 customers.
+int: Major event days are often excluded by a defined method; state whether they are.
+q: How long are our customers without service?
+rel: saifi | plant-availability
+alt: Utilities in different jurisdictions define a "sustained" interruption and major events differently, which affects comparisons.
+
+## saifi
+n: System Average Interruption Frequency Index
+ab: SAIFI
+fam: utility
+cat: reliability | customer
+sq: D
+dir: lower
+ind: utilities | water
+unit: interruptions per customer per year
+def: The total number of customer interruptions in a period divided by the total number of customers served.
+simple: How many times, on average, each customer lost power this year.
+why: It complements SAIDI: frequent short outages and rare long ones affect customers differently.
+f: SAIFI = total customer interruptions / total customers served
+fx: Total customer interruptions = for each outage, the number of customers affected | Total customers served = customer count
+v: i | Total customer interruptions | interruptions | 504,000
+v: c | Total customers served | customers | 360,000 | 1-
+x: i / c
+r: Each customer had {r} interruptions on average.
+ex: The utility's outages in the year affected 504,000 customer interruptions in total.
+int: SAIDI divided by SAIFI gives the average interruption duration (CAIDI).
+q: How often do our customers lose service?
+rel: saidi
+
+## lcoe
+n: Levelized Cost of Energy
+ab: LCOE
+fam: finance
+cat: cost | financial | asset
+sq: C
+dir: lower
+ind: utilities | renew
+unit: $ per MWh
+def: The present value of a generating asset's lifetime costs divided by the present value of its lifetime energy output.
+simple: The average cost of each MWh a plant will make over its life, including building it.
+why: It lets technologies with very different cost patterns (high up-front cost or high fuel cost) be compared on one figure.
+f: LCOE = (capital cost x capital recovery factor + annual operating cost) / annual energy (simplified, constant annual values)
+fx: Capital recovery factor = r(1+r)^n / ((1+r)^n - 1) | r = discount rate | n = life in years | Annual energy = MWh per year
+v: k | Capital cost | $ | 180,000,000
+v: rt | Discount rate | % | 7 | 0.01-100
+v: n | Life | years | 25 | 1-60
+v: o | Annual operating cost | $ per year | 3,200,000
+v: e | Annual energy | MWh per year | 420,000 | 1-
+st: i | Rate as a fraction | rt / 100 |
+st: crf | Capital recovery factor | i * (1 + i) ^ n / ((1 + i) ^ n - 1) |
+x: (k * crf + o) / e
+r: Over its life the plant's energy would cost about ${r} per MWh.
+ex: A 150 MW wind farm costs $180 million to build, $3.2 million a year to run and produces 420,000 MWh a year over 25 years, at a 7% discount rate.
+int: The simplified form assumes flat output and cost. LCOE leaves out system costs such as backup and transmission, so it is not the whole comparison.
+q: What will each MWh from this asset really cost us?
+rel: capacity-factor | npv
+
+## renewable-curtailment
+n: Curtailment Rate
+fam: utility
+cat: capacity | environment
+sq: E | C
+dir: lower
+ind: renew | utilities
+unit: %
+def: Energy that a wind or solar plant could have produced but was ordered or forced not to (for grid constraints or oversupply) as a percentage of its potential production.
+simple: How much clean energy we had to throw away because the grid could not take it.
+why: Curtailed energy is lost revenue and lost emission reduction, and it points to network or market constraints.
+f: Curtailment = curtailed energy / (generated energy + curtailed energy) x 100
+fx: Curtailed energy = estimated from available resource and plant capacity during curtailment | Generated energy = metered output
+v: c | Curtailed energy | MWh | 18,000
+v: g | Generated energy | MWh | 420,000
+x: c / (g + c) * 100
+r: {r}% of potential output was curtailed.
+ex: The wind farm above generates 420,000 MWh and is curtailed for an estimated 18,000 MWh.
+int: Curtailment is usually outside the plant's control; separate it from availability losses.
+q: How much energy are we losing to grid constraints?
+rel: capacity-factor | plant-availability
+
+## turbine-availability
+n: Wind Turbine Availability
+aka: Time-based availability (wind)
+fam: utility
+cat: reliability | maintenance
+sq: D
+ind: renew
+unit: %
+def: The hours a wind turbine was available to generate (in service or ready, whether or not wind was blowing) as a percentage of period hours.
+simple: How much of the time the turbine was ready to run.
+why: Service contracts often guarantee it, and it separates the turbine's reliability from the wind resource.
+f: Availability = available hours / period hours x 100
+fx: Available hours = period hours minus fault and maintenance hours | Period hours = hours in the period
+v: a | Available hours | hours | 8,410
+v: p | Period hours | hours | 8,760 | 1-
+x: a / p * 100
+r: The turbine was available {r}% of the time.
+ex: A turbine has 350 hours of faults and maintenance in a year.
+int: Energy-based availability (energy produced versus energy possible) weights downtime in windy periods more heavily and is often preferred.
+q: Are our turbines ready to run when the wind blows?
+rel: plant-availability | capacity-factor | mtbf
+
+## solar-performance-ratio
+n: Solar Performance Ratio
+ab: PR
+fam: utility
+cat: productivity | reliability
+sq: D
+ind: renew
+unit: %
+def: The actual energy output of a solar plant as a percentage of the energy it would produce at its rated efficiency given the measured solar irradiation.
+simple: How much of what the sunshine should give, the solar plant actually delivers.
+why: It removes the weather, so losses from soiling, heat, inverter faults and shading show up.
+f: PR = actual energy / (rated DC capacity x plane irradiation / reference irradiance) x 100
+fx: Actual energy = metered AC output (kWh) | Rated DC capacity = kWp | Plane irradiation = kWh per m2 on the panels | Reference irradiance = 1 kW per m2
+v: e | Actual energy | kWh | 1,520,000
+v: c | Rated DC capacity | kWp | 1,000 | 0.0001-
+v: h | Plane-of-array irradiation | kWh per m2 | 1,850 | 0.0001-
+x: e / (c * h) * 100
+r: The plant delivered {r}% of the energy the sunshine allowed.
+ex: A 1 MWp solar plant receives 1,850 kWh per square metre on its panels in a year and delivers 1,520,000 kWh.
+int: A falling PR over time points to soiling, degradation or faults.
+q: How well is our solar plant converting sunshine into energy?
+rel: capacity-factor | turbine-availability
+
+## non-revenue-water
+n: Non-Revenue Water
+ab: NRW
+fam: water
+cat: cost | environment | asset
+sq: C | E
+ind: water
+unit: % of system input
+def: Water put into the distribution system that is not billed to customers (lost through leaks, meter error, theft or unbilled use), as a percentage of system input volume.
+simple: How much of the water we treat and pump never earns revenue.
+why: It is treated water paid for and lost, and leaks waste a scarce resource and damage infrastructure.
+f: NRW = (system input volume - billed authorized consumption) / system input volume x 100
+fx: System input volume = water entering the network | Billed authorized consumption = metered and unmetered volumes billed
+v: s | System input volume | ML | 48,000 | 0.01-
+v: b | Billed authorized consumption | ML | 38,400
+x: (s - b) / s * 100
+r: {r}% of water input was non-revenue water.
+ex: A city supplies 48,000 megalitres in a year and bills 38,400 megalitres.
+int: Percentages move with consumption; volume per connection per day is a fairer measure of losses. The water balance method used by many utilities splits losses into real and apparent losses.
+q: How much of our water is lost before it is billed?
+rel: water-main-breaks | transmission-losses | water-per-tonne
+
+## water-main-breaks
+n: Water Main Breaks
+fam: water
+cat: reliability | asset
+sq: D | C
+ind: water
+unit: breaks per 100 km per year
+def: The number of breaks or bursts on water mains in a year, per 100 km of main.
+simple: How often our pipes break, for every hundred kilometres of pipe.
+why: Breaks interrupt service, waste water and are costly to repair. The trend guides pipe renewal.
+f: Break rate = main breaks / km of main x 100
+fx: Main breaks = repaired breaks on mains | km of main = length of water mains
+v: b | Main breaks | breaks | 186
+v: k | Length of mains | km | 1,250 | 0.01-
+x: b / k * 100
+r: There were {r} breaks per 100 km of main.
+ex: A utility repairs 186 main breaks in a year on a 1,250 km network.
+int: Weather (frost, heat) drives year-to-year swings; look at multi-year trends by pipe material and age.
+q: How well are our pipes holding up?
+rel: non-revenue-water | asset-health-index | saidi
+
+## wastewater-compliance
+n: Effluent Compliance Rate
+fam: water
+cat: environment | risk
+sq: E
+dir: higher
+ind: water | food | pulp | chem | mining
+unit: %
+def: The percentage of required effluent samples or test results within the limits of the discharge permit.
+simple: How often our treated wastewater meets its permit limits.
+why: Exceedances harm rivers and lakes and can bring fines and enforcement.
+f: Compliance = compliant results / required results x 100
+fx: Compliant results = within permit limits | Required results = samples required by the permit
+v: c | Compliant results | results | 1,086
+v: r | Required results | results | 1,095 | 1-
+x: c / r * 100
+r: {r}% of effluent results met permit limits.
+ex: A treatment plant takes 1,095 required effluent samples in a year and 9 exceed a limit.
+int: Missing samples count as non-compliance in many permits.
+q: Is our discharge within permit?
+rel: environmental-compliance-rate | environmental-incidents
+
+## energy-per-ml-water
+n: Energy per Megalitre Treated
+fam: energy
+cat: energy | cost
+sq: E | C
+ind: water
+unit: kWh per ML
+def: Electrical energy used to treat and pump water (or wastewater) divided by the volume treated.
+simple: How much electricity it takes to treat and move each megalitre.
+why: Pumping and treatment are among the largest energy users for municipalities.
+f: Energy per ML = energy used (kWh) / volume treated (ML)
+fx: Energy used = metered at plants and pump stations | Volume treated = megalitres treated or pumped
+v: e | Energy used | kWh | 21,600,000
+v: v | Volume treated | ML | 48,000 | 0.01-
+x: e / v
+r: Treatment and pumping used {r} kWh per megalitre.
+ex: The city above uses 21.6 million kWh to treat and pump its 48,000 megalitres.
+int: Terrain and source water quality set much of it; reducing losses also reduces energy.
+q: How energy efficient is our water system?
+rel: non-revenue-water | electricity-consumption
