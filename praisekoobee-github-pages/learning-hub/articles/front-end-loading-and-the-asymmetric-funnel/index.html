@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-end loading and the Asymmetric Funnel | Praise Koobee</title>
+<meta name="description" content="What front-end loading asks for, how its three phases can be read against gates G0 to G3, and how much definition is enough before capital is committed.">
+<meta name="author" content="Praise Koobee">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#131110">
+<link rel="canonical" href="https://praisekoobee.com/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/">
+<meta property="og:url" content="https://praisekoobee.com/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/">
+<meta property="og:site_name" content="Praise Koobee">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Front-end loading and the Asymmetric Funnel | Praise Koobee">
+<meta property="og:description" content="What front-end loading asks for, how its three phases can be read against gates G0 to G3, and how much definition is enough before capital is committed.">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131110'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='Georgia,Times,serif' font-size='30' letter-spacing='1' fill='%23C9A961' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
+<link rel="stylesheet" href="/pk.css">
+<link rel="stylesheet" href="/article.css">
+<link rel="stylesheet" href="/theme.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Front-end loading and the Asymmetric Funnel","author":{"@type":"Person","name":"Praise Koobee"},"datePublished":"2026-12-24","mainEntityOfPage":"https://praisekoobee.com/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/"}</script>
+</head>
+<body data-route="learning-hub">
+<!-- pk-nav:start -->
+<link rel="stylesheet" href="/nav.css">
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
+    <ul>
+      <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="drop" id="dd-method"><div class="dp"><a href="/frameworks/"><b>Overview</b><small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel"><b>The Asymmetric Funnel</b><small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/"><b>DIFT Index</b><small>Downtime prioritization</small></a><a href="/frameworks/profit/"><b>PROFIT</b><small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/"><b>The G-Framework</b><small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/"><b>PETROL</b><small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/"><b>H.I.G.H.E.R. S.I.D.</b><small>Systems thinking and maturity</small></a><a href="/frameworks/post-at-lab/"><b>POST AT LAB</b><small>KPI design</small></a><a href="/frameworks/4d-approach/"><b>The 4D Approach</b><small>Capital programs and commissioning</small></a></div></div>
+      </li>
+      <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols"><div class="dcol"><p class="dh">LEARN</p><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses with worked arithmetic</small></a><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, explained</small></a><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></div><div class="dcol"><p class="dh">PRACTICE</p><a href="/lean-games/"><b>Lean Games</b><small>Seven 3D games to play against a clock</small></a><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses and games</small></a><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></div><div class="dcol"><p class="dh">REFERENCE</p><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a><p class="dh">NEWSLETTER</p><a href="/#brief"><b>The Operating Brief</b><small>Notes on operational excellence in heavy industry</small></a></div></div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
+      </li>
+      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
+      <li><a class="link" data-sec="about" href="/#about">About</a></li>
+    </ul>
+    <a class="btn btn-solid navcta" data-contact href="/#contact">Get in Touch</a>
+    <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+  </div>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="inner">
+    <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="msub" id="m-method" hidden><a href="/frameworks/">Overview<small>How the seven frameworks work as one method</small></a><a href="/frameworks/g-framework/#asymmetric-funnel">The Asymmetric Funnel<small>The stage-gate portfolio at the centre of the method</small></a><a href="/frameworks/dift-index/">DIFT Index<small>Downtime prioritization</small></a><a href="/frameworks/profit/">PROFIT<small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/">The G-Framework<small>Gates G0 to G5 and the WIP limit at G3</small></a><a href="/frameworks/petrol/">PETROL<small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.<small>Systems thinking and maturity</small></a><a href="/frameworks/post-at-lab/">POST AT LAB<small>KPI design</small></a><a href="/frameworks/4d-approach/">The 4D Approach<small>Capital programs and commissioning</small></a></div>
+    <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="msub" id="m-hub" hidden><p class="mh">LEARN</p><a href="/lean-sensei/">Lean Sensei<small>Eleven courses with worked arithmetic</small></a><a href="/consulting/">Industry Toolkits<small>99 consulting frameworks, explained</small></a><a href="/learning-hub/articles/">Articles and Publications<small>Writing and published work</small></a><p class="mh">PRACTICE</p><a href="/lean-games/">Lean Games<small>Seven 3D games to play against a clock</small></a><a href="/learning-hub/#simulations">Interactive Simulations<small>Simulators inside the courses and games</small></a><a href="/library/templates/">Templates and Tools<small>Audit and A3 templates, free to download</small></a><p class="mh">REFERENCE</p><a href="/library/glossary/">Glossary<small>Lean terms with diagrams</small></a><a href="/library/qa/">Questions and Answers<small>Short answers to common questions</small></a><p class="mh">NEWSLETTER</p><a href="/#brief">The Operating Brief<small>Notes on operational excellence in heavy industry</small></a></div>
+    <a class="m" href="/advisory/">Advisory</a>
+    <a class="m" href="/#about">About</a>
+    <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>
+  </div>
+</div>
+<!-- pk-nav:end -->
+<main id="main">
+<header class="ar-head"><div class="ar-col">
+  <p class="ar-crumb"><a href="/learning-hub/">Learning Hub</a> &nbsp;/&nbsp; <a href="/learning-hub/articles/">Articles</a></p>
+  <h1>Front-end loading and the Asymmetric Funnel</h1>
+  <p class="ar-dek">Most of a capital project is decided before construction starts. G0 to G2 is the front end, and G3 is where the money and crews are committed.</p>
+  <div class="ar-meta"><span><b>Praise Koobee</b></span><span>Capital projects</span><span>December 24, 2026</span><span>9 min read</span></div>
+  
+</div></header>
+<article class="ar-col ar-body">
+
+<p>Front-end loading, usually shortened to FEL, is the idea that most of what decides a capital project is settled before construction starts: what it is for, which option was chosen, what the scope is, how it will be built and who will run it. The name describes the habit of loading effort and thinking into the front of the project, when changing your mind is still cheap.</p>
+
+<p>The Asymmetric Funnel already works this way, though it does not use the term. G0 to G2 is the front end. G3 is where crews, contracts and money are committed. This article reads the two side by side: what FEL asks for, where each part lands on the gates, and where a front end that looks complete is not.</p>
+
+<p class="ar-pull">Planning is the cheapest part of a project to do twice. Construction is the most expensive.</p>
+
+<h2>What FEL is, and what it is not</h2>
+
+<p>Independent Project Analysis (IPA), which benchmarks capital projects, describes project definition, or FEL, as &ldquo;one of the most significant drivers of project success&rdquo; and says well-defined projects &ldquo;cost less, take less time to execute, and operate better.&rdquo;<sup><a href="#r1">1</a></sup> It labels three phases: Appraisal (FEL 1), Selection (FEL 2) and Early Definition (FEL 3). The workshop page that uses those labels does not spell out what each phase decides, and different owners define the three phases a little differently. Treat FEL 1, 2 and 3 as a family of stage-gate practices, not as one standard with fixed contents.</p>
+
+<p>The Construction Industry Institute published a tool for the same purpose, the Project Definition Rating Index. It is a checklist of 70 scope-definition elements for industrial projects, scored on a sheet, so a team can see how well defined a project is before it commits.<sup><a href="#r2">2</a></sup> Its value is that it replaces &ldquo;we feel ready&rdquo; with a list somebody can mark up.</p>
+
+<p>What FEL is not is a promise. A well-defined project can still go badly, and a badly defined one sometimes comes in fine. The argument is about odds and about where surprises are cheapest to find.</p>
+
+<h2>Where the three phases land on the gates</h2>
+
+<p>The site uses the capital labels for gates here: G0 Concept, G1 Initiation, G2 Planning, G3 Construction, G4 Commissioning and Transfer, G5 Sustainment. The <a href="/learning-hub/case-studies/operational-readiness/">operational readiness case study</a> explains how these differ from the labels on the G-Framework page. The numbers and what each gate decides line up.</p>
+
+<p>The mapping below is the one this site uses: FEL 1 ends at G1, and FEL 2 and FEL 3 are both finished at G2. It is a working choice, not a published equivalence, and a company with its own FEL definitions should lay them over the gates instead of adopting this one.</p>
+
+<ul class="ar-keys">
+<li><b>FEL 1, appraisal: G0 to G1</b><span>FEL 1 ends at G1. The idea gets a stated problem, a rough size and an owner, and at G1 it needs a business case tied to a company objective in safety, quality, cost, delivery or people. On the site, PROFIT is that case, and for downtime-driven work DIFT shows why the project is needed at all. Savings and capital cost are known to about &plusmn;50%.</span></li>
+<li><b>FEL 2, selection: finished at G2</b><span>The options are compared, including doing nothing, and one is chosen. This is the PROFIT Options step carried out, not just listed. The risk to watch is an option set that exists only to make the preferred answer look chosen.</span></li>
+<li><b>FEL 3, definition: finished at G2</b><span>The full plan: scope, resources and sequence, with feasibility completed and not just started. PETROL is run here, the savings estimate is tightened to about &plusmn;10%, the engineering work is funded and the capital budget is approved. The site puts this at the last point where stopping is cheap.<sup><a href="#r3">3</a></sup></span></li>
+</ul>
+
+<p>Two things follow from that. First, G2 carries two phases of FEL, so it is a full gate and not a formality before the real work. Second, G2 is the project backlog. An initiative waiting there may be pulled into G3 tomorrow, so it has to be startable tomorrow. A front end that finishes on paper and leaves the outage window, the crew or the spares unconfirmed does not meet that test, however complete the binder looks.</p>
+
+<div class="ar-ill"><span class="tag">Illustration, invented</span>
+<p>A plant proposes a new packing line in an existing building. At G1 the case says $8.0M, accurate to about &plusmn;50%, so the true figure could sit anywhere between $4.0M and $12.0M. That is enough to decide it is worth planning, and nothing more.</p>
+<p>At G2 the definition work finds two things the G1 case did not have. The tie-in to the existing line needs a shutdown, and the next planned one is 14 months away. The electrical room has no spare capacity, so a supply upgrade has to be added. The estimate becomes $9.4M at &plusmn;10%, which is $8.46M to $10.34M, and the start date moves to follow the shutdown.</p>
+<p>The project may well still go ahead. What changed is when the committee learned this: at G2, before crews were booked, and not in month three of construction. The site, the figures and the findings are made up. The pattern is the point.</p></div>
+
+<h2>Why changes cost more the later they come</h2>
+
+<p>The usual picture is a curve: the ability to change the outcome falls as the project advances, and the cost of making a change rises. The shape is intuitive and widely repeated. You will also see fixed percentages attached to it, such as &ldquo;a decision at the front end is worth ten times one made later.&rdquo; Those numbers get quoted without a source, and this article does not use any. What can be said without them is simple. At G0 a change is an edit to a concept. At G2 it is a revision to a plan. At G3 it is a variation order, a re-ordered item, or a crew standing idle.</p>
+
+<p>The same logic explains the shape of the Asymmetric Funnel&rsquo;s intake. Raising an idea at G0 costs a few hours and killing it costs the same. The cost of being wrong climbs steeply across G2 into G3, and so does the political cost of saying so. By G3, saying a project cannot land is no longer an observation. It reads as an accusation.</p>
+
+<h2>How well defined is well defined enough?</h2>
+
+<p>Nobody serious says every project needs the same level of definition before approval. The practical question is how much definition buys how much confidence in the number.</p>
+
+<p>AACE International, the cost engineering society, classifies estimates into five classes by the maturity of project definition, from Class 5, the least defined, to Class 1. AACE states that the maturity of definition is the primary characteristic of an estimate&rsquo;s class, that the accuracy ranges it publishes are indicative &ldquo;range-of-ranges&rdquo; and should not be used as absolute metrics or targets, and that ranges on the high side for complex projects may be more than double the listed values.<sup><a href="#r4">4</a></sup> It also describes Class 3 as the level at which most decision makers can make a full-funds investment decision, while noting this is not a standard.<sup><a href="#r4">4</a></sup></p>
+
+<p>The site stages it this way. A G1 estimate is good to about &plusmn;50%, and its purpose is to decide whether to plan. A G2 estimate is tightened to about &plusmn;10%, and its purpose is to commit capital. For savings that is how the PETROL page states it, and the same working figures are applied here to capital cost.</p>
+
+<p>Published estimate classes are not identical to that. A provincial infrastructure guide that adapts the ASTM E2516 classification, which is built on the AACE recommended practices, lists typical ranges by class. Class 5, for concept screening at 0 to 2 percent of project definition, runs from roughly &minus;20% to &minus;30% on the low side to +30% to +50% on the high side. Class 3, at 10 to 40 percent definition, runs from about &minus;5% to &minus;15% to +10% to +20%. Class 2, at 30 to 70 percent, runs from about &minus;5% to &minus;10% to +5% to +15%.<sup><a href="#r6">6</a></sup> Read against that table, &plusmn;50% at G1 is wider than a concept-stage class range on the low side and about equal on the high side. &plusmn;10% at G2 is tighter than a typical Class 3 and nearer a Class 2, which needs a more developed definition than many owners have when they seek funding. The AACE guidance itself says the ranges are indicative and not targets, and that high-side ranges on complex projects can be more than double.<sup><a href="#r4">4</a></sup></p>
+
+<p>So &plusmn;10% at G2 is a demanding target and a good discipline where the definition can really be pushed that far, such as a contained plant change. For a large or complex project, a wider range at G2 stated honestly is better than &plusmn;10% asserted. Where a lender, regulator or owner standard requires a named estimate class, use that and say which class the G2 package meets.</p>
+
+<p>The Project Definition Rating Index gives a way to look at the same question from the scope side. An analysis by Wang and Gibson of 140 capital projects worth about $5 billion found a linear relationship between PDRI scores and cost and schedule overruns, where lower scores mean better-defined scope. For industrial projects, PDRI score explained 23 percent of the variation in cost performance.<sup><a href="#r5">5</a></sup> That is a real signal, and also a modest one: three-quarters of the variation had other causes. The authors note that conditions after planning, such as unforeseen site conditions and the market, also drive overruns, and that their sample was volunteered, not random.</p>
+
+<h2>What the front end has to settle besides the estimate</h2>
+
+<p>Cost and schedule get the attention, but a project can hit both and still fail on the day it hands over. Three items belong in the front end because the cost of adding them later is out of proportion to their size.</p>
+
+<ul>
+<li><b>Who will run it.</b> The operational readiness case study makes the point that readiness needs an owner, a budget and a place on the schedule from the start. In that example the Readiness Manager is appointed at G1, because had the role waited until construction ended, the contracts would already have been signed without handover data requirements and the spares lead times would already have run. The case is illustrative, not a client result.</li>
+<li><b>How the measure will be baselined.</b> A case with no baseline cannot be checked at G4. The article on <a href="/learning-hub/articles/what-a-business-case-must-prove/">what a business case must prove</a> covers the four items worth recording before approval.</li>
+<li><b>What the line has to know and be able to do.</b> The Knowledge and Ability work in ADKAR is built and demonstrated at G4, but its scope and cost are set in front-end planning. Left until construction, it competes for money that has already been spent.</li>
+</ul>
+
+<h2>Where this breaks</h2>
+
+<ul>
+<li><b>Definition becomes delay.</b> A front end that tries to remove every unknown never finishes. The aim is to reduce the unknowns that would change the decision, and to name the ones that remain.</li>
+<li><b>The checklist is filled in and nothing is learned.</b> PETROL is scored by the people who will absorb the work. When the sponsor scores it, the result is six confident green marks and no information.</li>
+<li><b>The gate is passed under schedule pressure.</b> A date committed publicly before G2 turns every finding into a schedule threat, which is a reason to hide it. The front end only works if the date follows the plan.</li>
+<li><b>The estimate is treated as the number.</b> A range with stated assumptions can be defended and revised. A single figure gets defended long after the evidence has moved.</li>
+<li><b>The front end is applied to the wrong work.</b> A small, reversible improvement does not need a full FEL 3. The cut-off belongs to each site and should be set in writing. This is a design suggestion, not a published rule.</li>
+<li><b>Nobody goes back.</b> If a project reaches G4 and nobody opens the G2 package to compare plan with outcome, the next front end gets no better.</li>
+</ul>
+
+<p>On evidence: the site holds no measured comparison of projects run through G0 to G2 against projects that were not, and the mapping above is a working choice, not a validated model. The outside evidence cited here is about capital projects in general, and its effect sizes are modest.</p>
+
+<h2>Six questions before a project passes G2</h2>
+
+<ol>
+<li>Is the estimate stated as a range, with the assumptions it depends on written next to it?</li>
+<li>Was doing nothing costed, and was a second option genuinely considered?</li>
+<li>Have the outage window, the crew and the spares been confirmed with the people who control them, not with the sponsor?</li>
+<li>Was feasibility scored by the people who will absorb the work?</li>
+<li>Is there a named owner for readiness, with a budget and a date tied to hand-over?</li>
+<li>Is the baseline recorded, with the measure, the unit and the period it covers?</li>
+</ol>
+
+<p>If the answer to question 3 is &ldquo;the sponsor says it is fine,&rdquo; the project is not ready to leave G2, because it is not ready to be pulled into execution. The <a href="/frameworks/g-framework/">G-Framework</a> and <a href="/frameworks/petrol/">PETROL</a> pages set out what each gate asks.</p>
+
+<section class="ar-refs" aria-labelledby="refs"><h2 id="refs">Sources</h2>
+<ol>
+<li id="r1">Independent Project Analysis. &ldquo;FEL Workshop&rdquo; (workshop page). The page uses the phase labels Appraisal (FEL 1), Selection (FEL 2) and Early Definition (FEL 3) and states that the process ensures business objectives are translated into project objectives. <a href="https://www.ipaglobal.com/wp-content/uploads/2020/11/FEL-Workshop-IPA-2.pdf" rel="noopener">ipaglobal.com</a>. The quoted sentences are IPA&rsquo;s own claims, made on a page that promotes its workshop.</li>
+<li id="r2">Construction Industry Institute. <em>Project Definition Rating Index (PDRI) for Industrial Projects</em>, Research Report RR113-11, 1996. Described as a checklist of 70 scope definition elements in a score-sheet format. <a href="https://www.construction-institute.org/project-definition-rating-index-pdri-for-industrial-projects" rel="noopener">construction-institute.org</a>.</li>
+<li id="r3">Site pages: <a href="/frameworks/petrol/">PETROL</a> (savings about &plusmn;50% at G1, tightened to &plusmn;10% at G2) and <a href="/frameworks/g-framework/">the G-Framework</a>.</li>
+<li id="r4">AACE International. Cost estimate classification system, summary page. It names Recommended Practice 17R-97 as the generic matrix and states the indicative nature of the ranges. <a href="https://library.aacei.org/pgd01/pgd01.shtml" rel="noopener">library.aacei.org</a>. The percentage ranges by class are in the recommended practices themselves.</li>
+<li id="r5">Wang, Y.-R. and Gibson, G. E. Jr. (2002) analysis of 140 capital projects, summarized in the PMI Learning Library article <a href="https://www.pmi.org/learning/library/project-definition-rating-index-indicator-9005" rel="noopener">Using PDRI for project risk management</a>. The R&sup2; of 0.23 is for industrial projects and cost performance.</li>
+<li id="r6">Alberta Infrastructure. Technical design series 19, estimates (PDF). Table 1 is adapted from ASTM E2516-11, Standard Classification for Cost Estimate Classification System, which the document says is mainly based on AACE recommended practices 17R-97, 18R-97 and 56R-09. The document&rsquo;s text gives slightly different figures for some classes than its table; the table is used here. <a href="https://www.alberta.ca/system/files/infra-tr-dt-series-19-estimates.pdf" rel="noopener">alberta.ca</a>.</li>
+</ol>
+<p>The gate definitions, PROFIT, PETROL and DIFT are taken from the site&rsquo;s own pages. The illustration is invented.</p>
+</section>
+<aside class="ar-next"><h3>Related on this site</h3>
+<p>PROFIT and PETROL set out the business case and feasibility steps. The readiness case study follows one capital project from G0 to G5.</p>
+<div class="links"><a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/petrol/">PETROL</a><a href="/frameworks/g-framework/">The G-Framework</a><a href="/learning-hub/case-studies/operational-readiness/">Operational readiness case study</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a></div></aside>
+</article>
+</main>
+<!-- pk-footer:start -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-brand">
+        <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
+        <p>Strategy planning, deployment and execution for organizations that run on complex operations. Based in Regina, Saskatchewan.</p>
+      </div>
+      <div><h4>The Koobee Method</h4><ul><li><a href="/frameworks/">Method Overview</a></li><li><a href="/frameworks/#frameworks">Original Frameworks</a></li></ul></div><div><h4>Learning Hub</h4><ul><li><a href="/lean-sensei/">Lean Sensei</a></li><li><a href="/lean-games/">Lean Games</a></li><li><a href="/consulting/">Industry Toolkits</a></li><li><a href="/library/templates/">Templates and Tools</a></li><li><a href="/library/glossary/">Glossary</a></li><li><a href="/library/qa/">Questions and Answers</a></li><li><a href="/#brief">The Operating Brief</a></li></ul></div><div><h4>Advisory</h4><ul><li><a href="/advisory/">How I Work</a></li><li><a href="/advisory/#areas-of-work">Services</a></li><li><a href="/#contact" data-contact>Get in Touch</a></li></ul></div><div><h4>About</h4><ul><li><a href="/#about">Praise Koobee</a></li><li><a href="/#credentials">Professional Credentials</a></li><li><a href="/#contact" data-contact>Contact</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span>&copy; 2026 Praise Koobee</span>
+      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<!-- pk-footer:end -->
+<script src="/nav.js"></script>
+<script src="/pk.js"></script>
+<script src="/theme.js"></script>
+</body>
+</html>

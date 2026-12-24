@@ -107,7 +107,7 @@ ARTICLE = dict(
     dek='Most of a capital project is decided before construction starts. G0 to G2 is the front end, and G3 is where the money and crews are committed.',
     desc='What front-end loading asks for, how its three phases can be read against gates G0 to G3, and how much definition is enough before capital is committed.',
     topic='Capital projects', date='2026-12-24', minutes=9,
-    body=BODY, refs=REFS, draft=True,
+    body=BODY, refs=REFS,
     next_text='PROFIT and PETROL set out the business case and feasibility steps. The readiness case study follows one capital project from G0 to G5.',
     next_links='<a href="/frameworks/profit/">PROFIT</a><a href="/frameworks/petrol/">PETROL</a><a href="/frameworks/g-framework/">The G-Framework</a><a href="/learning-hub/case-studies/operational-readiness/">Operational readiness case study</a><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove</a>',
 )
