@@ -60,8 +60,8 @@
   /* Horizontal bars: items [[label, value, color?]] */
   V.hbars = function (items, o) {
     o = o || {}; var max = o.max || Math.max.apply(null, items.map(function (i) { return i[1]; })) * 1.1 || 1, rowH = 28, b = '';
-    items.forEach(function (it, i) { var y = 10 + i * rowH, w = it[1] / max * 280; b += txt(150, y + 16, it[0], { anchor: 'end', size: 11 }) + rect(160, y + 3, Math.max(1, w), 18, it[2] || ACC, 'none', 2) + txt(166 + w, y + 17, (o.fmt ? o.fmt(it[1]) : it[1]) + (o.unit ? ' ' + o.unit : ''), { anchor: 'start', size: 11 }); });
-    return svg(520, 20 + items.length * rowH, o.title || 'Bar chart', (o.title || 'Bar chart') + ': ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join('; '), b);
+    items.forEach(function (it, i) { var y = 10 + i * rowH, w = it[1] / max * 280; b += txt(215, y + 16, it[0], { anchor: 'end', size: 11 }) + rect(225, y + 3, Math.max(1, w), 18, it[2] || ACC, 'none', 2) + txt(231 + w, y + 17, (o.fmt ? o.fmt(it[1]) : it[1]) + (o.unit ? ' ' + o.unit : ''), { anchor: 'start', size: 11 }); });
+    return svg(585, 20 + items.length * rowH, o.title || 'Bar chart', (o.title || 'Bar chart') + ': ' + items.map(function (i) { return i[0] + ' ' + i[1]; }).join('; '), b);
   };
   /* Pareto */
   V.pareto = function (items, o) {
