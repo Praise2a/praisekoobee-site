@@ -10,15 +10,29 @@ def Phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 def radios(name, items):
     return ''.join('<label class="ssp-opt"><input type="radio" name="%s" value="%s"> <span>%s</span></label>' % (name, v, E(t)) for v, t in items)
 
+import hashlib, random, re as _re
+def _shuf(text, items, key):
+    """Deterministic shuffle so the correct answer does not always sit first. Seeded by the question text; the key's
+    position is pushed away from where it was written so positions vary across a lesson."""
+    seed = int(hashlib.md5(text.encode('utf-8')).hexdigest()[:8], 16)
+    r = random.Random(seed); out = list(items); r.shuffle(out)
+    return out
+
+def _strip_letter(t): return _re.sub(r'^[A-D]\.\s+', '', t)
+
 def retr(i, text, items, key, expl):
+    items = _shuf(text, items, key)
     return '<fieldset class="ss-q" data-q="q%d" data-key="%s"><legend>%d. %s</legend>%s<p class="ss-qfb" role="status" aria-live="polite"></p>%s</fieldset>' % (
         i, key, i, E(text), ''.join('<label><input type="radio" name="q%d" value="%s"> %s</label>' % (i, v, E(t)) for v, t in items), ''.join('<span hidden data-e="%s">%s</span>' % (v, E(e)) for v, e in expl.items()))
 
 def decide(did, text, items, key, expl):
+    items = [(v, _strip_letter(t)) for v, t in _shuf(text, items, key)]
+    items = [(v, '%s. %s' % ('ABCD'[j], t)) for j, (v, t) in enumerate(items)]
     return '<fieldset class="ss-q lab-decide" data-d="%s" data-key="%s"><legend>%s</legend>%s<p class="ss-qfb" role="status" aria-live="polite"></p>%s</fieldset>' % (
         did, key, E(text), ''.join('<label><input type="radio" name="d_%s" value="%s"> %s</label>' % (did, v, E(t)) for v, t in items), ''.join('<span hidden data-e="%s">%s</span>' % (v, E(e)) for v, e in expl.items()))
 
 def predict(text, items, reveal):
+    items = _shuf(text, items, None)
     return '<fieldset class="ss-q"><legend>Predict before you read on: %s</legend>%s<p id="lab-pred-msg" class="ss-qfb" role="status"></p><button type="button" class="btn btn-ghost ss-sm" id="lab-reveal">Reveal</button></fieldset><div id="lab-revealed" hidden class="ss-callout">%s</div>' % (E(text), radios('pred', items), reveal)
 
 def rubric(items):

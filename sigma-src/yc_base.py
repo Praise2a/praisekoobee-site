@@ -83,18 +83,27 @@ def render(les):
         learn += L2.predict(pr[0], pr[1], pr[2])
     learn += '<h3>Objective</h3><p class="ss-obj">%s</p>' % les['objective']
     learn += les['learn']
+    if les.get('downloads'): learn += les['downloads']
     learn += '<p class="ss-acts"><a class="btn btn-solid ss-sm" href="#example" data-goto="example">Next: worked example</a></p></section>'
     example = '<section role="tabpanel" id="p-example" data-step="example" aria-labelledby="t-example" class="ss-panel" hidden><h2>%s</h2><p class="ss-sim">Simulated data, fictional setting.</p>%s<p class="ss-acts"><a class="btn btn-solid ss-sm" href="#try" data-goto="try">Next: try it</a></p></section>' % (E(les['example_title']), les['example'])
     d = les['decide']
     t = '<section role="tabpanel" id="p-try" data-step="try" aria-labelledby="t-try" class="ss-panel ss-form" hidden><h2>%s: practice</h2><p class="ss-sim">%s</p><div id="lab-gate"></div>' % (E(les['title']), SIM)
     t += '<h3>Step 1. Look at the evidence</h3>' + les.get('data', '<p>No data table in this lesson. Use the worked example.</p>')
     n = 2
+    if les.get('downloads'):
+        t += les['downloads']
+    if les.get('interactive'):
+        t += '<h3>Step %d. Explore</h3>%s' % (n, les['interactive']); n += 1
+    if les.get('guided'):
+        t += '<h3>Step %d. Guided practice</h3>%s' % (n, les['guided']); n += 1
     if les.get('nums'):
         t += '<h3>Step %d. Work out the numbers</h3>%s' % (n, les.get('nums_intro', ''))
         t += '<div class="ss-form">' + ''.join(les['nums']) + '<button type="button" class="btn btn-ghost ss-sm" id="lab-check-nums">Check my numbers</button> <span id="lab-nums-sum" class="ss-dim" role="status"></span></div>'
         n += 1
     t += '<h3>Step %d. Decide</h3>%s' % (n, L2.decide(d[0], d[1], d[2], d[3], d[4]))
     n += 1
+    if les.get('independent'):
+        t += '<h3>Step %d. Try it in another industry</h3>%s' % (n, les['independent']); n += 1
     w = les['write']
     if les.get('form'):
         t += '<h3>Step %d. Write it up</h3><p>%s</p>%s' % (n, w[0], form_html(les['form']))

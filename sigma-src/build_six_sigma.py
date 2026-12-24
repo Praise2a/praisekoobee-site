@@ -121,13 +121,77 @@ def tree_html(b):
             d['roman'].lower(), E((d['roman'] + ' ' + d['name']).lower()), d['roman'], E(d['name']), secs)
     return h
 
+
+def card_info(bid, l):
+    """Objective, calculation labels, practice caption and key terms for one lesson card, read from the course data."""
+    import green_course, black_course, yellow_course
+    mod = {'yellow': yellow_course, 'green': green_course, 'black': black_course}.get(bid)
+    c = mod.content(l['id']) if mod else None
+    info = dict(hook=l.get('summary', ''), objective='', calcs=[], practise='', terms=[])
+    if c:
+        info['objective'] = re.sub(r'<[^>]+>', '', c.get('objective', ''))
+        for n in (c.get('nums') or []):
+            m = re.match(r'<p>(.*?)\s*<input', n)
+            if m: info['calcs'].append(html.unescape(re.sub(r'\s*\([^)]*\)\s*$', '', re.sub(r'<[^>]+>', '', m.group(1)))))
+        f = c.get('form') or {}
+        info['practise'] = f.get('caption', '')
+        info['terms'] = [a for a, _ in (c.get('terms') or [])]
+    else:
+        import lessons2
+        fn = {'yellow.i-a.variation-customer': lessons2.yellow, 'black.vii.interaction': lessons2.black, 'master.iii.pb3-portfolio': lessons2.master}.get(l['id'])
+        if fn:
+            t = fn()['try_']
+            info['calcs'] = [html.unescape(re.sub(r'\s*:?\s*$', '', re.sub(r'\s*\([^)]*\)\s*:?\s*$', '', m))) for m in re.findall(r'<p>([^<]{5,140}?)\s*<input type="number"', t)]
+            info['objective'] = l.get('summary', '')
+    return info
+
+def catalogue_html(b):
+    mb = mbelt(b['id']); cards = ''; pills = ''; n = 0; prep = []
+    for d in mb['domains']:
+        dl = [(s, l) for s in d['sections'] for l in s['lessons']]
+        if not dl:
+            prep.append('%s. %s' % (d['roman'], d['name'])); continue
+        pills += '<button type="button" aria-pressed="false" data-dom="%s">%s %s</button>' % (d['roman'], d['roman'], E(d['name']))
+        for s, l in dl:
+            n += 1; code = ('%s.%s' % (d['roman'], s['code'])) if s['code'] else d['roman']; info = card_info(b['id'], l)
+            chips = ''.join('<li>%s</li>' % E(t) for t in info['terms'][:3])
+            det = ''
+            if info['objective']: det += '<div><h4>Objective</h4><p>%s</p></div>' % E(info['objective'])
+            if info['calcs']: det += '<div><h4>You will calculate</h4><ul>%s</ul></div>' % ''.join('<li>%s</li>' % E(x) for x in info['calcs'][:6])
+            if info['practise']: det += '<div><h4>You will practise</h4><ul><li>%s</li></ul></div>' % E(info['practise'].rstrip('.'))
+            if info['terms']: det += '<div><h4>Key terms</h4><ul>%s</ul></div>' % ''.join('<li>%s</li>' % E(x) for x in info['terms'])
+            srch = ' '.join([code, l['title'], s['title'], d['name'], info['hook'], info['objective'], ' '.join(info['terms']), ' '.join(info['calcs'])]).lower()
+            cards += CARD % (l['id'], d['roman'], E(srch), n, l['minutes'], E(code), E(s['title']), l['url'], E(l['title']), E(info['hook']),
+                ('<ul class="lsx-chips" aria-label="Key terms">%s</ul>' % chips) if chips else '',
+                ('<details class="lsx-more"><summary>What is inside</summary><div class="lsx-det">%s</div></details>' % det) if det else '', E(l['level']), l['url'])
+    bar = ('<div id="ssx-top" style="scroll-margin-top:90px"></div><div class="lsx-bar" role="search"><input id="ssx-q" type="search" placeholder="Search a lesson, term or tool" aria-label="Search lessons">'
+           '<div class="lsx-tabs" id="ssx-tabs" role="group" aria-label="Filter by section"><button type="button" aria-pressed="true" data-dom="">All</button>%s</div><span class="lsx-count" id="ssx-count" aria-live="polite">%d lessons</span></div>') % (pills, n)
+    tail = '<p class="lsx-none" id="ssx-none" role="status">No lesson matches. Clear the search or choose All.</p>'
+    if prep: tail += '<p class="ss-note">In preparation: %s.</p>' % E('; '.join(prep))
+    return bar + '<div class="lsx-grid" id="ssx-grid">' + cards + '</div>' + tail, n
+
+CARD = """<article class="lsx-card" data-lesson="%s" data-dom="%s" data-search="%s">
+<div class="lsx-top"><span class="lsx-num">%02d</span><span class="lsx-fmt">Lesson &middot; %d min</span></div>
+<p class="lsx-track">%s &middot; %s</p>
+<h3><a href="%s">%s</a></h3>
+<p class="lsx-hook">%s</p>
+%s
+%s
+<p class="lsx-stat"><span data-status>Not started</span> &middot; %s level</p>
+<a class="lsx-go" href="%s" tabindex="-1" aria-hidden="true">Open the lesson &rarr;</a>
+</article>"""
+
 def build_overview(b):
     mb = mbelt(b['id']); n_les = sum(len(s['lessons']) for d in mb['domains'] for s in d['sections'])
+    CATALOGUE, n_cards = catalogue_html(b)
+    n_sec = len([d for d in mb['domains'] if any(s['lessons'] for s in d['sections'])])
+    FACTS = '<div><b>%d</b><span>lessons with worked examples, practice steps and a check</span></div><div><b>%d</b><span>questions in each full practice exam</span></div><div><b>%d</b><span>sections of the outline, from %s to %s</span></div>' % (n_cards, sum(b['alloc']), n_sec, E(mb['domains'][0]['name']), E(mb['domains'][-1]['name']))
     dom_rows = ''.join('<tr><th scope="row">%s. %s</th><td>%d</td></tr>' % (d['roman'], E(d['name']), d['alloc']) for d in mb['domains'])
     main = '''<header class="pk-page"><div class="wrap" style="--bc:%s">
   %s
-  <div class="ss-head"><div><p class="eyebrow">%s</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p></div>
-    <div><a class="btn btn-solid" id="ss-resume" href="#curriculum">Resume lesson</a></div></div>
+  <div class="lsx-hero"><div><p class="eyebrow">%s</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p>
+    <div class="lsx-actions"><a class="btn btn-solid" id="ss-resume" href="#curriculum">Resume lesson</a><a class="btn btn-ghost" href="#ssx-top">Browse all lessons</a></div></div>
+    <div class="lsx-facts" aria-label="At a glance">%s</div></div>
   <div class="ss-meter"><p id="ss-prog" aria-live="polite">&nbsp;</p><div class="ss-track" aria-hidden="true"><i id="ss-bar"></i></div></div>
   <nav class="ss-jump" aria-label="On this page"><a href="#overview">Overview</a><a href="#preparation">Preparation</a><a href="#curriculum">Curriculum</a><a href="#practice">Practice</a><a href="#project">Project</a><a href="#resources">Resources</a></nav>
 </div></header>
@@ -141,9 +205,7 @@ def build_overview(b):
   <p><b>Before you start.</b> %s</p><p><b>Maths expected.</b> %s</p>
   <p class="ss-note">An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.</p></section>
 <section class="ss-sec" id="curriculum" aria-labelledby="h-cu"><h2 id="h-cu">Curriculum</h2>
-  <p class="ss-note">One list drives this page, the lesson menu and your progress. Codes such as III.A appear only where they were confirmed in the source handbook. Released lessons: %d. Everything else is marked as in preparation.</p>
-  <div class="ss-tools"><label class="ss-hide" for="ss-q">Search by code or term</label><input id="ss-q" type="search" placeholder="Search by code or term, for example III.A or flowchart" autocomplete="off"><span id="ss-qcount" role="status" aria-live="polite" class="ss-dim"></span>
-    <button type="button" class="btn btn-ghost ss-sm" id="ss-expand">Expand all</button><button type="button" class="btn btn-ghost ss-sm" id="ss-collapse">Collapse all</button></div>
+  <p class="ss-note">One list drives this page, the lesson menu and your progress. Open a card for the lesson, or use "What is inside" to see what you will calculate first. Codes such as III.A are the section codes of the public ASQ outline for this belt. Released lessons: %d.</p>
   %s</section>
 <section class="ss-sec" id="practice" aria-labelledby="h-pa"><h2 id="h-pa">Practice</h2>
   <p>Each full practice attempt draws %d single-best-answer questions, spread over the domains like this. The counts follow the number of scored questions per topic in the public certification outline for this belt. This is practice for study, not an official or equivalent exam.</p>
@@ -156,8 +218,8 @@ def build_overview(b):
   <ul><li>Reference for outline and coverage: %s.</li><li><a href="/library/glossary/">Glossary</a> and <a href="/library/templates/">templates</a> already on this site.</li></ul>
   <p class="ss-note">Handbooks are used as references for coverage only. Nothing in these courses is copied from them. For application, eligibility and fees for any ASQ certification, go to ASQ's own site.</p>
   <div style="margin:16px 0 40px">%s</div></section>
-</div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
-              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), sum(b['alloc']), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full practice attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else ((('The Yellow Belt bank holds %d original questions, enough for three full 80-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_yellow').ITEMS)) if LAUNCH else 'A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.') if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
+</div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), FACTS, b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
+              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, CATALOGUE, sum(b['alloc']), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full practice attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else ((('The Yellow Belt bank holds %d original questions, enough for three full 80-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_yellow').ITEMS)) if LAUNCH else 'A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.') if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
     if b['id'] == 'yellow':
