@@ -143,6 +143,9 @@ def process(p):
     if u == '/about/':
         extra += ld({'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + '/about/', 'mainEntity': {
             '@type': 'Person', 'name': 'Praise Koobee', 'jobTitle': 'Operational Excellence Leader',
+            'sameAs': ['https://www.linkedin.com/in/praisekoobee/'],
+            'memberOf': [{'@type': 'Organization', 'name': 'American Society for Quality'}, {'@type': 'Organization', 'name': 'Association of Professional Engineers and Geoscientists of Saskatchewan'}],
+            'honorificSuffix': 'P.Eng.', 
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Regina', 'addressRegion': 'SK', 'addressCountry': 'CA'}}})
     m = re.match(r'^/lean-sensei/([a-z0-9-]+)/$', u)
     if m and not redirect:

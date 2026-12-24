@@ -273,7 +273,7 @@ HOME_MAIN = '''<main id="view-home">
         <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send</button></p>
       </form>
       <p id="enquiremsg" role="status" hidden></p>
-      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
+      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
       <div class="pk-brief" id="brief">
         <h4>The Operating Brief</h4>
         <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>

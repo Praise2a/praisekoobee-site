@@ -102,13 +102,16 @@ ABOUT = """<section class="pg"><div class="wrap">
 <p>Held credentials, with ASQ shown in front of the ASQ certifications. An ASQ Master Black Belt portfolio is in progress.</p>
 CREDS_HTML
 
+<h3 style="margin-top:28px">Memberships</h3>
+<p>American Society for Quality (ASQ) and the Association of Professional Engineers and Geoscientists of Saskatchewan (APEGS).</p>
+
 <h2 id="philosophy">Professional philosophy</h2>
 <p>Most organizations are competent at one of strategy planning, deployment and execution, tolerable at a second, and lose the plan somewhere in the third. The problem is rarely the strategy. It is the distance between the executive room and the shift that runs it: targets nobody can act on, more initiatives started than finished, and gains that fade once the project team moves on.</p>
 <p>My answer is to set targets against a benchmark, run the portfolio through gates with a work-in-progress limit, and measure the result against the original baseline, so it holds after handover. The frameworks that came out of that work are collected as <a href="/frameworks/">The Koobee Method</a>.</p>
 
 <h2 id="publications">Writing and published work</h2>
-<p>Longer pieces are in <a href="/learning-hub/articles/">Articles and Publications</a>. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. The <a href="/#brief">Operating Brief</a> is the newsletter.</p>
-<!-- UNPUBLISHED: professional memberships, speaking engagements, authorized endorsements and a LinkedIn link.
+<p>You can also find me on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener">LinkedIn</a>. Longer pieces are in <a href="/learning-hub/articles/">Articles and Publications</a>. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. The <a href="/#brief">Operating Brief</a> is the newsletter.</p>
+<!-- UNPUBLISHED: professional memberships, speaking engagements and authorized endorsements.
      Nothing has been supplied yet. Add each as its own section when Praise provides verified details. -->
 
 <div class="pg-cta"><div><h2>Talk about an operational challenge</h2><p>If you are establishing an improvement system, rescuing a portfolio or trying to make results last, tell me where you are.</p></div><a class="btn btn-solid" href="/advisory/#enquire">Discuss Your Operational Challenge</a></div>
