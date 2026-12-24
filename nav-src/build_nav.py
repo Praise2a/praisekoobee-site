@@ -71,7 +71,7 @@ FOOTER = [
     ]),
     ('About', [
         ('Praise Koobee', '/about/'),
-        ('Professional Impact', '/about/#impact'),
+        ('Professional Experience', '/about/#experience'),
         ('Professional Credentials', '/about/#credentials'),
         ('Contact', '/#contact'),
         ('LinkedIn', 'https://www.linkedin.com/in/praisekoobee/'),
@@ -108,10 +108,10 @@ def nav_html():
     <a class="brand" href="/" aria-label="Praise Koobee – Home"><span class="mono" aria-hidden="true">PK</span><span class="bname" aria-hidden="true">Praise<small>Koobee</small></span></a>
     <ul>
       <li><a class="link" data-sec="about" href="/about/">About</a></li>
-      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu">{CARET}</button>
         <div class="drop" id="dd-method"><div class="dp">{m}</div></div>
       </li>
+      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu">{CARET}</button>
         <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols">{cols}</div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
       </li>
@@ -126,9 +126,9 @@ def nav_html():
 <div class="menu" id="menu" hidden>
   <div class="inner">
     <a class="m" href="/about/">About</a>
-    <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links">{CARET}</button></div>
     <div class="msub" id="m-method" hidden>{''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in METHOD)}</div>
+    <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links">{CARET}</button></div>
     <div class="msub" id="m-hub" hidden>{''.join('<p class="mh">%s</p>' % n.upper() + ''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in ls) for n, ls in HUB)}</div>
     <div class="mrow"><a class="m" href="/learning-hub/articles/">Insights</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-insights" aria-label="Show the Insights links">{CARET}</button></div>

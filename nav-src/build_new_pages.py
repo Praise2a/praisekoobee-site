@@ -75,28 +75,21 @@ def creds_html():
 ABOUT = """<section class="pg"><div class="wrap">
 <p class="pg-crumb"><a href="/">Home</a> / About</p>
 <p class="eyebrow">About Praise Koobee</p>
-<h1>Built from the plant, <em>published for the people who run one.</em></h1>
-<p class="lede">I work on operational excellence and strategy execution: planning, deployment and execution in organizations that run on complex operations. I am based in Regina, Saskatchewan.</p>
+<h1>Grounded in operations.<br><em>Driven by strategy and execution.</em></h1>
+<p class="lede">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. My work brings together engineering, business strategy, continuous improvement and organizational change to translate strategic priorities into measurable and sustainable performance.</p>
+<p>My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. The portfolio encompassed more than 1,200 improvement projects and over $20 million in documented savings.</p>
+<p>My approach is grounded in systems thinking, evidence-based decision-making and the practical realities of industrial operations. These experiences shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution and operational excellence.</p>
 <!-- UNPUBLISHED: professional headshot. Add a real photograph here when Praise supplies one (alt text: "Praise Koobee"). -->
 
 <h2 id="experience">Professional experience</h2>
-<p>I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
-<p style="margin-top:22px">The reporting behind the portfolio ran on Power BI, SQL Server and Azure DevOps. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and vice-presidents at the review table.</p>
-
-<h2 id="impact">Professional impact</h2>
-<p>These figures come from the business system I led at a Canadian steel and tubular producer. They are employment results, not separate client engagements, and no employer or site is named.</p>
-<ul class="pg-big" aria-label="Professional impact">
-<li><b>8</b><span>Mills</span><small>Four in Regina and four in Alberta. The scope of the business system I led.</small></li>
-<li><b>1,200+</b><span>Projects in portfolio</span><small>The portfolio passed 1,200 projects, each moving through gates with a work-in-progress limit.</small></li>
-<li><b>$20M+</b><span>Documented savings</span><small>Documented in the portfolio reporting. The total is not broken down here by project or by framework.</small></li>
-<li><b>7</b><span>Original frameworks</span><small>Developed from that work and collected as <a href="/frameworks/">The Koobee Method</a>. An output, not a financial result.</small></li>
-</ul>
-<p style="margin-top:22px">The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across the eight mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all eight. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data. I have not attributed the savings or project counts to any single framework.</p>
-<p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. Results went to the executive table every week.</p>
-<p>No testimonials are published. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
+<span id="impact"></span>
+<p>I was on the equipment before I was in the framework. The mills were four in Regina and four in Alberta, at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran the business system, and I took the results to the executive table every week.</p>
+<p>The reporting behind the portfolio ran on Power BI, SQL Server and Azure DevOps. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and vice-presidents at the review table.</p>
+<p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across those mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all of them. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data.</p>
+<p>The figures above are employment results, not separate client engagements, and no employer or site is named. I have not attributed the savings or project counts to any single framework. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
 
 <h2 id="industries">Industry experience</h2>
-<p>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy. Open to all sectors.</p>
+<ul class="pg-list"><li>Steel and tubular manufacturing: melt shop, casting, rolling mill, scrap processing and shipping operations</li><li>Supply chain</li><li>Energy</li></ul>
 
 <h2 id="credentials">Credentials</h2>
 <p>Held credentials, with ASQ shown in front of the ASQ certifications. An ASQ Master Black Belt portfolio is in progress.</p>
@@ -114,11 +107,11 @@ CREDS_HTML
 <!-- UNPUBLISHED: professional memberships, speaking engagements and authorized endorsements.
      Nothing has been supplied yet. Add each as its own section when Praise provides verified details. -->
 
-<div class="pg-cta"><div><h2>Talk about an operational challenge</h2><p>If you are establishing an improvement system, rescuing a portfolio or trying to make results last, tell me where you are.</p></div><a class="btn btn-solid" href="/advisory/#enquire">Discuss Your Operational Challenge</a></div>
+<div class="pg-cta"><div><h2>Get in touch</h2><p>I welcome conversations about leadership opportunities, strategic advisory, operational excellence and professional collaboration.</p></div><a class="btn btn-solid" href="/#contact">Get in Touch</a></div>
 </div></section>""".replace('CREDS_HTML', creds_html())
 
 write('/about/', 'about', 'About Praise Koobee | Operational Excellence and Strategy Execution',
-      'Praise Koobee leads operational excellence and strategy execution work: planning, deployment and execution across complex operations. Experience, credentials and approach, based in Regina, Saskatchewan.',
+      'Praise Koobee is a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. Experience, credentials and the thinking behind the Koobee Method.',
       ABOUT)
 
 # ---------------------------------------------------------------- Results
