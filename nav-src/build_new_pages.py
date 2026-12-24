@@ -81,14 +81,19 @@ ABOUT = """<section class="pg"><div class="wrap">
 
 <h2 id="experience">Professional experience</h2>
 <p>I was on the equipment before I was in the framework. Most recently I led the business system for a Canadian steel and tubular producer: eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
-<div class="pg-cols">
-<div><span class="k">Strategy planning</span><p>I set targets against benchmark and ranked a capital program of more than $20 million.</p></div>
-<div><span class="k">Strategy deployment</span><p>I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard and Prosci change management driving adoption at each plant.</p></div>
-<div><span class="k">Strategy execution</span><p>I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p></div>
-<div><span class="k">Project delivery</span><p>I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance, and hold the scope with change control and Management of Change.</p></div>
-</div>
 <p style="margin-top:22px">The reporting behind the portfolio ran on Power BI, SQL Server and Azure DevOps. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and vice-presidents at the review table.</p>
-<p class="pg-note"><b>How to read the numbers.</b> The mills, projects and savings above come from my employment, leading a business system at one organization. They are not independent consulting engagements. The <a href="/results/">Results page</a> sets out what each figure covers.</p>
+
+<h2 id="impact">Professional impact</h2>
+<p>These figures come from the business system I led at a Canadian steel and tubular producer. They are employment results, not separate client engagements, and no employer or site is named.</p>
+<ul class="pg-big" aria-label="Professional impact">
+<li><b>8</b><span>Mills</span><small>Four in Regina and four in Alberta. The scope of the business system I led.</small></li>
+<li><b>1,200+</b><span>Projects in portfolio</span><small>The portfolio passed 1,200 projects, each moving through gates with a work-in-progress limit.</small></li>
+<li><b>$20M+</b><span>Documented savings</span><small>Documented in the portfolio reporting. The total is not broken down here by project or by framework.</small></li>
+<li><b>7</b><span>Original frameworks</span><small>Developed from that work and collected as <a href="/frameworks/">The Koobee Method</a>. An output, not a financial result.</small></li>
+</ul>
+<p style="margin-top:22px">The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across the eight mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all eight. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data. I have not attributed the savings or project counts to any single framework.</p>
+<p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. Results went to the executive table every week.</p>
+<p>No testimonials are published. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
 
 <h2 id="industries">Industry experience</h2>
 <p>Steel and tubular manufacturing, from the melt shop and caster to the rolling mill, scrap yard and shipping; supply chain; energy. Open to all sectors.</p>
@@ -145,7 +150,7 @@ RESULTS = """<section class="pg"><div class="wrap">
 
 <h2 id="not-claimed">What this page does not claim</h2>
 <ul class="pg-list">
-<li>These are not results from independent advisory clients. Advisory work is described on the <a href="/advisory/">Advisory page</a>.</li>
+<li>These are not results from independent advisory clients.</li>
 <li>No employer or site is named, and no confidential figures are shown beyond those above.</li>
 <li>I have not published testimonials, and I will not publish one without the permission of the person who gave it.</li>
 </ul>
@@ -161,9 +166,15 @@ RESULTS = """<section class="pg"><div class="wrap">
      documented savings; downtime prioritization; portfolio selection; strategy deployment; capital project governance; sustaining improvements.
      Testimonials: none supplied. Do not publish a case study or testimonial without Praise's confirmation of the facts and release. -->
 
-<div class="pg-cta"><div><h2>Ask how a figure was built</h2><p>If a number here matters to your decision, ask me how it was measured and what it covers.</p></div><a class="btn btn-solid" href="/advisory/#enquire">Discuss Your Operational Challenge</a></div>
+<p style="margin-top:48px">If you are looking for the work I take on and how to start, see <a href="/advisory/">Advisory</a>.</p>
 </div></section>"""
-write('/results/', 'results', 'Results and Professional Impact | Praise Koobee',
+PUBLISH_RESULTS = False   # Results page is kept as source only; set True to bring /results/ back (also re-add it in build_nav.py, nav.js, build_seo.py LABELS)
+def write_results(*a, **k):
+    if PUBLISH_RESULTS: return write(*a, **k)
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'unpublished'), exist_ok=True)
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'unpublished', 'results-body.html'), 'w').write(a[4])
+    import shutil; shutil.rmtree(os.path.join(ROOT, 'results'), ignore_errors=True)
+write_results('/results/', 'results', 'Results and Professional Impact | Praise Koobee',
       'Verified professional impact from leading a business system across eight mills: a 1,200-project portfolio and over $20 million in documented savings, with what each figure covers.',
       RESULTS)
 

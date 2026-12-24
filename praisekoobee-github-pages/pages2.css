@@ -9,7 +9,7 @@
 .pg .lede{margin-top:22px;max-width:64ch;color:var(--t2);font-size:1.1rem;line-height:1.65}
 .pg h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:64px 0 14px;line-height:1.15}
 .pg h3{font-size:1.3rem;margin:0 0 8px}
-.pg p{color:var(--t2);line-height:1.7;max-width:70ch}
+.pg p{color:var(--t2);line-height:1.7;max-width:70ch;margin:0 0 1em}
 .pg a:not(.btn){color:var(--accent);text-underline-offset:3px}
 :root[data-theme="light"] .pg a:not(.btn){color:var(--atext,#74551F)}
 .pg-note{margin:22px 0 0;padding:14px 18px;border-left:2px solid var(--accent);background:var(--panel);font-size:.94rem;color:var(--t2);max-width:76ch}
