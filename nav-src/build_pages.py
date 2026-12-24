@@ -22,7 +22,7 @@ FW = {
                '/frameworks/profit/', 'PROFIT'),
     'higher': ('H.I.G.H.E.R. S.I.D.', 'Strategy deployment',
                'Departments defending their own numbers instead of the plant as a system.',
-               'A systems thinking construct for seeing a plant as a connected system. Used alongside Prosci\u2019s 4P\u2019s in the business system rollout, with a PDPCESS maturity matrix for assessing where a site actually sits.',
+               'A systems thinking construct for seeing a plant as a connected system. Used alongside Prosci\u2019s 4P\u2019s in the business system rollout.',
                '/frameworks/higher-sid/', 'H.I.G.H.E.R. S.I.D.'),
     'gframe': ('The G-Framework', 'Strategy execution',
                'Too many initiatives started and too few finished.',
