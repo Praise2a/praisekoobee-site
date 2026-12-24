@@ -11,10 +11,11 @@
 
   /* Mark the section the visitor is in. */
   var SECTIONS = [
+    ['home', /^\/$/],
     ['method', /^\/frameworks\//],
     ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library|assessment)\//],
+    ['insights', /^\/learning-hub\/articles\//],
     ['advisory', /^\/advisory\//],
-    ['results', /^\/results\//],
     ['about', /^\/about\//]
   ];
   var cur = '';

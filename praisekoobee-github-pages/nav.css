@@ -74,7 +74,7 @@ body.locked{overflow:hidden}
 
 /* footer */
 footer{padding:56px 0 30px;border-top:1px solid var(--line)}
-footer .ft{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:34px 28px;padding-bottom:36px}
+footer .ft{display:grid;grid-template-columns:1.25fr repeat(5,1fr);gap:34px 28px;padding-bottom:36px}
 footer .ft-brand p{color:var(--muted);font-size:.9rem;margin-top:12px;max-width:30ch;line-height:1.55}
 footer .ft h4,footer .ft .fh{font-family:var(--body);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);margin:0 0 14px;font-weight:600}
 footer .ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}

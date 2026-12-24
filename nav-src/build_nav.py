@@ -28,7 +28,6 @@ HUB = [
     ('Learn', [
         ('Lean Sensei', '/lean-sensei/', 'Eleven courses with worked arithmetic'),
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
-        ('Articles and Publications', '/learning-hub/articles/', 'Writing and published work'),
     ]),
     ('Practice', [
         ('Lean Games', '/lean-games/', 'Eight 3D games to play against a clock'),
@@ -40,9 +39,11 @@ HUB = [
         ('Glossary', '/library/glossary/', 'Lean terms with diagrams'),
         ('Questions and Answers', '/library/qa/', 'Short answers to common questions'),
     ]),
-    ('Newsletter', [
-        ('The Operating Brief', '/#brief', 'Notes on operational excellence'),
-    ]),
+]
+
+INSIGHTS = [
+    ('Articles and Publications', '/learning-hub/articles/', 'Writing and published work'),
+    ('The Operating Brief', '/#brief', 'A short newsletter on operational excellence'),
 ]
 
 FOOTER = [
@@ -58,6 +59,9 @@ FOOTER = [
         ('Glossary', '/library/glossary/'),
         ('Questions and Answers', '/library/qa/'),
         ('Self-Assessment', '/assessment/'),
+    ]),
+    ('Insights', [
+        ('Articles and Publications', '/learning-hub/articles/'),
         ('The Operating Brief', '/#brief'),
     ]),
     ('Advisory', [
@@ -87,13 +91,14 @@ def nav_html():
     cols = ''
     groups = HUB
     col1 = groups[0]; col2 = groups[1]
-    col3 = [groups[2], groups[3]]
+    col3 = [groups[2]]
     def col(parts):
         out = '<div class="dcol">'
         for name, links in parts:
             out += '<p class="dh">%s</p>' % name.upper() + ''.join(drop_link(*x) for x in links)
         return out + '</div>'
     cols = col([col1]) + col([col2]) + col(col3)
+    ins = ''.join(drop_link(*x) for x in INSIGHTS)
     return f'''<!-- pk-nav:start -->
 <link rel="stylesheet" href="/nav.css">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -101,14 +106,18 @@ def nav_html():
   <div class="wrap">
     <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
     <ul>
+      <li><a class="link" data-sec="home" href="/">Home</a></li>
+      <li><a class="link" data-sec="about" href="/about/">About</a></li>
+      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu">{CARET}</button>
         <div class="drop" id="dd-method"><div class="dp">{m}</div></div>
       </li>
       <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu">{CARET}</button>
         <div class="drop wide" id="dd-hub"><div class="dp"><div class="dcols">{cols}</div><hr><a class="all" href="/learning-hub/">Open the Learning Hub &rarr;</a></div></div>
       </li>
-      <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
-      <li><a class="link" data-sec="about" href="/about/">About</a></li>
+      <li class="has-drop"><a class="link" data-sec="insights" href="/learning-hub/articles/">Insights</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-insights" aria-label="Show the Insights menu">{CARET}</button>
+        <div class="drop" id="dd-insights"><div class="dp">{ins}</div></div>
+      </li>
     </ul>
     <a class="btn btn-solid navcta" data-contact href="/#contact">Get in Touch</a>
     <button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
@@ -116,12 +125,15 @@ def nav_html():
 </nav>
 <div class="menu" id="menu" hidden>
   <div class="inner">
+    <a class="m" href="/">Home</a>
+    <a class="m" href="/about/">About</a>
+    <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links">{CARET}</button></div>
     <div class="msub" id="m-method" hidden>{''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in METHOD)}</div>
     <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links">{CARET}</button></div>
     <div class="msub" id="m-hub" hidden>{''.join('<p class="mh">%s</p>' % n.upper() + ''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in ls) for n, ls in HUB)}</div>
-    <a class="m" href="/advisory/">Advisory</a>
-    <a class="m" href="/about/">About</a>
+    <div class="mrow"><a class="m" href="/learning-hub/articles/">Insights</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-insights" aria-label="Show the Insights links">{CARET}</button></div>
+    <div class="msub" id="m-insights" hidden>{''.join('<a href="%s">%s<small>%s</small></a>' % (a, e(l), e(d)) for l, a, d in INSIGHTS)}</div>
     <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>
   </div>
 </div>
