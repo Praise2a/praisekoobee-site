@@ -105,9 +105,8 @@ def nav_html():
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
+    <a class="brand" href="/" aria-label="Praise Koobee – Home"><span class="mono" aria-hidden="true">PK</span><span class="bname" aria-hidden="true">Praise<small>Koobee</small></span></a>
     <ul>
-      <li><a class="link" data-sec="home" href="/">Home</a></li>
       <li><a class="link" data-sec="about" href="/about/">About</a></li>
       <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu">{CARET}</button>
@@ -126,7 +125,6 @@ def nav_html():
 </nav>
 <div class="menu" id="menu" hidden>
   <div class="inner">
-    <a class="m" href="/">Home</a>
     <a class="m" href="/about/">About</a>
     <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links">{CARET}</button></div>
