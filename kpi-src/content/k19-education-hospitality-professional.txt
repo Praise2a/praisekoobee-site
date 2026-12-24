@@ -1,0 +1,731 @@
+// Second pass for the industries with the fewest records: education, hospitality and tourism, professional services.
+// Example figures are invented and labelled as illustrative on the page.
+
+// ======================= Education
+@set fam: edu
+@set ind: edu
+
+## attendance-rate
+n: Attendance Rate
+unit: %
+aka: Average daily attendance rate
+cat: customer | people
+sq: D | M
+freq: Daily | Monthly
+def: Student days attended as a percentage of student days enrolled in the period.
+simple: On an average day, what share of enrolled students were in class.
+why: Students learn little from classes they miss, and falling attendance is often the first visible sign that a student is in trouble.
+f: Attendance rate = student days attended / student days enrolled x 100
+fx: Student days attended = sum of days each student was present | Student days enrolled = sum of days each student was enrolled and school was in session
+v: a | Student days attended | days | 165,300
+v: e | Student days enrolled | days | 180,000 | 1-
+x: a / e * 100
+r: Students attended {r}% of the days they were enrolled.
+ex: A school of 1,000 students over 180 instructional days has 180,000 student days enrolled and records 165,300 days of attendance.
+int: A school average can look healthy while a small group misses a great deal. Read it with chronic absenteeism.
+q: Are students in class to learn?
+rel: chronic-absenteeism-rate | student-retention-rate | course-pass-rate
+
+## chronic-absenteeism-rate
+n: Chronic Absenteeism Rate
+unit: %
+aka: Chronic absence rate
+cat: customer | risk
+sq: D | M
+dir: lower
+type: leading
+freq: Monthly | Annually
+def: Students who missed a set share of their enrolled days, for any reason, as a percentage of all enrolled students.
+simple: How many students are missing so much school that it puts their learning at risk.
+why: It finds the students behind an average attendance figure, early enough to act before grades and progress suffer.
+f: Chronic absenteeism = students absent for at least the threshold share of enrolled days / students enrolled x 100
+fx: Threshold = the share of enrolled days set by the jurisdiction or school, often 10% | Students enrolled = students enrolled long enough to be counted under the local rule
+v: c | Students at or above the absence threshold | students | 140
+v: n | Students enrolled | students | 1,000 | 1-
+x: c / n * 100
+r: {r}% of students were chronically absent.
+ex: Of 1,000 students, 140 missed 10% or more of the days they were enrolled.
+int: A common threshold is 10% of enrolled days, but rules differ, and some count a fixed number of days. Compare only figures built on the same rule.
+q: How many students are missing enough school to fall behind?
+rel: attendance-rate | student-retention-rate | course-pass-rate
+mis: Counting only unexcused absences, which hides illness and family reasons that still cost learning | Comparing schools that use different thresholds | Leaving out students enrolled for part of the year without saying so
+
+## course-pass-rate
+n: Course Pass Rate
+unit: %
+aka: Success rate
+cat: quality | customer
+sq: Q
+freq: Per batch | Annually
+def: Course enrolments that end with a passing grade as a percentage of course enrolments that end with any grade, withdrawals included.
+simple: Of the students who took the course, how many passed it.
+why: Courses with low pass rates block progress to the next course or to graduation, so they are often where completion is won or lost.
+f: Pass rate = enrolments with a passing grade / enrolments graded or withdrawn x 100
+fx: Passing grade = the minimum grade the program accepts | Graded or withdrawn = all enrolments still on the roll after the add and drop deadline
+v: p | Enrolments with a passing grade | enrolments | 412
+v: t | Enrolments graded or withdrawn | enrolments | 530 | 1-
+x: p / t * 100
+r: {r}% of enrolments ended with a pass.
+ex: An introductory statistics course has 530 enrolments after the drop deadline, and 412 of them end with a passing grade.
+int: Including withdrawals shows the real loss. A rate that leaves them out can look high while many students leave quietly.
+q: Which courses are stopping students from progressing?
+rel: credit-completion-ratio | graduation-rate | time-to-degree | student-retention-rate
+
+## credit-completion-ratio
+n: Credit Completion Ratio
+unit: %
+aka: Credits earned to credits attempted
+cat: process | customer
+sq: Q | D
+freq: Per batch | Annually
+def: Credits earned as a percentage of credits attempted by a student or group of students in a period.
+simple: Of the course credits students signed up for, how many they actually earned.
+why: Credits attempted and not earned cost tuition, time and aid eligibility, and they push graduation back.
+f: Credit completion = credits earned / credits attempted x 100
+fx: Credits earned = credits for courses passed | Credits attempted = credits for courses enrolled past the drop deadline
+v: e | Credits earned | credits | 21,600
+v: a | Credits attempted | credits | 25,500 | 1-
+x: e / a * 100
+r: Students earned {r}% of the credits they attempted.
+ex: A first-year cohort attempts 25,500 credits in the year and earns 21,600.
+int: Many aid and progress rules use this ratio with their own threshold, so read it against the rule that applies to the student.
+q: Are students earning the credits they pay for?
+rel: course-pass-rate | time-to-degree | graduation-rate
+
+## time-to-degree
+n: Time to Degree
+aka: Time to completion
+cat: process | delivery
+sq: D | C
+dir: lower
+freq: Annually
+unit: years
+def: The average or median elapsed time from first enrolment to completion for students who completed a credential in the period.
+simple: How long students actually take to finish.
+why: Every extra term costs students money and income, and costs the institution capacity.
+f: Time to degree = sum of (completion date - first enrolment date) / completers
+fx: First enrolment date = first term in the program | Completers = students awarded the credential in the period
+v: y | Sum of years from first enrolment to completion | years | 4,380
+v: c | Completers | students | 920 | 1-
+x: y / c
+r: Completers took {r} years on average.
+ex: In a year, 920 students complete a four-year degree; together they took 4,380 years from first enrolment.
+int: It counts only students who finished, so read it with the graduation rate. Use the median when a few students take much longer.
+q: How long does it take our students to finish?
+rel: graduation-rate | credit-completion-ratio | course-pass-rate
+
+## cost-per-student
+n: Cost per Student
+aka: Cost per FTE student | Per-pupil expenditure
+cat: cost | financial
+sq: C
+dir: lower
+unit: $ per FTE student
+src: fin | sis
+def: Total operating expenditure in a period divided by full-time equivalent students enrolled.
+simple: What it costs to educate one full-time student for a year.
+why: It lets a board compare cost over time and see what a change in enrolment does to the budget.
+f: Cost per student = total operating expenditure / FTE students
+fx: Operating expenditure = staff, facilities, services and supplies, excluding capital | FTE students = students converted to full-time equivalents by course load
+v: c | Total operating expenditure | $ | 64,800,000
+v: s | FTE students | students | 4,500 | 1-
+x: c / s
+r: Each full-time equivalent student cost ${r}.
+ex: A school district spends $64.8 million on operations for 4,500 FTE students.
+int: A low cost per student is not good on its own; read it with outcomes such as graduation and pass rates.
+q: What does it cost to educate a student here?
+rel: cost-per-graduate | student-teacher-ratio | budget-execution-rate
+
+## cost-per-graduate
+n: Cost per Graduate
+aka: Cost per completion
+cat: cost | financial
+sq: C
+dir: lower
+unit: $ per graduate
+src: fin | sis
+def: Total operating expenditure on instruction and student support over a period divided by the number of credentials awarded in that period.
+simple: What it costs us for each student we get to graduation.
+why: It counts the cost of students who leave without finishing, which cost per student does not.
+f: Cost per graduate = operating expenditure on instruction and support / credentials awarded
+fx: Credentials awarded = degrees, diplomas and certificates granted in the period
+v: c | Operating expenditure on instruction and support | $ | 41,400,000
+v: g | Credentials awarded | credentials | 920 | 1-
+x: c / g
+r: Each credential awarded cost ${r}.
+ex: A college spends $41.4 million on instruction and student support in a year and awards 920 credentials.
+int: Changes in program mix move it a lot, because longer programs cost more per graduate. Compare like programs.
+q: What does each graduate cost us, counting those who do not finish?
+rel: cost-per-student | graduation-rate | student-retention-rate
+
+## section-fill-rate
+n: Section Fill Rate
+aka: Class fill rate | Seat fill rate
+cat: capacity | cost
+sq: C
+unit: %
+src: sis
+def: Students enrolled in course sections as a percentage of the seats offered in those sections.
+simple: How full our classes are.
+why: Half-empty sections cost the same instructor time as full ones, while full sections can turn students away.
+f: Fill rate = enrolled seats / seats offered x 100
+fx: Seats offered = the enrolment cap of each section | Enrolled seats = students enrolled at the census date
+v: e | Enrolled seats | seats | 8,640
+v: o | Seats offered | seats | 10,200 | 1-
+x: e / o * 100
+r: Sections were {r}% full.
+ex: A term offers 10,200 seats across 340 sections, and 8,640 are filled at the census date.
+int: Read it by course. An average of 85% can hide sections at 40% beside sections with waiting lists.
+q: Are we offering the right number of sections?
+rel: classroom-utilization | student-teacher-ratio | cost-per-student
+
+## classroom-utilization
+n: Classroom Utilization
+aka: Room utilization | Room hours used
+cat: capacity | asset
+sq: C
+unit: %
+src: sis | manual
+def: Hours that teaching rooms are scheduled for classes as a percentage of the hours they are available in the teaching week.
+simple: How much of the week our classrooms are actually in use.
+why: Buildings are a large fixed cost; low use can mean space to release, and very high use leaves no room for growth.
+f: Room utilization = scheduled class hours / available room hours x 100
+fx: Available room hours = number of rooms x hours in the standard teaching week | Scheduled class hours = hours rooms are booked for scheduled classes
+v: s | Scheduled class hours per week | hours | 1,560
+v: r | Teaching rooms | rooms | 48 | 1-
+v: h | Hours in the standard teaching week | hours | 50 | 1-
+x: s / (r * h) * 100
+r: Teaching rooms were in use {r}% of the available week.
+ex: A campus has 48 teaching rooms, a 50-hour teaching week and 1,560 hours of scheduled classes a week.
+int: Hours booked are not seats filled. Many campuses also track seat occupancy inside the room.
+q: Are we using the teaching space we have?
+rel: section-fill-rate | cost-per-student | equipment-utilization
+
+## admissions-yield-rate
+n: Admissions Yield Rate
+aka: Enrolment yield | Yield on offers
+cat: customer | business
+sq: D
+type: leading
+unit: %
+src: sis | crm
+def: Admitted applicants who enrol, as a percentage of all applicants offered admission.
+simple: Of the students we offered a place, how many came.
+why: It drives enrolment forecasts and tells the institution how attractive its offer is against the alternatives.
+f: Yield = admitted applicants who enrol / applicants offered admission x 100
+fx: Enrol = registered at the census date of the first term
+v: e | Admitted applicants who enrolled | students | 1,150
+v: o | Applicants offered admission | students | 3,800 | 1-
+x: e / o * 100
+r: {r}% of the students offered a place enrolled.
+ex: A university offers admission to 3,800 applicants, and 1,150 of them are registered at the census date.
+int: A falling yield means more offers are needed for the same class, so planning has to start earlier.
+q: How many of the students we admit choose us?
+rel: student-retention-rate | conversion-rate | section-fill-rate
+
+## graduate-employment-rate
+n: Graduate Employment Rate
+aka: Graduate outcomes rate
+cat: customer | business
+sq: Q
+unit: %
+src: survey
+def: Graduates in employment or further study at a set time after completion, as a percentage of graduates who responded to the outcome survey.
+simple: How many graduates are working or studying further a few months after they finish.
+why: It is one of the outcomes students and funders look at most when they judge a program.
+f: Employment rate = respondents employed or in further study / survey respondents x 100
+fx: Set time = for example six months after completion | Respondents = graduates who answered the survey
+v: w | Respondents employed or in further study | graduates | 438
+v: n | Survey respondents | graduates | 480 | 1-
+x: w / n * 100
+r: {r}% of responding graduates were employed or in further study.
+ex: A diploma program surveys its graduates six months after completion; 480 respond and 438 are working or studying.
+int: Report the response rate with it. Graduates who are working are often more likely to answer, which raises the figure.
+q: Do our programs lead to work?
+rel: graduation-rate | customer-satisfaction | admissions-yield-rate
+mis: Reporting it without the response rate | Counting any job, however unrelated, without saying so | Changing the survey timing between years
+
+// ======================= Hospitality and tourism
+@set fam: hospitality
+@set ind: hospitality
+
+## trevpar
+n: Total Revenue per Available Room
+ab: TRevPAR
+cat: financial | business
+sq: C
+unit: $ per available room-night
+def: Total hotel revenue (rooms, food and beverage, spa, parking and other departments) divided by room-nights available in the period.
+simple: Everything the hotel earns, spread over every room it could have sold.
+why: RevPAR counts room revenue only. TRevPAR shows whether the rest of the hotel is earning from the guests it brings in.
+f: TRevPAR = total revenue / room-nights available
+fx: Room-nights available = rooms in inventory x days in the period
+v: t | Total revenue | $ | 1,560,000
+v: r | Rooms in inventory | rooms | 200 | 1-
+v: d | Days in the period | days | 30 | 1-
+x: t / (r * d)
+r: The hotel earned ${r} for each room-night available.
+ex: A 200-room hotel earns $1.56 million in total revenue in a 30-day month.
+int: Read it with RevPAR. A widening gap between the two means more of the revenue comes from outside the rooms.
+q: How much does the whole hotel earn from each room it has?
+rel: revpar | goppar | adr | hotel-occupancy
+
+## goppar
+n: Gross Operating Profit per Available Room
+ab: GOPPAR
+cat: financial | business
+sq: C
+unit: $ per available room-night
+def: Gross operating profit (total revenue less departmental and undistributed operating expenses) divided by room-nights available in the period.
+simple: The operating profit the hotel makes for every room it could have sold.
+why: Revenue can rise while profit falls. GOPPAR shows whether rate and occupancy gains survive the costs of earning them.
+f: GOPPAR = gross operating profit / room-nights available
+fx: Gross operating profit = total revenue - departmental expenses - undistributed operating expenses
+v: g | Gross operating profit | $ | 468,000
+v: r | Rooms in inventory | rooms | 200 | 1-
+v: d | Days in the period | days | 30 | 1-
+x: g / (r * d)
+r: The hotel made ${r} of gross operating profit per available room-night.
+ex: The same 200-room hotel has a gross operating profit of $468,000 in the 30-day month.
+int: Owners and lenders often weigh this more than RevPAR, because it is closer to the cash the hotel produces.
+q: How much profit does each room produce?
+rel: trevpar | revpar | cost-per-occupied-room | operating-margin
+
+## cost-per-occupied-room
+n: Cost per Occupied Room
+ab: CPOR
+cat: cost
+sq: C
+dir: lower
+unit: $ per occupied room-night
+def: Rooms department expenses (housekeeping labour, laundry, guest supplies, front desk) divided by occupied room-nights in the period.
+simple: What it costs to look after one occupied room for one night.
+why: It separates the cost of serving rooms from the price they sell for, so a manager can see whether rising occupancy is earning more or just costing more.
+f: CPOR = rooms department expenses / occupied room-nights
+fx: Occupied room-nights = room-nights sold, including complimentary rooms if your policy counts them
+v: e | Rooms department expenses | $ | 172,000
+v: o | Occupied room-nights | room-nights | 4,300 | 1-
+x: e / o
+r: Each occupied room-night cost ${r} to service.
+ex: In a month the hotel sells 4,300 room-nights and the rooms department spends $172,000.
+int: Fixed costs make it fall as occupancy rises, so compare months of similar occupancy.
+q: What does it cost us to serve each guest night?
+rel: goppar | housekeeping-productivity | adr | labour-cost-percentage
+
+## booking-cancellation-rate
+n: Booking Cancellation Rate
+aka: Cancellation rate
+cat: customer | business
+sq: D | C
+dir: lower
+type: leading
+unit: %
+def: Bookings cancelled before arrival as a percentage of bookings made for the same arrival period.
+simple: How many of the bookings we take end up cancelled.
+why: Cancellations decide how much to overbook and how firm forecasts are, and they show which channels and rates bring unreliable demand.
+f: Cancellation rate = bookings cancelled / bookings made x 100
+fx: Bookings made = all bookings for arrivals in the period, whenever they were made
+v: c | Bookings cancelled | bookings | 610
+v: b | Bookings made | bookings | 3,050 | 1-
+x: c / b * 100
+r: {r}% of bookings were cancelled.
+ex: A hotel takes 3,050 bookings for arrivals in June, and 610 of them are cancelled before arrival.
+int: Read it by channel and by rate type. Flexible rates booked through online agencies often cancel more than direct prepaid bookings.
+q: How much of our booked demand will actually arrive?
+rel: no-show-rate | direct-booking-share | hotel-occupancy
+
+## no-show-rate
+n: No-Show Rate
+cat: customer | business
+sq: D | C
+dir: lower
+unit: %
+def: Guaranteed or confirmed arrivals who neither arrive nor cancel, as a percentage of guaranteed or confirmed arrivals for the period.
+simple: How many guests with a booking simply do not turn up.
+why: Each no-show is a room or table that could have been sold, and the rate sets how much a property can safely overbook.
+f: No-show rate = no-shows / expected arrivals x 100
+fx: Expected arrivals = bookings still active on the arrival date
+v: s | No-shows | bookings | 72
+v: a | Expected arrivals | bookings | 2,400 | 1-
+x: s / a * 100
+r: {r}% of expected arrivals did not show.
+ex: Of 2,400 expected arrivals in a month, 72 neither arrived nor cancelled.
+int: A deposit or card guarantee usually lowers it. Track it by channel before changing the overbooking level.
+q: How many booked guests fail to arrive?
+rel: booking-cancellation-rate | hotel-occupancy | table-turnover
+ind: hospitality | health
+
+## direct-booking-share
+n: Direct Booking Share
+aka: Direct channel mix
+cat: business | cost
+sq: C
+unit: %
+src: pms | crm
+def: Room-nights booked through the property's own channels (website, phone, front desk, own app) as a percentage of all room-nights sold.
+simple: How much of our business we book ourselves rather than through agencies.
+why: Third-party channels charge commission on every booking, so the channel mix moves profit even when occupancy and rate do not change.
+f: Direct share = room-nights booked direct / room-nights sold x 100
+v: d | Room-nights booked direct | room-nights | 1,720
+v: t | Room-nights sold | room-nights | 4,300 | 1-
+x: d / t * 100
+r: {r}% of room-nights were booked direct.
+ex: Of 4,300 room-nights sold in a month, 1,720 were booked on the hotel's website, by phone or at the desk.
+int: Read it with the cost of each channel. A direct booking won with heavy advertising may cost as much as a commission.
+q: How much of our business do we own?
+rel: booking-cancellation-rate | adr | goppar
+
+## food-cost-percentage
+n: Food Cost Percentage
+aka: Food cost ratio
+cat: cost | financial
+sq: C
+dir: lower
+unit: %
+def: The cost of food sold in a period as a percentage of food revenue in the same period.
+simple: How much of each dollar of food sales goes on the food itself.
+why: Food is one of the largest costs in a restaurant, and small slips in portions, waste or buying show up here first.
+f: Food cost % = (opening food inventory + food purchases - closing food inventory) / food revenue x 100
+st: cogs | Cost of food sold | o + p - c | $
+v: o | Opening food inventory | $ | 18,500
+v: p | Food purchases in the period | $ | 96,000
+v: c | Closing food inventory | $ | 17,200
+v: s | Food revenue | $ | 312,000 | 1-
+x: cogs / s * 100
+r: Food cost was {r}% of food revenue.
+ex: A restaurant opens the month with $18,500 of food in stock, buys $96,000 and ends with $17,200 on hand. Food revenue for the month is $312,000.
+int: Compare it with the theoretical cost from recipe cards and sales mix. The gap is waste, over-portioning, theft or count errors.
+q: Are we spending what we should on food?
+rel: food-waste-percentage | labour-cost-percentage | gross-margin
+mis: Counting inventory on different dates from the sales period | Leaving staff meals and comps in food cost without saying so | Reading it without the menu mix
+
+## labour-cost-percentage
+n: Labour Cost Percentage
+aka: Labour cost ratio | Payroll percentage
+cat: cost | people
+sq: C
+dir: lower
+unit: %
+src: fin | pos
+def: Total labour cost (wages, overtime, benefits and payroll taxes) in a period as a percentage of revenue in the same period.
+simple: How much of each dollar of sales goes on paying people.
+why: In service businesses labour is usually the largest controllable cost, and scheduling decides most of it.
+f: Labour cost % = total labour cost / revenue x 100
+v: l | Total labour cost | $ | 104,000
+v: s | Revenue | $ | 330,000 | 1-
+x: l / s * 100
+r: Labour cost was {r}% of revenue.
+ex: A restaurant pays $104,000 in wages, benefits and payroll costs in a month with $330,000 of revenue.
+int: It rises in slow months because some staffing is fixed. Track it by day and by shift to see where scheduling misses demand.
+q: Are we staffing to our sales?
+rel: food-cost-percentage | labour-cost-per-unit | overtime-percentage
+ind: hospitality | retail | health
+
+## revpash
+n: Revenue per Available Seat Hour
+ab: RevPASH
+cat: financial | capacity
+sq: C
+unit: $ per seat hour
+src: pos
+def: Restaurant revenue in a period divided by the number of seats times the hours the restaurant was open.
+simple: What each seat earns for every hour we are open.
+why: It joins how full the dining room is with how much each guest spends, so it shows which hours earn and which do not.
+f: RevPASH = revenue / (seats x opening hours)
+v: s | Revenue in the period | $ | 9,240
+v: n | Seats | seats | 110 | 1-
+v: h | Opening hours in the period | hours | 12 | 0.1-
+x: s / (n * h)
+r: Each seat earned ${r} per open hour.
+ex: A 110-seat restaurant takes $9,240 on a Saturday and is open for 12 hours.
+int: Work it hour by hour. A low figure at 3 pm may justify a different menu or closing, a low figure at 7 pm points to turn times or seating.
+q: Which hours earn their keep?
+rel: table-turnover | average-transaction-value | labour-cost-percentage
+
+## housekeeping-productivity
+n: Housekeeping Productivity
+aka: Rooms cleaned per labour hour
+cat: productivity | people
+sq: C
+unit: rooms per labour hour
+src: pms | timesheet
+def: Rooms cleaned in a period divided by the housekeeping room attendant hours worked in that period.
+simple: How many rooms the housekeeping team cleans per hour worked.
+why: Housekeeping is usually the largest labour cost in the rooms department, and it sets how fast rooms are ready for arriving guests.
+f: Productivity = rooms cleaned / room attendant hours worked
+fx: Rooms cleaned = stay-over and departure rooms, counted the same way each period
+v: r | Rooms cleaned | rooms | 3,900
+v: h | Room attendant hours worked | hours | 1,950 | 1-
+x: r / h
+r: The team cleaned {r} rooms per hour worked.
+ex: In a month the housekeeping team cleans 3,900 rooms in 1,950 room attendant hours.
+int: Departures take longer than stay-overs, so a shift in the mix moves the figure. Track inspection failures beside it so speed does not cost quality.
+q: Are rooms being turned efficiently without losing quality?
+rel: cost-per-occupied-room | labour-productivity | guest-review-score
+
+## market-penetration-index
+n: Occupancy Index
+ab: MPI
+aka: Market penetration index
+cat: business | customer
+sq: D
+unit: index (100 = fair share)
+src: pms | survey
+def: The property's occupancy divided by the occupancy of its competitive set for the same period, times 100.
+simple: Whether we are filling more or fewer rooms than our competitors.
+why: Occupancy rises and falls with the market. The index separates the hotel's own performance from the season.
+f: MPI = property occupancy / competitive set occupancy x 100
+fx: Competitive set = the group of nearby hotels the property chooses to compare against, usually from a benchmarking service
+v: p | Property occupancy | % | 72 | 0-100
+v: c | Competitive set occupancy | % | 76 | 0.1-100
+x: p / c * 100
+r: The occupancy index is {r}; 100 is a fair share of the market.
+ex: A hotel runs 72% occupancy in a month when its competitive set runs 76%.
+int: Above 100, the hotel takes more than its share of demand. Read it with the rate index, since discounting can buy occupancy.
+q: Are we winning our share of the market?
+rel: hotel-occupancy | revenue-generation-index | adr
+mis: Changing the competitive set and comparing with old periods | Comparing hotels of a different class | Reading the occupancy index without the rate index
+
+## revenue-generation-index
+n: RevPAR Index
+ab: RGI
+aka: Revenue generation index
+cat: business | financial
+sq: C
+unit: index (100 = fair share)
+src: pms | survey
+def: The property's RevPAR divided by the RevPAR of its competitive set for the same period, times 100.
+simple: Whether each of our rooms earns more or less than our competitors' rooms.
+why: It joins occupancy share and rate into one view of how the hotel performs against its market.
+f: RGI = property RevPAR / competitive set RevPAR x 100
+v: p | Property RevPAR | $ | 118 | 0-
+v: c | Competitive set RevPAR | $ | 112 | 0.01-
+x: p / c * 100
+r: The RevPAR index is {r}; 100 is a fair share of the market's room revenue.
+ex: A hotel's RevPAR is $118 in a month when its competitive set averages $112.
+int: An index above 100 can come from rate or from occupancy. Look at both before deciding on price.
+q: Do our rooms earn their share of the market?
+rel: revpar | market-penetration-index | adr
+mis: Changing the competitive set and comparing with old periods | Comparing hotels of a different class | Treating a short-term rise as a trend
+
+## guest-length-of-stay
+n: Guest Length of Stay
+aka: Average length of stay (hotel)
+cat: customer | business
+sq: C
+unit: nights
+src: pms
+def: Room-nights sold divided by the number of guest stays (bookings that checked out) in the period.
+simple: How many nights an average guest stays with us.
+why: Longer stays mean fewer check-ins, departures and room cleans per night sold, which lowers cost and smooths demand.
+f: Length of stay = room-nights sold / stays
+v: n | Room-nights sold | room-nights | 4,300
+v: s | Stays | stays | 1,950 | 1-
+x: n / s
+r: Guests stayed {r} nights on average.
+ex: A hotel sells 4,300 room-nights in a month across 1,950 stays.
+int: Read it by segment. Business travellers often stay shorter than leisure guests, and a change in mix moves the average.
+q: How long do our guests stay?
+rel: hotel-occupancy | cost-per-occupied-room | adr
+ind: hospitality
+
+// ======================= Professional services
+@set fam: prof
+@set ind: prof
+
+## revenue-per-fte
+n: Revenue per Professional FTE
+aka: Revenue per consultant | Fee income per fee earner
+cat: productivity | financial
+sq: C
+unit: $ per FTE
+src: fin | hris
+def: Net fee revenue in a period divided by the average number of full-time equivalent fee-earning professionals.
+simple: How much revenue each fee-earning professional brings in.
+why: In a people business, revenue per professional captures utilization, rates and realization in one number.
+f: Revenue per FTE = net fee revenue / average fee-earning FTEs
+fx: Net fee revenue = fees billed less write-offs, excluding pass-through expenses
+v: r | Net fee revenue | $ | 18,600,000
+v: n | Average fee-earning FTEs | FTE | 92 | 0.1-
+x: r / n
+r: Each fee-earning professional brought in ${r}.
+ex: A firm with an average of 92 fee-earning FTEs earns $18.6 million in net fees in a year.
+int: Leverage matters. A firm with many juniors per partner can have lower revenue per head and higher profit.
+q: How productive is each professional, in revenue terms?
+rel: utilization-rate-professional | realization-rate | effective-billing-rate | leverage-ratio
+
+## effective-billing-rate
+n: Effective Billing Rate
+aka: Effective hourly rate
+cat: financial | business
+sq: C
+unit: $ per hour
+src: timesheet | fin
+def: Fees billed for client work divided by the client hours worked to produce them.
+simple: What we actually earn for an hour of client work, after discounts and write-offs.
+why: Rate cards show the asking price; the effective rate shows what clients really pay.
+f: Effective rate = fees billed / client hours worked
+v: f | Fees billed | $ | 412,000
+v: h | Client hours worked | hours | 2,540 | 1-
+x: f / h
+r: The effective rate was ${r} per hour.
+ex: A team bills $412,000 for a quarter in which it worked 2,540 client hours.
+int: Compare it with the standard rate for the same people. The difference is the same loss that realization measures.
+q: What do clients actually pay us per hour?
+rel: realization-rate | revenue-per-fte | project-margin
+
+## collection-rate
+n: Collection Rate
+aka: Cash realization
+cat: financial
+sq: C
+unit: %
+src: fin
+def: Cash collected against invoices as a percentage of the amount invoiced for the same invoices.
+simple: Of what we billed, how much we actually got paid.
+why: Fees billed and not collected are lost revenue; a low rate often points to disputes about scope or value.
+f: Collection rate = cash collected / amount invoiced x 100
+fx: Use the same group of invoices, for example those issued in a quarter and measured 120 days later
+v: c | Cash collected | $ | 1,846,000
+v: i | Amount invoiced | $ | 1,920,000 | 1-
+x: c / i * 100
+r: {r}% of the amount invoiced was collected.
+ex: Invoices issued in a quarter total $1.92 million; 120 days later, $1.846 million has been paid.
+int: Read it with realization. Low realization means time was not billed; low collection means bills were not paid.
+q: Are clients paying what we bill?
+rel: realization-rate | days-sales-outstanding | lock-up-days
+
+## lock-up-days
+n: Lock-up Days
+aka: Lockup | WIP and debtor days
+cat: financial | inventory
+sq: C
+dir: lower
+unit: days
+src: fin | timesheet
+def: The days of fee income tied up in unbilled work in progress plus the days tied up in unpaid invoices.
+simple: How long, on average, it takes to turn work done into cash.
+why: Professional firms finance their own unbilled work and unpaid bills, so lock-up drives how much cash and borrowing they need.
+f: Lock-up days = unbilled WIP / (annual fees / 365) + receivables / (annual fees / 365)
+st: daily | Fees per day | fees / 365 | $
+st: wipd | WIP days | wip / daily | days
+st: drd | Debtor days | ar / daily | days
+v: wip | Unbilled work in progress | $ | 2,300,000
+v: ar | Receivables | $ | 3,100,000
+v: fees | Annual fees | $ | 18,600,000 | 1-
+x: wipd + drd
+r: Fees are locked up for {r} days between the work and the cash.
+ex: A firm with $18.6 million of annual fees has $2.3 million of unbilled work in progress and $3.1 million of unpaid invoices.
+int: Split it into WIP days and debtor days. High WIP days point to slow billing; high debtor days point to slow collection.
+q: How long does our cash sit in work and invoices?
+rel: days-sales-outstanding | collection-rate | working-capital | days-to-bill
+
+## days-to-bill
+n: Days to Bill
+aka: Billing lag
+cat: financial | process
+sq: C | D
+dir: lower
+unit: days
+src: fin | timesheet
+def: The average number of days from the end of the period in which work was done to the date it is invoiced.
+simple: How long we wait before sending the bill.
+why: Every day of billing lag is a day the firm finances the client, and late bills are more often disputed.
+f: Days to bill = sum of (invoice date - work period end date) / invoices
+v: s | Sum of days from period end to invoice | days | 3,360
+v: n | Invoices issued | invoices | 240 | 1-
+x: s / n
+r: Invoices went out {r} days after the work period ended, on average.
+ex: A practice issues 240 invoices in a quarter, with 3,360 days in total between each work period end and its invoice.
+int: Look for the projects with the longest lag. They usually have unclear billing milestones or missing time entries.
+q: How quickly do we bill for work done?
+rel: lock-up-days | collection-rate | days-sales-outstanding
+
+## bench-rate
+n: Bench Rate
+aka: Unassigned staff rate
+cat: productivity | people
+sq: C | M
+dir: lower
+unit: %
+src: timesheet | hris
+def: Fee-earning staff without a client assignment, as a percentage of all fee-earning staff, measured at a point in time or averaged over a period.
+simple: What share of our professionals are waiting for their next project.
+why: Staff on the bench cost full salary and earn nothing, while too little bench means new work cannot start on time.
+f: Bench rate = unassigned fee-earning FTEs / total fee-earning FTEs x 100
+v: b | Unassigned fee-earning FTEs | FTE | 11
+v: t | Total fee-earning FTEs | FTE | 92 | 0.1-
+x: b / t * 100
+r: {r}% of fee-earning staff were on the bench.
+ex: On a given week, 11 of a firm's 92 fee-earning FTEs have no client assignment.
+int: Forecast it from the project pipeline as well as measuring it today, so staffing decisions are made before the gap opens.
+q: How many of our people are waiting for work?
+rel: utilization-rate-professional | pipeline-coverage-ratio | revenue-per-fte
+
+## leverage-ratio
+n: Leverage Ratio
+aka: Staff-to-partner ratio | Pyramid ratio
+cat: business | people
+sq: C
+unit: staff per partner
+src: hris
+def: The number of non-partner professionals divided by the number of partners or principals.
+simple: How many professionals work under each partner.
+why: Leverage shapes the firm's economics: work done by juniors at lower cost lets partners earn more, if quality and supervision hold.
+f: Leverage = non-partner professionals / partners
+v: s | Non-partner professionals | people | 78
+v: p | Partners or principals | people | 14 | 1-
+x: s / p
+r: There are {r} professionals per partner.
+ex: A firm has 14 partners and 78 other professionals.
+int: The right leverage depends on the work. Expert advice needs low leverage; repeatable work can carry more.
+q: Is our mix of senior and junior people right for the work we sell?
+rel: revenue-per-fte | utilization-rate-professional | project-margin
+ind: prof | finance
+
+## project-on-budget-rate
+n: Projects Delivered on Budget
+aka: On-budget rate
+cat: project | financial
+sq: C
+unit: %
+src: pm | fin
+def: Projects completed in the period at or below their approved budget, as a percentage of all projects completed in the period.
+simple: How many of our projects finished within budget.
+why: Fixed-fee and capped work loses margin when budgets run over, and clients remember which suppliers kept to the number.
+f: On-budget rate = projects completed within budget / projects completed x 100
+fx: Approved budget = the baseline budget plus approved change orders
+v: w | Projects completed within budget | projects | 46
+v: n | Projects completed | projects | 58 | 1-
+x: w / n * 100
+r: {r}% of completed projects finished within budget.
+ex: A consultancy completes 58 projects in a year, and 46 finish at or below their approved budget.
+int: Look at the size of the overruns as well as the count. A few large overruns can cost more than many small ones.
+q: Do we deliver what we promised for the price we agreed?
+rel: project-margin | cost-performance-index | milestone-on-time-rate
+ind: prof | constr | software | public
+
+## pipeline-coverage-ratio
+n: Pipeline Coverage Ratio
+aka: Pipeline coverage
+cat: business | customer
+sq: D
+type: leading
+unit: times target
+src: crm
+def: The weighted value of open sales opportunities expected to close in a period, divided by the revenue still needed to meet the target for that period.
+simple: How many times over our pipeline covers the revenue we still need.
+why: It warns early whether the target is reachable, while there is still time to find more work.
+f: Coverage = weighted pipeline value / revenue still needed to meet target
+fx: Weighted pipeline = sum of each opportunity's value x its probability of closing | Revenue still needed = target - revenue already secured
+st: need | Revenue still needed | t - s | $
+v: p | Weighted pipeline value | $ | 3,600,000
+v: t | Revenue target for the period | $ | 5,000,000
+v: s | Revenue already secured | $ | 3,200,000
+x: p / need
+r: The weighted pipeline covers the remaining target {r} times.
+ex: A practice has a $5.0 million target for the half-year, $3.2 million already secured and $3.6 million of probability-weighted opportunities.
+int: How much coverage is enough depends on your win rate and how well opportunities are weighted. Calibrate it against your own history.
+q: Do we have enough work in the pipeline to make our number?
+rel: proposal-win-rate | bench-rate | revenue-growth
+ind: prof | software | constr

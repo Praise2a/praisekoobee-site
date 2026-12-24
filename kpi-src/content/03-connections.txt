@@ -559,3 +559,101 @@ note: Longer campaigns mean fewer relines and fewer unplanned repairs.
 kind: math
 sign: -
 note: A seam reject is a pipe that failed first inspection.
+
+// ---- education
+## attendance-rate > course-pass-rate
+kind: cause
+sign: +
+note: Students who are in class more often tend to pass more often. Check it by course before acting on it.
+## chronic-absenteeism-rate > attendance-rate
+kind: corr
+sign: -
+note: The more students miss a large share of days, the lower average attendance runs.
+## course-pass-rate > credit-completion-ratio
+kind: corr
+sign: +
+note: Credits are earned by passing courses, so the two move together.
+## credit-completion-ratio > time-to-degree
+kind: corr
+sign: -
+note: Credits attempted and not earned have to be taken again, which adds terms.
+## student-retention-rate > graduation-rate
+kind: corr
+sign: +
+note: Students who leave in the first years cannot graduate, so early retention sets a ceiling on graduation.
+## graduation-rate > cost-per-graduate
+kind: corr
+sign: -
+note: Spending on students who leave without finishing is spread over fewer graduates.
+## section-fill-rate > cost-per-student
+kind: corr
+sign: -
+note: Fuller sections spread instructor cost over more students.
+
+// ---- hospitality
+## adr > revpar
+kind: math
+sign: +
+note: RevPAR equals average daily rate times occupancy.
+## hotel-occupancy > revpar
+kind: math
+sign: +
+note: RevPAR equals average daily rate times occupancy.
+## revpar > revenue-generation-index
+kind: math
+sign: +
+note: The property's RevPAR is the numerator of the index.
+## hotel-occupancy > market-penetration-index
+kind: math
+sign: +
+note: The property's occupancy is the numerator of the index.
+## trevpar > goppar
+kind: corr
+sign: +
+note: More revenue per room usually means more profit per room, unless the costs of earning it rise faster.
+## cost-per-occupied-room > goppar
+kind: corr
+sign: -
+note: Rooms department cost comes straight out of gross operating profit.
+## booking-cancellation-rate > hotel-occupancy
+kind: cause
+sign: -
+note: Late cancellations that cannot be resold leave rooms empty.
+## direct-booking-share > goppar
+kind: cause
+sign: +
+note: Direct bookings avoid agency commission, if winning them does not cost as much in marketing.
+## food-cost-percentage > gross-margin
+kind: math
+sign: -
+note: Food cost is part of the cost of goods sold.
+
+// ---- professional services
+## realization-rate > effective-billing-rate
+kind: corr
+sign: +
+note: Both fall when time is discounted or written off.
+## utilization-rate-professional > revenue-per-fte
+kind: corr
+sign: +
+note: More billable hours per person usually means more fees per person, at the same rates.
+## bench-rate > utilization-rate-professional
+kind: corr
+sign: -
+note: Staff without an assignment record no billable hours.
+## days-to-bill > lock-up-days
+kind: corr
+sign: +
+note: Slow billing leaves more unbilled work in progress.
+## collection-rate > days-sales-outstanding
+kind: corr
+sign: -
+note: Invoices that are paid in full and on time leave less in receivables.
+## project-on-budget-rate > project-margin
+kind: corr
+sign: +
+note: On fixed-fee work, budget overruns come straight out of margin.
+## pipeline-coverage-ratio > bench-rate
+kind: cause
+sign: -
+note: A thin pipeline often shows up a few weeks later as people without a project.
