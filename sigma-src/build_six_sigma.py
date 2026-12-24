@@ -28,11 +28,11 @@ def model():
                 for l in C.LESSONS.get((b['id'], dom[0], code), []):
                     ls.append(dict(id=l['id'], title=l['title'], level=l['level'], minutes=l['minutes'], summary=l['summary'], url=lesson_url(b, dom, (code, title, src), l)))
                 secs.append(dict(code=code, title=title, src=src, lessons=ls))
-            if b['id'] == 'green':
-                for (code, title, src) in C.GREEN_SECTIONS[dom[0]]:
+            if b['id'] in ('green', 'black'):
+                for (code, title, src) in {'green': C.GREEN_SECTIONS, 'black': C.BLACK_SECTIONS}[b['id']][dom[0]]:
                     ls = []
                     sec = (code, title, src)
-                    for l in C.LESSONS.get(('green', dom[0], code), []) if code else []:
+                    for l in C.LESSONS.get((b['id'], dom[0], code), []) if code else []:
                         ls.append(dict(id=l['id'], title=l['title'], level=l['level'], minutes=l['minutes'], summary=l['summary'], url=lesson_url(b, dom, sec, l)))
                     secs.append(dict(code=code, title=title, src=src, lessons=ls))
             bd['domains'].append(dict(roman=dom[0], name=dom[1], alloc=b['alloc'][i], insert=b['insert'][i], sections=secs))

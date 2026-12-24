@@ -59,10 +59,21 @@ GREEN_SECTIONS = {   # codes confirmed against the public ASQ CSSGB insert (2026
  'V':  [('A', 'Design of Experiments (DoE)', 'Handbook chapter 19'), ('B', 'Implementation Planning', 'Handbook chapter 20'), ('C', 'Lean Tools', 'Handbook chapter 21')],
  'VI': [('A', 'Statistical Process Control (SPC)', 'Handbook chapter 22'), ('B', 'Sustain Improvements', 'Handbook chapter 23'), ('C', 'Lean Tools for Process Control', 'Handbook chapter 24 (total productive maintenance and visual factory)')],
 }
+# Black Belt sections: codes and titles from the public ASQ CSSBB insert; chapter numbers from the handbook contents pages.
+BLACK_SECTIONS = {
+ 'I': [('A', 'Organization-wide Considerations', 'Handbook chapter 1'), ('B', 'Leadership', 'Handbook chapter 2')],
+ 'II': [('A', 'Impact on Stakeholders', 'Handbook chapter 3'), ('B', 'Benchmarking', 'Handbook chapter 4'), ('C', 'Business Measures', 'Handbook chapter 5')],
+ 'III': [('A', 'Team Formation', 'Handbook chapter 6'), ('B', 'Team Facilitation', 'Handbook chapter 7'), ('C', 'Team Dynamics', 'Handbook chapter 8'), ('D', 'Team Training', 'Handbook chapter 9')],
+ 'IV': [('A', 'Voice of the Customer', 'Handbook chapter 10'), ('B', 'Business Case', 'Handbook chapter 11'), ('C', 'Project Management (PM) Tools', 'Handbook chapter 12'), ('D', 'Analytical Tools', 'Handbook chapter 13')],
+ 'V': [('A', 'Process Characteristics', 'Handbook chapter 14'), ('B', 'Data Collection', 'Handbook chapter 15'), ('C', 'Measurement Systems', 'Handbook chapter 16'), ('D', 'Basic Statistics', 'Handbook chapter 17'), ('E', 'Probability', 'Handbook chapter 18'), ('F', 'Process Capability', 'Handbook chapter 19')],
+ 'VI': [('A', 'Measuring and Modeling Relationships Between Variables', 'Handbook chapter 20'), ('B', 'Hypothesis Testing', 'Handbook chapter 21'), ('C', 'Risk Analysis and Management', 'Handbook chapter 22'), ('D', 'Additional Analysis Methods', 'Handbook chapter 23')],
+ 'VII': [('A', 'Design of Experiments (DOE)', 'Handbook chapter 24'), ('B', 'Lean Methods', 'Handbook chapter 25'), ('C', 'Implementation', 'Handbook chapter 26')],
+ 'VIII': [('A', 'Statistical Process Control (SPC)', 'Handbook chapter 27'), ('B', 'Other Controls', 'Handbook chapter 28'), ('C', 'Maintain Controls', 'Handbook chapter 29'), ('D', 'Sustain Improvements', 'Handbook chapter 30')],
+ 'IX': [('A', 'Common DFSS Methodologies', 'Handbook chapter 31'), ('B', 'Design for X (DFX)', 'Handbook chapter 32'), ('C', 'Robust Designs', 'Handbook chapter 33')],
+}
 # Sections for belts other than Green: only where a model lesson sits. Everything else is 'in preparation'.
 OTHER_SECTIONS = {
  # yellow: generated from yellow_course.py below
- ('black', 'VII'): [('A', 'Design of experiments', 'Section code and subtopics (A.2 design principles including replication and interaction, A.6 full factorial) as printed in the public ASQ CSSBB insert. Black Belt handbook chapter not yet located.')],
  ('master', 'III'): [('B', 'Project portfolio infrastructure and management', 'Section code and subtopics (B.4 prioritization, B.8 supply and demand management; C.1 budgets) as printed in the public ASQ CMBB insert. The supplied handbook is the 2012 edition, so no chapter is cited.')],
 }
 LESSONS = {   # section key -> list of written lessons
@@ -77,6 +88,8 @@ LESSONS = {   # section key -> list of written lessons
 }
 import yellow_course as _YC, green_course as _GC
 for _k, _v in _GC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
+import black_course as _BC
+for _k, _v in _BC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _k, _v in _YC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _rom, _secs in _YC.sections().items(): OTHER_SECTIONS[('yellow', _rom)] = _secs
 def section_slug(title):
