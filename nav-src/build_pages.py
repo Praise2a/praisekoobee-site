@@ -253,13 +253,13 @@ HOME_MAIN = '''<main id="view-home">
       <details class="pk-more-bio">
         <summary>Read the full background</summary>
         <h4>Professional experience</h4>
-        <p>My leadership experience is in steel and tubular manufacturing. The business system I led covered eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran it, and I took the results to the executive table every week. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+        <p>My leadership experience is in steel and tubular manufacturing. The mills were four in Regina and four in Alberta, at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran it, and I took the results to the executive table every week. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
         <h4>Engineering and industrial operations</h4>
         <p>I was on the equipment before I was in the framework. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change.</p>
         <h4>Strategy planning, deployment and execution</h4>
-        <p>In strategy planning, I set targets against benchmark and ranked a capital program of more than $20 million. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
+        <p>In strategy planning, I set targets against benchmark and ranked a capital program. In deployment, I carried one business system from Regina out to the Alberta sites, with people, velocity, quality and cost on a single scorecard. In execution, I ran the gated delivery underneath it, where a project moves forward only when its case holds.</p>
         <h4>Operational excellence and continuous improvement</h4>
-        <p>The portfolio passed 1,200 projects and documented over $20 million in savings. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.</p>
+        <p>Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.</p>
         <h4>Project and portfolio management</h4>
         <p>My strength is carrying a project from scope to sustainment. I build business cases and rank capital projects, and the reporting behind the portfolio runs on Power BI, SQL Server and Azure DevOps.</p>
         <h4>Leadership and organizational change</h4>

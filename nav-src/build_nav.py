@@ -71,7 +71,7 @@ FOOTER = [
     ]),
     ('About', [
         ('Praise Koobee', '/about/'),
-        ('Professional Impact', '/about/#impact'),
+        ('Professional Experience', '/about/#experience'),
         ('Professional Credentials', '/about/#credentials'),
         ('Contact', '/#contact'),
         ('LinkedIn', 'https://www.linkedin.com/in/praisekoobee/'),

@@ -82,20 +82,11 @@ ABOUT = """<section class="pg"><div class="wrap">
 <!-- UNPUBLISHED: professional headshot. Add a real photograph here when Praise supplies one (alt text: "Praise Koobee"). -->
 
 <h2 id="experience">Professional experience</h2>
-<p>I was on the equipment before I was in the framework. The business system I led covered eight mills, four in Regina and four in Alberta at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. The portfolio passed 1,200 projects and documented over $20 million in savings. I built and led the team of five that ran it, and I took the results to the executive table every week.</p>
-<p style="margin-top:22px">The reporting behind the portfolio ran on Power BI, SQL Server and Azure DevOps. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and vice-presidents at the review table.</p>
-
-<h2 id="impact">Professional impact</h2>
-<p>These figures come from the business system I led at a Canadian steel and tubular producer. They are employment results, not separate client engagements, and no employer or site is named.</p>
-<ul class="pg-big" aria-label="Professional impact">
-<li><b>8</b><span>Mills</span><small>Four in Regina and four in Alberta. The scope of the business system I led.</small></li>
-<li><b>1,200+</b><span>Projects in portfolio</span><small>The portfolio passed 1,200 projects, each moving through gates with a work-in-progress limit.</small></li>
-<li><b>$20M+</b><span>Documented savings</span><small>Documented in the portfolio reporting. The total is not broken down here by project or by framework.</small></li>
-<li><b>7</b><span>Original frameworks</span><small>Developed from that work and collected as <a href="/frameworks/">The Koobee Method</a>. An output, not a financial result.</small></li>
-</ul>
-<p style="margin-top:22px">The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across the eight mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all eight. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data. I have not attributed the savings or project counts to any single framework.</p>
-<p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. Results went to the executive table every week.</p>
-<p>For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
+<span id="impact"></span>
+<p>I was on the equipment before I was in the framework. The mills were four in Regina and four in Alberta, at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran the business system, and I took the results to the executive table every week.</p>
+<p>The reporting behind the portfolio ran on Power BI, SQL Server and Azure DevOps. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and vice-presidents at the review table.</p>
+<p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across those mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all of them. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data.</p>
+<p>The figures above are employment results, not separate client engagements, and no employer or site is named. I have not attributed the savings or project counts to any single framework. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
 
 <h2 id="industries">Industry experience</h2>
 <p>Steel and tubular manufacturing, including melt shop, casting, rolling mill, scrap processing and shipping operations; supply chain and energy.</p>
