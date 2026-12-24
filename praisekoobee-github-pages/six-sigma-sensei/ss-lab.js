@@ -167,7 +167,7 @@
         inp.addEventListener('input', draw); inputs.push(inp); td.appendChild(inp); tr.appendChild(th); tr.appendChild(td); body.appendChild(tr);
       });
       tbl.appendChild(body); w.appendChild(tbl);
-      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 560 270'); svg.setAttribute('role', 'img'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('aria-label', 'Pareto chart of the counts above');
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 560 290'); svg.setAttribute('role', 'img'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('aria-label', 'Pareto chart of the counts above');
       var out = document.createElement('p'); out.setAttribute('role', 'status'); w.appendChild(svg); w.appendChild(out);
       function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }
       function draw() {
@@ -178,13 +178,13 @@
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         if (!tot) { out.textContent = 'Enter at least one count above zero.'; return; }
         var x0 = 56, x1 = 520, y0 = 20, y1 = 210, bw = (x1 - x0) / data.length, mx = Math.max.apply(null, data.map(function (d) { return d.v; })), run = 0, pts = [], hit = null;
-        var ink = 'var(--ink, #ddd)', muted = 'var(--muted, #999)';
+        var ink = '#EDE6D8', muted = '#B9B0A0';
         el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: muted }); el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: muted });
         data.forEach(function (d, i) {
           var h = (y1 - y0) * d.v / mx, bx = x0 + i * bw + bw * 0.15;
-          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: 'var(--accent, #c9a66b)' });
-          el('text', { x: bx + bw * 0.35, y: y1 - h - 4, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.v);
-          el('text', { x: bx + bw * 0.35, y: y1 + 16, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.c.length > 12 ? d.c.slice(0, 11) + '.' : d.c);
+          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: '#C9A66B' });
+          el('text', { x: bx + bw * 0.35, y: (h >= 22 ? y1 - h + 16 : y1 - h - 5), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: (h >= 22 ? '#111111' : ink) }, d.v);
+          (function (t, width) { var words = t.split(' '), lines = [], cur = ''; words.forEach(function (wd) { if (cur && (cur + ' ' + wd).length > width) { lines.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; }); lines.push(cur); lines.slice(0, 3).forEach(function (ln, k) { el('text', { x: bx + bw * 0.35, y: y1 + 17 + 13 * k, 'text-anchor': 'middle', 'font-size': 11.5, fill: ink }, ln); }); })(d.c, Math.max(8, Math.floor(bw / 6.4)));
           run += d.v; var pc = 100 * run / tot; pts.push((bx + bw * 0.35) + ',' + (y1 - (y1 - y0) * pc / 100)); if (hit === null && pc >= 80) hit = i + 1;
         });
         el('line', { x1: x0, y1: y1 - (y1 - y0) * 0.8, x2: x1, y2: y1 - (y1 - y0) * 0.8, stroke: muted, 'stroke-dasharray': '4 3' }); el('text', { x: x1 + 4, y: y1 - (y1 - y0) * 0.8 + 4, 'font-size': 11, fill: muted }, '80%');
