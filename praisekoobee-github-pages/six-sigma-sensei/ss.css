@@ -134,3 +134,13 @@ html:not([data-theme="light"]) .ss-mark.black{box-shadow:0 0 0 1px var(--t4)}
 .ss-tab caption{text-align:left;font-weight:600;color:var(--paper);padding:6px 0}
 .ss-tab th,.ss-tab td{text-align:left}
 .ss-tab{border-collapse:collapse;width:100%;font-size:.92rem}.ss-tab th,.ss-tab td{border-bottom:1px solid var(--line);color:var(--t2)}.ss-tab th{color:var(--paper);font-weight:500}
+
+/* lab lessons */
+.lab-nfb{font-size:.9rem;margin-left:8px}.lab-nfb.ok{color:#7fc08f}.lab-nfb.no{color:#e0a36b}
+[data-theme="light"] .lab-nfb.ok{color:#2f6d3d}[data-theme="light"] .lab-nfb.no{color:#8a4a12}
+.lab-rub{border:1px solid var(--line);padding:10px 14px;margin:0 0 12px;min-width:0}.lab-rub legend{font-weight:600;padding:0 6px;color:var(--paper)}
+tr.best td,tr.best th{background:rgba(127,192,143,.14)}tr.bad td,tr.bad th{opacity:.6}
+.lab-wc{font-size:.85rem}.lab-revlist{margin:6px 0 0;padding-left:18px}
+[data-widget] input[type=range]{accent-color:var(--gold,#c9a24a)}
+[data-widget] .ss-svg{width:100%;height:auto}
+.ss-form textarea,.ss-form input[type=number]{max-width:100%}

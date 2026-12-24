@@ -452,6 +452,8 @@
     saveBanner();
   }
 
+  window.SSCore = { rec: rec, patch: patch, statusText: statusText, store: function () { return S; }, writeStore: writeStore, say: say, getOut: getOut, saveBanner: saveBanner, fmt: fmt, el: el, $: $, $$: $$, allLessons: allLessons, beltById: beltById, canSave: function () { return canSave; } };
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-ss');

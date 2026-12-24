@@ -23,6 +23,11 @@ def model():
         bd = dict(id=b['id'], name=b['name'], slug=b['slug'], url=BASE + b['slug'] + '/', domains=[])
         for i, dom in enumerate(b['domains']):
             secs = []
+            for (code, title, src) in C.OTHER_SECTIONS.get((b['id'], dom[0]), []):
+                ls = []
+                for l in C.LESSONS.get((b['id'], dom[0], code), []):
+                    ls.append(dict(id=l['id'], title=l['title'], level=l['level'], minutes=l['minutes'], summary=l['summary'], url=lesson_url(b, dom, (code, title, src), l)))
+                secs.append(dict(code=code, title=title, src=src, lessons=ls))
             if b['id'] == 'green':
                 for (code, title, src) in C.GREEN_SECTIONS[dom[0]]:
                     ls = []
@@ -304,6 +309,48 @@ def build_lesson():
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Map the release process | Green Belt III.A | Six Sigma Sensei', 'Green Belt lesson III.A: compare a written release procedure with what happens, and propose a decision point. Simulated data.', url, 'ss', main, 'lesson:green:' + les['id']))
 
+def build_lesson2(bid, lid, mod):
+    b = belt(bid); mb = mbelt(bid)
+    les = None; lurl = None
+    for d in mb['domains']:
+        for sct in d['sections']:
+            for l in sct['lessons']:
+                if l['id'] == lid: les, lurl, dom = l, l['url'], d
+    assert les, lid
+    toc = '<ol>'
+    for d in mb['domains']:
+        cur = d is dom
+        toc += '<li%s><span>%s&ensp;%s</span>' % (' class="cur"' if cur else '', d['roman'], E(d['name']))
+        if cur:
+            toc += '<ol>'
+            for sct in d['sections']:
+                for l in sct['lessons']:
+                    toc += '<li data-lesson="%s" class="cur"><a href="%s" aria-current="page">%s</a><small data-status>Not started</small></li>' % (l['id'], l['url'], E(l['title']))
+            toc += '</ol>'
+        toc += '</li>'
+    toc += '</ol>'
+    drawer = ('<aside id="ss-drawer" class="ss-drawer" hidden aria-label="Glossary and data"><h2 style="font-size:1.2rem">Glossary and data</h2>'
+              '<dl><dt><b>Variation</b></dt><dd>Differences from one item or event to the next.</dd><dt><b>Standard deviation</b></dt><dd>A typical distance from the average, in the same units.</dd>'
+              '<dt><b>Interaction</b></dt><dd>When the effect of one factor depends on the level of another.</dd><dt><b>Experimental unit</b></dt><dd>The thing that was assigned a treatment and repeated.</dd>'
+              '<dt><b>Capacity constraint</b></dt><dd>A limit on a resource that applies to the whole set of projects.</dd></dl><p>See the <a href="/library/glossary/">site glossary</a> for more terms.</p></aside>')
+    tabs = ('<div role="tablist" aria-label="Lesson steps" class="ss-tablist"><button role="tab" id="t-learn" data-step="learn" aria-controls="p-learn">Learn</button><button role="tab" id="t-example" data-step="example" aria-controls="p-example">Worked example</button>'
+            '<button role="tab" id="t-try" data-step="try" aria-controls="p-try">%s</button><button role="tab" id="t-check" data-step="check" aria-controls="p-check">Check</button></div>') % ('Performance lab' if bid == 'master' else 'Try it')
+    main = ('''<div class="wrap" style="--bc:%s;padding-top:34px">
+%s
+<button type="button" class="btn btn-ghost ss-sm ss-tocbtn" id="ss-toc-btn" aria-expanded="false" aria-controls="ss-toc">Course contents</button>
+<div class="ss-wrap"><nav class="ss-toc" id="ss-toc" aria-label="Course contents"><h2>%s contents</h2>%s</nav>
+<div class="ss-main"><p class="eyebrow">%s</p><h1>%s</h1>
+<ul class="ss-meta"><li>Cognitive level: %s</li><li>About %d minutes (%s)</li><li>Status: <span id="ss-status">Not started</span></li></ul>
+<div class="ss-row" style="margin-bottom:14px"><button type="button" class="btn btn-ghost ss-sm" id="ss-drawer-btn" aria-expanded="false" aria-controls="ss-drawer">Glossary and data</button></div>
+%s%s%s%s%s%s
+<div class="ss-foot"><a class="btn btn-ghost ss-sm" href="%s">Back to course</a><span id="ss-saved">Saved on this device</span><span class="ss-dim">Preview lesson: not published</span></div>
+<div style="margin-top:20px">%s</div>
+<p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div></div></div>''') % (
+        b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), (les['title'], None)]), b['name'], toc, mod['eyebrow'], E(mod['title']), mod['level'], les['minutes'], mod['minutes_text'], drawer, tabs, mod['learn'], mod['example'], mod['try_'], mod['check'], mb['url'] + '#curriculum', SAVE, E(NOTICE))
+    path = lurl.replace(BASE, '')
+    d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | %s | Six Sigma Sensei' % (mod['title'], b['name']), 'Preview lesson: %s. Simulated data.' % mod['title'], lurl, 'ss', main, 'lab:%s:%s' % (bid, lid), '<script src="%sss-lab.js"></script>\n' % BASE))
+
 def build_data():
     data = dict(version=C.V, belts=[dict(id=b['id'], name=b['name'], url=b['url'], alloc=[x for x in C.BELTS if x['id'] == b['id']][0]['alloc'], domains=[dict(roman=d['roman'], name=d['name'], sections=[dict(code=s['code'], title=s['title'], lessons=s['lessons']) for s in d['sections']]) for d in b['domains']]) for b in M])
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
@@ -317,4 +364,6 @@ os.makedirs(OUT, exist_ok=True)
 build_banks(); build_data(); build_library()
 for b in C.BELTS: build_overview(b); build_practice(b)
 build_lesson()
+import lessons2
+for bid,lid,fn in (('yellow','yellow.i-a.variation-customer',lessons2.yellow),('black','black.vii.interaction',lessons2.black),('master','master.iii.pb3-portfolio',lessons2.master)): build_lesson2(bid,lid,fn())
 print('built', OUT)

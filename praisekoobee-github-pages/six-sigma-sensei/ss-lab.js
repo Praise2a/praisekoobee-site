@@ -1,0 +1,193 @@
+/* Six Sigma Sensei model lessons (Yellow I.A, Black interaction, Master Black PB-3). Shared shell plus one widget per lesson.
+   Uses the same saved-progress store as the Green lesson (window.SSCore, from ss.js). */
+(function () {
+  'use strict';
+  var page = document.body.getAttribute('data-ss') || '';
+  if (page.indexOf('lab:') !== 0) return;
+  var parts = page.split(':'), beltId = parts[1], lessonId = parts[2];
+  var C, $, $$, el, D = window.SSDATA || {};
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  function phi(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989422804014327 * Math.exp(-z * z / 2), p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function money(n) { return 'CAD ' + n.toLocaleString('en-CA'); }
+
+  ready(function () {
+    C = window.SSCore; if (!C) return; $ = C.$; $$ = C.$$; el = C.el;
+    var R = C.rec(lessonId) || null, st = (R && R.lab) || { f: {}, rev: {}, rub: {}, retr: {}, step: 'learn', checks: {}, pred: '' };
+    st.f = st.f || {}; st.rev = st.rev || {}; st.rub = st.rub || {}; st.retr = st.retr || {}; st.checks = st.checks || {};
+    function save(extra) {
+      var p = { lab: st, step: st.step }; if (!R || (R.status !== 'complete' && R.status !== 'submitted')) p.status = 'in_progress'; for (var k in (extra || {})) p[k] = extra[k];
+      R = C.patch(lessonId, p); var s = $('#ss-saved'); if (s) s.textContent = (C.canSave() ? 'Saved on this device ' : 'Not saved (browser blocks storage) ') + C.fmt(R.updated);
+    }
+    function setStatus() { var s = $('#ss-status'); if (s) s.textContent = C.statusText(lessonId); }
+
+    /* contents drawer, glossary drawer */
+    var tg = $('#ss-toc-btn'), toc = $('#ss-toc');
+    if (tg && toc) tg.addEventListener('click', function () { var o = toc.classList.toggle('open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { var f = $('a', toc); if (f) f.focus(); } });
+    if (toc) toc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toc.classList.contains('open')) { toc.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); tg.focus(); } });
+    $$('[data-lesson]', toc || document).forEach(function (li) { var s = $('[data-status]', li); if (s) s.textContent = C.statusText(li.getAttribute('data-lesson')); });
+    var dr = $('#ss-drawer-btn'), dp = $('#ss-drawer'); if (dr && dp) dr.addEventListener('click', function () { var o = dp.hidden; dp.hidden = !o; dr.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+
+    /* tabs */
+    var tabs = $$('[role=tab]'), panels = $$('[role=tabpanel]');
+    function show(step, focus) {
+      st.step = step;
+      tabs.forEach(function (t) { var on = t.getAttribute('data-step') === step; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-step') !== step; });
+      if (history.replaceState) history.replaceState(null, '', '#' + step);
+      C.store().last[beltId] = { lesson: lessonId, step: step, at: new Date().toISOString() }; save();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-step')); });
+      t.addEventListener('keydown', function (e) { var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null; if (j === null) return; e.preventDefault(); j = (j + tabs.length) % tabs.length; show(tabs[j].getAttribute('data-step'), true); });
+    });
+    $$('[data-goto]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-goto'), true); window.scrollTo(0, 0); }); });
+
+    /* prediction gate: widget stays hidden until a prediction is chosen */
+    var gate = $('#lab-gate'), predBtn = $('#lab-reveal');
+    $$('input[name=pred]').forEach(function (r) { if (st.pred === r.value) r.checked = true; r.addEventListener('change', function () { st.pred = r.value; save(); }); });
+    if (predBtn) predBtn.addEventListener('click', function () { if (!st.pred) { $('#lab-pred-msg').textContent = 'Pick an answer first. It is not scored.'; return; } $('#lab-pred-msg').textContent = ''; $('#lab-revealed').hidden = false; st.revealed = true; save(); });
+    if (st.revealed && $('#lab-revealed')) $('#lab-revealed').hidden = false;
+    if (st.pred && st.revealed) { /* restored */ }
+
+    /* saved fields */
+    $$('[data-field]').forEach(function (f) {
+      var k = f.getAttribute('data-field'), v = st.f[k];
+      if (f.type === 'checkbox') { f.checked = !!v; f.addEventListener('change', function () { st.f[k] = f.checked; save(); }); }
+      else if (f.type === 'radio') { if (v === f.value) f.checked = true; f.addEventListener('change', function () { st.f[k] = f.value; save(); onField(k); }); }
+      else { if (v !== undefined) f.value = v; f.addEventListener('input', function () { st.f[k] = f.value; save(); onField(k); }); }
+    });
+    function onField() { }
+
+    /* revision history for long text */
+    $$('[data-rev]').forEach(function (box) {
+      var k = box.getAttribute('data-rev'), ta = $('[data-field="' + k + '"]'), list = $('.lab-revlist', box);
+      function paint() {
+        list.innerHTML = ''; var rv = st.rev[k] || [];
+        if (!rv.length) { list.appendChild(el('li', { class: 'ss-empty', text: 'No saved revisions yet.' })); return; }
+        rv.slice().reverse().forEach(function (r, i) {
+          var li = el('li', { class: 'ss-item' }); li.appendChild(el('span', { class: 'ss-it', text: 'Revision ' + (rv.length - i) + ' \u00b7 ' + C.fmt(r.at) + ' \u00b7 ' + r.text.trim().split(/\s+/).filter(Boolean).length + ' words' }));
+          var b = el('button', { type: 'button', class: 'ss-ib', text: 'Restore', 'aria-label': 'Restore revision ' + (rv.length - i) }); b.addEventListener('click', function () { ta.value = r.text; st.f[k] = r.text; save(); C.say('Revision restored into the box.'); });
+          li.appendChild(el('span', { class: 'ss-ctl' }, [b])); list.appendChild(li);
+        });
+      }
+      $('.lab-saverev', box).addEventListener('click', function () { var t = ta.value; if (!t.trim()) { C.say('Nothing to save yet.'); return; } (st.rev[k] = st.rev[k] || []).push({ at: new Date().toISOString(), text: t }); save(); paint(); C.say('Revision saved.'); });
+      var wc = $('.lab-wc', box); if (wc) { var upd = function () { var n = ta.value.trim().split(/\s+/).filter(Boolean).length; wc.textContent = n + ' words'; }; ta.addEventListener('input', upd); upd(); }
+      paint();
+    });
+
+    /* numeric answer check (Yellow lab) */
+    var chk = $('#lab-check-nums');
+    if (chk) chk.addEventListener('click', function () {
+      var ok = 0, n = 0;
+      $$('input[data-answer]').forEach(function (i) {
+        n++; var fb = i.parentNode.querySelector('.lab-nfb'), v = parseFloat(i.value), a = parseFloat(i.getAttribute('data-answer')), tol = parseFloat(i.getAttribute('data-tol') || '0');
+        var good = isFinite(v) && Math.abs(v - a) <= tol; if (good) ok++;
+        fb.textContent = !isFinite(v) ? 'Enter a number.' : good ? 'Correct.' : (i.getAttribute('data-hint') || 'Not quite. Recalculate from the table.'); fb.className = 'lab-nfb ' + (good ? 'ok' : 'no');
+        st.checks[i.getAttribute('data-field')] = good;
+      });
+      $('#lab-nums-sum').textContent = ok + ' of ' + n + ' correct.'; save();
+    });
+
+    /* retrieval check */
+    $$('.ss-q[data-q]').forEach(function (q) {
+      var id = q.getAttribute('data-q'), fb = $('.ss-qfb', q);
+      function paint() { var a = st.retr[id]; if (!a) { fb.textContent = ''; return; } var good = a === q.getAttribute('data-key'), ex = q.querySelector('[data-e="' + a + '"]'); fb.textContent = (good ? 'Correct. ' : 'Not quite. ') + (ex ? ex.textContent : ''); fb.className = 'ss-qfb ' + (good ? 'ok' : 'no'); }
+      $$('input', q).forEach(function (r) { if (st.retr[id] === r.value) r.checked = true; r.addEventListener('change', function () { st.retr[id] = r.value; save(); paint(); }); }); paint();
+    });
+
+    /* inline decision with feedback (kept apart from scored banks) */
+    $$('.lab-decide').forEach(function (q) {
+      var id = q.getAttribute('data-d'), fb = $('.ss-qfb', q), key = q.getAttribute('data-key');
+      function paint() { var a = st.f['d_' + id]; if (!a) { fb.textContent = ''; return; } var ex = q.querySelector('[data-e="' + a + '"]'); fb.textContent = (a === key ? 'Best supported. ' : 'Not the best supported. ') + (ex ? ex.textContent : ''); fb.className = 'ss-qfb ' + (a === key ? 'ok' : 'no'); }
+      $$('input', q).forEach(function (r) { if (st.f['d_' + id] === r.value) r.checked = true; r.addEventListener('change', function () { st.f['d_' + id] = r.value; save(); paint(); }); }); paint();
+    });
+
+    /* lab submit, solution gate, rubric, completion */
+    var sub = $('#lab-submit'), after = $$('[data-after]'), miss = $('#lab-miss');
+    function reveal(on) { after.forEach(function (a) { a.hidden = !on; }); }
+    reveal(!!(R && (R.status === 'submitted' || R.status === 'complete')));
+    if (sub) sub.addEventListener('click', function () {
+      var need = $$('[data-required]').filter(function (f) { var v = st.f[f.getAttribute('data-field')]; return !v || (typeof v === 'string' && v.trim().length < parseInt(f.getAttribute('data-required') || '1', 10)); }).map(function (f) { return f.getAttribute('data-label') || f.getAttribute('data-field'); });
+      if (need.length) { miss.hidden = false; miss.textContent = 'Before you submit, complete: ' + need.join('; ') + '.'; miss.focus(); return; }
+      miss.hidden = true; (st.subs = st.subs || []).push({ at: new Date().toISOString(), version: D.version, f: JSON.parse(JSON.stringify(st.f)) });
+      save({ status: R && R.status === 'complete' ? 'complete' : 'submitted' }); reveal(true); setStatus(); C.say('Submitted. The model response is now visible below.');
+      var t = $('#lab-solution'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); }
+    });
+    function rubricSum() {
+      var sum = 0, max = 0; $$('.lab-rub').forEach(function (g) { var k = g.getAttribute('data-rub'), m = parseInt(g.getAttribute('data-max'), 10); max += m; if (st.rub[k] !== undefined) sum += st.rub[k]; });
+      var o = $('#lab-rub-total'); if (o) o.textContent = 'Self-score: ' + sum + ' of ' + max + ' (separate from any quiz percentage).'; var done = $$('.lab-rub').every(function (g) { return st.rub[g.getAttribute('data-rub')] !== undefined; });
+      return done;
+    }
+    $$('.lab-rub').forEach(function (g) { var k = g.getAttribute('data-rub'); $$('input', g).forEach(function (r) { if (st.rub[k] === parseInt(r.value, 10)) r.checked = true; r.addEventListener('change', function () { st.rub[k] = parseInt(r.value, 10); save(); rubricSum(); }); }); }); rubricSum();
+    var rv = $('#lab-review');
+    if (rv) { if (R && R.status === 'complete') { rv.disabled = true; rv.textContent = 'Feedback reviewed'; } rv.addEventListener('click', function () { save({ status: 'complete', reviewedAt: new Date().toISOString() }); rv.disabled = true; rv.textContent = 'Feedback reviewed'; setStatus(); C.say('Lesson marked complete.'); }); }
+    var ex = $('#lab-export'); if (ex) ex.addEventListener('click', function () {
+      var out = '# Project evidence: ' + (document.querySelector('h1') || {}).textContent + '\n\nSimulated data, fictional manufacturer Prairie Works. Exported ' + C.fmt(new Date().toISOString()) + '. Content version ' + D.version + '.\n\n';
+      $$('[data-export]').forEach(function (f) { out += '## ' + f.getAttribute('data-export') + '\n' + (st.f[f.getAttribute('data-field')] || '(empty)') + '\n\n'; }); C.getOut('lesson-evidence.md', out, 'text/markdown'); });
+    var rs = $('#lab-reset'), rc = $('#lab-reset-confirm');
+    if (rs) { rs.addEventListener('click', function () { rc.hidden = false; $('#lab-reset-yes').focus(); }); $('#lab-reset-no').addEventListener('click', function () { rc.hidden = true; rs.focus(); });
+      $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
+
+    /* ---- widgets ---- */
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio })[W.getAttribute('data-widget')](W);
+
+    function wVariation(w) {
+      var m = $('#v-mean'), s = $('#v-sd'), out = $('#v-out'), svg = $('#v-svg'), L = -2, U = 2;
+      function draw() {
+        var mu = parseFloat(m.value), sd = parseFloat(s.value); $('#v-mean-o').textContent = (1000 + mu).toFixed(1) + ' mm'; $('#v-sd-o').textContent = sd.toFixed(2) + ' mm';
+        var lo = Phi((L - mu) / sd), hi = 1 - Phi((U - mu) / sd), tot = lo + hi;
+        out.textContent = (100 * tot).toFixed(1) + '% of tubes fall outside 998 to 1002 mm.';
+        var W0 = 420, H0 = 170, x = function (v) { return 20 + (v + 4) / 8 * (W0 - 40); }, pts = [], ymax = 0.8;
+        for (var i = 0; i <= 160; i++) { var v = -4 + i * 8 / 160, d = Math.exp(-Math.pow((v - mu) / sd, 2) / 2) / (sd * 2.5066282746), y = H0 - 24 - Math.min(d / ymax, 1) * (H0 - 44); pts.push([x(v), y]); }
+        var path = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'); var base = H0 - 24;
+        function area(a, b) { var q = pts.filter(function (p, i) { var v = -4 + i * 8 / 160; return v >= a && v <= b; }); if (q.length < 2) return ''; return 'M' + q[0][0] + ' ' + base + 'L' + q.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'L' + q[q.length - 1][0] + ' ' + base + 'Z'; }
+        svg.innerHTML = '<rect x="' + x(L) + '" y="8" width="' + (x(U) - x(L)) + '" height="' + (base - 8) + '" fill="rgba(127,192,143,.12)"/><path d="' + area(-4, L) + '" fill="rgba(224,132,107,.55)"/><path d="' + area(U, 4) + '" fill="rgba(224,132,107,.55)"/><path d="' + path + '" fill="none" stroke="#EFEBE4" stroke-width="2"/>' +
+          '<line x1="' + x(L) + '" x2="' + x(L) + '" y1="8" y2="' + base + '" stroke="#7fc08f" stroke-dasharray="4 3"/><line x1="' + x(U) + '" x2="' + x(U) + '" y1="8" y2="' + base + '" stroke="#7fc08f" stroke-dasharray="4 3"/><line x1="20" x2="' + (W0 - 20) + '" y1="' + base + '" y2="' + base + '" stroke="#8A9AA0"/>' +
+          '<text x="' + x(L) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">998</text><text x="' + x(0) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">1000</text><text x="' + x(U) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">1002</text>';
+        svg.setAttribute('aria-label', 'Spread of tube lengths with average ' + (1000 + mu).toFixed(1) + ' mm and standard deviation ' + sd.toFixed(2) + ' mm. ' + (100 * tot).toFixed(1) + ' percent fall outside the tolerance.');
+        st.f.v_mean = m.value; st.f.v_sd = s.value; save();
+      }
+      function Phi(z) { return phi(z); }
+      if (st.f.v_mean) m.value = st.f.v_mean; if (st.f.v_sd) s.value = st.f.v_sd; m.addEventListener('input', draw); s.addEventListener('input', draw);
+      $$('[data-preset]').forEach(function (b) { b.addEventListener('click', function () { var p = b.getAttribute('data-preset').split(','); m.value = p[0]; s.value = p[1]; draw(); C.say(b.textContent + ': ' + out.textContent); }); }); draw();
+    }
+
+    function wInteraction(w) {
+      var data = JSON.parse(w.getAttribute('data-cells')), raw = $('#i-raw'), svg = $('#i-svg');
+      function draw() {
+        var W0 = 420, H0 = 260, x = { day: 120, night: 320 }, y = function (v) { return H0 - 40 - (v - 5) / 12 * (H0 - 70); }, s = '', col = { manual: '#E0C786', auto: '#7FC0D6' };
+        for (var t = 6; t <= 16; t += 2) s += '<line x1="60" x2="380" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#2E2A27"/><text x="50" y="' + (y(t) + 4) + '" text-anchor="end" fill="#9A938B" font-size="11">' + t + '</text>';
+        ['manual', 'auto'].forEach(function (a) {
+          s += '<path d="M' + x.day + ' ' + y(data.mean[a + '-day']) + 'L' + x.night + ' ' + y(data.mean[a + '-night']) + '" stroke="' + col[a] + '" stroke-width="2.5" fill="none"' + (a === 'auto' ? ' stroke-dasharray="7 4"' : '') + '/>';
+          ['day', 'night'].forEach(function (b, j) {
+            if (raw.checked) data.raw[a + '-' + b].forEach(function (v, i) { s += '<circle cx="' + (x[b] + (i - 2.5) * 6 + (a === 'auto' ? 3 : -3)) + '" cy="' + y(v) + '" r="3" fill="' + col[a] + '" fill-opacity=".55"/>'; });
+            s += '<circle cx="' + x[b] + '" cy="' + y(data.mean[a + '-' + b]) + '" r="5.5" fill="' + col[a] + '" stroke="#131110" stroke-width="1.5"/>';
+          });
+        });
+        s += '<text x="' + x.day + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">Day shift</text><text x="' + x.night + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">Night shift</text><text x="14" y="' + (H0 / 2) + '" transform="rotate(-90 14 ' + (H0 / 2) + ')" text-anchor="middle" fill="#C9C5BE" font-size="11">Record preparation time (min)</text>' +
+          '<text x="140" y="' + (y(data.mean['manual-day']) - 10) + '" fill="' + col.manual + '" font-size="12">Manual</text><text x="140" y="' + (y(data.mean['auto-day']) + 20) + '" fill="' + col.auto + '" font-size="12">Automated</text>';
+        svg.innerHTML = s; svg.setAttribute('aria-label', 'Interaction plot of mean record preparation time. Manual entry: ' + data.mean['manual-day'] + ' minutes on days, ' + data.mean['manual-night'] + ' at night. Automated entry: ' + data.mean['auto-day'] + ' on days, ' + data.mean['auto-night'] + ' at night. The lines are not parallel.' + (raw.checked ? ' Individual runs are also shown.' : ''));
+        st.f.i_raw = raw.checked; save();
+      }
+      raw.checked = !!st.f.i_raw; raw.addEventListener('change', draw); draw();
+    }
+
+    function wPortfolio(w) {
+      var P = JSON.parse(w.getAttribute('data-proj')), cap = $('#p-cap'), man = $('#p-man'), boxes = $$('input[name=p-sel]'), sum = $('#p-sum'), tb = $('#p-table');
+      function plans() { var keys = Object.keys(P).sort(), out = [], capv = parseInt(cap.value, 10) || 0, mand = man.value; for (var m = 0; m < Math.pow(2, keys.length); m++) { var sel = keys.filter(function (k, i) { return m >> i & 1; }), h = 0, b = 0; sel.forEach(function (k) { h += P[k][0]; b += P[k][1]; }); out.push({ sel: sel, h: h, b: b, fits: h <= capv && (!mand || sel.indexOf(mand) >= 0) }); } return out; }
+      function draw() {
+        var capv = parseInt(cap.value, 10) || 0, sel = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }), h = 0, b2 = 0; sel.forEach(function (k) { h += P[k][0]; b2 += P[k][1]; });
+        var mand = man.value, ok = h <= capv && (!mand || sel.indexOf(mand) >= 0);
+        sum.textContent = 'Your selection: ' + (sel.join(' + ') || 'nothing') + '. ' + h + ' of ' + capv + ' hours, ' + money(b2) + ' expected annual net benefit. ' + (ok ? 'Feasible.' : (h > capv ? 'Over capacity by ' + (h - capv) + ' hours.' : 'Missing the mandatory project ' + mand + '.'));
+        var best = Math.max.apply(null, plans().filter(function (p) { return p.fits; }).map(function (p) { return p.b; }));
+        tb.innerHTML = ''; plans().sort(function (a, b) { return b.b - a.b; }).forEach(function (p) { var tr = el('tr', { class: p.fits && p.b === best ? 'best' : '' }, [el('th', { scope: 'row', text: p.sel.join(' + ') || 'None' }), el('td', { text: String(p.h) }), el('td', { text: money(p.b) }), el('td', { text: p.fits ? (p.b === best ? 'Feasible, best' : 'Feasible') : 'Not feasible' })]); tb.appendChild(tr); });
+        st.f.p_cap = cap.value; st.f.p_man = man.value; st.f.p_sel = sel.join(','); save();
+      }
+      if (st.f.p_cap) cap.value = st.f.p_cap; if (st.f.p_man) man.value = st.f.p_man; (st.f.p_sel || '').split(',').forEach(function (k) { boxes.forEach(function (b) { if (b.value === k) b.checked = true; }); });
+      [cap, man].forEach(function (x) { x.addEventListener('input', draw); x.addEventListener('change', draw); }); boxes.forEach(function (b) { b.addEventListener('change', draw); }); draw();
+    }
+
+    C.saveBanner(); setStatus(); var hs = (location.hash || '').slice(1); show(['learn', 'example', 'try', 'check'].indexOf(hs) >= 0 ? hs : (st.step || 'learn'));
+  });
+})();
