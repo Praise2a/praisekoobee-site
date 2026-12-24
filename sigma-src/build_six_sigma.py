@@ -411,4 +411,11 @@ def build_yellow_extras():
     shipments.write_csv(os.path.join(OUT, 'yellow-belt', 'data', 'prairie-works-shipments.csv'))
     shipments.check_sheet_template(os.path.join(OUT, 'yellow-belt', 'data', 'check-sheet-template.csv'))
 build_yellow_extras()
+import green_course, courses as _C
+_gsec = {(d, c): t for d, secs in _C.GREEN_SECTIONS.items() for (c, t, _s) in secs}
+for _les in green_course.ALL:
+    _ = green_course.lessons()
+    _m = yc_base.render(dict(_les, eyebrow='Green Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _gsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
+    build_lesson2('green', _les['id'], _m)
 print('built', OUT)

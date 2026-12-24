@@ -49,15 +49,15 @@ EXPECTED = {'yellow': [62, 44, 47, 53, 44], 'green': [28, 50, 50, 45, 40, 37], '
 for b in BELTS: assert b['alloc'] == EXPECTED[b['id']], b['id']   # matches the brief's proposed allocation
 
 # Green Belt topic outline: handbook chapter titles only. Code shown only where seen in the book (III.A).
-GREEN_SECTIONS = {
- 'I':  [(None, 'Six Sigma and Organizational Goals', 'Handbook chapter 1'), (None, 'Lean Principles in the Organization', 'Handbook chapter 2'), (None, 'Design for Six Sigma (DFSS) Methodologies', 'Handbook chapter 3')],
- 'II': [(None, 'Project Identification', 'Handbook chapter 4'), (None, 'Voice of the Customer (VOC)', 'Handbook chapter 5'), (None, 'Project Management Basics', 'Handbook chapter 6'),
-        (None, 'Management and Planning Tools', 'Handbook chapter 7'), (None, 'Business Results for Projects', 'Handbook chapter 8'), (None, 'Team Dynamics and Performance', 'Handbook chapter 9')],
- 'III': [('A', 'Process Analysis and Documentation', 'Handbook chapter 10, printed pages 168 to 181'), (None, 'Probability and Statistics', 'Handbook chapter 11'), (None, 'Statistical Distributions', 'Handbook chapter 12'),
-         (None, 'Collecting and Summarizing Data', 'Handbook chapter 13'), (None, 'Measurement System Analysis', 'Handbook chapter 14'), (None, 'Process and Performance Capability', 'Handbook chapter 15')],
- 'IV': [(None, 'Exploratory Data Analysis', 'Handbook chapter 16'), (None, 'Hypothesis Testing', 'Handbook chapter 17'), (None, 'Additional Analysis Methods', 'Handbook chapter 18')],
- 'V':  [(None, 'Design of Experiments (DOE)', 'Handbook chapter 19'), (None, 'Implementation Planning', 'Handbook chapter 20'), (None, 'Lean Tools', 'Handbook chapter 21')],
- 'VI': [(None, 'Statistical Process Control (SPC)', 'Handbook chapter 22'), (None, 'Sustain Improvements', 'Handbook chapter 23'), (None, 'Total Productive Maintenance', 'Handbook chapter 24')],
+GREEN_SECTIONS = {   # codes confirmed against the public ASQ CSSGB insert (2026-12-24); chapter numbers from the handbook contents pages
+ 'I':  [('A', 'Six Sigma and Organizational Goals', 'Handbook chapter 1'), ('B', 'Lean Principles in the Organization', 'Handbook chapter 2'), ('C', 'Design for Six Sigma (DFSS) Methodologies', 'Handbook chapter 3')],
+ 'II': [('A', 'Project Identification', 'Handbook chapter 4'), ('B', 'Voice of the Customer (VOC)', 'Handbook chapter 5'), ('C', 'Project Management Basics', 'Handbook chapter 6'),
+        ('D', 'Management and Planning Tools', 'Handbook chapter 7'), ('E', 'Business Results for Projects', 'Handbook chapter 8'), ('F', 'Team Dynamics and Performance', 'Handbook chapter 9')],
+ 'III': [('A', 'Process Analysis and Documentation', 'Handbook chapter 10, printed pages 168 to 181'), ('B', 'Probability and Statistics', 'Handbook chapter 11'), ('C', 'Statistical Distributions', 'Handbook chapter 12'),
+         ('D', 'Collecting and Summarizing Data', 'Handbook chapter 13'), ('E', 'Measurement System Analysis (MSA)', 'Handbook chapter 14'), ('F', 'Process and Performance Capability', 'Handbook chapter 15')],
+ 'IV': [('A', 'Exploratory Data Analysis', 'Handbook chapter 16'), ('B', 'Hypothesis Testing', 'Handbook chapter 17'), ('C', 'Additional Analysis Methods', 'Handbook chapter 18')],
+ 'V':  [('A', 'Design of Experiments (DoE)', 'Handbook chapter 19'), ('B', 'Implementation Planning', 'Handbook chapter 20'), ('C', 'Lean Tools', 'Handbook chapter 21')],
+ 'VI': [('A', 'Statistical Process Control (SPC)', 'Handbook chapter 22'), ('B', 'Sustain Improvements', 'Handbook chapter 23'), ('C', 'Lean Tools for Process Control', 'Handbook chapter 24 (total productive maintenance and visual factory)')],
 }
 # Sections for belts other than Green: only where a model lesson sits. Everything else is 'in preparation'.
 OTHER_SECTIONS = {
@@ -75,7 +75,8 @@ LESSONS = {   # section key -> list of written lessons
  ('green', 'III', 'A'): [dict(id=LESSON_ID, slug='map-the-release-process', title='Map the release process', level='Create', minutes=40,
       summary='Draw the route an urgent order really took, compare it with the written procedure, and propose a decision point.')],
 }
-import yellow_course as _YC
+import yellow_course as _YC, green_course as _GC
+for _k, _v in _GC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _k, _v in _YC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _rom, _secs in _YC.sections().items(): OTHER_SECTIONS[('yellow', _rom)] = _secs
 def section_slug(title):
