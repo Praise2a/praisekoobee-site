@@ -31,7 +31,7 @@ HUB = [
         ('Articles and Publications', '/learning-hub/articles/', 'Writing and published work'),
     ]),
     ('Practice', [
-        ('Lean Games', '/lean-games/', 'Six 3D games to play against a clock'),
+        ('Lean Games', '/lean-games/', 'Eight 3D games to play against a clock'),
         ('Interactive Simulations', '/learning-hub/#simulations', 'Simulators inside the courses and games'),
         ('Templates and Tools', '/library/templates/', 'Audit and A3 templates, free to download'),
     ]),
@@ -40,7 +40,7 @@ HUB = [
         ('Questions and Answers', '/library/qa/', 'Short answers to common questions'),
     ]),
     ('Newsletter', [
-        ('The Operating Brief', '/#brief', 'Notes on operational excellence in heavy industry'),
+        ('The Operating Brief', '/#brief', 'Notes on operational excellence'),
     ]),
 ]
 
