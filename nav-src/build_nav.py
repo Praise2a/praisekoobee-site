@@ -96,6 +96,7 @@ def nav_html():
     cols = col([col1]) + col([col2]) + col(col3)
     return f'''<!-- pk-nav:start -->
 <link rel="stylesheet" href="/nav.css">
+<a class="skip-link" href="#main">Skip to main content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
@@ -132,7 +133,7 @@ def nav_html():
 def footer_html():
     cols = ''
     for h, ls in FOOTER:
-        cols += '<div><h4>%s</h4><ul>%s</ul></div>' % (e(h), ''.join(
+        cols += '<div><p class="fh">%s</p><ul>%s</ul></div>' % (e(h), ''.join(
             '<li><a href="%s"%s>%s</a></li>' % (a, ' data-contact' if a == '/#contact' else '', e(l)) for l, a in ls))
     return f'''<!-- pk-footer:start -->
 <footer>
@@ -201,6 +202,11 @@ def process(path):
         k = s.find('<div class="menu"', j)
         end = balanced_div_end(s, k) if k >= 0 else j
         s = s[:i] + nav_html() + s[end:]
+    # main landmark for pages that have none
+    if '<main' not in s and '<!-- pk-nav:end -->' in s and '<!-- pk-footer:start -->' in s:
+        a = s.index('<!-- pk-nav:end -->') + len('<!-- pk-nav:end -->'); b = s.index('<!-- pk-footer:start -->')
+        if a < b:
+            s = s[:a] + '\n<main id="main">' + s[a:b].rstrip() + '\n</main>\n' + s[b:]
     # footer
     if '<!-- pk-footer:start -->' in s:
         s = re.sub(r'<!-- pk-footer:start -->.*?<!-- pk-footer:end -->', lambda m: footer_html(), s, count=1, flags=re.S)

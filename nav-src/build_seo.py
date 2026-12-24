@@ -144,6 +144,18 @@ def process(p):
         extra += ld({'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + '/about/', 'mainEntity': {
             '@type': 'Person', 'name': 'Praise Koobee', 'jobTitle': 'Operational Excellence Leader',
             'address': {'@type': 'PostalAddress', 'addressLocality': 'Regina', 'addressRegion': 'SK', 'addressCountry': 'CA'}}})
+    m = re.match(r'^/lean-sensei/([a-z0-9-]+)/$', u)
+    if m and not redirect:
+        dm = re.search(r'<meta name="description" content="(.*?)">', s, re.S)
+        extra += ld({'@context': 'https://schema.org', '@type': 'Course', 'name': h1_text(s) or LABELS.get(m.group(1), m.group(1)),
+                     'description': html.unescape(dm.group(1)) if dm else '', 'url': SITE + u,
+                     'provider': {'@type': 'Person', 'name': 'Praise Koobee', 'url': SITE + '/about/'}, 'inLanguage': 'en-CA'})
+    if u == '/library/qa/':
+        qs = re.findall(r'<summary>(.*?)</summary><div class="qa-a">(.*?)</div></details>', s, re.S)
+        txt = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', x))).strip()
+        if qs:
+            extra += ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+                {'@type': 'Question', 'name': txt(q), 'acceptedAnswer': {'@type': 'Answer', 'text': txt(a)}} for q, a in qs]})
     if extra: s = s.replace('</head>', extra + '</head>', 1)
     if s != o:
         open(p, 'w', encoding='utf-8').write(s); return True

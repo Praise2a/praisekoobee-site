@@ -306,3 +306,7 @@ body.locked{overflow:hidden}
 .hx-path ol{margin:0;padding-left:1.3em;color:var(--t3);font-size:.93rem;line-height:1.5}.hx-path li{margin:0 0 6px}.hx-path li::marker{color:var(--accent)}
 .hx-path a{color:var(--paper)}.hx-path a:hover{color:var(--accent)}
 @media (max-width:900px){.hx-paths{grid-template-columns:1fr}.hx-path,.hx-path:nth-child(3n+2),.hx-path:nth-child(3n){padding:20px 0;border-left:0}.hx-list{grid-template-columns:1fr}}
+
+/* links inside running text must not rely on colour alone */
+.pg-crumb a,.pg p a:not(.btn),.pk-brieftie a,.adv-more a,.hx-path a{text-decoration:underline;text-underline-offset:3px}
+.pg-crumb a{color:var(--t2)}

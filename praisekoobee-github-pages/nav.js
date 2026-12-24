@@ -5,6 +5,10 @@
   if (!nav) return;
   var path = location.pathname.replace(/index\.html$/, '');
 
+  /* Skip link target: give the page's main landmark the id the link points to. */
+  var mn = document.querySelector('main');
+  if (mn && !document.getElementById('main')) mn.id = 'main';
+
   /* Mark the section the visitor is in. */
   var SECTIONS = [
     ['method', /^\/frameworks\//],
