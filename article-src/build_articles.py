@@ -93,6 +93,7 @@ CSS = r'''/* Article pages under /learning-hub/articles/. Uses the site variable
 .ar-gap .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 .ar-gap p{margin:0 0 .6em;color:var(--t2)}
 .ar-gap p:last-child{margin-bottom:0}
+.ar-tbl{overflow-x:auto;margin:26px 0}.ar-tbl table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}.ar-tbl th,.ar-tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;color:var(--t2)}.ar-tbl th{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--t4);font-weight:600}
 .ar-ill{margin:28px 0;padding:18px 22px;background:var(--panel);border-left:2px solid var(--steel);font-size:.97rem}
 .ar-ill .tag{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t4);font-weight:600;margin-bottom:8px}
 .ar-ill p{margin:0 0 .6em;color:var(--t2)}
