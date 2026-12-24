@@ -160,15 +160,19 @@ function runCalc(k){
 /* ---------- connections graph ---------- */
 function graph(id,big){
   var o=(OUT[id]||[]),i=(IN[id]||[]); if(!o.length&&!i.length)return '<p class="km-small">No connections recorded for this metric yet.</p>';
-  var W=big?860:640,rows=Math.max(o.length,i.length,1),RH=big?46:40,H=Math.max(150,rows*RH+40),cx=W/2,cy=H/2;
-  function node(x,y,eid,anchor){var t=K[eid].ab||K[eid].n;if(t.length>26)t=t.slice(0,24)+'\u2026';return '<a href="#/'+(big?'connections':'kpi')+'/'+eid+'"><g class="km-node"><rect x="'+(anchor==='end'?x-190:x)+'" y="'+(y-15)+'" width="190" height="30" rx="4"/><text x="'+(anchor==='end'?x-10:x+10)+'" y="'+(y+5)+'" text-anchor="'+(anchor==='end'?'end':'start')+'">'+esc(t)+'</text><title>'+esc(K[eid].n)+'</title></g></a>'}
-  var s='<svg class="km-graph" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Connections for '+esc(K[id].n)+'">';
-  function y(n,len){return len===1?cy:20+n*((H-40)/(len-1))+0}
-  i.forEach(function(e,n){var yy=y(n,i.length);s+='<path class="km-e km-'+e.k+'" d="M'+(200)+','+yy+' C'+(cx-120)+','+yy+' '+(cx-140)+','+cy+' '+(cx-100)+','+cy+'"/><text class="km-sign" x="'+(212)+'" y="'+(yy-6)+'">'+(e.s==='+'?'+':'\u2212')+'</text>'+node(10,yy,e.a,'start')});
-  o.forEach(function(e,n){var yy=y(n,o.length);s+='<path class="km-e km-'+e.k+'" d="M'+(cx+100)+','+cy+' C'+(cx+140)+','+cy+' '+(cx+120)+','+yy+' '+(W-200)+','+yy+'"/><text class="km-sign" x="'+(W-214)+'" y="'+(yy-6)+'" text-anchor="end">'+(e.s==='+'?'+':'\u2212')+'</text>'+node(W-10,yy,e.b,'end')});
-  var c=K[id].ab||K[id].n; if(c.length>22)c=c.slice(0,20)+'\u2026';
-  s+='<g class="km-center"><rect x="'+(cx-100)+'" y="'+(cy-20)+'" width="200" height="40" rx="6"/><text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle">'+esc(c)+'</text></g></svg>';
-  s+='<p class="km-legend"><span><i class="km-math"></i>Mathematical: part of the formula</span><span><i class="km-corr"></i>Operational correlation: tends to move together</span><span><i class="km-cause"></i>Potential cause: a plausible mechanism, to be tested</span><span>+ moves the same way, \u2212 moves the opposite way. Left: what drives it. Right: what it drives.</span></p>';
+  var SHORT={math:'Formula',corr:'Moves with it',cause:'Possible cause'};
+  function node(e,other,side){var k=K[other];
+    return '<a class="km-net-n km-net-'+e.k+'" href="#/'+(big?'connections':'kpi')+'/'+other+'" title="'+esc(e.n)+'">'+
+      '<span class="km-net-s" aria-label="'+(e.s==='+'?'moves the same way':'moves the opposite way')+'">'+(e.s==='+'?'+':'\u2212')+'</span>'+
+      '<span class="km-net-t">'+esc(k.n)+(k.ab?' <small>'+esc(k.ab)+'</small>':'')+'</span>'+
+      '<span class="km-net-k">'+SHORT[e.k]+'</span></a>'}
+  function col(list,side,head){return '<div class="km-net-col km-net-'+side+'"><p class="km-net-h">'+head+'</p>'+
+    (list.length?'<div class="km-net-list'+(list.length>1?' km-net-many':'')+'">'+list.map(function(e){return node(e,side==='in'?e.a:e.b,side)}).join('')+'</div>':'<p class="km-net-none">None recorded</p>')+'</div>'}
+  var c=K[id];
+  var s='<div class="km-net" role="group" aria-label="Connections for '+esc(c.n)+'">'+col(i,'in','What drives it')+
+    '<div class="km-net-mid"><div class="km-net-c'+(i.length>1?' km-net-li':'')+(o.length>1?' km-net-lo':'')+'"><span>'+esc(c.n)+'</span>'+(c.ab?'<small>'+esc(c.ab)+'</small>':'')+'</div></div>'+
+    col(o,'out','What it drives')+'</div>';
+  s+='<p class="km-legend"><span><i class="km-math"></i>Formula: part of the calculation</span><span><i class="km-corr"></i>Moves with it: an operational correlation</span><span><i class="km-cause"></i>Possible cause: a mechanism to test</span><span>+ moves the same way, \u2212 moves the opposite way.</span></p>';
   return s;
 }
 function connText(id){var o=OUT[id]||[],i=IN[id]||[],h='';
