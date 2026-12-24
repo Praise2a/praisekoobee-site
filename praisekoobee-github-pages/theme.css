@@ -179,3 +179,11 @@
 /* Active tab labels on the light page */
 :root:root[data-theme="light"] .jk-tabs .jk-tab.on{color:#29241F;border-color:#74551F}
 :root:root[data-theme="light"] .gl-az button[aria-pressed="true"]:hover:not(:disabled){background:#74551F;border-color:#74551F;color:#FFFCF7}
+/* Contrast fixes (audit 2026-12-24): dark game panels and figures on the light theme */
+:root[data-theme="light"] .lf-panel .lf-btn.pri,:root[data-theme="light"] .hj-tp .lf-btn.pri,:root[data-theme="light"] .hj-app .lf-btn.pri{color:#17130d}
+:root:root[data-theme="light"] label.hj-f,:root:root[data-theme="light"] .hj-head label{color:#d8d2c8}
+:root[data-theme="light"] .cs-mg i{color:#F5F1EA}
+:root[data-theme="light"] .dq [fill="#C46A5E"]{fill:#9A3F33}
+:root[data-theme="light"] .dq [fill="#5E8FC8"]{fill:#2F5F96}
+:root[data-theme="light"] .dq [fill="#76A66A"]{fill:#3F6B33}
+:root[data-theme="light"] .dq [fill="#8A837B"]{fill:#5F584F}
