@@ -61,20 +61,23 @@ GREEN_SECTIONS = {
 }
 # Sections for belts other than Green: only where a model lesson sits. Everything else is 'in preparation'.
 OTHER_SECTIONS = {
- ('yellow', 'I'): [('A', 'Reducing variation', 'Yellow Belt handbook Part I chapter 1, "Purpose of Six Sigma: Reducing Variation", printed page 2. The letter code A comes from the course brief and is not yet confirmed in the book.')],
- ('black', 'VII'): [(None, 'Experiments and interactions', 'Handbook chapter not yet verified (the Black Belt handbook is a scan and only its copyright page has been read).')],
- ('master', 'III'): [(None, 'Portfolio planning', 'Handbook location not verified. The supplied Master Black Belt handbook is the 2012 edition and is organised differently from the 2018 inserts.')],
+ # yellow: generated from yellow_course.py below
+ ('black', 'VII'): [('A', 'Design of experiments', 'Section code and subtopics (A.2 design principles including replication and interaction, A.6 full factorial) as printed in the public ASQ CSSBB insert. Black Belt handbook chapter not yet located.')],
+ ('master', 'III'): [('B', 'Project portfolio infrastructure and management', 'Section code and subtopics (B.4 prioritization, B.8 supply and demand management; C.1 budgets) as printed in the public ASQ CMBB insert. The supplied handbook is the 2012 edition, so no chapter is cited.')],
 }
 LESSONS = {   # section key -> list of written lessons
  ('yellow', 'I', 'A'): [dict(id='yellow.i-a.variation-customer', slug='variation-and-the-customer', title='Variation and the customer', level='Understand', minutes=35, kind='lab',
       summary='Explain, with a number, how less spread helps a customer, and tell spread from average.')],
- ('black', 'VII', None): [dict(id='black.vii.interaction', slug='when-an-average-hides-a-risk', title='When an average hides a rollout risk', level='Evaluate', minutes=55, kind='lab',
+ ('black', 'VII', 'A'): [dict(id='black.vii.interaction', slug='when-an-average-hides-a-risk', title='When an average hides a rollout risk', level='Evaluate', minutes=55, kind='lab',
       summary='Read an interaction plot, test a rollout claim against replicated data, and write a defensible recommendation.')],
- ('master', 'III', None): [dict(id='master.iii.pb3-portfolio', slug='portfolio-under-a-capacity-limit', title='Portfolio under a capacity limit', level='Evaluate', minutes=90, kind='lab',
+ ('master', 'III', 'B'): [dict(id='master.iii.pb3-portfolio', slug='portfolio-under-a-capacity-limit', title='Portfolio under a capacity limit', level='Evaluate', minutes=90, kind='lab',
       summary='Performance lab PB-3: choose a portfolio, defend it to a steering committee and revise the plan.')],
  ('green', 'III', 'A'): [dict(id=LESSON_ID, slug='map-the-release-process', title='Map the release process', level='Create', minutes=40,
       summary='Draw the route an urgent order really took, compare it with the written procedure, and propose a decision point.')],
 }
+import yellow_course as _YC
+for _k, _v in _YC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
+for _rom, _secs in _YC.sections().items(): OTHER_SECTIONS[('yellow', _rom)] = _secs
 def section_slug(title):
     import re
     return re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')

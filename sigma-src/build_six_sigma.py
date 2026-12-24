@@ -330,9 +330,9 @@ def build_lesson2(bid, lid, mod):
         toc += '</li>'
     toc += '</ol>'
     drawer = ('<aside id="ss-drawer" class="ss-drawer" hidden aria-label="Glossary and data"><h2 style="font-size:1.2rem">Glossary and data</h2>'
-              '<dl><dt><b>Variation</b></dt><dd>Differences from one item or event to the next.</dd><dt><b>Standard deviation</b></dt><dd>A typical distance from the average, in the same units.</dd>'
+              + (mod.get('terms_html') or '<dl><dt><b>Variation</b></dt><dd>Differences from one item or event to the next.</dd><dt><b>Standard deviation</b></dt><dd>A typical distance from the average, in the same units.</dd>'
               '<dt><b>Interaction</b></dt><dd>When the effect of one factor depends on the level of another.</dd><dt><b>Experimental unit</b></dt><dd>The thing that was assigned a treatment and repeated.</dd>'
-              '<dt><b>Capacity constraint</b></dt><dd>A limit on a resource that applies to the whole set of projects.</dd></dl><p>See the <a href="/library/glossary/">site glossary</a> for more terms.</p></aside>')
+              '<dt><b>Capacity constraint</b></dt><dd>A limit on a resource that applies to the whole set of projects.</dd></dl>') + '<p>See the <a href="/library/glossary/">site glossary</a> for more terms.</p></aside>')
     tabs = ('<div role="tablist" aria-label="Lesson steps" class="ss-tablist"><button role="tab" id="t-learn" data-step="learn" aria-controls="p-learn">Learn</button><button role="tab" id="t-example" data-step="example" aria-controls="p-example">Worked example</button>'
             '<button role="tab" id="t-try" data-step="try" aria-controls="p-try">%s</button><button role="tab" id="t-check" data-step="check" aria-controls="p-check">Check</button></div>') % ('Performance lab' if bid == 'master' else 'Try it')
     main = ('''<div class="wrap" style="--bc:%s;padding-top:34px">
@@ -366,4 +366,11 @@ for b in C.BELTS: build_overview(b); build_practice(b)
 build_lesson()
 import lessons2
 for bid,lid,fn in (('yellow','yellow.i-a.variation-customer',lessons2.yellow),('black','black.vii.interaction',lessons2.black),('master','master.iii.pb3-portfolio',lessons2.master)): build_lesson2(bid,lid,fn())
+import yc_base, yellow_course
+_secname = {k: v[2] for k, v in yellow_course.CH.items()}
+for _les in yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS:
+    _ = yellow_course.lessons()   # assigns ids
+    _m = yc_base.render(dict(_les, eyebrow='Yellow Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _secname[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
+    build_lesson2('yellow', _les['id'], _m)
 print('built', OUT)
