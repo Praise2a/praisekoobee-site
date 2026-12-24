@@ -18,7 +18,7 @@ a('Apply', 'medium', 'Special cause recognition', 'A control chart of daily lead
   'One extreme point suggests a special cause, which can be traced to a specific event.', ['Changing the whole process for one day adds variation.', 'Averaging it away hides the cause.', 'There is no evidence yet that training is the cause.'])
 a('Understand', 'easy', 'Voice of the customer', 'Which statement is a customer requirement, as opposed to a process measure?',
   '\u201cI need my order delivered by Friday.\u201d', ['Machine uptime is 92 percent.', 'The picking step takes 14 minutes.', 'Rework is 3 percent of units.'],
-  'It is stated from the customer\u2019s side in terms of what they need.', ['Uptime is internal.', 'A step time is internal.', 'Rework is internal, though it may affect the customer.'])
+  'It is stated from the customer\u2019s side in terms of what they need.', ['Uptime is an internal measure, not a customer requirement.', 'A step time is internal.', 'Rework is internal, though it may affect the customer.'])
 a('Apply', 'medium', 'Tolerance and customer need', 'A part has to measure 50 mm \u00b1 0.2 mm. Which reading is outside what the customer accepts?',
   '50.3 mm', ['49.9 mm', '50.2 mm', '49.8 mm'], 'The upper limit is 50.2, so 50.3 is outside.', ['49.9 is inside 49.8 to 50.2.', '50.2 is exactly on the upper limit and is accepted.', '49.8 is exactly on the lower limit and is accepted.'],
   calc='50 \u00b1 0.2 = 49.8 to 50.2')
@@ -30,14 +30,14 @@ a('Understand', 'easy', 'Eight wastes', 'A nurse walks to a supply room at the f
   'Motion', ['Transportation', 'Overprocessing', 'Inventory'], 'Unneeded movement of people is motion.', ['Transportation is the movement of product or material.', 'Overprocessing is doing more to the work than needed.', 'Inventory is excess stock, not walking.'])
 a('Understand', 'medium', 'Value-added', 'Which step is value-added from the customer\u2019s point of view?',
   'Welding the bracket to the frame', ['Moving the frame to the weld cell', 'Counting frames in the buffer', 'Checking a form that nobody uses'],
-  'The customer pays for a change that makes the product what they want.', ['Moving adds no change in form.', 'Counting adds none.', 'A step nobody needs adds cost only.'])
+  'The customer pays for a change that makes the product what they want.', ['Moving adds no change in form.', 'Counting stock changes nothing the customer values.', 'A step nobody needs adds cost only.'])
 a('Apply', 'medium', 'Lead time', 'A job takes 12 minutes of touch time but spends 4 hours 12 minutes in the process in total. What share of the time is touch time?',
   '4.8 percent', ['12 percent', '0.2 percent', '28.6 percent'], '12 / 252 = 0.0476, about 4.8 percent.', ['12 / 100 is not the right comparison.', 'That divides 12 by 5,040 minutes; the total is 252.', 'This divides by 42 minutes, which is not the total.'],
   calc='252 minutes total; 12/252 = 0.0476')
 a('Understand', 'easy', '5S', 'In a 5S programme, which step comes first?',
-  'Sort: remove what is not needed', ['Shine: clean everything', 'Standardize', 'Sustain'], 'Sorting removes clutter before anything is arranged.', ['Shining comes after the area is set in order.', 'Standardizing comes after the first three.', 'Sustaining is last.'])
+  'Sort: remove what is not needed', ['Shine: clean everything', 'Standardize', 'Sustain'], 'Sorting removes clutter before anything is arranged.', ['Shining comes after the area is set in order.', 'Standardizing comes after the first three.', 'Sustaining is the last of the five steps.'])
 a('Understand', 'medium', 'Pull and flow', 'In a pull system, work is started:',
-  'When a downstream step signals it needs more', ['As soon as material arrives', 'According to the forecast only', 'Whenever a machine is idle'], 'Pull ties production to actual consumption.', ['That describes push.', 'A forecast alone is push.', 'Idle capacity does not mean demand exists.'])
+  'When a downstream step signals it needs more', ['As soon as material arrives', 'According to the forecast only', 'Whenever a machine is idle'], 'Pull ties production to actual consumption.', ['That describes a push system, where work is started whether or not it is needed.', 'A forecast alone is push.', 'Idle capacity does not mean demand exists.'])
 
 # --- I.C roles
 a('Understand', 'easy', 'Sponsor role', 'Which person usually removes organizational barriers and approves resources for an improvement project?',
@@ -73,13 +73,13 @@ a('Apply', 'medium', 'Choose a quality tool', 'A team wants to check whether the
 a('Understand', 'easy', 'Check sheet', 'What is the main purpose of a check sheet?',
   'To record data in a simple standard form while the work is done', ['To forecast demand', 'To assign blame', 'To replace a control chart'], 'It makes data collection simple and consistent.', ['Forecasting is a different activity.', 'The aim is data, not blame.', 'It does not monitor stability the way a control chart does.'])
 a('Apply', 'medium', 'DPU', 'A batch of 400 units has 52 defects in total. What is the defects per unit (DPU)?',
-  '0.13', ['7.7', '0.52', '1.3'], '52 / 400 = 0.13.', ['That divides units by defects.', '52 / 100 is not the right denominator.', 'This is ten times too large.'], calc='52/400')
+  '0.13', ['7.7', '0.52', '1.3'], 'DPU = defects divided by units = 52 / 400 = 0.13.', ['That divides units by defects.', '52 / 100 is not the right denominator.', 'This is ten times too large.'], calc='52/400')
 a('Apply', 'medium', 'Defects vs defective', 'In 200 shipments, 12 have at least one defect and 15 defects are found in total. What is the percentage of defective shipments?',
   '6 percent', ['7.5 percent', '12 percent', '15 percent'], '12 / 200 = 6 percent: it counts shipments with any defect.', ['That divides total defects by shipments.', 'This is the count, not the percentage.', 'This is the defect count.'], calc='12/200', concept='defects versus defective units')
 a('Apply', 'medium', 'DPMO', 'A form has 8 opportunities for error. In 500 forms, 60 errors are found. What is the DPMO?',
   '15,000', ['12,000', '120,000', '7,500'], '60 / (500 \u00d7 8) \u00d7 1,000,000 = 15,000.', ['This divides by 10 opportunities.', 'This forgets the opportunities.', 'This divides by 16 opportunities.'], calc='60/(500*8)*1e6')
 a('Apply', 'medium', 'First-pass yield', 'Of 250 units entering a step, 230 pass without rework. What is the first-pass yield?',
-  '92 percent', ['8 percent', '20 percent', '230 percent'], '230 / 250 = 0.92.', ['That is the failure rate.', 'That is the count of units that did not pass.', 'A yield cannot exceed 100 percent.'], calc='230/250')
+  '92 percent', ['8 percent', '20 percent', '230 percent'], 'First-pass yield = units passing / units entering = 230 / 250 = 0.92.', ['That is the failure rate.', 'That is the count of units that did not pass.', 'A yield cannot exceed 100 percent.'], calc='230/250')
 a('Apply', 'hard', 'Rolled throughput yield', 'Three steps have first-pass yields of 98, 95 and 90 percent. What is the rolled throughput yield?',
   'About 83.8 percent', ['About 94.3 percent', 'About 98 percent', 'About 90 percent'], 'The product 0.98 \u00d7 0.95 \u00d7 0.90 is about 0.838.', ['That is the simple average, which overstates the yield.', 'This is the best step alone.', 'This is the worst step alone.'], calc='.98*.95*.90')
 a('Understand', 'medium', 'Sigma level', 'As the sigma level of a process rises, the number of defects per million opportunities:',
@@ -89,11 +89,11 @@ a('Understand', 'medium', 'Cost of poor quality', 'Rework and scrap found before
 a('Understand', 'medium', 'Cost of poor quality', 'Inspecting finished goods before shipping is an example of:',
   'Appraisal cost', ['Prevention cost', 'Internal failure cost', 'External failure cost'], 'Inspection looks for defects, so it is appraisal.', ['Prevention avoids defects before they occur.', 'Failure costs arise from defects found.', 'External failure occurs after delivery.'])
 a('Apply', 'medium', 'Cost of poor quality', 'A warranty claim returns a faulty unit and the company pays for a replacement. Which cost category?',
-  'External failure', ['Internal failure', 'Appraisal', 'Prevention'], 'The customer found it after delivery.', ['Internal failure is found before delivery.', 'Appraisal is looking for defects.', 'Prevention avoids them.'])
+  'External failure', ['Internal failure', 'Appraisal', 'Prevention'], 'The customer found it after delivery.', ['Internal failure is found before delivery.', 'Appraisal is looking for defects.', 'Prevention is spent to stop defects before they occur.'])
 a('Understand', 'medium', 'DMAIC', 'In DMAIC, the phase in which a team confirms that the improvement is holding is:',
   'Control', ['Define', 'Measure', 'Analyze'], 'The control phase keeps and checks the gain.', ['Define sets the problem and scope.', 'Measure establishes the baseline.', 'Analyze finds the causes.'])
 a('Understand', 'easy', 'DMAIC', 'Writing the problem statement and agreeing the scope happens in which DMAIC phase?',
-  'Define', ['Improve', 'Control', 'Analyze'], 'Defining the problem and scope is the first phase.', ['Improve applies solutions.', 'Control sustains the gain.', 'Analyze finds causes.'])
+  'Define', ['Improve', 'Control', 'Analyze'], 'Defining the problem and scope is the first phase.', ['Improve applies solutions.', 'Control sustains the gain.', 'Analyze is the phase that finds the causes of the problem.'])
 a('Understand', 'medium', 'Lean and Six Sigma', 'Which statement best separates lean from Six Sigma?',
   'Lean focuses on removing waste and flow, while Six Sigma focuses on reducing variation and defects', ['Lean is only for service and Six Sigma only for factories', 'They share no tools', 'Six Sigma ignores customers'], 'The emphases differ, and the two are used together.', ['Both are used in all kinds of organizations.', 'They share tools such as process maps.', 'Both start from the customer.'])
 a('Apply', 'medium', 'Choose a quality tool', 'A manager wants to know whether the average number of daily returns has changed since a new process began in March. Which simple chart is the best first look?',

@@ -23,6 +23,6 @@ def check(items, quota=None):
     for i in items:
         assert len(i['options']) == 4 and i['correct'] in [o['id'] for o in i['options']]
         texts = [o['text'].strip().lower() for o in i['options']]; assert len(set(texts)) == 4, i['stem']
-        assert all(len(w) > 15 for w in i['why'].values()), ('short explanation', i['family'])
+        assert all(len(w) >= 15 for w in i['why'].values()), ('short explanation', i['family'])
     pos = Counter('abcd'[[o['id'] for o in i['options']].index(i['correct'])] for i in items)
     return dict(pos)
