@@ -35,6 +35,10 @@ TITLES = {  # path: (title, description)
        'Eight interactive 3D games on flow, changeover, jidoka, 5S, value stream mapping, heijunka and portfolio gates. Change a decision and see the effect on the numbers.'),
  '/lean-sensei/': ('Lean Manufacturing Training Online | Lean Sensei Courses',
        'Interactive Lean courses with the arithmetic worked out, 3D simulations and a Gemba challenge in each: flow, 5S, standard work, pull, OEE, jidoka and more.'),
+ '/six-sigma-sensei/': ('Six Sigma Training Online | Six Sigma Sensei',
+       'Independent Six Sigma training with worked lessons, practice exams and a project for each belt. Yellow Belt is open now; Green, Black and Master Black are in preparation.'),
+ '/six-sigma-sensei/yellow-belt/': ('Six Sigma Yellow Belt Training Online | Six Sigma Sensei',
+       'Twenty-five lessons with worked examples and a check, a project with a rubric, and an 80-question practice exam bank. Independent training, not ASQ certification.'),
  '/library/templates/': ('Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh',
        'Free downloadable templates for audits, A3 problem solving, root cause analysis, Pugh matrix and SWOT, built for use on the shop floor and in the project office.'),
  '/learning-hub/': ('Learning Hub | Courses, Games, Templates and Articles',
@@ -44,10 +48,10 @@ TITLES = {  # path: (title, description)
  '/library/glossary/': ('Lean Manufacturing Glossary | Terms with Diagrams',
        'A Lean and operational excellence glossary with a picture and a worked definition for each term.'),
 }
-LABELS = {'frameworks':'The Koobee Method','learning-hub':'Learning Hub','lean-sensei':'Lean Sensei','lean-games':'Lean Games','library':'Library',
+LABELS = {'frameworks':'The Koobee Method','learning-hub':'Learning Hub','lean-sensei':'Lean Sensei','six-sigma-sensei':'Six Sigma Sensei','yellow-belt':'Yellow Belt','lean-games':'Lean Games','library':'Library',
  'templates':'Templates','glossary':'Glossary','qa':'Questions and Answers','consulting':'Industry Toolkits','articles':'Articles','case-studies':'Case Studies',
  'advisory':'Advisory','results':'Results','about':'About','assessment':'Self-Assessment'}
-PARENT = {'library':'/learning-hub/','lean-sensei':'/learning-hub/','lean-games':'/learning-hub/','consulting':'/learning-hub/'}
+PARENT = {'library':'/learning-hub/','lean-sensei':'/learning-hub/','six-sigma-sensei':'/learning-hub/','lean-games':'/learning-hub/','consulting':'/learning-hub/'}
 
 def trim_desc(d):
     d = html.unescape(d).strip()
