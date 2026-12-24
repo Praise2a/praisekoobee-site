@@ -158,6 +158,11 @@ def build_overview(b):
         main = main.replace('An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.', 'An optional eight-question check with links to the lessons that revisit each skill is on the <a href="%syellow-belt/start-here/">Start here</a> page, with the study plan. Nothing is stored.' % BASE)
         main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%syellow-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
         main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%syellow-belt/start-here/">Start here</a>, <a href="%syellow-belt/project/">project</a>, <a href="%syellow-belt/facilitator-guide/">facilitator guide</a>, <a href="%syellow-belt/reference/">formulas and glossary</a>, <a href="%syellow-belt/manual/">printable manual</a>, <a href="%syellow-belt/workbook/">printable workbook</a>, and the <a href="%syellow-belt/data/prairie-works-shipments.csv" download>simulated shipment data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 7))
+    if b['id'] == 'green':
+        main = main.replace('An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.', 'There is no prior-knowledge test for this belt. The <a href="%sgreen-belt/start-here/">Start here</a> page has the study plan.' % BASE)
+        main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%sgreen-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
+        main = main.replace('The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', 'The capstone project runs from Define to Control, and the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.')
+        main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%sgreen-belt/start-here/">Start here</a>, <a href="%sgreen-belt/project/">project</a>, <a href="%sgreen-belt/facilitator-guide/">facilitator guide</a>, <a href="%sgreen-belt/reference/">formulas and glossary</a>, and the <a href="%sgreen-belt/data/late-shipments.csv" download>simulated late-shipments data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 5))
     d = os.path.join(OUT, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Six Sigma Sensei' % b['name'], '%s: %s' % (b['name'], b['role']), mb['url'], 'ss', main, 'overview:' + b['id']))
 
@@ -187,7 +192,7 @@ def q(i, text, items, key, expl):
 def build_lesson():
     b = belt('green'); mb = mbelt('green'); dom = b['domains'][2]
     les = C.LESSONS[('green', 'III', 'A')][0]
-    url = [l for d in mb['domains'] for s in d['sections'] for l in s['lessons']][0]['url']
+    url = [l for d in mb['domains'] for s in d['sections'] for l in s['lessons'] if l['id'] == C.LESSON_ID][0]['url']
     toc = '<ol>'
     for d in mb['domains']:
         cur = d['roman'] == 'III'
@@ -418,4 +423,23 @@ for _les in green_course.ALL:
     _m = yc_base.render(dict(_les, eyebrow='Green Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _gsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('green', _les['id'], _m)
+import green_extras as GX
+def build_green_extras():
+    mb = mbelt('green'); b = belt('green'); gbase = BASE + 'green-belt/'
+    parts = []; allls = []
+    for dom in mb['domains']:
+        ls = [l for sec in dom['sections'] for l in sec['lessons']]
+        parts.append(('%s. %s' % (dom['roman'], dom['name']), ls)); allls += ls
+    gl = {}
+    for les in green_course.ALL:
+        for a, d in les['terms']: gl.setdefault(a, d)
+    keyed = [(l['title'], l.get('checked', '')) for l in green_course.ALL if l.get('checked')]
+    pages = [('start-here', GX.start_here(parts), 'Study plan and how long the Green Belt course takes.'), ('project', GX.project({}), 'The Green Belt project from Define to Control, with a rubric, a model submission and a borderline one with feedback.'), ('facilitator-guide', GX.facilitator(parts, keyed), 'Timing, debrief questions, misconceptions and the computed answers for the Green Belt course.'), ('reference', GX.reference(gl), 'Formulas, a test chooser and the glossary for the Green Belt course.')]
+    for slug, (title, body), desc in pages:
+        main = '<header class="pk-page"><div class="wrap" style="--bc:%s">%s<p class="eyebrow">Green Belt</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p></div></header><div class="wrap ss-prose" style="--bc:%s;padding-bottom:40px"><p class="ss-note">%s</p>%s<p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div>' % (
+            b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), ('Green Belt', mb['url']), (title, None)]), E(title), E(desc), b['colour'], GX.NOTICE_MIN, body, NOTICE)
+        d = os.path.join(OUT, 'green-belt', slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Green Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'green-extra:' + slug))
+    GX.write_csv(os.path.join(OUT, 'green-belt', 'data', 'late-shipments.csv'))
+build_green_extras()
 print('built', OUT)
