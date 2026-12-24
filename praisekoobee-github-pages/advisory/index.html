@@ -142,6 +142,12 @@ img{max-width:100%}
 .adv-contact>p{color:var(--t1);max-width:62ch;margin-bottom:12px}
 .adv-contact form{margin-top:30px}
 .adv-contact .field label .opt{text-transform:none;letter-spacing:0;color:var(--t4)}
+.adv-tw{overflow-x:auto}
+.adv-table{width:100%;border-collapse:collapse;font-size:.96rem;min-width:640px}
+.adv-table th{text-align:left;font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-7e766c,#7E766C);padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}
+.adv-table td{padding:16px 18px 16px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--c-b5aea3,#B5AEA3);line-height:1.55}
+.adv-table td:first-child{color:var(--paper)}
+.adv-table a{color:var(--accent)}
 .adv-contact .field input,.adv-contact .field textarea{font-size:1rem}
 .adv-contact textarea{min-height:150px}
 .adv-contact .err{display:none;font-size:.86rem;color:var(--c-f2b8a9,#f2b8a9)}
@@ -749,7 +755,7 @@ footer{padding:72px 0 40px}
         <span class="num">01 &mdash; Introduction and impact</span>
         <h1 id="h-intro">Where the plan <em>meets the plant.</em></h1>
         <p class="lede">I help organizations translate strategic priorities into measurable operational results. From setting targets and designing business systems to governing execution and building internal capability, I work alongside leadership and frontline teams to make improvement last.</p>
-        <p class="cta"><a class="btn btn-solid jump" href="#enquire" data-jump="enquire">Discuss Your Operational Challenges</a></p>
+        <p class="cta"><a class="btn btn-solid jump" href="#enquire" data-jump="enquire">Discuss Your Operational Challenge</a></p>
       </div>
       <div class="adv-for">
         <div><h2>Who I work with</h2><p>Executives, operations and plant managers, and improvement leaders in organizations that run on complex operations.</p></div>
@@ -824,6 +830,18 @@ footer{padding:72px 0 40px}
   </div>
 </section>
 
+<section class="as" id="where-to-start" aria-labelledby="h-start">
+  <div class="wrap">
+    <div class="adv-head" style="margin-bottom:26px">
+      <span class="num">Signs the work is needed</span>
+      <h2 id="h-start">Where <em>to start.</em></h2>
+      <p>These are the situations I am most often asked about, and the part of the work each one points to. If you recognize more than one, the first conversation is about which comes first.</p>
+    </div>
+    <div class="adv-tw"><table class="adv-table"><thead><tr><th scope="col">What you are seeing</th><th scope="col">Area of work</th><th scope="col">Related</th></tr></thead><tbody><tr><td>Targets nobody on the floor can act on, or a scorecard nobody trusts.</td><td>Strategy planning, KPI architecture</td><td><a href="/frameworks/post-at-lab/">POST AT LAB</a></td></tr><tr><td>More initiatives started than finished, and a project list that never gets shorter.</td><td>Portfolio governance and WIP control</td><td><a href="/frameworks/g-framework/">The G-Framework</a></td></tr><tr><td>The loudest breakdown gets fixed first, not the most expensive one.</td><td>Downtime prioritization</td><td><a href="/frameworks/dift-index/">DIFT Index</a></td></tr><tr><td>Business cases that are hard to compare, or a decision maker who has to hunt for the answer.</td><td>Business case development for capital and improvement projects</td><td><a href="/frameworks/profit/">PROFIT</a></td></tr><tr><td>A project that is technically sound but cannot be absorbed by operations, or a capital specification fixed years before the doors open.</td><td>Feasibility, requirements and readiness</td><td><a href="/frameworks/petrol/">PETROL and the 4D Approach</a></td></tr><tr><td>Gains that fade once the project team has moved on.</td><td>Change management and sustainment</td><td><a href="/learning-hub/articles/why-improvements-slip-back/">Why improvements slip back</a></td></tr></tbody></table></div>
+    <p class="adv-more">Not sure where you stand? Try the <a href="/assessment/">ten-minute self-assessment</a>. It is private and needs no details from you.</p>
+  </div>
+</section>
+
 <section class="as" id="how-i-work" aria-labelledby="h-how">
   <div class="wrap">
     <div class="adv-head" style="margin-bottom:34px">
@@ -859,6 +877,7 @@ footer{padding:72px 0 40px}
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name" required aria-describedby="eq-name-err"><span class="err" id="eq-name-err">Please enter your name.</span></div>
           <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="eq-email-err"><span class="err" id="eq-email-err">That email address does not look right. Check it and try again.</span></div>
           <div class="field full"><label for="eq-org">Organization <span class="opt">(optional)</span></label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
+          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Strategy planning</option><option>Strategy deployment</option><option>Strategy execution</option><option>Improvement portfolio or KPI design</option><option>Downtime prioritization</option><option>Capital project governance</option><option>The Koobee Method or learning resources</option><option>Employment or collaboration</option><option>Something else</option></select></div>
           <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" required placeholder="What are you trying to improve, and what is getting in the way?" aria-describedby="eq-detail-err"></textarea><span class="err" id="eq-detail-err">Add a line or two on what you are trying to improve so I can tell whether I am the right person.</span></div>
           <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
