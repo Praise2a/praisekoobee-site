@@ -44,7 +44,7 @@ HEAD0 = src[:HEAD_END]
 TAIL = re.sub(r'<script src="/(?:funnel3d|hub-search)\.js"[^>]*></script>\n?', '', TAIL)
 TAIL = TAIL.replace('<script src="/theme.js"></script>', '<script src="/theme.js"></script>\n<script src="%sss-data.js"></script>\n<script src="%sss.js"></script>' % (BASE, BASE))
 
-def page(title, desc, path, route, main, body_attr):
+def page(title, desc, path, route, main, body_attr, extra=''):
     h = HEAD0
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), h, flags=re.S)
     for pat in ['<meta name="description" content="', '<meta property="og:title" content="', '<meta name="twitter:title" content="', '<meta property="og:description" content="', '<meta name="twitter:description" content="']:
@@ -56,7 +56,7 @@ def page(title, desc, path, route, main, body_attr):
     h = re.sub(r'<script type="application/ld\+json" data-pk="seo">.*?</script>\n?', '', h, flags=re.S)
     h = h.replace('data-route="learning-hub"', 'data-route="six-sigma-sensei" data-ss="%s"' % body_attr)
     h = h.replace('</head>', '<link rel="stylesheet" href="%sss.css">\n</head>' % BASE)
-    return h + '<main id="main">\n' + main + '\n' + TAIL
+    return h + '<main id="main">\n' + main + '\n' + TAIL.replace('</body>', extra + '</body>')
 
 def crumb(parts):
     return '<nav class="ss-crumb" aria-label="Breadcrumb">' + ' / '.join('<a href="%s">%s</a>' % (u, E(t)) if u else '<span aria-current="page">%s</span>' % E(t) for t, u in parts) + '</nav>'
@@ -137,7 +137,7 @@ def build_overview(b):
 <section class="ss-sec" id="practice" aria-labelledby="h-pa"><h2 id="h-pa">Practice</h2>
   <p>Each full practice attempt will draw 250 single-best-answer questions, spread over the domains like this. These counts are an editorial choice for this product, not ASQ weights and not an exam length.</p>
   <table class="ss-tab"><caption class="ss-hide">Practice allocation</caption><thead><tr><th scope="col">Domain</th><th scope="col">Questions per attempt</th></tr></thead><tbody>%s</tbody></table>
-  <div class="ss-callout"><p><b>No practice attempt yet.</b> The question bank is still being written and reviewed, so Start and Resume are not offered. You will see your first score here, with accuracy by domain and links back to lessons, after your first attempt.</p></div>
+  <div class="ss-callout"><p>%s</p><p><a class="btn btn-solid ss-sm" href="%spractice/">%s</a></p></div>
   <p class="ss-note"><b>Notice.</b> %s</p></section>
 <section class="ss-sec" id="project" aria-labelledby="h-pj"><h2 id="h-pj">Project</h2><p>%s</p>
   <p class="ss-note">Project work is kept separate from practice scores. Rubrics and a model submission are planned.</p></section>
@@ -146,11 +146,25 @@ def build_overview(b):
   <p class="ss-note">Handbooks are used as references for coverage only. Nothing in these courses is copied from them. For application, eligibility and fees for any ASQ certification, go to ASQ's own site.</p>
   <div style="margin:16px 0 40px">%s</div></section>
 </div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
-              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), dom_rows, E(NOTICE),
+              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full 250-question attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.'), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
     d = os.path.join(OUT, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Six Sigma Sensei' % b['name'], '%s: %s' % (b['name'], b['role']), mb['url'], 'ss', main, 'overview:' + b['id']))
+
+# ---------------------------------------------------------------- practice
+def build_practice(b):
+    mb = mbelt(b['id']); has = b['id'] == 'green'
+    main = '''<header class="pk-page"><div class="wrap" style="--bc:%s">
+  %s
+  <p class="eyebrow">Practice</p><h1>%s practice</h1>
+  <p class="lede" style="margin-top:8px">Questions drawn without repeating recent ones, scored by domain.</p>
+</div></header>
+<div class="wrap" style="--bc:%s;padding-bottom:60px"><section class="ss-sec" style="border:0"><div id="ssp-root"><p>Loading practice. This page needs JavaScript.</p></div>%s</section></div>''' % (
+        b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), ('Practice', None)]), E(b['name']), b['colour'], '')
+    d = os.path.join(OUT, b['slug'], 'practice'); os.makedirs(d, exist_ok=True)
+    extra = '<script src="%sss-engine.js"></script>\n%s<script src="%sss-practice.js"></script>\n' % (BASE, ('<script src="%sbank-green.js"></script>\n' % BASE) if has else '', BASE)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s practice | Six Sigma Sensei' % b['name'], 'Practice questions for the %s course, drawn by domain without repeating recent questions. Preview.' % b['name'], mb['url'] + 'practice/', 'ss', main, 'practice:' + b['id'], extra))
 
 # ---------------------------------------------------------------- lesson
 def opts(name, items):
@@ -291,11 +305,16 @@ def build_lesson():
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Map the release process | Green Belt III.A | Six Sigma Sensei', 'Green Belt lesson III.A: compare a written release procedure with what happens, and propose a decision point. Simulated data.', url, 'ss', main, 'lesson:green:' + les['id']))
 
 def build_data():
-    data = dict(version=C.V, belts=[dict(id=b['id'], name=b['name'], domains=[dict(roman=d['roman'], name=d['name'], sections=[dict(code=s['code'], title=s['title'], lessons=s['lessons']) for s in d['sections']]) for d in b['domains']]) for b in M])
+    data = dict(version=C.V, belts=[dict(id=b['id'], name=b['name'], url=b['url'], alloc=[x for x in C.BELTS if x['id'] == b['id']][0]['alloc'], domains=[dict(roman=d['roman'], name=d['name'], sections=[dict(code=s['code'], title=s['title'], lessons=s['lessons']) for s in d['sections']]) for d in b['domains']]) for b in M])
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 
+def build_banks():
+    import bank_green
+    bank = dict(version='sample-0.1', belt='green', items=bank_green.ITEMS)
+    open(os.path.join(OUT, 'bank-green.js'), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.green=' + json.dumps(bank, ensure_ascii=False) + ';\n')
+
 os.makedirs(OUT, exist_ok=True)
-build_data(); build_library()
-for b in C.BELTS: build_overview(b)
+build_banks(); build_data(); build_library()
+for b in C.BELTS: build_overview(b); build_practice(b)
 build_lesson()
 print('built', OUT)
