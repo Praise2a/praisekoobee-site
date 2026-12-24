@@ -58,13 +58,13 @@ def write(path, route, title, desc, body, scripts=''):
 
 CREDS = [
     ('P.Eng.', 'Professional Engineer, registered with APEGS (Saskatchewan)'),
-    ('PMP', 'Project Management Professional'),
+    ('PMP', 'Project Management Professional, issued by PMI (Project Management Institute)'),
     ('ASQ CSSBB', 'ASQ Certified Six Sigma Black Belt'),
     ('ASQ CMQ/OE', 'ASQ Certified Manager of Quality / Organizational Excellence'),
     ('ASQ CQE', 'ASQ Certified Quality Engineer'),
     ('ASQ Lean Specialized Credential', 'Issued by ASQ. A credential, not a certification, in ASQ\u2019s own terms'),
     ('Prosci CCP', 'Prosci Certified Change Practitioner'),
-    ('DASSM', 'Disciplined Agile Senior Scrum Master'),
+    ('DASSM', 'Disciplined Agile Senior Scrum Master, issued by PMI (Project Management Institute)'),
 ]
 
 
