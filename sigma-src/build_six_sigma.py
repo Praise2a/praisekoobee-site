@@ -7,6 +7,8 @@ import sys, os, re, json, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import courses as C
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
+LAUNCH = [x for x in os.environ.get('SS_LAUNCH', '').split(',') if x]   # belts that are live; empty = private preview of everything
+def live(bid): return (not LAUNCH) or bid in LAUNCH
 OUT = os.path.join(ROOT, 'six-sigma-sensei')
 E = html.escape
 BASE = '/six-sigma-sensei/'
@@ -57,7 +59,8 @@ def page(title, desc, path, route, main, body_attr, extra=''):
         h = re.sub('(' + re.escape(pat) + ')[^"]*', lambda m: m.group(1) + E(v), h)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + 'https://praisekoobee.com' + path, h)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + 'https://praisekoobee.com' + path, h)
-    h = h.replace('content="index, follow, max-snippet:-1, max-image-preview:large"', 'content="noindex, nofollow"')
+    if LAUNCH and any(path.endswith('/%s/' % x) for x in ('manual', 'workbook', 'facilitator-guide')): h = h.replace('content="index, follow, max-snippet:-1, max-image-preview:large"', 'content="noindex, follow"')
+    if not LAUNCH: h = h.replace('content="index, follow, max-snippet:-1, max-image-preview:large"', 'content="noindex, nofollow"')
     h = re.sub(r'<script type="application/ld\+json" data-pk="seo">.*?</script>\n?', '', h, flags=re.S)
     h = h.replace('data-route="learning-hub"', 'data-route="six-sigma-sensei" data-ss="%s"' % body_attr)
     h = h.replace('</head>', '<link rel="stylesheet" href="%sss.css">\n</head>' % BASE)
@@ -73,13 +76,16 @@ def build_library():
     rows = ''
     for b in C.BELTS:
         mb = mbelt(b['id'])
+        if not live(b['id']):
+            rows += '<div class="ss-belt" data-belt-row="%s"><span class="ss-mark %s" style="--bc:%s" aria-hidden="true"></span><div><h2>%s</h2><p class="ss-role">%s</p></div><dl><div><dt>Final work product</dt><dd>%s</dd></div><div><dt>Domains</dt><dd>%d</dd></div></dl><div class="ss-act"><span class="ss-prep">In preparation</span></div></div>' % (b['id'], b['id'], b['colour'], E(b['name']), E(b['role']), E(b['product']), len(b['domains']))
+            continue
         rows += '''<div class="ss-belt" data-belt-row="%s">
   <span class="ss-mark %s" style="--bc:%s" aria-hidden="true"></span>
   <div><h2><a href="%s">%s</a></h2><p class="ss-role">%s</p></div>
   <dl><div><dt>Final work product</dt><dd>%s</dd></div><div><dt>Domains</dt><dd>%d</dd></div><div><dt>Saved progress</dt><dd data-progress>No lessons released yet</dd></div></dl>
   <div class="ss-act"><a class="btn btn-solid ss-sm" data-go href="%s">Start</a><small>%s</small></div>
 </div>''' % (b['id'], b['id'], b['colour'], mb['url'], E(b['name']), E(b['role']), E(b['product']), len(b['domains']), mb['url'],
-             'First lesson released' if any(s['lessons'] for d in mb['domains'] for s in d['sections']) else 'Course outline only so far')
+             ('Lessons, project and practice exams' if LAUNCH else 'First lesson released') if any(s['lessons'] for d in mb['domains'] for s in d['sections']) else 'Course outline only so far')
     comp = '<table><thead><tr><th scope="col">Belt</th><th scope="col">Prerequisites</th><th scope="col">Maths expected</th><th scope="col">Project demand</th><th scope="col">Audience</th></tr></thead><tbody>' + ''.join(
         '<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(b['name']), E(b['prereq']), E(b['maths']), E(b['project']), E(b['audience'])) for b in C.BELTS) + '</tbody></table>'
     main = '''<header class="pk-page"><div class="wrap">
@@ -87,7 +93,7 @@ def build_library():
   <p class="eyebrow">Learning Hub &middot; Curriculum</p>
   <h1>Six Sigma <em>Sensei</em></h1>
   <p class="lede">Choose the work you want to lead.</p>
-  <p class="ss-note" style="margin-top:14px">Four courses, each ending in a work product you can explain to a supervisor. No belt requires another first. This is a preview: one Green Belt lesson is released so far, and the rest of each outline is marked as in preparation.</p>
+  <p class="ss-note" style="margin-top:14px">Four courses, each ending in a work product you can explain to a supervisor. No belt requires another first. %s</p>
   <p class="ss-note"><b>Notice.</b> %s</p>
 </div></header>
 <section class="pk-sec first"><div class="wrap">
@@ -95,7 +101,7 @@ def build_library():
   <div id="ss-compare" class="ss-comp" hidden>%s</div>
   <div class="ss-lib">%s</div>
   <div style="margin-top:28px">%s</div>
-</div></section>''' % (crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', None)]), E(NOTICE), comp, rows, SAVE)
+</div></section>''' % (crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', None)]), E('Yellow Belt is open now. Green, Black and Master Black Belt are being written and will open one at a time, each when its lessons, project, materials and question bank are finished.' if LAUNCH else 'This is a preview: one Green Belt lesson is released so far, and the rest of each outline is marked as in preparation.'), E(NOTICE), comp, rows, SAVE)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page('Six Sigma Sensei | Yellow, Green, Black and Master Black Belt training', 'Independent Six Sigma training for four belts, with worked lessons, practice and a work product for each. Preview.', BASE, 'ss', main, 'library'))
 
 # ---------------------------------------------------------------- overview
@@ -151,7 +157,7 @@ def build_overview(b):
   <p class="ss-note">Handbooks are used as references for coverage only. Nothing in these courses is copied from them. For application, eligibility and fees for any ASQ certification, go to ASQ's own site.</p>
   <div style="margin:16px 0 40px">%s</div></section>
 </div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
-              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), sum(b['alloc']), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full practice attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else ('A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.' if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
+              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, tree_html(b), sum(b['alloc']), dom_rows, ('A sample bank of 18 questions is released for this preview: three per domain, machine-checked only. A full practice attempt cannot be drawn from it, and the practice page says so.' if b['id'] == 'green' else ((('The Yellow Belt bank holds %d original questions, enough for three full 80-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_yellow').ITEMS)) if LAUNCH else 'A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.') if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
     if b['id'] == 'yellow':
@@ -352,31 +358,33 @@ def build_lesson2(bid, lid, mod):
 <ul class="ss-meta"><li>Cognitive level: %s</li><li>About %d minutes (%s)</li><li>Status: <span id="ss-status">Not started</span></li></ul>
 <div class="ss-row" style="margin-bottom:14px"><button type="button" class="btn btn-ghost ss-sm" id="ss-drawer-btn" aria-expanded="false" aria-controls="ss-drawer">Glossary and data</button></div>
 %s%s%s%s%s%s
-<div class="ss-foot"><a class="btn btn-ghost ss-sm" href="%s">Back to course</a><span id="ss-saved">Saved on this device</span><span class="ss-dim">Preview lesson: not published</span></div>
+<div class="ss-foot"><a class="btn btn-ghost ss-sm" href="%s">Back to course</a><span id="ss-saved">Saved on this device</span><span class="ss-dim">%s</span></div>
 <div style="margin-top:20px">%s</div>
 <p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div></div></div>''') % (
-        b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), (les['title'], None)]), b['name'], toc, mod['eyebrow'], E(mod['title']), mod['level'], les['minutes'], mod['minutes_text'], drawer, tabs, mod['learn'], mod['example'], mod['try_'], mod['check'], mb['url'] + '#curriculum', SAVE, E(NOTICE))
+        b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), (les['title'], None)]), b['name'], toc, mod['eyebrow'], E(mod['title']), mod['level'], les['minutes'], mod['minutes_text'], drawer, tabs, mod['learn'], mod['example'], mod['try_'], mod['check'], mb['url'] + '#curriculum', ('Simulated data' if LAUNCH else 'Preview lesson: not published'), SAVE, E(NOTICE))
     path = lurl.replace(BASE, '')
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | %s | Six Sigma Sensei' % (mod['title'], b['name']), 'Preview lesson: %s. Simulated data.' % mod['title'], lurl, 'ss', main, 'lab:%s:%s' % (bid, lid), '<script src="%sss-lab.js"></script>\n' % BASE))
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | %s | Six Sigma Sensei' % (mod['title'], b['name']), ('%s. Lesson with worked example, practice and a check. Simulated data.' if LAUNCH else 'Preview lesson: %s. Simulated data.') % mod['title'], lurl, 'ss', main, 'lab:%s:%s' % (bid, lid), '<script src="%sss-lab.js"></script>\n' % BASE))
 
 def build_data():
-    data = dict(version=C.V, belts=[dict(id=b['id'], name=b['name'], url=b['url'], alloc=[x for x in C.BELTS if x['id'] == b['id']][0]['alloc'], domains=[dict(roman=d['roman'], name=d['name'], sections=[dict(code=s['code'], title=s['title'], lessons=s['lessons']) for s in d['sections']]) for d in b['domains']]) for b in M])
+    data = dict(version=C.V, belts=[dict(id=b['id'], name=b['name'], url=b['url'], alloc=[x for x in C.BELTS if x['id'] == b['id']][0]['alloc'], domains=[dict(roman=d['roman'], name=d['name'], sections=[dict(code=s['code'], title=s['title'], lessons=s['lessons']) for s in d['sections']]) for d in b['domains']]) for b in M if live(b['id'])])
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 
 def build_banks():
     import bank_green, bank_yellow
-    for belt, items, ver in (('green', bank_green.ITEMS, 'sample-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1')):
+    for belt, items, ver in [x for x in (('green', bank_green.ITEMS, 'sample-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1')) if live(x[0])]:
         bank = dict(version=ver, belt=belt, items=items)
         open(os.path.join(OUT, 'bank-%s.js' % belt), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.%s=' % belt + json.dumps(bank, ensure_ascii=False) + ';\n')
 build_banks(); build_data(); build_library()
-for b in C.BELTS: build_overview(b); build_practice(b)
-build_lesson()
+for b in C.BELTS:
+    if live(b['id']): build_overview(b); build_practice(b)
+if live('green'): build_lesson()
 import lessons2
-for bid,lid,fn in (('yellow','yellow.i-a.variation-customer',lessons2.yellow),('black','black.vii.interaction',lessons2.black),('master','master.iii.pb3-portfolio',lessons2.master)): build_lesson2(bid,lid,fn())
+for bid,lid,fn in (('yellow','yellow.i-a.variation-customer',lessons2.yellow),('black','black.vii.interaction',lessons2.black),('master','master.iii.pb3-portfolio',lessons2.master)):
+    if live(bid): build_lesson2(bid,lid,fn())
 import yc_base, yellow_course
 _secname = {k: v[2] for k, v in yellow_course.CH.items()}
-for _les in yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS:
+for _les in (yellow_course.yc1.LESSONS + yellow_course.yc2.LESSONS if live('yellow') else []):
     _ = yellow_course.lessons()   # assigns ids
     _m = yc_base.render(dict(_les, eyebrow='Yellow Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _secname[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
@@ -414,17 +422,17 @@ def build_yellow_extras():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Yellow Belt | Six Sigma Sensei' % title, desc, ybase + slug + '/', 'ss', main, 'yellow-extra:' + slug, extra))
     shipments.write_csv(os.path.join(OUT, 'yellow-belt', 'data', 'prairie-works-shipments.csv'))
     shipments.check_sheet_template(os.path.join(OUT, 'yellow-belt', 'data', 'check-sheet-template.csv'))
-build_yellow_extras()
+if live('yellow'): build_yellow_extras()
 import green_course, courses as _C
 _gsec = {(d, c): t for d, secs in _C.GREEN_SECTIONS.items() for (c, t, _s) in secs}
-for _les in green_course.ALL:
+for _les in (green_course.ALL if live('green') else []):
     _ = green_course.lessons()
     _m = yc_base.render(dict(_les, eyebrow='Green Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _gsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('green', _les['id'], _m)
 import black_course
 _bsec = {(d, c): t for d, secs in _C.BLACK_SECTIONS.items() for (c, t, _s) in secs}
-for _les in black_course.ALL:
+for _les in (black_course.ALL if live('black') else []):
     _ = black_course.lessons()
     _m = yc_base.render(dict(_les, eyebrow='Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _bsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
@@ -452,5 +460,5 @@ def build_green_extras():
         d = os.path.join(OUT, 'green-belt', slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Green Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'green-extra:' + slug))
     GX.write_csv(os.path.join(OUT, 'green-belt', 'data', 'late-shipments.csv'))
-build_green_extras()
+if live('green'): build_green_extras()
 print('built', OUT)

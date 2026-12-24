@@ -51,7 +51,8 @@
       w.appendChild(el('div', { class: 'ss-callout' }, [el('p', {}, [el('b', { text: 'No questions released yet for this belt. ' }), 'The bank is still being written and reviewed, so a practice attempt cannot be started. Nothing here is a placeholder: no questions are shown until they have been checked.'])]));
       return mount(w);
     }
-    w.appendChild(el('p', { text: 'Released questions: ' + nfam + ' in ' + Object.keys(bd).length + ' of ' + B.domains.length + ' domains. This is a draft bank for the preview. The plan is three times the length of a full attempt in each domain, so no question repeats across three attempts in a row. All are marked machine-checked: the arithmetic was recomputed by code, and no person other than the author has reviewed them yet. Difficulty labels are provisional.' }));
+    var enough = B.domains.every(function (d, i) { return (bd[d.roman] || 0) >= 3 * (B.alloc[i] || 0); });
+    w.appendChild(el('p', { text: 'Released questions: ' + nfam + ' in ' + Object.keys(bd).length + ' of ' + B.domains.length + ' domains. ' + (enough ? 'Every domain holds at least three times its share of a full attempt, so no question repeats across three attempts in a row. ' : 'This is a draft bank for the preview. The plan is three times the length of a full attempt in each domain, so no question repeats across three attempts in a row. ') + 'All are marked machine-checked: the arithmetic was recomputed by code and duplicates were checked, and no person other than the author has reviewed them yet. Difficulty labels are provisional.' }));
     if (msg) w.appendChild(el('p', { class: 'ss-warn', role: 'alert', tabindex: '-1', text: msg }));
     var cur = S.cur;
     if (cur && !cur.submitted) {
