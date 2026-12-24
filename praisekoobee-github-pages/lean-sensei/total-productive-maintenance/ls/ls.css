@@ -353,4 +353,9 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .tp-formula .tp-vars{display:grid;grid-template-columns:max-content 1fr;gap:.25rem .9rem;margin:0}
 .tp-formula .tp-vars dt{font-weight:600}.tp-formula .tp-vars dd{margin:0}
 @media (max-width:520px){.tp-formula .tp-vars{grid-template-columns:1fr}.tp-formula .tp-vars dd{margin-bottom:.35rem}}
+/* narrow screens: grid children may shrink, the asset table scrolls inside its panel, nothing widens the page */
+.tp-sim .tc-stage>*,.tp-sim .tc-two>*,.tp-ba>*{min-width:0}
+.tp-sim .tc-side{overflow-x:auto}
+.tp-sim .tc-cam{flex-wrap:wrap}
+#jd-root{overflow-x:hidden;overflow-x:clip}
 
