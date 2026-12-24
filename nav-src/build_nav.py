@@ -26,7 +26,7 @@ METHOD = [
 
 HUB = [
     ('Learn', [
-        ('Lean Sensei', '/lean-sensei/', 'Eleven courses with worked arithmetic'),
+        ('Lean Sensei', '/lean-sensei/', 'Twelve courses with worked arithmetic'),
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
     ]),
     ('Practice', [

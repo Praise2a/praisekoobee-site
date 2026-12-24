@@ -1,0 +1,12 @@
+/* Chapter settings: Total Productive Maintenance academy. */
+(function (g) {
+  var JD = g.JD = g.JD || {};
+  JD.cfg = {
+    name: 'Total Productive Maintenance academy', key: 'tpm.progress.v1', reviewKey: 'tpm.review', nLevels: 10, nActs: 20,
+    h1: 'Total Productive Maintenance, <em>equipment that runs when it is needed.</em>',
+    lead: 'Ten levels from what TPM is and where it came from, through equipment losses, OEE and reliability measures, autonomous maintenance, planned maintenance and reliability engineering, the eight pillars and failure analysis, to a real-time 3D equipment reliability simulator, eight manufacturing cases, maintenance strategy and running TPM across a plant. Twenty activities, calculators, a maintenance planning studio, a failure investigation studio, a deployment planner, twenty templates, 200 assessment questions and a final capstone. You need 80% on each level assessment to open the next. Progress is stored in this browser only; there is no account. Every dataset is illustrative and labelled as such. Nothing in this course replaces your site\u2019s isolation and lockout procedure, a permit, or the authorization of a competent person.',
+    simH1: 'The equipment reliability <em>simulator.</em>',
+    simLead: 'A welded steel tube mill finishing line drawn in real-time 3D: main drive motor, reduction gearbox, forming stand bearings, flying cut-off saw, runout conveyor, hydraulic power unit, coolant system and central lubrication system. Every number comes from a reliability model that runs hour by hour: wear, contamination, missed lubrication, hidden defects, inspections, breakdowns, repairs, speed losses and scrap are events in the model, and the same model runs whether you watch it or not. Seven modes take you from the baseline condition through inspection, autonomous maintenance, planned maintenance, failure analysis and strategy choice to a before-and-after comparison. The data is fictional and the assumptions are listed under the simulator.',
+    levelTitles: { 1: 'TPM Fundamentals and Philosophy', 2: 'Equipment Losses, OEE and Reliability Metrics', 3: 'Autonomous Maintenance', 4: 'Planned Maintenance and Reliability Engineering', 5: 'The Eight Pillars of TPM', 6: 'Focused Improvement and Failure Analysis', 7: 'Interactive 3D TPM Maintenance Simulator', 8: 'Real-World Manufacturing Applications', 9: 'Advanced TPM and Maintenance Strategy', 10: 'TPM Deployment, Governance and Sustainability' }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

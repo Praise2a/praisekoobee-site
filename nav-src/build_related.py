@@ -28,6 +28,7 @@ MAP = {
  '/lean-sensei/jidoka/': ('Advanced', ['/lean-games/jidoka-andon/', '/library/templates/root-cause-analysis-workbook/', G], '/lean-sensei/jishuken/'),
  '/lean-sensei/jishuken/': ('Advanced', ['/library/templates/a3-problem-solving-report/', '/lean-sensei/kaizen-and-sustainment/', G], '/lean-sensei/theory-of-constraints/'),
  '/lean-sensei/theory-of-constraints/': ('Advanced', ['/lean-games/run-the-funnel/', '/lean-sensei/line-balancing/', G], '/assessment/'),
+ '/lean-sensei/total-productive-maintenance/': ('Advanced', ['/lean-sensei/oee-ooe-and-teep/', '/frameworks/dift-index/', '/library/templates/root-cause-analysis-workbook/', G], '/assessment/'),
  '/lean-games/lean-factory-floor/': ('Introductory', ['/lean-sensei/eight-wastes-and-flow/', G], '/lean-games/one-piece-flow/'),
  '/lean-games/one-piece-flow/': ('Introductory', ['/lean-sensei/eight-wastes-and-flow/', G], '/lean-games/smed-changeover/'),
  '/lean-games/smed-changeover/': ('Intermediate', ['/lean-sensei/oee-ooe-and-teep/', G], '/lean-games/jidoka-andon/'),

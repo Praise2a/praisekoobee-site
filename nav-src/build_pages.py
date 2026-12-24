@@ -162,7 +162,7 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Learn</h3>
         <ul class="pk-list">
-          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Eleven courses with worked arithmetic</small></a></li>
+          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Twelve courses with worked arithmetic</small></a></li>
           <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
           <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
         </ul>
@@ -392,7 +392,7 @@ def hub_page():
               ('/lean-sensei/5s-visual-management/', '03 5S and Visual Management'), ('/lean-sensei/standard-work/', '04 Standard Work'),
               ('/lean-sensei/pull-kanban-and-heijunka/', '05 Pull, Kanban and Heijunka'), ('/lean-sensei/kaizen-and-sustainment/', '06 Kaizen and Sustainment'),
               ('/lean-sensei/oee-ooe-and-teep/', '07 OEE, OOE and TEEP'), ('/lean-sensei/line-balancing/', '08 Line Balancing'),
-              ('/lean-sensei/jidoka/', '09 Jidoka'), ('/lean-sensei/jishuken/', '10 Jishuken'), ('/lean-sensei/theory-of-constraints/', '11 Theory of Constraints')]
+              ('/lean-sensei/jidoka/', '09 Jidoka'), ('/lean-sensei/jishuken/', '10 Jishuken'), ('/lean-sensei/theory-of-constraints/', '11 Theory of Constraints'), ('/lean-sensei/total-productive-maintenance/', '12 Total Productive Maintenance')]
     games = [('/lean-games/lean-factory-floor/', '01 Lean Factory Floor', 'Run a plant and switch lean practices on and off'),
              ('/lean-games/one-piece-flow/', '02 One-Piece Flow vs Batch', 'Predict the winner, then watch the line'),
              ('/lean-games/smed-changeover/', '03 SMED Changeover', 'Plan a die change under a budget'),
@@ -410,7 +410,7 @@ def hub_page():
 <section class="pk-sec first" id="learn"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Learn</p>
   <h2 style="margin-top:10px">Lean Sensei</h2>
-  <p>Eleven courses in Lean manufacturing, shop-floor flow systems and TPM, with worked arithmetic. Every concept carries the engineering mechanics, the worked arithmetic and a Gemba challenge.</p>
+  <p>Twelve courses in Lean manufacturing, shop-floor flow systems and TPM, with worked arithmetic. Every concept carries the engineering mechanics, the worked arithmetic and a Gemba challenge.</p>
   {lst([(a, b, '') for a, b in sensei])}
   <p style="margin-top:20px"><a class="pk-link" href="/lean-sensei/">All courses &rarr;</a></p></div>
 
