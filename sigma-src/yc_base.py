@@ -1,7 +1,7 @@
 """Helpers and the generic lab-lesson builder for the Yellow Belt course.
 A lesson is a dict (see render()). All figures are invented (fictional manufacturer Prairie Works) and, where a number is
 asked for, the expected answer is computed in code from the same data the page shows."""
-import html, math
+import html, math, re
 import lessons2 as L2
 E = html.escape
 SIM = 'Simulated data from the fictional manufacturer Prairie Works.'
@@ -12,7 +12,22 @@ def tbl(caption, head, rows, rowhead=True):
         h += '<tr>' + ''.join(('<th scope="row">%s</th>' if (i == 0 and rowhead) else '<td>%s</td>') % E(str(c)) for i, c in enumerate(r)) + '</tr>'
     return h + '</tbody></table>'
 
-def ul(*items): return '<ul>' + ''.join('<li>%s</li>' % i for i in items) + '</ul>'
+def sipoc_html(caption, cols):
+    h = '<div class="ss-sipoc" role="group" aria-label="%s"><p class="ss-cap">%s</p><div class="ss-sipoc-grid">' % (E(caption), E(caption))
+    for name, items in cols:
+        h += '<div><h4>%s</h4><ul>%s</ul></div>' % (E(name), ''.join('<li>%s</li>' % E(x) for x in items))
+    return h + '</div></div>'
+
+_DEF = re.compile(r'^<b>([^<:]+?):?</b>:?\s+(.+)$', re.S)
+_HEADS = {'Team member': ('Role', 'What they do'), 'Forming': ('Stage', 'What it looks like and what helps'), 'Brainstorming': ('Technique', 'How it works'), 'Agenda': ('Meeting element', 'What it is'),
+          'Mean': ('Measure', 'How it works'), 'Range': ('Measure', 'How it works'), 'Check sheet': ('Tool', 'What it does'), 'Suppliers': ('SIPOC column', 'What goes in it'), 'Accuracy': ('Term', 'What it means'),
+          'Plan': ('PDCA step', 'What you do'), 'Problem statement': ('Charter part', 'What it says'), 'Normal': ('Distribution', 'What it looks like')}
+def ul(*items, head=None):
+    ms = [_DEF.match(i) for i in items]
+    if len(items) >= 2 and all(ms):
+        h0 = head or _HEADS.get(ms[0].group(1).strip(), ('Term', 'What it means'))
+        return '<table class="ss-deftab"><thead><tr><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table>' % (E(h0[0]), E(h0[1]), ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(m.group(1).strip()), m.group(2)) for m in ms))
+    return '<ul>' + ''.join('<li>%s</li>' % i for i in items) + '</ul>'
 def ol(*items): return '<ol>' + ''.join('<li>%s</li>' % i for i in items) + '</ol>'
 def p(*t): return ''.join('<p>%s</p>' % x for x in t)
 def h(t): return '<h3>%s</h3>' % t
@@ -47,7 +62,17 @@ def render(les):
     t += '<h3>Step %d. Decide</h3>%s' % (n, L2.decide(d[0], d[1], d[2], d[3], d[4]))
     n += 1
     w = les['write']
-    t += '<h3>Step %d. Write it up</h3><p>%s</p>%s' % (n, w[0], L2.revbox('write', 'Your answer', 6, w[3] if len(w) > 3 else 60))
+    if les.get('write_grid'):
+        cols = les['write_grid']; rows = les.get('write_rows', 3)
+        g = '<table class="ss-fill"><caption>Fill in your own process. Two entries per column at least.</caption><thead><tr>%s</tr></thead><tbody>' % ''.join('<th scope="col">%s</th>' % E(c) for c in cols)
+        for r in range(rows):
+            g += '<tr>' + ''.join('<td><input type="text" id="g_%d_%d" data-field="g_%d_%d" data-export="%s %d" aria-label="%s, entry %d"%s></td>' % (ci, r, ci, r, E(c), r + 1, E(c), r + 1, ' data-required="2"' if r < 2 else '') for ci, c in enumerate(cols)) + '</tr>'
+        g += '</tbody></table>'
+        for k, lab in (('start', 'Where the process starts'), ('end', 'Where the process ends')):
+            g += '<p><label for="f_%s"><b>%s</b></label><br><input type="text" id="f_%s" class="ss-wide" data-field="%s" data-required="3" data-export="%s"></p>' % (k, lab, k, k, lab)
+        t += '<h3>Step %d. Write it up</h3><p>%s</p>%s<p class="ss-dim">Your entries are saved on this device as you type.</p>' % (n, w[0], g)
+    else:
+        t += '<h3>Step %d. Write it up</h3><p>%s</p>%s' % (n, w[0], L2.revbox('write', 'Your answer', 6, w[3] if len(w) > 3 else 60))
     t += L2.common_lab_buttons()
     t += ('<div id="lab-solution" data-after hidden class="ss-callout"><h3>Model response and rubric</h3>%s%s<p class="ss-dim">Your wording will differ. Compare the substance, not the phrasing.</p>%s'
           '<div class="ss-acts"><button type="button" class="btn btn-solid ss-sm" id="lab-review">I have reviewed this feedback</button></div></div>') % (
