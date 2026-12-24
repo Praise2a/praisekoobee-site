@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -167,7 +167,7 @@
         inp.addEventListener('input', draw); inputs.push(inp); td.appendChild(inp); tr.appendChild(th); tr.appendChild(td); body.appendChild(tr);
       });
       tbl.appendChild(body); w.appendChild(tbl);
-      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 560 270'); svg.setAttribute('role', 'img'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('aria-label', 'Pareto chart of the counts above');
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 560 290'); svg.setAttribute('role', 'img'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('aria-label', 'Pareto chart of the counts above');
       var out = document.createElement('p'); out.setAttribute('role', 'status'); w.appendChild(svg); w.appendChild(out);
       function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }
       function draw() {
@@ -178,13 +178,13 @@
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         if (!tot) { out.textContent = 'Enter at least one count above zero.'; return; }
         var x0 = 56, x1 = 520, y0 = 20, y1 = 210, bw = (x1 - x0) / data.length, mx = Math.max.apply(null, data.map(function (d) { return d.v; })), run = 0, pts = [], hit = null;
-        var ink = 'var(--ink, #ddd)', muted = 'var(--muted, #999)';
+        var ink = '#EDE6D8', muted = '#B9B0A0';
         el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: muted }); el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: muted });
         data.forEach(function (d, i) {
           var h = (y1 - y0) * d.v / mx, bx = x0 + i * bw + bw * 0.15;
-          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: 'var(--accent, #c9a66b)' });
-          el('text', { x: bx + bw * 0.35, y: y1 - h - 4, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.v);
-          el('text', { x: bx + bw * 0.35, y: y1 + 16, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.c.length > 12 ? d.c.slice(0, 11) + '.' : d.c);
+          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: '#C9A66B' });
+          el('text', { x: bx + bw * 0.35, y: (h >= 22 ? y1 - h + 16 : y1 - h - 5), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: (h >= 22 ? '#111111' : ink) }, d.v);
+          (function (t, width) { var words = t.split(' '), lines = [], cur = ''; words.forEach(function (wd) { if (cur && (cur + ' ' + wd).length > width) { lines.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; }); lines.push(cur); lines.slice(0, 3).forEach(function (ln, k) { el('text', { x: bx + bw * 0.35, y: y1 + 17 + 13 * k, 'text-anchor': 'middle', 'font-size': 11.5, fill: ink }, ln); }); })(d.c, Math.max(8, Math.floor(bw / 6.4)));
           run += d.v; var pc = 100 * run / tot; pts.push((bx + bw * 0.35) + ',' + (y1 - (y1 - y0) * pc / 100)); if (hit === null && pc >= 80) hit = i + 1;
         });
         el('line', { x1: x0, y1: y1 - (y1 - y0) * 0.8, x2: x1, y2: y1 - (y1 - y0) * 0.8, stroke: muted, 'stroke-dasharray': '4 3' }); el('text', { x: x1 + 4, y: y1 - (y1 - y0) * 0.8 + 4, 'font-size': 11, fill: muted }, '80%');
@@ -194,6 +194,29 @@
         out.textContent = 'Total ' + tot + '. Largest: ' + top.c + ' at ' + share.toFixed(1) + '%. ' + hit + ' of ' + data.length + ' categories reach 80% of the total.' + (share < 100 / data.length * 1.3 ? ' The bars are close to even, so this chart gives little priority; try another breakdown.' : '');
       }
       draw();
+    }
+
+    function wCostTonne(w) {
+      var A = function (n) { return +w.getAttribute('data-' + n); };
+      var fields = [['charged', 'Tonnes charged', A('charged')], ['good', 'Good tonnes shipped', A('good')], ['scrap', 'Scrap remelted (t)', A('scrap')], ['rmprice', 'Raw material price ($ per tonne charged)', A('rmprice')], ['credit', 'Scrap credit ($ per tonne)', A('credit')], ['sell', 'Selling price ($ per good tonne)', A('sell')], ['labour', 'Direct labour for the week ($)', A('labour')], ['varconv', 'Energy and consumables ($)', A('varconv')], ['fixoh', 'Other fixed overhead ($)', A('fixoh')]];
+      var tbl = document.createElement('table'), body = document.createElement('tbody'), inp = {}, out = document.createElement('table'), msg = document.createElement('p');
+      tbl.className = 'ss-fill'; tbl.innerHTML = '<caption>Change any input (simulated data)</caption><thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead>';
+      fields.forEach(function (f) { var tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'), i = document.createElement('input'); th.scope = 'row'; th.textContent = f[1]; i.type = 'number'; i.step = 'any'; i.min = '0'; i.value = f[2]; i.setAttribute('aria-label', f[1]); i.addEventListener('input', calc); inp[f[0]] = i; td.appendChild(i); tr.appendChild(th); tr.appendChild(td); body.appendChild(tr); });
+      tbl.appendChild(body); out.className = 'ss-fill'; out.innerHTML = '<caption>Results</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>'; var ob = document.createElement('tbody'); out.appendChild(ob);
+      msg.setAttribute('role', 'status'); w.appendChild(tbl); w.appendChild(msg); w.appendChild(out);
+      function f2(v, d) { return v.toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+      function calc() {
+        var v = {}; for (var k in inp) v[k] = +inp[k].value;
+        if (!(v.charged > 0 && v.good > 0)) { msg.textContent = 'Charged and good tonnes must be above zero.'; return; }
+        if (v.good > v.charged) { msg.textContent = 'Good tonnes cannot exceed tonnes charged.'; return; }
+        if (v.scrap > v.charged - v.good) { msg.textContent = 'Scrap remelted cannot be more than the tonnes lost (' + f2(v.charged - v.good, 0) + ').'; return; }
+        msg.textContent = '';
+        var rm = v.charged * v.rmprice - v.scrap * v.credit, rmT = rm / v.good, conv = v.labour + v.varconv + v.fixoh, convT = conv / v.good, cost = rmT + convT, cm = v.sell - rmT - v.varconv / v.good, gm = v.sell - cost;
+        var rows = [['Material yield', f2(100 * v.good / v.charged, 1) + '%'], ['Net raw material per good tonne', '$' + f2(rmT, 2)], ['Conversion cost per good tonne', '$' + f2(convT, 2)], ['Total cost per good tonne', '$' + f2(cost, 2)], ['Contribution margin per good tonne', '$' + f2(cm, 2)], ['Gross margin per good tonne', '$' + f2(gm, 2)]];
+        ob.innerHTML = ''; rows.forEach(function (r) { var tr = document.createElement('tr'), a = document.createElement('th'), b = document.createElement('td'); a.scope = 'row'; a.textContent = r[0]; b.textContent = r[1]; tr.appendChild(a); tr.appendChild(b); ob.appendChild(tr); });
+        if (gm < 0) msg.textContent = 'Gross margin is negative at these inputs.';
+      }
+      calc();
     }
 
     function wVariation(w) {
