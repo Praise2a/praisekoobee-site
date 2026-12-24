@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -155,6 +155,45 @@
         prev = rows.map(function (r) { return r[1]; });
       }
       [n, d, x, k].forEach(function (e) { e.addEventListener('input', calc); }); calc();
+    }
+
+    function wPareto(w) {
+      var cats = w.getAttribute('data-cats').split('|'), vals = w.getAttribute('data-vals').split(',').map(Number), NS = 'http://www.w3.org/2000/svg';
+      var tbl = document.createElement('table'), body = document.createElement('tbody'), inputs = [];
+      tbl.className = 'ss-fill'; tbl.innerHTML = '<caption>Change a count (whole numbers, 0 or more)</caption><thead><tr><th scope="col">Category</th><th scope="col">Count</th></tr></thead>';
+      cats.forEach(function (c, i) {
+        var tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'), inp = document.createElement('input');
+        th.scope = 'row'; th.textContent = c; inp.type = 'number'; inp.min = '0'; inp.step = '1'; inp.value = vals[i]; inp.setAttribute('aria-label', c + ' count');
+        inp.addEventListener('input', draw); inputs.push(inp); td.appendChild(inp); tr.appendChild(th); tr.appendChild(td); body.appendChild(tr);
+      });
+      tbl.appendChild(body); w.appendChild(tbl);
+      var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 560 270'); svg.setAttribute('role', 'img'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('aria-label', 'Pareto chart of the counts above');
+      var out = document.createElement('p'); out.setAttribute('role', 'status'); w.appendChild(svg); w.appendChild(out);
+      function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; }
+      function draw() {
+        var data = cats.map(function (c, i) { var v = Math.floor(+inputs[i].value); return { c: c, v: (v >= 0 ? v : 0) }; });
+        var other = data.filter(function (d) { return d.c === 'Other'; }), rest = data.filter(function (d) { return d.c !== 'Other'; });
+        rest.sort(function (a, b) { return b.v - a.v; }); data = rest.concat(other);
+        var tot = data.reduce(function (s, d) { return s + d.v; }, 0);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        if (!tot) { out.textContent = 'Enter at least one count above zero.'; return; }
+        var x0 = 56, x1 = 520, y0 = 20, y1 = 210, bw = (x1 - x0) / data.length, mx = Math.max.apply(null, data.map(function (d) { return d.v; })), run = 0, pts = [], hit = null;
+        var ink = 'var(--ink, #ddd)', muted = 'var(--muted, #999)';
+        el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: muted }); el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: muted });
+        data.forEach(function (d, i) {
+          var h = (y1 - y0) * d.v / mx, bx = x0 + i * bw + bw * 0.15;
+          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: 'var(--accent, #c9a66b)' });
+          el('text', { x: bx + bw * 0.35, y: y1 - h - 4, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.v);
+          el('text', { x: bx + bw * 0.35, y: y1 + 16, 'text-anchor': 'middle', 'font-size': 12, fill: ink }, d.c.length > 12 ? d.c.slice(0, 11) + '.' : d.c);
+          run += d.v; var pc = 100 * run / tot; pts.push((bx + bw * 0.35) + ',' + (y1 - (y1 - y0) * pc / 100)); if (hit === null && pc >= 80) hit = i + 1;
+        });
+        el('line', { x1: x0, y1: y1 - (y1 - y0) * 0.8, x2: x1, y2: y1 - (y1 - y0) * 0.8, stroke: muted, 'stroke-dasharray': '4 3' }); el('text', { x: x1 + 4, y: y1 - (y1 - y0) * 0.8 + 4, 'font-size': 11, fill: muted }, '80%');
+        el('polyline', { points: pts.join(' '), fill: 'none', stroke: ink, 'stroke-width': 2 });
+        el('text', { x: 8, y: 14, 'font-size': 12, fill: muted }, 'Count');
+        var top = data[0], share = 100 * top.v / tot;
+        out.textContent = 'Total ' + tot + '. Largest: ' + top.c + ' at ' + share.toFixed(1) + '%. ' + hit + ' of ' + data.length + ' categories reach 80% of the total.' + (share < 100 / data.length * 1.3 ? ' The bars are close to even, so this chart gives little priority; try another breakdown.' : '');
+      }
+      draw();
     }
 
     function wVariation(w) {
