@@ -165,6 +165,22 @@
       $$('details.ss-dom').forEach(function (d) { var any = $$('[data-search]', d).some(function (x) { return !x.hidden; }); d.hidden = !any; if (t && any) d.open = true; });
       $('#ss-qcount').textContent = t ? n + ' match' + (n === 1 ? '' : 'es') : '';
     });
+    /* catalogue cards: search and section filter */
+    var grid = $('#ssx-grid');
+    if (grid) {
+      var sq = $('#ssx-q'), tabs = $$('#ssx-tabs button'), cnt = $('#ssx-count'), none = $('#ssx-none'), dom = '';
+      var apply = function () {
+        var t = sq.value.trim().toLowerCase(), n = 0;
+        $$('.lsx-card', grid).forEach(function (c) {
+          var m = (!dom || c.getAttribute('data-dom') === dom) && (!t || c.getAttribute('data-search').indexOf(t) >= 0);
+          c.hidden = !m; if (m) n++;
+        });
+        cnt.textContent = n + (n === 1 ? ' lesson' : ' lessons'); if (none) none.style.display = n ? 'none' : 'block';
+      };
+      sq.addEventListener('input', apply);
+      tabs.forEach(function (bt) { bt.addEventListener('click', function () { dom = bt.getAttribute('data-dom') || ''; tabs.forEach(function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); }); apply(); }); });
+      apply();
+    }
     /* anchors scroll below the sticky header and keep Back working */
     $$('.ss-jump a').forEach(function (a) { a.addEventListener('click', function () { var id = a.getAttribute('href').slice(1), t = document.getElementById(id); if (t) { t.setAttribute('tabindex', '-1'); setTimeout(function () { t.focus({ preventScroll: true }); }, 60); } }); });
   }
