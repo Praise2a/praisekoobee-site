@@ -118,10 +118,10 @@ HOME_MAIN = '''<main id="view-home">
     <ul class="pk-metrics" aria-label="Track record">
       <li><b>8</b><span>Mills</span></li>
       <li><b>1,200+</b><span>Projects in portfolio</span></li>
-      <li><b>$20M+</b><span>Documented savings</span></li>
+      <li><b>$20M+</b><span>Realized savings</span></li>
       <li><b>7</b><span>Original frameworks</span></li>
     </ul>
-    <p class="pk-metnote">Results from my role leading the business system at a Canadian steel and tubular producer. They are employment results, not separate client engagements.</p>
+    <p class="pk-metnote">These achievements reflect my leadership experience at a Canadian steel and tubular manufacturer. Financial savings were reported by Finance.</p>
   </div>
 </section>
 
@@ -242,19 +242,20 @@ HOME_MAIN = '''<main id="view-home">
     <div>
       <p class="eyebrow">About</p>
       <h2 id="h-about" style="margin-top:12px">Grounded in operations.<br><em>Driven by strategy and execution.</em></h2>
-      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. My work brings together engineering, business strategy, continuous improvement and organizational change to translate strategic priorities into measurable and sustainable performance.</p>
-      <p class="bio">My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. The portfolio encompassed more than 1,200 improvement projects and over $20 million in documented savings.</p>
-      <p class="bio">My approach is grounded in systems thinking, evidence-based decision-making and the practical realities of industrial operations. These experiences shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution and operational excellence.</p>
+      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. I bring together engineering, business strategy, continuous improvement and organizational change to help organizations translate strategic priorities into measurable and sustainable business outcomes.</p>
+      <p class="bio">My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. I built and led a team of five responsible for managing a portfolio of more than 1,200 improvement projects that delivered over $20 million in realized savings, as reported by Finance. I presented portfolio performance and results to executive leadership weekly.</p>
+      <p class="bio">My approach is rooted in systems thinking, evidence-based decision-making and the practical realities of industrial operations. I believe sustainable improvement requires clear strategic direction, disciplined execution and the development of people and organizational capabilities.</p>
+      <p class="bio">These principles shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution, operational performance and organizational improvement.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
-        <li><b>Industries</b><span><span class="pk-ln">Steel and tubular manufacturing: melt shop, casting, rolling mill, scrap processing and shipping operations</span><span class="pk-ln">Supply chain</span><span class="pk-ln">Energy</span></span></li>
+        <li><b>Industries</b><span><span class="pk-ln">Heavy Manufacturing</span><span class="pk-ln">Transportation &amp; Logistics</span><span class="pk-ln">Energy</span></span></li>
         <li><b>Location</b><span>Regina, Saskatchewan, Canada</span></li>
         <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
       </ul>
       <details class="pk-more-bio">
         <summary>Read the full background</summary>
         <h4>Professional experience</h4>
-        <p>My leadership experience is in steel and tubular manufacturing. The mills were four in Regina and four in Alberta, at Red Deer, Calgary, Camrose and Edmonton, with more than a thousand employees. I built and led the team of five that ran it, and I took the results to the executive table every week. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
+        <p>The eight mills employed more than a thousand people across four sites in Regina and one each in Red Deer, Calgary, Camrose and Edmonton, Alberta. I work as comfortably with unionized crews, contractors and vendors on the floor as I do with directors and VPs at the review table.</p>
         <h4>Engineering and industrial operations</h4>
         <p>I was on the equipment before I was in the framework. I scope and lead multi-disciplinary capital, maintenance and operational projects with Operations, Engineering, Maintenance, Capital, IT and Finance. I build the schedule and the recovery plan when it slips, prepare the cost estimate, track spend against budget, and hold the scope with change control and Management of Change.</p>
         <h4>Strategy planning, deployment and execution</h4>
