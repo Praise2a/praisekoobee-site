@@ -261,7 +261,7 @@ function compareList(){setTitle('Compare metrics'); crumbs([['Compare metrics']]
 function compare(id){var c=D.comps.filter(function(x){return x.id===id})[0]; if(!c){location.replace('#/compare');return}
   setTitle(c.n); crumbs([['Compare metrics','#/compare'],[c.n]]);
   var ks=c.k.map(function(x){return K[x]});
-  function row(lab,fn){return '<tr><th scope="row">'+lab+'</th>'+ks.map(function(k){return '<td>'+fn(k)+'</td>'}).join('')+'</tr>'}
+  function row(lab,fn){return '<tr><th scope="row">'+lab+'</th>'+ks.map(function(k){return '<td data-k="'+esc(k.ab||k.n)+'">'+fn(k)+'</td>'}).join('')+'</tr>'}
   var h='<div class="page-head"><span class="status-label"><i></i>Comparison</span><h1 style="margin-top:20px">'+esc(c.n)+'</h1><p class="standfirst">'+esc(c.purpose)+'</p></div>'+
    '<div class="km-tablewrap"><table class="km-cmp"><thead><tr><th></th>'+ks.map(function(k){return '<th scope="col"><a href="#/kpi/'+k.id+'">'+esc(k.ab||k.n)+'</a></th>'}).join('')+'</tr></thead><tbody>'+
    row('Definition',function(k){return esc(k.def)})+row('Formula',function(k){return '<span class="km-formula">'+esc(k.f)+'</span>'})+row('Purpose',function(k){return esc(k.why)})+

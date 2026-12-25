@@ -232,8 +232,13 @@ p.km-q span{display:block;font-family:var(--body);font-size:.62rem;letter-spacin
 #km-app{overflow-wrap:break-word}
 #km-app .km-formula,#km-app .km-refs a,#km-app .km-small{overflow-wrap:anywhere}
 @media (max-width:700px){
- .km-tablewrap:has(.km-cmp)::before{content:"Swipe sideways to see every column";display:block;font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
- .km-cmp{min-width:560px}
+ .km-cmp{min-width:0;border:0}
+ .km-cmp thead{display:none}
+ .km-cmp,.km-cmp tbody,.km-cmp tr,.km-cmp th,.km-cmp td{display:block;width:auto}
+ .km-cmp tr{border-top:1px solid var(--line);padding:14px 0 6px}
+ .km-cmp tbody th{border:0;padding:0 0 8px;white-space:normal}
+ .km-cmp td{border:0;padding:0 0 12px}
+ .km-cmp td::before{content:attr(data-k);display:block;font-weight:600;color:var(--paper);margin:0 0 4px}
  .km-heat th,.km-heat td{padding:6px 8px;font-size:.8rem}
 }
 
