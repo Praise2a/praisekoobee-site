@@ -384,7 +384,7 @@ mount:function(b,st,upd){
   var cols=h('div',{'class':'cols'}),left=h('div',{'class':'scroll'}),right=h('div'),chart=h('div'),res=h('div');
   var act=function(r){var i=r[1],n=r[2];return n===i?['Keep','']:(n===0&&i>0)?['Eliminate','bad']:(i===0&&n>0)?['Create','good']:n<i?['Reduce','warn']:['Raise','good']};
   function table(){rowTable(left,['Factor','Industry','New offer','Action'],st.r,function(r){var at=h('td');function f(){var a=act(r);at.innerHTML='';at.appendChild(h('span',{'class':'pill '+a[1],text:a[0]}))}f();return [h('td',{},txtIn(r[0],function(v){r[0]=v;upd();draw()},'Factor')),h('td',{},sel([0,1,2,3,4,5],r[1],function(v){r[1]=+v;upd();f();draw()},'Industry score')),h('td',{},sel([0,1,2,3,4,5],r[2],function(v){r[2]=+v;upd();f();draw()},'New offer score')),at]},function(){st.r.push(['New factor',3,3])},'Add a factor',function(){table();draw()})}
-  function draw(){chart.innerHTML='';var n=st.r.length,W=460,H=260,L=36,Rr=14,S=svg(W,H),x=function(i){return n>1?L+(W-L-Rr)*i/(n-1):W/2},y=function(v){return 14+(H-70)*(1-v/5)};
+  function draw(){chart.innerHTML='';var n=st.r.length,W=460,H=260,L=36,Rr=14,S=svg(W,H),x=function(i){return n>1?L+(W-L-Rr)*i/(n-1):W/2},y=function(v){return 36+(H-92)*(1-v/5)};
     S.appendChild(s('line',{x1:L,y1:y(0),x2:W-Rr,y2:y(0),'class':'ax'}));[0,5].forEach(function(v){S.appendChild(s('text',{x:L-6,y:y(v)+3,'text-anchor':'end','class':'lb'},v?'5 high':'0 none'))});
     [['mu',1],['acs',2]].forEach(function(p){var pts=st.r.map(function(r,i){return x(i)+','+y(r[p[1]])}).join(' ');S.appendChild(s('polyline',{points:pts,'class':p[0]==='acs'?'acs':'',fill:'none',stroke:p[0]==='mu'?'var(--steel)':'',style:p[0]==='mu'?'stroke-width:2;stroke-dasharray:5 4':''}))});
     st.r.forEach(function(r,i){S.appendChild(s('circle',{cx:x(i),cy:y(r[2]),r:4,'class':'ac'}));S.appendChild(s('text',{x:x(i),y:y(r[2])-8,'text-anchor':'middle','class':'lb'},String(r[2])));var t=s('text',{x:x(i),y:H-40,'text-anchor':'end',transform:'rotate(-30 '+x(i)+' '+(H-40)+')'},r[0].length>16?r[0].slice(0,15)+'\u2026':r[0]);S.appendChild(t)});
@@ -479,7 +479,14 @@ mount:function(b,st,upd){
   function draw(){chart.innerHTML='';var S=svg(380,340),L=40,T0=14,W=330,H=270,x=function(v){return L+W*v/10.5},y=function(v){return T0+H*(1-v/10.5)};
     S.appendChild(s('rect',{x:L,y:T0,width:W,height:H,'class':'ax'}));S.appendChild(s('line',{x1:x(5.5),y1:T0,x2:x(5.5),y2:T0+H,'class':'gr'}));S.appendChild(s('line',{x1:L,y1:y(5.5),x2:L+W,y2:y(5.5),'class':'gr'}));
     [['Bottleneck',L+6,T0+14],['Strategic',L+W-6,T0+14,'end'],['Non-critical',L+6,T0+H-8],['Leverage',L+W-6,T0+H-8,'end']].forEach(function(q){S.appendChild(s('text',{x:q[1],y:q[2],'class':'lb','text-anchor':q[3]||'start'},q[0]))});
-    st.r.forEach(function(r){S.appendChild(s('circle',{cx:x(r[1]),cy:y(r[2]),r:6,'class':'ac'}));S.appendChild(s('text',{x:x(r[1]),y:y(r[2])-9,'text-anchor':'middle'},r[0].length>14?r[0].slice(0,13)+'\u2026':r[0]))});
+    var placed=[];st.r.forEach(function(r){S.appendChild(s('circle',{cx:x(r[1]),cy:y(r[2]),r:6,'class':'ac'}))});
+    st.r.forEach(function(r){var nm=r[0].length>18?r[0].slice(0,17)+'\u2026':r[0],w=nm.length*6.4+4,cx=x(r[1]),cy=y(r[2]);
+      var tries=[[cx,cy-10,'middle'],[cx,cy+19,'middle'],[cx+10,cy+4,'start'],[cx-10,cy+4,'end'],[cx,cy-24,'middle'],[cx,cy+33,'middle']],pick=tries[0];
+      for(var q=0;q<tries.length;q++){var t=tries[q],x1=t[2]==='middle'?t[0]-w/2:t[2]==='start'?t[0]:t[0]-w,y1=t[1]-11,ok=x1>=L-2&&x1+w<=L+W+2&&y1>=T0-2&&t[1]<=T0+H;
+        for(var k=0;k<placed.length&&ok;k++){var p=placed[k];if(x1<p[0]+p[2]&&x1+w>p[0]&&y1<p[1]+13&&y1+13>p[1])ok=false}
+        st.r.forEach(function(o){if(o===r)return;var dx=x(o[1]),dy=y(o[2]);if(dx>x1-7&&dx<x1+w+7&&dy>y1-7&&dy<y1+20)ok=false});
+        if(ok){pick=t;break}}
+      var x1b=pick[2]==='middle'?pick[0]-w/2:pick[2]==='start'?pick[0]:pick[0]-w;placed.push([x1b,pick[1]-11,w]);S.appendChild(s('text',{x:pick[0],y:pick[1],'text-anchor':pick[2]},nm))});
     S.appendChild(s('text',{x:L+W/2,y:T0+H+24,'text-anchor':'middle'},'Profit impact (low to high)'));S.appendChild(s('text',{x:12,y:T0+H/2,'text-anchor':'middle',transform:'rotate(-90 12 '+(T0+H/2)+')'},'Supply risk'));chart.appendChild(S);
     res.innerHTML='';['Strategic','Leverage','Bottleneck','Non-critical'].forEach(function(q){var items=st.r.filter(function(r){return Q(r)[0]===q});if(items.length)res.appendChild(verdict(q+': '+items.map(function(r){return r[0]}).join(', ')+'. Strategy: '+Q(items[0])[1]+'.',''))})}
   right.appendChild(chart);right.appendChild(res);cols.appendChild(left);cols.appendChild(right);b.appendChild(cols);table();draw()}});
