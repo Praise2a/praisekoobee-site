@@ -4,7 +4,7 @@ import math
 import numpy as np
 import scipy.stats as S
 import green_course, black_course
-import yb16 as A, yb17 as B
+import yb16 as A, yb17 as B, yb18 as C
 from mbx import *
 
 def ranks(v): return S.rankdata(v, method='average')
@@ -19,7 +19,9 @@ def write(outdir):
              'Constraint: FMEA before and after, the 5S audit, station capacity and the constraint.',
              'Reliability: MTBF from a test with survivors, availability, system reliability and a Weibull fit.',
              'Design: weighted Pugh concept selection and a tolerance stack by worst case and root sum of squares.',
-             'Business: cost of poor quality, a balanced scorecard and earned value.']
+             'Business: cost of poor quality, a balanced scorecard and earned value.',
+             'Box-Cox: the log-likelihood over a grid of lambda, the best value and its interval, and capability on the raw and transformed scale.',
+             'Nested: a nested analysis of variance with the correct error terms and the variance components.']
     x = new(outdir, 'black-methods-workbook.xlsx', 'Black Belt methods workbook (simulated data)', steps); H, B_, IN = x.H, x.B, x.IN
 
     # ---- 1 Nonparametric
@@ -228,6 +230,45 @@ def write(outdir):
     k.multi_chart(k.ws('Business'), 'L3', 'Planned value, earned value and actual cost ($)', 'Business', '$I$%d:$I$%d' % (e0 + 2, e0 + 11), [('Planned value', '$J$%d:$J$%d' % (e0 + 2, e0 + 11), GREY), ('Earned value', '$K$%d:$K$%d' % (e0 + 2, e0 + 11), INKC), ('Actual cost', '$L$%d:$L$%d' % (e0 + 2, e0 + 11), GOLD)], kind='line', xt='Week', yt='$', size=(560, 320), yfmt='#,##0')
     k.col_chart(k.ws('Business'), 'A%d' % (sr2 + 6), 'Cost of quality by category ($ a year)', 'Business', '$A$4:$A$%d' % (3 + ncq), '$B$4:$B$%d' % (3 + ncq), name='Cost', yt='$', size=(520, 280), yfmt='#,##0', ymin=0)
 
+    # ---- 11 Box-Cox
+    s = x.sheet('Box-Cox', 'Box-Cox transformation and capability of skewed curing times', {'A:A': 16, 'B:B': 12, 'C:C': 3, 'D:D': 40, 'E:E': 16, 'F:H': 18, 'I:I': 20})
+    cur = [float(v) for v in C.CUR]; nn = len(cur)
+    grid(x, s, 2, 0, ['Curing time (min)', 'ln(time)'], [[v, F('=LN(A%d)' % (4 + i), math.log(v), 'n4')] for i, v in enumerate(cur)])
+    lo, hi = 4, 3 + nn
+    ra, rb = 'A%d:A%d' % (lo, hi), 'B%d:B%d' % (lo, hi)
+    mr, sr = float(np.mean(cur)), float(np.std(cur, ddof=1)); ml, sl = float(np.mean(np.log(cur))), float(np.std(np.log(cur), ddof=1))
+    nrm = lambda z: float(1 - S.norm.cdf(z))
+    kv(x, s, 2, 3, [('Number of readings', F('=COUNT(%s)' % ra, nn, 'int')), ('Sum of ln(time)', F('=SUM(%s)' % rb, float(np.sum(np.log(cur))), 'n4')), ('Upper limit (min)', C.USL_C),
+                    ('Mean of the raw times', F('=AVERAGE(%s)' % ra, mr, 'n2')), ('Standard deviation, raw', F('=STDEV(%s)' % ra, sr, 'n2')), ('Mean of ln(time)', F('=AVERAGE(%s)' % rb, ml, 'n4')), ('Standard deviation of ln(time)', F('=STDEV(%s)' % rb, sl, 'n4')),
+                    ('Ppk if the raw data are treated as normal', F('=(E5-E6)/(3*E7)', C.PPK_RAW, 'n2')), ('Ppk after the log transformation', F('=(LN(E5)-E8)/(3*E9)', C.PPK_L, 'n2')),
+                    ('Parts above the limit, raw model (ppm)', F('=(1-NORM.S.DIST(3*E10,TRUE))*1000000', C.PPM_RAW, 'int')), ('Parts above the limit, log model (ppm)', F('=(1-NORM.S.DIST(3*E11,TRUE))*1000000', C.PPM_L, 'int')),
+                    ('Best lambda on the grid', F('=INDEX(D20:D32,MATCH(MAX(F20:F32),F20:F32,0))', C.BEST, 'n2')), ('Highest log-likelihood', F('=MAX(F20:F32)', C.LLMAX, 'n2')), ('Cut-off below the maximum (95%)', F('=CHIINV(0.05,1)/2', float(S.chi2.isf(0.05, 1) / 2), 'n2'))])
+    grid(x, s, 18, 3, ['Lambda', 'Variance of the transformed values', 'Log-likelihood', 'Log-likelihood minus its maximum', 'Inside the 95% interval'],
+         [[g, F('=IF(D%d=0,VARP(%s),(SUMPRODUCT((%s^D%d)^2)-SUMPRODUCT(%s^D%d)^2/$E$3)/$E$3/D%d^2)' % (20 + i, rb, ra, 20 + i, ra, 20 + i, 20 + i), float(np.var(C.bc(C.CUR, g))), 'n4'),
+           F('=-$E$3/2*LN(E%d)+(D%d-1)*$E$4' % (20 + i, 20 + i), C.LLG[i], 'n2'), F('=F%d-$E$15' % (20 + i), C.LLG[i] - C.LLMAX, 'n2'), F('=IF(G%d>=-$E$16,"yes","no")' % (20 + i), 'yes' if C.LLG[i] - C.LLMAX >= -float(S.chi2.isf(0.05, 1) / 2) else 'no', 'b')] for i, g in enumerate(C.GRID)])
+    s.set_row(18, 48)
+    k.col_chart(k.ws('Box-Cox'), 'K3', 'Log-likelihood minus its maximum, by lambda', 'Box-Cox', '$D$20:$D$28', '$G$20:$G$28', name='Difference', yt='Log-likelihood difference', size=(520, 300), yfmt='0.0', ymin=-12, labels=False)
+
+    # ---- 12 Nested
+    s = x.sheet('Nested', 'Nested analysis of variance: lines, batches within lines, samples within batches', {'A:A': 10, 'B:B': 12, 'C:E': 11, 'F:F': 13, 'G:G': 3, 'H:H': 52, 'I:I': 16})
+    NE = C.NEST; rows = []
+    for li in range(C.NA):
+        for bi in range(C.NB):
+            r = 4 + li * C.NB + bi
+            rows.append([li + 1, bi + 1] + [float(v) for v in NE[li, bi]] + [F('=AVERAGE(C%d:E%d)' % (r, r), float(np.mean(NE[li, bi])), 'n2')])
+    grid(x, s, 2, 0, ['Line', 'Batch', 'Sample 1', 'Sample 2', 'Sample 3', 'Batch mean'], rows); s.set_row(2, 34)
+    grid(x, s, 29, 0, ['Line', 'Line mean'], [[li + 1, F('=AVERAGE(F%d:F%d)' % (4 + li * C.NB, 3 + (li + 1) * C.NB), float(C.LINEM[li]), 'n2')] for li in range(C.NA)])
+    LM = 'B31:B%d' % (30 + C.NA)
+    kv(x, s, 2, 7, [('Lines', C.NA), ('Batches within each line', C.NB), ('Samples within each batch', C.NN), ('Grand mean', F('=AVERAGE(C4:E15)', C.GRAND, 'n2')),
+                    ('Sum of squares, line', F('=I4*I5*DEVSQ(%s)' % LM, C.SSA, 'n2')), ('Sum of squares, batch within line', F('=I5*(DEVSQ(F4:F7)+DEVSQ(F8:F11)+DEVSQ(F12:F15))', C.SSBA, 'n2')), ('Sum of squares, error', F('=DEVSQ(C4:E15)-I7-I8', C.SSE, 'n2')),
+                    ('Degrees of freedom, line', F('=I3-1', C.DFA, 'int')), ('Degrees of freedom, batch within line', F('=I3*(I4-1)', C.DFB, 'int')), ('Degrees of freedom, error', F('=I3*I4*(I5-1)', C.DFE, 'int')),
+                    ('Mean square, line', F('=I7/I10', C.MSA, 'n2')), ('Mean square, batch within line', F('=I8/I11', C.MSB, 'n2')), ('Mean square, error', F('=I9/I12', C.MSE, 'n2')),
+                    ('F for lines (against batches)', F('=I13/I14', C.FA, 'n2')), ('p for lines', F('=FDIST(I16,I10,I11)', C.PA, 'n4')), ('F for batches (against error)', F('=I14/I15', C.FB, 'n2')), ('p for batches', F('=FDIST(I18,I11,I12)', C.PB, 'n4')),
+                    ('F for lines against error (the wrong test)', F('=I13/I15', C.FA_WRONG, 'n2')), ('p for that wrong test', F('=FDIST(I20,I10,I12)', C.PA_WRONG, 'n4')),
+                    ('Variance component, line', F('=MAX(0,(I13-I14)/(I4*I5))', C.VA, 'n3')), ('Variance component, batch within line', F('=MAX(0,(I14-I15)/I5)', C.VB, 'n3')), ('Variance component, sample within batch', F('=I15', C.VE, 'n3')),
+                    ('Share of variance, line (%)', F('=I22/SUM(I22:I24)*100', C.SHARE[0], 'n1')), ('Share of variance, batch within line (%)', F('=I23/SUM(I22:I24)*100', C.SHARE[1], 'n1')), ('Share of variance, sample within batch (%)', F('=I24/SUM(I22:I24)*100', C.SHARE[2], 'n1'))])
+    k.col_chart(k.ws('Nested'), 'K3', 'Share of the total variance (%)', 'Nested', '$H$25:$H$27', '$I$25:$I$27', name='Share', yt='Percent', size=(520, 300), yfmt='0', ymin=0)
+
     # ---- exercise: three small problems on new data
     def ex(xs_):
         L = Lay(xs_)
@@ -244,7 +285,7 @@ def write(outdir):
     finish(k, ex, ch, 'The kanban count is %d, the CPI is 0.75 and the estimate at completion is $%s.' % (math.ceil(60 * 2.0 * 1.2 / 10), format(round(_eac), ',')), 'Black methods', len(steps))
     cov('methods', 'nonparametric-tests-when-the-data-are-not-normal', 'multiple-and-logistic-regression', 'response-surface-methods-curvature-and-optimum-settings', 'power-sample-size-and-intervals-for-individual-values',
         'after-the-anova-multiple-comparisons-and-unequal-variances', 'pull-kanban-levelling-and-cells-sized-and-balanced', 'mistake-proofing-5s-and-managing-the-constraint-with-numbers', 'reliability-the-bathtub-curve-mtbf-availability-and-systems',
-        'design-selection-tools-pugh-triz-and-tolerance-by-simulation', 'cost-of-poor-quality-the-balanced-scorecard-and-earned-value')
+        'design-selection-tools-pugh-triz-and-tolerance-by-simulation', 'cost-of-poor-quality-the-balanced-scorecard-and-earned-value', 'non-normal-data-box-cox-transformations-and-capability', 'nested-designs-fixed-and-random-factors-and-the-doe-vocabulary')
 
 if __name__ == '__main__':
     import sys; write(sys.argv[1] if len(sys.argv) > 1 else '/tmp/gap3')
