@@ -39,7 +39,7 @@ FW = {
              '/frameworks/dift-index/', 'DIFT Index'),
     'scale': ('SCALE', 'Strategy deployment',
               'One yield target for many products, so the hard ones look like failures and the easy ones like wins.',
-              'Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. Acts at G4 to G5, where results are tracked and sustained. Leadership picks how far above the median the target sits according to what it will commit to.',
+              'Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting and tracking yield targets by product mix in batch manufacturing, each stage ending in a gate. Acts at G4 to G5, where results are tracked and sustained. Leadership picks how far above the median the target sits according to what it will commit to.',
               '/frameworks/scale/', 'SCALE'),
     'funnel': ('The Asymmetric Funnel, applied in the G-Framework', 'Applied in the G-Framework',
                'Strategy, deployment and execution that do not connect.',

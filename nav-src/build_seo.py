@@ -32,7 +32,7 @@ TITLES = {  # path: (title, description)
  '/frameworks/4d-approach/': ('Capital Program Requirements and Commissioning | The 4D Approach',
        'Discover, Design, Decide, Deliver: four phases and four gates for revalidating a requirements set with the people who will have to live with it.'),
  '/frameworks/scale/': ('Mix-Adjusted Yield Targets | SCALE Framework',
-       'SCALE sets yield targets by product mix in five stages, Screen, Calibrate, Agree, Launch and Evaluate, each with a gate.'),
+       'SCALE sets and tracks yield targets by product mix in five stages, Screen, Calibrate, Agree, Launch and Evaluate, each with a gate.'),
  '/lean-games/': ('Lean Manufacturing Games | Interactive 3D Simulations',
        'Eight interactive 3D games on flow, changeover, jidoka, 5S, value stream mapping, heijunka and portfolio gates. Change a decision and see the effect on the numbers.'),
  '/lean-sensei/': ('Lean Manufacturing Training Online | Lean Sensei Courses',
