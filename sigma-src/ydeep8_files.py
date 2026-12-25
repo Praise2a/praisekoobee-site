@@ -120,10 +120,10 @@ def write(outdir):
     # ---- Exercise chart: reads the learner's answers; lines appear as they type
     ec = k.sheet('Exercise chart', 'Exercise chart: draws from your answers on the Exercise tab', {'A:A': 100}); ec.set_margins(0.4, 0.4, 0.5, 0.5)
     ec.write('A2', 'Type the mean, UCL and LCL on the Exercise tab and the lines appear here. A red mark shows a changeover outside your limits. Fill the Moving range column to draw the lower chart.', k.NOTE)
-    k.ctrl_chart(ec, 'A4', 'Pack line B changeover time: individuals chart (from your answers)', 'Exercise', 'E', 'F', 5, X_CT, ans(4), ans(6), ans(7), xt='Changeover number', yt='Minutes', size=(900, 360), ymin=24, ymax=40)
-    k.limit_chart(ec, 'A25', 'Moving range chart (from your answers)', 'Exercise', 'E', 'G', 6, [None] * 19, [('Upper limit', ans(8), None, GREY, 'dash'), ('Average MR', ans(5), None, GOLD, 'solid')], hi=(ans(8), None), cat_r0=6, xt='Changeover number', yt='Minutes', size=(900, 320), ymin=0, ymax=10)
+    k.ctrl_chart(ec, 'A4', 'Pack line B changeover time: individuals chart (from your answers)', 'Exercise', 'E', 'F', 5, X_CT, ans(4), ans(6), ans(7), xt='Changeover number', yt='Minutes', size=(900, 360))
+    k.limit_chart(ec, 'A25', 'Moving range chart (from your answers)', 'Exercise', 'E', 'G', 6, [None] * 19, [('Upper limit', ans(8), None, GREY, 'dash'), ('Average MR', ans(5), None, GOLD, 'solid')], hi=(ans(8), None), cat_r0=6, xt='Changeover number', yt='Minutes', size=(900, 320))
     # ---- Solution and Solution chart
     rec = ('The limits are %.1f to %.1f minutes and 19 of 20 changeovers sit inside them, so the process is stable apart from changeover %d at %.1f minutes. Do not change the standard because of one point: find out what happened that day (crane delay, wrong film, a new operator), fix that cause if it can recur, and leave the limits alone until you have a run of normal data. Do not re-time every task or retrain the crew on the strength of one signal.' % (XS['lcl'], XS['ucl'], X_OUT[0], X_CT[X_OUT[0] - 1]))
     k.solution(items, rec)
-    control_tab(k, 'Solution chart', 'Solution: pack line B, solved from the Exercise data', X_CT, src=('Exercise', 'F', 5), ymin=24, ymax=40)
+    control_tab(k, 'Solution chart', 'Solution: pack line B, solved from the Exercise data', X_CT, src=('Exercise', 'F', 5))
     k.close()

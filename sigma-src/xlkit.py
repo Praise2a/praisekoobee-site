@@ -62,29 +62,29 @@ class Kit:
         """Line chart of cell values with limit lines labelled in a right margin. vals: cached values (None = blank cell). lines: (name, cell_ref, cached or None, colour, dash).
         hi, lo: (cell_ref, cached) limits for the red signal marks. Helper columns live on the hidden Calc sheet; every series reads cells, so the chart updates."""
         cs = self._calc(); c0 = self._cc; n = len(vals); nl = len(lines); cat_r0 = cat_r0 or r0; q = "'%s'!" % src_sheet; self._cc += nl + 3
-        ymin = 0 if ymin is None else ymin; NP = ymin - 1000000   # blank or not a signal: park the point far below the axis minimum, so it is clipped in Excel and LibreOffice alike
+        NP = '#N/A'   # blank or not a signal: NA() leaves the point out in Excel (documented behaviour); the axis scales itself
         cs.write(0, c0, val_name); cs.write(0, c0 + nl + 1, 'Signal')
         for j, ln in enumerate(lines): cs.write(0, c0 + 1 + j, ln[0])
         hv = hi[1] if hi else None; lv = lo[1] if lo else None; sigs = []
         for i, v in enumerate(vals):
             r = i + 1; src = '%s$%s$%d' % (q, val_col, r0 + i)
-            cs.write_formula(r, c0, '=IF(ISNUMBER(%s),%s,%d)' % (src, src, NP), None, v if v is not None else NP)
-            for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,%d)' % (ref, ref, NP), None, cv if cv is not None else NP)
+            cs.write_formula(r, c0, '=IF(ISNUMBER(%s),%s,NA())' % (src, src), None, v if v is not None else NP)
+            for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,NA())' % (ref, ref), None, cv if cv is not None else NP)
             vc = '%s%d' % (_col(c0), r + 1); parts = []
             if hi: parts.append('AND(ISNUMBER(%s),%s>%s)' % (hi[0], vc, hi[0]))
             if lo: parts.append('AND(ISNUMBER(%s),%s<%s)' % (lo[0], vc, lo[0]))
             hit = v is not None and ((hv is not None and v > hv) or (lv is not None and v < lv)); sigs.append(v if hit else None)
-            cs.write_formula(r, c0 + nl + 1, '=IF(ISNUMBER(%s),IF(OR(%s),%s,%d),%d)' % (vc, ','.join(parts) or 'FALSE', vc, NP, NP), None, v if hit else NP)
+            cs.write_formula(r, c0 + nl + 1, '=IF(ISNUMBER(%s),IF(OR(%s),%s,NA()),NA())' % (vc, ','.join(parts) or 'FALSE', vc), None, v if hit else NP)
         r = n + 1   # one extra category past the last observation: the limit lines run on to it and carry the labels, clear of the data points
-        cs.write(r, c0, NP); cs.write(r, c0 + nl + 1, NP)
-        for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,%d)' % (ref, ref, NP), None, cv if cv is not None else NP)
+        cs.write_formula(r, c0, '=NA()', None, '#N/A'); cs.write_formula(r, c0 + nl + 1, '=NA()', None, '#N/A')
+        for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,NA())' % (ref, ref), None, cv if cv is not None else NP)
         rng = lambda c, r1=2, extra=1: "='Calc'!$%s$%d:$%s$%d" % (_col(c), r1, _col(c), r1 + n - 1 + extra)
         cat = "=%s$%s$%d:$%s$%d" % (q, cat_col, cat_r0, cat_col, cat_r0 + n)
         ch = self.wb.add_chart({'type': 'line'})
-        ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0, extra=0), 'values_data': [NP if v is None else v for v in vals], 'line': {'color': INKC, 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': INKC}, 'border': {'color': INKC}}})
-        ch.add_series({'name': 'Signal', 'categories': cat, 'values': rng(c0 + nl + 1, extra=0), 'values_data': [NP if v is None else v for v in sigs], 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
+        ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0, extra=0), 'values_data': [v for v in vals], 'line': {'color': INKC, 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': INKC}, 'border': {'color': INKC}}})
+        ch.add_series({'name': 'Signal', 'categories': cat, 'values': rng(c0 + nl + 1, extra=0), 'values_data': [v for v in sigs], 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
         for j, (nm, ref, cv, colr, dash) in enumerate(lines):
-            ch.add_series({'name': nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [NP if cv is None else cv] * (n + 1), 'line': {'color': colr, 'width': 1.5, 'dash_type': dash}, 'marker': {'type': 'none'},
+            ch.add_series({'name': '   ' + nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [cv] * (n + 1), 'line': {'color': colr, 'width': 1.5, 'dash_type': dash}, 'marker': {'type': 'none'},
                            'data_labels': {'series_name': True, 'value': True, 'separator': ' ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell()
         self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax, plot_right=True); ws.insert_chart(anchor, ch); return ch
@@ -106,6 +106,12 @@ class Kit:
         ch = self.wb.add_chart({'type': 'bar'})
         ch.add_series({'name': name, 'categories': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 2), _col(c0 + 2), n + 1), 'values': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 3), _col(c0 + 3), n + 1), 'fill': {'color': GOLD}, 'data_labels': {'value': True, 'num_format': yfmt, 'font': {'size': 9}}})
         self._fmt_chart(ch, title, '', name, size, legend=None, ymin=ymin); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': name, 'name_font': {'size': 10}, 'min': ymin}); ws.insert_chart(anchor, ch); return ch
+    def gantt(self, ws, anchor, title, sheet, cats, starts, durs, size=(620, 300), xt='Day'):
+        """Gantt chart as a stacked bar: an invisible start bar then the duration bar, tasks listed top to bottom. Reads cells, so it moves with the schedule."""
+        ch = self.wb.add_chart({'type': 'bar', 'subtype': 'stacked'}); q = lambda r: "='%s'!%s" % (sheet, r)
+        ch.add_series({'name': 'Start', 'categories': q(cats), 'values': q(starts), 'fill': {'none': True}, 'border': {'none': True}})
+        ch.add_series({'name': 'Days', 'categories': q(cats), 'values': q(durs), 'fill': {'color': GOLD}, 'data_labels': {'value': True, 'font': {'size': 9}}})
+        self._fmt_chart(ch, title, '', xt, size, legend=None, ymin=0); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': xt, 'name_font': {'size': 10}, 'min': 0}); ws.insert_chart(anchor, ch); return ch
     def col_chart(self, ws, anchor, title, sheet, cats, vals, name='Value', xt='', yt='', color=GOLD, size=(560, 300), kind='column', yfmt=None, labels=True, ymin=None, ymax=None):
         ch = self.wb.add_chart({'type': kind}); s = {'name': name, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, vals), 'fill': {'color': color}}
         if labels: s['data_labels'] = {'value': True, 'font': {'size': 9}}
@@ -115,7 +121,7 @@ class Kit:
         t = {'type': kind}
         if subtype: t['subtype'] = subtype
         ch = self.wb.add_chart(t)
-        for nm, rg, colr in series: ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, rg), 'fill': {'color': colr}, 'line': {'color': colr}})
+        for nm, rg, colr in series: ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'fill': {'color': colr}, 'line': {'color': colr}})
         self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
     def scatter(self, ws, anchor, title, sheet, xr, yr, xt='', yt='', size=(560, 320), xmin=None, xmax=None, ymin=None, ymax=None, trend=True):
         ch = self.wb.add_chart({'type': 'scatter'}); s = {'name': 'Observations', 'categories': "='%s'!%s" % (sheet, xr), 'values': "='%s'!%s" % (sheet, yr), 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': GOLD}, 'border': {'color': INKC}}}
@@ -131,7 +137,7 @@ class Kit:
         """series: (name, range, color, dashed, marker)."""
         ch = self.wb.add_chart({'type': 'line'})
         for nm, rg, colr, dashed, mk in series:
-            ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, rg), 'line': {'color': colr, 'width': 1.5, 'dash_type': 'dash' if dashed else 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
+            ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'line': {'color': colr, 'width': 1.5, 'dash_type': 'dash' if dashed else 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
         self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
     def pareto(self, ws, anchor, title, sheet, cats, counts, cum, yt='Count', size=(620, 330)):
         ch = self.wb.add_chart({'type': 'column'}); ch.add_series({'name': 'Count', 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, counts), 'fill': {'color': GOLD}})
