@@ -35,12 +35,17 @@ LESSON_C = up('corrective-action', L4C, guided=GUIDED_C, independent=INDEP_C, do
 RPN_B = 7 * 5 * 8; RPN_A = 7 * 2 * 2
 assert RPN_B == 280 and RPN_A == 28
 def bars_svg(title, cats, vals, caption, ylabel):
+    """Bar chart. Category names are wrapped onto up to four lines inside their own column, with clear space between neighbours;
+    when a word is too long for the column the names are tilted instead. The figure is only as tall as its labels need."""
     x0, y0, x1, y1 = 60, 20, 520, 220; mx = max(vals) * 1.15; bw = (x1 - x0) / len(cats); s = figs._axes(x0, y0, x1, y1, '', ylabel)
+    centers = [x0 + i * bw + bw * .5 for i in range(len(cats))]
+    ls, lh = figs.cat_labels(cats, centers, bw, y1 + 16)
     for i, (c, v) in enumerate(zip(cats, vals)):
         hh = (y1 - y0) * v / mx; bx = x0 + i * bw + bw * .2
         s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (bx, y1 - hh, bw * .6, hh, figs.ACC)
-        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="13" font-weight="700" text-anchor="middle">%s</text>' % (bx + bw * .3, y1 - hh - 6, figs.INK, v) + '<text x="%.1f" y="%d" fill="%s" font-size="12" text-anchor="middle">%s</text>' % (bx + bw * .3, y1 + 16, figs.INK, figs.E(c))
-    return figs._wrap(s, title, caption)
+        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="13" font-weight="700" text-anchor="middle">%s</text>' % (centers[i], y1 - hh - 6, figs.INK, v)
+    s += ls; hgt = y1 + 16 + lh + 6
+    return figs._wrap(s, title, caption, h=hgt)
 F_RPN2 = bars_svg('Risk priority number before and after', ['Before', 'After the interlock'], [RPN_B, RPN_A], 'Two bars: the risk priority number for the skipped length check was %d before and %d after the interlock was fitted. Occurrence fell from 5 to 2 and detection from 8 to 2.' % (RPN_B, RPN_A), 'RPN')
 L4D = (h('A case from the finishing line: make the right way the only way') + p('From the FMEA in the last lesson, the highest risk was <b>operator skips length check</b> (severity 7, occurrence 5, detection 8, RPN %d). Training and reminders had been tried. They work for a month. The preventive option is to <b>error-proof</b> the step: the cut-off station will not release the tube until the length reading is entered within tolerance.' % RPN_B)
     + tbl('Levels of error-proofing, strongest first', ['Level', 'What it does', 'Example here'], [('Eliminate the step', 'Remove the chance to make the error', 'Length measured and logged automatically by a laser'), ('Make it impossible', 'The wrong thing cannot happen', 'Station interlock: no release without an in-tolerance reading'), ('Detect and stop', 'The error is caught before it moves on', 'Alarm and line stop on an out-of-tolerance entry'), ('Warn', 'A signal that people may ignore', 'A light or reminder'), ('Train or rely on vigilance', 'Weakest, decays over time', 'Reminder at the shift start')])

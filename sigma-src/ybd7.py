@@ -12,15 +12,15 @@ A2, D3, D4, D2 = 0.577, 0.0, 2.114, 2.326
 CL_X = float(XB[:15].mean()); CL_R = float(RG[:15].mean())
 UCLX, LCLX = CL_X + A2 * CL_R, CL_X - A2 * CL_R; UCLR = D4 * CL_R; LCLR = D3 * CL_R; SIG = CL_R / D2
 OUT_X = [i for i, v in enumerate(XB) if v > UCLX or v < LCLX]
-def run8(x, cl):
-    for i in range(len(x) - 7):
-        w = x[i:i + 8]
-        if all(v > cl for v in w) or all(v < cl for v in w): return i + 8
+def run8(x, cl):   # run of nine on one side (Nelson rule 2); the name is kept
+    for i in range(len(x) - 8):
+        w = x[i:i + 9]
+        if all(v > cl for v in w) or all(v < cl for v in w): return i + 9
     return None
 RUN = run8(list(XB), CL_X); ARL = 1 / (1 - (ss.norm.cdf(3 - 1.0 * math.sqrt(SZ)) - ss.norm.cdf(-3 - 1.0 * math.sqrt(SZ))))
 SHIFT_SIG = 1.0; BETA = ss.norm.cdf(3 - SHIFT_SIG * math.sqrt(SZ)) - ss.norm.cdf(-3 - SHIFT_SIG * math.sqrt(SZ))
 assert OUT_X or RUN
-F_X = cc_svg('X-bar chart, limits from the first 15 subgroups', [float(v) for v in XB], CL_X, UCLX, LCLX, 'Means of 25 subgroups of five with limits from the first 15. %s' % ('The mean steps up from subgroup 19; the first point beyond the limit is subgroup %d.' % (OUT_X[0] + 1) if OUT_X else 'A run of eight on one side appears at subgroup %d.' % RUN), 'Mean', flags=set(OUT_X))
+F_X = cc_svg('X-bar chart, limits from the first 15 subgroups', [float(v) for v in XB], CL_X, UCLX, LCLX, 'Means of 25 subgroups of five with limits from the first 15. %s' % ('The mean steps up from subgroup 19; the first point beyond the limit is subgroup %d.' % (OUT_X[0] + 1) if OUT_X else 'A run of nine on one side appears at subgroup %d.' % RUN), 'Mean', flags=set(OUT_X))
 F_R = cc_svg('R chart', [float(v) for v in RG], CL_R, UCLR, LCLR, 'Subgroup ranges with the centre line %.2f and upper limit %.2f; the spread did not change.' % (CL_R, UCLR), 'Range')
 NP_, NP = 20, 150; DEFS = [int(v) for v in np.random.default_rng(902).binomial(NP, 0.06, NP_)]; PBAR = sum(DEFS) / (NP_ * NP)
 UCLP = PBAR + 3 * math.sqrt(PBAR * (1 - PBAR) / NP); LCLP = max(0, PBAR - 3 * math.sqrt(PBAR * (1 - PBAR) / NP))
@@ -28,12 +28,12 @@ CNT = [int(v) for v in np.random.default_rng(903).poisson(3.2, 20)]; CBAR = sum(
 CHART = [('Continuous, subgroups of 2 to 9', 'X-bar and R'), ('Continuous, subgroups of 10 or more', 'X-bar and S'), ('Continuous, individual values', 'Individuals and moving range'), ('Small shifts in continuous data', 'EWMA or CUSUM'), ('Defective units, varying sample size', 'p'), ('Defective units, constant sample size', 'np'), ('Defects per unit, constant area', 'c'), ('Defects per unit, varying area', 'u')]
 L8A = (h('A case from the filling line: when is a move a signal?') + F_X + F_R
     + p('Limits come from the first 15 subgroups of five (%s): X-bar centre line %.3f, R-bar %.3f, sigma from R-bar/d2 = %.3f. UCL for X-bar = %.3f + %.3f &times; %.3f = %.3f; LCL = %.3f; R upper limit = %.3f &times; %.3f = %.3f.' % (SIM, CL_X, CL_R, SIG, CL_X, A2, CL_R, UCLX, LCLX, D4, CL_R, UCLR))
-    + p('The R chart is stable; read it first, because the X-bar limits depend on a stable spread. %s Eight in a row on one side of the centre line is also a signal%s. With a one-sigma shift of individual values, the chance that one subgroup of five lies outside the limits is only %.0f percent, so the average run length to a signal is about %.1f subgroups: that is why run rules help.' % ('The mean chart signals at subgroup %d.' % (OUT_X[0] + 1) if OUT_X else 'No single point crosses the limit.', (' (found at subgroup %d)' % RUN) if RUN else ' (none here, because points beyond the limit came first)', 100 * (1 - BETA), ARL))
+    + p('The R chart is stable; read it first, because the X-bar limits depend on a stable spread. %s Nine in a row on one side of the centre line is also a signal%s. With a one-sigma shift of individual values, the chance that one subgroup of five lies outside the limits is only %.0f percent, so the average run length to a signal is about %.1f subgroups: that is why run rules help.' % ('The mean chart signals at subgroup %d.' % (OUT_X[0] + 1) if OUT_X else 'No single point crosses the limit.', (' (found at subgroup %d)' % RUN) if RUN else ' (none here, because points beyond the limit came first)', 100 * (1 - BETA), ARL))
     + h('Attribute charts') + p('For %d samples of %d with a mean defective rate of %.4f, the p chart limits are %.4f to %.4f (constant n, so np and p give the same message). For counts of defects per unit averaging %.2f, the c chart upper limit is %.2f.' % (NP_, NP, PBAR, LCLP, UCLP, CBAR, UCLC))
     + tbl('Choosing the chart', ['Data', 'Chart'], CHART)
     + p('<b>Rational subgroups</b> are chosen so that variation inside a subgroup is the common-cause noise and any change between subgroups is the signal. Subgrouping by shift hides a shift effect; subgrouping across shifts buries it inside the limits. The control chart tells you whether to react; the capability index tells you whether the process meets the specification. They answer different questions.')
     + PRAC('Put the chart choice and the subgroup rule on the control plan; the ' + GFW + ' gate then checks that the sustain mechanism will actually detect a shift.'))
-GUIDED_8A = guided(('Step 1. Choose the subgroup so noise is inside it.|', ['Consecutive parts from one source.']), ('Step 2. Compute limits from a stable stretch.|', ['R first, then X-bar.']), ('Step 3. Apply the rules: a point beyond the limits, eight in a row, six trending.|', ['Mark each signal and investigate.']), ('Step 4. Match the chart to the data type.|', ['Variable or attribute, size constant or not.']))
+GUIDED_8A = guided(('Step 1. Choose the subgroup so noise is inside it.|', ['Consecutive parts from one source.']), ('Step 2. Compute limits from a stable stretch.|', ['R first, then X-bar.']), ('Step 3. Apply the rules: a point beyond the limits, nine in a row, six trending.|', ['Mark each signal and investigate.']), ('Step 4. Match the chart to the data type.|', ['Variable or attribute, size constant or not.']))
 INDEP_8A = indep('A call centre samples 12 calls a day; mean handle time 6.4 min and R-bar 2.1; the chart constant A2 for n = 12 is 0.266. Find the X-bar limits.', '<p>UCL = 6.4 + 0.266 &times; 2.1 = <b>%.2f</b>; LCL = 6.4 &minus; 0.559 = <b>%.2f</b> min. A daily mean outside this is a signal.</p>' % (6.4 + 0.266 * 2.1, 6.4 - 0.266 * 2.1))
 LESSON_8A1 = up('xbar-r-chart-and-signals', L8A, guided=GUIDED_8A, independent=INDEP_8A, downloads=DL('control', 'the 25 subgroups with limits, the p-chart counts and the chart choice table.'))
 

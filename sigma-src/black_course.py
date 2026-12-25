@@ -1,6 +1,6 @@
 """Assembles the Black Belt lessons written so far (batch files yb1.py, yb2.py ...). The hand-built VII.A interaction lesson is in lessons2.py."""
 import importlib, os
-BATCHES = [m for m in ('yb1', 'yb2', 'yb3', 'yb4', 'yb5', 'yb6', 'yb7', 'yb8') if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py'))]
+BATCHES = [m for m in ('yb1', 'yb2', 'yb3', 'yb4', 'yb5', 'yb6', 'yb7', 'yb8', 'yb9', 'yb10') if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py'))]
 MODS = [importlib.import_module(m) for m in BATCHES]
 ALL = [l for m in MODS for l in m.LESSONS]
 

@@ -21,8 +21,8 @@ XBB = float(XB[:20].mean()); RB = float(RG[:20].mean())
 UCLX, LCLX = XBB + A2 * RB, XBB - A2 * RB; UCLR = D4 * RB; LCLR = D3 * RB; SIGW = RB / D2
 OUTX = [i for i in range(25) if XB[i] > UCLX or XB[i] < LCLX]
 RUN = []
-for i in range(7, 25):
-    seg = XB[i - 7:i + 1]
+for i in range(8, 25):
+    seg = XB[i - 8:i + 1]
     if all(v > XBB for v in seg) or all(v < XBB for v in seg): RUN.append(i)
 FLAG = sorted(set(OUTX) | set(RUN))
 assert len(OUTX) >= 1 and min(FLAG) >= 20
@@ -31,7 +31,7 @@ F_R = cc_svg('R chart, range within each subgroup', [float(v) for v in RG], RB, 
 L6A = (h('A case from the packing line: limits from the process, not the customer') + p('Every half hour take five consecutive cartons and weigh them (%s). Plot each subgroup average on an <b>X-bar chart</b> and each range on an <b>R chart</b>. Set the limits from 20 stable subgroups, then keep using them.' % SIM)
     + tbl('The calculation', ['Quantity', 'Value', 'Rule'], [('Grand average of the 20 subgroup averages', '%.2f g' % XBB, 'Centre line of the X-bar chart'), ('Average range', '%.2f g' % RB, 'Centre line of the R chart'), ('X-bar limits', '%.2f to %.2f g' % (LCLX, UCLX), 'Centre &plusmn; A2 &times; R-bar, A2 = %.3f for n = 5' % A2), ('R chart upper limit', '%.2f g' % UCLR, 'D4 &times; R-bar, D4 = %.3f for n = 5' % D4), ('Within-subgroup sigma', '%.2f g' % SIGW, 'R-bar / d2, d2 = %.3f for n = 5' % D2)])
     + F_X + F_R
-    + p('<b>Signals.</b> A point beyond a limit, or eight in a row on one side of the centre line, means something changed. Here the average moves up from subgroup 21: subgroup%s %s flagged. The R chart is quiet, so the spread is unchanged. A weigher or filler setting shifted. Find it, correct it, and record what you did on the chart.' % ('s' if len(FLAG) > 1 else '', ', '.join(str(i + 1) for i in FLAG)))
+    + p('<b>Signals.</b> A point beyond a limit, or nine in a row on one side of the centre line, means something changed (older books use eight). Here the average moves up from subgroup 21: subgroup%s %s flagged. The R chart is quiet, so the spread is unchanged. A weigher or filler setting shifted. Find it, correct it, and record what you did on the chart.' % ('s' if len(FLAG) > 1 else '', ', '.join(str(i + 1) for i in FLAG)))
     + p('<b>Do not</b> put specification limits on a control chart, and do not recalculate the limits every time you plot (they would chase the drift). Recalculate only after a confirmed, lasting improvement. Control limits show what the process <i>is doing</i>; specifications state what the customer <i>wants</i>. A process in control can still be incapable, and a capable one can drift out of control.')
     + PRAC('The charts above turn the ' + GFW + ' sustainment gate from a promise into a routine: someone plots, someone reacts, and the reaction is logged.'))
 GUIDED_A = guided(('Step 1. Choose the characteristic and the subgroup.|', ['Consecutive items from one machine: variation inside a subgroup is the short-term noise.']), ('Step 2. Collect 20 to 25 subgroups.|', ['Enough to include normal variation across shifts.']), ('Step 3. Compute averages and ranges, then limits.|', ['A2, D3, D4 from the table for your subgroup size.']), ('Step 4. Plot, read the signals, react, annotate.|', ['A signal with no action is a wasted chart.']))
@@ -62,13 +62,13 @@ LESSON_B = up('charts-for-counts-and-proportions', L6B, guided=GUIDED_B, indepen
 rng = np.random.default_rng(405)
 WK = np.round(np.r_[rng.normal(91.5, 0.5, 12), rng.normal(91.5, 0.3, 10) - np.linspace(0.8, 2.2, 10)], 1)
 MRV = np.abs(np.diff(WK[:12])); MRB = float(MRV.mean()); XBAR = float(WK[:12].mean()); UCLI = XBAR + 2.66 * MRB; LCLI = XBAR - 2.66 * MRB
-SLIP = [i for i in range(7, 22) if all(v < XBAR for v in WK[i - 7:i + 1])]
+SLIP = [i for i in range(8, 22) if all(v < XBAR for v in WK[i - 8:i + 1])]
 FLAGI = sorted(set(SLIP) | {i for i in range(22) if WK[i] < LCLI or WK[i] > UCLI})
 GAIN_PTS = 1.5; GAIN_YR = GAIN_PTS / 100 * 4200 * 140 * 12; LOST = GAIN_YR * 0.5
 assert len(FLAGI) >= 1
 F_I = cc_svg('Weekly yield after the improvement, individuals chart', [float(v) for v in WK], XBAR, UCLI, LCLI, 'Weekly yield in percent for 22 weeks after the change. Limits come from the first 12 weeks: centre %.1f, limits %.1f and %.1f. From week 13 the yield drifts downward; weeks %s are flagged.' % (XBAR, LCLI, UCLI, ', '.join(str(i + 1) for i in FLAGI)), 'Yield %', flags=set(FLAGI))
 L6C = (h('A case from the slitter: the saving that disappears') + p('The edge-guide change lifted yield by %.1f points, worth $%s a year. Twenty-two weeks later the chart tells a different story (%s).' % (GAIN_PTS, '{:,.0f}'.format(GAIN_YR), SIM)) + F_I
-    + p('There is no point outside the limits, but weeks %s are flagged because a run of eight below the centre line is a signal. Yield has been sliding, and nobody saw it because each week still looked acceptable. If half the gain leaks away over a year, the loss is about <b>$%s</b>.' % (', '.join(str(i + 1) for i in FLAGI), '{:,.0f}'.format(LOST)))
+    + p('There is no point outside the limits, but weeks %s are flagged because a run of nine below the centre line is a signal. Yield has been sliding, and nobody saw it because each week still looked acceptable. If half the gain leaks away over a year, the loss is about <b>$%s</b>.' % (', '.join(str(i + 1) for i in FLAGI), '{:,.0f}'.format(LOST)))
     + tbl('A control plan: who watches what', ['What', 'How', 'How often', 'Limit or rule', 'Reaction', 'Owner'], [('Edge guide setting', 'Gauge check against the setpoint sheet', 'Each coil change', 'Within 0.2 mm', 'Reset and log', 'Operator'), ('Yield', 'Individuals chart', 'Weekly', 'Beyond limits or 8 on one side', 'Open an A3, check the setting', 'Supervisor'), ('Method', 'Standard work audit', 'Monthly', '10 checks, 9 or more pass', 'Retrain and re-audit', 'Area manager'), ('Gain', 'Savings vs baseline', 'Quarterly', 'At least 1.0 point held', 'Review at the gate meeting', 'Finance and champion')])
     + p('<b>Making it stick:</b> standard work with the new setting written in, training of the crew that was not in the project, layered audits at the supervisor and manager level, a named owner for the chart, and a PDCA loop: <b>Plan</b> the action when a signal appears, <b>Do</b> it, <b>Check</b> the chart, <b>Act</b> to keep or change the standard. Hand over formally: the project closes, the process owner signs.')
     + PRAC('Handover is a ' + GFW + ' gate: the project is not closed until the owner accepts the chart, the control plan and the audit schedule.'))

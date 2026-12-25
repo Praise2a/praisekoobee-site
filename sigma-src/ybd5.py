@@ -73,6 +73,7 @@ INDEP_6C = indep('Three clinics give mean waits of 22, 25 and 31 minutes with 10
 LESSON_6C = up('anova-and-chi-square', L6C, guided=GUIDED_6C, independent=INDEP_6C, downloads=DL('analyze', 'the four lines with the ANOVA table, Tukey pairs and the chi-square tables.'))
 
 # ===== VI.C risk: FMEA, RPN, action priority, criticality
+import fmea_kit as fk, fmea_cases as FC
 FM = [('Roll jam at winder', 8, 6, 4), ('Coating weight drift', 7, 7, 5), ('Label misprint', 4, 5, 3), ('Sensor false stop', 5, 8, 6), ('Weld seam crack', 10, 2, 6), ('Operator miskey', 6, 4, 7)]
 RPN = [s * o * d for _, s, o, d in FM]; ORD = sorted(range(len(FM)), key=lambda i: -RPN[i])
 FM2 = [(n, s, max(1, o - 3) if n.startswith('Roll') else o, max(1, d - 2) if n.startswith('Roll') else d) for n, s, o, d in FM]; RPN2 = [s * o * d for _, s, o, d in FM2]
@@ -80,13 +81,15 @@ def ap(s, o, d): return 'High' if s >= 9 or (s >= 7 and o * d >= 30) else ('Medi
 assert ORD[0] != 4 or True
 F_FM = bars_svg('Risk priority number by failure mode', [f[0] for f in FM], RPN, 'RPN for six failure modes: %s.' % ', '.join('%s %d' % (f[0], r) for f, r in zip(FM, RPN)), 'RPN')
 L6D = (h('A case from the line risk review: a high RPN is not the same as a high risk') + F_FM
-    + tbl('FMEA (%s)' % SIM, ['Failure mode', 'Severity', 'Occurrence', 'Detection', 'RPN', 'Action priority'], [(n, s, o, d, r, ap(s, o, d)) for (n, s, o, d), r in zip(FM, RPN)])
-    + p('RPN = severity &times; occurrence &times; detection, each scored 1 to 10 with 10 worst (detection 10 means almost undetectable). The highest RPN is <b>%s</b> at %d. But "Weld seam crack" has severity 10 with an RPN of only %d; ranking by RPN alone would put it below modes that cost far less when they happen. That is why current practice reads severity first and uses an <b>action priority</b> rule (shown in the last column) rather than a single number.' % (FM[ORD[0]][0], RPN[ORD[0]], RPN[4]))
+    + fk.html('Process FMEA for the packaging line', FC.BLACK, SIM) + p('Read the worksheet left to right: where the failure happens, what it does to the customer, why, what controls exist today, then what we will do about it, who owns it and by when, and the rescore once it is done. Only the roll jam action is complete, so only that row has new scores.')
+    + tbl('Action priority by mode (%s)' % SIM, ['Failure mode', 'S', 'O', 'D', 'RPN', 'Action priority'], [(n, s, o, d, r, ap(s, o, d)) for (n, s, o, d), r in zip(FM, RPN)])
+    + p('RPN = severity &times; occurrence &times; detection, each scored 1 to 10 with 10 worst (detection 10 means almost undetectable). The highest RPN is <b>%s</b> at %d. But "Weld seam crack" has severity 10 with an RPN of only %d; ranking by RPN alone would put it below modes that cost far less when they happen. That is why current practice reads severity first and uses an <b>action priority</b> rule (shown in the second table) rather than a single number.' % (FM[ORD[0]][0], RPN[ORD[0]], RPN[4]))
     + p('After an action the score is rescored: adding a guide sensor to the winder cuts occurrence and detection for "Roll jam at winder" and moves its RPN from %d to %d. Always record the date and owner; an unscored action is a wish.' % (RPN[0], RPN2[0]))
     + p('Other risk tools: a <b>risk matrix</b> (likelihood against consequence) sorts items into bands; <b>fault tree</b> analysis works backwards from the top event and combines causes with AND and OR gates; <b>event trees</b> follow the consequences. For a series of independent parts the probability that the system fails is 1 minus the product of the reliabilities.')
     + PRAC('Pair the FMEA with the ' + PROFIT + ' sheet: a mode is worth fixing when the cost of failure times its frequency beats the cost of the action.'))
 GUIDED_6D = guided(('Step 1. List the functions and how each could fail.|', ['Use the process map.']), ('Step 2. Score severity, occurrence and detection with an agreed scale.|', ['Same scale for everyone.']), ('Step 3. Rank by severity first, then RPN.|', ['A severe, rare mode still needs a plan.']), ('Step 4. Act, rescore and record the owner and date.|', ['Close the loop.']))
 INDEP_6D = indep('A pharmacy lists: wrong label (S 9, O 3, D 4), stock-out (S 5, O 6, D 3), mixed-up vials (S 10, O 2, D 7). Rank by RPN and say what is wrong with doing only that.', '<p>RPNs: wrong label %d, stock-out %d, mixed vials %d. Ranked: mixed vials, wrong label, stock-out. The stock-out has the lowest RPN but is the most likely; the mixed vials combine top severity and poor detection. Read severity 9 and 10 first whatever the RPN.</p>' % (9 * 3 * 4, 5 * 6 * 3, 10 * 2 * 7))
+L6D += '<div class="ss-callout"><h3>Template for your own FMEA</h3><p><a href="/six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx" download>Excel FMEA template</a>: a blank worksheet with the RPN calculated, a filled example with a chart, rating scales and a short how-to.</p></div>'
 LESSON_6D = up('risk-analysis-and-fmea', L6D, guided=GUIDED_6D, independent=INDEP_6D, downloads=DL('analyze', 'the FMEA with live RPN and a rescoring column.'))
 
 # ===== VI.D gap analysis, root cause, waste

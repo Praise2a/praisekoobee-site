@@ -48,6 +48,7 @@ class Kit:
         if yfmt: ya['num_format'] = yfmt
         if ymin is not None: ya['min'] = ymin
         if ymax is not None: ya['max'] = ymax
+        ya['major_gridlines'] = {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}
         ch.set_y_axis(ya); ch.set_size({'width': size[0], 'height': size[1]})
         if legend: ch.set_legend({'position': legend})
         else: ch.set_legend({'none': True})
@@ -104,13 +105,13 @@ class Kit:
             cs.write_formula(1 + k, c0 + 3, '=INDEX(%s$%s$%d:$%s$%d,MATCH(LARGE($%s$2:$%s$%d,%s%d),$%s$2:$%s$%d,0))' % (q, val_col, r0, val_col, r0 + n - 1, _col(c0), _col(c0), n + 1, _col(c0 + 1), k + 2, _col(c0), _col(c0), n + 1), None, vals[i])
         ch = self.wb.add_chart({'type': 'bar'})
         ch.add_series({'name': name, 'categories': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 2), _col(c0 + 2), n + 1), 'values': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 3), _col(c0 + 3), n + 1), 'fill': {'color': GOLD}, 'data_labels': {'value': True, 'num_format': yfmt, 'font': {'size': 9}}})
-        self._fmt_chart(ch, title, '', name, size, legend=None, ymin=ymin); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': name, 'name_font': {'size': 10}, 'min': ymin}); ws.insert_chart(anchor, ch); return ch
+        self._fmt_chart(ch, title, '', name, size, legend=None, ymin=ymin); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': name, 'name_font': {'size': 10}, 'min': ymin, 'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}}); ws.insert_chart(anchor, ch); return ch
     def gantt(self, ws, anchor, title, sheet, cats, starts, durs, size=(620, 300), xt='Day'):
         """Gantt chart as a stacked bar: an invisible start bar then the duration bar, tasks listed top to bottom. Reads cells, so it moves with the schedule."""
         ch = self.wb.add_chart({'type': 'bar', 'subtype': 'stacked'}); q = lambda r: "='%s'!%s" % (sheet, r)
         ch.add_series({'name': 'Start', 'categories': q(cats), 'values': q(starts), 'fill': {'none': True}, 'border': {'none': True}})
         ch.add_series({'name': 'Days', 'categories': q(cats), 'values': q(durs), 'fill': {'color': GOLD}, 'data_labels': {'value': True, 'font': {'size': 9}}})
-        self._fmt_chart(ch, title, '', xt, size, legend=None, ymin=0); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': xt, 'name_font': {'size': 10}, 'min': 0}); ws.insert_chart(anchor, ch); return ch
+        self._fmt_chart(ch, title, '', xt, size, legend=None, ymin=0); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': xt, 'name_font': {'size': 10}, 'min': 0, 'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}}); ws.insert_chart(anchor, ch); return ch
     def col_chart(self, ws, anchor, title, sheet, cats, vals, name='Value', xt='', yt='', color=GOLD, size=(560, 300), kind='column', yfmt=None, labels=True, ymin=None, ymax=None):
         ch = self.wb.add_chart({'type': kind}); s = {'name': name, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, vals), 'fill': {'color': color}}
         if labels: s['data_labels'] = {'value': True, 'font': {'size': 9}}
@@ -121,7 +122,14 @@ class Kit:
         if subtype: t['subtype'] = subtype
         ch = self.wb.add_chart(t)
         for nm, rg, colr in series: ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'fill': {'color': colr}, 'line': {'color': colr}})
-        self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
+        self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax)
+        if kind == 'bar':   # horizontal bars: xlsxwriter's x axis is the value axis, so move the value-axis settings there
+            va = {'name': yt, 'name_font': {'size': 10}, 'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}}
+            if yfmt: va['num_format'] = yfmt
+            if ymin is not None: va['min'] = ymin
+            if ymax is not None: va['max'] = ymax
+            ch.set_x_axis(va); ch.set_y_axis({'name': xt, 'name_font': {'size': 10}, 'reverse': True, 'crossing': 'max', 'major_gridlines': {'visible': False}})
+        ws.insert_chart(anchor, ch); return ch
     def scatter(self, ws, anchor, title, sheet, xr, yr, xt='', yt='', size=(560, 320), xmin=None, xmax=None, ymin=None, ymax=None, trend=True):
         ch = self.wb.add_chart({'type': 'scatter'}); s = {'name': 'Observations', 'categories': "='%s'!%s" % (sheet, xr), 'values': "='%s'!%s" % (sheet, yr), 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': GOLD}, 'border': {'color': INKC}}}
         if trend: s['trendline'] = {'type': 'linear', 'display_equation': True, 'display_r_squared': True, 'line': {'color': INKC, 'width': 1.5}}
@@ -131,6 +139,7 @@ class Kit:
         if xmax is not None: xa['max'] = xmax
         if ymin is not None: ya['min'] = ymin
         if ymax is not None: ya['max'] = ymax
+        xa['major_gridlines'] = {'visible': False}; ya['major_gridlines'] = {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}
         ch.set_x_axis(xa); ch.set_y_axis(ya); ws.insert_chart(anchor, ch); return ch
     def line_chart(self, ws, anchor, title, sheet, cats, series, xt='', yt='', size=(620, 320), yfmt=None, ymin=None, ymax=None, sig=None):
         """series: (name, range, color, dashed, marker). sig: dict(sheet, val, ucl, lcl, r0, vals, uvals, lvals) adds red marks where a point is outside its own limits."""

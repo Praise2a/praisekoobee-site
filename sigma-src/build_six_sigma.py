@@ -30,8 +30,8 @@ def model():
                 for l in C.LESSONS.get((b['id'], dom[0], code), []):
                     ls.append(dict(id=l['id'], title=l['title'], level=l['level'], minutes=l['minutes'], summary=l['summary'], url=lesson_url(b, dom, (code, title, src), l)))
                 secs.append(dict(code=code, title=title, src=src, lessons=ls))
-            if b['id'] in ('green', 'black'):
-                for (code, title, src) in {'green': C.GREEN_SECTIONS, 'black': C.BLACK_SECTIONS}[b['id']][dom[0]]:
+            if b['id'] in ('green', 'black', 'master'):
+                for (code, title, src) in {'green': C.GREEN_SECTIONS, 'black': C.BLACK_SECTIONS, 'master': C.MASTER_SECTIONS}[b['id']][dom[0]]:
                     ls = []
                     sec = (code, title, src)
                     for l in C.LESSONS.get((b['id'], dom[0], code), []) if code else []:
@@ -219,7 +219,7 @@ def build_overview(b):
   <p class="ss-note">Handbooks are used as references for coverage only. Nothing in these courses is copied from them. For application, eligibility and fees for any ASQ certification, go to ASQ's own site.</p>
   <div style="margin:16px 0 40px">%s</div></section>
 </div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], None)]), 'Course overview', E(b['name']), E(b['tag']), FACTS, b['colour'], E(b['audience']), E(b['role']), E(b['product']), E(b['source']),
-              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, CATALOGUE, sum(b['alloc']), dom_rows, ((('The Green Belt bank holds %d original questions, enough for three full 100-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_green_all').ITEMS)) if LAUNCH else 'A draft bank is being written; it is machine-checked only.') if b['id'] == 'green' else ((('The Yellow Belt bank holds %d original questions, enough for three full 80-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_yellow').ITEMS)) if LAUNCH else 'A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.') if b['id'] == 'yellow' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.')), mb['url'], 'Open practice', E(NOTICE),
+              '<p class="ss-dim" style="font-size:.84rem;margin-top:14px">Lessons are saved on this device.</p>', E(b['prereq']), E(b['maths']), n_les, CATALOGUE, sum(b['alloc']), dom_rows, ((('The Green Belt bank holds %d original questions, enough for three full 100-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_green_all').ITEMS)) if LAUNCH else 'A draft bank is being written; it is machine-checked only.') if b['id'] == 'green' else ((('The Yellow Belt bank holds %d original questions, enough for three full 80-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_yellow').ITEMS)) if LAUNCH else 'A draft bank is being written in batches and is machine-checked only. A full practice attempt cannot be drawn until every domain has enough questions, and the practice page says so.') if b['id'] == 'yellow' else ((('The Black Belt bank holds %d original questions, enough for three full 150-question attempts in a row without a repeat. The arithmetic in each was recomputed by code and duplicates were checked, but no one other than the author has reviewed them yet, and the difficulty labels are provisional.' % len(__import__('bank_black_all').ITEMS)) if LAUNCH else 'A draft bank is being written; it is machine-checked only.') if b['id'] == 'black' else 'No questions are released for this belt yet. The practice page shows an empty state until they have been written and checked.'))), mb['url'], 'Open practice', E(NOTICE),
               E(b['product']) + ' Details are being written.' if b['id'] != 'green' else E(b['product']) + ' The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', E(b['source']), SAVE)
     dom_rows  # noqa
     if b['id'] == 'yellow':
@@ -241,7 +241,7 @@ def build_overview(b):
 
 # ---------------------------------------------------------------- practice
 def build_practice(b):
-    mb = mbelt(b['id']); has = b['id'] in ('green', 'yellow')
+    mb = mbelt(b['id']); has = b['id'] in ('green', 'yellow', 'black')
     main = '''<header class="pk-page"><div class="wrap" style="--bc:%s">
   %s
   <p class="eyebrow">Practice</p><h1>%s practice</h1>
@@ -438,8 +438,8 @@ def build_data():
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 
 def build_banks():
-    import bank_green_all, bank_yellow
-    for belt, items, ver in [x for x in (('green', bank_green_all.ITEMS, 'draft-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1')) if live(x[0])]:
+    import bank_green_all, bank_yellow, bank_black_all
+    for belt, items, ver in [x for x in (('green', bank_green_all.ITEMS, 'draft-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1'), ('black', bank_black_all.ITEMS, 'draft-0.1')) if live(x[0])]:
         bank = dict(version=ver, belt=belt, items=items)
         open(os.path.join(OUT, 'bank-%s.js' % belt), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.%s=' % belt + json.dumps(bank, ensure_ascii=False) + ';\n')
 build_banks(); build_data(); build_library()
@@ -488,6 +488,12 @@ def build_yellow_extras():
         extra = '<script src="%sss-extra.js"></script>\n' % BASE if slug == 'start-here' else ''
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Yellow Belt | Six Sigma Sensei' % title, desc, ybase + slug + '/', 'ss', main, 'yellow-extra:' + slug, extra))
     import ydeep1_files
+    import fmea_kit, fmea_cases
+    os.makedirs(os.path.join(OUT, 'downloads', 'fmea-template'), exist_ok=True)
+    fmea_kit.write_template(os.path.join(OUT, 'downloads', 'fmea-template', 'fmea-template.xlsx'), fmea_cases.BLACK)
+    import ccxl
+    os.makedirs(os.path.join(OUT, 'downloads', 'control-chart-template'), exist_ok=True)
+    ccxl.write(os.path.join(OUT, 'downloads', 'control-chart-template', 'control-chart-template.xlsx'))
     ydeep1_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'basic-quality-tools'))
     if live('green'):
         import ygd1_files

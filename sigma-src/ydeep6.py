@@ -86,6 +86,7 @@ INDEP_B2 = indep('A lab weighs a 50.00 g reference weight ten times and gets val
 LESSON_C = up('can-you-trust-the-gauge', L3C, guided=GUIDED_C, independent=INDEP_B2)
 
 # ======================================================= IV.A FMEA
+import fmea_kit as fk, fmea_cases as FC
 MODES = [('Weld seam sensor drifts', 8, 6, 5), ('Guide roll jams', 7, 8, 3), ('Coil splice fails', 9, 3, 6), ('Cooling water low', 6, 4, 7), ('Cut-off saw blade dull', 4, 7, 4), ('Operator skips length check', 7, 5, 8)]
 RPN = [(m, s, o, d, s * o * d) for m, s, o, d in MODES]
 RANK = sorted(RPN, key=lambda r: -r[4])
@@ -93,13 +94,14 @@ assert RANK[0][0] == 'Operator skips length check' and RANK[0][4] == 280
 BYSEV = sorted(RPN, key=lambda r: -r[1])[0]
 F_RPN = figs.pareto('Risk priority numbers, tube mill', [r[0].replace('Operator skips length check', 'Skipped length check').replace('Weld seam sensor drifts', 'Seam sensor drift').replace('Cut-off saw blade dull', 'Dull saw blade') for r in RANK], [r[4] for r in RANK], 'Six failure modes ranked by risk priority number: %s' % ', '.join('%s %d' % (r[0].lower(), r[4]) for r in RANK) + '. The skipped length check is highest at 280 even though its severity, 7, is not the highest.', ylabel='RPN')
 L4A = (h('A case from the tube mill: ranking failure risk') + p('The team lists six ways the mill can fail and scores each from 1 to 10: <b>severity</b> (how bad is the effect), <b>occurrence</b> (how often) and <b>detection</b> (how likely we are to miss it, 10 = hardest to detect). The product is the <b>risk priority number</b> (RPN).')
-    + tbl('FMEA table (%s)' % SIM, ['Failure mode', 'Severity', 'Occurrence', 'Detection', 'RPN'], [(m, s, o, d, r) for m, s, o, d, r in RPN])
+    + fk.html('FMEA worksheet, tube mill', FC.YELLOW, SIM) + p('Each row is one way the mill can fail. Read across: where it happens, the effect, the cause, what already controls it, then the action, who owns it and when. The three scores sit beside what they score, and the RPN is their product. Only the length-check action is finished, so only that row has new scores.')
     + F_RPN
     + p('The highest RPN is <b>%s</b> at %d. The highest severity is <b>%s</b> at %d, but it is rare (occurrence 3) and fairly well detected (6), so its RPN is %d.' % (RANK[0][0].lower(), RANK[0][4], BYSEV[0].lower(), BYSEV[1], BYSEV[4]))
     + p('A caution that practitioners learn quickly: RPN multiplies three ordinal scores, so a 9 &times; 3 &times; 6 and a 6 &times; 9 &times; 3 give the same number but are not the same risk. Many organisations review any severity of 9 or 10 first regardless of RPN, and the newer AIAG-VDA method uses an action priority table instead of a single product. Use the RPN to start the conversation, not to end it.')
     + PRAC('The ' + DIFT + ' ranks downtime events by frequency and duration, which feeds the occurrence score. A ' + PROFIT + ' case then puts a cost on the failure modes the team chooses to fix.'))
 GUIDED_D = guided(('Step 1. List the ways it can fail.|', ['Use the process steps. For each step ask: what could go wrong?']), ('Step 2. Score severity, occurrence and detection.|', ['Use the plant\'s scale. Agree one definition of each score before scoring.']), ('Step 3. Multiply and rank.|', ['Sort from the highest RPN down.']), ('Step 4. Choose actions and re-score.|', ['For the top item, name an action, an owner and a date. After the action re-score; the RPN should fall.']))
 INDEP_D = indep('A hospital pharmacy lists three failure modes: wrong label (S 9, O 2, D 4), expired stock used (S 8, O 3, D 5), late delivery to ward (S 4, O 6, D 3). Calculate the RPNs and say which gets action first, with one reservation.', '<p>RPNs: wrong label 9&times;2&times;4 = 72, expired stock 8&times;3&times;5 = 120, late delivery 4&times;6&times;3 = 72. Expired stock goes first. The reservation: wrong label has the highest severity (9) and carries patient harm risk, so many sites would review it with the same urgency regardless of its lower RPN.</p>')
+L4A += '<div class="ss-callout"><h3>Template for your own FMEA</h3><p><a href="/six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx" download>Excel FMEA template</a>: a blank worksheet with the RPN calculated, a filled example with a chart, rating scales and a short how-to.</p></div>'
 LESSON_D = up('finding-waste-and-failure-risk', L4A, guided=GUIDED_D, independent=INDEP_D)
 
 # ======================================================= IV.B root cause: 5 whys with a data test

@@ -80,6 +80,7 @@ LESSON_C = up('cut-the-changeover', L5C, guided=GUIDED_C, independent=INDEP_C, d
 
 # ============ V.C pull and mistake-proofing
 DEM = 120; LEAD = 0.5; SAFE = 0.25; CONT = 20; N_K = int(np.ceil(DEM * (LEAD * (1 + SAFE)) / CONT))
+import fmea_kit as fk, fmea_cases as FC
 MP = [('Wrong label printed', 9, 4, 3), ('Missing edge guard', 7, 6, 4), ('Reversed coil', 8, 3, 6)]
 RPN_B = [s * o * d for _, s, o, d in MP]; RPN_A = [s * 1 * 2 for _, s, o, d in MP]
 assert N_K == 4
@@ -88,11 +89,12 @@ L5D = (h('A case from the packing line: how many kanban cards?') + p('A pull sys
     + p('<b>Number of cards</b> = demand during the replenishment lead time, plus a safety allowance, divided by the container size: N = D &times; L &times; (1 + s) / C = %d per hour &times; %.1f hours &times; %.2f / %d = %.1f, round up to <b>%d cards</b>.' % (DEM, LEAD, 1 + SAFE, CONT, DEM * LEAD * (1 + SAFE) / CONT, N_K))
     + p('Shorten the lead time (see the changeover lesson) and the same demand needs fewer cards. If cards keep running out, the lead time is longer than you assumed; if cards pile up, the demand is lower.')
     + h('Mistake-proofing (poka-yoke)') + p('Fix the process so the error cannot happen (a fixture that only fits one way) or is caught the moment it happens (a sensor). Warnings and training are weaker. Rank errors with the same RPN idea as FMEA: severity &times; occurrence &times; detection.')
-    + tbl('Three errors (%s)' % SIM, ['Error', 'Severity', 'Occurrence', 'Detection', 'RPN today', 'RPN after fix'], [(m[0], m[1], m[2], m[3], r, a) for m, r, a in zip(MP, RPN_B, RPN_A)])
+    + fk.html('Error-proofing FMEA, packing line', FC.GREEN, SIM) + p('The worksheet shows each error with its effect, cause and today\'s controls, the fix chosen, and the scores after the fix. In every case the fix lowers occurrence to 1 and detection to 2; severity does not change, because a fixture changes how often the error happens, not how bad it is.')
     + F_RP
     + p('Attack the highest number first: the reversed coil, then the label. A mistake-proofing fix that is easy to defeat will be defeated; test it with the operators.')
     + PRAC('Pull signals and error-proofing are two of the cheapest items in a ' + PROFIT + ' improvement plan: low capital, quick to test.'))
 GUIDED_D = guided(('Step 1. Choose the item and the container size.|', ['A size one person can move, close to what the customer takes at once.']), ('Step 2. Measure demand and replenishment time.|', ['Time from empty container to full container back.']), ('Step 3. Compute cards and add a safety allowance.|', ['Start with 25 percent and reduce as the process steadies.']), ('Step 4. Mistake-proof the worst errors.|', ['Rank by RPN; prefer prevention over detection.']))
 INDEP_D = indep('A restaurant kitchen restocks sauce in 2-litre tubs. Usage is 6 tubs an hour, refill time is 20 minutes, safety allowance 20 percent. How many tubs on the pull loop?', '<p>N = 6 &times; (20/60) &times; 1.2 / 1 = 2.4 tubs, round up to <b>3 tubs</b>. Cutting the refill time to 10 minutes would need 1.2, so 2 tubs.</p>')
+L5D += '<div class="ss-callout"><h3>Template for your own FMEA</h3><p><a href="/six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx" download>Excel FMEA template</a>: a blank worksheet with the RPN calculated, a filled example with a chart, rating scales and a short how-to.</p></div>'
 LESSON_D = up('pull-systems-and-mistake-proofing', L5D, guided=GUIDED_D, independent=INDEP_D, downloads=DL('the kanban card calculation and the RPN table.'))
 LESSONS = [LESSON_A, LESSON_B, LESSON_C, LESSON_D]

@@ -40,24 +40,41 @@ def _lines(t, width, maxlines=3):
     out.append(cur)
     return out[:maxlines]
 
+def cat_labels(cats, centers, bw, y, size=12, gap=22):
+    """Category names under a bar chart. Each name is wrapped inside its own column with at least `gap` px between neighbours;
+    if any word is wider than the column the names are tilted instead. Returns (svg, height_below_y)."""
+    cw = size * 0.55; fit = max(int((bw - gap) / cw), 1)
+    def wrap(t):
+        out = []; cur = ''
+        for w in str(t).split():
+            if cur and len(cur) + 1 + len(w) > fit: out.append(cur); cur = w
+            else: cur = (cur + ' ' + w).strip()
+        return out + [cur]
+    lines = [wrap(c) for c in cats]
+    tilt = fit < 5 or any(len(w) > fit for ln in lines for l in ln for w in l.split())
+    if tilt:
+        svg = ''.join('<text transform="translate(%.1f,%d) rotate(-35)" fill="%s" font-size="%d" text-anchor="end">%s</text>' % (cx + 4, y, INK, size, E(str(c))) for c, cx in zip(cats, centers))
+        return svg, int(max(len(str(c)) for c in cats) * cw * 0.6) + 14
+    svg = ''.join('<text x="%.1f" y="%d" fill="%s" font-size="%d" text-anchor="middle">%s</text>' % (cx, y, INK, size, ''.join('<tspan x="%.1f" dy="%d">%s</tspan>' % (cx, 0 if j == 0 else size + 3, E(t)) for j, t in enumerate(ln))) for ln, cx in zip(lines, centers))
+    return svg, (size + 3) * (max(len(l) for l in lines) - 1) + 14
+
 def pareto(title, cats, vals, caption, ylabel='Count'):
     tot = sum(vals); x0, y0, x1, y1 = 56, 24, 508, 230; n = len(vals); bw = (x1 - x0) / n
     ymax = tot or 1; s = _axes(x0, y0, x1, y1, '', ylabel)
-    cum = 0; pts = []
+    cum = 0; pts = []; ls, lh = cat_labels(cats, [x0 + i * bw + bw * .15 + bw * .35 for i in range(n)], bw, y1 + 17, 11.5)
+    s += ls
     for i, (c, v) in enumerate(zip(cats, vals)):
         hh = (y1 - y0) * v / ymax; x = x0 + i * bw + bw * .15
         s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x, y1 - hh, bw * .7, hh, ACC)
         inside = hh >= 22
         s += '<text x="%.1f" y="%.1f" fill="%s" font-size="13" font-weight="700" text-anchor="middle">%d</text>' % (x + bw * .35, (y1 - hh + 16) if inside else (y1 - hh - 5), '#111111' if inside else INK, v)
-        for k, ln in enumerate(_lines(c, max(8, int(bw / 6.4)))):
-            s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%s</text>' % (x + bw * .35, y1 + 17 + 13 * k, INK, E(ln))
         cum += v; pts.append((x + bw * .35, y1 - (y1 - y0) * cum / tot))
     s += '<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (INK, ' '.join('%.1f,%.1f' % p for p in pts))
     for px, py in pts: s += '<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>' % (px, py, INK)
     y80 = y1 - (y1 - y0) * .8
     s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="4 4"/><text x="%d" y="%.1f" fill="%s" font-size="12">80%%</text>' % (x0, y80, x1, y80, MUTED, x1 + 4, y80 + 4, MUTED)
     s += '<text x="%d" y="%d" fill="%s" font-size="11.5">Bars and line share one scale: the top is the total (100%%)</text>' % (x0 + 6, y0 - 8, MUTED)
-    return _wrap(s, title, caption)
+    return _wrap(s, title, caption, h=max(H, y1 + 17 + lh + 6))
 
 def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None):
     x0, y0, x1, y1 = 56, 24, 520, 230; n = len(counts); bw = (x1 - x0) / n; ymax = max(counts) * 1.15

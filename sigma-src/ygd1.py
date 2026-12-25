@@ -124,7 +124,7 @@ MEET = 8; HRS = 1.5; RATE = 52.0; WEEKS = 12
 MEET_COST = MEET * HRS * RATE * WEEKS
 def raci(tasks, cols):
     s = ''; x0 = 190
-    for j, t in enumerate(cols): s += '<text x="%d" y="22" font-size="12" text-anchor="middle" fill="%s">%s</text>' % (x0 + j * 62 + 26, figs.INK, t)
+    for j, t in enumerate(cols): s += '<text x="%d" y="12" font-size="12" text-anchor="middle" fill="%s">%s</text>' % (x0 + j * 62 + 26, figs.INK, ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (x0 + j * 62 + 26, 0 if k == 0 else 14, figs.E(w)) for k, w in enumerate(t.split(' ', 1))))
     for i, r in enumerate(tasks):
         y = 34 + i * 32; s += '<text x="8" y="%d" font-size="12" fill="%s">%s</text>' % (y + 17, figs.INK, figs.E(r[0]))
         for j, c in enumerate(r[1:]):

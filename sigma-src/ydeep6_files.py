@@ -57,6 +57,9 @@ def write(outdir):
         r = 3 + n; f.write(r, 0, mm, B); f.write(r, 1, sv, IN); f.write(r, 2, oc, IN); f.write(r, 3, de, IN); f.write_formula(r, 4, '=B%d*C%d*D%d' % (r + 1, r + 1, r + 1), B, sv * oc * de)
         f.write_formula(r, 5, '=RANK(E%d,$E$4:$E$9)' % (r + 1), B, 1 + sum(1 for x in D.MODES if x[1] * x[2] * x[3] > sv * oc * de))
     k.sorted_bar(f, 'A12', 'Risk priority number by failure mode, highest first', 'FMEA', 'A', 'E', 4, [x[0] for x in D.MODES], [x[1] * x[2] * x[3] for x in D.MODES], name='RPN', size=(620, 320), yfmt='0')
+    import fmea_kit, fmea_cases
+    _ws, _last, _F = fmea_kit.sheet(k.wb, 'Full FMEA', fmea_cases.YELLOW, 'FMEA worksheet: tube mill (simulated)', 'The same six failure modes as the FMEA tab as a full worksheet. Change a score and the RPN updates; the chart follows.', 4)
+    fmea_kit.rpn_chart(k.wb, _ws, 'Full FMEA', 6, 5 + len(fmea_cases.YELLOW), 'A%d' % (_last + 3))
     # ---- Late orders
     l = k.sheet('Late orders', 'Late orders by coil splice (simulated)', {'A:A': 24, 'B:D': 14}); l.write_row('A3', ['Group', 'Orders', 'Late', 'Late %'], H)
     for n, (nm, o, la) in enumerate([('Splice during run', D.SPLICE_N, D.SPLICE_LATE), ('No splice', D.NOSP_N, D.NOSP_LATE)]):

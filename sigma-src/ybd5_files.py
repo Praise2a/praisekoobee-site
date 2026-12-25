@@ -24,6 +24,9 @@ def write(outdir):
     for i, (n, s, o, d) in enumerate(D.FM):
         f.write(3 + i, 0, n, B); f.write(3 + i, 1, s, IN); f.write(3 + i, 2, o, IN); f.write(3 + i, 3, d, IN); f.write_formula(3 + i, 4, '=B%d*C%d*D%d' % ((4 + i,) * 3), B, s * o * d)
         f.write(3 + i, 5, D.FM2[i][2], IN); f.write(3 + i, 6, D.FM2[i][3], IN); f.write_formula(3 + i, 7, '=B%d*F%d*G%d' % ((4 + i,) * 3), B, D.RPN2[i])
+    import fmea_kit, fmea_cases
+    _ws, _last, _F = fmea_kit.sheet(x.wb, 'Full FMEA', fmea_cases.BLACK, 'Process FMEA: packaging line (simulated)', 'The same six failure modes as the FMEA tab, laid out as a full worksheet. Change a score and the RPN updates.', 4)
+    fmea_kit.rpn_chart(x.wb, _ws, 'Full FMEA', 6, 5 + len(fmea_cases.BLACK), 'A%d' % (_last + 3))
     g = x.sheet('Gap', 'Gap and waste', {'A:A': 26, 'B:D': 16}); g.write_row('A3', ['Loss', 'Target %', 'Current %', 'Value $k/month'], H)
     for i, (n, t_, c, v) in enumerate(D.GAP): g.write(3 + i, 0, n, B); g.write(3 + i, 1, t_, IN); g.write(3 + i, 2, c, IN); g.write(3 + i, 3, v, IN)
     g.write_row('A10', ['Waste', 'Minutes', 'Cumulative %'], H)

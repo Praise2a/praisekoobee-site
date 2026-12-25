@@ -70,10 +70,20 @@ BLACK_SECTIONS = {
  'VIII': [('A', 'Statistical Process Control (SPC)', 'Handbook chapter 27'), ('B', 'Other Controls', 'Handbook chapter 28'), ('C', 'Maintain Controls', 'Handbook chapter 29'), ('D', 'Sustain Improvements', 'Handbook chapter 30')],
  'IX': [('A', 'Common DFSS Methodologies', 'Handbook chapter 31'), ('B', 'Design for X (DFX)', 'Handbook chapter 32'), ('C', 'Robust Designs', 'Handbook chapter 33')],
 }
+MASTER_SECTIONS = {   # codes confirmed against the public ASQ CMBB insert; chapter numbers from the supplied 2012 handbook contents pages
+ 'I':   [('A', 'Strategic Plan Development', 'Handbook chapter 1'), ('B', 'Strategic Plan Alignment', 'Handbook chapter 2'), ('C', 'Infrastructure Elements of Improvement Systems', 'Handbook chapter 3'),
+         ('D', 'Improvement Methodologies', 'Handbook chapter 4'), ('E', 'Opportunities for Improvement', 'Handbook chapter 5'), ('F', 'Pipeline Management', 'Handbook chapter 6')],
+ 'II':  [('A', 'Organizational Design', 'Handbook chapter 7'), ('B', 'Executive and Team Leadership Roles', 'Handbook chapter 12'), ('C', 'Organizational Challenges', 'Handbook chapter 11'),
+         ('D', 'Organizational Change Management', 'Handbook chapter 8'), ('E', 'Organizational Feedback', 'Handbook chapter 10'), ('F', 'Organizational Performance Metrics', 'Handbook chapter 9')],
+ 'III': [('A', 'Project Management Principles and Life Cycle', 'Handbook chapter 14'), ('B', 'Project Portfolio Infrastructure and Management', 'Handbook chapters 13, 14 and 15'), ('C', 'Project Portfolio Financial Tools', 'Handbook chapter 16')],
+ 'IV':  [('A', 'Training Needs Analysis', 'Handbook chapter 17'), ('B', 'Training Plan Elements', 'Handbook chapter 18'), ('C', 'Training Materials and Curriculum Development', 'Handbook chapter 19'), ('D', 'Training Program Effectiveness', 'Handbook chapter 20')],
+ 'V':   [('A', 'Executives and Champions', 'Handbook chapter 21'), ('B', 'Teams and Individuals', 'Handbook chapters 22 and 23')],
+ 'VI':  [('A', 'Measurement Systems Analysis, Process Capability, and Control', 'Handbook chapters 24 and 27'), ('B', 'Measuring and Modeling Relationships Between Variables', 'Handbook chapter 25'), ('C', 'Design of Experiments (DOE)', 'Handbook chapter 26'),
+         ('D', 'Data Management and Analytics', 'Insert only; the 2012 handbook predates this topic'), ('E', 'Design for Six Sigma (DFSS)', 'Handbook chapter 4 (DFSS tools)')],
+}
 # Sections for belts other than Green: only where a model lesson sits. Everything else is 'in preparation'.
 OTHER_SECTIONS = {
  # yellow: generated from yellow_course.py below
- ('master', 'III'): [('B', 'Project portfolio infrastructure and management', 'Section code and subtopics (B.4 prioritization, B.8 supply and demand management; C.1 budgets) as printed in the public ASQ CMBB insert. The supplied handbook is the 2012 edition, so no chapter is cited.')],
 }
 LESSONS = {   # section key -> list of written lessons
  ('yellow', 'I', 'A'): [dict(id='yellow.i-a.variation-customer', slug='variation-and-the-customer', title='Variation and the customer', level='Understand', minutes=35, kind='lab',
@@ -88,6 +98,8 @@ LESSONS = {   # section key -> list of written lessons
 import yellow_course as _YC, green_course as _GC
 for _k, _v in _GC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 import black_course as _BC
+import master_course as _MC
+for _k, _v in _MC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _k, _v in _BC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _k, _v in _YC.lessons().items(): LESSONS.setdefault(_k, []).extend(_v)
 for _rom, _secs in _YC.sections().items(): OTHER_SECTIONS[('yellow', _rom)] = _secs

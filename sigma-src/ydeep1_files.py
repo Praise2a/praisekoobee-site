@@ -64,7 +64,7 @@ def workbook(path):
     ch = wb.add_chart({'type': 'column'}); ch.add_series({'name': 'Count', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$B$4:$B$8', 'fill': {'color': '#A88645'}})
     ln = wb.add_chart({'type': 'line'}); ln.add_series({'name': 'Running total', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$D$4:$D$8', 'y2_axis': True, 'line': {'color': '#29241F'}, 'marker': {'type': 'circle'}})
     ln.add_series({'name': '80% line', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$E$4:$E$8', 'y2_axis': True, 'line': {'color': '#888888', 'dash_type': 'dash'}})
-    ch.combine(ln); ch.set_title({'name': 'Pareto chart of paint defects'}); ch.set_y_axis({'name': 'Count'}); ln.set_y2_axis({'min': 0, 'max': 1, 'num_format': '0%'}); ch.set_size({'width': 620, 'height': 340}); p.insert_chart('G3', ch)
+    ch.combine(ln); ch.set_title({'name': 'Pareto chart of paint defects'}); ch.set_y_axis({'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}, 'name': 'Count'}); ln.set_y2_axis({'min': 0, 'max': 1, 'num_format': '0%'}); ch.set_size({'width': 620, 'height': 340}); p.insert_chart('G3', ch)
     p.write('A12', 'Question: how many categories reach 80%? Answer in the Exercise tab.', NOTE)
     # ---- Histogram
     hs = wb.add_worksheet('Histogram'); page(hs, True); hs.set_column('A:C', 14)
@@ -78,14 +78,14 @@ def workbook(path):
     hs.write(last + 5, 0, 'Above 60', B); hs.write_formula(last + 5, 1, '=COUNTIF(Data!H3:H62,">60")', B, D.T_OUT_HI); hs.write(last + 6, 0, 'Below 40', B); hs.write_formula(last + 6, 1, '=COUNTIF(Data!H3:H62,"<40")', B, D.T_OUT_LO)
     hs.write_column('E4', [f'{D.EDGES[i]}-{D.EDGES[i+1]}' for i in range(n)]); hs.set_column('E:E', 10, None, {'hidden': True})
     hc = wb.add_chart({'type': 'column'}); hc.add_series({'name': 'Readings', 'categories': '=Histogram!$E$4:$E$%d' % last, 'values': '=Histogram!$C$4:$C$%d' % last, 'gap': 0, 'fill': {'color': '#A88645'}, 'border': {'color': '#29241F'}})
-    hc.set_title({'name': 'Coating thickness (limits 40 and 60)'}); hc.set_x_axis({'name': 'Thickness, micrometres'}); hc.set_y_axis({'name': 'Readings'}); hc.set_legend({'none': True}); hc.set_size({'width': 640, 'height': 340}); hs.insert_chart('G3', hc)
+    hc.set_title({'name': 'Coating thickness (limits 40 and 60)'}); hc.set_x_axis({'name': 'Thickness, micrometres'}); hc.set_y_axis({'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}, 'name': 'Readings'}); hc.set_legend({'none': True}); hc.set_size({'width': 640, 'height': 340}); hs.insert_chart('G3', hc)
     # ---- Scatter
     sc = wb.add_worksheet('Scatter'); page(sc, True); sc.set_column('A:B', 22)
     sc.write('A1', 'Gloss against oven temperature', T)
     for k, (lab, f, v, fmt) in enumerate([('Slope (gloss per degree)', '=SLOPE(Data!K3:K18,Data!J3:J18)', D.SLOPE, N3), ('Intercept', '=INTERCEPT(Data!K3:K18,Data!J3:J18)', D.ICPT, N3), ('Correlation r', '=CORREL(Data!J3:J18,Data!K3:K18)', D.R, N3)]):
         sc.write(2 + k, 0, lab, B); sc.write_formula(2 + k, 1, f, fmt, v)
     sc2 = wb.add_chart({'type': 'scatter'}); sc2.add_series({'name': 'Runs', 'categories': '=Data!$J$3:$J$18', 'values': '=Data!$K$3:$K$18', 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': '#A88645'}}, 'trendline': {'type': 'linear', 'display_equation': True, 'display_r_squared': True}})
-    sc2.set_title({'name': 'Gloss against oven temperature'}); sc2.set_x_axis({'name': 'Temperature, degrees C', 'min': 168, 'max': 202}); sc2.set_y_axis({'name': 'Gloss units', 'min': 50, 'max': 100}); sc2.set_legend({'none': True}); sc2.set_size({'width': 640, 'height': 340}); sc.insert_chart('D3', sc2)
+    sc2.set_title({'name': 'Gloss against oven temperature'}); sc2.set_x_axis({'name': 'Temperature, degrees C', 'min': 168, 'max': 202}); sc2.set_y_axis({'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}, 'name': 'Gloss units', 'min': 50, 'max': 100}); sc2.set_legend({'none': True}); sc2.set_size({'width': 640, 'height': 340}); sc.insert_chart('D3', sc2)
     sc.write('A8', 'Correlation describes this data. It does not prove that temperature causes gloss.', NOTE)
     # ---- Run chart
     rc = wb.add_worksheet('Run chart'); page(rc, True); rc.set_column('A:A', 10); rc.set_column('B:C', 14)
@@ -94,7 +94,7 @@ def workbook(path):
     rc.write('E3', 'Median', B); rc.write_formula('F3', '=MEDIAN(B4:B23)', N3, D.MED)
     rr = wb.add_chart({'type': 'line'}); rr.add_series({'name': 'Defect rate %', 'categories': '=\'Run chart\'!$A$4:$A$23', 'values': '=\'Run chart\'!$B$4:$B$23', 'marker': {'type': 'circle'}, 'line': {'color': '#29241F'}})
     rr.add_series({'name': 'Median', 'categories': '=\'Run chart\'!$A$4:$A$23', 'values': '=\'Run chart\'!$C$4:$C$23', 'line': {'color': '#A88645', 'dash_type': 'dash'}})
-    rr.set_title({'name': 'Daily defect rate'}); rr.set_x_axis({'name': 'Day'}); rr.set_y_axis({'name': 'Defect rate, %', 'min': 5}); rr.set_size({'width': 640, 'height': 340}); rc.insert_chart('H3', rr)
+    rr.set_title({'name': 'Daily defect rate'}); rr.set_x_axis({'name': 'Day'}); rr.set_y_axis({'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}, 'name': 'Defect rate, %', 'min': 5}); rr.set_size({'width': 640, 'height': 340}); rc.insert_chart('H3', rr)
     from xlkit import Kit; import ydeep1_ex
     kit = Kit.from_wb(wb, NAME); ydeep1_ex.add(kit)
     kit.close()

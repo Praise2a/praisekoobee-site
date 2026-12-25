@@ -186,7 +186,7 @@ add(key=('VI', 'A'), slug='build-and-read-a-control-chart', title='Build and rea
         + h('Reading the chart') + ul('A point beyond a control limit.', 'Seven or more points in a row on one side of the centre line, or all rising or falling.', 'Patterns: cycles, a sudden shift, a gradual trend, or points that hug the centre line.')
         + p('Different sources list different sets of rules (some use eight tests). Use a small set, write it down, and say what the operator does. Control limits are not specification limits. A process can be in control and still not meet the customer\u2019s requirement.'),
     example_title='A second setting: a call centre',
-    example=p('Daily average handle time for four randomly chosen calls is charted. Eight days in a row fall above the centre line after a software update. No point passes the limit, but the run rule signals a shift. The team checks the update and finds a slower screen load.')
+    example=p('Daily average handle time for four randomly chosen calls is charted. Nine days in a row fall above the centre line after a software update. No point passes the limit, but the run rule signals a shift. The team checks the update and finds a slower screen load.')
         + h('The realistic mistake') + p('The supervisor waits for a point beyond the limit before acting.')
         + h('The correction') + p('Use the run rule too. It catches small sustained shifts.'),
     data=tbl('Bore diameter, mm, ten subgroups of four (%s)' % SIM, ['Subgroup', 'Part 1', 'Part 2', 'Part 3', 'Part 4'], [(i + 1, *s) for i, s in enumerate(SUB)]) + p('Constants for a subgroup of four: A2 = 0.729, D3 = 0, D4 = 2.282, d2 = 2.059.'),
