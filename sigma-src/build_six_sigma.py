@@ -489,6 +489,12 @@ def build_yellow_extras():
         ygd1_files.write(os.path.join(OUT, 'green-belt', 'downloads', 'define'))
         import ygd2_files
         ygd2_files.write(os.path.join(OUT, 'green-belt', 'downloads', 'measure'))
+        import ygd3_files
+        ygd3_files.write(os.path.join(OUT, 'green-belt', 'downloads', 'analyze'))
+        import ygd45_files
+        ygd45_files.write_improve(os.path.join(OUT, 'green-belt', 'downloads', 'improve'))
+        ygd45_files.write_control(os.path.join(OUT, 'green-belt', 'downloads', 'control'))
+        ygd45_files.write_overview(os.path.join(OUT, 'green-belt', 'downloads', 'overview'))
     import ydeep9_files
     ydeep9_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'define-and-flow'))
     import ydeep8_files
