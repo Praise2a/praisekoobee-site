@@ -1,15 +1,17 @@
 """Excel workbook for the Green Define lessons (cost of poor quality, project screen, Kano, baseline, task network, capability, RACI and meeting cost). Calculated values stored in cells."""
 import os, xlsxwriter, statistics as st
 import ygd1 as D
+import ygd_ex1
+from xlkit import Kit
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
 def write(outdir):
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-define-workbook.xlsx'))
+    kit = Kit(outdir, 'green-define-workbook.xlsx', 'Green Belt Define workbook (simulated data)'); wb = kit.wb
     wb.set_properties({'title': 'Green Belt Define workbook (simulated data)', 'author': 'Praise Koobee'})
     H = wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); T = wb.add_format({'bold': True, 'font_size': 16}); B = wb.add_format({'border': 1})
     IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); N1 = wb.add_format({'border': 1, 'num_format': '0.0'}); N2 = wb.add_format({'border': 1, 'num_format': '0.00'}); M = wb.add_format({'border': 1, 'num_format': '#,##0'}); W = wb.add_format({'text_wrap': True, 'valign': 'top'})
     def pg(ws): ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2); ws.set_footer('&L' + CREDIT + '&R&A')
     s = wb.add_worksheet('Steps'); pg(s); s.set_column('A:A', 4); s.set_column('B:B', 100); s.write('A1', 'Green Define workbook (simulated data)', T)
-    for i, t in enumerate(['Cost of poor quality and the project screen (savings and payback by formula).', 'Kano: answer counts and the class chosen by formula.', 'Baseline: 24 orders, mean, median, standard deviation.', 'Network: tasks with start, finish and slack for the labelling pilot.', 'Capability: 50 carton weights, Cp and Cpk by formula.', 'Meetings: the cost of a weekly team meeting.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
+    for i, t in enumerate(['Cost of poor quality and the project screen (savings and payback by formula).', 'Kano: answer counts and the class chosen by formula.', 'Baseline: 24 orders, mean, median, standard deviation.', 'Network: tasks with start, finish and slack for the labelling pilot.', 'Capability: 50 carton weights, Cp and Cpk by formula.', 'Meetings: the cost of a weekly team meeting.', 'Exercise tab: a packing line with its own data. Fill in the yellow cells; the Exercise chart tab draws four charts from your answers.', 'Solution, Solution filled and Solution chart tabs: the answers, how to get them, and the finished charts.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
     c = wb.add_worksheet('Cost and screen'); pg(c); c.set_column('A:A', 30); c.set_column('B:F', 18); c.write('A1', 'Cost of poor quality, last year', T); c.write_row('A3', ['Category', 'Cost $'], H)
     for k, (a, b, v) in enumerate(D.COPQ): c.write(3 + k, 0, a, B); c.write(3 + k, 1, v, IN)
     c.write('A8', 'Total', H); c.write_formula('B8', '=SUM(B4:B7)', M, D.COPQ_T); c.write('A9', 'Failure share %', H); c.write_formula('B9', '=100*(B4+B5)/B8', N1, D.FAIL_SHARE)
@@ -38,4 +40,4 @@ def write(outdir):
     m = wb.add_worksheet('Meetings'); pg(m); m.set_column('A:B', 30); m.write('A1', 'Cost of a weekly team meeting', T)
     for k, (lab, v) in enumerate([('People', D.MEET), ('Hours per meeting', D.HRS), ('Blended $ per hour', D.RATE), ('Weeks', D.WEEKS)]): m.write(2 + k, 0, lab, H); m.write(2 + k, 1, v, IN)
     m.write('A8', 'Total cost $', H); m.write_formula('B8', '=B3*B4*B5*B6', M, D.MEET_COST)
-    wb.close()
+    ygd_ex1.add(kit); kit.close()

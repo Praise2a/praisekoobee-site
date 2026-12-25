@@ -248,3 +248,12 @@ button.btn-ghost,.ss-add button,.ss-ib{background-color:transparent}
 /* project worksheet charts sit on the page colour: darker green in the light theme */
 :root[data-theme="light"] .ss-doc svg [fill="#7fc08f"]{fill:#2f6d3d}
 :root[data-theme="light"] .ss-doc svg [stroke="#7fc08f"]{stroke:#2f6d3d}
+
+/* Equal-height lesson cards: every card the same height, details open as an overlay so neighbours never stretch */
+.lsx-grid{align-items:stretch;grid-auto-rows:1fr}
+.lsx-card{height:100%}
+.lsx-more{margin-top:auto}
+.lsx-more[open]{z-index:8}
+.lsx-card:has(.lsx-more[open]){z-index:8}
+.lsx-more[open] .lsx-det{position:absolute;left:-23px;right:-23px;top:100%;margin-top:0;padding:16px 22px 18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+:root[data-theme="light"] .lsx-more[open] .lsx-det{background:var(--card,#fffdf8);box-shadow:0 14px 30px rgba(60,45,20,.18)}

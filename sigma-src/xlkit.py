@@ -44,7 +44,7 @@ class Kit:
     # ------------------------------------------------------------------ charts
     def _fmt_chart(self, ch, title, xt='', yt='', size=(620, 320), legend='bottom', yfmt=None, ymin=None, ymax=None, plot_right=False):
         ch.set_title({'name': title, 'name_font': {'size': 12}})
-        ch.set_x_axis({'name': xt, 'name_font': {'size': 10}}); ya = {'name': yt, 'name_font': {'size': 10}}
+        ch.set_x_axis({'name': xt, 'name_font': {'size': 10}, 'label_position': 'low'}); ya = {'name': yt, 'name_font': {'size': 10}}
         if yfmt: ya['num_format'] = yfmt
         if ymin is not None: ya['min'] = ymin
         if ymax is not None: ya['max'] = ymax
@@ -58,7 +58,7 @@ class Kit:
         if getattr(self, '_cs', None) is None:
             self._cs = self.wb.add_worksheet('Calc'); (None if os.environ.get('CALC_VISIBLE') else self._cs.hide()); self._cc = 0
         return self._cs
-    def limit_chart(self, ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, lines, hi=None, lo=None, cat_r0=None, xt='', yt='', yfmt='0.0', size=(760, 340), ymin=None, ymax=None, val_name='Value'):
+    def limit_chart(self, ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, lines, hi=None, lo=None, cat_r0=None, xt='', yt='', yfmt='0.0', size=(760, 340), ymin=None, ymax=None, val_name='Value', signals=True):
         """Line chart of cell values with limit lines labelled in a right margin. vals: cached values (None = blank cell). lines: (name, cell_ref, cached or None, colour, dash).
         hi, lo: (cell_ref, cached) limits for the red signal marks. Helper columns live on the hidden Calc sheet; every series reads cells, so the chart updates."""
         cs = self._calc(); c0 = self._cc; n = len(vals); nl = len(lines); cat_r0 = cat_r0 or r0; q = "'%s'!" % src_sheet; self._cc += nl + 3
@@ -76,13 +76,12 @@ class Kit:
             hit = v is not None and ((hv is not None and v > hv) or (lv is not None and v < lv)); sigs.append(v if hit else None)
             cs.write_formula(r, c0 + nl + 1, '=IF(ISNUMBER(%s),IF(OR(%s),%s,NA()),NA())' % (vc, ','.join(parts) or 'FALSE', vc), None, v if hit else NP)
         r = n + 1   # one extra category past the last observation: the limit lines run on to it and carry the labels, clear of the data points
-        cs.write_formula(r, c0, '=NA()', None, '#N/A'); cs.write_formula(r, c0 + nl + 1, '=NA()', None, '#N/A')
         for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,NA())' % (ref, ref), None, cv if cv is not None else NP)
         rng = lambda c, r1=2, extra=1: "='Calc'!$%s$%d:$%s$%d" % (_col(c), r1, _col(c), r1 + n - 1 + extra)
         cat = "=%s$%s$%d:$%s$%d" % (q, cat_col, cat_r0, cat_col, cat_r0 + n)
         ch = self.wb.add_chart({'type': 'line'})
-        ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0, extra=0), 'values_data': [v for v in vals], 'line': {'color': INKC, 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': INKC}, 'border': {'color': INKC}}})
-        ch.add_series({'name': 'Signal', 'categories': cat, 'values': rng(c0 + nl + 1, extra=0), 'values_data': [v for v in sigs], 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
+        ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0), 'values_data': [v for v in vals] + [None], 'line': {'color': INKC, 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': INKC}, 'border': {'color': INKC}}})
+        if signals or any(v is not None for v in sigs): ch.add_series({'name': 'Signal', 'categories': cat, 'values': rng(c0 + nl + 1), 'values_data': [v for v in sigs] + [None], 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
         for j, (nm, ref, cv, colr, dash) in enumerate(lines):
             ch.add_series({'name': '   ' + nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [cv] * (n + 1), 'line': {'color': colr, 'width': 1.5, 'dash_type': dash}, 'marker': {'type': 'none'},
                            'data_labels': {'series_name': True, 'value': True, 'separator': ' ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})

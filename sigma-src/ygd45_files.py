@@ -1,13 +1,15 @@
 """Excel workbooks for the Green Improve and Control lessons. Calculated values are stored in the cells."""
 import os, xlsxwriter, numpy as np
 import ygd4 as D4, ygd5 as D5
+import ygd_ex45
+from xlkit import Kit
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
 def _fmt(wb):
     f = dict(H=wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}), T=wb.add_format({'bold': True, 'font_size': 16}), B=wb.add_format({'border': 1}), IN=wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}), N2=wb.add_format({'border': 1, 'num_format': '0.00'}), N4=wb.add_format({'border': 1, 'num_format': '0.0000'}), W=wb.add_format({'text_wrap': True, 'valign': 'top'}))
     return f
 def _pg(ws): ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2); ws.set_footer('&L' + CREDIT + '&R&A')
 def write_improve(outdir):
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-improve-workbook.xlsx')); f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-improve-workbook.xlsx', 'Green Belt Improve workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
     wb.set_properties({'title': 'Green Belt Improve workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Improve workbook (simulated data)', T)
     for i, t in enumerate(['Experiment: 2 x 2 x 2 design, two replicates; effects by formula.', 'Pilot: weekly yield before and after on a pilot and a control line; difference of differences and payback.', 'Changeover: element sort and stage-by-stage time.', 'Kanban and RPN: card count and risk priority numbers.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
@@ -38,9 +40,9 @@ def write_improve(outdir):
     for r, (lab, v) in enumerate([('Demand per hour', D4.DEM), ('Lead time, hours', D4.LEAD), ('Safety allowance', D4.SAFE), ('Container size', D4.CONT)]): k.write(2 + r, 0, lab, H); k.write(2 + r, 1, v, IN)
     k.write('A7', 'Cards', H); k.write_formula('B7', '=ROUNDUP(B3*B4*(1+B5)/B6,0)', B, D4.N_K); k.write_row('A9', ['Error', 'Severity', 'Occurrence', 'Detection', 'RPN today', 'RPN after'], H)
     for i, (n, s_, o, d) in enumerate(D4.MP): k.write(9 + i, 0, n, B); k.write(9 + i, 1, s_, IN); k.write(9 + i, 2, o, IN); k.write(9 + i, 3, d, IN); k.write_formula(9 + i, 4, '=B%d*C%d*D%d' % (10 + i, 10 + i, 10 + i), B, s_ * o * d); k.write_formula(9 + i, 5, '=B%d*1*2' % (10 + i), B, s_ * 2)
-    wb.close()
+    ygd_ex45.add_improve(kit); kit.close()
 def write_control(outdir):
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-control-workbook.xlsx')); f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-control-workbook.xlsx', 'Green Belt Control workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
     wb.set_properties({'title': 'Green Belt Control workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Control workbook (simulated data)', T)
     for i, t in enumerate(['X-bar and R: 25 subgroups of 5; limits from the first 20.', 'p and c charts: per-point limits.', 'Individuals chart: 22 weeks of yield with moving ranges.', 'OEE: one shift on Line 3, plus a halved-breakdown scenario.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
@@ -69,11 +71,11 @@ def write_control(outdir):
     for r, (lab, v) in enumerate([('Planned minutes', D5.PLAN), ('Breakdown minutes', D5.BRK), ('Changeover minutes', D5.CHG), ('Ideal rate, t/min', round(D5.IDEAL, 6)), ('Total tonnes made', D5.TOTAL), ('Good tonnes', D5.GOODT), ('Calendar minutes', D5.CAL)]): o.write(2 + r, 0, lab, H); o.write(2 + r, 1, v, IN)
     for r, (lab, fx, v) in enumerate([('Availability', '=(B3-B4-B5)/B3', D5.AV), ('Performance', '=B7/((B3-B4-B5)*B6)', D5.PF), ('Quality', '=B8/B7', D5.QL), ('OEE', '=B11*B12*B13', D5.OEEV), ('TEEP', '=B14*B3/B9', D5.TEEP)]): o.write(10 + r, 0, lab, H); o.write_formula(10 + r, 1, fx, N4, float(v))
     o.write('A17', 'Scenario: breakdowns halved, OEE', H); o.write_formula('B17', '=((B3-B4/2-B5)/B3)*B12*B13', N4, D5.OEE2)
-    wb.close()
+    ygd_ex45.add_control(kit); kit.close()
 
 def write_overview(outdir):
     import ygd6 as D6
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-overview-workbook.xlsx')); f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-overview-workbook.xlsx', 'Green Belt Overview workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
     wb.set_properties({'title': 'Green Belt Overview workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Overview workbook (simulated data)', T)
     for i, t in enumerate(['Sigma: DPMO to sigma level, with and without the 1.5 shift; cost of quality split.', 'Flow: order flow, value-added ratio, takt and Little\u2019s law.', 'Design: house-of-quality scores and tolerance stack.', 'Decisions: six-person rank totals and the weighted matrix.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
@@ -107,4 +109,4 @@ def write_overview(outdir):
         d.write(14 + i, 0, o, B)
         for j in range(4): d.write(14 + i, 1 + j, int(D6.SCO[i][j]), IN)
         d.write_formula(14 + i, 5, '=SUMPRODUCT($B$14:$E$14,B%d:E%d)' % (15 + i, 15 + i), N2, D6.WS[i])
-    wb.close()
+    ygd_ex45.add_overview(kit); kit.close()

@@ -1,9 +1,11 @@
 """Excel workbook for the Green Analyze lessons. Calculated values are stored in the cells."""
 import os, xlsxwriter, numpy as np
 import ygd3 as D
+import ygd_ex3
+from xlkit import Kit
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
 def write(outdir):
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-analyze-workbook.xlsx'))
+    kit = Kit(outdir, 'green-analyze-workbook.xlsx', 'Green Belt Analyze workbook (simulated data)'); wb = kit.wb
     wb.set_properties({'title': 'Green Belt Analyze workbook (simulated data)', 'author': 'Praise Koobee'})
     H = wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); T = wb.add_format({'bold': True, 'font_size': 16}); B = wb.add_format({'border': 1})
     IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); N2 = wb.add_format({'border': 1, 'num_format': '0.00'}); N4 = wb.add_format({'border': 1, 'num_format': '0.0000'}); W = wb.add_format({'text_wrap': True, 'valign': 'top'})
@@ -41,4 +43,4 @@ def write(outdir):
     for i, (c, v) in enumerate(D.CAUSES): q.write(12 + i, 0, c, B); q.write(12 + i, 1, v, IN)
     q.write('A19', 'Edge trim events by shift: day, afternoon, night', H); q.write_row('A20', [58, 30, 30], IN); q.write('A21', 'Other scrap events', H); q.write_row('A22', [60, 70, 52], IN)
     q.write('A24', 'Chi-square', H); q.write('B24', float(D.CHI[0]), N2); q.write('A25', 'p-value (2 df)', H); q.write_formula('B25', '=CHISQ.DIST.RT(B24,2)', N4, float(D.CHI[1]))
-    wb.close()
+    ygd_ex3.add(kit); kit.close()

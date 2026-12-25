@@ -2,9 +2,11 @@
 import os, xlsxwriter, statistics as st
 import numpy as np
 import ygd2 as D
+import ygd_ex2
+from xlkit import Kit
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
 def write(outdir):
-    os.makedirs(outdir, exist_ok=True); wb = xlsxwriter.Workbook(os.path.join(outdir, 'green-measure-workbook.xlsx'))
+    kit = Kit(outdir, 'green-measure-workbook.xlsx', 'Green Belt Measure workbook (simulated data)'); wb = kit.wb
     wb.set_properties({'title': 'Green Belt Measure workbook (simulated data)', 'author': 'Praise Koobee'})
     H = wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); T = wb.add_format({'bold': True, 'font_size': 16}); B = wb.add_format({'border': 1})
     IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); N2 = wb.add_format({'border': 1, 'num_format': '0.00'}); N4 = wb.add_format({'border': 1, 'num_format': '0.0000'}); W = wb.add_format({'text_wrap': True, 'valign': 'top'}); NOTE = wb.add_format({'italic': True, 'font_color': '#555555', 'text_wrap': True})
@@ -41,4 +43,4 @@ def write(outdir):
         c.write_formula(3 + k, 6, '=AVERAGE(B%d:F%d)' % (4 + k, 4 + k), N2, float(D.XB[k])); c.write_formula(3 + k, 7, '=MAX(B%d:F%d)-MIN(B%d:F%d)' % (4 + k, 4 + k, 4 + k, 4 + k), N2, float(D.RG[k]))
     c.write('J3', 'LSL', H); c.write('K3', 998, IN); c.write('J4', 'USL', H); c.write('K4', 1002, IN); c.write('J5', 'R-bar', H); c.write_formula('K5', '=AVERAGE(H4:H28)', N4, D.RBAR); c.write('J6', 'Within sd', H); c.write_formula('K6', '=K5/2.326', N4, D.SD_W); c.write('J7', 'Overall sd', H); c.write_formula('K7', '=STDEV(B4:F28)', N4, D.SD_O); c.write('J8', 'Grand mean', H); c.write_formula('K8', '=AVERAGE(B4:F28)', N4, D.GM)
     c.write('J9', 'Cp', H); c.write_formula('K9', '=(K4-K3)/(6*K6)', N2, D.CPc); c.write('J10', 'Cpk', H); c.write_formula('K10', '=MIN(K4-K8,K8-K3)/(3*K6)', N2, D.CPKc); c.write('J11', 'Pp', H); c.write_formula('K11', '=(K4-K3)/(6*K7)', N2, D.PPc); c.write('J12', 'Ppk', H); c.write_formula('K12', '=MIN(K4-K8,K8-K3)/(3*K7)', N2, D.PPKc); c.set_column('J:J', 14)
-    wb.close()
+    ygd_ex2.add(kit); kit.close()
