@@ -342,3 +342,6 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 
 /* Figures scroll sideways inside their own panel when the screen is narrower than the figure needs */
 .ss-fig{overflow-x:auto}.ss-fig-hint{font-size:.78rem;letter-spacing:.04em;color:#C9A66B;margin:0 0 8px}
+
+/* Numbered decision rules: a narrow number column, the whole sentence in the second */
+.ss-deftab.ss-rules th[scope=row]{width:3rem;min-width:0}
