@@ -14,7 +14,7 @@
     ['home', /^\/$/],
     ['method', /^\/frameworks\//],
     ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library|assessment)\//],
-    ['insights', /^\/learning-hub\/articles\//],
+    ['insights', /^\/(?:learning-hub\/articles|leadership-case-studies)\//],
     ['advisory', /^\/advisory\//],
     ['about', /^\/about\//]
   ];

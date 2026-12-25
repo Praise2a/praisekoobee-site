@@ -44,6 +44,7 @@ HUB = [
 
 INSIGHTS = [
     ('Articles and Publications', '/learning-hub/articles/', 'Writing and published work'),
+    ('Leadership Case Studies', '/leadership-case-studies/', 'Decisions and results across eight mills'),
     ('The Operating Brief', '/#brief', 'A short newsletter on operational excellence'),
 ]
 
@@ -65,6 +66,7 @@ FOOTER = [
     ]),
     ('Insights', [
         ('Articles and Publications', '/learning-hub/articles/'),
+        ('Leadership Case Studies', '/leadership-case-studies/'),
         ('The Operating Brief', '/#brief'),
     ]),
     ('Advisory', [
