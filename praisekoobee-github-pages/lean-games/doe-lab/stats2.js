@@ -135,7 +135,7 @@ export function analyze(id,rows) {
     const half=crit!==null && count>0?crit*Math.sqrt(mse*(1/count+fit.leverage(v))):null
     return {...prediction(mean,half),extrapolation:!region(id,x,alpha)}
   }
-  return {terms,anova,df,sse,mse,r2:ss>floor?1-sse/ss:null,
+  return {X,terms,anova,df,sse,mse,r2:ss>floor?1-sse/ss:null,
     adj:ss>floor && df>0 ? 1-mse*(n-1)/ss:null,residuals:fit.residuals,predict,notes}
 }
 

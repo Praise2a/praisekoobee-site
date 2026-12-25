@@ -200,6 +200,11 @@ function profiles(s,coords){
 
 // Coarse grid plus local mesh refinement. Use constrained fitted means only,
 // keeping off-grid points outside the hull out of the candidate pool.
+// Equal-weight composite of two linear desirabilities on the fitted means.
+export function desirability(values,limits,ideals){
+ const each=values.map((v,i)=>Math.max(0,Math.min(1,(v-limits[i])/(ideals[i]-limits[i]))))
+ return {each,total:Math.sqrt(each[0]*each[1])}
+}
 function optimize(s){
   const {mix,r,goal,id,fits}=s;
   let best=null,bestValue=Infinity,shortfall=Infinity;
@@ -208,6 +213,11 @@ function optimize(s){
     const q=fits[0].predict(x).mean,price=fits[1].predict(x).mean;
     if(!Number.isFinite(q)||!Number.isFinite(price))return;
     const loss=Math.max(0,(goal[0]-q)/goal[0])+Math.max(0,(price-goal[1])/goal[1]);
+    if(s.ideals){
+      const penalty=1-desirability([q,price],goal,s.ideals).total
+      if(penalty<shortfall){best=x;shortfall=penalty}
+      return
+    }
     if(loss<shortfall||(loss===shortfall&&price<bestValue)){best=x;shortfall=loss;bestValue=price;}
   }
   test(s.x);
@@ -255,6 +265,9 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
     '<label class="field">Extra margin above the minimum '+esc(m.response)+' ('+esc(m.unit)+')<input class="ds-margin" type="number" min="0" step="any" value="0"></label>'+
     '<button type="button" class="ds-search">Search for a feasible minimum</button>'+
     '<div class="ds-status" role="status"></div>'+
+    (m.desirability?'<div class="ds-desire"><b>Composite desirability</b><p class="ds-note">Each score rises linearly from 0 at its specification limit to 1 at your preferred value. D is their geometric mean. This separate search uses the original limits.</p>'+
+      labels.map((v,i)=>'<label>Preferred '+esc(v)+'<input type="number" data-ideal="'+i+'" step="any" value="'+(mix?[96,3.5]:[540,500])[i]+'"></label>').join('')+
+      '<div class="ds-score"></div><button type="button" class="ds-max">Maximize desirability</button></div>':'')+
     '<button class="main ds-go" type="button">Use these settings</button>'+
     '<p class="ds-note">Approximate grid search with local refinement. Targets use fitted means. Each 95% prediction interval covers the mean of '+(m.confirmN||3)+' fresh trials under model assumptions. It excludes selection uncertainty. Confirm independently.</p></div></div>'+
     (mix?'':'<div class="ds-panel ds-profile"><b class="ds-label">Fitted interaction</b><div></div></div>')+
@@ -263,6 +276,19 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
   const inputs=[...root.querySelectorAll('.ds-entry')];
   const buttons=[...root.querySelectorAll('[data-ds-fit]')];
   let coords,frame;
+  function ideals(){
+    const a=[...root.querySelectorAll('[data-ideal]')].map(el=>el.valueAsNumber)
+    return a.every(Number.isFinite)&&a[0]>s.goal[0]&&a[1]<s.goal[1]?a:null
+  }
+  if(m.desirability){
+    root.querySelectorAll('[data-ideal]').forEach(el=>el.oninput=display)
+    select('.ds-max').onclick=()=>{
+      const targets=ideals()
+      if(!targets)return
+      const {best,shortfall}=optimize({...s,ideals:targets})
+      apply(best,shortfall>=1?'No positive composite score found.':'Highest composite score found in the supported search.')
+    }
+  }
   function display(){
     inputs.forEach((el,i)=>{
       const v=val(i,s.x[i]);
@@ -273,6 +299,11 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
     const ok=q.map((p,i)=>!p.extrapolation&&(i?p.mean<=s.goal[i]+eps:p.mean>=s.goal[i]-eps));
     select('.ds-values').innerHTML=q.map(({mean,lo,hi},i)=>'<div class="ds-readout'+(ok[i]?'':' ds-fail')+'">'+esc(labels[i])+' · '+(ok[i]?'meets':'misses')+' '+(i?'≤ ':'≥ ')+s.goal[i]+
       '<strong>'+fmt(mean,4)+'</strong><small>'+(Number.isFinite(lo)&&Number.isFinite(hi)?'95% PI ['+fmt(lo,3)+', '+fmt(hi,3)+']':mix&&i===1&&!fit2.sse?'Calculated blend price':'Interval unavailable')+'</small></div>').join('');
+    if(m.desirability){
+      const targets=ideals(),score=targets&&desirability(q.map(v=>v.mean),s.goal,targets)
+      select('.ds-max').disabled=!targets
+      select('.ds-score').innerHTML=score?'<p>d₁ '+fmt(score.each[0])+' · d₂ '+fmt(score.each[1])+' · <b>D '+fmt(score.total)+'</b></p><progress aria-label="Composite desirability" max="1" value="'+score.total+'"></progress>':'Choose a higher first target and a lower second target than the limits.'
+    }
     const pt=select('[data-ds-point]');
     if(pt)pt.setAttribute('transform','translate('+xy(coords.project(coords.pair(s.x)))+')');
   }

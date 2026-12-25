@@ -55,7 +55,7 @@ function chart(name,w,series,opts={}) {
   let body='';
   for(let i=0;i<5;i++) {
     const y=min+(max-min)*i/4;
-    body+=line(l,Y(y),r,Y(y))+txt(l-8,Y(y)+4,fmt(y,Math.abs(max-min)<.1?3:2),'end');
+    body+=line(l,Y(y),r,Y(y))+txt(l-8,Y(y)+4,fmt(Math.abs(y)<1e-10*(max-min)?0:y,Math.abs(max-min)<.1?3:2),'end');
   }
   if(opts.zero && min<0 && max>0) body+=line(l,Y(0),r,Y(0),'dr-ref');
   if(opts.ref) body+=line(...opts.ref.flatMap(([x,y])=>[X(x),Y(y)]),'dr-ref');
@@ -138,10 +138,15 @@ function effects(ctx,plot){
   const key=categorical?'F':standardized?'|t|':'|b|';
   let content='';
   if (ranked.length) {
-    const bars=ranked.map(t=>'<b>'+esc(t.name)+'</b><i aria-hidden="true"><i class="'+(sig(t.p)?'dr-hit':!finite(t.p)?'dr-plain':'')+'" style="width:'+(100*Math.abs(t[metric])/(highest||1))+'%"></i></i>'+
-      '<span>'+fmt(Math.abs(t[metric]),2)+(sig(t.p)?' *':'')+'</span>').join('');
+    const bars=plot(w=>{
+      const gap=28,h=gap*ranked.length+30
+      return svg('Pareto · '+key,w,h,ranked.map((t,i)=>{
+        const v=Math.abs(t[metric]),y=i*gap+8,len=(w-138)*v/(highest||1)
+        return txt(55,y+14,t.name,'end')+'<rect x="62" y="'+y+'" width="'+Math.max(0,len)+'" height="18" fill="'+(sig(t.p)?'var(--accent)':'var(--aqua)')+'"><title>'+esc(t.name+' · '+key+' '+fmt(v,4))+'</title></rect>'+txt(w-3,y+14,fmt(v,2)+(sig(t.p)?' *':''),'end')
+      }).join('')+txt(w/2,h-3,key))
+    })
     content=panel(categorical?'Factor tests by F':standardized?'Pareto of standardized effects':'Ranked coefficient magnitudes',
-      '<div class="dr-bars">'+bars+'</div>'+hint('Bars show '+key+'. '+(metric==='b'?'Scale depends on coding. No common standardized ranking is available.':'* p < 0.05 using each term’s own error and degrees of freedom.')));
+      bars+hint('Bars show '+key+'. '+(metric==='b'?'Scale depends on coding. No common standardized ranking is available.':'* p < 0.05 using each term’s own error and degrees of freedom.')));
   }
   if(!categorical&&['1A','2A','2B'].includes(id)&&treatment.length>=5) {
     const values=treatment.map(t=>({id:t.name,v:t.b*2}));
@@ -382,3 +387,4 @@ export function renderAnalysis(container,mission,raw,fit){
   });
   activate(0);
 }
+export {normalScore}

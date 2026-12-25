@@ -240,7 +240,7 @@ function ordinary(id,rows) {
     const v=features(x,null), mean=dot(v,fit.b)
     return prediction(mean,crit!==null && count>0 ? crit*Math.sqrt(mse*(1/count+fit.leverage(v))) : null)
   }
-  return {terms,r2:ss>0?1-sse/ss:null,adj:ss>0&&df>0?1-mse*(n-1)/ss:null,
+  return {X,terms,r2:ss>0?1-sse/ss:null,adj:ss>0&&df>0?1-mse*(n-1)/ss:null,
     df,sse,mse,anova,residuals:fit.residuals,predict,notes}
 }
 
@@ -336,7 +336,7 @@ function splitFit(id,rows) {
     if(!cache.has(df)) cache.set(df,t95(df))
     return prediction(mean,cache.get(df)*Math.sqrt(a+b))
   }
-  return {terms,r2:total>0?1-(sp.ss+wp.ss)/total:null,adj:null,
+  return {X,terms,r2:total>0?1-(sp.ss+wp.ss)/total:null,adj:null,
     sse:sp.ss+wp.ss,df:wp.df+sp.df,mse:null,anova,residuals,wholeResiduals,subResiduals,predict,notes}
 }
 

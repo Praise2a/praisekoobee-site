@@ -1,3 +1,4 @@
+import {openReports} from './reports.js'
 import {planner as powerPanel,sizing,gaugeExercise,point,batchReport,compareModels,methodChecks} from './methods.js'
 import {missions,groups,families,letter,meets,actual,random,shuffle,gaussian,path} from './missions.js'
 import * as core from './stats.js'
@@ -339,7 +340,7 @@ function render(scroll=false){
  if(scroll&&$('main').getBoundingClientRect().top<0)$('main').scrollIntoView()
 }
 function brief(){
- return heading(m.title)+'<p class="hero-copy">'+m.brief+'</p><div class="quote">'+m.ask+'<small>Elena Ruiz &nbsp;·&nbsp; Plant manager</small></div><div class="target"><span>'+m.response+'</span><b>'+esc(goal())+'</b></div>'+note('You lead continuous improvement. Each trial uses '+m.per+' '+m.stock+' and '+m.minutes+' minutes.')+(s.campaign&&id==='1A'?opening():foot(btn('lesson','Start mission '+icon('next'),'main fill')))
+ return heading(m.title)+(s.campaign?'':btn('exampleReport',icon('sheet')+' Explore sample analysis'))+'<p class="hero-copy">'+m.brief+'</p><div class="quote">'+m.ask+'<small>Elena Ruiz &nbsp;·&nbsp; Plant manager</small></div><div class="target"><span>'+m.response+'</span><b>'+esc(goal())+'</b></div>'+note('You lead continuous improvement. Each trial uses '+m.per+' '+m.stock+' and '+m.minutes+' minutes.')+(s.campaign&&id==='1A'?opening():foot(btn('lesson','Start mission '+icon('next'),'main fill')))
 }
 function lesson(){
  dialog('One-minute lesson',kicker(groups[id[0]]+' / '+families[id])+'<h3>When to use it</h3><p>'+m.why+'</p><h3>Where it falls short</h3><p>'+m.caution+'</p>'+call('<b>Common mistake</b><p>'+m.mistake+'</p>')+'<details><summary>Trial procedure</summary>'+guideHTML()+'</details>'+(mode==='Guided'&&!s.campaign&&s.phase===0?call('<b>Ready to test?</b><p>The crew has prepared a randomized '+families[id]+' plan and checked the reference gauge. Review the run sheet and sign off before running the mill. Your guided score covers execution through handover, excluding framing and design.</p>')+foot(main('assisted','Use prepared run sheet'),btn('frame','Design it myself')):foot(main('frame','Frame the problem'))))
@@ -757,7 +758,7 @@ function augment(){
 }
 function analysis(){
  const missing=booked()-s.rows.length
- return heading('Read the evidence')+recent()+note(path(id,'Analyze')+' · '+s.rows.length+' accepted · '+missing+' missing · '+(s.log.length-s.rows.length)+' exceptions')+
+ return heading('Read the evidence')+foot(btn('session',icon('sheet')+' Open statistical workspace','main'))+recent()+note(path(id,'Analyze')+' · '+s.rows.length+' accepted · '+missing+' missing · '+(s.log.length-s.rows.length)+' exceptions')+
  (issues().length?'<details><summary>Shift log</summary>'+call(issues().map(esc).join(' · '))+'</details>':'')+
  (foldable()&&!s.opts.fold?call(detail()+' '+(canFold()?btn('augment',id==='1A'?'Add mirrored screen · 12 runs':'Add complementary half · 8 runs'):'No spare capacity for the second fraction.')):'')+
  (!s.opts.random?call('Fixed order exposed the trials to progressive tool drift. Review the residuals in run order.'):'')+
@@ -870,7 +871,7 @@ function score(){
 function debrief(){
  if(!s.graded)return heading('Shift handover')+kicker('Knowledge check')+'<h3>'+m.question+'</h3>'+choices('quiz','Choose one answer',m.choices)+foot(main('grade','Grade my decision'))
  const {entries,total}=score(),r=result()
- return heading(total+' / 100 · Debrief')+(s.assisted?note('Guided score normalized from 75 available points. The crew supplied framing and design.'):'')+(s.campaign?call('Study sequence · '+[...s.campaign.history.map(w=>families[w.stage]),families[id],'Confirmation'].join(' → ')+' · '+s.used+' of 40 trial slots used. '+(s.campaign.carried?'Eight corners were reused.':'')):'')+'<div class="split"><div>'+kicker('Performance · '+cash(s.used*m.cost)+' spent')+
+ return heading(total+' / 100 · Debrief')+btn('session','Open statistical workspace')+(s.assisted?note('Guided score normalized from 75 available points. The crew supplied framing and design.'):'')+(s.campaign?call('Study sequence · '+[...s.campaign.history.map(w=>families[w.stage]),families[id],'Confirmation'].join(' → ')+' · '+s.used+' of 40 trial slots used. '+(s.campaign.carried?'Eight corners were reused.':'')):'')+'<div class="split"><div>'+kicker('Performance · '+cash(s.used*m.cost)+' spent')+
  table(['Criterion','Points'],[...entries.map(([k,n,t])=>[k,n+' / '+t]),...Object.entries(s.loss).map(([k,n])=>[k,'−'+n])])+
  call('<b>'+(s.answers.quiz==='0'?'Correct':'Review the answer')+'</b><p>'+m.choices[0]+'.</p>'+m.mistake)+'</div><div>'+
  '<h3>Production decision</h3><p>'+(r?(r.pass?'Confirmation met the business target. ':'The confirmation missed the target. ')+(r.pass&&r.inside.every(v=>v===true)?'Monitor production against the verified limits.':'Hold release. Investigate uncertainty, drift and unmodelled interactions.'):'Without independent trials the setting remains provisional.')+'</p>'+
@@ -911,6 +912,8 @@ function controls(cmd,v){
  case 'lesson':lesson();break
  case 'assisted':s.assisted=true;s.plan=plan();go(3);break
  case 'frame':go(1);break
+ case 'exampleReport':return openReports(m,null,interpretation[id])
+ case 'session':return openReports(m,s.rows,interpretation[id],confirmN(),s.phase===8&&s.confirm.length?{x:s.choice,pp:predicted(),r:result(),release:s.answers.release}:null)
  case 'walk':s.walk=!s.walk;render();break
  case 'reviewFrame':checkFrame();break
  case 'design':design();break

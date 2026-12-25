@@ -80,9 +80,12 @@ export function gaugeStudy(data){
  const total=ve+vi+vo+vp
  return {ve,vo,vi,vp,percent:total?100*Math.sqrt((ve+vi+vo)/total):null}
 }
-export function gaugeExercise(m,poor){
+export function gaugeData(m,poor){
  const unit=m.id.startsWith('5')?.5:m.sd
- const data=seq(10,i=>seq(3,j=>seq(2,k=>m.reference+unit*((i-4.5)*.8+(poor?.84:.055)*(j-1)+Math.sin(117*i+13*j+4*k)*(poor?.65:.08)))))
+ return seq(10,i=>seq(3,j=>seq(2,k=>m.reference+unit*((i-4.5)*.8+(poor?.84:.055)*(j-1)+Math.sin(117*i+13*j+4*k)*(poor?.65:.08)))))
+}
+export function gaugeExercise(m,poor){
+ const data=gaugeData(m,poor)
  const v=gaugeStudy(data)
  return '<p>Ten reference parts, three operators, two readings each. Simulated values in '+m.unit+'. Choose a gauge and decide whether to release it under this exercise’s 10% study variation limit.</p>'+
  btn('gage:0','Gauge Q1',poor?'':'chosen')+btn('gage:1','Gauge Q2',poor?'chosen':'')+
