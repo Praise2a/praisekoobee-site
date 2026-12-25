@@ -16,3 +16,13 @@ def lessons():
 def content(lid):
     for les in ALL:
         if les['id'] == lid: return les
+
+# deep lessons replace the first-pass ones by slug (batch files ybd1.py, ybd2.py ...)
+def _apply_deep():
+    deep = {}
+    for m in ('ybd1', 'ybd2', 'ybd3', 'ybd4', 'ybd5', 'ybd6', 'ybd7', 'ybd8'):
+        if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py')):
+            mod = importlib.import_module(m)
+            for les in getattr(mod, 'LESSONS', []): deep[les['slug']] = les
+    ALL[:] = [deep.get(l['slug'], l) for l in ALL]
+_apply_deep()
