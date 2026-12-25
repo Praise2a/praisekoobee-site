@@ -484,6 +484,13 @@ def build_yellow_extras():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Yellow Belt | Six Sigma Sensei' % title, desc, ybase + slug + '/', 'ss', main, 'yellow-extra:' + slug, extra))
     import ydeep1_files
     ydeep1_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'basic-quality-tools'))
+    if live('green'):
+        import ygd1_files
+        ygd1_files.write(os.path.join(OUT, 'green-belt', 'downloads', 'define'))
+        import ygd2_files
+        ygd2_files.write(os.path.join(OUT, 'green-belt', 'downloads', 'measure'))
+    import ydeep9_files
+    ydeep9_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'define-and-flow'))
     import ydeep8_files
     ydeep8_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'improve-and-select'))
     import ydeep7_files

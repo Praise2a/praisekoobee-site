@@ -9,6 +9,11 @@ _deep = {m.LESSON['slug']: m.LESSON for m in (_d1, _d2, _d3)}
 _deep[_d4.LESSON1['slug']] = _d4.LESSON1; _deep[_d4.LESSON2['slug']] = _d4.LESSON2
 for _l in _d5.LESSONS + _d6.LESSONS + _d7.LESSONS + _d8.LESSONS: _deep[_l['slug']] = _l
 for _L in (yc1.LESSONS, yc2.LESSONS): _L[:] = [_deep.get(l.get('slug'), l) for l in _L]
+import ydeep9_files as _x9
+_DLS = {'waste-and-flow': 'stops, products, availability, performance, quality, OEE and TEEP, speed loss and overtime, with formulas.', 'voice-of-the-customer-to-ctq': 'claims Pareto, on-time share and the 40 tube lengths against the limits.', 'sipoc-and-the-supply-chain': 'delay days by cause, late share and the latest order day with a buffer.', 'planning-the-work': 'the task network with start, finish and slack.', 'collecting-data-you-can-trust': 'the week of coil-end rejects as a check sheet with reject rates.'}
+for _L in (yc1.LESSONS, yc2.LESSONS):
+    for _l in _L:
+        if _l.get('slug') in _DLS and not _l.get('downloads'): _l['downloads'] = _x9.callout(_DLS[_l['slug']])
 yc_forms.apply(yc1.LESSONS + yc2.LESSONS)
 
 CH = {('I', 'A'): (1, 2, 'Six Sigma foundations and principles'), ('I', 'B'): (2, 13, 'Lean foundations and principles'), ('I', 'C'): (3, 28, 'Six Sigma roles and responsibilities'),

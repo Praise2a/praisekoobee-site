@@ -20,3 +20,13 @@ def content(lid):
         if les['id'] == lid: return les
 
 SECNAME = {}
+
+# deep lessons replace the first-pass ones by slug (batch files ygd1.py, ygd2.py ...)
+def _apply_deep():
+    deep = {}
+    for m in ('ygd1', 'ygd2', 'ygd3', 'ygd4', 'ygd5', 'ygd6'):
+        if os.path.exists(os.path.join(os.path.dirname(__file__), m + '.py')):
+            mod = importlib.import_module(m)
+            for les in getattr(mod, 'LESSONS', []): deep[les['slug']] = les
+    ALL[:] = [deep.get(l['slug'], l) for l in ALL]
+_apply_deep()
