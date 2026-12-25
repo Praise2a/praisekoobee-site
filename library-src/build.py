@@ -60,6 +60,26 @@ TEMPLATES=[
   links=[('Glossary: Fishbone diagram','/library/glossary/#/term/fishbone'),('Glossary: Five whys','/library/glossary/#/term/five-whys'),('Glossary: Root cause verification','/library/glossary/#/term/root-cause-verification'),('A3 Problem-Solving Report template','/library/templates/a3-problem-solving-report/')],
   gallery=[('rca-1-fishbone.png','A fishbone diagram with six categories and sub-causes, printed from the workbook, for an invented sealing problem','Fishbone Diagram (invented example)'),('rca-2-5whys.png','A five-step 5 Whys staircase printed from the workbook, with an invented example','5 Whys (invented example)'),('rca-3-action-items.png','The action items tracker printed from the workbook, with invented actions','Action Items (invented example)')],
   preview=False),
+ dict(cat='problem-solving',slug='fmea-template',cover='M',tag='Template',title='FMEA Template',sub='Excel workbook \u00b7 failure modes and effects analysis',short='A process FMEA worksheet that works out the risk priority number for you, with rating scales to adapt, a worked example and room for the action and the rescore.',kind='Excel \u00b7 4 sheets',spec='Excel workbook, 14 failure-mode rows, RPN worked out, rescore after action, worked example',fmt='Excel workbook (.xlsx)',file='fmea-template.xlsx',href='/six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx',path='/six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx',nozip=True,size='X KB',
+  desc='A process FMEA worksheet. For each failure mode you record the effect, the cause and the current controls, score severity, occurrence and detection from 1 to 10, and the sheet works out the risk priority number (RPN). A second set of columns holds the action, its owner and date, and the rescored S, O, D and RPN after the action.',
+  inside=[('FMEA','The working sheet, in three bands: what could go wrong today (process step, failure mode, effect, severity, cause, occurrence, current controls, detection and RPN), what we will do (recommended action, owner, target date, action taken), and after the action (S, O, D and the new RPN). Yellow cells are for you to fill in. It is formatted for 14 failure modes; copy a row down for more.'),
+          ('Example','The same sheet filled in with simulated data from a coating and slitting line, and a chart of the RPN for each row. Change a score and the RPN and the chart follow. The data is invented.'),
+          ('Scales','Example rating scales for severity, occurrence and detection. They are examples written for this template. Agree your own wording for your product and process before you score.'),
+          ('How to use','Seven short steps from listing the failure modes to keeping the sheet alive.')],
+  use=['List each step of the process (a process FMEA) or each function (a design FMEA), one row per failure mode.',
+       'Write the effect on the customer or the next step, then the cause. One cause per row; add a row for a second cause.',
+       'Agree the rating scales, then score S, O and D from 1 to 10. The RPN fills in when all three are entered.',
+       'Record the current controls: what prevents the cause, and what would detect the failure.',
+       'Read the severity 9 and 10 rows first, then sort by RPN. Choose actions for the top items and name an owner and a date.',
+       'When an action is done, write what was done and rescore S, O and D to see the new RPN. Review the sheet whenever the process, the product or a complaint changes.'],
+  notes=['The RPN is severity times occurrence times detection, so it runs from 1 to 1,000. It is a way to sort the list, not a measure of risk. Read severity 9 and 10 first whatever the RPN says.',
+         'Two failure modes can have the same RPN with very different meaning: a rare, severe, hard-to-detect failure and a common, mild, easily detected one. Look at the three scores, not only the product.',
+         'The scales are examples. Scoring is only useful if the team uses the same meaning for each number, so agree the wording for your own product first.',
+         'The worked example and its chart use simulated data. The download is the same file used in the Six Sigma Sensei lessons, linked below.',
+         'The sheet is not locked. Add rows below the last one, and copy the RPN formulas down with them.'],
+  links=[('Six Sigma Sensei: Risk analysis and FMEA','/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/'),('Yellow Belt: Finding waste and failure risk','/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/'),('Root Cause Analysis Workbook','/library/templates/root-cause-analysis-workbook/'),('Pugh Matrix template','/library/templates/pugh-matrix/')],
+  gallery=[('fmea-blank.png','The blank FMEA worksheet with its three bands and yellow input cells','The blank worksheet')],
+  preview=False),
  dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 project prioritisation',short='Score up to ten projects 1 to 5 against eight weighted criteria. Weighted scores and ranks work themselves out, and a rubric defines every score.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, 10 projects, 8 weighted criteria, weighted score and rank',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
   desc='A weighted scoring matrix for ranking competing projects or options. Score each against eight criteria, 1 to 5, and the sheet gives a weighted score and a rank. A rubric and detailed definitions say what each score means.',
   inside=[('Scoring','The working sheet. A weight row you can change, then up to ten projects scored 1 to 5 against eight criteria. The weighted score and the rank fill in by themselves, the top rank turns green and a check warns if the weights do not add up to 100. It prints on one landscape page.'),
@@ -117,6 +137,9 @@ def _cover(x,y,w,h,kind,lines,ed):
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
         g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+    elif kind=='bars':
+        bx=dx; by_=dy-4*s; bw_=.045*w
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+''.join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'%(bx+i*(bw_+3*s),by_-hh*s,bw_,hh*s) for i,hh in enumerate((6,11,17,24)))+'</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(bx+3*(bw_+3*s)+bw_/2,by_-26*s)
     elif kind=='fish':
         fx=dx; fy=dy-13*s; fw=.30*w
         ln='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'
@@ -143,6 +166,7 @@ L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
     if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
     if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='M': return _scene('Cover of the FMEA Template, a dark sheet with four rising bars',_cover(145,26,162,228,'bars',['FMEA','Template'],'Excel workbook'))
     if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
     if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
     return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
@@ -369,7 +393,7 @@ CSS='''<style>
 :root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
 :root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
 :root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
-.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal{grid-template-columns:1fr}}
+.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal1{grid-template-columns:1fr}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal{grid-template-columns:1fr}}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
@@ -404,21 +428,24 @@ def main():
     for _nm,_r0,_r1,_n,_l,_d in _blocks: AUD.append((_nm,[(_ws['%s%d'%(_n,_r)].value,_ws['%s%d'%(_l,_r)].value,_ws['%s%d'%(_d,_r)].value) for _r in range(_r0,_r1+1)]))
     FD=SITE+'/library/templates/files/'
     # one zip with every template plus a short readme
+    ZT=[x for x in TEMPLATES if not x.get('nozip')]
     zname='template-starter-set.zip'
     with zipfile.ZipFile(FD+zname,'w',zipfile.ZIP_DEFLATED) as z:
-        for t_ in TEMPLATES:
+        for t_ in ZT:
             zi=zipfile.ZipInfo(t_['file'],(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED; z.writestr(zi,open(FD+t_['file'],'rb').read())
         zi=zipfile.ZipInfo('README.txt',(2026,12,23,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
-        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in TEMPLATES)+'These are blank Excel and Word templates. Start with the instructions at the top of each main sheet, and read the Read Me or Rubric sheet where there is one.\n')
+        z.writestr(zi,'Template Starter Set\nFrom praisekoobee.com/library/templates/\n\n'+''.join('%s\n  %s\n  Page: https://praisekoobee.com/library/templates/%s/\n\n'%(t_['title'],t_['desc'],t_['slug']) for t_ in ZT)+'These are blank Excel and Word templates. Start with the instructions at the top of each main sheet, and read the Read Me or Rubric sheet where there is one.\n')
     zsize=os.path.getsize(FD+zname)//1024
     def cover_of(t_): return scene_single(t_['cover'])
+    def DLH(t_): return t_.get('href') or '/library/templates/files/'+t_['file']
+    def SZ(t_): return os.path.getsize(SITE+t_['path'] if t_.get('path') else FD+t_['file'])//1024
     def card(t_):
         return ('<article class="lt-prod"><a class="lt-shot" href="/library/templates/%s/" tabindex="-1" aria-hidden="true">%s</a><div class="lt-pbody"><span class="lt-tag">%s</span><h2><a href="/library/templates/%s/">%s</a></h2><p class="lt-sub">%s</p><p class="lt-desc">%s</p><p class="lt-spec">%s</p>'
-                '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></article>\n')%(
-                t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],t_['file'])
-    rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in TEMPLATES)
-    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Every template on this page in one zip file: the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the root cause workbook for finding the cause, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
-            '<ul class="lt-items">%s</ul><p class="lt-spec">%d files in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(TEMPLATES),rows,len(TEMPLATES),zname)
+                '<a class="lt-look" href="/library/templates/%s/">See what&#8217;s inside <i>&rarr;</i></a><div class="lt-buy"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="%s" download>Download <i></i></a></div></div></article>\n')%(
+                t_['slug'],cover_of(t_),E(t_['tag']),t_['slug'],E(t_['title']),E(t_['sub']),E(t_['short']),E(t_['spec']),t_['slug'],DLH(t_))
+    rows=''.join('<li><a href="/library/templates/%s/">%s</a><span>%s</span></li>'%(t_['slug'],E(t_['title']),E(t_['kind'])) for t_ in ZT)
+    bundle=('<article class="lt-prod"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">Collection &middot; %d templates</span><h2>Template Starter Set</h2><p class="lt-sub">Excel and Word files, one download</p><p class="lt-desc">Five of the templates on this page in one zip file (the FMEA template is a separate download): the one-page 5S audit checklist for checking an area, the A3 report for working the problems it finds, the root cause workbook for finding the cause, the Pugh matrix for choosing between the fixes, and the SWOT page for setting the scene.</p>'
+            '<ul class="lt-items">%s</ul><p class="lt-spec">%d files in one zip file</p><div class="lt-buy" style="margin-top:14px"><p class="lt-free">Free download. No sign-up.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download the set <i></i></a></div></div></article>\n')%(SCENE_SET,len(ZT),rows,len(ZT),zname)
     cards=''.join(card(t_) for t_ in TEMPLATES)+bundle
     body=('<article class="page" id="view-templates"><div class="wrap"><a class="back" href="/">&larr; Home</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Library &middot; Templates</span>\n'
           '<h1 style="margin-top:20px">Working <em>Templates.</em></h1>\n<p class="standfirst">Blank, editable Excel and Word files for the routines this site teaches. Download one and use it in your own area. Each template has a page that says what is in it and where it is weak.</p></div>\n'
@@ -434,12 +461,12 @@ def main():
             rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(n_,E(p_),E(l_),E(q_)) for p_,qs_ in AUD for n_,l_,q_ in qs_)
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
         if t_.get('gallery'):
-            prev=('<div class="lt-gal">%s</div>'%''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" width="1320" height="1020"></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery']))
+            prev=('<div class="lt-gal%s">%s</div>'%(' lt-gal1' if len(t_['gallery'])==1 else '',''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" ></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery'])))
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
-           '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="/library/templates/files/%s" download>Download <i></i></a></div></div></div>'
+           '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
-           '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n<p class="lt-note">Also available in the <a href="/library/templates/">Template Starter Set</a>, one download with every template.</p></div></article>\n')%(
-           E(t_['title']),E(t_['desc']),t_['slug'],cover_of(t_),E(t_['tag']),E(t_['sub']),E(t_['spec']),E(t_['fmt']),os.path.getsize(FD+t_['file'])//1024,t_['file'],prev,inside,use,notes,links)
+           '<div class="lt-cols"><div><h3>Notes and limits</h3><ul>%s</ul></div></div><div class="lt-links">%s</div></div></div></section>\n%s</div></article>\n')%(
+           E(t_['title']),E(t_['desc']),t_['slug'],cover_of(t_),E(t_['tag']),E(t_['sub']),E(t_['spec']),E(t_['fmt']),SZ(t_),DLH(t_),prev,inside,use,notes,links,('' if t_.get('nozip') else '<p class="lt-note">Also available in the <a href="/library/templates/">Template Starter Set</a>, one download with the other templates.</p>'))
         w('/library/templates/%s/index.html'%t_['slug'],page(head,foot,script,'library-templates',t_['title']+' | Templates',t_['desc'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'],[('Praise Koobee','https://praisekoobee.com/'),('Templates','https://praisekoobee.com/library/templates/'),(t_['title'],'https://praisekoobee.com/library/templates/%s/'%t_['slug'])],b))
     for old,new_ in (('audits-and-checklists','5s-audit-workbook'),('problem-solving','a3-problem-solving-report')):
         w('/library/templates/%s/index.html'%old,'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Praise Koobee</title><meta name="robots" content="noindex"><link rel="canonical" href="https://praisekoobee.com/library/templates/%s/"><meta http-equiv="refresh" content="0; url=/library/templates/%s/"><script>location.replace("/library/templates/%s/"+location.hash.replace(/^#[a-z0-9-]+$/,""))</script></head><body><p><a href="/library/templates/%s/">This template has moved</a>.</p></body></html>\n'%(new_,new_,new_,new_))
