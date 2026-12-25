@@ -1,6 +1,7 @@
 // Operational excellence, continuous improvement, projects, assets, risk, digital, innovation and business performance.
 
 ## improvement-project-completion
+mis: Moving the due date so a late project never counts as late | Counting a project complete when it passed its last gate but its result was never checked | Planning far fewer completions than are really due so the rate looks high | Closing projects early, with the target unmet, to raise the count
 n: Improvement Project Completion Rate
 aka: Project closure rate (improvement portfolio)
 fam: ci
@@ -24,6 +25,7 @@ rel: improvement-portfolio-wip | cost-savings-realization | sustainment-rate
 learn: /frameworks/g-framework/ | The G-Framework
 
 ## improvement-portfolio-wip
+mis: Counting only projects with a charter and leaving out the informal ones that take the same people | Setting a WIP limit and letting leaders add projects above it as exceptions | Reading a low count as good when projects are stalled rather than finished | Counting by project when one large project takes as much effort as five small ones
 n: Improvement Portfolio Work in Progress
 aka: Projects in execution | Portfolio WIP
 fam: ci
@@ -49,6 +51,7 @@ rel: improvement-project-completion | lead-time | wip
 learn: /lean-games/run-the-funnel/ | Run the Funnel game
 
 ## ideas-per-employee
+mis: Rewarding the number of ideas, which brings many small or repeated ones | Counting suggestions that are really complaints or maintenance requests | Comparing teams with very different work without saying so | Tracking submissions while ideas wait months for an answer
 n: Improvement Ideas per Employee
 aka: Suggestion rate | Kaizen ideas per person
 fam: ci
@@ -72,6 +75,7 @@ q: Are people putting forward ideas to improve their work?
 rel: idea-implementation-rate | employee-engagement | improvement-project-completion
 
 ## idea-implementation-rate
+mis: Counting an idea as implemented when it was approved but not yet put into practice | Rejecting few ideas in the record but leaving many with no decision at all | Comparing periods that close the count on different dates, when implementation lags submission | Raising the rate by asking only for small, safe ideas
 n: Idea Implementation Rate
 fam: ci
 cat: ci | people
@@ -93,6 +97,7 @@ q: Do we act on the ideas people bring?
 rel: ideas-per-employee | improvement-project-completion
 
 ## sustainment-rate
+mis: Checking only the improvements that are easy to visit | Doing the follow-up check too soon after handover, before the old habits return | Counting an improvement as holding when the measure changed but the result did not | Not recording who checked and what data they used
 n: Improvement Sustainment Rate
 aka: Gains sustained
 fam: ci
@@ -139,6 +144,7 @@ q: Are the critical process steps being done to standard?
 rel: standard-work-adherence | sustainment-rate | safety-audit-completion
 
 ## standard-work-adherence
+mis: Observing only when the operator knows a check is coming | Marking a cycle as following the standard when the standard itself is out of date | Treating every deviation as operator fault instead of asking whether the standard works | Counting observations without fixing the gaps they reveal
 n: Standard Work Adherence
 aka: Standard work compliance
 fam: ci
@@ -162,6 +168,7 @@ rel: lpa-compliance | 5s-audit-score | first-pass-yield
 learn: /lean-sensei/standard-work/ | Standard work course
 
 ## 5s-audit-score
+mis: Auditing only on a set day, when the area has been cleaned for the visit | Having the area team score itself with no second auditor | Raising the score by adding easy checklist items | Comparing areas that use different checklists
 n: 5S Audit Score
 fam: ci
 cat: opex | safety | ci
@@ -319,6 +326,7 @@ q: Are our corrective actions fixing the cause?
 rel: corrective-action-closure-rate | capa-closure-rate | lpa-compliance
 
 ## data-quality-score
+mis: Checking only the fields that are easy to test, such as blanks, and not whether values are correct | Using rules that pass records which are valid in form but wrong in fact | Measuring a sample that is not representative of the whole dataset | Reporting one score for a dataset when one critical field is much worse than the rest
 n: Data Quality Score
 aka: Data accuracy rate
 fam: ci
@@ -341,6 +349,7 @@ q: Can we trust the data we decide with?
 rel: inventory-accuracy | digital-adoption-rate
 
 ## digital-adoption-rate
+mis: Counting a transaction started online and finished by phone as digital | Comparing periods before and after an old channel was closed, which forces adoption | Ignoring customers who abandon the digital channel part way through | Treating high adoption as success when error or complaint rates rose with it
 n: Digital Adoption Rate
 aka: Digital channel share | System adoption rate
 fam: ci
@@ -363,6 +372,7 @@ q: Are people using the digital tools we invested in?
 rel: data-quality-score | automation-rate
 
 ## automation-rate
+mis: Counting a transaction as touchless when someone fixed it later in another system | Leaving exceptions out of the denominator so the rate looks higher | Measuring at the start of the process when the manual work happens near the end | Raising the rate by automating easy cases while the hard cases still take as long
 n: Process Automation Rate
 aka: Straight-through processing rate | Touchless rate
 fam: ci

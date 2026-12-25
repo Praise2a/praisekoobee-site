@@ -178,6 +178,7 @@ rel: cost-avoidance | roi | improvement-project-completion
 mis: Counting cost avoidance as savings | Measuring against a baseline that was not agreed in advance | Letting a volume rise take credit for a cost reduction
 
 ## cost-avoidance
+mis: Adding avoided cost to confirmed savings in one total | Claiming a price increase was avoided when the supplier never put it in writing | Counting a whole year of avoided cost for a risk that might have happened once | Setting the 'without the action' estimate after the result is known
 n: Cost Avoidance
 fam: ci
 cat: ci | financial
