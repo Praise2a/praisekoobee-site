@@ -339,3 +339,6 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 
 /* Manual and workbook pages: wide tables scroll inside the page on a phone instead of widening it */
 .ss-man,.ss-wb,.ss-prose{overflow-x:auto}
+
+/* Figures scroll sideways inside their own panel when the screen is narrower than the figure needs */
+.ss-fig{overflow-x:auto}.ss-fig-hint{font-size:.78rem;letter-spacing:.04em;color:#C9A66B;margin:0 0 8px}

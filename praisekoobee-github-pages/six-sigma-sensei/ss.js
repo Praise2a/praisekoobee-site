@@ -494,3 +494,30 @@
     else if (page.indexOf('lesson:') === 0) { var p = page.split(':'); initLesson(p[1], p[2]); }
   });
 })();
+
+/* Figures: on a narrow screen each figure keeps a minimum width, so its text stays readable, and scrolls sideways inside its own panel */
+(function () {
+  var SCALE = 0.9;
+  function fit() {
+    var figs = document.querySelectorAll('figure.ss-fig');
+    for (var i = 0; i < figs.length; i++) {
+      var f = figs[i], s = f.querySelector('svg[viewBox]');
+      if (!s || !s.viewBox || !s.viewBox.baseVal || !s.viewBox.baseVal.width) continue;
+      var avail = f.clientWidth - 28;
+      if (avail <= 0) continue;
+      var need = Math.round(s.viewBox.baseVal.width * SCALE), hint = f.querySelector('.ss-fig-hint');
+      if (need > avail) {
+        s.style.minWidth = need + 'px';
+        if (!hint) { hint = document.createElement('div'); hint.className = 'ss-fig-hint'; hint.textContent = 'Scroll sideways to see the whole figure \u203A'; f.insertBefore(hint, f.firstChild); }
+      } else {
+        s.style.minWidth = '';
+        if (hint) hint.parentNode.removeChild(hint);
+      }
+    }
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(fit, 120); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', later);
+})();
