@@ -95,12 +95,24 @@ def write(outdir):
              ('Mean speed, product B (t/h)', round(sx[0][2], 2), 'AVERAGE of the 12 shifts.'), ('Median speed, product B (t/h)', round(sx[1][2], 2), 'MEDIAN of the 12 shifts.'), ('Standard deviation, product B (t/h)', round(sx[2][2], 2), 'STDEV of the 12 shifts: much larger, so product B swings.'),
              ('Mean of all 24 shifts (t/h)', round(allm, 2), 'AVERAGE of both columns. It sits between the two products and describes neither.')]
     hows = ['Mean of the absolute differences between the two readings, inspector A.', 'Same for inspector B.', 'Average of the 16 readings by inspector A.', 'Average of the 16 readings by inspector B.', '(Average of the two average ranges) / 1.128.', 'Gap between the inspector means / 1.41.', 'Square root of repeatability squared plus reproducibility squared.']
-    items += [(lab, round(v, 3), hh) for (lab, v), hh in zip(glabs, hows)]
+    items += [(lab, round(v + 1e-9, 3), hh) for (lab, v), hh in zip(glabs, hows)]
     items += [('% of tolerance used by the gauge', round(XG['pct'], 1), '100 x 6 x gauge SD / tolerance (3 mm). Above 30% means the gauge is not good enough to judge this tolerance.')]
     items += [('RPN: %s' % mm, XRPN[n], 'Severity x occurrence x detection = %d x %d x %d.' % (sv, oc, de)) for n, (mm, sv, oc, de) in enumerate(XMODES)]
     items += [('Highest RPN', XTOP, 'The largest of the five RPNs; the next is %d lower.' % (max(XRPN) - sorted(XRPN)[-2]))]
     items += [('Late %%: %s' % nm, round(100 * la / o, 1), '100 x late / orders = 100 x %d / %d.' % (la, o)) for nm, o, la in XLATE]
     items += [('Difference in late rate (percentage points)', round(100 * 9 / 20 - 100 * 6 / 30, 1), 'Night shift minus day shift.')]
+    E_ = lambda c, a_, b_: 'Exercise!$%s$%d:$%s$%d' % (c, a_, c, b_)
+    ra = 'SUMPRODUCT(ABS(%s-%s))/8' % (E_('F', 4, 11), E_('G', 4, 11)); rb = 'SUMPRODUCT(ABS(%s-%s))/8' % (E_('H', 4, 11), E_('I', 4, 11))
+    ma = 'AVERAGE(Exercise!$F$4:$G$11)'; mb = 'AVERAGE(Exercise!$H$4:$I$11)'; rep_ = '((%s)+(%s))/2/1.128' % (ra, rb); rpd = 'ABS((%s)-(%s))/1.41' % (ma, mb); gau = 'SQRT((%s)^2+(%s)^2)' % (rep_, rpd)
+    nm_ = len(XMODES); rp = lambda: 'INDEX(%s*%s*%s,0)' % (E_('L', 4, 3 + nm_), E_('M', 4, 3 + nm_), E_('N', 4, 3 + nm_))
+    SF = ['AVERAGE(%s)' % E_('B', 4, 15), 'MEDIAN(%s)' % E_('B', 4, 15), 'STDEV(%s)' % E_('B', 4, 15), 'AVERAGE(%s)' % E_('C', 4, 15), 'MEDIAN(%s)' % E_('C', 4, 15), 'STDEV(%s)' % E_('C', 4, 15), 'AVERAGE(Exercise!$B$4:$C$15)',
+          ra, rb, ma, mb, rep_, rpd, gau, '100*6*(%s)/Exercise!$F$20' % gau]
+    SF += ['Exercise!$L$%d*Exercise!$M$%d*Exercise!$N$%d' % (4 + n, 4 + n, 4 + n) for n in range(nm_)]
+    SR = '$B$%d:$B$%d' % (4 + 15, 4 + 14 + nm_)
+    SF += ['INDEX(%s,MATCH(MAX(%s),%s,0))' % (E_('K', 4, 3 + nm_), SR, SR)]
+    SF += ['100*Exercise!$M$%d/Exercise!$L$%d' % (14 + n, 14 + n) for n in range(len(XLATE))] + ['100*Exercise!$M$14/Exercise!$L$14-100*Exercise!$M$15/Exercise!$L$15']
+    assert len(SF) == len(items), (len(SF), len(items))
+    items = [it_ + ('=' + f_,) for it_, f_ in zip(items, SF)]
     k.solution(items, 'Start with the failure mode that has the highest RPN, wrong knife spacing at %d, because it is both likely to occur and hard to detect, and fix detection first (a spacing check before the cut starts). Night shift runs 25 points later than day shift on only 20 orders, so treat it as a lead to test, not a finding: 20 orders is a small sample. Do not blame the shift before checking whether the late orders share the failure mode.' % max(XRPN))
     # ---- Exercise chart: five charts that read the learner's cells
     ec = k.sheet('Exercise chart', 'Exercise chart: draws from your answers on the Exercise tab', {'A:Z': 9}); ec.set_margins(0.4, 0.4, 0.5, 0.5)

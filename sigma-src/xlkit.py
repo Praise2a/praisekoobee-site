@@ -83,9 +83,9 @@ class Kit:
         cat = "=%s$%s$%d:$%s$%d" % (q, cat_col, cat_r0, cat_col, cat_r0 + n)
         ch = self.wb.add_chart({'type': 'line'})
         ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0), 'values_data': [v for v in vals] + [None], 'line': {'color': '#1F5FD0', 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': '#1F5FD0'}, 'border': {'color': '#1F5FD0'}}})
-        if signals or any(v is not None for v in sigs): ch.add_series({'name': 'Fails a test', 'categories': cat, 'values': rng(c0 + nl + 1), 'values_data': [v for v in sigs] + [None], 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': '#D62828'}, 'border': {'color': '#7A0000', 'width': 0.75}}})
+        if signals or any(v is not None for v in sigs): ch.add_series({'name': 'Fails a test', 'categories': cat, 'values': rng(c0 + nl + 1), 'values_data': [v for v in sigs] + [None], 'line': {'none': True}, 'marker': {'type': 'square', 'size': 6, 'fill': {'color': '#D62828'}, 'border': {'color': '#7A0000', 'width': 0.75}}})
         for j, (nm, ref, cv, colr, dash) in enumerate(lines):
-            ch.add_series({'name': '   ' + nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [cv] * (n + 1), 'line': {'color': ('#C00000' if dash == 'dash' else ('#2E8B3E' if dash == 'solid' else colr)), 'width': 1.0 if dash == 'dash' else 1.5, 'dash_type': 'solid' if dash in ('dash', 'solid') else dash}, 'marker': {'type': 'none'},
+            ch.add_series({'name': '   ' + nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [cv] * (n + 1), 'line': {'color': ('#E02020' if dash == 'dash' else ('#2E8B3E' if dash == 'solid' else colr)), 'width': 1.0 if dash in ('dash', 'solid') else 1.5, 'dash_type': 'solid' if dash in ('dash', 'solid') else dash}, 'marker': {'type': 'none'},
                            'data_labels': {'series_name': True, 'value': True, 'separator': ' = ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell()
         self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax, plot_right=True); ws.insert_chart(anchor, ch); return ch
@@ -146,7 +146,7 @@ class Kit:
         """series: (name, range, color, dashed, marker). sig: dict(sheet, val, ucl, lcl, r0, vals, uvals, lvals) adds red marks where a point is outside its own limits."""
         ch = self.wb.add_chart({'type': 'line'})
         for nm, rg, colr, dashed, mk in series:
-            ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'line': {'color': '#C00000' if dashed else ('#2E8B3E' if nm in ('Centre line', 'CL') else ('#1F5FD0' if colr == INKC else colr)), 'width': 1.0 if dashed else 1.5, 'dash_type': 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
+            ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'line': {'color': '#E02020' if dashed else ('#2E8B3E' if nm in ('Centre line', 'CL') else ('#1F5FD0' if colr == INKC else colr)), 'width': 1.0 if (dashed or nm in ('Centre line', 'CL')) else 1.5, 'dash_type': 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
         if sig:
             cs = self._calc(); c0 = self._cc; self._cc += 2; q = "'%s'!" % sig['sheet']; n = len(sig['vals']); cs.write(0, c0, 'Signal')
             for i in range(n):
@@ -171,8 +171,14 @@ class Kit:
         self.HOW = getattr(self, 'HOW', None) or self.wb.add_format({'border': 1, 'text_wrap': True, 'valign': 'top', 'indent': 1})
         self.QW = getattr(self, 'QW', None) or self.wb.add_format({'border': 1, 'text_wrap': True, 'valign': 'top'})
         self.SOLW = getattr(self, 'SOLW', None) or self.wb.add_format({'border': 1, 'bg_color': '#E4F0E1', 'text_wrap': True, 'valign': 'top', 'bold': True})
-        for i, (q, a, h) in enumerate(items):
-            r = 3 + i; so.write(r, 0, q, self.QW); so.write(r, 1, a, self.SOLW); so.write(r, 3, h, self.HOW)
+        for i, it in enumerate(items):
+            q, a, h = it[:3]; fm = it[3] if len(it) > 3 else None
+            r = 3 + i; so.write(r, 0, q, self.QW); so.write(r, 3, h, self.HOW)
+            if fm and isinstance(a, (int, float)) and not isinstance(a, bool):
+                nd = len(repr(a).split('.')[1]) if isinstance(a, float) and 'e' not in repr(a) else 0
+                so.write_formula(r, 1, '=ROUND(%s,%d)' % (fm.lstrip('='), nd), self.SOLW, a)  # live: calculates from the Exercise data
+            elif fm: so.write_formula(r, 1, fm, self.SOLW, a)
+            else: so.write(r, 1, a, self.SOLW)
             so.set_row(r, 16 * max(self._rows(q, first_col_width), self._rows(a, 30), self._rows(h, 62)) + 4)
         if rec_solution:
             r = 4 + len(items); so.write(r, 0, 'Model recommendation', self.H); so.merge_range(r + 1, 0, r + 1, 3, rec_solution, self.QW); so.set_row(r + 1, 16 * self._rows(rec_solution, 150) + 8)

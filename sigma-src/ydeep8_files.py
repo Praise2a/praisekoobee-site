@@ -124,6 +124,15 @@ def write(outdir):
     k.limit_chart(ec, 'A25', 'Moving range chart (from your answers)', 'Exercise', 'E', 'G', 6, [None] * 19, [('Upper limit', ans(8), None, GREY, 'dash'), ('Average MR', ans(5), None, GOLD, 'solid')], hi=(ans(8), None), cat_r0=6, xt='Changeover number', yt='Minutes', size=(900, 320))
     # ---- Solution and Solution chart
     rec = ('The limits are %.1f to %.1f minutes and 19 of 20 changeovers sit inside them, so the process is stable apart from changeover %d at %.1f minutes. Do not change the standard because of one point: find out what happened that day (crane delay, wrong film, a new operator), fix that cause if it can recur, and leave the limits alone until you have a run of normal data. Do not re-time every task or retrain the crew on the strength of one signal.' % (XS['lcl'], XS['ucl'], X_OUT[0], X_CT[X_OUT[0] - 1]))
+    E_ = lambda c, a_, b_: 'Exercise!$%s$%d:$%s$%d' % (c, a_, c, b_)
+    ct, nn, mrb = E_('F', 5, 24), E_('E', 5, 24), 'SUMPRODUCT(ABS(%s-%s))/19' % (E_('F', 6, 24), E_('F', 5, 23)); mn = 'AVERAGE(%s)' % ct
+    ucl, lcl = '(%s+2.66*(%s))' % (mn, mrb), '(%s-2.66*(%s))' % (mn, mrb); mins, typ = E_('B', 5, 10), E_('C', 5, 10); ext = 'SUMIF(%s,"external",%s)' % (typ, mins)
+    SR = '$B$%d:$B$%d' % (4 + 13, 4 + 12 + len(X_SC))
+    SF = ['SUM(%s)' % mins, ext, 'SUM(%s)-%s-Exercise!$B$12' % (mins, ext), '(%s+Exercise!$B$12)*Exercise!$B$11/60' % ext, mn, mrb, '%s+2.66*(%s)' % (mn, mrb), '%s-2.66*(%s)' % (mn, mrb), '3.267*(%s)' % mrb,
+          'COUNTIF(%s,">"&%s)+COUNTIF(%s,"<"&%s)' % (ct, ucl, ct, lcl), 'SUMPRODUCT(((%s>%s)+(%s<%s))*%s)' % (ct, ucl, ct, lcl, nn), '100*Exercise!$B$17/Exercise!$B$15', 'Exercise!$B$18/(Exercise!$B$15*Exercise!$B$16)*1000000']
+    SF += ['SUMPRODUCT(Exercise!$B$28:$F$28,Exercise!$B$%d:$F$%d)' % (29 + n, 29 + n) for n in range(len(X_SC))] + ['INDEX(%s,MATCH(MAX(%s),%s,0))' % (E_('A', 29, 28 + len(X_SC)), SR, SR)]
+    assert len(SF) == len(items), (len(SF), len(items))
+    items = [it_ + ('=' + f_,) for it_, f_ in zip(items, SF)]
     k.solution(items, rec)
     control_tab(k, 'Solution chart', 'Solution: pack line B, solved from the Exercise data', X_CT, src=('Exercise', 'F', 5))
     k.close()

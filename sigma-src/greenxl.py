@@ -58,6 +58,16 @@ class XSheet:
         if not self.fill and self.items is not None:
             n = len(qs); self.items[len(self.items) - n:] = [(q, (round(100 * a.value, 1) if a.fmt == 'pct' else (a.value if not isinstance(a.value, float) else round(a.value, 4))), a.how) for q, a in qs]
         return t
+    def given(self, row, col, title, items):
+        """Figures the questions state in words, written once as labelled given cells so no formula hides a typed number.
+        items: list of (label, value, number format key or None). Returns the absolute cell reference of each value, in order."""
+        ws, k = self.ws, self.k; ws.write(row, col, title, k.H); ws.write(row, col + 1, '', k.H)
+        refs = []
+        for i, (lab, v, fmt) in enumerate(items):
+            ws.write(row + 1 + i, col, lab, k.B); ws.write(row + 1 + i, col + 1, v, self._plain(fmt))
+            from xlkit import _col
+            refs.append('$%s$%d' % (_col(col + 1), row + 2 + i))
+        return refs
     def box(self, row, col, text, ncols=2, rows=6):
         self.ws.merge_range(row, col, row + 2, col + ncols - 1, text, self.k.W)
         self.ws.merge_range(row + 3, col, row + 2 + rows, col + ncols - 1, '', self.k.IN)

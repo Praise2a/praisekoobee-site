@@ -128,6 +128,22 @@ def write(outdir):
     items += [('Task %s: start / finish / slack' % nm, '%d / %d / %d' % (XES[nm], XEF[nm], XSL[nm]), 'Start = latest finish of the tasks before it; finish = start + days; slack = latest finish - finish.') for nm, _, _ in XT]
     items += [('Reject %% on %s' % dy, round(100 * r_ / nn, 1), 'Rejected / inspected x 100 = %d / %d.' % (r_, nn)) for dy, nn, r_ in XWEEK]
     items += [('Mean length before / after (mm)', '%.2f / %.2f' % (st.mean(XYB), st.mean(XYA)), 'AVERAGE of each column: nearly the same.'), ('Standard deviation before / after (mm)', '%.2f / %.2f' % (st.stdev(XYB), st.stdev(XYA)), 'STDEV of each column: the spread fell by about three quarters.')]
+    ns, nc_, nw, nt = len(XSTOPS), len(XCLAIMS), len(XWEEK), len(XT)
+    stoph = 'SUM(Exercise!$B$6:$B$%d)/60' % (5 + ns); opt = '(Exercise!$B$3-%s)' % stoph; net = '(Exercise!$B$13/Exercise!$B$12)'; goodh = '((Exercise!$B$13-Exercise!$B$14)/Exercise!$B$12)'
+    clm = 'SUM(Exercise!$B$17:$B$%d)' % (16 + nc_)
+    dcell = {nm: 'Exercise!$F$%d' % (4 + i) for i, (nm, _, _) in enumerate(XT)}; pres = {nm: pre for nm, _, pre in XT}; succ = {nm: [n2 for n2, _, p2 in XT if nm in p2] for nm, _, _ in XT}
+    def _ef(nm): return '(%s+%s)' % (_es(nm), dcell[nm])
+    def _es(nm): return ('MAX(%s)' % ','.join(_ef(p) for p in pres[nm])) if len(pres[nm]) > 1 else (_ef(pres[nm][0]) if pres[nm] else '0')
+    END_ = 'MAX(%s)' % ','.join(_ef(nm) for nm, _, _ in XT if not succ[nm])
+    def _lf(nm): return ('MIN(%s)' % ','.join('(%s-%s)' % (_lf(s), dcell[s]) for s in succ[nm])) if len(succ[nm]) > 1 else ('(%s-%s)' % (_lf(succ[nm][0]), dcell[succ[nm][0]]) if succ[nm] else END_)
+    SF = [stoph, opt, '100*%s/Exercise!$B$3' % opt, '100*%s/%s' % (net, opt), '100*%s/%s' % (goodh, net), '100*%s/Exercise!$B$3' % goodh, '100*%s/168' % goodh, '100*%s/Exercise!$B$22' % clm,
+          '100*MAX(Exercise!$B$17:$B$%d)/%s' % (16 + nc_, clm), 'Exercise!$B$24-Exercise!$C$24-Exercise!$B$25', END_, '%s-%s' % (_lf('C'), _ef('C')), '100*SUM(Exercise!$G$11:$G$%d)/SUM(Exercise!$F$11:$F$%d)' % (10 + nw, 10 + nw)]
+    SF += ['100*SUM(Exercise!$B$17:$B$%d)/%s' % (17 + n, clm) for n in range(nc_)]
+    SF += ['%s&" / "&%s&" / "&(%s-%s)' % (_es(nm), _ef(nm), _lf(nm), _ef(nm)) for nm, _, _ in XT]
+    SF += ['100*Exercise!$G$%d/Exercise!$F$%d' % (11 + n, 11 + n) for n in range(nw)]
+    SF += ['TEXT(AVERAGE(Exercise!$F$18:$F$27),"0.00")&" / "&TEXT(AVERAGE(Exercise!$G$18:$G$27),"0.00")', 'TEXT(STDEV(Exercise!$F$18:$F$27),"0.00")&" / "&TEXT(STDEV(Exercise!$G$18:$G$27),"0.00")']
+    assert len(SF) == len(items), (len(SF), len(items))
+    items = [it_ + ('=' + f_,) for it_, f_ in zip(items, SF)]
     k.solution(items, 'Start with availability, not quality: the coating line runs at 80%% OEE with availability 91.7%% and performance 90.9%% both below the 96%% quality, and the Pareto shows die changes and sensor faults take 420 of the 750 stop minutes. Do not chase the late-delivery claims with overtime yet: first check whether stops cause them. The before and after lengths have the same average, so the improvement is in the spread, not the centre.')
     # ---- Exercise chart
     ec = k.sheet('Exercise chart', 'Exercise chart: draws from your answers on the Exercise tab', {'A:Z': 9}); ec.set_margins(0.4, 0.4, 0.5, 0.5)

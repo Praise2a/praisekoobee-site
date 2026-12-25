@@ -60,7 +60,7 @@ def write(outdir):
     l.write('A8', 'Fisher exact test, one-sided p-value (computed outside Excel): %.4f. Excel has no built-in function for it; use a statistics add-in or compare the late rates and the sample sizes.' % D.PFISH if hasattr(D, 'PFISH') else 'Fisher exact test: computed outside Excel (Excel has no built-in function for it); compare the late rates and the sample sizes.', NOTE)
     k.col_chart(l, 'A10', 'Late orders, % of orders', 'Late orders', '$A$4:$A$5', '$D$4:$D$5', name='Late %', yt='%', size=(460, 290), yfmt='0', ymin=0)
     # ---- Exercise: welder line
-    ex = k.sheet('Exercise', 'Exercise: welder line (new data). Write your answers in the yellow cells; white cells are given', {'A:C': 10, 'D:D': 3, 'E:F': 10, 'G:G': 3, 'H:H': 20, 'I:I': 9, 'J:J': 3, 'K:L': 11, 'M:M': 3, 'N:N': 56, 'O:O': 14}); ex.set_margins(0.4, 0.4, 0.5, 0.5)
+    ex = k.sheet('Exercise', 'Exercise: welder line (new data). Write your answers in the yellow cells; white cells are given', {'A:C': 10, 'D:D': 3, 'E:F': 10, 'G:G': 3, 'H:H': 20, 'I:I': 9, 'J:J': 3, 'K:L': 11, 'M:M': 3, 'N:N': 56, 'O:O': 14, 'P:Q': 12}); ex.set_margins(0.4, 0.4, 0.5, 0.5)
     Y = lambda cell, val=None, fm=None: ex.write(cell, val if (fill and val is not None) else '', fm or IN2)
     ex.write_row('A3', ['Week', 'Jams', 'Period'], H)
     for n, v in enumerate(XJ): ex.write(3 + n, 0, n + 1, B); ex.write(3 + n, 1, v, B); ex.write(3 + n, 2, 'Before' if n < 10 else 'After', B)
@@ -82,10 +82,25 @@ def write(outdir):
     ex.write('N3', 'Question', H); ex.write('O3', 'Your answer', H)
     for n, (qn, a, hw) in enumerate(qs): ex.write(3 + n, 13, qn, W); ex.write(3 + n, 14, a if fill else '', IN2)
     ex.write(18, 13, 'The weld check interlock cut the RPN but late orders also fell. What would you check before saying the interlock caused the fall in late orders? (3 to 4 sentences)', W); ex.merge_range('N20:O25', '', IN); ex.set_row(18, 30)
+    ex.write('N28', 'Figures given in the questions', H); ex.write('O28', '', H)
+    for n, (lab_, v_, f_) in enumerate([('Minutes per jam', XMIN, '0'), ('Downtime cost per hour ($)', XCOSTH, '#,##0'), ('Action cost ($)', XACT, '#,##0'), ('Predict the reject % at speed (t/h)', XPS, '0.0')]): ex.write(28 + n, 13, lab_, B); ex.write(28 + n, 14, v_, k.wb.add_format({'border': 1, 'num_format': f_}))
+    ex.write_row('N34', ['Failure mode', 'Severity', 'Occurrence', 'Detection'], H)
+    for n, (lab_, s_, o_, d_) in enumerate(XRPN): ex.write(34 + n, 13, lab_, B); ex.write(34 + n, 14, s_, B); ex.write(34 + n, 15, o_, B); ex.write(34 + n, 16, d_, B)
+    ex.write_row('N41', ['Period', 'Orders', 'Late'], H)
+    for n, (nm_, o_, la_) in enumerate(XLATE): ex.write(41 + n, 13, nm_, B); ex.write(41 + n, 14, o_, B); ex.write(41 + n, 15, la_, B)
     ans = lambda i: "'Exercise'!$O$%d" % (4 + i)
     # ---- Solution
     items = list(qs) + [('Stops: %s' % lab, XCNT[n], 'COUNTIFS on the hours column for this band.') for n, (lab, lo, hi) in enumerate(XBINS)]
     items += [('RPN: %s' % lab, s_ * o * d, 'Severity x occurrence x detection = %d x %d x %d.' % (s_, o, d)) for lab, s_, o, d in XRPN] + [('Late %%: %s' % nm, round(100 * la / o, 1), '100 x late / orders = 100 x %d / %d.' % (la, o)) for nm, o, la in XLATE]
+    E_ = lambda c, a_, b_: 'Exercise!$%s$%d:$%s$%d' % (c, a_, c, b_)
+    jb, ja, rp_, sp_, rj_ = E_('B', 4, 13), E_('B', 14, 21), E_('F', 4, 23), E_('K', 4, 17), E_('L', 4, 17)
+    hrs = '(AVERAGE(%s)-AVERAGE(%s))*52*Exercise!$O$29/60' % (jb, ja)
+    SF = ['MEDIAN(%s)' % jb, 'MEDIAN(%s)' % ja, 'AVERAGE(%s)' % jb, 'AVERAGE(%s)' % ja, hrs, '(%s)*Exercise!$O$30' % hrs, 'Exercise!$O$31/(((%s)*Exercise!$O$30)/52)' % hrs,
+          'AVERAGE(%s)' % rp_, 'MEDIAN(%s)' % rp_, 'CORREL(%s,%s)' % (sp_, rj_), 'SLOPE(%s,%s)' % (rj_, sp_), 'INTERCEPT(%s,%s)' % (rj_, sp_), 'INTERCEPT(%s,%s)+SLOPE(%s,%s)*Exercise!$O$32' % (rj_, sp_, rj_, sp_)]
+    SF += ['COUNTIFS(%s,">="&%s%s)' % (rp_, lo, '' if hi >= 1e8 else ',%s,"<"&%s' % (rp_, hi)) for _, lo, hi in XBINS]
+    SF += ['Exercise!$O$%d*Exercise!$P$%d*Exercise!$Q$%d' % (35 + n, 35 + n, 35 + n) for n in range(len(XRPN))] + ['100*Exercise!$P$%d/Exercise!$O$%d' % (42 + n, 42 + n) for n in range(len(XLATE))]
+    assert len(SF) == len(items), (len(SF), len(items))
+    items = [it_ + ('=' + f_,) for it_, f_ in zip(items, SF)]
     k.solution(items, 'The late rate fell from 70%% to %.0f%%, but the samples are small (10 and 14 orders), so do not claim a result yet. Before crediting the interlock, check whether the mix of orders changed, whether the splice standard or another change started in the same weeks, and whether the weeks with late orders match the weeks with jams. Do not extend the fitted line beyond 42 t/h.' % (100 * 3 / 14))
     # ---- Exercise chart
     ec = k.sheet('Exercise chart', 'Exercise chart: draws from your answers on the Exercise tab', {'A:Z': 9}); ec.set_margins(0.4, 0.4, 0.5, 0.5)

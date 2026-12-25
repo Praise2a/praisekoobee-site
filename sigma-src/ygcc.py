@@ -19,17 +19,17 @@ def cc_svg(title, ys, cl, ucl, lcl, caption, ylabel='Value', flags=(), ucls=None
     if zones:   # one and two sigma lines, sigma = (UCL - CL) / 3, so the zone rules can be read off the picture; dashed, darker than the grid, lighter than the limits
         sgm = (ucl - cl) / 3.0
         for kk in (-2, -1, 1, 2):
-            s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.25" stroke-opacity="0.9" stroke-dasharray="6 4"/>' % (x0, py(cl + kk * sgm), x1, py(cl + kk * sgm), '#9A958A')
+            s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1" stroke-opacity="0.9" stroke-dasharray="0.1 3.5" stroke-linecap="round"/>' % (x0, py(cl + kk * sgm), x1, py(cl + kk * sgm), '#9A958A')
             zl.append((py(cl + kk * sgm), (('+%d' % kk if kk > 0 else '%d' % kk).replace('-', '\u2212') + '\u03c3 = ' + ('%.4g' % (cl + kk * sgm)).replace('-', '\u2212')), '#B4AFA3'))
     for arr, dash in ((ul, '4 3'), (ll, '4 3')):
         if stepped:   # limits that depend on the sample size or area: flat across each sample, then a vertical jump
             pts = ' '.join('%.1f,%.1f %.1f,%.1f' % (max(x0, px(i) - hw), py(v), min(x1, px(i) + hw), py(v)) for i, v in enumerate(arr))
         else: pts = ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(arr))
-        s += '<polyline fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="%s"/>' % pts
-    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#5FBF6A" stroke-width="1.4"/>' % (x0, py(cl), x1, py(cl))   # Minitab colours: green centre line, blue data, red limits, red squares for failing points
+        s += '<polyline fill="none" stroke="#E5484D" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="%s"/>' % pts
+    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#5FBF6A" stroke-width="1"/>' % (x0, py(cl), x1, py(cl))   # Minitab colours: green centre line, blue data, red limits, red squares for failing points
     s += '<polyline fill="none" stroke="#6FA8FF" stroke-width="1.5" points="%s"/>' % ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(ys))
     for i, v in enumerate(ys):
-        if i in flags: s += '<rect x="%.1f" y="%.1f" width="9" height="9" fill="#F25C5C" stroke="#1B1917" stroke-width="1"/>' % (px(i) - 4.5, py(v) - 4.5)
+        if i in flags: s += '<rect x="%.1f" y="%.1f" width="7" height="7" fill="#F25C5C" stroke="#1B1917" stroke-width="1"/>' % (px(i) - 3.5, py(v) - 3.5)
         else: s += '<circle cx="%.1f" cy="%.1f" r="3.5" fill="#6FA8FF"/>' % (px(i), py(v))
     for i in range(n):
         if (i + x_start) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, figs.MUTED, i + x_start)
