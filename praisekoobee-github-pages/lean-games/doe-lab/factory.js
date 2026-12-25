@@ -1,0 +1,292 @@
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {makeMill,panelReading} from './mill-scene.js';
+const V=(...p)=>new T.Vector3(...p);
+const targets={
+ overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
+ plant:[[6.51,1.91,-.92],[6.51,8.42,28.37],46],
+ coil:[[-11.86,1.67,-4.47],[-10.2,3.79,-.6],47],
+ uncoiler:[[-10,1.52,0],[-7.55,3.43,4.29],44],
+ forming:[[-4.8,1.44,0],[-1.68,3.91,4.79],43],
+ welder:[[-.42,1.55,0],[1.18,3.61,3.38],43],
+ squeeze:[[1.24,1.4,0],[2.91,3.24,3.46],43],
+ annealer:[[3.92,1.45,0],[6.71,3.22,3.92],42],
+ cooling:[[7.9,1.36,0],[10.66,3.79,3.97],45],
+ saw:[[11.97,1.37,0],[14.91,3.29,3.16],46],
+ lathe:[[15.56,1.42,0],[18.33,3.43,3.98],44],
+ coating:[[19.74,1.76,0],[22.55,3.86,4.27],47],
+ bench:[[18.35,1.53,-3.54],[17.49,2.55,-.77],49],
+ inspection:[[23.75,1.44,0],[26.68,3.18,3.68],42],
+ lab:[[25.03,1.49,-3.54],[25.82,2.81,-.83],49]
+};
+const panels={
+ uncoiler:[-10.89,1.45],forming:[-7.65,1.62],welder:[-1.47,1.32],squeeze:[2.49,1.56],
+ annealer:[5.791,1.55],cooling:[9.57,1.56],saw:[10.154,1.505],lathe:[14.131,1.441],
+ coating:[21.45,1.41],inspection:[23.5,1.27],bench:[19.52,-2.94],lab:[26.20,-2.94]
+};
+// Picking volumes [x, z, width, height, depth] for stations and separate HMI cabinets.
+const zones={
+ coil:[-10.55,-4.5,12.5,3.85,2],uncoiler:[-9.996,.25,3.13,3.09,3.15],forming:[-4.99,.1,6.19,2.86,3.53],
+ welder:[-.54,.12,2.75,2.66,2.99],squeeze:[1.65,0,1.77,2.06,1.76],annealer:[4.04,.22,3.46,2.21,3.12],
+ cooling:[7.87,.26,4.22,2.19,3.15],saw:[11.74,.27,3.45,2.57,3.08],lathe:[15.54,.2,4.07,2.1,3.12],
+ coating:[19.79,.08,4.25,2.82,2.11],bench:[18.35,-3.59,3.39,2.58,1.93],
+ inspection:[23.86,.19,3.81,2.41,2.73],lab:[25.03,-3.59,3.39,2.58,1.93]
+};
+const hitBoxes=Object.entries(zones).map(([id,[x,z,w,h,d]])=>
+ [id,new T.Box3(V(x-w/2,.08,z-d/2),V(x+w/2,h,z+d/2))]);
+for(const [id,[x,z]] of Object.entries(panels)){
+ hitBoxes.push([id,new T.Box3(V(x-.39,.23,z-.17),V(x+.39,1.61,z+.24))]);
+}
+function config(id,aspect,flat){
+ const [center,p,f]=targets[id]||targets.overview;
+ const c=V(...center),eye=V(...p),zScale=(id==='plant'?Math.max(1,1.67/aspect):1);
+ if(flat){
+   // Match the cover crop of a 16:9 still. Fit the entire line in plant view.
+   const scale=(id==='plant'?Math.max:Math.min)(1,16/9/aspect);
+   return {eye,c,f:360/Math.PI*Math.atan(Math.tan(f*Math.PI/360)*scale)};
+ }
+ if(id==='plant')eye.sub(c).multiplyScalar(zScale).add(c);
+ return {c,eye,f};
+}
+export function createFactory(container,onPick){
+ let canvas=document.createElement('canvas');
+ canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';
+ canvas.setAttribute('aria-label','Tube line. Drag to orbit, select a machine to operate it.');
+ container.append(canvas);
+ const small=container.clientWidth<540;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.05,134);
+ const params=new URLSearchParams(location.search);
+ let renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
+ let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
+ let state={running:false,unsafe:false,reject:false,values:{}};
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ function resize(){
+   width=Math.max(1,container.clientWidth);height=Math.max(1,container.clientHeight);
+   if(renderer)renderer.setSize(width,height,false);
+   camera.aspect=width/height;
+   if(flat)flat.resize(width,height);
+   snap(focusID);dirty=true;
+ }
+ function snap(id){
+   const {c,eye,f}=config(id,camera.aspect,flat);
+   pending=null;camera.position.copy(eye);camera.lookAt(c);camera.fov=f;camera.updateProjectionMatrix();camera.updateMatrixWorld();
+   if(orbit){orbit.target.copy(c);orbit.update()}
+   if(flat)flat.focus(id);
+   dirty=true;
+ }
+ function focus(id){
+   if(!Object.hasOwn(targets,id))return;
+   focusID=id;
+   if(reduce.matches||flat){snap(id);return}
+   const {c,eye,f}=config(id,camera.aspect,flat);
+   pending={c,eye,f,from:camera.position.clone(),start:orbit.target.clone(),f0:camera.fov,at:performance.now()};
+   dirty=true;
+ }
+ function update(next){
+   state={...state,...next};
+   mill?.update(state);dirty=true;
+ }
+ function render(at){
+   if(disposed)return;
+   token=requestAnimationFrame(render);
+   if(!visible||document.hidden)return;
+   const active=!state.unsafe&&(state.running||state.reject);
+   if(flat&&!dirty&&!active)return;
+   if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
+   const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
+   if(state.running&&!state.unsafe)travel+=dt*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
+   dirty=false;
+   if(pending){
+     const a=Math.max(0,Math.min(1,(at-pending.at)/650)),p=a*a*(3-2*a);
+     camera.position.lerpVectors(pending.from,pending.eye,p);
+     // Rise over guards and cabinets while moving between remote stations.
+     camera.position.y+=4*p*(1-p)*Math.min(2.5,pending.from.distanceTo(pending.eye)*.18);
+     orbit.target.lerpVectors(pending.start,pending.c,p);
+     camera.fov=T.MathUtils.lerp(pending.f0,pending.f,p);camera.updateProjectionMatrix();
+     if(a>=1)pending=null;
+   }
+   if(flat){flat.draw(t,travel,state);return}
+   orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);
+ }
+ try{
+   if(params.get('flat')==='1')throw new Error('2D view requested');
+   const context=canvas.getContext('webgl2',{antialias:!small,alpha:false,preserveDrawingBuffer:false});
+   if(!context)throw new Error('No WebGL2');
+   const adapter=context.getExtension('WEBGL_debug_renderer_info');
+   const backend=adapter?context.getParameter(adapter.UNMASKED_RENDERER_WEBGL):'';
+   if(params.get('flat')!=='0'&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(backend)){
+     context.getExtension('WEBGL_lose_context')?.loseContext();
+     throw new Error('Software graphics');
+   }
+   renderer=new T.WebGLRenderer({canvas,context,antialias:!small});
+   renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.5));
+   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.01;
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+   renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+   orbit=new OrbitControls(camera,canvas);orbit.enableDamping=false;orbit.enablePan=false;
+   orbit.minDistance=1.74;orbit.maxDistance=82;orbit.minPolarAngle=.38;orbit.maxPolarAngle=1.574;
+   orbit.minAzimuthAngle=-1.48;orbit.maxAzimuthAngle=1.48;
+   orbit.addEventListener('start',()=>{pending=null});
+   orbit.addEventListener('change',()=>{dirty=true});
+   mill=makeMill(scene,renderer,small);mill.update(state);
+ }catch(error){
+   if(params.get('flat')!=='1'&&!['Software graphics','No WebGL2'].includes(error.message))console.warn('Using the mill stills:',error.message);
+   useStills();
+ }
+ function useStills(){
+   mode='2D';canvas.remove();orbit?.dispose();mill?.dispose();renderer?.dispose();renderer=orbit=mill=null;
+   canvas=canvas.cloneNode(false);container.append(canvas);
+   canvas.style.touchAction='pan-y';canvas.style.cursor='default';
+   canvas.setAttribute('aria-label','Tube line. Select a machine for a closer view.');
+   flat=makeFlat(canvas,camera,()=>dirty=true);
+ }
+ const raycaster=new T.Raycaster();
+ function station(evt) {
+   const r=canvas.getBoundingClientRect();
+   raycaster.setFromCamera(new T.Vector2(2*(evt.clientX-r.left)/r.width-1,1-2*(evt.clientY-r.top)/r.height),camera);
+   if(['overview','welder','squeeze'].includes(focusID)&&
+       raycaster.ray.distanceToPoint(V(.172,1.68,.021))<.32)return 'welder';
+   let side=null,min=1e9;
+   for(const [id,b] of hitBoxes){
+     if(b.containsPoint(camera.position))continue;
+     const p=raycaster.ray.intersectBox(b,V());
+     if(!p)continue;
+     let n=p.distanceTo(camera.position);
+     if(n<min){side=id;min=n}
+   }
+   return side;
+ }
+ let down;
+ function bind(){
+   if(!flat)canvas.addEventListener('webglcontextlost',()=>{
+     if(disposed)return;
+     useStills();bind();resize();
+   },{once:true});
+   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null});
+   canvas.addEventListener('pointermove',e=>{
+     if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)down=null;
+     canvas.style.cursor=e.buttons&&!flat?'grabbing':station(e)?'pointer':flat?'default':'grab';
+   });
+   canvas.addEventListener('pointercancel',()=>{down=null});
+   canvas.addEventListener('pointerup',e=>{
+     if(down&&e.button===0){let id=station(e);if(id)onPick(id)}
+     down=null;
+   });
+ }
+ bind();
+ const size=new ResizeObserver(resize);size.observe(container);resize();
+ if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true});observer.observe(container)}
+ token=requestAnimationFrame(render);
+ return {focus,update,get mode(){return mode},dispose(){
+   disposed=true;size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
+ }};
+}
+
+// These views come from the same model and camera positions. Reuse the 3D hit boxes,
+// projected HMI coordinates and machine values on devices without hardware WebGL.
+function makeFlat(canvas,camera,refresh) {
+ const ctx=canvas.getContext('2d'),cache=new Map();
+ let id='overview',photo,w=1,h=1;
+ function focus(next){
+   id=next;
+   if(!cache.has(id)){
+     const img=new Image();
+     img.onload=img.onerror=refresh;
+     img.src=new URL(id==='overview'?'thumb.jpg':'views/'+id+'.jpg',import.meta.url).href;
+     cache.set(id,img);
+   }
+   photo=cache.get(id);
+ }
+ function resize(width,height){
+   const dpr=Math.min(devicePixelRatio,1.5);
+   canvas.width=width*dpr;canvas.height=height*dpr;
+   ctx.scale(dpr,dpr);w=width;h=height;
+ }
+ function project(x,y,z){
+   const p=V(x,y,z).project(camera);
+   return [(p.x+1)*w*.5,(1-p.y)*h*.5,p.z];
+ }
+ function glow(x,y,r,c){
+   const g=ctx.createRadialGradient(x,y,0,x,y,r);
+   g.addColorStop(0,c+'ec');g.addColorStop(.26,c+'87');g.addColorStop(1,c+'00');
+   ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+ }
+ function line(x,y,u,v,c,width){
+   ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+ }
+ function draw(t,travel,state){
+   if(!photo?.complete)return;
+   if(!photo.naturalWidth){
+     ctx.clearRect(0,0,w,h);
+     ctx.fillStyle='#000b';ctx.fillRect(0,h*.43,w,h*.14);
+     ctx.fillStyle='white';ctx.textAlign='center';ctx.font='14px sans-serif';
+     ctx.fillText('View unavailable. Select another camera.',w/2,h*.5+4,w*.9);
+     return;
+   }
+   ctx.fillStyle='#16232d';ctx.fillRect(0,0,w,h);
+   const k=(id==='plant'?Math.min:Math.max)(w/16,h/9);
+   ctx.drawImage(photo,(w-k*16)/2,(h-k*9)/2,k*16,k*9);
+   const run=state.running&&!state.unsafe,alert=state.unsafe||state.reject;
+   const c=alert?'#ff4f35':'#42ffba',v=state.values||{};
+   if(state.unsafe){
+     ctx.fillStyle='#44110046';ctx.fillRect(0,0,w,h);
+   }
+   // Paint readouts in cabinet coordinates. This keeps the displays in perspective
+   // across narrow viewports without hiding the actual controls in the HUD.
+   for(const [station,[px,pz]] of Object.entries(panels)){
+     if(id!==station&&id!=='overview'&&id!=='plant')continue;
+     const [x,y,z]=project(px,1.258,pz+.211);
+     if(z<0||z>1||x<0||x>w||y<0||y>h)continue;
+     const [ax,ay]=project(px+.306,1.258,pz+.211),[bx,by]=project(px,1.143,pz+.211);
+     const value=panelReading(station,state);
+     if(value==='READY')continue;
+     ctx.save();ctx.transform((ax-x)/120,(ay-y)/120,(bx-x)/42,(by-y)/42,x,y);
+     ctx.fillStyle='#071d29';ctx.fillRect(-124,-44,248,88);ctx.fillStyle=c;
+     ctx.font='bold 53px monospace';ctx.textAlign='center';ctx.fillText(value,0,18,231);
+     ctx.restore();
+     const [lx,ly]=project(px+.27,2.09,pz-.07);
+     glow(lx,ly,Math.max(4,(by-y)*1.85),c);
+   }
+   if(!run)return;
+   if(['overview','plant','welder','squeeze','forming'].includes(id)){
+     const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;
+     ctx.save();ctx.globalCompositeOperation='lighter';
+     glow(x,y,r*(.95+.18*Math.sin(t*28)),'#ff6510');
+     for(let i=0;i<37;i++){
+       const a=i*2.39,f=(t*2.74+i*.63)%1;
+       const dx=Math.cos(a)*r,dy=(-1.28+Math.sin(a)*.64)*r;
+       ctx.globalAlpha=1-f;
+       line(x+dx*f,y+dy*f+f*f*r,x+dx*(f+.09),y+dy*(f+.09)+(f+.09)**2*r,'#ffc243',1.3);
+     }
+     ctx.restore();
+   }
+   if(['overview','annealer','cooling','lathe','inspection','saw','coating','lab','bench','forming','uncoiler','coil'].includes(id)){
+     const [x,z]=zones[id]||[3.92,0],y=id==='lab'||id==='bench'?1.4:1.66;
+     const [a,b]=project(x,y,z),radius=Math.abs(project(x,y+.29,z)[1]-b);
+     if(id==='lab'||id==='bench')glow(a,b,radius*(1+.15*Math.sin(t*9)),c);
+     else if(id==='annealer'||id==='overview')glow(a,b,radius*3*(1+.06*Math.sin(t*30)),'#ff6b0b');
+     else if(id==='cooling'||id==='coating'){
+       for(let j=0;j<34;j++){
+         const [u,vv]=project(x-1.25+(j%17)*.15,2-(t*3+j*.23)%1*.37,.245);
+         line(u,vv,u+1,vv+radius*.35,id==='cooling'?'#b0ecffb3':'#69c7ee8e',1.6);
+       }
+     }else if(id==='uncoiler'||id==='lathe'||id==='forming'){
+       const [xx,yy,zz]=id==='uncoiler'?[-10,1.63,1.21]:id==='forming'?[-4.06,1.108,1.21]:[15.33,1.46,0];
+       const phase=travel*(id==='lathe'?(v.rpm||500)*.012:2);
+       const [u,vv]=project(xx,yy,zz);
+       const length=id==='lathe'?.41:.15;
+       const [u2,v2]=project(xx+(id==='lathe'?0:length*Math.cos(phase)),yy+length*Math.sin(phase),zz+(id==='lathe'?length*Math.cos(phase):0));
+       line(u,vv,u2,v2,'#ffd35b',Math.max(2,radius*.09));
+     }else{
+       const p=2*(travel%1)-1;
+       const [u,vv]=project(x+p,y,z);
+       glow(u,vv,radius*.5,c);
+     }
+   }
+ }
+ return {focus,resize,draw,dispose(){
+   for(const img of cache.values())img.onload=img.onerror=null;
+   cache.clear();
+ }};
+}

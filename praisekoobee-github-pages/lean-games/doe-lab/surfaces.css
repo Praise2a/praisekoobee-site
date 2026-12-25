@@ -1,0 +1,46 @@
+/* Interactive response surfaces and three-component mixture diagrams */
+.doe-surfaces {
+  color:var(--ink); font:inherit; min-width:0; container-type:inline-size;
+  --ds-palette:linear-gradient(90deg,#273f69,#215b78,#207777,#369376,#8bb867,#d1d379,#ffdd88);
+  --ds-shadow:color-mix(in srgb,var(--ink) 7%,transparent)
+}
+.doe-surfaces * {box-sizing:border-box; min-width:0}
+.doe-surfaces .ds-layout {display:grid;gap:14px;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);align-items:start}
+.doe-surfaces .ds-panel {padding:clamp(12px,2cqw,20px);background:var(--base);border:1px solid var(--line);border-radius:9px}
+.doe-surfaces .ds-label {text-transform:uppercase;font:600 .72rem/1.4 var(--mono,monospace);letter-spacing:.09em;color:var(--aqua);display:block;margin:0 0 8px}
+.doe-surfaces .ds-controls {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.doe-surfaces .ds-controls>button {flex:1;min-height:42px;font:500 .91rem/1.3 'IBM Plex Sans',system-ui,sans-serif;white-space:normal}
+.doe-surfaces .ds-controls select {width:100%;min-height:40px}
+.doe-surfaces .ds-map {max-width:600px;margin:auto}
+.doe-surfaces svg {display:block;width:100%;height:auto;max-height:none;font:13px var(--mono,monospace);overflow:visible}
+.doe-surfaces .ds-map svg {cursor:crosshair}
+.doe-surfaces svg text {fill:var(--ink);text-transform:none;letter-spacing:0}
+.doe-surfaces .ds-scale {margin:5px 3%}
+.doe-surfaces .ds-scale div {height:10px;border-radius:3px;background:var(--ds-palette)}
+.doe-surfaces .ds-scale span {display:flex;justify-content:space-between;font:500 .8rem/1.8 var(--mono,monospace);color:var(--ink)}
+.doe-surfaces .ds-legend {display:flex;align-items:center;justify-content:center;gap:8px 15px;flex-wrap:wrap;margin:6px 0;font-size:.83rem}
+.doe-surfaces .ds-legend b::before {content:'';display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:3px solid #df7b64}
+.doe-surfaces .ds-legend b+b::before {border-top:3px dashed var(--muted)}
+.doe-surfaces .ds-note {color:var(--muted);font-size:.855rem;line-height:1.55;margin:8px 0 0}
+.doe-surfaces .ds-select {width:100%;display:grid;gap:6px;margin:0 0 8px;font-size:.87rem;color:var(--muted)}
+.doe-surfaces .ds-entry {margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:2px 8px;align-items:center}
+.doe-surfaces .ds-entry label {font-size:.95rem;display:block;color:var(--ink);font-weight:500}
+.doe-surfaces .ds-entry input[type=number] {grid-column:2;grid-row:1/3;font:500 1rem/1.35 var(--mono,monospace);width:100%;padding:6px;min-height:42px;text-align:right}
+.doe-surfaces .ds-entry input[type=range] {appearance:auto;width:100%;padding:0;margin:0;min-height:28px;accent-color:var(--aqua);cursor:pointer;background:transparent;border:0}
+.doe-surfaces .ds-entry output {font:normal .85rem var(--mono,monospace);color:var(--muted)}
+.doe-surfaces .ds-readout {padding:10px 12px;margin:8px 0;background:var(--ds-shadow);border-left:3px solid var(--aqua);font-size:.86rem}
+.doe-surfaces .ds-readout.ds-fail {border-color:var(--warn)}
+.doe-surfaces .ds-readout strong {font:600 1.14rem/1.5 var(--mono,monospace);display:block;color:var(--aqua)}
+.doe-surfaces .ds-fail strong {color:var(--warn)}
+.doe-surfaces .ds-readout small {display:block;font:normal .8rem/1.6 var(--mono,monospace);color:var(--muted)}
+.doe-surfaces .ds-panel button.ds-go {width:100%;min-height:44px;margin:8px 0}
+.doe-surfaces .ds-panel button.ds-search {width:100%;border-color:var(--aqua);color:var(--aqua);min-height:42px;margin:10px 0}
+.doe-surfaces .ds-status {font-size:.9rem;color:var(--accent);line-height:1.5;margin:4px 0}
+.doe-surfaces .ds-profile {margin-top:14px}
+.doe-surfaces .ds-profile svg {max-width:540px;margin:auto}
+.doe-surfaces .ds-report {margin-top:20px}
+@container(max-width:740px){
+ .doe-surfaces .ds-layout {grid-template-columns:minmax(0,1fr)}
+ .doe-surfaces .ds-controls button {font-size:.85rem}
+ .doe-surfaces svg {font-size:15px}
+}

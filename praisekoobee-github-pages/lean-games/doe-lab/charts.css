@@ -1,0 +1,98 @@
+/* DOE reports. All controls and plots use the active lab theme. */
+.doe-report {
+  --dr-fill: color-mix(in srgb,var(--aqua) 7%,transparent);
+  --dr-dim: color-mix(in srgb,var(--ink) 5%,transparent);
+  --dr-gold: color-mix(in srgb,var(--accent) 11%,transparent);
+  color:var(--ink);
+  font-size:.95rem;
+  line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+.doe-report * {box-sizing:border-box}
+.doe-report .dr-kicker,.doe-report .dr-meter span {
+  font:600 .7rem/1.4 var(--mono,monospace);
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted)
+}
+.doe-report .dr-kicker {color:var(--aqua)}
+.doe-report .dr-summary {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:12px 0 16px; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--base)}
+.doe-report .dr-meter {padding:12px 16px; display:grid; align-content:start; gap:5px; border-inline-start:1px solid var(--line)}
+.doe-report .dr-meter:first-child {border:0}
+.doe-report .dr-meter b {font:500 clamp(1.14rem,2.1cqw,1.6rem)/1.25 var(--mono,monospace); color:var(--ink)}
+.doe-report .dr-meter:first-child b {color:var(--aqua)}
+.doe-report .dr-tabs {display:flex; flex-wrap:wrap; gap:5px; padding:0 0 13px}
+.doe-report .dr-tabs button {
+  background:transparent; border:1px solid var(--line); border-radius:6px;
+  padding:9px 12px; min-height:40px; min-width:0; color:var(--ink);
+  letter-spacing:normal; text-transform:none; font-weight:500; font-family:inherit;
+  font-size:.88rem; line-height:1.25; cursor:pointer; flex:1 0 auto
+}
+.doe-report .dr-tabs button[aria-selected=true] {background:var(--dr-gold);border-color:var(--accent);color:var(--accent)}
+.doe-report .dr-tabs button:hover {border-color:var(--aqua)}
+.doe-report :focus-visible {outline:2px solid var(--aqua);outline-offset:2px}
+.doe-report .dr-pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.doe-report .dr-panels {display:grid; gap:12px; grid-template-columns:minmax(0,1fr)}
+.doe-report .dr-plate {background:var(--base); border-radius:9px; border:1px solid var(--line); min-width:0; padding:clamp(11px,2cqw,20px)}
+.doe-report .dr-title {display:block; margin:0 0 7px; font:600 1.05rem/1.35 'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); text-transform:none; letter-spacing:0}
+.doe-report .dr-hint,.doe-report .dr-note {
+  color:var(--muted);font-size:.86rem;line-height:1.55;margin:6px 0 0;max-width:86ch
+}
+.doe-report .dr-note {background:var(--dr-fill); border-inline-start:3px solid var(--aqua);padding:11px 14px; color:var(--ink); margin:0; max-width:none}
+.doe-report .dr-note strong {color:var(--aqua)}
+.doe-report .dr-note + .dr-note {margin-top:6px}
+.doe-report .dr-plot {width:100%; margin:10px 0 4px}
+.doe-report svg {display:block;width:100%;height:auto;max-height:none; overflow:visible}
+.doe-report svg text {font:12px var(--mono,monospace); fill:var(--muted);letter-spacing:0}
+.doe-report svg text.dr-data {font-weight:600;fill:var(--ink)}
+.doe-report svg .dr-grid {stroke:var(--line);stroke-width:1}
+.doe-report svg .dr-axis {stroke:var(--muted);stroke-width:1}
+.doe-report svg .dr-ref {stroke:var(--accent);stroke-width:1.25;stroke-dasharray:4,4}
+.doe-report svg .dr-datum {fill:var(--aqua);stroke:var(--base);stroke-width:1.2}
+.doe-report .dr-scroll {max-width:100%;overflow:auto;scrollbar-width:thin}
+.doe-report .dr-scroll table {border-collapse:collapse;min-width:100%;width:max-content; color:var(--ink);font:normal .835rem/1.5 var(--mono,monospace);margin:0}
+.doe-report .dr-scroll th,.doe-report .dr-scroll td {
+  padding:8px 10px; border:0; border-bottom:1px solid var(--line); background:transparent;
+  color:inherit; font:inherit; letter-spacing:0; white-space:nowrap; text-align:right; text-transform:none
+}
+.doe-report .dr-scroll thead th {color:var(--muted);text-transform:none;font-weight:500;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.doe-report .dr-scroll th:first-child {text-align:left;position:sticky;left:0;background:var(--base);padding-left:2px}
+.doe-report .dr-scroll tbody tr:hover {background:var(--dr-dim)}
+.doe-report .dr-scroll tbody tr:last-child > * {border:0}
+.doe-report .dr-p {color:var(--aqua); font-weight:600}
+.doe-report .dr-tools {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 10px}
+.doe-report .dr-tools label {font-weight:500;color:var(--muted);font-size:.9rem;display:flex;align-items:center;flex-wrap:wrap;gap:7px;max-width:100%}
+.doe-report .dr-tools select {
+  font:inherit;max-width:100%; min-width:0; background:var(--base); color:var(--ink);
+  border:1px solid var(--line); border-radius:5px; min-height:42px; padding:7px 9px
+}
+.doe-report .dr-key {display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center; font-size:.84rem; color:var(--muted);margin-top:9px}
+.doe-report .dr-key b {color:var(--ink); font-family:var(--mono,monospace); margin-right:4px}
+.doe-report .dr-bars {display:grid;grid-template-columns:auto minmax(50px,1fr) auto;gap:7px 10px; align-items:center; margin:14px 0 10px}
+.doe-report .dr-bars b,.doe-report .dr-bars span {font:500 .82rem var(--mono,monospace);text-align:right; color:var(--ink)}
+.doe-report .dr-bars i {display:block;height:12px;background:var(--dr-dim); border-radius:2px}
+.doe-report .dr-bars i i {background:var(--muted)}
+.doe-report .dr-bars i i.dr-hit {background:var(--aqua)}
+.doe-report .dr-bars i i.dr-plain {background:var(--accent)}
+.doe-report .dr-flag {color:var(--aqua);font-weight:600}
+.doe-report .dr-code {font:500 .87rem/1.65 var(--mono,monospace);margin:10px 0;color:var(--ink)}
+.doe-report .dr-highlight {color:var(--accent)}
+.doe-report .dr-all {grid-column:1/-1}
+.doe-report .dr-expanded {margin-top:10px}
+.doe-report .dr-expanded summary {cursor:pointer; color:var(--aqua);font:500 .89rem/1.4 'IBM Plex Sans',system-ui,sans-serif; padding:10px 0;text-transform:none;letter-spacing:0}
+@container (max-width:720px) {
+  .doe-report .dr-pairs {grid-template-columns:minmax(0,1fr)}
+  .doe-report .dr-tabs button {padding:8px; min-height:42px}
+  .doe-report .dr-summary {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doe-report .dr-meter {padding:10px}
+  .doe-report .dr-meter:nth-child(3) {border-left:0}
+  .doe-report .dr-meter:nth-child(n+3) {border-top:1px solid var(--line)}
+  .doe-report .dr-scroll td,.doe-report .dr-scroll th {padding:8px}
+}
+@container (max-width:410px) {
+  .doe-report .dr-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doe-report .dr-tabs button {font-size:.83rem}
+  .doe-report .dr-tools select {width:100%}
+}

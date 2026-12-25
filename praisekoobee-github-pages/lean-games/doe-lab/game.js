@@ -1,0 +1,596 @@
+import {missions,groups,families,letter,meets,actual,random,shuffle,gaussian,path} from './missions.js'
+import * as core from './stats.js'
+import {renderAnalysis} from './charts.js'
+import {$,html,esc,fmt,cash,time,icon,btn,main,select,check,table,call,kicker,dialog,tell,saveFile,cameras,guide,advisor,recommend} from './ui.js'
+import './processes.js'
+import * as surfaceEngine from './stats2.js'
+import {renderSurface,supported,objectiveMinimum} from './surfaces.js'
+import './noise.js'
+import {scenario,finalKey,opening,planner,historyCSV,campaignTest} from './campaign.js'
+import * as tag from './taguchi.js'
+import {renderRobust} from './robust-plots.js'
+const cycles=()=>id==='5A'?8:id==='5B'?24:1
+const validation=()=>3*cycles()
+const engine=()=>robust()?tag:surface()?surfaceEngine:core
+const keys=['Brief','Frame','Design','Build','Run','Analyze','Decide','Confirm','Debrief']
+const roles=['Control','Noise','Hold constant','Hard to change']
+const checklist=['Operations, safety and quality signed off','Reserve the line and material','Issue the run sheet and label samples','Verify a common lot or block by lot','Brief the operators on both shifts','Pass the high-risk pilot']
+const reasons={
+ '1A':'Rank many main effects on one shift','1B':'Screen continuous controls with curvature','2A':'Separate every interaction and test the center','2B':'Start with a half fraction and resolve pairs later','2C':'Allow for restricted randomization between heats','2D':'Cross all supplier, die and shift categories',
+ '3A':'Extend corner trials with axial points','3B':'Fit a surface without all-extreme settings','4A':'Cover regular proportions on a simplex','4B':'Compare equal blends and pure components','4C':'Respect upper and lower component bounds','5A':'Stabilize a fixed target under noise','5B':'Stabilize response per unit of signal'
+}
+const modes=['Guided','Practitioner','Expert']
+const prefs=k=>{try{return localStorage.getItem('doe1.'+k)}catch{return null}}
+let memory=true
+function store(k,v){try{localStorage.setItem('doe1.'+k,v)}catch{memory=false}}
+let s,m,id,F,mode=prefs('mode')||modes[0],factory,cam='overview',sound,volume,muted=true,timer,auto=false,fit,fit2,sorted=false
+const split=()=>['2C','2D'].includes(id)
+const surface=()=>['3','4'].includes(id[0])
+const mixture=()=>id[0]==='4'
+const robust=()=>id[0]==='5'
+const foldable=()=>!s.campaign&&['1A','2B'].includes(id)
+const equal=(a,b)=>Math.abs(a-b)<1e-7
+const avg=a=>a.reduce((v,w)=>v+w,0)/a.length
+const pad=n=>String(n).padStart(2,'0')
+const stamp=n=>pad(6+Math.floor(n/60)) + ':' + pad(n%60)
+const foot=(...items)=>'<div class="buttons">'+items.join('')+'</div>'
+const note=t=>'<p class="sm">'+t+'</p>'
+const hint=t=>mode==='Guided'?call(t):''
+const heading=t=>kicker(s.campaign?'Final challenge &nbsp; / &nbsp; '+families[id]:'Mission '+id+' &nbsp; / &nbsp; '+groups[id[0]])+'<h2>'+t+'</h2>'
+const choices=(key,label,items)=>select(key,label,[['','Choose…'],...shuffle(items,s.seed+label.length).map(a=>[items.indexOf(a),a])],s.answers[key]??'')
+const focus=i=>F[i].machine
+const gauge=()=>id[0]==='1'||id==='2A'||id==='2D'?'inspection':'lab'
+const booked=()=>s.plan.length
+const remaining=n=>Math.min(Math.floor(m.budget/m.cost),Math.floor(m.hours*60/m.minutes),Math.floor(m.material/m.per))-s.used-n
+const clock=()=>stamp(s.used*m.minutes)
+const run=()=>s.plan[s.rows.length]
+const issues=()=>[...new Set(s.log.filter(x=>x.reason).map(x=>x.reason))]
+const sampleId=i=>id+'-'+String(i).padStart(3,'0')
+const role=i=>i>=F.length?(i===F.length+1?2:1):id==='2C'&&i===0||id==='2D'&&i===2?3:0
+const roleNames=()=>[...F.map(f=>f.name),'Ambient variation','Inspection method',...(robust()?['Coil thickness','Operator']:[])]
+const settings=x=>F.map((f,i)=>f.name+' '+actual(f,x[i])+' '+f.unit).join(' · ')
+const goal=()=>m.goal+' '+m.unit+(m.response2?' · '+m.goal2:'')
+const missionKey=()=>s.campaign?finalKey:id
+const save=()=>{store('current',missionKey());store(missionKey(),JSON.stringify(s))}
+function enterCampaign(){
+ id=s.campaign.stage;m=scenario(s.campaign)
+ s.opts.centers=id==='2A'?0:id==='3A'?6:3
+ F=m.factors
+}
+function planWindow(){
+ const c=s.campaign
+ c.route=c.stage==='1A'?'2A':'3A'
+ dialog('Plan the next window',planner(c,remaining(0))+'<div class="warn" id="windowError"></div>')
+}
+function nextWindow(){
+ const c=s.campaign
+ const fail=t=>html('windowError',t)
+ if(c.keep.length!==3)return fail('Choose exactly three controls.')
+ if(remaining(0)<(c.stage==='2A'?15:c.route==='3B'?18:23))return fail('Insufficient trial slots. Choose a shorter route or restart the challenge.')
+ if(s.rows.length){
+ if(!s.checks.residual)loss('Skipped diagnostics',5)
+ c.history.push({stage:id,keep:[...c.keep],log:s.log,carried:0})
+ }else loss('Bypassed screening evidence',3)
+ if(c.stage==='1A'&&c.keep.filter(k=>k<3).length<3)loss('Missed a primary driver',5)
+ const prior=c.stage==='2A'?s.rows.map((r,i)=>({...r,std:s.plan[i].std})):[]
+ c.stage=c.route;c.carried=prior.length
+ const {used,loss:penalties,manual,seed}=s
+ s={...resetState(),campaign:c,used,loss:penalties,manual,seed,rows:prior,log:[...prior]}
+ enterCampaign();go(0);lesson()
+}
+function resetState(){
+ return {phase:0,seed:Math.floor(Math.random()*10000000)+1,answers:{},checks:{},loss:{},opts:{n:8,reps:1,centers:id==='3A'?6:id==='3B'?3:5,blocks:1,random:true,fold:false,face:false},plan:[],rows:[],log:[],used:0,manual:0,step:'guard',selected:[],settings:[],confirm:[],active:0}
+}
+function load(next,reset=false){
+ stop();$('drawer').close();id=next;m=missions.find(x=>x.id===id)
+ s=null
+ if(!reset)try{s=JSON.parse(prefs(id))}catch{}
+ s=s||resetState();s.testing=false
+ if(next===finalKey){
+ s.campaign??={stage:'1A',keep:[],history:[],carried:0}
+ enterCampaign()
+ }
+ F=m.factors.slice(0,id==='1A'?s.opts.n:undefined)
+ sorted=false
+ if(s.phase>=5)fitData()
+ if(s.step==='warm')s.step='start'
+ if(s.phase===4&&s.step==='adjust')look(focus(s.active))
+ else look(s.phase===4?focus(0):'overview')
+ render(true)
+}
+function loss(key,n){s.loss[key]=n}
+function go(n){s.phase=n;$('drawer').close();render(true)}
+function render(scroll=false){
+ save()
+ html('tools',btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
+ html('track',keys.map((k,i)=>'<div '+(s.phase===i?'aria-current="step"':s.phase>i?'class="done"':'')+'><span>'+pad(i+1)+'</span>'+k+'</div>').join(''))
+ const meter=(ic,key,value)=>'<div>'+icon(ic)+'<div><small>'+key+'</small><b>'+value+'</b></div></div>'
+ html('metrics',meter('plant','Northline Steel &amp; Tube',m.area)+meter('budget','Budget left',cash(m.budget-m.cost*s.used))+meter('clock','Time left',time(m.hours*60-s.used*m.minutes))+meter('box','Stock left',(m.material-m.per*s.used).toLocaleString()+' '+m.stock)+meter('sheet','Per trial',cash(m.cost)))
+ $('desk').className=[0,4,7].includes(s.phase)?'':'wide'
+ html('extra','')
+ html('station',[brief,frame,choose,build,floor,analysis,decide,confirm,debrief][s.phase]())
+ if(s.phase===5)charts()
+ if(s.phase===4&&matchMedia('(max-width:930px)').matches&&s.step==='adjust'&&!auto&&$('viewport').getBoundingClientRect().top<54)$('mill').scrollIntoView()
+ html('foottools',btn('guide',icon('book')+'Field guide','flat')+btn('checklist',icon('download')+'Checklist','flat')+(booked()?btn('sheet',icon('sheet')+'Run sheet','flat')+btn('csv',icon('download')+'CSV','flat'):'')+btn('restart',icon('reset')+'Restart','flat'))
+ if(!memory)$('foottools').insertAdjacentHTML('beforeend',note('Browser storage is disabled. Export before leaving.'))
+ hud()
+ if(scroll&&$('main').getBoundingClientRect().top<0)$('main').scrollIntoView()
+}
+function brief(){
+ return heading(m.title)+'<p class="hero-copy">'+m.brief+'</p><div class="quote">'+m.ask+'<small>Elena Ruiz &nbsp;·&nbsp; Plant manager</small></div><div class="target"><span>'+m.response+'</span><b>'+esc(goal())+'</b></div>'+note('You lead continuous improvement. Each trial uses '+m.per+' '+m.stock+' and '+m.minutes+' minutes.')+(s.campaign&&id==='1A'?opening():foot(btn('lesson','Start mission '+icon('next'),'main fill')))
+}
+function lesson(){
+ dialog('One-minute lesson',kicker(groups[id[0]]+' / '+families[id])+'<h3>When to use it</h3><p>'+m.why+'</p><h3>Where it falls short</h3><p>'+m.caution+'</p>'+call('<b>Common mistake</b><p>'+m.mistake+'</p>')+'<details><summary>Trial procedure</summary>'+guideHTML()+'</details>'+foot(main('frame','Frame the problem')))
+}
+function guideHTML(){return guide.map(([k,t])=>'<h3>'+k+'</h3><p>'+t+'</p>').join('')}
+function frame(){
+ const extra=id==='1A'&&!s.campaign?select('n','Suspected factors',[8,9,10,11],F.length):''
+ const ref=m.reference,delta=robust()?.1:m.sd*.15
+ return heading('Define a good part')+'<div class="split"><div><p>'+m.brief+'</p>'+choices('objective','Business objective',[m.objective,'Maximize output regardless of rejects','Reduce only the cycle time'])+choices('response','Primary measurement',[m.response,'Minutes per meeting','Shift output'])+
+ '<div class="slab"><h3>Gauge check</h3><p>Reference '+ref+' '+m.unit+'. Accept bias and range up to '+fmt(3*delta,4)+' each.</p>'+
+ table(['Gauge','Three readings'],[['Q1',[-1,1,0].map(d=>fmt(ref+d*delta,4)).join(' · ')],['Q2',[5,6,6].map(d=>fmt(ref+d*delta,4)).join(' · ')]])+
+ choices('gauge','Release for trials',['Q1','Q2','Both'])+note('A quick bias and repeatability check. A full gauge R&amp;R also needs parts and operators.')+'</div>'+extra+'</div><div><h3>Set the operating envelope</h3>'+note('Assign each variable. '+(id==='2D'?'Shift is a scheduled window. ':id==='2C'?'Temperature requires a full heat reset. ':'')+'Use the validated limits for this product. Other limits require a separate qualification.')+
+ table(['Variable','Role','Approved range'],shuffle(roleNames().map((n,i)=>{
+ const f=F[i],levels=id==='3A'&&f?[-(8**.25),0,8**.25].map(z=>actual(f,z)):f?.levels
+ return [n,select('role'+i,n+' role',[['','Choose…'],...roles.map((t,j)=>[j,t])],s.answers['role'+i]??'',true),f?select('range'+i,n+' limits',[['','Set limits'],[1,(typeof levels[0]==='string'?levels.filter(z=>z!=='—').join(' / '):levels[0]+' – '+levels[2]+' '+f.unit)],[0,'Beyond limits']],s.answers['range'+i]??'',true):'—']
+ }),s.seed))+
+ hint('Controls vary by run. Noise varies outside the plan. Hold the inspection method fixed. A whole heat or shift restricts the order of changes.')+'</div></div>'+foot(main('reviewFrame','Review variables'),btn('lesson','Lesson'))
+}
+function checkFrame(){
+ const a=s.answers,bad=[]
+ for(const k of ['objective','response','gauge'])if(a[k]!=='0')bad.push(k)
+ roleNames().forEach((name,i)=>{if(a['role'+i]!==String(role(i))||i<F.length&&a['range'+i]!=='1')bad.push(name)})
+ if(bad.length){loss('Framing errors',3);tell(mode==='Expert'?'Plan incomplete or out of limits.':('Review '+bad.join(', ')));save();return}
+ go(2)
+}
+function choose(){
+ return heading('Choose the experiment')+'<div class="split"><div><p class="hero-copy">'+m.objective+'.</p><p>'+m.brief+'</p>'+hint(m.why)+note('Plan for three independent confirmation trials. The mission compares your design with the one approved by the plant team.')+'</div><div class="slab">'+select('family','Design family',[['','Choose…'],...Object.entries(families),['ofat','One factor at a time']],s.answers.family)+
+ select('why','Justification',[['','Choose…'],...shuffle([id,...shuffle(Object.keys(reasons).filter(k=>k!==id),s.seed).slice(0,3)],s.seed+17).map(k=>[k,reasons[k]])],s.answers.why)+(robust()?choices('sn','Signal-to-noise measure',[id==='5A'?'Nominal is best · mean² / variance':'Dynamic · slope² / residual MSE','Larger is better','Smaller is better']):'')+foot(main('design','Submit plan'))+'</div></div>'
+}
+function design(){
+ if(!s.answers.family||!s.answers.why)return tell('Select a design and justification.')
+ if(robust()&&s.answers.sn!=='0'){loss('Incorrect S/N',5);save();return tell('Review the objective and select the appropriate signal-to-noise measure.')}
+ if(s.answers.family!==id||s.answers.why!==id){
+ const one=s.answers.family==='ofat'
+ loss(one?'One factor at a time':'Design choice',one?15:5);save()
+ return dialog('Plan review',call(one?'One factor at a time can miss interactions and wastes comparisons.':'This combination does not address the agreed objective within the trial constraints.')+(mode==='Expert'?'':'<p>'+m.why+'</p>')+btn('close','Revise'))
+ }
+ s.plan=plan();go(3)
+}
+function plan(){
+ let rows=engine().design(id,s.opts)
+ if(s.campaign?.carried){
+ const prior=s.rows.map(({x,std,block})=>({x,std,block}))
+ const fresh=rows.filter(r=>r.std>8)
+ return prior.concat(s.opts.random?shuffle(fresh,s.seed+s.used):fresh)
+ }
+ let blocks=[...new Set(rows.map(r=>r.block))]
+ if(!s.opts.random)return rows
+ if(id==='3A'){
+ // Randomize the original factorial and the augmentation separately. Share centers across windows.
+ const base=rows.filter(r=>(r.std-1)%(14+s.opts.centers)<8||(r.std-1)%(14+s.opts.centers)===14)
+ return [...shuffle(base,s.seed+1),...shuffle(rows.filter(r=>!base.includes(r)),s.seed+2)]
+ }
+ if(id==='2C'||robust())blocks=shuffle(blocks,s.seed)
+ return blocks.flatMap(b=>shuffle(rows.filter(r=>r.block===b),s.seed+b*237))
+}
+const limits=()=>['1A','1B','2A','2B'].includes(id)
+const detail=()=>s.campaign&&id==='2A'?'Eight full-factorial corners. No pure error yet. Carry all eight into the response surface to estimate curvature.':({
+ '1A':s.opts.fold?'Mirrored foldover. Main effects separate from all two-factor terms.':'Nonregular screen. Main effects are mutually orthogonal, with partial aliases of ±⅓ against other pairs.',
+ '1B':'13 base runs. Six linear terms and the predeclared power and angle squares. No single regular resolution.',
+ '2A':'Full 2³. All corner effects separate. Centers test overall curvature.',
+ '2B':s.opts.fold?'Both fractions. All six pairs separate.':'Resolution IV · D = ABC · AB = CD · AC = BD · AD = BC. Reserve eight more runs to separate pairs.',
+ '2C':'Six independent heats × four subplots. Randomize temperatures by heat and controls within heat.',
+ '2D':'Three windows per shift. Nine supplier–die combinations per window in randomized order. The shifts follow the roster.'
+})[id]||m.detail
+function build(){
+ const o=s.opts,n=booked()-s.rows.length,left=remaining(n+validation())
+ return heading('Book the trials')+'<div class="split"><div>'+kicker(families[id])+'<p>'+detail()+'</p>'+note(path(id)+' › '+families[id])+
+ '<div class="grid">'+select('reps','Complete replicates',split()||robust()||s.campaign||id==='2B'?[1]:[1,2],o.reps)+
+ (!s.campaign&&(id==='2A'||id[0]==='3')?select('centers','Center runs',id==='2A'?[2,3,4,5,6]:[3,4,5,6],o.centers):'')+
+ (limits()?select('blocks','Material blocks',o.reps===1?[1]:[1,2],o.blocks):note(split()?'Grouped by window.': 'Fixed structure for this study.'))+
+ (id==='3A'?select('face','Axial distance',[[0,'Rotatable · 1.682'],[1,'Face centered · 1']],+o.face):'')+'</div>'+
+ check('random','Randomize within permitted groups',o.random)+
+ (id==='1A'&&!s.campaign?check('fold','Include mirrored runs',o.fold):'')+
+ call('<b>'+n+' runs · '+cash(n*m.cost)+' · '+time(n*m.minutes)+' · '+n*m.per+' '+m.stock+'</b><p class="'+(left<0?'warn':'')+'">Including confirmation, '+(left>=0?left+' spare trial slots remain.':'the plan exceeds capacity by '+(-left)+' slots.')+'</p>')+
+ checklist.slice(0,5).map((t,i)=>check('c'+i,t,s.checks[i])).join('')+foot(main('pilot','Run safety pilot',left<0),btn('sheet','Print sheet'),btn('csv','CSV'))+
+ '</div><div><div class="spread"><h3>Run sheet</h3>'+btn('sort',sorted?'Show run order':'Show standard order')+'</div>'+sheet()+note('The pilot uses reserved setup stock and time. Each run is a fresh reset with three sample pieces. Replicates repeat the complete design. Center points are counted separately where adjustable.')+'</div></div>'
+}
+function pilot(){
+ if(checklist.slice(0,5).some((t,i)=>!s.checks[i]))return tell('Obtain the five preparation sign-offs first.')
+ if(!s.opts.random)loss('Fixed run order',10)
+ s.checks[5]=true
+ const risk=s.plan.reduce((a,b)=>b.x.reduce((z,v)=>z+v,0)>a.x.reduce((z,v)=>z+v,0)?b:a)
+ s.eventAt=s.rows.length+2+(s.seed+s.used)%(booked()-s.rows.length-2);s.eventType=(s.seed%3===0&&id!=='2A'&&id!=='2D')?1:s.seed%3
+ s.phase=4;prepare();$('main').scrollIntoView()
+ dialog('Pilot cleared',kicker('Setup stock · QA release')+'<p>The crew tested a high-load combination with all guards verified.</p>'+call(settings(risk.x))+'<p>Stable readings. Stop on an interlock, a lot mismatch or a missing sample. The approved settings are now locked.</p>'+main('close','Begin trials'))
+}
+
+function look(camera){
+ cam=camera;factory?.focus(cam);hud()
+}
+function soundSwitch(){
+ muted=!muted
+ if(!muted&&!sound&&window.AudioContext){
+ sound=new AudioContext();volume=sound.createGain();volume.gain.value=0
+ for(const f of [59,121,178,359]){
+ const osc=sound.createOscillator();osc.type=f===59?'triangle':'sine';osc.frequency.value=f;osc.connect(volume);osc.start()
+ }
+ volume.connect(sound.destination)
+ }
+ sound?.resume();render()
+}
+function levels(i){
+ const f=F[i]
+ if(!run())return []
+ if(id==='2C'&&i===0||id==='2D'&&i===2)return [run().x[i]]
+ if(mixture())return [...new Set(s.plan.map(r=>r.x[i]))].sort((a,b)=>a-b)
+ return [...new Set(s.plan.map(r=>r.x[i]))].sort((a,b)=>a-b)
+}
+function hud(){
+ if(!s||!F)return
+ const running=s.phase===4&&(['warm','discard','sample'].includes(s.step)||auto)||s.phase===7&&s.testing
+ const unsafe=s.phase===4&&!!s.alert
+ const reject=!!(s.phase===4&&(s.measured?.reject||s.fault||auto&&s.rows.at(-1)?.reject))
+ const values={},z=s.phase===4?s.settings:s.phase===7?s.choice:[]
+ F.forEach((f,i)=>{if(z?.[i]!=null)values[f.key]=actual(f,z[i])})
+ const reading=s.phase===4&&s.measured?fmt(s.measured.y,2):''
+ factory?.update({running,unsafe,reject,step:s.step,values,reading})
+ if(volume)volume.gain.setTargetAtTime(!muted&&running?.024:0,sound.currentTime,.08)
+ html('cam','<span><i class="led '+(unsafe||reject?'red':'')+'"></i> '+(factory?.mode||'')+' &nbsp; / &nbsp; '+cameras[cam]+'</span>'+btn('expand',icon('expand'),'','aria-label="Expand mill view"'))
+ html('cameraBar',btn('cam:overview','Overview',cam==='overview'?'chosen':'')+btn('cam:plant','Plant',cam==='plant'?'chosen':'')+select('camera','Camera',Object.entries(cameras),cam,true)+btn('cam:'+gauge(),'Gauge')+btn('cam:lab','Lab','optional'))
+ let panel=''
+ const i=s.active,f=F[i]
+ if(unsafe)panel='<span style="color:#ffae86">STOP &nbsp;·&nbsp; '+s.alert+'</span>'
+ else if(s.phase===4&&s.step==='adjust'&&f&&focus(i)===cam&&run()){
+ const v=s.settings[i],cur=v==null?'—':actual(f,v)
+ panel='<div>'+letter(i)+' / '+f.name+' &nbsp; · &nbsp; Set '+actual(f,run().x[i])+' '+f.unit+'</div><div class="display"><span class="dial" style="transform:rotate('+((v||0)*64)+'deg)"></span>'+cur+' '+f.unit+'</div><div class="row">'+levels(i).map(l=>btn('set:'+l,actual(f,l),v!=null&&equal(l,v)?'chosen':'')).join('')+btn('apply',icon('tick')+' Apply')+'</div>'
+ }else if(s.phase===4&&(s.fault||s.measured||running)){
+ panel=(s.fault?'<span style="color:#ffae86">'+s.fault+'</span> · ':'')+(s.measured?reading+' '+m.unit+' · '+(reject?'HOLD':'PASS'):auto?'AUTO · '+s.rows.length+' / '+booked():running?'LINE RUNNING':'HOLD')
+ }else if(s.phase===7&&s.testing)panel='INDEPENDENT CONFIRMATION'
+ else if(cam!=='overview'&&cam!=='plant')panel=F.filter(f=>f.machine===cam).map(f=>f.name+' '+(values[f.key]??'—')+' '+f.unit).join(' · ')||'Station ready'
+ html('instrument',panel?'<div>'+panel+'</div>':'')
+}
+function prepare(){
+ s.step='guard';s.active=0;s.fault='';s.settings=F.map(()=>null);s.measured=null;s.memo='';s.alert=''
+ if(s.rows.length===s.eventAt&&!s.eventDone){s.alert=['Die fracture','Incoming lot change','Missing sample'][s.eventType];auto=false}
+ look(focus(0));render()
+}
+function floor(){
+ const row=run()
+ if(!row)return '<p>Checking run log…</p>'
+ const name=sampleId(s.rows.length+1)
+ const title=kicker('Trial '+(s.rows.length+1)+' of '+booked()+' &nbsp; · &nbsp; '+clock())+'<progress max="'+booked()+'" value="'+s.rows.length+'"></progress>'
+ if(auto)return title+'<h2>Running trials</h2><p>'+settings(row.x)+'</p>'+call('Automated resets, stabilization, discard, sampling and measurement. Stops on exceptions.')+btn('pause','Pause at next reset')
+ if(s.step==='exhausted')return title+heading('Capacity exhausted')+call('The remaining trials exceed the approved resources. Export the log before starting a new shift.')+btn('restart','Restart')
+ if(s.alert)return title+'<h2 class="warn">'+s.alert+'</h2>'+call(s.alert==='Safety interlock'?'Start prevented. Have the authorized operator verify guards and lockout clearance before resetting.':s.eventType===0?'Quality isolated the worn die. Replace it to the qualified specification and recheck the first article.':s.eventType===1?'Stores delivered another lot. Keep lots within their planned blocks. An unplanned switch can confound the comparison.':'A label is missing. Quarantine the piece and repeat this run before advancing.')+foot(main('resolve',s.alert==='Safety interlock'?'Reset interlock':['Replace and verify','Restore booked lot','Repeat missing run'][s.eventType]||'Reset interlock'),btn('ignore','Continue anyway'))
+ const i=s.active,step=s.step
+ let task=''
+ if(step==='guard'){
+ task='<h3>Release the line</h3>'+note('Confirm guards are closed and the authorized operator has cleared the lockout. Reset all settings for this run.')+
+ foot(main('guard','Verify & reset'),btn('unsafe','Start unchecked','flat'))
+ }else if(step==='adjust'){
+ task='<h3>'+F[i].name+' · '+cameras[focus(i)]+'</h3>'+note('Use the control on the machine view. Match the run sheet and apply each setting.')+(cam!==focus(i)?btn('focus:'+i,'Open control'):'')+
+ table(['Set point','Plan','Actual'],F.map((f,j)=>[btn('focus:'+j,letter(j)+' · '+f.name,j===i?'chosen':''),actual(f,row.x[j])+' '+f.unit,s.settings[j]==null?'—':'<span class="'+(equal(s.settings[j],row.x[j])?'good':'warn')+'">'+actual(f,s.settings[j])+'</span>']))
+ }else if(step==='start')task='<h3>Verify the set points</h3><p>'+settings(s.settings)+'</p>'+foot(main('start','Start line'),btn('focus:0','Edit settings'))
+ else if(step==='warm')task='<h3>Stabilizing…</h3><p>Wait for steady state. Startup transients bias the readings.</p>'+btn('early','Sample early')
+ else if(step==='discard')task='<h3>Clear startup stock</h3>'+foot(main('discard','Discard startup pieces'),btn('early','Keep startup pieces'))
+ else if(step==='sample')task=(robust()?'<h3>Label the coupon</h3>':'<h3>Collect three labelled pieces</h3>')+note(robust()?'Read three positions on the coupon. Their mean is one observation.':'Take consecutive pieces after stabilization. Their mean is one trial result.')+main('sample','Take samples')
+ else if(step==='measure')task='<h3>'+m.response+'</h3>'+main('measure','Measure all three')
+ else if(step==='record'){
+ const r=s.measured
+ task=table(['Piece 1','Piece 2','Piece 3'],[r.samples.map(v=>fmt(v))])+'<div class="target">'+m.response+'<b>'+fmt(r.y)+' '+m.unit+'</b></div>'+(m.response2?'<p>'+m.response2+' '+fmt(r.y2)+' '+m.unit2+'</p>':'')+
+ '<label class="field">Operator note<input maxlength="160" data-key="memo" placeholder="Record any unusual condition" value="'+esc(s.memo)+'"></label>'+main('record',s.fault?'Quarantine and repeat':'Record result')
+ }
+ return title+'<h2>'+name+'</h2>'+note('Standard '+row.std+' · '+(split()?'Window ':robust()?'Control group ':'Block ')+row.block+' · '+operator(row))+
+ (row.noise?note(noiseText(row)):'')+(s.fault?'<p class="warn">'+s.fault+'. This trial must be repeated.</p>':'')+task+(step==='guard'&&s.manual>=2?foot(btn('fast',icon('play')+' Fast-run remaining','fill')):'')
+}
+function operator(row){return row.noise?(row.noise[2]===1?'A. Chen':'R. Cole'):id==='2D'?row.x[2]===1?'A. Chen · Night':'R. Cole · Day':row.block%2?'R. Cole':'A. Chen'}
+const noiseText=r=>'Coil '+fmt(3+r.noise[0]*.2)+' mm · '+(25+10*r.noise[1])+' °C'+(id==='5B'?' · Signal '+r.signal+' m/min':'')
+function measure(row,x,k,confirming=false,fault=''){
+ const rand=random(s.seed+7907*(k+1)+(confirming?99741:0))
+ const blockSD=id==='2C'?3:id==='2D'?.12:0
+ const common=blockSD*gaussian(random(s.seed+45121*(confirming?100+k:row.block)))
+ const lot=!confirming&&s.opts.blocks>1?(row.block===1?-1:1)*m.sd:0
+ const drift=!confirming&&!s.opts.random?m.sd*(robust()?m.model(x,row):1)*4*(k/booked()-.5):0
+ const bias=fault.includes('Startup')?m.sd*(robust()?m.model(x,row):1)*4:0
+ const base=m.model(x,row)+common+lot+drift+bias
+ const y=base+m.sd*gaussian(rand)*(robust()?base:1)
+ const delta=m.sd*(robust()?base:1)*.25
+ const a=gaussian(rand)*delta,b=gaussian(rand)*delta
+ const samples=[y+a,y+b,y-a-b]
+ const y2=m.model2?m.model2(x)+gaussian(rand)*(m.sd2||0):null
+ return {...row,x:[...x],planned:row.x,y:avg(samples),y2,samples,time:stamp(k*m.minutes),operator:operator(row),reason:fault,reject:!meets(m,id==='5B'?y/row.signal:y,y2)}
+}
+function stop(){clearTimeout(timer);auto=false}
+function record(){
+ const r={...s.measured,note:s.memo,order:s.rows.length+1}
+ s.used++;s.log.push(r)
+ if(!s.fault){s.rows.push(r);if(!auto)s.manual++}
+ if(s.rows.length===booked()){stop();s.measured=null;fitData();go(5);return}
+ if(remaining(booked()-s.rows.length)<0){stop();s.alert='Capacity exhausted';s.step='exhausted';render();return}
+ if(auto&&s.rows.length!==s.eventAt){advance();return}
+ stop();prepare()
+}
+function advance(){
+ if(!auto)return
+ s.settings=[...run().x];s.measured=null;s.step='guard'
+ if(s.rows.length%4===0)look(F[(s.rows.length/4)%F.length].machine)
+ render()
+ timer=setTimeout(()=>{s.measured=measure(run(),s.settings,s.used);record()},robust()?90:440)
+}
+function deviation(reason){
+ s.fault=s.fault||reason
+ loss('Execution deviation',5);save()
+}
+function execute(cmd,v){
+ if(auto&&cmd!=='pause')return
+ switch(cmd){
+ case 'guard':s.step='adjust';look(focus(s.active));break
+ case 'unsafe':s.alert='Safety interlock';loss('Bypassed checks',8);s.log.push({...run(),order:s.rows.length+1,time:clock(),reason:s.alert,y:null});break
+ case 'ignore':loss('Ignored line stop',7);tell('Line interlocked. Resolve the exception before continuing.');break
+ case 'resolve':
+ if(s.step==='exhausted')return
+ if(s.alert!=='Safety interlock')s.eventDone=true
+ s.log.push({...run(),order:s.rows.length+1,time:clock(),reason:s.alert+' · cleared',y:null})
+ s.alert='';break
+ case 'focus':s.active=+v;s.step='adjust';look(focus(+v));break
+ case 'set':s.settings[s.active]=+v;break
+ case 'apply':{
+ const i=s.active
+ if(s.settings[i]===null)return tell('Select a value on the control first.')
+ const next=s.settings.findIndex(z=>z===null)
+ if(next<0){s.step='start';break}
+ s.active=next;look(focus(next));break}
+ case 'start':
+ if(surface()&&!supported(id,s.settings,s.plan))return tell('Interlock. Restore a feasible trial inside the validated region.')
+ if(mixture()&&!equal(s.settings.reduce((a,b)=>a+b),1))return tell('The scales must total 100%.')
+ if(s.settings.some((z,i)=>!equal(z,run().x[i])))deviation('Off-sheet setting')
+ s.step='warm'
+ timer=setTimeout(()=>{s.step='discard';render()},1800);break
+ case 'early':clearTimeout(timer);deviation('Startup contamination');s.step='sample';break
+ case 'discard':s.step='sample';break
+ case 'sample':s.step='measure';look(gauge());break
+ case 'measure':s.measured=measure(run(),s.settings,s.used,false,s.fault);s.step='record';break
+ case 'record':return record()
+ case 'fast':if(s.manual>=2){auto=true;advance()}return
+ case 'pause':stop();return prepare()
+ }
+ render()
+}
+function sheet(){
+ const rows=s.plan.map((r,i)=>({...r,i}))
+ if(sorted)rows.sort((a,b)=>a.std-b.std)
+ return table(['Run','Std','Group',...F.map((f,i)=>letter(i)+' · '+f.name+'<small>'+f.unit+'</small>'),...(robust()?['Noise / signal']:[]),m.response,...(m.response2?[m.response2]:[])],rows.map(r=>[r.i+1,r.std,r.block,...r.x.map((v,i)=>actual(F[i],v)),...(robust()?[noiseText(r)]:[]),fmt(s.rows[r.i]?.y),...(m.response2?[fmt(s.rows[r.i]?.y2)]:[])]))
+}
+function exportCSV(){
+ if(s.campaign)return historyCSV(s)
+ const heads=['Status','Run','Label','StdOrder','Group','Time','Operator',...F.map(f=>'Planned '+f.name),...F.map(f=>f.name+' '+f.unit),...F.map((f,i)=>letter(i)+' coded'),...(robust()?['Thickness mm','Ambient C','Operator code','Signal']:[]),'Sample 1','Sample 2','Sample 3',m.response+' '+m.unit,...(m.response2?[m.response2+' '+m.unit2]:[]),'Event','Notes']
+ const rows=[...s.log,...s.plan.slice(s.rows.length).map((r,i)=>({...r,pending:true,order:s.rows.length+1+i})),...s.confirm.map((r,i)=>({...r,confirm:true,order:i+1}))]
+ saveFile('Northline-'+id,[heads,...rows.map(r=>[r.confirm?'Confirmation':r.pending?'Planned':r.reason?'Excluded':'Accepted',r.order,(r.confirm?'C-':'')+sampleId(r.order),r.std,r.block,r.time,r.operator,...(r.planned||r.x).map((v,i)=>actual(F[i],v)),...F.map((f,i)=>r.y==null?'':actual(f,r.x[i])),...F.map((f,i)=>r.y==null?'':r.x[i]),...(robust()?[3+r.noise[0]*.2,25+10*r.noise[1],r.noise[2],r.signal]:[]),...(r.samples||['','','']),r.y,...(m.response2?[r.y2]:[]),r.reason,/^[\s=+@-]/.test(r.note||'')?"'"+r.note:r.note])])
+}
+
+function fitData(){
+ fit=engine().analyze(id,s.rows)
+ fit2=m.response2?engine().analyze(id,s.rows.map(r=>({...r,y:r.y2}))):null
+}
+function canFold(){
+ return foldable()&&!s.opts.fold&&remaining((id==='1A'?12:8)*s.opts.reps+3)>=0
+}
+function augment(){
+ if(!canFold())return
+ const extra=s.plan.map((r,i)=>({...r,std:booked()+i+1,x:r.x.map((v,j)=>id==='1A'||j===3?-v:v)}))
+ s.plan.push(...(s.opts.random?shuffle(extra,s.seed+91):extra))
+ s.opts.fold=true;s.choice=null;s.selected=[];s.checks.residual=false
+ s.phase=4;prepare();$('main').scrollIntoView()
+}
+function analysis(){
+ const missing=booked()-s.rows.length
+ return heading('Read the evidence')+note(path(id,'Analyze')+' · '+s.rows.length+' accepted · '+missing+' missing · '+(s.log.length-s.rows.length)+' exceptions')+
+ (issues().length?'<details><summary>Shift log</summary>'+call(issues().map(esc).join(' · '))+'</details>':'')+
+ (foldable()&&!s.opts.fold?call(detail()+' '+(canFold()?btn('augment',id==='1A'?'Add mirrored screen · 12 runs':'Add complementary half · 8 runs'):'No spare capacity for the second fraction.')):'')+
+ (!s.opts.random?call('Fixed order exposed the trials to progressive tool drift. Review the residuals in run order.'):'')+
+ check('residual',robust()?'I reviewed the noise response and stability.':'I reviewed residuals, uncertainty and any limits on interpretation.',s.checks.residual)+'<div id="report"></div>'+foot(s.campaign&&!surface()?main('planWindow','Choose next study'):main('decide','Choose settings'),btn('csv','Export data'))
+}
+function charts(){
+ if(robust())return renderRobust($('report'),m,s.rows,fit)
+ if(surface())return renderSurface($('report'),m,s.rows,fit,fit2,initChoice)
+ renderAnalysis($('report'),{...m,factors:F},s.rows,fit)
+}
+function best(){
+ const values=F.map((f,i)=>[...new Set(s.rows.map(r=>r.x[i]))])
+ const candidates=[]
+ function visit(x){
+ if(x.length<F.length){for(const v of values[x.length])visit([...x,v]);return}
+ const p=fit.predict(x,3)
+ if(p.mean==null)return
+ if(robust()){candidates.push({x,y:p.mean,sn:p.sn,score:(meets(m,p.mean)?0:1000)-p.sn});return}
+ candidates.push({x,y:p.mean,score:id==='2B'?-p.mean:id==='2C'?Math.abs(p.mean-205):p.mean})
+ }
+ visit([])
+ return candidates.sort((a,b)=>a.score-b.score)[0]
+}
+function initChoice(x){
+ if(!s.checks.residual)loss('Skipped diagnostics',5)
+ s.choice=x||s.choice||s.rows[0].x.slice()
+ if(!surface())s.best=best()
+ else s.minimum=objectiveMinimum(id,s.rows,fit,fit2)
+ go(6)
+}
+function predicted(){return [fit.predict(s.choice,3),...(fit2?[fit2.predict(s.choice,3)]:[])]}
+function predictionView(){
+ const pp=predicted()
+ return table(['Response','Estimate','95% prediction interval'],pp.map((p,i)=>[i?m.response2:robust()&&id==='5B'?'Slope':m.response,fmt(p.mean),p.lo==null?(i===1&&mixture()?'Exact':'Unavailable'):fmt(p.lo)+' to '+fmt(p.hi)]))+
+ note((robust()?'Three fresh balanced cycles. Approximate additive-model interval. ':'For the average of three independent confirmations. ')+(pp[0].mean==null?'Unsupported combination. Choose a setting in the design.':pp[0].lo==null?'No independent error estimate.':'Intervals assume the fitted model is appropriate.'))+
+ (pp[0].sn!=null?note('Predicted S/N '+fmt(pp[0].sn)+' dB'):'')
+}
+function decide(){
+ const c=s.choice
+ const fields=F.map((f,i)=>{
+ const z=[...new Set(s.rows.map(r=>r.x[i]))].sort((a,b)=>a-b)
+ return select('z'+i,letter(i)+' · '+f.name,[...z.map(v=>[v,actual(f,v)+' '+f.unit]),...(!z.includes(c[i])?[[c[i],actual(f,c[i])+' '+f.unit]]:[]),['outside','Beyond trial range']],c[i])
+ }).join('')
+ const evidence=fit.terms?.filter(t=>t.name!=='Constant'&&!t.name.startsWith('Block'))||[]
+ return heading('Recommend a setting')+'<div class="split"><div><h3>Which factors matter?</h3>'+note('Select the controls you would retain. Include parents of important interactions and squares. Scoring compares your choices with the simulated process.')+
+ F.map((f,i)=>check('pick'+i,letter(i)+' · '+f.name,s.selected.includes(letter(i)))).join('')+
+ (foldable()&&!s.opts.fold?check('alias','These estimates may be confounded. Test competing explanations before a permanent change.',s.checks.alias):'')+
+ (evidence.length?'<details><summary>Review estimates</summary>'+table(['Term','Coefficient','p'],evidence.map(t=>[t.name,fmt(t.b),fmt(t.p,4)]))+'</details>':'')+'</div>'+
+ '<div class="slab"><h3>Target &nbsp;·&nbsp; '+esc(goal())+'</h3><div class="grid">'+fields+'</div>'+
+ (id==='2A'?note('Use a complete corner or the common center.'):id==='2B'&&!s.opts.fold?note('Stay on D = ABC, or return to analysis and augment.'):mixture()?note('Components must total 100%. Use the optimizer for interpolated blends.'):'')+
+ predictionView()+(surface()?note('Aim within 2% of the lowest feasible fitted cost or energy. Leave some margin for variation.'):id[0]==='1'?note('Screening predictions are provisional. Confirm untried combinations independently.'):'')+(mode==='Guided'&&s.best?btn('suggest','Try best predicted combination'):'')+'</div></div>'+
+ foot(main('lock','Lock recommendation'),btn('analysis','Return to analysis'))
+}
+function lock(){
+ const p=predicted()[0]
+ if(!Number.isFinite(p.mean)||p.extrapolation||surface()&&!supported(id,s.choice,s.rows)){loss('Extrapolation',15);save();return tell('Outside the supported region. Revise settings or augment the design.')}
+ if(foldable()&&!s.opts.fold&&!s.checks.alias)loss('Ignored aliasing',15)
+ if(!s.selected.length)return tell('Select the factors to retain.')
+ look(focus(0));go(7)
+}
+function result(){
+ if(!s.confirm.length)return null
+ const summaries=robust()?[1,2,3].map(b=>tag.summarize(id,s.confirm.filter(r=>r.block===b))):[]
+ const y=robust()?avg(summaries.map(r=>id==='5B'?r.slope:r.mean)):avg(s.confirm.map(r=>r.y)),y2=fit2?avg(s.confirm.map(r=>r.y2)):null
+ const inside=predicted().map((p,i)=>mixture()&&i===1?equal(y2,p.mean):p.lo==null?null:(i?y2:y)>=p.lo&&(i?y2:y)<=p.hi)
+ return {y,y2,inside,summaries,pass:meets(m,y,y2)}
+}
+function confirm(){
+ const r=result()
+ return heading('Confirm on fresh stock')+note(settings(s.choice))+predictionView()+
+ (r?'<h3 class="'+(r.pass?'good':'warn')+'">'+(r.pass?'Target met':'Target missed')+' · '+fmt(r.y)+' '+(id==='5B'?'slope':m.unit)+(fit2?' · '+fmt(r.y2)+' '+m.unit2:'')+'</h3>'+note(r.inside.map((a,i)=>(i?m.response2:m.response)+' — '+(a===null?(mixture()&&i?'exact cost':'interval unavailable'):a?(i===1&&mixture()?'exact cost verified':'inside interval'):'outside interval')).join(' · '))+
+ (robust()?table(['Cycle',id==='5B'?'Slope':'Mean','S/N dB'],r.summaries.map((a,i)=>[i+1,fmt(id==='5B'?a.slope:a.mean),fmt(a.sn)])):table(['Trial',m.response,...(fit2?[m.response2]:[])],s.confirm.slice(0,3).map((a,i)=>[i+1,fmt(a.y),...(fit2?[fmt(a.y2)]:[])])))+
+ choices('release','Production decision',['Release with monitoring','Hold for investigation'])+
+ check('standard','Document the verified method or hold instruction in standard work.',s.checks.standard)+check('control','Assign the shift lead to monitor '+m.response+' and stop on a breach.',s.checks.control)+foot(main('finish','Submit handover')):
+ s.testing?call('Running the confirmation sequence…'):foot(main('test','Run 3 '+(robust()?'cycles':'confirmations')+' · '+cash(m.cost*validation()),remaining(validation())<0),btn('skip','Skip confirmation','flat')))
+}
+function test(){
+ if(s.testing||s.confirm.length||remaining(validation())<0)return
+ s.testing=true;render()
+ timer=setTimeout(()=>{
+ s.testing=false
+ for(let j=0;j<3;j++)for(let i=0;i<cycles();i++){
+ const noise=robust()?s.plan[i]:{}
+ s.confirm.push(measure({...noise,block:j+1,std:j*cycles()+i+1,x:s.choice},s.choice,s.used++,true))
+ }
+ look(gauge());render()
+ },1900)
+}
+function finish(skip){
+ if(skip)loss('Skipped confirmation',20)
+ else if(!s.answers.release)return tell('Choose a production decision.')
+ go(8)
+}
+function score(){
+ const r=result(),pred=predicted()[0],pass=r?.pass&&r.inside.every(v=>v===true)
+ const hits=s.selected.filter(x=>m.active.includes(x)).length
+ const accuracy=Math.max(0,(2*hits-s.selected.length)/m.active.length)
+ const target=meets(m,pred.mean,fit2?predicted()[1].mean:0)
+ const optimum=surface()?target&&(s.minimum==null||predicted()[1].mean<=s.minimum*1.02):id[0]==='1'?target:robust()?target&&pred.sn>=s.best.sn-.2:s.best?Math.abs(pred.mean-s.best.y)<1e-5:target
+ const entries=[
+ ['Framing',10,10],['Design',15,15],['Planning',10,10],['Execution',15,15],
+ ['Interpretation & quiz',(s.answers.release===(pass?'0':'1')?5:0)+(s.answers.quiz==='0'?10:0),15],
+ ['Active factors',Math.round(10*accuracy),10],['Operating point',(optimum?5:0)+(r?.pass?5:0),10],
+ ['Confirmation & controls',(pass?6:0)+(s.checks.control?2:0)+(s.checks.standard?2:0),10],
+ ['Economics',remaining(0)>=0?(s.campaign?(s.used<=35?5:3):s.used<=booked()+validation()?5:3):0,5]]
+ return {entries,total:Math.max(0,entries.reduce((v,a)=>v+a[1],0)-Object.values(s.loss).reduce((a,b)=>a+b,0))}
+}
+function debrief(){
+ if(!s.graded)return heading('Shift handover')+kicker('Knowledge check')+'<h3>'+m.question+'</h3>'+choices('quiz','Choose one answer',m.choices)+foot(main('grade','Grade my decision'))
+ const {entries,total}=score(),r=result()
+ return heading(total+' / 100 · Debrief')+(s.campaign?call('Study sequence · '+[...s.campaign.history.map(w=>families[w.stage]),families[id],'Confirmation'].join(' → ')+' · '+s.used+' of 40 trial slots used. '+(s.campaign.carried?'Eight corners were reused.':'')):'')+'<div class="split"><div>'+kicker('Performance · '+cash(s.used*m.cost)+' spent')+
+ table(['Criterion','Points'],[...entries.map(([k,n,t])=>[k,n+' / '+t]),...Object.entries(s.loss).map(([k,n])=>[k,'−'+n])])+
+ call('<b>'+(s.answers.quiz==='0'?'Correct':'Review the answer')+'</b><p>'+m.choices[0]+'.</p>'+m.mistake)+'</div><div>'+
+ '<h3>Production decision</h3><p>'+(r?(r.pass?'Confirmation met the business target. ':'The confirmation missed the target. ')+(r.pass&&r.inside.every(v=>v===true)?'Monitor production against the verified limits.':'Hold release. Investigate uncertainty, drift and unmodelled interactions.'):'Without independent trials the setting remains provisional.')+'</p>'+
+ '<h3>What drove the process</h3><p>'+F.map((f,i)=>m.active.includes(letter(i))?letter(i)+' · '+f.name:'').filter(Boolean).join(', ')+'</p>'+
+ call('<b>Coded process model</b><p class="data">'+m.truth+'</p>Independent '+(robust()?'relative ':'')+'noise σ '+m.sd+'. '+(m.extraTruth||'')+(s.opts.random?'':' An order trend was added.'))+
+ '<h3>Next experiment</h3><p>'+m.alternative+'</p>'+foot(main('missions','Mission list'),btn('restart','Replay'),btn('csv','Export results'))+'</div></div>'
+}
+function list(){
+ dialog('Missions',btn('advisor',icon('compass')+' Level 0 · Design Advisor','item')+'<div class="list">'+missions.map(t=>{
+ const saved=JSON.parse(prefs(t.id)||'null')
+ return btn('load:'+t.id,'<span>'+t.id+' &nbsp; '+t.title+'<small>'+groups[t.id[0]]+' · '+families[t.id]+'</small></span>'+(saved?.graded?saved.points+'/100':saved?.phase?'Resume':icon('next')),'item '+(t.id===missionKey()?'chosen':''))
+ }).join('')+'</div>'+note('Progress is saved in this browser separately for each mission.'))
+}
+function controls(cmd,v){
+ switch(cmd){
+ case 'close':$('drawer').close();break
+ case 'missions':list();break
+ case 'load':load(v);break
+ case 'advisor':advisor();break
+ case 'recommend':recommend(missions);break
+ case 'audio':soundSwitch();break
+ case 'guide':dialog('Field guide',guideHTML()+call(path(id)+'<br>'+path(id,'Analyze')));break
+ case 'restart':dialog('Restart mission?',call('A new shift replaces this mission’s saved runs with a new random order and fresh readings.')+foot(main('reset','New shift'),btn('close','Cancel')));break
+ case 'reset':load(missionKey(),true);break
+ case 'planWindow':planWindow();break
+ case 'nextWindow':nextWindow();break
+ case 'sheet':dialog('Trial sheet',kicker(id+' / '+families[id])+note('Label each sample '+id+'–run number–piece number. Record time, operator and exceptions.')+sheet()+foot(btn('print','Print'),btn('csv','Download CSV')));break
+ case 'csv':exportCSV();break
+ case 'print':window.print();break
+ case 'checklist':saveFile(id+'-checklist',[['Mission',id,m.title],['Objective',m.objective],['Response',m.response,goal()],['Stock',m.material,m.stock],['Budget',m.budget],['Time',m.hours+'h'],['Operating controls','Low','High'],...F.map(f=>id==='3A'&&!s.opts.face?[f.name,actual(f,-(8**.25)),actual(f,8**.25),f.unit]:[f.name,f.levels[0],f.levels[2],f.unit]),...guide,...checklist.map((t,i)=>[t,s.checks[i]?'Verified':'Pending'])]);break
+ case 'cam':look(v);break
+ case 'expand':if(document.fullscreenElement)document.exitFullscreen();else if($('mill').requestFullscreen)$('mill').requestFullscreen().catch(()=>tell('Full screen unavailable.'));else tell('Use landscape mode for a larger view.');break
+ case 'lesson':lesson();break
+ case 'frame':go(1);break
+ case 'reviewFrame':checkFrame();break
+ case 'design':design();break
+ case 'sort':sorted=!sorted;render();break
+ case 'pilot':pilot();break
+ case 'augment':augment();break
+ case 'analysis':go(5);break
+ case 'decide':initChoice();break
+ case 'suggest':s.choice=s.best.x.slice();render();break
+ case 'lock':lock();break
+ case 'test':test();break
+ case 'skip':finish(true);break
+ case 'finish':finish(false);break
+ case 'grade':if(!s.answers.quiz)return tell('Select an answer.');s.graded=true;s.points=score().total;render(true);break
+ default:if(s.phase===4)execute(cmd,v)
+ }
+}
+$('main').addEventListener('click',e=>{
+ const button=e.target.closest('[data-act]')
+ if(button)controls(...button.dataset.act.split(':'))
+})
+$('main').addEventListener('change',e=>{
+ const el=e.target,k=el.dataset.key,v=el.value
+ if(!k||k.startsWith('ad'))return
+ if(k==='camera')return look(v)
+ if(k==='route'){s.campaign.route=v;return}
+ if(k.startsWith('keep')){const c=s.campaign,n=+k.slice(4);c.keep=el.checked?[...new Set([...c.keep,n])].sort((a,b)=>a-b):c.keep.filter(j=>j!==n);return}
+ if(k==='mode'){mode=v;store('mode',v);render();return}
+ if(k==='n'){s.opts.n=+v;F=m.factors.slice(0,+v);s.answers={objective:s.answers.objective,response:s.answers.response,gauge:s.answers.gauge};render();return}
+ if(Object.hasOwn(s.opts,k)){
+ const before={...s.opts}
+ s.opts[k]=el.type==='checkbox'?el.checked:k==='face'?!!+v:+v
+ if(s.opts.reps===1)s.opts.blocks=1
+ if(id==='2A'&&s.opts.blocks===2&&s.opts.centers%2)s.opts.centers++
+ try{s.plan=plan()}catch(error){s.opts=before;tell(error.message)}
+ s.checks={};render();return
+ }
+ if(k.startsWith('pick')){const l=letter(+k.slice(4));s.selected=el.checked?[...new Set([...s.selected,l])]:s.selected.filter(c=>c!==l)}
+ else if(k.startsWith('z')){
+ if(v==='outside'){loss('Extrapolation',15);tell('That setting exceeds the studied range. The limit switch rejected it.')}
+ else s.choice[+k.slice(1)]=+v
+ render();return
+ }
+ else if(el.type==='checkbox')s.checks[k.match(/^c\d$/)?+k.slice(1):k]=el.checked
+ else if(k==='memo')s.memo=v
+ else s.answers[k]=v
+ save()
+})
+const params=new URLSearchParams(location.search)
+load(missions.find(t=>t.id===(params.get('mission')||prefs('current')))?.id||'1A')
+import('./factory.js').then(({createFactory})=>{
+ factory=createFactory($('factory'),c=>{
+ if(s.phase===4&&s.step==='adjust'){
+ const j=F.findIndex((f,i)=>f.machine===c&&s.settings[i]==null)
+ if(j>=0)s.active=j
+ }
+ look(c)
+ });look(cam)
+}).catch(e=>{console.warn('Using static camera',e);hud()})
+if(params.has('selftest')){
+ const tests=[...core.selfTest(),...surfaceEngine.selfTest(),...tag.selfTest(),campaignTest(core,surfaceEngine)]
+ dialog('Verification bench',kicker(tests.filter(t=>t.pass).length+' / '+tests.length+' passed')+table(['Check','Result','Detail'],tests.map(t=>[esc(t.name),t.pass?'Pass':'FAIL',esc(t.detail)])))
+}

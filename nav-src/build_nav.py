@@ -31,7 +31,7 @@ HUB = [
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
     ]),
     ('Practice', [
-        ('Lean Games', '/lean-games/', 'Eight 3D games to play against a clock'),
+        ('Lean Games', '/lean-games/', 'Nine 3D games to play against a clock'),
         ('Interactive Simulations', '/learning-hub/#simulations', 'Simulators inside the courses and games'),
         ('Templates and Tools', '/library/templates/', 'Audit and A3 templates, free to download'),
         ('Self-Assessment', '/assessment/', 'How mature is your operational excellence system?'),

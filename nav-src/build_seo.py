@@ -34,7 +34,7 @@ TITLES = {  # path: (title, description)
  '/frameworks/scale/': ('Mix-Adjusted Yield Targets | SCALE Framework',
        'SCALE is a five-stage method for setting yield targets by product mix: Screen, Calibrate, Agree, Launch and Evaluate, each with a gate. Not an improvement framework.'),
  '/lean-games/': ('Lean Manufacturing Games | Interactive 3D Simulations',
-       'Eight interactive 3D games on flow, changeover, jidoka, 5S, value stream mapping, heijunka and portfolio gates. Change a decision and see the effect on the numbers.'),
+       'Nine interactive 3D games on flow, changeover, jidoka, 5S, value stream mapping, heijunka, portfolio gates and design of experiments. See how your decisions affect results.'),
  '/lean-sensei/': ('Lean Manufacturing Training Online | Lean Sensei Courses',
        'Interactive Lean courses with the arithmetic worked out, 3D simulations and a Gemba challenge in each: flow, 5S, standard work, pull, OEE, jidoka and more.'),
  '/six-sigma-sensei/': ('Six Sigma Training Online | Six Sigma Sensei',

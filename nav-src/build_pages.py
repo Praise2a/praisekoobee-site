@@ -175,8 +175,8 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Practice</h3>
         <div class="pk-games">
-          <div><p>Eight interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
-          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li></ol></div>
+          <div><p>Nine interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li><li><i>09</i>DOE Lab</li></ol></div>
           <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
         </div>
         <ul class="pk-list" style="margin-top:12px">
@@ -274,7 +274,7 @@ HOME_MAIN = '''<main id="view-home">
         <h4>Quality and performance management</h4>
         <p>I run quality assurance and internal audits, and keep people, velocity, quality and cost on a single scorecard.</p>
         <h4>Development of the Koobee Method</h4>
-        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, eight <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, nine <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
       </details>
     </div>
     <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
@@ -418,7 +418,10 @@ def hub_page():
              ('/lean-games/smed-changeover/', '03 SMED Changeover', 'Plan a die change under a budget'),
              ('/lean-games/jidoka-andon/', '04 Jidoka at the Andon', 'Stop the line when something is wrong'),
              ('/lean-games/value-stream-map/', '05 Value Stream Map Builder', 'Draw the map, then calculate it'),
-             ('/lean-games/5s-workplace/', '06 5S Workplace Transformation', 'Sort, set in order and sustain')]
+             ('/lean-games/5s-workplace/', '06 5S Workplace Transformation', 'Sort, set in order and sustain'),
+             ('/lean-games/run-the-funnel/', '07 Run the Funnel', 'Run a portfolio through G0 to G5 for a year'),
+             ('/lean-games/heijunka-production-leveling/', '08 Heijunka Production Leveling', 'Level volume and mix in a 3D steel plant'),
+             ('/lean-games/doe-lab/', '09 DOE Lab', 'Design and confirm experiments on a steel tube mill')]
     body = f'''<main id="main">
 <header class="pk-page"><div class="wrap">
   <p class="eyebrow">Learning Hub</p>
@@ -447,7 +450,7 @@ def hub_page():
 <section class="pk-sec" id="practice"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Practice</p>
   <h2 style="margin-top:10px">Lean Games</h2>
-  <p>Eight interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
+  <p>Nine interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
   {lst(games)}
   <p style="margin-top:20px"><a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a></p></div>
 

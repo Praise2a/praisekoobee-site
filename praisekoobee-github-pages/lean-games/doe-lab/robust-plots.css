@@ -1,0 +1,13 @@
+/* Inherit the analysis grid, visual hierarchy and accessible tables from charts.css. */
+.rb-report .dr-kicker {margin-bottom:8px}
+.rb-report .dr-pairs svg {max-width:580px;margin:8px auto}
+.rb-report .rb-trace {stroke:var(--muted);stroke-width:1;stroke-opacity:.7}
+.rb-report .rb-path {stroke:var(--aqua);stroke-width:2.2;stroke-linejoin:round}
+.rb-report .rb-peak {fill:var(--accent);stroke:var(--base);stroke-width:1.2}
+.rb-report .rb-controls {gap:14px;margin:12px 0 16px}
+.rb-report .rb-controls label {display:grid;flex:1 1 180px}
+.rb-report .rb-inspect {margin-bottom:0}
+.rb-report .rb-detail,.rb-report .dr-panels {min-width:0}
+@container(max-width:440px) {
+  .rb-report .dr-pairs svg text {font-size:13px}
+}
