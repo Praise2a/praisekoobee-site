@@ -1,0 +1,165 @@
+"""Shared Excel kit for Six Sigma Sensei workbooks: native charts tied to cells, Exercise and Solution tabs.
+Calculated values are stored in the cells (workbooks open in Protected View); no macros; every tab prints on one page."""
+import os, xlsxwriter
+CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data, no employer or real site.'
+GOLD, INKC, GREY, RED = '#A88645', '#29241F', '#888888', '#C0392B'
+
+def _col(n):
+    s = ''
+    n += 1
+    while n: n, r = divmod(n - 1, 26); s = chr(65 + r) + s
+    return s
+
+class Kit:
+    def __init__(self, outdir, name, title):
+        os.makedirs(outdir, exist_ok=True)
+        self.path = os.path.join(outdir, name); self.wb = w = xlsxwriter.Workbook(self.path)
+        w.set_properties({'title': title, 'author': 'Praise Koobee', 'comments': CREDIT}); self.title = title
+        self.H = w.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); self.T = w.add_format({'bold': True, 'font_size': 16})
+        self.B = w.add_format({'border': 1}); self.IN = w.add_format({'border': 1, 'bg_color': '#FFF4CC'}); self.W = w.add_format({'text_wrap': True, 'valign': 'top'})
+        self.N1 = w.add_format({'border': 1, 'num_format': '0.0'}); self.N2 = w.add_format({'border': 1, 'num_format': '0.00'}); self.N3 = w.add_format({'border': 1, 'num_format': '0.000'}); self.N4 = w.add_format({'border': 1, 'num_format': '0.0000'})
+        self.M = w.add_format({'border': 1, 'num_format': '$#,##0'}); self.P = w.add_format({'border': 1, 'num_format': '0.0%'}); self.NOTE = w.add_format({'italic': True, 'font_color': '#555555', 'text_wrap': True})
+        self.SOL = w.add_format({'border': 1, 'bg_color': '#E4F0E1'}); self.charts = 0; self.tabs = []; self._cs = None; self._cc = 0
+    @classmethod
+    def from_wb(cls, wb, title=''):
+        """Wrap a workbook built elsewhere so the chart helpers can be added to its existing tabs."""
+        k = cls.__new__(cls); k.wb = wb; k.title = title; w = wb
+        k.H = w.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); k.T = w.add_format({'bold': True, 'font_size': 16}); k.B = w.add_format({'border': 1})
+        k.IN = w.add_format({'border': 1, 'bg_color': '#FFF4CC'}); k.W = w.add_format({'text_wrap': True, 'valign': 'top'})
+        k.N1 = w.add_format({'border': 1, 'num_format': '0.0'}); k.N2 = w.add_format({'border': 1, 'num_format': '0.00'}); k.N3 = w.add_format({'border': 1, 'num_format': '0.000'}); k.N4 = w.add_format({'border': 1, 'num_format': '0.0000'})
+        k.M = w.add_format({'border': 1, 'num_format': '$#,##0'}); k.P = w.add_format({'border': 1, 'num_format': '0.0%'}); k.NOTE = w.add_format({'italic': True, 'font_color': '#555555', 'text_wrap': True})
+        k.SOL = w.add_format({'border': 1, 'bg_color': '#E4F0E1'}); k.charts = 0; k.tabs = []; k._cs = None; k._cc = 0; return k
+    def ws(self, name): return self.wb.get_worksheet_by_name(name)
+    def sheet(self, name, title, widths=None, landscape=True):
+        s = self.wb.add_worksheet(name); self.tabs.append(name); s.set_paper(9); s.fit_to_pages(1, 1); s.hide_gridlines(2)
+        if landscape: s.set_landscape()
+        s.set_footer('&L' + CREDIT + '&R&A'); s.write('A1', title, self.T)
+        for rng, wd in (widths or {}).items(): s.set_column(rng, wd)
+        return s
+    def steps(self, lines, title=None):
+        s = self.sheet('Steps', title or self.title, {'A:A': 4, 'B:B': 100}, landscape=False)
+        s.merge_range('A2:B2', 'Work through the tabs in order. Yellow cells are for your answers or your own numbers. All data is invented.', self.NOTE); s.set_row(1, 32)
+        self.NUMT = self.wb.add_format({'valign': 'top', 'align': 'center'})
+        for i, t in enumerate(lines): s.write(3 + i, 0, i + 1, self.NUMT); s.write(3 + i, 1, t, self.W); s.set_row(3 + i, 18 * (1 + len(t) // 105))
+    # ------------------------------------------------------------------ charts
+    def _fmt_chart(self, ch, title, xt='', yt='', size=(620, 320), legend='bottom', yfmt=None, ymin=None, ymax=None, plot_right=False):
+        ch.set_title({'name': title, 'name_font': {'size': 12}})
+        ch.set_x_axis({'name': xt, 'name_font': {'size': 10}}); ya = {'name': yt, 'name_font': {'size': 10}}
+        if yfmt: ya['num_format'] = yfmt
+        if ymin is not None: ya['min'] = ymin
+        if ymax is not None: ya['max'] = ymax
+        ch.set_y_axis(ya); ch.set_size({'width': size[0], 'height': size[1]})
+        if legend: ch.set_legend({'position': legend})
+        else: ch.set_legend({'none': True})
+        if plot_right: ch.set_plotarea({'layout': {'x': 0.09, 'y': 0.13, 'width': 0.72, 'height': 0.62}})
+        self.charts += 1
+    def _calc(self):
+        """Hidden sheet that holds chart helper columns, so the printed tabs stay clean."""
+        if getattr(self, '_cs', None) is None:
+            self._cs = self.wb.add_worksheet('Calc'); (None if os.environ.get('CALC_VISIBLE') else self._cs.hide()); self._cc = 0
+        return self._cs
+    def limit_chart(self, ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, lines, hi=None, lo=None, cat_r0=None, xt='', yt='', yfmt='0.0', size=(760, 340), ymin=None, ymax=None, val_name='Value'):
+        """Line chart of cell values with limit lines labelled in a right margin. vals: cached values (None = blank cell). lines: (name, cell_ref, cached or None, colour, dash).
+        hi, lo: (cell_ref, cached) limits for the red signal marks. Helper columns live on the hidden Calc sheet; every series reads cells, so the chart updates."""
+        cs = self._calc(); c0 = self._cc; n = len(vals); nl = len(lines); cat_r0 = cat_r0 or r0; q = "'%s'!" % src_sheet; self._cc += nl + 3
+        ymin = 0 if ymin is None else ymin; NP = ymin - 1000000   # blank or not a signal: park the point far below the axis minimum, so it is clipped in Excel and LibreOffice alike
+        cs.write(0, c0, val_name); cs.write(0, c0 + nl + 1, 'Signal')
+        for j, ln in enumerate(lines): cs.write(0, c0 + 1 + j, ln[0])
+        hv = hi[1] if hi else None; lv = lo[1] if lo else None; sigs = []
+        for i, v in enumerate(vals):
+            r = i + 1; src = '%s$%s$%d' % (q, val_col, r0 + i)
+            cs.write_formula(r, c0, '=IF(ISNUMBER(%s),%s,%d)' % (src, src, NP), None, v if v is not None else NP)
+            for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,%d)' % (ref, ref, NP), None, cv if cv is not None else NP)
+            vc = '%s%d' % (_col(c0), r + 1); parts = []
+            if hi: parts.append('AND(ISNUMBER(%s),%s>%s)' % (hi[0], vc, hi[0]))
+            if lo: parts.append('AND(ISNUMBER(%s),%s<%s)' % (lo[0], vc, lo[0]))
+            hit = v is not None and ((hv is not None and v > hv) or (lv is not None and v < lv)); sigs.append(v if hit else None)
+            cs.write_formula(r, c0 + nl + 1, '=IF(ISNUMBER(%s),IF(OR(%s),%s,%d),%d)' % (vc, ','.join(parts) or 'FALSE', vc, NP, NP), None, v if hit else NP)
+        r = n + 1   # one extra category past the last observation: the limit lines run on to it and carry the labels, clear of the data points
+        cs.write(r, c0, NP); cs.write(r, c0 + nl + 1, NP)
+        for j, (nm, ref, cv, colr, dash) in enumerate(lines): cs.write_formula(r, c0 + 1 + j, '=IF(ISNUMBER(%s),%s,%d)' % (ref, ref, NP), None, cv if cv is not None else NP)
+        rng = lambda c, r1=2, extra=1: "='Calc'!$%s$%d:$%s$%d" % (_col(c), r1, _col(c), r1 + n - 1 + extra)
+        cat = "=%s$%s$%d:$%s$%d" % (q, cat_col, cat_r0, cat_col, cat_r0 + n)
+        ch = self.wb.add_chart({'type': 'line'})
+        ch.add_series({'name': val_name, 'categories': cat, 'values': rng(c0, extra=0), 'values_data': [NP if v is None else v for v in vals], 'line': {'color': INKC, 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': INKC}, 'border': {'color': INKC}}})
+        ch.add_series({'name': 'Signal', 'categories': cat, 'values': rng(c0 + nl + 1, extra=0), 'values_data': [NP if v is None else v for v in sigs], 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
+        for j, (nm, ref, cv, colr, dash) in enumerate(lines):
+            ch.add_series({'name': nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [NP if cv is None else cv] * (n + 1), 'line': {'color': colr, 'width': 1.5, 'dash_type': dash}, 'marker': {'type': 'none'},
+                           'data_labels': {'series_name': True, 'value': True, 'separator': ' ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
+        ch.show_blanks_as('gap'); ch.show_na_as_empty_cell()
+        self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax, plot_right=True); ws.insert_chart(anchor, ch); return ch
+    def ctrl_chart(self, ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, cl_ref, ucl_ref, lcl_ref, cl=None, ucl=None, lcl=None, **kw):
+        """Individuals or X-bar chart: values, UCL, centre line and LCL as separate lines, labelled at the right; red marks outside the limits."""
+        return self.limit_chart(ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, [('UCL', ucl_ref, ucl, GREY, 'dash'), ('Centre line', cl_ref, cl, GOLD, 'solid'), ('LCL', lcl_ref, lcl, GREY, 'dash')],
+                                hi=(ucl_ref, ucl), lo=(lcl_ref, lcl), **kw)
+    def sorted_bar(self, ws, anchor, title, sheet, name_col, val_col, r0, names, vals, name='Score', size=(620, 340), ymin=0, yfmt='0.00'):
+        """Bar chart sorted highest to lowest, from cells: the order follows the scores when a learner changes a weight."""
+        cs = self._calc(); c0 = self._cc; n = len(names); self._cc += 4; q = "'%s'!" % sheet
+        order = sorted(range(n), key=lambda i: -vals[i]); tie = [vals[i] + (r0 + i) * 1e-9 for i in range(n)]
+        cs.write(0, c0, 'Tie-broken score'); cs.write(0, c0 + 1, 'Rank'); cs.write(0, c0 + 2, 'Project'); cs.write(0, c0 + 3, name)
+        for i in range(n): cs.write_formula(1 + i, c0, '=%s$%s$%d+ROW()*1E-9' % (q, val_col, r0 + i), None, tie[i])
+        rk = sorted(range(n), key=lambda i: -tie[i])
+        for k in range(n):
+            i = rk[k]; cs.write(1 + k, c0 + 1, k + 1)
+            cs.write_formula(1 + k, c0 + 2, '=INDEX(%s$%s$%d:$%s$%d,MATCH(LARGE($%s$2:$%s$%d,%s%d),$%s$2:$%s$%d,0))' % (q, name_col, r0, name_col, r0 + n - 1, _col(c0), _col(c0), n + 1, _col(c0 + 1), k + 2, _col(c0), _col(c0), n + 1), None, names[i])
+            cs.write_formula(1 + k, c0 + 3, '=INDEX(%s$%s$%d:$%s$%d,MATCH(LARGE($%s$2:$%s$%d,%s%d),$%s$2:$%s$%d,0))' % (q, val_col, r0, val_col, r0 + n - 1, _col(c0), _col(c0), n + 1, _col(c0 + 1), k + 2, _col(c0), _col(c0), n + 1), None, vals[i])
+        ch = self.wb.add_chart({'type': 'bar'})
+        ch.add_series({'name': name, 'categories': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 2), _col(c0 + 2), n + 1), 'values': "='Calc'!$%s$2:$%s$%d" % (_col(c0 + 3), _col(c0 + 3), n + 1), 'fill': {'color': GOLD}, 'data_labels': {'value': True, 'num_format': yfmt, 'font': {'size': 9}}})
+        self._fmt_chart(ch, title, '', name, size, legend=None, ymin=ymin); ch.set_y_axis({'reverse': True, 'crossing': 'max'}); ch.set_x_axis({'name': name, 'name_font': {'size': 10}, 'min': ymin}); ws.insert_chart(anchor, ch); return ch
+    def col_chart(self, ws, anchor, title, sheet, cats, vals, name='Value', xt='', yt='', color=GOLD, size=(560, 300), kind='column', yfmt=None, labels=True, ymin=None, ymax=None):
+        ch = self.wb.add_chart({'type': kind}); s = {'name': name, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, vals), 'fill': {'color': color}}
+        if labels: s['data_labels'] = {'value': True, 'font': {'size': 9}}
+        ch.add_series(s); self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
+    def multi_chart(self, ws, anchor, title, sheet, cats, series, kind='column', subtype=None, xt='', yt='', size=(560, 300), yfmt=None, ymin=None, ymax=None):
+        """series: list of (name, values_range, color)."""
+        t = {'type': kind}
+        if subtype: t['subtype'] = subtype
+        ch = self.wb.add_chart(t)
+        for nm, rg, colr in series: ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, rg), 'fill': {'color': colr}, 'line': {'color': colr}})
+        self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
+    def scatter(self, ws, anchor, title, sheet, xr, yr, xt='', yt='', size=(560, 320), xmin=None, xmax=None, ymin=None, ymax=None, trend=True):
+        ch = self.wb.add_chart({'type': 'scatter'}); s = {'name': 'Observations', 'categories': "='%s'!%s" % (sheet, xr), 'values': "='%s'!%s" % (sheet, yr), 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': GOLD}, 'border': {'color': INKC}}}
+        if trend: s['trendline'] = {'type': 'linear', 'display_equation': True, 'display_r_squared': True, 'line': {'color': INKC, 'width': 1.5}}
+        ch.add_series(s); self._fmt_chart(ch, title, xt, yt, size, legend=None)
+        xa = {'name': xt, 'name_font': {'size': 10}}; ya = {'name': yt, 'name_font': {'size': 10}}
+        if xmin is not None: xa['min'] = xmin
+        if xmax is not None: xa['max'] = xmax
+        if ymin is not None: ya['min'] = ymin
+        if ymax is not None: ya['max'] = ymax
+        ch.set_x_axis(xa); ch.set_y_axis(ya); ws.insert_chart(anchor, ch); return ch
+    def line_chart(self, ws, anchor, title, sheet, cats, series, xt='', yt='', size=(620, 320), yfmt=None, ymin=None, ymax=None):
+        """series: (name, range, color, dashed, marker)."""
+        ch = self.wb.add_chart({'type': 'line'})
+        for nm, rg, colr, dashed, mk in series:
+            ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, rg), 'line': {'color': colr, 'width': 1.5, 'dash_type': 'dash' if dashed else 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
+        self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
+    def pareto(self, ws, anchor, title, sheet, cats, counts, cum, yt='Count', size=(620, 330)):
+        ch = self.wb.add_chart({'type': 'column'}); ch.add_series({'name': 'Count', 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, counts), 'fill': {'color': GOLD}})
+        ln = self.wb.add_chart({'type': 'line'}); ln.add_series({'name': 'Running total', 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, cum), 'y2_axis': True, 'line': {'color': INKC}, 'marker': {'type': 'circle'}})
+        ch.combine(ln); self._fmt_chart(ch, title, '', yt, size, legend='bottom'); ln.set_y2_axis({'min': 0, 'max': 1, 'num_format': '0%'}); ws.insert_chart(anchor, ch); return ch
+    # ------------------------------------------------------------------ exercise and solution
+    @staticmethod
+    def _rows(text, width):
+        """Rows of wrapped text, for setting a row height (merged cells and some viewers do not auto-fit)."""
+        t = str(text); return max(1, sum(max(1, -(-len(part) // max(1, int(width * 1.05)))) for part in t.split('\n')))
+    def solution(self, items, rec_solution=None, sol_title='Solution (open after you have tried)', name='Solution', first_col_width=58):
+        """items: (question, answer, how). Layout: Question | Answer | gap | How. Row heights are set so no text is cut off."""
+        so = self.sheet(name, sol_title, {'A:A': first_col_width, 'B:B': 30, 'C:C': 3, 'D:D': 66}, landscape=True)
+        so.write('A3', 'Question', self.H); so.write('B3', 'Answer', self.H); so.write('D3', 'How', self.H)
+        self.HOW = getattr(self, 'HOW', None) or self.wb.add_format({'border': 1, 'text_wrap': True, 'valign': 'top', 'indent': 1})
+        self.QW = getattr(self, 'QW', None) or self.wb.add_format({'border': 1, 'text_wrap': True, 'valign': 'top'})
+        self.SOLW = getattr(self, 'SOLW', None) or self.wb.add_format({'border': 1, 'bg_color': '#E4F0E1', 'text_wrap': True, 'valign': 'top', 'bold': True})
+        for i, (q, a, h) in enumerate(items):
+            r = 3 + i; so.write(r, 0, q, self.QW); so.write(r, 1, a, self.SOLW); so.write(r, 3, h, self.HOW)
+            so.set_row(r, 16 * max(self._rows(q, first_col_width), self._rows(a, 30), self._rows(h, 62)) + 4)
+        if rec_solution:
+            r = 4 + len(items); so.write(r, 0, 'Model recommendation', self.H); so.merge_range(r + 1, 0, r + 1, 3, rec_solution, self.QW); so.set_row(r + 1, 16 * self._rows(rec_solution, 150) + 8)
+        return so
+    def exercise(self, items, recommendation=None, rec_solution=None, title='Exercise: write your answers in the yellow cells', sol_title='Solution (open after you have tried)'):
+        """Simple exercise on the worked data: blank yellow cells and a Solution tab. Prefer a new data set on the Exercise tab (see ydeep8_files)."""
+        ex = self.sheet('Exercise', title, {'A:A': 72, 'B:B': 28}, landscape=False); ex.write_row('A3', ['Question', 'Your answer'], self.H)
+        for i, (q, a, h) in enumerate(items): ex.write(3 + i, 0, q, self.W); ex.write(3 + i, 1, '', self.IN)
+        r = 4 + len(items)
+        if recommendation: ex.write(r, 0, recommendation, self.W); ex.merge_range(r + 1, 0, r + 7, 1, '', self.IN)
+        return self.solution(items, rec_solution, sol_title)
+    def close(self): self.wb.close()

@@ -21,6 +21,17 @@ def _axes(x0, y0, x1, y1, xlabel='', ylabel=''):
     if ylabel: s += '<text transform="translate(14,%d) rotate(-90)" fill="%s" font-size="12" text-anchor="middle">%s</text>' % ((y0 + y1) // 2, MUTED, E(ylabel))
     return s
 
+def side_labels(x, items, y0, y1, size=12, gap=14):
+    """Labels in a right-hand margin, level with their lines. items: (y, text, fill). Close labels are pushed apart so they never overlap."""
+    its = sorted([[y, t, f] for y, t, f in items], key=lambda a: a[0]); pos = [a[0] + size * 0.35 for a in its]
+    for i in range(1, len(pos)):
+        if pos[i] - pos[i - 1] < gap: pos[i] = pos[i - 1] + gap
+    over = pos[-1] - (y1 + 4) if pos else 0
+    if over > 0: pos = [p - over for p in pos]
+    for i in range(len(pos) - 2, -1, -1):
+        if pos[i + 1] - pos[i] < gap: pos[i] = pos[i + 1] - gap
+    return ''.join('<text x="%d" y="%.1f" fill="%s" font-size="%d">%s</text>' % (x, pos[i], a[2], size, E(a[1])) for i, a in enumerate(its))
+
 def _lines(t, width, maxlines=3):
     words = t.split(); out = []; cur = ''
     for w in words:
@@ -76,7 +87,7 @@ def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None):
     return _wrap(s, title, caption)
 
 def runchart(title, ys, caption, xlabel='Day', ylabel='Value', median=None, mark=None):
-    x0, y0, x1, y1 = 56, 20, 520, 230; n = len(ys); yl, yh = min(ys) * .9, max(ys) * 1.08
+    x0, y0, x1, y1 = 56, 20, 452, 230; n = len(ys); yl, yh = min(ys) * .9, max(ys) * 1.08
     px = lambda i: x0 + 10 + i * (x1 - x0 - 20) / (n - 1); py = lambda v: y1 - (v - yl) / (yh - yl) * (y1 - y0 - 10)
     s = _axes(x0, y0, x1, y1, xlabel, ylabel)
     s += '<polyline fill="none" stroke="%s" stroke-width="1.5" points="%s"/>' % (INK, ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(ys)))
@@ -85,7 +96,7 @@ def runchart(title, ys, caption, xlabel='Day', ylabel='Value', median=None, mark
         s += '<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>' % (px(i), py(v), 5 if hot else 3.5, ACC if hot else INK)
         if (i + 1) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, MUTED, i + 1)
     if median is not None:
-        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="5 4"/><text x="%d" y="%.1f" fill="%s" font-size="12">median %.1f</text>' % (x0, py(median), x1, py(median), MUTED, x1 - 70, py(median) - 5, MUTED, median)
+        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-dasharray="5 4"/>' % (x0, py(median), x1, py(median), MUTED) + side_labels(x1 + 8, [(py(median), 'median %.1f' % median, INK)], y0, y1)
     return _wrap(s, title, caption)
 
 def fishbone(title, effect, bones, caption):

@@ -40,11 +40,12 @@ UCL = MEAN + 2.66 * MRBAR; LCL = MEAN - 2.66 * MRBAR
 OUT = [i + 1 for i, v in enumerate(CT) if v > UCL or v < LCL]
 assert OUT == [15], OUT
 def ctrl_svg():
-    x0, y0, x1, y1 = 56, 20, 520, 230; n = 20; yl, yh = 22.0, 40.0
+    x0, y0, x1, y1 = 56, 20, 452, 230; n = 20; yl, yh = 22.0, 40.0
     px = lambda i: x0 + 10 + i * (x1 - x0 - 20) / (n - 1); py = lambda v: y1 - (v - yl) / (yh - yl) * (y1 - y0 - 10)
     s = figs._axes(x0, y0, x1, y1, 'Changeover number', 'Minutes')
-    for v, lab, dash in ((UCL, 'UCL %.1f' % UCL, '5 4'), (MEAN, 'mean %.1f' % MEAN, ''), (LCL, 'LCL %.1f' % LCL, '5 4')):
-        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" %s/><text x="%d" y="%.1f" fill="%s" font-size="12" text-anchor="end">%s</text>' % (x0, py(v), x1, py(v), figs.MUTED, ('stroke-dasharray="%s"' % dash) if dash else '', x1 - 4, py(v) - 5, figs.INK, lab)
+    for v, dash in ((UCL, '5 4'), (MEAN, ''), (LCL, '5 4')):
+        s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" %s/>' % (x0, py(v), x1, py(v), figs.MUTED, ('stroke-dasharray="%s"' % dash) if dash else '')
+    s += figs.side_labels(x1 + 8, [(py(UCL), 'UCL %.1f' % UCL, figs.INK), (py(MEAN), 'mean %.1f' % MEAN, figs.INK), (py(LCL), 'LCL %.1f' % LCL, figs.INK)], y0, y1)
     s += '<polyline fill="none" stroke="%s" stroke-width="1.5" points="%s"/>' % (figs.INK, ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(CT)))
     for i, v in enumerate(CT): s += '<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>' % (px(i), py(v), 6 if (i + 1) in OUT else 3.5, '#E5604D' if (i + 1) in OUT else figs.INK)
     for i in (0, 4, 9, 14, 19): s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, figs.MUTED, i + 1)

@@ -231,6 +231,11 @@ def build_overview(b):
         main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%sgreen-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
         main = main.replace('The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', 'The capstone project runs from Define to Control, and the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.')
         main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%sgreen-belt/start-here/">Start here</a>, <a href="%sgreen-belt/project/">project</a>, <a href="%sgreen-belt/facilitator-guide/">facilitator guide</a>, <a href="%sgreen-belt/reference/">formulas and glossary</a>, <a href="%sgreen-belt/manual/">printable manual</a>, <a href="%sgreen-belt/workbook/">printable workbook</a>, and the <a href="%sgreen-belt/data/late-shipments.csv" download>simulated late-shipments data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 7))
+    if b['id'] == 'black':
+        main = main.replace('An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.', 'There is no prior-knowledge test for this belt. The <a href="%sblack-belt/start-here/">Start here</a> page has the study plan.' % BASE)
+        main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%sblack-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
+        main = main.replace('The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', 'The capstone project runs from Define to Control, and the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.')
+        main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%sblack-belt/start-here/">Start here</a>, <a href="%sblack-belt/project/">project</a>, <a href="%sblack-belt/facilitator-guide/">facilitator guide</a>, <a href="%sblack-belt/reference/">formulas and glossary</a>, <a href="%sblack-belt/manual/">printable manual</a>, <a href="%sblack-belt/workbook/">printable workbook</a>, and the <a href="%sblack-belt/data/late-shipments.csv" download>simulated late-shipments data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 7))
     d = os.path.join(OUT, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Six Sigma Sensei' % b['name'], '%s: %s' % (b['name'], b['role']), mb['url'], 'ss', main, 'overview:' + b['id']))
 
@@ -563,4 +568,29 @@ def build_green_extras():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Green Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'green-extra:' + slug))
     GX.write_csv(os.path.join(OUT, 'green-belt', 'data', 'late-shipments.csv'))
 if live('green'): build_green_extras()
+import black_extras as BX
+def build_black_extras():
+    mb = mbelt('black'); b = belt('black'); gbase = BASE + 'black-belt/'
+    parts = []
+    for dom in mb['domains']:
+        ls = [l for sec in dom['sections'] for l in sec['lessons']]
+        parts.append(('%s. %s' % (dom['roman'], dom['name']), ls))
+    gl = {}
+    for les in black_course.ALL:
+        for a, d in les['terms']: gl.setdefault(a, d)
+    keyed = [(l['title'], l.get('checked', '')) for l in black_course.ALL if l.get('checked')]
+    def bcontent(lid):
+        c = black_course.content(lid)
+        return dict(learn=c['learn'], example=c['example'], write_prompt=c['write'][0], assign=c['assign'], review=c['review'])
+    mparts = [(n, [l for l in ls if black_course.content(l['id'])]) for n, ls in parts]
+    mparts = [(n, ls) for n, ls in mparts if ls]
+    pages = [('start-here', BX.start_here(parts), 'Study plan and how long the Black Belt course takes.'), ('project', BX.project({}), 'The Black Belt project from Define to Control, with a rubric, a model submission and a borderline one with feedback.'), ('facilitator-guide', BX.facilitator(parts, keyed), 'Timing, debrief questions, misconceptions and the computed answers for the Black Belt course.'), ('reference', BX.reference(gl), 'Formulas, a test chooser and the glossary for the Black Belt course.'), ('manual', YX.manual(mparts, bcontent), 'All Black Belt lessons in one printable page.'), ('workbook', YX.workbook(mparts, bcontent), 'Printable workbook with write-up prompts and workplace assignments for the Black Belt lessons.')]
+    for slug, (title, body), desc in pages:
+        main = '<header class="pk-page"><div class="wrap" style="--bc:%s">%s<p class="eyebrow">Black Belt</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p></div></header><div class="wrap ss-prose" style="--bc:%s;padding-bottom:40px"><p class="ss-note">%s</p>%s<p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div>' % (
+            b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), ('Black Belt', mb['url']), (title, None)]), E(title), E(desc), b['colour'], BX.NOTICE_MIN, body, NOTICE)
+        d = os.path.join(OUT, 'black-belt', slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Black Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'black-extra:' + slug))
+    BX.write_csv(os.path.join(OUT, 'black-belt', 'data', 'seal-strength.csv'))
+if live('black'): build_black_extras()
+
 print('built', OUT)
