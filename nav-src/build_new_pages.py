@@ -82,6 +82,7 @@ ABOUT = """<section class="pg"><div class="wrap">
 <p class="bio">These principles shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution, operational performance and organizational improvement.</p>
 <!-- UNPUBLISHED: professional headshot. Add a real photograph here when Praise supplies one (alt text: "Praise Koobee"). -->
 
+<p><a href="/praise-koobee-executive-profile.pdf" download>Download executive profile (PDF, 2 pages)</a></p>
 <h2 id="impact">Leadership &amp; Enterprise Impact</h2>
 <table class="as-levels" aria-labelledby="impact">
 <thead><tr><th scope="col">Area</th><th scope="col">Leadership scope</th></tr></thead>

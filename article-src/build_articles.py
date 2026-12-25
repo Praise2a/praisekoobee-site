@@ -25,6 +25,7 @@ fel = importlib.util.module_from_spec(spec5); spec5.loader.exec_module(fel)
 spec6 = importlib.util.spec_from_file_location('capex', os.path.join(HERE, 'article_capex_deliverables.py'))
 capex = importlib.util.module_from_spec(spec6); spec6.loader.exec_module(capex)
 ARTICLES = [slip.ARTICLE, plist.ARTICLE, bcase.ARTICLE, oeew.ARTICLE, fel.ARTICLE, capex.ARTICLE]
+ARTICLES[:0] = __import__("runpy").run_path(os.path.join(HERE, "executive.py"))["ESSAYS"]
 # An article with draft=True is built as a noindex draft with a banner, and is left out of the index and sitemap.
 # Remove draft (or set False) to publish it.
 
