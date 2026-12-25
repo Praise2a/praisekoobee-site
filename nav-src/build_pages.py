@@ -37,9 +37,9 @@ FW = {
              'The loudest breakdown beating the most expensive one.',
              'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site.',
              '/frameworks/dift-index/', 'DIFT Index'),
-    'scale': ('SCALE', 'Strategy execution',
+    'scale': ('SCALE', 'Strategy deployment',
               'One yield target for many products, so the hard ones look like failures and the easy ones like wins.',
-              'Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. Leadership picks how far above the median the target sits according to what it will commit to.',
+              'Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. Acts at G4 to G5, where results are tracked and sustained. Leadership picks how far above the median the target sits according to what it will commit to.',
               '/frameworks/scale/', 'SCALE'),
     'funnel': ('The Asymmetric Funnel, applied in the G-Framework', 'Applied in the G-Framework',
                'Strategy, deployment and execution that do not connect.',
@@ -60,7 +60,7 @@ FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
     'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
     'dift': ('-1,-0.06', 0, 'G0 to G2: DIFT shows why a project is needed'),
     'funnel': ('all', 1, 'The whole funnel and every gate'),
-    'scale': ('none', 0, 'Target setting for batch plants: used alongside the funnel, so no single gate is lit'),
+    'scale': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
     'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
 }
 
@@ -90,8 +90,8 @@ def method_map(extra_class=''):
   <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
   <div class="pk-cols">
     <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}{fw_btn('petrol')}</div>
-    <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
-    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}{fw_btn('scale')}</div>
+    <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}{fw_btn('scale')}</div>
+    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}</div>
   </div>
   <div class="pk-spine">
     {fw_btn('funnel', 'How the other seven connect')}
@@ -250,7 +250,7 @@ HOME_MAIN = '''<main id="view-home">
       <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. I bring together engineering, business strategy, continuous improvement and organizational change to help organizations translate strategic priorities into measurable and sustainable business outcomes.</p>
       <p class="bio">My leadership experience includes overseeing strategy execution and continuous improvement across eight mills for a Canadian steel and tubular manufacturer in Western Canada. I built and led a team of five responsible for managing a portfolio of more than 1,200 improvement projects that delivered over $20 million in realized savings, as reported by Finance. I presented portfolio performance and results to executive leadership weekly.</p>
       <p class="bio">My approach is rooted in systems thinking, evidence-based decision-making and the practical realities of industrial operations. I believe sustainable improvement requires clear strategic direction, disciplined execution and the development of people and organizational capabilities.</p>
-      <p class="bio">These principles shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of seven original frameworks designed to address recurring challenges in strategy execution, operational performance and organizational improvement.</p>
+      <p class="bio">These principles shaped the development of the <a href="/frameworks/">Koobee Method</a>, an integrated system of eight original frameworks designed to address recurring challenges in strategy execution, operational performance and organizational improvement.</p>
       <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span><span class="pk-ln">Heavy Manufacturing</span><span class="pk-ln">Transportation &amp; Logistics</span><span class="pk-ln">Energy</span></span></li>

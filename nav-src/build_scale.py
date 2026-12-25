@@ -63,9 +63,9 @@ ART = '''<article class="page" id="view-scale">
         <p>The plant target moved by more than two points because the mix changed, not because anyone ran better or worse. Under a fixed 94 percent target, the second month would have looked like a failure.</p>
         <div class="pull">Compare each batch with what its own product should yield, not with what the plant yields on average.</div>
 
-        <h2>Using it with the other frameworks</h2>
-        <p>SCALE sets the target. It does not decide which improvement projects to run to reach it. The gap between actual and expected output, by mix and in tons, shows where the largest losses sit, and that list can feed project selection in the <a href="/frameworks/g-framework/">G-Framework</a>. Measures built on the target follow the checks in <a href="/frameworks/post-at-lab/">POST AT LAB</a>, and the Evaluate stage depends on the same discipline in how a target is reported.</p>
-        <!-- PLACEMENT TO CONFIRM WITH PRAISE: where SCALE sits in the G-Framework (suggested: execution and performance review after launch of a mix target). Not stated as fact on the page. -->
+        <h2>Where it sits in the G-Framework</h2>
+        <p>SCALE acts at G4 and G5, the widening side of the <a href="/frameworks/g-framework/">G-Framework</a>. At G4, once the line owns the process, the target is applied through expected output and tracked against the original baseline. At G5, the monthly and annual review keeps the measure live, and the step is raised only when the commitments behind it were delivered. That is Reinforcement in practice: the target keeps asking for the new level of performance after the project team has moved on.</p>
+        <p>SCALE sets the target. It does not decide which improvement projects to run to reach it. The gap between actual and expected output, by mix and in tons, shows where the largest losses sit, and that list can feed project selection at the front of the funnel. Measures built on the target follow the checks in <a href="/frameworks/post-at-lab/">POST AT LAB</a>.</p>
 
         <h2>Where it breaks</h2>
         <p><strong>It is read as a statement of capability.</strong> A target one step above the median is a commitment to improve. With an unchanged process, fewer than half of the batches will meet it, and that is intended. Read results by mix and by month, through control charts, not as pass or fail on a single batch.</p>
@@ -81,6 +81,7 @@ ART = '''<article class="page" id="view-scale">
           <dt>Gates</dt><dd>One at each stage</dd>
           <dt>Applies to</dt><dd>Batch manufacturing with several product mixes on shared equipment</dd>
           <dt>Needs</dt><dd>Batch records and a spreadsheet</dd>
+          <dt>Acts at</dt><dd>G4 to G5, transfer and tracking, then sustainment</dd>
           <dt>Related</dt><dd><a href="/frameworks/g-framework/">The G-Framework</a><br><a href="/frameworks/post-at-lab/">POST AT LAB</a><br><a href="/frameworks/dift-index/">DIFT Index</a></dd>
           <dt></dt><dd><a href="/#brief">Get the brief &rarr;</a></dd>
         </dl>
