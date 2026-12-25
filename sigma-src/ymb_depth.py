@@ -3,7 +3,10 @@ import itertools, math
 import numpy as np
 from scipy import stats as ss
 from yc_base import h, p, ul as _ul, tbl, SIM
-rule = lambda *items: _ul(*items, head=('Rule', 'What to do'))
+def rule(*items):
+    """Decision rules: each rule is one complete sentence (bold lead, then the reason), numbered, so no sentence is split across columns."""
+    from yc_base import E
+    return '<table class="ss-deftab ss-rules"><thead><tr><th scope="col">No.</th><th scope="col">Rule</th></tr></thead><tbody>%s</tbody></table>' % ''.join('<tr><th scope="row">%d</th><td>%s</td></tr>' % (n, i) for n, i in enumerate(items, 1))
 DEPTH = {}
 _pv = lambda v: 'p < 0.001' if v < 0.001 else 'p = %.3f' % v
 f1 = lambda v: '%.1f' % v

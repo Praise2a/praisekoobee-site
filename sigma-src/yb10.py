@@ -9,7 +9,7 @@ from ygcc import cc_svg
 LESSONS = []
 def add(**k): LESSONS.append(k)
 def Q(q, opts, key, fb): return (q, opts, key, fb)
-TPL = '<div class="ss-callout"><h3>Template for your own data</h3><p><a href="/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx?v=20261225-2" download>Control chart template (Excel)</a>: each chart tab has switches for the eight tests in cells J4 to Q4, a column that lists the rule numbers a point breaks, and the tab "All 8 rules" holds the scenario below. Example data are simulated.</p></div>'
+TPL = '<div class="ss-callout"><h3>Template for your own data</h3><p><a href="/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx?v=20261225-3" download>Control chart template (Excel)</a>: each chart tab has switches for the eight tests in cells J4 to Q4, a column that lists the rule numbers a point breaks, and the tab "All 8 rules" holds the scenario below. Example data are simulated.</p></div>'
 def guided(*items):
     out = '<ol class="ss-guided">'
     for t, hints in items: out += '<li><b>%s</b>%s</li>' % (t, ''.join('<details><summary>Hint%s</summary><p>%s</p></details>' % ((' %d' % (i + 1)) if len(hints) > 1 else '', x) for i, x in enumerate(hints)))

@@ -528,9 +528,10 @@ def build_yellow_extras():
         ybd7_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'control'))
         import ybd8_files
         ybd8_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'design'))
-        import ybx_gap1, ybx_gap2
+        import ybx_gap1, ybx_gap2, ybx_gap3
         ybx_gap1.write(os.path.join(OUT, 'black-belt', 'downloads', 'organize'))
         ybx_gap2.write(os.path.join(OUT, 'black-belt', 'downloads', 'tools'))
+        ybx_gap3.write(os.path.join(OUT, 'black-belt', 'downloads', 'methods'))
     if live('master'):
         import mbx_plan, mbx_deploy, mbx_portfolio, mbx_training, mbx_coaching, mbx_analytics
         for _mod, _nm in ((mbx_plan, 'plan'), (mbx_deploy, 'deploy'), (mbx_portfolio, 'portfolio'), (mbx_training, 'training'), (mbx_coaching, 'coaching'), (mbx_analytics, 'analytics')):

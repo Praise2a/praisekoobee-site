@@ -1,6 +1,6 @@
 """XY figure for the Master lessons: points and/or lines, labelled axes with round tick values, series names in the right margin. Same dark-panel colours as figs.py."""
 import math
-from html import escape as E
+from esc import escape as E
 import figs
 from figs import INK, MUTED, ACC, LINE, _wrap, _axes, side_labels
 BLUE, RED, GREEN = '#7FB2E5', '#E8706A', '#7FC08C'

@@ -12,7 +12,7 @@ import figs
 LESSONS = []
 def add(**k): LESSONS.append(k)
 def Q(q, opts, key, fb): return (q, opts, key, fb)
-TPL = '<div class="ss-callout"><h3>Template for your own data</h3><p><a href="/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx?v=20261225-2" download>Control chart template (Excel)</a>: ten tabs, one for each chart in this part. Type over the yellow cells and the limits, signals and chart update. The example rows are the data in this lesson.</p></div>'
+TPL = '<div class="ss-callout"><h3>Template for your own data</h3><p><a href="/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx?v=20261225-3" download>Control chart template (Excel)</a>: ten tabs, one for each chart in this part. Type over the yellow cells and the limits, signals and chart update. The example rows are the data in this lesson.</p></div>'
 def guided(*items):
     out = '<ol class="ss-guided">'
     for t, hints in items: out += '<li><b>%s</b>%s</li>' % (t, ''.join('<details><summary>Hint%s</summary><p>%s</p></details>' % ((' %d' % (i + 1)) if len(hints) > 1 else '', x) for i, x in enumerate(hints)))

@@ -3,7 +3,7 @@ A lesson is a dict (see render()). All figures are invented (fictional manufactu
 asked for, the expected answer is computed in code from the same data the page shows."""
 import html, math, re
 import lessons2 as L2
-E = html.escape
+from esc import escape as E
 SIM = 'Simulated data from the fictional manufacturer Prairie Works.'
 
 def tbl(caption, head, rows, rowhead=True):

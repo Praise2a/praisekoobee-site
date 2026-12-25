@@ -1,7 +1,7 @@
 """Small SVG figure helpers for lessons. Original drawings, no outside assets. Every figure comes with a text description
 (figcaption) so it can be read without seeing the picture. Colours use CSS variables so both themes work."""
 import math, re
-from html import escape as E
+from esc import escape as E
 
 W, H = 560, 300
 # Figure panels are dark in both themes, so the drawing uses fixed light colours (never the page theme variables).
@@ -85,7 +85,7 @@ def pareto(title, cats, vals, caption, ylabel='Count'):
     s += '<text x="%d" y="%d" fill="%s" font-size="11.5">Bars and line share one scale: the top is the total (100%%)</text>' % (x0 + 6, y0 - 8, MUTED)
     return _wrap(s, title, caption, h=max(H, y1 + 17 + lh + 6))
 
-def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None, ylabel='Number of readings'):
+def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None, ylabel='Number of readings', unit=1, label_min=0):
     x0, y0, x1, y1 = 56, 24, 520, 230; n = len(counts); bw = (x1 - x0) / n; ymax = max(counts) * 1.15
     s = _axes(x0, y0, x1, y1, xlabel, ylabel); lo, hi = edges[0], edges[-1]
     for lim, lab in ((lsl, 'LSL'), (usl, 'USL')):   # limit lines first, so bars and their counts are drawn over them
@@ -95,20 +95,20 @@ def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None, ylab
     for i, c in enumerate(counts):
         hh = (y1 - y0) * c / ymax
         s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity=".85" stroke="var(--bg,#fff)"/>' % (x0 + i * bw, y1 - hh, bw, hh, ACC)
-        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="middle" stroke="%s" stroke-width="3.5" paint-order="stroke">%d</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, PANEL, c)
+        if c >= label_min * max(counts): s += '<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="middle" stroke="%s" stroke-width="3.5" paint-order="stroke">%s</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, PANEL, ('%d' % c) if unit == 1 else ('%g' % round(c / unit, 1)))
     for i, e in enumerate(edges):
         s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (x0 + i * bw, y1 + 14, MUTED, e)
     return _wrap(s, title, caption)
 
-def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None):
+def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None, tickfmt='%g'):
     x0, y0, x1, y1 = 60, 20, 520, 230; xl, xh = min(xs), max(xs); yl, yh = min(ys), max(ys)
     px = lambda v: x0 + (v - xl) / (xh - xl) * (x1 - x0 - 20) + 10; py = lambda v: y1 - (v - yl) / (yh - yl) * (y1 - y0 - 20) - 10
     s = _axes(x0, y0, x1, y1, xlabel, ylabel)
     for xv, yv in zip(xs, ys): s += '<circle cx="%.1f" cy="%.1f" r="4" fill="%s" opacity=".85"/>' % (px(xv), py(yv), ACC)
     if fit:
         a, b = fit; s += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2"/>' % (px(xl), py(a + b * xl), px(xh), py(a + b * xh), INK)
-    for v in (xl, xh): s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (px(v), y1 + 14, MUTED, v)
-    for v in (yl, yh): s += '<text x="%d" y="%.1f" fill="%s" font-size="11.5" text-anchor="end">%g</text>' % (x0 - 4, py(v) + 3, MUTED, v)
+    for v in (xl, xh): s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%s</text>' % (px(v), y1 + 14, MUTED, tickfmt % v)
+    for v in (yl, yh): s += '<text x="%d" y="%.1f" fill="%s" font-size="11.5" text-anchor="end">%s</text>' % (x0 - 4, py(v) + 3, MUTED, tickfmt % v)
     return _wrap(s, title, caption)
 
 def runchart(title, ys, caption, xlabel='Day', ylabel='Value', median=None, mark=None):

@@ -7,7 +7,7 @@ import numpy as np
 import xlsxwriter
 import cclib as C
 
-TPL_VER = '20261225-2'   # bumped at every publish: shown on How to use and added to download links as ?v=
+TPL_VER = '20261225-3'   # bumped at every publish: shown on How to use and added to download links as ?v=
 LIMC = '#E02020'   # Minitab scheme: dark red limits
 BLUEC = '#1F5FD0'; GREENC = '#2E8B3E'; FAILC = '#D62828'   # blue data, green centre line, red squares for failing points   # control limit colour (not the data black, centre line gold or signal red)
 ROW0, NROWS = 28, 40          # first data row (1-based) and number of rows the formulas and charts cover
@@ -333,7 +333,7 @@ NEL_TEXT = {
 def nelson_tab(bk):
     F, ws, wb = bk.F, bk.nel, bk.wb
     ws.set_landscape(); ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2)
-    ws.set_column('A:A', 6); ws.set_column('B:B', 30); ws.set_column('C:C', 58); ws.set_column('D:D', 50); ws.set_column('E:E', 26); ws.set_column('G:G', 15); ws.set_column('H:AK', 7)
+    ws.set_column('A:A', 6); ws.set_column('B:B', 30); ws.set_column('C:C', 68); ws.set_column('D:D', 50); ws.set_column('E:E', 26); ws.set_column('G:G', 15); ws.set_column('H:AK', 7)
     ws.write('A1', 'The eight tests for special causes (Nelson rules)', F['t'])
     ws.merge_range('A2:E2', 'Each picture is the control chart of one process in sigma units: centre line at 0, 1 and 2 sigma lines in grey, the limits at +3 and -3 in red. The red square is the point that completes the pattern. Rules 1 to 4 can be used on every Shewhart-type chart (X-bar, R, S, individuals, moving range, p, np, c, u, short-run). On the EWMA and CUSUM charts no run rules apply: only a point beyond the chart\'s own limits is a signal. Rules 5 to 8 need sigma zones and are for the X-bar, individuals and short-run charts. Switch the rules on or off in row 4 of each chart tab. Switching on all eight raises the false alarm rate, so keep to the rules your process needs. The All 8 rules tab shows each rule in one simulated process.', F['n']); ws.set_row(1, 56)
     for j, h in enumerate(['Rule', 'Test', 'Picture', 'Usual causes', 'Applies to']): ws.write(3, j, h, F['h'])
