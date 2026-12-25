@@ -102,9 +102,6 @@ ABOUT = """<section class="pg"><div class="wrap">
 <p>The portfolio ran on process rather than attention: every project had a business case before it started, moved forward only at a gate, and was capped by the work-in-progress limit. The <a href="/frameworks/g-framework/">G-Framework</a> and its Asymmetric Funnel are in production across those mills, and <a href="/frameworks/profit/">PROFIT</a> has been applied in all of them. The <a href="/frameworks/dift-index/">DIFT Index</a> was validated on three weld lines; the worked example on its page uses synthetic data.</p>
 <p>The figures above are employment results, not separate client engagements, and no employer or site is named. I have not attributed the savings or project counts to any single framework. For a worked example of how the method behaves, with invented figures that are labelled as such, see <a href="/learning-hub/case-studies/operational-readiness/">Getting a new site ready to operate, gate by gate</a>.</p>
 
-<h2 id="industries">Industry experience</h2>
-<ul class="pg-list"><li>Steel and tubular manufacturing: melt shop, casting, rolling mill, scrap processing and shipping operations</li><li>Supply chain</li><li>Energy</li></ul>
-
 <h2 id="credentials">Credentials</h2>
 <p>Held credentials, with ASQ shown in front of the ASQ certifications. An ASQ Master Black Belt portfolio is in progress.</p>
 CREDS_HTML
@@ -340,7 +337,7 @@ CASES = [
 ]
 case_root = '/leadership-case-studies/'
 case_title = 'Leadership Case Studies'
-intro = 'Three decisions from my work in Canadian steel and tubular manufacturing, from setting mill targets to developing the people who carry out the work.'
+intro = 'Three decisions from my work in manufacturing, from setting mill targets to developing the people who carry out the work.'
 def case_card(i):
     slug, topic, title, summary, _ = CASES[i]
     return f'<a class="pg-card" href="{case_root}{slug}/"><span class="eyebrow">0{i+1} / {topic}</span><b>{title}</b><small>{summary}</small></a>'
