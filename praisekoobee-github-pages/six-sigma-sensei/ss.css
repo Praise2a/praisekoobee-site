@@ -332,7 +332,7 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 .lsx-method h3{font-family:var(--body);font-size:.95rem;font-weight:600;margin:0 0 6px}
 .lsx-method p{font-size:.88rem;color:var(--muted);margin:0}
 .ssx-notice{padding:8px 0 64px;margin:0;font-size:.88rem;color:var(--t3);max-width:78ch}
-@media (max-width:900px){.lsx-hero{grid-template-columns:1fr;gap:28px}.lsx-count{margin-left:0;order:3;width:100%}}
-@media (max-width:720px){body .lsx-grid.ssx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}.ssx-bar #ss-compare-toggle{margin-left:auto}}
+@media (max-width:900px){.lsx-hero{grid-template-columns:1fr;gap:28px}.lsx-count{margin-left:0;order:3;width:100%}.ssx-bar #ss-compare-toggle{margin-left:auto}}
+@media (max-width:720px){body .lsx-grid.ssx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.lsx-card,.ssx-bar-fill{transition:none}.lsx-card:hover{transform:none}}
 .ssx .ss-comp{margin:0 0 30px}
