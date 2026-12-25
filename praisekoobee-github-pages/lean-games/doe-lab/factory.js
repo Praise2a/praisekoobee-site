@@ -97,10 +97,10 @@ export function createFactory(container,onPick){
    if(flat&&!dirty&&!active&&focusID==='coil')return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
    const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
-   if(state.running&&!state.unsafe)travel+=dt*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
+   if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
    dirty=false;
    if(pending){
-     const a=Math.max(0,Math.min(1,(at-pending.at)/650)),p=a*a*(3-2*a);
+     const a=Math.max(0,Math.min(1,(at-pending.at)*(state.rate||1)/550)),p=a*a*(3-2*a);
      camera.position.lerpVectors(pending.from,pending.eye,p);
      // Rise over guards and cabinets while moving between remote stations.
      camera.position.y+=4*p*(1-p)*Math.min(2.5,pending.from.distanceTo(pending.eye)*.18);
@@ -267,6 +267,14 @@ function makeFlat(canvas,camera,refresh) {
      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx+.001,yy);ctx.stroke()
    }
    ctx.restore()
+   if(state.inspect&&(id==='lab'||id==='inspection')){
+     const u=Math.min(1,(performance.now()-state.inspect)*(state.rate||1)/1500)
+     const point=id==='lab'?[24.63,1.4+.4*u,-3.48]:[23+1.9*u,1.46,.22]
+     const [sx,sy]=project(...point)
+     const r=Math.abs(project(point[0],point[1]+.14,point[2])[1]-sy)
+     glow(sx,sy,r*2,'#63ffe1')
+     line(sx-r,sy,sx+r,sy,'#96fff0',3)
+   }
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;

@@ -522,6 +522,10 @@ export function makeMill(scene,renderer,small) {
  cyl(25.088,Y,0,.198,.017,'x',dark,mat);
  panel(23.5,1.27,'inspection','10   GAUGE');
  // Blending station with pigment hopper and weighed samples. Lab has a two-column test press.
+ const sample=dynamic(tube,metal.clone(),24.632,1.622,-3.57,.054,.556,.054)
+ const scan=dynamic(cube,new T.MeshBasicMaterial({color:0x45ffcf}),0,0,0,1,1,1)
+ const mixer=dynamic(cube,paint.clone(),18.574,1.647,-3.57,.296,.043,.051)
+ mixer.material.color.setHex(0xf2ad38)
  for(let [x,id,tag] of [[18.35,'bench','11   BLENDING / g'],[25.03,'lab','12   TEST LAB']]){
    const z=-3.57;
    ground(x,z,4,2);
@@ -540,7 +544,7 @@ export function makeMill(scene,renderer,small) {
        cyl(x-.396+j*.369,1.622,z,.047,.906,'y',chrome);
        cyl(x-.398,1.622+j*.331,z,.171,.182,'y',grey);
      }
-     cyl(x-.398,1.622,z,.054,.556,'y',chrome);
+
      for(let j=0;j<3;j++)cyl(x-1.288,1.081+j*.059,z,.031,.447,'x',steel);
    }else{
      const pigments=[0x1499b7,0xe89723,0xb23e2a];
@@ -639,6 +643,18 @@ export function makeMill(scene,renderer,small) {
    })
    crew.count=index;crew.instanceMatrix.needsUpdate=true;crew.instanceColor.needsUpdate=true
    const v=state.values||{},run=state.running&&!state.unsafe,shock=run&&state.reject;
+   mixer.rotation.y=travel*4
+   const u=state.inspect?Math.min(1,(performance.now()-state.inspect)*(state.rate||1)/1500):1
+   const lab=state.station==='lab'
+   scan.visible=!!state.inspect&&(lab||state.station==='inspection')
+   sample.position.x=24.632-(lab ? .91 : 0)*Math.max(0,1-u*3)
+   if(lab){
+     scan.position.set(24.632,1.43+.38*Math.max(0,(u-.33)/.67),-3.505)
+     scan.scale.set(.24,.018,.02)
+   }else{
+     scan.position.set(23.45+.96*u,Y,.232)
+     scan.scale.set(.028,.36,.018)
+   }
    streams.visible=run;
    if(run){
      const flow=v.flow||35,pressure=v.pressure||3;
@@ -698,11 +714,11 @@ export function makeMill(scene,renderer,small) {
 // One arrival per shift. Each role has a separate reach, review and rest pose.
 export function stationTeam(t,state,draw){
  const {stations={},station,change}=state
- const elapsed=change?(performance.now()-change.start)/1000:99
+ const elapsed=change?(performance.now()-change.start)*(state.rate||1)/1000:99
  const ramp=v=>Math.max(0,Math.min(1,v))
  const reach=ramp((elapsed-.45)*2)*ramp((2.6-elapsed)*2)
  const posts=Object.entries(stations)
- const seconds=(performance.now()-state.crossing)/1000
+ const seconds=(performance.now()-state.crossing)*(state.rate||1)/1000
  if(state.running&&state.crossing!=null&&seconds>=0&&seconds<3.9){
    // Two separate pedestrian lanes, with a single crossing during the weld.
    posts.push(['east',[2.45+1.36*(seconds-1.65),3.02]],['west',[2.45-1.36*(seconds-1.65),3.92]])

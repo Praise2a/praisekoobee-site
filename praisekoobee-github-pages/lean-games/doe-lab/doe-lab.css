@@ -175,3 +175,9 @@
 .doe .teamNote{width:100%;font-size:13px;color:var(--muted);padding:5px 0 1px}
 .doe #instrument:has(progress){bottom:auto;top:56px}.doe #instrument>div:has(progress){padding:5px 9px;font-size:11px}.doe #instrument progress{display:block;margin-top:3px;height:5px}
 .doe .runControl{border-bottom:1px solid var(--line);padding:10px 0}.doe .runControl .row{margin-top:6px;gap:5px}.doe .runControl button{flex:auto;min-height:36px;padding:5px 8px}.doe .runControl .kicker{letter-spacing:.03em}
+.millRate{align-items:center;margin:12px 0;gap:6px}
+.millRate b{margin-right:auto}
+.millReady,.millRead{border:1px solid currentColor;padding:10px;border-radius:6px;margin:10px 0;font-variant-numeric:tabular-nums}
+.millReady{font-weight:600}
+.millRead .spread{padding:5px 0;gap:6px}
+.millRead b{white-space:nowrap}

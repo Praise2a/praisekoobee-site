@@ -96,7 +96,7 @@ function load(next,reset=false){
  F=m.factors.slice(0,id==='1A'?s.opts.n:undefined)
  sorted=false
  if(s.phase>=5)fitData()
- if(s.step==='panel')s.measured=null
+ if(s.step==='panel'){s.measured=null;if(s.phase===4)settle()}
  if(s.step==='warm')s.step='start'
  if(s.phase===4&&s.step==='adjust')look(focus(s.active))
  else look(s.phase===4?focus(0):'overview')
@@ -105,27 +105,86 @@ function load(next,reset=false){
 function loss(key,n){s.loss[key]=n}
 function go(n){s.phase=n;$('drawer').close();render(true)}
 let trialStage='',crossing=null
-const stageNames=['Stabilizing the line','Discarding startup stock','Collecting samples','Measuring samples','Recording result']
+let rate=1,settling=false,liveTimer,pausing=false,cycleStart=0
+const stages=['Setting up and stabilizing','Discarding startup stock','Producing samples','Collecting samples','Inspecting samples','Inspection complete']
+const processViews={
+ 'ERW mill':['forming','welder','squeeze'],
+ 'Threading cell':['lathe','lathe','lathe'],
+ 'Coating line':['coating','coating','coating'],
+ 'Heat treatment':['annealer','annealer','cooling'],
+ 'Coatings lab':['bench','bench','bench']
+}
+const speeds=()=>'<div class="row millRate"><b>Speed</b>'+[1,2,5].map(n=>btn('rate:'+n,n+'×',rate===n?'chosen':'','aria-pressed="'+(rate===n)+'"')).join('')+'</div>'
+const matched=()=>run().x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i]))
+function readyText(){
+ return settling?'Stabilizing equipment…':'✓ Ready to run · Setup complete'
+}
+function settle(){
+ clearTimeout(timer)
+ settling=matched()
+ if(!settling)return
+ timer=setTimeout(()=>{
+   settling=false
+   const banner=$('setupState')
+   if(!banner)return
+   banner.textContent=readyText();banner.classList.add('good')
+   $('station').querySelector('[data-act="millRun"]').disabled=false
+   change=null;hud()
+ },1650/rate)
+}
+function runningPanel(){
+ const index=stages.indexOf(trialStage)
+ const result=s.measured
+ return kicker((auto?'Automatic':'Manual')+' · '+rate+'× · '+sampleId(s.rows.length+1))+
+ '<h2>'+trialStage+'</h2><div class="spread"><b>'+m.area+'</b><span id="cyclePct"></span></div><progress id="cycleProgress" aria-label="Production progress" max="100" value="0"></progress>'+
+ (result?call('<b>'+m.response+' · '+fmt(result.y)+' '+m.unit+'</b>'+note('Samples · '+result.samples.map(v=>fmt(v)).join(' / '))):'')+
+ '<div class="millRead">'+kicker('Simulated readings · '+cameras[cam])+F.map((f,i)=>'<div class="spread"><span>'+f.name+'</span><b id="live'+i+'"></b></div>').join('')+'</div>'+
+ note(index===0?'Operator adjusting controls · Supervisor present':index<4?'Startup stock is excluded from the sample.':'Quality lead · '+m.response)+
+ (auto?btn('pause',pausing?'Stopping after this trial':'Pause after this trial','',pausing?'disabled':''):'')
+}
+function refreshCycle(){
+ const index=stages.indexOf(trialStage)
+ if(index<0||!$('cycleProgress'))return
+ const fraction=Math.min(1,(performance.now()-cycleStart)*rate/1500)
+ const pct=Math.floor(20*Math.min(5,index+fraction))
+ $('cycleProgress').value=pct;$('cyclePct').textContent=pct+'%'
+ F.forEach((f,i)=>{
+   const a=actual(f,s.settings[i])
+   const noise=Math.sin(performance.now()*.006+i*1.7)*.002
+   const value=typeof a==='number'&&!f.fraction&&index<4?fmt(a*(1+noise),Math.abs(a)<10?3:1):a
+   $('live'+i).textContent=value+' '+f.unit
+ })
+}
 function missionControls(row){
  const ready=row.x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i]))
- return '<h3>'+m.area+' · '+m.response+'</h3>'+note('Match the gold targets. Select a setting to see the operator adjust it. Each trial is measured and logged automatically.')+
+ return '<h3>'+m.area+' · '+m.response+'</h3>'+note('Match each ◇ target. Wait for the green ready signal, then press Run mill. Inspection results go into the run sheet.')+
  F.map((f,i)=>'<div class="runControl"><div class="spread"><b>'+letter(i)+' · '+f.name+'</b><span class="kicker">Target '+actual(f,row.x[i])+' '+f.unit+'</span></div><div class="row">'+levels(i).map((v,j)=>btn('dial:'+i+'-'+j,actual(f,v)+(equal(v,row.x[i])?' ◇':''),s.settings[i]!=null&&equal(v,s.settings[i])?'chosen':'','aria-pressed="'+(s.settings[i]!=null&&equal(v,s.settings[i]))+'"')).join('')+'</div></div>').join('')+
  '<label class="field">Operator note (optional)<input data-key="memo" maxlength="160" value="'+esc(s.memo)+'" placeholder="Log any unusual condition"></label>'+
- foot(btn('millRun',icon('play')+' Run mill','main',ready?'':'disabled'),btn('sheet','Run sheet'))+
+ speeds()+(ready?'<div id="setupState" role="status" class="millReady '+(settling?'':'good')+'">'+readyText()+'</div>'+note('Operator · '+operator(row)+' · Supervisor present'):'')+
+ foot(btn('millRun',icon('play')+' Run mill','main',ready&&!settling?'':'disabled'),btn('sheet','Run sheet'))+
  (ready?note('One run uses '+cash(m.cost)+' and '+m.per+' '+m.stock+'.'):note('Still to set · '+F.filter((f,i)=>s.settings[i]==null||!equal(s.settings[i],row.x[i])).map(f=>f.name).join(', ')))
 }
 function timedRun(){
- if(s.step!=='panel'||s.alert||!run().x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i])))return
- change=null;crossing=performance.now()
- let i=0
+ if(s.step!=='panel'||s.alert||settling||!matched()||trialStage)return
+ const views=processViews[m.area]||[focus(0),focus(0),focus(0)]
+ let i=auto?0:1
  function next(){
- if(i===5){trialStage='';crossing=null;record();return}
- trialStage=stageNames[i]
- if(i===0)look(F.some(f=>f.machine==='welder')?'overview':focus(0))
- if(i===3){look(gauge());s.measured=measure(run(),s.settings,s.used)}
- render();i++;timer=setTimeout(next,i===5?1150:900)
+   if(i===stages.length){
+     clearInterval(liveTimer);trialStage='';crossing=null;record();return
+   }
+   trialStage=stages[i];cycleStart=performance.now()
+   if(i===1){change=null;crossing=cycleStart}
+   if(i===4){crossing=null;adjustStation(gauge(),'Quality','Inspecting sample')}
+   if(i===5){change=null;s.measured=measure(run(),s.settings,s.used)}
+   const view=i===0?focus(0):i<4?views[i-1]:gauge()
+   if(cam!==view)look(view)
+   if(i===0||i===1&&!auto)render()
+   else {html('station',floor());hud()}
+   refreshCycle()
+   i++;timer=setTimeout(next,1500/rate)
  }
- next();$('mill').scrollIntoView({block:'start'})
+ next();liveTimer=setInterval(refreshCycle,125)
+ if(!auto)$('mill').scrollIntoView({block:'start'})
 }
 function recent(){
  const r=s.rows.at(-1)
@@ -208,7 +267,7 @@ function practiceView(){
  html('foottools','')
  const values={power:t.a,speed:t.b,force:t.c,angle:t.d,flow:t.e}
  const status=['Ready','Feeding strip','Welding seam','Inspecting three samples'][t.stage]
- factory?.update({crossing:busy?t.crossing:null,change:busy?null:change,running:busy,reject:!busy&&r?.y>=25,values,reading:busy?status:r?fmt(r.y,1):'READY'})
+ factory?.update({rate:1,inspect:0,crossing:busy?t.crossing:null,change:busy?null:change,running:busy,reject:!busy&&r?.y>=25,values,reading:busy?status:r?fmt(r.y,1):'READY'})
  if(volume)volume.gain.setTargetAtTime(!muted&&busy?.024:0,sound.currentTime,.08)
  html('cam','<span><i class="led"></i>'+cameras[cam]+'</span>'+btn('facility',t.full?'Show controls':icon('expand')+' Full facility'))
  html('cameraBar',btn('cam:overview','Overview')+btn('cam:plant','Whole plant')+btn('cam:welder','Welder')+btn('cam:inspection','Inspection')+crewNote())
@@ -395,19 +454,19 @@ function levels(i){
 function hud(){
  if(practice)return practiceView()
  if(!s||!F)return
- const running=!!trialStage||s.phase===4&&(['warm','discard','sample'].includes(s.step)||auto)||s.phase===7&&s.testing
+ const running=trialStage?stages.slice(1,4).includes(trialStage):s.phase===4&&['warm','discard','sample'].includes(s.step)||s.phase===7&&s.testing
  const unsafe=s.phase===4&&!!s.alert
- const reject=!!(s.phase===4&&(s.measured?.reject||s.fault||auto&&s.rows.at(-1)?.reject))
+ const reject=!!(s.phase===4&&(s.measured?.reject||s.fault))
  const values={},z=s.phase===4?s.settings:s.phase===7?s.choice:[]
  F.forEach((f,i)=>{if(z?.[i]!=null)values[f.key]=actual(f,z[i])})
  const reading=s.phase===4&&s.measured?fmt(s.measured.y,2):''
- factory?.update({crossing,change:running?null:change,running,unsafe,reject,step:s.step,values,reading})
+ factory?.update({rate:trialStage||s.step==='panel'?rate:1,inspect:trialStage===stages[4]?cycleStart:0,crossing,change:running?null:change,running,unsafe,reject,step:s.step,values,reading})
  if(volume)volume.gain.setTargetAtTime(!muted&&running?.024:0,sound.currentTime,.08)
  html('cam','<span><i class="led '+(unsafe||reject?'red':'')+'"></i> '+(factory?.mode||'')+' &nbsp; / &nbsp; '+cameras[cam]+'</span>'+btn('expand',icon('expand'),'','aria-label="Expand mill view"'))
  html('cameraBar',btn('cam:overview','Overview',cam==='overview'?'chosen':'')+btn('cam:plant','Plant',cam==='plant'?'chosen':'')+select('camera','Camera',Object.entries(cameras),cam,true)+btn('cam:'+gauge(),'Gauge')+btn('cam:lab','Lab','optional')+crewNote())
  let panel=''
  const i=s.active,f=F[i]
- if(trialStage)panel=trialStage+(s.measured?' · '+reading+' '+m.unit:'')+'<progress max="5" value="'+(stageNames.indexOf(trialStage)+1)+'"></progress>'
+ if(trialStage)panel=trialStage+(s.measured?' · '+reading+' '+m.unit:'')+'<progress max="5" value="'+(stages.indexOf(trialStage))+'"></progress>'
  else if(unsafe)panel='<span style="color:#ffae86">STOP &nbsp;·&nbsp; '+s.alert+'</span>'
  else if(s.phase===4&&s.step==='adjust'&&f&&focus(i)===cam&&run()){
  const v=s.settings[i],cur=v==null?'—':actual(f,v)
@@ -429,8 +488,7 @@ function floor(){
  if(!row)return '<p>Checking run log…</p>'
  const name=sampleId(s.rows.length+1)
  const title=kicker('Trial '+(s.rows.length+1)+' of '+booked()+' &nbsp; · &nbsp; '+clock())+'<progress max="'+booked()+'" value="'+s.rows.length+'"></progress>'
- if(trialStage)return title+'<h2>'+trialStage+'</h2><p>'+settings(row.x)+'</p>'+(s.measured?call('Samples · '+s.measured.samples.map(v=>fmt(v)).join(' / ')):'')
- if(auto)return title+'<h2>Running trials</h2><p>'+settings(row.x)+'</p>'+call('Automated resets, stabilization, discard, sampling and measurement. Stops on exceptions.')+btn('pause','Pause at next reset')
+ if(trialStage)return title+runningPanel()
  if(s.step==='exhausted')return title+heading('Capacity exhausted')+call('The remaining trials exceed the approved resources. Export the log before starting a new shift.')+btn('restart','Restart')
  if(s.alert)return title+'<h2 class="warn">'+s.alert+'</h2>'+call(s.alert==='Safety interlock'?'Start prevented. Have the authorized operator verify guards and lockout clearance before resetting.':s.eventType===0?'Quality isolated the worn die. Replace it to the qualified specification and recheck the first article.':s.eventType===1?'Stores delivered another lot. Keep lots within their planned blocks. An unplanned switch can confound the comparison.':'A label is missing. Quarantine the piece and repeat this run before advancing.')+foot(main('resolve',s.alert==='Safety interlock'?'Reset interlock':['Replace and verify','Restore booked lot','Repeat missing run'][s.eventType]||'Reset interlock'),btn('ignore','Continue anyway'))
  const i=s.active,step=s.step
@@ -453,7 +511,7 @@ function floor(){
  '<label class="field">Operator note<input maxlength="160" data-key="memo" placeholder="Record any unusual condition" value="'+esc(s.memo)+'"></label>'+main('record',s.fault?'Quarantine and repeat':'Record result')
  }
  return title+'<h2>'+name+'</h2>'+note('Standard '+row.std+' · '+(split()?'Window ':robust()?'Control group ':'Block ')+row.block+' · '+operator(row))+
- (row.noise?note(noiseText(row)):'')+(s.fault?'<p class="warn">'+s.fault+'. This trial must be repeated.</p>':'')+task+(step==='guard'&&s.manual>=2?foot(btn('fast',icon('play')+' Fast-run remaining','fill')):'')
+ (row.noise?note(noiseText(row)):'')+(s.fault?'<p class="warn">'+s.fault+'. This trial must be repeated.</p>':'')+task+(step==='guard'?speeds()+foot(btn('fast',icon('play')+' Verify guards & auto-run remaining','fill'))+note('Automatic mode follows the run sheet and stops for exceptions.'):'')
 }
 function operator(row){return row.noise?(row.noise[2]===1?'A. Chen':'R. Cole'):id==='2D'?row.x[2]===1?'A. Chen · Night':'R. Cole · Day':row.block%2?'R. Cole':'A. Chen'}
 const noiseText=r=>'Coil '+fmt(3+r.noise[0]*.2)+' mm · '+(25+10*r.noise[1])+' °C'+(id==='5B'?' · Signal '+r.signal+' m/min':'')
@@ -472,35 +530,35 @@ function measure(row,x,k,confirming=false,fault=''){
  const y2=m.model2?m.model2(x)+gaussian(rand)*(m.sd2||0):null
  return {...row,x:[...x],planned:row.x,y:avg(samples),y2,samples,time:stamp(k*m.minutes),operator:operator(row),reason:fault,reject:!meets(m,id==='5B'?y/row.signal:y,y2)}
 }
-function stop(){trialStage='';crossing=null;clearTimeout(timer);auto=false}
+function stop(){clearInterval(liveTimer);settling=false;pausing=false;change=null;trialStage='';crossing=null;clearTimeout(timer);auto=false}
 function record(){
  const r={...s.measured,note:s.memo,order:s.rows.length+1}
  s.used++;s.log.push(r)
  if(!s.fault){s.rows.push(r);if(!auto)s.manual++}
  if(s.rows.length===booked()){stop();s.measured=null;fitData();go(5);return}
  if(remaining(booked()-s.rows.length)<0){stop();s.alert='Capacity exhausted';s.step='exhausted';render();return}
- if(auto&&s.rows.length!==s.eventAt){advance();return}
+ if(auto&&!pausing&&s.rows.length!==s.eventAt){advance();return}
  stop();prepare()
 }
 function advance(){
  if(!auto)return
- s.settings=[...run().x];s.measured=null;s.step='guard'
- if(s.rows.length%4===0)look(F[(s.rows.length/4)%F.length].machine)
- render()
- timer=setTimeout(()=>{s.measured=measure(run(),s.settings,s.used);record()},robust()?90:440)
+ s.settings=[...run().x];s.measured=null;s.memo='';s.step='panel';s.fault=''
+ adjustStation(focus(0),'Setup','Applying run sheet')
+ timedRun()
 }
 function deviation(reason){
  s.fault=s.fault||reason
  loss('Execution deviation',5);save()
 }
 function execute(cmd,v){
- if(trialStage||auto&&cmd!=='pause')return
+ if((trialStage||auto)&&cmd!=='pause')return
  switch(cmd){
+ case 'rate':rate=+v;if(s.step==='panel')settle();break
  case 'panel':s.step='panel';look(focus(0));break
  case 'dial':{
  if(s.step!=='panel')return
  const [i,j]=v.split('-').map(Number),z=levels(i)[j],f=F[i]
- s.settings[i]=z;s.active=i
+ s.settings[i]=z;s.active=i;settle()
  adjustStation(f.machine,f.name,actual(f,z)+' '+f.unit);look(f.machine)
  break}
  case 'millRun':return timedRun()
@@ -531,8 +589,8 @@ function execute(cmd,v){
  case 'sample':s.step='measure';look(gauge());break
  case 'measure':s.measured=measure(run(),s.settings,s.used,false,s.fault);s.step='record';break
  case 'record':return record()
- case 'fast':if(s.manual>=2){auto=true;advance()}return
- case 'pause':stop();return prepare()
+ case 'fast':if(s.step==='guard'&&!s.alert){auto=true;advance();$('mill').scrollIntoView({block:'start'})}return
+ case 'pause':if(auto){pausing=true;html('station',floor());refreshCycle()}return
  }
  render()
 }
@@ -739,6 +797,7 @@ $('main').addEventListener('click',e=>{
  if(button)controls(...button.dataset.act.split(':'))
 })
 $('main').addEventListener('input',e=>{
+ if(e.target.dataset.key==='memo'){s.memo=e.target.value;save();return}
  if(!e.target.dataset.power)return
  const values=Object.fromEntries([...$('powerPlan').querySelectorAll('[data-power]')].map(el=>[el.dataset.power,el.valueAsNumber]))
  html('powerResult',sizing(powerConfig(),values))
