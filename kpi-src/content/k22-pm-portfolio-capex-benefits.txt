@@ -79,6 +79,7 @@ mis: Averaging project ROIs | Mixing forecast and realized gains | Using differe
 n: Portfolio NPV
 lib: pm.portfolio | pm.capex
 unit: $
+dp: 0
 def: The sum of the net present values of the projects in the portfolio, each calculated at the organization's discount rate.
 simple: The total value, in today's money, that the portfolio is expected to create.
 why: Unlike percentages, NPVs add up, so the portfolio total is meaningful and comparable across options.
@@ -358,6 +359,7 @@ mis: Reporting underspend as a saving | Comparing with the full-year plan instea
 
 ## capital-forecast-accuracy
 n: Capital Forecast Accuracy
+dir: higher
 lib: pm.capex | pm.pmo
 unit: %
 dp: 1
@@ -381,6 +383,7 @@ n: Committed Cost
 lib: pm.capex | pm.cost
 dir: context
 unit: $
+dp: 0
 def: Actual cost to date plus the value of open commitments (purchase orders and contracts placed but not yet invoiced) for a project.
 simple: Money already spent plus money we are already obliged to spend.
 why: On capital projects, most cost is committed long before it is invoiced. Watching only actual spend hides an overrun until it is too late to act.
@@ -439,6 +442,7 @@ mis: Ranking projects of very different size by IRR | Using IRR when cash flows 
 
 ## capital-efficiency
 n: Capital Efficiency
+dir: higher
 lib: pm.capex | pm.portfolio
 std: org
 unit: %
@@ -480,6 +484,7 @@ mis: Using contingency for new scope instead of risk | Drawing contingency witho
 
 ## capital-project-completion-rate
 n: Capital Project Completion Rate
+dir: higher
 lib: pm.capex | pm.portfolio
 unit: %
 def: Capital projects completed and handed over in the year, as a percentage of capital projects planned to complete in the year.
@@ -523,6 +528,7 @@ mis: Counting forecast benefits as realized | Measuring without a baseline | Add
 n: Benefits Achievement Variance
 lib: pm.benefits | pm.program
 unit: $
+dp: 0
 def: Realized benefits to date minus planned benefits to date, in the units of the benefit.
 simple: How far ahead of or behind the benefit plan we are, in money or units.
 why: The rate shows the share; the variance shows the size of the gap the business has to absorb.

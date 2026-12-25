@@ -48,6 +48,7 @@ mis: Counting approved changes as creep | Finding creep only at close-out | Blam
 
 ## requirements-stability-index
 n: Requirements Stability Index
+dir: higher
 ab: RSI
 lib: pm.scope | pm.agile
 std: org
@@ -109,6 +110,7 @@ mis: Leaving requests undecided so they never count | Counting deferred requests
 
 ## scope-completion-rate
 n: Scope Completion Rate
+dir: higher
 lib: pm.scope | pm.schedule
 unit: %
 def: Deliverables completed as a percentage of the deliverables in the current approved scope.
@@ -127,6 +129,7 @@ mis: Counting drafts as complete | Removing deliverables from scope to raise the
 
 ## requirements-traceability-coverage
 n: Requirements Traceability Coverage
+dir: higher
 lib: pm.scope | pm.quality
 unit: %
 def: Requirements traced forward to a design element and a verification test, as a percentage of all approved requirements.
@@ -145,6 +148,7 @@ mis: Linking to a test that does not actually check the requirement | Counting t
 
 ## scope-verification-rate
 n: Scope Verification Rate
+dir: higher
 lib: pm.scope | pm.quality
 unit: %
 def: Completed deliverables formally verified against their acceptance criteria, as a percentage of completed deliverables.
@@ -163,6 +167,7 @@ mis: Verifying against criteria written after the work | Signing verification wi
 
 ## deliverable-acceptance-rate
 n: Deliverable Acceptance Rate
+dir: higher
 lib: pm.scope | pm.quality | pm.readiness
 unit: %
 def: Deliverables accepted by the customer or operating owner, as a percentage of deliverables submitted for acceptance in the period.
@@ -251,6 +256,7 @@ aka: Expected monetary value of risks
 lib: pm.risk | pm.program | pm.capex
 dir: lower
 unit: $
+dp: 0
 def: The sum, over open risks, of each risk's probability multiplied by its cost impact.
 simple: The amount of money the open risks are expected to cost, weighted by how likely they are.
 why: It turns the risk register into a figure that can be compared with contingency.
@@ -271,6 +277,7 @@ mis: Adding risks that cannot all happen together | Using impact scores instead 
 
 ## risk-mitigation-completion
 n: Risk Mitigation Completion Rate
+dir: higher
 lib: pm.risk
 unit: %
 def: Risk response actions completed by their due date as a percentage of risk response actions due in the period.
@@ -308,6 +315,7 @@ mis: Re-dating actions without approval | Counting actions with no due date as n
 
 ## risk-response-effectiveness
 n: Risk Response Effectiveness
+dir: higher
 lib: pm.risk
 std: org
 unit: %
@@ -330,6 +338,7 @@ n: Residual Risk Exposure
 lib: pm.risk | pm.capex
 dir: lower
 unit: $
+dp: 0
 def: The sum, over open risks, of probability times cost impact after planned responses are in place.
 simple: The risk left over once our responses work as intended.
 why: It is the basis for sizing contingency, since responses never remove all risk.
@@ -369,6 +378,7 @@ mis: Escalating to share blame rather than to get a decision | No threshold for 
 
 ## risk-review-compliance
 n: Risk Review Compliance
+dir: higher
 lib: pm.risk | pm.governance
 unit: %
 def: Scheduled risk reviews held, with the register updated, as a percentage of the risk reviews scheduled in the period.

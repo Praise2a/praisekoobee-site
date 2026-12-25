@@ -13,6 +13,7 @@ lib: pm.schedule | pm.cost | pm.program
 std: standard
 ref: doe-evms | pmi-evm | gao-cost
 unit: $
+dp: 0
 def: Earned value minus planned value: the budgeted value of work done less the budgeted value of work that should have been done by the status date.
 simple: How far ahead or behind schedule we are, measured in the value of the work.
 why: It turns schedule progress into the same money terms as the budget, so slippage on large work packages shows up in proportion to their size.
@@ -264,6 +265,7 @@ lib: pm.cost | pm.program | pm.capex
 std: standard
 ref: doe-evms | pmi-evm | gao-cost
 unit: $
+dp: 0
 def: Earned value minus actual cost: the budgeted value of the work done less what it actually cost.
 simple: Whether the work done so far cost more or less than its budget.
 why: It compares cost with the work actually done, not with time passed, so it is not fooled by work that is late but cheap.
@@ -367,11 +369,13 @@ mis: Comparing forecasts made at different stages | Averaging percentages across
 
 ## estimate-at-completion
 n: Estimate at Completion
+dir: lower
 ab: EAC
 lib: pm.cost | pm.capex | pm.program
 std: standard
 ref: doe-evms | gao-cost | pmi-evm
 unit: $
+dp: 0
 def: The expected total cost of the project when it is finished: actual cost to date plus the forecast cost of the remaining work.
 simple: What we now expect the whole project to cost.
 why: It is the number funding decisions depend on. Earned value gives a quick, independent check on the bottom-up forecast.
@@ -396,12 +400,14 @@ mis: Using one method without saying which | Assuming the remaining work will go
 
 ## estimate-to-complete
 n: Estimate to Complete
+dir: lower
 ab: ETC
 aka: Cost to complete
 lib: pm.cost | pm.capex
 std: standard
 ref: doe-evms | pmi-evm
 unit: $
+dp: 0
 def: The expected cost of the work still to do: estimate at completion minus actual cost to date.
 simple: How much more money the project needs to finish.
 why: It is the amount the sponsor still has to fund, and it can be checked against the remaining budget.
@@ -425,6 +431,7 @@ lib: pm.cost | pm.capex | pm.program
 std: standard
 ref: doe-evms | pmi-evm
 unit: $
+dp: 0
 def: Budget at completion minus estimate at completion: the overrun or underrun expected when the project finishes.
 simple: How much over or under budget we expect to finish.
 why: It shows the size of the funding gap or surplus while there is still time to act.
@@ -475,6 +482,7 @@ lib: pm.cost
 std: standard
 ref: pmi-evm | gao-cost
 unit: $
+dp: 0
 dir: context
 def: The cost actually incurred and recorded for the work performed up to the status date, including accruals for work done but not yet invoiced.
 simple: What the work done so far has really cost.
@@ -498,6 +506,7 @@ lib: pm.cost | pm.schedule
 std: standard
 ref: pmi-evm | gao-cost
 unit: $
+dp: 0
 dir: context
 def: The budget assigned to the work scheduled to be complete by the status date, from the time-phased performance measurement baseline.
 simple: The value of the work we planned to have done by now.
@@ -521,6 +530,7 @@ lib: pm.cost | pm.schedule
 std: standard
 ref: pmi-evm | gao-cost | doe-evms
 unit: $
+dp: 0
 dir: context
 def: The budget of the work actually completed by the status date, credited by rules agreed for each work package.
 simple: The value, in budget terms, of the work we have actually done.
@@ -544,6 +554,7 @@ lib: pm.cost | pm.capex
 std: standard
 ref: pmi-evm | gao-cost
 unit: $
+dp: 0
 dir: context
 def: The total of all budgets in the performance measurement baseline for the project, excluding management reserve.
 simple: The approved budget for all the planned work.
