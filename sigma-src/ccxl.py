@@ -63,41 +63,53 @@ class Book:
         if PIC[0]:   # pictures only: LibreOffice draws #N/A as zero, so trim blanks at either end of the series
             ok = [i for i in idx if i < len(vals) and vals[i] is not None]; idx = list(range(ok[0], ok[-1] + 1))
         return idx
+    def _lastcell(self, tab, col, i0, i1, vals):
+        """A Calc cell holding the last used sample number of a tab column (0 if none): unused rows clamp their x to it, so a stray x value can never stretch the axis."""
+        r0, r1 = ROW0 + i0, ROW0 + i1
+        rg = "'%s'!%s%d:%s%d" % (tab, col, r0, col, r1)
+        used = [i for i in range(i0, i1 + 1) if i < len(vals) and vals[i] is not None]
+        rr, _cc = self._write('%s %s last' % (tab, col), [("=SUMPRODUCT(MAX(ISNUMBER(%s)*(ROW(%s)-%d)))" % (rg, rg, ROW0 - 1), (used[-1] + 1) if used else 0)])
+        return rr.split('!')[1].split(':')[0], (used[-1] + 1) if used else 0
     def xy(self, tab, col, vals, step, span=None):
         idx = self._span(vals) if span is None else list(range(span[0], span[1] + 1)); xs, ys = [], []
+        if not PIC[0]: lc, lv = self._lastcell(tab, col, idx[0], idx[-1], vals)
         for i in idx:
             r = ROW0 + i; v = vals[i] if i < len(vals) and vals[i] is not None else '#N/A'
             f = "=IF(ISNUMBER('%s'!%s%d),'%s'!%s%d,NA())" % (tab, col, r, tab, col, r)
             for dx in ((-0.5, 0.5) if step else (0,)):
-                xs.append((i + 1 + dx, i + 1 + dx) if PIC[0] else ("=IF(ISNUMBER('%s'!%s%d),%s,NA())" % (tab, col, r, i + 1 + dx), (i + 1 + dx) if v != '#N/A' else '#N/A')); ys.append((f, v))
+                xs.append((i + 1 + dx, i + 1 + dx) if PIC[0] else ("=MIN(%s,'Calc'!%s%s)" % (i + 1 + dx, lc, '+0.5' if step else ''), min(i + 1 + dx, lv + (0.5 if step else 0)))); ys.append((f, v))
         xr, xc = self._write('%s %s x' % (tab, col), xs); yr, yc = self._write('%s %s y' % (tab, col), ys)
         return xr, xc, yr, yc
     def signal_xy(self, tab, vc, uc, lc, v, u, l, span=None):
         xs, ys = [], []
-        for i in (range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)):
+        rng_ = range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)
+        if not PIC[0]: lc, lv = self._lastcell(tab, vc, rng_[0], rng_[-1], v)
+        for i in rng_:
             r = ROW0 + i; vi = v[i] if i < len(v) else None
             hit = vi is not None and ((u[i] is not None and vi > u[i]) or (l[i] is not None and vi < l[i]))
             q = lambda col: "'%s'!%s%d" % (tab, col, r)
             fm = '=IF(AND(ISNUMBER(%s),ISNUMBER(%s),ISNUMBER(%s)),IF(OR(%s>%s,%s<%s),%s,NA()),NA())' % (q(vc), q(uc), q(lc), q(vc), q(uc), q(vc), q(lc), q(vc))
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')   # pictures only: push the unused cells off the fixed axis
-            xs.append((i + 1, i + 1) if PIC[0] else (fm.replace(q(vc), '1', 1) if False else '=IF(ISNUMBER(%s),%d,NA())' % (fm[1:], i + 1), (i + 1) if hit else '#N/A')); ys.append((fm, vi if hit else '#N/A'))
+            xs.append((i + 1, i + 1) if PIC[0] else ("=MIN(%d,'Calc'!%s)" % (i + 1, lc), min(i + 1, lv))); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s signal x' % tab, xs); yr, yc = self._write('%s signal %s' % (tab, vc), ys)
         return xr, xc, yr, yc
     def rule_xy(self, tab, vc, rc, vals, texts, span=None):
         xs, ys = [], []
-        for i in (range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)):
+        rng_ = range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)
+        if not PIC[0]: lc, lv = self._lastcell(tab, vc, rng_[0], rng_[-1], vals)
+        for i in rng_:
             r = ROW0 + i; vi = vals[i] if i < len(vals) else None; ti = texts[i] if i < len(texts) else ''
             hit = vi is not None and ti not in ('', '1')
             fm = '=IF(AND(ISNUMBER(\'%s\'!%s%d),LEN(\'%s\'!%s%d)>0,\'%s\'!%s%d<>"1"),\'%s\'!%s%d,NA())' % (tab, vc, r, tab, rc, r, tab, rc, r, tab, vc, r)
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')
-            xs.append((i + 1, i + 1) if PIC[0] else ('=IF(ISNUMBER(%s),%d,NA())' % (fm[1:], i + 1), (i + 1) if hit else '#N/A')); ys.append((fm, vi if hit else '#N/A'))
+            xs.append((i + 1, i + 1) if PIC[0] else ("=MIN(%d,'Calc'!%s)" % (i + 1, lc), min(i + 1, lv))); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s rule x' % tab, xs); yr, yc = self._write('%s rule %s' % (tab, rc), ys)
         return xr, xc, yr, yc
     def end_label(self, tab, col, vals, span=None):
         """One point at the right-hand edge, level with the last value of a limit line; its data label carries the line's name."""
         i0, i1 = (0, CHART_ROWS[0] - 1) if span is None else span
         last = [v for v in vals[i0:i1 + 1] if v is not None][-1]
-        xr, xc = self._write('%s %s label x' % (tab, col), [(i1 + 1.5, i1 + 1.5) if PIC[0] else ("=COUNT('%s'!%s%d:%s%d)+1.5" % (tab, col, ROW0 + i0, col, ROW0 + i1), (sum(1 for v in vals[i0:i1 + 1] if v is not None)) + 1.5)])
+        xr, xc = self._write('%s %s label x' % (tab, col), [(i1 + 1.5, i1 + 1.5) if PIC[0] else ("='Calc'!%s+1.5" % self._lastcell(tab, col, i0, i1, vals)[0], self._lastcell(tab, col, i0, i1, vals)[1] + 1.5)])
         yr, yc = self._write('%s %s label y' % (tab, col), [("=IFERROR(LOOKUP(9.99E+307,'%s'!%s%d:%s%d),NA())" % (tab, col, ROW0 + i0, col, ROW0 + i1), last)])
         return xr, xc, yr, yc
     @staticmethod
@@ -131,10 +143,11 @@ class Book:
         if signal:
             vc, uc, lc, v, u, l = signal
             xr, xc, yr, yc = self.signal_xy(tab, vc, uc, lc, v, u, l, span=span)
-            ch.add_series({'name': 'Fails a test (number = test)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
+            ch.add_series({'name': 'Fails a test (number = rule)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
         if rules:   # (rules column letter, value column letter, values, cached rule text): other rules than a point beyond a limit
             rc, vc, vv, tx = rules; xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span)
-            ch.add_series({'name': 'Fails another test (number = test)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
+            if signal: drop.append(len(ch.series))   # both kinds of failing point are red squares: one legend entry
+            ch.add_series({'name': 'Fails another test (number = rule)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell(); ch.set_title({'name': title, 'name_font': {'size': 12}})
         ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, **({'max': n + 0.5} if PIC[0] else {}), 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
         ya = {'min': 0} if zero else {}
