@@ -187,3 +187,21 @@
 :root[data-theme="light"] .dq [fill="#5E8FC8"]{fill:#2F5F96}
 :root[data-theme="light"] .dq [fill="#76A66A"]{fill:#3F6B33}
 :root[data-theme="light"] .dq [fill="#8A837B"]{fill:#5F584F}
+
+/* Lean Games card in the Learning Hub: light panel in the light theme, same as the columns beside it */
+:root[data-theme="light"] .pk-games{background:#FFFCF7;border:1px solid #C9BBA7;border-top:3px solid #A88645}
+:root[data-theme="light"] .pk-games,:root[data-theme="light"] .pk-games *{--paper:#29241F;--t3:#51483D;--t4:#51483D;--line:#C9BBA7;--accent:#74551F}
+:root[data-theme="light"] .pk-games h3{color:#74551F!important}
+:root[data-theme="light"] .pk-games p{color:#51483D}
+:root[data-theme="light"] .pk-games ol,:root[data-theme="light"] .pk-games li{color:#29241F}
+:root[data-theme="light"] .pk-games li i{color:#74551F}
+
+/* Template cards in the Library: light cards in the light theme */
+:root[data-theme="light"] .lt-prod{background:#FFFCF7;border-color:#C9BBA7;color:#29241F}
+:root[data-theme="light"] .lt-pbody h2{color:#29241F!important}
+:root[data-theme="light"] .lt-tag,:root[data-theme="light"] .lt-sub,:root[data-theme="light"] .lt-look{color:#74551F!important}
+:root[data-theme="light"] .lt-tag{border-color:#A88645}
+:root[data-theme="light"] .lt-desc{color:#51483D!important}
+:root[data-theme="light"] .lt-spec{color:#29241F!important;background:#F3ECDD}
+:root[data-theme="light"] .lt-buy{border-top-color:#C9BBA7}
+:root[data-theme="light"] .lt-free{color:#6B5F4E!important}
