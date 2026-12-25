@@ -38,7 +38,7 @@ TITLES = {  # path: (title, description)
  '/lean-sensei/': ('Lean Manufacturing Training Online | Lean Sensei Courses',
        'Interactive Lean courses with the arithmetic worked out, 3D simulations and a Gemba challenge in each: flow, 5S, standard work, pull, OEE, jidoka and more.'),
  '/six-sigma-sensei/': ('Six Sigma Training Online | Six Sigma Sensei',
-       'Independent Six Sigma training with worked lessons, practice exams and a project for each belt. Yellow and Green Belt are open now; Black and Master Black are in preparation.'),
+       'Independent Six Sigma training with worked lessons, practice exams and a project for each belt. All four belts, Yellow to Master Black, are open now.'),
  '/six-sigma-sensei/yellow-belt/': ('Six Sigma Yellow Belt Training Online | Six Sigma Sensei',
        'Twenty-five lessons with worked examples and a check, a project with a rubric, and an 80-question practice exam bank. Independent training, not ASQ certification.'),
  '/six-sigma-sensei/green-belt/': ('Six Sigma Green Belt Training Online | Six Sigma Sensei',
