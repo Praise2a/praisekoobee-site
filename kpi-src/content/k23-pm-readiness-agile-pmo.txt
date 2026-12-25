@@ -1,0 +1,636 @@
+// Project management library, part 4: operational readiness, agile delivery and PMO performance. Example figures are invented.
+// Readiness: a high average score must never hide an open critical item. Critical items are shown separately on every readiness record and dashboard.
+
+@set ind: all
+@set std: common
+@set fam: pmready
+
+## operational-readiness-index
+n: Operational Readiness Index
+ab: ORI
+lib: pm.readiness | pm.capex
+std: org
+unit: index (0 to 100)
+dp: 1
+def: A weighted score of readiness across organization-defined areas, such as people, maintenance, spares, documents, process and safety, reported together with the count of open critical readiness items, which the score cannot override.
+simple: How ready operations is to take over and run the new asset, with any critical gaps shown on their own.
+why: It gives a single view of readiness for a start-up decision, while the critical-item rule stops a good average from hiding a missing safeguard.
+f: Readiness index = sum of (area score x weight) / sum of weights; ready to start only if open critical items = 0
+fx: Areas, weights and the list of critical items are organization-defined | An area score is items complete / items required x 100
+v: a | People and training score | % | 92 | 0-100
+v: wa | Weight for people and training | weight | 25
+v: b | Maintenance and spares score | % | 85 | 0-100
+v: wb | Weight for maintenance and spares | weight | 20
+v: c | Documents and procedures score | % | 88 | 0-100
+v: wc | Weight for documents and procedures | weight | 20
+v: d | Safety and permits score | % | 97 | 0-100
+v: wd | Weight for safety and permits | weight | 35
+x: (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd)
+r: The readiness index is {r}. Check the open critical items before reading it as ready.
+ex: Six weeks before start-up of a new pickling line, the areas score 92, 85, 88 and 97, with weights of 25, 20, 20 and 35. Two critical items are still open: the acid fume scrubber interlock test and the confined-space rescue plan.
+int: An index above 91 looks close to ready, but the two open critical items mean the line is not ready to start. Report the critical count first and the index second.
+q: Is operations ready to take over and run the new asset safely?
+rel: critical-readiness-gaps | startup-readiness | handover-readiness | readiness-assessment-completion
+mis: Letting a high average hide an open critical item | Scoring readiness from the project schedule instead of from evidence | Changing weights as start-up approaches
+
+## readiness-assessment-completion
+n: Readiness Assessment Completion
+aka: Readiness assessment completion rate
+lib: pm.readiness | cm.readiness
+unit: %
+def: Readiness assessments completed with evidence by their planned date, as a percentage of readiness assessments planned to date.
+simple: Have we actually checked readiness when we planned to?
+why: An unassessed area is an unknown, not a ready one.
+f: Assessment completion = assessments completed by plan date / assessments planned to date x 100
+v: c | Assessments completed on time | assessments | 14
+v: p | Assessments planned to date | assessments | 18 | 1-
+x: c / p * 100
+r: {r}% of planned readiness assessments are complete.
+ex: A readiness plan calls for 18 area assessments by this week (operations, maintenance, quality, safety, IT and others); 14 are done.
+int: Assess early enough to fix what you find. An assessment two days before start-up only confirms the problems.
+q: Have we checked readiness in every area, on time?
+rel: operational-readiness-index | critical-readiness-gaps | change-readiness-index
+mis: Self-assessment with no evidence | Counting a meeting as an assessment | Assessing only the areas expected to pass
+
+## critical-readiness-gaps
+n: Critical Readiness Gap Count
+aka: Open critical readiness items
+lib: pm.readiness | cm.readiness
+dir: lower
+unit: open items
+def: The number of readiness items classed as critical (items that must be closed before start-up or go-live) that are still open at the status date.
+simple: How many must-have items are still not done.
+why: It is the number that decides whether start-up can go ahead, whatever the average readiness score.
+f: Critical gap count = critical readiness items required - critical items closed with evidence
+fx: Critical = classed by the organization, for example any item affecting safety, environment, regulatory compliance or the ability to operate
+v: r | Critical readiness items required | items | 64
+v: c | Critical items closed with evidence | items | 62
+x: r - c
+r: {r} critical readiness items are still open.
+ex: The pickling line has 64 critical items on its start-up list; 62 are closed with evidence.
+int: The target is zero at the start-up decision. List the open items by name, owner and date; do not report them as a percentage.
+q: What must-have items are still open?
+rel: operational-readiness-index | startup-readiness | safety-readiness | change-readiness-index
+mis: Reclassifying critical items as non-critical to meet a date | Closing items without evidence | Reporting a percentage instead of the open items
+
+## training-readiness
+n: Training Readiness
+lib: pm.readiness | cm.training
+unit: %
+def: Operators, maintainers and supervisors who need to be trained for start-up and have been trained and assessed as competent on the new equipment or process, as a percentage of those who need it.
+simple: How many of the people who will run and maintain the new asset have been trained and checked.
+why: Training attended is not the same as competence assessed; start-up needs the second.
+f: Training readiness = people trained and assessed competent / people requiring training x 100
+v: c | People trained and assessed competent | people | 46
+v: n | People requiring training | people | 52 | 1-
+x: c / n * 100
+r: {r}% of the people who need it are trained and assessed competent.
+ex: A new continuous annealing line needs 52 operators, maintainers and supervisors trained; 46 have passed their practical assessment.
+int: Check coverage by shift and by role. One shift with no qualified operator is a critical gap.
+q: Will trained, competent people be on every shift at start-up?
+rel: training-completion-rate | change-proficiency-rate | staffing-readiness
+mis: Counting attendance as competence | Training too early, so people forget before start-up | Not covering every shift
+
+## maintenance-readiness
+n: Maintenance Readiness
+lib: pm.readiness
+unit: %
+def: Maintenance plans, preventive routines, equipment records and spare part lists loaded and approved in the maintenance system for the new asset, as a percentage of those required for start-up.
+simple: Is maintenance set up to look after the new equipment from day one?
+why: New equipment that starts without its maintenance plan in place begins life on breakdown maintenance.
+f: Maintenance readiness = maintenance items loaded and approved / maintenance items required for start-up x 100
+v: l | Maintenance items loaded and approved | items | 310
+v: r | Maintenance items required for start-up | items | 360 | 1-
+x: l / r * 100
+r: {r}% of the maintenance set-up is in place.
+ex: A new mill stand needs 360 maintenance items set up: equipment records, preventive routines, lubrication routes and critical spare links. 310 are loaded and approved.
+int: Make sure the routines for safety-critical and production-critical equipment are in first.
+q: Can maintenance look after the asset from the first day?
+rel: spare-parts-readiness | documentation-readiness | pm-compliance
+mis: Loading vendor manuals without turning them into routines | Counting records without routines | Leaving lubrication routes until after start-up
+
+## spare-parts-readiness
+n: Spare Parts Readiness
+lib: pm.readiness | pm.capex
+unit: %
+def: Critical spare parts for the new asset received, inspected and stored with a stock record, as a percentage of the critical spares required before start-up.
+simple: Are the critical spares on the shelf before we start?
+why: A failure in the first weeks with no spare on site can stop a new line for the whole lead time of the part.
+f: Spares readiness = critical spares on site with a stock record / critical spares required x 100
+v: o | Critical spares on site with a stock record | items | 118
+v: r | Critical spares required | items | 132 | 1-
+x: o / r * 100
+r: {r}% of critical spares are on site.
+ex: The new mill stand needs 132 critical spares; 118 are received, inspected and stored.
+int: List the missing items with their lead times; long-lead items are the critical ones.
+q: Will we have the parts we need if something fails early?
+rel: maintenance-readiness | spare-parts-fill-rate | critical-readiness-gaps
+mis: Counting parts on order as on site | No stock record, so nobody can find the part | Storing spares without preservation
+
+## documentation-readiness
+n: Documentation Readiness
+lib: pm.readiness
+unit: %
+def: Operating procedures, maintenance manuals, drawings and data sheets issued for use at the asset (as-built and approved), as a percentage of those required for start-up.
+simple: Are the documents people will need to run and fix the asset ready to use?
+why: Operators and maintainers work from procedures and drawings; outdated or missing documents cause errors and delays.
+f: Documentation readiness = documents issued for use / documents required for start-up x 100
+v: i | Documents issued for use | documents | 228
+v: r | Documents required for start-up | documents | 250 | 1-
+x: i / r * 100
+r: {r}% of required documents are issued for use.
+ex: A new line needs 250 documents at start-up: operating procedures, maintenance manuals, loop diagrams and P&IDs. 228 are approved and issued.
+int: Safety-related procedures and drawings belong on the critical list.
+q: Do people have the documents they need to run and maintain the asset?
+rel: documentation-completeness | maintenance-readiness | process-readiness
+mis: Issuing design drawings instead of as-built | Counting drafts | Leaving vendor documents in English only where operators need another language
+
+## staffing-readiness
+n: Staffing Readiness
+lib: pm.readiness | cm.readiness
+unit: %
+def: Positions needed to operate and maintain the asset at start-up that are filled by people in post, as a percentage of positions required.
+simple: Do we have the people we need, in their roles, before start-up?
+why: Training and procedures depend on people being hired and in post early enough.
+f: Staffing readiness = positions filled / positions required for start-up x 100
+v: f | Positions filled | positions | 49
+v: r | Positions required for start-up | positions | 54 | 1-
+x: f / r * 100
+r: {r}% of start-up positions are filled.
+ex: A new line needs 54 positions across four shifts; 49 are filled.
+int: Check by shift and by key role, such as shift supervisors and instrument technicians.
+q: Do we have the people in post to run the asset?
+rel: training-readiness | resource-availability | critical-readiness-gaps
+mis: Counting offers as filled positions | Borrowing people from other lines and leaving those short | Ignoring leave cover
+
+## process-readiness
+n: Process Readiness
+lib: pm.readiness | cm.readiness
+unit: %
+def: Operating and business processes for the new asset (procedures, standard work, quality checks, scheduling and reporting) approved and trialled, as a percentage of those required for start-up.
+simple: Are the ways of working for the new asset defined, approved and tried?
+why: Equipment can be ready while the processes around it, such as scheduling, quality release and shift handover, are not.
+f: Process readiness = processes approved and trialled / processes required x 100
+v: a | Processes approved and trialled | processes | 36
+v: r | Processes required for start-up | processes | 42 | 1-
+x: a / r * 100
+r: {r}% of required processes are approved and trialled.
+ex: The new line needs 42 processes ready: start-up and shutdown procedures, standard work, quality release, scheduling and shift handover. 36 are approved and trialled.
+int: A procedure written but not trialled is not ready; trial it in commissioning.
+q: Are our ways of working ready for the new asset?
+rel: documentation-readiness | standard-work-adherence | startup-readiness
+mis: Approving procedures nobody has tried | Copying procedures from another line without adapting them | Leaving business processes, such as quality release, until after start-up
+
+## commissioning-completion
+n: Equipment Commissioning Completion
+aka: Commissioning completion
+lib: pm.readiness | pm.capex
+unit: %
+def: Systems or subsystems that have completed commissioning (tested and shown to work as designed) as a percentage of systems in the commissioning plan.
+simple: How much of the plant has been tested and shown to work.
+why: Commissioning is where design and construction errors are found; completion shows how close the asset is to being able to run.
+f: Commissioning completion = systems commissioned / systems in the commissioning plan x 100
+v: c | Systems commissioned | systems | 37
+v: n | Systems in the commissioning plan | systems | 44 | 1-
+x: c / n * 100
+r: {r}% of systems are commissioned.
+ex: A furnace modernization has 44 systems in its commissioning plan (combustion, cooling water, hydraulics, controls and others); 37 are commissioned.
+int: Mechanical completion comes before commissioning, and commissioning before operational readiness; report each separately.
+q: How much of the plant has been proven to work?
+rel: system-integration-readiness | startup-readiness | handover-readiness
+mis: Counting systems as commissioned with open punch items that affect function | Skipping integrated tests to save time | Commissioning without operations present
+
+## system-integration-readiness
+n: System Integration Readiness
+lib: pm.readiness | pm.agile
+unit: %
+def: Interfaces between control, IT and business systems for the new asset that have passed end-to-end testing, as a percentage of interfaces required for start-up.
+simple: Have we tested that the systems talk to each other properly?
+why: Many start-up problems are at the interfaces: a level-2 model that does not receive orders, or a quality system that does not get test results.
+f: Integration readiness = interfaces passed end-to-end testing / interfaces required x 100
+v: p | Interfaces passed end-to-end testing | interfaces | 21
+v: r | Interfaces required for start-up | interfaces | 26 | 1-
+x: p / r * 100
+r: {r}% of interfaces have passed end-to-end testing.
+ex: A rolling mill automation project has 26 interfaces between the level-1 controls, the level-2 model, the MES, the quality system and the ERP; 21 have passed end-to-end tests.
+int: Test with real production data and with the people who will use the outputs.
+q: Do the systems work together, end to end?
+rel: commissioning-completion | startup-readiness | change-deployment-success-rate
+mis: Testing each system alone and calling it integration | Testing with clean data only | Leaving the business-system interfaces until after start-up
+
+## safety-readiness
+n: Safety Readiness
+aka: Pre-startup safety review completion
+lib: pm.readiness | cm.moc
+fam: pmready
+unit: %
+def: Pre-startup safety review items closed with evidence, as a percentage of the review items required before hazardous materials or energy are introduced.
+simple: Have all the safety checks been done and closed before we start?
+why: Start-up is when new or changed equipment first meets hazardous energy or materials; the pre-startup review is the last safeguard.
+f: Safety readiness = pre-startup safety review items closed with evidence / items required x 100
+fx: In US process safety rules the review confirms that construction matches design, procedures are in place, the hazard analysis is resolved and people are trained; other jurisdictions and industries set their own requirements
+ref: osha-psm
+v: c | Review items closed with evidence | items | 141
+v: r | Review items required | items | 144 | 1-
+x: c / r * 100
+r: {r}% of pre-startup safety review items are closed.
+ex: The pre-startup review for a new hydrogen annealing furnace has 144 items; 141 are closed with evidence.
+int: The required result is 100% of the items marked as start-up critical. Three open items mean the furnace does not start.
+q: Is it safe to introduce energy and materials?
+rel: critical-readiness-gaps | moc-psv-completion | permit-readiness
+mis: Closing items on a promise instead of evidence | Running the review after start-up has begun | Treating the review as paperwork for the project team alone
+
+## permit-readiness
+n: Permit Readiness
+lib: pm.readiness | pm.capex
+unit: %
+def: Permits, licences and regulatory approvals required to start operating, such as environmental, pressure equipment and electrical approvals, obtained as a percentage of those required.
+simple: Do we have every permit we need to operate?
+why: Starting without a required permit is a legal breach and can stop the plant.
+f: Permit readiness = permits obtained / permits required to operate x 100
+v: o | Permits obtained | permits | 11
+v: r | Permits required to operate | permits | 12 | 1-
+x: o / r * 100
+r: {r}% of required permits are in hand.
+ex: A new acid regeneration plant needs 12 permits and approvals to operate; 11 are in hand and the air emissions approval is pending.
+int: Every permit required to operate is a critical item; partial readiness does not allow start-up.
+q: Can we legally start operating?
+rel: safety-readiness | critical-readiness-gaps | environmental-compliance-rate
+mis: Assuming an application is an approval | Missing conditions attached to a permit | Discovering a permit need late because nobody owned the list
+
+## handover-readiness
+n: Operational Handover Readiness
+aka: Handover dossier completion
+lib: pm.readiness | pm.capex
+unit: %
+def: Handover dossier items (as-built documents, test records, punch list close-out, training records and warranties) accepted by operations, as a percentage of the items required for formal handover.
+simple: Is everything operations needs to accept the asset ready and accepted?
+why: Handover moves responsibility from the project to operations. Accepting with gaps moves the project's problems onto the plant.
+f: Handover readiness = handover items accepted by operations / handover items required x 100
+v: a | Handover items accepted | items | 168
+v: r | Handover items required | items | 190 | 1-
+x: a / r * 100
+r: {r}% of handover items have been accepted by operations.
+ex: The handover dossier for a new reheat furnace has 190 items; operations has accepted 168.
+int: Agree in advance which items can be handed over with a dated plan and which must be closed first.
+q: Is the project ready to hand the asset to operations?
+rel: deliverable-acceptance-rate | commissioning-completion | capital-project-completion-rate
+mis: Handing over with open safety punch items | Accepting documents without checking them | Treating handover as the end of the project's obligations
+
+## startup-readiness
+n: Start-Up Readiness
+lib: pm.readiness
+unit: %
+def: Start-up checklist items complete with evidence, as a percentage of the items on the start-up checklist, reported together with the number of open critical items.
+simple: How much of the final start-up checklist is done, and whether anything critical is left.
+why: It is the final go or no-go check that brings all the readiness areas together.
+f: Start-up readiness = checklist items complete / checklist items x 100; go only if open critical items = 0
+v: c | Checklist items complete | items | 212
+v: n | Checklist items | items | 220 | 1-
+x: c / n * 100
+r: {r}% of the start-up checklist is complete. Check the critical items before deciding.
+ex: The day before start-up, 212 of 220 checklist items are complete. One of the 8 open items is critical: the emergency stop loop test on the entry section.
+int: 96.4% complete with one open critical item is a no-go. The decision rests on the critical items, not the percentage.
+q: Are we ready to start up?
+rel: critical-readiness-gaps | operational-readiness-index | commissioning-completion
+mis: Deciding on the percentage | Moving critical items to a post-start-up list | Signing the checklist without walking the plant
+
+@set fam: pmagile
+
+## sprint-velocity
+n: Sprint Velocity
+lib: pm.agile
+dir: context
+unit: points per sprint
+dp: 1
+def: The average amount of work, in the team's own estimating unit such as story points, completed to the definition of done per sprint over recent sprints.
+simple: How much work this team usually finishes in a sprint.
+why: It helps the team plan how much to take on next. It is a planning aid for one team, not a performance measure.
+f: Velocity = sum of points completed in the last N sprints / N
+fx: Points completed = items that met the definition of done in the sprint | N = usually the last three to six sprints
+v: p | Points completed in the last three sprints | points | 126
+v: n | Sprints | sprints | 3 | 1-
+x: p / n
+r: The team completes about {r} points a sprint.
+ex: A team building a maintenance work-order app completed 38, 45 and 43 points in its last three sprints.
+int: Velocity depends on how each team estimates, so it cannot be compared between teams. The Scrum Guide does not define it.
+q: How much should this team plan to take on next sprint?
+rel: sprint-burndown | predictability | throughput
+mis: Comparing velocity between teams | Setting velocity targets, which inflates estimates | Counting partly done work
+
+## sprint-burndown
+n: Sprint Burndown Variance
+aka: Sprint burndown
+lib: pm.agile
+dir: lower
+unit: points
+dp: 1
+def: The work remaining in the sprint on a given day minus the work that would remain on an even burn from the sprint start to zero on its last day.
+simple: Whether the team is ahead of or behind an even pace through the sprint.
+why: A burndown shows early in the sprint whether the goal is at risk, so the team can adjust scope or remove blockers.
+f: Burndown variance = remaining work today - total sprint work x (1 - days elapsed / sprint days)
+v: r | Work remaining today | points | 24
+v: t | Total sprint work at the start | points | 42
+v: d | Days elapsed | days | 6
+v: s | Sprint length | days | 10 | 1-
+x: r - t * (1 - d / s)
+r: The team is {r} points behind an even pace. Negative is ahead.
+ex: On day 6 of a 10-day sprint, a team that started with 42 points has 24 left.
+int: The chart matters more than one day's number: a flat line means work is stuck; a jump up means scope was added. The Scrum Guide lists burn-downs as a forecasting practice, not a requirement.
+q: Is the sprint on track to meet its goal?
+rel: sprint-burnup | sprint-goal-achievement | blocked-work-percentage
+mis: Expecting a straight line every day | Adding work mid-sprint without showing it | Burning down hours instead of finished work
+
+## sprint-burnup
+n: Burnup Completion
+aka: Sprint burnup | Release burnup
+lib: pm.agile
+unit: %
+dp: 1
+def: Work completed to date as a percentage of the current total scope of the sprint or release, with scope changes shown as a separate line on the chart.
+simple: How much of the current scope is done, with any scope growth visible.
+why: Unlike a burndown, a burnup shows completed work and total scope separately, so added scope cannot hide as slow progress.
+f: Burnup completion = work completed / current total scope x 100
+v: c | Work completed | points | 310
+v: s | Current total scope | points | 480 | 1-
+x: c / s * 100
+r: {r}% of the current scope is complete.
+ex: A release started at 420 points; scope has grown to 480 and 310 points are done.
+int: Read the two lines: if scope rises as fast as completion, the release date keeps moving.
+q: How much of the release is done, and is scope growing?
+rel: sprint-burndown | scope-change-rate | delivery-frequency
+mis: Hiding scope growth by re-estimating | Counting work not yet done | Comparing burnups across teams
+
+## work-item-cycle-time
+n: Work Item Cycle Time
+aka: Agile cycle time
+lib: pm.agile | cm.implementation
+dir: lower
+unit: days
+dp: 1
+def: The average elapsed time from when work starts on an item to when it is finished to the definition of done.
+simple: How long a piece of work takes once someone starts it.
+why: It is one of the most useful flow measures: shorter, steadier cycle times mean more predictable delivery.
+f: Cycle time = sum of (done date - start date) / items finished
+fx: Not the same as manufacturing cycle time, which is the interval between units off a line
+v: s | Sum of start-to-done days | days | 214
+v: n | Items finished | items | 36 | 1-
+x: s / n
+r: Items took {r} days from start to done on average.
+ex: In a month a team finished 36 items, which together took 214 days from start to done.
+int: Look at the spread, not only the average. The 85th percentile is a useful forecast for how long most items take.
+q: How long does work take once we start it?
+rel: lead-time | wip | throughput 
+mis: Starting the clock at a different point for different items | Ignoring items that are blocked for weeks | Comparing teams with very different work
+
+## sprint-goal-achievement
+n: Sprint Goal Achievement
+lib: pm.agile
+unit: %
+def: Sprints in which the team met the sprint goal, as a percentage of sprints completed in the period.
+simple: How often the team achieves what it set out to do in a sprint.
+why: The Scrum Guide defines the sprint goal as the single objective of the sprint; meeting it shows the team can plan and deliver.
+f: Goal achievement = sprints with the goal met / sprints completed x 100
+ref: scrum-guide
+v: m | Sprints with the goal met | sprints | 9
+v: c | Sprints completed | sprints | 12 | 1-
+x: m / c * 100
+r: The team met its sprint goal in {r}% of sprints.
+ex: Over 12 sprints, a team met its sprint goal 9 times.
+int: The goal is an outcome, not a list. Meeting it while finishing fewer items can be a good sprint.
+q: Does the team deliver what it plans?
+rel: predictability | sprint-burndown | sprint-velocity
+mis: Setting goals so vague they are always met | Treating the goal as all items in the sprint | Changing the goal mid-sprint
+
+## blocked-work-percentage
+n: Blocked Work Percentage
+lib: pm.agile | pm.program
+dir: lower
+unit: %
+def: Work items in progress that are blocked, waiting on another team, a decision or an external party, as a percentage of all work items in progress, averaged over the period.
+simple: How much of our started work is stuck.
+why: Blocked work raises cycle time and work in progress, and it usually points to dependencies outside the team.
+f: Blocked work % = average blocked items in progress / average items in progress x 100
+v: b | Average blocked items in progress | items | 5
+v: w | Average items in progress | items | 18 | 0.01-
+x: b / w * 100
+r: {r}% of work in progress is blocked.
+ex: Over a month, a team had about 18 items in progress at a time, of which about 5 were blocked.
+int: Record the reason for each block; dependencies on one other team usually explain most of it.
+q: How much of our work is stuck?
+rel: work-item-cycle-time | dependency-delivery-rate | wip
+mis: Not marking items as blocked | Starting new work instead of clearing blocks | Ignoring blocks that last less than a day
+
+## predictability
+n: Delivery Predictability (Agile)
+aka: Say-do ratio | Commitment reliability
+lib: pm.agile
+std: org
+unit: %
+def: Planned items completed in the planning interval as a percentage of items the team planned to complete, over sprints or program increments.
+simple: How much of what we planned we actually delivered.
+why: Stakeholders plan around team forecasts; predictability shows whether they can.
+f: Predictability = planned items completed / planned items x 100
+v: c | Planned items completed | items | 41
+v: p | Planned items | items | 48 | 1-
+x: c / p * 100
+r: The team delivered {r}% of what it planned.
+ex: Over a program increment, a team planned 48 items and completed 41 of them.
+int: Very high values can mean the team plans too little. Many organizations look for a steady band rather than 100%.
+q: Can others rely on this team's plans?
+rel: sprint-goal-achievement | delivery-predictability | sprint-velocity
+mis: Counting unplanned work as planned | Planning less to look reliable | Comparing teams with different item sizes
+
+## delivery-frequency
+n: Delivery Frequency
+lib: pm.agile
+unit: releases per month
+dp: 1
+def: The number of releases of working product or functionality to its users in a period, divided by the months in the period.
+simple: How often users get something new they can use.
+why: Frequent delivery shortens feedback loops and spreads risk; deployment frequency counts technical deployments, while delivery frequency counts what reaches users.
+f: Delivery frequency = releases to users / months in the period
+v: r | Releases to users | releases | 9
+v: m | Months in the period | months | 6 | 0.01-
+x: r / m
+r: Users received {r} releases a month.
+ex: A maintenance app team made 9 releases to plant users in six months.
+int: Count only releases users can use. Releases behind a switch nobody turns on are not deliveries.
+q: How often do users get working product?
+rel: deployment-frequency | lead-time | sprint-burnup
+mis: Counting internal deployments as deliveries | Releasing small changes to raise the count | Ignoring what users actually adopted
+
+@set fam: pmpmo
+
+## delivery-predictability
+n: Project Delivery Predictability
+lib: pm.pmo | pm.portfolio
+std: org
+unit: %
+def: Projects completed within the organization's tolerance of their baseline finish date and baseline cost, as a percentage of projects completed in the period.
+simple: How many projects finished close to the date and cost we committed to.
+why: Predictability is what sponsors and operations value most from a PMO: they can plan around commitments.
+f: Predictability = projects within tolerance on date and cost / projects completed x 100
+fx: Tolerance is organization-defined, for example within 10% of baseline duration and cost
+v: w | Projects within tolerance | projects | 15
+v: c | Projects completed | projects | 22 | 1-
+x: w / c * 100
+r: {r}% of completed projects finished within tolerance of their baseline.
+ex: Of 22 projects completed in a year, 15 finished within 10% of their baseline date and cost.
+int: Read it with project success, which also asks whether the scope and benefits were delivered.
+q: Do our projects finish where we said they would?
+rel: project-success-rate | portfolio-forecast-accuracy | schedule-slippage
+mis: Measuring against re-baselines only | Different tolerances for different projects | Leaving out cancelled projects without saying so
+
+## project-manager-capacity
+n: Project Manager Load
+aka: Project manager capacity
+lib: pm.pmo | pm.resource
+std: org
+dir: range
+unit: % of capacity
+dp: 1
+def: The sum of the complexity-weighted projects assigned to project managers, divided by the sum of their capacity in the same weighted units, as a percentage.
+simple: How loaded our project managers are, counting large projects as more work than small ones.
+why: Overloaded project managers are a common, hidden cause of slips across a portfolio.
+f: PM load = sum of weighted projects assigned / sum of PM capacity in weighted units x 100
+fx: Weights are organization-defined, for example small = 1, medium = 2, large = 4 | Capacity per full-time project manager, for example 6 units
+v: w | Weighted projects assigned | units | 52
+v: c | Total project manager capacity | units | 48 | 1-
+x: w / c * 100
+r: Project managers are loaded to {r}% of their capacity.
+ex: Eight project managers have capacity for 6 weighted units each (48). Assigned projects add up to 52 units.
+int: Look at individuals as well as the total; one manager at 150% is a risk even if the total is 100%.
+q: Do our project managers have the capacity to manage what they have?
+rel: resource-overallocation | portfolio-capacity-utilization | improvement-portfolio-wip
+mis: Counting projects without weighting | Ignoring operational duties | Comparing with other organizations' weighting schemes
+
+## pmo-satisfaction
+n: PMO Service Satisfaction
+lib: pm.pmo
+std: org
+unit: % satisfied
+def: Sponsors, project managers and functional managers who rate the PMO's services as satisfactory or better, as a percentage of survey respondents.
+simple: How useful the people we serve find the PMO.
+why: A PMO that people find unhelpful gets bypassed, and its processes stop being followed.
+f: Satisfaction = respondents rating satisfactory or better / respondents x 100
+v: s | Respondents rating satisfactory or better | people | 31
+v: n | Respondents | people | 42 | 1-
+x: s / n * 100
+r: {r}% of respondents are satisfied with the PMO.
+ex: A yearly survey of sponsors and project managers had 42 responses; 31 rated the PMO satisfactory or better.
+int: Read the comments; they usually point to the one or two processes people find heavy.
+q: Do the people we serve find the PMO useful?
+rel: pmo-process-adoption | customer-satisfaction | governance-compliance-rate
+mis: Surveying only project managers | Leading questions | Reporting the score without the response rate
+
+## prioritization-compliance
+n: Project Prioritization Compliance
+lib: pm.pmo | pm.portfolio
+std: org
+unit: %
+def: Projects started in the period that were approved through the portfolio prioritization process, in priority order and within capacity, as a percentage of projects started.
+simple: How many projects started through the agreed priority process rather than around it.
+why: Projects started outside the process take capacity from the projects the organization decided matter most.
+f: Prioritization compliance = projects started through the process / projects started x 100
+v: c | Projects started through the process | projects | 16
+v: s | Projects started | projects | 21 | 1-
+x: c / s * 100
+r: {r}% of projects started went through the prioritization process.
+ex: Twenty-one projects started this year; 16 were approved through the portfolio process and 5 were started directly by departments.
+int: Look at who started the exceptions and why; the process may be too slow for urgent work.
+q: Are projects starting in the order we agreed?
+rel: project-prioritization-score | portfolio-capacity-utilization | stage-gate-compliance
+mis: Excluding projects started under another name | No fast track for urgent safety work | Counting approval after the start as compliance
+
+## project-closure-compliance
+n: Project Closure Compliance
+lib: pm.pmo | pm.governance
+unit: %
+def: Projects formally closed within the agreed time after completion, with financial close, handover, lessons and benefit ownership recorded, as a percentage of projects that completed.
+simple: How many finished projects were closed properly and on time.
+why: Projects left open keep charging costs, hide their final result and lose their lessons.
+f: Closure compliance = projects closed properly within the agreed time / projects completed x 100
+fx: Agreed time is organization-defined, for example 60 days after handover
+v: c | Projects closed properly in time | projects | 14
+v: n | Projects completed | projects | 22 | 1-
+x: c / n * 100
+r: {r}% of completed projects were closed properly in time.
+ex: Of 22 projects completed in a year, 14 were closed within 60 days with all closure items recorded.
+int: Check that benefit ownership was handed over; that is the closure item most often skipped.
+q: Are finished projects closed properly?
+rel: lessons-learned-implementation | benefit-owner-accountability | project-reporting-compliance
+mis: Closing financially but not handing over benefits | Leaving projects open to absorb other costs | Counting closure meetings as closure
+
+## pmo-process-adoption
+n: PMO Process Adoption
+lib: pm.pmo
+std: org
+unit: %
+def: Active projects using the required project management processes and tools for their size category, such as the standard schedule, risk register and status report, as a percentage of active projects.
+simple: How many projects actually use the methods we agreed.
+why: Common methods make projects comparable and let people move between them. Low adoption often means the methods do not fit.
+f: Process adoption = active projects using the required processes / active projects x 100
+v: u | Active projects using the required processes | projects | 24
+v: a | Active projects | projects | 30 | 1-
+x: u / a * 100
+r: {r}% of active projects use the agreed processes.
+ex: Of 30 active projects, 24 use the standard schedule template, risk register and monthly report.
+int: Ask the non-adopters why. Scaling the process to project size usually does more than enforcement.
+q: Are projects using the methods we agreed?
+rel: governance-compliance-rate | pmo-satisfaction | process-adoption-rate
+mis: Counting a template filled in once as use | Forcing the full process on small projects | Measuring adoption without asking whether it helps
+
+## portfolio-visibility
+n: Portfolio Visibility
+lib: pm.pmo | pm.portfolio
+unit: %
+def: Active projects recorded in the portfolio system with a status, cost and schedule update no older than the reporting cycle, as a percentage of all active projects known to the organization.
+simple: How much of our project work can leadership actually see.
+why: Projects outside the portfolio system take money and people without anyone weighing them against other work.
+f: Portfolio visibility = active projects in the system with a current update / active projects known x 100
+v: v | Projects in the system with a current update | projects | 27
+v: k | Active projects known | projects | 34 | 1-
+x: v / k * 100
+r: {r}% of active projects are visible with current data.
+ex: The portfolio system shows 27 active projects with current updates; a survey of departments finds 34 active projects in total.
+int: The hard part is the denominator; a periodic sweep of budgets and timesheets finds projects that never registered.
+q: Can leadership see all the project work going on?
+rel: project-reporting-compliance | data-quality-score | prioritization-compliance
+mis: Counting only projects the PMO already knows about | Treating a stale entry as visible | Leaving out small projects that share the same people
+
+## project-audit-compliance
+n: Project Audit Compliance
+lib: pm.pmo | pm.governance
+unit: %
+def: Projects audited in the period with no major finding, as a percentage of projects audited.
+simple: How many audited projects had no serious problems.
+why: It gives a simple view of how well the project framework holds up when someone checks.
+f: Audit compliance = projects audited with no major finding / projects audited x 100
+v: c | Projects with no major finding | projects | 7
+v: a | Projects audited | projects | 9 | 1-
+x: c / a * 100
+r: {r}% of audited projects had no major finding.
+ex: Nine projects were audited this year; 7 had no major finding.
+int: Choose audit targets by risk, not at random, and say so when you report.
+q: Do our projects hold up when audited?
+rel: project-audit-findings | quality-audit-compliance | governance-compliance-rate
+mis: Auditing only projects known to be well run | Changing what counts as major | Not checking that findings were fixed
+
+## lessons-learned-implementation
+n: Lessons Learned Implementation Rate
+lib: pm.pmo | pm.governance | cm.sustain
+unit: %
+def: Lessons approved for action that have resulted in a change to a standard, template, checklist or gate criterion, as a percentage of lessons approved for action.
+simple: How many of our lessons actually changed the way we work.
+why: Lessons recorded but never acted on repeat on the next project.
+f: Implementation rate = lessons that changed a standard or process / lessons approved for action x 100
+v: i | Lessons that changed a standard or process | lessons | 18
+v: a | Lessons approved for action | lessons | 40 | 1-
+x: i / a * 100
+r: {r}% of approved lessons have changed how projects are run.
+ex: Over two years, 40 lessons from project close-outs were approved for action; 18 led to a change in a template, checklist or gate criterion.
+int: Check whether the same problem has come back on later projects; that is the real test.
+q: Are we learning from our projects?
+rel: project-closure-compliance | audit-finding-repeat-rate | sustainment-rate
+mis: Counting lessons recorded as lessons learned | Writing lessons too vague to act on | No owner for each lesson

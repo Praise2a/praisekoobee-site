@@ -14,12 +14,17 @@ D.dep.forEach(function(x){DEP[x[0]]=x[1]}); D.src.forEach(function(x){SRC[x[0]]=
 var OUT={}, IN={}; D.edges.forEach(function(e){(OUT[e.a]=OUT[e.a]||[]).push(e);(IN[e.b]=IN[e.b]||[]).push(e)});
 var CMPOF={}; D.comps.forEach(function(c){c.k.forEach(function(k){(CMPOF[k]=CMPOF[k]||[]).push(c)})});
 var crumbTail=document.getElementById('km-crumb-tail');
+var LIB={},LIBA={}; (D.libs||[]).forEach(function(L){LIB[L[0]]=L; L[3].forEach(function(a){LIBA[L[0]+'.'+a[0]]=[L[1],a[1],L[0],a[0]]})});
+D.guides=D.guides||[]; D.dash=D.dash||[]; D.scen=D.scen||[];
+function inLib(k,key){var l=k.lib||[]; if(!key)return true; if(LIB[key])return l.some(function(x){return x.indexOf(key+'.')===0});
+  if(key==='cm.ocm')return l.some(function(x){return x.indexOf('cm.')===0&&x!=='cm.moc'}); return l.indexOf(key)>-1}
+function libName(key){return LIB[key]?LIB[key][1]:key==='cm.ocm'?'Organizational Change Management':(LIBA[key]?LIBA[key][0]+': '+LIBA[key][1]:key)}
 var KIND={math:'Mathematical relationship',corr:'Operational correlation',cause:'Potential causal relationship'};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9%]+/g,' ').trim()}
 function parseHash(){var h=location.hash.replace(/^#\/?/,''),q={},p=h.split('?');(p[1]||'').split('&').forEach(function(kv){if(!kv)return;var i=kv.indexOf('=');q[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});return {parts:p[0].split('/').filter(Boolean),q:q}}
-function href(q){var s=[];['q','ind','cat','sq','dep','t','v','l'].forEach(function(k){if(q[k])s.push(k+'='+encodeURIComponent(q[k]))});return '#/'+(s.length?'?'+s.join('&'):'')}
+function href(q){var s=[];['q','ind','cat','sq','dep','t','v','l','lib'].forEach(function(k){if(q[k])s.push(k+'='+encodeURIComponent(q[k]))});return '#/'+(s.length?'?'+s.join('&'):'')}
 function kl(id){var k=K[id];return '<a href="#/kpi/'+id+'">'+esc(k.n)+(k.ab?' ('+esc(k.ab)+')':'')+'</a>'}
 function sqBadges(k){return '<span class="km-sq">'+D.sq.map(function(s){var on=k.sq.indexOf(s[0])>-1;return on?'<b title="'+esc(s[1])+'" data-sq="'+s[0]+'">'+s[0]+'</b>':''}).join('')+'</span>'}
 function list(a){return '<ul>'+(a||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
@@ -53,7 +58,7 @@ var IDX=D.k.map(function(k){
   var hay=function(a){return norm((a||[]).join(' '))};
   return {id:k.id,n:norm(k.n),ab:norm(k.ab),aka:hay(k.aka),def:norm(k.def+' '+k.simple),f:norm(k.f+' '+(k.fx||[]).join(' ')+' '+(k.unit||'')),
    prob:norm((k.bad||[]).join(' ')+' '+(k.why||'')+' '+(k.q||'')),ind:norm(k.ind.map(indName).join(' ')),dep:norm(k.dept.map(function(d){return DEP[d]}).join(' ')),
-   cat:norm(k.cat.map(function(c){return CAT[c][2]}).join(' '))};
+   cat:norm(k.cat.map(function(c){return CAT[c][2]}).join(' ')+' '+(k.lib||[]).map(function(l){return LIBA[l]?LIBA[l][0]+' '+LIBA[l][1]:''}).join(' '))};
 });
 var STOP={why:1,are:1,we:1,our:1,is:1,the:1,a:1,an:1,of:1,to:1,in:1,on:1,for:1,and:1,how:1,what:1,do:1,does:1,i:1,my:1,so:1,too:1,keep:1,getting:1,it:1,its:1,with:1,at:1,by:1,much:1,many:1,can:1,should:1,which:1,metric:1,metrics:1,kpi:1,kpis:1};
 function stem(w){if(w.length<5)return w;var r=w.replace(/ies$/,'y').replace(/(ing|ed|es|s)$/,'');if(/([a-z])\1$/.test(r)&&r.length>4)r=r.slice(0,-1);return r.length>=3?r:w}
@@ -68,7 +73,7 @@ function score(ix,q){if(!q)return 1;var all=q.split(' ').filter(Boolean),ws=all.
 function filter(q){var qq=norm(q.q),res=[],pass={},sc={};
   IDX.forEach(function(ix){var k=K[ix.id];
     if(q.ind&&k.ind.indexOf(q.ind)<0&&!(q.u!=='0'&&k.ind.indexOf('all')>-1&&q.v!=='industry'))return;
-    if(q.cat&&k.cat.indexOf(q.cat)<0)return; if(q.sq&&k.sq.indexOf(q.sq)<0)return; if(q.dep&&k.dept.indexOf(q.dep)<0)return;
+    if(q.lib&&!inLib(k,q.lib))return; if(q.cat&&k.cat.indexOf(q.cat)<0)return; if(q.sq&&k.sq.indexOf(q.sq)<0)return; if(q.dep&&k.dept.indexOf(q.dep)<0)return;
     if(q.t&&!(k.type===q.t||(q.t!=='both'&&k.type==='both')))return; if(q.l&&k.n.charAt(0).toUpperCase()!==q.l)return;
     pass[ix.id]=1; var s=score(ix,qq); if(s>0)sc[ix.id]=s});
   if(qq){ // bring in metrics joined by a connection to the strongest matches, so "downtime" also finds availability, MTBF, MTTR and OEE
@@ -87,22 +92,26 @@ function grid(ids,limit,note){var s='<div class="km-grid">';ids.slice(0,limit||i
 /* ---------- browse ---------- */
 function opt(list,val,all){return '<option value="">'+all+'</option>'+list.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===val?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
 var PAGE=48;
+function libOpts(v){var h='<option value="">All metrics</option>';(D.libs||[]).forEach(function(L){h+='<optgroup label="'+esc(L[1])+'"><option value="'+L[0]+'"'+(v===L[0]?' selected':'')+'>All '+esc(L[1])+'</option>'+
+  (L[0]==='cm'?'<option value="cm.ocm"'+(v==='cm.ocm'?' selected':'')+'>Organizational Change Management</option>':'')+
+  L[3].map(function(a){var key=L[0]+'.'+a[0];return '<option value="'+key+'"'+(v===key?' selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</optgroup>'});return h}
 function browse(q){
   setTitle('KPI and Metrics Dictionary'); crumbs([]);
   var ids=filter(q), v=q.v||'all', R=D.report;
   var h='<div class="page-head km-head"><div><span class="status-label"><i></i>Learning Hub &middot; Reference</span><h1 style="margin-top:20px">Industry <em>Metrics.</em></h1>'+
    '<p class="standfirst">Formulas, examples and what drives each one. Pick an industry, find the measures that matter there, see how each is calculated, work one out with your own numbers and see what moves it. Every worked example uses invented figures, and a benchmark appears only where a public source supports it.</p></div>'+
    '<dl class="km-facts"><div><dt>'+R.total+'</dt><dd>metrics, one record each</dd></div><div><dt>'+R.calc+'</dt><dd>with a working calculator</dd></div><div><dt>30</dt><dd>industries</dd></div><div><dt>'+R.edges+'</dt><dd>KPI connections</dd></div></dl></div>'+
-   '<nav class="km-quick" aria-label="Ways in"><a href="#/steel">Steel by process area</a><a href="#/compare">Compare metrics</a><a href="#/connections">KPI Connections</a><a href="#/az">A to Z index</a><a href="#/about">Coverage and sources</a></nav>';
+   '<nav class="km-quick" aria-label="Ways in">'+(D.libs||[]).map(function(L){return '<a href="#/lib/'+L[0]+'">'+esc(L[1])+'</a>'}).join('')+'<a href="#/steel">Steel by process area</a><a href="#/compare">Compare metrics</a><a href="#/connections">KPI Connections</a><a href="#/az">A to Z index</a><a href="#/about">Coverage and sources</a></nav>';
   h+='<form class="km-bar" id="km-form" role="search"><div class="km-q"><label for="km-q">Search by name, abbreviation, formula or problem</label><input id="km-q" type="search" value="'+esc(q.q||'')+'" placeholder="For example: downtime, OEE, scrap, kWh per tonne" autocomplete="off"></div>'+
    '<div class="km-sel"><label>Industry<select id="km-ind">'+opt(D.ind,q.ind,'All industries')+'</select></label>'+
    '<label>Category<select id="km-cat">'+opt(D.cat.map(function(c){return [c[0],c[1]+'. '+c[2]]}),q.cat,'All categories')+'</select></label>'+
    '<label>SQCDME<select id="km-sq">'+opt(D.sq,q.sq,'All dimensions')+'</select></label>'+
+   '<label>Specialist library<select id="km-lib">'+libOpts(q.lib)+'</select></label>'+
    '<label>Department<select id="km-dep">'+opt(D.dep,q.dep,'All departments')+'</select></label>'+
    '<label>Type<select id="km-t">'+opt([['leading','Leading'],['lagging','Lagging'],['both','Both, depending on use']],q.t,'Leading and lagging')+'</select></label></div>'+
    '<div class="km-views" role="group" aria-label="View">'+[['all','All metrics'],['industry','By industry'],['category','By category'],['sqcdme','By SQCDME']].map(function(x){return '<a href="'+href(Object.assign({},q,{v:x[0]==='all'?'':x[0]}))+'" aria-current="'+(v===x[0])+'">'+x[1]+'</a>'}).join('')+'</div>'+
    '<div class="km-az" aria-label="First letter">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(L){var has=ORDER.some(function(id){return K[id].n.charAt(0).toUpperCase()===L});return has?'<a href="'+href(Object.assign({},q,{l:q.l===L?'':L}))+'" aria-current="'+(q.l===L)+'">'+L+'</a>':'<span>'+L+'</span>'}).join('')+'</div>'+
-   '<p class="km-count" role="status">'+ids.length+' metric'+(ids.length===1?'':'s')+(q.q||q.ind||q.cat||q.sq||q.dep||q.t||q.l?' match. <a href="#/">Clear all filters</a>':'')+'</p></form>';
+   '<p class="km-count" role="status">'+ids.length+' metric'+(ids.length===1?'':'s')+(q.q||q.ind||q.cat||q.sq||q.dep||q.t||q.l||q.lib?' match. <a href="#/">Clear all filters</a>':'')+'</p></form>';
   if(q.ind) h+='<p class="km-note">Showing metrics tagged for '+esc(IND[q.ind])+' and cross-industry metrics that apply to every industry. <a href="#/industry/'+q.ind+'">Open the '+esc(IND[q.ind])+' view</a> for industry notes.</p>';
   if(norm(q.q)&&ids.length>1) h+=searchLinks(ids.slice(0,14));
   if(!ids.length) h+='<div class="km-empty"><b>No metric matches.</b><p>Try a shorter word, an abbreviation such as MTTR, or clear a filter.</p></div>';
@@ -117,10 +126,10 @@ function browse(q){
 function searchLinks(ids){var set={};ids.forEach(function(i){set[i]=1});var es=D.edges.filter(function(e){return set[e.a]&&set[e.b]});if(!es.length)return '';
   return '<details class="km-rel" open><summary>How these results connect ('+es.length+')</summary><ul>'+es.slice(0,12).map(function(e){return '<li>'+kl(e.a)+' <span class="km-arrow">'+(e.s==='+'?'raises':'lowers')+'</span> '+kl(e.b)+' <span class="km-kind km-'+e.k+'">'+KIND[e.k]+'</span></li>'}).join('')+'</ul><p class="km-small">Correlations and potential causes are not proof that one metric drives the other. <a href="#/connections/'+ids[0]+'">Open KPI Connections</a></p></details>'}
 function wireForm(q){var f=document.getElementById('km-form');if(!f)return;var t;
-  function go(){var n={q:document.getElementById('km-q').value.trim(),ind:val('km-ind'),cat:val('km-cat'),sq:val('km-sq'),dep:val('km-dep'),t:val('km-t'),v:q.v,l:q.l};var h=href(n);if(h!==location.hash){history.replaceState(null,'',h);render(true)}}
+  function go(){var n={q:document.getElementById('km-q').value.trim(),ind:val('km-ind'),cat:val('km-cat'),sq:val('km-sq'),dep:val('km-dep'),t:val('km-t'),lib:val('km-lib'),v:q.v,l:q.l};var h=href(n);if(h!==location.hash){history.replaceState(null,'',h);render(true)}}
   function val(id){return document.getElementById(id).value}
   f.addEventListener('submit',function(e){e.preventDefault();go()});
-  ['km-ind','km-cat','km-sq','km-dep','km-t'].forEach(function(id){document.getElementById(id).addEventListener('change',go)});
+  ['km-ind','km-cat','km-sq','km-dep','km-t','km-lib'].forEach(function(id){document.getElementById(id).addEventListener('change',go)});
   var qi=document.getElementById('km-q');qi.addEventListener('input',function(){clearTimeout(t);t=setTimeout(go,250)});
 }
 
@@ -190,10 +199,10 @@ function kpi(id){var k=K[id]; if(!k){app.innerHTML='<div class="km-empty"><b>Tha
    '<span class="status-label"><i></i>'+k.cat.map(function(c){return esc(CAT[c][2])}).join(' &middot; ')+'</span><h1>'+esc(k.n)+(k.ab?' <em>('+esc(k.ab)+')</em>':'')+'</h1>'+
    (k.aka?'<p class="km-small">Also called: '+esc(k.aka.join(', '))+'</p>':'')+'<p class="km-defn">'+esc(k.def)+'</p>'+
    '<nav class="km-toc" aria-label="On this page">'+[['s-def','Definition'],['s-why','Why it matters'],['s-f','Formula'],['s-ex','Worked example'],['s-int','Interpretation'],['s-mis','Common mistakes'],['s-imp','Improvement'],['s-rel','Related KPIs'],['s-ind','Industry applications'],['s-facts','Fact sheet']].map(function(x){return '<a href="#/kpi/'+id+'" data-jump="'+x[0]+'">'+x[1]+'</a>'}).join('')+'</nav></header>';
-  h+='<dl class="km-tags"><div><dt>SQCDME</dt><dd>'+k.sq.map(function(s){return esc(SQ[s])}).join(', ')+'</dd></div><div><dt>Type</dt><dd>'+esc(D.types[k.type])+'</dd></div><div><dt>Direction</dt><dd>'+esc(D.dirs[k.dir])+'</dd></div><div><dt>Unit</dt><dd>'+esc(k.unit)+'</dd></div></dl>';
+  h+='<dl class="km-tags"><div><dt>SQCDME</dt><dd>'+k.sq.map(function(s){return esc(SQ[s])}).join(', ')+'</dd></div><div><dt>Type</dt><dd>'+esc(D.types[k.type])+'</dd></div><div><dt>Direction</dt><dd>'+esc(D.dirs[k.dir])+'</dd></div><div><dt>Unit</dt><dd>'+esc(k.unit)+'</dd></div></dl>'+(k.lib?'<p class="km-libs">'+k.lib.map(function(l){return '<a href="#/lib/'+LIBA[l][2]+'/'+LIBA[l][3]+'">'+esc(LIBA[l][0]+': '+LIBA[l][1])+'</a>'}).join('')+'</p>':'');
   h+=sec('s-def','A. Definition','<p>'+esc(k.def)+'</p><h3>In plain words</h3><p>'+esc(k.simple)+'</p><p class="km-q"><span>The management question it answers</span>'+esc(k.q)+'</p>'+(k.learn?'<p class="km-gl">Learn it in depth: <a href="'+esc(k.learn.split('|')[0].trim())+'">'+esc((k.learn.split('|')[1]||'').trim())+'</a></p>':'')+(k.gl?'<p class="km-gl">Also in the Glossary: '+k.gl.map(function(g){return '<a href="/library/glossary/#/term/'+g+'">'+esc((D.gln&&D.gln[g])||g.replace(/-/g,' '))+'</a>'}).join(', ')+'. The Glossary entry explains the idea; this page gives the formula, a worked example and a calculator.</p>':''));
   h+=sec('s-why','B. Why it matters','<p>'+esc(k.why)+'</p>');
-  h+=sec('s-f','C. Formula','<p class="km-formula">'+esc(k.f)+'</p>'+(k.fx?'<h3>What each term means</h3>'+list(k.fx):'')+(k.alt?'<h3>Alternative definitions</h3><p>'+esc(k.alt)+'</p>':'')+(k.nocalc?'<p class="km-note"><b>No calculator.</b> '+esc(k.nocalc)+'</p>':''));
+  h+=sec('s-f','C. Formula','<p class="km-formula">'+esc(k.f)+'</p>'+(k.std?'<p class="km-std km-std-'+k.std+'"><b>'+esc(D.std[k.std].split(':')[0])+'.</b> '+esc(D.std[k.std].split(': ').slice(1).join(': '))+'</p>':'')+(k.fx?'<h3>What each term means</h3>'+list(k.fx):'')+(k.alt?'<h3>Alternative definitions</h3><p>'+esc(k.alt)+'</p>':'')+(k.nocalc?'<p class="km-note"><b>No calculator.</b> '+esc(k.nocalc)+'</p>':''));
   var ex=k.x?'<p class="km-ill">Illustrative example, invented figures.</p><p>'+esc(k.ex)+'</p>'+calcBlock(k):'<p class="km-ill">Illustrative example, invented figures.</p><p>'+esc(k.wex)+'</p>';
   h+=sec('s-ex','D. Worked example',ex);
   h+=sec('s-int','E. Interpretation','<p>'+esc(k.int)+'</p><p><b>'+esc(D.dirs[k.dir])+'.</b></p>'+bench(k));
@@ -230,6 +239,7 @@ function industry(id){if(!IND[id]){location.replace('#/');return}
   D.cat.forEach(function(c){var ids=own.filter(function(k){return K[k].cat[0]===c[0]});if(!ids.length)return;
     h+='<section class="km-group"><h2>'+esc(c[1]+'. '+c[2])+' <span>'+ids.length+'</span></h2>'+grid(ids,0,function(k){return (K[k].app&&K[k].app[id])||K[k].def})+'</section>'});
   h+='<details class="km-fold"><summary>Cross-industry metrics that also apply ('+uni.length+')</summary>'+grid(uni)+'</details>';
+  var sc=D.scen.filter(function(x){return x.ind===id}); if(sc.length)h+='<section class="km-group"><h2>Project and change examples <span>'+sc.length+'</span></h2>'+sc.map(scenHTML).join('')+'</section>';
   app.innerHTML=h; window.scrollTo(0,0);
 }
 
@@ -270,6 +280,94 @@ function connections(id){var ids=ORDER.filter(function(k){return OUT[k]||IN[k]})
   app.innerHTML=h; document.getElementById('km-pick').addEventListener('change',function(){location.hash='#/connections/'+this.value});
 }
 
+
+/* ---------- specialist libraries (project management, change management) ---------- */
+function guideHTML(g){return '<section class="km-guide" id="g-'+g.id+'"><h2>'+esc(g.n)+'</h2>'+g.p.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+
+  (g.li.length?'<ul>'+g.li.map(function(t){var i=t.indexOf(': ');return '<li>'+(i>0&&i<60?'<b>'+esc(t.slice(0,i))+':</b> '+esc(t.slice(i+2)):esc(t))+'</li>'}).join('')+'</ul>':'')+
+  (g.row.length?'<div class="km-tablewrap"><table class="km-cov km-gtab"><tbody>'+g.row.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>':'')+
+  (g.k.length?'<p class="km-small">Metrics: '+g.k.map(kl).join(', ')+'</p>':'')+(g.note?'<p class="km-small">'+esc(g.note)+'</p>':'')+'</section>'}
+function libIds(key){return ORDER.filter(function(id){return inLib(K[id],key)})}
+function library(L,area,sub){var Lb=LIB[L]; if(!Lb){location.replace('#/');return}
+  if(area==='dash')return dashboard(L,sub); if(area==='scenarios')return scenarios(L);
+  var key=area?(area==='ocm'?'cm.ocm':L+'.'+area):L; if(area&&area!=='ocm'&&!LIBA[key]){location.replace('#/lib/'+L);return}
+  var title=area?(area==='ocm'?'Organizational Change Management':LIBA[key][1]):Lb[1];
+  setTitle(title); crumbs(area?[[Lb[1],'#/lib/'+L],[title]]:[[Lb[1]]]);
+  var ids=libIds(key), gs=D.guides.filter(function(g){return g.lib.indexOf(key)>-1}), ds=D.dash.filter(function(d){return d.lib.indexOf(key)>-1||(!area&&d.lib.some(function(x){return x===L||x.indexOf(L+'.')===0}))});
+  var cs=D.comps.filter(function(c){return (c.lib||[]).some(function(x){return x===key||(!area&&(x===L||x.indexOf(L+'.')===0))})});
+  var h='<div class="page-head"><span class="status-label"><i></i>'+esc(area?Lb[1]:'Specialist library')+'</span><h1 style="margin-top:20px">'+esc(title)+'</h1>'+
+   '<p class="standfirst">'+(area?ids.length+' metrics in this area. Each has one master record, so a metric that also belongs to another area or industry opens the same page.':esc(Lb[2]))+'</p>'+
+   '<p class="km-quick"><a href="'+href({lib:key})+'">Search and filter within '+esc(title)+'</a>'+(ds.length?'<a href="#/lib/'+L+'/dash/'+ds[0].id+'">Example dashboards</a>':'')+(D.scen.some(function(x){return x.lib.indexOf(L)>-1||x.lib.some(function(y){return y.indexOf(L+'.')===0})})?'<a href="#/lib/'+L+'/scenarios">Industry examples</a>':'')+'</p></div>';
+  if(!area){
+    if(L==='cm')h+='<div class="km-two km-split"><a class="km-card km-big" href="#/lib/cm/ocm"><b class="km-card-n">Organizational Change Management</b><span class="km-card-d">Whether people are ready for a change, understand it, adopt it, become proficient and keep working the new way.</span><span class="km-card-f">'+libIds('cm.ocm').length+' metrics</span></a><a class="km-card km-big" href="#/lib/cm/moc"><b class="km-card-n">Management of Change (MOC)</b><span class="km-card-d">Whether changes to plant, process, chemicals, equipment and procedures are reviewed, authorized, verified and closed safely.</span><span class="km-card-f">'+libIds('cm.moc').length+' metrics</span></a></div>';
+    h+='<section class="km-group"><h2>Areas</h2><div class="km-grid">'+Lb[3].map(function(a){var kk=L+'.'+a[0],n=libIds(kk).length;return '<a class="km-card" href="#/lib/'+L+'/'+a[0]+'"><b class="km-card-n">'+esc(a[1])+'</b><span class="km-card-f">'+n+' metric'+(n===1?'':'s')+'</span></a>'}).join('')+'</div></section>';
+    h+=gs.map(guideHTML).join('');
+  } else if(area==='ocm'){
+    h+=gs.map(guideHTML).join('');
+    Lb[3].forEach(function(a){if(a[0]==='moc')return;var g=libIds(L+'.'+a[0]);if(!g.length)return;h+='<section class="km-group"><h2><a href="#/lib/'+L+'/'+a[0]+'">'+esc(a[1])+'</a> <span>'+g.length+'</span></h2>'+grid(g,0)+'</section>'});
+  } else {
+    h+=gs.map(guideHTML).join('')+'<section class="km-group"><h2>Metrics <span>'+ids.length+'</span></h2>'+grid(ids,0)+'</section>';
+  }
+  if(cs.length)h+='<section class="km-group"><h2>Comparisons</h2><div class="km-grid">'+cs.map(function(c){return '<a class="km-card" href="#/compare/'+c.id+'"><b class="km-card-n">'+esc(c.n)+'</b><span class="km-card-d">'+esc(c.purpose)+'</span></a>'}).join('')+'</div></section>';
+  if(ds.length)h+='<section class="km-group"><h2>Example dashboards</h2><div class="km-grid">'+ds.map(function(d){return '<a class="km-card" href="#/lib/'+L+'/dash/'+d.id+'"><b class="km-card-n">'+esc(d.n)+'</b><span class="km-card-d">'+esc(d.purpose)+'</span><span class="km-card-f">Simulated data</span></a>'}).join('')+'</div></section>';
+  app.innerHTML=h; window.scrollTo(0,0)}
+
+function scenarios(L){var Lb=LIB[L]; setTitle(Lb[1]+' industry examples'); crumbs([[Lb[1],'#/lib/'+L],['Industry examples']]);
+  var sc=D.scen.filter(function(x){return x.lib.some(function(y){return y===L||y.indexOf(L+'.')===0})});
+  var by={};sc.forEach(function(x){(by[x.ind]=by[x.ind]||[]).push(x)});
+  var order=Object.keys(by).sort(function(a,b){return a==='steel'?-1:b==='steel'?1:IND[a].localeCompare(IND[b])});
+  var h='<div class="page-head"><span class="status-label"><i></i>'+esc(Lb[1])+'</span><h1 style="margin-top:20px">Industry <em>examples.</em></h1><p class="standfirst">How the metrics apply to typical '+(L==='pm'?'projects':'changes')+' in different industries. These are generic scenarios written for learning, not accounts of any real organization.</p>'+
+   '<div class="km-az">'+order.map(function(i){return '<a href="#/lib/'+L+'/scenarios" data-jump="i-'+i+'">'+esc(IND[i])+'</a>'}).join('')+'</div></div>';
+  order.forEach(function(i){h+='<section class="km-group" id="i-'+i+'"><h2>'+esc(IND[i])+' <span>'+by[i].length+'</span></h2>'+by[i].map(scenHTML).join('')+'</section>'});
+  app.innerHTML=h; window.scrollTo(0,0)}
+function scenHTML(x){function row(l,v){return v?'<div><dt>'+l+'</dt><dd>'+(Array.isArray(v)?esc(v.join(', ')):esc(v))+'</dd></div>':''}
+  return '<article class="km-scen" id="s-'+x.id+'"><h3>'+esc(x.n)+'</h3><dl class="km-facts-l">'+row('Objective',x.obj)+row('Who is affected',x.who)+row('Measure how often',x.freq)+row('Data needed',x.data)+row('Expected outcome',x.out)+row('How to keep it',x.sus)+'</dl>'+
+   '<p class="km-small">Metrics: '+x.k.map(kl).join(', ')+'</p>'+(x.note?'<p class="km-small">'+esc(x.note)+'</p>':'')+'</article>'}
+
+/* example dashboards: simulated data, targets and the amber band can be changed and are kept in this browser */
+function dashboard(L,id){var d=D.dash.filter(function(x){return x.id===id})[0],Lb=LIB[L]; if(!d){location.replace('#/lib/'+L);return}
+  setTitle(d.n); crumbs([[Lb[1],'#/lib/'+L],['Dashboards'],[d.n]]);
+  var others=D.dash.filter(function(x){return x.lib.some(function(y){return y===L||y.indexOf(L+'.')===0})});
+  var store={}; try{store=JSON.parse(localStorage.getItem('km-dash-'+id)||'{}')}catch(e){}
+  var h='<div class="page-head"><span class="status-label"><i></i>Example dashboard</span><h1 style="margin-top:20px">'+esc(d.n)+'</h1><p class="standfirst">'+esc(d.purpose)+'</p>'+
+   '<p class="km-sim"><b>Simulated example.</b> Every figure on this page is invented to show the layout and the arithmetic. It is not the performance of any real organization.</p>'+
+   '<div class="km-views" role="group" aria-label="Dashboards">'+others.map(function(x){return '<a href="#/lib/'+L+'/dash/'+x.id+'" aria-current="'+(x.id===id)+'">'+esc(x.n)+'</a>'}).join('')+'</div>'+
+   '<label class="km-pick">Amber band, % of target <input type="number" id="km-amber" min="0" max="50" step="1" value="'+(store.amber!=null?store.amber:5)+'"></label> <button type="button" class="btn btn-ghost km-reset" id="km-reset">Reset targets</button></div>'+
+   '<div class="km-dash" id="km-dash">'+d.tile.map(function(t,i){return tileHTML(t,i,store)}).join('')+'</div>'+(d.note?'<p class="km-small">'+esc(d.note)+'</p>':'');
+  app.innerHTML=h; window.scrollTo(0,0);
+  function save(){try{localStorage.setItem('km-dash-'+id,JSON.stringify(store))}catch(e){}}
+  function upd(){var a=parseFloat(document.getElementById('km-amber').value);a=isFinite(a)?a/100:0.05;
+    d.tile.forEach(function(t,i){if(t[0]!=='kpi'&&t[0]!=='trend')return;var el=document.getElementById('km-t'+i);if(!el)return;var k=K[t[1]],tg=parseFloat(el.querySelector('input').value),v=parseFloat(t[0]==='kpi'?t[3]:t[3].split(',').slice(-1)[0]);
+      var rag=ragOf(v,tg,k.dir,a);el.setAttribute('data-rag',rag);el.querySelector('.km-rag').textContent=rag==='g'?'On target':rag==='a'?'Close to target':rag==='r'?'Off target':'No target'})}
+  app.querySelector('#km-dash').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;store['t'+t.dataset.i]=t.value;save();upd()});
+  document.getElementById('km-amber').addEventListener('input',function(){store.amber=this.value;save();upd()});
+  document.getElementById('km-reset').addEventListener('click',function(){store={};save();dashboard(L,id)});
+  upd()}
+function ragOf(v,t,dir,a){if(!isFinite(v)||!isFinite(t))return 'n';
+  if(dir==='lower')return v<=t?'g':v<=t*(1+a)?'a':'r';
+  if(dir==='range')return Math.abs(v-t)<=Math.abs(t)*a?'g':Math.abs(v-t)<=Math.abs(t)*a*2?'a':'r';
+  return v>=t?'g':v>=t*(1-a)?'a':'r'}
+function pairs(s){return String(s||'').split(';').filter(Boolean).map(function(x){var i=x.lastIndexOf(':');return [x.slice(0,i).trim(),x.slice(i+1).trim()]})}
+function tileHTML(t,i,store){var kind=t[0];
+  if(kind==='kpi'||kind==='trend'){var k=K[t[1]],tg=store['t'+i]!=null?store['t'+i]:t[4];
+    var val=kind==='kpi'?t[3]:t[3].split(',').slice(-1)[0], sp=kind==='trend'?spark(t[3].split(',').map(Number),parseFloat(tg)):'';
+    return '<div class="km-tile" id="km-t'+i+'" data-rag="n"><p class="km-tile-h"><a href="#/kpi/'+k.id+'">'+esc(t[2]||k.n)+'</a></p><p class="km-tile-v">'+esc(val)+' <small>'+esc(t[5]||k.unit)+'</small></p>'+sp+
+     '<p class="km-tile-f"><span class="km-rag"></span><label>Target <input type="number" step="any" data-i="'+i+'" value="'+esc(tg)+'"></label></p></div>'}
+  if(kind==='progress'){var done=+t[2],tot=+t[3],pc=tot?Math.round(done/tot*100):0;
+    return '<div class="km-tile"><p class="km-tile-h">'+esc(t[1])+'</p><p class="km-tile-v">'+done+' <small>of '+tot+'</small></p><div class="km-bar"><i style="width:'+Math.min(100,pc)+'%"></i></div><p class="km-tile-f">'+pc+'% complete</p></div>'}
+  if(kind==='funnel'){var st=pairs(t[2]),mx=Math.max.apply(null,st.map(function(x){return +x[1]}));
+    return '<div class="km-tile km-wide"><p class="km-tile-h">'+esc(t[1])+'</p>'+st.map(function(x,j){var w=mx?(+x[1]/mx*100):0,prev=j?+st[j-1][1]:null;return '<div class="km-fun"><span>'+esc(x[0])+'</span><div class="km-bar"><i style="width:'+w+'%"></i></div><b>'+esc(x[1])+'</b>'+(prev?'<em>'+Math.round(+x[1]/prev*100)+'% of the step before</em>':'')+'</div>'}).join('')+'</div>'}
+  if(kind==='bars'){var b=pairs(t[2]),m=Math.max.apply(null,b.map(function(x){return +x[1]}));
+    return '<div class="km-tile km-wide"><p class="km-tile-h">'+esc(t[1])+'</p>'+b.map(function(x){return '<div class="km-fun"><span>'+esc(x[0])+'</span><div class="km-bar"><i style="width:'+(m?+x[1]/m*100:0)+'%"></i></div><b>'+esc(x[1])+' '+esc(t[3]||'')+'</b></div>'}).join('')+'</div>'}
+  if(kind==='heat'){var cols=t[2].split(','),rows=pairs(t[3]).map(function(r){return [r[0],r[1].split(',').map(Number)]}),mh=0;rows.forEach(function(r){r[1].forEach(function(v){if(v>mh)mh=v})});
+    return '<div class="km-tile km-wide"><p class="km-tile-h">'+esc(t[1])+'</p><div class="km-tablewrap"><table class="km-heat"><thead><tr><th></th>'+cols.map(function(c){return '<th scope="col">'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th>'+r[1].map(function(v){return '<td style="--h:'+(mh?v/mh:0).toFixed(2)+'">'+v+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>'}
+  if(kind==='gates'){var g=pairs(t[2]);var open=g.filter(function(x){return x[1]!=='done'}).length;
+    return '<div class="km-tile km-wide"><p class="km-tile-h">'+esc(t[1])+'</p><p class="km-tile-f">'+(open?'<b class="km-red">'+open+' critical item'+(open===1?'':'s')+' open.</b> The start-up decision waits on these, whatever the average score.':'All critical items closed.')+'</p><ul class="km-gates">'+g.map(function(x){return '<li data-s="'+esc(x[1])+'"><span>'+(x[1]==='done'?'Closed':x[1]==='na'?'Not applicable':'Open')+'</span>'+esc(x[0])+'</li>'}).join('')+'</ul></div>'}
+  return ''}
+function spark(vals,tg){if(!vals.length)return '';var mn=Math.min.apply(null,vals.concat(isFinite(tg)?[tg]:[])),mx=Math.max.apply(null,vals.concat(isFinite(tg)?[tg]:[])),W=200,H=48;if(mx===mn)mx=mn+1;
+  function y(v){return (H-4-(v-mn)/(mx-mn)*(H-8)).toFixed(1)}var pts=vals.map(function(v,i){return (vals.length===1?W/2:i*(W/(vals.length-1))).toFixed(1)+','+y(v)}).join(' ');
+  return '<svg class="km-spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+(isFinite(tg)?'<line x1="0" x2="'+W+'" y1="'+y(tg)+'" y2="'+y(tg)+'" class="km-spark-t"/>':'')+'<polyline points="'+pts+'" class="km-spark-l"/></svg>'}
+
 /* ---------- A to Z ---------- */
 function az(){setTitle('A to Z'); crumbs([['A to Z']]);
   var by={}; ORDER.forEach(function(id){var L=K[id].n.charAt(0).toUpperCase();(by[L]=by[L]||[]).push(id)});
@@ -296,7 +394,7 @@ function render(keepScroll){var r=parseHash(),p=r.parts;
   if(!p.length){last=location.hash||'#/';browse(r.q);if(!keepScroll)window.scrollTo(0,0);return}
   if(p[0]==='kpi')return kpi(p[1]); if(p[0]==='industry')return industry(p[1]); if(p[0]==='steel')return steel(r.q);
   if(p[0]==='compare')return p[1]?compare(p[1]):compareList(); if(p[0]==='connections')return connections(p[1]);
-  if(p[0]==='az')return az(); if(p[0]==='about')return about(); location.replace('#/');
+  if(p[0]==='lib')return library(p[1],p[2],p[3]); if(p[0]==='az')return az(); if(p[0]==='about')return about(); location.replace('#/');
 }
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-jump]');if(!a)return;var el=document.getElementById(a.getAttribute('data-jump'));if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}});
 window.addEventListener('hashchange',function(){render()});

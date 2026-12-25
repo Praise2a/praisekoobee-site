@@ -1,0 +1,635 @@
+// Project management library, part 3: portfolio, capital projects and benefits. Example figures are invented.
+// Portfolio measures aggregate project data with sums and weights. A simple average of project percentages
+// gives a small project the same say as a large one, so it is used here only to show the difference.
+
+@set ind: all
+@set std: common
+@set fam: pmport
+
+## portfolio-health-index
+n: Portfolio Health Index
+lib: pm.portfolio | pm.pmo
+std: org
+unit: index (0 to 100)
+dp: 1
+def: A budget-weighted average of project health scores across the portfolio, where each project's score comes from organization-defined criteria such as schedule, cost, risk and benefits status.
+simple: One number for how healthy the whole portfolio is, with larger projects counting for more.
+why: Boards need a quick read across many projects. Weighting by budget stops a set of small healthy projects hiding one large failing one.
+f: Health index = sum of (project health score x project budget) / sum of project budgets
+fx: Project health score = organization-defined, for example 100 for green, 60 for amber and 20 for red | Weights here are approved budgets
+v: s1 | Project A health score | score | 100 | 0-100
+v: b1 | Project A budget | $ | 1,200,000
+v: s2 | Project B health score | score | 60 | 0-100
+v: b2 | Project B budget | $ | 18,000,000
+v: s3 | Project C health score | score | 100 | 0-100
+v: b3 | Project C budget | $ | 2,500,000
+st: avg | Simple average, for comparison | (s1 + s2 + s3) / 3 |
+x: (s1 * b1 + s2 * b2 + s3 * b3) / (b1 + b2 + b3)
+r: The budget-weighted health index is {r}.
+ex: A portfolio has three projects: A ($1.2 million, green), B ($18 million, amber) and C ($2.5 million, green).
+int: The simple average is 86.7 and looks healthy; weighted by budget the index is 66.8, because most of the money sits in the amber project. A composite index is not a standard; publish the scoring rules with it.
+q: How healthy is the portfolio, weighted by what is at stake?
+rel: project-quality-index | portfolio-schedule-performance | portfolio-budget-variance | strategic-alignment-score
+mis: Averaging project scores without weights | Changing the scoring rules between reports | Letting project managers self-score with no check
+
+## strategic-alignment-score
+n: Strategic Alignment Score
+lib: pm.portfolio
+std: org
+unit: %
+dp: 1
+def: The share of portfolio spending going to projects scored as directly supporting at least one approved strategic objective, using organization-defined scoring rules.
+simple: How much of our project money supports the strategy.
+why: Projects that support no strategic objective use capacity that strategic projects need.
+f: Alignment score = budget of projects scored as aligned / total portfolio budget x 100
+fx: Aligned = scored at or above the organization's threshold against approved objectives
+v: a | Budget of aligned projects | $ | 31,500,000
+v: t | Total portfolio budget | $ | 42,000,000 | 1-
+x: a / t * 100
+r: {r}% of portfolio spending supports an approved objective.
+ex: Of a $42 million portfolio, projects worth $31.5 million score as directly supporting one of four strategic objectives.
+int: Review the unaligned projects one by one; some are mandatory (compliance, safety) and should be labelled as such rather than counted as misaligned.
+q: Is our project money going where the strategy says?
+rel: project-prioritization-score | portfolio-investment-distribution | portfolio-health-index
+mis: Letting every project claim alignment | Counting mandatory compliance work as misaligned | Scoring once at approval and never again
+
+## portfolio-roi
+n: Portfolio ROI
+lib: pm.portfolio | pm.capex
+unit: %
+dp: 1
+def: The total net gain of the projects in the portfolio divided by their total cost, as a percentage: sums first, then the ratio.
+simple: The return on all the projects taken together.
+why: Averaging the ROI of each project lets a small project with a high return outweigh a large one with a poor return.
+f: Portfolio ROI = (sum of gains - sum of costs) / sum of costs x 100
+v: g1 | Project A gain | $ | 900,000
+v: c1 | Project A cost | $ | 300,000 | 1-
+v: g2 | Project B gain | $ | 21,000,000
+v: c2 | Project B cost | $ | 20,000,000 | 1-
+st: avg | Simple average of project ROIs, for comparison | ((g1 - c1) / c1 * 100 + (g2 - c2) / c2 * 100) / 2 | %
+x: ((g1 + g2) - (c1 + c2)) / (c1 + c2) * 100
+r: The portfolio returns {r}% on its total cost.
+ex: Project A cost $300,000 and returns $900,000; project B cost $20 million and returns $21 million.
+int: The simple average of the two ROIs is 102.5%; the portfolio actually returns 7.9% on the $20.3 million spent. Use the same time horizon and gain definition for every project.
+q: What return is the portfolio as a whole making?
+rel: roi | portfolio-npv | portfolio-benefits-realization
+mis: Averaging project ROIs | Mixing forecast and realized gains | Using different time horizons for different projects
+
+## portfolio-npv
+n: Portfolio NPV
+lib: pm.portfolio | pm.capex
+unit: $
+def: The sum of the net present values of the projects in the portfolio, each calculated at the organization's discount rate.
+simple: The total value, in today's money, that the portfolio is expected to create.
+why: Unlike percentages, NPVs add up, so the portfolio total is meaningful and comparable across options.
+f: Portfolio NPV = sum of project NPVs at a common discount rate
+v: n1 | Project A NPV | $ | 1,400,000 | -
+v: n2 | Project B NPV | $ | 3,900,000 | -
+v: n3 | Project C NPV | $ | -600,000 | -
+x: n1 + n2 + n3
+r: The portfolio's total NPV is ${r}.
+ex: Three projects have NPVs of $1.4 million, $3.9 million and minus $600,000 (a compliance project with no cash return).
+int: Mandatory projects with negative NPV belong in the total; label them so the board sees why they are there.
+q: How much value is the portfolio expected to create?
+rel: npv | portfolio-roi | portfolio-value-delivery
+mis: Using different discount rates for different projects | Leaving out negative-NPV mandatory projects | Mixing nominal and real cash flows
+
+## portfolio-budget-variance
+n: Portfolio Budget Variance
+lib: pm.portfolio | pm.capex
+dir: lower
+unit: %
+dp: 1
+def: The sum of actual or forecast final costs of the portfolio's projects minus the sum of their approved budgets, as a percentage of the sum of approved budgets.
+simple: How far over or under budget the portfolio as a whole is heading.
+why: Summing first keeps a large overrun on one big project visible, however many small projects are on budget.
+f: Portfolio budget variance = (sum of forecast final costs - sum of approved budgets) / sum of approved budgets x 100
+v: f1 | Project A forecast final cost | $ | 1,150,000
+v: b1 | Project A approved budget | $ | 1,200,000 | 1-
+v: f2 | Project B forecast final cost | $ | 20,700,000
+v: b2 | Project B approved budget | $ | 18,000,000 | 1-
+v: f3 | Project C forecast final cost | $ | 2,450,000
+v: b3 | Project C approved budget | $ | 2,500,000 | 1-
+st: avg | Simple average of project variances, for comparison | ((f1 - b1) / b1 + (f2 - b2) / b2 + (f3 - b3) / b3) / 3 * 100 | %
+x: ((f1 + f2 + f3) - (b1 + b2 + b3)) / (b1 + b2 + b3) * 100
+r: The portfolio is forecast to finish {r}% against its approved budgets.
+ex: Project A is forecast at $1.15 million against $1.2 million, B at $20.7 million against $18 million, and C at $2.45 million against $2.5 million.
+int: The simple average is 2.9%; summed, the portfolio is 11.9% over, because the overrun sits on the largest project.
+q: Is the portfolio as a whole heading over budget?
+rel: budget-variance | capex-budget-variance | portfolio-health-index
+mis: Averaging project percentages | Leaving out projects not yet re-forecast | Comparing against budgets that were raised without approval
+
+## portfolio-schedule-performance
+n: Portfolio Schedule Performance Index
+aka: Portfolio SPI | Portfolio schedule performance
+lib: pm.portfolio | pm.program
+unit: ratio
+dp: 2
+def: The sum of earned value across the portfolio's projects divided by the sum of their planned value at the same status date.
+simple: Whether the portfolio as a whole is doing the work as fast as planned.
+why: Summing earned and planned value weights each project by the size of its work, which an average of SPIs does not.
+f: Portfolio SPI = sum of EV / sum of PV
+v: e1 | Project A earned value | $ | 450,000
+v: p1 | Project A planned value | $ | 400,000
+v: e2 | Project B earned value | $ | 6,300,000
+v: p2 | Project B planned value | $ | 8,100,000
+v: e3 | Project C earned value | $ | 1,050,000
+v: p3 | Project C planned value | $ | 1,000,000
+st: avg | Simple average of project SPIs, for comparison | (e1 / p1 + e2 / p2 + e3 / p3) / 3 |
+x: (e1 + e2 + e3) / (p1 + p2 + p3)
+r: The portfolio has done {r} of the work planned by now (1.0 is on plan).
+ex: Three projects report earned and planned value at the end of the quarter.
+int: The simple average of the three SPIs is 0.98; summed, the portfolio SPI is 0.82, because the largest project is well behind.
+q: Is the portfolio doing its work at the planned pace?
+rel: schedule-performance-index | portfolio-health-index | schedule-slippage
+mis: Averaging project SPIs | Including projects with no earned value system | Mixing status dates
+
+## portfolio-resource-utilization
+n: Portfolio Resource Utilization
+lib: pm.portfolio | pm.resource
+dir: range
+unit: %
+dp: 1
+def: Total hours worked on project work across the portfolio divided by total hours available for project work, as a percentage.
+simple: How much of the organization's project capacity is being used.
+why: Summing hours shows the real load, whereas averaging team percentages treats a team of three like a team of thirty.
+f: Portfolio utilization = sum of project hours worked / sum of hours available for projects x 100
+v: w | Project hours worked across the portfolio | hours | 15,300
+v: a | Hours available for projects | hours | 18,000 | 1-
+x: w / a * 100
+r: The portfolio used {r}% of its available project capacity.
+ex: Across five teams, 18,000 hours were available for projects in a month and 15,300 were worked.
+int: Look at the teams above 95%; they are where the portfolio will stall.
+q: How much of our project capacity is in use?
+rel: resource-utilization | portfolio-capacity-utilization | resource-overallocation
+mis: Averaging team percentages | Counting operations hours as available | Treating full utilization as success
+
+## portfolio-risk-exposure
+n: Portfolio Risk Exposure
+lib: pm.portfolio | pm.risk
+dir: lower
+unit: % of remaining budget
+dp: 1
+def: The sum of risk exposure (probability times cost impact) across all projects in the portfolio, as a percentage of their total remaining budget.
+simple: How much of the money still to be spent is at risk.
+why: It shows whether portfolio contingency is enough and which projects carry most of the risk.
+f: Portfolio exposure % = sum of project risk exposures / sum of remaining budgets x 100
+v: e | Sum of project risk exposures | $ | 2,950,000
+v: r | Sum of remaining budgets | $ | 26,400,000 | 1-
+x: e / r * 100
+r: Open risks put {r}% of the remaining budget at risk.
+ex: Across 12 projects, open risks carry $2.95 million of exposure against $26.4 million still to spend.
+int: Compare it with the portfolio's contingency. Exposure from projects with no risk register is unknown, not zero.
+q: How much of the remaining portfolio money is at risk?
+rel: risk-exposure | residual-risk-exposure | contingency-utilization
+mis: Summing risks that share a cause twice | Counting projects without registers as zero risk | Mixing pre- and post-response figures
+
+## portfolio-benefits-realization
+n: Portfolio Benefits Realization
+lib: pm.portfolio | pm.benefits
+unit: %
+dp: 1
+def: The sum of benefits realized to date by the portfolio's completed projects, divided by the sum of benefits planned for the same projects and period.
+simple: How much of the promised benefit the portfolio has actually delivered.
+why: Benefits are why the portfolio exists. Summing keeps large benefits from being outvoted by many small ones.
+f: Portfolio benefits realization = sum of realized benefits / sum of planned benefits for the same period x 100
+v: r | Sum of realized benefits | $ | 6,800,000
+v: p | Sum of planned benefits for the period | $ | 9,500,000 | 1-
+x: r / p * 100
+r: The portfolio has realized {r}% of its planned benefits for the period.
+ex: Projects completed in the last two years planned $9.5 million of benefits to date; $6.8 million has been verified.
+int: Report financial and non-financial benefits separately. Do not add productivity hours to cash.
+q: Is the portfolio delivering the benefits it promised?
+rel: benefits-realization-rate | portfolio-value-delivery | portfolio-roi
+mis: Counting forecast benefits as realized | Adding capacity or productivity gains to cash savings | Leaving out projects that delivered nothing
+
+## project-success-rate
+n: Project Success Rate
+aka: Portfolio project success rate
+lib: pm.portfolio | pm.pmo
+std: org
+unit: %
+def: Projects closed in the period that met the organization's success criteria, such as delivering the agreed scope within set tolerances of baseline cost and date, as a percentage of projects closed.
+simple: How many of our finished projects counted as a success.
+why: It is the headline outcome measure of project delivery. The criteria matter more than the number.
+f: Success rate = projects closed meeting the success criteria / projects closed x 100
+fx: Success criteria are organization-defined, for example scope delivered, within 10% of baseline cost and within 10% of baseline duration
+v: s | Projects meeting the success criteria | projects | 14
+v: c | Projects closed | projects | 22 | 1-
+x: s / c * 100
+r: {r}% of closed projects met the success criteria.
+ex: Twenty-two projects closed in a year; 14 delivered their scope within 10% of baseline cost and date.
+int: Publish the criteria. Count cancelled projects separately: stopping a weak project early is not a failure of delivery.
+q: How many of our projects are succeeding?
+rel: delivery-predictability | project-on-budget-rate | portfolio-benefits-realization
+mis: Measuring against re-baselined targets only | Changing the criteria between years | Leaving out projects that never formally closed
+
+## project-prioritization-score
+n: Project Prioritization Score
+lib: pm.portfolio | pm.pmo
+std: org
+unit: score (0 to 100)
+dp: 1
+def: A weighted score of a candidate project against organization-defined criteria, such as strategic fit, value, risk and urgency, used to rank projects for funding and resources.
+simple: How a project ranks against the others when we decide what to do first.
+why: A shared scoring method makes trade-offs visible and stops every project being called top priority.
+f: Priority score = sum of (criterion score x weight) / sum of weights
+fx: Criteria, scales and weights are organization-defined | Mandatory projects (safety, compliance) are usually ranked outside the scoring
+v: a | Strategic fit score | score | 80 | 0-100
+v: wa | Weight for strategic fit | weight | 30
+v: b | Value score | score | 65 | 0-100
+v: wb | Weight for value | weight | 40
+v: c | Risk score, higher is lower risk | score | 50 | 0-100
+v: wc | Weight for risk | weight | 15
+v: d | Urgency score | score | 90 | 0-100
+v: wd | Weight for urgency | weight | 15
+x: (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd)
+r: The project scores {r} out of 100.
+ex: A reheat furnace burner upgrade scores 80 on strategic fit, 65 on value, 50 on risk and 90 on urgency, with weights of 30, 40, 15 and 15.
+int: The score ranks; it does not decide. Check that the top-ranked projects also fit the capacity available.
+alt: A Pugh matrix or a cost-benefit ratio are other common methods. Whatever the method, use the same one for every candidate in a cycle.
+q: Which projects should we do first?
+rel: strategic-alignment-score | portfolio-capacity-utilization | prioritization-compliance
+mis: Adjusting weights to favour a preferred project | Scoring without evidence | Ranking projects that are mandatory
+
+## portfolio-capacity-utilization
+n: Portfolio Capacity Utilization
+aka: Demand to capacity ratio
+lib: pm.portfolio | pm.resource | pm.pmo
+dir: range
+unit: %
+def: Hours of project work required by approved projects in a period divided by the hours of project capacity available, as a percentage.
+simple: How much of our project capacity the approved work already needs.
+why: Above 100%, the plan cannot be delivered and projects will slip one after another; it is the clearest signal to stop approving new work.
+f: Capacity utilization = hours required by approved projects / hours of project capacity x 100
+v: d | Hours required by approved projects | hours | 21,600
+v: c | Hours of project capacity | hours | 18,000 | 1-
+x: d / c * 100
+r: Approved projects need {r}% of the capacity available.
+ex: Next quarter's approved projects need 21,600 hours; teams can give 18,000 hours to projects.
+int: Check it by skill. An overall 95% can hide 140% on electrical and controls engineers.
+q: Have we approved more work than we can do?
+rel: resource-capacity | portfolio-resource-utilization | improvement-portfolio-wip
+mis: Using total headcount hours as capacity | Leaving out unapproved but started work | Solving it by stretching durations without telling sponsors
+
+## portfolio-investment-distribution
+n: Portfolio Investment Distribution
+aka: Investment mix
+lib: pm.portfolio | pm.capex
+dir: context
+unit: %
+dp: 1
+def: The share of portfolio spending in a category, such as sustaining, compliance, growth or transformation, as a percentage of total portfolio spending.
+simple: How our project money is split between keeping the business running and changing it.
+why: It shows whether the portfolio matches the intended balance, for example enough sustaining capital to keep assets reliable.
+f: Category share = spending in the category / total portfolio spending x 100
+v: c | Spending in the category | $ | 15,960,000
+v: t | Total portfolio spending | $ | 42,000,000 | 1-
+x: c / t * 100
+r: The category takes {r}% of portfolio spending.
+ex: Of a $42 million portfolio, $15.96 million goes to sustaining projects (asset replacement and reliability).
+int: The right mix is a strategic choice set by the organization. Compare the actual mix with the target mix each year.
+q: Is our project money split the way we intended?
+rel: strategic-alignment-score | capital-spending-rate | portfolio-npv
+mis: Labelling growth projects as sustaining to get approval | Changing category definitions between years | Counting a project in two categories
+
+## portfolio-forecast-accuracy
+n: Portfolio Forecast Accuracy
+lib: pm.portfolio | pm.pmo
+unit: %
+def: Projects whose final cost and finish date fell within the organization's tolerance of the forecast made at a set stage, as a percentage of projects finished.
+simple: How many projects finished where we said they would.
+why: Portfolio funding and capacity plans depend on project forecasts being reliable.
+f: Forecast accuracy = projects finishing within tolerance of the forecast at the set stage / projects finished x 100
+fx: Stage and tolerance are organization-defined, for example the forecast at execution approval, within 10% on cost and date
+v: w | Projects within tolerance | projects | 13
+v: f | Projects finished | projects | 22 | 1-
+x: w / f * 100
+r: {r}% of finished projects landed within tolerance of their forecast.
+ex: Of 22 projects finished in a year, 13 ended within 10% of the cost and date forecast at execution approval.
+int: Read it with project success. Accurate forecasts of a late finish are still better than surprises.
+q: Can the portfolio trust its forecasts?
+rel: cost-forecast-accuracy | schedule-forecast-accuracy | delivery-predictability
+mis: Comparing with the last forecast before finish | Different tolerances for different projects | Leaving out cancelled projects without saying so
+
+## portfolio-value-delivery
+n: Portfolio Value Delivery
+lib: pm.portfolio | pm.benefits
+std: org
+unit: %
+dp: 1
+def: Value points delivered by completed projects in the period, as a percentage of the value points planned for the period, where each project's value is scored by an organization-defined method covering financial and non-financial value.
+simple: How much of the value we planned to deliver this period actually arrived, counting safety, compliance and capability as well as money.
+why: Not all project value is cash. A scored value measure lets safety, compliance and capability projects count, without pretending they are savings.
+f: Value delivery = value points delivered / value points planned for the period x 100
+fx: Value points = organization-defined scale, set at approval and confirmed at close-out
+v: d | Value points delivered | points | 620
+v: p | Value points planned | points | 800 | 1-
+x: d / p * 100
+r: The portfolio delivered {r}% of the value it planned this year.
+ex: Projects due to complete this year carried 800 value points at approval; those completed and confirmed carry 620.
+int: Keep financial benefits in money and report them separately; the points are for comparison, not for adding to the profit and loss statement.
+q: Is the portfolio delivering the value it promised, not only the savings?
+rel: portfolio-benefits-realization | portfolio-npv | project-success-rate
+mis: Converting points into dollars | Scoring value at close-out by the project team that delivered it | Changing the scale between years
+
+@set fam: pmcapex
+
+## capital-spending-rate
+n: Capital Spending Rate
+aka: Capital burn rate | CAPEX spend against plan
+lib: pm.capex
+dir: range
+unit: %
+dp: 1
+def: Actual capital spending to date in the year as a percentage of the capital plan to date for the same months.
+simple: Whether we are spending the capital budget at the pace we planned.
+why: Spending well behind plan often means projects are late; spending ahead can mean overruns or projects started early.
+f: Spending rate = actual capital spending to date / capital plan to date x 100
+v: a | Actual capital spending to date | $ | 18,700,000
+v: p | Capital plan to date | $ | 23,000,000 | 1-
+x: a / p * 100
+r: Capital spending is at {r}% of the plan to date.
+ex: By the end of the third quarter, the plan called for $23 million of capital spending and $18.7 million has been spent.
+int: Underspend is not savings. Find out which projects are behind and whether the money will be needed next year.
+q: Are we spending the capital plan as planned?
+rel: capital-forecast-accuracy | budget-variance | committed-cost
+mis: Reporting underspend as a saving | Comparing with the full-year plan instead of the plan to date | Leaving out commitments
+
+## capital-forecast-accuracy
+n: Capital Forecast Accuracy
+lib: pm.capex | pm.pmo
+unit: %
+dp: 1
+def: One minus the absolute difference between actual capital spending for the year and the forecast made at a set point, divided by the forecast, as a percentage.
+simple: How close the year's capital spending came to what we forecast.
+why: Finance plans cash and funding on the capital forecast; large misses either strand money or force late cuts.
+f: Accuracy = (1 - |actual annual capital spending - forecast| / forecast) x 100
+fx: Forecast = the forecast for the year made at an agreed point, for example at the mid-year review
+v: a | Actual annual capital spending | $ | 27,400,000
+v: f | Forecast made at mid-year | $ | 30,500,000 | 1-
+x: (1 - abs(a - f) / f) * 100
+r: The mid-year capital forecast was {r}% accurate.
+ex: At mid-year the forecast for the year was $30.5 million; actual spending was $27.4 million.
+int: Track bias. A forecast that is always high usually means projects slip and their cash moves into next year.
+q: Can finance rely on the capital forecast?
+rel: capital-spending-rate | cost-forecast-accuracy | portfolio-forecast-accuracy
+mis: Comparing with a forecast made in the last month | Netting overspend on one project with underspend on another without saying so | Ignoring carry-over into next year
+
+## committed-cost
+n: Committed Cost
+lib: pm.capex | pm.cost
+dir: context
+unit: $
+def: Actual cost to date plus the value of open commitments (purchase orders and contracts placed but not yet invoiced) for a project.
+simple: Money already spent plus money we are already obliged to spend.
+why: On capital projects, most cost is committed long before it is invoiced. Watching only actual spend hides an overrun until it is too late to act.
+f: Committed cost = actual cost to date + open commitments
+v: a | Actual cost to date | $ | 4,700,000
+v: o | Open commitments | $ | 5,900,000
+x: a + o
+r: The project has committed ${r}.
+ex: Eight months in, a project has spent $4.7 million and has $5.9 million of orders and contracts placed but not yet invoiced.
+int: Compare it with the approved budget: committed cost plus the estimate for work not yet bought gives an early forecast at completion.
+q: How much money is already spent or promised?
+rel: cost-commitment-ratio | estimate-at-completion | capital-spending-rate
+mis: Leaving out contracts priced on rates without an estimated value | Counting cancelled orders | Not reducing commitments as invoices arrive
+
+## cost-commitment-ratio
+n: Cost Commitment Ratio
+lib: pm.capex
+dir: context
+unit: %
+dp: 1
+def: Committed cost (actual cost plus open commitments) as a percentage of the approved budget.
+simple: How much of the budget is already spent or promised.
+why: Compared with percent complete, it shows how much room is left to absorb surprises.
+f: Commitment ratio = (actual cost + open commitments) / approved budget x 100
+v: a | Actual cost to date | $ | 4,700,000
+v: o | Open commitments | $ | 5,900,000
+v: b | Approved budget | $ | 12,000,000 | 1-
+x: (a + o) / b * 100
+r: {r}% of the budget is spent or committed.
+ex: The project above has spent $4.7 million, committed $5.9 million more and has a $12.0 million budget.
+int: At 88% committed with 36% of the work done, only $1.4 million is left for the remaining purchases and any surprises; check that against the scope still to buy.
+q: How much of the budget is left to commit?
+rel: committed-cost | budget-utilization | contingency-utilization
+mis: Reading a high ratio as progress | Leaving out committed changes not yet approved | Not tracking it monthly
+
+## irr
+n: Internal Rate of Return
+ab: IRR
+lib: pm.capex | pm.portfolio
+cat: financial | project
+dir: higher
+unit: %
+std: common
+def: The discount rate at which the net present value of a project's cash flows, including the initial investment, equals zero.
+simple: The rate of return a project earns on its investment, allowing for when the cash comes in.
+why: It lets projects of different size be compared against the organization's required rate of return.
+f: IRR = the rate r for which sum of CF_t / (1 + r)^t, from t = 0 to n, equals 0
+fx: CF_0 = initial investment (negative) | CF_t = net cash flow in year t
+nocalc: IRR has no direct formula; it is found by trial and error or with a spreadsheet function such as IRR. Use the NPV calculator to test a rate.
+wex: A project costs $2.0 million and returns $520,000 a year for six years. At 14% the NPV of the returns is about $2.03 million, slightly above the cost; at 15% it is about $1.97 million, slightly below. The IRR is between the two, at about 14.4%.
+req: Initial investment | Net cash flow for each year | Project life
+int: Compare IRR with the hurdle rate. When projects differ in size or timing, rank them by NPV instead, because IRR can rank them differently.
+q: What rate of return does this project earn?
+rel: npv | payback-period | roi | capital-efficiency
+mis: Ranking projects of very different size by IRR | Using IRR when cash flows change sign more than once, which can give more than one answer | Comparing IRRs calculated on different cash flow bases
+
+## capital-efficiency
+n: Capital Efficiency
+lib: pm.capex | pm.portfolio
+std: org
+unit: %
+dp: 1
+def: The increase in annual operating profit attributed to a set of capital projects, divided by the capital invested in them, as a percentage.
+simple: How much extra yearly profit each dollar of capital investment brings.
+why: It gives a simple, comparable check on whether capital spending is producing returns in the business.
+f: Capital efficiency = incremental annual operating profit / capital invested x 100
+fx: Incremental operating profit = measured against a baseline agreed with finance | Which projects and which profit measure are organization-defined
+v: p | Incremental annual operating profit | $ | 3,100,000
+v: c | Capital invested | $ | 24,000,000 | 1-
+x: p / c * 100
+r: Each dollar of capital is producing {r} cents a year of extra operating profit.
+ex: Growth and cost-reduction projects completed over three years cost $24 million; finance attributes $3.1 million a year of extra operating profit to them.
+int: Sustaining and compliance capital is usually left out, because it protects profit rather than adding to it.
+q: Is our capital producing returns?
+rel: roi | irr | portfolio-roi
+mis: Attributing all profit growth to capital projects | Including sustaining capital without saying so | Measuring before the projects have ramped up
+
+## contingency-utilization
+n: Contingency Utilization
+lib: pm.capex | pm.risk | pm.cost
+dir: context
+unit: %
+dp: 1
+def: Contingency drawn down to date as a percentage of the contingency approved for the project.
+simple: How much of our safety margin we have used.
+why: Compared with percent complete and remaining risk, it shows whether the margin left is enough to finish.
+f: Contingency utilization = contingency drawn / contingency approved x 100
+v: d | Contingency drawn to date | $ | 780,000
+v: a | Contingency approved | $ | 1,200,000 | 1-
+x: d / a * 100
+r: {r}% of the contingency has been used.
+ex: A $12.0 million project carries $1.2 million of contingency and has drawn $780,000 at 36% complete.
+int: Here 65% of contingency is gone at 36% complete, with residual risk still open; the forecast needs a review.
+q: Is our contingency lasting as long as the work?
+rel: residual-risk-exposure | committed-cost | estimate-at-completion
+mis: Using contingency for new scope instead of risk | Drawing contingency without change control | Comparing with time elapsed instead of work done
+
+## capital-project-completion-rate
+n: Capital Project Completion Rate
+lib: pm.capex | pm.portfolio
+unit: %
+def: Capital projects completed and handed over in the year, as a percentage of capital projects planned to complete in the year.
+simple: How many of the capital projects due this year were actually finished.
+why: Late capital projects push their benefits, and often their cash, into the next year.
+f: Completion rate = capital projects completed and handed over / capital projects planned to complete x 100
+v: c | Capital projects completed and handed over | projects | 17
+v: p | Capital projects planned to complete | projects | 23 | 1-
+x: c / p * 100
+r: {r}% of the capital projects due this year were completed.
+ex: Twenty-three capital projects were planned to complete this year; 17 were finished and handed over.
+int: Completed means handed over to operations, not mechanically complete.
+q: Are our capital projects finishing in the year they were planned for?
+rel: improvement-project-completion | handover-readiness | capital-spending-rate
+mis: Counting mechanical completion as completion | Removing late projects from the plan mid-year | Leaving out cancelled projects without saying so
+
+@set fam: pmben
+
+## benefits-realization-rate
+n: Benefits Realization Rate
+aka: Planned versus actual benefits | Capital project benefits realization
+lib: pm.benefits | pm.capex | pm.program | cm.benefits
+unit: %
+dp: 1
+def: Benefits realized and verified to date as a percentage of the benefits planned in the approved business case for the same period.
+simple: How much of the promised benefit we have actually got so far.
+why: It is the test of whether the project, program or change was worth doing.
+f: Benefits realization rate = realized benefits to date / planned benefits to date x 100
+fx: Planned benefits = in the approved business case, time-phased | Realized benefits = measured against the baseline and verified by the benefit owner and, for financial benefits, by finance
+v: r | Realized benefits to date | $ | 1,450,000
+v: p | Planned benefits to date | $ | 1,900,000 | 1-
+x: r / p * 100
+r: {r}% of the planned benefits to date have been realized.
+ex: A furnace burner upgrade planned $1.9 million of fuel savings by month 12 after start-up; finance has verified $1.45 million.
+int: Keep financial and non-financial benefits apart, and keep cost avoidance out of the realized total.
+q: Are we getting the benefits we planned?
+rel: benefits-achievement-variance | cost-savings-realization | benefits-sustainability-rate | portfolio-benefits-realization
+mis: Counting forecast benefits as realized | Measuring without a baseline | Adding productivity and capacity gains to cash savings
+
+## benefits-achievement-variance
+n: Benefits Achievement Variance
+lib: pm.benefits | pm.program
+unit: $
+def: Realized benefits to date minus planned benefits to date, in the units of the benefit.
+simple: How far ahead of or behind the benefit plan we are, in money or units.
+why: The rate shows the share; the variance shows the size of the gap the business has to absorb.
+f: Benefits variance = realized benefits to date - planned benefits to date
+v: r | Realized benefits to date | $ | 1,450,000
+v: p | Planned benefits to date | $ | 1,900,000
+x: r - p
+r: Benefits are ${r} against plan. Negative means behind.
+ex: The burner upgrade above has realized $1.45 million against $1.9 million planned by month 12.
+int: Explain the variance by cause, such as late start-up, lower volumes or a weaker effect than expected.
+q: How big is the gap between planned and actual benefits?
+rel: benefits-realization-rate | benefits-forecast-ratio | post-implementation-benefit-performance
+mis: Netting benefits of different types | Comparing against a re-baselined plan without saying so | Blaming volume changes for every shortfall
+
+## benefits-forecast-ratio
+n: Benefits Forecast Ratio
+aka: Forecast benefits against plan
+lib: pm.benefits | pm.portfolio
+unit: %
+dp: 1
+def: The current forecast of total benefits over the benefit period as a percentage of the total benefits in the approved business case.
+simple: Whether we still expect to get the benefits we promised.
+why: A falling forecast is the earliest signal that a business case no longer holds, while the project can still be changed or stopped.
+f: Forecast ratio = current forecast of total benefits / planned total benefits x 100
+v: f | Current forecast of total benefits | $ | 6,200,000
+v: p | Planned total benefits in the business case | $ | 7,500,000 | 1-
+x: f / p * 100
+r: The project now expects {r}% of the benefits in its business case.
+ex: A business case promised $7.5 million over five years; the current forecast is $6.2 million.
+int: If the forecast falls below the level that justified the investment, take it back to the gate.
+q: Does the business case still hold?
+rel: benefits-realization-rate | npv | project-prioritization-score
+mis: Leaving the forecast unchanged until close-out | Raising the forecast to protect funding | Forecasting without the benefit owner
+
+## benefits-sustainability-rate
+n: Benefits Sustainability Rate
+lib: pm.benefits | cm.sustain | cm.benefits
+unit: %
+dp: 1
+def: The benefit still being delivered at a follow-up check, usually 12 months after handover, as a percentage of the benefit delivered at handover or at the first verification.
+simple: Of the benefit we got at the start, how much we still get a year later.
+why: Benefits fade when the new way of working slips back; this shows whether they hold.
+f: Sustainability rate = benefit rate at follow-up / benefit rate at first verification x 100
+v: f | Annual benefit rate at the 12-month check | $ per year | 1,020,000
+v: i | Annual benefit rate at first verification | $ per year | 1,300,000 | 1-
+x: f / i * 100
+r: {r}% of the first verified benefit is still being delivered.
+ex: A changeover reduction project verified savings running at $1.3 million a year at handover; twelve months later the rate is $1.02 million.
+int: Look for the cause of any fade, such as the old method creeping back, staff turnover or a process change.
+q: Are the benefits holding over time?
+rel: sustainment-rate | sustained-adoption-rate | benefits-realization-rate
+mis: Checking too soon after handover | Changing the measurement method at follow-up | Not separating volume effects from the benefit itself
+
+## benefit-verification-compliance
+n: Benefit Verification Compliance
+aka: Benefits verification rate
+lib: pm.benefits | pm.pmo
+unit: %
+def: Claimed financial benefits that have an agreed verification method, a measured baseline and evidence accepted by finance, as a percentage of claimed financial benefits, by value.
+simple: How much of the benefit we claim has finance-approved proof behind it.
+why: Unverified claims erode trust in every benefit figure the organization reports.
+f: Verification compliance = value of benefits verified by finance / value of benefits claimed x 100
+v: v | Value of benefits verified by finance | $ | 5,300,000
+v: c | Value of benefits claimed | $ | 6,900,000 | 1-
+x: v / c * 100
+r: {r}% of claimed benefits are verified by finance.
+ex: Projects claim $6.9 million of savings this year; finance has verified $5.3 million against agreed baselines.
+int: Agree the method before the project starts: which account, which baseline, how volume and price effects are removed.
+q: How much of what we claim can finance prove?
+rel: cost-savings-realization | benefits-realization-rate | benefit-owner-accountability
+mis: Letting the project team verify its own benefits | Agreeing the method after the result is known | Counting avoided cost as verified savings
+
+## benefit-owner-accountability
+n: Benefit Owner Accountability
+lib: pm.benefits | pm.governance
+unit: %
+def: Benefits in approved business cases that have a named owner in the business who has accepted the target and the measurement method, as a percentage of all planned benefits.
+simple: How many of our planned benefits have someone in the business who owns them.
+why: Project teams leave at close-out. Benefits without an owner in the business usually go unmeasured.
+f: Accountability = benefits with an accepted business owner / planned benefits x 100
+v: o | Benefits with an accepted business owner | benefits | 31
+v: p | Planned benefits | benefits | 40 | 1-
+x: o / p * 100
+r: {r}% of planned benefits have an accepted owner.
+ex: Twelve approved business cases list 40 separate benefits; 31 have an operations or finance owner who has signed off the target.
+int: Make owner acceptance a gate requirement before execution funding.
+q: Who will make sure each benefit actually arrives?
+rel: benefit-verification-compliance | benefits-realization-rate | governance-compliance-rate
+mis: Naming the project manager as owner | Naming an owner who never agreed | Owners for financial benefits only
+
+## post-implementation-benefit-performance
+n: Post-Implementation Benefit Performance
+aka: Benefit target attainment
+lib: pm.benefits | cm.benefits
+unit: %
+dp: 1
+def: The improvement achieved in the target measure at the post-implementation review, as a percentage of the improvement the business case targeted, both measured from the same baseline.
+simple: How much of the improvement we aimed for we actually got.
+why: It works for non-financial benefits too, such as fewer injuries, faster lead time or better quality.
+f: Attainment = (actual value - baseline) / (target value - baseline) x 100
+v: b | Baseline value | value | 95
+v: t | Target value | value | 60
+v: a | Actual value at the review | value | 72
+x: (a - b) / (t - b) * 100
+r: The project achieved {r}% of the targeted improvement.
+ex: A changeover project aimed to cut average die change time from 95 to 60 minutes; at the review it averages 72.
+int: The formula works whichever direction the measure moves. Use the same measurement method at baseline and review.
+q: Did we get the improvement we aimed for?
+rel: benefits-realization-rate | sustainment-rate | change-performance-improvement
+mis: Using a different method at the review than at baseline | Taking the baseline from a good month | Reviewing before the change has settled

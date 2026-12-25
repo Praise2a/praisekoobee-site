@@ -1,0 +1,500 @@
+// Industry scenarios for the specialist libraries. Each one is an illustration, not an account of a real site.
+// who and k are lists split by |.
+
+## steel-pm-furnace
+n: Reheat furnace modernization
+lib: pm.capex | pm.readiness
+ind: steel
+obj: Replace burners and controls on a walking-beam reheat furnace during a planned outage, to cut fuel use and improve slab temperature consistency.
+who: Rolling mill operations | Combustion and controls engineers | Maintenance | Contractors | Finance
+k: schedule-performance-index | cost-performance-index | critical-path-delay | committed-cost | contingency-utilization | safety-readiness | commissioning-completion | benefits-realization-rate
+freq: Weekly during execution; daily during the outage; monthly for benefits for 12 months
+data: Earned value from the project schedule and cost system; outage plan; commissioning records; fuel meters and furnace historian for the baseline and the benefit
+out: Outage finished inside its window, burners commissioned without a start-up incident, and fuel per tonne reduced by the amount in the business case
+sus: Fuel per tonne on a control chart for a year, with the benefit verified by finance at 6 and 12 months
+note: The outage window is a hard constraint, so the critical path inside the outage matters more than overall SPI.
+
+## steel-pm-rolling-mill
+n: Rolling mill upgrade
+lib: pm.capex | pm.risk | pm.readiness
+ind: steel
+obj: Replace a finishing stand and its drives to raise the thickness range the mill can roll.
+who: Mill operations | Electrical and mechanical engineering | Quality | Customers waiting on new grades
+k: estimate-at-completion | risk-exposure | spare-parts-readiness | training-readiness | system-integration-readiness | startup-readiness | post-implementation-benefit-performance
+freq: Weekly during execution; daily in commissioning; monthly after start-up
+data: Project cost and schedule; risk register; spares list; training records; mill level-2 and quality data
+out: Stand rolling the new range at the planned rate within the planned ramp-up period
+sus: Ramp-up curve against plan, and the share of orders in the new range shipped on time
+
+## steel-pm-equipment-install
+n: Equipment installation
+lib: pm.schedule | pm.quality | pm.readiness
+ind: steel
+obj: Install a new coil inspection line beside an existing pickle line.
+who: Pickle line operations | Quality | Maintenance | Installation contractor
+k: work-package-completion | inspection-pass-rate | project-rework-rate | maintenance-readiness | documentation-readiness | handover-readiness
+freq: Weekly
+data: Work package progress; inspection and test records; punch list; maintenance system entries
+out: Line handed over with no open safety punch items and maintenance plans loaded before first use
+sus: Equipment availability and maintenance backlog for the first six months
+
+## steel-pm-shutdown
+n: Plant shutdown project
+lib: pm.schedule | pm.resource | pm.risk
+ind: steel
+obj: Complete a 14-day annual shutdown of a blast furnace or EAF meltshop with 600 work orders and 900 contractor workers.
+who: Operations | Maintenance planners | Contractors | Safety | Procurement
+k: schedule-adherence | critical-path-delay | resource-overallocation | resource-availability | risk-exposure | scope-creep-percent | trir
+freq: Daily during the shutdown; weekly during planning
+data: Shutdown schedule and critical path; daily progress reports; contractor headcount; added work list; safety incidents
+out: Restart on the planned day with no serious injuries and all critical work orders complete
+sus: Equipment failures in the 90 days after restart, and lessons fed into next year's scope freeze
+note: Work added after scope freeze is the usual cause of overruns; count it separately.
+
+## steel-pm-automation
+n: Automation project
+lib: pm.agile | pm.readiness
+ind: steel
+obj: Add a level-2 process model and automatic setup to a caster, delivered in releases.
+who: Caster operations | Process engineering | Controls and IT | Quality
+k: sprint-goal-achievement | delivery-frequency | system-integration-readiness | change-deployment-success-rate | change-adoption-rate | first-pass-yield
+freq: Per sprint; weekly after each release
+data: Work tracking tool; release records; level-2 and quality data; operator feedback
+out: Operators using automatic setup on most heats, with fewer quality downgrades
+sus: Share of heats on automatic setup and the reasons operators switch to manual
+note: Hardware and safety logic are plan-driven; the model software is delivered in sprints. This is hybrid delivery.
+
+## steel-pm-reliability
+n: Reliability improvement project
+lib: pm.benefits | pm.portfolio
+ind: steel
+obj: Reduce unplanned downtime on a hot strip mill's coilers through root cause work, design changes and new inspection routines.
+who: Maintenance and reliability engineering | Mill operations | Stores
+k: improvement-project-completion | mtbf | unplanned-downtime | cost-savings-realization | benefits-sustainability-rate
+freq: Monthly
+data: Downtime records; maintenance system; failure analysis reports; finance
+out: Coiler mean time between failures up and the downtime target met
+sus: MTBF on a run chart for 12 months; verified benefit at 12 months
+
+## steel-pm-capex
+n: CAPEX portfolio
+lib: pm.capex | pm.portfolio
+ind: steel
+obj: Deliver the year's capital plan across sustaining, compliance and growth projects at one integrated plant.
+who: Plant leadership | Engineering | Finance | Operations
+k: capital-spending-rate | capital-forecast-accuracy | portfolio-budget-variance | capital-project-completion-rate | portfolio-investment-distribution | portfolio-npv
+freq: Monthly; quarterly with the board
+data: Capital plan; project cost and commitment data; forecasts; completion records
+out: Spending close to plan, forecasts finance can rely on and projects finished in the year planned
+sus: Post-completion reviews feeding the next year's estimating
+
+## steel-pm-opex
+n: Operational excellence project portfolio
+lib: pm.portfolio | pm.benefits | pm.pmo
+ind: steel
+obj: Run a portfolio of improvement projects across several mills with consistent stage gates and benefit verification.
+who: Operational excellence team | Site leaders | Finance | Project leads
+k: stage-gate-compliance | improvement-portfolio-wip | project-success-rate | benefit-verification-compliance | lessons-learned-implementation
+freq: Monthly
+data: Project tracking system; gate records; finance benefit sign-offs
+out: Fewer projects open at once, finished faster, with savings finance confirms
+sus: Verified benefits at 12 months and repeat problems tracked across sites
+
+## steel-pm-capacity
+n: Production capacity expansion
+lib: pm.capex | pm.readiness | pm.benefits
+ind: steel
+obj: Add a second line to a pipe and tube mill to raise annual capacity.
+who: Operations | Sales | Engineering | HR for hiring | Contractors
+k: estimate-at-completion | staffing-readiness | training-readiness | permit-readiness | operational-readiness-index | critical-readiness-gaps | benefits-forecast-ratio
+freq: Weekly during execution; monthly for benefits
+data: Earned value; hiring and training records; permit tracker; readiness checklists; sales forecast
+out: Line running at planned rate with the market for the extra output confirmed
+sus: Capacity used against capacity added; capacity is a benefit only when the extra output is sold
+
+## constr-pm
+n: Bridge replacement
+lib: pm.schedule | pm.cost | pm.quality
+ind: constr
+obj: Replace a highway bridge within a road closure window.
+who: Owner | General contractor | Subcontractors | Traffic authority | Public
+k: schedule-performance-index | cost-performance-index | change-order-rate | construction-rework-rate | deliverable-acceptance-rate
+freq: Weekly
+data: Earned value; change order log; inspection records
+out: Bridge reopened on time with inspections passed
+sus: Defects during the warranty period
+
+## mining-pm
+n: Mill expansion at a mine
+lib: pm.capex | pm.readiness
+ind: mining
+obj: Add a ball mill and flotation cells to raise ore throughput.
+who: Processing operations | Engineering contractor | Maintenance | Environment
+k: estimate-at-completion | commissioning-completion | permit-readiness | maintenance-readiness | benefits-realization-rate
+freq: Weekly; monthly for benefits
+data: Project controls; commissioning records; permit tracker; plant throughput
+out: Planned throughput reached within the ramp-up period
+sus: Throughput and recovery against the business case for a year
+
+## oilgas-pm
+n: Turnaround at a gas plant
+lib: pm.schedule | pm.risk
+ind: oilgas
+obj: Complete a planned turnaround on time and safely.
+who: Operations | Maintenance | Contractors | Process safety
+k: critical-path-delay | scope-creep-percent | risk-exposure | safety-readiness | moc-psv-completion
+freq: Daily during the turnaround
+data: Turnaround schedule; added work list; risk register; pre-startup reviews
+out: Restart on schedule with every pre-startup review complete
+sus: Leaks and trips in the 90 days after restart
+
+## utilities-pm
+n: Substation upgrade
+lib: pm.capex | pm.governance
+ind: utilities
+obj: Replace transformers and protection at a substation with minimum outage time.
+who: Network operations | Protection engineers | Customers | Regulator
+k: milestone-on-time-rate | stage-gate-compliance | commissioning-completion | handover-readiness
+freq: Weekly
+data: Project schedule; gate records; test records
+out: Substation in service with protection tested and records handed over
+sus: Unplanned outages at the substation in the first year
+
+## auto-pm
+n: New model launch on an assembly line
+lib: pm.program | pm.readiness
+ind: auto
+obj: Launch a new vehicle model on an existing line.
+who: Plant operations | Engineering | Suppliers | Quality
+k: dependency-delivery-rate | milestone-on-time-rate | process-readiness | training-readiness | first-time-acceptance-rate
+freq: Weekly
+data: Program plan; supplier readiness; training records; build quality
+out: Launch on date with quality at target from the first production week
+sus: Build quality and line rate through the ramp-up
+
+## health-pm
+n: Hospital wing opening
+lib: pm.readiness | pm.program
+ind: health
+obj: Open a new surgical wing with staff, equipment and processes ready.
+who: Clinical staff | Facilities | IT | Patients
+k: staffing-readiness | training-readiness | process-readiness | critical-readiness-gaps | startup-readiness
+freq: Weekly, then daily before opening
+data: Readiness checklists; staffing and training records
+out: Wing opens with no open critical readiness item
+sus: Patient safety events in the first months
+
+## software-pm
+n: Customer platform release
+lib: pm.agile
+ind: software
+obj: Deliver a new customer portal in releases.
+who: Product team | Customers | Support
+k: sprint-velocity | predictability | delivery-frequency | defect-escape-rate | change-failure-rate
+freq: Per sprint
+data: Work tracking tool; release and incident records
+out: Regular releases with few escaped defects
+sus: Use of new features and support contacts
+
+## logistics-pm
+n: Distribution centre automation
+lib: pm.capex | pm.readiness
+ind: logistics
+obj: Install automated sortation in a distribution centre.
+who: Operations | Engineering | Vendor | Staff
+k: schedule-performance-index | system-integration-readiness | training-readiness | benefits-realization-rate
+freq: Weekly; monthly for benefits
+data: Project controls; integration tests; throughput
+out: Sorter running at planned rate during peak season
+sus: Throughput and accuracy through the first peak
+
+## pharma-pm
+n: New filling line
+lib: pm.quality | pm.readiness
+ind: pharma
+obj: Qualify and start a new sterile filling line.
+who: Manufacturing | Quality | Validation | Regulatory affairs
+k: deliverable-acceptance-rate | documentation-readiness | training-readiness | critical-readiness-gaps
+freq: Weekly
+data: Validation records; document control; training records
+out: Line released for commercial use with all qualification complete
+sus: Deviations and batch release time in the first year
+
+## public-pm
+n: Public infrastructure portfolio
+lib: pm.portfolio | pm.governance
+ind: public
+obj: Deliver a government infrastructure program with clear reporting to the public.
+who: Program office | Delivery agencies | Treasury | Public
+k: portfolio-schedule-performance | portfolio-budget-variance | project-reporting-compliance | portfolio-visibility | benefits-realization-rate
+freq: Monthly; quarterly public reporting
+data: Project reports; financial system; benefits register
+out: Reliable public reporting and projects delivered near their budgets
+sus: Benefits reported after completion
+
+## steel-cm-standard-work
+n: New standard work implementation
+lib: cm.adoption | cm.sustain
+ind: steel
+obj: Introduce standard work for roll changes on a hot strip mill to cut changeover time and variation.
+who: Mill crews on all shifts | Shift supervisors | Roll shop | Maintenance
+k: training-completion-rate | change-proficiency-rate | standard-work-adherence | behaviour-change-compliance | process-stability | sustained-adoption-rate
+freq: Weekly observations for three months, then monthly
+data: Observation records; changeover times from the mill historian; training records
+out: Roll changes done to the standard on every shift, with less variation in changeover time
+sus: Layered process audits and changeover time on a control chart
+
+## steel-cm-maintenance-system
+n: Maintenance system implementation
+lib: cm.adoption | cm.training | cm.proficiency
+ind: steel
+obj: Move maintenance work orders from paper to a digital work-order system.
+who: Maintenance planners | Technicians | Supervisors | Stores | Contractors | Operations
+k: training-completion-rate | change-proficiency-rate | active-usage-rate | process-adoption-rate | process-execution-accuracy | sustained-adoption-rate
+freq: Weekly for three months after go-live, then monthly
+data: Work-order system records; training and assessment records; supervisor observations
+out: Work orders raised and closed in the system, with correct asset, failure, labour and parts data
+sus: Adoption re-measured at 6 and 12 months; data accuracy audits each quarter
+note: Training completion does not show adoption. Track people trained, people using the system, work orders entered correctly and work orders completed through the new process separately.
+
+## steel-cm-furnace
+n: Furnace modernization: the people side
+lib: cm.readiness | cm.training | cm.moc
+ind: steel
+obj: Prepare operators for new furnace controls and burner management after a modernization.
+who: Furnace operators | Combustion engineers | Maintenance | Safety
+k: change-readiness-index | training-readiness | change-proficiency-rate | moc-training-completion | moc-psv-completion
+freq: Weekly before start-up, daily during start-up
+data: Readiness assessments; training and practical assessment records; MOC records
+out: Every operator on every shift assessed competent on the new burner management system before start-up
+sus: Furnace trips caused by operator error, and reassessment of rarely used steps
+
+## steel-cm-automation
+n: Rolling mill automation: the people side
+lib: cm.adoption | cm.concerns
+ind: steel
+obj: Help operators move from manual setup to automatic setup on a finishing mill.
+who: Mill operators | Process engineers | Shift leaders
+k: change-adoption-rate | adoption-barrier-frequency | change-concern-indicator-rate | employee-confidence-score | process-execution-accuracy
+freq: Weekly
+data: Level-2 logs of automatic and manual setup; logged concerns; pulse surveys
+out: Most coils rolled on automatic setup, with operators confident to intervene when needed
+sus: Share of automatic setups by shift, and the reasons for manual overrides
+note: Operators' concerns about automatic setup on certain grades are information about the model, not resistance.
+
+## steel-cm-equipment
+n: Equipment replacement
+lib: cm.moc | cm.training
+ind: steel
+obj: Replace an overhead crane control system with a new radio remote system.
+who: Crane operators | Electricians | Safety | Production
+k: moc-risk-assessment-compliance | moc-training-completion | moc-psv-completion | moc-documentation-completeness | moc-post-implementation-verification
+freq: Per change; weekly for open actions
+data: MOC records; training records; pre-startup verification
+out: New system in use with every operator trained and procedures updated before first lift
+sus: Near misses involving the crane, and post-implementation review at 90 days
+
+## steel-cm-quality-inspection
+n: New quality inspection process
+lib: cm.adoption | cm.proficiency
+ind: steel
+obj: Introduce a new surface inspection and disposition process for coils.
+who: Inspectors | Quality engineers | Production supervisors | Customers
+k: change-proficiency-rate | process-adoption-rate | competency-assessment-score | post-training-performance-improvement | customer-complaints
+freq: Weekly for two months, then monthly
+data: Inspection records; assessment scores; customer complaints
+out: Consistent disposition decisions across inspectors and shifts
+sus: Agreement checks between inspectors each quarter
+
+## steel-cm-safety-procedure
+n: Safety procedure change
+lib: cm.communication | cm.training | cm.moc
+ind: steel
+obj: Change the lockout procedure for mill stands after a near miss.
+who: Operators | Maintenance | Contractors | Safety
+k: communication-acknowledgment-rate | change-understanding-rate | moc-training-completion | behaviour-change-compliance | lpa-compliance
+freq: Daily during rollout, then weekly audits
+data: Acknowledgment records; understanding checks; field audits
+out: Everyone who applies locks follows the new procedure from the first day
+sus: Lockout audits each month, with contractors included
+note: Acknowledgment is a record that people were told. The understanding check and field audits show whether they can and do follow it.
+
+## steel-cm-scheduling
+n: Production scheduling change
+lib: cm.stakeholders | cm.concerns | cm.adoption
+ind: steel
+obj: Move from manual scheduling to a scheduling tool that sequences orders across the meltshop, caster and mill.
+who: Schedulers | Sales | Mill and meltshop supervisors | Customers
+k: stakeholder-engagement-rate | stakeholder-alignment-score | concern-resolution-rate | process-adoption-rate | on-time-delivery
+freq: Weekly
+data: Stakeholder plan; concern log; schedule adherence; on-time delivery
+out: Schedules built in the tool and followed, with on-time delivery steady or better
+sus: Manual overrides tracked by reason
+
+## steel-cm-digital
+n: Digital transformation program
+lib: cm.portfolio | cm.sponsorship
+ind: steel
+obj: Run several digital initiatives at one plant without overloading the same crews.
+who: Plant leadership | Front-line crews | IT | Change team
+k: change-portfolio-size | concurrent-change-count | change-saturation-index | sponsor-engagement-rate | change-fatigue-indicators
+freq: Monthly
+data: Change register; group impact map; sponsor plan; pulse surveys
+out: Go-lives staggered so no crew is above its change capacity
+sus: Saturation heatmap reviewed at every leadership meeting
+
+## steel-cm-lean
+n: Lean implementation
+lib: cm.sustain | cm.sponsorship
+ind: steel
+obj: Introduce daily management, 5S and standard work across a mill.
+who: Front-line crews | Supervisors | Managers | Operational excellence team
+k: leadership-commitment-score | manager-coaching-completion | 5s-audit-score | lpa-compliance | sustained-adoption-rate | change-sustainability-index
+freq: Weekly for six months, then monthly
+data: Audit records; coaching records; observation records
+out: Daily management running without the improvement team in the room
+sus: Leader standard work audits, and 5S and standard work scores over a year
+
+## auto-cm
+n: New quality system on an assembly line
+lib: cm.adoption | cm.training
+ind: auto
+obj: Move defect recording from paper tags to tablets at each station.
+who: Line operators | Team leaders | Quality
+k: training-completion-rate | active-usage-rate | process-execution-accuracy | sustained-adoption-rate
+freq: Weekly
+data: System usage; training records; data audits
+out: Defects recorded at the station where they are found
+sus: Data completeness audits each month
+
+## mining-cm
+n: Fatigue management change at a mine
+lib: cm.communication | cm.concerns
+ind: mining
+obj: Introduce a new shift roster and fatigue rules for haul truck operators.
+who: Operators | Supervisors | Union | Families
+k: stakeholder-engagement-rate | change-understanding-rate | change-grievance-rate | concern-resolution-rate
+freq: Weekly
+data: Engagement log; understanding checks; concerns and grievances
+out: Roster in use with concerns answered and fatigue events down
+sus: Fatigue events and roster compliance each month
+
+## oilgas-cm
+n: MOC for a temporary bypass
+lib: cm.moc
+ind: oilgas
+obj: Control a temporary bypass on a compressor station while a valve is repaired.
+who: Operators | Maintenance | Process safety
+k: moc-risk-assessment-compliance | temporary-change-expiry-compliance | emergency-change-review-compliance | moc-psv-completion
+freq: Per change
+data: MOC records; field tags
+out: Bypass removed by its expiry date and the plant restored
+sus: Temporary changes listed at every operations meeting
+
+## chem-cm
+n: Process condition change in a chemical plant
+lib: cm.moc
+ind: chem
+obj: Raise the operating temperature of a reactor to increase yield.
+who: Process engineers | Operators | Process safety
+k: moc-technical-review-completion | moc-safety-review-completion | moc-training-completion | moc-documentation-completeness | moc-effectiveness-rate
+freq: Per change
+data: MOC records; process safety information; operating procedures
+out: New conditions running safely with procedures and safety information updated
+sus: Post-implementation review after 90 days
+
+## pharma-cm
+n: Change control for a new supplier
+lib: cm.moc
+ind: pharma
+obj: Qualify a second supplier for a critical excipient under change control.
+who: Quality | Manufacturing | Regulatory affairs | Supplier
+k: moc-assessment-completion | moc-authorization-compliance | moc-action-closure-rate | moc-documentation-completeness
+freq: Per change
+data: Change control records; supplier qualification records
+out: Supplier approved with all quality and regulatory steps complete
+sus: Batch quality for lots made with the new supplier
+
+## constr-cm
+n: Digital site diaries
+lib: cm.adoption
+ind: constr
+obj: Move site diaries and inspections from paper to a mobile app.
+who: Site supervisors | Subcontractors | Project managers
+k: user-activation-rate | active-usage-rate | adoption-coverage | support-request-rate
+freq: Weekly
+data: App usage; support log
+out: Every site recording diaries in the app
+sus: Usage by site each month
+
+## utilities-cm
+n: New outage process at a utility
+lib: cm.training | cm.communication
+ind: utilities
+obj: Introduce a new switching and outage request process.
+who: Field crews | Control room | Planners
+k: training-completion-rate | change-understanding-rate | process-adoption-rate | moc-training-completion
+freq: Weekly
+data: Training records; process records
+out: Every switching request going through the new process
+sus: Process audits each quarter
+
+## health-cm
+n: Electronic medication administration
+lib: cm.adoption | cm.proficiency
+ind: health
+obj: Move nurses to barcode scanning for medication administration.
+who: Nurses | Pharmacists | Physicians
+k: change-proficiency-rate | process-adoption-rate | process-execution-accuracy | adoption-barrier-frequency
+freq: Weekly
+data: Scanning compliance; override reasons; training records
+out: Medications scanned at the bedside
+sus: Scanning compliance by unit each month
+
+## software-cm
+n: New development workflow
+lib: cm.adoption | cm.implementation
+ind: software
+obj: Move teams to a new code review and deployment workflow.
+who: Developers | Team leads | Operations
+k: change-adoption-rate | change-deployment-success-rate | change-rollback-rate | support-request-rate
+freq: Weekly
+data: Version control and deployment records
+out: Every change going through the new workflow
+sus: Deployment success and rollbacks each month
+
+## logistics-cm
+n: New warehouse picking method
+lib: cm.adoption | cm.sustain
+ind: logistics
+obj: Change from paper picking to voice picking.
+who: Pickers | Shift leads | Supervisors
+k: training-transfer-rate | process-adoption-rate | process-execution-accuracy | sustained-adoption-rate
+freq: Weekly
+data: Picking system records; accuracy audits
+out: Picking done by voice with accuracy at target
+sus: Accuracy and adoption by shift each month
+
+## finance-cm
+n: New loan approval process
+lib: cm.readiness | cm.training
+ind: finance
+obj: Introduce a new credit approval workflow across branches.
+who: Loan officers | Credit analysts | Branch managers
+k: change-readiness-index | training-completion-rate | change-proficiency-rate | process-adoption-rate
+freq: Weekly
+data: Readiness surveys; training records; workflow system
+out: Every loan approved through the new workflow
+sus: Process audits each quarter
+
+## public-cm
+n: New case management system in a government agency
+lib: cm.portfolio | cm.stakeholders
+ind: public
+obj: Move caseworkers to a new case management system while other changes are under way.
+who: Caseworkers | Supervisors | Union | Clients
+k: change-saturation-index | stakeholder-engagement-rate | change-adoption-rate | change-fatigue-indicators
+freq: Monthly
+data: Change register; engagement log; system usage; pulse surveys
+out: Caseworkers using the system with workload kept manageable
+sus: Adoption and fatigue tracked each quarter

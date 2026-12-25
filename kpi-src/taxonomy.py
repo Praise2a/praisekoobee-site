@@ -64,7 +64,7 @@ SOURCES = [
     ('lims', 'Laboratory system (LIMS)'), ('fin', 'Financial system'), ('hris', 'HR information system'), ('ehs', 'EHS incident system'),
     ('wms', 'Warehouse management system'), ('tms', 'Transport management system'), ('crm', 'CRM'), ('manual', 'Manual data collection'),
     ('meter', 'Utility and energy meters'), ('itsm', 'IT service management tool'), ('cicd', 'CI/CD pipeline and version control'),
-    ('ehr', 'Hospital information system or EHR'), ('core', 'Core banking or policy system'), ('pm', 'Project management system'),
+    ('ehr', 'Hospital information system or EHR'), ('core', 'Core banking or policy system'), ('pm', 'Project management system'), ('lms', 'Learning management system'), ('moc', 'MOC or change control system'), ('alm', 'Work tracking tool (agile board)'),
     ('survey', 'Survey platform'), ('telematics', 'Vehicle telematics'), ('pos', 'Point of sale and e-commerce platform'),
     ('netmon', 'Network monitoring system'), ('lab', 'Process laboratory'), ('weigh', 'Weighbridge and scales'), ('gis', 'GIS and field records'),
     ('sis', 'Student information system'), ('pms', 'Property management system'), ('timesheet', 'Timesheet system'),
@@ -82,3 +82,21 @@ DIRS = {'higher': 'Higher is better', 'lower': 'Lower is better', 'range': 'Targ
 
 # Steel process areas, in the order a heat moves through a plant, then support areas.
 ROUTES = {'integrated': 'Integrated route (blast furnace and BOF)', 'eaf': 'EAF route (scrap or DRI)', 'both': 'Both routes', 'downstream': 'Downstream processing (either route, or a plant that buys steel)', 'support': 'Support area (every plant)'}
+
+
+# Specialist libraries. A record joins one or more areas with lib: pm.cost | cm.adoption.
+LIBS = [
+    ('pm', 'Project Management', 'Project, program and portfolio metrics: schedule, cost and earned value, scope, risk, resources, quality, governance, the PMO, capital projects, operational readiness, benefits and agile delivery.', [
+        ('schedule', 'Schedule'), ('cost', 'Cost and earned value'), ('scope', 'Scope'), ('risk', 'Risk'), ('resource', 'Resources'),
+        ('quality', 'Project quality'), ('governance', 'Governance'), ('program', 'Program management'), ('portfolio', 'Portfolio management'),
+        ('pmo', 'PMO performance'), ('capex', 'Capital projects (CAPEX)'), ('readiness', 'Operational readiness'),
+        ('benefits', 'Benefits realization'), ('agile', 'Agile and hybrid delivery')]),
+    ('cm', 'Change Management', 'Two related but separate disciplines: organizational change management, which measures whether people are ready for, adopt and sustain a change, and industrial Management of Change, which controls changes to plant, process and procedures so they stay safe.', [
+        ('readiness', 'Change readiness'), ('awareness', 'Awareness'), ('communication', 'Communication'), ('adoption', 'Adoption'),
+        ('proficiency', 'Proficiency'), ('training', 'Training'), ('concerns', 'Concerns and resistance'), ('stakeholders', 'Stakeholder engagement'),
+        ('sponsorship', 'Leadership and sponsorship'), ('implementation', 'Implementation'), ('sustain', 'Sustainability'),
+        ('benefits', 'Change benefits'), ('portfolio', 'Change portfolio'), ('moc', 'Management of Change (MOC)')]),
+]
+STD = {'standard': 'Standard formula: published in the source listed under References',
+       'common': 'Common practice: widely used, but no single published standard defines it',
+       'org': 'Organization-defined: the inputs, weights and thresholds are set by your organization'}

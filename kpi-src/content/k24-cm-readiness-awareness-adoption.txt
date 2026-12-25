@@ -1,0 +1,941 @@
+// Change management library, part 1: organizational change readiness, awareness, communication, adoption, proficiency and training.
+// Running example: a steel plant moves maintenance work orders from paper to a digital work-order system. About 240 maintenance
+// planners, technicians and supervisors are affected. All figures are invented for illustration.
+// Readiness is not adoption, training completion is not proficiency, and none of these is the business benefit.
+
+@set ind: all
+@set std: common
+@set fam: ocm
+
+## change-readiness-index
+n: Change Readiness Index
+aka: Organizational readiness score | Change readiness score
+lib: cm.readiness
+std: org
+unit: index (0 to 100)
+dp: 1
+def: A weighted score of how ready an affected group or organization is for a specific change, built from organization-defined readiness dimensions such as leadership support, awareness, capability, capacity and the state of systems and processes.
+simple: One score for how ready a group is for this change, with its weak spots visible.
+why: It shows before go-live where readiness is low enough to put the change at risk, while there is still time to act.
+f: Readiness index = sum of (dimension score x weight) / sum of weights
+fx: Dimensions, scales and weights are organization-defined | Dimension scores often come from a short survey and readiness checklists | Readiness is not adoption: a ready group may still not use the new way
+v: a | Leadership support score | % | 78 | 0-100
+v: wa | Weight for leadership support | weight | 25
+v: b | Awareness and understanding score | % | 71 | 0-100
+v: wb | Weight for awareness | weight | 20
+v: c | Capability (training and skills) score | % | 58 | 0-100
+v: wc | Weight for capability | weight | 25
+v: d | Systems and process readiness score | % | 83 | 0-100
+v: wd | Weight for systems and process | weight | 30
+x: (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd)
+r: The readiness index is {r} out of 100.
+ex: Four weeks before the digital work-order system goes live, the maintenance group scores 78 on leadership support, 71 on awareness, 58 on capability and 83 on systems and process.
+int: The index of 73.1 hides the weakest dimension: capability at 58. Report the dimension scores beside the index and act on the lowest. A composite index is not a published standard; keep the method stable so results can be compared over time.
+q: How ready is this group for the change, and where is it weakest?
+rel: employee-readiness-score | leadership-readiness-score | critical-readiness-gaps | change-adoption-rate
+mis: Treating a good readiness score as proof the change will be adopted | Reporting only the overall index | Changing the weights between assessments
+
+## employee-readiness-score
+n: Employee Readiness Score
+lib: cm.readiness
+unit: % ready
+def: Affected employees who answer favourably to readiness questions for a specific change, such as understanding why it is happening, knowing what it means for their role and feeling able to do it, as a percentage of affected employees who responded.
+simple: The share of affected people who say they are ready for the change.
+why: It shows readiness from the point of view of the people whose work changes, which leaders often overestimate.
+f: Employee readiness = respondents answering favourably on the readiness items / respondents x 100
+fx: Favourable = agree or strongly agree on all core readiness items, or an organization-defined threshold
+v: f | Respondents answering favourably | people | 112
+v: n | Respondents | people | 168 | 1-
+x: f / n * 100
+r: {r}% of respondents say they are ready.
+ex: A pulse survey goes to the 240 maintenance staff; 168 respond and 112 answer favourably on all three readiness questions.
+int: Break it down by crew and shift; readiness usually varies more between teams than within them. Check the response rate too: 70% here.
+q: Do the people affected feel ready?
+rel: change-readiness-index | change-understanding-rate | employee-confidence-score
+mis: Surveying only people who attended briefings | Reading silence as readiness | Using results to single out individuals
+
+## leadership-readiness-score
+n: Leadership Readiness Score
+aka: Leadership change readiness
+lib: cm.readiness | cm.sponsorship
+unit: % ready
+def: Leaders and managers of affected groups who have completed the agreed readiness checks for the change, such as being briefed, able to explain the change and having a plan for their team, as a percentage of those leaders.
+simple: How many of the managers who have to lead the change are ready to do it.
+why: Most people hear about a change from their direct manager. A manager who cannot explain it slows adoption across the whole team.
+f: Leadership readiness = leaders meeting all readiness checks / leaders of affected groups x 100
+fx: Readiness checks are organization-defined, for example briefed, can answer the five key questions and has a team plan
+v: r | Leaders meeting all readiness checks | leaders | 14
+v: n | Leaders of affected groups | leaders | 19 | 1-
+x: r / n * 100
+r: {r}% of leaders are ready to lead the change.
+ex: The maintenance rollout has 19 supervisors and planners leading crews; 14 have been briefed, passed a short scenario check and submitted a team plan.
+int: Get every leader ready before their team's training starts; a team whose supervisor is not ready is a likely adoption gap.
+q: Are our managers ready to lead their teams through this?
+rel: change-readiness-index | manager-coaching-completion | sponsor-engagement-rate
+mis: Counting attendance at a leader briefing as readiness | Skipping front-line supervisors | Assessing leaders once at launch only
+
+## change-capacity-index
+n: Change Capacity Index
+lib: cm.readiness | cm.portfolio
+std: org
+dir: context
+unit: % of capacity
+dp: 1
+def: The change load that a group is carrying, in organization-defined impact points, as a percentage of the change load the organization judges that group can absorb in the period.
+simple: How much of a team's ability to take on change is already used up.
+why: Readiness for one change says nothing about the other changes landing on the same people at the same time.
+f: Change capacity used = impact points of changes affecting the group in the period / agreed capacity in impact points x 100
+fx: Impact points and capacity are organization-defined, for example 1 for a minor change, 3 for a process change and 5 for a new system
+v: l | Impact points of changes affecting the group | points | 13
+v: c | Agreed change capacity for the period | points | 10 | 1-
+x: l / c * 100
+r: The group is carrying {r}% of its agreed change capacity.
+ex: In the next quarter, the maintenance group faces the work-order system (5 points), a new lockout procedure (3), a shift pattern change (3) and a new spares process (2), against an agreed capacity of 10 points.
+int: At 130%, something should move. Start with the lowest-priority change that is not mandatory.
+q: Can this team take on another change right now?
+rel: change-saturation-index | concurrent-change-count | change-fatigue-indicators
+mis: Counting only large changes | Setting capacity without asking the group | Treating mandatory safety changes as optional to make room
+
+## impact-assessment-completion
+n: Change Impact Assessment Completion Rate
+lib: cm.readiness
+unit: %
+def: Affected groups or roles for which a change impact assessment (what changes in their work, how much, and what they need) has been completed and agreed with the group's leader, as a percentage of affected groups or roles.
+simple: For how many affected teams have we worked out exactly what changes for them?
+why: Training, communication and support plans are built from the impact assessment. A group without one is usually missed.
+f: Impact assessment completion = groups with an agreed impact assessment / affected groups x 100
+v: c | Groups with an agreed impact assessment | groups | 9
+v: n | Affected groups | groups | 12 | 1-
+x: c / n * 100
+r: Impact assessments are done for {r}% of affected groups.
+ex: The work-order change affects 12 groups, including mechanical and electrical crews, planners, stores, contractors and operations; 9 have agreed impact assessments.
+int: The groups most often missed are the ones next to the change: stores, contractors and operations, who raise and receive work orders.
+q: Do we know what changes for every group affected?
+rel: change-preparedness-rate | training-coverage | communication-coverage
+mis: Assessing by department instead of by role | Doing the assessment without anyone from the group | Not updating it when the design changes
+
+## change-preparedness-rate
+n: Change Preparedness Rate
+lib: cm.readiness
+unit: %
+def: Affected groups that have completed every preparation step in their readiness plan, such as briefing, role mapping, training scheduled and support arranged, by the planned date, as a percentage of affected groups.
+simple: How many affected teams have done everything they need to do before go-live.
+why: It turns readiness from a feeling into a checklist: each group's preparation is either done or not.
+f: Preparedness rate = groups with all preparation steps complete / affected groups x 100
+v: c | Groups with all preparation steps complete | groups | 8
+v: n | Affected groups | groups | 12 | 1-
+x: c / n * 100
+r: {r}% of affected groups are fully prepared.
+ex: Two weeks before go-live, 8 of the 12 affected groups have completed briefing, role mapping, training booking and support arrangements.
+int: Look at the open steps for the four groups that are not prepared; usually one step, such as training dates for night shift, is common to all of them.
+q: Has every affected team done what it needs to before go-live?
+rel: impact-assessment-completion | readiness-action-closure-rate | training-readiness
+mis: Counting partly prepared groups as prepared | Ticking steps without evidence | Leaving contractors out of the plan
+
+## readiness-action-closure-rate
+n: Readiness Action Closure Rate
+lib: cm.readiness
+unit: %
+def: Actions raised from readiness assessments that are closed with evidence by their due date, as a percentage of readiness actions due.
+simple: How many of the gaps we found are fixed on time.
+why: An assessment that finds gaps is only useful if the gaps close before go-live.
+f: Closure rate = readiness actions closed by due date / readiness actions due x 100
+v: c | Readiness actions closed on time | actions | 37
+v: d | Readiness actions due | actions | 46 | 1-
+x: c / d * 100
+r: {r}% of readiness actions due were closed on time.
+ex: The readiness assessments raised 46 actions due by now, such as mobile devices for night shift and a stores briefing; 37 were closed on time.
+int: List open actions that affect go-live first; these feed the critical readiness gap count.
+q: Are we closing the readiness gaps we found?
+rel: critical-readiness-gaps | change-preparedness-rate | action-item-closure-rate
+mis: Moving due dates to keep the rate high | Closing actions with a promise | Not linking actions to the gap they close
+
+## change-awareness-rate
+n: Change Awareness Rate
+lib: cm.awareness
+unit: %
+def: Affected people who confirm, in a check question or survey, that they know the change is happening and when it reaches them, as a percentage of affected people asked.
+simple: How many affected people know the change is coming and when.
+why: Awareness is the first step. Without it nothing else in the plan reaches people.
+f: Awareness rate = people confirming awareness / affected people asked x 100
+v: a | People confirming awareness | people | 196
+v: n | Affected people asked | people | 220 | 1-
+x: a / n * 100
+r: {r}% of affected people know the change is coming and when.
+ex: At toolbox talks, 220 maintenance staff were asked two short questions; 196 knew the work-order system was coming and their go-live week.
+int: Awareness is not understanding. Follow up with the understanding check before training starts.
+q: Do affected people know the change is coming?
+rel: change-understanding-rate | communication-reach-rate | message-recall-rate
+mis: Counting emails sent as awareness | Asking only people at head office | Asking leading questions
+
+## change-understanding-rate
+n: Change Understanding Rate
+aka: Message understanding rate | Change purpose understanding score | Change awareness assessment score
+lib: cm.awareness | cm.communication
+unit: %
+def: Affected people who correctly answer all five core questions about a change (why it is happening, what is changing, when, how it affects their work and what they must do) as a percentage of people checked.
+simple: How many people can explain the why, what, when, how and what's needed of them.
+why: Awareness that something is changing is not enough. People who cannot say why, or what they must do, are unlikely to adopt.
+f: Understanding rate = people answering all five core questions correctly / people checked x 100
+fx: The five questions are: why is it happening, what is changing, when, how does it affect my work, and what must I do | Some organizations score each question separately and report the weakest
+v: c | People answering all five correctly | people | 132
+v: n | People checked | people | 190 | 1-
+x: c / n * 100
+r: {r}% of people checked understand the change fully.
+ex: Supervisors ran a two-minute five-question check with 190 maintenance staff; 132 answered all five correctly. The weakest answer was "what must I do": most knew the system was coming but not that paper work orders stop on go-live day.
+int: Report the weakest question; it tells communications what to fix next.
+q: Do people understand why the change is happening and what they must do?
+rel: change-awareness-rate | message-recall-rate | communication-effectiveness-score
+mis: Asking only "do you understand?" | Checking only those who attended briefings | Writing questions with obvious answers
+
+## message-recall-rate
+n: Message Recall Rate
+lib: cm.awareness | cm.communication
+unit: %
+def: People who can recall the key message of a change communication without prompting, a set time after it was sent, as a percentage of people asked.
+simple: How many people remember the main point a week later.
+why: A message that is not remembered has not done its job, however many people received it.
+f: Recall rate = people recalling the key message unprompted / people asked x 100
+v: r | People recalling the key message | people | 64
+v: n | People asked | people | 110 | 1-
+x: r / n * 100
+r: {r}% of people asked recalled the key message.
+ex: A week after the go-live date was announced, 110 people were asked what was happening on that date; 64 said, unprompted, that paper work orders stop.
+int: Low recall usually means too many messages or the wrong channel. Shorter, repeated messages from supervisors usually beat long emails.
+q: Do people remember what we told them?
+rel: change-understanding-rate | communication-channel-effectiveness | communication-frequency
+mis: Prompting with the answer | Asking the same day the message went out | Asking only office staff
+
+## communication-reach-rate
+n: Communication Reach Rate
+aka: Communication reach
+lib: cm.awareness | cm.communication
+unit: %
+def: Affected people who received a change communication through at least one channel, confirmed by a delivery record, attendance list or read receipt, as a percentage of affected people the communication was meant for.
+simple: How many of the intended people actually got the message.
+why: Shift workers, contractors and people without company email are often missed. Reach shows who.
+f: Reach rate = intended people with a confirmed delivery / intended people x 100
+v: r | Intended people with confirmed delivery | people | 205
+v: n | Intended people | people | 240 | 1-
+x: r / n * 100
+r: The communication reached {r}% of intended people.
+ex: The go-live announcement went by email, a toolbox talk and posters. Attendance lists and email records confirm 205 of 240 maintenance staff received it.
+int: Find the 35 who were missed; they are usually one shift or one contractor company.
+q: Did the message reach the people it was for?
+rel: communication-acknowledgment-rate | communication-coverage | change-awareness-rate
+mis: Counting emails sent as reached | Counting a poster as reaching everyone | Not tracking contractors
+
+## communication-acknowledgment-rate
+n: Communication Acknowledgment Rate
+lib: cm.awareness | cm.communication
+unit: %
+def: People required to acknowledge a change communication, such as a new procedure or a go-live instruction, who have acknowledged it by the due date, as a percentage of people required to.
+simple: How many of the people who had to confirm they read it actually did.
+why: For safety and procedural changes, an acknowledgment record shows who has been told. It does not show understanding.
+f: Acknowledgment rate = acknowledgments received by the due date / people required to acknowledge x 100
+v: a | Acknowledgments received on time | people | 188
+v: n | People required to acknowledge | people | 240 | 1-
+x: a / n * 100
+r: {r}% acknowledged the communication on time.
+ex: The new work-order procedure required acknowledgment by all 240 maintenance staff within two weeks; 188 acknowledged on time.
+int: An acknowledgment is a record, not a test. Pair it with the understanding check for anything that affects safety.
+q: Has everyone who had to confirm the message done so?
+rel: communication-reach-rate | change-understanding-rate | moc-training-completion
+mis: Treating acknowledgment as understanding | Letting acknowledgments be signed in bulk | No follow-up for people who did not acknowledge
+
+## communication-engagement-rate
+n: Communication Engagement Rate
+aka: Communication engagement
+lib: cm.awareness | cm.communication
+unit: %
+def: People who interacted with a change communication beyond receiving it, such as asking a question, attending a session, opening a guide or giving feedback, as a percentage of people reached.
+simple: How many people did something with the message, not just received it.
+why: Engagement is a signal that the message mattered to people. It also brings out questions early.
+f: Engagement rate = people who interacted / people reached x 100
+v: i | People who interacted | people | 87
+v: r | People reached | people | 205 | 1-
+x: i / r * 100
+r: {r}% of people reached engaged with the communication.
+ex: Of 205 people reached by the go-live announcement, 87 opened the quick guide, asked a question at a toolbox talk or attended a demonstration.
+int: Read the questions people asked; they show what is not clear.
+q: Are people engaging with what we send?
+rel: communication-feedback-rate | communication-reach-rate | stakeholder-participation-rate
+mis: Counting clicks as engagement | Comparing channels with different audiences | Rewarding volume of messages
+
+## communication-feedback-rate
+n: Communication Feedback Rate
+lib: cm.awareness | cm.communication | cm.concerns
+unit: %
+def: People who gave feedback or asked a question through any change feedback channel in the period, as a percentage of affected people.
+simple: How many affected people are telling us what they think.
+why: Feedback is how a change team learns what is not working. Low feedback is not the same as no problems.
+f: Feedback rate = people who gave feedback / affected people x 100
+v: f | People who gave feedback | people | 58
+v: n | Affected people | people | 240 | 1-
+x: f / n * 100
+r: {r}% of affected people gave feedback.
+ex: In the month before go-live, 58 of 240 maintenance staff used the feedback form, the question board or the supervisor log.
+int: If feedback is low, make it easier: a supervisor log at toolbox talks usually brings more than an online form.
+q: Are people telling us what they think?
+rel: communication-engagement-rate | feedback-participation | unresolved-concerns
+mis: Reading low feedback as approval | Collecting feedback and never answering it | Using feedback to identify critics
+
+## communication-coverage
+n: Communication Coverage
+lib: cm.awareness | cm.communication
+unit: %
+def: Affected stakeholder groups that have a planned and delivered communication tailored to them, as a percentage of affected stakeholder groups in the impact assessment.
+simple: How many affected groups got a message written for them, not a general one.
+why: Each group needs to hear what changes for them. A single message for everyone usually leaves most groups unsure.
+f: Coverage = groups with a tailored communication delivered / affected groups x 100
+v: c | Groups with a tailored communication delivered | groups | 10
+v: n | Affected groups | groups | 12 | 1-
+x: c / n * 100
+r: {r}% of affected groups received a tailored communication.
+ex: Of the 12 groups in the impact assessment, 10 have received a message written for their role; stores and contractors have not.
+int: Reach counts people; coverage counts groups. Both are needed.
+q: Has every affected group heard what the change means for them?
+rel: communication-reach-rate | impact-assessment-completion | communication-plan-completion
+mis: Counting a general announcement as tailored | Leaving out groups next to the change | Not updating the list after the impact assessment changes
+
+## information-accessibility-score
+n: Change Information Accessibility Score
+lib: cm.awareness | cm.communication
+std: org
+unit: %
+def: Organization-defined accessibility checks met by the change information, such as available in each language used on site, readable on a phone, available on each shift and in plain language, as a percentage of the checks required.
+simple: How easy it is for every affected person to find and read the change information.
+why: Information that only exists in an office email, or only in English, does not reach everyone it is meant for.
+f: Accessibility score = accessibility checks met / accessibility checks required x 100
+fx: The checklist is organization-defined
+v: m | Checks met | checks | 7
+v: r | Checks required | checks | 9 | 1-
+x: m / r * 100
+r: The change information meets {r}% of accessibility checks.
+ex: The organization's checklist has 9 checks; the work-order change material meets 7. It is not yet available in the second language used by two crews, and the quick guide is not readable on a phone.
+int: Fix the checks that block whole groups first.
+q: Can everyone affected find and understand the information?
+rel: communication-reach-rate | change-understanding-rate | communication-satisfaction
+mis: Setting checks so easy they always pass | Translating only the announcement, not the guides | Not testing with the people who use it
+
+## communication-plan-completion
+n: Communication Plan Completion
+lib: cm.communication
+unit: %
+def: Communications in the change communication plan delivered by their planned date, as a percentage of planned communications due to date.
+simple: Are we sending the messages we planned, when we planned?
+why: Communication plans slip under project pressure; late messages reach people after the change has already reached them.
+f: Plan completion = planned communications delivered on time / planned communications due to date x 100
+v: d | Planned communications delivered on time | items | 17
+v: p | Planned communications due to date | items | 20 | 1-
+x: d / p * 100
+r: {r}% of planned communications were delivered on time.
+ex: The plan had 20 communications due by now, such as briefings, toolbox talks, posters and guides; 17 were delivered on time.
+int: A message delivered on time is not a message understood. Report this with the understanding rate.
+q: Are we delivering our communication plan?
+rel: communication-timeliness | communication-coverage | communication-effectiveness-score
+mis: Counting the number of messages as success | Removing late items from the plan | No owner for each item
+
+## communication-effectiveness-score
+n: Communication Effectiveness Score
+lib: cm.communication
+std: org
+unit: index (0 to 100)
+dp: 1
+def: An organization-defined composite of communication outcomes, usually reach, understanding and action taken, weighted to give one score for a communication or campaign.
+simple: One score for whether a communication reached people, was understood and led them to act.
+why: Messages sent is an activity, not a result. An effectiveness score combines the outcomes that matter.
+f: Effectiveness score = (reach rate x w1 + understanding rate x w2 + action rate x w3) / (w1 + w2 + w3)
+fx: Action rate = people who did what the message asked, such as booking training | Weights are organization-defined
+v: r | Reach rate | % | 85 | 0-100
+v: w1 | Weight for reach | weight | 20
+v: u | Understanding rate | % | 69 | 0-100
+v: w2 | Weight for understanding | weight | 40
+v: a | Action rate | % | 62 | 0-100
+v: w3 | Weight for action | weight | 40
+x: (r * w1 + u * w2 + a * w3) / (w1 + w2 + w3)
+r: The communication effectiveness score is {r}.
+ex: The go-live campaign reached 85% of staff, 69% understood all five core points and 62% booked their training slot as asked.
+int: High reach with low understanding means the content, not the channel, needs work. This composite is organization-defined.
+q: Is our communication working, not just going out?
+rel: change-understanding-rate | communication-reach-rate | communication-plan-completion
+mis: Counting messages sent | Weighting reach heavily because it is easy to raise | Comparing scores built with different weights
+
+## communication-timeliness
+n: Communication Timeliness
+lib: cm.communication
+unit: %
+def: Change communications that reached their audience at least the agreed lead time before the change affected them, as a percentage of communications delivered.
+simple: How many messages arrived early enough for people to prepare.
+why: A message that arrives the day of the change gives people no time to plan, ask questions or book training.
+f: Timeliness = communications delivered with the agreed lead time / communications delivered x 100
+fx: Lead time is organization-defined, for example two weeks for a process change and one shift for a minor update
+v: t | Communications delivered with the agreed lead time | items | 14
+v: d | Communications delivered | items | 18 | 1-
+x: t / d * 100
+r: {r}% of communications arrived with enough notice.
+ex: Of 18 change communications delivered, 14 arrived at least two weeks before the step they described.
+int: Late messages usually follow late decisions. Track decision dates as well.
+q: Are people hearing about changes early enough?
+rel: communication-plan-completion | decision-lead-time | change-understanding-rate
+mis: Measuring from send date instead of when people received it | Using one lead time for every kind of change | Ignoring messages sent too early to be remembered
+
+## communication-frequency
+n: Communication Frequency
+lib: cm.communication
+dir: range
+unit: messages per month
+dp: 1
+def: The number of change communications reaching an affected group in a period, divided by the months in the period.
+simple: How often an affected group hears about the change.
+why: Too few messages and people forget; too many and they stop reading. The right rate depends on the stage of the change.
+f: Frequency = change communications reaching the group / months in the period
+v: c | Change communications reaching the group | messages | 9
+v: m | Months in the period | months | 3 | 0.01-
+x: c / m
+r: The group receives {r} change messages a month.
+ex: In the three months before go-live, the maintenance crews received 9 change communications.
+int: Count every change hitting the group, not just this one; a group hearing about five changes at once may be saturated.
+q: Are we communicating often enough, and not too often?
+rel: message-recall-rate | change-fatigue-indicators | communication-effectiveness-score
+mis: Treating more messages as better | Counting only messages from this change | Same frequency at every stage
+
+## communication-channel-effectiveness
+n: Communication Channel Effectiveness
+lib: cm.communication
+unit: %
+def: For one channel, the people who received a message through it and later answered the understanding check correctly, as a percentage of people who received the message through that channel.
+simple: Which channels actually get the message understood.
+why: Comparing channels on the same message shows where to put effort, such as supervisor briefings against email.
+f: Channel effectiveness = people reached by the channel who understood / people reached by the channel x 100
+v: u | People reached by the channel who understood | people | 82
+v: r | People reached by the channel | people | 104 | 1-
+x: u / r * 100
+r: {r}% of people reached through this channel understood the message.
+ex: For the go-live message, 104 people were reached mainly through supervisor toolbox talks and 82 of them passed the understanding check; by email alone the figure was 28 of 61.
+int: Supervisor briefings at 79% against email at 46% is a common pattern on the shop floor.
+q: Which channels work for this audience?
+rel: change-understanding-rate | communication-reach-rate | communication-satisfaction
+mis: Comparing channels with different audiences | Counting people reached by several channels in each | Judging channels by opens and clicks
+
+## communication-satisfaction
+n: Communication Satisfaction
+lib: cm.communication
+unit: % satisfied
+def: Affected people who rate the change communication as clear and useful, as a percentage of survey respondents.
+simple: How many people found the change communication clear and useful.
+why: People who find communication unclear go to rumour instead.
+f: Satisfaction = respondents rating communication clear and useful / respondents x 100
+v: s | Respondents rating it clear and useful | people | 104
+v: n | Respondents | people | 168 | 1-
+x: s / n * 100
+r: {r}% of respondents found the communication clear and useful.
+ex: In the readiness pulse survey, 104 of 168 respondents agreed the change communication was clear and useful.
+int: Read the comments; they say what to change.
+q: Do people find our change communication clear and useful?
+rel: communication-effectiveness-score | change-sentiment-score | employee-readiness-score
+mis: Treating satisfaction as understanding | Low response rate not reported | Surveying only office staff
+
+@set type: lagging
+
+## change-adoption-rate
+n: Change Adoption Rate
+lib: cm.adoption
+unit: %
+def: Affected people who are doing their work the new way, as shown by system records or observation over a set period, as a percentage of affected people expected to.
+simple: How many of the people affected are actually working the new way.
+why: Adoption is where a change becomes real. Training, awareness and readiness all lead up to it but do not prove it.
+f: Adoption rate = people working the new way in the period / people expected to x 100
+fx: Working the new way = the organization's adoption definition, for example at least 90% of their work orders raised and closed in the new system
+v: a | People working the new way | people | 171
+v: e | People expected to | people | 240 | 1-
+x: a / e * 100
+r: {r}% of affected people are working the new way.
+ex: Six weeks after go-live, 171 of 240 maintenance staff raised and closed at least 90% of their work orders in the new system. Training completion was 95%.
+int: The gap between 95% trained and 71% adopting is normal. Look at who is not adopting and why: missing devices, unclear steps or a supervisor still accepting paper.
+q: Are people actually working the new way?
+rel: training-completion-rate | change-proficiency-rate | sustained-adoption-rate | adoption-gap
+mis: Using training completion or logins as adoption | Setting the adoption definition after seeing the data | Using the figure to blame individuals instead of finding barriers
+
+## active-usage-rate
+n: Active Usage Rate
+lib: cm.adoption
+unit: %
+def: Expected users who used the new system or process to do real work at least the agreed number of times in the period, as a percentage of expected users.
+simple: How many expected users are using the new system for real work, regularly.
+why: Logging in once is not using. Active usage shows whether the system is part of daily work.
+f: Active usage = users meeting the activity threshold in the period / expected users x 100
+fx: Activity threshold is organization-defined, for example at least three work orders updated a week
+v: a | Users meeting the activity threshold | users | 176
+v: e | Expected users | users | 240 | 1-
+x: a / e * 100
+r: {r}% of expected users are using the system for real work.
+ex: In week six, 176 of 240 expected users updated at least three work orders in the new system.
+int: Read it with process adoption: someone can use the system and still keep a paper copy on the side.
+q: Is the new system part of daily work?
+rel: user-activation-rate | change-adoption-rate | adoption-dropoff-rate
+mis: Counting logins | Including test and admin accounts | Setting the threshold so low that one use counts
+
+## user-activation-rate
+n: User Activation Rate
+lib: cm.adoption
+unit: %
+def: Expected users who have signed in and completed a first real transaction in the new system, as a percentage of expected users.
+simple: How many people have started using the new system at all.
+why: Activation is the first sign of adoption. People who never start need direct help, not more messages.
+f: Activation rate = users who completed a first real transaction / expected users x 100
+v: a | Users who completed a first transaction | users | 221
+v: e | Expected users | users | 240 | 1-
+x: a / e * 100
+r: {r}% of expected users have activated.
+ex: Two weeks after go-live, 221 of 240 expected users had raised or updated at least one real work order.
+int: Contact the users who have not activated personally; access or device problems are the usual cause.
+q: Has everyone started using the new system?
+rel: active-usage-rate | change-adoption-rate | time-to-adoption
+mis: Counting accounts created as activated | Counting training-system activity | Stopping at activation
+
+## process-adoption-rate
+n: Process Adoption Rate
+aka: Process compliance with the new way
+lib: cm.adoption
+unit: %
+def: Instances of the changed process carried out the new way, as shown by records or audit, as a percentage of all instances of that process in the period.
+simple: How much of the work is going through the new process.
+why: It measures the work, not the people: it shows how much of the old way is still in use.
+f: Process adoption = process instances done the new way / all process instances x 100
+v: n | Work orders completed through the new process | work orders | 1,640
+v: t | All work orders completed | work orders | 1,980 | 1-
+x: n / t * 100
+r: {r}% of the work is going through the new process.
+ex: In a month, 1,980 maintenance work orders were completed; 1,640 were raised, planned and closed in the new system. The rest were on paper and entered later, or not at all.
+int: Follow the paper work orders back to their source: one crew, one shift or one kind of job.
+q: How much of the work is done the new way?
+rel: change-adoption-rate | digital-adoption-rate | process-execution-accuracy
+mis: Counting back-entered work as done the new way | Leaving out work done by contractors | Measuring from the system alone when the old way leaves no record
+
+## adoption-velocity
+n: Adoption Velocity
+lib: cm.adoption
+unit: percentage points per week
+dp: 1
+def: The increase in the adoption rate between two measurement points, divided by the weeks between them.
+simple: How fast adoption is growing.
+why: Velocity shows early whether adoption will reach the target in time, or whether it is levelling off.
+f: Adoption velocity = (adoption rate at the later point - adoption rate at the earlier point) / weeks between
+v: l | Adoption rate at the later point | % | 71 | 0-100
+v: e | Adoption rate at the earlier point | % | 52 | 0-100
+v: w | Weeks between | weeks | 4 | 0.01-
+x: (l - e) / w
+r: Adoption is rising by {r} percentage points a week.
+ex: Adoption was 52% at week two and 71% at week six after go-live.
+int: At 4.8 points a week, the 90% target is about four weeks away, if the rate holds. It usually slows as the last groups are reached.
+q: Will adoption reach the target in time?
+rel: change-adoption-rate | time-to-adoption | adoption-target-achievement
+mis: Projecting a straight line to the target | Measuring over very short intervals | Comparing velocity between changes of different size
+
+## adoption-coverage
+n: Adoption Coverage
+lib: cm.adoption
+unit: %
+def: Affected groups, sites or shifts in which the adoption rate has reached the target, as a percentage of affected groups.
+simple: In how many teams has the change taken hold?
+why: An overall rate can look good while whole teams have not started. Coverage shows where adoption has not reached.
+f: Adoption coverage = groups at or above the adoption target / affected groups x 100
+v: a | Groups at or above target | groups | 7
+v: n | Affected groups | groups | 12 | 1-
+x: a / n * 100
+r: Adoption has reached target in {r}% of affected groups.
+ex: Seven of 12 maintenance groups have reached the 90% adoption target; night shift electrical and two contractor crews are well below.
+int: Focus support on the groups below target, starting with the largest.
+q: In which teams has the change not taken hold?
+rel: adoption-consistency | change-adoption-rate | adoption-gap
+mis: Defining groups so large they hide differences | Changing the target for slow groups | Not including contractors
+
+## adoption-consistency
+n: Adoption Consistency
+lib: cm.adoption
+std: org
+unit: percentage points
+dir: lower
+dp: 1
+def: The difference between the highest and lowest adoption rate across affected groups at the same point in time.
+simple: How far apart the best and worst teams are.
+why: A wide spread means the change depends on local leadership rather than on the change itself.
+f: Adoption spread = highest group adoption rate - lowest group adoption rate
+v: h | Highest group adoption rate | % | 96 | 0-100
+v: l | Lowest group adoption rate | % | 38 | 0-100
+x: h - l
+r: Adoption varies by {r} percentage points between groups.
+ex: At week six, the mechanical day crew is at 96% and the night shift electrical crew is at 38%.
+int: Ask what the best group is doing differently; usually it is a supervisor who stopped accepting paper.
+q: Is the change taking hold evenly?
+rel: adoption-coverage | change-adoption-rate | leadership-readiness-score
+mis: Comparing groups of very different size | Treating the spread as blame | Ignoring groups too small to show
+
+## adoption-gap
+n: Adoption Gap
+lib: cm.adoption
+dir: lower
+unit: people
+def: The number of people still to adopt the change to reach the adoption target.
+simple: How many more people need to adopt to hit the target.
+why: A number of people is easier to plan support for than a percentage.
+f: Adoption gap = (target adoption rate / 100 x people expected to adopt) - people adopting now
+v: t | Target adoption rate | % | 90 | 0-100
+v: e | People expected to adopt | people | 240
+v: a | People adopting now | people | 171
+x: t / 100 * e - a
+r: {r} more people need to adopt to reach the target.
+ex: The target is 90% of 240 maintenance staff (216 people) and 171 are working the new way.
+int: Forty-five people is a manageable list; ask each group's supervisor who they are and what is stopping them.
+q: How many more people need to adopt?
+rel: change-adoption-rate | adoption-coverage | adoption-barrier-frequency
+mis: Treating the gap as a list of names to blame | Ignoring people who adopted and then stopped | Not updating the expected number when staff change
+
+## time-to-adoption
+n: Time to Adoption
+lib: cm.adoption
+dir: lower
+unit: days
+dp: 1
+def: The average number of days from when a person's go-live date arrives to when they first meet the adoption definition.
+simple: How long it takes people to switch to the new way.
+why: Shorter time to adoption means less time running two ways at once, which is where errors happen.
+f: Time to adoption = sum of days from go-live to adoption / people who have adopted
+v: s | Sum of days from go-live to adoption | days | 3,420
+v: n | People who have adopted | people | 171 | 1-
+x: s / n
+r: People took {r} days on average to adopt.
+ex: The 171 people who have adopted took a total of 3,420 days between their go-live date and meeting the adoption definition.
+int: Only people who have adopted are counted, so the average looks better than it is until everyone has adopted. Report the number still to adopt beside it.
+q: How long does it take people to switch?
+rel: adoption-velocity | user-activation-rate | time-to-proficiency
+mis: Leaving out people who have not adopted without saying so | Measuring from training instead of go-live | Mixing groups with different go-live dates
+
+## adoption-dropoff-rate
+n: Adoption Drop-Off Rate
+lib: cm.adoption | cm.sustain
+dir: lower
+unit: %
+def: People who met the adoption definition at one measurement point but not at the next, as a percentage of people who had adopted at the first point.
+simple: How many people who switched have gone back to the old way.
+why: Drop-off is the early sign that the change will not last.
+f: Drop-off rate = people who adopted then stopped / people who had adopted at the first point x 100
+v: d | People who adopted then stopped | people | 14
+v: a | People who had adopted at the first point | people | 171 | 1-
+x: d / a * 100
+r: {r}% of people who had adopted have stopped.
+ex: Of 171 people working the new way at week six, 14 were back to paper by week ten.
+int: Ask why; a common cause is a slow screen or a missing step for a type of job.
+q: Are people going back to the old way?
+rel: sustained-adoption-rate | change-regression-rate | adoption-barrier-frequency
+mis: Not tracking individuals over time | Blaming people instead of finding the barrier | Measuring too soon after go-live
+
+## behaviour-change-compliance
+n: Behaviour Change Compliance
+aka: Job performance compliance
+lib: cm.adoption | cm.proficiency
+unit: %
+def: Observed tasks in which people carried out the new required behaviour, such as a new check, step or decision rule, as a percentage of observed tasks where it applied.
+simple: When we watch the work, how often is the new behaviour there?
+why: Some changes leave no system record, such as a new pre-job check. Observation is the only way to see them.
+f: Behaviour compliance = observed tasks with the new behaviour / observed tasks where it applied x 100
+v: c | Observed tasks with the new behaviour | tasks | 52
+v: o | Observed tasks where it applied | tasks | 64 | 1-
+x: c / o * 100
+r: The new behaviour was seen in {r}% of observed tasks.
+ex: Supervisors observed 64 maintenance jobs in a month; in 52 the technician closed the work order on the device at the job, as the new process requires.
+int: Use observations to coach, not to discipline. Look for steps that are hard to follow.
+q: Are people doing the new behaviour when it matters?
+rel: standard-work-adherence | lpa-compliance | process-execution-accuracy
+mis: Observing only when people know they are watched | Using results for discipline | Observing too few tasks to tell
+
+## adoption-target-achievement
+n: Adoption Target Achievement Rate
+lib: cm.adoption
+unit: %
+def: The current adoption rate as a percentage of the adoption target for the same date.
+simple: How close we are to where adoption should be by now.
+why: It compares progress with the plan, so a slow start shows before the deadline.
+f: Target achievement = current adoption rate / adoption target for this date x 100
+v: a | Current adoption rate | % | 71 | 0-100
+v: t | Adoption target for this date | % | 80 | 0.01-100
+x: a / t * 100
+r: Adoption is at {r}% of its target for this date.
+ex: The plan called for 80% adoption at week six; actual adoption is 71%.
+int: Set dated targets at the start, such as 50% at week two, 80% at week six and 90% at week twelve.
+q: Is adoption on track against plan?
+rel: change-adoption-rate | adoption-velocity | adoption-gap
+mis: Lowering targets during the rollout | Setting targets without a baseline | One target for every group regardless of size
+
+@set type: leading
+
+## change-proficiency-rate
+n: Change Proficiency Rate
+aka: Post-training competency | Independent proficiency rate
+lib: cm.proficiency | cm.training
+unit: %
+def: Affected people assessed as able to carry out the changed work correctly and without help, through a practical assessment or observation on the job, as a percentage of affected people.
+simple: How many people can do the new work properly on their own.
+why: Training completed shows exposure, not ability. Proficiency is the step between training and adoption.
+f: Proficiency rate = people assessed as independently proficient / affected people x 100
+v: p | People assessed as independently proficient | people | 158
+v: n | Affected people | people | 240 | 1-
+x: p / n * 100
+r: {r}% of affected people are independently proficient.
+ex: After training, supervisors observed each technician closing out three real work orders; 158 of 240 did so correctly without help.
+int: People in training, practising with help and working alone are three different states; count only the last as proficient.
+q: Can people do the new work correctly on their own?
+rel: training-completion-rate | competency-assessment-score | change-adoption-rate | time-to-proficiency
+mis: Counting training completion as proficiency | Assessing in a classroom instead of on the job | Assessing once and never again
+
+## time-to-proficiency
+n: Time to Proficiency
+lib: cm.proficiency
+dir: lower
+unit: days
+dp: 1
+def: The average number of days from the end of a person's training to the date they are assessed as independently proficient in the changed work.
+simple: How long it takes people to become fully able after training.
+why: Long time to proficiency means a long period of errors, slow work and support demand after go-live.
+f: Time to proficiency = sum of days from training to proficiency / people assessed as proficient
+v: s | Sum of days from training to proficiency | days | 2,370
+v: n | People assessed as proficient | people | 158 | 1-
+x: s / n
+r: People took {r} days on average to become proficient.
+ex: The 158 proficient technicians took a total of 2,370 days from the end of training to their proficiency sign-off.
+int: Practice on real work shortens it; long gaps between training and go-live lengthen it.
+q: How long does it take people to become fully able?
+rel: change-proficiency-rate | time-to-adoption | training-effectiveness
+mis: Leaving out people not yet proficient without saying so | Signing off too early | Measuring from the start of training
+
+## competency-assessment-score
+n: Competency Assessment Score
+lib: cm.proficiency | cm.training
+unit: %
+dp: 1
+def: The average score on a practical competency assessment for the changed work, as a percentage of the maximum score, across people assessed.
+simple: How well people perform the new work when assessed.
+why: It shows the level of skill across the group and which steps people find hardest.
+f: Assessment score = sum of scores achieved / (people assessed x maximum score) x 100
+v: s | Sum of scores achieved | points | 3,180
+v: n | People assessed | people | 200 | 1-
+v: m | Maximum score | points | 20 | 1-
+x: s / (n * m) * 100
+r: The average competency score is {r}%.
+ex: Two hundred technicians took a 20-point practical assessment on the new work-order steps; their scores add to 3,180.
+int: The average hides the weak steps. Look at the score by question to find what to retrain.
+q: How well can people do the new work?
+rel: change-proficiency-rate | training-pass-rate | skills-gap-closure-rate
+mis: Assessment questions that test memory, not the task | Reporting the average without the pass rate | Different assessors scoring differently
+
+## skills-gap-closure-rate
+n: Skills Gap Closure Rate
+aka: Training gap closure
+lib: cm.proficiency | cm.training
+unit: %
+def: Skills gaps for the change, identified per person and skill, that have been closed by an assessment showing the skill, as a percentage of the gaps identified.
+simple: How many of the skill gaps we found have been closed.
+why: It focuses training on the gaps that matter rather than on hours delivered.
+f: Gap closure = gaps closed by a passed assessment / gaps identified x 100
+v: c | Gaps closed by a passed assessment | gaps | 312
+v: i | Gaps identified | gaps | 430 | 1-
+x: c / i * 100
+r: {r}% of identified skills gaps are closed.
+ex: The skills matrix for the work-order change showed 430 person-skill gaps; 312 are closed by a passed assessment.
+int: Prioritize gaps in skills that every shift needs, such as emergency work order creation.
+q: Are we closing the skill gaps that matter?
+rel: skills-matrix-coverage | change-proficiency-rate | training-coverage
+mis: Closing gaps on training attendance | Not updating the matrix | Counting gaps for people who have left
+
+## training-effectiveness
+n: Training Effectiveness
+aka: Training effectiveness score
+lib: cm.proficiency | cm.training
+std: org
+unit: %
+def: An organization-defined measure of whether training led to the intended behaviour and results, often built from the four Kirkpatrick levels: reaction, learning, behaviour on the job and results.
+simple: Whether the training actually changed how people work and what they achieve.
+why: Training that people liked but that does not change work is a cost with no return.
+f: Training effectiveness = (reaction x w1 + learning x w2 + behaviour x w3 + results x w4) / (w1 + w2 + w3 + w4)
+fx: Each level is a percentage, for example satisfied trainees, assessment pass rate, observed behaviour compliance and progress toward the result target | Weights are organization-defined; behaviour and results usually carry most weight
+ref: kirkpatrick
+v: a | Reaction: trainees satisfied | % | 88 | 0-100
+v: w1 | Weight for reaction | weight | 10
+v: b | Learning: assessment pass rate | % | 84 | 0-100
+v: w2 | Weight for learning | weight | 20
+v: c | Behaviour: observed compliance on the job | % | 81 | 0-100
+v: w3 | Weight for behaviour | weight | 35
+v: d | Results: progress toward the result target | % | 64 | 0-100
+v: w4 | Weight for results | weight | 35
+x: (a * w1 + b * w2 + c * w3 + d * w4) / (w1 + w2 + w3 + w4)
+r: The training effectiveness score is {r}.
+ex: Work-order training scored 88% on satisfaction, 84% assessment pass rate, 81% observed compliance on the job and 64% of the targeted reduction in late work order close-out.
+int: Results lag behaviour. Report all four levels, not just the score.
+q: Did the training change how people work?
+rel: training-transfer-rate | post-training-performance-improvement | change-proficiency-rate
+mis: Measuring only reaction | Crediting all results to training | Weighting easy levels heavily
+
+## post-training-performance-improvement
+n: Post-Training Performance Improvement
+lib: cm.proficiency | cm.training | cm.benefits
+unit: %
+dp: 1
+def: The change in a work performance measure for the trained group, from before training to an agreed time after, as a percentage of the before value.
+simple: How much the work measure improved after training.
+why: It links training to a result in the work itself, not to test scores.
+f: Improvement = (after value - before value) / before value x 100
+fx: For a measure where lower is better, a negative result is an improvement
+v: a | Value after training | value | 91
+v: b | Value before training | value | 74 | 0.01-
+x: (a - b) / b * 100
+r: The measure changed by {r}% after training.
+ex: The share of work orders closed with complete failure codes rose from 74% before training to 91% eight weeks after.
+int: Other changes happen at the same time; compare with a group not yet trained where you can.
+q: Did the work improve after training?
+rel: training-effectiveness | change-performance-improvement | process-execution-accuracy
+mis: Crediting all improvement to training | Measuring too soon | Choosing a measure after seeing the results
+
+## process-execution-accuracy
+n: Process Execution Accuracy
+lib: cm.proficiency | cm.adoption
+unit: %
+def: Transactions or tasks in the changed process completed correctly the first time, with no missing or wrong data or steps, as a percentage of those completed.
+simple: How often people do the new process right the first time.
+why: A process that people use but do wrongly creates rework and bad data.
+f: Execution accuracy = transactions done correctly first time / transactions completed x 100
+v: c | Work orders entered correctly first time | work orders | 1,392
+v: t | Work orders completed in the new system | work orders | 1,640 | 1-
+x: c / t * 100
+r: {r}% of transactions were done correctly first time.
+ex: Of 1,640 work orders completed in the new system in a month, 1,392 had the right asset, failure code, labour and parts recorded without correction.
+int: Look at which fields are most often wrong; usually a screen or a code list needs fixing, not the people.
+q: Are people doing the new process correctly?
+rel: change-proficiency-rate | data-quality-score | first-pass-yield
+mis: Checking only a sample without saying so | Blaming users for system design | Counting corrections made by planners as correct
+
+## employee-confidence-score
+n: Employee Confidence Score
+lib: cm.proficiency | cm.readiness
+unit: % confident
+def: Affected employees who say they are confident they can do the changed work, as a percentage of respondents.
+simple: How many people feel able to do the new work.
+why: Low confidence predicts slow adoption and more errors, and tells you where support is needed.
+f: Confidence = respondents agreeing they are confident / respondents x 100
+v: c | Respondents who are confident | people | 121
+v: n | Respondents | people | 172 | 1-
+x: c / n * 100
+r: {r}% of respondents feel confident in the new work.
+ex: Three weeks after training, 121 of 172 respondents agreed they could do the new work-order steps on their own.
+int: Compare with assessed proficiency; a group that is proficient but not confident needs practice, not more training.
+q: Do people feel able to do the new work?
+rel: change-proficiency-rate | employee-readiness-score | change-sentiment-score
+mis: Treating confidence as proficiency | Identifying low-confidence individuals publicly | Asking only after successful sessions
+
+## competency-retention-rate
+n: Competency Retention Rate
+lib: cm.proficiency | cm.sustain
+unit: %
+def: People who were assessed as proficient and pass a reassessment at an agreed later date, as a percentage of those reassessed.
+simple: How many people keep the skill months later.
+why: Skills that are rarely used fade. Retention shows where refresher training or job aids are needed.
+f: Retention rate = people passing the reassessment / people reassessed x 100
+v: p | People passing the reassessment | people | 61
+v: r | People reassessed | people | 72 | 1-
+x: p / r * 100
+r: {r}% of people kept the skill.
+ex: Six months after go-live, 72 technicians were reassessed on the emergency work order steps, which are used rarely; 61 passed.
+int: Rarely used, high-risk steps need job aids and refreshers.
+q: Do people keep the skill over time?
+rel: change-proficiency-rate | sustained-adoption-rate | competency-compliance
+mis: Reassessing only frequent tasks | Reassessing too soon | Not acting on the results
+
+## training-completion-rate
+n: Training Completion Rate
+lib: cm.training
+unit: %
+def: People required to complete the training for a change who have completed it, as a percentage of people required.
+simple: How many of the people who need the training have finished it.
+why: It is the basic check that training has reached everyone it should. It says nothing about whether they can do the work.
+f: Completion rate = people who completed the training / people required x 100
+v: c | People who completed the training | people | 228
+v: r | People required | people | 240 | 1-
+x: c / r * 100
+r: {r}% of required people completed the training.
+ex: The digital work-order course was required for 240 maintenance staff; 228 completed it.
+int: Training completion at 95% with adoption at 71% is common. Completion is the first step, not the result.
+q: Has everyone who needs the training finished it?
+rel: training-attendance-rate | change-proficiency-rate | change-adoption-rate | training-readiness
+mis: Treating completion as adoption or proficiency | Counting people who started but did not finish | Not removing people who have left
+
+## training-attendance-rate
+n: Training Attendance Rate
+lib: cm.training
+unit: %
+def: People who attended scheduled training sessions, as a percentage of people booked into those sessions.
+simple: How many people turned up to training they were booked into.
+why: Low attendance usually points to sessions scheduled at the wrong time for shift workers, or to people not being released from work.
+f: Attendance rate = people who attended / people booked x 100
+v: a | People who attended | people | 214
+v: b | People booked | people | 246 | 1-
+x: a / b * 100
+r: {r}% of booked people attended.
+ex: Training sessions had 246 bookings; 214 people attended.
+int: Look at no-shows by shift; offering sessions at shift change usually helps.
+q: Are people getting to their training?
+rel: training-completion-rate | training-coverage | training-readiness
+mis: Counting partial attendance as full | Ignoring rebookings | Not releasing people from production
+
+## training-pass-rate
+n: Training Assessment Pass Rate
+lib: cm.training | cm.proficiency
+unit: %
+def: People who passed the end-of-training assessment at the first attempt, as a percentage of people who took it.
+simple: How many people passed the training test first time.
+why: A low pass rate points to training content or delivery that needs fixing.
+f: Pass rate = people passing at first attempt / people assessed x 100
+v: p | People passing at first attempt | people | 191
+v: a | People assessed | people | 228 | 1-
+x: p / a * 100
+r: {r}% passed at the first attempt.
+ex: Of 228 people who took the end-of-course assessment, 191 passed first time.
+int: A knowledge test shows learning, not ability on the job. Use it with an on-the-job check.
+q: Is the training getting the knowledge across?
+rel: competency-assessment-score | change-proficiency-rate | training-effectiveness
+mis: Tests that are too easy | Reporting final pass rate after unlimited retries | Treating a passed test as proficiency
+
+## training-transfer-rate
+n: Training Transfer Rate
+lib: cm.training | cm.proficiency
+unit: %
+def: Trained people observed using the trained skill correctly on the job within an agreed period after training, as a percentage of trained people observed.
+simple: How many trained people are using what they learned on the job.
+why: Transfer is where training pays off. Without it, the training was an event, not a change.
+f: Transfer rate = trained people observed using the skill correctly / trained people observed x 100
+v: u | Trained people using the skill correctly | people | 148
+v: o | Trained people observed | people | 190 | 1-
+x: u / o * 100
+r: {r}% of trained people are using the skill on the job.
+ex: Within four weeks of training, supervisors observed 190 trained technicians; 148 were using the new steps correctly.
+int: Low transfer usually means something at work stops people, such as no device at the job or a supervisor who still asks for paper.
+q: Are people using what they learned?
+rel: training-effectiveness | change-proficiency-rate | behaviour-change-compliance
+mis: Observing only people who did well in training | Waiting too long to observe | Blaming the trainees instead of looking at work conditions
+
+## training-coverage
+n: Training Coverage
+lib: cm.training
+unit: %
+def: Affected roles that have training designed and scheduled for the change, as a percentage of affected roles in the impact assessment.
+simple: Have we planned training for every role that needs it?
+why: Roles next to the change, such as stores or contractors, are often left without training.
+f: Training coverage = affected roles with training designed and scheduled / affected roles x 100
+v: c | Roles with training designed and scheduled | roles | 13
+v: n | Affected roles | roles | 16 | 1-
+x: c / n * 100
+r: Training is planned for {r}% of affected roles.
+ex: The impact assessment lists 16 affected roles; 13 have training designed and scheduled. Stores clerks, contractor supervisors and the reliability engineer have none.
+int: Every affected role needs either training or a documented reason why not.
+q: Have we planned training for every role affected?
+rel: impact-assessment-completion | training-completion-rate | skills-gap-closure-rate
+mis: Planning by department instead of by role | Leaving out contractors | Using one course for every role

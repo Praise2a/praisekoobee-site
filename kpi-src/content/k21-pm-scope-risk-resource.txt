@@ -1,0 +1,902 @@
+// Project management library, part 2: scope, risk, resources, quality and governance. Example figures are invented.
+
+@set ind: all
+@set std: common
+@set fam: pmscope
+
+## scope-change-rate
+n: Scope Change Rate
+lib: pm.scope | pm.program
+unit: %
+dp: 1
+def: The value of approved scope changes to date as a percentage of the original baseline budget.
+simple: How much the approved scope has grown since the baseline was set.
+why: Approved changes are legitimate, but a high rate shows that requirements were not settled when the baseline was approved.
+f: Scope change rate = value of approved scope changes / original baseline budget x 100
+fx: Approved scope changes = changes approved through change control, added or removed, at their budget value
+v: c | Value of approved scope changes | $ | 960,000
+v: b | Original baseline budget | $ | 12,000,000 | 1-
+x: c / b * 100
+r: Approved changes have added {r}% to the original budget.
+ex: A project baselined at $12.0 million has approved $960,000 of scope changes.
+int: Read it with scope creep. Approved change is visible and funded; creep is work done without approval.
+q: How much has the approved scope moved since we started?
+rel: scope-creep-percent | change-request-frequency | change-order-rate | requirements-stability-index
+mis: Netting additions against removals so the total looks small | Counting only changes above a value limit | Leaving out changes absorbed by contingency
+
+## scope-creep-percent
+n: Scope Creep Percentage
+lib: pm.scope
+std: org
+unit: %
+dp: 1
+def: Work done that is outside the approved scope, with no approved change behind it, as a percentage of the approved scope, measured in hours or budget.
+simple: How much extra work crept in without anyone approving it.
+why: Unapproved work uses budget and time without a decision, which is how projects overrun without anyone choosing to.
+f: Scope creep % = hours or cost of work outside approved scope / approved scope hours or budget x 100
+fx: Work outside approved scope = found by review against the scope baseline, often at a gate or audit
+v: w | Hours of work outside the approved scope | hours | 1,450
+v: a | Approved scope hours | hours | 38,000 | 1-
+x: w / a * 100
+r: {r}% of the effort went on work nobody approved.
+ex: A scope review on an automation project finds 1,450 hours spent on extra screens and reports with no change request, against 38,000 approved hours.
+int: Measuring it needs a scope baseline clear enough to judge what is outside it. Where scope is vague, creep cannot be seen.
+alt: Approved scope change and scope creep are different: one is decided and funded through change control, the other bypasses it. Report them separately.
+q: How much work is being done without approval?
+rel: scope-change-rate | unauthorized-change-rate | change-request-frequency
+mis: Counting approved changes as creep | Finding creep only at close-out | Blaming the team for requests made by the sponsor
+
+## requirements-stability-index
+n: Requirements Stability Index
+ab: RSI
+lib: pm.scope | pm.agile
+std: org
+unit: %
+dp: 1
+def: The share of baselined requirements that have not been added, changed or deleted since the baseline, over a period.
+simple: How settled our requirements are.
+why: Unstable requirements cause rework and late changes; a falling index warns before the cost shows up.
+f: RSI = (baselined requirements - added - changed - deleted) / baselined requirements x 100
+v: b | Requirements in the baseline | requirements | 320 | 1-
+v: a | Requirements added | requirements | 14
+v: c | Requirements changed | requirements | 22
+v: d | Requirements deleted | requirements | 6
+x: (b - a - c - d) / b * 100
+r: {r}% of the baselined requirements are unchanged.
+ex: A control system upgrade baselined 320 requirements. Since then 14 were added, 22 changed and 6 deleted.
+int: Some change is expected early. A low index late in design or during build is the warning sign.
+q: Are our requirements settling down?
+rel: scope-change-rate | change-request-frequency | requirements-traceability-coverage
+mis: Counting wording edits as changes | Comparing projects that write requirements at different levels of detail | Measuring only once, at the end
+
+## change-request-frequency
+n: Change Request Frequency
+lib: pm.scope | pm.governance
+unit: requests per month
+dp: 1
+def: The number of change requests raised in a period, divided by the months in the period.
+simple: How often people ask to change the project.
+why: A rising rate of requests late in a project warns of scope instability and more work for the change board.
+f: Change request frequency = change requests raised / months in the period
+v: c | Change requests raised | requests | 27
+v: m | Months in the period | months | 6 | 0.01-
+x: c / m
+r: The project receives {r} change requests a month.
+ex: In the last six months, 27 change requests were raised on a mill upgrade.
+int: Look at when requests arrive as well as how many. Requests during commissioning cost far more than requests during design.
+q: How often is the project being asked to change?
+rel: change-approval-rate | scope-change-rate | requirements-stability-index
+mis: Splitting one change into many requests | Counting only approved requests | Leaving out informal requests that never reach the log
+
+## change-approval-rate
+n: Change Approval Rate
+lib: pm.scope | pm.governance
+dir: context
+unit: %
+def: Change requests approved as a percentage of change requests decided (approved plus rejected) in the period.
+simple: Of the changes we decided on, how many we said yes to.
+why: Very high approval can mean the board approves everything; very low can mean requests are poorly prepared. Both are worth a look.
+f: Approval rate = change requests approved / change requests decided x 100
+v: a | Change requests approved | requests | 19
+v: d | Change requests decided | requests | 25 | 1-
+x: a / d * 100
+r: {r}% of the change requests decided were approved.
+ex: Of 25 change requests decided this half-year, 19 were approved and 6 rejected.
+int: There is no right level. Read it with the value approved and with requests still waiting for a decision.
+q: Is change control actually deciding, or approving by default?
+rel: change-request-frequency | scope-change-rate | decision-lead-time
+mis: Leaving requests undecided so they never count | Counting deferred requests as rejected | Comparing boards with different value limits
+
+## scope-completion-rate
+n: Scope Completion Rate
+lib: pm.scope | pm.schedule
+unit: %
+def: Deliverables completed as a percentage of the deliverables in the current approved scope.
+simple: How much of what we promised to deliver is delivered.
+why: It measures progress in the terms the sponsor understands: deliverables, not hours or dollars.
+f: Scope completion = deliverables completed / deliverables in the approved scope x 100
+v: c | Deliverables completed | deliverables | 41
+v: t | Deliverables in the approved scope | deliverables | 60 | 1-
+x: c / t * 100
+r: {r}% of the deliverables in scope are complete.
+ex: A digital maintenance system project has 60 deliverables in its approved scope; 41 are complete.
+int: A deliverable is complete only when it meets its acceptance criteria, which is what the acceptance rate checks.
+q: How much of what we promised is done?
+rel: deliverable-acceptance-rate | actual-percent-complete | work-package-completion
+mis: Counting drafts as complete | Removing deliverables from scope to raise the rate | Treating deliverables of very different size as equal
+
+## requirements-traceability-coverage
+n: Requirements Traceability Coverage
+lib: pm.scope | pm.quality
+unit: %
+def: Requirements traced forward to a design element and a verification test, as a percentage of all approved requirements.
+simple: How many requirements we can show are designed and tested.
+why: An untraced requirement may never be built or checked, and the gap is usually found at acceptance.
+f: Traceability coverage = requirements traced to design and to a test / approved requirements x 100
+v: t | Requirements traced to design and a test | requirements | 288
+v: n | Approved requirements | requirements | 320 | 1-
+x: t / n * 100
+r: {r}% of requirements are traced to design and a test.
+ex: Of 320 approved requirements on a control system upgrade, 288 are linked to a design item and a test.
+int: Aim for full coverage before acceptance testing starts. Start with the safety and regulatory requirements.
+q: Can we show every requirement is built and tested?
+rel: requirements-stability-index | scope-verification-rate | deliverable-acceptance-rate
+mis: Linking to a test that does not actually check the requirement | Counting traces to design only | Updating the matrix only at the end
+
+## scope-verification-rate
+n: Scope Verification Rate
+lib: pm.scope | pm.quality
+unit: %
+def: Completed deliverables formally verified against their acceptance criteria, as a percentage of completed deliverables.
+simple: Of the deliverables we say are done, how many have been formally checked.
+why: Work claimed as done but never verified is a common source of surprises at handover.
+f: Verification rate = completed deliverables verified / completed deliverables x 100
+v: v | Completed deliverables verified | deliverables | 35
+v: c | Completed deliverables | deliverables | 41 | 1-
+x: v / c * 100
+r: {r}% of completed deliverables have been verified.
+ex: Of 41 completed deliverables, 35 have a signed verification record.
+int: Verification is the project's own check; acceptance is the customer's. Track both.
+q: Have we checked that what we finished meets the criteria?
+rel: deliverable-acceptance-rate | scope-completion-rate | inspection-pass-rate
+mis: Verifying against criteria written after the work | Signing verification without evidence | Counting partial verification as complete
+
+## deliverable-acceptance-rate
+n: Deliverable Acceptance Rate
+lib: pm.scope | pm.quality | pm.readiness
+unit: %
+def: Deliverables accepted by the customer or operating owner, as a percentage of deliverables submitted for acceptance in the period.
+simple: Of what we handed over for sign-off, how much was accepted.
+why: Acceptance is the customer's judgement that the work is fit to use, which is what the project exists to deliver.
+f: Acceptance rate = deliverables accepted / deliverables submitted for acceptance x 100
+v: a | Deliverables accepted | deliverables | 31
+v: s | Deliverables submitted for acceptance | deliverables | 36 | 1-
+x: a / s * 100
+r: {r}% of deliverables submitted were accepted.
+ex: In a quarter, 36 deliverables were submitted to the plant for acceptance and 31 were accepted.
+int: Read it with first-time acceptance. A deliverable accepted on the third try still costs rework.
+q: Is what we deliver being accepted?
+rel: first-time-acceptance-rate | scope-verification-rate | handover-readiness
+mis: Counting conditional acceptance as full acceptance | Submitting only the easy deliverables | Leaving rejected items out of the count
+
+## unauthorized-change-rate
+n: Unauthorized Change Rate
+aka: Change control compliance (its complement) | Unapproved change rate
+lib: pm.scope | pm.governance | cm.moc
+fam: moc
+std: common
+dir: lower
+unit: %
+dp: 1
+def: Changes found to have been made without the approval the change process requires, as a percentage of all changes made in the period, as found by audit, review or inspection.
+simple: How many changes bypassed the approval they needed.
+why: In a project, unapproved changes cause overruns and rework. In a plant, an unauthorized change to equipment, process or procedure can remove a safeguard without anyone knowing.
+f: Unauthorized change rate = changes made without required approval / changes made x 100
+fx: Changes made = approved changes plus unauthorized changes found | Change control compliance = 100% minus this rate
+v: u | Changes made without the required approval | changes | 4
+v: a | Approved changes made | changes | 92
+x: u / (u + a) * 100
+r: {r}% of the changes made bypassed the required approval.
+ex: In a year, a plant implemented 92 changes through its MOC process. Field audits found 4 more made without one.
+int: The figure depends on how hard you look. A rate of zero with no audits means nothing; report the audit coverage with it.
+q: Are changes being made without approval?
+rel: scope-creep-percent | moc-authorization-compliance | change-approval-rate
+mis: Counting only the unauthorized changes someone reported | Treating every finding as wrongdoing instead of asking why the process was bypassed | Not checking temporary changes that became permanent
+
+@set fam: pmrisk
+
+## identified-risks
+n: Open Risks
+aka: Total identified risks
+lib: pm.risk | pm.program
+dir: context
+unit: risks
+def: The number of risks in the risk register that are open at the status date: identified risks less those closed.
+simple: How many risks we are actively managing.
+why: The count shows whether risk identification is happening at all. On its own it says little about how risky the project is.
+f: Open risks = risks identified to date - risks closed to date
+v: i | Risks identified to date | risks | 86
+v: c | Risks closed to date | risks | 39
+x: i - c
+r: There are {r} open risks.
+ex: A furnace rebuild has identified 86 risks since sanction and closed 39.
+int: A long list is not a bad sign in itself; a list that never changes is. Watch exposure, not count.
+q: How many risks are we managing right now?
+rel: high-priority-risks | risk-exposure | risk-closure-rate
+mis: Treating a short register as a safe project | Listing issues and general worries as risks | Never closing risks whose window has passed
+
+## high-priority-risks
+n: High-Priority Risk Share
+aka: High-priority risks
+lib: pm.risk | pm.portfolio
+dir: lower
+unit: %
+def: Open risks rated high or very high on the organization's risk matrix, as a percentage of open risks.
+simple: How much of our risk list is in the red zone.
+why: It shows where management attention is needed and whether responses are moving risks down the matrix.
+f: High-priority share = open risks rated high or above / open risks x 100
+v: h | Open risks rated high or above | risks | 9
+v: o | Open risks | risks | 47 | 1-
+x: h / o * 100
+r: {r}% of open risks are rated high or above.
+ex: Of 47 open risks, 9 are rated high on the project's five-by-five matrix.
+int: Rating scales are organization-defined, so compare only within one scale.
+q: How many of our risks need senior attention?
+rel: identified-risks | risk-exposure | risk-escalation-rate
+mis: Re-scoring risks down without any response being done | Using different matrices in one portfolio | Counting high risks without their owners and dates
+
+## risk-exposure
+n: Risk Exposure
+aka: Expected monetary value of risks
+lib: pm.risk | pm.program | pm.capex
+dir: lower
+unit: $
+def: The sum, over open risks, of each risk's probability multiplied by its cost impact.
+simple: The amount of money the open risks are expected to cost, weighted by how likely they are.
+why: It turns the risk register into a figure that can be compared with contingency.
+f: Risk exposure = sum of (probability x cost impact) for each open risk
+v: p1 | Risk 1 probability | % | 40 | 0-100
+v: i1 | Risk 1 cost impact | $ | 600,000
+v: p2 | Risk 2 probability | % | 20 | 0-100
+v: i2 | Risk 2 cost impact | $ | 1,500,000
+v: p3 | Risk 3 probability | % | 60 | 0-100
+v: i3 | Risk 3 cost impact | $ | 250,000
+x: (p1 * i1 + p2 * i2 + p3 * i3) / 100
+r: The three risks carry an expected cost of ${r}.
+ex: A shutdown project has three main open risks: late refractory delivery (40%, $600,000), a crane failure (20%, $1.5 million) and extra steel repairs (60%, $250,000).
+int: Compare it with the contingency left. Expected value hides the worst case, so look at the largest single impact too.
+q: How much money is at risk?
+rel: residual-risk-exposure | contingency-utilization | portfolio-risk-exposure
+mis: Adding risks that cannot all happen together | Using impact scores instead of money | Ignoring opportunities, or netting them against threats without saying so
+
+## risk-mitigation-completion
+n: Risk Mitigation Completion Rate
+lib: pm.risk
+unit: %
+def: Risk response actions completed by their due date as a percentage of risk response actions due in the period.
+simple: Are we doing the things we said would reduce our risks?
+why: A risk register is only as useful as the actions taken on it.
+f: Mitigation completion = actions completed on time / actions due x 100
+v: c | Actions completed on time | actions | 28
+v: d | Actions due | actions | 35 | 1-
+x: c / d * 100
+r: {r}% of risk actions due were completed on time.
+ex: In a quarter, 35 risk response actions fell due and 28 were completed on time.
+int: Completion is not effectiveness. Check whether the exposure actually fell.
+q: Are we carrying out our risk responses?
+rel: overdue-risk-actions | risk-response-effectiveness | action-item-closure-rate
+mis: Closing actions with no evidence | Moving due dates so actions never fall overdue | Counting vague actions such as monitor
+
+## overdue-risk-actions
+n: Overdue Risk Actions
+lib: pm.risk | pm.governance
+dir: lower
+unit: %
+def: Open risk response actions past their due date as a percentage of all open risk response actions.
+simple: What share of our risk actions are late.
+why: Overdue actions mean exposure is staying higher for longer than planned.
+f: Overdue share = open actions past due / open actions x 100
+v: o | Open actions past due | actions | 7
+v: a | Open actions | actions | 31 | 1-
+x: o / a * 100
+r: {r}% of open risk actions are overdue.
+ex: Of 31 open risk actions, 7 are past their due date.
+int: Age the overdue actions. One action 90 days late on a high risk matters more than several a week late.
+q: Which risk actions are late?
+rel: risk-mitigation-completion | action-item-closure-rate | high-priority-risks
+mis: Re-dating actions without approval | Counting actions with no due date as not overdue | Reporting a count without the risks behind it
+
+## risk-response-effectiveness
+n: Risk Response Effectiveness
+lib: pm.risk
+std: org
+unit: %
+def: The reduction in risk exposure achieved by completed responses, as a percentage of the exposure of those risks before the responses.
+simple: How much our risk actions actually reduced the risk.
+why: It separates doing actions from achieving results.
+f: Effectiveness = (exposure before responses - exposure after) / exposure before x 100
+v: b | Exposure before the responses | $ | 1,240,000 | 1-
+v: a | Exposure after the responses | $ | 610,000
+x: (b - a) / b * 100
+r: Completed responses cut the exposure of those risks by {r}%.
+ex: Risks with completed responses had a combined exposure of $1.24 million before and $610,000 after re-assessment.
+int: It rests on re-assessed probabilities, which are judgement. Check them with evidence such as test results or supplier confirmations.
+q: Are our risk responses working?
+rel: residual-risk-exposure | risk-exposure | risk-mitigation-completion
+mis: Re-scoring risks down on completion without evidence | Counting risks closed because their window passed | Ignoring secondary risks the response created
+
+## residual-risk-exposure
+n: Residual Risk Exposure
+lib: pm.risk | pm.capex
+dir: lower
+unit: $
+def: The sum, over open risks, of probability times cost impact after planned responses are in place.
+simple: The risk left over once our responses work as intended.
+why: It is the basis for sizing contingency, since responses never remove all risk.
+f: Residual exposure = sum of (post-response probability x post-response impact)
+v: p1 | Risk 1 probability after response | % | 15 | 0-100
+v: i1 | Risk 1 impact after response | $ | 600,000
+v: p2 | Risk 2 probability after response | % | 10 | 0-100
+v: i2 | Risk 2 impact after response | $ | 900,000
+v: p3 | Risk 3 probability after response | % | 30 | 0-100
+v: i3 | Risk 3 impact after response | $ | 250,000
+x: (p1 * i1 + p2 * i2 + p3 * i3) / 100
+r: Residual exposure for the three risks is ${r}.
+ex: After a second refractory supplier, a backup crane and pre-ordered steel, the shutdown's three main risks are re-assessed.
+int: Compare residual exposure with remaining contingency; if it is larger, contingency is too thin.
+q: What risk remains after our responses?
+rel: risk-exposure | contingency-utilization | risk-response-effectiveness
+mis: Assuming responses work fully before they are done | Ignoring risks without a response | Mixing pre- and post-response scores
+
+## risk-escalation-rate
+n: Risk Escalation Rate
+lib: pm.risk | pm.governance
+dir: context
+unit: %
+def: Open risks escalated to the sponsor, steering committee or portfolio board, as a percentage of open risks rated high or above.
+simple: How many of our biggest risks reached the people who can act on them.
+why: High risks outside the project team's authority need a decision from above; too few escalations means they sit unseen.
+f: Escalation rate = high risks escalated / open high risks x 100
+v: e | High risks escalated | risks | 6
+v: h | Open high risks | risks | 9 | 1-
+x: e / h * 100
+r: {r}% of high risks have been escalated.
+ex: Of 9 high risks on a project, 6 have been raised with the steering committee.
+int: The rule for what must be escalated is organization-defined. Check that escalated risks get a decision.
+q: Are our largest risks in front of the people who can act?
+rel: high-priority-risks | escalation-resolution-time | decision-lead-time
+mis: Escalating to share blame rather than to get a decision | No threshold for escalation | Counting escalation as resolution
+
+## risk-review-compliance
+n: Risk Review Compliance
+lib: pm.risk | pm.governance
+unit: %
+def: Scheduled risk reviews held, with the register updated, as a percentage of the risk reviews scheduled in the period.
+simple: Are we reviewing risks as often as we planned?
+why: A register that is not reviewed goes stale and stops reflecting the project.
+f: Review compliance = reviews held with the register updated / reviews scheduled x 100
+v: h | Reviews held with the register updated | reviews | 10
+v: s | Reviews scheduled | reviews | 12 | 1-
+x: h / s * 100
+r: {r}% of scheduled risk reviews were held and recorded.
+ex: Fortnightly risk reviews were planned over six months (12); 10 took place with the register updated.
+int: Check what changed at each review. A review that changes nothing for months may be a formality.
+q: Is the risk register being kept current?
+rel: identified-risks | governance-compliance-rate | risk-mitigation-completion
+mis: Counting a meeting as a review when the register was not updated | Reviewing only the top risks every time | Holding reviews without the risk owners
+
+## risk-closure-rate
+n: Risk Closure Rate
+lib: pm.risk
+dir: context
+unit: %
+def: Risks closed in a period as a percentage of the risks that were open at the start of the period plus those identified during it.
+simple: How quickly risks are being retired.
+why: Risks should close as their window passes or their response works. Very low closure means the register only grows.
+f: Closure rate = risks closed in the period / (open at start + identified in the period) x 100
+v: c | Risks closed in the period | risks | 12
+v: o | Risks open at the start | risks | 41
+v: i | Risks identified in the period | risks | 18
+x: c / (o + i) * 100
+r: {r}% of the risks in play this period were closed.
+ex: A quarter started with 41 open risks, 18 more were identified and 12 were closed.
+int: Close a risk only when its window has passed or it has been removed, not because it was annoying.
+q: Are risks being retired as the project moves on?
+rel: identified-risks | risk-response-effectiveness | risk-exposure
+mis: Closing risks that became issues without logging the issue | Closing to shorten the report | Never closing risks whose window has passed
+
+@set fam: pmres
+
+## resource-utilization
+n: Project Resource Utilization
+aka: Resource utilization
+lib: pm.resource | pm.program
+dir: range
+unit: %
+def: Hours people spent on assigned project work as a percentage of the hours they were available for project work in the period.
+simple: How much of the time people had for projects actually went on project work.
+why: It shows whether capacity is being used and whether people are stretched past what is sustainable.
+f: Resource utilization = hours on assigned project work / hours available for project work x 100
+fx: Available hours = contracted hours minus leave, training and agreed operational duties
+v: h | Hours on assigned project work | hours | 5,940
+v: a | Hours available for project work | hours | 7,200 | 1-
+x: h / a * 100
+r: People spent {r}% of their available project time on project work.
+ex: A project team of 30 had 7,200 hours available for project work in a month and recorded 5,940 on it.
+int: Very high utilization leaves no slack for the unexpected and usually means late work. Many organizations plan to 80 to 85%; the target is organization-defined.
+q: Are we using the project capacity we have, without overloading people?
+rel: resource-overallocation | portfolio-resource-utilization | resource-availability
+mis: Using contracted hours as available hours | Counting meetings and admin as project work in some teams and not others | Treating 100% as the goal
+
+## resource-overallocation
+n: Resource Overallocation
+lib: pm.resource | pm.portfolio
+dir: lower
+unit: %
+def: People assigned more than their available hours across all projects in the period, as a percentage of people assigned to projects.
+simple: How many people have more project work than time.
+why: Overallocated people become bottlenecks, and their projects slip one after another.
+f: Overallocation = people assigned above 100% of available hours / people assigned x 100
+v: o | People assigned above their available hours | people | 7
+v: n | People assigned to projects | people | 42 | 1-
+x: o / n * 100
+r: {r}% of people are overallocated.
+ex: In next month's plan, 7 of the 42 people on projects are booked for more hours than they have.
+int: Look at who they are. Overallocated specialists on critical paths are the ones to protect first.
+q: Who has more project work than time?
+rel: resource-utilization | resource-conflict-rate | portfolio-capacity-utilization
+mis: Checking each project on its own instead of across the portfolio | Ignoring operational duties when computing available hours | Fixing it on paper by moving dates without telling anyone
+
+## resource-availability
+n: Resource Availability
+lib: pm.resource
+unit: %
+def: Hours of the required skills available to the project in the period, as a percentage of the hours the plan requires.
+simple: Do we have the people the plan needs?
+why: A plan built on people who are not available will slip no matter how well it is managed.
+f: Availability = hours available from people with the required skills / hours required by the plan x 100
+v: a | Hours available with the required skills | hours | 1,560
+v: r | Hours required by the plan | hours | 1,800 | 1-
+x: a / r * 100
+r: The project has {r}% of the hours it needs.
+ex: Next month's plan needs 1,800 hours of electrical and controls work; 1,560 hours of qualified people are available.
+int: Check it by skill. Plenty of general hours does not make up for one missing specialist.
+q: Will the people the plan needs be there?
+rel: resource-utilization | skills-matrix-coverage | resource-capacity
+mis: Counting people as available who are committed to operations | Adding hours across skills that cannot substitute for each other | Checking only the next week
+
+## planned-vs-actual-hours
+n: Planned vs Actual Resource Hours
+lib: pm.resource | pm.cost
+dir: range
+unit: %
+def: Actual hours recorded on project work as a percentage of the hours planned for the same work and period.
+simple: Did the work take the hours we expected?
+why: Hours drive most project cost. A steady gap shows that estimates or productivity are off.
+f: Hours ratio = actual hours / planned hours x 100
+v: a | Actual hours | hours | 6,480
+v: p | Planned hours | hours | 6,000 | 1-
+x: a / p * 100
+r: The work took {r}% of the planned hours.
+ex: An installation crew planned 6,000 hours for a phase and recorded 6,480.
+int: Compare for the same completed work, not for the period alone, or a late start looks like savings.
+q: Is the work taking as long as we estimated?
+rel: resource-productivity | cost-performance-index | resource-forecast-accuracy
+mis: Comparing actual hours with planned hours for work not yet done | Time recorded to the wrong job | Unrecorded overtime
+
+## resource-productivity
+n: Resource Productivity Factor
+aka: Earned hours to actual hours
+lib: pm.resource | pm.cost
+unit: ratio
+dp: 2
+def: Earned hours (the budgeted hours of work completed) divided by the actual hours spent on that work.
+simple: How much budgeted work we get done for each hour actually worked.
+why: It is the hours version of the cost performance index, and often explains why CPI moves.
+f: Productivity factor = earned hours / actual hours
+v: e | Earned hours | hours | 5,800
+v: a | Actual hours | hours | 6,480 | 0.01-
+x: e / a
+r: The crew produced {r} budgeted hours of work per hour worked.
+ex: The work completed was budgeted at 5,800 hours and took 6,480.
+int: Below 1.0, the work takes longer than budgeted. Look for causes such as access, rework or waiting for materials.
+q: Are we getting the planned amount of work done for the hours spent?
+rel: planned-vs-actual-hours | cost-performance-index | construction-labour-productivity
+mis: Earning hours from time spent | Mixing crews with different budget norms | Ignoring rework hours
+
+## resource-forecast-accuracy
+n: Resource Forecast Accuracy
+lib: pm.resource | pm.pmo
+unit: %
+dp: 1
+def: One minus the absolute difference between actual and forecast hours for a period, divided by the actual hours, as a percentage.
+simple: How well we predicted the hours people would spend.
+why: Accurate resource forecasts let functional managers plan staffing across projects and operations.
+f: Accuracy = (1 - |actual hours - forecast hours| / actual hours) x 100
+fx: Forecast hours = the forecast made at an agreed lead time, for example one month ahead
+v: a | Actual hours | hours | 6,480 | 1-
+v: f | Hours forecast one month ahead | hours | 6,100
+x: (1 - abs(a - f) / a) * 100
+r: The one-month-ahead resource forecast was {r}% accurate.
+ex: A month ago the project forecast 6,100 hours; it used 6,480.
+int: Track bias as well. Forecasts that are always low starve other work of people.
+q: Can functional managers rely on our resource forecasts?
+rel: planned-vs-actual-hours | portfolio-capacity-utilization | resource-availability
+mis: Comparing with a forecast made the same week | Averaging across projects of different size | Forecasting heads instead of hours
+
+## resource-capacity
+n: Resource Capacity
+lib: pm.resource | pm.portfolio
+dir: context
+unit: hours per month
+def: The hours a team or skill group can give to project work in a period: people times working hours times the share available for projects.
+simple: How many project hours a team can really give.
+why: Approving work against real capacity is the main way to stop projects starving each other.
+f: Capacity = people x working hours per person in the period x project availability factor
+fx: Availability factor = share of time free for projects after operations, leave and training, set by the organization
+v: n | People in the team | people | 12
+v: h | Working hours per person in the period | hours | 160
+v: f | Share available for projects | % | 45 | 0-100
+x: n * h * f / 100
+r: The team can give about {r} hours of project work a month.
+ex: A 12-person maintenance engineering team works 160 hours a month each, and about 45% of that is free for projects.
+int: Compare with the hours approved projects need. If demand is higher, something has to wait.
+q: How much project work can this team really take on?
+rel: portfolio-capacity-utilization | resource-availability | resource-overallocation
+mis: Assuming people are 100% available for projects | Leaving out leave and training | Counting contractors with no contract in place
+
+## resource-conflict-rate
+n: Resource Conflict Rate
+lib: pm.resource | pm.portfolio
+dir: lower
+unit: %
+def: Resource assignments that clash with another assignment for the same person or equipment in the same period, as a percentage of all assignments in the period.
+simple: How often the same person or crane is booked twice.
+why: Conflicts end with one project waiting, usually without anyone deciding which.
+f: Conflict rate = conflicting assignments / assignments x 100
+v: c | Conflicting assignments | assignments | 18
+v: a | Assignments in the period | assignments | 240 | 1-
+x: c / a * 100
+r: {r}% of assignments clash with another.
+ex: Next month's plan has 240 assignments across five projects; 18 double-book a person or a crane.
+int: Resolve conflicts by portfolio priority before the month starts, not on the day.
+q: Are people and equipment being booked twice?
+rel: resource-overallocation | project-prioritization-score | portfolio-capacity-utilization
+mis: Checking within each project only | Ignoring shared equipment such as cranes and test rigs | Resolving by whoever shouts loudest
+
+@set fam: pmqual
+
+## project-rework-rate
+n: Project Rework Rate
+lib: pm.quality
+dir: lower
+unit: %
+def: Hours (or cost) spent redoing work that did not meet requirements the first time, as a percentage of total project hours (or cost) in the period.
+simple: How much of our effort goes on doing work again.
+why: Rework uses budget and time twice and is often hidden inside normal progress.
+f: Rework rate = rework hours / total project hours x 100
+v: r | Rework hours | hours | 410
+v: t | Total project hours | hours | 6,480 | 1-
+x: r / t * 100
+r: {r}% of project hours went on rework.
+ex: Of 6,480 hours worked in a month, 410 were spent redoing welds, cable terminations and drawings.
+int: Code rework by cause (design error, workmanship, late change) so the fix goes to the right place.
+q: How much work are we doing twice?
+rel: construction-rework-rate | first-time-acceptance-rate | nonconformance-rate
+mis: Booking rework to the original task code | Counting changes requested by the client as rework | Recording only rework above a size limit
+
+## inspection-pass-rate
+n: Inspection Pass Rate
+lib: pm.quality | pm.readiness
+unit: %
+def: Inspections and tests passed at the first attempt as a percentage of inspections and tests carried out in the period.
+simple: How often work passes inspection the first time.
+why: It shows whether quality is built in or inspected in.
+f: Pass rate = inspections passed first time / inspections carried out x 100
+v: p | Inspections passed first time | inspections | 412
+v: n | Inspections carried out | inspections | 450 | 1-
+x: p / n * 100
+r: {r}% of inspections passed first time.
+ex: During a furnace rebuild, 450 hold-point inspections were carried out and 412 passed first time.
+int: Look at the failures by trade and by inspection type, and fix the most frequent cause first.
+q: Is work passing inspection first time?
+rel: nonconformance-rate | first-time-acceptance-rate | project-rework-rate
+mis: Re-inspecting until it passes and counting the pass | Skipping inspections when behind schedule | Counting inspections of very different scope as equal
+
+## quality-audit-compliance
+n: Quality Audit Compliance
+lib: pm.quality | pm.governance
+unit: %
+def: Items found conforming in project quality audits, as a percentage of items audited.
+simple: How much of what we audited was being done to the quality plan.
+why: Audits check that the quality system is followed, not only that the product passed.
+f: Audit compliance = conforming items / items audited x 100
+v: c | Conforming items | items | 176
+v: a | Items audited | items | 190 | 1-
+x: c / a * 100
+r: {r}% of audited items conformed to the quality plan.
+ex: Quarterly audits of a project's quality plan checked 190 items, and 176 conformed.
+int: Weight major findings more heavily than minor ones when you report.
+q: Is the project following its quality plan?
+rel: project-audit-findings | nonconformance-rate | governance-compliance-rate
+mis: Auditing only the areas known to be good | Treating all findings as equal | Closing findings without checking the fix
+
+## nonconformance-rate
+n: Nonconformance Rate
+aka: NCR rate
+lib: pm.quality
+dir: lower
+unit: per 100 inspections
+dp: 1
+def: Nonconformance reports raised in a period per 100 inspections carried out.
+simple: How often inspection finds work that does not meet requirements.
+why: Each nonconformance is rework, delay and a possible defect in service.
+f: NCR rate = nonconformance reports / inspections carried out x 100
+v: n | Nonconformance reports raised | reports | 23
+v: i | Inspections carried out | inspections | 450 | 1-
+x: n / i * 100
+r: There were {r} nonconformances per 100 inspections.
+ex: The same rebuild raised 23 nonconformance reports from 450 inspections.
+int: Rising NCRs with steady inspections point to a workmanship or supplier problem; check the cause codes.
+q: How often does work fail to meet requirements?
+rel: inspection-pass-rate | corrective-action-closure-rate | project-rework-rate
+mis: Discouraging NCRs to keep the number low | Counting one NCR for many repeated defects | Not separating supplier from site nonconformances
+
+## first-time-acceptance-rate
+n: First-Time Acceptance Rate
+lib: pm.quality | pm.scope
+unit: %
+def: Deliverables accepted at their first submission, as a percentage of deliverables submitted for the first time in the period.
+simple: How often the customer accepts our work the first time we hand it over.
+why: Rejections and resubmissions cost time on both sides and damage confidence.
+f: First-time acceptance = deliverables accepted at first submission / deliverables first submitted x 100
+v: a | Deliverables accepted at first submission | deliverables | 26
+v: s | Deliverables first submitted | deliverables | 33 | 1-
+x: a / s * 100
+r: {r}% of deliverables were accepted first time.
+ex: Of 33 deliverables first submitted in a quarter, 26 were accepted without changes.
+int: Ask the reviewers why items were rejected; vague acceptance criteria are a common cause.
+q: Is our work right the first time we hand it over?
+rel: deliverable-acceptance-rate | project-rework-rate | inspection-pass-rate
+mis: Counting resubmissions as first submissions | Letting reviewers accept with conditions that are never checked | Submitting only easy deliverables first
+
+## quality-cost-variance
+n: Quality Cost Variance
+lib: pm.quality | pm.cost
+std: org
+dir: lower
+unit: %
+dp: 1
+def: Actual project spending on quality (prevention, appraisal and failure) minus planned quality spending, as a percentage of planned quality spending.
+simple: Whether quality is costing more or less than we planned.
+why: Rising failure cost with flat prevention spending is a sign the project is paying for problems instead of preventing them.
+f: Quality cost variance = (actual quality cost - planned quality cost) / planned quality cost x 100
+fx: Quality cost = prevention + appraisal + internal and external failure, as the organization defines them
+v: a | Actual quality cost | $ | 540,000
+v: p | Planned quality cost | $ | 420,000 | 1-
+x: (a - p) / p * 100
+r: Quality is costing {r}% against plan. Positive is over.
+ex: A project planned $420,000 for inspection, testing and expected repairs, and has spent $540,000.
+int: Split it into prevention, appraisal and failure. Overspend on failure is the part to worry about.
+q: Is quality costing what we planned?
+rel: cost-of-quality | project-rework-rate | nonconformance-rate
+mis: Leaving rework out of quality cost | Cutting inspection to save money and calling it a saving | Mixing definitions between projects
+
+## project-quality-index
+n: Project Quality Index
+lib: pm.quality | pm.portfolio
+std: org
+unit: index (0 to 100)
+dp: 1
+def: A weighted score of selected quality measures, such as first-time acceptance, inspection pass rate and audit compliance, each scaled 0 to 100, with weights the organization sets.
+simple: One number that combines our main quality measures for a project.
+why: It lets a portfolio board scan quality across many projects. The underlying measures still decide what to do.
+f: Quality index = sum of (measure score x weight) / sum of weights
+fx: Measures and weights are organization-defined; this example uses three measures
+v: a | First-time acceptance score | % | 79 | 0-100
+v: wa | Weight for first-time acceptance | weight | 40
+v: b | Inspection pass rate score | % | 92 | 0-100
+v: wb | Weight for inspection pass rate | weight | 35
+v: c | Audit compliance score | % | 93 | 0-100
+v: wc | Weight for audit compliance | weight | 25
+x: (a * wa + b * wb + c * wc) / (wa + wb + wc)
+r: The project scores {r} on the quality index.
+ex: A project scores 79% on first-time acceptance, 92% on inspection pass rate and 93% on audit compliance, with weights of 40, 35 and 25.
+int: A composite index is not a standard measure and hides which part is weak. Always show the parts beside it.
+q: How is quality holding up across this project, at a glance?
+rel: first-time-acceptance-rate | inspection-pass-rate | quality-audit-compliance | portfolio-health-index
+mis: Presenting the index as an industry standard | Changing weights between periods | Showing the index without its parts
+
+@set fam: pmgov
+
+## stage-gate-compliance
+n: Stage Gate Compliance
+lib: pm.governance | pm.capex | pm.pmo
+unit: %
+def: Projects that passed the required gate review, with the required deliverables approved, before moving into the next stage, as a percentage of projects that moved stages in the period.
+simple: How many projects went through the gate properly before moving on.
+why: Gates protect the organization from spending on projects that are not ready. Skipping them is where many overruns start.
+f: Gate compliance = stage moves with an approved gate review / stage moves x 100
+v: g | Stage moves with an approved gate review | moves | 21
+v: m | Stage moves in the period | moves | 24 | 1-
+x: g / m * 100
+r: {r}% of stage moves followed an approved gate review.
+ex: In a half-year, 24 projects moved to their next stage; 21 had a gate review with the required deliverables approved.
+int: Look at the exceptions. Projects that skipped a gate often show up later as overruns.
+q: Are projects passing their gates before they spend more?
+rel: gate-approval-rate | governance-compliance-rate | documentation-completeness
+mis: Holding the gate after the work has started | Approving gates with deliverables missing | Counting a meeting as a gate decision
+
+## gate-approval-rate
+n: Gate Approval Rate
+aka: First-pass gate approval rate
+lib: pm.governance | pm.portfolio
+dir: context
+unit: %
+def: Gate reviews that ended in approval to proceed at the first submission, as a percentage of gate reviews held.
+simple: How often projects pass their gate the first time.
+why: A rate near 100% can mean gates are rubber stamps; a very low rate can mean projects come unprepared. The right level depends on how strict the gate is meant to be.
+f: Gate approval rate = gate reviews approved at first submission / gate reviews held x 100
+v: a | Gate reviews approved at first submission | reviews | 17
+v: h | Gate reviews held | reviews | 24 | 1-
+x: a / h * 100
+r: {r}% of gate reviews approved the project at the first submission.
+ex: Of 24 gate reviews, 17 approved the project at its first submission; 5 were sent back and 2 stopped.
+int: Count projects stopped or re-scoped at a gate as well. Stopping weak projects early is a gate doing its job.
+q: Are gates making real decisions?
+rel: stage-gate-compliance | project-success-rate | decision-lead-time
+mis: Reading a high approval rate as good governance | Counting conditional approvals as clean passes | Leaving cancelled projects out
+
+## governance-compliance-rate
+n: Governance Compliance Rate
+aka: Project governance compliance
+lib: pm.governance | pm.pmo
+std: org
+unit: %
+def: Governance requirements met across active projects, such as an approved charter, current risk register, monthly report and gate status, as a percentage of the requirements that apply.
+simple: How many of our governance basics are in place across the projects.
+why: It shows whether the project framework is being followed or just published.
+f: Governance compliance = requirements met / requirements applicable x 100
+fx: Requirements are set by the organization and usually scale with project size and risk
+v: m | Requirements met | requirements | 212
+v: a | Requirements applicable | requirements | 240 | 1-
+x: m / a * 100
+r: {r}% of applicable governance requirements are met.
+ex: Thirty active projects have eight requirements each (240 in total); 212 are in place.
+int: Scale the requirements to the project. Heavy governance on small projects pushes people to avoid it.
+q: Is our project framework being followed?
+rel: stage-gate-compliance | project-reporting-compliance | documentation-completeness | pmo-process-adoption
+mis: Checking that documents exist without checking they are current | Treating every requirement as equal | Making the framework so heavy that compliance becomes the goal
+
+## decision-lead-time
+n: Decision Lead Time
+lib: pm.governance | pm.program
+dir: lower
+unit: working days
+dp: 1
+def: The average working days from a decision being requested from the sponsor or governance forum, with the information it needs, to the decision being made.
+simple: How long projects wait for decisions.
+why: Waiting for decisions is a common, hidden cause of delay, and it is one the sponsor controls.
+f: Decision lead time = sum of (decision date - request date) / decisions made
+v: s | Total working days waited | days | 168
+v: n | Decisions made | decisions | 21 | 1-
+x: s / n
+r: Decisions took {r} working days on average.
+ex: In a quarter, a steering committee made 21 decisions; together they took 168 working days from request.
+int: Track the decisions still waiting as well, with their age.
+q: How long do our projects wait for decisions?
+rel: escalation-resolution-time | change-approval-rate | critical-path-delay
+mis: Starting the clock at the meeting rather than at the request | Leaving out decisions still waiting | Counting deferrals as decisions
+
+## escalation-resolution-time
+n: Escalation Resolution Time
+lib: pm.governance | pm.risk
+dir: lower
+unit: working days
+dp: 1
+def: The average working days from an issue or risk being escalated to the sponsor or board to an agreed resolution or decision.
+simple: How long escalated problems wait for an answer.
+why: Escalation is only useful if it produces a quick decision.
+f: Resolution time = sum of (resolution date - escalation date) / escalations resolved
+v: s | Total working days to resolution | days | 96
+v: n | Escalations resolved | escalations | 12 | 1-
+x: s / n
+r: Escalations took {r} working days to resolve on average.
+ex: Twelve escalations were resolved in a quarter, taking 96 working days in total.
+int: Report open escalations by age; old ones are the ones costing time.
+q: When we escalate, how fast do we get an answer?
+rel: decision-lead-time | risk-escalation-rate | action-item-closure-rate
+mis: Closing an escalation when it is acknowledged, not resolved | Not counting the open ones | Escalating without the information needed to decide
+
+## action-item-closure-rate
+n: Action Item Closure Rate
+lib: pm.governance | pm.pmo
+unit: %
+def: Actions from project and governance meetings closed by their due date, as a percentage of actions due in the period.
+simple: Do we do what we agreed in meetings?
+why: Meetings that produce actions nobody closes waste time and erode trust in governance.
+f: Closure rate = actions closed on time / actions due x 100
+v: c | Actions closed on time | actions | 74
+v: d | Actions due | actions | 90 | 1-
+x: c / d * 100
+r: {r}% of actions due were closed on time.
+ex: Ninety actions from steering and project meetings fell due this quarter; 74 were closed on time.
+int: Actions without owners or dates cannot be tracked; check those first.
+q: Are agreed actions getting done?
+rel: risk-mitigation-completion | corrective-action-closure-rate | escalation-resolution-time
+mis: Closing actions with no evidence | Re-dating actions so they never fall due | Raising vague actions such as look into
+
+## project-reporting-compliance
+n: Project Reporting Compliance
+aka: Portfolio reporting compliance
+lib: pm.governance | pm.pmo | pm.portfolio
+unit: %
+def: Project status reports submitted on time and complete, with all required fields current, as a percentage of reports due.
+simple: How many projects reported on time and in full.
+why: Portfolio decisions are only as good as the reports behind them.
+f: Reporting compliance = reports on time and complete / reports due x 100
+v: c | Reports on time and complete | reports | 104
+v: d | Reports due | reports | 120 | 1-
+x: c / d * 100
+r: {r}% of project reports were on time and complete.
+ex: Thirty projects report monthly; over a quarter, 104 of 120 reports were on time and complete.
+int: On time is not the same as true. Check a sample against the schedule and cost data.
+q: Can the portfolio rely on project reports?
+rel: governance-compliance-rate | portfolio-visibility | data-quality-score
+mis: Accepting reports with old data as complete | Counting late reports as on time | Reporting status colours with no evidence
+
+## documentation-completeness
+n: Project Documentation Completeness
+lib: pm.governance | pm.readiness
+unit: %
+def: Required project documents that are approved and current at the status date, as a percentage of the documents required for the project's stage.
+simple: How many of the documents we should have are actually done and approved.
+why: Missing documents are found at gates, audits or handover, which is the most expensive time to find them.
+f: Completeness = required documents approved and current / required documents x 100
+v: a | Required documents approved and current | documents | 46
+v: r | Required documents for the stage | documents | 52 | 1-
+x: a / r * 100
+r: {r}% of required documents are approved and current.
+ex: At gate 3, a project needs 52 documents (charter, scope, schedule, risk register, procurement plan and others); 46 are approved and current.
+int: List the missing documents by name. Some, such as a safety review, can block the next stage on their own.
+q: Do we have the documents this stage requires?
+rel: stage-gate-compliance | documentation-readiness | moc-documentation-completeness
+mis: Counting drafts as approved | Checking that a file exists, not that it is current | One list for every project, whatever its size
+
+## project-audit-findings
+n: Project Audit Findings
+lib: pm.governance | pm.quality
+dir: lower
+unit: findings per audit
+dp: 1
+def: Major and minor findings from project audits in the period, divided by the number of audits carried out.
+simple: How many problems our project audits find, on average.
+why: Findings show where the project system is not working. Trends matter more than single audits.
+f: Findings per audit = findings raised / audits carried out
+v: f | Findings raised | findings | 27
+v: a | Audits carried out | audits | 9 | 1-
+x: f / a
+r: Audits found {r} issues on average.
+ex: Nine project audits in a year raised 27 findings, 5 of them major.
+int: Report major findings separately and track whether repeat findings fall.
+q: What are our project audits finding?
+rel: quality-audit-compliance | audit-finding-repeat-rate | project-audit-compliance
+mis: Treating fewer findings as better when audits are lighter | Mixing major and minor findings in one count | Closing findings without checking the fix
+
+## dependency-delivery-rate
+n: Dependency Delivery Rate
+lib: pm.program | pm.portfolio
+unit: %
+def: Dependencies between projects (deliverables one project needs from another) delivered by their agreed date, as a percentage of dependencies due in the period.
+simple: Do projects in a program deliver what the others need from them on time?
+why: In a program, one late hand-off can stop several projects. Tracking dependencies makes those hand-offs visible.
+f: Dependency delivery = dependencies delivered by the agreed date / dependencies due x 100
+v: d | Dependencies delivered on time | dependencies | 15
+v: n | Dependencies due | dependencies | 19 | 1-
+x: d / n * 100
+r: {r}% of inter-project dependencies were delivered on time.
+ex: A capacity expansion program has 19 dependencies due this quarter (power supply, foundations, control system and others); 15 arrived on time.
+int: Map late dependencies to the critical path of the receiving project; those are the ones to escalate.
+q: Are projects in the program delivering what the others need on time?
+rel: milestone-on-time-rate | critical-path-delay | decision-lead-time
+mis: Tracking dependencies only inside one project | Agreeing dates informally | Ignoring dependencies on operations, such as shutdown windows

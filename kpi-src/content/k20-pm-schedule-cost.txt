@@ -1,0 +1,561 @@
+// Project management library, part 1: schedule and cost (earned value).
+// Example figures are invented. One example project is used throughout the earned value records:
+// budget at completion $12.0 million, month 8 of 20, planned value $4.8 million, earned value $4.32 million, actual cost $4.7 million.
+
+@set ind: all
+@set fam: pmsched
+@set std: common
+
+## schedule-variance
+n: Schedule Variance
+ab: SV
+lib: pm.schedule | pm.cost | pm.program
+std: standard
+ref: doe-evms | pmi-evm | gao-cost
+unit: $
+def: Earned value minus planned value: the budgeted value of work done less the budgeted value of work that should have been done by the status date.
+simple: How far ahead or behind schedule we are, measured in the value of the work.
+why: It turns schedule progress into the same money terms as the budget, so slippage on large work packages shows up in proportion to their size.
+f: SV = EV - PV
+fx: EV = earned value, the budget of the work completed | PV = planned value, the budget of the work scheduled to be complete by the status date
+v: ev | Earned value | $ | 4,320,000
+v: pv | Planned value | $ | 4,800,000
+x: ev - pv
+r: The schedule variance is ${r}. A negative figure means less work is done than planned.
+ex: At month 8 of a 20-month capital project, $4.8 million of work was scheduled and $4.32 million of work has been earned.
+int: Negative is behind schedule, positive is ahead. It is in money, not days, so check the critical path for the date effect.
+q: How much planned work, in budget terms, is not yet done?
+rel: schedule-variance-percent | schedule-performance-index | cost-variance | critical-path-delay
+mis: Reading a negative SV as a number of days late | Ignoring that SV returns to zero when the project finishes, however late | Earning value for work started rather than finished
+
+## schedule-variance-percent
+n: Schedule Variance Percentage
+ab: SV%
+lib: pm.schedule | pm.program
+std: standard
+ref: doe-evms
+unit: %
+dp: 1
+def: Schedule variance divided by planned value, expressed as a percentage.
+simple: The schedule variance as a share of the work that should have been done.
+why: A percentage lets small and large projects be compared on the same scale.
+f: SV% = (EV - PV) / PV x 100
+v: ev | Earned value | $ | 4,320,000
+v: pv | Planned value | $ | 4,800,000 | 0.01-
+x: (ev - pv) / pv * 100
+r: The project is {r}% against the planned work. Negative is behind.
+ex: The same project at month 8: $4.32 million earned against $4.8 million planned.
+int: Many organizations set thresholds, for example a review at minus 5% and an escalation at minus 10%. The thresholds are organization-defined.
+q: How far behind or ahead are we, relative to plan?
+rel: schedule-variance | schedule-performance-index | cost-variance-percent
+mis: Comparing it across projects that earn value by different rules | Setting thresholds after seeing the results | Treating the percentage as days late
+
+## planned-percent-complete
+n: Planned Percent Complete
+aka: Planned completion percentage
+lib: pm.schedule
+unit: %
+dp: 1
+def: Planned value at the status date divided by budget at completion: the share of the whole project that should be done by now.
+simple: How much of the project should be finished by today, according to the baseline.
+why: Compared with actual percent complete, it shows in one line whether the project is ahead or behind.
+f: Planned % complete = PV / BAC x 100
+fx: PV = planned value at the status date | BAC = budget at completion
+v: pv | Planned value | $ | 4,800,000
+v: bac | Budget at completion | $ | 12,000,000 | 1-
+x: pv / bac * 100
+r: {r}% of the project should be complete by now.
+ex: At month 8, the baseline calls for $4.8 million of the $12.0 million project to be done.
+int: Read it beside actual percent complete. The gap between them is the schedule variance as a share of the whole project.
+q: Where should we be by now?
+rel: actual-percent-complete | schedule-variance | schedule-performance-index
+mis: Calculating it from elapsed time instead of from the baseline schedule | Using a baseline that was re-set without approval | Mixing re-baselined and original figures in one report
+
+## actual-percent-complete
+n: Actual Percent Complete
+aka: Actual completion percentage | Physical percent complete
+lib: pm.schedule | pm.cost
+std: standard
+ref: doe-evms
+unit: %
+dp: 1
+def: Earned value divided by budget at completion: the share of the whole project's budgeted work that has actually been done.
+simple: How much of the project is really finished, by the value of the work.
+why: It measures progress from work done, which is harder to overstate than progress from time passed or money spent.
+f: % complete = EV / BAC x 100
+v: ev | Earned value | $ | 4,320,000
+v: bac | Budget at completion | $ | 12,000,000 | 1-
+x: ev / bac * 100
+r: The project is {r}% complete by earned value.
+ex: The project has earned $4.32 million of its $12.0 million budget.
+int: Compare it with percent of budget spent. Spending ahead of progress is an early sign of an overrun.
+q: How much of the project is really done?
+rel: planned-percent-complete | budget-utilization | earned-value
+mis: Reporting percent of budget spent as percent complete | Letting each package owner estimate progress with no rules | Claiming progress for material delivered but not installed
+
+## milestone-delay
+n: Milestone Delay
+aka: Average milestone slip
+lib: pm.schedule | pm.program
+dir: lower
+unit: working days
+def: The average number of working days by which milestones due in the period were achieved, or are now forecast to be achieved, after their baseline dates.
+simple: On average, how late our milestones are.
+why: The milestone achievement rate says how many were late; this says by how much, which is what the next activity has to absorb.
+f: Milestone delay = sum of (actual or forecast date - baseline date) for late milestones / milestones due
+fx: Milestones due = milestones with a baseline date in the period | Early milestones count as zero, not as a negative delay
+v: d | Total working days late across the milestones | days | 46
+v: m | Milestones due in the period | milestones | 12 | 1-
+x: d / m
+r: Milestones due this period were {r} working days late on average.
+ex: Twelve milestones fell due in a quarter. Five were late by 4, 6, 9, 12 and 15 working days; seven were on time.
+int: Report the worst one as well as the average. One critical milestone late by a month matters more than several a day late.
+q: How late are our milestones, on average?
+rel: milestone-on-time-rate | schedule-slippage | critical-path-delay
+mis: Letting early milestones cancel late ones | Counting calendar days on some milestones and working days on others | Moving baseline dates so delays disappear
+
+## milestone-forecast-accuracy
+n: Milestone Forecast Accuracy
+lib: pm.schedule | pm.pmo
+std: org
+unit: %
+def: Milestones achieved within an agreed tolerance of the date forecast for them a set time beforehand, as a percentage of milestones achieved.
+simple: When we said a milestone would happen, did it?
+why: Stakeholders plan around forecast dates. A team whose forecasts hold can be trusted with tighter plans.
+f: Forecast accuracy = milestones achieved within tolerance of the forecast made N weeks earlier / milestones achieved x 100
+fx: N weeks and the tolerance are organization-defined, for example the forecast made four weeks before, within five working days
+v: w | Milestones achieved within tolerance of the earlier forecast | milestones | 9
+v: n | Milestones achieved | milestones | 12 | 1-
+x: w / n * 100
+r: {r}% of milestones landed within tolerance of their forecast.
+ex: Of 12 milestones achieved, 9 landed within five working days of the date forecast four weeks before.
+int: Low accuracy with good on-time performance means the team hides risk until late; check how forecasts are made.
+q: Can people rely on our forecast dates?
+rel: milestone-delay | schedule-forecast-accuracy | delivery-predictability
+mis: Measuring against the last forecast, made the day before | Changing the tolerance from period to period | Counting only milestones that were met
+
+## critical-path-delay
+n: Critical Path Delay
+aka: Critical path slip | Total float erosion
+lib: pm.schedule | pm.program | pm.capex
+dir: lower
+unit: working days
+def: The number of working days by which the forecast finish of the critical path is later than its baseline finish at the status date.
+simple: How late the project will finish if nothing else changes.
+why: Only delay on the critical path moves the end date. Delay elsewhere uses float until the float runs out.
+f: Critical path delay = forecast finish of the critical path - baseline finish
+fx: Forecast finish = from a logic-linked schedule updated to the status date
+v: f | Forecast finish, in working days from project start | days | 438
+v: b | Baseline finish, in working days from project start | days | 420
+x: f - b
+r: The critical path is {r} working days behind its baseline.
+ex: A rolling mill upgrade was baselined to finish on working day 420. After this month's update, the critical path forecasts day 438.
+int: Track the trend. A critical path that slips a little every month will not recover on its own.
+q: How late will we finish if nothing changes?
+rel: schedule-slippage | schedule-variance | milestone-delay
+mis: Reading it from a schedule without logic links | Ignoring near-critical paths with only a few days of float | Reporting it without saying what changed since last month
+
+## schedule-slippage
+n: Schedule Slippage
+aka: End date slippage
+lib: pm.schedule | pm.program | pm.portfolio
+dir: lower
+unit: %
+dp: 1
+def: The forecast completion date minus the baseline completion date, as a percentage of the baseline duration.
+simple: How much longer the project is now expected to take, as a share of the original plan.
+why: A percentage lets a portfolio compare a two-month slip on a short project with the same slip on a long one.
+f: Slippage % = (forecast duration - baseline duration) / baseline duration x 100
+v: f | Forecast duration | months | 22
+v: b | Baseline duration | months | 20 | 0.01-
+x: (f - b) / b * 100
+r: The project is forecast to take {r}% longer than baselined.
+ex: A project baselined at 20 months is now forecast to take 22.
+int: State the baseline you measure against. Slippage against an approved re-baseline hides the original slip.
+q: How much later than planned will we finish?
+rel: critical-path-delay | milestone-delay | schedule-forecast-accuracy
+mis: Measuring against the latest approved re-baseline only | Mixing calendar and working days | Reporting slippage without its cause
+
+## schedule-forecast-accuracy
+n: Schedule Forecast Accuracy
+lib: pm.schedule | pm.pmo
+unit: %
+dp: 1
+def: One minus the absolute difference between the actual duration and the duration forecast at a set point, divided by the actual duration, as a percentage.
+simple: How close our forecast of the finish date was to the real finish.
+why: It shows whether forecasts made partway through can be trusted for planning the work that follows.
+f: Accuracy = (1 - |actual duration - forecast duration| / actual duration) x 100
+fx: Forecast duration = the duration forecast at the agreed point, for example at 50% complete
+v: a | Actual duration | months | 22 | 0.01-
+v: f | Duration forecast at 50% complete | months | 21
+x: (1 - abs(a - f) / a) * 100
+r: The halfway forecast was {r}% accurate.
+ex: At 50% complete, a project forecast a 21-month duration. It finished in 22 months.
+int: Compare at the same point for every project, or the figure measures timing rather than skill.
+q: How good were our forecasts of the finish date?
+rel: milestone-forecast-accuracy | cost-forecast-accuracy | schedule-slippage
+mis: Comparing forecasts made at different stages | Averaging percentages across projects of very different length | Using the final forecast, made weeks before the end
+
+## on-time-task-completion
+n: On-Time Task Completion Rate
+aka: Schedule adherence (project) | Task schedule adherence
+lib: pm.schedule | pm.agile
+unit: %
+def: Schedule activities finished on or before their baseline or current committed finish date, as a percentage of activities due to finish in the period.
+simple: How many of the tasks due this period were finished on time.
+why: It shows schedule discipline at the level of the work, before late tasks add up to a late milestone.
+f: On-time completion = activities finished by their due date / activities due x 100
+fx: Due date = baseline or the current approved date, as your schedule rules set
+v: o | Activities finished on time | activities | 164
+v: d | Activities due in the period | activities | 190 | 1-
+x: o / d * 100
+r: {r}% of activities due were finished on time.
+ex: In a month, 190 activities fell due on an equipment installation project; 164 were finished on or before their dates.
+int: Look at the late tasks on or near the critical path first. A high rate can hide one critical task that slipped.
+q: Are tasks being finished when they are due?
+rel: percent-plan-complete | work-package-completion | milestone-on-time-rate | critical-path-delay
+mis: Counting tasks that were re-dated before they fell due as on time | Treating every task as equal, however critical | Splitting tasks to raise the count
+
+## work-package-completion
+n: Work Package Completion Rate
+lib: pm.schedule
+unit: %
+def: Work packages completed and accepted by the control account manager, as a percentage of work packages planned to be complete by the status date.
+simple: How many of the chunks of work that should be finished really are.
+why: Work packages are the level at which cost and schedule are controlled, so their completion is a firm measure of progress.
+f: Completion rate = work packages complete / work packages planned to be complete x 100
+v: c | Work packages complete | packages | 58
+v: p | Work packages planned to be complete | packages | 66 | 1-
+x: c / p * 100
+r: {r}% of the work packages due are complete.
+ex: By month 8, 66 work packages were planned to be complete and 58 are.
+int: A package that is 95% done is not complete. Read this with earned value, which credits partial progress.
+q: Are the planned chunks of work actually finished?
+rel: on-time-task-completion | earned-value | actual-percent-complete
+mis: Closing packages with open punch items | Comparing against packages added after the baseline | Using packages of very uneven size
+
+## schedule-compression-effectiveness
+n: Schedule Compression Effectiveness
+aka: Recovery effectiveness
+lib: pm.schedule | pm.capex
+std: org
+unit: %
+def: Working days actually recovered on the critical path by a crashing or fast-tracking plan, as a percentage of the days the plan set out to recover.
+simple: Did our recovery plan actually win back the time it promised?
+why: Recovery plans cost money in overtime, extra crews or risk. This shows whether that money bought the days.
+f: Effectiveness = critical path days recovered / critical path days targeted x 100
+fx: Days recovered = critical path delay before the plan - critical path delay after it
+v: r | Critical path days recovered | days | 9
+v: t | Critical path days targeted | days | 15 | 1-
+x: r / t * 100
+r: The recovery plan won back {r}% of the days it targeted.
+ex: A shutdown recovery plan aimed to win back 15 working days with a second shift; the critical path improved by 9.
+int: Report the extra cost beside it: cost per day recovered is what decides whether to keep compressing.
+q: Is our recovery effort paying off in days?
+rel: critical-path-delay | schedule-slippage | cost-variance
+mis: Counting days recovered on activities that were not critical | Ignoring new risk created by overlapping work | Leaving the added cost out of the report
+
+@set fam: pmcost
+
+## cost-variance
+n: Cost Variance
+ab: CV
+lib: pm.cost | pm.program | pm.capex
+std: standard
+ref: doe-evms | pmi-evm | gao-cost
+unit: $
+def: Earned value minus actual cost: the budgeted value of the work done less what it actually cost.
+simple: Whether the work done so far cost more or less than its budget.
+why: It compares cost with the work actually done, not with time passed, so it is not fooled by work that is late but cheap.
+f: CV = EV - AC
+fx: EV = earned value | AC = actual cost of the work performed, including accruals for work done but not yet invoiced
+v: ev | Earned value | $ | 4,320,000
+v: ac | Actual cost | $ | 4,700,000
+x: ev - ac
+r: The cost variance is ${r}. A negative figure means the work done has cost more than its budget.
+ex: At month 8, the work done is budgeted at $4.32 million and has cost $4.7 million.
+int: Negative is over budget for the work done. Unlike budget variance, it is not affected by being behind schedule.
+q: Has the work done so far cost more than it should?
+rel: cost-variance-percent | cost-performance-index | budget-variance | estimate-at-completion
+mis: Leaving out accruals, so actual cost lags the work | Comparing actual cost with the budget for the period instead of with earned value | Reading a positive CV as savings when work is simply behind
+
+## cost-variance-percent
+n: Cost Variance Percentage
+ab: CV%
+lib: pm.cost
+std: standard
+ref: doe-evms
+unit: %
+dp: 1
+def: Cost variance divided by earned value, expressed as a percentage.
+simple: The cost variance as a share of the value of the work done.
+why: A percentage makes cost performance comparable across projects of different size.
+f: CV% = (EV - AC) / EV x 100
+v: ev | Earned value | $ | 4,320,000 | 0.01-
+v: ac | Actual cost | $ | 4,700,000
+x: (ev - ac) / ev * 100
+r: Work done has cost {r}% against its budget. Negative is over.
+ex: The same project at month 8: $4.32 million earned for $4.7 million spent.
+int: Thresholds for review and escalation are organization-defined.
+q: How far over or under budget is the work done, relative to its value?
+rel: cost-variance | cost-performance-index | schedule-variance-percent
+mis: Dividing by actual cost or by budget instead of earned value | Setting thresholds after seeing results | Mixing projects that accrue costs differently
+
+## budget-variance
+n: Budget Variance
+lib: pm.cost | pm.capex | pm.portfolio
+unit: %
+dp: 1
+dir: lower
+def: Actual cost to date minus budgeted cost to date for the same period, as a percentage of the budgeted cost to date.
+simple: Whether we have spent more or less than the budget said we would by now.
+why: It is the measure finance reports every month. It is simple, but it mixes schedule and cost, so read it beside cost variance.
+f: Budget variance % = (actual cost to date - budget to date) / budget to date x 100
+fx: Budget to date = the time-phased budget up to the status date, which equals planned value in an earned value system
+v: ac | Actual cost to date | $ | 4,700,000
+v: b | Budget to date | $ | 4,800,000 | 1-
+x: (ac - b) / b * 100
+r: Spending is {r}% against the budget to date. Negative is underspent.
+ex: By month 8, $4.8 million was budgeted and $4.7 million has been spent.
+int: Here the project looks 2% underspent while cost variance shows it 9% over for the work done. Being behind schedule makes spending look low.
+q: Are we spending in line with the budget?
+rel: cost-variance | capex-budget-variance | budget-utilization
+mis: Reading underspend as good performance when work is behind | Comparing with the annual budget instead of the budget to date | Leaving out committed costs on a capital project
+
+## budget-utilization
+n: Budget Utilization
+aka: Percent of budget spent
+lib: pm.cost | pm.capex
+std: standard
+ref: doe-evms
+unit: %
+dp: 1
+dir: context
+def: Actual cost to date divided by budget at completion, expressed as a percentage.
+simple: How much of the whole budget is already spent.
+why: Compared with percent complete, it shows whether money is running out faster than the work.
+f: % budget spent = AC / BAC x 100
+v: ac | Actual cost to date | $ | 4,700,000
+v: bac | Budget at completion | $ | 12,000,000 | 1-
+x: ac / bac * 100
+r: {r}% of the total budget has been spent.
+ex: The project has spent $4.7 million of its $12.0 million budget.
+int: Here 39.2% of the budget is spent for 36% of the work. Spending ahead of progress points to an overrun.
+q: How much of the budget is gone?
+rel: actual-percent-complete | budget-variance | estimate-at-completion
+mis: Treating high utilization as progress | Comparing it with time elapsed instead of work done | Leaving out commitments that will be spent
+
+## cost-forecast-accuracy
+n: Cost Forecast Accuracy
+lib: pm.cost | pm.capex | pm.pmo
+unit: %
+dp: 1
+def: One minus the absolute difference between the final cost and the cost forecast at a set point, divided by the final cost, as a percentage.
+simple: How close our forecast of the final cost was to the real final cost.
+why: It shows whether forecasts made partway through can be used to plan funding and contingency.
+f: Accuracy = (1 - |final cost - forecast at the set point| / final cost) x 100
+fx: Set point = agreed stage, for example 50% complete or the final investment decision
+v: a | Final cost | $ | 13,100,000 | 1-
+v: f | Forecast at 50% complete | $ | 12,600,000
+x: (1 - abs(a - f) / a) * 100
+r: The forecast at 50% complete was {r}% accurate.
+ex: At 50% complete the project forecast $12.6 million; it finished at $13.1 million.
+int: Track the sign too. Forecasts that are always low point to optimism, not to bad luck.
+q: How good were our cost forecasts?
+rel: estimate-at-completion | schedule-forecast-accuracy | capital-forecast-accuracy
+mis: Comparing forecasts made at different stages | Averaging percentages across projects of different size | Using a forecast made days before close-out
+
+## estimate-at-completion
+n: Estimate at Completion
+ab: EAC
+lib: pm.cost | pm.capex | pm.program
+std: standard
+ref: doe-evms | gao-cost | pmi-evm
+unit: $
+def: The expected total cost of the project when it is finished: actual cost to date plus the forecast cost of the remaining work.
+simple: What we now expect the whole project to cost.
+why: It is the number funding decisions depend on. Earned value gives a quick, independent check on the bottom-up forecast.
+f: EAC = BAC / CPI (cumulative CPI method)
+fx: BAC = budget at completion | CPI = EV / AC | Other methods are shown in the steps: AC + (BAC - EV), which assumes the remaining work goes to budget, and AC + (BAC - EV) / (CPI x SPI), which assumes schedule pressure also affects cost
+st: cpi | Cost performance index | ev / ac |
+st: spi | Schedule performance index | ev / pv |
+st: eacb | EAC if remaining work goes to budget | ac + (bac - ev) | $
+st: eacc | EAC using CPI x SPI | ac + (bac - ev) / (cpi * spi) | $
+v: bac | Budget at completion | $ | 12,000,000
+v: ev | Earned value | $ | 4,320,000 | 0.01-
+v: ac | Actual cost | $ | 4,700,000 | 0.01-
+v: pv | Planned value | $ | 4,800,000 | 0.01-
+x: bac / cpi
+r: Using the cumulative CPI, the project is forecast to cost ${r} at completion. The steps show the range from the other two methods.
+ex: The project has a $12.0 million budget, $4.32 million earned, $4.7 million spent and $4.8 million planned at month 8.
+int: The three methods bracket the outcome: about $12.4 million if the remaining work goes to budget, $13.1 million at the current CPI and $14.0 million if schedule pressure adds cost. GAO notes the cumulative CPI method tends to give the lowest of the index-based forecasts.
+alt: GAO's Cost Estimating and Assessment Guide lists several efficiency factors, such as a 3-month or 6-month CPI, CPI x SPI and weighted CPI and SPI, and says what each assumes. A bottom-up re-estimate of the remaining work is the other main method. Use earned value forecasts to test the bottom-up number.
+q: What will the project cost when it is finished?
+rel: estimate-to-complete | variance-at-completion | to-complete-performance-index | cost-performance-index
+mis: Using one method without saying which | Assuming the remaining work will go to budget when CPI has been steady below 1.0 | Forecasting from CPI in the first 10 to 20% of a project, before it settles
+
+## estimate-to-complete
+n: Estimate to Complete
+ab: ETC
+aka: Cost to complete
+lib: pm.cost | pm.capex
+std: standard
+ref: doe-evms | pmi-evm
+unit: $
+def: The expected cost of the work still to do: estimate at completion minus actual cost to date.
+simple: How much more money the project needs to finish.
+why: It is the amount the sponsor still has to fund, and it can be checked against the remaining budget.
+f: ETC = EAC - AC; with the CPI method, ETC = (BAC - EV) / CPI
+st: cpi | Cost performance index | ev / ac |
+v: bac | Budget at completion | $ | 12,000,000
+v: ev | Earned value | $ | 4,320,000 | 0.01-
+v: ac | Actual cost | $ | 4,700,000 | 0.01-
+x: (bac - ev) / cpi
+r: Finishing the work is forecast to cost another ${r}.
+ex: The same project: $7.68 million of budgeted work remains, and the work so far has run at a CPI of 0.92.
+int: Compare it with the remaining budget (BAC - AC). Here $7.3 million of budget is left for work forecast at about $8.36 million.
+q: How much more will it cost to finish?
+rel: estimate-at-completion | to-complete-performance-index | variance-at-completion
+mis: Taking the remaining budget as the cost to complete | Leaving out known changes not yet approved | Not stating the method
+
+## variance-at-completion
+n: Variance at Completion
+ab: VAC
+lib: pm.cost | pm.capex | pm.program
+std: standard
+ref: doe-evms | pmi-evm
+unit: $
+def: Budget at completion minus estimate at completion: the overrun or underrun expected when the project finishes.
+simple: How much over or under budget we expect to finish.
+why: It shows the size of the funding gap or surplus while there is still time to act.
+f: VAC = BAC - EAC; with the CPI method, EAC = BAC / CPI
+st: cpi | Cost performance index | ev / ac |
+st: eac | Estimate at completion | bac / cpi | $
+v: bac | Budget at completion | $ | 12,000,000
+v: ev | Earned value | $ | 4,320,000 | 0.01-
+v: ac | Actual cost | $ | 4,700,000 | 0.01-
+x: bac - eac
+r: The project is forecast to finish ${r} against budget. Negative means an overrun.
+ex: The same project: $12.0 million budget and a forecast of about $13.06 million at the current CPI.
+int: State which EAC method you used, because VAC moves with it.
+q: How far over or under budget will we finish?
+rel: estimate-at-completion | cost-variance | capex-budget-variance
+mis: Reporting VAC without the EAC method | Treating a positive VAC early in a project as a saving | Ignoring contingency and management reserve in the comparison
+
+## to-complete-performance-index
+n: To-Complete Performance Index
+ab: TCPI
+lib: pm.cost | pm.capex
+std: standard
+ref: pmi-evm | doe-evms | gao-cost
+unit: ratio
+dp: 3
+def: The cost efficiency the remaining work must achieve to finish on a stated target: remaining work divided by remaining funds.
+simple: How efficient we would have to be from now on to finish on budget.
+why: It shows whether the budget is still realistic. A TCPI well above the CPI achieved so far means the target is unlikely.
+f: TCPI (to BAC) = (BAC - EV) / (BAC - AC)
+fx: (BAC - EV) = work remaining | (BAC - AC) = budget remaining | The DOE card gives the EAC-based form: (BAC - EV) / (EAC - AC)
+v: bac | Budget at completion | $ | 12,000,000
+v: ev | Earned value | $ | 4,320,000
+v: ac | Actual cost | $ | 4,700,000
+x: (bac - ev) / (bac - ac)
+r: The remaining work must be done at a CPI of {r} to finish on budget.
+ex: The same project: $7.68 million of work remains and $7.3 million of budget is left.
+int: Here the project must reach 1.05 after running at 0.92. Large gaps rarely close, so the budget or the EAC needs a decision.
+alt: The EAC-based TCPI, (BAC - EV) / (EAC - AC), shows the efficiency needed to meet the latest approved forecast instead of the original budget.
+q: How efficient must we be from now on to meet the budget?
+rel: cost-performance-index | estimate-at-completion | estimate-to-complete
+mis: Reading TCPI on its own without the CPI achieved so far | Using the BAC form after a new EAC has been approved | Ignoring that TCPI cannot be met once AC exceeds BAC
+
+## actual-cost
+n: Actual Cost
+ab: AC
+aka: Actual cost of work performed (ACWP)
+lib: pm.cost
+std: standard
+ref: pmi-evm | gao-cost
+unit: $
+dir: context
+def: The cost actually incurred and recorded for the work performed up to the status date, including accruals for work done but not yet invoiced.
+simple: What the work done so far has really cost.
+why: Earned value only works if actual cost matches the same work and the same period as the earned value.
+f: AC = costs recorded for the work performed + accruals for work done but not yet invoiced
+v: r | Costs recorded in the accounts for the work | $ | 4,380,000
+v: a | Accruals for work done, not yet invoiced | $ | 320,000
+x: r + a
+r: Actual cost to the status date is ${r}.
+ex: At month 8, $4.38 million is booked and $320,000 of contractor work is done but not yet invoiced.
+int: Without accruals, actual cost lags the work and the project looks cheaper than it is.
+q: What has the work done so far really cost?
+rel: earned-value | cost-variance | cost-performance-index
+mis: Leaving out accruals | Including costs for materials bought but not yet used, without the matching earned value | Recording costs against the wrong work package
+
+## planned-value
+n: Planned Value
+ab: PV
+aka: Budgeted cost of work scheduled (BCWS)
+lib: pm.cost | pm.schedule
+std: standard
+ref: pmi-evm | gao-cost
+unit: $
+dir: context
+def: The budget assigned to the work scheduled to be complete by the status date, from the time-phased performance measurement baseline.
+simple: The value of the work we planned to have done by now.
+why: It is the plan against which schedule performance is measured.
+f: PV = BAC x planned percent complete at the status date (or the sum of the budgets of work scheduled to date)
+v: bac | Budget at completion | $ | 12,000,000
+v: p | Planned percent complete at the status date | % | 40 | 0-100
+x: bac * p / 100
+r: Planned value at the status date is ${r}.
+ex: The baseline schedule says 40% of the $12.0 million project should be done by month 8.
+int: Planned value changes only through approved baseline changes. If it moves every month, the baseline is not under control.
+q: How much work should be done by now, in budget terms?
+rel: earned-value | schedule-variance | planned-percent-complete
+mis: Re-spreading the plan each month to match progress | Using a straight line over time instead of the scheduled work | Including management reserve
+
+## earned-value
+n: Earned Value
+ab: EV
+aka: Budgeted cost of work performed (BCWP)
+lib: pm.cost | pm.schedule
+std: standard
+ref: pmi-evm | gao-cost | doe-evms
+unit: $
+dir: context
+def: The budget of the work actually completed by the status date, credited by rules agreed for each work package.
+simple: The value, in budget terms, of the work we have actually done.
+why: It is the common measure that lets schedule and cost performance be compared on the same basis.
+f: EV = BAC x actual percent complete (or the sum of the budgets of work completed)
+fx: Crediting rules, such as 0/100 for short tasks, 50/50 or weighted milestones, are set for each work package before work starts
+v: bac | Budget at completion | $ | 12,000,000
+v: p | Actual percent complete by the crediting rules | % | 36 | 0-100
+x: bac * p / 100
+r: Earned value at the status date is ${r}.
+ex: By the agreed rules, 36% of the $12.0 million project is complete at month 8.
+int: Earned value is only as good as its crediting rules. Objective rules, such as milestones that can be checked, are harder to overstate.
+q: How much work have we really done, in budget terms?
+rel: planned-value | actual-cost | schedule-variance | cost-variance
+mis: Crediting progress from hours spent | Changing crediting rules mid-project | Taking credit for material on site that is not installed
+
+## budget-at-completion
+n: Budget at Completion
+ab: BAC
+lib: pm.cost | pm.capex
+std: standard
+ref: pmi-evm | gao-cost
+unit: $
+dir: context
+def: The total of all budgets in the performance measurement baseline for the project, excluding management reserve.
+simple: The approved budget for all the planned work.
+why: Every earned value measure is set against it.
+f: BAC = sum of control account budgets + undistributed budget
+fx: Management reserve is held outside BAC; contingency allocated to work becomes part of BAC through change control
+v: c | Sum of control account budgets | $ | 11,600,000
+v: u | Undistributed budget | $ | 400,000
+x: c + u
+r: Budget at completion is ${r}.
+ex: A project's control accounts total $11.6 million, with $400,000 of approved scope not yet assigned to a control account.
+int: Report BAC with total project budget (BAC plus management reserve) so the sponsor sees what is held back.
+q: What is the approved budget for the planned work?
+rel: estimate-at-completion | variance-at-completion | to-complete-performance-index
+mis: Including management reserve in BAC | Changing BAC without approved change control | Using different BACs in finance and project reports

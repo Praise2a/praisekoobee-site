@@ -15,10 +15,13 @@ import os, re, sys, json, ast, math, html, glob, datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from taxonomy import *  # noqa
+LIBAREAS = {'%s.%s' % (L[0], a[0]) for L in LIBS for a in L[3]}
+LIBROOTS = {L[0] for L in LIBS}
+EXTRA = {}
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
 OUT = os.path.join(ROOT, 'library', 'industry-metrics')
-LISTF = {'aka', 'cat', 'sq', 'freq', 'dept', 'src', 'ind', 'fx', 'bad', 'act', 'mis', 'rel', 'ref', 'bm', 'req', 'k', 'diff', 'sim', 'gl'}
+LISTF = {'lib', 'who', 'aka', 'cat', 'sq', 'freq', 'dept', 'src', 'ind', 'fx', 'bad', 'act', 'mis', 'rel', 'ref', 'bm', 'req', 'k', 'diff', 'sim', 'gl'}
 ERR = []
 
 
@@ -48,7 +51,7 @@ def parse(path):
         k, _, v = line.partition(':')
         k = k.strip(); v = v.strip()
         f = cur[1]
-        if k in ('v', 'st', 'cmp', 'row'):
+        if k in ('v', 'st', 'cmp', 'row', 'p', 'li', 'tile'):
             f.setdefault(k, []).append([x.strip() for x in v.split('|')])
         elif k in f and k not in defaults:
             err('%s:%d key %s given twice in %s' % (path, ln, k, cur[0]))
@@ -125,6 +128,9 @@ def load():
     rels = parse(os.path.join(C, '03-connections.txt'))
     cmps = parse(os.path.join(C, '04-comparisons.txt'))
     steel = parse(os.path.join(C, '05-steel-areas.txt'))
+    global EXTRA
+    EXTRA = {n: (parse(os.path.join(C, f)) if os.path.isfile(os.path.join(C, f)) else []) for n, f in
+             (('links', '06-links.txt'), ('guides', '07-guides.txt'), ('dash', '08-dashboards.txt'), ('scen', '09-scenarios.txt'))}
     return fams, refs, bms, kpis, rels, cmps, steel
 
 
@@ -157,6 +163,19 @@ def build():
                     if k not in f and k in fams[fam]:
                         f[k] = fams[fam][k]; f.setdefault('_inh', []).append(k)
         K[bid] = f
+    # overlay: tags that join existing records to the specialist libraries without copying them
+    for oid, o in EXTRA['links']:
+        if oid not in K: err('links: unknown KPI %s' % oid); continue
+        f = K[oid]
+        for k, v in o.items():
+            if k.startswith('_'): continue
+            if k.endswith('+'):
+                base = k[:-1]; add = [x.strip() for x in v.split('|') if x.strip()] if isinstance(v, str) else v
+                f[base] = (f.get(base) or []) + [x for x in add if x not in (f.get(base) or [])]
+            elif k == 'lib':
+                f['lib'] = (f.get('lib') or []) + [x for x in v if x not in (f.get('lib') or [])]
+            else:
+                f[k] = v
     # names must be unique too (no two records for one metric under different ids)
     seen = {}
     for bid, f in K.items():
@@ -242,6 +261,10 @@ def build():
             if not f.get('wex'): err('%s: no worked example (wex:) for a KPI without a calculator' % bid)
             if not f.get('req'): err('%s: no required data (req:) for a KPI without a calculator' % bid)
         if f.get('gl') and not isinstance(f['gl'], list): f['gl'] = [f['gl']]
+        for l in f.get('lib', []) or []:
+            if l not in LIBAREAS: err('%s: unknown library area %s' % (bid, l))
+        if f.get('lib') and f.get('std') not in STD: err('%s: library records need std: standard, common or org' % bid)
+        if f.get('std') == 'standard' and not f.get('ref'): err('%s: a standard formula needs a reference' % bid)
         for g in f.get('gl', []) or []:
             if GLN and g not in GLN: err('%s: glossary term %s does not exist' % (bid, g))
         if f.get('learn'):
@@ -272,7 +295,9 @@ def build():
             if not f.get(need): err('comparison %s: missing %s' % (cid, need))
         for k in f.get('k', []):
             if not f.get('use.' + k): err('comparison %s: missing use.%s' % (cid, k))
-        comps.append(dict(id=cid, n=f['n'], k=f['k'], purpose=f['purpose'], diff=f['diff'], sim=f['sim'], ex=f['ex'],
+        for l in f.get('lib', []):
+            if l not in LIBAREAS and l not in LIBROOTS: err('comparison %s: unknown library %s' % (cid, l))
+        comps.append(dict(id=cid, n=f['n'], k=f['k'], purpose=f['purpose'], diff=f['diff'], sim=f['sim'], ex=f['ex'], lib=f.get('lib', []),
                           use={k: f.get('use.' + k, '') for k in f.get('k', [])}))
     # steel areas
     areas = []
@@ -284,6 +309,7 @@ def build():
         for need in ('n', 'route', 'why', 'k'):
             if not f.get(need): err('steel area %s: missing %s' % (aid, need))
         areas.append(dict(id=aid, n=f['n'], route=f['route'], why=f['why'], k=f['k'], note=f.get('note', '')))
+    extras(K)
     # references and benchmarks
     R = {}
     for rid, f in refs.items():
@@ -307,7 +333,7 @@ def build():
 def record_json(bid, f):
     o = {'id': bid}
     keep = ['n', 'ab', 'aka', 'def', 'simple', 'why', 'cat', 'sq', 'type', 'dir', 'unit', 'freq', 'owner', 'dept', 'src', 'viz', 'ind',
-            'f', 'fx', 'x', 'r', 'ex', 'int', 'learn', 'bad', 'act', 'mis', 'rel', 'alt', 'q', 'ref', 'bm', 'nocalc', 'wex', 'req', 'dp', 'gl', 'ctx', 'var']
+            'f', 'fx', 'x', 'r', 'ex', 'int', 'learn', 'bad', 'act', 'mis', 'rel', 'alt', 'q', 'ref', 'bm', 'nocalc', 'wex', 'req', 'dp', 'gl', 'ctx', 'var', 'lib', 'std']
     for k in keep:
         if f.get(k) not in (None, '', []): o[k] = f[k]
     if f.get('v'): o['v'] = [dict(id=r[0], l=r[1], u=r[2], e=r[3], rg=(r[4] if len(r) > 4 else '0-')) for r in f['v']]
@@ -373,6 +399,55 @@ def page(K, R):
 
 
 # ------------------------------------------------------------------ report
+def _txt(rows):
+    return [' | '.join(r) for r in (rows or [])]
+
+
+XOUT = {}
+
+
+def extras(K):
+    """Guides, dashboards and scenarios for the specialist libraries."""
+    okl = LIBAREAS | LIBROOTS
+    G = []
+    for gid, f in EXTRA['guides']:
+        for need in ('n', 'lib'):
+            if not f.get(need): err('guide %s: missing %s' % (gid, need))
+        for l in f.get('lib', []):
+            if l not in okl: err('guide %s: unknown library %s' % (gid, l))
+        for k in f.get('k', []):
+            if k not in K: err('guide %s: unknown KPI %s' % (gid, k))
+        if not (f.get('p') or f.get('li') or f.get('row')): err('guide %s: no text' % gid)
+        for t in _txt(f.get('p')) + _txt(f.get('li')):
+            if '\u2014' in t: err('guide %s: em dash' % gid)
+        G.append(dict(id=gid, n=f.get('n', ''), lib=f.get('lib', []), p=_txt(f.get('p')), li=_txt(f.get('li')),
+                      row=f.get('row', []), k=f.get('k', []), note=f.get('note', '')))
+    DB = []
+    kinds = {'kpi': 6, 'funnel': 3, 'bars': 4, 'heat': 4, 'gates': 3, 'progress': 4, 'trend': 4}
+    for did, f in EXTRA['dash']:
+        for need in ('n', 'lib', 'purpose', 'tile'):
+            if not f.get(need): err('dashboard %s: missing %s' % (did, need))
+        for l in f.get('lib', []):
+            if l not in okl: err('dashboard %s: unknown library %s' % (did, l))
+        for t in f.get('tile', []):
+            if t[0] not in kinds: err('dashboard %s: unknown tile kind %s' % (did, t[0])); continue
+            if len(t) < kinds[t[0]]: err('dashboard %s: tile %s needs %d cells' % (did, t[1] if len(t) > 1 else t[0], kinds[t[0]]))
+            if t[0] in ('kpi', 'trend') and t[1] not in K: err('dashboard %s: unknown KPI %s' % (did, t[1]))
+        DB.append(dict(id=did, n=f.get('n', ''), lib=f.get('lib', []), purpose=f.get('purpose', ''), tile=f.get('tile', []), note=f.get('note', '')))
+    SC = []
+    for sid, f in EXTRA['scen']:
+        if isinstance(f.get('ind'), list): f['ind'] = f['ind'][0] if f['ind'] else ''
+        for need in ('n', 'lib', 'ind', 'obj', 'k'):
+            if not f.get(need): err('scenario %s: missing %s' % (sid, need))
+        for l in f.get('lib', []):
+            if l not in okl: err('scenario %s: unknown library %s' % (sid, l))
+        if f.get('ind') not in IND: err('scenario %s: unknown industry %s' % (sid, f.get('ind')))
+        for k in f.get('k', []):
+            if k not in K: err('scenario %s: unknown KPI %s' % (sid, k))
+        SC.append({x: f.get(x, '') for x in ('n', 'lib', 'ind', 'obj', 'who', 'k', 'freq', 'data', 'out', 'sus', 'note')} | {'id': sid})
+    XOUT.update(guides=G, dash=DB, scen=SC)
+
+
 def glossary_names():
     """Term names from the Glossary's own index, so links read as the Glossary names them."""
     p = os.path.join(ROOT, 'library', 'glossary', 'ld', 'ld-index.js')
@@ -403,6 +478,12 @@ def report(K, R, B, edges, comps, areas, calc_n):
     d = dict(total=len(K), calc=calc_n, nocalc=len(K) - calc_n, bm=with_bm, bmrows=len(B), ref=with_ref, refs=len(R), edges=len(edges),
              comps=len(comps), areas=len(areas), uni=uni, by_ind=by_ind, by_cat=by_cat, by_sq=by_sq, inh=inh, app=with_app, gl=gl,
              flagged=flagged, alt=len(org), built=datetime.date.today().isoformat())
+    by_lib = {}
+    for L in LIBS:
+        by_lib[L[0]] = dict(n=sum(1 for f in K.values() if any(x.startswith(L[0] + '.') for x in f.get('lib', []) or [])),
+                            areas={a[0]: sum(1 for f in K.values() if L[0] + '.' + a[0] in (f.get('lib') or [])) for a in L[3]},
+                            org=sum(1 for f in K.values() if f.get('std') == 'org' and any(x.startswith(L[0] + '.') for x in f.get('lib') or [])))
+    d['by_lib'] = by_lib
     L = ['# Industry Metrics: completeness report', '', 'Generated by kpi-src/build.py on %s. Counts are of records that exist in kpi-src/content.' % d['built'], '',
          '| Measure | Count |', '|---|---|',
          '| Unique KPI records | %d |' % d['total'], '| KPIs with a working calculator | %d |' % calc_n,
@@ -417,6 +498,7 @@ def report(K, R, B, edges, comps, areas, calc_n):
          '| KPI connections | %d |' % len(edges), '| Comparisons | %d |' % len(comps), '| Steel process areas | %d |' % len(areas), '',
          '## KPIs by industry', '', 'Industry-tagged records only. The %d universal records apply to every industry as well and are not counted here.' % uni, '',
          '| Industry | KPIs |', '|---|---|'] + ['| %s | %d |' % (IND[i], n) for i, n in by_ind.items()] + [
+         '', '## Specialist libraries', '', '| Library or area | KPIs |', '|---|---|'] + sum([['| **%s** | %d (%d organization-defined) |' % (L[1], by_lib[L[0]]['n'], by_lib[L[0]]['org'])] + ['| %s | %d |' % (a[1], by_lib[L[0]]['areas'][a[0]]) for a in L[3]] for L in LIBS], []) + [
          '', '## KPIs by category', '', '| Category | KPIs |', '|---|---|'] + ['| %s. %s | %d |' % (CAT[c][1], CAT[c][2], n) for c, n in by_cat.items()] + [
          '', '## KPIs by SQCDME dimension', '', '| Dimension | KPIs |', '|---|---|'] + ['| %s | %d |' % (SQ[s], n) for s, n in by_sq.items()] + [
          '', '## Entries that need further validation', '']
@@ -435,7 +517,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'km'), exist_ok=True)
     data = dict(ind=INDUSTRIES, cat=CATEGORIES, sq=SQCDME, dep=DEPARTMENTS, src=SOURCES, viz=VIZ, types=TYPES, dirs=DIRS, routes=ROUTES,
                 k=[record_json(b, f) for b, f in sorted(K.items(), key=lambda x: x[1]['n'].lower())], refs=R, bm=B, edges=edges,
-                comps=comps, steel=areas, report=rep, gln=glossary_names())
+                comps=comps, steel=areas, report=rep, gln=glossary_names(), libs=[[L[0], L[1], L[2], [list(a) for a in L[3]]] for L in LIBS], std=STD, **XOUT)
     js = 'window.KM=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\n'
     open(os.path.join(OUT, 'km', 'km-data.js'), 'w', encoding='utf-8').write(js)
     for fn in ('km.js', 'km.css'):

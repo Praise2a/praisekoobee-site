@@ -657,3 +657,107 @@ note: On fixed-fee work, budget overruns come straight out of margin.
 kind: cause
 sign: -
 note: A thin pipeline often shows up a few weeks later as people without a project.
+
+// ---- project management
+## earned-value > schedule-performance-index
+kind: math
+sign: +
+note: SPI is earned value divided by planned value.
+## earned-value > cost-performance-index
+kind: math
+sign: +
+note: CPI is earned value divided by actual cost.
+## actual-cost > cost-performance-index
+kind: math
+sign: -
+note: More cost for the same earned value lowers CPI.
+## cost-performance-index > estimate-at-completion
+kind: math
+sign: -
+note: With EAC = BAC / CPI, a lower CPI raises the forecast.
+## scope-creep-percent > cost-variance
+kind: corr
+sign: -
+note: Unapproved work adds cost without adding to the budget, so cost variance worsens.
+## scope-change-rate > schedule-slippage
+kind: corr
+sign: +
+note: Projects with many approved changes usually finish later than first planned.
+## resource-availability > critical-path-delay
+kind: cause
+sign: -
+note: Short staffing on critical activities is a likely cause of delay; check which activities were short.
+## risk-exposure > contingency-utilization
+kind: corr
+sign: +
+note: Risks that occur draw on contingency.
+## project-rework-rate > commissioning-completion
+kind: cause
+sign: -
+note: Late rework takes time and people from commissioning.
+## critical-readiness-gaps > startup-readiness
+kind: math
+sign: -
+note: The start-up decision waits on every open critical item.
+## operational-readiness-index > benefits-realization-rate
+kind: cause
+sign: +
+note: A poor start-up usually delays the benefits; test it on your own projects.
+## portfolio-capacity-utilization > delivery-predictability
+kind: corr
+sign: -
+note: Portfolios that approve more work than their capacity tend to deliver fewer projects on time.
+
+// ---- change management
+## training-completion-rate > change-proficiency-rate
+kind: corr
+sign: +
+note: Training makes proficiency possible; practice and coaching make it happen.
+## change-proficiency-rate > change-adoption-rate
+kind: corr
+sign: +
+note: People who can do the new work are more likely to use it.
+## change-adoption-rate > standard-work-adherence
+kind: corr
+sign: +
+note: Adopted processes are followed more consistently.
+## change-adoption-rate > benefits-realization-rate
+kind: cause
+sign: +
+note: Benefits in a business case usually assume an adoption level; low adoption is a likely cause of a shortfall.
+## sustained-adoption-rate > benefits-sustainability-rate
+kind: corr
+sign: +
+note: Benefits fade when people go back to the old way.
+## change-saturation-index > change-adoption-rate
+kind: corr
+sign: -
+note: Groups carrying more change than they can absorb adopt each change more slowly.
+## adoption-barrier-frequency > change-adoption-rate
+kind: cause
+sign: -
+note: Practical barriers such as devices and access are a common cause of slow adoption.
+## sponsor-action-completion > concern-resolution-rate
+kind: cause
+sign: +
+note: Some concerns can only be settled by the sponsor.
+## moc-risk-assessment-compliance > moc-authorization-compliance
+kind: corr
+sign: +
+note: In most workflows, authorization waits on a completed risk assessment.
+## moc-authorization-compliance > moc-psv-completion
+kind: corr
+sign: +
+note: Changes that are properly authorized are more likely to reach a proper pre-startup check.
+## moc-psv-completion > moc-post-implementation-verification
+kind: corr
+sign: +
+note: Sites that verify before start-up usually also review after a period of operation.
+## moc-post-implementation-verification > moc-effectiveness-rate
+kind: math
+sign: +
+note: Effectiveness can only be measured on MOCs that have been checked after implementation.
+## unauthorized-change-rate > moc-effectiveness-rate
+kind: corr
+sign: -
+note: Changes made outside MOC skip the reviews that make changes safe.

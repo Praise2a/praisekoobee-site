@@ -1,0 +1,299 @@
+// Short explainers for the specialist libraries. They hold the distinctions the metrics depend on.
+// p: paragraph | li: list item ("Name: text") | row: table row (first cell is the row heading) | k: metrics to link
+
+## pm-standard-vs-org
+n: Standard formulas and organization-defined measures
+lib: pm | cm
+p: Each record in these libraries says how settled its formula is. Earned value measures such as SPI, CPI, EAC and TCPI follow formulas published by PMI, the US Government Accountability Office and the US Department of Energy, and every organization calculates them the same way.
+p: Many other measures are common practice: widely used, with a formula most people would recognize, but no single published standard. Composite scores such as a portfolio health index, an operational readiness index or a change readiness index are organization-defined. Your organization chooses the parts, the weights and the thresholds, so the result can only be compared with itself over time.
+li: Standard formula: the record cites the published source under References.
+li: Common practice: use the formula as shown and write down any change you make.
+li: Organization-defined: publish the method beside the number, and keep it stable between reports.
+
+## pm-progress-terms
+n: Activity, milestone, deliverable, progress and readiness
+lib: pm.schedule | pm.readiness
+p: These five words are often used as if they meant the same thing. They measure different things, and a project can look good on one while failing on another.
+row: Activity completion | Tasks in the schedule finished. Says the work was done, not that it produced what was needed.
+row: Milestone completion | Points in the plan reached, such as design frozen or equipment set. Shows the project passed a step.
+row: Deliverable acceptance | Outputs accepted by the person who receives them. Shows the work met its requirements.
+row: Project progress | Earned value or physical percent complete. Shows how much of the planned work, by value, is done.
+row: Project readiness | Whether the people, processes and asset are ready to use the result. Can lag well behind progress.
+k: actual-percent-complete | milestone-on-time-rate | deliverable-acceptance-rate | earned-value | operational-readiness-index
+
+## pm-evm-basics
+n: Earned value in one page
+lib: pm.cost | pm.schedule
+p: Earned value management compares three amounts at the same status date: the value of the work planned (PV), the value of the work done (EV) and the actual cost of that work (AC). Every other earned value measure comes from these three and the budget at completion (BAC).
+li: Schedule variance: SV = EV - PV. Negative means behind schedule, in money terms.
+li: Cost variance: CV = EV - AC. Negative means the work done cost more than its budget.
+li: SPI and CPI: EV / PV and EV / AC. Below 1.0 means behind schedule or over cost.
+li: Estimate at completion: several formulas, each based on a different assumption about the rest of the work.
+li: TCPI: the cost efficiency needed on the remaining work to finish on budget.
+p: SPI drifts back toward 1.0 as a late project nears its end, because all the planned value is eventually earned. Use it with the critical path, not instead of it.
+k: planned-value | earned-value | actual-cost | budget-at-completion | schedule-performance-index | cost-performance-index | estimate-at-completion | to-complete-performance-index
+note: Sources: PMI, The Standard for Earned Value Management; US GAO Cost Estimating and Assessment Guide; US DOE EVMS Gold Card.
+
+## pm-eac-methods
+n: Which estimate at completion to use
+lib: pm.cost | pm.capex
+p: Each EAC formula assumes something different about how the rest of the work will go. Pick the one whose assumption you can defend, and say which you used.
+row: EAC = AC + (BAC - EV) | Remaining work will cost what was budgeted. Use only when the cause of past overruns has gone.
+row: EAC = BAC / CPI | Remaining work will cost what work has cost so far. The most common forecast once a project is 15 to 20% complete.
+row: EAC = AC + (BAC - EV) / (CPI x SPI) | Schedule pressure will also raise cost, for example through overtime or crashing. Usually the highest of the three.
+row: EAC = AC + new bottom-up estimate | A fresh estimate of what is left. Most effort, and best when the project has changed a lot.
+p: In the dictionary's example project (BAC $12.0 million, EV $4.32 million, AC $4.7 million, SPI 0.90, CPI 0.92), the three formulas give about $12.4 million, $13.1 million and $14.0 million.
+k: estimate-at-completion | estimate-to-complete | variance-at-completion | to-complete-performance-index
+
+## pm-scope-change
+n: Approved scope change and scope creep
+lib: pm.scope | pm.governance
+p: An approved scope change went through change control: someone assessed its effect on cost, schedule and risk, and the right person approved it before the work started. The baseline moves with it. Scope creep is work added without that decision, often in small pieces, so the baseline stays where it was while the work grows.
+li: Approved change: recorded, assessed, approved, and reflected in the budget and schedule.
+li: Scope creep: added through informal requests, design drift or gold-plating, with no change to the baseline.
+li: Unauthorized change: in a plant, a change to equipment, process or procedure made without MOC. This is a safety matter, not only a cost one.
+k: scope-change-rate | scope-creep-percent | change-approval-rate | unauthorized-change-rate | requirements-stability-index
+
+## pm-risk-terms
+n: Risk, issue, assumption, dependency and constraint
+lib: pm.risk | pm.governance
+row: Risk | Something that may happen and would affect the project. Has a probability and an impact. Managed with a response plan.
+row: Issue | Something that has happened and needs action now. A risk that occurs becomes an issue.
+row: Assumption | Something taken as true for planning without proof, such as equipment delivery in 16 weeks. Check it; a wrong assumption becomes a risk.
+row: Dependency | Work that relies on something outside the project's control, such as another project's tie-in or a supplier's delivery.
+row: Constraint | A fixed limit the project must work within, such as a shutdown window, a budget cap or a permit condition.
+k: identified-risks | risk-exposure | residual-risk-exposure | dependency-delivery-rate
+
+## pm-aggregation
+n: Project KPIs and portfolio KPIs: how to add them up
+lib: pm.portfolio | pm.program | pm.pmo
+p: A project KPI describes one project. A portfolio KPI describes many projects together and should answer a portfolio question, such as where the money is at risk or whether the portfolio as a whole will deliver its benefits.
+p: Do not average project percentages to get a portfolio figure. A simple average gives a $300,000 project the same say as a $20 million one. Add the underlying amounts first, then calculate the ratio.
+li: Portfolio SPI: sum of EV divided by sum of PV, not the average of project SPIs.
+li: Portfolio cost variance: sum of forecast final costs against sum of budgets.
+li: Portfolio ROI: total gain minus total cost, divided by total cost.
+li: Portfolio NPV: NPVs can be added directly, at a common discount rate.
+li: Counts such as projects on time: report the count and the share, and say whether cancelled projects are included.
+li: Composite scores: weight by budget or by an agreed measure of size, and show the parts.
+p: Several portfolio records in the dictionary show the simple average beside the correct figure, so you can see how far apart they can be.
+k: portfolio-schedule-performance | portfolio-budget-variance | portfolio-roi | portfolio-npv | portfolio-health-index
+
+## pm-benefit-types
+n: Forecast, actual and verified savings, cost avoidance, cash, productivity and capacity
+lib: pm.benefits | cm.benefits | pm.capex
+p: Projects and changes report several kinds of benefit. They are not interchangeable, and only some of them reach the profit and loss statement.
+row: Forecast savings | What the business case expects. A plan, not a result.
+row: Actual savings | Measured reduction in cost against an agreed baseline, before finance has checked it.
+row: Verified savings | Actual savings that finance has confirmed, with volume, price and other effects removed.
+row: Cost avoidance | A cost that would have risen and did not, such as a price increase avoided. Real, but it does not lower today's spending.
+row: Cash savings | Verified savings that reduce cash spent, such as lower fuel bills. The only kind that changes cash flow directly.
+row: Productivity improvement | More output per hour or per person. Becomes savings only if hours, overtime or contractors are actually reduced.
+row: Capacity improvement | More possible output. Becomes revenue only if the extra output is sold.
+p: Report each kind separately. A changeover reduction that frees 400 hours a year is a productivity improvement; it is cash only if those hours are no longer paid for or are used to make product that is sold.
+k: cost-savings-realization | cost-avoidance | benefits-realization-rate | benefit-verification-compliance | change-performance-improvement
+
+## pm-finance-validation
+n: How finance validates a benefit
+lib: pm.benefits | cm.benefits
+li: Agree the method first: before execution, agree with finance which account the benefit shows in, the baseline period and how it will be measured.
+li: Fix the baseline: use a representative period, and adjust for known one-off events.
+li: Remove other effects: separate volume, price, mix and exchange-rate changes from the effect of the project.
+li: Check the evidence: invoices, meter readings, payroll or production records, not the project team's estimate.
+li: Name the owner: a person in the business who accepts the target and will report it after the project closes.
+li: Check it lasts: re-measure at 6 and 12 months; benefits that fade are reported as they fade.
+k: benefit-verification-compliance | benefit-owner-accountability | benefits-sustainability-rate | cost-savings-realization
+
+## pm-completion-stages
+n: Construction complete is not operationally ready
+lib: pm.readiness | pm.capex
+p: Capital projects pass several separate completion points. Each one means something different, and the project being finished does not mean the plant is ready to run.
+row: Construction complete | Installation work is finished. Punch items may remain.
+row: Mechanical complete | Equipment is installed, tested without process materials and ready for commissioning.
+row: Commissioning complete | Systems have been run and shown to work as designed, alone and together.
+row: Operationally ready | People are trained, procedures, spares, maintenance plans and permits are in place, and every critical readiness item is closed.
+row: Handover accepted | Operations has formally taken responsibility for the asset.
+row: Benefits realized | The asset is producing the result the business case promised, verified after a period of operation.
+p: Example: a new continuous annealing line reaches mechanical completion on schedule, but operators finish practical assessments three weeks later and the spare rolls are still on order. The project is on time; the line is not ready.
+p: Never let a high average readiness score hide an open critical item. Show critical gates separately, and decide on them.
+k: commissioning-completion | operational-readiness-index | critical-readiness-gaps | startup-readiness | handover-readiness | benefits-realization-rate
+
+## pm-delivery-methods
+n: Traditional, agile and hybrid delivery
+lib: pm.agile | pm.pmo
+row: Traditional (plan-driven) | Scope, schedule and cost are planned up front and changed through change control. Suits work where the end result can be specified early and late changes are costly, such as a furnace rebuild.
+row: Agile | Work is delivered in short cycles, with scope adjusted each cycle based on feedback. Suits work where needs are uncertain and small releases are useful, such as a maintenance app.
+row: Hybrid | A plan-driven frame with agile delivery inside parts of it. Common in industry: the mill automation hardware is plan-driven and the level-2 software is built in sprints.
+p: Agile measures such as velocity are for the team's own planning. Do not compare them between teams or use them as targets; doing so changes the estimates, not the delivery.
+k: sprint-velocity | sprint-burnup | work-item-cycle-time | throughput | predictability | schedule-performance-index
+
+## pm-cumulative-flow
+n: Reading a cumulative flow diagram
+lib: pm.agile
+p: A cumulative flow diagram stacks the number of work items in each state, such as to do, in progress and done, for each day. It is a chart rather than a single metric.
+li: Widening middle band: work in progress is growing; finishing is not keeping up with starting.
+li: Flat top of the done band: nothing is being finished.
+li: Horizontal distance across a band: roughly the time items spend in that state.
+li: Steps in the to-do band: scope was added.
+k: wip | work-item-cycle-time | throughput | blocked-work-percentage
+
+## pm-relationships
+n: How project measures affect each other
+lib: pm | cm
+p: Some links between measures are arithmetic: CPI is EV divided by AC, so if AC rises with EV unchanged, CPI falls. Others are correlations seen in practice, such as projects with many scope changes tending to overrun. Some may be causes worth testing, such as low resource availability delaying the critical path. Only the first kind is certain.
+li: Scope changes and cost: more approved change usually raises cost; uncontrolled change raises it without the budget moving.
+li: Resource availability and schedule: short-staffed critical activities move the finish date.
+li: Risk exposure and contingency: exposure higher than contingency is a forecast overrun.
+li: Project quality and readiness: rework late in a project eats into commissioning and readiness time.
+li: Readiness and benefits: a poor start-up delays the benefits, often by months.
+p: The connections on each metric page say which kind each link is.
+k: schedule-performance-index | cost-performance-index | scope-change-rate | resource-availability | risk-exposure | project-rework-rate | operational-readiness-index | benefits-realization-rate
+
+## cm-two-disciplines
+n: Organizational change and Management of Change are different
+lib: cm
+p: Organizational change management (OCM) helps people move to a new way of working. It measures readiness, awareness, adoption, proficiency and whether the change lasts. Management of Change (MOC) is a control process in industrial plants: it makes sure changes to equipment, materials, process conditions, procedures and organization are reviewed for hazards and authorized before they are made.
+row: Organizational change management | Question: are people ready, using the new way and keeping it? Typical owner: change manager. Risk if it fails: the change is not adopted and benefits do not arrive.
+row: Management of Change | Question: was the change reviewed, approved, built as approved and verified safe? Typical owner: process safety or MOC coordinator. Risk if it fails: a safeguard is lost and someone can be hurt.
+p: They meet in practice. A new interlock needs an MOC to be installed safely, and the operators who work with it need training and understanding to use it well. A completed MOC form does not show that operators have adopted the new procedure, and a well-adopted new way of working can still remove a safeguard if nobody raised an MOC.
+
+## cm-readiness-adoption
+n: Readiness is not adoption
+lib: cm.readiness | cm.adoption
+p: Readiness is measured before go-live and asks whether people and the organization are prepared. Adoption is measured after go-live and asks whether people are actually working the new way. A team can be fully ready and still not adopt, for example because the new system is slower than the old paper form for one common job.
+k: change-readiness-index | employee-readiness-score | change-adoption-rate | process-adoption-rate
+
+## cm-adoption-stages
+n: From awareness to sustainment
+lib: cm.awareness | cm.adoption | cm.proficiency | cm.sustain
+row: Awareness | People know the change is coming and when. Measured by awareness checks.
+row: Understanding | People can say why, what, when, how it affects them and what they must do. Measured by the five-question check.
+row: Willingness | People intend to make the change. Measured by readiness and sentiment questions.
+row: Adoption | People are doing the work the new way. Measured from system records or observation.
+row: Proficiency | People do it correctly and without help. Measured by practical assessment on the job.
+row: Sustainment | People are still doing it months later. Measured at 6 and 12 month checks.
+p: Example: a steel plant moves maintenance work orders from paper to a digital system for 240 staff. 228 complete training, 176 use the system each week, 1,640 of 1,980 work orders go through the new process, 1,392 are entered correctly first time, and 188 people are still working the new way six months later. Each figure answers a different question.
+k: change-awareness-rate | change-understanding-rate | employee-readiness-score | change-adoption-rate | change-proficiency-rate | sustained-adoption-rate
+note: The stages loosely follow the sequence used in widely taught change models such as Prosci ADKAR. The measures here are generic and do not reproduce any proprietary assessment.
+
+## cm-five-questions
+n: Checking that people understand the change
+lib: cm.awareness | cm.communication
+p: Ask a short sample of affected people, in person or in a two-minute check, to answer five questions in their own words. Count only answers that would let them act correctly.
+li: Why: why is this change happening?
+li: What: what is changing?
+li: When: when does it reach you?
+li: How: how does it change your work?
+li: Action: what do you need to do, and by when?
+p: Report the weakest question. It tells the change team which part of the message is not landing.
+k: change-understanding-rate | message-recall-rate | communication-effectiveness-score
+
+## cm-messages-sent
+n: Why messages sent is not communication effectiveness
+lib: cm.communication
+p: Counting emails, posters and briefings shows activity. It does not show that the right people received the message, understood it or acted on it. On a shop floor, many people do not read company email, posters blend in after a week, and a briefing at day-shift start misses nights.
+li: Reach: did it get to the people it was for?
+li: Understanding: can they say what it means for them?
+li: Action: did they do what it asked, such as book training?
+li: Feedback: did questions come back, and were they answered?
+k: communication-reach-rate | change-understanding-rate | communication-effectiveness-score | communication-channel-effectiveness
+
+## cm-training-ladder
+n: From training attendance to independent proficiency
+lib: cm.training | cm.proficiency
+row: Training attendance | The person was in the room or logged in.
+row: Training completion | They finished all the modules.
+row: Knowledge acquisition | They passed a test of what they learned.
+row: Demonstrated competency | They performed the task correctly while being assessed.
+row: Independent proficiency | They do the task correctly, on the job, without help.
+p: Training completion does not equal adoption. In the work-order example, 95% completed training, but only 66% were independently proficient and 71% were working the new way six weeks later. The gap is normal and points to practice, coaching and fixing barriers, not more classroom time.
+k: training-attendance-rate | training-completion-rate | training-pass-rate | competency-assessment-score | change-proficiency-rate | training-transfer-rate
+
+## cm-concerns
+n: Concerns are information, not resistance
+lib: cm.concerns
+p: Do not label every concern as resistance. Many concerns are correct and useful: a technician who says the new screen has no field for an isolation number has found a safety gap. Others are about workload during go-live, or a step that is genuinely harder than the old way.
+li: Safety concerns: go to the project team at once and are answered before go-live.
+li: Operational concerns: may need a design change or a workaround.
+li: Workload concerns: may need backfill, overtime or a different rollout date.
+li: Usability concerns: usually point to a fix in the system or the procedure.
+li: Unwillingness to change: real, but rarer than it looks. Find out what is behind it.
+p: Use change measures at group level to find where help is needed. Do not use employee-level change data for discipline or performance ratings; people stop reporting problems as soon as they think the data will be used against them.
+k: change-concern-indicator-rate | unresolved-concerns | concern-resolution-rate | adoption-barrier-frequency | change-sentiment-score
+
+## cm-sponsorship
+n: Visible sponsorship and effective sponsorship
+lib: cm.sponsorship
+p: A visible sponsor attends the launch, opens town halls and appears in the newsletter. An effective sponsor also makes the decisions the change needs, removes barriers, releases people and money, holds leaders to account and stays involved after go-live. Visibility without action tells people the change is not really a priority.
+k: sponsor-engagement-rate | sponsor-visibility-score | sponsor-action-completion | leadership-commitment-score
+
+## cm-sustain
+n: Checking that a change stays in place
+lib: cm.sustain | cm.benefits
+li: Re-measure adoption: at 3, 6 and 12 months, with the same definition as at go-live.
+li: Hand over a control plan: named owners, the checks they run and what to do when a check fails.
+li: Watch the process: control charts on the key measures, looking for signals that the old way is creeping back.
+li: Audit in the field: layered process audits and a post-implementation audit, not only reports.
+li: Train new joiners: people who join after go-live are where regression often starts.
+li: Re-check the benefit: confirm the result is still being delivered.
+k: sustained-adoption-rate | control-plan-compliance | process-stability | change-regression-rate | benefits-sustainability-rate | lpa-compliance
+
+## cm-adoption-benefits
+n: Adoption, effectiveness and business benefit
+lib: cm.benefits | cm.adoption
+p: These are three separate tests. Adoption asks whether people are working the new way. Effectiveness asks whether the new way does what it was designed to do. Business benefit asks whether the organization is better off by the amount the business case promised. A change can be fully adopted and still deliver no benefit, for example a new scheduling tool everyone uses that does not reduce changeovers because the constraint was somewhere else.
+k: change-adoption-rate | change-performance-improvement | benefits-realization-rate | time-to-value
+
+## cm-moc-process
+n: The steps of an industrial MOC
+lib: cm.moc
+p: Most MOC workflows follow these steps, though the detail varies by site, industry and jurisdiction.
+row: Identification | Recognize that a change is being proposed, including replacements that are not like-for-like.
+row: Classification | Decide the type (temporary, permanent or emergency) and the level of review it needs.
+row: Risk assessment | Review the hazards the change could introduce, at a depth that fits the change.
+row: Technical review | Check the design, codes and specifications.
+row: Authorization | Approval by the people the workflow names, before work starts.
+row: Implementation | Make the change as approved.
+row: Training and communication | Tell and train the people affected before the change comes into use.
+row: Pre-startup verification | Check in the field that the change was built as approved and the conditions for start-up are met.
+row: Documentation updates | Update drawings, procedures, data sheets and safety information.
+row: Post-implementation review | After a period of operation, check the change works as intended and created no new hazard.
+row: Formal closure | Close the MOC once every action and document is complete.
+p: Completed paperwork is not the same as verified effectiveness. Field verification before start-up and a review after a period of operation are what show the change is safe.
+k: moc-risk-assessment-compliance | moc-authorization-compliance | moc-training-completion | moc-psv-completion | moc-documentation-completeness | moc-post-implementation-verification | moc-effectiveness-rate
+
+## cm-moc-types
+n: Temporary, permanent and emergency changes
+lib: cm.moc
+row: Permanent change | Stays in place. Goes through the full workflow and updates all records.
+row: Temporary change | Has a fixed end date, such as a temporary bypass or hose. Reviewed like a permanent change, tagged in the field, and removed or re-reviewed by its expiry date.
+row: Emergency change | Made at once to deal with an immediate hazard or failure, with a short-form approval. The full review follows within a set time, often the next working day.
+p: Temporary changes that outlive their expiry and emergency changes used for convenience are two of the most common ways MOC is bypassed.
+k: temporary-change-expiry-compliance | emergency-change-review-compliance | unauthorized-change-rate
+
+## cm-moc-requirements
+n: MOC requirements differ by industry
+lib: cm.moc
+p: No single MOC workflow fits every industry. In the United States, the OSHA process safety management standard, 29 CFR 1910.119, requires written MOC procedures and a pre-startup safety review for covered processes that handle highly hazardous chemicals. Other jurisdictions, sectors and companies set their own requirements: pharmaceutical manufacturing uses change control tied to product quality and regulatory filings, utilities and pipelines follow their own regulators, and many steel plants apply MOC through company standards for equipment, process and organizational changes.
+p: Check which rules apply to your site and build the workflow from them. The measures in this library fit most workflows, but the steps, review depth and time limits are set by each organization.
+k: moc-risk-assessment-compliance | moc-psv-completion | moc-training-completion
+note: Source: 29 CFR 1910.119, paragraphs (l) management of change and (i) pre-startup safety review.
+
+## cm-saturation
+n: Spotting when too many changes hit the same people
+lib: cm.portfolio
+p: Each change is usually approved on its own merits, so nobody counts the total landing on one crew. Change saturation shows up as slower adoption on every change, more errors, falling sentiment and people saying they cannot keep up.
+li: Keep one register: every change, including procedure updates and corporate initiatives, with the groups it affects and when.
+li: Draw a heatmap: groups down the side, months across the top, number or weight of changes in each cell.
+li: Agree capacity: with each group's leaders, how much change they can take in a period.
+li: Stagger and sequence: move non-mandatory changes away from saturated groups and months.
+li: Ask people: a fatigue question in the pulse survey confirms what the heatmap suggests.
+k: concurrent-change-count | change-saturation-index | change-capacity-index | change-initiative-overlap | change-fatigue-indicators
+
+## cm-connections
+n: How change measures connect
+lib: cm
+p: Two chains appear in almost every change. Each step makes the next one more likely, but none guarantees it, and the links are observed in practice rather than proven causes.
+row: People chain | Training completion, then demonstrated proficiency, then adoption, then process compliance, then benefits realization.
+row: MOC chain | Risk assessment completion, then authorization, then pre-startup verification, then post-implementation verification, then closure.
+p: A strong first step with a weak last step is a signal to look in between: trained people who do not adopt usually face a barrier, and closed MOCs that were never verified in the field may not be safe.
+k: training-completion-rate | change-proficiency-rate | change-adoption-rate | standard-work-adherence | benefits-realization-rate | moc-risk-assessment-compliance | moc-authorization-compliance | moc-psv-completion | moc-post-implementation-verification

@@ -1,0 +1,1017 @@
+// Change management library, part 2: concerns, stakeholders, sponsorship, implementation, sustainability, benefits and the change portfolio.
+// Example figures are invented. Employee-level change measures are for finding barriers and giving support, never for discipline.
+// A concern is information first: many concerns are about safety, workload, usability or operations and are right.
+
+@set ind: all
+@set std: common
+@set fam: ocmpeople
+
+## change-concern-indicator-rate
+n: Change Concern Indicator Rate
+aka: Change resistance indicator rate
+lib: cm.concerns
+std: org
+dir: lower
+unit: %
+def: Affected groups showing one or more organization-defined signs that a change is not landing, such as falling usage, rising workarounds, open concerns or low readiness scores, as a percentage of affected groups.
+simple: How many teams show signs that the change is struggling.
+why: These signs are an early warning that support is needed. They point to the group, not to a person, and say nothing yet about the cause.
+f: Concern indicator rate = groups showing one or more indicators / affected groups x 100
+fx: Indicators are organization-defined | A sign is a prompt to ask the group what is wrong, not a judgement that people are resisting
+v: g | Groups showing one or more indicators | groups | 4
+v: n | Affected groups | groups | 12 | 1-
+x: g / n * 100
+r: {r}% of affected groups show signs the change is struggling.
+ex: Four of 12 maintenance groups show at least one sign: two have usage below 60%, one has rising paper work orders and one has five open concerns about device battery life.
+int: Go and ask each group. In this example the battery concern was a real problem with the devices, not resistance.
+q: Where is the change struggling, so we can help?
+rel: unresolved-concerns | adoption-barrier-frequency | change-adoption-rate
+mis: Labelling every concern as resistance | Tracking indicators by named person | Acting on the indicator without asking the group
+
+## unresolved-concerns
+n: Unresolved Employee Concerns
+lib: cm.concerns
+dir: lower
+unit: open concerns
+def: The number of concerns about a change, raised by affected employees through any channel, that are still open without an answer or action at the status date.
+simple: How many concerns people raised that we have not yet answered.
+why: An unanswered concern tells people their input does not matter, and some concerns point to real risks.
+f: Unresolved concerns = concerns raised - concerns answered or closed
+v: r | Concerns raised to date | concerns | 63
+v: c | Concerns answered or closed | concerns | 49
+x: r - c
+r: {r} concerns are still open.
+ex: Since the work-order change was announced, 63 concerns have been logged, about devices, workload during go-live, safety permits and screen layout; 49 have been answered or closed.
+int: Sort open concerns by type: safety and operational concerns go to the project team first.
+q: Are we answering the concerns people raise?
+rel: concern-resolution-rate | concern-resolution-time | change-concern-indicator-rate
+mis: Closing concerns without telling the person | Logging only concerns raised formally | Treating the count as a measure of how negative people are
+
+## concern-resolution-rate
+n: Concern Resolution Rate
+aka: Resistance resolution rate | Stakeholder concern closure rate
+lib: cm.concerns | cm.stakeholders
+unit: %
+def: Concerns about a change answered or acted on, with the person who raised them told the outcome, as a percentage of concerns raised.
+simple: How many concerns have been dealt with and the person told.
+why: Closing the loop is what turns a concern into trust in the change.
+f: Resolution rate = concerns answered with the person told / concerns raised x 100
+v: c | Concerns answered with the person told | concerns | 49
+v: r | Concerns raised | concerns | 63 | 1-
+x: c / r * 100
+r: {r}% of concerns have been resolved and fed back.
+ex: Of 63 concerns raised, 49 have an answer or action and the person who raised them has been told.
+int: Count how many concerns changed the design; that number shows people their input matters.
+q: Are we dealing with concerns and telling people?
+rel: unresolved-concerns | concern-resolution-time | communication-feedback-rate
+mis: Closing a concern by restating the decision | Not telling the person | Counting duplicates as resolved
+
+## concern-escalation-rate
+n: Concern Escalation Rate
+aka: Resistance escalation rate
+lib: cm.concerns
+dir: lower
+unit: %
+def: Concerns that had to be raised to the sponsor or steering group to be resolved, as a percentage of concerns raised.
+simple: How many concerns could only be settled at the top.
+why: Many escalations mean the people running the change cannot make the decisions people need.
+f: Escalation rate = concerns escalated to sponsor or steering group / concerns raised x 100
+v: e | Concerns escalated | concerns | 7
+v: r | Concerns raised | concerns | 63 | 1-
+x: e / r * 100
+r: {r}% of concerns were escalated.
+ex: Of 63 concerns, 7 went to the sponsor, including overtime during go-live week and replacement devices.
+int: Look at what was escalated; if it is often the same kind of decision, give the change team that authority.
+q: Can the change team resolve concerns, or do they all go to the top?
+rel: concern-resolution-rate | escalation-resolution-time | sponsor-action-completion
+mis: Discouraging escalation to keep the rate low | Counting complaints as escalations | Not recording the outcome
+
+## change-grievance-rate
+n: Change-Related Grievance Rate
+lib: cm.concerns
+dir: lower
+unit: per 100 affected employees
+dp: 1
+def: Formal grievances or complaints filed under a collective agreement or company policy that relate to a change, per 100 affected employees in the period.
+simple: How many formal complaints the change has caused, for its size.
+why: Formal grievances usually follow concerns that were not dealt with earlier. They also bring legal and labour relations obligations.
+f: Grievance rate = change-related grievances / affected employees x 100
+v: g | Change-related grievances | grievances | 3
+v: n | Affected employees | people | 240 | 1-
+x: g / n * 100
+r: There were {r} grievances per 100 affected employees.
+ex: The work-order change, which altered how labour hours are recorded, led to 3 grievances among 240 affected employees.
+int: Involve labour relations and union representatives early for any change to how work is recorded or assigned.
+q: Is the change leading to formal complaints?
+rel: unresolved-concerns | stakeholder-engagement-rate | change-sentiment-score
+mis: Treating grievances as resistance | Leaving union representatives out of the design | Not tracing grievances back to the concern behind them
+
+## adoption-barrier-frequency
+n: Adoption Barrier Frequency
+lib: cm.concerns | cm.adoption
+dir: lower
+unit: barriers per 100 users
+dp: 1
+def: The number of specific barriers to adoption logged in the period, such as access problems, missing devices, unclear steps or system faults, per 100 expected users.
+simple: How often people hit something that stops them using the new way.
+why: Most slow adoption is caused by practical barriers. Logging them turns complaints into a fix list.
+f: Barrier frequency = barriers logged / expected users x 100
+v: b | Barriers logged | barriers | 41
+v: n | Expected users | users | 240 | 1-
+x: b / n * 100
+r: {r} barriers were logged per 100 users.
+ex: In the first month, 41 barriers were logged: 14 device and battery problems, 11 access issues, 9 missing asset numbers and 7 screen steps people found unclear.
+int: Work the Pareto: here devices and access are 61% of the barriers.
+q: What is stopping people using the new way?
+rel: change-concern-indicator-rate | adoption-gap | support-request-rate
+mis: Logging barriers as user errors | Not grouping by cause | Waiting for formal complaints
+
+## change-sentiment-score
+n: Change Sentiment Score
+lib: cm.concerns | cm.readiness
+unit: % favourable
+def: Responses to change sentiment questions, such as "I see the benefit of this change" or "I feel supported through it", that are favourable, as a percentage of all responses to those questions.
+simple: How positive people feel about the change.
+why: Sentiment trends show whether the experience of the change is getting better or worse for people.
+f: Sentiment = favourable responses / responses to the sentiment questions x 100
+v: f | Favourable responses | responses | 312
+v: t | Responses to the sentiment questions | responses | 504 | 1-
+x: f / t * 100
+r: {r}% of responses are favourable.
+ex: The monthly pulse asks three sentiment questions; 168 people answered, giving 504 responses, of which 312 were favourable.
+int: Read the trend and the comments. A drop after go-live is common and often recovers once barriers are fixed.
+q: How do people feel about the change?
+rel: employee-readiness-score | communication-satisfaction | employee-engagement
+mis: Treating low sentiment as resistance | Asking too often | Not acting on what people say
+
+## feedback-participation
+n: Employee Feedback Participation
+aka: Change survey response rate
+lib: cm.concerns | cm.stakeholders
+unit: %
+def: Affected employees who responded to a change survey or feedback request, as a percentage of affected employees invited.
+simple: How many people took part when we asked for their views.
+why: Survey results only stand for the people who answered. Low participation means the results may not represent the group.
+f: Participation = employees who responded / employees invited x 100
+v: r | Employees who responded | people | 168
+v: i | Employees invited | people | 240 | 1-
+x: r / i * 100
+r: {r}% of invited employees took part.
+ex: The readiness pulse survey went to 240 maintenance staff; 168 responded.
+int: Show people what changed because of earlier surveys; that raises participation more than reminders do.
+q: Are people telling us their views?
+rel: communication-feedback-rate | employee-readiness-score | change-sentiment-score
+mis: Reporting survey results without the participation rate | Surveys only available on office computers | Making participation feel monitored
+
+## support-request-rate
+n: Change Support Request Rate
+lib: cm.concerns | cm.adoption | cm.implementation
+dir: context
+unit: requests per 100 users per week
+dp: 1
+def: Requests for help with the changed process or system, through the help desk, floor support or supervisors, per 100 users per week.
+simple: How often people ask for help with the new way.
+why: A high rate after go-live is expected. A rate that does not fall shows the change is still hard to use.
+f: Support request rate = requests in the period / users / weeks in the period x 100
+v: r | Support requests | requests | 96
+v: u | Users | users | 240 | 1-
+v: w | Weeks | weeks | 2 | 0.01-
+x: r / u / w * 100
+r: There were {r} support requests per 100 users a week.
+ex: In the first two weeks after go-live, floor support logged 96 requests from 240 users.
+int: Read requests by topic; the top topics point to training or design fixes.
+q: How much help do people need with the new way?
+rel: adoption-barrier-frequency | post-implementation-issue-rate | change-proficiency-rate
+mis: Reading many requests as failure | Not recording requests made to supervisors | Withdrawing floor support too early
+
+## stakeholder-engagement-rate
+n: Stakeholder Engagement Rate
+lib: cm.stakeholders
+unit: %
+def: Key stakeholders in the stakeholder plan with whom the planned engagement, such as a meeting, workshop or review, took place in the period, as a percentage of key stakeholders due for engagement.
+simple: Are we meeting the people we said we would, when we said we would?
+why: Stakeholders not engaged on time tend to surface late, with objections that are harder to deal with.
+f: Engagement rate = stakeholders engaged as planned / stakeholders due for engagement x 100
+v: e | Stakeholders engaged as planned | stakeholders | 23
+v: d | Stakeholders due for engagement | stakeholders | 28 | 1-
+x: e / d * 100
+r: {r}% of planned stakeholder engagements took place.
+ex: The stakeholder plan has 28 people and groups due for engagement this month, including the union, operations superintendents, stores and the main maintenance contractors; 23 were engaged.
+int: The five not engaged include the contractors; their work orders are 20% of the volume.
+q: Are we engaging the stakeholders we need to?
+rel: stakeholder-participation-rate | stakeholder-engagement-coverage | stakeholder-alignment-score
+mis: Counting an email as engagement | Engaging only supportive stakeholders | Planning engagement after decisions are made
+
+## stakeholder-participation-rate
+n: Stakeholder Participation Rate
+lib: cm.stakeholders
+unit: %
+def: Invited stakeholders who took part in change design or review activities, such as workshops, pilots and user testing, as a percentage of stakeholders invited.
+simple: How many of the people we invited to shape the change took part.
+why: People who help shape a change are more likely to adopt it and to spot problems early.
+f: Participation rate = stakeholders who took part / stakeholders invited x 100
+v: p | Stakeholders who took part | people | 34
+v: i | Stakeholders invited | people | 45 | 1-
+x: p / i * 100
+r: {r}% of invited stakeholders took part.
+ex: Forty-five technicians, planners and supervisors were invited to user testing of the work-order screens; 34 took part.
+int: Check that each shift and trade was represented, not just the willing.
+q: Are the right people helping shape the change?
+rel: stakeholder-engagement-rate | communication-engagement-rate | change-understanding-rate
+mis: Inviting only office staff | Holding sessions people cannot leave work for | Ignoring what participants said
+
+## stakeholder-satisfaction-score
+n: Stakeholder Satisfaction Score
+lib: cm.stakeholders
+unit: % satisfied
+def: Key stakeholders who rate their involvement in and information about the change as satisfactory or better, as a percentage of key stakeholders surveyed.
+simple: How satisfied key stakeholders are with how we involve them.
+why: Dissatisfied stakeholders withdraw support or work around the change.
+f: Satisfaction = stakeholders rating satisfactory or better / stakeholders surveyed x 100
+v: s | Stakeholders rating satisfactory or better | stakeholders | 19
+v: n | Stakeholders surveyed | stakeholders | 26 | 1-
+x: s / n * 100
+r: {r}% of key stakeholders are satisfied.
+ex: A short survey of 26 key stakeholders found 19 satisfied with how they are being involved.
+int: Talk to each of the seven who are not satisfied.
+q: Are key stakeholders satisfied with how we involve them?
+rel: stakeholder-alignment-score | stakeholder-engagement-effectiveness | pmo-satisfaction
+mis: Surveying only friendly stakeholders | Treating satisfaction as support | Not following up individually
+
+## stakeholder-alignment-score
+n: Stakeholder Alignment Score
+lib: cm.stakeholders | cm.sponsorship
+std: org
+unit: %
+def: Key stakeholders assessed as aligned with the change's goals and approach, on an organization-defined scale, as a percentage of key stakeholders assessed.
+simple: How many key people agree with where the change is going.
+why: Misaligned senior stakeholders can stall a change even when the affected teams are ready.
+f: Alignment score = stakeholders assessed as aligned / stakeholders assessed x 100
+fx: The alignment scale and who assesses it are organization-defined, for example the stakeholder's own rating confirmed in a one-to-one
+v: a | Stakeholders assessed as aligned | stakeholders | 20
+v: n | Stakeholders assessed | stakeholders | 26 | 1-
+x: a / n * 100
+r: {r}% of key stakeholders are aligned.
+ex: Of 26 key stakeholders, 20 are assessed as aligned with the work-order change; two operations superintendents are concerned about permit delays.
+int: Misalignment is often about a specific concern; ask what would change their view.
+q: Do our key stakeholders agree with the direction?
+rel: stakeholder-commitment-score | leadership-alignment-score | stakeholder-satisfaction-score
+mis: The change team scoring alignment alone | Treating disagreement as a problem to manage instead of input | Assessing once at the start
+
+## stakeholder-feedback-response-rate
+n: Stakeholder Feedback Response Rate
+lib: cm.stakeholders
+unit: %
+def: Feedback items from stakeholders that received a reply within the agreed time, as a percentage of feedback items received.
+simple: How many stakeholder comments we answered on time.
+why: Stakeholders who do not hear back stop giving feedback.
+f: Response rate = feedback items answered within the agreed time / feedback items received x 100
+v: a | Feedback answered on time | items | 41
+v: r | Feedback items received | items | 50 | 1-
+x: a / r * 100
+r: {r}% of stakeholder feedback was answered on time.
+ex: The change team received 50 feedback items from stakeholders this month and answered 41 within five working days.
+int: An answer can be "not yet"; say when a full answer will come.
+q: Are we answering stakeholder feedback on time?
+rel: concern-resolution-rate | concern-resolution-time | communication-feedback-rate
+mis: Counting an automatic receipt as a reply | Answering without addressing the point | No agreed response time
+
+## concern-resolution-time
+n: Stakeholder Concern Resolution Time
+lib: cm.stakeholders | cm.concerns
+dir: lower
+unit: days
+dp: 1
+def: The average number of days from when a concern about the change is raised to when it is answered or acted on and the person is told.
+simple: How long people wait for an answer to their concern.
+why: Long waits let concerns spread and harden.
+f: Resolution time = sum of days from raised to resolved / concerns resolved
+v: s | Sum of days from raised to resolved | days | 392
+v: n | Concerns resolved | concerns | 49 | 1-
+x: s / n
+r: Concerns took {r} days on average to resolve.
+ex: The 49 resolved concerns took a total of 392 days from being raised to being answered.
+int: Safety concerns should have a much shorter target; report them separately.
+q: How long do people wait for an answer?
+rel: concern-resolution-rate | unresolved-concerns | escalation-resolution-time
+mis: Leaving out open concerns without saying so | Measuring to the internal decision instead of to telling the person | Same target for every kind of concern
+
+## stakeholder-engagement-coverage
+n: Stakeholder Engagement Coverage
+lib: cm.stakeholders
+unit: %
+def: Stakeholder groups identified in the stakeholder analysis that have an engagement plan with a named owner, as a percentage of stakeholder groups identified.
+simple: Does every stakeholder group have a plan and an owner?
+why: Groups without a plan are the ones nobody talks to until something goes wrong.
+f: Coverage = stakeholder groups with a plan and owner / stakeholder groups identified x 100
+v: c | Groups with a plan and owner | groups | 15
+v: n | Stakeholder groups identified | groups | 18 | 1-
+x: c / n * 100
+r: {r}% of stakeholder groups have a plan and an owner.
+ex: The stakeholder analysis lists 18 groups; 15 have a plan and a named owner.
+int: Start with groups that have high influence or high impact.
+q: Does every stakeholder group have someone looking after it?
+rel: stakeholder-engagement-rate | stakeholder-influence-assessment | communication-coverage
+mis: Plans with no owner | Forgetting external stakeholders such as contractors and regulators | Never updating the analysis
+
+## stakeholder-commitment-score
+n: Stakeholder Commitment Score
+lib: cm.stakeholders | cm.sponsorship
+std: org
+unit: %
+def: Key stakeholders whose assessed commitment is at or above the level the change plan needs from them, as a percentage of key stakeholders assessed.
+simple: How many key people are as committed as the change needs them to be.
+why: Not every stakeholder needs to lead the change, but each needs a certain level of commitment. The gap shows where to work.
+f: Commitment score = stakeholders at or above required commitment / stakeholders assessed x 100
+fx: Commitment levels, such as aware, supportive and leading, and the required level for each stakeholder are organization-defined
+v: c | Stakeholders at or above required commitment | stakeholders | 17
+v: n | Stakeholders assessed | stakeholders | 26 | 1-
+x: c / n * 100
+r: {r}% of key stakeholders are as committed as the plan needs.
+ex: Each of 26 key stakeholders has a required commitment level; 17 are at or above it.
+int: Focus on stakeholders whose required level is leading but who are only aware.
+q: Are key people as committed as the change needs?
+rel: stakeholder-alignment-score | leadership-commitment-score | sponsor-engagement-rate
+mis: Requiring every stakeholder to lead | Scoring commitment from what people say in meetings only | Treating low commitment as a personal failing
+
+## stakeholder-influence-assessment
+n: Stakeholder Influence Assessment Coverage
+aka: Stakeholder influence assessment
+lib: cm.stakeholders
+unit: %
+def: Key stakeholders with a current assessment of their influence on, and the impact of the change on them, as a percentage of key stakeholders.
+simple: For how many key people have we worked out their influence and how the change affects them?
+why: Influence and impact decide how much attention each stakeholder needs. An out-of-date map sends effort to the wrong people.
+f: Assessment coverage = key stakeholders with a current influence and impact assessment / key stakeholders x 100
+fx: Current = reviewed within the organization's review period, for example the last three months
+v: c | Stakeholders with a current assessment | stakeholders | 22
+v: n | Key stakeholders | stakeholders | 26 | 1-
+x: c / n * 100
+r: {r}% of key stakeholders have a current influence assessment.
+ex: Twenty-two of 26 key stakeholders were assessed for influence and impact in the last quarter.
+int: Reassess when people change roles; a new superintendent can change the map overnight.
+q: Do we know who has influence over this change?
+rel: stakeholder-engagement-coverage | stakeholder-engagement-rate | stakeholder-commitment-score
+mis: Assessing once at the start | Sharing assessments that would embarrass people | Leaving out informal influencers such as respected senior technicians
+
+## stakeholder-engagement-effectiveness
+n: Stakeholder Engagement Effectiveness
+lib: cm.stakeholders
+std: org
+unit: %
+def: Key stakeholders who moved to, or stayed at, their required commitment level over the period, as a percentage of key stakeholders the engagement plan targeted.
+simple: Is our engagement actually building the support we need?
+why: Engagement activity is only useful if it changes, or keeps, the commitment the change needs.
+f: Effectiveness = targeted stakeholders at required commitment at period end / targeted stakeholders x 100
+v: r | Targeted stakeholders at required commitment at period end | stakeholders | 13
+v: t | Stakeholders targeted by the plan | stakeholders | 16 | 1-
+x: r / t * 100
+r: {r}% of targeted stakeholders reached or kept the commitment needed.
+ex: The engagement plan targeted 16 stakeholders this quarter; 13 ended the quarter at their required commitment level.
+int: Look at what worked for those who moved; repeat it for the three who did not.
+q: Is our engagement building the support we need?
+rel: stakeholder-commitment-score | stakeholder-engagement-rate | stakeholder-alignment-score
+mis: Counting meetings held as effectiveness | Changing required levels to show progress | Crediting engagement for changes caused by other events
+
+## sponsor-engagement-rate
+n: Executive Sponsor Engagement Rate
+lib: cm.sponsorship
+unit: %
+def: Sponsor activities in the sponsorship plan, such as steering meetings, site visits, town halls and decisions, carried out by the sponsor in person on time, as a percentage of sponsor activities due.
+simple: Is the sponsor doing what the change plan needs them to do?
+why: Active and visible sponsorship is consistently linked with change success in practitioner research; missed sponsor activities are a leading sign of trouble.
+f: Sponsor engagement = sponsor activities done on time / sponsor activities due x 100
+v: d | Sponsor activities done on time | activities | 9
+v: n | Sponsor activities due | activities | 12 | 1-
+x: d / n * 100
+r: The sponsor carried out {r}% of planned activities on time.
+ex: The sponsorship plan for the work-order change had 12 activities due by now; the sponsor did 9, missing a shop floor visit and two steering meetings.
+int: Visible is not the same as effective: a sponsor can attend every event and still not make the decisions the change needs. Read this with sponsor action completion.
+q: Is the sponsor doing their part?
+rel: sponsor-action-completion | sponsor-visibility-score | leadership-commitment-score
+mis: Counting a delegate as the sponsor | Planning sponsor activities the sponsor never agreed | Only measuring attendance
+
+## leadership-alignment-score
+n: Leadership Alignment Score
+lib: cm.sponsorship
+std: org
+unit: %
+def: Members of the leadership group for a change who agree on its goals, priorities and the trade-offs it involves, as shown in an organization-defined check, as a percentage of the leadership group.
+simple: How many leaders agree on what the change is for and what comes first.
+why: Mixed messages from leaders confuse teams and give them reasons to wait.
+f: Leadership alignment = leaders aligned on goals, priorities and trade-offs / leaders in the group x 100
+v: a | Leaders aligned | leaders | 6
+v: n | Leaders in the group | leaders | 8 | 1-
+x: a / n * 100
+r: {r}% of the leadership group is aligned.
+ex: In a short structured check, 6 of 8 leaders gave the same answers on the goal of the work-order change and what happens when production and maintenance priorities clash.
+int: Resolve disagreement in the leadership room before teams hear different messages.
+q: Do our leaders agree on what the change is for?
+rel: stakeholder-alignment-score | leadership-commitment-score | sponsor-engagement-rate
+mis: Assuming alignment from a signed charter | Asking leaders only if they support the change | Ignoring disagreement about trade-offs
+
+## sponsor-action-completion
+n: Sponsor Action Completion Rate
+lib: cm.sponsorship
+unit: %
+def: Actions assigned to the sponsor, such as decisions, resource approvals and removing barriers, completed by their due date, as a percentage of sponsor actions due.
+simple: How many of the sponsor's own actions get done on time.
+why: Effective sponsorship is about decisions and barriers removed, not only appearances.
+f: Sponsor action completion = sponsor actions done on time / sponsor actions due x 100
+v: d | Sponsor actions done on time | actions | 11
+v: n | Sponsor actions due | actions | 15 | 1-
+x: d / n * 100
+r: The sponsor completed {r}% of their actions on time.
+ex: The sponsor had 15 actions due, including approving go-live overtime and replacing devices; 11 were done on time.
+int: The four late ones include the device replacement, which is the top adoption barrier. That is the one to raise.
+q: Is the sponsor removing the barriers only they can remove?
+rel: sponsor-engagement-rate | concern-escalation-rate | escalation-resolution-time
+mis: Giving the sponsor vague actions | Not tracking sponsor actions at all | Counting delegated actions as done
+
+## leadership-communication-frequency
+n: Leadership Communication Frequency
+lib: cm.sponsorship | cm.communication
+dir: range
+unit: messages per month
+dp: 1
+def: The number of change communications delivered personally by senior leaders or the sponsor to affected groups in a period, divided by the months in the period.
+simple: How often senior leaders talk directly to affected people about the change.
+why: People want to hear the reasons for a change from senior leaders and the effect on them from their own manager.
+f: Leadership frequency = leader-delivered change communications / months in the period
+v: c | Leader-delivered communications | messages | 5
+v: m | Months in the period | months | 3 | 0.01-
+x: c / m
+r: Senior leaders delivered {r} change messages a month.
+ex: Over three months, the sponsor and the maintenance director delivered 5 messages in person, through town halls and crew visits.
+int: Frequency matters less than the content: did the message explain why and answer the questions people had?
+q: Are senior leaders talking to people about the change?
+rel: sponsor-visibility-score | communication-frequency | change-understanding-rate
+mis: Counting emails written for the leader as leader messages | Messages only at launch | No two-way element
+
+## leadership-participation-rate
+n: Leadership Participation Rate
+lib: cm.sponsorship
+unit: %
+def: Leaders of affected groups who took part in the planned leader activities for the change, such as leader briefings, coaching sessions and floor walks, as a percentage of leaders expected to.
+simple: How many of the leaders expected to take part actually did.
+why: Leaders who do not take part cannot coach their teams or answer their questions.
+f: Leadership participation = leaders who took part / leaders expected to x 100
+v: p | Leaders who took part | leaders | 16
+v: n | Leaders expected to | leaders | 19 | 1-
+x: p / n * 100
+r: {r}% of leaders took part.
+ex: Nineteen supervisors and planners were expected at the leader briefings and floor walks; 16 took part.
+int: Find out why the three did not; often they could not leave the shift.
+q: Are our leaders taking part in the change?
+rel: leadership-readiness-score | manager-coaching-completion | stakeholder-participation-rate
+mis: Counting attendance as leadership | Scheduling only for day shift | Not following up with absent leaders
+
+## manager-coaching-completion
+n: Manager Coaching Completion Rate
+lib: cm.sponsorship | cm.adoption
+unit: %
+def: Planned coaching conversations between managers and team members about the change, carried out and recorded in the period, as a percentage of those planned.
+simple: How many of the planned coaching talks managers actually had with their people.
+why: Coaching by the direct manager is how people get help with the change in their own work.
+f: Coaching completion = coaching conversations done / coaching conversations planned x 100
+v: d | Coaching conversations done | conversations | 182
+v: p | Coaching conversations planned | conversations | 240 | 1-
+x: d / p * 100
+r: {r}% of planned coaching conversations took place.
+ex: Each supervisor was to have one coaching conversation with each team member in the first month after go-live: 240 planned, 182 done.
+int: Coaching is support, not inspection. Records should show what help was given, not grades.
+q: Are managers coaching their people through the change?
+rel: leadership-readiness-score | change-proficiency-rate | change-adoption-rate
+mis: Turning coaching into a compliance check | Recording the talk without its content | Coaching only people who are struggling
+
+## sponsor-visibility-score
+n: Sponsor Visibility Score
+lib: cm.sponsorship
+unit: % aware
+def: Affected employees who can name the sponsor of the change and say they have seen or heard the sponsor talk about it, as a percentage of respondents.
+simple: How many affected people know who the sponsor is and have heard them speak about the change.
+why: Visibility is part of sponsorship, but only part. A visible sponsor who makes no decisions is not effective.
+f: Sponsor visibility = respondents who can name the sponsor and have heard them on the change / respondents x 100
+v: v | Respondents who can name the sponsor and have heard them | people | 97
+v: n | Respondents | people | 168 | 1-
+x: v / n * 100
+r: {r}% of respondents know the sponsor and have heard them on the change.
+ex: In the pulse survey, 97 of 168 respondents could name the sponsor and said they had heard the sponsor talk about the work-order change.
+int: Read it with sponsor action completion: visible and effective are different things.
+q: Do people know who is sponsoring this change?
+rel: sponsor-engagement-rate | sponsor-action-completion | leadership-communication-frequency
+mis: Treating visibility as effective sponsorship | Measuring only at head office | Asking leading questions
+
+## leadership-commitment-score
+n: Leadership Commitment Score
+lib: cm.sponsorship
+std: org
+unit: %
+def: Leaders of the change whose observed actions over the period meet an organization-defined set of commitment behaviours, such as releasing people for training, following the new process themselves and holding reviews, as a percentage of leaders assessed.
+simple: How many leaders show by their actions that they are committed.
+why: People watch what leaders do more than what they say.
+f: Leadership commitment = leaders meeting the commitment behaviours / leaders assessed x 100
+fx: Behaviours and evidence are organization-defined
+v: c | Leaders meeting the commitment behaviours | leaders | 13
+v: n | Leaders assessed | leaders | 19 | 1-
+x: c / n * 100
+r: {r}% of leaders show the commitment behaviours.
+ex: Of 19 supervisors and planners, 13 released all their people for training, used the new system themselves and reviewed adoption weekly with their crew.
+int: Behaviours give leaders something specific to do; share the list with them before the assessment.
+q: Are leaders showing their commitment through what they do?
+rel: leadership-alignment-score | leadership-accountability-compliance | stakeholder-commitment-score
+mis: Judging commitment from words | Behaviours nobody told the leaders about | Assessing only senior leaders
+
+## leadership-accountability-compliance
+n: Leadership Accountability Compliance
+lib: cm.sponsorship | cm.sustain
+unit: %
+def: Leaders who completed their assigned change accountabilities for the period, such as reviewing adoption with their team, closing their actions and reporting on time, as a percentage of leaders with assigned accountabilities.
+simple: How many leaders did what they were accountable for this period.
+why: Clear, checked accountabilities keep the change moving after the project team steps back.
+f: Accountability compliance = leaders who met their accountabilities / leaders with accountabilities x 100
+v: m | Leaders who met their accountabilities | leaders | 15
+v: n | Leaders with accountabilities | leaders | 19 | 1-
+x: m / n * 100
+r: {r}% of leaders met their change accountabilities.
+ex: Nineteen leaders have monthly change accountabilities; 15 met all of them this month.
+int: Leaders who miss accountabilities usually lack time or clarity; ask before escalating.
+q: Are leaders doing what they are accountable for?
+rel: leadership-commitment-score | control-plan-compliance | action-item-closure-rate
+mis: Accountabilities that are vague | No review of accountabilities | Using this for performance ratings without context
+
+@set fam: ocmimpl
+
+## change-implementation-completion
+n: Change Implementation Completion
+lib: cm.implementation
+unit: %
+def: Implementation activities in the change plan completed with evidence, as a percentage of implementation activities in the plan.
+simple: How much of the change plan has been carried out.
+why: It shows progress through the plan. It does not show whether people have adopted the change.
+f: Implementation completion = implementation activities complete / implementation activities in the plan x 100
+v: c | Implementation activities complete | activities | 74
+v: n | Implementation activities in the plan | activities | 92 | 1-
+x: c / n * 100
+r: {r}% of implementation activities are complete.
+ex: The work-order change plan has 92 implementation activities across 12 groups; 74 are complete.
+int: Report it with adoption; a plan that is complete with low adoption needs more support, not closure.
+q: How much of the change plan is done?
+rel: implementation-schedule-adherence | change-adoption-rate | actual-percent-complete
+mis: Closing the change when the plan is complete but adoption is low | Counting activities started as complete | Removing activities to look further ahead
+
+## implementation-schedule-adherence
+n: Implementation Schedule Adherence
+lib: cm.implementation
+unit: %
+def: Implementation activities completed by their planned date, as a percentage of implementation activities due to date.
+simple: How many change activities happened when they were planned.
+why: Slipped activities in one group often cascade, for example training that moves after go-live.
+f: Schedule adherence = activities completed by the planned date / activities due to date x 100
+v: o | Activities completed by the planned date | activities | 61
+v: d | Activities due to date | activities | 78 | 1-
+x: o / d * 100
+r: {r}% of change activities due were done on time.
+ex: Seventy-eight implementation activities were due by now; 61 were done on their planned date.
+int: Look for activities that slip past go-live; those are the ones that hurt adoption.
+q: Is the change happening on schedule?
+rel: change-implementation-completion | implementation-delay-rate | milestone-on-time-rate
+mis: Re-planning dates to keep adherence high | Counting activities done late as on time | Not linking slips to their effect on go-live
+
+## implementation-delay-rate
+n: Implementation Delay Rate
+lib: cm.implementation
+dir: lower
+unit: %
+def: Planned go-lives or deployment waves that started later than their baselined date, as a percentage of go-lives or waves due in the period.
+simple: How many go-lives started late.
+why: Delayed go-lives push training out of date and extend the time people run two ways at once.
+f: Delay rate = go-lives started late / go-lives due x 100
+v: l | Go-lives started late | go-lives | 2
+v: d | Go-lives due | go-lives | 6 | 1-
+x: l / d * 100
+r: {r}% of go-lives started late.
+ex: The work-order change rolls out in six waves; two started late, one because devices arrived late and one because a planned shutdown moved.
+int: When a wave slips, check whether its training needs a refresher.
+q: Are go-lives starting when planned?
+rel: implementation-schedule-adherence | schedule-slippage | training-readiness
+mis: Re-baselining after each delay | Not recording why | Ignoring the effect on training timing
+
+## implementation-defect-rate
+n: Implementation Defect Rate
+lib: cm.implementation
+dir: lower
+unit: per 100 users
+dp: 1
+def: Defects found in the implemented change during the first agreed period after go-live, such as configuration errors, wrong procedure steps or missing data, per 100 users.
+simple: How many problems the change had when it went live, for its size.
+why: Defects found after go-live disrupt work and damage trust in the change.
+f: Defect rate = defects found after go-live / users x 100
+v: d | Defects found after go-live | defects | 19
+v: u | Users | users | 240 | 1-
+x: d / u * 100
+r: There were {r} defects per 100 users after go-live.
+ex: In the first 30 days, 19 defects were found, such as wrong asset hierarchies, missing failure codes and a print layout error.
+int: Classify defects by where they started: design, configuration, data or training. Each needs a different fix.
+q: How many problems did the change have when it went live?
+rel: post-implementation-issue-rate | change-rollback-rate | project-rework-rate
+mis: Logging user questions as defects | Fixing defects without finding where they started | Stopping the count early
+
+## change-rollback-rate
+n: Change Rollback Rate
+lib: cm.implementation | cm.moc
+dir: lower
+unit: %
+def: Changes, deployments or go-live waves that had to be reversed to the previous way of working, as a percentage of those implemented.
+simple: How often a change had to be undone.
+why: A rollback shows that the change was not ready or the plan did not hold. It also costs trust.
+f: Rollback rate = changes reversed / changes implemented x 100
+v: r | Changes reversed | changes | 1
+v: n | Changes implemented | changes | 14 | 1-
+x: r / n * 100
+r: {r}% of changes were rolled back.
+ex: Fourteen process and system changes went live this year; one was reversed because the new parts-reservation step stopped emergency jobs.
+int: A planned, safe rollback is better than pushing on with a change that harms operations. Learn from each one.
+q: How often do we have to undo a change?
+rel: change-deployment-success-rate | change-failure-rate | moc-effectiveness-rate
+mis: Hiding rollbacks as fixes | No rollback plan | Blaming the users instead of the readiness checks
+
+## change-deployment-success-rate
+n: Change Deployment Success Rate
+lib: cm.implementation
+unit: %
+def: Changes or deployment waves that went live on the planned date, without rollback and without a critical issue in the first agreed period, as a percentage of changes or waves deployed.
+simple: How many go-lives went well.
+why: It summarises whether the organization can deliver change cleanly, which shapes how people receive the next one.
+f: Deployment success = deployments on date with no rollback and no critical issue / deployments x 100
+fx: For software deployments, DORA's change failure rate is the published measure; this record covers process and organizational go-lives as well
+v: s | Successful deployments | deployments | 4
+v: d | Deployments | deployments | 6 | 1-
+x: s / d * 100
+r: {r}% of deployments went live successfully.
+ex: Of six go-live waves, four went live on date with no rollback and no critical issue.
+int: For each unsuccessful wave, ask which readiness check missed the problem.
+q: Do our go-lives go well?
+rel: change-rollback-rate | change-failure-rate | implementation-delay-rate
+mis: Defining success after the fact | Leaving out late waves | Treating a successful go-live as adoption
+
+## post-implementation-issue-rate
+n: Post-Implementation Issue Rate
+lib: cm.implementation | cm.sustain
+dir: lower
+unit: per 100 users per week
+dp: 1
+def: Issues reported about the change after go-live, such as defects, gaps, workarounds and questions that needed a fix, per 100 users per week.
+simple: How many problems people report each week after the change goes live.
+why: A falling rate shows the change settling; a flat or rising rate shows it is not.
+f: Issue rate = issues reported / users / weeks x 100
+v: i | Issues reported | issues | 34
+v: u | Users | users | 240 | 1-
+v: w | Weeks | weeks | 4 | 0.01-
+x: i / u / w * 100
+r: There were {r} issues per 100 users a week.
+ex: In the first four weeks after go-live, 34 issues needing a fix were reported by 240 users.
+int: Track it weekly; agree a level at which floor support can step back.
+q: Is the change settling down?
+rel: implementation-defect-rate | support-request-rate | process-stability
+mis: Counting every question as an issue | Not grouping by cause | Withdrawing support while the rate is high
+
+## sustained-adoption-rate
+n: Sustained Adoption Rate
+aka: Adoption sustainability rate | Adoption retention rate
+lib: cm.sustain | cm.adoption
+unit: %
+def: People who still meet the adoption definition at a follow-up point, usually 6 or 12 months after go-live, as a percentage of people who met it at the end of the rollout.
+simple: Of the people who adopted, how many are still working the new way months later.
+why: Many changes look adopted at go-live and fade later. Sustained adoption is the real test.
+f: Sustained adoption = people still adopting at follow-up / people adopting at end of rollout x 100
+v: s | People still adopting at follow-up | people | 188
+v: a | People adopting at end of rollout | people | 214 | 1-
+x: s / a * 100
+r: {r}% of adopters are still working the new way.
+ex: At the end of the rollout, 214 maintenance staff met the adoption definition; six months later, 188 still do.
+int: Find out what changed for the 26 who stopped: new staff without training, a new supervisor or a system problem.
+q: Is the change lasting?
+rel: change-adoption-rate | adoption-dropoff-rate | change-regression-rate | benefits-sustainability-rate
+mis: Measuring too soon after go-live | Not counting new joiners | Changing the adoption definition at follow-up
+
+## process-stability
+n: Process Stability
+lib: cm.sustain
+unit: %
+def: Key measures of the changed process that show no special-cause signals on a control chart over the review period, as a percentage of key measures monitored.
+simple: How many of the process's key measures are steady after the change.
+why: A process that is stable after a change can be relied on. Signals show the change is not yet embedded or something has disturbed it.
+f: Process stability = key measures with no special-cause signal / key measures monitored x 100
+fx: Special-cause rules, such as a point outside the control limits or a run of points on one side of the centre line, are set by the organization
+v: s | Key measures with no special-cause signal | measures | 5
+v: n | Key measures monitored | measures | 7 | 1-
+x: s / n * 100
+r: {r}% of key process measures are stable.
+ex: Seven key measures of the new work-order process are on control charts; five show no special-cause signals in the last 12 weeks.
+int: Stable does not mean good: a stable process can still miss the target. Check both.
+q: Is the changed process steady?
+rel: control-plan-compliance | change-regression-rate | post-implementation-issue-rate
+mis: Recalculating limits after every signal | Monitoring measures that do not matter | Treating stable as capable
+
+## reinforcement-completion
+n: Change Reinforcement Completion
+lib: cm.sustain
+unit: %
+def: Planned reinforcement activities after go-live, such as follow-up coaching, recognition of the new behaviour, refresher sessions and adoption reviews, completed on time, as a percentage of those planned.
+simple: Are we doing the follow-up that keeps the change in place?
+why: Without reinforcement, people drift back to the old way, especially under pressure.
+f: Reinforcement completion = reinforcement activities done on time / reinforcement activities planned to date x 100
+v: d | Reinforcement activities done on time | activities | 22
+v: p | Reinforcement activities planned to date | activities | 30 | 1-
+x: d / p * 100
+r: {r}% of planned reinforcement activities were done on time.
+ex: The sustainment plan had 30 reinforcement activities due in the first three months; 22 were done on time.
+int: Reinforcement is often the first thing dropped when the project team moves on; hand it to the line before they leave.
+q: Are we doing the follow-up that keeps the change in place?
+rel: sustained-adoption-rate | control-plan-compliance | leadership-accountability-compliance
+mis: No reinforcement plan | Recognition that rewards reporting instead of behaviour | Stopping when the project closes
+
+## change-regression-rate
+n: Change Regression Rate
+lib: cm.sustain
+dir: lower
+unit: %
+def: Changed processes, sites or groups found at a sustainment check to have returned to the old way of working, fully or in part, as a percentage of those checked.
+simple: How many places have slipped back to the old way.
+why: Regression usually happens quietly; checks find it before benefits are lost.
+f: Regression rate = units found to have regressed / units checked x 100
+v: r | Units found to have regressed | groups | 2
+v: c | Units checked | groups | 12 | 1-
+x: r / c * 100
+r: {r}% of groups checked have slipped back.
+ex: At the six-month check, 2 of 12 maintenance groups had gone back to paper work orders for planned shutdown jobs.
+int: Look for what made the old way easier in those groups, such as a form that only exists on paper.
+q: Has anyone slipped back to the old way?
+rel: sustained-adoption-rate | adoption-dropoff-rate | post-implementation-audit-compliance
+mis: Not checking at all | Checking only the best groups | Treating regression as individual failure
+
+## post-implementation-audit-compliance
+n: Post-Implementation Audit Compliance
+lib: cm.sustain | cm.moc
+unit: %
+def: Post-implementation audit checks for a change that were found compliant, as a percentage of checks carried out.
+simple: When we audit the change after go-live, how much of it is in place?
+why: An audit is the independent check that the change is in place as designed.
+f: Audit compliance = checks found compliant / checks carried out x 100
+v: c | Checks found compliant | checks | 43
+v: n | Checks carried out | checks | 50 | 1-
+x: c / n * 100
+r: {r}% of post-implementation audit checks were compliant.
+ex: A post-implementation audit of the work-order change ran 50 checks across the plant; 43 were compliant.
+int: Follow the non-compliant checks to their cause before raising actions.
+q: Is the change in place as designed?
+rel: control-plan-compliance | change-regression-rate | moc-post-implementation-verification
+mis: Auditing too soon | Self-audits only | Not closing the actions raised
+
+## control-plan-compliance
+n: Control Plan Compliance
+lib: cm.sustain
+unit: %
+def: Checks required by the change's control plan, such as audits, measures and reaction plans, carried out on schedule, as a percentage of checks due.
+simple: Are the checks that keep the change in place being done?
+why: The control plan is how the process owner keeps the change working after the project closes.
+f: Control plan compliance = control plan checks done on schedule / control plan checks due x 100
+v: d | Checks done on schedule | checks | 46
+v: n | Checks due | checks | 52 | 1-
+x: d / n * 100
+r: {r}% of control plan checks were done on schedule.
+ex: The control plan for the work-order change calls for 52 checks this quarter, such as weekly backlog reviews and monthly data audits; 46 were done on schedule.
+int: Check that the reaction plan was followed when a check failed; that is the part most often skipped.
+q: Are the checks that keep the change in place being done?
+rel: process-stability | reinforcement-completion | sustainment-rate
+mis: Control plans that list checks nobody owns | Doing checks without acting on results | Dropping the plan when the project closes
+
+## change-sustainability-index
+n: Change Sustainability Index
+lib: cm.sustain
+std: org
+unit: index (0 to 100)
+dp: 1
+def: An organization-defined composite of sustainment measures for a change, usually sustained adoption, control plan compliance, process stability and benefit sustainability, weighted to give one score.
+simple: One score for whether the change is lasting.
+why: It gives the process owner and leaders one view of sustainment without losing the measures behind it.
+f: Sustainability index = sum of (measure x weight) / sum of weights
+fx: Measures and weights are organization-defined; report each measure beside the index
+v: a | Sustained adoption | % | 88 | 0-100
+v: wa | Weight for sustained adoption | weight | 30
+v: b | Control plan compliance | % | 88 | 0-100
+v: wb | Weight for control plan compliance | weight | 20
+v: c | Process stability | % | 71 | 0-100
+v: wc | Weight for process stability | weight | 20
+v: d | Benefits sustainability | % | 78 | 0-100
+v: wd | Weight for benefits sustainability | weight | 30
+x: (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd)
+r: The change sustainability index is {r}.
+ex: Six months after go-live, the work-order change has 88% sustained adoption, 88% control plan compliance, 71% process stability and 78% benefits sustainability.
+int: Composite indices are not published standards. The weakest measure, here process stability, is where to act.
+q: Is the change lasting, overall?
+rel: sustained-adoption-rate | control-plan-compliance | process-stability | benefits-sustainability-rate
+mis: Reporting the index without its parts | Changing weights between reviews | Calculating it once at project close
+
+## change-performance-improvement
+n: Change Performance Improvement
+aka: Productivity improvement | Process efficiency improvement | Quality improvement | Safety performance improvement | Customer experience improvement
+lib: cm.benefits
+unit: %
+dp: 1
+def: The improvement in the target performance measure of a change, from its agreed baseline to the current period, as a percentage of the baseline, with the direction set so that a positive result is better.
+simple: How much the measure the change was meant to improve has actually improved.
+why: A change can be adopted and still not deliver. This checks the effect on the measure it was meant to move, such as productivity, quality, safety or customer experience.
+f: Improvement % = (current value - baseline) / baseline x 100 when higher is better; (baseline - current value) / baseline x 100 when lower is better
+fx: Baseline and measure are agreed before go-live | Name the measure every time: productivity, cycle time, defects, injury rate or customer satisfaction are not interchangeable | Productivity and capacity gains are not cash savings until finance confirms cost or revenue has changed
+v: b | Baseline value | value | 4.6 | 0.0001-
+v: c | Current value | value | 3.1
+v: l | Lower is better? 1 for yes, 0 for no | flag | 1 | 0-1
+x: l * (b - c) / b * 100 + (1 - l) * (c - b) / b * 100
+r: The target measure has improved by {r}%.
+ex: The work-order change aimed to cut the average days from job completion to work order close-out. The baseline was 4.6 days; it is now 3.1 days.
+int: A 32.6% improvement in close-out time is an operational result. Whether it saves money depends on what is done with the time; do not report it as savings.
+q: Has the change improved what it was meant to improve?
+rel: benefits-realization-rate | post-implementation-benefit-performance | change-adoption-rate | post-training-performance-improvement
+mis: Calling productivity gains savings | Changing the baseline after the result | Crediting the change with improvements from other causes
+
+## time-to-value
+n: Time to Value
+lib: cm.benefits | pm.benefits
+dir: lower
+unit: months
+dp: 1
+def: The number of months from go-live of a change to the date its benefit first reaches the agreed threshold, such as the first month at 50% of the planned benefit rate.
+simple: How long after go-live the change starts paying off.
+why: The shorter it is, the sooner the investment returns; a long time to value usually points to slow adoption.
+f: Time to value = months from go-live to the first month at or above the benefit threshold
+fx: The threshold is organization-defined
+v: g | Months from project start to go-live | months | 7
+v: t | Months from project start to first month at threshold | months | 11
+x: t - g
+r: The change reached its benefit threshold {r} months after go-live.
+ex: The work-order system went live in month 7 of the program; close-out time first reached half of the targeted improvement in month 11.
+int: Compare with adoption; benefits rarely arrive before adoption reaches the levels the business case assumed.
+q: How long until the change pays off?
+rel: change-adoption-rate | benefits-realization-rate | payback-period
+mis: Starting the clock at project approval | A threshold so low it is met at once | Not tracking whether the benefit lasts
+
+@set fam: cmport
+
+## change-portfolio-size
+n: Change Portfolio Size
+lib: cm.portfolio
+dir: context
+unit: changes
+def: The number of approved change initiatives that are active, in design or in rollout, across the organization or a business unit at the status date.
+simple: How many changes are under way at once.
+why: It is the starting point for understanding change load. It counts changes, not the load on people, which needs the next measures.
+f: Portfolio size = number of active approved change initiatives
+v: a | Active change initiatives | changes | 17
+x: a
+r: There are {r} active change initiatives.
+ex: The plant's change register lists 17 active initiatives, from the work-order system to a new shift pattern and a lockout procedure update.
+int: The register must include changes run outside projects, such as procedure updates; they land on the same people.
+q: How many changes are under way?
+rel: concurrent-change-count | change-saturation-index | improvement-portfolio-wip
+mis: Counting only formal projects | Including finished changes | Treating size as load
+
+## concurrent-change-count
+n: Concurrent Change Count
+lib: cm.portfolio
+unit: changes
+def: The number of change initiatives affecting the same group of people in the same period, such as a month or a quarter.
+simple: How many changes one team is dealing with at the same time.
+why: People do not experience a portfolio; they experience the changes that land on them. This is the measure from their side.
+f: Concurrent changes for the group = changes affecting the group in the period
+v: c | Changes affecting the group this quarter | changes | 5
+x: c
+r: This group is dealing with {r} changes at once.
+ex: The night shift electrical crew is affected by 5 changes this quarter: the work-order system, a lockout update, a shift pattern change, a new spares process and an arc flash procedure.
+int: Use a heatmap of groups against months; the hot cells show where to stagger.
+q: How many changes are landing on this team at once?
+rel: change-saturation-index | change-capacity-index | change-initiative-overlap
+mis: Counting at department level, which hides crews | Leaving out minor changes | Ignoring changes from corporate
+type: leading
+
+## change-saturation-index
+n: Change Saturation Index
+lib: cm.portfolio | cm.readiness
+std: org
+unit: % of groups
+def: Affected groups whose change load in a period is above their agreed change capacity, as a percentage of groups in scope.
+simple: How many teams have more change than they can take.
+why: Saturation is when change starts to fail: adoption slows, errors rise and fatigue sets in.
+f: Saturation index = groups above their change capacity / groups in scope x 100
+fx: Change load and capacity are organization-defined, as in the change capacity index
+v: s | Groups above capacity | groups | 3
+v: n | Groups in scope | groups | 14 | 1-
+x: s / n * 100
+r: {r}% of groups are above their change capacity.
+ex: Of 14 groups at the plant, 3 are above their agreed change capacity next quarter, including night shift electrical at 130%.
+int: For each saturated group, move or slow the lowest-priority change that is not mandatory.
+q: Which teams have more change than they can absorb?
+rel: change-capacity-index | concurrent-change-count | change-fatigue-indicators
+mis: Setting capacity so high nothing is ever saturated | Ignoring saturation for mandatory changes instead of moving other work | Measuring only at the start of the year
+
+## change-capacity-utilization
+n: Change Capacity Utilization
+lib: cm.portfolio
+dir: range
+unit: %
+dp: 1
+def: The total change impact points across the portfolio in a period, as a percentage of the total agreed change capacity of the groups affected.
+simple: How much of the organization's capacity for change is in use.
+why: It shows whether the portfolio as a whole is asking more of people than they can give.
+f: Change capacity utilization = total impact points in the period / total agreed change capacity x 100
+v: l | Total impact points in the period | points | 118
+v: c | Total agreed change capacity | points | 140 | 1-
+x: l / c * 100
+r: The portfolio is using {r}% of the organization's change capacity.
+ex: Next quarter's changes add up to 118 impact points across the plant; the agreed capacity of all groups is 140 points.
+int: An overall 84% can hide saturated groups; always look at the saturation index too.
+q: Is the organization taking on more change than it can absorb?
+rel: change-saturation-index | portfolio-capacity-utilization | change-resource-demand
+mis: Reading the total without the group view | Leaving out unplanned changes | Capacity set by the project office alone
+
+## change-initiative-overlap
+n: Change Initiative Overlap
+lib: cm.portfolio
+dir: lower
+unit: %
+def: Affected people who are in scope of two or more change initiatives in the same period, as a percentage of people in scope of any change.
+simple: How many people are being hit by more than one change at once.
+why: Overlap is where change fatigue starts and where messages from different changes conflict.
+f: Overlap = people in scope of two or more changes / people in scope of any change x 100
+v: o | People in scope of two or more changes | people | 186
+v: n | People in scope of any change | people | 410 | 1-
+x: o / n * 100
+r: {r}% of affected people are in scope of more than one change.
+ex: Across the plant, 410 people are affected by at least one change next quarter; 186 by two or more.
+int: Where overlap is high, coordinate messages and training across the changes.
+q: Are the same people being hit by several changes?
+rel: concurrent-change-count | change-saturation-index | change-fatigue-indicators
+mis: Estimating overlap by department | Not counting contractors | Ignoring overlap with corporate initiatives
+
+## change-resource-demand
+n: Change Resource Demand
+lib: cm.portfolio
+dir: lower
+unit: hours per affected person
+dp: 1
+def: The total hours affected people are expected to spend on change activities in a period, such as training, briefings, testing and practice, divided by the number of affected people.
+simple: How much time each person is expected to give to changes.
+why: Change takes time out of the working week. Too much, and production or the change suffers.
+f: Change demand per person = total hours of change activities / affected people
+v: h | Total hours of change activities | hours | 3,690
+v: n | Affected people | people | 410 | 1-
+x: h / n
+r: Each affected person is expected to give {r} hours to changes this quarter.
+ex: Training, briefings, testing and practice for next quarter's changes add up to 3,690 hours across 410 affected people.
+int: Compare by group; the busiest groups may be asked for several days.
+q: How much time are changes asking of people?
+rel: change-capacity-utilization | concurrent-change-count | training-hours-per-employee
+mis: Counting only formal training | Not backfilling time for shift workers | Treating the average as the load on everyone
+
+## change-portfolio-risk
+n: Change Portfolio Risk
+lib: cm.portfolio | pm.portfolio
+std: org
+dir: lower
+unit: % at high risk
+def: Active change initiatives assessed as high risk on an organization-defined change risk rating, as a percentage of active initiatives.
+simple: How many of our changes are at high risk of not landing.
+why: It shows leaders where to focus sponsorship and support across the portfolio.
+f: Portfolio change risk = initiatives rated high risk / active initiatives x 100
+fx: The rating is organization-defined, for example combining readiness, saturation of the affected groups, sponsor engagement and adoption trend
+v: h | Initiatives rated high risk | changes | 4
+v: a | Active initiatives | changes | 17 | 1-
+x: h / a * 100
+r: {r}% of active changes are rated high risk.
+ex: Of 17 active initiatives, 4 are rated high risk, mainly because their affected groups are saturated.
+int: The same causes often appear across high-risk changes; fix those at portfolio level.
+q: Which changes are at risk of not landing?
+rel: change-saturation-index | portfolio-risk-exposure | change-readiness-index
+mis: Self-rating by each change lead | Rating once at approval | Treating low risk as no risk
+
+## change-fatigue-indicators
+n: Change Fatigue Indicator
+aka: Change fatigue indicators
+lib: cm.portfolio | cm.concerns
+std: org
+dir: lower
+unit: % agreeing
+def: Respondents who agree with organization-defined change fatigue statements, such as "there are too many changes at once" or "I don't have time to learn new ways of working", as a percentage of respondents.
+simple: How many people say they are worn out by change.
+why: Fatigue lowers adoption across every change, not just the newest one.
+f: Fatigue indicator = respondents agreeing with the fatigue statements / respondents x 100
+v: a | Respondents agreeing | people | 74
+v: n | Respondents | people | 168 | 1-
+x: a / n * 100
+r: {r}% of respondents report change fatigue.
+ex: In the pulse survey, 74 of 168 respondents agreed there are too many changes happening at once.
+int: Read it with the saturation heatmap; the groups that report fatigue are usually the saturated ones.
+q: Are people worn out by change?
+rel: change-saturation-index | change-sentiment-score | employee-engagement
+mis: Treating fatigue as resistance | Asking only about one change | Not acting on the results

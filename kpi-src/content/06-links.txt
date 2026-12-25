@@ -1,0 +1,153 @@
+// Joins records that already exist to the project management and change management libraries,
+// so each metric keeps one master record. lib and keys ending in + add to what the record already has.
+
+## schedule-performance-index
+lib: pm.schedule | pm.cost | pm.program
+std: standard
+ref+: gao-schedule | pmi-evm | doe-evms
+
+## cost-performance-index
+lib: pm.cost | pm.program
+std: standard
+ref+: gao-cost | pmi-evm | doe-evms
+
+## milestone-on-time-rate
+lib: pm.schedule | pm.program | cm.implementation
+std: common
+aka+: Milestone achievement rate | Change milestone achievement
+
+## percent-plan-complete
+lib: pm.schedule | pm.agile
+std: common
+aka+: Schedule adherence (project) | Weekly work plan reliability
+
+## change-order-rate
+lib: pm.scope | pm.capex
+std: common
+
+## capex-budget-variance
+lib: pm.cost | pm.capex | pm.portfolio
+std: common
+aka+: Cost overrun percentage | Capital cost overrun | CAPEX budget variance
+
+## capital-expenditure
+lib: pm.capex
+std: common
+aka+: Actual capital expenditure
+
+## npv
+lib: pm.capex | pm.portfolio | pm.benefits
+std: common
+
+## roi
+lib: pm.capex | pm.portfolio | cm.benefits
+std: common
+aka+: Capital project ROI | Change ROI
+
+## payback-period
+lib: pm.capex | pm.benefits
+std: common
+
+## cost-savings-realization
+lib: pm.benefits | cm.benefits
+std: common
+aka+: Verified savings | Realized savings
+
+## cost-avoidance
+lib: pm.benefits | cm.benefits
+std: common
+
+## project-on-budget-rate
+lib: pm.cost | pm.portfolio | pm.pmo
+std: common
+
+## improvement-portfolio-wip
+lib: pm.portfolio | cm.portfolio
+std: common
+
+## improvement-project-completion
+lib: pm.portfolio | pm.pmo
+std: common
+
+## defect-density
+lib: pm.quality | pm.agile
+std: common
+
+## corrective-action-closure-rate
+lib: pm.quality
+std: common
+
+## construction-rework-rate
+lib: pm.quality | pm.capex
+std: common
+
+## lead-time
+lib: pm.agile
+std: common
+
+## wip
+lib: pm.agile | pm.portfolio
+std: common
+
+## throughput
+lib: pm.agile
+std: common
+
+## deployment-frequency
+lib: pm.agile
+std: standard
+
+## change-failure-rate
+lib: pm.agile | cm.implementation
+std: standard
+
+## defect-escape-rate
+lib: pm.agile | pm.quality
+std: common
+aka+: Escaped defects
+
+## process-cycle-efficiency
+lib: pm.agile
+std: common
+aka+: Flow efficiency
+
+## data-quality-score
+lib: pm.pmo
+std: org
+aka+: Portfolio data accuracy
+
+## skills-matrix-coverage
+lib: pm.resource | cm.proficiency
+std: common
+aka+: Skills availability
+
+## sustainment-rate
+lib: cm.sustain | pm.benefits
+std: common
+
+## training-hours-per-employee
+lib: cm.training
+std: common
+
+## competency-compliance
+lib: cm.proficiency | cm.training
+std: common
+aka+: Competency compliance after change
+
+## standard-work-adherence
+lib: cm.adoption | cm.sustain
+std: common
+aka+: Standard work compliance | New standard work compliance
+
+## digital-adoption-rate
+lib: cm.adoption
+std: common
+aka+: Technology adoption rate
+
+## employee-engagement
+lib: cm.concerns
+std: org
+
+## lpa-compliance
+lib: cm.sustain
+std: common

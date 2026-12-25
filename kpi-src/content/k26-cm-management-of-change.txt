@@ -1,0 +1,370 @@
+// Change management library, part 3: industrial Management of Change (MOC).
+// MOC controls changes to equipment, materials, process conditions, procedures, software and organization so that hazards are reviewed
+// before the change is made. It is a different discipline from organizational change management, though they meet at training and readiness.
+// Workflows differ by industry and jurisdiction: US process safety rules (29 CFR 1910.119) set requirements for covered processes,
+// and many other sectors use their own or company standards. These measures fit most MOC workflows, but each organization defines its own steps.
+// Example figures are invented.
+
+@set ind: all
+@set std: common
+@set fam: moc
+
+## moc-initiation-rate
+n: MOC Initiation Rate
+lib: cm.moc
+dir: context
+unit: MOCs per month
+dp: 1
+def: The number of MOCs raised in a period, divided by the months in the period, usually reported by site, area or change type.
+simple: How many changes are going through MOC each month.
+why: A sudden drop can mean people have stopped raising MOCs, not that fewer changes are being made. A sudden rise can strain reviewers.
+f: Initiation rate = MOCs raised / months in the period
+v: r | MOCs raised | MOCs | 54
+v: m | Months in the period | months | 6 | 0.01-
+x: r / m
+r: {r} MOCs are raised a month.
+ex: A steel plant's meltshop and caster raised 54 MOCs in six months, from a new refractory supplier to a change in caster cooling water setpoints.
+int: Read it with the unauthorized change rate: few MOCs and many unauthorized changes found in audits means changes are going around the process.
+q: Are changes coming through MOC as expected?
+rel: unauthorized-change-rate | moc-approval-cycle-time | critical-moc-backlog
+mis: Setting a target for fewer MOCs | Counting replacement-in-kind as MOCs | Reading a low rate as fewer changes
+
+## moc-approval-cycle-time
+n: MOC Approval Cycle Time
+lib: cm.moc
+dir: lower
+unit: days
+dp: 1
+def: The average number of days from when an MOC is raised to when it receives the authorization to implement, for MOCs authorized in the period.
+simple: How long it takes to get a change approved through MOC.
+why: Slow approval encourages people to go around the process. The goal is a fast process with full reviews, not fast approval by skipping steps.
+f: Approval cycle time = sum of days from raised to authorized / MOCs authorized
+v: s | Sum of days from raised to authorized | days | 846
+v: n | MOCs authorized | MOCs | 47 | 1-
+x: s / n
+r: MOCs took {r} days on average to be authorized.
+ex: Forty-seven MOCs were authorized in six months, taking a total of 846 days from being raised.
+int: Split by change type and complexity; a simple setpoint change should not wait as long as a new process unit. Report emergency MOCs separately.
+q: How long does MOC approval take?
+rel: moc-closure-cycle-time | moc-initiation-rate | unauthorized-change-rate
+mis: Speeding approval by skipping reviews | Averaging simple and complex MOCs together | Leaving out MOCs still waiting
+
+## moc-assessment-completion
+n: MOC Assessment Completion Rate
+lib: cm.moc
+unit: %
+def: MOCs authorized in the period that had every assessment the workflow requires for their change type complete before authorization, as a percentage of MOCs authorized.
+simple: How many approved changes had all their required reviews done first.
+why: Each assessment covers a different way a change can go wrong. Missing one leaves that risk unchecked.
+f: Assessment completion = MOCs with all required assessments complete before authorization / MOCs authorized x 100
+fx: Required assessments depend on the change type and are set by the organization, for example hazard, technical, electrical, environmental and operations reviews
+v: c | MOCs with all assessments complete | MOCs | 44
+v: n | MOCs authorized | MOCs | 47 | 1-
+x: c / n * 100
+r: {r}% of authorized MOCs had every required assessment complete.
+ex: Of 47 MOCs authorized, 44 had every required assessment complete before authorization; 3 were authorized with the environmental review still open.
+int: The target is 100%. Each exception needs an explanation and a check that the missing review was done.
+q: Are changes being approved with all their reviews done?
+rel: moc-risk-assessment-compliance | moc-technical-review-completion | moc-authorization-compliance
+mis: Marking an assessment complete because the form is filled | Deciding which reviews are needed after the fact | Not checking emergency MOCs
+
+## moc-risk-assessment-compliance
+n: MOC Risk Assessment Compliance
+lib: cm.moc
+unit: %
+def: MOCs authorized in the period that had a risk or hazard assessment, at the depth the workflow requires for the change, completed and signed by qualified people before authorization, as a percentage of MOCs authorized.
+simple: How many changes had a proper hazard review before approval.
+why: The risk assessment is the heart of MOC: it asks what could go wrong with this change before it is made.
+f: Risk assessment compliance = MOCs with a compliant risk assessment before authorization / MOCs authorized x 100
+fx: Depth ranges from a checklist for simple changes to a full hazard study for complex ones, as the organization defines | US process safety rules require MOC procedures to address the technical basis and the impact on safety and health for covered processes
+ref: osha-psm
+v: c | MOCs with a compliant risk assessment | MOCs | 45
+v: n | MOCs authorized | MOCs | 47 | 1-
+x: c / n * 100
+r: {r}% of authorized MOCs had a compliant risk assessment.
+ex: Of 47 MOCs, 45 had a risk assessment at the required depth, signed by qualified reviewers before authorization.
+int: Check quality as well as completion: sample assessments for whether they considered the right hazards.
+q: Is every change hazard-reviewed before approval?
+rel: moc-assessment-completion | moc-safety-review-completion | moc-authorization-compliance
+mis: Using a checklist for a change that needs a full study | Reviewers without the right expertise | Counting a signature as an assessment
+
+## moc-technical-review-completion
+n: MOC Technical Review Completion
+lib: cm.moc
+unit: %
+def: MOCs requiring an engineering or technical review that had it completed by a qualified reviewer before authorization, as a percentage of MOCs requiring one.
+simple: How many changes that needed an engineer's review got one first.
+why: The technical review checks that the change will work as designed and meets codes, for example pressure ratings, materials and control logic.
+f: Technical review completion = MOCs with the technical review done before authorization / MOCs requiring one x 100
+v: c | MOCs with the technical review done | MOCs | 38
+v: n | MOCs requiring a technical review | MOCs | 39 | 1-
+x: c / n * 100
+r: {r}% of MOCs needing a technical review had one before approval.
+ex: Thirty-nine MOCs needed an engineering review; 38 had it before authorization.
+int: Each exception should be reviewed by the site's MOC owner.
+q: Are changes reviewed by an engineer before approval when they need to be?
+rel: moc-assessment-completion | moc-risk-assessment-compliance | moc-documentation-completeness
+mis: The person proposing the change also doing the review | Reviewing drawings that are not the latest | Reviewing after the work has started
+
+## moc-safety-review-completion
+n: MOC Safety Review Completion
+lib: cm.moc
+unit: %
+def: MOCs requiring a safety review, such as health and safety, process safety or fire protection, that had it completed before authorization, as a percentage of MOCs requiring one.
+simple: How many changes that needed a safety review got one first.
+why: A change can be technically sound and still introduce a new safety hazard, such as a new access route, a changed exposure or a removed guard.
+f: Safety review completion = MOCs with the safety review done before authorization / MOCs requiring one x 100
+v: c | MOCs with the safety review done | MOCs | 41
+v: n | MOCs requiring a safety review | MOCs | 42 | 1-
+x: c / n * 100
+r: {r}% of MOCs needing a safety review had one before approval.
+ex: Forty-two MOCs needed a safety review; 41 had it before authorization.
+int: Include the people who will work with the change in the safety review; they see hazards reviewers miss.
+q: Are changes safety-reviewed before approval when they need to be?
+rel: moc-risk-assessment-compliance | safety-readiness | moc-psv-completion
+mis: Safety review by email only | No operator or maintainer input | Not reviewing temporary changes
+
+## moc-authorization-compliance
+n: MOC Authorization Compliance
+lib: cm.moc
+unit: %
+def: MOCs implemented in the period that were authorized by the people the workflow requires, at the right level for the change's risk, before implementation began, as a percentage of MOCs implemented.
+simple: How many changes were properly approved before anyone started the work.
+why: Authorization is the decision point: work that starts before it skips the purpose of MOC.
+f: Authorization compliance = MOCs authorized at the right level before implementation / MOCs implemented x 100
+v: c | MOCs authorized correctly before implementation | MOCs | 45
+v: n | MOCs implemented | MOCs | 47 | 1-
+x: c / n * 100
+r: {r}% of MOCs were properly authorized before work began.
+ex: Of 47 MOCs implemented, 45 were authorized at the required level before work began. Two started on a verbal approval.
+int: Tie MOC authorization to the work permit so work cannot start without it.
+q: Is work on changes starting only after approval?
+rel: moc-assessment-completion | unauthorized-change-rate | moc-implementation-completion
+mis: Accepting verbal approval | Authorizing at a lower level to save time | Back-dating authorizations
+
+## moc-implementation-completion
+n: MOC Implementation Completion
+lib: cm.moc
+unit: %
+def: Authorized MOCs that have been implemented by their planned date, as a percentage of authorized MOCs due for implementation in the period.
+simple: How many approved changes were carried out on time.
+why: Approved changes that sit waiting can go stale: conditions change and the review may no longer apply.
+f: Implementation completion = MOCs implemented by the planned date / MOCs due for implementation x 100
+v: c | MOCs implemented on time | MOCs | 36
+v: d | MOCs due for implementation | MOCs | 44 | 1-
+x: c / d * 100
+r: {r}% of approved MOCs were implemented on time.
+ex: Forty-four authorized MOCs were due for implementation this half-year; 36 were done by their planned date.
+int: Review MOCs that wait a long time before implementation; the plant may have changed since they were assessed.
+q: Are approved changes being carried out as planned?
+rel: moc-authorization-compliance | moc-closure-cycle-time | moc-action-closure-rate
+mis: Implementing a stale MOC without re-review | Counting partly implemented MOCs as done | No planned date
+
+## moc-action-closure-rate
+n: MOC Action Closure Rate
+lib: cm.moc
+unit: %
+def: Actions raised in MOC reviews, such as updates to drawings, procedures and training, closed with evidence by their due date, as a percentage of MOC actions due.
+simple: How many of the actions from MOC reviews were done on time.
+why: Reviews often approve a change on condition that actions are done. Unclosed actions leave the change incomplete.
+f: Action closure rate = MOC actions closed with evidence by due date / MOC actions due x 100
+v: c | MOC actions closed on time | actions | 168
+v: d | MOC actions due | actions | 196 | 1-
+x: c / d * 100
+r: {r}% of MOC actions due were closed on time.
+ex: The MOCs in the period raised 196 actions due by now; 168 were closed with evidence on time.
+int: Separate actions needed before start-up from those that can follow; the first kind must be 100%.
+q: Are MOC actions being closed on time?
+rel: overdue-moc-actions | critical-moc-backlog | moc-psv-completion
+mis: Closing actions without evidence | Moving due dates | Mixing pre-start-up and post-start-up actions
+
+## overdue-moc-actions
+n: Overdue MOC Action Percentage
+aka: Overdue MOC actions
+lib: cm.moc
+dir: lower
+unit: %
+def: Open MOC actions past their due date, as a percentage of all open MOC actions at the status date.
+simple: How much of the open MOC work is late.
+why: Overdue actions are changes left half-done, often with drawings or procedures that no longer match the plant.
+f: Overdue percentage = open MOC actions past due / open MOC actions x 100
+v: o | Open actions past due | actions | 37
+v: t | Open MOC actions | actions | 112 | 1-
+x: o / t * 100
+r: {r}% of open MOC actions are overdue.
+ex: At month end there are 112 open MOC actions; 37 are past due.
+int: Show the age of overdue actions: 30, 60, 90 and over 90 days. Old actions need escalation.
+q: How much MOC work is late?
+rel: moc-action-closure-rate | critical-moc-backlog | moc-documentation-completeness
+mis: Closing actions to bring the figure down without the work done | Changing due dates | Reporting the percentage without the ages
+
+## critical-moc-backlog
+n: Critical MOC Action Backlog
+lib: cm.moc
+dir: lower
+unit: open actions
+def: The number of open MOC actions classed as critical, such as those affecting a safeguard, a pressure boundary, an interlock or an emergency procedure, at the status date.
+simple: How many important MOC actions are still open.
+why: Critical actions protect people and the plant. Each open one is a known gap.
+f: Critical backlog = critical MOC actions raised - critical MOC actions closed with evidence
+v: r | Critical MOC actions raised to date | actions | 58
+v: c | Critical actions closed with evidence | actions | 51
+x: r - c
+r: {r} critical MOC actions are open.
+ex: Of 58 critical MOC actions raised this year, 51 are closed; 7 are open, including two interlock tests.
+int: List each open critical action by name, owner and due date at every review.
+q: Are critical MOC actions open?
+rel: overdue-moc-actions | moc-psv-completion | critical-readiness-gaps
+mis: Downgrading actions to remove them from the list | Starting up with critical actions open | Reporting only the count
+
+## moc-documentation-completeness
+n: MOC Documentation Completeness
+lib: cm.moc
+unit: %
+def: Closed MOCs whose records include every document the workflow requires, such as updated drawings, procedures, data sheets and the risk assessment, as a percentage of MOCs closed.
+simple: How many finished changes have all their documents updated.
+why: The next person to work on the equipment relies on the drawings and procedures. Out-of-date documents are a common cause of incidents.
+f: Documentation completeness = closed MOCs with all required documents updated / MOCs closed x 100
+v: c | Closed MOCs with all required documents | MOCs | 31
+v: n | MOCs closed | MOCs | 38 | 1-
+x: c / n * 100
+r: {r}% of closed MOCs have complete documents.
+ex: Thirty-eight MOCs were closed this half-year; 31 have every required drawing, procedure and data sheet updated.
+int: Do not close an MOC until the documents are updated; closed with documents missing is not closed.
+q: Are drawings and procedures updated when we change the plant?
+rel: documentation-completeness | moc-closure-cycle-time | moc-action-closure-rate
+mis: Closing MOCs with documents outstanding | Marking up drawings by hand without issuing them | Updating the procedure but not the training
+
+## moc-training-completion
+n: MOC Training Completion
+lib: cm.moc | cm.training
+unit: %
+def: People who needed to be trained or informed about a change before it came into use who completed that training or briefing before start-up, as a percentage of people who needed it.
+simple: How many of the people affected by a plant change were trained or briefed before it started.
+why: Operators and maintainers need to know what changed before they work with it. US process safety rules require affected workers to be informed and trained before start-up for covered processes.
+f: MOC training completion = people trained or briefed before start-up / people who needed it x 100
+ref: osha-psm
+v: c | People trained or briefed before start-up | people | 132
+v: n | People who needed it | people | 140 | 1-
+x: c / n * 100
+r: {r}% of affected people were trained or briefed before start-up.
+ex: The MOCs started up this quarter needed 140 people trained or briefed; 132 were done before start-up and 8 afterwards.
+int: The target is 100% before start-up. Late training should be recorded as an exception and its risk reviewed.
+q: Did the people affected know about the change before it started?
+rel: moc-psv-completion | training-completion-rate | communication-acknowledgment-rate
+mis: Training only the day shift | Briefing with a signature sheet and no check of understanding | Forgetting contractors
+
+## moc-psv-completion
+n: MOC Pre-Startup Verification Completion
+aka: Pre-startup safety review completion for MOCs
+lib: cm.moc
+unit: %
+def: MOCs started up in the period that had a pre-startup verification completed and signed before start-up, confirming that the change was built as approved, actions needed before start-up were closed, procedures were in place and people were trained, as a percentage of MOCs started up that required one.
+simple: How many changes were checked in the field before they started up.
+why: The pre-startup check is the last chance to find a difference between what was approved and what was built.
+f: Pre-startup verification completion = MOCs with a verification before start-up / MOCs started up that required one x 100
+fx: US process safety rules require a pre-startup safety review for modified facilities when the change requires a change in the process safety information; other sectors set their own rules
+ref: osha-psm
+v: c | MOCs with a verification before start-up | MOCs | 33
+v: n | MOCs started up that required one | MOCs | 34 | 1-
+x: c / n * 100
+r: {r}% of changes were verified before start-up.
+ex: Thirty-four MOCs that required a pre-startup verification started up this half-year; 33 were verified before start-up.
+int: The target is 100%. The one exception needs a review of why the start-up went ahead.
+q: Are changes checked in the field before they start up?
+rel: safety-readiness | moc-action-closure-rate | moc-post-implementation-verification
+mis: Verifying from the office | Starting up with actions open "to be closed later" | Using the same person who did the work as the verifier
+
+## moc-closure-cycle-time
+n: MOC Closure Cycle Time
+lib: cm.moc
+dir: lower
+unit: days
+dp: 1
+def: The average number of days from start-up of a change to formal closure of its MOC, with all actions closed and documents updated, for MOCs closed in the period.
+simple: How long it takes to finish the paperwork and actions after a change starts up.
+why: An MOC left open after start-up usually means drawings, procedures or training are not yet updated.
+f: Closure cycle time = sum of days from start-up to closure / MOCs closed
+v: s | Sum of days from start-up to closure | days | 2,280
+v: n | MOCs closed | MOCs | 38 | 1-
+x: s / n
+r: MOCs took {r} days on average to close after start-up.
+ex: Thirty-eight MOCs closed this half-year, taking a total of 2,280 days from start-up to closure.
+int: Sixty days on average may hide a few MOCs open for a year; show the ages of open MOCs too.
+q: How long do MOCs stay open after start-up?
+rel: moc-documentation-completeness | moc-approval-cycle-time | overdue-moc-actions
+mis: Closing early to shorten the time | Leaving out MOCs still open | Averaging without showing the long tail
+
+## temporary-change-expiry-compliance
+n: Temporary Change Expiry Compliance
+lib: cm.moc
+unit: %
+def: Temporary changes that reached their expiry date in the period and were either removed and the plant restored, or extended or made permanent through a new MOC review, by the expiry date, as a percentage of temporary changes reaching expiry.
+simple: How many temporary changes were dealt with by their expiry date.
+why: Temporary changes, such as a bypass, a temporary hose or a clamp, are often forgotten and become permanent without review.
+f: Expiry compliance = temporary changes removed or re-reviewed by expiry / temporary changes reaching expiry x 100
+fx: Temporary, permanent and emergency changes follow different rules: a temporary change has a set end date; a permanent one stays and updates the records; an emergency change is made to deal with an immediate hazard and reviewed straight after
+v: c | Temporary changes removed or re-reviewed by expiry | changes | 17
+v: n | Temporary changes reaching expiry | changes | 21 | 1-
+x: c / n * 100
+r: {r}% of temporary changes were dealt with by their expiry date.
+ex: Twenty-one temporary changes reached their expiry date this half-year, including a temporary cooling water bypass on the caster; 17 were removed or re-reviewed in time.
+int: List every temporary change in place, with its expiry date, at each operations meeting.
+q: Are temporary changes being removed or reviewed on time?
+rel: unauthorized-change-rate | emergency-change-review-compliance | moc-action-closure-rate
+mis: No expiry date | Extending by email instead of a new review | Not tagging temporary changes in the field
+
+## emergency-change-review-compliance
+n: Emergency Change Review Compliance
+lib: cm.moc
+unit: %
+def: Emergency changes made in the period that had the full MOC review completed within the time the workflow allows after the change, as a percentage of emergency changes made.
+simple: How many emergency changes got their full review afterwards, on time.
+why: An emergency change skips the normal review to deal with an immediate hazard. The review afterwards checks it did not create a new one.
+f: Emergency review compliance = emergency changes reviewed within the allowed time / emergency changes made x 100
+fx: The allowed time is organization-defined, for example the next working day
+v: c | Emergency changes reviewed in time | changes | 5
+v: n | Emergency changes made | changes | 6 | 1-
+x: c / n * 100
+r: {r}% of emergency changes were reviewed in time.
+ex: Six emergency changes were made this half-year, such as a temporary support on a damaged pipe rack; five had their full review by the next working day.
+int: A rising number of emergency changes can mean the normal process is too slow and people are using the emergency route instead.
+q: Are emergency changes reviewed properly afterwards?
+rel: temporary-change-expiry-compliance | moc-approval-cycle-time | unauthorized-change-rate
+mis: Using the emergency route for convenience | No time limit on the follow-up review | Not reviewing whether the change can stay
+
+## moc-post-implementation-verification
+n: MOC Post-Implementation Verification
+lib: cm.moc | cm.sustain
+unit: %
+def: Implemented MOCs that had a post-implementation check, after an agreed period of operation, confirming that the change works as intended and created no new hazard, as a percentage of MOCs due for that check.
+simple: How many changes were checked after a while to confirm they work and are safe.
+why: Some effects of a change only show after weeks of operation. This check catches them.
+f: Post-implementation verification = MOCs checked after the agreed period / MOCs due for the check x 100
+v: c | MOCs checked after the agreed period | MOCs | 26
+v: d | MOCs due for the check | MOCs | 32 | 1-
+x: c / d * 100
+r: {r}% of MOCs due a post-implementation check had one.
+ex: Thirty-two MOCs reached 90 days of operation this half-year; 26 had their post-implementation check.
+int: Paperwork complete and change working as intended are different questions. This record asks the second.
+q: Do our changes work as intended once they are running?
+rel: moc-effectiveness-rate | post-implementation-audit-compliance | moc-psv-completion
+mis: Checking only the paperwork | Asking only the person who made the change | Skipping the check for small changes
+
+## moc-effectiveness-rate
+n: MOC Effectiveness Rate
+lib: cm.moc
+unit: %
+def: MOCs checked after implementation that met their intended outcome with no incident, near miss or new hazard attributed to the change, as a percentage of MOCs checked.
+simple: Of the changes we checked, how many worked as intended and safely.
+why: It is the outcome measure for MOC: completed paperwork matters only if changes turn out safe and effective.
+f: MOC effectiveness = MOCs meeting their intended outcome with no attributed incident / MOCs checked x 100
+v: e | MOCs meeting their intended outcome safely | MOCs | 23
+v: c | MOCs checked | MOCs | 26 | 1-
+x: e / c * 100
+r: {r}% of checked changes worked as intended and safely.
+ex: Of 26 MOCs checked after 90 days, 23 met their intended outcome with no attributed incident. One caused a near miss when a new valve was in a hard-to-reach spot; two did not deliver the intended throughput gain.
+int: Feed each failure back into the MOC review checklist.
+q: Are our changes safe and effective once in use?
+rel: moc-post-implementation-verification | change-rollback-rate | trir
+mis: Counting completed MOCs as effective | Not linking incidents back to recent changes | Leaving out MOCs not yet checked without saying so

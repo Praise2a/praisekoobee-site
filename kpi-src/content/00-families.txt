@@ -444,3 +444,238 @@ dir: higher
 bad: Late design information | Materials and trades not ready when the work face opens | Rework from errors and changes | Weather and site constraints
 act: Plan work weekly with the trades who do it and track what was completed | Make sure each task is ready (design, materials, access) before it is scheduled | Track the reasons tasks fail to complete and fix the top ones | Inspect early so defects are found before they are covered
 mis: Measuring progress by spend instead of by work installed | Excluding delays blamed on others | Comparing projects of very different type
+
+// ---- project management library
+## pmsched
+owner: Project manager or project controls lead
+dept: pmo | eng
+src: pm
+viz: trend
+freq: Weekly | Monthly
+type: leading
+dir: higher
+cat: project | delivery
+sq: D
+bad: Schedule built without logic links, so the critical path is wrong | Durations estimated without the people who do the work | Late decisions and late materials | Too many projects sharing the same people
+act: Keep a logic-linked schedule and review the critical path weekly | Update progress from work done, not from time passed | Escalate late decisions with a date and an owner | Protect critical-path resources from other demands
+
+## pmcost
+owner: Project manager or cost controller
+dept: pmo | finance
+src: pm | fin
+viz: trend
+freq: Monthly
+type: leading
+dir: higher
+cat: project | cost
+sq: C
+bad: Estimate made before scope was defined | Earned value claimed for work started rather than finished | Late invoices, so actual cost lags the work | Scope added without budget
+act: Measure earned value from agreed rules for each work package | Accrue costs for work done but not yet invoiced | Review the forecast at completion every month, not only the spend | Route every scope change through change control with its cost
+
+## pmscope
+owner: Project manager
+dept: pmo | eng
+src: pm
+viz: bar
+freq: Monthly
+type: leading
+dir: lower
+cat: project | risk
+sq: D | C
+bad: Requirements not agreed with the people who will use the result | No change control, or one that is easy to bypass | Sponsor adds requests in meetings | Deliverables with no acceptance criteria
+act: Agree requirements and acceptance criteria before design is frozen | Run every change through one log with its cost, time and risk | Trace each requirement to a deliverable and a test | Review the change log with the sponsor every month
+
+## pmrisk
+owner: Project manager or risk lead
+dept: pmo | risk
+src: pm
+viz: heatmap
+freq: Weekly | Monthly
+type: leading
+dir: lower
+cat: project | risk
+sq: S | C | D
+bad: Risks listed once and never reviewed | Owners named but actions without dates | Probability and impact scored without a common scale | Issues logged as risks after they have happened
+act: Review the top risks at every project meeting | Give every response an owner and a date | Use one scoring scale across the portfolio | Track whether responses actually reduced the exposure
+
+## pmres
+owner: Resource manager or project manager
+dept: pmo | hr
+src: pm | timesheet
+viz: bar
+freq: Weekly | Monthly
+type: leading
+dir: higher
+cat: project | people
+sq: C | D | M
+bad: More projects approved than there are people to run them | Key specialists shared across too many projects | Time not recorded against projects | Plans that assume full availability
+act: Plan with real availability after operations, leave and training | Approve new work only against capacity | Protect specialists on the critical path | Record time weekly so plans can be checked
+
+## pmqual
+owner: Project quality lead
+dept: quality | pmo
+src: qms | pm
+viz: bar
+freq: Monthly
+type: lagging
+dir: higher
+cat: project | quality
+sq: Q
+bad: Acceptance criteria unclear | Inspection left until the end | Suppliers not held to the project's quality plan | Pressure to finish over pressure to finish right
+act: Agree acceptance criteria and inspection points in the quality plan | Inspect at hold points, not only at the end | Audit supplier work early | Track rework and nonconformances by cause
+
+## pmgov
+owner: PMO lead or project sponsor
+dept: pmo | exec
+src: pm
+viz: bar
+freq: Monthly
+type: leading
+dir: higher
+cat: project | risk
+sq: D
+bad: Gates treated as formalities | Decisions taken outside the governance forum | Sponsors not available when decisions are due | Reports produced but not read
+act: Make each gate a real decision with criteria set in advance | Record decisions, owners and dates | Keep governance light enough to be followed | Close the loop on every action raised
+
+## pmport
+owner: Portfolio manager or PMO lead
+dept: pmo | exec | finance
+src: pm | fin
+viz: bar
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+cat: project | business
+sq: C | D
+bad: Projects approved one at a time with no view of the whole | Every project ranked high priority | Benefits never checked after the project closes | Percentages averaged across projects of very different size
+act: Rank all candidate projects with one scoring method | Fund only what capacity allows | Aggregate with sums and weights, not simple averages | Review benefits after close-out and feed them back into selection
+
+## pmcapex
+owner: Capital projects manager or finance business partner
+dept: eng | finance | pmo
+src: fin | pm | erp
+viz: trend
+freq: Monthly | Quarterly
+type: lagging
+dir: lower
+cat: project | financial
+sq: C
+bad: Projects approved on a rough estimate | Contingency spent early on scope that was not in the plan | Commitments not tracked until invoices arrive | Benefits in the business case never measured
+act: Approve funding in stages as the estimate firms up | Release contingency through change control | Track commitments as well as spend | Measure the benefits in the business case after start-up
+
+## pmben
+owner: Benefit owner (in the business, not the project)
+dept: finance | exec | ci
+src: fin | erp | manual
+viz: bar
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+cat: project | financial | ci
+sq: C
+bad: No baseline measured before the project | Benefits owned by the project team, who leave at close-out | Productivity gains counted as cash | Benefits counted in two projects
+act: Measure the baseline before work starts | Name a benefit owner in the business who stays after close-out | Have finance agree how each benefit will be verified | Report benefits on the profit and loss statement separately from avoidance and capacity
+
+## pmready
+owner: Operations readiness lead or start-up manager
+dept: ops | maint | eng | safety
+src: pm | cmms | manual
+viz: bar
+freq: Weekly
+type: leading
+dir: higher
+cat: project | risk | opex
+sq: S | Q | D
+bad: Readiness work started after construction is nearly done | Operators and maintainers trained too early or too late | Spares, documents and procedures left until the last weeks | Handover dates driven by the construction schedule, not by readiness
+act: Start readiness planning at the design stage | Assign readiness items to the operations people who will run the asset | Track critical readiness items separately from the average score | Hold the handover until critical items are closed
+
+## pmagile
+owner: Product owner, Scrum master or delivery lead
+dept: it | pmo
+src: alm | cicd
+viz: trend
+freq: Per batch | Weekly
+type: leading
+dir: higher
+cat: project | process | digital
+sq: D | Q
+bad: Too much work started at once | Work items too large to finish in a sprint | Dependencies on other teams not managed | Quality steps left until the end
+act: Limit work in progress and finish before starting | Split work into small pieces that can be finished and shown | Make blockers visible every day and remove them | Build testing into the definition of done
+
+## pmpmo
+owner: PMO lead
+dept: pmo | exec
+src: pm | survey
+viz: bar
+freq: Monthly | Quarterly
+type: lagging
+dir: higher
+cat: project | opex
+sq: D | M
+bad: PMO measured on reports produced, not on projects delivered | Processes too heavy for small projects | Data in the portfolio tool out of date | Lessons recorded but never used
+act: Measure the PMO by delivery predictability and benefits | Scale the process to the size and risk of the project | Check portfolio data quality every month | Turn lessons into changes to templates and gates
+
+## ocm
+owner: Change manager or change lead
+dept: ci | hr | ops
+src: survey | lms | manual | hris
+viz: bar
+freq: Weekly | Monthly
+type: leading
+dir: higher
+cat: people | opex | project
+sq: M | Q
+bad: People told what is changing but not why | Training scheduled long before or after the change reaches people | Managers not equipped to explain the change to their teams | Measures taken once at go-live and never again
+act: Explain why, what, when and what it means for each role, in the words that role uses | Equip front-line managers first, since most people hear about change from them | Time training close to the go-live and check skills on the job | Measure by role and by site, not only in total
+
+## ocmpeople
+owner: Change manager with the executive sponsor
+dept: ci | hr | exec
+src: survey | manual
+viz: bar
+freq: Monthly
+type: leading
+dir: higher
+cat: people | opex
+sq: M
+bad: Concerns treated as resistance instead of information | Sponsors visible at launch and absent afterwards | Stakeholders consulted after decisions are made | Feedback collected but never answered
+act: Log every concern with an owner and an answer | Ask sponsors for specific, scheduled actions, not general support | Involve affected people while the design can still change | Tell people what changed because of their feedback
+
+## ocmimpl
+owner: Change lead with the process owner
+dept: ci | ops | quality
+src: pm | mes | qms | manual
+viz: trend
+freq: Weekly | Monthly
+type: lagging
+dir: higher
+cat: opex | process | project
+sq: Q | D | C
+bad: Support withdrawn at go-live | No control plan, so the old way creeps back | Benefits never measured against a baseline | Issues after go-live handled one by one without finding the cause
+act: Keep support in place until the new way is stable | Hand over a control plan with owners and audit checks | Agree the baseline and the benefit method before go-live | Review post-implementation issues for common causes
+
+## moc
+owner: MOC coordinator or process safety lead
+dept: safety | eng | ops | maint
+src: moc | manual
+viz: bar
+freq: Weekly | Monthly
+type: leading
+dir: higher
+cat: safety | risk | process
+sq: S | E | Q
+bad: Changes made without being recognized as changes, such as a replacement part that is not like-for-like | Reviews done after the work has started | Temporary changes left in place past their expiry | Actions closed on paper without being checked in the field
+act: Train people to recognize what counts as a change | Make MOC authorization a condition of the work permit | Track temporary changes with an expiry date and an owner | Verify implementation in the field before closing the MOC
+
+## cmport
+owner: Transformation office or PMO lead
+dept: pmo | hr | exec
+src: pm | survey | hris
+viz: heatmap
+freq: Monthly | Quarterly
+type: leading
+dir: lower
+cat: people | project | opex
+sq: M | D
+bad: Each change approved on its own merits, with nobody counting the total load on the same people | Go-live dates clustered in the same weeks | Change capacity never estimated | Fatigue noticed only when engagement falls
+act: Keep one calendar of every change by affected group | Stagger go-lives that hit the same teams | Agree a change capacity limit for each group | Pause or sequence lower-priority changes when a group is saturated

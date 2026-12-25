@@ -140,3 +140,71 @@ ex: A plant burns natural gas that emits 40,000 t CO2e, buys 60,000 MWh of elect
 use.scope-1-emissions: You are working on fuel, furnaces and process emissions you control.
 use.scope-2-emissions: You are working on electricity use or power purchasing.
 use.scope-3-emissions: You are working with suppliers, logistics or product design.
+
+## cv-budget-variance
+n: Cost variance vs budget variance
+k: cost-variance | budget-variance
+lib: pm.cost | pm.capex
+purpose: Two ways of asking whether a project is over budget, which can give opposite answers.
+diff: Cost variance compares the cost of the work done with its budgeted value (EV - AC), so it measures cost efficiency on the work actually done. | Budget variance compares money spent with money planned to be spent by now, so it mixes cost efficiency with schedule progress. | A project that is late and over cost can show a budget underspend, because less work has been done than planned.
+sim: Both use actual cost. | Both are measured at the same status date. | Both need a baseline that has not been quietly changed.
+ex: At month 8, planned spending is $4.8 million, actual cost is $4.7 million and earned value is $4.32 million. Budget variance says the project is $100,000 under its spending plan. Cost variance says the work done cost $380,000 more than it should have. The underspend is only there because the project is behind.
+use.cost-variance: You want to know whether the work done is costing more than planned.
+use.budget-variance: You are managing cash flow and want to compare spending with the funding plan.
+
+## eac-methods
+n: EAC by CPI vs EAC by CPI and SPI vs bottom-up ETC
+k: estimate-at-completion | estimate-to-complete | variance-at-completion
+lib: pm.cost
+purpose: Three common ways to forecast final cost, each based on a different assumption.
+diff: EAC = BAC / CPI assumes the rest of the work will cost what the work so far has cost. | EAC = AC + (BAC - EV) / (CPI x SPI) assumes schedule pressure will also raise the cost of the rest of the work. | EAC = AC + a new bottom-up ETC uses a fresh estimate of the remaining work, and is best when the project has changed.
+sim: All three start from actual cost and earned value. | All three give a variance at completion when compared with BAC. | None is right in every case; say which one you used and why.
+ex: With BAC $12.0 million, EV $4.32 million, AC $4.7 million, CPI 0.92 and SPI 0.90, the CPI method gives about $13.1 million and the CPI and SPI method about $14.0 million. A bottom-up estimate of the remaining $7.68 million of work at $8.0 million gives $12.7 million.
+use.estimate-at-completion: You need a forecast that follows the project's own performance.
+use.estimate-to-complete: The project has changed enough that past performance is a poor guide.
+use.variance-at-completion: You want the forecast overrun or underrun in one number.
+
+## portfolio-average
+n: Portfolio SPI vs the average of project SPIs
+k: portfolio-schedule-performance | schedule-performance-index
+lib: pm.portfolio | pm.program
+purpose: Why portfolio figures must be summed before the ratio is taken.
+diff: Portfolio SPI divides the sum of earned value by the sum of planned value, so each project counts by the size of its work. | An average of project SPIs gives every project the same weight, so one large late project can be hidden by several small ones on time.
+sim: Both use the same EV and PV from each project. | Both are 1.0 when the portfolio is exactly on plan.
+ex: Three projects have SPIs of 1.13, 0.78 and 1.05. Their simple average is 0.98, which looks fine. The large project with the 0.78 holds most of the planned value, so the portfolio SPI is 0.82.
+use.portfolio-schedule-performance: You report the schedule position of a portfolio or program.
+use.schedule-performance-index: You manage one project.
+
+## readiness-adoption
+n: Change readiness vs change adoption
+k: change-readiness-index | change-adoption-rate
+lib: cm.readiness | cm.adoption
+purpose: Before go-live and after go-live: two different questions.
+diff: Readiness is measured before go-live and asks whether people, leaders and systems are prepared. | Adoption is measured after go-live and asks whether people are actually working the new way. | A ready group may not adopt if the new way is harder in daily work; an unready group may adopt quickly if the new way is clearly easier.
+sim: Both are usually reported by group, not only in total. | Both are about people and how they work, not about the project schedule.
+ex: Four weeks before go-live, the maintenance group scores 73 on readiness, with capability lowest. Six weeks after go-live, 71% are working the new way. The groups with low capability scores before go-live are the ones with the lowest adoption after it.
+use.change-readiness-index: You are deciding whether a group is ready for go-live and what to fix first.
+use.change-adoption-rate: You want to know whether the change is happening.
+
+## training-proficiency-adoption
+n: Training completion vs proficiency vs adoption
+k: training-completion-rate | change-proficiency-rate | change-adoption-rate
+lib: cm.training | cm.proficiency | cm.adoption
+purpose: Three numbers that are often confused, from the same rollout.
+diff: Training completion counts people who finished the training. | Proficiency counts people assessed as able to do the new work correctly on their own. | Adoption counts people actually working the new way in their daily work.
+sim: All three count people against the same affected population. | Each is a step toward the next, but none guarantees the next.
+ex: For 240 maintenance staff, 228 completed training (95%), 158 were assessed as independently proficient (66%) and 171 were working the new way six weeks after go-live (71%). Adoption is higher than proficiency here because some people use the system with help from planners.
+use.training-completion-rate: You are checking that training reached everyone.
+use.change-proficiency-rate: You want to know whether people can do the new work.
+use.change-adoption-rate: You want to know whether the change is happening in daily work.
+
+## moc-paper-effectiveness
+n: MOC closure vs MOC effectiveness
+k: moc-documentation-completeness | moc-effectiveness-rate
+lib: cm.moc
+purpose: Completed paperwork against a change that is verified safe and effective.
+diff: Documentation completeness asks whether every record was updated before the MOC closed. | MOC effectiveness asks whether the change, once running, did what it was meant to do and created no new hazard. | A fully documented MOC can still have failed, and an effective change can still have out-of-date drawings.
+sim: Both are measured on MOCs after implementation. | Both need the field, not only the MOC system.
+ex: Of 38 MOCs closed in a half-year, 31 had every document updated. Of 26 checked after 90 days of operation, 23 worked as intended without an incident.
+use.moc-documentation-completeness: You want the plant's records to match the plant.
+use.moc-effectiveness-rate: You want to know whether changes are turning out safe.

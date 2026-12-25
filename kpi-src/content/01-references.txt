@@ -165,3 +165,65 @@ year: current page
 url: https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
 note: The supply chain reference model whose performance metrics include order fulfilment and cycle-time measures.
 checked: 2026-12-24
+
+## gao-cost
+t: Cost Estimating and Assessment Guide: Best Practices for Developing and Managing Program Costs (GAO-20-195G)
+pub: US Government Accountability Office
+year: 2020
+url: https://www.gao.gov/products/GAO-20-195G
+note: Chapters 17 to 20 cover cost management and earned value management, including the efficiency factors used to forecast the estimate at completion and what each assumes.
+checked: 2026-12-25
+
+## gao-schedule
+t: GAO Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)
+pub: US Government Accountability Office
+year: 2015
+url: https://www.gao.gov/products/GAO-16-89G
+checked: 2026-12-25
+
+## doe-evms
+t: DOE EVMS Gold Card (2019-07-10)
+pub: US Department of Energy
+year: 2019
+url: https://www.energy.gov/sites/default/files/2022-06/DOE%20EVMS%20Gold%20Card%20%2820190710%29.pdf
+note: One-page summary of earned value formulas: CV, SV, CV%, SV%, CPI, SPI, EAC variants, VAC, EAC-based TCPI, percent complete and percent spent.
+checked: 2026-12-25
+
+## pmi-evm
+t: The Standard for Earned Value Management
+pub: Project Management Institute
+year: 2020
+url: https://www.pmi.org/standards/earned-value-management
+checked: 2026-12-25
+
+## scrum-guide
+t: The 2020 Scrum Guide
+pub: Ken Schwaber and Jeff Sutherland
+year: 2020
+url: https://www.scrumguides.org/scrum-guide.html
+note: Defines the Sprint Goal and the Increment. It does not define velocity, and says burn-downs, burn-ups and cumulative flow are practices for forecasting, not part of Scrum itself.
+checked: 2026-12-25
+
+## osha-psm
+t: 29 CFR 1910.119 Process safety management of highly hazardous chemicals
+pub: US Occupational Safety and Health Administration
+year: current
+url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119
+note: Paragraph (l) sets the management of change requirements and paragraph (i) the pre-startup safety review. It applies to covered processes in the United States; other jurisdictions and industries have their own rules.
+checked: 2026-12-25
+
+## prosci-adkar
+t: The Prosci ADKAR Model
+pub: Prosci
+year: current
+url: https://www.prosci.com/methodology/adkar
+note: Awareness, Desire, Knowledge, Ability and Reinforcement: the individual steps of a change. Scores built on it are organization-defined.
+checked: 2026-12-25
+
+## kirkpatrick
+t: The Kirkpatrick Model
+pub: Kirkpatrick Partners
+year: current
+url: https://www.kirkpatrickpartners.com/the-kirkpatrick-model/
+note: Four levels of training evaluation: Reaction, Learning, Behavior and Results.
+checked: 2026-12-25
