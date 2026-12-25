@@ -506,6 +506,12 @@ def build_yellow_extras():
         ybd4_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'measure'))
         import ybd5_files
         ybd5_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'analyze'))
+        import ybd6_files
+        ybd6_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'improve'))
+        import ybd7_files
+        ybd7_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'control'))
+        import ybd8_files
+        ybd8_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'design'))
     import ydeep9_files
     ydeep9_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'define-and-flow'))
     import ydeep8_files
