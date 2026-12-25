@@ -331,7 +331,7 @@ function dashboard(L,id){var d=D.dash.filter(function(x){return x.id===id})[0],L
   var h='<div class="page-head"><span class="status-label"><i></i>Example dashboard</span><h1 style="margin-top:20px">'+esc(d.n)+'</h1><p class="standfirst">'+esc(d.purpose)+'</p>'+
    '<p class="km-sim"><b>Simulated example.</b> Every figure on this page is invented to show the layout and the arithmetic. It is not the performance of any real organization.</p>'+
    '<div class="km-views" role="group" aria-label="Dashboards">'+others.map(function(x){return '<a href="#/lib/'+L+'/dash/'+x.id+'" aria-current="'+(x.id===id)+'">'+esc(x.n)+'</a>'}).join('')+'</div>'+
-   '<label class="km-pick">Amber band, % of target <input type="number" id="km-amber" min="0" max="50" step="1" value="'+(store.amber!=null?store.amber:5)+'"></label> <button type="button" class="btn btn-ghost km-reset" id="km-reset">Reset targets</button></div>'+
+   '<div class="km-dctl"><label class="km-amber" for="km-amber"><span>Amber band, % of target</span><input type="number" id="km-amber" min="0" max="50" step="1" value="'+(store.amber!=null?store.amber:5)+'"></label><button type="button" class="km-reset" id="km-reset">Reset targets</button><p class="km-small">Type a target on any tile to change its colour. Your changes stay in this browser.</p></div></div>'+
    '<div class="km-dash" id="km-dash">'+d.tile.map(function(t,i){return tileHTML(t,i,store)}).join('')+'</div>'+(d.note?'<p class="km-small">'+esc(d.note)+'</p>':'');
   app.innerHTML=h; window.scrollTo(0,0);
   function save(){try{localStorage.setItem('km-dash-'+id,JSON.stringify(store))}catch(e){}}
