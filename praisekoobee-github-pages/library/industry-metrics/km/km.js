@@ -337,12 +337,12 @@ function dashboard(L,id){var d=D.dash.filter(function(x){return x.id===id})[0],L
   function save(){try{localStorage.setItem('km-dash-'+id,JSON.stringify(store))}catch(e){}}
   function upd(){var a=parseFloat(document.getElementById('km-amber').value);a=isFinite(a)?a/100:0.05;
     d.tile.forEach(function(t,i){if(t[0]!=='kpi'&&t[0]!=='trend')return;var el=document.getElementById('km-t'+i);if(!el)return;var k=K[t[1]],tg=parseFloat(el.querySelector('input').value),v=parseFloat(t[0]==='kpi'?t[3]:t[3].split(',').slice(-1)[0]);
-      var rag=ragOf(v,tg,k.dir,a);el.setAttribute('data-rag',rag);el.querySelector('.km-rag').textContent=rag==='g'?'On target':rag==='a'?'Close to target':rag==='r'?'Off target':'No target'})}
+      var rag=ragOf(v,tg,k.dir,a);el.setAttribute('data-rag',rag);el.querySelector('.km-rag').textContent=rag==='g'?'On target':rag==='a'?'Close to target':rag==='r'?'Off target':k.dir==='context'?'Read in context':'No target'})}
   app.querySelector('#km-dash').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;store['t'+t.dataset.i]=t.value;save();upd()});
   document.getElementById('km-amber').addEventListener('input',function(){store.amber=this.value;save();upd()});
   document.getElementById('km-reset').addEventListener('click',function(){store={};save();dashboard(L,id)});
   upd()}
-function ragOf(v,t,dir,a){if(!isFinite(v)||!isFinite(t))return 'n';
+function ragOf(v,t,dir,a){if(!isFinite(v)||!isFinite(t)||dir==='context')return 'n';
   if(dir==='lower')return v<=t?'g':v<=t*(1+a)?'a':'r';
   if(dir==='range')return Math.abs(v-t)<=Math.abs(t)*a?'g':Math.abs(v-t)<=Math.abs(t)*a*2?'a':'r';
   return v>=t?'g':v>=t*(1-a)?'a':'r'}

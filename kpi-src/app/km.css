@@ -236,3 +236,6 @@ p.km-q span{display:block;font-family:var(--body);font-size:.62rem;letter-spacin
  .km-cmp{min-width:560px}
  .km-heat th,.km-heat td{padding:6px 8px;font-size:.8rem}
 }
+
+/* no double rule where the first guide follows the page heading */
+#km-app .page-head + .km-guide,#km-app .page-head + * > .km-guide:first-child{border-top:0;padding-top:8px}
