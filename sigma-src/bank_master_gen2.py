@@ -59,7 +59,7 @@ for rep, repro, part in [(0.0004, 0.0001, 0.0095), (0.0009, 0.0016, 0.0075)]:
       [(str(int(math.sqrt(part / grr))), 'That omits the 1.41 factor.'), (str(int(1.41 * math.sqrt(grr / part))) , 'That inverts the ratio.'), (str(int(1.41 * part / grr)), 'That uses variances instead of standard deviations.')],
       'ndc = 1.41 x (part standard deviation / gage standard deviation).', calc='%.2f' % (1.41 * math.sqrt(part / grr)))
 tol = 0.5; rep, repro = 0.0004, 0.0001
-N('VI', 'Gage R&R: percent tolerance', 'Apply', 'hard', 'The gage standard deviation (repeatability and reproducibility combined) is %.4f and the tolerance is %.1f. Using a 6 sigma spread, what is the gage R&R as a percent of tolerance?' % (math.sqrt(rep + repro), tol), pct(6 * math.sqrt(rep + repro) / tol),
+N('VI', 'Gage R&R: percent tolerance', 'Apply', 'hard', 'The gage standard deviation (repeatability and reproducibility combined) is %.5f and the tolerance is %.1f. Using a 6 sigma spread, what is the gage R&R as a percent of tolerance?' % (math.sqrt(rep + repro), tol), pct(6 * math.sqrt(rep + repro) / tol),
   [(pct(math.sqrt(rep + repro) / tol), 'That omits the 6 sigma spread.'), (pct(3 * math.sqrt(rep + repro) / tol), 'That uses a 3 sigma spread.'), (pct(6 * (rep + repro) / tol), 'That uses the variance, not the standard deviation.')],
   'Percent tolerance is six gage standard deviations over the tolerance.', calc='6 x %.4f / %.1f' % (math.sqrt(rep + repro), tol))
 # --- capability (4)
