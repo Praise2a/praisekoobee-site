@@ -418,3 +418,4 @@ export function selfTest() {
 
 // Shared numerical routines for subsequent DOE Lab design families.
 export {qr,line,term,t95,invalid,norm2,dot,seq,sum,avg,groupBy,constant,mainCols,key,factorial,prediction}
+export {betaI,fp,logGamma}

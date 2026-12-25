@@ -5,6 +5,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const controlKeys={uncoiler:'tension',forming:'speed',welder:'power',squeeze:'force',annealer:'temp',cooling:'flow',saw:'length',lathe:'rpm',coating:'pressure'};
 const units={speed:'m/min',tension:'kN',length:'m',power:'kW',force:'kN',temp:'°C',flow:'L/min',rpm:'rpm',pressure:'bar'};
 export function panelReading(id,state){
+ if(state.change?.station===id&&!state.unsafe&&!state.running)return state.change.label
  const key=controlKeys[id],value=state.values?.[key];
  if(state.unsafe)return 'STOP';
  if(state.reject)return 'CHECK';
@@ -583,33 +584,6 @@ export function makeMill(scene,renderer,small) {
  }
  for(let j=0;j<13;j++)box(-1.04+j*.33,2.36-j*.18,-7.55,.381,.07,1.21,grey);
  // Crews stay outside the guarding. Hard hats, hearing protection, reflective vests and visors.
- function operator(x,z,heading,hat=cream){
-   const local=(a,b,c)=>[x+a*Math.cos(heading)+c*Math.sin(heading),b,z-a*Math.sin(heading)+c*Math.cos(heading)];
-   function element(a,b,c,w,h,d,color){box(...local(a,b,c),w,h,d,color,mat,[0,heading,0])}
-   function limb(a,b,r,c){beam(...local(...a),...local(...b),r,c,mat)}
-   ground(x,z,1.24,1.01);
-   for(let s of [-1,1]){
-     const ankle=[s*.137,.103,s*.091],knee=[s*.124,.466,s*.073+.049];
-     element(s*.137,.077,s*.091+.05,.133,.136,.258,rubber);
-     limb(knee,ankle,.072,blue);limb(knee,[s*.1,.876,0],.093,navy);
-     limb([s*.134,.16,s*.09],[s*.133,.232,s*.085],.077,yellow);
-     limb([s*.207,1.301,0],[s*.252,1.082,.054],.069,navy);
-     limb([s*.252,1.082,.054],[s*.19,1.162,.282],.06,petrol);
-     oval(...local(s*.19,1.162,.283),.062,.07,.09,rubber,mat);
-   }
-   element(0,.887,0,.349,.192,.236,navy);
-   element(0,1.155,0,.386,.434,.24,orange);
-   for(let j of [.999,1.096])element(0,j,0,.399,.042,.252,yellow);
-   for(let s of [-1,1])element(s*.117,1.256,0,.052,.264,.25,yellow);
-   cyl(...local(0,1.435,0),.079,.127,'y',0xa06a48,mat);
-   oval(...local(0,1.533,.019),.112,.147,.109,0xb27453,mat);
-   element(0,1.561,.109,.186,.069,.047,dark);
-   for(let s of [-1,1])element(s*.109,1.547,.002,.063,.133,.093,red);
-   oval(...local(0,1.661,0),.139,.115,.137,hat);
-   cyl(...local(0,1.628,.031),.166,.028,'y',hat,paint);
- }
- operator(-2.43,1.96,2.45,yellow);operator(4.64,-2.69,.63);operator(-9.981,2.025,-2.602);operator(13.911,2.17,2.88,gold);
- operator(21.052,2.18,2.57);operator(26.516,-1.901,-2.58,gold);operator(8,2.17,-2.216);
  const trackers=[];
  for(let i=0;i<8;i++) trackers.push(dynamic(new T.TorusGeometry(.224,.011,4,26),paint,.01+i*1.72,Y,0,1,1,1,[0,pi/2,0]));
  for(const {geo,m,parts} of batches.values()){
@@ -650,7 +624,20 @@ export function makeMill(scene,renderer,small) {
    }
    blink.color.setHex(state.unsafe?0xff1b11:state.reject?0xff9111:state.running?0x3bffa4:0x7be1ff);
  }
+ const crew=new T.InstancedMesh(new T.CapsuleGeometry(1,1,3,8),new T.MeshStandardMaterial({roughness:.8}),480)
+ crew.frustumCulled=false;crew.castShadow=true;scene.add(crew)
+ const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
+   let index=0
+   stationTeam(t,state,(a,b,r,color)=>{
+     walkAxis.fromArray(b).sub(piece.position.fromArray(a))
+     piece.position.addScaledVector(walkAxis,.5)
+     piece.scale.set(r,(walkAxis.length()+1.35*r)/3,r)
+     piece.quaternion.setFromUnitVectors(walkUp,walkAxis.normalize())
+     piece.updateMatrix()
+     crew.setMatrixAt(index,piece.matrix);crew.setColorAt(index++,walkTone.set(color))
+   })
+   crew.count=index;crew.instanceMatrix.needsUpdate=true;crew.instanceColor.needsUpdate=true
    const v=state.values||{},run=state.running&&!state.unsafe,shock=run&&state.reject;
    streams.visible=run;
    if(run){
@@ -706,4 +693,75 @@ export function makeMill(scene,renderer,small) {
    scene.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.material?.map)resources.add(o.material.map);if(o.isInstancedMesh)o.dispose()});
    resources.forEach(o=>o.dispose());env.dispose();sun.shadow.dispose();
  }};
+}
+
+// One arrival per shift. Each role has a separate reach, review and rest pose.
+export function stationTeam(t,state,draw){
+ const {stations={},station,change}=state
+ const elapsed=change?(performance.now()-change.start)/1000:99
+ const ramp=v=>Math.max(0,Math.min(1,v))
+ const reach=ramp((elapsed-.45)*2)*ramp((2.6-elapsed)*2)
+ const posts=Object.entries(stations)
+ const seconds=(performance.now()-state.crossing)/1000
+ if(state.running&&state.crossing!=null&&seconds>=0&&seconds<3.9){
+   // Two separate pedestrian lanes, with a single crossing during the weld.
+   posts.push(['east',[2.45+1.36*(seconds-1.65),3.02]],['west',[2.45-1.36*(seconds-1.65),3.92]])
+ }
+ for(const [id,[x,z]] of posts){
+   const direction=id==='east'?1:id==='west'?-1:0
+   const active=id===station
+   if(!active&&station!=='plant'&&station!=='overview')continue
+   if(!active&&['saw','lab','bench'].includes(id))continue
+   const angle=x*.41
+   const adjust=change?.station===id?reach:0
+   for(const role of active?[0,1,2]:[0]){
+     const moving=id==='forming'||id==='annealer'
+     const left=moving&&!active&&!state.arrived?Math.max(0,3-t):0
+     const walk=direction?Math.sin(seconds*6.4+direction):Math.sin(left*5.6)*Math.min(1,left*3)
+     const dx=direction?0:[-.44,-1.18,.87][role]-left
+     const dz=direction?0:[.73,1.04,.92][role]+Math.min(.92,left)
+     const turn=direction?direction*Math.PI/2:[.55,.97,-.91][role]+Math.min(.96,left)
+     const wave=Math.sin(t*1.8+angle+role)
+     const nod=.5+.5*Math.sin(t*1.3+angle+role)
+     const shift=.023*wave+.055*adjust
+     const pt=(a,y,b)=>[x+dx+a*Math.cos(turn)+b*Math.sin(turn),y,z+dz+a*Math.sin(turn)-b*Math.cos(turn)]
+     const navy='#1f3448',boot='#182027',band='#fff290',hat=['#ffbc15','#f5f6ef','#38a6ed'][role],vest=['#f56a15','#c5dd3d','#2b78b7'][role]
+     for(const s of [-1,1]){
+       const end=direction?s*.31*walk:s*(.075+.26*walk),ankle=pt(s*.126,.104+Math.max(0,s*(direction?Math.cos(seconds*6.4+direction):walk))*.11,end),knee=pt(s*.12,.49,end*.45+.05)
+       draw(ankle,pt(s*.126,ankle[1],end+.125),.083,boot)
+       draw(ankle,knee,.078,navy);draw(knee,pt(s*.1,.88,0),.096,navy)
+       draw(pt(s*.125,.225,end*.86),pt(s*.125,.255,end*.82),.079,band)
+     }
+     draw(pt(0,.86,0),pt(0,.98,0),.168,navy)
+     draw(pt(0,.98,0),pt(0,1.31,shift),.189,vest)
+     draw(pt(0,1.062,shift*.3),pt(0,1.096,shift*.4),.194,band)
+     for(const s of [-1,1])draw(pt(.1*s,1.12,shift-.145),pt(.11*s,1.34,shift-.103),.026,band)
+     const head=shift+.045*nod
+     draw(pt(0,1.455,head),pt(0,1.55,head),.121,'#ab7252')
+     draw(pt(-.108,1.55,head+.08),pt(.108,1.55,head+.08),.035,boot)
+     draw(pt(0,1.626,head),pt(0,1.693,head),.144,hat)
+     draw(pt(-.105,1.62,head+.093),pt(.105,1.62,head+.093),.054,hat)
+     for(const s of [-1,1]){
+       draw(pt(.119*s,1.51,head),pt(.119*s,1.565,head),.052,boot)
+       const shoulder=pt(.205*s,1.32,shift)
+       let elbow=pt(.235*s,1.09,.127+shift),hand=pt(s*.14,1.18+.05*wave,.374)
+       if(direction||left){elbow=pt(.224*s,1.08,-s*.13*walk);hand=pt(.215*s,.85,.1-s*.22*walk)}
+       else if(!role&&s===1){
+         const target=[x+.08+.039*Math.sin(elapsed*10),1.067+.032*Math.cos(elapsed*10),z+.27]
+         const idle=pt(.158,1.16+.14*wave,.386+.066*nod)
+         hand=idle.map((v,i)=>v+(target[i]-v)*adjust)
+         elbow=pt(.255,1.064-.055*adjust,.135+.083*adjust)
+       }else if(role===1&&s===1){
+         hand=pt(.11,1.31+.12*wave,.45+.115*nod)
+         elbow=pt(.191,1.175,.19)
+       }else if(role===2&&s===1)hand=pt(.069*wave,1.185+.041*nod,.345)
+       else if(s===-1)hand=pt(-.159,1.115,.342)
+       draw(shoulder,elbow,.073,navy);draw(elbow,hand,.061,'#395168')
+       draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,'#212a32')
+     }
+     if(!direction&&!left){
+       for(let j=0;j<5;j++)draw(pt(-.155,1.09+.036*j,.346+.019*j),pt(.096,1.09+.036*j,.346+.019*j),.029,j===0||j===4?boot:'#8ad0e2')
+     }
+   }
+ }
 }

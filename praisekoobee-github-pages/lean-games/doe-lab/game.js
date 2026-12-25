@@ -1,3 +1,4 @@
+import {planner as powerPanel,sizing,gaugeExercise,point,batchReport,compareModels,methodChecks} from './methods.js'
 import {missions,groups,families,letter,meets,actual,random,shuffle,gaussian,path} from './missions.js'
 import * as core from './stats.js'
 import {renderAnalysis} from './charts.js'
@@ -10,7 +11,8 @@ import {scenario,finalKey,opening,planner,historyCSV,campaignTest} from './campa
 import * as tag from './taguchi.js'
 import {renderRobust} from './robust-plots.js'
 const cycles=()=>id==='5A'?8:id==='5B'?24:1
-const validation=()=>3*cycles()
+const confirmN=()=>s.opts.confirmN??3
+const validation=()=>confirmN()*cycles()
 const engine=()=>robust()?tag:surface()?surfaceEngine:core
 const keys=['Brief','Frame','Design','Build','Run','Analyze','Decide','Confirm','Debrief']
 const roles=['Control','Noise','Hold constant','Hard to change']
@@ -82,6 +84,7 @@ function resetState(){
  return {phase:0,seed:Math.floor(Math.random()*10000000)+1,answers:{},checks:{},loss:{},opts:{n:8,reps:1,centers:id==='3A'?6:id==='3B'?3:5,blocks:1,random:true,fold:false,face:false},plan:[],rows:[],log:[],used:0,manual:0,step:'guard',selected:[],settings:[],confirm:[],active:0}
 }
 function load(next,reset=false){
+ change=null;
  stop();$('drawer').close();id=next;m=missions.find(x=>x.id===id)
  s=null
  if(!reset)try{s=JSON.parse(prefs(id))}catch{}
@@ -93,6 +96,7 @@ function load(next,reset=false){
  F=m.factors.slice(0,id==='1A'?s.opts.n:undefined)
  sorted=false
  if(s.phase>=5)fitData()
+ if(s.step==='panel')s.measured=null
  if(s.step==='warm')s.step='start'
  if(s.phase===4&&s.step==='adjust')look(focus(s.active))
  else look(s.phase===4?focus(0):'overview')
@@ -100,9 +104,165 @@ function load(next,reset=false){
 }
 function loss(key,n){s.loss[key]=n}
 function go(n){s.phase=n;$('drawer').close();render(true)}
+let trialStage='',crossing=null
+const stageNames=['Stabilizing the line','Discarding startup stock','Collecting samples','Measuring samples','Recording result']
+function missionControls(row){
+ const ready=row.x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i]))
+ return '<h3>'+m.area+' · '+m.response+'</h3>'+note('Match the gold targets. Select a setting to see the operator adjust it. Each trial is measured and logged automatically.')+
+ F.map((f,i)=>'<div class="runControl"><div class="spread"><b>'+letter(i)+' · '+f.name+'</b><span class="kicker">Target '+actual(f,row.x[i])+' '+f.unit+'</span></div><div class="row">'+levels(i).map((v,j)=>btn('dial:'+i+'-'+j,actual(f,v)+(equal(v,row.x[i])?' ◇':''),s.settings[i]!=null&&equal(v,s.settings[i])?'chosen':'','aria-pressed="'+(s.settings[i]!=null&&equal(v,s.settings[i]))+'"')).join('')+'</div></div>').join('')+
+ '<label class="field">Operator note (optional)<input data-key="memo" maxlength="160" value="'+esc(s.memo)+'" placeholder="Log any unusual condition"></label>'+
+ foot(btn('millRun',icon('play')+' Run mill','main',ready?'':'disabled'),btn('sheet','Run sheet'))+
+ (ready?note('One run uses '+cash(m.cost)+' and '+m.per+' '+m.stock+'.'):note('Still to set · '+F.filter((f,i)=>s.settings[i]==null||!equal(s.settings[i],row.x[i])).map(f=>f.name).join(', ')))
+}
+function timedRun(){
+ if(s.step!=='panel'||s.alert||!run().x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i])))return
+ change=null;crossing=performance.now()
+ let i=0
+ function next(){
+ if(i===5){trialStage='';crossing=null;record();return}
+ trialStage=stageNames[i]
+ if(i===0)look(F.some(f=>f.machine==='welder')?'overview':focus(0))
+ if(i===3){look(gauge());s.measured=measure(run(),s.settings,s.used)}
+ render();i++;timer=setTimeout(next,i===5?1150:900)
+ }
+ next();$('mill').scrollIntoView({block:'start'})
+}
+function recent(){
+ const r=s.rows.at(-1)
+ if(!r)return ''
+ return call('<b>Run '+s.rows.length+' recorded · '+fmt(r.y)+' '+m.unit+(m.response2?' · '+fmt(r.y2)+' '+m.unit2:'')+'</b>'+note('Samples · '+r.samples.map(v=>fmt(v)).join(' / ')) +btn('sheet','Review run sheet'))
+}
+
+let practice,change
+function adjustStation(station,name,label){
+ change={station,name,label,start:performance.now()}
+}
+function crewNote(){
+ if(!['welder','forming','squeeze','cooling','annealer','inspection','uncoiler','saw','bench','lab','coating','lathe'].includes(cam))return ''
+ return '<div class="teamNote" role="status">'+(change?.station===cam?'<strong>'+esc(change.name)+' · '+esc(change.label)+'</strong> &nbsp; ':'')+'🟡 Operator &nbsp; ⚪ Supervisor &nbsp; 🔵 Quality lead</div>'
+}
+
+function powerConfig(){
+ if(practice){
+ const {k,reps,centers}=practice
+ return {base:2**k,terms:2**k,reps,centers,blocks:1,limit:5,slots:Infinity,method:'2-Level Factorial Design',description:'All factorial interactions are retained.'}
+ }
+ if(!['1A','2A','2B'].includes(id))return null
+ const {blocks,reps,centers,fold}=s.opts
+ const pb=id==='1A',base=pb?(fold?24:12):8
+ return {base,terms:pb?1+F.length+Number(fold):8,reps,centers:id==='2A'?centers:0,blocks,limit:s.campaign||id==='2B'?1:2,slots:remaining(validation()),method:pb?'Plackett-Burman Design':'2-Level Factorial Design',description:pb?'Main effects'+(fold?' and AB':'')+' are fitted.':'All eight independent corner coefficients are fitted.'}
+}
+function powerValues(){
+ const sd=practice?2:m.sd
+ return (practice||s).powerInputs??{delta:sd*2,sd,alpha:.05,target:.8}
+}
+function showPower(){
+ const cfg=powerConfig()
+ return cfg?powerPanel(cfg,powerValues()):note('This design requires a different power model. Its run counts follow the planned design and resource limits.')
+}
+function usePower(n){
+ const cfg=powerConfig()
+ if(!cfg||n<cfg.blocks||n>cfg.limit)return
+ if(practice){practice.reps=n;practiceView()}
+ else{s.opts.reps=n;s.plan=plan();s.checks={};render()}
+ if($('powerPlan'))$('powerPlan').open=true
+}
+function typeCode(x){
+ const kind=point(id,x)
+ return ({Corner:1,Center:0,Axial:-1,Edge:2})[kind]??kind
+}
+function moreAnalysis(){
+ if(s.campaign||!['1A','1B','2A','2B'].includes(id))return ''
+ return (id==='2A'&&s.opts.blocks===1?compareModels(s.rows):'')+(s.opts.blocks===1?batchReport(s.rows,F.map(f=>f.name)):note('The exploratory unblocked comparisons are disabled for a blocked study.'))
+}
+
+const replicateHelp='One replicate runs every combination once with independent resets. Three pieces from one run give one response. Choose replication using the smallest effect worth detecting, expected run-to-run variation, desired power and available resources.'
+function trialPlan(t){
+ const n=2**t.k,total=n*t.reps+t.centers
+ if(t.stage)return call('Run '+t.current+' of '+t.total+' · '+t.kind)
+ return '<h3>Plan a two-level factorial</h3>'+select('pk','Factors and runs per replicate',[2,3,4,5].map(k=>[k,k+' factors · '+2**k+' runs']),t.k)+
+ '<div class="grid">'+missions[0].factors.slice(0,5).map((f,i)=>check('vary'+i,f.name,t.vary.includes(i))).join('')+'</div>'+note('Check the factors to vary. Unchecked controls stay at the settings above. Select at least two.')+
+ '<div class="grid">'+select('preps','Independent replicates',[1,2,3,4,5],t.reps)+select('pcenters','Total center runs',[0,1,2,3,4,5,6],t.centers)+'</div>'+
+ call('<b>'+n+' × '+t.reps+' + '+t.centers+' centers = '+total+' runs</b><br>'+total*3+' sample pieces · '+total+' run means')+
+ note('The factorial uses the low and high settings above. Center runs use the midpoint of each varied factor. Other settings stay fixed. Order is randomized.')+
+ '<details><summary>How many replicates?</summary>'+note(replicateHelp)+'<p>Angle and cooling have symmetric quadratic effects in this simulation. Two levels can miss them. Centers test overall curvature.</p></details>'+
+ showPower()+foot(btn('four','Run '+total+' trials','main'))
+}
+function practicePlan(t){
+ const limits=[[170,190],[18,22],[36,44],[3,5],[30,50]]
+ const rows=[]
+ for(let r=1;r<=t.reps;r++)for(let j=0;j<2**t.k;j++){
+ rows.push({rep:r,std:j+1,values:limits.map(([lo,hi],i)=>!t.vary.includes(i)?t['abcde'[i]]:j&(1<<t.vary.indexOf(i))?hi:lo)})
+ }
+ for(let j=0;j<t.centers;j++)rows.push({rep:'',std:'Center',values:limits.map(([lo,hi],i)=>t.vary.includes(i)?(lo+hi)/2:t['abcde'[i]])})
+ return shuffle(rows,Date.now())
+}
+function practiceView(){
+ const t=practice,r=t.rows.at(-1),busy=t.stage>0
+ $('desk').className=t.full?'facility':''
+ $('station').hidden=!!t.full
+ $('extra').hidden=!!t.full
+ html('tools',btn('audio',icon(muted?'mute':'sound')+' Sound')+btn('leave',s.phase===0?'Start mission':'Resume mission'))
+ html('track','')
+ html('metrics', '<div style="grid-column:1/-1">'+icon('plant')+'Free practice · Practice readings stay separate. Start a mission to record scored trials.</div>')
+ html('foottools','')
+ const values={power:t.a,speed:t.b,force:t.c,angle:t.d,flow:t.e}
+ const status=['Ready','Feeding strip','Welding seam','Inspecting three samples'][t.stage]
+ factory?.update({crossing:busy?t.crossing:null,change:busy?null:change,running:busy,reject:!busy&&r?.y>=25,values,reading:busy?status:r?fmt(r.y,1):'READY'})
+ if(volume)volume.gain.setTargetAtTime(!muted&&busy?.024:0,sound.currentTime,.08)
+ html('cam','<span><i class="led"></i>'+cameras[cam]+'</span>'+btn('facility',t.full?'Show controls':icon('expand')+' Full facility'))
+ html('cameraBar',btn('cam:overview','Overview')+btn('cam:plant','Whole plant')+btn('cam:welder','Welder')+btn('cam:inspection','Inspection')+crewNote())
+ html('instrument','<div role="status">'+status+' · '+t.a+' kW · '+t.b+' m/min'+(busy?'<progress max="4" value="'+t.stage+'"></progress>':'')+'</div>')
+ const toggle=(key,label,opts)=>'<h3>'+label+'</h3><div class="row">'+opts.map(v=>btn('try'+key+':'+v,v,t[key]===v?'chosen':'',busy?'disabled':'')).join('')+'</div>'
+ const diff=r&&t.rows.length>1?r.y-t.rows.at(-2).y:null
+ html('station',kicker('Hands-on experiment')+'<h2>Can you fix the weld?</h2><p>Get weld severity below 25 points. Lower is better. Choose your settings, then run the mill.</p>'+
+ (busy?call(status+'…'):r?call('<b>'+fmt(r.y,2)+' points · '+(r.y<25?'Pass':'Hold')+'</b>'+(diff===null?'': ' · '+fmt(Math.abs(diff),2)+(diff<0?' lower':' higher')+' than last run')+'<p>Samples · '+r.parts.map(v=>fmt(v,2)).join(' · ')+'</p>'):'<p>Run the starting settings first. Then change power and run again at the same speed.</p>')+
+ toggle('a','Weld power · kW',[170,180,190])+toggle('b','Line speed · m/min',[18,20,22])+toggle('c','Squeeze force · kN',[36,40,44])+toggle('d','Vee angle · °',[3,4,5])+toggle('e','Cooling flow · L/min',[30,40,50])+
+ foot(btn('trial',icon('play')+(busy?'Running…':'Run one trial at these settings'),'flat',busy?'disabled':''))+trialPlan(t))
+ let message=''
+ const means=[18,22].map(b=>[170,190].map(a=>avg(t.rows.filter(q=>q.batch===t.batch&&q.a===a&&q.b===b&&q.c===t.c&&q.d===t.d&&q.e===t.e).map(q=>q.y))))
+ if(r?.vary.join()==='0,1'&&means.flat().every(Number.isFinite))message=call('Raising power from 170 to 190 kW changed average severity by '+fmt(means[0][1]-means[0][0],2)+' points at 18 m/min and '+fmt(means[1][1]-means[1][0],2)+' at 22 m/min. Different changes suggest an interaction. Repeat the experiment before drawing conclusions.')
+ html('extra',r?'<div class="plate"><div class="spread"><h3>Trial history</h3>'+btn('trialCSV','Download CSV')+'</div>'+message+(!busy&&r.std!=='Single'?batchReport(t.rows.filter(q=>q.batch===t.batch),r.vary.map(i=>missions[0].factors[i].name)):'')+table(['Run','Experiment','Rep','Std','kW','m/min','kN','°','L/min','Severity','Result'],t.rows.map((q,i)=>[i+1,q.batch,q.rep,q.std,q.a,q.b,q.c,q.d,q.e,fmt(q.y,2),q.y<25?'Pass':'Hold']).reverse())+'</div>':'')
+}
+function practiceAction(cmd,v){
+ const t=practice
+ if(cmd==='facility'){t.full=!t.full;look(t.full?'plant':'overview');$('mill').scrollIntoView({block:'start'});return}
+ if(cmd==='leave'){change=null;$('station').hidden=$('extra').hidden=false;clearTimeout(t.timer);practice=null;look(t.cam);render(true);if(s.phase===0&&!(s.campaign&&id==='1A'))lesson();return}
+ if(cmd==='audio')return soundSwitch()
+ if(cmd==='cam')return look(v)
+ if(cmd==='trialCSV')return saveFile('Mill-test',[['RunOrder','Experiment','Replicate','StdOrder','PtType','Blocks','Power kW','Speed m/min','Force kN','Vee angle degrees','Cooling L/min','Piece 1','Piece 2','Piece 3','Severity','Varied factors'],...t.rows.map((r,i)=>[i+1,r.batch,r.rep,r.std,r.std==='Single'?'Single':r.std==='Center'?0:1,1,r.a,r.b,r.c,r.d,r.e,...r.parts,r.y,r.std==='Single'?'':r.vary.map(i=>missions[0].factors[i].name).join(' | ')])])
+ if(t.stage)return
+ if(/^try[a-e]$/.test(cmd)){const k=cmd.at(-1);t[k]=+v;const station=({a:'welder',b:'forming',c:'squeeze',d:'forming',e:'cooling'})[k]
+ const f=missions[0].factors['abcde'.indexOf(k)]
+ adjustStation(station,f.name,v+' '+f.unit);look(station)
+ if($('viewport').getBoundingClientRect().top<0)$('mill').scrollIntoView({block:'start'})
+ return}
+ if(!['trial','four'].includes(cmd))return
+ change=null
+ const queue=cmd==='four'?practicePlan(t):[{rep:'',std:'Single',values:[t.a,t.b,t.c,t.d,t.e]}]
+ t.batch++;t.total=queue.length;t.current=0;t.kind=cmd==='four'?'Randomized factorial':'Single trial'
+ let row
+ $('mill').scrollIntoView({block:'start'})
+ function tick(){
+ if(!t.stage){row=queue.shift();t.current++;[t.a,t.b,t.c,t.d,t.e]=row.values;t.crossing=performance.now()}
+ if(++t.stage<4){
+ if(t.full)practiceView();else if(t.stage===1)look('overview');else if(t.stage===3)look('inspection');else practiceView()
+ t.timer=setTimeout(tick,1300);return
+ }
+ const {a,b,c,d,e}=t,x=[(a-180)/10,(b-20)/2,(c-40)/4,d-4,(e-40)/10,0,0,0],model=missions.find(q=>q.id==='1A')
+ const y=model.model(x)+6*x[3]**2+3*x[4]**2+model.sd*gaussian(Math.random),u=gaussian(Math.random)*.5,w=gaussian(Math.random)*.5
+ t.rows.push({x:t.vary.map(i=>x[i]),vary:t.vary.slice(),reject:y>=25,batch:t.batch,rep:row.rep,std:row.std,a,b,c,d,e,y,parts:[y+u,y+w,y-u-w]})
+ t.stage=0
+ if(queue.length)tick()
+ else look(t.full?'plant':'overview')
+ }
+ tick()
+}
+
 function render(scroll=false){
+ if(practice)return practiceView()
  save()
- html('tools',btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
+ html('tools',(s.phase!==4&&!s.testing?btn('practice',icon('play')+'Free practice','main'):'')+btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
  html('track',keys.map((k,i)=>'<div '+(s.phase===i?'aria-current="step"':s.phase>i?'class="done"':'')+'><span>'+pad(i+1)+'</span>'+k+'</div>').join(''))
  const meter=(ic,key,value)=>'<div>'+icon(ic)+'<div><small>'+key+'</small><b>'+value+'</b></div></div>'
  html('metrics',meter('plant','Northline Steel &amp; Tube',m.area)+meter('budget','Budget left',cash(m.budget-m.cost*s.used))+meter('clock','Time left',time(m.hours*60-s.used*m.minutes))+meter('box','Stock left',(m.material-m.per*s.used).toLocaleString()+' '+m.stock)+meter('sheet','Per trial',cash(m.cost)))
@@ -110,6 +270,8 @@ function render(scroll=false){
  html('extra','')
  html('station',[brief,frame,choose,build,floor,analysis,decide,confirm,debrief][s.phase]())
  if(s.phase===5)charts()
+ if(s.phase===4&&s.step==='panel'&&!trialStage&&matchMedia('(max-width:930px)').matches&&$('viewport').getBoundingClientRect().bottom<90)tell(cameras[cam]+' · '+(change?.label||'Match the run sheet'))
+ if(s.phase===4&&!auto&&!trialStage)html('extra','<details class="plate"><summary>Mission run sheet · '+s.rows.length+' / '+booked()+' recorded</summary>'+sheet()+'</details>')
  if(s.phase===4&&matchMedia('(max-width:930px)').matches&&s.step==='adjust'&&!auto&&$('viewport').getBoundingClientRect().top<54)$('mill').scrollIntoView()
  html('foottools',btn('guide',icon('book')+'Field guide','flat')+btn('checklist',icon('download')+'Checklist','flat')+(booked()?btn('sheet',icon('sheet')+'Run sheet','flat')+btn('csv',icon('download')+'CSV','flat'):'')+btn('restart',icon('reset')+'Restart','flat'))
  if(!memory)$('foottools').insertAdjacentHTML('beforeend',note('Browser storage is disabled. Export before leaving.'))
@@ -120,13 +282,13 @@ function brief(){
  return heading(m.title)+'<p class="hero-copy">'+m.brief+'</p><div class="quote">'+m.ask+'<small>Elena Ruiz &nbsp;·&nbsp; Plant manager</small></div><div class="target"><span>'+m.response+'</span><b>'+esc(goal())+'</b></div>'+note('You lead continuous improvement. Each trial uses '+m.per+' '+m.stock+' and '+m.minutes+' minutes.')+(s.campaign&&id==='1A'?opening():foot(btn('lesson','Start mission '+icon('next'),'main fill')))
 }
 function lesson(){
- dialog('One-minute lesson',kicker(groups[id[0]]+' / '+families[id])+'<h3>When to use it</h3><p>'+m.why+'</p><h3>Where it falls short</h3><p>'+m.caution+'</p>'+call('<b>Common mistake</b><p>'+m.mistake+'</p>')+'<details><summary>Trial procedure</summary>'+guideHTML()+'</details>'+foot(main('frame','Frame the problem')))
+ dialog('One-minute lesson',kicker(groups[id[0]]+' / '+families[id])+'<h3>When to use it</h3><p>'+m.why+'</p><h3>Where it falls short</h3><p>'+m.caution+'</p>'+call('<b>Common mistake</b><p>'+m.mistake+'</p>')+'<details><summary>Trial procedure</summary>'+guideHTML()+'</details>'+(mode==='Guided'&&!s.campaign&&s.phase===0?call('<b>Ready to test?</b><p>The crew has prepared a randomized '+families[id]+' plan and checked the reference gauge. Review the run sheet and sign off before running the mill. Your guided score covers execution through handover, excluding framing and design.</p>')+foot(main('assisted','Use prepared run sheet'),btn('frame','Design it myself')):foot(main('frame','Frame the problem'))))
 }
 function guideHTML(){return guide.map(([k,t])=>'<h3>'+k+'</h3><p>'+t+'</p>').join('')}
 function frame(){
  const extra=id==='1A'&&!s.campaign?select('n','Suspected factors',[8,9,10,11],F.length):''
  const ref=m.reference,delta=robust()?.1:m.sd*.15
- return heading('Define a good part')+'<div class="split"><div><p>'+m.brief+'</p>'+choices('objective','Business objective',[m.objective,'Maximize output regardless of rejects','Reduce only the cycle time'])+choices('response','Primary measurement',[m.response,'Minutes per meeting','Shift output'])+
+ return heading('Define a good part')+btn('gage:0','Run crossed Gage R&R exercise')+'<div class="split"><div><p>'+m.brief+'</p>'+choices('objective','Business objective',[m.objective,'Maximize output regardless of rejects','Reduce only the cycle time'])+choices('response','Primary measurement',[m.response,'Minutes per meeting','Shift output'])+
  '<div class="slab"><h3>Gauge check</h3><p>Reference '+ref+' '+m.unit+'. Accept bias and range up to '+fmt(3*delta,4)+' each.</p>'+
  table(['Gauge','Three readings'],[['Q1',[-1,1,0].map(d=>fmt(ref+d*delta,4)).join(' · ')],['Q2',[5,6,6].map(d=>fmt(ref+d*delta,4)).join(' · ')]])+
  choices('gauge','Release for trials',['Q1','Q2','Both'])+note('A quick bias and repeatability check. A full gauge R&amp;R also needs parts and operators.')+'</div>'+extra+'</div><div><h3>Set the operating envelope</h3>'+note('Assign each variable. '+(id==='2D'?'Shift is a scheduled window. ':id==='2C'?'Temperature requires a full heat reset. ':'')+'Use the validated limits for this product. Other limits require a separate qualification.')+
@@ -144,7 +306,7 @@ function checkFrame(){
  go(2)
 }
 function choose(){
- return heading('Choose the experiment')+'<div class="split"><div><p class="hero-copy">'+m.objective+'.</p><p>'+m.brief+'</p>'+hint(m.why)+note('Plan for three independent confirmation trials. The mission compares your design with the one approved by the plant team.')+'</div><div class="slab">'+select('family','Design family',[['','Choose…'],...Object.entries(families),['ofat','One factor at a time']],s.answers.family)+
+ return heading('Choose the experiment')+'<div class="split"><div><p class="hero-copy">'+m.objective+'.</p><p>'+m.brief+'</p>'+hint(m.why)+note('Reserve independent confirmation trials. The mission compares your design with the one approved by the plant team.')+'</div><div class="slab">'+select('family','Design family',[['','Choose…'],...Object.entries(families),['ofat','One factor at a time']],s.answers.family)+
  select('why','Justification',[['','Choose…'],...shuffle([id,...shuffle(Object.keys(reasons).filter(k=>k!==id),s.seed).slice(0,3)],s.seed+17).map(k=>[k,reasons[k]])],s.answers.why)+(robust()?choices('sn','Signal-to-noise measure',[id==='5A'?'Nominal is best · mean² / variance':'Dynamic · slope² / residual MSE','Larger is better','Smaller is better']):'')+foot(main('design','Submit plan'))+'</div></div>'
 }
 function design(){
@@ -185,9 +347,12 @@ const detail=()=>s.campaign&&id==='2A'?'Eight full-factorial corners. No pure er
 })[id]||m.detail
 function build(){
  const o=s.opts,n=booked()-s.rows.length,left=remaining(n+validation())
- return heading('Book the trials')+'<div class="split"><div>'+kicker(families[id])+'<p>'+detail()+'</p>'+note(path(id)+' › '+families[id])+
- '<div class="grid">'+select('reps','Complete replicates',split()||robust()||s.campaign||id==='2B'?[1]:[1,2],o.reps)+
- (!s.campaign&&(id==='2A'||id[0]==='3')?select('centers','Center runs',id==='2A'?[2,3,4,5,6]:[3,4,5,6],o.centers):'')+
+ const fixed=split()||robust()||s.campaign||id==='2B'
+ const breakdown=id==='2A'?('8 corners × '+o.reps+' replicates + '+o.centers+' total centers'):id==='2C'?'6 heats × 4 subplots':id==='2D'?'6 shift windows × 9 combinations':robust()?'9 control settings × '+cycles()+' observations':s.campaign?.carried?'20 surface runs less 8 reused corners':(n/o.reps)+' runs × '+o.reps+' complete design sets'
+ return heading('Plan runs and replicates')+call('<b>'+breakdown+' = '+n+' experimental runs</b><p>Reserve '+validation()+' confirmation runs separately. Total needed · '+(n+validation())+' of '+remaining(0)+' available slots.</p>'+note(replicateHelp)+(fixed?note('This scenario fixes the number of design sets because of its scheduled trial windows or noise array.'):' '))+showPower()+btn('gage:0','Check Gage R&R')+'<div class="split"><div>'+kicker(families[id])+'<p>'+detail()+'</p>'+note(path(id)+' › '+families[id])+
+ '<div class="grid">'+select('reps','Independent design replicates',fixed?[1]:[1,2],o.reps)+
+ (!s.campaign&&(id==='2A'||id[0]==='3')?select('centers',id==='2A'?'Total center runs':'Centers per replicate',id==='2A'?(o.blocks===2?[2,4,6]:[2,3,4,5,6]):[3,4,5,6],o.centers):'')+
+ (s.campaign||robust()?note('Three independent confirmation sets reserved.'):select('confirmN','Independent confirmations',[2,3,4,5],confirmN()))+
  (limits()?select('blocks','Material blocks',o.reps===1?[1]:[1,2],o.blocks):note(split()?'Grouped by window.': 'Fixed structure for this study.'))+
  (id==='3A'?select('face','Axial distance',[[0,'Rotatable · 1.682'],[1,'Face centered · 1']],+o.face):'')+'</div>'+
  check('random','Randomize within permitted groups',o.random)+
@@ -228,20 +393,22 @@ function levels(i){
  return [...new Set(s.plan.map(r=>r.x[i]))].sort((a,b)=>a-b)
 }
 function hud(){
+ if(practice)return practiceView()
  if(!s||!F)return
- const running=s.phase===4&&(['warm','discard','sample'].includes(s.step)||auto)||s.phase===7&&s.testing
+ const running=!!trialStage||s.phase===4&&(['warm','discard','sample'].includes(s.step)||auto)||s.phase===7&&s.testing
  const unsafe=s.phase===4&&!!s.alert
  const reject=!!(s.phase===4&&(s.measured?.reject||s.fault||auto&&s.rows.at(-1)?.reject))
  const values={},z=s.phase===4?s.settings:s.phase===7?s.choice:[]
  F.forEach((f,i)=>{if(z?.[i]!=null)values[f.key]=actual(f,z[i])})
  const reading=s.phase===4&&s.measured?fmt(s.measured.y,2):''
- factory?.update({running,unsafe,reject,step:s.step,values,reading})
+ factory?.update({crossing,change:running?null:change,running,unsafe,reject,step:s.step,values,reading})
  if(volume)volume.gain.setTargetAtTime(!muted&&running?.024:0,sound.currentTime,.08)
  html('cam','<span><i class="led '+(unsafe||reject?'red':'')+'"></i> '+(factory?.mode||'')+' &nbsp; / &nbsp; '+cameras[cam]+'</span>'+btn('expand',icon('expand'),'','aria-label="Expand mill view"'))
- html('cameraBar',btn('cam:overview','Overview',cam==='overview'?'chosen':'')+btn('cam:plant','Plant',cam==='plant'?'chosen':'')+select('camera','Camera',Object.entries(cameras),cam,true)+btn('cam:'+gauge(),'Gauge')+btn('cam:lab','Lab','optional'))
+ html('cameraBar',btn('cam:overview','Overview',cam==='overview'?'chosen':'')+btn('cam:plant','Plant',cam==='plant'?'chosen':'')+select('camera','Camera',Object.entries(cameras),cam,true)+btn('cam:'+gauge(),'Gauge')+btn('cam:lab','Lab','optional')+crewNote())
  let panel=''
  const i=s.active,f=F[i]
- if(unsafe)panel='<span style="color:#ffae86">STOP &nbsp;·&nbsp; '+s.alert+'</span>'
+ if(trialStage)panel=trialStage+(s.measured?' · '+reading+' '+m.unit:'')+'<progress max="5" value="'+(stageNames.indexOf(trialStage)+1)+'"></progress>'
+ else if(unsafe)panel='<span style="color:#ffae86">STOP &nbsp;·&nbsp; '+s.alert+'</span>'
  else if(s.phase===4&&s.step==='adjust'&&f&&focus(i)===cam&&run()){
  const v=s.settings[i],cur=v==null?'—':actual(f,v)
  panel='<div>'+letter(i)+' / '+f.name+' &nbsp; · &nbsp; Set '+actual(f,run().x[i])+' '+f.unit+'</div><div class="display"><span class="dial" style="transform:rotate('+((v||0)*64)+'deg)"></span>'+cur+' '+f.unit+'</div><div class="row">'+levels(i).map(l=>btn('set:'+l,actual(f,l),v!=null&&equal(l,v)?'chosen':'')).join('')+btn('apply',icon('tick')+' Apply')+'</div>'
@@ -252,6 +419,7 @@ function hud(){
  html('instrument',panel?'<div>'+panel+'</div>':'')
 }
 function prepare(){
+ change=null;
  s.step='guard';s.active=0;s.fault='';s.settings=F.map(()=>null);s.measured=null;s.memo='';s.alert=''
  if(s.rows.length===s.eventAt&&!s.eventDone){s.alert=['Die fracture','Incoming lot change','Missing sample'][s.eventType];auto=false}
  look(focus(0));render()
@@ -261,15 +429,17 @@ function floor(){
  if(!row)return '<p>Checking run log…</p>'
  const name=sampleId(s.rows.length+1)
  const title=kicker('Trial '+(s.rows.length+1)+' of '+booked()+' &nbsp; · &nbsp; '+clock())+'<progress max="'+booked()+'" value="'+s.rows.length+'"></progress>'
+ if(trialStage)return title+'<h2>'+trialStage+'</h2><p>'+settings(row.x)+'</p>'+(s.measured?call('Samples · '+s.measured.samples.map(v=>fmt(v)).join(' / ')):'')
  if(auto)return title+'<h2>Running trials</h2><p>'+settings(row.x)+'</p>'+call('Automated resets, stabilization, discard, sampling and measurement. Stops on exceptions.')+btn('pause','Pause at next reset')
  if(s.step==='exhausted')return title+heading('Capacity exhausted')+call('The remaining trials exceed the approved resources. Export the log before starting a new shift.')+btn('restart','Restart')
  if(s.alert)return title+'<h2 class="warn">'+s.alert+'</h2>'+call(s.alert==='Safety interlock'?'Start prevented. Have the authorized operator verify guards and lockout clearance before resetting.':s.eventType===0?'Quality isolated the worn die. Replace it to the qualified specification and recheck the first article.':s.eventType===1?'Stores delivered another lot. Keep lots within their planned blocks. An unplanned switch can confound the comparison.':'A label is missing. Quarantine the piece and repeat this run before advancing.')+foot(main('resolve',s.alert==='Safety interlock'?'Reset interlock':['Replace and verify','Restore booked lot','Repeat missing run'][s.eventType]||'Reset interlock'),btn('ignore','Continue anyway'))
  const i=s.active,step=s.step
  let task=''
  if(step==='guard'){
- task='<h3>Release the line</h3>'+note('Confirm guards are closed and the authorized operator has cleared the lockout. Reset all settings for this run.')+
- foot(main('guard','Verify & reset'),btn('unsafe','Start unchecked','flat'))
- }else if(step==='adjust'){
+ task=recent()+'<h3>Release the line</h3>'+note('Confirm guards are closed and the authorized operator has cleared the lockout. Reset all settings for this run.')+
+ foot(main('panel','Verify guards & test experiment'),btn('guard','Manual step-by-step'),btn('unsafe','Start unchecked','flat'))
+ }else if(step==='panel')task=missionControls(row)
+ else if(step==='adjust'){
  task='<h3>'+F[i].name+' · '+cameras[focus(i)]+'</h3>'+note('Use the control on the machine view. Match the run sheet and apply each setting.')+(cam!==focus(i)?btn('focus:'+i,'Open control'):'')+
  table(['Set point','Plan','Actual'],F.map((f,j)=>[btn('focus:'+j,letter(j)+' · '+f.name,j===i?'chosen':''),actual(f,row.x[j])+' '+f.unit,s.settings[j]==null?'—':'<span class="'+(equal(s.settings[j],row.x[j])?'good':'warn')+'">'+actual(f,s.settings[j])+'</span>']))
  }else if(step==='start')task='<h3>Verify the set points</h3><p>'+settings(s.settings)+'</p>'+foot(main('start','Start line'),btn('focus:0','Edit settings'))
@@ -302,7 +472,7 @@ function measure(row,x,k,confirming=false,fault=''){
  const y2=m.model2?m.model2(x)+gaussian(rand)*(m.sd2||0):null
  return {...row,x:[...x],planned:row.x,y:avg(samples),y2,samples,time:stamp(k*m.minutes),operator:operator(row),reason:fault,reject:!meets(m,id==='5B'?y/row.signal:y,y2)}
 }
-function stop(){clearTimeout(timer);auto=false}
+function stop(){trialStage='';crossing=null;clearTimeout(timer);auto=false}
 function record(){
  const r={...s.measured,note:s.memo,order:s.rows.length+1}
  s.used++;s.log.push(r)
@@ -324,8 +494,16 @@ function deviation(reason){
  loss('Execution deviation',5);save()
 }
 function execute(cmd,v){
- if(auto&&cmd!=='pause')return
+ if(trialStage||auto&&cmd!=='pause')return
  switch(cmd){
+ case 'panel':s.step='panel';look(focus(0));break
+ case 'dial':{
+ if(s.step!=='panel')return
+ const [i,j]=v.split('-').map(Number),z=levels(i)[j],f=F[i]
+ s.settings[i]=z;s.active=i
+ adjustStation(f.machine,f.name,actual(f,z)+' '+f.unit);look(f.machine)
+ break}
+ case 'millRun':return timedRun()
  case 'guard':s.step='adjust';look(focus(s.active));break
  case 'unsafe':s.alert='Safety interlock';loss('Bypassed checks',8);s.log.push({...run(),order:s.rows.length+1,time:clock(),reason:s.alert,y:null});break
  case 'ignore':loss('Ignored line stop',7);tell('Line interlocked. Resolve the exception before continuing.');break
@@ -335,7 +513,7 @@ function execute(cmd,v){
  s.log.push({...run(),order:s.rows.length+1,time:clock(),reason:s.alert+' · cleared',y:null})
  s.alert='';break
  case 'focus':s.active=+v;s.step='adjust';look(focus(+v));break
- case 'set':s.settings[s.active]=+v;break
+ case 'set':s.settings[s.active]=+v;adjustStation(cam,F[s.active].name,actual(F[s.active],+v)+' '+F[s.active].unit);break
  case 'apply':{
  const i=s.active
  if(s.settings[i]===null)return tell('Select a value on the control first.')
@@ -361,13 +539,13 @@ function execute(cmd,v){
 function sheet(){
  const rows=s.plan.map((r,i)=>({...r,i}))
  if(sorted)rows.sort((a,b)=>a.std-b.std)
- return table(['Run','Std','Group',...F.map((f,i)=>letter(i)+' · '+f.name+'<small>'+f.unit+'</small>'),...(robust()?['Noise / signal']:[]),m.response,...(m.response2?[m.response2]:[])],rows.map(r=>[r.i+1,r.std,r.block,...r.x.map((v,i)=>actual(F[i],v)),...(robust()?[noiseText(r)]:[]),fmt(s.rows[r.i]?.y),...(m.response2?[fmt(s.rows[r.i]?.y2)]:[])]))
+ return table(['RunOrder','StdOrder','Point type',robust()?'Inner group':split()?'Window':'Blocks',...F.map((f,i)=>letter(i)+' · '+f.name+'<small>'+f.unit+'</small>'),...(robust()?['Noise / signal']:[]),m.response,...(m.response2?[m.response2]:[])],rows.map(r=>[r.i+1,r.std,point(id,r.x),r.block,...r.x.map((v,i)=>actual(F[i],v)),...(robust()?[noiseText(r)]:[]),fmt(s.rows[r.i]?.y),...(m.response2?[fmt(s.rows[r.i]?.y2)]:[])]))
 }
 function exportCSV(){
  if(s.campaign)return historyCSV(s)
- const heads=['Status','Run','Label','StdOrder','Group','Time','Operator',...F.map(f=>'Planned '+f.name),...F.map(f=>f.name+' '+f.unit),...F.map((f,i)=>letter(i)+' coded'),...(robust()?['Thickness mm','Ambient C','Operator code','Signal']:[]),'Sample 1','Sample 2','Sample 3',m.response+' '+m.unit,...(m.response2?[m.response2+' '+m.unit2]:[]),'Event','Notes']
+ const heads=['Status','RunOrder','Label','StdOrder','PtType','Blocks','Time','Operator',...F.map(f=>'Planned '+f.name),...F.map(f=>f.name+' '+f.unit),...F.map((f,i)=>letter(i)+' coded'),...(robust()?['Thickness mm','Ambient C','Operator code','Signal']:[]),'Sample 1','Sample 2','Sample 3',m.response+' '+m.unit,...(m.response2?[m.response2+' '+m.unit2]:[]),'Event','Notes']
  const rows=[...s.log,...s.plan.slice(s.rows.length).map((r,i)=>({...r,pending:true,order:s.rows.length+1+i})),...s.confirm.map((r,i)=>({...r,confirm:true,order:i+1}))]
- saveFile('Northline-'+id,[heads,...rows.map(r=>[r.confirm?'Confirmation':r.pending?'Planned':r.reason?'Excluded':'Accepted',r.order,(r.confirm?'C-':'')+sampleId(r.order),r.std,r.block,r.time,r.operator,...(r.planned||r.x).map((v,i)=>actual(F[i],v)),...F.map((f,i)=>r.y==null?'':actual(f,r.x[i])),...F.map((f,i)=>r.y==null?'':r.x[i]),...(robust()?[3+r.noise[0]*.2,25+10*r.noise[1],r.noise[2],r.signal]:[]),...(r.samples||['','','']),r.y,...(m.response2?[r.y2]:[]),r.reason,/^[\s=+@-]/.test(r.note||'')?"'"+r.note:r.note])])
+ saveFile('Northline-'+id,[heads,...rows.map(r=>[r.confirm?'Confirmation':r.pending?'Planned':r.reason?'Excluded':'Accepted',r.order,(r.confirm?'C-':'')+sampleId(r.order),r.std,r.confirm?'Confirmation':typeCode(r.planned||r.x),r.block,r.time,r.operator,...(r.planned||r.x).map((v,i)=>actual(F[i],v)),...F.map((f,i)=>r.y==null?'':actual(f,r.x[i])),...F.map((f,i)=>r.y==null?'':r.x[i]),...(robust()?[3+r.noise[0]*.2,25+10*r.noise[1],r.noise[2],r.signal]:[]),...(r.samples||['','','']),r.y,...(m.response2?[r.y2]:[]),r.reason,/^[\s=+@-]/.test(r.note||'')?"'"+r.note:r.note])])
 }
 
 function fitData(){
@@ -375,7 +553,7 @@ function fitData(){
  fit2=m.response2?engine().analyze(id,s.rows.map(r=>({...r,y:r.y2}))):null
 }
 function canFold(){
- return foldable()&&!s.opts.fold&&remaining((id==='1A'?12:8)*s.opts.reps+3)>=0
+ return foldable()&&!s.opts.fold&&remaining((id==='1A'?12:8)*s.opts.reps+validation())>=0
 }
 function augment(){
  if(!canFold())return
@@ -386,15 +564,15 @@ function augment(){
 }
 function analysis(){
  const missing=booked()-s.rows.length
- return heading('Read the evidence')+note(path(id,'Analyze')+' · '+s.rows.length+' accepted · '+missing+' missing · '+(s.log.length-s.rows.length)+' exceptions')+
+ return heading('Read the evidence')+recent()+note(path(id,'Analyze')+' · '+s.rows.length+' accepted · '+missing+' missing · '+(s.log.length-s.rows.length)+' exceptions')+
  (issues().length?'<details><summary>Shift log</summary>'+call(issues().map(esc).join(' · '))+'</details>':'')+
  (foldable()&&!s.opts.fold?call(detail()+' '+(canFold()?btn('augment',id==='1A'?'Add mirrored screen · 12 runs':'Add complementary half · 8 runs'):'No spare capacity for the second fraction.')):'')+
  (!s.opts.random?call('Fixed order exposed the trials to progressive tool drift. Review the residuals in run order.'):'')+
- check('residual',robust()?'I reviewed the noise response and stability.':'I reviewed residuals, uncertainty and any limits on interpretation.',s.checks.residual)+'<div id="report"></div>'+foot(s.campaign&&!surface()?main('planWindow','Choose next study'):main('decide','Choose settings'),btn('csv','Export data'))
+ check('residual',robust()?'I reviewed the noise response and stability.':'I reviewed residuals, uncertainty and any limits on interpretation.',s.checks.residual)+'<div id="report"></div>'+moreAnalysis()+foot(s.campaign&&!surface()?main('planWindow','Choose next study'):main('decide','Choose settings'),btn('csv','Export data'))
 }
 function charts(){
  if(robust())return renderRobust($('report'),m,s.rows,fit)
- if(surface())return renderSurface($('report'),m,s.rows,fit,fit2,initChoice)
+ if(surface())return renderSurface($('report'),{...m,confirmN:confirmN()},s.rows,fit,fit2,initChoice)
  renderAnalysis($('report'),{...m,factors:F},s.rows,fit)
 }
 function best(){
@@ -402,7 +580,7 @@ function best(){
  const candidates=[]
  function visit(x){
  if(x.length<F.length){for(const v of values[x.length])visit([...x,v]);return}
- const p=fit.predict(x,3)
+ const p=fit.predict(x,confirmN())
  if(p.mean==null)return
  if(robust()){candidates.push({x,y:p.mean,sn:p.sn,score:(meets(m,p.mean)?0:1000)-p.sn});return}
  candidates.push({x,y:p.mean,score:id==='2B'?-p.mean:id==='2C'?Math.abs(p.mean-205):p.mean})
@@ -417,11 +595,11 @@ function initChoice(x){
  else s.minimum=objectiveMinimum(id,s.rows,fit,fit2)
  go(6)
 }
-function predicted(){return [fit.predict(s.choice,3),...(fit2?[fit2.predict(s.choice,3)]:[])]}
+function predicted(){return [fit.predict(s.choice,confirmN()),...(fit2?[fit2.predict(s.choice,confirmN())]:[])]}
 function predictionView(){
  const pp=predicted()
  return table(['Response','Estimate','95% prediction interval'],pp.map((p,i)=>[i?m.response2:robust()&&id==='5B'?'Slope':m.response,fmt(p.mean),p.lo==null?(i===1&&mixture()?'Exact':'Unavailable'):fmt(p.lo)+' to '+fmt(p.hi)]))+
- note((robust()?'Three fresh balanced cycles. Approximate additive-model interval. ':'For the average of three independent confirmations. ')+(pp[0].mean==null?'Unsupported combination. Choose a setting in the design.':pp[0].lo==null?'No independent error estimate.':'Intervals assume the fitted model is appropriate.'))+
+ note((robust()?'Three fresh balanced cycles. Approximate additive-model interval. ':'For the average of '+confirmN()+' independent confirmations. ')+(pp[0].mean==null?'Unsupported combination. Choose a setting in the design.':pp[0].lo==null?'No independent error estimate.':'Intervals assume the fitted model is appropriate.'))+
  (pp[0].sn!=null?note('Predicted S/N '+fmt(pp[0].sn)+' dB'):'')
 }
 function decide(){
@@ -458,22 +636,22 @@ function confirm(){
  const r=result()
  return heading('Confirm on fresh stock')+note(settings(s.choice))+predictionView()+
  (r?'<h3 class="'+(r.pass?'good':'warn')+'">'+(r.pass?'Target met':'Target missed')+' · '+fmt(r.y)+' '+(id==='5B'?'slope':m.unit)+(fit2?' · '+fmt(r.y2)+' '+m.unit2:'')+'</h3>'+note(r.inside.map((a,i)=>(i?m.response2:m.response)+' — '+(a===null?(mixture()&&i?'exact cost':'interval unavailable'):a?(i===1&&mixture()?'exact cost verified':'inside interval'):'outside interval')).join(' · '))+
- (robust()?table(['Cycle',id==='5B'?'Slope':'Mean','S/N dB'],r.summaries.map((a,i)=>[i+1,fmt(id==='5B'?a.slope:a.mean),fmt(a.sn)])):table(['Trial',m.response,...(fit2?[m.response2]:[])],s.confirm.slice(0,3).map((a,i)=>[i+1,fmt(a.y),...(fit2?[fmt(a.y2)]:[])])))+
+ (robust()?table(['Cycle',id==='5B'?'Slope':'Mean','S/N dB'],r.summaries.map((a,i)=>[i+1,fmt(id==='5B'?a.slope:a.mean),fmt(a.sn)])):table(['Trial',m.response,...(fit2?[m.response2]:[])],s.confirm.slice(0,confirmN()).map((a,i)=>[i+1,fmt(a.y),...(fit2?[fmt(a.y2)]:[])])))+
  choices('release','Production decision',['Release with monitoring','Hold for investigation'])+
  check('standard','Document the verified method or hold instruction in standard work.',s.checks.standard)+check('control','Assign the shift lead to monitor '+m.response+' and stop on a breach.',s.checks.control)+foot(main('finish','Submit handover')):
- s.testing?call('Running the confirmation sequence…'):foot(main('test','Run 3 '+(robust()?'cycles':'confirmations')+' · '+cash(m.cost*validation()),remaining(validation())<0),btn('skip','Skip confirmation','flat')))
+ s.testing?call('Running the confirmation sequence…'):foot(main('test','Run '+confirmN()+' '+(robust()?'cycles':'confirmations')+' · '+cash(m.cost*validation()),remaining(validation())<0),btn('skip','Skip confirmation','flat')))
 }
 function test(){
  if(s.testing||s.confirm.length||remaining(validation())<0)return
- s.testing=true;render()
+ s.testing=true;crossing=performance.now();look(F.some(f=>f.machine==='welder')?'overview':focus(0));render();$('mill').scrollIntoView({block:'start'})
  timer=setTimeout(()=>{
- s.testing=false
- for(let j=0;j<3;j++)for(let i=0;i<cycles();i++){
+ s.testing=false;crossing=null
+ for(let j=0;j<confirmN();j++)for(let i=0;i<cycles();i++){
  const noise=robust()?s.plan[i]:{}
  s.confirm.push(measure({...noise,block:j+1,std:j*cycles()+i+1,x:s.choice},s.choice,s.used++,true))
  }
  look(gauge());render()
- },1900)
+ },3400)
 }
 function finish(skip){
  if(skip)loss('Skipped confirmation',20)
@@ -492,12 +670,14 @@ function score(){
  ['Active factors',Math.round(10*accuracy),10],['Operating point',(optimum?5:0)+(r?.pass?5:0),10],
  ['Confirmation & controls',(pass?6:0)+(s.checks.control?2:0)+(s.checks.standard?2:0),10],
  ['Economics',remaining(0)>=0?(s.campaign?(s.used<=35?5:3):s.used<=booked()+validation()?5:3):0,5]]
- return {entries,total:Math.max(0,entries.reduce((v,a)=>v+a[1],0)-Object.values(s.loss).reduce((a,b)=>a+b,0))}
+ if(s.assisted)entries.splice(0,2)
+ const possible=entries.reduce((v,a)=>v+a[2],0)
+ return {entries,total:Math.max(0,Math.round(entries.reduce((v,a)=>v+a[1],0)*100/possible)-Object.values(s.loss).reduce((a,b)=>a+b,0))}
 }
 function debrief(){
  if(!s.graded)return heading('Shift handover')+kicker('Knowledge check')+'<h3>'+m.question+'</h3>'+choices('quiz','Choose one answer',m.choices)+foot(main('grade','Grade my decision'))
  const {entries,total}=score(),r=result()
- return heading(total+' / 100 · Debrief')+(s.campaign?call('Study sequence · '+[...s.campaign.history.map(w=>families[w.stage]),families[id],'Confirmation'].join(' → ')+' · '+s.used+' of 40 trial slots used. '+(s.campaign.carried?'Eight corners were reused.':'')):'')+'<div class="split"><div>'+kicker('Performance · '+cash(s.used*m.cost)+' spent')+
+ return heading(total+' / 100 · Debrief')+(s.assisted?note('Guided score normalized from 75 available points. The crew supplied framing and design.'):'')+(s.campaign?call('Study sequence · '+[...s.campaign.history.map(w=>families[w.stage]),families[id],'Confirmation'].join(' → ')+' · '+s.used+' of 40 trial slots used. '+(s.campaign.carried?'Eight corners were reused.':'')):'')+'<div class="split"><div>'+kicker('Performance · '+cash(s.used*m.cost)+' spent')+
  table(['Criterion','Points'],[...entries.map(([k,n,t])=>[k,n+' / '+t]),...Object.entries(s.loss).map(([k,n])=>[k,'−'+n])])+
  call('<b>'+(s.answers.quiz==='0'?'Correct':'Review the answer')+'</b><p>'+m.choices[0]+'.</p>'+m.mistake)+'</div><div>'+
  '<h3>Production decision</h3><p>'+(r?(r.pass?'Confirmation met the business target. ':'The confirmation missed the target. ')+(r.pass&&r.inside.every(v=>v===true)?'Monitor production against the verified limits.':'Hold release. Investigate uncertainty, drift and unmodelled interactions.'):'Without independent trials the setting remains provisional.')+'</p>'+
@@ -512,6 +692,9 @@ function list(){
  }).join('')+'</div>'+note('Progress is saved in this browser separately for each mission.'))
 }
 function controls(cmd,v){
+ if(cmd==='usePower')return usePower(+v)
+ if(practice)return practiceAction(cmd,v)
+ if(cmd==='practice'){change=null;practice={vary:[0,1],k:2,reps:1,centers:0,batch:0,a:170,b:18,c:44,d:4,e:40,stage:0,rows:[],cam};look('overview');$('main').scrollIntoView();return}
  switch(cmd){
  case 'close':$('drawer').close();break
  case 'missions':list();break
@@ -530,7 +713,10 @@ function controls(cmd,v){
  case 'checklist':saveFile(id+'-checklist',[['Mission',id,m.title],['Objective',m.objective],['Response',m.response,goal()],['Stock',m.material,m.stock],['Budget',m.budget],['Time',m.hours+'h'],['Operating controls','Low','High'],...F.map(f=>id==='3A'&&!s.opts.face?[f.name,actual(f,-(8**.25)),actual(f,8**.25),f.unit]:[f.name,f.levels[0],f.levels[2],f.unit]),...guide,...checklist.map((t,i)=>[t,s.checks[i]?'Verified':'Pending'])]);break
  case 'cam':look(v);break
  case 'expand':if(document.fullscreenElement)document.exitFullscreen();else if($('mill').requestFullscreen)$('mill').requestFullscreen().catch(()=>tell('Full screen unavailable.'));else tell('Use landscape mode for a larger view.');break
+ case 'gage':dialog('Crossed Gage R&R',gaugeExercise(m,+v));break
+ case 'gAnswer':{const [g,a]=v.split('-');html('gFeedback',(g===a?'Correct. ':'Review the limit. ')+(g==='0'?'This gauge meets the study limit.':'Investigate operator differences and repeatability before release.'));break}
  case 'lesson':lesson();break
+ case 'assisted':s.assisted=true;s.plan=plan();go(3);break
  case 'frame':go(1);break
  case 'reviewFrame':checkFrame();break
  case 'design':design();break
@@ -552,19 +738,33 @@ $('main').addEventListener('click',e=>{
  const button=e.target.closest('[data-act]')
  if(button)controls(...button.dataset.act.split(':'))
 })
+$('main').addEventListener('input',e=>{
+ if(!e.target.dataset.power)return
+ const values=Object.fromEntries([...$('powerPlan').querySelectorAll('[data-power]')].map(el=>[el.dataset.power,el.valueAsNumber]))
+ html('powerResult',sizing(powerConfig(),values))
+ if(Object.values(values).every(Number.isFinite)){(practice||s).powerInputs=values;if(!practice)save()}
+})
 $('main').addEventListener('change',e=>{
  const el=e.target,k=el.dataset.key,v=el.value
  if(!k||k.startsWith('ad'))return
+ if(practice&&k.startsWith('vary')){
+ const n=+k.slice(4)
+ if(!el.checked&&practice.k===2){el.checked=true;return tell('Select another factor before removing this one.')}
+ practice.vary=el.checked?[...practice.vary,n].sort((a,b)=>a-b):practice.vary.filter(i=>i!==n)
+ practice.k=practice.vary.length;practiceView();return
+ }
+ if(practice&&['pk','preps','pcenters'].includes(k)){if(k==='pk')practice.vary=Array.from({length:+v},(_,i)=>i);practice[k.slice(1)]=+v;practiceView();return}
  if(k==='camera')return look(v)
  if(k==='route'){s.campaign.route=v;return}
  if(k.startsWith('keep')){const c=s.campaign,n=+k.slice(4);c.keep=el.checked?[...new Set([...c.keep,n])].sort((a,b)=>a-b):c.keep.filter(j=>j!==n);return}
  if(k==='mode'){mode=v;store('mode',v);render();return}
  if(k==='n'){s.opts.n=+v;F=m.factors.slice(0,+v);s.answers={objective:s.answers.objective,response:s.answers.response,gauge:s.answers.gauge};render();return}
+ if(k==='confirmN'){s.opts.confirmN=+v;s.checks={};render();return}
  if(Object.hasOwn(s.opts,k)){
  const before={...s.opts}
  s.opts[k]=el.type==='checkbox'?el.checked:k==='face'?!!+v:+v
  if(s.opts.reps===1)s.opts.blocks=1
- if(id==='2A'&&s.opts.blocks===2&&s.opts.centers%2)s.opts.centers++
+ if(id==='2A'&&s.opts.blocks===2&&s.opts.centers%2){s.opts.centers--;tell('Centers adjusted to split evenly between two blocks.')}
  try{s.plan=plan()}catch(error){s.opts=before;tell(error.message)}
  s.checks={};render();return
  }
@@ -591,6 +791,6 @@ import('./factory.js').then(({createFactory})=>{
  });look(cam)
 }).catch(e=>{console.warn('Using static camera',e);hud()})
 if(params.has('selftest')){
- const tests=[...core.selfTest(),...surfaceEngine.selfTest(),...tag.selfTest(),campaignTest(core,surfaceEngine)]
+ const tests=[...methodChecks(),...core.selfTest(),...surfaceEngine.selfTest(),...tag.selfTest(),campaignTest(core,surfaceEngine)]
  dialog('Verification bench',kicker(tests.filter(t=>t.pass).length+' / '+tests.length+' passed')+table(['Check','Result','Detail'],tests.map(t=>[esc(t.name),t.pass?'Pass':'FAIL',esc(t.detail)])))
 }

@@ -168,3 +168,10 @@
 .doe .field select{white-space:normal}
 @media(min-width:931px){.doe #mill{position:sticky;top:90px}}
 @media(max-width:700px){.doe #station .sheet :is(td,th){padding:7px 6px}.doe #station .sheet select{padding:6px}.doe #viewport{max-height:325px}.doe #mill:fullscreen #viewport{max-height:none}}
+.doe #desk.facility{display:block}
+.doe #desk.facility #mill #viewport{height:min(74svh,75vw);min-height:260px;max-height:none;aspect-ratio:auto}
+.doe #cam button[data-act=facility]{font-weight:600;background:#1e2429ef;color:#ffdc91}
+@media(max-width:430px){.doe #cam:has([data-act=facility]) span{letter-spacing:0;font-size:10px;padding:7px}}
+.doe .teamNote{width:100%;font-size:13px;color:var(--muted);padding:5px 0 1px}
+.doe #instrument:has(progress){bottom:auto;top:56px}.doe #instrument>div:has(progress){padding:5px 9px;font-size:11px}.doe #instrument progress{display:block;margin-top:3px;height:5px}
+.doe .runControl{border-bottom:1px solid var(--line);padding:10px 0}.doe .runControl .row{margin-top:6px;gap:5px}.doe .runControl button{flex:auto;min-height:36px;padding:5px 8px}.doe .runControl .kicker{letter-spacing:.03em}

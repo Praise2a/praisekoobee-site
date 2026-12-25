@@ -252,10 +252,11 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
       '<input type="number" min="'+lo(i)+'" max="'+hi(i)+'" step="any" aria-label="'+esc(a.name)+' '+esc(unit(i))+'">'+
       '<input type="range" min="'+lo(i)+'" max="'+hi(i)+'" step="any" aria-label="Adjust '+esc(a.name)+'"></div>').join('')+
     '<div class="ds-values" aria-live="polite"></div>'+
+    '<label class="field">Extra margin above the minimum '+esc(m.response)+' ('+esc(m.unit)+')<input class="ds-margin" type="number" min="0" step="any" value="0"></label>'+
     '<button type="button" class="ds-search">Search for a feasible minimum</button>'+
     '<div class="ds-status" role="status"></div>'+
     '<button class="main ds-go" type="button">Use these settings</button>'+
-    '<p class="ds-note">Approximate grid search with local refinement. Targets use fitted means. Each 95% prediction interval covers the mean of three fresh trials under model assumptions. It excludes selection uncertainty. Confirm independently.</p></div></div>'+
+    '<p class="ds-note">Approximate grid search with local refinement. Targets use fitted means. Each 95% prediction interval covers the mean of '+(m.confirmN||3)+' fresh trials under model assumptions. It excludes selection uncertainty. Confirm independently.</p></div></div>'+
     (mix?'':'<div class="ds-panel ds-profile"><b class="ds-label">Fitted interaction</b><div></div></div>')+
     '<div class="ds-report"></div>';
   const select=q=>root.querySelector(q),map=select('.ds-map'),status=select('.ds-status'),go=select('.ds-go');
@@ -268,7 +269,7 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
       el.querySelector('[type=number]').value=fmt(v,5);
       el.querySelector('[type=range]').value=String(v);
     });
-    const q=s.fits.map(g=>g.predict(s.x,3));
+    const q=s.fits.map(g=>g.predict(s.x,m.confirmN||3));
     const ok=q.map((p,i)=>!p.extrapolation&&(i?p.mean<=s.goal[i]+eps:p.mean>=s.goal[i]-eps));
     select('.ds-values').innerHTML=q.map(({mean,lo,hi},i)=>'<div class="ds-readout'+(ok[i]?'':' ds-fail')+'">'+esc(labels[i])+' · '+(ok[i]?'meets':'misses')+' '+(i?'≤ ':'≥ ')+s.goal[i]+
       '<strong>'+fmt(mean,4)+'</strong><small>'+(Number.isFinite(lo)&&Number.isFinite(hi)?'95% PI ['+fmt(lo,3)+', '+fmt(hi,3)+']':mix&&i===1&&!fit2.sse?'Calculated blend price':'Interval unavailable')+'</small></div>').join('');
@@ -314,8 +315,10 @@ export function renderSurface(container,mission,rows,fit,fit2,onSelect){
   buttons.forEach((b,i)=>b.onclick=()=>switchFit(i));
   if(!mix)select('select').onchange=e=>{s.k=+e.target.value;draw();};
   select('.ds-search').onclick=()=>{
-    const {best,shortfall}=optimize(s);
-    apply(best,shortfall>eps?'No feasible point found. Showing the smallest proportional target shortfall in this search.':'Lowest feasible fitted value found. Check interval width before confirming.');
+    const margin=select('.ds-margin').valueAsNumber;
+    if(!Number.isFinite(margin)||margin<0){select('.ds-status').textContent='Use a nonnegative margin.';return}
+    const {best,shortfall}=optimize({...s,goal:[s.goal[0]+margin,s.goal[1]]});
+    apply(best,shortfall>eps?'No feasible point found with this margin. Showing the smallest proportional target shortfall in this search.':'Lowest fitted cost or energy found with this margin. Check interval width before confirming.');
   };
   map.onclick=e=>{
     const target=map.querySelector('svg');

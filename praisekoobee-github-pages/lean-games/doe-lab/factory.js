@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {makeMill,panelReading} from './mill-scene.js';
+import {makeMill,panelReading,stationTeam} from './mill-scene.js';
 const V=(...p)=>new T.Vector3(...p);
 const targets={
  overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
@@ -24,6 +24,7 @@ const panels={
  annealer:[5.791,1.55],cooling:[9.57,1.56],saw:[10.154,1.505],lathe:[14.131,1.441],
  coating:[21.45,1.41],inspection:[23.5,1.27],bench:[19.52,-2.94],lab:[26.20,-2.94]
 };
+for(const [k,[x,z]] of Object.entries(panels)) targets[k]=[[x,1.10,z+.35],[x+1.18,2.12,z+4.33],43];
 // Picking volumes [x, z, width, height, depth] for stations and separate HMI cabinets.
 const zones={
  coil:[-10.55,-4.5,12.5,3.85,2],uncoiler:[-9.996,.25,3.13,3.09,3.15],forming:[-4.99,.1,6.19,2.86,3.53],
@@ -58,7 +59,7 @@ export function createFactory(container,onPick){
  const params=new URLSearchParams(location.search);
  let renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
- let state={running:false,unsafe:false,reject:false,values:{}};
+ let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){
    width=Math.max(1,container.clientWidth);height=Math.max(1,container.clientHeight);
@@ -76,7 +77,9 @@ export function createFactory(container,onPick){
  }
  function focus(id){
    if(!Object.hasOwn(targets,id))return;
-   focusID=id;
+   focusID=id;state.station=id
+   if(panels[id])state.arrived=true
+   mill?.update(state);
    if(reduce.matches||flat){snap(id);return}
    const {c,eye,f}=config(id,camera.aspect,flat);
    pending={c,eye,f,from:camera.position.clone(),start:orbit.target.clone(),f0:camera.fov,at:performance.now()};
@@ -91,7 +94,7 @@ export function createFactory(container,onPick){
    token=requestAnimationFrame(render);
    if(!visible||document.hidden)return;
    const active=!state.unsafe&&(state.running||state.reject);
-   if(flat&&!dirty&&!active)return;
+   if(flat&&!dirty&&!active&&focusID==='coil')return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
    const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
    if(state.running&&!state.unsafe)travel+=dt*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
@@ -248,6 +251,22 @@ function makeFlat(canvas,camera,refresh) {
      const [lx,ly]=project(px+.27,2.09,pz-.07);
      glow(lx,ly,Math.max(4,(by-y)*1.85),c);
    }
+   ctx.save();ctx.lineCap='round'
+   const pieces=[]
+   stationTeam(t,state,(a,b,r,color)=>{
+     const [x,y,z]=project(...a),[xx,yy,zz]=project(...b)
+     if(z>1||z<0)return
+     const d=Math.max(1,Math.abs(project(a[0],a[1]+2*r,a[2])[1]-y))
+     pieces.push({x,y,xx,yy,z:(z+zz)/2,d,color})
+   })
+   for(const {x,y,xx,yy,d,color} of pieces.sort((a,b)=>b.z-a.z)){
+     const dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy)||1
+     const g=ctx.createLinearGradient(x-d*.5*dy/len,y+d*.5*dx/len,x+d*.5*dy/len,y-d*.5*dx/len)
+     g.addColorStop(0,'#142331');g.addColorStop(.38,color);g.addColorStop(.8,color);g.addColorStop(1,'#46535c')
+     ctx.strokeStyle=d>5?g:color;ctx.lineWidth=d
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx+.001,yy);ctx.stroke()
+   }
+   ctx.restore()
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;
