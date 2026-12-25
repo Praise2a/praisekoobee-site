@@ -1,3 +1,4 @@
+import {map,trace} from './maps.js'
 import {actual,meets,families,gaussian,random,letter,shuffle} from './missions.js'
 import {esc,table,fmt,saveFile} from './ui.js'
 import * as ordinary from './stats.js'
@@ -8,7 +9,7 @@ import {renderSurface} from './surfaces.js'
 import {renderRobust} from './robust-plots.js'
 import {point} from './methods.js'
 import {audit,equation} from './report-math.js'
-import {runChart,influence,halfNormal,terrain,gagePlots} from './report-plots.js'
+import {runChart,influence,signedNormal,halfNormal,terrain,gagePlots} from './report-plots.js'
 import {workbook,download,graphImage} from './report-export.js'
 
 const num=v=>Number.isFinite(v)?v!==0&&Math.abs(v)<.0001?v.toExponential(3):fmt(v,5):'—'
@@ -98,7 +99,7 @@ export function openReports(m,source,coach,count=3,handover=null){
  const groups=[
  ['Study',['Summary','Decision brief','Worksheet','Gage R&R']],
  ['Analysis',rob?['Robust design']:!d?[]:['Model & ANOVA','Coefficients',...(!d.mix&&!d.split&&!d.coeff.some(t=>t.name.includes('/'))?['Compare models']:[]),'Fits & influence']],
- ['Graphs',rob?['Run chart']:!d?['Run chart']:['Run chart',...(!surface?['Effects',...(id!=='2D'?['Half-normal']:[]),'Main effects',...(id.startsWith('2')||id==='1A'&&fit.terms.some(t=>t.name==='AB')?['Interactions']:[]),...(['2A','2B','2C'].includes(id)?['Cube']:[])]:[]),'Residuals']],
+ ['Graphs',rob?['Run chart']:!d?['Run chart']:['Run chart',...(mix?['Simplex','Response trace']:!surface?['Response map']:[]),...(!surface?['Effects',...(id!=='2D'?['Half-normal',...(fit.terms.filter(t=>Number.isFinite(t.t)).length>=3?['Normal effects']:[])]:[]),'Main effects',...(id.startsWith('2')||id==='1A'&&fit.terms.some(t=>t.name==='AB')?['Interactions']:[]),...(['2A','2B','2C'].includes(id)?['Cube']:[])]:[]),'Residuals']],
  ['Prediction',surface?['3D surface','Optimizer']:rob?[]:d?['Prediction']:[]],
  ['Reference',['Methods']]]
  const list=groups.flatMap(g=>g[1])
@@ -114,13 +115,77 @@ export function openReports(m,source,coach,count=3,handover=null){
  function message(t){$('output').textContent=t;clearTimeout(timeout);timeout=setTimeout(()=>$('output').textContent='',3600)}
  const context=()=>id+' · '+families[id]+' · '+rows.length+' runs · '+sourceLabel()
  function summary(){
-   const target=which?m.goal2:m.goal+' '+m.unit
-   const highlights=rob?metrics([['Control settings',fit.groups.length],['Noise patterns',8],['Signals',id==='5B'?3:1],['Target',esc(m.goal)]]):d?fitSummary(d):''
-   const statsNote=!d?'':d.split?'Compare whole-unit and subplot uncertainty separately.':d.pred==null?'Leave-one-out R² is unavailable when a deleted run is essential to the fit or the response is constant.':d.pred<0?'Leave-one-out predictions perform worse than the overall mean. Investigate the model before recommending settings.':'Predicted R² uses leave-one-run-out residuals. Use fresh confirmation runs to test the recommendation.'
-   return highlights+card(esc(titles[which])+' by run',runChart(ys,titles[which]+' · '+units[which])+note('Target · '+esc(target)+(id==='5B'?' · Output varies with the speed signal. Compare slopes across cycles.':'')))+
-    (statsNote?note(statsNote):'')+(fit.notes||[]).map(n=>note(esc(n))).join('')+
-    (d?card('Analysis of variance',grid(anova(fit))):'')+
-    card('Factor key',table(['Code','Factor','Unit','Observed settings'],F.map((f,i)=>[letter(i),f.name,f.unit,[...new Set(rows.map(r=>r.x[i]))].sort((a,b)=>a-b).map(v=>actual(f,v)).join(' · ')])))
+   const dynamic=id==='5B',unit=dynamic?'mL/m':units[which]
+   const target=dynamic?'10 ± 0.2 mL/m':which?m.goal2:m.goal+' '+m.unit
+   const highlights=rob?metrics([['Control settings',fit.groups.length],['Noise patterns',8],['Signals',dynamic?3:1],['Target',esc(m.goal)]]):d?fitSummary(d):''
+   const values=rob?fit.groups.map(g=>dynamic?g.slope:g.mean):ys
+   const n=values.length
+   if(!n)return note('Complete every noise cycle before summarizing the results.')
+   const center=ordinary.avg(values),ordered=[...values].sort((a,b)=>a-b)
+   const sd=Math.sqrt(ordinary.norm2(values.map(v=>v-center))/(n-1))
+   const median=(ordered[Math.floor((n-1)/2)]+ordered[Math.floor(n/2)])/2
+   const pass=values.filter(v=>surface?(which?v<=(mix?4+1e-9:530):v>=(mix?94:525)):meets(m,v)).length
+   const both=surface?rows.filter(r=>meets(m,r.y,r.y2)).length:null
+   const kind=dynamic?'cycle slopes':rob?'cycle means':'runs'
+   const reading=v=>fmt(v,4)+' '+unit
+   const performance='<b>'+pass+' of '+n+' '+kind+' ('+pct(pass/n)+')</b> met the '+esc(dynamic?'slope':titles[which].toLowerCase())+' target of '+esc(target)+'. '+
+     (surface?'<b>'+both+' of '+n+'</b> met both limits. ':'')+'The observed range was '+fmt(ordered[0],4)+' to '+reading(ordered[n-1])+'.'
+   let caution='',action='',detail=''
+   const actionLink=(view,text)=>button('view',text,'data-item="'+esc(view)+'"')
+   if(rob){
+     const ranked=fit.groups.map((g,i)=>({...g,i})).filter(g=>Number.isFinite(g.sn)).sort((a,b)=>b.sn-a.sn)
+     const top=ranked[0]
+     caution=top?'Cycle '+(top.i+1)+' had the highest signal-to-noise ratio ('+fmt(top.sn,2)+' dB). Its '+(dynamic?'slope':'mean')+' of '+reading(values[top.i])+(meets(m,values[top.i])?' met':' missed')+' the target.':'No cycle had an estimable signal-to-noise ratio. Check the within-cycle variation.'
+     action='Compare stability across noise conditions, then confirm the target on fresh cycles.'
+     detail=card('Stability across control settings',table(['Cycle',dynamic?'Slope':'Mean','S/N (dB)','Target'],values.map((v,i)=>[i+1,num(v),num(fit.groups[i].sn),meets(m,v)?'Met':'Missed']))+actionLink('Robust design','Compare noise responses'))
+   }else if(d){
+     const flagged=d.runs.filter(r=>r.flags.length)
+     const lack=fit.anova.find(t=>t.name==='Lack of fit'&&Number.isFinite(t.p)&&t.p<.05)
+     const key=d.coeff.filter(t=>/^[A-K]$/.test(t.name)).sort((a,b)=>Math.abs(b.b)-Math.abs(a.b))
+     const screen=['1A','2A','2B','2C'].includes(id)
+     const calc=mix&&which===1
+     if(d.split){
+       caution='The '+new Set(rows.map(r=>r.block)).size+' independent '+(id==='2C'?'heats':'shift windows')+' determine how precisely you can estimate the hard-to-change factor. Runs within a window share its conditions.'
+       action='Review the whole-unit and subplot residuals separately before choosing settings.'
+     }else if(calc){
+       caution='Blend cost is calculated from the recipe. An exact cost fit says nothing about coating consistency.'
+       action='Check the coating score prediction interval before selecting a low-cost recipe.'
+     }else if(d.pred==null){
+       caution=d.df===0?'The model uses all '+n+' runs to estimate '+d.coeff.length+' coefficients. There is no independent error estimate.':d.r2==null?'The response has no measurable spread. R² cannot be interpreted.':'At least one run is essential to estimating the model. Leave-one-out prediction cannot be assessed.'
+       action='Add independent replicates to assess prediction error before using these estimates for a production decision.'
+     }else{
+       const gap=100*(d.r2-d.pred)
+       caution='The model explains '+pct(d.r2)+' of observed variation. Predicted R² is '+pct(d.pred)+' when each run is left out in turn'+(gap>.005?', a gap of '+fmt(gap,2)+' percentage points.':'.')
+       if(d.pred<0)caution+=' The sum of squared prediction errors is '+fmt(-100*d.pred,2)+'% higher than the sum of squared deviations from the overall mean.'
+       if(d.pred<0||d.df<=3)caution+=' With '+d.coeff.length+' coefficients fitted to '+n+' runs, individual trials can strongly affect the estimates. A high R² can reflect noise as well as repeatable effects.'
+       action=d.pred<0?'Treat the fit as exploratory. Check influential trials and confirm the leading effects with independent runs.':lack?'The lack-of-fit test suggests the model misses a pattern. Review the model form before optimization.':id==='1A'?'Check whether interactions could explain the leading effects. Use a follow-up design to separate them.':'Check residuals for drift and changing spread, then verify the candidate on fresh stock.'
+     }
+     const model=fit.anova.find(t=>t.name==='Model')
+     const fitText=d.split?'Each error stratum has its own estimate of spread. A pooled S would hide that distinction.':
+       (d.s==null?'': 'S estimates the residual standard deviation at '+reading(d.s)+'. ')+
+       'The fit uses '+d.coeff.length+' coefficients with '+d.df+' error degrees of freedom. '+
+       (d.adj!=null?'Adjusted R² is '+pct(d.adj)+' after accounting for the number of terms. ':'')+
+       (d.press!=null&&!calc?'Leave-one-out root mean squared error is '+reading(Math.sqrt(d.press/n))+' (PRESS '+num(d.press)+'). ':'')+
+       (Number.isFinite(model?.p)?'Overall model F = '+num(model.f)+' with p = '+num(model.p)+'.':'')
+     detail=card('Model reliability',note(fitText)+
+       (flagged.length?note('Review '+flagged.length+' flagged '+(flagged.length===1?'trial':'trials')+' in the operator log. '+flagged.slice(0,4).map(r=>'Run '+r.order+' · '+r.flags.join(', ')).join(' / ')+'. A flag alone does not justify removing a trial.'):'')+
+       '<div class="rp-actions">'+actionLink('Fits & influence','Inspect individual runs')+(list.includes('Compare models')?actionLink('Compare models','Compare simpler models'):'')+'</div>')
+     if(screen&&key.length){
+       const leading=key.slice(0,3)
+       detail+=card('Largest estimated main effects',note('Each effect is the fitted change from low to high in '+unit+', averaged across the other coded factors. A negative sign means the response falls. Interactions can change the effect at a specific setting.')+
+         table(['Control','Low → high','Effect','95% interval','p-value'],leading.map(t=>{
+           const f=F[t.name.charCodeAt(0)-65]
+           return [t.name+' · '+f.name,actual(f,-1)+' → '+actual(f,1)+' '+f.unit,num(2*t.b),t.lo==null?'Unavailable':num(2*t.lo)+' to '+num(2*t.hi),num(t.p)]
+         }))+note('Ranked by absolute magnitude. These pointwise intervals do not adjust for comparing multiple terms.')+actionLink('Effects','Review all effects'))
+     }
+   }
+   return highlights+card('What the results mean',note(performance)+note(caution)+note('<b>Next step</b> · '+action))+
+     card(esc(titles[which])+' by run',runChart(ys,titles[which]+' · '+units[which])+
+       note((dynamic?'The chart shows pump output at different speeds. The statistics below summarize fitted slopes. ':rob?'The statistics below summarize the nine cycle means. ':'')+'These trials deliberately vary settings. The percentage meeting target does not estimate production yield.')+
+       table(['Mean','Median','Sample SD','Minimum','Maximum'],[[center,median,sd,ordered[0],ordered[n-1]].map(num)]))+
+     detail+(fit.notes||[]).map(n=>note(esc(n))).join('')+
+     (d?card('Analysis of variance',grid(anova(fit))):'')+
+     card('Factor key',table(['Code','Factor','Unit','Observed settings'],F.map((f,i)=>[letter(i),f.name,f.unit,[...new Set(rows.map(r=>r.x[i]))].sort((a,b)=>a-b).map(v=>actual(f,v)).join(' · ')])))
  }
  function brief(){
    const tested=new Map(rows.map(r=>[r.x.join(','),r.x]))
@@ -192,7 +257,7 @@ export function openReports(m,source,coach,count=3,handover=null){
    $('.rp-doc').scrollTop=0
    $('.rp-meta span').textContent=context()
    $('.rp-meta select').value=current
-   for(const b of dialog.querySelectorAll('[data-item]'))b.setAttribute('aria-current',String(b.dataset.item===current))
+   for(const b of dialog.querySelectorAll('aside [data-item]'))b.setAttribute('aria-current',String(b.dataset.item===current))
    const dual=fields.length>1&&!['Decision brief','Worksheet','Gage R&R','Optimizer','Methods'].includes(current)
    $('.rp-title').innerHTML='<h2>'+esc(current)+'</h2>'+(dual?titles.map((t,i)=>button('response',esc(t),'data-index="'+i+'" aria-pressed="'+(i===which)+'"')).join(''):'')
    $('.rp-coach').textContent=({
@@ -217,6 +282,13 @@ export function openReports(m,source,coach,count=3,handover=null){
      article.innerHTML=(d.runs.every(r=>Number.isFinite(r.cook))?card('Influence by run',influence(d)+note('Dashed reference at 4/n. Investigate flagged trials before considering exclusion.')):'')+
        note(d.split?'Ordinary deletion diagnostics would ignore shared whole-unit error. Inspect both residual strata.':'Flags use |standardized residual| > 2, leverage > 2p/n or Cook’s D > 4/n. A dash indicates an unavailable diagnostic.')+grid(diagnostics(d));break
     case 'Gage R&R':article.innerHTML=button('g1','Gauge Q1','aria-pressed="'+!poor+'"')+button('g2','Gauge Q2','aria-pressed="'+!!poor+'"')+gagePlots(m,poor);break
+    case 'Normal effects':article.innerHTML=card('Signed standardized effects',signedNormal(fit)+note('Look for separated terms at either end. Signs show direction. Shared error estimates and aliases limit interpretation.'));break
+    case 'Response trace':trace(article,x=>fit.predict(x).mean,F.map(f=>esc(f.name)),esc(titles[which]));break
+    case 'Simplex':
+    case 'Response map':
+     article.innerHTML=note(mix?'Blends sum to 100%. Compare the two target boundaries before confirming a substitution.':id==='1B'?'Model slice within coded bounds. Untested combinations need confirmation.':'Discrete predictions only. Unestimated curvature or aliases make intermediate settings unreliable.')+'<div class="map-host"></div>'
+     map(article.querySelector('.map-host'),{names:F.map(f=>esc(f.name)),points:rows.map(r=>r.x),mix,continuous:id==='1B',label:esc(titles[which]),physical:(i,v)=>actual(F[i],v),predict:x=>fit.predict(x).mean,pass:x=>meets(m,fits[0].predict(x).mean,fits[1]?.predict(x).mean)})
+     break
     case 'Half-normal':article.innerHTML=card('Half-normal plot of effects',halfNormal(fit)+note('Look for terms separated from the trend. Magnitudes omit direction. Treat this as an exploratory screen, especially with few terms or different error strata.'));break
     case 'Run chart':article.innerHTML=card(titles[which],runChart(ys,titles[which]+' · '+units[which]));break
     case 'Robust design':renderRobust(article,m,rows,fit);break
@@ -264,7 +336,7 @@ export function openReports(m,source,coach,count=3,handover=null){
    })
    view.querySelectorAll('details').forEach(el=>el.open=true)
    const css=[...document.querySelectorAll('style,link[rel=stylesheet]')].filter(el=>el.tagName==='STYLE'?/\.doe[ {.-]|\.rp-/.test(el.textContent):/\/(doe-lab|charts|reports|surfaces|robust-plots)\.css/.test(el.href)).map(el=>el.outerHTML).join('')
-   win.document.write('<!doctype html><html data-theme="light"><meta charset="utf-8"><base href="'+esc(location.href)+'"><title>'+name+' · '+esc(current)+'</title>'+css+'<style>@page{size:landscape;margin:12mm;background:white}html[data-theme=light],html[data-theme=light] body{color-scheme:light;background:white!important;color:#172e44!important;margin:0}body .doe.rp{position:static;width:100%;max-width:none;padding:0;display:block;max-height:none;height:auto;overflow:visible}body .doe.rp h2{color:#163950;font:600 23px system-ui;margin:10px 0 6px}body .rp .rp-letterhead{display:block;letter-spacing:.12em;color:white;background:#163950;border-bottom:3px solid #118171;padding:11px 14px;font-size:12px;print-color-adjust:exact}body .rp .rp-card{margin:9px 0;padding:11px;break-inside:avoid}body .rp article p{font-size:12px;max-width:none;margin:6px 0}body .rp article .rp-card h3{margin:0 0 6px}body .rp .dr-plot{break-inside:avoid}body .rp :is(.scroll,.dr-scroll,article){overflow:visible;max-height:none}body .rp table :is(td,th){font-size:9px;padding:3px;white-space:normal}body .rp button,.rp-graphbar{display:none!important}svg,tr{break-inside:avoid}</style><main class="doe rp"><b class="rp-letterhead">PRAISE KOOBEE &nbsp; / &nbsp; DOE LAB &nbsp; • &nbsp; SIMULATED STUDY</b><h2>'+esc(current)+(current==='Decision brief'?'':' · '+esc(active.response))+'</h2><p>'+esc(context())+'</p>'+view.outerHTML+'</main>')
+   win.document.write('<!doctype html><html data-theme="light"><meta charset="utf-8"><base href="'+esc(location.href)+'"><title>'+name+' · '+esc(current)+'</title>'+css+'<style>@page{size:landscape;margin:12mm;background:white}html[data-theme=light],html[data-theme=light] body{color-scheme:light;background:white!important;color:#172e44!important;margin:0}body .doe.rp{position:static;width:100%;max-width:none;padding:0;display:block;max-height:none;height:auto;overflow:visible}body .doe.rp h2{color:#163950;font:600 23px system-ui;margin:10px 0 6px}body .rp .rp-letterhead{display:block;letter-spacing:.12em;color:white;background:#163950;border-bottom:3px solid #118171;padding:11px 14px;font-size:12px;print-color-adjust:exact}body .rp .rp-card{margin:9px 0;padding:11px;break-inside:avoid}body .rp article p{font-size:12px;max-width:none;margin:6px 0}body .rp article .rp-card h3{margin:0 0 6px}body .rp .dr-plot{break-inside:avoid}body .rp .rp-figure{max-height:245px}body .rp .rp-actions{display:none}body .rp :is(.scroll,.dr-scroll,article){overflow:visible;max-height:none}body .rp table :is(td,th){font-size:9px;padding:3px;white-space:normal}body .rp button,.rp-graphbar{display:none!important}svg,tr{break-inside:avoid}</style><main class="doe rp"><b class="rp-letterhead">PRAISE KOOBEE &nbsp; / &nbsp; DOE LAB &nbsp; • &nbsp; SIMULATED STUDY</b><h2>'+esc(current)+(current==='Decision brief'?'':' · '+esc(active.response))+'</h2><p>'+esc(context())+'</p>'+view.outerHTML+'</main>')
    win.onload=()=>win.print()
    win.document.close()
  }

@@ -29,6 +29,11 @@ function scatter(name,lines,xlabel,ylabel,links=true,refs=[]){
 export function runChart(y,title){
  return scatter(title,[y.map((v,i)=>({x:i+1,y:v,name:'Run '+(i+1)}))],'Run order',title)
 }
+export function signedNormal(f){
+ const a=f.terms.filter(t=>/^[A-Z]/.test(t.name)&&!/^Constant|^Block|^Curvature/.test(t.name)&&Number.isFinite(t.t)).sort((a,b)=>a.t-b.t)
+ if(a.length<2)return '<p>Replication is needed to estimate standardized effects.</p>'
+ return scatter('Normal plot of standardized effects',[a.map((t,i)=>({x:normalScore((i+.5)/a.length),y:t.t,label:t.name}))],'Expected normal quantile','Signed t statistic',false)
+}
 export function halfNormal(f){
  const terms=f.terms.filter(t=>/^[A-Z]/.test(t.name)&&!/^Constant|^Block|^Curvature/.test(t.name))
  const standardized=terms.every(t=>Number.isFinite(t.t))

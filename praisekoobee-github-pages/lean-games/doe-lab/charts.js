@@ -388,3 +388,9 @@ export function renderAnalysis(container,mission,raw,fit){
   activate(0);
 }
 export {normalScore}
+
+// Reuse the mission diagnostics for advanced least-squares studies.
+export function residualPanel(f){
+ const rows=f.y.map((y,i)=>({y,order:i+1,block:1}))
+ return diagnostics({rows,fit:{...f.fit,df:f.df}},draw=>draw(420),{})
+}

@@ -1,3 +1,4 @@
+import {advanced} from './advanced.js'
 import {openReports} from './reports.js'
 import {planner as powerPanel,sizing,gaugeExercise,point,batchReport,compareModels,methodChecks} from './methods.js'
 import {missions,groups,families,letter,meets,actual,random,shuffle,gaussian,path} from './missions.js'
@@ -339,7 +340,7 @@ function practiceAction(cmd,v){
 function render(scroll=false){
  if(practice)return practiceView()
  save()
- html('tools',(s.phase!==4&&!s.testing?btn('practice',icon('play')+'Free practice','main'):'')+btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
+ html('tools',(s.phase!==4&&!s.testing?btn('practice',icon('play')+'Free practice','main'):'')+(s.phase!==4&&!s.testing?btn('advanced','Advanced DOE'):'')+btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
  html('track',keys.map((k,i)=>'<div '+(s.phase===i?'aria-current="step"':s.phase>i?'class="done"':'')+'><span>'+pad(i+1)+'</span>'+k+'</div>').join(''))
  const meter=(ic,key,value)=>'<div>'+icon(ic)+'<div><small>'+key+'</small><b>'+value+'</b></div></div>'
  html('metrics',meter('plant','Northline Steel &amp; Tube',m.area)+meter('budget','Budget left',cash(m.budget-m.cost*s.used))+meter('clock','Time left',time(m.hours*60-s.used*m.minutes))+meter('box','Stock left',(m.material-m.per*s.used).toLocaleString()+' '+m.stock)+meter('sheet','Per trial',cash(m.cost)))
@@ -917,6 +918,13 @@ function controls(cmd,v){
  if(cmd==='practice'){change=null;practice={vary:[0,1],k:2,reps:1,centers:0,batch:0,a:170,b:18,c:44,d:4,e:40,stage:0,rows:[],cam};look('overview');$('main').scrollIntoView();return}
  switch(cmd){
  case 'close':$('drawer').close();break
+ case 'advanced':return advanced((study,x,first)=>{
+ if(!study){factory?.focus(cam);hud();return}
+ const [station,keys]=({mix:['bench',['a','b','c']],spread:['forming',['gap','speed','tension']],robust:['cooling',['rpm','pressure','flow']]})[study.type]||
+ (study.names[0].startsWith('Temperature')?['annealer',['temp','time','flow']]:['welder',['power','speed','force']])
+ if(first)factory?.focus(station)
+ factory?.update({running:true,rate:2,unsafe:false,reject:false,values:Object.fromEntries(keys.map((k,i)=>[k,+x[i]])),reading:'TRIAL'})
+ })
  case 'missions':list();break
  case 'load':load(v);break
  case 'advisor':advisor();break
