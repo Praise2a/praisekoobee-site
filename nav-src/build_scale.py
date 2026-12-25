@@ -8,7 +8,7 @@ import re, sys, os
 R = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
 s = open(os.path.join(R, 'frameworks/profit/index.html')).read()
 TITLE = 'Mix-Adjusted Yield Targets | SCALE Framework'
-DESC = 'SCALE sets and tracks yield targets by product mix in five stages, Screen, Calibrate, Agree, Launch and Evaluate, each with a gate.'
+DESC = 'SCALE sets and applies yield targets by product mix in five stages, Screen, Calibrate, Agree, Launch and Evaluate, each with a gate. A target-setting method, not an improvement framework.'
 # head and breadcrumbs
 s = s.replace('Capital Project Business Case Development | PROFIT Framework', TITLE)
 s = s.replace('A six-element structure for capital and continuous improvement business cases: Problem, Recommendation, Options, Financial impact, Implementation, Threats.', DESC)
@@ -23,10 +23,13 @@ ART = '''<article class="page" id="view-scale">
     <div class="page-head">
       <p class="eyebrow">Target setting</p>
       <h1>SCALE</h1>
-      <p class="standfirst">A five-stage method for setting and tracking yield targets by product mix in batch plants where not every product runs every day: Screen, Calibrate, Agree, Launch, Evaluate. Each stage ends in a gate that says whether to go ahead, adapt or stop.</p>
+      <p class="standfirst">A five-stage method for setting and applying yield targets by product mix in batch plants where not every product runs every day: Screen, Calibrate, Agree, Launch, Evaluate. Each stage ends in a gate that says whether to go ahead, adapt or stop. SCALE is for target setting and application. It is not an improvement framework.</p>
     </div>
     <div class="doc">
       <div class="prose">
+        <h2>What SCALE is, and what it is not</h2>
+        <p>SCALE is for setting yield targets and applying them. It is not an improvement framework. It does not find causes or fix losses. The improvement comes from the projects that leadership commits to, such as Green Belt projects, Kaizen blitzes and Black Belt projects, and SCALE sizes the target to match what those commitments should deliver.</p>
+
         <h2>The problem it solves</h2>
         <p>A plant that makes many products on shared equipment usually has one yield target. The products are not equally easy to run, and only some of them run on any given day. That single number mixes two questions: how well the process is running, and which products happened to run.</p>
         <p>The effect is familiar. The hardest products look like failures every month and the easiest ones look like successes without anyone trying. When the mix shifts from one day to the next, blended yield moves even though no process changed, and managers react to a change that is only the mix. Operators on difficult products are held to a number they cannot reach, and the easy products hide losses behind a target they clear anyway.</p>
@@ -46,11 +49,11 @@ ART = '''<article class="page" id="view-scale">
 
         <h3>Why leadership chooses the step</h3>
         <p>With a year of batches per mix, each ventile group holds only a handful of them, so the intervals around neighbouring cut points overlap. The data cannot say whether V11 or V12 is the correct target, and no statistical test will settle it. What the data can do is show the consequence of each choice, which is why Calibrate stops short of picking one. The choice is a commitment, not an estimate, so it is recorded as one.</p>
-        <p>The Six Sigma Maturity Model gives the choice a scale. Its levels are Launch, Early Success, Scale and Replication, Institutionalization and Culture Transformation, and the model itself is a general guideline, not a prescriptive roadmap. In SCALE, the step starts at the median and moves up as the commitments behind it grow: more trained Green Belts, Green Belt projects and a monthly review first, then Kaizen and Black Belt projects on the largest gaps, then standard work and protected resources. That pairing of level and step is a proposal that should be adapted to the organization. It has not been validated.</p>
+        <p>The Six Sigma Maturity Model gives the choice a scale. Its levels are Launch, Early Success, Scale and Replication, Institutionalization and Culture Transformation, and the model itself is a general guideline, not a prescriptive roadmap. In SCALE, the step starts at the median and moves up as the commitments behind it grow: more trained Green Belts, Green Belt projects and a monthly review first, then completed Green Belt projects with a Kaizen blitz and Black Belt projects on the largest gaps, then standard work and protected resources. That pairing of level and step is a proposal that should be adapted to the organization. It has not been validated.</p>
 
         <h2>The commitment ladder</h2>
-        <p>The ladder below pairs each maturity level with the commitment behind it and the ventile step that fits. It is illustrative. It has not been validated and should be adapted to the organization. Whatever level is chosen, the commitment is recorded with the step: who committed, to what, by when, and the review date at which the step is confirmed, raised or reset to the median.</p>
-        <div class="sc-t"><table><caption>Agree: an illustrative ladder from maturity level to target step</caption><thead><tr><th>Maturity level</th><th>Leadership commitment</th><th>Step</th></tr></thead><tbody><tr><td>Launch</td><td>More Green Belts trained, Green Belt projects under way, baseline set, monthly review</td><td>V10 (median)</td></tr><tr><td>Early Success</td><td>Plus Kaizen and Black Belt projects on the largest-gap mixes, leadership at monthly review</td><td>V11</td></tr><tr><td>Scale and Replication</td><td>Plus operations team trained, Kaikaku on the weakest mixes, standard work</td><td>V12 to V13</td></tr><tr><td>Institutionalization</td><td>Plus formal project selection, leadership in projects, protected resources</td><td>V14</td></tr><tr><td>Culture Transformation</td><td>Improvement part of daily management, targets approach demonstrated best performance</td><td>V16 and above</td></tr></tbody></table></div>
+        <p>The ladder below shows what leadership commits to in order to take the company through the maturity stages. That commitment does the moving. SCALE sets the target that goes with it, pairing each maturity level with the ventile step that fits. The ladder is illustrative. It has not been validated and should be adapted to the organization. Whatever level is chosen, the commitment is recorded with the step: who committed, to what, by when, and the review date at which the step is confirmed, raised or reset to the median.</p>
+        <div class="sc-t"><table><caption>Agree: an illustrative ladder from maturity level to target step</caption><thead><tr><th>Maturity level</th><th>Leadership commitment</th><th>Step</th></tr></thead><tbody><tr><td>Launch</td><td>More Green Belts trained, Green Belt projects under way, baseline set, monthly review</td><td>V10 (median)</td></tr><tr><td>Early Success</td><td>Green Belt projects completed, plus Kaizen blitz and Black Belt projects on the largest-gap mixes, leadership at monthly review</td><td>V11</td></tr><tr><td>Scale and Replication</td><td>Plus operations team trained, Kaikaku on the weakest mixes, standard work</td><td>V12 to V13</td></tr><tr><td>Institutionalization</td><td>Plus formal project selection, leadership in projects, protected resources</td><td>V14</td></tr><tr><td>Culture Transformation</td><td>Improvement part of daily management, targets approach demonstrated best performance</td><td>V16 and above</td></tr></tbody></table></div>
 
         <h2>The daily cycle and tracking</h2>
         <p>Launch turns the target into a daily routine. The database holds the current target of each mix. On any day it finds the mixes that ran, stores each mix's target next to that day's batches, and works out expected output and the gap for each mix. It then adds up expected output and input across only those mixes to get the blended target for the day. Weekly and monthly results are sums of the daily records, never averages of daily percentages. Each target is stored with its effective date and its commitment record, so past days are never restated when a target changes.</p>
@@ -66,18 +69,18 @@ ART = '''<article class="page" id="view-scale">
 
         <h2>Where it sits in the G-Framework</h2>
         <p>SCALE acts at G4 and G5, the widening side of the <a href="/frameworks/g-framework/">G-Framework</a>. At G4, once the line owns the process, the target is applied each day through expected output and tracked against the original baseline. At G5, the weekly, monthly and annual review keeps the measure live, and the step is raised only when the commitments behind it were delivered. That is Reinforcement in practice: the target keeps asking for the new level of performance after the project team has moved on.</p>
-        <p>SCALE sets the target. It does not decide which improvement projects to run to reach it. The gap between actual and expected output, by mix and in tons, shows where the largest losses sit, and that list can feed project selection at the front of the funnel. Measures built on the target follow the checks in <a href="/frameworks/post-at-lab/">POST AT LAB</a>.</p>
+        <p>SCALE sets and applies the target. It does not decide which improvement projects to run to reach it, and it does not run them. The gap between actual and expected output, by mix and in tons, shows where the largest losses sit, and that list can feed project selection at the front of the funnel. Measures built on the target follow the checks in <a href="/frameworks/post-at-lab/">POST AT LAB</a>.</p>
 
         <h2>Where it breaks</h2>
         <p><strong>It is read as a statement of capability.</strong> A target one step above the median is a commitment to improve. With an unchanged process, fewer than half of the batches will meet it, and that is intended. Read results by mix and by month, through control charts, not as pass or fail on a single batch.</p>
         <p><strong>Targets ratchet.</strong> Crews who expect the target to rise whenever they beat it have a reason to stop short. Credit the teams that produced an improvement, announce any step up in advance with its evidence, and compare with external benchmarks now and then so the bar does not drift low.</p>
         <p><strong>It normalizes a mix that is fixable.</strong> A separate target for a low-yield mix is fair, but it can also make a fixable problem look normal. The mixes with the largest gap to target should be the first candidates for improvement work.</p>
         <p><strong>Daily and weekly numbers are over-read.</strong> A day can hold as few as three batches and a week not many more. Daily and weekly results are a signal to investigate, not a verdict, and the step is never raised or lowered on one day or one week of data.</p>
-        <p><strong>It has not been shown to raise yield.</strong> The method is a way to set and review targets. It has not been tested in a real plant with before and after results, so it is not known whether targets set this way improve yield. The commitment ladder is a proposal, not a validated model.</p>
+        <p><strong>It is mistaken for an improvement method.</strong> SCALE sets and applies targets. It does not improve yield on its own, and it has not been tested in a real plant with before and after results. Yield improves only through the projects that leadership commits to. The commitment ladder is a proposal, not a validated model.</p>
       </div>
       <aside class="spec">
         <dl>
-          <dt>Type</dt><dd>Yield target-setting framework</dd>
+          <dt>Type</dt><dd>Yield target setting and application, not an improvement framework</dd>
           <dt>Stages</dt><dd>Screen, Calibrate, Agree, Launch, Evaluate</dd>
           <dt>Gates</dt><dd>One at each stage</dd>
           <dt>Applies to</dt><dd>Batch plants where several product mixes share equipment and not every mix runs every day</dd>
