@@ -134,7 +134,7 @@
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
 
     /* ---- widgets ---- */
-    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne, cpm: wCpm, stats: wStats })[W.getAttribute('data-widget')](W);
+    var W = $('[data-widget]'); if (W) ({ variation: wVariation, interaction: wInteraction, portfolio: wPortfolio, metrics: wMetrics, pareto: wPareto, costtonne: wCostTonne, cpm: wCpm, stats: wStats, cap: wCap })[W.getAttribute('data-widget')](W);
 
     function wMetrics(w) {
       var n = $('#m-n'), d = $('#m-def'), x = $('#m-dfx'), k = $('#m-chk'), out = $('#m-out'), msg = $('#m-msg'), prev = null;
@@ -206,6 +206,30 @@
         el('line', { x1: X(mean), y1: 20, x2: X(mean), y2: 76, stroke: '#EDE6D8', 'stroke-dasharray': '4 3' }); el('text', { x: X(mean), y: 14, 'text-anchor': 'middle', 'font-size': 12, fill: '#EDE6D8' }, 'mean ' + f(mean));
         el('text', { x: x0, y: 94, 'font-size': 12, fill: '#B9B0A0' }, f(lo)); el('text', { x: x1, y: 94, 'text-anchor': 'end', 'font-size': 12, fill: '#B9B0A0' }, f(hi));
         st.textContent = 'Mean ' + f(mean) + ', median ' + f(med) + '. ' + (Math.abs(mean - med) > 0.1 * sd ? 'The mean and median differ: look for an unusual value or two groups.' : 'The mean and median are close.');
+      }
+      go();
+    }
+
+    function wCap(w) {
+      var NS = 'http://www.w3.org/2000/svg', f = ['mean', 'sd', 'lsl', 'usl'], lab = { mean: 'Mean', sd: 'Standard deviation', lsl: 'Lower limit', usl: 'Upper limit' }, inp = {}, out = document.createElement('table'), svg = document.createElementNS(NS, 'svg'), st = document.createElement('p'); st.setAttribute('role', 'status');
+      var box = document.createElement('table'), bb = document.createElement('tbody'); box.className = 'ss-fill'; box.innerHTML = '<caption>Change any value</caption>';
+      f.forEach(function (k) { var tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td'), i = document.createElement('input'); th.scope = 'row'; th.textContent = lab[k]; i.type = 'number'; i.step = 'any'; i.value = w.getAttribute('data-' + k); i.setAttribute('aria-label', lab[k]); i.addEventListener('input', go); inp[k] = i; td.appendChild(i); tr.appendChild(th); tr.appendChild(td); bb.appendChild(tr); });
+      box.appendChild(bb); svg.setAttribute('viewBox', '0 0 560 150'); svg.setAttribute('class', 'ss-fig'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Normal curve against the limits');
+      w.appendChild(box); w.appendChild(out); w.appendChild(svg); w.appendChild(st);
+      function erf(x) { var s = x < 0 ? -1 : 1; x = Math.abs(x); var t = 1 / (1 + 0.3275911 * x); var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+      function cdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+      function go() {
+        var m = +inp.mean.value, s = +inp.sd.value, lo = +inp.lsl.value, hi = +inp.usl.value; while (svg.firstChild) svg.removeChild(svg.firstChild);
+        if (!(s > 0) || !(hi > lo)) { out.innerHTML = ''; st.textContent = 'Enter a standard deviation above zero and an upper limit above the lower limit.'; return; }
+        var cp = (hi - lo) / (6 * s), cpk = Math.min(hi - m, m - lo) / (3 * s), pl = cdf((lo - m) / s), ph = 1 - cdf((hi - m) / s);
+        out.className = 'ss-fill'; out.innerHTML = '<thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Cp</th><td>' + cp.toFixed(2) + '</td></tr><tr><th scope="row">Cpk</th><td>' + cpk.toFixed(2) + '</td></tr><tr><th scope="row">Below the lower limit</th><td>' + Math.round(pl * 1e6) + ' per million</td></tr><tr><th scope="row">Above the upper limit</th><td>' + Math.round(ph * 1e6) + ' per million</td></tr></tbody>';
+        var a = Math.min(lo, m - 4 * s), b = Math.max(hi, m + 4 * s), X = function (x) { return 20 + (x - a) / (b - a) * 520; }, pts = [];
+        for (var i = 0; i <= 100; i++) { var x = a + (b - a) * i / 100, y = Math.exp(-0.5 * Math.pow((x - m) / s, 2)); pts.push(X(x).toFixed(1) + ',' + (110 - 90 * y).toFixed(1)); }
+        function el(n, at, t) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (t != null) e.textContent = t; svg.appendChild(e); }
+        el('line', { x1: 20, y1: 110, x2: 540, y2: 110, stroke: '#B9B0A0' }); el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#C9A66B', 'stroke-width': 2.5 });
+        [[lo, 'LSL ' + lo], [hi, 'USL ' + hi]].forEach(function (L) { el('line', { x1: X(L[0]), y1: 15, x2: X(L[0]), y2: 110, stroke: '#EDE6D8', 'stroke-dasharray': '5 4' }); el('text', { x: X(L[0]), y: 128, 'text-anchor': X(L[0]) < 70 ? 'start' : (X(L[0]) > 490 ? 'end' : 'middle'), 'font-size': 12, fill: '#EDE6D8' }, L[1]); });
+        el('text', { x: X(m), y: 142, 'text-anchor': 'middle', 'font-size': 12, fill: '#B9B0A0' }, 'mean ' + m);
+        st.textContent = cpk >= 1.33 ? 'Cpk of ' + cpk.toFixed(2) + ' meets the usual 1.33 minimum.' : 'Cpk of ' + cpk.toFixed(2) + ' is below 1.33. ' + (cp - cpk > 0.15 ? 'Cp is higher: centring would help.' : 'The spread is the main issue.');
       }
       go();
     }
