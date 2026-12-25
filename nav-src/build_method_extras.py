@@ -47,9 +47,10 @@ DATA = {
    adv='KPI and performance management design is part of strategy planning.'),
  'scale': dict(name='SCALE', faq=[
    ('What are the five stages?', 'Screen, Calibrate, Agree, Launch and Evaluate, each with a gate that decides whether to go ahead, adapt or stop.'),
-   ('Why does leadership choose the target step?', 'With a modest number of batches per mix, neighbouring percentile cut points cannot be told apart statistically. The data show the consequence of each step, and leadership chooses one according to the commitments it will make.'),
+   ('Why does leadership choose the target step?', 'With a year of batches per mix, neighbouring percentile cut points cannot be told apart statistically. The data show the consequence of each step, and leadership chooses one according to the commitments it will make.'),
    ('Where does SCALE sit in the Asymmetric Funnel?', 'SCALE acts at G4 to G5, the deployment side. The target is applied and tracked once the line owns the process, and kept live through sustainment.'),
-   ('Does SCALE improve yield?', 'No. It sets fair, mix-specific targets and ties the stretch to commitments. It has not been tested as a way to improve yield, so treat it as a method for setting and reviewing targets.')],
+   ('How is the target tracked?', 'Each day the database applies the target of every mix that ran and recalculates the blended target for those mixes. Weekly and monthly results are sums of the daily records, never averages of percentages.'),
+   ('Does SCALE improve yield?', 'It sets fair, mix-specific targets and ties the stretch to commitments. It has not been tested in a real plant with before and after results, so it is not known whether it improves yield.')],
    learn=[('When a good OEE hides a bad week (article)', '/learning-hub/articles/when-a-good-oee-hides-a-bad-week/'), ('Control chart template', '/library/templates/control-chart-template/')],
    adv='Target setting and performance management are part of strategy deployment.'),
  '4d-approach': dict(name='the 4D Approach', faq=[
