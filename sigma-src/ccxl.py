@@ -66,7 +66,8 @@ class Book:
         for i in idx:
             r = ROW0 + i; v = vals[i] if i < len(vals) and vals[i] is not None else '#N/A'
             f = "=IF(ISNUMBER('%s'!%s%d),'%s'!%s%d,NA())" % (tab, col, r, tab, col, r)
-            for dx in ((-0.5, 0.5) if step else (0,)): xs.append((i + 1 + dx, i + 1 + dx)); ys.append((f, v))
+            for dx in ((-0.5, 0.5) if step else (0,)):
+                xs.append((i + 1 + dx, i + 1 + dx) if PIC[0] else ("=IF(ISNUMBER('%s'!%s%d),%s,NA())" % (tab, col, r, i + 1 + dx), (i + 1 + dx) if v != '#N/A' else '#N/A')); ys.append((f, v))
         xr, xc = self._write('%s %s x' % (tab, col), xs); yr, yc = self._write('%s %s y' % (tab, col), ys)
         return xr, xc, yr, yc
     def signal_xy(self, tab, vc, uc, lc, v, u, l, span=None):
@@ -77,7 +78,7 @@ class Book:
             q = lambda col: "'%s'!%s%d" % (tab, col, r)
             fm = '=IF(AND(ISNUMBER(%s),ISNUMBER(%s),ISNUMBER(%s)),IF(OR(%s>%s,%s<%s),%s,NA()),NA())' % (q(vc), q(uc), q(lc), q(vc), q(uc), q(vc), q(lc), q(vc))
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')   # pictures only: push the unused cells off the fixed axis
-            xs.append((i + 1, i + 1)); ys.append((fm, vi if hit else '#N/A'))
+            xs.append((i + 1, i + 1) if PIC[0] else (fm.replace(q(vc), '1', 1) if False else '=IF(ISNUMBER(%s),%d,NA())' % (fm[1:], i + 1), (i + 1) if hit else '#N/A')); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s signal x' % tab, xs); yr, yc = self._write('%s signal %s' % (tab, vc), ys)
         return xr, xc, yr, yc
     def rule_xy(self, tab, vc, rc, vals, texts, span=None):
@@ -87,14 +88,14 @@ class Book:
             hit = vi is not None and ti not in ('', '1')
             fm = '=IF(AND(ISNUMBER(\'%s\'!%s%d),LEN(\'%s\'!%s%d)>0,\'%s\'!%s%d<>"1"),\'%s\'!%s%d,NA())' % (tab, vc, r, tab, rc, r, tab, rc, r, tab, vc, r)
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')
-            xs.append((i + 1, i + 1)); ys.append((fm, vi if hit else '#N/A'))
+            xs.append((i + 1, i + 1) if PIC[0] else ('=IF(ISNUMBER(%s),%d,NA())' % (fm[1:], i + 1), (i + 1) if hit else '#N/A')); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s rule x' % tab, xs); yr, yc = self._write('%s rule %s' % (tab, rc), ys)
         return xr, xc, yr, yc
     def end_label(self, tab, col, vals, span=None):
         """One point at the right-hand edge, level with the last value of a limit line; its data label carries the line's name."""
         i0, i1 = (0, CHART_ROWS[0] - 1) if span is None else span
         last = [v for v in vals[i0:i1 + 1] if v is not None][-1]
-        xr, xc = self._write('%s %s label x' % (tab, col), [(i1 + 1.5, i1 + 1.5)])
+        xr, xc = self._write('%s %s label x' % (tab, col), [(i1 + 1.5, i1 + 1.5) if PIC[0] else ("=COUNT('%s'!%s%d:%s%d)+1.5" % (tab, col, ROW0 + i0, col, ROW0 + i1), (sum(1 for v in vals[i0:i1 + 1] if v is not None)) + 1.5)])
         yr, yc = self._write('%s %s label y' % (tab, col), [("=IFERROR(LOOKUP(9.99E+307,'%s'!%s%d:%s%d),NA())" % (tab, col, ROW0 + i0, col, ROW0 + i1), last)])
         return xr, xc, yr, yc
     @staticmethod
@@ -126,9 +127,9 @@ class Book:
             ch.add_series({'name': 'Beyond a limit', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}, **LBL})
         if rules:   # (rules column letter, value column letter, values, cached rule text): other rules than a point beyond a limit
             rc, vc, vv, tx = rules; xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span)
-            ch.add_series({'name': 'Other rule broken', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'diamond', 'size': 15, 'fill': {'color': '#F29A1F'}, 'border': {'color': '#7A4200', 'width': 1.5}}, **LBL})
+            ch.add_series({'name': 'Other rule broken', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'diamond', 'size': 8, 'fill': {'color': '#F29A1F'}, 'border': {'color': '#7A4200', 'width': 1.5}}, **LBL})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell(); ch.set_title({'name': title, 'name_font': {'size': 12}})
-        ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, 'max': n + 0.5, 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
+        ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, **({'max': n + 0.5} if PIC[0] else {}), 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
         ya = {'min': 0} if zero else {}
         if PIC[0]:   # pictures only: fix round axis values (LibreOffice drags the axis to zero for #N/A cells; Excel does not)
             allv = [float(x) for _n, _c, vv, _k, _s in series for x in (vv if span is None else vv[span[0]:span[1] + 1]) if x is not None and _s != 'zone']
