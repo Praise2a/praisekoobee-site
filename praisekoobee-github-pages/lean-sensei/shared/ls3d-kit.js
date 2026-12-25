@@ -162,6 +162,7 @@ const CSS = `
 .ls3d-lab b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .ls3d-lab i{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:#e3d9c3;overflow:hidden;text-overflow:ellipsis}
 .ls3d-lab.warn{background:rgba(120,24,18,.95);border-color:#ff8a73}.ls3d-lab.warn i{color:#ffd6cc}
+.ls3d-lab[role=button]:hover{border-color:#ffe28a}.ls3d-lab[role=button]:focus-visible{outline:3px solid #E0C786;outline-offset:1px}
 .ls3d-cap{background:#1d2023;color:#eee8dc;border:1px solid #2e2a27;border-bottom:0;padding:8px 12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .ls3d-cap p{margin:0 0 6px;font-weight:600}
 .ls3d-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px}.ls3d-key span{display:inline-flex;align-items:center;gap:5px}.ls3d-key u{display:inline-block;width:12px;height:12px;border-radius:2px;text-decoration:none}
@@ -180,14 +181,15 @@ const CSS = `
 function injectCss() { if (document.getElementById("ls3d-css")) return; const st = document.createElement("style"); st.id = "ls3d-css"; st.textContent = CSS; document.head.appendChild(st); }
 function labelSprite() { const o = new THREE.Object3D(); o.userData = { label: true, t: { title: "", line: "", warn: false } }; o.draw = (title, line, warn, color) => { o.userData.t = { title: title == null ? "" : String(title), line: line == null ? "" : String(line), warn: !!warn, color: color || "" }; }; return o; }
 /* real-text labels over a 3D view: projected each frame, kept clear of each other, sharp at any size */
-function attachLabels(host, scene, cam) {
+function attachLabels(host, scene, cam, onPick) { /* a label whose object carries userData.pick is a button: click, Enter or Space sends that id to onPick */
   injectCss(); if (getComputedStyle(host).position === "static") host.style.position = "relative";
   const layer = document.createElement("div"); layer.className = "ls3d-labs"; host.appendChild(layer); const els = new Map(), v = new THREE.Vector3();
   function update() {
     const W = host.clientWidth, H = host.clientHeight, seen = new Set(), items = [];
     scene.traverse((o) => { if (!o.userData || !o.userData.label) return; for (let p = o; p; p = p.parent) if (!p.visible) return; o.getWorldPosition(v); v.project(cam); if (v.z > 1 || v.z < -1) return; items.push({ o, x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, z: v.z }); });
     items.forEach((it) => { let e = els.get(it.o); const t = it.o.userData.t, key = t.title + "|" + t.line + "|" + t.warn + "|" + t.color;
-      if (!e) { e = { d: document.createElement("div"), key: "", w: 0, h: 0 }; e.d.className = "ls3d-lab"; layer.appendChild(e.d); els.set(it.o, e); }
+      if (!e) { e = { d: document.createElement("div"), key: "", w: 0, h: 0 }; e.d.className = "ls3d-lab"; layer.appendChild(e.d); els.set(it.o, e);
+        if (onPick && it.o.userData.pick) { const o = it.o, fire = () => onPick(o.userData.pick); e.d.setAttribute("role", "button"); e.d.tabIndex = 0; e.d.style.pointerEvents = "auto"; e.d.style.cursor = "pointer"; e.d.addEventListener("click", fire); e.d.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fire(); } }); } }
       if (e.key !== key) { e.key = key; e.d.className = "ls3d-lab" + (t.warn ? " warn" : ""); e.d.style.borderLeft = t.color ? "6px solid " + t.color : ""; e.d.textContent = ""; const b = document.createElement("b"); b.textContent = t.title; e.d.appendChild(b); if (t.line) { const i = document.createElement("i"); i.textContent = t.line; e.d.appendChild(i); } e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; }
       it.e = e; seen.add(it.o); });
     els.forEach((e, o) => { if (!seen.has(o)) { e.d.remove(); els.delete(o); } });
@@ -255,13 +257,13 @@ function stage(host, opts) {
   S.camera = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); ctl.update(); };
   S.nudge = (dAz, dZoom, dUp) => { const off = cam.position.clone().sub(ctl.target), sph = new THREE.Spherical().setFromVector3(off); sph.theta += dAz || 0; sph.phi = Math.max(0.15, Math.min(Math.PI * 0.47, sph.phi + (dUp || 0))); sph.radius = Math.max(ctl.minDistance, Math.min(ctl.maxDistance, sph.radius * (dZoom || 1))); off.setFromSpherical(sph); cam.position.copy(ctl.target).add(off); ctl.update(); };
   S.resize = () => { const w = host.clientWidth || 640, h = host.clientHeight || 400, pr = renderer.getPixelRatio(); if (cv.width !== Math.round(w * pr) || cv.height !== Math.round(h * pr)) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
-  const labs = attachLabels(host, scene, cam);
+  const labs = attachLabels(host, scene, cam, (id) => { if (S.pickFn) S.pickFn(id); });
   S.draw = () => { if (S.disposed) return; S.resize(); ctl.update(); renderer.render(scene, cam); labs.update(); };
   S.dispose = () => { if (S.disposed) return; S.disposed = true; labs.dispose(); ctl.dispose(); clearGroup(statics); clearGroup(dyn); renderer.dispose(); pm.dispose(); if (cv.parentNode) cv.parentNode.removeChild(cv); };
   S.clear = () => { clearGroup(statics); clearGroup(dyn); S.pickBoxes = []; };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
   cv.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
-  cv.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !S.pickFn) return; const r = cv.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam); const hit = ray.intersectObjects(S.pickBoxes, false)[0]; if (hit) S.pickFn(hit.object.userData.id); });
+  cv.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !S.pickFn) return; const r = cv.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam); const hits = ray.intersectObjects(S.pickBoxes, false), hit = hits.find((q) => !q.object.userData.low) || hits[0]; if (hit) S.pickFn(hit.object.userData.id); }); /* a box marked userData.low (a wide catch zone) gives way to any other pick box further along the same ray */
   cv.addEventListener("keydown", (e) => { const k = e.key; if (k === "ArrowLeft") S.nudge(0.12); else if (k === "ArrowRight") S.nudge(-0.12); else if (k === "ArrowUp") S.nudge(0, 0.88); else if (k === "ArrowDown") S.nudge(0, 1.14); else return; e.preventDefault(); });
   return S;
 }

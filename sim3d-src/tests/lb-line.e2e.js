@@ -14,6 +14,17 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); 
   ok(await p.evaluate(() => document.querySelector('.lb-sim').lbSim.getState().sel === 'A'), 'clicking a block selects task A');
   await p.evaluate(() => { document.querySelector('.lb-line3d').line3d.view._pick({ type: 'station', no: 1 }); });
   ok(await p.evaluate(() => document.querySelector('.lb-sim').lbSim.getState().assign.A === 1), 'clicking a station pad moves it there');
+  /* the station name tags over the line are buttons too, and the stations say so while a task is picked */
+  await p.evaluate(() => { document.querySelector('.lb-line3d').line3d.view._pick({ type: 'task', id: 'B' }); });
+  await p.waitForFunction(() => [...document.querySelectorAll('.ls3d-lab[role=button]')].some((d) => /Station 2/.test(d.textContent) && /click to put B here/.test(d.textContent)));
+  await p.locator('.ls3d-lab[role=button]', { hasText: 'Station 2' }).click();
+  ok(await p.evaluate(() => document.querySelector('.lb-sim').lbSim.getState().assign.B === 2), 'clicking the Station 2 name tag moves B there');
+  /* the board: a click on a station column moves the picked task */
+  await p.evaluate(() => { const el = document.querySelector('.lb-sim'); el.lbSim.getState().sel = 'C'; el.lbSim.render(); });
+  await p.locator('.lb-zone[data-stn="3"] .lb-zh').click();
+  ok(await p.evaluate(() => document.querySelector('.lb-sim').lbSim.getState().assign.C === 3), 'clicking the Station 3 column on the board moves C there');
+  await p.evaluate(() => { const el = document.querySelector('.lb-sim'), st = el.lbSim.getState(); st.assign = {}; st.sel = null; el.lbSim.render(); });
+  ok(/at least one task on a station/.test(await p.textContent('.lb-l3-hint')) && await p.isDisabled('.lb-l3-run'), 'with nothing placed Run is grey and the hint says why');
   /* a full layout */
   await p.evaluate(() => { const el = document.querySelector('.lb-sim'), st = el.lbSim.getState(); st.assign = { A: 1, B: 1, C: 2, D: 2, E: 3, F: 3, G: 4, H: 4, I: 5, J: 5 }; st.stations = 5; el.lbSim.render(); });
   s = await L(); ok(s.res && s.res.maxT === 10 && Math.abs(s.res.thr - 0.1) < 1e-9, 'slowest station 10 min, output 0.1 per min (6 per hour)');

@@ -18,7 +18,7 @@ function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of an assembly line with a stack of task blocks behind each station. The figures beside it list the same loads.", renderer: opts.renderer, capture: opts.capture });
   if (!S) return null;
-  kit.caption(host, { text: "Blocks are tasks stacked on their station, and a block's height is its time. Click a block, then a station, to move it. Below, the line runs on your layout: work queues in front of the slowest station.", key: [["#ff3b2f", "red cap: station is over the target cycle"], ["#d9a441", "task block"], ["#ffe28a", "selected task"], ["#e0b25a", "work waiting at a station"]] });
+  kit.caption(host, { text: "Blocks are tasks stacked on their station, and a block's height is its time. Click a block, then a station (its name tag, its bench or its pad) to move it there. The stations light up while a task is picked. Below, the line runs on your layout: work queues in front of the slowest station.", key: [["#ff3b2f", "red cap: station is over the target cycle"], ["#d9a441", "task block"], ["#ffe28a", "selected task"], ["#e0b25a", "work waiting at a station"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   let model = null, N = 0, x0 = 0, hallInfo = null, lamps = [], labels = [], tools = [], blocks = [], selMat = null, trace = null, tNow = 0, flowFx = null, pickFn = null, t = 0, tray = null;
   const MAXI = 600;
@@ -27,6 +27,9 @@ function create(host, opts) {
   const bases = new THREE.InstancedMesh(baseG, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.3 }), 80), slabs = new THREE.InstancedMesh(slabG, new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.2 }), MAXI);
   [bases, slabs].forEach((m) => { m.castShadow = true; m.receiveShadow = true; m.count = 0; m.frustumCulled = false; dyn.add(m); });
   const stX = (k) => x0 + k * PITCH;
+  const ZONE_H = 4.5, ZONE_Z0 = BAR_Z - 1.2, ZONE_Z1 = LINE_Z + 3.6; /* the catch zone of a station: its pad at the back to the front of its bench */
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xffe28a, transparent: true, opacity: 0.45, depthWrite: false });
+  function addGlow(x, w, d) { const gl = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, 0.06, d + 0.3), glowMat); gl.position.set(x, 0.21, BAR_Z); dyn.add(gl); const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.35, d + 0.35), new THREE.MeshBasicMaterial({ color: 0xffe28a, wireframe: true })); fr.position.set(x, 0.2, BAR_Z); dyn.add(fr); }
 
   function clearAll() { S.clear(); S.pickBoxes = []; lamps = []; labels = []; tools = []; blocks = []; tray = null; dyn.add(bases); dyn.add(slabs); }
   function layout(m) {
@@ -49,10 +52,13 @@ function create(host, opts) {
       B.bx("m", 0.1, 2.9, 0.1, sx - 2.2, 1.45, LINE_Z - 1.2, COL.dsteel); B.bx("m", 0.1, 2.9, 0.1, sx + 2.2, 1.45, LINE_Z - 1.2, COL.dsteel); B.bx("m", 4.5, 0.1, 0.1, sx, 2.9, LINE_Z - 1.2, COL.dsteel);
       /* yamazumi pad */
       B.bx("p", 2.6, 0.18, 2.0, sx, 0.09, BAR_Z, act ? 0x5d6a72 : 0x3d464b);
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 2.0), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(sx, 0.25, BAR_Z); hit.userData = { id: { type: "station", no: i + 1 } }; dyn.add(hit); S.pickBoxes.push(hit);
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, 2.0), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(sx, 0.15, BAR_Z); hit.userData = { id: { type: "station", no: i + 1 } }; dyn.add(hit); S.pickBoxes.push(hit);
+      /* a wide catch zone for the whole station, from its pad to the front of its bench, so a click anywhere on the station counts; a task block or pad further along the click still wins */
+      const zone = new THREE.Mesh(new THREE.BoxGeometry(PITCH - 0.4, ZONE_H, ZONE_Z1 - ZONE_Z0), new THREE.MeshBasicMaterial({ visible: false })); zone.position.set(sx, ZONE_H / 2, (ZONE_Z0 + ZONE_Z1) / 2); zone.userData = { id: { type: "station", no: i + 1 }, low: true }; dyn.add(zone); S.pickBoxes.push(zone);
+      if (m.selected && !m.stations[i].tasks.some((q) => q.id === m.selected)) addGlow(sx, 2.6, 2.0);
       const stn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshBasicMaterial({ map: kit.stencil("ST " + (i + 1)), transparent: true, depthWrite: false })); stn.rotation.x = -Math.PI / 2; stn.position.set(sx, 0.2, BAR_Z + 1.4); dyn.add(stn);
       const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.4, 14), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0x000000, emissiveIntensity: 2.2 })); lamp.position.set(sx - 1.6, 2.6, LINE_Z - 1.0); dyn.add(lamp); lamps.push(lamp);
-      const lb = kit.labelSprite(); lb.position.set(sx, 4.4, LINE_Z - 1.2); dyn.add(lb); labels.push(lb);
+      const lb = kit.labelSprite(); lb.userData.pick = { type: "station", no: i + 1 }; lb.position.set(sx, 4.4, LINE_Z - 1.2); dyn.add(lb); labels.push(lb);
       /* a tool that works on the part: moves while the station is busy */
       const tool = new THREE.Group(), arm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.9, 0.16), new THREE.MeshStandardMaterial({ color: 0xd27a1e, roughness: 0.5 })); arm.position.y = 0.45; tool.add(arm); tool.position.set(sx, 1.0, LINE_Z - 0.55); tool.userData.home = 1.0; dyn.add(tool); tools.push(tool);
     }
@@ -69,9 +75,12 @@ function create(host, opts) {
     m.stations.forEach((s, i) => { let y = 0.18; s.tasks.forEach((q) => { y += addBlock(q, stX(i), y, BAR_Z, m.selected); }); if (m.cycle > 0 && s.load > m.cycle + 1e-9) { const cap = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.12, 1.5), new THREE.MeshBasicMaterial({ color: 0xff3b2f })); cap.position.set(stX(i), y + 0.08, BAR_Z); dyn.add(cap); } });
     /* unassigned tray to the left of the stacks */
     const tx = x0 - 6.2; let ty = 0.18; B.bx("p", 2.8, 0.18, 2.0, tx, 0.09, BAR_Z, 0x6b5238);
-    const thit = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 2.0), new THREE.MeshBasicMaterial({ visible: false })); thit.position.set(tx, 0.25, BAR_Z); thit.userData = { id: { type: "station", no: 0 } }; dyn.add(thit); S.pickBoxes.push(thit);
+    const thit = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.3, 2.0), new THREE.MeshBasicMaterial({ visible: false })); thit.position.set(tx, 0.15, BAR_Z); thit.userData = { id: { type: "station", no: 0 } }; dyn.add(thit); S.pickBoxes.push(thit);
+    const tz = new THREE.Mesh(new THREE.BoxGeometry(4.6, ZONE_H, 3.6), new THREE.MeshBasicMaterial({ visible: false })); tz.position.set(tx, ZONE_H / 2, BAR_Z + 0.4); tz.userData = { id: { type: "station", no: 0 }, low: true }; dyn.add(tz); S.pickBoxes.push(tz);
+    if (m.selected && !m.unassigned.some((q) => q.id === m.selected)) addGlow(tx, 2.8, 2.0);
     m.unassigned.forEach((q) => { ty += addBlock(q, tx, ty, BAR_Z, m.selected); });
-    const tl = kit.labelSprite(); tl.position.set(tx, 6.4, BAR_Z); tl.draw("Unassigned tasks", m.unassigned.length + " task" + (m.unassigned.length === 1 ? "" : "s") + " \u00b7 " + (Math.round(m.unassigned.reduce((a, q) => a + q.time, 0) * 100) / 100) + " " + m.unit, m.unassigned.length > 0); dyn.add(tl);
+    const back = m.selected && !m.unassigned.some((q) => q.id === m.selected), tl = kit.labelSprite(); tl.userData.pick = { type: "station", no: 0 }; tl.position.set(tx, 6.4, BAR_Z);
+    tl.draw("Unassigned tasks", back ? "click to take " + m.selected + " off its station" : m.unassigned.length + " task" + (m.unassigned.length === 1 ? "" : "s") + " \u00b7 " + (Math.round(m.unassigned.reduce((a, q) => a + q.time, 0) * 100) / 100) + " " + m.unit, m.unassigned.length > 0 && !back, back ? "#ffe28a" : ""); dyn.add(tl);
     /* target cycle line */
     if (m.cycle > 0) { const lx = x0 - 7.8, lw = (N - 1) * PITCH + 11, ln = new THREE.Mesh(new THREE.BoxGeometry(lw, 0.06, 0.06), new THREE.MeshBasicMaterial({ color: 0xff4a3a })); ln.position.set(lx + lw / 2, 0.18 + m.cycle * sc, BAR_Z + 0.95); dyn.add(ln);
       const cl2 = kit.labelSprite(); cl2.position.set(x0 + (N - 1) * PITCH + 4.6, 0.18 + m.cycle * sc + 0.1, BAR_Z); cl2.draw("Target cycle", m.cycle + " " + m.unit, false); dyn.add(cl2); }
@@ -83,7 +92,7 @@ function create(host, opts) {
     const fl = kit.labelSprite(); fl.position.set(xa - 1.2, 3.2, LINE_Z + 3); fl.draw("Parts in", "unlimited supply", false); dyn.add(fl); const dl = kit.labelSprite(); dl.position.set(xb + 3.6, 3.2, LINE_Z + 3); dl.draw("Finished", "", false); dyn.add(dl); flowFx = { fin: dl };
     statics.add(kit.toGroup(B, M));
     const sun = S.sun; sun.shadow.camera.left = -(N * PITCH) / 2 - 14; sun.shadow.camera.right = (N * PITCH) / 2 + 14; sun.shadow.camera.updateProjectionMatrix();
-    if (!view._cam) { view.camera("overview"); view._cam = 1; }
+    if (!view._cam) { view.camera("bars"); view._cam = 1; }
   }
 
   /* ---- playback ---- */
@@ -142,7 +151,9 @@ function create(host, opts) {
           warn = model.cycle > 0 && s.load > model.cycle + 1e-9;
           if (c && c.queue > 1) txt += " \u00b7 " + c.queue + " waiting";
         }
-        lamp.material.color.setHex(col); lamp.material.emissive.setHex(col === 0x404448 ? 0 : col); lb.draw("Station " + (i + 1), txt, warn);
+        const sel = model.selected, here = sel && s.tasks.some((q) => q.id === sel);
+        if (sel && !here) { txt = "click to put " + sel + " here"; warn = false; }
+        lamp.material.color.setHex(col); lamp.material.emissive.setHex(col === 0x404448 ? 0 : col); lb.draw("Station " + (i + 1), txt, warn, sel && !here ? "#ffe28a" : "");
         tool.position.y = tool.userData.home + (on ? 0.25 * Math.sin(t * 7 + i) : 0.35);
       });
       if (flowFx && info.finished != null) flowFx.fin.draw("Finished", info.finished + " unit" + (info.finished === 1 ? "" : "s"), false);
@@ -151,7 +162,9 @@ function create(host, opts) {
     camera(name) {
       const w = (N - 1) * PITCH, cx = 0;
       if (name === "line") S.camera([cx - w * 0.3, 4.5, 10], [cx + w * 0.1, 1.2, 0]);
-      else if (name === "bars") S.camera([cx, 5, -1], [cx, 2.5, BAR_Z]);
+      else if (name === "bars") { /* frame the tray and every stack, from above the line so the benches do not hide the pads */
+        if (S.resize) S.resize(); const a = S.cam.aspect || 16 / 9, t = Math.tan((S.cam.fov * Math.PI / 180) / 2), xl = x0 - 6.2 - 2.6, xr = x0 + w + 2.4, mx = (xl + xr) / 2;
+        const d = Math.max(((xr - xl) / 2) / (t * a), 3.8 / t) * 1.04, el = 0.6; S.camera([mx, 2.4 + d * Math.sin(el), BAR_Z + d * Math.cos(el)], [mx, 2.4, BAR_Z]); }
       else if (name === "top") S.camera([cx, Math.max(30, w * 0.9), 0.01], [cx, 0, -4]);
       else S.camera([cx - 1, 8 + w * 0.3, 12 + w * 0.5], [cx - 1, 1.5, -3]);
     },
