@@ -37,9 +37,9 @@ def write(outdir):
     kv(x, s, 14, 0, [('Trainers', A.TRAINERS), ('Weeks available', 38), ('Share of their time', 0.5), ('Trainer days available', F('=B15*B16*5*B17', A.AVAIL, 'n2')), ('Trainer days needed', F('=F13', A.TRDAYS_TOT, 'b')), ('Capacity short or spare (days)', F('=B18-B19', A.AVAIL - A.TRDAYS_TOT, 'n2'))])
     # Make or buy
     s = x.sheet('Make or buy', 'Build in house or buy a licence', {'A:A': 46, 'B:B': 16})
-    kv(x, s, 2, 0, [('Development hours', A.DEV_H), ('Development rate ($ an hour)', A.DEV_RATE), ('Expert hours', A.SME_H), ('Expert rate ($ an hour)', A.SME_RATE), ('Maintenance a year ($)', A.MAINT), ('In-house cost per head ($)', A.VAR_IN), ('Licence per head ($)', A.VAR_OUT), ('People to train', A.N_CASE),
-                    ('Fixed cost in house ($)', F('=B3*B4+B5*B6+B7', A.FIXED_IN, 'm')), ('Break-even number of people', F('=B11/(B9-B8)', A.BE, 'n2')), ('Cost in house at that number ($)', F('=B11+B8*B10', A.COST_IN, 'm')), ('Cost of the licence ($)', F('=B9*B10', A.COST_OUT, 'm')), ('Cheaper route', F('=IF(B13<B14,"In house","Licence")', 'In house' if A.COST_IN < A.COST_OUT else 'Licence', 'b'))])
-    grid(x, s, 17, 0, ['Chart data', 'Cost ($)'], [['In house', F('=B13', A.COST_IN, 'm')], ['Licence', F('=B14', A.COST_OUT, 'm')]])
+    kv(x, s, 2, 0, [('Development hours', A.DEV_H), ('Development rate ($ an hour)', A.DEV_RATE), ('Expert hours', A.SME_H), ('Expert rate ($ an hour)', A.SME_RATE), ('Maintenance a year ($)', A.MAINT), ('Years to maintain', A.YEARS), ('In-house cost per head ($)', A.VAR_IN), ('Licence per head ($)', A.VAR_OUT), ('People to train', A.N_CASE),
+                    ('Fixed cost in house ($)', F('=B3*B4+B5*B6+B7*B8', A.FIXED_IN, 'm')), ('Break-even number of people', F('=B12/(B10-B9)', A.BE, 'n2')), ('Cost in house at that number ($)', F('=B12+B9*B11', A.COST_IN, 'm')), ('Cost of the licence ($)', F('=B10*B11', A.COST_OUT, 'm')), ('Cheaper route', F('=IF(B14<B15,"In house","Licence")', 'In house' if A.COST_IN < A.COST_OUT else 'Licence', 'b'))])
+    grid(x, s, 17, 0, ['Chart data', 'Cost ($)'], [['In house', F('=B14', A.COST_IN, 'm')], ['Licence', F('=B15', A.COST_OUT, 'm')]])
     # Evaluation
     s = x.sheet('Evaluation', 'Scores before and after, same people', {'A:A': 14, 'B:D': 14, 'F:F': 40, 'G:G': 16})
     rows = [[i + 1, int(A.PRE[i]), int(A.POST[i]), F('=C%d-B%d' % (4 + i, 4 + i), float(A.DIF[i]), 'b')] for i in range(A.NPT)]

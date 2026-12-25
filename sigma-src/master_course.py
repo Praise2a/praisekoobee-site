@@ -4,7 +4,7 @@ BATCHES = [m for m in ('ymb1', 'ymb2', 'ymb3', 'ymb4', 'ymb5', 'ymb6', 'ymb7', '
 MODS = [importlib.import_module(m) for m in BATCHES]
 ALL = [l for m in MODS for l in m.LESSONS]
 try:
-    import ymb_depth
+    import ymb_depth, ymb_depth2, ymb_depth3, ymb_depth4, ymb_depth5
     for _l in ALL:
         _d = ymb_depth.DEPTH.get(_l['slug'])
         if _d: _l['learn'] = _l['learn'] + _d()
