@@ -113,13 +113,26 @@
 
   /* ---------- library ---------- */
   function initLibrary() {
+    var latest = null, nDom = 0, nLes = 0;
     $$('[data-belt-row]').forEach(function (row) {
       var b = beltById(row.getAttribute('data-belt-row')); if (!b) return;
       $('[data-progress]', row).textContent = progressLabel(b);
-      var go = $('[data-go]', row), p = beltProgress(b);
-      go.textContent = p.started ? 'Resume' : 'Start';
+      var go = $('[data-go]', row), p = beltProgress(b), lbl = $('[data-go-label]', go);
+      if (lbl) lbl.textContent = p.started ? 'Resume' : 'Start'; else go.textContent = p.started ? 'Resume' : 'Start';
       go.setAttribute('aria-label', (p.started ? 'Resume ' : 'Start ') + b.name);
+      /* Landing page cards: state pill, lesson count and progress bar. */
+      var st = $('[data-state]', row), bar = $('[data-bar]', row), ls = $('[data-lessons]', row);
+      if (st) { st.textContent = p.written && p.done === p.written ? 'Complete' : (p.started ? 'In progress' : 'Not started'); row.setAttribute('data-started', p.started ? 'true' : 'false'); }
+      if (bar) bar.style.width = (p.written ? Math.round(100 * p.done / p.written) : 0) + '%';
+      if (ls) ls.textContent = p.written + ' lesson' + (p.written === 1 ? '' : 's');
+      nDom += b.domains.length; nLes += p.written;
+      var last = S.last[b.id];
+      if (p.started && (!latest || ((last && last.at) || '') > latest.at)) latest = { b: b, at: (last && last.at) || '' };
     });
+    var set1 = function (id, v) { var n = $('#' + id); if (n) n.textContent = v; };
+    if (D.belts.length) { set1('ssx-belts-n', D.belts.length); set1('ssx-domains-n', nDom); set1('ssx-lessons-n', nLes); }
+    var start = $('#ssx-start');
+    if (start && latest) { var rt = resumeTarget(latest.b); if (rt) { start.href = rt.url; start.textContent = 'Resume ' + latest.b.name; } }
     var t = $('#ss-compare-toggle'), v = $('#ss-compare');
     if (t && v) {
       var set = function (on) { v.hidden = !on; t.setAttribute('aria-expanded', on ? 'true' : 'false'); t.textContent = on ? 'Hide comparison' : 'Compare belts'; };
