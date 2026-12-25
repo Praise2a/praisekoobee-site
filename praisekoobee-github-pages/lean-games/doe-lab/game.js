@@ -327,7 +327,8 @@ function render(scroll=false){
  html('metrics',meter('plant','Northline Steel &amp; Tube',m.area)+meter('budget','Budget left',cash(m.budget-m.cost*s.used))+meter('clock','Time left',time(m.hours*60-s.used*m.minutes))+meter('box','Stock left',(m.material-m.per*s.used).toLocaleString()+' '+m.stock)+meter('sheet','Per trial',cash(m.cost)))
  $('desk').className=[0,4,7].includes(s.phase)?'':'wide'
  html('extra','')
- html('station',[brief,frame,choose,build,floor,analysis,decide,confirm,debrief][s.phase]())
+ html('station',walkthrough()+[brief,frame,choose,build,floor,analysis,decide,confirm,debrief][s.phase]())
+ feedback()
  if(s.phase===5)charts()
  if(s.phase===4&&s.step==='panel'&&!trialStage&&matchMedia('(max-width:930px)').matches&&$('viewport').getBoundingClientRect().bottom<90)tell(cameras[cam]+' · '+(change?.label||'Match the run sheet'))
  if(s.phase===4&&!auto&&!trialStage)html('extra','<details class="plate"><summary>Mission run sheet · '+s.rows.length+' / '+booked()+' recorded</summary>'+sheet()+'</details>')
@@ -344,6 +345,140 @@ function lesson(){
  dialog('One-minute lesson',kicker(groups[id[0]]+' / '+families[id])+'<h3>When to use it</h3><p>'+m.why+'</p><h3>Where it falls short</h3><p>'+m.caution+'</p>'+call('<b>Common mistake</b><p>'+m.mistake+'</p>')+'<details><summary>Trial procedure</summary>'+guideHTML()+'</details>'+(mode==='Guided'&&!s.campaign&&s.phase===0?call('<b>Ready to test?</b><p>The crew has prepared a randomized '+families[id]+' plan and checked the reference gauge. Review the run sheet and sign off before running the mill. Your guided score covers execution through handover, excluding framing and design.</p>')+foot(main('assisted','Use prepared run sheet'),btn('frame','Design it myself')):foot(main('frame','Frame the problem'))))
 }
 function guideHTML(){return guide.map(([k,t])=>'<h3>'+k+'</h3><p>'+t+'</p>').join('')}
+const interpretation={
+ '1A':'Read the largest main effects first. A large effect is a lead for a follow-up trial. Check which interactions could produce the same pattern.',
+ '1B':'Compare the linear and squared terms. A bend can make both extremes worse than the middle even when the low-to-high change is small.',
+ '2A':'Look at speed × feed (AB). If the lines diverge, compare feed at each speed. Center runs can reveal overall curvature, but cannot identify which factor bends.',
+ '2B':'Before the complementary half, AB and CD have the same contrast. Use the second half to distinguish the pairs before assigning a cause.',
+ '2C':'Compare temperature across the six independent heats. Speed and quench flow vary within heats. The 24 pieces give only six independent temperature trials.',
+ '2D':'Compare supplier and die combinations within each shift. Shift differences may include time effects because the roster sets their order.',
+ '3A':'Use the contour lines to find a region that meets strength and energy limits. Check whether axial runs support the curvature near your choice.',
+ '3B':'Start near the center and move along a contour. The three-factor corners were never run. Stay inside the supported region.',
+ '4A':'Follow an edge of the blend triangle. Track which ingredient you replace and how the coating score changes at the midpoint.',
+ '4B':'Compare the equal blend with the average of the pure components. A difference suggests blending effects. Check uncertainty before drawing conclusions.',
+ '4C':'Trace the allowed edges of the blend. Compare the lowest-cost feasible point with a nearby blend that gives more margin above the quality limit.',
+ '5A':'Compare signal-to-noise ratios across levels. Higher values indicate less relative scatter. Then check which settings bring the mean close to 80.',
+ '5B':'Compare output across speeds. Seek a slope near 10 with a high signal-to-noise ratio. A single output value cannot demonstrate reliable tracking.'
+}
+// Optional practice is separate from the scored handover quiz.
+const evidenceChecks={
+ '1A':['Does a large screening effect prove a single cause?',false,'A screening contrast can include interactions. Challenge the likely cause in a follow-up experiment.'],
+ '1B':['Can the low and high levels agree while the center performs better?',true,'Curvature can hide behind a small linear effect. Compare the middle with both ends.'],
+ '2A':['Can an overall curvature test identify which of three controls bends?',false,'The common center compares against the corner average. Separate squared terms need more design points.'],
+ '2B':['Can the original eight runs distinguish AB from CD?',false,'With D = ABC, multiplying C by D gives AB. The complementary half breaks that link.'],
+ '2C':['Do four samples from the same heat count as four independent temperature trials?',false,'Temperature is set once for that heat. Its effect must be judged against heat-to-heat variation.'],
+ '2D':['Could time of day help explain a shift difference?',true,'The roster fixes the order. Conditions can change with the shift even if supplier and die stay the same.'],
+ '3A':['Can axial runs help separate the curvature of individual factors?',true,'Each axial point moves one factor away from the center while the others stay fixed.'],
+ '3B':['Did this design directly test all three controls at their highest settings together?',false,'Each edge midpoint keeps one factor centered. A corner prediction would require extrapolation.'],
+ '4A':['Can you increase binder while leaving both other percentages unchanged?',false,'The total must remain 100%. Interpret an increase as a substitution.'],
+ '4B':['Is the average pure-component score a useful reference for the equal three-way blend?',true,'A linear blend predicts that average. A departure may indicate blending effects or random error.'],
+ '4C':['Can the fitted pure-component score be treated as an observed recipe?',false,'Pure recipes violate the component bounds. Compare predictions within the feasible region.'],
+ '5A':['Can a stable film still miss its thickness target?',true,'Low relative scatter does not guarantee a mean near 80. Check both.'],
+ '5B':['Is a single pump output enough to verify performance across line speeds?',false,'Check the slope and scatter across the speed range and noise conditions.']
+}
+function evidencePractice(){
+ const [question]=evidenceChecks[id]
+ return '<div class="slab">'+kicker('Practice · unscored')+select('reasonCheck',question,[['','Choose…'],['yes','Yes'],['no','No']],s.answers.reasonCheck||'')+'<div id="reasonReply" role="status"></div></div>'
+}
+function readEvidence(){
+ let finding=''
+ if(robust()){
+   const groups=fit.groups?.filter(g=>Number.isFinite(g.sn)).sort((a,b)=>b.sn-a.sn)
+   if(groups?.length){
+     const g=groups[0]
+     finding='Highest observed S/N · '+fmt(g.sn)+' dB at '+settings(g.x)+'. '+(id==='5B'?'Slope '+fmt(g.slope):'Mean '+fmt(g.mean)+' '+m.unit)+'. Compare this with the target before selecting levels.'
+   }
+ }else{
+   const term=fit.terms?.filter(t=>Number.isFinite(t.p)&&/^[A-Z²]+$/.test(t.name)).sort((a,b)=>a.p-b.p)[0]
+   if(term){
+     const names=[...new Set(term.name.match(/[A-Z]/g)||[])].map(l=>F[l.charCodeAt(0)-65]?.name).filter(Boolean)
+     finding='Smallest available term p-value for '+m.response+' · '+term.name+' · '+names.join(' × ')+' · p '+(term.p<.0001?'&lt; 0.0001':'= '+fmt(term.p,4))+'. '+(term.p<.05?'This term warrants a closer look. Check the size of the change against the process target.':'This term does not clear the 5% threshold. Check whether the study could detect a meaningful change.')
+   }else finding='Check error degrees of freedom before interpreting p-values. Without an error estimate, use effect sizes to plan follow-up trials.'
+   if(mixture())finding='Observed coating scores span '+fmt(Math.min(...s.rows.map(r=>r.y)))+' to '+fmt(Math.max(...s.rows.map(r=>r.y)))+'. Check the cost of each promising blend.'
+ }
+ return note(interpretation[id])+note(finding)+note((robust()?'Review stability across noise conditions.':'Check residuals for drift in run order and changing spread across fitted values.')+' Mark the review box, then '+(surface()?'use the optimizer to compare feasible settings.':'select Choose settings.'))
+}
+function settingGuide(){
+ const pp=predicted(),p=pp[0]
+ if(pp.some(q=>q.extrapolation||!Number.isFinite(q.mean)))return note('This combination lacks model support. Return to a tested point before locking your recommendation.')
+ const target=meets(m,p.mean,pp[1]?.mean)
+ const edge=pp.some((q,j)=>[q.lo,q.hi].some(v=>Number.isFinite(v)&&!meets(m,j?p.mean:v,j?v:pp[1]?.mean)))
+ return note('Target · '+esc(goal()))+note(!target?'The estimate misses the target. Change one setting and compare the prediction again.':edge?'The estimate meets the target, but a prediction interval crosses a limit. Look for more margin.':'The estimate meets the target. Check the available prediction intervals before confirming.')+
+ note((mixture()?'Keep the blend at 100%. ':robust()?'Compare stability at settings that meet the target. ':'Retain both factors in an interaction you keep. ')+ 'Select the controls you can justify, then lock your recommendation.')
+}
+function confirmationGuide(){
+ const r=result()
+ if(!r)return note(s.testing?'Fresh stock is being measured.':'Run the confirmation sequence with the settings locked. Compare the new '+(id==='5B'?'slope':'average')+' with both the process target and the model prediction.')
+ const valid=r.inside.every(v=>v===true)
+ return note((r.pass?'The target was met. ':'The target was missed. ')+(valid?'The confirmation agrees with the model. ':r.inside.includes(false)?'The confirmation disagrees with the prediction. ':'There is insufficient information to verify the prediction. '))+
+ note(r.pass&&valid?'Release with monitoring. Document the settings and assign the shift lead to track performance.':'Hold for investigation. Check the gauge, setup and stock before repeating the study. Document the hold and assign follow-up.')
+}
+function walkBody(){
+ switch(s.phase){
+ case 0:return note('Open the lesson and select Design it myself or Frame the problem. Your objective · '+esc(m.objective)+'.')
+ case 1:return note('Choose the objective and measurement, check the gauge, then classify the variables. Each selection gives immediate feedback.')
+ case 2:return note(m.why+' Choose the design and explain why it fits this process.')
+ case 3:return note(detail()||m.why)+note('Reserve '+validation()+' confirmation runs separately. Check the five preparation items, select Run safety pilot, then Begin trials.')
+ case 4:return note(s.alert?'Resolve the interruption before continuing.':s.step==='guard'?(s.rows.length?'Your measurement is in the run sheet. Repeat manually or auto-run the remaining trials.':'Choose Verify guards & test experiment to set up your first trial.'):s.step==='panel'?'Select '+settings(run().x)+'. Wait for Ready to run, then press Run mill. The three pieces count as one trial.':'Follow the station instructions and check each setting against the run sheet.')
+ case 5:return readEvidence()+evidencePractice()
+ case 6:return settingGuide()
+ case 7:return confirmationGuide()
+ case 8:return note(s.graded?'Use the score breakdown to pick one decision to revisit. Export the run sheet to compare the next shift.':m.caution+' Choose the answer you can defend from the study.')
+ }
+}
+function walkthrough(){
+ if(s.campaign||trialStage||auto)return ''
+ const toggle=btn('walk',s.walk?'Hide walkthrough':'Guide me through Mission '+id,'','aria-pressed="'+!!s.walk+'"')
+ if(!s.walk)return toggle
+ return call('<div class="spread">'+kicker('Mission '+id+' · '+keys[s.phase])+toggle+'</div>'+walkBody()+'<div id="walkStatus" role="status"></div>')
+}
+function feedback(){
+ const status=$('walkStatus')
+ if(!status)return
+ if(s.phase===5){
+ const [,yes,reason]=evidenceChecks[id]
+ const value=s.answers.reasonCheck
+ const reply=$('reasonReply')
+ const correct=value===(yes?'yes':'no')
+ reply.className=correct?'good':'warn'
+ reply.textContent=value?(correct?'✓ Correct. ':'Try again. ')+reason:''
+ return
+ }
+ if(s.phase===7&&s.answers.release&&s.confirm.length){
+ const r=result(),ok=r.pass&&r.inside.every(v=>v===true)
+ status.textContent=s.answers.release===(ok?'0':'1')?'✓ Your decision matches the confirmation evidence.':'Recheck the target and the prediction before release.'
+ return
+ }
+ if(![1,2].includes(s.phase))return
+ const d=robust()?.1:m.sd*.15
+ const rules=s.phase===2?{
+ family:[id,families[id]+' · '+m.why],
+ why:[id,reasons[id]+'.'],
+ ...(robust()?{sn:['0',id==='5A'?'Use nominal-is-best for a fixed target.':'Use dynamic S/N to evaluate the slope across speeds.']}:{})
+ }:{
+ objective:['0',m.objective+'.'],
+ response:['0','Measure '+m.response+' to check the target of '+goal()+'.'],
+ gauge:['0','Q1 averages '+m.reference+' with range '+fmt(2*d,4)+'. Q2 bias is '+fmt(17*d/3,4)+', above the '+fmt(3*d,4)+' limit.']
+ }
+ if(s.phase===1)roleNames().forEach((name,i)=>{
+ rules['role'+i]=[String(role(i)),['Control this setting through the trial plan.','Treat this source of variation as noise.','Hold the inspection method constant for comparable readings.','This setting changes between windows. Mark it Hard to change.'][role(i)]]
+ if(F[i])rules['range'+i]=['1','Use the approved limits for this product.']
+ })
+ let count=0
+ for(const [key,[answer,why]] of Object.entries(rules)){
+ const field=$('station').querySelector('[data-key="'+key+'"]')
+ if(!field)continue
+ const correct=field.value===answer
+ if(correct)count++
+ const label='tip-'+key
+ if(!$(label))field.insertAdjacentHTML('afterend','<small id="'+label+'" style="display:block;white-space:normal;max-width:32ch"></small>')
+ field.setAttribute('aria-describedby',label)
+ $(label).className=correct?'good':'warn'
+ $(label).textContent=field.value?(correct?'✓ Correct. ':'Try again. ')+why:''
+ }
+ const total=Object.keys(rules).length
+ status.textContent=count+' of '+total+' checks passed'+(count===total?' · '+(s.phase===1?'Review variables':'Submit plan'):'')
+}
 function frame(){
  const extra=id==='1A'&&!s.campaign?select('n','Suspected factors',[8,9,10,11],F.length):''
  const ref=m.reference,delta=robust()?.1:m.sd*.15
@@ -776,6 +911,7 @@ function controls(cmd,v){
  case 'lesson':lesson();break
  case 'assisted':s.assisted=true;s.plan=plan();go(3);break
  case 'frame':go(1);break
+ case 'walk':s.walk=!s.walk;render();break
  case 'reviewFrame':checkFrame();break
  case 'design':design();break
  case 'sort':sorted=!sorted;render();break
@@ -836,7 +972,7 @@ $('main').addEventListener('change',e=>{
  else if(el.type==='checkbox')s.checks[k.match(/^c\d$/)?+k.slice(1):k]=el.checked
  else if(k==='memo')s.memo=v
  else s.answers[k]=v
- save()
+ feedback();save()
 })
 const params=new URLSearchParams(location.search)
 load(missions.find(t=>t.id===(params.get('mission')||prefs('current')))?.id||'1A')
