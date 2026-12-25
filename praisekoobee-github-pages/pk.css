@@ -314,3 +314,19 @@ body.locked{overflow:hidden}
 .pk-more-bio h4{font-family:var(--sans,inherit);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--t2,var(--t3));margin:22px 0 0}
 .pk-more-bio h4+p{margin-top:6px}
 .pk-facts .pk-ln{display:block}.pk-facts .pk-ln+.pk-ln{margin-top:3px}
+
+/* Show the track record before the actions on smaller screens. */
+@media (max-width: 820px) {
+  .pk-sec.first.pk-hero {padding-top:24px}
+  .pk-herogrid {display:flex;flex-direction:column}
+  .pk-herotext {display:contents}
+  .pk-hero h1 {margin-top:12px}
+  .pk-hero .lede {margin-top:14px;font-size:1rem;line-height:1.5}
+  .pk-hero .pk-proof {display:none}
+  .pk-herogrid .pk-metrics {margin-top:20px}
+  .pk-herogrid .pk-metrics li {padding-block:12px}
+  .pk-hero .cta {order:1;margin-top:20px;gap:10px}
+}
+@media (max-width: 360px) {
+  .pk-hubgrid > div {min-width:0;overflow-wrap:anywhere}
+}
