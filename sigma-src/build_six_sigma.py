@@ -124,8 +124,8 @@ def tree_html(b):
 
 def card_info(bid, l):
     """Objective, calculation labels, practice caption and key terms for one lesson card, read from the course data."""
-    import green_course, black_course, yellow_course
-    mod = {'yellow': yellow_course, 'green': green_course, 'black': black_course}.get(bid)
+    import green_course, black_course, yellow_course, master_course
+    mod = {'yellow': yellow_course, 'green': green_course, 'black': black_course, 'master': master_course}.get(bid)
     c = mod.content(l['id']) if mod else None
     info = dict(hook=l.get('summary', ''), objective='', calcs=[], practise='', terms=[])
     if c:
@@ -550,6 +550,13 @@ for _les in (black_course.ALL if live('black') else []):
     _m = yc_base.render(dict(_les, eyebrow='Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _bsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('black', _les['id'], _m)
+import master_course
+_msec = {(d, c): t for d, secs in _C.MASTER_SECTIONS.items() for (c, t, _s) in secs}
+for _les in (master_course.ALL if live('master') else []):
+    _ = master_course.lessons()
+    _m = yc_base.render(dict(_les, eyebrow='Master Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _msec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
+    build_lesson2('master', _les['id'], _m)
 import green_extras as GX
 def build_green_extras():
     mb = mbelt('green'); b = belt('green'); gbase = BASE + 'green-belt/'
