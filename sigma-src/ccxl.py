@@ -7,7 +7,7 @@ import numpy as np
 import xlsxwriter
 import cclib as C
 
-TPL_VER = '20261225-1'   # bumped at every publish: shown on How to use and added to download links as ?v=
+TPL_VER = '20261225-2'   # bumped at every publish: shown on How to use and added to download links as ?v=
 LIMC = '#E02020'   # Minitab scheme: dark red limits
 BLUEC = '#1F5FD0'; GREENC = '#2E8B3E'; FAILC = '#D62828'   # blue data, green centre line, red squares for failing points   # control limit colour (not the data black, centre line gold or signal red)
 ROW0, NROWS = 28, 40          # first data row (1-based) and number of rows the formulas and charts cover
@@ -162,6 +162,12 @@ class Book:
         return (0.0 if zero else math.floor(lo / step) * step), math.ceil(hi / step) * step, step
     def chart(self, ws, anchor, tab, title, series, signal=None, size=(720, 380), yfmt='General', ytitle='', cat='A', xtitle='Sample number', rules=None, span=None, pos=None, label_col=None, yaxis=None, signame=None, xmax=None):
         ch = self.wb.add_chart({'type': 'scatter', 'subtype': 'straight_with_markers'}); n = CHART_ROWS[0] if span is None else span[1] + 1; x0 = 0 if span is None else span[0]
+        _add = ch.add_series
+        def _clean(d):   # cached #N/A cells must be left out of the chart cache (xlsxwriter would store them as 0 and Protected View would plot them)
+            for k in ('values_data', 'categories_data'):
+                if k in d: d[k] = [v if isinstance(v, (int, float)) and not isinstance(v, bool) else None for v in d[k]]
+            return _add(d)
+        ch.add_series = _clean
         zero = ytitle in ('Range', 'Standard deviation', 'Moving range', 'Number defective', 'Defects', 'Proportion defective', 'Defects per unit area', 'Cumulative sum (sigma units)')
         drop = []; k = 0
         LBL = {}
@@ -518,7 +524,7 @@ def build(path):
             ('u', 'UCL', '=IF(ISNUMBER([x]),$A$4+[w],"")', de['ucl'], 'c3'), ('c', 'CL', '=IF(ISNUMBER([x]),$A$4,"")', [TGT] * 35, 'c3'), ('l', 'LCL', '=IF(ISNUMBER([x]),$A$4-[w],"")', de['lcl'], 'c3'),
             ('s', 'Signal', '=IF(ISNUMBER([x]),IF(OR([z]>[u],[z]<[l]),"SIGNAL",""),"")', sig_col(de['z'], de['ucl'], de['lcl']), 'tx')]
     lt, sub = fill_run(bk, ws, tab, ins, cols)
-    bk.chart(ws, 'J3', tab, 'EWMA chart: limits widen over the first points', [('EWMA', lt['z'], de['z'], INK, 'main'), ('UCL', lt['u'], de['ucl'], GREY, 'dash'), ('CL', lt['c'], [TGT] * 35, GOLD, 'solid'), ('LCL', lt['l'], de['lcl'], GREY, 'dash')], signal=(lt['z'], lt['u'], lt['l'], de['z'], de['ucl'], de['lcl']), yfmt='0.00', ytitle='EWMA', size=(700, 340), signame='Outside the limits: signal', xmax=38)
+    bk.chart(ws, 'J3', tab, 'EWMA chart: limits widen over the first points', [('EWMA', lt['z'], de['z'], INK, 'main'), ('UCL', lt['u'], de['ucl'], GREY, 'dash'), ('CL', lt['c'], [TGT] * 35, GOLD, 'solid'), ('LCL', lt['l'], de['lcl'], GREY, 'dash')], signal=(lt['z'], lt['u'], lt['l'], de['z'], de['ucl'], de['lcl']), yfmt='0.00', ytitle='EWMA', size=(700, 340), signame='Outside the limits: signal')
 
     # ---------------------------------------------------------------- 9 CUSUM
     K_, H_ = 0.5, 5.0; dcu = C.cusum(ex, TGT, SGM, K_, H_); tab = 'CUSUM'
@@ -530,7 +536,7 @@ def build(path):
     cols = [('cp', 'C+ (upward)', cpf, dcu['cp'], 'c3'), ('cm', 'C- (downward)', cmf, dcu['cm'], 'c3'), ('h', 'h', '=IF(ISNUMBER([x]),$G$4,"")', [H_] * 35, 'c3'),
             ('s', 'Signal', '=IF(ISNUMBER([x]),IF(OR([cp]>[h],[cm]>[h]),"SIGNAL",""),"")', ['SIGNAL' if (a > H_ or b > H_) else '' for a, b in zip(dcu['cp'], dcu['cm'])], 'tx')]
     lt, sub = fill_run(bk, ws, tab, ins, cols)
-    bk.chart(ws, 'H3', tab, 'CUSUM chart: C+ and C- against the decision limit h', [('C+', lt['cp'], dcu['cp'], INK, 'main'), ('C-', lt['cm'], dcu['cm'], GREEN_ if False else '#4E7D4E', 'main'), ('h', lt['h'], [H_] * 35, RED, 'dash')], signal=(lt['cp'], lt['h'], lt['cp'], dcu['cp'], [H_] * 35, [None] * 35), yfmt='0.0', ytitle='Cumulative sum (sigma units)', size=(700, 340), signame='Above h: signal', xmax=38)
+    bk.chart(ws, 'H3', tab, 'CUSUM chart: C+ and C- against the decision limit h', [('C+', lt['cp'], dcu['cp'], INK, 'main'), ('C-', lt['cm'], dcu['cm'], GREEN_ if False else '#4E7D4E', 'main'), ('h', lt['h'], [H_] * 35, RED, 'dash')], signal=(lt['cp'], lt['h'], lt['cp'], dcu['cp'], [H_] * 35, [None] * 35), yfmt='0.0', ytitle='Cumulative sum (sigma units)', size=(700, 340), signame='Above h: signal')
 
     # ---------------------------------------------------------------- 10 short-run
     r9 = np.random.default_rng(38); prods = ['A', 'B', 'C']; TT = {'A': (50.0, 0.6), 'B': (80.0, 0.9), 'C': (120.0, 1.4)}

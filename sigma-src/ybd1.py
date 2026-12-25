@@ -15,7 +15,7 @@ for r in ORDER:
     if SP + r[1] <= BUDGET and r[3] > 0: PICK.append(r); SP += r[1]
 TOTNPV = sum(r[3] for r in PICK)
 assert 2 <= len(PICK) <= 4 and all(r[3] > 0 for r in RES)
-F_PI = bars_svg('Profitability index (NPV per dollar spent)', [r[0].split(' ')[0] + ' ' + r[0].split(' ')[1] for r in RES], [round(r[4], 2) for r in RES], 'NPV per dollar invested for five candidate projects at a 10 percent discount rate. The coater edge-guide project returns %.2f of present value per dollar and label automation only %.2f.' % (RES[0][4], RES[3][4]), 'PI')
+F_PI = bars_svg('Profitability index (NPV per dollar spent)', [r[0] for r in RES], [round(r[4], 2) for r in RES], 'NPV per dollar invested for five candidate projects at a 10 percent discount rate. The coater edge-guide project returns %.2f of present value per dollar and label automation only %.2f.' % (RES[0][4], RES[3][4]), 'PI')
 L1A = (h('A case from the portfolio meeting: five projects, one budget') + p('Five candidates, each with a one-time cost and three years of savings (%s). Discount rate %d percent.' % (SIM, 100 * RATE))
     + tbl('Candidate projects', ['Project', 'Cost', '3-year savings', 'NPV at 10%', 'Profitability index', 'IRR', 'Simple payback, years'], [(r[0], money(r[1]), money(r[2]), money(r[3]), '%.2f' % r[4], '%.0f%%' % (100 * r[5]), '%.1f' % r[6]) for r in RES]) + F_PI
     + p('<b>NPV</b> adds the savings after discounting each year: NPV = &minus;cost + &Sigma; saving<sub>t</sub> / (1.10)<sup>t</sup>. <b>Profitability index</b> = NPV / cost, the value created per dollar. <b>IRR</b> is the discount rate that makes NPV zero. With a budget limit, rank by profitability index, not by NPV or payback alone.')

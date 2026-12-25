@@ -26,7 +26,7 @@ TOT = sum(m for _, m in SPEAK); TOPSHARE = 100 * SPEAK[0][1] / TOT; EVEN = 100 /
 WK = list(range(1, 9)); OPEN = [6, 7, 5, 6, 4, 5, 3, 2]; CLOSED = [3, 5, 5, 5, 4, 5, 3, 2]
 CLOSE = [100 * c / o for o, c in zip(OPEN, CLOSED)]
 assert TOPSHARE > 30
-F_SP = bars_svg('Share of meeting airtime, percent', [s[0].split(' ')[0] + ' ' + s[0].split(' ')[-1] for s in SPEAK], [round(100 * m / TOT, 1) for _, m in SPEAK], 'Share of 100 minutes of meeting talk by person. The plant manager speaks %.0f percent of the time and the operator representative %.0f percent; an even share for six people would be %.0f percent.' % (TOPSHARE, 100 * SPEAK[4][1] / TOT, EVEN), 'Percent')
+F_SP = bars_svg('Share of meeting airtime, percent', [s[0] for s in SPEAK], [round(100 * m / TOT, 1) for _, m in SPEAK], 'Share of 100 minutes of meeting talk by person. The plant manager speaks %.0f percent of the time and the operator representative %.0f percent; an even share for six people would be %.0f percent.' % (TOPSHARE, 100 * SPEAK[4][1] / TOT, EVEN), 'Percent')
 L3B = (h('A case from the weekly meeting: who talks, and do actions close?') + p('Minutes of talk by person in one 100-minute meeting (%s):' % SIM) + F_SP
     + p('The plant manager holds <b>%.0f percent</b> of the airtime against an even share of %.0f percent, while the operator representative, who runs the process, holds %.0f percent. The people who know the most are silent. Facilitation fixes this with structure: a round-robin on key questions, written input first, a timekeeper, and the sponsor speaking last.' % (TOPSHARE, EVEN, 100 * SPEAK[4][1] / TOT))
     + p('Meetings are judged by what they close. Track open actions and the share closed each week:')

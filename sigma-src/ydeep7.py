@@ -35,8 +35,30 @@ LESSON_C = up('corrective-action', L4C, guided=GUIDED_C, independent=INDEP_C, do
 RPN_B = 7 * 5 * 8; RPN_A = 7 * 2 * 2
 assert RPN_B == 280 and RPN_A == 28
 def bars_svg(title, cats, vals, caption, ylabel):
-    """Bar chart. Category names are wrapped onto up to four lines inside their own column, with clear space between neighbours;
-    when a word is too long for the column the names are tilted instead. The figure is only as tall as its labels need."""
+    """Bar chart. Short names sit under their columns, wrapped inside the column. When a name is too long for a column the chart is drawn
+    with horizontal bars instead, with the full names in a left-hand column, so no name is ever cut, tilted or shortened."""
+    import figs as _f
+    n = len(cats); size = 12; cw = size * 0.55; bw = 460.0 / n; fit = max(int((bw - 22) / cw), 1)
+    long_ = n > 8 or any(len(w) > fit for c in cats for w in str(c).split()) or fit < 5
+    if long_:
+        wrapw = 34; rows = []
+        for c in cats:
+            out = []; cur = ''
+            for w in str(c).split():
+                if cur and len(cur) + 1 + len(w) > wrapw: out.append(cur); cur = w
+                else: cur = (cur + ' ' + w).strip()
+            rows.append(out + [cur])
+        lw = int(min(max(len(l) for r_ in rows for l in r_) * cw + 14, 270)); x0 = lw + 10; x1 = 540; mx = max(vals) * 1.15 or 1
+        rh = [max(26, (len(r_) * (size + 3) + 10)) for r_ in rows]; y = 14; s = ''
+        for i, (r_, v) in enumerate(zip(rows, vals)):
+            bwid = (x1 - x0) * v / mx; cy = y + rh[i] / 2
+            for j, ln in enumerate(r_): s += '<text x="%d" y="%.1f" fill="%s" font-size="%d" text-anchor="end">%s</text>' % (lw, cy - (len(r_) - 1) * (size + 3) / 2 + j * (size + 3) + 4, _f.INK, size, _f.E(ln))
+            s += '<rect x="%d" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x0, cy - 9, bwid, 18, _f.ACC)
+            s += '<text x="%.1f" y="%.1f" fill="%s" font-size="13" font-weight="700">%s</text>' % (x0 + bwid + 6, cy + 5, _f.INK, v)
+            y += rh[i]
+        s += '<line x1="%d" y1="10" x2="%d" y2="%d" stroke="%s"/>' % (x0, x0, y + 2, _f.MUTED)
+        if ylabel: s += '<text x="%d" y="%d" fill="%s" font-size="12" text-anchor="middle">%s</text>' % ((x0 + x1) // 2, y + 22, _f.MUTED, _f.E(ylabel))
+        return _f._wrap(s, title, caption, h=y + 30)
     x0, y0, x1, y1 = 60, 20, 520, 220; mx = max(vals) * 1.15; bw = (x1 - x0) / len(cats); s = figs._axes(x0, y0, x1, y1, '', ylabel)
     centers = [x0 + i * bw + bw * .5 for i in range(len(cats))]
     ls, lh = figs.cat_labels(cats, centers, bw, y1 + 16)

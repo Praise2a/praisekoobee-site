@@ -101,7 +101,7 @@ def build_library():
   <div id="ss-compare" class="ss-comp" hidden>%s</div>
   <div class="ss-lib">%s</div>
   <div style="margin-top:28px">%s</div>
-</div></section>''' % (crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', None)]), E(('%s open now. %s being written and will open one at a time, each when its lessons, project, materials and question bank are finished.' % (' and '.join(n for i, n in (('yellow', 'Yellow Belt'), ('green', 'Green Belt'), ('black', 'Black Belt'), ('master', 'Master Black Belt')) if i in LAUNCH) + (' is' if len(LAUNCH) == 1 else ' are'), ' and '.join(n for i, n in (('green', 'Green Belt'), ('black', 'Black Belt'), ('master', 'Master Black Belt')) if i not in LAUNCH) + (' is' if sum(1 for i in ('green', 'black', 'master') if i not in LAUNCH) == 1 else ' are'))) if LAUNCH else 'This is a preview: one Green Belt lesson is released so far, and the rest of each outline is marked as in preparation.'), E(NOTICE), comp, rows, SAVE)
+</div></section>''' % (crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', None)]), E(('%s open now.%s' % (' and '.join(n for i, n in (('yellow', 'Yellow Belt'), ('green', 'Green Belt'), ('black', 'Black Belt'), ('master', 'Master Black Belt')) if i in LAUNCH) + (' is' if len(LAUNCH) == 1 else ' are'), (lambda pend: (' %s being written and will open one at a time, each when its lessons, project, materials and question bank are finished.' % (' and '.join(pend) + (' is' if len(pend) == 1 else ' are'))) if pend else '')([n for i, n in (('green', 'Green Belt'), ('black', 'Black Belt'), ('master', 'Master Black Belt')) if i not in LAUNCH]))) if LAUNCH else 'This is a preview: one Green Belt lesson is released so far, and the rest of each outline is marked as in preparation.'), E(NOTICE), comp, rows, SAVE)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page('Six Sigma Sensei | Yellow, Green, Black and Master Black Belt training', 'Independent Six Sigma training for four belts, with worked lessons, practice and a work product for each. Preview.', BASE, 'ss', main, 'library'))
 
 # ---------------------------------------------------------------- overview
@@ -199,7 +199,7 @@ def build_overview(b):
 <section class="ss-sec" id="overview" aria-labelledby="h-ov"><div class="ss-two"><div>
   <h2 id="h-ov">Who this is for and what you will deliver</h2>
   <p><b>Audience.</b> %s</p><p><b>Role after the course.</b> %s</p><p><b>Final work product.</b> %s</p>
-  <p class="ss-note">Source and alignment: the outline follows the structure of %s. Alignment with the current ASQ Body of Knowledge has not been verified yet, so this page makes no alignment claim.</p></div>
+  <p class="ss-note">Source and alignment: the outline follows the structure of %s. The section codes, topics and practice counts follow the public ASQ certification outline for this belt, which was compared with the lessons when the course was built. This is an independent course: ASQ does not sponsor or endorse it, it does not confer certification, and it makes no claim of alignment with any exam.</p></div>
   <aside class="ss-side"><h3>Your next task</h3><div id="ss-next"></div>%s</aside></div></section>
 <section class="ss-sec" id="preparation" aria-labelledby="h-pr"><h2 id="h-pr">Prior knowledge</h2>
   <p><b>Before you start.</b> %s</p><p><b>Maths expected.</b> %s</p>
@@ -236,12 +236,17 @@ def build_overview(b):
         main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%sblack-belt/project/">project page</a> has the brief, the 100-point rubric, a model submission and a borderline one with feedback.' % BASE)
         main = main.replace('The Define-to-Control capstone brief is being written; the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.', 'The capstone project runs from Define to Control, and the Measure-phase exercise in lesson III.A is the first piece of evidence you will keep.')
         main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%sblack-belt/start-here/">Start here</a>, <a href="%sblack-belt/project/">project</a>, <a href="%sblack-belt/facilitator-guide/">facilitator guide</a>, <a href="%sblack-belt/reference/">formulas and glossary</a>, <a href="%sblack-belt/manual/">printable manual</a>, <a href="%sblack-belt/workbook/">printable workbook</a>, and the <a href="%sblack-belt/data/late-shipments.csv" download>simulated late-shipments data</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 7))
+    if b['id'] == 'master':
+        main = main.replace('An optional diagnostic with remediation links is planned. It is not built yet, so nothing here tests your prior knowledge.', 'There is no prior-knowledge test for this belt. The <a href="%smaster-black-belt/start-here/">Start here</a> page has the study plan.' % BASE)
+        main = main.replace('Project work is kept separate from practice scores. Rubrics and a model submission are planned.', 'Project work is kept separate from practice scores. The <a href="%smaster-black-belt/project/">performance tasks page</a> has the four tasks with a rubric for each.' % BASE)
+        main = main.replace('<li><a href="/library/glossary/">Glossary</a>', '<li>Course materials: <a href="%smaster-black-belt/start-here/">Start here</a>, <a href="%smaster-black-belt/project/">performance tasks</a>, <a href="%smaster-black-belt/facilitator-guide/">facilitator guide</a>, <a href="%smaster-black-belt/reference/">formulas and glossary</a>, <a href="%smaster-black-belt/manual/">manual</a> and <a href="%smaster-black-belt/workbook/">workbook</a>.</li><li><a href="/library/glossary/">Glossary</a>' % ((BASE,) * 6), 1)
+    main = main.replace(' Details are being written.', '')
     d = os.path.join(OUT, b['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Six Sigma Sensei' % b['name'], '%s: %s' % (b['name'], b['role']), mb['url'], 'ss', main, 'overview:' + b['id']))
 
 # ---------------------------------------------------------------- practice
 def build_practice(b):
-    mb = mbelt(b['id']); has = b['id'] in ('green', 'yellow', 'black')
+    mb = mbelt(b['id']); has = b['id'] in ('green', 'yellow', 'black', 'master')
     main = '''<header class="pk-page"><div class="wrap" style="--bc:%s">
   %s
   <p class="eyebrow">Practice</p><h1>%s practice</h1>
@@ -438,8 +443,8 @@ def build_data():
     open(os.path.join(OUT, 'ss-data.js'), 'w', encoding='utf-8').write('window.SSDATA=' + json.dumps(data, ensure_ascii=False) + ';\n')
 
 def build_banks():
-    import bank_green_all, bank_yellow, bank_black_all
-    for belt, items, ver in [x for x in (('green', bank_green_all.ITEMS, 'draft-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1'), ('black', bank_black_all.ITEMS, 'draft-0.1')) if live(x[0])]:
+    import bank_green_all, bank_yellow, bank_black_all, bank_master_all
+    for belt, items, ver in [x for x in (('green', bank_green_all.ITEMS, 'draft-0.1'), ('yellow', bank_yellow.ITEMS, 'draft-0.1'), ('black', bank_black_all.ITEMS, 'draft-0.1'), ('master', bank_master_all.ITEMS, 'draft-0.1')) if live(x[0])]:
         bank = dict(version=ver, belt=belt, items=items)
         open(os.path.join(OUT, 'bank-%s.js' % belt), 'w', encoding='utf-8').write('window.SSBANK=window.SSBANK||{};window.SSBANK.%s=' % belt + json.dumps(bank, ensure_ascii=False) + ';\n')
 build_banks(); build_data(); build_library()
@@ -523,6 +528,10 @@ def build_yellow_extras():
         ybd7_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'control'))
         import ybd8_files
         ybd8_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'design'))
+    if live('master'):
+        import mbx_plan, mbx_deploy, mbx_portfolio, mbx_training, mbx_coaching, mbx_analytics
+        for _mod, _nm in ((mbx_plan, 'plan'), (mbx_deploy, 'deploy'), (mbx_portfolio, 'portfolio'), (mbx_training, 'training'), (mbx_coaching, 'coaching'), (mbx_analytics, 'analytics')):
+            _mod.write(os.path.join(OUT, 'master-black-belt', 'downloads', _nm))
     import ydeep9_files
     ydeep9_files.write(os.path.join(OUT, 'yellow-belt', 'downloads', 'define-and-flow'))
     import ydeep8_files
@@ -554,7 +563,9 @@ import master_course
 _msec = {(d, c): t for d, secs in _C.MASTER_SECTIONS.items() for (c, t, _s) in secs}
 for _les in (master_course.ALL if live('master') else []):
     _ = master_course.lessons()
-    _m = yc_base.render(dict(_les, eyebrow='Master Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _msec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    import mbx, ymbc
+    _dl = ymbc.DL(mbx.COVERED[_les['slug']], 'the worked tab for this lesson with live formulas and a chart, and an exercise with a solution.') if _les['slug'] in mbx.COVERED else ''
+    _m = yc_base.render(dict(_les, downloads=_dl, eyebrow='Master Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _msec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('master', _les['id'], _m)
 import green_extras as GX
@@ -605,5 +616,28 @@ def build_black_extras():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Black Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'black-extra:' + slug))
     BX.write_csv(os.path.join(OUT, 'black-belt', 'data', 'seal-strength.csv'))
 if live('black'): build_black_extras()
+import master_extras as MX
+def build_master_extras():
+    mb = mbelt('master'); b = belt('master'); gbase = BASE + 'master-black-belt/'
+    parts = []
+    for dom in mb['domains']:
+        ls = [l for sec in dom['sections'] for l in sec['lessons']]
+        parts.append(('%s. %s' % (dom['roman'], dom['name']), ls))
+    gl = {}
+    for les in master_course.ALL:
+        for a, d in les['terms']: gl.setdefault(a, d)
+    keyed = [(l['title'], l.get('checked', '')) for l in master_course.ALL if l.get('checked')]
+    def bcontent(lid):
+        c = master_course.content(lid)
+        return dict(learn=c['learn'], example=c['example'], write_prompt=c['write'][0], assign=c['assign'], review=c['review'])
+    mparts = [(n, [l for l in ls if master_course.content(l['id'])]) for n, ls in parts]
+    mparts = [(n, ls) for n, ls in mparts if ls]
+    pages = [('start-here', MX.start_here(parts), 'Study plan and how long the Master Black Belt course takes.'), ('project', MX.project(dict(pb3=[l['url'] for _n, _ls in parts for l in _ls if l['id'] == 'master.iii.pb3-portfolio'][0] if any(l['id'] == 'master.iii.pb3-portfolio' for _n, _ls in parts for l in _ls) else '../')), 'The four Master Black Belt performance tasks with rubrics.'), ('facilitator-guide', MX.facilitator(parts, keyed), 'Timing, debrief questions, misconceptions and the computed answers for the Master Black Belt course.'), ('reference', MX.reference(gl), 'Formulas, a method chooser and the glossary for the Master Black Belt course.'), ('manual', YX.manual(mparts, bcontent), 'All Master Black Belt lessons in one printable page.'), ('workbook', YX.workbook(mparts, bcontent), 'Printable workbook with write-up prompts and workplace assignments for the Master Black Belt lessons.')]
+    for slug, (title, body), desc in pages:
+        main = '<header class="pk-page"><div class="wrap" style="--bc:%s">%s<p class="eyebrow">Master Black Belt</p><h1>%s</h1><p class="lede" style="margin-top:8px">%s</p></div></header><div class="wrap ss-prose" style="--bc:%s;padding-bottom:40px"><p class="ss-note">%s</p>%s<p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div>' % (
+            b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), ('Master Black Belt', mb['url']), (title, None)]), E(title), E(desc), b['colour'], MX.NOTICE_MIN, body, NOTICE)
+        d = os.path.join(OUT, 'master-black-belt', slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | Master Black Belt | Six Sigma Sensei' % title, desc, gbase + slug + '/', 'ss', main, 'master-extra:' + slug))
+if live('master'): build_master_extras()
 
 print('built', OUT)

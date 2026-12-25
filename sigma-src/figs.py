@@ -10,8 +10,17 @@ _VARMAP = {'paper': INK, 'ink': INK, 'muted': MUTED, 'accent': ACC, 'line': LINE
 
 def _fix(svg): return re.sub(r'var\(--([a-z]+),\s*(#[0-9a-fA-F]{3,6})\)', lambda m: _VARMAP.get(m.group(1), m.group(2)), svg)
 
+def _tilt_pad(svg):
+    """Extra room on the left for tilted category names, so the first one is never cut off at the edge of the figure."""
+    pad = 0.0
+    for m in re.finditer(r'<text transform="translate\(([-\d.]+),([-\d.]+)\) rotate\(-35\)"[^>]*font-size="([\d.]+)"[^>]*>([^<]*)</text>', svg):
+        x, size, t = float(m.group(1)), float(m.group(3)), re.sub(r'&[a-z#0-9]+;', 'x', m.group(4))
+        pad = max(pad, len(t) * size * 0.56 * math.cos(math.radians(35)) - x + 10)
+    return int(math.ceil(pad)) if pad > 0 else 0
+
 def _wrap(svg, title, caption, w=W, h=H):
-    svg = _fix(svg)
+    svg = _fix(svg); pad = _tilt_pad(svg)
+    if pad: w2 = w + pad; return ('<figure class="ss-fig"><svg viewBox="%d 0 %d %d" role="img" aria-label="%s" xmlns="http://www.w3.org/2000/svg" style="width:100%%;max-width:%dpx;height:auto;font-family:inherit">%s</svg><figcaption><b>%s.</b> %s</figcaption></figure>') % (-pad, w2, h, E(title), w2, svg, E(title), E(caption))
     return ('<figure class="ss-fig"><svg viewBox="0 0 %d %d" role="img" aria-label="%s" xmlns="http://www.w3.org/2000/svg" style="width:100%%;max-width:%dpx;height:auto;font-family:inherit">%s</svg>'
             '<figcaption><b>%s.</b> %s</figcaption></figure>') % (w, h, E(title), w, svg, E(title), E(caption))
 

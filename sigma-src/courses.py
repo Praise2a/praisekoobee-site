@@ -39,7 +39,7 @@ BELTS = [
   product='A deployment plan with a portfolio defence, a coaching plan, a technical critique and a 90-day learning-transfer check, plus four written performance tasks.',
   audience='Senior practitioners, deployment leaders and coaches.',
   prereq='Black Belt knowledge and experience coaching others.', maths='Advanced data management and analytic methods, selection of method under constraints.', project='Designs the programme and reviews other people\'s projects.',
-  bok='2018 CMBB (public insert; the supplied handbook is dated 2012, see source check)', insert=[20, 20, 15, 10, 10, 25], source='Kubiak, The Certified Six Sigma Master Black Belt Handbook, 2012 (supplied copy)',
+  bok='2018 CMBB (public insert; the supplied handbook is dated 2012, see source check)', insert=[20, 20, 15, 10, 10, 25], source='Kubiak, The Certified Six Sigma Master Black Belt Handbook, 2012',
   domains=[('I', 'Enterprise-wide Planning'), ('II', 'Organizational Competencies for Deployment'), ('III', 'Project Portfolio Management'), ('IV', 'Training Design and Delivery'), ('V', 'Coaching and Mentoring Responsibilities'), ('VI', 'Advanced Data Management and Analytic Methods')]),
 ]
 TOTALS = {'yellow': 80, 'green': 100, 'black': 150, 'master': 100}   # scored questions on ASQ's public insert for each belt

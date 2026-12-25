@@ -80,7 +80,7 @@ CRIT = [('Safety, quality, cost, delivery or people impact', 0.35), ('Business c
 CAND = [('Guide roll alignment standard', [9, 8, 8, 9, 8]), ('Slitter changeover (SMED)', [7, 8, 7, 8, 9]), ('Weld seam sensor drift', [8, 6, 4, 5, 6]), ('Certificate errors at dispatch', [6, 5, 9, 9, 7]), ('Warehouse relayout', [5, 4, 2, 3, 4]), ('New ERP report', [3, 3, 3, 5, 4])]
 SC = sorted([(n, sum(w * s for (_, w), s in zip(CRIT, v))) for n, v in CAND], key=lambda x: -x[1])
 assert abs(sum(w for _, w in CRIT) - 1) < 1e-9
-F_PROJ = bars_svg('Weighted project scores', [n.split(' ')[0] + ' ' + n.split(' ')[1] for n, _ in SC], [round(v, 2) for _, v in SC], 'Six candidate projects ranked by weighted score out of 10: %s.' % ', '.join('%s %.2f' % (n.lower(), v) for n, v in SC), 'Score')
+F_PROJ = bars_svg('Weighted project scores', [n for n, _ in SC], [round(v, 2) for _, v in SC], 'Six candidate projects ranked by weighted score out of 10: %s.' % ', '.join('%s %.2f' % (n.lower(), v) for n, v in SC), 'Score')
 L2A = (h('A case from the mill: six ideas, two places on the team') + p('The plant has six candidate projects and capacity for two Yellow Belt projects this quarter. Each is scored 1 to 10 on five criteria. The weights add to 1.')
     + tbl('Criteria and weights', ['Criterion', 'Weight'], [(n, w) for n, w in CRIT])
     + tbl('Scores (%s)' % SIM, ['Project'] + ['C%d' % (i + 1) for i in range(5)] + ['Weighted score'], [(n,) + tuple(v) + ('%.2f' % dict(SC)[n],) for n, v in CAND])

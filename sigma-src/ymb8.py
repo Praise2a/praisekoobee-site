@@ -173,7 +173,7 @@ TOL = [('Shaft', 0.05), ('Sleeve', 0.04), ('Washer', 0.02), ('Housing', 0.06)]
 WC = sum(t for _n, t in TOL); RSS = float(np.sqrt(sum(t ** 2 for _n, t in TOL)))
 SIMX = rng.uniform(-1, 1, (100000, 4)) * np.array([t for _n, t in TOL]); MC99 = float(np.percentile(np.abs(SIMX.sum(1)), 99.73))
 SPEC = 0.10; PW = 100 * (1 - (np.abs(SIMX.sum(1)) <= SPEC).mean())
-F_Q = bars_svg('Technical priorities from the QFD matrix (share of total score, %)', [c.split(' ')[0] + ' ' + c.split(' ')[1] for c in CHARS], [round(float(x), 1) for x in QPCT], 'Higher score means more customer need depends on that characteristic.', 'Percent of total score')
+F_Q = bars_svg('Technical priorities from the QFD matrix (share of total score, %)', list(CHARS), [round(float(x), 1) for x in QPCT], 'Higher score means more customer need depends on that characteristic.', 'Percent of total score')
 L = (h('A case from the plant: design it right before building it') + p('A new packaging line is being specified. Design for Six Sigma turns customer needs into design characteristics, then checks whether the tolerances can hold the dimension.')
     + tbl('Quality function deployment: need weight times relationship (9 strong, 3 moderate, 1 weak)', ['Need (weight)'] + CHARS, [('%s (%d)' % (n, w),) + tuple(int(x) for x in REL[i]) for i, (n, w) in enumerate(NEEDS)] + [('Score',) + tuple(int(x) for x in QFD)]) + F_Q
     + p('The highest-scoring characteristic is <b>%s</b> (%d, %.1f%% of the total), then %s. These get design effort and early prototypes first.' % (CHARS[int(np.argmax(QFD))].lower(), int(QFD.max()), QPCT.max(), CHARS[int(np.argsort(QFD)[-2])].lower()))

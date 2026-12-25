@@ -74,7 +74,7 @@ RK = np.array([[1, 3, 2, 4, 5], [2, 1, 3, 5, 4], [1, 2, 4, 3, 5], [3, 1, 2, 4, 5
 TOTAL = RK.sum(axis=0); ORDER = np.argsort(TOTAL)
 VOTES = [10, 7, 8, 3, 2]
 assert IDEAS[ORDER[0]] in (IDEAS[0], IDEAS[1])
-F_NG = bars_svg('Rank totals (lower is better)', [i.split(' ')[0] + ' ' + i.split(' ')[1] for i in IDEAS], [int(x) for x in TOTAL], 'Rank totals from six people ranking five ideas, where 1 is best: %s. The best-ranked idea is "%s" with a total of %d.' % (', '.join('%s %d' % (i, t) for i, t in zip(IDEAS, TOTAL)), IDEAS[ORDER[0]], TOTAL[ORDER[0]]), 'Rank total')
+F_NG = bars_svg('Rank totals (lower is better)', list(IDEAS), [int(x) for x in TOTAL], 'Rank totals from six people ranking five ideas, where 1 is best: %s. The best-ranked idea is "%s" with a total of %d.' % (', '.join('%s %d' % (i, t) for i, t in zip(IDEAS, TOTAL)), IDEAS[ORDER[0]], TOTAL[ORDER[0]]), 'Rank total')
 L2F2 = (h('A case from the trim team: six people, five ideas') + p('Silent writing first, then a round to share and clarify, then each person ranks privately (1 is best). The totals decide.')
     + tbl('Rankings by person (%s)' % SIM, ['Person'] + IDEAS, [('Person %d' % (i + 1),) + tuple(int(x) for x in RK[i]) for i in range(6)] + [('Total',) + tuple(int(x) for x in TOTAL)]) + F_NG
     + p('"%s" wins with %d, then "%s" with %d. The gap between first and second is small, so say so and test both, rather than treating the top one as the only answer. Compare with multivoting on a long list: each person gets about a third of the list as votes (six people with five votes each would give a tally such as %s for the five ideas), tallies are cut and repeated.' % (IDEAS[ORDER[0]], TOTAL[ORDER[0]], IDEAS[ORDER[1]], TOTAL[ORDER[1]], ', '.join(str(v) for v in VOTES)))
