@@ -19,7 +19,13 @@ def write(outdir):
         for j, v in enumerate(D.GRPS.values()): a.write(3 + i, 1 + j, float(v[i]), IN)
     a.write('A19', 'Mean', H)
     for j, v in enumerate(D.GRPS.values()): a.write_formula(18, 1 + j, '=AVERAGE(%s4:%s18)' % (chr(66 + j), chr(66 + j)), N2, float(v.mean()))
-    a.write('G3', 'F', H); a.write('H3', D.AN.statistic, N2); a.write('G4', 'p', H); a.write('H4', float(D.AN.pvalue), N4)
+    import numpy as _np
+    _g = [_np.asarray(v, float) for v in D.GRPS.values()]; _ssb = float(15 * sum((m.mean() - _np.mean(_np.concatenate(_g))) ** 2 for m in _g)); _ssw = float(sum(((m - m.mean()) ** 2).sum() for m in _g)); _ms1 = _ssb / 3; _ms2 = _ssw / 56; _F = _ms1 / _ms2
+    assert abs(_F - D.AN.statistic) < 1e-9
+    for _i, (_l, _f, _v, _fm) in enumerate([('Between SS', '=15*DEVSQ(B19:E19)', _ssb, N4), ('Within SS', '=DEVSQ(B4:B18)+DEVSQ(C4:C18)+DEVSQ(D4:D18)+DEVSQ(E4:E18)', _ssw, N4), ('DF between', '=COUNT(B19:E19)-1', 3, B), ('DF within', '=COUNT(B4:E18)-COUNT(B19:E19)', 56, B),
+                                           ('MS between', '=H3/H5', _ms1, N4), ('MS within', '=H4/H6', _ms2, N4), ('F', '=H7/H8', _F, N2), ('p', '=F.DIST.RT(H9,H5,H6)', float(D.AN.pvalue), N4)]):
+        a.write(2 + _i, 6, _l, H); a.write_formula(2 + _i, 7, _f, _fm, _v)
+    a.set_column('G:G', 14); a.set_column('H:H', 12)
     f = x.sheet('FMEA', 'Failure modes', {'A:A': 28, 'B:H': 12}); f.write_row('A3', ['Failure mode', 'Severity', 'Occurrence', 'Detection', 'RPN', 'After: O', 'After: D', 'After: RPN'], H)
     for i, (n, s, o, d) in enumerate(D.FM):
         f.write(3 + i, 0, n, B); f.write(3 + i, 1, s, IN); f.write(3 + i, 2, o, IN); f.write(3 + i, 3, d, IN); f.write_formula(3 + i, 4, '=B%d*C%d*D%d' % ((4 + i,) * 3), B, s * o * d)

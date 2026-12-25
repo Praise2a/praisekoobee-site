@@ -29,6 +29,6 @@ def write(outdir):
     r.write('A8', 'Materials and trainer', H); r.write('H8', 18000, IN); r.write('A9', 'Total cost', H); r.write_formula('H9', '=SUM(H4:H8)', M, D.COST_T)
     r.write('A11', 'Benefit credited, $', H); r.write('B11', D.BEN, IN); r.write('A12', 'Return %', H); r.write_formula('B12', '=100*(B11-H9)/H9', N2, D.ROI_T)
     r.write_row('J3', ['Operator', 'Before', 'After'], H); r.set_column('J:L', 12)
-    for i, (a, b) in enumerate(zip(D.PRE, D.POST)): r.write(3 + i, 9, i + 1, B); r.write(3 + i, 10, float(a), IN); r.write(3 + i, 11, float(b), IN)
+    for i, (a, b) in enumerate(zip(D.PRE, D.POST)): r.write(3 + i, 9, i + 1, x.G); r.write(3 + i, 10, float(a), IN); r.write(3 + i, 11, float(b), IN)
     r.write('N3', 'Mean gain', H); r.write_formula('O3', '=AVERAGE(L4:L23)-AVERAGE(K4:K23)', N2, D.DM); r.write('N4', 'Paired t p-value', H); r.write_formula('O4', '=T.TEST(L4:L23,K4:K23,2,1)', x.N4, float(D.PT.pvalue)); r.set_column('N:N', 18)
     import ybx_ex; ybx_ex.team(x)

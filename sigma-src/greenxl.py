@@ -5,7 +5,9 @@ from xlkit import Kit, GOLD, INKC, GREY, RED
 
 class Ans:
     """An answer cell: yellow and blank on the Exercise tab, filled on the solution copy."""
-    def __init__(self, value, how='', fmt='2'): self.value = value; self.how = how; self.fmt = fmt
+    def __init__(self, value, how='', fmt='2', f=None):
+        # f: optional function of the 1-based Excel row that returns the formula (starting with '=') which calculates this answer from the Exercise data.
+        self.value = value; self.how = how; self.fmt = fmt; self.f = f
 
 class Tbl:
     def __init__(self, sheet, row, col, n, ncols): self.sheet, self.row, self.col, self.n, self.ncols = sheet, row, col, n, ncols
@@ -43,7 +45,8 @@ class XSheet:
         for ri, r in enumerate(rows):
             for ci, v in enumerate(r):
                 if isinstance(v, Ans):
-                    ws.write(row + 2 + ri, col + ci, v.value if self.fill else '', self._yellow(v.fmt))
+                    if self.fill and v.f is not None: ws.write_formula(row + 2 + ri, col + ci, v.f(row + 3 + ri), self._yellow(v.fmt), v.value)
+                    else: ws.write(row + 2 + ri, col + ci, v.value if self.fill else '', self._yellow(v.fmt))
                     if not self.fill and self.items is not None and (len(rows) <= 4 or ri == 0):
                         val = round(100 * v.value, 1) if v.fmt == 'pct' else (round(v.value, 4) if isinstance(v.value, float) else v.value); unit = ' (%)' if v.fmt == 'pct' else ''
                         self.items.append(('%s: %s, %s%s' % (title, r[0] if not isinstance(r[0], Ans) else ri + 1, headers[ci], unit) + (' (worked for the first row; every row follows the same rule, see Solution filled)' if len(rows) > 4 else '') if ci else '%s: %s' % (title, headers[ci]), val, v.how))

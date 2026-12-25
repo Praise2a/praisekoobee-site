@@ -42,7 +42,7 @@ def write(outdir):
     # ---- Yield
     y = k.sheet('Yield', 'Yield and defect measures', {'A:A': 44, 'B:B': 16, 'D:D': 28, 'E:G': 13}); y.write_row('A3', ['Measure', 'Value'], H)
     rows = [('Material yield', '=%s/%s' % (r(1), r(0)), W_['good'] / W_['charged'], P1), ('Rolled throughput yield', '=%s*%s*%s' % (r(11), r(12), r(13)), W_['rty'], P1), ('DPU', '=%s/%s' % (r(15), r(14)), W_['dpu'], N2),
-            ('DPMO', '=%s/(%s*%s)*1000000' % (r(15), r(14), r(16)), W_['dpmo'], N0), ('Sigma level (with 1.5 shift)', '=NORMSINV(1-B7/1000000)+1.5', W_['sigma'], N2)]
+            ('DPMO', '=%s/(%s*%s)*1000000' % (r(15), r(14), r(16)), W_['dpmo'], N0), ('Sigma level (with 1.5 shift)', '=NORM.S.INV(1-B7/1000000)+1.5', W_['sigma'], N2)]
     for n, (nm, f, v, fm) in enumerate(rows): y.write(3 + n, 0, nm, B); y.write_formula(3 + n, 1, f, fm, v)
     y.write_row('D3', ['Where the charged tonnes went', 'Tonnes', 'Share of loss'], H); lt = sum(t for _, t, _ in D.LOSS)
     for n, (nm, t, rec) in enumerate(D.LOSS):

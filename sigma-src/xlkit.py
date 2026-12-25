@@ -1,5 +1,6 @@
 """Shared Excel kit for Six Sigma Sensei workbooks: native charts tied to cells, Exercise and Solution tabs.
 Calculated values are stored in the cells (workbooks open in Protected View); no macros; every tab prints on one page."""
+import xlpost  # installs the column width fixes
 import os, xlsxwriter
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data, no employer or real site.'
 GOLD, INKC, GREY, RED = '#A88645', '#29241F', '#888888', '#C0392B'
@@ -13,7 +14,7 @@ def _col(n):
 class Kit:
     def __init__(self, outdir, name, title):
         os.makedirs(outdir, exist_ok=True)
-        self.path = os.path.join(outdir, name); self.wb = w = xlsxwriter.Workbook(self.path)
+        self.path = os.path.join(outdir, name); self.wb = w = xlsxwriter.Workbook(self.path, {'use_future_functions': True})
         w.set_properties({'title': title, 'author': 'Praise Koobee', 'comments': CREDIT}); self.title = title
         self.H = w.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}); self.T = w.add_format({'bold': True, 'font_size': 16})
         self.B = w.add_format({'border': 1}); self.IN = w.add_format({'border': 1, 'bg_color': '#FFF4CC'}); self.W = w.add_format({'text_wrap': True, 'valign': 'top'})
@@ -187,3 +188,4 @@ class Kit:
         for w in self.wb.worksheets():
             if w.get_name() != 'Steps': w.set_landscape()   # worked tabs have data and charts side by side: landscape prints them larger
         self.wb.close()
+        import xlpost; xlpost.harden(self.wb.filename)

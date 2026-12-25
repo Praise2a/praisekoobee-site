@@ -14,16 +14,16 @@ def write(outdir):
     s = x.sheet('Sampling', 'Sample size', {'A:A': 34, 'B:B': 14}); rows = [('z', D.Z, IN), ('Expected proportion', D.P0, IN), ('Margin of error', D.E0, IN), ('Population', D.N_POP, IN)]
     for i, (a, v, f) in enumerate(rows): s.write(3 + i, 0, a, H); s.write(3 + i, 1, v, f)
     s.write('A9', 'n, unlimited population', H); s.write_formula('B9', '=ROUNDUP(B4^2*B5*(1-B5)/B6^2,0)', B, D.N_INF); s.write('A10', 'n, finite population', H); s.write_formula('B10', '=ROUNDUP(B9/(1+(B9-1)/B7),0)', B, D.N_FPC)
-    g = x.sheet('Gage', 'Gage R&R readings', {'A:E': 12}); g.write_row('A3', ['Part', 'Operator', 'Repeat 1', 'Repeat 2', 'Repeat 3'], H); r = 3
+    g = x.sheet('Gage', 'Gage R&R: readings and the full ANOVA calculation', {'A:F': 11}); g.write_row('A3', ['Part', 'Operator', 'Repeat 1', 'Repeat 2', 'Repeat 3'], H); r = 3
     for i in range(D.A_):
         for j in range(D.B_):
             g.write(r, 0, i + 1, B); g.write(r, 1, j + 1, B)
             for k in range(D.N2): g.write(r, 2 + k, float(D.Y[i, j, k]), IN)
             r += 1
-    g.write('G3', 'Component', H); g.write('H3', 'Variance', H); g.write('I3', '% study var', H)
-    for i, (n, v) in enumerate([('Repeatability', D.R['rep']), ('Operator', D.R['oper']), ('Interaction', D.R['inter']), ('Gage R&R', D.R['grr']), ('Part to part', D.R['part']), ('Total', D.R['tot'])]):
-        g.write(3 + i, 6, n, B); g.write(3 + i, 7, float(v), N4); g.write(3 + i, 8, float(100 * (v / D.R['tot']) ** .5), N2)
-    g.write('G11', 'Distinct categories', H); g.write('H11', D.R['ndc'], B)
+    import xlgage, ybx_ex
+    ybx_ex.GAGE = xlgage.gage_block(g, dict(H=H, B=B, IN=IN, N2=N2, N4=N4, NOTE=x.wb.add_format({'italic': True, 'text_wrap': True, 'valign': 'top', 'font_color': '#5C574D'})), D.Y, ['1', '2', '3'], 3, 2, D.TOL, 7, op_label='Operator')
+    assert abs(ybx_ex.GAGE['values']['grr'] - D.R['grr']) < 1e-9 and ybx_ex.GAGE['values']['ndc'] == D.R['ndc'] and abs(ybx_ex.GAGE['values']['pint'] - D.R['pint']) < 1e-9
+    g.set_column('F:F', 10)
     t = x.sheet('Statistics', 'Repair times (minutes)', {'A:D': 14}); t.write_row('A3', ['Job', 'Minutes', 'ln(minutes)'], H)
     for i, v in enumerate(D.RT): t.write(3 + i, 0, i + 1, B); t.write(3 + i, 1, float(v), IN); t.write_formula(3 + i, 2, '=LN(B%d)' % (4 + i), N4, float(np.log(v)))
     t.write('E3', 'Mean', H); t.write_formula('F3', '=AVERAGE(B4:B63)', N2, D.M_); t.write('E4', 'Std dev', H); t.write_formula('F4', '=STDEV(B4:B63)', N2, D.S_); t.write('E5', 'Median', H); t.write_formula('F5', '=MEDIAN(B4:B63)', N2, float(np.median(D.RT)))
@@ -34,7 +34,7 @@ def write(outdir):
         for k, v in enumerate(row): c.write(3 + i, 1 + k, float(v), IN)
         c.write_formula(3 + i, 6, '=MAX(B%d:F%d)-MIN(B%d:F%d)' % ((4 + i,) * 4), N2, float(row.max() - row.min()))
     c.write('I3', 'LSL', H); c.write('J3', D.LSLc, IN); c.write('I4', 'USL', H); c.write('J4', D.USLc, IN); c.write('I5', 'Mean', H); c.write_formula('J5', '=AVERAGE(B4:F23)', N4, D.GMn)
-    c.write('I6', 'Within sigma', H); c.write_formula('J6', '=AVERAGE(G4:G23)/2.326', N4, D.SDW); c.write('I7', 'Overall sigma', H); c.write('J7', D.SDO, N4)
+    c.write('I6', 'Within sigma', H); c.write_formula('J6', '=AVERAGE(G4:G23)/2.326', N4, D.SDW); c.write('I7', 'Overall sigma', H); c.write_formula('J7', '=STDEV(B4:F23)', N4, D.SDO)
     c.write('I8', 'Cp', H); c.write_formula('J8', '=(J4-J3)/(6*J6)', N2, D.CP); c.write('I9', 'Cpk', H); c.write_formula('J9', '=MIN(J4-J5,J5-J3)/(3*J6)', N2, D.CPK)
     c.write('I10', 'Pp', H); c.write_formula('J10', '=(J4-J3)/(6*J7)', N2, D.PP); c.write('I11', 'Ppk', H); c.write_formula('J11', '=MIN(J4-J5,J5-J3)/(3*J7)', N2, D.PPK)
     import ybx_ex; ybx_ex.measure(x)

@@ -31,8 +31,14 @@ def write(outdir):
     for j, (lab, fn, v) in enumerate([('Mean', 'AVERAGE', D.REL_MEAN), ('Median', 'MEDIAN', D.REL_MED), ('Standard deviation', 'STDEV', D.REL_SD)]): b.write(3 + j, 3, lab, H); b.write_formula(3 + j, 4, '=%s(B4:B27)' % fn, N2, v)
     b.write('D8', 'Target', H); b.write('E8', D.TARGET, IN); b.write('D9', 'Reduction needed %', H); b.write_formula('E9', '=100*(E4-E8)/E4', N1, D.RED); b.set_column('D:D', 22)
     n = wb.add_worksheet('Network'); pg(n); n.set_column('A:A', 34); n.set_column('B:E', 12); n.write('A1', 'Labelling pilot network', T); n.write_row('A3', ['Task', 'Days', 'Start', 'Finish', 'Slack'], H)
-    for k, (nm, dd, pre) in enumerate(D.T): n.write(3 + k, 0, nm + (' (after ' + ', '.join(pre) + ')' if pre else ''), B); n.write(3 + k, 1, dd, IN); n.write(3 + k, 2, D.ES[nm], B); n.write(3 + k, 3, D.EF[nm], B); n.write(3 + k, 4, D.SL[nm], B)
-    n.write('A12', 'Project length (days)', H); n.write('B12', D.END, B); n.write('A13', 'Start, finish and slack hold the values for the durations shown; use the lesson page tool to explore changes.', W)
+    n.write(2, 5, 'Latest finish', H); n.set_column('F:F', 14); _row = {t[0]: 4 + k for k, t in enumerate(D.T)}; _nt = len(D.T)
+    for k, (nm, dd, pre) in enumerate(D.T):
+        r = 4 + k; succ = [t[0] for t in D.T if nm in t[2]]
+        n.write(3 + k, 0, nm + (' (after ' + ', '.join(pre) + ')' if pre else ''), B); n.write(3 + k, 1, dd, IN)
+        n.write_formula(3 + k, 2, ('=MAX(%s)' % ','.join('D%d' % _row[q] for q in pre)) if pre else '=0', B, D.ES[nm]); n.write_formula(3 + k, 3, '=C%d+B%d' % (r, r), B, D.EF[nm])
+        n.write_formula(3 + k, 5, ('=MIN(%s)' % ','.join('F%d-B%d' % (_row[q], _row[q]) for q in succ)) if succ else '=$B$12', B, D.EF[nm] + D.SL[nm])
+        n.write_formula(3 + k, 4, '=F%d-D%d' % (r, r), B, D.SL[nm])
+    n.write('A12', 'Project length (days)', H); n.write_formula('B12', '=MAX(D4:D%d)' % (3 + _nt), B, D.END); n.write('A13', 'Change a duration in the yellow cells: start, finish, latest finish and slack follow. Zero slack marks the critical path.', W)
     k2 = wb.add_worksheet('Capability'); pg(k2); k2.set_column('A:D', 16); k2.write('A1', 'Carton weight, kg', T); k2.write_row('A3', ['Carton', 'kg'], H)
     for k, v in enumerate(D.CW): k2.write(3 + k, 0, k + 1, B); k2.write(3 + k, 1, float(v), IN)
     k2.write('D3', 'LSL', H); k2.write('E3', D.LSL_W, IN); k2.write('D4', 'USL', H); k2.write('E4', D.USL_W, IN); k2.write('D5', 'Mean', H); k2.write_formula('E5', '=AVERAGE(B4:B53)', N2, D.cm); k2.write('D6', 'Std dev', H); k2.write_formula('E6', '=STDEV(B4:B53)', N2, D.cs)

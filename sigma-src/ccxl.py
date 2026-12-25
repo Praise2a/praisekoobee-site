@@ -1,6 +1,7 @@
 """Control chart Excel template: X-bar and R, X-bar and S, individuals and moving range, p, np, c, u, EWMA, CUSUM and short-run Z charts.
 Type data in the yellow cells; limits (point by point, so they step with the sample size or area), signals and charts update.
 Calculated values are saved beside the formulas so the file reads correctly in Protected View. No macros. Simulated example data."""
+import xlpost  # installs the column width fixes
 import math, re
 import numpy as np
 import xlsxwriter
@@ -13,6 +14,8 @@ ROWN = ROW0 + NROWS - 1
 PIC = [False]
 EXN = {'Xbar-R': 25, 'Xbar-S': 25, 'I-MR': 30, 'p': 25, 'np': 25, 'c': 25, 'u': 25, 'EWMA': 35, 'CUSUM': 35, 'Short-run': 30}
 CHART_ROWS = [NROWS]     # the chart ranges cover this many rows; the picture build sets it to the example length because LibreOffice draws #N/A as zero (Excel skips it)
+FLAT_TABS = ('I-MR', 'c', 'np', 'Short-run', 'All 8 rules', 'CUSUM')   # limits that cannot step because their inputs are constant by construction
+ZONEC = '#6B665B'
 INK, GOLD, GREY, RED = '#2B2722', '#B58B3F', '#7A7468', '#C0392B'
 CONST = lambda col, nref: 'INDEX(Constants!$%s$5:$%s$28,%s-1)' % (col, col, nref)
 
@@ -29,7 +32,7 @@ def CLNAME(title):
 
 class Book:
     def __init__(self, path):
-        self.wb = wb = xlsxwriter.Workbook(path)
+        self.wb = wb = xlsxwriter.Workbook(path, {'use_future_functions': True})
         f = lambda **k: wb.add_format(dict({'font_name': 'Calibri', 'font_size': 10, 'valign': 'top', 'border': 1, 'border_color': '#BDB6A8'}, **k))
         self.F = dict(t=wb.add_format({'bold': True, 'font_size': 15, 'font_name': 'Calibri'}), n=wb.add_format({'italic': True, 'font_size': 10, 'font_name': 'Calibri', 'font_color': '#555555', 'text_wrap': True, 'valign': 'top'}),
                       h=f(bold=True, bg_color='#2B2722', font_color='#F4EEDF', align='center', text_wrap=True, valign='vcenter'), inp=f(bg_color='#FFF4CC', num_format='0.000'), inpi=f(bg_color='#FFF4CC', num_format='0'),
@@ -77,8 +80,17 @@ class Book:
         used = [i for i in range(i0, i1 + 1) if i < len(vals) and vals[i] is not None]
         rr, _cc = self._write('%s %s last' % (tab, col), [("=SUMPRODUCT(MAX(ISNUMBER(%s)*(ROW(%s)-%d)))" % (rg, rg, ROW0 - 1), (used[-1] + 1) if used else 0)])
         return rr.split('!')[1].split(':')[0], (used[-1] + 1) if used else 0
-    def xy(self, tab, col, vals, step, span=None):
+    def xy(self, tab, col, vals, step, span=None, flat=False):
         idx = self._span(vals) if span is None else list(range(span[0], span[1] + 1)); xs, ys = [], []
+        if flat:   # a limit or centre line that is constant by construction: just its two end points, taken from the last used row
+            rg = "'%s'!%s%d:%s%d" % (tab, col, ROW0 + idx[0], col, ROW0 + idx[-1])
+            used = [v for v in vals[idx[0]:idx[-1] + 1] if v is not None]; last = used[-1] if used else '#N/A'
+            if PIC[0]: x2 = (idx[-1] + 1.5, idx[-1] + 1.5)
+            else: lc, lv = self._lastcell(tab, col, idx[0], idx[-1], vals); x2 = ("=MIN(%s,'Calc'!%s+0.5)" % (idx[-1] + 1.5, lc), min(idx[-1] + 1.5, lv + 0.5))
+            first = next((i for i in idx if i < len(vals) and vals[i] is not None), idx[0])
+            xs = [(first + 0.5, first + 0.5), x2]; f = '=IFERROR(LOOKUP(9.99E+307,%s),NA())' % rg
+            xr, xc = self._write('%s %s x' % (tab, col), xs); yr, yc = self._write('%s %s y' % (tab, col), [(f, last), (f, last)])
+            return xr, xc, yr, yc
         if not PIC[0]: lc, lv = self._lastcell(tab, col, idx[0], idx[-1], vals)
         for i in idx:
             r = ROW0 + i; v = vals[i] if i < len(vals) and vals[i] is not None else '#N/A'
@@ -146,7 +158,7 @@ class Book:
         step = next(m * mag for m in ((1, 2, 5, 10) if whole else (1, 2, 2.5, 5, 10)) if m * mag >= raw)
         if whole: step = max(1.0, step)
         return (0.0 if zero else math.floor(lo / step) * step), math.ceil(hi / step) * step, step
-    def chart(self, ws, anchor, tab, title, series, signal=None, size=(720, 380), yfmt='General', ytitle='', cat='A', xtitle='Sample number', rules=None, span=None, pos=None, label_col=None):
+    def chart(self, ws, anchor, tab, title, series, signal=None, size=(720, 380), yfmt='General', ytitle='', cat='A', xtitle='Sample number', rules=None, span=None, pos=None, label_col=None, yaxis=None):
         ch = self.wb.add_chart({'type': 'scatter', 'subtype': 'straight_with_markers'}); n = CHART_ROWS[0] if span is None else span[1] + 1; x0 = 0 if span is None else span[0]
         zero = ytitle in ('Range', 'Standard deviation', 'Moving range', 'Number defective', 'Defects', 'Proportion defective', 'Defects per unit area', 'Cumulative sum (sigma units)')
         drop = []; k = 0
@@ -159,13 +171,13 @@ class Book:
             if style == 'main' and colr == INK: colr = BLUEC
             if style == 'main' and colr == '#4E7D4E': colr = '#7B4FB5'
             if style == 'solid': colr = GREENC
-            xr, xc, yr, yc = self.xy(tab, col, vals, step=(style != 'main'), span=span)
-            ch.add_series({'name': nm, 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'color': colr, 'width': 0.75 if style == 'zone' else (1.0 if style == 'dash' else 1.5), 'dash_type': 'round_dot' if style == 'zone' else 'solid'},
+            xr, xc, yr, yc = self.xy(tab, col, vals, step=(style != 'main'), span=span, flat=(style in ('solid', 'zone') or (style == 'dash' and tab in FLAT_TABS)) and len(set(v for v in vals if v is not None)) <= 1)
+            ch.add_series({'name': nm, 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'color': ZONEC if style == 'zone' else colr, 'width': 1.25 if style == 'zone' else (2.0 if style == 'dash' else 2.0 if style == 'solid' else 1.5), 'dash_type': 'dash' if style == 'zone' else 'solid'},
                            'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if style == 'main' else {'type': 'none'}}); k += 1
             if style != 'main':
                 drop.append(k - 1)
                 xr, xc, yr, yc = self.end_label(tab, col, vals, span=span)
-                nref, ncache = (None, None) if style == 'zone' else self.end_label_text(tab, col, vals, CLNAME(title) if style == 'solid' else nm, span=span, pct='%' in yfmt, mag=max([abs(v) for _n, _c, vv, _k, _s in series if _s in ('solid', 'dash') for v in (vv if span is None else vv[span[0]:span[1] + 1]) if v is not None] or [1]))
+                nref, ncache = self.end_label_text(tab, col, vals, nm.replace('s', '\u03c3') if style == 'zone' else (CLNAME(title) if style == 'solid' else nm), span=span, pct='%' in yfmt, mag=max([abs(v) for _n, _c, vv, _k, _s in series if _s in ('solid', 'dash') for v in (vv if span is None else vv[span[0]:span[1] + 1]) if v is not None] or [1]))
                 ch.add_series({'name': nref or (nm + ' label'), **({'name_data': ncache} if nref else {}), 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'none'},
                                'data_labels': {'series_name': True, 'value': False, 'position': 'right', 'font': {'size': 8 if style == 'zone' else 9, 'bold': style != 'zone', 'color': colr if colr not in (GREY, '#9C9585') else '#4A463F'}}}); drop.append(k); k += 1
         clser = next(((col, vals) for nm, col, vals, colr, style in series if style == 'solid'), None)
@@ -186,12 +198,21 @@ class Book:
                 xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span, cl=clser, side=side)
                 drop.append(len(ch.series)) if (signal or side == 'dn') else None   # all failing points are red squares: one legend entry
                 ch.add_series({'name': 'Fails another test (number = rule)' if side == 'up' else 'Fails another test, below the centre line', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': MK, **lbl(side)})
+        if not PIC[0] and yaxis is None:   # headroom: two invisible points a little above the highest and below the lowest value drawn, so the rule numbers are never cut off; Excel's own scaling then leaves room
+            cols_ = [c_ for _n, c_, _v, _k, _s in series]; i0_, i1_ = (0, CHART_ROWS[0] - 1) if span is None else span
+            rgs = ','.join("'%s'!%s%d:%s%d" % (tab, c_, ROW0 + i0_, c_, ROW0 + i1_) for c_ in cols_)
+            allv_ = [float(x) for _n, _c, vv, _k, _s in series for x in vv[i0_:i1_ + 1] if x is not None]
+            mx, mn = max(allv_), min(allv_); pad = 0.05 * ((mx - mn) or 1.0)
+            ys_ = [('=MAX(%s)+0.05*(MAX(%s)-MIN(%s))' % (rgs, rgs, rgs), mx + pad)] + ([] if zero else [('=MIN(%s)-0.05*(MAX(%s)-MIN(%s))' % (rgs, rgs, rgs), mn - pad)])
+            xr_, xc_ = self._write('%s headroom x' % tab, [(i0_ + 1, i0_ + 1)] * len(ys_)); yr_, yc_ = self._write('%s headroom y' % tab, ys_)
+            drop.append(len(ch.series)); ch.add_series({'name': 'headroom', 'categories': xr_, 'categories_data': xc_, 'values': yr_, 'values_data': yc_, 'line': {'none': True}, 'marker': {'type': 'none'}})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell(); ch.set_title({'name': title, 'name_font': {'size': 12}})
         ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, **({'max': n + 0.5} if PIC[0] else {}), 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
         ya = {'min': 0} if zero else {}
         if PIC[0]:   # pictures only: fix round axis values (LibreOffice drags the axis to zero for #N/A cells; Excel does not)
             allv = [float(x) for _n, _c, vv, _k, _s in series for x in (vv if span is None else vv[span[0]:span[1] + 1]) if x is not None and _s != 'zone']
-            lo, hi, st = self._nice(min(allv), max(allv), zero, yfmt == '0'); ya = {'min': lo, 'max': hi, 'major_unit': st}
+            _pd = 0.05 * ((max(allv) - min(allv)) or 1.0); lo, hi, st = self._nice(min(allv) - (0 if zero else _pd), max(allv) + _pd, zero, yfmt == '0'); ya = {'min': lo, 'max': hi, 'major_unit': st}
+        if yaxis: ya = {'min': yaxis[0], 'max': yaxis[1], 'major_unit': yaxis[2]}
         ch.set_y_axis(dict(ya, **{'name': ytitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'num_format': yfmt, 'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}}))
         ch.set_legend({'position': 'bottom', 'font': {'size': 9}, 'delete_series': drop})
         ch.set_plotarea({'layout': {'x': 0.085, 'y': 0.12, 'width': 0.80, 'height': 0.62}}); ch.set_size({'width': size[0], 'height': size[1]})
@@ -276,7 +297,7 @@ def scenario(bk):
         for j, (i0, i1, title) in enumerate(spans):
             series = [('Reading', lt['x'], seq, INK, 'main'), ('UCL', lt['ue'], [cl + 3 * sg] * N, GREY, 'dash'), ('CL', lt['ce'], [cl] * N, GOLD, 'solid'), ('LCL', lt['le'], [cl - 3 * sg] * N, GREY, 'dash'),
                       ('+2s', lt['p2'], [cl + 2 * sg] * N, '#9C9585', 'zone'), ('+1s', lt['p1'], [cl + sg] * N, '#9C9585', 'zone'), ('-1s', lt['m1'], [cl - sg] * N, '#9C9585', 'zone'), ('-2s', lt['m2'], [cl - 2 * sg] * N, '#9C9585', 'zone')]
-            bk.chart(ws, 'A6', tab, title, series, signal=(lt['x'], lt['ue'], lt['le'], seq, [cl + 3 * sg] * N, [cl - 3 * sg] * N), yfmt='0', ytitle='Temperature (C)', rules=(lt['rlx'], lt['x'], seq, bk.rc[(tab, 'x')]), span=(i0, i1), pos=(4 + (j % 2) * 736, 4 + (j // 2) * 388), label_col=lt['rlx'])
+            bk.chart(ws, 'A6', tab, title, series, signal=(lt['x'], lt['ue'], lt['le'], seq, [cl + 3 * sg] * N, [cl - 3 * sg] * N), yfmt='0', ytitle='Temperature (C)', rules=(lt['rlx'], lt['x'], seq, bk.rc[(tab, 'x')]), span=(i0, i1), pos=(4 + (j % 2) * 736, 4 + (j // 2) * 388), label_col=lt['rlx'], yaxis=(633, 648, 3))
     finally:
         ROW0, NROWS, ROWN = old
 
@@ -449,7 +470,7 @@ def build(path):
         ws.write(ROW0 - 1 + k, 15, TT[pr][1], F['inp']) if pr else ws.write_blank(ROW0 - 1 + k, 15, None, F['inp'])
     bk.chart(ws, 'N3', tab, 'Short-run z chart: three products on one chart', [('z', lt['z'], zs, INK, 'main'), ('UCL', lt['u'], [3.0] * 30, GREY, 'dash'), ('CL', lt['c'], [0.0] * 30, GOLD, 'solid'), ('LCL', lt['l'], [-3.0] * 30, GREY, 'dash')], signal=(lt['z'], lt['u'], lt['l'], zs, [3.0] * 30, [-3.0] * 30), yfmt='0.0', ytitle='z (standard deviations from target)', size=(660, 320), rules=(lt['rlz'], lt['z'], zs, bk.rc[(tab, 'z')]))
     scenario(bk)
-    bk.wb.close(); return d
+    bk.wb.close(); import xlpost; xlpost.harden(path); return d
 
 def sw(k): return '$%s$4' % L(8 + k)          # switch cell for rule k (1 = on), J4 to Q4
 DEFAULT_ON = (1, 2, 3, 4)

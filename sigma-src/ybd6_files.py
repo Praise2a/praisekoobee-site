@@ -4,14 +4,24 @@ from ybxl import WB
 def write(outdir):
     x = WB(outdir, 'black-improve-workbook.xlsx', 'Black Belt improve workbook (simulated data)'); H, B, IN, N2, N4, M = x.H, x.B, x.IN, x.N2, x.N4, x.M
     x.steps('Black improve workbook (simulated data)', ['Factorial: 16 seals, effects and the margin of error.', 'Fractional: the half fraction with effects.', 'Flow: takt, kanban and OEE.', 'Plan: weighted selection, payback and NPV.'])
-    f = x.sheet('Factorial', '2^3 design, two seals per run', {'A:H': 12}); f.write_row('A3', ['Run', 'A', 'B', 'C', 'Seal 1', 'Seal 2', 'Mean'], H)
+    G = x.G
+    f = x.sheet('Factorial', '2^3 design, two seals per run', {'A:H': 12, 'J:J': 26, 'K:K': 12}); f.write_row('A3', ['Run', 'A', 'B', 'C', 'Seal 1', 'Seal 2', 'Mean'], H)
     for i, (a, b, c) in enumerate(D.RUNS):
-        f.write(3 + i, 0, i + 1, B); f.write(3 + i, 1, a, B); f.write(3 + i, 2, b, B); f.write(3 + i, 3, c, B); f.write(3 + i, 4, D.RESP[i][0], IN); f.write(3 + i, 5, D.RESP[i][1], IN); f.write_formula(3 + i, 6, '=AVERAGE(E%d:F%d)' % (4 + i, 4 + i), N2, D.MEAN[i])
-    f.write('J3', 'Effect of A', H); f.write_formula('K3', '=SUMPRODUCT(B4:B11,G4:G11)/4', N2, D.EFFS['A']); f.write('J4', 'Effect of B', H); f.write_formula('K4', '=SUMPRODUCT(C4:C11,G4:G11)/4', N2, D.EFFS['B']); f.write('J5', 'Effect of C', H); f.write_formula('K5', '=SUMPRODUCT(D4:D11,G4:G11)/4', N2, D.EFFS['C'])
-    f.write('J6', 'Margin of error', H); f.write('K6', D.HW, N2)
-    h = x.sheet('Fraction', '2^(4-1) half fraction', {'A:G': 12}); h.write_row('A3', ['Run', 'A', 'B', 'C', 'D=ABC', 'Response'], H)
-    for i, (a, b, c, d) in enumerate(D.FR): h.write(3 + i, 0, i + 1, B); [h.write(3 + i, 1 + k, v, B) for k, v in enumerate((a, b, c, d))]; h.write(3 + i, 5, D.FY[i], IN)
+        f.write(3 + i, 0, i + 1, B); f.write(3 + i, 1, a, G); f.write(3 + i, 2, b, G); f.write(3 + i, 3, c, G); f.write(3 + i, 4, D.RESP[i][0], IN); f.write(3 + i, 5, D.RESP[i][1], IN); f.write_formula(3 + i, 6, '=AVERAGE(E%d:F%d)' % (4 + i, 4 + i), N2, D.MEAN[i])
+    f.write('J2', 'Effect = mean at high level minus mean at low level', H); f.write('K2', '', H)
+    for i, (nm, fm) in enumerate([('A', 'B4:B11'), ('B', 'C4:C11'), ('C', 'D4:D11'), ('AB', 'B4:B11*C4:C11'), ('AC', 'B4:B11*D4:D11'), ('BC', 'C4:C11*D4:D11'), ('ABC', 'B4:B11*C4:C11*D4:D11')]):
+        f.write(2 + i, 9, 'Effect of ' + nm, H); f.write_formula(2 + i, 10, '=SUMPRODUCT(%s,G4:G11)/4' % fm, N2, D.EFFS[nm])
+    f.write('J11', 'Error mean square (pure error)', H); f.write_formula('K11', '=SUMPRODUCT((E4:E11-F4:F11)^2)/2/K13', N4, D.MSE)
+    f.write('J12', 'Std error of an effect', H); f.write_formula('K12', '=SQRT(4*K11/COUNT(E4:F11))', N4, D.SEE)
+    f.write('J13', 'Error degrees of freedom', H); f.write_formula('K13', '=COUNT(G4:G11)', B, D.DFE)
+    f.write('J14', 'Margin of error (95%)', H); f.write_formula('K14', '=T.INV.2T(0.05,K13)*K12', N2, D.HW)
+    f.write('J15', 'Effects larger than the margin', H); f.write_formula('K15', '=SUMPRODUCT(--(ABS(K3:K9)>K14))', B, sum(1 for k in ('A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC') if abs(D.EFFS[k]) > D.HW))
+    h = x.sheet('Fraction', '2^(4-1) half fraction', {'A:G': 12, 'H:K': 14}); h.write_row('A3', ['Run', 'A', 'B', 'C', 'D=ABC', 'Response'], H)
+    for i, (a, b, c, d) in enumerate(D.FR): h.write(3 + i, 0, i + 1, B); [h.write(3 + i, 1 + k, v, G) for k, v in enumerate((a, b, c, d))]; h.write(3 + i, 5, D.FY[i], IN)
     for k, col in enumerate('BCDE'): h.write(2, 7 + k, 'Effect ' + 'ABCD'[k], H); h.write_formula(3, 7 + k, '=SUMPRODUCT(%s4:%s11,$F$4:$F$11)/4' % (col, col), N2, D.FE['ABCD'[k]])
+    h.write('H6', 'Aliased pairs (same column in this fraction)', H); h.write('I6', '', H); h.write('J6', '', H)
+    for i, (nm, fm, v) in enumerate([('AB + CD', 'B4:B11*C4:C11', D.FAB), ('AC + BD', 'B4:B11*D4:D11', D.eff8([a * c for a, b, c, d in D.FR])), ('AD + BC', 'B4:B11*E4:E11', D.eff8([a * d for a, b, c, d in D.FR]))]):
+        h.write(6 + i, 7, nm, B); h.write_formula(6 + i, 8, '=SUMPRODUCT(%s,$F$4:$F$11)/4' % fm, N2, v)
     l = x.sheet('Flow', 'Takt, kanban and OEE', {'A:A': 32, 'B:B': 14}); rows = [('Available minutes', D.AVAIL), ('Demand', D.DEM), ('Demand per minute x lead time x safety', None), ('Planned minutes', D.PLAN), ('Downtime minutes', D.DOWN), ('Ideal units per minute', D.IDEAL), ('Units produced', D.TOT), ('Good units', D.GOOD)]
     for i, (a, v) in enumerate(rows):
         l.write(3 + i, 0, a, H)

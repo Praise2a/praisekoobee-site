@@ -23,16 +23,21 @@ assert XEND == 9 and XSL['Fit the scanner'] == 1 and xcp > 0.8
 def exercise(xs_):
     fill = xs_.fill; ws = xs_.ws
     base = xs_.table(2, 0, 'Days from order to release', ['Order', 'Days'], [[i + 1, v] for i, v in enumerate(XDAYS)], fmts={1: '1'})
-    xs_.table(2, 3, 'Cost of poor quality, last year', ['Category', 'Cost $', 'Share of total'], [[n, v, Ans(v / XCT, 'Cost / total cost of poor quality (%s).' % '{:,.0f}'.format(XCT), 'pct')] for n, v in XCOPQ], fmts={1: 'int'})
+    xs_.table(2, 3, 'Cost of poor quality, last year', ['Category', 'Cost $', 'Share of total'], [[n, v, Ans(v / XCT, 'Cost / total cost of poor quality (%s).' % '{:,.0f}'.format(XCT), 'pct', f=lambda r: '=E%d/SUM($E$5:$E$8)' % r)] for n, v in XCOPQ], fmts={1: 'int'})
     proj = xs_.table(9, 3, 'Project screen', ['Project', 'Annual cost $', 'Reduction', 'Saving $', 'Cost to implement $', 'Payback (months)'],
-                     [[n, c, f, Ans(c * f, 'Annual cost x reduction.', 'int'), i, Ans(i / (c * f / 12), 'Cost to implement / (saving / 12).', '1')] for n, c, f, i in XPROJ], fmts={1: 'int', 2: '0%', 4: 'int'})
-    net = xs_.table(15, 3, 'Task network', ['Task', 'Days', 'After', 'Start', 'Finish', 'Slack'], [[n, d, ', '.join(p) or '(start)', Ans(XES[n], 'Latest finish of the tasks before it.', 'int'), Ans(XEF[n], 'Start + days.', 'int'), Ans(XSL[n], 'Latest finish - finish.', 'int')] for n, d, p in XT])
+                     [[n, c, f, Ans(c * f, 'Annual cost x reduction.', 'int', f=lambda r: '=E%d*F%d' % (r, r)), i, Ans(i / (c * f / 12), 'Cost to implement / (saving / 12).', '1', f=lambda r: '=H%d/(G%d/12)' % (r, r))] for n, c, f, i in XPROJ], fmts={1: 'int', 2: '0%', 4: 'int'})
+    NR = {n: 18 + i for i, (n, _, _) in enumerate(XT)}   # Excel row of each task on the network table (rows 18 to 21)
+    def _start_f(pre): return lambda r: '=' + ('MAX(%s)' % ','.join('H%d' % NR[p] for p in pre) if pre else '0')
+    def _lf(n):   # latest finish of task n, as an expression in cell references: the earliest latest-start of its successors, or the project end
+        succ = [m for m, _, pr in XT if n in pr]
+        return 'MAX($H$18:$H$21)' if not succ else 'MIN(%s)' % ','.join('(%s-E%d)' % (_lf(m), NR[m]) for m in succ)
+    net = xs_.table(15, 3, 'Task network', ['Task', 'Days', 'After', 'Start', 'Finish', 'Slack'], [[n, d, ', '.join(p) or '(start)', Ans(XES[n], 'Latest finish of the tasks before it.', 'int', f=_start_f(p)), Ans(XEF[n], 'Start + days.', 'int', f=lambda r: '=G%d+E%d' % (r, r)), Ans(XSL[n], 'Latest finish - finish.', 'int', f=(lambda n_: lambda r: '=' + _lf(n_) + '-H%d' % r)(n))] for n, d, p in XT])
     cap = xs_.table(2, 10, 'Carton weight, kg', ['Carton', 'kg'], [[i + 1, v] for i, v in enumerate(XW)], fmts={1: '2'})
-    q = xs_.questions(2, 13, 'Answers', [('Mean days to release', Ans(st.mean(XDAYS), 'AVERAGE of the 20 orders.', '2')), ('Median days', Ans(st.median(XDAYS), 'MEDIAN of the 20 orders.', '2')), ('Standard deviation of days', Ans(st.stdev(XDAYS), 'STDEV of the 20 orders.', '2')),
-        ('Reduction needed to reach the 2.6-day target (%)', Ans(100 * (st.mean(XDAYS) - XTARGET) / st.mean(XDAYS), '100 x (mean - target) / mean.', '1')),
-        ('Total cost of poor quality ($)', Ans(XCT, 'Sum of the four categories.', 'int')), ('Failure share of the total (%)', Ans(100 * (XCOPQ[0][1] + XCOPQ[1][1]) / XCT, '(Internal + external failure) / total x 100.', '1')),
-        ('Project length (days)', Ans(XEND, 'The latest finish.', 'int')), ('Mean carton weight (kg)', Ans(xm, 'AVERAGE of the 30 cartons.', '3')), ('Standard deviation (kg)', Ans(xs, 'STDEV of the 30 cartons.', '3')),
-        ('Cp', Ans(xcp, '(USL - LSL) / (6 x standard deviation).', '2')), ('Cpk', Ans(xcpk, 'The smaller of (USL - mean) and (mean - LSL), divided by 3 x standard deviation.', '2'))])
+    q = xs_.questions(2, 13, 'Answers', [('Mean days to release', Ans(st.mean(XDAYS), 'AVERAGE of the 20 orders.', '2', f=lambda r: '=AVERAGE(%s)' % base.rng(1))), ('Median days', Ans(st.median(XDAYS), 'MEDIAN of the 20 orders.', '2', f=lambda r: '=MEDIAN(%s)' % base.rng(1))), ('Standard deviation of days', Ans(st.stdev(XDAYS), 'STDEV of the 20 orders.', '2', f=lambda r: '=STDEV(%s)' % base.rng(1))),
+        ('Reduction needed to reach the 2.6-day target (%)', Ans(100 * (st.mean(XDAYS) - XTARGET) / st.mean(XDAYS), '100 x (mean - target) / mean.', '1', f=lambda r: '=100*(O5-$O$17)/O5')),
+        ('Total cost of poor quality ($)', Ans(XCT, 'Sum of the four categories.', 'int', f=lambda r: '=SUM($E$5:$E$8)')), ('Failure share of the total (%)', Ans(100 * (XCOPQ[0][1] + XCOPQ[1][1]) / XCT, '(Internal + external failure) / total x 100.', '1', f=lambda r: '=100*($E$5+$E$6)/SUM($E$5:$E$8)')),
+        ('Project length (days)', Ans(XEND, 'The latest finish.', 'int', f=lambda r: '=MAX($H$18:$H$21)')), ('Mean carton weight (kg)', Ans(xm, 'AVERAGE of the 30 cartons.', '3', f=lambda r: '=AVERAGE(%s)' % cap.rng(1))), ('Standard deviation (kg)', Ans(xs, 'STDEV of the 30 cartons.', '3', f=lambda r: '=STDEV(%s)' % cap.rng(1))),
+        ('Cp', Ans(xcp, '(USL - LSL) / (6 x standard deviation).', '2', f=lambda r: '=($O$19-$O$18)/(6*O13)')), ('Cpk', Ans(xcpk, 'The smaller of (USL - mean) and (mean - LSL), divided by 3 x standard deviation.', '2', f=lambda r: '=MIN($O$19-O12,O12-$O$18)/(3*O13)'))])
     ws.write(16, 13, 'Target days (given)', xs_.k.H); ws.write(16, 14, XTARGET, xs_.k.B); ws.write(17, 13, 'Lower weight limit, kg (given)', xs_.k.H); ws.write(17, 14, XLSL, xs_.k.B); ws.write(18, 13, 'Upper weight limit, kg (given)', xs_.k.H); ws.write(18, 14, XUSL, xs_.k.B)
     xs_.box(21, 13, 'Which project would you take first, and what must be true before you commit the savings? (3 to 4 sentences)', 2, 6)
     return dict(base=base, proj=proj, net=net, cap=cap, q=q, fill=fill)

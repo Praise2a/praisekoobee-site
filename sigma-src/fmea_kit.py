@@ -1,5 +1,6 @@
 """Full FMEA worksheet: the HTML table used in lessons and the Excel template/tab builder. Leaf module (imports nothing from the courses).
 Row keys: step, mode, effect, s, cause, o, prev, det, d, action, owner, date, taken, s2, o2, d2 (the last four blank until an action is done)."""
+import xlpost  # installs the column width fixes
 from html import escape as E
 
 COLS = ['Process step', 'Failure mode', 'Effect', 'S', 'Cause', 'O', 'Current controls', 'D', 'RPN', 'Recommended action', 'Owner', 'Target date', 'Action taken', 'S', 'O', 'D', 'RPN']
@@ -80,9 +81,9 @@ def steps_sheet(wb, F, extra=()):
 
 def write_template(path, example_rows, title='FMEA template (blank, then an example)', example_name='Example'):
     import xlsxwriter
-    wb = xlsxwriter.Workbook(path); F = _fmts(wb)
+    wb = xlsxwriter.Workbook(path, {'use_future_functions': True}); F = _fmts(wb)
     steps_sheet(wb, F)
     sheet(wb, 'FMEA', [], 'Process FMEA: your process', 'Fill the yellow cells. RPN = S x O x D calculates when S, O and D are all entered. Rows are formatted for 14 failure modes; copy a row down for more.', blank_rows=14, F=F)
     ws, last, _ = sheet(wb, example_name, example_rows, 'Process FMEA: worked example (simulated data)', 'A filled example from a coating and slitting line. Change any score and the RPN updates; the chart below follows the table.', F=F)
     rpn_chart(wb, ws, example_name, 6, last, 'A%d' % (last + 3)); scales_sheet(wb, F)
-    wb.close()
+    wb.close(); import xlpost; xlpost.harden(wb.filename)

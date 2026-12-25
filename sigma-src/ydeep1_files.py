@@ -1,4 +1,5 @@
 """Downloads for the Yellow Belt 'basic quality tools' lesson: Excel workbook, Minitab test pack, CSV. Same data as the lesson page."""
+import xlpost  # installs the column width fixes
 import os, io, csv, zipfile, statistics as st
 import xlsxwriter
 import ydeep1 as D
@@ -22,10 +23,10 @@ def csv_all():
     }
 
 def workbook(path):
-    wb = xlsxwriter.Workbook(path); wb.set_properties({'title': NAME, 'author': 'Praise Koobee', 'comments': CREDIT})
+    wb = xlsxwriter.Workbook(path, {'use_future_functions': True}); wb.set_properties({'title': NAME, 'author': 'Praise Koobee', 'comments': CREDIT})
     H = wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'})
     T = wb.add_format({'bold': True, 'font_size': 16}); B = wb.add_format({'border': 1}); W = wb.add_format({'text_wrap': True, 'valign': 'top'})
-    IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); INP = wb.add_format({'border': 1, 'bg_color': '#FFF4CC', 'num_format': '0%'}); P = wb.add_format({'border': 1, 'num_format': '0.0%'}); N1 = wb.add_format({'border': 1, 'num_format': '0.0'}); N3 = wb.add_format({'border': 1, 'num_format': '0.000'})
+    G = wb.add_format({'border': 1, 'bg_color': '#F3EFE7'}); IN = wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}); INP = wb.add_format({'border': 1, 'bg_color': '#FFF4CC', 'num_format': '0%'}); P = wb.add_format({'border': 1, 'num_format': '0.0%'}); N1 = wb.add_format({'border': 1, 'num_format': '0.0'}); N3 = wb.add_format({'border': 1, 'num_format': '0.000'})
     NOTE = wb.add_format({'italic': True, 'font_color': '#555555', 'text_wrap': True})
     def page(ws, landscape=False):
         ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2)
@@ -46,21 +47,21 @@ def workbook(path):
     d = wb.add_worksheet('Data'); page(d, True); d.set_column('A:A', 16); d.set_column('B:E', 11); d.set_column('G:H', 16); d.set_column('J:K', 14); d.set_column('M:N', 10)
     d.write('A1', 'Check sheet: paint defects, one month, 100 units', H); d.write_row('A2', ['Defect', 'Shift A', 'Shift B', 'Shift C', 'Total'], H)
     for i, c in enumerate(D.CATS):
-        d.write(2 + i, 0, c, B); [d.write(2 + i, 1 + j, D.SHIFT[c][j], B) for j in range(3)]; d.write_formula(2 + i, 4, '=SUM(B%d:D%d)' % (3 + i, 3 + i), B, D.VALS[i])
+        d.write(2 + i, 0, c, B); [d.write(2 + i, 1 + j, D.SHIFT[c][j], G) for j in range(3)]; d.write_formula(2 + i, 4, '=SUM(B%d:D%d)' % (3 + i, 3 + i), B, D.VALS[i])
     d.write(7, 0, 'Total', H); [d.write_formula(7, 1 + j, '=SUM(%s3:%s7)' % ('BCDE'[j], 'BCDE'[j]), H, [*D.SHIFT_TOT, 100][j]) for j in range(4)]
     d.write('G1', 'Coating thickness, micrometres', H); d.write_row('G2', ['Reading', 'Thickness'], H)
-    for i, v in enumerate(D.THICK): d.write(2 + i, 6, i + 1, B); d.write(2 + i, 7, v, B)
+    for i, v in enumerate(D.THICK): d.write(2 + i, 6, i + 1, G); d.write(2 + i, 7, v, G)
     d.write('J1', 'Oven temperature and gloss', H); d.write_row('J2', ['Temperature C', 'Gloss'], H)
-    for i, (t, g) in enumerate(zip(D.TEMP, D.GLOSS)): d.write(2 + i, 9, t, B); d.write(2 + i, 10, g, B)
+    for i, (t, g) in enumerate(zip(D.TEMP, D.GLOSS)): d.write(2 + i, 9, t, G); d.write(2 + i, 10, g, G)
     d.write('M1', 'Daily defect rate, %', H); d.write_row('M2', ['Day', 'Rate'], H)
-    for i, v in enumerate(D.RATE): d.write(2 + i, 12, i + 1, B); d.write(2 + i, 13, v, B)
+    for i, v in enumerate(D.RATE): d.write(2 + i, 12, i + 1, G); d.write(2 + i, 13, v, G)
     # ---- Pareto
     p = wb.add_worksheet('Pareto'); page(p, True); p.set_column('A:A', 16); p.set_column('B:E', 14)
     p.write('A1', 'Pareto table (largest to smallest)', T); p.write_row('A3', ['Defect', 'Count', 'Share', 'Running total'], H)
     for i, c in enumerate(D.CATS):
         r = 4 + i; p.write(r - 1, 0, c, B); p.write_formula(r - 1, 1, '=Data!E%d' % (3 + i), B, D.VALS[i])
         p.write_formula(r - 1, 2, '=B%d/$B$9' % r, INP, D.VALS[i] / 100); p.write_formula(r - 1, 3, ('=C%d' % r) if i == 0 else '=D%d+C%d' % (r - 1, r), INP, D.CUM[i] / 100)
-    p.write('A9', 'Total', H); p.write_formula('B9', '=SUM(B4:B8)', H, 100); p.write('A10', '80% line', B); [p.write(f'E{4 + i}', 0.8, wb.add_format({'border': 1, 'num_format': '0%'})) for i in range(5)]; p.write('E3', '80% line', H)
+    p.write('A9', 'Total', H); p.write_formula('B9', '=SUM(B4:B8)', H, 100); p.write('A10', '80% line', B); p.write('B10', 0.8, INP); [p.write_formula(f'E{4 + i}', '=$B$10', wb.add_format({'border': 1, 'num_format': '0%'}), 0.8) for i in range(5)]; p.write('E3', '80% line', H)
     ch = wb.add_chart({'type': 'column'}); ch.add_series({'name': 'Count', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$B$4:$B$8', 'fill': {'color': '#A88645'}})
     ln = wb.add_chart({'type': 'line'}); ln.add_series({'name': 'Running total', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$D$4:$D$8', 'y2_axis': True, 'line': {'color': '#29241F'}, 'marker': {'type': 'circle'}})
     ln.add_series({'name': '80% line', 'categories': '=Pareto!$A$4:$A$8', 'values': '=Pareto!$E$4:$E$8', 'y2_axis': True, 'line': {'color': '#888888', 'dash_type': 'dash'}})
@@ -70,7 +71,7 @@ def workbook(path):
     hs = wb.add_worksheet('Histogram'); page(hs, True); hs.set_column('A:C', 14)
     hs.write('A1', 'Bin counts for coating thickness (lower edge included, upper edge excluded)', T); hs.write_row('A3', ['From', 'To', 'Count'], H)
     for i, c in enumerate(D.COUNTS):
-        r = 4 + i; hs.write(r - 1, 0, D.EDGES[i], B); hs.write(r - 1, 1, D.EDGES[i + 1], B)
+        r = 4 + i; hs.write(r - 1, 0, D.EDGES[i], G); hs.write(r - 1, 1, D.EDGES[i + 1], G)
         hs.write_formula(r - 1, 2, '=COUNTIFS(Data!$H$3:$H$62,">="&A%d,Data!$H$3:$H$62,"<"&B%d)' % (r, r), IN, c)
     n = len(D.COUNTS); last = 3 + n
     hs.write(last + 1, 0, 'Total', H); hs.write_formula(last + 1, 2, '=SUM(C4:C%d)' % last, H, 60)

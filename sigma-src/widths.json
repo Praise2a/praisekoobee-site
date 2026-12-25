@@ -1,0 +1,214 @@
+{
+"basic-quality-tools-workbook.xlsx": {
+"Exercise": {
+"8": 15.0
+},
+"Scatter": {
+"1": 25.0
+},
+"Solution filled": {
+"8": 15.0
+}
+},
+"black-analyze-workbook.xlsx": {
+"Exercise": {
+"11": 13.0,
+"2": 12.0
+},
+"Solution filled": {
+"11": 13.0,
+"2": 12.0
+}
+},
+"black-define-workbook.xlsx": {
+"Exercise": {
+"1": 29.0,
+"2": 13.0,
+"3": 15.0,
+"4": 14.0
+},
+"Schedule": {
+"5": 14.0
+},
+"Solution filled": {
+"1": 29.0,
+"16": 61.0,
+"2": 13.0,
+"3": 15.0,
+"4": 14.0
+}
+},
+"black-design-workbook.xlsx": {
+"Exercise": {
+"10": 14.0,
+"11": 12.0
+},
+"Solution filled": {
+"10": 14.0,
+"11": 12.0
+}
+},
+"black-improve-workbook.xlsx": {
+"Solution filled": {
+"16": 52.0
+}
+},
+"black-measure-workbook.xlsx": {
+"Capability": {
+"10": 9.0,
+"9": 9.5
+},
+"Solution filled": {
+"16": 59.0
+},
+"Statistics": {
+"5": 12.0
+}
+},
+"black-portfolio-workbook.xlsx": {
+"Change": {
+"6": 16.5
+},
+"Exercise": {
+"11": 13.0
+},
+"Solution filled": {
+"11": 13.0,
+"16": 58.0
+}
+},
+"black-team-workbook.xlsx": {
+"Survey": {
+"7": 17.5
+}
+},
+"control-chart-template.xlsx": {
+"CUSUM": {
+"4": 13.0
+},
+"EWMA": {
+"4": 13.0
+},
+"I-MR": {
+"12": 12.0,
+"13": 12.0
+},
+"Xbar-R": {
+"1": 12.0
+},
+"Xbar-S": {
+"1": 12.0
+},
+"np": {
+"2": 12.0,
+"3": 12.0
+},
+"p": {
+"2": 12.0,
+"3": 12.0,
+"4": 13.0
+}
+},
+"define-and-flow-workbook.xlsx": {
+"Customer": {
+"5": 9.5
+},
+"Exercise": {
+"3": 13.0
+}
+},
+"green-analyze-workbook.xlsx": {
+"Exercise": {
+"9": 13.0
+},
+"Gap": {
+"1": 20.0
+},
+"Regression": {
+"5": 9.0
+},
+"Solution filled": {
+"9": 13.0
+}
+},
+"green-control-workbook.xlsx": {
+"Exercise": {
+"1": 10.5
+},
+"Solution filled": {
+"1": 10.5
+},
+"p and c charts": {
+"11": 9.5
+}
+},
+"green-define-workbook.xlsx": {
+"Network": {
+"1": 44.0
+},
+"Solution filled": {
+"6": 31.0
+}
+},
+"green-improve-workbook.xlsx": {
+"Exercise": {
+"10": 13.0,
+"11": 12.0,
+"8": 30.0
+},
+"Experiment": {
+"12": 9.5
+},
+"Kanban and RPN": {
+"1": 20.0
+},
+"Solution filled": {
+"1": 16.0,
+"10": 13.0,
+"11": 12.0,
+"8": 30.0
+}
+},
+"green-measure-workbook.xlsx": {
+"Capability": {
+"11": 11.0
+},
+"Exercise": {
+"1": 10.5,
+"4": 12.0
+},
+"Probability": {
+"3": 9.5
+},
+"Solution filled": {
+"1": 10.5,
+"4": 12.0
+}
+},
+"green-overview-workbook.xlsx": {
+"Exercise": {
+"2": 16.5
+},
+"Solution filled": {
+"2": 16.5
+}
+},
+"improve-and-select-workbook.xlsx": {
+"Changeover": {
+"6": 9.5
+}
+},
+"measure-and-analyze-workbook.xlsx": {
+"Exercise": {
+"13": 13.0
+}
+},
+"yield-and-cost-workbook.xlsx": {
+"Cost": {
+"1": 68.0
+},
+"Steps": {
+"1": 13.5
+}
+}
+}

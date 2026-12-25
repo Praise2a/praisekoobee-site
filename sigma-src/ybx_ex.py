@@ -3,7 +3,8 @@ import math, statistics as st
 import numpy as np
 import scipy.stats as ss
 from greenxl import Ans, build, GOLD, INKC, GREY, RED
-from xlkit import Kit
+from xlkit import Kit, _col as _col_
+GAGE = None
 
 EXS = ['Exercise: new data for you to work. White cells are given, yellow cells are yours.', 'Exercise chart: the charts fill in as you type your answers.', 'Solution: every answer with how it is worked; Solution filled and Solution chart show the finished sheet.']
 WID = {'A:A': 26, 'B:G': 10, 'H:H': 3, 'I:I': 26, 'J:N': 10, 'O:O': 3, 'P:P': 46, 'Q:Q': 12}
@@ -23,6 +24,17 @@ class Lay:
 
 def finish(k, ex, ch, rec, title, n0):
     steps_more(k, n0); r = build(k, ex, ch, rec, title); k.close(); return r
+
+def cpm_f(tasks, r0, dur='J', start='K', fin='L'):
+    """Formula makers for a task table whose first task sits on Excel row r0: start = latest finish of the tasks before it, slack = latest finish - finish."""
+    row = {n: r0 + i for i, (n, _, _) in enumerate(tasks)}; last = r0 + len(tasks) - 1
+    def sf(pre): return lambda r: '=' + ('MAX(%s)' % ','.join('%s%d' % (fin, row[p]) for p in pre) if pre else '0')
+    def lf(n):
+        succ = [m for m, _, pr in tasks if n in pr]
+        return 'MAX($%s$%d:$%s$%d)' % (fin, r0, fin, last) if not succ else 'MIN(%s)' % ','.join('(%s-%s%d)' % (lf(m), dur, row[m]) for m in succ)
+    ff = lambda r: '=%s%d+%s%d' % (start, r, dur, r)
+    slf = lambda n: (lambda r: '=' + lf(n) + '-%s%d' % (fin, r))
+    return sf, ff, slf
 
 def cpm(tasks):
     es, ef = {}, {}
@@ -48,11 +60,11 @@ def portfolio(x):
     G = [('Operators', [4, 3, 2, 2, 3]), ('Supervisors', [5, 4, 4, 3, 2]), ('Maintenance', [3, 3, 3, 2, 4])]
     def ex(xs_):
         L = Lay(xs_)
-        pj = L.put(0, 'Candidate projects (rate 10%)', ['Project', 'Cost', 'Year 1', 'Year 2', 'Year 3', 'NPV'], [[nm, c, *fl, Ans(v, 'NPV: minus cost plus each year discounted at 10%.', 'int')] for (nm, c, fl), v in zip(PR, NP)], fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
-        pi = L.put(0, 'Profitability index', ['Project', 'PI'], [[nm, Ans(i, 'NPV / cost.', '2')] for (nm, _, _), i in zip(PR, PI)])
-        ad = L.put(0, 'ADKAR scores (1 to 5)', ['Group', 'A', 'D', 'K', 'A', 'R', 'Lowest'], [[g, *s, Ans(min(s), 'MIN of the five scores. The lowest letter is the barrier.', 'int')] for g, s in G])
-        cfx = L.put(8, 'Capital request cash flow', ['Year', 'Cash flow', 'Cumulative'], [[i, c, Ans(float(cum[i]), 'Running total of the cash flows.', 'int')] for i, c in enumerate(CF)], fmts={0: 'int', 1: 'int'})
-        q = xs_.questions(2, 15, 'Answers', [('Best project by profitability index', Ans(PI.index(max(PI)) + 1, 'Row number of the largest PI (1 to 4).', 'int')), ('Project 1 NPV ($)', Ans(NP[0], 'See the NPV column.', 'int')), ('NPV of the capital request ($)', Ans(NPVF, 'NPV(rate, years 1 to 5) plus the year 0 cash flow.', 'int')), ('First year the cumulative is positive', Ans(PAYY, 'Year where the cumulative column turns positive.', 'int')), ('Break-even tonnes (fixed 84,000; price 520; variable 310)', Ans(BE, 'Fixed cost / (price - variable cost).', 'int'))])
+        pj = L.put(0, 'Candidate projects (rate 10%)', ['Project', 'Cost', 'Year 1', 'Year 2', 'Year 3', 'NPV'], [[nm, c, *fl, Ans(v, 'NPV: minus cost plus each year discounted at 10%.', 'int', f=lambda r: '=-B%d+C%d/1.1+D%d/1.1^2+E%d/1.1^3' % (r, r, r, r))] for (nm, c, fl), v in zip(PR, NP)], fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
+        pi = L.put(0, 'Profitability index', ['Project', 'PI'], [[nm, Ans(i, 'NPV / cost.', '2', f=lambda r: '=F%d/B%d' % (r - 7, r - 7))] for (nm, _, _), i in zip(PR, PI)])
+        ad = L.put(0, 'ADKAR scores (1 to 5)', ['Group', 'A', 'D', 'K', 'A', 'R', 'Lowest'], [[g, *s, Ans(min(s), 'MIN of the five scores. The lowest letter is the barrier.', 'int', f=lambda r: '=MIN(B%d:F%d)' % (r, r))] for g, s in G])
+        cfx = L.put(8, 'Capital request cash flow', ['Year', 'Cash flow', 'Cumulative'], [[i, c, Ans(float(cum[i]), 'Running total of the cash flows.', 'int', f=lambda r: '=SUM($J$5:J%d)' % r)] for i, c in enumerate(CF)], fmts={0: 'int', 1: 'int'})
+        q = xs_.questions(2, 15, 'Answers', [('Best project by profitability index', Ans(PI.index(max(PI)) + 1, 'Row number of the largest PI (1 to 4).', 'int', f=lambda r: '=MATCH(MAX($B$12:$B$15),$B$12:$B$15,0)')), ('Project 1 NPV ($)', Ans(NP[0], 'See the NPV column.', 'int', f=lambda r: '=F5')), ('NPV of the capital request ($)', Ans(NPVF, 'NPV(rate, years 1 to 5) plus the year 0 cash flow.', 'int', f=lambda r: '=J5+NPV(0.1,J6:J10)')), ('First year the cumulative is positive', Ans(PAYY, 'Year where the cumulative column turns positive.', 'int', f=lambda r: '=INDEX($I$5:$I$10,MATCH(TRUE,INDEX($K$5:$K$10>=0,0),0))')), ('Break-even tonnes (fixed 84,000; price 520; variable 310)', Ans(BE, 'Fixed cost / (price - variable cost).', 'int', f=lambda r: '=84000/(520-310)'))])
         xs_.box(10, 15, 'Which two projects would you fund first if the budget were 180,000, and which risk would you check before you commit? (3 to 4 sentences)', 2, 5)
         return dict(pj=pj, pi=pi, ad=ad, cf=cfx, q=q)
     ex.widths = WID
@@ -78,12 +90,12 @@ def team(x):
     TG = [('Operators', 12, 14, 38.0), ('Supervisors', 6, 8, 52.0), ('Maintenance', 8, 6, 60.0)]; COST = [h * n * r for _, h, n, r in TG]; TOTC = sum(COST) + 6000
     def ex(xs_):
         L = Lay(xs_)
-        a = L.put(0, 'Meeting airtime', ['Person', 'Minutes', 'Share'], [[n, v, Ans(v / TOT, 'Minutes / total (%d).' % TOT, 'pct')] for n, v in SP], fmts={1: 'int'})
-        c = L.put(0, 'Action closure', ['Week', 'Due', 'Closed on time', 'Closure'], [[i + 1, DUE[i], CLO[i], Ans(CLO[i] / DUE[i], 'Closed / due.', 'pct')] for i in range(6)], fmts={0: 'int', 1: 'int', 2: 'int'})
+        a = L.put(0, 'Meeting airtime', ['Person', 'Minutes', 'Share'], [[n, v, Ans(v / TOT, 'Minutes / total (%d).' % TOT, 'pct', f=lambda r: '=B%d/SUM($B$5:$B$10)' % r)] for n, v in SP], fmts={1: 'int'})
+        c = L.put(0, 'Action closure', ['Week', 'Due', 'Closed on time', 'Closure'], [[i + 1, DUE[i], CLO[i], Ans(CLO[i] / DUE[i], 'Closed / due.', 'pct', f=lambda r: '=C%d/B%d' % (r, r))] for i in range(6)], fmts={0: 'int', 1: 'int', 2: 'int'})
         sv_ = L.put(8, 'Team health, 1 to 5', ['Member'] + DM, [['Member %d' % (i + 1), *r] for i, r in enumerate(SV)] , fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
-        av = L.put(8, 'Average by dimension', ['Dimension', 'Average'], [[d, Ans(mv, 'AVERAGE of the five scores.', '2')] for d, mv in zip(DM, MEAN)])
-        tg = L.put(8, 'Training', ['Group', 'Hours each', 'People', 'Rate $/h', 'Cost'], [[g, h, n, r, Ans(h * n * r, 'Hours x people x rate.', 'int')] for (g, h, n, r), cc in zip(TG, COST)], fmts={1: 'int', 2: 'int', 3: 'int'})
-        q = xs_.questions(2, 15, 'Answers', [('Largest airtime share (%)', Ans(100 * max(v for _, v in SP) / TOT, 'Largest minutes / total x 100.', '1')), ('Lowest closure rate (%)', Ans(100 * min(c_ / d_ for c_, d_ in zip(CLO, DUE)), 'MIN of the weekly closure rates.', '1')), ('Weakest team health dimension', Ans(MEAN.index(min(MEAN)) + 1, 'Position (1 to 4) of the lowest average.', 'int')), ('Training cost incl. 6,000 materials ($)', Ans(TOTC, 'Sum of the three costs plus 6,000.', 'int'))])
+        av = L.put(8, 'Average by dimension', ['Dimension', 'Average'], [[d, Ans(mv, 'AVERAGE of the five scores.', '2', f=lambda r: '=AVERAGE(%s$5:%s$9)' % (chr(ord('J') + r - 13), chr(ord('J') + r - 13)))] for d, mv in zip(DM, MEAN)])
+        tg = L.put(8, 'Training', ['Group', 'Hours each', 'People', 'Rate $/h', 'Cost'], [[g, h, n, r, Ans(h * n * r, 'Hours x people x rate.', 'int', f=lambda r_: '=J%d*K%d*L%d' % (r_, r_, r_))] for (g, h, n, r), cc in zip(TG, COST)], fmts={1: 'int', 2: 'int', 3: 'int'})
+        q = xs_.questions(2, 15, 'Answers', [('Largest airtime share (%)', Ans(100 * max(v for _, v in SP) / TOT, 'Largest minutes / total x 100.', '1', f=lambda r: '=100*MAX($B$5:$B$10)/SUM($B$5:$B$10)')), ('Lowest closure rate (%)', Ans(100 * min(c_ / d_ for c_, d_ in zip(CLO, DUE)), 'MIN of the weekly closure rates.', '1', f=lambda r: '=100*MIN($D$14:$D$19)')), ('Weakest team health dimension', Ans(MEAN.index(min(MEAN)) + 1, 'Position (1 to 4) of the lowest average.', 'int', f=lambda r: '=MATCH(MIN($J$13:$J$16),$J$13:$J$16,0)')), ('Training cost incl. 6,000 materials ($)', Ans(TOTC, 'Sum of the three costs plus 6,000.', 'int', f=lambda r: '=SUM($M$20:$M$22)+6000'))])
         xs_.box(9, 15, 'The plant manager speaks for 30 of 100 minutes and actions close late. What would you change in the next meeting, and how would you know it worked? (3 to 4 sentences)', 2, 5)
         return dict(a=a, c=c, av=av, tg=tg, q=q)
     ex.widths = WID
@@ -107,10 +119,11 @@ def define(x):
     TK = [('A Kick-off', 2, []), ('B Baseline data', 4, ['A Kick-off']), ('C Process map', 3, ['A Kick-off']), ('D Gage study', 5, ['B Baseline data']), ('E Analyse', 4, ['C Process map', 'D Gage study'])]; ES, EF, SL, END = cpm(TK)
     def ex(xs_):
         L = Lay(xs_)
-        r = L.put(0, 'Voice of the customer', ['Requirement', 'Importance', 'Satisfaction', 'Opportunity'], [[n, i, s_, Ans(i + max(i - s_, 0), 'Importance + MAX(importance - satisfaction, 0).', '1')] for n, i, s_ in RQ], fmts={1: '1', 2: '1'})
-        bn = L.put(0, 'Benefit claims', ['Source', 'Annual claim $', 'Confidence', 'Weighted'], [[n, c, p, Ans(c * p, 'Claim x confidence.', 'int')] for n, c, p in BN], fmts={1: 'int', 2: '0%'})
-        sc = L.put(8, 'Task network', ['Task', 'Days', 'Start', 'Finish', 'Slack'], [[n, d, Ans(ES[n], 'Latest finish of the tasks before it.', 'int'), Ans(EF[n], 'Start + days.', 'int'), Ans(SL[n], 'Latest finish minus finish, working back from the end.', 'int')] for n, d, _ in TK], fmts={1: 'int'})
-        q = xs_.questions(2, 15, 'Answers', [('Largest opportunity (row 1 to 4)', Ans(max(range(4), key=lambda i: RQ[i][1] + max(RQ[i][1] - RQ[i][2], 0)) + 1, 'Row with the largest opportunity score.', 'int')), ('Weighted benefit total ($)', Ans(WTOT, 'Sum of the weighted column.', 'int')), ('Expected annual value ($): 80% x weighted total minus 70,000', Ans(EV, '0.8 x weighted total - cost of 70,000.', 'int')), ('Project length (days)', Ans(END, 'The latest finish.', 'int'))])
+        r = L.put(0, 'Voice of the customer', ['Requirement', 'Importance', 'Satisfaction', 'Opportunity'], [[n, i, s_, Ans(i + max(i - s_, 0), 'Importance + MAX(importance - satisfaction, 0).', '1', f=lambda r: '=B%d+MAX(B%d-C%d,0)' % (r, r, r))] for n, i, s_ in RQ], fmts={1: '1', 2: '1'})
+        bn = L.put(0, 'Benefit claims', ['Source', 'Annual claim $', 'Confidence', 'Weighted'], [[n, c, p, Ans(c * p, 'Claim x confidence.', 'int', f=lambda r: '=B%d*C%d' % (r, r))] for n, c, p in BN], fmts={1: 'int', 2: '0%'})
+        sf_, ff_, slf_ = cpm_f(TK, 5, dur='J', start='K', fin='L')
+        sc = L.put(8, 'Task network', ['Task', 'Days', 'Start', 'Finish', 'Slack'], [[n, d, Ans(ES[n], 'Latest finish of the tasks before it.', 'int', f=sf_(pre)), Ans(EF[n], 'Start + days.', 'int', f=ff_), Ans(SL[n], 'Latest finish minus finish, working back from the end.', 'int', f=slf_(n))] for n, d, pre in TK], fmts={1: 'int'})
+        q = xs_.questions(2, 15, 'Answers', [('Largest opportunity (row 1 to 4)', Ans(max(range(4), key=lambda i: RQ[i][1] + max(RQ[i][1] - RQ[i][2], 0)) + 1, 'Row with the largest opportunity score.', 'int', f=lambda r: '=MATCH(MAX($D$5:$D$8),$D$5:$D$8,0)')), ('Weighted benefit total ($)', Ans(WTOT, 'Sum of the weighted column.', 'int', f=lambda r: '=SUM($D$12:$D$14)')), ('Expected annual value ($): 80% x weighted total minus 70,000', Ans(EV, '0.8 x weighted total - cost of 70,000.', 'int', f=lambda r: '=0.8*Q6-70000')), ('Project length (days)', Ans(END, 'The latest finish.', 'int', f=lambda r: '=MAX($L$5:$L$9)'))])
         xs_.box(9, 15, 'Which benefit claim would you test before the sponsor sees the case, and how? (3 to 4 sentences)', 2, 5)
         return dict(r=r, bn=bn, sc=sc, q=q)
     ex.widths = WID
@@ -126,7 +139,7 @@ def measure(x):
     import ybd4 as D
     k = kit_of(x, 'Black measure'); y, g, t, c = (k.ws(n) for n in ('Yield', 'Gage', 'Statistics', 'Capability'))
     k.col_chart(y, 'G3', 'First pass yield by step', 'Yield', '$A$4:$A$8', '$F$4:$F$8', name='FPY', yt='FPY', size=(500, 280), yfmt='0.0%', ymin=0.9, ymax=1)
-    k.col_chart(g, 'K3', 'Gage R&R: percent of study variation', 'Gage', '$G$4:$G$9', '$I$4:$I$9', name='% study var', yt='%', size=(500, 280), yfmt='0', ymin=0)
+    G_ = GAGE; _r0 = G_['comp_row0'] + 1; _cn = _col_(G_['comp_names_col']); _cv = _col_(G_['pctsv_col']); k.col_chart(g, 'N3', 'Gage R&R: percent of study variation', 'Gage', '$%s$%d:$%s$%d' % (_cn, _r0, _cn, _r0 + 5), '$%s$%d:$%s$%d' % (_cv, _r0, _cv, _r0 + 5), name='% study var', yt='%', size=(640, 290), yfmt='0', ymin=0)
     k.line_chart(t, 'H8', 'Repair times in order (minutes)', 'Statistics', '$A$4:$A$63', [('Minutes', '$B$4:$B$63', INKC, False, True)], xt='Job', yt='Minutes', size=(560, 280), yfmt='0', ymin=0)
     k.col_chart(c, 'I14', 'Subgroup ranges', 'Capability', '$A$4:$A$23', '$G$4:$G$23', name='Range', yt='Range', size=(520, 280), yfmt='0.00', ymin=0, labels=False)
     r = np.random.default_rng(641); ST = [('Cut', 4000, 3880, 90, 30), ('Weld', 3880, 3710, 130, 40), ('Grind', 3710, 3640, 50, 20), ('Inspect', 3640, 3560, 60, 20)]
@@ -135,10 +148,10 @@ def measure(x):
     NINF = math.ceil(1.96 ** 2 * 0.1 * 0.9 / 0.03 ** 2); NFP = math.ceil(NINF / (1 + (NINF - 1) / 1500))
     def ex(xs_):
         L = Lay(xs_)
-        yt_ = L.put(0, 'Step counts', ['Step', 'In', 'Good first time', 'Reworked', 'Scrapped', 'FPY'], [[n, a, o, rw, sc, Ans(o / a, 'Good first time / in.', '4')] for n, a, o, rw, sc in ST], fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
+        yt_ = L.put(0, 'Step counts', ['Step', 'In', 'Good first time', 'Reworked', 'Scrapped', 'FPY'], [[n, a, o, rw, sc, Ans(o / a, 'Good first time / in.', '4', f=lambda r: '=C%d/B%d' % (r, r))] for n, a, o, rw, sc in ST], fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
         cap = L.put(0, 'Wall thickness, mm', ['Reading', 'mm'], [[i + 1, v] for i, v in enumerate(XV)], fmts={0: 'int', 1: '2'})
-        q = xs_.questions(2, 15, 'Answers (rework 14 $ each, scrap 120 $ each)', [('Rolled throughput yield', Ans(RTY, 'Product of the four FPYs.', '4')), ('Defects per unit (DPU)', Ans(DPU, '-LN(RTY).', '3')), ('Hidden factory cost ($)', Ans(HID, 'Rework units x 14 + scrap units x 120.', 'int')), ('Sample size: p 0.10, margin 0.03, z 1.96, population 1,500', Ans(NFP, 'ROUNDUP(z^2 x p x (1-p) / e^2) = %d, then the finite correction n / (1 + (n-1) / N).' % NINF, 'int')),
-            ('Mean (mm)', Ans(xm, 'AVERAGE.', '3')), ('Standard deviation (mm)', Ans(xs0, 'STDEV.', '3')), ('Cp (limits 9.70 to 10.30)', Ans(cp, '(USL - LSL) / (6 x sd).', '2')), ('Cpk', Ans(cpk, 'MIN(USL - mean, mean - LSL) / (3 x sd).', '2'))])
+        q = xs_.questions(2, 15, 'Answers (rework 14 $ each, scrap 120 $ each)', [('Rolled throughput yield', Ans(RTY, 'Product of the four FPYs.', '4', f=lambda r: '=PRODUCT($F$5:$F$8)')), ('Defects per unit (DPU)', Ans(DPU, '-LN(RTY).', '3', f=lambda r: '=-LN(Q5)')), ('Hidden factory cost ($)', Ans(HID, 'Rework units x 14 + scrap units x 120.', 'int', f=lambda r: '=SUM($D$5:$D$8)*14+SUM($E$5:$E$8)*120')), ('Sample size: p 0.10, margin 0.03, z 1.96, population 1,500', Ans(NFP, 'ROUNDUP(z^2 x p x (1-p) / e^2) = %d, then the finite correction n / (1 + (n-1) / N).' % NINF, 'int', f=lambda r: '=ROUNDUP(ROUNDUP(1.96^2*0.1*0.9/0.03^2,0)/(1+(ROUNDUP(1.96^2*0.1*0.9/0.03^2,0)-1)/1500),0)')),
+            ('Mean (mm)', Ans(xm, 'AVERAGE.', '3', f=lambda r: '=AVERAGE($B$12:$B$41)')), ('Standard deviation (mm)', Ans(xs0, 'STDEV.', '3', f=lambda r: '=STDEV($B$12:$B$41)')), ('Cp (limits 9.70 to 10.30)', Ans(cp, '(USL - LSL) / (6 x sd).', '2', f=lambda r: '=(Q15-Q16)/(6*Q10)')), ('Cpk', Ans(cpk, 'MIN(USL - mean, mean - LSL) / (3 x sd).', '2', f=lambda r: '=MIN(Q15-Q9,Q9-Q16)/(3*Q10)'))])
         xs_.ws.write(14, 15, 'USL, mm (given)', xs_.k.H); xs_.ws.write(14, 16, USL, xs_.k.B); xs_.ws.write(15, 15, 'LSL, mm (given)', xs_.k.H); xs_.ws.write(15, 16, LSL, xs_.k.B)
         xs_.box(17, 15, 'The Cpk looks acceptable but one reading is out. What would you check before you quote Cpk to the customer? (3 to 4 sentences)', 2, 5)
         return dict(y=yt_, c=cap, q=q)
@@ -166,10 +179,10 @@ def analyze(x):
         L = Lay(xs_)
         rr = L.put(0, 'Thickness against speed', ['Speed', 'Thickness'], [[s, t] for s, t in zip(SP, TH)], fmts={0: '1', 1: '2'})
         tb = L.put(8, 'Cycle time, min', ['Old', 'New'], [[a, b] for a, b in zip(A, B_)], fmts={0: '1', 1: '1'})
-        fx = L.put(8, 'FMEA', ['Mode', 'S', 'O', 'D', 'RPN', 'RPN after'], [[n, s, o, d, Ans(s * o * d, 'Severity x occurrence x detection.', 'int'), Ans(fs * fo * fd, 'The same product with the rescored O and D (O after, D after: %d and %d).' % (fo, fd), 'int')] for (n, s, o, d), (fs, fo, fd) in zip(FM, FA)], fmts={1: 'int', 2: 'int', 3: 'int'})
-        pr = L.put(8, 'Waste minutes', ['Waste', 'Minutes', 'Cumulative'], [[n, v, Ans(sum(w for _, w in LS[:i + 1]) / LT, 'Running total / %d.' % LT, 'pct')] for i, (n, v) in enumerate(LS)], fmts={1: 'int'})
-        mn = L.put(0, 'Mean cycle time', ['Group', 'Mean'], [['Old', Ans(st.mean(A), 'AVERAGE of the old column.', '2')], ['New', Ans(st.mean(B_), 'AVERAGE of the new column.', '2')]])
-        q = xs_.questions(2, 15, 'Answers', [('Slope (thickness per speed unit)', Ans(float(lr.slope), 'SLOPE(thickness, speed).', '4')), ('R-squared', Ans(float(lr.rvalue ** 2), 'RSQ.', '3')), ('Predicted thickness at speed 60', Ans(float(PRED), 'Intercept + slope x 60.', '3')), ('Mean old (min)', Ans(st.mean(A), 'AVERAGE.', '2')), ('Mean new (min)', Ans(st.mean(B_), 'AVERAGE.', '2')), ('Welch t-test p-value', Ans(float(tt.pvalue), 'T.TEST(new, old, 2, 3).', '4')), ('Highest RPN today (row 1 to 4)', Ans(max(range(4), key=lambda i: FM[i][1] * FM[i][2] * FM[i][3]) + 1, 'Row with the largest RPN.', 'int'))])
+        fx = L.put(8, 'FMEA', ['Mode', 'S', 'O', 'D', 'RPN', 'RPN after'], [[n, s, o, d, Ans(s * o * d, 'Severity x occurrence x detection.', 'int', f=lambda r: '=J%d*K%d*L%d' % (r, r, r)), Ans(fs * fo * fd, 'The same product with the rescored O and D (O after, D after: %d and %d).' % (fo, fd), 'int', f=(lambda fo_, fd_: lambda r: '=J%d*%d*%d' % (r, fo_, fd_))(fo, fd))] for (n, s, o, d), (fs, fo, fd) in zip(FM, FA)], fmts={1: 'int', 2: 'int', 3: 'int'})
+        pr = L.put(8, 'Waste minutes', ['Waste', 'Minutes', 'Cumulative'], [[n, v, Ans(sum(w for _, w in LS[:i + 1]) / LT, 'Running total / %d.' % LT, 'pct', f=lambda r: '=SUM($J$25:J%d)/SUM($J$25:$J$29)' % r)] for i, (n, v) in enumerate(LS)], fmts={1: 'int'})
+        mn = L.put(0, 'Mean cycle time', ['Group', 'Mean'], [['Old', Ans(st.mean(A), 'AVERAGE of the old column.', '2', f=lambda r: '=AVERAGE($I$5:$I$14)')], ['New', Ans(st.mean(B_), 'AVERAGE of the new column.', '2', f=lambda r: '=AVERAGE($J$5:$J$14)')]])
+        q = xs_.questions(2, 15, 'Answers', [('Slope (thickness per speed unit)', Ans(float(lr.slope), 'SLOPE(thickness, speed).', '4', f=lambda r: '=SLOPE($B$5:$B$18,$A$5:$A$18)')), ('R-squared', Ans(float(lr.rvalue ** 2), 'RSQ.', '3', f=lambda r: '=RSQ($B$5:$B$18,$A$5:$A$18)')), ('Predicted thickness at speed 60', Ans(float(PRED), 'Intercept + slope x 60.', '3', f=lambda r: '=INTERCEPT($B$5:$B$18,$A$5:$A$18)+Q5*60')), ('Mean old (min)', Ans(st.mean(A), 'AVERAGE.', '2', f=lambda r: '=AVERAGE($I$5:$I$14)')), ('Mean new (min)', Ans(st.mean(B_), 'AVERAGE.', '2', f=lambda r: '=AVERAGE($J$5:$J$14)')), ('Welch t-test p-value', Ans(float(tt.pvalue), 'T.TEST(new, old, 2, 3).', '4', f=lambda r: '=T.TEST($J$5:$J$14,$I$5:$I$14,2,3)')), ('Highest RPN today (row 1 to 4)', Ans(max(range(4), key=lambda i: FM[i][1] * FM[i][2] * FM[i][3]) + 1, 'Row with the largest RPN.', 'int', f=lambda r: '=MATCH(MAX($M$18:$M$21),$M$18:$M$21,0)'))])
         xs_.box(11, 15, 'The new profile is faster and p is small. Which assumption would you check before you tell the plant, and what do you do about the FMEA row with the highest severity? (3 to 4 sentences)', 2, 5)
         return dict(rr=rr, tb=tb, fx=fx, pr=pr, q=q, mn=mn)
     ex.widths = WID
@@ -184,7 +197,7 @@ def analyze(x):
 def improve(x):
     import ybd6 as D
     k = kit_of(x, 'Black improve'); f, h, l, p = (k.ws(n) for n in ('Factorial', 'Fraction', 'Flow', 'Plan'))
-    k.col_chart(f, 'A15', 'Main effect of each factor on the response', 'Factorial', '$J$3:$J$5', '$K$3:$K$5', name='Effect', yt='Effect', size=(520, 290), yfmt='0.00')
+    k.col_chart(f, 'A15', 'Effect of each term on the response', 'Factorial', '$J$3:$J$9', '$K$3:$K$9', name='Effect', yt='Effect', size=(520, 290), yfmt='0.00')
     k.col_chart(h, 'A15', 'Effects from the half fraction', 'Fraction', '$H$3:$K$3', '$H$4:$K$4', name='Effect', yt='Effect', size=(520, 290), yfmt='0.00')
     k.col_chart(l, 'D3', 'Availability, performance, quality and OEE', 'Flow', '$A$14:$A$17', '$B$14:$B$17', name='Share', yt='Share', size=(500, 290), yfmt='0%', ymin=0, ymax=1)
     n = len(D.OPTS); k.col_chart(p, 'H3', 'Weighted score by option', 'Plan', '$A$5:$A$%d' % (4 + n), '$F$5:$F$%d' % (4 + n), name='Score', yt='Score', size=(500, 290), yfmt='0.0', ymin=0)
@@ -197,11 +210,11 @@ def improve(x):
     def ex(xs_):
         L = Lay(xs_)
         d = L.put(0, '2^3 design, one run each', ['Run', 'A', 'B', 'C', 'Response'], [[i + 1, a, b, c_, y] for i, ((a, b, c_), y) in enumerate(zip(RN, Y))], fmts={0: 'int', 1: 'int', 2: 'int', 3: 'int', 4: '1'})
-        e = L.put(0, 'Effects', ['Factor', 'Effect'], [['A', Ans(EA, 'SUMPRODUCT(A column, response) / 4.', '2')], ['B', Ans(EB, 'SUMPRODUCT(B column, response) / 4.', '2')], ['C', Ans(EC, 'SUMPRODUCT(C column, response) / 4.', '2')]])
+        e = L.put(0, 'Effects', ['Factor', 'Effect'], [['A', Ans(EA, 'SUMPRODUCT(A column, response) / 4.', '2', f=lambda r: '=SUMPRODUCT($B$5:$B$12,$E$5:$E$12)/4')], ['B', Ans(EB, 'SUMPRODUCT(B column, response) / 4.', '2', f=lambda r: '=SUMPRODUCT($C$5:$C$12,$E$5:$E$12)/4')], ['C', Ans(EC, 'SUMPRODUCT(C column, response) / 4.', '2', f=lambda r: '=SUMPRODUCT($D$5:$D$12,$E$5:$E$12)/4')]])
         o = L.put(8, 'OEE inputs (one shift)', ['Item', 'Value'], [['Planned minutes', PL], ['Downtime minutes', DW], ['Ideal units per minute', 1.2], ['Units made', TOT], ['Good units', GD]], fmts={0: 'int', 1: 'int', 2: '1', 3: 'int'})
-        oe = L.put(8, 'OEE', ['Measure', 'Value'], [['Availability', Ans(AVA, '(Planned - downtime) / planned.', 'pct')], ['Performance', Ans(PF, 'Units made / (run time x ideal rate).', 'pct')], ['Quality', Ans(QU, 'Good / made.', 'pct')], ['OEE', Ans(OEE, 'Product of the three.', 'pct')]])
-        sc = L.put(8, 'Options (weights 0.5, 0.3, 0.2)', ['Option', 'Effect', 'Cost', 'Risk', 'Score'], [[n, *s_, Ans(w, 'SUMPRODUCT of the weights and the three scores.', '2')] for (n, s_), w in zip(OP, WS)], fmts={1: 'int', 2: 'int', 3: 'int'})
-        q = xs_.questions(2, 15, 'Answers', [('Takt (s): 450 min available, 360 demand', Ans(TAKT, 'Available seconds / demand.', '1')), ('Payback (months): cost 96,000, saving 38,000 a year', Ans(PAYB, 'Cost / annual saving x 12.', '1')), ('NPV at 10%, 4 years ($)', Ans(NPV4, '-cost + the four savings discounted at 10%.', 'int')), ('Best option (row 1 to 3)', Ans(WS.index(max(WS)) + 1, 'Row of the largest score.', 'int'))])
+        oe = L.put(8, 'OEE', ['Measure', 'Value'], [['Availability', Ans(AVA, '(Planned - downtime) / planned.', 'pct', f=lambda r: '=(J5-J6)/J5')], ['Performance', Ans(PF, 'Units made / (run time x ideal rate).', 'pct', f=lambda r: '=J8/((J5-J6)*J7)')], ['Quality', Ans(QU, 'Good / made.', 'pct', f=lambda r: '=J9/J8')], ['OEE', Ans(OEE, 'Product of the three.', 'pct', f=lambda r: '=J13*J14*J15')]])
+        sc = L.put(8, 'Options (weights 0.5, 0.3, 0.2)', ['Option', 'Effect', 'Cost', 'Risk', 'Score'], [[n, *s_, Ans(w, 'SUMPRODUCT of the weights and the three scores.', '2', f=lambda r: '=J%d*0.5+K%d*0.3+L%d*0.2' % (r, r, r))] for (n, s_), w in zip(OP, WS)], fmts={1: 'int', 2: 'int', 3: 'int'})
+        q = xs_.questions(2, 15, 'Answers', [('Takt (s): 450 min available, 360 demand', Ans(TAKT, 'Available seconds / demand.', '1', f=lambda r: '=450*60/360')), ('Payback (months): cost 96,000, saving 38,000 a year', Ans(PAYB, 'Cost / annual saving x 12.', '1', f=lambda r: '=96000/38000*12')), ('NPV at 10%, 4 years ($)', Ans(NPV4, '-cost + the four savings discounted at 10%.', 'int', f=lambda r: '=-96000+PV(0.1,4,-38000)')), ('Best option (row 1 to 3)', Ans(WS.index(max(WS)) + 1, 'Row of the largest score.', 'int', f=lambda r: '=MATCH(MAX($M$20:$M$22),$M$20:$M$22,0)'))])
         xs_.box(9, 15, 'Factor B has the largest effect and the design has no replicates. How sure can you be, and what would you run next? (3 to 4 sentences)', 2, 5)
         return dict(e=e, oe=oe, sc=sc, q=q)
     ex.widths = WID
@@ -227,11 +240,11 @@ def control(x):
     AUD = [95, 94, 92, 90, 89, 86, 84]; MO = list(range(1, 8)); sl = float(np.polyfit(MO, AUD, 1)[0])
     def ex(xs_):
         L = Lay(xs_)
-        xb = L.put(0, 'Seal strength, N', ['Subgroup', 'x1', 'x2', 'x3', 'x4', 'x5', 'Mean'], [[i + 1, *[float(v) for v in SG[i]], Ans(float(XB[i]), 'AVERAGE of the five.', '2')] for i in range(18)], fmts={1: '1', 2: '1', 3: '1', 4: '1', 5: '1'})
-        rg_ = L.put(8, 'Ranges', ['Subgroup', 'Range'], [[i + 1, Ans(float(RG[i]), 'MAX - MIN of the five.', '2')] for i in range(18)], fmts={0: 'int'})
+        xb = L.put(0, 'Seal strength, N', ['Subgroup', 'x1', 'x2', 'x3', 'x4', 'x5', 'Mean'], [[i + 1, *[float(v) for v in SG[i]], Ans(float(XB[i]), 'AVERAGE of the five.', '2', f=lambda r: '=AVERAGE(B%d:F%d)' % (r, r))] for i in range(18)], fmts={1: '1', 2: '1', 3: '1', 4: '1', 5: '1'})
+        rg_ = L.put(8, 'Ranges', ['Subgroup', 'Range'], [[i + 1, Ans(float(RG[i]), 'MAX - MIN of the five.', '2', f=lambda r: '=MAX(B%d:F%d)-MIN(B%d:F%d)' % (r, r, r, r))] for i in range(18)], fmts={0: 'int'})
 
-        qs = xs_.questions(2, 15, 'Answers (limits from the first 12 subgroups)', [('Grand average (N)', Ans(GM, 'AVERAGE of the first 12 means.', '3')), ('R-bar', Ans(RB, 'AVERAGE of the first 12 ranges.', '3')), ('UCL X-bar', Ans(UX, 'Grand average + 0.577 x R-bar.', '3')), ('LCL X-bar', Ans(LX, 'Grand average - 0.577 x R-bar.', '3')), ('UCL R', Ans(UR, '2.114 x R-bar.', '3')), ('Subgroups outside the X-bar limits', Ans(OUTN, 'Count the means beyond either limit.', 'int')),
-            ('MTBF (h): 200 operating h, 5 failures', Ans(OPH / FAIL, 'Operating hours / failures.', '1')), ('MTTR (h): 70 repair h', Ans(REP / FAIL, 'Repair hours / failures.', '1')), ('Availability', Ans((OPH / FAIL) / (OPH / FAIL + REP / FAIL), 'MTBF / (MTBF + MTTR).', 'pct')), ('Audit slope (points a month)', Ans(sl, 'SLOPE(score, month) for the 7 audits: 95, 94, 92, 90, 89, 86, 84.', '2'))])
+        qs = xs_.questions(2, 15, 'Answers (limits from the first 12 subgroups)', [('Grand average (N)', Ans(GM, 'AVERAGE of the first 12 means.', '3', f=lambda r: '=AVERAGE($G$5:$G$16)')), ('R-bar', Ans(RB, 'AVERAGE of the first 12 ranges.', '3', f=lambda r: '=AVERAGE($J$5:$J$16)')), ('UCL X-bar', Ans(UX, 'Grand average + 0.577 x R-bar.', '3', f=lambda r: '=Q5+0.577*Q6')), ('LCL X-bar', Ans(LX, 'Grand average - 0.577 x R-bar.', '3', f=lambda r: '=Q5-0.577*Q6')), ('UCL R', Ans(UR, '2.114 x R-bar.', '3', f=lambda r: '=2.114*Q6')), ('Subgroups outside the X-bar limits', Ans(OUTN, 'Count the means beyond either limit.', 'int', f=lambda r: '=COUNTIF($G$5:$G$22,">"&Q7)+COUNTIF($G$5:$G$22,"<"&Q8)')),
+            ('MTBF (h): 200 operating h, 5 failures', Ans(OPH / FAIL, 'Operating hours / failures.', '1', f=lambda r: '=200/5')), ('MTTR (h): 70 repair h', Ans(REP / FAIL, 'Repair hours / failures.', '1', f=lambda r: '=70/5')), ('Availability', Ans((OPH / FAIL) / (OPH / FAIL + REP / FAIL), 'MTBF / (MTBF + MTTR).', 'pct', f=lambda r: '=Q11/(Q11+Q12)')), ('Audit slope (points a month)', Ans(sl, 'SLOPE(score, month) for the 7 audits: 95, 94, 92, 90, 89, 86, 84.', '2', f=lambda r: '=SLOPE({95,94,92,90,89,86,84},{1,2,3,4,5,6,7})'))])
         xs_.box(14, 15, 'The last six subgroups run high and some are outside the limits. What do you do on the line, and what do you not do? (3 to 4 sentences)', 2, 5)
         return dict(xb=xb, rg=rg_, q=qs)
     ex.widths = WID
@@ -254,12 +267,12 @@ def design(x):
     def ex(xs_):
         L = Lay(xs_)
         qf = L.put(0, 'House of quality', ['Need', 'Weight'] + FE, [[n, w, *RL[i]] for i, (n, w) in enumerate(NE)], fmts={1: 'int', 2: 'int', 3: 'int', 4: 'int'})
-        sc = L.put(0, 'Technical score', ['Feature', 'Score'], [[f, Ans(s, 'SUMPRODUCT of the need weights and the relationship scores in that column.', 'int')] for f, s in zip(FE, SCR)])
+        sc = L.put(0, 'Technical score', ['Feature', 'Score'], [[f, Ans(s, 'SUMPRODUCT of the need weights and the relationship scores in that column.', 'int', f=lambda r: '=SUMPRODUCT($B$5:$B$7,%s$5:%s$7)' % (chr(ord('C') + r - 11), chr(ord('C') + r - 11)))] for f, s in zip(FE, SCR)])
         rl = L.put(8, 'Part reliability', ['Part', 'Reliability'], [[n, v] for n, v in PT], fmts={1: '4'})
-        sy = L.put(8, 'System', ['Case', 'Reliability'], [['Series', Ans(SYS, 'Product of the three.', '4')], ['Valve doubled', Ans(SYS2, 'Series product with the valve replaced by 1 - (1 - 0.9970)^2.', '4')]])
+        sy = L.put(8, 'System', ['Case', 'Reliability'], [['Series', Ans(SYS, 'Product of the three.', '4', f=lambda r: '=PRODUCT($J$5:$J$7)')], ['Valve doubled', Ans(SYS2, 'Series product with the valve replaced by 1 - (1 - 0.9970)^2.', '4', f=lambda r: '=J11/$J$7*(1-(1-$J$7)^2)')]])
         tl = L.put(8, 'Stack-up, mm', ['Part', 'Nominal', 'Tolerance'], [[n, nm, tl_] for n, nm, tl_ in TP], fmts={1: '2', 2: '2'})
-        tr = L.put(8, 'Tolerance result', ['Method', 'mm'], [['Worst case', Ans(WC, 'Sum of the tolerances.', '2')], ['RSS', Ans(RSS, 'SQRT(sum of squared tolerances).', '2')], ['Specification', SPEC]], fmts={1: '2'})
-        q = xs_.questions(2, 15, 'Answers', [('Feature with the highest technical score', Ans(SCR.index(max(SCR)) + 1, 'Column number (1 to 3) of the largest score.', 'int')), ('Loss constant k ($/mm^2): 120 $ at 0.30 mm', Ans(KK, '120 / 0.30^2.', '1')), ('Loss at a 0.2 mm deviation ($)', Ans(LOSS, 'k x 0.2^2.', '2'))])
+        tr = L.put(8, 'Tolerance result', ['Method', 'mm'], [['Worst case', Ans(WC, 'Sum of the tolerances.', '2', f=lambda r: '=SUM($K$16:$K$19)')], ['RSS', Ans(RSS, 'SQRT(sum of squared tolerances).', '2', f=lambda r: '=SQRT(SUMSQ($K$16:$K$19))')], ['Specification', SPEC]], fmts={1: '2'})
+        q = xs_.questions(2, 15, 'Answers', [('Feature with the highest technical score', Ans(SCR.index(max(SCR)) + 1, 'Column number (1 to 3) of the largest score.', 'int', f=lambda r: '=MATCH(MAX($B$11:$B$13),$B$11:$B$13,0)')), ('Loss constant k ($/mm^2): 120 $ at 0.30 mm', Ans(KK, '120 / 0.30^2.', '1', f=lambda r: '=120/0.3^2')), ('Loss at a 0.2 mm deviation ($)', Ans(LOSS, 'k x 0.2^2.', '2', f=lambda r: '=Q6*0.2^2'))])
         xs_.box(7, 15, 'Worst case exceeds the specification but RSS does not. When is RSS a fair basis for the design, and what would you ask the supplier for? (3 to 4 sentences)', 2, 5)
         return dict(sc=sc, sy=sy, tr=tr, q=q)
     ex.widths = WID

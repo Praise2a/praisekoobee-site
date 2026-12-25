@@ -5,26 +5,29 @@ import ygd_ex45
 from xlkit import Kit
 CREDIT = 'Six Sigma Sensei, Praise Koobee. Simulated data.'
 def _fmt(wb):
-    f = dict(H=wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}), T=wb.add_format({'bold': True, 'font_size': 16}), B=wb.add_format({'border': 1}), IN=wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}), N2=wb.add_format({'border': 1, 'num_format': '0.00'}), N4=wb.add_format({'border': 1, 'num_format': '0.0000'}), W=wb.add_format({'text_wrap': True, 'valign': 'top'}))
+    f = dict(H=wb.add_format({'bold': True, 'bg_color': '#EAE2D6', 'border': 1, 'text_wrap': True, 'valign': 'top'}), T=wb.add_format({'bold': True, 'font_size': 16}), B=wb.add_format({'border': 1}), IN=wb.add_format({'border': 1, 'bg_color': '#FFF4CC'}), N2=wb.add_format({'border': 1, 'num_format': '0.00'}), N4=wb.add_format({'border': 1, 'num_format': '0.0000'}), W=wb.add_format({'text_wrap': True, 'valign': 'top'}), G=wb.add_format({'border': 1, 'bg_color': '#F3EFE7'}))
     return f
 def _pg(ws): ws.set_paper(9); ws.fit_to_pages(1, 1); ws.hide_gridlines(2); ws.set_footer('&L' + CREDIT + '&R&A')
 def write_improve(outdir):
-    kit = Kit(outdir, 'green-improve-workbook.xlsx', 'Green Belt Improve workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-improve-workbook.xlsx', 'Green Belt Improve workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W, G = (f[k] for k in 'H T B IN N2 N4 W G'.split())
     wb.set_properties({'title': 'Green Belt Improve workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Improve workbook (simulated data)', T)
     for i, t in enumerate(['Experiment: 2 x 2 x 2 design, two replicates; effects by formula.', 'Pilot: weekly yield before and after on a pilot and a control line; difference of differences and payback.', 'Changeover: element sort and stage-by-stage time.', 'Kanban and RPN: card count and risk priority numbers.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
     e = wb.add_worksheet('Experiment'); _pg(e); e.set_column('A:H', 11); e.write('A1', 'Scrap % by run', T); e.write_row('A3', ['Run', 'Speed', 'Pressure', 'Temp', 'Rep 1', 'Rep 2', 'Mean'], H)
     for i, r in enumerate(D4.RUNS):
         e.write(3 + i, 0, i + 1, B)
-        for j in range(3): e.write(3 + i, 1 + j, r[j], B)
+        for j in range(3): e.write(3 + i, 1 + j, r[j], G)
         e.write(3 + i, 4, float(D4.Y[i, 0]), IN); e.write(3 + i, 5, float(D4.Y[i, 1]), IN); e.write_formula(3 + i, 6, '=AVERAGE(E%d:F%d)' % (4 + i, 4 + i), N2, float(D4.ym[i]))
     e.set_column('J:J', 28); e.write('J3', 'Effect', H); e.write('K3', 'Value', H); e.write('L3', 'p-value', H)
     expr = {'Line speed (A)': 'B', 'Air-knife pressure (B)': 'C', 'Bath temperature (C)': 'D'}
     for k, (name, v) in enumerate(D4.EFFS.items()):
         parts = {'Line speed (A)': ['B'], 'Air-knife pressure (B)': ['C'], 'Bath temperature (C)': ['D'], 'A x B': ['B', 'C'], 'A x C': ['B', 'D'], 'B x C': ['C', 'D'], 'A x B x C': ['B', 'C', 'D']}[name]
         f_ = '=2*SUMPRODUCT(G4:G11,' + ','.join('%s4:%s11' % (c, c) for c in parts) + ')/8'
-        e.write(3 + k, 9, name, H); e.write_formula(3 + k, 10, f_, N2, v); e.write(3 + k, 11, D4.PV[name], N4)
-    e.write('J12', 'Std error of an effect', H); e.write('K12', D4.SE_EFF, N2)
+        e.write(3 + k, 9, name, H); e.write_formula(3 + k, 10, f_, N2, v); e.write_formula(3 + k, 11, '=T.DIST.2T(ABS(K%d)/$K$12,$K$14)' % (4 + k), N4, D4.PV[name])
+    e.write('J11', 'Error mean square (pure error)', H); e.write_formula('K11', '=SUMPRODUCT((E4:E11-F4:F11)^2)/2/K14', N4, D4.MSE)
+    e.write('J12', 'Std error of an effect', H); e.write_formula('K12', '=SQRT(4*K11/COUNT(E4:F11))', N2, D4.SE_EFF)
+    e.write('J13', 'Margin of error (95%)', H); e.write_formula('K13', '=T.INV.2T(0.05,K14)*K12', N2, float(D4.TC * D4.SE_EFF))
+    e.write('J14', 'Error degrees of freedom', H); e.write_formula('K14', '=COUNT(G4:G11)', B, 8)
     p = wb.add_worksheet('Pilot'); _pg(p); p.set_column('A:E', 16); p.write('A1', 'Weekly yield, percent', T); p.write_row('A3', ['Week', 'Pilot before', 'Pilot after', 'Control before', 'Control after'], H)
     for i in range(6): p.write(3 + i, 0, i + 1, B); p.write(3 + i, 1, float(D4.PB[i]), IN); p.write(3 + i, 2, float(D4.PA[i]), IN); p.write(3 + i, 3, float(D4.CBb[i]), IN); p.write(3 + i, 4, float(D4.CAa[i]), IN)
     p.write('A11', 'Averages', H)
@@ -42,7 +45,7 @@ def write_improve(outdir):
     for i, (n, s_, o, d) in enumerate(D4.MP): k.write(9 + i, 0, n, B); k.write(9 + i, 1, s_, IN); k.write(9 + i, 2, o, IN); k.write(9 + i, 3, d, IN); k.write_formula(9 + i, 4, '=B%d*C%d*D%d' % (10 + i, 10 + i, 10 + i), B, s_ * o * d); k.write_formula(9 + i, 5, '=B%d*1*2' % (10 + i), B, s_ * 2)
     ygd_ex45.add_improve(kit); kit.close()
 def write_control(outdir):
-    kit = Kit(outdir, 'green-control-workbook.xlsx', 'Green Belt Control workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-control-workbook.xlsx', 'Green Belt Control workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W, G = (f[k] for k in 'H T B IN N2 N4 W G'.split())
     wb.set_properties({'title': 'Green Belt Control workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Control workbook (simulated data)', T)
     for i, t in enumerate(['X-bar and R: 25 subgroups of 5; limits from the first 20.', 'p and c charts: per-point limits.', 'Individuals chart: 22 weeks of yield with moving ranges.', 'OEE: one shift on Line 3, plus a halved-breakdown scenario.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)
@@ -59,7 +62,7 @@ def write_control(outdir):
         q.write(3 + i, 0, i + 1, B); q.write(3 + i, 1, D5.NP[i], IN); q.write(3 + i, 2, D5.PD[i], IN); q.write_formula(3 + i, 3, '=C%d/B%d' % (4 + i, 4 + i), N4, D5.PP[i]); q.write_formula(3 + i, 4, '=$K$3+3*SQRT($K$3*(1-$K$3)/B%d)' % (4 + i), N4, D5.PU[i]); q.write_formula(3 + i, 5, '=MAX(0,$K$3-3*SQRT($K$3*(1-$K$3)/B%d))' % (4 + i), N4, D5.PL[i])
     q.write('J3', 'p-bar', H); q.write_formula('K3', '=SUM(C4:C23)/SUM(B4:B23)', N4, D5.PBAR); q.set_column('J:J', 18)
     q.write_row('J6', ['Coil', 'Defects'], H)
-    for i, v in enumerate(D5.CC): q.write(6 + i, 9, i + 1, B); q.write(6 + i, 10, v, IN)
+    for i, v in enumerate(D5.CC): q.write(6 + i, 9, i + 1, G); q.write(6 + i, 10, v, IN)
     q.write('M6', 'c-bar', H); q.write_formula('N6', '=AVERAGE(K7:K26)', N2, D5.CBAR); q.write('M7', 'UCL', H); q.write_formula('N7', '=N6+3*SQRT(N6)', N2, float(D5.CU)); q.write('M8', 'LCL', H); q.write_formula('N8', '=MAX(0,N6-3*SQRT(N6))', N2, float(D5.CL)); q.set_column('M:M', 8)
     i_ = wb.add_worksheet('Individuals'); _pg(i_); i_.set_column('A:D', 12); i_.write('A1', 'Weekly yield after the improvement', T); i_.write_row('A3', ['Week', 'Yield %', 'Moving range'], H)
     for w, v in enumerate(D5.WK):
@@ -75,7 +78,7 @@ def write_control(outdir):
 
 def write_overview(outdir):
     import ygd6 as D6
-    kit = Kit(outdir, 'green-overview-workbook.xlsx', 'Green Belt Overview workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W = (f[k] for k in 'H T B IN N2 N4 W'.split())
+    kit = Kit(outdir, 'green-overview-workbook.xlsx', 'Green Belt Overview workbook (simulated data)'); wb = kit.wb; f = _fmt(wb); H, T, B, IN, N2, N4, W, G = (f[k] for k in 'H T B IN N2 N4 W G'.split())
     wb.set_properties({'title': 'Green Belt Overview workbook (simulated data)', 'author': 'Praise Koobee'})
     s = wb.add_worksheet('Steps'); _pg(s); s.set_column('B:B', 100); s.write('A1', 'Green Overview workbook (simulated data)', T)
     for i, t in enumerate(['Sigma: DPMO to sigma level, with and without the 1.5 shift; cost of quality split.', 'Flow: order flow, value-added ratio, takt and Little\u2019s law.', 'Design: house-of-quality scores and tolerance stack.', 'Decisions: six-person rank totals and the weighted matrix.']): s.write(2 + i, 0, i + 1); s.write(2 + i, 1, t, W)

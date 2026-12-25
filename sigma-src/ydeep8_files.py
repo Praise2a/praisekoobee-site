@@ -65,7 +65,7 @@ def write(outdir):
     S = D.S; d = k.sheet('Defects', 'Shipment defect measures', {'A:A': 40, 'B:B': 14, 'D:D': 22})
     rows = [('Shipments', 200), ('Checks per shipment', 4), ('Defective shipments', S['defective']), ('Defects', S['defects'])]
     for i, (n, v) in enumerate(rows): d.write(2 + i, 0, n, H); d.write(2 + i, 1, v, IN)
-    meas = [('Percent defective', '=100*B5/B3', S['pct']), ('First-pass yield %', '=100-B7', S['fpy']), ('DPU', '=B6/B3', S['dpu']), ('DPMO', '=B6/(B3*B4)*1000000', S['dpmo'])]
+    meas = [('Percent defective', '=100*B5/B3', S['pct']), ('First-pass yield %', '=100-B8', S['fpy']), ('DPU', '=B6/B3', S['dpu']), ('DPMO', '=B6/(B3*B4)*1000000', S['dpmo'])]
     for i, (n, f, v) in enumerate(meas): d.write(7 + i, 0, n, H); d.write_formula(7 + i, 1, f, N2, v)
     d.write('D3', 'Chart data', H); d.write('E3', 'Share, %', H); d.write('D4', 'Good first time', B); d.write_formula('E4', '=B9', N2, S['fpy']); d.write('D5', 'Defective', B); d.write_formula('E5', '=B8', N2, S['pct'])
     k.col_chart(d, 'D8', 'Shipments good first time and defective, %', 'Defects', '$D$4:$D$5', '$E$4:$E$5', name='%', yt='Percent', size=(420, 280), ymin=0, ymax=100)
