@@ -228,3 +228,11 @@ p.km-q span{display:block;font-family:var(--body);font-size:.62rem;letter-spacin
 .km-tile-f input{min-height:36px;padding:4px 8px;font:inherit;color:var(--paper);background:transparent;border:1px solid var(--line);border-radius:4px;width:90px}
 @media (max-width:560px){.km-dctl{flex-direction:column;align-items:stretch}.km-amber input{width:100%}.km-reset{width:100%}}
 .km-tile-f label{display:inline-flex;align-items:center;gap:8px}
+/* phone safety: long words and numbers wrap instead of pushing the page sideways */
+#km-app{overflow-wrap:break-word}
+#km-app .km-formula,#km-app .km-refs a,#km-app .km-small{overflow-wrap:anywhere}
+@media (max-width:700px){
+ .km-tablewrap:has(.km-cmp)::before{content:"Swipe sideways to see every column";display:block;font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+ .km-cmp{min-width:560px}
+ .km-heat th,.km-heat td{padding:6px 8px;font-size:.8rem}
+}
