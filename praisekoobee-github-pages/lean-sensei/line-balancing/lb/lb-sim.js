@@ -80,11 +80,11 @@
       /* 3. board */
       var board = h('section', { class: 'lb-box', 'aria-labelledby': uid + '-h3' });
       board.appendChild(h('h4', { id: uid + '-h3' }, 'Stations and assignment'));
-      board.appendChild(h('p', { class: 'lb-sub' }, 'Drag a task to a station, or select a task (click or press Enter) and use the "Move to" control below. The second route works with a keyboard and on touch screens.'));
+      board.appendChild(h('p', { class: 'lb-sub' }, 'Drag a task to a station, or select a task (click or press Enter) and then click a station, or use the "Move to" control below. Clicking works on touch screens, and "Move to" works with a keyboard.'));
       var cols = h('div', { class: 'lb-board' });
       function zone(label, stn, tasks, load) {
         var stt = stn ? V.status(load, st.cycle) : null;
-        var z = h('div', { class: 'lb-zone' + (stn ? ' st-' + stt.key : ' tray'), 'data-stn': stn, role: 'group', 'aria-label': stn ? 'Station ' + stn + ', load ' + r2(load) + ' ' + unit + ', ' + stt.label : 'Unassigned tasks' });
+        var z = h('div', { class: 'lb-zone' + (stn ? ' st-' + stt.key : ' tray') + (st.sel ? ' pickable' : ''), 'data-stn': stn, role: 'group', 'aria-label': stn ? 'Station ' + stn + ', load ' + r2(load) + ' ' + unit + ', ' + stt.label : 'Unassigned tasks' });
         z.appendChild(h('div', { class: 'lb-zh' }, '<b>' + label + '</b>' + (stn ? '<span class="lb-st" style="color:' + stt.color + '">' + stt.icon + ' ' + r2(load) + (st.cycle ? ' / ' + st.cycle : '') + '</span>' : '<span class="lb-st">' + tasks.length + ' left</span>')));
         var bar = stn && st.cycle > 0 ? '<div class="lb-mini" aria-hidden="true"><i style="width:' + Math.min(100, load / st.cycle * 100) + '%;background:' + stt.color + '"></i></div>' : '';
         if (bar) z.appendChild(h('div', null, bar));
@@ -125,9 +125,9 @@
       var mbox = h('section', { class: 'lb-box', 'aria-labelledby': uid + '-h5' });
       mbox.appendChild(h('h4', { id: uid + '-h5' }, 'Results' + (complete ? '' : ' (partial: ' + (st.tasks.length - assigned) + ' task(s) not yet assigned)')));
       var used = 0; for (var u = 0; u < st.stations; u++) if (m.loads[u] > 0) used++;
-      var effRow = m.maxLoad > 0 ? [['Line efficiency at the line cycle (largest load)', r2(m.efficiency) + '%'], ['Balance delay', r2(m.balanceDelay) + '%'], ['Efficiency measured against the target cycle', isFinite(m.efficiencyAtTarget) ? r2(m.efficiencyAtTarget) + '%' : 'n/a'], ['Total idle time per unit (at the line cycle)', r2(m.totalIdle) + ' ' + unit], ['Smoothness index', r2(m.smoothness) + ' ' + unit]] : [['Line efficiency', 'Assign tasks to see this'], ['Balance delay', '–'], ['Total idle', '–']];
-      var perPeriod = m.maxLoad > 0 ? st.avail / m.maxLoad : NaN, need = st.demand;
-      var rows2 = [['Total work content', r2(m.totalWork) + ' ' + unit], ['Theoretical minimum stations (Nmin)', isFinite(m.nMin) ? m.nMin : 'n/a'], ['Stations in this layout', st.stations + (used !== st.stations ? ' (' + used + ' with work)' : '')], ['Bottleneck', m.bottleneckStations.length ? 'Station ' + m.bottleneckStations.join(', ') + ' at ' + r2(m.maxLoad) + ' ' + unit : 'none yet']].concat(effRow).concat([['Theoretical output in the available time', isFinite(perPeriod) ? r2(perPeriod) + ' units (a ceiling, not a forecast)' : 'n/a'], ['Demand', st.demand + ' units' + (isFinite(perPeriod) ? (perPeriod >= need - 1e-9 ? ': the layout can meet it in theory.' : ': short by ' + r2(need - perPeriod) + ' units at this layout.') : '')]]);
+      var effRow = m.maxLoad > 0 && complete ? [['Line efficiency at the line cycle (largest load)', r2(m.efficiency) + '%'], ['Balance delay', r2(m.balanceDelay) + '%'], ['Efficiency measured against the target cycle', isFinite(m.efficiencyAtTarget) ? r2(m.efficiencyAtTarget) + '%' : 'n/a'], ['Total idle time per unit (at the line cycle)', r2(m.totalIdle) + ' ' + unit], ['Smoothness index', r2(m.smoothness) + ' ' + unit]] : [['Line efficiency', m.maxLoad > 0 ? 'Place every task to see this (' + (st.tasks.length - assigned) + ' still unassigned)' : 'Assign tasks to see this'], ['Balance delay', '–'], ['Total idle', '–']];
+      var perPeriod = m.maxLoad > 0 && complete ? st.avail / m.maxLoad : NaN, need = st.demand;
+      var rows2 = [['Total work content', r2(m.totalWork) + ' ' + unit], ['Theoretical minimum stations (Nmin)', isFinite(m.nMin) ? m.nMin : 'n/a'], ['Stations in this layout', st.stations + (used !== st.stations ? ' (' + used + ' with work)' : '')], ['Bottleneck', m.bottleneckStations.length ? 'Station ' + m.bottleneckStations.join(', ') + ' at ' + r2(m.maxLoad) + ' ' + unit : 'none yet']].concat(effRow).concat([['Theoretical output in the available time', isFinite(perPeriod) ? r2(perPeriod) + ' units (a ceiling, not a forecast)' : (m.maxLoad > 0 ? 'n/a until every task is placed' : 'n/a')], ['Demand', st.demand + ' units' + (isFinite(perPeriod) ? (perPeriod >= need - 1e-9 ? ': the layout can meet it in theory.' : ': short by ' + r2(need - perPeriod) + ' units at this layout.') : '')]]);
       mbox.appendChild(h('div', { class: 'lb-scroll' }, '<table class="lb-table kv"><tbody>' + rows2.map(function (x) { return '<tr><th scope="row">' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>'));
       mbox.appendChild(h('div', { class: 'fig' }, V.bars(m.loads, { cycle: st.cycle > 0 ? st.cycle : 0, unit: unit, title: 'Workstation workload and target cycle time' })));
       mbox.appendChild(h('div', null, V.legend()));
@@ -157,12 +157,12 @@
       if (!S.storageOk) sbox.appendChild(h('p', { class: 'lb-sub' }, 'Saving is not available in this browser mode. Scenarios last until you leave the page.'));
       var saved = (LB.store.scenarios() || []).filter(function (x) { return x.key === st.key; });
       var rowsC = [];
-      function line(label, sc) { var mm = E.metrics(sc.tasks, sc.assign, sc.stations, sc.cycle), vv = E.validate(sc.tasks, sc.assign, sc.stations, sc.cycle); return { label: label, m: mm, ok: vv.cycleFeasible, n: sc.stations }; }
+      function line(label, sc) { var mm = E.metrics(sc.tasks, sc.assign, sc.stations, sc.cycle), vv = E.validate(sc.tasks, sc.assign, sc.stations, sc.cycle); var full = sc.tasks.length > 0 && sc.tasks.every(function (t) { return typeof sc.assign[t.id] === 'number' && sc.assign[t.id] >= 1 && sc.assign[t.id] <= sc.stations; }); return { label: label, m: mm, ok: vv.cycleFeasible, n: sc.stations, full: full }; }
       if (st.baseline) rowsC.push(line('Before', st.baseline));
       rowsC.push(line('Current', st));
       var savedCtl = [];
       saved.forEach(function (sc, i) { rowsC.push(line(sc.name, sc)); });
-      var cmp = '<table class="lb-table"><thead><tr><th>Layout</th><th>Stations</th><th>Largest load</th><th>Efficiency</th><th>Total idle</th><th>Smoothness</th><th>Feasible?</th></tr></thead><tbody>' + rowsC.map(function (x) { return '<tr><th scope="row">' + esc(x.label) + '</th><td>' + x.n + '</td><td>' + r2(x.m.maxLoad) + '</td><td>' + (x.m.maxLoad > 0 ? r2(x.m.efficiency) + '%' : '–') + '</td><td>' + (x.m.maxLoad > 0 ? r2(x.m.totalIdle) : '–') + '</td><td>' + (x.m.maxLoad > 0 ? r2(x.m.smoothness) : '–') + '</td><td>' + (x.ok ? '✓ yes' : '✕ no') + '</td></tr>'; }).join('') + '</tbody></table>';
+      var cmp = '<table class="lb-table"><thead><tr><th>Layout</th><th>Stations</th><th>Largest load</th><th>Efficiency</th><th>Total idle</th><th>Smoothness</th><th>Feasible?</th></tr></thead><tbody>' + rowsC.map(function (x) { return '<tr><th scope="row">' + esc(x.label) + '</th><td>' + x.n + '</td><td>' + r2(x.m.maxLoad) + '</td><td>' + (x.m.maxLoad > 0 && x.full ? r2(x.m.efficiency) + '%' : '–') + '</td><td>' + (x.m.maxLoad > 0 && x.full ? r2(x.m.totalIdle) : '–') + '</td><td>' + (x.m.maxLoad > 0 && x.full ? r2(x.m.smoothness) : '–') + '</td><td>' + (x.ok ? '✓ yes' : '✕ no') + '</td></tr>'; }).join('') + '</tbody></table>';
       sbox.appendChild(h('div', { class: 'lb-scroll' }, cmp));
       if (saved.length) sbox.appendChild(h('div', { class: 'lb-row' }, saved.map(function (sc) { var gi = LB.store.scenarios().indexOf(sc); return '<span class="lb-tag">' + esc(sc.name) + ' <button type="button" class="lb-link" data-load="' + gi + '">Load</button> <button type="button" class="lb-link" data-del="' + gi + '" aria-label="Delete scenario ' + esc(sc.name) + '">Delete</button></span>'; }).join(' ')));
       root.appendChild(sbox);
@@ -209,6 +209,7 @@
         z.ondragover = function (e) { e.preventDefault(); z.classList.add('over'); };
         z.ondragleave = function () { z.classList.remove('over'); };
         z.ondrop = function (e) { e.preventDefault(); z.classList.remove('over'); var id = e.dataTransfer.getData('text/plain'); if (id) move(id, +z.dataset.stn || 0); };
+        z.onclick = function (e) { if (!st.sel || e.target.closest('.lb-chip')) return; var to = +z.dataset.stn || 0, cur = st.assign[st.sel], now = typeof cur === 'number' && cur >= 1 && cur <= st.stations ? cur : 0; if (to !== now) move(st.sel, to); };
       });
       $('mvb').onclick = function () { if (st.sel) { var id = st.sel; move(id, +$('mv').value); } };
       $('clr').onclick = function () { st.assign = {}; st.label = null; st.trace = null; render(); say('All assignments cleared.'); };
