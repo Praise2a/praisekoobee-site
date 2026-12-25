@@ -282,7 +282,8 @@ body[data-ss=library] .status-label i{width:6px;height:6px;border-radius:50%;bac
 .lsx-bar{background:rgba(19,17,16,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 30px;display:flex;gap:14px 20px;flex-wrap:wrap;align-items:center}
 .ssx-bar h2{font-size:1.6rem;margin:0}
 .lsx-count{margin-left:auto;font-size:.8rem;color:var(--muted)}
-.lsx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.lsx-grid{display:grid;gap:18px;align-items:stretch}
+body .ssx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lsx-card{position:relative;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--panel);padding:22px 22px 18px;transition:border-color .18s,transform .18s;height:100%}
 .lsx-card:hover{border-color:var(--c-5a4e36,#5A4E36);transform:translateY(-2px)}
 .lsx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -331,5 +332,5 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 .lsx-method p{font-size:.88rem;color:var(--muted);margin:0}
 .ssx-notice{border-top:1px solid var(--line);padding:28px 0 64px;margin:8px 0 0;font-size:.88rem;color:var(--t3);max-width:78ch}
 @media (max-width:900px){.lsx-hero{grid-template-columns:1fr;gap:28px}.lsx-count{margin-left:0;order:3;width:100%}}
-@media (max-width:720px){.lsx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}.ssx-bar #ss-compare-toggle{margin-left:auto}}
+@media (max-width:720px){body .ssx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}.ssx-bar #ss-compare-toggle{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.lsx-card,.ssx-bar-fill{transition:none}.lsx-card:hover{transform:none}}
