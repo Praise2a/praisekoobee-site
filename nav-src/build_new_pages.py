@@ -88,7 +88,7 @@ ABOUT = """<section class="pg"><div class="wrap">
 <tbody>
 <tr><th scope="row">Enterprise operations</th><td>8 manufacturing mills across Western Canada</td></tr>
 <tr><th scope="row">Organizational reach</th><td>1,000+ employees across operations</td></tr>
-<tr><th scope="row">Portfolio management</th><td>1,200+ improvement projects</td></tr>
+<tr><th scope="row">Portfolio management</th><td>1,200+ projects</td></tr>
 <tr><th scope="row">Financial impact</th><td>$20M+ in realized savings reported by Finance</td></tr>
 <tr><th scope="row">People leadership</th><td>Built and led a team of five</td></tr>
 <tr><th scope="row">Executive engagement</th><td>Weekly portfolio performance presentations</td></tr>
