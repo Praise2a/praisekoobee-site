@@ -85,7 +85,7 @@ class Kit:
         if signals or any(v is not None for v in sigs): ch.add_series({'name': 'Fails a test', 'categories': cat, 'values': rng(c0 + nl + 1), 'values_data': [v for v in sigs] + [None], 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': '#D62828'}, 'border': {'color': '#7A0000', 'width': 0.75}}})
         for j, (nm, ref, cv, colr, dash) in enumerate(lines):
             ch.add_series({'name': '   ' + nm, 'categories': cat, 'values': rng(c0 + 1 + j), 'values_data': [cv] * (n + 1), 'line': {'color': ('#C00000' if dash == 'dash' else ('#2E8B3E' if dash == 'solid' else colr)), 'width': 1.0 if dash == 'dash' else 1.5, 'dash_type': 'solid' if dash in ('dash', 'solid') else dash}, 'marker': {'type': 'none'},
-                           'data_labels': {'series_name': True, 'value': True, 'separator': ' ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
+                           'data_labels': {'series_name': True, 'value': True, 'separator': ' = ', 'num_format': yfmt, 'custom': [{'delete': True}] * n, 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell()
         self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax, plot_right=True); ws.insert_chart(anchor, ch); return ch
     def ctrl_chart(self, ws, anchor, title, src_sheet, cat_col, val_col, r0, vals, cl_ref, ucl_ref, lcl_ref, cl=None, ucl=None, lcl=None, **kw):

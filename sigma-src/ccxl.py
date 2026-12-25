@@ -21,6 +21,12 @@ def L(i):
     while i: i, r = divmod(i - 1, 26); s = chr(65 + r) + s
     return s
 
+def CLNAME(title):
+    t = title.lower()
+    for key, nm in (('x-bar', 'X-bar'), ('r chart', 'R-bar'), ('s chart', 'S-bar'), ('individuals', 'Mean'), ('moving range', 'MR-bar'), ('np chart', 'np-bar'), ('p chart', 'p-bar'), ('c chart', 'c-bar'), ('u chart', 'u-bar'), ('ewma', 'Target'), ('short-run', 'CL')):
+        if key in t: return nm
+    return 'CL'
+
 class Book:
     def __init__(self, path):
         self.wb = wb = xlsxwriter.Workbook(path)
@@ -38,6 +44,7 @@ class Book:
         if name in ('EWMA', 'CUSUM'): note += ' No run rules are applied here: each plotted point carries the weight of the points before it, so the false alarm rates behind the rules do not hold.'
         elif name in ('p', 'np', 'u'): note += ' Tests for special causes are switched on or off in J4 to Q4 (1 = on; rules 1 to 4 on to start). The tests were built for fixed limits, so when the limits step with sample size the z column measures each point in sigma units for its own sample. That is our choice, not a published standard.'
         elif name != 'All 8 rules': note += ' Tests for special causes are switched on or off in J4 to Q4 (1 = on; rules 1 to 4 on to start); rules 5 to 8 are for the X-bar, individuals and short-run charts.'
+        if name in ('Xbar-R', 'Xbar-S', 'p', 'np', 'u', 'EWMA'): note += ' The labels at the right of each chart show the limits and centre line of the last sample, and they update when you type new data.'
         ws.write('A1', title, self.F['t']); ws.merge_range(1, 0, 1, max(ncols, 8) - 1, note, self.F['n']); ws.set_row(1, 58); return ws
     @staticmethod
     def _cache(vals): return [vals[i] if i < len(vals) and vals[i] is not None else None for i in range(CHART_ROWS[0])]
@@ -80,31 +87,51 @@ class Book:
                 xs.append((i + 1 + dx, i + 1 + dx) if PIC[0] else ("=MIN(%s,'Calc'!%s%s)" % (i + 1 + dx, lc, '+0.5' if step else ''), min(i + 1 + dx, lv + (0.5 if step else 0)))); ys.append((f, v))
         xr, xc = self._write('%s %s x' % (tab, col), xs); yr, yc = self._write('%s %s y' % (tab, col), ys)
         return xr, xc, yr, yc
-    def signal_xy(self, tab, vc, uc, lc, v, u, l, span=None):
+    def signal_xy(self, tab, vc, uc, lc, v, u, l, span=None, cl=None, side='up'):   # cl = (column letter, values); side 'up' keeps points at or above the centre line, 'dn' those below it
         xs, ys = [], []
         rng_ = range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)
-        if not PIC[0]: lc, lv = self._lastcell(tab, vc, rng_[0], rng_[-1], v)
+        if not PIC[0]: lcell, lv = self._lastcell(tab, vc, rng_[0], rng_[-1], v)
         for i in rng_:
             r = ROW0 + i; vi = v[i] if i < len(v) else None
             hit = vi is not None and ((u[i] is not None and vi > u[i]) or (l[i] is not None and vi < l[i]))
             q = lambda col: "'%s'!%s%d" % (tab, col, r)
-            fm = '=IF(AND(ISNUMBER(%s),ISNUMBER(%s),ISNUMBER(%s)),IF(OR(%s>%s,%s<%s),%s,NA()),NA())' % (q(vc), q(uc), q(lc), q(vc), q(uc), q(vc), q(lc), q(vc))
+            cli = cl[1][i] if cl and i < len(cl[1]) else None
+            hit = hit and ((side == 'up' and (cli is None or vi >= cli)) or (side == 'dn' and cli is not None and vi < cli))
+            if cl: sidec = ',ISNUMBER(%s)' % q(cl[0]); cond = '%s%s%s' % ('AND(' if True else '', 'OR(%s>%s,%s<%s),%s%s%s)' % (q(vc), q(uc), q(vc), q(lc), q(vc), '>=' if side == 'up' else '<', q(cl[0])), '')
+            else: sidec = ''; cond = 'OR(%s>%s,%s<%s)' % (q(vc), q(uc), q(vc), q(lc)) if side == 'up' else 'FALSE'
+            fm = '=IF(AND(ISNUMBER(%s),ISNUMBER(%s),ISNUMBER(%s)%s),IF(%s,%s,NA()),NA())' % (q(vc), q(uc), q(lc), sidec, cond, q(vc))
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')   # pictures only: push the unused cells off the fixed axis
-            xs.append((i + 1, i + 1) if PIC[0] else ("=MIN(%d,'Calc'!%s)" % (i + 1, lc), min(i + 1, lv))); ys.append((fm, vi if hit else '#N/A'))
+            xs.append((i + 1, i + 1) if PIC[0] else ("=MIN(%d,'Calc'!%s)" % (i + 1, lcell), min(i + 1, lv))); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s signal x' % tab, xs); yr, yc = self._write('%s signal %s' % (tab, vc), ys)
         return xr, xc, yr, yc
-    def rule_xy(self, tab, vc, rc, vals, texts, span=None):
+    def rule_xy(self, tab, vc, rc, vals, texts, span=None, cl=None, side='up'):
         xs, ys = [], []
         rng_ = range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1)
         if not PIC[0]: lc, lv = self._lastcell(tab, vc, rng_[0], rng_[-1], vals)
         for i in rng_:
             r = ROW0 + i; vi = vals[i] if i < len(vals) else None; ti = texts[i] if i < len(texts) else ''
             hit = vi is not None and ti not in ('', '1')
-            fm = '=IF(AND(ISNUMBER(\'%s\'!%s%d),LEN(\'%s\'!%s%d)>0,\'%s\'!%s%d<>"1"),\'%s\'!%s%d,NA())' % (tab, vc, r, tab, rc, r, tab, rc, r, tab, vc, r)
+            cli = cl[1][i] if cl and i < len(cl[1]) else None
+            hit = hit and ((side == 'up' and (cli is None or vi >= cli)) or (side == 'dn' and cli is not None and vi < cli))
+            if cl: sidec = ',ISNUMBER(\'%s\'!%s%d),\'%s\'!%s%d%s\'%s\'!%s%d' % (tab, cl[0], r, tab, vc, r, '>=' if side == 'up' else '<', tab, cl[0], r)
+            else: sidec = '' if side == 'up' else ',FALSE'
+            fm = '=IF(AND(ISNUMBER(\'%s\'!%s%d),LEN(\'%s\'!%s%d)>0,\'%s\'!%s%d<>"1"%s),\'%s\'!%s%d,NA())' % (tab, vc, r, tab, rc, r, tab, rc, r, sidec, tab, vc, r)
             if PIC[0]: fm = fm.replace('NA()', '-1E+9')
             xs.append((i + 1, i + 1) if PIC[0] else ("=MIN(%d,'Calc'!%s)" % (i + 1, lc), min(i + 1, lv))); ys.append((fm, vi if hit else '#N/A'))
         xr, xc = self._write('%s rule x' % tab, xs); yr, yc = self._write('%s rule %s' % (tab, rc), ys)
         return xr, xc, yr, yc
+    def end_label_text(self, tab, col, vals, label, span=None, pct=False, mag=None):
+        """The end label as a Calc cell that builds the text from the last used row of the column, e.g. 'UCL = 50.92', so the label follows the data without macros."""
+        i0, i1 = (0, CHART_ROWS[0] - 1) if span is None else span
+        used = [v for v in vals[i0:i1 + 1] if v is not None]; a = max(abs(v) for v in used) if used else 1
+        if mag: a = mag
+        d = 2 if (a >= 10 or pct) else (3 if a >= 1 else 4)
+        fx = ('0.' + '0' * d + '%') if pct else ('0.' + '0' * d)
+        rg = "'%s'!%s%d:%s%d" % (tab, col, ROW0 + i0, col, ROW0 + i1)
+        last = used[-1] if used else 0
+        cached = '%s = %s' % (label, ('%.' + str(d) + 'f%%') % (last * 100) if pct else ('%.' + str(d) + 'f') % last)
+        rr, _c = self._write('%s %s text' % (tab, col), [('=IFERROR("%s = "&TEXT(LOOKUP(9.99E+307,%s),"%s"),"%s")' % (label, rg, fx, label), cached)])
+        return "='Calc'!" + rr.split('!')[1].split(':')[0], [cached]
     def end_label(self, tab, col, vals, span=None):
         """One point at the right-hand edge, level with the last value of a limit line; its data label carries the line's name."""
         i0, i1 = (0, CHART_ROWS[0] - 1) if span is None else span
@@ -138,16 +165,27 @@ class Book:
             if style != 'main':
                 drop.append(k - 1)
                 xr, xc, yr, yc = self.end_label(tab, col, vals, span=span)
-                ch.add_series({'name': nm, 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'none'},
+                nref, ncache = (None, None) if style == 'zone' else self.end_label_text(tab, col, vals, CLNAME(title) if style == 'solid' else nm, span=span, pct='%' in yfmt, mag=max([abs(v) for _n, _c, vv, _k, _s in series if _s in ('solid', 'dash') for v in (vv if span is None else vv[span[0]:span[1] + 1]) if v is not None] or [1]))
+                ch.add_series({'name': nref or (nm + ' label'), **({'name_data': ncache} if nref else {}), 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'none'},
                                'data_labels': {'series_name': True, 'value': False, 'position': 'right', 'font': {'size': 8 if style == 'zone' else 9, 'bold': style != 'zone', 'color': colr if colr not in (GREY, '#9C9585') else '#4A463F'}}}); drop.append(k); k += 1
+        clser = next(((col, vals) for nm, col, vals, colr, style in series if style == 'solid'), None)
+        sides = ('up', 'dn') if clser else ('up',)
+        MK = {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}
+        def lbl(side):   # the number sits above a point on or over the centre line and below one under it, away from the lines
+            if not LBL: return {}
+            return {'data_labels': dict(LBL['data_labels'], position='above' if side == 'up' else 'below')}
         if signal:
             vc, uc, lc, v, u, l = signal
-            xr, xc, yr, yc = self.signal_xy(tab, vc, uc, lc, v, u, l, span=span)
-            ch.add_series({'name': 'Fails a test (number = rule)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
+            for side in sides:
+                xr, xc, yr, yc = self.signal_xy(tab, vc, uc, lc, v, u, l, span=span, cl=clser, side=side)
+                if side == 'dn': drop.append(len(ch.series))
+                ch.add_series({'name': 'Fails a test (number = rule)' if side == 'up' else 'Fails a test, below the centre line', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': MK, **lbl(side)})
         if rules:   # (rules column letter, value column letter, values, cached rule text): other rules than a point beyond a limit
-            rc, vc, vv, tx = rules; xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span)
-            if signal: drop.append(len(ch.series))   # both kinds of failing point are red squares: one legend entry
-            ch.add_series({'name': 'Fails another test (number = rule)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
+            rc, vc, vv, tx = rules
+            for side in sides:
+                xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span, cl=clser, side=side)
+                drop.append(len(ch.series)) if (signal or side == 'dn') else None   # all failing points are red squares: one legend entry
+                ch.add_series({'name': 'Fails another test (number = rule)' if side == 'up' else 'Fails another test, below the centre line', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': MK, **lbl(side)})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell(); ch.set_title({'name': title, 'name_font': {'size': 12}})
         ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, **({'max': n + 0.5} if PIC[0] else {}), 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
         ya = {'min': 0} if zero else {}
