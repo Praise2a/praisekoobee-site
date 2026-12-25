@@ -70,7 +70,10 @@ ZS = [(v - CL) / SG for v in SEQ]; FL8 = C.nelson_flags(SEQ, ZS)
 SPANS = [(0, 44, 'Stretch 1: samples 1 to 45. Baseline, then events A and B'), (45, 74, 'Stretch 2: samples 46 to 75. Events C, D and E'), (75, 104, 'Stretch 3: samples 76 to 105. Events F and G'), (105, NS - 1, 'Stretch 4: samples 106 to %d. Event H' % NS)]
 def stretch(i0, i1, title):
     ys = SEQ[i0:i1 + 1]; fl = {i - i0: ','.join(str(k) for k in FL8[i]) for i in range(i0, i1 + 1) if FL8[i]}
-    return cc_svg(title, ys, CL, CL + 3 * SG, CL - 3 * SG, 'Furnace outlet temperature, one reading a shift. Centre line and sigma come from the first 30 readings only. Coloured labels give the rule numbers a point breaks.', 'Temperature (C)', flags=list(fl.keys()), labels=fl, zones=True, xlabel='Sample', x_start=i0 + 1)
+    lab = {}
+    for j in sorted(fl):   # label the first point of each run with the same rule numbers, so the labels do not pile up
+        if j - 1 not in fl or fl[j - 1] != fl[j]: lab[j] = fl[j]
+    return cc_svg(title, ys, CL, CL + 3 * SG, CL - 3 * SG, 'Furnace outlet temperature, one reading a shift. Centre line and sigma come from the first 30 readings only. Coloured labels give the rule numbers a point breaks.', 'Temperature (C)', flags=list(fl.keys()), labels=lab, zones=True, xlabel='Sample', x_start=i0 + 1)
 SCEN_FIGS = ''.join(stretch(*s) for s in SPANS)
 first = {}
 for i, hh in enumerate(FL8):

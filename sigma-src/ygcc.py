@@ -29,7 +29,15 @@ def cc_svg(title, ys, cl, ucl, lcl, caption, ylabel='Value', flags=(), ucls=None
     for i, v in enumerate(ys): s += '<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>' % (px(i), py(v), 5 if i in flags else 3.5, figs.ACC if i in flags else figs.INK)
     for i in range(n):
         if (i + x_start) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, figs.MUTED, i + x_start)
-    for i, tx in (labels or {}).items(): s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="middle">%s</text>' % (px(i), py(ys[i]) - 9, figs.ACC, tx)
+    for i, tx in (labels or {}).items():   # the number goes above a point that the line reaches from below, below one it reaches from above, and never on a limit line
+        up = i == 0 or ys[i] >= ys[i - 1]
+        if up and i < n - 1 and ys[i + 1] > ys[i] + 1e-12 and i > 0 and ys[i - 1] > ys[i]: up = False   # a low point between two higher ones
+        ty = py(ys[i]) - 9 if up else py(ys[i]) + 18
+        side = False
+        if up and abs(ty - py(ul[i])) < 14: side = True
+        if not up and abs(ty - py(ll[i])) < 14: ty = py(ys[i]) - 9
+        if side: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="end">%s</text>' % (px(i) - 9, py(ys[i]) + 4, figs.ACC, tx)
+        else: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="middle">%s</text>' % (px(i), ty, figs.ACC, tx)
     s += figs.side_labels(x1 + 8, [(py(ul[-1]), 'UCL' if stepped else 'UCL %.4g' % ul[-1], figs.INK), (py(ll[-1]), 'LCL' if stepped else 'LCL %.4g' % ll[-1], figs.INK)] + ([] if abs(cl - ll[-1]) < 1e-12 else [(py(cl), 'CL %.4g' % cl, figs.INK)]), y0, y1)
     return figs._wrap(s, title, caption)
 
