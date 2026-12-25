@@ -1,0 +1,95 @@
+"""Green Belt question bank, concept families for Domains III (Measure) and IV (Analyze). Original. Machine-checked only."""
+from bank_lib import make
+QIII = make('green', 'GB', 'III', 200); QIV = make('green', 'GB', 'IV', 200)
+A, B = [], []
+def m(*x): A.append(QIII(*x))
+def n(*x): B.append(QIV(*x))
+m('Understand', 'medium', 'Central limit theorem', 'What does the central limit theorem say about the average of samples?',
+  'Averages of reasonably large samples are close to normal, even if the individual values are not', ['Individual values always become normal', 'The mean of the sample is always the true mean', 'The spread of averages equals the spread of the data'], 'The sampling distribution of the mean approaches normal as n grows.', ['Individual values keep their own shape.', 'A sample mean varies around the true mean.', 'The spread of averages shrinks with the square root of n.'])
+m('Understand', 'easy', 'Standard error', 'As the sample size increases, the standard error of the mean:',
+  'Decreases', ['Increases', 'Stays the same', 'Equals the standard deviation'], 'The standard error is sigma divided by the square root of n.', ['It falls, not rises, with n.', 'It depends on n.', 'It equals sigma only when n is 1.'])
+m('Understand', 'medium', 'Distribution choice', 'Which distribution best models the number of defective items in a fixed sample of 50 where each item has the same chance of being defective?',
+  'Binomial', ['Exponential', 'Normal for counts of any size', 'Uniform'], 'A fixed number of independent pass or fail trials with a constant chance is binomial.', ['Exponential models time between events.', 'A normal curve is continuous and symmetric.', 'Uniform means every value is equally likely.'])
+m('Understand', 'medium', 'Distribution choice', 'Which distribution best models the time between failures of a part with a constant failure rate?',
+  'Exponential', ['Binomial', 'Poisson', 'Uniform'], 'Constant failure rate gives exponentially distributed times between failures.', ['Binomial counts successes in trials.', 'Poisson counts events in an interval, not the time between them.', 'Uniform does not describe a constant hazard.'])
+m('Understand', 'medium', 'Normality', 'Which tool checks whether data look normal?',
+  'A normal probability plot', ['A Pareto chart', 'A run chart of the means', 'A fishbone diagram'], 'Points close to a straight line on a probability plot support normality.', ['A Pareto ranks categories.', 'A run chart shows order over time.', 'A fishbone organises causes.'])
+m('Understand', 'medium', 'Operational definition', 'Why write an operational definition for a measure?',
+  'So everyone measures the same thing in the same way', ['To avoid collecting data', 'To make the number larger', 'To satisfy an audit only'], 'A clear definition makes data comparable across people and shifts.', ['Data are still needed.', 'The purpose is consistency, not size.', 'It serves the project first.'])
+m('Understand', 'medium', 'Sampling', 'Which sampling method gives every item an equal chance of selection?',
+  'Simple random sampling', ['Judgment sampling', 'Convenience sampling', 'Selecting the first ten of the shift'], 'Randomness gives every item the same chance.', ['Judgment sampling reflects the sampler\u2019s choices.', 'Convenience sampling takes what is easy.', 'The first ten may be unrepresentative.'])
+m('Understand', 'medium', 'Stratified sampling', 'A plant makes three products in unequal volumes. To be sure each is represented, the best sampling plan is:',
+  'Stratified sampling by product', ['A single random sample ignoring product', 'Sampling only the biggest product', 'Sampling the easiest product'], 'Strata guarantee each group a share of the sample.', ['A single sample may miss the small product.', 'The others would be unrepresented.', 'Ease is not a design criterion.'])
+m('Understand', 'medium', 'Gauge bias', 'The average of repeated readings on a reference standard differs from its known value. This is:',
+  'Bias', ['Repeatability', 'Reproducibility', 'Resolution'], 'Bias is a systematic difference from the reference.', ['Repeatability is the scatter of repeats by one operator.', 'Reproducibility is the difference between operators.', 'Resolution is the smallest unit the gauge shows.'])
+m('Understand', 'medium', 'Repeatability', 'One inspector measures the same part five times and gets noticeably different readings. This is a problem of:',
+  'Repeatability', ['Reproducibility', 'Bias', 'Stability'], 'Scatter of repeat readings by the same person is repeatability.', ['Reproducibility compares different operators.', 'Bias is a systematic offset.', 'Stability is change over time.'])
+m('Understand', 'medium', 'Gage R&R rule', 'A gage R&R study gives 38 percent of study variation. What is the usual conclusion?',
+  'The measurement system needs improvement', ['It is acceptable', 'It is excellent', 'The process is out of control'], 'Over 30 percent of study variation is generally considered unacceptable.', ['Acceptable is usually below 10 percent.', 'Excellent is below 10 percent.', 'Gauge variation does not show process control.'])
+m('Understand', 'medium', 'Attribute agreement', 'For pass or fail inspection, which study checks how well inspectors agree with each other and with a standard?',
+  'An attribute agreement analysis (with kappa)', ['A gage R&R using ANOVA on measurements', 'A histogram', 'A Pareto chart'], 'Attribute data need an agreement study.', ['ANOVA gage R&R needs continuous data.', 'A histogram shows distribution.', 'A Pareto ranks counts.'])
+m('Understand', 'medium', 'Capability prerequisites', 'Before computing capability indices, what should be confirmed first?',
+  'That the process is stable', ['That the specification can be widened', 'That the sample size is exactly 5', 'That the process has been improved'], 'Capability describes a stable process; otherwise the numbers describe the past.', ['Specifications are set by the customer.', 'Subgroup size is a method choice, not a precondition.', 'Capability is measured before and after improvement.'])
+m('Understand', 'medium', 'Cp versus Cpk', 'A process has Cp = 1.6 and Cpk = 0.9. The most likely situation is:',
+  'The process has enough potential spread but its mean is off centre', ['The process spread is far too wide', 'The data are not normal', 'The gauge is perfect'], 'Cpk below Cp means centring is the problem.', ['If the spread were too wide Cp would be low.', 'Normality is not indicated by these numbers.', 'Nothing here shows a perfect gauge.'])
+m('Understand', 'medium', 'Pp versus Cp', 'Pp is much lower than Cp for the same data. This suggests:',
+  'Variation between subgroups (drift) adds to the within-subgroup variation', ['The specification limits changed', 'The gauge improved', 'The sample size is too large'], 'The overall spread includes drift that the within spread leaves out.', ['Both indices use the same limits.', 'Nothing points to the gauge.', 'Large samples do not lower Pp.'])
+m('Understand', 'medium', 'Box plot', 'On a box plot, the box shows:',
+  'The middle half of the data, from Q1 to Q3', ['The whole range', 'The mean and standard deviation', 'Only outliers'], 'The box spans the first to third quartile.', ['The whiskers show the wider range.', 'A box plot shows quartiles, not the mean and sd.', 'Outliers appear as separate points.'])
+m('Understand', 'easy', 'Skewness', 'A distribution has a long tail to the right. The mean is usually:',
+  'Greater than the median', ['Less than the median', 'Equal to the median', 'Unrelated to the median'], 'Long right tails pull the mean upward.', ['A left tail would pull it below.', 'Equality suggests symmetry.', 'They are related through the shape.'])
+m('Understand', 'medium', 'Run chart', 'A run chart is most useful to detect:',
+  'Shifts, trends and cycles over time', ['The correlation between two variables', 'The distribution of causes', 'The sample size needed'], 'Plotting in time order shows patterns that summaries hide.', ['A scatter plot shows correlation.', 'A Pareto shows cause frequency.', 'Sample size comes from a calculation.'])
+m('Understand', 'medium', 'Data types', 'Which of these is attribute (discrete) data?',
+  'The number of scratched panels in a batch', ['The thickness of a coating in microns', 'The weight of a coil in tonnes', 'The temperature of a bath in degrees'], 'Counts of items or defects are attribute data.', ['Thickness is measured on a continuous scale.', 'Weight is continuous.', 'Temperature is continuous.'])
+m('Understand', 'medium', 'Measurement scales', 'Which of these is an ordinal measure?',
+  'A satisfaction rating from 1 (poor) to 5 (excellent)', ['The weight of a package', 'The number of defects on a part', 'The temperature in degrees Celsius'], 'Ordinal scales rank categories but do not give equal intervals.', ['Weight is a ratio scale.', 'Counts are ratio-level.', 'Celsius is an interval scale.'])
+m('Apply', 'hard', 'Sample size reasoning', 'A team wants to halve the margin of error on a mean. By what factor must the sample size increase?',
+  'Four', ['Two', 'One half', 'It stays the same'], 'The margin falls with the square root of n, so halving it needs four times the sample.', ['Doubling n reduces the margin by about 30 percent only.', 'Fewer data give a larger margin.', 'Sample size does affect the margin.'])
+n('Understand', 'medium', 'Multi-vari', 'A multi-vari study mainly helps a team to:',
+  'Find the family of variation, such as within piece, piece to piece or time to time', ['Prove a cause by experiment', 'Design a control plan', 'Estimate the cost of poor quality'], 'It narrows the search without an experiment.', ['Proof of cause needs an experiment.', 'Control plans come later.', 'Cost estimates are separate.'])
+n('Understand', 'medium', 'Correlation', 'A correlation of 0.9 between ice cream sales and drownings shows that:',
+  'The two move together, but a third factor such as hot weather may explain both', ['Ice cream causes drowning', 'Drowning causes ice cream sales', 'The data must be wrong'], 'Correlation is not causation.', ['The data do not prove cause.', 'The reverse is no more plausible.', 'Data can be real and still reflect a common driver.'])
+n('Understand', 'medium', 'Regression', 'In simple linear regression, the slope tells you:',
+  'The average change in y for a one-unit increase in x', ['The strength of the correlation only', 'The value of y when x is the mean', 'The standard deviation of x'], 'The slope is change in y per unit of x.', ['Strength is measured by r.', 'That is the mean of y on the line, not the slope.', 'The slope does not give the spread of x.'])
+n('Understand', 'medium', 'Residuals', 'A plot of residuals against the fitted values shows a clear curve. This suggests:',
+  'A straight-line model is not adequate', ['The slope is exactly zero', 'The data are perfect', 'The sample is too large'], 'Patterns in residuals show a missing structure such as curvature.', ['A zero slope would not give a curve.', 'Perfect data would show no pattern.', 'Large samples do not cause curves.'])
+n('Understand', 'medium', 'Null hypothesis', 'In a two-sample test of means, the null hypothesis is usually that:',
+  'The two means are equal', ['The two means are different', 'The samples are the same size', 'The data are normal'], 'The null states no difference.', ['That is the alternative.', 'Sample size is not the hypothesis.', 'Normality is an assumption.'])
+n('Understand', 'medium', 'Type I error', 'A Type I error is:',
+  'Rejecting the null hypothesis when it is true', ['Failing to reject a false null', 'Choosing the wrong test', 'Using too small a sample'], 'It is a false alarm, with chance alpha.', ['That is Type II.', 'A wrong test is a design error.', 'A small sample affects power.'])
+n('Understand', 'medium', 'Type II error', 'Which action reduces the chance of a Type II error without raising alpha?',
+  'Increase the sample size', ['Lower the sample size', 'Skip the test', 'Use a smaller effect size in the plan'], 'More data increase power.', ['Fewer data lower power.', 'Skipping the test gives no information.', 'Looking for a smaller effect needs more data, not fewer.'])
+n('Understand', 'medium', 'P-value', 'A p-value of 0.03 means:',
+  'Data this extreme would occur about 3 percent of the time if the null were true', ['There is a 3 percent chance the null is true', 'The effect is 3 percent', 'The test is 97 percent accurate'], 'The p-value is a probability of the data given the null.', ['It is not the probability that the null is true.', 'It does not measure effect size.', 'It does not measure accuracy.'])
+n('Understand', 'medium', 'Practical significance', 'With a very large sample, a tiny difference becomes statistically significant. What should the team also ask?',
+  'Whether the difference is large enough to matter to the business', ['Whether to increase the sample further', 'Whether alpha should be 0.99', 'Whether to ignore the data'], 'Significance and importance are different questions.', ['More data will not make it matter.', 'A huge alpha makes the test meaningless.', 'Ignoring the data is not an answer.'])
+n('Understand', 'medium', 'Paired t-test', 'When is a paired t-test appropriate?',
+  'When the same units are measured before and after', ['When two unrelated groups are compared', 'When comparing three or more means', 'When data are counts of defects'], 'Pairing removes unit-to-unit differences.', ['Unrelated groups need a two-sample test.', 'Three or more means need ANOVA.', 'Counts need another test.'])
+n('Understand', 'medium', 'ANOVA', 'One-way ANOVA tests whether:',
+  'At least one group mean differs from the others', ['All group variances are equal', 'The data are normal', 'The groups are the same size'], 'The null is that all means are equal.', ['That is a separate variance test.', 'Normality is an assumption.', 'Group size is not the hypothesis.'])
+n('Understand', 'medium', 'Chi-square test', 'A chi-square test of independence uses:',
+  'Counts in a table of categories', ['Individual measurements on a continuous scale', 'A single mean', 'Time-ordered data only'], 'It compares observed with expected counts.', ['Continuous measurements need other tests.', 'A single mean uses a t-test.', 'Time order is not required.'])
+n('Understand', 'medium', 'Root cause', 'Which tool asks "why" repeatedly until a cause that can be acted on is reached?',
+  'Five whys', ['A scatter plot', 'A control chart', 'A Gantt chart'], 'Five whys drills down a chain of causes.', ['A scatter plot shows relations.', 'A control chart monitors a process.', 'A Gantt chart schedules tasks.'])
+n('Understand', 'medium', 'Fishbone', 'A cause-and-effect (fishbone) diagram is used to:',
+  'Organise possible causes into categories before testing them', ['Prove which cause is the true one', 'Calculate the sigma level', 'Set control limits'], 'It structures ideas; data must test them.', ['It does not prove anything.', 'Sigma level needs defect data.', 'Limits need process data.'])
+n('Understand', 'medium', 'FMEA', 'In an FMEA, a high detection score (for example 9) means:',
+  'The failure is unlikely to be detected before it reaches the customer', ['The failure is easy to detect', 'The failure is not serious', 'The failure never occurs'], 'On the usual scale, high numbers are worse: poor detection.', ['Easy detection scores low.', 'Seriousness is the severity score.', 'Frequency is the occurrence score.'])
+n('Analyze', 'hard', 'Choosing a test', 'A team compares the defect rates of two lines (defective counts and totals). Which test fits?',
+  'A two-proportion test', ['A paired t-test', 'One-way ANOVA on weights', 'A normal probability plot'], 'Defect rates are proportions.', ['Paired t needs pairs of measurements.', 'ANOVA compares means of measurements.', 'A plot does not test.'])
+n('Analyze', 'hard', 'Interpreting an interval', 'A 95 percent confidence interval for the difference in means is \u22121.2 to +3.4 minutes. What can be concluded?',
+  'The data do not rule out no difference', ['The new method is definitely faster', 'The old method is definitely faster', 'The interval is invalid because it includes zero'], 'An interval containing zero is consistent with no difference.', ['A positive-only interval would show that.', 'It does not show the old method is better.', 'Intervals can include zero legitimately.'])
+n('Analyze', 'hard', 'Outliers', 'A single reading is far from the rest. What should the team do first?',
+  'Check whether it is a recording error or a real event before deciding', ['Delete it at once', 'Keep it and ignore it', 'Double the sample'], 'An outlier may be an error or a clue.', ['Deleting without checking can hide a real cause.', 'Ignoring is as unsafe as deleting.', 'More data do not explain this one.'])
+m('Understand', 'medium', 'Process stability', 'A process shows a point beyond a control limit. Before computing capability, the team should:',
+  'Find and remove the special cause, then recheck stability', ['Compute capability anyway and report it', 'Widen the specification', 'Ignore the point as noise'], 'Capability on an unstable process describes only the past.', ['The number would not predict future output.', 'Specifications belong to the customer.', 'A point beyond a limit is a signal, not noise.'])
+m('Understand', 'medium', 'Resolution', 'A gauge reads only to the nearest whole millimetre, but the tolerance is 2 mm. The main problem is:',
+  'Poor resolution for the tolerance', ['Too much bias only', 'The part variation is too small to matter', 'Operator training'], 'A gauge needs several steps within the tolerance to discriminate.', ['Bias is a different property.', 'The problem is how finely the gauge reads.', 'Training cannot create finer steps.'])
+n('Understand', 'medium', 'Confidence interval width', 'Which change makes a confidence interval for a mean narrower?',
+  'A larger sample size', ['A higher confidence level', 'A larger standard deviation', 'Fewer data'], 'A bigger sample lowers the standard error.', ['Higher confidence widens the interval.', 'More spread widens it.', 'Fewer data widen it.'])
+n('Understand', 'medium', 'Pareto of causes', 'After a Pareto chart shows two causes making up 70 percent of scrap, the best next step is to:',
+  'Study those two causes first', ['Study all causes equally', 'Ignore the chart and use judgment', 'Collect data on trivial causes'], 'Effort goes where most of the loss sits.', ['Equal effort wastes resources.', 'The chart is the data-based guide.', 'Trivial causes offer little.'])
+n('Understand', 'medium', 'Sample versus population', 'A sample mean is used to estimate:',
+  'The population mean', ['The sample median only', 'The specification limit', 'The control limit'], 'Samples estimate population parameters.', ['The sample median is a separate statistic.', 'Specifications are set externally.', 'Control limits come from process data.'])
+ITEMS_III = A; ITEMS_IV = B
