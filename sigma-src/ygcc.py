@@ -23,10 +23,12 @@ def cc_svg(title, ys, cl, ucl, lcl, caption, ylabel='Value', flags=(), ucls=None
         if stepped:   # limits that depend on the sample size or area: flat across each sample, then a vertical jump
             pts = ' '.join('%.1f,%.1f %.1f,%.1f' % (max(x0, px(i) - hw), py(v), min(x1, px(i) + hw), py(v)) for i, v in enumerate(arr))
         else: pts = ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(arr))
-        s += '<polyline fill="none" stroke="%s" stroke-dasharray="%s" points="%s"/>' % (figs.MUTED, dash, pts)
-    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s"/>' % (x0, py(cl), x1, py(cl), figs.MUTED)
-    s += '<polyline fill="none" stroke="%s" stroke-width="1.5" points="%s"/>' % (figs.INK, ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(ys)))
-    for i, v in enumerate(ys): s += '<circle cx="%.1f" cy="%.1f" r="%d" fill="%s"/>' % (px(i), py(v), 5 if i in flags else 3.5, figs.ACC if i in flags else figs.INK)
+        s += '<polyline fill="none" stroke="#E5484D" stroke-width="1.2" points="%s"/>' % pts
+    s += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#5FBF6A" stroke-width="1.4"/>' % (x0, py(cl), x1, py(cl))   # Minitab colours: green centre line, blue data, red limits, red squares for failing points
+    s += '<polyline fill="none" stroke="#6FA8FF" stroke-width="1.5" points="%s"/>' % ' '.join('%.1f,%.1f' % (px(i), py(v)) for i, v in enumerate(ys))
+    for i, v in enumerate(ys):
+        if i in flags: s += '<rect x="%.1f" y="%.1f" width="9" height="9" fill="#F25C5C" stroke="#1B1917" stroke-width="1"/>' % (px(i) - 4.5, py(v) - 4.5)
+        else: s += '<circle cx="%.1f" cy="%.1f" r="3.5" fill="#6FA8FF"/>' % (px(i), py(v))
     for i in range(n):
         if (i + x_start) % 5 == 0 or i == 0: s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%d</text>' % (px(i), y1 + 14, figs.MUTED, i + x_start)
     for i, tx in (labels or {}).items():   # the number goes above a point that the line reaches from below, below one it reaches from above, and never on a limit line
@@ -36,8 +38,8 @@ def cc_svg(title, ys, cl, ucl, lcl, caption, ylabel='Value', flags=(), ucls=None
         side = False
         if up and abs(ty - py(ul[i])) < 14: side = True
         if not up and abs(ty - py(ll[i])) < 14: ty = py(ys[i]) - 9
-        if side: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="end">%s</text>' % (px(i) - 9, py(ys[i]) + 4, figs.ACC, tx)
-        else: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="middle">%s</text>' % (px(i), ty, figs.ACC, tx)
+        if side: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="end">%s</text>' % (px(i) - 9, py(ys[i]) + 4, '#FF8A8A', tx)
+        else: s += '<text x="%.1f" y="%.1f" fill="%s" font-size="11" font-weight="700" text-anchor="middle">%s</text>' % (px(i), ty, '#FF8A8A', tx)
     s += figs.side_labels(x1 + 8, [(py(ul[-1]), 'UCL' if stepped else 'UCL %.4g' % ul[-1], figs.INK), (py(ll[-1]), 'LCL' if stepped else 'LCL %.4g' % ll[-1], figs.INK)] + ([] if abs(cl - ll[-1]) < 1e-12 else [(py(cl), 'CL %.4g' % cl, figs.INK)]), y0, y1)
     return figs._wrap(s, title, caption)
 

@@ -49,7 +49,7 @@ FIGS = ''
 for r in range(1, 9):
     t, rule, cause, note = CAUSE[r]
     FIGS += h('Rule %d. %s' % (r, t)) + p('<b>The pattern.</b> %s <b>Usually means.</b> %s <b>Note.</b> %s' % (rule, cause, note)) \
-        + rule_fig(r, 'Rule %d: %s' % (r, t.lower()), 'Simulated points in sigma units; the coloured label shows the rule number on the point that completes the pattern. The dotted lines are one and two sigma.')
+        + rule_fig(r, 'Rule %d: %s' % (r, t.lower()), 'Simulated points in sigma units; a red square, with the rule number beside it, marks the point that completes the pattern. The dotted lines are one and two sigma.')
 
 # ------------------------------------------------------------------ false alarm rates on a stable process (simulation)
 def sim_rates(n=200000, seed=7):
@@ -73,7 +73,7 @@ def stretch(i0, i1, title):
     lab = {}
     for j in sorted(fl):   # label the first point of each run with the same rule numbers, so the labels do not pile up
         if j - 1 not in fl or fl[j - 1] != fl[j]: lab[j] = fl[j]
-    return cc_svg(title, ys, CL, CL + 3 * SG, CL - 3 * SG, 'Furnace outlet temperature, one reading a shift. Centre line and sigma come from the first 30 readings only. Coloured labels give the rule numbers a point breaks.', 'Temperature (C)', flags=list(fl.keys()), labels=lab, zones=True, xlabel='Sample', x_start=i0 + 1)
+    return cc_svg(title, ys, CL, CL + 3 * SG, CL - 3 * SG, 'Furnace outlet temperature, one reading a shift. Centre line and sigma come from the first 30 readings only. Red squares with numbers give the rule numbers a point breaks.', 'Temperature (C)', flags=list(fl.keys()), labels=lab, zones=True, xlabel='Sample', x_start=i0 + 1)
 SCEN_FIGS = ''.join(stretch(*s) for s in SPANS)
 first = {}
 for i, hh in enumerate(FL8):
@@ -91,7 +91,7 @@ L5 = (p('A control chart gives you eight questions to ask of every new point. Th
     + h('Which tests on which chart') + ul('<b>X-bar and individuals charts, and short-run charts:</b> all eight, if you accept the false alarm cost (see below).', '<b>R, S and moving range charts:</b> rules 1 to 4. The zone tests assume a roughly symmetric distribution, and ranges and standard deviations are skewed.', '<b>p, np, c and u charts:</b> rules 1 to 4. Counts are skewed too, and rule 2 should not be used on an asymmetric distribution unless the counts are large. When the limits step with sample size the tests were built for fixed limits; the template measures each point in sigma units of its own sample, which is our choice and not a published standard.', '<b>EWMA and CUSUM charts:</b> none of the run rules. Each plotted point already carries the weight of the points before it, so patterns such as a run on one side are expected, and the false alarm rates behind the rules no longer hold. Use the chart\'s own limit.')
     + h('Why not switch all eight on every chart') + p('Every extra test adds false alarms. The table shows what happens on a perfectly stable normal process, simulated with 200,000 points. One point beyond three sigma gives about one false alarm in %d points. The other tests are of the same order, so switching on all eight multiplies that by about eight: roughly one false alarm in %d points. On a chart updated every shift that is a false alarm about every fortnight, and people stop answering signals they have learned are usually wrong.' % (ARL1, round(1 / A8))) + FALSE
     + p('The rule of thumb is to start with rules 1 to 4, add the zone tests where a small shift would be expensive, and drop a test that keeps firing without finding a cause. Switch rules on and off in cells J4 to Q4 of the template.')
-    + h('One process, eight events') + p('The next four pictures follow the outlet temperature of a reheating furnace at Prairie Works, one reading a shift for %d shifts (%s). The first 30 readings were stable, so they set the centre line (%.1f C) and sigma (%.2f C, from the average moving range divided by 1.128). The events that follow were built to break one rule each, and the limits were not recomputed afterwards, so the events do not move them. Coloured labels give the rule numbers a point breaks.' % (NS, SIM, CL, SG))
+    + h('One process, eight events') + p('The next four pictures follow the outlet temperature of a reheating furnace at Prairie Works, one reading a shift for %d shifts (%s). The first 30 readings were stable, so they set the centre line (%.1f C) and sigma (%.2f C, from the average moving range divided by 1.128). The events that follow were built to break one rule each, and the limits were not recomputed afterwards, so the events do not move them. Red squares with numbers give the rule numbers a point breaks.' % (NS, SIM, CL, SG))
     + SCEN_FIGS + EV
     + p('Read the table with a sceptic\'s eye. A test fires on the point that <i>completes</i> the pattern, so the flagged sample is later than the start of the event, and it keeps firing while the pattern continues. Event A, one reading %.1f sigma above the centre line, breaks rule 1 at once. Event D, ten readings on the high side, first breaks rule 2 at sample %d, when nine in a row are on one side.' % (ZA, first[2]))
     + (p('A point can break more than one rule, and the template lists all of them:') + MTAB if MULTI else '')

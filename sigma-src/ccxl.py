@@ -6,6 +6,8 @@ import numpy as np
 import xlsxwriter
 import cclib as C
 
+LIMC = '#C00000'   # Minitab scheme: dark red limits
+BLUEC = '#1F5FD0'; GREENC = '#2E8B3E'; FAILC = '#D62828'   # blue data, green centre line, red squares for failing points   # control limit colour (not the data black, centre line gold or signal red)
 ROW0, NROWS = 28, 40          # first data row (1-based) and number of rows the formulas and charts cover
 ROWN = ROW0 + NROWS - 1
 PIC = [False]
@@ -110,11 +112,16 @@ class Book:
         zero = ytitle in ('Range', 'Standard deviation', 'Moving range', 'Number defective', 'Defects', 'Proportion defective', 'Defects per unit area', 'Cumulative sum (sigma units)')
         drop = []; k = 0
         LBL = {}
-        if label_col:   # point labels read from the Rules broken cells (Excel shows them; empty points show nothing)
-            LBL = {'data_labels': {'custom': [{'value': "='%s'!$%s$%d" % (tab, label_col, ROW0 + i)} for i in range(span[0], span[1] + 1)], 'position': 'above', 'font': {'size': 9, 'bold': True, 'color': '#8A4F00'}}}
+        lc_ = label_col or (rules[0] if rules else None)
+        if lc_:   # point labels read from the Rules broken cells (Excel shows them; empty points show nothing)
+            LBL = {'data_labels': {'custom': [{'value': "='%s'!$%s$%d" % (tab, lc_, ROW0 + i)} for i in (range(CHART_ROWS[0]) if span is None else range(span[0], span[1] + 1))], 'position': 'above', 'font': {'size': 9, 'bold': True, 'color': FAILC}}}
         for nm, col, vals, colr, style in series:
+            if style == 'dash': colr = LIMC   # control limits: solid, connected, own colour, thinner than the data
+            if style == 'main' and colr == INK: colr = BLUEC
+            if style == 'main' and colr == '#4E7D4E': colr = '#7B4FB5'
+            if style == 'solid': colr = GREENC
             xr, xc, yr, yc = self.xy(tab, col, vals, step=(style != 'main'), span=span)
-            ch.add_series({'name': nm, 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'color': colr, 'width': 0.75 if style == 'zone' else 1.5, 'dash_type': 'dash' if style == 'dash' else ('round_dot' if style == 'zone' else 'solid')},
+            ch.add_series({'name': nm, 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'color': colr, 'width': 0.75 if style == 'zone' else (1.0 if style == 'dash' else 1.5), 'dash_type': 'round_dot' if style == 'zone' else 'solid'},
                            'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if style == 'main' else {'type': 'none'}}); k += 1
             if style != 'main':
                 drop.append(k - 1)
@@ -124,10 +131,10 @@ class Book:
         if signal:
             vc, uc, lc, v, u, l = signal
             xr, xc, yr, yc = self.signal_xy(tab, vc, uc, lc, v, u, l, span=span)
-            ch.add_series({'name': 'Beyond a limit', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}, **LBL})
+            ch.add_series({'name': 'Fails a test (number = test)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
         if rules:   # (rules column letter, value column letter, values, cached rule text): other rules than a point beyond a limit
             rc, vc, vv, tx = rules; xr, xc, yr, yc = self.rule_xy(tab, vc, rc, vv, tx, span=span)
-            ch.add_series({'name': 'Other rule broken', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'diamond', 'size': 8, 'fill': {'color': '#F29A1F'}, 'border': {'color': '#7A4200', 'width': 1.5}}, **LBL})
+            ch.add_series({'name': 'Fails another test (number = test)', 'categories': xr, 'categories_data': xc, 'values': yr, 'values_data': yc, 'line': {'none': True}, 'marker': {'type': 'square', 'size': 8, 'fill': {'color': FAILC}, 'border': {'color': '#7A0000', 'width': 0.75}}, **LBL})
         ch.show_blanks_as('gap'); ch.show_na_as_empty_cell(); ch.set_title({'name': title, 'name_font': {'size': 12}})
         ch.set_x_axis({'name': xtitle, 'name_font': {'size': 9}, 'num_font': {'size': 9}, 'min': x0, **({'max': n + 0.5} if PIC[0] else {}), 'major_unit': 5, 'major_gridlines': {'visible': False}, 'label_position': 'low'})
         ya = {'min': 0} if zero else {}
@@ -229,7 +236,7 @@ def build(path):
     steps = ['Pick the tab for your data: Xbar-R or Xbar-S (measurements in subgroups), I-MR (one measurement at a time), p or np (defective units), c or u (defects), EWMA or CUSUM (small shifts), Short-run (several products on one line).',
              'Type over the yellow cells. Blank rows are ignored: each tab takes up to 40 samples. Overwrite the example values, or clear them first.',
              'Limits are computed point by point. When the sample size (p, np, X-bar, X-bar and S) or the area of opportunity (u) changes, the limits step with it. That is correct. Do not replace them with an average.',
-             'Red marks on the chart and the word SIGNAL in the table show a point beyond a limit. Orange diamonds show a point that breaks one of the other tests for special causes; the "Rules broken" column lists the rule numbers.',
+             'Chart colours follow Minitab: blue data, green centre line, dark red limits. A red square with a number marks a point that fails a test for special causes (1 is a point beyond a limit); the "Rules broken" column lists every rule a point breaks.',
              'The eight tests are those of Lloyd Nelson (Journal of Quality Technology, October 1984): 1 one point beyond 3 sigma; 2 nine in a row on one side of the centre line; 3 six in a row steadily rising or falling; 4 fourteen in a row alternating up and down; 5 two of three beyond 2 sigma on the same side; 6 four of five beyond 1 sigma on the same side; 7 fifteen in a row within 1 sigma; 8 eight in a row beyond 1 sigma, on either side. Older Western Electric rules use eight, not nine, for the run on one side.',
              'Switch each rule on or off in row 4 of the tab (J4 to Q4: 1 = on). Rules 1 to 4 are on to start. Rules 5 to 8 use the sigma zones and are meant for the X-bar, individuals and short-run charts; use rules 1 to 4 on R, S, moving range, p, np, c and u charts. Every extra rule raises the false alarm rate. EWMA and CUSUM charts carry no run rules.',
              'The All 8 rules tab follows one simulated process through eight events, one for each rule, with all eight rules on.',
