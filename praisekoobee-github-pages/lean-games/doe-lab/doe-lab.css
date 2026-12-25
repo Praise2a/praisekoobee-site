@@ -182,3 +182,17 @@
 .millReady{font-weight:600}
 .millRead .spread{padding:5px 0;gap:6px}
 .millRead b{white-space:nowrap}
+.doe .setupCount{font-weight:600;margin:12px 0 4px}
+.doe .applyTargets{margin-top:10px;border-color:var(--accent);color:var(--accent);font-weight:600}
+.doe .runControl,.doe .needsSetup{--status:#ffbd78}
+:root[data-theme=light] .doe :is(.pending,.needsSetup){--status:#974100}
+.doe .configured,.doe #setupState.good{--status:#7de5a6}
+:root[data-theme=light] .doe :is(.configured,#setupState.good){--status:#126439}
+.doe .setLabel{font-size:13px;font-weight:600;color:var(--status)}
+.doe .runControl .setTarget,.doe #setupState:is(.needsSetup,.good){
+ color:var(--status);border-color:currentColor;font-weight:600;background:color-mix(in srgb,var(--status) 12%,var(--panel))
+}
+.doe .runControl .offTarget{border-color:var(--ink);text-decoration:line-through;color:var(--ink)}
+.doe button.startMill{flex:1;min-height:48px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.doe button.startMill:enabled{background:#11713e;color:#fff;border-color:#31a76b}
+.doe button.startMill:disabled{background:var(--pane);color:var(--muted);opacity:1;border-color:var(--line)}

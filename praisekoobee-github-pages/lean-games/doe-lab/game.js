@@ -157,13 +157,30 @@ function refreshCycle(){
  })
 }
 function missionControls(row){
- const ready=row.x.every((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i]))
- return '<h3>'+m.area+' · '+m.response+'</h3>'+note('Match each ◇ target. Wait for the green ready signal, then press Run mill. Inspection results go into the run sheet.')+
- F.map((f,i)=>'<div class="runControl"><div class="spread"><b>'+letter(i)+' · '+f.name+'</b><span class="kicker">Target '+actual(f,row.x[i])+' '+f.unit+'</span></div><div class="row">'+levels(i).map((v,j)=>btn('dial:'+i+'-'+j,actual(f,v)+(equal(v,row.x[i])?' ◇':''),s.settings[i]!=null&&equal(v,s.settings[i])?'chosen':'','aria-pressed="'+(s.settings[i]!=null&&equal(v,s.settings[i]))+'"')).join('')+'</div></div>').join('')+
- '<label class="field">Operator note (optional)<input data-key="memo" maxlength="160" value="'+esc(s.memo)+'" placeholder="Log any unusual condition"></label>'+
- speeds()+(ready?'<div id="setupState" role="status" class="millReady '+(settling?'':'good')+'">'+readyText()+'</div>'+note('Operator · '+operator(row)+' · Supervisor present'):'')+
- foot(btn('millRun',icon('play')+' Run mill','main',ready&&!settling?'':'disabled'),btn('sheet','Run sheet'))+
- (ready?note('One run uses '+cash(m.cost)+' and '+m.per+' '+m.stock+'.'):note('Still to set · '+F.filter((f,i)=>s.settings[i]==null||!equal(s.settings[i],row.x[i])).map(f=>f.name).join(', ')))
+ const applied=row.x.map((v,i)=>s.settings[i]!=null&&equal(v,s.settings[i]))
+ const pending=F.filter((_,i)=>!applied[i])
+ const ready=!pending.length
+ const controls=F.map((f,i)=>{
+   const target=actual(f,row.x[i])+' '+f.unit
+   const label=applied[i]?'✓ Applied':s.settings[i]==null?'Set '+target:'Change to '+target
+   const buttons=levels(i).map((v,j)=>{
+     const selected=s.settings[i]!=null&&equal(v,s.settings[i])
+     const goal=equal(v,row.x[i])
+     const text=actual(f,v)+(goal?(selected?' ✓':' ◇'):'')
+     return btn('dial:'+i+'-'+j,text,goal?'setTarget':selected?'offTarget':'',
+       'aria-pressed="'+selected+'" aria-label="'+esc(f.name+' '+actual(f,v)+' '+f.unit+(goal?(selected?', applied':', target'):'') )+'"')
+   }).join('')
+   return '<div class="runControl '+(applied[i]?'configured':'pending')+'"><div class="spread"><b>'+letter(i)+' · '+f.name+'</b><span class="setLabel">'+label+'</span></div><div class="row">'+buttons+'</div></div>'
+ }).join('')
+ return '<h3>'+m.area+' · '+m.response+'</h3>'+
+ '<div class="setupCount" role="status">'+(F.length-pending.length)+' of '+F.length+' parameters configured</div>'+
+ '<progress aria-label="Parameters configured" max="'+F.length+'" value="'+(F.length-pending.length)+'"></progress>'+
+ (ready?'':btn('applyTargets','Apply all target settings','fill applyTargets')+note('Or select each orange ◇ target below.'))+
+ controls+'<label class="field">Operator note (optional)<input data-key="memo" maxlength="160" value="'+esc(s.memo)+'" placeholder="Log any unusual condition"></label>'+
+ speeds()+'<div id="setupState" role="status" class="millReady '+(ready?(settling?'':'good'):'needsSetup')+'">'+
+ (ready?readyText():'Set '+new Intl.ListFormat('en').format(pending.map(f=>f.name))+' to enable Run mill.')+'</div>'+
+ foot(btn('millRun',icon('play')+' Run mill','main startMill','aria-describedby="setupState"'+(ready&&!settling?'':' disabled')),btn('sheet','Run sheet'))+
+ (ready?note('Operator · '+operator(row)+' · Supervisor present')+note('One run uses '+cash(m.cost)+' and '+m.per+' '+m.stock+'.'):'')
 }
 function timedRun(){
  if(s.step!=='panel'||s.alert||settling||!matched()||trialStage)return
@@ -331,7 +348,6 @@ function render(scroll=false){
  html('station',walkthrough()+[brief,frame,choose,build,floor,analysis,decide,confirm,debrief][s.phase]())
  feedback()
  if(s.phase===5)charts()
- if(s.phase===4&&s.step==='panel'&&!trialStage&&matchMedia('(max-width:930px)').matches&&$('viewport').getBoundingClientRect().bottom<90)tell(cameras[cam]+' · '+(change?.label||'Match the run sheet'))
  if(s.phase===4&&!auto&&!trialStage)html('extra','<details class="plate"><summary>Mission run sheet · '+s.rows.length+' / '+booked()+' recorded</summary>'+sheet()+'</details>')
  if(s.phase===4&&matchMedia('(max-width:930px)').matches&&s.step==='adjust'&&!auto&&$('viewport').getBoundingClientRect().top<54)$('mill').scrollIntoView()
  html('foottools',btn('guide',icon('book')+'Field guide','flat')+btn('checklist',icon('download')+'Checklist','flat')+(booked()?btn('sheet',icon('sheet')+'Run sheet','flat')+btn('csv',icon('download')+'CSV','flat'):'')+btn('restart',icon('reset')+'Restart','flat'))
@@ -420,7 +436,7 @@ function walkBody(){
  case 1:return note('Choose the objective and measurement, check the gauge, then classify the variables. Each selection gives immediate feedback.')
  case 2:return note(m.why+' Choose the design and explain why it fits this process.')
  case 3:return note(detail()||m.why)+note('Reserve '+validation()+' confirmation runs separately. Check the five preparation items, select Run safety pilot, then Begin trials.')
- case 4:return note(s.alert?'Resolve the interruption before continuing.':s.step==='guard'?(s.rows.length?'Your measurement is in the run sheet. Repeat manually or auto-run the remaining trials.':'Choose Verify guards & test experiment to set up your first trial.'):s.step==='panel'?'Select '+settings(run().x)+'. Wait for Ready to run, then press Run mill. The three pieces count as one trial.':'Follow the station instructions and check each setting against the run sheet.')
+ case 4:return note(s.alert?'Resolve the interruption before continuing.':s.step==='guard'?(s.rows.length?'Your measurement is in the run sheet. Repeat manually or auto-run the remaining trials.':'Choose Verify guards & test experiment to set up your first trial.'):s.step==='panel'?'Use Apply all target settings or set each control manually. Wait for Ready to run, then press Run mill. The three pieces count as one trial.':'Follow the station instructions and check each setting against the run sheet.')
  case 5:return readEvidence()+evidencePractice()
  case 6:return settingGuide()
  case 7:return confirmationGuide()
@@ -691,6 +707,16 @@ function execute(cmd,v){
  switch(cmd){
  case 'rate':rate=+v;if(s.step==='panel')settle();break
  case 'panel':s.step='panel';look(focus(0));break
+ case 'applyTargets':{
+ if(s.step!=='panel'||s.alert||!run())return
+ const i=run().x.findIndex((v,j)=>s.settings[j]==null||!equal(v,s.settings[j]))
+ if(i<0)return
+ s.settings=[...run().x];s.active=i
+ adjustStation(focus(i),'Setup','Applying targets')
+ look(focus(i));settle()
+ render()
+ $('setupState').scrollIntoView({block:'center'})
+ return}
  case 'dial':{
  if(s.step!=='panel')return
  const [i,j]=v.split('-').map(Number),z=levels(i)[j],f=F[i]
