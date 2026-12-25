@@ -97,6 +97,6 @@ LIBS = [
         ('sponsorship', 'Leadership and sponsorship'), ('implementation', 'Implementation'), ('sustain', 'Sustainability'),
         ('benefits', 'Change benefits'), ('portfolio', 'Change portfolio'), ('moc', 'Management of Change (MOC)')]),
 ]
-STD = {'standard': 'Standard formula: published in the source listed under References',
-       'common': 'Common practice: widely used, but no single published standard defines it',
-       'org': 'Organization-defined: the inputs, weights and thresholds are set by your organization'}
+STD = {'standard': 'Standard formula: Published in the source listed under References.',
+       'common': 'Common practice: Widely used, but no single published standard defines it.',
+       'org': 'Organization-defined: Your organization sets the inputs, weights and thresholds, so compare the result only with itself over time.'}

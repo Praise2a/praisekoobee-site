@@ -138,7 +138,7 @@ k: wip | work-item-cycle-time | throughput | blocked-work-percentage
 
 ## pm-relationships
 n: How project measures affect each other
-lib: pm | cm
+lib: pm
 p: Some links between measures are arithmetic: CPI is EV divided by AC, so if AC rises with EV unchanged, CPI falls. Others are correlations seen in practice, such as projects with many scope changes tending to overrun. Some may be causes worth testing, such as low resource availability delaying the critical path. Only the first kind is certain.
 li: Scope changes and cost: more approved change usually raises cost; uncontrolled change raises it without the budget moving.
 li: Resource availability and schedule: short-staffed critical activities move the finish date.

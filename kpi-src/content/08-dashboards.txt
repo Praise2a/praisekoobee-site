@@ -82,7 +82,7 @@ tile: trend | delivery-predictability | Predictability by quarter | 55,59,63,68 
 
 ## pm-benefits
 n: Benefits realization
-lib: pm.benefits | cm.benefits
+lib: pm.benefits
 purpose: Benefits from projects completed in the last two years, with each kind of benefit kept separate.
 tile: kpi | benefits-realization-rate | Realized against plan to date | 76.3 | 90 | %
 tile: kpi | benefit-verification-compliance | Claimed benefits verified by finance | 76.8 | 95 | %
