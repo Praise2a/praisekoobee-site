@@ -26,3 +26,13 @@ def _apply_deep():
             for les in getattr(mod, 'LESSONS', []): deep[les['slug']] = les
     ALL[:] = [deep.get(l['slug'], l) for l in ALL]
 _apply_deep()
+
+try:
+    import yb_figs
+    for _l in ALL:
+        _f = yb_figs.FIGS.get(_l['slug'])
+        if _f and '<figure' not in _l.get('learn', ''): _l['learn'] = _l['learn'] + '<h3>%s</h3>%s' % _f
+except ImportError: pass
+
+import belt_fix
+belt_fix.fix(ALL, 'Black Belt')

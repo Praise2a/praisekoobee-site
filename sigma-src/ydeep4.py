@@ -32,7 +32,7 @@ def ctq_tree_svg():
                 else: cur = (cur + ' ' + wd).strip()
             lines.append(cur)
             for k, ln in enumerate(lines[:4]): s += '<text x="%d" y="%d" font-size="12" fill="%s">%s</text>' % (xs[c] + 6, y + 16 + k * 12, col, figs.E(ln))
-            if c < 3: s += '<text x="%d" y="%d" font-size="14" fill="%s">\u2192</text>' % (xs[c] + 134, y + (20 if r == 0 else 34), figs.MUTED)
+            if c < 3: s += '<text x="%d" y="%d" font-size="10" fill="%s">\u2192</text>' % (xs[c] + 135, y + (20 if r == 0 else 34), figs.MUTED)
         y += 40 if r == 0 else 64
     return figs._wrap(s, 'From what the customer says to a measure', 'A table of four columns read left to right. A customer comment is traced to the need behind it, then to a characteristic with a limit, then to how it will be measured. Three rows: late deliveries, tubes that do not fit, and wrong paperwork.', h=y)
 F_CTQ = ctq_tree_svg()

@@ -1,6 +1,7 @@
 """Master Black Belt workbooks: compact builders. Inputs are typed (yellow); every result is a live formula with its value stored. Simulated Prairie Works data."""
 import numpy as np
 from xlsxwriter.utility import xl_col_to_name as CN
+import mbx_fmt; mbx_fmt.install()
 from ybxl import WB
 import ybx_ex as E
 from ybx_ex import Lay, kit_of, finish, INKC, GOLD, GREY, RED

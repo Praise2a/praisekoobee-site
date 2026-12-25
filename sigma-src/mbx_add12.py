@@ -8,10 +8,12 @@ def reg(x):
     H = x.H; s = x.sheet('Regression', 'Multiple regression with two nearly redundant predictors', {'A:D': 12, 'E:E': 14, 'F:F': 3, 'G:G': 46, 'H:K': 14})
     s.set_row(2, 34)
     for j, t in enumerate(['X1', 'X3', 'X2', 'Y', 'Residual, full model']): s.write(2, j, t, H)
+    s.write(2, 11, 'Fitted Y, full model', H); s.set_column('L:L', 16)
     b = M8.B3
     for i in range(M8.N_):
         r = 3 + i; s.write(r, 0, float(M8.X1[i]), x.IN); s.write(r, 1, float(M8.X3[i]), x.IN); s.write(r, 2, float(M8.X2[i]), x.IN); s.write(r, 3, float(M8.YY[i]), x.IN)
         wf(s, r, 4, '=D%d-($H$4+$H$5*A%d+$H$6*B%d+$H$7*C%d)' % ((r + 1,) * 4), M8.R3[i], x.N4)
+        wf(s, r, 11, '=$H$4+$H$5*A%d+$H$6*B%d+$H$7*C%d' % ((r + 1,) * 3), float(M8.YY[i] - M8.R3[i]), x.N4)
     full = 'LINEST($D$4:$D$39,$A$4:$C$39,TRUE,TRUE)'; red = 'LINEST($D$4:$D$39,$A$4:$B$39,TRUE,TRUE)'
     mp = [('Intercept', 4, 0), ('X1', 3, 1), ('X3', 2, 3), ('X2', 1, 2)]
     rows = [[nm, F('=INDEX(%s,1,%d)' % (full, k), b[j], 'n4'), F('=INDEX(%s,2,%d)' % (full, k), M8.SE3[j], 'n4'), F('=H%d/I%d' % (4 + i, 4 + i), M8.T3[j], 'n2'), F('=TDIST(ABS(J%d),32,2)' % (4 + i), M8.P3[j], 'n4')] for i, (nm, k, j) in enumerate(mp)]
@@ -19,7 +21,9 @@ def reg(x):
     b2 = M8.B2
     kv(x, s, 8, 6, [('R squared, full model', F('=INDEX(%s,3,1)' % full, M8.R2_3, 'n4')), ('Adjusted R squared, full model', F('=1-(1-H9)*35/32', M8.R2A_3, 'n4')), ('R squared between X1 and X2', F('=RSQ(A4:A39,C4:C39)', M8.R2_12, 'n4')), ('Variance inflation factor', F('=1/(1-H11)', M8.VIF, 'n2')), ('Durbin-Watson of the residuals', F('=SUMXMY2(E5:E39,E4:E38)/SUMSQ(E4:E39)', M8.DW, 'n2')),
                     ('Reduced model: coefficient of X1', F('=INDEX(%s,1,2)' % red, b2[1], 'n4')), ('Reduced model: coefficient of X3', F('=INDEX(%s,1,1)' % red, b2[2], 'n4')), ('Reduced model: intercept', F('=INDEX(%s,1,3)' % red, b2[0], 'n4')), ('Reduced model: R squared', F('=INDEX(%s,3,1)' % red, M8.R2_2, 'n4')), ('Reduced model: adjusted R squared', F('=1-(1-H17)*35/33', M8.R2A_2, 'n4'))])
-    def ch(k): k.scatter(k.ws('Regression'), 'M3', 'X1 against X2: nearly the same information', 'Regression', '$A$4:$A$39', '$C$4:$C$39', xt='X1', yt='X2', size=(500, 300))
+    def ch(k):
+        k.scatter(k.ws('Regression'), 'N3', 'Observed yield against the full model\u2019s fitted yield (points near the line fit well)', 'Regression', '$L$4:$L$39', '$D$4:$D$39', xt='Fitted Y', yt='Observed Y', size=(520, 300), eq=False)
+        k.scatter(k.ws('Regression'), 'N20', 'X1 against X2: nearly the same information', 'Regression', '$A$4:$A$39', '$C$4:$C$39', xt='X1', yt='X2', size=(520, 300), eq=False)
     cov('analytics', 'multiple-regression-and-collinearity'); return ch
 
 def frac(x):
@@ -51,7 +55,23 @@ def rsm(x):
     kv(x, s, 10, 7, [('Trace of the curvature matrix', F('=2*I7+2*I8', tr, 'n4')), ('Determinant of the curvature matrix', F('=4*I7*I8-I9^2', dt, 'n4')), ('Stationary point is a', F('=IF(AND(I11<0,I12>0),"maximum",IF(AND(I11>0,I12>0),"minimum","saddle"))', A12.NATURE, 'b')),
                      ('x1 at the stationary point', F('=(-I5*2*I8+I9*I6)/I12', A12.XS[0], 'n4')), ('x2 at the stationary point', F('=(-2*I7*I6+I9*I5)/I12', A12.XS[1], 'n4')), ('Predicted yield there', F('=I4+0.5*(I5*I14+I6*I15)', A12.YS_, 'n2')), ('Residual standard deviation', F('=INDEX(%s,3,2)' % L, A12.S_R, 'n4')),
                      ('R squared', F('=INDEX(%s,3,1)' % L, A12.R2_R, 'n4')), ('Pure-error variance from the centre runs', F('=VAR(F12:F16)', A12.PURE, 'n4')), ('First factor in natural units (60 + 10 x1)', F('=60+10*I14', A12.T1, 'n2')), ('Second factor in natural units (5 + x2)', F('=5+I15', A12.T2, 'n2'))])
-    def ch(k): k.scatter(k.ws('Response surface'), 'K3', 'Yield at each design point against x1', 'Response surface', '$A$4:$A$16', '$F$4:$F$16', xt='x1', yt='Yield', size=(500, 300), trend=False)
+    s.set_column('K:N', 12); s.write(2, 10, 'x1', H); RS_Y = []
+    for j, v in enumerate((-1, 0, 1)): s.write(2, 11 + j, 'Fitted yield, x2 = %d' % v, H)
+    for i in range(13):
+        r = 3 + i; x1v = -1.5 + 0.25 * i; s.write(r, 10, x1v, x.B)
+        for j, x2v in enumerate((-1, 0, 1)):
+            yv = BR[0] + BR[1] * x1v + BR[2] * x2v + BR[3] * x1v ** 2 + BR[4] * x2v ** 2 + BR[5] * x1v * x2v
+            wf(s, r, 11 + j, '=$I$4+$I$5*$K%d+$I$6*%d+$I$7*$K%d^2+$I$8*%d^2+$I$9*$K%d*%d' % (r + 1, x2v, r + 1, x2v, r + 1, x2v), float(yv), x.N2)
+            RS_Y.append(float(yv))
+    def ch(k):
+        c = k.wb.add_chart({'type': 'scatter', 'subtype': 'smooth'})
+        for j, (nm, colr) in enumerate((('x2 = -1', GREY), ('x2 = 0', INKC), ('x2 = +1', GOLD))):
+            c.add_series({'name': nm, 'categories': "='Response surface'!$K$4:$K$16", 'values': "='Response surface'!$%s$4:$%s$16" % (CN(11 + j), CN(11 + j)), 'line': {'color': colr, 'width': 2.0}, 'marker': {'type': 'none'}})
+        k._fmt_chart(c, 'Fitted yield against x1, at three settings of x2', 'x1 (coded)', 'Fitted yield', (560, 320), legend='bottom')
+        c.set_x_axis({'name': 'x1 (coded)', 'name_font': {'size': 10}, 'min': -1.5, 'max': 1.5, 'major_unit': 0.5, 'crossing': -1.5, 'major_gridlines': {'visible': False}})
+        import math
+        lo = 5 * math.floor(min(RS_Y) / 5) - 5; hi = 5 * math.ceil(max(RS_Y) / 5) + 5
+        c.set_y_axis({'name': 'Fitted yield', 'name_font': {'size': 10}, 'min': lo, 'max': hi, 'major_gridlines': {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}}); k.ws('Response surface').insert_chart('K19', c)
     cov('analytics', 'response-surface-and-other-design-structures'); return ch
 
 def dm(x):

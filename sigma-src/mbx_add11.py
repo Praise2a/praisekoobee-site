@@ -82,6 +82,12 @@ def sim(x):
     kv(x, s, 2, 7, [('Weeks if every task takes its most likely time', F('=4+MAX(3,6)+3', 13, 'b')), ('Median (50th percentile) weeks', F('=PERCENTILE(F4:F2003,0.5)', p(50), 'n2')), ('80th percentile weeks', F('=PERCENTILE(F4:F2003,0.8)', p(80), 'n2')), ('95th percentile weeks', F('=PERCENTILE(F4:F2003,0.95)', p(95), 'n2')),
                     ('Chance of finishing within 14 weeks (%)', F('=100*COUNTIF(F4:F2003,"<=14")/2000', 100 * float((tot <= 14).mean()), 'n2')), ('Mean weeks', F('=AVERAGE(F4:F2003)', tot.mean(), 'n2'))])
     s.write(10, 7, 'The 2,000 typed draws give figures close to, not equal to, the lesson\u2019s 100,000-run values.', x.B)
+    lo_b = int(np.floor(tot.min())); hi_b = int(np.ceil(tot.max())); nb = hi_b - lo_b
+    s.set_column('Q:R', 12); s.write(2, 16, 'From (weeks)', H); s.write(2, 17, 'Runs', H)
+    for i in range(nb):
+        r = 3 + i; s.write(r, 16, lo_b + i, x.B)
+        wf(s, r, 17, '=COUNTIFS($F$4:$F$2003,">="&Q%d,$F$4:$F$2003,"<"&(Q%d+1))' % (r + 1, r + 1), int(((tot >= lo_b + i) & (tot < lo_b + i + 1)).sum()), x.B)
+    SIM_NB = nb
     # queue and LP
     s2 = x.sheet('Queue and LP', 'Number of servers, and the best set of projects under an hours limit', {'A:A': 46, 'B:E': 16, 'F:F': 3})
     kv(x, s2, 2, 0, [('Arrivals per hour', A.LAM_), ('Service rate per server per hour', A.MU_), ('Offered load', F('=B3/B4', A.LAM_ / A.MU_, 'n2'))])
@@ -95,6 +101,7 @@ def sim(x):
     grid(x, s2, 15, 0, ['Project', 'Benefit ($ thousand)', 'Hours', 'Chosen share (Solver)', 'With one more hour (Solver)'], [[names[i], float(A.BENE[i]), hrs[i], float(A.LPX[i]), float(A.LP2.x[i])] for i in range(3)])
     kv(x, s2, 20, 0, [('Hours available', 200), ('Projects allowed', 3), ('Total benefit ($ thousand)', F('=SUMPRODUCT(B17:B19,D17:D19)', A.LPV, 'n2')), ('Hours used', F('=SUMPRODUCT(C17:C19,D17:D19)', float(sum(h * v for h, v in zip(hrs, A.LPX))), 'n2')), ('Hours left', F('=B21-B24', 200 - float(sum(h * v for h, v in zip(hrs, A.LPX))), 'n2')), ('Total benefit with one more hour', F('=SUMPRODUCT(B17:B19,E17:E19)', A.LPV + A.SHADOW, 'n4')), ('Value of one more hour ($ thousand)', F('=B26-B23', A.SHADOW, 'n4'))])
     def ch(k):
+        c = k.col_chart(k.ws('Simulation'), 'H14', 'How the 2,000 simulated projects finished (runs per week)', 'Simulation', '$Q$4:$Q$%d' % (3 + SIM_NB), '$R$4:$R$%d' % (3 + SIM_NB), name='Runs', xt='Finished in the week starting at', yt='Runs', size=(620, 320), yfmt='0', ymin=0, labels=False)
         k.col_chart(k.ws('Queue and LP'), 'G3', 'Chance an arrival waits, by number of servers (%)', 'Queue and LP', '$A$9:$A$11', '$C$9:$C$11', name='Chance', yt='%', size=(480, 280), yfmt='0', ymin=0)
     cov('analytics', 'simulation-queuing-and-linear-programming')
     return ch
@@ -113,7 +120,31 @@ def rel(x):
                     ('B10 life: hours by which 10% have failed', F('=H4*(-LN(0.9))^(1/H3)', A.B10, 'n2')), ('Reliability at 500 hours', F('=EXP(-((500/H4)^H3))', A.R500, 'n4')), ('Mean time to failure (hours)', F('=H4*EXP(GAMMALN(1+1/H3))', mt, 'n2'))])
     s.write(11, 6, 'System of three parts', H)
     kv(x, s, 12, 6, [('Reliability of part 1', 0.97), ('Reliability of part 2', 0.95), ('Reliability of part 3', 0.99), ('All three in series', F('=H13*H14*H15', A.SERIES, 'n4')), ('Part 2 doubled in parallel', F('=1-(1-H14)^2', A.PAR2, 'n4')), ('Series with part 2 doubled', F('=H13*H15*H17', A.STAN, 'n4'))])
+    # Weibull probability plot: sorted units, Johnson adjusted ranks for the units still running, Bernard median ranks
+    import math
+    N = A.NF; srt = sorted(range(N), key=lambda i: (A.OBS[i], A.CENS[i])); hrs = [float(A.OBS[i]) for i in srt]; cen = [int(A.CENS[i]) for i in srt]
+    for j, t in enumerate(['Order', 'Sorted hours', 'Still running (1)', 'Adjusted rank', 'Median rank F', 'ln(hours)', 'ln(-ln(1-F))']): s.write(2, 12 + j, t, H)
+    s.set_column('M:S', 14); prev = 0.0; xp = []; yp = []
+    for k_i in range(N):
+        r = 3 + k_i; rr = r + 1; s.write(r, 12, k_i + 1, x.B)
+        wf(s, r, 13, '=SMALL($B$4:$B$23,M%d)' % rr, hrs[k_i], x.N2)
+        wf(s, r, 14, '=INDEX($C$4:$C$23,MATCH(N%d,$B$4:$B$23,0))' % rr, cen[k_i], x.B)
+        if cen[k_i]: adj = ''; Fv = ''; xv = '#N/A'; yv = '#N/A'
+        else:
+            adj = prev + (N + 1 - prev) / (1 + N - k_i); prev = adj; Fv = (adj - 0.3) / (N + 0.4); xv = math.log(hrs[k_i]); yv = math.log(math.log(1 / (1 - Fv))); xp.append(xv); yp.append(yv)
+        wf(s, r, 15, '=IF(O%d=1,"",MAX(P$3:P%d)+(%d-MAX(P$3:P%d))/(%d-M%d))' % (rr, rr - 1, N + 1, rr - 1, N + 2, rr), adj, x.N4)
+        wf(s, r, 16, '=IF(P%d="","",(P%d-0.3)/(%d+0.4))' % (rr, rr, N), Fv, x.N4)
+        wf(s, r, 17, '=IF(P%d="",NA(),LN(N%d))' % (rr, rr), xv, x.N4)
+        wf(s, r, 18, '=IF(P%d="",NA(),LN(LN(1/(1-Q%d))))' % (rr, rr), yv, x.N4)
+    s.write(2, 20, 'Fitted line x', H); s.write(2, 21, 'Fitted line y', H); s.set_column('U:V', 14)
+    for j_, xl in enumerate((80, 1500)):
+        r = 3 + j_; s.write(r, 20, math.log(xl), x.N4)
+        wf(s, r, 21, '=$H$3*(U%d-LN($H$4))' % (r + 1), A.KH * (math.log(xl) - math.log(A.LH)), x.N4)
     def ch(k):
-        k.col_chart(k.ws('Reliability'), 'J3', 'Hours observed by unit', 'Reliability', '$A$4:$A$23', '$B$4:$B$23', name='Hours', yt='Hours', size=(560, 300), yfmt='0', ymin=0)
+        c = k.wb.add_chart({'type': 'scatter'})
+        c.add_series({'name': 'Failures', 'categories': "='Reliability'!$R$4:$R$23", 'values': "='Reliability'!$S$4:$S$23", 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': GOLD}, 'border': {'color': INKC}}})
+        c.add_series({'name': 'Fitted Weibull', 'categories': "='Reliability'!$U$4:$U$5", 'values': "='Reliability'!$V$4:$V$5", 'line': {'color': '#E02020', 'width': 1.5}, 'marker': {'type': 'none'}})
+        k._fmt_chart(c, 'Weibull probability plot: points near the line mean a Weibull fits', 'ln(hours)', 'ln(-ln(1 - F))', (580, 340), legend='bottom')
+        c.set_x_axis({'name': 'ln(hours)', 'name_font': {'size': 10}, 'min': 4, 'max': 7.5, 'major_unit': 0.5, 'major_gridlines': {'visible': False}}); k.ws('Reliability').insert_chart('G21', c)
     cov('analytics', 'reliability-modelling-and-weibull-life-data')
     return ch

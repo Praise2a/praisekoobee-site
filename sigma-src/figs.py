@@ -85,20 +85,19 @@ def pareto(title, cats, vals, caption, ylabel='Count'):
     s += '<text x="%d" y="%d" fill="%s" font-size="11.5">Bars and line share one scale: the top is the total (100%%)</text>' % (x0 + 6, y0 - 8, MUTED)
     return _wrap(s, title, caption, h=max(H, y1 + 17 + lh + 6))
 
-def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None):
+def histogram(title, edges, counts, caption, xlabel='', lsl=None, usl=None, ylabel='Number of readings'):
     x0, y0, x1, y1 = 56, 24, 520, 230; n = len(counts); bw = (x1 - x0) / n; ymax = max(counts) * 1.15
-    s = _axes(x0, y0, x1, y1, xlabel, 'Number of readings')
-    for i, c in enumerate(counts):
-        hh = (y1 - y0) * c / ymax
-        s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity=".85" stroke="var(--bg,#fff)"/>' % (x0 + i * bw, y1 - hh, bw, hh, ACC)
-        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="middle">%d</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, c)
-    for i, e in enumerate(edges):
-        s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (x0 + i * bw, y1 + 14, MUTED, e)
-    lo, hi = edges[0], edges[-1]
-    for lim, lab in ((lsl, 'LSL'), (usl, 'USL')):
+    s = _axes(x0, y0, x1, y1, xlabel, ylabel); lo, hi = edges[0], edges[-1]
+    for lim, lab in ((lsl, 'LSL'), (usl, 'USL')):   # limit lines first, so bars and their counts are drawn over them
         if lim is not None:
             x = x0 + (lim - lo) / (hi - lo) * (x1 - x0)
             s += '<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="2" stroke-dasharray="5 4"/><text x="%.1f" y="%d" fill="%s" font-size="12" text-anchor="middle">%s</text>' % (x, y0, x, y1, INK, x, y0 - 6, INK, lab)
+    for i, c in enumerate(counts):
+        hh = (y1 - y0) * c / ymax
+        s += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" opacity=".85" stroke="var(--bg,#fff)"/>' % (x0 + i * bw, y1 - hh, bw, hh, ACC)
+        s += '<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="middle" stroke="%s" stroke-width="3.5" paint-order="stroke">%d</text>' % (x0 + i * bw + bw / 2, y1 - hh - 3, INK, PANEL, c)
+    for i, e in enumerate(edges):
+        s += '<text x="%.1f" y="%d" fill="%s" font-size="11.5" text-anchor="middle">%g</text>' % (x0 + i * bw, y1 + 14, MUTED, e)
     return _wrap(s, title, caption)
 
 def scatter(title, xs, ys, caption, xlabel, ylabel, fit=None):

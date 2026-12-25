@@ -82,7 +82,7 @@ def team(x):
     import ybd2 as D
     k = kit_of(x, 'Black team'); s, m, sv, tr = (k.ws(n) for n in ('Skills', 'Meeting', 'Survey', 'Training'))
     k.col_chart(s, 'J3', 'Best coverage by skill (0 to 3)', 'Skills', '$B$3:$G$3', '$B$9:$G$9', name='Best', yt='Score', size=(500, 280), yfmt='0', ymin=0, ymax=3)
-    k.col_chart(m, 'E3', 'Share of meeting airtime (%)', 'Meeting', '$A$4:$A$9', '$C$4:$C$9', name='%', yt='%', size=(500, 280), yfmt='0', ymin=0)
+    k.col_chart(m, 'K3', 'Share of meeting airtime (%)', 'Meeting', '$A$4:$A$9', '$C$4:$C$9', name='%', yt='%', size=(500, 280), yfmt='0', ymin=0)
     k.line_chart(m, 'A18', 'Action closure by week (%)', 'Meeting', '$B$12:$I$12', [('Closure %', '$B$15:$I$15', INKC, False, True)], xt='Week', yt='%', size=(560, 280), yfmt='0', ymin=0, ymax=100)
     k.col_chart(sv, 'J3', 'Team health, average score', 'Survey', '$B$3:$G$3', '$B$10:$G$10', name='Average', yt='1 to 5', size=(500, 280), yfmt='0.0', ymin=1, ymax=5)
     k.col_chart(tr, 'Q3', 'Training cost by group ($)', 'Training', '$A$4:$A$%d' % (3 + len(D.REQ)), '$H$4:$H$%d' % (3 + len(D.REQ)), name='Cost', yt='$', size=(480, 280), yfmt='#,##0', ymin=0)

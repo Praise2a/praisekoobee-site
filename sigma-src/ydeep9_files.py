@@ -164,7 +164,7 @@ def write(outdir):
     sc.write_row('F10', ['Day', 'Reject %'], H)
     for n, (dy, nn, r_) in enumerate(XWEEK): sc.write(10 + n, 5, dy, B); sc.write(10 + n, 6, round(100 * r_ / nn, 1), N1)
     sc.write_row('F17', ['', 'Before', 'After'], H); sc.write('F18', 'Standard deviation', B); sc.write('G18', round(st.stdev(XYB), 2), N2); sc.write('H18', round(st.stdev(XYA), 2), N2)
-    k.col_chart(sc, 'A18', 'Availability, performance, quality, OEE and TEEP (solution, %)', 'Solution chart', '$A$4:$A$8', '$B$4:$B$8', name='%', yt='%', size=(520, 280), yfmt='0', ymin=0, ymax=100)
+    k.col_chart(sc, 'A20', 'Availability, performance, quality, OEE and TEEP (solution, %)', 'Solution chart', '$A$4:$A$8', '$B$4:$B$8', name='%', yt='%', size=(520, 260), yfmt='0', ymin=0, ymax=100)
     k.pareto(sc, 'J3', 'Customer claims by reason (solution)', 'Solution chart', '$A$11:$A$15', '$B$11:$B$15', '$C$11:$C$15', yt='Claims', size=(520, 280))
     k.gantt(sc, 'J18', 'Gantt chart (solution)', 'Solution chart', '$F$4:$F$8', '$G$4:$G$8', '$H$4:$H$8', size=(520, 280))
     k.col_chart(sc, 'A34', 'Reject rate by day (solution, %)', 'Solution chart', '$F$11:$F$15', '$G$11:$G$15', name='Reject %', yt='%', size=(520, 280), yfmt='0', ymin=0)

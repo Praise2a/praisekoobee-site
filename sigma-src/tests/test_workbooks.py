@@ -41,6 +41,15 @@ def check(path):
     if 'Solution filled' in wbk.sheetnames:
         typed = [c.coordinate for row in wbk['Solution filled'].iter_rows() for c in row if isinstance(c.value, (int, float)) and not isinstance(c.value, bool) and c.fill and c.fill.fill_type and c.fill.fgColor.rgb == 'FFFFF4CC']
         if typed: problems.append('typed numbers in answer cells of Solution filled: ' + ', '.join(typed[:6]))
+    # unrounded numbers: a non-integer value shown in General format prints up to 15 digits and crowds the cell
+    wbv = openpyxl.load_workbook(path, data_only=True); raw = []
+    for ws in wbv.worksheets:
+        if ws.sheet_state != 'visible': continue
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if isinstance(v, float) and not isinstance(v, bool) and not float(v).is_integer() and c.number_format == 'General' and len(repr(v)) > 8: raw.append('%s!%s' % (ws.title, c.coordinate))
+    if raw: problems.append('unrounded numbers in General format (%d cells): %s' % (len(raw), ', '.join(raw[:6])))
     clip = xlclip.scan(path)
     if clip: problems.append('text cut off or broken in a column: ' + '; '.join('%s col %d (%s)' % (a, b, d) for a, b, _, d in clip[:4]))
     return problems, len(charts), sheets

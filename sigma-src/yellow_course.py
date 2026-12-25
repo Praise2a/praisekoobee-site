@@ -45,3 +45,10 @@ def lessons():
 def content(lid):
     for les in yc1.LESSONS + yc2.LESSONS:
         if les['id'] == lid: return les
+
+try:
+    import yb_figs as _ybf
+    for _l in yc1.LESSONS + yc2.LESSONS:
+        _f = _ybf.FIGS.get(_l.get('slug'))
+        if _f and '<figure' not in _l.get('learn', ''): _l['learn'] = _l['learn'] + '<h3>%s</h3>%s' % _f
+except ImportError: pass

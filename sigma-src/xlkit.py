@@ -131,9 +131,9 @@ class Kit:
             if ymax is not None: va['max'] = ymax
             ch.set_x_axis(va); ch.set_y_axis({'name': xt, 'name_font': {'size': 10}, 'reverse': True, 'crossing': 'max', 'major_gridlines': {'visible': False}})
         ws.insert_chart(anchor, ch); return ch
-    def scatter(self, ws, anchor, title, sheet, xr, yr, xt='', yt='', size=(560, 320), xmin=None, xmax=None, ymin=None, ymax=None, trend=True):
+    def scatter(self, ws, anchor, title, sheet, xr, yr, xt='', yt='', size=(560, 320), xmin=None, xmax=None, ymin=None, ymax=None, trend=True, eq=True):
         ch = self.wb.add_chart({'type': 'scatter'}); s = {'name': 'Observations', 'categories': "='%s'!%s" % (sheet, xr), 'values': "='%s'!%s" % (sheet, yr), 'marker': {'type': 'circle', 'size': 7, 'fill': {'color': GOLD}, 'border': {'color': INKC}}}
-        if trend: s['trendline'] = {'type': 'linear', 'display_equation': True, 'display_r_squared': True, 'line': {'color': INKC, 'width': 1.5}}
+        if trend: s['trendline'] = {'type': 'linear', 'display_equation': eq, 'display_r_squared': eq, 'line': {'color': INKC, 'width': 1.5}}
         ch.add_series(s); self._fmt_chart(ch, title, xt, yt, size, legend=None)
         xa = {'name': xt, 'name_font': {'size': 10}}; ya = {'name': yt, 'name_font': {'size': 10}}
         if xmin is not None: xa['min'] = xmin
@@ -142,6 +142,56 @@ class Kit:
         if ymax is not None: ya['max'] = ymax
         xa['major_gridlines'] = {'visible': False}; ya['major_gridlines'] = {'visible': True, 'line': {'color': '#D9D9D9', 'width': 0.5}}
         ch.set_x_axis(xa); ch.set_y_axis(ya); ws.insert_chart(anchor, ch); return ch
+    def step_chart(self, ws, anchor, title, sheet, val_rng, ucl_rng, lcl_rng, vals, uvals, lvals, cl=None, xt='Sample', yt='', size=(540, 320), yfmt='0.00', ymin=None, ymax=None, val_name='Value'):
+        """Control chart whose limits change with the sample size: each limit is flat across its own sample and jumps vertically to the next one, as Minitab draws it.
+        val_rng, ucl_rng, lcl_rng: column ranges such as "'Sheet'!$D$5:$D$19" (or $D$5:$D$19 on `sheet`). vals, uvals, lvals: cached values (None for a blank row). cl: (cell_ref, cached) for a constant centre line.
+        Everything the chart draws sits in helper columns on the hidden Calc sheet and is read from the cells, so it follows the data."""
+        import re as _re
+        def parse(rg):
+            sh = sheet
+            if '!' in rg: sh, rg = rg.rsplit('!', 1); sh = sh.strip("'")
+            m = _re.match(r"\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$", rg); return sh, m.group(1), int(m.group(2)), int(m.group(4))
+        n = len(vals); NP = '#N/A'
+        (sv, cv, rv, _e1), (su, cu, ru, _e2), (sl, cl_, rl, _e3) = parse(val_rng), parse(ucl_rng), parse(lcl_rng)
+        cs = self._calc(); c0 = self._cc; self._cc += 9
+        R = lambda c, r: "'%s'!$%s$%d" % (c[0], c[1], r)
+        for j, hd in enumerate((val_name, 'Sample', 'Signal', 'Step x', 'UCL', 'LCL', 'Centre x', 'Centre')): cs.write(0, c0 + j, hd)
+        sig = []
+        for i in range(n):
+            v, u, l = vals[i], uvals[i], lvals[i]; src = R((sv, cv), rv + i); su_ = R((su, cu), ru + i); sl_ = R((sl, cl_), rl + i)
+            cs.write_formula(1 + i, c0, '=IF(ISNUMBER(%s),%s,NA())' % (src, src), None, v if v is not None else NP)
+            cs.write(1 + i, c0 + 1, i + 1)
+            hit = v is not None and u is not None and l is not None and (v > u or v < l); sig.append(v if hit else None)
+            cs.write_formula(1 + i, c0 + 2, '=IF(AND(ISNUMBER(%s),ISNUMBER(%s),ISNUMBER(%s)),IF(OR(%s>%s,%s<%s),%s,NA()),NA())' % (src, su_, sl_, src, su_, src, sl_, src), None, v if hit else NP)
+        xs, us, ls = [], [], []
+        for i in range(n):
+            su_ = R((su, cu), ru + i); sl_ = R((sl, cl_), rl + i)
+            for k, dx in enumerate((-0.5, 0.5)):
+                r = 1 + 2 * i + k; xs.append(i + 1 + dx); us.append(uvals[i]); ls.append(lvals[i])
+                cs.write(r, c0 + 3, i + 1 + dx)
+                cs.write_formula(r, c0 + 4, '=IF(ISNUMBER(%s),%s,NA())' % (su_, su_), None, uvals[i] if uvals[i] is not None else NP)
+                cs.write_formula(r, c0 + 5, '=IF(ISNUMBER(%s),%s,NA())' % (sl_, sl_), None, lvals[i] if lvals[i] is not None else NP)
+        if cl:
+            for k, x in enumerate((0.5, n + 0.5)):
+                cs.write(1 + k, c0 + 6, x); cs.write_formula(1 + k, c0 + 7, '=IF(ISNUMBER(%s),%s,NA())' % (cl[0], cl[0]), None, cl[1] if cl[1] is not None else NP)
+        col = lambda j: _col(c0 + j); rng = lambda j, a, b: "='Calc'!$%s$%d:$%s$%d" % (col(j), a, col(j), b)
+        ch = self.wb.add_chart({'type': 'scatter', 'subtype': 'straight_with_markers'})
+        samp = list(range(1, n + 1))
+        ch.add_series({'name': val_name, 'categories': rng(1, 2, n + 1), 'categories_data': samp, 'values': rng(0, 2, n + 1), 'values_data': [v for v in vals],
+                       'line': {'color': '#1F5FD0', 'width': 1.5}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': '#1F5FD0'}, 'border': {'color': '#1F5FD0'}}})
+        ch.add_series({'name': 'Outside its limits', 'categories': rng(1, 2, n + 1), 'categories_data': samp, 'values': rng(2, 2, n + 1), 'values_data': sig,
+                       'line': {'none': True}, 'marker': {'type': 'square', 'size': 6, 'fill': {'color': '#D62828'}, 'border': {'color': '#7A0000', 'width': 0.75}}})
+        for j, nm, ys in ((4, 'UCL', us), (5, 'LCL', ls)):
+            ch.add_series({'name': nm, 'categories': rng(3, 2, 2 * n + 1), 'categories_data': xs, 'values': rng(j, 2, 2 * n + 1), 'values_data': ys,
+                           'line': {'color': '#E02020', 'width': 1.0, 'dash_type': 'solid'}, 'marker': {'type': 'none'},
+                           'data_labels': {'series_name': True, 'value': True, 'separator': ' = ', 'num_format': yfmt, 'custom': [{'delete': True}] * (2 * n - 1), 'position': 'right', 'font': {'size': 10, 'color': '#333333'}}})
+        if cl:
+            ch.add_series({'name': 'Centre line', 'categories': rng(6, 2, 3), 'categories_data': [0.5, n + 0.5], 'values': rng(7, 2, 3), 'values_data': [cl[1], cl[1]],
+                           'line': {'color': '#2E8B3E', 'width': 1.0, 'dash_type': 'solid'}, 'marker': {'type': 'none'}})
+        ch.show_blanks_as('gap'); ch.show_na_as_empty_cell()
+        self._fmt_chart(ch, title, xt, yt, size, legend=None, yfmt=yfmt, ymin=ymin, ymax=ymax, plot_right=True); ch.set_plotarea({'layout': {'x': 0.12, 'y': 0.13, 'width': 0.68, 'height': 0.62}})
+        ch.set_x_axis({'name': xt, 'name_font': {'size': 10}, 'min': 0, 'max': n + 1, 'major_unit': 1 if n <= 20 else 5, 'num_format': '0', 'label_position': 'low', 'major_gridlines': {'visible': False}})
+        ws.insert_chart(anchor, ch); return ch
     def line_chart(self, ws, anchor, title, sheet, cats, series, xt='', yt='', size=(620, 320), yfmt=None, ymin=None, ymax=None, sig=None):
         """series: (name, range, color, dashed, marker). sig: dict(sheet, val, ucl, lcl, r0, vals, uvals, lvals) adds red marks where a point is outside its own limits."""
         ch = self.wb.add_chart({'type': 'line'})
@@ -195,3 +245,5 @@ class Kit:
             if w.get_name() != 'Steps': w.set_landscape()   # worked tabs have data and charts side by side: landscape prints them larger
         self.wb.close()
         import xlpost; xlpost.harden(self.wb.filename)
+
+import mbx_fmt; mbx_fmt.install()   # readable number formats on every workbook

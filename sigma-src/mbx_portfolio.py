@@ -50,7 +50,7 @@ def write(outdir):
     import mbx_add12; _ch12 = [mbx_add12.perf(x), mbx_add12.pmp(x)]
     k = kit_of(x, 'Master portfolio')
     k.col_chart(k.ws('PERT'), 'I12', 'Expected duration by activity (weeks)', 'PERT', '$A$4:$A$8', '$E$4:$E$8', name='Weeks', yt='Weeks', size=(480, 280), yfmt='0.0', ymin=0)
-    k.col_chart(k.ws('Overlap'), 'D3', 'Share of steps in common by pair', 'Overlap', '$A$10:$A$15', '$B$10:$B$15', name='Share', yt='Share', size=(520, 280), yfmt='0%', ymin=0)
+    k.col_chart(k.ws('Overlap'), 'H3', 'Share of steps in common by pair', 'Overlap', '$A$10:$A$15', '$B$10:$B$15', name='Share', yt='Share', size=(520, 280), yfmt='0%', ymin=0)
     k.col_chart(k.ws('Supply'), 'F3', 'Backlog at month end (hours)', 'Supply', '$A$7:$A$12', '$C$7:$C$12', name='Hours', yt='Hours', size=(480, 280), yfmt='0', ymin=0)
     k.col_chart(k.ws('Earned value'), 'D3', 'Planned value, earned value and actual cost ($)', 'Earned value', '$A$19:$A$21', '$B$19:$B$21', name='$', yt='$', size=(480, 280), yfmt='#,##0', ymin=0)
     k.col_chart(k.ws('Costing'), 'G3', 'Overhead per unit by activity ($)', 'Costing', '$A$14:$A$15', '$C$14:$C$15', name='$ a unit', yt='$ a unit', size=(440, 280), yfmt='0.00', ymin=0)

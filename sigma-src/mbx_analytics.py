@@ -81,10 +81,10 @@ def write(outdir):
     import mbx_add10; _chs = [mbx_add10.attr(x), mbx_add10.cap(x), mbx_add10.ts(x), mbx_add10.logit(x)]; import mbx_add11; _chs += [mbx_add11.fit(x), mbx_add11.nested(x), mbx_add11.sim(x), mbx_add11.rel(x)]; import mbx_add12; _chs += [mbx_add12.reg(x), mbx_add12.frac(x), mbx_add12.rsm(x), mbx_add12.dm(x), mbx_add12.concept(x)]
     k = kit_of(x, 'Master analytics')
     k.col_chart(k.ws('Gage'), 'H17', 'Share of total variance by source (%)', 'Gage', '$A$25:$A$28', '$C$25:$C$28', name='%', yt='% of total', size=(480, 280), yfmt='0', ymin=0)
-    k.col_chart(k.ws('Capability'), 'D3', 'Cpk and its 95% interval', 'Capability', '$A$18:$A$21', '$B$18:$B$21', name='Cpk', yt='Cpk', size=(440, 280), yfmt='0.00', ymin=0)
+    k.col_chart(k.ws('Capability'), 'D3', 'Cpk and its 95% interval', 'Capability', '$A$17:$A$20', '$B$17:$B$20', name='Cpk', yt='Cpk', size=(440, 280), yfmt='0.00', ymin=0)
     k.col_chart(k.ws('QFD'), 'A12', 'Share of total score by characteristic (%)', 'QFD', '$B$3:$E$3', '$B$9:$E$9', name='%', yt='%', size=(600, 280), yfmt='0', ymin=0)
     k.col_chart(k.ws('Tolerance'), 'D3', 'Stack against the specification (mm)', 'Tolerance', '$A$16:$A$18', '$B$16:$B$18', name='mm', yt='mm', size=(440, 280), yfmt='0.00', ymin=0)
-    k.col_chart(k.ws('Model check'), 'E3', 'Model against the baseline', 'Model check', '$A$18:$A$21', '$B$18:$B$21', name='Share', yt='Share', size=(480, 280), yfmt='0%', ymin=0, ymax=1)
+    k.col_chart(k.ws('Model check'), 'E3', 'Model against the baseline', 'Model check', '$A$17:$A$20', '$B$17:$B$20', name='Share', yt='Share', size=(480, 280), yfmt='0%', ymin=0, ymax=1)
     for _c in _chs: _c(k)
     def ex(xs_):
         L = Lay(xs_)

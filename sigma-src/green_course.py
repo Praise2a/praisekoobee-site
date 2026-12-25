@@ -30,3 +30,6 @@ def _apply_deep():
             for les in getattr(mod, 'LESSONS', []): deep[les['slug']] = les
     ALL[:] = [deep.get(l['slug'], l) for l in ALL]
 _apply_deep()
+
+import belt_fix
+belt_fix.fix(ALL, 'Green Belt')
