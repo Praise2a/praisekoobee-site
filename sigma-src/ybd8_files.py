@@ -17,4 +17,4 @@ def write(outdir):
     for i, (n, nom, tol) in enumerate(D.T_PARTS): t.write(3 + i, 0, n, B); t.write(3 + i, 1, nom, IN); t.write(3 + i, 2, tol, IN)
     t.write('A9', 'Worst case', H); t.write_formula('B9', '=SUM(C4:C7)', N4, D.WC); t.write('A10', 'RSS', H); t.write_formula('B10', '=SQRT(SUMSQ(C4:C7))', N4, D.RSS); t.write('A11', 'Specification', H); t.write('B11', D.SPECT, IN)
     t.write('A12', 'Loss at limit ($)', H); t.write('B12', 90, IN); t.write('A13', 'k', H); t.write_formula('B13', '=B12/B11^2', N2, D.K); t.write('A14', 'Deviation (mm)', H); t.write('B14', 0.3, IN); t.write('A15', 'Loss', H); t.write_formula('B15', '=B13*B14^2', N2, D.LOSS_EDGE)
-    x.close()
+    import ybx_ex; ybx_ex.design(x)

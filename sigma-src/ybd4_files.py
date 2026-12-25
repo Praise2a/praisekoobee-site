@@ -37,4 +37,4 @@ def write(outdir):
     c.write('I6', 'Within sigma', H); c.write_formula('J6', '=AVERAGE(G4:G23)/2.326', N4, D.SDW); c.write('I7', 'Overall sigma', H); c.write('J7', D.SDO, N4)
     c.write('I8', 'Cp', H); c.write_formula('J8', '=(J4-J3)/(6*J6)', N2, D.CP); c.write('I9', 'Cpk', H); c.write_formula('J9', '=MIN(J4-J5,J5-J3)/(3*J6)', N2, D.CPK)
     c.write('I10', 'Pp', H); c.write_formula('J10', '=(J4-J3)/(6*J7)', N2, D.PP); c.write('I11', 'Ppk', H); c.write_formula('J11', '=MIN(J4-J5,J5-J3)/(3*J7)', N2, D.PPK)
-    x.close()
+    import ybx_ex; ybx_ex.measure(x)

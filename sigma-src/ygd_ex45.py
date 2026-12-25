@@ -87,7 +87,7 @@ def ch_control(k, ws, R, tag):
     fill = tag != 'Exercise'; x, q, p = R['xb'], R['q'], R['pt']; c = lambda i: q.cell(i, 1)
     k.ctrl_chart(ws, 'A4', 'X-bar chart of your subgroup means', tag, x.L(0), x.L(5), x.r0, [float(v) if fill else None for v in CXB], c(0), c(2), c(3), CGM if fill else None, CUX if fill else None, CLX if fill else None, xt='Subgroup', yt='g', size=(520, 300))
     k.limit_chart(ws, 'J4', 'Range chart of your subgroup ranges', tag, x.L(0), x.L(6), x.r0, [float(v) if fill else None for v in CRG], [('UCL R', c(4), CUR if fill else None, GREY, 'dash'), ('R-bar', c(1), CRB if fill else None, GOLD, 'solid')], hi=(c(4), CUR if fill else None), xt='Subgroup', yt='g', size=(520, 300), val_name='Range')
-    k.line_chart(ws, 'A21', 'p chart: your p, UCL and LCL by day', tag, p.rng(0), [('p', p.rng(3), INKC, False, True), ('UCL', p.rng(4), GREY, True, False), ('LCL', p.rng(5), GREY, True, False)], xt='Day', yt='Share rejected', size=(520, 300), yfmt='0.00', ymin=0)
+    k.line_chart(ws, 'A21', 'p chart: your p, UCL and LCL by day', tag, p.rng(0), [('p', p.rng(3), INKC, False, True), ('UCL', p.rng(4), GREY, True, False), ('LCL', p.rng(5), GREY, True, False)], xt='Day', yt='Share rejected', size=(520, 300), yfmt='0.00', ymin=0, sig=dict(sheet=tag, val=p.L(3), ucl=p.L(4), lcl=p.L(5), r0=p.r0, vals=[v if fill else None for v in CPP], uvals=[v if fill else None for v in CPU], lvals=[v if fill else None for v in CPL]))
     k.col_chart(ws, 'J21', 'OEE and its three factors (your answers)', tag, R['oee'].rng(0), R['oee'].rng(1), name='Percent', yt='%', size=(520, 300), yfmt='0%', ymin=0, ymax=1)
 
 def add_control(k):
@@ -95,9 +95,9 @@ def add_control(k):
     xr.set_landscape(); pc.set_landscape()
     xq = "'X-bar and R'!"; pq = "'p and c charts'!"; iq = "'Individuals'!"
     k.ctrl_chart(xr, 'A31', 'X-bar chart, 25 subgroups (limits from the first 20)', 'X-bar and R', 'A', 'G', 4, [float(v) for v in D5.XB], xq + '$K$3', xq + '$K$5', xq + '$K$6', D5.XBB, D5.UCLX, D5.LCLX, xt='Subgroup', yt='g', size=(560, 300))
-    k.limit_chart(xr, 'G31', 'R chart, 25 subgroups', 'X-bar and R', 'A', 'H', 4, [float(v) for v in D5.RG], [('UCL R', xq + '$K$7', D5.UCLR, GREY, 'dash'), ('R-bar', xq + '$K$4', D5.RB, GOLD, 'solid')], hi=(xq + '$K$7', D5.UCLR), xt='Subgroup', yt='g', size=(560, 300), val_name='Range')
-    k.line_chart(pc, 'A29', 'p chart: daily share rejected with per-day limits', 'p and c charts', '$A$4:$A$23', [('p', '$D$4:$D$23', INKC, False, True), ('UCL', '$E$4:$E$23', GREY, True, False), ('LCL', '$F$4:$F$23', GREY, True, False)], xt='Day', yt='Share rejected', size=(540, 300), yfmt='0.00', ymin=0)
-    k.ctrl_chart(pc, 'G29', 'c chart: defects per coil', 'p and c charts', 'J', 'K', 7, [float(v) for v in D5.CC], pq + '$N$6', pq + '$N$7', pq + '$N$8', D5.CBAR, float(D5.CU), float(D5.CL), xt='Coil', yt='Defects', size=(540, 300), yfmt='0')
+    k.limit_chart(xr, 'I31', 'R chart, 25 subgroups', 'X-bar and R', 'A', 'H', 4, [float(v) for v in D5.RG], [('UCL R', xq + '$K$7', D5.UCLR, GREY, 'dash'), ('R-bar', xq + '$K$4', D5.RB, GOLD, 'solid')], hi=(xq + '$K$7', D5.UCLR), xt='Subgroup', yt='g', size=(560, 300), val_name='Range')
+    k.line_chart(pc, 'A29', 'p chart: daily share rejected with per-day limits', 'p and c charts', '$A$4:$A$23', [('p', '$D$4:$D$23', INKC, False, True), ('UCL', '$E$4:$E$23', GREY, True, False), ('LCL', '$F$4:$F$23', GREY, True, False)], xt='Day', yt='Share rejected', size=(540, 300), yfmt='0.00', ymin=0, sig=dict(sheet='p and c charts', val='D', ucl='E', lcl='F', r0=4, vals=[float(v) for v in D5.PP], uvals=[float(v) for v in D5.PU], lvals=[float(v) for v in D5.PL]))
+    k.ctrl_chart(pc, 'H29', 'c chart: defects per coil', 'p and c charts', 'J', 'K', 7, [float(v) for v in D5.CC], pq + '$N$6', pq + '$N$7', pq + '$N$8', D5.CBAR, float(D5.CU), float(D5.CL), xt='Coil', yt='Defects', size=(540, 300), yfmt='0')
     k.ctrl_chart(ind, 'A28', 'Individuals chart of weekly yield (limits from the first 12 weeks)', 'Individuals', 'A', 'B', 4, [float(v) for v in D5.WK], iq + '$G$3', iq + '$G$5', iq + '$G$6', D5.XBAR, D5.UCLI, D5.LCLI, xt='Week', yt='Yield %', size=(560, 300))
     k.col_chart(oe, 'D3', 'OEE, its factors and TEEP', 'OEE', '$A$11:$A$15', '$B$11:$B$15', name='Percent', yt='%', size=(520, 290), yfmt='0%', ymin=0, ymax=1)
     more_steps(k, 4, EX_STEPS)

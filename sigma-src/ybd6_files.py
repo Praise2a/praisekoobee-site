@@ -24,4 +24,4 @@ def write(outdir):
         for k, v in enumerate(sc): p.write(4 + i, 1 + k, v, IN)
         p.write_formula(4 + i, 5, '=SUMPRODUCT(B5:E5,$B$4:$E$4)'.replace('B5:E5', 'B%d:E%d' % (5 + i, 5 + i)), N2, D.TOTS[i])
     p.write('A10', 'Cost', H); p.write('B10', D.COST, IN); p.write('A11', 'Annual savings', H); p.write('B11', D.SAVE, IN); p.write('A12', 'Payback, months', H); p.write_formula('B12', '=B10/B11*12', N2, D.PAYB); p.write('A13', 'NPV at 10%, 4 years', H); p.write_formula('B13', '=-B10+NPV(0.1,B11,B11,B11,B11)', M, D.NP)
-    x.close()
+    import ybx_ex; ybx_ex.improve(x)

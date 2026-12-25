@@ -28,4 +28,4 @@ def write(outdir):
     for i, (n, t_, c, v) in enumerate(D.GAP): g.write(3 + i, 0, n, B); g.write(3 + i, 1, t_, IN); g.write(3 + i, 2, c, IN); g.write(3 + i, 3, v, IN)
     g.write_row('A10', ['Waste', 'Minutes', 'Cumulative %'], H)
     for i, (n, v) in enumerate(D.LOSS): g.write(10 + i, 0, n, B); g.write(10 + i, 1, v, IN); g.write_formula(10 + i, 2, '=SUM($B$11:B%d)/SUM($B$11:$B$18)' % (11 + i), N4, float(D.CUM[i]))
-    x.close()
+    import ybx_ex; ybx_ex.analyze(x)

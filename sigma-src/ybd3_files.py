@@ -24,4 +24,4 @@ def write(outdir):
         w.write(12 + i, 0, o, B)
         for j in range(4): w.write(12 + i, 1 + j, int(D.SC4[i][j]), IN)
         w.write_formula(12 + i, 5, '=B%d*$G$4+C%d*$G$5+D%d*$G$6+E%d*$G$7' % ((13 + i,) * 4), N2, float(D.WS4[i]))
-    x.close()
+    import ybx_ex; ybx_ex.define(x)

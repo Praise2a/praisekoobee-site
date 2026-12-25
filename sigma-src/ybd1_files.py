@@ -28,4 +28,4 @@ def write(outdir):
     f.write('D5', 'NPV', H); f.write_formula('E5', '=B6+NPV(B3,B7:B11)', M, D.NPV0); f.write('D6', 'IRR', H); f.write_formula('E6', '=IRR(B6:B11)', P, D.IRR0); f.write('D7', 'Break-even tonnes', H); f.write('D8', 'Fixed cost', H); f.write('E8', D.FIXED, IN); f.write('D9', 'Price', H); f.write('E9', D.PRICE, IN); f.write('D10', 'Variable cost', H); f.write('E10', D.VC, IN); f.write_formula('E7', '=E8/(E9-E10)', N2, D.BE)
     f.write_row('A14', ['Sensitivity case', 'NPV'], H)
     for i, (n, v) in enumerate(D.SENS): f.write(14 + i, 0, n, B); f.write(14 + i, 1, v, M)
-    x.close()
+    import ybx_ex; ybx_ex.portfolio(x)

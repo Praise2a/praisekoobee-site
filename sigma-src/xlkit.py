@@ -132,11 +132,18 @@ class Kit:
         if ymin is not None: ya['min'] = ymin
         if ymax is not None: ya['max'] = ymax
         ch.set_x_axis(xa); ch.set_y_axis(ya); ws.insert_chart(anchor, ch); return ch
-    def line_chart(self, ws, anchor, title, sheet, cats, series, xt='', yt='', size=(620, 320), yfmt=None, ymin=None, ymax=None):
-        """series: (name, range, color, dashed, marker)."""
+    def line_chart(self, ws, anchor, title, sheet, cats, series, xt='', yt='', size=(620, 320), yfmt=None, ymin=None, ymax=None, sig=None):
+        """series: (name, range, color, dashed, marker). sig: dict(sheet, val, ucl, lcl, r0, vals, uvals, lvals) adds red marks where a point is outside its own limits."""
         ch = self.wb.add_chart({'type': 'line'})
         for nm, rg, colr, dashed, mk in series:
             ch.add_series({'name': nm, 'categories': "='%s'!%s" % (sheet, cats), 'values': ("=" + rg) if "!" in rg else "='%s'!%s" % (sheet, rg), 'line': {'color': colr, 'width': 1.5, 'dash_type': 'dash' if dashed else 'solid'}, 'marker': {'type': 'circle', 'size': 5, 'fill': {'color': colr}, 'border': {'color': colr}} if mk else {'type': 'none'}})
+        if sig:
+            cs = self._calc(); c0 = self._cc; self._cc += 2; q = "'%s'!" % sig['sheet']; n = len(sig['vals']); cs.write(0, c0, 'Signal')
+            for i in range(n):
+                v, u, l = sig['vals'][i], sig['uvals'][i], sig['lvals'][i]; r = sig['r0'] + i
+                cs.write_formula(1 + i, c0, '=IF(AND(ISNUMBER(%s$%s$%d),ISNUMBER(%s$%s$%d),OR(%s$%s$%d>%s$%s$%d,%s$%s$%d<%s$%s$%d)),%s$%s$%d,NA())' % (q, sig['val'], r, q, sig['ucl'], r, q, sig['val'], r, q, sig['ucl'], r, q, sig['val'], r, q, sig['lcl'], r, q, sig['val'], r), None, v if (v is not None and u is not None and (v > u or v < l)) else '#N/A')
+            ch.add_series({'name': 'Signal', 'categories': "='%s'!%s" % (sheet, cats), 'values': "='Calc'!$%s$2:$%s$%d" % (_col(c0), _col(c0), n + 1), 'line': {'none': True}, 'marker': {'type': 'circle', 'size': 9, 'fill': {'color': RED}, 'border': {'color': RED}}})
+            ch.show_na_as_empty_cell()
         self._fmt_chart(ch, title, xt, yt, size, legend='bottom', yfmt=yfmt, ymin=ymin, ymax=ymax); ws.insert_chart(anchor, ch); return ch
     def pareto(self, ws, anchor, title, sheet, cats, counts, cum, yt='Count', size=(620, 330)):
         ch = self.wb.add_chart({'type': 'column'}); ch.add_series({'name': 'Count', 'categories': "='%s'!%s" % (sheet, cats), 'values': "='%s'!%s" % (sheet, counts), 'fill': {'color': GOLD}})

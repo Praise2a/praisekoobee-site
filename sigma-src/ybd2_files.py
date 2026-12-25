@@ -31,4 +31,4 @@ def write(outdir):
     r.write_row('J3', ['Operator', 'Before', 'After'], H); r.set_column('J:L', 12)
     for i, (a, b) in enumerate(zip(D.PRE, D.POST)): r.write(3 + i, 9, i + 1, B); r.write(3 + i, 10, float(a), IN); r.write(3 + i, 11, float(b), IN)
     r.write('N3', 'Mean gain', H); r.write_formula('O3', '=AVERAGE(L4:L23)-AVERAGE(K4:K23)', N2, D.DM); r.write('N4', 'Paired t p-value', H); r.write_formula('O4', '=T.TEST(L4:L23,K4:K23,2,1)', x.N4, float(D.PT.pvalue)); r.set_column('N:N', 18)
-    x.close()
+    import ybx_ex; ybx_ex.team(x)

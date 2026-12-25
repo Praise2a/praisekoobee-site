@@ -20,4 +20,4 @@ def write(outdir):
     a = x.sheet('Audit', 'Monthly audit', {'A:C': 14}); a.write_row('A3', ['Month', 'Score', 'Standard'], H)
     for i, v in enumerate(D.AUDIT): a.write(3 + i, 0, i + 1, B); a.write(3 + i, 1, v, IN); a.write(3 + i, 2, D.STD, IN)
     a.write('E3', 'Slope per month', H); a.write_formula('F3', '=SLOPE(B4:B15,A4:A15)', N2, -D.DEC if False else float(__import__('numpy').polyfit(D.MO, D.AUDIT, 1)[0]))
-    x.close()
+    import ybx_ex; ybx_ex.control(x)
