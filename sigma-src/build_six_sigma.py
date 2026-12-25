@@ -528,6 +528,9 @@ def build_yellow_extras():
         ybd7_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'control'))
         import ybd8_files
         ybd8_files.write(os.path.join(OUT, 'black-belt', 'downloads', 'design'))
+        import ybx_gap1, ybx_gap2
+        ybx_gap1.write(os.path.join(OUT, 'black-belt', 'downloads', 'organize'))
+        ybx_gap2.write(os.path.join(OUT, 'black-belt', 'downloads', 'tools'))
     if live('master'):
         import mbx_plan, mbx_deploy, mbx_portfolio, mbx_training, mbx_coaching, mbx_analytics
         for _mod, _nm in ((mbx_plan, 'plan'), (mbx_deploy, 'deploy'), (mbx_portfolio, 'portfolio'), (mbx_training, 'training'), (mbx_coaching, 'coaching'), (mbx_analytics, 'analytics')):
@@ -556,7 +559,9 @@ import black_course
 _bsec = {(d, c): t for d, secs in _C.BLACK_SECTIONS.items() for (c, t, _s) in secs}
 for _les in (black_course.ALL if live('black') else []):
     _ = black_course.lessons()
-    _m = yc_base.render(dict(_les, eyebrow='Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _bsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
+    import mbx as _mbx, ybc as _ybc
+    _gdl = {'downloads': _ybc.DL(_mbx.COVERED[_les['slug']], 'the worked tab for this lesson with live formulas and a chart, and an exercise with a solution.')} if (_les['slug'] in _mbx.COVERED and not _les.get('downloads')) else {}
+    _m = yc_base.render(dict(_les, **_gdl, eyebrow='Black Belt \u00b7 %s.%s \u00b7 %s' % (_les['key'][0], _les['key'][1], _bsec[(_les['key'][0], _les['key'][1])]), minutes_text='learn, worked example, practice, check'))
     _m['terms_html'] = yc_base.terms_drawer(_les['terms'])
     build_lesson2('black', _les['id'], _m)
 import master_course
