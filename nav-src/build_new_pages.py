@@ -220,41 +220,123 @@ write('/assessment/', 'assessment', 'Operational Excellence Self-Assessment | Pr
 
 # Leadership case studies
 CASES = [
-    ('strategy-deployment', 'Strategy deployment', 'One scorecard for eight mills',
-     'How I set common priorities across Western Canada while accounting for the cost of performance gaps at each mill.',
-     """<p>When my responsibilities expanded from four operations in Saskatchewan to eight mills across two provinces, the business system had to work for more than 1,000 people. I needed a way to explain to executives why two mills working toward the same goal might need to tackle different problems first.</p>
-<h2>What to standardize</h2>
-<p>I carried the business system from Regina to the Alberta operations. We used one scorecard covering people, velocity, quality and cost. I worked with operations managers and superintendents to translate those priorities into more than ten measures and targets.</p>
-<p>For each site, I compared performance with a benchmark and calculated what the gap cost in dollars. Take quality as an example. A defect rate tells you how often something goes wrong. The cost per ton helps you decide where that problem deserves management attention.</p>
-<h2>What to leave to the mill</h2>
-<p>In a process control project involving three mills, I analysed claims and established a separate baseline for the cost of poor quality per ton at each mill. A single regional average would have hidden those starting points. Each operation could measure progress against its own baseline while using the same definition of cost.</p>
-<h2>How the weekly review worked</h2>
-<p>I presented performance to executive leadership every week. We closed each review with decisions, named owners and dates. That gave the next meeting a concrete starting point. We could return to the decision and ask what had changed at the mill.</p>
-<p class="pg-note"><b>Leadership lesson</b><br>Before asking two sites to follow the same action plan, ask what the performance gap costs at each one. The answer may change which problem each team takes on first.</p>"""),
+    ('strategy-deployment', 'Performance management', 'Standardizing KPI reporting across eight mills',
+     'How I used one reporting format, targets tailored to each product mix and weekly reviews to help mill leaders act on recurring performance gaps.',
+     """<p>Suppose a mill produces the same number of tonnes per hour two weeks in a row. Has performance held steady? Before I answer, I want to know what the mill ran. If the second week included more products that normally run faster, that steady number could be hiding a loss.</p>
+<p>That question captures the challenge I faced in standardizing KPI reporting across eight steel and tubular mills in Western Canada. I wanted leaders to see the same three measures in the same format, judge their results against the right targets for their product mix and take responsibility for investigating recurring gaps.</p>
+<h2>What belonged on one dashboard</h2>
+<p>I centred the reporting format on three key performance indicators — Yield, Availability and Productivity. Each gave leaders a different starting point for investigating a shortfall. Reading them together helped frame the questions for the weekly review.</p>
+<h3>Yield — where did the material go?</h3>
+<p>For a mill, one useful way to examine yield is to compare the weight of acceptable output with the weight of material entering a process. If the gap widens, I want to know where in the process the loss appears. For example, does it come from trimming material to meet a specification, or from rejecting a product after processing? Those losses call for different investigations.</p>
+<h3>Availability — how much planned time did we run?</h3>
+<p>A common measure of availability divides running time by planned production time. The distinction matters when comparing weeks. A mill scheduled for fewer hours can produce less even if it runs reliably throughout the time available. When availability falls, the next useful question is which interruptions consumed the most planned running time.</p>
+<h3>Productivity — what did we produce for the time used?</h3>
+<p>The denominator matters here. Tonnes per labour hour and tonnes per operating hour answer different questions. Adding people to a crew can change the first measure even when the line runs at exactly the same speed. For the example below, I use tonnes per operating hour to isolate the effect of product mix.</p>
+<p class="pg-note"><b>About the measures</b><br>These examples explain how to interpret the KPIs. The calculations and figures below illustrate the approach and do not disclose individual mill data or internal reporting formulas.</p>
+<h2>How product mix changes the target</h2>
+<p>I set targets for different product mixes and incorporated them into the dashboard alongside actual performance. Leaders could see what their mills were expected to achieve for the mix they ran that week. That gave us a way to examine a change in the result and a change in the target separately.</p>
+<p>Consider a simplified mill that runs two product families. Family A has a target rate of 100 tonnes per operating hour. Family B has a target rate of 60. In this example, both weeks have 100 operating hours, so we can calculate expected output by multiplying the hours for each family by its target rate.</p>
+<h3>Week one — 40 hours on A and 60 on B</h3>
+<p>Family A accounts for 4,000 expected tonnes and Family B for 3,600. The combined target is 7,600 tonnes, or 76 tonnes per operating hour. If the mill produces 7,600 tonnes, it meets target.</p>
+<h3>Week two — 70 hours on A and 30 on B</h3>
+<p>The new mix calls for 7,000 tonnes of A and 1,800 tonnes of B. The target rises to 8,800 tonnes, or 88 tonnes per operating hour. Actual production is still 7,600 tonnes.</p>
+<p class="pg-note"><b>What the dashboard reveals</b><br>Actual productivity stayed at 76 tonnes per operating hour. The second week finished 1,200 tonnes below its mix-adjusted target, a gap of 13.6%. The week-to-week comparison alone would have shown no change.</p>
+<p>That gap tells a leader where to start asking questions. It does not establish why the mill missed target. I would first check the recorded hours and product classifications, then break the result down by family. A shortfall concentrated in one family deserves a closer look at that product’s operating conditions.</p>
+<h2>Making the weekly review a leadership responsibility</h2>
+<p>I established a weekly review in which mill leaders examined their own results. The common format let us move from one operation to another while keeping the discussion focused on the same questions.</p>
+<ul class="pg-list">
+<li><strong>What changed?</strong> Compare the actual result with the target for that week’s mix. Check how each moved since the previous review.</li>
+<li><strong>Where is the gap recurring?</strong> Look back across comparable runs. Does the same issue follow a product family, a piece of equipment or a particular operating condition?</li>
+<li><strong>What needs a decision?</strong> Identify the evidence needed to investigate the pattern, agree on an owner and set a date for follow-up.</li>
+</ul>
+<h2>Recognizing a systemic pattern</h2>
+<p>A single missed target and a persistent shortfall need different responses. An isolated interruption may have an obvious cause that requires immediate attention. A series of smaller misses under similar conditions can be easier to overlook, especially when strong results elsewhere lift the weekly average.</p>
+<p>For example, imagine availability meets target each week while yield repeatedly drops on the same product family. I would ask the team to trace material losses through that family’s process steps. Starting with a general downtime investigation would take us away from the clearest signal in the data.</p>
+<p>A target describes the performance we expect. Statistical control limits describe the variation we see in a process over time. A process can be predictable and still fall short of its target. Conversely, a run of unusual results can merit investigation even when every point falls inside the control limits. That distinction matters when deciding whether to investigate a particular event or reconsider how the process normally operates.</p>
+<h2>Following through on action items</h2>
+<p>When the weekly review identified a pattern that suggested a systemic issue, leaders took action items. We closed the discussion with an owner and a due date. The following review gave us a place to return to the issue and check what the team had learned.</p>
+<p>For the yield example, an initial action might be to separate trim losses from rejected material for the next comparable runs. Once the team identifies the source and makes a change, the next question is whether yield improves when that family runs again. A week dominated by a different product could make the overall number look better while the original problem persists.</p>
+<p class="pg-note"><b>Leadership lesson</b><br>Across eight mills, I could ask every leader the same question even when their targets differed. When this product runs again, what evidence will tell us whether the action worked?</p>
+<h2>Further reading</h2>
+<p>These references provide technical context for the examples. The account of the eight mills comes from my own leadership experience.</p>
+<ul class="pg-list">
+<li>Vorne, <a href="https://www.oee.com/calculating-oee/">Calculating OEE</a> and <a href="https://www.oee.com/faq/">OEE frequently asked questions</a>, on planned production time and products with different cycle times.</li>
+<li>U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/productivity/overview.htm">Productivity overview</a>, on the relationship between output and labour hours.</li>
+<li>NIST/SEMATECH, <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm">What are control charts?</a>, on interpreting variation and nonrandom patterns.</li>
+</ul>"""),
     ('portfolio-management', 'Portfolio management', 'Leading a portfolio of 1,200+ improvement projects',
      'How we separated a promising business case from a realized financial result and reported both to leadership.',
-     """<p>A project can have a convincing business case long before it saves a dollar. With more than 1,200 improvement projects in the portfolio, I had to keep that distinction clear every week when I presented results to executive leadership.</p>
-<h2>Deciding which work to start</h2>
-<p>I required a business case before a project entered the portfolio. A team could make its case on safety, quality, cost, delivery or people. That mattered because a safety improvement deserves consideration even when the team cannot attach a credible savings figure to it.</p>
-<p>We limited the number of projects in progress. When a new proposal came forward, the practical question was which team had the capacity to finish it alongside its existing commitments.</p>
-<h2>Following the evidence</h2>
-<p>I designed a review process that tracked work from the initial hypothesis through sustainment. At the feasibility review, we examined whether the site could carry out the proposed change. I used Azure DevOps to track initiatives through these decisions.</p>
-<p>Consider a process control problem. We could use historical claims and the cost of poor quality per ton to establish the size of the loss. That figure described the problem. We still needed to see what changed in production and what Finance reported before discussing realized savings.</p>
-<h2>Reporting the result</h2>
-<p>The improvement portfolio under my leadership delivered <strong>$20M+ in realized savings, as reported by Finance</strong>. That figure reflects the combined work of the teams across the portfolio at a Canadian steel and tubular manufacturer.</p>
-<p class="pg-note"><b>Leadership lesson</b><br>Ask three questions at a portfolio review. What does the problem cost today? What could the proposed change recover? How much has Finance reported as realized? Each answer supports a different decision.</p>"""),
+     """<p>What does a quality problem cost us? How much of that cost can we recover? How much have we actually saved? In a weekly executive review, those questions can sound almost interchangeable. Each calls for different evidence, and each leads to a different decision.</p>
+<p>I built and led a team of five responsible for managing a portfolio of more than 1,200 improvement projects across eight mills at a Canadian steel and tubular manufacturer. The portfolio delivered <strong>$20M+ in realized savings, as reported by Finance</strong>. Behind that figure were hundreds of decisions about which problems to pursue, when to commit people and how to tell whether a change had held.</p>
+<h2>Deciding what deserved a place in the portfolio</h2>
+<p>I required a business case before a project entered the portfolio. The starting point was a problem tied to safety, quality, cost, delivery or people. A safety concern could warrant attention even when the team could not attach a credible dollar figure to it.</p>
+<p>I developed the <a href="/frameworks/profit/">PROFIT framework</a> to help teams make their case in improvement and capital reviews. I wanted decision makers to see who experienced the problem, what it cost the operation and what else might change if we acted. A proposal to increase production, for example, deserves a close look at the impact on quality and the capacity of the next operation.</p>
+<p>For capital planning, I also built a weighted decision matrix to rank more than 20 projects per site. The useful part of weighting the criteria is the conversation it forces before anyone sees the final ranking. How much weight should delivery carry? What evidence supports the score for quality? Which assumptions would change the order of the projects?</p>
+<h2>Protecting the capacity to finish</h2>
+<p>In an earlier role, I managed more than ten projects concurrently. I set up reviews with the vice president and project sponsors that ended with a decision to proceed or stop. At the scale of eight mills, that experience shaped how I thought about the work waiting for approval.</p>
+<p>We limited work in progress. Two proposals can each make a strong business case and still compete for the same maintenance window or engineering support. When that happens, approving both leaves the scheduling decision to the people already doing the work. I wanted that trade-off visible when leaders decided what to start.</p>
+<h2>What a project had to demonstrate</h2>
+<p>I designed and rolled out a business system that tracked initiatives in Azure DevOps through a series of decision points, from an initial hypothesis at Level 0 to sustainment at Level 5. At Level 2, I incorporated the six dimensions of the <a href="/frameworks/petrol/">PETROL feasibility checklist</a>. This was the point to examine whether a site could carry out the proposed change.</p>
+<p>Three questions illustrate how the evidence changes as a project advances.</p>
+<ul class="pg-list">
+<li><strong>Is the problem large enough to pursue?</strong> Establish the starting performance, the period it covers and the consequences for the operation.</li>
+<li><strong>Can the site implement the change?</strong> Identify the people, equipment access and operating conditions the work depends on.</li>
+<li><strong>Has the process improved?</strong> Compare performance under similar conditions and identify who will monitor it once the project team steps back.</li>
+</ul>
+<h2>What we learned from the cost of poor quality</h2>
+<p>In a process control project spanning three mills, I analysed claims data and established a separate baseline for the cost of poor quality per tonne at each site. The claims gave us a way to examine the losses customers were experiencing. Expressing cost per tonne helped put the financial exposure in the context of each mill’s production volume.</p>
+<p>Consider why the denominator matters. If a mill ships fewer tonnes and total claims fall by the same proportion, the claims cost per tonne has stayed flat. A lower total alone would give us little reason to conclude that the process had improved. We would also need to check that the claims and shipments covered comparable production periods.</p>
+<p>That baseline answered the first question about the size of the problem. The next step was to narrow the scope to the losses a proposed change could reasonably address. A process change aimed at one defect cannot take credit for every claim on the line.</p>
+<h2>How a financial claim can go wrong</h2>
+<p>Imagine that a team reduces rework and frees up several hours on a production line. The hours are a measurable operational gain. What they mean financially depends on what happens next.</p>
+<p>If the mill has orders waiting and the line limits shipments, the extra time may allow more product to reach customers. If demand is already covered, the benefit may instead come from avoiding consumables or overtime. Counting both the value of extra sales and the full cost of the same recovered hours could overstate the result.</p>
+<p>This example illustrates the distinction I bring to portfolio reviews. A project team can explain the physical change in hours, tonnes or defects. Finance reports the realized savings. The published $20M+ figure covers the combined portfolio across the mills. It cannot be assigned to the three-mill quality project or to any single framework.</p>
+<h2>What leadership needed each week</h2>
+<p>I presented portfolio performance and results to executive leadership weekly. We closed reviews with decisions, owners and dates. That made it possible to return to a specific commitment the following week. Had a sponsor resolved the resource conflict? Had the team established a reliable baseline? Was there enough evidence to advance the work?</p>
+<p class="pg-note"><b>Leadership lesson</b><br>Ask the project owner to explain what changed on the floor. Ask what portion of the original loss that change could address. Then ask what Finance reported. Keeping those answers separate protects the credibility of the whole portfolio.</p>
+<h2>Further reading</h2>
+<p>These American Society for Quality references explain the methods behind project selection and measurement. The portfolio figures come from my professional experience.</p>
+<ul class="pg-list">
+<li><a href="https://asq.org/quality-resources/decision-matrix">Decision matrix</a> — how to weigh criteria and compare options.</li>
+<li><a href="https://asq.org/quality-resources/dmaic">DMAIC</a> — how to establish a baseline, test improvements and maintain control.</li>
+</ul>"""),
     ('team-development', 'People leadership', 'Building and leading an operational excellence team of five',
      'How I connected analyst training to the decisions crews and supervisors make on the mill floor.',
-     """<p>I built and led a team of five supporting eight mills. With more mills than team members, I had to decide which skills every analyst needed and where deeper technical training would help.</p>
-<h2>Starting with the work</h2>
-<p>I hired and onboarded operational excellence analysts in Alberta and coached them as the business system expanded. My own experience working alongside unionized crews shaped how I approached that coaching.</p>
-<p>In an earlier project, I worked with crews to redesign a critical changeover. Average changeover time fell by 32.4%. The share of changeovers meeting the target rose from 13.5% to 93.5%, and the improvement held for 12 months. Those two measures tell different parts of the story. The average showed how much time we saved. The second showed how often a crew could count on meeting the target.</p>
-<h2>Choosing what to teach</h2>
-<p>I built training in value stream mapping so analysts could trace how work moved through an operation. Yellow Belt training and a toolkit for defining, measuring, analysing, improving and controlling a process gave the team a common approach to investigating problems.</p>
-<p>For more complex work, I developed a 20-day Black Belt curriculum and a 30-day masterclass in statistical process control and Lean analytics. A question like the one behind the changeover project explains why those skills matter. If the average improves, how can we tell whether the process is also more dependable?</p>
-<h2>What I look for in an analyst</h2>
-<p>I want an analyst to be able to stand beside a supervisor, explain what changed in the process and identify what the next shift should watch. That is the test I would use when deciding what to teach a new team.</p>
-<p class="pg-note"><b>Leadership lesson</b><br>Start with a decision a supervisor has to make. Work backwards from that decision to the evidence the analyst needs and the skills required to gather it.</p>""")
+     """<p>Early in my continuous improvement work, I helped redesign a critical changeover with unionized crews. We cut average changeover time by 32.4%. The result that stayed with me was how often crews could finish on target. That figure rose from 13.5% to 93.5%, and the improvement held for 12 months.</p>
+<p>Later, when I built and led an operational excellence team of five supporting eight mills, I kept coming back to the difference between those two measures. An analyst could calculate the average and deliver a technically correct report. Could that same analyst tell a superintendent how reliably the next shift could plan around the changeover?</p>
+<h2>Building a team across two provinces</h2>
+<p>My scope expanded from four operations in Saskatchewan to eight mills across Saskatchewan and Alberta, covering more than 1,000 employees. I hired and onboarded operational excellence analysts in Alberta, coached them and developed the training they would use.</p>
+<p>With five people supporting eight mills, we could not assign a dedicated analyst to every operation. I needed the team to have a common way of approaching an unfamiliar process. At the same time, crews at each mill knew details about the work that an analyst arriving from another site could easily miss.</p>
+<p>That tension shaped what I chose to teach. An analyst needed to be able to follow material through a process, listen to the people running it and decide which data would help settle a practical question.</p>
+<h2>What the changeover taught me about coaching</h2>
+<p>Think about the earlier changeover from a scheduler’s perspective. Before the redesign, roughly one changeover in seven met the target. Afterwards, more than nine in ten did. The increase was 80 percentage points. That gives a supervisor a different picture of the process than the reduction in average time alone.</p>
+<p>If I were coaching an analyst through that example, I would ask them to bring three things to the floor.</p>
+<ul class="pg-list">
+<li><strong>A clear start and finish.</strong> Agree with the crew on the events that mark the beginning and end of a changeover. A stopwatch is only useful once everyone is timing the same work.</li>
+<li><strong>A view of individual runs.</strong> Put the changeovers in time order and mark the target. Look for the runs that took longer and ask the crew what was happening at the time.</li>
+<li><strong>A way to check that the change lasts.</strong> Track both average time and the proportion meeting target. Check whether the improvement holds across comparable changeovers after the initial attention moves elsewhere.</li>
+</ul>
+<p>The changeover predates my leadership of the five-person team. It illustrates the kind of judgement I wanted analysts to develop when they worked with crews on a new problem.</p>
+<h2>Designing the training around decisions</h2>
+<h3>Where should we look first?</h3>
+<p>I developed value stream mapping and Yellow Belt training. Mapping the work helps an analyst see where material waits, where information changes hands and where an apparent delay may have started. A crew waiting for equipment at the line may be experiencing a problem that began during preparation on the previous shift.</p>
+<h3>What evidence would change our minds?</h3>
+<p>I built a toolkit around the five stages of DMAIC — Define, Measure, Analyse, Improve and Control. I also developed a 20-day Black Belt curriculum. A practical test for an analyst at the measurement stage is whether another person could use the same records and reproduce the baseline. If two analysts reach different answers, I want to understand why before asking a crew to change its routine.</p>
+<h3>When should a supervisor intervene?</h3>
+<p>I developed a 30-day masterclass in statistical process control and Lean analytics. This is where a technical judgement can affect an entire shift. Adjusting a process after every small movement can introduce more variation. Missing a genuine shift in performance can allow a problem to continue. An analyst needs to explain the evidence for intervening and what to watch if the team decides to wait.</p>
+<h2>Connecting the report to the floor</h2>
+<p>One example from my own work involved operating delays. I built a reporting process using SQL Server, Python and Power BI to replace manual data extracts. That work addressed how the data reached the analyst. The harder question for a coaching conversation is what the analyst should do with the report once it arrives.</p>
+<p>Imagine a dashboard showing that one delay category accounts for the most lost time. I would ask the analyst to walk through a few of those events with a supervisor. Does the code describe the original interruption or the waiting time that followed it? Could two crews have recorded the same event differently? The answers determine whether the next step is a change to the process, a clearer recording rule or a closer look at the equipment.</p>
+<h2>What I expect from a recommendation</h2>
+<p>My work took me from hands-on improvement activities with crews and superintendents to weekly performance reviews with executives. An analyst’s recommendation has to make sense in both settings. The crew needs to know what to try and how to tell whether it helped. The executive needs to know what decision is required and what risk comes with it.</p>
+<p>For a proposed change to preparation work, for example, I would start with a small trial on comparable changeovers. Agree on the safety requirements, identify who will observe the work and decide how to judge the trial before it begins. If a faster changeover simply transfers extra work to another crew, the team needs to see that consequence too.</p>
+<p class="pg-note"><b>Leadership lesson</b><br>When I think about developing an analyst, I start with the decision a supervisor faces on the next shift. Then I work backwards to the evidence, the conversation with the crew and the technical skills the analyst will need.</p>
+<h2>Further reading</h2>
+<p>These resources explain the methods used in the coaching examples. The changeover results come from my earlier work with production crews.</p>
+<ul class="pg-list">
+<li>American Society for Quality, <a href="https://asq.org/quality-resources/dmaic">DMAIC</a> and <a href="https://asq.org/quality-resources/pdca-cycle">Plan–Do–Check–Act</a>, on structured improvement and small-scale trials.</li>
+<li>NIST/SEMATECH, <a href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm">What are control charts?</a>, on identifying unusual process behaviour.</li>
+</ul>""")
 ]
 case_root = '/leadership-case-studies/'
 case_title = 'Leadership Case Studies'
