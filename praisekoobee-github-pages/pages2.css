@@ -77,3 +77,14 @@
 @media (max-width:820px){.as-opts{grid-template-columns:1fr 1fr}.as-score{grid-template-columns:1fr;gap:22px}.as-bars li{grid-template-columns:1fr 44px;gap:6px 10px}.as-bars .t{grid-column:1/-1;order:3}.as-prog{top:56px}}
 @media (max-width:340px){.as-opts{grid-template-columns:1fr}}
 @media print{.nav,footer,.as-prog,.as-actions,.pg-cta{display:none!important}.pg{padding:0}}
+
+/* About page leadership table */
+#impact + table{max-width:78ch;line-height:1.5}
+#impact + table th{white-space:normal}
+#impact + table th:first-child{width:38%;padding-left:0}
+#impact + table thead th{color:var(--atext,var(--accent));border-top:0}
+@media(max-width:480px){
+  #impact + table{font-size:.875rem}
+  #impact + table th,#impact + table td{padding:10px 4px;overflow-wrap:anywhere}
+  #impact + table th:first-child{width:43%}
+}
