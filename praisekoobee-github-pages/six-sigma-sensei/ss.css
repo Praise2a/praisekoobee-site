@@ -336,3 +336,6 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 @media (max-width:720px){body .lsx-grid.ssx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.lsx-card,.ssx-bar-fill{transition:none}.lsx-card:hover{transform:none}}
 .ssx .ss-comp{margin:0 0 30px}
+
+/* Manual and workbook pages: wide tables scroll inside the page on a phone instead of widening it */
+.ss-man,.ss-wb,.ss-prose{overflow-x:auto}
