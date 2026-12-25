@@ -255,6 +255,5 @@ button.btn-ghost,.ss-add button,.ss-ib{background-color:transparent}
 .lsx-more{margin-top:auto}
 .lsx-more[open]{z-index:8}
 .lsx-card:has(.lsx-more[open]){z-index:8}
-.lsx-card:not(:has(.lsx-more)) .lsx-stat{margin-top:auto}
 .lsx-more[open] .lsx-det{position:absolute;left:-23px;right:-23px;top:100%;margin-top:0;padding:16px 22px 18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.35)}
 :root[data-theme="light"] .lsx-more[open] .lsx-det{background:var(--card,#fffdf8);box-shadow:0 14px 30px rgba(60,45,20,.18)}
