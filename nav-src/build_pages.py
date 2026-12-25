@@ -124,7 +124,7 @@ HOME_MAIN = '''<main id="view-home">
       <li><b>8</b><span>Mills</span></li>
       <li><b>1,200+</b><span>Projects in portfolio</span></li>
       <li><b>$20M+</b><span>Realized savings</span></li>
-      <li><b>7</b><span>Original frameworks</span></li>
+      <li><b>8</b><span>Original frameworks</span></li>
     </ul>
     <p class="pk-metnote">These achievements reflect my leadership experience at a Canadian steel and tubular manufacturer. Financial savings were reported by Finance.</p>
   </div>
