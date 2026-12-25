@@ -319,6 +319,7 @@ body .lsx-grid.ssx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Belt colour on the top edge of each card, in both themes. */
 .ssx-card{border-top:3px solid var(--bc)}
 :root[data-theme="light"] .ssx-card{border-top:3px solid var(--bc)}
+.ssx-card:hover,:root[data-theme="light"] .ssx-card:hover{border-top-color:var(--bc)}
 html:not([data-theme="light"]) .ssx-black{border-top-color:#050404;box-shadow:inset 0 1px 0 #5A5248}
 html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4)}
 .lsx-kpi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:40px;padding:26px 28px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);color:inherit}
@@ -334,3 +335,4 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 @media (max-width:900px){.lsx-hero{grid-template-columns:1fr;gap:28px}.lsx-count{margin-left:0;order:3;width:100%}}
 @media (max-width:720px){body .lsx-grid.ssx-grid{grid-template-columns:1fr}.lsx-more[open] .lsx-det{position:static;margin-top:14px;padding:0;background:none;border:0;box-shadow:none}:root[data-theme="light"] .lsx-more[open] .lsx-det{background:none;box-shadow:none}.ssx-bar #ss-compare-toggle{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.lsx-card,.ssx-bar-fill{transition:none}.lsx-card:hover{transform:none}}
+.ssx .ss-comp{margin:0 0 30px}
