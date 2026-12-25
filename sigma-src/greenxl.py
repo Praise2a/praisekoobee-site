@@ -24,7 +24,7 @@ class Tbl:
         return self.rng(ci)
 
 class XSheet:
-    FMT = {'int': '#,##0', '1': '0.0', '2': '0.00', '3': '0.000', 'pct': '0.0%', 'money': '$#,##0', 'text': '@'}
+    FMT = {'int': '#,##0', '1': '0.0', '2': '0.00', '3': '0.000', '4': '0.0000', 'pct': '0.0%', 'money': '$#,##0', 'text': '@'}
     def __init__(self, k, name, title, widths, fill, items, landscape=True):
         self.k, self.name, self.fill, self.items = k, name, fill, items; self.ws = k.sheet(name, title, widths, landscape=landscape); self.ws.set_margins(0.4, 0.4, 0.5, 0.5); self._f = {}
     def _yellow(self, fmt):
@@ -44,9 +44,9 @@ class XSheet:
             for ci, v in enumerate(r):
                 if isinstance(v, Ans):
                     ws.write(row + 2 + ri, col + ci, v.value if self.fill else '', self._yellow(v.fmt))
-                    if not self.fill and self.items is not None:
+                    if not self.fill and self.items is not None and (len(rows) <= 4 or ri == 0):
                         val = round(100 * v.value, 1) if v.fmt == 'pct' else (round(v.value, 4) if isinstance(v.value, float) else v.value); unit = ' (%)' if v.fmt == 'pct' else ''
-                        self.items.append(('%s: %s, %s%s' % (title, r[0] if not isinstance(r[0], Ans) else ri + 1, headers[ci], unit) if ci else '%s: %s' % (title, headers[ci]), val, v.how))
+                        self.items.append(('%s: %s, %s%s' % (title, r[0] if not isinstance(r[0], Ans) else ri + 1, headers[ci], unit) + (' (worked for the first row; every row follows the same rule, see Solution filled)' if len(rows) > 4 else '') if ci else '%s: %s' % (title, headers[ci]), val, v.how))
                 else: ws.write(row + 2 + ri, col + ci, v, self._plain((fmts or {}).get(ci)))
         return Tbl(self.name, row + 2, col, len(rows), len(headers))
     def questions(self, row, col, title, qs):
@@ -64,7 +64,7 @@ def build(k, make_exercise, make_charts, recommendation, title):
     items = []
     ex = XSheet(k, 'Exercise', 'Exercise: %s (new data). Write your answers in the yellow cells; white cells are given' % title, make_exercise.widths, False, items); refs = make_exercise(ex)
     ec = k.sheet('Exercise chart', 'Exercise chart: draws from your answers on the Exercise tab', {'A:Z': 9}); ec.set_margins(0.4, 0.4, 0.5, 0.5)
-    ec.write('A2', 'The charts fill in as you type your answers on the Exercise tab.', k.NOTE); make_charts(k, ec, refs, 'Exercise')
+    ec.merge_range('A2:L2', 'The charts fill in as you type your answers on the Exercise tab.', k.NOTE); make_charts(k, ec, refs, 'Exercise')
     k.solution(items, recommendation)
     sx = XSheet(k, 'Solution filled', 'Solution: the Exercise tab filled in (the charts on Solution chart read this tab)', make_exercise.widths, True, None); srefs = make_exercise(sx)
     sc = k.sheet('Solution chart', 'Solution chart: the finished charts', {'A:Z': 9}); sc.set_margins(0.4, 0.4, 0.5, 0.5); make_charts(k, sc, srefs, 'Solution filled')

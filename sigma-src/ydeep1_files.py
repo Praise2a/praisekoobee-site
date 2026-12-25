@@ -33,14 +33,14 @@ def workbook(path):
         ws.set_footer('&LSix Sigma Sensei, Praise Koobee. Simulated data.&R&A')
     # ---- Steps
     ws = wb.add_worksheet('Steps'); page(ws); ws.set_column('A:A', 4); ws.set_column('B:B', 100)
-    ws.write('A1', NAME, T); ws.write('A2', 'Work through the tabs in order. Yellow cells are for your answers. All data is invented.', NOTE)
+    ws.write('A1', NAME, T); ws.merge_range('A2:B2', 'Work through the tabs in order. Yellow cells are for your answers. All data is invented.', NOTE)
     steps = ['Data tab: read the five blocks of data. Each one feeds one tool.',
         'Pareto tab: type the formulas in the yellow cells (sort is done for you). Running total = this count plus the one above, divided by the total.',
         'Look at the Pareto chart. Which categories reach 80 percent?',
         'Histogram tab: the bin counts use COUNTIFS. Check that the counts add up to 60, then read the chart against the limits 40 and 60.',
         'Scatter tab: use SLOPE, INTERCEPT and CORREL. The chart carries a trendline for comparison.',
         'Run chart tab: median is a formula. Find the longest run on one side of the median.',
-        'Write your recommendation on the Exercise tab, then compare it with the Solution tab. Do not open Solution first.']
+        'Exercise tab: a new data set (an extrusion line) for you to work with the same tools. Yellow cells are yours; the Exercise chart tab fills in as you type. Then compare with the Solution and Solution chart tabs. Do not open Solution first.']
     for i, s in enumerate(steps): ws.write(3 + i, 0, i + 1); ws.write(3 + i, 1, s, W)
     # ---- Data
     d = wb.add_worksheet('Data'); page(d, True); d.set_column('A:A', 16); d.set_column('B:E', 11); d.set_column('G:H', 16); d.set_column('J:K', 14); d.set_column('M:N', 10)
@@ -95,20 +95,9 @@ def workbook(path):
     rr = wb.add_chart({'type': 'line'}); rr.add_series({'name': 'Defect rate %', 'categories': '=\'Run chart\'!$A$4:$A$23', 'values': '=\'Run chart\'!$B$4:$B$23', 'marker': {'type': 'circle'}, 'line': {'color': '#29241F'}})
     rr.add_series({'name': 'Median', 'categories': '=\'Run chart\'!$A$4:$A$23', 'values': '=\'Run chart\'!$C$4:$C$23', 'line': {'color': '#A88645', 'dash_type': 'dash'}})
     rr.set_title({'name': 'Daily defect rate'}); rr.set_x_axis({'name': 'Day'}); rr.set_y_axis({'name': 'Defect rate, %', 'min': 5}); rr.set_size({'width': 640, 'height': 340}); rc.insert_chart('H3', rr)
-    # ---- Exercise
-    ex = wb.add_worksheet('Exercise'); page(ex); ex.set_column('A:A', 70); ex.set_column('B:B', 40)
-    ex.write('A1', 'Exercise: write your answers in the yellow cells', T)
-    for i, q in enumerate(['Share of all defects from the top two types (%)', 'Number of types needed to reach 80%', 'Share of defects on the worst shift (%)', 'Mean coating thickness (micrometres)', 'Readings above the upper limit of 60', 'Slope of gloss against temperature', 'Correlation r', 'Median daily defect rate (%)', 'Longest run on one side of the median']):
-        ex.write(2 + i, 0, q, B); ex.write(2 + i, 1, '', IN)
-    ex.write('A13', 'Recommendation to the line supervisor (4 to 5 sentences): where to start, what you checked about the data, which tool next.', W); ex.merge_range('A14:B20', '', IN)
-    # ---- Solution
-    so = wb.add_worksheet('Solution'); page(so); so.set_column('A:A', 70); so.set_column('B:B', 18); so.set_column('C:C', 60)
-    so.write('A1', 'Solution (open after you have tried)', T); so.write_row('A3', ['Question', 'Answer', 'How'], H)
-    sol = [('Share of all defects from the top two types (%)', 74.0, '46 + 28 = 74 of 100'), ('Number of types needed to reach 80%', 3, 'Running totals 46, 74, 88: the third passes 80%'), ('Share of defects on the worst shift (%)', max(D.SHIFT_TOT) * 1.0, 'Shift C: 39 of 100'), ('Mean coating thickness (micrometres)', round(D.T_MEAN, 1), 'AVERAGE of the 60 readings'),
-           ('Readings above the upper limit of 60', D.T_OUT_HI, 'COUNTIF > 60'), ('Slope of gloss against temperature', round(D.SLOPE, 2), 'SLOPE'), ('Correlation r', round(D.R, 3), 'CORREL'), ('Median daily defect rate (%)', D.MED, 'Mean of the 10th and 11th sorted values'), ('Longest run on one side of the median', D.LRUN, 'Days 11 to 20 are all above the median')]
-    for i, (q, a, h) in enumerate(sol): so.write(3 + i, 0, q, B); so.write(3 + i, 1, a, B); so.write(3 + i, 2, h, B)
-    so.write('A14', 'Model recommendation', H); so.merge_range('A15:C20', 'Scratches are 46 of the 100 defects and scratches plus dents are 74, so start with scratches. Shift C has 39 of the defects, 20 of them scratches, so compare what is different on that shift. Before starting, check that all shifts classify a scratch the same way and whether a scratch costs more to fix than a dent. Next tool: a fishbone for scratches, then a check sheet by position on the part. Thickness is outside the limits on some readings, so put it on the list of causes to test; the run chart steps up on day 11, so check the batch log for that date.', W)
-    wb.close()
+    from xlkit import Kit; import ydeep1_ex
+    kit = Kit.from_wb(wb, NAME); ydeep1_ex.add(kit)
+    kit.close()
 
 MTB = '''# Minitab command file for the Prairie Works paint line lesson (simulated data).
 # NOT RUN IN MINITAB WHEN WRITTEN. Open each CSV first (File > Open), then use the menu paths in steps.txt.

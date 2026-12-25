@@ -167,4 +167,7 @@ class Kit:
         r = 4 + len(items)
         if recommendation: ex.write(r, 0, recommendation, self.W); ex.merge_range(r + 1, 0, r + 7, 1, '', self.IN)
         return self.solution(items, rec_solution, sol_title)
-    def close(self): self.wb.close()
+    def close(self):
+        for w in self.wb.worksheets():
+            if w.get_name() != 'Steps': w.set_landscape()   # worked tabs have data and charts side by side: landscape prints them larger
+        self.wb.close()

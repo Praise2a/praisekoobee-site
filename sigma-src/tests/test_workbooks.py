@@ -13,6 +13,9 @@ def check(path):
     if not charts: problems.append('no chart')
     if 'Exercise' not in sheets: problems.append('no Exercise tab')
     if 'Solution' not in sheets: problems.append('no Solution tab')
+    st = z.read('xl/styles.xml').decode()
+    for code in re.findall(r'<numFmt [^>]*formatCode="([^"]*)"', st):
+        if not re.search(r'[0#?@]|General|[dmyhs]', code.replace('&quot;', '')): problems.append('number format with no digit placeholder: ' + repr(code))
     for n in names:
         if n.endswith('vbaProject.bin'): problems.append('contains macros')
     return problems, len(charts), sheets

@@ -51,7 +51,7 @@ def ch_improve(k, ws, R, tag):
 
 def add_improve(k):
     e, p, c, kb = k.ws('Experiment'), k.ws('Pilot'), k.ws('Changeover'), k.ws('Kanban and RPN')
-    k.col_chart(e, 'N3', 'Effect of each term on scrap (points)', 'Experiment', '$J$4:$J$10', '$K$4:$K$10', name='Effect', yt='Points', size=(520, 290), yfmt='0.00')
+    k.col_chart(e, 'A15', 'Effect of each term on scrap (points)', 'Experiment', '$J$4:$J$10', '$K$4:$K$10', name='Effect', yt='Points', size=(520, 290), yfmt='0.00')
     k.col_chart(p, 'G3', 'Weekly yield averages, pilot and control (%)', 'Pilot', '$B$3:$E$3', '$B$11:$E$11', name='Yield %', yt='%', size=(520, 290), yfmt='0.0', ymin=80)
     k.col_chart(c, 'F3', 'Stoppage minutes at each stage', 'Changeover', '$A$11:$A$13', '$B$11:$B$13', name='Minutes', yt='Minutes', size=(520, 290), yfmt='0', ymin=0)
     k.multi_chart(kb, 'H3', 'Risk priority number before and after mistake-proofing', 'Kanban and RPN', '$A$10:$A$12', [('RPN today', '$E$10:$E$12', INKC), ('RPN after', '$F$10:$F$12', GOLD)], yt='RPN', size=(520, 290), yfmt='0')
@@ -81,7 +81,7 @@ def ex_control(xs_):
         ('Subgroups outside the X-bar limits', Ans(len(COUT), 'Count the means above the UCL or below the LCL.', 'int')), ('p-bar (all 15 days)', Ans(CPB, 'Total rejects / total pouches.', '4'))])
     xs_.box(12, 15, 'Subgroups 14 and 15 sit outside the limits. What would you do on the line in the next hour, and what would you not do? (3 to 4 sentences)', 2, 6)
     return dict(xb=xb, pt=pt, oee=oee, q=q)
-ex_control.widths = {'A:A': 9, 'B:G': 8, 'H:H': 3, 'I:I': 20, 'J:N': 9, 'O:O': 3, 'P:P': 44, 'Q:Q': 12}
+ex_control.widths = {'A:A': 9, 'B:G': 8, 'H:H': 3, 'I:I': 20, 'J:K': 9, 'L:L': 14, 'M:N': 9, 'O:O': 3, 'P:P': 44, 'Q:Q': 12}
 
 def ch_control(k, ws, R, tag):
     fill = tag != 'Exercise'; x, q, p = R['xb'], R['q'], R['pt']; c = lambda i: q.cell(i, 1)
@@ -92,12 +92,13 @@ def ch_control(k, ws, R, tag):
 
 def add_control(k):
     xr, pc, ind, oe = k.ws('X-bar and R'), k.ws('p and c charts'), k.ws('Individuals'), k.ws('OEE')
+    xr.set_landscape(); pc.set_landscape()
     xq = "'X-bar and R'!"; pq = "'p and c charts'!"; iq = "'Individuals'!"
-    k.ctrl_chart(xr, 'M3', 'X-bar chart, 25 subgroups (limits from the first 20)', 'X-bar and R', 'A', 'G', 4, [float(v) for v in D5.XB], xq + '$K$3', xq + '$K$5', xq + '$K$6', D5.XBB, D5.UCLX, D5.LCLX, xt='Subgroup', yt='g', size=(560, 300))
-    k.limit_chart(xr, 'M19', 'R chart, 25 subgroups', 'X-bar and R', 'A', 'H', 4, [float(v) for v in D5.RG], [('UCL R', xq + '$K$7', D5.UCLR, GREY, 'dash'), ('R-bar', xq + '$K$4', D5.RB, GOLD, 'solid')], hi=(xq + '$K$7', D5.UCLR), xt='Subgroup', yt='g', size=(560, 300), val_name='Range')
-    k.line_chart(pc, 'P3', 'p chart: daily share rejected with per-day limits', 'p and c charts', '$A$4:$A$23', [('p', '$D$4:$D$23', INKC, False, True), ('UCL', '$E$4:$E$23', GREY, True, False), ('LCL', '$F$4:$F$23', GREY, True, False)], xt='Day', yt='Share rejected', size=(540, 300), yfmt='0.00', ymin=0)
-    k.ctrl_chart(pc, 'P19', 'c chart: defects per coil', 'p and c charts', 'J', 'K', 7, [float(v) for v in D5.CC], pq + '$N$6', pq + '$N$7', pq + '$N$8', D5.CBAR, float(D5.CU), float(D5.CL), xt='Coil', yt='Defects', size=(540, 300), yfmt='0')
-    k.ctrl_chart(ind, 'I3', 'Individuals chart of weekly yield (limits from the first 12 weeks)', 'Individuals', 'A', 'B', 4, [float(v) for v in D5.WK], iq + '$G$3', iq + '$G$5', iq + '$G$6', D5.XBAR, D5.UCLI, D5.LCLI, xt='Week', yt='Yield %', size=(560, 300))
+    k.ctrl_chart(xr, 'A31', 'X-bar chart, 25 subgroups (limits from the first 20)', 'X-bar and R', 'A', 'G', 4, [float(v) for v in D5.XB], xq + '$K$3', xq + '$K$5', xq + '$K$6', D5.XBB, D5.UCLX, D5.LCLX, xt='Subgroup', yt='g', size=(560, 300))
+    k.limit_chart(xr, 'G31', 'R chart, 25 subgroups', 'X-bar and R', 'A', 'H', 4, [float(v) for v in D5.RG], [('UCL R', xq + '$K$7', D5.UCLR, GREY, 'dash'), ('R-bar', xq + '$K$4', D5.RB, GOLD, 'solid')], hi=(xq + '$K$7', D5.UCLR), xt='Subgroup', yt='g', size=(560, 300), val_name='Range')
+    k.line_chart(pc, 'A29', 'p chart: daily share rejected with per-day limits', 'p and c charts', '$A$4:$A$23', [('p', '$D$4:$D$23', INKC, False, True), ('UCL', '$E$4:$E$23', GREY, True, False), ('LCL', '$F$4:$F$23', GREY, True, False)], xt='Day', yt='Share rejected', size=(540, 300), yfmt='0.00', ymin=0)
+    k.ctrl_chart(pc, 'G29', 'c chart: defects per coil', 'p and c charts', 'J', 'K', 7, [float(v) for v in D5.CC], pq + '$N$6', pq + '$N$7', pq + '$N$8', D5.CBAR, float(D5.CU), float(D5.CL), xt='Coil', yt='Defects', size=(540, 300), yfmt='0')
+    k.ctrl_chart(ind, 'A28', 'Individuals chart of weekly yield (limits from the first 12 weeks)', 'Individuals', 'A', 'B', 4, [float(v) for v in D5.WK], iq + '$G$3', iq + '$G$5', iq + '$G$6', D5.XBAR, D5.UCLI, D5.LCLI, xt='Week', yt='Yield %', size=(560, 300))
     k.col_chart(oe, 'D3', 'OEE, its factors and TEEP', 'OEE', '$A$11:$A$15', '$B$11:$B$15', name='Percent', yt='%', size=(520, 290), yfmt='0%', ymin=0, ymax=1)
     more_steps(k, 4, EX_STEPS)
     return build(k, ex_control, ch_control, 'Subgroups 14 and 15 are above the X-bar UCL after 12 stable subgroups, so look for a cause that began between subgroups 13 and 14 (a new film reel, a changed setting, a scale check). Do not retune the line on the gram; find what changed. Do not recalculate the limits until the cause is found and removed. The p chart shows day 12 above its UCL as well, which is a separate special cause to chase.', 'Control: pouch line')
