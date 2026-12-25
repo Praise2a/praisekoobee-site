@@ -78,7 +78,28 @@ TEMPLATES=[
          'The worked example and its chart use simulated data. The download is the same file used in the Six Sigma Sensei lessons, linked below.',
          'The sheet is not locked. Add rows below the last one, and copy the RPN formulas down with them.'],
   links=[('Six Sigma Sensei: Risk analysis and FMEA','/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/'),('Yellow Belt: Finding waste and failure risk','/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/'),('Root Cause Analysis Workbook','/library/templates/root-cause-analysis-workbook/'),('Pugh Matrix template','/library/templates/pugh-matrix/')],
-  gallery=[('fmea-blank.png','The blank FMEA worksheet with its three bands and yellow input cells','The blank worksheet')],
+  gallery=[('fmea-blank.png','The blank FMEA worksheet with its three bands and yellow input cells','The blank worksheet'),('fmea-example.jpg','The worked example: six failure modes with scores, RPN, actions and a bar chart of RPN today and after the action, using simulated data','Worked example and chart (simulated data)')],
+  preview=False),
+ dict(cat='problem-solving',slug='control-chart-template',cover='C',tag='Template',title='Control Chart Template',sub='Excel workbook \u00b7 ten charts with the eight tests',short='Ten control charts in one workbook, from X-bar and R to CUSUM and short-run. Limits, charts and the eight tests for special causes update as you type, up to 40 samples on each tab.',kind='Excel \u00b7 14 sheets',spec='Excel workbook, ten chart types, eight Nelson tests you can switch on and off, up to 40 samples per tab, no macros',fmt='Excel workbook (.xlsx)',file='control-chart-template.xlsx',href='/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx',path='/six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx',nozip=True,size='X KB',
+  desc='A control chart workbook with a tab for each of ten charts: X-bar and R, X-bar and S, individuals and moving range, p, np, c, u, EWMA, CUSUM and short-run. Type or paste your data into the yellow cells and the limits, the chart and the flags for the eight tests for special causes update as you go. Each tab takes up to 40 samples, and the example data on every tab is simulated.',
+  inside=[('Ten chart tabs','Xbar-R, Xbar-S, I-MR, p, np, c, u, EWMA, CUSUM and Short-run. Each has a short note on when to use it, an example you can overwrite or clear, a table, and a chart with the centre line and limits labelled with their values. Blue is the data, green the centre line and dark red the limits.'),
+          ('Limits that step','Limits are worked for each point. When the sample size (p, np, X-bar, X-bar and S) or the area of opportunity (u) changes, the limits step with it. That is correct, so do not replace them with an average.'),
+          ('The eight tests','Each point that fails a test is marked with a red square carrying the rule number, and a Rules broken column lists every rule it breaks. You switch each rule on or off in row 4 of the tab. Rules 1 to 4 are on to start.'),
+          ('All 8 rules','A simulated furnace temperature process that goes through eight events, one for each rule, with all eight rules on. It shows what each test looks like when it fires.'),
+          ('Constants and How to use','A Constants tab with d2, d3, c4, c5 and the factors A2, A3, D3, D4, B3 and B4 for subgroups of 2 to 25, and a How to use tab with twelve short notes.')],
+  use=['Pick the tab for your data using the table above. Measurements in subgroups use Xbar-R or Xbar-S, one measurement at a time uses I-MR, defective units use p or np, and defects use c or u.',
+       'Type over the yellow cells, or clear the example first. Blank rows are ignored, and each tab takes up to 40 samples.',
+       'Read the chart and the Rules broken column. Switch on the rules you want to apply and keep rules 5 to 8 for X-bar, individuals and short-run charts.',
+       'When a point signals, look for a special cause: check the measurement first, then the process. Rework the limits only after the cause has been removed.'],
+  guide=[('Measurements in subgroups of 2 to 10, and the range is a good measure of spread','Xbar-R'),('Measurements in larger subgroups (10 or more), or when the standard deviation is the better measure of spread','Xbar-S'),('One measurement per sample: a batch, a day, a shipment','I-MR'),('Counts of defective units, sample size varies from sample to sample','p'),('Counts of defective units, the same sample size every time','np'),('Counts of defects, the same area of opportunity every time','c'),('Counts of defects, the area of opportunity changes','u'),('Small, sustained shifts that a point-by-point chart is slow to catch','EWMA or CUSUM'),('Several products on one line, each with too few points for its own chart','Short-run')],
+  notes=[
+         'The eight tests are those of Lloyd Nelson (Journal of Quality Technology, October 1984), as listed in the workbook. Older Western Electric rules use eight, not nine, in a row on one side of the centre line.',
+         'Rules 5 to 8 use the sigma zones and are meant for the X-bar, individuals and short-run charts. Use rules 1 to 4 on R, S, moving range, p, np, c and u charts, and every extra rule raises the false alarm rate. EWMA and CUSUM charts carry no run rules.',
+         'Limits are worked from all the rows you type. To set limits from a stable baseline only, type that stretch first, paste the limit columns as values, and keep adding points beside them.',
+         'The pictures on this page are the workbook with its simulated example data. There are no macros in the file.',
+         'The download is the same file used in the Six Sigma Sensei control lessons, so it is not part of the Starter Set zip.'],
+  links=[('Black Belt: Choose the chart and read the rules','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/'),('Black Belt: X-bar and R chart','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/'),('Black Belt: X-bar and S, and individuals charts','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/'),('Black Belt: Attribute charts and chart choice','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/'),('Black Belt: p, np, c and u charts','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/'),('Black Belt: EWMA, CUSUM and short-run','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/'),('Black Belt: The eight tests for special causes','/six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/')],
+  gallery=[('cc-xbar-r.jpg','The X-bar and R tab: a chart of subgroup means and a chart of ranges with centre lines and limits, using simulated data','Xbar-R tab (simulated data)'),('cc-p-chart.jpg','The p chart tab with stepped control limits for varying sample sizes, using simulated data','p chart tab, stepped limits (simulated data)'),('cc-all-8-rules.jpg','The All 8 rules tab: four charts of a simulated furnace temperature process with sigma zones, and points failing tests marked in red','All 8 rules tab (simulated data)')],
   preview=False),
  dict(cat='decision-tools',slug='pugh-matrix',cover='P',tag='Template',title='Pugh Matrix',sub='Excel workbook \u00b7 project prioritisation',short='Score up to ten projects 1 to 5 against eight weighted criteria. Weighted scores and ranks work themselves out, and a rubric defines every score.',kind='Excel \u00b7 3 sheets',spec='Excel workbook, 10 projects, 8 weighted criteria, weighted score and rank',fmt='Excel workbook (.xlsx)',file='pugh-matrix.xlsx',size='X KB',
   desc='A weighted scoring matrix for ranking competing projects or options. Score each against eight criteria, 1 to 5, and the sheet gives a weighted score and a rank. A rubric and detailed definitions say what each score means.',
@@ -137,6 +158,11 @@ def _cover(x,y,w,h,kind,lines,ed):
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
         g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+    elif kind=='cc':
+        cx=dx; cy=dy-12*s; cw=.30*w
+        pts=[(0,0),(.1,-7),(.2,3),(.3,-2),(.4,6),(.5,-4),(.6,2),(.7,-3),(.8,9),(.9,12),(1,8)]
+        g+='<g fill="none" stroke="#8D816C" stroke-width=".7"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke-dasharray="2 2"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(cx,cy-11*s,cx+cw,cy-11*s,cx,cy,cx+cw,cy,cx,cy+11*s,cx+cw,cy+11*s)
+        g+='<polyline fill="none" stroke="#CDB894" stroke-width=".9" points="%s"/>'%' '.join('%.1f,%.1f'%(cx+a*cw,cy-b*s*.8) for a,b in pts)
     elif kind=='bars':
         bx=dx; by_=dy-4*s; bw_=.045*w
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+''.join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'%(bx+i*(bw_+3*s),by_-hh*s,bw_,hh*s) for i,hh in enumerate((6,11,17,24)))+'</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(bx+3*(bw_+3*s)+bw_/2,by_-26*s)
@@ -166,6 +192,7 @@ L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
     if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
     if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='C': return _scene('Cover of the Control Chart Template, a dark sheet with a control chart line drawing',_cover(145,26,162,228,'cc',['Control Chart','Template'],'Excel workbook'))
     if k=='M': return _scene('Cover of the FMEA Template, a dark sheet with four rising bars',_cover(145,26,162,228,'bars',['FMEA','Template'],'Excel workbook'))
     if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
     if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
@@ -372,9 +399,9 @@ CSS='''<style>
 .lt-links a{font-size:.78rem;color:var(--t2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;text-decoration:none}
 .lt-links a:hover{color:var(--paper);border-color:var(--accent)}
 .lt-prev{margin-bottom:26px}.lt-prev summary{cursor:pointer;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:20px}
-.lt-prev table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem}
-.lt-prev th,.lt-prev td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;color:var(--t2)}
-.lt-prev th{color:var(--paper);white-space:nowrap}
+.lt-prev table,.lt-guide table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.86rem}
+.lt-prev th,.lt-prev td,.lt-guide th,.lt-guide td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;color:var(--t2)}
+.lt-prev th,.lt-guide th{color:var(--paper);white-space:nowrap}.lt-guide{margin:4px 0 26px}.lt-guide h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin:0 0 4px}
 .qa-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 26px}
 .lt-ask{order:3;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-left:auto}.qa-bar input{flex:1 1 240px;max-width:380px;background:var(--panel);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:.92rem;padding:11px 16px;border-radius:999px}
 .qa-bar input:focus{border-color:var(--accent);outline:none}
@@ -393,7 +420,7 @@ CSS='''<style>
 :root[data-theme="light"] .qa-group h2{font-size:1.95rem;font-weight:600;color:#74551F;border-top:2px solid #B49A66;padding-top:20px;margin:54px 0 6px}
 :root[data-theme="light"] .qa-group:first-child h2{margin-top:30px}
 :root[data-theme="light"] .qa-q summary{font-size:1.3rem;font-weight:500;color:var(--paper)}
-.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal1{grid-template-columns:1fr}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal{grid-template-columns:1fr}}
+.lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal1{grid-template-columns:1fr}.lt-gal2{grid-template-columns:repeat(2,1fr)}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal,.lt-gal2{grid-template-columns:1fr}}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
 '''
@@ -461,7 +488,9 @@ def main():
             rws=''.join('<tr><th scope="row">%d</th><td>%s</td><td>%s</td><td>%s</td></tr>'%(n_,E(p_),E(l_),E(q_)) for p_,qs_ in AUD for n_,l_,q_ in qs_)
             prev='<details class="lt-prev"><summary>Preview the 25 check items</summary><table><thead><tr><th>Q</th><th>Category</th><th>Check item</th><th>Question</th></tr></thead><tbody>%s</tbody></table></details>'%rws
         if t_.get('gallery'):
-            prev=('<div class="lt-gal%s">%s</div>'%(' lt-gal1' if len(t_['gallery'])==1 else '',''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" ></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery'])))
+            prev=('<div class="lt-gal%s">%s</div>'%((' lt-gal1' if len(t_['gallery'])==1 else ' lt-gal2' if len(t_['gallery'])==2 else ''),''.join('<figure><a href="/library/templates/img/%s"><img src="/library/templates/img/%s" alt="%s" loading="lazy" ></a><figcaption>%s</figcaption></figure>'%(f_,f_,E(a_),E(c_)) for f_,a_,c_ in t_['gallery'])))
+        if t_.get('guide'):
+            prev+='<div class="lt-guide"><h3>Which chart do I use?</h3><table><thead><tr><th>What you have</th><th>Tab</th></tr></thead><tbody>%s</tbody></table></div>'%''.join('<tr><td>%s</td><th scope="row">%s</th></tr>'%(E(a_),E(b_)) for a_,b_ in t_['guide'])
         b=('<article class="page" id="view-template"><div class="wrap"><a class="back" href="/library/templates/">&larr; All templates</a>\n<div class="page-head lt-top"><span class="status-label"><i></i>Templates</span>\n<h1 style="margin-top:20px">%s</h1>\n<p class="standfirst">%s</p></div>\n'
            '<section class="lt-item" id="%s"><div class="lt-detail"><div class="lt-prod lt-one"><div class="lt-shot">%s</div><div class="lt-pbody"><span class="lt-tag">%s</span><p class="lt-sub" style="margin-top:0">%s</p><p class="lt-spec">%s</p><div class="lt-buy"><p class="lt-free">Free download. No sign-up. %s, %d KB.</p><a class="lt-dl" href="%s" download>Download <i></i></a></div></div></div>'
            '<div class="lt-text">%s<div class="lt-cols"><div><h3>What is inside</h3><ul>%s</ul></div><div><h3>How to use it</h3><ol>%s</ol></div></div>'
