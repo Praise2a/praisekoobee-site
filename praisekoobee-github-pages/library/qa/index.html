@@ -139,6 +139,342 @@ img{max-width:100%}
 .lt-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 26px}.lt-gal1{grid-template-columns:1fr}.lt-gal2{grid-template-columns:repeat(2,1fr)}.lt-gal figure{margin:0}.lt-gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line)}.lt-gal figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}@media(max-width:760px){.lt-gal,.lt-gal2{grid-template-columns:1fr}}
 .lt-note{color:var(--muted);font-size:.88rem;max-width:72ch;margin-bottom:56px}
 </style>
+<script type="application/ld+json" data-pk="seo">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does a project need to enter the Asymmetric Funnel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A strong business case tied to a company strategic objective, across safety, quality, cost, delivery and people. Nothing enters at G1 without one. G2 is the project backlog, where feasibility is finished. G3 is the neck: a hard work-in-process limit, run with Scrumban. Knowledge and Ability are built and shown at G4, and Reinforcement is G5. The G-Framework page walks through all six gates. G-Framework"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many projects should we run at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The framework does not give a number, because the right one depends on who actually executes the work. What it does say is that G3 has an explicit limit, that work is pulled from G2 only when something in G3 finishes, and that the pull follows resource availability. A common starting point, which the framework does not set: start from the crews or people who do the execution, set the cap lower than feels comfortable, and watch how long items sit in G3. Raise it only when work finishes steadily and nothing is waiting on the same few people. The framework page names queue aging, rather than sprint completion, as the health measure. G-Framework: the neck is a WIP limit Glossary: WIP control Glossary: Little's Law"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What belongs in a business case before a project starts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The G-Framework page sets the requirement but no template: the case must tie the work to a company strategic objective, in the five dimensions of safety, quality, cost, delivery and people. A project that serves cost and nothing else should say so openly. Beyond that, the page implies three things you can put in the case: a named owner (G1 is where someone owns it), a baseline measure, because G4 compares results against the original baseline, and a statement of what the line will have to keep doing once the project team leaves. Feasibility comes later, at G2. G-Framework PETROL feasibility checklist"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why finish feasibility before a project waits in the backlog?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because execution slots are scarce by design. If a project is pulled into G3 and then cannot land, for example the outage window is not available or the crew was never committed, it uses a slot while everything behind it waits. The queue pays for the project that was not ready. That is why G2 holds only work that is ready to start, and why PETROL runs there as a required step. G-Framework PETROL"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop a project that is not working?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Treat stopping as a decision made in the same place and by the same people as starting. The framework page says that if you want something started, something has to finish or has to be explicitly stopped. A project stopped at G0 or G1 costs a few hours. One that drags on inside G3 holds a scarce slot. It helps to agree, when the project enters, what result by when would make you stop it. Then stopping is applying a rule, not an accusation. G-Framework"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do improvements slip back after the project team leaves?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The G-Framework page gives a structural reason: change effort is spent on the launch (Awareness and Desire), and it withdraws just when Knowledge, Ability and Reinforcement are due. A result that the project team is still producing has been demonstrated, not validated. Its answer is to make G4 ask two questions, did the numbers move and can the people who own the work produce the result without us, and to make G5 auditable: a named line owner, a review that actually runs, a live measure and a way to catch drift. G-Framework Glossary: Kamishibai boards Glossary: Leader standard work"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I start 5S in an area that is already cluttered?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with one area, not the whole plant. Photograph it first, so you have a before picture and can show what changed. Then sort: put a red tag on everything you cannot say is needed for the work done there, and move tagged items to a holding area for a set period (two weeks is common, but the length is your call). Only after that decide fixed places for what remains. Do not start with painting lines or buying shadow boards. Those only make a cluttered layout look tidy. Glossary: 5S Glossary: Red tagging Play the 5S game"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do 5S results fade after a few weeks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually because nothing in the week requires anyone to look at the area. Sort, Set in Order and Shine can be done in a few days with enough effort. Standardize and Sustain are the ones that need an owner, a routine and a leader who asks about it. Check three things: is there a written standard that says what normal looks like, does every audit finding have an owner and a date, and does a leader walk the area on a routine. The 5S audit checklist has check items on each of these. 5S Audit Checklist Lean Sensei 03: 5S and Visual Management"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between 5S and visual management?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "5S is the discipline of keeping the workplace sorted, laid out, clean and standardized. Visual management is the use of signs, boards, colours and signals so that anyone can tell at a glance whether the work is normal or abnormal. 5S makes visual management possible: a fixed place for every item is what makes a missing item visible. Glossary: Visual management Glossary: Andon"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I run a 5S audit without it turning into a score chase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Make the score the start of a conversation. Write down the evidence for every score, log each low score as an action with an owner and a date, and look at the trend and the weakest category rather than the total. Calibrate auditors by auditing one area together first, because two people often differ by a point. If a low score leads to blame, people will start to score generously or hide problems. The audit questions in the course treat that as a Sustain failure: low scores should lead to action, not blame. 5S Audit Checklist Glossary: Kamishibai boards"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I calculate takt time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Takt time is the net available production time divided by customer demand for the same period. Net available time is the shift less planned breaks, meetings and other planned stops. Example with made-up numbers: a shift of 8 hours has 60 minutes of breaks and meetings, so 420 minutes, or 25,200 seconds, are available. Demand is 420 units per shift. Takt time is 25,200 / 420 = 60 seconds. Takt is not cycle time: takt is what the customer needs, cycle time is what the process does. Glossary: Takt time Glossary: Cycle time"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does takt time still work when every order is different?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Takt still exists, because it only needs time and demand: net available time divided by total demand for the period. What changes is that the work content differs by product, so one takt number does not tell you whether a given order will fit. Two things help. Build a yamazumi chart for the heaviest variants as well as the average, and look at the peaks. And level the mix: heijunka and mixed-model scheduling spread the heavy and light orders through the day so that stations are not hit with a run of heavy ones. The limit is real: if the variation is very large, balancing to averages fails, and you are better off with flexible, cross-trained crews than a tight balance. Glossary: Yamazumi charts Glossary: Mixed-model scheduling Glossary: Heijunka"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many kanban cards do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A common sizing formula is N = D x (L + S) / C, where D is demand per day, L is the replenishment lead time in days, S is a safety allowance in days and C is the quantity in one container. Round up to a whole number of cards. The formula gives you a starting number, not the right one. The safety allowance is a judgement about how stable the process is, so treat the first number as a trial, watch how the cards move, and reduce it as the causes of delay are removed. Glossary: Kanban Lean Sensei: Pull, Kanban and Heijunka"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between push and pull?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In a push system a process makes what the schedule says and sends it on whether or not the next process needs it. In a pull system a process makes only what the downstream process has used, and the signal to make it comes from that use, often through a kanban or a supermarket. Push piles up inventory between steps. Pull limits it to the amount you set. Glossary: Pull production Glossary: Push production"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does cutting WIP shorten lead time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Little's Law: in a stable system, work in process equals throughput multiplied by lead time. Rearranged, lead time is WIP divided by throughput. If throughput stays the same and you halve the WIP, you halve the lead time. The condition matters: the system has to be stable and you have to measure in consistent units. It is also why a WIP limit is one of the cheapest lean controls you can put in place. Glossary: Little's Law Glossary: WIP control"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between cycle time, takt time and lead time?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cycle time is how long a process takes to complete one unit. Takt time is how often the customer needs one. Lead time is how long a unit spends in the whole system from order to delivery, including all the waiting. A process can have a cycle time well under takt and still have a long lead time, because most of lead time is queues, not work. Glossary: Lead time Value stream mapping course"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When is it too early to level the schedule with heijunka?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When the basics are not stable. Levelling before basic stability exists is one of the common mistakes: if the process breaks down or makes defects unpredictably, a level schedule just spreads the disruption. Heijunka also needs changeovers short enough to run a mix, and a small finished-goods stock to absorb the difference between the level plan and actual orders. Review the pattern when demand shifts, or it will drift away from what customers actually buy. Glossary: Heijunka Lean Sensei: Pull, Kanban and Heijunka"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I balance a line against takt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Compute takt, list the work elements with their times and the order they must be done in, then assign elements to stations without letting any station exceed takt. The minimum number of stations is the total work content divided by takt, rounded up. Balance efficiency is the total work content divided by the number of stations times the longest station time. Example with made-up numbers: total work content 270 seconds, takt 60 seconds, so at least 5 stations (4.5 rounded up). If the longest station ends up at 58 seconds, balance efficiency is 270 / (5 x 58) = 93%. Draw it as a yamazumi chart, try the moves on paper, then verify on the floor. Lean Sensei: Line Balancing Glossary: Line balancing Glossary: Yamazumi charts"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does the balance look fine on paper but operators are still overloaded?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually one of the mistakes listed for line balancing: times were taken from standards that nobody observed, walking was left out, or the balance used average times for a mix with a lot of variation. A yamazumi chart is a snapshot of average times and does not show variation. Go and time the work again at the station, include the walking, and check the heaviest variant, not the average one. Glossary: Line balancing Glossary: Time studies"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I start with a long changeover?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Separate the steps into internal (done while the machine is stopped) and external (can be done while it runs), and move everything you can to external first. That is usually the cheapest gain. Then shorten what is left by simplifying and standardizing the internal steps, and watch a real changeover, ideally on video, rather than relying on the procedure as written. Glossary: SMED SMED changeover game"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How short does a changeover have to be?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no universal figure. The name SMED points at a goal of single-digit minutes, but the glossary notes that is a goal, not a target for every case. Measure from the last good part of the old product to the first good part of the new one, and judge the result by what it lets you do. A useful test is EPEI, every part every interval: the time in which you can run every product once. If the interval is longer than customers or your supermarkets need, changeovers (or capacity) are still too long. Glossary: EPEI Glossary: Changeover time"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between OEE and TEEP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both measure how much of the time an asset spends making good product at the ideal rate. OEE uses planned production time as its base: OEE = availability x performance x quality. TEEP uses all calendar time as its base, so TEEP = OEE x utilization, where utilization is planned production time divided by calendar time. Use OEE to find losses inside the time you planned to run. Use TEEP when the question is whether you need more equipment, because it shows how much of the clock the asset is not scheduled at all. Glossary: OEE Glossary: TEEP Lean Sensei: OEE, OOE and TEEP"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Our OEE is low. Where do I look first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Split the loss into its three parts: availability (stops), performance (slow running and minor stops) and quality (defects), then into the six big losses behind them. The part with the largest loss is where to look, and a stop log or run chart will tell you more than the headline number. Check the ideal cycle time before you trust the result. If it is set wrongly, performance is wrong, and so is OEE. Glossary: Six big losses Glossary: OEE Lean Sensei: OEE, OOE and TEEP"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why track first-pass yield as well as scrap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scrap counts only the units thrown away. First-pass yield counts only units that were good the first time, so reworked units count as failures. A process can have little scrap and still spend a lot of time on rework. For a chain of processes, rolled throughput yield is the product of each step's first-pass yield, which shows how quickly small losses add up. Glossary: First-pass yield Glossary: Rework rate"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between jidoka and poka-yoke?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jidoka means the process stops itself, or the operator can stop it, when an abnormality occurs, so a defect is not passed on. Poka-yoke is a device or method that makes an error impossible or immediately obvious. They work together: a poka-yoke detects the error, and jidoka is the rule that the line stops and the problem is dealt with instead of being worked around. Glossary: Jidoka Glossary: Poka-yoke Jidoka game"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which constraint do I work on first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Theory of Constraints terms, the one that limits the output of the whole system. Find the bottleneck, get all it can produce out of it (no idle time, no defects in front of it), make everything else follow its pace, then add capacity at the bottleneck if that is still not enough. When it stops being the limit, find the next one. Improving a step that is not the constraint does not raise system output. Glossary: Bottleneck analysis Lean Sensei: Theory of Constraints"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I find the real bottleneck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use capacity and queue analysis. Compare each step's capacity with the demand it has to meet, and look at where work piles up: a queue in front of a step, with starved steps after it, points at the constraint. Check it against what you see over a representative period, not one bad day. Remember to look again after you improve it. The glossary lists not re-checking as a common mistake, because the constraint moves. Glossary: Bottleneck analysis Glossary: Theory of Constraints"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why not push every machine to full utilization?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because utilization above what the constraint can absorb only builds inventory. In a lean system, running every resource flat out is a way of making work-in-process, not output. Keep the constraint working on the right tasks, and pace the other steps to it. That is the \"subordinate\" step in the five focusing steps. Targeting 100 percent utilization is listed as a common mistake in the glossary. Glossary: Capacity utilization Glossary: Theory of Constraints"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is drum-buffer-rope in plain words?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The drum is the schedule of the constraint, which sets the pace for everyone. The buffer is a cushion of work or time placed before the constraint so that it never starves. The rope is the signal that links the release of material at the first step to the drum, so that work-in-process does not build up in between. It needs a stable, identifiable constraint, and the common mistakes are making the buffer too large and ignoring how often the buffer is being used up. Glossary: Drum-buffer-rope Lean Sensei: Theory of Constraints"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between standardized work and an SOP?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An SOP describes how a task should be done. Standardized work, as used in the Toyota system, is built on takt time, a fixed sequence of work and the standard amount of work in process, and it is written from observation of the actual work. It is also expected to change: when someone finds a better way, the standard is revised. Glossary: Standardized work Glossary: SOPs Lean Sensei: Standard Work"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I write standard work that operators will actually use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Write it from watching the real work, with the operators, not from the office. Time the elements, agree the best known sequence, and put the standard where the work is done. Operators who take part in setting the standard are the ones most likely to notice when it no longer matches the job. Then audit it and revise it, because an unreviewed standard soon stops matching the job. Lean Sensei: Standard Work Glossary: Standardized work 5S Audit Checklist"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I run a gemba walk that is more than a tour?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pick a purpose before you go: a process, a metric that is off, or a standard you want to check. Go to where the work is done, watch it long enough to see the cycle, and ask questions about what you see rather than giving instructions. Write down what you saw and follow up on what you said you would do, or people stop taking the walks seriously. Glossary: Gemba walks Glossary: Genchi genbutsu"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I use a kaizen event and when daily kaizen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Daily kaizen is small improvement by the people doing the work, in the normal week. A kaizen event is a short, focused effort by a cross-functional team on one process, used when the change needs several functions in the room at once, such as a layout change or a changeover reduction. Events are not a substitute for the daily habit. If the event gains fade, the usual reason is that there is no daily routine to keep them. Glossary: Kaizen events Glossary: Daily kaizen"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When do I use 5 Whys, and when an A3?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "5 Whys is a technique: you ask why repeatedly, checking each answer at the gemba, until you reach a cause you can act on. An A3 is the whole report, from background and current condition through goal, root cause, countermeasures and plan to follow-up, written on one sheet and discussed with a coach. Use 5 Whys by itself for a short, fresh problem with a clear chain of causes. Use an A3 for a problem of medium complexity, where you need data, several people to agree, and a record of how you got there. The 5 Whys then sits inside the root cause section. A3 Problem-Solving Report template Glossary: A3 problem-solving Glossary: 5 Whys"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I know I have found the root cause?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A cause on a diagram is a hypothesis until it is tested. Verify it: predict what should happen if the cause is real, then test and compare, for example by switching the factor on and off, comparing data with and without it, or running a controlled test. Only verified causes get countermeasures. Watch for confirmation bias, where you only look for evidence that fits. On an A3, say in the Analysis box how the cause was verified before you move on to countermeasures. Glossary: Root cause verification A3 Problem-Solving Report template"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I choose between several possible fixes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use a decision matrix so the comparison is explicit. Agree the criteria and their weights first, before anyone has a favourite, then score each option against every criterion. A classic Pugh matrix compares each option with a baseline as better, the same or worse. A weighted scoring matrix, like the template here, scores each option 1 to 5 and ranks the weighted totals. Treat the result as a screening step. Scores are judgement, so write the evidence for each one, check whether different weights change the ranking, and test the leader before committing. The countermeasure matrix in the glossary is a similar tool that also lists owner and date. Pugh Matrix template Glossary: Countermeasure matrix"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I run a SWOT so it leads to something?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start with a narrow scope: one site, one process or one decision. List the items in four boxes, then ask the group which few matter most, because an unranked list of thirty points leads nowhere. Strengths and weaknesses are inside your control, opportunities and threats are outside it. Finish with up to three actions, each with an owner and a date. Without that step a SWOT is a discussion, not a plan. Treat the items as views to be tested with data, not as facts. SWOT Analysis template Industry Toolkits: SWOT"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does every 5 Whys end at \"human error\"?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the chain stopped too early. \"Human error\" is a symptom, and stopping there is listed as a common mistake with the technique. Poorly used 5 Whys leads to blaming people. Keep asking why the process allowed the error: unclear standard, missing training, poor layout, a tool that fits the wrong way. Verify each answer at the gemba. Often the countermeasure is error-proofing, not a reminder to be more careful. Glossary: 5 Whys Glossary: Poka-yoke"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do I do when operators do not want the change?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Find out what is actually missing before treating it as resistance. ADKAR gives five things to check: do they know why (Awareness), do they want it (Desire), do they know how (Knowledge), can they do it under real conditions (Ability), and does something keep asking for it afterwards (Reinforcement). Ask them directly, in the area, and listen. The G-Framework page argues the gap is often in the later elements: training that stayed with supervisors instead of the crews, or nobody checking the new way after launch. Involving operators in writing the standard also closes part of the gap. G-Framework: change management Glossary: Respect for people"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I keep supervisors doing their daily checks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give the checks a standard and a reviewer. Leader standard work lists what each leader does each shift and week, with timing and a checklist, and adherence is reviewed with the next level up. A kamishibai board makes the checks visible, and tier meetings create a regular place to raise problems. The common failures are writing the routine from the office, overfilling the day, and not acting on red cards. If a red card produces no action, the checks become a formality and people stop doing them. Glossary: Leader standard work Glossary: Kamishibai boards Glossary: Tier meetings"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I make sure training carries over to the floor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The G-Framework page separates Knowledge from Ability. Knowledge is the classroom: standards updated, work instructions rewritten, training delivered to the crews who will run the process, not only to the supervisors who sat in the project meetings. Ability is the floor: can they do it on nights, short-handed, with the usual variation in material and schedule pressure. Check ability by watching real work, and treat the project as not finished until the line can produce the result without the project team. G-Framework Lean Sensei: Standard Work"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body data-route="library-qa">
 <style>
@@ -697,7 +1033,7 @@ footer{padding:72px 0 40px}
     <ul>
       <li><a class="link" data-sec="about" href="/about/">About</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
-        <div class="drop" id="dd-method"><div class="dp"><a href="/frameworks/"><b>Overview</b><small>How the seven frameworks work as one method</small></a><a href="/frameworks/dift-index/"><b>DIFT Index</b><small>Downtime prioritization</small></a><a href="/frameworks/profit/"><b>PROFIT</b><small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/"><b>The G-Framework</b><small>Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3</small></a><a href="/frameworks/petrol/"><b>PETROL</b><small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/"><b>H.I.G.H.E.R. S.I.D.</b><small>Systems thinking</small></a><a href="/frameworks/post-at-lab/"><b>POST AT LAB</b><small>KPI design</small></a><a href="/frameworks/4d-approach/"><b>The 4D Approach</b><small>Capital programs and commissioning</small></a></div></div>
+        <div class="drop" id="dd-method"><div class="dp"><a href="/frameworks/"><b>Overview</b><small>How the eight frameworks work as one method</small></a><a href="/frameworks/dift-index/"><b>DIFT Index</b><small>Downtime prioritization</small></a><a href="/frameworks/profit/"><b>PROFIT</b><small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/"><b>The G-Framework</b><small>Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3</small></a><a href="/frameworks/petrol/"><b>PETROL</b><small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/"><b>H.I.G.H.E.R. S.I.D.</b><small>Systems thinking</small></a><a href="/frameworks/post-at-lab/"><b>POST AT LAB</b><small>KPI design</small></a><a href="/frameworks/4d-approach/"><b>The 4D Approach</b><small>Capital programs and commissioning</small></a><a href="/frameworks/scale/"><b>SCALE</b><small>Yield targets by product mix</small></a></div></div>
       </li>
       <li><a class="link" data-sec="advisory" href="/advisory/">Advisory</a></li>
       <li class="has-drop"><a class="link" data-sec="hub" href="/learning-hub/">Learning Hub</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-hub" aria-label="Show the Learning Hub menu"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
@@ -715,7 +1051,7 @@ footer{padding:72px 0 40px}
   <div class="inner">
     <a class="m" href="/about/">About</a>
     <div class="mrow"><a class="m" href="/frameworks/">The Koobee Method</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-method" aria-label="Show The Koobee Method links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
-    <div class="msub" id="m-method" hidden><a href="/frameworks/">Overview<small>How the seven frameworks work as one method</small></a><a href="/frameworks/dift-index/">DIFT Index<small>Downtime prioritization</small></a><a href="/frameworks/profit/">PROFIT<small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/">The G-Framework<small>Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3</small></a><a href="/frameworks/petrol/">PETROL<small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.<small>Systems thinking</small></a><a href="/frameworks/post-at-lab/">POST AT LAB<small>KPI design</small></a><a href="/frameworks/4d-approach/">The 4D Approach<small>Capital programs and commissioning</small></a></div>
+    <div class="msub" id="m-method" hidden><a href="/frameworks/">Overview<small>How the eight frameworks work as one method</small></a><a href="/frameworks/dift-index/">DIFT Index<small>Downtime prioritization</small></a><a href="/frameworks/profit/">PROFIT<small>Business cases for gate and capital reviews</small></a><a href="/frameworks/g-framework/">The G-Framework<small>Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3</small></a><a href="/frameworks/petrol/">PETROL<small>Feasibility check at G2</small></a><a href="/frameworks/higher-sid/">H.I.G.H.E.R. S.I.D.<small>Systems thinking</small></a><a href="/frameworks/post-at-lab/">POST AT LAB<small>KPI design</small></a><a href="/frameworks/4d-approach/">The 4D Approach<small>Capital programs and commissioning</small></a><a href="/frameworks/scale/">SCALE<small>Yield targets by product mix</small></a></div>
     <a class="m" href="/advisory/">Advisory</a>
     <div class="mrow"><a class="m" href="/learning-hub/">Learning Hub</a><button class="msubt" type="button" aria-expanded="false" aria-controls="m-hub" aria-label="Show the Learning Hub links"><svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
     <div class="msub" id="m-hub" hidden><p class="mh">LEARN</p><a href="/lean-sensei/">Lean Sensei<small>Twelve courses with worked arithmetic</small></a><a href="/six-sigma-sensei/">Six Sigma Sensei<small>Belt training with practice exams</small></a><a href="/consulting/">Industry Toolkits<small>99 consulting frameworks, explained</small></a><p class="mh">PRACTICE</p><a href="/lean-games/">Lean Games<small>Eight 3D games to play against a clock</small></a><a href="/learning-hub/#simulations">Interactive Simulations<small>Simulators inside the courses and games</small></a><a href="/library/templates/">Templates and Tools<small>Audit and A3 templates, free to download</small></a><a href="/assessment/">Self-Assessment<small>How mature is your operational excellence system?</small></a><p class="mh">REFERENCE</p><a href="/library/glossary/">Glossary<small>Lean terms with diagrams</small></a><a href="/library/industry-metrics/">Industry Metrics<small>Formulas, examples and what drives each one</small></a><a href="/library/qa/">Questions and Answers<small>Short answers to common questions</small></a></div>
@@ -813,6 +1149,7 @@ function run(){var s=q.value.trim().toLowerCase(),any=false;gs.forEach(function(
 q.addEventListener('input',run);tabs.forEach(function(b){b.addEventListener('click',function(){g=b.getAttribute('data-g');tabs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});run()})});run()})();</script>
 <section class="crossbar"><div class="wrap"><p>Running an improvement system that is not holding, or standing one up from scratch?</p><a href="/advisory/">How I work &rarr;</a></div></section>
 
+<!-- pk-footer:start -->
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -828,6 +1165,7 @@ q.addEventListener('input',run);tabs.forEach(function(b){b.addEventListener('cli
     </div>
   </div>
 </footer>
+<!-- pk-footer:end -->
 <script>
 (function(){
   var ROUTE = document.body.getAttribute('data-route') || 'home';
@@ -910,4 +1248,5 @@ q.addEventListener('input',run);tabs.forEach(function(b){b.addEventListener('cli
   });
 })();
 </script>
+<script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body></html>

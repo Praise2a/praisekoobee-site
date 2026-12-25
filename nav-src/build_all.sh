@@ -4,6 +4,7 @@ set -e
 R=praisekoobee-github-pages
 python3 -I nav-src/build_new_pages.py $R
 python3 -I kpi-src/build.py $R
+python3 -I nav-src/build_scale.py $R
 python3 -I nav-src/build_nav.py $R
 python3 -I nav-src/build_hub_extras.py $R
 python3 -I nav-src/build_method_extras.py $R

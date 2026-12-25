@@ -45,6 +45,12 @@ DATA = {
    ('Who is it written for?', 'Operations leaders who inherit a scorecard nobody trusts.')],
    learn=[('OEE, OOE and TEEP (course)', '/lean-sensei/oee-ooe-and-teep/'), ('When a good OEE hides a bad week (article)', '/learning-hub/articles/when-a-good-oee-hides-a-bad-week/'), ('Self-assessment: performance management', '/assessment/')],
    adv='KPI and performance management design is part of strategy planning.'),
+ 'scale': dict(name='SCALE', faq=[
+   ('What are the five stages?', 'Screen, Calibrate, Agree, Launch and Evaluate, each with a gate that decides whether to go ahead, adapt or stop.'),
+   ('Why does leadership choose the target step?', 'With a modest number of batches per mix, neighbouring percentile cut points cannot be told apart statistically. The data show the consequence of each step, and leadership chooses one according to the commitments it will make.'),
+   ('Does SCALE improve yield?', 'No. It sets fair, mix-specific targets and ties the stretch to commitments. It has not been tested as a way to improve yield, so treat it as a method for setting and reviewing targets.')],
+   learn=[('When a good OEE hides a bad week (article)', '/learning-hub/articles/when-a-good-oee-hides-a-bad-week/'), ('Control chart template', '/library/templates/control-chart-template/')],
+   adv='Target setting and performance management are part of strategy deployment.'),
  '4d-approach': dict(name='the 4D Approach', faq=[
    ('What are the four phases?', 'Discover, Design, Decide and Deliver, with a gate after each.'),
    ('What is it built for?', 'Capital programs where the specification was fixed years before the doors open. It revalidates requirements with the people who will have to live with them.'),
@@ -53,7 +59,7 @@ DATA = {
    adv='Capital project governance and operational readiness.'),
 }
 ALL = [('The G-Framework', '/frameworks/g-framework/'), ('DIFT Index', '/frameworks/dift-index/'), ('PROFIT', '/frameworks/profit/'),
-       ('PETROL', '/frameworks/petrol/'), ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/'), ('POST AT LAB', '/frameworks/post-at-lab/'), ('The 4D Approach', '/frameworks/4d-approach/')]
+       ('PETROL', '/frameworks/petrol/'), ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/'), ('POST AT LAB', '/frameworks/post-at-lab/'), ('The 4D Approach', '/frameworks/4d-approach/'), ('SCALE', '/frameworks/scale/')]
 CSS = '''<style>
 .fx-more{padding:64px 0 56px;border-top:1px solid var(--line)}
 .fx-more h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 18px}

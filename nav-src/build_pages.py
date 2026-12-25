@@ -37,9 +37,13 @@ FW = {
              'The loudest breakdown beating the most expensive one.',
              'Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site.',
              '/frameworks/dift-index/', 'DIFT Index'),
+    'scale': ('SCALE', 'Strategy execution',
+              'One yield target for many products, so the hard ones look like failures and the easy ones like wins.',
+              'Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. Leadership picks how far above the median the target sits according to what it will commit to.',
+              '/frameworks/scale/', 'SCALE'),
     'funnel': ('The Asymmetric Funnel, applied in the G-Framework', 'Applied in the G-Framework',
                'Strategy, deployment and execution that do not connect.',
-               'The G-Framework applies the Asymmetric Funnel: a stage-gate portfolio that runs from G0 to G5 and the thread through the other six frameworks. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.',
+               'The G-Framework applies the Asymmetric Funnel: a stage-gate portfolio that runs from G0 to G5 and the thread through the other seven frameworks. Nothing enters the funnel without a business case tied to safety, quality, cost, delivery or people, and a work-in-progress limit at the neck keeps the plant finishing things instead of starting more.',
                '/frameworks/g-framework/#asymmetric-funnel', 'The G-Framework'),
     'fourd': ('The 4D Approach', 'Capital programs',
               'Requirements that were fixed years before the doors open.',
@@ -56,6 +60,7 @@ FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
     'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
     'dift': ('-1,-0.06', 0, 'G0 to G2: DIFT shows why a project is needed'),
     'funnel': ('all', 1, 'The whole funnel and every gate'),
+    'scale': ('none', 0, 'Target setting for batch plants: used alongside the funnel, so no single gate is lit'),
     'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
 }
 
@@ -86,10 +91,10 @@ def method_map(extra_class=''):
   <div class="pk-cols">
     <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}{fw_btn('petrol')}</div>
     <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}</div>
-    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}</div>
+    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}{fw_btn('scale')}</div>
   </div>
   <div class="pk-spine">
-    {fw_btn('funnel', 'How the other six connect')}
+    {fw_btn('funnel', 'How the other seven connect')}
     {fw_btn('fourd', 'Capital programs')}
   </div>
   <div class="pk-detail" aria-live="polite">
@@ -142,7 +147,7 @@ HOME_MAIN = '''<main id="view-home">
   <div class="wrap">
     <div class="pk-head">
       <p class="eyebrow">The Koobee Method</p>
-      <h2 id="h-method">Seven frameworks, <em>one way of working.</em></h2>
+      <h2 id="h-method">Eight frameworks, <em>one way of working.</em></h2>
       <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the G-Framework and the Asymmetric Funnel it applies at the centre. Choose a framework to see the problem it was built for.</p>
     </div>
     ''' + method_map() + '''
@@ -357,7 +362,7 @@ HEAD = '''<!DOCTYPE html>
 def frameworks_page():
     rows = ''
     order = [('dift', 'Prioritization'), ('profit', 'Business case'), ('gframe', 'Portfolio management, applying the Asymmetric Funnel'),
-             ('petrol', 'Feasibility'), ('higher', 'Systems thinking'), ('postatlab', 'Measurement'), ('fourd', 'Program delivery')]
+             ('petrol', 'Feasibility'), ('higher', 'Systems thinking'), ('postatlab', 'Measurement'), ('fourd', 'Program delivery'), ('scale', 'Target setting')]
     for k, kick in order:
         n, st, pr, tx, hr, lk = FW[k]
         rows += ('<li><div><span class="k">%s</span><h3><a href="%s">%s</a></h3></div><div><p>%s</p><span class="pr">The problem: %s</span></div><a class="pk-link" href="%s">Open &rarr;</a></li>\n'
@@ -365,7 +370,7 @@ def frameworks_page():
     body = f'''<main id="main">
 <header class="pk-page"><div class="wrap">
   <p class="eyebrow">The Koobee Method</p>
-  <h1>Seven frameworks, <em>one way of working.</em></h1>
+  <h1>Eight frameworks, <em>one way of working.</em></h1>
   <p class="lede">The Koobee Method is the set of frameworks I built where the standard answer did not fit. Each came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. This page shows how they fit together. Each framework keeps its own page with the full detail.</p>
   <nav class="pk-jump" aria-label="On this page"><a href="#how-they-fit">How they fit</a><a href="#frameworks">The frameworks</a><a href="#applications">Practical applications</a></nav>
 </div></header>
@@ -378,7 +383,7 @@ def frameworks_page():
 
 <section class="pk-sec pk-block" id="frameworks"><div class="wrap">
   <div class="pk-head"><h2>The original frameworks</h2>
-  <p class="lede">Seven original frameworks, with the G-Framework, which applies the Asymmetric Funnel, at the centre. Start with the problem you recognize.</p></div>
+  <p class="lede">Eight original frameworks, with the G-Framework, which applies the Asymmetric Funnel, at the centre. Start with the problem you recognize.</p></div>
   <ul class="pk-rows">
 {rows}  </ul>
 </div></section>
@@ -395,8 +400,8 @@ def frameworks_page():
   <p style="margin-top:34px"><a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a></p>
 </div></section>
 </main>'''
-    return HEAD % dict(title='The Koobee Method: seven frameworks, one way of working',
-                       desc='The Koobee Method: seven original frameworks organized around the G-Framework and its Asymmetric Funnel, each introduced through the operational problem it solves.',
+    return HEAD % dict(title='The Koobee Method: eight frameworks, one way of working',
+                       desc='The Koobee Method: eight original frameworks organized around the G-Framework and its Asymmetric Funnel, each introduced through the operational problem it solves.',
                        path='/frameworks/', site=SITE, route='frameworks', body=body)
 
 
