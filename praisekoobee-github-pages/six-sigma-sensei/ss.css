@@ -485,6 +485,7 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ss-charter textarea,.ss-charter input[type=text]{border:1px solid #BDBDBD!important;background:#fff!important;color:#111!important}
 .ss-charter .ss-hint{border:0!important;padding:0!important;background:none!important}
 .ssc-ti{flex:1 1 120px}
+.ssc-banner .ssc-rev input.ss-wide{width:3.4em!important;min-width:0!important;max-width:100%;flex:none}.ssc-banner .ssc-ti input.ss-wide{min-width:0!important;width:100%!important}
 @container (max-width:680px){.ssc-body{grid-template-columns:minmax(0,1fr)}.ssc-row{grid-template-columns:minmax(0,1fr);gap:4px}.ssc-t{grid-template-columns:minmax(0,1fr);gap:2px}.ssc-tl{padding:0 6px 12px}.ssc-banner{padding:10px 12px}.ssc-wk{flex-direction:column;gap:2px;width:100%}.ssc-wk input{width:100%!important}}
 @media print{.ss-charter{break-inside:avoid;border-color:#000}.ss-charter textarea{min-height:44px}}
 .ss-charter label,.ss-charter .ssc-lab,.ss-charter .ssc-sub{color:#051C2C!important}.ss-charter .ssc-note,.ss-charter .ss-hint{color:#555!important}
