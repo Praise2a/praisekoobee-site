@@ -10,3 +10,50 @@
 .graphIndex select{max-width:100%;width:100%;margin-top:4px}
 .plot:focus{outline:2px solid #096c68;outline-offset:2px}
 @media print{.graphIndex{display:none}.plot{break-inside:avoid}}
+
+/* Keep each summary value aligned with its heading as the report narrows. */
+:is(#report,#tools).stat-result .metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: 14px 12px;
+  margin: 20px 0;
+}
+:is(#report,#tools).stat-result .metrics > div {
+  text-align: center;
+  padding: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is(#report,#tools).stat-result .metrics > div > b {
+  margin-top: 7px;
+  padding: 8px 2px;
+  font-variant-numeric: tabular-nums;
+}
+.variation {container-type:inline-size;font:14px/1.4 Arial;color:#243a4b}
+.variation .series-0 {--series:#175f91}
+.variation .series-1 {--series:#096c68}
+.variation .series-2 {--series:#ab4d0e}
+.variation-key {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;padding:10px 0 16px}
+.variation-key span::before {content:"";display:inline-block;width:12px;height:12px;margin-right:7px;background:var(--series);vertical-align:middle}
+.variation-group {display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;padding:14px 8px;border-top:1px solid #dce4eb}
+.variation-row {display:flex;padding-right:80px;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:24px}
+.variation-row span {flex:none}
+.variation-row i {display:block;height:14px;background:var(--series);print-color-adjust:exact}
+@container (max-width:560px) {
+ .variation-group {grid-template-columns:1fr;padding:12px 4px}
+ .variation-key {justify-content:start;gap:6px 14px;font-size:13px}
+}
+
+:is(#report,#tools,#results).stat-result .scroll {margin:14px 0 22px}
+:is(#report,#tools,#results).stat-result .scroll table :is(th,td),
+#sheet table :is(th,td) {
+  padding: 8px 16px;
+  line-height: 1.5;
+}
+:is(#report,#tools,#results).stat-result .scroll table th,
+#sheet table th {padding-block:10px}
+#entries input {width:130px;padding:6px 8px}
+#entries td {padding-block:4px}
+.sheet-origin {padding:12px;background:#edf7f6;border-left:3px solid #096c68;margin:12px 0}
+.sheet-origin button {margin-left:10px}
+.sheet-origin p {margin-bottom:0}

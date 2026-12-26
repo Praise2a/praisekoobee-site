@@ -30,10 +30,14 @@ export function diagnostics(k,rows,P,ops,R,names,variances,total,g,tol){
  let out='<h3>Components of variation</h3><p>Compare measurement error with part variation and the tolerance width. Total R&R includes all non-part terms.</p>'
  const measures=[v=>100*v/total,v=>100*Math.sqrt(v/total),v=>600*Math.sqrt(v)/tol]
  const max=Math.max(100,...vs.flatMap(v=>measures.map(fn=>fn(v))))
- out+='<div class="plot"><div class="legend">● Contribution · <span style="color:#096c68">● Study variation</span> · <span style="color:#ab4d0e">● Tolerance</span></div><svg role="img" aria-label="Components of variation" viewBox="0 0 520 '+(categories.length*58)+'">'+categories.map((name,i)=>'<g transform="translate(0 '+58*i+')"><text x="0" y="27">'+name+'</text>'+measures.map((fn,j)=>{
-  const w=fn(vs[i])*285/max
-  return '<rect x="158" y="'+j*17+'" width="'+w+'" height="13" fill="'+['#175f91','#096c68','#ab4d0e'][j]+'"/><text x="'+(162+w)+'" y="'+(j*17+11)+'">'+f(fn(vs[i]),1)+'%</text>'
- }).join('')+'</g>').join('')+'</svg></div>'
+ const series=['Contribution','Study variation','Tolerance']
+ const percent=x=>x>0&&x<.01?'&lt;0.01%':x.toFixed(x>0&&x<.1?2:1)+'%'
+ out+='<div class="plot variation" role="group" aria-label="Components of variation">'+
+  '<div class="variation-key">'+series.map((label,j)=>`<span class="series-${j}">${label}</span>`).join('')+'</div>'+
+  categories.map((name,i)=>`<div class="variation-group"><strong>${esc(name)}</strong><div>${measures.map((fn,j)=>{
+   const x=fn(vs[i])
+   return `<div class="variation-row series-${j}"><span style="width:${100*x/max}%"><i></i></span><span aria-label="${series[j]} ${x.toFixed(3)}%">${percent(x)}</span></div>`
+  }).join('')}</div></div>`).join('')+'</div>'
  const stations=[...new Set(rows.map(t=>t.station||0))].sort((a,b)=>a-b)
  const stationMeans=[]
  for(const station of stations){

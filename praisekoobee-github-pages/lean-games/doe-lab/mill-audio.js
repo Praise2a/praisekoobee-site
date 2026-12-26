@@ -39,6 +39,28 @@ export function millAudio(context){
   const level=layer(src);src.start()
   return {hz,level,frequency:src.frequency}
  })
+ const panner=context.createStereoPanner?.()||context.createGain()
+ panner.connect(bus)
+ function tone(type,hz){
+  const osc=context.createOscillator(),gain=context.createGain()
+  osc.type=type;osc.frequency.value=hz;gain.gain.value=0
+  osc.connect(gain).connect(panner);osc.start()
+  return {level:gain.gain,pitch:osc.frequency}
+ }
+ const traction=tone('triangle',100),drive=tone('sine',360),alarm=tone('sine',960)
+ function vehicle(lift){
+  const now=context.currentTime
+  const set=(p,v,t=.045)=>p.setTargetAtTime(v,now,t)
+  const proximity=lift?.volume||0,speed=lift?.speed||0
+  if(panner.pan)set(panner.pan,lift?.pan||0)
+  set(traction.pitch,81+speed*32)
+  set(drive.pitch,182+speed*113)
+  set(traction.level,proximity*(.019+.05*speed))
+  set(drive.level,proximity*speed*.022)
+  alarm.level.cancelScheduledValues(now)
+  set(alarm.level,lift?.beep?proximity*.104:0,.012)
+  if(lift?.beep)alarm.level.setTargetAtTime(0,now+.16,.016)
+ }
  function update(state,enabled){
   const now=context.currentTime
   const set=(param,value,t=.09)=>param.setTargetAtTime(value,now,t)
@@ -59,5 +81,5 @@ export function millAudio(context){
    set(level,(run?.084:.029)/(i+1))
   })
  }
- return {update}
+ return {update,vehicle}
 }

@@ -36,7 +36,7 @@ export function graphIndex(root){
  if(!graphs.length)return
  const menu=document.createElement('div')
  menu.className='graphIndex'
- menu.innerHTML=select('graph-'+root.id,'Jump to graph',['Choose a graph',...graphs.map(el=>el.querySelector('svg').getAttribute('aria-label'))])
+ menu.innerHTML=select('graph-'+root.id,'Jump to graph',['Choose a graph',...graphs.map(el=>el.getAttribute('aria-label')||el.querySelector('svg')?.getAttribute('aria-label')||'Graph')])
  const picker=menu.querySelector('select')
  picker.onchange=()=>{
   const graph=graphs[picker.selectedIndex-1]

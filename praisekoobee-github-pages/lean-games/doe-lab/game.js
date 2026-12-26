@@ -1051,7 +1051,7 @@ import('./factory.js').then(({createFactory})=>{
  if(j>=0)s.active=j
  }
  look(c)
- },syncSound);look(cam)
+ },syncSound,lift=>{audioMix?.vehicle(lift)});look(cam)
 }).catch(e=>{console.warn('Using static camera',e);hud()})
 if(params.has('selftest')){
  const tests=[...methodChecks(),...core.selfTest(),...surfaceEngine.selfTest(),...tag.selfTest(),campaignTest(core,surfaceEngine)]

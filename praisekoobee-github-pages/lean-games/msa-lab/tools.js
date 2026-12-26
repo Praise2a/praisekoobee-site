@@ -47,14 +47,89 @@ export function tools(plan,count,k){
  const run=()=>{
  clearTimeout(refreshTimer)
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true;output=null
- try{$('out').innerHTML=compute(index('tool'));graphIndex($('out'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
+ try{$('out').innerHTML=compute(index('tool'));if(index('tool')<2)entryGrid()
+ const origin=root.querySelector('.sheet-origin strong')
+ if(origin){
+  const title=document.createElement('h3')
+  title.textContent=(index('tool')===3?'Gage R&R study':'Attribute agreement analysis')+' · '+origin.textContent.split(' · ')[0]
+  $('out').prepend(title)
+ }
+ graphIndex($('out'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
  }
  $('download').onclick=()=>csv('Worksheet',output)
- $('go').onclick=run
+ const simulate=document.createElement('button')
+ simulate.textContent='Run simulated worksheet'
+ simulate.id='simulate'
+ $('go').after(simulate)
+ simulate.onclick=()=>{
+  if($('entries')&&output.slice(1).some(row=>row[index('tool')?2:3])){
+   $('err').textContent='This worksheet contains readings. Analyze or export them before creating a new worksheet.'
+   return
+  }
+  run()
+  if(output)analyzeSheet(true)
+ }
+ function entryGrid(){
+  const col=index('tool')?2:3
+  const grid=$('out').querySelector('table')
+  grid.id='entries'
+  const inputs=[]
+  output.slice(1).forEach((row,j)=>{
+   const field=document.createElement('input')
+   field.setAttribute('aria-label',output[0][col]+' · row '+(j+1))
+   if(col===3){field.type='number';field.step='any'}
+   field.oninput=()=>{row[col]=field.value.trim()}
+   field.onkeydown=e=>{if(e.key==='Enter')inputs[j+1]?.focus()}
+   inputs.push(field)
+   grid.rows[j+1].cells[col].replaceChildren(field)
+  })
+  $('analyzeSheet').onclick=()=>analyzeSheet(false)
+ }
+ function analyzeSheet(simulated){
+  const attr=index('tool')===1,P=value('P'),O=value('O'),R=value('R')
+  try{
+   check(attr||P<=20&&O<=3&&R<=5,'For Gage R&R analysis choose 2–20 samples, 2–3 appraisers and 2–5 replicates. Larger plans can be exported.')
+   const parts=names('samples',P,'Sample'),ops=names('sheetOps',O,'Appraiser')
+   const rows=output.slice(1).map(row=>row.slice())
+   if(simulated){
+    const readings=new Map(create(attr?4:0,P,O,R).map(t=>[[parts[t.i],ops[t.j],t.r+1].join('\t'),t]))
+    const levels=unique(rows.map(row=>row[3]).filter(Boolean))
+    if(attr&&levels.length===1)levels.push(levels[0]==='Reject'?'Accept':levels[0]==='Accept'?'Reject':'Other')
+    for(const row of rows){
+     const t=readings.get([row[0],row[1],row[attr?4:2]].join('\t'))
+     if(!attr)row[3]=t.y
+     else if(!row[3])row[2]=t.y?'Accept':'Reject'
+     else row[2]=t.y===t.x?row[3]:levels[(levels.indexOf(row[3])+1)%levels.length]
+    }
+   }
+   const missing=rows.findIndex(row=>row[attr?2:3]==='')
+   if(missing>=0){
+    $('entries').rows[missing+1].querySelector('input').focus()
+    throw Error('Enter a reading for row '+(missing+1)+'.')
+   }
+   if(!attr)nums(rows.map(row=>row[3]))
+   const snapshot=[output[0],...rows]
+   $('tool').selectedIndex=attr?2:3
+   build()
+   write(rows.map(row=>row.slice(0,attr&&!row[3]?3:4)))
+   const note=document.createElement('div')
+   note.className='sheet-origin'
+   note.innerHTML='<strong>'+(simulated?'Simulated training data':'Entered readings')+' · '+rows.length+' observations</strong> <button>Export original run CSV ↓</button><p>Edit the analysis data below to update the report. The download preserves the original run.</p>'
+   note.querySelector('button').onclick=()=>csv(simulated?'Simulated-run':'Recorded-run',snapshot)
+   $('controls').prepend(note)
+   run()
+   $('go').scrollIntoView({block:'start'})
+  }catch(e){$('err').textContent=e.message}
+ }
+ $('go').onclick=()=>{
+  if($('entries')&&output.some((row,i)=>i&&row[index('tool')?2:3])&&!confirm('Replace the entered readings with a blank worksheet?'))return
+  run()
+ }
  $('tool').onchange=build
  function build(){
  clearTimeout(refreshTimer)
  const i=index('tool')
+ simulate.hidden=i>=2
  $('go').textContent=i<2?'Create worksheet':i===5||i===6?'Calculate plan':'Analyze'
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true
  const panel=$('controls')
@@ -63,7 +138,7 @@ export function tools(plan,count,k){
  fields(num('seed','Randomization seed',8375)+toggle('sequence','Randomize appraiser sequence',false)+toggle('standardOrder','Include standard order',false))+
  '<p>The same seed and settings reproduce the run order. Keep sample labels blind to the expected result.</p>'+
  fields(text('samples','Sample names · comma separated')+text('sheetOps','Appraiser names · comma separated'))+
- (i?select('std','Known standard',['Unknown','Text','Numeric','From worksheet'])+'<p>For text or numeric references, paste one standard per line in sample order. For worksheet references, paste sample name and standard in two columns without headers.</p>'+area:'<p>Print or export the randomized order. Record each reading in the blank column. Use the same parts for every appraiser.</p>')
+ (i?select('std','Known standard',['Unknown','Text','Numeric','From worksheet'])+'<p>For text or numeric references, paste one standard per line in sample order. For worksheet references, paste sample name and standard in two columns without headers.</p>'+area:'<p>Create a blank worksheet to record measurements, or run a simulated study with 2–20 samples, 2–3 appraisers and 2–5 replicates. Use the same parts for every appraiser.</p>')
  $('random').onchange=()=>{$('sequence').disabled=index('random')!==2;$('seed').disabled=!index('random')}
  if(i)write(seq(10,j=>[j%2?'Reject':'Accept']))
  }else if(i===2){
@@ -128,7 +203,7 @@ export function tools(plan,count,k){
  check(!i||!index('std')||v,'Missing standard for '+p)
  return [...(i?[p,o,'',v||'',r]:[p,o,r,'']),...(checked('standardOrder')?[original]:[])]
  })]
- return '<p>'+a.length+' observations planned. Keep standards hidden from appraisers. For Gage R&amp;R analysis use 2–20 parts, 2–3 appraisers and 2–5 trials. After data collection, paste the first four columns without the header into the corresponding analysis.</p>'+table(output[0],output.slice(1))
+ return '<p>'+a.length+' observations planned. Enter readings in run order or simulate the full study. Keep references hidden from appraisers.</p><button id="analyzeSheet" class="primary">Analyze entered readings</button>'+table(output[0],output.slice(1))
  }
  if(i===2){
  const wide=index('layout'),r=value('trials'),nOps=value('wideCount')

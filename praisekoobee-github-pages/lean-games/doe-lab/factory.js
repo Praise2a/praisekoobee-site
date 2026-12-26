@@ -1,6 +1,7 @@
+import {millAudio} from './mill-audio.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {makeMill,panelReading,stationTeam} from './mill-scene.js';
+import {liftPose,liftParts,makeMill,panelReading,stationTeam} from './mill-scene.js';
 const V=(...p)=>new T.Vector3(...p);
 const targets={
  overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
@@ -144,7 +145,42 @@ function instruments(container,camera){
  function dataWidth(s,close){meter.font=close?'bold 19px Arial':'bold 16px Arial';return meter.measureText(s).width+18}
  return {draw,hover:id=>{hover=id},dispose:()=>layer.remove()}
 }
-export function createFactory(container,onPick,onState){
+function floorSound(container,current){
+ const button=document.createElement('button')
+ button.type='button';button.className='mill-sound'
+ button.style.cssText='display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:600 13px Arial;padding:7px 10px;border-radius:6px;cursor:pointer'
+ const mode=container.closest('section')?.querySelector('#mode')||document.getElementById('mode')
+ if(mode)mode.after(button)
+ else container.before(button)
+ let context,mix,enabled=false
+ function sync(){
+  mix?.update(current(),enabled&&!document.hidden)
+ }
+ function label(){
+  button.setAttribute('aria-pressed',String(enabled))
+  button.style.background=enabled?'#006c64':'#fff'
+  button.style.color=enabled?'white':'#123343'
+  button.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="'+(enabled?'M15 8q4 4 0 8M18 5q7 7 0 14':'M16 9l6 6m0-6-6 6')+'"/></svg>Sound '+(enabled?'on':'off')
+ }
+ label()
+ button.onclick=async()=>{
+  enabled=!enabled;label()
+  try{
+   if(enabled){
+    if(!mix){context=new (window.AudioContext||window.webkitAudioContext)();mix=millAudio(context)}
+    await context.resume()
+   }
+   sync()
+  }catch{
+   enabled=false;label();button.textContent='Retry sound';context?.close();mix=null
+  }
+ }
+ document.addEventListener('visibilitychange',sync)
+ return {sync,get enabled(){return enabled},vehicle:lift=>{if(enabled||!lift)mix?.vehicle(lift)},dispose(){
+  document.removeEventListener('visibilitychange',sync);button.remove();context?.close()
+ }}
+}
+export function createFactory(container,onPick,onState,onVehicle){
  let canvas=document.createElement('canvas');
  canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';
  canvas.setAttribute('aria-label','Tube line. Drag to orbit, select a machine to operate it.');
@@ -155,6 +191,7 @@ export function createFactory(container,onPick,onState){
  let renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
+ const local=onState?null:floorSound(container,()=>state)
  const displays=instruments(container,camera)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){
@@ -173,7 +210,7 @@ export function createFactory(container,onPick,onState){
  }
  function focus(id){
    if(!Object.hasOwn(targets,id))return;
-   focusID=id;state.station=id;displays.hover('');onState?.(state)
+   focusID=id;state.station=id;displays.hover('');onState?.(state);local?.sync()
    if(panels[id])state.arrived=true
    mill?.update(state);
    if(reduce.matches||flat){snap(id);return}
@@ -182,7 +219,7 @@ export function createFactory(container,onPick,onState){
    dirty=true;
  }
  function update(next){
-   state={...state,...next};onState?.(state);
+   state={...state,...next};onState?.(state);local?.sync();
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -190,7 +227,7 @@ export function createFactory(container,onPick,onState){
    token=requestAnimationFrame(render);
    if(!visible||document.hidden)return;
    const active=!state.unsafe&&(state.running||state.reject);
-   if(flat&&!dirty&&!active&&focusID==='coil')return;
+   if(flat&&!dirty&&!active&&focusID==='coil'&&!local?.enabled&&!onVehicle)return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
    const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
    if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
@@ -204,6 +241,11 @@ export function createFactory(container,onPick,onState){
      camera.fov=T.MathUtils.lerp(pending.f0,pending.f,p);camera.updateProjectionMatrix();
      if(a>=1)pending=null;
    }
+   const lift=state.lift=liftPose(reduce.matches?0:t)
+   const relative=V(lift.x,1,lift.z).applyMatrix4(camera.matrixWorldInverse)
+   lift.volume=reduce.matches?0:Math.min(1,7/(3+relative.length()))
+   lift.pan=Math.max(-.9,Math.min(.9,relative.x/12))
+   local?.vehicle(lift);onVehicle?.(lift)
    if(flat){flat.draw(t,travel,state);displays.draw(state,focusID,width,height,t);return}
    orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);displays.draw(state,focusID,width,height,t);
  }
@@ -277,10 +319,10 @@ export function createFactory(container,onPick,onState){
  }
  bind();
  const size=new ResizeObserver(resize);size.observe(container);resize();
- if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true});observer.observe(container)}
+ if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true;if(!visible){local?.vehicle(null);onVehicle?.(null)}});observer.observe(container)}
  token=requestAnimationFrame(render);
  return {focus,update,get mode(){return mode},dispose(){
-   disposed=true;displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   disposed=true;local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};
 }
@@ -316,6 +358,46 @@ function makeFlat(canvas,camera,refresh) {
  }
  function line(x,y,u,v,c,width){
    ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+ }
+ const parts=[]
+ liftParts((...spec)=>parts.push(spec))
+ function drawLift(lift){
+  const [x,y]=project(lift.x,0,lift.z)
+  const scale=y-project(lift.x,1,lift.z)[1]
+  if(x<-4*scale||x>w+4*scale||scale<=0)return
+  ctx.save()
+  ctx.fillStyle='#08182366';ctx.beginPath();ctx.ellipse(x,y,scale*1.35,scale*.34,0,0,Math.PI*2);ctx.fill()
+  const faces=[]
+  for(const [dx,dy,dz,b,h,d,color,kind] of parts){
+   const px=lift.x+dx,pz=lift.z+dz
+   const face=(points,tint=1)=>{
+    const pts=points.map(([a,c,e])=>project(px+a*b/2,dy+c*h/2,pz+e*d/2))
+    const depth=pts.reduce((v,p)=>v+p[2],0)/pts.length
+    const rgb=[16,8,0].map(n=>Math.round(((color>>n)&255)*tint))
+    faces.push({depth,pts,fill:'rgb('+rgb+')'})
+   }
+   if(kind==='wheel'||kind==='hub'||kind==='spoke'){
+    const angle=-lift.x/.325
+    face(Array.from({length:16},(_,i)=>{
+     const a=i*Math.PI/8
+     return kind==='spoke'?[Math.cos(angle)*Math.cos(a)-3*Math.sin(angle)*Math.sin(a),Math.sin(a)*Math.cos(angle),1]:[Math.cos(a),Math.sin(a),1]
+    }))
+    continue
+   }
+   const s=camera.position.x>px?1:-1
+   face([[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],.91)
+   face([[s,-1,-1],[s,-1,1],[s,1,1],[s,1,-1]],.68)
+   face([[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]])
+  }
+  for(const {pts,fill} of faces.sort((a,b)=>b.depth-a.depth)){
+   ctx.beginPath();for(const [u,v] of pts)ctx.lineTo(u,v)
+   ctx.closePath();ctx.fillStyle=fill;ctx.fill()
+  }
+  if(lift.flash){
+   const [u,v]=project(lift.x-.49,2.23,lift.z)
+   glow(u,v,scale*.33,'#ffb000')
+  }
+  ctx.restore()
  }
  function draw(t,travel,state){
    if(!photo?.complete)return;
@@ -372,6 +454,7 @@ function makeFlat(canvas,camera,refresh) {
      glow(sx,sy,r*2,'#63ffe1')
      line(sx-r,sy,sx+r,sy,'#96fff0',3)
    }
+   if(id==='overview'||id==='plant')drawLift(state.lift)
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;

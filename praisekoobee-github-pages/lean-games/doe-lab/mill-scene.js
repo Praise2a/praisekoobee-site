@@ -188,6 +188,23 @@ export function makeMill(scene,renderer,small) {
    }
    label(-28.71,3.31,z,2.28,.668,z<0?'BAY 01':'BAY 02','#ffb916','#101924',.68,[0,pi/2,0]);
  }
+ const truck=new T.Group(),spokes=[]
+ scene.add(truck)
+ let liftLamp
+ liftParts((x,y,z,w,h,d,color,kind)=>{
+  const round=kind==='wheel'||kind==='hub'
+  const material=kind==='lamp'?new T.MeshBasicMaterial({color}):new T.MeshStandardMaterial({color,roughness:.66})
+  const part=new T.Mesh(round?tube:cube,material)
+  part.position.set(x,y,z)
+  if(round){part.rotation.x=pi/2;part.scale.set(w/2,d,h/2)}
+  else part.scale.set(w,h,d)
+  if(kind==='lamp')liftLamp=part
+  if(kind==='spoke')spokes.push(part)
+  part.castShadow=true
+  truck.add(part)
+ })
+ const contact=new T.Mesh(flat,shadow)
+ contact.rotation.x=-pi/2;contact.position.y=.024;contact.scale.set(4.4,2.4,1);truck.add(contact)
  const forkX=-17.67;
  ground(forkX,.21,5.78,3.13);
  box(forkX,.66,.21,2.046,.586,1.15,gold);
@@ -639,6 +656,10 @@ export function makeMill(scene,renderer,small) {
  crew.frustumCulled=false;crew.castShadow=true;scene.add(crew)
  const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
+   const lift=state.lift||liftPose(t)
+   truck.position.set(lift.x,0,lift.z)
+   liftLamp.material.color.setHex(lift.flash?0xffed78:0xf17500)
+   for(const spoke of spokes)spoke.rotation.z=-lift.x/.325
    let index=0
    stationTeam(t,state,(a,b,r,color)=>{
      walkAxis.fromArray(b).sub(piece.position.fromArray(a))
@@ -795,4 +816,45 @@ export function stationTeam(t,state,draw,visit){
      }
    }
  }
+}
+
+// Service lane outside the marked pedestrian walkway. Ease to a stop at each dock.
+export function liftPose(time){
+ const phase=(time+6.5)%40,reverse=phase>=20,u=Math.min(18,phase%20)
+ const distance=u<2?u*u/4:u>16?16-(18-u)**2/4:u-1
+ return {x:-15+2*(reverse?16-distance:distance),z:5.65,
+  speed:Math.max(0,Math.min(u,2,18-u)),reverse,beep:reverse&&u<18&&u%1.15<.29,
+  flash:phase%1<.23}
+}
+
+// Local dimensions shared by the WebGL model and projected canvas view.
+export function liftParts(add){
+ const yellow=0xffb210,black=0x182631,steel=0x768795
+ add(0,.55,0,2.04,.57,1.1,yellow)
+ add(-.8,.93,0,.48,.33,1.1,yellow)
+ add(-.01,.91,0,1.1,.17,1.06,black)
+ add(-.28,1.21,0,.14,.57,.5,black)
+ add(0,2.03,0,1.52,.11,1.21,black)
+ add(0,2.11,0,1.54,.07,1.23,yellow)
+ add(-.49,2.23,0,.16,.17,.16,0xff7600,'lamp')
+ add(0,1.28,0,.34,.57,.44,0xff621f)
+ add(0,1.36,0,.36,.07,.46,0xffff80)
+ add(.05,1.7,0,.27,.28,.26,0x965936)
+ add(.06,1.87,0,.34,.13,.32,yellow)
+ add(.47,1.24,0,.08,.39,.39,black)
+ for(const s of [-1,1]){
+  add(.27,1.31,s*.2,.43,.11,.11,0xff8022)
+  add(.27,1.05,s*.14,.45,.16,.18,black)
+  for(const k of [-1,1]){
+   add(k*.68,1.39,s*.52,.075,1.26,.08,black)
+   add(k*.69,.325,s*.55,.65,.65,.23,0x10181c,'wheel')
+   add(k*.69,.325,s*.68,.34,.34,.04,steel,'hub')
+   add(k*.69,.325,s*.71,.08,.29,.03,black,'spoke')
+  }
+  add(.97,1.17,s*.37,.13,2.31,.12,black)
+  add(1.52,.15,s*.37,1.2,.075,.13,steel)
+  add(-1.03,.76,s*.4,.04,.13,.16,0xfc4015)
+ }
+ add(.97,1.99,0,.12,.15,.87,black)
+ add(1.05,.56,0,.11,.19,1.02,steel)
 }
