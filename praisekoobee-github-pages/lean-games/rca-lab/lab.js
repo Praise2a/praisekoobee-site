@@ -16,6 +16,7 @@ function save(){
 function load(i){
  id=i;c=cases[i];s=db[c.id]||fresh(c);wide=false;$('view').textContent='Full facility'
  $('method').value=s.method||'8D';$('cases').value=i
+ if(s.guided===false)simple=false
  draw();paint(true)
 }
 window.paint=(focus=false)=>{
@@ -23,7 +24,7 @@ window.paint=(focus=false)=>{
  window.plant?.update({running,rate:1.2,values:{speed:20},unsafe:false,reading:running?'TEST':'HOLD',crossing:at})
 }
 function visit(n){if(running)return;s.step=n;draw()}
-function jump(n){visit(n);$('tabs').scrollIntoView({block:'start',behavior:'smooth'})}
+function jump(n){visit(n);(simple?$('work'):$('tabs')).scrollIntoView({block:'start',behavior:'smooth'})}
 function file(name){s.doc=name;jump(7)}
 function tool(name){return btn(name,"file('"+name+"')")}
 function msg(v){s.feedback=v;$('msg').textContent=v;save()}
@@ -106,11 +107,6 @@ function draftFields(){
  const rejected=s.attempts.filter(t=>!t.pass).map(t=>c.causes[t.a]+' · '+t.x+' → '+t.y+' → '+t.z+' per 200. No reversal.').join(' ')
  row('8D',4,proof,ev,systemic,rejected)
  if(s.proven){
- const chains=[
- [['Why did '+c.defect+' occur?',m[7],proof],['Why did that condition arise?',m[8],'E02 · '+c.log]],
- [['Why did the check miss the problem?',c.escape,'E04 · control audit'],['Why was this gap permitted?',null,'Obtain the control-plan approval history.']],
- [['Which management control may have failed?',systemic,'Needs confirmation from the process owner.']]]
- chains.forEach((a,i)=>a.forEach((v,j)=>row('5 Whys',i*5+j,...v)))
  ;[systemic,review,release].forEach((v,i)=>put('handover-'+i,v))
  }
  row('8D',5,rejected,fix,gate,'Test 500 units plus 20 known exceptions. Require zero misses.')
@@ -176,9 +172,61 @@ function branchList(){
  }).join('')+'</div>'
 }
 
+let simple=true
+const lessons=['Define the problem','Protect people and product','Gather evidence','Test a cause','Try a fix','Check the results','Plan the handover']
+function changeView(){
+ if(running)return
+ simple=!simple
+ if(simple){s.guided=true;s.step=nextStep()}
+ draw()
+}
+function selectedText(k){return $(k).selectedOptions?.[0]?.textContent||document.querySelector('input[name="'+k+'"]:checked').parentElement.textContent}
+function pick(label,values,key,shift,action,caption){
+ return '<fieldset class="pick"><legend>'+label+'</legend>'+choices(values,shift).map(v=>'<label><input type="radio" name="'+key+'" value="'+v.i+'" onchange="$(\''+key+'\').value=this.value;this.closest(\'fieldset\').querySelector(\'button\').disabled=false">'+esc(v.text)+'</label>').join('')+'<input hidden id="'+key+'"><button class="primary" disabled onclick="'+action+'">'+caption+'</button></fieldset>'
+}
+function advanceSimple(){
+ s.feedback=''
+ jump(nextStep())
+}
+function simpleControl(){
+ const rows=[['handover',['System change','Review date and owner','Release criteria and authority']]]
+ for(const name of ['CAPA','Control plan'])for(let i=0;i<s.rows[name];i++)rows.push([name+'-'+i,forms[name]])
+ const items=rows.flatMap(([group,labels])=>labels.map((label,j)=>[group+'-'+j,label]))
+ const missing=items.filter(([k])=>!s.fields[k]?.trim())
+ const list=missing.map(([k,label])=>'<label>'+esc(k.split('-')[0])+' · '+esc(label)+'<textarea maxlength="1200" data-store="fields" data-key="'+k+'"></textarea></label>').join('')
+ return '<h2>Who will keep the fix in place?</h2><p>'+esc(c.detect)+'</p><p>Review the draft below. Fill in the remaining details. Use “Pending” for unsigned approvals and request the approved specification for unknown limits.</p><details><summary>Review all handover entries</summary>'+items.map(([k,l])=>'<p><b>'+l+'</b> · '+esc(s.fields[k]||'To complete')+'</p>').join('')+'</details><div class="fields">'+list+'</div><button class="primary" onclick="finishSimple()">Check handover</button>'
+}
+function finishSimple(){
+ const blank=Array.from(document.querySelectorAll('#work textarea')).find(t=>!t.value.trim())
+ if(blank){blank.focus();blank.required=true;blank.reportValidity();return}
+ s.doc=method()
+ closeTraining()
+}
+function lesson(){
+ const i=s.step,n=nextStep(),last=s.attempts.at(-1),pilotRun=s.runs.at(-1)
+ const next='<button class="primary" onclick="advanceSimple()">Continue to '+lessons[n]+'</button>'
+ const evidenceList=s.seen.map(j=>'<p><b>'+names[j]+'</b><br>'+esc(evidence(j))+'</p>').join('')
+ const recap='<details><summary>Review evidence</summary>'+evidenceList+'</details>'
+ const tools='<details><summary>Explore causes with the fishbone and 5 Whys</summary>'+fish()+'</details>'
+ let body=''
+ if(i===0)body='<h2>What went wrong?</h2><p>Choose the statement that says what happened, how often and when.</p>'+pick('Problem statement',[c.count+' '+c.defect+' per 1,000 '+c.unit+' in the last review period.','The operator needs more training.','The process is unreliable and needs a new machine.'],'statement',1,'confirmGap()','Confirm problem')
+ if(i===1)body='<h2>What should we do right away?</h2><p>Limit exposure while the team investigates. An incomplete response costs $350.</p>'+pick('Temporary action',[c.contain,'Wait for the monthly review.','Check one recent record and close the finding.'],'hold',2,'hold()','Check my action')
+ if(i===2){
+  const j=names.findIndex((_,k)=>!s.seen.includes(k))
+  body='<h2>What changed?</h2>'+(s.seen.length?note('<b>'+names[s.seen.at(-1)]+'</b><br>'+esc(evidence(s.seen.at(-1)))):'<p>Read four records. Look for clues about what changed and why the checks missed it.</p>')+(j<0?next:btn('Read '+names[j]+' · $120','inspectRecord('+j+')'))+recap
+ }
+ if(i===3)body='<h2>Which cause fits the evidence?</h2><p>'+esc(c.log)+'</p>'+recap+(last?trialTable():'')+(s.proven?next:'<p>In the simulation we remove one condition, then bring it back. If it matters, findings should fall sharply and rise again. Never recreate hazards on site.</p>'+pick('Choose one of three available tests',c.causes,'cause',1,'testCause()','Run simulated test · $600'))+tools
+ if(i===4)body='<h2>How can we prevent a repeat?</h2>'+note('Cause · '+esc(c.causes[0])+'<br>Missed check · '+esc(c.escape))+(pilotRun?'<p>Last pilot · '+pilotRun.count+' findings in 500 and '+pilotRun.missed+' missed checks in 20.</p>':'')+(s.fixed?next:pick('First, choose a process fix',c.fixes,'fix',2,"this.closest('fieldset').hidden=true;$('detectPick').hidden=false",'Choose a detection check')+'<div id="detectPick" hidden>'+pick('How will you catch a failure?',[c.detect,'Add a weekly reminder.','Keep the current check.'],'guard',1,'pilot()','Run pilot · $1,500')+btn('Change process fix', 'draw()')+'</div>')
+ if(i===5)body='<h2>Did the improvement last?</h2><p>Check three new groups of 1,000 '+c.unit+'. Each must have '+(c.safe?'zero findings':'20 findings or fewer')+'.</p>'+(s.verified?results()+next:btn('Check all three groups · $900','validateRun()'))
+ if(i===6)body=s.closed?btn('View case file','jump(7)'):simpleControl()
+ return '<small>STEP '+(i+1)+' OF 7 · '+lessons[i]+'</small><progress max="7" value="'+n+'"></progress>'+(s.feedback?'<div role="status">'+note(esc(s.feedback))+'</div>':'')+body
+}
+
 function draw(){
  seedFish()
  draftFields()
+ if(s.doc==='A3'&&s.guided!==false&&!s.example)proposePlan()
+ if(['A3','5 Whys'].includes(s.doc))guideWhys()
  let n=nextStep()
  $('example').textContent=s.example?'Return to draft':'Worked example';$('reset').hidden=!!s.example;$('cases').disabled=!!s.example
  $('tag').textContent=c.id+'   /   '+method()+' · '+phases[$('method').selectedIndex][s.step]+'   /   '+(s.closed?'SIMULATION COMPLETE':'OPEN')
@@ -188,9 +236,16 @@ function draw(){
  $('msg').textContent=s.feedback||'Start with the measured gap. Keep suspected causes out of the problem statement.'
  $('line').textContent=s.closed?'Review complete':s.verified?'Verified':s.hold?'Contained':'On hold'
  $('tabs').innerHTML=stages.map((v,i)=>'<button aria-pressed="'+(s.step===i)+'" onclick="visit('+i+')">'+(i<n?'✓ ':i+1+' · ')+v+'</button>').join('')
+ if(simple&&s.step!==7&&s.step!==n&&!(s.step>=2&&s.step<=5&&s.step===n-1))s.step=n
  let page=s.step
+ document.body.classList.toggle('easy',simple)
+ $('switchMode').textContent=simple?'Full workspace':'Guided view'
+ if(simple&&page!==7){
+ $('work').innerHTML=lesson()
+ save();paint();return
+ }
  $('work').innerHTML=page>n&&page!==7?note('Finish '+stages[n]+' before starting '+stages[page]+'. You can still open all forms in Case file.')+btn('Go to '+stages[n],'jump('+n+')'):[define,contain,investigate,root,correct,verify,control,documents][page]()
- $('work').insertAdjacentHTML('afterbegin',walk())
+ $('work').insertAdjacentHTML('afterbegin',simple?(s.closed?note('Training review complete. Site approval is still required.'):btn('← Resume step '+(n+1),'advanceSimple()')):walk())
  document.querySelectorAll('#work td textarea').forEach(t=>t.parentElement.dataset.label=t.getAttribute('aria-label'))
  if($('missing')&&!$('work').querySelector('[data-store="fields"]'))$('missing').hidden=true
  if(s.feedback&&s.step!==7)$('work').insertAdjacentHTML('afterbegin',note(esc(s.feedback)))
@@ -204,7 +259,7 @@ function define(){
 function confirmGap(){
  let a=choice('statement');if(a===null)return
  if(a){msg('Separate observation from blame. Select a measurable outcome with a denominator and period.');draw();return}
- s.defined=$('statement').selectedOptions[0].textContent;msg('Gap recorded. Define the affected boundary before testing.');jump(1)
+ s.defined=selectedText('statement');msg('Gap recorded. Define the affected boundary before testing.');jump(1)
 }
 function contain(){
  return '<h2>Protect the customer and the team</h2><p>Choose an interim response while the investigation proceeds. The simulated cost of an incomplete review is $350. No live release is permitted.</p>'+
@@ -213,7 +268,7 @@ function contain(){
 }
 function hold(){
  let a=choice('hold');if(a===null)return
- if(a){s.spent+=350;s.actions.push('Containment rejected · '+$('hold').selectedOptions[0].textContent);msg('Exposure remains uncontrolled. Review cost +$350. Select a response that covers the full boundary.');draw();return}
+ if(a){s.spent+=350;s.actions.push('Containment rejected · '+selectedText('hold'));msg('Exposure remains uncontrolled. Review cost +$350. Select a response that covers the full boundary.');draw();return}
  s.hold=true;s.spent+=850;s.actions.push('Interim containment · '+c.contain);msg('Containment recorded · $850. Obtain four independent records.');jump(2)
 }
 function split(){
@@ -266,15 +321,71 @@ function bone(i,x,y,d){
   const lines=value.replace(/\s+/g,' ').match(/.{1,20}(?:\s|$)|.{1,20}/g)||[]
   if(lines.length>2)lines[1]=lines[1].slice(0,18)+'…'
   const base=d*level-6
-  return '<g class="cause"><title>'+esc(value)+'</title><path d="M2 '+d*level+'H'+end+'" stroke="#508b88" stroke-width="1.6"/><circle cx="'+end+'" cy="'+d*level+'" r="3" fill="#096962"/>'+lines.slice(0,2).map((v,j)=>'<text x="2" y="'+(base+(j-(lines.length>1?1:0))*16)+'">'+esc(v)+'</text>').join('')+'</g>'
+  const idx=i+k*6
+ return '<g class="cause" role="button" tabindex="0" aria-label="Trace 5 Whys · '+esc(hypothesis(idx)).replaceAll('"','&quot;')+'" onclick="traceWhy('+idx+')" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();traceWhy('+idx+')}"><rect x="0" y="'+(d*level-36)+'" width="'+end+'" height="40" fill="transparent"/><title>'+esc(value)+'</title><path d="M2 '+d*level+'H'+end+'" stroke="#508b88" stroke-width="1.6"/><circle cx="'+end+'" cy="'+d*level+'" r="3" fill="#096962"/>'+lines.slice(0,2).map((v,j)=>'<text x="2" y="'+(base+(j-(lines.length>1?1:0))*16)+'">'+esc(v)+'</text>').join('')+'</g>'
  }).join('')
  return '<g transform="translate('+x+' '+y+')"><path d="M130 '+4*d+'L230 '+196*d+'" stroke="#096962" stroke-width="2.5"/><rect x="68" y="-13" width="124" height="26" rx="5" fill="#d9f2ec"/><text x="130" y="5" text-anchor="middle" font-weight="bold" fill="#075d55">'+label+'</text>'+paths+'</g>'
 }
+function whyIndex(){
+ return Number.isInteger(s.whyIndex)&&s.whyIndex>=0&&s.whyIndex<18?s.whyIndex:-1
+}
+function sheetKey(name){
+ return name==='5 Whys'&&whyIndex()>=0?'WhyBranch'+whyIndex():name
+}
+function hypothesis(i){
+ return i<0?'Case overview':branches[i%6]+' · '+(s.fields[fishName+'-'+i+'-0']||'Unnamed hypothesis')
+}
+function traceWhy(i){
+ if(running)return
+ s.whyIndex=i
+ if(s.step===7&&s.doc==='A3'){
+  guideWhys()
+  $('inlineWhy').innerHTML=inlineWhy()
+  save()
+ }else{
+  s.doc='5 Whys'
+  visit(7)
+ }
+ $('whyGuide').scrollIntoView({block:'start'})
+}
+function whyGuide(){
+ const i=whyIndex(),key=fishName+'-'+i+'-'
+ const options=[-1,...Array.from({length:18},(_,j)=>j%3*6+Math.floor(j/3))]
+ const facts=i<0?c.issue:[s.fields[key+1],s.fields[key+2]].filter(Boolean).join(' · ')||'No evidence recorded for this branch yet. Compare affected and unaffected units.'
+ return '<section id="whyGuide"><label>Fishbone hypothesis<select onchange="traceWhy(Number(this.value))">'+options.map(j=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(hypothesis(j))+'</option>').join('')+'</select></label><p>'+esc(facts)+'</p>'+(s.doc==='A3'?btn('Back to diagram','document.getElementById(&quot;a3Fish&quot;).scrollIntoView()'):btn('Back to fishbone','openFish()'))+'<p>Each hypothesis has its own notes. Start with occurrence, then check why detection failed and which system control needs review. Use the previous answer for the next question. Stop when the evidence runs out.</p></section>'
+}
+function guideWhys(){
+ const i=whyIndex(),m=maps[id],base=sheetKey('5 Whys')+'-'
+ const trial=s.attempts.find(t=>t.pass)
+ const linked=i===m[6]&&(s.fields[fishName+'-'+i+'-0']===m[i]||(s.example&&id===0&&s.fields[fishName+'-'+i+'-0']==='Pressure regulator drift'))
+ const supported=trial&&(i<0||linked)
+ const label=i<0?c.defect:hypothesis(i)
+ const starts=[i<0?'Why did we observe '+c.defect+'?':'How could “'+label+'” lead to '+c.defect+'?', 'Why did the release check miss '+c.defect+'?', 'Which system control could have prevented this gap?']
+ const checks=['Compare affected and unaffected units. Look for a repeatable change when the suspected condition is removed.','Review E04 and compare the release rule with the actual process condition.','Review the control plan, revision history and assigned owner.']
+ s.generated??={}
+ function suggest(k,v){
+  if(s.cleared?.[k]||s.fields[k]&&s.fields[k]!==s.generated[k])return
+  if(v)s.fields[k]=s.generated[k]=v.slice(0,2000)
+  else if(Object.hasOwn(s.generated,k)){delete s.fields[k];delete s.generated[k]}
+ }
+ for(let j=0;j<15;j++){
+  const group=Math.floor(j/5),depth=j%5,k=base+j+'-',prev=s.fields[base+(j-1)+'-1']
+  let q=depth===0?starts[group]:prev?'Why did this happen? “'+prev.slice(0,250)+'”':'What explains the previous link in the '+['occurrence','escape','system'][group]+' chain?'
+  let a='',e=depth?'Identify a record or test that could confirm or contradict the previous answer.':checks[group]
+  if(j===0&&i>=0)e=s.fields[fishName+'-'+i+'-1']||e
+  if(j===0&&supported){a=m[7];e=c.causes[0]+' · '+[trial.x,trial.y,trial.z].join(' → ')+' findings per 200 in the simulated A–B–A trial.'}
+  if(j===1&&supported&&prev===m[7]){a='Possible explanation · '+m[8];e='E02 · '+c.log+' Check timing and confirm the causal link.'}
+  if(j===5&&s.seen.includes(3)){a=c.escape;e='E04 · Control audit. Check applicability to this hypothesis.'}
+  if(j===10&&supported){a='Working hypothesis · '+m[9];e=checks[2]}
+  suggest(k+0,q);suggest(k+1,a);suggest(k+2,e)
+ }
+}
+
 function phoneFish(){
- return '<figure class="phoneFish"><figcaption>6M · Cause and effect</figcaption><svg viewBox="0 0 248 1330" role="img" aria-label="Potential causes by category"><path d="M230 214V1310H124v18" stroke="#174961" stroke-width="3" fill="none"/>'+branches.map((_,i)=>bone(i,0,18+i*216,1)).join('')+'</svg><div class="effect"><small>EFFECT</small>'+esc(c.defect)+'</div></figure>'
+ return '<figure class="phoneFish"><figcaption>6M · Cause and effect</figcaption><svg viewBox="0 0 248 1330" role="group" aria-label="Potential causes by category"><path d="M230 214V1310H124v18" stroke="#174961" stroke-width="3" fill="none"/>'+branches.map((_,i)=>bone(i,0,18+i*216,1)).join('')+'</svg><div class="effect"><small>EFFECT</small>'+esc(c.defect)+'</div></figure>'
 }
 function fish(){
- return '<p>Potential causes · Check each against the evidence. Record your findings separately for each hypothesis.</p>'+phoneFish()+branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 975 440" role="img" aria-label="Six category fishbone diagram"><path d="M4 220H788" stroke="#174961" stroke-width="3"/><rect x="784" y="188" width="187" height="64" rx="8" fill="#15394b"/><text x="877" y="225" text-anchor="middle" fill="white">'+esc(c.defect)+'</text>'+branches.map((_,i)=>bone(i,6+i%3*252,i<3?24:416,i<3?1:-1)).join('')+'</svg></div>'
+ return '<p>Select a cause on the diagram to trace its 5 Whys. Record your findings separately for each hypothesis.</p>'+phoneFish()+branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 975 440" role="group" aria-label="Six category fishbone diagram"><path d="M4 220H788" stroke="#174961" stroke-width="3"/><rect x="784" y="188" width="187" height="64" rx="8" fill="#15394b"/><text x="877" y="225" text-anchor="middle" fill="white">'+esc(c.defect)+'</text>'+branches.map((_,i)=>bone(i,6+i%3*252,i<3?24:416,i<3?1:-1)).join('')+'</svg></div>'
 }
 function trialTable(){
  return table(['Hypothesis','Exposed / 200','Removed / 200','Reintroduced / 200','Interpretation'],s.attempts.map(t=>[c.causes[t.a],t.x,t.y,t.z,t.pass?'Reproduced':'No clear reversal']))
@@ -289,7 +400,7 @@ function animate(done){
  if(running)return
  running=true;at=performance.now();paint();$('line').textContent='Virtual trial'
  let controls=[...document.querySelectorAll('button,select,input,textarea')];controls.forEach(t=>t.disabled=true)
- msg('Simulating controlled observations…')
+ msg('Simulating controlled observations…');if(simple)$('work').insertAdjacentHTML('afterbegin',note('Running simulation…'))
  setTimeout(()=>{running=false;controls.forEach(t=>t.disabled=false);done();draw()},1450)
 }
 function testCause(){
@@ -333,7 +444,7 @@ function closeTraining(){
  if(!s.verified)return
  for(let i=0;i<3;i++)if(!s.fields['handover-'+i]?.trim())return alert('Complete the three handover fields.')
  for(let name of ['CAPA','Control plan'])for(let i=0;i<s.rows[name];i++)for(let j=0;j<forms[name].length;j++){
- let v=s.fields[name+'-'+i+'-'+j]
+ let v=s.fields[sheetKey(name)+'-'+i+'-'+j]
  if(!v?.trim())return alert('Complete '+name+' row '+(i+1)+' · '+forms[name][j]+'. Record N/A with a reason where appropriate.')
  }
  s.closed=true;msg('Training review complete. Field presence checked. Approval and effectiveness require human review.');jump(7)
@@ -348,11 +459,54 @@ function register(name,print){
 function addRow(n){if(s.rows[n]>=100)return alert('This register holds 100 rows.');s.rows[n]++;s.closed=false;draw()}
 function matrix(name){
  let rows=forms[name],cols=rows[0].slice(1)
- return table([name,...cols],rows.map(([title,...labels],i)=>[title,...labels.map((_,j)=>esc(s.fields[name+'-'+i+'-'+j]||'—'))]))
+ return table([name,...cols],rows.map(([title,...labels],i)=>[title,...labels.map((_,j)=>esc(s.fields[sheetKey(name)+'-'+i+'-'+j]||'—'))]))
 }
 function trend(){
  let vals=[c.count,...s.windows],labels=['Baseline','Window 1','Window 2','Window 3'],y=n=>110-n*80/c.count
  return '<svg viewBox="0 0 480 145" role="img" aria-label="Findings per thousand by window"><g font-family="Arial" font-size="12" fill="#163f55">'+vals.map((v,j)=>'<rect x="'+(36+110*j)+'" y="'+y(v)+'" width="58" height="'+(110-y(v))+'" fill="'+(j?'#087164':'#af5525')+'"/><text text-anchor="middle" x="'+(65+110*j)+'" y="'+(y(v)-5)+'">'+v+'</text><text x="'+(65+110*j)+'" y="129" text-anchor="middle">'+labels[j]+'</text>').join('')+'<path d="M15 '+y(c.safe?0:20)+'H460" stroke="#922d1c" stroke-dasharray="5 3"/><text x="464" y="'+y(c.safe?0:20)+'">'+(c.safe?0:20)+'</text></g></svg>'
+}
+const planCols=['Action','Owner','Due date','Status']
+function planCount(){return Number.isInteger(s.planCount)&&s.planCount>=3&&s.planCount<=50?s.planCount:3}
+function planKey(i,j){return i===0&&j===0?'A3-5-0':'Plan-'+i+'-'+j}
+function planRows(){
+ return Array.from({length:planCount()},(_,i)=>planCols.map((_,j)=>s.fields[planKey(i,j)]||''))
+}
+function proposePlan(){
+ const owner=['Maintenance lead','Saw technician','Traceability lead','Maintenance lead','Tooling lead','Controls engineer','EHS lead','Logistics lead'][id]
+ const reviewer=c.safe?'EHS lead':'Quality lead'
+ const proposed=[
+ [s.proven?c.fixes[0]:'Confirm the cause of '+c.defect+' before selecting the process change',owner,'Day 10',s.fixed?'Pilot passed':'Proposed'],
+ [s.proven?c.detect:'Review the current check for '+c.defect+' and identify what it misses',reviewer,'Day 10',s.fixed?'Detection test passed':'Proposed'],
+ ['Verify three groups of 1,000 '+c.unit+' against the target of '+(c.safe?'zero findings':'≤ 20 findings per group'),reviewer,'Day 40',s.verified?'Target met in simulation':'Pending verification']
+ ]
+ s.generated??={}
+ proposed.forEach((row,i)=>row.forEach((v,j)=>{
+  const k=planKey(i,j)
+  if(!s.cleared?.[k]&&(!s.fields[k]||s.generated[k]===s.fields[k]))s.fields[k]=s.generated[k]=v
+ }))
+}
+function planHelp(){
+ const missing=planRows().flatMap((row,i)=>row.map((v,j)=>v.trim()?null:[i,j]).filter(Boolean))[0]
+ return missing?'Complete row '+(missing[0]+1)+' · '+planCols[missing[1]]+'. '+['Describe one specific change.','Assign one accountable person or role.','Enter the agreed deadline.','Record current progress and the evidence needed to close.'][missing[1]]:'All rows filled. Confirm each owner and deadline before accepting the plan.'
+}
+
+function planTable(print){
+ const rows=planRows().map((row,i)=>row.map((v,j)=>print?esc(v||'—'):'<textarea rows="3" maxlength="1200" aria-label="'+planCols[j]+' row '+(i+1)+'" data-store="fields" data-key="'+planKey(i,j)+'">'+esc(v)+'</textarea>'))
+ return '<div class="implementation">'+(print?'<p>Training draft · Confirm owners and deadlines.</p>':'<p>Suggested owners and due dates are editable. Days are counted from the start of the case. Verify the cause to update proposed actions.</p><div class="note" id="planHelp" role="status">'+planHelp()+'</div>')+table(planCols,rows)+(print||planCount()===50?'':btn('Add action','addAction()'))+'</div>'
+}
+function addAction(){
+ s.planCount=Math.min(50,planCount()+1)
+ draw()
+ document.querySelector('.implementation tr:last-child textarea').focus()
+}
+
+function inlineWhy(){
+ return '<h3>5 Whys</h3>'+whyGuide()+worksheet('5 Whys')
+}
+function causePanel(print,notes){
+ const chart='<div id="a3Fish"><h3>6M fishbone</h3>'+fish()+'</div>'
+ if(print)return chart+notes+'<b>5 Whys · '+esc(hypothesis(whyIndex()))+' · See attached analysis</b>'
+ return chart+'<div id="inlineWhy">'+inlineWhy()+'</div><details><summary>Mechanism and trial evidence</summary>'+notes+'</details>'
 }
 function a3Extra(i){
  if(i===1)return split()
@@ -377,10 +531,12 @@ function estimate(){
 
 function worksheet(name,print=false,only=-1){
  if(s.rows[name])return register(name,print)
- if(print&&['Is / Is Not','5 Whys','6M fishbone'].includes(name))return matrix(name)
+ if(print&&['Is / Is Not','5 Whys','6M fishbone'].includes(name))return (name==='5 Whys'?'<h2>'+esc(hypothesis(whyIndex()))+'</h2>':'')+matrix(name)
  return '<div class="'+(name==='A3'?'a3':'formbody')+'">'+forms[name].map(([label,...cols],i)=>{
  if(only>=0&&i!==only)return ''
- let content=fields(name+'-'+i,cols,print)+(name==='A3'?a3Extra(i):'')
+ let content=fields(sheetKey(name)+'-'+i,cols,print)+(name===fishName&&!print?btn('Trace 5 Whys','traceWhy('+i+')'):'')+(name==='A3'?a3Extra(i):'')
+ if(name==='A3'&&i===5)content=planTable(print)
+ if(name==='A3'&&i===3)content=causePanel(print,content)
  if(print||name==='A3'||only>=0||name==='5W2H')return '<article><h3>'+label+'</h3>'+content+'</article>'
  return '<details '+(i===0?'open':'')+'><summary>'+label+'</summary>'+content+'</details>'
  }).join('')+'</div>'
@@ -392,6 +548,7 @@ function fillReport(){
  let result=s.verified?'Findings per 1,000 · '+s.windows.join(', ')+' · 0/20 exceptions missed in pilot.':''
  let action=s.fixed?c.fixes[0]+' · '+c.detect:''
  let n=s.doc
+ if(n==='A3')proposePlan()
  if(n==='A3')[c.issue,gap,goal,proof,action,s.fields['CAPA-0-6']&&('Owner '+s.fields['CAPA-0-6']+' · Due '+(s.fields['CAPA-0-7']||'TBD')),result,s.fields['handover-1']].forEach((v,i)=>put(n,i,0,v))
  if(n==='8D'){
  put(n,0,0,c.id);put(n,2,0,gap);put(n,2,3,'Last review period · 1,000 '+c.unit)
@@ -404,7 +561,7 @@ function fillReport(){
  if(n==='PDCA'){put(n,0,0,gap);put(n,0,1,goal);put(n,0,2,action);put(n,2,0,result);put(n,3,2,s.fields['handover-1'])}
  if(n==='5W2H'){put(n,0,0,c.issue);put(n,0,2,'Last review period');put(n,0,6,gap)}
  if(n==='Is / Is Not'){put(n,0,0,c.is);put(n,0,1,c.isnt);put(n,3,0,Math.round(c.count*.83)+' / 500');put(n,3,1,(c.count-Math.round(c.count*.83))+' / 500')}
- if(n==='5 Whys'){put(n,0,0,'Why did '+c.defect+' occur?');put(n,0,1,proof);put(n,5,0,'Why was the issue missed?');if(s.seen.includes(3))put(n,5,1,c.escape);put(n,10,0,'What allowed the process gap to persist?')}
+ if(n==='5 Whys')guideWhys()
  if(n==='CAPA'){put(n,0,0,gap);if(s.hold)put(n,0,1,c.contain);put(n,0,2,proof);put(n,0,4,action);put(n,0,11,goal);put(n,0,12,result)}
  if(n==='Control plan'){put(n,0,0,c.name);put(n,0,3,c.defect);if(s.fixed)put(n,0,10,c.detect)}
  if(n==='Benefits'){put(n,0,0,'Baseline 1,000 '+c.unit);put(n,0,1,c.safe?'No monetary valuation of safety events':money(c.loss)+' per finding · simulated');put(n,0,5,money(s.spent)+' as of this review')}
@@ -422,7 +579,7 @@ function documents(){
  return '<div class="casebar"><strong>Investigation records</strong>'+btn('Copy available findings','fillReport()')+btn('Print / PDF','printDoc()')+btn('Export worksheet CSV',"csv(s.doc)")+'</div><div class="row"><label>Record<select id="doc" onchange="s.doc=this.value;draw()">'+Object.keys(forms).map(v=>'<option '+(v===n?'selected':'')+'>'+v+'</option>').join('')+'</select></label></div>'+
  note('Training draft · '+c.id+' · '+(s.closed?'Simulation complete':'Investigation open')+'. Copy findings again after each stage. Existing entries are retained. Save JSON preserves all worksheets.')+
  '<details><summary>Document control · site, revision, team and authorization</summary>'+metadata()+'</details>'+
- '<h2>'+n+'</h2>'+(n==='6M fishbone'?'<div id="diagram">'+fish()+'</div>':'')+(n==='Benefits'?costReview():'')+(n==='5 Whys'?'<p>Follow each chain until evidence stops. Do not invent additional links to reach five.</p>':'')+worksheet(n)+
+ '<h2>'+n+'</h2>'+(n==='6M fishbone'?'<div id="diagram">'+fish()+'</div>':'')+(n==='Benefits'?costReview():'')+(n==='5 Whys'?whyGuide():'')+worksheet(n)+
  '<details><summary>Evidence and trial history</summary>'+record()+'</details>'+btn('Return to investigation','jump(nextStep())')
 }
 function metadata(){return '<div class="fields">'+meta.map(k=>'<label>'+k+'<input maxlength="160" data-store="meta" data-key="'+k+'" value="'+esc(s.meta[k])+'"></label>').join('')+'</div>'}
@@ -430,6 +587,7 @@ function printDoc(){
  let n=s.doc,wide=['A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
  let el=document.createElement('div');el.id='paper'
  el.innerHTML='<style>@page{size:'+(wide?'A3 landscape':'A4 portrait')+';margin:12mm}</style><small>TRAINING DRAFT · '+c.id+' · '+(s.closed?'EXERCISE COMPLETE':'OPEN')+'</small><h1>'+n+' · '+c.name+'</h1><div class="record">'+meta.map(k=>'<b>'+k+'</b> '+esc(s.meta[k]||'—')).join(' &nbsp; | &nbsp; ')+'</div>'+(n==='6M fishbone'?fish():'')+worksheet(n,true)+(n==='8D'||n==='DMAIC'?'<div class="evidence">'+record()+'</div>':'')
+ if(n==='A3')el.insertAdjacentHTML('beforeend','<section style="break-before:page"><h1>'+c.id+' · 4 · Cause analysis · 5 Whys</h1>'+worksheet('5 Whys',true)+'</section>')
  document.body.append(el);try{window.print()}finally{el.remove()}
 }
 function download(filename,content,type){
@@ -437,21 +595,33 @@ function download(filename,content,type){
 }
 function csv(n){
  let rows=[['Case',c.id,n,'Training draft'],...meta.map(k=>[k,s.meta[k]||''])]
- if(s.rows[n])rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[n+'-'+i+'-'+j]||'')]))
- else rows.push(['Section','Field','Entry'],...forms[n].flatMap(([title,...labels],i)=>labels.map((v,j)=>[title,v,s.fields[n+'-'+i+'-'+j]||''])))
+ if(n==='A3'||n==='5 Whys')rows.push(['Fishbone hypothesis',hypothesis(whyIndex())])
+ if(s.rows[n])rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
+ else rows.push(['Section','Field','Entry'],...forms[n].flatMap(([title,...labels],i)=>n==='A3'&&i===5?[]:labels.map((v,j)=>[title,v,s.fields[sheetKey(n)+'-'+i+'-'+j]||''])))
+ if(n==='A3')rows.push(['6 · Implementation plan'],planCols,...planRows(),['Section','Field','Entry'])
+ if(n==='A3')for(const form of [fishName,'5 Whys'])forms[form].forEach(([title,...cols],i)=>cols.forEach((col,j)=>rows.push([form+' · '+title,col,s.fields[sheetKey(form)+'-'+i+'-'+j]||''])))
  const cell=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"'
  download(c.id+'-'+n+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')
 }
 function help(){
  $('work').innerHTML='<h2>Lead the investigation</h2><p>Use the highlighted next step to move from a measured gap to containment, evidence, virtual tests and a control plan. The eight cases use scripted training data. A trial teaches the logic of verification. It cannot validate changes on real equipment.</p><h3>Choose a reporting method</h3><p>8D supports a formal corrective action response. A3 gives a single-sheet management summary. DMAIC records a project and its gate reviews. PDCA documents an improvement cycle. Change methods without losing the underlying case.</p><p>Use Case file to edit an individual form, copy evidence into empty fields and print it. Record approval references only after review. These are general training templates. Use the applicable customer form and site rating rules for formal submissions.</p><h3>Companion labs · open separately</h3>'+[['msa','Check the measurement system'],['spc','Monitor stability'],['inference','Select a statistical test'],['doe','Design a confirmation experiment'],['reliability','Review failure modes and PFMEA'],['supply-chain','Investigate material flow'],['monte-carlo','Quantify uncertainty']].map(([slug,title])=>'<p>'+link(slug)+title+'</a></p>').join('')+'<h3>Method references</h3>'+[['eight-disciplines-8d','8D'],['dmaic','DMAIC'],['pdca-cycle','PDCA'],['fishbone','Fishbone']].map(([href,label])=>'<a target="_blank" rel="noopener" href="https://asq.org/quality-resources/'+href+'">ASQ · '+label+'</a>').join(' &nbsp; ')+ '<p>'+btn('Return to case','draw()')+'</p>'
- $('tabs').scrollIntoView()
+ (simple?$('work'):$('tabs')).scrollIntoView()
 }
+$('work').addEventListener('change',e=>{
+ if(!['A3','5 Whys'].includes(s.doc)||!e.target.dataset.key?.startsWith(sheetKey('5 Whys')+'-'))return
+ guideWhys()
+ $('work').querySelectorAll('textarea[data-key]').forEach(t=>{
+  if(t.dataset.key.startsWith(sheetKey('5 Whys')+'-'))t.value=s.fields[t.dataset.key]||''
+ })
+ save()
+})
 $('work').oninput=e=>{
  let {store,key}=e.target.dataset
  if(!store)return
  s[store][key]=e.target.value
  if(store==='fields'){if(s.generated)delete s.generated[key];s.cleared??={};s.cleared[key]=!e.target.value.trim()}
  if(s.closed&&(key.startsWith('CAPA-')||key.startsWith('Control plan-')||key.startsWith('handover-'))){s.closed=false;$('tag').textContent=c.id+' · REVIEW REOPENED';$('next').textContent='Continue → Control';$('line').textContent='Verified'}
+ if($('planHelp'))$('planHelp').textContent=planHelp()
  if($('diagram'))$('diagram').innerHTML=fish()
  save()
 }
@@ -489,7 +659,7 @@ function example(){
  let prev=id;id=0;c=cases[0];s=fresh(c);s.origin=prev;s.example=true;s.method='8D';$('method').value='8D';$('cases').value=0
  Object.assign(s,{step:7,defined:'86 UT rejects in 1,000 tubes on line 2 in the last review period. Two lots reached the customer.',hold:true,seen:[0,1,2,3],proven:true,fixed:true,verified:true,windows:[8,12,7],attempts:[{a:1,x:27,y:25,z:28,pass:false},{a:0,x:27,y:3,z:28,pass:true}],runs:[{a:0,g:1,count:5,missed:6,ok:false},{a:0,g:0,count:5,missed:0,ok:true}],spent:6430,actions:[c.contain],feedback:'Worked example · fictional evidence. Approval and closure intentionally pending.'})
  s.meta['Document number']='NL-101 · Worked example';s.meta['Team leader']='Quality engineer';s.meta['Process / product']='Line 2 · welded tube';s.meta['Prepared by']='Training team'
- const write=(name,i,vals)=>vals.forEach((v,j)=>s.fields[name+'-'+i+'-'+j]=v)
+ const write=(name,i,vals)=>vals.forEach((v,j)=>s.fields[sheetKey(name)+'-'+i+'-'+j]=v)
  write('handover',0,['Change approval omitted a check of the control plan against the actual sensor channel. Add a joint maintenance and quality sign-off.','Day 60 · quality engineer','Quality manager to review challenge results, traceability and customer disposition before removal.'])
  write('8D',0,['NL-101 · UT audit','Hold all suspect lots back to the last verified check. Assign a traceability lead.','Notify customer quality on day 1. Request lot status and written acknowledgement.'])
  write('8D',1,['Operations manager','Quality engineer','Production lead · lot trace. Maintenance · force trace. Inspector · independent recheck. Customer quality · disposition.'])
@@ -504,7 +674,7 @@ function example(){
  s.rows.CAPA=2
  write('CAPA',1,['NL-101 · escape','Retain independent screening',c.escape,'Systemic prevention',c.detect,'High','Controls engineer','Day 10','Awaiting release','Day 10','20 simulated exceptions detected','Zero misses out of 20','Day 10 · passed','Sensor drift','Inspection lead · exercise','Pending'])
  write('Control plan',0,['20 · welding','Squeeze stand','CTQ-W2','Seam integrity','Actual squeeze force','Subject to engineering review','Approved recipe limits for each grade','Calibrated load cell','Every tube','Continuous plus restart verification','Force trace and release interlock','Shift supervisor','Hold production since last good trace. Escalate to quality and maintenance.','Authorized quality manager'])
- write('A3',5,['Maintenance rebuilds regulator and controls verifies interlock on day 10. Quality reviews three windows by day 40.'])
+ ;[['Rebuild the pressure regulator','Maintenance','Day 10','Completed in simulation'],['Verify the release interlock','Controls engineer','Day 10','Pilot passed'],['Review three verification windows','Quality engineer','Day 40','Target met']].forEach((r,i)=>r.forEach((v,j)=>s.fields[planKey(i,j)]=v))
  write('A3',7,['Quality reviews comparable stands on day 60. Maintain containment until customer disposition and formal authorization.'])
  write('6M fishbone',1,['Pressure regulator drift','E02 · measured pressure sag','Confirmed in virtual reversal trial'])
  write('6M fishbone',2,['Setpoint-only release','E04 · measured force omitted','Add independent force check'])
