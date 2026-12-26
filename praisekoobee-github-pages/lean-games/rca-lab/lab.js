@@ -39,7 +39,145 @@ function fields(group,labels,print=false,type='fields'){
  }).join('')+'</div>'
 }
 function nextStep(){return !s.defined?0:!s.hold?1:s.seen.length<4?2:!s.proven?3:!s.fixed?4:!s.verified?5:!s.closed?6:7}
+// Candidate 6M explanations, indexed by scenario and linked to evidence records.
+const maps=[
+ ['Shift setup differences','Squeeze pressure drift','Setpoint-only release','Heat chemistry variation','UT repeatability','Ambient temperature change',1,'Actual force falls below the command during welding','Regulator overhaul was deferred','Overdue service did not trigger a formal risk review','Actual squeeze force','Continuous load-cell trace and first-off UT check'],
+ ['Setup handover gap','Saw positioning drift','Previous trim offset retained','Short incoming stock','Laser drift','Thermal expansion',2,'The saw uses the previous diameter offset','The changeover routine retained a stale setting','Recipe changes lacked independent offset validation','Trim allowance','First-off length and trim reconciliation'],
+ ['Label handling error','Printer queue caching','Parent heat reused on split','Label stock damage','Scanner misread','Poor tag visibility',2,'The printed heat belongs to the parent order','Reopening a split order reused the cached key','The release workflow lacked an independent match','Physical heat versus child order','Independent physical-tag scan and order comparison'],
+ ['Service handover gap','Restricted cooling flow','Extended service interval','Filter loading','Temperature sensor bias','High ambient temperature',1,'Restricted flow reduces cooling during long runs','Filter differential pressure rose after the interval change','Maintenance interval changes lacked a condition check','Filter differential pressure','Differential pressure trend and alarm challenge'],
+ ['Restart procedure variation','Worn insert','Insert counter reset','Hardness variation','Ring gauge bias','Thermal expansion',2,'The insert stays in service beyond its intended life','Job restart clears the counter for the same insert','Cut history was tied to job rather than insert identity','Pitch diameter and accumulated cuts','Calibrated thread gauge and insert history check'],
+ ['Restart practice variation','Damper actuator fault','Standby command retained','Grade mix','Meter scaling error','Outside air temperature',2,'Excess exhaust persists during production','The standby command remains after the run signal','Transition testing did not cover standby recovery','Energy per tonne by grade','Meter reconciliation and damper state log'],
+ ['Route briefing gap','Barrier relocation','Change review bypass','Sign visibility','Observer coding error','Blind corner on detour',5,'The temporary route exposes pedestrians to a transfer zone','A barrier moved without a revised traffic plan','Temporary changes bypassed independent traffic review','Positive route separation','Authorized EHS barrier and route inspection'],
+ ['Shared assignment overlap','Cart unavailable','Conflicting cart reservations','Bundle mix','Scan delay','Aisle congestion',2,'Packing waits for the shared cart','Two stations reserve the same resource simultaneously','Scheduling did not check shared equipment capacity','Queue age and cart availability','Queue timestamps and reservation conflict check']
+]
+const toolTips={
+ '8D':'Review D0–D3 for the boundary and containment. Use D4 to separate occurrence from escape, D5–D6 to record the pilot and D7–D8 for prevention and sign-off.',
+ 'A3':'Read down the left side for the gap and causes, then the right for actions and follow-up. Confirm an owner and date before printing.',
+ 'DMAIC':'Check the charter and measurement definition first. At each gate, record a decision, open issues, reviewer and date. Compare the improvement with the original baseline.',
+ 'PDCA':'State your prediction before the pilot. Compare it with the follow-up windows and decide whether to adopt, adapt or abandon the change.',
+ '5W2H':'Confirm the affected population, time period and business impact. Keep causal assumptions out of the problem statement.',
+ 'Is / Is Not':'Compare equal exposures and record the distinction. A contrast identifies where to investigate, not what caused the finding.',
+ '5 Whys':'Trace occurrence, escape and system gaps separately. Stop at the last supported answer. Later questions are prompts for further evidence.',
+ '6M fishbone':'Review all six branches. Select a branch to edit its evidence and disposition. Only a successful reversal trial confirms an occurrence mechanism in this exercise.',
+ 'CAPA':'Check the action, accountable person, dates and effectiveness evidence. Record a pending decision if formal approval has not occurred.',
+ 'Control plan':'Confirm the characteristic, specification, sampling frequency and reaction plan. Obtain actual tolerances from the approved process document.',
+ 'Benefits':'After verification, enter comparable annual volume and recurring expense. Calculate the estimate and route it to Finance for independent review.'
+}
+function draftFields(){
+ if(s.example||s.guided===false||s.closed)return
+ if(!s.generated||typeof s.generated!=='object'||Array.isArray(s.generated))s.generated={}
+ function put(k,v){
+ if(v==null||v==='')return
+ if(!Object.hasOwn(s.fields,k)||(!s.fields[k]?.trim()&&!s.cleared?.[k])||(Object.hasOwn(s.generated,k)&&s.fields[k]===s.generated[k])){
+ s.fields[k]=String(v);s.generated[k]=String(v)
+ }}
+ function row(n,i,...vs){vs.forEach((v,j)=>put(n+'-'+i+'-'+j,v))}
+ const m=maps[id],goal=c.safe?'Zero observed incursions. EHS review required.':'≤ 20 findings per 1,000 in each of three follow-up windows'
+ const gap=s.defined||c.issue,base=c.count+' / 1,000 '+c.unit+' ('+pct(c.count)+')',area=c.name+' · '+c.cam,impact=c.safe?'Potential pedestrian exposure. No financial valuation.':money(c.count*c.loss)+' estimated baseline cost per 1,000 '+c.unit
+ const h=Math.round(c.count*.83),contrast=h+'/500 '+c.is+' versus '+(c.count-h)+'/500 '+c.isnt
+ const held=s.hold?c.contain:'',all=s.seen.length===4,ev=s.seen.includes(3)?'E04 · '+c.escape:''
+ const rep=s.attempts.find(t=>t.pass),proof=rep?c.causes[0]+' · '+[rep.x,rep.y,rep.z].join(' → ')+' findings per 200 (A–B–A).':''
+ const fix=s.fixed?c.fixes[0]:'',gate=s.fixed?c.detect:'',both=fix&&fix+'. '+gate
+ const pilot=s.runs.at(-1),trial=pilot?'Pilot '+s.runs.length+' · '+pilot.count+'/500 findings, '+pilot.missed+'/20 detection misses. '+(pilot.ok?'Accepted.':'Revise and repeat.'):''
+ const result=s.verified?s.windows.join(', ')+' findings per 1,000. All three windows met target.':''
+ const owner=c.safe?'EHS lead':'Quality lead',review='Proposed · '+owner+' to audit after 30 days.',release='Keep controls in place until '+owner+' verifies affected scope, disposition and written release authority.'
+ const systemic=s.proven?'Working hypothesis · '+m[9]+'. Verify against revision history.':''
+ row('5W2H',0,c.issue,area,'Last review period',c.safe?'Pedestrians and transfer crews':'Production and downstream customers',impact,'Review of '+c.unit,base)
+ row('8D',0,c.id+' · '+c.issue,held)
+ row('8D',1,null,'Proposed · '+owner,'Proposed · operations, quality, maintenance and the affected work team')
+ row('8D',2,gap,'Investigate '+area+'. Compare '+c.is+' and '+c.isnt,goal,base+' · last review period')
+ if(s.hold)row('8D',3,held,null,null,release)
+ if(all){
+ row('Is / Is Not',0,c.defect,'Remaining observations without the finding','Same assessment definition',null,'Review period counts')
+ row('Is / Is Not',3,h+'/500',(c.count-h)+'/500',contrast,null,'Matched review strata')
+ row('Is / Is Not',2,c.is,c.isnt,null,null,'E01 and E02')
+ put('evidence-0',contrast);put('evidence-1','E03 · '+c.check)
+ branches.forEach((b,i)=>{
+ let cause=m[i],primary=i===m[6],ref=['E01 · '+c.voice,'E02 · '+c.log,'E04 · '+c.escape,'No material-specific test recorded.','E03 · '+c.check,'No direct environmental measurement recorded.'][i]
+ if(primary)ref='E02 · '+c.log
+ if(id===0&&i===3)ref='E03 · Matched coils reproduce the pattern.'
+ let status=primary&&proof?'Verified in simulation · '+proof:i===2&&ev?'Escape review · '+ev:'Candidate only. Check against matched records before drawing a conclusion.'
+ if(id===0&&i===3&&s.attempts.some(t=>t.a===1))status='Not supported by the heat restriction trial.'
+ if(id===0&&i===0)status='Less likely. Both crews reported the same symptom.'
+ if(id===0&&i===4)status='Reference checks passed. Review the complete measurement study.'
+ row('6M fishbone',i,cause,ref,status)
+ })
+ }
+ const rejected=s.attempts.filter(t=>!t.pass).map(t=>c.causes[t.a]+' · '+t.x+' → '+t.y+' → '+t.z+' per 200. No reversal.').join(' ')
+ row('8D',4,proof,ev,systemic,rejected)
+ if(s.proven){
+ const chains=[
+ [['Why did '+c.defect+' occur?',m[7],proof],['Why did that condition arise?',m[8],'E02 · '+c.log]],
+ [['Why did the check miss the problem?',c.escape,'E04 · control audit'],['Why was this gap permitted?',null,'Obtain the control-plan approval history.']],
+ [['Which management control may have failed?',systemic,'Needs confirmation from the process owner.']]]
+ chains.forEach((a,i)=>a.forEach((v,j)=>row('5 Whys',i*5+j,...v)))
+ ;[systemic,review,release].forEach((v,i)=>put('handover-'+i,v))
+ }
+ row('8D',5,rejected,fix,gate,'Test 500 units plus 20 known exceptions. Require zero misses.')
+ row('8D',6,trial,result)
+ row('8D',7,gate,both&&'Proposed · train affected teams and observe a complete check.',s.verified?review:'')
+ row('8D',8,proof&&'Verify the occurrence and escape mechanisms separately.',null,null,result&&'Monitor recurrence. Formal release remains pending.')
+ ;[c.issue,base,goal,proof,both,s.fixed?'Proposed · '+owner+' to verify the change before release.':'',result,result&&review].forEach((v,i)=>row('A3',i,v))
+ row('DMAIC',0,impact,gap,goal,area,'Track '+c.defect+' per 1,000 '+c.unit)
+ row('DMAIC',1,base,all&&contrast,s.seen.includes(2)?c.check:'',impact)
+ row('DMAIC',2,all&&contrast,rejected,proof,'Scripted training cases. Confirm transferability before using site data.')
+ row('DMAIC',3,fix,trial,gate,result)
+ row('DMAIC',4,gate,s.verified&&review,null,s.verified&&review)
+ row('PDCA',0,gap,goal,both,'500 pilot observations and 20 exception challenges.')
+ row('PDCA',1,null,trial,rejected)
+ row('PDCA',2,result,result&&goal)
+ row('PDCA',3,null,gate,result&&review)
+ row('CAPA',0,gap,held,proof,'Corrective',both,c.safe?'Safety review required':'Review priority with quality lead','Proposed · '+owner,null,s.verified?'Verification passed in simulation. Approval pending.':trial?'Pilot review':'Open',null,trial,goal,result)
+ row('Control plan',0,area,null,c.id+'-01',c.defect,m[10],null,null,m[11],null,null,gate,'Proposed · '+owner,held,release)
+ if(!c.safe)row('Benefits',0,base,money(c.loss)+' per finding · model assumption',null,null,null,money(s.spent)+' · investigation expenditure')
+}
+function walk(){
+ let n=nextStep(),i=s.step
+ if(s.example)return ''
+ if(s.guided===false)return btn('Turn on walkthrough','toggleWalk(true)')
+ let prompts=[
+ 'Choose the statement with a count, denominator and time period. Review the 5W2H draft below.',
+ 'Select the response that protects everyone affected. Review the interim boundary before moving on.',
+ 'Open all four records. Compare the two groups of 500 and check whether the measuring system could explain the difference.',
+ 'Review the six branches. Compare E02 with E03, select a mechanism and run the reversal trial.',
+ 'Use the action that corrects the verified cause. Pair it with a release check that catches the gap in E04.',
+ 'Run the three fresh windows. Compare each with the target before transferring control.',
+ 'Review the handover and both registers. Complete the highlighted gaps, including ownership, timing and release status. Use “Pending” for outstanding approval. Never invent a sign-off.',
+ 'Review the case file and export your records.'
+ ]
+ let action=n===4&&!s.fixed?'<p><b>Occurrence</b> · '+c.fixes[0]+'</p><p><b>Escape</b> · '+c.detect+'</p>':''
+ let tip=i===7?toolTips[s.doc]:i===n?prompts[n]:'Next · '+prompts[n]
+ let nav=n!==i?btn('Continue → '+stages[n],'jump(nextStep())'):''
+ if(i===4&&n===4)nav+=btn('Select suggested actions','suggestActions()')
+ if(i===7){
+ let list=Object.keys(forms),k=list.indexOf(s.doc)
+ nav+=btn('Next record → '+list[(k+1)%list.length],"file('"+list[(k+1)%list.length]+"')")
+ }
+ return '<aside class="walk"><small>GUIDED REVIEW · '+esc(i===7?s.doc:stages[n])+'</small><p>'+tip+'</p>'+((i===3||i===4)&&n===4?action:'')+'<div class="row">'+nav+'<button id="missing" onclick="findBlank()">Next blank</button>'+btn('Hide walkthrough','toggleWalk(false)')+'</div><p id="hint"></p></aside>'
+}
+function suggestActions(){
+ if(!s.proven||s.fixed)return
+ $('fix').value='0';$('guard').value='0'
+ $('fix').scrollIntoView({block:'center',behavior:'smooth'})
+ msg('Review both choices, then run the pilot to check occurrence and detection.')
+}
+function toggleWalk(v){s.guided=v;draw()}
+function findBlank(){
+ let all=[...document.querySelectorAll('#work [data-store="fields"]')],blank=all.filter(t=>!t.value.trim())
+ if(!blank.length){$('hint').textContent='No blank worksheet fields on this step. Review the entries before continuing.';return}
+ let t=blank[0];if(t.closest('details'))t.closest('details').open=true
+ t.focus();t.scrollIntoView({block:'center',inline:'center'})
+ $('hint').textContent=blank.length+' blank fields. Enter verified information or explain why a field does not apply.'
+}
+function branchList(){
+ return '<div class="branchlist"><b>Effect · '+c.defect+'</b>'+branches.map((b,i)=>{
+ let v=j=>esc(s.fields['6M fishbone-'+i+'-'+j]||'')
+ return '<details><summary><strong>'+b+'</strong><span>'+(v(0)||'Review hypothesis')+'</span></summary><p>'+v(1)+'</p><p>'+v(2)+'</p></details>'
+ }).join('')+'</div>'
+}
+
 function draw(){
+ draftFields()
  let n=nextStep()
  $('example').textContent=s.example?'Return to draft':'Worked example';$('reset').hidden=!!s.example;$('cases').disabled=!!s.example
  $('tag').textContent=c.id+'   /   '+method()+' · '+phases[$('method').selectedIndex][s.step]+'   /   '+(s.closed?'SIMULATION COMPLETE':'OPEN')
@@ -51,6 +189,9 @@ function draw(){
  $('tabs').innerHTML=stages.map((v,i)=>'<button aria-pressed="'+(s.step===i)+'" onclick="visit('+i+')">'+(i<n?'✓ ':i+1+' · ')+v+'</button>').join('')
  let page=s.step
  $('work').innerHTML=page>n&&page!==7?note('Finish '+stages[n]+' before starting '+stages[page]+'. You can still open all forms in Case file.')+btn('Go to '+stages[n],'jump('+n+')'):[define,contain,investigate,root,correct,verify,control,documents][page]()
+ $('work').insertAdjacentHTML('afterbegin',walk())
+ document.querySelectorAll('#work td textarea').forEach(t=>t.parentElement.dataset.label=t.getAttribute('aria-label'))
+ if($('missing')&&!$('work').querySelector('[data-store="fields"]'))$('missing').hidden=true
  if(s.feedback&&s.step!==7)$('work').insertAdjacentHTML('afterbegin',note(esc(s.feedback)))
  save();paint()
 }
@@ -90,7 +231,7 @@ function inspectRecord(i){
  msg(s.seen.length+'/4 records collected. '+(s.seen.length===4?'Compare explanations in Root cause.':'Check the other sources.'));draw()
 }
 function fish(){
- return '<div class="scroll"><svg class="fish" viewBox="0 0 960 315" role="img" aria-label="Six category fishbone diagram"><path d="M12 156H755" stroke="#174961" stroke-width="3"/><rect x="745" y="124" width="210" height="65" rx="8" fill="#15394b"/><text x="850" y="161" text-anchor="middle" fill="white">'+c.defect+'</text>'+branches.map((b,j)=>{
+ return branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 960 315" role="img" aria-label="Six category fishbone diagram"><path d="M12 156H755" stroke="#174961" stroke-width="3"/><rect x="745" y="124" width="210" height="65" rx="8" fill="#15394b"/><text x="850" y="161" text-anchor="middle" fill="white">'+c.defect+'</text>'+branches.map((b,j)=>{
  let x=12+j%3*228,y=j<3?16:300,dir=j<3?1:-1
  let t=s.fields['6M fishbone-'+j+'-0']||'Add a hypothesis'
  let lines=t.match(/.{1,27}/g)||[]
@@ -150,6 +291,7 @@ function control(){
  (s.closed?note('Training review completed. Retain authorization records separately.'):btn('Check closure readiness','closeTraining()'))+tool('8D')+tool('A3')
 }
 function closeTraining(){
+ if(s.guided!==false&&document.querySelector('#missing')&&[...document.querySelectorAll('#work [data-store="fields"]')].some(t=>!t.value.trim())){findBlank();return}
  if(!s.verified)return
  for(let i=0;i<3;i++)if(!s.fields['handover-'+i]?.trim())return alert('Complete the three handover fields.')
  for(let name of ['CAPA','Control plan'])for(let i=0;i<s.rows[name];i++)for(let j=0;j<forms[name].length;j++){
@@ -206,7 +348,7 @@ function worksheet(name,print=false,only=-1){
  }).join('')+'</div>'
 }
 function fillReport(){
- let put=(name,i,j,value)=>{let k=name+'-'+i+'-'+j;if(!s.fields[k]?.trim()&&value)s.fields[k]=value}
+ let put=(name,i,j,value)=>{let k=name+'-'+i+'-'+j;if(!s.fields[k]?.trim()&&value&&!s.cleared?.[k])s.fields[k]=value}
  let gap=s.defined||c.issue,goal=c.safe?'Zero observed incursions':'≤ 20 findings per 1,000 in each of three windows'
  let proof=s.proven?c.causes[0]+' · '+s.attempts.filter(t=>t.pass).map(t=>[t.x,t.y,t.z].join(' → ')).join('')+' per 200':''
  let result=s.verified?'Findings per 1,000 · '+s.windows.join(', ')+' · 0/20 exceptions missed in pilot.':''
@@ -228,7 +370,7 @@ function fillReport(){
  if(n==='CAPA'){put(n,0,0,gap);if(s.hold)put(n,0,1,c.contain);put(n,0,2,proof);put(n,0,4,action);put(n,0,11,goal);put(n,0,12,result)}
  if(n==='Control plan'){put(n,0,0,c.name);put(n,0,3,c.defect);if(s.fixed)put(n,0,10,c.detect)}
  if(n==='Benefits'){put(n,0,0,'Baseline 1,000 '+c.unit);put(n,0,1,c.safe?'No monetary valuation of safety events':money(c.loss)+' per finding · simulated');put(n,0,5,money(s.spent)+' as of this review')}
- if(n==='6M fishbone'&&s.seen.length===4){put(n,2,1,c.escape);put(n,1,1,c.log);put(n,0,1,c.voice);put(n,4,1,c.check)}
+ if(n==='6M fishbone'&&s.seen.length===4&&s.guided===false){put(n,2,1,c.escape);put(n,1,1,c.log);put(n,0,1,c.voice);put(n,4,1,c.check)}
 
  msg('Available findings copied into blank fields. Verify dates, owners and evidence before review.');draw()
 }
@@ -270,6 +412,7 @@ $('work').oninput=e=>{
  let {store,key}=e.target.dataset
  if(!store)return
  s[store][key]=e.target.value
+ if(store==='fields'){if(s.generated)delete s.generated[key];s.cleared??={};s.cleared[key]=!e.target.value.trim()}
  if(s.closed&&(key.startsWith('CAPA-')||key.startsWith('Control plan-')||key.startsWith('handover-'))){s.closed=false;$('tag').textContent=c.id+' · REVIEW REOPENED';$('next').textContent='Continue → Control';$('line').textContent='Verified'}
  if($('diagram'))$('diagram').innerHTML=fish()
  save()
