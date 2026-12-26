@@ -17,7 +17,8 @@ export function panelReading(id,state){
  return state.running?'RUN':'READY'
 }
 
-export function makeMill(scene,renderer,small) {
+export function makeMill(scene,renderer,small,options={}) {
+ const enhanced=!!options.enhanced;
  const pi=Math.PI, tau=2*pi, V=(...args)=>new T.Vector3(...args);
  let seed=17479;
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -98,10 +99,10 @@ export function makeMill(scene,renderer,small) {
    sprite.position.set(x,y,z);sprite.scale.setScalar(size);scene.add(sprite);return sprite;
  }
  const pmrem=new T.PMREMGenerator(renderer),studio=new RoomEnvironment(),env=pmrem.fromScene(studio,.03);
- studio.dispose();pmrem.dispose();scene.environment=env.texture;scene.environmentIntensity=.34;
+ studio.dispose();pmrem.dispose();scene.environment=env.texture;scene.environmentIntensity=enhanced?.53:.34;
  scene.background=new T.Color(0x5f778b);
  scene.fog=new T.FogExp2(0x395869,.016);
- const hemi=new T.HemisphereLight(0xb8d8f3,0x8f6136,.62);scene.add(hemi);
+ const hemi=new T.HemisphereLight(0xb8d8f3,0x8f6136,enhanced?.86:.62);scene.add(hemi);
  const sun=new T.DirectionalLight(0xffe5bc,3.2);sun.position.set(-2,14,10);sun.target.position.set(5,0,-1);scene.add(sun,sun.target);
  sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);
  Object.assign(sun.shadow.camera,{left:-22,right:22,bottom:-20,top:20,near:.25,far:42});sun.shadow.bias=-.00028;sun.shadow.normalBias=.014;
@@ -607,6 +608,61 @@ export function makeMill(scene,renderer,small) {
    for(let j=0;j<5;j++)cyl(-.91+j*.97,2.732-j*.551,-7.55+side*.54,.039,.91,'y',gold,paint);
  }
  for(let j=0;j<13;j++)box(-1.04+j*.33,2.36-j*.18,-7.55,.381,.07,1.21,grey);
+ // The unified campaign has its own richer interior dressing. It does not alter
+ // the original DOE lab layout or machine models when enhanced is false.
+ let overheadTrolley=null,overheadHook=null,overheadCoil=null,finishedSample=null,workOrderScreen=null,shiftLamp=null,coilCar=null,coilCarLoad=null,accumulatorRoll=null,runoutPipe=null,transferPipe=null,bundlePipes=[],handlingRollers=[]
+ if(enhanced){
+   // Continuous overhead crane rails, cross-girder, service platforms and electrical feeds.
+   for(const z of [-5.7,4.8]){box(3,7.52,z,63,.24,.30,gold);box(3,7.72,z,63,.08,.16,navy);for(let x=-27;x<35;x+=6){box(x,6.8,z,.24,1.5,.24,blue);box(x,7.35,z,.42,.25,.5,navy)}}
+   box(-16,7.66,-.45,.75,.65,10.7,gold);box(-17.05,7.66,-.45,.75,.65,10.7,gold);box(-16.55,7.83,-.45,1.65,.11,10.7,navy);label(-16.55,7.38,4.91,1.9,.30,'CRANE 01','#f7bc12','#192932',.7);
+   overheadTrolley=new T.Group();overheadTrolley.position.set(-16.5,7.16,-4.6);scene.add(overheadTrolley);
+   const trolleyBlock=(w,h,d,x,y,z,color)=>{const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,metalness:.25,roughness:.55}));mesh.position.set(x,y,z);mesh.castShadow=true;overheadTrolley.add(mesh);return mesh}
+   trolleyBlock(1.08,.46,.88,0,0,0,blue);trolleyBlock(.8,.17,.70,0,-.3,0,dark);trolleyBlock(.36,.12,.83,.65,.05,0,gold);
+   overheadHook=trolleyBlock(.07,2.0,.07,0,-1.3,0,rubber);const hook=new T.Mesh(new T.TorusGeometry(.17,.035,7,16,Math.PI*1.6),new T.MeshStandardMaterial({color:gold,metalness:.55}));hook.position.set(0,-2.38,0);overheadTrolley.add(hook);
+   const coilGeo=new T.CylinderGeometry(.62,.62,.7,28,1,true);overheadCoil=new T.Mesh(coilGeo,new T.MeshStandardMaterial({color:steel,metalness:.62,roughness:.35,side:T.DoubleSide}));overheadCoil.rotation.x=pi/2;overheadCoil.position.set(0,-2.75,0);overheadTrolley.add(overheadCoil);overheadCoil.visible=false;
+   // Industrial lighting in the rear aisle, ducts and blue compressed-air headers.
+   for(let x=-24;x<=30;x+=9){for(const z of [-6.1,5.5]){box(x,8.35,z,2.3,.22,.40,navy);box(x,8.20,z,2.18,.04,.31,0xeef9ff,lit);}}
+   const fill=new T.PointLight(0xd0eaff,48,20,1.8);fill.position.set(-5,7,2.8);scene.add(fill);const workLamp=new T.PointLight(0xffebc7,40,18,1.9);workLamp.position.set(14,6.7,-2.8);scene.add(workLamp);
+   for(let x=-26;x<=30;x+=7){cyl(x,5.07,-8.98,.19,2.8,'x',0x7a919a,metal);cyl(x+1.4,5.07,-8.98,.22,.12,'x',slate,metal);beam(x,4.91,-9.0,x,3.75,-9.0,.05,blue,paint);}
+   for(let x=-23;x<33;x+=8){cyl(x,3.8,-9.12,.06,2.8,'x',0x327bbb,paint);box(x,4.12,-9.12,.08,.65,.11,navy);}
+   // Distinct marked storage and service zones, away from the modeled moving line.
+   const rack=(x,z,color)=>{for(const dx of [-1.25,1.25])for(const dz of [-.4,.4])box(x+dx,1.5,z+dz,.088,3,.088,navy);for(let y=.4;y<=2.5;y+=.7){box(x,y,z,2.65,.08,.94,color);box(x,y-.08,z+.42,2.65,.11,.085,blue);for(let i=0;i<3;i++){box(x-.8+i*.8,y+.23,z,.60,.39,.7,0x9e8a6d,mat);box(x-.8+i*.8,y+.23,z+.36,.24,.16,.015,cream,lit)}}}
+   rack(-23,-5.35,slate);rack(-18,-5.35,slate);rack(27,-6.05,0x78868b);
+   for(const x of [-23,-18,27]){ground(x,x===27?-6.05:-5.35,3.0,1.8);}
+   label(-23,3.18,-4.9,2.3,.30,'COIL ID / HEAT','#173847','#f7f8ed',.7);label(-18,3.18,-4.9,2.3,.30,'TOOLING CARTS','#173847','#f7f8ed',.7);label(27,3.18,-5.59,2.3,.30,'QA SAMPLES','#173847','#f7f8ed',.7);
+   for(const x of [-10,7,23]){box(x,.88,-4.8,1.6,.09,.74,steel,metal);for(const dx of [-.69,.69])for(const dz of [-.31,.31])box(x+dx,.43,-4.8+dz,.095,.85,.095,blue);box(x,.70,-5.16,.65,.28,.07,navy);for(let i=0;i<3;i++){box(x-.4+i*.4,.96,-4.8,.21,.12,.24,orange);}}
+   for(const [x,z,title] of [[-16,4.0,'MATERIAL IN'],[-3,4.0,'MILL 01'],[13,4.0,'INSPECTION'],[27,4.0,'FINISHED PIPE']]){label(x,.016,z,2.8,.53,title,'#1c6470','#f2f6f4',.65,[-pi/2,0,0]);}
+   for(const x of [-17,8,26]){for(let j=0;j<5;j++)box(x+j*.31,.018,3.12,.17,.014,1.08,cream);box(x+.65,.019,3.7,1.6,.015,.06,gold);}
+   // Exhaust hood and ducting over the weld bay; visual equipment only.
+   box(-.35,3.55,-.85,2.1,.56,1.65,0x527181,paint);box(-.35,3.16,-.85,2.45,.28,1.9,slate,metal);cyl(-.35,4.02,-.85,.22,.82,'y',steel,metal);beam(-.35,4.38,-.85,-.35,4.8,-3.6,.22,steel,metal);beam(-.35,4.8,-3.6,-.35,4.8,-8.9,.22,steel,metal);for(const z of [-2.4,-4.8,-7.0])hoop(-.35,4.8,z,.235,.018,'z',navy,metal);
+   // Marked work areas and visible but non-obstructing storage lanes.
+   for(let x=-20;x<30;x+=5){box(x,.015,5.1,.11,.012,.65,cream);label(x,.019,5.65,1.12,.29,'WALKWAY','#35565e','#e5eae9',.65,[-pi/2,0,0]);}
+   for(const [x,z] of [[-7,-4.1],[5,-4.0],[12,-4.1],[23,-4.0]]){ground(x,z,1.4,.7,.022);box(x,.32,z,.76,.62,.48,0x496977,paint);box(x,.66,z,.94,.10,.58,steel,metal);for(const dx of [-.31,.31])box(x+dx,.18,z+.27,.13,.20,.12,rubber,mat);}
+   shiftLamp=dynamic(new T.BoxGeometry(),new T.MeshBasicMaterial({color:0x59db9d,toneMapped:false}),-3.1,3.02,1.65,.22,.22,.22);box(-3.1,2.8,1.65,.11,.40,.11,navy);
+   // Material-handling equipment common to modern ERW lines. The visuals are representative;
+   // they use the existing material/production state, not a second accounting model.
+   // Rail-guided coil car: loaded saddle travels toward the uncoiler, independent of cranes/forklifts.
+   for(const z of [-.52,.52]){box(-16.4,.045,z,10.6,.095,.09,steel,metal);for(let x=-21;x<=-11;x+=.8)box(x,.025,z,.24,.05,.30,slate)}
+   coilCar=new T.Group();coilCar.position.set(-19,0,0);scene.add(coilCar);const carPart=(w,h,d,x,y,z,color)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,metalness:.28,roughness:.48}));m.position.set(x,y,z);m.castShadow=true;coilCar.add(m);return m};carPart(2.25,.35,1.55,0,.30,0,blue);carPart(1.9,.22,1.55,0,.63,0,slate);for(const side of [-1,1]){const saddle=carPart(1.5,.20,.40,0,.77,side*.38,gold);saddle.rotation.x=side*.28;for(const x of [-.75,.75]){const wheel=new T.Mesh(new T.CylinderGeometry(.16,.16,.14,12),new T.MeshStandardMaterial({color:steel,metalness:.7}));wheel.rotation.x=pi/2;wheel.position.set(x,.18,side*.52);coilCar.add(wheel)}}carPart(.19,.15,.20,1.04,.46,.64,orange);
+   const coilCarMat=new T.MeshStandardMaterial({color:steel,metalness:.65,roughness:.33,side:T.DoubleSide});coilCarLoad=new T.Group();coilCarLoad.position.y=1.62;coilCarLoad.rotation.x=pi/2;coilCar.add(coilCarLoad);const addCoil=(geo,mat)=>{const m=new T.Mesh(geo,mat);m.castShadow=true;coilCarLoad.add(m);return m};addCoil(new T.CylinderGeometry(.88,.88,1.20,32,1,true),coilCarMat);addCoil(new T.CylinderGeometry(.29,.29,1.20,24,1,true),new T.MeshStandardMaterial({color:dark,metalness:.4,side:T.DoubleSide}));for(const side of [-1,1]){const ring=addCoil(new T.RingGeometry(.29,.88,32),coilCarMat);ring.rotation.x=side*pi/2;ring.position.y=side*.6;}label(-16.5,.012,1.2,2.6,.4,'COIL CAR TRACK','#1d606a','#f5f8ef',.7,[-pi/2,0,0]);
+   // Vertical-strip buffer/accumulator. This represents the entry buffer alongside the line.
+   const ax=-8.1,az=-2.8;for(const dx of [-1,1])for(const dz of [-.43,.43])box(ax+dx,1.74,az+dz,.15,3.45,.15,blue);box(ax,3.45,az,2.2,.21,1.05,blue);box(ax,.26,az,2.4,.30,1.20,navy);for(const x of [-.8,0,.8]){cyl(ax+x,.60,az,.24,.83,'z',steel,metal);cyl(ax+x,3.05,az,.24,.83,'z',steel,metal);}
+   const stripPath=new T.CatmullRomCurve3([V(ax-.82,.64,az),V(ax-.82,2.93,az),V(ax,3.12,az),V(ax+.82,2.93,az),V(ax+.82,.64,az)],false);const path=stripPath.getPoints(40);for(let j=1;j<path.length;j++){const a=path[j-1],b=path[j];beam(...a.toArray(),...b.toArray(),.066,chrome,metal,true)}
+   accumulatorRoll=new T.Group();accumulatorRoll.position.set(ax,3.05,az+.53);scene.add(accumulatorRoll);for(let i=0;i<6;i++){const m=new T.Mesh(cube,new T.MeshStandardMaterial({color:i%2?gold:navy}));m.position.set(.15*Math.cos(i*pi/3),.15*Math.sin(i*pi/3),0);m.rotation.z=i*pi/3;m.scale.set(.18,.045,.07);accumulatorRoll.add(m)};label(ax,3.54,az+.65,2.1,.30,'STRIP BUFFER','#173847','#f7f8ef',.7);
+   // Powered runout rollers and automatic cross-transfer to the bundling pocket.
+   const rollerMat=new T.MeshStandardMaterial({color:chrome,roughness:.37,metalness:.72});for(let i=0;i<13;i++){const x=27.2+i*.58;for(const z of [-.60,.60]){box(x,.62,z,.15,1.18,.14,blue);box(x,.06,z,.30,.12,.30,navy)}const roller=new T.Mesh(new T.CylinderGeometry(.12,.12,1.25,16),rollerMat);roller.position.set(x,1.29,0);roller.rotation.x=pi/2;scene.add(roller);handlingRollers.push(roller)}for(const z of [-.71,.71])box(30.7,1.14,z,7.4,.25,.19,blue);
+   label(30.7,1.0,.83,3.0,.32,'POWERED RUNOUT','#193842','#f4f8f7',.7);
+   for(const x of [29.4,31.5,33.6]){box(x,.64,2.05,.22,1.22,2.75,blue);box(x,1.18,2.03,.16,.17,2.55,gold);for(let z=.85;z<3.3;z+=.44)cyl(x,1.29,z,.091,.36,'x',steel,metal)}for(const x of [28.45,34.5])box(x,1.07,2.08,.14,.32,2.8,navy);label(31.5,.012,3.75,3.2,.32,'CHAIN CROSS TRANSFER','#1c6570','#eef5ef',.65,[-pi/2,0,0]);
+   // Bundling/strapping pocket and finished product staging.
+   for(const x of [30.5,34]){for(const z of [2.7,3.45])box(x,.95,z,.18,1.90,.18,navy);box(x,1.93,3.08,.31,.21,1.05,gold);}
+   box(32.25,.17,3.14,4.0,.27,.75,blue);label(32.3,2.02,3.58,2.7,.28,'BUNDLE / STRAP','#133641','#e9f3ef',.68);
+   const productMat=new T.MeshStandardMaterial({color:steel,metalness:.68,roughness:.32,side:T.DoubleSide}),productGeo=new T.CylinderGeometry(1,1,1,24,1,true);runoutPipe=dynamic(productGeo,productMat,28,1.47,0,.14,2.7,.14,axis('x'));transferPipe=dynamic(productGeo,productMat,31.5,1.44,.65,.14,2.7,.14,axis('x'));
+   for(let j=0;j<3;j++)for(let k=0;k<4-j;k++){const t=dynamic(productGeo,productMat,32.25,.50+j*.25,2.71+k*.26+j*.13,.12,3.3,.12,axis('x'));bundlePipes.push(t)}for(const x of [31,33.5])box(x,.82,3.14,.055,.05,.80,0x6b6966,metal);
+   // Representative finished pipe follows the current order's nominal size in the unified view.
+   box(26,.17,1.95,3.0,.26,.65,blue);box(26,.43,1.74,2.7,.22,.18,navy);box(26,.43,2.16,2.7,.22,.18,navy);ground(26,1.95,3.2,1.0);
+   finishedSample=dynamic(new T.CylinderGeometry(1,1,1,28,1,true),new T.MeshStandardMaterial({color:0xb2c3c8,metalness:.72,roughness:.31,side:T.DoubleSide}),26,.62,1.95,.17,2.5,.17,[0,0,pi/2]);
+   const display=tex(512,160,(ctx,W,H)=>{ctx.fillStyle='#071c29';ctx.fillRect(0,0,W,H);ctx.fillStyle='#94dfdb';ctx.font='bold 28px Arial';ctx.fillText('ACTIVE ORDER',20,42);ctx.font='bold 37px Arial';ctx.fillStyle='#fff';ctx.fillText('Awaiting work',20,106)});workOrderScreen={map:display,last:''};batch(flat,new T.MeshBasicMaterial({map:display,toneMapped:false}),0xffffff,25.3,1.48,2.42,2.04,.64,1,[0,0,0]);
+ }
  // Crews stay outside the guarding. Hard hats, hearing protection, reflective vests and visors.
  const trackers=[];
  for(let i=0;i<8;i++) trackers.push(dynamic(new T.TorusGeometry(.224,.011,4,26),paint,.01+i*1.72,Y,0,1,1,1,[0,pi/2,0]));
@@ -652,30 +708,37 @@ export function makeMill(scene,renderer,small) {
    }
    blink.color.setHex(state.unsafe?0xff1b11:state.reject?0xff9111:state.running?0x3bffa4:0x7be1ff);
  }
- const crew=new T.InstancedMesh(new T.CapsuleGeometry(1,1,3,8),new T.MeshStandardMaterial({roughness:.8}),640)
+ const crewMaterial=new T.MeshStandardMaterial({roughness:.79});const crew=new T.InstancedMesh(new T.CapsuleGeometry(1,1,3,8),crewMaterial,enhanced?1400:640)
+ const crewRound=enhanced?new T.InstancedMesh(new T.SphereGeometry(1,12,8),crewMaterial,250):null,crewPlates=enhanced?new T.InstancedMesh(new T.BoxGeometry(1,1,1),crewMaterial,400):null;if(crewRound){for(const mesh of [crewRound,crewPlates]){mesh.frustumCulled=false;mesh.castShadow=true;scene.add(mesh)}}
  crew.frustumCulled=false;crew.castShadow=true;scene.add(crew)
  const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
+   if(enhanced){if(coilCar){const u=Math.max(0,Math.min(1,state.receivingProgress??0));coilCar.position.x=state.materialReceiving?-19+7*Math.min(1,u*1.35):-19;coilCarLoad.visible=!!state.materialReceiving&&u<.84;}if(accumulatorRoll)accumulatorRoll.rotation.z=state.running?travel*.09:travel*.09;if(runoutPipe){const diameter=[.12,.18,.24][state.productSku]??.14,p=(Math.max(0,state.transferProgress||0)%1);const moving=!!state.running&&state.productSku!=null;runoutPipe.visible=moving&&p<=.60;runoutPipe.position.x=28.4+5.1*p;runoutPipe.scale.x=runoutPipe.scale.z=diameter;transferPipe.visible=moving&&p>.60;transferPipe.position.z=.65+2.4*Math.min(1,Math.max(0,(p-.60)/.40));transferPipe.scale.x=transferPipe.scale.z=diameter;bundlePipes.forEach((m,i)=>m.visible=i<Math.min(bundlePipes.length,Math.ceil((state.yardTons||0)/20)));handlingRollers.forEach(m=>{m.rotation.y=travel*.15})}if(shiftLamp)shiftLamp.material.color.setHex(state.unsafe?0xff3e24:state.running?0x49ffbc:0xffb92b);if(overheadTrolley){const u=Math.min(1,Math.max(0,state.receivingProgress??0));overheadTrolley.position.z=state.materialReceiving?-4.6+3.3*Math.sin(Math.PI*u):-4.6;overheadCoil.visible=!!state.materialReceiving&&u>.2&&u<.85;overheadCoil.position.y=-2.75+.65*Math.sin(Math.PI*u)}if(finishedSample){const radius=[.12,.18,.24][state.productSku]??.17;finishedSample.scale.x=radius;finishedSample.scale.z=radius;finishedSample.visible=state.productSku!=null;finishedSample.position.y=.55+radius}if(workOrderScreen){const message=state.orderLabel||'No released work';if(workOrderScreen.last!==message){workOrderScreen.last=message;const ctx=workOrderScreen.map.image.getContext('2d');ctx.fillStyle='#071c29';ctx.fillRect(0,0,512,160);ctx.fillStyle='#94dfdb';ctx.font='bold 28px Arial';ctx.fillText('ACTIVE ORDER',20,42);ctx.fillStyle='#fff';ctx.font='bold 31px Arial';ctx.fillText(message,20,106,474);workOrderScreen.map.needsUpdate=true}}}
    const lift=state.lift||liftPose(t)
    truck.scale.setScalar(state.station==='plant'||state.station==='overview'?1:.68)
    truck.position.set(lift.x,0,lift.z)
    liftLamp.material.color.setHex(lift.flash?0xffed78:0xf17500)
    for(const spoke of spokes)spoke.rotation.z=-lift.x/(.325*truck.scale.x)
-   let index=0
-   stationTeam(t,state,(a,b,r,color)=>{
-     walkAxis.fromArray(b).sub(piece.position.fromArray(a))
+   let index=0,headIndex=0,plateIndex=0
+   stationTeam(t,state,(a,b,r,color,shape)=>{
+     walkAxis.fromArray(b).sub(piece.position.fromArray(a));const length=walkAxis.length()
      piece.position.addScaledVector(walkAxis,.5)
-     piece.scale.set(r,(walkAxis.length()+1.35*r)/3,r)
-     piece.quaternion.setFromUnitVectors(walkUp,walkAxis.normalize())
+     if(shape==='round'&&crewRound)piece.scale.set(r,Math.max(.025,length/2+r*.5),r*.92)
+     else if(shape==='plate'&&crewPlates)piece.scale.set(r*1.6,Math.max(.012,length),r*.75)
+     else piece.scale.set(r,(length+1.35*r)/3,r)
+     piece.quaternion.setFromUnitVectors(walkUp,length>1e-7?walkAxis.normalize():walkUp)
      piece.updateMatrix()
-     crew.setMatrixAt(index,piece.matrix);crew.setColorAt(index++,walkTone.set(color))
+     const mesh=shape==='round'&&crewRound?crewRound:shape==='plate'&&crewPlates?crewPlates:crew
+     const i=mesh===crewRound?headIndex++:mesh===crewPlates?plateIndex++:index++
+     if(i<mesh.instanceMatrix.count){mesh.setMatrixAt(i,piece.matrix);mesh.setColorAt(i,walkTone.set(color))}
    })
-   crew.count=index;crew.instanceMatrix.needsUpdate=true;crew.instanceColor.needsUpdate=true
+   crew.count=Math.min(index,crew.instanceMatrix.count);crew.instanceMatrix.needsUpdate=true;crew.instanceColor.needsUpdate=true
+   if(crewRound){crewRound.count=Math.min(headIndex,crewRound.instanceMatrix.count);crewPlates.count=Math.min(plateIndex,crewPlates.instanceMatrix.count);for(const mesh of [crewRound,crewPlates]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}}
    const v=state.values||{},run=state.running&&!state.unsafe,shock=run&&state.reject;
    mixer.rotation.y=travel*4
-   const u=state.inspect?Math.min(1,(performance.now()-state.inspect)*(state.rate||1)/1500):1
+   const u=enhanced&&state.inspecting?Math.max(0,Math.min(1,state.inspectionProgress||0)):state.inspect?Math.min(1,(performance.now()-state.inspect)*(state.rate||1)/1500):1
    const lab=state.station==='lab'
-   scan.visible=!!state.inspect&&(lab||state.station==='inspection')
+   scan.visible=!!(state.inspect||enhanced&&state.inspecting)&&(lab||state.station==='inspection')
    sample.position.x=24.632-(lab ? .91 : 0)*Math.max(0,1-u*3)
    if(lab){
      scan.position.set(24.632,1.43+.38*Math.max(0,(u-.33)/.67),-3.505)
@@ -699,7 +762,7 @@ export function makeMill(scene,renderer,small) {
      streamGeometry.attributes.position.needsUpdate=true;
    }
    const power=Math.min(1.4,Math.max(.42,Number(v.power||180)/180)),glint=.92+.086*Math.sin(t*24*(v.freq||250)/250);
-   const glowLevel=state.unsafe?0:run?power*glint:.86;
+   const glowLevel=state.unsafe||enhanced&&!run?0:run?power*glint:.86;
    for(let o of [arc,bead,glow,core,rays])o.visible=glowLevel>0;
    sparkLight.intensity=glowLevel*4;
    core.material.opacity=glowLevel*.97;
@@ -752,20 +815,21 @@ export function stationTeam(t,state,draw,visit){
    // Two separate pedestrian lanes, with a single crossing during the weld.
    posts.push(['east',[2.45+1.36*(seconds-1.65),3.02]],['west',[2.45-1.36*(seconds-1.65),3.92]])
  }
+ if(state.enhancedCrew)posts.push(['coilcar',[-19,1.2]],['accumulator',[-8,-1.7]],['runout',[27.4,2.55]],['bundler',[33,3.43]])
  for(const person of state.responders||[])posts.push([person.id,[person.x,person.z],person])
  for(const [id,[x,z],person] of posts){
    const phase=person?person.phase:seconds*6.4+(id==='east'?1:-1)
    const stride=person?person.stride:1
    const direction=person?person.direction:id==='east'?1:id==='west'?-1:0
    const active=id===station
-   if(!person&&!active&&station!=='plant'&&station!=='overview')continue
+   if(!state.enhancedCrew&&!person&&!active&&station!=='plant'&&station!=='overview')continue
    if(!active&&['saw','lab','bench'].includes(id))continue
    const angle=x*.41
    const checking=state.crewChecks&&!direction
    const cycle=(t+Math.abs(angle))%7
    const tap=checking?ramp((cycle-.6)*2)*ramp((2.5-cycle)*2):0
    const adjust=change?.station===id?reach:tap
-   for(const role of active?[0,1,2]:[0]){
+   for(const role of state.enhancedCrew?[0]:active?[0,1,2]:[0]){
      const moving=id==='forming'||id==='annealer'
      const left=moving&&!active&&!state.arrived?Math.max(0,3-t):0
      const walk=direction?stride*Math.sin(phase):Math.sin(left*5.6)*Math.min(1,left*3)
@@ -779,7 +843,7 @@ export function stationTeam(t,state,draw,visit){
      const wave=Math.sin(t*1.8+angle+role)
      const nod=.5+.5*Math.sin(t*1.3+angle+role)
      const shift=.023*wave+.055*adjust
-     const pt=(a,y,b)=>[x+dx+a*Math.cos(turn)+b*Math.sin(turn),y,z+dz+a*Math.sin(turn)-b*Math.cos(turn)]
+     const hash=[...String(id)].reduce((n,c)=>n+c.charCodeAt(0),0),height=state.enhancedCrew?[.97,1.04,1.00,1.07,.95][hash%5]:1;const pt=(a,y,b)=>[x+dx+a*Math.cos(turn)+b*Math.sin(turn),y*height,z+dz+a*Math.sin(turn)-b*Math.cos(turn)]
      const navy='#1f3448',boot='#182027',band='#fff290',hat=person?'#ffffff':['#ffbc15','#f5f6ef','#38a6ed'][role],vest=person?(id==='Maya'?'#beff17':'#00cbe8'):['#f56a15','#c5dd3d','#2b78b7'][role]
      for(const s of [-1,1]){
        const end=direction?s*.31*walk:s*(.075+.26*walk),ankle=pt(s*.126,.104+Math.max(0,s*(direction?stride*Math.cos(phase):walk))*.11,end),knee=pt(s*.12,.49,end*.45+.05)
@@ -792,12 +856,21 @@ export function stationTeam(t,state,draw,visit){
      draw(pt(0,1.062,shift*.3),pt(0,1.096,shift*.4),.194,band)
      for(const s of [-1,1])draw(pt(.1*s,1.12,shift-.145),pt(.11*s,1.34,shift-.103),.026,band)
      const head=shift+.045*nod
-     draw(pt(0,1.455,head),pt(0,1.55,head),.121,'#ab7252')
-     draw(pt(-.108,1.55,head+.08),pt(.108,1.55,head+.08),.035,boot)
-     draw(pt(0,1.626,head),pt(0,1.693,head),.144,hat)
-     draw(pt(-.105,1.62,head+.093),pt(.105,1.62,head+.093),.054,hat)
+     if(state.enhancedCrew){
+       const skin=['#905f43','#c08b68','#76523c','#e1b18c','#9b6b4d','#d5a47f'][hash%6],hair='#26313b',visor='#263944';
+       draw(pt(0,1.437,head),pt(0,1.58,head),.108,skin,'round');draw(pt(0,1.52,head+.103),pt(0,1.55,head+.124),.023,skin,'round');draw(pt(-.030,1.477,head+.101),pt(.030,1.477,head+.101),.009,'#684b3e');
+       for(const s of [-1,1]){draw(pt(s*.046,1.555,head+.102),pt(s*.046,1.582,head+.103),.035,visor,'plate');draw(pt(s*.105,1.535,head-.004),pt(s*.105,1.59,head-.004),.038,boot,'round');draw(pt(s*.096,1.507,head+.035),pt(s*.035,1.453,head+.035),.008,hair);}
+       draw(pt(-.025,1.57,head+.11),pt(.025,1.57,head+.11),.009,boot);draw(pt(0,1.627,head),pt(0,1.694,head),.136,hat,'round');draw(pt(-.147,1.62,head+.04),pt(.147,1.62,head+.04),.024,hat,'plate');draw(pt(0,1.714,head-.06),pt(0,1.714,head+.072),.021,hat);
+       draw(pt(-.13,1.16,shift+.154),pt(-.13,1.22,shift+.154),.043,navy,'plate');draw(pt(.085,1.16,shift+.154),pt(.085,1.22,shift+.154),.038,navy,'plate');draw(pt(.04,1.31,shift+.149),pt(.10,1.31,shift+.149),.012,'#eae9da');draw(pt(0,.99,shift+.15),pt(0,1.30,shift+.15),.014,'#323d39');
+       for(const s of [-1,1]){draw(pt(s*.126,.065,0),pt(s*.126,.065,.15),.035,boot,'plate');draw(pt(s*.12,.54,.04),pt(s*.12,.63,.04),.044,navy,'plate');}
+     }else{
+       draw(pt(0,1.455,head),pt(0,1.55,head),.121,'#ab7252')
+       draw(pt(-.108,1.55,head+.08),pt(.108,1.55,head+.08),.035,boot)
+       draw(pt(0,1.626,head),pt(0,1.693,head),.144,hat)
+       draw(pt(-.105,1.62,head+.093),pt(.105,1.62,head+.093),.054,hat)
+     }
      for(const s of [-1,1]){
-       draw(pt(.119*s,1.51,head),pt(.119*s,1.565,head),.052,boot)
+       if(!state.enhancedCrew)draw(pt(.119*s,1.51,head),pt(.119*s,1.565,head),.052,boot)
        const shoulder=pt(.205*s,1.32,shift)
        let elbow=pt(.235*s,1.09,.127+shift),hand=pt(s*.14,1.18+.05*wave,.374)
        if(person&&!stride){elbow=pt(s*.24,1.08,.18);hand=pt(s*.14,1.21+.04*wave,.37)}
@@ -814,7 +887,7 @@ export function stationTeam(t,state,draw,visit){
        }else if(role===2&&s===1)hand=pt(.069*wave,1.185+.041*nod+.08*review,.345+.04*review)
        else if(s===-1)hand=pt(-.159,1.115,.342)
        draw(shoulder,elbow,.073,navy);draw(elbow,hand,.061,'#395168')
-       draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,'#212a32')
+       draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,state.enhancedCrew?'#647272':'#212a32',state.enhancedCrew?'round':undefined)
      }
      if(person&&!stride||!direction&&!left){
        for(let j=0;j<5;j++)draw(pt(-.155,1.09+.036*j,.346+.019*j),pt(.096,1.09+.036*j,.346+.019*j),.029,j===0||j===4?boot:'#8ad0e2')
