@@ -380,3 +380,11 @@ p.ss-note{max-width:88ch;font-size:.92rem;line-height:1.65}
 .ss-tab{border-collapse:collapse;width:100%}
 .ss-tab tbody tr:hover{background:rgba(201,166,107,.07)}
 @media (max-width:520px){.ssp-score{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}.ssp-score>div:last-child{width:100%}.ssp-big{font-size:3rem}.ssp-bar-s{display:none}}
+/* lesson navigation (back to course, next lesson) */
+.ss-lnav{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:0 0 18px}
+.ss-lnav .btn,.ss-foot .btn{text-decoration:none}
+.ss-lnav .btn-solid,.ss-foot .btn-solid{flex-direction:column;align-items:flex-start;gap:3px;border-radius:14px;padding:10px 20px;text-align:left;max-width:100%}
+.ss-lnav .btn-solid::after,.ss-foot .btn-solid::after{display:none}
+.ss-lnav-t{display:block;font-size:.72rem;letter-spacing:.02em;text-transform:none;font-weight:500;line-height:1.35;white-space:normal}
+.ss-foot .btn-solid{order:3}
+@media (max-width:520px){.ss-lnav .btn,.ss-foot .btn{flex:1 1 100%;justify-content:center}.ss-lnav .btn-solid,.ss-foot .btn-solid{align-items:flex-start}}
