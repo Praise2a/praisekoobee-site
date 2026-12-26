@@ -1,0 +1,98 @@
+// Training assumptions. Tons are continuous and each order ships when complete.
+export const machines=['Forming rolls','HF welder','Cutoff saw']
+export const stations=['forming','welder','saw']
+export const pipe=[
+ {name:'4″ Standard',rate:18,price:940},
+ {name:'6″ Structural',rate:23,price:905},
+ {name:'8″ Heavy wall',rate:30,price:875}
+]
+export const jobs=[
+ ['Quick-change tooling',15000,'Size changes take 0.5 h instead of 1.25 h.'],
+ ['Weld process trial',18000,'A validated setting cuts rejects by 1.4 percentage points.'],
+ ['Condition monitoring',12000,'Predictive maintenance uses 0.5 h and costs $1,100 per asset.']
+]
+export const cases=[
+ ['A cutoff saw is jammed. An operator requests access inside the guard.','Keep clear. Refer to authorized personnel for site lockout/tagout and verification before access.','Rely on the emergency stop.','Wait until the blade looks stationary.','A stopped blade can still have hazardous stored energy. Only authorized personnel may release the equipment under site procedures.',2],
+ ['A forklift is approaching a blind crossing used by the inspection crew.','Stop traffic, separate pedestrians and restore controlled access.','Ask pedestrians to listen for the horn.','Rely on the driver to make eye contact.','Separate people and mobile equipment before clearing the crossing.',0],
+ ['A damaged cable is visible at the welder cabinet.','Restrict access and call qualified electrical personnel for safe isolation and release.','Wait for a fault alarm.','Rely on the operator’s gloves.','An electrical hazard can exist before an alarm trips.',1],
+ ['A pressurized hose is misting near the forming stand.','Keep everyone away and request authorized isolation and stored-energy verification.','Treat it as a housekeeping issue.','Only reduce the rolling speed.','Fluid injection injuries can occur even when a leak looks small.',0],
+ ['A coil is suspended above the normal access route.','Close the route and coordinate a safe exclusion zone with the lift team.','Allow one person through at a time.','Count on hard hats.','Keep people clear of suspended loads and the potential drop zone.',0],
+ ['A guard interlock on the saw failed its check.','Hold the equipment for authorized repair and validated guard testing.','Post a warning sign and continue.','Assign a dedicated observer instead.','Administrative controls cannot replace a required functioning guard.',2],
+ ['Welding fumes are accumulating after extraction stops.','Stop the affected work and request ventilation assessment and clearance.','Rotate operators more often.','Open a door and assume the air is safe.','Exposure control needs verified ventilation and site clearance.',1],
+ ['An alarm sounds during a smoke event at the drive cabinet.','Follow the emergency plan, evacuate and report to the muster point.','Finish the pipe first.','Wait at the cabinet for a supervisor.','Emergency response takes priority over production.',0]
+]
+export function initial(){
+ const orders=[]
+ for(let k=0;k<6;k++)for(let i=0;i<3;i++){
+  const sku=(k+i)%3, qty=pipe[sku].rate*[17,19,16][i]
+  orders.push({id:101+orders.length,sku,qty,left:qty,release:k*5+1,due:k*5+[2,4,5][i],ship:0})
+ }
+ return {day:1,orders,wear:[49,75,32],kits:2,installed:[],last:0,log:[],strikes:0,cleared:false}
+}
+export function queue(s){return s.orders.filter(o=>o.release<=s.day&&!o.ship)}
+export function next(s,plan,forecast=false){
+ const t=structuredClone(s)
+ const d=t.day
+ if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
+ const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
+ if(plan.project>=0&&!t.installed.includes(plan.project)){
+  t.installed.push(plan.project)
+  row.investment=jobs[plan.project][1]
+  row.events.push(jobs[plan.project][0])
+ }
+ if(plan.buy&&t.kits<4){t.kits++;row.maintenance+=1200}
+ const used=t.installed.includes(2)
+ const pace=[.88,.96,1][plan.pace]
+ const wearRate=[.72,1,1.48][plan.pace]
+ const service=(i,failed)=>{
+  const stocked=t.kits>0
+  if(stocked)t.kits--
+  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)
+  row[failed?'repair':'pm']+=duration
+  row.maintenance+=(failed?5200:used?1100:1650)+(stocked?0:2600)
+  t.wear[i]=5
+  row.events.push(machines[i]+(failed?' failure':' service')+(stocked?'':' · expedited kit'))
+  if(failed){row.failures++;row.station=i}
+ }
+ if(plan.service>=0)service(plan.service,false)
+ // Only the most exposed asset can fail in one shift.
+ const critical=t.wear.indexOf(Math.max(...t.wear))
+ const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
+ row.risk=risk;row.critical=critical
+ if(!forecast&&Math.random()<risk)service(critical,true)
+ let available=row.hours-row.pm-row.repair
+ const defect=Math.max(.005,.012+Math.max(0,t.wear[1]-40)*.00065+(plan.pace===2?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
+ row.defect=defect
+ for(const order of queue(t)){
+  const product=pipe[order.sku]
+  const setup=t.last===order.sku?0:t.installed.includes(0)?.5:1.25
+  if(available<=setup+1e-7)break
+  t.last=order.sku
+  const rate=product.rate*pace
+  const hours=Math.min(available-setup,order.left/(rate*(1-defect)))
+  const gross=hours*rate, good=Math.min(order.left,gross*(1-defect))
+  order.left-=good
+  row.setup+=setup;row.run+=hours;row.good+=good;row.gross+=gross;row.earned+=good/product.rate
+  row.lots.push({id:order.id,good,hours,setup})
+  available-=hours+setup
+  if(order.left<1e-7){
+   order.left=0;order.ship=d;row.sales+=order.qty*product.price
+   row.events.push('#'+order.id+' shipped'+(d>order.due?' late':' on time'))
+  }
+ }
+ row.idle=Math.max(0,available)
+ t.wear=t.wear.map((v,i)=>Math.min(100,v+[7,10,8][i]*wearRate*row.run/12))
+ row.scrap=row.gross-row.good
+ row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
+ row.cost=row.maintenance+row.investment+row.gross*680+plan.extra*850+9000+row.late+(plan.quality?850:0)
+ row.net=row.sales-row.cost
+ row.pace=pace;row.quality=plan.quality
+ t.log.push(row);t.day++;t.cleared=false
+ return t
+}
+export function stats(s){
+ const sum=k=>s.log.reduce((a,r)=>a+r[k],0),h=sum('hours'),fail=sum('failures')
+ const due=s.orders.filter(o=>o.due<s.day)
+ return {h,good:sum('good'),cash:sum('net'),pm:sum('maintenance'),repair:sum('repair'),fail,run:sum('run'),scrap:sum('scrap'),setup:sum('setup'),idle:sum('idle'),service:sum('pm'),
+ oee:h?sum('earned')/h:null,availability:h?sum('run')/h:null,delivery:due.length?due.filter(o=>o.ship&&o.ship<=o.due).length/due.length:null}
+}
