@@ -24,23 +24,24 @@ export function rank({items,good}){
 export function pareto(s){
  const rows=rank(s),n=rows.length
  const total=rows.reduce((a,r)=>a+r[1],0),qty=rows.reduce((a,r)=>a+r[2],0)
- const head='<div class="row"><h3>'+s.key+(s.good?' · volume Pareto':' · loss Pareto')+'</h3><strong>'+num(total)+' h &nbsp; / &nbsp; '+num(qty)+(s.good?' good tubes':' equivalent tubes')+'</strong></div>'
- const intro=s.good?'Ranked by first-pass tube count. Hours are earned at the applicable ideal rate.':s.base+' · '+num(s.den)+' h &nbsp; | &nbsp; '+s.key+' '+num(s.eff,2)+'% &nbsp; | &nbsp; '+num(s.den-total)+' productive hours'
- if(!n)return '<article>'+head+'<p>'+intro+'</p><p class="note">'+(s.good?'No good tubes recorded.':'No losses in this time base.')+'</p></article>'
+ const unit=s.tons?'t':'tubes'
+ const head='<div class="row"><h3>'+s.key+(s.good?' · volume Pareto':' · loss Pareto')+'</h3><strong>'+num(total)+' h &nbsp; / &nbsp; '+num(qty)+(s.good?' good ':' equivalent ')+unit+'</strong></div>'
+ const intro=s.good&&s.tons?'Ranked by prime metric tons.':s.good?'Ranked by first-pass tube count. Hours are earned at the applicable ideal rate.':s.base+' · '+num(s.den)+' h &nbsp; | &nbsp; '+s.key+' '+num(s.eff,2)+'% &nbsp; | &nbsp; '+num(s.den-total)+' productive hours'
+ if(!n)return '<article>'+head+'<p>'+intro+'</p><p class="note">'+(s.good?'No good output recorded.':'No losses in this time base.')+'</p></article>'
  const w=Math.max(650,n*110+145),left=99,right=w-59,d=(right-left)/n
  const x=i=>left+d*(i+.5),y=p=>244-p*1.96
  const color=s.good?'#08766e':'#16669b'
  const text=(a,b,v,anchor='middle',fill='#253e51')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="'+fill+'">'+v+'</text>'
  const axis=s.good?qty:total
- let g=text(left,18,s.good?'Good tubes':'Lost hours','start',color)+text(right,18,'Cumulative %','end','#ac401e')
+ let g=text(left,18,s.good?'Good '+unit:'Lost hours','start',color)+text(right,18,'Cumulative %','end','#ac401e')
  for(let j=0;j<=100;j+=20){
   g+='<path d="M'+left+' '+y(j)+'H'+right+'" stroke="'+(j===80?'#978054':'#dce4ea')+'" '+(j===80?'stroke-dasharray="5 4"':'')+'/>'+text(left-10,y(j)+5,num(axis*j/100,3),'end')+text(right+10,y(j)+5,j+'%','start')
  }
- const labels=['Hours','Tubes','Share','Cum. %']
+ const labels=['Hours',s.tons?(s.good?'Prime t':'Equiv. t'):'Tubes','Share','Cum. %']
  labels.forEach((v,i)=>g+=text(left-10,306+i*23,v,'end'))
  rows.forEach(([name,h,q,p,c],i)=>{
   const xx=x(i)
-  const tip=name+' · '+num(h,4)+' h · '+num(q)+' tubes · '+percent(p)
+  const tip=name+' · '+num(h,4)+' h · '+num(q)+' '+unit+' · '+percent(p)
   g+='<g><title>'+tip+'</title><rect x="'+(xx-d*.39)+'" y="'+y(p)+'" width="'+d*.78+'" height="'+(244-y(p))+'" fill="'+color+'"/></g>'
   const words=name.split(' ')
   g+=text(xx,263,words[0])+text(xx,280,words.slice(1).join(' '))

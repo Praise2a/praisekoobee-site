@@ -8,7 +8,8 @@
 <div class="row"><div><small>TUBE MILL &nbsp; / &nbsp; PRODUCTION EFFECTIVENESS</small><h1>OEE, OOE &amp; TEEP</h1></div><button id="export">Export CSV ↓</button></div>
 <p>Where did the week go? Compare the same good tubes against planned production, operations and calendar time.</p>
 <section class="stage"><div class="row"><b id="mode">Line 01</b><span id="status" role="status">Week ready</span><select aria-label="Camera" id="camera"><option value="plant">Full facility</option><option value="welder">HF welding</option><option value="forming">Forming</option><option value="inspection">Inspection gauge</option></select><button id="play">▶ Run week</button></div><div id="floor"></div></section>
-<div class="layout"><section class="box"><h2>Weekly plan</h2>
+<section class="box"><label>Production study<select id="study"><option>Weekly tube plan</option><option>ERW product mix · 8″ and 4″ pipe</option><option>Four pipe sizes · detailed delays</option></select></label></section>
+<div id="campaign" hidden></div><div id="single"><div class="layout"><section class="box"><h2>Weekly plan</h2>
 <label>Scenario<select id="scenario"><option>Standard week</option><option>Frequent breakdowns</option><option>Idle weekend capacity</option><option>High scrap</option><option>Reclassify six hours</option><option>Pipe mill · Six big losses</option></select></label>
 <div id="inputs"></div><p id="error" role="alert"></p>
 <div class="row"><button id="save">Set as baseline</button><button id="reset">Reset</button></div>
@@ -20,14 +21,114 @@
 <div id="loss"></div></section>
 <section class="box"><div class="row"><h2>Daily production record</h2><span>Simulated · Monday to Sunday</span></div><div id="record"></div></section>
 <section class="box"><h2>Mixed orders · Earned standard hours</h2>
-<p>Independent 168-hour pipe mill exercise. Change the run hours for each outside diameter (OD). Other hours remain off schedule. The mill charges each roll change to the incoming order.</p>
+<p>Independent 168-hour pipe mill exercise. Each pipe starts at an illustrative 100 kg per tube. Enter the actual weights for accurate tons. Change the run hours for each outside diameter (OD). Other hours remain off schedule. The mill charges each roll change to the incoming order.</p>
 <div id="mix"></div></section>
 <section class="box"><h2>Shift review</h2>
 <p><b>Maintenance</b> · Use OEE to prioritize weld faults, minor stops and quality losses. Check event logs at the machine before assigning a cause.</p>
 <p><b>Scheduling</b> · Use OOE to see the cost of planned maintenance and handoffs. Freeze the schedule before the week. Record unscheduled delays as they occur, even if someone later books a work order.</p>
 <p><b>Capital planning</b> · Use TEEP to check idle hours against demand, staffing and downstream constraints before buying another line. Count reworked, downgraded or scrapped pipe as a first-pass loss once.</p>
+<div class="delayGuide">
+<div class="row"><h3>Which delays do you subtract?</h3><button type="button" class="wordGuide">Print in Word ↓</button></div><p class="wordStatus" role="status">Download the editable Word guide, then choose File → Print in Word.</p>
+<h4>What the abbreviations mean</h4>
+<p>Each key performance indicator (KPI) below compares the hours earned by first-pass good pipe with a different time base. Read the letters from left to right.</p>
+<ul>
+<li><strong>TEEP — Total Effective Equipment Performance.</strong> Total covers every calendar hour. In the worked week, the mill earns 99 productive hours out of 168, including the closed Sunday in the time base.</li>
+<li><strong>OOE — Overall Operations Effectiveness.</strong> Operations covers the hours scheduled for a crew. The same 99 productive hours are measured against 144 staffed hours, including scheduled maintenance.</li>
+<li><strong>OEE — Overall Equipment Effectiveness.</strong> Equipment refers to the pipe mill line during planned production. The same 99 productive hours are measured against 134 hours reserved for making pipe.</li>
+</ul>
+<p><strong>OEE = A × P × Q.</strong> A means Availability, the share of planned hours the line ran. P means Performance, the share of run hours earned by gross production at ideal rates. Q means Quality, the share of those earned hours attributable to first-pass good pipe.</p>
+<p><strong>ERW — Electric Resistance Welding.</strong> The mill forms steel strip into a tube, heats the edges with electrical resistance and squeezes them together to form the seam. <strong>HF — High Frequency.</strong> This describes the electrical current used by the seam welder.</p>
+<p><strong>PM — Preventive Maintenance.</strong> A scheduled inspection of the welder is one example. <strong>UT — Ultrasonic Testing.</strong> Inspectors use sound waves to check the weld for defects.</p>
+<p><strong>Units in the calculations.</strong> The symbol h means hours, t means metric tons and t/h means metric tons per hour. For example, 1,680 t ÷ 30 t/h = 56 h. The symbol ″ means inches, so 8″ identifies the eight-inch pipe order.</p>
+<p>Start with the production schedule agreed before the week. This lab calls the hours scheduled for a crew <strong>operations time</strong>. It calls the hours the mill actually runs <strong>operating time</strong>. Use the first for OOE. The second helps explain availability.</p>
+<div class="liveBases"></div>
+<h4>What stays in each denominator?</h4>
+<p>“Keep” means the hour remains in the time base, even when the mill produces nothing. “Exclude” means the hour falls outside that measure’s time base.</p>
+<div class="scroll"><table class="delayMatrix">
+<thead><tr><th>Time or event</th><th>TEEP<br>Calendar</th><th>OOE<br>Operations</th><th>OEE<br>Planned</th></tr></thead>
+<tbody>
+<tr><td>Unstaffed closure agreed before the week</td><td>Keep</td><td>Exclude</td><td>Exclude</td></tr>
+<tr><td>Staffed time reserved for nonproduction</td><td>Keep</td><td>Keep</td><td>Exclude</td></tr>
+<tr><td>Roll changes, adjustments and equipment faults</td><td>Keep</td><td>Keep</td><td>Keep</td></tr>
+<tr><td>Short stops and reduced line speed</td><td>Keep</td><td>Keep</td><td>Keep</td></tr>
+<tr><td>Time spent making rejected or downgraded pipe</td><td>Keep</td><td>Keep</td><td>Keep</td></tr>
+</tbody></table></div>
+<h4>Build the three time bases in order</h4>
+<p class="take"><strong>Worked example · Electric resistance welded (ERW) pipe mill, 8″ and 4″ orders.</strong> The numbers below stay fixed for practice. The calculation above follows your selected plan. To reproduce this example, select the two-size ERW product mix and restore its example values.</p>
+<h5>1. Calendar time · Total Effective Equipment Performance (TEEP)</h5>
+<p><strong>How much of the entire week produced good pipe at ideal speed?</strong> Start at midnight on Monday and finish at midnight the following Monday. One line has 7 × 24 = <strong>168 calendar hours</strong>. Count every hour once, regardless of how many operators work on the line.</p>
+<p>Keep nights, public holidays, Sunday closures, planned maintenance, changeovers and breakdowns in this denominator. Even a locked mill has calendar capacity. If the sales team has no Sunday orders, the lost opportunity belongs in the calendar view. It does not establish that the crew performed poorly or that an extra shift would be profitable.</p>
+<p><strong>Check the record.</strong> Use the reporting dates and the line identifier. Three people sharing an eight-hour shift represent eight line hours and 24 labor hours. Only eight enter this calculation.</p>
+<h5>2. Operations time · Overall Operations Effectiveness (OOE)</h5>
+<p><strong>What did the mill achieve during the hours it scheduled a crew?</strong> Start with calendar time and remove only the periods outside the approved staffing schedule. In this lab, operations time includes all staffed hours, even if the line is stopped.</p>
+<p>The mill schedules two 12-hour shifts each day from Monday through Saturday. Sunday has no orders and no scheduled crew. Subtract the 24-hour Sunday closure. <strong>168 − 24 = 144 operations hours.</strong> Cross-check against the roster using 6 days × 2 shifts × 12 hours.</p>
+<p><strong>Compare two missing coils.</strong> Management cancels a Sunday shift before the schedule is fixed because no coil is available. Exclude those hours from operations. If the crew arrives Monday expecting to run and the coil arrives two hours late, keep those hours in operations and planned production. Record two hours of availability loss if the line had no other work and could not run.</p>
+<h5>3. Planned production time · Overall Equipment Effectiveness (OEE)</h5>
+<p><strong>How much of the time reserved for production became good output?</strong> Review the approved schedule and identify staffed periods deliberately set aside for nonproduction. Deduct only their nonoverlapping line hours. This lab excludes scheduled preventive maintenance, line-wide meals, safety sessions and noncommercial trials when the plan reserved that time.</p>
+<p>The schedule reserves six hours for roll and high-frequency welder maintenance. Twelve shifts each have a 20-minute meal and safety stop. That adds 12 × 20 ÷ 60 = 4 hours. <strong>144 − 6 − 4 = 134 planned production hours.</strong> If relief operators kept the mill producing through every meal, the deduction would be six hours and planned time would be 138 hours.</p>
+<p><strong>Why keep a scheduled roll change?</strong> The mill needs different tooling to fulfill the next pipe order. This lab charges the change to production even when the work order lists it in advance. Excluding it would hide the benefit of reducing setup time. Agree on this classification before comparing lines or shifts.</p>
+<h4>Where do production delays go?</h4>
+<p>Keep the three denominators fixed at 168, 144 and 134 hours. The next three steps explain how much scheduled production time earned first-pass good output. The first step uses the clock. The next two convert pipe quantities into hours at the ideal rate for each size.</p>
+<h5>4. Availability · Was the mill able to run?</h5>
+<p>The shift log shows 14 hours of roll-stand changes, six hours repairing the high-frequency (HF) welder and two hours clearing a cutoff saw failure. These events do not overlap. Subtract 22 hours from planned production. <strong>134 − 22 = 112 active run hours.</strong> Availability = 112 ÷ 134 = <strong>83.58%</strong>. Operational availability uses the wider staffed window, so 112 ÷ 144 = 77.78%.</p>
+<p><strong>Start and stop the clock at the line.</strong> If an upstream coil feeder stops but the accumulator feeds the mill for 15 minutes, the line has lost no production yet. If the repair takes 40 minutes and the mill stops after the buffer empties, record 25 minutes of line downtime. Keep the full 40 minutes on the maintenance record.</p>
+<h5>5. Performance · Did the running mill reach each pipe’s ideal rate?</h5>
+<p>Include brief interruptions under ten minutes in run time under this lab’s short-stop rule. A six-minute sensor reset and a coil-end weld slowdown both reduce output. A continuous 12-minute breakdown belongs in availability. Apply the threshold consistently to each event. Do not combine several independent short stops into a single long breakdown.</p>
+<p>Divide gross tons, including rejects, by each product’s own ideal tons per hour. For the 8″ order, 1,680 ÷ 30 = 56 earned hours out of 60. For the 4″ order, 864 ÷ 18 = 48 out of 52. Both lose four hours, but their tonnage losses differ. Four hours at 30 t/h cost 120 t of potential output. Four hours at 18 t/h cost 72 t.</p>
+<p><strong>Net run time = 56 + 48 = 104 hours.</strong> Performance loss = 112 − 104 = 8 hours. Performance = 104 ÷ 112 = <strong>92.86%</strong>. The eight hours already include the effect of slow running and minor stops. Deducting those stops again would count the same missing pipe twice.</p>
+<h5>6. Quality · How much pipe passed on the first attempt?</h5>
+<p>The 8″ order loses 20 t to crop ends, 30 t to rejected seams and 10 t to downgrades. Prime output is 1,680 − 60 = 1,620 t. At 30 t/h that earns 54 good hours. The 4″ order loses 18 t, 24 t and 12 t respectively. Its 810 prime tons earn 45 good hours at 18 t/h.</p>
+<div class="scroll"><table><thead><tr><th>Pipe</th><th>Run h</th><th>Gross t</th><th>Prime t</th><th>Net h</th><th>Good h</th><th>Quality loss h</th></tr></thead>
+<tbody><tr><td>8″ heavy wall</td><td>60</td><td>1,680</td><td>1,620</td><td>56</td><td>54</td><td>2</td></tr>
+<tr><td>4″ standard</td><td>52</td><td>864</td><td>810</td><td>48</td><td>45</td><td>3</td></tr>
+<tr><td>Combined</td><td>112</td><td>2,544</td><td>2,430</td><td>104</td><td>99</td><td>5</td></tr></tbody></table></div>
+<p><strong>Fully productive time = 54 + 45 = 99 hours.</strong> Quality loss = 104 − 99 = 5 hours. Earned-hour quality = 99 ÷ 104 = <strong>95.19%</strong>. Physical yield = 2,430 ÷ 2,544 = 95.52%. Use physical yield for the tonnage balance and earned-hour quality for the combined OEE. A rejected ton on the slower pipe consumes more standard time.</p>
+<p><strong>Inspection example.</strong> A tube fails ultrasonic inspection and passes after repair. Count that tube once as a first-pass loss. If the inspection queue also stops the mill for 30 minutes, log that separate stoppage under availability. If the line keeps running, the queue alone creates no line downtime.</p>
+<h4>Check the 168-hour week</h4>
+<p class="take"><strong>24 h</strong> off schedule + <strong>10 h</strong> staffed nonproduction + <strong>22 h</strong> availability loss + <strong>8 h</strong> performance loss + <strong>5 h</strong> quality loss + <strong>99 h</strong> fully productive = <strong>168 h</strong>.</p>
+<ul>
+<li><strong>OEE = 99 ÷ 134 = 73.88%.</strong> Of 35 lost production hours, 22 came from setups and faults. Start the shift review with the 14 hours of roll changes.</li>
+<li><strong>OOE = 99 ÷ 144 = 68.75%.</strong> The gap from OEE reflects ten staffed hours reserved for maintenance and team stops. Check whether the work can overlap safely before changing the schedule.</li>
+<li><strong>TEEP = 99 ÷ 168 = 58.93%.</strong> The gap from OOE reflects Sunday’s closure. Check demand, staffing and downstream capacity before adding a shift.</li>
+<li><strong>Utilization = 134 ÷ 168 = 79.76%.</strong> Multiplying OEE by utilization gives (99 ÷ 134) × (134 ÷ 168) = 99 ÷ 168. The 134 hours cancel.</li>
+</ul>
+<p><strong>Try a one-hour improvement.</strong> Suppose a faster changeover frees one hour for 4″ pipe and the mill makes 18 prime tons with no additional loss. That earns one productive hour. The same schedule now gives OEE of 100 ÷ 134 = 74.63%, OOE of 100 ÷ 144 = 69.44% and TEEP of 100 ÷ 168 = 59.52%. Utilization stays at 79.76% because the planned window did not change.</p>
+<h4>How to handle a mixed-volume week</h4>
+<p><strong>Give each order credit for the time its output earned.</strong> At ideal speed, 180 standard tubes take 45 minutes at 240 tubes per hour. The same 180 heavy-wall tubes take two hours at 90 tubes per hour. A shift can produce fewer tubes simply because it ran more heavy-wall pipe.</p>
+<p class="take"><strong>Separate practice week.</strong> Choose Weekly tube plan and find Mixed orders. Keep the original run hours. To reproduce the tonnage example, enter 50, 80, 120 and 200 kilograms per tube for orders A through D. These are illustrative weights. Use measured weights for a real production review.</p>
+<h5>1. Record one row for each product and rate</h5>
+<p>Split the log when diameter, wall thickness, length or grade changes the standard speed or weight. Record the approved ideal rate, active run hours, gross tubes and first-pass good tubes. If one order runs twice at the same standard, add its quantities and hours. Record changeovers separately and charge each once to the incoming order.</p>
+<div class="scroll"><table><thead><tr><th>Order</th><th>Ideal tubes/h</th><th>Run h</th><th>Gross tubes</th><th>Good tubes</th><th>Net h</th><th>Good h</th></tr></thead><tbody>
+<tr><td>A · Standard</td><td>240</td><td>52</td><td>11,232</td><td>11,016</td><td>46.80</td><td>45.90</td></tr>
+<tr><td>B · Structural</td><td>180</td><td>32</td><td>5,040</td><td>4,950</td><td>28.00</td><td>27.50</td></tr>
+<tr><td>C · Line pipe</td><td>120</td><td>22</td><td>2,280</td><td>2,160</td><td>19.00</td><td>18.00</td></tr>
+<tr><td>D · Heavy wall</td><td>90</td><td>10</td><td>720</td><td>675</td><td>8.00</td><td>7.50</td></tr>
+<tr><td>Combined</td><td>Varies</td><td>116</td><td>19,272</td><td>18,801</td><td>101.80</td><td>98.90</td></tr>
+</tbody></table></div>
+<h5>2. Convert each order to hours before combining it</h5>
+<p>For order A, gross production earns 11,232 ÷ 240 = 46.80 net hours. Good production earns 11,016 ÷ 240 = 45.90 good hours. Of the 52 run hours, 5.20 were lost to performance and 0.90 to quality. Repeat for each row using its own ideal rate.</p>
+<p>If the production log uses tons, divide tons by the matching ideal tons per hour. For order D, 200 kg per tube gives 90 × 200 ÷ 1,000 = 18 t/h. Its 675 good tubes weigh 135 t. Both 135 ÷ 18 and 675 ÷ 90 give 7.50 good hours. Include that result only once.</p>
+<h5>3. Use one schedule for the whole line</h5>
+<p>Start with 168 hours. Remove 24 off-schedule hours to get 144 staffed hours. Remove 16 hours of scheduled nonproduction to get 128 planned hours. Six hours of roll changes and six hours of failures leave 116 run hours. Check that 52 + 32 + 22 + 10 equals 116 before accepting the log.</p>
+<p>Performance loss is 116 − 101.80 = 14.20 hours. Quality loss is 101.80 − 98.90 = 2.90 hours. The four orders together earned <strong>98.90 fully productive hours</strong>.</p>
+<ul>
+<li><strong>OEE = 98.90 ÷ 128 = 77.27%.</strong> Order A contributes 45.90 ÷ 128 = 35.86 percentage points. Use the same line denominator for every contribution.</li>
+<li><strong>OOE = 98.90 ÷ 144 = 68.68%.</strong> Staffed nonproduction remains in the denominator.</li>
+<li><strong>TEEP = 98.90 ÷ 168 = 58.87%.</strong> Utilization is 128 ÷ 168 = 76.19%.</li>
+</ul>
+<p>Do not average the four OEE percentages or weight them by tube count. If only order-level OEE is available, weight each percentage by its share of planned production hours. The allocated hours must sum to 128.</p>
+<h5>4. Reconcile tons and explain the effect of the mix</h5>
+<p>Multiply each order’s good tubes by its own kilograms per tube, then divide by 1,000. A contributes 550.80 t, B contributes 396.00 t, C contributes 259.20 t and D contributes 135.00 t. Together they produced <strong>1,341.00 prime tons</strong> from 1,382.40 gross tons. The 41.40 t difference includes all first-pass losses.</p>
+<p>For capacity planning, multiply each ideal tonnage rate by its run hours. The mix could produce 12 × 52 + 14.4 × 32 + 14.4 × 22 + 18 × 10 = 1,581.60 t in 116 hours. The blended rate is 13.63 t/h rounded. Use it to estimate capacity for the same mix. Use the individual order weights for actual shipments and yield.</p>
+<p><strong>What if demand shifts?</strong> Replace one ideal hour of A with one ideal hour of D, assuming no extra setup and all pipe passes. Output falls from 240 to 90 tubes for that hour, while prime weight rises from 12 to 18 t. Both earn one productive hour, so the three effectiveness measures stay unchanged. If the switch requires an extra setup, account for the lost run time separately.</p>
+<h4>How to handle overlapping events</h4>
+<p><strong>Maintenance overrun.</strong> The schedule reserves 06:00–08:00 for preventive maintenance. The welder restarts at 08:45. Exclude the scheduled two hours from OEE only. Keep the extra 45 minutes in all three time bases and charge them to availability.</p>
+<p><strong>Two stops at once.</strong> A roll change lasts 09:00–10:00. A saw fault begins at 09:40 and clears at 10:20. Record 60 minutes of setup and 20 additional minutes of breakdown. The line lost 80 minutes. Keep the overlapping 20 minutes in the maintenance log without charging them twice.</p>
+<p><strong>Late cancellation.</strong> If an order disappears during a scheduled shift, preserve the original schedule and record the idle period and reason. Reclassifying that shift afterward would raise the reported effectiveness without producing another tube.</p>
+<p class="take"><strong>Reconcile the week.</strong> Off-schedule hours + staffed nonproduction + availability loss + performance loss + quality loss + fully productive hours must equal 168 hours. Use unrounded values. Each measure divides the same productive hours by its own time base.</p>
+</div>
 <h3>Gemba challenge</h3><p>Choose the six-loss scenario and save it as your baseline. Compare cutting roll changes from 6 to 3 hours with adding a seventh day. Keep weekly stops fixed for the extra day. Which plan increases output without adding staffed hours, and which produces more good tubes overall?</p>
 <p>Order C needs 480 extra good tubes at 120 tubes/h, 95% performance and 96% first-pass yield. Allow 1.5 h for setup. How many hours must you reserve, rounded up to the next tenth?</p>
 <div class="row"><label>Hours to reserve<input id="challenge" type="number" min="0" step=".1"></label><button id="check">Check answer</button><span id="feedback" role="status"></span></div></section>
-<footer>Training model · Each scheduled day has the same plan. Tube counts are rounded down to whole units. Weekly percentages use totals. The replay highlights the first breakdown and then summarizes each day.</footer>
+</div><footer id="weekNote">Training model · Each scheduled day has the same plan. Tube counts are rounded down to whole units. Weekly percentages use totals. The replay highlights the first breakdown and then summarizes each day.</footer>
 </main><script type="module" src="lab.js"></script></body></html>
