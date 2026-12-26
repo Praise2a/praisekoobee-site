@@ -141,10 +141,11 @@ export function playYear(site,name){
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
   if(['reportMonth','reportShift','lossScope','lossUnit','trendMetric'].includes(id)){
-   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value,find('trendMetric').value)
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value,find('trendMetric').value,id==='reportMonth'||id==='reportShift'?null:find('rangeStart')?.dataset.applied,id==='reportMonth'||id==='reportShift'?null:find('rangeEnd')?.dataset.applied)
    find(id).focus({preventScroll:true})
    return
   }
+  if(id==='rangeStart'||id==='rangeEnd'){find('rangeEnd').setCustomValidity('');return}
   if(id==='duty')find('owner').value=value
   if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
   if(id==='span'){g.span=value;g.target=boundary(g)}
@@ -176,13 +177,23 @@ export function playYear(site,name){
    if(!find('startMonth').reportValidity()||!/^20\d\d-(0[1-9]|1[012])$/.test(find('startMonth').value))return
    g=season(find('startMonth').value)
   }
-  if(b.id==='download'){
-   const records=g.rows.map(r=>({...r,...factorColumns(r)}))
+  if(b.id==='applyDates'){
+   const start=find('rangeStart'),end=find('rangeEnd')
+   end.setCustomValidity(start.value>end.value?'Choose an end date on or after the start date.':'')
+   if(!start.reportValidity()||!end.reportValidity())return
+   start.dataset.applied=start.value
+   end.dataset.applied=end.value
+   find('lossScope').dispatchEvent(new Event('change',{bubbles:true}))
+   return
+  }
+  if(b.id==='download'||b.id==='downloadRange'){
+   const selected=b.id==='downloadRange'?dateRange(g.rows,find('rangeStart').dataset.applied,find('rangeEnd').dataset.applied):g.rows
+   const records=selected.map(r=>({...r,...factorColumns(r)}))
    const keys=[...new Set(records.flatMap(Object.keys))]
    const csv=[keys,...records.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(',')).join('\r\n')
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
-   a.download='mill-'+g.start+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   a.download='mill-'+(b.id==='downloadRange'?selected[0].date+'-to-'+selected.at(-1).date:g.start)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
    return
   }
   if(b.id==='assignFY'){
@@ -224,7 +235,7 @@ export function playYear(site,name){
 }
 
 const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
-function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE'){
+function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE',from,to){
  const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
  month=month||months[0]
  const list=rows.filter(r=>r.date.startsWith(month))
@@ -237,17 +248,19 @@ function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE')
  const daily=scope==='Selected date',weekly=scope==='Rolling week',ytd=scope==='Year to date',quarter=scope==='Fiscal quarter'
  const elapsed=rows.slice(0,rows.indexOf(shift)+1)
  const week=weekRows(rows,shift.date)
+ const custom=scope==='Custom range'
+ const chosen=custom?dateRange(rows,from||list[0].date,to||shift.date):[]
  const q=quarter?quarterWindow(elapsed):null
- const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed,q?.current]
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed,q?.current,chosen]
  const subset=groups[reviewScopes.indexOf(scope)]
- const range=quarter?q.current:ytd?elapsed:weekly?week:day
- const columns=daily||weekly||ytd||quarter?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
- const period=quarter?'Q'+q.number+' · '+range[0].date+' through '+label(shift):ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
+ const range=custom?chosen:quarter?q.current:ytd?elapsed:weekly?week:day
+ const columns=daily||weekly||ytd||quarter||custom?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
+ const period=custom?chosen[0].date+' – '+chosen.at(-1).date:quarter?'Q'+q.number+' · '+range[0].date+' through '+label(shift):ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
  const row=(title,read)=>'<tr><td>'+title+'</td>'+columns.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+(quarter?quarterReport(q,period):ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd||quarter?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(quarter?'<th>Quarter</th>':ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
+ dailyTrend(list,shift,metricName,options,scope)+(custom?rangePicker(rows,chosen):'')+lossChart(groups,scope,options,period,unit)+(quarter?quarterReport(q,period):ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd||quarter||custom?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(custom?'<th>Range total</th>':quarter?'<th>Quarter</th>':ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
@@ -427,7 +440,7 @@ function dailyTrend(rows,selected,metric,options,scope){
  '<p>Each bar combines closed shifts by start date. Select a bar for the daily total or a crew for one shift. A dash indicates unavailable data or an undefined rate.</p></section>'
 }
 
-const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date','Fiscal quarter']
+const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date','Fiscal quarter','Custom range']
 export function weekRows(rows,date,offset=0){
  const end=Date.parse(date)-offset*86400000
  return rows.filter(r=>{
@@ -513,4 +526,19 @@ function quarterReport(q,period){
  const note=!q.number||q.number===1?'No earlier quarter in this financial year.':!compare?'The previous quarter has fewer shifts. Full-quarter comparison resumes at quarter close.':
   'Q'+(q.number-1)+' · '+prior[0].date+' through '+prior.at(-1).date+' · '+prior.at(-1).shift+'. '+(complete?'Both quarters are closed. Per-shift figures account for different lengths.':'The comparison uses the same number of closed shifts from each quarter’s start.')
  return '<section class="fyBridge fyQuarter"><h3>'+period+'</h3><p>'+(complete?'Closed quarter':'Quarter to date')+' · '+current.length*12+' scheduled hours</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Q'+q.number+'</th><th>Previous quarter</th><th>Change</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>'+note+'</p><small>Quarters start every three months from the financial year start. OEE change is in percentage points (pp).</small></section>'
+}
+
+export function dateRange(rows,from,to){
+ return rows.filter(r=>r.date>=from&&r.date<=to)
+}
+function rangePicker(rows,chosen){
+ const input=(id,label,date)=>'<label>'+label+' <input type="date" required id="'+id+'" min="'+rows[0].date+'" max="'+rows.at(-1).date+'" value="'+date+'" data-applied="'+date+'"></label>'
+ const start=chosen[0].date,end=chosen.at(-1).date
+ const sum=k=>chosen.reduce((v,r)=>v+r[k],0)
+ return '<section class="fyBridge fyRange"><h3>Custom production period</h3><div class="row">'+
+  input('rangeStart','From',start)+input('rangeEnd','Through',end)+
+  '<button class="primary" id="applyDates">Apply dates</button><button id="downloadRange">Export range CSV</button></div>'+
+  '<p>Applied · '+start+' – '+end+' · '+chosen.length+' closed shifts · '+chosen.length*12+' scheduled hours</p>'+
+  '<b>'+sum('tons').toFixed(2)+' prime t · '+percent(effectiveness(chosen).OEE)+' OEE · '+money(sum('net'))+' net cash</b>'+
+  '<p>Both dates are included. Night shifts use their start date. The reports below and range export use the applied dates. The daily chart above shows the selected month.</p></section>'
 }
