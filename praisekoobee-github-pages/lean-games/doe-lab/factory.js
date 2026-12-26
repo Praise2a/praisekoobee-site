@@ -288,7 +288,7 @@ export function createFactory(container,onPick,onState,onVehicle){
   }
  }
  function update(next){
-   state={...state,...next};dispatch();onState?.(state);local?.sync();
+   state={...state,...next};if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;dispatch();onState?.(state);local?.sync();
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -298,8 +298,8 @@ export function createFactory(container,onPick,onState,onVehicle){
    const active=!state.unsafe&&(state.running||state.reject);
    if(flat&&!dirty&&!active&&focusID==='coil'&&!local?.enabled&&!onVehicle)return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
-   const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
-   if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
+   const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;else t+=dt;
+   if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;else if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
    dirty=false;
    if(pending){
      const a=Math.max(0,Math.min(1,(at-pending.at)*(state.rate||1)/550)),p=a*a*(3-2*a);
