@@ -59,3 +59,10 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 #work .pf th.pfScore,#work .pf td.pfRisk,#paper .pf th.pfScore,#paper .pf td.pfRisk{white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center}
 #work .pf td.pfRisk output{display:inline-block;min-width:5ch;font:700 16px/1.5 system-ui;font-variant-numeric:tabular-nums}
 @media screen and (min-width:901px){#work .pf th.pfScore,#work .pf td.pfRisk{min-width:76px;vertical-align:middle}}
+
+#work .implementation .scroll{max-height:none;overflow:visible}
+#work .implementation :is(th,td){text-align:left;vertical-align:top}
+#work .implementation td :is(input,textarea){display:block;width:100%;min-width:0;margin:0;box-sizing:border-box}
+#work .implementation td button{margin-top:5px}
+#work .implementation td{border-inline:1px solid #dae4eb}
+#work .pf td input[type=date]{width:155px;max-width:100%;margin:0}

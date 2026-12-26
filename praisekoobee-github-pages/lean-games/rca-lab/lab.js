@@ -83,12 +83,22 @@ const toolTips={
  '8D':'Review D0–D3 for the boundary and containment. Use D4 to separate occurrence from escape, D5–D6 to record the pilot and D7–D8 for prevention and sign-off.',
  'A3':'Read down the left side for the gap and causes, then the right for actions and follow-up. Confirm an owner and date before printing.',
  '5W2H':'Confirm the affected population, time period and business impact. Keep causal assumptions out of the problem statement.',
- 'Is / Is Not':'Compare equal exposures and record the distinction. A contrast identifies where to investigate, not what caused the finding.',
+ 'Is / Is Not':'“Is not” shows the comparison group, which may still have findings. Replace Check, Compare and Confirm prompts with verified observations and record the source.',
  '5 Whys':'Trace occurrence, escape and system gaps separately. Stop at the last supported answer. Later questions are prompts for further evidence.',
  '6M fishbone':'Review three hypotheses on each of the six branches. Select a branch to edit its evidence and disposition. Only a successful reversal trial confirms an occurrence mechanism in this exercise.',
  'CAPA':'Check the action, accountable person, dates and effectiveness evidence. Record a pending decision if formal approval has not occurred.',
  'Control plan':'Confirm the characteristic, specification, sampling frequency and reaction plan. Obtain actual tolerances from the approved process document.',
  'Benefits':'After verification, enter comparable annual volume and recurring expense. Calculate the estimate and route it to Finance for independent review.'
+}
+function comparisonRows(){
+ const high=Math.round(c.count*.83),low=c.count-high
+ const area=['Line 2 weld station','Heavy-wall saw operation','Bundle labeling station','Forming drive','Second threading cell','Annealing furnace','Restricted transfer zone','Packing and dispatch'][id]
+ return [
+  [c.defect,(1000-c.count)+' '+c.unit+' without this finding',c.issue,'Last review period',c.id+' · case brief and baseline'],
+  [area,'Check whether a comparable area was unaffected.','Compare the same product or activity across locations.','Check when the issue first appeared here.',c.id+' · case brief. Obtain location records.'],
+  [c.is,c.isnt,'The finding rate is higher '+c.is+'.','Confirm the onset against dated records.',c.id+' · comparison groups, 500 each'],
+  [high+' / 500 '+c.is,low+' / 500 '+c.isnt,((high-low)/5).toFixed(1)+' percentage points higher in the first group','Same review period, equal group sizes',c.id+' · '+c.count+' findings in 1,000 '+c.unit]
+ ]
 }
 function draftFields(){
  if(s.example||s.guided===false||s.closed)return
@@ -114,10 +124,8 @@ function draftFields(){
  row('8D',1,null,'Proposed · '+owner,'Proposed · operations, quality, maintenance and the affected work team')
  row('8D',2,gap,'Investigate '+area+'. Compare '+c.is+' and '+c.isnt,goal,base+' · last review period')
  if(s.hold)row('8D',3,held,null,null,release)
+ comparisonRows().forEach((values,i)=>row('Is / Is Not',i,...values))
  if(all){
- row('Is / Is Not',0,c.defect,'Remaining observations without the finding','Same assessment definition',null,'Review period counts')
- row('Is / Is Not',3,h+'/500',(c.count-h)+'/500',contrast,null,'Matched review strata')
- row('Is / Is Not',2,c.is,c.isnt,null,null,'E01 and E02')
  put('evidence-0',contrast);put('evidence-1','E03 · '+c.check)
  branches.forEach((b,i)=>{
  let cause=m[i],primary=i===m[6],ref=['E01 · '+c.voice,'E02 · '+c.log,'E04 · '+c.escape,'No material-specific test recorded.','E03 · '+c.check,'No direct environmental measurement recorded.'][i]
@@ -176,7 +184,7 @@ function suggestActions(){
 }
 function toggleWalk(v){s.guided=v;draw()}
 function findBlank(){
- let all=[...document.querySelectorAll('#work [data-store="fields"]')],blank=all.filter(t=>!t.value.trim())
+ let all=[...document.querySelectorAll('#work [data-store="fields"]:not(#controlPF *)')],blank=all.filter(t=>!t.value.trim())
  if(!blank.length){$('hint').textContent='No blank worksheet fields on this step. Review the entries before continuing.';return}
  let t=blank[0];if(t.closest('details'))t.closest('details').open=true
  t.focus();t.scrollIntoView({block:'center',inline:'center'})
@@ -206,7 +214,7 @@ function draw(){
  let page=s.step
  $('work').innerHTML=page>n&&page!==7?note('Finish '+stages[n]+' before starting '+stages[page]+'. You can still open all forms in Case file.')+btn('Go to '+stages[n],'jump('+n+')'):[define,contain,investigate,root,correct,verify,control,documents][page]()
  $('work').insertAdjacentHTML('afterbegin',walk())
- document.querySelectorAll('#work td textarea').forEach(t=>t.parentElement.dataset.label=t.getAttribute('aria-label'))
+ document.querySelectorAll('#work td textarea, #work .implementation td input').forEach(t=>t.parentElement.dataset.label=t.getAttribute('aria-label'))
  if($('missing')&&!$('work').querySelector('[data-store="fields"]'))$('missing').hidden=true
  if(s.feedback&&s.step!==7)$('work').insertAdjacentHTML('afterbegin',note(esc(s.feedback)))
  controlProgress();save();paint()
@@ -397,7 +405,7 @@ function emptyRegister(){
 }
 function controlProgress(){
  if(!$('coverage'))return
- const fields=[...document.querySelectorAll('#work textarea[data-store="fields"]')]
+ const fields=[...document.querySelectorAll('#work textarea[data-store="fields"]:not(#controlPF *)')]
  const blanks=fields.filter(t=>!t.value.trim())
  fields.forEach(t=>t.classList.toggle('needed',!t.value.trim()))
  if(emptyRegister()){
@@ -486,10 +494,12 @@ function autoControl(){
 }
 function control(){
  return '<h2>Transfer ownership and prevent recurrence</h2>'+note(c.detect)+
- '<div class="note" id="controlTools"><strong id="coverage" role="status"></strong><p>Draft the handover and first row of each table. Existing entries stay unchanged. Review proposed details and pending approvals. Complete or remove extra rows.</p>'+(s.closed?'':btn('Auto-fill Control Plan and CAPA','autoControl()'))+' <button id="nextGap" onclick="nextGap()">Next blank field</button></div>'+
+ '<div class="note" id="controlTools"><strong id="coverage" role="status"></strong><p>Draft the handover and first rows of CAPA and the control plan. Existing entries stay unchanged. Review proposed details and pending approvals. Complete or remove extra rows.</p>'+(s.closed?'':btn('Auto-fill Control Plan and CAPA','autoControl()'))+' <button id="nextGap" onclick="nextGap()">Next blank field</button></div>'+
  '<p>Complete the first CAPA and control-plan rows below. Document a systemic cause, a review date and the authority for removing containment. Training closure does not approve equipment restart or product release.</p>'+
  fields('handover',['Systemic cause and process change','Next review date and owner','Containment removal criteria and authority'])+
- '<h3>Corrective and preventive actions</h3>'+register('CAPA',false)+'<h3>Control plan</h3>'+register('Control plan',false)+
+ '<h3>Corrective and preventive actions</h3>'+register('CAPA',false)+
+ '<div id="controlPF"><h2>PFMEA</h2><p>This worksheet is shared with 8D · D7. Review ratings separately from the Control completion check.</p>'+pfSheet(false,true)+'</div>'+
+ '<h3>Control plan</h3>'+register('Control plan',false)+
  (s.closed?note('Training review completed. Retain authorization records separately.'):'<dialog id="controlGuide" aria-labelledby="guideTitle"></dialog><button class="primary" onclick="guideControl()">Guide me</button> '+btn('Check closure readiness','closeTraining()'))+tool('PFMEA')+tool('8D')+tool('A3')
 }
 function closeTraining(){
@@ -500,7 +510,7 @@ function closeTraining(){
   return
  }
  if($('controlGuide')&&document.querySelector('#work textarea.needed'))return guideControl()
- if(s.guided!==false&&document.querySelector('#missing')&&[...document.querySelectorAll('#work [data-store="fields"]')].some(t=>!t.value.trim())){findBlank();return}
+ if(s.guided!==false&&document.querySelector('#missing')&&[...document.querySelectorAll('#work [data-store="fields"]:not(#controlPF *)')].some(t=>!t.value.trim())){findBlank();return}
  if(!s.verified)return
  for(let i=0;i<3;i++)if(!s.fields['handover-'+i]?.trim())return alert('Complete the three handover fields.')
  for(let name of ['CAPA','Control plan'])for(let i=0;i<s.rows[name];i++)for(let j=0;j<forms[name].length;j++){
@@ -565,13 +575,25 @@ function planKey(i,j){return i===0&&j===0?'A3-5-0':'Plan-'+i+'-'+j}
 function planRows(){
  return Array.from({length:planCount()},(_,i)=>planCols.map((_,j)=>s.fields[planKey(i,j)]||''))
 }
+const planTeam=['Marcus Reed','Daniel Ortiz','Aisha Bello','Emily Chen','Noah Singh','Sofia Reyes','James Okafor','Grace Kim','Maya Patel','Avery Brooks']
+function validPlanDate(v){
+ return /^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v
+}
+function planDate(days){
+ if(!validPlanDate(s.planStart)){
+  const now=new Date()
+  s.planStart=validPlanDate(s.meta.Date)?s.meta.Date:new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ }
+ const date=new Date(s.planStart)
+ date.setUTCDate(date.getUTCDate()+days)
+ return date.toISOString().slice(0,10)
+}
 function proposePlan(){
- const owner=['Maintenance lead','Saw technician','Traceability lead','Maintenance lead','Tooling lead','Controls engineer','EHS lead','Logistics lead'][id]
- const reviewer=c.safe?'EHS lead':'Quality lead'
+ const owner=planTeam[id], reviewer=planTeam[c.safe?9:8]
  const proposed=[
- [s.proven?c.fixes[0]:'Confirm the cause of '+c.defect+' before selecting the process change',owner,'Day 10',s.fixed?'Pilot passed':'Proposed'],
- [s.proven?c.detect:'Review the current check for '+c.defect+' and identify what it misses',reviewer,'Day 10',s.fixed?'Detection test passed':'Proposed'],
- ['Verify three groups of 1,000 '+c.unit+' against the target of '+(c.safe?'zero findings':'≤ 20 findings per group'),reviewer,'Day 40',s.verified?'Target met in simulation':'Pending verification']
+ [s.proven?c.fixes[0]:'Confirm the cause of '+c.defect+' before selecting the process change',owner,planDate(10),s.fixed?'Pilot passed':'Proposed'],
+ [s.proven?c.detect:'Review the current check for '+c.defect+' and identify what it misses',reviewer,planDate(10),s.fixed?'Detection test passed':'Proposed'],
+ ['Verify three groups of 1,000 '+c.unit+' against the target of '+(c.safe?'zero findings':'≤ 20 findings per group'),reviewer,planDate(40),s.verified?'Target met in simulation':'Pending verification']
  ]
  s.generated??={}
  planSources().forEach((source,i)=>proposed[source]?.forEach((v,j)=>{
@@ -581,14 +603,20 @@ function proposePlan(){
 }
 function planHelp(){
  if(!planCount())return 'Select Add action to start a new plan.'
- const missing=planRows().flatMap((row,i)=>row.map((v,j)=>v.trim()?null:[i,j]).filter(Boolean))[0]
- return missing?'Complete row '+(missing[0]+1)+' · '+planCols[missing[1]]+'. '+['Describe one specific change.','Assign one accountable person or role.','Enter the agreed deadline.','Record current progress and the evidence needed to close.'][missing[1]]:'All rows filled. Confirm each owner and deadline before accepting the plan.'
+ const missing=planRows().flatMap((row,i)=>row.map((v,j)=>(j===2?validPlanDate(v):v.trim())?null:[i,j]).filter(Boolean))[0]
+ return missing?'Complete row '+(missing[0]+1)+' · '+planCols[missing[1]]+'. '+['Describe one specific change.','Enter the full name of the person responsible.','Enter the agreed deadline.','Record current progress and the evidence needed to close.'][missing[1]]:'All rows filled. Confirm each owner and deadline before accepting the plan.'
 }
 
 function planTable(print){
- const rows=planRows().map((row,i)=>row.map((v,j)=>print?esc(v||'—'):'<textarea rows="3" maxlength="1200" aria-label="'+planCols[j]+' row '+(i+1)+'" data-store="fields" data-key="'+planKey(i,j)+'">'+esc(v)+'</textarea>'))
+ const rows=planRows().map((row,i)=>row.map((v,j)=>{
+  if(print)return esc(v||'—')
+  const attrs=' aria-label="'+planCols[j]+' row '+(i+1)+'" data-store="fields" data-key="'+planKey(i,j)+'"'
+  if(j===1)return '<input type="text" list="planNames" placeholder="Full name" maxlength="160"'+attrs+' value="'+esc(v)+'">'
+  if(j===2)return '<input type="date"'+attrs+' value="'+(validPlanDate(v)?v:'')+'">'+(v&&!validPlanDate(v)?'<small class="oldDue">Previous entry · '+esc(v)+'</small>':'')
+  return '<textarea rows="3" maxlength="1200"'+attrs+'>'+esc(v)+'</textarea>'
+ }))
  if(!print)rows.forEach((row,i)=>row[0]+=rowButton('Implementation',i,rows.length))
- return '<div class="implementation">'+(print?'<p>Training draft · Confirm owners and deadlines.</p>':'<p>Suggested owners and due dates are editable. Days are counted from the start of the case. Verify the cause to update proposed actions.</p><div class="note" id="planHelp" role="status">'+planHelp()+'</div>')+table(planCols,rows)+(print||planCount()===50?'':btn('Add action','addAction()'))+'</div>'
+ return '<div class="implementation">'+(print?'<p>Training draft · Confirm owners and deadlines.</p>':'<p>Choose a fictional team member or enter a full name. Suggested deadlines are 10 or 40 days after '+planDate(0)+'.</p><datalist id="planNames">'+planTeam.map(name=>'<option value="'+name+'"></option>').join('')+'</datalist><div class="note" id="planHelp" role="status">'+planHelp()+'</div>')+table(planCols,rows)+(print||planCount()===50?'':btn('Add action','addAction()'))+'</div>'
 }
 function addAction(){
  s.planCount=Math.min(50,planCount()+1)
@@ -626,11 +654,28 @@ function estimate(){
 }
 
 const pfHeader=['FMEA type','Item / process','Model year / product family','Process responsibility','Key date','Core team','FMEA number','Page / total','Prepared by','Original date','Revision date']
-const pfCols=['Process step / function and requirements','Potential failure mode','Potential effects of failure','SEV','Classification','Potential causes','OCC','Current prevention controls','Current detection controls','DET','RPN','Recommended actions','Responsibility and planned completion date','Actions taken and actual completion date','SEV','OCC','DET','RPN']
+const pfCols=['Process step / function and requirements','Potential failure mode','Potential effects of failure','SEV','Classification','Potential causes','OCC','Current prevention controls','Current detection controls','DET','RPN','Recommended actions','Responsibility','Actions taken','SEV','OCC','DET','RPN','Planned completion date','Actual completion date']
+// Preserve the stored field numbers in existing case files.
+const pfOrder=[0,1,2,3,4,5,6,7,8,9,10,11,12,18,13,19,14,15,16,17]
 forms.PFMEA=[]
 toolTips.PFMEA='Review the failure mode and effects. Separate prevention from detection, then document each action and verify its result.'
 function pfCount(){return Number.isInteger(s.pfCount)&&s.pfCount>=0&&s.pfCount<=100?s.pfCount:1}
+function pfDate(value){
+ if(validPlanDate(value))return value
+ const day=/^(?:Proposed · )?Day (\d{1,4})$/i.exec(value)
+ return day?planDate(Number(day[1])):''
+}
 function pfSeed(){
+ for(let i=0;i<pfCount();i++){
+  for(const j of [12,13]){
+   const k='pf-'+i+'-'+j,d='pf-'+i+'-'+(j+6)
+   const match=s.fields[k]?.match(/ · ((?:Proposed · )?Day \d{1,4}|\d{4}-\d{2}-\d{2})( \(simulation\))?$/i)
+   if(match&&!Object.hasOwn(s.fields,d)&&pfDate(match[1])){
+    s.fields[d]=pfDate(match[1])
+    s.fields[k]=s.fields[k].slice(0,match.index)+(match[2]||'')
+   }
+  }
+ }
  const m=maps[id],demo=s.example&&id===0
  const values=['Process FMEA',c.name,s.meta['Process / product'],'','','',c.id+'-PFMEA','1 / 1',s.meta['Prepared by']]
  if(demo)Object.assign(values,{3:'Welding engineering',4:'Day 10',5:'Production, maintenance, controls and quality',8:'Training team',9:'Day 1',10:'Day 40'})
@@ -639,8 +684,10 @@ function pfSeed(){
  if(!pfCount()||s.pfManual)return
  const requirements=['Weld seam to specification','Cut to specified length','Maintain heat traceability','Maintain drive cooling','Meet thread specification','Control energy per tonne','Separate pedestrians from vehicles','Supply carts on time']
  const effects=['Weak seam may reach the customer','Scrap and lost yield','Wrong heat identity at customer','Drive shutdown and lost production','Mating part may fail to fit','Excess energy cost','Potential serious injury','Late dispatch']
- const row=[requirements[id],c.defect,effects[id],'','',s.proven?c.causes[0]:'','','',s.seen.includes(3)?c.escape:'','','',s.proven?c.fixes[0]+' · '+c.detect:'',[s.fields['CAPA-0-6'],s.fields['CAPA-0-7']].filter(Boolean).join(' · '),s.fixed?c.fixes[0]+' · Simulated pilot. Confirm completion date.':'']
- if(demo)Object.assign(row,{3:'8',6:'6',7:'Scheduled regulator service',8:'Setpoint check only',9:'7',12:'Maintenance and controls · Day 10',13:'Regulator rebuilt and force interlock tested · Day 10 (simulation)',14:'8',15:'3',16:'2'})
+ const row=[requirements[id],c.defect,effects[id],'','',s.proven?c.causes[0]:'','','',s.seen.includes(3)?c.escape:'','','',s.proven?c.fixes[0]+' · '+c.detect:'',s.fields['CAPA-0-6']||planTeam[id],s.fixed?c.fixes[0]+' · Simulated pilot.':'']
+ row[18]=pfDate(s.fields['CAPA-0-7'])||s.fields[planKey(0,2)]||''
+ if(!validPlanDate(row[18]))row[18]=''
+ if(demo)Object.assign(row,{3:'8',6:'6',7:'Scheduled regulator service',8:'Setpoint check only',9:'7',12:planTeam[0],18:planDate(10),13:'Regulator rebuilt and force interlock tested (simulation)',19:planDate(10),14:'8',15:'3',16:'2'})
  row.forEach((v,j)=>set('pf-0-'+j,v))
 }
 function pfValue(i,j){
@@ -661,27 +708,29 @@ function pfRemove(i){
  s.pfCount=count-1
  draw()
 }
-function pfSheet(print){
+function pfSheet(print,inline=false){
  pfSeed()
  const head=pfHeader.map((label,j)=>{
   const k='pfm-'+j,v=esc(s.fields[k])
   return '<label>'+label+(print?' · '+(v||'—'):'<input maxlength="180" data-store="fields" data-key="'+k+'" value="'+v+'">')+'</label>'
  }).join('')
- const body=Array.from({length:pfCount()},(_,i)=>'<tr>'+pfCols.map((label,j)=>{
+ const body=Array.from({length:pfCount()},(_,i)=>'<tr>'+pfOrder.map(j=>{
+  const label=pfCols[j]
   const v=pfValue(i,j),score=[3,6,9,14,15,16].includes(j),risk=j===10||j===17
-  const attrs=' data-store="fields" data-key="pf-'+i+'-'+j+'" aria-label="Row '+(i+1)+' '+(j>=13?'after action ':'')+label+'"'
+  const attrs=' data-store="fields" data-key="pf-'+i+'-'+j+'" aria-label="Row '+(i+1)+' '+(j>=13&&j!==18?'after action ':'')+label+'"'
   let cell=esc(v)||'—'
   if(!print){
    if(risk)cell='<output id="risk-'+i+'-'+j+'">'+cell+'</output>'
+   else if(j===18||j===19)cell='<input type="date"'+attrs+' value="'+esc(v)+'">'
    else if(score)cell='<select'+attrs+'><option value="">—</option>'+Array.from({length:10},(_,x)=>'<option '+(+v===x+1?'selected':'')+'>'+(x+1)+'</option>').join('')+'</select>'
    else cell='<textarea maxlength="1200" rows="5"'+attrs+'>'+esc(v)+'</textarea>'
    if(j===0)cell+=btn('Remove row','pfRemove('+i+')')
   }
-  return '<td data-label="'+(j>=13?'After action · ':'')+label+'" class="'+(risk?'pfRisk':score?'pfScore':'')+'">'+cell+'</td>'
+  return '<td data-label="'+(j>=13&&j!==18?'After action · ':'')+label+'" class="'+(risk?'pfRisk':score?'pfScore':'')+'">'+cell+'</td>'
  }).join('')+'</tr>').join('')
  return '<section class="pf"><h3>Process failure mode and effects analysis</h3><div class="pfHead">'+head+'</div><p>Use one row per failure cause. Rate severity, occurrence and detection from 1 to 10 using your approved criteria. Higher DET means harder to detect. RPN = SEV × OCC × DET. Reassess after verifying actions. Review high severity even with a low RPN.</p>'+(s.example?note('Example ratings are illustrative training assumptions.'):'')+
- '<div class="scroll"><table><colgroup>'+pfCols.map((_,j)=>'<col class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">').join('')+'</colgroup><thead><tr><th colspan="11">Current process risk</th><th colspan="2">Action plan</th><th colspan="5">Action results</th></tr><tr>'+pfCols.map((v,j)=>'<th class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
- (print?'':(pfCount()<100?btn('Add row','s.pfCount=pfCount()+1;draw()'):'')+tool('Control plan')+btn('Return to D7','backD7()'))+'</section>'
+ '<div class="scroll"><table><colgroup>'+pfOrder.map(j=>'<col class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">').join('')+'</colgroup><thead><tr><th colspan="11">Current process risk</th><th colspan="3">Action plan</th><th colspan="6">Action results</th></tr><tr>'+pfOrder.map(j=>'<th class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">'+pfCols[j]+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+ (print?'':(pfCount()<100?btn('Add row','s.pfCount=pfCount()+1;draw()'):'')+(inline?btn('Export PFMEA CSV',"csv('PFMEA')")+btn('Print PFMEA / PDF',"printDoc('PFMEA')"):tool('Control plan')+btn('Return to D7','backD7()')))+'</section>'
 }
 function backD7(){
  s.doc='8D';visit(7)
@@ -720,7 +769,7 @@ function fillReport(){
  put(n,6,1,result);put(n,6,2,s.fields['handover-2']);put(n,7,0,s.fields['Control plan-0-10']);put(n,7,2,s.fields['handover-1'])
  }
  if(n==='5W2H'){put(n,0,0,c.issue);put(n,0,2,'Last review period');put(n,0,6,gap)}
- if(n==='Is / Is Not'){put(n,0,0,c.is);put(n,0,1,c.isnt);put(n,3,0,Math.round(c.count*.83)+' / 500');put(n,3,1,(c.count-Math.round(c.count*.83))+' / 500')}
+ if(n==='Is / Is Not')comparisonRows().forEach((values,i)=>values.forEach((v,j)=>put(n,i,j,v)))
  if(n==='5 Whys')guideWhys()
  if(n==='CAPA'){put(n,0,0,gap);if(s.hold)put(n,0,1,c.contain);put(n,0,2,proof);put(n,0,4,action);put(n,0,11,goal);put(n,0,12,result)}
  if(n==='Control plan'){put(n,0,0,c.name);put(n,0,3,c.defect);if(s.fixed)put(n,0,10,c.detect)}
@@ -743,8 +792,8 @@ function documents(){
  '<details><summary>Evidence and trial history</summary>'+record()+'</details>'+btn('Return to investigation','jump(nextStep())')
 }
 function metadata(){return '<div class="fields">'+meta.map(k=>'<label>'+k+'<input maxlength="160" data-store="meta" data-key="'+k+'" value="'+esc(s.meta[k])+'"></label>').join('')+'</div>'}
-function printDoc(){
- let n=s.doc,wide=['PFMEA','A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
+function printDoc(n=s.doc){
+ let wide=['PFMEA','A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
  let el=document.createElement('div');el.id='paper'
  el.innerHTML='<style>@page{size:'+(wide?'A3 landscape':'A4 portrait')+';margin:12mm}</style><small>TRAINING DRAFT · '+c.id+' · '+(s.closed?'EXERCISE COMPLETE':'OPEN')+'</small><h1>'+n+' · '+c.name+'</h1><div class="record">'+meta.map(k=>'<b>'+k+'</b> '+esc(s.meta[k]||'—')).join(' &nbsp; | &nbsp; ')+'</div>'+(n==='6M fishbone'?fish():'')+worksheet(n,true)+(n==='8D'?'<div class="evidence">'+record()+'</div>':'')
  if(n==='A3')el.insertAdjacentHTML('beforeend','<section style="break-before:page"><h1>'+c.id+' · 4 · Cause analysis · 5 Whys</h1>'+worksheet('5 Whys',true)+'</section>')
@@ -758,7 +807,7 @@ function csv(n){
  if(n==='A3'||n==='5 Whys')rows.push(['Fishbone hypothesis',hypothesis(whyIndex())])
  if(n==='PFMEA'){
   pfSeed()
-  rows.push(...pfHeader.map((label,j)=>[label,s.fields['pfm-'+j]||'']),pfCols.map((v,j)=>(j>=13?'After action · ':'')+v),...Array.from({length:pfCount()},(_,i)=>pfCols.map((_,j)=>pfValue(i,j))))
+  rows.push(...pfHeader.map((label,j)=>[label,s.fields['pfm-'+j]||'']),pfOrder.map(j=>(j>=13&&j!==18?'After action · ':'')+pfCols[j]),...Array.from({length:pfCount()},(_,i)=>pfOrder.map(j=>pfValue(i,j))))
  }
  else if(Object.hasOwn(s.rows,n))rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
  else rows.push(['Section','Field','Entry'],...forms[n].flatMap(([title,...labels],i)=>n==='A3'&&i===5?[]:labels.map((v,j)=>[title,v,s.fields[sheetKey(n)+'-'+i+'-'+j]||''])))
@@ -783,6 +832,7 @@ $('work').oninput=e=>{
  let {store,key}=e.target.dataset
  if(!store)return
  s[store][key]=e.target.value
+ if(e.target.nextElementSibling?.matches('.oldDue'))e.target.nextElementSibling.remove()
  if(key.startsWith('pf-')){
   const i=key.split('-')[1]
   for(const j of [10,17])$('risk-'+i+'-'+j).textContent=pfValue(i,j)||'—'
@@ -844,7 +894,7 @@ function example(){
  s.rows.CAPA=2
  write('CAPA',1,['NL-101 · escape','Retain independent screening',c.escape,'Systemic prevention',c.detect,'High','Controls engineer','Day 10','Awaiting release','Day 10','20 simulated exceptions detected','Zero misses out of 20','Day 10 · passed','Sensor drift','Inspection lead · exercise','Pending'])
  write('Control plan',0,['20 · welding','Squeeze stand','CTQ-W2','Seam integrity','Actual squeeze force','Subject to engineering review','Approved recipe limits for each grade','Calibrated load cell','Every tube','Continuous plus restart verification','Force trace and release interlock','Shift supervisor','Hold production since last good trace. Escalate to quality and maintenance.','Authorized quality manager'])
- ;[['Rebuild the pressure regulator','Maintenance','Day 10','Completed in simulation'],['Verify the release interlock','Controls engineer','Day 10','Pilot passed'],['Review three verification windows','Quality engineer','Day 40','Target met']].forEach((r,i)=>r.forEach((v,j)=>s.fields[planKey(i,j)]=v))
+ ;[['Rebuild the pressure regulator',planTeam[0],planDate(10),'Completed in simulation'],['Verify the release interlock',planTeam[5],planDate(10),'Pilot passed'],['Review three verification windows',planTeam[8],planDate(40),'Target met']].forEach((r,i)=>r.forEach((v,j)=>s.fields[planKey(i,j)]=v))
  write('A3',7,['Quality reviews comparable stands on day 60. Maintain containment until customer disposition and formal authorization.'])
  write('6M fishbone',1,['Pressure regulator drift','E02 · measured pressure sag','Confirmed in virtual reversal trial'])
  write('6M fishbone',2,['Setpoint-only release','E04 · measured force omitted','Add independent force check'])

@@ -1,5 +1,5 @@
 const sections=[
- ['Structure and function',['Process item / system','Process step / operation','Work element / component','Function','Requirement and units','Scope boundary / interfaces','Operating state']],
+ ['Structure and function',['Process item / system','Process step / operation','Work element / component','Function and requirement (include units)','Scope boundary / interfaces','Operating state']],
  ['Failure chain',['Failure mode','Local effect','Next-level effect','End user / safety / regulatory effect','Special characteristic / classification','Cause / failure mechanism','Evidence / source']],
  ['Existing controls and risk',['Current prevention controls','Current detection controls','Severity','Occurrence','Detection','Rating rationale / data','Risk disposition']],
  ['Action plan',['Recommended prevention action','Recommended detection action','Interim containment / escalation','Responsible owner','Target date','Status','Action reference']],
@@ -18,7 +18,7 @@ function draft(){
  const i=idx('asset'),key='A'+(i+1)
  if(!files[key]){
  const meta={...empty(headerFields),'FMEA type':'Process FMEA','Page / total':'1 / 1','Original date':dateNow(),'Document number':'REL-PFMEA-'+String(i+1).padStart(2,'0'),Revision:'01','Revision date':dateNow(),Status:'Draft','Organization / site':'Northline Steel & Tube · simulated','Product / line':asset.name,'Scope and objective':'Review the functional failure of '+asset.name+' and define controls for the next operating year.','Operating assumptions / mission':'8,760 calendar hours. Replacement restores the component to new condition.','Applicable standard and edition':'IEC 60812:2018 · general reference, verification pending','Rating criteria / revision':'Training scale v1 · confirm against site procedure','Change history / reason':'01 · Initial simulation exercise'}
- const row={...empty(fields),ID:'F001','Process item / system':'Tube manufacturing','Process step / operation':asset.name,'Work element / component':asset.mode.split(' ')[0],'Function':'Maintain required performance during scheduled operation','Requirement and units':'Enter the approved process specification','Operating state':'Production','Failure mode':asset.mode,'Local effect':asset.effect,'Cause / failure mechanism':asset.cause,'Current prevention controls':asset.prevent,'Current detection controls':asset.detect,'Evidence / source':'Illustrative scenario only',Status:'Open'}
+ const row={...empty(fields),ID:'F001','Process item / system':'Tube manufacturing','Process step / operation':asset.name,'Work element / component':asset.mode.split(' ')[0],'Function and requirement (include units)':'','Operating state':'Production','Failure mode':asset.mode,'Local effect':asset.effect,'Cause / failure mechanism':asset.cause,'Current prevention controls':asset.prevent,'Current detection controls':asset.detect,'Evidence / source':'Illustrative scenario only',Status:'Open'}
  files[key]={meta,rows:[row],sequence:1,selected:0}
  }
  return files[key]
@@ -31,8 +31,15 @@ function validateFiles(data){
  const clean={}
  for(const [k,v] of Object.entries(data)){
  check(/^A[1-8]$/.test(k)&&v.rows.length>0&&v.rows.length<=500,'Invalid asset or row count.')
- const read=(o,keys)=>Object.fromEntries(keys.map(key=>{check(typeof o[key]==='string'&&o[key].length<20000,'Invalid field.');return [key,o[key]]}))
- const rows=v.rows.map(t=>read(t,['ID',...fields]))
+ const read=(o,keys)=>Object.fromEntries(keys.map(key=>{check(typeof o[key]==='string'&&o[key].length<(key==='Function and requirement (include units)'?40000:20000),'Invalid field.');return [key,o[key]]}))
+ const rows=v.rows.map(t=>{
+ const combined='Function and requirement (include units)'
+ if(!Object.hasOwn(t,combined)){
+  check(typeof t.Function==='string'&&typeof t['Requirement and units']==='string','Invalid function or requirement.')
+  t={...t,[combined]:[t.Function,t['Requirement and units']].filter(Boolean).join('\n')}
+ }
+ return read(t,['ID',...fields])
+ })
  check(rows.every(r=>/^F\d+$/.test(r.ID))&&new Set(rows.map(r=>r.ID)).size===rows.length,'Row IDs must be unique.')
  clean[k]={meta:read({...empty(extraPF),...v.meta},headerFields),rows,selected:0,sequence:Math.max(...rows.map(r=>+r.ID.slice(1)))}
  }
@@ -45,11 +52,12 @@ function entry(key,v,scope){
  if(ratings.includes(key))field='<select'+attrs+'>'+['',1,2,3,4,5,6,7,8,9,10].map(n=>'<option '+(String(n)===v?'selected':'')+'>'+n+'</option>').join('')+'</select>'
  else if(key==='Status')field='<select'+attrs+'>'+(scope==='meta'?['Draft','In review','Reviewed','Superseded']:['Open','Assigned','In progress','Implemented','Verified','Closed','Superseded']).map(x=>'<option '+(x===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'
  else if(dates.includes(key))field='<input type="date"'+attrs+' value="'+esc(v)+'">'
+ else if(key==='Function and requirement (include units)')field='<textarea rows="5" maxlength="39999" placeholder="State the task, limit and units"'+attrs+'>'+esc(v)+'</textarea>'
  else field='<textarea maxlength="8000"'+attrs+'>'+esc(v)+'</textarea>'
  return '<label>'+key+field+'</label>'
 }
 const pfCols=['Process step / function and requirements','Potential failure mode','Potential effects of failure','SEV','Classification','Potential causes','OCC','Current prevention controls','Current detection controls','DET','RPN','Recommended actions','Responsible owner','Target date','Action taken','Completion date','SEV','OCC','DET','RPN']
-const pfGroups=[[1,3,4],[7],[8,9,10],[16],[11],[12],[17],[14],[15],[18],[],[21,22],[24],[25],[28],[29],[34],[35],[36],[]]
+const pfGroups=[[1,3],[6],[7,8,9],[15],[10],[11],[16],[13],[14],[17],[],[20,21],[23],[24],[27],[28],[33],[34],[35],[]]
 const pfMeta=['FMEA type','Item / process','Model year / product family','Process responsibility','Key date','Core team','FMEA number','Page / total','Prepared by','Original date','Revision date']
 const pfKeys=['FMEA type','Product / line','Model year / product family','Responsible engineer','Key date','Cross-functional team','Document number','Page / total','Prepared by','Original date','Revision date']
 function pfMatrix(d,print=false){
