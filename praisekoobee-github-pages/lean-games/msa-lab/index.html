@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measurement System Analysis Lab | Praise Koobee</title>
+<meta name="description" content="Investigate a tube mill measurement system with crossed Gage R&amp;R, bias, linearity, stability and attribute agreement studies.">
+<link rel="canonical" href="https://praisekoobee.com/lean-games/msa-lab/">
+<link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head><body>
+<header><div><a href="/lean-games/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; LEAN GAMES</a><h1>Measurement System Analysis Lab</h1><p>Northline Steel &amp; Tube &nbsp; · &nbsp; Quality engineering &nbsp; / &nbsp; Station 10</p></div></header>
+<main>
+<nav aria-label="Study"></nav>
+<div class="grid">
+<section class="stage"><div class="row"><small id="mode">Inspection crew</small><select id="camera" aria-label="Camera"><option value="inspection">Inspection gauge</option><option value="lab">Test lab</option><option value="plant">Full facility</option></select><button id="expand">Expand</button></div>
+<div id="floor"></div><div class="row read"><span id="part"></span><strong id="display">READY</strong></div></section>
+<section class="card" id="desk"><small id="label"></small><h2 id="title"></h2><p id="task"></p>
+<div id="setup"></div><progress value="0" max="1"></progress><div id="count"></div>
+<div class="row buttons"><button id="auto" class="primary">Run study</button><button id="one">Measure one</button><button id="reset">Reset</button></div>
+<div id="coach" role="status"></div></section></div>
+<section id="tools" class="card" hidden></section><section class="card" id="results"><div class="row"><h2 id="heading">Measurement record</h2><button id="csv">Export CSV ↓</button></div>
+<div id="report"></div><div id="decision"></div>
+<details id="book"><summary>Run sheet</summary><div id="sheet"></div></details></section>
+<footer>Simulated training data · <a href="/lean-games/spc-lab/">SPC Lab</a> · <a href="/lean-games/doe-lab/">DOE Lab</a> · <a href="/lean-games/">All simulations</a></footer>
+</main><script type="module" src="lab.js"></script></body></html>
