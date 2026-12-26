@@ -43,3 +43,8 @@
 .failureBar i{display:block;height:13px;background:#ad4d1d}
 .reliability{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
 #work select[data-day]{width:195px;min-height:34px}
+.drill{--sku:#b43227}
+#incident{background:#fff5ed;color:#392b27;border-left:6px solid #c4391a;border-radius:5px;padding:18px;margin:12px 0}
+#incident b,#incident h2{color:#96240d}
+#incident button{display:block;margin:10px 0;width:100%;text-align:left;white-space:normal}
+#incident [role=alert]{font-weight:bold;color:#a73012}

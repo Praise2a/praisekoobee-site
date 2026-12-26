@@ -1,3 +1,4 @@
+import {scenario,drills} from './safety.js'
 // Training assumptions. Tons are continuous and each order ships when complete.
 export const machines=['Forming rolls','HF welder','Cutoff saw']
 export const stations=['forming','welder','saw']
@@ -87,7 +88,12 @@ export function next(s,plan,forecast=false){
  const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
  row.risk=risk;row.critical=critical
  if(!forecast&&Math.random()<risk)service(critical,true)
- let available=row.hours-row.pm-row.repair
+ row.drill=scenario(d,plan.drill)
+ row.safety=drills[row.drill]?.[10]||0
+ row.stage=0;row.misses=0
+ row.stopAt=row.pm+row.repair+2
+ if(row.safety)row.events.push(drills[row.drill][0]+" drill · "+row.safety+" h hold")
+ let available=row.hours-row.pm-row.repair-row.safety
  const defect=Math.max(.005,.012+Math.max(0,t.wear[1]-40)*.00065+(plan.pace===2?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  for(const order of queue(t)){
