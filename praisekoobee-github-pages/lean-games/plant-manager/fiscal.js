@@ -18,7 +18,9 @@ export function boundary(g){
  return Math.min(g.limit,({shift:i+1,day:i-i%2+2,week:i-i%2+14,month:(month-date(g,0))/43200000,year:g.limit})[g.span])
 }
 export function prepare(g,random=Math.random){
- const s=g.mill,wear=Math.max(...s.wear)
+ const s={...g.mill,tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({
+  created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null
+ }))},wear=Math.max(...s.wear)
  const plan={extra:0,quality:g.quality,pace:g.pace,project:(g.project||0)-1,tech:0,slots:2,delivery:s.stock<250?240:0,drill:-1,buy:s.kits<2,service:wear>=70?s.wear.indexOf(wear):-1}
  const after=next(s,plan,true)
  if(g.failureRoll==null)g.failureRoll=random()
@@ -26,12 +28,41 @@ export function prepare(g,random=Math.random){
 }
 export function closeShift(g,after,random=Math.random){
  const r=after.log.pop()
- g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment})
+ delete after.tasks
+ g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost})
  g.index++;g.project=0
  if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
  if(g.index<g.limit)drawEvent(after,random())
  g.mill=after
  for(const k of ['failureRoll','stage','retry','choice','ack','elapsed'])delete g[k]
+}
+const duties=['Recover missed tonnage','Inspect equipment wear','Review seam rejects','Verify corrective actions','Confirm loading slots','Review cash variance','Arrange relief crew']
+const leads=['Luis · Production','Alex · Maintenance','Sam · Quality','Ada · Safety','Priya · Logistics','Maya · Finance','Jo · HR']
+const shiftName=(g,i)=>stamp(g,i)+(i%2?' night':' day')
+function handoff(g,r,locked){
+ const tasks=g.actions||[],open=tasks.filter(t=>t.closed==null)
+ const last=g.rows.at(-1)
+ const reports=r?[
+  last?last.tons.toFixed(1)+' prime t last shift':r.good.toFixed(1)+' prime t forecast',
+  machines[r.critical]+' · '+Math.round(r.risk*100)+'% failure risk',
+  (100*r.defect).toFixed(2)+'% rejects forecast',
+  r.safety?r.safety+' h safety drill':'No drill scheduled',
+  r.waiting+' orders waiting after dispatch',
+  money(r.net)+' forecast cash flow',
+  r.incident===4?(g.mill.eventResponse?'Relief crew booked':'Slitter crew absent'):'Regular crew scheduled'
+ ]:[]
+ const options=items=>items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')
+ const due=open.filter(t=>t.due<=g.index).length
+ const spent=g.rows.reduce((a,b)=>a+(b.actionSpend||0)+(b.escalationCost||0),0)
+ return '<details class="fyBrief" '+(!locked||due?'open':'')+'><summary>Shift handover · '+open.length+' open · '+due+' due or overdue · '+money(spent)+' spent</summary>'+
+ (r?'<div class="roundtable">'+reports.map((text,i)=>'<div><b>'+leads[i]+'</b><p>'+text+'</p></div>').join('')+'</div>':'')+
+ (r&&!locked?'<div class="row"><label>Action <select id="duty">'+options(duties)+'</select></label><label>Owner <select id="owner">'+options(leads)+'</select></label>'+
+ '<label>Due date <input required id="dueDate" type="date" min="'+stamp(g)+'" value="'+stamp(g,Math.min(g.index+1,g.limit-1))+'" max="'+stamp(g,g.limit-1)+'"></label>'+
+ '<label>Shift <select id="dueShift"><option value="0">Day</option><option value="1" '+(!(g.index%2)||g.index===g.limit-1?'selected':'')+'>Night</option></select></label>'+
+ '<label>Budget ($) <input required type="number" min="0" step="1" value="0" id="fyBudget"></label><button id="assignFY">Assign</button></div>'+
+ '<p>Complete before starting a shift to charge its budget. Each overdue action costs $250 per shift until closed. Actions do not release safety holds or perform repairs.</p>':'')+
+ tasks.map((t,i)=>t.closed!=null?'':'<p class="'+(t.due<g.index?'alert':'note')+'">'+duties[t.duty]+' · '+leads[t.owner]+' · '+money(t.budget)+' · '+(t.due<g.index?'Overdue':'Due')+' '+shiftName(g,t.due)+(locked?'':' <button data-finish="'+i+'">Complete</button>')+'</p>').join('')+
+ (tasks.length>open.length?'<details><summary>Completed actions</summary>'+tasks.filter(t=>t.closed!=null).reverse().map(t=>'<p>'+shiftName(g,t.closed)+' · '+duties[t.duty]+' · '+leads[t.owner]+' · '+money(t.budget)+'</p>').join('')+'</details>':'')+'</details>'
 }
 export function playYear(site,name){
  const key='erw.fiscal.v1.'+site
@@ -70,14 +101,14 @@ export function playYear(site,name){
   const done=g.index>=g.limit,prev=g.rows.at(-1)
   box.innerHTML='<div class="row"><h2>'+name+' · '+(done?'Year closed':g.index%2?'Night shift':'Day shift')+'</h2>'+button('exit','Save and close')+'</div>'+
   '<div id="fyPanel"></div>'+report()+(prev?'<p>Last shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export year CSV'):'')+' '+button('restart','New year')
-  if(done)return
+  if(done){find("fyPanel").innerHTML=handoff(g,null,true);return}
   after=prepare(g)
   const r=after.log[0],e=events[g.mill.event]
   const decision=g.mill.event&&!g.choice
   const safety=r.safety&&(g.stage||0)<3
   const fault=r.failures&&!g.ack
   const hold=decision||safety||fault
-  if(hold)running=false
+  if(hold||(g.actions||[]).some(t=>t.closed==null&&t.due===g.index)&&!g.elapsed&&g.reviewed!==g.index)running=false
   find('fyPanel').innerHTML='<h3 id="fyClock"></h3><p>'+e[0]+' · '+e[1]+'</p>'+
   (decision?'<div class="alert">'+button('normal','Standard response')+' '+button('cover',e[2])+'</div>':
    safety?'<div class="alert">'+panel({...r,day:Math.floor(g.index/2)+1,stage:[0,1,3][g.stage||0],retry:g.retry})+'</div>':
@@ -89,6 +120,7 @@ export function playYear(site,name){
   (running?button('pause','Pause'):hold?'':button('go',g.target>g.index?'Resume':'Run'))+'</div>'+
   '<p>Runs pause for events, failures and safety drills. Night shifts count toward their start date. Each 30-shift cycle renews demand. Automatic service starts at 70% wear. Supplies and kits replenish automatically. This separate year saves in this browser.</p>'
   find('fyspan').disabled=running
+  find('fyPanel').insertAdjacentHTML('beforeend',handoff(g,r,running||!!g.elapsed))
   clock()
   save()
  }
@@ -96,6 +128,8 @@ export function playYear(site,name){
   e.stopPropagation()
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
+  if(id==='duty')find('owner').value=value
+  if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
   if(id==='span'){g.span=value;g.target=boundary(g)}
   if(id==='speed'||id==='pace'||id==='project')g[id]=Number(value)
   if(id==='quality')g.quality=checked
@@ -115,20 +149,30 @@ export function playYear(site,name){
    g=season(find('startMonth').value)
   }
   if(b.id==='download'){
-   const keys=Object.keys(g.rows[0])
-   const csv=[keys,...g.rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+   const keys=[...new Set(g.rows.flatMap(Object.keys))]
+   const csv=[keys,...g.rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(',')).join('\r\n')
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
    a.download='mill-'+g.start+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
    return
   }
+  if(b.id==='assignFY'){
+   const input=find('dueDate'),shift=find('dueShift')
+   shift.setCustomValidity('')
+   if(!input.reportValidity()||!find('fyBudget').reportValidity())return
+   const due=(input.valueAsNumber-date(g,0))/43200000+Number(shift.value)
+   if(due<g.index){shift.setCustomValidity('Choose this shift or a later one.');shift.reportValidity();return}
+   g.actions??=[]
+   g.actions.push({duty:+find('duty').value,owner:+find('owner').value,budget:+find('fyBudget').value,due})
+  }
+  if(b.dataset.finish!=null)g.actions[b.dataset.finish].closed=g.index
   if(b.id==='normal'||b.id==='cover'){g.choice=true;g.mill.eventResponse=b.id==='cover'}
   if(b.dataset.response!=null){
    g.retry=b.dataset.response!=='0'
    if(!g.retry)g.stage=(g.stage||0)+1
   }
   if(b.id==='fyAck')g.ack=true
-  if(b.id==='go'){if(!(g.target>g.index))g.target=boundary(g);running=true;tick=performance.now()}
+  if(b.id==='go'){g.reviewed=g.index;if(!(g.target>g.index))g.target=boundary(g);running=true;tick=performance.now()}
   if(b.id==='pause')running=false
   render()
  }
