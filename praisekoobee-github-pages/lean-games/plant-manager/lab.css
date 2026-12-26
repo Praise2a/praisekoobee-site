@@ -110,3 +110,7 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 .fySteps>:nth-child(4n+1){text-align:left}
 .fyTrack,.fyTicks{display:flex;background:#e0eaf0;height:12px}
 .fyTicks{background:none;justify-content:space-between;color:#496478;font-size:11px}
+.fyMix{padding:12px 0}
+.fyMix tbody th{font-weight:500}
+.fyMix tfoot{background:#e4f4f1;font-weight:bold}
+.fyMix table{font-size:12px;font-variant-numeric:tabular-nums}

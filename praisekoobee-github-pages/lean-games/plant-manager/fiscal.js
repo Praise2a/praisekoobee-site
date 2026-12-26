@@ -31,7 +31,15 @@ export function closeShift(g,after,random=Math.random){
  delete after.tasks
  // All lots share a pace. Gross / (pace × run hours) weights ideal rates by time.
  const mixTPH=r.run>0?r.gross/(r.run*r.pace):pipe[after.last].rate
- g.rows.push({mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:12*mixTPH,date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
+ const products={}
+ for(const [id,p] of pipe.entries()){
+  const lots=r.lots.filter(l=>after.orders.find(o=>o.id===l.id).sku===id)
+  const hours=lots.reduce((sum,l)=>sum+l.hours,0)
+  products[p.name+' run h']=hours
+  products[p.name+' gross t']=hours*p.rate*r.pace
+  products[p.name+' prime t']=lots.reduce((sum,l)=>sum+l.good,0)
+ }
+ g.rows.push({...products,mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:12*mixTPH,date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
   ...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]]))})
  g.index++;g.project=0
  if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
@@ -214,11 +222,13 @@ function review(rows,month,selected,scope='Month',unit='Hours'){
  const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
  const fmt=v=>v.toFixed(2)
  const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift]]
+ const subset=groups[['Day','Night','Month','Selected shift'].indexOf(scope)]
+ const period=scope==='Selected shift'?label(shift):month+' · '+scope
  const row=(title,read)=>'<tr><td>'+title+'</td>'+groups.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- lossChart(groups,scope,options,month,label(shift),unit)+waterfall(groups[['Day','Night','Month','Selected shift'].indexOf(scope)],scope==='Selected shift'?label(shift):month+' · '+scope)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ lossChart(groups,scope,options,month,label(shift),unit)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
@@ -319,4 +329,30 @@ function waterfall(rows,title){
  return '<section class="fyBridge"><h3>Capacity waterfall · '+title+'</h3>'+
  (eligible.length<rows.length?'<p>Both charts cover '+eligible.length+' of '+rows.length+' shifts. Earlier shifts lack pipe mix records.</p>':'')+
  (eligible.length?'<div class="scroll">'+bars(1,'h','#16659b')+bars(2,'t','#007870')+'</div><p>Gold shows the loss at each step. The final two stages use ideal-rate equivalent hours. Tons move from estimated capacity at the shift mix to gross pipe and then prime pipe.</p>':'')+'</section>'
+}
+
+export function productSummary(rows){
+ const recorded=rows.filter(r=>r[pipe[0].name+' run h']!=null)
+ const planned=12*recorded.length
+ const products=pipe.map(({name,rate})=>{
+  const sum=key=>recorded.reduce((v,r)=>v+r[name+' '+key],0)
+  const hours=sum('run h'),gross=sum('gross t'),good=sum('prime t')
+  return {name,rate,hours,gross,good,speed:Math.max(0,hours*rate-gross),reject:Math.max(0,gross-good),earned:good/rate,points:planned?100*good/rate/planned:0}
+ })
+ return {products,planned}
+}
+function mixReport(rows,period){
+ if(!rows.length)return ''
+ const {products,planned}=productSummary(rows)
+ const head='<section class="fyMix"><h3>Pipe mix · '+period+'</h3>'
+ if(!planned)return head+'<p>Complete a new shift to start recording output by pipe size.</p></section>'
+ const fields=['hours','gross','speed','reject','good','earned','points']
+ const total=Object.fromEntries(fields.map(k=>[k,products.reduce((s,p)=>s+p[k],0)]))
+ const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ const row=p=>'<tr><th scope="row">'+p.name+'</th><td>'+(p.rate||'—')+'</td>'+fields.map(k=>'<td>'+fmt(p[k])+'</td>').join('')+'</tr>'
+ return head+'<p><b>'+fmt(total.points)+'% line OEE</b> · '+fmt(total.earned)+' productive hours ÷ '+planned+' scheduled hours</p>'+
+ (planned<rows.length*12?'<p>Excluded '+(rows.length-planned/12)+' earlier shifts without product records.</p>':'')+
+ '<div class="scroll"><table><thead><tr><th>Pipe</th><th>Ideal t/h</th><th>Run h</th><th>Gross t</th><th>Speed loss t</th><th>Reject t</th><th>Prime t</th><th>Good h</th><th>OEE pp</th></tr></thead><tbody>'+
+ products.map(row).join('')+'</tbody><tfoot>'+row({...total,name:'Line'})+'</tfoot></table></div>'+
+ '<p>Good hours equal prime tons divided by each pipe’s ideal rate. The OEE column shows each product’s contribution in percentage points. All products share the full shift denominator, including stopped time. Speed loss covers running time only.</p></section>'
 }
