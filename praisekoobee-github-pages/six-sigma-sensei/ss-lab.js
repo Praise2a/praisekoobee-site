@@ -69,6 +69,7 @@
       var n = $$('tbody tr', box).length + 1, tr = document.createElement('tbody');
       tr.innerHTML = tpl.innerHTML.replace(/\{n\}/g, String(n)); tr = tr.firstElementChild; tr.className += ' ssx-extra'; body.appendChild(tr); return tr;
     }
+    $$('[data-migrate]').forEach(function (box) { try { var mp = JSON.parse(box.getAttribute('data-migrate')), ch = false; Object.keys(mp).forEach(function (o) { if (st.f[o] && !st.f[mp[o]]) { st.f[mp[o]] = st.f[o]; ch = true; } }); if (ch) save(); } catch (e) {} });
     $$('[data-xf]').forEach(function (box) { var n = parseInt(st.f['_xfrows_' + box.getAttribute('data-xf')] || '0', 10); for (var i = 0; i < n; i++) xfNewRow(box); });
 
     /* saved fields */
@@ -82,6 +83,9 @@
 
     /* example or my entries: the example is never saved; my entries live in st.f as usual */
     function grow(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+    function fitTables() { $$('.ssx-scroll').forEach(function (sc) { var t = $('.ssx-t', sc); if (!t || !sc.offsetParent) return; t.style.zoom = ''; var need = 1332, have = sc.clientWidth; var z = Math.max(0.72, Math.min(1, (have - 2) / need)); t.style.zoom = z < 1 ? z : ''; }); }
+    window.xfFit = fitTables; window.addEventListener('resize', fitTables); setTimeout(fitTables, 50); setTimeout(fitTables, 400);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(fitTables); $$('.ssx-scroll').forEach(function (sc) { ro.observe(sc); }); }
     window.xfGrow = function () { $$('[data-xf] textarea').forEach(grow); };
     document.addEventListener('input', function (e) { if (e.target && e.target.tagName === 'TEXTAREA' && e.target.closest && e.target.closest('[data-xf]')) grow(e.target); });
     function bindOne(f) { var k = f.getAttribute('data-field'), v = st.f[k]; if (v !== undefined) f.value = v; f.addEventListener('input', function () { st.f[k] = f.value; save(); }); }

@@ -510,12 +510,12 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ssx-pf textarea{min-height:46px;resize:vertical;line-height:1.3}
 .ssx-key{padding:0 16px 8px;font-size:.78rem;color:#444!important}
 .ssx-scroll{overflow-x:auto;max-width:100%;border-top:1px solid #C9C5BC}
-.ssx-t{border-collapse:separate;border-spacing:0;min-width:1680px;width:100%;table-layout:fixed;margin:0!important}
+.ssx-t{border-collapse:separate;border-spacing:0;min-width:1332px;width:100%;table-layout:fixed;margin:0!important}
 .ssx-t th,.ssx-t td{border-right:1px solid #D4D4D4;border-bottom:1px solid #D4D4D4;padding:3px;vertical-align:top;background:#fff;color:#051C2C}
 .ssx-t thead th{position:static;text-align:center;font-size:.76rem;font-weight:700;padding:5px 3px;vertical-align:middle;line-height:1.2;color:#051C2C}
 .ssx-t .g1{background:#051C2C;color:#fff!important;font-size:.82rem}.ssx-t .g2{background:#1F63C6;color:#fff!important;font-size:.82rem}.ssx-t .g3{background:#1E7B4A;color:#fff!important;font-size:.82rem}
 .ssx-t .h1{background:#DCE6F2}.ssx-t .h2{background:#D5E4F8}.ssx-t .h3{background:#D6EBDD}.ssx-t .hc{background:#EEE3C6}
-.ssx-t .st1,.ssx-t .st2{position:sticky;z-index:2}.ssx-t .st1{left:0;width:32px;text-align:center}.ssx-t .st2{left:32px;width:120px;box-shadow:2px 0 0 #B9B5AB}
+.ssx-t .st1,.ssx-t .st2{position:sticky;z-index:2}.ssx-t .st1{left:0;width:28px;text-align:center}.ssx-t .st2{left:28px;width:90px;box-shadow:2px 0 0 #B9B5AB}
 .ssx-t thead .st1,.ssx-t thead .st2{z-index:3}
 .ssx-t .n{width:48px}.ssx-t .nr{text-align:center;padding:3px 1px}
 .ssx-rate{text-align:center;padding:4px 0!important}.ssx-rate[aria-invalid]{outline:2px solid #D4202A}
@@ -523,7 +523,7 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ssx-c.ssx-g,.ssx-p.ssx-g{background:#BFE3C6!important}.ssx-c.ssx-y,.ssx-p.ssx-y{background:#FFE69A!important}.ssx-c.ssx-r,.ssx-p.ssx-r{background:#F2A9A6!important}
 .ssx-msg{min-height:1.2em;padding:4px 16px;color:#B3261E!important;font-size:.8rem}
 .ssx-foot{padding:6px 16px 12px;font-size:.78rem;color:#444!important}
-.ssx-static .ssx-t{min-width:1680px}
+.ssx-static .ssx-t{min-width:1332px}
 @media (max-width:760px){.ssx-hd{grid-template-columns:1fr}}
 @media print{
   body.ssx-printing *{visibility:hidden!important}
@@ -539,7 +539,11 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ssx-t thead th{text-transform:none!important;letter-spacing:0!important;color:#051C2C!important;font-family:inherit!important;font-size:.76rem!important;font-weight:700!important}
 .ssx-t thead th.g1,.ssx-t thead th.g2,.ssx-t thead th.g3{color:#fff!important;font-size:.84rem!important;text-transform:uppercase!important;letter-spacing:.06em!important}
 .ssx-t td,.ssx-t th{font-size:.82rem}.ssx-t tbody th{background:#fff!important;color:#051C2C!important;text-transform:none!important;letter-spacing:0!important}
-.ssx-t{min-width:1584px}.ssx-static .ssx-t{min-width:1584px}
+.ssx-t{min-width:1332px}.ssx-static .ssx-t{min-width:1332px}
 
 .ssx textarea{overflow:hidden}
 .ssx-t td.nr,.ssx-t th.nr,.ssx-c,.ssx-p{text-align:center!important}
+
+.ssx-t textarea,.ssx-t input[type=text]{font-size:.8rem;padding:3px 4px}
+
+.ssx-t thead th{overflow-wrap:normal;word-break:normal}
