@@ -13,23 +13,58 @@ const signed=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,2):'—'
 const metrics=['OEE','OOE','TEEP','Utilization']
 const basis=['Planned production','Operations','Calendar','Planned ÷ calendar']
 const colors=['#036b61','#165b92','#924a14','#485687']
-function week(input){
+// Redistribute each weekly stop budget without exceeding any day's remaining hours.
+function distribute(total,capacity){
+ const shares=capacity.map(()=>0)
+ let remaining=total
+ for(let pass=0;pass<capacity.length&&remaining>1e-10;pass++){
+  const weights=capacity.map((c,i)=>c>shares[i]?0.15+Math.random()**2:0)
+  const sum=weights.reduce((a,b)=>a+b,0)
+  if(!sum)break
+  const amount=remaining
+  weights.forEach((w,i)=>{
+   const add=Math.min(capacity[i]-shares[i],amount*w/sum)
+   shares[i]+=add
+   remaining-=add
+  })
+ }
+ return shares
+}
+function week(input,simulate=false){
  const [days,hours,planned,unplanned,ideal,speed,reject,start,setup,minor]=input
  const ops=days*hours
  if(planned>=ops||planned+unplanned+setup+minor>ops)throw Error('Leave positive planned production time and keep total stops within scheduled hours.')
  const run=ops-planned-unplanned-setup
- const count=Math.floor((run-minor)*ideal*speed/100+1e-8)
+ const forecast=Math.floor((run-minor)*ideal*speed/100+1e-8)
+ if(start>Math.floor(forecast/days)&&run>minor)throw Error('Start-up scrap exceeds planned daily production.')
+ const capacity=Array(days).fill((ops-planned)/days)
+ function allocate(total){
+  const amounts=simulate?distribute(total,capacity):capacity.map(()=>total/days)
+  amounts.forEach((v,i)=>capacity[i]=Math.max(0,capacity[i]-v))
+  return amounts
+ }
+ const rolls=allocate(setup),faults=allocate(unplanned),short=allocate(minor)
+ const events=[]
+ function vary(target,spread){
+  return simulate?target+(2*Math.random()-1)*Math.min(target,100-target,spread):target
+ }
  const daily=names.map((name,i)=>{
-  if(i>=days)return [name,0,0,0,0,0,0,0]
-  const made=Math.floor(count*(i+1)/days)-Math.floor(count*i/days)
-  if(start>made&&run>minor)throw Error('Start-up scrap exceeds daily production.')
-  const scrap=Math.min(made,start)
-  const rejected=Math.floor((made-scrap)*reject/100+1e-8)
-  return [name,hours,planned/days,(unplanned+setup)/days,run/days,made,scrap+rejected,made-scrap-rejected]
+  if(i>=days){
+   events.push({unplanned:0,setup:0,minor:0,startup:0,speed:0})
+   return [name,0,0,0,0,0,0,0]
+  }
+  const lost=faults[i]+rolls[i],active=Math.max(0,hours-planned/days-lost)
+  const rate=vary(speed,6),rejectRate=vary(reject,reject*.55)
+  const made=simulate?Math.floor(capacity[i]*ideal*rate/100+1e-8):Math.floor(forecast*(i+1)/days)-Math.floor(forecast*i/days)
+  const scrap=Math.min(made,simulate?Math.round(start*(.4+1.2*Math.random())):start)
+  const rejected=Math.floor((made-scrap)*rejectRate/100+1e-8)
+  events.push({unplanned:faults[i],setup:rolls[i],minor:short[i],startup:scrap,speed:capacity[i]>1e-8?rate:0})
+  return [name,hours,planned/days,lost,active,made,scrap+rejected,made-scrap-rejected]
  })
  const totals=daily.reduce((a,row)=>a.map((x,j)=>x+row[j+1]),Array(7).fill(0))
+ const count=totals[4]
  const m=JD.calc.bridge({cal:168,closure:168-ops,planned,unplanned:unplanned+setup,ideal,cast:count,crop:totals[5],down:0})
- return {...m,Utilization:m.ppt/1.68,input,daily,totals,ideal,count,planned,unplanned,speed,setup,minor,startup:run>minor?days*start:0}
+ return {...m,Utilization:m.ppt/1.68,input,daily,events,totals,ideal,count,planned,unplanned,speed,setup,minor,startup:events.reduce((n,e)=>n+e.startup,0)}
 }
 let baseline=week(sets[0]),model,timer,day=-1,completed=0,phase="Preview"
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id)){$('camera').value=id;plant.focus(id)}})
@@ -163,11 +198,11 @@ function periodOptions(){
 function windowReport(plan,first,end){
  const daily=plan.daily.slice(first,end).map((row,i)=>[stamp(first+i),...row.slice(1)])
  const totals=daily.reduce((a,row)=>a.map((x,j)=>x+row[j+1]),Array(7).fill(0))
- const fraction=daily.filter(r=>r[1]>0).length/plan.input[0]
+ const events=plan.events.slice(first,end)
  const cal=daily.length*24
  const data=JD.calc.bridge({cal,closure:cal-totals[0],planned:totals[1],unplanned:totals[2],ideal:plan.ideal,cast:totals[4],crop:totals[5],down:0})
  const result={...plan,...data,first,daily,totals,planned:totals[1],Utilization:data.util,count:totals[4]}
- for(const key of ['unplanned','setup','minor','startup'])result[key]=plan[key]*fraction
+ for(const key of ['unplanned','setup','minor','startup'])result[key]=events.reduce((n,e)=>n+e[key],0)
  return result
 }
 function view(){
@@ -178,6 +213,20 @@ function periodLabel(){
  if(period.value!=='all')return 'Daily report · '+stamp(+period.value)
  return ({Preview:'Weekly forecast',Running:'Run to date',Stopped:'Partial run summary',Complete:'Weekly summary'})[phase]+' · '+stamp(0)+(completed===1?'':' – '+stamp((completed||7)-1))
 }
+const factorHead=['Date','Availability','Performance','Quality','OEE']
+const eventHead=['Date','Weld faults h','Setup h','Minor stops h','Speed','Start-up scrap','Running rejects']
+function factors(m){
+ return m.daily.map((r,i)=>{
+  const d=windowReport(model,m.first+i,m.first+i+1)
+  return [r[0],...['A','P','Q','OEE'].map(k=>pct(d[k]))]
+ })
+}
+function eventLog(m){
+ return m.daily.map((r,i)=>{
+  const e=m.events[m.first+i]
+  return [r[0],fmt(e.unplanned,2),fmt(e.setup,2),fmt(e.minor,2),e.speed?pct(e.speed):'—',e.startup,r[6]-e.startup]
+ })
+}
 const kpiHead=['Date','Good','Prime t','OEE','OOE','TEEP','Utilization']
 function historyRows(m){
  return m.daily.map((r,i)=>{
@@ -186,7 +235,7 @@ function historyRows(m){
  })
 }
 function lock(on){
- for(const c of [...controls,startDate,$('chooseDate'),$('scenario'),$('reset'),$('study'),$('save')])c.disabled=on
+ for(const c of [...controls,$('variation'),startDate,$('chooseDate'),$('scenario'),$('reset'),$('study'),$('save')])c.disabled=on
 }
 period.onchange=render
 $('forecast').onclick=refresh
@@ -200,17 +249,18 @@ function render(){
  $('export').disabled=!weight.validity.valid
  $('single').querySelector('.wordGuide').disabled=false
  $('mix').closest('section').hidden=phase!=='Preview'
- $('history').innerHTML='<h3>Daily KPI history</h3>'+table(kpiHead,historyRows(m))
+ $('history').innerHTML='<h3>Daily KPI history</h3>'+table(kpiHead,historyRows(m))+'<h3>Daily delay and quality log</h3>'+table(eventHead,eventLog(m))
  document.querySelector("#single .liveBases").innerHTML=delayMath(m.ops,m.ppt,m.ot,m.nop,m.fpt,m.cal)
  document.querySelector('#single .liveBases h4').textContent=title
  const denom=[m.ppt,m.ops,m.cal,m.ppt]
  const diff=m.good-b.good
  const same=Math.abs(m.ot-b.ot)<1e-6&&m.ops===b.ops&&m.ideal===b.ideal&&m.good===b.good&&m.planned!==b.planned
- const explain=phase!=='Preview'?'Baseline uses the same dates. '+fmt(m.count,0)+' made · '+fmt(m.totals[5],0)+' rejected · '+fmt(m.good,0)+' good · '+(weight.validity.valid?fmt(m.good*weight.valueAsNumber/1000,2)+' prime t':'Enter a valid weight'):m.input.every((v,i)=>v===b.input[i])?'Baseline saved. Change one setting to compare its effect on good output and all three measures.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
+ const explain=phase!=='Preview'?'Saved plan compared over the same dates. '+fmt(m.count,0)+' made · '+fmt(m.totals[5],0)+' rejected · '+fmt(m.good,0)+' good · '+(weight.validity.valid?fmt(m.good*weight.valueAsNumber/1000,2)+' prime t':'Enter a valid weight'):m.input.every((v,i)=>v===b.input[i])?'The forecast matches the saved baseline. Run the mill to see simulated results.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
  'Compared with '+fmt(b.good,0)+' baseline good tubes, this plan produces '+fmt(Math.abs(diff),0)+(diff<0?' fewer.':diff>0?' more.':' additional tubes.')
  $('report').innerHTML='<p><b>'+fmt(m.good,0)+' good tubes</b> ÷ '+fmt(m.ideal,0)+' tubes/h = <b>'+fmt(m.fpt,2)+' fully productive hours</b></p><div class="metrics">'+metrics.map((key,i)=>
  '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+fmt(denom[i])+'&nbsp;h</span><div class="track"><i style="width:'+m[key]+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
  table(['OEE factors','Baseline','Current'],['Availability','Performance','Quality'].map((v,i)=>[v,pct(b['APQ'[i]]),pct(m['APQ'[i]])]))+
+ '<h3>Daily OEE factors</h3>'+(phase!=='Preview'&&$('variation').checked?'<p>Daily delays vary. For this period, '+fmt(m.ot,2)+' run hours ÷ '+fmt(m.ppt,2)+' planned hours gives '+pct(m.A)+' availability. Weekly availability stays at the forecast when total downtime stays the same.</p>':'')+table(factorHead,factors(m))+
  '<p>Availability × performance × quality gives OEE when the factors are defined. A dash indicates a zero denominator. Changes are in percentage points (pp).</p>'
  $('waterfall').innerHTML=waterfall(m)
  $('loss').innerHTML=series(m).map(pareto).join('')
@@ -279,7 +329,7 @@ function play(){
  const row=model.daily[day],running=row[4]>0
  const produce=()=>{
   $('status').textContent=stamp(day)+' · '+(running?'Rolling pipe':row[1]?'No production':'Off schedule')
-  plant.update({running,unsafe:false,call:'',values:{speed:running?model.speed*.2:0},reading:running?'RUN':'IDLE'})
+  plant.update({running,unsafe:false,call:'',values:{speed:running?model.events[day].speed*.2:0},reading:running?'RUN':'IDLE'})
   scheduleReplay(()=>{
    completed++
    if(completed===7)return finish()
@@ -288,8 +338,8 @@ function play(){
    play()
   },2800)
  }
- if(day===0&&model.unplanned>0){
-  $('status').textContent=stamp(0)+' · Breakdown · '+fmt(model.unplanned/model.input[0],2)+' h'
+ if(day===0&&model.events[day].unplanned>1e-8){
+  $('status').textContent=stamp(0)+' · Breakdown · '+fmt(model.events[day].unplanned,2)+' h'
   plant.update({unsafe:true,running:false,call:'fault-welder',reading:'STOP'})
   scheduleReplay(produce,6000)
  }else produce()
@@ -297,19 +347,21 @@ function play(){
 $('play').onclick=()=>{
  if(timer)return finish()
  $('forecast').hidden=true;$('docStatus').textContent=''
+ model=week(model.input,$('variation').checked)
  phase='Running';completed=0;periodOptions();lock(true)
  emptyRun('Waiting for the first day to close.')
  $('play').textContent='Stop & summarize'
  play()
 }
-$('save').onclick=()=>{baseline=model;render()}
+$('save').onclick=()=>{baseline=week(model.input);render()}
+$('variation').onchange=refresh
 $('reset').onclick=()=>{baseline=week(sets[0]);$('scenario').selectedIndex=0;load()}
 $('scenario').onchange=load
 $('inputs').oninput=refresh
 $('export').onclick=()=>{
  if($('study').selectedIndex)return exportRows(campaignRows,'pipe-mix.csv')
  const [current,base]=view()
- const rows=[['Report',periodLabel()],headers,...current.daily,['Total',...current.totals],[],kpiHead,...historyRows(current),[],['Metric','Baseline %','Current %'],...metrics.map(k=>[k,base[k],current[k]]),[],['Weekly plan setting','Baseline','Current'],...labels.map((v,i)=>[v,baseline.input[i],model.input[i]])]
+ const rows=[['Report',periodLabel()],headers,...current.daily,['Total',...current.totals],[],kpiHead,...historyRows(current),[],factorHead,...factors(current),[],eventHead,...eventLog(current),[],['Metric','Baseline %','Current %'],...metrics.map(k=>[k,base[k],current[k]]),[],['Weekly plan setting','Baseline','Current'],...labels.map((v,i)=>[v,baseline.input[i],model.input[i]])]
  if(!weight.reportValidity())return
  rows.push([],['kg per tube',weight.valueAsNumber],tonHeaders,...tonnage(current))
  rows.push([],['Pareto','Category','Hours','Tubes','Share %','Cumulative %'])
@@ -483,7 +535,7 @@ $('dailyWord').onclick=async()=>{
    const key=i<4?name:'APQ'[i-4]
    return [name,pct(m[key]),pct(b[key]),signed(m[key]-b[key])]
   }),
-  daily:[kpiHead,...historyRows(m)],
+  daily:[kpiHead,...historyRows(m)],factors:[factorHead,...factors(m)],events:[eventHead,...eventLog(m)],
   log:[headers,...m.daily,['Total',...m.totals]].map(row=>row.map((v,i)=>i?fmt(v,i<5?2:0):v)),
   stages:timeSteps(m).stages.map(([name,h],i)=>[name,h,rows[i][2],rows[i][4],rows[i][3]]),
   charts:series(m).map(s=>({name:s.key,good:s.good,rows:rank(s)}))}

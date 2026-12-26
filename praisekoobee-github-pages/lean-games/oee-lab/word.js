@@ -82,7 +82,7 @@ export async function downloadKpis(s){
   grid([['Measure','Selected period','Same dates · baseline','Change (pp)'],...s.kpis]),
   para('Daily results',25),grid(s.daily),para('Production record',25),grid(s.log),
   para('A dash means the rate is undefined. Period rates use totals. Changes are in percentage points (pp).'),
-  para('Capacity by stage',30,true),para(s.title),para('Values show remaining capacity / loss at this step. Gold marks the loss.'),
+  para('Daily OEE factors',30,true),para(s.title),grid(s.factors),para('Daily delay and quality log',25),grid(s.events),para('Speed is the running rate as a percentage of ideal. Performance also includes minor stops and whole-tube rounding.'),para('Capacity by stage',30,true),para(s.title),para('Values show remaining capacity / loss at this step. Gold marks the loss.'),
   para('Hours',24),plot(s.stages.map(r=>r.slice(0,3)),s.stages[0][1],'#16669b'),
   para('Metric tons',24),plot(s.stages.map(r=>[r[0],r[3],r[4]]),s.stages[0][3],'#08766e'),
   para('Capacity uses the ideal production rate. Only quality loss represents rejected pipe.')]

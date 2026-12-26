@@ -77,3 +77,4 @@ article svg{width:100%;display:block;font:14px Arial;background:#fff}article svg
 .metric span{white-space:nowrap}
 @container(max-width:855px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:420px){.metrics{grid-template-columns:1fr}}
+.vary{display:flex;gap:8px;align-items:center}.vary #variation{width:17px;height:17px;accent-color:#00695f}
