@@ -92,3 +92,8 @@
 .meterDay i{display:block;height:10px;background:#16659b}
 .meterTrends section+section i{background:#007870}
 .meterDay b{text-align:right;overflow-wrap:anywhere}
+.roundtable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin:12px 0}
+.roundtable>div{background:#eff5f7;border-top:3px solid #007870;padding:10px}
+.roundtable p{min-height:44px;margin:6px 0}
+.roundtable button{padding:5px;font-size:12px}
+#meeting td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:140px}

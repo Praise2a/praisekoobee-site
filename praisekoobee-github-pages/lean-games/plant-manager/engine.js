@@ -145,7 +145,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.endWear=t.wear.slice()
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
- row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost
+ row.actionSpend=(t.tasks||[]).reduce((v,a)=>v+(a.done===d?(a.budget||0):0),0)
+ row.escalationCost=250*(t.tasks||[]).filter(a=>a.created&&!a.done&&a.due<d).length
+ row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
  row.net=row.receipts-row.cost
  row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
  if(!forecast){

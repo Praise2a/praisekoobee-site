@@ -87,23 +87,43 @@ function financial(){
  line('EBITDA margin',sales?pct(e/sales):'—')+line('Operating spend per prime ton',good?money((total('cost')-total('investment'))/good):'—')+
  '<p>EBITDA means earnings before interest, taxes, depreciation and amortization. Add the change in finished stock at steel cost to sales and subtract operating spending. Cash also deducts projects and excludes unpaid invoices. Final invoices remain collectible after day 30.</p>'
 }
-function briefing(r,last){
- const open=s.orders.filter(o=>!o.ship&&o.release<=s.day).sort((a,b)=>a.due-b.due)[0]
- return '<div class="row"><h2>07:00 · Day '+s.day+' meeting</h2><strong>'+r.condition+'</strong></div>'+
- '<div class="brief">'+[
- ['Scheduling',open?'#'+open.id+' due day '+open.due:'No orders due',1],
- ['Maintenance',machines[r.critical]+' · '+pct(r.risk)+' risk',2],
- ['Quality',last?num(last.scrap)+' t scrap yesterday':pct(r.defect)+' rejects forecast',3],
- ['Supply',r.blocked||num(r.stock)+' t coils left',6],
- ['Dispatch',r.waiting+' orders waiting',6],
- ['Finance',money(r.receipts)+' due in',7]
- ].map(([name,value,id])=>btn('tab'+id,name+'<br><strong>'+value+'</strong>')).join('')+'</div>'+
- (r.blocked?'<p class="alert">'+r.blocked+' · '+num(r.idle)+' h idle forecast. Review material flow before starting.</p>':'')+
- '<details '+(s.tasks?.some(t=>!t.done)?'open':'')+'><summary>Action register · '+(s.tasks||[]).filter(t=>!t.done).length+' open</summary>'+
- '<select id="task" aria-label="Department action">'+actions.map(x=>'<option>'+x+'</option>').join('')+'</select> '+btn('assign','Assign for next shift')+
- (s.tasks||[]).map((t,i)=>line(actions[t.id]+' · due '+t.due,t.done?'Closed day '+t.done:btn('close'+i,t.due<s.day?'Overdue · close':'Mark complete'))).join('')+'</details>'
+const actions=['Maintenance · inspect wear','Logistics · verify coil coverage','Quality · investigate rejects','Sales · confirm transport','Safety · review near miss','Production · recover tonnage','Finance · review energy cost','HR · arrange relief coverage']
+const owners=['Alex · Maintenance','Priya · Logistics','Sam · Quality','Eli · Sales','Ada · Safety','Luis · Production','Maya · Finance','Jo · HR']
+const safeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function register(){
+ const tasks=s.tasks||[],open=tasks.filter(t=>!t.done),due=open.filter(t=>t.due<s.day)
+ const total=list=>money(list.reduce((v,t)=>v+(t.budget||0),0))
+ const options=list=>list.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')
+ const form='<div class="fininputs"><label>Action<select id="task">'+options(actions)+'</select></label>'+
+ '<label>Responsible lead<select id="lead">'+options(owners)+'</select></label>'+
+ '<label>Due day<input id="deadline" type="number" required min="'+s.day+'" max="30" value="'+Math.min(30,s.day+1)+'"></label>'+
+ '<label>Budget ($)<input id="allocation" type="number" required min="0" step="1" value="0"></label>'+
+ '<label>Instructions<input id="instructions" maxlength="140" placeholder="Optional follow-up"></label></div>'+
+ btn('assign','Assign action',false,'primary')+
+ '<p>Open budgets are commitments. Completing an action charges its full budget to the upcoming shift. Each new action still overdue at shift start adds $250 in coordination costs per shift. These training costs do not perform repairs or release safety holds.</p>'
+ const list=tasks.map((t,i)=>[t,i]).reverse().sort(([a],[b])=>Number(!!a.done)-Number(!!b.done)||a.due-b.due)
+ return '<h3>Action register · '+open.length+' open · '+due.length+' overdue · '+total(open)+' committed</h3>'+
+ (s.day<=30?form:'')+(tasks.length?grid(['Assignment','Lead','Due','Budget','Status'],list.map(([t,i])=>[
+ actions[t.id]+(t.note?'<br>'+safeText(t.note):''),owners[t.owner??t.id],t.due,money(t.budget||0),
+ t.done?'Closed day '+t.done:s.day>30?'Unresolved':btn('close'+i,t.due<s.day?'Overdue · complete':'Mark complete')
+ ])):'')
 }
-const actions=['Maintenance · review wear','Logistics · verify coils','Quality · inspect rejects','Sales · confirm transport','Safety · review near miss']
+function briefing(r,last){
+ const weekday=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][(s.day-1)%7]
+ const delta=last?.planned_good==null?'':Math.abs(last.good-last.planned_good)<.05?'On plan':num(Math.abs(last.good-last.planned_good))+' t '+(last.good<last.planned_good?'below':'above')+' plan'
+ const reports=[
+ ['Production',delta||num(r.good)+' prime t forecast',1,5],
+ ['Maintenance',machines[r.critical]+' · '+pct(r.risk)+' failure risk',2,0],
+ ['Quality',last?.gross?pct(last.scrap/last.gross)+' scrap last shift':pct(r.defect)+' rejects forecast',3,2],
+ ['Safety',(last?.safety&&last.drill===0?'Forklift near miss drill yesterday · ':'')+(s.cleared?'Check passed':'Check required'),0,4],
+ ['Logistics',r.waiting+' orders waiting · '+num(r.stock)+' t coils projected',6,1],
+ ['Finance',last?.planned_utilitySpend!=null?'Last utilities '+money(last.energy+last.waterCost)+' vs '+money(last.planned_utilitySpend)+' planned':money(r.receipts)+' due in',7,6],
+ ['HR',s.event===4?'Slitter crew absent':'Slitter crew scheduled',6,7]]
+ return '<div class="row"><h2>'+weekday+' · 07:00 · Day '+s.day+' · Conference room</h2><strong>'+r.condition+'</strong></div>'+
+ '<div class="roundtable">'+reports.map(([name,value,id,task])=>'<div><b>'+name+'</b><p>'+value+'</p>'+btn('tab'+id,'Review')+' '+btn('delegate'+task,'Assign')+'</div>').join('')+'</div>'+
+ (r.blocked?'<p class="alert">'+r.blocked+' · '+num(r.idle)+' h idle forecast.</p>':'')+register()
+}
+
 
 let dragged
 const ticket=e=>e.target.closest('[data-ticket]')
@@ -177,7 +197,7 @@ function render(){
  const r=end?null:next(s,plan,true).log.at(-1)
  $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
  const offer=request(s,site)
- $('meeting').innerHTML=end?'':briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
+ $('meeting').innerHTML=end?register():briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
  pick('pace','Mill speed',[[0,'88% · Low wear'],[1,'96% · Balanced'],[2,'100% · Maximum']])+pick('extra','Staffed time',[[0,'12 h · Standard'],[2,'14 h · +$1,700'],[4,'16 h · +$3,400']])+
@@ -201,6 +221,7 @@ function render(){
 function scene(){
  plant.update({unsafe:!s.cleared&&s.day<=30,running:false,call:'',reading:s.day>30?'DONE':s.cleared?'READY':'HOLD',values:{speed:0}})
 }
+$('meeting').onchange=e=>{if(e.target.id==='task')$('lead').value=e.target.value}
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-action]')?.dataset.action
  if(!action||busy)return
@@ -243,10 +264,15 @@ document.addEventListener('click',e=>{
   const {year,month,seed}=s.annual||{}
   s.annual={year,month,seed}
  }
+ if(action.startsWith('delegate')){
+  $('task').value=$('lead').value=i
+  $('instructions').focus()
+  return
+ }
  if(action==='assign'){
+  if(!$('deadline').reportValidity()||!$('allocation').reportValidity())return
   s.tasks??=[]
-  const id=$('task').selectedIndex
-  if(!s.tasks.some(t=>t.id===id&&!t.done))s.tasks.push({id,due:s.day+1})
+  s.tasks.push({id:+$('task').value,owner:+$('lead').value,note:$('instructions').value.trim(),due:+$('deadline').value,budget:+$('allocation').value,created:s.day})
  }
  if(action.startsWith('close'))s.tasks[Number(action.slice(5))].done=s.day
  if(action==='rush'||action==='second')plan[action]=!plan[action]
