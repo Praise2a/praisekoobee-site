@@ -29,7 +29,8 @@ export function prepare(g,random=Math.random){
 export function closeShift(g,after,random=Math.random){
  const r=after.log.pop()
  delete after.tasks
- g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost})
+ g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
+  ...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]]))})
  g.index++;g.project=0
  if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
  if(g.index<g.limit)drawEvent(after,random())
@@ -101,6 +102,7 @@ export function playYear(site,name){
   const done=g.index>=g.limit,prev=g.rows.at(-1)
   box.innerHTML='<div class="row"><h2>'+name+' · '+(done?'Year closed':g.index%2?'Night shift':'Day shift')+'</h2>'+button('exit','Save and close')+'</div>'+
   '<div id="fyPanel"></div>'+report()+(prev?'<p>Last shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export year CSV'):'')+' '+button('restart','New year')
+  if(prev&&!running)box.insertAdjacentHTML('beforeend','<section id="fyReview">'+review(g.rows)+'</section>')
   if(done){find("fyPanel").innerHTML=handoff(g,null,true);return}
   after=prepare(g)
   const r=after.log[0],e=events[g.mill.event]
@@ -128,6 +130,11 @@ export function playYear(site,name){
   e.stopPropagation()
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
+  if(id==='reportMonth'||id==='reportShift'){
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportShift'?value:null)
+   find(id).focus({preventScroll:true})
+   return
+  }
   if(id==='duty')find('owner').value=value
   if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
   if(id==='span'){g.span=value;g.target=boundary(g)}
@@ -192,4 +199,33 @@ export function playYear(site,name){
  },100)
  box.onclose=()=>{clearInterval(timer);save();box.remove()}
  render();box.showModal()
+}
+
+const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
+function review(rows,month,selected){
+ const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
+ month=month||months[0]
+ const list=rows.filter(r=>r.date.startsWith(month))
+ const options=(items,chosen)=>items.map(k=>'<option '+(k===chosen?'selected':'')+'>'+k+'</option>').join('')
+ const label=r=>r.date+' · '+r.shift
+ const shift=list.find(r=>label(r)===selected)||list.at(-1)
+ const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
+ const fmt=v=>v.toFixed(2)
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift]]
+ const row=(title,read)=>'<tr><td>'+title+'</td>'+groups.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
+ const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
+ const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
+ return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
+ '<p>'+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+
+ row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
+ row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
+ metric('Run hours','hours')+metric('Productive hours','earned')+
+ loss('Total lost hours',r=>12-r.earned)+
+ metric('Repairs · h','repair')+metric('Safety · h','safety')+
+ metric('Service · h','pm')+metric('Changeovers · h','setup')+metric('Event holds · h','eventHours')+metric('Idle · h','idle')+
+ loss('Speed and rejects · h',r=>r.hours-r.earned)+
+ metric('Receipts','receipts',money)+metric('Total outflow','cost',money)+metric('Net cash','net',money)+
+ Object.entries(expenses).map(([key,title])=>metric(title,key,money)).join('')+
+ '</tbody></table></div><p>Each shift contributes 12 hours. Night shifts belong to their start date. Cash follows receipt and payment dates. Expenses below net cash are included in outflow. Dashes indicate missing data or no closed shifts. Dollar values are rounded.</p>'
 }
