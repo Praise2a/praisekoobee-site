@@ -81,7 +81,7 @@ export function next(s,plan,forecast=false){
  row.defect=defect
  for(const order of queue(t)){
   const product=pipe[order.sku]
-  const setup=t.last===order.sku?0:t.installed.includes(0)?.5:1.25
+  const setup=Math.abs(t.last-order.sku)*(t.installed.includes(0)?.5:1.25)
   if(strip<1e-7||available<=setup+1e-7)break
   t.last=order.sku
   const rate=product.rate*pace

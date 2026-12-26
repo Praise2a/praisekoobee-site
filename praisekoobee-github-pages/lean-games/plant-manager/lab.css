@@ -25,3 +25,17 @@
 #world{height:clamp(310px,40vw,540px);margin:10px 0;overflow:hidden}
 #calls{white-space:pre-line;color:#aac6d8;font-size:13px;line-height:1.7;margin-top:10px;max-height:7em;overflow:auto}
 #calls::first-line{font-weight:bold;color:#81f4da}
+.ticket{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #cedde3;border-left:5px solid var(--sku);padding:9px 12px;margin:8px 0;cursor:grab;background:#f8fafb;border-radius:5px}
+.ticket button{margin:2px;padding:5px 10px}
+.ticket .late{color:#a93616}
+.gantt{min-width:490px;padding:10px 0}
+.ticks{display:flex;justify-content:space-between;margin:0 55px 5px 23px;font-size:11px}
+.dayrow{display:grid;grid-template-columns:40px 1fr 70px;align-items:center;margin:4px 0;font-size:12px}
+.dayrow b:last-child{text-align:right}
+.dayrow>div{display:flex;border:1px solid #ccdbe4;background:repeating-linear-gradient(90deg,#dbe6ed 0 1px,transparent 1px 25%)}
+.dayrow span{background:var(--sku);color:white;white-space:nowrap;text-align:center;line-height:29px;overflow:hidden}
+.sku0{--sku:#04776d}.sku1{--sku:#195f9e}.sku2{--sku:#705391}
+.setup{--sku:#e29821}.pm{--sku:#18314a}.idle{--sku:#647989}
+#andon{padding:9px 14px;border-left:5px solid currentColor;font-weight:bold;color:#ffd485;background:#071f30;margin-top:10px}
+#andon[data-signal=red]{color:white;background:#a52d20}
+#andon[data-signal=green]{color:#67f8cc}

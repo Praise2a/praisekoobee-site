@@ -1,3 +1,4 @@
+import {schedule,move} from './planning.js'
 import {grounds} from './grounds.js'
 import {radio} from './radio.js'
 import {campus} from './campus.js'
@@ -87,9 +88,28 @@ function briefing(r,last){
 }
 const actions=['Maintenance · review wear','Logistics · verify coils','Quality · inspect rejects','Sales · confirm transport','Safety · review near miss']
 
+let dragged
+const ticket=e=>e.target.closest('[data-ticket]')
+$('work').ondragstart=e=>{
+ dragged=Number(ticket(e)?.dataset.ticket)
+ if(dragged)e.dataTransfer.setData('text/plain',String(dragged))
+}
+$('work').ondragover=e=>{if(ticket(e)&&dragged)e.preventDefault()}
+$('work').ondrop=e=>{
+ e.preventDefault()
+ if(!busy&&dragged&&ticket(e)){move(s,dragged,Number(ticket(e).dataset.ticket));render()}
+ dragged=null
+}
+$('work').ondragend=()=>{dragged=null}
+$('work').onclick=e=>{
+ if(!busy&&e.target.dataset.to){
+  move(s,Number(ticket(e).dataset.ticket),Number(e.target.dataset.to))
+  render()
+ }
+}
 function scheduling(r){
  const q=queue(s)
- return '<h2>Dispatch queue</h2><p>Move a released order to the front. The mill runs down the queue and carries unfinished tons into tomorrow. A size change takes '+(s.installed.includes(0)||plan.project===0?'0.5':'1.25')+' h.</p>'+
+ return schedule(s,plan)+'<h3>Today’s work orders</h3><p>Each size step takes '+(s.installed.includes(0)||plan.project===0?'0.5':'1.25')+' h. Switching between 4″ and 8″ takes two steps.</p>'+
  (q.length?grid(['Order','Pipe','Due','Open t','Est. today t','Priority'],q.map((o,i)=>['#'+o.id,pipe[o.sku].name,'Day '+o.due+(o.due<s.day?' · late':''),num(o.left),num(r.lots.find(x=>x.id===o.id)?.good||0),btn('first'+o.id,i?'Run first':'First',!i)])):'<p class="note">No released tons left to roll. Check dispatch. Use spare capacity for service.</p>')+
  '<h3>Capacity plan · '+r.hours+' hours</h3><div class="timeline">'+[r.run,r.setup,r.pm,r.idle].map((n,i)=>'<div style="background:'+['#09746b','#d98929','#37649a','#dce5ed'][i]+';width:'+100*n/r.hours+'%"></div>').join('')+'</div><p>Run '+num(r.run)+' h · Setup '+num(r.setup)+' h · Service '+num(r.pm)+' h · Idle '+num(r.idle)+' h</p>'+
  '<details><summary>All customer orders and due dates</summary>'+grid(['Order','Pipe','Release','Due','Order t','Shipped'],s.orders.slice().sort((a,b)=>a.id-b.id).map(o=>[o.id,pipe[o.sku].name,o.release,o.due,o.qty,o.ship?'Day '+o.ship:o.left?'Open':'Ready']))+'</details>'
@@ -260,13 +280,18 @@ function display(){
   const vibration=rolling?(.6+wear*.044)*r.pace:0
   const b=$('assets').children[i]
   b.setAttribute('aria-pressed',i===selected)
-  b.innerHTML=name+' · <em>'+(fault&&i===r.station?'FAULT':wear>60?'WATCH':rolling?'RUN':'STOP')+'</em> <br>'+num(wear)+'% wear · '+num(temp)+' °C · '+num(vibration)+' mm/s'
-  return temp
+  b.innerHTML=name+' · <em>'+(fault&&i===r.station?'FAULT':wear>60?'WATCH':rolling?'RUN':'STOP')+'</em> <br>'+num(100-wear)+'% health · '+num(temp)+' °C · '+num(vibration)+' mm/s'
+  return [temp,vibration,100-wear]
  })
  if(live&&!paused)historyData.push(readings)
  if(historyData.length>60)historyData.shift()
- $('trace').textContent=machines[selected]+' · Bearing temperature · 0–100 °C · last 60 samples'
- $('trend').innerHTML='<polyline fill="none" stroke="#60ecd0" stroke-width="2.5" points="'+historyData.map((a,i)=>[900-(historyData.length-i-1)*15,45-.45*a[selected]]).join(' ')+'"/>'
+ const channel=$('channel').selectedIndex,scale=[100,6,100][channel]
+ $('trace').textContent=machines[selected]+' · 0–'+scale+[' °C',' mm/s','%'][channel]+' · last 60 samples'
+ $('trend').innerHTML='<polyline fill="none" stroke="#60ecd0" stroke-width="2.5" points="'+historyData.map((a,i)=>[900-(historyData.length-i-1)*15,45-45*a[selected][channel]/scale]).join(' ')+'"/>'
+ const state=waiting?'FAULT':paused&&live?'PAUSED':fault?'REPAIR':active?'RUNNING':live?phase:s.day>30?'CLOSED':s.cleared?'READY':'SAFETY HOLD'
+ const andon=$('andon')
+ andon.dataset.signal=waiting?'red':active?'green':'amber'
+ andon.textContent=state+(r?' · '+num(good)+' t prime · '+num(good*r.defect/(1-r.defect))+' t scrap · '+num(r.hours-time)+' h left':'')
  const message=alerts.length?'Alarm log · '+alerts.join('  /  '):'No breakdowns recorded'
  if($('alarm').textContent!==message)$('alarm').textContent=message
  const current=s.orders.find(o=>phase.endsWith('#'+o.id))
