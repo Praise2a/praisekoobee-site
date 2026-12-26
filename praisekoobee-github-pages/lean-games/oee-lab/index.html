@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OEE, OOE &amp; TEEP Lab | Engineering Lab</title>
+<link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script src="../../lean-sensei/oee-ooe-and-teep/ls/oee-calc.js"></script></head>
+<body><main>
+<header><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><a href="/lean-sensei/oee-ooe-and-teep/">Study the formulas ↗</a></header>
+<div class="row"><div><small>TUBE MILL &nbsp; / &nbsp; PRODUCTION EFFECTIVENESS</small><h1>OEE, OOE &amp; TEEP</h1></div><button id="export">Export CSV ↓</button></div>
+<p>Where did the week go? Compare the same good tubes against planned production, operations and calendar time.</p>
+<section class="stage"><div class="row"><b id="mode">Line 01</b><span id="status" role="status">Week ready</span><select aria-label="Camera" id="camera"><option value="plant">Full facility</option><option value="welder">HF welding</option><option value="forming">Forming</option><option value="inspection">Inspection gauge</option></select><button id="play">▶ Run week</button></div><div id="floor"></div></section>
+<div class="layout"><section class="box"><h2>Weekly plan</h2>
+<label>Scenario<select id="scenario"><option>Standard week</option><option>Frequent breakdowns</option><option>Idle weekend capacity</option><option>High scrap</option><option>Reclassify six hours</option></select></label>
+<div id="inputs"></div><p id="error" role="alert"></p>
+<div class="row"><button id="save">Set as baseline</button><button id="reset">Reset</button></div>
+<p>Scheduled hours include planned stops. Breakdown hours exclude planned stops. Quality counts only first-pass good tubes.</p></section>
+<div><section class="box"><h2>Production report</h2><div id="report"></div></section>
+<section class="box"><h2>Where time is lost</h2><div id="loss"></div></section></div></div>
+<section class="box"><div class="row"><h2>Daily production record</h2><span>Simulated · Monday to Sunday</span></div><div id="record"></div></section>
+<footer>Training model · Each scheduled day has the same plan. Tube counts are rounded down to whole units. Weekly percentages use totals. The replay highlights the first breakdown and then summarizes each day.</footer>
+</main><script type="module" src="lab.js"></script></body></html>
