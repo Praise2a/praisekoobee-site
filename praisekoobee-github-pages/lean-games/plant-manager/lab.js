@@ -6,7 +6,7 @@ import {names,roles,newMill,board,review,promote,certificate} from './career.js'
 import {dashboard,readStudy,applyStudy} from './exchange.js'
 import {finance} from './finance.js'
 import {drills,panel,record,scenario} from './safety.js'
-import {booking} from './engine.js'
+import {events,booking} from './engine.js'
 import {calendar,report} from './maintenance.js'
 import {schedule,move} from './planning.js'
 import {grounds} from './grounds.js'
@@ -83,7 +83,7 @@ function financial(){
  const total=k=>s.log.reduce((v,r)=>v+(r[k]??0),0)
  const e=total('ebitda'),sales=total('sales'),good=total('good')
  return '<h3>Financial statement · closed shifts</h3>'+
- [['Invoiced sales',sales],['Steel consumed',total('steel')],['Change in yard value',680*inventory(s)],['Labor',total('labor')],['Electricity',total('energy')],['Makeup water',total('waterCost')],['Service and parts',total('maintenance')],['Quality checks',total('checks')],['Logistics and relief',total('freight')],['Late penalties',total('late')],['EBITDA',e],['Capital projects',total('investment')],['Outstanding invoices',s.receivable||0],['Scrap steel · included above',total('scrapCost')]].map(([k,v])=>line(k,money(v))).join('')+
+ [['Invoiced sales',sales],['Steel consumed',total('steel')],['Change in yard value',680*inventory(s)],['Labor',total('labor')],['Electricity',total('energy')],['Makeup water',total('waterCost')],['Service and parts',total('maintenance')],['Quality checks',total('checks')],['Logistics and relief',total('freight')],['Late penalties',total('late')],['Industrial events',total('eventCost')],['Meeting actions',total('actionSpend')],['Overdue coordination',total('escalationCost')],['EBITDA',e],['Capital projects',total('investment')],['Outstanding invoices',s.receivable||0],['Scrap steel · included above',total('scrapCost')]].map(([k,v])=>line(k,money(v))).join('')+
  line('EBITDA margin',sales?pct(e/sales):'—')+line('Operating spend per prime ton',good?money((total('cost')-total('investment'))/good):'—')+
  '<p>EBITDA means earnings before interest, taxes, depreciation and amortization. Add the change in finished stock at steel cost to sales and subtract operating spending. Cash also deducts projects and excludes unpaid invoices. Final invoices remain collectible after day 30.</p>'
 }
@@ -108,6 +108,17 @@ function register(){
  t.done?'Closed day '+t.done:s.day>30?'Unresolved':btn('close'+i,t.due<s.day?'Overdue · complete':'Mark complete')
  ])):'')
 }
+function eventPanel(r){
+ const e=events[s.event||0]
+ const history=s.log.filter(x=>x.incident).reverse()
+ return (r&&s.event?'<div class="alert"><b>'+e[0]+'</b> · '+e[1]+'<p>'+
+ btn('incidentDefault','Standard response',!s.eventResponse)+' '+btn('incidentCover',e[2],!!s.eventResponse)+'</p>Selected · '+r.response+
+ ' · Direct expense '+money(r.eventCost)+' · '+num(r.eventHours)+' h hold · Forecast '+num(r.good)+' prime t · Net cash '+money(r.net)+'</div>':'')+
+ '<details><summary>Industrial events · '+history.length+' recorded</summary><p>After day one, each event has a 4% chance per shift. There is a 52% chance of no event. Choose one response before starting. These simulated conditions last one shift. Orders and equipment wear carry forward. Breakdowns are assessed separately.</p>'+
+ grid(['Event','Standard response','Alternative'],events.slice(1).map(([name,impact,choice])=>[name,impact,choice]))+
+ (history.length?grid(['Day','Event','Response','Hold h','Direct cost','Shift net cash'],history.map(x=>[x.day,x.condition,x.response,num(x.eventHours),money(x.eventCost),money(x.net)])):'')+
+ '<p>Direct costs include response fees and steel surcharges. Electricity, scrap, freight and late charges remain in their regular accounts.</p></details>'
+}
 function briefing(r,last){
  const weekday=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][(s.day-1)%7]
  const delta=last?.planned_good==null?'':Math.abs(last.good-last.planned_good)<.05?'On plan':num(Math.abs(last.good-last.planned_good))+' t '+(last.good<last.planned_good?'below':'above')+' plan'
@@ -120,7 +131,7 @@ function briefing(r,last){
  ['Finance',last?.planned_utilitySpend!=null?'Last utilities '+money(last.energy+last.waterCost)+' vs '+money(last.planned_utilitySpend)+' planned':money(r.receipts)+' due in',7,6],
  ['HR',s.event===4?'Slitter crew absent':'Slitter crew scheduled',6,7]]
  return '<div class="row"><h2>'+weekday+' · 07:00 · Day '+s.day+' · Conference room</h2><strong>'+r.condition+'</strong></div>'+
- '<div class="roundtable">'+reports.map(([name,value,id,task])=>'<div><b>'+name+'</b><p>'+value+'</p>'+btn('tab'+id,'Review')+' '+btn('delegate'+task,'Assign')+'</div>').join('')+'</div>'+
+ eventPanel(r)+'<div class="roundtable">'+reports.map(([name,value,id,task])=>'<div><b>'+name+'</b><p>'+value+'</p>'+btn('tab'+id,'Review')+' '+btn('delegate'+task,'Assign')+'</div>').join('')+'</div>'+
  (r.blocked?'<p class="alert">'+r.blocked+' · '+num(r.idle)+' h idle forecast.</p>':'')+register()
 }
 
@@ -148,7 +159,7 @@ function scheduling(r){
  const q=queue(s)
  return schedule(s,plan)+'<h3>Today’s work orders</h3><p>Each size step takes '+(s.installed.includes(0)||plan.project===0?'0.5':'1.25')+' h. Switching between 4″ and 8″ takes two steps.</p>'+
  (q.length?grid(['Order','Pipe','Due','Open t','Est. today t','Priority'],q.map((o,i)=>['#'+o.id,pipe[o.sku].name,'Day '+o.due+(o.due<s.day?' · late':''),num(o.left),num(r.lots.find(x=>x.id===o.id)?.good||0),btn('first'+o.id,i?'Run first':'First',!i)])):'<p class="note">No released tons left to roll. Check dispatch. Use spare capacity for service.</p>')+
- '<h3>Capacity plan · '+r.hours+' hours</h3><div class="timeline">'+[r.run,r.setup,r.pm,r.safety,r.idle].map((n,i)=>'<div style="background:'+['#09746b','#d98929','#37649a','#b43227','#dce5ed'][i]+';width:'+100*n/r.hours+'%"></div>').join('')+'</div><p>Run '+num(r.run)+' h · Setup '+num(r.setup)+' h · Service '+num(r.pm)+' h · Safety '+num(r.safety)+' h · Idle '+num(r.idle)+' h</p>'+
+ '<h3>Capacity plan · '+r.hours+' hours</h3><div class="timeline">'+[r.run,r.setup,r.pm,r.safety,r.eventHours,r.idle].map((n,i)=>'<div style="background:'+['#09746b','#d98929','#37649a','#b43227','#7546a0','#dce5ed'][i]+';width:'+100*n/r.hours+'%"></div>').join('')+'</div><p>Run '+num(r.run)+' h · Setup '+num(r.setup)+' h · Service '+num(r.pm)+' h · Safety '+num(r.safety)+' h · Event '+num(r.eventHours)+' h · Idle '+num(r.idle)+' h</p>'+
  '<details><summary>All customer orders and due dates</summary>'+grid(['Order','Pipe','Release','Due','Order t','Shipped'],s.orders.slice().sort((a,b)=>a.id-b.id).map(o=>[o.id,pipe[o.sku].name,o.release,o.due,o.qty,o.ship?'Day '+o.ship:o.left?'Open':'Ready']))+'</details>'
 }
 function maintenance(a){
@@ -163,15 +174,16 @@ function quality(a,r){
  '<h3>Pipe standards</h3>'+grid(['Product','Ideal t/h','Price per ton'],pipe.map(p=>[p.name,p.rate,money(p.price)]))
 }
 function engineering(){
+ if(s.event===12&&!s.eventResponse)return '<h2>Capital freeze</h2><p>New projects are blocked today. Use the funding exception in the morning meeting to restore approvals.</p>'
  return '<h2>Engineering projects</h2>'+btn('tab7','Review project returns →')+'<p>Approve one project per day. Benefits begin this shift and last through day 30. Projects use operating cash, separate from maintenance.</p>'+jobs.map(([name,price,description],i)=>'<div class="asset"><b>'+name+'</b><p>'+description+'</p>'+btn('project'+i,s.installed.includes(i)?'Installed':plan.project===i?'Withdraw approval':'Approve · '+money(price),s.installed.includes(i),plan.project===i?'primary':'')+'</div>').join('')
 }
 function manager(a){
  const final=s.day>30
  const passed=a.cash>0&&a.delivery>=.95&&a.pm<=100000&&a.oee>=.8&&s.orders.every(o=>o.ship)
- const lost=[['Safety drills',s.log.reduce((v,r)=>v+(r.safety||0),0)],['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
+ const lost=[['Event holds',s.log.reduce((v,r)=>v+(r.eventHours||0),0)],['Safety drills',s.log.reduce((v,r)=>v+(r.safety||0),0)],['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
  return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+planReview(s.log,grid)+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / '+s.orders.length)+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
  financial()+(final?record(s)+report(s):'')+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
- (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Safety drills':'Reserve drill time and review corrective actions before planning additional work.','Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
+ (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Event holds':'Review disruption responses at the morning meeting.','Safety drills':'Reserve drill time and review corrective actions before planning additional work.','Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
 }
 const headers=['Day','Coils t','Yard t','Sent t','Invoices','Receipts','Good t','Scrap t','Setup h','Service h','Repair h','Safety h','Idle h','OEE','Cash flow']
 function trend(){
@@ -197,7 +209,7 @@ function render(){
  const r=end?null:next(s,plan,true).log.at(-1)
  $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
  const offer=request(s,site)
- $('meeting').innerHTML=end?register():briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
+ $('meeting').innerHTML=end?register()+eventPanel(null):briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
  pick('pace','Mill speed',[[0,'88% · Low wear'],[1,'96% · Balanced'],[2,'100% · Maximum']])+pick('extra','Staffed time',[[0,'12 h · Standard'],[2,'14 h · +$1,700'],[4,'16 h · +$3,400']])+
@@ -235,6 +247,7 @@ document.addEventListener('click',e=>{
   if(!offer||!confirm((choice==='decline'?'Decline':'Accept')+' #'+offer.id+' for '+offer.customer+'? This decision is final for this campaign.'))return
   decide(s,site,choice)
  }
+ if(action==='incidentDefault'||action==='incidentCover')s.eventResponse=action==='incidentCover'
  if(action==='standardUtilities')Object.assign(plan,{power:0,air:0,cooling:0})
  if(/^utility[012][01][012]$/.test(action)){const [power,air,cooling]=action.slice(7).split("").map(Number);Object.assign(plan,{power,air,cooling})}
  if(action==='switchMill'){
@@ -391,6 +404,7 @@ function display(){
  if(r){
   step(r.pm,'Service · '+machines[plan.service])
   step(r.repair,'Repair · '+machines[r.station])
+  if(r.eventHours)step(r.eventHours,r.condition)
   for(const lot of r.lots){
    step(lot.setup,'Changeover · #'+lot.id)
    const hours=step(lot.hours,'Rolling · #'+lot.id)

@@ -75,6 +75,7 @@ export function finance(s,plan){
  const rows=s.log,d=totals(rows)
  const forecast=s.day<=30?outlook(s,plan).days:[]
  return '<h2>Finance · '+rows.length+' shifts closed</h2>'+
+ '<p>Industrial event expenses · '+cash(rows.reduce((v,r)=>v+(r.eventCost||0),0))+' included in outflow</p>'+
  '<p>Meeting actions paid · '+cash(rows.reduce((a,r)=>a+(r.actionSpend||0),0))+' · Overdue coordination · '+cash(rows.reduce((a,r)=>a+(r.escalationCost||0),0))+' · Included in outflow</p>'+
  '<div class="finboxes">'+card('Operating profit',cash(d.profit))+card('Operating margin',pct(d.margin))+card('Net cash flow',cash(d.net))+card('Working capital',cash(d.working))+'</div>'+
  (forecast.length?'<div class="note"><b>Forecast · D'+s.day+'–D'+forecast.at(-1).day+'</b>'+line('Additional sales',cash(sum(forecast,'sales')))+line('Additional net cash flow',cash(sum(forecast,'net')))+line('Lowest cumulative cash at shift close',cash(Math.min(...forecast.map((_,i)=>d.net+sum(forecast.slice(0,i+1),'net')))))+'<small>Uses the current schedule and approved purchase, assuming no new disruptions or failures.</small></div>':'')+

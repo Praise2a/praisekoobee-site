@@ -23,7 +23,30 @@ export const cases=[
  ['Welding fumes are accumulating after extraction stops.','Stop the affected work and request ventilation assessment and clearance.','Rotate operators more often.','Open a door and assume the air is safe.','Exposure control needs verified ventilation and site clearance.',1],
  ['An alarm sounds during a smoke event at the drive cabinet.','Follow the emergency plan, evacuate and report to the muster point.','Finish the pipe first.','Wait at the cabinet for a supervisor.','Emergency response takes priority over production.',0]
 ]
-export const conditions=['Normal operations','Supplier delayed · no inbound coils','Carrier shortage · one fewer loading slot','Peak tariff · electricity doubles','Slitter crew absent · capacity falls to 160 t']
+export const events=[
+ ['Normal operations','No additional disruption.'],
+ ['Coil delivery delayed','Regular delivery cancelled.','Restore delivery · $1,500',1500],
+ ['Carrier shortage','Lose one loading slot.','Replace carrier · $750',750],
+ ['Peak electricity tariff','Power costs $0.24/kWh.','Secure $0.12/kWh · $950',950],
+ ['Slitter crew absent','Base slitting capacity falls to 160 t.','Call relief crew · $1,400',1400],
+ ['Unexpected customer demand','New 48 t order at $1,400/t due within two days. Normal late charges apply.','Add one dispatch slot · $600',600],
+ ['Steel price increase','Pay an extra $68 per gross ton consumed.','Secure normal price · $6,000',6000],
+ ['Power interruption','Two hours offline and $800 restart expense.','Backup power · 30 min offline · $2,400',2400],
+ ['Welder deterioration','Welder wear rises 15 points before service.','Specialist adjustment · limit increase to 4 points · $1,250',1250],
+ ['Customer complaint','Trace disputed pipe for 1 h and pay a $2,000 credit.','Parallel trace · 15 min and credit included · $2,800',2800],
+ ['Regulatory inspection','Compliance review takes 1.5 h and costs $500.','Bring records team · 30 min · $1,200',1200],
+ ['Weld quality failure','Reject rate rises 4 percentage points.','Extra seam checks · limit rise to 1 point · $1,100',1100],
+ ['Corporate budget reduction','Freeze new capital projects for this shift.','Request funding exception · $500',500]
+]
+export const conditions=events.map(e=>e[0])
+export function drawEvent(s,u){
+ s.event=u<.52?0:Math.min(12,1+Math.floor((u*100-52+1e-10)/4))
+ if(s.event===5&&s.day<=30){
+  const id=Math.max(9000,...s.orders.map(o=>o.id))+1
+  s.orders.push({id,sku:0,release:s.day,due:Math.min(30,s.day+2),qty:48,left:48,price:1400,ship:0})
+ }
+}
+
 export function inventory(s){
  return s.orders.reduce((v,o)=>v+(o.ship?0:o.qty-o.left),0)
 }
@@ -46,8 +69,15 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
- const event=t.event||0
- row.condition=conditions[event]
+ const incident=t.event||0,respond=!!incident&&!!t.eventResponse
+ t.eventResponse=false
+ const event=respond?0:incident
+ row.incident=incident
+ row.response=respond?events[incident][2]:'Standard'
+ row.eventCost=respond?events[incident][3]:({7:800,9:2000,10:500}[incident]||0)
+ row.eventHours=({7:respond?.5:2,9:respond?.25:1,10:respond?.5:1.5}[incident]||0)
+ if(incident===8)t.wear[1]=Math.min(100,t.wear[1]+(respond?4:15))
+ row.condition=conditions[incident]
  row.opening=t.stock??350
  row.received=event===1?0:(plan.delivery??240)
  row.expedited=plan.rush?120:0
@@ -60,10 +90,10 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.labDecisions=(t.reviews||[]).filter(v=>v.day===d)
  row.inspectionHold=!!t.inspectionHold
  if(row.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
- row.slots=row.inspectionHold?0:Math.max(0,(plan.slots??1)-(event===2?1:0))
+ row.slots=row.inspectionHold?0:Math.max(0,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))
  row.freight=(row.received?550:0)+(plan.rush?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
- if(event)row.events.push(row.condition)
- if(plan.project>=0&&!t.installed.includes(plan.project)){
+ if(incident)row.events.push(row.condition+" · "+row.response)
+ if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
   t.installed.push(plan.project)
   row.investment=jobs[plan.project][1]
   row.events.push(jobs[plan.project][0])
@@ -99,8 +129,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.stage=0;row.misses=0
  row.stopAt=row.pm+row.repair+2
  if(row.safety)row.events.push(drills[row.drill][0]+" drill · "+row.safety+" h hold")
- let available=row.hours-row.pm-row.repair-row.safety
- const defect=Math.max(.005,.012+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
+ row.eventHours=Math.min(row.eventHours,Math.max(0,row.hours-row.pm-row.repair-row.safety))
+ let available=row.hours-row.pm-row.repair-row.safety-row.eventHours
+ const defect=Math.max(.005,.012+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  for(const order of queue(t)){
   const product=pipe[order.sku]
@@ -147,12 +178,12 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
  row.actionSpend=(t.tasks||[]).reduce((v,a)=>v+(a.done===d?(a.budget||0):0),0)
  row.escalationCost=250*(t.tasks||[]).filter(a=>a.created&&!a.done&&a.due<d).length
- row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
+ if(event===6)row.eventCost+=68*row.gross
+ row.cost=row.eventCost+row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
  row.net=row.receipts-row.cost
  row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
  if(!forecast){
-  const draw=Math.random()
-  t.event=draw<.6?0:Math.min(4,1+Math.floor((draw-.6)*10))
+  if(d<30)drawEvent(t,Math.random())
  }
  row.pace=pace;row.quality=plan.quality
  t.log.push(row);t.day++;t.cleared=false

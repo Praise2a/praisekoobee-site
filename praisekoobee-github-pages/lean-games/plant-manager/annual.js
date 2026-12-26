@@ -1,4 +1,4 @@
-import {initial,next,jobs} from './engine.js'
+import {drawEvent,initial,next,jobs} from './engine.js'
 
 const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
 const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -38,7 +38,8 @@ export function simulate(source,plan,options={}){
    if(draw()<after.log[0].risk)after=next(state,p,true,true)
    const r=after.log.pop()
    const u=draw()
-   after.event=u<.6?0:1+Math.floor((u-.6)*10)
+   if(m!==11||d!==length-1){if(after.day>30)renew(after,++cycle)
+   drawEvent(after,u)}
    rows.push(r);days.push(r);state=after
   }
   monthly.push({period,...aggregate(rows)})

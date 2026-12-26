@@ -36,7 +36,7 @@ export function schedule(s,plan){
    if(!r.safety||gap<0||gap>=hours)return bar(hours,type,label)
    return bar(gap,type,label)+bar(r.safety,'drill','Safety hold')+bar(hours-gap,type,label)
   }
-  return '<div class="dayrow"><b>D'+r.day+'</b><div>'+segment(r.pm,'pm','Service')+
+  return '<div class="dayrow"><b>D'+r.day+'</b><div>'+segment(r.pm,'pm','Service')+segment(r.eventHours,'idle',r.condition)+
    r.lots.map(l=>segment(l.setup,'setup','Setup')+segment(l.hours,'sku'+orders.find(o=>o.id===l.id).sku,'#'+l.id)).join('')+
    segment(r.idle,'idle',r.blocked||'Idle')+'</div><b>'+fmt(r.good)+' t</b></div>'
  }).join('')
