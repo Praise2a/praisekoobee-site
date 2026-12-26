@@ -39,18 +39,19 @@ function sampleMill(){
   tension:(12+wave*.4).toFixed(1),speed:(20*load+wave*.5).toFixed(1),
   power:Math.round(180*load+wave*3),force,temp:Math.round(850+wave*4),
   flow:Math.round(48*load+wave*2),length:(6+wave*.002).toFixed(3),
-  rpm:Math.round(500*load+wave*7),pressure:(3+wave*.2).toFixed(1)
+  rpm:Math.round(500*load+Math.sin(t*1.94)*8+Math.sin(t*4.2)*3),pressure:(3+wave*.2).toFixed(1)
  }
  // Show squeeze force on the weld console for the weld integrity case.
  if(id===0)delete values.power
  const reading=id===0?force+' kN':Math.round(65+wave*3)+' scans/m'
- window.plant.update({running,rate:1.2,values,unsafe:false,reading,crossing:at})
+ window.plant.update({running,crewChecks:!quietMill.matches,rate:1.2,values,unsafe:false,reading,crossing:at})
  const samples=[reading,values.length+' m',Math.round(65+wave*3)+' scans/min',values.speed+' m/min',values.rpm+' rpm',values.temp+' °C',Math.round(12+wave*2)+' trips/h',Math.round(22+wave*3)+' min']
  const mode=$('mode')
  mode.textContent='Sim · '+samples[id]
  mode.title=window.plant.mode+' mill · Simulated '+['squeeze force','cut length','scan rate','line speed','spindle speed','furnace temperature','crossing rate','queue time'][id]
 }
-setInterval(sampleMill,850)
+const quietMill=matchMedia("(prefers-reduced-motion: reduce)")
+setInterval(sampleMill,450)
 function visit(n){if(running)return;s.step=n;draw()}
 function jump(n){visit(n);$('tabs').scrollIntoView({block:'start',behavior:'smooth'})}
 function file(name){s.doc=name;jump(7)}
