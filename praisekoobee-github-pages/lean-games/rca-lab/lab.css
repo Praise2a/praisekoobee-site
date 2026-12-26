@@ -40,3 +40,22 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 #work .removeRow{display:block;font-size:12px;padding:5px 8px;margin-top:5px;color:#943526;background:white;border-color:#dec1bc}
 #work textarea.needed{border:2px solid #ad6012;background:#fff7e6}#controlTools button[hidden]{display:none}
 #controlGuide{width:min(92vw,460px);padding:22px;border:1px solid #a2bfbc;border-radius:12px;color:#142f41}#controlGuide::backdrop{background:#102c4080}#controlGuide textarea{width:100%;margin:8px 0 14px}#controlGuide button{margin:4px 0}
+.pfHead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px}
+.pfHead input{width:100%}
+.pf th,.pf td{vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.pf th{text-align:center}
+.pf thead tr:first-child th{background:#174961;color:white}
+.pf td.pfRisk{background:#ffe678;color:#162e40;font-weight:bold;text-align:center}
+#work .pf td select{min-width:64px}
+@media screen and (min-width:901px){#work .pf td textarea{width:155px}#work .pf td:first-child{position:sticky;left:0;background:white;z-index:1}}
+@media print{#paper .pfHead{grid-template-columns:repeat(4,1fr)}#paper .pfHead label{font-size:8pt}#paper .pf table{table-layout:fixed;width:100%;min-width:0}#paper .pf th,#paper .pf td{white-space:pre-wrap;font-size:7pt;padding:2px;border:1px solid #678}#paper .pf .pfScore,#paper .pf .pfRisk{width:10mm}#paper .pf tr{break-inside:avoid}#paper .pfRisk{print-color-adjust:exact}}
+@media print{#paper .pf th,#paper .pf td{font-size:8.5pt;padding:3px}#paper .pf .pfScore,#paper .pf .pfRisk{width:12mm}}
+.trialAction{margin:16px 0;padding:14px;background:#fff7e6;border-left:4px solid #ad6012;border-radius:7px}
+#work .trialAction label{display:block;font-size:16px;font-weight:750;color:#713b06;margin-bottom:7px}
+#work #cause{display:block;width:100%;min-width:0;font-size:16px;font-weight:700;color:#123d50;background-color:white;border:2px solid #087568;min-height:46px}
+#work .trialAction button{margin:12px 0 0;font-size:16px;font-weight:750;background:#09665f;border-color:#09665f;color:white;min-height:46px}
+#work .trialAction button:hover{background:#06483f}
+.trialAction :focus-visible{outline:3px solid #ad6012;outline-offset:3px}
+#work .pf th.pfScore,#work .pf td.pfRisk,#paper .pf th.pfScore,#paper .pf td.pfRisk{white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center}
+#work .pf td.pfRisk output{display:inline-block;min-width:5ch;font:700 16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+@media screen and (min-width:901px){#work .pf th.pfScore,#work .pf td.pfRisk{min-width:76px;vertical-align:middle}}

@@ -353,7 +353,7 @@ function trialTable(){
 function root(){
  return '<h2>Can you reproduce the mechanism?</h2>'+fish()+tool('6M fishbone')+tool('5 Whys')+
  '<p>Use the records to choose a hypothesis. The virtual A–B–A trial holds other conditions constant across three groups of 200 '+c.unit+'. We require at least a 70% reduction on removal and a rebound to at least 80% of the initial count. These are teaching criteria. Do not recreate hazardous conditions on site.</p>'+split()+
- (s.proven?note('Occurrence verified · '+c.causes[0]):choose(c.causes,'cause',1)+btn('Run virtual trial · $600','testCause()'))+trialTable()+
+ (s.proven?note('Occurrence verified · '+c.causes[0]):'<div class="trialAction"><label for="cause">Choose a potential cause to test</label>'+choose(c.causes,'cause',1)+btn('Run virtual trial · $600','testCause()')+'</div>')+trialTable()+
  '<h3>Evidence log</h3>'+names.map((v,i)=>'<p><b>E0'+(i+1)+'</b> '+evidence(i)+'</p>').join('')+worksheet('8D',false,4)+(s.proven?btn('Choose permanent actions','jump(4)'):'')
 }
 function animate(done){
@@ -490,7 +490,7 @@ function control(){
  '<p>Complete the first CAPA and control-plan rows below. Document a systemic cause, a review date and the authority for removing containment. Training closure does not approve equipment restart or product release.</p>'+
  fields('handover',['Systemic cause and process change','Next review date and owner','Containment removal criteria and authority'])+
  '<h3>Corrective and preventive actions</h3>'+register('CAPA',false)+'<h3>Control plan</h3>'+register('Control plan',false)+
- (s.closed?note('Training review completed. Retain authorization records separately.'):'<dialog id="controlGuide" aria-labelledby="guideTitle"></dialog><button class="primary" onclick="guideControl()">Guide me</button> '+btn('Check closure readiness','closeTraining()'))+tool('8D')+tool('A3')
+ (s.closed?note('Training review completed. Retain authorization records separately.'):'<dialog id="controlGuide" aria-labelledby="guideTitle"></dialog><button class="primary" onclick="guideControl()">Guide me</button> '+btn('Check closure readiness','closeTraining()'))+tool('PFMEA')+tool('8D')+tool('A3')
 }
 function closeTraining(){
  if(emptyRegister()){
@@ -625,12 +625,78 @@ function estimate(){
  values.forEach((v,i)=>s.fields['Benefits-0-'+i]=v);s.closed=false;draw()
 }
 
+const pfHeader=['FMEA type','Item / process','Model year / product family','Process responsibility','Key date','Core team','FMEA number','Page / total','Prepared by','Original date','Revision date']
+const pfCols=['Process step / function and requirements','Potential failure mode','Potential effects of failure','SEV','Classification','Potential causes','OCC','Current prevention controls','Current detection controls','DET','RPN','Recommended actions','Responsibility and planned completion date','Actions taken and actual completion date','SEV','OCC','DET','RPN']
+forms.PFMEA=[]
+toolTips.PFMEA='Review the failure mode and effects. Separate prevention from detection, then document each action and verify its result.'
+function pfCount(){return Number.isInteger(s.pfCount)&&s.pfCount>=0&&s.pfCount<=100?s.pfCount:1}
+function pfSeed(){
+ const m=maps[id],demo=s.example&&id===0
+ const values=['Process FMEA',c.name,s.meta['Process / product'],'','','',c.id+'-PFMEA','1 / 1',s.meta['Prepared by']]
+ if(demo)Object.assign(values,{3:'Welding engineering',4:'Day 10',5:'Production, maintenance, controls and quality',8:'Training team',9:'Day 1',10:'Day 40'})
+ function set(k,v){if(v&&!Object.hasOwn(s.fields,k))s.fields[k]=v}
+ values.forEach((v,j)=>set('pfm-'+j,v))
+ if(!pfCount()||s.pfManual)return
+ const requirements=['Weld seam to specification','Cut to specified length','Maintain heat traceability','Maintain drive cooling','Meet thread specification','Control energy per tonne','Separate pedestrians from vehicles','Supply carts on time']
+ const effects=['Weak seam may reach the customer','Scrap and lost yield','Wrong heat identity at customer','Drive shutdown and lost production','Mating part may fail to fit','Excess energy cost','Potential serious injury','Late dispatch']
+ const row=[requirements[id],c.defect,effects[id],'','',s.proven?c.causes[0]:'','','',s.seen.includes(3)?c.escape:'','','',s.proven?c.fixes[0]+' · '+c.detect:'',[s.fields['CAPA-0-6'],s.fields['CAPA-0-7']].filter(Boolean).join(' · '),s.fixed?c.fixes[0]+' · Simulated pilot. Confirm completion date.':'']
+ if(demo)Object.assign(row,{3:'8',6:'6',7:'Scheduled regulator service',8:'Setpoint check only',9:'7',12:'Maintenance and controls · Day 10',13:'Regulator rebuilt and force interlock tested · Day 10 (simulation)',14:'8',15:'3',16:'2'})
+ row.forEach((v,j)=>set('pf-0-'+j,v))
+}
+function pfValue(i,j){
+ const get=k=>s.fields['pf-'+i+'-'+k]||''
+ if(j!==10&&j!==17)return get(j)
+ const ratings=(j===10?[3,6,9]:[14,15,16]).map(get)
+ return ratings.every(v=>/^(10|[1-9])$/.test(v))?ratings.reduce((a,b)=>a*Number(b),1):''
+}
+function pfRemove(i){
+ if(pfCols.some((_,j)=>pfValue(i,j))&&!confirm('Remove PFMEA row '+(i+1)+'?'))return
+ const count=pfCount()
+ for(let r=i;r<count;r++)pfCols.forEach((_,j)=>{
+  const k='pf-'+r+'-'+j,src='pf-'+(r+1)+'-'+j
+  if(r+1<count&&Object.hasOwn(s.fields,src))s.fields[k]=s.fields[src]
+  else delete s.fields[k]
+ })
+ if(i===0)s.pfManual=true
+ s.pfCount=count-1
+ draw()
+}
+function pfSheet(print){
+ pfSeed()
+ const head=pfHeader.map((label,j)=>{
+  const k='pfm-'+j,v=esc(s.fields[k])
+  return '<label>'+label+(print?' · '+(v||'—'):'<input maxlength="180" data-store="fields" data-key="'+k+'" value="'+v+'">')+'</label>'
+ }).join('')
+ const body=Array.from({length:pfCount()},(_,i)=>'<tr>'+pfCols.map((label,j)=>{
+  const v=pfValue(i,j),score=[3,6,9,14,15,16].includes(j),risk=j===10||j===17
+  const attrs=' data-store="fields" data-key="pf-'+i+'-'+j+'" aria-label="Row '+(i+1)+' '+(j>=13?'after action ':'')+label+'"'
+  let cell=esc(v)||'—'
+  if(!print){
+   if(risk)cell='<output id="risk-'+i+'-'+j+'">'+cell+'</output>'
+   else if(score)cell='<select'+attrs+'><option value="">—</option>'+Array.from({length:10},(_,x)=>'<option '+(+v===x+1?'selected':'')+'>'+(x+1)+'</option>').join('')+'</select>'
+   else cell='<textarea maxlength="1200" rows="5"'+attrs+'>'+esc(v)+'</textarea>'
+   if(j===0)cell+=btn('Remove row','pfRemove('+i+')')
+  }
+  return '<td data-label="'+(j>=13?'After action · ':'')+label+'" class="'+(risk?'pfRisk':score?'pfScore':'')+'">'+cell+'</td>'
+ }).join('')+'</tr>').join('')
+ return '<section class="pf"><h3>Process failure mode and effects analysis</h3><div class="pfHead">'+head+'</div><p>Use one row per failure cause. Rate severity, occurrence and detection from 1 to 10 using your approved criteria. Higher DET means harder to detect. RPN = SEV × OCC × DET. Reassess after verifying actions. Review high severity even with a low RPN.</p>'+(s.example?note('Example ratings are illustrative training assumptions.'):'')+
+ '<div class="scroll"><table><colgroup>'+pfCols.map((_,j)=>'<col class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">').join('')+'</colgroup><thead><tr><th colspan="11">Current process risk</th><th colspan="2">Action plan</th><th colspan="5">Action results</th></tr><tr>'+pfCols.map((v,j)=>'<th class="'+([3,6,9,10,14,15,16,17].includes(j)?'pfScore':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+ (print?'':(pfCount()<100?btn('Add row','s.pfCount=pfCount()+1;draw()'):'')+tool('Control plan')+btn('Return to D7','backD7()'))+'</section>'
+}
+function backD7(){
+ s.doc='8D';visit(7)
+ const d=$('pfLink').closest('details')
+ if(d)d.open=true
+ $('pfLink').scrollIntoView({block:'center'})
+}
 function worksheet(name,print=false,only=-1){
+ if(name==='PFMEA')return pfSheet(print)
  if(Object.hasOwn(s.rows,name))return register(name,print)
  if(print&&['Is / Is Not','5 Whys','6M fishbone'].includes(name))return (name==='5 Whys'?'<h2>'+esc(hypothesis(whyIndex()))+'</h2>':'')+matrix(name)
  return '<div class="'+(name==='A3'?'a3':'formbody')+'">'+forms[name].map(([label,...cols],i)=>{
  if(only>=0&&i!==only)return ''
  let content=fields(sheetKey(name)+'-'+i,cols,print)+(name===fishName&&!print?btn('Trace 5 Whys','traceWhy('+i+')'):'')+(name==='A3'?a3Extra(i):'')
+ if(name==='8D'&&i===7&&!print)content='<button class="primary" id="pfLink" onclick="file(&quot;PFMEA&quot;)">Open PFMEA</button> '+tool('Control plan')+content
  if(name==='A3'&&i===5)content=planTable(print)
  if(name==='A3'&&i===3)content=causePanel(print,content)
  if(print||name==='A3'||only>=0||name==='5W2H')return '<article><h3>'+label+'</h3>'+content+'</article>'
@@ -678,7 +744,7 @@ function documents(){
 }
 function metadata(){return '<div class="fields">'+meta.map(k=>'<label>'+k+'<input maxlength="160" data-store="meta" data-key="'+k+'" value="'+esc(s.meta[k])+'"></label>').join('')+'</div>'}
 function printDoc(){
- let n=s.doc,wide=['A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
+ let n=s.doc,wide=['PFMEA','A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
  let el=document.createElement('div');el.id='paper'
  el.innerHTML='<style>@page{size:'+(wide?'A3 landscape':'A4 portrait')+';margin:12mm}</style><small>TRAINING DRAFT · '+c.id+' · '+(s.closed?'EXERCISE COMPLETE':'OPEN')+'</small><h1>'+n+' · '+c.name+'</h1><div class="record">'+meta.map(k=>'<b>'+k+'</b> '+esc(s.meta[k]||'—')).join(' &nbsp; | &nbsp; ')+'</div>'+(n==='6M fishbone'?fish():'')+worksheet(n,true)+(n==='8D'?'<div class="evidence">'+record()+'</div>':'')
  if(n==='A3')el.insertAdjacentHTML('beforeend','<section style="break-before:page"><h1>'+c.id+' · 4 · Cause analysis · 5 Whys</h1>'+worksheet('5 Whys',true)+'</section>')
@@ -690,7 +756,11 @@ function download(filename,content,type){
 function csv(n){
  let rows=[['Case',c.id,n,'Training draft'],...meta.map(k=>[k,s.meta[k]||''])]
  if(n==='A3'||n==='5 Whys')rows.push(['Fishbone hypothesis',hypothesis(whyIndex())])
- if(Object.hasOwn(s.rows,n))rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
+ if(n==='PFMEA'){
+  pfSeed()
+  rows.push(...pfHeader.map((label,j)=>[label,s.fields['pfm-'+j]||'']),pfCols.map((v,j)=>(j>=13?'After action · ':'')+v),...Array.from({length:pfCount()},(_,i)=>pfCols.map((_,j)=>pfValue(i,j))))
+ }
+ else if(Object.hasOwn(s.rows,n))rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
  else rows.push(['Section','Field','Entry'],...forms[n].flatMap(([title,...labels],i)=>n==='A3'&&i===5?[]:labels.map((v,j)=>[title,v,s.fields[sheetKey(n)+'-'+i+'-'+j]||''])))
  if(n==='A3')rows.push(['6 · Implementation plan'],planCols,...planRows(),['Section','Field','Entry'])
  if(n==='A3')for(const form of [fishName,'5 Whys'])forms[form].forEach(([title,...cols],i)=>cols.forEach((col,j)=>rows.push([form+' · '+title,col,s.fields[sheetKey(form)+'-'+i+'-'+j]||''])))
@@ -713,6 +783,10 @@ $('work').oninput=e=>{
  let {store,key}=e.target.dataset
  if(!store)return
  s[store][key]=e.target.value
+ if(key.startsWith('pf-')){
+  const i=key.split('-')[1]
+  for(const j of [10,17])$('risk-'+i+'-'+j).textContent=pfValue(i,j)||'—'
+ }
  if(store==='fields'){if(s.generated)delete s.generated[key];s.cleared??={};s.cleared[key]=!e.target.value.trim()}
  if(s.closed&&(key.startsWith('CAPA-')||key.startsWith('Control plan-')||key.startsWith('handover-'))){s.closed=false;$('tag').textContent=c.id+' · REVIEW REOPENED';$('next').textContent='Continue → Control';$('line').textContent='Verified'}
  controlProgress()
