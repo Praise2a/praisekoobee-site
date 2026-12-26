@@ -82,6 +82,7 @@ $('auto').onclick=()=>{
 $('one').onclick=tick;$('reset').onclick=()=>start();$('csv').onclick=()=>csv(modes[k][0],sheet())
 function finish(){
  const a=report(k,plan,P,O,R,method,T)
+ if(k===0&&Number.isFinite(a.score))window.dispatchEvent(new CustomEvent('mill-evidence',{detail:a.score}))
  plant?.update({call:a.issue?'gage':''})
  $('heading').textContent=modes[k][0]+' · '+(fixed?'Confirmation':'Results')
  $('coach').innerHTML='Study complete. <a href="#results">Review results ↓</a>'

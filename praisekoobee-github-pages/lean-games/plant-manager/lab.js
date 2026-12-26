@@ -1,3 +1,4 @@
+import {dashboard,readStudy,applyStudy} from './exchange.js'
 import {finance} from './finance.js'
 import {drills,panel,record,scenario} from './safety.js'
 import {booking} from './engine.js'
@@ -16,7 +17,7 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance']
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs']
 const defaults=()=>({drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
@@ -41,6 +42,8 @@ $('angle').onchange=()=>outside?.view($('angle').selectedIndex)
 $('camera').onchange=()=>focus($('camera').value)
 focus('site')
 function save(){
+ s.linkId??=Date.now().toString(36)+Math.random().toString(36).slice(2)
+ if(live)live.after.linkId=s.linkId
  try{localStorage.setItem(key,JSON.stringify({s,plan,live,alerts}));$('saveStatus').textContent='Saved in this browser · '+s.log.length+' shifts closed'}
  catch{$('saveStatus').textContent='Browser storage unavailable. Export before leaving.'}
 }
@@ -162,13 +165,14 @@ function render(){
  $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan)][tab]()
  $('meeting').innerHTML=end?'':briefing(r,last)
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
  pick('pace','Mill speed',[[0,'88% · Low wear'],[1,'96% · Balanced'],[2,'100% · Maximum']])+pick('extra','Staffed time',[[0,'12 h · Standard'],[2,'14 h · +$1,700'],[4,'16 h · +$3,400']])+
  '<small>Forecast assumes no breakdown.</small>'+line('Safety hold',r.safety+' h')+line('Prime output',num(r.good)+' t')+line('Cash flow',money(r.net))+line('Service',plan.service<0?'None':machines[plan.service])+line('Maintenance cost',money(r.maintenance))+line('Extra checks',plan.quality?'Yes':'No')+line('Project',plan.project<0?'None':jobs[plan.project][0])+
  '<div class="'+(r.risk>.2?'alert':'note')+'">'+machines[r.critical]+' · '+pct(r.risk)+' failure risk</div>'
+ if(!end&&s.inspectionHold)$('plan').innerHTML+='<div class="alert">Inspection hold · dispatch blocked. Review Gage R&R in Labs.</div>'
  $('run').hidden=end
  $('run').textContent=s.cleared?'▶ Run day '+s.day:'Review safety check →'
  $('csv').disabled=!last
@@ -193,6 +197,12 @@ document.addEventListener('click',e=>{
  }
  if(action.startsWith('close'))s.tasks[Number(action.slice(5))].done=s.day
  if(action==='rush'||action==='second')plan[action]=!plan[action]
+ if(action.startsWith('study')){
+  const result=readStudy(s,i)??(i>=3?{value:1,stamp:Date.now()}:null)
+  applyStudy(s,plan,i,result)
+  if(i===3)tab=1
+  if(i===8)tab=3
+ }
  if(action.startsWith('answer')){
   if(i===0){s.cleared=true;feedback='';scene()}
   else{s.strikes++;feedback='Hold remains. '+hazard()[4];focus(stations[hazard()[5]]);plant.update({unsafe:true,call:'fault-'+stations[hazard()[5]],reading:'HOLD'})}
@@ -412,5 +422,11 @@ $('csv').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
  a.download='mill-shifts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
+window.addEventListener('storage',e=>{
+ if(!busy&&s.day<=30&&e.key?.startsWith('mill.study.'+s.linkId+'.'+s.day+'.')){
+  if(tab===8)$('work').innerHTML=dashboard(s,plan)
+  else $('status').textContent='Study received · Open Labs to review'
+ }
+})
 scene();render()
 if(live)lock(true);display()

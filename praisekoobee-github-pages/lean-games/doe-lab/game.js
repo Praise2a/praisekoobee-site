@@ -903,6 +903,10 @@ function test(){
 function finish(skip){
  if(skip)loss('Skipped confirmation',20)
  else if(!s.answers.release)return tell('Choose a production decision.')
+ if(!skip&&F.some(f=>f.machine==='welder')){
+  const evidence=result()
+  window.dispatchEvent(new CustomEvent('mill-evidence',{detail:Number(!!evidence?.pass&&evidence.inside.every(x=>x===true)&&s.answers.release==='0')}))
+ }
  go(8)
 }
 function score(){

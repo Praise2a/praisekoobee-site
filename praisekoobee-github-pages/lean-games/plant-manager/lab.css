@@ -52,3 +52,7 @@
 .finboxes>div{background:#eff6f8;border-top:3px solid #067569;padding:12px}
 .finboxes strong{display:block;color:#0c4051;font-size:19px;font-variant-numeric:tabular-nums;margin-top:6px}
 .fininputs input{display:block;width:100%;padding:10px;border:1px solid #adc4cf;border-radius:5px;margin:8px 0;font:inherit}
+.labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+.labgrid section{background:#f5f9fb;border:1px solid #cadbe1;padding:14px;border-radius:8px}
+.labgrid h3{margin:0}
+.labgrid button{display:block;margin-top:10px}

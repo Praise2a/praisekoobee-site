@@ -255,6 +255,7 @@ function view(){
 }
 function render(){
  const r=rows.at(-1),done=shift()===30
+ if(done)window.dispatchEvent(new CustomEvent('mill-evidence',{detail:rows.slice(base).filter(q=>q.reason).length}))
  $('stats').innerHTML=[['Latest mean',fmt(r.m)+' mm'],['Shift signals',rows.slice(base).filter(q=>q.reason).length],['Tubes outside spec',rows.slice(base).flatMap(q=>q.x).filter(bad).length],['Shift cost','$'+money()]].map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')
  $('machine').textContent=done?'Shift complete':held?'Line held':timer?'● Inspecting':r.reason?'Check line':'Ready'
  plant();guidance();$('investigate').hidden=!held

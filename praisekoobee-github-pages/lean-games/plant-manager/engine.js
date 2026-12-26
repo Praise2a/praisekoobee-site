@@ -40,7 +40,7 @@ export function initial(){
  return {stock:350,event:0,day:1,orders,wear:[49,75,32],kits:2,installed:[],last:0,log:[],strikes:0,cleared:false}
 }
 export function queue(s){return s.orders.filter(o=>o.release<=s.day&&!o.ship&&o.left>1e-7)}
-export function next(s,plan,forecast=false){
+export function next(s,plan,forecast=false,modelFailure=false){
  const t=structuredClone(s)
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
@@ -54,7 +54,10 @@ export function next(s,plan,forecast=false){
  const supply=row.opening+row.received+row.expedited
  let strip=Math.min(row.slitLimit,supply)
  row.openYard=inventory(t)
- row.slots=Math.max(0,(plan.slots??1)-(event===2?1:0))
+ row.labDecisions=(t.reviews||[]).filter(v=>v.day===d)
+ row.inspectionHold=!!t.inspectionHold
+ if(row.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
+ row.slots=row.inspectionHold?0:Math.max(0,(plan.slots??1)-(event===2?1:0))
  row.freight=(row.received?550:0)+(plan.rush?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
  if(event)row.events.push(row.condition)
  if(plan.project>=0&&!t.installed.includes(plan.project)){
@@ -87,7 +90,7 @@ export function next(s,plan,forecast=false){
  const critical=t.wear.indexOf(Math.max(...t.wear))
  const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
  row.risk=risk;row.critical=critical
- if(!forecast&&Math.random()<risk)service(critical,true)
+ if(forecast?modelFailure&&risk>0:Math.random()<risk)service(critical,true)
  row.drill=scenario(d,plan.drill)
  row.safety=drills[row.drill]?.[10]||0
  row.stage=0;row.misses=0
