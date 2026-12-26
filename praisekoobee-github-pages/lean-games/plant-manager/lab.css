@@ -48,3 +48,7 @@
 #incident b,#incident h2{color:#96240d}
 #incident button{display:block;margin:10px 0;width:100%;text-align:left;white-space:normal}
 #incident [role=alert]{font-weight:bold;color:#a73012}
+.finboxes,.fininputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.finboxes>div{background:#eff6f8;border-top:3px solid #067569;padding:12px}
+.finboxes strong{display:block;color:#0c4051;font-size:19px;font-variant-numeric:tabular-nums;margin-top:6px}
+.fininputs input{display:block;width:100%;padding:10px;border:1px solid #adc4cf;border-radius:5px;margin:8px 0;font:inherit}

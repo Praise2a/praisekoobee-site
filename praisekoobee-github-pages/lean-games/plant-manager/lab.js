@@ -1,3 +1,4 @@
+import {finance} from './finance.js'
 import {drills,panel,record,scenario} from './safety.js'
 import {booking} from './engine.js'
 import {calendar,report} from './maintenance.js'
@@ -15,7 +16,7 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow']
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance']
 const defaults=()=>({drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
@@ -85,7 +86,7 @@ function briefing(r,last){
  ['Quality',last?num(last.scrap)+' t scrap yesterday':pct(r.defect)+' rejects forecast',3],
  ['Supply',r.blocked||num(r.stock)+' t coils left',6],
  ['Dispatch',r.waiting+' orders waiting',6],
- ['Finance',money(r.receipts)+' due in',5]
+ ['Finance',money(r.receipts)+' due in',7]
  ].map(([name,value,id])=>btn('tab'+id,name+'<br><strong>'+value+'</strong>')).join('')+'</div>'+
  (r.blocked?'<p class="alert">'+r.blocked+' · '+num(r.idle)+' h idle forecast. Review material flow before starting.</p>':'')+
  '<details '+(s.tasks?.some(t=>!t.done)?'open':'')+'><summary>Action register · '+(s.tasks||[]).filter(t=>!t.done).length+' open</summary>'+
@@ -132,7 +133,7 @@ function quality(a,r){
  '<h3>Pipe standards</h3>'+grid(['Product','Ideal t/h','Price per ton'],pipe.map(p=>[p.name,p.rate,money(p.price)]))
 }
 function engineering(){
- return '<h2>Engineering projects</h2><p>Approve one project per day. Benefits begin this shift and last through day 30. Projects use operating cash, separate from maintenance.</p>'+jobs.map(([name,price,description],i)=>'<div class="asset"><b>'+name+'</b><p>'+description+'</p>'+btn('project'+i,s.installed.includes(i)?'Installed':plan.project===i?'Withdraw approval':'Approve · '+money(price),s.installed.includes(i),plan.project===i?'primary':'')+'</div>').join('')
+ return '<h2>Engineering projects</h2>'+btn('tab7','Review project returns →')+'<p>Approve one project per day. Benefits begin this shift and last through day 30. Projects use operating cash, separate from maintenance.</p>'+jobs.map(([name,price,description],i)=>'<div class="asset"><b>'+name+'</b><p>'+description+'</p>'+btn('project'+i,s.installed.includes(i)?'Installed':plan.project===i?'Withdraw approval':'Approve · '+money(price),s.installed.includes(i),plan.project===i?'primary':'')+'</div>').join('')
 }
 function manager(a){
  const final=s.day>30
@@ -155,13 +156,13 @@ function trend(){
 }
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
- if(end)tab=5
+ if(end&&tab!==7)tab=5
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5,i===tab?'active':'')).join('')
+ $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan)][tab]()
  $('meeting').innerHTML=end?'':briefing(r,last)
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
@@ -206,7 +207,12 @@ document.addEventListener('click',e=>{
 $('work').onchange=$('plan').onchange=e=>{
  const {day,field}=e.target.dataset
  const value=Number(e.target.value)
- if(day){
+ const fin=e.target.dataset.fin
+ if(fin){
+  if(!e.target.value||!e.target.checkValidity()){e.target.value='';e.target.required=true;e.target.reportValidity();return}
+  if(fin==='annual'){s.savings??={};s.savings[s.caseId??0]=value}
+  else s[fin]=value
+ }else if(day){
   s.calendar??={}
   if(value===-1)delete s.calendar[day]
   else s.calendar[day]={service:value%3,tech:Math.floor(value/3)}
