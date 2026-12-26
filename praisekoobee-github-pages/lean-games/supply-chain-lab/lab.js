@@ -14,7 +14,7 @@ function graph(series,labels,colors){
 window.paint=(move=false)=>{
  if(move)window.plant?.focus($('camera').value)
  let out=s.log.at(-1)?.shipped||0
- window.plant?.update({running:playing&&out>0,rate:Math.max(.4,out/55),unsafe:false,values:{speed:20},reading:out+' t',crossing:playing?crossing:0})
+ window.plant?.update({running:playing&&out>0,rate:Math.max(.4,out/55),unsafe:false,values:{},readingStation:$('camera').value,reading:out+' t',crossing:playing?crossing:0})
 }
 let crossing=0
 function load(i,seed){

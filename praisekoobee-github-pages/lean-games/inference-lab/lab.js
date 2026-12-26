@@ -47,9 +47,10 @@ function generate(n,seed){
  return [()=>[b+.89+1.12*g(),b],()=>[52+3*g(),51+3*g(),49+3*g()],()=>[+(u()<.052),+(u()<.116)],()=>[145-2.2*(v-20)+.35*(t-850)+3*g(),v,t],()=>[Math.max(0,l-3+5*g()),l],()=>[Math.max(0,2.87+.54*g())]][which]().map(x=>+x.toFixed(3))
  }).map(r=>r.join(', ')).join('\n')
 }
+let sampleStart=0
 window.paint=(move=false)=>{
  if(move)window.plant?.focus(wide?'plant':current()[2])
- window.plant?.update({running:busy,unsafe:false,rate:1.3,values:{speed:20},reading:$('line').textContent,crossing:performance.now()})
+ window.plant?.update({running:busy,unsafe:false,rate:1.3,values:{},readingStation:current()[2],reading:busy?$('bar').value+' / '+$('bar').max:$('line').textContent,crossing:sampleStart})
 }
 let refreshTimer
 function scheduleAnalysis(){
@@ -94,12 +95,12 @@ $('run').onclick=()=>{
  let n=+$('count').value,seed=+$('seed').value
  if(!n||!seed||!$('count').checkValidity()||!$('seed').checkValidity())return $('status').textContent='Choose 12–300 rows and an integer seed from 1 to 999999.'
  if(source==='Edited worksheet'&&!confirm('Replace the edited worksheet with simulated data?'))return
- busy=true;invalidate();$('bar').max=n
+ busy=true;sampleStart=performance.now();$('bar').value=0;invalidate();$('bar').max=n
  let rows=generate(n,seed),i=0
  document.querySelectorAll('nav button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=true)
  $('line').textContent='Running';paint()
  timer=setInterval(()=>{
- i=Math.min(n,i+Math.ceil(n/28));$('bar').value=i;$('status').textContent='Collecting '+i+' of '+n+' rows'
+ i=Math.min(n,i+Math.ceil(n/28));$('bar').value=i;paint();$('status').textContent='Collecting '+i+' of '+n+' rows'
  if(i<n)return
  clearInterval(timer);busy=false;$('line').textContent='Complete';paint()
  document.querySelectorAll('nav button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=false)

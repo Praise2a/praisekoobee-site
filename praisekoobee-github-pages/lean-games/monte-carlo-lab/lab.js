@@ -7,7 +7,7 @@ let data,active=0,busy=false,wide=false,token=0,started=0
 const mission=()=>missions[+$('case').value]
 window.paint=(focus=false)=>{
  if(focus)window.plant?.focus(wide?'plant':mission().cam)
- window.plant?.update({running:busy,values:{speed:20},rate:1.25,unsafe:false,reading:busy?'RUN':'READY',crossing:started})
+ window.plant?.update({running:busy,values:{},readingStation:mission().cam,rate:1.25,unsafe:false,reading:busy?Math.round($('progress').value*100)+'%':data?'COMPLETE':'READY',crossing:started})
 }
 function variable(i){
  let t=+$('type'+i).value
@@ -61,7 +61,7 @@ function run(scroll=false){
  try{
  let end=Math.min(cfg.n,sim.rows.length+Math.max(500,Math.ceil(cfg.n/20)))
  while(sim.rows.length<end)sim.next()
- $('progress').value=end/cfg.n;$('line').textContent=num(end)+' trials'
+ $('progress').value=end/cfg.n;paint();$('line').textContent=num(end)+' trials'
  if(end<cfg.n)return requestAnimationFrame(batch)
  data=analyze(cfg,sim.rows);state(false,num(end)+' paired trials complete · seed '+cfg.seed)
  $('line').textContent='Complete';$('results').hidden=false

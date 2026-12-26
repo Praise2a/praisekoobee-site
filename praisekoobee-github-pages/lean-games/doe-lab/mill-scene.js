@@ -5,13 +5,16 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const controlKeys={uncoiler:'tension',forming:'speed',welder:'power',squeeze:'force',annealer:'temp',cooling:'flow',saw:'length',lathe:'rpm',coating:'pressure'};
 const units={speed:'m/min',tension:'kN',length:'m',power:'kW',force:'kN',temp:'°C',flow:'L/min',rpm:'rpm',pressure:'bar'};
 export function panelReading(id,state){
- if(state.change?.station===id&&!state.unsafe&&!state.running)return state.change.label
+ if(state.unsafe)return 'STOP'
+ if(state.change?.station===id&&!state.running&&state.change.label)return state.change.label
  const key=controlKeys[id],value=state.values?.[key];
- if(state.unsafe)return 'STOP';
- if(state.reject)return 'CHECK';
- if(value!=null)return value+' '+units[key];
+ if(state.reject&&(id==='inspection'||id==='lab'))return 'CHECK'
+ if(state.readouts?.[id]!=null)return state.readouts[id]
+ if(value!=null)return (typeof value==='number'?Number(value.toFixed(4)):value)+' '+units[key];
  if(id==='lathe'&&state.values?.die)return state.values.die;
- return state.reading||(state.running?'RUN':'READY');
+ if(id==='bench'&&state.values?.a!=null)return 'A '+Number((+state.values.a).toFixed(2))+'%'
+ if((id==='inspection'||id==='lab'||state.readingStation===id)&&state.reading!=null&&state.reading!=='')return state.reading
+ return state.running?'RUN':'READY'
 }
 
 export function makeMill(scene,renderer,small) {
@@ -64,7 +67,7 @@ export function makeMill(scene,renderer,small) {
  const tex=(w,h,draw)=>{
    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
    draw(canvas.getContext('2d'),w,h);
-   const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t;
+   const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
  };
  const gradient=tex(128,128,ctx=>{
    const gr=ctx.createRadialGradient(64,64,0,64,64,64);
@@ -77,16 +80,16 @@ export function makeMill(scene,renderer,small) {
  function label(x,y,z,w,h,title,bg='#102535',fg='#f5f3da',size=.58,rotation=[0,0,0]) {
    let key=[title,bg,fg,size,Math.round(10*w/h)].join('/');
    if(!optics.has(key)) {
-     const map=tex(Math.max(96,Math.min(1024,Math.round(108*w/h))),108,(g,W,H)=>{
+     const map=tex(Math.max(96,Math.min(1024,Math.round(160*w/h))),160,(g,W,H)=>{
        g.fillStyle=bg;g.fillRect(0,0,W,H);
        if(title==='stripes'){
          g.fillStyle='#171923';for(let i=-80;i<W;i+=122){g.beginPath();g.moveTo(i,0);g.lineTo(i+54,0);g.lineTo(i+120,H);g.lineTo(i+66,H);g.fill()}
        }else{
-         g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='bold '+(size*H)+'px Arial,sans-serif';
+         g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='bold '+(Math.max(.68,size)*H)+'px Arial,sans-serif';
          g.fillText(title,W/2,H*.535,W*.91);
        }
      });
-     optics.set(key,new T.MeshStandardMaterial({map,roughness:.65,emissiveMap:map,emissive:0x787878}));
+     optics.set(key,new T.MeshBasicMaterial({map,toneMapped:false}));
    }
    batch(flat,optics.get(key),0xffffff,x,y,z,w,h,1,rotation);
  }
@@ -172,7 +175,7 @@ export function makeMill(scene,renderer,small) {
  for(let i=-27;i<=31;i+=6){
    box(i,4.95,-6.95,.36,9.9,.38,navy);
    box(i,.87,-6.95,.43,1.74,.45,gold);
-   label(i,3.68,-6.737,.55,.44,'B'+((i+33)/6),'#ffc120','#12232e');
+   label(i,3.68,-6.737,.55,.44,'B'+((i+33)/6),'#ffd049','#09141b',.74);
  }
  // Loading dock and parked lift truck.
  for(const z of [-4,3.5]){
@@ -290,7 +293,7 @@ export function makeMill(scene,renderer,small) {
    box(x,1.26,z,.76,.62,.36,0x839a9f);
    box(x,1.26,z+.188,.696,.57,.04,dark);
    label(x,1.46,z+.21,.67,.114,tag,'#1c313e','#e9efeb',.76);
-   const map=tex(256,84,()=>{});
+   const map=tex(512,168,()=>{});
    screens.push({id,map});
    dynamic(flat,new T.MeshBasicMaterial({map,toneMapped:false}),x,1.258,z+.211,.615,.23,1);
    for(let j=0;j<4;j++){
@@ -620,10 +623,14 @@ export function makeMill(scene,renderer,small) {
  }));
  streams.frustumCulled=false;scene.add(streams);
  function update(state) {
-   for(const {id,map} of screens) {
+   for(const screen of screens) {
+     const {id,map}=screen
      const g=map.image.getContext('2d'),data=panelReading(id,state);
-     g.fillStyle='#071d29';g.fillRect(0,0,256,84);g.fillStyle=state.unsafe||state.reject?'#ff6551':'#80f5d7';
-     g.font='bold 48px monospace';g.textAlign='center';g.fillText(String(data),128,59,238);
+     const color=state.unsafe||state.reject?'#ffb59c':'#86ffe0'
+     if(screen.text===data&&screen.color===color)continue
+     screen.text=data;screen.color=color
+     g.fillStyle='#03111c';g.fillRect(0,0,512,168);g.fillStyle=color;
+     g.font='bold 116px Arial';g.textBaseline='middle';g.textAlign='center';g.fillText(String(data),256,88,490);
      map.needsUpdate=true;
    }
    blink.color.setHex(state.unsafe?0xff1b11:state.reject?0xff9111:state.running?0x3bffa4:0x7be1ff);
@@ -712,7 +719,7 @@ export function makeMill(scene,renderer,small) {
 }
 
 // One arrival per shift. Each role has a separate reach, review and rest pose.
-export function stationTeam(t,state,draw){
+export function stationTeam(t,state,draw,visit){
  const {stations={},station,change}=state
  const elapsed=change?(performance.now()-change.start)*(state.rate||1)/1000:99
  const ramp=v=>Math.max(0,Math.min(1,v))
@@ -739,6 +746,7 @@ export function stationTeam(t,state,draw){
      const walk=direction?Math.sin(seconds*6.4+direction):Math.sin(left*5.6)*Math.min(1,left*3)
      const dx=direction?0:[-.44,-1.18,.87][role]-left
      const dz=direction?0:[.73,1.04,.92][role]+Math.min(.92,left)
+     if(visit){visit(x+dx,z+dz);continue}
      const gesture=checking?ramp((cycle-2.4)*1.6)*ramp((4.9-cycle)*1.6):0
      const review=checking?ramp((cycle-4.5)*2)*ramp((6.9-cycle)*2):0
      const pivot=role===1?.28*gesture:role===2?-.24*review:-.18*gesture

@@ -1,3 +1,4 @@
+import {millAudio} from './mill-audio.js'
 import {openBuilder} from './builder.js'
 import {advanced} from './advanced.js'
 import {openReports} from './reports.js'
@@ -28,7 +29,7 @@ const modes=['Guided','Practitioner','Expert']
 const prefs=k=>{try{return localStorage.getItem('doe1.'+k)}catch{return null}}
 let memory=true
 function store(k,v){try{localStorage.setItem('doe1.'+k,v)}catch{memory=false}}
-let s,m,id,F,mode=prefs('mode')||modes[0],factory,cam='overview',sound,volume,muted=true,timer,auto=false,fit,fit2,sorted=false
+let s,m,id,F,mode=prefs('mode')||modes[0],factory,cam='overview',sound,audioMix,muted=true,timer,auto=false,fit,fit2,sorted=false
 const split=()=>['2C','2D'].includes(id)
 const surface=()=>['3','4'].includes(id[0])
 const mixture=()=>id[0]==='4'
@@ -281,14 +282,13 @@ function practiceView(){
  $('desk').className=t.full?'facility':''
  $('station').hidden=!!t.full
  $('extra').hidden=!!t.full
- html('tools',btn('audio',icon(muted?'mute':'sound')+' Sound')+btn('leave',s.phase===0?'Start mission':'Resume mission'))
+ html('tools',soundButton()+btn('leave',s.phase===0?'Start mission':'Resume mission'))
  html('track','')
  html('metrics', '<div style="grid-column:1/-1">'+icon('plant')+'Free practice · Practice readings stay separate. Start a mission to record scored trials.</div>')
  html('foottools','')
  const values={power:t.a,speed:t.b,force:t.c,angle:t.d,flow:t.e}
  const status=['Ready','Feeding strip','Welding seam','Inspecting three samples'][t.stage]
- factory?.update({rate:1,inspect:0,crossing:busy?t.crossing:null,change:busy?null:change,running:busy,reject:!busy&&r?.y>=25,values,reading:busy?status:r?fmt(r.y,1):'READY'})
- if(volume)volume.gain.setTargetAtTime(!muted&&busy?.024:0,sound.currentTime,.08)
+ factory?.update({rate:1,unsafe:false,processStage:t.stage,inspect:0,crossing:busy?t.crossing:null,change:busy?null:change,running:busy,reject:!busy&&r?.y>=25,values,reading:busy?status:r?fmt(r.y,1)+' pts':'READY'})
  html('cam','<span><i class="led"></i>'+cameras[cam]+'</span>'+btn('facility',t.full?'Show controls':icon('expand')+' Full facility'))
  html('cameraBar',btn('cam:overview','Overview')+btn('cam:plant','Whole plant')+btn('cam:welder','Welder')+btn('cam:inspection','Inspection')+crewNote())
  html('instrument','<div role="status">'+status+' · '+t.a+' kW · '+t.b+' m/min'+(busy?'<progress max="4" value="'+t.stage+'"></progress>':'')+'</div>')
@@ -341,7 +341,7 @@ function practiceAction(cmd,v){
 function render(scroll=false){
  if(practice)return practiceView()
  save()
- html('tools',(s.phase!==4&&!s.testing?btn('practice',icon('play')+'Free practice','main'):'')+(s.phase!==4&&!s.testing?btn('createDesign','Create design','main')+btn('advanced','Advanced DOE'):'')+btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+btn('audio',icon(muted?'mute':'sound'),'','aria-label="'+(muted?'Enable plant sounds':'Mute plant sounds')+'"'))
+ html('tools',(s.phase!==4&&!s.testing?btn('practice',icon('play')+'Free practice','main'):'')+(s.phase!==4&&!s.testing?btn('createDesign','Create design','main')+btn('advanced','Advanced DOE'):'')+btn('missions',icon('grid')+'Missions')+select('mode','Coaching mode',modes,mode,true)+btn('advisor',icon('compass')+'Advisor')+soundButton())
  html('track',keys.map((k,i)=>'<div '+(s.phase===i?'aria-current="step"':s.phase>i?'class="done"':'')+'><span>'+pad(i+1)+'</span>'+k+'</div>').join(''))
  const meter=(ic,key,value)=>'<div>'+icon(ic)+'<div><small>'+key+'</small><b>'+value+'</b></div></div>'
  html('metrics',meter('plant','Northline Steel &amp; Tube',m.area)+meter('budget','Budget left',cash(m.budget-m.cost*s.used))+meter('clock','Time left',time(m.hours*60-s.used*m.minutes))+meter('box','Stock left',(m.material-m.per*s.used).toLocaleString()+' '+m.stock)+meter('sheet','Per trial',cash(m.cost)))
@@ -587,16 +587,42 @@ function pilot(){
 function look(camera){
  cam=camera;factory?.focus(cam);hud()
 }
-function soundSwitch(){
+let millState={},audioAttempt=0
+function soundButton(){
+ return btn('audio',icon(muted?'mute':'sound')+(muted?' Sound off':' Sound on'),muted?'':'chosen','aria-pressed="'+(!muted)+'" aria-label="Mill sound"')
+}
+function syncSound(state){
+ millState=state
+ audioMix?.update(state,!muted&&!document.hidden)
+}
+document.addEventListener('visibilitychange',()=>syncSound(millState))
+window.addEventListener('pagehide',()=>audioMix?.update(millState,false))
+window.addEventListener('pageshow',()=>syncSound(millState))
+async function soundSwitch(){
+ const attempt=++audioAttempt
  muted=!muted
- if(!muted&&!sound&&window.AudioContext){
- sound=new AudioContext();volume=sound.createGain();volume.gain.value=0
- for(const f of [59,121,178,359]){
- const osc=sound.createOscillator();osc.type=f===59?'triangle':'sine';osc.frequency.value=f;osc.connect(volume);osc.start()
+ const refresh=()=>{
+  const button=document.querySelector('#tools [data-act="audio"]')
+  if(!button)return
+  button.innerHTML=icon(muted?'mute':'sound')+(muted?' Sound off':' Sound on')
+  button.setAttribute('aria-pressed',String(!muted))
+  button.classList.toggle('chosen',!muted)
  }
- volume.connect(sound.destination)
+ refresh()
+ try{
+  if(!muted){
+   if(!audioMix||!sound||sound.state==='closed'){
+    sound=new (window.AudioContext||window.webkitAudioContext)()
+    audioMix=millAudio(sound)
+   }
+   await sound.resume();$('toast').textContent=''
+  }
+  if(attempt===audioAttempt)syncSound(millState)
+ }catch{
+  if(attempt!==audioAttempt)return
+  muted=true;refresh();sound?.close().catch(()=>{});audioMix=null
+  $('toast').textContent='Mill audio unavailable. Check browser sound permissions.'
  }
- sound?.resume();render()
 }
 function levels(i){
  const f=F[i]
@@ -613,9 +639,8 @@ function hud(){
  const reject=!!(s.phase===4&&(s.measured?.reject||s.fault))
  const values={},z=s.phase===4?s.settings:s.phase===7?s.choice:[]
  F.forEach((f,i)=>{if(z?.[i]!=null)values[f.key]=actual(f,z[i])})
- const reading=s.phase===4&&s.measured?fmt(s.measured.y,2):''
- factory?.update({rate:trialStage||s.step==='panel'?rate:1,inspect:trialStage===stages[4]?cycleStart:0,crossing,change:running?null:change,running,unsafe,reject,step:s.step,values,reading})
- if(volume)volume.gain.setTargetAtTime(!muted&&running?.024:0,sound.currentTime,.08)
+ const reading=s.phase===4&&s.measured?fmt(s.measured.y,2)+' '+m.unit:''
+ factory?.update({processStage:0,rate:trialStage||s.step==='panel'?rate:1,inspect:trialStage===stages[4]?cycleStart:0,crossing,change:running?null:change,running,unsafe,reject,step:s.step,values,reading})
  html('cam','<span><i class="led '+(unsafe||reject?'red':'')+'"></i> '+(factory?.mode||'')+' &nbsp; / &nbsp; '+cameras[cam]+'</span>'+btn('expand',icon('expand'),'','aria-label="Expand mill view"'))
  html('cameraBar',btn('cam:overview','Overview',cam==='overview'?'chosen':'')+btn('cam:plant','Plant',cam==='plant'?'chosen':'')+select('camera','Camera',Object.entries(cameras),cam,true)+btn('cam:'+gauge(),'Gauge')+btn('cam:lab','Lab','optional')+crewNote())
  let panel=''
@@ -919,17 +944,17 @@ function controls(cmd,v){
  if(cmd==='practice'){change=null;practice={vary:[0,1],k:2,reps:1,centers:0,batch:0,a:170,b:18,c:44,d:4,e:40,stage:0,rows:[],cam};look('overview');$('main').scrollIntoView();return}
  switch(cmd){
  case 'close':$('drawer').close();break
- case 'createDesign':return openBuilder((station,values,first)=>{
+ case 'createDesign':return openBuilder((station,values,first,reading)=>{
  if(!station){factory?.focus(cam);hud();return}
  if(first)factory?.focus(station)
- factory?.update({running:true,rate:2,unsafe:false,reject:false,values,reading:'DOE'})
+ factory?.update({running:true,change:null,processStage:0,rate:2,unsafe:false,reject:false,values,reading})
  })
  case 'advanced':return advanced((study,x,first)=>{
  if(!study){factory?.focus(cam);hud();return}
  const [station,keys]=({mix:['bench',['a','b','c']],spread:['forming',['gap','speed','tension']],robust:['cooling',['rpm','pressure','flow']]})[study.type]||
  (study.names[0].startsWith('Temperature')?['annealer',['temp','time','flow']]:['welder',['power','speed','force']])
  if(first)factory?.focus(station)
- factory?.update({running:true,rate:2,unsafe:false,reject:false,values:Object.fromEntries(keys.map((k,i)=>[k,+x[i]])),reading:'TRIAL'})
+ factory?.update({running:true,change:null,processStage:0,rate:2,unsafe:false,reject:false,values:Object.fromEntries(keys.map((k,i)=>[k,+x[i]])),reading:'TRIAL'})
  })
  case 'missions':list();break
  case 'load':load(v);break
@@ -1026,7 +1051,7 @@ import('./factory.js').then(({createFactory})=>{
  if(j>=0)s.active=j
  }
  look(c)
- });look(cam)
+ },syncSound);look(cam)
 }).catch(e=>{console.warn('Using static camera',e);hud()})
 if(params.has('selftest')){
  const tests=[...methodChecks(),...core.selfTest(),...surfaceEngine.selfTest(),...tag.selfTest(),campaignTest(core,surfaceEngine)]

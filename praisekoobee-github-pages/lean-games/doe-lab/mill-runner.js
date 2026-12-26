@@ -52,7 +52,7 @@ export function runner(panel,animate,plan,o,table,fill){
     const d=sim.measure(r)
     data.push(d)
     if(delay&&(i%stride===0||i===runs.length-1)){
-     animate(station,d.values,i===0)
+     animate(station,d.values,i===0,fmt(d.y)+' '+unit)
      status.firstChild.textContent=cameras[station]+' · Run '+(i+1)+' / '+runs.length+' · '+unit+' '+fmt(d.y)
      await new Promise(resolve=>setTimeout(resolve,delay))
     }

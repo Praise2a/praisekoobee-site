@@ -65,7 +65,7 @@ function update(){
  $('auto').disabled=done;$('one').disabled=done||!!clock;$('csv').disabled=!count
  $('auto').textContent=clock?'Pause':'Run study'
  $('setup').querySelectorAll('select').forEach(e=>e.disabled=count>0||!!clock)
- plant?.update({running:!!clock,reading:count?value(t.y):'READY',inspect:count?performance.now():0,values:{speed:18},change:!clock&&count?{station:$('camera').value,start:performance.now(),label:value(t.y)}:null})
+ plant?.update({running:!!clock,readingStation:$('camera').value,reading:$('display').textContent,inspect:count?performance.now():0,values:{speed:18},change:!clock&&count?{station:$('camera').value,start:performance.now(),label:$('display').textContent}:null})
  if($('book').open||done||!count)writeSheet()
  if(done)finish()
 }

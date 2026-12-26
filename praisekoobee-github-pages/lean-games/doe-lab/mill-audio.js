@@ -1,0 +1,63 @@
+// A shared motor, ventilation and process soundscape. No samples or network requests.
+export function millAudio(context){
+ const bus=context.createGain(),limiter=context.createDynamicsCompressor()
+ bus.gain.value=0
+ bus.connect(limiter).connect(context.destination)
+ const buffer=context.createBuffer(1,context.sampleRate*5,context.sampleRate)
+ const samples=buffer.getChannelData(0)
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+ function layer(node){
+  const gain=context.createGain()
+  gain.gain.value=0
+  node.connect(gain).connect(bus)
+  return gain.gain
+ }
+ function noise(hz,q,impact=false){
+  const src=context.createBufferSource(),filter=context.createBiquadFilter()
+  if(!impact)src.buffer=buffer
+  src.loop=true
+  filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=q
+  src.connect(filter)
+  const level=layer(filter)
+  if(impact){
+   // Short pairs of rail impacts, timed to strip travel.
+   const pulse=context.createBuffer(1,context.sampleRate*2,context.sampleRate)
+   const a=pulse.getChannelData(0)
+   for(let i=0;i<a.length;i++){
+    const t=i/context.sampleRate
+    a[i]=samples[i]*(Math.exp(-t*28)+(t>.19?.55*Math.exp(-46*(t-.19)):0))
+   }
+   src.buffer=pulse
+  }
+  src.start(0,impact?0:Math.random()*4)
+  return {level,speed:src.playbackRate}
+ }
+ const fan=noise(360,.65),roller=noise(175,1.8),jet=noise(1450,.7),arc=noise(3650,1.5),impact=noise(680,2,true)
+ const motors=[59.8,119.4,237.5,471].map((hz,i)=>{
+  const src=context.createOscillator()
+  src.type=i===0?'triangle':'sine';src.frequency.value=hz
+  const level=layer(src);src.start()
+  return {hz,level,frequency:src.frequency}
+ })
+ function update(state,enabled){
+  const now=context.currentTime
+  const set=(param,value,t=.09)=>param.setTargetAtTime(value,now,t)
+  set(bus.gain,enabled?.56:0,.018)
+  const run=state.running&&!state.unsafe,v=state.values||{},at=state.station
+  const ratio=Math.min(1.8,Math.max(.45,(Number(v.speed)||20)/20))
+  const flow=Math.max(0,Math.min(1.6,(Number(v.flow??42)||0)/42))
+  const power=Math.max(0,Math.min(1.6,(Number(v.power??180)||0)/180))
+  const stage=state.processStage
+  set(fan.level,.24)
+  set(roller.level,run?.45:0)
+  set(impact.level,run?.79:0)
+  set(impact.speed,ratio)
+  set(jet.level,run&&stage!==1?flow*(at==='cooling'?.21:.075):0)
+  set(arc.level,run&&(!stage||stage===2)?power*(at==='welder'?.18:.065):0)
+  motors.forEach(({hz,frequency,level},i)=>{
+   set(frequency,hz*(i===0?1:run?ratio: .72),.22)
+   set(level,(run?.084:.029)/(i+1))
+  })
+ }
+ return {update}
+}

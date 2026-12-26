@@ -49,7 +49,102 @@ function config(id,aspect,flat){
  if(id==='plant')eye.sub(c).multiplyScalar(zScale).add(c);
  return {c,eye,f};
 }
-export function createFactory(container,onPick){
+// Project the same cabinet coordinates in the WebGL and still-image cameras.
+// DOM text stays at device resolution regardless of the render buffer size.
+function instruments(container,camera){
+ const names=['Pay-off','Forming','HF weld','Squeeze','Anneal','Water','Cutoff','Thread','Coating','Gauge','Blending','Test lab']
+ if(getComputedStyle(container).position==='static')container.style.position='relative'
+ const layer=document.createElement('div')
+ layer.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;font-family:Arial,sans-serif;color-scheme:dark'
+ layer.className='mill-instruments'
+ container.append(layer)
+ const items=[]
+ function add(id,xyz,name){
+  const node=document.createElement('div')
+  node.style.cssText='display:none;position:absolute;left:0;top:0;text-align:center;box-sizing:border-box;white-space:nowrap;box-shadow:0 1px 4px #0009;border-radius:3px;'+(id?
+   'background:#071a26f7;border:1px solid #93b5bf;padding:3px 6px;color:#fff;font:600 11px/14px Arial;letter-spacing:.35px;text-transform:uppercase':
+   'background:#ffd049;border:1px solid #422e00;color:#101920;padding:1px 3px;font:700 12px/14px Arial')
+  node.textContent=name
+  const value=document.createElement('div')
+  if(id){
+   value.style.cssText='font:700 16px/19px Arial;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none'
+   node.append(value)
+  }
+  layer.append(node)
+  items.push({id,node,value,point:V(...xyz),name})
+ }
+ Object.entries(panels).forEach(([id,[x,z]],i)=>add(id,[x,1.258,z+.211],String(i+1).padStart(2,'0')+'  '+names[i]))
+ for(let i=1;i<=10;i++)add(null,[6*i-33,3.68,-6.737],'B'+i)
+ for(const z of [-4,3.5])add(null,[-28.71,3.31,z],z<0?'BAY 01':'BAY 02')
+ const coords=V(),occupied=[]
+ let hover='',last=''
+ function draw(state,focus,w,h,time){
+  const overview=focus==='overview'||focus==='plant'
+  const moving=time<3.2||state.running&&state.crossing!=null&&(performance.now()-state.crossing)*(state.rate||1)<4100
+  const key=[moving?time:0,w,h,focus,hover,state.running,state.reject,state.unsafe,camera.matrixWorld.elements,camera.fov,...Object.keys(panels).map(id=>panelReading(id,state))].join('|')
+  if(last===key)return
+  last=key
+  occupied.length=0
+  // Reserve the crew silhouettes, including operators walking across the line.
+  const crew=[]
+  stationTeam(time,state,null,(x,z)=>{
+   coords.set(x,1.95,z).project(camera)
+   if(coords.z<0||coords.z>1)return
+   const cx=(coords.x+1)*w/2,top=(1-coords.y)*h/2
+   const foot=(1-coords.set(x,0,z).project(camera).y)*h/2
+   const radius=Math.abs(foot-top)*.24+4
+   crew.push([cx-radius,top-5,cx+radius,foot+5])
+  })
+  const score=id=>!id?0:id===hover?4:id===focus?3:state.change?.station===id?2:1
+  for(const {node,id,point,value,name} of items.slice().sort((a,b)=>score(b.id)-score(a.id))){
+   node.style.display='none'
+   coords.copy(point).project(camera)
+   const x=Math.round((coords.x+1)*w/2),y=Math.round((1-coords.y)*h/2)
+   if(coords.z<0||coords.z>1||x<0||x>w||y<0||y>h)continue
+   const primary=id&&score(id)>1
+   const close=id===focus&&!overview&&h>245
+   if(id&&camera.position.z<point.z)continue
+   if(id){
+    const data=String(panelReading(id,state))
+    if(!primary&&(!overview||['READY','RUN','STOP','CHECK','END'].includes(data)))continue
+    node.style.borderColor=state.unsafe||state.reject?'#ff996f':state.running?'#5affbe':'#93b5bf'
+    node.style.padding=close?'5px 6px':'3px 6px'
+    node.style.fontSize=close?'12px':'11px'
+    value.style.fontSize=close?'19px':'16px'
+    value.style.lineHeight=close?'23px':'19px'
+    value.textContent=data
+    value.style.color=state.unsafe||state.reject?'#ffb59c':'#86ffe0'
+   }else if(!overview||y<10||w<500||focus==='plant'&&name.startsWith('BAY')||y<56&&(x<155||x>w-154))continue
+   const width=id?Math.ceil(Math.max(close?110:90,name.length*7+16,dataWidth(value.textContent,close))):name.length*8+10
+   const height=id?(close?49:41):18
+   if(width>w||height>h)continue
+   let l=Math.max(0,Math.min(w-width,Math.round(x-width/2)))
+   let t=Math.round(y-height/2)
+   if(id){
+    const raised=coords.copy(point)
+    raised.y=2.45
+    raised.project(camera)
+    t=Math.max(5,Math.min(h-height,Math.round((1-raised.y)*h/2-height)))
+    const edge=w<500?100:155,right=w<500?130:154
+    if(t<52&&primary&&w>=edge+width+right)l=Math.max(edge,Math.min(l,w-width-right))
+    for(const [a,b,c,d] of crew){
+     if(l<c&&l+width>a&&t<d)t=Math.min(t,Math.floor(b-height))
+    }
+    if(t<0||t<52&&(l<edge||l+width>w-right))continue
+   }
+   if(occupied.some(([a,b,c,d])=>l<c+4&&l+width>a-4&&t<d+4&&t+height>b-4))continue
+   if(!primary&&Math.abs(l+width/2-x)>width*.32)continue
+   occupied.push([l,t,l+width,t+height])
+   node.style.width=width+'px'
+   node.style.transform='translate('+l+'px,'+t+'px)'
+   node.style.display='block'
+  }
+ }
+ const meter=document.createElement('canvas').getContext('2d')
+ function dataWidth(s,close){meter.font=close?'bold 19px Arial':'bold 16px Arial';return meter.measureText(s).width+18}
+ return {draw,hover:id=>{hover=id},dispose:()=>layer.remove()}
+}
+export function createFactory(container,onPick,onState){
  let canvas=document.createElement('canvas');
  canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';
  canvas.setAttribute('aria-label','Tube line. Drag to orbit, select a machine to operate it.');
@@ -60,6 +155,7 @@ export function createFactory(container,onPick){
  let renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
+ const displays=instruments(container,camera)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){
    width=Math.max(1,container.clientWidth);height=Math.max(1,container.clientHeight);
@@ -77,7 +173,7 @@ export function createFactory(container,onPick){
  }
  function focus(id){
    if(!Object.hasOwn(targets,id))return;
-   focusID=id;state.station=id
+   focusID=id;state.station=id;displays.hover('');onState?.(state)
    if(panels[id])state.arrived=true
    mill?.update(state);
    if(reduce.matches||flat){snap(id);return}
@@ -86,7 +182,7 @@ export function createFactory(container,onPick){
    dirty=true;
  }
  function update(next){
-   state={...state,...next};
+   state={...state,...next};onState?.(state);
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -108,12 +204,12 @@ export function createFactory(container,onPick){
      camera.fov=T.MathUtils.lerp(pending.f0,pending.f,p);camera.updateProjectionMatrix();
      if(a>=1)pending=null;
    }
-   if(flat){flat.draw(t,travel,state);return}
-   orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);
+   if(flat){flat.draw(t,travel,state);displays.draw(state,focusID,width,height,t);return}
+   orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);displays.draw(state,focusID,width,height,t);
  }
  try{
    if(params.get('flat')==='1')throw new Error('2D view requested');
-   const context=canvas.getContext('webgl2',{antialias:!small,alpha:false,preserveDrawingBuffer:false});
+   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:false});
    if(!context)throw new Error('No WebGL2');
    const adapter=context.getExtension('WEBGL_debug_renderer_info');
    const backend=adapter?context.getParameter(adapter.UNMASKED_RENDERER_WEBGL):'';
@@ -121,8 +217,8 @@ export function createFactory(container,onPick){
      context.getExtension('WEBGL_lose_context')?.loseContext();
      throw new Error('Software graphics');
    }
-   renderer=new T.WebGLRenderer({canvas,context,antialias:!small});
-   renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.5));
+   renderer=new T.WebGLRenderer({canvas,context,antialias:true});
+   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.01;
    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
@@ -138,7 +234,7 @@ export function createFactory(container,onPick){
  }
  function useStills(){
    mode='2D';canvas.remove();orbit?.dispose();mill?.dispose();renderer?.dispose();renderer=orbit=mill=null;
-   canvas=canvas.cloneNode(false);container.append(canvas);
+   canvas=canvas.cloneNode(false);container.prepend(canvas);
    canvas.style.touchAction='pan-y';canvas.style.cursor='default';
    canvas.setAttribute('aria-label','Tube line. Select a machine for a closer view.');
    flat=makeFlat(canvas,camera,()=>dirty=true);
@@ -168,8 +264,11 @@ export function createFactory(container,onPick){
    canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null});
    canvas.addEventListener('pointermove',e=>{
      if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)down=null;
-     canvas.style.cursor=e.buttons&&!flat?'grabbing':station(e)?'pointer':flat?'default':'grab';
+     const hit=station(e)
+     displays.hover(e.buttons?'':hit);dirty=true
+     canvas.style.cursor=e.buttons&&!flat?'grabbing':hit?'pointer':flat?'default':'grab';
    });
+   canvas.addEventListener('pointerleave',()=>{displays.hover('');dirty=true})
    canvas.addEventListener('pointercancel',()=>{down=null});
    canvas.addEventListener('pointerup',e=>{
      if(down&&e.button===0){let id=station(e);if(id)onPick(id)}
@@ -181,7 +280,7 @@ export function createFactory(container,onPick){
  if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true});observer.observe(container)}
  token=requestAnimationFrame(render);
  return {focus,update,get mode(){return mode},dispose(){
-   disposed=true;size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   disposed=true;displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};
 }
@@ -202,7 +301,7 @@ function makeFlat(canvas,camera,refresh) {
    photo=cache.get(id);
  }
  function resize(width,height){
-   const dpr=Math.min(devicePixelRatio,1.5);
+   const dpr=Math.min(devicePixelRatio,2);
    canvas.width=width*dpr;canvas.height=height*dpr;
    ctx.scale(dpr,dpr);w=width;h=height;
  }
@@ -238,12 +337,10 @@ function makeFlat(canvas,camera,refresh) {
    // Paint readouts in cabinet coordinates. This keeps the displays in perspective
    // across narrow viewports without hiding the actual controls in the HUD.
    for(const [station,[px,pz]] of Object.entries(panels)){
-     if(!state.crewChecks&&id!==station&&id!=="overview"&&id!=="plant")continue;
      const [x,y,z]=project(px,1.258,pz+.211);
      if(z<0||z>1||x<0||x>w||y<0||y>h)continue;
      const [ax,ay]=project(px+.306,1.258,pz+.211),[bx,by]=project(px,1.143,pz+.211);
      const value=panelReading(station,state);
-     if(value==='READY')continue;
      ctx.save();ctx.transform((ax-x)/120,(ay-y)/120,(bx-x)/42,(by-y)/42,x,y);
      ctx.fillStyle='#071d29';ctx.fillRect(-124,-44,248,88);ctx.fillStyle=c;
      ctx.font='bold 53px monospace';ctx.textAlign='center';ctx.fillText(value,0,18,231);
