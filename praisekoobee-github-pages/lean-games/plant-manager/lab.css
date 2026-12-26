@@ -14,3 +14,11 @@
 #detail,#trace{color:#c1dae7}
 #trend{background:repeating-linear-gradient(#ffffff15 0 1px,transparent 1px 33%);display:block}
 @media(max-width:650px){#assets{grid-template-columns:1fr}#assets br{display:none}}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin:12px 0}
+.brief button{text-align:left;background:#f3f8fa;color:#396079;line-height:1.8;font-weight:400}
+.brief strong{color:#06384c}
+#meeting:empty{display:none}
+#work select,#task{max-width:100%;margin:8px 0}
+#stream{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#stream button{flex:1 1 120px;background:#0c464d;color:#dbfff6;border:1px solid #387577;padding:9px;font-size:13px}
+#stream button:hover{background:#006b62}

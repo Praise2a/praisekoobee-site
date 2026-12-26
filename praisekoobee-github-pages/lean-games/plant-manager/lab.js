@@ -1,7 +1,7 @@
 import {campus} from './campus.js'
 let live=null,alerts=[]
 import {createFactory} from '../doe-lab/factory.js'
-import {initial,queue,stats,next,pipe,cases,jobs,machines,stations} from './engine.js'
+import {inventory,initial,queue,stats,next,pipe,cases,jobs,machines,stations} from './engine.js'
 const $=id=>document.getElementById(id)
 const num=n=>n.toLocaleString('en-US',{maximumFractionDigits:1}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),pct=n=>n===null?'—':num(n*100)+'%'
 const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
@@ -9,9 +9,9 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager']
-const defaults=()=>({pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
-const key='erw.manager.v1'
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow']
+const defaults=()=>({delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
+const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 try{const save=JSON.parse(localStorage.getItem(key));if(save){live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
@@ -31,12 +31,51 @@ function safety(){
  '<small>Choose the best response. An unsafe choice keeps the mill stopped.</small>'+[0,1,2].map(i=>btn('answer'+((i-correct+3)%3),answers[(i-correct+3)%3],false,'choice')).join('')+(feedback?'<div role="alert" class="alert">'+feedback+'</div>':''))+
  '<p class="muted">Training only. Authorized personnel must verify site controls before any real restart.</p>'
 }
+function logistics(r){
+ return '<h2>Material flow · shift forecast</h2><p>Coils arrive before startup. The slitter prepares strip in scheduled pipe order. Unused coils carry forward.</p>'+
+ pick('delivery','Gate booking · $550 per delivery',[[0,'Skip delivery'],[120,'120 t'],[240,'240 t'],[360,'360 t']])+
+ btn('rush',plan.rush?'Cancel express delivery':'Express 120 t · $3,200')+
+ line('Opening + received + express',[r.opening,r.received,r.expedited].map(num).join(' + ')+' t')+
+ line('Slitter capacity',r.slitLimit+' t')+btn('second',plan.second?'Release relief crew':'Relief crew · +160 t · $1,800')+
+ line('Strip consumed',num(r.gross)+' t')+line('Coils remaining',num(r.stock)+' t')+
+ '<h3>Finished goods and dispatch</h3><p>Ship complete orders by earliest due date. One carrier booking covers one order. The first slot is included.</p>'+
+ pick('slots','Carrier bookings',[[0,'Hold all loads'],[1,'1 order'],[2,'2 orders · +$900'],[3,'3 orders · +$1,800']])+
+ line('Available after disruptions',r.slots+' slots')+line('Shipped',num(r.shipped)+' t')+line('Closing yard',num(r.yard)+' t · '+r.waiting+' ready orders')+
+ grid(['Order','Pipe','In yard now','Due'],s.orders.filter(o=>!o.ship&&o.release<=s.day).map(o=>[o.id,pipe[o.sku].name,num(o.qty-o.left)+' t',o.due]))+
+ line('Delivery, relief and booking fees',money(r.freight))
+}
+function financial(){
+ const total=k=>s.log.reduce((v,r)=>v+(r[k]??0),0)
+ const e=total('ebitda'),sales=total('sales'),good=total('good')
+ return '<h3>Financial statement · closed shifts</h3>'+
+ [['Invoiced sales',sales],['Steel consumed',total('steel')],['Change in yard value',680*inventory(s)],['Labor',total('labor')],['Electricity',total('energy')],['Service and parts',total('maintenance')],['Quality checks',total('checks')],['Logistics and relief',total('freight')],['Late penalties',total('late')],['EBITDA',e],['Capital projects',total('investment')],['Outstanding invoices',s.receivable||0],['Scrap steel · included above',total('scrapCost')]].map(([k,v])=>line(k,money(v))).join('')+
+ line('EBITDA margin',sales?pct(e/sales):'—')+line('Operating spend per prime ton',good?money((total('cost')-total('investment'))/good):'—')+
+ '<p>EBITDA means earnings before interest, taxes, depreciation and amortization. Add the change in finished stock at steel cost to sales and subtract operating spending. Cash also deducts projects and excludes unpaid invoices. Final invoices remain collectible after day 30.</p>'
+}
+function briefing(r,last){
+ const open=s.orders.filter(o=>!o.ship&&o.release<=s.day).sort((a,b)=>a.due-b.due)[0]
+ return '<div class="row"><h2>07:00 · Day '+s.day+' meeting</h2><strong>'+r.condition+'</strong></div>'+
+ '<div class="brief">'+[
+ ['Scheduling',open?'#'+open.id+' due day '+open.due:'No orders due',1],
+ ['Maintenance',machines[r.critical]+' · '+pct(r.risk)+' risk',2],
+ ['Quality',last?num(last.scrap)+' t scrap yesterday':pct(r.defect)+' rejects forecast',3],
+ ['Supply',r.blocked||num(r.stock)+' t coils left',6],
+ ['Dispatch',r.waiting+' orders waiting',6],
+ ['Finance',money(r.receipts)+' due in',5]
+ ].map(([name,value,id])=>btn('tab'+id,name+'<br><strong>'+value+'</strong>')).join('')+'</div>'+
+ (r.blocked?'<p class="alert">'+r.blocked+' · '+num(r.idle)+' h idle forecast. Review material flow before starting.</p>':'')+
+ '<details '+(s.tasks?.some(t=>!t.done)?'open':'')+'><summary>Action register · '+(s.tasks||[]).filter(t=>!t.done).length+' open</summary>'+
+ '<select id="task" aria-label="Department action">'+actions.map(x=>'<option>'+x+'</option>').join('')+'</select> '+btn('assign','Assign for next shift')+
+ (s.tasks||[]).map((t,i)=>line(actions[t.id]+' · due '+t.due,t.done?'Closed day '+t.done:btn('close'+i,t.due<s.day?'Overdue · close':'Mark complete'))).join('')+'</details>'
+}
+const actions=['Maintenance · review wear','Logistics · verify coils','Quality · inspect rejects','Sales · confirm transport','Safety · review near miss']
+
 function scheduling(r){
  const q=queue(s)
  return '<h2>Dispatch queue</h2><p>Move a released order to the front. The mill runs down the queue and carries unfinished tons into tomorrow. A size change takes '+(s.installed.includes(0)||plan.project===0?'0.5':'1.25')+' h.</p>'+
- (q.length?grid(['Order','Pipe','Due','Open t','Est. today t','Priority'],q.map((o,i)=>['#'+o.id,pipe[o.sku].name,'Day '+o.due+(o.due<s.day?' · late':''),num(o.left),num(r.lots.find(x=>x.id===o.id)?.good||0),btn('first'+o.id,i?'Run first':'First',!i)])):'<p class="note">All released orders have shipped. Use spare capacity for service.</p>')+
+ (q.length?grid(['Order','Pipe','Due','Open t','Est. today t','Priority'],q.map((o,i)=>['#'+o.id,pipe[o.sku].name,'Day '+o.due+(o.due<s.day?' · late':''),num(o.left),num(r.lots.find(x=>x.id===o.id)?.good||0),btn('first'+o.id,i?'Run first':'First',!i)])):'<p class="note">No released tons left to roll. Check dispatch. Use spare capacity for service.</p>')+
  '<h3>Capacity plan · '+r.hours+' hours</h3><div class="timeline">'+[r.run,r.setup,r.pm,r.idle].map((n,i)=>'<div style="background:'+['#09746b','#d98929','#37649a','#dce5ed'][i]+';width:'+100*n/r.hours+'%"></div>').join('')+'</div><p>Run '+num(r.run)+' h · Setup '+num(r.setup)+' h · Service '+num(r.pm)+' h · Idle '+num(r.idle)+' h</p>'+
- '<details><summary>All customer orders and due dates</summary>'+grid(['Order','Pipe','Release','Due','Order t','Shipped'],s.orders.slice().sort((a,b)=>a.id-b.id).map(o=>[o.id,pipe[o.sku].name,o.release,o.due,o.qty,o.ship?'Day '+o.ship:'Open']))+'</details>'
+ '<details><summary>All customer orders and due dates</summary>'+grid(['Order','Pipe','Release','Due','Order t','Shipped'],s.orders.slice().sort((a,b)=>a.id-b.id).map(o=>[o.id,pipe[o.sku].name,o.release,o.due,o.qty,o.ship?'Day '+o.ship:o.left?'Open':'Ready']))+'</details>'
 }
 function maintenance(a){
  return '<h2>Total productive maintenance</h2><p>One crew can service one asset per shift. Wear above 60% increases failure risk. Each intervention uses one kit. Without a kit, add 1.5 h and $2,600 for emergency supply.</p>'+
@@ -55,12 +94,12 @@ function engineering(){
 function manager(a){
  const final=s.day>30
  const passed=a.cash>0&&a.delivery>=.95&&a.pm<=100000&&a.oee>=.8&&s.orders.every(o=>o.ship)
- const lost=[['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['No orders / idle',a.idle],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
- return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / 18')+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.sales,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
- '<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
- (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
+ const lost=[['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
+ return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / 18')+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
+ financial()+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
+ (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
 }
-const headers=['Day','Good t','Scrap t','Setup h','Service h','Repair h','Idle h','OEE','Cash flow']
+const headers=['Day','Coils t','Yard t','Sent t','Invoices','Receipts','Good t','Scrap t','Setup h','Service h','Repair h','Idle h','OEE','Cash flow']
 function trend(){
  const scale=Math.max(320,...s.log.map(r=>r.good))
  const bars=s.log.map((r,i)=>{
@@ -79,7 +118,8 @@ function render(){
  $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r)][tab]()
+ $('meeting').innerHTML=end?'':briefing(r,last)
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
  pick('pace','Mill speed',[[0,'88% · Low wear'],[1,'96% · Balanced'],[2,'100% · Maximum']])+pick('extra','Staffed time',[[0,'12 h · Standard'],[2,'14 h · +$1,700'],[4,'16 h · +$3,400']])+
@@ -88,7 +128,7 @@ function render(){
  $('run').hidden=end
  $('run').textContent=s.cleared?'▶ Run day '+s.day:'Review safety check →'
  $('csv').disabled=!last
- $('history').innerHTML=last?trend()+grid(headers,[...s.log].reverse().map(r=>[r.day,...[r.good,r.scrap,r.setup,r.pm,r.repair,r.idle].map(num),pct(r.earned/r.hours),money(r.net)])):'Close your first shift to begin the production record.'
+ $('history').innerHTML=last?trend()+grid(headers,[...s.log].reverse().map(r=>[r.day,num(r.stock),num(r.yard),num(r.shipped),money(r.sales),money(r.receipts),...[r.good,r.scrap,r.setup,r.pm,r.repair,r.idle].map(num),pct(r.earned/r.hours),money(r.net)])):'Close your first shift to begin the production record.'
  save()
 }
 function scene(){
@@ -98,7 +138,17 @@ document.addEventListener('click',e=>{
  const action=e.target.closest('[data-action]')?.dataset.action
  if(!action||busy)return
  const i=Number(action.slice(-1))
- if(action.startsWith('tab'))tab=i
+ if(action.startsWith('tab')){
+  tab=i
+  if(e.target.closest('#meeting'))$('nav').scrollIntoView({block:'start'})
+ }
+ if(action==='assign'){
+  s.tasks??=[]
+  const id=$('task').selectedIndex
+  if(!s.tasks.some(t=>t.id===id&&!t.done))s.tasks.push({id,due:s.day+1})
+ }
+ if(action.startsWith('close'))s.tasks[Number(action.slice(5))].done=s.day
+ if(action==='rush'||action==='second')plan[action]=!plan[action]
  if(action.startsWith('answer')){
   if(i===0){s.cleared=true;feedback='';scene()}
   else{s.strikes++;feedback='Hold remains. '+hazard()[4];focus(stations[hazard()[5]]);plant.update({unsafe:true,call:'fault-'+stations[hazard()[5]],reading:'HOLD'})}
@@ -110,7 +160,7 @@ document.addEventListener('click',e=>{
  if(action==='buy'||action==='quality')plan[action]=!plan[action]
  render()
 })
-$('plan').onchange=e=>{plan[e.target.dataset.field]=Number(e.target.value);render()}
+$('work').onchange=$('plan').onchange=e=>{plan[e.target.dataset.field]=Number(e.target.value);render()}
 // CONTROL
 let paused=true,waiting=false,selected=1,historyData=[],lastPhase='',motion=0
 const map=campus($('campus'),i=>{
@@ -118,6 +168,13 @@ const map=campus($('campus'),i=>{
  $('area').selectedIndex=i
 })
 $('area').selectedIndex=4
+Array.from($('stream').children).forEach((button,i)=>button.onclick=()=>{
+ if(i===2||i===3)focus(i===2?'forming':'inspection')
+ else{focus('site');$('area').selectedIndex=i===4?5:0}
+ if(!busy&&s.day<=30){
+  tab=[6,6,1,3,6][i];render();$('nav').scrollIntoView({block:'nearest'})
+ }
+})
 machines.forEach((name,i)=>{
  const button=document.createElement('button')
  button.onclick=()=>{selected=i;focus(stations[i])}
@@ -149,6 +206,8 @@ function display(){
    run+=hours
   }
  }
+ const yard=inventory(s)+good,coils=r?r.opening+r.received+r.expedited-good/(1-r.defect):s.stock??350
+ if(r&&phase==='Idle'&&r.blocked)phase=r.blocked
  const hour=7+time,clock=[Math.floor(hour),Math.floor(hour*60)%60].map(n=>String(n).padStart(2,'0')).join(':')
  const fault=phase.startsWith('Repair'),rolling=phase.startsWith('Rolling'),active=rolling&&!paused
  if(fault&&!live.ack&&!waiting){
@@ -164,7 +223,7 @@ function display(){
   plant.update({running:active,unsafe:fault,reading:active?pct(r.pace):fault?'FAULT':'HOLD',values:{speed:active?20*r.pace:0},call:waiting?'fault-'+stations[r.station]:''})
  }
  $('clock').textContent=s.day>30?'Closed':clock
- $('output').textContent=live?num(good)+' t good · '+num(run)+' h run':s.log.length?'Last shift · '+num(s.log.at(-1).good)+' t good':'Shift starts at 07:00'
+ $('output').textContent=live?num(good)+' t good · '+num(run)+' h run · '+num(yard)+' t in yard':s.log.length?'Last shift · '+num(s.log.at(-1).good)+' t good':'Shift starts at 07:00'
  $('progress').value=r?time/r.hours:s.day>30?1:0
  $('pause').disabled=!busy||waiting
  $('pause').textContent=busy&&paused?'Resume':'Pause'
@@ -185,9 +244,16 @@ function display(){
  $('trend').innerHTML='<polyline fill="none" stroke="#60ecd0" stroke-width="2.5" points="'+historyData.map((a,i)=>[900-(historyData.length-i-1)*15,45-.45*a[selected]]).join(' ')+'"/>'
  const message=alerts.length?'Alarm log · '+alerts.join('  /  '):'No breakdowns recorded'
  if($('alarm').textContent!==message)$('alarm').textContent=message
+ const current=s.orders.find(o=>phase.endsWith('#'+o.id))
+ const gross=r?good/(1-r.defect):0
+ const stream=['Coils · '+num(coils)+' t','Slit · '+num(gross)+' t',current?pipe[current.sku].name:'Mill · '+(busy?phase:'Standby'),'Scrap · '+num(gross-good)+' t','Yard · '+num(yard)+' t']
+ stream.forEach((value,i)=>{
+  const b=$('stream').children[i]
+  if(b.textContent!==value)b.textContent=value
+ })
  const shipped=s.orders.filter(o=>o.ship).length
- $('detail').textContent=[s.orders.filter(o=>o.release<=s.day&&!o.ship).length+' open released orders',s.kits+' repair kits at shift start',rolling?'Mill under load':'Standby',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',shipped+' orders shipped through last close'][$('area').selectedIndex]
- if(!$('yard').hidden)map(motion,hour,active,good>0,!!r&&r.sales>0&&good>=r.good-.01)
+ $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',rolling?'Mill under load':'Standby',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped'][$('area').selectedIndex]
+ if(!$('yard').hidden)map(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01)
 }
 $('pause').onclick=()=>{paused=!paused;display();save()}
 $('ack').onclick=()=>{

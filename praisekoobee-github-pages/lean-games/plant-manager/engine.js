@@ -21,20 +21,36 @@ export const cases=[
  ['Welding fumes are accumulating after extraction stops.','Stop the affected work and request ventilation assessment and clearance.','Rotate operators more often.','Open a door and assume the air is safe.','Exposure control needs verified ventilation and site clearance.',1],
  ['An alarm sounds during a smoke event at the drive cabinet.','Follow the emergency plan, evacuate and report to the muster point.','Finish the pipe first.','Wait at the cabinet for a supervisor.','Emergency response takes priority over production.',0]
 ]
+export const conditions=['Normal operations','Supplier delayed · no inbound coils','Carrier shortage · one fewer loading slot','Peak tariff · electricity doubles','Slitter crew absent · capacity falls to 160 t']
+export function inventory(s){
+ return s.orders.reduce((v,o)=>v+(o.ship?0:o.qty-o.left),0)
+}
 export function initial(){
  const orders=[]
  for(let k=0;k<6;k++)for(let i=0;i<3;i++){
   const sku=(k+i)%3, qty=pipe[sku].rate*[17,19,16][i]
   orders.push({id:101+orders.length,sku,qty,left:qty,release:k*5+1,due:k*5+[2,4,5][i],ship:0})
  }
- return {day:1,orders,wear:[49,75,32],kits:2,installed:[],last:0,log:[],strikes:0,cleared:false}
+ return {stock:350,event:0,day:1,orders,wear:[49,75,32],kits:2,installed:[],last:0,log:[],strikes:0,cleared:false}
 }
-export function queue(s){return s.orders.filter(o=>o.release<=s.day&&!o.ship)}
+export function queue(s){return s.orders.filter(o=>o.release<=s.day&&!o.ship&&o.left>1e-7)}
 export function next(s,plan,forecast=false){
  const t=structuredClone(s)
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
+ const event=t.event||0
+ row.condition=conditions[event]
+ row.opening=t.stock??350
+ row.received=event===1?0:(plan.delivery??240)
+ row.expedited=plan.rush?120:0
+ row.slitLimit=(event===4?160:320)+(plan.second?160:0)
+ const supply=row.opening+row.received+row.expedited
+ let strip=Math.min(row.slitLimit,supply)
+ row.openYard=inventory(t)
+ row.slots=Math.max(0,(plan.slots??1)-(event===2?1:0))
+ row.freight=(row.received?550:0)+(plan.rush?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
+ if(event)row.events.push(row.condition)
  if(plan.project>=0&&!t.installed.includes(plan.project)){
   t.installed.push(plan.project)
   row.investment=jobs[plan.project][1]
@@ -66,26 +82,50 @@ export function next(s,plan,forecast=false){
  for(const order of queue(t)){
   const product=pipe[order.sku]
   const setup=t.last===order.sku?0:t.installed.includes(0)?.5:1.25
-  if(available<=setup+1e-7)break
+  if(strip<1e-7||available<=setup+1e-7)break
   t.last=order.sku
   const rate=product.rate*pace
-  const hours=Math.min(available-setup,order.left/(rate*(1-defect)))
+  const hours=Math.min(strip/rate,available-setup,order.left/(rate*(1-defect)))
   const gross=hours*rate, good=Math.min(order.left,gross*(1-defect))
-  order.left-=good
+  strip=Math.max(0,strip-gross);order.left-=good
   row.setup+=setup;row.run+=hours;row.good+=good;row.gross+=gross;row.earned+=good/product.rate
   row.lots.push({id:order.id,good,hours,setup})
   available-=hours+setup
   if(order.left<1e-7){
-   order.left=0;order.ship=d;row.sales+=order.qty*product.price
-   row.events.push('#'+order.id+' shipped'+(d>order.due?' late':' on time'))
+   order.left=0
+   row.events.push('#'+order.id+' bundled')
   }
  }
+ row.stock=t.stock=Math.max(0,supply-row.gross)
+ row.blocked=strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
+ if(row.blocked)row.events.push(row.blocked)
+ row.shipped=0
+ const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
+ for(const order of ready.slice(0,row.slots)){
+  order.ship=d;row.sales+=order.qty*pipe[order.sku].price
+  row.shipped+=order.qty
+  row.events.push('#'+order.id+' dispatched')
+ }
+ row.waiting=ready.filter(o=>!o.ship).length
+ row.yard=inventory(t)
+ row.receipts=t.receivable||0
+ row.receivable=t.receivable=row.sales
+ row.energy=(row.run*1100+row.hours*80)*(event===3?.24:.12)
+ row.labor=9000+plan.extra*850
+ row.checks=plan.quality?850:0
+ row.steel=row.gross*680
+ row.scrapCost=(row.gross-row.good)*680
  row.idle=Math.max(0,available)
  t.wear=t.wear.map((v,i)=>Math.min(100,v+[7,10,8][i]*wearRate*row.run/12))
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
- row.cost=row.maintenance+row.investment+row.gross*680+plan.extra*850+9000+row.late+(plan.quality?850:0)
- row.net=row.sales-row.cost
+ row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy
+ row.net=row.receipts-row.cost
+ row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
+ if(!forecast){
+  const draw=Math.random()
+  t.event=draw<.6?0:Math.min(4,1+Math.floor((draw-.6)*10))
+ }
  row.pace=pace;row.quality=plan.quality
  t.log.push(row);t.day++;t.cleared=false
  return t

@@ -82,7 +82,7 @@ export function campus(canvas,inspect){
   tube(cx-.45,7,lift,1,9,'#536d7c')
   truck(-21+(t*1.25%37),-5.8,false)
   hall(-11,-.8,20,8,4.3,4,'05  ERW pipe mill','#047d72')
-  for(let i=0;i<4;i++)for(let j=0;j<(stock?3:1);j++)tube(11,i*2,.42+j*.8,7,5.4,'#708998')
+  for(let i=0;i<4;i++)for(let j=0;j<Math.min(4,Math.ceil(stock/100));j++)tube(11,i*2,.42+j*.8,7,5.4,'#708998')
   tags.push([P(15,3,3),5,'06  Dispatch'])
   truck(shipping?12+Math.min(3,t%4):(-21+(t*1.6+16)%37),11.6,true)
   for(let i=0;i<4;i++){
