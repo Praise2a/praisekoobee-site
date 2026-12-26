@@ -521,3 +521,14 @@
   window.addEventListener('load', fit);
   window.addEventListener('resize', later);
 })();
+
+/* short table cells (a pair label, a count, a name of a few words) stay on one line instead of breaking in a narrow column */
+(function () {
+  function nw() {
+    [].slice.call(document.querySelectorAll('main td, main th')).forEach(function (c) {
+      var t = (c.textContent || '').trim();
+      if (t && t.length <= 14 && !c.children.length) c.classList.add('nw');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', nw); else nw();
+})();

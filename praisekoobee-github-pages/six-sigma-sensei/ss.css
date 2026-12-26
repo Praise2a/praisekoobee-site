@@ -388,3 +388,5 @@ p.ss-note{max-width:88ch;font-size:.92rem;line-height:1.65}
 .ss-lnav-t{display:block;font-size:.72rem;letter-spacing:.02em;text-transform:none;font-weight:500;line-height:1.35;white-space:normal}
 .ss-foot .btn-solid{order:3}
 @media (max-width:520px){.ss-lnav .btn,.ss-foot .btn{flex:1 1 100%;justify-content:center}.ss-lnav .btn-solid,.ss-foot .btn-solid{align-items:flex-start}}
+main th.nw,main td.nw{white-space:nowrap}
+main sup,main sub{font-size:.75em;line-height:0}
