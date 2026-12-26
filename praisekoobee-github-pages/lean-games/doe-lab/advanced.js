@@ -169,8 +169,13 @@ export function advanced(animate){
  chart();choosePoint(best.x)
  $('feedback').textContent=best.D?'Best on the search grid. Check nearby settings and confirm.':'No candidate clears every limit. Review the limits or redesign the experiment.'
  })
+ let refreshTimer
+ const bestButton=$('best')
  for(const el of $('model').querySelectorAll('input[type=number]'))el.oninput=()=>{
- $('feedback').textContent='Select Find best settings to apply these limits.'
+ clearTimeout(refreshTimer)
+ $('chart').replaceChildren();$('choice').replaceChildren();$('trace').replaceChildren()
+ $('feedback').textContent='Updating response map…'
+ refreshTimer=setTimeout(()=>{if(bestButton.isConnected)bestButton.click()},350)
  $('repeat').disabled=true
  }
  action('repeat',async()=>{

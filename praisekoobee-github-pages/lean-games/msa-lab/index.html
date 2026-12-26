@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://praisekoobee.com/lean-games/msa-lab/">
 <link rel="stylesheet" href="lab.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
-</head><body>
+<link rel="stylesheet" href="../statistical-output.css"></head><body>
 <header><div><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a><h1>Measurement System Analysis Lab</h1><p>Northline Steel &amp; Tube &nbsp; · &nbsp; Quality engineering &nbsp; / &nbsp; Station 10</p></div></header>
 <main>
 <nav aria-label="Study"></nav>
@@ -17,8 +17,8 @@
 <div id="setup"></div><progress value="0" max="1"></progress><div id="count"></div>
 <div class="row buttons"><button id="auto" class="primary">Run study</button><button id="one">Measure one</button><button id="reset">Reset</button></div>
 <div id="coach" role="status"></div></section></div>
-<section id="tools" class="card" hidden></section><section class="card" id="results"><div class="row"><h2 id="heading">Measurement record</h2><button id="csv">Export CSV ↓</button></div>
-<div id="report"></div><div id="decision"></div>
+<section id="tools" class="stat-result card" hidden></section><section class="card" id="results"><div class="row"><h2 id="heading">Measurement record</h2><button id="csv">Export CSV ↓</button></div>
+<div id="report" class="stat-result"></div><div id="decision"></div>
 <details id="book"><summary>Run sheet</summary><div id="sheet"></div></details></section>
 <footer>Simulated training data · <a href="/lean-games/spc-lab/">SPC Lab</a> · <a href="/lean-games/doe-lab/">DOE Lab</a> · <a href="/lean-games/">All simulations</a></footer>
 </main><script type="module" src="lab.js"></script></body></html>

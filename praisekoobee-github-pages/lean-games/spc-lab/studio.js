@@ -227,7 +227,14 @@ function report(){
  '<p>More guidance · <a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/control-charts/supporting-topics/basics/using-tests-for-special-causes/">Special causes</a> · <a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/control-charts/supporting-topics/options/add-stages-to-show-how-a-process-changed/">Stages</a></p>'
 }
 const rangeOf=a=>Math.max(...a)-Math.min(...a)
+let updateTimer
+function refreshChart(){
+ invalidate()
+ ui('output').textContent='Updating chart…'
+ updateTimer=setTimeout(()=>{if(d.open)analyze()},300)
+}
 function invalidate(){
+ clearTimeout(updateTimer)
  ui('error').textContent=''
  ui('stages').hidden=ui('policy').value==='one'
  ui('output').innerHTML='<p class="qc-note">Settings changed. Select Analyze chart to refresh the report.</p>'
@@ -240,7 +247,7 @@ function analyze(){
 }
 d.oninput=e=>{
  if(e.target===ui('data')){source='user';ui('source').textContent='Your data'}
- invalidate()
+ if(!['chart','file'].includes(e.target.id.slice(3)))refreshChart()
 }
 ui('chart').onchange=()=>setup()
 ui('close').onclick=()=>d.close()
@@ -253,7 +260,7 @@ ui('file').onchange=async()=>{
  if(!file)return
  if(file.size>1500000){ui('error').textContent='Choose a file below 1.5 MB.';return}
  ui('data').value=await file.text()
- ui('source').textContent=file.name;source='user';ui('policy').value='one';invalidate()
+ ui('source').textContent=file.name;source='user';ui('policy').value='one';refreshChart()
  ui('file').value=''
 }
 for(const id of ['all','none','default'])ui(id).onclick=()=>{
@@ -261,7 +268,7 @@ for(const id of ['all','none','default'])ui(id).onclick=()=>{
   if(!ui('on'+i).disabled||id==='default')ui('on'+i).checked=id!=='none'
   if(id==='default')ui('k'+i).value=x
  })
- invalidate()
+ refreshChart()
 }
 ui('apply').onclick=()=>{
  try{

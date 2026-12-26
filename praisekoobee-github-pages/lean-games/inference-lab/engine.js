@@ -29,6 +29,9 @@ function solve(id,rows,a=.05,h=0,sigma=1){
  table(['Family','Location / mean','Scale','AIC'],fits.sort((a,b)=>a[3]-b[3]));r.hist=x
  }
  }else if(['one','known','pair','welch'].includes(id)){
+ const summary=cols.map((col,i)=>[String.fromCharCode(65+i),col])
+ if(id==='pair')summary.push(['A − B',paired()])
+ table(['Column','N','Mean','SD','SE Mean'],summary.map(([name,col])=>[name,n,mean(col),sd(col),(id==='known'?sigma:sd(col))/Math.sqrt(n)]))
  if(id==='welch'){let u=s*s/n,v=sd(y)**2/n;line(m-mean(y),Math.sqrt(u+v),d*sq(u+v)/(u*u+v*v))}
  else{let v=id==='pair'?paired():x;if(id==='known')ok(sigma>0,'Known σ must be positive.');line(mean(v),(id==='known'?sigma:sd(v))/Math.sqrt(n),id==='known'?null:d);r.plot[1]=v;if(id==='pair')r.plot[3]='A − B';r.hist=v}
  if(y)r.box=cols

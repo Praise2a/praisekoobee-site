@@ -3,7 +3,7 @@
 <title>Reliability Engineering Lab | Praise Koobee</title>
 <link rel="stylesheet" href="lab.css?v=pf1">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
-</head>
+<link rel="stylesheet" href="../statistical-output.css"></head>
 <body>
 <header><div><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a><h1>Reliability Engineering Lab</h1><p>Northline Steel &amp; Tube &nbsp; / &nbsp; Maintenance planning &nbsp; · &nbsp; Training simulation</p></div></header>
 <main>
@@ -18,7 +18,7 @@
 <div class="row buttons"><button id="run" class="primary">▶ Run mill</button><button id="next">Next event</button><button id="replace">Replace now</button></div>
 <div id="coach" role="status"></div></section></div>
 <h2>Reliability metrics</h2><div id="stats"></div><details class="card"><summary>How are MTBF and MTTR calculated?</summary><p id="metricBasis"></p><p>MTBF estimates operating hours per breakdown under the selected maintenance policy. An open breakdown counts immediately. MTTR averages completed corrective repairs only. Planned work, inspections and repairs cut short by year-end are excluded. The simulation uses a fixed repair duration per asset.</p><p>Availability uses operating hours divided by elapsed hours, including all downtime. A dash means there are no qualifying observations yet.</p></details><section id="history" class="card"></section></div>
-<section class="card" id="work" hidden></section>
+<section class="stat-result card" id="work" hidden></section>
 <footer>Original training implementation · Synthetic records · <a href="https://praisekoobee.com/lean-games/msa-lab/">MSA</a> · <a href="https://praisekoobee.com/lean-games/spc-lab/">SPC</a> · <a href="https://praisekoobee.com/lean-games/doe-lab/">DOE</a></footer>
 </main>
 <script src="engine.js"></script><script src="ui.js"></script><script src="study.js?v=pf2"></script><script src="records.js?v=pf2"></script><script src="lab.js?v=pf2"></script>

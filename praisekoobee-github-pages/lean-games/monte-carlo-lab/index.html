@@ -3,7 +3,7 @@
 <title>Monte Carlo Simulation &amp; Risk Lab | Praise Koobee</title>
 <link rel="stylesheet" href="lab.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
-</head>
+<link rel="stylesheet" href="../statistical-output.css"></head>
 <body>
 <header><div><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a>
 <h1>Monte Carlo Simulation &amp; Risk</h1></div><div class="brand">NORTHLINE &nbsp; / &nbsp; STEEL &amp; TUBE<br><span>Alberta mill &nbsp; · &nbsp; Simulated operations &nbsp; · &nbsp; CAD</span></div></header>
@@ -18,7 +18,7 @@
 <details id="setup"><summary>Input distributions &amp; disruption risk</summary><p>Use historical ranges or engineering estimates for one decision period. Select Fixed to hold an input at the middle value.</p>
 <div class="inputs" id="inputs"></div><div class="row"><label><span id="event"></span> (%)<input id="chance" type="number" min="0" max="100" step="any"></label><label>Dependence of inputs 1 &amp; 2<select id="rho"><option value="0">Independent</option><option value="-0.75">Strong negative (−0.75)</option><option value="-0.4">Moderate negative (−0.4)</option><option value="0.4">Moderate positive (+0.4)</option><option value="0.75">Strong positive (+0.75)</option></select></label><button class="primary" id="rerun">Run with these inputs</button></div>
 <p id="formula"></p></details>
-<div id="results" hidden><div id="kpi"></div><nav id="tabs"></nav><section id="work"></section>
+<div id="results" hidden><div id="kpi" class="stat-result"></div><nav id="tabs"></nav><section id="work" class="stat-result"></section>
 <div class="row actions"><button id="csv">Download trials CSV</button><button id="report">Print decision report</button></div></div>
 <footer>Northline Steel &amp; Tube · Training model with illustrative data · CAD · Probability functions from jStat 1.9.6</footer>
 </main><script src="jstat.min.js"></script><script src="engine.js"></script><script src="lab.js"></script><script type="module" src="floor.js"></script></body></html>

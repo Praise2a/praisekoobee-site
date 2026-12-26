@@ -51,14 +51,22 @@ window.paint=(move=false)=>{
  if(move)window.plant?.focus(wide?'plant':current()[2])
  window.plant?.update({running:busy,unsafe:false,rate:1.3,values:{speed:20},reading:$('line').textContent,crossing:performance.now()})
 }
+let refreshTimer
+function scheduleAnalysis(){
+ invalidate()
+ if(busy)return
+ $('report').textContent='Updating analysis…'
+ refreshTimer=setTimeout(analyze,300)
+}
 function invalidate(){
+ clearTimeout(refreshTimer)
  $('report').innerHTML='<small>ANALYSIS</small><h2>Ready for your decision</h2><p>Review the worksheet and assumptions, then press Analyze. Run the mill to collect a new sample.</p>'
  $('print').disabled=true
 }
-function guide(){
+function guide(resetReference=true){
  const [name,info,target]=methods[method()]
  $('targetLabel').hidden=!target;$('targetName').textContent=target||''
- $('target').value=method()==='oneP'?.1:method()==='variance'?1:method()==='one'&&which===5?3:0
+ if(resetReference)$('target').value=method()==='oneP'?.1:method()==='variance'?1:method()==='one'&&which===5?3:0
  $('sigmaLabel').hidden=method()!=='known'
  $('guide').textContent=info+' '+(source!=='Edited worksheet'&&method()===current()[3]?'Recommended for this mission.':'Exploration mode. Check column meanings before testing.')
  invalidate()
@@ -126,6 +134,29 @@ function read(){
  ok(v.length<=1000,'Limit the worksheet to 1,000 rows.')
  return v.map((r,i)=>{ok(r.length===v[0].length&&r.every(t=>t.trim()&&Number.isFinite(+t)),'Check missing or nonnumeric values in row '+(i+1)+'.');return r.map(Number)})
 }
+function sessionOutput(r,a){
+ const pct=Math.round(100*(1-a))+'%'
+ const pv=x=>x<.0005?'<0.001':x.toFixed(3)
+ const captions={Column:'Descriptive Statistics',Family:'Distribution Comparison',Sample:'Sample Proportions',Source:'Analysis of Variance','Tukey HSD':'Tukey Pairwise Comparisons',Term:'Coefficients'}
+ const names={df:'DF',SD:'StDev',t:'T-Value',Z:'Z-Value',F:'F-Value',p:'P-Value',Lower:pct+' CI Lower',Upper:pct+' CI Upper'}
+ const section=(title,head,rows)=>'<h3>'+title+'</h3>'+table(head.map(k=>names[k]||k),rows.map(row=>row.map((x,i)=>typeof x==='number'&&['p','Adjusted p'].includes(head[i])?pv(x):fmt(x))))
+ const parts=r.tables.map(([h,b])=>{
+  if(h[0]==='Source'&&r.stats.F!=null)return section(captions.Source,[...h,'F','p'],b.map((row,i)=>[...row,...(i?['','']:[r.stats.F,r.p])]))
+  return section(captions[h[0]]||'Results',h,b)
+ })
+ let out=['Column','Sample'].includes(r.tables[0]?.[0][0])?parts.shift():''
+ const keys=Object.keys(r.stats)
+ for(const [title,list] of [['Estimation',['Estimate','Lower','Upper']],['Model Summary',['S','R²','Adj. R²']],['Correlation',['r','Covariance']]]){
+  const cols=list.filter(k=>keys.includes(k))
+  if(cols.length)out+=section(title,cols,[cols.map(k=>r.stats[k])])
+ }
+ const rest=keys.filter(k=>!['Estimate','Lower','Upper','S','R²','Adj. R²','r','Covariance'].includes(k))
+ if(r.p!=null||rest.length){
+  const test={...Object.fromEntries(rest.map(k=>[k,r.stats[k]])),...(r.p==null?{}:{p:r.p})}
+  out+=section(r.p==null?'Statistics':'Test',Object.keys(test),[Object.values(test)])
+ }
+ return out+parts.join('')
+}
 function analyze(){
  invalidate()
  try{
@@ -157,15 +188,15 @@ function analyze(){
  if(id==='signed')decision+=' Median paired change = '+fmt(J.median(v.map(t=>t[0]-t[1])))+'.'
  if(['mw','signed','kw','friedman'].includes(id))decision+=' Tie-adjusted large-sample approximation. Small samples may require an exact test.'
  if(['linear','multiple','poly','twoWay'].includes(id))decision+=' Check independent, approximately normal errors with constant variance. Look for curvature or a funnel in residuals.'
- $('report').innerHTML='<small>'+esc(source)+' · '+v.length+' ROWS · '+Math.round(100*(1-a))+'% CONFIDENCE LEVEL</small><h2>'+methods[id][0]+'</h2><p>'+esc(source==='Edited worksheet'?headings[which]||'Custom data':current()[5])+' · '+methods[id][1]+(methods[id][2]?' '+methods[id][2]+' = '+h:'')+(id==='known'?' · σ = '+s:'')+'</p>'+cards(Object.entries({...r.stats,...(p==null?{}:{'p-value':p})}).map(([k,t])=>[k,fmt(t)]))+'<div class="note">'+decision+'</div><p>'+action+'</p>'+r.tables.map(([head,body])=>table(head,body.map(row=>row.map(fmt)))).join('<br>')+chart(r)+'<details><summary>Analysis record · input rows</summary><pre>'+esc($('data').value)+'</pre></details>'
+ $('report').innerHTML='<small>'+esc(source)+' · '+v.length+' ROWS · '+Math.round(100*(1-a))+'% CONFIDENCE LEVEL</small><h2>'+methods[id][0]+'</h2><h3>Method</h3><p>Significance level α = '+a+' · '+esc(source==='Edited worksheet'?headings[which]||'Custom data':current()[5])+' · '+methods[id][1]+(methods[id][2]?' '+methods[id][2]+' = '+h:'')+(id==='known'?' · σ = '+s:'')+'</p>'+sessionOutput(r,a)+'<h3>Interpretation</h3>'+'<div class="note">'+decision+'</div><p>'+action+'</p>'+'<h3>Graphs</h3>'+chart(r)+'<details><summary>Analysis record · input rows</summary><pre>'+esc($('data').value)+'</pre></details>'
  $('print').disabled=false
  }catch(e){$('report').textContent=e.message}
 }
 $('missions').innerHTML=cases.map((c,i)=>'<button>0'+(i+1)+' &nbsp; '+c[0]+'</button>').join('')
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>choose(i))
 $('method').innerHTML=Object.entries(methods).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')
-$('method').onchange=()=>{guide();refreshAdvice()}
-$('panel').oninput=e=>{if(e.target.id==='data'){let fresh=source!=='Edited worksheet';source='Edited worksheet';headings[which]='';refreshAdvice(fresh);guide()}invalidate();plan()}
+$('method').onchange=()=>{guide();refreshAdvice();scheduleAnalysis()}
+$('panel').oninput=e=>{if(e.target.id==='data'){let fresh=source!=='Edited worksheet';source='Edited worksheet';headings[which]='';refreshAdvice(fresh);guide(false)}scheduleAnalysis();plan()}
 $('analyze').onclick=analyze
 $('print').onclick=()=>window.print()
 $('save').onclick=()=>{try{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([read().map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download=current()[0]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){$('status').textContent=e.message}}
@@ -250,10 +281,11 @@ function refreshAdvice(reset=false){
 $('useTest').onclick=()=>{
  if(!suggestion)return
  if(method()!==suggestion){$('method').value=suggestion;guide()}
+ scheduleAnalysis()
  const el=methods[suggestion][2]?$('target'):$('analyze')
  el.focus();el.scrollIntoView({block:'center'})
 }
-$('advisor').oninput=e=>{e.stopPropagation();if(['question','layout','trend','knownSD'].includes(e.target.id)){refreshAdvice();invalidate()}}
+$('advisor').oninput=e=>{e.stopPropagation();if(['question','layout','trend','knownSD'].includes(e.target.id)){refreshAdvice();scheduleAnalysis()}}
 $('upload').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  e.target.value=''
@@ -270,7 +302,7 @@ $('upload').onchange=async e=>{
  lines.forEach((r,i)=>ok(r.length===k&&r.every(t=>t!==''&&Number.isFinite(+t)),'Check missing or nonnumeric cells in data row '+(i+1)+'.'))
  $('data').value=lines.map(r=>r.join(', ')).join('\n')
  source='Edited worksheet';headings[which]=header?.join(' · ')||''
- invalidate();refreshAdvice(true);guide()
+ refreshAdvice(true);guide();scheduleAnalysis()
  $('status').textContent='File loaded. Choose your question in the test guide.'
  }catch(err){$('advice').textContent=err.message+' Previous worksheet retained.';$('useTest').hidden=true}
 }

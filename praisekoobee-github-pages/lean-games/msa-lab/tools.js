@@ -43,8 +43,9 @@ function sampleAssignments(){
 export function tools(plan,count,k){
  const root=$('tools')
  root.innerHTML='<h2>Quality tools &amp; worksheets</h2>'+select('tool','Choose a method',menus)+'<div id="controls"></div><div class="row"><button class="primary" id="go">Analyze</button><button id="download" hidden>Export CSV ↓</button></div><p id="err" role="alert"></p><div id="out"></div><details><summary>Scope and method references</summary><p>These are independent training implementations. Use balanced complete designs. Default Gage R&amp;R ANOVA pools the interaction at p &gt; 0.05. EMP includes ICC and monitor class. Optional VDA 5 reports, misclassification estimates and two-sided variables sampling are outside this release. The main studies cover Type 1, gage run charts, linearity and bias, EMP crossed, nested and expanded random effects. Expanded worksheets support 2–6 stations with all interactions retained. This preview does not fit arbitrary mixed or unbalanced models.</p><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/">Minitab measurement system analysis documentation ↗</a></details>'
- let output
+ let output,refreshTimer
  const run=()=>{
+ clearTimeout(refreshTimer)
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true;output=null
  try{$('out').innerHTML=compute(index('tool'));graphIndex($('out'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
  }
@@ -52,6 +53,7 @@ export function tools(plan,count,k){
  $('go').onclick=run
  $('tool').onchange=build
  function build(){
+ clearTimeout(refreshTimer)
  const i=index('tool')
  $('go').textContent=i<2?'Create worksheet':i===5||i===6?'Calculate plan':'Analyze'
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true
@@ -100,7 +102,14 @@ export function tools(plan,count,k){
  panel.innerHTML='<p>'+(i===9?'Paste one numeric measurement per row.':'Paste part, appraiser and measurement per row. Use a balanced two-factor layout.')+' No header. '+(count===plan.length&&k===0?'Loaded from the completed crossed study.':'Example study loaded.')+'</p>'+area
  write((count===plan.length&&k===0?plan:create(0,10,3,3)).map(t=>i===9?[t.y]:[t.i+1,people[t.j],t.y]))
  }
- panel.oninput=()=>{$('out').innerHTML='';$('download').hidden=true;$('err').textContent=''}
+ panel.oninput=()=>{
+ clearTimeout(refreshTimer)
+ $('out').innerHTML='';$('download').hidden=true;$('err').textContent=''
+ if(i>=2){
+  $('out').textContent='Updating analysis…'
+  refreshTimer=setTimeout(()=>{if($('controls')===panel)run()},350)
+ }
+ }
  }
  function compute(i){
  if(i<2){

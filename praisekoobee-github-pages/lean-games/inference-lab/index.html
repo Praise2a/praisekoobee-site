@@ -3,7 +3,7 @@
 <title>Hypothesis Testing &amp; Regression Lab | Praise Koobee</title>
 <link rel="stylesheet" href="lab.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
-</head>
+<link rel="stylesheet" href="../statistical-output.css"></head>
 <body>
 <header><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a><h1>Hypothesis Testing &amp; Regression</h1><span>Northline Steel &amp; Tube &nbsp; / &nbsp; Statistical training lab</span></header>
 <main>
@@ -48,7 +48,7 @@
 <label><span id="columns"></span><textarea id="data" rows="7" spellcheck="false"></textarea></label>
 <div class="row"><button class="primary" id="analyze">Analyze →</button><button id="save">Data CSV</button><button id="print">Print report</button></div>
 </section>
-<section id="report" aria-live="polite"></section>
+<section id="report" aria-live="polite" class="stat-result"></section>
 </div>
 <section><small>STUDY PLANNING</small><h2>How much data do you need?</h2>
 <div class="row"><label>Two-sided Z design<select id="design"><option>One mean or paired change</option><option>Two independent means</option></select></label><label>Minimum effect<input id="effect" type="number" step="any" value="1"></label><label>Planning SD<input id="sd" type="number" step="any" value="2"></label><label>Power (%)<input id="power" type="number" value="90"></label><button id="plan">Calculate</button></div><p id="size"></p></section>

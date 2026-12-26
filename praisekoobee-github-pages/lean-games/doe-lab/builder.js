@@ -1,3 +1,5 @@
+import {residualPanel} from './charts.js'
+import {runChart} from './report-plots.js'
 import {cases} from './mill-cases.js'
 import {preset} from './mill-study.js'
 import {runner} from './mill-runner.js'
@@ -160,11 +162,23 @@ export function openBuilder(animate){
    if(lastResponses){
     const restore=document.createElement('button')
     restore.textContent='Restore previous responses · verify run order'
-    restore.onclick=()=>{el('y').value=lastResponses;el('analysis').innerHTML='';restore.remove();show()}
+    restore.onclick=()=>{el('y').value=lastResponses;el('analysis').innerHTML='';restore.remove();el('y').dispatchEvent(new Event('input'))}
     el('y').after(restore)
    }
-   el('y').oninput=el('model').onchange=()=>{el('analysis').innerHTML='';show()}
-   el('fit').onclick=()=>{
+   let refresh
+   const fitButton=el('fit')
+   el('y').oninput=el('model').onchange=e=>{
+    clearTimeout(refresh)
+    el('analysis').innerHTML=''
+    show()
+    if(!e)return
+    if(e.target===el('y'))el('report').replaceChildren()
+    if(!val('y').trim())return
+    el('analysis').textContent='Updating model…'
+    refresh=setTimeout(()=>{if(fitButton.isConnected)fitButton.click()},300)
+   }
+   fitButton.onclick=()=>{
+    clearTimeout(refresh)
     try{
      const raw=val('y').trim()
      if(!raw||/[,;]\s*[,;]|^[,;]|[,;]$|\n[ \t]*\n/.test(raw))throw Error('Remove missing entries and verify run order.')
@@ -172,10 +186,12 @@ export function openBuilder(animate){
      if(type==='split'){
       const fit=splitFit(plan,o,y)
       el('analysis').innerHTML='<p>Balanced main effects only. Whole-plot means estimate the hard factors. Centered subplot contrasts estimate the easy factors. Zero error degrees of freedom require more replication for inference.</p>'+table(['Term','Error stratum','Error df','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,t.stratum,t.df,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))
+      if(y.length<=500)el('analysis').insertAdjacentHTML('afterbegin','<div class="doe-report">'+runChart(y,'Response')+'</div>')
       return
      }
      const fit=fitPlan(plan,o,y,val('model'))
      el('analysis').innerHTML='<p>Error df '+fit.df+' · Residual SS '+fmt(fit.sse,6)+'. '+(fit.df?'Inspect large residuals in run order. A small p-value assumes independent errors and an adequate model.':'Saturated model. Replicate to estimate error.')+'</p>'+table(['Term','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))+table(['Run','Observed','Fitted','Residual'],y.slice(0,500).map((v,i)=>[i+1,v,fmt(v-fit.residuals[i]),fmt(fit.residuals[i])]))+(y.length>500?'First 500 residuals shown.':'')
+     if(y.length<=500)el('analysis').insertAdjacentHTML('afterbegin','<div class="doe-report">'+runChart(y,'Response')+residualPanel({y,fit,df:fit.df,blocks:runs.map(r=>r.block)})+'</div>')
     }catch(err){el('analysis').textContent=err.message}
    }
   }

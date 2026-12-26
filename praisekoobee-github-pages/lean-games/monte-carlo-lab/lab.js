@@ -14,6 +14,7 @@ function variable(i){
  for(let j=1;j<=3;j++)$('v'+i+j).disabled=t===2?j!==2:t===1&&j===2
 }
 function load(){
+ clearTimeout(refreshTimer);refreshTimer=null
  let m=mission()
  $('tag').textContent='RISK CASE 0'+(1+ +$('case').value)+'   /   '+m.plan.toUpperCase()
  for(let key of ['title','brief','lever','event'])$(key).textContent=m[key]
@@ -21,7 +22,7 @@ function load(){
  $('formula').textContent=m.rule
  $('rho').value=0;$('risk').value=15;wide=false;$('view').textContent='Full facility'
  $('inputs').innerHTML=m.inputs.map(([name,...v],i)=>'<div class="variable"><b>'+(i+1)+' · '+name+'</b><select aria-label="'+name+' distribution" id="type'+i+'" onchange="variable('+i+')">'+opts(types,0)+'</select><div class="row">'+v.map((n,j)=>'<label>'+['Low','Mode / fixed','High'][j]+'<input id="v'+i+(j+1)+'" type="number" min="0" step="any" value="'+n+'"></label>').join('')+'</div></div>').join('')
- paint(true);run()
+ active=0;paint(true);run()
 }
 function value(id,min=-1e9,max=1e9){
  let v=$(id).valueAsNumber
@@ -43,10 +44,13 @@ function state(running,msg){
  busy=running;$('run').textContent=busy?'Cancel run':'▶ Run simulation'
  $('rerun').disabled=busy;$('line').textContent=busy?'Sampling':'Standby';$('status').textContent=msg;paint()
 }
+let refreshTimer
 function invalidate(){
+ clearTimeout(refreshTimer)
  token++;$('results').hidden=true;data=null;$('progress').value=0;state(false,'Inputs changed. Run again to update results.')
 }
 function run(scroll=false){
+ clearTimeout(refreshTimer)
  if(busy){invalidate();$('status').textContent='Run cancelled.';return}
  let id=++token,cfg,sim
  $('results').hidden=true;data=null
@@ -62,7 +66,7 @@ function run(scroll=false){
  data=analyze(cfg,sim.rows);state(false,num(end)+' paired trials complete · seed '+cfg.seed)
  $('line').textContent='Complete';$('results').hidden=false
  $('kpi').innerHTML=cards([['Base breach',pct(data.a.p)],['Plan breach',pct(data.b.p)],['Mean net saving',money(data.delta.m)],['Plan P95',money(data.b.q[3])],['Plan worst 5% avg.',money(data.b.tail)]])
- show(0)
+ show(active)
  if(scroll)$('tabs').scrollIntoView({behavior:'smooth'})
  }catch(e){state(false,e.message)}
  }
@@ -144,7 +148,11 @@ $('run').onclick=()=>run()
 $('rerun').onclick=()=>run(true)
 $('edit').onclick=()=>{$('setup').open=true;$('setup').scrollIntoView({behavior:'smooth'})}
 $('view').onclick=()=>{wide=!wide;$('view').textContent=wide?'Station':'Full facility';paint(true)}
-document.querySelector('main').oninput=e=>{if(e.target.matches('input,select'))invalidate()}
+document.querySelector('main').oninput=e=>{if(e.target.matches('input,select')&&e.target.id!=='case'){
+ invalidate()
+ $('status').textContent='Updating simulation…'
+ refreshTimer=setTimeout(()=>{refreshTimer=null;run()},500)
+ }}
 $('csv').onclick=()=>{
  let a=document.createElement('a'),rows=[header(),...data.rows.map((r,i)=>[i+1,...r])]
  a.download='Northline-case-'+(data.cfg.id+1)+'-seed-'+data.cfg.seed+'.csv'

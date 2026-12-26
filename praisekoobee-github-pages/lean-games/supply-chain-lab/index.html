@@ -3,7 +3,7 @@
 <title>Supply Chain &amp; Inventory Optimization Lab | Praise Koobee</title>
 <link rel="stylesheet" href="lab.css">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
-</head>
+<link rel="stylesheet" href="../statistical-output.css"></head>
 <body>
 <header><div><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a>
 <h1>Supply Chain &amp; Inventory Optimization</h1></div><div class="brand">NORTHLINE &nbsp; / &nbsp; STEEL &amp; TUBE<br><span>Alberta mill &nbsp; · &nbsp; Simulated operations &nbsp; · &nbsp; CAD</span></div></header>
@@ -15,6 +15,6 @@
 <section class="console"><small id="day"></small><h2 id="headline"></h2><progress id="progress" max="90" value="0"></progress><p id="coach"></p>
 <div class="row"><button id="run" class="primary">▶ Run mill</button><button id="step">+1 day</button><button id="week">+7 days</button><button id="end">Finish quarter</button></div>
 <div class="row"><label>Playback<select id="speed"><option value="950">1×</option><option value="330">3×</option><option value="95">10×</option></select></label><label class="check"><input type="checkbox" id="stop" checked> Pause at first shortage</label></div><p id="message" role="status"></p></section></div>
-<nav id="tabs"></nav><section id="work"></section>
+<nav id="tabs"></nav><section id="work" class="stat-result"></section>
 <footer>Training simulation · Illustrative costs and lead times · All quantities in metric tonnes. Use Model guide for assumptions and calculation rules.</footer></main>
 <script src="jstat.min.js"></script><script src="engine.js"></script><script src="lab.js"></script><script type="module" src="floor.js"></script></body></html>

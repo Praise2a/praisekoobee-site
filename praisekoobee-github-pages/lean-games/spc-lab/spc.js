@@ -118,24 +118,9 @@ function step(){
 }
 function money(){return ledger().reduce((a,[,q,p])=>a+q*p,0)}
 function chart(key,j,title){
- const a=rows.map(r=>r[key]),lim=limits[j],values=a.filter(v=>v!==null)
- const low=Math.min(...values,lim[0]),high=Math.max(...values,lim[2])
- const W=innerWidth<580?360:720,H=W===360?195:180
- const X=i=>12+i*(W-104)/(Math.max(30,a.length)-1),Y=v=>H-27-(H-49)*(v-low)/(high-low||1)
- const split=X(base-.5)
- let body='<rect x="5" y="6" width="'+(split-5)+'" height="'+(H-22)+'" fill="#eff3f6"/>'
- const label=(x,y,t,c='#425d70')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'">'+t+'</text>'
- lim.forEach((v,k)=>{
- const color=k===1?'#127469':'#ad4f31'
- body+='<path d="M6 '+Y(v)+'H'+(W-84)+'" stroke="'+color+'" stroke-dasharray="'+(k===1?'0':'5 4')+'"/>'+label(W-81,Y(v)+4,['LCL','CL','UCL'][k]+' '+fmt(v),color)
- })
- body+='<polyline fill="none" stroke="#175a87" stroke-width="1.65" points="'+a.map((v,i)=>v===null?'':X(i)+','+Y(v)).join(' ')+'"/>'
- a.forEach((v,i)=>{
- if(v===null)return
- const flag=j?rows[i].spreadRules.length:rows[i].rules.length
- body+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(flag?4:2.7)+'" fill="'+(flag?'#c1441b':'#155d90')+'" stroke="white" stroke-width=".7"><title>'+code(i)+' · '+fmt(v,4)+' mm</title></circle>'
- })
- return '<h3>'+title+' · mm</h3><svg role="img" aria-label="'+title+'" viewBox="0 0 '+W+' '+H+'">'+body+label(8,H-2,'Baseline 1–25')+label(split+3,H-2,shift()?'Shift 1–'+shift():'Shift')+'</svg>'
+ const [l,c,u]=limits[j]
+ const points=rows.map((r,i)=>({id:code(i),v:r[key],l,c,u,tests:j?r.spreadRules:r.rules,restart:i===base||i>base&&r.testStart===i}))
+ return controlOutput(['X̄','X̄','I','R','S','MR'][plan+j*3]+' Chart of Wall Thickness',title+' (mm)',points,'variable')
 }
 const code=i=>i<base?'B'+(i+1):'S'+(i-base+1)
 function indices(rr){
@@ -198,10 +183,25 @@ function view(){
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
- if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
+ if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Dashed lines mark monitoring restarts. Red squares indicate failed tests.</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
  if(tab===1){
  root.innerHTML=capability()
- $('spec').onsubmit=e=>{
+ const spec=$('spec')
+ let refreshTimer
+ spec.oninput=()=>{
+  clearTimeout(refreshTimer)
+  const output=root.querySelector('.capReport')
+  if(output)output.hidden=true
+  refreshTimer=setTimeout(()=>{
+   if(!spec.isConnected)return
+   const [low,goal,high]=Array.from(spec.querySelectorAll('input'),t=>t.valueAsNumber)
+   if(!(low<goal&&goal<high)){$('error').textContent='Target must lie between the specification limits.';return}
+   $('error').textContent=''
+   L=low;target=goal;U=high
+   if(output)output.outerHTML=capabilityReport(indices(rows.slice(windowStart)))
+  },300)
+ }
+ spec.onsubmit=e=>{
  e.preventDefault()
  const values=[...e.target.querySelectorAll('input')].map(el=>el.valueAsNumber)
  if(!(values[0]<values[1]&&values[1]<values[2])){$('error').textContent='Target must lie between the specification limits.';return}

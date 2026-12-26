@@ -86,15 +86,15 @@ function sixpack(){
 }
 const decisionH=4
 function controlOutput(title,axis,points,mode){
- const count=points.length,attr=mode==='lot',cu=mode==='cu'
- const vals=points.flatMap(p=>[p.l,p.u,p.v,p.other??p.v])
+ const count=points.length,attr=mode==='lot',cu=mode==='cu',variable=mode==='variable'
+ const vals=points.flatMap(p=>[p.l,p.u,p.v,p.other??p.v]).filter(Number.isFinite)
  const min=Math.min(...vals),max=Math.max(...vals),span=max-min||1
  const X=i=>86+(i+.5)*438/count,Y=v=>239-161*(v-min)/span
  const text=(x,y,t,color='#202833',align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'">'+t+'</text>'
  const path=(d,c,width=1.6)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>'
  const red='#ba2424',blue='#145ba4',green='#18804b'
- let g='<g font-size="18" font-weight="600">'+text(310,23,title)+'</g>'+text(310,43,attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="438" height="207" stroke="#90959a" fill="white"/>'
- const digits=attr?([1,2].includes(kind)?2:5):cu?2:4
+ let g='<g font-size="18" font-weight="600">'+text(310,23,title)+'</g>'+text(310,43,variable?'Baseline B1–B25     ·     Subgroup size = '+n:attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="438" height="207" stroke="#90959a" fill="white"/>'
+ const digits=variable?4:attr?([1,2].includes(kind)?2:5):cu?2:4
  for(let i=0;i<=4;i++){
   const v=min+i*span/4
   g+=text(78,Y(v)+4,fmt(v,digits===5?4:digits),undefined,'end')+path('M81 '+Y(v)+'h5','#626970',1)
@@ -113,21 +113,22 @@ function controlOutput(title,axis,points,mode){
   let d=''
   points.forEach((p,i)=>{
    const y=Y(p[key]),start=!i||p.restart
-   if(attr&&name)d+=(start?'M'+X(i-.5)+' '+y:'V'+y)+'H'+X(i+.5)
+   if((attr||variable)&&name)d+=(start?'M'+X(i-.5)+' '+y:'V'+y)+'H'+X(i+.5)
    else if(name)d+=(start?'M'+X(i-.5)+' '+y+'H'+X(i):'L'+X(i)+' '+y)+(i===count-1||points[i+1]?.restart?'H'+X(i+.5):'')
-   else d+=(start?'M':'L')+X(i)+' '+y
+   else if(p[key]!=null)d+=(start||points[i-1][key]==null?'M':'L')+X(i)+' '+y
   })
   g+=path(d,color,name?1.5:1.9)
   if(name){
    const y=key==='u'?Math.min(labelY-20,Y(last.u)):key==='l'?Math.max(labelY+20,Y(last.l)):labelY
    g+=text(531,y+4,name+'='+fmt(last[key],digits),color,'start')
   }else points.forEach((p,i)=>{
-   const v=p[key],x=X(i),y=Y(v),hit=attr?p.tests.length:v>p.u||v<p.l
+   if(p[key]==null)return
+   const v=p[key],x=X(i),y=Y(v),hit=attr||variable?p.tests.length:v>p.u||v<p.l
    const tip=p.id+' · '+fmt(v,5)+(p.n?' · n = '+p.n:'')+' · LCL '+fmt(p.l,5)+' · CL '+fmt(p.c,5)+' · UCL '+fmt(p.u,5)
    g+=(hit?'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+red+'"><title>'+tip+'</title></rect>'+text(x,y+(v<p.c?17:-9),p.tests?.[0]||1,red):'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'"><title>'+tip+'</title></circle>')
   })
  }
- const hits=points.filter(p=>attr?p.tests.length:p.v>p.u||p.v<p.l||p.other<p.l)
+ const hits=points.filter(p=>attr||variable?p.tests.length:p.v>p.u||p.v<p.l||p.other<p.l)
  return '<div class="statFrame"><svg role="img" aria-label="'+title+'" viewBox="0 0 640 322">'+g+'</svg></div><p><b>Signals</b> · '+(hits.map(p=>p.id+' ('+fmt(p.other<p.l?p.other:p.v,digits)+(p.tests?.length?', test '+p.tests.join(', '):'')+')').join(' · ')||'None')+'</p>'
 }
 function advancedView(){

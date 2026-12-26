@@ -125,7 +125,9 @@ function study(page){
  function idxSafe(id){return $(id)?idx(id):0}
  function restore(){for(const [id,v] of Object.entries(cached[key()]||{}))if($(id))$(id).value=v}
  el.insertAdjacentHTML('beforeend','<div class="toolbar" id="actions"><button id="analyze" class="primary">Run analysis</button><button id="export">Export results ↓</button><button id="raw">Input CSV ↓</button><button id="paperBtn">Print report</button></div>')
+ let refreshTimer
  const run=()=>{
+ clearTimeout(refreshTimer)
  results=[['Reliability Engineering Lab','Simulation'],['Asset',asset.name],['Case seed',seed],['Analysis',analysisChoice?.title||pages[page]]]
  $('output').innerHTML=''
  try{
@@ -137,7 +139,10 @@ function study(page){
  }
  function remember(){cached[key()]=Object.fromEntries([...el.querySelectorAll('select,input,textarea')].filter(t=>t.id!=='reg').map(t=>[t.id,t.value]))}
  if(build)$('reg').onchange=()=>{build();restore();run()}
- el.oninput=e=>{if(e.target.id==='reg')return;remember();$('export').disabled=$('paperBtn').disabled=true;$('output').innerHTML=note('Inputs changed. Run analysis to refresh the results.')}
+ el.oninput=e=>{if(e.target.id==='reg')return;remember();$('export').disabled=$('paperBtn').disabled=true;$('output').innerHTML=note('Updating analysis…')
+ clearTimeout(refreshTimer)
+ refreshTimer=setTimeout(()=>{if(el.isConnected&&$('analyze')?.onclick===run)run()},350)
+ }
  $('raw').hidden=!$('data')
  $('raw').onclick=()=>{try{csv('Reliability-input',$('data').value.split('\n').map(l=>l.split(/[,\t]/).map(v=>v.trim())))}catch(e){alert(e.message)}}
  $('analyze').onclick=run;$('export').onclick=()=>csv('Reliability-'+(analysisChoice?.title||pages[page]),results)
