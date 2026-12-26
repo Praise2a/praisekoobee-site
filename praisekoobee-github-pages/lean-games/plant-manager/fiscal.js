@@ -140,8 +140,8 @@ export function playYear(site,name){
   e.stopPropagation()
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
-  if(['reportMonth','reportShift','lossScope','lossUnit'].includes(id)){
-   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value)
+  if(['reportMonth','reportShift','lossScope','lossUnit','trendMetric'].includes(id)){
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value,find('trendMetric').value)
    find(id).focus({preventScroll:true})
    return
   }
@@ -156,6 +156,17 @@ export function playYear(site,name){
   e.stopPropagation()
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.inspect){
+   const target=b.dataset.inspect
+   find('reportShift').value=target
+   find('lossScope').value='Selected shift'
+   const offset=b.closest('.dailyTrend').querySelector('.scroll').scrollLeft
+   find('reportShift').dispatchEvent(new Event('change',{bubbles:true}))
+   const chart=box.querySelector('.dailyTrend')
+   chart.querySelector('.scroll').scrollLeft=offset
+   chart.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+   return
+  }
   if(b.id==='exit'){box.close();return}
   if(b.id==='restart'){
    if(!confirm('Replace this financial year and its saved results?'))return
@@ -213,7 +224,7 @@ export function playYear(site,name){
 }
 
 const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
-function review(rows,month,selected,scope='Month',unit='Hours'){
+function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE'){
  const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
  month=month||months[0]
  const list=rows.filter(r=>r.date.startsWith(month))
@@ -229,7 +240,7 @@ function review(rows,month,selected,scope='Month',unit='Hours'){
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- lossChart(groups,scope,options,month,label(shift),unit)+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ dailyTrend(list,shift,metricName,options)+lossChart(groups,scope,options,month,label(shift),unit)+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
@@ -386,4 +397,25 @@ function factorPanel(rows,period){
  const max=lost.indexOf(Math.max(...lost))
  const explain=f.net==null?'Earlier shifts lack separate speed and quality records.':!f.run?'No run time. Performance and quality are undefined.':lost[max]<1e-8?'No productive time lost.':'Largest loss · '+factorNames[max]+' · '+lost[max].toFixed(2)+' h ('+(100*lost[max]/f.planned).toFixed(2)+' percentage points of scheduled time).'
  return '<section class="fyFactors"><h3>OEE factors · '+period+'</h3><div>'+cards+'</div><p>'+explain+'</p><small>Each shift contributes 12 planned hours. Net and good hours use each pipe’s ideal rate. Availability × performance × quality gives line OEE when all factors are defined.</small></section>'
+}
+
+function dailyTrend(rows,selected,metric,options){
+ const days=new Map()
+ for(const r of rows){
+  if(!days.has(r.date))days.set(r.date,[])
+  days.get(r.date).push(r)
+ }
+ const points=[...days].map(([date,group])=>({date,group,value:effectiveness(group)[metric]}))
+ const active=points.find(p=>p.date===selected.date)
+ const label=r=>r.date+' · '+r.shift
+ const width=Math.max(650,points.length*22)
+ const bars=points.map(({date,value,group})=>{
+  const title=date+' · '+percent(value)+' · '+group.length+' shifts'
+  const target=group.find(r=>r.shift===selected.shift)||group[0]
+  return '<button title="'+title+'" aria-label="'+title+'" aria-pressed="'+(date===active.date)+'" data-inspect="'+label(target)+'"><i style="height:'+(value||0)*100+'%"></i><span>'+date.slice(-2)+'</span>'+(value==null?'<b>—</b>':'')+'</button>'
+ }).join('')
+ return '<section class="dailyTrend"><div class="row"><h3>Daily trend · '+selected.date.slice(0,7)+'</h3><label>Measure <select id="trendMetric">'+options(['OEE','Availability','Performance','Quality'],metric)+'</select></label><strong>Month · '+percent(effectiveness(rows)[metric])+'</strong></div>'+
+ '<div class="scroll"><div class="dayAxis" style="min-width:'+width+'px">'+[100,75,50,25,0].map(v=>'<span style="bottom:'+v+'%">'+v+'%</span>').join('')+bars+'</div></div>'+
+ '<div class="row"><b>'+active.date+' · '+percent(active.value)+'</b>'+active.group.map(r=>'<button data-inspect="'+label(r)+'" class="'+(r===selected?'primary':'')+'">'+r.shift+' · '+percent(effectiveness([r])[metric])+'</button>').join('')+'</div>'+
+ '<p>Each bar combines closed shifts by start date. Select a date and crew to inspect losses below. A dash indicates unavailable data or an undefined rate.</p></section>'
 }
