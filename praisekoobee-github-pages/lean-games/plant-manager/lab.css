@@ -84,3 +84,11 @@
 .loadbars i{display:block;height:14px;background:#007667}
 .loadbars b{text-align:right}
 .uscale{display:flex;justify-content:space-between}
+.meterTrends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.meterTrends section{background:#f4f8fa;border:1px solid #d5e2ea;padding:12px;border-radius:5px;font-variant-numeric:tabular-nums}
+.meterAxis{margin:12px 78px 4px 56px;display:flex;justify-content:space-between;font-size:11px}
+.meterDay{display:grid;grid-template-columns:56px 1fr 78px;align-items:center;min-height:26px;font-size:12px}
+.meterDay div{background:#dfeaf0}
+.meterDay i{display:block;height:10px;background:#16659b}
+.meterTrends section+section i{background:#007870}
+.meterDay b{text-align:right;overflow-wrap:anywhere}

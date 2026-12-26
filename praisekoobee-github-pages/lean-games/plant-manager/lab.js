@@ -1,4 +1,4 @@
-import {utilities,liveUtilities} from './utilities.js'
+import {utilities,liveUtilities,utilityColumns} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
 import {closeDay,reviewPeriod} from './period.js'
@@ -175,7 +175,7 @@ function render(){
  $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11&&i!==12,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
  const offer=request(s,site)
  $('meeting').innerHTML=end?'':briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
@@ -215,6 +215,7 @@ document.addEventListener('click',e=>{
   decide(s,site,choice)
  }
  if(action==='standardUtilities')Object.assign(plan,{power:0,air:0,cooling:0})
+ if(/^utility[012][01][012]$/.test(action)){const [power,air,cooling]=action.slice(7).split("").map(Number);Object.assign(plan,{power,air,cooling})}
  if(action==='switchMill'){
   const current={s,plan,alerts}
   s=other.s;$('speed').value=s.clockRate||'60';plan=other.plan;alerts=other.alerts;other=current;site=1-site
@@ -478,8 +479,9 @@ $('reset').onclick=()=>{
  transmit();alerts=[];historyData=[];s=newMill(site);$('speed').value='60';plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
- const keys=[...new Set(s.log.flatMap(Object.keys))]
- const rows=[keys,...s.log.map(r=>keys.map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
+ const records=s.log.map((r,i)=>({...r,...utilityColumns(r,s.log[i-1])}))
+ const keys=[...new Set(records.flatMap(Object.keys))]
+ const rows=[keys,...records.map(r=>keys.map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
  a.download=names[site].replace(' ','-')+'-shifts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
