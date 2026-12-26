@@ -217,10 +217,11 @@
   function results() {
     stopTimer(); var c = S.cur, r = c.result, w = el('div'), pct = Math.round(100 * r.correct / r.total);
     w.appendChild(el('h2', { text: 'Results' }));
-    w.appendChild(el('p', { class: 'ss-tot', text: r.correct + ' of ' + r.total + ' correct (' + pct + '%). ' + c.label + (c.mode === 'exam' ? ', exam mode' : ', study mode') + '.' }));
+    var sc = el('div', { class: 'ssp-score' }, [el('div', { class: 'ssp-big', 'aria-hidden': 'true', text: pct + '%' }), el('div', {}, [el('p', { class: 'ss-tot', text: r.correct + ' of ' + r.total + ' correct (' + pct + '%). ' + c.label + (c.mode === 'exam' ? ', exam mode' : ', study mode') + '.' }), el('div', { class: 'ssp-bar', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + pct + '%' })])])]);
+    w.appendChild(sc);
     w.appendChild(el('p', { class: 'ss-note', text: 'This is a practice percentage. It is not a certification result and says nothing about an ASQ exam. Wrong and unanswered questions scored zero, with no other penalty.' }));
     var t = el('table', { class: 'ss-tab' }); t.appendChild(el('caption', { text: 'Accuracy by domain' })); t.appendChild(el('thead', {}, [el('tr', {}, ['Domain', 'Correct', 'Questions', 'Accuracy'].map(function (h) { return el('th', { scope: 'col', text: h }); }))])); var tb = el('tbody'), weak = null;
-    B.domains.forEach(function (d) { var x = r.byDomain[d.roman]; if (!x) return; tb.appendChild(el('tr', {}, [el('th', { scope: 'row', text: d.roman + '. ' + d.name }), el('td', { text: String(x.right) }), el('td', { text: String(x.n) }), el('td', { text: Math.round(100 * x.right / x.n) + '%' })])); if (!weak || x.right / x.n < weak.a) weak = { d: d, a: x.right / x.n, n: x.n }; });
+    B.domains.forEach(function (d) { var x = r.byDomain[d.roman]; if (!x) return; tb.appendChild(el('tr', {}, [el('th', { scope: 'row', text: d.roman + '. ' + d.name }), el('td', { text: String(x.right) }), el('td', { text: String(x.n) }), el('td', {}, [el('span', { class: 'ssp-bar ssp-bar-s', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + Math.round(100 * x.right / x.n) + '%' })]), ' ' + Math.round(100 * x.right / x.n) + '%'])])); if (!weak || x.right / x.n < weak.a) weak = { d: d, a: x.right / x.n, n: x.n }; });
     t.appendChild(tb); w.appendChild(t);
     w.appendChild(el('p', { class: 'ss-dim', text: 'Small samples: with only a few questions in a domain, one answer moves the percentage a lot. Read these as hints, not measurements.' }));
     if (weak && weak.a < 1) {
