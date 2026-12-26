@@ -30,8 +30,11 @@ HUB = [
         ('Six Sigma Sensei', '/six-sigma-sensei/', 'Belt training with practice exams'),
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
     ]),
+    ('Engineering Lab', [
+        ('Explore all five labs', '/learning-hub/engineering-lab/', 'Quality, statistics and reliability'),
+    ]),
     ('Practice', [
-        ('Lean Games', '/lean-games/', 'Nine 3D games to play against a clock'),
+        ('Lean Games', '/lean-games/', 'Eight interactive Lean games'),
         ('Interactive Simulations', '/learning-hub/#simulations', 'Simulators inside the courses and games'),
         ('Templates and Tools', '/library/templates/', 'Audit and A3 templates, free to download'),
         ('Self-Assessment', '/assessment/', 'How mature is your operational excellence system?'),
@@ -58,6 +61,7 @@ FOOTER = [
         ('Lean Sensei', '/lean-sensei/'),
         ('Six Sigma Sensei', '/six-sigma-sensei/'),
         ('Lean Games', '/lean-games/'),
+        ('Engineering Lab', '/learning-hub/engineering-lab/'),
         ('Industry Toolkits', '/consulting/'),
         ('Templates and Tools', '/library/templates/'),
         ('Glossary', '/library/glossary/'),
@@ -97,14 +101,14 @@ def nav_html():
     m = ''.join(drop_link(*x) for x in METHOD)
     cols = ''
     groups = HUB
-    col1 = groups[0]; col2 = groups[1]
-    col3 = [groups[2]]
+    col1 = groups[0]; col2 = groups[2]
+    col3 = [groups[3]]
     def col(parts):
         out = '<div class="dcol">'
         for name, links in parts:
             out += '<p class="dh">%s</p>' % name.upper() + ''.join(drop_link(*x) for x in links)
         return out + '</div>'
-    cols = col([col1]) + col([col2]) + col(col3)
+    cols = col([col1, groups[1]]) + col([col2]) + col(col3)
     ins = ''.join(drop_link(*x) for x in INSIGHTS)
     return f'''<!-- pk-nav:start -->
 <link rel="stylesheet" href="/nav.css">

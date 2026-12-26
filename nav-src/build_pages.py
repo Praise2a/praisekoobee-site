@@ -175,11 +175,12 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Practice</h3>
         <div class="pk-games">
-          <div><p>Nine interactive 3D games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
-          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li><li><i>09</i>DOE Lab</li></ol></div>
+          <div><p>Eight interactive Lean games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li></ol></div>
           <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
         </div>
         <ul class="pk-list" style="margin-top:12px">
+          <li><a href="/learning-hub/engineering-lab/"><b>Engineering Lab</b><small>Five labs in quality, statistics and reliability</small></a></li>
           <li><a href="/learning-hub/#simulations"><b>Interactive Simulations</b><small>Simulators inside the courses</small></a></li>
           <li><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></li>
         </ul>
@@ -420,8 +421,7 @@ def hub_page():
              ('/lean-games/value-stream-map/', '05 Value Stream Map Builder', 'Draw the map, then calculate it'),
              ('/lean-games/5s-workplace/', '06 5S Workplace Transformation', 'Sort, set in order and sustain'),
              ('/lean-games/run-the-funnel/', '07 Run the Funnel', 'Run a portfolio through G0 to G5 for a year'),
-             ('/lean-games/heijunka-production-leveling/', '08 Heijunka Production Leveling', 'Level volume and mix in a 3D steel plant'),
-             ('/lean-games/doe-lab/', '09 DOE Lab', 'Design and confirm experiments on a steel tube mill')]
+             ('/lean-games/heijunka-production-leveling/', '08 Heijunka Production Leveling', 'Level volume and mix in a 3D steel plant')]
     body = f'''<main id="main">
 <header class="pk-page"><div class="wrap">
   <p class="eyebrow">Learning Hub</p>
@@ -448,9 +448,11 @@ def hub_page():
 </div></section>
 
 <section class="pk-sec" id="practice"><div class="wrap">
+  <div class="pk-block" id="engineering-lab"><h2>Engineering Lab</h2><p>Run experiments in a virtual steel mill. Explore measurement systems, process capability, hypothesis testing, regression, design of experiments and reliability.</p><div class="pk-cards"><a href="/lean-games/msa-lab/"><b>Measurement System Analysis</b><small>Can you trust the readings?</small></a><a href="/lean-games/spc-lab/"><b>SPC &amp; Process Capability</b><small>Can the line meet specifications?</small></a><a href="/lean-games/inference-lab/"><b>Hypothesis Testing &amp; Regression</b><small>Did the process change work?</small></a><a href="/lean-games/doe-lab/"><b>Design of Experiments</b><small>Which settings reduce defects?</small></a><a href="/lean-games/reliability-lab/"><b>Reliability Engineering</b><small>When should you replace a component?</small></a></div><p style="margin-top:20px"><a class="btn btn-solid" href="/learning-hub/engineering-lab/">Explore all five labs</a></p></div>
+
   <div class="pk-block"><p class="eyebrow">Practice</p>
   <h2 style="margin-top:10px">Lean Games</h2>
-  <p>Nine interactive 3D games. Each one lets you change a decision and see the effect on the numbers.</p>
+  <p>Eight interactive Lean games. Each one lets you change a decision and see the effect on the numbers.</p>
   {lst(games)}
   <p style="margin-top:20px"><a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a></p></div>
 
