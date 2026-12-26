@@ -657,10 +657,10 @@ export function makeMill(scene,renderer,small) {
  const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
    const lift=state.lift||liftPose(t)
-   truck.visible=lift.visible
+   truck.scale.setScalar(state.station==='plant'||state.station==='overview'?1:.68)
    truck.position.set(lift.x,0,lift.z)
    liftLamp.material.color.setHex(lift.flash?0xffed78:0xf17500)
-   for(const spoke of spokes)spoke.rotation.z=-lift.x/.325
+   for(const spoke of spokes)spoke.rotation.z=-lift.x/(.325*truck.scale.x)
    let index=0
    stationTeam(t,state,(a,b,r,color)=>{
      walkAxis.fromArray(b).sub(piece.position.fromArray(a))
@@ -821,10 +821,10 @@ export function stationTeam(t,state,draw,visit){
 
 // Service lane outside the marked pedestrian walkway. Ease to a stop at each dock.
 export function liftPose(time){
- const phase=(time+6.5)%40,reverse=phase>=20,u=Math.min(18,phase%20)
- const distance=u<2?u*u/4:u>16?16-(18-u)**2/4:u-1
- return {x:-15+2*(reverse?16-distance:distance),z:5.65,
-  speed:Math.max(0,Math.min(u,2,18-u)),reverse,beep:reverse&&u<18&&u%1.15<.29,
+ const phase=(time+6.5)%50,reverse=phase>=25,u=Math.min(23,phase%25)
+ const distance=u<2?u*u/4:u>21?21-(23-u)**2/4:u-1
+ return {x:-15+2*(reverse?21-distance:distance),z:5.65,
+  speed:Math.max(0,Math.min(u,2,23-u)),reverse,beep:reverse&&u<23&&u%1.15<.29,
   flash:phase%1<.23}
 }
 

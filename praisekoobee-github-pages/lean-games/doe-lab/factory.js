@@ -47,6 +47,12 @@ function config(id,aspect,flat){
    const scale=(id==='plant'?Math.max:Math.min)(1,16/9/aspect);
    return {eye,c,f:360/Math.PI*Math.atan(Math.tan(f*Math.PI/360)*scale)};
  }
+ // Frame the station and the marked traffic lane together.
+ if(panels[id]&&!['lab','bench'].includes(id)){
+   c.set(center[0],.65,3.3)
+   eye.set(center[0]+1.5,5.8,10.5)
+   return {c,eye,f:41}
+ }
  if(id==='plant')eye.sub(c).multiplyScalar(zScale).add(c);
  return {c,eye,f};
 }
@@ -193,7 +199,6 @@ export function createFactory(container,onPick,onState,onVehicle){
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
  const local=onState?null:floorSound(container,()=>state)
  const displays=instruments(container,camera)
- const aisle=aisleCamera(container)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){
    width=Math.max(1,container.clientWidth);height=Math.max(1,container.clientHeight);
@@ -243,10 +248,7 @@ export function createFactory(container,onPick,onState,onVehicle){
      if(a>=1)pending=null;
    }
    const lift=state.lift=liftPose(reduce.matches?0:t)
-   // Keep passing traffic out of station cameras, including the transition back out.
-   lift.visible=!pending&&(focusID==='plant'||focusID==='overview')
-   lift.stationView=!pending&&!lift.visible
-   aisle.draw(lift)
+   // The truck stays in the scene as the operator orbits or zooms.
    const relative=V(lift.x,1,lift.z).applyMatrix4(camera.matrixWorldInverse)
    lift.volume=reduce.matches?0:Math.min(1,7/(3+relative.length()))
    lift.pan=Math.max(-.9,Math.min(.9,relative.x/12))
@@ -327,7 +329,7 @@ export function createFactory(container,onPick,onState,onVehicle){
  if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true;if(!visible){local?.vehicle(null);onVehicle?.(null)}});observer.observe(container)}
  token=requestAnimationFrame(render);
  return {focus,update,get mode(){return mode},dispose(){
-   disposed=true;aisle.dispose();local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   disposed=true;local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};
 }
@@ -379,29 +381,6 @@ export function createFactory(container,onPick,onState,onVehicle){
   }
   ctx.restore()
  }
-function aisleCamera(container){
- const view=document.createElement('canvas')
- view.width=312;view.height=144
- view.style.cssText='display:none;position:absolute;left:8px;pointer-events:none;width:clamp(78px,21%,148px);height:auto;border:1px solid #ccdae3;border-radius:5px;box-shadow:0 2px 5px #00182944'
- view.style.top=container.id==='factory'?'54px':'8px'
- view.setAttribute('aria-label','Live forklift aisle')
- container.append(view)
- const ctx=view.getContext('2d')
- ctx.scale(2,2)
- function draw(lift){
-  view.style.display=lift.stationView?'block':'none'
-  if(!lift.stationView)return
-  ctx.fillStyle='#293f4b';ctx.fillRect(0,0,156,72)
-  ctx.fillStyle='#637580';ctx.fillRect(0,39,156,33)
-  ctx.fillStyle='#ffcd4b';ctx.fillRect(0,41,156,1);ctx.fillRect(0,65,156,2)
-  ctx.fillStyle='#cad6d9'
-  for(let i=-1;i<6;i++)ctx.fillRect(i*40-(lift.x*16)%40,60,18,1)
-  ctx.font='bold 10px Arial';ctx.fillStyle='#fff';ctx.fillText('AISLE',6,13)
-  const project=(x,y,z)=>[78+lift.x*2+(x-lift.x-.45)*18-(z-lift.z)*6,54-y*18+(z-lift.z)*5+(x-lift.x)*1.6,-z-.33*x-.29*y]
-  drawLift(lift,ctx,project,156,Infinity)
- }
- return {draw,dispose:()=>view.remove()}
-}
 function makeFlat(canvas,camera,refresh) {
  const ctx=canvas.getContext('2d'),cache=new Map();
  let id='overview',photo,w=1,h=1;
@@ -483,7 +462,14 @@ function makeFlat(canvas,camera,refresh) {
      glow(sx,sy,r*2,'#63ffe1')
      line(sx-r,sy,sx+r,sy,'#96fff0',3)
    }
-   if(state.lift.visible)drawLift(state.lift,ctx,project,w,camera.position.x)
+   if(id==='overview'||id==='plant')drawLift(state.lift,ctx,project,w,camera.position.x)
+   else if(panels[id]&&id!=='lab'&&id!=='bench'){
+    // The baked station stills have no foreground depth. Map the lane along
+    // their lower floor edge, keeping the same world position and wheel speed.
+    const scale=Math.min(h*.068,w*.053)
+    const lane=(x,y,z)=>[w/2+(x-panels[id][0]-.32*(z-5.65))*scale,h*.95+(.21*(z-5.65)-y)*scale,-z-.32*x-.21*y]
+    drawLift(state.lift,ctx,lane,w,Infinity)
+   }
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;
