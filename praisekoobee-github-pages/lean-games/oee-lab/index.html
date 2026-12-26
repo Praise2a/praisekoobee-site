@@ -9,12 +9,25 @@
 <p>Where did the week go? Compare the same good tubes against planned production, operations and calendar time.</p>
 <section class="stage"><div class="row"><b id="mode">Line 01</b><span id="status" role="status">Week ready</span><select aria-label="Camera" id="camera"><option value="plant">Full facility</option><option value="welder">HF welding</option><option value="forming">Forming</option><option value="inspection">Inspection gauge</option></select><button id="play">▶ Run week</button></div><div id="floor"></div></section>
 <div class="layout"><section class="box"><h2>Weekly plan</h2>
-<label>Scenario<select id="scenario"><option>Standard week</option><option>Frequent breakdowns</option><option>Idle weekend capacity</option><option>High scrap</option><option>Reclassify six hours</option></select></label>
+<label>Scenario<select id="scenario"><option>Standard week</option><option>Frequent breakdowns</option><option>Idle weekend capacity</option><option>High scrap</option><option>Reclassify six hours</option><option>Pipe mill · Six big losses</option></select></label>
 <div id="inputs"></div><p id="error" role="alert"></p>
 <div class="row"><button id="save">Set as baseline</button><button id="reset">Reset</button></div>
-<p>Scheduled hours include planned stops. Breakdown hours exclude planned stops. Quality counts only first-pass good tubes.</p></section>
+<p>Scheduled hours include planned stops. Enter welder breakdowns and roll changes separately. Minor stops under ten minutes reduce performance. Quality counts only first-pass good tubes.</p></section>
 <div><section class="box"><h2>Production report</h2><div id="report"></div></section>
-<section class="box"><h2>Where time is lost</h2><div id="loss"></div></section></div></div>
+<section class="box"><h2>Weekly time &amp; tonnage waterfall</h2><label class="row">Pipe weight (kg per finished tube) <input id="kg" type="number" min="0.001" step="any" required value="100" style="width:110px"></label><div id="waterfall"></div></section></div></div>
+<section class="box"><h2>Pipe mill Pareto charts</h2>
+<p>Blue bars rank losses. Green bars rank good production. The orange line shows cumulative share. The dashed line marks 80%. Loss volume is potential output at ideal speed, not guaranteed additional sales. All tubes are 12 m long.</p>
+<div id="loss"></div></section>
 <section class="box"><div class="row"><h2>Daily production record</h2><span>Simulated · Monday to Sunday</span></div><div id="record"></div></section>
+<section class="box"><h2>Mixed orders · Earned standard hours</h2>
+<p>Independent 168-hour pipe mill exercise. Change the run hours for each outside diameter (OD). Other hours remain off schedule. The mill charges each roll change to the incoming order.</p>
+<div id="mix"></div></section>
+<section class="box"><h2>Shift review</h2>
+<p><b>Maintenance</b> · Use OEE to prioritize weld faults, minor stops and quality losses. Check event logs at the machine before assigning a cause.</p>
+<p><b>Scheduling</b> · Use OOE to see the cost of planned maintenance and handoffs. Freeze the schedule before the week. Record unscheduled delays as they occur, even if someone later books a work order.</p>
+<p><b>Capital planning</b> · Use TEEP to check idle hours against demand, staffing and downstream constraints before buying another line. Count reworked, downgraded or scrapped pipe as a first-pass loss once.</p>
+<h3>Gemba challenge</h3><p>Choose the six-loss scenario and save it as your baseline. Compare cutting roll changes from 6 to 3 hours with adding a seventh day. Keep weekly stops fixed for the extra day. Which plan increases output without adding staffed hours, and which produces more good tubes overall?</p>
+<p>Order C needs 480 extra good tubes at 120 tubes/h, 95% performance and 96% first-pass yield. Allow 1.5 h for setup. How many hours must you reserve, rounded up to the next tenth?</p>
+<div class="row"><label>Hours to reserve<input id="challenge" type="number" min="0" step=".1"></label><button id="check">Check answer</button><span id="feedback" role="status"></span></div></section>
 <footer>Training model · Each scheduled day has the same plan. Tube counts are rounded down to whole units. Weekly percentages use totals. The replay highlights the first breakdown and then summarizes each day.</footer>
 </main><script type="module" src="lab.js"></script></body></html>
