@@ -491,3 +491,5 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ss-charter label,.ss-charter .ssc-lab,.ss-charter .ssc-sub{color:#051C2C!important}.ss-charter .ssc-note,.ss-charter .ss-hint{color:#555!important}
 .ss-charter .ssc-banner label,.ss-charter .ssc-banner span{color:#fff!important}.ss-charter .ssc-h{color:#0077B0!important}
 .ss-charter .ssc-wk,.ss-charter .ssc-wk span{color:#051C2C!important}
+
+#charter{scroll-margin-top:100px}

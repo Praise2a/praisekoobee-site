@@ -364,6 +364,9 @@
       [cap, man].forEach(function (x) { x.addEventListener('input', draw); x.addEventListener('change', draw); }); boxes.forEach(function (b) { b.addEventListener('change', draw); }); draw();
     }
 
+    function goCharter() { var c = document.getElementById('charter'); if (!c) return; show('try'); try { history.replaceState(null, '', '#charter'); } catch (x) {} setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-open-charter]'); if (a) { e.preventDefault(); try { history.replaceState(null, '', '#charter'); } catch (x) {} goCharter(); } });
     C.saveBanner(); setStatus(); var hs = (location.hash || '').slice(1); show(['learn', 'example', 'try', 'check'].indexOf(hs) >= 0 ? hs : (st.step || 'learn'));
+    if (hs === 'charter') goCharter();
   });
 })();
