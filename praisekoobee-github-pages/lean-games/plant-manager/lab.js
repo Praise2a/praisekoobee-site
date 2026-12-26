@@ -1,3 +1,4 @@
+import {playYear} from './fiscal.js'
 import {capturePlan,planReview,utilities,liveUtilities,utilityColumns} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
@@ -207,7 +208,7 @@ function render(){
  $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11&&i!==12,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>btn('playYear','Play financial year · day and night shifts',false,'primary')+annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
  const offer=request(s,site)
  $('meeting').innerHTML=end?register()+eventPanel(null):briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
@@ -272,6 +273,7 @@ document.addEventListener('click',e=>{
   delete s.period
   plan.span=1
  }
+ if(action==='playYear')return playYear(site,names[site])
  if(action==='exportYear')return exportYear(s,plan,names[site])
  if(action==='resetYear'){
   const {year,month,seed}=s.annual||{}

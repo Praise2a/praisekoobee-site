@@ -10,11 +10,11 @@ function aggregate(rows){
  return {days:rows.length,good:sum(rows,'good'),shipped:sum(rows,'shipped'),scrap:sum(rows,'scrap'),oee:earned/h,teep:earned/(24*rows.length),sales:sum(rows,'sales'),ebitda:sum(rows,'ebitda'),net:sum(rows,'net'),late:sum(rows,'late'),failures:sum(rows,'failures'),repair:sum(rows,'repair'),maintenance:sum(rows,'maintenance'),stock:rows.at(-1).stock,waiting:rows.at(-1).waiting}
 }
 // Roll the demand calendar only. Open orders keep their remaining time to due date.
-function renew(s,cycle){
+export function renew(s,cycle){
  s.day=1
  s.tasks=(s.tasks||[]).filter(a=>!a.done).map(a=>({...a,due:a.due-30}))
  s.orders=s.orders.filter(o=>!o.ship).map(o=>({...o,release:o.release-30,due:o.due-30}))
- s.orders.push(...initial().orders.map(o=>({...o,id:1000*cycle+o.id})))
+ s.orders.push(...initial().orders.map(o=>({...o,id:100000+1000*cycle+o.id})))
  s.calendar={}
 }
 export function simulate(source,plan,options={}){
