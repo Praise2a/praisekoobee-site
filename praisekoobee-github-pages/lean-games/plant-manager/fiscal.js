@@ -234,19 +234,20 @@ function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE')
  const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
  const fmt=v=>v.toFixed(2)
  const day=list.filter(r=>r.date===shift.date)
- const daily=scope==='Selected date',weekly=scope==='Rolling week',ytd=scope==='Year to date'
+ const daily=scope==='Selected date',weekly=scope==='Rolling week',ytd=scope==='Year to date',quarter=scope==='Fiscal quarter'
  const elapsed=rows.slice(0,rows.indexOf(shift)+1)
  const week=weekRows(rows,shift.date)
- const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed]
+ const q=quarter?quarterWindow(elapsed):null
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed,q?.current]
  const subset=groups[reviewScopes.indexOf(scope)]
- const range=ytd?elapsed:weekly?week:day
- const columns=daily||weekly||ytd?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
- const period=ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
+ const range=quarter?q.current:ytd?elapsed:weekly?week:day
+ const columns=daily||weekly||ytd||quarter?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
+ const period=quarter?'Q'+q.number+' · '+range[0].date+' through '+label(shift):ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
  const row=(title,read)=>'<tr><td>'+title+'</td>'+columns.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+(ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
+ dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+(quarter?quarterReport(q,period):ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd||quarter?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(quarter?'<th>Quarter</th>':ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
@@ -426,7 +427,7 @@ function dailyTrend(rows,selected,metric,options,scope){
  '<p>Each bar combines closed shifts by start date. Select a bar for the daily total or a crew for one shift. A dash indicates unavailable data or an undefined rate.</p></section>'
 }
 
-const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date']
+const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date','Fiscal quarter']
 export function weekRows(rows,date,offset=0){
  const end=Date.parse(date)-offset*86400000
  return rows.filter(r=>{
@@ -476,4 +477,40 @@ function yearReview(rows,period){
  return '<section class="fyBridge fyYear"><h3>Financial year to date · '+period+'</h3><p>'+rows.length+' closed shifts · '+12*rows.length+' scheduled hours. Change the selected month and shift to move the cutoff.</p>'+
  '<div class="scroll"><table><thead><tr><th>Month</th><th>Shifts</th><th>Prime t</th><th>OEE</th><th>Lost h</th><th>Net cash</th><th>Cumulative cash</th></tr></thead><tbody>'+body+'</tbody><tfoot>'+line('Total',rows)+'</tfoot></table></div>'+
  '<small>OEE uses total productive hours divided by scheduled hours. Cash accumulates from the first shift of this financial year. Night shifts count toward their start date.</small></section>'
+}
+
+export function quarterWindow(elapsed){
+ const month=r=>Number(r.date.slice(0,4))*12+Number(r.date.slice(5,7))-1
+ const origin=month(elapsed[0])
+ const index=r=>Math.floor((month(r)-origin)/3)
+ const last=elapsed.at(-1),i=index(last)
+ const current=elapsed.filter(r=>index(r)===i)
+ const previous=elapsed.filter(r=>index(r)===i-1)
+ const end=new Date(last.date)
+ end.setUTCDate(end.getUTCDate()+1)
+ const complete=last.shift==='Night'&&index({date:end.toISOString()})>i
+ const prior=complete?previous:previous.slice(0,current.length)
+ return {number:i+1,current,prior,complete,compare:prior.length>0&&(complete||prior.length===current.length)}
+}
+function quarterReport(q,period){
+ const {current,prior,compare,complete}=q
+ const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0)
+ const decimal=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ const metrics=[
+  ['Closed shifts',r=>r.length,String],
+  ['OEE',r=>100*effectiveness(r).OEE,x=>decimal(x)+'%'],
+  ['Prime tons',r=>sum(r,'tons'),decimal],
+  ['Prime tons per shift',r=>sum(r,'tons')/r.length,decimal],
+  ['Lost hours',r=>12*r.length-sum(r,'earned'),decimal],
+  ['Net cash',r=>Math.round(sum(r,'net')),money],
+  ['Net cash per shift',r=>Math.round(sum(r,'net')/r.length),money]
+ ]
+ const lines=metrics.map(([name,read,fmt])=>{
+  const now=read(current),then=compare?read(prior):0,d=now-then
+  const change=name==='OEE'?decimal(d)+' pp':fmt(d)
+  return '<tr><th>'+name+'</th><td>'+fmt(now)+'</td><td>'+(compare?fmt(then):'—')+'</td><td>'+(compare?(d>0?'+':'')+change:'—')+'</td></tr>'
+ }).join('')
+ const note=!q.number||q.number===1?'No earlier quarter in this financial year.':!compare?'The previous quarter has fewer shifts. Full-quarter comparison resumes at quarter close.':
+  'Q'+(q.number-1)+' · '+prior[0].date+' through '+prior.at(-1).date+' · '+prior.at(-1).shift+'. '+(complete?'Both quarters are closed. Per-shift figures account for different lengths.':'The comparison uses the same number of closed shifts from each quarter’s start.')
+ return '<section class="fyBridge fyQuarter"><h3>'+period+'</h3><p>'+(complete?'Closed quarter':'Quarter to date')+' · '+current.length*12+' scheduled hours</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Q'+q.number+'</th><th>Previous quarter</th><th>Change</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>'+note+'</p><small>Quarters start every three months from the financial year start. OEE change is in percentage points (pp).</small></section>'
 }
