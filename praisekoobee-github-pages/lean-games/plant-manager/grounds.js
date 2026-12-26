@@ -114,7 +114,7 @@ export function grounds(host){
   const [x,y,z,a,b,c]=spots[i];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
  }
  view(0)
- return {view,draw(t,h,active,stock,shipping,fault,service){
+ return {view,dispose(){controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
   const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   if(renderer.domElement.clientWidth!==w||renderer.domElement.clientHeight!==height)renderer.setSize(w,height)
@@ -123,11 +123,12 @@ export function grounds(host){
   scene.background=new T.Color(0xadd5e4).multiplyScalar(daylight)
   sun.intensity=2*daylight;sky.intensity=1+daylight
   const previous=lift.position.x
-  lift.position.x=8*Math.sin(t*.38)-3
+  lift.position.x=activity?(active||shipping?8*Math.sin(t*.38)-3:-10):8*Math.sin(t*.38)-3
   if(follow){const dx=lift.position.x-previous;cam.position.x+=dx;controls.target.x+=dx}
-  load.visible=active&&Math.cos(t*.38)>0
-  hook.position.x=-20.5+3*Math.sin(t*.55)
-  truck.position.x=shipping?11:((t*2)%42)-21
+  load.visible=(active||shipping)&&Math.cos(t*.38)>0
+  hook.position.x=activity?(activity.receiving?-20.5+3*Math.sin(t*.55):-20.5):-20.5+3*Math.sin(t*.55)
+  truck.position.x=activity?(shipping?11:activity.receiving?-20+Math.min(1,activity.elapsed||0)*13:31):(shipping?11:((t*2)%42)-21)
+  truck.visible=!activity||shipping||activity.receiving;hook.visible=!activity||activity.receiving
   bundle.forEach(p=>p.visible=shipping)
   pipes.forEach((p,i)=>p.visible=i<Math.ceil(stock/24))
   workers.forEach(({g,legs},i)=>{

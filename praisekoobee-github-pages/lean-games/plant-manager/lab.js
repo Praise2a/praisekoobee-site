@@ -1,4 +1,5 @@
 import {playYear} from './fiscal.js'
+import {hasCampaign} from './campaign.js'
 import {capturePlan,planReview,utilities,liveUtilities,utilityColumns} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
@@ -50,6 +51,7 @@ $('angle').onchange=()=>outside?.view($('angle').selectedIndex)
 $('camera').onchange=()=>focus($('camera').value)
 focus('site')
 function save(){
+ if(hasCampaign()){ $('saveStatus').textContent='Legacy snapshot · Unified campaign owns the live clock';return }
  s.linkId??=Date.now().toString(36)+Math.random().toString(36).slice(2)
  if(live)live.after.linkId=s.linkId
  try{localStorage.setItem(key,JSON.stringify({s,plan,live,alerts,site,other,profile}));$('saveStatus').textContent='Saved in this browser · '+s.log.length+' shifts closed'}
@@ -146,12 +148,12 @@ $('work').ondragstart=e=>{
 $('work').ondragover=e=>{if(ticket(e)&&dragged)e.preventDefault()}
 $('work').ondrop=e=>{
  e.preventDefault()
- if(!busy&&dragged&&ticket(e)){move(s,dragged,Number(ticket(e).dataset.ticket));render()}
+ if(!hasCampaign()&&!busy&&dragged&&ticket(e)){move(s,dragged,Number(ticket(e).dataset.ticket));render()}
  dragged=null
 }
 $('work').ondragend=()=>{dragged=null}
 $('work').onclick=e=>{
- if(!busy&&e.target.dataset.to){
+ if(!hasCampaign()&&!busy&&e.target.dataset.to){
   move(s,Number(ticket(e).dataset.ticket),Number(e.target.dataset.to))
   render()
  }
@@ -197,6 +199,8 @@ function trend(){
  [0,.5,1].map(v=>'<path d="M50 '+(155-135*v)+'h900" stroke="#cad6da"/><text text-anchor="end" x="45" y="'+(160-135*v)+'">'+num(v*scale)+'</text><text x="954" y="'+(160-135*v)+'">'+v*100+'%</text>').join('')+
  bars+'<path d="M50 47h900" stroke="#b64712" stroke-dasharray="5 4"/>'+Array.from({length:30},(_,i)=>'<text x="'+(67+i*30)+'" y="178" text-anchor="middle">'+(i+1)+'</text>').join('')+'</svg></div>'
 }
+function openUnified(){if(busy){$('status').textContent='Finish the current shift before opening the unified campaign.';return}playYear(site,names[site],()=>render())}
+$('unified').onclick=openUnified
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
  if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11&&tab!==12)tab=5
@@ -208,7 +212,7 @@ function render(){
  $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11&&i!==12,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>btn('playYear','Play financial year · day and night shifts',false,'primary')+annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>btn('playYear','Open unified campaign · both mills',false,'primary')+annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid,settings=>next(s,{...plan,...settings},true).log.at(-1))][tab]()
  const offer=request(s,site)
  $('meeting').innerHTML=end?register()+eventPanel(null):briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
@@ -229,6 +233,8 @@ function render(){
  $('run').textContent=s.cleared?(s.period?'▶ Continue · day '+s.day:plan.span>1?'▶ Start guided run':'▶ Run day '+s.day):'Review safety check →'
  $('csv').disabled=!last
  $('history').innerHTML=last?trend()+grid(headers,[...s.log].reverse().map(r=>[r.day,num(r.stock),num(r.yard),num(r.shipped),money(r.sales),money(r.receipts),...[r.good,r.scrap,r.setup,r.pm,r.repair,r.safety||0,r.idle].map(num),pct(r.earned/r.hours),money(r.net)])):'Close your first shift to begin the production record.'
+ const migrated=hasCampaign();$('legacyBanner').hidden=!migrated;$('reset').disabled=migrated;$('run').hidden=migrated||end;
+ if(migrated){$('date').textContent='Legacy history · '+names[site];$('status').textContent='Read-only legacy snapshot';$('meeting').inert=true;$('plan').inert=true;for(const el of $('work').querySelectorAll('input,select,button'))if(el.dataset.action!=='playYear'&&el.dataset.action!=='switchMill'&&!el.dataset.action?.startsWith('award')&&el.id!=='recipient')el.disabled=true}
  save()
 }
 function scene(){
@@ -238,6 +244,7 @@ $('meeting').onchange=e=>{if(e.target.id==='task')$('lead').value=e.target.value
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-action]')?.dataset.action
  if(!action||busy)return
+ if(hasCampaign()&&!action.startsWith('tab')&&!['switchMill','playYear','exportYear'].includes(action)&&!action.startsWith('award'))return
  const i=Number(action.slice(-1))
  if(action.startsWith('tab')){
   tab=Number(action.slice(3))
@@ -273,7 +280,7 @@ document.addEventListener('click',e=>{
   delete s.period
   plan.span=1
  }
- if(action==='playYear')return playYear(site,names[site])
+ if(action==='playYear')return openUnified()
  if(action==='exportYear')return exportYear(s,plan,names[site])
  if(action==='resetYear'){
   const {year,month,seed}=s.annual||{}
@@ -309,6 +316,7 @@ document.addEventListener('click',e=>{
  render()
 })
 $('work').onchange=$('plan').onchange=e=>{
+ if(hasCampaign()&&e.target.id!=='recipient')return
  if(e.target.id==="reviewDay"){
   const panel=e.target.closest(".planReview"),expanded=panel.querySelector("details")?.open
   panel.outerHTML=planReview(s.log,grid,Number(e.target.value))
@@ -489,7 +497,7 @@ $('ack').onclick=()=>{
  live.ack=true;waiting=paused=false;alerts[0]+=' · acknowledged';display();save()
 }
 $('run').onclick=()=>{
- if(busy||s.day>30)return
+ if(hasCampaign()||busy||s.day>30)return
  if(!s.cleared){tab=0;render();$('work').scrollIntoView({block:'nearest'});return}
  if(!s.period&&plan.span>1)s.period={start:s.day,end:Math.min(30,s.day+plan.span-1)}
  live={after:next(s,plan),time:0}
@@ -525,7 +533,7 @@ setInterval(()=>{
  display()
 },100)
 $('reset').onclick=()=>{
- if(busy||!confirm('Restart '+names[site]+' on day 1? This clears only this mill’s operating history and plan. The other mill and career awards are retained.'))return
+ if(hasCampaign()||busy||!confirm('Restart '+names[site]+' on day 1? This clears only this mill’s operating history and plan. The other mill and career awards are retained.'))return
  transmit();alerts=[];historyData=[];s=newMill(site);$('speed').value='60';plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
@@ -551,7 +559,7 @@ $('speed').onchange=()=>{
  save()
 }
 display()
-const view=new URLSearchParams(location.search).get('view')
+const view=new URLSearchParams(location.search).get('view');if(view==='campaign'||(hasCampaign()&&!view))requestAnimationFrame(openUnified)
 if(!live&&['career','year','orders','utilities','manager'].includes(view)){
  tab=view==="manager"?5:view==='utilities'?12:view==='orders'?11:view==='year'?10:9
  render()
