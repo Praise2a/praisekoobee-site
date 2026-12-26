@@ -1,3 +1,5 @@
+import {booking} from './engine.js'
+import {calendar,report} from './maintenance.js'
 import {schedule,move} from './planning.js'
 import {grounds} from './grounds.js'
 import {radio} from './radio.js'
@@ -13,7 +15,7 @@ const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
 const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow']
-const defaults=()=>({delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
+const defaults=()=>({tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 try{const save=JSON.parse(localStorage.getItem(key));if(save){live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
@@ -117,9 +119,9 @@ function scheduling(r){
 function maintenance(a){
  return '<h2>Total productive maintenance</h2><p>One crew can service one asset per shift. Wear above 60% increases failure risk. Each intervention uses one kit. Without a kit, add 1.5 h and $2,600 for emergency supply.</p>'+
  '<div class="assets">'+machines.map((name,i)=>'<div class="asset"><b>'+name+'</b>'+bar(s.wear[i])+'<small>'+num(s.wear[i])+'% wear</small>'+btn('inspect'+i,'View')+' '+btn('service'+i,plan.service===i?'Cancel service':'Service',false,plan.service===i?'primary':'')+'</div>').join('')+'</div>'+
- '<p>Preventive service costs '+(s.installed.includes(2)||plan.project===2?'$1,100 and 0.5 h':'$1,650 and 1 h')+'. A failure costs $5,200 and 3 h before any kit shortage. Service restores wear to 5% before running.</p>'+
+ calendar(s,plan)+ '<p>Base preventive service costs '+(s.installed.includes(2)||plan.project===2?'$1,100 and 0.5 h':'$1,650 and 1 h')+'. A failure costs $5,200 and 3 h before any kit shortage. Service restores wear to 5% before running.</p>'+
  btn('buy',plan.buy?'Cancel kit order':'Buy one kit · $1,200',s.kits>=4)+' '+s.kits+' kits on hand'+line('Maintenance budget left',money(100000-a.pm))+line('Breakdowns',a.fail)+line('Mean time between failures',a.fail?num(a.run/a.fail)+' run h':'No failures yet')+line('Mean time to repair',a.fail?num(a.repair/a.fail)+' h':'No repairs yet')+
- '<small>Estimates use total running and corrective downtime hours divided by breakdown count.</small>'
+ '<small>Estimates use total running and corrective downtime hours divided by breakdown count.</small>'+report(s)
 }
 function quality(a,r){
  return '<h2>First-pass quality</h2><p>Every pipe receives required inspection. Extra process checks reduce rejects by up to 1.2 percentage points. A worn welder and maximum speed increase scrap.</p>'+btn('quality',plan.quality?'Remove extra checks':'Add process checks · $850',false,'primary')+line('Expected reject rate',pct(r.defect))+line('Expected scrap',num(r.scrap)+' t')+line('Steel at risk today',money(r.scrap*680))+line('Scrap to date',num(a.scrap)+' t')+line('First-pass yield',a.good+a.scrap?pct(a.good/(a.good+a.scrap)):'—')+
@@ -133,7 +135,7 @@ function manager(a){
  const passed=a.cash>0&&a.delivery>=.95&&a.pm<=100000&&a.oee>=.8&&s.orders.every(o=>o.ship)
  const lost=[['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
  return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / 18')+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
- financial()+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
+ financial()+(final?report(s):'')+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
  (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
 }
 const headers=['Day','Coils t','Yard t','Sent t','Invoices','Receipts','Good t','Scrap t','Setup h','Service h','Repair h','Idle h','OEE','Cash flow']
@@ -197,7 +199,16 @@ document.addEventListener('click',e=>{
  if(action==='buy'||action==='quality')plan[action]=!plan[action]
  render()
 })
-$('work').onchange=$('plan').onchange=e=>{plan[e.target.dataset.field]=Number(e.target.value);render()}
+$('work').onchange=$('plan').onchange=e=>{
+ const {day,field}=e.target.dataset
+ const value=Number(e.target.value)
+ if(day){
+  s.calendar??={}
+  if(value===-1)delete s.calendar[day]
+  else s.calendar[day]={service:value%3,tech:Math.floor(value/3)}
+ }else if(field)plan[field]=value
+ render()
+}
 // CONTROL
 let paused=true,waiting=false,selected=1,historyData=[],lastPhase='',motion=0
 const map=campus($('campus'),i=>{
@@ -333,7 +344,7 @@ setInterval(()=>{
   if(live.time>=r.hours){
    transmit(s.day,(7+r.hours)+':00','Dispatch',r.shipped?Math.round(r.shipped)+' tons dispatched.':'No shipments this shift.')
    s=live.after;live=null;paused=true;feedback='';tab=0
-   plan={...defaults(),pace:plan.pace,quality:plan.quality}
+   plan={...defaults(),...booking(s),pace:plan.pace,quality:plan.quality}
    lock(false);scene();render()
   }else if(now-saved>1000){saved=now;save()}
  }
@@ -344,9 +355,10 @@ $('reset').onclick=()=>{
  transmit();alerts=[];historyData=[];s=initial();plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
- const rows=[Object.keys(s.log[0]),...s.log.map(r=>Object.keys(s.log[0]).map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
+ const keys=[...new Set(s.log.flatMap(Object.keys))]
+ const rows=[keys,...s.log.map(r=>keys.map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
  a.download='mill-shifts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 scene();render()

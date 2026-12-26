@@ -1,11 +1,11 @@
-import {queue,next,pipe} from './engine.js'
+import {booking,queue,next,pipe} from './engine.js'
 
 // Forecast on copies, retaining the current day's disruptions and decisions.
 export function outlook(s,plan){
  const days=[]
  let state=s
  while(days.length<7&&state.day<=30){
-  state=next(state,days.length?{...plan,service:-1,buy:false,project:-1,rush:false}:plan,true)
+  state=next(state,days.length?{...plan,...booking(state),buy:false,project:-1,rush:false}:plan,true)
   days.push(state.log.at(-1))
   state.event=0
  }
@@ -46,5 +46,5 @@ export function schedule(s,plan){
  '<h3>Shift schedule · days '+s.day+'–'+end+'</h3><div class="scroll"><div class="gantt"><div class="ticks">'+[7,11,15,19,23].map(n=>'<span>'+String(n).padStart(2,'0')+':00</span>').join('')+'</div>'+bars+'</div></div>'+
  '<p>Teal · 4″ standard &nbsp; Blue · 6″ structural &nbsp; Purple · 8″ heavy wall<br>Gold · setup &nbsp; Navy · service &nbsp; Gray · idle &nbsp; White · off shift</p>'+
  '<div class="'+(penalty?'alert':'note')+'">Forecast · '+fmt(days.reduce((v,r)=>v+r.good,0))+' prime t · '+fmt(days.reduce((v,r)=>v+r.setup,0))+' setup h · $'+penalty.toLocaleString('en-US')+' late charges</div>'+
- '<p>Forecast repeats today’s staffing, pace, checks, regular deliveries, relief crew and carrier bookings. Service, kit purchases and express coils apply today only. No new disruptions or failures assumed.</p>'
+ '<p>Forecast repeats today’s staffing, pace, checks, regular deliveries, relief crew and carrier bookings. Calendar service is included. Kit purchases and express coils apply today only. No new disruptions or failures assumed.</p>'
 }

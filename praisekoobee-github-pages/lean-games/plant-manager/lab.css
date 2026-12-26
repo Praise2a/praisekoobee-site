@@ -39,3 +39,7 @@
 #andon{padding:9px 14px;border-left:5px solid currentColor;font-weight:bold;color:#ffd485;background:#071f30;margin-top:10px}
 #andon[data-signal=red]{color:white;background:#a52d20}
 #andon[data-signal=green]{color:#67f8cc}
+.failureBar{min-width:110px;background:#dee9ee}
+.failureBar i{display:block;height:13px;background:#ad4d1d}
+.reliability{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+#work select[data-day]{width:195px;min-height:34px}

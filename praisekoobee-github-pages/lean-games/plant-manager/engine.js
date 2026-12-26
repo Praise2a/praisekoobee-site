@@ -25,6 +25,11 @@ export const conditions=['Normal operations','Supplier delayed · no inbound coi
 export function inventory(s){
  return s.orders.reduce((v,o)=>v+(o.ship?0:o.qty-o.left),0)
 }
+export const crews=['Alex · Mill crew','Ben · Specialist']
+export function booking(s){
+ const job=s.calendar?.[s.day]
+ return {service:job?.service??-1,tech:job?.tech??0}
+}
 export function initial(){
  const orders=[]
  for(let k=0;k<6;k++)for(let i=0;i<3;i++){
@@ -60,12 +65,18 @@ export function next(s,plan,forecast=false){
  const used=t.installed.includes(2)
  const pace=[.88,.96,1][plan.pace]
  const wearRate=[.72,1,1.48][plan.pace]
+ row.workOrders=[]
+ row.openKits=s.kits
+ if(t.calendar)delete t.calendar[d]
  const service=(i,failed)=>{
+  const tech=plan.tech===1?1:0
   const stocked=t.kits>0
   if(stocked)t.kits--
-  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)
+  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)-(tech?(failed?1:.25):0)
+  const cost=(failed?5200:used?1100:1650)+(stocked?0:2600)+tech*650
+  row.workOrders.push({id:(failed?'CM':'PM')+'-'+d,asset:i,tech,duration,cost,stocked,wear:t.wear[i]})
   row[failed?'repair':'pm']+=duration
-  row.maintenance+=(failed?5200:used?1100:1650)+(stocked?0:2600)
+  row.maintenance+=cost
   t.wear[i]=5
   row.events.push(machines[i]+(failed?' failure':' service')+(stocked?'':' · expedited kit'))
   if(failed){row.failures++;row.station=i}
@@ -117,6 +128,8 @@ export function next(s,plan,forecast=false){
  row.scrapCost=(row.gross-row.good)*680
  row.idle=Math.max(0,available)
  t.wear=t.wear.map((v,i)=>Math.min(100,v+[7,10,8][i]*wearRate*row.run/12))
+ row.closeKits=t.kits
+ row.endWear=t.wear.slice()
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
  row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy
