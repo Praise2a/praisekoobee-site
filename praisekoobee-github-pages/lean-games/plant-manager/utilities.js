@@ -157,3 +157,31 @@ function scenarioReview(plan,forecast,grid){
  '<details><summary>All plans ranked by shift net cash</summary>'+grid(heads,options.map(row))+'</details>'+
  '<p>Apply changes only the three utility settings. Compare wear and prime output before starting the shift. Forecasts exclude breakdowns and future repair costs.</p></section>'
 }
+
+const measures=[
+ ['Run hours','run',n],['Repair hours','repair',n],['Prime tons','good',n],
+ ['Electricity (kWh)','kWh',n],['Water (m³)','water',n],
+ ['Utilities ($)','utilitySpend',usd],['Customer receipts ($)','receipts',usd],
+ ['Total outflow ($)','cost',usd],['Net cash ($)','net',usd]
+]
+const value=(r,k)=>k==='utilitySpend'?charge(r):r[k]
+export function capturePlan(row,forecast){
+ for(const [,key] of measures)row['planned_'+key]=value(forecast,key)
+}
+export function planReview(log,grid){
+ const rows=log.filter(r=>r.planned_good!=null)
+ if(!rows.length)return '<p>Start and close a new shift to compare its forecast with actual results.</p>'
+ function table(group){
+  return grid(['Measure','Plan','Actual','Actual − plan'],measures.map(([label,k,fmt])=>{
+   const planned=group.reduce((sum,r)=>sum+r['planned_'+k],0)
+   const actual=group.reduce((sum,r)=>sum+value(r,k),0)
+   const diff=actual-planned
+   return [label,fmt(planned),fmt(actual),fmt(Math.abs(diff)<.005?0:diff)]
+  }))
+ }
+ const last=rows.at(-1)
+ return '<section class="planReview"><h3>Plan vs actual · Day '+last.day+'</h3>'+
+ '<p>The forecast at shift start assumes no breakdown. Utility costs are included in total outflow.</p>'+
+ table([last])+(rows.length>1?'<details><summary>Combined results · '+rows.length+' shifts with forecasts</summary>'+table(rows)+'</details>':'')+
+ (rows.length<log.length?'<p>Shifts without saved forecasts are excluded.</p>':'')+'</section>'
+}

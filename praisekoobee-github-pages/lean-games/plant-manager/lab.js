@@ -1,4 +1,4 @@
-import {utilities,liveUtilities,utilityColumns} from './utilities.js'
+import {capturePlan,planReview,utilities,liveUtilities,utilityColumns} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
 import {closeDay,reviewPeriod} from './period.js'
@@ -149,7 +149,7 @@ function manager(a){
  const final=s.day>30
  const passed=a.cash>0&&a.delivery>=.95&&a.pm<=100000&&a.oee>=.8&&s.orders.every(o=>o.ship)
  const lost=[['Safety drills',s.log.reduce((v,r)=>v+(r.safety||0),0)],['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
- return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / '+s.orders.length)+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
+ return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+planReview(s.log,grid)+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / '+s.orders.length)+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
  financial()+(final?record(s)+report(s):'')+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
  (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Safety drills':'Reserve drill time and review corrective actions before planning additional work.','Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
 }
@@ -444,6 +444,7 @@ $('run').onclick=()=>{
  if(!s.cleared){tab=0;render();$('work').scrollIntoView({block:'nearest'});return}
  if(!s.period&&plan.span>1)s.period={start:s.day,end:Math.min(30,s.day+plan.span-1)}
  live={after:next(s,plan),time:0}
+ capturePlan(live.after.log.at(-1),next(s,plan,true).log.at(-1))
  lock(true);paused=false;historyData=[];display();save()
  document.querySelector('.console').scrollIntoView({block:'center'})
 }
