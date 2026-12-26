@@ -18,7 +18,7 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 <div class="row" id="controls">
 <label>Shift scenario<select id="scenario"><option>01 · Gradual tool wear</option><option>02 · Sudden setup shift</option><option>03 · Loose forming rolls</option><option>04 · Common variation only</option></select></label>
 <label>Sampling plan<select id="plan"><option>X̄–R · 5 tubes</option><option>X̄–S · 5 tubes</option><option>I–MR · 1 tube</option></select></label>
-<button id="reset">Restart shift</button><button id="csv">Export CSV ↓</button>
+<button class="primary" id="studioLaunch">Chart studio · Tests &amp; stages</button><button id="reset">Restart shift</button><button id="csv">Export CSV ↓</button>
 </div>
 <section id="stage"><div class="row"><small id="mode">Inspection station</small><span id="machine"></span><button id="quick">▶ Run shift</button><button id="focusActions">Shift controls ↓</button><select id="camera" aria-label="Station camera"><option value="inspection">Inspection gauge</option><option value="forming">Forming rolls</option><option value="lathe">Tooling</option><option value="lab">Test lab</option><option value="plant">Full facility</option></select><button id="expand">Expand</button><button id="toggle">Hide floor</button></div><div id="floor"></div><div id="ticker" hidden></div></section>
 <dl id="stats"></dl>
@@ -39,4 +39,4 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 </div></aside></div>
 <footer>Training simulation · All measurements are synthetic. &nbsp; <a href="https://praisekoobee.com/lean-games/doe-lab/">Open DOE Lab ↗</a></footer>
 </main>
-<script src="analysis.js"></script><script src="spc.js"></script><script type="module" src="floor.js"></script></body></html>
+<script src="rules.js"></script><script src="analysis.js"></script><script type="module" src="studio.js"></script><script src="spc.js"></script><script type="module" src="floor.js"></script></body></html>

@@ -1,15 +1,4 @@
-const descriptions=['One beyond 3σ','Nine on one side','Six rising or falling','Fourteen alternating','Two of three beyond 2σ on the same side','Four of five beyond 1σ on the same side','Fifteen within 1σ','Eight outside 1σ on both sides']
-function nelson(z){
- const test=(n,fn)=>z.length>=n&&fn(z.slice(-n))
- const side=(a,t,n)=>[1,-1].some(s=>a.filter(v=>s*v>t).length>=n)
- return [test(1,a=>Math.abs(a[0])>3),test(9,a=>side(a,0,9)),
- test(6,a=>[1,-1].some(s=>a.slice(1).every((v,i)=>s*(v-a[i])>0))),
- test(14,a=>a.slice(2).every((v,i)=>(v-a[i+1])*(a[i+1]-a[i])<0)),
- test(3,a=>side(a,2,2)),test(5,a=>side(a,1,4)),
- test(15,a=>a.every(v=>Math.abs(v)<1)),
- test(8,a=>a.every(v=>Math.abs(v)>1)&&a.some(v=>v>0)&&a.some(v=>v<0))]
- .flatMap((ok,i)=>ok?[i+1]:[])
-}
+let descriptions=ruleLabels(shiftTests)
 function monitor(z){
  let pos=0,neg=0,w=0,k=0
  return z.map(v=>{
@@ -19,28 +8,26 @@ function monitor(z){
  return {pos,neg,w,h:3*Math.sqrt(.2/1.8*(1-.8**(2*++k)))}
  })
 }
-// Each consecutive inspection lot has 200 tubes, independent of the wall thickness sample.
+// Variable exposure is independent of the wall thickness sample.
 function lot(i,severity){
  let key=5357+i*271
  const random=()=>{key=(1664525*key+1013904223)>>>0;return key/4294967296}
- let rejects=0,defects=0
+ let rejects=0,defects=0,fixed=0
  const rate=(.035+.135*severity)*(.65+.7*random())
- for(let j=0;j<200;j++){
+ const size=[200,150,250,180,320,120,240][i%7]
+ for(let j=0;j<320;j++){
  let q=0,p=random()
  while(p>Math.exp(-rate)){q++;p*=random()}
- defects+=q;rejects+=Number(q>0)
+ if(j<size){defects+=q;rejects+=Number(q>0)}
+ if(j<200)fixed+=q
  }
- return {rejects,defects}
+ return {rejects,defects,size,fixed}
 }
 const kinds=['P','NP','C','U','Laney P′','Laney U′']
 function attribute(data,index){
- const bin=[0,1,4].includes(index),factor=index===1||index===2?200:1
- const y=data.map(r=>(bin?r.rejects:r.defects)/200*factor)
- const b=y.slice(0,25),c=mean(b),mu=c/factor
- const se=factor*Math.sqrt(mu*(bin?1-mu:1)/200)
- const sigmaZ=se?mean(b.slice(1).map((v,i)=>Math.abs(v-b[i])))/(1.128379167*se):null
- const d=3*se*(index>=4?sigmaZ:1)
- return {y,c,low:Math.max(0,c-d),high:Math.min(bin?factor:Infinity,c+d),sigmaZ}
+ const type=['P','NP','C','U','LP','LU'][index]
+ const lots=data.map(r=>index===2?[r.fixed,200]:[[0,1,4].includes(index)?r.rejects:r.defects,r.size])
+ return lotLimits(type,lots,lots.slice(0,25),shiftTests[0]||3)
 }
 function normalCDF(x){
  const t=1/(1+.2316419*Math.abs(x))
@@ -104,8 +91,13 @@ function advancedView(){
 }
 let kind=0
 function attributes(){
- const {y,c,low,high,sigmaZ}=attribute(rows,kind)
- return '<h2>Attribute inspection</h2><label>Chart<select id="kind">'+kinds.map((v,i)=>'<option '+(kind===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>Separate simulated surface inspection · 200 tubes per lot. Each tube may have several defects. Limits use the first 25 lots. This supplementary inspection does not stop the mill or change wall-thickness costs.</p>'+
- plot(kinds[kind]+' · '+['fraction rejected','tubes rejected','total defects','defects per tube','fraction rejected','defects per tube'][kind],[y],[low,c,high].map(v=>y.map(()=>v)),rows.map((_,i)=>code(i)))+
- '<p>LCL '+fmt(low,4)+' · Center '+fmt(c,4)+' · UCL '+fmt(high,4)+(kind>=4?' · σZ '+fmt(sigmaZ):'')+'</p><p>Latest lot · '+rows.at(-1).rejects+' rejected tubes, '+rows.at(-1).defects+' defects. Shift signals · '+(y.flatMap((v,i)=>i>=base&&(v<low||v>high)?[code(i)]:[]).join(', ')||'none')+'.</p><p>P and NP count nonconforming units. C and U count defects. Laney limits adjust for extra or reduced dispersion using moving ranges of standardized baseline rates.</p>'
+ const points=attribute(rows,kind),last=points.at(-1),y=points.map(a=>a.v)
+ const hits=points.flatMap((a,i)=>{
+  const window=points.slice(i<base?0:base,i+1)
+  const tests=nelson(window.map(t=>t.s?(t.v-t.c)/t.s:0),shiftTests,4,window.map(t=>t.v))
+  return tests.length?[code(i)+' · N'+tests.join('/N')]:[]
+ })
+ return '<h2>Attribute inspection</h2><label>Chart<select id="kind">'+kinds.map((v,i)=>'<option '+(kind===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>Separate surface inspection · '+(kind===2?'Equal areas of 200 tubes. Use U for changing exposure.':'120–320 tubes per lot. Limits use the actual lot size and the pooled rate from the first 25 lots.')+'</p>'+
+ plot(kinds[kind],[y],['l','c','u'].map(k=>points.map(t=>t[k])),rows.map((_,i)=>code(i)))+
+ '<p>Latest lot · n = '+last.n+' · LCL '+fmt(last.l,5)+' · CL '+fmt(last.c,5)+' · UCL '+fmt(last.u,5)+(kind>=4?' · σZ '+fmt(last.sz):'')+'</p><p>Tests 1–4 · '+(hits.join(', ')||'No signals')+'</p><button onclick="openSPC(kind)">Inspect limits by lot and stage</button>'
 }

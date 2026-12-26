@@ -14,21 +14,26 @@ function group(center,sigma){
 }
 function calibrate(a){
  const c=mean(a.map(r=>r.m)),r=mean(a.map(q=>q.v).filter(v=>v!==null))
- const sigma=r/[2.325928947,0.939985603,1.128379167][plan],half=3*sigma/Math.sqrt(n)
- return [[c-half,c,c+half],[0,r,r*[2.1145,2.089,3.267][plan]]]
+ const sigma=r/[2.325928947,0.939985603,1.128379167][plan],K=shiftTests[0]||3,half=K*sigma/Math.sqrt(n)
+ const delta=K*r*[1.1145,1.089,2.267][plan]/3
+ return [[c-half,c,c+half],[Math.max(0,r-delta),r,r+delta]]
 }
 let lessonStep=0,checked=false,minutes=0,repairs=0,holds=0,tweaks=0,scan=0,crossing=null
 const causeIndex=()=>active()?scenario:offset?4:3
 const fixes=['Replace insert','Restore setup stop','Reset roll clearance','Resume unchanged','Restore original setting']
 const clues=['The wear land is 0.46 mm. The replacement threshold is 0.30 mm. The setup stop and roll gap are correct.','The setup witness marks differ by 0.12 mm. Tool wear and roll clearance are in range.','Clearance changes by 0.18 mm under load. The maximum allowed change is 0.05 mm.','Gauge check, setup marks, tooling and clearance pass. No assignable cause found.','The operator log shows a manual offset. Tooling and setup checks pass.']
 function signal(i){
- const r=rows[i],start=i<base?0:Math.max(base,windowStart)
- const z=rows.slice(start,i+1).map(q=>(q.m-limits[0][1])*3/(limits[0][2]-limits[0][1]))
+ const r=rows[i],start=r.testStart??(i<base?0:Math.max(base,windowStart))
+ r.testStart=start
+ const z=rows.slice(start,i+1).map(q=>(q.m-limits[0][1])*(shiftTests[0]||3)/(limits[0][2]-limits[0][1]))
  r.rules=nelson(z)
  r.track=monitor(z).at(-1)
  const t=r.track
  const messages=r.rules.map(k=>'N'+k+' · '+descriptions[k-1])
- if(r.v!==null&&r.v>limits[1][2])messages.push('Spread above UCL')
+ const spread=rows.slice(start,i+1).map(q=>q.v).filter(v=>v!==null)
+ const center=limits[1][1],sigma=(limits[1][2]-center)/(shiftTests[0]||3)
+ r.spreadRules=r.v===null?[]:nelson(spread.map(v=>(v-center)/sigma),shiftTests,4)
+ for(const k of r.spreadRules)messages.push('Spread N'+k+' · '+descriptions[k-1])
  if(i>=base){
  if(t.pos>5||t.neg< -5)messages.push('CUSUM')
  if(Math.abs(t.w)>t.h)messages.push('EWMA')
@@ -107,7 +112,7 @@ function chart(key,j,title){
  body+='<polyline fill="none" stroke="#175a87" stroke-width="1.65" points="'+a.map((v,i)=>v===null?'':X(i)+','+Y(v)).join(' ')+'"/>'
  a.forEach((v,i)=>{
  if(v===null)return
- const flag=v>lim[2]||v<lim[0]||(!j&&rows[i].rules.length)
+ const flag=j?rows[i].spreadRules.length:rows[i].rules.length
  body+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(flag?4:2.7)+'" fill="'+(flag?'#c1441b':'#155d90')+'" stroke="white" stroke-width=".7"><title>'+code(i)+' · '+fmt(v,4)+' mm</title></circle>'
  })
  return '<h3>'+title+' · mm</h3><svg role="img" aria-label="'+title+'" viewBox="0 0 '+W+' '+H+'">'+body+label(8,H-2,'Baseline 1–25')+label(split+3,H-2,shift()?'Shift 1–'+shift():'Shift')+'</svg>'
@@ -130,7 +135,7 @@ function histogram(a){
 }
 function capability(){
  const rr=rows.slice(windowStart),flag=rr.some(r=>r.reason)
- let body='<h2>Capability study</h2><form class="row" id="spec">'+[L,target,U].map((v,i)=>'<label>'+['LSL','Target','USL'][i]+' · mm<input required type="number" step="any" value="'+v+'"></label>').join('')+'<button>Apply limits</button></form><p id="error" role="alert"></p><p>Using '+rr.length+' samples '+(windowStart?'since the last intervention':'including the baseline')+'. The control limits stay fixed when specifications change.</p>'
+ let body='<h2>Capability study</h2><button onclick="openSPC(&quot;capability&quot;)">Normality · Box–Cox &amp; Johnson</button><form class="row" id="spec">'+[L,target,U].map((v,i)=>'<label>'+['LSL','Target','USL'][i]+' · mm<input required type="number" step="any" value="'+v+'"></label>').join('')+'<button>Apply limits</button></form><p id="error" role="alert"></p><p>Using '+rr.length+' samples '+(windowStart?'since the last intervention':'including the baseline')+'. The control limits stay fixed when specifications change.</p>'
  if(rr.length<2)return body+'Collect at least two fresh samples after the intervention.'
  const {data,values,m,overall,within}=indices(rr)
  body+='<p class="'+(flag?'signal':'')+'">'+(flag?'Control signals detected. These figures describe the sample only. Investigate instability before making a capability claim.':rr.length<25?'Preliminary estimates. Collect at least 25 subgroups and review stability.':'No signals under the selected rules. Check independence and distribution shape before relying on the indices.')+'</p>'
@@ -146,7 +151,7 @@ function view(){
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
- if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses all eight Nelson rules. The spread chart checks the upper limit. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map(d=>'<li>'+d+'</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range / 2.326','average sample SD / 0.940','average moving range / 1.128'][plan]+'. Specifications apply to individual tubes.</p></details>'
+ if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range / 2.326','average sample SD / 0.940','average moving range / 1.128'][plan]+'. Specifications apply to individual tubes.</p></details>'
  if(tab===1){
  root.innerHTML=capability()
  $('spec').onsubmit=e=>{
@@ -195,7 +200,7 @@ $('reset').onclick=$('scenario').onchange=$('plan').onchange=reset
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
- const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.rejects,a.defects,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'']:['Rejected of 200','Defects per 200','CUSUM+','CUSUM-','EWMA']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
+ const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
  a.href=URL.createObjectURL(new Blob([data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='Northline-SPC.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('level').onchange=()=>{lessonStep=0;guidance();$('lesson').open=true}
