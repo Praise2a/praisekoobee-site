@@ -268,6 +268,13 @@ document.addEventListener('click',e=>{
  render()
 })
 $('work').onchange=$('plan').onchange=e=>{
+ if(e.target.id==="reviewDay"){
+  const panel=e.target.closest(".planReview"),expanded=panel.querySelector("details")?.open
+  panel.outerHTML=planReview(s.log,grid,Number(e.target.value))
+  if(expanded)$("work").querySelector(".planReview details").open=true
+  $("reviewDay").focus({preventScroll:true})
+  return
+ }
  if(e.target.id==="recipient")return
  const {day,field}=e.target.dataset
  const value=Number(e.target.value)
@@ -503,8 +510,8 @@ $('speed').onchange=()=>{
 }
 display()
 const view=new URLSearchParams(location.search).get('view')
-if(!live&&['career','year','orders','utilities'].includes(view)){
- tab=view==='utilities'?12:view==='orders'?11:view==='year'?10:9
+if(!live&&['career','year','orders','utilities','manager'].includes(view)){
+ tab=view==="manager"?5:view==='utilities'?12:view==='orders'?11:view==='year'?10:9
  render()
  requestAnimationFrame(()=>$('nav').scrollIntoView({block:'start'}))
 }

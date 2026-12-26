@@ -168,7 +168,7 @@ const value=(r,k)=>k==='utilitySpend'?charge(r):r[k]
 export function capturePlan(row,forecast){
  for(const [,key] of measures)row['planned_'+key]=value(forecast,key)
 }
-export function planReview(log,grid){
+export function planReview(log,grid,day){
  const rows=log.filter(r=>r.planned_good!=null)
  if(!rows.length)return '<p>Start and close a new shift to compare its forecast with actual results.</p>'
  function table(group){
@@ -179,8 +179,9 @@ export function planReview(log,grid){
    return [label,fmt(planned),fmt(actual),fmt(Math.abs(diff)<.005?0:diff)]
   }))
  }
- const last=rows.at(-1)
+ const last=rows.find(r=>r.day===day)??rows.at(-1)
  return '<section class="planReview"><h3>Plan vs actual · Day '+last.day+'</h3>'+
+ '<label>Review shift <select id="reviewDay">'+[...rows].reverse().map(r=>'<option value="'+r.day+'"'+(r===last?' selected':'')+'>Day '+r.day+'</option>').join('')+'</select></label>'+
  '<p>The forecast at shift start assumes no breakdown. Utility costs are included in total outflow.</p>'+
  table([last])+(rows.length>1?'<details><summary>Combined results · '+rows.length+' shifts with forecasts</summary>'+table(rows)+'</details>':'')+
  (rows.length<log.length?'<p>Shifts without saved forecasts are excluded.</p>':'')+'</section>'
