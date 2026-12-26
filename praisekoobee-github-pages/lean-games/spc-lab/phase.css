@@ -1,0 +1,16 @@
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid6>div{min-width:0;padding:12px;border:1px solid #dfE7e7;border-radius:8px}.grid6 p{font-size:13px}
+#stage{margin-top:15px;background:#112f3e;color:white;padding:12px;border-radius:10px}#floor{width:100%;height:clamp(235px,32vw,390px);background:center/cover url(../doe-lab/views/inspection.jpg);overflow:hidden;border-radius:6px;margin-top:10px}
+#stage button,#camera{background:#244756;color:white;border-color:#48717b;padding:7px}
+#stage button:hover{color:white;background:#17615a}#stage.full{position:fixed;inset:0;margin:0;z-index:10;display:flex;flex-direction:column}#stage.full #floor{flex:1}
+#stage:has(#floor[hidden]){padding:8px 12px}
+#walk{padding:12px;background:#e5eeef;border-radius:8px;margin:12px 0;font-size:14px}
+#investigate{background:#f9f3e5;padding:10px;margin:10px 0}#investigate select{width:100%}
+#diagnose[hidden],#investigate[hidden]{display:none}
+nav{gap:6px}nav button{font-size:13px;padding:9px}
+aside{padding-top:18px;min-width:0}#machine{color:#b9f5e4}
+@media(max-width:840px){.grid6{grid-template-columns:1fr}aside{padding:0}#stage .row{gap:6px}#stage small{font-size:10px}#stage select,#stage button{font-size:12px}nav{justify-content:start}.layout{display:flex;flex-direction:column}.layout>div{min-width:0}#controls{grid-template-columns:1fr 1fr}}
+#stage #quick{background:#e4b86f;color:#122f3d;border-color:#e4b86f;font-weight:700}
+#ticker{padding:9px 6px 0;font-size:14px;color:#ffe3ad}
+#exercise{font-size:14px;padding:10px 0}
+#stage.full{overflow:auto}
+@media(max-width:550px){#stage .row{justify-content:start}#stage #mode{width:100%}#stage #machine{width:100%}#stage #floor{height:205px}#stage.full #floor{min-height:200px}}

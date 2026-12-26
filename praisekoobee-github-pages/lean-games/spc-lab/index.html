@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://praisekoobee.com/lean-games/spc-lab/">
+<meta name="description" content="Run a simulated tube mill shift, investigate control chart signals and evaluate process capability with Cp, Cpk, Pp and Ppk.">
+<title>SPC &amp; Process Capability Lab | Praise Koobee</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#182f3c;font:15px/1.5 system-ui,sans-serif}main,header>div{max-width:1270px;margin:auto;padding:20px 3%}header{background:#102937;color:white}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.tag,dt{font:600 11px/1.5 system-ui;letter-spacing:1.3px;text-transform:uppercase}header small{color:#f6cd8a}h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(29px,4vw,46px) Georgia;margin:4px 0}h2{font-size:20px}h3{font-size:15px}button,input,select{font:inherit;font-size:14px;color:#18313e;background:white;padding:10px 12px;border:1px solid #c9d2d1;border-radius:6px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600}button:hover:not(:disabled),button[aria-selected=true]{background:#d5eee9;border-color:#14877b;color:#105851}button:disabled{opacity:.5;cursor:default}.primary{background:#086a62;color:white;border-color:#086a62}.primary:hover:not(:disabled){background:#074f49;color:white}
+nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;padding-bottom:12px}label{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:16px}.box,dl{border-radius:10px;border:1px solid #d9dfdb;background:white;padding:18px;min-width:0;margin:0 0 14px}.box>p,summary,details p,.note{color:#516470;font-size:14px}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}dd{margin:4px 0 0;font-size:23px;font-weight:600;font-variant-numeric:tabular-nums}dt{color:#56707c}.photo{position:relative;overflow:hidden;border-radius:8px;margin-bottom:13px}.photo img{display:block;width:100%}.photo span{position:absolute;background:#102937ed;bottom:9px;left:9px;color:#fff;padding:5px 9px;border-radius:5px}.photo.running:after{content:"";position:absolute;top:24%;height:33%;width:3px;box-shadow:0 0 9px 3px #44ebcb;background:#aeffeb;animation:scan 1.4s linear infinite alternate}@keyframes scan{from{left:23%}to{left:82%}}
+#actions{display:grid;gap:8px}#actions div{display:flex;gap:8px}#actions button{flex:1}#status{background:#e2f3ef;color:#12594f;padding:13px;border-left:4px solid #14877b;margin:12px 0}#status.alert{background:#fff0df;color:#914313;border-color:#c35724}.tag{color:#096d64}svg{width:100%;display:block;font:12px system-ui;fill:#48616e}.scroll{overflow:auto;max-height:450px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{border-bottom:1px solid #d7e0df;padding:8px;white-space:nowrap}th{background:#edf3f3;position:sticky;top:0}td:first-child,th:first-child{text-align:left}.signal{color:#af3b17;font-weight:600}#log p{margin:8px 0;border-top:1px solid #eee;padding-top:8px;font-size:13px}input{width:100px}#spec{justify-content:start}progress{accent-color:#14766c;width:100%;height:8px}details{margin:12px 0}summary{font-weight:600}footer{font-size:13px;color:#50626b}a{color:inherit}
+@media(max-width:840px){.layout{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr;padding:12px}dd{font-size:20px}.box{padding:12px}.photo{display:none}nav{gap:5px}button,select{padding:9px;font-size:13px}header>div{padding:14px 3%}#actions{grid-template-columns:1fr 1fr}#actions div{grid-column:1/-1}main{padding-top:12px}#controls{display:grid;grid-template-columns:1fr 1fr}#controls label:first-child{grid-column:1/-1}#controls button{align-self:end}}
+@media(prefers-reduced-motion:reduce){.photo.running:after{animation:none}}
+.layout>*{min-width:0}#view dl{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}@media(max-width:840px){.layout{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between}nav button{padding:9px 6px}}
+</style><link rel="stylesheet" href="phase.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script></head>
+<body><header><div><div><small><a href="/lean-games/">Praise Koobee &nbsp; / &nbsp; Lean Games</a></small><h1>SPC &amp; Process Capability Lab</h1></div><span>Northline Steel &amp; Tube &nbsp; / &nbsp; Line 10</span></div></header>
+<main>
+<div class="row" id="controls">
+<label>Shift scenario<select id="scenario"><option>01 · Gradual tool wear</option><option>02 · Sudden setup shift</option><option>03 · Loose forming rolls</option><option>04 · Common variation only</option></select></label>
+<label>Sampling plan<select id="plan"><option>X̄–R · 5 tubes</option><option>X̄–S · 5 tubes</option><option>I–MR · 1 tube</option></select></label>
+<button id="reset">Restart shift</button><button id="csv">Export CSV ↓</button>
+</div>
+<section id="stage"><div class="row"><small id="mode">Inspection station</small><span id="machine"></span><button id="quick">▶ Run shift</button><button id="focusActions">Shift controls ↓</button><select id="camera" aria-label="Station camera"><option value="inspection">Inspection gauge</option><option value="forming">Forming rolls</option><option value="lathe">Tooling</option><option value="lab">Test lab</option><option value="plant">Full facility</option></select><button id="expand">Expand</button><button id="toggle">Hide floor</button></div><div id="floor"></div><div id="ticker" hidden></div></section>
+<dl id="stats"></dl>
+<div class="layout"><div>
+<nav><button>Control charts</button><button>Capability</button><button>Run sheet</button><button>Attributes</button><button>CUSUM &amp; EWMA</button><button>Sixpack</button><button>Costs</button></nav>
+<section class="box" id="view"></section>
+</div>
+<aside>
+<div class="box"><label>Walkthrough<select id="level"><option>Beginner</option><option>Green Belt</option><option>Black Belt</option><option>Master Black Belt</option></select></label><div id="walk"></div><details id="lesson"><summary>Guided exercise</summary><div id="exercise"></div></details>
+<div class="row"><small class="tag">Shift control</small><span id="count"></span></div><progress max="30" value="0"></progress>
+<div id="status" aria-live="polite"></div>
+<div id="investigate" hidden><h3>Inspection evidence</h3><p id="evidence"></p><label>Probable cause<select id="cause"><option value="">Choose a cause</option><option>Worn insert</option><option>Setup stop displaced</option><option>Loose rolls</option><option>Common variation</option><option>Previous adjustment</option></select></label><button id="diagnose">Check diagnosis</button></div>
+<div id="actions"><div><button id="run" class="primary">▶ Run shift</button><button id="step">Next sample</button></div>
+<button id="hold">Hold &amp; inspect</button><button id="fix">Correct cause</button><button id="adjust">Adjust to target</button><button id="release">Resume unchanged</button></div>
+<div id="log"></div></div>
+<div class="box"><h3>Supervisor’s brief</h3><p>Keep wall thickness near 5.00 mm. Investigate a control signal before changing the mill. A stable process can still miss customer specifications.</p>
+<details><summary>Scoring and sampling</summary><p>One sample every 10 simulated minutes. The automatic run pauses at the first new signal. Inspecting costs $80, a repair $250 and an adjustment $40. Each sampled tube outside specifications costs $45 for rework or $120 for scrap. Downtime costs $15 per minute. See Costs for assumptions. Restarting or changing the scenario or plan clears the shift.</p></details>
+</div></aside></div>
+<footer>Training simulation · All measurements are synthetic. &nbsp; <a href="https://praisekoobee.com/lean-games/doe-lab/">Open DOE Lab ↗</a></footer>
+</main>
+<script src="analysis.js"></script><script src="spc.js"></script><script type="module" src="floor.js"></script></body></html>
