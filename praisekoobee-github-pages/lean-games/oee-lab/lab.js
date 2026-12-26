@@ -9,7 +9,7 @@ const labels=['Scheduled days','Hours per day','Planned stops (h/wk)','Weld faul
 const ranges=[[1,7,1],[.5,24,.5],[0,168,.5],[0,168,.5],[1,100000,1],[1,100,.1],[0,100,.1],[0,100000,1],[0,168,.5],[0,168,.5]]
 const fmt=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
 const pct=v=>Number.isFinite(v)?fmt(v,2)+'%':'—'
-const signed=v=>(v>0?'+':'')+fmt(v,2)
+const signed=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,2):'—'
 const metrics=['OEE','OOE','TEEP','Utilization']
 const basis=['Planned production','Operations','Calendar','Planned ÷ calendar']
 const colors=['#036b61','#165b92','#924a14','#485687']
@@ -31,7 +31,7 @@ function week(input){
  const m=JD.calc.bridge({cal:168,closure:168-ops,planned,unplanned:unplanned+setup,ideal,cast:count,crop:totals[5],down:0})
  return {...m,Utilization:m.ppt/1.68,input,daily,totals,ideal,count,planned,unplanned,speed,setup,minor,startup:run>minor?days*start:0}
 }
-let baseline=week(sets[0]),model,timer,day=-1
+let baseline=week(sets[0]),model,timer,day=-1,completed=0,phase="Preview"
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id)){$('camera').value=id;plant.focus(id)}})
 $('camera').onchange=()=>plant.focus($('camera').value)
 $('camera').onchange()
@@ -40,12 +40,12 @@ $('inputs').innerHTML=labels.map((s,i)=>{
  return '<label>'+s+'<input type="number" min="'+min+'" max="'+max+'" step="'+step+'" required></label>'
 }).join('')
 const controls=[...$('inputs').querySelectorAll('input')]
-const headers=['Day','Scheduled h','Planned stops h','Faults + setup h','Run h','Made','Rejected','Good']
+const headers=['Date','Scheduled h','Planned stops h','Faults + setup h','Run h','Made','Rejected','Good']
 function table(head,rows){
  return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function timeSteps(m){
- const stages=[['Calendar · TEEP',168],['Operations · OOE',m.ops],['Planned · OEE',m.ppt],['Operating',m.ot],['Net operating',m.nop],['Fully productive',m.fpt]]
+ const stages=[['Calendar · TEEP',m.cal],['Operations · OOE',m.ops],['Planned · OEE',m.ppt],['Operating',m.ot],['Net operating',m.nop],['Fully productive',m.fpt]]
  const reasons=['','Off schedule','Planned stops','Availability','Performance','Quality']
  return {stages,reasons}
 }
@@ -63,22 +63,22 @@ function tonsPanel(m){
  if(!weight.validity.valid)return '<p role="alert">Enter a positive pipe weight of at least 0.001 kg to calculate metric tons.</p>'
  const rows=tonnage(m),good=rows[5][4]
  const loss=rows[0][4]-good
- return '<div class="tons"><h3>Weekly capacity by stage</h3><p>At the ideal rate of '+fmt(m.ideal,0)+' tubes/h, each hour represents '+fmt(rows[0][4]/168,3)+' t. The default 100 kg is an example. Use the average weight of one tube for this run.</p>'+
+ return '<div class="tons"><h3>Capacity by stage</h3><p>At the ideal rate of '+fmt(m.ideal,0)+' tubes/h, each hour represents '+fmt(rows[0][4]/m.cal,3)+' t. The default 100 kg is an example. Use the average weight of one tube for this run.</p>'+
  stageCharts(rows.map(r=>[r[0],null,r[4]]),false,[2])+table(tonHeaders,rows.map(([stage,reason,h,t,left],i)=>[stage,reason,i?fmt(h,2):'—',i?'<b>'+fmt(t,2)+'</b>':'—',fmt(left,2)]))+
  '<p class="take"><b>'+fmt(rows[0][4],2)+' t calendar capacity − '+fmt(loss,2)+' t lost = '+fmt(good,2)+' t good output</b></p><p>Lost capacity includes hours the mill was off schedule. Only the quality row measures rejected pipe, including start-up scrap. Remaining tons show capacity after each deduction.</p></div>'
 }
 weight.oninput=()=>{
- if(model)$('waterfall').innerHTML=waterfall(model)
+ if(model&&hasResults())render()
 }
 function waterfall(m){
  const {stages,reasons}=timeSteps(m)
  return '<div class="flow">'+stages.map(([name,h],i)=>{
   const loss=i?stages[i-1][1]-h:0
-  return '<span>'+name+'</span><div title="'+fmt(loss,2)+' h removed"><i style="width:'+h/1.68+'%"></i><em style="width:'+loss/1.68+'%"></em></div><b>'+fmt(h,2)+' h</b>'
- }).join('')+horizontalScale(168,'h')+'</div><p>Gold marks time removed at each step. Net and productive hours are ideal-rate equivalents.</p>'+tonsPanel(m)+'<details><summary>Time accounting and formula check</summary>'+
- table(['Stage','Hours','Tube equivalents','% calendar','Loss','Lost h'],stages.map(([key,h],i)=>[key,fmt(h,2),fmt(h*m.ideal,2),pct(h/1.68),reasons[i],i?fmt(stages[i-1][1]-h,2):'—']))+
+  return '<span>'+name+'</span><div title="'+fmt(loss,2)+' h removed"><i style="width:'+h/(m.cal/100)+'%"></i><em style="width:'+loss/(m.cal/100)+'%"></em></div><b>'+fmt(h,2)+' h</b>'
+ }).join('')+horizontalScale(m.cal,'h')+'</div><p>Gold marks time removed at each step. Net and productive hours are ideal-rate equivalents.</p>'+tonsPanel(m)+'<details><summary>Time accounting and formula check</summary>'+
+ table(['Stage','Hours','Tube equivalents','% calendar','Loss','Lost h'],stages.map(([key,h],i)=>[key,fmt(h,2),fmt(h*m.ideal,2),pct(h/(m.cal/100)),reasons[i],i?fmt(stages[i-1][1]-h,2):'—']))+
  '<p>Availability = run ÷ planned. Performance = ideal hours earned by all tubes ÷ run hours. Quality = first-pass good ÷ total made. For OOE and TEEP multiply the three factors by the planned share of the relevant time base.</p>'+
- table(['Metric','Planned share','A × P × Q × share','Good hours ÷ base'],[m.ppt,m.ops,168].map((h,i)=>[metrics[i],pct(m.ppt/h*100),pct(m.A*m.P*m.Q/10000*m.ppt/h),pct(m.fpt/h*100)]))+'</details>'
+ table(['Metric','Planned share','A × P × Q × share','Good hours ÷ base'],[m.ppt,m.ops,m.cal].map((h,i)=>[metrics[i],pct(m.ppt/h*100),pct(m.A*m.P*m.Q/10000*m.ppt/h),pct(m.fpt/h*100)]))+'</details>'
 }
 const orders=[['A · Standard',60,240,52,1,2,11232,216],['B · Structural',89,180,32,1,2,5040,90],['C · API',114,120,22,2,1,2280,120],['D · Heavy wall',168,90,10,2,1,720,45]]
 const orderHeaders=['Pipe','OD mm','Ideal tubes/h','Run h','Roll change h','Failure h','Made','Rejected','Good','Net h','Good h','OEE %','OOE %','TEEP %','OEE pp','OOE pp','TEEP pp']
@@ -133,20 +133,80 @@ $('check').onclick=()=>{
  $('feedback').textContent=Math.abs($('challenge').valueAsNumber-expected)<1e-6?'Correct. Setup consumes time before production starts.':'Try 480 ÷ (120 × 0.95 × 0.96), then add setup and round up.'
 }
 
-function delayMath(ops,plan,run,net,good){
+function delayMath(ops,plan,run,net,good,cal=168){
  const h=n=>fmt(n,2)+' h'
- const bases=[['TEEP','7 × 24 h',168],['OOE',h(168)+' − '+h(168-ops)+' off schedule',ops],['OEE',h(ops)+' − '+h(ops-plan)+' staffed stops',plan]]
- return '<h4>Current plan · calculation by measure</h4>'+table(['Measure','Time base calculation','Base','Productive hours ÷ base'],bases.map(([key,calc,d])=>[key,calc,h(d),h(good)+' ÷ '+h(d)+' = '+pct(100*good/d)]))+
+ const bases=[['TEEP',(cal/24)+' × 24 h',cal],['OOE',h(cal)+' − '+h(cal-ops)+' off schedule',ops],['OEE',h(ops)+' − '+h(ops-plan)+' staffed stops',plan]]
+ return '<h4>Selected period · calculation by measure</h4>'+table(['Measure','Time base calculation','Base','Productive hours ÷ base'],bases.map(([key,calc,d])=>[key,calc,h(d),h(good)+' ÷ '+h(d)+' = '+pct(100*good/d)]))+
  '<p class="take"><strong>Fully productive time</strong> = '+h(plan)+' planned − '+h(plan-run)+' availability loss − '+h(run-net)+' performance loss − '+h(net-good)+' quality loss = <strong>'+h(good)+'</strong>.</p>'+
- '<p>Utilization = planned ÷ calendar = '+h(plan)+' ÷ 168 h = <strong>'+pct(plan/1.68)+'</strong>. Multiply OEE by utilization to check TEEP. Multiply OEE by planned hours ÷ operations hours to check OOE.</p>'
+ '<p>Utilization = planned ÷ calendar = '+h(plan)+' ÷ '+h(cal)+' = <strong>'+pct(100*plan/cal)+'</strong>. Multiply OEE by utilization to check TEEP. Multiply OEE by planned hours ÷ operations hours to check OOE.</p>'
 }
+const startDate=$('startDate'),period=$('period')
+const today=new Date()
+today.setMinutes(today.getMinutes()-today.getTimezoneOffset())
+today.setUTCDate(today.getUTCDate()-(today.getUTCDay()+6)%7)
+startDate.value=today.toISOString().slice(0,10)
+startDate.onchange=refresh
+let printing=false
+function stamp(i){
+ const d=new Date(startDate.value+'T00:00:00Z')
+ d.setUTCDate(d.getUTCDate()+i)
+ return d.toISOString().slice(0,10)
+}
+function hasResults(){return phase==='Preview'||completed>0}
+function periodOptions(){
+ const prior=period.value
+ period.replaceChildren(new Option(phase==='Preview'?'Full week forecast':'All completed days','all'))
+ if(startDate.validity.valid)for(let i=0;i<completed;i++)period.add(new Option(stamp(i),String(i)))
+ if(prior&&prior!=='all'&&+prior<completed)period.value=prior
+ period.disabled=!completed
+}
+function windowReport(plan,first,end){
+ const daily=plan.daily.slice(first,end).map((row,i)=>[stamp(first+i),...row.slice(1)])
+ const totals=daily.reduce((a,row)=>a.map((x,j)=>x+row[j+1]),Array(7).fill(0))
+ const fraction=daily.filter(r=>r[1]>0).length/plan.input[0]
+ const cal=daily.length*24
+ const data=JD.calc.bridge({cal,closure:cal-totals[0],planned:totals[1],unplanned:totals[2],ideal:plan.ideal,cast:totals[4],crop:totals[5],down:0})
+ const result={...plan,...data,first,daily,totals,planned:totals[1],Utilization:data.util,count:totals[4]}
+ for(const key of ['unplanned','setup','minor','startup'])result[key]=plan[key]*fraction
+ return result
+}
+function view(){
+ const all=period.value==='all',i=all?0:+period.value
+ return [model,baseline].map(plan=>windowReport(plan,i,all?completed||7:i+1))
+}
+function periodLabel(){
+ if(period.value!=='all')return 'Daily report · '+stamp(+period.value)
+ return ({Preview:'Weekly forecast',Running:'Run to date',Stopped:'Partial run summary',Complete:'Weekly summary'})[phase]+' · '+stamp(0)+(completed===1?'':' – '+stamp((completed||7)-1))
+}
+const kpiHead=['Date','Good','Prime t','OEE','OOE','TEEP','Utilization']
+function historyRows(m){
+ return m.daily.map((r,i)=>{
+  const d=windowReport(model,m.first+i,m.first+i+1)
+  return [r[0],r[7],weight.validity.valid?fmt(r[7]*weight.valueAsNumber/1000,2):'—',...metrics.map(k=>pct(d[k]))]
+ })
+}
+function lock(on){
+ for(const c of [...controls,startDate,$('chooseDate'),$('scenario'),$('reset'),$('study'),$('save')])c.disabled=on
+}
+period.onchange=render
+$('forecast').onclick=refresh
+
 function render(){
- const m=model,b=baseline
- document.querySelector("#single .liveBases").innerHTML=delayMath(m.ops,m.ppt,m.ot,m.nop,m.fpt)
+ const [m,b]=view()
+ const title=periodLabel()
+ $('periodTitle').textContent=title
+ $('progressText').textContent=phase==='Preview'?'Full-week projection · Start the mill to record daily results.':completed+' of 7 days completed · '+(phase==='Running'?'Updates at day close':'Run stopped')+' · All linked reports use the selected dates.'
+ $('dailyWord').disabled=!weight.validity.valid||printing
+ $('export').disabled=!weight.validity.valid
+ $('single').querySelector('.wordGuide').disabled=false
+ $('mix').closest('section').hidden=phase!=='Preview'
+ $('history').innerHTML='<h3>Daily KPI history</h3>'+table(kpiHead,historyRows(m))
+ document.querySelector("#single .liveBases").innerHTML=delayMath(m.ops,m.ppt,m.ot,m.nop,m.fpt,m.cal)
+ document.querySelector('#single .liveBases h4').textContent=title
  const denom=[m.ppt,m.ops,m.cal,m.ppt]
  const diff=m.good-b.good
  const same=Math.abs(m.ot-b.ot)<1e-6&&m.ops===b.ops&&m.ideal===b.ideal&&m.good===b.good&&m.planned!==b.planned
- const explain=m.input.every((v,i)=>v===b.input[i])?'Baseline saved. Change one setting to compare its effect on good output and all three measures.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
+ const explain=phase!=='Preview'?'Baseline uses the same dates. '+fmt(m.count,0)+' made · '+fmt(m.totals[5],0)+' rejected · '+fmt(m.good,0)+' good · '+(weight.validity.valid?fmt(m.good*weight.valueAsNumber/1000,2)+' prime t':'Enter a valid weight'):m.input.every((v,i)=>v===b.input[i])?'Baseline saved. Change one setting to compare its effect on good output and all three measures.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
  'Compared with '+fmt(b.good,0)+' baseline good tubes, this plan produces '+fmt(Math.abs(diff),0)+(diff<0?' fewer.':diff>0?' more.':' additional tubes.')
  $('report').innerHTML='<p><b>'+fmt(m.good,0)+' good tubes</b> ÷ '+fmt(m.ideal,0)+' tubes/h = <b>'+fmt(m.fpt,2)+' fully productive hours</b></p><div class="metrics">'+metrics.map((key,i)=>
  '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+fmt(denom[i])+' h</span><div class="track"><i style="width:'+m[key]+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
@@ -154,7 +214,7 @@ function render(){
  '<p>Availability × performance × quality gives OEE when the factors are defined. A dash indicates a zero denominator. Changes are in percentage points (pp).</p>'
  $('waterfall').innerHTML=waterfall(m)
  $('loss').innerHTML=series(m).map(pareto).join('')
- $('record').innerHTML=table(headers,[...m.daily,['Week',...m.totals]].map(row=>row.map((v,i)=>i?fmt(v,i<5?2:0):v)))
+ $('record').innerHTML=table(headers,[...m.daily,['Total',...m.totals]].map(row=>row.map((v,i)=>i?fmt(v,i<5?2:0):v)))
 }
 function stop(message){
  clearTimeout(timer);timer=null;day=-1
@@ -164,16 +224,20 @@ function stop(message){
  $('record').querySelector('.active')?.classList.remove('active')
 }
 function refresh(){
+ $('forecast').hidden=true;$('docStatus').textContent=''
+ phase='Preview';completed=0;lock(false);periodOptions()
  stop('Week ready')
  try{
+  if(!$("startDate").validity.valid)throw Error("Choose a valid start date.")
   controls.forEach((c,i)=>{if(!c.validity.valid)throw Error(labels[i]+' must be between '+c.min+' and '+c.max+' in steps of '+c.step+'.')})
   model=week(controls.map(c=>c.valueAsNumber))
   $('error').textContent=''
   render()
  }catch(e){
   document.querySelector("#single .liveBases").textContent="Correct the weekly plan to see the calculations."
-  model=null;$('error').textContent=e.message
-  for(const id of ['report','record','loss','waterfall'])$(id).textContent='Check the weekly plan.'
+  $('periodTitle').textContent='Production report';$('progressText').textContent=''
+  model=null;$('dailyWord').disabled=true;$('error').textContent=e.message
+  for(const id of ['report','record','loss','waterfall','history'])$(id).textContent='Check the weekly plan.'
  }
  for(const id of ['play','export','save'])$(id).disabled=!model
 }
@@ -181,42 +245,81 @@ function load(){
  controls.forEach((c,i)=>c.value=sets[$('scenario').selectedIndex][i])
  refresh()
 }
+function finish(){
+ phase=completed===7?'Complete':'Stopped'
+ stop(completed?'Stopped · '+completed+' days · '+fmt(windowReport(model,0,completed).good,0)+' good tubes':'Stopped before first day closed')
+ lock(false);$('forecast').hidden=false
+ periodOptions();period.value='all'
+ if(completed)render()
+ else emptyRun('No completed days. Run again or return to the plan.')
+}
+function emptyRun(msg){
+ $('periodTitle').textContent='Production report'
+ $('progressText').textContent=msg
+ for(const id of ['report','waterfall','loss','record','history'])$(id).textContent=msg
+ document.querySelector('#single .liveBases').textContent=msg
+ $('mix').closest('section').hidden=true
+ $('dailyWord').disabled=$('export').disabled=$('save').disabled=true
+ $('single').querySelector('.wordGuide').disabled=true
+}
+let pendingReplay
+function scheduleReplay(callback,remaining){
+ const rate=Number($('replaySpeed').value)
+ pendingReplay={callback,remaining,rate,start:performance.now()}
+ timer=setTimeout(callback,remaining/rate)
+}
+$('replaySpeed').onchange=()=>{
+ if(!timer)return
+ clearTimeout(timer)
+ const {callback,remaining,rate,start}=pendingReplay
+ scheduleReplay(callback,Math.max(0,remaining-(performance.now()-start)*rate))
+}
 function play(){
- if(++day===7)return stop('Week complete · '+fmt(model.good,0)+' good tubes')
- const row=model.daily[day]
- const mark=$('record').querySelectorAll('tbody tr')
- mark.forEach((tr,i)=>tr.classList.toggle('active',i===day))
- const running=row[4]>0
- const cumulative=model.daily.slice(0,day+1).reduce((sum,r)=>sum+r[7],0)
+ day=completed
+ const row=model.daily[day],running=row[4]>0
  const produce=()=>{
-  $('status').textContent=row[0]+' · '+(running?fmt(row[7],0)+' good · '+fmt(cumulative,0)+' this week':row[1]?'No production':'Off schedule')
-  plant.update({running,unsafe:false,call:'',values:{speed:running?model.speed*.2:0},reading:row[7]+' good'})
-  timer=setTimeout(play,1600)
+  $('status').textContent=stamp(day)+' · '+(running?'Rolling pipe':row[1]?'No production':'Off schedule')
+  plant.update({running,unsafe:false,call:'',values:{speed:running?model.speed*.2:0},reading:running?'RUN':'IDLE'})
+  scheduleReplay(()=>{
+   completed++
+   if(completed===7)return finish()
+   periodOptions()
+   render()
+   play()
+  },2800)
  }
  if(day===0&&model.unplanned>0){
-  $('status').textContent='Monday · Breakdown · '+fmt(model.unplanned/model.input[0],2)+' h'
+  $('status').textContent=stamp(0)+' · Breakdown · '+fmt(model.unplanned/model.input[0],2)+' h'
   plant.update({unsafe:true,running:false,call:'fault-welder',reading:'STOP'})
-  timer=setTimeout(produce,6000)
+  scheduleReplay(produce,6000)
  }else produce()
 }
-$('play').onclick=()=>{if(timer)return stop('Replay stopped');$('play').textContent='Stop replay';play()}
+$('play').onclick=()=>{
+ if(timer)return finish()
+ $('forecast').hidden=true;$('docStatus').textContent=''
+ phase='Running';completed=0;periodOptions();lock(true)
+ emptyRun('Waiting for the first day to close.')
+ $('play').textContent='Stop & summarize'
+ play()
+}
 $('save').onclick=()=>{baseline=model;render()}
 $('reset').onclick=()=>{baseline=week(sets[0]);$('scenario').selectedIndex=0;load()}
 $('scenario').onchange=load
 $('inputs').oninput=refresh
 $('export').onclick=()=>{
  if($('study').selectedIndex)return exportRows(campaignRows,'pipe-mix.csv')
- const rows=[headers,...model.daily,['Week',...model.totals],[],['Metric','Baseline %','Current %'],...metrics.map(k=>[k,baseline[k],model[k]]),[],['Setting','Baseline','Current'],...labels.map((v,i)=>[v,baseline.input[i],model.input[i]])]
+ const [current,base]=view()
+ const rows=[['Report',periodLabel()],headers,...current.daily,['Total',...current.totals],[],kpiHead,...historyRows(current),[],['Metric','Baseline %','Current %'],...metrics.map(k=>[k,base[k],current[k]]),[],['Weekly plan setting','Baseline','Current'],...labels.map((v,i)=>[v,baseline.input[i],model.input[i]])]
  if(!weight.reportValidity())return
- rows.push([],['kg per tube',weight.valueAsNumber],tonHeaders,...tonnage(model))
+ rows.push([],['kg per tube',weight.valueAsNumber],tonHeaders,...tonnage(current))
  rows.push([],['Pareto','Category','Hours','Tubes','Share %','Cumulative %'])
- for(const s of series(model))for(const row of rank(s))rows.push([s.key,...row])
- if(mixRows.length)rows.push([],orderHeaders,...mixRows,[],...mixExport)
- exportRows(rows,'mill-week.csv')
+ for(const s of series(current))for(const row of rank(s))rows.push([s.key,...row])
+ if(phase==="Preview"&&mixRows.length)rows.push([],orderHeaders,...mixRows,[],...mixExport)
+ exportRows(rows,'mill-'+current.daily[0][0]+'.csv')
 }
 function exportRows(rows,file){
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>typeof v==='number'?Number(v.toFixed(6)):v).join(',')).join('\r\n')],{type:'text/csv'}))
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>typeof v==='number'?(Number.isFinite(v)?Number(v.toFixed(6)):''):/[",\r\n]/.test(v)?'"'+String(v).replaceAll('"','""')+'"':v).join(',')).join('\r\n')],{type:'text/csv'}))
  a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 load()
@@ -268,8 +371,8 @@ function field(name,v){
 }
 $('study').onchange=()=>{
  const idx=$('study').selectedIndex
- stop(idx?'ERW · Campaign study':'Week ready')
- $('single').hidden=$('weekNote').hidden=$('play').hidden=!!idx
+ lock(false);stop(idx?'ERW · Campaign study':'Week ready')
+ $('single').hidden=$('weekNote').hidden=$('play').hidden=$('replaySpeed').hidden=!!idx
  campaign.hidden=!idx
  if(!idx){refresh();return}
  const [delays,products]=cases[idx-1]
@@ -356,7 +459,7 @@ document.addEventListener('click',async event=>{
   status.textContent='Correct the plan before exporting the current calculations.'
   return
  }
- const study=$('study').selectedIndex?$('study').selectedOptions[0].textContent:'Weekly tube plan · '+$('scenario').selectedOptions[0].textContent
+ const study=$('study').selectedIndex?$('study').selectedOptions[0].textContent:periodLabel()+' · '+$('scenario').selectedOptions[0].textContent
  const snapshot=guide.cloneNode(true)
  button.disabled=true
  status.textContent='Preparing Word document…'
@@ -369,3 +472,76 @@ document.addEventListener('click',async event=>{
   status.textContent='Could not create the Word file. Reload the lab and try again.'
  }finally{button.disabled=false}
 })
+
+$('dailyWord').onclick=async()=>{
+ if(printing||!model||!hasResults()||!weight.reportValidity())return
+ const [m,b]=view()
+ const rows=tonnage(m)
+ const snap={title:periodLabel(),date:m.daily[0][0],scenario:$('scenario').selectedOptions[0].textContent,kg:weight.valueAsNumber,
+  summary:$('report').querySelector('p').textContent,
+  kpis:[...metrics,'Availability','Performance','Quality'].map((name,i)=>{
+   const key=i<4?name:'APQ'[i-4]
+   return [name,pct(m[key]),pct(b[key]),signed(m[key]-b[key])]
+  }),
+  daily:[kpiHead,...historyRows(m)],
+  log:[headers,...m.daily,['Total',...m.totals]].map(row=>row.map((v,i)=>i?fmt(v,i<5?2:0):v)),
+  stages:timeSteps(m).stages.map(([name,h],i)=>[name,h,rows[i][2],rows[i][4],rows[i][3]]),
+  charts:series(m).map(s=>({name:s.key,good:s.good,rows:rank(s)}))}
+ printing=true;$('dailyWord').disabled=true
+ $('docStatus').textContent='Preparing '+snap.title
+ try{
+  const {downloadKpis}=await import('./word.js')
+  await downloadKpis(snap)
+  $('docStatus').textContent='Downloaded '+snap.title+'. Open in Word and choose File → Print.'
+ }catch(err){console.error(err);$('docStatus').textContent='Report download failed. Please try again.'}
+ finally{printing=false;$('dailyWord').disabled=!model||!hasResults()||!weight.validity.valid}
+}
+
+const picker=$('datePicker'),month=$('month'),year=$('year')
+const dateName=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+const localToday=()=>{
+ const d=new Date()
+ return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))
+}
+for(let i=0;i<12;i++)month.add(new Option(new Date(2020,i,1).toLocaleString('en-US',{month:'long'}),i))
+function selectDate(d){
+ const value=d.toISOString().slice(0,10)
+ picker.close()
+ if(startDate.value===value)return
+ startDate.value=value
+ $('dateText').textContent=dateName(d)
+ refresh()
+}
+function drawMonth(d){
+ const y=d.getUTCFullYear(),m=d.getUTCMonth()
+ year.value=y;month.value=m
+ $('prevMonth').disabled=y===1900&&m===0
+ $('nextMonth').disabled=y===9999&&m===11
+ const grid=$('monthDays')
+ grid.innerHTML=['Mo','Tu','We','Th','Fr','Sa','Su'].map(v=>'<span>'+v+'</span>').join('')
+ const now=localToday().getTime()
+ for(let n=1;n<=new Date(Date.UTC(y,m+1,0)).getUTCDate();n++){
+  const date=new Date(Date.UTC(y,m,n)),b=document.createElement('button')
+  b.textContent=n;b.setAttribute('aria-label',dateName(date))
+  if(n===1)b.style.gridColumnStart=(date.getUTCDay()+6)%7+1
+  b.setAttribute('aria-pressed',date.getTime()===startDate.valueAsNumber)
+  if(date.getTime()===now)b.setAttribute('aria-current','date')
+  b.disabled=date.toISOString().slice(0,10)>startDate.max
+  b.onclick=()=>selectDate(date)
+  grid.append(b)
+ }
+}
+$('dateText').textContent=dateName(startDate.valueAsDate)
+$('chooseDate').onclick=()=>{
+ drawMonth(startDate.valueAsDate)
+ picker.showModal()
+ picker.querySelector('[aria-pressed=true]').focus()
+}
+function moveMonth(delta){
+ if(year.reportValidity())drawMonth(new Date(Date.UTC(year.valueAsNumber,+month.value+delta,1)))
+}
+year.onchange=month.onchange=()=>moveMonth(0)
+$('prevMonth').onclick=()=>moveMonth(-1)
+$('nextMonth').onclick=()=>moveMonth(1)
+$('cancelDate').onclick=()=>picker.close()
+$('pickToday').onclick=()=>selectDate(localToday())

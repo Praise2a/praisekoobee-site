@@ -5,7 +5,7 @@ const percent=x=>num(x,1)+'%'
 export function series(m){
  const {ideal,unplanned,setup,minor,ot,nop,planned,ops,totals,startup}=m
  const core=[['Welder faults',unplanned],['Roll changes',setup],['Minor stops',minor],['Speed loss',Math.max(0,ot-minor-nop)],['Running rejects',(totals[5]-startup)/ideal],['Start-up scrap',startup/ideal]]
- const all=[...core,['Planned stops',planned],['Off schedule',168-ops]]
+ const all=[...core,['Planned stops',planned],['Off schedule',m.cal-ops]]
  return ['OEE','OOE','TEEP'].map((key,i)=>({
   key,base:['Planned production','Operations','Calendar'][i],den:[m.ppt,ops,168][i],eff:m[key],
   items:all.slice(0,6+i).map(([name,h])=>[name,h,h*ideal])
