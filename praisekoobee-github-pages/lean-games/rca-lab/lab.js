@@ -58,7 +58,7 @@ const toolTips={
  '5W2H':'Confirm the affected population, time period and business impact. Keep causal assumptions out of the problem statement.',
  'Is / Is Not':'Compare equal exposures and record the distinction. A contrast identifies where to investigate, not what caused the finding.',
  '5 Whys':'Trace occurrence, escape and system gaps separately. Stop at the last supported answer. Later questions are prompts for further evidence.',
- '6M fishbone':'Review all six branches. Select a branch to edit its evidence and disposition. Only a successful reversal trial confirms an occurrence mechanism in this exercise.',
+ '6M fishbone':'Review three hypotheses on each of the six branches. Select a branch to edit its evidence and disposition. Only a successful reversal trial confirms an occurrence mechanism in this exercise.',
  'CAPA':'Check the action, accountable person, dates and effectiveness evidence. Record a pending decision if formal approval has not occurred.',
  'Control plan':'Confirm the characteristic, specification, sampling frequency and reaction plan. Obtain actual tolerances from the approved process document.',
  'Benefits':'After verification, enter comparable annual volume and recurring expense. Calculate the estimate and route it to Finance for independent review.'
@@ -170,13 +170,14 @@ function findBlank(){
  $('hint').textContent=blank.length+' blank fields. Enter verified information or explain why a field does not apply.'
 }
 function branchList(){
- return '<div class="branchlist"><b>Effect · '+c.defect+'</b>'+branches.map((b,i)=>{
+ return '<div class="branchlist"><b>Effect · '+c.defect+'</b>'+forms['6M fishbone'].map(([b],i)=>{
  let v=j=>esc(s.fields['6M fishbone-'+i+'-'+j]||'')
  return '<details><summary><strong>'+b+'</strong><span>'+(v(0)||'Review hypothesis')+'</span></summary><p>'+v(1)+'</p><p>'+v(2)+'</p></details>'
  }).join('')+'</div>'
 }
 
 function draw(){
+ seedFish()
  draftFields()
  let n=nextStep()
  $('example').textContent=s.example?'Return to draft':'Worked example';$('reset').hidden=!!s.example;$('cases').disabled=!!s.example
@@ -235,19 +236,45 @@ function openFish(){
  file('6M fishbone')
  $('diagram').scrollIntoView({block:'start'})
 }
+// Preserve the original six worksheet keys for saved investigations.
+const alternatives=[
+ 'Missed force check|Incorrect roll alignment|Worn squeeze rolls|Unstable weld power|Late first-piece check|Wrong weld recipe|Strip edge scale|Strip thickness spread|Force sensor bias|UT probe offset|Coolant temperature|Mill vibration',
+ 'Wrong length entered|Missed stop check|Blade deflection|Stop backlash|Wrong cut allowance|Datum not reset|Bent stock|Burred ends|Encoder slip|Rounding error|Swarf at stop|Saw bed vibration',
+ 'Labels exchanged|Skipped ID check|Duplicate print job|Feed roller slip|No label purge|Batch prints mixed|Weak tag adhesive|Low ink contrast|Stale scan record|ID truncation|Glare at station|Damp storage',
+ 'Missed filter check|Valve left closed|Pump wear|Fan belt slip|Wrong flush cycle|No flow check|Coolant deposits|Wrong fluid grade|Flow meter bias|Loose sensor|Blocked air intake|Hot air recirculation',
+ 'Wrong tool fitted|Missed wear check|Spindle runout|Loose tool holder|Wrong feed rate|Skipped first-off check|Surface scale|Oversized blanks|Worn gauge|Debris on gauge|Coolant warming|Machine vibration',
+ 'Manual override left|Missed mode check|Leaking duct|Fan drive fault|Wrong purge time|Overlapping cycles|Wet charge|Variable load mass|Wrong meter boundary|Clock mismatch|Crosswinds|Open bay doors',
+ 'Unbriefed visitors|Missed hand signal|Beacon failure|Gate latch fault|No crossing check|Shared entry times|Faded floor tape|Damaged cones|Double counting|Missed crossings|Low lighting|High noise',
+ 'Late dispatch call|Unclear cart owner|Wheel damage|Battery depletion|Large transfer lots|No return priority|Unstable stacks|Damaged pallets|Clock mismatch|Duplicate wait logs|Blocked staging bay|Long detour'
+].map(v=>v.split('|'))
+const fishName='6M fishbone'
+for(let k=1;k<3;k++)branches.forEach(b=>forms[fishName].push([b+' · '+(k+1),...forms[fishName][0].slice(1)]))
+function seedFish(){
+ branches.forEach((b,i)=>{
+  const options=[maps[id][i],...alternatives[id].slice(i*2,i*2+2)]
+  options.forEach((v,k)=>{
+   const key=fishName+'-'+(i+k*6)+'-0'
+   if(!Object.hasOwn(s.fields,key)&&!s.cleared?.[key])s.fields[key]=v
+  })
+ })
+}
+function bone(i,x,y,d){
+ const label=branches[i]
+ const paths=[0,1,2].map(k=>{
+  const value=s.fields[fishName+'-'+(i+k*6)+'-0']||'Add a hypothesis'
+  const end=155+25*k,level=52+48*k
+  const lines=value.replace(/\s+/g,' ').match(/.{1,20}(?:\s|$)|.{1,20}/g)||[]
+  if(lines.length>2)lines[1]=lines[1].slice(0,18)+'…'
+  const base=d*level-6
+  return '<g class="cause"><title>'+esc(value)+'</title><path d="M2 '+d*level+'H'+end+'" stroke="#508b88" stroke-width="1.6"/><circle cx="'+end+'" cy="'+d*level+'" r="3" fill="#096962"/>'+lines.slice(0,2).map((v,j)=>'<text x="2" y="'+(base+(j-(lines.length>1?1:0))*16)+'">'+esc(v)+'</text>').join('')+'</g>'
+ }).join('')
+ return '<g transform="translate('+x+' '+y+')"><path d="M130 '+4*d+'L230 '+196*d+'" stroke="#096962" stroke-width="2.5"/><rect x="68" y="-13" width="124" height="26" rx="5" fill="#d9f2ec"/><text x="130" y="5" text-anchor="middle" font-weight="bold" fill="#075d55">'+label+'</text>'+paths+'</g>'
+}
 function phoneFish(){
- return '<figure class="phoneFish" aria-label="Six category fishbone diagram"><figcaption>6M · Cause and effect</figcaption><div class="ribs">'+branches.map((b,i)=>{
- let v=s.fields['6M fishbone-'+i+'-0']||'Add a hypothesis'
- return '<div class="rib"><strong>'+b+'</strong><span>'+esc(v)+'</span></div>'
- }).join('')+'</div><div class="effect"><small>EFFECT</small>'+esc(c.defect)+'</div></figure>'
+ return '<figure class="phoneFish"><figcaption>6M · Cause and effect</figcaption><svg viewBox="0 0 248 1330" role="img" aria-label="Potential causes by category"><path d="M230 214V1310H124v18" stroke="#174961" stroke-width="3" fill="none"/>'+branches.map((_,i)=>bone(i,0,18+i*216,1)).join('')+'</svg><div class="effect"><small>EFFECT</small>'+esc(c.defect)+'</div></figure>'
 }
 function fish(){
- return phoneFish()+branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 960 315" role="img" aria-label="Six category fishbone diagram"><path d="M12 156H755" stroke="#174961" stroke-width="3"/><rect x="745" y="124" width="210" height="65" rx="8" fill="#15394b"/><text x="850" y="161" text-anchor="middle" fill="white">'+c.defect+'</text>'+branches.map((b,j)=>{
- let x=12+j%3*228,y=j<3?16:300,dir=j<3?1:-1
- let t=s.fields['6M fishbone-'+j+'-0']||'Add a hypothesis'
- let lines=t.match(/.{1,27}/g)||[]
- return '<path d="M'+(x+105)+' '+(y+dir*63)+'L'+(x+193)+' 156" stroke="#297972" stroke-width="2"/><text x="'+x+'" y="'+y+'" fill="#096962" font-weight="bold">'+b+'</text>'+lines.slice(0,3).map((v,k)=>'<text x="'+x+'" y="'+(y+dir*(19+k*15))+'">'+esc(v)+'</text>').join('')
- }).join('')+'</svg></div>'
+ return '<p>Potential causes · Check each against the evidence. Record your findings separately for each hypothesis.</p>'+phoneFish()+branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 975 440" role="img" aria-label="Six category fishbone diagram"><path d="M4 220H788" stroke="#174961" stroke-width="3"/><rect x="784" y="188" width="187" height="64" rx="8" fill="#15394b"/><text x="877" y="225" text-anchor="middle" fill="white">'+esc(c.defect)+'</text>'+branches.map((_,i)=>bone(i,6+i%3*252,i<3?24:416,i<3?1:-1)).join('')+'</svg></div>'
 }
 function trialTable(){
  return table(['Hypothesis','Exposed / 200','Removed / 200','Reintroduced / 200','Interpretation'],s.attempts.map(t=>[c.causes[t.a],t.x,t.y,t.z,t.pass?'Reproduced':'No clear reversal']))

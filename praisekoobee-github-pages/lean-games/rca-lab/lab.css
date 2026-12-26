@@ -23,13 +23,8 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 @media screen and (max-width:900px){
 .phoneFish{display:block;margin:16px auto;max-width:520px;text-align:center}
 .phoneFish figcaption{font-weight:650;color:#174961;margin-bottom:12px}
-.ribs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:8px;padding-bottom:12px}
-.ribs:before{content:"";position:absolute;width:3px;background:#174961;left:50%;top:0;bottom:0;transform:translateX(-50%)}
-.ribs:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top:12px solid #174961;border-bottom:0}
-.rib{position:relative;padding:8px 5px 31px;border-radius:6px;background:linear-gradient(#e9f6f3 calc(100% - 24px),transparent 0);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-.rib strong{display:block;font-size:14px;color:#096962;margin-bottom:3px}
-.rib:after{content:"";position:absolute;width:calc(73% + 11px);height:24px;bottom:0;right:-11px;background:linear-gradient(to top right,transparent 46%,#177a73 47% 53%,transparent 54%);transform:none}
-.rib:nth-child(even):after{left:-11px;transform:scaleY(-1)}
+.phoneFish svg{display:block;width:100%;max-width:310px;margin:auto;font:13px Arial;fill:#15394b}
 .phoneFish .effect{display:inline-block;background:#14384c;color:white;padding:9px 20px;border-radius:8px;font-size:16px;font-weight:600}
 .phoneFish small{color:#f1ce8c}
 }
+#work .phoneFish svg,#work .fishwrap svg{max-height:none}#work .fishwrap svg{max-width:1100px;margin:auto}
