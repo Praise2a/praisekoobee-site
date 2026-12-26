@@ -6,10 +6,24 @@ import lessons2 as L2
 from esc import escape as E
 SIM = 'Simulated data from the fictional manufacturer Prairie Works.'
 
-def tbl(caption, head, rows, rowhead=True):
-    h = '<table><caption>%s</caption><thead><tr>%s</tr></thead><tbody>' % (E(caption), ''.join('<th scope="col">%s</th>' % E(str(c)) for c in head))
+_SESS_NAMES = {'Sum of squares': 'Adj SS', 'Mean square': 'Adj MS', 'df': 'DF', 'F': 'F-Value', 'p': 'P-Value', 't': 'T-Value', 'z': 'Z-Value', 'Coefficient': 'Coef', 'Standard error': 'SE Coef', 'p-value': 'P-Value'}
+def _sess(head, rows):
+    """Result tables of an analysis (ANOVA, regression coefficients) use the column names and order of a statistics package's
+    session output, so they read the same way. Returns (head, rows, is_session)."""
+    h = [str(c) for c in head]
+    anova = h[:1] in (['Source'],) and 'Sum of squares' in h and 'df' in h and 'F' in h and 'p' in h
+    coefs = h[:1] == ['Term'] and 'Coefficient' in h and 'Standard error' in h and ('p' in h)
+    if not (anova or coefs): return head, rows, False
+    order = list(range(len(h)))
+    if anova:   # Source, DF, then the sums of squares, mean squares, F and P
+        di, si = h.index('df'), h.index('Sum of squares'); order = [0, di, si] + [i for i in range(1, len(h)) if i not in (0, di, si)]
+    return [_SESS_NAMES.get(h[i], h[i]) for i in order], [[r[i] for i in order] for r in rows], True
+
+def tbl(caption, head, rows, rowhead=True, session=False):
+    head, rows, sess = _sess(head, rows); sess = sess or session
+    h = '<table%s><caption>%s</caption><thead><tr>%s</tr></thead><tbody>' % (' class="ss-sess"' if sess else '', E(caption), ''.join('<th scope="col">%s</th>' % E(str(c)) for c in head))
     for r in rows:
-        h += '<tr>' + ''.join(('<th scope="row">%s</th>' if (i == 0 and rowhead) else '<td>%s</td>') % E(str(c)) for i, c in enumerate(r)) + '</tr>'
+        h += '<tr>' + ''.join((('<th scope="row"%s>%%s</th>' % (' class="nw"' if len(str(c)) <= 18 else '')) if (i == 0 and rowhead) else '<td>%s</td>') % E(str(c)) for i, c in enumerate(r)) + '</tr>'
     return h + '</tbody></table>'
 
 def sipoc_html(caption, cols):

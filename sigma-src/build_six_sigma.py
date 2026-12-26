@@ -52,6 +52,7 @@ TAIL = re.sub(r'<script src="/(?:funnel3d|hub-search)\.js"[^>]*></script>\n?', '
 TAIL = TAIL.replace('<script src="/theme.js"></script>', '<script src="/theme.js"></script>\n<script src="%sss-data.js"></script>\n<script src="%sss.js"></script>' % (BASE, BASE))
 
 def page(title, desc, path, route, main, body_attr, extra=''):
+    import unisup; main = unisup.convert(main.replace('%%', '%'))  # no literal %% from an unformatted string; real sup and sub instead of tiny Unicode ones
     h = HEAD0
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), h, flags=re.S)
     for pat in ['<meta name="description" content="', '<meta property="og:title" content="', '<meta name="twitter:title" content="', '<meta property="og:description" content="', '<meta name="twitter:description" content="']:

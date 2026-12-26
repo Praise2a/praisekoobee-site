@@ -1,6 +1,7 @@
 """Black Belt gap lessons, batch 16: statistics. Nonparametric tests, multiple and logistic regression, response surface methods, power and intervals, multiple comparisons.
 Original wording, invented Prairie Works data; every number comes from code."""
 from gapkit2 import *
+import statx
 LESSONS = []
 def add(**k): quick(LESSONS, **k)
 def pv(x): return 'below 0.001' if x < 0.001 else '%.3f' % x
@@ -151,17 +152,25 @@ DES = []
 for x1, x2 in [(0.0, 0.0), (float(XS[0]), float(XS[1])), (-0.5, -0.5), (0.5, 0.3)]:
     yv = float(np.array([1, x1, x2, x1 * x1, x2 * x2, x1 * x2]) @ BQ); cv = cost(x1, x2); d1 = d_hi(yv, 70, 75); d2 = d_lo(cv, 8, 12); DES.append((x1, x2, yv, cv, d1, d2, math.sqrt(d1 * d2)))
 def surface_svg():
-    x0, y0, w, hh = 60, 14, 300, 300; n = 24; out = ''
+    x0, y0, w, hh = 60, 30, 300, 300; n = 24; out = ''
     vals = [[float(np.array([1, a, b, a * a, b * b, a * b]) @ BQ) for a in np.linspace(-1.6, 1.6, n)] for b in np.linspace(-1.6, 1.6, n)]; lo, hi = min(map(min, vals)), max(map(max, vals)); cw = w / n
     for j in range(n):
         for i in range(n):
             t = (vals[j][i] - lo) / (hi - lo); out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="%.2f"/>' % (x0 + i * cw, y0 + (n - 1 - j) * cw, cw + 0.5, cw + 0.5, figs.ACC, 0.08 + 0.85 * t)
+    kx = x0 + w + 36; kn = 40; kh = hh / kn
+    for j in range(kn):   # colour key: the same fill, from the lowest to the highest fitted yield
+        t = 1 - j / (kn - 1); out += '<rect x="%d" y="%.1f" width="18" height="%.1f" fill="%s" fill-opacity="%.2f"/>' % (kx, y0 + j * kh, kh + 0.5, figs.ACC, 0.08 + 0.85 * t)
+    out += '<rect x="%d" y="%d" width="18" height="%d" fill="none" stroke="%s"/>' % (kx, y0, hh, figs.MUTED)
+    for q in range(5):
+        v = lo + (hi - lo) * q / 4; yy = y0 + hh - hh * q / 4
+        out += '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s"/><text x="%d" y="%.1f" fill="%s" font-size="12">%.1f%%</text>' % (kx + 18, yy, kx + 24, yy, figs.MUTED, kx + 28, yy + 4, figs.INK, v)
+    out += '<text x="%d" y="%d" fill="%s" font-size="12">Fitted yield</text>' % (kx, y0 - 14, figs.MUTED)
     sx = lambda v: x0 + (v + 1.6) / 3.2 * w; sy = lambda v: y0 + hh - (v + 1.6) / 3.2 * hh
     for a, b in CD: out += '<circle cx="%.1f" cy="%.1f" r="4" fill="none" stroke="%s" stroke-width="1.6"/>' % (sx(a), sy(b), figs.INK)
-    out += '<rect x="%.1f" y="%.1f" width="9" height="9" fill="#C00000" stroke="%s"/><text x="%.1f" y="%.1f" fill="%s" font-size="12">Predicted optimum</text>' % (sx(XS[0]) - 4.5, sy(XS[1]) - 4.5, figs.INK, sx(XS[0]) + 10, sy(XS[1]) - 8, figs.INK)
+    out += '<rect x="%.1f" y="%.1f" width="9" height="9" fill="#C00000" stroke="%s"/><text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="end">Predicted optimum</text>' % (sx(XS[0]) - 4.5, sy(XS[1]) - 4.5, figs.INK, sx(XS[0]) - 10, sy(XS[1]) - 8, figs.INK)
     out += '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/><line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s"/>' % (x0, y0 + hh, x0 + w, y0 + hh, figs.MUTED, x0, y0, x0, y0 + hh, figs.MUTED)
     out += '<text x="%d" y="%d" fill="%s" font-size="12" text-anchor="middle">Temperature (coded)</text><text x="14" y="%d" fill="%s" font-size="12" transform="rotate(-90 14 %d)" text-anchor="middle">Time (coded)</text>' % (x0 + w // 2, y0 + hh + 34, figs.MUTED, y0 + hh // 2, figs.MUTED, y0 + hh // 2)
-    return figs._wrap(out, 'Fitted yield over the central composite design', 'Darker cells are higher yield. The circles are the 13 runs; the square is the stationary point from the second-order fit, yield %.1f%%.' % YS, w=400, h=y0 + hh + 48)
+    return figs._wrap(out, 'Fitted yield over the central composite design', 'Brighter gold cells are higher fitted yield; the key at the right gives the values. The circles are the 13 runs; the square is the stationary point from the second-order fit, yield %.1f%%.' % YS, w=520, h=y0 + hh + 48)
 TAB6 = tbl('Factorial with centre points, far from the optimum (%s)' % SIM, ['Run', 'Temperature', 'Time', 'Yield (%)'], [(i + 1, a, b, '%.1f' % YF[i]) for i, (a, b) in enumerate(F1)])
 TAB7 = tbl('Runs along the path of steepest ascent (%s)' % SIM, ['Step', 'Temperature (coded)', 'Time (coded)', 'Yield (%)'], [(k, '%.2f' % a, '%.2f' % b, '%.1f' % YP[k]) for k, (a, b) in enumerate(PATH)])
 TAB8 = tbl('Second-order model from the central composite design (%s)' % SIM, ['Term', 'Coefficient', 'Standard error', 'p'], [(nm, '%.3f' % MQ['b'][i], '%.3f' % MQ['se'][i], pv(MQ['p'][i])) for i, nm in enumerate(['Intercept', 'Temperature', 'Time', 'Temperature squared', 'Time squared', 'Temperature &times; time'])])
@@ -262,7 +271,10 @@ for i, j in PAIRS:
     d = MEANS5[j] - MEANS5[i]; pt = float(TUK.pvalue[i][j]); tstat = d / math.sqrt(2 * MSE5 / NG); pb = min(1.0, 2 * float(S.t.sf(abs(tstat), N5 - K5)) * len(PAIRS)); pu = 2 * float(S.t.sf(abs(tstat), N5 - K5))
     ROWS5.append((i, j, d, pu, pt, pb))
 FIGA = hbars_ref('Differences in mean fill against the two limits', ['Machine %d and %d' % (a + 1, b + 1) for a, b in PAIRS], [abs(MEANS5[a] - MEANS5[b]) for a, b in PAIRS], [(HSD, 'Tukey %.2f' % HSD), (BON, 'Bonferroni %.2f' % BON)], 'Grams between the two machine means. A bar that reaches past a line is a significant difference by that method; the Bonferroni line is a little further out, so it is the stricter one.', 'Difference in mean fill (g)', fmt='%.2f')
-TAB12 = tbl('Pairwise differences in mean fill weight (g) after a significant ANOVA (%s)' % SIM, ['Pair', 'Difference', 'Unadjusted p', 'Tukey p', 'Bonferroni p', 'Different at 5%% (Tukey)'],
+_LET = statx.tukey_letters([float(m) for m in MEANS5], [[float(v) for v in row] for row in TUK.pvalue])
+TABG = tbl('Grouping information using the Tukey method and 95%% confidence. Means that do not share a letter are significantly different (%s)' % SIM, ['Machine', 'N', 'Mean', 'Grouping'],
+           [('Machine %d' % (i + 1), NG, '%.2f' % MEANS5[i], _LET[i]) for i in sorted(range(len(MEANS5)), key=lambda i: -MEANS5[i])], session=True)
+TAB12 = tbl('Pairwise differences in mean fill weight (g) after a significant ANOVA (%s)' % SIM, ['Pair', 'Difference', 'Unadjusted p', 'Tukey p', 'Bonferroni p', 'Different at 5% (Tukey)'],
             [('%d and %d' % (i + 1, j + 1), '%.2f' % d, pv(pu), pv(pt), pv(pb), 'Yes' if pt < 0.05 else 'No') for i, j, d, pu, pt, pb in ROWS5])
 TAB13 = tbl('Each new machine against the current one, Dunnett (%s)' % SIM, ['Comparison', 'Difference', 'Dunnett p'], [('Machine %d against machine 1' % (k + 2), '%.2f' % (MEANS5[k + 1] - MEANS5[0]), pv(float(DUN.pvalue[k]))) for k in range(3)])
 # unequal variances
@@ -277,7 +289,7 @@ TAB15 = tbl('Equal-variance and variance-robust tests on the unequal data (%s)' 
 L5 = (p('A one-way ANOVA with a small p value says that at least one mean differs. It does not say which. The obvious next step, comparing every pair with a t test, quietly breaks the 5 percent error rate: with four groups there are six pairs, and the chance of at least one false alarm among six independent tests at 5 percent is 1 &minus; 0.95<sup>6</sup> = %.0f%%. <b>Multiple comparison procedures</b> repair that, and the ANOVA assumptions (equal spread, independence, roughly normal residuals) deserve a check before any of it.' % ((1 - 0.95 ** 6) * 100))
     + h('The ANOVA first') + p('Four fillers each fill six bags. The ANOVA gives SS<sub>between</sub> = %.1f, SS<sub>within</sub> = %.1f, MS<sub>between</sub> = %.2f, MS<sub>error</sub> = %.2f and F = %.2f on 3 and %d degrees of freedom, p %s. The means are %s g.' % (SSB, SSW, MSB, MSE5, F5, N5 - K5, pv(PF5), ', '.join('%.1f' % m for m in MEANS5)))
     + h('Tukey, Bonferroni and Dunnett') + ul('<b>Tukey\'s honestly significant difference</b> compares all pairs and holds the family-wide error at 5 percent. Two means differ if their gap exceeds HSD = q&radic;(MS<sub>error</sub>/n), where q is the studentized range value for k groups and the error degrees of freedom (q = %.3f for 4 groups and %d df). Here HSD = %.2f g.' % (QCRIT, N5 - K5, HSD), '<b>Bonferroni</b> divides &alpha; by the number of comparisons (0.05/6 = 0.0083 each), giving a critical t of %.3f and a least significant gap of %.2f g. It is simple and works for any set of planned comparisons, but is a little more conservative than Tukey for all pairs.' % (TBON, BON), '<b>Dunnett</b> is for comparisons of several treatments with one control only. With fewer comparisons it has more power than Tukey for that question.', '<b>Fisher\'s unadjusted LSD</b> (%.2f g here) is acceptable only after a significant ANOVA and with few comparisons; otherwise it overstates the evidence.' % LSD_)
-    + TAB12 + FIGA + p('Unadjusted, %d of the six pairs look significant. Tukey keeps %d of them (%s) and the stricter Bonferroni keeps %d: machines %d and %d have a Bonferroni p of %s, just over 5 percent. A borderline pair like that is why the method should be chosen before the data are seen and named in the report.' % (sum(1 for r in ROWS5 if r[3] < 0.05), sum(1 for r in ROWS5 if r[4] < 0.05), ', '.join('machines %d and %d' % (r[0] + 1, r[1] + 1) for r in ROWS5 if r[4] < 0.05) or 'none', sum(1 for r in ROWS5 if r[5] < 0.05), ROWS5[4][0] + 1, ROWS5[4][1] + 1, pv(ROWS5[4][5])))
+    + TAB12 + TABG + FIGA + p('Unadjusted, %d of the six pairs look significant. Tukey keeps %d of them (%s) and the stricter Bonferroni keeps %d: machines %d and %d have a Bonferroni p of %s, just over 5 percent. A borderline pair like that is why the method should be chosen before the data are seen and named in the report.' % (sum(1 for r in ROWS5 if r[3] < 0.05), sum(1 for r in ROWS5 if r[4] < 0.05), ', '.join('machines %d and %d' % (r[0] + 1, r[1] + 1) for r in ROWS5 if r[4] < 0.05) or 'none', sum(1 for r in ROWS5 if r[5] < 0.05), ROWS5[4][0] + 1, ROWS5[4][1] + 1, pv(ROWS5[4][5])))
     + TAB13 + p('If the only question is "is any new machine different from the current one?", Dunnett compares three machines with the control and is the better tool. Report the differences with intervals, not only a list of letters.')
     + h('When the spread is not equal') + p('Classical ANOVA and Tukey assume the groups have the same variance. Four suppliers of a coating thickness have standard deviations from %.1f to %.1f.' % (min(SDS6), max(SDS6)))
     + TAB14 + p('<b>Levene\'s test</b> takes the absolute deviation of each value from its group mean and runs an ANOVA on those deviations; a small p says the spreads differ. <b>Brown-Forsythe</b> uses deviations from the median, which holds up better when the data are not normal. Here Levene gives p %s and Brown-Forsythe p %s, so the equal-spread assumption is not credible.' % (pv(float(LEV.pvalue)), pv(float(BF.pvalue))))

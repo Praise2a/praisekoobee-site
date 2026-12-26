@@ -12,8 +12,12 @@ rg = np.random.default_rng(7); NORM = np.round(rg.normal(10.0, 0.4, 25), 2); SKE
 def pp(vals):
     v = np.sort(vals); n = len(v); z = S.norm.ppf((np.arange(1, n + 1) - 0.5) / n); r = float(np.corrcoef(v, z)[0, 1]); return v, z, r
 VN, ZN, RN = pp(NORM); VS, ZS_, RS = pp(SKEW)
-FPN = figs.scatter('Normal probability plot, thickness data', [float(x) for x in VN], [float(x) for x in ZN], 'Sorted values against the normal score (z of the plotting position (i - 0.5) / n). The points follow the line: r = %.3f.' % RN, 'Thickness (mm)', 'Normal score (z)', fit=(-float(np.mean(NORM)) / float(np.std(NORM, ddof=1)), 1 / float(np.std(NORM, ddof=1))))
-FPS = figs.scatter('Normal probability plot, repair times', [float(x) for x in VS], [float(x) for x in ZS_], 'The same plot for repair times in hours. The points curve away from the line (r = %.3f): the data are skewed to the right.' % RS, 'Repair time (hours)', 'Normal score (z)', fit=(-float(np.mean(SKEW)) / float(np.std(SKEW, ddof=1)), 1 / float(np.std(SKEW, ddof=1))))
+import statx
+def _pl(a):
+    m = float(np.mean(a)); sd = float(np.std(a, ddof=1)); ad, p = statx.ad_normal(a)
+    return [('Mean', '%.4g' % m), ('StDev', '%.3g' % sd), ('N', '%d' % len(a)), ('AD', '%.3f' % ad), ('P-Value', '<0.005' if p < 0.005 else '%.3f' % p)]
+FPN = figs.scatter('Normal probability plot, thickness data', [float(x) for x in VN], [float(x) for x in ZN], 'Sorted values against the normal score (z of the plotting position (i - 0.5) / n). The points follow the line: r = %.3f.' % RN, 'Thickness (mm)', 'Normal score (z)', fit=(-float(np.mean(NORM)) / float(np.std(NORM, ddof=1)), 1 / float(np.std(NORM, ddof=1))), probscale=True, legend=_pl(NORM))
+FPS = figs.scatter('Normal probability plot, repair times', [float(x) for x in VS], [float(x) for x in ZS_], 'The same plot for repair times in hours. The points curve away from the line (r = %.3f): the data are skewed to the right.' % RS, 'Repair time (hours)', 'Normal score (z)', fit=(-float(np.mean(SKEW)) / float(np.std(SKEW, ddof=1)), 1 / float(np.std(SKEW, ddof=1))), probscale=True, legend=_pl(SKEW))
 EDG = [0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 32.0]; CNT, _ = np.histogram(np.clip(SKEW, 0, 31.99), bins=EDG); CUM = np.cumsum(CNT) / CNT.sum() * 100
 CF = tbl('Cumulative frequency of the repair times (%s)' % SIM, ['Up to (hours)', 'Frequency', 'Cumulative percent'], [(EDG[i + 1], int(CNT[i]), '%.0f' % CUM[i]) for i in range(len(CNT))]); MED = float(np.median(SKEW))
 FHS = figs.histogram('Frequency distribution of the repair times', EDG, [int(c) for c in CNT], 'Most repairs are short and a few are long, which is why the normal plot curves.', xlabel='Repair time (hours)')

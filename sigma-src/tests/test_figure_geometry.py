@@ -31,6 +31,7 @@ def check_bars(svg):
 def axis_ticks(svg):
     pts = []
     for a, tx in re.findall(r'<text\b([^>]*text-anchor="end"[^>]*)>([^<]*)</text>', svg):
+        if 'data-prob' in a: continue   # a probability scale (percent) is not linear on purpose
         t = attrs(a); v = num(tx)
         if v is not None and 'y' in t and float(t.get('font-size', 12)) <= 12: pts.append((float(t['x']), float(t['y']) - 3.5, v))
     return pts
