@@ -42,3 +42,10 @@ body.ax-trial #mill :is(#cam,#instrument,#cameraBar){display:none}
 .ax .ax-summary div{padding:10px;background:#edf5fc;border-radius:6px;font-size:13px}
 .ax .ax-summary strong{display:block;font-size:18px;color:#16538b}
 .ax .ax-equation{padding:12px;background:#f1f4f7;font:14px/1.6 monospace;overflow-wrap:anywhere}
+.db .db-check{display:flex;gap:8px;align-items:center}
+.db .db-check input{width:17px;height:17px;accent-color:#066964}
+.db #db-error{color:#963514;font-weight:600}
+.db summary{cursor:pointer;color:#075d76;font-weight:600}
+.db #db-factors input{width:145px}
+.db #db-size{color:#076a61}
+.db #db-result{scroll-margin:10px}
