@@ -156,10 +156,10 @@ export function playYear(site,name){
   e.stopPropagation()
   const b=e.target.closest('button')
   if(!b)return
-  if(b.dataset.inspect){
-   const target=b.dataset.inspect
+  if(b.dataset.inspect||b.dataset.both){
+   const target=b.dataset.inspect||b.dataset.both
    find('reportShift').value=target
-   find('lossScope').value='Selected shift'
+   find('lossScope').value=b.hasAttribute('data-day')?'Selected date':'Selected shift'
    const offset=b.closest('.dailyTrend').querySelector('.scroll').scrollLeft
    find('reportShift').dispatchEvent(new Event('change',{bubbles:true}))
    const chart=box.querySelector('.dailyTrend')
@@ -233,14 +233,17 @@ function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE')
  const shift=list.find(r=>label(r)===selected)||list.at(-1)
  const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
  const fmt=v=>v.toFixed(2)
- const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift]]
- const subset=groups[['Day','Night','Month','Selected shift'].indexOf(scope)]
- const period=scope==='Selected shift'?label(shift):month+' · '+scope
- const row=(title,read)=>'<tr><td>'+title+'</td>'+groups.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
+ const day=list.filter(r=>r.date===shift.date)
+ const daily=scope==='Selected date'
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day]
+ const subset=groups[['Day','Night','Month','Selected shift','Selected date'].indexOf(scope)]
+ const columns=daily?[day.filter(r=>r.shift==='Day'),day.filter(r=>r.shift==='Night'),day]:groups.slice(0,4)
+ const period=daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
+ const row=(title,read)=>'<tr><td>'+title+'</td>'+columns.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- dailyTrend(list,shift,metricName,options)+lossChart(groups,scope,options,month,label(shift),unit)+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
@@ -279,8 +282,8 @@ export function rankedLosses(rows,tons=false){
  }
  return [...counts].sort((a,b)=>b[1]-a[1])
 }
-function lossChart(groups,scope,options,month,shift,unit){
- const names=['Day','Night','Month','Selected shift']
+function lossChart(groups,scope,options,period,unit){
+ const names=['Day','Night','Month','Selected shift','Selected date']
  const rows=groups[names.indexOf(scope)]
  const tons=unit==='Metric tons',suffix=tons?' t':' h'
  const covered=tons?rows.filter(r=>r.mixTPH!=null):rows
@@ -305,7 +308,7 @@ function lossChart(groups,scope,options,month,shift,unit){
   bars+='<rect x="'+(x-w/2)+'" y="'+(214-height)+'" width="'+w+'" height="'+height+'" fill="#16659b"><title>'+name+' · '+h.toFixed(2)+suffix+'</title></rect>'
   labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b4450c" stroke="white"/><text text-anchor="middle" x="'+x+'" y="234">'+name+'</text><text text-anchor="middle" x="'+x+'" y="252" font-weight="bold">'+h.toFixed(2)+suffix+'</text><text text-anchor="middle" x="'+x+'" y="270" fill="#a23b09">'+pct.toFixed(1)+'%</text>'
  })
- return head+'<p>'+(scope==='Selected shift'?shift:month+' · '+scope)+' · <b>'+total.toFixed(2)+suffix+' lost</b> across '+covered.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
+ return head+'<p>'+period+' · <b>'+total.toFixed(2)+suffix+' lost</b> across '+covered.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
  '<div class="scroll"><svg role="img" aria-label="Lost '+unit+' and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">'+unit+' lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
  (tons?'<p>'+covered.reduce((s,r)=>s+r.capacityT,0).toFixed(2)+' t potential − '+total.toFixed(2)+' t losses = '+covered.reduce((s,r)=>s+r.tons,0).toFixed(2)+' t prime</p><small>Rejects are gross tons minus prime tons. Speed and stops estimate lost capacity at each shift’s run-time-weighted ideal rate. Shifts without production use the last configured pipe rate.</small></section>':
  '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>')
@@ -399,7 +402,7 @@ function factorPanel(rows,period){
  return '<section class="fyFactors"><h3>OEE factors · '+period+'</h3><div>'+cards+'</div><p>'+explain+'</p><small>Each shift contributes 12 planned hours. Net and good hours use each pipe’s ideal rate. Availability × performance × quality gives line OEE when all factors are defined.</small></section>'
 }
 
-function dailyTrend(rows,selected,metric,options){
+function dailyTrend(rows,selected,metric,options,scope){
  const days=new Map()
  for(const r of rows){
   if(!days.has(r.date))days.set(r.date,[])
@@ -412,10 +415,10 @@ function dailyTrend(rows,selected,metric,options){
  const bars=points.map(({date,value,group})=>{
   const title=date+' · '+percent(value)+' · '+group.length+' shifts'
   const target=group.find(r=>r.shift===selected.shift)||group[0]
-  return '<button title="'+title+'" aria-label="'+title+'" aria-pressed="'+(date===active.date)+'" data-inspect="'+label(target)+'"><i style="height:'+(value||0)*100+'%"></i><span>'+date.slice(-2)+'</span>'+(value==null?'<b>—</b>':'')+'</button>'
+  return '<button data-day title="'+title+'" aria-label="'+title+'" aria-pressed="'+(date===active.date)+'" data-both="'+label(target)+'"><i style="height:'+(value||0)*100+'%"></i><span>'+date.slice(-2)+'</span>'+(value==null?'<b>—</b>':'')+'</button>'
  }).join('')
  return '<section class="dailyTrend"><div class="row"><h3>Daily trend · '+selected.date.slice(0,7)+'</h3><label>Measure <select id="trendMetric">'+options(['OEE','Availability','Performance','Quality'],metric)+'</select></label><strong>Month · '+percent(effectiveness(rows)[metric])+'</strong></div>'+
  '<div class="scroll"><div class="dayAxis" style="min-width:'+width+'px">'+[100,75,50,25,0].map(v=>'<span style="bottom:'+v+'%">'+v+'%</span>').join('')+bars+'</div></div>'+
- '<div class="row"><b>'+active.date+' · '+percent(active.value)+'</b>'+active.group.map(r=>'<button data-inspect="'+label(r)+'" class="'+(r===selected?'primary':'')+'">'+r.shift+' · '+percent(effectiveness([r])[metric])+'</button>').join('')+'</div>'+
- '<p>Each bar combines closed shifts by start date. Select a date and crew to inspect losses below. A dash indicates unavailable data or an undefined rate.</p></section>'
+ '<div class="row"><b>'+active.date+' · '+percent(active.value)+'</b><button data-day data-both="'+label(selected)+'" class="'+(scope==='Selected date'?'primary':'')+'">'+(active.group.length===2?'Both shifts':'Partial day')+'</button>'+active.group.map(r=>'<button data-inspect="'+label(r)+'" class="'+(scope==='Selected shift'&&r===selected?'primary':'')+'">'+r.shift+' · '+percent(effectiveness([r])[metric])+'</button>').join('')+'</div>'+
+ '<p>Each bar combines closed shifts by start date. Select a bar for the daily total or a crew for one shift. A dash indicates unavailable data or an undefined rate.</p></section>'
 }
