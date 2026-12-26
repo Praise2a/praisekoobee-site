@@ -60,7 +60,7 @@ function guide(){
  $('targetLabel').hidden=!target;$('targetName').textContent=target||''
  $('target').value=method()==='oneP'?.1:method()==='variance'?1:method()==='one'&&which===5?3:0
  $('sigmaLabel').hidden=method()!=='known'
- $('guide').textContent=info+' '+(method()===current()[3]?'Recommended for this mission.':'Exploration mode. Check column meanings before testing.')
+ $('guide').textContent=info+' '+(source!=='Edited worksheet'&&method()===current()[3]?'Recommended for this mission.':'Exploration mode. Check column meanings before testing.')
  invalidate()
 }
 function choose(i){
@@ -79,7 +79,7 @@ function choose(i){
  $('status').textContent='Sample ready. Change the seed and run to resample.'
  $('line').textContent='Standby';$('bar').value=0
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- paint(true);analyze();plan()
+ paint(true);refreshAdvice(true);analyze();plan()
 }
 $('run').onclick=()=>{
  if(busy)return
@@ -96,7 +96,7 @@ $('run').onclick=()=>{
  clearInterval(timer);busy=false;$('line').textContent='Complete';paint()
  document.querySelectorAll('nav button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=false)
  $('data').value=rows;source='Simulated · seed '+seed;$('status').textContent=n+' rows collected. Review the results below.'
- analyze();$('panel').scrollIntoView({block:'start',behavior:'smooth'})
+ $('method').value=current()[3];guide();refreshAdvice(true);analyze();$('panel').scrollIntoView({block:'start',behavior:'smooth'})
  },100)
 }
 $('view').onclick=()=>{wide=!wide;$('view').textContent=wide?'Station':'Full facility';paint(true)}
@@ -130,6 +130,8 @@ function analyze(){
  invalidate()
  try{
  let v=read(),id=method(),a=+$('alpha').value,h=$('target').valueAsNumber,s=$('sigma').valueAsNumber
+ if(source==='Edited worksheet'&&$('layout').value==='pair'&&['twoP','mw','welch','anova','kw','levene','ratio'].includes(id))throw Error('This method assumes independent samples. Check the matched design in the test guide.')
+ if(source==='Edited worksheet'&&$('layout').value==='ind'&&['signed','pair','friedman'].includes(id))throw Error('This method requires matched samples. Review the study design in the test guide.')
  if(methods[id][2])ok(Number.isFinite(h),'Provide the reference value.')
  if(source!=='Edited worksheet'&&['signed','pair','friedman'].includes(id)&&![0,4].includes(which))throw Error('These simulated columns are not matched observations. Choose an independent-sample method or paste matched data.')
  if(source!=='Edited worksheet'&&[0,4].includes(which)&&['welch','mw','ratio','kw','anova','levene'].includes(id))throw Error('These readings are matched by row. Use a paired test or paste independent groups.')
@@ -155,15 +157,15 @@ function analyze(){
  if(id==='signed')decision+=' Median paired change = '+fmt(J.median(v.map(t=>t[0]-t[1])))+'.'
  if(['mw','signed','kw','friedman'].includes(id))decision+=' Tie-adjusted large-sample approximation. Small samples may require an exact test.'
  if(['linear','multiple','poly','twoWay'].includes(id))decision+=' Check independent, approximately normal errors with constant variance. Look for curvature or a funnel in residuals.'
- $('report').innerHTML='<small>'+esc(source)+' · '+v.length+' ROWS · '+Math.round(100*(1-a))+'% CONFIDENCE LEVEL</small><h2>'+methods[id][0]+'</h2><p>'+esc(source==='Edited worksheet'?'Custom data':current()[5])+' · '+methods[id][1]+(methods[id][2]?' '+methods[id][2]+' = '+h:'')+(id==='known'?' · σ = '+s:'')+'</p>'+cards(Object.entries({...r.stats,...(p==null?{}:{'p-value':p})}).map(([k,t])=>[k,fmt(t)]))+'<div class="note">'+decision+'</div><p>'+action+'</p>'+r.tables.map(([head,body])=>table(head,body.map(row=>row.map(fmt)))).join('<br>')+chart(r)+'<details><summary>Analysis record · input rows</summary><pre>'+esc($('data').value)+'</pre></details>'
+ $('report').innerHTML='<small>'+esc(source)+' · '+v.length+' ROWS · '+Math.round(100*(1-a))+'% CONFIDENCE LEVEL</small><h2>'+methods[id][0]+'</h2><p>'+esc(source==='Edited worksheet'?headings[which]||'Custom data':current()[5])+' · '+methods[id][1]+(methods[id][2]?' '+methods[id][2]+' = '+h:'')+(id==='known'?' · σ = '+s:'')+'</p>'+cards(Object.entries({...r.stats,...(p==null?{}:{'p-value':p})}).map(([k,t])=>[k,fmt(t)]))+'<div class="note">'+decision+'</div><p>'+action+'</p>'+r.tables.map(([head,body])=>table(head,body.map(row=>row.map(fmt)))).join('<br>')+chart(r)+'<details><summary>Analysis record · input rows</summary><pre>'+esc($('data').value)+'</pre></details>'
  $('print').disabled=false
  }catch(e){$('report').textContent=e.message}
 }
 $('missions').innerHTML=cases.map((c,i)=>'<button>0'+(i+1)+' &nbsp; '+c[0]+'</button>').join('')
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>choose(i))
 $('method').innerHTML=Object.entries(methods).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')
-$('method').onchange=guide
-$('panel').oninput=e=>{if(e.target.id==='data')source='Edited worksheet';invalidate();plan()}
+$('method').onchange=()=>{guide();refreshAdvice()}
+$('panel').oninput=e=>{if(e.target.id==='data'){let fresh=source!=='Edited worksheet';source='Edited worksheet';headings[which]='';refreshAdvice(fresh);guide()}invalidate();plan()}
 $('analyze').onclick=analyze
 $('print').onclick=()=>window.print()
 $('save').onclick=()=>{try{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([read().map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download=current()[0]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch(e){$('status').textContent=e.message}}
@@ -174,4 +176,103 @@ function plan(){
 }
 $('plan').onclick=plan
 for(let id of ['power','effect','sd','design'])$(id).oninput=plan
+let suggestion='',headings={}
+function refreshAdvice(reset=false){
+ const custom=source==='Edited worksheet'
+ if(reset){
+ $('question').value=custom?'unknown':['compare','compare','binary','predict','rank','compare'][which]
+ $('layout').value=custom?'?':['pair','ind','ind','?','pair','?'][which]
+ $('knownSD').checked=false;$('trend').selectedIndex=0
+ $('configure').open=custom
+ }
+ $('columns').textContent=(custom?(headings[which]||'Custom worksheet'):current()[5])+' · numeric rows without headers'
+ $('useTest').hidden=true;suggestion=''
+ $('profile').textContent=''
+ try{
+ let rows=read(),cols=trans(rows),n=rows.length,k=cols.length,q=$('question').value,layout=$('layout').value,paired=layout==='pair',binary=v=>v.every(t=>[0,1].includes(t)),binaries=cols.filter(binary).length
+ let grouped=k>1&&['compare','rank','spread','binary'].includes(q)
+ $('layoutLabel').hidden=!grouped;$('trendLabel').hidden=q!=='association';$('knownLabel').hidden=!(k===1&&q==='compare')
+ $('profile').textContent=(custom?'Worksheet':'Mill sample')+' · '+n+' rows × '+k+' columns · '+(binaries?binaries+' coded 0/1':'Numeric data')+' · '+(custom?headings[which]||'No headers':current()[5])
+ ok(n>=4&&k<=8,'Use at least four rows and no more than eight numeric columns.')
+ ok(q!=='unknown',binaries?'Values of 0 and 1 detected. Choose defect rates if columns represent groups, or binary modeling if A is the outcome.':'Choose the question first. A worksheet alone cannot establish the purpose of a study.')
+ if(grouped){
+ ok(layout!=='?','Were the same units measured twice? Choose matched for repeated units. Choose independent for unrelated groups.')
+ if(!custom)ok(![3].includes(which)&&paired===[0,4].includes(which),'That layout conflicts with the mill sampling design. Check what each column represents.')
+ }
+ let id,why,caution=''
+ const single=()=>ok(k===1,'Select a single measurement column by pasting it into the worksheet.')
+ if(q==='summary'){id='desc';why='Start with location, spread and the range of each column.'}
+ if(q==='compare'){
+ ok(!binaries,'For binary outcomes choose defect rates. For a continuous response with a group indicator use regression or reshape into separate sample columns.')
+ ok(k<3||!paired,'For three or more repeated measurements consider Friedman for ranks, or a repeated-measures model for means outside this lab.')
+ id=k===1?($('knownSD').checked?'known':'one'):paired?'pair':k===2?'welch':'anova'
+ why=k===1?'Test whether the mean equals your reference value.':paired?'Test the mean within-pair difference against the specified change.':k===2?'Compare independent means without assuming equal variability.':'Test whether all group means are equal. Review Tukey comparisons for individual differences.'
+ caution=k>2?'Check equal variances and residuals. With unequal variances consider Welch ANOVA outside this lab.':'Check outliers and approximate normality '+(paired?'of paired differences.':'within each sample.')
+ }
+ if(q==='binary'){
+ ok(k===binaries,'Encode each individual outcome as 1 for a defect and 0 for a pass. Counts or percentages require denominators.')
+ ok(!paired,'Paired binary outcomes require McNemar’s test for two conditions or Cochran’s Q for more. These are outside this lab.')
+ ok(k<=2,'For three or more independent defect rates use a contingency-table test outside this lab.')
+ id=k===1?'oneP':'twoP';why=k===1?'Compare the defect probability with a reference between 0 and 1.':'Test whether independent defect proportions are equal.'
+ if(cols.some(v=>Math.min(sum(v),n-sum(v))<5))caution='Sparse outcomes. Prefer an exact binomial test or Fisher’s exact test before deciding.'
+ }
+ if(q==='spread'){
+ ok(!paired&&!binaries,'Use independent continuous samples. Paired variability or binary responses require another method.')
+ id=k===1?'variance':'levene';why=k===1?'Test the population SD against a positive reference. Normality is essential.':'Compare variability using absolute deviations from group medians. For two normal groups the F-test is an alternative.'
+ }
+ if(q==='rank'){
+ ok(k>=2&&!binaries,'Use two or more nonbinary group columns. For individual pass/fail results select defect rates.')
+ id=paired?(k===2?'signed':'friedman'):(k===2?'mw':'kw')
+ why=paired?'Compare measurements within the same unit or block.':'Compare independent distributions using ranks.'
+ caution='Rank methods target distribution or location differences. They do not directly test equality of means.'
+ }
+ if(q==='predict'||q==='logit'){
+ ok(k>=2,'Place the outcome in A and predictors in the remaining columns.')
+ ok(binary(cols[0])===(q==='logit'),'Check column A. Choose binary modeling for a 0/1 outcome and continuous modeling for measurements.')
+ id=q==='logit'?'logit':k===2?'linear':'multiple';why='Model column A using the other '+(k-1)+' column(s). Test whether the slopes are jointly zero.'
+ caution=id==='logit'?'Check for rare events, separation and independent observations.':'Inspect residuals for curvature, changing spread and serial patterns. Use quadratic regression only with a justified curve.'
+ }
+ if(q==='association'){ok(k===2,'Use two paired variables, one observation per row.');id=$('trend').selectedIndex?'spearman':'pearson';why='Test for zero '+(id==='pearson'?'linear':'rank')+' correlation. Check a scatterplot before interpreting.'}
+ if(q==='shape'||q==='fit'){single();if(q==='shape')ok(n>=8,'Use at least eight observations for this normality test.');id=q==='shape'?'normal':'fit';why=id==='normal'?'Check compatibility with a fitted normal distribution. Failure to reject does not prove normality.':'Rank candidate models by AIC. Inspect fit before selecting a distribution.'}
+ if(q==='factor'){ok(k===3&&cols.slice(1).every(v=>v.every(t=>Math.abs(t)===1))&&new Set([-1,1].flatMap(b=>[-1,1].map(c=>rows.filter(t=>t[1]===b&&t[2]===c).length))).size===1&&n>=8,'Use a continuous response and two factors coded −1/+1, with equal replication in all four cells.');id='twoWay';why='Estimate both main effects and the interaction in a replicated factorial design.'}
+ if(id!=='desc')ok(cols.every(v=>new Set(v).size>1)||q==='binary','A column is constant. Check measurements and coding first.')
+ if(['pair','one','welch','anova','known'].includes(id)){
+ const series=id==='pair'?[rows.map(t=>t[0]-t[1])]:cols
+ const flags=series.map(v=>{let lo=J.percentile(v.slice(),.25),hi=J.percentile(v.slice(),.75),fence=1.5*(hi-lo);return v.filter(t=>t<lo-fence||t>hi+fence).length})
+ if(sum(flags))caution+=' Review '+sum(flags)+' potential outlier(s) beyond 1.5 IQR before interpreting. Keep valid readings.'
+ }
+ suggestion=id
+ $('advice').innerHTML='<b>'+methods[id][0]+'</b><p>'+why+' '+caution+'</p>'
+ $('useTest').hidden=false
+ $('useTest').textContent=method()===id?'Review selected test ↓':'Use suggested method ↓'
+ }catch(e){$('advice').textContent=e.message}
+}
+$('useTest').onclick=()=>{
+ if(!suggestion)return
+ if(method()!==suggestion){$('method').value=suggestion;guide()}
+ const el=methods[suggestion][2]?$('target'):$('analyze')
+ el.focus();el.scrollIntoView({block:'center'})
+}
+$('advisor').oninput=e=>{e.stopPropagation();if(['question','layout','trend','knownSD'].includes(e.target.id)){refreshAdvice();invalidate()}}
+$('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ e.target.value=''
+ const slot=which
+ try{
+ ok(file.size<=500000,'File too large. Upload up to 500 KB.')
+ let lines=(await file.text()).replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).map(l=>l.split(/[,\t]/).map(v=>v.trim().replace(/^"(.*)"$/,'$1')))
+ if(slot!==which||busy)return
+ let header=$('hasHead').checked?lines.shift():null
+ ok(!header||header.some(x=>!Number.isFinite(+x)),'The first row looks numeric. Uncheck the header option and reselect the file.')
+ ok(lines.length>=4&&lines.length<=1000,'Use 4–1,000 rows of measurements.')
+ let k=lines[0].length
+ ok(k<=8&&(!header||header.length===k),'Use at most eight columns with matching headers.')
+ lines.forEach((r,i)=>ok(r.length===k&&r.every(t=>t!==''&&Number.isFinite(+t)),'Check missing or nonnumeric cells in data row '+(i+1)+'.'))
+ $('data').value=lines.map(r=>r.join(', ')).join('\n')
+ source='Edited worksheet';headings[which]=header?.join(' · ')||''
+ invalidate();refreshAdvice(true);guide()
+ $('status').textContent='File loaded. Choose your question in the test guide.'
+ }catch(err){$('advice').textContent=err.message+' Previous worksheet retained.';$('useTest').hidden=true}
+}
+
 choose(0);plan()

@@ -31,7 +31,7 @@ HUB = [
         ('Industry Toolkits', '/consulting/', '99 consulting frameworks, explained'),
     ]),
     ('Engineering Lab', [
-        ('Explore all five labs', '/learning-hub/engineering-lab/', 'Quality, statistics and reliability'),
+        ('Explore all six labs', '/learning-hub/engineering-lab/', 'Quality, statistics, reliability and supply chain'),
     ]),
     ('Practice', [
         ('Lean Games', '/lean-games/', 'Eight interactive Lean games'),

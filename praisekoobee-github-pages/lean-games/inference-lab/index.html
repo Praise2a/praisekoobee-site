@@ -14,6 +14,34 @@
 </div>
 <div class="grid lower">
 <section id="panel"><small>WORKSHEET</small><h2>Plan the analysis</h2>
+<div id="advisor">
+<strong>Which test should I run?</strong>
+<div id="profile"></div>
+<details id="configure"><summary>Upload data or change the question</summary>
+<label>Numeric CSV or TSV · up to 1,000 rows<input id="upload" type="file" accept=".csv,.tsv,.txt"></label>
+<label class="hasHead"><input id="hasHead" type="checkbox" checked> First row contains column names</label>
+<p>Set the header option before selecting a file. Use one column per group, matched observations on the same row, or a response followed by predictors. Files stay in your browser.</p>
+<label>What do you want to learn?<select id="question">
+<option value="unknown">Choose a question</option>
+<option value="compare">Compare averages or a target</option>
+<option value="binary">Compare defect rates</option>
+<option value="spread">Compare variability</option>
+<option value="rank">Compare ranks or typical values</option>
+<option value="predict">Model a continuous response</option>
+<option value="logit">Model a binary outcome</option>
+<option value="association">Measure association</option>
+<option value="shape">Check normality</option>
+<option value="fit">Compare distributions</option>
+<option value="factor">Study two experimental factors</option>
+<option value="summary">Summarize the sample</option>
+</select></label>
+<label id="layoutLabel">How are the samples related?<select id="layout"><option value="?">Unsure</option><option value="ind">Independent groups</option><option value="pair">Matched or repeated on the same units</option></select></label>
+<label id="trendLabel">Relationship<select id="trend"><option>Linear</option><option>Monotonic or ordinal</option></select></label>
+<label class="hasHead" id="knownLabel"><input type="checkbox" id="knownSD"> Population SD known independently</label>
+</details>
+<div id="advice" role="status"></div>
+<button type="button" id="useTest">Use suggested test</button>
+</div>
 <label>Method<select id="method"></select></label>
 <p id="guide"></p>
 <div class="row"><label>Significance α<select id="alpha"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label><label id="targetLabel"><span id="targetName"></span><input type="number" id="target" step="any"></label><label id="sigmaLabel">Known σ<input id="sigma" type="number" value="2" step="any"></label></div>

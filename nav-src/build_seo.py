@@ -33,7 +33,7 @@ TITLES = {  # path: (title, description)
        'Discover, Design, Decide, Deliver: four phases and four gates for revalidating a requirements set with the people who will have to live with it.'),
  '/frameworks/scale/': ('Mix-Adjusted Yield Targets | SCALE Framework',
        'SCALE is a five-stage method for setting yield targets by product mix: Screen, Calibrate, Agree, Launch and Evaluate, each with a gate. Not an improvement framework.'),
- '/learning-hub/engineering-lab/': ('Engineering Lab | Praise Koobee', 'Run experiments in a virtual steel mill. Explore measurement systems, process capability, hypothesis testing, regression, design of experiments and reliability.'),
+ '/learning-hub/engineering-lab/': ('Engineering Lab | Praise Koobee', 'Run experiments in a virtual steel mill. Explore measurement systems, process capability, hypothesis testing, regression, design of experiments, reliability and supply chain planning.'),
  '/lean-games/': ('Lean Manufacturing Games | Interactive 3D Simulations',
        'Eight interactive Lean games covering flow, changeover, jidoka, 5S, value stream mapping, production leveling and portfolio management.'),
  '/lean-sensei/': ('Lean Manufacturing Training Online | Lean Sensei Courses',
