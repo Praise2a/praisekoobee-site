@@ -29,7 +29,7 @@ export function prepare(g,random=Math.random){
 export function closeShift(g,after,random=Math.random){
  const r=after.log.pop()
  delete after.tasks
- g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
+ g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
   ...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]]))})
  g.index++;g.project=0
  if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
@@ -130,8 +130,8 @@ export function playYear(site,name){
   e.stopPropagation()
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
-  if(id==='reportMonth'||id==='reportShift'){
-   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportShift'?value:null)
+  if(['reportMonth','reportShift','lossScope'].includes(id)){
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value)
    find(id).focus({preventScroll:true})
    return
   }
@@ -202,7 +202,7 @@ export function playYear(site,name){
 }
 
 const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
-function review(rows,month,selected){
+function review(rows,month,selected,scope='Month'){
  const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
  month=month||months[0]
  const list=rows.filter(r=>r.date.startsWith(month))
@@ -216,7 +216,7 @@ function review(rows,month,selected){
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- '<p>'+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ lossChart(groups,scope,options,month,label(shift))+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
@@ -228,4 +228,52 @@ function review(rows,month,selected){
  metric('Receipts','receipts',money)+metric('Total outflow','cost',money)+metric('Net cash','net',money)+
  Object.entries(expenses).map(([key,title])=>metric(title,key,money)).join('')+
  '</tbody></table></div><p>Each shift contributes 12 hours. Night shifts belong to their start date. Cash follows receipt and payment dates. Expenses below net cash are included in outflow. Dashes indicate missing data or no closed shifts. Dollar values are rounded.</p>'
+}
+
+export function rankedLosses(rows){
+ const counts=new Map()
+ function add(name,h){if(h>1e-9)counts.set(name,(counts.get(name)||0)+h)}
+ for(const r of rows){
+  add('Repair',r.repair)
+  add('Safety',r.safety)
+  if(r.pm==null)add('Other stops',12-r.hours-r.repair-r.safety)
+  else{
+   add('Service',r.pm)
+   add('Setup',r.setup)
+   add('Events',r.eventHours)
+   add('Idle',r.idle)
+  }
+  if(r.speedLoss==null)add('Speed + rejects',r.hours-r.earned)
+  else{
+   add('Speed',r.speedLoss)
+   add('Rejects',r.qualityLoss)
+  }
+ }
+ return [...counts].sort((a,b)=>b[1]-a[1])
+}
+function lossChart(groups,scope,options,month,shift){
+ const names=['Day','Night','Month','Selected shift']
+ const rows=groups[names.indexOf(scope)]
+ const data=rankedLosses(rows)
+ const head='<section class="fyPareto"><div class="row"><h3>Lost hours · Pareto</h3><label>View <select id="lossScope">'+options(names,scope)+'</select></label></div>'
+ if(!data.length)return head+'<p>'+(rows.length?'No lost time.':'No closed shifts in this group.')+'</p></section>'
+ const total=data.reduce((v,[,h])=>v+h,0)
+ const max=Math.ceil(data[0][1]*10)/10
+ const step=620/data.length
+ let running=0,points=[],bars='',labels='',axis=''
+ for(let i=0;i<=5;i++){
+  const y=214-36*i
+  axis+='<path d="M64 '+y+'h620" stroke="#d9e5eb"/><text x="56" y="'+(y+4)+'" text-anchor="end">'+Number((max*i/5).toFixed(2))+'</text><text x="692" y="'+(y+4)+'">'+20*i+'%</text>'
+ }
+ data.forEach(([name,h],i)=>{
+  const x=64+step*(i+.5),height=h/max*180,w=Math.min(76,step*.66)
+  running+=h
+  const pct=100*running/total,y=214-1.8*pct
+  points.push(x+','+y)
+  bars+='<rect x="'+(x-w/2)+'" y="'+(214-height)+'" width="'+w+'" height="'+height+'" fill="#16659b"><title>'+name+' · '+h.toFixed(2)+' h</title></rect>'
+  labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b4450c" stroke="white"/><text text-anchor="middle" x="'+x+'" y="234">'+name+'</text><text text-anchor="middle" x="'+x+'" y="252" font-weight="bold">'+h.toFixed(2)+' h</text><text text-anchor="middle" x="'+x+'" y="270" fill="#a23b09">'+pct.toFixed(1)+'%</text>'
+ })
+ return head+'<p>'+(scope==='Selected shift'?shift:month+' · '+scope)+' · <b>'+total.toFixed(2)+' h lost</b> across '+rows.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
+ '<div class="scroll"><svg role="img" aria-label="Lost hours and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">Hours lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
+ '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>'
 }
