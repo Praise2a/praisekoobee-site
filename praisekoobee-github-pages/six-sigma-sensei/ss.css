@@ -191,6 +191,7 @@ main table td:last-child,main table th:last-child{padding-right:0}
 .ss-rowform{table-layout:fixed}.ss-rowform th[scope=row]{width:32%}.ss-rowform td{width:68%}.ss-rowform .ss-hint{border:0;padding:0;margin:4px 0 0;background:none}
 .ss-rowform textarea{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;font-size:.94rem;background:var(--panel);color:var(--paper);border:1px solid var(--line);border-radius:3px}
 .ss-tableform textarea,.ss-tableform input[type=text]{min-width:150px}
+@media(min-width:721px){.ss-tableform{min-width:0;width:100%;table-layout:fixed}.ss-tableform textarea,.ss-tableform input[type=text]{min-width:0;width:100%;box-sizing:border-box}.ss-tableform th{overflow-wrap:anywhere}}
 @media(max-width:720px){.ss-rowform,.ss-rowform tbody,.ss-rowform tr,.ss-rowform th,.ss-rowform td{display:block!important;width:100%!important}.ss-rowform thead{display:none}.ss-rowform th[scope=row]{padding-bottom:4px!important;border-bottom:0!important}}
 .ss-rowform th{white-space:normal!important}.ss-rowform th label{display:block}
 
@@ -486,6 +487,7 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ss-charter .ss-hint{border:0!important;padding:0!important;background:none!important}
 .ssc-ti{flex:1 1 120px}
 .ssc-banner .ssc-rev input.ss-wide{width:3.4em!important;min-width:0!important;max-width:100%;flex:none}.ssc-banner .ssc-ti input.ss-wide{min-width:0!important;width:100%!important}
+@container (max-width:880px){.ssc-body{grid-template-columns:minmax(0,1fr)}.ssc-right{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 24px;align-items:start}.ssc-right .ssc-h,.ssc-right .ssc-note{grid-column:1/-1}.ssc-t{grid-template-columns:minmax(0,1fr);gap:2px}}
 @container (max-width:680px){.ssc-body{grid-template-columns:minmax(0,1fr)}.ssc-row{grid-template-columns:minmax(0,1fr);gap:4px}.ssc-t{grid-template-columns:minmax(0,1fr);gap:2px}.ssc-tl{padding:0 6px 12px}.ssc-banner{padding:10px 12px}.ssc-wk{flex-direction:column;gap:2px;width:100%}.ssc-wk input{width:100%!important}}
 @media print{.ss-charter{break-inside:avoid;border-color:#000}.ss-charter textarea{min-height:44px}}
 .ss-charter label,.ss-charter .ssc-lab,.ss-charter .ssc-sub{color:#051C2C!important}.ss-charter .ssc-note,.ss-charter .ss-hint{color:#555!important}
@@ -504,7 +506,7 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ssx-pf{border:1px solid #C9C5BC;background:#fff;color:#051C2C;font-size:.84rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .ssx-pf .ssx-banner{background:#051C2C;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-weight:700;letter-spacing:.02em}
 .ssx-pf .ssx-banner,.ssx-pf .ssx-banner *{color:#fff!important}.ssx-pf .ssx-banner small{font-weight:400;opacity:.85}
-.ssx-hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:10px 16px}
+.ssx-hd{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:6px 18px;padding:10px 16px}.ssx-hd textarea{resize:none;overflow:hidden;min-height:2.3em;line-height:1.35}
 .ssx-hd label{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-weight:700;font-size:.8rem;color:#051C2C!important}
 .ssx-pf input[type=text],.ssx-pf textarea{box-sizing:border-box;width:100%;padding:4px 6px;font:inherit;font-size:.82rem;color:#111!important;background:#fff!important;border:1px solid #BDBDBD!important;border-radius:3px}
 .ssx-pf textarea{min-height:46px;resize:vertical;line-height:1.3}
