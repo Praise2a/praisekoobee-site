@@ -25,6 +25,7 @@
     var tg = $('#ss-toc-btn'), toc = $('#ss-toc');
     if (tg && toc) tg.addEventListener('click', function () { var o = toc.classList.toggle('open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { var f = $('a', toc); if (f) f.focus(); } });
     if (toc) toc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && toc.classList.contains('open')) { toc.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); tg.focus(); } });
+    if (toc) { var cl = $('li[data-lesson].cur', toc); if (cl && toc.scrollHeight > toc.clientHeight) toc.scrollTop = Math.max(0, cl.offsetTop - toc.clientHeight / 3); }
     $$('[data-lesson]', toc || document).forEach(function (li) { var s = $('[data-status]', li); if (s) s.textContent = C.statusText(li.getAttribute('data-lesson')); });
     var dr = $('#ss-drawer-btn'), dp = $('#ss-drawer'); if (dr && dp) dr.addEventListener('click', function () { var o = dp.hidden; dp.hidden = !o; dr.setAttribute('aria-expanded', o ? 'true' : 'false'); });
 
