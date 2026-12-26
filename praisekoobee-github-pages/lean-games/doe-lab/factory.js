@@ -159,10 +159,15 @@ function instruments(container,camera){
    if(coords.z<0||coords.z>1||Math.abs(coords.x)>1)continue
    const tag=labels[v.id==='David'?1:0]
    const width=v.id==='David'?111:124
-   const l=Math.min(w-width-3,Math.max(3,Math.round((coords.x+1)*w/2-width/2)))
+   let l=Math.min(w-width-3,Math.max(3,Math.round((coords.x+1)*w/2-width/2)))
    let top=Math.max(4,Math.round((1-coords.y)*h/2-23))
    for(const [a,b,c,d] of occupied)if(l<c&&l+width>a&&top<d&&top+23>b)top=b-27
-   if(top<0||top>h-24)continue
+   if(top<0){
+    l=v.side>0?w-width-4:4
+    top=4
+   }
+   if(top>h-24)continue
+   occupied.push([l,top,l+width,top+23])
    tag.style.transform='translate('+l+'px,'+top+'px)'
    tag.style.display='block'
   }
@@ -277,8 +282,8 @@ export function createFactory(container,onPick,onState,onVehicle){
    const facing=away?1:-1
    const turn=v.side*(away?-.85+Math.min(1,u*2)*(Math.PI/2+.85):-Math.PI/2+.72*Math.max(0,u-4))
    const closeStill=flat&&focusID===v.dest
-   const x=closeStill?panels[v.dest][0]+v.side*(1.78+.46*distance):v.end+v.side*distance
-   const z=closeStill?panels[v.dest][1]+1.17:v.lane
+   const x=closeStill?panels[v.dest][0]+v.side*((v.side>0?1.42:1.78)+.46*distance):v.end+v.side*distance
+   const z=closeStill?panels[v.dest][1]+(v.side>0?.72:1.17):v.lane
    state.responders.push({...v,x,z,turn,stride,phase:travel*6.6,direction:v.side*facing})
   }
  }
