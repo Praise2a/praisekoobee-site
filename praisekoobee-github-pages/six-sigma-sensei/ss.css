@@ -449,3 +449,8 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 
 .ss-wrap.ss-notoc>.ss-main{max-width:none}
 @media (max-width:980px){.ss-toctoggle{display:none}}
+
+/* contents hidden: plots, text and tables share one edge */
+.ss-wrap.ss-notoc .ss-fig svg{max-width:none!important;width:100%}
+.ss-wrap.ss-notoc .ss-panel p,.ss-wrap.ss-notoc .ss-panel li,.ss-wrap.ss-notoc .ss-doc p,.ss-wrap.ss-notoc .ss-doc li,.ss-wrap.ss-notoc .ss-note,.ss-wrap.ss-notoc p.ss-note{max-width:none}
+.ss-wrap.ss-notoc .ss-fig>table,.ss-wrap.ss-notoc .ss-fig>div>table{width:100%}
