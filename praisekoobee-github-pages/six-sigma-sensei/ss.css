@@ -411,3 +411,32 @@ main table.ss-sess tbody tr:last-child th,main table.ss-sess tbody tr:last-child
 .ss-sesswrap{overflow-x:auto;max-width:100%;margin:18px 0}.ss-sesswrap table.ss-sess{margin:0}
 main table.ss-sess td.l{text-align:left;white-space:normal;min-width:12em}
 .ss-sess-note{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.84rem;line-height:1.55;color:var(--t2);margin:14px 0 4px}
+/* worksheet look for tables of numbers: grid, C1 C2 labels, row numbers */
+main table.ss-ws{background:#fff;color:#222;border:1px solid #9AA0A6;border-collapse:collapse;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.84rem;line-height:1.4;margin:0;width:auto;max-width:none}
+main table.ss-ws caption{background:#fff;color:#222;font-family:inherit;font-size:.82rem;font-weight:600;text-align:left;padding:8px 10px;border:1px solid #9AA0A6;border-bottom:0;caption-side:top}
+main table.ss-ws th,main table.ss-ws td{border:1px solid #C9CCD1;padding:3px 10px;color:#222;text-align:right;white-space:nowrap}
+main table.ss-ws .t{text-align:left}
+main table.ss-ws tr.ss-wlab th{background:#F1F3F4;color:#5F6368;font-size:.72rem;font-weight:400;text-align:center;padding:1px 10px;letter-spacing:0;text-transform:none}
+main table.ss-ws thead tr:nth-child(2) th{background:#fff;color:#111;font-weight:700;font-size:.82rem;letter-spacing:0;text-transform:none;border-bottom:2px solid #5F6368}
+main table.ss-ws .ss-wrn{background:#F1F3F4;color:#5F6368;font-weight:400;text-align:center;min-width:2.4em;padding:3px 8px}
+main table.ss-ws tbody tr:nth-child(even) td{background:#FAFBFB}
+.ss-wswrap{overflow-x:auto;max-width:100%;margin:18px 0}
+main table.ss-sess td.pre{white-space:pre;padding-top:1px;padding-bottom:1px}
+main table.ss-sess caption+tbody tr:first-child td{padding-top:8px}
+/* tables must fit the text column at desktop width: text and headings wrap, numbers stay on one line */
+main table.ss-ws td.t,main table.ss-ws th.t{white-space:normal;min-width:7em}
+main table.ss-ws thead th[scope],main table.ss-sess thead th[scope],main table.ss-sess tbody th[scope=row]{white-space:normal;vertical-align:bottom}
+main table.ss-ws caption,main table.ss-sess caption{white-space:normal}
+main table.ss-ws td,main table.ss-ws th,main table.ss-sess th,main table.ss-sess td{padding-left:8px;padding-right:8px}
+.ss-breakout{width:min(1240px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%);margin:18px 0}.ss-breakout table{margin:0;font-size:.8rem}
+.ss-breakout table th,.ss-breakout table td{padding:8px 8px 8px 0;white-space:normal}
+main table.ss-fill input,main table.ss-fill textarea{min-width:0;width:100%;box-sizing:border-box}
+main table.ss-tableform{table-layout:fixed}
+main table.ss-fill th{white-space:normal}
+.ss-fmea table{min-width:0!important;width:100%;font-size:.76rem}.ss-fmea th,.ss-fmea td{white-space:normal!important;padding:6px 6px!important}
+.ss-fmea td,.ss-fmea th{min-width:0!important}.ss-fmea:before{display:none!important}.ss-fmea{overflow-x:visible!important}
+main table thead th[scope][scope],main .ss-panel table thead th[scope][scope]{white-space:normal;overflow-wrap:break-word}
+main table.ss-dense{font-size:.76rem;line-height:1.4}main table.ss-dense th,main table.ss-dense td{padding:6px 6px 6px 0}
+main table.ss-ws.ss-dense th,main table.ss-ws.ss-dense td{padding:3px 5px;font-size:.74rem}
+main table.ss-ws.ss-dense td.t,main table.ss-ws.ss-dense th.t{min-width:4.5em}
+main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
