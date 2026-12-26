@@ -289,7 +289,7 @@ window.openSPC=index=>{
  d.showModal()
  if(index==='capability'){ui('chart').value=['XR','XS','IM'][plan];setup(true);ui('trans').open=true;return}
  if(typeof index==='number'||!current||source==='mill'){
-  if(typeof index==='number'||!current||source==='mill'&&family(selected())===0&&n===1)ui('chart').value=typeof index==='number'?['P','NP','C','U','LP','LU'][index]:['XR','XS','IM'][plan]
+  if(typeof index==='number'||!current||source==='mill'&&family(selected())<=1)ui('chart').value=typeof index==='number'?['P','NP','C','U','LP','LU'][index]:['XR','XS','IM'][plan]
   setup(true)
  }
 }

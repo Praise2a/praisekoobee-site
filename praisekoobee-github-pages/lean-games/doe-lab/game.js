@@ -919,7 +919,11 @@ function controls(cmd,v){
  if(cmd==='practice'){change=null;practice={vary:[0,1],k:2,reps:1,centers:0,batch:0,a:170,b:18,c:44,d:4,e:40,stage:0,rows:[],cam};look('overview');$('main').scrollIntoView();return}
  switch(cmd){
  case 'close':$('drawer').close();break
- case 'createDesign':return openBuilder()
+ case 'createDesign':return openBuilder((station,values,first)=>{
+ if(!station){factory?.focus(cam);hud();return}
+ if(first)factory?.focus(station)
+ factory?.update({running:true,rate:2,unsafe:false,reject:false,values,reading:'DOE'})
+ })
  case 'advanced':return advanced((study,x,first)=>{
  if(!study){factory?.focus(cam);hud();return}
  const [station,keys]=({mix:['bench',['a','b','c']],spread:['forming',['gap','speed','tension']],robust:['cooling',['rpm','pressure','flow']]})[study.type]||

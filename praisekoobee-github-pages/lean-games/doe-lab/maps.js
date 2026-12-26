@@ -43,6 +43,58 @@ export function map(root,{names,points,predict,mix=false,onlyPoints=false,contin
  data=values
  const ys=data.map(q=>q.y),lo=Math.min(...ys),hi=Math.max(...ys)
  if(!ys.length){$('.ax-map').textContent='No supported points on this slice. Choose another run.';return}
+ if(!mix&&!depth&&(onlyPoints||!continuous)){
+  // Use one labeled cell per factor combination, leaving unsupported settings empty.
+  const levels=i=>[...new Set(points.map(x=>x[i]))].sort((x,y)=>x-y)
+  const xs=levels(a),ys=levels(b).reverse()
+  const w=394/xs.length,h=82,height=95+h*ys.length
+  const X=i=>96+(i+.5)*w,Y=j=>48+(j+.5)*h
+  let g='<g font-size="17" font-weight="600">'+text(260,25,'Fitted '+label)+'</g>'
+  ys.forEach((v,j)=>{
+   g+=text(66,Y(j)+5,physical(b,v))
+   xs.forEach((u,i)=>{
+    const k=data.findIndex(q=>q.x[a]===u&&q.x[b]===v)
+    const q=data[k],x=X(i),y=Y(j)
+    g+='<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" fill="'+(!q?'#f2f3f5':q.ok?'#e8f5f1':'white')+'" stroke="#b7c1cb"/>'
+    if(!q){g+=text(x,y+5,'—');return}
+    g+='<g data-pt="'+k+'"><rect data-pt="'+k+'" x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" fill="transparent"/><g pointer-events="none"><g font-size="17" font-weight="600" fill="#145ba0">'+text(x,y+(pass?-3:5),fmt(q.y))+'</g>'+(pass?'<g fill="'+(q.ok?'#006550':'#a13816')+'">'+text(x,y+18,q.ok?'Meets limits':'Outside limits')+'</g>':'')+'</g></g>'
+   })
+  })
+  xs.forEach((v,i)=>g+=text(X(i),height-27,physical(a,v)))
+  g+=text(293,height-5,names[a])+'<g transform="translate(22 '+(48+h*ys.length/2)+') rotate(-90)">'+text(0,0,names[b])+'</g>'
+  let interaction=''
+  if(xs.length>=2&&xs.length<=5&&ys.length<=5){
+   const X=i=>88+267*i/(xs.length-1),Y=v=>hi===lo?135:206-142*(v-lo)/(hi-lo)
+   const palette=['#1162ae','#bf3825','#16805e','#754395','#a66a02']
+   let lines='<g font-size="16" font-weight="600">'+text(260,22,'Interaction Plot for '+label)+'</g>'+text(220,41,'Fitted Means')+text(433,60,names[b])
+   for(let i=0;i<=4;i++){
+    if(lo===hi&&i!==2)continue
+    const y=206-142*i/4
+    lines+='<path d="M88 '+y+'H355" stroke="#d6dde4"/>'+text(48,y+4,fmt(lo+(hi-lo)*i/4))
+   }
+   lines+='<path d="M88 64V206H355V64Z" stroke="#85909b" fill="none"/>'
+   xs.forEach((v,i)=>lines+=text(X(i),226,physical(a,v)))
+   lines+=text(222,249,names[a])
+   ys.forEach((v,j)=>{
+    const color=palette[j],dash=j%2?'6 4':'none',ly=83+j*24
+    const line=(x,y,u,v)=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+dash+'"/>'
+    lines+=line(390,ly,421,ly)+text(458,ly+4,physical(b,v))
+    let prev
+    xs.forEach((u,i)=>{
+     const k=data.findIndex(q=>q.x[a]===u&&q.x[b]===v)
+     if(k<0){prev=null;return}
+     const x=X(i),y=Y(data[k].y)
+     if(prev)lines+=line(...prev,x,y)
+     lines+='<circle data-pt="'+k+'" cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"><title>'+fmt(data[k].y)+'</title></circle>'
+     prev=[x,y]
+    })
+   })
+   interaction=svg(lines,262)+'<small>Lines connect fitted values at the displayed levels. Check the interaction term on the model scale.</small>'
+  }
+  $('.ax-map').innerHTML=interaction+svg(g,height+8)+'<small>Only the listed levels are shown. A dash indicates an unavailable prediction.</small>'
+  $('.ax-read').textContent='Select a cell to inspect its settings.'
+  return
+ }
  const rad=angle*Math.PI/180
  const project=(u,v,z)=>{
  const r=(u-.5)*Math.sin(rad)+(v-.5)*Math.cos(rad)
@@ -74,7 +126,7 @@ export function map(root,{names,points,predict,mix=false,onlyPoints=false,contin
  const [X,Y]=project(u,v,0)
  body+='<circle cx="'+X+'" cy="'+Y+'" r="3" stroke="white" fill="#152f46" pointer-events="none"/>'
  })
- body+=mix?text(95,285,names[0])+text(425,285,names[1])+text(260,39,names[2]):text(260,295,names[a])+text(95,283,physical(a,-1))+text(425,283,physical(a,1))+text(61,54,physical(b,1))+text(61,265,physical(b,-1))+'<g transform="translate(29 156) rotate(-90)">'+text(0,0,names[b])+'</g>'
+ body+=mix?text(95,285,names[0])+text(425,285,names[1])+text(260,39,names[2]):text(260,301,names[a])+[-1,-.5,0,.5,1].map(v=>text(260+165*v,282,physical(a,v))+text(61,160-106.5*v,physical(b,v))).join('')+'<g transform="translate(15 156) rotate(-90)">'+text(0,0,names[b])+'</g>'
  }else body+=text(260,290,mix?names.join(' / '):names[a]+' × '+names[b])
  body+=colors.map((c,i)=>'<rect x="'+(125+30*i)+'" y="310" width="30" height="10" fill="'+c+'"/>').join('')+text(83,320,fmt(lo))+text(437,320,fmt(hi))
  $('.ax-map').innerHTML=svg(body)+'<small>Blue is low and orange is high. '+(depth?'Height shows the fitted response. ':'Black dots mark trials on this slice. ')+(pass&&!depth?'Green outlines mark settings meeting all acceptance limits. ':'')+'Blank regions have no displayed estimate.</small>'

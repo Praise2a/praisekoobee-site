@@ -12,10 +12,21 @@ function group(center,sigma){
  const v=plan===2?(rows.length?Math.abs(m-rows.at(-1).m):null):plan===1?sd(x):Math.max(...x)-Math.min(...x)
  return {x,m,v,reason:''}
 }
+function spreadFactors(){
+ // Expected value and SD of the range or sample SD for unit normal data.
+ if(plan!==1){
+  const k=plan===2?2:n
+  return [[0,0,1.128379,1.692569,2.058751,2.325929,2.534413,2.704357,2.847201,2.970026][k],
+          [0,0,.852502,.888368,.879808,.864082,.84804,.8332,.8198,.8078][k]]
+ }
+ let c=n%2?Math.sqrt(Math.PI)/2:Math.sqrt(2/Math.PI)
+ for(let j=n%2?3:2;j<n;j+=2)c*=j/Math.sqrt(j*j-1)
+ return [c,Math.sqrt(1-c*c)]
+}
 function calibrate(a){
  const c=mean(a.map(r=>r.m)),r=mean(a.map(q=>q.v).filter(v=>v!==null))
- const sigma=r/[2.325928947,0.939985603,1.128379167][plan],K=shiftTests[0]||3,half=K*sigma/Math.sqrt(n)
- const delta=K*r*[1.1145,1.089,2.267][plan]/3
+ const [factor,spread]=spreadFactors(),sigma=r/factor,K=shiftTests[0]||3,half=K*sigma/Math.sqrt(n)
+ const delta=K*sigma*spread
  return [[c-half,c,c+half],[Math.max(0,r-delta),r,r+delta]]
 }
 let lessonStep=0,checked=false,minutes=0,repairs=0,holds=0,tweaks=0,scan=0,crossing=null
@@ -73,11 +84,20 @@ const shift=()=>rows.length-base
 function pause(){clearInterval(timer);timer=null}
 function reset(){
  pause();checked=false;minutes=holds=repairs=tweaks=scan=0;crossing=null;plan=$('plan').selectedIndex;scenario=$('scenario').selectedIndex
- n=plan===2?1:5;seed=283;rows=[];events=[];offset=0;held=repaired=false;windowStart=0
+ const size=$('subgroup')
+ if(size.dataset.chart!==String(plan)){
+  const [min,max,initial]=[[2,9,5],[9,25,10],[1,1,1]][plan]
+  size.replaceChildren()
+  for(let i=min;i<=max;i++)size.add(new Option(i+(i===1?' tube':' tubes'),i))
+  size.value=initial
+  size.disabled=plan===2
+  size.dataset.chart=plan
+ }
+ n=Number(size.value);seed=283;rows=[];events=[];offset=0;held=repaired=false;windowStart=0
  for(let i=0;i<base;i++)rows.push(group(mid,.035))
  limits=calibrate(rows)
  rows.forEach((r,i)=>{Object.assign(r,lot(i,0));r.reason=signal(i)})
- notice='25 baseline samples loaded. Select Run shift to monitor production or Next sample to advance once.'
+ notice=base+' baseline samples · '+(base*n)+' tubes. Select Run shift to monitor production or Next sample to advance once.'
  tab=0;render()
 }
 function log(message){events.unshift('Sample '+shift()+' · '+message);notice=message}
@@ -120,7 +140,7 @@ function chart(key,j,title){
 const code=i=>i<base?'B'+(i+1):'S'+(i-base+1)
 function indices(rr){
  const data=rr.flatMap(r=>r.x),m=mean(data),overall=sd(data)
- const within=calibrate(rr.map((r,i)=>plan===2&&!i?{...r,v:null}:r))[1][1]/[2.325928947,.939985603,1.128379167][plan]
+ const within=calibrate(rr.map((r,i)=>plan===2&&!i?{...r,v:null}:r))[1][1]/spreadFactors()[0]
  const potential=s=>(U-L)/(6*s),actual=s=>Math.min(U-m,m-L)/(3*s)
  return {m,overall,within,data,values:[potential(within),actual(within),potential(overall),actual(overall),potential(Math.hypot(overall,m-target))]}
 }
@@ -151,7 +171,7 @@ function view(){
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
- if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range / 2.326','average sample SD / 0.940','average moving range / 1.128'][plan]+'. Specifications apply to individual tubes.</p></details>'
+ if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range / 2.326','average sample SD / 0.940','average moving range / 1.128'][plan]+'. Specifications apply to individual tubes.</p></details>'
  if(tab===1){
  root.innerHTML=capability()
  $('spec').onsubmit=e=>{
@@ -196,7 +216,7 @@ $('hold').onclick=()=>{
 $('fix').onclick=()=>{if(active())repaired=true;held=false;repairs++;minutes+=12;offset=0;windowStart=rows.length;log('Cause corrected. Collect fresh samples and verify recovery.');render()}
 $('release').onclick=()=>{held=false;log('Line released without changes. Continue sampling.');render()}
 $('adjust').onclick=()=>{offset+=target-rows.at(-1).m;tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
-$('reset').onclick=$('scenario').onchange=$('plan').onchange=reset
+$('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')

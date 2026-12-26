@@ -50,7 +50,7 @@ export function standard(t){
 }
 // Rank-building greedy start followed by single-point determinant exchanges.
 // Ridge only during initialization. The reported design uses unregularized information.
-function logDet(X,ridge=0){
+export function logDet(X,ridge=0){
  const M=X[0].map((_,i)=>X[0].map((_,j)=>X.reduce((s,x)=>s+x[i]*x[j],i===j?ridge:0)))
  let score=0
  for(let i=0;i<M.length;i++){

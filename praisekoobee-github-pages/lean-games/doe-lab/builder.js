@@ -1,3 +1,6 @@
+import {cases} from './mill-cases.js'
+import {preset} from './mill-study.js'
+import {runner} from './mill-runner.js'
 import {compile,splitFit,fitPlan,fraction,pbSizes,letter,order} from './builder-core.js'
 import {seq} from './stats.js'
 import {esc,fmt,saveFile} from './ui.js'
@@ -11,7 +14,7 @@ const check=(id,label,on=false)=>'<label class="db-check"><input type="checkbox"
 const arrays={2:[4,8,12,16,32],3:[9,27],4:[16],5:[25]}
 const tagMax={2:31,3:13,4:5,5:6}
 let dialog
-export function openBuilder(){
+export function openBuilder(animate){
  if(dialog)return dialog.showModal()
  dialog=document.createElement('dialog')
  dialog.className='ax db'
@@ -20,10 +23,23 @@ export function openBuilder(){
  const el=id=>dialog.querySelector('#db-'+id),val=id=>el(id)?.value??'',num=id=>Number(val(id))
  dialog.innerHTML='<header><div><small>DOE LAB / WORKSHEET</small><h2>Create design</h2></div><button id="db-close">Close</button></header>'+
  '<p>Plan a separate experiment here. Your mill mission stays in place. Export the worksheet before leaving this page.</p>'+
+ '<section><h3>Mill experiments</h3><p>Simulated adaptations of Minitab examples. Load a preset or build your own worksheet below.</p><div class="ax-row">'+list('case','Worked experiment',cases.map((c,i)=>[i+1,(i+1)+' · '+c.title]))+input('trialSeed','Simulation seed',2026,'number')+'<button class="ax-primary" id="db-load">Load experiment</button><button id="db-new">Custom design</button><a id="db-ref" target="_blank" rel="noopener">Minitab example ↗</a></div></section>'+
  '<section id="db-setup"><h3>1 · Choose a design</h3><div class="ax-row">'+list('type','Design family',Object.entries(types))+'<div id="db-level"></div><div id="db-count"></div><div id="db-hardBox"></div></div>'+
  '<details><summary>Display available designs</summary><div id="db-catalog"></div></details><div id="db-config"></div>'+
  '<h3>2 · Set factor levels</h3><div id="db-factors"></div><h3>3 · Plan the run order</h3><div class="ax-row">'+input('seed','Randomization seed',2026,'number')+check('random','Randomize runs',true)+'</div>'+
  '<div class="ax-row"><button class="ax-primary" id="db-build">Create worksheet</button><strong id="db-size"></strong></div><p id="db-error" role="alert"></p></section><div id="db-result"></div>'
+ const reference=()=>el('ref').href=cases[num('case')-1].url
+ el('case').onchange=reference
+ reference()
+ el('load').onclick=()=>{
+  if(!val('trialSeed')||!Number.isInteger(num('trialSeed')))return alert('Enter an integer seed.')
+  const study=preset(cases[num('case')-1],num('trialSeed'))
+  estimate()
+  el('setup').style.display='none'
+  el('result').innerHTML='<div id="db-mill"></div>'
+  runner(dialog,animate,study.plan,study.o,table)
+ }
+ el('new').onclick=()=>{el('setup').style.display='';estimate()}
  el('close').onclick=()=>dialog.close()
  let type,k,page,plan,o,pairs,lastResponses=''
  const coded=()=>!['general','tag'].includes(type)
@@ -114,17 +130,23 @@ export function openBuilder(){
   for(const key of ['seed','hard','centers','p','reps','sub','alpha','q'])o[key]=num(key)
   plan=compile(o)
   const head=['Run','Standard','Block','Replicate','Whole plot',...names,'Response']
+  let responses=[]
   const row=(r,j)=>[j+1,r.std,r.block,r.rep||'Center',r.wp||'',...r.x.map((x,i)=>{
    const [a,b]=levels[i]
    return coded()?Number((a+(x+1)*(b-a)/2).toPrecision(12)):levels[i][x]
-  }),'']
+  }),responses[j]??'']
   const runs=plan.runs
   page=0
-  el('result').innerHTML='<section><header><h3>'+types[type]+' · '+runs.length+' runs</h3><button id="db-export" class="ax-primary">Export CSV</button></header><p>'+esc(plan.notes.join(' '))+'</p><div id="db-sheet"></div><div class="ax-row"><button id="db-back">Previous</button><span id="db-page"></span><button id="db-next">Next</button></div></section>'+
+  el('result').innerHTML='<div id="db-mill"></div><section><header><h3>'+types[type]+' · '+runs.length+' runs</h3><button id="db-export" class="ax-primary">Export CSV</button></header><p>'+esc(plan.notes.join(' '))+'</p><div id="db-sheet"></div><div class="ax-row"><button id="db-back">Previous</button><span id="db-page"></span><button id="db-next">Next</button></div></section>'+
   '<section><h3>4 · Analyze measurements</h3><p>Paste one continuous response per run, in run order. Fit uses coded units, fixed block effects and the first category as reference. For Taguchi this fits the measured response only. Use missions 5A and 5B for signal-to-noise analysis.</p>'+
   list('model','Terms',[['main','Main effects'],...(coded()&&type!=='split'?[['pairs','Main effects + two-factor interactions']]:[]),...(['ccd','bb','dsd'].includes(type)?[['quadratic','Full quadratic']]:[])],['ccd','bb'].includes(type)?'quadratic':'main')+
   '<label>Response<textarea id="db-y" rows="4"></textarea></label><button id="db-fit" class="ax-primary">Analyze</button><div id="db-analysis" role="status"></div></section>'
+  runner(dialog,animate,plan,o,table,y=>{
+   el('y').value=y.join('\n')
+   el('y').oninput()
+  })
   function show(){
+   responses=val('y').trim().split(/[\s,;]+/).map(v=>v&&Number.isFinite(+v)?+v:v)
    const start=page*50
    el('sheet').innerHTML=table(head,runs.slice(start,start+50).map((r,j)=>row(r,start+j)))
    el('page').textContent=(start+1)+'–'+Math.min(start+50,runs.length)+' of '+runs.length
@@ -138,10 +160,10 @@ export function openBuilder(){
    if(lastResponses){
     const restore=document.createElement('button')
     restore.textContent='Restore previous responses · verify run order'
-    restore.onclick=()=>{el('y').value=lastResponses;el('analysis').innerHTML='';restore.remove()}
+    restore.onclick=()=>{el('y').value=lastResponses;el('analysis').innerHTML='';restore.remove();show()}
     el('y').after(restore)
    }
-   el('y').oninput=el('model').onchange=()=>el('analysis').innerHTML=''
+   el('y').oninput=el('model').onchange=()=>{el('analysis').innerHTML='';show()}
    el('fit').onclick=()=>{
     try{
      const raw=val('y').trim()

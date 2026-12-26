@@ -49,3 +49,18 @@ body.ax-trial #mill :is(#cam,#instrument,#cameraBar){display:none}
 .db #db-factors input{width:145px}
 .db #db-size{color:#076a61}
 .db #db-result{scroll-margin:10px}
+
+/* Shared print and screen palette for statistical output, independent of the mill theme. */
+:is(.doe-report,.doe-surfaces,.rp,.ax) svg[viewBox]:not([aria-hidden=true]){
+ --ink:#202a35;--muted:#374656;--aqua:#155ea1;--base:white;--accent:#b03a30;--line:#dae0e5;
+ background:white;color:#202a35;font-family:Arial,sans-serif;
+ box-shadow:0 0 0 1px #ccd3db;break-inside:avoid
+}
+:is(.doe-report,.doe-surfaces,.rp,.ax) svg text{font-family:Arial,sans-serif!important;letter-spacing:normal}
+.ax .ax-map,.ax .trace{overflow-x:auto;padding:6px}
+.ax .ax-map svg,.ax .trace svg{min-width:435px;margin:6px auto;display:block}
+.ax .ax-map small{font-size:14px;line-height:1.5}
+.ax .ax-map g[data-pt]:hover rect{stroke:#145ba0;stroke-width:2}
+.ax .doe-report{--ink:#202a35;--muted:#374656;--line:#d9dee4;--base:white;--aqua:#155ea1;--accent:#a1362c}
+.ax .doe-report .rp-figure{max-width:820px;margin:auto}
+.ax .rp-figure text{font-size:13px;fill:#202a35}
