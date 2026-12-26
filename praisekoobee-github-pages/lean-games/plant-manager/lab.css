@@ -66,3 +66,4 @@
 .mills section b{font-size:20px}
 #recipient{display:block;width:100%;padding:10px;border:1px solid #95b5bc;border-radius:5px}
 #portfolio{white-space:normal}
+#periodReport:empty{display:none} #runProgress{color:#8ce7cf} #plan select{max-width:100%}

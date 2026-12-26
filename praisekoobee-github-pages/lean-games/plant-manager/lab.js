@@ -1,3 +1,4 @@
+import {closeDay,reviewPeriod} from './period.js'
 import {names,roles,newMill,board,review,promote,certificate} from './career.js'
 import {dashboard,readStudy,applyStudy} from './exchange.js'
 import {finance} from './finance.js'
@@ -19,7 +20,7 @@ const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
 const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career']
-const defaults=()=>({drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
+const defaults=()=>({span:1,drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 let site=0,other={s:newMill(1),plan:defaults(),alerts:[]},profile={level:0,awards:[],moves:[]}
@@ -164,7 +165,7 @@ function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
  if(end&&tab!==7&&tab!==9)tab=5
  promote(profile,review(plants()))
- $('portfolio').textContent=names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
+ $('portfolio').textContent='Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
@@ -179,8 +180,15 @@ function render(){
  '<small>Forecast assumes no breakdown.</small>'+line('Safety hold',r.safety+' h')+line('Prime output',num(r.good)+' t')+line('Cash flow',money(r.net))+line('Service',plan.service<0?'None':machines[plan.service])+line('Maintenance cost',money(r.maintenance))+line('Extra checks',plan.quality?'Yes':'No')+line('Project',plan.project<0?'None':jobs[plan.project][0])+
  '<div class="'+(r.risk>.2?'alert':'note')+'">'+machines[r.critical]+' · '+pct(r.risk)+' failure risk</div>'
  if(!end&&s.inspectionHold)$('plan').innerHTML+='<div class="alert">Inspection hold · dispatch blocked. Review Gage R&R in Labs.</div>'
+ $('periodReport').innerHTML=reviewPeriod(s)
+ if(!end){
+  const remaining=31-s.day
+  $('plan').innerHTML+=s.period?'<div class="note">Guided run · days '+s.period.start+'–'+s.period.end+'<p>Review today’s conditions and safety check before continuing.</p>'+btn('endPeriod','End after last closed day')+'</div>':
+   pick('span','Run length',[[1,'One shift · one day'],...(remaining>7?[[7,'One week · 7 shifts']]:[]),...(remaining>1?[[30,'Through day 30 · '+remaining+' shifts']]:[])])+
+   (plan.span>1?'<small>Each morning pauses for safety and plan review. Staffing, speed, checks, regular deliveries, relief and carrier slots carry over. One-time purchases reset. Calendar service still applies.</small>':'')
+ }
  $('run').hidden=end
- $('run').textContent=s.cleared?'▶ Run day '+s.day:'Review safety check →'
+ $('run').textContent=s.cleared?(s.period?'▶ Continue · day '+s.day:plan.span>1?'▶ Start guided run':'▶ Run day '+s.day):'Review safety check →'
  $('csv').disabled=!last
  $('history').innerHTML=last?trend()+grid(headers,[...s.log].reverse().map(r=>[r.day,num(r.stock),num(r.yard),num(r.shipped),money(r.sales),money(r.receipts),...[r.good,r.scrap,r.setup,r.pm,r.repair,r.safety||0,r.idle].map(num),pct(r.earned/r.hours),money(r.net)])):'Close your first shift to begin the production record.'
  save()
@@ -198,7 +206,7 @@ document.addEventListener('click',e=>{
  }
  if(action==='switchMill'){
   const current={s,plan,alerts}
-  s=other.s;plan=other.plan;alerts=other.alerts;other=current;site=1-site
+  s=other.s;$('speed').value=s.clockRate||'60';plan=other.plan;alerts=other.alerts;other=current;site=1-site
   transmit();historyData=[];feedback='';selected=1;focus('site');scene()
  }
  if(action==='sendKit'&&s.kits>0&&other.s.kits<4&&s.day<=30&&other.s.day<=30){
@@ -211,6 +219,12 @@ document.addEventListener('click',e=>{
   input.setCustomValidity(input.value.trim()?'':'Enter a recipient name.')
   if(input.reportValidity())certificate(profile.awards.find(a=>a.level===i),input.value.trim())
   return
+ }
+ if(action==='endPeriod'&&s.period){
+  s.period.end=s.day-1
+  if(s.period.end>=s.period.start){s.periodHistory??=[];s.periodHistory.push(s.period)}
+  delete s.period
+  plan.span=1
  }
  if(action==='assign'){
   s.tasks??=[]
@@ -274,8 +288,10 @@ machines.forEach((name,i)=>{
 function lock(value){
  busy=value
  document.querySelector('.layout').inert=value
+ $('meeting').inert=value
  $('reset').disabled=value;$('portfolio').disabled=value
  if(value)$('run').textContent='Shift in progress'
+ $('runProgress').textContent=value?'Day '+s.day+(s.period?' · guided run through day '+s.period.end:''):''
  lastPhase=''
 }
 $('incident').onclick=e=>{
@@ -405,6 +421,7 @@ $('ack').onclick=()=>{
 $('run').onclick=()=>{
  if(busy||s.day>30)return
  if(!s.cleared){tab=0;render();$('work').scrollIntoView({block:'nearest'});return}
+ if(!s.period&&plan.span>1)s.period={start:s.day,end:Math.min(30,s.day+plan.span-1)}
  live={after:next(s,plan),time:0}
  lock(true);paused=false;historyData=[];display();save()
  document.querySelector('.console').scrollIntoView({block:'center'})
@@ -428,15 +445,17 @@ setInterval(()=>{
   if(live.time>=r.hours){
    transmit(s.day,(7+r.hours)+':00','Dispatch',r.shipped?Math.round(r.shipped)+' tons dispatched.':'No shipments this shift.')
    s=live.after;live=null;paused=true;feedback='';tab=0
-   plan={...defaults(),...booking(s),pace:plan.pace,quality:plan.quality}
+   const guided=!!s.period
+   plan=closeDay(s,plan,defaults,booking)
    lock(false);scene();render()
+   if(guided)$(s.period?'meeting':'periodReport').scrollIntoView({block:'start'})
   }else if(now-saved>1000){saved=now;save()}
  }
  display()
 },100)
 $('reset').onclick=()=>{
  if(busy||!confirm('Restart '+names[site]+' on day 1? This clears only this mill’s operating history and plan. The other mill and career awards are retained.'))return
- transmit();alerts=[];historyData=[];s=newMill(site);plan=defaults();feedback='';tab=0;focus('site');scene();render()
+ transmit();alerts=[];historyData=[];s=newMill(site);$('speed').value='60';plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
  const keys=[...new Set(s.log.flatMap(Object.keys))]
@@ -452,4 +471,16 @@ window.addEventListener('storage',e=>{
  }
 })
 scene();render()
-if(live)lock(true);display()
+if(live)lock(true)
+if([...$('speed').options].some(o=>o.value===s.clockRate))$('speed').value=s.clockRate
+$('speed').onchange=()=>{
+ s.clockRate=$('speed').value
+ if(live)live.after.clockRate=s.clockRate
+ save()
+}
+display()
+if(!live&&new URLSearchParams(location.search).get('view')==='career'){
+ tab=9
+ render()
+ requestAnimationFrame(()=>$('nav').scrollIntoView({block:'start'}))
+}
