@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypothesis Testing &amp; Regression Lab | Praise Koobee</title>
+<link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+<header><a href="https://praisekoobee.com/lean-games/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; LEAN GAMES</a><h1>Hypothesis Testing &amp; Regression</h1><span>Northline Steel &amp; Tube &nbsp; / &nbsp; Statistical training lab</span></header>
+<main>
+<nav id="missions"></nav>
+<div class="grid">
+<section class="stage"><div id="floor"></div><div class="strip"><b id="mode">Mill view</b><span id="line">Ready</span><button id="view">Full facility</button></div></section>
+<section><small id="number"></small><h2 id="title"></h2><p id="brief"></p><div class="row"><label>Sample rows<input type="number" id="count" min="12" max="300" value="36"></label><label>Seed<input type="number" id="seed" value="42" min="1" max="999999"></label><button class="primary" id="run">▶ Run mill</button></div><progress id="bar" value="0" max="36"></progress><div id="status" role="status"></div></section>
+</div>
+<div class="grid lower">
+<section id="panel"><small>WORKSHEET</small><h2>Plan the analysis</h2>
+<label>Method<select id="method"></select></label>
+<p id="guide"></p>
+<div class="row"><label>Significance α<select id="alpha"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label><label id="targetLabel"><span id="targetName"></span><input type="number" id="target" step="any"></label><label id="sigmaLabel">Known σ<input id="sigma" type="number" value="2" step="any"></label></div>
+<label><span id="columns"></span><textarea id="data" rows="7" spellcheck="false"></textarea></label>
+<div class="row"><button class="primary" id="analyze">Analyze →</button><button id="save">Data CSV</button><button id="print">Print report</button></div>
+</section>
+<section id="report" aria-live="polite"></section>
+</div>
+<section><small>STUDY PLANNING</small><h2>How much data do you need?</h2>
+<div class="row"><label>Two-sided Z design<select id="design"><option>One mean or paired change</option><option>Two independent means</option></select></label><label>Minimum effect<input id="effect" type="number" step="any" value="1"></label><label>Planning SD<input id="sd" type="number" step="any" value="2"></label><label>Power (%)<input id="power" type="number" value="90"></label><button id="plan">Calculate</button></div><p id="size"></p></section>
+<footer>Illustrative data · Independent training calculations using jStat 1.9.6 · Validate consequential decisions with your quality team.</footer>
+</main>
+<script src="jstat.min.js"></script><script src="engine.js"></script><script src="lab.js"></script><script type="module" src="floor.js"></script></body></html>
