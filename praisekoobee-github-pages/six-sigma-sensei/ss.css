@@ -454,3 +454,39 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ss-fig svg{max-width:none!important;width:100%}
 .ss-wrap.ss-notoc .ss-panel p,.ss-wrap.ss-notoc .ss-panel li,.ss-wrap.ss-notoc .ss-doc p,.ss-wrap.ss-notoc .ss-doc li,.ss-wrap.ss-notoc .ss-note,.ss-wrap.ss-notoc p.ss-note{max-width:none}
 .ss-wrap.ss-notoc .ss-fig>table,.ss-wrap.ss-notoc .ss-fig>div>table{width:100%}
+
+/* one-page project charter form */
+.ss-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ss-charter{border:1px solid #C9C5BC;background:#fff;color:#051C2C;margin:14px 0;font-size:.94rem;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.ssc-banner{background:#051C2C;color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.ssc-sep{opacity:.6}.ssc-ti{flex:1 1 220px;min-width:0}.ssc-rev{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ssc-banner input{background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.55)!important;color:#fff!important;font:inherit;padding:2px 4px;box-sizing:border-box;border-radius:0!important;width:100%}
+.ssc-rev input{width:3.4em}.ssc-banner input::placeholder{color:rgba(255,255,255,.65)}
+.ssc-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 36px;padding:14px 18px 6px}
+.ssc-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #D4D4D4}
+.ssc-lab{font-weight:700}.ssc-f{margin-bottom:8px}.ssc-f:last-child{margin-bottom:0}
+.ssc-sub{display:block;font-size:.8rem;font-weight:600;margin-bottom:2px}
+.ss-charter textarea,.ss-charter input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;font:inherit;font-size:.92rem;color:#111;background:#fff;border:1px solid #BDBDBD;border-radius:3px}
+.ss-charter textarea{min-height:52px;resize:vertical}
+.ss-charter .ss-hint{color:#555;font-size:.8rem;margin-top:3px}
+.ssc-h{color:#0095D9;font-weight:700;font-size:.82rem;letter-spacing:.06em;margin:4px 0 8px}
+.ssc-t{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}.ssc-t label{font-weight:700}
+.ssc-note{font-size:.8rem;color:#666;margin:14px 0 0}
+.ssc-th{padding:10px 18px 0;margin:6px 0 0}
+.ssc-tl{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0 18px 12px;position:relative}
+.ssc-tl::before{content:"";position:absolute;left:10%;right:10%;top:19px;height:3px;background:#051C2C}
+.ssc-tl li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ssc-tl label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ssc-dot{display:grid;place-content:center;width:38px;height:38px;border-radius:50%;background:#051C2C;color:#fff;font-weight:700}.ssc-dot.ssc-d{background:#0095D9}
+.ssc-wk{display:flex;align-items:center;gap:6px;font-size:.85rem}.ssc-wk input{width:4.2em!important;text-align:center;padding:5px 6px!important}
+.ssc-nt{padding:0 18px 14px}
+.ss-charter{container-type:inline-size}
+.ssc-banner,.ssc-banner *{color:#fff!important}.ssc-banner input{border-bottom-color:rgba(255,255,255,.55)!important}
+.ss-charter textarea,.ss-charter input[type=text]{border:1px solid #BDBDBD!important;background:#fff!important;color:#111!important}
+.ss-charter .ss-hint{border:0!important;padding:0!important;background:none!important}
+.ssc-ti{flex:1 1 120px}
+@container (max-width:680px){.ssc-body{grid-template-columns:minmax(0,1fr)}.ssc-row{grid-template-columns:minmax(0,1fr);gap:4px}.ssc-t{grid-template-columns:minmax(0,1fr);gap:2px}.ssc-tl{padding:0 6px 12px}.ssc-banner{padding:10px 12px}.ssc-wk{flex-direction:column;gap:2px;width:100%}.ssc-wk input{width:100%!important}}
+@media print{.ss-charter{break-inside:avoid;border-color:#000}.ss-charter textarea{min-height:44px}}
+.ss-charter label,.ss-charter .ssc-lab,.ss-charter .ssc-sub{color:#051C2C!important}.ss-charter .ssc-note,.ss-charter .ss-hint{color:#555!important}
+.ss-charter .ssc-banner label,.ss-charter .ssc-banner span{color:#fff!important}.ss-charter .ssc-h{color:#0077B0!important}
+.ss-charter .ssc-wk,.ss-charter .ssc-wk span{color:#051C2C!important}
