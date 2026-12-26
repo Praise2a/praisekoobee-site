@@ -51,7 +51,7 @@ export function assess(data,ordered){
  const ref=parts.map(p=>standards.get(p)),known=standards.size>0
  check(!known||ref.every(Boolean),'Supply one known standard per sample or leave all blank.')
  const R=lookup.values().next().value.length
- check(R>=2&&R<=10,'Use 2–10 trials per appraiser and sample.')
+ check(R>=1&&R<=10&&(R>1||known||ops.length>1),'Use 1–10 trials. A single rating needs a standard or another appraiser.')
  const order=ordered.map(v=>v.trim())
  const matrices=ops.map(op=>parts.map(p=>lookup.get(JSON.stringify([p,op]))))
  check(matrices.every(m=>m.every(a=>a?.length===R)),'A balanced design requires the same trials in every cell.')
@@ -61,7 +61,7 @@ export function assess(data,ordered){
  const best=m.filter(a=>unique(a).length===1).length
  const count=m.filter((a,i)=>a.every(v=>v===ref[i])).length
  const ranks=m.map(a=>a.map(v=>order.indexOf(v)))
- return [ops[j]||'All appraisers',best,known?count:null,fleiss(m),m[0].length===2?cohen(m.map(a=>a[0]),m.map(a=>a[1])):null,known?cohen(m.flat(),ref.flatMap(v=>m[0].map(()=>v))):null,order.length?concordance(ranks):null,order.length&&known?avg(seq(m[0].length,k=>tau(ranks.map(a=>a[k]),ref.map(x=>order.indexOf(x)))??NaN)):null]
+ return [ops[j]||'All appraisers',m[0].length>1?best:null,known?count:null,m[0].length>1?fleiss(m):null,m[0].length===2?cohen(m.map(a=>a[0]),m.map(a=>a[1])):null,known?cohen(m.flat(),ref.flatMap(v=>m[0].map(()=>v))):null,order.length&&m[0].length>1?concordance(ranks):null,order.length&&known?avg(seq(m[0].length,k=>tau(ranks.map(a=>a[k]),ref.map(x=>order.indexOf(x)))??NaN)):null]
  })
  return {results,known,N:parts.length,ops,R}
 }

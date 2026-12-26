@@ -29,3 +29,22 @@ export function plot(title,series,labels,legend=[],refs=[],dots=false){
  })
  return '<div class="plot"><h3>'+title+'</h3><svg role="img" aria-label="'+title+'" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><div class="legend">'+legend.map((s,i)=>'<span style="color:'+colors[i%6]+'">● '+esc(s)+'</span>').join('')+'</div></div>'
 }
+
+// Keep long study reports navigable without rerunning the measurements.
+export function graphIndex(root){
+ const graphs=[...root.querySelectorAll('.plot')]
+ if(!graphs.length)return
+ const menu=document.createElement('div')
+ menu.className='graphIndex'
+ menu.innerHTML=select('graph-'+root.id,'Jump to graph',['Choose a graph',...graphs.map(el=>el.querySelector('svg').getAttribute('aria-label'))])
+ const picker=menu.querySelector('select')
+ picker.onchange=()=>{
+  const graph=graphs[picker.selectedIndex-1]
+  if(!graph)return
+  graph.tabIndex=-1
+  graph.focus({preventScroll:true})
+  graph.scrollIntoView({block:'center'})
+  picker.selectedIndex=0
+ }
+ root.prepend(menu)
+}

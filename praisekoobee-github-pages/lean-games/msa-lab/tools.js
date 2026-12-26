@@ -1,3 +1,7 @@
+import {graphIndex} from './ui.js'
+import {intervals} from './diagnostics.js'
+const toggle=(id,label,on=true)=>'<label class="switch"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+label+'</label>'
+const checked=id=>$(id).checked
 import {seq,people,avg,create,sd} from './studies.js'
 import {report} from './reports.js'
 import {check,assess,binCI,analytic,sampling} from './quality.js'
@@ -16,23 +20,33 @@ const menus=['Create Gage R&R worksheet','Create attribute agreement worksheet',
 const names=(id,n,prefix)=>{const v=$(id).value.trim()?$(id).value.split(',').map(s=>s.trim()):seq(n,i=>prefix+(i+1));check(v.length===n&&v.every(Boolean)&&unique(v).length===n,'Supply '+n+' distinct '+prefix+' names or clear the field for defaults.');return v}
 function sampleAssignments(){
  const P=value('P'),O=value('O'),R=value('R')
- check(Number.isInteger(P)&&P>=2&&P<=200&&Number.isInteger(O)&&O>=2&&O<=10&&Number.isInteger(R)&&R>=2&&R<=10,'Use 2–200 samples, 2–10 appraisers and 2–10 repeats.')
+ check(Number.isInteger(P)&&P>=2&&P<=200&&Number.isInteger(O)&&O>=2&&O<=10&&Number.isInteger(R)&&R>=(index('tool')?1:2)&&R<=10,'Use 2–200 samples, 2–10 appraisers and up to 10 repeats. Gage R&R needs at least two repeats.')
  const parts=names('samples',P,'Sample'),ops=names('sheetOps',O,'Appraiser')
- let pairs=seq(P,i=>seq(O,j=>[i,j])).flat()
- const a=[]
- for(let r=1;r<=R;r++){
- if(index('random')===0)for(let i=pairs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]]}
- for(const [i,j] of pairs)a.push([parts[i],ops[j],r,i])
+ const seed=value('seed')
+ check(Number.isInteger(seed)&&seed>=0&&seed<=4294967295,'Choose an integer seed from 0 to 4294967295.')
+ let state=seed
+ function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+   state=(Math.imul(state,1664525)+1013904223)>>>0
+   const j=Math.floor(state/4294967296*(i+1))
+   ;[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
  }
- return a
+ const blocks=ops.map((op,j)=>seq(R,r=>parts.map((part,i)=>[part,op,r+1,i,j*R*P+r*P+i+1])).flat())
+ const mode=index('random')
+ if(mode===0)return blocks.flat()
+ if(mode===1)return shuffle(blocks.flat())
+ if(mode===2)return (checked('sequence')?shuffle(blocks):blocks).flatMap(shuffle)
+ return seq(R,r=>shuffle(blocks.flatMap(b=>b.slice(r*P,(r+1)*P)))).flat()
 }
 export function tools(plan,count,k){
  const root=$('tools')
- root.innerHTML='<h2>Quality tools &amp; worksheets</h2>'+select('tool','Choose a method',menus)+'<div id="controls"></div><div class="row"><button class="primary" id="go">Analyze</button><button id="download" hidden>Export CSV ↓</button></div><p id="err" role="alert"></p><div id="out"></div><details><summary>Scope and method references</summary><p>These are independent training implementations. Use balanced complete designs. Default Gage R&amp;R ANOVA pools the interaction at p &gt; 0.05. EMP includes ICC and monitor class. Optional VDA 5 reports, misclassification estimates and two-sided variables sampling are outside this release. The main studies cover Type 1, gage run charts, linearity and bias, EMP crossed, nested and expanded random effects. The expanded study uses two stations with all interactions retained. This preview does not fit arbitrary mixed or unbalanced models.</p><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/">Minitab measurement system analysis documentation ↗</a></details>'
+ root.innerHTML='<h2>Quality tools &amp; worksheets</h2>'+select('tool','Choose a method',menus)+'<div id="controls"></div><div class="row"><button class="primary" id="go">Analyze</button><button id="download" hidden>Export CSV ↓</button></div><p id="err" role="alert"></p><div id="out"></div><details><summary>Scope and method references</summary><p>These are independent training implementations. Use balanced complete designs. Default Gage R&amp;R ANOVA pools the interaction at p &gt; 0.05. EMP includes ICC and monitor class. Optional VDA 5 reports, misclassification estimates and two-sided variables sampling are outside this release. The main studies cover Type 1, gage run charts, linearity and bias, EMP crossed, nested and expanded random effects. Expanded worksheets support 2–6 stations with all interactions retained. This preview does not fit arbitrary mixed or unbalanced models.</p><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/">Minitab measurement system analysis documentation ↗</a></details>'
  let output
  const run=()=>{
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true;output=null
- try{$('out').innerHTML=compute(index('tool'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
+ try{$('out').innerHTML=compute(index('tool'));graphIndex($('out'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
  }
  $('download').onclick=()=>csv('Worksheet',output)
  $('go').onclick=run
@@ -43,22 +57,36 @@ export function tools(plan,count,k){
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true
  const panel=$('controls')
  if(i<2){
- panel.innerHTML=fields(num('P','Samples',10)+num('O','Appraisers',3)+num('R','Replicates',2)+select('random','Run order',['Randomize each replicate','Standard order']))+
+ panel.innerHTML=fields(num('P','Samples',10)+num('O','Appraisers',3)+num('R','Replicates',2)+select('random','Run order',['Standard order','Randomize all runs','Randomize within appraisers','Randomize each replicate'],2))+
+ fields(num('seed','Randomization seed',8375)+toggle('sequence','Randomize appraiser sequence',false)+toggle('standardOrder','Include standard order',false))+
+ '<p>The same seed and settings reproduce the run order. Keep sample labels blind to the expected result.</p>'+
  fields(text('samples','Sample names · comma separated')+text('sheetOps','Appraiser names · comma separated'))+
  (i?select('std','Known standard',['Unknown','Text','Numeric','From worksheet'])+'<p>For text or numeric references, paste one standard per line in sample order. For worksheet references, paste sample name and standard in two columns without headers.</p>'+area:'<p>Print or export the randomized order. Record each reading in the blank column. Use the same parts for every appraiser.</p>')
+ $('random').onchange=()=>{$('sequence').disabled=index('random')!==2;$('seed').disabled=!index('random')}
  if(i)write(seq(10,j=>[j%2?'Reject':'Accept']))
  }else if(i===2){
- panel.innerHTML=fields(select('layout','Data arrangement',['Single attribute column','Multiple columns'])+num('trials','Trials per appraiser · wide',2)+text('appraisers','Appraiser names · wide','Avery,Morgan,Sam'))+
- '<p id="format"></p>'+area+fields(text('order','Ordered categories · optional, low to high')+select('confidence','Confidence',['90%','95%','99%'],1)+select('graphs','Graphs',['Show','Hide'])+select('detail','Results',['Summary and detail','Summary only']))+
- '<p>Leave the order blank for nominal categories. Repeats follow row order within each sample and appraiser. Changing layout reloads example data.</p>'
+ panel.innerHTML=fields(select('layout','Data arrangement',['Single attribute column','Multiple columns'])+num('wideCount','Appraisers · wide',3)+num('trials','Trials per appraiser · wide',2)+text('appraisers','Optional appraiser names · wide','Avery,Morgan,Sam'))+
+ '<p id="format"></p>'+area+fields(text('order','Ordered categories · optional, low to high')+num('confidence','Confidence level (%)',95,.1))+
+ '<h3>Study information</h3>'+fields('<label>Study date<input type="date" id="studyDate"></label>'+text('author','Reported by')+text('product','Product name')+text('notes','Notes'))+
+ '<h3>Graphs and results</h3>'+fields(toggle('repeatGraph','Trials within each appraiser')+toggle('stdGraph','Ratings against known standard')+toggle('combined','Show both on one graph')+toggle('cohen','Cohen’s κ when applicable')+toggle('disagree','Disagreement by reference')+select('detail','Results',['Agreement and coefficients','Agreement only','Hide results']))+
+ '<p>Repeat plots require multiple trials. Reference comparisons require known standards. For a graph-only report, hide results and select the graphs above.</p>'+
+ '<p>Leave the order blank for nominal categories. Repeats follow row order within each sample and appraiser. Changing layout preserves edited data. Clear the names to use numbered appraisers.</p>'
+ let previousExample=''
  $('layout').onchange=()=>{
+ for(const id of ['wideCount','trials','appraisers'])$(id).disabled=!index('layout')
  const data=create(4,10,3,2),v=x=>x?'Accept':'Reject'
  $('format').textContent=(index('layout')?'Sample, ratings grouped by appraiser, optional standard':'Sample, appraiser, rating, optional standard')+'. Paste tab or comma separated values without headers.'
+ if($('input').value!==previousExample&&$('input').value.trim())return
  write(index('layout')?seq(10,i=>[i+1,...people.flatMap((_,j)=>data.filter(r=>r.i===i&&r.j===j).map(t=>v(t.y))),v(+(i%2===0))]):data.map(t=>[t.i+1,people[t.j],v(t.y),v(t.x)]))
+ previousExample=$('input').value
  };$('layout').onchange()
  }else if(i===3){
- panel.innerHTML=fields(select('sheetMethod','Crossed analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R'])+num('width','Tolerance width',.3,.01))+'<p>Paste sample, appraiser, trial and measurement. Use 2–20 parts, 2–3 appraisers and 2–5 repeats. No header. The example uses a balanced study.</p>'+area
- write(create(0,10,3,2).map(t=>[t.i+1,people[t.j],t.r+1,t.y]))
+ panel.innerHTML=fields(select('design','Study design',['Crossed · includes EMP','Nested · parts within appraiser','Expanded · crossed stations'])+select('sheetMethod','Crossed analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R'])+num('width','Tolerance width (mm)',.3,.01))+
+ '<p>Paste sample, appraiser, trial and measurement (mm) without headers. For expanded studies insert station before measurement. Use 2–20 parts per person, 2–3 appraisers, 2–5 trials and balanced cells. Nested parts belong to only one person. Expanded studies use 2–6 random stations.</p><button id="demoDesign">Load design example</button>'+area
+ const example=()=>write(create([0,5,6][index('design')],10,3,2).map(t=>[(index('design')===1?people[t.j]+'-':'')+(t.i+1),people[t.j],t.r+1,...(index('design')===2?[(t.station||0)+1]:[]),t.y]))
+ $('demoDesign').onclick=()=>{example();panel.oninput()}
+ $('design').onchange=()=>{$('sheetMethod').disabled=!!index('design')}
+ example()
  }else if(i===4){
  panel.innerHTML=fields(select('limit','Tolerance side',['Lower','Upper'])+num('threshold','Tolerance limit',5,.001)+select('test','Bias test',['Regression','AIAG · 6 partial × 20']))+
  '<p>One row per master. Paste reference, acceptances and trials. Normal scores use interior points and the nearest endpoint at each extreme, with a half-count adjustment toward 50%. Use a decreasing acceptance pattern for an upper limit.</p>'+area
@@ -86,38 +114,78 @@ export function tools(plan,count,k){
  data.forEach(([v],j)=>{if(index('std')===2)nums([v]);standards.set(j,v)})
  }
  }
- output=[['Sample','Appraiser',i?'Rating':'Trial',i?'Standard':'Measurement',...(i?['Trial']:[])],...a.map(([p,o,r,j])=>{
+ output=[['Sample','Appraiser',i?'Rating':'Trial',i?'Standard':'Measurement',...(i?['Trial']:[]),...(checked('standardOrder')?['Standard order']:[])],...a.map(([p,o,r,j,original])=>{
  const v=standards.get(i&&index('std')===3?p:j)
  check(!i||!index('std')||v,'Missing standard for '+p)
- return i?[p,o,'',v||'',r]:[p,o,r,'']
+ return [...(i?[p,o,'',v||'',r]:[p,o,r,'']),...(checked('standardOrder')?[original]:[])]
  })]
- return '<p>'+a.length+' observations planned. Keep standards hidden from appraisers. After data collection, paste the first four columns without the header into the corresponding analysis.</p>'+table(output[0],output.slice(1))
+ return '<p>'+a.length+' observations planned. Keep standards hidden from appraisers. For Gage R&amp;R analysis use 2–20 parts, 2–3 appraisers and 2–5 trials. After data collection, paste the first four columns without the header into the corresponding analysis.</p>'+table(output[0],output.slice(1))
  }
  if(i===2){
- const wide=index('layout'),ops=$('appraisers').value.split(',').map(v=>v.trim()),r=value('trials')
- if(wide)check(ops.every(Boolean)&&unique(ops).length===ops.length&&Number.isInteger(r)&&r>=2&&r<=10,'Check the appraiser names and trial count.')
+ const wide=index('layout'),r=value('trials'),nOps=value('wideCount')
+ if(wide)check(Number.isInteger(nOps)&&nOps>=1&&nOps<=10,'Use 1–10 appraisers.')
+ const ops=wide?names('appraisers',nOps,'Appraiser'):[]
+ if(wide)check(ops.every(Boolean)&&unique(ops).length===ops.length&&Number.isInteger(r)&&r>=1&&r<=10,'Check the appraiser names and trial count.')
  const data=lines().flatMap(row=>{
  const n=wide?1+ops.length*r:3
  check(row.length===n||row.length===n+1,'Check column count. Omit the header.')
  return wide?ops.flatMap((op,j)=>seq(r,k=>[row[0],op,row[1+j*r+k],row[n]])):[row]
  })
  const order=$('order').value.trim()?$('order').value.split(','):[]
- const {results,N,R,known}=assess(data,order),level=[.90,.95,.99][index('confidence')]
- const interval=k=>pct(k/N)+' ('+binCI(k,N,level).map(pct).join(' – ')+')'
- const head=['Appraiser','All repeats agree',...(known?['All vs standard']:[]),'Fleiss κ',...(R===2?['Cohen κ · repeats']:[]),...(known?['Cohen κ · vs standard']:[]),...(order.length?['Kendall W',...(known?['Mean τ-b']:[])]:[])]
- const rows=results.map(([op,a,b,k,c,d,w,t])=>[op,interval(a),...(known?[interval(b)]:[]),f(k),...(R===2?[f(c)]:[]),...(known?[f(d)]:[]),...(order.length?[f(w),...(known?[f(t)]:[])]:[])])
- output=[head,...rows]
- return '<p>'+N+' samples · '+R+' trials · '+pct(level)+' exact binomial intervals. All-appraiser agreement requires unanimity. Standard κ uses all trial decisions.</p>'+table(head,rows)+
- (index('graphs')?'':plot('Fraction of samples in agreement',[results.map(a=>a[1]/N),...(known?[results.map(a=>a[2]/N)]:[])],results.map((_,j)=>j+1),known?['Repeat','Standard']:['Repeat'],[0,1],true))+
- (known&&!index('detail')?'<h3>Disagreement by reference category</h3>'+table(['Reference','Ratings','Mismatches'],unique(data.map(a=>a[0])).length?unique(data.filter(a=>a[3]).map(a=>a[3])).map(v=>{const parts=new Set(data.filter(a=>a[3]===v).map(a=>a[0])),g=data.filter(a=>parts.has(a[0]));return [v,g.length,g.filter(a=>a[2]!==v).length]}):[]):'')
+ const study=assess(data,order),{results,N,R,known}=study,level=value('confidence')/100
+ check(level>0&&level<1,'Confidence must be greater than 0 and less than 100%.')
+ const interval=k=>k==null?'—':pct(k/N)+' ('+binCI(k,N,level).map(pct).join(' – ')+')'
+ const columns=[['Appraiser',0]]
+ if(R>1||study.ops.length>1)columns.push(['All ratings agree',1])
+ if(known)columns.push(['All vs standard',2])
+ if(!index('detail')){
+  if(R>1||study.ops.length>1)columns.push(['Fleiss κ',3])
+  if(checked('cohen')){
+   if(R===2||R===1&&study.ops.length===2)columns.push([R===2?'Cohen κ · repeats':'Cohen κ · between',4])
+   if(known)columns.push(['Cohen κ · vs standard',5])
+  }
+  if(order.length){columns.push(['Kendall W',6]);if(known)columns.push(['Mean τ-b',7])}
+ }
+ const head=columns.map(c=>c[0]),rows=results.map(row=>columns.map(([,j])=>!j?row[j]:j<3?interval(row[j]):f(row[j])))
+ const info=['studyDate','author','product','notes'].map((key,j)=>[['Study date','Reported by','Product','Notes'][j],$(key).value]).filter(a=>a[1])
+ const show=index('detail')!==2
+ const graphs=intervals(study,level,checked('repeatGraph'),checked('stdGraph'),checked('combined'))
+ let extra=''
+ output=[...info,head,...rows]
+ if(known&&checked('disagree')){
+  const refs=new Map(data.filter(a=>a[3]).map(a=>[a[0],a[3]]))
+  const disagreements=unique([...refs.values()]).map(v=>{
+   const g=data.filter(a=>refs.get(a[0])===v)
+   return [v,g.length,g.filter(a=>a[2]!==v).length]
+  })
+  const h=['Reference','Ratings','Mismatches']
+  output.push([],h,...disagreements)
+  extra='<h3>Disagreement by reference category</h3>'+table(h,disagreements)
+ }
+ return (info.length?table(['Study information','Entry'],info):'')+
+ (show?'<p>'+N+' samples · '+R+' trials · '+pct(level)+' exact binomial intervals. Agreement requires unanimity. A dash indicates insufficient ratings or an undefined statistic.</p>'+table(head,rows)+extra:'')+
+ graphs+(!show&&!graphs?'<p>No visible output selected. Choose a valid graph or show results.</p>':'')
  }
  if(i===3){
- const data=lines(),p=unique(data.map(a=>a[0])),o=unique(data.map(a=>a[1])),r=unique(data.map(a=>a[2]))
- check(p.length>=2&&p.length<=20&&o.length>=2&&o.length<=3&&r.length>=2&&r.length<=5&&value('width')>0,'Check the balanced design dimensions and tolerance width.')
+ const design=[0,5,6][index('design')],data=lines(),o=unique(data.map(a=>a[1])),r=unique(data.map(a=>a[2]))
+ const stations=design===6?unique(data.map(a=>a[3])):['1']
+ const groups=o.map(op=>unique(data.filter(a=>design!==5||a[1]===op).map(a=>a[0])))
+ const P=groups[0].length
+ check(P>=2&&P<=20&&o.length>=2&&o.length<=3&&r.length>=2&&r.length<=5&&value('width')>0,'Check the balanced design dimensions and tolerance width.')
+ check(design!==6||stations.length>=2&&stations.length<=6,'Enter 2–6 station names before the measurement column.')
+ check(design!==5||unique(groups.flat()).length===P*o.length&&groups.every(g=>g.length===P),'Use equally many distinct parts per appraiser. Give each nested part a unique ID.')
  const cells=new Set()
- const a=data.map(row=>{const key=JSON.stringify(row.slice(0,3));check(row.length===4&&row.every(Boolean)&&!cells.has(key),'Blank, repeated or incomplete trial.');cells.add(key);return {i:p.indexOf(row[0]),j:o.indexOf(row[1]),y:nums([row[3]])[0]}})
- const result=report(0,a,p.length,o.length,r.length,index('sheetMethod'),value('width'),o)
- return table(['Plot labels in order','Your worksheet'],[['P1 onward',p.join(', ')],['Appraisers',o.join(', ')]])+result.html+'<p>'+result.interpret+'</p>'
+ const a=data.map(row=>{
+  const key=JSON.stringify(row.slice(0,-1)),j=o.indexOf(row[1])
+  check(row.length===(design===6?5:4)&&row.every(Boolean)&&!cells.has(key),'Blank, repeated or incomplete trial.')
+  cells.add(key)
+  return {i:groups[j].indexOf(row[0]),j,station:design===6?stations.indexOf(row[3]):0,y:nums([row.at(-1)])[0]}
+ })
+ check(a.length===P*o.length*r.length*stations.length,'Supply every trial for each part, appraiser and applicable station.')
+ const result=report(design,a,P,o.length,r.length,index('sheetMethod'),value('width'),o)
+ const mapping=design===5?groups.map((g,j)=>[o[j]+' lots',g.join(', ')]):[['P1 onward',groups[0].join(', ')]]
+ if(design===6)mapping.push(['Stations',stations.join(', ')])
+ return table(['Plot labels in order','Your worksheet'],[...mapping,['Appraisers',o.join(', ')]])+result.html+'<p>'+result.interpret+'</p>'+plot('Gage run chart · worksheet order (mm)',[a.map(t=>t.y)],seq(a.length,i=>i+1))
  }
  if(i===4){
  const a=lines().map(nums).sort((a,b)=>a[0]-b[0])

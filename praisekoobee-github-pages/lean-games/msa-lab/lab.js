@@ -1,9 +1,10 @@
+import {graphIndex} from './ui.js'
 import {create,people,seq} from './studies.js'
 import {report} from './reports.js'
 import {$,select,table,plot,csv,f} from './ui.js'
 import {tools} from './tools.js'
 const modes=[
- ['Crossed R&R','Can the crew agree on thickness?','Each appraiser measures every tube in random order. Separate equipment variation from differences in technique.',10,3,3,0],
+ ['Crossed R&R + EMP','Can the crew agree on thickness?','Each appraiser measures every tube in random order. Separate equipment variation from differences in technique.',10,3,3,0],
  ['Type 1','Check the master','One operator measures a certified 5.000 mm reference. Check repeatability and bias before releasing the gauge.',1,1,50,1],
  ['Linearity & bias','Check the full range','Measure five masters across the working range. A good zero check can hide a span error.',5,1,10,2],
  ['Stability','Monitor the gauge over time','Measure the same master across 40 shifts. Freeze limits after the first 20 and watch for drift.',40,1,1,3],
@@ -84,6 +85,7 @@ function finish(){
  $('coach').innerHTML='Study complete. <a href="#results">Review results ↓</a>'
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
  (k===4?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
+ graphIndex($('report'))
  if(fixed){$('decision').innerHTML='<b>Verification complete.</b> Export this run sheet or reset to repeat the exercise.';return}
  first=a
  $('decision').innerHTML='<h3>Supervisor decision</h3>Choose the first corrective action to test. Export your readings before starting the confirmation run.<div>'+remedies.map(v=>'<button>'+v+'</button>').join('')+'</div><p role="status"></p>'

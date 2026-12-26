@@ -75,7 +75,7 @@ export function agreement(rows,P,O){
 
 // Expected mean squares for balanced random designs. Each bit denotes a factor.
 export function expanded(rows,P,O,R){
- const sizes=[P,O,2],N=rows.length,grand=avg(rows.map(t=>t.y)),terms=[]
+ const sizes=[P,O,new Set(rows.map(t=>t.station??0)).size],N=rows.length,grand=avg(rows.map(t=>t.y)),terms=[]
  for(let mask=1;mask<=7;mask++){
  const groups=new Map()
  for(const t of rows){
@@ -88,7 +88,7 @@ export function expanded(rows,P,O,R){
  const mult=N/groups.size
  terms.push({mask,df,sum,ms:sum/df,mult})
  }
- const err=ss(rows.map(t=>t.y),grand)-terms.reduce((s,t)=>s+t.sum,0),df=N-P*O*2,ve=err/df
+ const err=ss(rows.map(t=>t.y),grand)-terms.reduce((s,t)=>s+t.sum,0),df=N-P*O*sizes[2],ve=err/df
  for(const a of [...terms].reverse()){
  a.raw=(a.ms-ve-terms.filter(t=>t.mask!==a.mask&&(t.mask&a.mask)===a.mask).reduce((s,t)=>s+t.raw*t.mult,0))/a.mult
  a.v=Math.max(0,a.raw)

@@ -1,3 +1,5 @@
+import {diagnostics,intervals} from './diagnostics.js'
+import {assess} from './quality.js'
 import {avg,seq,people,crossed,rangeMethod,nested,expanded,bias,linear,stability,agreement} from './studies.js'
 import {cards,table,plot,f,pct} from './ui.js'
 import {fp} from '../doe-lab/stats.js'
@@ -22,15 +24,12 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  const [ve,vo,vi,vp]=variances,u=vp/(vp+ve),b=vp/(vp+ve+vo),c=vp/(vp+ve+vo+vi)
  extra+='<h3>Evaluate measurement process · EMP crossed</h3>'+cards([['ICC · no bias',f(u)],['ICC · with bias',f(b)],['ICC · full',f(c)],['Monitor class · full',c>=.8?'First':c>=.5?'Second':c>=.2?'Third':'Fourth'],['Test–retest σ',f(s(ve))],['Probable error',f(.67449*s(ve))]])+'<p>Operator impact '+f(u-b)+' · Combined impact '+f(u-c)+'. The full intraclass correlation estimates how much variation comes from parts. Class boundaries are 0.80, 0.50 and 0.20.</p>'
  extra+=plot('Part × operator · mean thickness (mm)',seq(O,j=>a.cells.map(c=>c[j])),labels,ops)
- const ranges=seq(O,j=>seq(P,i=>{const cell=rows.filter(t=>t.i===i&&t.j===j).map(t=>t.y);return Math.max(...cell)-Math.min(...cell)}))
- const rb=avg(ranges.flat()),upper=rb*[0,0,3.267,2.574,2.282,2.114][R]
- extra+=plot('Repeatability · ranges by part (mm)',ranges,labels,ops,[rb,upper])+'<p>Average range '+f(rb)+' mm · UCL '+f(upper)+' mm. Review unusual within-part spread before comparing appraisers.</p>'
  }else{
  const z=k===5?nested(rows,P,O,R):expanded(rows,P,O,R)
  names=k===5?['Operator','Part within operator','Repeatability']:['Part','Operator','Part × operator','Station','Part × station','Operator × station','Three-way interaction','Repeatability']
  part=k===5?1:0;variances=z.map(a=>a.v)
  anova='<h3>Balanced random-effects ANOVA</h3>'+table(['Source','df','SS','MS',...(k===5?['p']:[])],z.map((a,i)=>[names[i],a.df,f(a.sum,6),f(a.ms,6),...(k===5?[f(a.p)]:[])]))
- extra=k===5?'<p>Operators measure different samples. Differences in assigned part populations can confound the operator effect.</p>':'<p>Two stations crossed with parts and operators. All factors are random. Every interaction is retained. All non-part components count toward measurement error.</p>'
+ extra=k===5?'<p>Operators measure different samples. Differences in assigned part populations can confound the operator effect.</p>':'<p>Stations crossed with parts and operators. All factors are random. Every interaction is retained. All non-part components count toward measurement error.</p>'
  }
  const total=variances.reduce((x,z)=>x+z,0)
  g=total-variances[part]
@@ -41,6 +40,7 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  html=cards([['Gage R&R',f(score,2)+'%'],['% tolerance',f(600*s(g)/tol,2)+'%'],['Distinct categories',ndc??'—'],['Gage σ · mm',f(s(g))]])+
  table(['Component','Variance','Contribution','SD','6 × SD','% study','% tolerance'],[component('Total Gage R&R',g),component('Reproducibility',Math.max(0,g-variances[k===0?0:variances.length-1])),...variances.map((v,i)=>component(names[i],v)),component('Total variation',total)])+
  '<p>Negative variance estimates are set to zero. The part spread affects % study variation. Use the customer’s tolerance and risk when judging suitability.</p>'+anova+extra
+ html+=diagnostics(k,rows,P,ops,R,names,variances,total,g,tol)
  interpret=(score<10?'Below the 10% study variation guideline.':score<=30?'Between 10% and 30%. Check the risk of a wrong decision.':'Above 30%. Investigate the measurement system before release.')+' '+(ndc<5?'Fewer than five distinct categories. ':'')+'Compare repeatability and operator effects.'
  }else if(k===1){
  const a=bias(rows),cg=.2*tol/(6*a.s),cgk=(.1*tol-Math.abs(a.m))/(3*a.s)
@@ -64,6 +64,7 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  const a=agreement(rows,P,O)
  metric='Overall disagreement %';score=100*(1-avg(a.map(q=>q.match)))
  html=cards([['Vs standard',pct(1-score/100)],['False accepts',a.reduce((s,q)=>s+q.escapes,0)],['False rejects',a.reduce((s,q)=>s+q.rejects,0)]])+table(['Appraiser','Repeat agreement','Vs standard','Cohen κ','False accept rate','False reject rate'],a.map((q,j)=>[people[j],pct(q.consistent),pct(q.match),f(q.kappa),pct(q.fa),pct(q.fr)]))
+ html+=intervals(assess(rows.map(t=>[String(t.i),people[t.j],String(t.y),String(t.x)]),[]))
  interpret='Repeat agreement requires the same decision on every repeat. Accuracy compares each rating with the master. False acceptance puts the customer at risk. Inspect the highest error rate first.'
  }
  return {html,interpret,score,metric}
