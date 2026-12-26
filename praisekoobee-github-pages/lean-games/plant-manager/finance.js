@@ -15,7 +15,7 @@ export function totals(rows){
  const working=inventory+receivable,ebitda=total('ebitda')
  const depreciation=rows.reduce((v,r,i)=>v+r.investment*(rows.length-i)/(365*5),0)
  const profit=ebitda-depreciation
- const madeCost=total('steel')+total('energy')+total('labor')+total('maintenance')+total('checks')
+ const madeCost=total('steel')+total('energy')+rows.reduce((v,r)=>v+(r.waterCost||0),0)+total('labor')+total('maintenance')+total('checks')
  const contribution=sales-680*tons
  const overhead=contribution-ebitda
  return {sales,good,tons,inventory,receivable,working,capex,ebitda,profit,depreciation,net:total('net'),

@@ -1,3 +1,4 @@
+import {utilityPlan,meters} from './utilities.js'
 import {scenario,drills} from './safety.js'
 // Training assumptions. Tons are continuous and each order ships when complete.
 export const machines=['Forming rolls','HF welder','Cutoff saw']
@@ -69,8 +70,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  }
  if(plan.buy&&t.kits<4){t.kits++;row.maintenance+=1200}
  const used=t.installed.includes(2)
- const pace=[.88,.96,1][plan.pace]
- const wearRate=[.72,1,1.48][plan.pace]
+ const u=row.utilities=utilityPlan(plan,event),pace=u.pace
+ const wearRate=pace<=.88?.72:pace<=.96?.72+(pace-.88)*3.5:1.48
  row.workOrders=[]
  row.openKits=s.kits
  if(t.calendar)delete t.calendar[d]
@@ -99,7 +100,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.stopAt=row.pm+row.repair+2
  if(row.safety)row.events.push(drills[row.drill][0]+" drill · "+row.safety+" h hold")
  let available=row.hours-row.pm-row.repair-row.safety
- const defect=Math.max(.005,.012+Math.max(0,t.wear[1]-40)*.00065+(plan.pace===2?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
+ const defect=Math.max(.005,.012+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  for(const order of queue(t)){
   const product=pipe[order.sku]
@@ -132,18 +133,19 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.yard=inventory(t)
  row.receipts=t.receivable||0
  row.receivable=t.receivable=row.sales
- row.energy=(row.run*1100+row.hours*80)*(event===3?.24:.12)
+ Object.assign(row,meters(u,row.hours,row.run))
+ if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
  row.labor=9000+plan.extra*850
  row.checks=plan.quality?850:0
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
  row.idle=Math.max(0,available)
- t.wear=t.wear.map((v,i)=>Math.min(100,v+[7,10,8][i]*wearRate*row.run/12))
+ t.wear=t.wear.map((v,i)=>Math.min(100,v+[7,10*u.wearFactor,8][i]*wearRate*row.run/12))
  row.closeKits=t.kits
  row.endWear=t.wear.slice()
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
- row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy
+ row.cost=row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost
  row.net=row.receipts-row.cost
  row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
  if(!forecast){

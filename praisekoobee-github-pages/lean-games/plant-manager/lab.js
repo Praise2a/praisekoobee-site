@@ -1,3 +1,4 @@
+import {utilities,liveUtilities} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
 import {closeDay,reviewPeriod} from './period.js'
@@ -21,8 +22,8 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career','Year plan','Orders']
-const defaults=()=>({span:1,drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career','Year plan','Orders','Utilities']
+const defaults=()=>({power:0,air:0,cooling:0,span:1,drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 let site=0,other={s:newMill(1),plan:defaults(),alerts:[]},profile={level:0,awards:[],moves:[]}
@@ -82,7 +83,7 @@ function financial(){
  const total=k=>s.log.reduce((v,r)=>v+(r[k]??0),0)
  const e=total('ebitda'),sales=total('sales'),good=total('good')
  return '<h3>Financial statement · closed shifts</h3>'+
- [['Invoiced sales',sales],['Steel consumed',total('steel')],['Change in yard value',680*inventory(s)],['Labor',total('labor')],['Electricity',total('energy')],['Service and parts',total('maintenance')],['Quality checks',total('checks')],['Logistics and relief',total('freight')],['Late penalties',total('late')],['EBITDA',e],['Capital projects',total('investment')],['Outstanding invoices',s.receivable||0],['Scrap steel · included above',total('scrapCost')]].map(([k,v])=>line(k,money(v))).join('')+
+ [['Invoiced sales',sales],['Steel consumed',total('steel')],['Change in yard value',680*inventory(s)],['Labor',total('labor')],['Electricity',total('energy')],['Makeup water',total('waterCost')],['Service and parts',total('maintenance')],['Quality checks',total('checks')],['Logistics and relief',total('freight')],['Late penalties',total('late')],['EBITDA',e],['Capital projects',total('investment')],['Outstanding invoices',s.receivable||0],['Scrap steel · included above',total('scrapCost')]].map(([k,v])=>line(k,money(v))).join('')+
  line('EBITDA margin',sales?pct(e/sales):'—')+line('Operating spend per prime ton',good?money((total('cost')-total('investment'))/good):'—')+
  '<p>EBITDA means earnings before interest, taxes, depreciation and amortization. Add the change in finished stock at steel cost to sales and subtract operating spending. Cash also deducts projects and excludes unpaid invoices. Final invoices remain collectible after day 30.</p>'
 }
@@ -165,16 +166,16 @@ function trend(){
 }
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
- if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11)tab=5
+ if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11&&tab!==12)tab=5
  promote(profile,review(plants()))
  $('portfolio').textContent='Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11,i===tab?'active':'')).join('')
+ $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11&&i!==12,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan),()=>utilities(s,plan,r,end?null:next(s,{...plan,power:0,air:0,cooling:0},true).log.at(-1),pick,grid)][tab]()
  const offer=request(s,site)
  $('meeting').innerHTML=end?'':briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
@@ -190,6 +191,7 @@ function render(){
    pick('span','Run length',[[1,'One shift · one day'],...(remaining>7?[[7,'One week · 7 shifts']]:[]),...(remaining>1?[[30,'Through day 30 · '+remaining+' shifts']]:[])])+
    (plan.span>1?'<small>Each morning pauses for safety and plan review. Staffing, speed, checks, regular deliveries, relief and carrier slots carry over. One-time purchases reset. Calendar service still applies.</small>':'')
  }
+ if(r?.utilities)$('plan').innerHTML+=line('Effective speed',pct(r.pace))+line('Utilities',money(r.energy+r.waterCost))+btn('tab12','Manage utilities')
  $('run').hidden=end
  $('run').textContent=s.cleared?(s.period?'▶ Continue · day '+s.day:plan.span>1?'▶ Start guided run':'▶ Run day '+s.day):'Review safety check →'
  $('csv').disabled=!last
@@ -205,13 +207,14 @@ document.addEventListener('click',e=>{
  const i=Number(action.slice(-1))
  if(action.startsWith('tab')){
   tab=Number(action.slice(3))
-  if(e.target.closest('#meeting,#portfolio'))$('nav').scrollIntoView({block:'start'})
+  if(e.target.closest('#meeting,#portfolio,#plan'))$('nav').scrollIntoView({block:'start'})
  }
  if(action.startsWith('offer')){
   const offer=request(s,site),choice=action.slice(5)
   if(!offer||!confirm((choice==='decline'?'Decline':'Accept')+' #'+offer.id+' for '+offer.customer+'? This decision is final for this campaign.'))return
   decide(s,site,choice)
  }
+ if(action==='standardUtilities')Object.assign(plan,{power:0,air:0,cooling:0})
  if(action==='switchMill'){
   const current={s,plan,alerts}
   s=other.s;$('speed').value=s.clockRate||'60';plan=other.plan;alerts=other.alerts;other=current;site=1-site
@@ -421,8 +424,9 @@ function display(){
   const b=$('stream').children[i]
   if(b.textContent!==value)b.textContent=value
  })
+ $('meters').textContent=liveUtilities(r,elapsed,run,rolling)
  const shipped=s.orders.filter(o=>o.ship).length
- $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',rolling?'Mill under load':'Standby',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped'][$('area').selectedIndex]
+ $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',$('meters').textContent||'Standby · Open Utilities for controls',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped'][$('area').selectedIndex]
  if(active&&r.defect>.03&&!live.warned&&run>.6){
   live.warned=true
   transmit(s.day,clock,'Quality','Rejects above three percent. Review weld inspection.')
@@ -496,8 +500,8 @@ $('speed').onchange=()=>{
 }
 display()
 const view=new URLSearchParams(location.search).get('view')
-if(!live&&['career','year','orders'].includes(view)){
- tab=view==='orders'?11:view==='year'?10:9
+if(!live&&['career','year','orders','utilities'].includes(view)){
+ tab=view==='utilities'?12:view==='orders'?11:view==='year'?10:9
  render()
  requestAnimationFrame(()=>$('nav').scrollIntoView({block:'start'}))
 }

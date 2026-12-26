@@ -1,7 +1,7 @@
 export function closeDay(s,plan,defaults,booking){
  const p=s.period
  const continued=p&&s.day<=p.end
- const nextPlan={...defaults(),...booking(s),pace:plan.pace,quality:plan.quality}
+ const nextPlan={...defaults(),...booking(s),power:plan.power??0,air:plan.air??0,cooling:plan.cooling??0,pace:plan.pace,quality:plan.quality}
  if(continued){
   for(const k of ['extra','delivery','slots','second'])nextPlan[k]=plan[k]??nextPlan[k]
  }else if(p){
