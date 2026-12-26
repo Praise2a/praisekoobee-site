@@ -547,3 +547,5 @@ main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
 .ssx-t textarea,.ssx-t input[type=text]{font-size:.8rem;padding:3px 4px}
 
 .ssx-t thead th{overflow-wrap:normal;word-break:normal}
+
+.ssx-t td input[type=text]:not(.ssx-rate){padding:3px 2px;font-size:.78rem}
