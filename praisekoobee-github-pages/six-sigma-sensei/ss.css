@@ -390,3 +390,21 @@ p.ss-note{max-width:88ch;font-size:.92rem;line-height:1.65}
 @media (max-width:520px){.ss-lnav .btn,.ss-foot .btn{flex:1 1 100%;justify-content:center}.ss-lnav .btn-solid,.ss-foot .btn-solid{align-items:flex-start}}
 main th.nw,main td.nw{white-space:nowrap}
 main sup,main sub{font-size:.75em;line-height:0}
+
+/* Statistical figures (histograms, scatter and probability plots, run and control charts): a white panel and a framed plot area,
+   the way a statistics package draws them, in both themes. Our own drawing code; the numbers come from each lesson. */
+.ss-fig.ss-stat,:root[data-theme="light"] .ss-fig.ss-stat{background:#fff;border-color:#C9C5BC;color:#222}
+.ss-fig.ss-stat figcaption,:root[data-theme="light"] .ss-fig.ss-stat figcaption{color:#3A3732}
+.ss-fig.ss-stat figcaption b,:root[data-theme="light"] .ss-fig.ss-stat figcaption b{color:#111}
+.ss-fig.ss-stat svg text:not([fill="#111111"]){paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
+
+/* Result tables of an analysis (ANOVA, regression coefficients, grouping): laid out like a statistics package's session output,
+   column names and order included. White panel, fixed-width figures lined up on the right, a rule under the heading row. */
+main table.ss-sess{background:#fff;color:#222;border:1px solid #C9C5BC;border-collapse:separate;border-spacing:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.86rem;line-height:1.5;margin:18px 0;max-width:100%}
+main table.ss-sess caption{background:#fff;color:#111;font-family:inherit;font-size:.84rem;font-weight:700;letter-spacing:0;padding:10px 14px 4px;border:1px solid #C9C5BC;border-bottom:0}
+main table.ss-sess th,main table.ss-sess td{padding:5px 14px;border:0;color:#222;text-align:right;white-space:nowrap}
+main table.ss-sess thead th[scope="col"]{font-size:.84rem;letter-spacing:0;text-transform:none;font-weight:700;color:#111;border-bottom:1px solid #222}
+main table.ss-sess tbody th[scope=row]{text-align:left;color:#111;font-weight:400}
+main table.ss-sess thead th[scope="col"]:first-child{text-align:left}
+main table.ss-sess td:last-child,main table.ss-sess th:last-child{padding-right:14px}
+main table.ss-sess tbody tr:last-child th,main table.ss-sess tbody tr:last-child td{padding-bottom:10px}
