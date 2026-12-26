@@ -1,3 +1,4 @@
+export const millCall=state=>state.call??(state.unsafe?'trial':state.reject?'quality':'')
 // A shared motor, ventilation and process soundscape. No samples or network requests.
 export function millAudio(context){
  const bus=context.createGain(),limiter=context.createDynamicsCompressor()
@@ -61,10 +62,50 @@ export function millAudio(context){
   set(alarm.level,lift?.beep?proximity*.104:0,.012)
   if(lift?.beep)alarm.level.setTargetAtTime(0,now+.16,.016)
  }
+ // Radio calls use the same context as the mill, with a separate voice channel.
+ const clips=new Map()
+ let activeCall='',source=null,request=0
+ function stopCall(){
+  request++
+  if(source){source.onended=null;source.stop();source.disconnect();source=null}
+ }
+ async function announce(key,enabled){
+  if(!enabled){if(key!==activeCall)activeCall='';stopCall();return}
+  if(!key){activeCall='';return}
+  if(key===activeCall)return
+  activeCall=key
+  stopCall()
+  const ticket=request
+  try{
+   if(!clips.has(key)){
+    const url=new URL('./calls/'+key+'.mp3',import.meta.url)
+    clips.set(key,fetch(url).then(r=>{
+     if(!r.ok)throw Error('Missing call '+key)
+     return r.arrayBuffer()
+    }).then(bytes=>context.decodeAudioData(bytes)))
+   }
+   const clip=await clips.get(key)
+   if(ticket!==request||document.hidden||context.state==='closed')return
+   source=context.createBufferSource()
+   source.buffer=clip
+   source.connect(limiter)
+   source.onended=()=>{
+    source.disconnect();source=null
+    bus.gain.setTargetAtTime(.56,context.currentTime,.18)
+   }
+   bus.gain.setTargetAtTime(.16,context.currentTime,.035)
+   source.start()
+  }catch(error){
+   clips.delete(key)
+   if(ticket===request){activeCall='';console.warn('Mill radio unavailable',error)}
+  }
+ }
  function update(state,enabled){
   const now=context.currentTime
   const set=(param,value,t=.09)=>param.setTargetAtTime(value,now,t)
-  set(bus.gain,enabled?.56:0,.018)
+  const call=millCall(state)
+  announce(call,enabled)
+  set(bus.gain,enabled?(source?.16:.56):0,.018)
   const run=state.running&&!state.unsafe,v=state.values||{},at=state.station
   const ratio=Math.min(1.8,Math.max(.45,(Number(v.speed)||20)/20))
   const flow=Math.max(0,Math.min(1.6,(Number(v.flow??42)||0)/42))

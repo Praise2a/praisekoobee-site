@@ -56,7 +56,7 @@ function refreshMill(move=false){
  const stop=sim.hold||sim.t>=year
  $('mode').textContent=sim.hold?'FAULT · Line stopped':stop?'Year complete':'Sim · '+samples[asset.cam]
  $('mode').title=asset.name+' · Illustrative instrument reading'
- window.showMill?.(move?cam:null,{running:!!timer&&!stop,unsafe:sim.hold,reject:sim.hold,rate:1.3,values:stop?{}:values,reading:stop?'END':reading,crossing:sim.cross,crewChecks:!quietCrew.matches&&!stop})
+ window.showMill?.(move?cam:null,{running:!!timer&&!stop,call:sim.hold?'fault-'+asset.cam:'',unsafe:sim.hold,reject:sim.hold,rate:1.3,values:stop?{}:values,reading:stop?'END':reading,crossing:sim.cross,crewChecks:!quietCrew.matches&&!stop})
 }
 setInterval(()=>{if(!current&&!document.hidden&&sim&&!sim.hold&&sim.t<year&&!timer)refreshMill()},800)
 window.refreshMill=refreshMill

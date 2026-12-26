@@ -652,7 +652,7 @@ export function makeMill(scene,renderer,small) {
    }
    blink.color.setHex(state.unsafe?0xff1b11:state.reject?0xff9111:state.running?0x3bffa4:0x7be1ff);
  }
- const crew=new T.InstancedMesh(new T.CapsuleGeometry(1,1,3,8),new T.MeshStandardMaterial({roughness:.8}),480)
+ const crew=new T.InstancedMesh(new T.CapsuleGeometry(1,1,3,8),new T.MeshStandardMaterial({roughness:.8}),640)
  crew.frustumCulled=false;crew.castShadow=true;scene.add(crew)
  const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
@@ -752,10 +752,13 @@ export function stationTeam(t,state,draw,visit){
    // Two separate pedestrian lanes, with a single crossing during the weld.
    posts.push(['east',[2.45+1.36*(seconds-1.65),3.02]],['west',[2.45-1.36*(seconds-1.65),3.92]])
  }
- for(const [id,[x,z]] of posts){
-   const direction=id==='east'?1:id==='west'?-1:0
+ for(const person of state.responders||[])posts.push([person.id,[person.x,person.z],person])
+ for(const [id,[x,z],person] of posts){
+   const phase=person?person.phase:seconds*6.4+(id==='east'?1:-1)
+   const stride=person?person.stride:1
+   const direction=person?person.direction:id==='east'?1:id==='west'?-1:0
    const active=id===station
-   if(!active&&station!=='plant'&&station!=='overview')continue
+   if(!person&&!active&&station!=='plant'&&station!=='overview')continue
    if(!active&&['saw','lab','bench'].includes(id))continue
    const angle=x*.41
    const checking=state.crewChecks&&!direction
@@ -765,21 +768,21 @@ export function stationTeam(t,state,draw,visit){
    for(const role of active?[0,1,2]:[0]){
      const moving=id==='forming'||id==='annealer'
      const left=moving&&!active&&!state.arrived?Math.max(0,3-t):0
-     const walk=direction?Math.sin(seconds*6.4+direction):Math.sin(left*5.6)*Math.min(1,left*3)
+     const walk=direction?stride*Math.sin(phase):Math.sin(left*5.6)*Math.min(1,left*3)
      const dx=direction?0:[-.44,-1.18,.87][role]-left
      const dz=direction?0:[.73,1.04,.92][role]+Math.min(.92,left)
      if(visit){visit(x+dx,z+dz);continue}
      const gesture=checking?ramp((cycle-2.4)*1.6)*ramp((4.9-cycle)*1.6):0
      const review=checking?ramp((cycle-4.5)*2)*ramp((6.9-cycle)*2):0
      const pivot=role===1?.28*gesture:role===2?-.24*review:-.18*gesture
-     const turn=direction?direction*Math.PI/2:[.55,.97,-.91][role]+Math.min(.96,left)+pivot
+     const turn=person?person.turn:direction?direction*Math.PI/2:[.55,.97,-.91][role]+Math.min(.96,left)+pivot
      const wave=Math.sin(t*1.8+angle+role)
      const nod=.5+.5*Math.sin(t*1.3+angle+role)
      const shift=.023*wave+.055*adjust
      const pt=(a,y,b)=>[x+dx+a*Math.cos(turn)+b*Math.sin(turn),y,z+dz+a*Math.sin(turn)-b*Math.cos(turn)]
-     const navy='#1f3448',boot='#182027',band='#fff290',hat=['#ffbc15','#f5f6ef','#38a6ed'][role],vest=['#f56a15','#c5dd3d','#2b78b7'][role]
+     const navy='#1f3448',boot='#182027',band='#fff290',hat=person?'#ffffff':['#ffbc15','#f5f6ef','#38a6ed'][role],vest=person?(id==='Maya'?'#beff17':'#00cbe8'):['#f56a15','#c5dd3d','#2b78b7'][role]
      for(const s of [-1,1]){
-       const end=direction?s*.31*walk:s*(.075+.26*walk),ankle=pt(s*.126,.104+Math.max(0,s*(direction?Math.cos(seconds*6.4+direction):walk))*.11,end),knee=pt(s*.12,.49,end*.45+.05)
+       const end=direction?s*.31*walk:s*(.075+.26*walk),ankle=pt(s*.126,.104+Math.max(0,s*(direction?stride*Math.cos(phase):walk))*.11,end),knee=pt(s*.12,.49,end*.45+.05)
        draw(ankle,pt(s*.126,ankle[1],end+.125),.083,boot)
        draw(ankle,knee,.078,navy);draw(knee,pt(s*.1,.88,0),.096,navy)
        draw(pt(s*.125,.225,end*.86),pt(s*.125,.255,end*.82),.079,band)
@@ -797,7 +800,8 @@ export function stationTeam(t,state,draw,visit){
        draw(pt(.119*s,1.51,head),pt(.119*s,1.565,head),.052,boot)
        const shoulder=pt(.205*s,1.32,shift)
        let elbow=pt(.235*s,1.09,.127+shift),hand=pt(s*.14,1.18+.05*wave,.374)
-       if(direction||left){elbow=pt(.224*s,1.08,-s*.13*walk);hand=pt(.215*s,.85,.1-s*.22*walk)}
+       if(person&&!stride){elbow=pt(s*.24,1.08,.18);hand=pt(s*.14,1.21+.04*wave,.37)}
+       else if(direction||left){elbow=pt(.224*s,1.08,-s*.13*walk);hand=pt(.215*s,.85,.1-s*.22*walk)}
        else if(!role&&s===1){
          const touch=tap?t:elapsed
          const target=[x+.08+.039*Math.sin(touch*10),1.067+.032*Math.cos(touch*10),z+.27]
@@ -812,7 +816,7 @@ export function stationTeam(t,state,draw,visit){
        draw(shoulder,elbow,.073,navy);draw(elbow,hand,.061,'#395168')
        draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,'#212a32')
      }
-     if(!direction&&!left){
+     if(person&&!stride||!direction&&!left){
        for(let j=0;j<5;j++)draw(pt(-.155,1.09+.036*j,.346+.019*j),pt(.096,1.09+.036*j,.346+.019*j),.029,j===0||j===4?boot:'#8ad0e2')
      }
    }

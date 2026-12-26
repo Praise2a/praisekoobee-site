@@ -7,7 +7,7 @@ let data,active=0,busy=false,wide=false,token=0,started=0
 const mission=()=>missions[+$('case').value]
 window.paint=(focus=false)=>{
  if(focus)window.plant?.focus(wide?'plant':mission().cam)
- window.plant?.update({running:busy,values:{},readingStation:mission().cam,rate:1.25,unsafe:false,reading:busy?Math.round($('progress').value*100)+'%':data?'COMPLETE':'READY',crossing:started})
+ window.plant?.update({call:!busy&&data&&data.b.p>data.cfg.risk?'risk':'',running:busy,values:{},readingStation:mission().cam,rate:1.25,unsafe:false,reading:busy?Math.round($('progress').value*100)+'%':data?'COMPLETE':'READY',crossing:started})
 }
 function variable(i){
  let t=+$('type'+i).value

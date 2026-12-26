@@ -75,7 +75,9 @@ function guidance(){
  $('walk').textContent=next+' '+['Read the lower chart for changes in spread first.','Compare Cpk and Ppk on the Capability tab. Explain any gap.','Compare EWMA with the first Nelson signal. Check the Q–Q plot for tail departures.','Assess false alarms across correlated tests. Compare P with Laney P′ and justify the dispersion correction.'][$('level').selectedIndex]
 }
 function plant(){
- window.millState={running:!!timer,rate:1,inspect:scan,crossing,unsafe:held,reject:!held&&!!rows.at(-1).reason,reading:fmt(rows.at(-1).m)+' mm',values:{speed:20}}
+ const latest=rows.at(-1)
+ const issue=shift()&&windowStart<rows.length?(latest.reason?'signal':latest.x.some(bad)?'quality':''):''
+ window.millState={call:held?'hold':issue,running:!!timer,rate:1,inspect:scan,crossing,unsafe:held,reject:!held&&!!rows.at(-1).reason,reading:fmt(rows.at(-1).m)+' mm',values:{speed:20}}
  window.syncMill?.(window.millState)
  $('machine').textContent+=(shift()?' · S'+shift():' · Baseline')+' · '+fmt(rows.at(-1).m)+' mm'
 }

@@ -44,7 +44,7 @@ function sampleMill(){
  // Show squeeze force on the weld console for the weld integrity case.
  if(id===0)delete values.power
  const reading=id===0?force+' kN':Math.round(65+wave*3)+' scans/min'
- window.plant.update({running,crewChecks:!quietMill.matches,rate:1.2,values,unsafe:false,reading,readouts:id===0?{welder:reading}:{},crossing:at})
+ window.plant.update({call:!stable&&!s.hold?'case-'+c.cam:'',running,crewChecks:!quietMill.matches,rate:1.2,values,unsafe:false,reading,readouts:id===0?{welder:reading}:{},crossing:at})
  const samples=[reading,values.length+' m',Math.round(65+wave*3)+' scans/min',values.speed+' m/min',values.rpm+' rpm',values.temp+' °C',Math.round(12+wave*2)+' trips/h',Math.round(22+wave*3)+' min']
  const mode=$('mode')
  mode.textContent='Sim · '+samples[id]

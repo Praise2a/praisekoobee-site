@@ -60,6 +60,7 @@ function scheduleAnalysis(){
  refreshTimer=setTimeout(analyze,300)
 }
 function invalidate(){
+ window.plant?.update({call:''})
  clearTimeout(refreshTimer)
  $('report').innerHTML='<small>ANALYSIS</small><h2>Ready for your decision</h2><p>Review the worksheet and assumptions, then press Analyze. Run the mill to collect a new sample.</p>'
  $('print').disabled=true
@@ -169,6 +170,7 @@ function analyze(){
  if(source!=='Edited worksheet'&&[0,4].includes(which)&&['welch','mw','ratio','kw','anova','levene'].includes(id))throw Error('These readings are matched by row. Use a paired test or paste independent groups.')
  if(['oneP','one','known','variance','normal','fit'].includes(id))ok(v[0].length===1,'Paste one column only for this method.')
  let r=solve(id,v,a,h,s),p=r.p,mission=id===current()[3]&&source!=='Edited worksheet'
+ window.plant?.update({call:r.warn?'review':''})
  let action=mission?current()[6]:'Check the assumptions and operational importance before acting.'
  let decision=p==null?'Review the estimates and plots.':r.warn?r.warn:p<a?'Reject the null hypothesis at α = '+a+'.':'Insufficient evidence to reject the null hypothesis at α = '+a+'. This does not establish equivalence.'
  if(mission&&[0,2,5].includes(which)){

@@ -6,7 +6,7 @@ import {fp} from '../doe-lab/stats.js'
 const s=Math.sqrt
 export function report(k,rows,P,O,R,method,tol,customOps){
  const labels=seq(P,i=>'P'+(i+1)),ops=customOps||people.slice(0,O),y=rows.map(t=>t.y)
- let html='',score=0,metric='',interpret=''
+ let issue=false,html='',score=0,metric='',interpret=''
  if([0,5,6].includes(k)){
  let variances,names,part,extra='',anova='',g
  if(k===0){
@@ -41,6 +41,7 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  table(['Component','Variance','Contribution','SD','6 × SD','% study','% tolerance'],[component('Total Gage R&R',g),component('Reproducibility',Math.max(0,g-variances[k===0?0:variances.length-1])),...variances.map((v,i)=>component(names[i],v)),component('Total variation',total)])+
  '<p>Negative variance estimates are set to zero. The part spread affects % study variation. Use the customer’s tolerance and risk when judging suitability.</p>'+anova+extra
  html+=diagnostics(k,rows,P,ops,R,names,variances,total,g,tol)
+ issue=score>30
  interpret=(score<10?'Below the 10% study variation guideline.':score<=30?'Between 10% and 30%. Check the risk of a wrong decision.':'Above 30%. Investigate the measurement system before release.')+' '+(ndc<5?'Fewer than five distinct categories. ':'')+'Compare repeatability and operator effects.'
  }else if(k===1){
  const a=bias(rows),cg=.2*tol/(6*a.s),cgk=(.1*tol-Math.abs(a.m))/(3*a.s)
@@ -48,24 +49,28 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  html=cards([['Bias · mm',f(a.m)],['Cg',f(cg,2)],['Cgk',f(cgk,2)],['Bias p-value',f(a.p)]])+
  plot('Repeated readings on the 5 mm master',[y],seq(y.length,i=>i+1),[],[5,5-.1*tol,5+.1*tol])+
  '<p>95% bias interval ['+f(a.lo)+', '+f(a.hi)+'] mm. Repeatability SD '+f(a.s)+' mm. Study variation '+f(6*a.s)+' mm. Cg allocates 20% of tolerance to six standard deviations. Cgk deducts absolute bias from the half allowance.</p>'
+ issue=a.p<.05||cgk<1.33
  interpret=(a.p<.05?'Bias differs significantly from zero. ':'No significant bias at 5%. ')+(cgk<1.33?'Below the training target of 1.33 for Cgk.':'Cgk meets the 1.33 training target.')
  }else if(k===2){
  const a=linear(rows),groups=seq(P,i=>rows.filter(r=>r.i===i)),x=groups.map(g=>g[0].x),b=groups.map(bias)
  metric='Absolute slope';score=Math.abs(a.slope)
  html=cards([['Slope',f(a.slope)],['Slope p',f(a.p)],['Mean bias',f(avg(b.map(q=>q.m)))],['95% slope interval',f(a.lo,3)+' to '+f(a.hi,3)]])+
  plot('Bias vs reference · mm',[b.map(q=>q.m),x.map(a.fit)],x.map(v=>f(v,2)),['Mean bias','Fitted line'],[0])+table(['Master','Bias','95% lower','95% upper','p'],b.map((q,i)=>[x[i],f(q.m),f(q.lo),f(q.hi),f(q.p)]))
+ issue=a.p<.05
  interpret=a.p<.05?'Bias changes across the measuring range. Check span calibration.':'No significant slope at 5%. Check individual master biases separately.'
  }else if(k===3){
  const a=stability(rows)
  metric='Monitoring signals';score=a.signals.filter(i=>i>20).length
  html=cards([['Center',f(a.c)],['LCL',f(a.lo)],['UCL',f(a.hi)],['Signals after 20',score]])+plot('Reference readings by shift · mm',[y],seq(P,i=>i+1),[],[a.lo,a.c,a.hi])+plot('Moving range · mm',[a.mr],seq(P,i=>i+2),[],[a.d,3.267*a.d])
+ issue=score>0
  interpret='Frozen I–MR limits from shifts 1–20. Three-sigma signals on either chart at shifts '+(a.signals.join(', ')||'none')+'. Review the reference and environmental log before adjusting.'
  }else{
  const a=agreement(rows,P,O)
  metric='Overall disagreement %';score=100*(1-avg(a.map(q=>q.match)))
  html=cards([['Vs standard',pct(1-score/100)],['False accepts',a.reduce((s,q)=>s+q.escapes,0)],['False rejects',a.reduce((s,q)=>s+q.rejects,0)]])+table(['Appraiser','Repeat agreement','Vs standard','Cohen κ','False accept rate','False reject rate'],a.map((q,j)=>[people[j],pct(q.consistent),pct(q.match),f(q.kappa),pct(q.fa),pct(q.fr)]))
  html+=intervals(assess(rows.map(t=>[String(t.i),people[t.j],String(t.y),String(t.x)]),[]))
+ issue=score>0
  interpret='Repeat agreement requires the same decision on every repeat. Accuracy compares each rating with the master. False acceptance puts the customer at risk. Inspect the highest error rate first.'
  }
- return {html,interpret,score,metric}
+ return {html,interpret,score,metric,issue}
 }

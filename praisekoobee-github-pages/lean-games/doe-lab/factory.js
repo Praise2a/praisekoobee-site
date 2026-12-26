@@ -1,4 +1,4 @@
-import {millAudio} from './mill-audio.js';
+import {millAudio,millCall} from './mill-audio.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {liftPose,liftParts,makeMill,panelReading,stationTeam} from './mill-scene.js';
@@ -84,11 +84,18 @@ function instruments(container,camera){
  for(let i=1;i<=10;i++)add(null,[6*i-33,3.68,-6.737],'B'+i)
  for(const z of [-4,3.5])add(null,[-28.71,3.31,z],z<0?'BAY 01':'BAY 02')
  const coords=V(),occupied=[]
+ const labels=['Maya','David'].map((name,i)=>{
+  const tag=document.createElement('span')
+  tag.textContent=(i?'Manager · ':'Supervisor · ')+name
+  tag.style.cssText='display:none;position:absolute;background:#112e3a;color:white;border-bottom:3px solid '+(i?'#57dfff':'#d6ff33')+';font:600 12px/18px Arial;padding:1px 6px;border-radius:3px;white-space:nowrap'
+  layer.append(tag)
+  return tag
+ })
  let hover='',last=''
  function draw(state,focus,w,h,time){
   const overview=focus==='overview'||focus==='plant'
   const moving=time<3.2||state.running&&state.crossing!=null&&(performance.now()-state.crossing)*(state.rate||1)<4100
-  const key=[moving?time:0,w,h,focus,hover,state.running,state.reject,state.unsafe,camera.matrixWorld.elements,camera.fov,...Object.keys(panels).map(id=>panelReading(id,state))].join('|')
+  const key=[...state.responders.map(v=>v.id+v.x),moving?time:0,w,h,focus,hover,state.running,state.reject,state.unsafe,camera.matrixWorld.elements,camera.fov,...Object.keys(panels).map(id=>panelReading(id,state))].join('|')
   if(last===key)return
   last=key
   occupied.length=0
@@ -146,6 +153,19 @@ function instruments(container,camera){
    node.style.transform='translate('+l+'px,'+t+'px)'
    node.style.display='block'
   }
+  labels.forEach(tag=>tag.style.display='none')
+  for(const v of state.responders){
+   coords.set(v.x,1.95,v.z).project(camera)
+   if(coords.z<0||coords.z>1||Math.abs(coords.x)>1)continue
+   const tag=labels[v.id==='David'?1:0]
+   const width=v.id==='David'?111:124
+   const l=Math.min(w-width-3,Math.max(3,Math.round((coords.x+1)*w/2-width/2)))
+   let top=Math.max(4,Math.round((1-coords.y)*h/2-23))
+   for(const [a,b,c,d] of occupied)if(l<c&&l+width>a&&top<d&&top+23>b)top=b-27
+   if(top<0||top>h-24)continue
+   tag.style.transform='translate('+l+'px,'+top+'px)'
+   tag.style.display='block'
+  }
  }
  const meter=document.createElement('canvas').getContext('2d')
  function dataWidth(s,close){meter.font=close?'bold 19px Arial':'bold 16px Arial';return meter.measureText(s).width+18}
@@ -194,7 +214,7 @@ export function createFactory(container,onPick,onState,onVehicle){
  const small=container.clientWidth<540;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.05,134);
  const params=new URLSearchParams(location.search);
- let renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
+ let flatFov,renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
  const local=onState?null:floorSound(container,()=>state)
@@ -211,7 +231,7 @@ export function createFactory(container,onPick,onState,onVehicle){
    const {c,eye,f}=config(id,camera.aspect,flat);
    pending=null;camera.position.copy(eye);camera.lookAt(c);camera.fov=f;camera.updateProjectionMatrix();camera.updateMatrixWorld();
    if(orbit){orbit.target.copy(c);orbit.update()}
-   if(flat)flat.focus(id);
+   if(flat){flatFov=f;flat.focus(id)}
    dirty=true;
  }
  function focus(id){
@@ -224,8 +244,46 @@ export function createFactory(container,onPick,onState,onVehicle){
    pending={c,eye,f,from:camera.position.clone(),start:orbit.target.clone(),f0:camera.fov,at:performance.now()};
    dirty=true;
  }
+ // Resolve the destination once per incident, independently of the viewing camera.
+ let lastCall=''
+ const visits=new Map()
+ function dispatch(){
+  const key=millCall(state)
+  if(key===lastCall)return
+  lastCall=key
+  for(const v of visits.values())if(!v.leave)v.leave=Math.max(t,v.start+8)
+  if(!key)return
+  const manager=key==='hold'||key==='stock'||key.startsWith('fault-')
+  const area=key.split('-')[1]||({review:'lab',trial:state.station,risk:state.readingStation,stock:'inspection'})[key]||'inspection'
+  const dest=area==='coil'?'uncoiler':area==='plant'?'inspection':area
+  const [x,z]=panels[dest]||panels.inspection
+  const id=manager?'David':'Maya'
+  const prev=visits.get(id)
+  if(prev?.dest===dest&&!prev.returning){prev.leave=0;return}
+  const side=manager?1:-1
+  visits.set(id,{id,dest,side,start:t,leave:0,end:x+side*1.65,lane:z<0?z+1.7:manager?3.82:3.35})
+ }
+ function walkCrew(){
+  state.responders=[]
+  for(const [name,v] of visits){
+   const away=v.leave&&t>=v.leave
+   v.returning=!!away
+   const age=t-(away?v.leave:v.start)
+   if((reduce.matches&&v.leave)||away&&age>=5){visits.delete(name);continue}
+   const u=reduce.matches?5:Math.min(5,age)
+   const travel=u<.5?u*u:u>4.5?4.5-(5-u)**2:u-.25
+   const distance=1.4*(away?travel:4.5-travel)
+   const stride=reduce.matches?0:Math.min(1,u*2,(5-u)*2)
+   const facing=away?1:-1
+   const turn=v.side*(away?-.85+Math.min(1,u*2)*(Math.PI/2+.85):-Math.PI/2+.72*Math.max(0,u-4))
+   const closeStill=flat&&focusID===v.dest
+   const x=closeStill?panels[v.dest][0]+v.side*(1.78+.46*distance):v.end+v.side*distance
+   const z=closeStill?panels[v.dest][1]+1.17:v.lane
+   state.responders.push({...v,x,z,turn,stride,phase:travel*6.6,direction:v.side*facing})
+  }
+ }
  function update(next){
-   state={...state,...next};onState?.(state);local?.sync();
+   state={...state,...next};dispatch();onState?.(state);local?.sync();
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -247,13 +305,18 @@ export function createFactory(container,onPick,onState,onVehicle){
      camera.fov=T.MathUtils.lerp(pending.f0,pending.f,p);camera.updateProjectionMatrix();
      if(a>=1)pending=null;
    }
+   walkCrew()
    const lift=state.lift=liftPose(reduce.matches?0:t)
    // The truck stays in the scene as the operator orbits or zooms.
    const relative=V(lift.x,1,lift.z).applyMatrix4(camera.matrixWorldInverse)
    lift.volume=reduce.matches?0:Math.min(1,7/(3+relative.length()))
    lift.pan=Math.max(-.9,Math.min(.9,relative.x/12))
    local?.vehicle(lift);onVehicle?.(lift)
-   if(flat){flat.draw(t,travel,state);displays.draw(state,focusID,width,height,t);return}
+   if(flat){
+    const fitCrew=state.responders.length&&panels[focusID]&&width/height>16/9
+    const f=fitCrew?targets[focusID][2]:flatFov
+    if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}
+    flat.draw(t,travel,state);displays.draw(state,focusID,width,height,t);return}
    orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);displays.draw(state,focusID,width,height,t);
  }
  try{
@@ -417,7 +480,8 @@ function makeFlat(canvas,camera,refresh) {
      return;
    }
    ctx.fillStyle='#16232d';ctx.fillRect(0,0,w,h);
-   const k=(id==='plant'?Math.min:Math.max)(w/16,h/9);
+   const k=(id==='plant'||state.responders.length&&panels[id]&&w/h>16/9?Math.min:Math.max)(w/16,h/9);
+   ctx.save();ctx.beginPath();ctx.rect((w-k*16)/2,(h-k*9)/2,k*16,k*9);ctx.clip()
    ctx.drawImage(photo,(w-k*16)/2,(h-k*9)/2,k*16,k*9);
    const run=state.running&&!state.unsafe,alert=state.unsafe||state.reject;
    const c=alert?'#ff4f35':'#42ffba',v=state.values||{};
@@ -470,6 +534,7 @@ function makeFlat(canvas,camera,refresh) {
     const lane=(x,y,z)=>[w/2+(x-panels[id][0]-.32*(z-5.65))*scale,h*.95+(.21*(z-5.65)-y)*scale,-z-.32*x-.21*y]
     drawLift(state.lift,ctx,lane,w,Infinity)
    }
+   ctx.restore()
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;

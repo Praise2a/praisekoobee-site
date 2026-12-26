@@ -37,6 +37,7 @@ function choose(i){
  start()
 }
 function start(retest=false){
+ plant?.update({call:''})
  stop();fixed=retest
  if(!fixed)first=null
  P=Number($('parts')?.value||modes[k][3]);O=Number($('ops')?.value||modes[k][4]);R=Number($('reps')?.value||modes[k][5])
@@ -81,6 +82,7 @@ $('auto').onclick=()=>{
 $('one').onclick=tick;$('reset').onclick=()=>start();$('csv').onclick=()=>csv(modes[k][0],sheet())
 function finish(){
  const a=report(k,plan,P,O,R,method,T)
+ plant?.update({call:a.issue?'gage':''})
  $('heading').textContent=modes[k][0]+' · '+(fixed?'Confirmation':'Results')
  $('coach').innerHTML='Study complete. <a href="#results">Review results ↓</a>'
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
