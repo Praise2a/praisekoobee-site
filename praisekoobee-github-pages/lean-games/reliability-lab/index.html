@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reliability Engineering Lab | Praise Koobee</title>
+<link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+<header><div><a href="https://praisekoobee.com/lean-games/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; LEAN GAMES</a><h1>Reliability Engineering Lab</h1><p>Northline Steel &amp; Tube &nbsp; / &nbsp; Maintenance planning &nbsp; · &nbsp; Training simulation</p></div></header>
+<main>
+<div class="row top"><label>Equipment &amp; failure mode<select id="asset"></select></label><label>Case seed<input id="seed" type="number" value="42" min="1" max="999999"></label><button id="restart">New case</button><button id="save">Save FMEA ↓</button><button id="load">Open FMEA</button><input type="file" id="file" accept=".json" hidden></div>
+<nav aria-label="Laboratory"></nav>
+<div id="simulation">
+<div class="grid">
+<section class="stage"><div class="row"><small id="mode">Plant camera</small><select id="camera" aria-label="Plant camera"><option value="asset">At asset</option><option value="plant">Full facility</option><option value="lab">Test laboratory</option></select><button id="expand">Expand</button></div>
+<div id="floor"></div><div class="row read"><span id="state"></span><strong id="clock"></strong></div></section>
+<section class="card"><small id="case"></small><h2 id="mission"></h2><p id="task"></p>
+<div id="controls"></div><div class="row"><strong id="liveTime"></strong><label>Speed <select id="pace"><option value="24">1×</option><option value="60">2.5×</option><option value="120">5×</option></select></label></div><progress id="progress" max="8760" value="0"></progress>
+<div class="row buttons"><button id="run" class="primary">▶ Run mill</button><button id="next">Next event</button><button id="replace">Replace now</button></div>
+<div id="coach" role="status"></div></section></div>
+<div id="stats"></div><section id="history" class="card"></section></div>
+<section class="card" id="work" hidden></section>
+<footer>Original training implementation · Synthetic records · <a href="https://praisekoobee.com/lean-games/msa-lab/">MSA</a> · <a href="https://praisekoobee.com/lean-games/spc-lab/">SPC</a> · <a href="https://praisekoobee.com/lean-games/doe-lab/">DOE</a></footer>
+</main>
+<script src="engine.js"></script><script src="ui.js"></script><script src="study.js"></script><script src="records.js"></script><script src="lab.js"></script>
+<script type="module" src="floor.js"></script></body></html>
