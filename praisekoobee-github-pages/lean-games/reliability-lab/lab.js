@@ -41,10 +41,24 @@ function restartYear(){
  draw();refreshMill(true)
 }
 function stopMill(){clearInterval(timer);timer=null}
+// Screen samples are illustrative. Keep them independent of the seeded life model.
+const quietCrew=matchMedia('(prefers-reduced-motion: reduce)')
 function refreshMill(move=false){
  const cam=idx('camera')===0?asset.cam:$('camera').value
- window.showMill?.(move?cam:null,{running:!!timer,unsafe:sim.hold,reject:sim.hold,rate:1.3,values:{speed:20},reading:sim.hold?'FAULT':Math.round(sim.age)+' h',crossing:sim.cross})
+ const now=performance.now(),t=now/1000
+ const variation=k=>Math.sin(t*1.6+k)+.42*Math.sin(t*3.7+k*2)
+ const values={tension:(12+.4*variation(1)).toFixed(1),speed:(20+.7*variation(2)).toFixed(1),
+  power:Math.round(180+4*variation(3)),force:(44+.4*variation(4)).toFixed(1),
+  temp:Math.round(850+3*variation(5)),flow:(48+1.5*variation(6)).toFixed(1),
+  length:(6+.002*variation(7)).toFixed(3),rpm:Math.round(500+6*variation(8)),pressure:(3+.2*variation(9)).toFixed(1)}
+ const reading=(11+.06*variation(10)).toFixed(2)+' kV'
+ const samples={forming:values.speed+' m/min',welder:values.power+' kW',squeeze:values.force+' kN',uncoiler:values.tension+' kN',annealer:values.temp+' °C',cooling:values.flow+' L/min',saw:values.length+' m',plant:reading}
+ const stop=sim.hold||sim.t>=year
+ $('mode').textContent=sim.hold?'FAULT · Line stopped':stop?'Year complete':'Sim · '+samples[asset.cam]
+ $('mode').title=asset.name+' · Illustrative instrument reading'
+ window.showMill?.(move?cam:null,{running:!!timer&&!stop,unsafe:sim.hold,reject:sim.hold,rate:1.3,values:stop?{}:values,reading:stop?'END':reading,crossing:sim.cross,crewChecks:!quietCrew.matches&&!stop})
 }
+setInterval(()=>{if(!current&&!document.hidden&&sim&&!sim.hold&&sim.t<year&&!timer)refreshMill()},800)
 window.refreshMill=refreshMill
 function record(type,h,c){
  const lost=Math.min(year-sim.t,h)
@@ -95,7 +109,13 @@ function draw(){
  $('age').disabled=!!timer||idx('policy')===0;$('policy').disabled=!!timer
  $('coach').textContent=end?'Year complete. Replay the same case with another policy. Compare annual cost and availability.':sim.weather
  $('coach').className=sim.hold?'call warn':'call'
- $('stats').innerHTML=cards([['Availability',sim.t?pct(uptime/sim.t):'—'],['Breakdowns',sim.fail+Number(sim.hold)],['Planned changes',sim.pm],['Downtime',f(sim.down,1)+' h'],['Lost contribution',money(sim.down*asset.loss)],['Total cost',money(cost)]])
+ const failures=sim.fail+Number(sim.hold)
+ const completed=sim.events.filter(e=>e[2]==='Failure repair'&&e[3]===asset.repair)
+ const repairHours=completed.reduce((sum,e)=>sum+e[3],0)
+ const mtbf=failures?f(uptime/failures,1)+' h':'—'
+ const mttr=completed.length?f(repairHours/completed.length,1)+' h':'—'
+ $('metricBasis').textContent='MTBF · '+f(uptime,1)+' operating hours / '+failures+' breakdowns = '+mtbf+'. MTTR · '+f(repairHours,1)+' repair hours / '+completed.length+' completed repairs = '+mttr+'.'
+ $('stats').innerHTML=cards([['MTBF',mtbf],['MTTR',mttr],['Availability',sim.t?pct(uptime/sim.t):'—'],['Breakdowns',failures],['Planned changes',sim.pm],['Downtime',f(sim.down,1)+' h'],['Lost contribution',money(sim.down*asset.loss)],['Total cost',money(cost)]])
  $('history').innerHTML='<div class="row"><h2>Maintenance log</h2><div class="toolbar"><button id="replay">Replay year</button><button id="logExport">Export log ↓</button></div></div>'+
  (sim.events.length?table(eventHead,[...sim.events].reverse()):'<p>Completed work orders appear here. Failure costs post when you repair the asset.</p>')+
  '<details><summary>Simulation assumptions</summary><p>Each change restores the component to new condition. A condition check costs $180 plus one hour of downtime. It detects 85% of failures within the next 35% of the selected age interval and has an 8% false alarm rate. A clear result schedules another check after one quarter of the interval. Failure takes priority over planned work. No production occurs during downtime.</p></details>'
@@ -103,17 +123,20 @@ function draw(){
  refreshMill()
 }
 const eventHead=['Calendar h','Age h','Work performed','Lost hours','Direct $','Lost margin $']
-function navigate(i){
+function navigate(i,fromMenu=false){
+ if(!fromMenu){analysisChoice=null;$('relMenu').value=''}
  stopMill();current=i;draw()
  $('simulation').hidden=i!==0;$('work').hidden=i===0
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  if(!i){refreshMill(true);return}
- $('work').innerHTML='<small>'+esc(asset.name)+' · '+esc(asset.mode)+'</small><h2>'+pages[i]+'</h2><div id="form"></div><div id="output"></div>'
+ $('work').innerHTML='<small>'+esc(asset.name)+' · '+esc(asset.mode)+'</small><h2>'+esc(analysisChoice?.title||pages[i])+'</h2><div id="form"></div><div id="output"></div>'
  if(i===8)recordEditor()
  else if(i===9)risk()
  else study(i)
 }
 $('asset').innerHTML=assets.map(a=>'<option>'+a.name+' · '+a.mode+'</option>').join('')
+document.querySelector('nav').insertAdjacentHTML('beforebegin','<label class="relSelect">Reliability / Survival<select id="relMenu"><option value="">Choose an analysis…</option>'+relMenus.map(([title,page,options],g)=>'<optgroup label="'+title+'">'+options.map((name,i)=>'<option value="'+g+'-'+i+'">'+name+'</option>').join('')+'</optgroup>').join('')+'</select></label>')
+$('relMenu').onchange=e=>{if(e.target.value)openAnalysis(e.target.value)}
 document.querySelector('nav').innerHTML=pages.map(p=>'<button>'+p+'</button>').join('')
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>navigate(i))
 function startMill(){

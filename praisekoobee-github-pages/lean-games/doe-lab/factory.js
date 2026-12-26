@@ -238,7 +238,7 @@ function makeFlat(canvas,camera,refresh) {
    // Paint readouts in cabinet coordinates. This keeps the displays in perspective
    // across narrow viewports without hiding the actual controls in the HUD.
    for(const [station,[px,pz]] of Object.entries(panels)){
-     if(id!==station&&id!=='overview'&&id!=='plant')continue;
+     if(!state.crewChecks&&id!==station&&id!=="overview"&&id!=="plant")continue;
      const [x,y,z]=project(px,1.258,pz+.211);
      if(z<0||z>1||x<0||x>w||y<0||y>h)continue;
      const [ax,ay]=project(px+.306,1.258,pz+.211),[bx,by]=project(px,1.143,pz+.211);

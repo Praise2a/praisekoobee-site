@@ -729,14 +729,20 @@ export function stationTeam(t,state,draw){
    if(!active&&station!=='plant'&&station!=='overview')continue
    if(!active&&['saw','lab','bench'].includes(id))continue
    const angle=x*.41
-   const adjust=change?.station===id?reach:0
+   const checking=state.crewChecks&&!direction
+   const cycle=(t+Math.abs(angle))%7
+   const tap=checking?ramp((cycle-.6)*2)*ramp((2.5-cycle)*2):0
+   const adjust=change?.station===id?reach:tap
    for(const role of active?[0,1,2]:[0]){
      const moving=id==='forming'||id==='annealer'
      const left=moving&&!active&&!state.arrived?Math.max(0,3-t):0
      const walk=direction?Math.sin(seconds*6.4+direction):Math.sin(left*5.6)*Math.min(1,left*3)
      const dx=direction?0:[-.44,-1.18,.87][role]-left
      const dz=direction?0:[.73,1.04,.92][role]+Math.min(.92,left)
-     const turn=direction?direction*Math.PI/2:[.55,.97,-.91][role]+Math.min(.96,left)
+     const gesture=checking?ramp((cycle-2.4)*1.6)*ramp((4.9-cycle)*1.6):0
+     const review=checking?ramp((cycle-4.5)*2)*ramp((6.9-cycle)*2):0
+     const pivot=role===1?.28*gesture:role===2?-.24*review:-.18*gesture
+     const turn=direction?direction*Math.PI/2:[.55,.97,-.91][role]+Math.min(.96,left)+pivot
      const wave=Math.sin(t*1.8+angle+role)
      const nod=.5+.5*Math.sin(t*1.3+angle+role)
      const shift=.023*wave+.055*adjust
@@ -763,14 +769,15 @@ export function stationTeam(t,state,draw){
        let elbow=pt(.235*s,1.09,.127+shift),hand=pt(s*.14,1.18+.05*wave,.374)
        if(direction||left){elbow=pt(.224*s,1.08,-s*.13*walk);hand=pt(.215*s,.85,.1-s*.22*walk)}
        else if(!role&&s===1){
-         const target=[x+.08+.039*Math.sin(elapsed*10),1.067+.032*Math.cos(elapsed*10),z+.27]
+         const touch=tap?t:elapsed
+         const target=[x+.08+.039*Math.sin(touch*10),1.067+.032*Math.cos(touch*10),z+.27]
          const idle=pt(.158,1.16+.14*wave,.386+.066*nod)
          hand=idle.map((v,i)=>v+(target[i]-v)*adjust)
          elbow=pt(.255,1.064-.055*adjust,.135+.083*adjust)
        }else if(role===1&&s===1){
-         hand=pt(.11,1.31+.12*wave,.45+.115*nod)
+         hand=pt(.11,1.31+.12*wave+.13*gesture,.45+.115*nod+.07*gesture)
          elbow=pt(.191,1.175,.19)
-       }else if(role===2&&s===1)hand=pt(.069*wave,1.185+.041*nod,.345)
+       }else if(role===2&&s===1)hand=pt(.069*wave,1.185+.041*nod+.08*review,.345+.04*review)
        else if(s===-1)hand=pt(-.159,1.115,.342)
        draw(shoulder,elbow,.073,navy);draw(elbow,hand,.061,'#395168')
        draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,'#212a32')

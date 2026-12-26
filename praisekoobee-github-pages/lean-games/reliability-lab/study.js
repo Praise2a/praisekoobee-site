@@ -1,3 +1,60 @@
+const lifeChoices=['Distribution ID plot','Distribution overview plot','Parametric distribution analysis','Nonparametric distribution analysis']
+const relMenus=[
+ ['Test plans',2,['Demonstration','Estimation','Accelerated life test plan']],
+ ['Distribution analysis · Right censoring',1,lifeChoices],
+ ['Distribution analysis · Arbitrary censoring',1,lifeChoices],
+ ['Warranty analysis',5,['Pre-process warranty data','Warranty prediction']],
+ ['Repairable system analysis',6,['Parametric growth curve','Nonparametric growth curve']],
+ ['Accelerated life testing',3,['Accelerated life testing']],
+ ['Regression with life data',4,['Regression with life data']],
+ ['Cox regression',4,['Fixed predictors only','Counting process form']],
+ ['Probit analysis',4,['Probit analysis']]
+]
+let analysisChoice=null
+function openAnalysis(value){
+ const [group,index]=value.split('-').map(Number)
+ const [category,page,names]=relMenus[group]
+ analysisChoice={group,index,title:category===names[index]?category:category+' · '+names[index]}
+ navigate(page,true)
+}
+function inspectionSample(rows){
+ const width=Math.max(1,Math.round(asset.eta/5))
+ return rows.map(([l,u,n],i)=>{
+  if(u===null||i%4===0)return [l,u,n]
+  const lower=Math.floor(l/width)*width
+  return [lower||null,lower+width,n]
+ })
+}
+function survivalSteps(points){
+ const curve=[[0,1]]
+ for(const p of points)curve.push([p.t,curve.at(-1)[1]],[p.t,p.s])
+ return curve
+}
+function nonparametricReport(data,right){
+ const raw=right?Rel.km(data):Rel.turnbull(data),points=right?raw:raw.points
+ const label=right?'Kaplan–Meier':'Turnbull'
+ const median=points.find(p=>p.s<=.5)?.t
+ const curve=survivalSteps(points)
+ return summary([['Units',sum(data.map(r=>r[2]))],['Estimator',label],['Median '+(right?'':'endpoint ')+'· h',median??'Not reached']])+
+ split(graph('Survival probability',[[label,curve]]),graph('Cumulative failure probability',[[label,curve.map(([t,s])=>[t,1-s])]]))+
+ (right?recordTable(['Hours','At risk','Failed','Censored','Survival','95% lower','95% upper'],points.map(p=>[p.t,p.n,p.d,p.c,pct(p.s),pct(p.lo),pct(p.hi)]))+
+ detail('Actuarial life table',recordTable(['Through h','Adjusted risk','Failed','Censored','Survival'],Rel.grouped(data,points.at(-1).t/8).map(v=>[f(v.t),v.at,v.d,v.c,pct(v.s)]))):
+ note('Mass is displayed at interval endpoints. Failure times within a band are unknown. '+(raw.diff>1e-8?'Iteration limit reached. Treat estimates as provisional.':''))+
+ recordTable(['Endpoint · h','Probability mass','Survival'],points.map(p=>[p.t,pct(p.mass),pct(p.s)])))
+}
+function identifyLife(data,right,fits){
+ const points=right?Rel.km(data):Rel.turnbull(data).points
+ const ranked=fits.filter(Boolean).sort((a,b)=>a.aic-b.aic)
+ check(ranked.length,'No candidate fit converged.')
+ const best=ranked.find(m=>!m.edge)
+ return note('Lowest AIC among non-boundary fits · '+(best?Rel.families[best.id]:'none')+'. Compare probability plots for systematic departures. '+(right?'Points use Kaplan–Meier estimates.':'Points use Turnbull right endpoints. Timing within intervals is uncertain.'))+
+ recordTable(['Family','Log likelihood','AIC','Threshold · h','Fit status'],[...ranked.map(m=>[Rel.families[m.id],f(m.ll),f(m.aic),f(m.th),m.edge?'Boundary':'Candidate']),...fits.flatMap((m,i)=>m?[]:[[Rel.families[i],'—','—','—','Unavailable']])])+
+ split(...ranked.map(m=>{
+ const logTime=(m.id>=7?m.id-7:m.id)<4
+ const xy=points.filter(p=>p.s>0&&p.s<1&&p.t>m.th&&(right?p.d:p.mass>1e-6)).map(p=>[logTime?Math.log(p.t-m.th):p.t,Rel.quant(m.id,1-p.s)])
+ return graph(Rel.families[m.id]+' · AIC '+f(m.aic),[['Observed',xy,'dot'],['Fit',xy.map(([x])=>[x,(x-m.mu)/m.b])]],logTime?'ln(hours − threshold)':'Hours')
+ }))
+}
 function parseData(cols,allow=false){
  const lines=$('data').value.trim().split(/\r?\n/)
  check(lines.length>0&&lines.length<=500,'Enter 1–500 rows.')
@@ -16,7 +73,8 @@ const outTitle=(text)=>'<h3>'+text+'</h3>'
 let results
 function study(page){
  const el=$('form'),a=asset,g=random(seed+851),life=a.eta
- const examples=()=>historyData.map(([x,t,w])=>[x,t,w])
+ const group=analysisChoice?.group,mode=analysisChoice?.index
+ const examples=()=>group===2?inspectionSample(historyData):historyData.map(([x,t,w])=>[x,t,w])
  const field=(items)=>'<div class="fields">'+items+'</div>'
  const input=(label,data)=>detail('Edit observations · '+data.length+' rows','<p>'+label+' Use commas or tabs, no header. * means an open bound.</p><textarea id="data" aria-label="Observations" rows="7">'+esc(rowsText(data))+'</textarea>')
  const model=()=>select('dist','Life distribution',['Weibull','Lognormal','Loglogistic'])
@@ -24,6 +82,7 @@ function study(page){
  let compute,build
  if(page===1){
  el.innerHTML='<p>Compare first failures with units still operating at inspection. A surviving unit contributes exposure through its last observation.</p>'+field(select('dist','Distribution',Rel.families)+mission()+number('ageNow','Current age · h',Math.round(life*.4)))+input('Lower bound, upper bound, count. Exact failure 800,800,1 · right 800,*,1 · left *,800,1 · interval 600,800,1.',examples())
+ if(group===2)el.insertAdjacentHTML('afterbegin',note('Inspection example · Exact failures and interval observations with right censoring. A missing lower bound indicates left censoring.'))
  compute=lifeReport
  }else if(page===2){
  el.innerHTML=field(select('design','Test objective',['Demonstration','Estimation','Accelerated life plan'])+number('rel','Target survival %',90)+number('shape','Assumed Weibull shape',2)+mission()+number('duration','Test duration · h',Math.round(life*.8))+number('maxFail','Allowed failures',0)+number('precision','Relative half-width %',15)+number('stress','High stress / use stress',1.8)+number('exponent','Power exponent',2))
@@ -47,6 +106,7 @@ function study(page){
  if(!alt&&i===3){label='Stress level, failures, trials.';data=[1,3,6,12,16,19,20].map((k,j)=>[45+5*j,k,20])}
  $('modelForm').innerHTML=field((alt||!i?model()+number('use',alt?'Use condition':'Predictor value',alt?i<2?40:1:0):'')+(alt||i<3?mission():''))+input(label,data)
  }
+ if(group===7||group===8)$('reg').selectedIndex=group===7?mode+1:3
  build();compute=()=>regression(page===3)
  }else if(page===5){
  el.innerHTML='<p>One row per shipment cohort. Convert first claims and surviving units into censored service records. Forecast incremental claims on the remaining installed base.</p>'+field(model()+number('term','Warranty hours',3600)+number('future','Forecast window · h',600)+number('unitCost','Cost per claim · $',a.fail))+
@@ -61,12 +121,12 @@ function study(page){
  el.innerHTML=field(number('pc','Planned cost · $',a.pm)+number('fc','Failure cost · $',a.fail)+number('loss','Lost margin · $/h',a.loss)+number('now','Current age · h',Math.round(life*.4)))
  compute=maintenance
  }else return methods()
- const key=()=>page+'-'+(idxSafe('reg'))
+ const key=()=>page+'-'+(group===2?'interval-':'')+(idxSafe('reg'))
  function idxSafe(id){return $(id)?idx(id):0}
  function restore(){for(const [id,v] of Object.entries(cached[key()]||{}))if($(id))$(id).value=v}
  el.insertAdjacentHTML('beforeend','<div class="toolbar" id="actions"><button id="analyze" class="primary">Run analysis</button><button id="export">Export results ↓</button><button id="raw">Input CSV ↓</button><button id="paperBtn">Print report</button></div>')
  const run=()=>{
- results=[['Reliability Engineering Lab','Simulation'],['Asset',asset.name],['Case seed',seed],['Analysis',pages[page]]]
+ results=[['Reliability Engineering Lab','Simulation'],['Asset',asset.name],['Case seed',seed],['Analysis',analysisChoice?.title||pages[page]]]
  $('output').innerHTML=''
  try{
  for(const t of el.querySelectorAll('select,input'))results.push([t.parentElement.firstChild.textContent,t.value])
@@ -80,23 +140,33 @@ function study(page){
  el.oninput=e=>{if(e.target.id==='reg')return;remember();$('export').disabled=$('paperBtn').disabled=true;$('output').innerHTML=note('Inputs changed. Run analysis to refresh the results.')}
  $('raw').hidden=!$('data')
  $('raw').onclick=()=>{try{csv('Reliability-input',$('data').value.split('\n').map(l=>l.split(/[,\t]/).map(v=>v.trim())))}catch(e){alert(e.message)}}
- $('analyze').onclick=run;$('export').onclick=()=>csv('Reliability-'+pages[page],results)
+ $('analyze').onclick=run;$('export').onclick=()=>csv('Reliability-'+(analysisChoice?.title||pages[page]),results)
  reportControls(page)
- restore();run()
+ restore()
+ if(group===3&&mode===0)for(const id of ['dist','future','unitCost'])$(id).closest('label').hidden=true
+ if(page===1&&(mode===0||mode===3))for(const id of ['dist','h','ageNow'])$(id).closest('label').hidden=true
+ if(group===0)$('design').selectedIndex=mode
+ if(group===0||group>=6)$(group===0?'design':'reg').disabled=true
+ run()
 }
 function recordTable(h,rows){results.push([],h,...rows);return table(h,rows)}
 function summary(rows){results.push(...rows);return cards(rows)}
 function lifeReport(){
- const data=parseData(3,true),id=idx('dist'),t=num('h',1,1e8),age=num('ageNow',0,1e8)
+ const data=parseData(3,true),id=idx('dist')
  check(data.every(([l,u,n])=>(l===null||l>0)&&(u===null||u>0)&&(l!==null||u!==null)&&(l===null||u===null||u>=l)&&Number.isInteger(n)&&n>0&&n<=1e6),'Use positive hours and counts. Provide at least one bound and order the endpoints.')
  const right=data.every(([l,u])=>l!==null&&(u===null||l===u))
+ const choice=analysisChoice?.index
+ check(analysisChoice?.group!==1||right,'Select arbitrary censoring for left or interval observations.')
+ if(choice===3)return nonparametricReport(data,right)
  const max=Math.max(...data.map(r=>r[1]??r[0]))
  const failures=sum(data.filter(r=>r[1]!==null).map(r=>r[2]))
  check(failures>=3&&new Set(data.map(r=>r[1]??r[0])).size>=3,'Collect at least three failures and three distinct observation times.')
- const fits=Rel.families.map((_,i)=>{try{return Rel.fit(data,i)}catch{return null}})
+ const fits=Rel.families.map((_,i)=>{if(choice>0&&i!==id)return null;try{return Rel.fit(data,i)}catch{return null}})
+ if(choice===0)return identifyLife(data,right,fits)
  const m=fits[id]
  check(m,'No stable fit for this family. Review the bounds or choose a different distribution.')
  const ranked=fits.filter(v=>v&&!v.edge).sort((a,b)=>a.aic-b.aic)
+ const t=num('h',1,1e8),age=num('ageNow',0,1e8)
  const end=Math.max(max,t),prob=m.S(t),cond=Math.exp(m.ls(age+t)-m.ls(age))
  const q=m.q(.1),median=m.q(.5),k=id>=7?id-7:id
  const terms=k<=1?['Scale η','Shape β']:['Location μ','Scale σ']
@@ -110,6 +180,8 @@ function lifeReport(){
  graph('Hazard per 1,000 operating hours',[[Rel.families[id],linesChart(end,x=>1000*Math.exp(m.lh(x))).slice(1)]]),
  graph('Cumulative failure probability',[['P(T ≤ t)',linesChart(end,x=>1-m.S(x))]]),
  graph('Probability plot · standardized quantiles',[['Observed',xy,'dot'],['Fit',xy.map(([x])=>[x,(x-m.mu)/m.b])]],k<4?'ln(hours − threshold)':'Hours'))
+ if(choice===1)return html+graph('Probability density per hour',[[Rel.families[id],linesChart(end,x=>Math.exp(m.lh(x)+m.ls(x))).slice(1)]])
+ if(choice===2)return html+recordTable(['Parameter','Estimate'],[...m.parameters.map((v,i)=>[terms[i],f(v,5)]),['Threshold',f(m.th)],['Log likelihood',f(m.ll)],['AIC',f(m.aic)]])+recordTable(['Percent failed','Life · hours'],[1,5,10,25,50,75,90,95,99].map(p=>[p,f(m.q(p/100))]))
  html+=outTitle('Distribution identification · maximum likelihood')+'<p>Lowest AIC among non-boundary fits · '+(ranked.length?Rel.families[ranked[0].id]:'none')+'. Select the family above to inspect its curves. AIC alone cannot confirm the physical failure mechanism.</p>'+
  recordTable(['Distribution','Log likelihood','AIC','η or μ','β or σ','Threshold h'],fits.map((v,i)=>v?[Rel.families[i]+(v.edge?' *':''),f(v.ll),f(v.aic),...v.parameters.map(a=>f(a,4)),i>=7?f(v.th):'—']:[Rel.families[i],'Unavailable']))+
  '<p class="note">Weibull and exponential use η and β (exponential β = 1). Other models use location and scale, on log time for log families. Shifted models constrain thresholds between zero and the earliest failure upper bound. * Boundary estimate. Probability plots use empirical survival steps.</p>'
@@ -168,7 +240,7 @@ function regression(alt){
  note('Right-censored accelerated failure time model with common log-scale dispersion. Log likelihood '+f(fit.ll)+'. Log location = intercept + slope × transformed predictor. Extrapolation assumes the same failure mechanism across levels. Plot shows up to five levels.')
 }
 function warranty(){
- const term=num('term',1,1e7),future=num('future',1,1e7),cost=num('unitCost',0,1e9),data=[],cohorts=[]
+ const term=num('term',1,1e7),data=[],cohorts=[]
  for(const [n,age,...claims] of parseWarranty()){
  const alive=n-sum(claims),d=age/claims.length
  check(age>0&&age<=term&&alive>=0&&n>0&&[n,...claims].every(v=>Number.isInteger(v)&&v>=0),'Use nonnegative integer counts within shipments and ages within warranty.')
@@ -176,7 +248,9 @@ function warranty(){
  if(alive)data.push([age,null,alive])
  cohorts.push({n,age,alive})
  }
+ if(analysisChoice?.index===0)return summary([['Shipped',sum(cohorts.map(c=>c.n))],['Surviving',sum(cohorts.map(c=>c.alive))],['First claims',sum(cohorts.map(c=>c.n-c.alive))]])+note('A missing upper bound marks a surviving unit. A missing lower bound marks a first-band claim.')+recordTable(['Lower bound','Upper bound','Frequency'],data.map(r=>r.map(v=>v??'*')))
  check(sum(data.filter(v=>v[1]).map(v=>v[2]))>=3,'Insufficient claims.')
+ const future=num('future',1,1e7),cost=num('unitCost',0,1e9)
  const fit=Rel.fit(data,[0,2,3][idx('dist')])
  function predict(c,h){return -Math.expm1(fit.ls(Math.min(term,c.age+h))-fit.ls(c.age))}
  const expected=h=>sum(cohorts.map(c=>c.alive*predict(c,h)))
@@ -200,6 +274,16 @@ function growth(){
  return {T:ends[0][1],ev}
  })
  const event=systems.flatMap(v=>v.ev).sort((a,b)=>a-b),n=event.length,T=Math.max(...systems.map(s=>s.T)),exposure=sum(systems.map(s=>s.T))
+ if(analysisChoice?.index===1){
+ let total=0,curve=[[0,0]]
+ const rows=[...new Set(event)].map(t=>{
+ const d=event.filter(v=>v===t).length,r=systems.filter(v=>v.T>=t).length
+ curve.push([t,total]);total+=d/r;curve.push([t,total])
+ return [t,r,d,f(d/r,4),f(total,4)]
+ })
+ curve.push([T,total])
+ return summary([['Systems',systems.length],['Events',n],['Mean cumulative failures',f(total,3)]])+graph('Nonparametric growth curve',[['Mean cumulative function',curve]])+recordTable(['Hours','At risk','Failures','Increment','Mean cumulative'],rows)
+ }
  check(n>=3,'At least three recurrent events are required.')
  const standardized=systems.flatMap(v=>v.ev.map(t=>t/v.T)).sort((a,b)=>a-b)
  const trend=(avg(standardized)-.5)*Math.sqrt(12*n),mil=-2*sum(standardized.map(Math.log))
@@ -217,6 +301,7 @@ function growth(){
  const d=event.filter(v=>v===t).length,r=systems.filter(v=>v.T>=t).length
  m+=d/r;return [t,r,d,m]
  })
+ if(analysisChoice?.index===0)return summary([['Events',n],['Shape β',f(b,4)],['Scale η · h',f(T/scale**(1/b))],['MTBF · h',f(exposure/n)]])+note('Power-law process with time-terminated observation. Shape below one indicates declining event intensity. Above one indicates increasing intensity.')+split(graph('Parametric growth curve',[['Expected failures',linesChart(T,x=>scale*(x/T)**b)],['Observed mean',pts.map(r=>[r[0],r[3]]),'dot']]),graph('Event intensity per 1,000 h',[['Power law',linesChart(T,x=>1000*b*scale/T*(x/T)**(b-1)).slice(1)]]))+recordTable(['Hours','Predicted cumulative failures','Observed mean'],pts.map(r=>[r[0],f(scale*(r[0]/T)**b),f(r[3])]))
  return summary([['Events',n],['MTBF · h',f(exposure/n)],['Power-law shape',f(b,3)],['Laplace p',f(2*Phi(-Math.abs(trend)),4)]])+
  note('A shape below 1 suggests declining repair intensity. Above 1 suggests deterioration. '+(Math.abs(trend)<1.96?'The Laplace test does not detect a linear time trend at 5%.':'Investigate the time trend before budgeting from constant MTBF.'))+
  split(graph('Mean cumulative failures',[['Nonparametric',pts.flatMap(([t,,,y],i)=>[[t,i?pts[i-1][3]:0],[t,y]])],['Power law',linesChart(T,t=>scale*(t/T)**b)],['Constant rate',linesChart(T,t=>n*t/exposure)]]),
@@ -277,14 +362,14 @@ function reportControls(page){
  box.className='noPrint'
  box.innerHTML='<summary>Report details · complete before export</summary><p>Training draft. Entries apply to this analysis until you switch views. Export to keep a copy. Recheck conclusions after changing inputs.</p><div class="fields">'+names.map(n=>'<label>'+n+'<textarea rows="2"></textarea></label>').join('')+'</div>'
  box.id='reportMeta';$('reportMeta')?.remove();$('form').after(box)
- const data=()=>[['Record','Training draft · '+pages[page]],['Generated UTC',new Date().toISOString()],...Array.from(box.querySelectorAll('textarea'),(t,i)=>[names[i],t.value.trim()||'Not recorded'])]
+ const data=()=>[['Record','Training draft · '+(analysisChoice?.title||pages[page])],['Generated UTC',new Date().toISOString()],...Array.from(box.querySelectorAll('textarea'),(t,i)=>[names[i],t.value.trim()||'Not recorded'])]
  const inputs=()=> $('data')?[[ $('data').closest('details').querySelector('p').textContent ],...$('data').value.split(/\r?\n/).map((l,i)=>[i+1,l])]:[]
- $('export').onclick=()=>csv('Reliability-'+pages[page],[...data(),...results,...inputs()])
+ $('export').onclick=()=>csv('Reliability-'+(analysisChoice?.title||pages[page]),[...data(),...results,...inputs()])
  $('paperBtn').onclick=()=>{
  const paper=document.createElement('div')
  paper.id='paper'
  const raw=inputs()
- paper.innerHTML='<h1>'+esc(pages[page])+'</h1>'+table(['Document control','Entry'],[...data(),...results.slice(0,4)])+'<h2>Analysis settings</h2>'+table(['Parameter','Value'],Array.from($('form').querySelectorAll('input,select'),t=>[t.parentElement.firstChild.textContent,t.selectedOptions?.[0]?.textContent??t.value]))+$('output').innerHTML+(raw.length?'<h2>Input record</h2><p>'+esc(raw[0][0])+'</p>'+table(['Row','Observations'],raw.slice(1)):'')
+ paper.innerHTML='<h1>'+esc(analysisChoice?.title||pages[page])+'</h1>'+table(['Document control','Entry'],[...data(),...results.slice(0,4)])+'<h2>Analysis settings</h2>'+table(['Parameter','Value'],Array.from($('form').querySelectorAll('input,select'),t=>[t.parentElement.firstChild.textContent,t.selectedOptions?.[0]?.textContent??t.value]))+$('output').innerHTML+(raw.length?'<h2>Input record</h2><p>'+esc(raw[0][0])+'</p>'+table(['Row','Observations'],raw.slice(1)):'')
  paper.querySelectorAll('details').forEach(d=>d.open=true)
  document.body.append(paper)
  try{window.print()}finally{paper.remove()}

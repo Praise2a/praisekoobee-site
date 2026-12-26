@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reliability Engineering Lab | Praise Koobee</title>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=pf1">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 </head>
 <body>
@@ -17,9 +17,9 @@
 <div id="controls"></div><div class="row"><strong id="liveTime"></strong><label>Speed <select id="pace"><option value="24">1×</option><option value="60">2.5×</option><option value="120">5×</option></select></label></div><progress id="progress" max="8760" value="0"></progress>
 <div class="row buttons"><button id="run" class="primary">▶ Run mill</button><button id="next">Next event</button><button id="replace">Replace now</button></div>
 <div id="coach" role="status"></div></section></div>
-<div id="stats"></div><section id="history" class="card"></section></div>
+<h2>Reliability metrics</h2><div id="stats"></div><details class="card"><summary>How are MTBF and MTTR calculated?</summary><p id="metricBasis"></p><p>MTBF estimates operating hours per breakdown under the selected maintenance policy. An open breakdown counts immediately. MTTR averages completed corrective repairs only. Planned work, inspections and repairs cut short by year-end are excluded. The simulation uses a fixed repair duration per asset.</p><p>Availability uses operating hours divided by elapsed hours, including all downtime. A dash means there are no qualifying observations yet.</p></details><section id="history" class="card"></section></div>
 <section class="card" id="work" hidden></section>
 <footer>Original training implementation · Synthetic records · <a href="https://praisekoobee.com/lean-games/msa-lab/">MSA</a> · <a href="https://praisekoobee.com/lean-games/spc-lab/">SPC</a> · <a href="https://praisekoobee.com/lean-games/doe-lab/">DOE</a></footer>
 </main>
-<script src="engine.js"></script><script src="ui.js"></script><script src="study.js"></script><script src="records.js"></script><script src="lab.js"></script>
+<script src="engine.js"></script><script src="ui.js"></script><script src="study.js?v=pf2"></script><script src="records.js?v=pf1"></script><script src="lab.js?v=pf2"></script>
 <script type="module" src="floor.js"></script></body></html>
