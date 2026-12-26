@@ -54,6 +54,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const supply=row.opening+row.received+row.expedited
  let strip=Math.min(row.slitLimit,supply)
  row.openYard=inventory(t)
+ row.contracts=(t.contracts||[]).filter(c=>c.day===d)
+ for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
  row.labDecisions=(t.reviews||[]).filter(v=>v.day===d)
  row.inspectionHold=!!t.inspectionHold
  if(row.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
@@ -122,7 +124,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
  for(const order of ready.slice(0,row.slots)){
-  order.ship=d;row.sales+=order.qty*pipe[order.sku].price
+  order.ship=d;row.sales+=order.qty*(order.price??pipe[order.sku].price)
   row.shipped+=order.qty
   row.events.push('#'+order.id+' dispatched')
  }

@@ -1,3 +1,4 @@
+import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
 import {closeDay,reviewPeriod} from './period.js'
 import {names,roles,newMill,board,review,promote,certificate} from './career.js'
@@ -20,7 +21,7 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career','Year plan']
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career','Year plan','Orders']
 const defaults=()=>({span:1,drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
@@ -147,7 +148,7 @@ function manager(a){
  const final=s.day>30
  const passed=a.cash>0&&a.delivery>=.95&&a.pm<=100000&&a.oee>=.8&&s.orders.every(o=>o.ship)
  const lost=[['Safety drills',s.log.reduce((v,r)=>v+(r.safety||0),0)],['Preventive service',a.service],['Breakdowns',a.repair],['Size changes',a.setup],['Material delays',s.log.reduce((v,r)=>v+(r.blocked?r.idle:0),0)],['No orders / idle',s.log.reduce((v,r)=>v+(r.blocked?0:r.idle),0)],['Speed and rejects',a.run-s.log.reduce((v,r)=>v+r.earned,0)]].sort((x,y)=>y[1]-x[1])
- return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / 18')+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
+ return '<h2>'+(final?(passed?'Campaign won':'Campaign complete · targets missed'):'Plant manager scorecard')+'</h2>'+line('Orders shipped',s.orders.filter(o=>o.ship).length+' / '+s.orders.length)+line('Delivery · target ≥ 95%',pct(a.delivery))+line('OEE · target ≥ 80%',pct(a.oee))+line('Maintenance · limit $100,000',money(a.pm))+line('Safety responses to review',s.strikes)+line('Customer receipts',money(s.log.reduce((n,r)=>n+r.receipts,0)))+line('Total outflow',money(s.log.reduce((n,r)=>n+r.cost,0)))+line('Net cash · target above $0',money(a.cash))+
  financial()+(final?record(s)+report(s):'')+'<h3>Production hours lost</h3>'+lost.map(([name,h])=>line(name,num(h)+' h')+bar(a.h?100*h/a.h:0)).join('')+
  (a.h?'<p class="note">Largest loss · '+lost[0][0]+'. '+({'Safety drills':'Reserve drill time and review corrective actions before planning additional work.','Material delays':'Check coil coverage and slitting capacity before booking overtime.','Size changes':'Group compatible orders when due dates allow.','Preventive service':'Compare service hours with the failures avoided.','Breakdowns':'Inspect the highest wear asset and stock a kit.','No orders / idle':'Reduce overtime when demand is covered.','Speed and rejects':'Review welder wear and the cost of extra process checks.'})[lost[0][0]]+'</p>':'<p>Complete a shift to see the largest loss.</p>')
 }
@@ -164,17 +165,18 @@ function trend(){
 }
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
- if(end&&tab!==7&&tab!==9&&tab!==10)tab=5
+ if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11)tab=5
  promote(profile,review(plants()))
  $('portfolio').textContent='Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10,i===tab?'active':'')).join('')
+ $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10&&i!==11,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site])][tab]()
- $('meeting').innerHTML=end?'':briefing(r,last)
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site]),()=>inbox(s,site,plan)][tab]()
+ const offer=request(s,site)
+ $('meeting').innerHTML=end?'':briefing(r,last)+(offer?'<div class="note">Rush request · '+offer.customer+' · '+offer.qty+' t due day '+offer.due+' '+btn('tab11','Review offer →')+'</div>':'')
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
  pick('pace','Mill speed',[[0,'88% · Low wear'],[1,'96% · Balanced'],[2,'100% · Maximum']])+pick('extra','Staffed time',[[0,'12 h · Standard'],[2,'14 h · +$1,700'],[4,'16 h · +$3,400']])+
@@ -204,6 +206,11 @@ document.addEventListener('click',e=>{
  if(action.startsWith('tab')){
   tab=Number(action.slice(3))
   if(e.target.closest('#meeting,#portfolio'))$('nav').scrollIntoView({block:'start'})
+ }
+ if(action.startsWith('offer')){
+  const offer=request(s,site),choice=action.slice(5)
+  if(!offer||!confirm((choice==='decline'?'Decline':'Accept')+' #'+offer.id+' for '+offer.customer+'? This decision is final for this campaign.'))return
+  decide(s,site,choice)
  }
  if(action==='switchMill'){
   const current={s,plan,alerts}
@@ -489,8 +496,8 @@ $('speed').onchange=()=>{
 }
 display()
 const view=new URLSearchParams(location.search).get('view')
-if(!live&&['career','year'].includes(view)){
- tab=view==='year'?10:9
+if(!live&&['career','year','orders'].includes(view)){
+ tab=view==='orders'?11:view==='year'?10:9
  render()
  requestAnimationFrame(()=>$('nav').scrollIntoView({block:'start'}))
 }

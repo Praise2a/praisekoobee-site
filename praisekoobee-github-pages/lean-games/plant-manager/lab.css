@@ -74,3 +74,7 @@
 .annualbars i{display:block;height:8px;background:#235e9d}
 .annualbars i+i{margin-top:2px;background:#00786c}
 @media(max-width:500px){.annualbars>div{grid-template-columns:54px 1fr 56px;gap:4px;font-size:10px}}
+.offer{padding:18px;background:#12384c;color:white;border-left:6px solid #efb550;border-radius:6px}
+.offer small,.offer h2{color:#8ff4d9}
+.offer strong{font-size:20px}
+.offer p:last-child{margin-bottom:0}
