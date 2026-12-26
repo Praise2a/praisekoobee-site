@@ -408,3 +408,6 @@ main table.ss-sess tbody th[scope=row]{text-align:left;color:#111;font-weight:40
 main table.ss-sess thead th[scope="col"]:first-child{text-align:left}
 main table.ss-sess td:last-child,main table.ss-sess th:last-child{padding-right:14px}
 main table.ss-sess tbody tr:last-child th,main table.ss-sess tbody tr:last-child td{padding-bottom:10px}
+.ss-sesswrap{overflow-x:auto;max-width:100%;margin:18px 0}.ss-sesswrap table.ss-sess{margin:0}
+main table.ss-sess td.l{text-align:left;white-space:normal;min-width:12em}
+.ss-sess-note{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.84rem;line-height:1.55;color:var(--t2);margin:14px 0 4px}
