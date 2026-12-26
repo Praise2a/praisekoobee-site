@@ -307,9 +307,9 @@
         for (var i = 0; i <= 160; i++) { var v = -4 + i * 8 / 160, d = Math.exp(-Math.pow((v - mu) / sd, 2) / 2) / (sd * 2.5066282746), y = H0 - 24 - Math.min(d / ymax, 1) * (H0 - 44); pts.push([x(v), y]); }
         var path = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'); var base = H0 - 24;
         function area(a, b) { var q = pts.filter(function (p, i) { var v = -4 + i * 8 / 160; return v >= a && v <= b; }); if (q.length < 2) return ''; return 'M' + q[0][0] + ' ' + base + 'L' + q.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + 'L' + q[q.length - 1][0] + ' ' + base + 'Z'; }
-        svg.innerHTML = '<rect x="' + x(L) + '" y="8" width="' + (x(U) - x(L)) + '" height="' + (base - 8) + '" fill="rgba(127,192,143,.12)"/><path d="' + area(-4, L) + '" fill="rgba(224,132,107,.55)"/><path d="' + area(U, 4) + '" fill="rgba(224,132,107,.55)"/><path d="' + path + '" fill="none" stroke="#EFEBE4" stroke-width="2"/>' +
-          '<line x1="' + x(L) + '" x2="' + x(L) + '" y1="8" y2="' + base + '" stroke="#7fc08f" stroke-dasharray="4 3"/><line x1="' + x(U) + '" x2="' + x(U) + '" y1="8" y2="' + base + '" stroke="#7fc08f" stroke-dasharray="4 3"/><line x1="20" x2="' + (W0 - 20) + '" y1="' + base + '" y2="' + base + '" stroke="#8A9AA0"/>' +
-          '<text x="' + x(L) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">998</text><text x="' + x(0) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">1000</text><text x="' + x(U) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">1002</text>';
+        svg.innerHTML = '<rect x="' + x(L) + '" y="8" width="' + (x(U) - x(L)) + '" height="' + (base - 8) + '" fill="#E3F2E6"/><path d="' + area(-4, L) + '" fill="#F2A7AB"/><path d="' + area(U, 4) + '" fill="#F2A7AB"/><path d="' + path + '" fill="none" stroke="#1F63C6" stroke-width="2"/>' +
+          '<line x1="' + x(L) + '" x2="' + x(L) + '" y1="8" y2="' + base + '" stroke="#2E9D3A" stroke-width="1.4"/><line x1="' + x(U) + '" x2="' + x(U) + '" y1="8" y2="' + base + '" stroke="#2E9D3A" stroke-width="1.4"/><line x1="20" x2="' + (W0 - 20) + '" y1="' + base + '" y2="' + base + '" stroke="#8C8C8C"/>' +
+          '<text x="' + x(L) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#222" font-size="12">998</text><text x="' + x(0) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#222" font-size="12">1000</text><text x="' + x(U) + '" y="' + (H0 - 6) + '" text-anchor="middle" fill="#222" font-size="12">1002</text>';
         svg.setAttribute('aria-label', 'Spread of tube lengths with average ' + (1000 + mu).toFixed(1) + ' mm and standard deviation ' + sd.toFixed(2) + ' mm. ' + (100 * tot).toFixed(1) + ' percent fall outside the tolerance.');
         st.f.v_mean = m.value; st.f.v_sd = s.value; save();
       }
@@ -321,17 +321,17 @@
     function wInteraction(w) {
       var data = JSON.parse(w.getAttribute('data-cells')), raw = $('#i-raw'), svg = $('#i-svg');
       function draw() {
-        var W0 = 420, H0 = 260, x = { day: 120, night: 320 }, y = function (v) { return H0 - 40 - (v - 5) / 12 * (H0 - 70); }, s = '', col = { manual: '#E0C786', auto: '#7FC0D6' };
-        for (var t = 6; t <= 16; t += 2) s += '<line x1="60" x2="380" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#2E2A27"/><text x="50" y="' + (y(t) + 4) + '" text-anchor="end" fill="#9A938B" font-size="11">' + t + '</text>';
+        var W0 = 420, H0 = 260, x = { day: 120, night: 320 }, y = function (v) { return H0 - 40 - (v - 5) / 12 * (H0 - 70); }, s = '', col = { manual: '#1F63C6', auto: '#D4202A' };
+        for (var t = 6; t <= 16; t += 2) s += '<line x1="60" x2="380" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#E6E6E6"/><text x="50" y="' + (y(t) + 4) + '" text-anchor="end" fill="#555" font-size="11">' + t + '</text>';
         ['manual', 'auto'].forEach(function (a) {
           s += '<path d="M' + x.day + ' ' + y(data.mean[a + '-day']) + 'L' + x.night + ' ' + y(data.mean[a + '-night']) + '" stroke="' + col[a] + '" stroke-width="2.5" fill="none"' + (a === 'auto' ? ' stroke-dasharray="7 4"' : '') + '/>';
           ['day', 'night'].forEach(function (b, j) {
             if (raw.checked) data.raw[a + '-' + b].forEach(function (v, i) { s += '<circle cx="' + (x[b] + (i - 2.5) * 6 + (a === 'auto' ? 3 : -3)) + '" cy="' + y(v) + '" r="3" fill="' + col[a] + '" fill-opacity=".55"/>'; });
-            s += '<circle cx="' + x[b] + '" cy="' + y(data.mean[a + '-' + b]) + '" r="5.5" fill="' + col[a] + '" stroke="#131110" stroke-width="1.5"/>';
+            s += '<circle cx="' + x[b] + '" cy="' + y(data.mean[a + '-' + b]) + '" r="5.5" fill="' + col[a] + '" stroke="#fff" stroke-width="1.5"/>';
           });
         });
-        s += '<text x="' + x.day + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">Day shift</text><text x="' + x.night + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#C9C5BE" font-size="12">Night shift</text><text x="14" y="' + (H0 / 2) + '" transform="rotate(-90 14 ' + (H0 / 2) + ')" text-anchor="middle" fill="#C9C5BE" font-size="11">Record preparation time (min)</text>' +
-          '<text x="140" y="' + (y(data.mean['manual-day']) - 10) + '" fill="' + col.manual + '" font-size="12">Manual</text><text x="140" y="' + (y(data.mean['auto-day']) + 20) + '" fill="' + col.auto + '" font-size="12">Automated</text>';
+        s += '<text x="' + x.day + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#222" font-size="12">Day shift</text><text x="' + x.night + '" y="' + (H0 - 18) + '" text-anchor="middle" fill="#222" font-size="12">Night shift</text><text x="14" y="' + (H0 / 2) + '" transform="rotate(-90 14 ' + (H0 / 2) + ')" text-anchor="middle" fill="#222" font-size="11">Record preparation time (min)</text>' +
+          '<text x="' + (x.day - 8) + '" y="' + (y(data.mean['manual-day']) - 12) + '" text-anchor="end" fill="' + col.manual + '" font-size="12">Manual</text><text x="' + (x.day + 10) + '" y="' + (y(data.mean['auto-day']) + 20) + '" fill="' + col.auto + '" font-size="12">Automated</text>';
         svg.innerHTML = s; svg.setAttribute('aria-label', 'Interaction plot of mean record preparation time. Manual entry: ' + data.mean['manual-day'] + ' minutes on days, ' + data.mean['manual-night'] + ' at night. Automated entry: ' + data.mean['auto-day'] + ' on days, ' + data.mean['auto-night'] + ' at night. The lines are not parallel.' + (raw.checked ? ' Individual runs are also shown.' : ''));
         st.f.i_raw = raw.checked; save();
       }
