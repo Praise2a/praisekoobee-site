@@ -72,3 +72,8 @@ article svg{width:100%;display:block;font:14px Arial;background:#fff}article svg
 #monthDays button[aria-current]{box-shadow:inset 0 0 0 2px #078775}
 #monthDays button[aria-pressed=true]{background:#00695f;color:white}
 #datePicker .row button{padding:5px 14px}
+#report,#mixedReport,#scores{container-type:inline-size}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric span{white-space:nowrap}
+@container(max-width:855px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:420px){.metrics{grid-template-columns:1fr}}

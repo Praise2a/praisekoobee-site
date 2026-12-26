@@ -115,7 +115,7 @@ function mixed(){
  detail.push(['Combined','—',tph,run,potential,mass(6),mass(8),run-sum(9),sum(9)-good])
  const printable=rows=>rows.map(row=>row.map(x=>typeof x==='number'?fmt(x,2):x))
  mixExport=[['Mixed orders','Numerator h','Base h','Result %'],...kpis.map(([k,n,d])=>[k,n,d,100*n/d]),[],stageCols,...stageRows,[],detailHead,...detail]
- root.innerHTML='<h3>Combined product mix</h3><div class="metrics">'+kpis.map(([k,n,d],i)=>'<div class="metric" style="--tone:'+colors[[2,0,1,3][i]]+'"><b>'+k+'</b><strong>'+pct(n/d*100)+'</strong><span>'+fmt(n,2)+' h ÷ '+fmt(d,2)+' h</span></div>').join('')+'</div>'+
+ root.innerHTML='<h3>Combined product mix</h3><div class="metrics">'+kpis.map(([k,n,d],i)=>'<div class="metric" style="--tone:'+colors[[2,0,1,3][i]]+'"><b>'+k+'</b><strong>'+pct(n/d*100)+'</strong><span>'+fmt(n,2)+'&nbsp;h ÷ '+fmt(d,2)+'&nbsp;h</span></div>').join('')+'</div>'+
  '<p class="take">Each order earns good tubes ÷ its own ideal tubes per hour. Together the four orders earn <b>'+fmt(good,2)+' productive hours</b> and produce <b>'+fmt(mass(8),2)+' prime t</b>.</p>'+
  stageCharts(stageRows.map(r=>[r[0],r[4],r[5]]))+table(stageCols,printable(stageRows))+
  '<p>Capacity through operating time uses the run-hour weighted ideal rate of '+fmt(tph,4)+' t/h. Remaining tons then use gross and good tube counts × each order’s weight. Equivalent tons use the blended rate at every stage for comparison.</p>'+
@@ -209,7 +209,7 @@ function render(){
  const explain=phase!=='Preview'?'Baseline uses the same dates. '+fmt(m.count,0)+' made · '+fmt(m.totals[5],0)+' rejected · '+fmt(m.good,0)+' good · '+(weight.validity.valid?fmt(m.good*weight.valueAsNumber/1000,2)+' prime t':'Enter a valid weight'):m.input.every((v,i)=>v===b.input[i])?'Baseline saved. Change one setting to compare its effect on good output and all three measures.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
  'Compared with '+fmt(b.good,0)+' baseline good tubes, this plan produces '+fmt(Math.abs(diff),0)+(diff<0?' fewer.':diff>0?' more.':' additional tubes.')
  $('report').innerHTML='<p><b>'+fmt(m.good,0)+' good tubes</b> ÷ '+fmt(m.ideal,0)+' tubes/h = <b>'+fmt(m.fpt,2)+' fully productive hours</b></p><div class="metrics">'+metrics.map((key,i)=>
- '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+fmt(denom[i])+' h</span><div class="track"><i style="width:'+m[key]+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
+ '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+fmt(denom[i])+'&nbsp;h</span><div class="track"><i style="width:'+m[key]+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
  table(['OEE factors','Baseline','Current'],['Availability','Performance','Quality'].map((v,i)=>[v,pct(b['APQ'[i]]),pct(m['APQ'[i]])]))+
  '<p>Availability × performance × quality gives OEE when the factors are defined. A dash indicates a zero denominator. Changes are in percentage points (pp).</p>'
  $('waterfall').innerHTML=waterfall(m)
