@@ -213,10 +213,10 @@
         var lo = s[0], hi = s[n - 1], span = (hi - lo) || 1, x0 = 30, x1 = 530;
         function X(x) { return x0 + (x - lo) / span * (x1 - x0); }
         function el(nm, a, tx) { var e = document.createElementNS(NS, nm); for (var k in a) e.setAttribute(k, a[k]); if (tx != null) e.textContent = tx; svg.appendChild(e); return e; }
-        el('line', { x1: x0, y1: 70, x2: x1, y2: 70, stroke: '#B9B0A0' });
-        var stack = {}; s.forEach(function (x) { var key = Math.round(X(x) / 8); stack[key] = (stack[key] || 0) + 1; el('circle', { cx: X(x), cy: 64 - 9 * (stack[key] - 1), r: 4, fill: '#C9A66B' }); });
-        el('line', { x1: X(mean), y1: 20, x2: X(mean), y2: 76, stroke: '#EDE6D8', 'stroke-dasharray': '4 3' }); el('text', { x: X(mean), y: 14, 'text-anchor': 'middle', 'font-size': 12, fill: '#EDE6D8' }, 'mean ' + f(mean));
-        el('text', { x: x0, y: 94, 'font-size': 12, fill: '#B9B0A0' }, f(lo)); el('text', { x: x1, y: 94, 'text-anchor': 'end', 'font-size': 12, fill: '#B9B0A0' }, f(hi));
+        el('line', { x1: x0, y1: 70, x2: x1, y2: 70, stroke: '#555555' });
+        var stack = {}; s.forEach(function (x) { var key = Math.round(X(x) / 8); stack[key] = (stack[key] || 0) + 1; el('circle', { cx: X(x), cy: 64 - 9 * (stack[key] - 1), r: 4, fill: '#1F63C6' }); });
+        el('line', { x1: X(mean), y1: 20, x2: X(mean), y2: 76, stroke: '#222222', 'stroke-dasharray': '4 3' }); el('text', { x: X(mean), y: 14, 'text-anchor': 'middle', 'font-size': 12, fill: '#222222' }, 'mean ' + f(mean));
+        el('text', { x: x0, y: 94, 'font-size': 12, fill: '#555555' }, f(lo)); el('text', { x: x1, y: 94, 'text-anchor': 'end', 'font-size': 12, fill: '#555555' }, f(hi));
         st.textContent = 'Mean ' + f(mean) + ', median ' + f(med) + '. ' + (Math.abs(mean - med) > 0.1 * sd ? 'The mean and median differ: look for an unusual value or two groups.' : 'The mean and median are close.');
       }
       go();
@@ -238,9 +238,9 @@
         var a = Math.min(lo, m - 4 * s), b = Math.max(hi, m + 4 * s), X = function (x) { return 20 + (x - a) / (b - a) * 520; }, pts = [];
         for (var i = 0; i <= 100; i++) { var x = a + (b - a) * i / 100, y = Math.exp(-0.5 * Math.pow((x - m) / s, 2)); pts.push(X(x).toFixed(1) + ',' + (110 - 90 * y).toFixed(1)); }
         function el(n, at, t) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (t != null) e.textContent = t; svg.appendChild(e); }
-        el('line', { x1: 20, y1: 110, x2: 540, y2: 110, stroke: '#B9B0A0' }); el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#C9A66B', 'stroke-width': 2.5 });
-        [[lo, 'LSL ' + lo], [hi, 'USL ' + hi]].forEach(function (L) { el('line', { x1: X(L[0]), y1: 15, x2: X(L[0]), y2: 110, stroke: '#EDE6D8', 'stroke-dasharray': '5 4' }); el('text', { x: X(L[0]), y: 128, 'text-anchor': X(L[0]) < 70 ? 'start' : (X(L[0]) > 490 ? 'end' : 'middle'), 'font-size': 12, fill: '#EDE6D8' }, L[1]); });
-        el('text', { x: X(m), y: 142, 'text-anchor': 'middle', 'font-size': 12, fill: '#B9B0A0' }, 'mean ' + m);
+        el('line', { x1: 20, y1: 110, x2: 540, y2: 110, stroke: '#555555' }); el('polyline', { points: pts.join(' '), fill: 'none', stroke: '#1F63C6', 'stroke-width': 2.5 });
+        [[lo, 'LSL ' + lo], [hi, 'USL ' + hi]].forEach(function (L) { el('line', { x1: X(L[0]), y1: 15, x2: X(L[0]), y2: 110, stroke: '#222222', 'stroke-dasharray': '5 4' }); el('text', { x: X(L[0]), y: 128, 'text-anchor': X(L[0]) < 70 ? 'start' : (X(L[0]) > 490 ? 'end' : 'middle'), 'font-size': 12, fill: '#222222' }, L[1]); });
+        el('text', { x: X(m), y: 142, 'text-anchor': 'middle', 'font-size': 12, fill: '#555555' }, 'mean ' + m);
         st.textContent = cpk >= 1.33 ? 'Cpk of ' + cpk.toFixed(2) + ' meets the usual 1.33 minimum.' : 'Cpk of ' + cpk.toFixed(2) + ' is below 1.33. ' + (cp - cpk > 0.15 ? 'Cp is higher: centring would help.' : 'The spread is the main issue.');
       }
       go();
@@ -267,12 +267,12 @@
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         if (!tot) { out.textContent = 'Enter at least one count above zero.'; return; }
         var x0 = 56, x1 = 520, y0 = 20, y1 = 210, bw = (x1 - x0) / data.length, mx = Math.max.apply(null, data.map(function (d) { return d.v; })), run = 0, pts = [], hit = null;
-        var ink = '#EDE6D8', muted = '#B9B0A0';
+        var ink = '#222222', muted = '#555555';
         el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: muted }); el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: muted });
         data.forEach(function (d, i) {
           var h = (y1 - y0) * d.v / mx, bx = x0 + i * bw + bw * 0.15;
-          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: '#C9A66B' });
-          el('text', { x: bx + bw * 0.35, y: (h >= 22 ? y1 - h + 16 : y1 - h - 5), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: (h >= 22 ? '#111111' : ink) }, d.v);
+          el('rect', { x: bx, y: y1 - h, width: bw * 0.7, height: h, fill: '#1F63C6' });
+          el('text', { x: bx + bw * 0.35, y: (h >= 22 ? y1 - h + 16 : y1 - h - 5), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: (h >= 22 ? '#FFFFFF' : ink) }, d.v);
           (function (t, width) { var words = t.split(' '), lines = [], cur = ''; words.forEach(function (wd) { if (cur && (cur + ' ' + wd).length > width) { lines.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; }); lines.push(cur); lines.slice(0, 3).forEach(function (ln, k) { el('text', { x: bx + bw * 0.35, y: y1 + 17 + 13 * k, 'text-anchor': 'middle', 'font-size': 11.5, fill: ink }, ln); }); })(d.c, Math.max(8, Math.floor(bw / 6.4)));
           run += d.v; var pc = 100 * run / tot; pts.push((bx + bw * 0.35) + ',' + (y1 - (y1 - y0) * pc / 100)); if (hit === null && pc >= 80) hit = i + 1;
         });

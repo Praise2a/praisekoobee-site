@@ -66,18 +66,18 @@ html:not([data-theme="light"]) .ss-mark.black{box-shadow:0 0 0 1px var(--t4)}
 .ss-callout{border:1px solid var(--line);background:var(--panel);padding:16px 18px;margin:16px 0}
 .ss-callout>:last-child{margin-bottom:0}
 .ss-sim{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
-.ss-fig,:root[data-theme="light"] .ss-fig{background:#1B1917;border:1px solid #2E2A27;padding:14px;margin:14px 0;max-width:640px;color:#EDE6D8}
-.ss-fig figcaption,:root[data-theme="light"] .ss-fig figcaption{color:#D8D3CB;font-size:.88rem;margin-top:8px}
-.ss-fig figcaption b,:root[data-theme="light"] .ss-fig figcaption b{color:#F3EEE4}
-.ss-fig svg text:not([fill="#111111"]){paint-order:stroke;stroke:#1B1917;stroke-width:2px;stroke-linejoin:round}
-.ss-fig table,:root[data-theme="light"] .ss-fig table{color:#EDE6D8;background:transparent}
-.ss-fig table th,.ss-fig table td,:root[data-theme="light"] .ss-fig table th,:root[data-theme="light"] .ss-fig table td{color:#EDE6D8;background:transparent;border-color:#5A5348}
-.ss-fig table thead th,:root[data-theme="light"] .ss-fig table thead th{color:#C9A66B}
+.ss-fig,:root[data-theme="light"] .ss-fig{background:#fff;border:1px solid #C9C5BC;padding:14px;margin:14px 0;max-width:640px;color:#222}
+.ss-fig figcaption,:root[data-theme="light"] .ss-fig figcaption{color:#3A3732;font-size:.88rem;margin-top:8px}
+.ss-fig figcaption b,:root[data-theme="light"] .ss-fig figcaption b{color:#111}
+.ss-fig svg text:not([fill="#111111"]):not([fill="#FFFFFF"]){paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}
+.ss-fig table,:root[data-theme="light"] .ss-fig table{color:#222;background:transparent}
+.ss-fig table th,.ss-fig table td,:root[data-theme="light"] .ss-fig table th,:root[data-theme="light"] .ss-fig table td{color:#222;background:transparent;border-color:#C9C5BC}
+.ss-fig table thead th,:root[data-theme="light"] .ss-fig table thead th{color:#111}
 .ss-svg{width:100%;height:auto;display:block}
-.ss-svg .m-box{fill:#26221f;stroke:#8A9AA0;stroke-width:1.2}.ss-svg .m-flag{fill:#3a1f1c;stroke:#E0846B;stroke-width:2;stroke-dasharray:5 3}
-.ss-svg .m-dia{fill:#2b261c;stroke:#C9A961;stroke-width:1.4}.ss-svg .m-t{fill:#EFEBE4;font:13px "IBM Plex Sans",Arial,sans-serif}.ss-svg .m-dim{fill:#9A938B}
-.ss-svg .m-a{stroke:#C9C5BE;stroke-width:1.5;fill:none}.ss-svg .m-y{fill:#E0C786;font:12px "IBM Plex Sans",Arial,sans-serif}
-.ss-svg .m-t{paint-order:stroke}
+.ss-svg .m-box{fill:#EAF1FB;stroke:#2A5FA8;stroke-width:1.2}.ss-svg .m-flag{fill:#FDECEC;stroke:#D4202A;stroke-width:2;stroke-dasharray:5 3}
+.ss-svg .m-dia{fill:#FFF3D6;stroke:#B07300;stroke-width:1.4}.ss-svg .m-t{fill:#222;font:13px "IBM Plex Sans",Arial,sans-serif}.ss-svg .m-dim{fill:#666}
+.ss-svg .m-a{stroke:#555;stroke-width:1.5;fill:none}.ss-svg .m-y{fill:#8A5A00;font:12px "IBM Plex Sans",Arial,sans-serif}
+.ss-svg .m-t{paint-order:stroke;stroke:#fff;stroke-width:2px}
 .ss-log{font-size:.86rem}.ss-log td:first-child{white-space:nowrap}
 .ss-log tr.hit td{background:rgba(224,132,107,.12)}
 .ss-form fieldset{border:1px solid var(--line);margin:0 0 22px;padding:16px 18px}
@@ -341,7 +341,7 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 .ss-man,.ss-wb,.ss-prose{overflow-x:auto}
 
 /* Figures scroll sideways inside their own panel when the screen is narrower than the figure needs */
-.ss-fig{overflow-x:auto}.ss-fig-hint{font-size:.78rem;letter-spacing:.04em;color:#C9A66B;margin:0 0 8px}
+.ss-fig{overflow-x:auto}.ss-fig-hint{font-size:.78rem;letter-spacing:.04em;color:#8A5A00;margin:0 0 8px}
 
 /* Numbered decision rules: a narrow number column, the whole sentence in the second */
 .ss-deftab.ss-rules th[scope=row]{width:3rem;min-width:0}
