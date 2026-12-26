@@ -1,0 +1,544 @@
+import {pipe,initial,next,events,drawEvent,jobs,machines} from './engine.js'
+import {renew} from './annual.js'
+import {panel} from './safety.js'
+
+const date=(game,index=game.index)=>new Date(Date.parse(game.start+'-01T00:00Z')+Math.floor(index/2)*86400000)
+const stamp=(g,i)=>date(g,i).toISOString().slice(0,10)
+const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+export function season(start){
+ const g={start,index:0,mill:initial(),rows:[],speed:3600,span:'shift',pace:1,quality:true}
+ const end=date(g)
+ end.setUTCFullYear(end.getUTCFullYear()+1)
+ g.limit=(end-date(g))/43200000
+ return g
+}
+export function boundary(g){
+ const d=date(g),i=g.index
+ const month=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)
+ return Math.min(g.limit,({shift:i+1,day:i-i%2+2,week:i-i%2+14,month:(month-date(g,0))/43200000,year:g.limit})[g.span])
+}
+export function prepare(g,random=Math.random){
+ const s={...g.mill,tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({
+  created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null
+ }))},wear=Math.max(...s.wear)
+ const plan={extra:0,quality:g.quality,pace:g.pace,project:(g.project||0)-1,tech:0,slots:2,delivery:s.stock<250?240:0,drill:-1,buy:s.kits<2,service:wear>=70?s.wear.indexOf(wear):-1}
+ const after=next(s,plan,true)
+ if(g.failureRoll==null)g.failureRoll=random()
+ return g.failureRoll<after.log[0].risk?next(s,plan,true,true):after
+}
+export function closeShift(g,after,random=Math.random){
+ const r=after.log.pop()
+ delete after.tasks
+ // All lots share a pace. Gross / (pace × run hours) weights ideal rates by time.
+ const mixTPH=r.run>0?r.gross/(r.run*r.pace):pipe[after.last].rate
+ const products={}
+ for(const [id,p] of pipe.entries()){
+  const lots=r.lots.filter(l=>after.orders.find(o=>o.id===l.id).sku===id)
+  const hours=lots.reduce((sum,l)=>sum+l.hours,0)
+  products[p.name+' run h']=hours
+  products[p.name+' gross t']=hours*p.rate*r.pace
+  products[p.name+' prime t']=lots.reduce((sum,l)=>sum+l.good,0)
+ }
+ g.rows.push({...products,mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:12*mixTPH,date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
+  ...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]]))})
+ g.index++;g.project=0
+ if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
+ if(g.index<g.limit)drawEvent(after,random())
+ g.mill=after
+ for(const k of ['failureRoll','stage','retry','choice','ack','elapsed'])delete g[k]
+}
+const duties=['Recover missed tonnage','Inspect equipment wear','Review seam rejects','Verify corrective actions','Confirm loading slots','Review cash variance','Arrange relief crew']
+const leads=['Luis · Production','Alex · Maintenance','Sam · Quality','Ada · Safety','Priya · Logistics','Maya · Finance','Jo · HR']
+const shiftName=(g,i)=>stamp(g,i)+(i%2?' night':' day')
+function handoff(g,r,locked){
+ const tasks=g.actions||[],open=tasks.filter(t=>t.closed==null)
+ const last=g.rows.at(-1)
+ const reports=r?[
+  last?last.tons.toFixed(1)+' prime t last shift':r.good.toFixed(1)+' prime t forecast',
+  machines[r.critical]+' · '+Math.round(r.risk*100)+'% failure risk',
+  (100*r.defect).toFixed(2)+'% rejects forecast',
+  r.safety?r.safety+' h safety drill':'No drill scheduled',
+  r.waiting+' orders waiting after dispatch',
+  money(r.net)+' forecast cash flow',
+  r.incident===4?(g.mill.eventResponse?'Relief crew booked':'Slitter crew absent'):'Regular crew scheduled'
+ ]:[]
+ const options=items=>items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')
+ const due=open.filter(t=>t.due<=g.index).length
+ const spent=g.rows.reduce((a,b)=>a+(b.actionSpend||0)+(b.escalationCost||0),0)
+ return '<details class="fyBrief" '+(!locked||due?'open':'')+'><summary>Shift handover · '+open.length+' open · '+due+' due or overdue · '+money(spent)+' spent</summary>'+
+ (r?'<div class="roundtable">'+reports.map((text,i)=>'<div><b>'+leads[i]+'</b><p>'+text+'</p></div>').join('')+'</div>':'')+
+ (r&&!locked?'<div class="row"><label>Action <select id="duty">'+options(duties)+'</select></label><label>Owner <select id="owner">'+options(leads)+'</select></label>'+
+ '<label>Due date <input required id="dueDate" type="date" min="'+stamp(g)+'" value="'+stamp(g,Math.min(g.index+1,g.limit-1))+'" max="'+stamp(g,g.limit-1)+'"></label>'+
+ '<label>Shift <select id="dueShift"><option value="0">Day</option><option value="1" '+(!(g.index%2)||g.index===g.limit-1?'selected':'')+'>Night</option></select></label>'+
+ '<label>Budget ($) <input required type="number" min="0" step="1" value="0" id="fyBudget"></label><button id="assignFY">Assign</button></div>'+
+ '<p>Complete before starting a shift to charge its budget. Each overdue action costs $250 per shift until closed. Actions do not release safety holds or perform repairs.</p>':'')+
+ tasks.map((t,i)=>t.closed!=null?'':'<p class="'+(t.due<g.index?'alert':'note')+'">'+duties[t.duty]+' · '+leads[t.owner]+' · '+money(t.budget)+' · '+(t.due<g.index?'Overdue':'Due')+' '+shiftName(g,t.due)+(locked?'':' <button data-finish="'+i+'">Complete</button>')+'</p>').join('')+
+ (tasks.length>open.length?'<details><summary>Completed actions</summary>'+tasks.filter(t=>t.closed!=null).reverse().map(t=>'<p>'+shiftName(g,t.closed)+' · '+duties[t.duty]+' · '+leads[t.owner]+' · '+money(t.budget)+'</p>').join('')+'</details>':'')+'</details>'
+}
+export function playYear(site,name){
+ const key='erw.fiscal.v1.'+site
+ let g=JSON.parse(localStorage.getItem(key)||'null'),running=false,tick=0,after,lastSave=0
+ const box=document.createElement('dialog')
+ box.className='fiscal'
+ document.body.append(box)
+ const find=id=>box.querySelector('#'+id)
+ const button=(id,label)=>'<button id="'+id+'">'+label+'</button>'
+ const save=()=>{if(g)localStorage.setItem(key,JSON.stringify(g))}
+ function setup(){
+  box.innerHTML='<h2>'+name+' · Financial year</h2><p>Start a separate mill with 12-hour shifts at 07:00 and 19:00. Your 30-day campaign stays intact.</p><label>First month <input type="month" id="startMonth" required min="2000-01" max="2099-12" value="'+new Date().toISOString().slice(0,7)+'"></label> '+button('begin','Start year')+' '+button('exit','Close')
+ }
+ function report(){
+  const totals={}
+  let cash=0,tons=0
+  for(const r of g.rows){
+   const m=r.date.slice(0,7),t=totals[m]??={count:0,tons:0,cash:0,earned:0}
+   t.count++;t.tons+=r.tons;t.cash+=r.net;t.earned+=r.earned
+   cash+=r.net;tons+=r.tons
+  }
+  return '<h3>Year to date · '+g.index+' / '+g.limit+' shifts · '+tons.toFixed(1)+' prime t · '+money(cash)+' cash flow</h3>'+
+  '<progress max="'+g.limit+'" value="'+g.index+'"></progress>'+
+  '<div class="scroll"><table><tr><th>Month</th><th>Shifts</th><th>Prime t</th><th>OEE</th><th>Net cash</th></tr>'+
+  Object.entries(totals).reverse().map(([m,t])=>'<tr><td>'+m+'</td><td>'+t.count+'</td><td>'+t.tons.toFixed(1)+'</td><td>'+(100*t.earned/(12*t.count)).toFixed(1)+'%</td><td>'+money(t.cash)+'</td></tr>').join('')+'</table></div>'
+ }
+ function clock(){
+  const minutes=Math.floor(g.elapsed||0)+(g.index%2?1140:420)
+  find('fyClock').textContent=stamp(g,g.index+2*Math.floor(minutes/1440))+' · '+String(Math.floor(minutes/60)%24).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0')
+ }
+ function controls(k,labels){
+  return '<select id="fy'+k+'">'+Object.entries(labels).map(([v,l])=>'<option value="'+v+'" '+(String(g[k])===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'
+ }
+ function render(){
+  if(!g)return setup()
+  const done=g.index>=g.limit,prev=g.rows.at(-1)
+  box.innerHTML='<div class="row"><h2>'+name+' · '+(done?'Year closed':g.index%2?'Night shift':'Day shift')+'</h2>'+button('exit','Save and close')+'</div>'+
+  '<div id="fyPanel"></div>'+report()+(prev?'<p>Last shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export year CSV'):'')+' '+button('restart','New year')
+  if(prev&&!running)box.insertAdjacentHTML('beforeend','<section id="fyReview">'+review(g.rows)+'</section>')
+  if(done){find("fyPanel").innerHTML=handoff(g,null,true);return}
+  after=prepare(g)
+  const r=after.log[0],e=events[g.mill.event]
+  const decision=g.mill.event&&!g.choice
+  const safety=r.safety&&(g.stage||0)<3
+  const fault=r.failures&&!g.ack
+  const hold=decision||safety||fault
+  if(hold||(g.actions||[]).some(t=>t.closed==null&&t.due===g.index)&&!g.elapsed&&g.reviewed!==g.index)running=false
+  find('fyPanel').innerHTML='<h3 id="fyClock"></h3><p>'+e[0]+' · '+e[1]+'</p>'+
+  (decision?'<div class="alert">'+button('normal','Standard response')+' '+button('cover',e[2])+'</div>':
+   safety?'<div class="alert">'+panel({...r,day:Math.floor(g.index/2)+1,stage:[0,1,3][g.stage||0],retry:g.retry})+'</div>':
+   fault?'<div class="alert">'+machines[r.station]+' failure · '+r.repair+' h repair '+button('fyAck','Acknowledge repair')+'</div>':'')+
+  '<p>Shift projection · '+r.good.toFixed(1)+' prime t · '+money(r.net)+' net cash · '+r.response+'</p>'+
+  '<fieldset class="row" '+(running||g.elapsed?'disabled':'')+'><label>Mill pace '+controls('pace',['88%','96%','100%'])+'</label><label><input type="checkbox" id="quality" '+(g.quality?'checked':'')+'> Extra checks</label>'+
+  (g.mill.event===12&&!g.mill.eventResponse?'<span>Capital spending frozen</span>':'<label>One-time investment '+controls('project',Object.fromEntries([[0,'None'],...jobs.map(([name,cost],i)=>[i+1,name+' · '+money(cost)]).filter(([id])=>!g.mill.installed.includes(id-1))]))+'</label>')+'</fieldset>'+
+  '<div class="row"><label>Run through '+controls('span',{shift:'One shift',day:'End of day',week:'Seven days',month:'Month end',year:'Year end'})+'</label><label>Speed '+controls('speed',{1:'1× real time',5:'5×',10:'10×',50:'50×',3600:'1 hour/sec',43200:'1 shift/sec',432000:'10 shifts/sec'})+'</label>'+
+  (running?button('pause','Pause'):hold?'':button('go',g.target>g.index?'Resume':'Run'))+'</div>'+
+  '<p>Runs pause for events, failures and safety drills. Night shifts count toward their start date. Each 30-shift cycle renews demand. Automatic service starts at 70% wear. Supplies and kits replenish automatically. This separate year saves in this browser.</p>'
+  find('fyspan').disabled=running
+  find('fyPanel').insertAdjacentHTML('beforeend',handoff(g,r,running||!!g.elapsed))
+  clock()
+  save()
+ }
+ box.onchange=e=>{
+  e.stopPropagation()
+  const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
+  if(!g)return
+  if(['reportMonth','reportShift','lossScope','lossUnit','trendMetric'].includes(id)){
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value,find('trendMetric').value,id==='reportMonth'||id==='reportShift'?null:find('rangeStart')?.dataset.applied,id==='reportMonth'||id==='reportShift'?null:find('rangeEnd')?.dataset.applied)
+   find(id).focus({preventScroll:true})
+   return
+  }
+  if(id==='rangeStart'||id==='rangeEnd'){find('rangeEnd').setCustomValidity('');return}
+  if(id==='duty')find('owner').value=value
+  if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
+  if(id==='span'){g.span=value;g.target=boundary(g)}
+  if(id==='speed'||id==='pace'||id==='project')g[id]=Number(value)
+  if(id==='quality')g.quality=checked
+  render()
+ }
+ box.onclick=e=>{
+  e.stopPropagation()
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.dataset.inspect||b.dataset.both){
+   const target=b.dataset.inspect||b.dataset.both
+   find('reportShift').value=target
+   find('lossScope').value=b.hasAttribute('data-day')?'Selected date':'Selected shift'
+   const offset=b.closest('.dailyTrend').querySelector('.scroll').scrollLeft
+   find('reportShift').dispatchEvent(new Event('change',{bubbles:true}))
+   const chart=box.querySelector('.dailyTrend')
+   chart.querySelector('.scroll').scrollLeft=offset
+   chart.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+   return
+  }
+  if(b.id==='exit'){box.close();return}
+  if(b.id==='restart'){
+   if(!confirm('Replace this financial year and its saved results?'))return
+   running=false;g=null;localStorage.removeItem(key)
+  }
+  if(b.id==='begin'){
+   if(!find('startMonth').reportValidity()||!/^20\d\d-(0[1-9]|1[012])$/.test(find('startMonth').value))return
+   g=season(find('startMonth').value)
+  }
+  if(b.id==='applyDates'){
+   const start=find('rangeStart'),end=find('rangeEnd')
+   end.setCustomValidity(start.value>end.value?'Choose an end date on or after the start date.':'')
+   if(!start.reportValidity()||!end.reportValidity())return
+   start.dataset.applied=start.value
+   end.dataset.applied=end.value
+   find('lossScope').dispatchEvent(new Event('change',{bubbles:true}))
+   return
+  }
+  if(b.id==='download'||b.id==='downloadRange'){
+   const selected=b.id==='downloadRange'?dateRange(g.rows,find('rangeStart').dataset.applied,find('rangeEnd').dataset.applied):g.rows
+   const records=selected.map(r=>({...r,...factorColumns(r)}))
+   const keys=[...new Set(records.flatMap(Object.keys))]
+   const csv=[keys,...records.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(',')).join('\r\n')
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+   a.download='mill-'+(b.id==='downloadRange'?selected[0].date+'-to-'+selected.at(-1).date:g.start)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   return
+  }
+  if(b.id==='assignFY'){
+   const input=find('dueDate'),shift=find('dueShift')
+   shift.setCustomValidity('')
+   if(!input.reportValidity()||!find('fyBudget').reportValidity())return
+   const due=(input.valueAsNumber-date(g,0))/43200000+Number(shift.value)
+   if(due<g.index){shift.setCustomValidity('Choose this shift or a later one.');shift.reportValidity();return}
+   g.actions??=[]
+   g.actions.push({duty:+find('duty').value,owner:+find('owner').value,budget:+find('fyBudget').value,due})
+  }
+  if(b.dataset.finish!=null)g.actions[b.dataset.finish].closed=g.index
+  if(b.id==='normal'||b.id==='cover'){g.choice=true;g.mill.eventResponse=b.id==='cover'}
+  if(b.dataset.response!=null){
+   g.retry=b.dataset.response!=='0'
+   if(!g.retry)g.stage=(g.stage||0)+1
+  }
+  if(b.id==='fyAck')g.ack=true
+  if(b.id==='go'){g.reviewed=g.index;if(!(g.target>g.index))g.target=boundary(g);running=true;tick=performance.now()}
+  if(b.id==='pause')running=false
+  render()
+ }
+ const timer=setInterval(()=>{
+  if(!running||!box.open)return
+  const now=performance.now()
+  g.elapsed=(g.elapsed||0)+Math.min(250,now-tick)*g.speed/60000
+  tick=now
+  if(g.elapsed>=720){
+   closeShift(g,after)
+   if(g.index>=g.target)running=false
+   save();render()
+  }else{
+   clock()
+   if(now-lastSave>3000){save();lastSave=now}
+  }
+ },100)
+ box.onclose=()=>{clearInterval(timer);save();box.remove()}
+ render();box.showModal()
+}
+
+const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
+function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE',from,to){
+ const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
+ month=month||months[0]
+ const list=rows.filter(r=>r.date.startsWith(month))
+ const options=(items,chosen)=>items.map(k=>'<option '+(k===chosen?'selected':'')+'>'+k+'</option>').join('')
+ const label=r=>r.date+' · '+r.shift
+ const shift=list.find(r=>label(r)===selected)||list.at(-1)
+ const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
+ const fmt=v=>v.toFixed(2)
+ const day=list.filter(r=>r.date===shift.date)
+ const daily=scope==='Selected date',weekly=scope==='Rolling week',ytd=scope==='Year to date',quarter=scope==='Fiscal quarter'
+ const elapsed=rows.slice(0,rows.indexOf(shift)+1)
+ const week=weekRows(rows,shift.date)
+ const custom=scope==='Custom range'
+ const chosen=custom?dateRange(rows,from||list[0].date,to||shift.date):[]
+ const q=quarter?quarterWindow(elapsed):null
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed,q?.current,chosen]
+ const subset=groups[reviewScopes.indexOf(scope)]
+ const range=custom?chosen:quarter?q.current:ytd?elapsed:weekly?week:day
+ const columns=daily||weekly||ytd||quarter||custom?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
+ const period=custom?chosen[0].date+' – '+chosen.at(-1).date:quarter?'Q'+q.number+' · '+range[0].date+' through '+label(shift):ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
+ const row=(title,read)=>'<tr><td>'+title+'</td>'+columns.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
+ const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
+ const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
+ return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
+ dailyTrend(list,shift,metricName,options,scope)+(custom?rangePicker(rows,chosen):'')+lossChart(groups,scope,options,period,unit)+(quarter?quarterReport(q,period):ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd||quarter||custom?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(custom?'<th>Range total</th>':quarter?'<th>Quarter</th>':ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
+ row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
+ row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
+ factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
+ row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
+ metric('Run hours','hours')+metric('Productive hours','earned')+
+ loss('Total lost hours',r=>12-r.earned)+
+ metric('Repairs · h','repair')+metric('Safety · h','safety')+
+ metric('Service · h','pm')+metric('Changeovers · h','setup')+metric('Event holds · h','eventHours')+metric('Idle · h','idle')+
+ loss('Speed and rejects · h',r=>r.hours-r.earned)+
+ metric('Receipts','receipts',money)+metric('Total outflow','cost',money)+metric('Net cash','net',money)+
+ Object.entries(expenses).map(([key,title])=>metric(title,key,money)).join('')+
+ '</tbody></table></div><p>Each shift contributes 12 hours. Night shifts belong to their start date. Cash follows receipt and payment dates. Expenses below net cash are included in outflow. Dashes indicate missing data or no closed shifts. Dollar values are rounded.</p>'
+}
+
+export function rankedLosses(rows,tons=false){
+ const counts=new Map()
+ let factor=1
+ function add(name,h){if(h>1e-9)counts.set(name,(counts.get(name)||0)+h*factor)}
+ for(const r of rows){
+  factor=tons?r.mixTPH:1
+  add('Repair',r.repair)
+  add('Safety',r.safety)
+  if(r.pm==null)add('Other stops',12-r.hours-r.repair-r.safety)
+  else{
+   add('Service',r.pm)
+   add('Setup',r.setup)
+   add('Events',r.eventHours)
+   add('Idle',r.idle)
+  }
+  if(tons){factor=1;add('Speed',r.speedT);add('Rejects',r.rejectT)}
+  else if(r.speedLoss==null)add('Speed + rejects',r.hours-r.earned)
+  else{
+   add('Speed',r.speedLoss)
+   add('Rejects',r.qualityLoss)
+  }
+ }
+ return [...counts].sort((a,b)=>b[1]-a[1])
+}
+function lossChart(groups,scope,options,period,unit){
+ const names=reviewScopes
+ const rows=groups[names.indexOf(scope)]
+ const tons=unit==='Metric tons',suffix=tons?' t':' h'
+ const covered=tons?rows.filter(r=>r.mixTPH!=null):rows
+ const data=rankedLosses(covered,tons)
+ const head='<section class="fyPareto"><div class="row"><h3>Production losses · Pareto</h3><label>View <select id="lossScope">'+options(names,scope)+'</select></label><label>Unit <select id="lossUnit">'+options(['Hours','Metric tons'],unit)+'</select></label></div>'+
+ (covered.length<rows.length?'<p>Excluded '+(rows.length-covered.length)+' older shifts without recorded mix rates.</p>':'')
+ if(rows.length&&!covered.length)return head+'<p>Complete a new shift to see tonnage.</p></section>'
+ if(!data.length)return head+'<p>'+(rows.length?'No lost time.':'No closed shifts in this group.')+'</p></section>'
+ const total=data.reduce((v,[,h])=>v+h,0)
+ const max=Math.ceil(data[0][1]*10)/10
+ const step=620/data.length
+ let running=0,points=[],bars='',labels='',axis=''
+ for(let i=0;i<=5;i++){
+  const y=214-36*i
+  axis+='<path d="M64 '+y+'h620" stroke="#d9e5eb"/><text x="56" y="'+(y+4)+'" text-anchor="end">'+Number((max*i/5).toFixed(2))+'</text><text x="692" y="'+(y+4)+'">'+20*i+'%</text>'
+ }
+ data.forEach(([name,h],i)=>{
+  const x=64+step*(i+.5),height=h/max*180,w=Math.min(76,step*.66)
+  running+=h
+  const pct=100*running/total,y=214-1.8*pct
+  points.push(x+','+y)
+  bars+='<rect x="'+(x-w/2)+'" y="'+(214-height)+'" width="'+w+'" height="'+height+'" fill="#16659b"><title>'+name+' · '+h.toFixed(2)+suffix+'</title></rect>'
+  labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b4450c" stroke="white"/><text text-anchor="middle" x="'+x+'" y="234">'+name+'</text><text text-anchor="middle" x="'+x+'" y="252" font-weight="bold">'+h.toFixed(2)+suffix+'</text><text text-anchor="middle" x="'+x+'" y="270" fill="#a23b09">'+pct.toFixed(1)+'%</text>'
+ })
+ return head+'<p>'+period+' · <b>'+total.toFixed(2)+suffix+' lost</b> across '+covered.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
+ '<div class="scroll"><svg role="img" aria-label="Lost '+unit+' and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">'+unit+' lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
+ (tons?'<p>'+covered.reduce((s,r)=>s+r.capacityT,0).toFixed(2)+' t potential − '+total.toFixed(2)+' t losses = '+covered.reduce((s,r)=>s+r.tons,0).toFixed(2)+' t prime</p><small>Rejects are gross tons minus prime tons. Speed and stops estimate lost capacity at each shift’s run-time-weighted ideal rate. Shifts without production use the last configured pipe rate.</small></section>':
+ '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>')
+}
+
+export function capacityStages(rows){
+ const stages=[['Scheduled',0,0],['After stops',0,0],['After speed loss',0,0],['Prime output',0,0]]
+ for(const r of rows){
+  stages[0][1]+=12
+  stages[0][2]+=r.capacityT
+  stages[1][1]+=r.hours
+  stages[1][2]+=r.hours*r.mixTPH
+  stages[2][1]+=r.earned+r.qualityLoss
+  stages[2][2]+=r.grossT
+  stages[3][1]+=r.earned
+  stages[3][2]+=r.tons
+ }
+ return stages
+}
+function waterfall(rows,title){
+ if(!rows.length)return ''
+ const eligible=rows.filter(r=>r.mixTPH!=null)
+ const stages=capacityStages(eligible)
+ const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ function bars(k,unit,color){
+  const max=stages[0][k]
+  const ticks=[0,.25,.5,.75,1].map(f=>'<span>'+Number((f*max).toFixed(1)).toLocaleString('en-US')+'</span>').join('')
+  return '<div class="fySteps"><b>Stage</b><div class="fyTicks">'+ticks+'</div><b>Remaining '+unit+'</b><b>Lost '+unit+'</b>'+
+  stages.map((stage,i)=>{
+   const left=stage[k],loss=i?Math.max(0,stages[i-1][k]-left):0
+   return '<span>'+stage[0]+'</span><div class="fyTrack"><i style="background:'+color+';width:'+100*left/max+'%"></i><i style="background:#eca72c;width:'+100*loss/max+'%"></i></div><b>'+fmt(left)+'</b><span>'+(i?fmt(loss):'—')+'</span>'
+  }).join('')+'</div>'
+ }
+ return '<section class="fyBridge"><h3>Capacity waterfall · '+title+'</h3>'+
+ (eligible.length<rows.length?'<p>Both charts cover '+eligible.length+' of '+rows.length+' shifts. Earlier shifts lack pipe mix records.</p>':'')+
+ (eligible.length?'<div class="scroll">'+bars(1,'h','#16659b')+bars(2,'t','#007870')+'</div><p>Gold shows the loss at each step. The final two stages use ideal-rate equivalent hours. Tons move from estimated capacity at the shift mix to gross pipe and then prime pipe.</p>':'')+'</section>'
+}
+
+export function productSummary(rows){
+ const recorded=rows.filter(r=>r[pipe[0].name+' run h']!=null)
+ const planned=12*recorded.length
+ const products=pipe.map(({name,rate})=>{
+  const sum=key=>recorded.reduce((v,r)=>v+r[name+' '+key],0)
+  const hours=sum('run h'),gross=sum('gross t'),good=sum('prime t')
+  return {name,rate,hours,gross,good,speed:Math.max(0,hours*rate-gross),reject:Math.max(0,gross-good),earned:good/rate,points:planned?100*good/rate/planned:0}
+ })
+ return {products,planned}
+}
+function mixReport(rows,period){
+ if(!rows.length)return ''
+ const {products,planned}=productSummary(rows)
+ const head='<section class="fyMix"><h3>Pipe mix · '+period+'</h3>'
+ if(!planned)return head+'<p>Complete a new shift to start recording output by pipe size.</p></section>'
+ const fields=['hours','gross','speed','reject','good','earned','points']
+ const total=Object.fromEntries(fields.map(k=>[k,products.reduce((s,p)=>s+p[k],0)]))
+ const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ const row=p=>'<tr><th scope="row">'+p.name+'</th><td>'+(p.rate||'—')+'</td>'+fields.map(k=>'<td>'+fmt(p[k])+'</td>').join('')+'</tr>'
+ return head+'<p><b>'+fmt(total.points)+'% line OEE</b> · '+fmt(total.earned)+' productive hours ÷ '+planned+' scheduled hours</p>'+
+ (planned<rows.length*12?'<p>Excluded '+(rows.length-planned/12)+' earlier shifts without product records.</p>':'')+
+ '<div class="scroll"><table><thead><tr><th>Pipe</th><th>Ideal t/h</th><th>Run h</th><th>Gross t</th><th>Speed loss t</th><th>Reject t</th><th>Prime t</th><th>Good h</th><th>OEE pp</th></tr></thead><tbody>'+
+ products.map(row).join('')+'</tbody><tfoot>'+row({...total,name:'Line'})+'</tfoot></table></div>'+
+ '<p>Good hours equal prime tons divided by each pipe’s ideal rate. The OEE column shows each product’s contribution in percentage points. All products share the full shift denominator, including stopped time. Speed loss covers running time only.</p></section>'
+}
+
+export function effectiveness(rows){
+ const planned=12*rows.length
+ const sum=k=>rows.reduce((v,r)=>v+r[k],0)
+ const run=sum('hours'),good=sum('earned')
+ const net=rows.every(r=>r.qualityLoss!=null)?good+sum('qualityLoss'):null
+ const ratio=(a,b)=>a!=null&&b>0?a/b:null
+ return {planned,run,net,good,Availability:ratio(run,planned),Performance:ratio(net,run),Quality:ratio(good,net),OEE:ratio(good,planned)}
+}
+const factorNames=['Availability','Performance','Quality','OEE']
+const percent=v=>v==null?'—':(100*v).toFixed(2)+'%'
+function factorColumns(r){
+ const f=effectiveness([r])
+ return Object.fromEntries(factorNames.map(k=>[k+' (%)',f[k]==null?'':(100*f[k]).toFixed(5)]))
+}
+function factorPanel(rows,period){
+ if(!rows.length)return ''
+ const f=effectiveness(rows)
+ const hours=[f.planned,f.run,f.net,f.good]
+ const labels=['Run ÷ planned','Net ÷ run','Good ÷ net','Good ÷ planned']
+ const cards=factorNames.map((name,i)=>{
+  const a=hours[Math.min(i+1,3)],b=hours[i%3]
+  return '<div><b>'+name+'</b><strong>'+percent(f[name])+'</strong>'+labels[i]+'<br>'+(a==null||b==null?'Unavailable':a.toFixed(2)+' / '+b.toFixed(2)+' h')+'</div>'
+ }).join('')
+ const lost=hours.slice(1).map((v,i)=>hours[i]-v)
+ const max=lost.indexOf(Math.max(...lost))
+ const explain=f.net==null?'Earlier shifts lack separate speed and quality records.':!f.run?'No run time. Performance and quality are undefined.':lost[max]<1e-8?'No productive time lost.':'Largest loss · '+factorNames[max]+' · '+lost[max].toFixed(2)+' h ('+(100*lost[max]/f.planned).toFixed(2)+' percentage points of scheduled time).'
+ return '<section class="fyFactors"><h3>OEE factors · '+period+'</h3><div>'+cards+'</div><p>'+explain+'</p><small>Each shift contributes 12 planned hours. Net and good hours use each pipe’s ideal rate. Availability × performance × quality gives line OEE when all factors are defined.</small></section>'
+}
+
+function dailyTrend(rows,selected,metric,options,scope){
+ const days=new Map()
+ for(const r of rows){
+  if(!days.has(r.date))days.set(r.date,[])
+  days.get(r.date).push(r)
+ }
+ const points=[...days].map(([date,group])=>({date,group,value:effectiveness(group)[metric]}))
+ const active=points.find(p=>p.date===selected.date)
+ const label=r=>r.date+' · '+r.shift
+ const width=Math.max(650,points.length*22)
+ const bars=points.map(({date,value,group})=>{
+  const title=date+' · '+percent(value)+' · '+group.length+' shifts'
+  const target=group.find(r=>r.shift===selected.shift)||group[0]
+  return '<button data-day title="'+title+'" aria-label="'+title+'" aria-pressed="'+(date===active.date)+'" data-both="'+label(target)+'"><i style="height:'+(value||0)*100+'%"></i><span>'+date.slice(-2)+'</span>'+(value==null?'<b>—</b>':'')+'</button>'
+ }).join('')
+ return '<section class="dailyTrend"><div class="row"><h3>Daily trend · '+selected.date.slice(0,7)+'</h3><label>Measure <select id="trendMetric">'+options(['OEE','Availability','Performance','Quality'],metric)+'</select></label><strong>Month · '+percent(effectiveness(rows)[metric])+'</strong></div>'+
+ '<div class="scroll"><div class="dayAxis" style="min-width:'+width+'px">'+[100,75,50,25,0].map(v=>'<span style="bottom:'+v+'%">'+v+'%</span>').join('')+bars+'</div></div>'+
+ '<div class="row"><b>'+active.date+' · '+percent(active.value)+'</b><button data-day data-both="'+label(selected)+'" class="'+(scope==='Selected date'?'primary':'')+'">'+(active.group.length===2?'Both shifts':'Partial day')+'</button>'+active.group.map(r=>'<button data-inspect="'+label(r)+'" class="'+(scope==='Selected shift'&&r===selected?'primary':'')+'">'+r.shift+' · '+percent(effectiveness([r])[metric])+'</button>').join('')+'</div>'+
+ '<p>Each bar combines closed shifts by start date. Select a bar for the daily total or a crew for one shift. A dash indicates unavailable data or an undefined rate.</p></section>'
+}
+
+const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date','Fiscal quarter','Custom range']
+export function weekRows(rows,date,offset=0){
+ const end=Date.parse(date)-offset*86400000
+ return rows.filter(r=>{
+  const time=Date.parse(r.date)
+  return time<=end&&time>=end-6*86400000
+ })
+}
+function weekReport(current,prior,period){
+ const sum=(rows,k)=>rows.reduce((v,r)=>v+r[k],0)
+ const comparable=current.length===14&&prior.length===14
+ const number=x=>x.toFixed(2)
+ const metrics=[
+  ['OEE',g=>effectiveness(g).OEE,percent],
+  ['Prime tons',g=>sum(g,'tons'),number],
+  ['Hours lost',g=>12*g.length-sum(g,'earned'),number],
+  ['Net cash',g=>Math.round(sum(g,'net')*100)/100,v=>v.toLocaleString('en-US',{style:'currency',currency:'USD'})]
+ ]
+ const lines=metrics.map(([name,read,fmt])=>{
+  const now=read(current),then=comparable?read(prior):0
+  const diff=now-then
+  const change=name==='OEE'?number(diff*100)+' pp':fmt(diff)
+  return '<tr><th>'+name+'</th><td>'+fmt(now)+'</td><td>'+(comparable?fmt(then):'—')+'</td><td>'+(comparable?(diff>0?'+':'')+change:'—')+'</td></tr>'
+ }).join('')
+ return '<section class="fyBridge fyWeek"><h3>Rolling week · '+period+'</h3><p>'+current.length+' closed shifts · '+current.length*12+' scheduled hours. The window ends on the selected shift’s start date and includes all closed shifts on that date.</p>'+
+ '<div class="scroll"><table><thead><tr><th>Measure</th><th>This week</th><th>Previous week</th><th>Change</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>'+
+ (comparable?'Previous week · '+prior[0].date+' – '+prior.at(-1).date+'. OEE change is in percentage points.':'Comparison appears when both weeks have 14 closed shifts.')+'</p></section>'
+}
+
+function yearReview(rows,period){
+ const monthly=new Map()
+ for(const r of rows){
+  const key=r.date.slice(0,7)
+  if(!monthly.has(key))monthly.set(key,[])
+  monthly.get(key).push(r)
+ }
+ const sum=(group,key)=>group.reduce((total,r)=>total+r[key],0)
+ const number=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ let cash=0
+ const line=(name,group)=>{
+  const f=effectiveness(group)
+  return '<tr><th scope="row">'+name+'</th><td>'+group.length+'</td><td>'+number(sum(group,'tons'))+'</td><td>'+percent(f.OEE)+'</td><td>'+number(f.planned-f.good)+'</td><td>'+money(sum(group,'net'))+'</td><td>'+money(cash)+'</td></tr>'
+ }
+ const body=Array.from(monthly,([name,group])=>{
+  cash+=sum(group,'net')
+  return line(name,group)
+ }).join('')
+ return '<section class="fyBridge fyYear"><h3>Financial year to date · '+period+'</h3><p>'+rows.length+' closed shifts · '+12*rows.length+' scheduled hours. Change the selected month and shift to move the cutoff.</p>'+
+ '<div class="scroll"><table><thead><tr><th>Month</th><th>Shifts</th><th>Prime t</th><th>OEE</th><th>Lost h</th><th>Net cash</th><th>Cumulative cash</th></tr></thead><tbody>'+body+'</tbody><tfoot>'+line('Total',rows)+'</tfoot></table></div>'+
+ '<small>OEE uses total productive hours divided by scheduled hours. Cash accumulates from the first shift of this financial year. Night shifts count toward their start date.</small></section>'
+}
+
+export function quarterWindow(elapsed){
+ const month=r=>Number(r.date.slice(0,4))*12+Number(r.date.slice(5,7))-1
+ const origin=month(elapsed[0])
+ const index=r=>Math.floor((month(r)-origin)/3)
+ const last=elapsed.at(-1),i=index(last)
+ const current=elapsed.filter(r=>index(r)===i)
+ const previous=elapsed.filter(r=>index(r)===i-1)
+ const end=new Date(last.date)
+ end.setUTCDate(end.getUTCDate()+1)
+ const complete=last.shift==='Night'&&index({date:end.toISOString()})>i
+ const prior=complete?previous:previous.slice(0,current.length)
+ return {number:i+1,current,prior,complete,compare:prior.length>0&&(complete||prior.length===current.length)}
+}
+function quarterReport(q,period){
+ const {current,prior,compare,complete}=q
+ const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0)
+ const decimal=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ const metrics=[
+  ['Closed shifts',r=>r.length,String],
+  ['OEE',r=>100*effectiveness(r).OEE,x=>decimal(x)+'%'],
+  ['Prime tons',r=>sum(r,'tons'),decimal],
+  ['Prime tons per shift',r=>sum(r,'tons')/r.length,decimal],
+  ['Lost hours',r=>12*r.length-sum(r,'earned'),decimal],
+  ['Net cash',r=>Math.round(sum(r,'net')),money],
+  ['Net cash per shift',r=>Math.round(sum(r,'net')/r.length),money]
+ ]
+ const lines=metrics.map(([name,read,fmt])=>{
+  const now=read(current),then=compare?read(prior):0,d=now-then
+  const change=name==='OEE'?decimal(d)+' pp':fmt(d)
+  return '<tr><th>'+name+'</th><td>'+fmt(now)+'</td><td>'+(compare?fmt(then):'—')+'</td><td>'+(compare?(d>0?'+':'')+change:'—')+'</td></tr>'
+ }).join('')
+ const note=!q.number||q.number===1?'No earlier quarter in this financial year.':!compare?'The previous quarter has fewer shifts. Full-quarter comparison resumes at quarter close.':
+  'Q'+(q.number-1)+' · '+prior[0].date+' through '+prior.at(-1).date+' · '+prior.at(-1).shift+'. '+(complete?'Both quarters are closed. Per-shift figures account for different lengths.':'The comparison uses the same number of closed shifts from each quarter’s start.')
+ return '<section class="fyBridge fyQuarter"><h3>'+period+'</h3><p>'+(complete?'Closed quarter':'Quarter to date')+' · '+current.length*12+' scheduled hours</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Q'+q.number+'</th><th>Previous quarter</th><th>Change</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>'+note+'</p><small>Quarters start every three months from the financial year start. OEE change is in percentage points (pp).</small></section>'
+}
+
+export function dateRange(rows,from,to){
+ return rows.filter(r=>r.date>=from&&r.date<=to)
+}
+function rangePicker(rows,chosen){
+ const input=(id,label,date)=>'<label>'+label+' <input type="date" required id="'+id+'" min="'+rows[0].date+'" max="'+rows.at(-1).date+'" value="'+date+'" data-applied="'+date+'"></label>'
+ const start=chosen[0].date,end=chosen.at(-1).date
+ const sum=k=>chosen.reduce((v,r)=>v+r[k],0)
+ return '<section class="fyBridge fyRange"><h3>Custom production period</h3><div class="row">'+
+  input('rangeStart','From',start)+input('rangeEnd','Through',end)+
+  '<button class="primary" id="applyDates">Apply dates</button><button id="downloadRange">Export range CSV</button></div>'+
+  '<p>Applied · '+start+' – '+end+' · '+chosen.length+' closed shifts · '+chosen.length*12+' scheduled hours</p>'+
+  '<b>'+sum('tons').toFixed(2)+' prime t · '+percent(effectiveness(chosen).OEE)+' OEE · '+money(sum('net'))+' net cash</b>'+
+  '<p>Both dates are included. Night shifts use their start date. The reports below and range export use the applied dates. The daily chart above shows the selected month.</p></section>'
+}
