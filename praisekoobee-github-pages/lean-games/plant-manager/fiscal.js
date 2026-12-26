@@ -1,4 +1,4 @@
-import {initial,next,events,drawEvent,jobs,machines} from './engine.js'
+import {pipe,initial,next,events,drawEvent,jobs,machines} from './engine.js'
 import {renew} from './annual.js'
 import {panel} from './safety.js'
 
@@ -29,7 +29,9 @@ export function prepare(g,random=Math.random){
 export function closeShift(g,after,random=Math.random){
  const r=after.log.pop()
  delete after.tasks
- g.rows.push({date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
+ // All lots share a pace. Gross / (pace × run hours) weights ideal rates by time.
+ const mixTPH=r.run>0?r.gross/(r.run*r.pace):pipe[after.last].rate
+ g.rows.push({mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:12*mixTPH,date:stamp(g),shift:g.index%2?'Night':'Day',tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,
   ...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]]))})
  g.index++;g.project=0
  if(after.day>30&&g.index<g.limit)renew(after,g.index/30)
@@ -130,8 +132,8 @@ export function playYear(site,name){
   e.stopPropagation()
   const {value,checked}=e.target;const id=e.target.id.replace(/^fy/,'')
   if(!g)return
-  if(['reportMonth','reportShift','lossScope'].includes(id)){
-   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value)
+  if(['reportMonth','reportShift','lossScope','lossUnit'].includes(id)){
+   find('fyReview').innerHTML=review(g.rows,find('reportMonth').value,id==='reportMonth'?null:find('reportShift').value,find('lossScope').value,find('lossUnit').value)
    find(id).focus({preventScroll:true})
    return
   }
@@ -202,7 +204,7 @@ export function playYear(site,name){
 }
 
 const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
-function review(rows,month,selected,scope='Month'){
+function review(rows,month,selected,scope='Month',unit='Hours'){
  const months=[...new Set(rows.map(r=>r.date.slice(0,7)))].reverse()
  month=month||months[0]
  const list=rows.filter(r=>r.date.startsWith(month))
@@ -216,8 +218,8 @@ function review(rows,month,selected,scope='Month'){
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- lossChart(groups,scope,options,month,label(shift))+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
- row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+
+ lossChart(groups,scope,options,month,label(shift),unit)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
  metric('Run hours','hours')+metric('Productive hours','earned')+
@@ -230,10 +232,12 @@ function review(rows,month,selected,scope='Month'){
  '</tbody></table></div><p>Each shift contributes 12 hours. Night shifts belong to their start date. Cash follows receipt and payment dates. Expenses below net cash are included in outflow. Dashes indicate missing data or no closed shifts. Dollar values are rounded.</p>'
 }
 
-export function rankedLosses(rows){
+export function rankedLosses(rows,tons=false){
  const counts=new Map()
- function add(name,h){if(h>1e-9)counts.set(name,(counts.get(name)||0)+h)}
+ let factor=1
+ function add(name,h){if(h>1e-9)counts.set(name,(counts.get(name)||0)+h*factor)}
  for(const r of rows){
+  factor=tons?r.mixTPH:1
   add('Repair',r.repair)
   add('Safety',r.safety)
   if(r.pm==null)add('Other stops',12-r.hours-r.repair-r.safety)
@@ -243,7 +247,8 @@ export function rankedLosses(rows){
    add('Events',r.eventHours)
    add('Idle',r.idle)
   }
-  if(r.speedLoss==null)add('Speed + rejects',r.hours-r.earned)
+  if(tons){factor=1;add('Speed',r.speedT);add('Rejects',r.rejectT)}
+  else if(r.speedLoss==null)add('Speed + rejects',r.hours-r.earned)
   else{
    add('Speed',r.speedLoss)
    add('Rejects',r.qualityLoss)
@@ -251,11 +256,15 @@ export function rankedLosses(rows){
  }
  return [...counts].sort((a,b)=>b[1]-a[1])
 }
-function lossChart(groups,scope,options,month,shift){
+function lossChart(groups,scope,options,month,shift,unit){
  const names=['Day','Night','Month','Selected shift']
  const rows=groups[names.indexOf(scope)]
- const data=rankedLosses(rows)
- const head='<section class="fyPareto"><div class="row"><h3>Lost hours · Pareto</h3><label>View <select id="lossScope">'+options(names,scope)+'</select></label></div>'
+ const tons=unit==='Metric tons',suffix=tons?' t':' h'
+ const covered=tons?rows.filter(r=>r.mixTPH!=null):rows
+ const data=rankedLosses(covered,tons)
+ const head='<section class="fyPareto"><div class="row"><h3>Production losses · Pareto</h3><label>View <select id="lossScope">'+options(names,scope)+'</select></label><label>Unit <select id="lossUnit">'+options(['Hours','Metric tons'],unit)+'</select></label></div>'+
+ (covered.length<rows.length?'<p>Excluded '+(rows.length-covered.length)+' older shifts without recorded mix rates.</p>':'')
+ if(rows.length&&!covered.length)return head+'<p>Complete a new shift to see tonnage.</p></section>'
  if(!data.length)return head+'<p>'+(rows.length?'No lost time.':'No closed shifts in this group.')+'</p></section>'
  const total=data.reduce((v,[,h])=>v+h,0)
  const max=Math.ceil(data[0][1]*10)/10
@@ -270,10 +279,11 @@ function lossChart(groups,scope,options,month,shift){
   running+=h
   const pct=100*running/total,y=214-1.8*pct
   points.push(x+','+y)
-  bars+='<rect x="'+(x-w/2)+'" y="'+(214-height)+'" width="'+w+'" height="'+height+'" fill="#16659b"><title>'+name+' · '+h.toFixed(2)+' h</title></rect>'
-  labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b4450c" stroke="white"/><text text-anchor="middle" x="'+x+'" y="234">'+name+'</text><text text-anchor="middle" x="'+x+'" y="252" font-weight="bold">'+h.toFixed(2)+' h</text><text text-anchor="middle" x="'+x+'" y="270" fill="#a23b09">'+pct.toFixed(1)+'%</text>'
+  bars+='<rect x="'+(x-w/2)+'" y="'+(214-height)+'" width="'+w+'" height="'+height+'" fill="#16659b"><title>'+name+' · '+h.toFixed(2)+suffix+'</title></rect>'
+  labels+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#b4450c" stroke="white"/><text text-anchor="middle" x="'+x+'" y="234">'+name+'</text><text text-anchor="middle" x="'+x+'" y="252" font-weight="bold">'+h.toFixed(2)+suffix+'</text><text text-anchor="middle" x="'+x+'" y="270" fill="#a23b09">'+pct.toFixed(1)+'%</text>'
  })
- return head+'<p>'+(scope==='Selected shift'?shift:month+' · '+scope)+' · <b>'+total.toFixed(2)+' h lost</b> across '+rows.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
- '<div class="scroll"><svg role="img" aria-label="Lost hours and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">Hours lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
- '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>'
+ return head+'<p>'+(scope==='Selected shift'?shift:month+' · '+scope)+' · <b>'+total.toFixed(2)+suffix+' lost</b> across '+covered.length+' closed shifts. '+data[0][0]+' accounts for '+(100*data[0][1]/total).toFixed(1)+'%.</p>'+
+ '<div class="scroll"><svg role="img" aria-label="Lost '+unit+' and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">'+unit+' lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
+ (tons?'<p>'+covered.reduce((s,r)=>s+r.capacityT,0).toFixed(2)+' t potential − '+total.toFixed(2)+' t losses = '+covered.reduce((s,r)=>s+r.tons,0).toFixed(2)+' t prime</p><small>Rejects are gross tons minus prime tons. Speed and stops estimate lost capacity at each shift’s run-time-weighted ideal rate. Shifts without production use the last configured pipe rate.</small></section>':
+ '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>')
 }
