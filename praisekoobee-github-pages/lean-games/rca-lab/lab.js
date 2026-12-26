@@ -13,18 +13,46 @@ function save(){
  try{localStorage.setItem(key,JSON.stringify(db));storageOK=true}catch{storageOK=false}
  $('storage').textContent=(storageOK?'Draft saved in this browser. ':'Storage unavailable. ')+ 'Use Save JSON to keep a portable copy of this investigation. Training records require site review before operational use.'
 }
+function migrateMethod(v){
+ if(['DMAIC','PDCA'].includes(v?.method))v.method='8D'
+ if(['DMAIC','PDCA'].includes(v?.doc))v.doc='8D'
+}
 function load(i){
+ migrateMethod(db[cases[i].id])
  id=i;c=cases[i];s=db[c.id]||fresh(c);wide=false;$('view').textContent='Full facility'
  $('method').value=s.method||'8D';$('cases').value=i
- if(s.guided===false)simple=false
  draw();paint(true)
 }
 window.paint=(focus=false)=>{
  if(focus)window.plant?.focus(wide?'plant':c.cam)
- window.plant?.update({running,rate:1.2,values:{speed:20},unsafe:false,reading:running?'TEST':'HOLD',crossing:at})
+ sampleMill()
 }
+// Illustrative instrument samples only. Never write display values into the case record.
+function sampleMill(){
+ if(!window.plant||document.hidden)return
+ const t=performance.now()/1000
+ const wave=Math.sin(t*1.7)+0.4*Math.sin(t*3.1)
+ const stable=s.fixed||s.verified
+ const load=running?1.04:1
+ const force=(44+wave*.3-(id===0&&!stable?3.6*(1+Math.sin(t*1.3)):0)).toFixed(1)
+ const values={
+  tension:(12+wave*.4).toFixed(1),speed:(20*load+wave*.5).toFixed(1),
+  power:Math.round(180*load+wave*3),force,temp:Math.round(850+wave*4),
+  flow:Math.round(48*load+wave*2),length:(6+wave*.002).toFixed(3),
+  rpm:Math.round(500*load+wave*7),pressure:(3+wave*.2).toFixed(1)
+ }
+ // Show squeeze force on the weld console for the weld integrity case.
+ if(id===0)delete values.power
+ const reading=id===0?force+' kN':Math.round(65+wave*3)+' scans/m'
+ window.plant.update({running,rate:1.2,values,unsafe:false,reading,crossing:at})
+ const samples=[reading,values.length+' m',Math.round(65+wave*3)+' scans/min',values.speed+' m/min',values.rpm+' rpm',values.temp+' °C',Math.round(12+wave*2)+' trips/h',Math.round(22+wave*3)+' min']
+ const mode=$('mode')
+ mode.textContent='Sim · '+samples[id]
+ mode.title=window.plant.mode+' mill · Simulated '+['squeeze force','cut length','scan rate','line speed','spindle speed','furnace temperature','crossing rate','queue time'][id]
+}
+setInterval(sampleMill,850)
 function visit(n){if(running)return;s.step=n;draw()}
-function jump(n){visit(n);(simple?$('work'):$('tabs')).scrollIntoView({block:'start',behavior:'smooth'})}
+function jump(n){visit(n);$('tabs').scrollIntoView({block:'start',behavior:'smooth'})}
 function file(name){s.doc=name;jump(7)}
 function tool(name){return btn(name,"file('"+name+"')")}
 function msg(v){s.feedback=v;$('msg').textContent=v;save()}
@@ -54,8 +82,6 @@ const maps=[
 const toolTips={
  '8D':'Review D0–D3 for the boundary and containment. Use D4 to separate occurrence from escape, D5–D6 to record the pilot and D7–D8 for prevention and sign-off.',
  'A3':'Read down the left side for the gap and causes, then the right for actions and follow-up. Confirm an owner and date before printing.',
- 'DMAIC':'Check the charter and measurement definition first. At each gate, record a decision, open issues, reviewer and date. Compare the improvement with the original baseline.',
- 'PDCA':'State your prediction before the pilot. Compare it with the follow-up windows and decide whether to adopt, adapt or abandon the change.',
  '5W2H':'Confirm the affected population, time period and business impact. Keep causal assumptions out of the problem statement.',
  'Is / Is Not':'Compare equal exposures and record the distinction. A contrast identifies where to investigate, not what caused the finding.',
  '5 Whys':'Trace occurrence, escape and system gaps separately. Stop at the last supported answer. Later questions are prompts for further evidence.',
@@ -114,15 +140,6 @@ function draftFields(){
  row('8D',7,gate,both&&'Proposed · train affected teams and observe a complete check.',s.verified?review:'')
  row('8D',8,proof&&'Verify the occurrence and escape mechanisms separately.',null,null,result&&'Monitor recurrence. Formal release remains pending.')
  ;[c.issue,base,goal,proof,both,s.fixed?'Proposed · '+owner+' to verify the change before release.':'',result,result&&review].forEach((v,i)=>row('A3',i,v))
- row('DMAIC',0,impact,gap,goal,area,'Track '+c.defect+' per 1,000 '+c.unit)
- row('DMAIC',1,base,all&&contrast,s.seen.includes(2)?c.check:'',impact)
- row('DMAIC',2,all&&contrast,rejected,proof,'Scripted training cases. Confirm transferability before using site data.')
- row('DMAIC',3,fix,trial,gate,result)
- row('DMAIC',4,gate,s.verified&&review,null,s.verified&&review)
- row('PDCA',0,gap,goal,both,'500 pilot observations and 20 exception challenges.')
- row('PDCA',1,null,trial,rejected)
- row('PDCA',2,result,result&&goal)
- row('PDCA',3,null,gate,result&&review)
  row('CAPA',0,gap,held,proof,'Corrective',both,c.safe?'Safety review required':'Review priority with quality lead','Proposed · '+owner,null,s.verified?'Verification passed in simulation. Approval pending.':trial?'Pilot review':'Open',null,trial,goal,result)
  row('Control plan',0,area,null,c.id+'-01',c.defect,m[10],null,null,m[11],null,null,gate,'Proposed · '+owner,held,release)
  if(!c.safe)row('Benefits',0,base,money(c.loss)+' per finding · model assumption',null,null,null,money(s.spent)+' · investigation expenditure')
@@ -172,56 +189,6 @@ function branchList(){
  }).join('')+'</div>'
 }
 
-let simple=true
-const lessons=['Define the problem','Protect people and product','Gather evidence','Test a cause','Try a fix','Check the results','Plan the handover']
-function changeView(){
- if(running)return
- simple=!simple
- if(simple){s.guided=true;s.step=nextStep()}
- draw()
-}
-function selectedText(k){return $(k).selectedOptions?.[0]?.textContent||document.querySelector('input[name="'+k+'"]:checked').parentElement.textContent}
-function pick(label,values,key,shift,action,caption){
- return '<fieldset class="pick"><legend>'+label+'</legend>'+choices(values,shift).map(v=>'<label><input type="radio" name="'+key+'" value="'+v.i+'" onchange="$(\''+key+'\').value=this.value;this.closest(\'fieldset\').querySelector(\'button\').disabled=false">'+esc(v.text)+'</label>').join('')+'<input hidden id="'+key+'"><button class="primary" disabled onclick="'+action+'">'+caption+'</button></fieldset>'
-}
-function advanceSimple(){
- s.feedback=''
- jump(nextStep())
-}
-function simpleControl(){
- const rows=[['handover',['System change','Review date and owner','Release criteria and authority']]]
- for(const name of ['CAPA','Control plan'])for(let i=0;i<s.rows[name];i++)rows.push([name+'-'+i,forms[name]])
- const items=rows.flatMap(([group,labels])=>labels.map((label,j)=>[group+'-'+j,label]))
- const missing=items.filter(([k])=>!s.fields[k]?.trim())
- const list=missing.map(([k,label])=>'<label>'+esc(k.split('-')[0])+' · '+esc(label)+'<textarea maxlength="1200" data-store="fields" data-key="'+k+'"></textarea></label>').join('')
- return '<h2>Who will keep the fix in place?</h2><p>'+esc(c.detect)+'</p><p>Review the draft below. Fill in the remaining details. Use “Pending” for unsigned approvals and request the approved specification for unknown limits.</p><details><summary>Review all handover entries</summary>'+items.map(([k,l])=>'<p><b>'+l+'</b> · '+esc(s.fields[k]||'To complete')+'</p>').join('')+'</details><div class="fields">'+list+'</div><button class="primary" onclick="finishSimple()">Check handover</button>'
-}
-function finishSimple(){
- const blank=Array.from(document.querySelectorAll('#work textarea')).find(t=>!t.value.trim())
- if(blank){blank.focus();blank.required=true;blank.reportValidity();return}
- s.doc=method()
- closeTraining()
-}
-function lesson(){
- const i=s.step,n=nextStep(),last=s.attempts.at(-1),pilotRun=s.runs.at(-1)
- const next='<button class="primary" onclick="advanceSimple()">Continue to '+lessons[n]+'</button>'
- const evidenceList=s.seen.map(j=>'<p><b>'+names[j]+'</b><br>'+esc(evidence(j))+'</p>').join('')
- const recap='<details><summary>Review evidence</summary>'+evidenceList+'</details>'
- const tools='<details><summary>Explore causes with the fishbone and 5 Whys</summary>'+fish()+'</details>'
- let body=''
- if(i===0)body='<h2>What went wrong?</h2><p>Choose the statement that says what happened, how often and when.</p>'+pick('Problem statement',[c.count+' '+c.defect+' per 1,000 '+c.unit+' in the last review period.','The operator needs more training.','The process is unreliable and needs a new machine.'],'statement',1,'confirmGap()','Confirm problem')
- if(i===1)body='<h2>What should we do right away?</h2><p>Limit exposure while the team investigates. An incomplete response costs $350.</p>'+pick('Temporary action',[c.contain,'Wait for the monthly review.','Check one recent record and close the finding.'],'hold',2,'hold()','Check my action')
- if(i===2){
-  const j=names.findIndex((_,k)=>!s.seen.includes(k))
-  body='<h2>What changed?</h2>'+(s.seen.length?note('<b>'+names[s.seen.at(-1)]+'</b><br>'+esc(evidence(s.seen.at(-1)))):'<p>Read four records. Look for clues about what changed and why the checks missed it.</p>')+(j<0?next:btn('Read '+names[j]+' · $120','inspectRecord('+j+')'))+recap
- }
- if(i===3)body='<h2>Which cause fits the evidence?</h2><p>'+esc(c.log)+'</p>'+recap+(last?trialTable():'')+(s.proven?next:'<p>In the simulation we remove one condition, then bring it back. If it matters, findings should fall sharply and rise again. Never recreate hazards on site.</p>'+pick('Choose one of three available tests',c.causes,'cause',1,'testCause()','Run simulated test · $600'))+tools
- if(i===4)body='<h2>How can we prevent a repeat?</h2>'+note('Cause · '+esc(c.causes[0])+'<br>Missed check · '+esc(c.escape))+(pilotRun?'<p>Last pilot · '+pilotRun.count+' findings in 500 and '+pilotRun.missed+' missed checks in 20.</p>':'')+(s.fixed?next:pick('First, choose a process fix',c.fixes,'fix',2,"this.closest('fieldset').hidden=true;$('detectPick').hidden=false",'Choose a detection check')+'<div id="detectPick" hidden>'+pick('How will you catch a failure?',[c.detect,'Add a weekly reminder.','Keep the current check.'],'guard',1,'pilot()','Run pilot · $1,500')+btn('Change process fix', 'draw()')+'</div>')
- if(i===5)body='<h2>Did the improvement last?</h2><p>Check three new groups of 1,000 '+c.unit+'. Each must have '+(c.safe?'zero findings':'20 findings or fewer')+'.</p>'+(s.verified?results()+next:btn('Check all three groups · $900','validateRun()'))
- if(i===6)body=s.closed?btn('View case file','jump(7)'):simpleControl()
- return '<small>STEP '+(i+1)+' OF 7 · '+lessons[i]+'</small><progress max="7" value="'+n+'"></progress>'+(s.feedback?'<div role="status">'+note(esc(s.feedback))+'</div>':'')+body
-}
-
 function draw(){
  seedFish()
  draftFields()
@@ -236,20 +203,13 @@ function draw(){
  $('msg').textContent=s.feedback||'Start with the measured gap. Keep suspected causes out of the problem statement.'
  $('line').textContent=s.closed?'Review complete':s.verified?'Verified':s.hold?'Contained':'On hold'
  $('tabs').innerHTML=stages.map((v,i)=>'<button aria-pressed="'+(s.step===i)+'" onclick="visit('+i+')">'+(i<n?'✓ ':i+1+' · ')+v+'</button>').join('')
- if(simple&&s.step!==7&&s.step!==n&&!(s.step>=2&&s.step<=5&&s.step===n-1))s.step=n
  let page=s.step
- document.body.classList.toggle('easy',simple)
- $('switchMode').textContent=simple?'Full workspace':'Guided view'
- if(simple&&page!==7){
- $('work').innerHTML=lesson()
- save();paint();return
- }
  $('work').innerHTML=page>n&&page!==7?note('Finish '+stages[n]+' before starting '+stages[page]+'. You can still open all forms in Case file.')+btn('Go to '+stages[n],'jump('+n+')'):[define,contain,investigate,root,correct,verify,control,documents][page]()
- $('work').insertAdjacentHTML('afterbegin',simple?(s.closed?note('Training review complete. Site approval is still required.'):btn('← Resume step '+(n+1),'advanceSimple()')):walk())
+ $('work').insertAdjacentHTML('afterbegin',walk())
  document.querySelectorAll('#work td textarea').forEach(t=>t.parentElement.dataset.label=t.getAttribute('aria-label'))
  if($('missing')&&!$('work').querySelector('[data-store="fields"]'))$('missing').hidden=true
  if(s.feedback&&s.step!==7)$('work').insertAdjacentHTML('afterbegin',note(esc(s.feedback)))
- save();paint()
+ controlProgress();save();paint()
 }
 function define(){
  return '<small>INCIDENT INTAKE · LAST 1,000 '+c.unit.toUpperCase()+'</small><h2>State the gap before explaining it</h2><p>In the last review period the audit team recorded '+c.count+' '+c.defect+' in 1,000 '+c.unit+'. '+(c.safe?'The target is zero incursions. Review recorded footage and virtual trials only.':'The interim training target is 20 or fewer per 1,000. Each affected unit carries an estimated '+money(c.loss)+' of avoidable cost.')+'</p>'+
@@ -259,7 +219,7 @@ function define(){
 function confirmGap(){
  let a=choice('statement');if(a===null)return
  if(a){msg('Separate observation from blame. Select a measurable outcome with a denominator and period.');draw();return}
- s.defined=selectedText('statement');msg('Gap recorded. Define the affected boundary before testing.');jump(1)
+ s.defined=$('statement').selectedOptions[0].textContent;msg('Gap recorded. Define the affected boundary before testing.');jump(1)
 }
 function contain(){
  return '<h2>Protect the customer and the team</h2><p>Choose an interim response while the investigation proceeds. The simulated cost of an incomplete review is $350. No live release is permitted.</p>'+
@@ -268,7 +228,7 @@ function contain(){
 }
 function hold(){
  let a=choice('hold');if(a===null)return
- if(a){s.spent+=350;s.actions.push('Containment rejected · '+selectedText('hold'));msg('Exposure remains uncontrolled. Review cost +$350. Select a response that covers the full boundary.');draw();return}
+ if(a){s.spent+=350;s.actions.push('Containment rejected · '+$('hold').selectedOptions[0].textContent);msg('Exposure remains uncontrolled. Review cost +$350. Select a response that covers the full boundary.');draw();return}
  s.hold=true;s.spent+=850;s.actions.push('Interim containment · '+c.contain);msg('Containment recorded · $850. Obtain four independent records.');jump(2)
 }
 function split(){
@@ -400,7 +360,7 @@ function animate(done){
  if(running)return
  running=true;at=performance.now();paint();$('line').textContent='Virtual trial'
  let controls=[...document.querySelectorAll('button,select,input,textarea')];controls.forEach(t=>t.disabled=true)
- msg('Simulating controlled observations…');if(simple)$('work').insertAdjacentHTML('afterbegin',note('Running simulation…'))
+ msg('Simulating controlled observations…')
  setTimeout(()=>{running=false;controls.forEach(t=>t.disabled=false);done();draw()},1450)
 }
 function testCause(){
@@ -432,8 +392,47 @@ function verify(){
  return '<h2>Check sustained performance</h2><p>Use three separate simulated windows of 1,000 '+c.unit+'. Every window must meet the target and every detection challenge must pass. Pilot observations are excluded.</p>'+(s.verified?trend()+results():btn('Run three verification windows · $900','validateRun()'))+worksheet('8D',false,6)+tool('Benefits')+(s.verified?btn('Build the control plan','jump(6)'):'')
 }
 function validateRun(){animate(()=>{s.windows=c.safe?[0,0,0]:[8+id,12+id,7+id];s.spent+=900;s.verified=s.windows.every(v=>v<=(c.safe?0:20))&&s.runs.at(-1).missed===0;msg('Three windows passed. Assign a control owner and define the response.')})}
+function controlProgress(){
+ if(!$('coverage'))return
+ const fields=[...document.querySelectorAll('#work textarea[data-store="fields"]')]
+ const blanks=fields.filter(t=>!t.value.trim())
+ fields.forEach(t=>t.classList.toggle('needed',!t.value.trim()))
+ const done=fields.length-blanks.length
+ $('coverage').textContent=Math.floor(100*done/fields.length)+'% filled · '+done+' of '+fields.length+' fields · '+(blanks.length?blanks.length+' remaining':'Review entries before checking closure')
+ $('nextGap').hidden=!blanks.length
+}
+function nextGap(){
+ const t=document.querySelector('#work textarea.needed')
+ if(t){t.focus();t.scrollIntoView({block:'center',inline:'center'})}
+}
+function autoControl(){
+ if(!s.verified||s.closed)return
+ const m=maps[id],owner=c.safe?'EHS lead':'Quality lead'
+ const [equipment,sample,frequency]=[
+ ['HF weld squeeze stand','Every weld','Continuous force monitoring'],
+ ['Cutoff saw','First cut after each change','Each recipe change'],
+ ['Label printer and scanner','Every split bundle','Before dispatch'],
+ ['Drive cooling circuit','All operating cycles','Continuous monitoring'],
+ ['Threading lathe','First part after restart or insert change','Each restart and tool change'],
+ ['Furnace and exhaust controls','Every production campaign','Each shift and mode change'],
+ ['Pedestrian crossing barriers','Every designated crossing','Before route changes and each shift'],
+ ['Shared transfer cart','Every cart request','Each dispatch']
+ ][id]
+ const trial=s.attempts.find(t=>t.pass),run=s.runs.at(-1)
+ const rows={
+ 'handover':['Review '+m[9]+'. '+c.fixes[0],'Proposed · '+owner+' in 30 days','Maintain containment until '+owner+' reviews evidence and obtains written site authorization.'],
+ 'CAPA-0':[s.defined||c.issue,c.contain,c.causes[0]+(trial?' · '+[trial.x,trial.y,trial.z].join(' → ')+' per 200':''),'Corrective',c.fixes[0]+' · '+c.detect,'Pending site risk assessment','Proposed · '+owner,'Proposed · Day 10','Verified in simulation only','Pending confirmation',run?run.count+' findings per 500 · '+run.missed+' missed per 20':'Review pilot record',c.safe?'Zero observed incursions':'≤20 findings per 1,000 in each window',s.windows.join(', ')+' per 1,000 · Review date pending','Recurrence possible if controls fail. Reassess on site.','Pending independent review','Pending approval'],
+ 'Control plan-0':[c.name,equipment,c.id+'-01',c.defect,m[10],'Pending site classification','Confirm approved site limits before use',m[11],'Proposed · '+sample,'Proposed · '+frequency,c.detect,'Proposed · '+owner,c.contain,'Pending written site authorization']
+ }
+ for(const [group,values] of Object.entries(rows))values.forEach((value,j)=>{
+  const k=group+'-'+j
+  if(!s.fields[k]?.trim()){s.fields[k]=value;delete s.cleared?.[k]}
+ })
+ draw()
+}
 function control(){
  return '<h2>Transfer ownership and prevent recurrence</h2>'+note(c.detect)+
+ '<div class="note" id="controlTools"><strong id="coverage" role="status"></strong><p>Draft the handover and first row of each table. Existing entries stay unchanged. Review proposed details and pending approvals. Complete or remove extra rows.</p>'+(s.closed?'':btn('Auto-fill Control Plan and CAPA','autoControl()'))+' <button id="nextGap" onclick="nextGap()">Next blank field</button></div>'+
  '<p>Complete the first CAPA and control-plan rows below. Document a systemic cause, a review date and the authority for removing containment. Training closure does not approve equipment restart or product release.</p>'+
  fields('handover',['Systemic cause and process change','Next review date and owner','Containment removal criteria and authority'])+
  '<h3>Corrective and preventive actions</h3>'+register('CAPA',false)+'<h3>Control plan</h3>'+register('Control plan',false)+
@@ -449,9 +448,43 @@ function closeTraining(){
  }
  s.closed=true;msg('Training review complete. Field presence checked. Approval and effectiveness require human review.');jump(7)
 }
+function rowButton(name,i,count){
+ const action=count===1?'Clear':'Remove'
+ return '<button class="removeRow" aria-label="'+action+' '+name+' row '+(i+1)+'" onclick="removeRow(\''+name+'\','+i+')">'+action+'</button>'
+}
+function removeRow(name,index){
+ const plan=name==='Implementation',count=plan?planCount():s.rows[name]
+ if(running||index<0||index>=count)return
+ const cols=plan?planCols:forms[name]
+ const key=plan?planKey:(i,j)=>name+'-'+i+'-'+j
+ if(cols.some((_,j)=>s.fields[key(index,j)]?.trim())&&!confirm((count===1?'Clear':'Remove')+' '+name+' row '+(index+1)+' and its entries?'))return
+ s.cleared??={}
+ for(let i=index;i<count;i++)cols.forEach((_,j)=>{
+  const k=key(i,j),next=key(i+1,j)
+  for(const data of [s.fields,s.generated,s.cleared]){
+   if(!data)continue
+   if(i+1<count&&Object.hasOwn(data,next))data[k]=data[next]
+   else delete data[k]
+  }
+  if(i===0&&!s.fields[k]){s.fields[k]='';s.cleared[k]=true}
+ })
+ if(plan){
+  const ids=planSources()
+  ids.splice(index,1)
+  s.planSources=ids.length?ids:[-1]
+  s.planCount=Math.max(1,count-1)
+ }else{
+  s.rows[name]=Math.max(1,count-1)
+  s.closed=false
+ }
+ draw()
+}
+function planSources(){
+ return Array.from({length:planCount()},(_,i)=>Array.isArray(s.planSources)?s.planSources[i]??-1:i<3?i:-1)
+}
 function register(name,print){
  let labels=forms[name]
- return table(['ID',...labels],Array.from({length:s.rows[name]},(_,i)=>[''+(i+1),...labels.map((v,j)=>{
+ return table(['ID',...labels],Array.from({length:s.rows[name]},(_,i)=>[''+(i+1)+(print?'':rowButton(name,i,s.rows[name])),...labels.map((v,j)=>{
  let k=name+'-'+i+'-'+j
  return print?esc(s.fields[k]||'—'):'<textarea aria-label="'+esc(v)+' row '+(i+1)+'" maxlength="1200" data-store="fields" data-key="'+esc(k)+'">'+esc(s.fields[k])+'</textarea>'
  })]))+(print?'':btn('Add row',"addRow('"+name+"')")+btn('Export register CSV',"csv('"+name+"')"))
@@ -466,7 +499,7 @@ function trend(){
  return '<svg viewBox="0 0 480 145" role="img" aria-label="Findings per thousand by window"><g font-family="Arial" font-size="12" fill="#163f55">'+vals.map((v,j)=>'<rect x="'+(36+110*j)+'" y="'+y(v)+'" width="58" height="'+(110-y(v))+'" fill="'+(j?'#087164':'#af5525')+'"/><text text-anchor="middle" x="'+(65+110*j)+'" y="'+(y(v)-5)+'">'+v+'</text><text x="'+(65+110*j)+'" y="129" text-anchor="middle">'+labels[j]+'</text>').join('')+'<path d="M15 '+y(c.safe?0:20)+'H460" stroke="#922d1c" stroke-dasharray="5 3"/><text x="464" y="'+y(c.safe?0:20)+'">'+(c.safe?0:20)+'</text></g></svg>'
 }
 const planCols=['Action','Owner','Due date','Status']
-function planCount(){return Number.isInteger(s.planCount)&&s.planCount>=3&&s.planCount<=50?s.planCount:3}
+function planCount(){return Number.isInteger(s.planCount)&&s.planCount>=1&&s.planCount<=50?s.planCount:3}
 function planKey(i,j){return i===0&&j===0?'A3-5-0':'Plan-'+i+'-'+j}
 function planRows(){
  return Array.from({length:planCount()},(_,i)=>planCols.map((_,j)=>s.fields[planKey(i,j)]||''))
@@ -480,7 +513,7 @@ function proposePlan(){
  ['Verify three groups of 1,000 '+c.unit+' against the target of '+(c.safe?'zero findings':'≤ 20 findings per group'),reviewer,'Day 40',s.verified?'Target met in simulation':'Pending verification']
  ]
  s.generated??={}
- proposed.forEach((row,i)=>row.forEach((v,j)=>{
+ planSources().forEach((source,i)=>proposed[source]?.forEach((v,j)=>{
   const k=planKey(i,j)
   if(!s.cleared?.[k]&&(!s.fields[k]||s.generated[k]===s.fields[k]))s.fields[k]=s.generated[k]=v
  }))
@@ -492,6 +525,7 @@ function planHelp(){
 
 function planTable(print){
  const rows=planRows().map((row,i)=>row.map((v,j)=>print?esc(v||'—'):'<textarea rows="3" maxlength="1200" aria-label="'+planCols[j]+' row '+(i+1)+'" data-store="fields" data-key="'+planKey(i,j)+'">'+esc(v)+'</textarea>'))
+ if(!print)rows.forEach((row,i)=>row[0]+=rowButton('Implementation',i,rows.length))
  return '<div class="implementation">'+(print?'<p>Training draft · Confirm owners and deadlines.</p>':'<p>Suggested owners and due dates are editable. Days are counted from the start of the case. Verify the cause to update proposed actions.</p><div class="note" id="planHelp" role="status">'+planHelp()+'</div>')+table(planCols,rows)+(print||planCount()===50?'':btn('Add action','addAction()'))+'</div>'
 }
 function addAction(){
@@ -557,8 +591,6 @@ function fillReport(){
  put(n,4,2,s.fields['handover-0']);if(s.fixed){put(n,5,1,c.fixes[0]);put(n,5,2,c.detect)}
  put(n,6,1,result);put(n,6,2,s.fields['handover-2']);put(n,7,0,s.fields['Control plan-0-10']);put(n,7,2,s.fields['handover-1'])
  }
- if(n==='DMAIC'){put(n,0,1,gap);put(n,0,2,goal);put(n,1,0,c.defect+' per 1,000 '+c.unit);put(n,2,2,proof);put(n,3,1,action);put(n,3,3,result);put(n,4,0,s.fields['handover-1'])}
- if(n==='PDCA'){put(n,0,0,gap);put(n,0,1,goal);put(n,0,2,action);put(n,2,0,result);put(n,3,2,s.fields['handover-1'])}
  if(n==='5W2H'){put(n,0,0,c.issue);put(n,0,2,'Last review period');put(n,0,6,gap)}
  if(n==='Is / Is Not'){put(n,0,0,c.is);put(n,0,1,c.isnt);put(n,3,0,Math.round(c.count*.83)+' / 500');put(n,3,1,(c.count-Math.round(c.count*.83))+' / 500')}
  if(n==='5 Whys')guideWhys()
@@ -586,7 +618,7 @@ function metadata(){return '<div class="fields">'+meta.map(k=>'<label>'+k+'<inpu
 function printDoc(){
  let n=s.doc,wide=['A3','6M fishbone','Is / Is Not','5 Whys'].includes(n)||s.rows[n]
  let el=document.createElement('div');el.id='paper'
- el.innerHTML='<style>@page{size:'+(wide?'A3 landscape':'A4 portrait')+';margin:12mm}</style><small>TRAINING DRAFT · '+c.id+' · '+(s.closed?'EXERCISE COMPLETE':'OPEN')+'</small><h1>'+n+' · '+c.name+'</h1><div class="record">'+meta.map(k=>'<b>'+k+'</b> '+esc(s.meta[k]||'—')).join(' &nbsp; | &nbsp; ')+'</div>'+(n==='6M fishbone'?fish():'')+worksheet(n,true)+(n==='8D'||n==='DMAIC'?'<div class="evidence">'+record()+'</div>':'')
+ el.innerHTML='<style>@page{size:'+(wide?'A3 landscape':'A4 portrait')+';margin:12mm}</style><small>TRAINING DRAFT · '+c.id+' · '+(s.closed?'EXERCISE COMPLETE':'OPEN')+'</small><h1>'+n+' · '+c.name+'</h1><div class="record">'+meta.map(k=>'<b>'+k+'</b> '+esc(s.meta[k]||'—')).join(' &nbsp; | &nbsp; ')+'</div>'+(n==='6M fishbone'?fish():'')+worksheet(n,true)+(n==='8D'?'<div class="evidence">'+record()+'</div>':'')
  if(n==='A3')el.insertAdjacentHTML('beforeend','<section style="break-before:page"><h1>'+c.id+' · 4 · Cause analysis · 5 Whys</h1>'+worksheet('5 Whys',true)+'</section>')
  document.body.append(el);try{window.print()}finally{el.remove()}
 }
@@ -604,8 +636,8 @@ function csv(n){
  download(c.id+'-'+n+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')
 }
 function help(){
- $('work').innerHTML='<h2>Lead the investigation</h2><p>Use the highlighted next step to move from a measured gap to containment, evidence, virtual tests and a control plan. The eight cases use scripted training data. A trial teaches the logic of verification. It cannot validate changes on real equipment.</p><h3>Choose a reporting method</h3><p>8D supports a formal corrective action response. A3 gives a single-sheet management summary. DMAIC records a project and its gate reviews. PDCA documents an improvement cycle. Change methods without losing the underlying case.</p><p>Use Case file to edit an individual form, copy evidence into empty fields and print it. Record approval references only after review. These are general training templates. Use the applicable customer form and site rating rules for formal submissions.</p><h3>Companion labs · open separately</h3>'+[['msa','Check the measurement system'],['spc','Monitor stability'],['inference','Select a statistical test'],['doe','Design a confirmation experiment'],['reliability','Review failure modes and PFMEA'],['supply-chain','Investigate material flow'],['monte-carlo','Quantify uncertainty']].map(([slug,title])=>'<p>'+link(slug)+title+'</a></p>').join('')+'<h3>Method references</h3>'+[['eight-disciplines-8d','8D'],['dmaic','DMAIC'],['pdca-cycle','PDCA'],['fishbone','Fishbone']].map(([href,label])=>'<a target="_blank" rel="noopener" href="https://asq.org/quality-resources/'+href+'">ASQ · '+label+'</a>').join(' &nbsp; ')+ '<p>'+btn('Return to case','draw()')+'</p>'
- (simple?$('work'):$('tabs')).scrollIntoView()
+ $('work').innerHTML='<h2>Lead the investigation</h2><p>Use the highlighted next step to move from a measured gap to containment, evidence, virtual tests and a control plan. The eight cases use scripted training data. A trial teaches the logic of verification. It cannot validate changes on real equipment.</p><h3>Choose a reporting method</h3><p>8D supports a formal corrective action response. A3 gives a single-sheet management summary. Change methods without losing the underlying case.</p><p>Use Case file to edit an individual form, copy evidence into empty fields and print it. Record approval references only after review. These are general training templates. Use the applicable customer form and site rating rules for formal submissions.</p><h3>Companion labs · open separately</h3>'+[['msa','Check the measurement system'],['spc','Monitor stability'],['inference','Select a statistical test'],['doe','Design a confirmation experiment'],['reliability','Review failure modes and PFMEA'],['supply-chain','Investigate material flow'],['monte-carlo','Quantify uncertainty']].map(([slug,title])=>'<p>'+link(slug)+title+'</a></p>').join('')+'<h3>Method references</h3>'+[['eight-disciplines-8d','8D'],['fishbone','Fishbone']].map(([href,label])=>'<a target="_blank" rel="noopener" href="https://asq.org/quality-resources/'+href+'">ASQ · '+label+'</a>').join(' &nbsp; ')+ '<p>'+btn('Return to case','draw()')+'</p>'
+ $('tabs').scrollIntoView()
 }
 $('work').addEventListener('change',e=>{
  if(!['A3','5 Whys'].includes(s.doc)||!e.target.dataset.key?.startsWith(sheetKey('5 Whys')+'-'))return
@@ -621,6 +653,7 @@ $('work').oninput=e=>{
  s[store][key]=e.target.value
  if(store==='fields'){if(s.generated)delete s.generated[key];s.cleared??={};s.cleared[key]=!e.target.value.trim()}
  if(s.closed&&(key.startsWith('CAPA-')||key.startsWith('Control plan-')||key.startsWith('handover-'))){s.closed=false;$('tag').textContent=c.id+' · REVIEW REOPENED';$('next').textContent='Continue → Control';$('line').textContent='Verified'}
+ controlProgress()
  if($('planHelp'))$('planHelp').textContent=planHelp()
  if($('diagram'))$('diagram').innerHTML=fish()
  save()
@@ -641,6 +674,7 @@ $('file').onchange=async e=>{
  let {case:i,version,state:v}=JSON.parse(await f.text())
  const num=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max
  const check=t=>{if(!t)throw Error()}
+ migrateMethod(v)
  check(version===1&&num(i,7)&&num(v.step,7)&&Object.hasOwn(forms,v.doc)&&methods.includes(v.method||'8D')&&num(v.spent,100000000))
  for(let k of ['rows','fields','meta'])check(v[k]&&Object.getPrototypeOf(v[k])===Object.prototype)
  for(let k of ['fields','meta'])check(Object.values(v[k]).every(t=>typeof t==='string'&&t.length<=2000))
@@ -682,7 +716,7 @@ function example(){
  write('6M fishbone',4,['UT repeatability','E03 · reference checks pass','Unlikely explanation'])
  write('6M fishbone',0,['Shift setting differences','Same symptom on both shifts','Review setup logs'])
  write('6M fishbone',5,['Ambient conditions','No direct measurement','Unresolved'])
- for(let name of ['A3','Is / Is Not','5W2H','5 Whys','DMAIC','PDCA','Benefits']){s.doc=name;fillReport()}
+ for(let name of ['A3','Is / Is Not','5W2H','5 Whys','Benefits']){s.doc=name;fillReport()}
  s.doc='8D';s.feedback='Worked example · fictional evidence. Approval and closure intentionally pending.';wide=false;$('view').textContent='Full facility';draw();paint(true)
 }
 

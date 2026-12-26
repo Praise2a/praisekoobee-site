@@ -29,43 +29,6 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 }
 #work .phoneFish svg,#work .fishwrap svg{max-height:none}#work .fishwrap svg{max-width:1100px;margin:auto}
 .cause{cursor:pointer}.cause:hover rect,.cause:focus rect{fill:#d9f2ec}#whyGuide{padding:14px;background:#e9f6f3;overflow-wrap:anywhere}#whyGuide select{width:100%;min-width:0}
-#more{margin:0}#more[open]{flex-basis:100%}#more summary{cursor:pointer;padding:9px}
-@media screen{
-.easy #tabs,.easy .console .row,.easy #msg,.easy .brand,.easy #tag{display:none}
-.easy main{max-width:900px}
-.easy h1{font-size:clamp(22px,3vw,32px)}
-.easy .grid{grid-template-columns:34% 1fr;gap:10px}
-.easy .stage{min-height:190px}
-.easy .console{padding:15px}
-.easy #work{scroll-margin-top:12px}
-.easy #work progress{display:block;width:100%;height:8px;margin:10px 0 18px;accent-color:#087568}
-.pick{border:none;margin:16px 0;padding:0;min-width:0}
-.pick legend{font-weight:bold}
-.pick label{display:flex;align-items:center;gap:12px;margin:9px 0;padding:13px;border:1px solid #c8d8dc;border-radius:9px;font-size:15px;cursor:pointer}
-.pick input{width:18px;height:18px;flex:none;accent-color:#087568}
-.pick label:has(:checked){background:#e9f6f3;border-color:#087568}
-.pick button:disabled{opacity:.55}
-.easy #work>button:first-of-type,.easy .pick button{background:#09665f;color:white;margin:12px 0}
-.easy #work [hidden]{display:none!important}
-@media(max-width:700px){
-.easy .grid{display:flex;flex-direction:column-reverse}
-.easy .stage{min-height:150px}
-.easy .console h2{font-size:21px}
-.easy .console p{margin:4px 0}
-.easy .plan label:first-child{flex-basis:100%}
-.easy header{padding:12px}
-}
-}
-@media screen and (max-width:700px){
-.easy main{display:flex;flex-direction:column}
-.easy .grid{display:contents}
-.easy .stage{order:2;margin-top:14px}
-.easy footer{order:3}
-.easy .console{margin-bottom:10px}
-.easy #more{border:none;padding:0}
-.easy .plan{margin:8px 0;align-items:center}
-.easy #work{min-width:0}
-}
 #a3Fish .branchlist{display:none}
 #inlineWhy,#a3Fish{min-width:0;overflow-wrap:anywhere}
 #inlineWhy #whyGuide{padding:12px}
@@ -74,3 +37,5 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 .implementation th:first-child{width:40%}
 .implementation td textarea{width:100%;min-width:0}
 .implementation td{white-space:normal;overflow-wrap:anywhere}
+#work .removeRow{display:block;font-size:12px;padding:5px 8px;margin-top:5px;color:#943526;background:white;border-color:#dec1bc}
+#work textarea.needed{border:2px solid #ad6012;background:#fff7e6}#controlTools button[hidden]{display:none}

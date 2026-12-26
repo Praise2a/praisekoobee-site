@@ -34,12 +34,11 @@ const cases=[
  'The board showed total output but hid queue age.','Monitor queue age by station and escalate blocked transfers.','Protect priority orders and reconcile the queue with dispatch.']
 ].map(([name,cam,issue,unit,defect,is,isnt,count,loss,voice,log,check,causes,fixes,escape,detect,contain],i)=>({name,cam,issue,unit,defect,is,isnt,count,loss,voice,log,check,causes,fixes,escape,detect,contain,id:'NL-'+String(101+i),safe:i===6}))
 const stages=['Define','Contain','Evidence','Root cause','Correct','Verify','Control','Case file']
-const methods=['8D','A3','DMAIC','PDCA']
+const methods=['8D','A3']
 const phases=[
  ['D0–D2','D3','D4','D4','D5','D6','D7','D8'],
  ['Background','Current condition','Current condition','Cause analysis','Countermeasures','Results','Follow-up','Review'],
- ['Define','Measure','Measure','Analyze','Improve','Improve','Control','Handover'],
- ['Plan','Plan','Plan','Plan','Do','Check','Act','Review']]
+]
 const branches=['People','Machine','Method','Material','Measurement','Environment']
 const forms={
  '8D':[
@@ -53,8 +52,6 @@ const forms={
  ['D7 · Prevent recurrence','PFMEA / control plan revisions','Work instructions and training','Horizontal deployment and audit date'],
  ['D8 · Recognize and close','Lessons learned','Team recognition','Customer concurrence / closure reference','Open risks and follow-up']],
  'A3':[['1 · Background','Business need'],['2 · Current condition','Observed gap'],['3 · Target condition','Measurable goal and date'],['4 · Cause analysis','Mechanism and evidence'],['5 · Countermeasures','Actions and rationale'],['6 · Implementation plan','Who, what and when'],['7 · Check results','Actual versus target'],['8 · Follow-up','Standardization and next check']],
- 'DMAIC':[['Define · Project charter','Business case','Problem statement','SMART goal','Scope in / out','Voice of customer and CTQs','Sponsor, belt and team','Milestones and resources','Suppliers, inputs, process, outputs, customers'],['Measure','Operational definition and unit','Sampling plan and data sources','Measurement system assessment','Baseline capability and cost of poor quality'],['Analyze','Stratification and Pareto findings','Candidate causes and test design','Verified causes / evidence','Assumptions and limitations'],['Improve','Alternatives and decision criteria','Pilot design and implementation','Risk assessment and change approval','Results and financial impact'],['Control','Monitoring and reaction plan','Ownership transfer and training','Finance validation','Sustainment audit and closure']].map(a=>a.concat(['Gate decision / open items','Reviewer and review date'])),
- 'PDCA':[['Plan','Problem and baseline','Aim and prediction','Proposed change','Measures, sample and schedule'],['Do','Owner and start date','Trial conditions','Observations and deviations'],['Check','Actual results','Expected versus actual','Unintended consequences'],['Act','Adopt, adapt or abandon','Standard work and ownership','Next cycle and due date']],
  '5W2H':[['Problem definition','What happened?','Where observed?','When did it begin?','Who is affected?','Why does it matter?','How was it detected?','How much / how many?']],
  'Is / Is Not':['What','Where','When','Extent'].map(n=>[n,'Is','Is not','Distinction','Change / timing','Evidence reference']),
  '5 Whys':['Occurrence','Escape','System'].flatMap(t=>Array.from({length:5},(_,i)=>[t+' · Why '+(i+1),'Question','Answer / causal link','Evidence ID or verification needed'])),
