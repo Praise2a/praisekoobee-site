@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monte Carlo Simulation &amp; Risk Lab | Praise Koobee</title>
+<link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head>
+<body>
+<header><div><a href="/learning-hub/engineering-lab/">‹ &nbsp; PRAISE KOOBEE &nbsp; / &nbsp; ENGINEERING LAB</a>
+<h1>Monte Carlo Simulation &amp; Risk</h1></div><div class="brand">NORTHLINE &nbsp; / &nbsp; STEEL &amp; TUBE<br><span>Alberta mill &nbsp; · &nbsp; Simulated operations &nbsp; · &nbsp; CAD</span></div></header>
+<main>
+<div class="row plan"><label>Decision<select id="case"></select></label><label>Trials<select id="n"><option>1000</option><option selected>10000</option><option>25000</option><option>50000</option></select></label><label>Seed<input id="seed" type="number" min="1" max="999999999" value="42"></label><button id="restore">Reset assumptions</button></div>
+<div class="grid">
+<section class="stage"><div id="floor"></div><div class="strip"><b id="mode">Mill</b><span id="line">Ready</span><button id="view">Full facility</button></div></section>
+<section class="console"><small id="tag"></small><h2 id="title"></h2><p id="brief"></p>
+<div class="row"><label>Loss limit · CAD<input id="limit" type="number" step="any"></label><label>Fixed fee · CAD<input id="fee" type="number" min="0" step="any"></label></div>
+<div class="row"><label><span id="lever"></span><input id="effect" type="number" min="0" max="100" step="any"></label><label>Max breach risk (%)<input id="risk" type="number" min="0" max="100" value="15" step="any"></label></div>
+<div class="row actions"><button id="run" class="primary">▶ Run simulation</button><button id="edit">Edit inputs ↓</button></div><progress id="progress" max="1" value="0"></progress><div id="status" role="status"></div></section></div>
+<details id="setup"><summary>Input distributions &amp; disruption risk</summary><p>Use historical ranges or engineering estimates for one decision period. Select Fixed to hold an input at the middle value.</p>
+<div class="inputs" id="inputs"></div><div class="row"><label><span id="event"></span> (%)<input id="chance" type="number" min="0" max="100" step="any"></label><label>Dependence of inputs 1 &amp; 2<select id="rho"><option value="0">Independent</option><option value="-0.75">Strong negative (−0.75)</option><option value="-0.4">Moderate negative (−0.4)</option><option value="0.4">Moderate positive (+0.4)</option><option value="0.75">Strong positive (+0.75)</option></select></label><button class="primary" id="rerun">Run with these inputs</button></div>
+<p id="formula"></p></details>
+<div id="results" hidden><div id="kpi"></div><nav id="tabs"></nav><section id="work"></section>
+<div class="row actions"><button id="csv">Download trials CSV</button><button id="report">Print decision report</button></div></div>
+<footer>Northline Steel &amp; Tube · Training model with illustrative data · CAD · Probability functions from jStat 1.9.6</footer>
+</main><script src="jstat.min.js"></script><script src="engine.js"></script><script src="lab.js"></script><script type="module" src="floor.js"></script></body></html>
