@@ -230,8 +230,19 @@ function inspectRecord(i){
  if(!s.seen.includes(i)){s.seen.push(i);s.spent+=120}
  msg(s.seen.length+'/4 records collected. '+(s.seen.length===4?'Compare explanations in Root cause.':'Check the other sources.'));draw()
 }
+function openFish(){
+ if(running)return
+ file('6M fishbone')
+ $('diagram').scrollIntoView({block:'start'})
+}
+function phoneFish(){
+ return '<figure class="phoneFish" aria-label="Six category fishbone diagram"><figcaption>6M · Cause and effect</figcaption><div class="ribs">'+branches.map((b,i)=>{
+ let v=s.fields['6M fishbone-'+i+'-0']||'Add a hypothesis'
+ return '<div class="rib"><strong>'+b+'</strong><span>'+esc(v)+'</span></div>'
+ }).join('')+'</div><div class="effect"><small>EFFECT</small>'+esc(c.defect)+'</div></figure>'
+}
 function fish(){
- return branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 960 315" role="img" aria-label="Six category fishbone diagram"><path d="M12 156H755" stroke="#174961" stroke-width="3"/><rect x="745" y="124" width="210" height="65" rx="8" fill="#15394b"/><text x="850" y="161" text-anchor="middle" fill="white">'+c.defect+'</text>'+branches.map((b,j)=>{
+ return phoneFish()+branchList()+'<div class="scroll fishwrap"><svg class="fish" viewBox="0 0 960 315" role="img" aria-label="Six category fishbone diagram"><path d="M12 156H755" stroke="#174961" stroke-width="3"/><rect x="745" y="124" width="210" height="65" rx="8" fill="#15394b"/><text x="850" y="161" text-anchor="middle" fill="white">'+c.defect+'</text>'+branches.map((b,j)=>{
  let x=12+j%3*228,y=j<3?16:300,dir=j<3?1:-1
  let t=s.fields['6M fishbone-'+j+'-0']||'Add a hypothesis'
  let lines=t.match(/.{1,27}/g)||[]
