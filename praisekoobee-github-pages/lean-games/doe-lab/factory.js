@@ -6,6 +6,12 @@ const V=(...p)=>new T.Vector3(...p);
 const targets={
  overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
  plant:[[6.51,1.91,-.92],[6.51,8.42,28.37],46],
+ walkthrough:[[3.5,1.5,0],[-12,4.5,11.5],52],
+ dispatch:[[31,1.3,1.4],[35,5.2,10.0],46],
+ coilcar:[[-16.5,1,0],[-13.0,4.2,8.8],46],
+ accumulator:[[-8.1,1.7,-2.8],[-5.5,5.8,7.5],43],
+ runout:[[30.2,1.4,0],[33.8,5.5,8.0],45],
+ bundler:[[32.25,1.2,3.0],[34.5,4.7,10],43],
  coil:[[-11.86,1.67,-4.47],[-10.2,3.79,-.6],47],
  uncoiler:[[-10,1.52,0],[-7.55,3.43,4.29],44],
  forming:[[-4.8,1.44,0],[-1.68,3.91,4.79],43],
@@ -211,7 +217,7 @@ function floorSound(container,current){
   document.removeEventListener('visibilitychange',sync);button.remove();context?.close()
  }}
 }
-export function createFactory(container,onPick,onState,onVehicle){
+export function createFactory(container,onPick,onState,onVehicle,options={}){
  let canvas=document.createElement('canvas');
  canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab';
  canvas.setAttribute('aria-label','Tube line. Drag to orbit, select a machine to operate it.');
@@ -221,7 +227,7 @@ export function createFactory(container,onPick,onState,onVehicle){
  const params=new URLSearchParams(location.search);
  let flatFov,renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
- let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
+ let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{},enhancedCrew:!!options.enhanced};
  const local=onState?null:floorSound(container,()=>state)
  const displays=instruments(container,camera)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -233,10 +239,10 @@ export function createFactory(container,onPick,onState,onVehicle){
    snap(focusID);dirty=true;
  }
  function snap(id){
-   const {c,eye,f}=config(id,camera.aspect,flat);
+   const {c,eye,f}=config(flat&&id==='walkthrough'?'plant':flat&&['dispatch','runout','bundler'].includes(id)?'inspection':flat&&['coilcar','accumulator'].includes(id)?'uncoiler':id,camera.aspect,flat);
    pending=null;camera.position.copy(eye);camera.lookAt(c);camera.fov=f;camera.updateProjectionMatrix();camera.updateMatrixWorld();
    if(orbit){orbit.target.copy(c);orbit.update()}
-   if(flat){flatFov=f;flat.focus(id)}
+   if(flat){flatFov=f;flat.focus(['walkthrough'].includes(id)?'plant':['dispatch','runout','bundler'].includes(id)?'inspection':['coilcar','accumulator'].includes(id)?'uncoiler':id)}
    dirty=true;
  }
  function focus(id){
@@ -288,7 +294,7 @@ export function createFactory(container,onPick,onState,onVehicle){
   }
  }
  function update(next){
-   state={...state,...next};dispatch();onState?.(state);local?.sync();
+   state={...state,...next};if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;dispatch();onState?.(state);local?.sync();
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -298,8 +304,8 @@ export function createFactory(container,onPick,onState,onVehicle){
    const active=!state.unsafe&&(state.running||state.reject);
    if(flat&&!dirty&&!active&&focusID==='coil'&&!local?.enabled&&!onVehicle)return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
-   const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;t+=dt;
-   if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
+   const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;else t+=dt;
+   if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;else if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
    dirty=false;
    if(pending){
      const a=Math.max(0,Math.min(1,(at-pending.at)*(state.rate||1)/550)),p=a*a*(3-2*a);
@@ -344,7 +350,7 @@ export function createFactory(container,onPick,onState,onVehicle){
    orbit.minAzimuthAngle=-1.48;orbit.maxAzimuthAngle=1.48;
    orbit.addEventListener('start',()=>{pending=null});
    orbit.addEventListener('change',()=>{dirty=true});
-   mill=makeMill(scene,renderer,small);mill.update(state);
+   mill=makeMill(scene,renderer,small,options);mill.update(state);
  }catch(error){
    if(params.get('flat')!=='1'&&!['Software graphics','No WebGL2'].includes(error.message))console.warn('Using the mill stills:',error.message);
    useStills();
