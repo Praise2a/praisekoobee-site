@@ -1,3 +1,4 @@
+import {annual,exportYear} from './annual.js'
 import {closeDay,reviewPeriod} from './period.js'
 import {names,roles,newMill,board,review,promote,certificate} from './career.js'
 import {dashboard,readStudy,applyStudy} from './exchange.js'
@@ -19,7 +20,7 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career']
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career','Year plan']
 const defaults=()=>({span:1,drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
@@ -163,16 +164,16 @@ function trend(){
 }
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
- if(end&&tab!==7&&tab!==9)tab=5
+ if(end&&tab!==7&&tab!==9&&tab!==10)tab=5
  promote(profile,review(plants()))
  $('portfolio').textContent='Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9,i===tab?'active':'')).join('')
+ $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9&&i!==10,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile),()=>annual(s,plan,names[site])][tab]()
  $('meeting').innerHTML=end?'':briefing(r,last)
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
@@ -201,7 +202,7 @@ document.addEventListener('click',e=>{
  if(!action||busy)return
  const i=Number(action.slice(-1))
  if(action.startsWith('tab')){
-  tab=i
+  tab=Number(action.slice(3))
   if(e.target.closest('#meeting,#portfolio'))$('nav').scrollIntoView({block:'start'})
  }
  if(action==='switchMill'){
@@ -225,6 +226,11 @@ document.addEventListener('click',e=>{
   if(s.period.end>=s.period.start){s.periodHistory??=[];s.periodHistory.push(s.period)}
   delete s.period
   plan.span=1
+ }
+ if(action==='exportYear')return exportYear(s,plan,names[site])
+ if(action==='resetYear'){
+  const {year,month,seed}=s.annual||{}
+  s.annual={year,month,seed}
  }
  if(action==='assign'){
   s.tasks??=[]
@@ -255,7 +261,10 @@ $('work').onchange=$('plan').onchange=e=>{
  const {day,field}=e.target.dataset
  const value=Number(e.target.value)
  const fin=e.target.dataset.fin
- if(fin){
+ if(e.target.dataset.year){
+  s.annual??={}
+  s.annual[e.target.dataset.year]=value
+ }else if(fin){
   if(!e.target.value||!e.target.checkValidity()){e.target.value='';e.target.required=true;e.target.reportValidity();return}
   if(fin==='annual'){s.savings??={};s.savings[s.caseId??0]=value}
   else s[fin]=value
@@ -479,8 +488,9 @@ $('speed').onchange=()=>{
  save()
 }
 display()
-if(!live&&new URLSearchParams(location.search).get('view')==='career'){
- tab=9
+const view=new URLSearchParams(location.search).get('view')
+if(!live&&['career','year'].includes(view)){
+ tab=view==='year'?10:9
  render()
  requestAnimationFrame(()=>$('nav').scrollIntoView({block:'start'}))
 }
