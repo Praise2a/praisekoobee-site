@@ -392,11 +392,19 @@ function verify(){
  return '<h2>Check sustained performance</h2><p>Use three separate simulated windows of 1,000 '+c.unit+'. Every window must meet the target and every detection challenge must pass. Pilot observations are excluded.</p>'+(s.verified?trend()+results():btn('Run three verification windows · $900','validateRun()'))+worksheet('8D',false,6)+tool('Benefits')+(s.verified?btn('Build the control plan','jump(6)'):'')
 }
 function validateRun(){animate(()=>{s.windows=c.safe?[0,0,0]:[8+id,12+id,7+id];s.spent+=900;s.verified=s.windows.every(v=>v<=(c.safe?0:20))&&s.runs.at(-1).missed===0;msg('Three windows passed. Assign a control owner and define the response.')})}
+function emptyRegister(){
+ return ['CAPA','Control plan'].find(name=>s.rows[name]===0)
+}
 function controlProgress(){
  if(!$('coverage'))return
  const fields=[...document.querySelectorAll('#work textarea[data-store="fields"]')]
  const blanks=fields.filter(t=>!t.value.trim())
  fields.forEach(t=>t.classList.toggle('needed',!t.value.trim()))
+ if(emptyRegister()){
+  $('coverage').textContent='Select Add row in '+emptyRegister()+' to continue. Each register needs an entry for closure.'
+  $('nextGap').hidden=true
+  return
+ }
  const done=fields.length-blanks.length
  $('coverage').textContent=Math.floor(100*done/fields.length)+'% filled · '+done+' of '+fields.length+' fields · '+(blanks.length?blanks.length+' remaining':'Review entries before checking closure')
  $('nextGap').hidden=!blanks.length
@@ -405,7 +413,42 @@ function nextGap(){
  const t=document.querySelector('#work textarea.needed')
  if(t){t.focus();t.scrollIntoView({block:'center',inline:'center'})}
 }
-function autoControl(){
+function guideControl(){
+ if(emptyRegister()){
+  const add=document.querySelector('#work [data-add="'+emptyRegister()+'"]')
+  add?.focus()
+  add?.scrollIntoView({block:'center'})
+  return
+ }
+ const dialog=$('controlGuide')
+ const blank=[...document.querySelectorAll('#work textarea.needed')]
+ const field=blank[0]
+ if(!field){
+  dialog.innerHTML='<h2 id="guideTitle">All fields filled</h2><p>Review the handover, actions and control plan. Training closure checks completeness only. Pending approvals still require review.</p><button onclick="this.closest(\'dialog\').close()">Review tables</button> <button class="primary" onclick="this.closest(\'dialog\').close();closeTraining()">Check closure readiness</button>'
+ }else{
+  field.scrollIntoView({block:'center',inline:'center'})
+  const parts=field.dataset.key.split('-'),group=parts.slice(0,-1).join('-'),col=Number(parts.at(-1))
+  const action=group.startsWith('CAPA')
+  const title=group==='handover'?field.parentElement.firstChild.textContent:field.getAttribute('aria-label')
+  const suggestion=controlDraft()[group]?.[col]||''
+  const hints=group==='handover'?['Describe the system gap and proposed change.','Name a reviewer and review date.','State when containment can end and who authorizes it.']:action?
+  ['Identify the finding and its source.','Describe the immediate protection.','Link the cause to trial results.','Classify the action.','Describe the corrective change.','Record the risk assessment or mark it pending.','Name the person or role responsible.','Set a proposed deadline.','Record actual progress.','Use the actual completion date or mark it pending.','Cite the pilot results.','Set a measurable acceptance target.','Record follow-up findings and review timing.','Describe what could still fail.','Record the actual reviewer or leave verification pending.','Never invent a signature. Record pending approval until authorized.']:
+  ['Identify the operation.','Name the equipment that controls this characteristic.','Use the characteristic reference from the plan.','Name the product outcome being checked.','Identify the process variable to monitor.','Use the approved classification or mark it pending.','Use approved limits only. Flag unavailable limits for review.','Specify the instrument or inspection method.','State how many units to check.','State when to check.','Describe the control and record.','Assign the responsible role.','Explain what to isolate and who to notify.','Identify the authorized release role or mark it pending.']
+  dialog.innerHTML='<small>'+esc(group.split('-')[0])+' · '+blank.length+' remaining</small><h2 id="guideTitle">'+esc(title)+'</h2><p>'+hints[col]+'</p><label>'+(suggestion?'Suggested entry · edit as needed':'Enter details for this additional row')+'<textarea id="guideValue" required rows="3" maxlength="'+field.maxLength+'"></textarea></label><button class="primary" id="acceptGuide">Save and continue</button> <button id="exitGuide">Return to field</button>'
+  const input=$('guideValue')
+  input.value=suggestion
+  $('exitGuide').onclick=()=>{dialog.close();field.focus()}
+  $('acceptGuide').onclick=()=>{
+   if(!input.value.trim()){input.value='';input.reportValidity();return}
+   field.value=input.value.trim()
+   field.dispatchEvent(new Event('input',{bubbles:true}))
+   guideControl()
+  }
+ }
+ if(!dialog.open)dialog.showModal()
+ dialog.querySelector('button').focus()
+}
+function controlDraft(){
  if(!s.verified||s.closed)return
  const m=maps[id],owner=c.safe?'EHS lead':'Quality lead'
  const [equipment,sample,frequency]=[
@@ -424,6 +467,17 @@ function autoControl(){
  'CAPA-0':[s.defined||c.issue,c.contain,c.causes[0]+(trial?' · '+[trial.x,trial.y,trial.z].join(' → ')+' per 200':''),'Corrective',c.fixes[0]+' · '+c.detect,'Pending site risk assessment','Proposed · '+owner,'Proposed · Day 10','Verified in simulation only','Pending confirmation',run?run.count+' findings per 500 · '+run.missed+' missed per 20':'Review pilot record',c.safe?'Zero observed incursions':'≤20 findings per 1,000 in each window',s.windows.join(', ')+' per 1,000 · Review date pending','Recurrence possible if controls fail. Reassess on site.','Pending independent review','Pending approval'],
  'Control plan-0':[c.name,equipment,c.id+'-01',c.defect,m[10],'Pending site classification','Confirm approved site limits before use',m[11],'Proposed · '+sample,'Proposed · '+frequency,c.detect,'Proposed · '+owner,c.contain,'Pending written site authorization']
  }
+ return rows
+}
+function autoControl(){
+ if(emptyRegister()){
+  const add=document.querySelector('#work [data-add="'+emptyRegister()+'"]')
+  add?.focus()
+  add?.scrollIntoView({block:'center'})
+  return
+ }
+ const rows=controlDraft()
+ if(!rows)return
  for(const [group,values] of Object.entries(rows))values.forEach((value,j)=>{
   const k=group+'-'+j
   if(!s.fields[k]?.trim()){s.fields[k]=value;delete s.cleared?.[k]}
@@ -436,9 +490,16 @@ function control(){
  '<p>Complete the first CAPA and control-plan rows below. Document a systemic cause, a review date and the authority for removing containment. Training closure does not approve equipment restart or product release.</p>'+
  fields('handover',['Systemic cause and process change','Next review date and owner','Containment removal criteria and authority'])+
  '<h3>Corrective and preventive actions</h3>'+register('CAPA',false)+'<h3>Control plan</h3>'+register('Control plan',false)+
- (s.closed?note('Training review completed. Retain authorization records separately.'):btn('Check closure readiness','closeTraining()'))+tool('8D')+tool('A3')
+ (s.closed?note('Training review completed. Retain authorization records separately.'):'<dialog id="controlGuide" aria-labelledby="guideTitle"></dialog><button class="primary" onclick="guideControl()">Guide me</button> '+btn('Check closure readiness','closeTraining()'))+tool('8D')+tool('A3')
 }
 function closeTraining(){
+ if(emptyRegister()){
+  const add=document.querySelector('#work [data-add="'+emptyRegister()+'"]')
+  add?.focus()
+  add?.scrollIntoView({block:'center'})
+  return
+ }
+ if($('controlGuide')&&document.querySelector('#work textarea.needed'))return guideControl()
  if(s.guided!==false&&document.querySelector('#missing')&&[...document.querySelectorAll('#work [data-store="fields"]')].some(t=>!t.value.trim())){findBlank();return}
  if(!s.verified)return
  for(let i=0;i<3;i++)if(!s.fields['handover-'+i]?.trim())return alert('Complete the three handover fields.')
@@ -449,7 +510,7 @@ function closeTraining(){
  s.closed=true;msg('Training review complete. Field presence checked. Approval and effectiveness require human review.');jump(7)
 }
 function rowButton(name,i,count){
- const action=count===1?'Clear':'Remove'
+ const action='Remove row'
  return '<button class="removeRow" aria-label="'+action+' '+name+' row '+(i+1)+'" onclick="removeRow(\''+name+'\','+i+')">'+action+'</button>'
 }
 function removeRow(name,index){
@@ -457,7 +518,7 @@ function removeRow(name,index){
  if(running||index<0||index>=count)return
  const cols=plan?planCols:forms[name]
  const key=plan?planKey:(i,j)=>name+'-'+i+'-'+j
- if(cols.some((_,j)=>s.fields[key(index,j)]?.trim())&&!confirm((count===1?'Clear':'Remove')+' '+name+' row '+(index+1)+' and its entries?'))return
+ if(cols.some((_,j)=>s.fields[key(index,j)]?.trim())&&!confirm('Remove'+' '+name+' row '+(index+1)+' and its entries?'))return
  s.cleared??={}
  for(let i=index;i<count;i++)cols.forEach((_,j)=>{
   const k=key(i,j),next=key(i+1,j)
@@ -472,9 +533,9 @@ function removeRow(name,index){
   const ids=planSources()
   ids.splice(index,1)
   s.planSources=ids.length?ids:[-1]
-  s.planCount=Math.max(1,count-1)
+  s.planCount=count-1
  }else{
-  s.rows[name]=Math.max(1,count-1)
+  s.rows[name]=count-1
   s.closed=false
  }
  draw()
@@ -484,10 +545,10 @@ function planSources(){
 }
 function register(name,print){
  let labels=forms[name]
- return table(['ID',...labels],Array.from({length:s.rows[name]},(_,i)=>[''+(i+1)+(print?'':rowButton(name,i,s.rows[name])),...labels.map((v,j)=>{
+ return (!print&&!s.rows[name]?note('No rows. Select Add row to start a new entry.'):'')+table(['ID',...labels],Array.from({length:s.rows[name]},(_,i)=>[''+(i+1)+(print?'':rowButton(name,i,s.rows[name])),...labels.map((v,j)=>{
  let k=name+'-'+i+'-'+j
  return print?esc(s.fields[k]||'—'):'<textarea aria-label="'+esc(v)+' row '+(i+1)+'" maxlength="1200" data-store="fields" data-key="'+esc(k)+'">'+esc(s.fields[k])+'</textarea>'
- })]))+(print?'':btn('Add row',"addRow('"+name+"')")+btn('Export register CSV',"csv('"+name+"')"))
+ })]))+(print?'':'<button data-add="'+name+'" onclick="addRow(this.dataset.add)">Add row</button>'+btn('Export register CSV',"csv('"+name+"')"))
 }
 function addRow(n){if(s.rows[n]>=100)return alert('This register holds 100 rows.');s.rows[n]++;s.closed=false;draw()}
 function matrix(name){
@@ -499,7 +560,7 @@ function trend(){
  return '<svg viewBox="0 0 480 145" role="img" aria-label="Findings per thousand by window"><g font-family="Arial" font-size="12" fill="#163f55">'+vals.map((v,j)=>'<rect x="'+(36+110*j)+'" y="'+y(v)+'" width="58" height="'+(110-y(v))+'" fill="'+(j?'#087164':'#af5525')+'"/><text text-anchor="middle" x="'+(65+110*j)+'" y="'+(y(v)-5)+'">'+v+'</text><text x="'+(65+110*j)+'" y="129" text-anchor="middle">'+labels[j]+'</text>').join('')+'<path d="M15 '+y(c.safe?0:20)+'H460" stroke="#922d1c" stroke-dasharray="5 3"/><text x="464" y="'+y(c.safe?0:20)+'">'+(c.safe?0:20)+'</text></g></svg>'
 }
 const planCols=['Action','Owner','Due date','Status']
-function planCount(){return Number.isInteger(s.planCount)&&s.planCount>=1&&s.planCount<=50?s.planCount:3}
+function planCount(){return Number.isInteger(s.planCount)&&s.planCount>=0&&s.planCount<=50?s.planCount:3}
 function planKey(i,j){return i===0&&j===0?'A3-5-0':'Plan-'+i+'-'+j}
 function planRows(){
  return Array.from({length:planCount()},(_,i)=>planCols.map((_,j)=>s.fields[planKey(i,j)]||''))
@@ -519,6 +580,7 @@ function proposePlan(){
  }))
 }
 function planHelp(){
+ if(!planCount())return 'Select Add action to start a new plan.'
  const missing=planRows().flatMap((row,i)=>row.map((v,j)=>v.trim()?null:[i,j]).filter(Boolean))[0]
  return missing?'Complete row '+(missing[0]+1)+' · '+planCols[missing[1]]+'. '+['Describe one specific change.','Assign one accountable person or role.','Enter the agreed deadline.','Record current progress and the evidence needed to close.'][missing[1]]:'All rows filled. Confirm each owner and deadline before accepting the plan.'
 }
@@ -564,7 +626,7 @@ function estimate(){
 }
 
 function worksheet(name,print=false,only=-1){
- if(s.rows[name])return register(name,print)
+ if(Object.hasOwn(s.rows,name))return register(name,print)
  if(print&&['Is / Is Not','5 Whys','6M fishbone'].includes(name))return (name==='5 Whys'?'<h2>'+esc(hypothesis(whyIndex()))+'</h2>':'')+matrix(name)
  return '<div class="'+(name==='A3'?'a3':'formbody')+'">'+forms[name].map(([label,...cols],i)=>{
  if(only>=0&&i!==only)return ''
@@ -628,7 +690,7 @@ function download(filename,content,type){
 function csv(n){
  let rows=[['Case',c.id,n,'Training draft'],...meta.map(k=>[k,s.meta[k]||''])]
  if(n==='A3'||n==='5 Whys')rows.push(['Fishbone hypothesis',hypothesis(whyIndex())])
- if(s.rows[n])rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
+ if(Object.hasOwn(s.rows,n))rows.push(['ID',...forms[n]],...Array.from({length:s.rows[n]},(_,i)=>[i+1,...forms[n].map((v,j)=>s.fields[sheetKey(n)+'-'+i+'-'+j]||'')]))
  else rows.push(['Section','Field','Entry'],...forms[n].flatMap(([title,...labels],i)=>n==='A3'&&i===5?[]:labels.map((v,j)=>[title,v,s.fields[sheetKey(n)+'-'+i+'-'+j]||''])))
  if(n==='A3')rows.push(['6 · Implementation plan'],planCols,...planRows(),['Section','Field','Entry'])
  if(n==='A3')for(const form of [fishName,'5 Whys'])forms[form].forEach(([title,...cols],i)=>cols.forEach((col,j)=>rows.push([form+' · '+title,col,s.fields[sheetKey(form)+'-'+i+'-'+j]||''])))
@@ -678,7 +740,7 @@ $('file').onchange=async e=>{
  check(version===1&&num(i,7)&&num(v.step,7)&&Object.hasOwn(forms,v.doc)&&methods.includes(v.method||'8D')&&num(v.spent,100000000))
  for(let k of ['rows','fields','meta'])check(v[k]&&Object.getPrototypeOf(v[k])===Object.prototype)
  for(let k of ['fields','meta'])check(Object.values(v[k]).every(t=>typeof t==='string'&&t.length<=2000))
- check(Object.keys(v.rows).length===2&&['CAPA','Control plan'].every(k=>num(v.rows[k],100)&&v.rows[k]>0))
+ check(Object.keys(v.rows).length===2&&['CAPA','Control plan'].every(k=>num(v.rows[k],100)))
  check(Array.isArray(v.seen)&&v.seen.every(x=>num(x,3))&&Array.isArray(v.actions)&&v.actions.every(t=>typeof t==='string'))
  check(Array.isArray(v.attempts)&&v.attempts.every(t=>num(t.a,2)&&[t.x,t.y,t.z].every(x=>num(x,200))))
  check(Array.isArray(v.runs)&&v.runs.every(t=>num(t.a,2)&&num(t.g,2)&&num(t.count,500)&&num(t.missed,20)))

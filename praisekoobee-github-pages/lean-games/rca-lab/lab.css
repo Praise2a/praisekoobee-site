@@ -39,3 +39,4 @@ h1{font-size:clamp(24px,3vw,37px)}.plan label:first-child{max-width:370px}.plan 
 .implementation td{white-space:normal;overflow-wrap:anywhere}
 #work .removeRow{display:block;font-size:12px;padding:5px 8px;margin-top:5px;color:#943526;background:white;border-color:#dec1bc}
 #work textarea.needed{border:2px solid #ad6012;background:#fff7e6}#controlTools button[hidden]{display:none}
+#controlGuide{width:min(92vw,460px);padding:22px;border:1px solid #a2bfbc;border-radius:12px;color:#142f41}#controlGuide::backdrop{background:#102c4080}#controlGuide textarea{width:100%;margin:8px 0 14px}#controlGuide button{margin:4px 0}
