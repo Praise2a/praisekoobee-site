@@ -234,18 +234,19 @@ function review(rows,month,selected,scope='Month',unit='Hours',metricName='OEE')
  const sum=(group,key)=>group.reduce((a,r)=>a+r[key],0)
  const fmt=v=>v.toFixed(2)
  const day=list.filter(r=>r.date===shift.date)
- const daily=scope==='Selected date',weekly=scope==='Rolling week'
+ const daily=scope==='Selected date',weekly=scope==='Rolling week',ytd=scope==='Year to date'
+ const elapsed=rows.slice(0,rows.indexOf(shift)+1)
  const week=weekRows(rows,shift.date)
- const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week]
+ const groups=[list.filter(r=>r.shift==='Day'),list.filter(r=>r.shift==='Night'),list,[shift],day,week,elapsed]
  const subset=groups[reviewScopes.indexOf(scope)]
- const range=weekly?week:day
- const columns=daily||weekly?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
- const period=weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
+ const range=ytd?elapsed:weekly?week:day
+ const columns=daily||weekly||ytd?[range.filter(r=>r.shift==='Day'),range.filter(r=>r.shift==='Night'),range]:groups.slice(0,4)
+ const period=ytd?elapsed[0].date+' through '+label(shift):weekly?week[0].date+' – '+shift.date+(week.length<14?' · Partial week':''):daily?shift.date+' · '+(day.length===2?'Both shifts':'Partial day'):scope==='Selected shift'?label(shift):month+' · '+scope
  const row=(title,read)=>'<tr><td>'+title+'</td>'+columns.map(group=>'<td>'+(group.length?read(group):'—')+'</td>').join('')+'</tr>'
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+(weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
+ dailyTrend(list,shift,metricName,options,scope)+lossChart(groups,scope,options,period,unit)+(ytd?yearReview(elapsed,period):weekly?weekReport(week,weekRows(rows,shift.date,7),period):'')+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+(weekly||ytd?'<h3>Shift comparison · '+period+'</h3>':daily?'<h3>'+period+'</h3>'+day.map(r=>'<p><b>'+r.shift+'</b> · '+r.event+' · '+r.response+'</p>').join(''):'<p>Selected shift · '+shift.event+' · '+shift.response+'</p>')+'<div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th>'+(ytd?'<th>Year to date</th>':weekly?'<th>Week total</th>':daily?'<th>Daily total</th>':'<th>Month</th><th>Selected</th>')+'</tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
@@ -425,7 +426,7 @@ function dailyTrend(rows,selected,metric,options,scope){
  '<p>Each bar combines closed shifts by start date. Select a bar for the daily total or a crew for one shift. A dash indicates unavailable data or an undefined rate.</p></section>'
 }
 
-const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week']
+const reviewScopes=['Day','Night','Month','Selected shift','Selected date','Rolling week','Year to date']
 export function weekRows(rows,date,offset=0){
  const end=Date.parse(date)-offset*86400000
  return rows.filter(r=>{
@@ -452,4 +453,27 @@ function weekReport(current,prior,period){
  return '<section class="fyBridge fyWeek"><h3>Rolling week · '+period+'</h3><p>'+current.length+' closed shifts · '+current.length*12+' scheduled hours. The window ends on the selected shift’s start date and includes all closed shifts on that date.</p>'+
  '<div class="scroll"><table><thead><tr><th>Measure</th><th>This week</th><th>Previous week</th><th>Change</th></tr></thead><tbody>'+lines+'</tbody></table></div><p>'+
  (comparable?'Previous week · '+prior[0].date+' – '+prior.at(-1).date+'. OEE change is in percentage points.':'Comparison appears when both weeks have 14 closed shifts.')+'</p></section>'
+}
+
+function yearReview(rows,period){
+ const monthly=new Map()
+ for(const r of rows){
+  const key=r.date.slice(0,7)
+  if(!monthly.has(key))monthly.set(key,[])
+  monthly.get(key).push(r)
+ }
+ const sum=(group,key)=>group.reduce((total,r)=>total+r[key],0)
+ const number=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ let cash=0
+ const line=(name,group)=>{
+  const f=effectiveness(group)
+  return '<tr><th scope="row">'+name+'</th><td>'+group.length+'</td><td>'+number(sum(group,'tons'))+'</td><td>'+percent(f.OEE)+'</td><td>'+number(f.planned-f.good)+'</td><td>'+money(sum(group,'net'))+'</td><td>'+money(cash)+'</td></tr>'
+ }
+ const body=Array.from(monthly,([name,group])=>{
+  cash+=sum(group,'net')
+  return line(name,group)
+ }).join('')
+ return '<section class="fyBridge fyYear"><h3>Financial year to date · '+period+'</h3><p>'+rows.length+' closed shifts · '+12*rows.length+' scheduled hours. Change the selected month and shift to move the cutoff.</p>'+
+ '<div class="scroll"><table><thead><tr><th>Month</th><th>Shifts</th><th>Prime t</th><th>OEE</th><th>Lost h</th><th>Net cash</th><th>Cumulative cash</th></tr></thead><tbody>'+body+'</tbody><tfoot>'+line('Total',rows)+'</tfoot></table></div>'+
+ '<small>OEE uses total productive hours divided by scheduled hours. Cash accumulates from the first shift of this financial year. Night shifts count toward their start date.</small></section>'
 }
