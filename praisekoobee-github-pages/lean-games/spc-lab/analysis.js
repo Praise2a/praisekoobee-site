@@ -84,20 +84,72 @@ function sixpack(){
  plot('Normal Q–Q · ordered vs expected',[ordered],[expected],['Low rank','High rank'],true)+'<p>'+(ad?'Anderson–Darling A² '+fmt(ad.A)+' · approximate p '+(ad.p<.001?'&lt;0.001':fmt(ad.p))+' · '+(ad.p<.05?'Evidence against normality.':'Normality not rejected at 5%.'):'Need eight nonconstant readings.')+'</p>',
  '<h3>Capability · mean ± 3σ</h3>'+['Within','Overall'].map((v,i)=>'<p>'+v+' · '+intervals[i].map(x=>fmt(x)).join(' / ')+'</p>').join('')+'<p>'+values.map((v,i)=>['Cp','Cpk','Pp','Ppk','Cpm'][i]+' '+fmt(v,2)).join(' · ')+'</p>'].map(v=>'<div>'+v+'</div>').join('')+'</div><p>Dimensions in mm. Red points mark chart or specification breaches. The dashed Q–Q reference follows the fitted normal quantiles. Review the Capability tab to change specifications.</p>'
 }
+const decisionH=4
+function controlOutput(title,axis,points,mode){
+ const count=points.length,attr=mode==='lot',cu=mode==='cu'
+ const vals=points.flatMap(p=>[p.l,p.u,p.v,p.other??p.v])
+ const min=Math.min(...vals),max=Math.max(...vals),span=max-min||1
+ const X=i=>86+(i+.5)*438/count,Y=v=>239-161*(v-min)/span
+ const text=(x,y,t,color='#202833',align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'">'+t+'</text>'
+ const path=(d,c,width=1.6)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>'
+ const red='#ba2424',blue='#145ba4',green='#18804b'
+ let g='<g font-size="18" font-weight="600">'+text(310,23,title)+'</g>'+text(310,43,attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="438" height="207" stroke="#90959a" fill="white"/>'
+ const digits=attr?([1,2].includes(kind)?2:5):cu?2:4
+ for(let i=0;i<=4;i++){
+  const v=min+i*span/4
+  g+=text(78,Y(v)+4,fmt(v,digits===5?4:digits),undefined,'end')+path('M81 '+Y(v)+'h5','#626970',1)
+ }
+ g+='<g transform="translate(17 158) rotate(-90)">'+text(0,0,axis)+'</g>'+text(305,308,attr?'Lot':'Sample')
+ for(let i=0;i<count;i++){
+  if(i%Math.ceil(count/10)===0)g+=text(X(i),281,points[i].id)
+  if(i&&points[i].restart){
+   const x=X(i-.5)
+   g+='<path d="M'+x+' 54V261" stroke="#777" stroke-dasharray="5 4"/>'
+  }
+ }
+ const last=points.at(-1)
+ const labelY=Math.max(81,Math.min(230,Y(last.c)))
+ for(const [key,color,name] of [['u',red,'UCL'],['c',green,'CL'],['l',red,'LCL'],['v',blue],...(cu?[['other','#a55a0e']]:[])]){
+  let d=''
+  points.forEach((p,i)=>{
+   const y=Y(p[key]),start=!i||p.restart
+   if(attr&&name)d+=(start?'M'+X(i-.5)+' '+y:'V'+y)+'H'+X(i+.5)
+   else if(name)d+=(start?'M'+X(i-.5)+' '+y+'H'+X(i):'L'+X(i)+' '+y)+(i===count-1||points[i+1]?.restart?'H'+X(i+.5):'')
+   else d+=(start?'M':'L')+X(i)+' '+y
+  })
+  g+=path(d,color,name?1.5:1.9)
+  if(name){
+   const y=key==='u'?Math.min(labelY-20,Y(last.u)):key==='l'?Math.max(labelY+20,Y(last.l)):labelY
+   g+=text(531,y+4,name+'='+fmt(last[key],digits),color,'start')
+  }else points.forEach((p,i)=>{
+   const v=p[key],x=X(i),y=Y(v),hit=attr?p.tests.length:v>p.u||v<p.l
+   const tip=p.id+' · '+fmt(v,5)+(p.n?' · n = '+p.n:'')+' · LCL '+fmt(p.l,5)+' · CL '+fmt(p.c,5)+' · UCL '+fmt(p.u,5)
+   g+=(hit?'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+red+'"><title>'+tip+'</title></rect>'+text(x,y+(v<p.c?17:-9),p.tests?.[0]||1,red):'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'"><title>'+tip+'</title></circle>')
+  })
+ }
+ const hits=points.filter(p=>attr?p.tests.length:p.v>p.u||p.v<p.l||p.other<p.l)
+ return '<div class="statFrame"><svg role="img" aria-label="'+title+'" viewBox="0 0 640 322">'+g+'</svg></div><p><b>Signals</b> · '+(hits.map(p=>p.id+' ('+fmt(p.other<p.l?p.other:p.v,digits)+(p.tests?.length?', test '+p.tests.join(', '):'')+')').join(' · ')||'None')+'</p>'
+}
 function advancedView(){
- const a=rows.slice(base),labels=a.map((_,i)=>'S'+(i+1))
- const data=a.map(r=>r.track)
- return '<h2>Detect small shifts</h2><p>Values are in baseline standard errors of the sample mean. Both charts restart after a process adjustment. A crossing pauses the line.</p>'+(a.length?plot('Two-sided CUSUM · k = 0.5, h = 5',[data.map(v=>v.pos),data.map(v=>v.neg)],[-5,5].map(v=>a.map(()=>v)),labels)+'<p>Blue accumulates upward changes. Gold accumulates downward changes. Investigate when either passes its dashed limit.</p>'+plot('EWMA · λ = 0.20',[data.map(v=>v.w)],[-1,1].map(s=>data.map(v=>v.h*s)),labels)+'<p>Each new sample contributes 20% of the moving average. Time-varying three-sigma limits start at the baseline mean.</p>':'Select Next sample to start monitoring.')
+ const a=rows.slice(base),mu=limits[0][1],se=(limits[0][2]-mu)/(shiftTests[0]||3)
+ const series=cu=>a.map(({track:t,testStart},i)=>({id:'S'+(i+1),restart:testStart===i+base,...(cu?
+  {v:t.pos,other:t.neg,c:0,u:decisionH,l:-decisionH}:
+  {v:mu+se*t.w,c:mu,u:mu+se*t.h,l:mu-se*t.h})}))
+ return '<h2>Detect small shifts</h2><p>Reference mean '+fmt(mu,5)+' mm · Standard error '+fmt(se,5)+' mm. Dashed dividers mark restarts after adjustments.</p>'+(a.length?
+ controlOutput('CUSUM Chart of Wall Thickness','Cumulative sum (SE)',series(true),'cu')+
+ controlOutput('EWMA Chart of Wall Thickness','EWMA (mm)',series(false),'ew')+
+ '<p>Right-side limits apply to the latest sample. EWMA starts at the reference mean and assigns 20% weight to each new reading.</p>':'Select Next sample to start monitoring.')
 }
 let kind=0
 function attributes(){
- const points=attribute(rows,kind),last=points.at(-1),y=points.map(a=>a.v)
- const hits=points.flatMap((a,i)=>{
+ const points=attribute(rows,kind),last=points.at(-1)
+ points.forEach((a,i)=>{
   const window=points.slice(i<base?0:base,i+1)
   const tests=nelson(window.map(t=>t.s?(t.v-t.c)/t.s:0),shiftTests,4,window.map(t=>t.v))
-  return tests.length?[code(i)+' · N'+tests.join('/N')]:[]
+  Object.assign(a,{tests,id:code(i),restart:i===base})
+  return tests
  })
  return '<h2>Attribute inspection</h2><label>Chart<select id="kind">'+kinds.map((v,i)=>'<option '+(kind===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>Separate surface inspection · '+(kind===2?'Equal areas of 200 tubes. Use U for changing exposure.':'120–320 tubes per lot. Limits use the actual lot size and the pooled rate from the first 25 lots.')+'</p>'+
- plot(kinds[kind],[y],['l','c','u'].map(k=>points.map(t=>t[k])),rows.map((_,i)=>code(i)))+
- '<p>Latest lot · n = '+last.n+' · LCL '+fmt(last.l,5)+' · CL '+fmt(last.c,5)+' · UCL '+fmt(last.u,5)+(kind>=4?' · σZ '+fmt(last.sz):'')+'</p><p>Tests 1–4 · '+(hits.join(', ')||'No signals')+'</p><button onclick="openSPC(kind)">Inspect limits by lot and stage</button>'
+ controlOutput(kinds[kind]+' Chart of '+['Defective Tubes','Defective Tubes','Surface Defects','Surface Defects','Defective Tubes','Surface Defects'][kind],['Proportion','Defective count','Defects','Defects per tube','Proportion','Defects per tube'][kind],points,'lot')+
+ '<p>Latest lot · n = '+last.n+' · LCL '+fmt(last.l,5)+' · CL '+fmt(last.c,5)+' · UCL '+fmt(last.u,5)+(kind>=4?' · σZ '+fmt(last.sz):'')+'</p><p>Right-side limits apply to the latest lot. Red squares mark signals.</p><button onclick="openSPC(kind)">Inspect limits by lot and stage</button>'
 }

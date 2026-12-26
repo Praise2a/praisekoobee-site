@@ -46,7 +46,7 @@ function signal(i){
  r.spreadRules=r.v===null?[]:nelson(spread.map(v=>(v-center)/sigma),shiftTests,4)
  for(const k of r.spreadRules)messages.push('Spread N'+k+' · '+descriptions[k-1])
  if(i>=base){
- if(t.pos>5||t.neg< -5)messages.push('CUSUM')
+ if(t.pos>decisionH||t.neg< -decisionH)messages.push('CUSUM')
  if(Math.abs(t.w)>t.h)messages.push('EWMA')
  }
  return messages.join(' · ')
@@ -142,24 +142,51 @@ function indices(rr){
  const data=rr.flatMap(r=>r.x),m=mean(data),overall=sd(data)
  const within=calibrate(rr.map((r,i)=>plan===2&&!i?{...r,v:null}:r))[1][1]/spreadFactors()[0]
  const potential=s=>(U-L)/(6*s),actual=s=>Math.min(U-m,m-L)/(3*s)
- return {m,overall,within,data,values:[potential(within),actual(within),potential(overall),actual(overall),potential(Math.hypot(overall,m-target))]}
+ return {m,overall,within,data,values:[potential(within),actual(within),potential(overall),actual(overall),Math.min(target-L,U-target)/(3*Math.sqrt(mean(data.map(v=>(v-target)**2))))]}
 }
-function histogram(a){
- const lo=Math.min(L,...a),hi=Math.max(U,...a),freq=Array(22).fill(0)
- const X=v=>45+450*(v-lo)/(hi-lo)
- a.forEach(v=>freq[Math.min(21,Math.floor(22*(v-lo)/(hi-lo)))]++)
- return '<svg role="img" aria-label="Wall thickness histogram" viewBox="0 0 540 177">'+freq.map((v,i)=>{
- const h=111*v/Math.max(...freq)
- return '<rect x="'+(45+i*450/22)+'" width="19" y="'+(145-h)+'" height="'+h+'" fill="#28847f"><title>'+v+' tubes</title></rect>'
- }).join('')+[L,target,U].map((v,i)=>'<path d="M'+X(v)+' 21v127" stroke="'+(i===1?'#135183':'#ad4f31')+'" stroke-dasharray="4 3"/><text x="'+X(v)+'" y="14" text-anchor="middle">'+['LSL','Target','USL'][i]+'</text>').join('')+'<text x="45" y="166">'+fmt(lo)+'</text><text x="495" text-anchor="end" y="166">'+fmt(hi)+' mm</text></svg>'
+function histogram(a,fit){
+ const m=mean(a),curves=fit?[[fit.overall,'#bc2929','Overall'],[fit.within,'#164e91','Within']]:[]
+ const lo=Math.min(L,...a,m-3.5*sd(a)),hi=Math.max(U,...a,m+3.5*sd(a))
+ const bins=18,dx=(hi-lo)/bins,freq=Array(bins).fill(0)
+ const X=v=>42+518*(v-lo)/(hi-lo),density=(x,s)=>a.length*dx*Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI))
+ a.forEach(v=>freq[Math.min(bins-1,Math.floor((v-lo)/dx))]++)
+ const peak=Math.max(...freq,...curves.map(([s])=>s?density(m,s):0)),Y=v=>222-156*v/peak
+ const text=(x,y,t,c='#242c35')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+t+'</text>'
+ let g='<rect x="42" y="48" width="518" height="174" fill="#fff" stroke="#979fa8"/>'
+ freq.forEach((v,i)=>g+='<rect x="'+X(lo+i*dx)+'" y="'+Y(v)+'" width="'+518/bins+'" height="'+(222-Y(v))+'" fill="#7eb1dd" stroke="#30567e" stroke-width=".8"><title>'+v+' tubes</title></rect>')
+ curves.forEach(([s,c,t],j)=>{
+  if(!s)return
+  const coords=Array.from({length:301},(_,i)=>{const x=lo+i*(hi-lo)/300;return X(x)+','+Y(density(x,s))})
+  const style=' fill="none" stroke="'+c+'" stroke-width="2" '+(j?'stroke-dasharray="6 4"':'')
+  g+='<polyline points="'+coords.join(' ')+'"'+style+'/><path d="M'+(175+j*135)+' 12h40"'+style+'/>'+text(251+j*135,16,t)
+ })
+ ;[L,target,U].forEach((v,i)=>{
+  const x=X(v),c=i===1?'#167444':'#b82222'
+  g+='<path d="M'+x+' 48V222" stroke="'+c+'" stroke-dasharray="6 3" stroke-width="1.7"/>'+text(i===1?x:i===0?Math.min(x,X(target)-50):Math.max(x,X(target)+50),39,['LSL','Target','USL'][i],c)
+ })
+ for(let i=0;i<=6;i++)g+=text(42+i*518/6,242,fmt(lo+i*(hi-lo)/6))
+ return '<div class="statFrame"><svg viewBox="0 0 602 280" role="img" aria-label="Wall thickness histogram and specification limits">'+g+text(301,268,'Wall thickness (mm)')+'</svg></div>'
+}
+function capabilityReport(f){
+ const {data,m,within,overall,values:[cp,cpk,pp,ppk,cpm]}=f
+ const table=(title,rows)=>'<table><caption>'+title+'</caption>'+rows.map(([k,v])=>'<tr><th>'+k+'</th><td>'+v+'</td></tr>').join('')+'</table>'
+ const scores=(s,p,k,t)=>[[t+'p',p],[t+'PL',(m-L)/(3*s)],[t+'PU',(U-m)/(3*s)],[t+'pk',k]].map(([name,v])=>[name,fmt(v,2)])
+ const tails=s=>s?[normalCDF((L-m)/s)*1e6,normalCDF((m-U)/s)*1e6]:[NaN,NaN]
+ const ppm=[[data.filter(v=>v<L).length*1e6/data.length,data.filter(v=>v>U).length*1e6/data.length],tails(within),tails(overall)]
+ return '<section class="capReport"><h3>Process Capability Report for Wall Thickness</h3><div class="capStats">'+
+ table('Process Data',[['LSL',L],['Target',target],['USL',U],['Sample Mean',fmt(m,5)],['Sample N',data.length],['StDev (Overall)',fmt(overall,6)],['StDev (Within)',fmt(within,6)]])+
+ table('Overall Capability',[...scores(overall,pp,ppk,'P'),['Cpm',fmt(cpm,2)]])+table('Potential (Within)',scores(within,cp,cpk,'C'))+'</div>'+
+ histogram(data,f)+'<div style="overflow:auto"><table><caption>Performance</caption><tr><th></th><th>Observed</th><th>Exp. Within</th><th>Exp. Overall</th></tr>'+
+ ['PPM &lt; LSL','PPM &gt; USL','PPM Total'].map((label,i)=>'<tr><th>'+label+'</th>'+ppm.map(a=>'<td>'+fmt(i===2?a[0]+a[1]:a[i],2)+'</td>').join('')+'</tr>').join('')+
+ '</table></div><p>'+data.filter(bad).length+' of '+data.length+' tubes outside specifications. Expected parts per million assume a stable, normal process.</p></section>'
 }
 function capability(){
  const rr=rows.slice(windowStart),flag=rr.some(r=>r.reason)
  let body='<h2>Capability study</h2><button onclick="openSPC(&quot;capability&quot;)">Normality · Box–Cox &amp; Johnson</button><form class="row" id="spec">'+[L,target,U].map((v,i)=>'<label>'+['LSL','Target','USL'][i]+' · mm<input required type="number" step="any" value="'+v+'"></label>').join('')+'<button>Apply limits</button></form><p id="error" role="alert"></p><p>Using '+rr.length+' samples '+(windowStart?'since the last intervention':'including the baseline')+'. The control limits stay fixed when specifications change.</p>'
  if(rr.length<2)return body+'Collect at least two fresh samples after the intervention.'
- const {data,values,m,overall,within}=indices(rr)
+ const fit=indices(rr)
  body+='<p class="'+(flag?'signal':'')+'">'+(flag?'Control signals detected. These figures describe the sample only. Investigate instability before making a capability claim.':rr.length<25?'Preliminary estimates. Collect at least 25 subgroups and review stability.':'No signals under the selected rules. Check independence and distribution shape before relying on the indices.')+'</p>'
- return body+histogram(data)+'<dl>'+values.map((v,i)=>'<div><dt>'+['Cp','Cpk','Pp','Ppk','Cpm'][i]+'</dt><dd>'+fmt(v,2)+'</dd></div>').join('')+'</dl><p>'+data.filter(bad).length+' of '+data.length+' measured tubes outside specification. Mean '+fmt(m,4)+' mm. Within σ '+fmt(within,4)+' mm. Overall s '+fmt(overall,4)+' mm.</p><p>Cp measures potential relative to the tolerance. Cpk accounts for centering. Pp and Ppk use overall sample variation. Cpm combines overall variation and distance from target. Normal capability assumes a stable, approximately normal process.</p>'
+ return body+capabilityReport(fit)
 }
 function records(){
  return [['Sample',...Array.from({length:n},(_,i)=>'Tube '+(i+1)),n===1?'I':'Mean',['R','S','MR'][plan],'Outside','Signal'],...rows.map((r,i)=>[code(i),...r.x,fmt(r.m,5),fmt(r.v,5),r.x.filter(bad).length,r.reason])]
@@ -171,7 +198,7 @@ function view(){
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
- if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range / 2.326','average sample SD / 0.940','average moving range / 1.128'][plan]+'. Specifications apply to individual tubes.</p></details>'
+ if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Shaded area · reference period &nbsp; / &nbsp; Red points · control signals</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
  if(tab===1){
  root.innerHTML=capability()
  $('spec').onsubmit=e=>{
@@ -220,7 +247,7 @@ $('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').oncha
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
- const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
+ const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
  a.href=URL.createObjectURL(new Blob([data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='Northline-SPC.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('level').onchange=()=>{lessonStep=0;guidance();$('lesson').open=true}

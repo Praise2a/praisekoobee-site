@@ -78,7 +78,7 @@ function setup(live=false){
  ui('options').innerHTML=(t==='T'?'<label>Duration distribution<select id="qc-dist"><option>Weibull</option><option>Exponential</option></select></label>':'')+(t==='BW'?'<label>Within spread<select id="qc-within"><option>Range</option><option>S</option></select></label>':'')+
  (f===4?number('p','Variables per observation · 2–4',2):'')+
  (['ME','EW'].includes(t)?number('lambda','EWMA weight',.2):'')+(t==='ME'?number('mlimit','MEWMA upper threshold',10):'')+
- (t==='MA'?number('width','Moving average span',5):'')+(t==='CU'?'<div class="qc-pair">'+number('allow','Allowance K',.5)+number('decision','Decision H',5)+'</div>':'')
+ (t==='MA'?number('width','Moving average span',5):'')+(t==='CU'?'<div class="qc-pair">'+number('allow','Allowance K',.5)+number('decision','Decision H',4)+'</div>':'')
  const max=['Zone','PD','UD'].includes(t)||[3,4].includes(f)?0:['MR','R','S'].includes(t)||[2,5].includes(f)?4:8
  ui('scope').textContent=max===8?'Tests 1–8 for location. Spread panels use tests 1–4.':max===4?'Tests 1–4 apply.':'This method uses its own chart limits or diagnostic.'
  for(let i=0;i<8;i++)for(const id of ['on','k'])ui(id+i).disabled=i>=max
@@ -124,7 +124,7 @@ function graphic(charts,names,count){
   const left=x(offset-.5),right=x(offset+chart.points.length-.5)
   s+='<rect x="'+left+'" width="'+(right-left)+'" y="4" height="262" fill="'+(j%2?'#00877a':'#265a91')+'" opacity=".055"/><text x="'+((left+right)/2)+'" y="26" text-anchor="middle" font-weight="700">'+esc(names[j].slice(0,19))+'</text>'
   if(j)s+='<path d="M'+left+' 6V265" stroke="#49647b" stroke-dasharray="4 4"/>'
-  for(const [key,color] of [['l','#ad5327'],['u','#ad5327'],['c','#008472'],['v','#164d81']]){
+  for(const [key,color] of [['l','#ba2424'],['u','#ba2424'],['c','#008472'],['v','#164d81']]){
    let path='',last
    chart.points.forEach((r,i)=>{
     const v=r[key]
@@ -134,7 +134,7 @@ function graphic(charts,names,count){
     else path+=(last==null?'M':'L')+x(offset+i-.5)+' '+Y+'H'+x(offset+i+.5)
     last=v
    })
-   if(path)s+='<path fill="none" stroke="'+color+'" stroke-width="'+(key==='v'?1.9:1.5)+'" '+(key==='l'||key==='u'?'stroke-dasharray="6 3"':'')+' d="'+path+'"/>'
+   if(path)s+='<path fill="none" stroke="'+color+'" stroke-width="'+(key==='v'?1.9:1.5)+'"  d="'+path+'"/>'
   }
   chart.points.forEach((r,i)=>{
    const j=offset+i,X=x(j)
