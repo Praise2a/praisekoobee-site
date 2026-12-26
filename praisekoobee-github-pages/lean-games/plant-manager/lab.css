@@ -104,3 +104,9 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 .fiscal button{margin:4px}
 .fiscal #go,.fiscal #begin{background:#007870;color:white}
 .fiscal #fyClock{font-size:22px;font-variant-numeric:tabular-nums}
+.fyBridge{background:#f5f9fb;padding:14px;border:1px solid #d4e2ea;border-radius:6px;margin:16px 0}
+.fySteps{display:grid;grid-template-columns:112px 1fr 100px 76px;gap:12px;min-width:570px;align-items:center;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;padding:12px 0}
+.fySteps+.fySteps{border-top:1px solid #cadce6}
+.fySteps>:nth-child(4n+1){text-align:left}
+.fyTrack,.fyTicks{display:flex;background:#e0eaf0;height:12px}
+.fyTicks{background:none;justify-content:space-between;color:#496478;font-size:11px}

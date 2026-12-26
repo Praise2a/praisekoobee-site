@@ -218,7 +218,7 @@ function review(rows,month,selected,scope='Month',unit='Hours'){
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- lossChart(groups,scope,options,month,label(shift),unit)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ lossChart(groups,scope,options,month,label(shift),unit)+waterfall(groups[['Day','Night','Month','Selected shift'].indexOf(scope)],scope==='Selected shift'?label(shift):month+' · '+scope)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
  row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
@@ -286,4 +286,37 @@ function lossChart(groups,scope,options,month,shift,unit){
  '<div class="scroll"><svg role="img" aria-label="Lost '+unit+' and cumulative percentage by category" viewBox="0 0 740 282" style="width:100%;min-width:'+Math.max(570,data.length*89)+'px;font:12px Arial;fill:#103354"><text x="64" y="16">'+unit+' lost</text><text x="684" y="16" text-anchor="end" fill="#a23b09">Cumulative share</text>'+axis+bars+'<polyline points="'+points.join(' ')+'" stroke="#ba480d" stroke-width="2.5" fill="none"/>'+labels+'</svg></div>'+
  (tons?'<p>'+covered.reduce((s,r)=>s+r.capacityT,0).toFixed(2)+' t potential − '+total.toFixed(2)+' t losses = '+covered.reduce((s,r)=>s+r.tons,0).toFixed(2)+' t prime</p><small>Rejects are gross tons minus prime tons. Speed and stops estimate lost capacity at each shift’s run-time-weighted ideal rate. Shifts without production use the last configured pipe rate.</small></section>':
  '<small>Speed and rejects use equivalent hours at each pipe’s ideal rate. Older shifts group losses where details were unavailable. Safety time includes required drills.</small></section>')
+}
+
+export function capacityStages(rows){
+ const stages=[['Scheduled',0,0],['After stops',0,0],['After speed loss',0,0],['Prime output',0,0]]
+ for(const r of rows){
+  stages[0][1]+=12
+  stages[0][2]+=r.capacityT
+  stages[1][1]+=r.hours
+  stages[1][2]+=r.hours*r.mixTPH
+  stages[2][1]+=r.earned+r.qualityLoss
+  stages[2][2]+=r.grossT
+  stages[3][1]+=r.earned
+  stages[3][2]+=r.tons
+ }
+ return stages
+}
+function waterfall(rows,title){
+ if(!rows.length)return ''
+ const eligible=rows.filter(r=>r.mixTPH!=null)
+ const stages=capacityStages(eligible)
+ const fmt=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+ function bars(k,unit,color){
+  const max=stages[0][k]
+  const ticks=[0,.25,.5,.75,1].map(f=>'<span>'+Number((f*max).toFixed(1)).toLocaleString('en-US')+'</span>').join('')
+  return '<div class="fySteps"><b>Stage</b><div class="fyTicks">'+ticks+'</div><b>Remaining '+unit+'</b><b>Lost '+unit+'</b>'+
+  stages.map((stage,i)=>{
+   const left=stage[k],loss=i?Math.max(0,stages[i-1][k]-left):0
+   return '<span>'+stage[0]+'</span><div class="fyTrack"><i style="background:'+color+';width:'+100*left/max+'%"></i><i style="background:#eca72c;width:'+100*loss/max+'%"></i></div><b>'+fmt(left)+'</b><span>'+(i?fmt(loss):'—')+'</span>'
+  }).join('')+'</div>'
+ }
+ return '<section class="fyBridge"><h3>Capacity waterfall · '+title+'</h3>'+
+ (eligible.length<rows.length?'<p>Both charts cover '+eligible.length+' of '+rows.length+' shifts. Earlier shifts lack pipe mix records.</p>':'')+
+ (eligible.length?'<div class="scroll">'+bars(1,'h','#16659b')+bars(2,'t','#007870')+'</div><p>Gold shows the loss at each step. The final two stages use ideal-rate equivalent hours. Tons move from estimated capacity at the shift mix to gross pipe and then prime pipe.</p>':'')+'</section>'
 }
