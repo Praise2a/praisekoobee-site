@@ -93,7 +93,7 @@ function controlOutput(title,axis,points,mode){
  const text=(x,y,t,color='#202833',align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'">'+t+'</text>'
  const path=(d,c,width=1.6)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>'
  const red='#ba2424',blue='#145ba4',green='#18804b'
- let g='<g font-size="18" font-weight="600">'+text(310,23,title)+'</g>'+text(310,43,variable?'Baseline B1–B25     ·     Subgroup size = '+n:attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="438" height="207" stroke="#90959a" fill="white"/>'
+ let g='<g font-size="18" font-weight="600">'+text(310,23,title)+'</g>'+text(310,43,variable?(byStage?'Stage estimates':'Baseline B1–B25')+'     ·     Subgroup size = '+n:attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="438" height="207" stroke="#90959a" fill="white"/>'
  const digits=variable?4:attr?([1,2].includes(kind)?2:5):cu?2:4
  for(let i=0;i<=4;i++){
   const v=min+i*span/4
@@ -102,7 +102,7 @@ function controlOutput(title,axis,points,mode){
  g+='<g transform="translate(17 158) rotate(-90)">'+text(0,0,axis)+'</g>'+text(305,308,attr?'Lot':'Sample')
  for(let i=0;i<count;i++){
   if(i%Math.ceil(count/10)===0)g+=text(X(i),281,points[i].id)
-  if(i&&points[i].restart){
+  if(i&&points[i].restart&&(!variable||showGates)){
    const x=X(i-.5)
    g+='<path d="M'+x+' 54V261" stroke="#777" stroke-dasharray="5 4"/>'
   }
@@ -112,13 +112,15 @@ function controlOutput(title,axis,points,mode){
  for(const [key,color,name] of [['u',red,'UCL'],['c',green,'CL'],['l',red,'LCL'],['v',blue],...(cu?[['other','#a55a0e']]:[])]){
   let d=''
   points.forEach((p,i)=>{
-   const y=Y(p[key]),start=!i||p.restart
+   if(p[key]==null)return
+   const y=Y(p[key]),start=!i||p.restart&&(!variable||showGates)
    if((attr||variable)&&name)d+=(start?'M'+X(i-.5)+' '+y:'V'+y)+'H'+X(i+.5)
    else if(name)d+=(start?'M'+X(i-.5)+' '+y+'H'+X(i):'L'+X(i)+' '+y)+(i===count-1||points[i+1]?.restart?'H'+X(i+.5):'')
    else if(p[key]!=null)d+=(start||points[i-1][key]==null?'M':'L')+X(i)+' '+y
   })
   g+=path(d,color,name?1.5:1.9)
   if(name){
+   if(last[key]==null)continue
    const y=key==='u'?Math.min(labelY-20,Y(last.u)):key==='l'?Math.max(labelY+20,Y(last.l)):labelY
    g+=text(531,y+4,name+'='+fmt(last[key],digits),color,'start')
   }else points.forEach((p,i)=>{

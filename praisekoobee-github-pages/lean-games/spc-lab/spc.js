@@ -117,9 +117,42 @@ function step(){
  render()
 }
 function money(){return ledger().reduce((a,[,q,p])=>a+q*p,0)}
-function chart(key,j,title){
- const [l,c,u]=limits[j]
- const points=rows.map((r,i)=>({id:code(i),v:r[key],l,c,u,tests:j?r.spreadRules:r.rules,restart:i===base||i>base&&r.testStart===i}))
+let showGates=true,byStage=false
+function wallStages(){
+ const stages=[]
+ rows.forEach((r,i)=>{
+  if(!i||i===base||i>base&&r.testStart===i)stages.push({start:i,samples:[]})
+  const a=stages.at(-1).samples
+  a.push(byStage&&plan===2&&!a.length?{...r,v:null}:r)
+ })
+ for(const stage of stages){
+  const a=stage.samples
+  stage.pending=byStage&&plan===2&&a.length<2
+  stage.bounds=byStage&&!stage.pending?calibrate(a):limits
+ }
+ return stages
+}
+function wallControls(stages){
+ const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Tests restart at shift start and after each intervention.'
+ const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
+ return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits"><option>Fixed baseline</option><option '+(byStage?'selected':'')+'>Estimate by stage</option></select></label></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
+}
+function chart(key,j,title,stages){
+ const points=stages.flatMap(({start,samples,bounds,pending})=>{
+  const [l,c,u]=bounds[j],z=[],sigma=(u-c)/(shiftTests[0]||3)
+  return samples.map((r,k)=>{
+   const i=start+k,v=r[key]
+   let tests=j?r.spreadRules:r.rules
+   if(byStage){
+    tests=[]
+    if(!pending&&v!=null&&sigma>0){
+     z.push((v-c)/sigma)
+     tests=nelson(z,shiftTests,j?4:8)
+    }
+   }
+   return {id:code(i),v,l:pending?null:l,c:pending?null:c,u:pending?null:u,tests,restart:i>0&&!k}
+  })
+ })
  return controlOutput(['X̄','X̄','I','R','S','MR'][plan+j*3]+' Chart of Wall Thickness',title+' (mm)',points,'variable')
 }
 const code=i=>i<base?'B'+(i+1):'S'+(i-base+1)
@@ -183,7 +216,12 @@ function view(){
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
- if(tab===0)root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p><p>Dashed lines mark monitoring restarts. Red squares indicate failed tests.</p>'+chart('m',0,headings[0])+chart('v',1,headings[1])+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Limits come from the 25 baseline samples. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
+ if(tab===0){
+ const stages=wallStages()
+ root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p>'+wallControls(stages)+'<p>Red squares indicate failed tests.</p>'+chart('m',0,headings[0],stages)+chart('v',1,headings[1],stages)+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Fixed limits use 25 baseline samples. Stage estimates use only samples in that stage. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
+ $('showGates').onchange=e=>{showGates=e.target.checked;view();$('showGates').focus({preventScroll:true})}
+ $('wallLimits').onchange=e=>{byStage=!!e.target.selectedIndex;view();$('wallLimits').focus({preventScroll:true})}
+ }
  if(tab===1){
  root.innerHTML=capability()
  const spec=$('spec')

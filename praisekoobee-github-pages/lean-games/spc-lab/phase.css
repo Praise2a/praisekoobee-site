@@ -65,3 +65,7 @@ aside{padding-top:18px;min-width:0}#machine{color:#b9f5e4}
 .capReport th:first-child{text-align:left}
 .capReport .statFrame{border:0}
 .capReport .statFrame svg{min-width:430px}
+.wallSettings{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:12px;background:#f1f6fa;border-radius:6px}
+.wallSettings label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px}
+.wallSettings input[type=checkbox]{width:16px;height:16px;accent-color:#006c64;margin:0}
+.wallSettings select{max-width:100%;padding:7px}
