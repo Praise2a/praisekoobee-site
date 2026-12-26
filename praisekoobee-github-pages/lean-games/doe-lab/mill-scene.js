@@ -657,6 +657,7 @@ export function makeMill(scene,renderer,small) {
  const piece=new T.Object3D(),walkUp=new T.Vector3(0,1,0),walkAxis=new T.Vector3(),walkTone=new T.Color()
  function animate(t,travel,state) {
    const lift=state.lift||liftPose(t)
+   truck.visible=lift.visible
    truck.position.set(lift.x,0,lift.z)
    liftLamp.material.color.setHex(lift.flash?0xffed78:0xf17500)
    for(const spoke of spokes)spoke.rotation.z=-lift.x/.325

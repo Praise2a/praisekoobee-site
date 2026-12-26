@@ -193,6 +193,7 @@ export function createFactory(container,onPick,onState,onVehicle){
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{}};
  const local=onState?null:floorSound(container,()=>state)
  const displays=instruments(container,camera)
+ const aisle=aisleCamera(container)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){
    width=Math.max(1,container.clientWidth);height=Math.max(1,container.clientHeight);
@@ -242,6 +243,10 @@ export function createFactory(container,onPick,onState,onVehicle){
      if(a>=1)pending=null;
    }
    const lift=state.lift=liftPose(reduce.matches?0:t)
+   // Keep passing traffic out of station cameras, including the transition back out.
+   lift.visible=!pending&&(focusID==='plant'||focusID==='overview')
+   lift.stationView=!pending&&!lift.visible
+   aisle.draw(lift)
    const relative=V(lift.x,1,lift.z).applyMatrix4(camera.matrixWorldInverse)
    lift.volume=reduce.matches?0:Math.min(1,7/(3+relative.length()))
    lift.pan=Math.max(-.9,Math.min(.9,relative.x/12))
@@ -322,46 +327,21 @@ export function createFactory(container,onPick,onState,onVehicle){
  if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true;if(!visible){local?.vehicle(null);onVehicle?.(null)}});observer.observe(container)}
  token=requestAnimationFrame(render);
  return {focus,update,get mode(){return mode},dispose(){
-   disposed=true;local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   disposed=true;aisle.dispose();local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};
 }
 
 // These views come from the same model and camera positions. Reuse the 3D hit boxes,
 // projected HMI coordinates and machine values on devices without hardware WebGL.
-function makeFlat(canvas,camera,refresh) {
- const ctx=canvas.getContext('2d'),cache=new Map();
- let id='overview',photo,w=1,h=1;
- function focus(next){
-   id=next;
-   if(!cache.has(id)){
-     const img=new Image();
-     img.onload=img.onerror=refresh;
-     img.src=new URL(id==='overview'?'thumb.jpg':'views/'+id+'.jpg',import.meta.url).href;
-     cache.set(id,img);
-   }
-   photo=cache.get(id);
- }
- function resize(width,height){
-   const dpr=Math.min(devicePixelRatio,2);
-   canvas.width=width*dpr;canvas.height=height*dpr;
-   ctx.scale(dpr,dpr);w=width;h=height;
- }
- function project(x,y,z){
-   const p=V(x,y,z).project(camera);
-   return [(p.x+1)*w*.5,(1-p.y)*h*.5,p.z];
- }
- function glow(x,y,r,c){
+ function paintGlow(ctx,x,y,r,c){
    const g=ctx.createRadialGradient(x,y,0,x,y,r);
    g.addColorStop(0,c+'ec');g.addColorStop(.26,c+'87');g.addColorStop(1,c+'00');
    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
  }
- function line(x,y,u,v,c,width){
-   ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
- }
  const parts=[]
  liftParts((...spec)=>parts.push(spec))
- function drawLift(lift){
+ function drawLift(lift,ctx,project,w,eyeX){
   const [x,y]=project(lift.x,0,lift.z)
   const scale=y-project(lift.x,1,lift.z)[1]
   if(x<-4*scale||x>w+4*scale||scale<=0)return
@@ -384,7 +364,7 @@ function makeFlat(canvas,camera,refresh) {
     }))
     continue
    }
-   const s=camera.position.x>px?1:-1
+   const s=eyeX>px?1:-1
    face([[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],.91)
    face([[s,-1,-1],[s,-1,1],[s,1,1],[s,1,-1]],.68)
    face([[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]])
@@ -395,9 +375,58 @@ function makeFlat(canvas,camera,refresh) {
   }
   if(lift.flash){
    const [u,v]=project(lift.x-.49,2.23,lift.z)
-   glow(u,v,scale*.33,'#ffb000')
+   paintGlow(ctx,u,v,scale*.33,'#ffb000')
   }
   ctx.restore()
+ }
+function aisleCamera(container){
+ const view=document.createElement('canvas')
+ view.width=312;view.height=144
+ view.style.cssText='display:none;position:absolute;left:8px;pointer-events:none;width:clamp(78px,21%,148px);height:auto;border:1px solid #ccdae3;border-radius:5px;box-shadow:0 2px 5px #00182944'
+ view.style.top=container.id==='factory'?'54px':'8px'
+ view.setAttribute('aria-label','Live forklift aisle')
+ container.append(view)
+ const ctx=view.getContext('2d')
+ ctx.scale(2,2)
+ function draw(lift){
+  view.style.display=lift.stationView?'block':'none'
+  if(!lift.stationView)return
+  ctx.fillStyle='#293f4b';ctx.fillRect(0,0,156,72)
+  ctx.fillStyle='#637580';ctx.fillRect(0,39,156,33)
+  ctx.fillStyle='#ffcd4b';ctx.fillRect(0,41,156,1);ctx.fillRect(0,65,156,2)
+  ctx.fillStyle='#cad6d9'
+  for(let i=-1;i<6;i++)ctx.fillRect(i*40-(lift.x*16)%40,60,18,1)
+  ctx.font='bold 10px Arial';ctx.fillStyle='#fff';ctx.fillText('AISLE',6,13)
+  const project=(x,y,z)=>[78+lift.x*2+(x-lift.x-.45)*18-(z-lift.z)*6,54-y*18+(z-lift.z)*5+(x-lift.x)*1.6,-z-.33*x-.29*y]
+  drawLift(lift,ctx,project,156,Infinity)
+ }
+ return {draw,dispose:()=>view.remove()}
+}
+function makeFlat(canvas,camera,refresh) {
+ const ctx=canvas.getContext('2d'),cache=new Map();
+ let id='overview',photo,w=1,h=1;
+ function focus(next){
+   id=next;
+   if(!cache.has(id)){
+     const img=new Image();
+     img.onload=img.onerror=refresh;
+     img.src=new URL(id==='overview'?'thumb.jpg':'views/'+id+'.jpg',import.meta.url).href;
+     cache.set(id,img);
+   }
+   photo=cache.get(id);
+ }
+ function resize(width,height){
+   const dpr=Math.min(devicePixelRatio,2);
+   canvas.width=width*dpr;canvas.height=height*dpr;
+   ctx.scale(dpr,dpr);w=width;h=height;
+ }
+ function project(x,y,z){
+   const p=V(x,y,z).project(camera);
+   return [(p.x+1)*w*.5,(1-p.y)*h*.5,p.z];
+ }
+ const glow=(...args)=>paintGlow(ctx,...args)
+ function line(x,y,u,v,c,width){
+   ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
  }
  function draw(t,travel,state){
    if(!photo?.complete)return;
@@ -454,7 +483,7 @@ function makeFlat(canvas,camera,refresh) {
      glow(sx,sy,r*2,'#63ffe1')
      line(sx-r,sy,sx+r,sy,'#96fff0',3)
    }
-   if(id==='overview'||id==='plant')drawLift(state.lift)
+   if(state.lift.visible)drawLift(state.lift,ctx,project,w,camera.position.x)
    if(!run)return;
    if(['overview','plant','welder','squeeze','forming'].includes(id)){
      const [x,y]=project(.172,1.69,.03),r=Math.abs(project(.17,2.48,.03)[1]-y)*(v.power||180)/180;
