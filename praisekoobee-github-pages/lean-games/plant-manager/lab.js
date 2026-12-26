@@ -1,3 +1,5 @@
+import {grounds} from './grounds.js'
+import {radio} from './radio.js'
 import {campus} from './campus.js'
 let live=null,alerts=[]
 import {createFactory} from '../doe-lab/factory.js'
@@ -15,7 +17,22 @@ const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 try{const save=JSON.parse(localStorage.getItem(key));if(save){live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
-function focus(id){$('camera').value=id;$('yard').hidden=id!=='site';$('floor').hidden=id==='site';if(id!=='site')plant.focus(id)}
+let outside
+const transmit=radio()
+function focus(id){
+ $('outside').hidden=id!=='outside'
+ if(id==='outside'&&!outside){
+  try{outside=grounds($('world'))}
+  catch{
+   $('world').textContent='3D rendering unavailable. Select Plant overview to use the animated map.'
+   $('angle').disabled=true
+  }
+ }
+ $('camera').value=id;$('yard').hidden=id!=='site'
+ $('floor').hidden=id==='site'||id==='outside'
+ if(!$('floor').hidden)plant.focus(id)
+}
+$('angle').onchange=()=>outside?.view($('angle').selectedIndex)
 $('camera').onchange=()=>focus($('camera').value)
 focus('site')
 function save(){
@@ -219,6 +236,14 @@ function display(){
  const label=waiting?'Breakdown · '+machines[r.station]:phase
  if(live&&lastPhase!==label+paused){
   lastPhase=label+paused
+  if(waiting)transmit(s.day,clock,'Control',machines[r.station]+' down. Maintenance to line one.')
+  else if(!paused){
+   if(fault)transmit(s.day,clock,'Maintenance','Crew dispatched. Repair in progress.')
+   else if(rolling)transmit(s.day,clock,'Control','Rolling order '+phase.split('#')[1]+'.')
+   else if(r.blocked===phase)transmit(s.day,clock,'Stores',phase+'. Mill stopped.')
+   else if(phase.startsWith('Service'))transmit(s.day,clock,'Maintenance','Planned service started.')
+   else if(phase.startsWith('Changeover'))transmit(s.day,clock,'Control','Size change underway.')
+  }
   $('status').textContent=(paused?'Paused · ':'')+label
   plant.update({running:active,unsafe:fault,reading:active?pct(r.pace):fault?'FAULT':'HOLD',values:{speed:active?20*r.pace:0},call:waiting?'fault-'+stations[r.station]:''})
  }
@@ -253,6 +278,11 @@ function display(){
  })
  const shipped=s.orders.filter(o=>o.ship).length
  $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',rolling?'Mill under load':'Standby',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped'][$('area').selectedIndex]
+ if(active&&r.defect>.03&&!live.warned&&run>.6){
+  live.warned=true
+  transmit(s.day,clock,'Quality','Rejects above three percent. Review weld inspection.')
+ }
+ if(!$('outside').hidden)outside?.draw(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,fault,phase.startsWith('Service')||fault)
  if(!$('yard').hidden)map(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01)
 }
 $('pause').onclick=()=>{paused=!paused;display();save()}
@@ -276,6 +306,7 @@ setInterval(()=>{
   live.time+=dt*Number($('speed').value)/60
   if(r.failures&&!live.ack)live.time=Math.min(r.pm,live.time)
   if(live.time>=r.hours){
+   transmit(s.day,(7+r.hours)+':00','Dispatch',r.shipped?Math.round(r.shipped)+' tons dispatched.':'No shipments this shift.')
    s=live.after;live=null;paused=true;feedback='';tab=0
    plan={...defaults(),pace:plan.pace,quality:plan.quality}
    lock(false);scene();render()
@@ -285,7 +316,7 @@ setInterval(()=>{
 },100)
 $('reset').onclick=()=>{
  if(busy||!confirm('Replace the saved campaign and restart on day 1?'))return
- alerts=[];historyData=[];s=initial();plan=defaults();feedback='';tab=0;focus('site');scene();render()
+ transmit();alerts=[];historyData=[];s=initial();plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
  const rows=[Object.keys(s.log[0]),...s.log.map(r=>Object.keys(s.log[0]).map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
