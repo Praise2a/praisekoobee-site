@@ -440,3 +440,12 @@ main table.ss-dense{font-size:.76rem;line-height:1.4}main table.ss-dense th,main
 main table.ss-ws.ss-dense th,main table.ss-ws.ss-dense td{padding:3px 5px;font-size:.74rem}
 main table.ss-ws.ss-dense td.t,main table.ss-ws.ss-dense th.t{min-width:4.5em}
 main table.ss-dense th.nw,main table.ss-dense td.nw{white-space:normal}
+
+/* contents list on and off (desktop) */
+.ss-toctoggle{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--t2);font:inherit;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ss-toctoggle:hover,.ss-toctoggle:focus-visible{color:var(--paper);border-color:var(--accent)}
+.ss-wrap.ss-notoc{grid-template-columns:minmax(0,1fr)}
+.ss-wrap.ss-notoc>.ss-toc{display:none}
+
+.ss-wrap.ss-notoc>.ss-main{max-width:none}
+@media (max-width:980px){.ss-toctoggle{display:none}}
