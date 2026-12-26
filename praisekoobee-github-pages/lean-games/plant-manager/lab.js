@@ -1,3 +1,4 @@
+import {names,roles,newMill,board,review,promote,certificate} from './career.js'
 import {dashboard,readStudy,applyStudy} from './exchange.js'
 import {finance} from './finance.js'
 import {drills,panel,record,scenario} from './safety.js'
@@ -17,11 +18,13 @@ const bar=n=>'<div class="bar"><i class="'+(n>65?'hot':'')+'" style="width:'+Mat
 const grid=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const btn=(key,label,disabled=false,cls='')=>'<button class="'+cls+'" data-action="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'
 const pick=(key,label,values)=>'<label>'+label+'<select data-field="'+key+'">'+values.map(([v,name])=>'<option value="'+v+'" '+(plan[key]===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
-const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs']
+const tabs=['Safety','Scheduling','Maintenance','Quality','Engineering','Manager','Material flow','Finance','Labs','Career']
 const defaults=()=>({drill:-1,tech:0,delivery:240,slots:1,pace:1,quality:false,extra:0,buy:false,project:-1,service:-1})
 const key='erw.manager.v2'
 let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
-try{const save=JSON.parse(localStorage.getItem(key));if(save){live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
+let site=0,other={s:newMill(1),plan:defaults(),alerts:[]},profile={level:0,awards:[],moves:[]}
+const plants=()=>site?[other.s,s]:[s,other.s]
+try{const save=JSON.parse(localStorage.getItem(key));if(save){site=save.site||0;other=save.other||other;profile=save.profile||profile;live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
 let outside
 const transmit=radio()
@@ -44,7 +47,7 @@ focus('site')
 function save(){
  s.linkId??=Date.now().toString(36)+Math.random().toString(36).slice(2)
  if(live)live.after.linkId=s.linkId
- try{localStorage.setItem(key,JSON.stringify({s,plan,live,alerts}));$('saveStatus').textContent='Saved in this browser · '+s.log.length+' shifts closed'}
+ try{localStorage.setItem(key,JSON.stringify({s,plan,live,alerts,site,other,profile}));$('saveStatus').textContent='Saved in this browser · '+s.log.length+' shifts closed'}
  catch{$('saveStatus').textContent='Browser storage unavailable. Export before leaving.'}
 }
 const hazard=()=>cases[(s.day-1)%cases.length]
@@ -159,13 +162,16 @@ function trend(){
 }
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
- if(end&&tab!==7)tab=5
+ if(end&&tab!==7&&tab!==9)tab=5
+ promote(profile,review(plants()))
+ $('portfolio').textContent=names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
+ $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
- $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7,i===tab?'active':'')).join('')
+ $('nav').innerHTML=tabs.map((name,i)=>btn('tab'+i,name+(i===0&&s.cleared?' ✓':''),end&&i!==5&&i!==7&&i!==9,i===tab?'active':'')).join('')
  $('last').innerHTML=last?'<b>Day '+last.day+' closed</b> · '+num(last.good)+' prime t · '+num(last.scrap)+' scrap t · '+money(last.net)+' cash flow. '+last.events.join(' · ')+(last.late?' · Late charges '+money(last.late):''):''
  const r=end?null:next(s,plan,true).log.at(-1)
- $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan)][tab]()
+ $('work').innerHTML=[safety,()=>scheduling(r),()=>maintenance(a),()=>quality(a,r),engineering,()=>manager(a),()=>logistics(r),()=>finance(s,plan),()=>dashboard(s,plan),()=>board(plants(),site,profile)][tab]()
  $('meeting').innerHTML=end?'':briefing(r,last)
  $('status').textContent=end?'Campaign complete':s.cleared?'Safety cleared · Ready':'Safety hold · Check required'
  $('plan').innerHTML=end?'<h2>Final review</h2><p>Export the shift history to compare campaigns. Start a new campaign to play again.</p>':'<h2>Day '+s.day+' · Shift plan</h2>'+
@@ -188,7 +194,23 @@ document.addEventListener('click',e=>{
  const i=Number(action.slice(-1))
  if(action.startsWith('tab')){
   tab=i
-  if(e.target.closest('#meeting'))$('nav').scrollIntoView({block:'start'})
+  if(e.target.closest('#meeting,#portfolio'))$('nav').scrollIntoView({block:'start'})
+ }
+ if(action==='switchMill'){
+  const current={s,plan,alerts}
+  s=other.s;plan=other.plan;alerts=other.alerts;other=current;site=1-site
+  transmit();historyData=[];feedback='';selected=1;focus('site');scene()
+ }
+ if(action==='sendKit'&&s.kits>0&&other.s.kits<4&&s.day<=30&&other.s.day<=30){
+  s.kits--;other.s.kits++
+  if(other.s.kits===4)other.plan.buy=false
+  profile.moves.push({from:site,day:s.day,toDay:other.s.day})
+ }
+ if(action.startsWith('award')){
+  const input=$('recipient')
+  input.setCustomValidity(input.value.trim()?'':'Enter a recipient name.')
+  if(input.reportValidity())certificate(profile.awards.find(a=>a.level===i),input.value.trim())
+  return
  }
  if(action==='assign'){
   s.tasks??=[]
@@ -215,6 +237,7 @@ document.addEventListener('click',e=>{
  render()
 })
 $('work').onchange=$('plan').onchange=e=>{
+ if(e.target.id==="recipient")return
  const {day,field}=e.target.dataset
  const value=Number(e.target.value)
  const fin=e.target.dataset.fin
@@ -251,7 +274,7 @@ machines.forEach((name,i)=>{
 function lock(value){
  busy=value
  document.querySelector('.layout').inert=value
- $('reset').disabled=value
+ $('reset').disabled=value;$('portfolio').disabled=value
  if(value)$('run').textContent='Shift in progress'
  lastPhase=''
 }
@@ -412,15 +435,15 @@ setInterval(()=>{
  display()
 },100)
 $('reset').onclick=()=>{
- if(busy||!confirm('Replace the saved campaign and restart on day 1?'))return
- transmit();alerts=[];historyData=[];s=initial();plan=defaults();feedback='';tab=0;focus('site');scene();render()
+ if(busy||!confirm('Restart '+names[site]+' on day 1? This clears only this mill’s operating history and plan. The other mill and career awards are retained.'))return
+ transmit();alerts=[];historyData=[];s=newMill(site);plan=defaults();feedback='';tab=0;focus('site');scene();render()
 }
 $('csv').onclick=()=>{
  const keys=[...new Set(s.log.flatMap(Object.keys))]
  const rows=[keys,...s.log.map(r=>keys.map(k=>typeof r[k]==='object'?JSON.stringify(r[k]):r[k]))]
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}))
- a.download='mill-shifts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ a.download=names[site].replace(' ','-')+'-shifts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 window.addEventListener('storage',e=>{
  if(!busy&&s.day<=30&&e.key?.startsWith('mill.study.'+s.linkId+'.'+s.day+'.')){

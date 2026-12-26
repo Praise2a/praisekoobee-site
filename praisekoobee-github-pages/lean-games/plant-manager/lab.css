@@ -56,3 +56,13 @@
 .labgrid section{background:#f5f9fb;border:1px solid #cadbe1;padding:14px;border-radius:8px}
 .labgrid h3{margin:0}
 .labgrid button{display:block;margin-top:10px}
+.rank{padding:20px;background:#0c3447;color:white;border-radius:8px}
+.rank h2,.rank small{color:#84efcf}
+.rank strong{font-size:26px}
+.rank p{margin:8px 0 0}
+.mills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin:15px 0}
+.mills section{background:#eff6f9;border-top:3px solid #08796d;border-radius:5px;padding:16px}
+.mills section h3{margin:0}
+.mills section b{font-size:20px}
+#recipient{display:block;width:100%;padding:10px;border:1px solid #95b5bc;border-radius:5px}
+#portfolio{white-space:normal}
