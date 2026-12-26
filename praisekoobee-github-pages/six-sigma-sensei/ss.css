@@ -367,3 +367,16 @@ html:not([data-theme="light"]) .ssx-black .ssx-dot{box-shadow:0 0 0 1px var(--t4
 .ss-q{border-radius:8px;padding:18px 20px}.ss-q legend{font-size:1.08rem;line-height:1.45;padding:0 8px}
 @media (max-width:420px){.ssp-opt{padding:11px 12px}}
 .ss-q legend{float:left;width:100%;padding:0 0 12px;margin:0;box-sizing:border-box}.ss-q legend+*{clear:both}
+
+/* interface pass 2 */
+.lsx-card .lsx-stat{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+p.ss-note{max-width:88ch;font-size:.92rem;line-height:1.65}
+.ssp-score{display:flex;gap:28px;align-items:center;margin:8px 0 22px;padding:22px 26px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.ssp-big{font-family:var(--display);font-weight:300;font-size:3.6rem;line-height:1;color:var(--accent);min-width:2.6ch}
+.ssp-score .ss-tot{margin:0 0 12px;font-size:1.05rem}
+.ssp-bar{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.ssp-bar>span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.ssp-bar-s{display:inline-block;width:90px;height:6px;vertical-align:middle;margin-right:8px}
+.ss-tab{border-collapse:collapse;width:100%}
+.ss-tab tbody tr:hover{background:rgba(201,166,107,.07)}
+@media (max-width:520px){.ssp-score{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}.ssp-score>div:last-child{width:100%}.ssp-big{font-size:3rem}.ssp-bar-s{display:none}}
