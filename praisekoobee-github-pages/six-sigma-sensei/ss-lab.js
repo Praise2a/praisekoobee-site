@@ -29,6 +29,17 @@
     $$('[data-lesson]', toc || document).forEach(function (li) { var s = $('[data-status]', li); if (s) s.textContent = C.statusText(li.getAttribute('data-lesson')); });
     var dr = $('#ss-drawer-btn'), dp = $('#ss-drawer'); if (dr && dp) dr.addEventListener('click', function () { var o = dp.hidden; dp.hidden = !o; dr.setAttribute('aria-expanded', o ? 'true' : 'false'); });
 
+    /* contents list on and off (desktop, remembered) */
+    (function () {
+      var wrap = $('.ss-wrap'); if (!wrap || !toc) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ss-toctoggle'; b.setAttribute('aria-controls', 'ss-toc');
+      function apply(off) { wrap.classList.toggle('ss-notoc', off); b.textContent = off ? 'Show contents' : 'Hide contents'; b.setAttribute('aria-expanded', off ? 'false' : 'true'); }
+      var off = false; try { off = localStorage.getItem('pk-ss-toc') === 'off'; } catch (e) {}
+      apply(off);
+      b.addEventListener('click', function () { off = !wrap.classList.contains('ss-notoc'); apply(off); try { localStorage.setItem('pk-ss-toc', off ? 'off' : 'on'); } catch (e) {} });
+      wrap.parentNode.insertBefore(b, wrap);
+    })();
+
     /* tabs */
     var tabs = $$('[role=tab]'), panels = $$('[role=tabpanel]');
     function show(step, focus) {
