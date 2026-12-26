@@ -46,6 +46,7 @@
       st.step = step;
       tabs.forEach(function (t) { var on = t.getAttribute('data-step') === step; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-step') !== step; });
+      if (window.xfGrow) window.xfGrow();
       if (history.replaceState) history.replaceState(null, '', '#' + step);
       C.store().last[beltId] = { lesson: lessonId, step: step, at: new Date().toISOString() }; save();
     }
@@ -62,6 +63,14 @@
     if (st.revealed && $('#lab-revealed')) $('#lab-revealed').hidden = false;
     if (st.pred && st.revealed) { /* restored */ }
 
+    /* fillable forms with a worked example: extra rows the student added are rebuilt before the fields are bound */
+    function xfNewRow(box) {
+      var tpl = $('template.ssx-row-tpl', box), body = tpl && $('tbody', box); if (!tpl) return null;
+      var n = $$('tbody tr', box).length + 1, tr = document.createElement('tbody');
+      tr.innerHTML = tpl.innerHTML.replace(/\{n\}/g, String(n)); tr = tr.firstElementChild; tr.className += ' ssx-extra'; body.appendChild(tr); return tr;
+    }
+    $$('[data-xf]').forEach(function (box) { var n = parseInt(st.f['_xfrows_' + box.getAttribute('data-xf')] || '0', 10); for (var i = 0; i < n; i++) xfNewRow(box); });
+
     /* saved fields */
     $$('[data-field]').forEach(function (f) {
       var k = f.getAttribute('data-field'), v = st.f[k];
@@ -70,6 +79,77 @@
       else { if (v !== undefined) f.value = v; f.addEventListener('input', function () { st.f[k] = f.value; save(); onField(k); }); }
     });
     function onField() { }
+
+    /* example or my entries: the example is never saved; my entries live in st.f as usual */
+    function grow(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+    window.xfGrow = function () { $$('[data-xf] textarea').forEach(grow); };
+    document.addEventListener('input', function (e) { if (e.target && e.target.tagName === 'TEXTAREA' && e.target.closest && e.target.closest('[data-xf]')) grow(e.target); });
+    function bindOne(f) { var k = f.getAttribute('data-field'), v = st.f[k]; if (v !== undefined) f.value = v; f.addEventListener('input', function () { st.f[k] = f.value; save(); }); }
+    $$('[data-xf]').forEach(function (box) {
+      var id = box.getAttribute('data-xf'), ex = {}, mk = '_xf_' + id, rk = '_xfrows_' + id, mode;
+      try { ex = JSON.parse(box.getAttribute('data-xf-ex') || '{}'); } catch (e) {}
+      var stt = $('.ssx-state', box), q = function (a) { return $('[data-xf-act="' + a + '"]', box); };
+      function flds() { return $$('[data-field]', box); }
+      function hasOwn() { return flds().some(function (f) { var v = st.f[f.getAttribute('data-field')]; return v !== undefined && String(v).trim() !== ''; }); }
+      function apply(m) {
+        mode = m; box.setAttribute('data-xf-mode', m);
+        flds().forEach(function (f) { var k = f.getAttribute('data-field'); if (m === 'ex') { f.value = ex[k] !== undefined ? ex[k] : ''; f.readOnly = true; } else { f.value = st.f[k] !== undefined ? st.f[k] : ''; f.readOnly = false; } });
+        stt.textContent = m === 'ex' ? 'Worked example, simulated data. Nothing typed here is saved.' : 'Your own entries, saved on this device as you type.';
+        q('try').hidden = m !== 'ex'; q('example').hidden = m === 'ex'; q('clear').hidden = m === 'ex';
+        var ar = q('addrow'); if (ar) ar.hidden = m === 'ex';
+        $('.ssx-ask', box).hidden = true; box.dispatchEvent(new CustomEvent('xf-refresh')); window.xfGrow();
+      }
+      function setMode(m) { st.f[mk] = m; save(); apply(m); }
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-xf-act]'); if (!b) return; var a = b.getAttribute('data-xf-act');
+        if (a === 'try') setMode('mine'); else if (a === 'example') setMode('ex');
+        else if (a === 'clear') { $('.ssx-ask', box).hidden = false; }
+        else if (a === 'clear-no') { $('.ssx-ask', box).hidden = true; }
+        else if (a === 'clear-yes') {
+          flds().forEach(function (f) { delete st.f[f.getAttribute('data-field')]; });
+          $$('.ssx-extra', box).forEach(function (r) { r.parentNode.removeChild(r); }); delete st.f[rk]; st.f[mk] = 'mine'; save(); apply('mine');
+        }
+        else if (a === 'addrow' && mode === 'mine') { var tr = xfNewRow(box); if (tr) { $$('[data-field]', tr).forEach(bindOne); st.f[rk] = $$('.ssx-extra', box).length; save(); box.dispatchEvent(new CustomEvent('xf-refresh')); var f1 = $('[data-field]', tr); if (f1) f1.focus(); } }
+        else if (a === 'wide') { var on = !box.classList.contains('ss-wide-on'); box.classList.toggle('ss-wide-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Show contents list' : 'Full page width';
+          var hb = $$('button').filter(function (x) { return x.textContent === (on ? 'Hide contents' : 'Show contents'); })[0]; if (hb) hb.click(); setTimeout(function () { box.scrollIntoView({ block: 'start' }); }, 60); }
+        else if (a === 'print') { printXf(box); }
+      });
+      apply(st.f[mk] || (hasOwn() ? 'mine' : 'ex'));
+    });
+    function printXf(box) {
+      var sty = document.createElement('style'); sty.textContent = '@page{size:landscape;margin:8mm}'; document.head.appendChild(sty);
+      document.body.classList.add('ssx-printing'); box.classList.add('ssx-print-me');
+      function done() { document.body.classList.remove('ssx-printing'); box.classList.remove('ssx-print-me'); if (sty.parentNode) sty.parentNode.removeChild(sty); window.removeEventListener('afterprint', done); }
+      window.addEventListener('afterprint', done); setTimeout(function () { window.print(); }, 50);
+    }
+
+    /* PFMEA: ratings are whole numbers 1 to 10; Crit = S x O; RPN = S x O x D; colour by share of the maximum (100 and 1000) */
+    $$('[data-calc=pfmea]').forEach(function (box) {
+      function band(v, max) { var pct = v / max * 100; return pct <= 10 ? 'g' : (pct > 40 ? 'r' : 'y'); }
+      function put(c, v, max) {
+        c.className = c.className.replace(/\bssx-[gyr]\b/g, '').trim();
+        if (v === null) { c.textContent = '\u2013'; c.removeAttribute('title'); return; }
+        var b = band(v, max); c.textContent = String(v); c.className += ' ssx-' + b;
+        c.title = (max === 100 ? 'Crit ' : 'RPN ') + v + ' is ' + (Math.round(v / max * 1000) / 10) + '% of the maximum (' + max + '): ' + ({ g: 'green, 10% or less', y: 'yellow, 11 to 40%', r: 'red, over 40%' })[b];
+      }
+      function num(i) { var v = String(i.value).trim(); return /^(10|[1-9])$/.test(v) ? parseInt(v, 10) : null; }
+      function calc() {
+        $$('tbody tr', box).forEach(function (tr) {
+          [['.ssx-s1', '.ssx-o1', '.ssx-d1', '.ssx-c1', '.ssx-p1'], ['.ssx-s2', '.ssx-o2', '.ssx-d2', '.ssx-c2', '.ssx-p2']].forEach(function (g) {
+            var S = $(g[0], tr), O = $(g[1], tr), D = $(g[2], tr), C = $(g[3], tr), P = $(g[4], tr); if (!S) return;
+            var s = num(S), o = num(O), d = num(D);
+            put(C, s && o ? s * o : null, 100); put(P, s && o && d ? s * o * d : null, 1000);
+          });
+        });
+      }
+      box.addEventListener('input', function (e) {
+        var t = e.target; if (!t.classList || !t.classList.contains('ssx-rate')) return;
+        var v = t.value; if (v !== '' && !/^(10|[1-9])$/.test(v)) { t.value = t.getAttribute('data-last') || ''; t.setAttribute('aria-invalid', 'true'); var m = $('.ssx-msg', box); if (m) m.textContent = 'Ratings are whole numbers from 1 to 10.'; }
+        else { t.setAttribute('data-last', v); t.removeAttribute('aria-invalid'); var m2 = $('.ssx-msg', box); if (m2) m2.textContent = ''; }
+      }, true);
+      box.addEventListener('input', calc); box.addEventListener('xf-refresh', function () { $$('.ssx-rate', box).forEach(function (i) { i.setAttribute('data-last', i.value); }); calc(); });
+      calc();
+    });
 
     /* revision history for long text */
     $$('table[data-calc=rpn]').forEach(function (tb) {
@@ -364,9 +444,10 @@
       [cap, man].forEach(function (x) { x.addEventListener('input', draw); x.addEventListener('change', draw); }); boxes.forEach(function (b) { b.addEventListener('change', draw); }); draw();
     }
 
-    function goCharter() { var c = document.getElementById('charter'); if (!c) return; show('try'); try { history.replaceState(null, '', '#charter'); } catch (x) {} setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
-    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-open-charter]'); if (a) { e.preventDefault(); try { history.replaceState(null, '', '#charter'); } catch (x) {} goCharter(); } });
+    function goXf(id) { var c = document.getElementById(id); if (!c) return; show('try'); try { history.replaceState(null, '', '#' + id); } catch (x) {} setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); }
+    function goCharter() { goXf('charter'); }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-open-charter],[data-open-xf]'); if (a) { e.preventDefault(); goXf(a.getAttribute('data-open-xf') || 'charter'); } });
     C.saveBanner(); setStatus(); var hs = (location.hash || '').slice(1); show(['learn', 'example', 'try', 'check'].indexOf(hs) >= 0 ? hs : (st.step || 'learn'));
-    if (hs === 'charter') goCharter();
+    if (hs === 'charter' || (hs && document.getElementById(hs) && document.getElementById(hs).hasAttribute('data-xf'))) goXf(hs);
   });
 })();
