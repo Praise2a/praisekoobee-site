@@ -114,3 +114,8 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 .fyMix tbody th{font-weight:500}
 .fyMix tfoot{background:#e4f4f1;font-weight:bold}
 .fyMix table{font-size:12px;font-variant-numeric:tabular-nums}
+.fyFactors{padding:12px 0}
+.fyFactors>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}
+.fyFactors>div>div{padding:12px;background:#eff5f8;border-top:3px solid #176497;font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums}
+.fyFactors strong{display:block;font-size:22px}
+.fyFactors>div>div:last-child{background:#e3f5f0;border-color:#007870;color:#00675f}

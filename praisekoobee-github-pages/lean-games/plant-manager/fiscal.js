@@ -166,8 +166,9 @@ export function playYear(site,name){
    g=season(find('startMonth').value)
   }
   if(b.id==='download'){
-   const keys=[...new Set(g.rows.flatMap(Object.keys))]
-   const csv=[keys,...g.rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(',')).join('\r\n')
+   const records=g.rows.map(r=>({...r,...factorColumns(r)}))
+   const keys=[...new Set(records.flatMap(Object.keys))]
+   const csv=[keys,...records.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(',')).join('\r\n')
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
    a.download='mill-'+g.start+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -228,9 +229,10 @@ function review(rows,month,selected,scope='Month',unit='Hours'){
  const metric=(title,key,format=fmt)=>row(title,g=>g.every(r=>r[key]!=null)?format(sum(g,key)):'—')
  const loss=(title,read)=>row(title,g=>fmt(Math.max(0,g.reduce((a,r)=>a+read(r),0))))
  return '<h3>Monthly operations review</h3><div class="row"><label>Month <select id="reportMonth">'+options(months,month)+'</select></label><label>Selected shift <select id="reportShift">'+options(list.map(label).reverse(),label(shift))+'</select></label></div>'+
- lossChart(groups,scope,options,month,label(shift),unit)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
+ lossChart(groups,scope,options,month,label(shift),unit)+factorPanel(subset,period)+waterfall(subset,period)+mixReport(subset,period)+'<p>Selected shift · '+shift.event+' · '+shift.response+'</p><div class="scroll"><table><thead><tr><th>Measure</th><th>Day</th><th>Night</th><th>Month</th><th>Selected</th></tr></thead><tbody>'+
  row('Closed shifts',g=>g.length)+metric('Prime tons','tons')+metric('Capacity · t','capacityT')+metric('Gross · t','grossT')+metric('Rejects · t','rejectT')+
  row('Prime t / shift',g=>fmt(sum(g,'tons')/g.length))+
+ factorNames.slice(0,3).map(k=>row(k,g=>percent(effectiveness(g)[k]))).join('')+
  row('OEE',g=>fmt(100*sum(g,'earned')/(12*g.length))+'%')+
  metric('Run hours','hours')+metric('Productive hours','earned')+
  loss('Total lost hours',r=>12-r.earned)+
@@ -355,4 +357,33 @@ function mixReport(rows,period){
  '<div class="scroll"><table><thead><tr><th>Pipe</th><th>Ideal t/h</th><th>Run h</th><th>Gross t</th><th>Speed loss t</th><th>Reject t</th><th>Prime t</th><th>Good h</th><th>OEE pp</th></tr></thead><tbody>'+
  products.map(row).join('')+'</tbody><tfoot>'+row({...total,name:'Line'})+'</tfoot></table></div>'+
  '<p>Good hours equal prime tons divided by each pipe’s ideal rate. The OEE column shows each product’s contribution in percentage points. All products share the full shift denominator, including stopped time. Speed loss covers running time only.</p></section>'
+}
+
+export function effectiveness(rows){
+ const planned=12*rows.length
+ const sum=k=>rows.reduce((v,r)=>v+r[k],0)
+ const run=sum('hours'),good=sum('earned')
+ const net=rows.every(r=>r.qualityLoss!=null)?good+sum('qualityLoss'):null
+ const ratio=(a,b)=>a!=null&&b>0?a/b:null
+ return {planned,run,net,good,Availability:ratio(run,planned),Performance:ratio(net,run),Quality:ratio(good,net),OEE:ratio(good,planned)}
+}
+const factorNames=['Availability','Performance','Quality','OEE']
+const percent=v=>v==null?'—':(100*v).toFixed(2)+'%'
+function factorColumns(r){
+ const f=effectiveness([r])
+ return Object.fromEntries(factorNames.map(k=>[k+' (%)',f[k]==null?'':(100*f[k]).toFixed(5)]))
+}
+function factorPanel(rows,period){
+ if(!rows.length)return ''
+ const f=effectiveness(rows)
+ const hours=[f.planned,f.run,f.net,f.good]
+ const labels=['Run ÷ planned','Net ÷ run','Good ÷ net','Good ÷ planned']
+ const cards=factorNames.map((name,i)=>{
+  const a=hours[Math.min(i+1,3)],b=hours[i%3]
+  return '<div><b>'+name+'</b><strong>'+percent(f[name])+'</strong>'+labels[i]+'<br>'+(a==null||b==null?'Unavailable':a.toFixed(2)+' / '+b.toFixed(2)+' h')+'</div>'
+ }).join('')
+ const lost=hours.slice(1).map((v,i)=>hours[i]-v)
+ const max=lost.indexOf(Math.max(...lost))
+ const explain=f.net==null?'Earlier shifts lack separate speed and quality records.':!f.run?'No run time. Performance and quality are undefined.':lost[max]<1e-8?'No productive time lost.':'Largest loss · '+factorNames[max]+' · '+lost[max].toFixed(2)+' h ('+(100*lost[max]/f.planned).toFixed(2)+' percentage points of scheduled time).'
+ return '<section class="fyFactors"><h3>OEE factors · '+period+'</h3><div>'+cards+'</div><p>'+explain+'</p><small>Each shift contributes 12 planned hours. Net and good hours use each pipe’s ideal rate. Availability × performance × quality gives line OEE when all factors are defined.</small></section>'
 }
