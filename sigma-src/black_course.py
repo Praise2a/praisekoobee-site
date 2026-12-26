@@ -36,3 +36,4 @@ except ImportError: pass
 
 import belt_fix
 belt_fix.fix(ALL, 'Black Belt')
+import praise_strip; praise_strip.fix(ALL)

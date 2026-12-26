@@ -15,6 +15,7 @@ for _L in (yc1.LESSONS, yc2.LESSONS):
     for _l in _L:
         if _l.get('slug') in _DLS and not _l.get('downloads'): _l['downloads'] = _x9.callout(_DLS[_l['slug']])
 yc_forms.apply(yc1.LESSONS + yc2.LESSONS)
+import praise_strip; praise_strip.fix(yc1.LESSONS + yc2.LESSONS)
 
 CH = {('I', 'A'): (1, 2, 'Six Sigma foundations and principles'), ('I', 'B'): (2, 13, 'Lean foundations and principles'), ('I', 'C'): (3, 28, 'Six Sigma roles and responsibilities'),
       ('I', 'D'): (4, 33, 'Team basics'), ('I', 'E'): (5, 52, 'Quality tools and Six Sigma metrics'),

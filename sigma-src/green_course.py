@@ -33,3 +33,4 @@ _apply_deep()
 
 import belt_fix
 belt_fix.fix(ALL, 'Green Belt')
+import praise_strip; praise_strip.fix(ALL)

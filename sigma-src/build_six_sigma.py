@@ -267,6 +267,24 @@ def q(i, text, items, key, expl):
         i, key, i, E(text), ''.join('<label><input type="radio" name="q%d" value="%s"> %s</label>' % (i, v, E(t)) for v, t in items),
         ''.join('<span hidden data-e="%s">%s</span>' % (v, E(e)) for v, e in expl.items()))
 
+def add_lnav(main, mb, lid):
+    """Back to course and Next lesson at the top and the bottom of a lesson page (Praise, 2026-12-26)."""
+    order = [l for d in mb['domains'] for sct in d['sections'] for l in sct['lessons']]
+    i = [k for k, l in enumerate(order) if l['id'] == lid][0]
+    course = mb['url'] + '#curriculum'
+    if i + 1 < len(order):
+        nx = order[i + 1]
+        nxt = '<a class="btn btn-solid ss-sm" href="%s">Next lesson &rarr;<span class="ss-lnav-t">%s</span></a>' % (nx['url'], E(nx['title']))
+    else:
+        nxt = '<a class="btn btn-solid ss-sm" href="%spractice/">Practice exam &rarr;</a>' % mb['url']
+    top = '<div class="ss-lnav"><a class="btn btn-ghost ss-sm" href="%s">&larr; Back to course</a>%s</div>' % (course, nxt)
+    a = '<div class="ss-main">'
+    assert main.count(a) == 1
+    main = main.replace(a, a + top, 1)
+    f = '<div class="ss-foot"><a class="btn btn-ghost ss-sm" href="%s">Back to course</a>' % course
+    assert main.count(f) == 1
+    return main.replace(f, '<div class="ss-foot"><a class="btn btn-ghost ss-sm" href="%s">Back to course</a>%s' % (course, nxt), 1)
+
 def build_lesson():
     b = belt('green'); mb = mbelt('green'); dom = b['domains'][2]
     les = C.LESSONS[('green', 'III', 'A')][0]
@@ -280,7 +298,7 @@ def build_lesson():
             for s in d['sections']:
                 c = ('%s.%s' % (d['roman'], s['code'])) if s['code'] else ''
                 if s['lessons']:
-                    toc += '<li class="cur"><span>%s&ensp;%s</span><ol>%s</ol></li>' % (c, E(s['title']), ''.join('<li data-lesson="%s"><a href="%s" aria-current="page">%s</a><small data-status>Not started</small></li>' % (l['id'], l['url'], E(l['title'])) for l in s['lessons']))
+                    toc += '<li class="cur"><span>%s&ensp;%s</span><ol>%s</ol></li>' % (c, E(s['title']), ''.join('<li data-lesson="%s"><a href="%s">%s</a><small data-status>Not started</small></li>' % (l['id'], l['url'], E(l['title'])) for l in s['lessons']))
                 else:
                     toc += '<li><span>%s</span><small>Lessons in preparation</small></li>' % E(s['title'])
             toc += '</ol>'
@@ -392,6 +410,7 @@ def build_lesson():
 <div style="margin-top:20px">%s</div>
 <p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p>
 </div></div></div>''' % (b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), ('Green Belt', mb['url']), ('III Measure', mb['url'] + '#dom-iii'), ('A Process analysis and documentation', None)]), toc, est, drawer, learn, example, try_, check, mb['url'] + '#curriculum', SAVE, E(NOTICE))
+    main = add_lnav(main, mb, C.LESSON_ID)
     path = url.replace(BASE, '')
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('Map the release process | Green Belt III.A | Six Sigma Sensei', 'Green Belt lesson III.A: compare a written release procedure with what happens, and propose a decision point. Simulated data.', url, 'ss', main, 'lesson:green:' + les['id']))
@@ -412,7 +431,8 @@ def build_lesson2(bid, lid, mod):
             toc += '<ol>'
             for sct in d['sections']:
                 for l in sct['lessons']:
-                    toc += '<li data-lesson="%s" class="cur"><a href="%s" aria-current="page">%s</a><small data-status>Not started</small></li>' % (l['id'], l['url'], E(l['title']))
+                    here = l['id'] == lid
+                    toc += '<li data-lesson="%s"%s><a href="%s"%s>%s</a><small data-status>Not started</small></li>' % (l['id'], ' class="cur"' if here else '', l['url'], ' aria-current="page"' if here else '', E(l['title']))
             toc += '</ol>'
         toc += '</li>'
     toc += '</ol>'
@@ -434,6 +454,7 @@ def build_lesson2(bid, lid, mod):
 <div style="margin-top:20px">%s</div>
 <p class="ss-note" style="margin-top:20px"><b>Notice.</b> %s</p></div></div></div>''') % (
         b['colour'], crumb([('Learning Hub', '/learning-hub/'), ('Six Sigma Sensei', BASE), (b['name'], mb['url']), (les['title'], None)]), b['name'], toc, mod['eyebrow'], E(mod['title']), mod['level'], les['minutes'], mod['minutes_text'], drawer, tabs, mod['learn'], mod['example'], mod['try_'], mod['check'], mb['url'] + '#curriculum', ('Simulated data' if LAUNCH else 'Preview lesson: not published'), SAVE, E(NOTICE))
+    main = add_lnav(main, mb, lid)
     path = lurl.replace(BASE, '')
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page('%s | %s | Six Sigma Sensei' % (mod['title'], b['name']), ('%s. Lesson with worked example, practice and a check. Simulated data.' if LAUNCH else 'Preview lesson: %s. Simulated data.') % mod['title'], lurl, 'ss', main, 'lab:%s:%s' % (bid, lid), '<script src="%sss-lab.js"></script>\n' % BASE))

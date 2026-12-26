@@ -31,3 +31,4 @@ def content(lid):
 
 import belt_fix
 belt_fix.fix(ALL, 'Master Black Belt')
+import praise_strip; praise_strip.fix(ALL)
