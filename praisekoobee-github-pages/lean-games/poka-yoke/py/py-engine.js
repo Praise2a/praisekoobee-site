@@ -110,22 +110,22 @@
         if (prevented) {
           r.prev++; if (prevented.e.k === "W") r.prevW++; acted[prevented.q.i] = 1;
           if (prevented.q.t.stop > 0 && prevented.e.k === "P") r.dt += prevented.q.t.stop * 0.5;
-          r.ev.push({ fm: P.id, c: "prev", st: f.st, by: prevented.q.id, k: prevented.e.k }); return;
+          r.ev.push({ fm: P.id, o: f.st, c: "prev", st: f.st, by: prevented.q.id, k: prevented.e.k }); return;
         }
         r.occ++; r.defective = 1;
         let det = null;
         for (const x of P.det) { if (hr(seed, u, P.fi, x.q.i + 1) < x.e.p) { det = { st: x.q.st, w: x.e.w, by: x.q.id, q: x.q }; acted[x.q.i] = 1; break; } }
         if (!det && hr(seed, u, P.fi, 50) < f.finalDet) det = { st: 6, w: "final", by: "final" };
-        if (!det) { r.missed++; r.passed = 1; r.ev.push({ fm: P.id, c: "miss", st: f.st }); return; }
+        if (!det) { r.missed++; r.passed = 1; r.ev.push({ fm: P.id, o: f.st, c: "miss", st: f.st }); return; }
         r.det++; if (det.w === "final") r.detLate++; if (det.w === "final" || det.w === "succ") r.passed = 1;
         const lk = autoAt[det.st] ? D.LEAK_AUTO : D.LEAK_MANUAL;
         r.dt += det.w === "final" ? (autoAt[6] ? 0.2 : 0.5) : (autoAt[det.st] ? 0.3 : det.q.t.stop);
-        if (hr(seed, u, P.fi, 51) < lk) { r.leak++; anyEsc = true; r.ev.push({ fm: P.id, c: "leak", st: det.st, w: det.w, by: det.by }); return; }
+        if (hr(seed, u, P.fi, 51) < lk) { r.leak++; anyEsc = true; r.ev.push({ fm: P.id, o: f.st, c: "leak", st: det.st, w: det.w, by: det.by }); return; }
         const sc = det.w !== "source" && hr(seed, u, P.fi, 52) < f.scrapShare;
         if (det.w === "source") r.cRework += f.scrap * 0.15;
         else if (sc) { anyScrap = true; r.cScrap += f.scrap * (det.w === "final" ? 1.5 : det.w === "succ" ? 1.2 : 1); }
         else { anyRework = true; r.cRework += f.rework * D.WHERE_MULT[det.w]; }
-        r.ev.push({ fm: P.id, c: "det", st: det.st, w: det.w, by: det.by, sc: sc ? 1 : 0 });
+        r.ev.push({ fm: P.id, o: f.st, c: "det", st: det.st, w: det.w, by: det.by, sc: sc ? 1 : 0 });
       });
       // false alarms on units where that control found nothing to act on
       let faHold = false;

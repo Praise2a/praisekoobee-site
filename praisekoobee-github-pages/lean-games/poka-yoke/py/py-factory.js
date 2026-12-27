@@ -1,0 +1,216 @@
+/* Poka-Yoke: The Error-Proofing Factory. 3D factory models (stations, conveyor, error-proofing devices).
+   three.js (MIT, vendored). Everything is built from basic shapes. The factory only draws; it never decides anything. */
+import * as THREE from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+
+export const STPOS = { 1: [-30, -9], 2: [-19, -9], 3: [-8, -9], 4: [3, -9], 5: [14, -9], 6: [13, 9], 7: [0, 9], 8: [-26, 9] };
+export const ROWA = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };           // top row: operator on the north side
+export const BELT_Y = 0.95, DOCK_Y = 1.3;
+export const PATH = [
+  { p: [-41, -9], y: BELT_Y }, { p: STPOS[1], y: BELT_Y, st: 1 }, { p: STPOS[2], y: BELT_Y, st: 2 }, { p: STPOS[3], y: BELT_Y, st: 3 }, { p: STPOS[4], y: BELT_Y, st: 4 }, { p: STPOS[5], y: BELT_Y, st: 5 },
+  { p: [25, -9], y: BELT_Y }, { p: [25, 9], y: BELT_Y }, { p: STPOS[6], y: BELT_Y, st: 6 }, { p: STPOS[7], y: BELT_Y, st: 7 }, { p: [-14, 9], y: BELT_Y },
+  { p: [-26, 9], y: DOCK_Y + 0.15, st: 8 }, { p: [-26, 12.2], y: DOCK_Y + 0.15 }
+];
+
+const matCache = {};
+export function mat(c, r, m, e, ei, tr) { const k = [c, r, m, e, ei, tr].join("|"); return matCache[k] || (matCache[k] = new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.6 : r, metalness: m || 0, emissive: e || 0, emissiveIntensity: ei || 0, transparent: !!tr, opacity: tr || 1, depthWrite: !tr })); }
+const VM = {
+  matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }),
+  paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4, metalness: 0.25 }),
+  metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.85 })
+};
+function tint(g, c) { const col = new THREE.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = col.r; a[i * 3 + 1] = col.g; a[i * 3 + 2] = col.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; }
+/* Collects boxes and cylinders and merges them into three meshes (matte, painted, metal): few draw calls. */
+export class Mb {
+  constructor() { this.l = { matte: [], paint: [], metal: [] }; }
+  box(w, h, d, x, y, z, c, k, ry) { const g = new THREE.BoxGeometry(w, h, d); if (ry) g.rotateY(ry); g.translate(x, y, z); this.l[k || "paint"].push(tint(g, c)); return this; }
+  cyl(rt, rb, h, x, y, z, c, k, rx, rz, seg) { const g = new THREE.CylinderGeometry(rt, rb, h, seg || 14); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z); this.l[k || "metal"].push(tint(g, c)); return this; }
+  build(parent, cast) {
+    Object.keys(this.l).forEach((k) => { if (!this.l[k].length) return; const g = mergeGeometries(this.l[k].map((q) => (q.index ? q.toNonIndexed() : q)), false); const m = new THREE.Mesh(g, VM[k]); m.castShadow = cast !== false; m.receiveShadow = true; parent.add(m); });
+    return parent;
+  }
+}
+export function bx(parent, w, h, d, x, y, z, m, cast) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); if (cast !== false) { o.castShadow = true; o.receiveShadow = true; } parent.add(o); return o; }
+export function cy(parent, r, h, x, y, z, m, seg) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg || 16), m); o.position.set(x, y, z); o.castShadow = true; parent.add(o); return o; }
+export function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+
+const STEEL = 0x9aa5b1, DARK = 0x2a3037, YEL = 0xe8b83a, BLUE = 0x2d5a8a, ORG = 0xd9772b, GRY = 0x5a6670, LGRY = 0xb9c1c8, RED = 0xc4392b, GRN = 0x2fb870;
+
+/* screens and signs made on a canvas */
+function screenTex(lines, bg, fg) { return tex(256, 128, (g, w, h) => { g.fillStyle = bg || "#0b1a12"; g.fillRect(0, 0, w, h); g.fillStyle = fg || "#5df29a"; g.font = "bold 26px 'IBM Plex Sans',Arial"; lines.forEach((t, i) => g.fillText(t, 12, 36 + i * 34)); }); }
+function screen(parent, w, h, x, y, z, lines, bg, fg, ry) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: screenTex(lines, bg, fg), emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0, roughness: 0.4 })); m.material.emissive.set(0x222222); m.position.set(x, y, z); if (ry) m.rotation.y = ry; parent.add(m); return m; }
+
+/* ---------- the nine steps of the line, in the station's own frame: belt along x at y = BELT_Y, operator side is +z ---------- */
+function stationModel(n, g) {
+  const b = new Mb();
+  // common: floor pad, supports under the belt, operator mat
+  b.box(8.6, 0.04, 5.6, 0, 0.02, 0, 0x2f363d, "matte");
+  b.box(8.6, 0.04, 0.16, 0, 0.045, 2.8, YEL, "matte"); b.box(8.6, 0.04, 0.16, 0, 0.045, -2.8, YEL, "matte");
+  b.box(2.2, 0.03, 1.1, 0, 0.06, 2.0, 0x3c4a2e, "matte");
+  const parts = {};
+  if (n === 1) {   // material identification: plate rack, two bundles with different grade tags, scan table, pillar
+    b.box(0.12, 2.6, 0.12, -3.4, 1.3, -2.6, BLUE); b.box(0.12, 2.6, 0.12, -1.0, 1.3, -2.6, BLUE); b.box(0.12, 2.6, 0.12, -3.4, 1.3, -1.6, BLUE); b.box(0.12, 2.6, 0.12, -1.0, 1.3, -1.6, BLUE);
+    for (let lv = 0; lv < 3; lv++) { b.box(2.6, 0.1, 1.1, -2.2, 0.55 + lv * 0.85, -2.1, ORG); }
+    for (let i = 0; i < 5; i++) b.box(2.3, 0.07, 0.9, -2.2, 0.68 + i * 0.07, -2.1, 0x8f9aa5, "metal");
+    for (let i = 0; i < 4; i++) b.box(2.3, 0.07, 0.9, -2.2, 1.53 + i * 0.07, -2.1, 0x7e8993, "metal");
+    b.box(0.06, 0.2, 0.95, -3.0, 0.88, -2.1, 0xe5533d, "matte"); b.box(0.06, 0.2, 0.95, -1.4, 1.74, -2.1, 0x4aa3df, "matte");
+    b.box(1.6, 0.9, 0.9, 2.4, 0.45, -1.9, GRY); b.box(1.7, 0.06, 1.0, 2.4, 0.93, -1.9, LGRY, "metal"); b.cyl(0.04, 0.04, 0.6, 2.9, 1.25, -1.9, DARK); b.box(0.5, 0.35, 0.05, 2.4, 1.5, -2.3, 0x14181c);
+    b.box(1.0, 0.7, 0.7, 1.0, 0.35, -1.9, 0x8a6a3a, "matte");
+  }
+  if (n === 2) {   // orientation: loading table with a symmetric fixture plate and two round locating holes, bracket box
+    b.box(2.6, 0.9, 1.3, -0.4, 0.45, -1.9, GRY); b.box(2.7, 0.07, 1.4, -0.4, 0.93, -1.9, LGRY, "metal");
+    b.box(1.0, 0.1, 0.8, -0.4, 1.02, -1.9, 0x424b53, "metal"); for (const sx of [-0.25, 0.25]) b.cyl(0.07, 0.07, 0.04, -0.4 + sx, 1.08, -1.9, 0x111417, "matte");
+    b.box(1.0, 0.7, 0.8, 2.2, 0.35, -1.9, 0x8a6a3a, "matte"); for (let i = 0; i < 3; i++) b.box(0.55, 0.08, 0.38, 2.2, 0.76 + i * 0.1, -1.9, STEEL, "metal");
+    b.box(0.05, 1.5, 0.05, -2.2, 0.75, -2.3, DARK); b.box(0.9, 0.55, 0.04, -2.2, 1.65, -2.3, 0xeeeeee, "matte");
+  }
+  if (n === 3) {   // assembly: bench with four bins (two look-alike), fixture, spec board
+    b.box(4.2, 0.9, 1.2, 0.0, 0.45, -1.9, GRY); b.box(4.3, 0.07, 1.3, 0.0, 0.93, -1.9, 0xd7dcdf, "metal");
+    const bins = [0xe5b83a, 0x4aa3df, 0xaeb6bd, 0xb7bfc6];
+    bins.forEach((c, i) => { const x = -1.5 + i * 0.95; b.box(0.8, 0.28, 0.65, x, 1.1, -2.2, c); b.box(0.78, 0.02, 0.6, x, 1.26, -2.2, 0x1a1f24, "matte"); });
+    for (let i = 0; i < 6; i++) { b.box(0.16, 0.08, 0.28, -1.5 + 2 * 0.95 - 0.25 + (i % 3) * 0.24, 1.3, -2.3 + Math.floor(i / 3) * 0.2, 0xb7bfc6, "metal"); b.box(0.16, 0.08, 0.30, -1.5 + 3 * 0.95 - 0.25 + (i % 3) * 0.24, 1.3, -2.3 + Math.floor(i / 3) * 0.2, 0xb7bfc6, "metal"); }
+    b.box(1.0, 0.18, 0.8, 1.5, 1.05, -1.4, 0x424b53, "metal"); b.box(0.08, 1.5, 0.08, 2.5, 0.75, -2.4, DARK); b.box(1.1, 0.7, 0.04, 2.5, 1.7, -2.4, 0xf4f4f0, "matte");
+  }
+  if (n === 4) {   // fasteners: torque tool on a balancer arm, tray of bolts, plate with four holes
+    b.box(3.0, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(3.1, 0.07, 1.3, 0, 0.93, -1.9, LGRY, "metal");
+    b.box(0.1, 2.8, 0.1, 1.4, 1.4, -2.6, DARK); b.box(1.8, 0.07, 0.07, 0.6, 2.7, -2.6, DARK); b.cyl(0.06, 0.06, 0.9, -0.2, 2.2, -2.3, 0x2a2f35, "metal"); b.cyl(0.1, 0.1, 0.35, -0.2, 1.55, -2.3, ORG, "paint");
+    b.box(0.9, 0.08, 0.6, -1.0, 1.0, -1.7, 0x3b4148, "metal"); for (let i = 0; i < 24; i++) b.cyl(0.03, 0.03, 0.12, -1.3 + (i % 8) * 0.085, 1.06, -1.9 + Math.floor(i / 8) * 0.12, 0xd2d6d9, "metal", Math.PI / 2, 0, 6);
+    b.box(0.8, 0.1, 0.6, 0.9, 1.02, -1.5, 0x555f68, "metal"); for (const [x, z] of [[-0.25, -0.18], [0.25, -0.18], [-0.25, 0.18], [0.25, 0.18]]) b.cyl(0.04, 0.04, 0.03, 0.9 + x, 1.08, -1.5 + z, 0x0f1114, "matte");
+  }
+  if (n === 5) {   // machining: CNC cell with guarding and a control panel
+    b.box(3.6, 2.2, 2.2, 0.2, 1.1, -2.6, 0xdfe3e6); b.box(3.7, 0.15, 2.3, 0.2, 2.25, -2.6, BLUE); b.box(1.4, 1.1, 0.06, -0.2, 1.4, -1.46, 0x1d2a35, "metal");
+    b.box(0.5, 1.3, 0.5, 2.5, 0.65, -2.3, 0xcbd1d6); b.box(0.45, 0.3, 0.1, 2.5, 1.5, -2.02, 0x0d1115, "matte");
+    b.box(0.08, 1.6, 0.08, -2.3, 0.8, -0.9, YEL); b.box(0.08, 1.6, 0.08, 2.3, 0.8, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 1.55, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 0.55, -0.9, YEL);
+    b.box(0.2, 0.04, 0.9, 0, 1.0, -1.2, 0x333b42, "metal");
+  }
+  if (n === 6) {   // inspection: gauge table, final-inspection gauge fixture, reject bin
+    b.box(2.8, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(2.9, 0.07, 1.3, 0, 0.93, -1.9, 0x2a2f35, "metal");
+    b.box(0.9, 0.5, 0.6, 0.2, 1.2, -1.9, 0xaeb6bd, "metal"); b.box(0.15, 0.5, 0.15, 0.2, 1.6, -1.9, BLUE); b.box(0.9, 0.5, 0.05, -0.9, 1.5, -2.45, 0x14181c);
+    b.box(0.9, 0.7, 0.8, 2.4, 0.35, -1.9, RED, "matte"); b.box(0.82, 0.04, 0.72, 2.4, 0.72, -1.9, 0x1a1f24, "matte");
+    b.box(0.9, 0.7, 0.8, -2.4, 0.35, -1.9, 0x3b7ea1, "matte");
+  }
+  if (n === 7) {   // packaging and labeling: table, label printer, three label rolls, cartons
+    b.box(3.4, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(3.5, 0.07, 1.3, 0, 0.93, -1.9, 0xd7dcdf, "metal");
+    b.box(0.8, 0.4, 0.6, -0.9, 1.17, -2.0, 0x2a2f35); b.box(0.5, 0.05, 0.5, -0.9, 1.4, -2.0, 0x3d474f, "metal");
+    [0x4aa3df, 0xe8b83a, 0xe5533d].forEach((c, i) => { b.cyl(0.2, 0.2, 0.16, 0.35 + i * 0.5, 1.08, -2.2, c, "matte", Math.PI / 2, 0, 18); });
+    for (let i = 0; i < 6; i++) b.box(0.9, 0.55, 0.7, 2.7, 0.3 + i % 3 * 0.57, -1.9 + Math.floor(i / 3) * 0.0, 0xb8905a, "matte");
+    b.box(0.9, 0.55, 0.7, -2.5, 0.3, -1.9, 0xb8905a, "matte");
+  }
+  if (n === 8) {   // shipping: raised dock; the fleet draws the truck
+    b.box(7.0, 1.2, 6.0, 0, 0.6, 0, 0x30363c); b.box(7.1, 0.06, 0.3, 0, 1.23, 2.9, YEL); b.box(7.0, 3.6, 0.3, 0, 1.9, -3.1, 0x4a525b, "matte"); b.box(3.2, 3.0, 0.1, 0, 1.6, -2.9, 0x1d2126, "matte");
+    b.box(1.2, 0.14, 1.0, 2.3, 1.3, -0.8, 0xb08a55, "matte"); for (let i = 0; i < 4; i++) b.box(0.52, 0.42, 0.9, 2.05 + (i % 2) * 0.5, 1.5 + Math.floor(i / 2) * 0.43, -0.8, 0xb8905a, "matte");
+  }
+  b.build(g);
+  return parts;
+}
+
+/* belt and rollers between the nodes of PATH */
+export function buildBelt(parent) {
+  const b = new Mb();
+  for (let i = 0; i < PATH.length - 1; i++) {
+    const A = PATH[i], B = PATH[i + 1], dx = B.p[0] - A.p[0], dz = B.p[1] - A.p[1], L = Math.hypot(dx, dz), dy = B.y - A.y;
+    const mx = (A.p[0] + B.p[0]) / 2, mz = (A.p[1] + B.p[1]) / 2, my = (A.y + B.y) / 2 - 0.1;
+    const ang = -Math.atan2(dz, dx), slope = Math.atan2(dy, L);
+    const g = new THREE.Group(); g.position.set(mx, my, mz); g.rotation.y = ang;
+    const inner = new THREE.Group(); inner.rotation.z = slope; g.add(inner);
+    const m = new Mb();
+    m.box(L, 0.1, 0.9, 0, 0, 0, 0x242a30, "matte"); m.box(L, 0.16, 0.06, 0, 0.06, 0.48, 0xaab2b9, "metal"); m.box(L, 0.16, 0.06, 0, 0.06, -0.48, 0xaab2b9, "metal");
+    for (let k = 0; k < L; k += 0.7) m.cyl(0.04, 0.04, 0.84, -L / 2 + k + 0.2, 0.06, 0, 0x6f7a84, "metal", Math.PI / 2, 0, 8);
+    m.build(inner);
+    parent.add(g);
+    for (let k = 0; k < L; k += 3) { const t = k / L; const y0 = A.y + dy * t; b.box(0.1, y0 - 0.15, 0.1, A.p[0] + dx * t, (y0 - 0.15) / 2, A.p[1] + dz * t, 0x59626a, "metal"); }
+  }
+  b.build(parent);
+}
+
+/* The small devices that appear when the learner installs a tool. Each is built facing the belt (+z) and returns a pulse function. */
+export function toolProp(id) {
+  const g = new THREE.Group(), b = new Mb(); let glow = null;
+  const lamp = (x, y, z, c, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r || 0.06, 12, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })); m.position.set(x, y, z); g.add(m); return m; };
+  if (id === "keyed") { b.box(1.1, 0.34, 0.7, 0, 0.17, 0, 0x3b4148, "metal"); b.box(0.5, 0.06, 0.4, 0, 0.37, 0, 0x555f68, "metal"); b.box(0.22, 0.2, 0.12, 0.2, 0.5, 0, 0xe8b83a, "metal"); }
+  else if (id === "pins") { b.box(0.9, 0.08, 0.6, 0, 0.04, 0, 0x555f68, "metal"); b.cyl(0.05, 0.05, 0.4, -0.25, 0.28, -0.1, 0xe8b83a); b.cyl(0.05, 0.05, 0.4, 0.28, 0.28, 0.15, 0xe8b83a); b.cyl(0.03, 0.03, 0.3, 0.0, 0.23, -0.2, 0xe8b83a); }
+  else if (id === "guide") { b.box(0.08, 0.35, 0.7, -0.35, 0.18, 0, 0x4aa3df, "metal", 0.35); b.box(0.08, 0.35, 0.7, 0.35, 0.18, 0, 0x4aa3df, "metal", -0.35); b.box(0.9, 0.05, 0.6, 0, 0.03, 0, 0x555f68, "metal"); }
+  else if (id === "presence") { b.cyl(0.04, 0.04, 1.6, 0, 0.8, 0, 0x59626a); b.box(0.5, 0.05, 0.05, 0, 1.55, 0.2, 0x59626a, "metal"); b.box(0.16, 0.12, 0.2, 0, 1.5, 0.45, 0x2d5a8a, "paint"); glow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.75, 14, 1, true), new THREE.MeshBasicMaterial({ color: 0x5dd5ff, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })); glow.position.set(0, 1.1, 0.45); g.add(glow); }
+  else if (id === "counter") { b.cyl(0.03, 0.03, 1.3, 0, 0.65, 0, 0x59626a); b.box(0.5, 0.34, 0.14, 0, 1.4, 0, 0x2a2f35); screen(g, 0.4, 0.2, 0, 1.4, 0.075, ["COUNT 4/4"], "#0b1a12", "#5df29a"); }
+  else if (id === "barcode") { b.box(0.1, 2.0, 0.1, 0, 1.0, -0.8, DARK); b.box(0.1, 2.0, 0.1, 0, 1.0, 0.8, DARK); b.box(0.2, 0.14, 1.8, 0, 2.0, 0, DARK); glow = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 1.2), new THREE.MeshBasicMaterial({ color: 0xff3030, transparent: true, opacity: 0.7 })); glow.position.set(0, 1.5, 0); glow.rotation.x = -Math.PI / 2; g.add(glow); b.box(0.12, 0.3, 0.4, 0, 1.75, 0.82, 0x14181c); }
+  else if (id === "vision") { b.box(0.1, 2.3, 0.1, 0, 1.15, -0.8, GRY); b.box(0.1, 2.3, 0.1, 0, 1.15, 0.8, GRY); b.box(0.14, 0.12, 1.8, 0, 2.3, 0, GRY); b.box(0.32, 0.22, 0.32, 0, 2.1, 0, 0x14181c); b.cyl(0.19, 0.19, 0.06, 0, 1.96, 0, 0xf4f4f4, "matte"); glow = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.95, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide })); glow.position.set(0, 1.45, 0); g.add(glow); }
+  else if (id === "seqv") { b.box(0.16, 1.5, 0.16, 0, 0.75, 0, DARK); for (let i = 0; i < 5; i++) lamp(0, 0.35 + i * 0.25, 0.1, 0x2fb870, 0.07); b.box(0.5, 0.16, 0.1, 0, 1.6, 0.05, 0x14181c); }
+  else if (id === "warn") { b.cyl(0.04, 0.04, 1.2, 0, 0.6, 0, 0x59626a); glow = lamp(0, 1.4, 0, 0xe5533d, 0.1); lamp(0, 1.22, 0, 0xe8b83a, 0.09); b.cyl(0.11, 0.11, 0.04, 0, 1.16, 0, 0x14181c); }
+  else if (id === "interlock") { b.box(0.14, 1.3, 0.14, 0, 0.65, -0.8, YEL); b.box(0.14, 1.3, 0.14, 0, 0.65, 0.8, YEL); b.box(0.1, 0.1, 1.6, 0, 1.15, 0, RED); b.box(0.2, 0.3, 0.26, 0, 1.0, 0.8, 0x14181c); glow = lamp(0, 1.25, 0.8, 0xe8b83a, 0.06); }
+  else if (id === "holder") { b.box(1.1, 0.22, 0.6, 0, 0.11, 0, 0x30363c); b.box(0.4, 0.1, 0.4, -0.27, 0.25, 0, 0xe8b83a); b.cyl(0.22, 0.22, 0.12, 0.27, 0.27, 0, 0x4aa3df, "paint", 0, 0, 20); }
+  else if (id === "checklist") { b.cyl(0.03, 0.03, 1.1, 0, 0.55, 0, 0x59626a); b.box(0.5, 0.36, 0.05, 0, 1.2, 0, 0x14181c); screen(g, 0.44, 0.3, 0, 1.2, 0.03, ["[x] Step 1", "[x] Step 2", "[ ] Step 3"], "#10202c", "#8fd6ff"); }
+  else if (id === "prodid") { b.box(0.22, 1.2, 0.22, 0, 0.6, 0, GRY); b.box(0.45, 0.45, 0.12, 0, 1.35, 0.1, 0x14181c); glow = lamp(0, 1.35, 0.17, 0x5dd5ff, 0.07); b.cyl(0.18, 0.18, 0.02, 0, 1.6, 0.1, 0x5dd5ff, "metal", Math.PI / 2); }
+  else if (id === "recipe") { b.box(0.16, 1.1, 0.16, 0, 0.55, 0, GRY); b.box(0.62, 0.42, 0.08, 0, 1.25, 0, 0x14181c); screen(g, 0.54, 0.34, 0, 1.25, 0.05, ["RECIPE R-45", "OK 150-170"], "#10202c", "#8fd6ff"); }
+  else if (id === "autorej") { b.box(0.14, 0.14, 1.0, 0, 1.3, 1.3, GRY, "metal"); glow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.34, 0.5), mat(RED, 0.5)); glow.position.set(0, 1.1, 0.95); g.add(glow); b.box(1.0, 0.5, 0.9, 0, 0.25, -1.9, RED, "matte"); b.box(0.92, 0.04, 0.82, 0, 0.5, -1.9, 0x1a1f24, "matte"); }
+  else if (id === "visual") { b.box(0.05, 1.3, 0.05, 0, 0.65, 0, 0x59626a); b.box(0.7, 0.5, 0.04, 0, 1.3, 0, 0xf4f4f0, "matte"); b.box(0.2, 0.12, 0.05, -0.2, 1.4, 0.02, 0xe5533d, "matte"); b.box(0.2, 0.12, 0.05, 0.1, 1.4, 0.02, 0x4aa3df, "matte"); b.box(0.5, 0.05, 0.05, 0, 1.2, 0.02, 0x2a2f35, "matte"); }
+  else if (id === "pmv") { b.box(0.5, 0.06, 0.6, 0, 0.03, 0, GRY); b.box(0.22, 0.34, 0.12, 0, 0.23, 0, ORG); b.box(0.08, 0.1, 0.22, 0, 0.35, 0.15, 0x2a2f35); glow = lamp(0, 0.4, 0.02, 0x5df29a, 0.04); }
+  else if (id === "monitor") { b.cyl(0.03, 0.03, 1.2, 0, 0.6, 0, 0x59626a); b.cyl(0.24, 0.24, 0.08, 0, 1.3, 0, 0x14181c, "matte", Math.PI / 2); screen(g, 0.34, 0.3, 0, 1.3, 0.05, ["PRESS 160", "FEED 0.20"], "#10202c", "#8fd6ff"); }
+  b.build(g);
+  const sides = []; g.traverse((o) => { if (o.isMesh && o.material && o.material.emissive && o !== glow) sides.push(o); });
+  const prop = { group: g, glow, t: 0, col: null };
+  prop.pulse = function (hex) { prop.t = 1; prop.col = new THREE.Color(hex); };
+  prop.update = function (dt) {
+    if (prop.t > 0) prop.t = Math.max(0, prop.t - dt * 1.4);
+    const k = prop.t; if (glow && glow.material) { if (glow.material.emissive) { glow.material.emissiveIntensity = 0.8 + k * 3; if (prop.col && k > 0) glow.material.emissive.copy(prop.col); } else if (glow.material.opacity != null && glow.material.transparent) { glow.material.opacity = (id === "barcode" ? 0.7 : 0.12) + k * 0.5; if (prop.col && k > 0) glow.material.color.copy(prop.col); } }
+    if (id === "autorej" && glow) glow.position.z = 0.95 - k * 0.75;
+  };
+  return prop;
+}
+
+/* The complete factory in one group: hall, stations, belt, people, install pads. Returns handles for the replay. */
+export function buildFactory(opts) {
+  const root = new THREE.Group(); const F = { root, st: {}, pads: [], props: [], lamps: {}, hits: [] };
+  // floor, walls, columns
+  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#2a3037"; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(255,255,255,.07)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
+  floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
+  const wl = new Mb(); const wallC = 0x3a424b;
+  wl.box(100, 3.4, 0.4, 0, 1.7, -28.4, wallC, "matte"); wl.box(15.2, 3.4, 0.4, -42.6, 1.7, 28.4, wallC, "matte"); wl.box(67.2, 3.4, 0.4, 16.6, 1.7, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 3.4, 56, x, 1.7, 0, wallC, "matte"));
+  for (let x = -45; x <= 45; x += 15) { wl.box(0.7, 3.4, 0.7, x, 1.7, -27.8, 0x4a525b, "matte"); }
+  wl.box(100, 0.3, 0.45, 0, 3.55, -28.4, YEL, "matte");
+  // walkways painted on the floor, an aisle through the middle
+  wl.box(100, 0.02, 0.2, 0, 0.03, 0, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -18, YEL, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 18, YEL, "matte");
+  // material storage at the west end and a spare-parts cage on the east
+  for (let i = 0; i < 3; i++) { wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -22, BLUE); wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -19, BLUE); }
+  for (let lv = 0; lv < 3; lv++) wl.box(5.6, 0.1, 3.0, -43.2, 0.7 + lv * 0.95, -20.5, ORG);
+  for (let lv = 0; lv < 3; lv++) for (let i = 0; i < 4; i++) wl.box(1.0, 0.6, 2.4, -45 + i * 1.4, 0.95 + lv * 0.95, -20.5, i % 2 ? 0xb8905a : 0x8f9aa5, i % 2 ? "matte" : "metal");
+  wl.box(7, 2.4, 0.08, 40, 1.2, -20, 0x59626a, "metal"); wl.box(7, 2.4, 0.08, 40, 1.2, -14, 0x59626a, "metal"); wl.box(0.08, 2.4, 6, 36.5, 1.2, -17, 0x59626a, "metal"); wl.box(0.08, 2.4, 6, 43.5, 1.2, -17, 0x59626a, "metal");
+  wl.box(2.2, 1.0, 1.0, 40, 0.5, -17, 0x3c4a2e, "matte");
+  wl.build(root, false);
+  // overhead light bars
+  const lb = new Mb(); for (let x = -40; x <= 40; x += 16) for (const z of [-14, 0, 14]) lb.box(6, 0.1, 0.4, x, 7.6, z, 0xfff1d0, "matte"); lb.build(root, false);
+
+  buildBelt(root);
+  const rowsA = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
+  for (let n = 1; n <= 8; n++) {
+    const sg = new THREE.Group(); const p = STPOS[n]; sg.position.set(p[0], 0, p[1]); sg.rotation.y = rowsA[n] ? Math.PI : 0;
+    stationModel(n, sg); root.add(sg);
+    // status lamp tower at the machine side of each station
+    const tw = new THREE.Group(); tw.position.set(-3.6, 0, -2.2); sg.add(tw); cy(tw, 0.05, 1.8, 0, 0.9, 0, mat(0x59626a, 0.5, 0.6), 8);
+    const lamps = [RED, YEL, GRN].map((c, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 14), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.12 })); m.position.y = 1.95 - i * 0.18; tw.add(m); return m; });
+    lamps[2].material.emissiveIntensity = 0.9;
+    // install pad: a glowing plate where tools are placed; props of installed tools sit on it, one slot per tool
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.0, 0.0, 0.01), mat(0xffffff)); pad.visible = false; sg.add(pad);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), new THREE.MeshBasicMaterial({ color: 0xe0c786, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.07, 1.65); ring.visible = false; sg.add(ring);
+    const plus = new THREE.Mesh(new THREE.CircleGeometry(0.75, 36), new THREE.MeshBasicMaterial({ color: 0xe0c786, transparent: true, opacity: 0.22, depthWrite: false })); plus.rotation.x = -Math.PI / 2; plus.position.set(0, 0.065, 1.65); plus.visible = false; sg.add(plus);
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(8, 3.4, 5.6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.7; hit.userData.st = n; sg.add(hit); F.hits.push(hit);
+    const slotHit = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.4, 16), new THREE.MeshBasicMaterial({ visible: false })); slotHit.position.set(0, 0.2, 1.65); slotHit.userData.slot = n; sg.add(slotHit); F.hits.push(slotHit);
+    // an operator on the mat
+    F.st[n] = { n, group: sg, lamps, ring, plus, props: [], tools: [], flash: 0, flashCol: null };
+  }
+  // safety fence along the machine and a line of pallet staging between packaging and shipping
+  const dec = new Mb(); for (let i = 0; i < 3; i++) dec.box(1.2, 0.14, 1.0, -9 - i * 1.6, 0.07, 14.8, 0xb08a55, "matte");
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) dec.box(0.52, 0.42, 0.9, -9.3 - i * 1.6 + (k % 2) * 0.55, 0.35 + Math.floor(k / 2) * 0.43, 14.8, 0xb8905a, "matte");
+  dec.build(root);
+  return F;
+}
+
+/* Install the plan: props appear at the chosen station, one per tool. */
+export function applyPlan(F, plan) {
+  Object.values(F.st).forEach((S) => { S.props.forEach((p) => S.group.remove(p.group)); S.props = []; });
+  const used = {};
+  plan.tools.forEach((q) => {
+    const S = F.st[q.st]; if (!S) return; const j = used[q.st] || 0; used[q.st] = j + 1;
+    const p = toolProp(q.id); p.id = q.id; const gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1 }[q.id]; p.group.position.set(-2.6 + (j % 5) * 1.15, 0, gantry ? 0 : 1.75 - (j > 4 ? 1.0 : 0));
+    p.group.scale.setScalar(1.35); S.group.add(p.group); S.props.push(p);
+  });
+}
