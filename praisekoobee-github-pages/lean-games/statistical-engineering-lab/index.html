@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistical Engineering Lab — From Fundamentals to Master Black Belt | Engineering Lab</title>
-<link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=straight17">
+<link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=design12">
 <header><div class="bar"><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><span>Independent Minitab training</span></div>
 <div class="bar"><h1>Statistical Engineering Lab <small>— From Fundamentals to Master Black Belt</small></h1><button id="catalog">Curriculum <span id="score"></span> ↗</button></div></header>
 <main>
-<div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size"></small></div><div><button id="restore">Load example</button> <button id="loadUnequal" hidden>Unequal-size example</button> <button id="importBtn">Import CSV / Excel / MWX</button><input type="file" hidden id="file" accept=".csv,.xlsx,.mwx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
+<div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size"></small></div><div><button id="restore">Load example</button> <button id="importBtn">Import CSV / Excel</button><input type="file" hidden id="file" accept=".csv,.xlsx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
 <section id="study">
 <div class="bar"><span class="tag" id="badge">Study brief</span><select id="mode" aria-label="Learning mode"><option>Guided Training</option><option>Assisted Practice</option><option>Master Black Belt Challenge</option></select></div>
 <nav id="steps" aria-label="Study sections"></nav>
@@ -35,22 +35,6 @@
 <label>Significance level α<select id="planA"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label>
 <button id="resetPlan">Restore case assumptions</button>
 </div>
-<div id="spcSettings" hidden>
-<small>Chronological sampling · Control limits (3σ)</small>
-<label>Subgroup arrangement<select id="subgroupSource"><option value="size">Fixed subgroup size</option><option value="id">Subgroup identifier column</option></select></label>
-<label>Subgroup size<input id="subgroupSize" type="number" min="2" max="100" value="5"></label>
-<label>Historical process mean (optional)<input id="hMean" type="number" step="any" placeholder="Estimate from data"></label>
-<label>Historical process σ (optional)<input id="hSigma" type="number" step="any" min="0" placeholder="Estimate from data"></label>
-<details class="control-rules"><summary>Tests for special causes</summary><label><input type="checkbox" class="spc-rule" value="1" checked> 1 · Beyond control limits</label><label><input type="checkbox" class="spc-rule" value="2" > 2 · 9 points on one side</label><label><input type="checkbox" class="spc-rule" value="3" > 3 · 6 increasing/decreasing</label><label><input type="checkbox" class="spc-rule" value="4" > 4 · 14 alternating</label><label><input type="checkbox" class="spc-rule" value="5" > 5 · 2 of 3 beyond 2σ</label><label><input type="checkbox" class="spc-rule" value="6" > 6 · 4 of 5 beyond 1σ</label><label><input type="checkbox" class="spc-rule" value="7" > 7 · 15 within 1σ</label><label><input type="checkbox" class="spc-rule" value="8" > 8 · 8 beyond 1σ</label></details><small>Tests 1–4 also apply to the variation chart. Review variation first.</small>
-</div>
-<div id="attributeSettings" hidden>
-<small>Attribute chart · Chronological counts</small>
-<label>Inspection size<select id="attributeSource"><option value="column">Exposure column</option><option value="fixed">Constant exposure</option></select></label>
-<label>Inspection exposure<input id="attributeSize" type="number" min="0.000001" step="any" value="200"></label>
-<div id="pLimitSettings" hidden><label>Control limits for unequal subgroup sizes<select id="pLimitBasis"><option value="actual">Actual subgroup sizes (Minitab default)</option><option value="assumed">Assuming all subgroups have size</option></select></label><label hidden>Assumed subgroup size for limits<input id="pLimitSize" type="number" min="1" step="1" value="200"></label><small>Use the assumed size only for nearly equal subgroups; plotted proportions and rates always use actual exposure.</small></div><label><span id="attributeHistoryLabel">Historical baseline (optional)</span><input id="attributeHistory" type="number" step="any" min="0" placeholder="Estimate from data"></label>
-<details class="control-rules"><summary>Tests for special causes</summary><label><input type="checkbox" class="attribute-rule" value="1" checked> 1 · Beyond control limits</label><label><input type="checkbox" class="attribute-rule" value="2" > 2 · 9 points on one side</label><label><input type="checkbox" class="attribute-rule" value="3" > 3 · 6 increasing/decreasing</label><label><input type="checkbox" class="attribute-rule" value="4" > 4 · 14 alternating</label></details>
-<small id="attributeHint"></small>
-</div>
 <div id="rates" hidden>
 <small>Summarized data · One event per rejected tube</small>
 <fieldset><legend>Sample 1</legend><label>Events<input type="number" min="0" id="e1"></label><label>Trials<input type="number" min="1" id="n1"></label></fieldset>
@@ -60,14 +44,14 @@
 </div>
 <label id="confidence">Confidence level<select id="level"><option>90</option><option selected>95</option><option>99</option></select></label>
 <button class="action" id="run">Run analysis →</button></section>
-<section><div class="bar"><h2>Worksheet</h2><button hidden id="undo">Undo removal</button><button id="add">+ Row</button></div><div class="scroll" id="sheet"></div><small>Edit cells directly. Use − beside a row number to remove it. Blank observations are excluded for most methods; SPC requires complete chronological readings. Data stays in this tab. Export before leaving.</small></section>
+<section><div class="bar"><h2>Worksheet</h2><button hidden id="undo">Undo removal</button><button id="add">+ Row</button></div><div class="scroll" id="sheet"></div><small>Edit cells directly. Use − beside a row number to remove it. Blank observations are excluded. Data stays in this tab. Export before leaving.</small></section>
 </aside>
 <article><section id="session"><div class="bar"><span class="tag">Session output</span><div class="switch"><button id="teach" aria-pressed="true">Training</button><button id="stats" aria-pressed="false">Statistical</button></div></div>
-<h2 id="heading"></h2><p id="counts"></p><p id="waiting"></p><div id="result"></div><label id="intervalSwitch" hidden><input id="alternate" type="checkbox"> <span id="switchLabel">Show supplementary confidence interval plot</span></label><div id="plot"></div><div id="chartTestOutput"></div>
-<div id="actions"><button id="svg">Save graph ↓</button> <button id="saveLocation" hidden>Save location chart ↓</button> <button id="saveInterval" hidden>Save interval plot ↓</button> <button id="edit">Edit graph</button></div>
+<h2 id="heading"></h2><p id="counts"></p><p id="waiting"></p><div id="result"></div><label id="intervalSwitch" hidden><input id="alternate" type="checkbox"> <span id="switchLabel">Show supplementary confidence interval plot</span></label><div id="plot"></div>
+<div id="actions"><button id="svg">Save graph ↓</button> <button id="saveInterval" hidden>Save interval plot ↓</button> <button id="edit">Edit graph</button></div>
 <div id="settings" hidden><label>Chart title<input id="custom"></label><label>Mark color <input id="color" type="color" value="#0054a6"></label></div></section>
 <section id="lesson"></section></article></div>
-<footer>Independent educational implementation. Menu labels and defaults may differ by Minitab version. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/">Official help</a> · <a href="Pipe-Shifts.csv?v=straight17" download>Example data</a> · <a href="licenses.txt">Libraries</a></footer>
+<footer>Independent educational implementation. Menu labels and defaults may differ by Minitab version. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/">Official help</a> · <a href="Pipe-Shifts.csv?v=design12" download>Example data</a> · <a href="licenses.txt">Libraries</a></footer>
 </main>
 <dialog><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods and planned topics" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=straight17"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=ci13"></script></html>
