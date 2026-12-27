@@ -144,3 +144,6 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 
 /* Keep exterior yard and full facility/station camera viewports the same height. */
 #floor,#world{--legacy-scene-height:clamp(310px,40vw,540px);width:100%;min-width:0}#floor>canvas{display:block;width:100%!important;height:100%!important;max-width:none;max-height:none}.unifiedCampaign{--campaign-scene-height:clamp(310px,40vw,540px)}
+
+/* Isometric plant overview shares the 3D viewport dimensions and supports fullscreen. */
+#yard,.fyOverviewCanvas{height:var(--legacy-scene-height,clamp(310px,40vw,540px));width:100%;min-width:0;position:relative;overflow:hidden;border-radius:6px;background:#102b38}#campus,.fyOverviewCanvas>canvas{display:block;width:100%;height:100%;min-width:0;max-width:none;margin:0}#yard[hidden],.fyOverviewCanvas[hidden],.fyYardCanvas[hidden]{display:none!important}.fyOverviewCanvas{height:var(--campaign-scene-height,clamp(310px,40vw,540px))}

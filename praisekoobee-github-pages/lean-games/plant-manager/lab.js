@@ -34,6 +34,7 @@ const plants=()=>site?[other.s,s]:[s,other.s]
 try{const save=JSON.parse(localStorage.getItem(key));if(save){site=save.site||0;other=save.other||other;profile=save.profile||profile;live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
 installSceneFullscreen($('floor'))
+installSceneFullscreen($('yard'))
 let outside
 const transmit=radio()
 function focus(id){
@@ -347,8 +348,8 @@ $('work').onchange=$('plan').onchange=e=>{
 // CONTROL
 let paused=true,waiting=false,selected=1,historyData=[],lastPhase='',motion=0
 const map=campus($('campus'),i=>{
- if(i===4)return focus('plant')
  $('area').selectedIndex=i
+ if(i===4){if(document.fullscreenElement===$('yard'))document.exitFullscreen().catch(()=>{});$('yard').classList.remove('sceneExpanded');return focus('plant')}
 })
 $('area').selectedIndex=4
 Array.from($('stream').children).forEach((button,i)=>button.onclick=()=>{
@@ -486,13 +487,13 @@ function display(){
  })
  $('meters').textContent=liveUtilities(r,elapsed,run,rolling)
  const shipped=s.orders.filter(o=>o.ship).length
- $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',$('meters').textContent||'Standby · Open Utilities for controls',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped'][$('area').selectedIndex]
+ $('detail').textContent=[num(coils)+' t of coils',s.kits+' repair kits at shift start',$('meters').textContent||'Standby · Open Utilities for controls',num(r?good*r.defect/(1-r.defect):0)+' t rejects this shift',live?label:'Select the mill on the map for station cameras',num(yard)+' t in yard · '+shipped+' orders shipped',num(gross)+' t processed this shift','Security and shift access point','Management offices · review shift reports'][$('area').selectedIndex]
  if(active&&r.defect>.03&&!live.warned&&run>.6){
   live.warned=true
   transmit(s.day,clock,'Quality','Rejects above three percent. Review weld inspection.')
  }
  if(!$('outside').hidden)outside?.draw(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,fault||hold,phase.startsWith('Service')||fault)
- if(!$('yard').hidden)map(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01)
+ if(!$('yard').hidden)map(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,{name:names[site],selected:$('area').selectedIndex,coils,phase:state,fault:hold||fault||waiting||state==='SAFETY HOLD',receiving:!!r&&elapsed<1&&(r.received+r.expedited)>0})
 }
 $('pause').onclick=()=>{paused=!paused;display();save()}
 $('ack').onclick=()=>{
