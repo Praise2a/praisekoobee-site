@@ -88,7 +88,7 @@ export function advanceCampaign(c,forecasts,close,random=Math.random){
  if(c.index>=c.limit||forecasts.length!==2)throw Error('Campaign cannot advance.')
  // Work on a clone so a failure cannot commit one mill and leave the other on the previous shift.
  const advanced={...c,mills:c.mills.map(m=>({...m,mill:clone(m.mill),plan:clone(m.plan||{}),actions:clone(m.actions||[]),rows:m.rows.slice(),history:(m.history||[]).slice(),closedCycles:(m.closedCycles||[]).slice()}))}
- advanced.mills.forEach((m,i)=>close(m,clone(forecasts[i]),random))
+ advanced.mills.forEach((m,i)=>close(m,clone(forecasts[i]),random,i))
  if(advanced.mills.some(m=>m.index!==c.index+1))throw Error('Plant clocks diverged.')
  setClock(advanced,{index:c.index+1,elapsed:0});return advanced
 }

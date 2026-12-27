@@ -234,6 +234,22 @@ export function grounds(host,onDepartment,options={}){
  const anchors=halls.map(g=>({id:g.userData.department,label:g.userData.title,position:new T.Vector3(g.position.x,g.userData.labelHeight,g.position.z)}))
  anchors.push({id:3,label:'DISPATCH',position:new T.Vector3(12,3,13)},{id:12,label:'EMPLOYEE PARKING',position:new T.Vector3(36,1.8,10)},{id:8,label:'VISITOR PARKING',position:new T.Vector3(-42,2.0,16)})
  const badges=anchors.map(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label.replace(/^01\s+/,'');b.className='campusOrbitBadge';if(onDepartment)b.onclick=e=>{e.stopPropagation();onDepartment(a.id)};else b.tabIndex=-1;orbitLabels.append(b);return b})
+ // Live genealogy badges travel with the scheduled carrier, crane and mill.
+ // They are projected shift-plan references until the actual shift is posted.
+ const materialLabels=document.createElement('div');materialLabels.className='materialTraceLabels';host.append(materialLabels)
+ const materialTags=['receiving','batch','dispatch'].map(kind=>{const el=document.createElement('span');el.className='materialTraceTag';el.dataset.materialKind=kind;el.hidden=true;materialLabels.append(el);return el})
+ let traceInfo=null,traceReceivingOnCrane=false
+ function refreshMaterialTags(){
+  const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return
+  const mark=traceInfo?.paused?'Plan · ':'',a=inboundTruck.position.clone(),b=truck.position.clone();a.y=3.6;b.y=3.6
+  const receiptPos=traceReceivingOnCrane?hook.position.clone().add(new T.Vector3(0,.6,0)):a
+  const entries=[
+   {label:traceInfo?.receivingTag?mark+'Coil '+traceInfo.receivingTag:null,visible:traceReceivingOnCrane||inboundTruck.visible,pos:receiptPos},
+   {label:traceInfo?.batchTag?mark+'Batch '+traceInfo.batchTag+' · '+traceInfo.parentCoil:null,visible:true,pos:new T.Vector3(-3,6.5,5)},
+   {label:traceInfo?.dispatchTag?mark+traceInfo.dispatchTag:null,visible:truck.visible,pos:b}
+  ]
+  entries.forEach((entry,i)=>{const el=materialTags[i],p=entry.pos.project(cam),show=!!entry.label&&entry.visible&&p.z>=-1&&p.z<=1&&Math.abs(p.x)<.92&&Math.abs(p.y)<.88;el.hidden=!show;if(show){el.textContent=entry.label;el.style.left=(p.x*.5+.5)*w+'px';el.style.top=(-p.y*.5+.5)*h+'px'}})
+ }
  function refreshLabels(){if(!orbitMode)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;anchors.forEach((a,i)=>{const p=a.position.clone().project(cam),b=badges[i];b.hidden=p.z< -1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;b.style.left=(p.x*.5+.5)*w+'px';b.style.top=(-p.y*.5+.5)*h+'px'})}
  function view(i){
   follow=i===2;orbitMode=i===11;spin=false;spinButton.textContent='↻ Auto rotate';spinButton.setAttribute('aria-pressed','false');orbitLabels.hidden=spinButton.hidden=!orbitMode
@@ -242,11 +258,11 @@ export function grounds(host,onDepartment,options={}){
   const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
- view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshLabels()}})
+ view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshLabels();refreshMaterialTags()}})
  let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
  const audioTimer=setInterval(()=>{if(!lastDraw||document.hidden||!audioActive||!viewportAudible||!host.clientWidth||options.audible?.()===false){muteAudio();return}const now=performance.now();if(now-lastOrbitTime>90)api.draw(...lastDraw);updateAudio(now,lastDraw[2],lastDraw[4],lastDraw[6],lastDraw[7])},110)
- const api={view,setAudioActive,dispose(){clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
-  lastDraw=[t,h,active,stock,shipping,fault,service,activity];const w=host.clientWidth,height=host.clientHeight
+ const api={view,setAudioActive,dispose(){clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();materialLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
+  lastDraw=[t,h,active,stock,shipping,fault,service,activity];traceInfo=activity?.trace||null;traceReceivingOnCrane=!!activity?.crane?.loaded;const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   renderer.getSize(viewport);if(viewport.x!==w||viewport.y!==height)renderer.setSize(w,height,false)
   cam.aspect=w/height;cam.updateProjectionMatrix()
@@ -288,6 +304,6 @@ export function grounds(host,onDepartment,options={}){
   })
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)
   beacon.material.color.set(fault?(Math.floor(t*2)%2?0xff1f00:0x711608):active?0x00ff94:gold)
-  const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;controls.update();renderer.render(scene,cam);refreshLabels()
+  const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;controls.update();renderer.render(scene,cam);refreshLabels();refreshMaterialTags()
  }};return api
 }

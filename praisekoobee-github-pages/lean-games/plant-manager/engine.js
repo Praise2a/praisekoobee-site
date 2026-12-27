@@ -42,7 +42,8 @@ export const conditions=events.map(e=>e[0])
 export function drawEvent(s,u){
  s.event=u<.52?0:Math.min(12,1+Math.floor((u*100-52+1e-10)/4))
  if(s.event===5&&s.day<=30){
-  const id=Math.max(9000,...s.orders.map(o=>o.id))+1
+  // Rush references have their own persistent sequence, separate from interplant transfers.
+  let id=Math.max(800000000,s.nextRushId||800000000);while(s.orders.some(o=>o.id===id))id++;s.nextRushId=id+1
   s.orders.push({id,sku:0,release:s.day,due:Math.min(30,s.day+2),qty:48,left:48,price:1400,ship:0})
  }
 }
