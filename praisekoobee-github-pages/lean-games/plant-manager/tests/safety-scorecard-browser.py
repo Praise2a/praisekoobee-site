@@ -24,6 +24,7 @@ with sync_playwright() as p:
  report('traffic','potential-sif');report('guard','recordable')
  assert '2 pending report(s)' in page.locator('#fySafetyScorecard').inner_text()
  assert 'No exposure' in page.locator('#fySafetyScorecard').inner_text()
+ guard=next(x for x in state()['mills'][0]['hse']['cases'] if x['type']=='guard')['id'];page.locator('button[data-hseanswer="'+guard+'|1"]').click();page.locator('button[data-hseassign="'+guard+'"]').click()
  mill(1);jump('fyHSE');page.click('#fyEnableHSE');report('housekeeping','near-miss');report('accountability','sif')
  assert 'Site hold' in page.locator('#fyHSE .fyTraceKpis').inner_text()
  if os.getenv('SCORE_FORM_SCREENSHOT'):page.locator('#fyHSE .fyEnterpriseBlock').filter(has_text='Report a simulated observation or incident').first.screenshot(path=os.environ['SCORE_FORM_SCREENSHOT'])
@@ -35,14 +36,15 @@ with sync_playwright() as p:
  assert [v['outcome'] for v in s['mills'][1]['history'][0]['hse']['scorecard']['incidents']]==['near-miss','sif']
  assert '0 pending report(s)' in page.locator('#fySafetyScorecard').inner_text()
  row=page.locator('#fySafetyScorecard tbody tr').filter(has_text='Combined company').first
- assert '1,282.05' in row.inner_text() and '312' in row.inner_text()
+ assert '1,282.05' in row.inner_text() and '312' in row.inner_text() and '25%' in row.inner_text() and '1/4 completed' in row.inner_text()
+ assert '50%' in page.locator('#fySafetyScorecard .safetyScoreCards').inner_text()
  page.fill('#fyRIFRTarget','0.75');page.fill('#fyNearMissTarget','4');page.click('#fySaveSafetyTargets')
  assert state()['safetyTargets']=={'rifr':.75,'nearMiss':4}
  assert 'Target ≤ 0.75' in page.locator('#fySafetyScorecard').inner_text()
  if os.getenv('SCORE_SCREENSHOT'):
   page.set_viewport_size({'width':1440,'height':1450});page.locator('#fySafetyScorecard').screenshot(path=os.environ['SCORE_SCREENSHOT']);page.set_viewport_size({'width':1440,'height':980})
  with page.expect_download() as dl:page.click('#fySafetyScoreCSV')
- csv=dl.value.path().read_text();assert '"Combined company"' in csv and '"0.75"' in csv and '"312"' in csv
+ csv=dl.value.path().read_text();assert '"Combined company"' in csv and '"0.75"' in csv and '"312"' in csv and '"Corrective action completion %"' in csv
  close(2);assert state()['mills'][0]['history'][1]['hse']['scorecard']['incidents']==[]
  page.reload();page.locator('#fyClock').wait_for();jump('fyHSE')
  assert 'Target ≤ 0.75' in page.locator('#fySafetyScorecard').inner_text()
