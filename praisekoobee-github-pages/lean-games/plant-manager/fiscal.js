@@ -7,6 +7,7 @@ import {playYear as playLegacyYear} from './legacy-fiscal.js'
 import {livingState,clockLabel,radioMessages,departmentStatus} from './living-yard.js'
 import {campus,campusDepartments} from './campus.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
+import {scadaFrame,liveSeries,scadaClose,scadaPanel,scadaHTML} from './scada.js'
 
 const staffed=rows=>rows.reduce((sum,r)=>sum+(r.staffedHours??12),0)
 const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -24,10 +25,10 @@ export function boundary(g){
 }
 export function operatingPlan(g){
  const s=g.mill,wear=Math.max(...s.wear),base=g.plan||{},automatic=g.auto!==false,booked=s.calendar?.[s.day]
- return {...base,extra:0,quality:g.quality,pace:g.pace,project:(g.project||0)-1,tech:booked?.tech??base.tech??0,slots:base.slots??2,delivery:automatic?(s.stock<250?240:0):(base.delivery??0),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1))}
+ return {...base,extra:0,scadaHold:!!g.scadaHold,quality:g.quality,pace:g.pace,project:(g.project||0)-1,tech:booked?.tech??base.tech??0,slots:base.slots??2,delivery:automatic?(s.stock<250?240:0):(base.delivery??0),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1))}
 }
 export function prepare(g,random=Math.random){
- const s={...g.mill,log:[],tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null}))}
+ const s={...g.mill,inspectionHold:!!(g.mill.inspectionHold||g.manualQualityHold),log:[],tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null}))}
  const plan=operatingPlan(g),after=next(s,plan,true)
  if(g.failureRoll==null)g.failureRoll=random()
  return g.failureRoll<after.log.at(-1).risk?next(s,plan,true,true):after
@@ -37,7 +38,7 @@ export function closeShift(g,after,random=Math.random){
  r.misses=g.safetyMisses||0;r.stage=r.safety?4:0;if(r.safety)r.events.push('Safety review completed · '+r.misses+' incorrect responses');after.strikes=(after.strikes||0)+r.misses
  delete after.tasks
  g.rows.push(reportRow({...g,mill:after},r,after.orders))
- g.history??=[];g.history.push({...r,date:stamp(g),shift:g.index%2?'Night':'Day',index:g.index})
+ r.scada=scadaClose(g,r,shiftVisual);g.scadaAcks=[];after.inspectionHold=!!g.mill.inspectionHold;g.history??=[];g.history.push({...r,date:stamp(g),shift:g.index%2?'Night':'Day',index:g.index})
  g.index++;g.project=0
  g.plan??={};for(const k of ['rush','buy'])g.plan[k]=false;g.plan.service=-1;g.plan.drill=-1
  if(after.day>30){g.cycle=(g.cycle??0)+1;g.closedCycles??=[];g.closedCycles.push({cycle:g.cycle,orders:after.orders,contracts:after.contracts||[],reviews:after.reviews||[]});after.contracts=[];after.reviews=[];renew(after,g.cycle)}
@@ -55,7 +56,7 @@ export function shiftVisual(g,r,minutes){
  function step(h,label){const v=Math.min(h,Math.max(0,t-cursor));if(t>=cursor&&t<cursor+h)phase=label;cursor+=h;return v}
  step(r.pm,'Service');step(r.repair,'Repair');step(r.eventHours,'Disruption')
  for(const lot of r.lots){step(lot.setup,'Changeover');const hours=step(lot.hours,'Rolling');if(phase==='Rolling'&&hours<lot.hours&&t>=cursor-lot.hours)orderId=lot.id;good+=lot.hours?lot.good*hours/lot.hours:0;runHours+=hours}
- if(safety)phase='Safety hold'
+ if(safety)phase='Safety hold';else if(r.scadaHold&&phase==='Idle')phase='Manager line hold'
  const receiving=elapsed<1&&(r.received+r.expedited)>0
  const shipping=elapsed>=Math.max(0,r.hours-.5)&&r.shipped>0
  return {hour:((g.index%2?19:7)+elapsed)%24,active:phase==='Rolling',good,yard:Math.max(0,r.openYard+good-(shipping?r.shipped:0)),shipping,receiving,elapsed,runHours,orderId,phase,fault:phase==='Repair'||!!safety,service:phase==='Repair'||phase==='Service'}
@@ -90,7 +91,7 @@ function handoff(g,r,locked){
  (tasks.length>open.length?'<details><summary>Completed actions</summary>'+tasks.filter(t=>t.closed!=null).reverse().map(t=>'<p>'+shiftName(g,t.closed)+' · '+duties[t.duty]+(t.note?' · '+esc(t.note):'')+' · '+leads[t.owner]+' · '+money(t.budget)+'</p>').join('')+'</details>':'')+'</details>'
 }
 export function playYear(site,name,onClose=()=>{},storage=localStorage){
- let campaign=readJSON(storage,campaignKey),active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1
+ let campaign=readJSON(storage,campaignKey),active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1,scadaOpen=false,scadaSelected='welder',scadaKey=''
  let savedRevision=campaign?.revision??0,conflicted=false
  const sources=legacySources(storage),box=document.createElement('dialog')
  box.className='fiscal unifiedCampaign';document.body.append(box)
@@ -128,6 +129,12 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   const p=g.plan||{},q=g.mill.orders.filter(o=>o.release<=g.mill.day&&!o.ship&&o.left>1e-7),option=(n,v,label)=>'<option value="'+n+'" '+(n===v?'selected':'')+'>'+label+'</option>'
   return '<details id="fyOperations" class="fyOperations"><summary>Operations plan · '+q.length+' released orders · '+r.waiting+' awaiting dispatch</summary><fieldset '+(locked?'disabled':'')+'><div class="row"><label>Dispatch slots <select id="fySlots">'+[0,1,2,3].map(n=>option(n,p.slots??2,n)).join('')+'</select></label><label><input type="checkbox" id="fyRush" '+(p.rush?'checked':'')+'> Express coils · $3,200</label><label><input type="checkbox" id="fySecond" '+(p.second?'checked':'')+'> Slitting relief · $1,800</label></div><div class="row"><label>Power mode <select id="fyPower">'+['Full power','Demand limit','Economy'].map((v,i)=>option(i,p.power??0,v)).join('')+'</select></label><label>Air mode <select id="fyAir">'+['Standard','Economy'].map((v,i)=>option(i,p.air??0,v)).join('')+'</select></label><label>Cooling <select id="fyCooling">'+['Standard','Economy','Enhanced'].map((v,i)=>option(i,p.cooling??0,v)).join('')+'</select></label></div><p>Plan forecasts update before a shift; the plan is locked after the clock starts.</p><div class="scroll"><table><tr><th>Order</th><th>Pipe</th><th>Remaining t</th><th>Demand day due</th><th>Priority</th></tr>'+q.map((o,i)=>'<tr><td>#'+o.id+'</td><td>'+pipe[o.sku].name+'</td><td>'+o.left.toFixed(1)+'</td><td>'+o.due+'</td><td><button data-priority="'+o.id+'" '+(!i?'disabled':'')+'>Run first</button></td></tr>').join('')+'</table></div></fieldset></details>'
  }
+ function drawScada(){
+  if(!box.open||!scadaOpen||!find('scadaFlow')||!after)return
+  const r=after.log.at(-1),key=[active,g.index,Math.floor(g.elapsed||0),scadaSelected,running,g.pace,g.scadaHold,g.manualQualityHold,g.scadaAcks?.length,r.good,r.cost,r.response].join('|');if(key===scadaKey&&find('scadaFlow').dataset.rendered)return;scadaKey=key;const v=shiftVisual(g,r,g.elapsed||0),frame=scadaFrame(g,r,{...v,running}),series=liveSeries(g,r,scadaSelected,g.elapsed||0,shiftVisual),parts=scadaHTML(g,r,frame,scadaSelected,series)
+  for(const [id,value] of [['scadaFlow',parts.flow],['scadaUtilities',parts.utilities],['scadaAsset',parts.asset],['scadaAlarms',parts.alarm],['scadaTrend',parts.trend]]){const el=find(id);if(el.dataset.rendered!==value){el.innerHTML=value;el.dataset.rendered=value}}
+  const status=find('scadaAndon');status.textContent=parts.status;status.dataset.signal=parts.status.toLowerCase()
+ }
  function report(){
   const totals={}
   let cash=0,tons=0
@@ -143,7 +150,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
  }
  function clock(){
   const minutes=Math.floor(g.elapsed||0)+(g.index%2?1140:420)
-  find('fyClock').textContent=stamp(g,g.index+2*Math.floor(minutes/1440))+' · '+String(Math.floor(minutes/60)%24).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');drawPreview()
+  find('fyClock').textContent=stamp(g,g.index+2*Math.floor(minutes/1440))+' · '+String(Math.floor(minutes/60)%24).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');drawPreview();drawScada()
  }
  function controls(k,labels){
   return '<select id="fy'+k+'">'+Object.entries(labels).map(([v,l])=>'<option value="'+v+'" '+(String(g[k])===v?'selected':'')+'>'+l+'</option>').join('')+'</select>'
@@ -151,7 +158,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
  function render(){
   if(!campaign)return setup()
   g=campaign.mills[active]
-  visualOpen=find('fyVisual')?.open??visualOpen;operationsOpen=box.querySelector('.fyOperations')?.open??operationsOpen;lineOpen=find('fyLine')?.open??lineOpen
+  visualOpen=find('fyVisual')?.open??visualOpen;operationsOpen=box.querySelector('.fyOperations')?.open??operationsOpen;lineOpen=find('fyLine')?.open??lineOpen;scadaOpen=find('fyScada')?.open??scadaOpen
   const done=g.index>=g.limit,prev=g.rows.at(-1)
   if(!done){forecasts=campaign.mills.map(m=>prepare(m));after=forecasts[active]}
   else{forecasts=[];after=null;running=false}
@@ -159,7 +166,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   const corporate=campaign.mills.flatMap(m=>m.rows),total=key=>corporate.reduce((v,r)=>v+(r[key]||0),0)
   const staffed=corporate.reduce((v,r)=>v+(r.staffedHours??12),0)
   box.innerHTML='<header class="fyHero"><div><small>PRAISE KOOBEE · INDUSTRIAL SIMULATION</small><h2>Corporate operations <span>'+ (done?'Year closed':g.index%2?'NIGHT SHIFT':'DAY SHIFT')+'</span></h2><p>Shared shift '+(g.index+1)+' · '+stamp(g,g.index)+' · '+names[active]+' selected</p></div>'+button('exit','Save and close')+'</header><div class="fyPortfolio">'+campaign.mills.map((m,i)=>'<button data-mill="'+i+'" aria-pressed="'+(i===active)+'"><div><b>'+names[i]+'</b><span class="fyReady '+(!done&&holds[i]?'fyHold':'')+'">'+(done?'Closed':holds[i]||'Ready')+'</span></div><span>'+m.rows.length+' recorded shift'+(m.rows.length===1?'':'s')+'</span><span>'+m.mill.stock.toFixed(1)+' t coils · '+m.mill.kits+' kits</span></button>').join('')+'</div><div class="fyKPIs"><div><small>Corporate prime output</small><b>'+total('tons').toFixed(1)+' t</b></div><div><small>Net cash flow</small><b class="'+(total('net')<0?'fyNegative':'')+'">'+money(total('net'))+'</b></div><div><small>Combined OEE</small><b>'+(staffed?(100*total('earned')/staffed).toFixed(1)+'%':'—')+'</b></div><div><small>Shared shift index</small><b>'+g.index+' / '+g.limit+'</b></div></div>'+
-  '<div class="fyQuickNav"><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p>'+(error?'<p class="alert">'+error+'</p>':'')
+  '<div class="fyQuickNav"><button id="fyWorkspaceToggle">'+(box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace')+'</button><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyScada">SCADA control room</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p>'+(error?'<p class="alert">'+error+'</p>':'')
   if(prev&&!running)box.insertAdjacentHTML('beforeend','<section id="fyReview">'+review(g.rows,undefined,undefined,undefined,undefined,undefined,undefined,undefined,g.start)+'</section>')
   if(done){find('fyPanel').innerHTML=handoff(g,null,true);save();return}
   const r=after.log.at(-1),e=events[g.mill.event]
@@ -177,7 +184,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   (running?button('pause','Pause both mills'):hold?'':peerHold?'<button data-mill="'+(1-active)+'">Resolve '+names[1-active]+' · '+peerHold+'</button>':button('go',g.target>g.index?'Resume both mills':'Run both mills'))+'</div>'+
   '<p>Both mills advance on the same clock. Either mill’s event, failure or safety drill pauses the run. Due actions require review. Each plant retains its own orders, stock, wear and cash. Both mills save together.</p><div class="row"><label><input id="fyauto" type="checkbox" '+(g.auto!==false?'checked':'')+' '+(running||g.elapsed?'disabled':'')+'> Automatic replenishment and service</label></div>'+(g.auto===false?'<fieldset class="row" '+(running||g.elapsed?'disabled':'')+'><label>Delivery (t) <select id="fyDelivery">'+[0,120,240,360].map(v=>'<option '+((g.plan.delivery??0)===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Service <select id="fyService">'+['None',...machines].map((v,i)=>'<option value="'+(i-1)+'" '+((g.plan.service??-1)===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label><input id="fyBuy" type="checkbox" '+(g.plan.buy?'checked':'')+'> Purchase kit</label></fieldset>':'')+'<details id="fyVisual" '+(visualOpen?'open':'')+'><summary>Industrial yard &amp; plant overview</summary><div class="fyYardHUD"><b id="fyVisualStatus"></b><small id="fyYardMetrics"></small><label>View <select id="fyYardView"><option value="3d">3D yard</option><option value="overview">Plant overview</option></select></label><label>Department <select id="fyCamera"><option>Aerial</option><option>Coil crane</option><option>Forklift tracking</option><option>Truck loading</option><option>Slitting</option><option>Maintenance workshop</option><option>Quality laboratory</option><option>Utilities</option><option>Security gate</option><option>Management office</option><option>Yard crew / walkway</option><option>Campus orbit (360°)</option></select></label></div><div id="fyYard"></div><div id="fyDept" class="fyDept"></div><p class="muted">Select a building to focus its department. The overview uses the same clock and balances as the 3D yard. Illustrated vehicle movement and weather are training cues. In 3D, drag to rotate and scroll to zoom.</p><div id="fyTimeline" aria-label="Shift activity timeline"></div><div class="fyRadio"><b>Plant radio · shift activity</b><div id="fyRadio" role="log"></div></div></details><details id="fyLine" '+(lineOpen?'open':'')+'> <summary>Inside the ERW pipe mill</summary><div class="fyYardHUD"><b id="fyLineStatus"></b><label>Station <select id="fyLineCamera"><option value="plant">Full mill</option><option value="walkthrough">Walkthrough perspective</option><option value="dispatch">Dispatch station</option><option value="coil">Coil warehouse</option><option value="coilcar">Rail-guided coil car</option><option value="accumulator">Strip accumulator</option><option value="runout">Powered runout conveyor</option><option value="bundler">Chain transfer and bundling</option><option value="uncoiler">Uncoiler</option><option value="forming">Forming stands</option><option value="welder">HF welder</option><option value="squeeze">Squeeze rolls</option><option value="annealer">Annealing</option><option value="cooling">Cooling</option><option value="saw">Cutoff saw</option><option value="lathe">Threading</option><option value="coating">Coating</option><option value="inspection">Inspection</option><option value="lab">Quality lab</option></select></label></div><div id="fyLineHost"></div><p class="muted">Visual machine activity follows the selected mill’s shared shift and actual phase; only the current core assets have equipment-specific failure models.</p></details>'
   find('fyspan').disabled=running
-  find('fyPanel').insertAdjacentHTML('beforeend',operatingControls(r,running||!!g.elapsed)+handoff(g,r,running||!!g.elapsed));box.querySelector('.fyOperations').open=operationsOpen
+  find('fyPanel').insertAdjacentHTML('beforeend',scadaPanel(g,running||!!g.elapsed)+operatingControls(r,running||!!g.elapsed)+handoff(g,r,running||!!g.elapsed));find('fyScada').open=scadaOpen;find('fyScada').ontoggle=()=>{scadaOpen=!!find('fyScada')?.open;if(scadaOpen)drawScada()};box.querySelector('.fyOperations').open=operationsOpen
   const yard=find('fyYard');if(previewHost)yard.append(previewHost);if(overviewHost)yard.append(overviewHost)
   find('fyCamera').selectedIndex=cameraIndex;find('fyYardView').value=overviewMode?'overview':'3d'
   find('fyVisual').ontoggle=()=>{visualOpen=!!find('fyVisual')?.open;if(visualOpen)showYard()}
@@ -215,6 +222,9 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(id==='rangeStart'||id==='rangeEnd'){find('rangeEnd').setCustomValidity('');return}
   if(id==='duty')find('owner').value=value
   if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
+  if(id==='ScadaPace'&&!running&&!g.elapsed)g.pace=Number(value)
+  if(id==='LineHold'&&!running&&!g.elapsed)g.scadaHold=checked
+  if(id==='DispatchHold'&&!running&&!g.elapsed)g.manualQualityHold=checked
   if(id==='LineCamera'){lineView=value;line?.focus(value);drawPreview();return}
   if(id==='YardView'){overviewMode=value==='overview';showYard();return}
   if(id==='Camera'){cameraIndex=e.target.selectedIndex;overviewSelected=campusDepartments.find(d=>d[2]===cameraIndex)?.[0]??-1;preview?.view(cameraIndex);drawPreview();return}
@@ -249,6 +259,10 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(b.id==='exit'){box.close();return}
   if(b.id==='oldYear'){box.close();playLegacyYear(site,name);return}
   if(b.id==='backup'||b.id==='campaignBackup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b.id==='campaignBackup'?campaign:{legacy:sources.old,fiscal:sources.fiscal},null,2)],{type:'application/json'}));a.download=b.id==='campaignBackup'?'ERW-unified-campaign.json':'ERW-original-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+  if(b.id==='fyWorkspaceToggle'){box.classList.toggle('fyWorkspaceExpanded');b.textContent=box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace';return}
+  if(b.dataset.scadaAsset){scadaSelected=b.dataset.scadaAsset;drawScada();return}
+  if(b.dataset.scadaCamera){lineView=b.dataset.scadaCamera;const section=find('fyLine');section.open=true;find('fyLineCamera').value=lineView;line?.focus(lineView);section.scrollIntoView({block:'start'});return}
+  if(b.dataset.ackalarm){const r=after.log.at(-1),frame=scadaFrame(g,r,{...shiftVisual(g,r,g.elapsed||0),running});const alarm=frame.alarms.find(a=>a.id===b.dataset.ackalarm);if(alarm&&!alarm.ack){g.scadaAcks??=[];g.scadaAcks.push({id:alarm.id,index:g.index,minute:g.elapsed||0,asset:alarm.asset});save();drawScada()}return}
   if(b.dataset.jump){const section=find(b.dataset.jump);if(section){if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start',behavior:'smooth'})}return}
   if(b.dataset.mill!=null){selectMill(Number(b.dataset.mill));render();return}
   if(b.dataset.priority!=null){if(running||g.elapsed)return;const pos=g.mill.orders.findIndex(o=>o.id===Number(b.dataset.priority));if(pos>0)g.mill.orders.unshift(...g.mill.orders.splice(pos,1));render();return}
