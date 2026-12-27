@@ -3,9 +3,9 @@
 export function utilityPlan(p,event){
  const power=p.power??0,air=p.air??0,cooling=p.cooling??0
  const requested=[.88,.96,1][p.pace]
- const limits=[[1,.94,.84][power],[1,.92][air],[1,.90,1][cooling],p.workforce?.paceCap??1]
+ const limits=[[1,.94,.84][power],[1,.92][air],[1,.90,1][cooling],p.workforce?.paceCap??1,p.auxiliary?.paceCap??1]
  const pace=Math.min(requested,...limits)
- const constraint=pace===requested?'None':['Power','Compressed air','Cooling','Workforce staffing'].filter((_,i)=>limits[i]===pace).join(' + ')
+ const constraint=pace===requested?'None':['Power','Compressed air','Cooling','Workforce staffing','Auxiliary equipment'].filter((_,i)=>limits[i]===pace).join(' + ')
  const driveKW=900*(pace/.96)**1.4,airKW=[120,70][air],pumpKW=[80,45,135][cooling]
  return {power,air,cooling,pace,requested,constraint,driveKW,airKW,pumpKW,baseKW:80,
   loadKW:driveKW+airKW+pumpKW,airRate:[840,610][air],waterRate:[5,3,7][cooling],
