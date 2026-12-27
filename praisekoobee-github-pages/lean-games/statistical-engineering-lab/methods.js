@@ -171,3 +171,8 @@ function compareMeans(k,rows,y,x,target,confidence,settings,num){
  const note=(pv<alpha?'Reject the null hypothesis.':'Insufficient evidence to reject the null hypothesis.')+' Two-sided test at α = '+fmt(alpha)+'.'
  return {k,tables,note,all:describe(data),points,keys:names,sigma,confidence,samples:k===11?[describe(firstValues),describe(secondValues)]:groups,comparison:{estimate,lower,upper,target,confidence,pv,df,se,t}}
 }
+
+lessons.push(
+ ['1 proportion','Stat → Basic Statistics → 1 Proportion','Use summarized counts.','The dot is the observed proportion of rejected tubes. Compare the Wilson interval with the dashed reference. The displayed scale is percent.','What counts as one event?','One tube rejected on first inspection','Every weld flaw, even on the same tube','A proportion counts affected units once. Multiple defects on a tube do not create extra trials.'],
+ ['2 proportions','Stat → Basic Statistics → 2 Proportions','Use independent sample counts.','The estimate is the first rate minus the second, in percentage points. Zero means equal rates. The interval uses separate variance estimates.','Can you use this test on the same tubes inspected twice?','No, the results are paired','Yes, if both sample sizes match','Use a matched binary analysis such as McNemar’s test for repeated classification of the same units.']
+)

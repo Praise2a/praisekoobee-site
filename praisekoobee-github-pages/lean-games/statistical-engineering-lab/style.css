@@ -26,3 +26,8 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 #plot{overflow:auto}
 #plot svg{min-width:540px}
 @media print{#plot svg{min-width:0}#result table{font-size:11px}#result th,#result td{padding:2px 4px}#intervalSwitch{display:none}}
+.countStudy aside section:nth-child(2),.countStudy .tools>div:first-child,.countStudy #restore,.countStudy #importBtn{display:none}
+#rates fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;border:1px solid #bed2df;border-radius:6px;min-width:0}
+#rates fieldset[hidden]{display:none}
+#rates label{min-width:0;margin:0}
+#rates legend{font-size:13px;font-weight:600}

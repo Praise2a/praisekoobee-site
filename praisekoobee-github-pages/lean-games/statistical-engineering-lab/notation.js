@@ -58,3 +58,16 @@ formulas.push(
  [tex`$\sigma$ is the known population standard deviation. $\bar y$ is the mean of $n$ readings. The critical value $z_{1-\alpha/2}$ comes from the standard normal distribution.`,
  ['Two-sided hypotheses',tex`H_0:\mu=\mu_0\quad H_1:\mu\ne\mu_0`],['Test statistic',tex`Z=\frac{\bar y-\mu_0}{\sigma/\sqrt n}`],['Confidence interval',tex`\bar y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}`]]
 )
+
+formulas.push(
+ [tex`$x$ counts rejects in $n$ trials. Test $H_0:p=p_0$ against $H_1:p\ne p_0$. For the Wilson interval let $z=z_{1-\alpha/2}$. The bounds are the center plus or minus the half-width.`,
+ ['Observed proportion',tex`\hat p=\frac{x}{n}`],
+ ['Score statistic',tex`Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}`],
+ ['Wilson center',tex`c=\frac{\hat p+z^2/(2n)}{1+z^2/n}`],
+ ['Wilson half-width',tex`h=\frac{z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}{1+z^2/n}`]],
+ [tex`$x_j$ of $n_j$ tubes are rejected on line $j$. Test $H_0:p_1=p_2$ against $H_1:p_1\ne p_2$. Fisher’s two-sided test sums conditional probabilities no greater than the observed table probability, with $K=x_1+x_2$.`,
+ ['Rejection rates',tex`\hat p_j=\frac{x_j}{n_j},\quad D=\hat p_1-\hat p_2`],
+ ['Separate variance estimates',tex`V=\sum_{j=1}^{2}\frac{\hat p_j(1-\hat p_j)}{n_j}`],
+ ['Normal test and interval',tex`Z=\frac{D}{\sqrt V},\quad D\pm z_{1-\alpha/2}\sqrt V`],
+ ['Conditional probability',tex`P(X_1=x)=\frac{\binom{n_1}{x}\binom{n_2}{K-x}}{\binom{n_1+n_2}{K}}`]]
+)

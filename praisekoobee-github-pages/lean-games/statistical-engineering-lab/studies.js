@@ -130,3 +130,23 @@ studies.push({
  read:'Subtract the certified value from the mean to estimate bias. Compare the target to the interval and the size of the bias to the approved calibration criterion.',
  act:'Check the reference certificate, environment and calibration records. Verify any correction with fresh independent readings.'
 })
+
+studies.push({
+ title:'Has the first-pass rejection rate changed?',
+ problem:'An ERW pipe mill rejected 27 of 450 independently sampled tubes on their first ultrasonic seam inspection. The established planning rate is 4%.',
+ impact:'Extra rejects consume repair capacity. A lower rate could also signal an inspection change.',
+ aim:'Test whether the rejection probability differs from 4% in either direction and estimate its plausible range.',
+ why:'Each inspected tube has one of two outcomes. The count is compared with one fixed probability. The Wilson score approach avoids the zero-width intervals of the simple Wald method at the boundaries.',
+ sample:'Enter 27 events in 450 trials and a target of 0.04. Randomly sample distinct tubes under stable conditions. Include every inspected tube in the denominator.',
+ read:'Compare the two-sided score p-value with α. The table reports proportions. Multiply by 100 to read percentages. A planning rate is not a specification limit.',
+ act:'Check steel grade, weld settings, gage performance and inspection criteria. Confirm any change on a fresh sample before adjusting capacity.'
+},{
+ title:'Do two mills have different first-pass yields?',
+ problem:'Line 1 rejected 24 of 400 tubes and Line 2 rejected 12 of 420 different tubes. Both lines ran comparable pipe grades.',
+ impact:'A sustained rejection gap could justify a focused weld-process investigation.',
+ aim:'Estimate the rejection-rate gap between the independent lines and test whether it differs from zero.',
+ why:'Each line provides an independent binary sample. The normal test uses separate proportions. Fisher’s exact test conditions on the table margins and is especially helpful for sparse counts.',
+ sample:'Use 24 events from 400 trials for Sample 1 and 12 from 420 for Sample 2. Count each inspected tube once and match the observation windows, grades and acceptance rules.',
+ read:'Positive differences mean Line 1 rejected a higher share. An absolute difference of 0.03 is three percentage points. The normal interval and exact test use different methods and can disagree near the cutoff.',
+ act:'Compare the estimated gap with the cost of rework. Audit the inspection stations and repeat with comparable lots before attributing the difference to a line.'
+})
