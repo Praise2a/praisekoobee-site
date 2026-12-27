@@ -31,3 +31,6 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 #rates fieldset[hidden]{display:none}
 #rates label{min-width:0;margin:0}
 #rates legend{font-size:13px;font-weight:600}
+
+#spcSettings{background:#f1f6fa;border:1px solid #dbe5ed;border-radius:8px;padding:10px;margin:10px 0}#spcSettings input[type=checkbox]{width:auto} .spc-table{overflow-x:auto;margin-bottom:12px}.spc-table table{width:100%;white-space:nowrap}#plot svg+svg{margin-top:16px}
+[hidden]{display:none!important}#result .spc-table table{width:100%}
