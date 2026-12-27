@@ -15,7 +15,7 @@ const groupAsset=(group)=>group==='Entry'||group==='Forming'?0:group==='Weld'||g
 export function scadaFrame(g,r,v){
  if(!r)return {assets:[],alarms:[],utilities:{}}
  const run=v.runHours||0,ratio=r.run>0?clamp(run/r.run,0,1):0,elapsed=v.elapsed||0
- const live=v.running!==false,currentFault=v.phase==='Repair'&&r.failures&&(live||elapsed>0),blocked=v.phase==='Safety hold'||r.scadaHold||r.workforceHold,active=v.active&&!blocked&&live
+ const live=v.running!==false,currentFault=v.phase==='Repair'&&r.failures&&(live||elapsed>0),blocked=v.phase==='Safety hold'||r.scadaHold||r.workforceHold||r.hse?.lineHold,active=v.active&&!blocked&&live
  const supportDuty=r.run>0&&active
  const measured=assets.map((a,i)=>{
   const core=a.core,child=componentFor(a.component),proxy=core??child?.asset??groupAsset(a.group),original=g.mill.wear[proxy],job=(r.workOrders||[]).find(w=>w.asset===proxy)
@@ -25,7 +25,7 @@ export function scadaFrame(g,r,v){
   const isUtility=a.group==='Utilities',isShipping=live&&a.group==='Dispatch'&&v.shipping,isEntry=live&&a.group==='Entry'&&v.receiving
   const working=(a.group==='Dispatch'?isShipping||supportDuty:a.group==='Entry'?isEntry||supportDuty:isUtility?live&&!blocked:supportDuty)
   const fault=child&&parts.length?parts[0].status==='FAULT':!!currentFault&&core===r.station,service=child&&parts.length?parts[0].status==='SERVICE':live&&v.phase==='Service'&&core!=null&&(r.workOrders||[]).some(w=>w.asset===core)
-  const status=child&&parts.length?parts[0].status:fault?'FAULT':service?'SERVICE':blocked&&!isUtility?'HOLD':working?'RUN':'READY'
+  const status=child&&parts.length?parts[0].status:fault?'FAULT':service?'SERVICE':(blocked&&!isUtility||r.hse?.logisticsHold&&a.group==='Dispatch')?'HOLD':working?'RUN':'READY'
   const temp=fault?25+influence*.55+18:working?32+influence*.44+12*r.pace+2*Math.sin(elapsed*8+i):25
   const vibration=fault?Math.min(8,1.2+influence*.065):working?(.6+influence*.044)*Math.max(.3,r.pace):0
   // Utilities and support tags are illustrative duty estimates, not independent sensors or failure models.
@@ -43,6 +43,8 @@ export function scadaFrame(g,r,v){
   }
  }
  if(v.phase==='Safety hold')add('line','safety','critical','Simulated safety hold · line stopped')
+ if(r.hse?.lineHold)add('line','hse-line-hold','critical','Managed safety restriction · rolling held pending simulated verification')
+ if(r.hse?.logisticsHold)add('dispatch','hse-logistics-hold','critical','Managed safety restriction · receiving and dispatch held')
  if(r.scadaHold)add('line','manager-hold','warning','Manager-directed production hold · no new rolling')
  if(r.workforceHold)add('line','workforce-hold','critical','Workforce coverage hold · no new rolling')
  if(r.physical?.delayed.length)add('dispatch','transfer-delay','warning',r.physical.delayed.length+' interplant movement(s) delayed')

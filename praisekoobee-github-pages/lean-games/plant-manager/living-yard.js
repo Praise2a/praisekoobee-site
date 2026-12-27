@@ -43,6 +43,8 @@ export function activitySchedule(g,r){
   process(lot.setup,'changeover',`Changeover · order #${lot.id}`,name)
   process(lot.hours,'rolling',`Rolling · order #${lot.id}`,`${name} · ${lot.good.toFixed(1)} prime t forecast`)
  }
+ if(r.hse?.holds.length)add(0,Math.min(duration,1),'hse','Managed safety restriction',r.hse.holds.map(x=>x.id+' · '+x.scope).join(', '))
+ if(r.hse?.actions.length)add(0,.5,'hse','Safety corrective action team',r.hse.actions.map(x=>x.id+' · '+x.owner).join(', '))
  if(safety)add(hold,hold+safety,'safety','Safety exercise / controlled hold','Line stopped in the model; simulation clearance recorded separately')
  if(r.run>0&&r.workforce?.qualityAvailable!==false){const first=items.find(x=>x.kind==='rolling');if(first)add(first.start+Math.min(.15,(first.end-first.start)/3),Math.min(first.end,first.start+.5),'inspection','Quality sampling',`${(100*(r.defect||0)).toFixed(2)}% projected rejects`)}
  if(r.shipped>0)add(Math.max(0,duration-.75),duration,'dispatch','Load and dispatch finished orders',`${r.shipped.toFixed(1)} t · ${r.slots} available carrier slots`)
@@ -90,8 +92,8 @@ export function clockLabel(index,h){const n=(index%2?1140:420)+Math.round(h*60);
 // The chronological radio log is derived from the forecast and shared elapsed time,
 // rather than generating unrelated fictional incidents.
 export function radioMessages(items,index,elapsed,workforce=null){
- const speakers={handover:'Jo · HR',receiving:'Priya · Logistics',stores:'Alex · Maintenance',transfer:'Priya · Logistics',maintenance:'Alex · Maintenance',repair:'Alex · Maintenance',disruption:'Luis · Production',changeover:'Luis · Production',rolling:'Luis · Production',inspection:'Sam · Quality',safety:'Ada · Safety',dispatch:'Priya · Logistics'}
- const speakerRole={handover:'supervisor',receiving:'logistics',stores:'maintenance',transfer:'logistics',maintenance:'maintenance',repair:'maintenance',disruption:'supervisor',changeover:'production',rolling:'production',inspection:'quality',safety:'safety',dispatch:'logistics'}
+ const speakers={handover:'Jo · HR',receiving:'Priya · Logistics',stores:'Alex · Maintenance',transfer:'Priya · Logistics',hse:'Ada · Safety',maintenance:'Alex · Maintenance',repair:'Alex · Maintenance',disruption:'Luis · Production',changeover:'Luis · Production',rolling:'Luis · Production',inspection:'Sam · Quality',safety:'Ada · Safety',dispatch:'Priya · Logistics'}
+ const speakerRole={handover:'supervisor',receiving:'logistics',stores:'maintenance',transfer:'logistics',hse:'safety',maintenance:'maintenance',repair:'maintenance',disruption:'supervisor',changeover:'production',rolling:'production',inspection:'quality',safety:'safety',dispatch:'logistics'}
  return items.filter(e=>e.start<=elapsed).slice(-7).map(e=>({time:clockLabel(index,e.start),speaker:workforce?(assignedWorker(workforce,speakerRole[e.kind])?.name||'Control room'):(speakers[e.kind]||'Control'),message:e.title+(e.detail?' · '+e.detail:'')}))
 }
 export function departmentStatus(index,g,r){
