@@ -183,3 +183,14 @@ formulas.push(
  ['Exact agreement',tex`100\frac{\text{matched samples}}{\text{inspected samples}}\%`],
  ['Pairwise agreement',tex`\bar P=\frac{\sum_i\sum_j n_{ij}(n_{ij}-1)}{Nr(r-1)}`],
  ['Fleiss’ kappa',tex`P_e=\sum_j p_j^2,\qquad \kappa=\frac{\bar P-P_e}{1-P_e}`]])
+
+formulas.push(
+ [tex`Let $d_i$ count defective tubes among $n_i$ inspected in lot $i$.`,
+ ['Pooled fraction',tex`\bar p=\frac{\sum_i d_i}{\sum_i n_i}`],
+ ['Percent defective',tex`100\bar p\%`],
+ ['Parts per million',tex`\mathrm{PPM}=10^6\bar p`],
+ ['Benchmark Z',tex`Z_{\mathrm{bench}}=\Phi^{-1}(1-\bar p)`]],
+ [tex`Let $c_i$ count defects in $n_i$ metres of weld in lot $i$.`,
+ ['Lot rate',tex`u_i=\frac{c_i}{n_i}`],
+ ['Defects per unit',tex`\bar u=\frac{\sum_i c_i}{\sum_i n_i}`],
+ ['Expected count over length L',tex`E[C]=L\bar u`]])
