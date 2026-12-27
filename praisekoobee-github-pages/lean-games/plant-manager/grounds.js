@@ -4,6 +4,7 @@ import {liftParts} from '../doe-lab/mill-scene.js'
 import {gatePose,visitorPose,roadFlow,RoadLanes,GateSensors,gateSensor,gateArmAngle} from './vehicle-flow.js'
 import {yardAudio} from './yard-audio.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
+import {shiftLighting,lightingLabel} from './shift-lighting.js'
 
 export function grounds(host,onDepartment,options={}){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,2,.1,200)
@@ -13,7 +14,7 @@ export function grounds(host,onDepartment,options={}){
  renderer.domElement.style.cssText='display:block;width:100%;height:100%;touch-action:none';host.append(renderer.domElement);const disposeFullscreen=installSceneFullscreen(host)
  const controls=new OrbitControls(cam,renderer.domElement)
  controls.maxPolarAngle=1.46;controls.minDistance=5;controls.maxDistance=125
- const sun=new T.DirectionalLight(0xffefd5,2.6),sky=new T.HemisphereLight(0xf2ffff,0x82879a,1.65)
+ const sun=new T.DirectionalLight(0xffefd5,3.45),sky=new T.HemisphereLight(0xf2ffff,0x82879a,1.65)
  sun.position.set(-27,39,23);scene.add(sun,sky);sun.castShadow=hardware;if(hardware){Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:.5,far:100});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0002;sun.shadow.normalBias=.025}
  scene.fog=new T.Fog(0xb8cbd2,48,175);const background=new T.Color();const viewport=new T.Vector2()
  const cube=new T.BoxGeometry(),round=new T.CylinderGeometry(.5,.5,1,20),mats=new Map(),halls=[]
@@ -26,6 +27,15 @@ export function grounds(host,onDepartment,options={}){
   m.position.set(x,y,z);m.scale.set(w,h,d);p.add(m);return m
  }
  const ink=0x183449,gold=0xffb620,trim=0x86a2b3
+ const daySky=new T.Color(),nightSky=new T.Color(0x0a1428),sunsetSky=new T.Color(0xe4a37a),daySun=new T.Color(0xfff0d3),warmSun=new T.Color(0xffb168)
+ const windowMaterial=new T.MeshStandardMaterial({color:0x193d4b,roughness:.38,metalness:.16,emissive:0xffd595,emissiveIntensity:0})
+ const lampFaces=[],yardLights=[],lightPools=[],vehicleLamps=[],groundLabels=[]
+ const poolCanvas=document.createElement('canvas');poolCanvas.width=poolCanvas.height=128;const pc=poolCanvas.getContext('2d'),pg=pc.createRadialGradient(64,64,0,64,64,64);pg.addColorStop(0,'rgba(255,255,255,.9)');pg.addColorStop(.4,'rgba(255,255,255,.32)');pg.addColorStop(1,'rgba(255,255,255,0)');pc.fillStyle=pg;pc.fillRect(0,0,128,128);const poolTexture=new T.CanvasTexture(poolCanvas)
+ function pool(parent,x,z,w,d,color=0xffd18a,y=.085){const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:poolTexture,color,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);parent.add(m);return m}
+ function vehicleLighting(v,front,rear,offset,y,small=false){
+  const faces=[];for(const side of [-1,1]){const f=block(v,front,y,offset*side,.055,.15,small?.23:.33,0xffeed1),r=block(v,rear,y-.03,offset*side,.055,.13,small?.20:.28,0xbf3022);f.material=new T.MeshBasicMaterial({color:0xfff2c8,toneMapped:false,transparent:true,opacity:0});r.material=new T.MeshBasicMaterial({color:0xff3b29,toneMapped:false,transparent:true,opacity:0});faces.push(f,r)}
+  const beam=pool(v,front+(small?2.2:3.1),0,small?5.5:7.4,small?2.2:3.1,0xffe7b3,.10);vehicleLamps.push({faces,beam})
+ }
  // Procedural, locally generated materials add surface detail without image dependencies.
  function texture(kind){
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');let seed=19;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -64,7 +74,7 @@ export function grounds(host,onDepartment,options={}){
   for(const zz of [-.56,.56]){block(g,1.98,.58,zz,.055,.19,.39,0xffeee0);block(g,-1.98,.59,zz,.055,.18,.32,0xca372b);block(g,.67,1.0,zz*1.55,.23,.12,.12,color)}
   block(g,1.96,.31,0,.07,.09,1.42,0x63777c);block(g,-1.96,.31,0,.07,.09,1.42,0x63777c);return g
  }
- function groundText(x,z,title,w,d){const c=document.createElement('canvas');c.width=512;c.height=128;const cx=c.getContext('2d');cx.fillStyle='#e9efe6';cx.font='bold 59px Arial';cx.textAlign='center';cx.fillText(title,256,79,500);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.06,z);scene.add(m)}
+ function groundText(x,z,title,w,d){const c=document.createElement('canvas');c.width=512;c.height=128;const cx=c.getContext('2d');cx.fillStyle='#e9efe6';cx.font='bold 59px Arial';cx.textAlign='center';cx.fillText(title,256,79,500);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.06,z);scene.add(m);groundLabels.push(m)}
  groundText(-23,20.7,'ENTRY',4,1.0);groundText(24.5,20.7,'EXIT',4,1.0);for(const x of [-38,0,38]){groundText(x,RoadLanes.east,'→',3,1.0);groundText(x,RoadLanes.west,'←',3,1.0)}
  const vehicleColors=[0xb7c2c5,0x31556a,0x9b3d39,0x526a5c,0x252e35,0xe3e7e5,0x466a9f,0x847458]
  const parkingCars=[]
@@ -91,7 +101,7 @@ export function grounds(host,onDepartment,options={}){
   const roof=block(g,0,h,0,w+.5,.3,d+.5,color);roof.material=new T.MeshStandardMaterial({color,metalness:.35,roughness:.64});for(const xx of [-w/4,w/4]){block(g,xx,h+.34,-d*.12,1.15,.4,1.5,0x647782);block(g,xx,h+.57,-d*.12,1.32,.09,1.7,0x324954);for(let j=-2;j<=2;j++)block(g,xx+j*.2,h+.63,-d*.12,.05,.035,1.5,0x91a0a6)}
   block(g,0,h-.05,d/2+.28,w+.55,.16,.22,0x6f818a);for(const xx of [-w/2+.25,w/2-.25])block(g,xx,h*.48,d/2+.29,.12,h*.93,.12,0x6b8088)
   for(let i=-w/2;i<w/2;i+=1.4)block(g,i,h+.18,0,.08,.09,d+.4,trim)
-  for(let i=-w/2+1;i<w/2-.45;i+=1.8){block(g,i,h*.65,d/2,1.55,.74,.09,0x45626b);block(g,i,h*.65,d/2+.06,1.39,.58,.035,0x183743);block(g,i,h*.65,d/2+.08,.045,.60,.025,0x83979e)}
+  for(let i=-w/2+1;i<w/2-.45;i+=1.8){block(g,i,h*.65,d/2,1.55,.74,.09,0x45626b);block(g,i,h*.65,d/2+.06,1.39,.58,.035,0x183743).material=windowMaterial;block(g,i,h*.65,d/2+.08,.045,.60,.025,0x83979e)}
   block(g,0,.4,d/2,w,.8,.1,color)
   block(g,0,1.15,d/2+.1,2.9,2.3,.2,0x3f5157);for(let j=1;j<=9;j++)block(g,0,j*.23,d/2+.22,2.83,.035,.03,0x859397);block(g,0,2.32,d/2+.2,3.12,.15,.16,ink);block(g,-1.48,1.15,d/2+.23,.11,2.3,.16,ink);block(g,1.48,1.15,d/2+.23,.11,2.3,.16,ink)
   for(const s of [-1,1])block(g,1.62*s,.5,d/2+.55,.14,1,.14,gold)
@@ -157,13 +167,19 @@ export function grounds(host,onDepartment,options={}){
  const hook=group(-21,5.8,1)
  block(hook,0,-1.4,0,.08,2.8,.08,ink)
  const craneCoil=steelCoil(hook,0,-3,0,1,.85)
- for(const x of [-14,8,18]){
-  block(scene,x,2.7,8,.08,5.4,.08,ink)
-  block(scene,x,5.4,8,.16,.12,1,ink)
-  const lamp=block(scene,x,5.32,8.3,.45,.06,.6,trim)
-  lamp.material=new T.MeshBasicMaterial({color:0xfff7c7})
-  const light=new T.PointLight(0xffe1a0,42,12);light.position.set(x,5,8.3);scene.add(light)
+ // Yard luminaires are off in full daylight; warm pools reveal the working
+ // zones at night without making the entire sky or site unnaturally bright.
+ function lightPole(x,z,real=false){
+  block(scene,x,2.7,z,.09,5.4,.09,ink);block(scene,x,5.4,z,.17,.12,.95,ink)
+  const lamp=block(scene,x,5.32,z+.34,.50,.075,.65,trim);lamp.material=new T.MeshBasicMaterial({color:0xdadfe0,toneMapped:false});lampFaces.push(lamp)
+  lightPools.push(pool(scene,x,z+.5,real?11:8,real?9:7,0xffd39c))
+  if(real&&(hardware||x===-9||x===18)){const light=new T.PointLight(0xffddb5,0,15,1.65);light.position.set(x,5.1,z+.34);scene.add(light);yardLights.push(light)}
  }
+ for(const x of [-22,-9,5,18])lightPole(x,8,x===-9||x===18)
+ for(const [x,z] of [[-22,18],[22,18],[35,5],[35,17],[-36,14],[-20,-5],[14,15]])lightPole(x,z,x===22||x===-22&&z===18)
+ for(const v of [...roadCars,gateCar])vehicleLighting(v,2.035,-2.035,.56,.58,true)
+ vehicleLighting(truck,5.14,-5.03,.87,1.47);vehicleLighting(inboundTruck,5.14,-5.03,.87,1.47)
+
  // Six recognizable yard roles, with human proportions, articulated limbs and role-appropriate PPE.
  const humanSphere=new T.SphereGeometry(1,12,8),humanLimb=new T.CapsuleGeometry(1,1,3,8)
  function humanPart(parent,geometry,x,y,z,w,h,d,color){if(!mats.has(color))mats.set(color,new T.MeshStandardMaterial({color,roughness:.78}));const mesh=new T.Mesh(geometry,mats.get(color));mesh.position.set(x,y,z);mesh.scale.set(w,h,d);mesh.castShadow=hardware;mesh.receiveShadow=hardware;parent.add(mesh);return mesh}
@@ -260,15 +276,22 @@ export function grounds(host,onDepartment,options={}){
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
  view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshLabels();refreshMaterialTags()}})
  let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
- const audioTimer=setInterval(()=>{if(!lastDraw||document.hidden||!audioActive||!viewportAudible||!host.clientWidth||options.audible?.()===false){muteAudio();return}const now=performance.now();if(now-lastOrbitTime>90)api.draw(...lastDraw);updateAudio(now,lastDraw[2],lastDraw[4],lastDraw[6],lastDraw[7])},110)
+ const audioTimer=setInterval(()=>{if(!lastDraw||document.hidden||!audioActive||!viewportAudible||!host.clientWidth||options.audible?.()===false){muteAudio();return}const now=performance.now();if(now-lastOrbitTime>(hardware?90:440))api.draw(...lastDraw);updateAudio(now,lastDraw[2],lastDraw[4],lastDraw[6],lastDraw[7])},110)
  const api={view,setAudioActive,dispose(){clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();materialLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
   lastDraw=[t,h,active,stock,shipping,fault,service,activity];traceInfo=activity?.trace||null;traceReceivingOnCrane=!!activity?.crane?.loaded;const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   renderer.getSize(viewport);if(viewport.x!==w||viewport.y!==height)renderer.setSize(w,height,false)
   cam.aspect=w/height;cam.updateProjectionMatrix()
-  const daylight=Math.max(.15,Math.min(1,(20-h)/3,(h-5)/3))
-  const weather=activity?.weather||'Clear',cloud=weather==='Clear'?1:.66;scene.background=background.set(weather==='Snow'?0xd0dce4:weather==='Rain'?0x8ba0ad:0xb7d2de).multiplyScalar(daylight);scene.fog.color.copy(background)
-  sun.intensity=2.6*daylight*cloud;sky.intensity=.8+daylight*cloud*.85
+  const weather=activity?.weather||'Clear',lighting=shiftLighting(h,weather),{light,darkness,twilight,artificial}=lighting
+  daySky.set(weather==='Snow'?0xd2e3f4:weather==='Rain'?0x98b5ca:weather==='Overcast'?0xc0d5e7:0x86c6f6)
+  scene.background=background.copy(nightSky).lerp(daySky,light).lerp(sunsetSky,twilight*.32);scene.fog.color.copy(background)
+  sun.intensity=lighting.sunIntensity;sun.color.copy(daySun).lerp(warmSun,twilight*.8);sun.position.set(lighting.sunX,lighting.sunY,lighting.sunZ)
+  sky.intensity=lighting.skyIntensity;sky.color.set(0xa2b9df).lerp(new T.Color(weather==='Clear'?0xf1faff:0xc6deed),light);sky.groundColor.set(0x43536b).lerp(new T.Color(0x99917b),light)
+  windowMaterial.emissiveIntensity=.65*artificial;windowMaterial.color.set(0x193d4b).lerp(new T.Color(0x867249),artificial*.65)
+  lampFaces.forEach(m=>m.material.color.set(0xc4ced4).lerp(new T.Color(0xffe3b1),artificial))
+  yardLights.forEach(l=>l.intensity=artificial*58);lightPools.forEach(m=>m.material.opacity=artificial*.33);groundLabels.forEach(m=>m.material.color.set(0xffffff).lerp(new T.Color(0x7192a8),darkness*.65))
+  vehicleLamps.forEach(v=>{v.faces.forEach(m=>{m.material.opacity=artificial;m.visible=artificial>.01});v.beam.material.opacity=artificial*.36;v.beam.visible=artificial>.01})
+  host.dataset.lighting=lightingLabel(lighting);host.dataset.daylight=light.toFixed(3)
   rain.visible=weather==='Rain';snow.visible=weather==='Snow';if(rain.visible||snow.visible){for(let i=0;i<rainCount;i++){const x=((i*13.87+t*.08)%56)-28,z=((i*7.37)%38)-19,y=((i*2.93-t*(rain.visible?.8:.15))%12+12)%12;rainPositions.set([x,y,z,x+.12,y-.5,z+.08],i*6);snowPositions.set([x+.3*Math.sin(t*.05+i),y,z],i*3)}rainGeometry.attributes.position.needsUpdate=true;snowGeometry.attributes.position.needsUpdate=true}
   coils.forEach((c,i)=>c.visible=!activity||i<Math.ceil((activity.coilStock||0)/25))
   const previous=lift.position.clone()
