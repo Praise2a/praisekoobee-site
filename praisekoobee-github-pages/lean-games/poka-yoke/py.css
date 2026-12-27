@@ -199,3 +199,10 @@
 .py-conc .py-small2{color:#d6cfc3}
 dialog h2,dialog h3,dialog h4{color:#f2eee6!important}.py-conc .py-h2{color:#e0c786!important}
 .py-line{display:none!important}
+:root:root[data-theme="light"] .py-main label,:root:root[data-theme="light"] .py-main .py-focus,:root:root[data-theme="light"] .py-main .lf-chip,:root:root[data-theme="light"] .py-main .py-f{color:#f2eee6!important}
+@media (min-width:901px) and (max-width:1280px){
+ .py-main .lf-topbar{left:396px;right:362px;top:10px;flex-wrap:wrap;justify-content:center;gap:4px}
+ .py-main .lf-right{width:340px}
+ .py-main .lf-chip{padding:7px 9px;font-size:.74rem}
+}
+:root:root[data-theme="light"] .py-f{color:#d6cfc3!important}
