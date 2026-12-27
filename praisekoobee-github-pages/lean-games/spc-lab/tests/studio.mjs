@@ -46,3 +46,18 @@ for(const mode of ['auto','box','johnson','su']){
 }
 assert.throws(()=>transform(skew,skew.concat(-1),'box'))
 console.log('Rule, stage, variable limit and transformation checks passed')
+// Independent numerical check for the worked guide example and three distinct
+// spread estimators. These are reference data, not seeded training results.
+const example=[[4.96,4.98,5,5.02,5.04],[4.98,5,5.02,5.04,5.06],[4.99,5.01,5.03,5.05,5.07]]
+const [loc,spread]=calculate('XR',example,example,o)
+const close=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`)
+close(loc.points[0].c,5.016666666666666)
+close(spread.points[0].c,.08)
+close(loc.points[0].u,5.016666666666666+3*(.08/2.325929)/Math.sqrt(5))
+close(loc.points[0].l,5.016666666666666-3*(.08/2.325929)/Math.sqrt(5))
+close(spread.points[0].u,.08+3*(.08/2.325929)*.864082)
+const x=[[5.1],[4.9],[5.2],[5.0],[4.8]]
+const [im,mr]=calculate('IM',x,x,o);close(mr.points[1].v,.2);close(mr.points[1].c,.225)
+const ew=calculate('EW',x,x,o)[0];close(ew.points[0].v,.2*x[0][0]+.8*5)
+const zmr=[ [1,'A'],[2,'A'],[6,'B'],[8,'B'],[1.5,'A'],[2.5,'A'],[7,'B'],[9,'B'] ];const zm=calculate('ZM',zmr,zmr,o)[1];assert.equal(zm.points[2].v,null);assert.equal(zm.points[4].v,null)
+console.log('PASS guide example, X̄/R limits, I/MR, EWMA startup and product-specific moving-range breaks')

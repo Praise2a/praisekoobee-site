@@ -60,6 +60,14 @@ LABELS = {'frameworks':'The Koobee Method','learning-hub':'Learning Hub','lean-s
  'advisory':'Advisory','results':'Results','about':'About','assessment':'Self-Assessment'}
 PARENT = {'library':'/learning-hub/','lean-sensei':'/learning-hub/','six-sigma-sensei':'/learning-hub/','lean-games':'/learning-hub/','consulting':'/learning-hub/'}
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fw_names as _FN
+for _k in _FN.CORE_ORDER + _FN.SUPPORT_ORDER:   # descriptions are the one-liners; SCALE keeps its own
+    _u = _FN.url(_k)
+    if _u in TITLES and _k != 'scale':
+        TITLES[_u] = (TITLES[_u][0], _FN.NAMES[_k]['line'])
+
 def trim_desc(d):
     d = html.unescape(d).strip()
     if d.endswith('\u2026'): d = d[:-1]

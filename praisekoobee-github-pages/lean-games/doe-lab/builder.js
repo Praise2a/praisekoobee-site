@@ -1,9 +1,9 @@
 import {residualPanel} from './charts.js'
 import {runChart} from './report-plots.js'
 import {cases} from './mill-cases.js'
-import {preset} from './mill-study.js'
-import {runner} from './mill-runner.js'
-import {compile,splitFit,fitPlan,fraction,pbSizes,letter,order} from './builder-core.js'
+import {preset} from './mill-study.js?v=labqa1'
+import {runner} from './mill-runner.js?v=labqa1'
+import {compile,splitFit,fitPlan,fraction,pbSizes,letter,order} from './builder-core.js?v=labqa1'
 import {seq} from './stats.js'
 import {esc,fmt,saveFile} from './ui.js'
 const types={dsd:'Definitive screening',pb:'Plackett–Burman',regular:'2-level factorial · default generators',custom:'2-level factorial · specify generators',split:'2-level split-plot',general:'General full factorial',ccd:'Central composite',bb:'Box–Behnken',tag:'Taguchi · static'}
@@ -185,12 +185,12 @@ export function openBuilder(animate){
      const y=raw.split(/[\s,;]+/).map(Number)
      if(type==='split'){
       const fit=splitFit(plan,o,y)
-      el('analysis').innerHTML='<p>Balanced main effects only. Whole-plot means estimate the hard factors. Centered subplot contrasts estimate the easy factors. Zero error degrees of freedom require more replication for inference.</p>'+table(['Term','Error stratum','Error df','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,t.stratum,t.df,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))
+      el('analysis').innerHTML='<p>Balanced main effects only. Whole-plot means estimate the hard factors. Centered subplot contrasts estimate the easy factors. Inference is unavailable in a stratum with zero error degrees of freedom or no estimable residual variation.</p>'+table(['Term','Error stratum','Error df','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,t.stratum,t.df,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))
       if(y.length<=500)el('analysis').insertAdjacentHTML('afterbegin','<div class="doe-report">'+runChart(y,'Response')+'</div>')
       return
      }
      const fit=fitPlan(plan,o,y,val('model'))
-     el('analysis').innerHTML='<p>Error df '+fit.df+' · Residual SS '+fmt(fit.sse,6)+'. '+(fit.df?'Inspect large residuals in run order. A small p-value assumes independent errors and an adequate model.':'Saturated model. Replicate to estimate error.')+'</p>'+table(['Term','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))+table(['Run','Observed','Fitted','Residual'],y.slice(0,500).map((v,i)=>[i+1,v,fmt(v-fit.residuals[i]),fmt(fit.residuals[i])]))+(y.length>500?'First 500 residuals shown.':'')
+     el('analysis').innerHTML='<p>Error df '+fit.df+' · Residual SS '+fmt(fit.sse,6)+'. '+(!fit.df?'Saturated model. Replicate to estimate error.':fit.sse===0?'No estimable residual variation. Coefficients are available, but standard errors, t tests and p-values are withheld.':'Inspect large residuals in run order. A small p-value assumes independent errors and an adequate model.')+'</p>'+table(['Term','Coefficient','SE','t','p'],fit.terms.map(t=>[t.name,...[t.b,t.se,t.t,t.p].map(v=>fmt(v,6))]))+table(['Run','Observed','Fitted','Residual'],y.slice(0,500).map((v,i)=>[i+1,v,fmt(v-fit.residuals[i]),fmt(fit.residuals[i])]))+(y.length>500?'First 500 residuals shown.':'')
      if(y.length<=500)el('analysis').insertAdjacentHTML('afterbegin','<div class="doe-report">'+runChart(y,'Response')+residualPanel({y,fit,df:fit.df,blocks:runs.map(r=>r.block)})+'</div>')
     }catch(err){el('analysis').textContent=err.message}
    }

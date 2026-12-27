@@ -100,8 +100,8 @@ def method_map(extra_class=''):
     return f'''<div class="pk-map {extra_class}">
   <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
   <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
-  <div class="pk-tier"><h3>Core operating systems</h3><div class="pk-core">{core}</div></div>
-  <div class="pk-tier"><h3>Supporting frameworks</h3><div class="pk-support">{sup}</div></div>
+  <div class="pk-tier"><h3>{FN.CORE_TITLE}</h3><div class="pk-core">{core}</div></div>
+  <div class="pk-tier"><h3>{FN.SUPPORT_TITLE}</h3><div class="pk-support">{sup}</div></div>
   <div class="pk-detail" aria-live="polite">
     <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
     <a class="pk-link" href="/frameworks/"></a>
@@ -153,7 +153,7 @@ HOME_MAIN = '''<main id="view-home">
     <div class="pk-head">
       <p class="eyebrow">The Koobee Method</p>
       <h2 id="h-method">Eight frameworks, <em>one way of working.</em></h2>
-      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the Dual-Funnel Stage-Gate System at the centre: the G-Framework, which applies the Asymmetric Funnel. Choose a framework to see the problem it was built for.</p>
+      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with a stage-gate portfolio at the centre that applies the Asymmetric Funnel: the Dual-Funnel Stage-Gate System. Choose a framework to see the problem it was built for.</p>
     </div>
     ''' + method_map() + '''
     <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>

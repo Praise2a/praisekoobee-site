@@ -42,22 +42,23 @@ export function report(k,rows,P,O,R,method,tol,customOps){
  '<p>Negative variance estimates are set to zero. The part spread affects % study variation. Use the customer’s tolerance and risk when judging suitability.</p>'+anova+extra
  html+=diagnostics(k,rows,P,ops,R,names,variances,total,g,tol)
  issue=score>30
- interpret=(score<10?'Below the 10% study variation guideline.':score<=30?'Between 10% and 30%. Check the risk of a wrong decision.':'Above 30%. Investigate the measurement system before release.')+' '+(ndc<5?'Fewer than five distinct categories. ':'')+'Compare repeatability and operator effects.'
+ interpret=(score<10?'Below the 10% study variation guideline.':score<=30?'Between 10% and 30%. Check the risk of a wrong decision.':'Above 30%. Investigate the measurement system before release.')+' '+(ndc===null?'Distinct categories are undefined when estimated gauge variation is zero. Check gauge resolution and repeat records. ':ndc<5?'Fewer than five distinct categories. ':'')+'Compare repeatability and operator effects.'
  }else if(k===1){
  const a=bias(rows),cg=.2*tol/(6*a.s),cgk=(.1*tol-Math.abs(a.m))/(3*a.s)
  score=Math.abs(a.m);metric='Absolute bias · mm'
  html=cards([['Bias · mm',f(a.m)],['Cg',f(cg,2)],['Cgk',f(cgk,2)],['Bias p-value',f(a.p)]])+
  plot('Repeated readings on the 5 mm master',[y],seq(y.length,i=>i+1),[],[5,5-.1*tol,5+.1*tol])+
  '<p>95% bias interval ['+f(a.lo)+', '+f(a.hi)+'] mm. Repeatability SD '+f(a.s)+' mm. Study variation '+f(6*a.s)+' mm. Cg allocates 20% of tolerance to six standard deviations. Cgk deducts absolute bias from the half allowance.</p>'
- issue=a.p<.05||cgk<1.33
- interpret=(a.p<.05?'Bias differs significantly from zero. ':'No significant bias at 5%. ')+(cgk<1.33?'Below the training target of 1.33 for Cgk.':'Cgk meets the 1.33 training target.')
+ const measured=Number.isFinite(a.p),valid=Number.isFinite(cgk)
+ issue=!measured||!valid||a.p<.05||cgk<1.33
+ interpret=(measured?(a.p<.05?'Bias differs significantly from zero. ':'No significant bias at 5%. '):'Bias significance is undefined with zero repeat spread; check resolution. ')+(valid?(cgk<1.33?'Below the training target of 1.33 for Cgk.':'Cgk meets the 1.33 training target.'):'Cgk cannot be estimated with zero repeat spread.')
  }else if(k===2){
  const a=linear(rows),groups=seq(P,i=>rows.filter(r=>r.i===i)),x=groups.map(g=>g[0].x),b=groups.map(bias)
  metric='Absolute slope';score=Math.abs(a.slope)
  html=cards([['Slope',f(a.slope)],['Slope p',f(a.p)],['Mean bias',f(avg(b.map(q=>q.m)))],['95% slope interval',f(a.lo,3)+' to '+f(a.hi,3)]])+
  plot('Bias vs reference · mm',[b.map(q=>q.m),x.map(a.fit)],x.map(v=>f(v,2)),['Mean bias','Fitted line'],[0])+table(['Master','Bias','95% lower','95% upper','p'],b.map((q,i)=>[x[i],f(q.m),f(q.lo),f(q.hi),f(q.p)]))
- issue=a.p<.05
- interpret=a.p<.05?'Bias changes across the measuring range. Check span calibration.':'No significant slope at 5%. Check individual master biases separately.'
+ issue=!Number.isFinite(a.p)||a.p<.05
+ interpret=!Number.isFinite(a.p)?'Slope significance is undefined; check repeat spread and range of the masters.':a.p<.05?'Bias changes across the measuring range. Check span calibration.':'No significant slope at 5%. Check individual master biases separately.'
  }else if(k===3){
  const a=stability(rows)
  metric='Monitoring signals';score=a.signals.filter(i=>i>20).length

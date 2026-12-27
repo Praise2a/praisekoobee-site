@@ -14,7 +14,8 @@ function variable(i){
  for(let j=1;j<=3;j++)$('v'+i+j).disabled=t===2?j!==2:t===1&&j===2
 }
 function load(){
- clearTimeout(refreshTimer);refreshTimer=null
+ // A case change must cancel the old generation before starting the new run.
+ invalidate();refreshTimer=null
  let m=mission()
  $('tag').textContent='RISK CASE 0'+(1+ +$('case').value)+'   /   '+m.plan.toUpperCase()
  for(let key of ['title','brief','lever','event'])$(key).textContent=m[key]

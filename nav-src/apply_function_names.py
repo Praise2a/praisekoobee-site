@@ -16,11 +16,9 @@ for slug, n in FN.NAMES.items():
         continue
     p = os.path.join(ROOT, 'frameworks', slug, 'index.html')
     s = open(p, encoding='utf-8').read()
-    legacy_h1 = re.search(r'<h1>(.*?)</h1>', s).group(1)
-    if legacy_h1 != esc(n['name']):
-        s = s.replace('<h1>%s</h1>' % legacy_h1, '<h1>%s</h1>' % esc(n['name']), 1)
-        if n['sub']:
-            s = re.sub(r'(<p class="eyebrow">)([^<]*)(</p>\s*<h1>)', lambda m: m.group(1) + m.group(2) + ' &middot; ' + esc(n['sub']) + m.group(3), s, 1)
+    s = re.sub(r'<h1>[^<]*</h1>', lambda m: '<h1>%s</h1>' % esc(n['name']), s, count=1)
+    s = re.sub(r'(<p class="eyebrow">)([^<]*?)(?: &middot; [^<]*)?(</p>\s*<h1>)',
+               lambda m: m.group(1) + m.group(2) + (' &middot; ' + esc(n['sub']) if n['sub'] else '') + m.group(3), s, count=1)
     s = re.sub(r'("position":2,"name":)"[^"]*"', lambda m: m.group(1) + '"%s"' % n['name'], s, 1)
     open(p, 'w', encoding='utf-8').write(s)
 
@@ -48,20 +46,24 @@ def row(k):
     return ('<li><div><span class="k">%s</span><h3><a href="%s">%s</a></h3>%s</div><div><p>%s</p><span class="pr">The problem: %s</span></div><a class="pk-link" href="%s">Open &rarr;</a></li>\n'
             % (esc(n['tag']), FN.url(k), esc(n['name']), sub, esc(n['line']), esc(PROB[k]), FN.url(k)))
 a = s.index('<section class="pk-sec pk-block" id="frameworks">'); b = s.index('</section>', a) + len('</section>')
+earlier = '; '.join('%s is the %s' % (esc(FN.NAMES[k]['legacy'].replace('The ', '')), esc(FN.NAMES[k]['name'])) for k in FN.CORE_ORDER + FN.SUPPORT_ORDER if k != 'scale')
+earlier = earlier.replace('4D Approach is', 'the 4D Approach is').replace('DIFT Index is', 'DIFT Index is now')
 sec = '''<section class="pk-sec pk-block" id="frameworks"><div class="wrap">
   <div class="pk-head"><h2>The original frameworks</h2>
-  <p class="lede">Eight original frameworks in two tiers. The core operating systems run the portfolio, the downtime priorities, the gate decisions and the KPIs. The supporting frameworks plug into them. Start with the problem you recognize.</p></div>
-  <h3 class="pk-tierh" id="core">Core operating systems</h3>
+  <p class="lede">Eight original frameworks in two tiers: four core operating systems and four supporting gate instruments, SCALE among them. Start with the problem you recognize.</p></div>
+  <p class="pk-note">Earlier names, still used inside the framework pages, articles and case studies: %s.</p>
+  <h3 class="pk-tierh" id="core">%s</h3>
   <ul class="pk-rows">
 %s  </ul>
-  <h3 class="pk-tierh" id="supporting">Supporting frameworks</h3>
+  <h3 class="pk-tierh" id="supporting">%s</h3>
   <ul class="pk-rows">
 %s  </ul>
-</div></section>''' % (''.join(row(k) for k in FN.CORE_ORDER), ''.join(row(k) for k in FN.SUPPORT_ORDER))
+</div></section>''' % (earlier, FN.CORE_TITLE, ''.join(row(k) for k in FN.CORE_ORDER), FN.SUPPORT_TITLE, ''.join(row(k) for k in FN.SUPPORT_ORDER))
 s = s[:a] + sec + s[b:]
-s = s.replace('The G-Framework is the centre, and it applies the Asymmetric Funnel:', 'The Dual-Funnel Stage-Gate System is the centre. It is the G-Framework, and it applies the Asymmetric Funnel:', 1)
-s = s.replace('<li><div><span class="k">In production</span><h3>The G-Framework</h3>', '<li><div><span class="k">In production</span><h3>Dual-Funnel Stage-Gate System (G-Framework)</h3>', 1)
-s = s.replace('<span class="k">Worked example</span><h3>DIFT Index</h3>', '<span class="k">Worked example</span><h3>DIFT Downtime Index</h3>', 1)
-s = s.replace('<span class="k">In progress</span><h3>PROFIT</h3>', '<span class="k">In progress</span><h3>One-Page Gate Case (PROFIT)</h3>', 1)
+s = re.sub(r'(<p class="lede">)(?:The G-Framework is the centre, and it applies the Asymmetric Funnel:|The Dual-Funnel Stage-Gate System is the centre\. It is the G-Framework, and it applies the Asymmetric Funnel:|The Asymmetric Funnel Stage-Gate System, also known as the G-Framework, is the centre\. It is|The Dual-Funnel Stage-Gate System, the G-Framework, is the centre and applies the Asymmetric Funnel:)',
+           r'\1The Dual-Funnel Stage-Gate System, the G-Framework, is the centre and applies the Asymmetric Funnel:', s, count=1)
+s = re.sub(r'(<span class="k">In production</span><h3>)[^<]*', r'\1Dual-Funnel Stage-Gate System (G-Framework)', s, count=1)
+s = re.sub(r'(<span class="k">Worked example</span><h3>)[^<]*', r'\1DIFT Downtime Index', s, count=1)
+s = re.sub(r'(<span class="k">In progress</span><h3>)[^<]*', r'\1One-Page Gate Case (PROFIT)', s, count=1)
 open(p, 'w', encoding='utf-8').write(s)
 print('done')

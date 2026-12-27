@@ -1,8 +1,8 @@
 import {graphIndex} from './ui.js'
 import {create,people,seq} from './studies.js'
-import {report} from './reports.js'
+import {report} from './reports.js?v=labqa1'
 import {$,select,table,plot,csv,f} from './ui.js'
-import {tools} from './tools.js'
+import {tools} from './tools.js?v=labqa1'
 const modes=[
  ['Crossed R&R + EMP','Can the crew agree on thickness?','Each appraiser measures every tube in random order. Separate equipment variation from differences in technique.',10,3,3,0],
  ['Type 1','Check the master','One operator measures a certified 5.000 mm reference. Check repeatability and bias before releasing the gauge.',1,1,50,1],

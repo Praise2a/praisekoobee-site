@@ -207,7 +207,7 @@ function planReport(){
  const power=p=>Rel.binomial(n,allowed,1-p**ratio)
  const curve=seq(81,i=>{const v=1-(1-R)*2*(1-i/80);return [Math.max(.000001,v),power(Math.max(.000001,v))]})
  return summary([['Units required',n],['Test hours each',duration],['Expected failures',f(n*fail)],['Acceleration factor',f(factor)]])+
- (mode===1?note('Approximate two-sided 95% precision plan for Weibull scale with fixed shape. Uses expected failure information at the assumed reliability. Verify coverage before committing a small test.'):
+ (mode===1?note('Approximate two-sided 95% precision plan for Weibull scale with fixed shape. Uses expected failure information at the assumed reliability. Verify coverage before committing a small test.')+recordTable(['Precision measure','Estimate'],[['Target relative half-width',pct(precision)],['Expected failures',f(n*fail)],['Approximate planned relative half-width',pct(1.96/(b*Math.sqrt(n*fail)))]]):
  note('Test all '+n+' units through '+duration+' hours. Pass if at most '+allowed+' fail. At the reliability boundary the pass probability is '+pct(power(R))+'. One-sided 95% demonstration with fixed Weibull shape.'+(mode===2?' Known inverse-power acceleration is assumed. Verify identical failure modes at both stresses.':''))+
  graph('Probability of passing',[['Pass',curve]],'True survival at mission time')+recordTable(['True survival','P(pass)'],curve.filter((_,i)=>i%10===0).map(r=>r.map(pct))))+
  '<p>Assumes independent, non-replaced units and a common time stop. Inputs for allowed failures apply to demonstration plans. Precision applies to estimation only.</p>'

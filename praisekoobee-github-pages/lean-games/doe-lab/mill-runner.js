@@ -1,6 +1,6 @@
 import {runChart} from './report-plots.js'
 import {residualPanel} from './charts.js'
-import {quad,physical,simulator,millFit} from './mill-study.js'
+import {quad,physical,simulator,millFit} from './mill-study.js?v=labqa1'
 import {esc,fmt,saveFile,cameras} from './ui.js'
 import {avg} from './stats.js'
 import {map,trace} from './maps.js'
@@ -69,7 +69,7 @@ export function runner(panel,animate,plan,o,table,fill){
    const model=['bb','ccd'].includes(o.type)?'quadratic':o.id===186||sim.mode==='spread'?'pairs':'main'
    const f=millFit(plan,o,y,model)
    const binary=sim.mode==='binary',mix=sim.mode==='mix'
-   box.innerHTML='<h3>'+(binary?'Logistic regression · log odds':mix?'Mixture model':o.type==='split'?'Split-plot main effects':({main:'Main effects',pairs:'Main effects and interactions',quadratic:'Quadratic model'})[model])+'</h3><p>'+(o.type==='split'?'Whole-plot df '+f.wholeDf+' · Subplot df '+f.subDf:'Error df '+f.df+' · '+(binary?'Deviance '+fmt(f.deviance):'Residual SS '+fmt(f.sse,6)))+'. Estimates use '+(mix?'blend fractions':'coded factors')+'. Missing error degrees of freedom require additional replication.</p>'+
+   box.innerHTML='<h3>'+(binary?'Logistic regression · log odds':mix?'Mixture model':o.type==='split'?'Split-plot main effects':({main:'Main effects',pairs:'Main effects and interactions',quadratic:'Quadratic model'})[model])+'</h3><p>'+(o.type==='split'?'Whole-plot df '+f.wholeDf+' · Subplot df '+f.subDf:'Error df '+f.df+' · '+(binary?'Deviance '+fmt(f.deviance):'Residual SS '+fmt(f.sse,6)))+'. Estimates use '+(mix?'blend fractions':'coded factors')+(binary?'. Grouped binomial inference uses binomial information; check the counts and separation.':'. Zero error degrees of freedom or no estimable residual variation means statistical inference is unavailable.')+'</p>'+
    table(['Term','Estimate','SE',binary?'Wald z':'t','p','Stratum'],f.terms.map(t=>[t.name,fmt(t.b,6),fmt(t.se,6),fmt(t.t),t.p!=null&&t.p<.0001?'<0.0001':fmt(t.p,5),t.stratum||'']))+
    (f.residuals&&!binary&&y.length<=500?'<h3>Residual plots</h3><div class="doe-report">'+residualPanel({y,fit:f,df:f.df,blocks:runs.map(r=>r.block)})+'</div>':f.residuals?plot(f.residuals,binary?'Deviance residuals':'Residuals'):'')
    if(o.type==='tag')box.insertAdjacentHTML('beforeend',confirmation(o,runs,y,sim,table))

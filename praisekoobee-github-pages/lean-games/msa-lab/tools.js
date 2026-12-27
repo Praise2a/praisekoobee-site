@@ -3,7 +3,7 @@ import {intervals} from './diagnostics.js'
 const toggle=(id,label,on=true)=>'<label class="switch"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+label+'</label>'
 const checked=id=>$(id).checked
 import {seq,people,avg,create,sd} from './studies.js'
-import {report} from './reports.js'
+import {report} from './reports.js?v=labqa1'
 import {check,assess,binCI,analytic,sampling} from './quality.js'
 import {$,table,cards,plot,f,pct,select,csv} from './ui.js'
 const num=(id,title,v,step=1)=>'<label>'+title+'<input id="'+id+'" type="number" step="'+step+'" value="'+v+'"></label>'
