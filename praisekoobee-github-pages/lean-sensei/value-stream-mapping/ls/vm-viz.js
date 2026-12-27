@@ -38,7 +38,7 @@
         b += rc(x - 52, y + 18, 104, 82, '#FFFCF7', edge, 0);
         var rows = ['C/T ' + p.ct + ' ' + (p.tu || 'min'), 'C/O ' + (p.co === '' || p.co == null ? 0 : p.co) + ' ' + (p.tu || 'min'), 'Up ' + p.up + '%', 'Ops ' + p.ops + '   Batch ' + p.batch, 'Scrap ' + (p.scrap === '' || p.scrap == null ? 0 : p.scrap) + '%', st ? 'Cap ' + Math.round(st.cap) + '/day' : ''];
         rows.forEach(function (r, i) { if (r) b += T(x - 47, y + 33 + i * 12.6, r, { size: 10, anchor: 'start', fill: i === 5 ? (bn ? col.red : col.green) : col.ink, bold: i === 5 }); });
-        if (p.pace) b += '<path d="M' + (x + 58) + ' ' + (y - 18) + 'L' + (x + 58) + ' ' + (y - 44) + 'L' + (x + 76) + ' ' + (y - 38) + 'L' + (x + 58) + ' ' + (y - 32) + '" fill="' + col.acc + '" stroke="' + col.acc + '" stroke-width="1.6"/>' + T(x + 58, y - 50, 'Pacemaker', { size: 9, fill: col.acc, anchor: 'start', bold: 1 });
+        if (p.pace) b += '<path d="M' + (x + 56) + ' ' + (y - 18) + 'L' + (x + 56) + ' ' + (y - 40) + 'L' + (x + 70) + ' ' + (y - 35) + 'L' + (x + 56) + ' ' + (y - 30) + '" fill="' + col.acc + '" stroke="' + col.acc + '" stroke-width="1.6"/>' + (hl.n === 1 ? T(x, y + 14, 'Pacemaker', { size: 8.5, fill: col.acc, bold: 1 }) : '');
         if (bn) b += T(x, y + 116, 'bottleneck', { size: 10.5, fill: col.red, bold: 1 });
         break; }
       case 'inventory':
@@ -65,8 +65,8 @@
         b += '<path d="M' + (x - 18) + ' ' + (y - 13) + 'L' + (x + 8) + ' ' + (y - 13) + 'L' + (x + 18) + ' ' + (y - 3) + 'L' + (x + 18) + ' ' + (y + 13) + 'L' + (x - 18) + ' ' + (y + 13) + 'Z" fill="' + (wk ? 'url(#vmStripeL)' : '#FFFFFF') + '" stroke="' + (sel || col.line) + '" stroke-width="1.6" stroke-linejoin="miter"/>' + (wk ? '<rect x="' + (x - 8) + '" y="' + (y - 6) + '" width="12" height="14" fill="#FFFFFF"/>' : '') + T(x - 2, y + 6, wk ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y - 19, wk ? 'withdrawal' : 'production', { size: 9.5, fill: col.mut });
         break; }
       case 'kaizen': {
-        var pts = [], rx = 52, ry = 33; for (var i = 0; i < 20; i++) { var a = Math.PI * i / 10, k2 = i % 2 ? .7 : 1; pts.push((x + Math.cos(a) * rx * k2).toFixed(1) + ',' + (y + Math.sin(a) * ry * k2).toFixed(1)); }
-        var kl = wrapLines(p.text || p.name, 14, 4), kn = kl.length;
+        var pts = [], rx = 46, ry = 33; for (var i = 0; i < 20; i++) { var a = Math.PI * i / 10, k2 = i % 2 ? .7 : 1; pts.push((x + Math.cos(a) * rx * k2).toFixed(1) + ',' + (y + Math.sin(a) * ry * k2).toFixed(1)); }
+        var kl = wrapLines(p.text || p.name, 13, 4), kn = kl.length;
         b += '<polygon points="' + pts.join(' ') + '" fill="#FBE3A1" stroke="' + (sel || col.acc) + '" stroke-width="1.6" stroke-linejoin="round"/>' + kl.map(function (l, i) { return T(x, y - (kn - 1) * 5 + i * 10 + 3, l, { size: 8.5, fill: col.ink, bold: 1 }); }).join('');
         break; }
       case 'level': {
@@ -108,15 +108,15 @@
   function kbRoute(m, l, a, b2, idx) {
     var wk = l.kind === 'kbw', pts, cd;
     if (b2.type === 'level') {   // production kanban into the load levelling box, from the right
-      var ys = topOf(a), ly = b2.y; pts = [[a.x - 8, ys], [a.x - 8, ly], [b2.x + 32, ly]]; cd = [a.x - 8, (ys + ly) / 2];
+      var ys = topOf(a), ly = b2.y; pts = [[a.x - 14, ys], [a.x - 14, ly], [b2.x + 32, ly]]; cd = [a.x - 14, (ys + ly) / 2];
     } else if (a.type === 'level') {   // from the levelling box straight down into the pacemaker
       pts = [[a.x, a.y + 12], [a.x, topOf(b2)]]; cd = null;
     } else if (wk && a.type === 'process' && b2.type === 'supermarket' && b2.x < a.x && (a.x - 52) - (b2.x + 26) < 90) {
-      var gx = Math.round(((a.x - 52) + (b2.x + 26)) / 2), lane = 218; pts = [[a.x - 52, a.y - 14], [gx, a.y - 14], [gx, lane], [b2.x + 8, lane], [b2.x + 8, topOf(b2)]]; cd = [gx, (a.y - 14 + lane) / 2 + 2];
+      var gx = Math.round(((a.x - 52) + (b2.x + 26)) / 2), lane = 218; pts = [[a.x - 52, a.y - 14], [gx, a.y - 14], [gx, lane], [b2.x + 12, lane], [b2.x + 12, topOf(b2)]]; cd = [gx, (a.y - 14 + lane) / 2 + 2];
     } else if (!wk && a.type === 'supermarket' && b2.type === 'process' && b2.x < a.x && (a.x - 26) - (b2.x + 52) < 90) {
-      var gx2 = Math.round(((b2.x + 52) + (a.x - 26)) / 2), lane2 = 228; pts = [[a.x - 8, topOf(a)], [a.x - 8, lane2], [gx2, lane2], [gx2, b2.y - 14], [b2.x + 52, b2.y - 14]]; cd = [gx2, (lane2 + b2.y - 14) / 2];
+      var gx2 = Math.round(((b2.x + 52) + (a.x - 26)) / 2), lane2 = 228; pts = [[a.x - 14, topOf(a)], [a.x - 14, lane2], [gx2, lane2], [gx2, b2.y - 14], [b2.x + 52, b2.y - 14]]; cd = [gx2, (lane2 + b2.y - 14) / 2];
     } else {
-      var span = Math.abs(a.x - b2.x), lane3 = span < 350 ? 210 : span < 700 ? 194 : span < 1000 ? 178 : 164, sx = a.x + (a.type === 'process' ? 40 : (wk ? 8 : -8)), dx = b2.x + (b2.type === 'process' ? 40 : (b2.type === 'supplier' ? 16 : (wk ? 8 : -8)));
+      var span = Math.abs(a.x - b2.x), lane3 = span < 350 ? 210 : span < 700 ? 194 : span < 1000 ? 178 : 164, sx = a.x + (a.type === 'process' ? 40 : (wk ? 12 : -14)), dx = b2.x + (b2.type === 'process' ? 40 : (b2.type === 'supplier' ? 16 : (wk ? 12 : -14)));
       pts = [[sx, topOf(a)], [sx, lane3], [dx, lane3], [dx, topOf(b2)]]; cd = [sx, (topOf(a) + lane3) / 2];
     }
     return { pts: pts, cd: cd };
@@ -132,6 +132,11 @@
     for (i = best + 1; i < pts.length; i++) d += 'L' + pts[i][0] + ' ' + pts[i][1];
     return d;
   }
+  function supLabel(m, sup) {
+    var f = sup.props.freq; if (!f) { m.links.forEach(function (q) { if (q.from === sup.id) { var t = M.node(m, q.to); if (t && t.type === 'shipment' && t.props.freq) f = t.props.freq; } }); }
+    return f ? 'Orders: ' + f : 'Orders to supplier';
+  }
+  function firstSched(m) { for (var i = 0; i < m.links.length; i++) { var q = m.links[i], a = M.node(m, q.from), b = M.node(m, q.to); if (a && b && a.type === 'control' && b.type === 'process') return i; } return -1; }
   V.link = function (m, l, idx, o) {
     var a = M.node(m, l.from), b2 = M.node(m, l.to); if (!a || !b2) return '';
     if (l.kind === 'kbw' || l.kind === 'kbp') {
@@ -142,8 +147,8 @@
     if (k[4] === 'h') { var pad = 3; x1 += x2 > x1 ? pad : -pad; x2 += x2 > x1 ? -pad : pad; pts = [[x1, y1], [x2, y2]]; }
     else if (ctlLine && (a.type === 'customer' || a.type === 'supplier' || b2.type === 'customer' || b2.type === 'supplier')) {
       /* customer to control, control to supplier: up from the factory, then across at the control box height */
-      var fac = (a.type === 'customer' || a.type === 'supplier') ? a : b2, ctl = fac === a ? b2 : a, fx = fac.x, fy = fac.y - 28, cx = fx > ctl.x ? ctl.x + 76 : ctl.x - 76, cy = ctl.y - 10;
-      pts = fac === a ? [[fx, fy], [fx, cy], [cx, cy]] : [[cx, cy], [fx, cy], [fx, fy - 2]];
+      var fac = (a.type === 'customer' || a.type === 'supplier') ? a : b2, ctl = fac === a ? b2 : a, fx = fac.x, fy = fac.y - 26, cx = fx > ctl.x ? ctl.x + 66 : ctl.x - 66, cy = ctl.y - 10;
+      pts = fac === a ? [[fx, fy], [fx, cy], [cx, cy]] : [[cx, cy], [fx, cy], [fx, fy]];
     } else if (a.type === 'control' && b2.type === 'process') {
       /* production control to a process: down from the control box, across above the bursts, then straight into the top of the header */
       var kzn = m.nodes.filter(function (q) { return q.type === 'kaizen' && Math.abs(q.x - b2.x) < 30; })[0], tx0 = b2.x + (kzn && kzn.x < b2.x ? 46 : -49), bus = a.y + 52 + (idx % 5) * 13; pts = [[Math.max(a.x - 50, Math.min(a.x + 50, tx0)), a.y + 20], [Math.max(a.x - 50, Math.min(a.x + 50, tx0)), bus], [tx0, bus], [tx0, b2.y - 19]];
@@ -174,7 +179,14 @@
       case 'info': body = '<path d="' + d + '" fill="none" stroke="#29241F" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#vmA)"/>'; break;
       default: body = '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.6" marker-end="url(#vmA)"/>';
     }
-    return '<g data-link="' + esc(l.id) + '"' + sel + '>' + body + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
+    var lab = '';
+    if (isInfo) {
+      var ltxt = l.label || (a.type === 'customer' ? 'Customer orders' : (b2.type === 'supplier' ? supLabel(m, b2) : (a.type === 'control' && b2.type === 'level' ? 'Mix pattern' : (a.type === 'control' && idx === firstSched(m) ? 'Schedule' : ''))));
+      if (ltxt) { var bl = -1, bi = 0, ii, LL; for (ii = 0; ii < pts.length - 1; ii++) { LL = Math.hypot(pts[ii + 1][0] - pts[ii][0], pts[ii + 1][1] - pts[ii][1]); if (LL > bl) { bl = LL; bi = ii; } }
+        var lx = pts[bi][0] + (pts[bi + 1][0] - pts[bi][0]) * 0.2, ly = pts[bi][1] + (pts[bi + 1][1] - pts[bi][1]) * 0.2, lw = ltxt.length * 5.3 + 12;
+        lab = '<rect x="' + (lx - lw / 2).toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="' + lw.toFixed(1) + '" height="16" fill="' + BG + '" stroke="#29241F" stroke-width="0.9"/>' + T(lx, ly + 3.5, ltxt, { size: 9.5 }); }
+    }
+    return '<g data-link="' + esc(l.id) + '"' + sel + '>' + body + lab + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
   };
   /* Timeline: each step sits exactly under its own box or triangle */
   V.timelineBody = function (m, A, Y0, W) {
@@ -207,6 +219,10 @@
     b += '<rect x="0" y="0" width="' + W + '" height="' + V.mapH(m) + '" fill="' + BG + '"/>';
     b += T(16, 22, m.state === 'future' ? 'FUTURE STATE. Targets and estimates, not measured results.' : 'CURRENT STATE. Entered values; metrics are calculated estimates.', { anchor: 'start', size: 11.5, fill: m.state === 'future' ? col.green : col.acc, bold: 1 });
     b += T(W - 16, 22, 'Takt ' + f2(A.takt) + ' min | Demand ' + A.demand + '/day | Available ' + A.avail + ' min/day', { anchor: 'end', size: 11, fill: col.mut });
+    /* a run of processes joined by plain flow arrows is one continuous-flow cell: bracket it under the data boxes */
+    (function () { var run = []; function flush() { if (run.length > 1) { var x1 = run[0].x - 52, x2 = run[run.length - 1].x + 52, yb = run[0].y + 106; b += '<path d="M' + x1 + ' ' + (yb - 5) + 'L' + x1 + ' ' + yb + 'L' + x2 + ' ' + yb + 'L' + x2 + ' ' + (yb - 5) + '" fill="none" stroke="' + col.mut + '" stroke-width="1.2"/>' + T((x1 + x2) / 2, yb + 13, 'Continuous flow, no stock between', { size: 9.5, fill: col.mut }); } run = []; }
+      var chain = M.route(m).ids.map(function (id) { return M.node(m, id); });
+      chain.forEach(function (n, i) { if (n && n.type === 'process') { var pv = chain[i - 1], lk = pv && m.links.filter(function (q) { return q.from === pv.id && q.to === n.id; })[0]; if (run.length && pv && pv.type === 'process' && lk && lk.kind === 'material') run.push(n); else { flush(); run = [n]; } } else flush(); }); flush(); })();
     m.links.forEach(function (l, i) { b += V.link(m, l, i, o); });
     m.nodes.forEach(function (n) {
       var inner = V.sym(n, { A: A, stat: stats[n.id], bottleneck: bn, demand: A.demand, selected: o.selected === n.id });

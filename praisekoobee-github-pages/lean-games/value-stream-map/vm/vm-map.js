@@ -43,6 +43,16 @@
     function P(a, n) { return (x1 + ux * (m + a) + nx * n).toFixed(1) + " " + (y1 + uy * (m + a) + ny * n).toFixed(1); }
     return '<path d="M' + x1 + " " + y1 + "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0) + "L" + x2 + " " + y2 + '" fill="none" stroke="' + LINE + '" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#mA)"/>';
   }
+  function opath(pts, electronic) {   // information arrow with straight horizontal and vertical runs; electronic has one bolt in its longest run
+    var best = 0, bl = -1, i, L, d = "";
+    for (i = 0; i < pts.length - 1; i++) { L = Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]); if (L > bl) { bl = L; best = i; } }
+    var p = pts[best], q = pts[best + 1], ux = Math.sign(q[0] - p[0]), uy = Math.sign(q[1] - p[1]), nx = -uy, ny = ux, m = bl * 0.5, hl = 14, hw = 10;
+    function P(a, n) { return (p[0] + ux * (m + a) + nx * n).toFixed(1) + " " + (p[1] + uy * (m + a) + ny * n).toFixed(1); }
+    for (i = 0; i <= best; i++) d += (i ? "L" : "M") + pts[i][0] + " " + pts[i][1];
+    if (electronic && bl > 4 * hl) d += "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0);
+    for (i = best + 1; i < pts.length; i++) d += "L" + pts[i][0] + " " + pts[i][1];
+    return '<path d="' + d + '" fill="none" stroke="' + LINE + '" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#mA)"/>';
+  }
   function arrow(x1, y1, x2, y2, extra) { return ln(x1, y1, x2, y2, LINE, 1.5, 'marker-end="url(#mA)" ' + (extra || "")); }
   function dashed(d, hot) { return '<path d="' + d + '" fill="none" stroke="' + (hot ? HIL : LINE) + '" stroke-width="1.5" marker-end="url(#mA)"/>'; }
   function vbar(x, y1, y2, head) {   // vertical striped shipment arrow, optional arrowhead at the top
@@ -68,13 +78,14 @@
   function pullArrow(x1, x2, y, hot) {   // the circular pull arrow from Learning to See, between the supermarket and the process that withdraws, with a short stub each side
     var cx = (x1 + x2) / 2, r = 10.5, a0 = -35 * Math.PI / 180, a1 = a0 - 290 * Math.PI / 180, c = hot ? HIL : LINE;
     var sx = cx + r * Math.cos(a0), sy = y + r * Math.sin(a0), ex = cx + r * Math.cos(a1), ey = y + r * Math.sin(a1), tx = Math.sin(a1), ty = -Math.cos(a1), nx = -ty, ny = tx;
-    var out = x2 - x1 > 3 * r + 6;
+    var out = false;
     return '<g data-sym="pull">' + (out ? ln(x1, y, cx - r, y, c, 1.7) + ln(cx + r, y, x2, y, c, 1.7, 'marker-end="url(#mA)"') : "")
       + '<path d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + "A" + r + " " + r + " 0 1 0 " + ex.toFixed(1) + " " + ey.toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="2.2"/>'
       + '<polygon points="' + (ex + tx * 5.5).toFixed(1) + "," + (ey + ty * 5.5).toFixed(1) + " " + (ex + nx * 4.5).toFixed(1) + "," + (ey + ny * 4.5).toFixed(1) + " " + (ex - nx * 4.5).toFixed(1) + "," + (ey - ny * 4.5).toFixed(1) + '" fill="' + c + '"/></g>';
   }
-  function fifo(x, y, max) {
-    return '<g>' + ln(x - 42, y - 12, x + 42, y - 12, LINE, 2.4) + ln(x - 42, y + 12, x + 42, y + 12, LINE, 2.4) + ln(x - 34, y, x + 34, y, LINE, 1.5, 'marker-end="url(#mA)"') + t(x, y - 18, "FIFO", { size: 10, bold: 1 }) + t(x, y + 32, "max " + fmt(max), { size: 10.5, bold: 1 }) + "</g>";
+  function fifo(x1, x2, y, max) {   // the lane fills the whole gap between the two processes; the arrow inside shows the order
+    var x = (x1 + x2) / 2, h = (x2 - x1) / 2 - 4;
+    return '<g>' + ln(x - h, y - 12, x + h, y - 12, LINE, 2.4) + ln(x - h, y + 12, x + h, y + 12, LINE, 2.4) + ln(x - h + 10, y, x + h - 6, y, LINE, 1.5, 'marker-end="url(#mA)"') + t(x, y - 18, "FIFO", { size: 10, bold: 1 }) + t(x, y + 32, "max " + fmt(max), { size: 10.5, bold: 1 }) + "</g>";
   }
   function card(x, y, kind) {   // kanban card: withdrawal is hatched, production is plain
     return '<g><path d="M' + (x - 11) + " " + (y - 9) + "L" + (x + 5) + " " + (y - 9) + "L" + (x + 11) + " " + (y - 3) + "L" + (x + 11) + " " + (y + 9) + "L" + (x - 11) + " " + (y + 9) + 'Z" fill="' + (kind === "w" ? "url(#hatchl)" : "#fff") + '" stroke="' + LINE + '" stroke-width="1.5"/>' + r(x - 5, y - 6, 10, 12, "#fff", "none", 0) + t(x, y + 4.5, kind === "w" ? "W" : "P", { size: 10, bold: 1 }) + "</g>";
@@ -133,21 +144,20 @@
       b += info(cL, 54, sRight, 54, el("sf"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 54, s.lblSf || "Forecast, monthly");
       b += info(cL, 80, sRight, 80, el("ord"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 80, supOrd);
       var org = [ctrlX, 92], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
-      targets.forEach(function (i) {
-        var tx = PX[i] - 48, ty = ptop;
-        if (pace != null && fut && s.level) {   // the load levelling box sits on the line to the pacemaker
-          var bx = tx - 100, by = ty - 76;
-          b += info(org[0], org[1], bx - 32, by - 2, esch, 0.55) + info(bx + 32, by + 6, tx, ty, esch, 0.5);
-          b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx, by - 18, "Load levelling", { size: 9.5 }) + "</g>";
-        } else if (pace != null) {   // one schedule to the pacemaker: bend the line above the previous process, so a kaizen burst there stays clear
-          var wx = tx - 100, wy = ty - 76;
-          b += ln(org[0], org[1], wx, wy, LINE, 1.5) + info(wx, wy, tx, ty, esch, 0.5);
-        } else b += info(org[0], org[1], tx, ty, esch, 0.7);
-      });
-      if (pace == null) b += info(org[0], org[1], SH, ptop, !mn.ship, 0.78);   // daily ship schedule; with a pacemaker, shipping pulls from the finished-goods supermarket instead
-      if (pace == null) b += lbox(705, 150, s.lblSch || "Weekly schedule", { fill: INK });
-      else b += lbox(Math.round(org[0] + 0.3 * (PX[pace] - 148 - org[0])) + 50, Math.round(org[1] + 0.3 * (ptop - 76 - org[1])) + 8, s.lblSch || "Schedule to pacemaker");
-      if (pace == null) b += lbox(Math.round(org[0] + 0.62 * (SH - org[0])) + 20, Math.round(org[1] + 0.62 * (ptop - org[1])) - 4, s.lblShip || "Daily ship schedule");
+      if (pace != null && fut && s.level) {   // schedule to the load levelling box above the pacemaker, then straight down into it
+        var tx = PX[pace] - 48, by = 150, bx = tx;
+        b += opath([[org[0], org[1]], [org[0], 120], [bx, 120], [bx, by - 12]], esch) + lbox(Math.round((org[0] + bx) / 2), 120, s.lblSch || "Schedule to pacemaker");
+        b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx - 38, by + 4, "Load levelling", { size: 9.5, anchor: "end" }) + "</g>";
+        b += ln(bx, by + 12, bx, ptop - 1, LINE, 1.5, 'marker-end="url(#mA)"');
+      } else if (pace != null) {   // one schedule to the pacemaker
+        var tx2 = PX[pace] - 48;
+        b += opath([[org[0], org[1]], [org[0], 120], [tx2, 120], [tx2, ptop - 1]], esch) + lbox(Math.round((org[0] + tx2) / 2), 120, s.lblSch || "Schedule to pacemaker");
+      } else {   // weekly schedule to every process: each line has its own run, the farthest ones highest so no line crosses another
+        var L2 = targets.filter(function (i) { return PX[i] - 48 < org[0]; }).map(function (i) { return { tx: PX[i] - 48, el: esch }; }).sort(function (a, b3) { return a.tx - b3.tx; });
+        var R2 = targets.filter(function (i) { return PX[i] - 48 >= org[0]; }).map(function (i) { return { tx: PX[i] - 48, el: esch }; }); R2.push({ tx: SH - 30, el: !mn.ship, ship: true }); R2.sort(function (a, b3) { return b3.tx - a.tx; });
+        [L2, R2].forEach(function (grp, gi) { grp.forEach(function (e, rank) { var yb = 112 + rank * 13, sx = org[0] + (gi ? 1 : -1) * (6 + rank * 8); b += opath([[sx, org[1]], [sx, yb], [e.tx, yb], [e.tx, ptop - 1]], e.el); if (e.ship) b += lbox(Math.round((sx + e.tx) / 2) + 40, yb, s.lblShip || "Daily ship schedule"); }); });
+        b += lbox(Math.round((org[0] + L2[L2.length - 1].tx) / 2), 112 + (L2.length - 1) * 13, s.lblSch || "Weekly schedule", { fill: INK });
+      }
     }
 
     // material line: stock between the boxes. Triangle with push arrows through it, FIFO lane, or supermarket with pull arrow and kanban loops.
@@ -163,13 +173,16 @@
             kan = true;
             var ce = k === 5 ? SH - 56 : PX[k] - 56, xv = ce - 16, yW = PY - 62, yP = PY - 86, ty8 = ptop + 8;
             b += dashed("M" + ce + " " + ty8 + "L" + xv + " " + ty8 + "L" + xv + " " + yW + "L" + (sxk + 10) + " " + yW + "L" + (sxk + 10) + " " + (y0 - 25), hot) + card(xv, (ty8 + yW) / 2, "w");
-            if (k > 0) { var pe = PX[k - 1] + 56, xp = pe + 13; b += dashed("M" + (sxk - 14) + " " + (y0 - 25) + "L" + (sxk - 14) + " " + yP + "L" + xp + " " + yP + "L" + xp + " " + ty8 + "L" + pe + " " + ty8, hot) + card(xp, (yP + ty8) / 2, "p"); }
-            else b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " 168L" + (ctrlX - 86) + " 96") + card(sxk - 10, 205, "p");
+            if (k > 0) {
+              var j = k - 1; while (j > 0 && j !== pace && links[j].type === "fifo") j--;   // the signal goes to the first process of the chain that feeds this supermarket
+              var pe = PX[j] + 56, xp = pe + (j === k - 1 ? 13 : 10), ly = j === k - 1 ? yP : 132;
+              b += dashed("M" + (sxk - 14) + " " + (y0 - 25) + "L" + (sxk - 14) + " " + ly + "L" + xp + " " + ly + "L" + xp + " " + ty8 + "L" + pe + " " + ty8, hot) + card(j === k - 1 ? xp : sxk - 14, j === k - 1 ? (ly + ty8) / 2 : (ly + y0 - 25) / 2, "p");
+            } else b += dashed("M" + (sxk - 14) + " " + (y0 - 25) + "L" + (sxk - 14) + " 162L300 162L300 104L" + (ctrlX - 60) + " 104L" + (ctrlX - 60) + " 93") + card(232, 162, "p");
           }
         }
       } else if (l.type === "fifo") {
-        if (arrowsOn) b += ln(xl, y0, sxk - 44, y0, LINE, 1.7, 'marker-end="url(#mA)"') + ln(sxk + 44, y0, xr, y0, LINE, 1.7, 'marker-end="url(#mA)"');
-        if (showQty) b += fifo(sxk, y0, l.max);
+        if (showQty) b += fifo(xl, xr, y0, l.max);
+        else if (arrowsOn) b += ln(xl, y0, xr, y0, LINE, 1.7, 'marker-end="url(#mA)"');
       } else {
         if (arrowsOn) { if (k === 5 && !has("cust")) b += pushArrow(xl, xr, y0); else { b += pushArrow(xl, sxk - 26, y0); b += pushArrow(sxk + 26, xr, y0); } }
         if (showQty) b += tri(sxk, y0 - 2, q, q / D, hot);
@@ -181,7 +194,7 @@
       var p = s.procs[i], x = PX[i], short = A.caps[i] < D, bn = !!(o.showCap) && short;
       if (has("proc", i)) {
         b += '<g data-sym="proc' + i + '">' + r(x - 56, ptop, 112, 56, PANEL, hl === "proc" + i ? HIL : (bn ? RED : LINE), 0, hl === "proc" + i ? 3 : (bn ? 2.6 : 1.8)) + t(x, ptop + 20, p.name, { size: p.name.length > 14 ? 9.4 : 11.5, bold: 1 }) + person(x - 38, ptop + 46) + t(x - 28, ptop + 49, "x" + p.ops, { size: 10, anchor: "start" }) + "</g>";
-        if (pace === i && has("info")) b += '<path d="M' + (x + 40) + " " + (ptop + 32) + "L" + (x + 40) + " " + (ptop + 50) + "L" + (x + 54) + " " + (ptop + 45) + "L" + (x + 40) + " " + (ptop + 40) + '" fill="#222" stroke="' + LINE + '" stroke-width="1.3"/>' + t(x + 36, ptop + 49, "Pacemaker", { size: 8.5, anchor: "end", bold: 1 });
+        if (pace === i && has("info")) b += '<path d="M' + (x + 38) + " " + (ptop + 50) + "L" + (x + 38) + " " + (ptop + 30) + "L" + (x + 52) + " " + (ptop + 36) + "L" + (x + 38) + " " + (ptop + 42) + '" fill="#222" stroke="' + LINE + '" stroke-width="1.3"/>';
       }
       if (has("data", i)) {
         var v = (V && V.data && V.data[i]) || null, rows = [["C/T", v ? v.ct : p.ct, " s"], ["C/O", v ? v.co : p.co, " s"], ["Uptime", v ? v.up : Math.round(p.up * 100), " %"], ["Operators", v ? v.ops : p.ops, ""], ["Lot", v ? v.batch : p.batch, " pcs"]];
@@ -205,7 +218,7 @@
     var bottom = dbot + 60;
     if (has("time")) {
       var ty = dbot + 34, d = A.stockDays, pcs = s.procs, tx0 = 80, b2 = "", base = ty + 28;
-      b += ln(tx0, base, VBW - 226, base, "#B5B5B5", 1);
+      b += ln(tx0, base, VBW - 212, base, "#B5B5B5", 1);
       var seq = [["w", d[0], SX[0]], ["p", pcs[0].ct, PX[0]], ["w", d[1], SX[1]], ["p", pcs[1].ct, PX[1]], ["w", d[2], SX[2]], ["p", pcs[2].ct, PX[2]], ["w", d[3], SX[3]], ["p", pcs[3].ct, PX[3]], ["w", d[4], SX[4]], ["p", pcs[4].ct, PX[4]], ["w", d[5], SX[5]]];
       var path = "M" + tx0 + " " + base;
       seq.forEach(function (e) {
@@ -213,7 +226,7 @@
         if (e[0] === "w") { path += "L" + x1 + " " + base + "L" + x1 + " " + ty + "L" + x2 + " " + ty + "L" + x2 + " " + base; b2 += t(xc, ty - 7, f1(e[1]) + " d", { size: 11, bold: 1 }); }
         else { path += "L" + x1 + " " + base + "L" + x1 + " " + (base + 14) + "L" + x2 + " " + (base + 14) + "L" + x2 + " " + base; b2 += t(xc, base + 30, e[1] + " s", { size: 11, bold: 1 }); }
       });
-      path += "L" + (VBW - 226) + " " + base;
+      path += "L" + (VBW - 212) + " " + base;
       b += '<path d="' + path + '" fill="none" stroke="' + LINE + '" stroke-width="1.7"/>' + b2;
       var bw = 208, bx = VBW - bw - 4, bt = base - 52, rowY = function (j) { return bt + 22 + j * 20; };
       function row(j, lab, val, col) { return t(bx + 10, rowY(j), lab, { size: 10, anchor: "start", fill: MUTE }) + t(bx + bw - 10, rowY(j), val, { size: 11.5, anchor: "end", bold: 1, fill: col || INK }); }
@@ -221,7 +234,12 @@
       bottom = Math.max(base + 52, bt + 130);
     }
     // key for the pull signals, only when the map has any
-    if (kan && arrowsOn) { b += '<g>' + pullArrow(30, 70, bottom + 14) + t(76, bottom + 18, "Pull", { size: 10, anchor: "start" }) + card(140, bottom + 14, "w") + t(156, bottom + 18, "Withdrawal kanban", { size: 10, anchor: "start" }) + card(296, bottom + 14, "p") + t(312, bottom + 18, "Production kanban", { size: 10, anchor: "start" }) + "</g>"; bottom += 28; }
+    if ((kan && arrowsOn) || (pace != null && fut)) {
+      var kx = 30, kk = "<g>";
+      if (kan && arrowsOn) kk += pullArrow(30, 70, bottom + 14) + t(76, bottom + 18, "Pull", { size: 10, anchor: "start" }) + card(140, bottom + 14, "w") + t(156, bottom + 18, "Withdrawal kanban", { size: 10, anchor: "start" }) + card(296, bottom + 14, "p") + t(312, bottom + 18, "Production kanban", { size: 10, anchor: "start" });
+      if (pace != null && fut) kk += '<path d="M456 ' + (bottom + 22) + "L456 " + (bottom + 6) + "L468 " + (bottom + 11) + "L456 " + (bottom + 16) + '" fill="#222" stroke="' + LINE + '" stroke-width="1.3"/>' + t(474, bottom + 18, "Pacemaker", { size: 10, anchor: "start" });
+      b += kk + "</g>"; bottom += 28;
+    }
     bottom += 10;
     MAP.H = bottom - 30;
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 ' + VBW + " " + (bottom - 30) + '" role="img" aria-label="' + esc((fut ? "Future" : "Current") + " state value stream map. Lead time " + f1(A.ltDays) + " days, process time " + A.ptSec + " seconds, takt time " + f1(A.takt) + " seconds.") + '">' + r(0, 0, W, bottom + 30, BG) + DEFS + b + "</svg>";

@@ -5,11 +5,11 @@
   var defs = {};
   /* A: steel pipe */
   defs.A = { title: 'Steel pipe manufacturing', unit: 'joints', cust: 'Pipe distributor', avail: 840,
-    cur: { name: 'Steel pipe (current state)', demand: 300, avail: 840, variants: 2, unit: 'joints', flow: ['form', 'weld', 'size'], sched: ['prep', 'form', 'insp', 'fin', 'ship'], custInfo: 'einfo', supInfo: 'info', control: 'Production planning', steps: [
+    cur: { name: 'Steel pipe (current state)', demand: 300, avail: 840, variants: 2, unit: 'joints', flow: ['form', 'weld', 'size'], sched: ['prep', 'form', 'insp', 'fin', 'ship'], schedLabel: 'Weekly schedule', custInfo: 'einfo', supInfo: 'info', control: 'Production planning', steps: [
       ['S', 'sup', 'Coil mill', ''], ['SH', 'shin', 0, '3 trucks a week'], P('rec', 'Coil receiving', 1.0, 0, 98, 2, 1, 0, 0), ['I', 'i1', 700], P('prep', 'Coil preparation', 1.8, 20, 92, 2, 120, 0, 0), ['I', 'i2', 180],
       P('form', 'Forming', 2.0, 90, 85, 1, 120, 0, 100), P('weld', 'Welding', 2.0, 0, 90, 1, 120, 0, 100), P('size', 'Sizing', 2.0, 30, 92, 1, 120, 0, 100), P('cut', 'Cutting', 2.0, 0, 93, 1, 120, 0, 100),
       ['I', 'i3', 420], P('insp', 'Inspection and test', 3.2, 0, 95, 2, 1, 3, 0), ['I', 'i4', 310], P('fin', 'Finishing', 3.6, 15, 92, 2, 60, 0, 100), ['I', 'i5', 260], P('ship', 'Shipping', 0.6, 0, 99, 2, 1, 0, 0), ['C', 'cust', 'Pipe distributor', 300]] },
-    fut: { name: 'Steel pipe (future state, target)', demand: 300, avail: 840, variants: 2, unit: 'joints', pull: true, flow: ['form', 'weld', 'size'], sched: ['ship'], custInfo: 'einfo', supInfo: 'einfo', control: 'Production planning',
+    fut: { name: 'Steel pipe (future state, target)', demand: 300, avail: 840, variants: 2, unit: 'joints', pull: true, flow: ['form', 'weld', 'size'], sched: ['ship'], schedLabel: 'Daily ship schedule', custInfo: 'einfo', supInfo: 'einfo', control: 'Production planning',
       bursts: [['form', 'Forming changeover 90 to 40 min'], ['weld', 'Reduce weld defects'], ['size', 'Sizing changeover 30 to 15 min']], pk: { sm1: 'sup' }, level: 'form', levelFrom: 'sm2', steps: [
       ['S', 'sup', 'Coil mill', ''], ['SH', 'shin', 0, 'daily call-off'], P('rec', 'Coil receiving', 1.0, 0, 98, 2, 1, 0, 0), ['SM', 'sm1', 350, 420], P('prep', 'Coil preparation', 1.8, 10, 94, 2, 240, 0, 0), ['SM', 'sm3', 60, 120],
       Object.assign(P('form', 'Forming', 2.0, 40, 93, 1, 240, 0, 100)), P('weld', 'Welding', 2.0, 0, 94, 1, 240, 0, 100), P('size', 'Sizing', 2.0, 15, 95, 1, 240, 0, 100), P('cut', 'Cutting', 2.0, 0, 96, 1, 240, 0, 100),
@@ -62,7 +62,7 @@
   D.defs = defs;
   D.get = function (key, state) {
     var k = key + ':' + (state || 'current'); if (!cache[k]) {
-      var d = defs[key], o = JSON.parse(JSON.stringify((state === 'future' ? d.fut : d.cur))); var m = M.build({ name: o.name, state: state === 'future' ? 'future' : 'current', avail: o.avail, variants: o.variants, unit: o.unit, steps: o.steps, flow: o.flow, pull: o.pull, sched: o.sched, custInfo: o.custInfo, supInfo: o.supInfo, control: o.control, bursts: o.bursts, kanban: o.kanban, pace: o.pace, pk: o.pk, level: o.level, levelFrom: o.levelFrom });
+      var d = defs[key], o = JSON.parse(JSON.stringify((state === 'future' ? d.fut : d.cur))); var m = M.build({ name: o.name, state: state === 'future' ? 'future' : 'current', avail: o.avail, variants: o.variants, unit: o.unit, steps: o.steps, flow: o.flow, pull: o.pull, sched: o.sched, custInfo: o.custInfo, supInfo: o.supInfo, control: o.control, bursts: o.bursts, kanban: o.kanban, pace: o.pace, schedLabel: o.schedLabel, pk: o.pk, level: o.level, levelFrom: o.levelFrom });
       if (o.pace) m.nodes.forEach(function (n) { if (n.id === o.pace) n.props.pace = true; });
       m.key = key; cache[k] = m; }
     return M.clone(cache[k]);

@@ -37,7 +37,7 @@
   /* ---- Map construction ---- */
   M.NODE_TYPES = ['supplier', 'process', 'inventory', 'supermarket', 'fifo', 'control', 'shipment', 'customer', 'kanban', 'kaizen', 'level'];
   M.LINK_KINDS = ['material', 'push', 'pull', 'info', 'einfo', 'kbw', 'kbp'];
-  M.SIZE = { process: [104, 36], inventory: [44, 40], supermarket: [60, 44], fifo: [86, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52], level: [64, 24] };
+  M.SIZE = { process: [104, 36], inventory: [44, 40], supermarket: [60, 44], fifo: [78, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52], level: [64, 24] };
   var seq = 0;
   M.uid = function (p) { seq++; return p + '_' + seq + '_' + Math.floor(Math.random() * 1e4); };
   M.clone = function (m) { return JSON.parse(JSON.stringify(m)); };
@@ -71,8 +71,11 @@
       if (t === 'SH') { d.trans = s[2]; d.freq = s[3] || ''; d.name = 'Shipment'; }
       if (t === 'C') { d.name = s[2]; d.demand = s[3]; }
       n.props = d; nodes.push(n); id2n[n.id] = n;
-      var w = M.SIZE[n.type][0]; n.x = prev ? prev.x + M.SIZE[prev.type][0] / 2 + 48 + w / 2 : 40 + w / 2;
-      if (prev) { var kind = (o.kinds && o.kinds[prev.id + '>' + n.id]) || (o.flow && o.flow.indexOf(prev.id) >= 0 ? 'material' : o.flowAll ? 'material' : o.pull ? (prev.type === 'supermarket' ? 'pull' : 'material') : 'push'); links.push({ id: 'L' + links.length, from: prev.id, to: n.id, kind: kind }); }
+      var w = M.SIZE[n.type][0], kind = null, gap = 48;
+      if (prev) { kind = (o.kinds && o.kinds[prev.id + '>' + n.id]) || (o.flow && o.flow.indexOf(prev.id) >= 0 ? 'material' : o.flowAll ? 'material' : o.pull ? (prev.type === 'supermarket' ? 'pull' : 'material') : 'push');
+        if (prev.type === 'process' && n.type === 'process' && kind === 'material') gap = 22; else if (prev.type === 'fifo' || n.type === 'fifo') gap = 32; }
+      n.x = prev ? prev.x + M.SIZE[prev.type][0] / 2 + gap + w / 2 : 40 + w / 2;
+      if (prev) links.push({ id: 'L' + links.length, from: prev.id, to: n.id, kind: kind });
       x = n.x + w / 2; prev = n;
     });
     var ctl = { id: 'ctl', type: 'control', x: Math.max(300, x / 2), y: 66, props: { name: o.control || 'Production control' } };
@@ -80,8 +83,8 @@
     var cust = nodes.filter(function (n) { return n.type === 'customer'; })[0], sup = nodes.filter(function (n) { return n.type === 'supplier'; })[0];
     if (cust) links.push({ id: 'Lc', from: cust.id, to: 'ctl', kind: o.custInfo || 'einfo' });
     if (sup) links.push({ id: 'Ls', from: 'ctl', to: sup.id, kind: o.supInfo || 'einfo' });
-    (o.sched || []).forEach(function (pid, i) { links.push({ id: 'Lp' + i, from: 'ctl', to: pid, kind: o.schedKind || 'info' }); });
-    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x + ((o.level === b[0] || o.pace === b[0]) ? -12 : 10), y: 246, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
+    (o.sched || []).forEach(function (pid, i) { links.push({ id: 'Lp' + i, from: 'ctl', to: pid, kind: o.schedKind || 'info', label: i === 0 && o.schedLabel ? o.schedLabel : undefined }); });
+    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x + ((o.level === b[0] || o.pace === b[0]) ? -8 : 6), y: 246, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
     /* Pull loops, drawn as lines with the card on them. Every supermarket gets a withdrawal loop (from the process that takes from it) and a production loop (back to the process that refills it, or to o.pk[id]).
        The production kanban for o.levelFrom goes through a load levelling box above the pacemaker. */
     if (o.pull) {
@@ -101,7 +104,7 @@
         var pt = id2n[o.level];
         nodes.push({ id: 'lv', type: 'level', x: pt.x + 46, y: 185, props: { name: 'Load levelling' } });
         links.push({ id: 'Llv', from: 'lv', to: o.level, kind: 'kbp', nocard: true });
-        links.push({ id: 'Lcl', from: 'ctl', to: 'lv', kind: 'info' });
+        links.push({ id: 'Lcl', from: 'ctl', to: 'lv', kind: 'info', label: 'Mix pattern' });
       }
     } else (o.kanban || []).forEach(function (k, i) { var t = id2n[k[0]], tg = id2n[k[2]]; if (t) { nodes.push({ id: 'kb' + i, type: 'kanban', x: t.x + 70, y: 236, props: { name: 'Kanban', kind: k[1] } }); if (tg) links.push({ id: 'Lk' + i, from: 'kb' + i, to: k[2], kind: 'info' }); } });
     (o.extra || []).forEach(function (n) { nodes.push(n); });
