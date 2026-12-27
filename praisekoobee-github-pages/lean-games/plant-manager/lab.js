@@ -1,5 +1,6 @@
 import {playYear} from './fiscal.js'
 import {hasCampaign} from './campaign.js'
+import {installSceneFullscreen} from './scene-fullscreen.js'
 import {capturePlan,planReview,utilities,liveUtilities,utilityColumns} from './utilities.js'
 import {inbox,current as request,decide} from './orders.js'
 import {annual,exportYear} from './annual.js'
@@ -32,6 +33,7 @@ let site=0,other={s:newMill(1),plan:defaults(),alerts:[]},profile={level:0,award
 const plants=()=>site?[other.s,s]:[s,other.s]
 try{const save=JSON.parse(localStorage.getItem(key));if(save){site=save.site||0;other=save.other||other;profile=save.profile||profile;live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
 const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
+installSceneFullscreen($('floor'))
 let outside
 const transmit=radio()
 function focus(id){
