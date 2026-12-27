@@ -137,66 +137,66 @@ _SID=[0]
 def _cover(x,y,w,h,kind,lines,ed):
     s=w/168.0; F='font-family="IBM Plex Sans,Arial,sans-serif"'; S='font-family="Cormorant Garamond,Georgia,serif"'
     g='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#000" opacity=".30" filter="url(#sh)"/>'%(x+3*s,y+5*s,w,h)
-    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F3EEE6"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#0F0E0D"/>'%(x+1.8*s,y+1.8*s,w,h,x,y,w,h)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F3EEE6"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#gd)" stroke="#7A6544" stroke-width=".6"/>'%(x+1.8*s,y+1.8*s,w,h,x,y,w,h)
     lx=x+.13*w
-    g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#CDB894" stroke-width=".7"/>'%(lx,y+.17*h,lx+.07*w,y+.17*h)
-    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" letter-spacing="%.1f" fill="#8D816C">PRAISE KOOBEE &#183; TEMPLATE</text>'%(lx,y+.215*h,F,3.4*s,.9*s)
-    for i,l in enumerate(lines): g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#F3EDE4">%s</text>'%(lx,y+.30*h+i*19.5*s,S,18.5*s,l)
+    g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#1A140C" stroke-width=".7"/>'%(lx,y+.17*h,lx+.07*w,y+.17*h)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" letter-spacing="%.1f" fill="#4A3A22">PRAISE KOOBEE &#183; TEMPLATE</text>'%(lx,y+.215*h,F,3.4*s,.9*s)
+    for i,l in enumerate(lines): g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#14100A">%s</text>'%(lx,y+.30*h+i*19.5*s,S,18.5*s,l)
     ty=y+.30*h+len(lines)*19.5*s
-    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" font-style="italic" fill="#A8977A">%s</text>'%(lx,ty-3*s+8*s,S,7.4*s,ed)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" font-style="italic" fill="#3B2E1B">%s</text>'%(lx,ty-3*s+8*s,S,7.4*s,ed)
     by=ty+17*s
-    for i,wd in enumerate((.74,.70,.52)): g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#34302B"/>'%(lx,by+i*5.2*s,wd*w*.9,1.1*s)
-    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#38332D" stroke-width=".7"/>'%(lx,by+22*s,.74*w,6.5*s)
+    for i,wd in enumerate((.74,.70,.52)): g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#6B5838"/>'%(lx,by+i*5.2*s,wd*w*.9,1.1*s)
+    g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="none" stroke="#6B5838" stroke-width=".7"/>'%(lx,by+22*s,.74*w,6.5*s)
     dx=x+.52*w; dy=y+.90*h
     if kind=='stairs':
         pts='M%.1f %.1f'%(dx,dy)
         for i in range(5): pts+=' L%.1f %.1f L%.1f %.1f'%(dx+i*.085*w,dy-i*5.2*s,dx+(i+1)*.085*w,dy-i*5.2*s)
-        g+='<path d="%s" fill="none" stroke="#8D816C" stroke-width=".8"/><circle cx="%.1f" cy="%.1f" r="1.5" fill="#CDB894"/>'%(pts,dx+5*.085*w,dy-4*5.2*s)
+        g+='<path d="%s" fill="none" stroke="#4A3A22" stroke-width=".8"/><circle cx="%.1f" cy="%.1f" r="1.5" fill="#1A140C"/>'%(pts,dx+5*.085*w,dy-4*5.2*s)
     elif kind=='grid':
         gx=dx; gy=dy-24*s; cw=.1*w; ch_=8*s
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".8">'
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx,gy+i*ch_,gx+3*cw,gy+i*ch_)
         for i in range(4): g+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(gx+i*cw,gy,gx+i*cw,gy+3*ch_)
-        g+='</g><g stroke="#CDB894" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
+        g+='</g><g stroke="#1A140C" stroke-width="1"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(gx+cw*.3,gy+ch_*.5,gx+cw*.7,gy+ch_*.5,gx+cw*.5,gy+ch_*.2,gx+cw*.5,gy+ch_*.8,gx+cw*1.3,gy+ch_*1.5,gx+cw*1.7,gy+ch_*1.5)
     elif kind=='cc':
         cx=dx; cy=dy-12*s; cw=.30*w
         pts=[(0,0),(.1,-7),(.2,3),(.3,-2),(.4,6),(.5,-4),(.6,2),(.7,-3),(.8,9),(.9,12),(1,8)]
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".7"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke-dasharray="2 2"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(cx,cy-11*s,cx+cw,cy-11*s,cx,cy,cx+cw,cy,cx,cy+11*s,cx+cw,cy+11*s)
-        g+='<polyline fill="none" stroke="#CDB894" stroke-width=".9" points="%s"/>'%' '.join('%.1f,%.1f'%(cx+a*cw,cy-b*s*.8) for a,b in pts)
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".7"><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke-dasharray="2 2"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/></g>'%(cx,cy-11*s,cx+cw,cy-11*s,cx,cy,cx+cw,cy,cx,cy+11*s,cx+cw,cy+11*s)
+        g+='<polyline fill="none" stroke="#1A140C" stroke-width=".9" points="%s"/>'%' '.join('%.1f,%.1f'%(cx+a*cw,cy-b*s*.8) for a,b in pts)
     elif kind=='bars':
         bx=dx; by_=dy-4*s; bw_=.045*w
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+''.join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'%(bx+i*(bw_+3*s),by_-hh*s,bw_,hh*s) for i,hh in enumerate((6,11,17,24)))+'</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(bx+3*(bw_+3*s)+bw_/2,by_-26*s)
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".8">'+''.join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/>'%(bx+i*(bw_+3*s),by_-hh*s,bw_,hh*s) for i,hh in enumerate((6,11,17,24)))+'</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#1A140C"/>'%(bx+3*(bw_+3*s)+bw_/2,by_-26*s)
     elif kind=='fish':
         fx=dx; fy=dy-13*s; fw=.30*w
         ln='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".8">'+ln%(fx,fy,fx+fw,fy)
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".8">'+ln%(fx,fy,fx+fw,fy)
         for fr in (.25,.58):
             g+=ln%(fx+fw*fr,fy-10*s,fx+fw*(fr+.17),fy)+ln%(fx+fw*fr,fy+10*s,fx+fw*(fr+.17),fy)
-        g+='</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(fx+fw,fy)
+        g+='</g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#1A140C"/>'%(fx+fw,fy)
     elif kind=='quad':
         qx=dx; qy=dy-22*s; qs=9*s
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#CDB894"/>'%(qx,qy,qs,qs,qx+qs+2*s,qy,qs,qs,qx,qy+qs+2*s,qs,qs,qx+qs+2*s,qy+qs+2*s,qs,qs,qx+qs*.5,qy+qs*.5)
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g><circle cx="%.1f" cy="%.1f" r="1.4" fill="#1A140C"/>'%(qx,qy,qs,qs,qx+qs+2*s,qy,qs,qs,qx,qy+qs+2*s,qs,qs,qx+qs+2*s,qy+qs+2*s,qs,qs,qx+qs*.5,qy+qs*.5)
     else:
         bw=.17*w; bh=22*s
-        g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
-    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#9A8F7D">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
+        g+='<g fill="none" stroke="#4A3A22" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
+    g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#3B2E1B">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
     return g
 _SN=[0]
 def _scene(label,covers):
     _SN[0]+=1; n=_SN[0]
-    s=('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+    s=('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2=".18"><stop offset="0" stop-color="#8A7350"/><stop offset=".28" stop-color="#D9C6A0"/><stop offset=".46" stop-color="#F4E9CF"/><stop offset=".64" stop-color="#B49A72"/><stop offset="1" stop-color="#8A7350"/></linearGradient><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
             '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
-    for k in ('bg','fl','sh'): s=s.replace('id="%s"'%k,'id="%s%d"'%(k,n)).replace('url(#%s)'%k,'url(#%s%d)'%(k,n))
+    for k in ('bg','fl','sh','gd'): s=s.replace('id="%s"'%k,'id="%s%d"'%(k,n)).replace('url(#%s)'%k,'url(#%s%d)'%(k,n))
     return s
 L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
 def scene_single(k):
-    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
-    if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
-    if k=='C': return _scene('Cover of the Control Chart Template, a dark sheet with a control chart line drawing',_cover(145,26,162,228,'cc',['Control Chart','Template'],'Excel workbook'))
-    if k=='M': return _scene('Cover of the FMEA Template, a dark sheet with four rising bars',_cover(145,26,162,228,'bars',['FMEA','Template'],'Excel workbook'))
-    if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
-    if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
-    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
+    if k=='P': return _scene('Cover of the Pugh Matrix, a gold sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
+    if k=='5': return _scene('Cover of the 5S Audit Checklist, a gold sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
+    if k=='C': return _scene('Cover of the Control Chart Template, a gold sheet with a control chart line drawing',_cover(145,26,162,228,'cc',['Control Chart','Template'],'Excel workbook'))
+    if k=='M': return _scene('Cover of the FMEA Template, a gold sheet with four rising bars',_cover(145,26,162,228,'bars',['FMEA','Template'],'Excel workbook'))
+    if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a gold sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
+    if k=='W': return _scene('Cover of the SWOT Analysis, a gold sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
+    return _scene('Cover of the A3 Problem-Solving Report, a gold sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
 SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Root Cause Analysis Workbook, the Pugh Matrix and the SWOT Analysis standing together',_cover(6,138,84,118,'stairs',L5,'Excel workbook')+_cover(72,118,96,136,'sheet',L3,'Word document')+_cover(146,96,108,152,'fish',['Root Cause','Analysis'],'Excel workbook')+_cover(232,72,120,169,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(316,46,132,186,'quad',['SWOT','Analysis'],'Excel workbook'))
 
 G='/library/glossary/#/term/'
