@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {shiftLighting} from '../plant-manager/shift-lighting.js';
+import {stationTask} from '../plant-manager/visual-task.js';
 
 const controlKeys={uncoiler:'tension',forming:'speed',welder:'power',squeeze:'force',annealer:'temp',cooling:'flow',saw:'length',lathe:'rpm',coating:'pressure'};
 const units={speed:'m/min',tension:'kN',length:'m',power:'kW',force:'kN',temp:'°C',flow:'L/min',rpm:'rpm',pressure:'bar'};
@@ -651,6 +652,36 @@ export function makeMill(scene,renderer,small,options={}) {
    const fill=new T.PointLight(0xd0eaff,48,20,1.8);fill.position.set(-5,7,2.8);scene.add(fill);const workLamp=new T.PointLight(0xffebc7,40,18,1.9);workLamp.position.set(14,6.7,-2.8);scene.add(workLamp);fill.userData.baseIntensity=48;workLamp.userData.baseIntensity=40;workLights.push(fill,workLamp);
    for(let x=-26;x<=30;x+=7){cyl(x,5.07,-8.98,.19,2.8,'x',0x7a919a,metal);cyl(x+1.4,5.07,-8.98,.22,.12,'x',slate,metal);beam(x,4.91,-9.0,x,3.75,-9.0,.05,blue,paint);}
    for(let x=-23;x<33;x+=8){cyl(x,3.8,-9.12,.06,2.8,'x',0x327bbb,paint);box(x,4.12,-9.12,.08,.65,.11,navy);}
+   // Cable trays, safety isolation cabinets, extraction duct drops and
+   // pipe hangers are fixed building details. Nothing inside alters production.
+   for(let x=-25;x<34;x+=4){
+     box(x,4.95,-6.53,3.82,.10,.46,slate,metal);box(x,4.98,-6.28,3.82,.24,.06,grey,metal);box(x,4.98,-6.78,3.82,.24,.06,grey,metal);
+     for(let j=0;j<7;j++)box(x-1.7+j*.56,4.94,-6.53,.047,.07,.44,navy,metal);
+     for(const z of [-6.4,-6.64])cyl(x,5.06,z,.035,3.82,'x',z<-6.5?blue:rubber,paint)
+   }
+   for(const x of [-12,-2,8,18,26]){
+     // Wall-side emergency fixtures and cabinets: decorative locations only.
+     box(x,1.37,-10.37,.78,.92,.27,0xb74430);box(x,1.41,-10.21,.62,.64,.10,0x713a2e);label(x,1.42,-10.145,.57,.38,'ALARM / PPE','#f6e5d6','#703320',.67);
+     box(x+.58,1.24,-10.30,.26,.58,.23,red);cyl(x+.58,1.56,-10.30,.105,.08,'y',navy);beam(x+.68,1.50,-10.24,x+.76,1.12,-10.19,.025,rubber);
+   }
+   // Recessed line-side supply cabinet and spare-roll trays along rear service zone.
+   for(const x of [-4,4,11,18,24]){
+     box(x,.60,-4.2,1.24,1.2,.70,blue);box(x,1.22,-4.2,1.34,.105,.78,steel,metal);for(let i=0;i<3;i++){box(x,.23+i*.27,-3.83,1.1,.225,.035,0x425b68);box(x,.24+i*.27,-3.80,.25,.036,.035,chrome,metal)}
+     for(const dx of [-.48,.48])for(const dz of [-.28,.28])cyl(x+dx,.115,-4.2+dz,.10,.10,'z',rubber,mat)
+     for(const dx of [-.43,.43]){cyl(x+dx,1.38,-4.2,.14,.22,'z',steel,metal);cyl(x+dx,1.38,-4.063,.085,.021,'z',navy,mat)}
+   }
+   // Guarded machine access and a marked visitor walkway. Keep the visitor
+   // corridor (z 4.85..5.6) free and all detail on the equipment side.
+   for(const x of [-10.2,1.8,10.0,21.3]){
+     for(const dx of [-.65,.65]){cyl(x+dx,.51,3.98,.075,1.02,'y',yellow);box(x+dx,.08,3.98,.22,.09,.22,navy);box(x+dx,1.02,3.98,.18,.09,.18,orange)}
+     box(x,.94,3.98,1.30,.08,.08,gold);box(x,.45,3.98,1.30,.06,.06,gold);
+     label(x,.021,4.22,1.30,.36,'STAND CLEAR','#f4bf20','#20292b',.7,[-pi/2,0,0]);
+   }
+   // Quality sample station on the equipment side, not on the visitor lane.
+   box(22.1,.93,3.2,1.55,.10,.61,steel,metal);for(const dx of [-.62,.62])for(const dz of [-.22,.22])box(22.1+dx,.43,3.2+dz,.08,.86,.08,blue);
+   box(22.1,.81,3.2,1.25,.08,.54,slate);for(let j=0;j<4;j++)cyl(21.69+j*.27,1.08,3.2,.112,.23,'z',steel,metal)
+   label(22.1,.71,3.51,1.25,.28,'SAMPLE TRAY','#173847','#f7f8ed',.7);
+   renderer.domElement.dataset.indoorDetails='service-trays,utility-cabinets,tool-carts,stand-clear,qa-tray';
    // Distinct marked storage and service zones, away from the modeled moving line.
    const rack=(x,z,color)=>{for(const dx of [-1.25,1.25])for(const dz of [-.4,.4])box(x+dx,1.5,z+dz,.088,3,.088,navy);for(let y=.4;y<=2.5;y+=.7){box(x,y,z,2.65,.08,.94,color);box(x,y-.08,z+.42,2.65,.11,.085,blue);for(let i=0;i<3;i++){box(x-.8+i*.8,y+.23,z,.60,.39,.7,0x9e8a6d,mat);box(x-.8+i*.8,y+.23,z+.36,.24,.16,.015,cream,lit)}}}
    rack(-23,-5.35,slate);rack(-18,-5.35,slate);rack(27,-6.05,0x78868b);
@@ -746,7 +777,7 @@ export function makeMill(scene,renderer,small,options={}) {
    truck.position.set(lift.x,0,lift.z)
    liftLamp.material.color.setHex(lift.flash?0xffed78:0xf17500)
    for(const spoke of spokes)spoke.rotation.z=-lift.x/(.325*truck.scale.x)
-   let index=0,headIndex=0,plateIndex=0
+   let index=0,headIndex=0,plateIndex=0;const taskStates=new Set()
    stationTeam(t,state,(a,b,r,color,shape)=>{
      walkAxis.fromArray(b).sub(piece.position.fromArray(a));const length=walkAxis.length()
      piece.position.addScaledVector(walkAxis,.5)
@@ -758,7 +789,8 @@ export function makeMill(scene,renderer,small,options={}) {
      const mesh=shape==='round'&&crewRound?crewRound:shape==='plate'&&crewPlates?crewPlates:crew
      const i=mesh===crewRound?headIndex++:mesh===crewPlates?plateIndex++:index++
      if(i<mesh.instanceMatrix.count){mesh.setMatrixAt(i,piece.matrix);mesh.setColorAt(i,walkTone.set(color))}
-   })
+   },null,task=>taskStates.add(task))
+   if(enhanced)renderer.domElement.dataset.crewTasks=JSON.stringify([...taskStates])
    crew.count=Math.min(index,crew.instanceMatrix.count);crew.instanceMatrix.needsUpdate=true;crew.instanceColor.needsUpdate=true
    if(crewRound){crewRound.count=Math.min(headIndex,crewRound.instanceMatrix.count);crewPlates.count=Math.min(plateIndex,crewPlates.instanceMatrix.count);for(const mesh of [crewRound,crewPlates]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true}}
    const v=state.values||{},run=state.running&&!state.unsafe,shock=run&&state.reject;
@@ -831,7 +863,7 @@ export function makeMill(scene,renderer,small,options={}) {
 }
 
 // One arrival per shift. Each role has a separate reach, review and rest pose.
-export function stationTeam(t,state,draw,visit){
+export function stationTeam(t,state,draw,visit,recordTask){
  const {stations={},station,change}=state
  const elapsed=change?(performance.now()-change.start)*(state.rate||1)/1000:99
  const ramp=v=>Math.max(0,Math.min(1,v))
@@ -854,7 +886,7 @@ export function stationTeam(t,state,draw,visit){
    if(!state.enhancedCrew&&!person&&!active&&station!=='plant'&&station!=='overview')continue
    if(!active&&['saw','lab','bench'].includes(id))continue
    const angle=x*.41
-   const checking=state.crewChecks&&!direction
+   const checking=state.crewChecks&&!direction&&(!state.enhancedCrew||!state.unsafe)
    const cycle=(t+Math.abs(angle))%7
    const tap=checking?ramp((cycle-.6)*2)*ramp((2.5-cycle)*2):0
    const adjust=change?.station===id?reach:tap
@@ -865,6 +897,7 @@ export function stationTeam(t,state,draw,visit){
      const dx=direction?0:[-.44,-1.18,.87][role]-left
      const dz=direction?0:[.73,1.04,.92][role]+Math.min(.92,left)
      if(visit){visit(x+dx,z+dz);continue}
+     const task=state.enhancedCrew?stationTask(id,state,person,direction,left):null;if(task)recordTask?.(task)
      const gesture=checking?ramp((cycle-2.4)*1.6)*ramp((4.9-cycle)*1.6):0
      const review=checking?ramp((cycle-4.5)*2)*ramp((6.9-cycle)*2):0
      const pivot=role===1?.28*gesture:role===2?-.24*review:-.18*gesture
@@ -902,7 +935,9 @@ export function stationTeam(t,state,draw,visit){
        if(!state.enhancedCrew)draw(pt(.119*s,1.51,head),pt(.119*s,1.565,head),.052,boot)
        const shoulder=pt(.205*s,1.32,shift)
        let elbow=pt(.235*s,1.09,.127+shift),hand=pt(s*.14,1.18+.05*wave,.374)
-       if(person&&!stride){elbow=pt(s*.24,1.08,.18);hand=pt(s*.14,1.21+.04*wave,.37)}
+       if(state.enhancedCrew&&(task==='hold'||task==='stand-clear'||task==='ready')){elbow=pt(.225*s,1.07,.025);hand=pt(.23*s,.90,.07);if(task==='stand-clear'&&person&&s===1)hand=pt(.12,1.20,.24)}
+       else if(state.enhancedCrew&&['sample-record','receiving-check','dispatch-check','briefing'].includes(task)){elbow=pt(.23*s,1.07,.14);hand=pt(.14*s,1.13+.035*wave,.31)}
+       else if(person&&!stride){elbow=pt(s*.24,1.08,.18);hand=pt(s*.14,1.21+.04*wave,.37)}
        else if(direction||left){elbow=pt(.224*s,1.08,-s*.13*walk);hand=pt(.215*s,.85,.1-s*.22*walk)}
        else if(!role&&s===1){
          const touch=tap?t:elapsed
@@ -918,7 +953,13 @@ export function stationTeam(t,state,draw,visit){
        draw(shoulder,elbow,.073,navy);draw(elbow,hand,.061,'#395168')
        draw(hand,[hand[0],hand[1]+.031,hand[2]],.047,state.enhancedCrew?'#647272':'#212a32',state.enhancedCrew?'round':undefined)
      }
-     if(person&&!stride||!direction&&!left){
+     if(state.enhancedCrew){
+       if(['sample-record','receiving-check','dispatch-check','briefing'].includes(task)){
+         // Handheld terminal with dark rim and three small data rows.
+         for(let j=0;j<5;j++)draw(pt(-.14,1.06+.036*j,.32),pt(.14,1.06+.036*j,.32),.025,j===0||j===4?boot:'#8ad0e2','plate');
+       }
+       if(task==='hmi-check')draw(pt(-.17,1.17,shift+.16),pt(-.17,1.29,shift+.16),.027,boot,'plate');
+     }else if(person&&!stride||!direction&&!left){
        for(let j=0;j<5;j++)draw(pt(-.155,1.09+.036*j,.346+.019*j),pt(.096,1.09+.036*j,.346+.019*j),.029,j===0||j===4?boot:'#8ad0e2')
      }
    }

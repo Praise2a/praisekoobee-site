@@ -13,7 +13,7 @@ const rng=key=>{let seed=2166136261;for(const ch of key)seed=Math.imul(seed^ch.c
 export const verificationFee=180
 function measure(batch,row,index,verify=false){
  const random=rng(batch.id+':'+index+':'+(verify?'sorted-prime':'process')),values={},violations=[]
- const wear=row.endWear||[0,0,0],risk=Math.min(1,(row.defect||0)/.085)
+ const line=batch.line&&batch.line!=='A'?row.parallel?.lines?.find(l=>l.id===batch.line):null,wear=line?.wearClose||row.endWear||[0,0,0],risk=Math.min(1,(line?.defect??row.defect??0)/.085)
  for(let j=0;j<3;j++){
   const metric=characteristics[j], [target,tol]=specs(batch.sku)[j]
   const spread=verify?.24:.23+risk*.52,drift=verify?0:j===0?(wear[0]/100-.25)*.67:j===1?-(wear[0]/100-.25)*.7:Math.min(.82,risk*.84)
@@ -57,7 +57,7 @@ export function qualityProjection(g,row,after){
  }
  for(const b of trace.record.batches){
   const test=canInspect?measure(b,row,g.index):{values:null,violations:[]},status=!canInspect?'Awaiting verification':test.violations.length?'Quarantined':'Process sample passed'
-  const data={batch:b.id,order:b.order,sku:b.sku,prime:b.prime,coils:b.inputs.map(i=>i.coil),index:g.index,inspector:inspector(row),status,...test}
+  const data={batch:b.id,order:b.order,sku:b.sku,...(b.line?{line:b.line}:{}),prime:b.prime,coils:b.inputs.map(i=>i.coil),index:g.index,inspector:inspector(row),status,...test}
   samples.push(data)
   if(status!=='Process sample passed'&&b.prime>1e-7)remaining.push({batch:b.id,order:b.order,sku:b.sku,prime:b.prime,index:g.index,reason:status==='Quarantined'?test.violations.join(', '):'Inspection unavailable',coils:b.inputs.map(i=>i.coil)})
  }

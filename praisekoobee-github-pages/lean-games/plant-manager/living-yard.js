@@ -39,16 +39,23 @@ export function activitySchedule(g,r){
  process(r.pm,'maintenance','Planned maintenance',`${(r.pm||0).toFixed(2)} h · scheduled assets`+(r.parts?' · specific service packs issued':''))
  process(r.repair,'repair',`${machines[r.station]||'Equipment'} breakdown`,`${(r.repair||0).toFixed(2)} h corrective repair`+(r.parts?.emergencyHours?' · '+r.parts.emergencyHours.toFixed(2)+' h emergency parts delay':''))
  process(r.eventHours,'disruption',r.condition||'Industrial disruption',`${(r.eventHours||0).toFixed(2)} h hold`)
- for(const lot of r.lots||[]){
+ for(const lot of r.parallel?.primary?.lots||r.lots||[]){
   const order=g.mill.orders.find(o=>o.id===lot.id),name=pipe[order?.sku]?.name||'Pipe'
   process(lot.setup,'changeover',`Changeover · order #${lot.id}`,name)
   process(lot.hours,'rolling',`Rolling · order #${lot.id}`,`${name} · ${lot.good.toFixed(1)} prime t forecast`)
+ }
+ for(const line of r.parallel?.lines||[]){
+  if(!line.active)continue
+  let start=line.pm+line.repair+line.eventHours
+  if(line.pm)add(0,line.pm,'maintenance','Line '+line.id+' planned service','Parallel asset work')
+  if(line.repair)add(line.pm,line.pm+line.repair,'repair','Line '+line.id+' corrective repair','Parallel line fault')
+  for(const lot of line.lots){start+=lot.setup;add(physical(start),physical(start+lot.hours),'rolling','Line '+line.id+' · order #'+lot.id,lot.good.toFixed(1)+' prime t forecast');start+=lot.hours}
  }
  if(r.hse?.holds.length)add(0,Math.min(duration,1),'hse','Managed safety restriction',r.hse.holds.map(x=>x.id+' · '+x.scope).join(', '))
  if(r.hse?.actions.length)add(0,.5,'hse','Safety corrective action team',r.hse.actions.map(x=>x.id+' · '+x.owner).join(', '))
  if(safety)add(hold,hold+safety,'safety','Safety exercise / controlled hold','Line stopped in the model; simulation clearance recorded separately')
  if(r.run>0&&r.workforce?.qualityAvailable!==false){const first=items.find(x=>x.kind==='rolling');if(first)add(first.start+Math.min(.15,(first.end-first.start)/3),Math.min(first.end,first.start+.5),'inspection','Quality sampling',`${(100*(r.defect||0)).toFixed(2)}% projected rejects`)}
- if(r.shipped>0)add(Math.max(0,duration-.75),duration,'dispatch','Load and dispatch finished orders',`${r.shipped.toFixed(1)} t · ${r.slots} available carrier slots`)
+ if(r.outbound){for(const m of r.outbound.movements)add(m.from,m.to,'dispatch','Scheduled customer convoy · '+m.dock,m.id+' · order #'+m.order+' · '+m.trailers+' trailer units')}else if(r.shipped>0)add(Math.max(0,duration-.75),duration,'dispatch','Load and dispatch finished orders',`${r.shipped.toFixed(1)} t · ${r.slots} available carrier slots`)
  add(Math.max(0,duration-.25),duration,'handover','Prepare next shift handover','Record completed work and remaining actions')
  return items.sort((a,b)=>a.start-b.start||a.kind.localeCompare(b.kind))
 }
@@ -57,7 +64,7 @@ export function livingState(g,r,visual,paused){
  const inWindow=kind=>items.find(e=>e.kind===kind&&between(t,e.start,e.end))
  const receiving=inWindow('receiving'),dispatch=inWindow('dispatch'),staging=inWindow('staging'),production=inWindow('rolling'),inspection=inWindow('inspection')
  const maintenance=inWindow('maintenance')||inWindow('repair'),safety=inWindow('safety'),handover=inWindow('handover')
- const receiveP=receiving?fraction(t,receiving.start,receiving.end):0,dispatchP=dispatch?fraction(t,dispatch.start,dispatch.end):0
+ const receiveP=receiving?fraction(t,receiving.start,receiving.end):0,dispatchP=dispatch?(r?.outbound?clamp(((t-dispatch.start)%.5)/.5):fraction(t,dispatch.start,dispatch.end)):0
  const inbound=gatePose('receiving',receiveP)
  const outbound=gatePose('dispatch',dispatchP)
  const craneP=receiving?clamp((receiveP-.40)/.27):0

@@ -1,7 +1,10 @@
+import {allocateLineStrip,runParallel} from './parallel-lines.js'
+import {allocateOutbound} from './truck-scheduling.js'
 import {evaluatePermissives} from './interlocks.js'
 import {runFinishing,completeFinishing} from './finishing.js'
 import {finalizeAuxiliary} from './auxiliary-scada.js'
 import {stageFlow} from './production-flow.js'
+import {metallurgyEffect} from './metallurgy.js'
 import {utilityPlan,meters} from './utilities.js'
 import {scenario,drills} from './safety.js'
 import {componentOpening,componentFor,weakest,componentService,ageComponents,refreshAggregate} from './components.js'
@@ -119,6 +122,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(plan.flow)row.flow=stageFlow(plan.flow,row)
  let strip=row.flow?.active?row.flow.availableT:Math.min(row.slitLimit,usableSupply)
  if(strip>usableSupply+1e-5)throw Error('Prepared material exceeds available raw stock')
+ const fullStrip=strip,lineAllocation=allocateLineStrip(t,strip,plan.parallel);strip=lineAllocation.primary
  row.openYard=inventory(t)
  row.contracts=(t.contracts||[]).filter(c=>c.day===d)
  for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
@@ -128,7 +132,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
  row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold||weather?.closed?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))-(aux?.slotReduction||0)-(weather?.slotReduction||0)-(disruption?.slotReduction||0))
- row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900+(row.physical?.freight||0)
+ row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+(plan.outbound?0:Math.max(0,(plan.slots??1)-1)*900)+(row.physical?.freight||0)
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
   t.installed.push(plan.project)
@@ -183,7 +187,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(row.disruption)row.disruption.appliedDelay=Math.max(0,Math.min(disruption.delay,row.eventHours-Math.min(eventBase+(aux?.delay||0),eventLimit)))
  let available=Math.max(0,row.hours-row.pm-row.repair-row.safety-row.eventHours)
  const checks=!!plan.quality&&workforce?.qualityAvailable!==false
- const defect=Math.max(.005,.012+(disruption?.rejectAdd||0)+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(checks?.012:0)-(t.installed.includes(1)?.014:0))
+ const metal=metallurgyEffect(plan.metallurgy,row)
+ if(metal)row.metallurgy=metal
+ const defect=Math.max(.005,.012+(metal?.rejectAdd||0)+(disruption?.rejectAdd||0)+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(checks?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  if(plan.scadaHold){row.scadaHold=true;row.events.push('Manager-directed production hold')}
  if(!rollingHold)for(const order of queue(t)){
@@ -203,6 +209,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
    row.events.push('#'+order.id+(plan.finishing?' rolling completed':' bundled'))
   }
  }
+ const parallel=runParallel(t,row,plan,lineAllocation,fullStrip-row.gross,{pipe,queue,held:rollingHold,checks,event,incident,pace});if(parallel)row.parallel=parallel
  row.stock=t.stock=Math.max(0,supply-row.gross)
  row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':interlocks?.rollingHold?'Latched rolling interlock':strip<1e-7&&queue(t).length>0&&available>0?(row.flow?.active?'Prepared strip buffer depleted':usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
@@ -211,7 +218,10 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
  const qaBlocked=new Set(plan.qaBlockedOrders||[])
  if(qaBlocked.size||plan.qaGlobalHold){row.qaBlockedOrders=[...qaBlocked];row.qaGlobalHold=!!plan.qaGlobalHold;row.events.push(plan.qaGlobalHold?'Quality genealogy exception · all dispatch held':'Lot quality quarantine · ' +qaBlocked.size+' order(s) held')}
- for(const order of ready.filter(o=>!qaBlocked.has(o.id)&&(!row.finishing||row.finishing.ready.includes(o.id))).slice(0,row.slots)){
+ const dispatchEligible=ready.filter(o=>!qaBlocked.has(o.id)&&(!row.finishing||row.finishing.ready.includes(o.id)))
+ if(plan.outbound){row.outbound=allocateOutbound(plan.outbound,row,dispatchEligible,t.orders);row.freight+=row.outbound.fee;for(const o of row.outbound.outcomes)row.events.push(o.id+' · '+o.status+' · '+o.reason)}
+ const dispatchOrders=row.outbound?row.outbound.selected.map(id=>dispatchEligible.find(o=>o.id===id)):dispatchEligible.slice(0,row.slots)
+ for(const order of dispatchOrders){
   order.ship=d;row.sales+=order.qty*(order.price??pipe[order.sku].price)
   row.shipped+=order.qty
   row.events.push('#'+order.id+' dispatched')
@@ -222,9 +232,11 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.receipts=t.receivable||0
  row.receivable=t.receivable=row.sales
  Object.assign(row,meters(u,row.hours,row.run))
+ if(parallel)for(const k of ['energy','waterCost','kWh','water','airVolume'])row[k]+=parallel[k]
  if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
- row.labor=9000+plan.extra*850+(workforce?.premium||0)+(workforce?.training?.fee||0)
- row.checks=(checks?850:0)+(plan.qaVerificationCost||0)+(interlocks?.fee||0)
+ row.labor=9000+plan.extra*850+(workforce?.premium||0)+(workforce?.training?.fee||0)+(parallel?.labor||0)
+ if(metal&&row.gross>0&&metal.knownT>0){metal.fee=metal.plannedFee;if(metal.fee)row.events.push('Modeled process assurance · '+metal.recipe+' · '+metal.fee+' USD')}
+ row.checks=(checks?850:0)+(plan.qaVerificationCost||0)+(interlocks?.fee||0)+(parallel?.checks||0)+(metal?.fee||0)
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
  if(hse)row.safetyManagementHours=hse.lineHold?Math.max(0,available):0
@@ -242,6 +254,10 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(event===6)row.eventCost+=68*row.gross
  if(row.finishing)row.finishingCost=row.finishing.cost
  row.cost=(row.finishingCost||0)+row.eventCost+row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
+ if(parallel){
+  const p=parallel.primary
+  Object.assign(p,{labor:row.labor-parallel.labor,maintenance:row.maintenance-parallel.lines.reduce((n,l)=>n+l.maintenance,0),checks:row.checks-parallel.checks,energy:row.energy-parallel.energy,waterCost:row.waterCost-parallel.waterCost,kWh:row.kWh-parallel.kWh,water:row.water-parallel.water,airVolume:row.airVolume-parallel.airVolume})
+ }
  row.net=row.receipts-row.cost
  row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
  if(!forecast){

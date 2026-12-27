@@ -4,13 +4,14 @@
 import {pipe,queue,inventory} from './engine.js'
 import {stamp} from './campaign.js'
 import {names} from './career.js'
+import {metallurgyAllowsTransfer} from './metallurgy.js'
 const EPS=1e-6,TOL=1e-5,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),near=(a,b)=>Math.abs(a-b)<TOL
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),n=(v,d=1)=>Number.isFinite(v)?Number(v.toFixed(d)).toLocaleString('en-US'):'—',mass=v=>n(v,2)+' t',cash=v=>Number(v||0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
 const active=g=>g.flow?.enabled&&g.trace?.version===1&&!g.trace.invalid
 const capacityOptions=[100,150,200,250,300,400]
 export const stagedT=g=>sum(g.flow?.staged||[],x=>x.qty)
 export function configureFlow(g,plant,enabled,capacity,autoStage){
- if(g.elapsed||g.index>=g.limit||!capacityOptions.includes(capacity)||(!enabled&&stagedT(g)>EPS)||capacity+EPS<stagedT(g))return false
+ if(g.elapsed||g.index>=g.limit||!capacityOptions.includes(capacity)||!enabled&&g.studies?.metallurgy?.enabled||(!enabled&&stagedT(g)>EPS)||capacity+EPS<stagedT(g))return false
  g.flow={version:1,plant,started:g.flow?.started??g.index,enabled,capacity,autoStage:!!autoStage,staged:(g.flow?.staged||[]).map(x=>({...x}))}
  return true
 }
@@ -22,7 +23,7 @@ export function flowPlan(g,physical,hse,workforce){
  const excluded=new Set([...(physical?.departures||[]),...(physical?.reservations||[])].filter(x=>x.kind==='coil').map(x=>x.material.id))
  const opening=f.staged.map(x=>({...x})),opened=new Set(opening.map(x=>x.id))
  for(const x of opening){const coil=g.trace.raw.find(c=>c.id===x.id);if(!coil||excluded.has(x.id)||!near(coil.remaining,x.qty))throw Error('Line-side strip identity / quantity does not reconcile to raw steel')}
- const heatHeld=g.trace.raw.filter(c=>!opened.has(c.id)&&!excluded.has(c.id)&&g.studies?.heatManaged&&!c.opening&&!g.studies.heats.some(h=>h.heat===c.heat&&h.status==='Released'))
+ const heatHeld=g.trace.raw.filter(c=>!opened.has(c.id)&&!excluded.has(c.id)&&g.studies?.heatManaged&&!c.opening&&(!g.studies.heats.some(h=>h.heat===c.heat&&h.status==='Released')||!metallurgyAllowsTransfer(g,c)))
  const heldIds=new Set(heatHeld.map(x=>x.id))
  const warehouse=g.trace.raw.filter(c=>!opened.has(c.id)&&!excluded.has(c.id)&&!heldIds.has(c.id)).map(c=>({id:c.id,heat:c.heat,qty:c.remaining,receipt:c.receipt}))
  const reason=!f.autoStage?'New staging paused · drain existing prepared strip':hse?.siteHold||hse?.logisticsHold||hse?.lineHold?'Managed safety restriction':workforce&&(!workforce.coverage.slitting||!workforce.coverage.logistics||!workforce.coverage.safety||!workforce.coverage.supervisor)?'Slitting, logistics or safety coverage unavailable':''
@@ -57,7 +58,7 @@ export function flowDemand(g,r){
   return {sku,label:p.name,open:sum(o,v=>v.left),released:sum(q,v=>v.left),orders:o.length,rate:p.rate,revenue:sum(o,v=>v.left*(v.price??p.price))}
  })
  const recent=(g.history||[]).slice(-30).filter(x=>x.gross>EPS),gross=sum(recent,x=>x.gross),good=sum(recent,x=>x.good),yieldRate=gross>EPS?Math.max(.01,Math.min(1,good/gross)):r&&Number.isFinite(r.defect)?Math.max(.01,1-r.defect):.96
- const grossNeed=sum(groups,x=>x.open)/yieldRate,grossReleased=sum(groups,x=>x.released)/yieldRate,stock=g.mill.stock,onOrder=sum((g.erp?.orders||[]).filter(p=>['Open','Delayed','Partial'].includes(p.status)),p=>p.qty-p.received),transitIn=sum((g.logistics?.inbound||[]).filter(x=>x.kind==='coil'),x=>x.qty),reserved=sum((g.logistics?.outbound||[]).filter(x=>x.kind==='coil'),x=>x.qty),heldT=g.studies?.heatManaged?sum((g.trace?.raw||[]).filter(x=>!x.opening&&!g.studies.heats.some(h=>h.heat===x.heat&&h.status==='Released')&&!(g.logistics?.outbound||[]).some(s=>s.kind==='coil'&&s.material.id===x.id)),x=>x.remaining):0,available=Math.max(0,stock-reserved-heldT),shortage=Math.max(0,grossNeed-available-onOrder-transitIn),nextOrder=shortage>EPS?Math.min(360,Math.max(120,Math.ceil(shortage/120)*120)):0
+ const grossNeed=sum(groups,x=>x.open)/yieldRate,grossReleased=sum(groups,x=>x.released)/yieldRate,stock=g.mill.stock,onOrder=sum((g.erp?.orders||[]).filter(p=>['Open','Delayed','Partial'].includes(p.status)),p=>p.qty-p.received),transitIn=sum((g.logistics?.inbound||[]).filter(x=>x.kind==='coil'),x=>x.qty),reserved=sum((g.logistics?.outbound||[]).filter(x=>x.kind==='coil'),x=>x.qty),heldT=g.studies?.heatManaged?sum((g.trace?.raw||[]).filter(x=>!x.opening&&(!g.studies.heats.some(h=>h.heat===x.heat&&h.status==='Released')||!metallurgyAllowsTransfer(g,x))&&!(g.logistics?.outbound||[]).some(s=>s.kind==='coil'&&s.material.id===x.id)),x=>x.remaining):0,available=Math.max(0,stock-reserved-heldT),shortage=Math.max(0,grossNeed-available-onOrder-transitIn),nextOrder=shortage>EPS?Math.min(360,Math.max(120,Math.ceil(shortage/120)*120)):0
  return {groups,yieldRate,samples:recent.length,grossNeed,grossReleased,stock,available,onOrder,transitIn,reserved,heldT,shortage,nextOrder,released:released.length,open:orders.length}
 }
 const card=(label,val,sub)=>'<article><small>'+esc(label)+'</small><b>'+esc(val)+'</b><span>'+esc(sub)+'</span></article>'

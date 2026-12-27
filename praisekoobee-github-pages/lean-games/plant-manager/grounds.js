@@ -6,6 +6,7 @@ import {yardAudio} from './yard-audio.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
 import {shiftLighting,lightingLabel} from './shift-lighting.js'
 import {createWalkController} from './walk-controller.js'
+import {yardTask,yardTaskPose} from './visual-task.js'
 
 export function grounds(host,onDepartment,options={}){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,2,.1,200)
@@ -120,6 +121,53 @@ export function grounds(host,onDepartment,options={}){
  hall(13,1,8,6,4,'QUALITY',0x286197,6)
  hall(22,1,7,6,6,'OFFICES',ink,9)
  hall(-17.8,16.3,4.8,3.5,3.7,'GATE',ink,8)
+ // Flush wall service details and structural weather protection are batched
+ // by geometry/material. This adds physical detail without one draw per rib.
+ const detailBatches=new Map(),detailPart=new T.Object3D()
+ function detail(x,y,z,w,h,d,color,cyl=false,rotation=null){
+  const geo=cyl?round:cube,key=geo.id+'-'+color
+  if(!detailBatches.has(key))detailBatches.set(key,{geo,color,matrices:[]})
+  detailPart.position.set(x,y,z);detailPart.scale.set(w,h,d);detailPart.rotation.set(...(rotation||[0,0,0]));detailPart.updateMatrix();detailBatches.get(key).matrices.push(detailPart.matrix.clone())
+ }
+ for(const g of halls){
+  // Exterior downpipes and elbows near the wall, flashing and wall ventilation.
+  const x=g.position.x,z=g.position.z,w=g.children[0].scale.x,d=g.children[0].scale.z,h=g.children[0].scale.y
+  for(const side of [-1,1]){
+   const q=x+side*(w/2-.36),front=z+d/2+.38
+   detail(q,h*.52,front,.10,h*.92,.10,0x52636d,true)
+   detail(q,.15,front+.10,.10,.25,.10,0x52636d,true,[Math.PI/2,0,0])
+   for(const y of [1.2,2.6,h-.7])if(y<h)detail(q,y,front-.015,.15,.08,.15,0x93a1a4)
+  }
+  if(w>=8){
+   for(const side of [-1,1]){
+    const q=x+side*(w/2-1.3),front=z+d/2+.12
+    detail(q,2.3,front,.90,.62,.12,0x344d57);for(let i=0;i<5;i++)detail(q,2.07+i*.105,front+.09,.81,.035,.055,0x8a9fa7)
+   }
+   detail(x,h+.4,z-d*.28,w*.47,.15,.13,0x596d79)
+  }
+ }
+ // Receiving and shipment inspection stands are outside the carrier/crane
+ // envelope and do not obstruct the marked walkway or vehicle lanes.
+ for(const [x,z] of [[-22.2,4.0],[14.7,4.25]]){
+  detail(x,.74,z,1.15,.10,.47,0x51636d);for(const dx of [-.47,.47])for(const dz of [-.16,.16])detail(x+dx,.39,z+dz,.07,.68,.07,0x334854)
+  detail(x,.84,z,.89,.10,.34,0x9daca9);detail(x-.27,.95,z,.28,.12,.24,0x263944)
+  for(const dx of [-.73,.73]){detail(x+dx,.54,z-.3,.13,1.08,.13,gold,true);detail(x+dx,.12,z-.3,.17,.07,.17,ink)}
+ }
+ // A recessed shipping checker booth with glazing and a marked standing pad.
+ const dispatchOffice=group(26.5,0,4.6);block(dispatchOffice,0,1.15,0,1.8,2.3,1.75,0xb4c0c5);block(dispatchOffice,0,2.36,0,2.12,.16,2.02,ink);block(dispatchOffice,0,1.50,-.89,1.46,.85,.06,ink);block(dispatchOffice,0,1.50,-.94,1.31,.70,.04,ink).material=windowMaterial;block(dispatchOffice,0,.87,.90,.76,1.72,.08,ink);block(dispatchOffice,-.21,.95,.95,.08,.045,.04,gold)
+ detail(26.5,.04,5.85,2.5,.035,.11,gold)
+ // Raised utility pipe manifold with valves and rail supports, kept entirely
+ // in the utility service strip behind the clear road lane.
+ for(const x of [16.1,18.8,21.8,24.4]){detail(x,1.23,-8.4,.13,2.45,.13,ink);detail(x,2.4,-8.4,.50,.11,.44,ink)}
+ for(const z of [-8.65,-8.14]){
+  detail(20.25,2.55,z,.13,8.6,.13,0x567b90,true,[0,0,Math.PI/2])
+  for(const x of [17.1,20.0,23.1]){detail(x,2.55,z,.19,.12,.19,0x8196a0,true,[0,0,Math.PI/2]);detail(x,2.77,z,.07,.36,.07,0x344854,true);detail(x,2.99,z,.29,.055,.29,0xd75a2a,true)}
+ }
+ // Coil saddles and steel rack supports show how stock is restrained.
+ for(let i=0;i<8;i++){const x=-24+i*.95;detail(x,.075,-6.5,.86,.13,.95,0x455761);for(const side of [-1,1])detail(x+side*.29,.18,-6.5,.17,.24,.85,0x84684c,false,[0,0,side*.45])}
+ for(let i=0;i<7;i++){const z=14+i*.65;detail(15,.10,z,11.5,.18,.10,0x626f74)}
+ for(const {geo,color,matrices} of detailBatches.values()){const m=new T.InstancedMesh(geo,new T.MeshStandardMaterial({color,roughness:.7}),matrices.length);matrices.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=hardware;m.receiveShadow=hardware;scene.add(m)}
+ host.dataset.facilityDetails=String([...detailBatches.values()].reduce((n,x)=>n+x.matrices.length,0))
  // Dedicated pedestrian walkway and striped crosswalks across vehicle lanes.
  for(let x=-24;x<26;x+=2)block(scene,x,.035,8.5,1.6,.02,.16,0xe9eeeb)
  for(const [a,b] of [[-23,-18],[-16,-2],[0,4],[6,13],[15,24]]){for(let x=a;x<=b;x+=1.8)block(scene,x,.47,5.9,.075,.94,.075,gold);block(scene,(a+b)/2,.9,5.9,b-a,.075,.075,gold);block(scene,(a+b)/2,.43,5.9,b-a,.065,.065,gold)}
@@ -165,8 +213,9 @@ export function grounds(host,onDepartment,options={}){
  for(const x of [-25,-16]){block(scene,x,3,1,.45,6,.45,gold);block(scene,x,3,-2,.45,6,.45,gold);block(scene,x,5.95,-.5,.4,.32,3.4,gold)}
  block(scene,-20.5,.12,1,10.4,.2,.22,ink);block(scene,-20.5,.12,-2,10.4,.2,.22,ink)
  block(scene,-20.5,6,1,10,.6,.7,gold)
+ const trolley=group(-21,5.72,1);block(trolley,0,.15,0,.86,.38,.73,ink);block(trolley,0,.4,0,.56,.18,.52,gold);for(const dx of [-.31,.31])block(trolley,dx,.09,.25,.26,.15,.26,trim,true).rotation.x=Math.PI/2
  const hook=group(-21,5.8,1)
- block(hook,0,-1.4,0,.08,2.8,.08,ink)
+ const cable=block(hook,0,-1.4,0,.04,2.8,.04,ink);block(hook,0,-2.65,0,.40,.35,.30,gold);const hookCurve=new T.Mesh(new T.TorusGeometry(.14,.043,7,16,Math.PI*1.45),new T.MeshStandardMaterial({color:ink,metalness:.48}));hookCurve.position.set(0,-2.84,0);hook.add(hookCurve)
  const craneCoil=steelCoil(hook,0,-3,0,1,.85)
  // Yard luminaires are off in full daylight; warm pools reveal the working
  // zones at night without making the entire sky or site unnaturally bright.
@@ -198,7 +247,9 @@ export function grounds(host,onDepartment,options={}){
   if(i===1){block(g,.37,.88,.115,.28,.24,.21,0xc54a28);block(g,.37,1.017,.115,.16,.055,.065,boot)}
   if(i===2){const clip=block(g,.31,1.12,.20,.22,.29,.035,0xe4e5d2);clip.rotation.x=.35;block(g,.31,1.12,.223,.15,.18,.016,0x526976)}
   if(i===4){block(g,-.16,1.30,.13,.055,.14,.045,0x182731);block(g,-.16,1.39,.13,.012,.13,.012,0x364651)}
-  return {g,legs,arms}
+  const tablet=new T.Group();tablet.position.set(0,-.5,.115);arms[0].add(tablet);block(tablet,0,0,0,.18,.23,.035,0x172e3a);block(tablet,0,0,.021,.144,.181,.01,0x71b1bd);for(let j=0;j<3;j++)block(tablet,0,-.04+j*.046,.027,.105,.011,.005,0xdbe9e7);tablet.visible=false;
+  const radio=new T.Group();radio.position.set(0,-.51,.085);arms[1].add(radio);block(radio,0,0,0,.07,.13,.045,boot);block(radio,0,.109,-.005,.014,.12,.016,boot);radio.visible=false;
+  return {g,legs,arms,tablet,radio}
  })
  function cylHat(g,color){const m=block(g,0,1.70,.005,.338,.04,.31,color,true);return m}
  const beacon=block(scene,-3,5.55,1,.45,.7,.45,gold,true)
@@ -277,16 +328,22 @@ export function grounds(host,onDepartment,options={}){
  }
  function refreshLabels(){if(!orbitMode)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;anchors.forEach((a,i)=>{const p=a.position.clone().project(cam),b=badges[i];b.hidden=p.z< -1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;b.style.left=(p.x*.5+.5)*w+'px';b.style.top=(-p.y*.5+.5)*h+'px'})}
  function view(i){
-  walk?.stop(false);lastView=i;follow=i===2;orbitMode=i===11;spin=false;spinButton.textContent='↻ Auto rotate';spinButton.setAttribute('aria-pressed','false');orbitLabels.hidden=spinButton.hidden=!orbitMode
+  const changed=i!==lastView
+  walk?.stop(false);lastView=i;host.dataset.cameraView=String(i);follow=i===2;orbitMode=i===11;spin=false;spinButton.textContent='↻ Auto rotate';spinButton.setAttribute('aria-pressed','false');orbitLabels.hidden=spinButton.hidden=!orbitMode
   scene.fog.near=orbitMode?100:48;scene.fog.far=orbitMode?215:175;
-  if(orbitMode){cam.fov=40;cam.position.set(35,56,64);controls.target.set(0,0,5);controls.update();cam.updateProjectionMatrix();refreshLabels();return}
-  const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
+  if(orbitMode){cam.fov=40;cam.position.set(35,56,64);controls.target.set(0,0,5)}
+  else{const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c)}
+  cam.updateProjectionMatrix();controls.update();refreshLabels()
+  // An explicit camera selection can occur above the canvas, where the
+  // visibility observer suppresses regular redraws. Render that selection once
+  // so returning to the canvas shows the selected viewpoint immediately.
+  if(changed&&host.clientWidth&&host.clientHeight&&!document.hidden)renderer.render(scene,cam)
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(walk?.active||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
  view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){if(viewportVisible&&!document.hidden)renderer.render(scene,cam);refreshLabels();refreshMaterialTags()}})
  let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
  const audioTimer=setInterval(()=>{if(!lastDraw||document.hidden||!audioActive||!viewportAudible||!host.clientWidth||options.audible?.()===false){muteAudio();return}const now=performance.now();if(now-lastOrbitTime>(hardware?90:440))api.draw(...lastDraw);updateAudio(now,lastDraw[2],lastDraw[4],lastDraw[6],lastDraw[7])},110)
- const api={view,setAudioActive,dispose(){walk?.dispose();clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();materialLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
+ const api={view,setAudioActive,dispose(){walk?.dispose();clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();materialLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
   lastDraw=[t,h,active,stock,shipping,fault,service,activity];traceInfo=activity?.trace||null;traceReceivingOnCrane=!!activity?.crane?.loaded;const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   renderer.getSize(viewport);if(viewport.x!==w||viewport.y!==height)renderer.setSize(w,height,false)
@@ -311,6 +368,7 @@ export function grounds(host,onDepartment,options={}){
   forkPipes.forEach(p=>p.visible=!!activity?.forkliftLoaded&&activity.forkliftPipe)
   hook.position.x=activity?.crane?activity.crane.x:activity?(activity.receiving?-20.5+3*Math.sin(t*.55):-20.5):-20.5+3*Math.sin(t*.55)
   hook.position.y=activity?.crane?4.5+activity.crane.lift*.38:5.8
+  trolley.position.x=hook.position.x;const hoistTop=5.73,hoistBottom=hook.position.y-2.60,span=Math.max(.2,hoistTop-hoistBottom);cable.scale.y=span;cable.position.y=(hoistTop+hoistBottom)*.5-hook.position.y
   craneCoil.visible=activity?.crane?activity.crane.loaded:(!activity||activity.receiving)
   if(activity?.outbound){placeVehicle(truck,{position:activity.outbound,heading:activity.outboundHeading});placeVehicle(inboundTruck,{position:activity.inbound,heading:activity.inboundHeading});truck.visible=activity.shipping&&Math.abs(truck.position.x)<50;inboundTruck.visible=activity.receiving&&Math.abs(inboundTruck.position.x)<50;bundle.forEach(p=>p.visible=activity.dispatchLoaded);inboundCoils.forEach(p=>p.visible=activity.receiving&&!activity.crane.loaded)}
   else{const p=shipping?gatePose('dispatch',.5):gatePose('dispatch',(t/35)%1);placeVehicle(truck,p);truck.visible=(!activity||shipping||activity.receiving)&&Math.abs(truck.position.x)<50;inboundTruck.visible=false;bundle.forEach(p=>p.visible=shipping)}
@@ -329,11 +387,13 @@ export function grounds(host,onDepartment,options={}){
   host.dataset.traffic=JSON.stringify([...roadCars,gateCar].map(v=>[v.position.x,v.position.z]));host.dataset.vehicleFlow=JSON.stringify([...roadCars,gateCar,...carriers].map(v=>({x:v.position.x,z:v.position.z,heading:v.rotation.y,visible:v.visible})))
   gateArm.rotation.z=gateArmAngle(gateArm.rotation.z,entrySensor);exitArm.rotation.z=gateArmAngle(exitArm.rotation.z,exitSensor);host.dataset.gates=JSON.stringify({entry:{...entrySensor,angle:gateArm.rotation.z},exit:{...exitSensor,angle:exitArm.rotation.z}})
   pipes.forEach((p,i)=>p.visible=i<Math.ceil(stock/24))
-  workers.forEach(({g,legs,arms},i)=>{
+  const taskStates=[]
+  workers.forEach(({g,legs,arms,tablet,radio},i)=>{
    const w=activity?.workers?.[i]
-   if(w){const px=g.position.x,pz=g.position.z;g.position.set(w.position[0],0,w.position[1]);if(Math.hypot(px-g.position.x,pz-g.position.z)>.001)g.rotation.y=Math.atan2(g.position.x-px,g.position.z-pz);legs.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+j*Math.PI)*.34:0);arms.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+(1-j)*Math.PI)*.27:.05);g.visible=w.present!==false}
-   else{g.visible=i<4;g.position.set([-7+5*Math.sin(t*.4),service?-4:4,12+2*Math.sin(t*.7),-17+2*Math.sin(t*.55),-23,14][i],0,i===1&&!service?-7.2:4.9);legs.forEach((l,j)=>l.rotation.x=i===1?0:Math.sin(t*6+j*Math.PI)*.34);arms.forEach((l,j)=>l.rotation.x=i===1?.05:Math.sin(t*6+(1-j)*Math.PI)*.23)}
+   if(w){const px=g.position.x,pz=g.position.z;g.position.set(w.position[0],0,w.position[1]);if(Math.hypot(px-g.position.x,pz-g.position.z)>.001)g.rotation.y=Math.atan2(g.position.x-px,g.position.z-pz);const task=yardTask(activity,i,((t*4/60)%12+12)%12),poseT=activity.paused?0:t;taskStates.push(task);legs.forEach((l,j)=>l.rotation.x=w.walking&&['walk','muster'].includes(task)?Math.sin(t*6+j*Math.PI)*.34:0);arms.forEach((l,j)=>{const pose=yardTaskPose(task,poseT,j);l.rotation.x=pose.arm;l.rotation.z=pose.spread;if(j===0)tablet.visible=pose.tablet;else radio.visible=pose.radio});g.visible=w.present!==false}
+   else{tablet.visible=radio.visible=false;g.visible=i<4;g.position.set([-7+5*Math.sin(t*.4),service?-4:4,12+2*Math.sin(t*.7),-17+2*Math.sin(t*.55),-23,14][i],0,i===1&&!service?-7.2:4.9);legs.forEach((l,j)=>l.rotation.x=i===1?0:Math.sin(t*6+j*Math.PI)*.34);arms.forEach((l,j)=>l.rotation.x=i===1?.05:Math.sin(t*6+(1-j)*Math.PI)*.23)}
   })
+  host.dataset.crewTasks=JSON.stringify(taskStates)
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)
   beacon.material.color.set(fault?(Math.floor(t*2)%2?0xff1f00:0x711608):active?0x00ff94:gold)
   const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;if(!walk?.active)controls.update();if(viewportVisible&&!document.hidden)renderer.render(scene,cam);refreshLabels();refreshMaterialTags()

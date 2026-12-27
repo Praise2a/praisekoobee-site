@@ -1,3 +1,4 @@
+import {convoyQuote} from './truck-scheduling.js'
 // Offline, user-controlled portable campaign files. No user data leaves the
 // browser; imports are previewed and never written before explicit approval.
 import {yearLimit,stamp} from './campaign.js'
@@ -34,7 +35,7 @@ function orderedRows(rows,c,label,report){
 }
 const registerArrays={
  workforce:['absences','assignments','external'],talent:['training','qualifications','objectives','reviews','leadership'],disruptions:['episodes','pending','orders'],
- erp:['orders'],cmms:['orders'],trace:['raw','finished'],parts:['lots','orders'],qa:['holds','pending'],flow:['staged'],finishing:['entries'],interlocks:['trips','pending'],procurement:['contracts'],
+ erp:['orders'],cmms:['orders'],trace:['raw','finished'],parts:['lots','orders'],qa:['holds','pending'],flow:['staged'],finishing:['entries'],outbound:['appointments'],interlocks:['trips','pending'],procurement:['contracts'],strategy:['projects','bids'],
  studies:['msaHistory','doeHistory','rca','heats','heatPending'],credit:['invoices','collections','assessedMonths'],treasury:['loans','pending'],hse:['cases','training','events']
 }
 // Older unified saves remain importable. Validate known required structures,
@@ -51,6 +52,9 @@ export function validatePortable(c){
   need(object(g)&&object(s),label+' operating state is missing.')
   for(const k of ['start','index','elapsed','span','speed','target','limit'])need(g[k]===c[k],label+' differs from the shared clock.')
   need(integer(s.day,1,30)&&integer(s.event,0,12)&&integer(s.last,0,pipe.length-1)&&number(s.stock,0)&&integer(s.kits,0,4)&&array(s.wear,3)&&s.wear.length===3&&s.wear.every(x=>number(x,0,100)),label+' equipment or stock state is invalid.')
+  if(s.parallel!=null){
+   const p=s.parallel;need(object(p)&&p.version===1&&array(p.lines,2)&&p.lines.length===2&&p.lines.every((l,j)=>l.id===['B','C'][j]&&typeof l.installed==='boolean'&&typeof l.pending==='boolean'&&typeof l.active==='boolean'&&typeof l.service==='boolean'&&integer(l.pace,0,2)&&integer(l.sku,-1,2)&&integer(l.allocation,0,220)&&integer(l.last,0,2)&&array(l.wear,3)&&l.wear.length===3&&l.wear.every(v=>number(v,0,100))),label+' parallel line register is invalid.')
+  }
   need(array(s.installed,3)&&s.installed.every(x=>integer(x,0,2))&&array(s.log)&&s.log.length===0,label+' contains an invalid open mill record.')
   need(array(s.orders,100000),label+' order list is invalid.')
   const ids=new Set()
@@ -63,6 +67,29 @@ export function validatePortable(c){
    // collections without requiring later optional feature data.
    for(const f of fields)if(f in g[key])need(array(g[key][f]),label+' '+key+' '+f+' register is invalid.')
   }
+  if(g.outbound!=null){
+   const l=g.outbound,seen=new Set(),reserved=new Set()
+   need(l.version===1&&typeof l.enabled==='boolean'&&[1,2].includes(l.availableDocks)&&integer(l.next,1,Number.MAX_SAFE_INTEGER)&&array(l.appointments,100000),label+' outbound scheduler invalid.')
+   for(const a of l.appointments){
+    need(object(a)&&typeof a.id==='string'&&/^OUT-\d{6,}$/.test(a.id)&&!seen.has(a.id)&&integer(Number(a.id.slice(4)),1,l.next-1)&&integer(a.order,1,Number.MAX_SAFE_INTEGER)&&number(a.qty,1e-7,1248)&&integer(a.booked,0,c.index)&&integer(a.target,a.booked,Math.min(c.limit-1,a.booked+14))&&integer(a.attempts,0,c.index+1)&&['Booked','Dispatched','Cancelled','Order unavailable'].includes(a.status),label+' outbound appointment invalid.')
+    const q=convoyQuote(a.qty)
+    need(a.fee===q.fee&&a.trailers===q.trailers&&a.dockHours===q.dockHours,label+' outbound quote invalid.')
+    if(a.status==='Booked'){need(l.enabled&&!reserved.has(a.order),label+' duplicate active outbound appointment.');reserved.add(a.order)}
+    else need(integer(a.closed,a.booked,c.index)&&(a.status!=='Dispatched'||a.charged===a.fee),label+' outbound disposition invalid.')
+    seen.add(a.id)
+   }
+   need(reserved.size<=24,label+' too many open outbound appointments.')
+  }
+  if(g.strategy!=null){
+   const st=g.strategy;need(st.version===1&&st.enabled===true&&st.plant===i&&integer(st.started,0,c.index)&&array(st.projects)&&array(st.bids),label+' corporate strategy registry invalid.')
+   for(const p of st.projects)need(object(p)&&['power','water'].includes(p.id)&&typeof p.request==='string'&&['Approved','Cancelled','Deferred','Commissioning','Operational'].includes(p.status)&&integer(p.approved,0,c.index)&&number(p.cost,0)&&(!('online' in p)||integer(p.online,p.approved,c.limit+6)),label+' strategy investment record invalid.')
+   for(const b of st.bids)need(object(b)&&typeof b.tender==='string'&&integer(b.index,0,c.index)&&integer(b.sku,0,pipe.length-1)&&number(b.qty,0)&&number(b.price,0)&&['Won','Lost'].includes(b.status)&&integer(b.due,b.index,c.limit+10)&&(b.status!=='Won'||integer(b.order,1,Number.MAX_SAFE_INTEGER)),label+' strategy tender record invalid.')
+  }
+  for(const r of g.history)if(r.parallel!=null){
+   const p=r.parallel,validLine=l=>object(l)&&['A','B','C'].includes(l.id)&&['hours','run','gross','good','earned','setup','pm','repair'].every(k=>number(l[k],0))&&array(l.lots,100000)
+   need(object(p)&&p.version===1&&validLine(p.primary)&&p.primary.id==='A'&&array(p.lines,2)&&p.lines.every(validLine)&&new Set(p.lines.map(l=>l.id)).size===p.lines.length&&p.lines.every(l=>l.id!=='A')&&object(p.combined)&&['hours','run','gross','good','earned','ideal'].every(k=>number(p.combined[k],0))&&Math.abs(p.combined.gross-r.gross)<1e-5&&Math.abs(p.combined.good-r.good)<1e-5&&number(p.crew,0,15),label+' parallel line history invalid.')
+  }
+  for(const r of g.history)if(r.strategy!=null){const st=r.strategy;need(object(st)&&st.version===1&&st.index===r.index&&array(st.assets,2)&&number(st.capex,0)&&object(st.savings)&&number(st.savings.total,0)&&array(st.deliveries),label+' strategy history record invalid.')}
   if(g.closedCycles!=null)need(array(g.closedCycles),label+' archived cycles invalid.')
  }
  if(c.profile!=null){need(object(c.profile)&&integer(c.profile.level??0,0,roles.length-1)&&array(c.profile.awards??[])&&array(c.profile.moves??[]),'Career history is invalid.')}
