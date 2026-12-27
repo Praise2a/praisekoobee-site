@@ -4,6 +4,7 @@ import {pipe} from './engine.js'
 import {traceProjection} from './material-trace.js'
 import {workforcePlan,assignedWorker} from './workforce.js'
 import {actionAllowed} from './executive.js'
+import {partsCommitted} from './spare-parts.js'
 export const characteristics=[{key:'od',name:'Outside diameter',unit:'mm'},{key:'wall',name:'Wall thickness',unit:'mm'},{key:'seam',name:'Seam indication index',unit:'model units'}]
 export const specs=sku=>[[[114.3,.8],[5.0,.35],[1,.65]],[[168.3,1.0],[6.0,.4],[1,.65]],[[219.1,1.2],[8.0,.5],[1,.65]]][sku]
 const round=v=>Math.round(v*1000)/1000,mean=a=>a.reduce((s,v)=>s+v,0)/a.length
@@ -100,7 +101,7 @@ function chart(snapshot){
 }
 const table=(headers,rows,empty)=>'<div class="scroll qaTableScroll" tabindex="0"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row=>'<tr>'+row.map((v,i)=>'<td>'+((v&&typeof v==='object')?v.html:esc(v))+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>'
 export function qualityPanel(c,plant,r,locked,selection={sku:0,key:'wall'},feedback=''){
- const g=c.mills[plant],q=g.qa,enabled=!!q?.enabled,h=q?.holds||[],forecast=r?.qaInspection,rows=(g.history||[]).slice(-30).flatMap(x=>(x.qaInspection?.samples||[]).map(s=>({...s,date:x.date}))).reverse().slice(0,12),verified=(g.history||[]).slice(-30).flatMap(x=>(x.qaInspection?.verified||[]).map(s=>({...s,date:x.date}))).reverse().slice(0,12),s=qualitySnapshot(g,selection.sku,selection.key),allowVerify=g.quality&&!g.mill.inspectionHold&&workforcePlan(g)?.qualityAvailable!==false,done=g.index>=g.limit,allowAuthority=actionAllowed(c,(q?.pending?.length||0)*verificationFee+verificationFee+(workforcePlan(g)?.premium||0))
+ const g=c.mills[plant],q=g.qa,enabled=!!q?.enabled,h=q?.holds||[],forecast=r?.qaInspection,rows=(g.history||[]).slice(-30).flatMap(x=>(x.qaInspection?.samples||[]).map(s=>({...s,date:x.date}))).reverse().slice(0,12),verified=(g.history||[]).slice(-30).flatMap(x=>(x.qaInspection?.verified||[]).map(s=>({...s,date:x.date}))).reverse().slice(0,12),s=qualitySnapshot(g,selection.sku,selection.key),allowVerify=g.quality&&!g.mill.inspectionHold&&workforcePlan(g)?.qualityAvailable!==false,done=g.index>=g.limit,allowAuthority=actionAllowed(c,(q?.pending?.length||0)*verificationFee+verificationFee+(workforcePlan(g)?.premium||0)+partsCommitted(g))
  const selectedMetric=characteristics.find(x=>x.key===selection.key)||characteristics[1],spec=specs(selection.sku)?.[characteristics.indexOf(selectedMetric)],n=forecast?.samples?.length||0,held=forecast?.blocked?.length||0,option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+esc(label)+'</option>'
  const status=v=>({html:'<span class="qaStatus '+(v==='Process sample passed'||v==='Verified release'?'qaPass':'qaHold')+'">'+esc(v)+'</span>'})
  const sampleRows=samples=>samples.map(x=>[x.batch,'#'+x.order,pipe[x.sku]?.name,x.date||'Current plan',...characteristics.map(m=>x.values?.[m.key]?.map(f).join(' / ')||'Not sampled'),status(x.status)])

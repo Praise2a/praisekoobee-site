@@ -3,10 +3,13 @@ import {createCampaign,advanceCampaign,extendCampaign} from '../campaign.js'
 import {prepare,closeShift} from '../fiscal.js'
 import {setWorkforceEnabled,recordAbsence,crewRoster,bookRelief} from '../workforce.js'
 import {setQualityEnabled,scheduleVerification} from '../quality-inspection.js'
+import {setManagedParts,partPurchase} from '../spare-parts.js'
+import {partCatalog,countPart} from '../spare-catalog.js'
 const dest=process.argv[2],mode=process.argv[3]||'short'
 let c=createCampaign('2028-01',{legacy:[],plans:[],fiscal:[]},'fresh');c.uid='archive-test-'+mode;c.revision=1
-const target=mode==='long'?2922:240
+const target=mode==='long'?2922:process.env.ARCHIVE_SPARES==='1'?180:240
 if(process.env.ARCHIVE_WORKFORCE==='1')for(const [i,m] of c.mills.entries()){setWorkforceEnabled(m,i,true);const employee=crewRoster(i,m.index)[0];recordAbsence(m,employee.id,'Vacation',2);bookRelief(m,'production')}
 if(process.env.ARCHIVE_QUALITY==='1')for(const [i,m] of c.mills.entries())setQualityEnabled(m,i,true)
-while(c.index<target){if(c.index===c.limit)extendCampaign(c);if(process.env.ARCHIVE_QUALITY==='1')for(const m of c.mills)for(const h of m.qa.holds)scheduleVerification(m,h.batch);c=advanceCampaign(c,c.mills.map(g=>prepare(g,()=>.99)),closeShift,()=>.99)}
+if(process.env.ARCHIVE_SPARES==='1')for(const [i,m] of c.mills.entries())setManagedParts(m,i,true)
+while(c.index<target){if(c.index===c.limit)extendCampaign(c);if(process.env.ARCHIVE_SPARES==='1')for(const [i,m] of c.mills.entries()){const p=partCatalog[c.index%9];if(countPart(m.parts.lots,p.id)<1&&!m.parts.orders.some(o=>o.part===p.id&&['Open','Delayed'].includes(o.status)))partPurchase(c,i,p.id,0,2)}if(process.env.ARCHIVE_QUALITY==='1')for(const m of c.mills)for(const h of m.qa.holds)scheduleVerification(m,h.batch);c=advanceCampaign(c,c.mills.map(g=>prepare(g,()=>.99)),closeShift,()=>.99)}
 fs.writeFileSync(dest,JSON.stringify(c));console.log('Fixture',mode,c.index,fs.statSync(dest).size)

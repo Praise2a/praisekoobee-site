@@ -1,6 +1,7 @@
 import {utilityPlan,meters} from './utilities.js'
 import {scenario,drills} from './safety.js'
 import {componentOpening,componentFor,weakest,componentService,ageComponents,refreshAggregate} from './components.js'
+import {beginParts,issueParts,finishParts,partFor} from './spare-catalog.js'
 // Training assumptions. Tons are continuous and each order ships when complete.
 export const machines=['Forming rolls','HF welder','Cutoff saw']
 export const stations=['forming','welder','saw']
@@ -80,7 +81,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.response=respond?events[incident][2]:'Standard'
  row.eventCost=respond?events[incident][3]:({7:800,9:2000,10:500}[incident]||0)
  row.eventHours=({7:respond?.5:2,9:respond?.25:1,10:respond?.5:1.5}[incident]||0)
- const modeled=!!plan.componentModel||!!t.components
+ const modeled=!!plan.parts||!!plan.componentModel||!!t.components
  if(modeled){const opening=componentOpening(t);t.components=opening.wear;refreshAggregate(t);row.componentCondition={baseline:opening.baseline,opening:{...t.components}}}
  if(incident===8){
   if(modeled){t.components['weld-inductor']=Math.min(100,t.components['weld-inductor']+(respond?4:15));refreshAggregate(t)}
@@ -117,29 +118,34 @@ export function next(s,plan,forecast=false,modelFailure=false){
   row.investment=jobs[plan.project][1]
   row.events.push(jobs[plan.project][0])
  }
- if(plan.buy&&t.kits<4){t.kits++;row.maintenance+=1200}
+ if(!plan.parts&&plan.buy&&t.kits<4){t.kits++;row.maintenance+=1200}
  const used=t.installed.includes(2)
  const u=row.utilities=utilityPlan(plan,event),pace=u.pace
  const wearRate=pace<=.88?.72:pace<=.96?.72+(pace-.88)*3.5:1.48
  row.workOrders=[]
  row.openKits=s.kits
+ if(plan.parts){row.parts=beginParts(plan.parts);row.maintenance+=row.parts.freight;for(const p of row.parts.receipts)row.events.push(p.id+' · '+p.qty+' '+partFor(p.part).sku+' received');for(const p of row.parts.delayed)row.events.push(p.id+' delayed · '+p.reason)}
  if(t.calendar)delete t.calendar[d]
  const service=(i,failed,target=null)=>{
   const component=modeled?(failed?weakest(t.components,i):componentFor(target)?.asset===i?target:null):null
   const part=componentFor(component)
 
   const tech=plan.tech===1?1:0
-  const stocked=t.kits>0
-  if(stocked)t.kits--
+  const reference=(!failed&&plan.maintenanceReference)||('S'+((plan.parts?.index??d-1)+1)+'-'+(failed?'CM':'PM')+'-'+d)
+  const issue=row.parts?issueParts(row.parts,i,component,failed,reference):null
+  if(issue?.deferred){row.events.push('Planned service deferred · missing '+issue.missing.map(id=>partFor(id).sku).join(', '));return}
+  const stocked=issue?issue.stocked:t.kits>0
+  if(!issue&&stocked)t.kits--
   const emergency=!!workforce&&workforce.maintenance===0&&failed,thin=!!workforce&&workforce.maintenance===1
-  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)-(tech?(failed?1:.25):0)+(emergency?1.5:thin?.5:0)
-  const cost=(failed?5200:used?1100:1650)+(stocked?0:2600)+tech*650+(emergency?2200:0)
-  row.workOrders.push({id:(failed?'CM':'PM')+'-'+d,asset:i,tech,duration,cost,stocked,wear:part?t.components[component]:t.wear[i],...(part?{component}:{} ),...(emergency?{externalRepair:true}:thin?{reducedCrew:true}:{})})
+  const duration=(failed?3:used?.5:1)+(issue?issue.delay:stocked?0:1.5)-(tech?(failed?1:.25):0)+(emergency?1.5:thin?.5:0)
+  const cost=(failed?5200:used?1100:1650)+(issue?issue.cost:stocked?0:2600)+tech*650+(emergency?2200:0)
+  row.workOrders.push({id:(failed?'CM':'PM')+'-'+d,asset:i,tech,duration,cost,stocked,wear:part?t.components[component]:t.wear[i],...(part?{component}:{} ),...(emergency?{externalRepair:true}:thin?{reducedCrew:true}:{}),...(issue?{partIssues:issue.issues,partCost:issue.cost,partDelay:issue.delay,managedParts:true}:{})})
   row[failed?'repair':'pm']+=duration
   row.maintenance+=cost
   if(modeled)componentService(t,i,component)
   else t.wear[i]=5
-  row.events.push(machines[i]+(part?' · '+part.name:'')+(failed?' failure':' service')+(stocked?'':' · expedited kit'))
+  row.events.push(machines[i]+(part?' · '+part.name:'')+(failed?' failure':' service')+(stocked?'':issue?' · expedited component pack':' · expedited kit'))
+  if(issue?.delay)row.events.push('Emergency spare sourcing · '+issue.delay.toFixed(2)+' h delay · $'+issue.cost.toFixed(0)+' parts')
   if(emergency)row.events.push('Qualified emergency maintenance callout · additional $2,200 and 1.5 h');if(thin)row.events.push('Reduced maintenance crew · additional 0.5 h');if(failed){row.failures++;row.station=i}
  }
  if(plan.service>=0){if(workforce?.maintenance===0||workforce?.maintenanceHold)row.events.push('Planned service deferred · required workforce coverage unavailable');else service(plan.service,false,plan.component)}
@@ -204,6 +210,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(modeled){ageComponents(t,increases);row.componentCondition.close={...t.components}}
  else t.wear=t.wear.map((v,i)=>Math.min(100,v+increases[i]))
  row.closeKits=t.kits
+ if(row.parts)finishParts(row.parts)
  row.endWear=t.wear.slice()
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
