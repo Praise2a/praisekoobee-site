@@ -16,21 +16,21 @@ TITLES = {  # path: (title, description)
  '/advisory/': ('Operational Excellence Advisory and Strategy Execution | Praise Koobee',
        'Advisory on strategy planning, strategy deployment and execution for organizations with complex operations: improvement portfolios, KPIs, downtime and capital project governance.'),
  '/frameworks/': ('The Koobee Method | Operational Excellence Frameworks',
-       'Eight original frameworks for strategy planning, deployment and execution, connected through the G-Framework and its Asymmetric Funnel stage-gate portfolio.'),
- '/frameworks/dift-index/': ('Manufacturing Downtime Prioritization | DIFT Index',
-       'The DIFT Index scores unscheduled downtime on Duration, Impact, Frequency and Trend, so the most costly breakdown is fixed first, not the loudest one.'),
- '/frameworks/g-framework/': ('Improvement Portfolio Governance | The G-Framework',
-       'Stage-gate portfolio management drawn as two opposing funnels that meet at G3, where a hard WIP limit keeps the plant finishing projects instead of starting more.'),
- '/frameworks/profit/': ('Capital Project Business Case Development | PROFIT Framework',
-       'A six-element structure for capital and continuous improvement business cases: Problem, Recommendation, Options, Financial impact, Implementation, Threats.'),
- '/frameworks/petrol/': ('Project Feasibility Assessment at G2 | PETROL Framework',
-       'A six-dimension feasibility checklist completed at G2, so an initiative that is technically sound but operationally impossible is caught before it takes an execution slot.'),
- '/frameworks/higher-sid/': ('Systems Thinking for Plant Operations | H.I.G.H.E.R. S.I.D.',
-       'A systems thinking framework for seeing a plant as a connected system, so departments stop defending their own numbers at the expense of the whole.'),
- '/frameworks/post-at-lab/': ('Manufacturing KPI Development | POST AT LAB Framework',
-       'A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts.'),
- '/frameworks/4d-approach/': ('Capital Program Requirements and Commissioning | The 4D Approach',
-       'Discover, Design, Decide, Deliver: four phases and four gates for revalidating a requirements set with the people who will have to live with it.'),
+       'Eight original frameworks for strategy planning, deployment and execution, connected through the Dual-Funnel Stage-Gate System (the G-Framework) and its Asymmetric Funnel.'),
+ '/frameworks/dift-index/': ('DIFT Downtime Index | Manufacturing Downtime Prioritization',
+       'Scores unscheduled downtime on duration, impact, frequency and trend, so limited engineering and maintenance effort goes to the costliest breakdown, not the loudest.'),
+ '/frameworks/g-framework/': ('Dual-Funnel Stage-Gate System (G-Framework) | Praise Koobee',
+       'The G-Framework applies the Asymmetric Funnel: stage-gate portfolio governance with a hard WIP limit at G3, so the plant finishes projects instead of starting more.'),
+ '/frameworks/profit/': ('One-Page Gate Case (PROFIT) | Capital Project Business Cases',
+       'A one-page structure for capital and CI gate reviews: problem, recommendation, options, financial impact, implementation and threats. Powered by PROFIT.'),
+ '/frameworks/petrol/': ('G2 Readiness Filter (PETROL) | Project Feasibility at G2',
+       'PETROL screens initiatives at G2, so one that is technically sound but operationally unworkable is caught before it takes a scarce execution slot.'),
+ '/frameworks/higher-sid/': ('Connected-Plant Maturity Model (H.I.G.H.E.R. S.I.D.)',
+       'H.I.G.H.E.R. S.I.D. is a systems-thinking framework of three phases and nine elements for seeing a plant as connected departments, not isolated scorecards.'),
+ '/frameworks/post-at-lab/': ('Actionable KPI Architecture (POST AT LAB)',
+       'POST AT LAB tests every plant KPI against nine checks, so each has an owner, a target and a decision it triggers, instead of reports nobody trusts.'),
+ '/frameworks/4d-approach/': ('4D Capital Revalidation Protocol (4D Approach)',
+       'The 4D Approach revalidates a capital program’s requirements with the people who will use the facility: Discover, Design, Decide and Deliver, with a gate after each.'),
  '/frameworks/scale/': ('Mix-Adjusted Yield Targets | SCALE Framework',
        'SCALE is a five-stage method for setting yield targets by product mix: Screen, Calibrate, Agree, Launch and Evaluate, each with a gate. Not an improvement framework.'),
  '/learning-hub/engineering-lab/': ('Engineering Lab | Praise Koobee', 'Run experiments in a virtual steel mill. Explore measurement systems, process capability, hypothesis testing, regression, design of experiments, reliability, supply chain planning, risk and root cause analysis.'),
@@ -59,6 +59,14 @@ LABELS = {'frameworks':'The Koobee Method','learning-hub':'Learning Hub','lean-s
  'templates':'Templates','glossary':'Glossary','industry-metrics':'Industry Metrics','qa':'Questions and Answers','consulting':'Industry Toolkits','articles':'Articles','case-studies':'Case Studies',
  'advisory':'Advisory','results':'Results','about':'About','assessment':'Self-Assessment'}
 PARENT = {'library':'/learning-hub/','lean-sensei':'/learning-hub/','six-sigma-sensei':'/learning-hub/','lean-games':'/learning-hub/','consulting':'/learning-hub/'}
+
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fw_names as _FN
+for _k in _FN.CORE_ORDER + _FN.SUPPORT_ORDER:   # descriptions are the one-liners; SCALE keeps its own
+    _u = _FN.url(_k)
+    if _u in TITLES and _k != 'scale':
+        TITLES[_u] = (TITLES[_u][0], _FN.NAMES[_k]['line'])
 
 def trim_desc(d):
     d = html.unescape(d).strip()

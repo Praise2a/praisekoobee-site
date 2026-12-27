@@ -10,6 +10,7 @@
     function show(b) {
       Array.prototype.forEach.call(btns, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       t.textContent = b.getAttribute('data-name');
+      if (b.getAttribute('data-sub')) { var sm = document.createElement('small'); sm.className = 'pd-sub'; sm.textContent = b.getAttribute('data-sub'); t.appendChild(sm); }
       pp.textContent = b.getAttribute('data-stage');
       pr.textContent = b.getAttribute('data-problem');
       p.textContent = b.getAttribute('data-text');

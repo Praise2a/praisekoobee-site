@@ -55,12 +55,12 @@ PATHS = [
    ('/library/templates/root-cause-analysis-workbook/', 'Root cause analysis workbook'), ('/library/templates/a3-problem-solving-report/', 'A3 problem-solving report'), ('/library/templates/5s-audit-workbook/', '5S audit workbook')]),
  ('Engineers', 'Flow, equipment and constraints.', [
    ('/lean-sensei/oee-ooe-and-teep/', 'OEE, OOE and TEEP'), ('/lean-sensei/line-balancing/', 'Line balancing'), ('/lean-games/smed-changeover/', 'SMED changeover game'),
-   ('/lean-sensei/jidoka/', 'Jidoka'), ('/lean-sensei/theory-of-constraints/', 'Theory of Constraints'), ('/lean-sensei/total-productive-maintenance/', 'Total Productive Maintenance'), ('/frameworks/dift-index/', 'DIFT Index for downtime')]),
+   ('/lean-sensei/jidoka/', 'Jidoka'), ('/lean-sensei/theory-of-constraints/', 'Theory of Constraints'), ('/lean-sensei/total-productive-maintenance/', 'Total Productive Maintenance'), ('/frameworks/dift-index/', 'DIFT Downtime Index')]),
  ('Operations managers', 'Flow, pull and a standard that holds.', [
    ('/lean-sensei/value-stream-mapping/', 'Value stream mapping'), ('/lean-sensei/pull-kanban-and-heijunka/', 'Pull, kanban and heijunka'),
    ('/lean-games/heijunka-production-leveling/', 'Heijunka production leveling game'), ('/library/templates/5s-audit-workbook/', '5S audit workbook'), ('/assessment/', 'Self-assessment')]),
  ('Senior leaders', 'Portfolio, business cases and results that last.', [
-   ('/frameworks/', 'The Koobee Method overview'), ('/frameworks/g-framework/', 'The G-Framework'), ('/lean-games/run-the-funnel/', 'Run the Funnel game'),
+   ('/frameworks/', 'The Koobee Method overview'), ('/frameworks/g-framework/', 'Dual-Funnel Stage-Gate System (G-Framework)'), ('/lean-games/run-the-funnel/', 'Run the Funnel game'),
    ('/learning-hub/articles/why-your-project-list-never-gets-shorter/', 'Why your project list never gets shorter'), ('/learning-hub/articles/what-a-business-case-must-prove/', 'What a business case must prove'), ('/assessment/', 'Self-assessment')]),
 ]
 cards = ''
