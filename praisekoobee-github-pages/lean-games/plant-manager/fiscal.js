@@ -227,7 +227,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   find('fyVisual').ontoggle=()=>{visualOpen=!!find('fyVisual')?.open;if(visualOpen)showYard();else preview?.setAudioActive(false)}
   if(visualOpen)showYard();else preview?.setAudioActive(false)
   if(lineHost)find('fyLineHost').append(lineHost);find('fyLineCamera').value=lineView
-  find('fyLine').ontoggle=async()=>{lineOpen=!!find('fyLine')?.open;if(!lineOpen)return;if(line){drawPreview();return}try{const {createFactory}=await import('../doe-lab/factory.js');if(!find('fyLineHost')||line)return;lineHost=document.createElement('div');lineHost.className='fyLineCanvas';find('fyLineHost').append(lineHost);line=createFactory(lineHost,id=>{lineView=id;find('fyLineCamera').value=id;line.focus(id)},undefined,undefined,{enhanced:true});disposeLineFullscreen=installSceneFullscreen(lineHost);line.focus(lineView);drawPreview()}catch{if(find('fyLineHost'))find('fyLineHost').textContent='Mill interior view is unavailable on this device.'}}
+  find('fyLine').ontoggle=async()=>{lineOpen=!!find('fyLine')?.open;if(!lineOpen)return;if(line){drawPreview();return}try{const {createFactory}=await import('../doe-lab/factory.js');if(!find('fyLineHost')||line)return;lineHost=document.createElement('div');lineHost.className='fyLineCanvas';find('fyLineHost').append(lineHost);line=createFactory(lineHost,id=>{lineView=id;find('fyLineCamera').value=id;line.focus(id)},undefined,undefined,{enhanced:true,soundBoost:1.7});disposeLineFullscreen=installSceneFullscreen(lineHost);line.focus(lineView);drawPreview()}catch{if(find('fyLineHost'))find('fyLineHost').textContent='Mill interior view is unavailable on this device.'}}
   clock();save()
  }
  async function showYard(){

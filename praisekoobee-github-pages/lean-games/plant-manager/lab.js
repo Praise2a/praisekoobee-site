@@ -32,7 +32,7 @@ let s=initial(),plan=defaults(),tab=0,busy=false,feedback=''
 let site=0,other={s:newMill(1),plan:defaults(),alerts:[]},profile={level:0,awards:[],moves:[]}
 const plants=()=>site?[other.s,s]:[s,other.s]
 try{const save=JSON.parse(localStorage.getItem(key));if(save){site=save.site||0;other=save.other||other;profile=save.profile||profile;live=save.live;alerts=save.alerts||[];s=save.s;plan=save.plan;tab=s.day>30?5:s.cleared?1:0}}catch{}
-const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)})
+const plant=createFactory($('floor'),id=>{if([...$('camera').options].some(o=>o.value===id))focus(id)},undefined,undefined,{soundBoost:1.7})
 installSceneFullscreen($('floor'))
 installSceneFullscreen($('yard'))
 let outside

@@ -7,9 +7,9 @@ export function spatial(listener,right,position){
  return {gain:Math.pow(1+Math.max(0,d-3)/16,-1.15),pan:clamp((dx*right[0]+dy*right[1]+dz*right[2])/Math.max(1,d),-.9,.9)}
 }
 export function yardAudio(context){
- const bus=context.createGain(),compressor=context.createDynamicsCompressor(),meter=context.createAnalyser()
+ const bus=context.createGain(),compressor=context.createDynamicsCompressor(),meter=context.createAnalyser(),boost=context.createGain(),peak=context.createDynamicsCompressor()
  bus.gain.value=0;compressor.threshold.value=-18;compressor.knee.value=16;compressor.ratio.value=5;compressor.attack.value=.012;compressor.release.value=.15
- meter.fftSize=512;bus.connect(compressor).connect(meter).connect(context.destination)
+ boost.gain.value=2.1;peak.threshold.value=-2;peak.knee.value=0;peak.ratio.value=20;peak.attack.value=.005;peak.release.value=.12;meter.fftSize=512;bus.connect(compressor).connect(boost).connect(peak).connect(meter).connect(context.destination)
  const wave=new Float32Array(meter.fftSize),nodes=[],sources=[],clips=new Map(),voiceNodes=new Set(),noiseBuffer=context.createBuffer(1,context.sampleRate*3,context.sampleRate),samples=noiseBuffer.getChannelData(0)
  let seed=73;for(let i=0;i<samples.length;i++){seed=seed*16807%2147483647;samples[i]=seed/1073741823.5-1}
  const set=(param,value,time=.07)=>param?.setTargetAtTime(value,context.currentTime,time)
@@ -45,7 +45,7 @@ export function yardAudio(context){
    const buffer=await clips.get(key)
    if(!enabled||disposed||document.hidden||ticket!==voiceToken)return
    const src=context.createBufferSource(),filter=context.createBiquadFilter(),g=context.createGain(),pan=context.createStereoPanner?.()||context.createGain(),p=spatial(states.listener,states.right,worker.position)
-   src.buffer=buffer;filter.type='lowpass';filter.frequency.value=1800+1600*p.gain;g.gain.value=p.gain*.68;if(pan.pan)pan.pan.value=p.pan
+   src.buffer=buffer;filter.type='lowpass';filter.frequency.value=1800+1600*p.gain;g.gain.value=p.gain*.82;if(pan.pan)pan.pan.value=p.pan
    src.connect(filter).connect(g).connect(pan).connect(bus);const node={source:src,gain:g,pan,filter,worker:worker.index};voiceNodes.add(node);voiceActive=node;lastVoice=key;lastVoiceAt=context.currentTime
    src.onended=()=>{src.disconnect();g.disconnect();pan.disconnect();filter.disconnect();voiceNodes.delete(node);if(voiceActive===node)voiceActive=null}
    src.start()
@@ -66,7 +66,7 @@ export function yardAudio(context){
   if(disposed)return
   Object.assign(states,frame)
   if(!frame.enabled||context.state==='closed'||document.hidden){mute();return}
-  enabled=true;const now=context.currentTime;set(bus.gain,.72,.12)
+  enabled=true;const now=context.currentTime;set(bus.gain,.98,.12)
   metrics={truck:0,cars:0,forklift:0,crane:0,mill:0,voices:0,steps:0}
   for(const [i,s] of trucks.entries()){
    const v=frame.trucks[i],moving=!!v?.moving,visible=!!v?.visible,speed=clamp(v?.speed||0),rpm=34+speed*23+.7*Math.sin(now*3.1+i)
@@ -86,9 +86,9 @@ export function yardAudio(context){
   position(utilities,frame.utilitiesPosition,.10);position(wind,frame.listener,.075)
   const walkers=frame.workers.filter(w=>w.walking&&w.visible!==false).map(w=>({...w,volume:spatial(frame.listener,frame.right,w.position).gain})).sort((a,b)=>b.volume-a.volume)
   if(walkers.length&&now>nextStep){const w=walkers[0];pulse(step,w.position,.085,.12);metrics.steps=w.volume*.085;nextStep=now+.43}
-  if(voiceActive){const w=frame.workers.find(x=>x.index===voiceActive.worker);if(w){const p=spatial(frame.listener,frame.right,w.position);set(voiceActive.gain.gain,p.gain*.68);set(voiceActive.pan.pan,p.pan);set(voiceActive.filter.frequency,1800+1600*p.gain);metrics.voices=p.gain}}
+  if(voiceActive){const w=frame.workers.find(x=>x.index===voiceActive.worker);if(w){const p=spatial(frame.listener,frame.right,w.position);set(voiceActive.gain.gain,p.gain*.82);set(voiceActive.pan.pan,p.pan);set(voiceActive.filter.frequency,1800+1600*p.gain);metrics.voices=p.gain}}
   if(now>nextVoice&&!voiceActive&&!voicePending){const pick=chooseVoice(frame);if(pick){speech(pick.worker,pick.key);nextVoice=now+10+(voiceIndex%4)*2}else nextVoice=now+5}
  }
  function level(){meter.getFloatTimeDomainData(wave);let x=0;for(const v of wave)x+=v*v;return Math.sqrt(x/wave.length)}
- return {update,mute,level,get metrics(){return {...metrics}},get speaking(){return !!voiceActive},dispose(){if(disposed)return;disposed=true;mute();for(const s of sources)try{s.stop();s.disconnect()}catch{}for(const n of nodes)try{n.disconnect()}catch{}for(const n of voiceNodes)try{n.source.stop()}catch{}bus.disconnect();compressor.disconnect();meter.disconnect()}}
+ return {update,mute,level,get metrics(){return {...metrics}},get speaking(){return !!voiceActive},dispose(){if(disposed)return;disposed=true;mute();for(const s of sources)try{s.stop();s.disconnect()}catch{}for(const n of nodes)try{n.disconnect()}catch{}for(const n of voiceNodes)try{n.source.stop()}catch{}bus.disconnect();compressor.disconnect();boost.disconnect();peak.disconnect();meter.disconnect()}}
 }

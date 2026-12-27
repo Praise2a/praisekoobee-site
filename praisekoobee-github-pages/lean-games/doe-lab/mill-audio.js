@@ -1,9 +1,9 @@
 export const millCall=state=>state.call??(state.unsafe?'trial':state.reject?'quality':'')
 // A shared motor, ventilation and process soundscape. No samples or network requests.
-export function millAudio(context){
- const bus=context.createGain(),limiter=context.createDynamicsCompressor()
+export function millAudio(context,outputGain=1){
+ const bus=context.createGain(),limiter=context.createDynamicsCompressor(),boost=context.createGain(),peak=context.createDynamicsCompressor()
  bus.gain.value=0
- bus.connect(limiter).connect(context.destination)
+ boost.gain.value=outputGain;peak.threshold.value=-2;peak.knee.value=0;peak.ratio.value=20;peak.attack.value=.005;bus.connect(limiter).connect(boost).connect(peak).connect(context.destination)
  const buffer=context.createBuffer(1,context.sampleRate*5,context.sampleRate)
  const samples=buffer.getChannelData(0);let audioSeed=71;const random=()=>{audioSeed=audioSeed*16807%2147483647;return audioSeed/2147483647}
  for(let i=0;i<samples.length;i++)samples[i]=random()*2-1
