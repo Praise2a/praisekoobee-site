@@ -837,7 +837,7 @@ footer{padding:72px 0 40px}
     </div>
     <div class="fbot">
       <span>&copy; 2026 Praise Koobee</span>
-      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
+      <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>
 </footer>
@@ -886,7 +886,7 @@ footer{padding:72px 0 40px}
       fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(eform)).toString()})
         .then(function(r){ if (!r.ok) throw new Error(r.status);
           msg.textContent = 'Thanks. Your message is on its way, and I will reply by email.'; eform.reset(); })
-        .catch(function(){ msg.textContent = 'Your message did not go through. Please email praisekoobee@gmail.com instead.'; });
+        .catch(function(){ msg.textContent = 'Your message did not go through. Please email brief@praisekoobee.com instead.'; });
     });
   }
 
@@ -922,7 +922,7 @@ footer{padding:72px 0 40px}
     fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString()})
       .then(function(r){ if (!r.ok) throw new Error(r.status);
         msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); })
-      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
+      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email brief@praisekoobee.com and I will add you.'; });
   });
 })();
 </script>

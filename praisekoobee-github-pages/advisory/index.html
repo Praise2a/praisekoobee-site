@@ -916,7 +916,7 @@ footer{padding:72px 0 40px}
         <p style="margin-top:22px"><button type="submit" class="btn btn-solid" id="eq-send">Send Message</button></p>
       </form>
       <p id="enquiremsg" role="status" aria-live="polite" hidden></p>
-      <p class="adv-alt">Prefer email? Write to <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.</p>
+      <p class="adv-alt">Prefer email? Write to <a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a>.</p>
     </div>
   </div>
 </section>
@@ -934,7 +934,7 @@ footer{padding:72px 0 40px}
     </div>
     <div class="fbot">
       <span>&copy; 2026 Praise Koobee</span>
-      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
+      <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>
 </footer>
@@ -966,7 +966,7 @@ footer{padding:72px 0 40px}
   var FORM_KEY = 'd6ca0f79-00b8-4f52-b9a0-059021ac6b99';
   function sendForm(form, subject, ok, bad){
     return new Promise(function(resolve){
-      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email praisekoobee@gmail.com directly.'}); return; }
+      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email brief@praisekoobee.com directly.'}); return; }
       var data = {}; new FormData(form).forEach(function(v,k){ data[k]=v; });
       data.access_key = FORM_KEY; data.subject = subject; data.from_name = 'praisekoobee.com';
       fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
@@ -1007,7 +1007,7 @@ footer{padding:72px 0 40px}
         .then(function(x){
           eqBusy = false; eqBtn.disabled = false; eqBtn.textContent = 'Send Message'; eform.removeAttribute('aria-busy');
           if (x.ok) { eqMsg.textContent = x.text; eform.reset(); }
-          else { eqMsg.innerHTML = 'Your message did not go through, and nothing was lost on your side. Please try again, or email <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>.'; }
+          else { eqMsg.innerHTML = 'Your message did not go through, and nothing was lost on your side. Please try again, or email <a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a>.'; }
         });
     });
     ['eq-name','eq-email','eq-detail'].forEach(function(id){
@@ -1044,7 +1044,7 @@ footer{padding:72px 0 40px}
     msg.hidden = false;
     if (document.getElementById('bf-hp').value) { msg.textContent = 'Thanks. You are on the list for The Operating Brief.'; form.reset(); return; }
     msg.textContent = 'Sending...';
-    sendForm(form, 'Operating Brief sign-up', 'Thanks. You are on the list for The Operating Brief.', 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.')
+    sendForm(form, 'Operating Brief sign-up', 'Thanks. You are on the list for The Operating Brief.', 'Sign-up did not go through. Please email brief@praisekoobee.com and I will add you.')
       .then(function(x){ msg.textContent = x.text; if (x.ok) form.reset(); });
   });
 })();
