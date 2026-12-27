@@ -211,3 +211,8 @@ dialog h2,dialog h3,dialog h4{color:#f2eee6!important}.py-conc .py-h2{color:#e0c
 .lg-showpanels{display:none!important}
 .py-toast{top:auto!important;bottom:104px}
 .lf-ph #py-prog{display:block;margin-top:5px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;opacity:.85}
+
+/* solid event popups that hold before fading */
+.py-main .lf-float{animation:py-pop 2.2s ease-out forwards;font-size:15px;padding:6px 12px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;z-index:6}
+.py-main .lf-float.ok{background:#1f8a4d}.py-main .lf-float.bad{background:#c0392b}.py-main .lf-float.warn{background:#b8860b}.py-main .lf-float.info{background:#2d5a8a}
+@keyframes py-pop{0%{opacity:1;margin-top:0}70%{opacity:1;margin-top:-24px}100%{opacity:0;margin-top:-40px}}

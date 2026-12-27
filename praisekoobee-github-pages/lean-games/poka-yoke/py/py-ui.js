@@ -241,7 +241,7 @@
     h += '<p><button type="button" class="lf-btn pri py-big" data-act="runtest">' + (s.cmp ? "Run the test again" : "Run the test") + "</button></p>";
     if (!s.cmp) return h;
     const c = s.cmp, b = c.base.summary, a = c.after.summary, v = E.verdict(m, U.diff, s.plan, c.after, c);
-    h += renderVerdict(v, a);
+    h += renderVerdict(v, a, c);
     h += '<div class="py-tw"><table class="py-tab"><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead><tbody>' + METRIC_ROWS.map((r) => '<tr><th title="' + esc(r[2]) + '">' + r[0] + '<small class="py-small">' + esc(r[2]) + "</small></th><td>" + r[1](b) + "</td><td>" + r[1](a) + "</td></tr>").join("") + "</tbody></table></div>";
     const vs = c.vAfter.summary, vb = c.vBase.summary;
     h += '<p class="py-small"><b>Validation shift</b> (a different shift, new random mistakes): ' + vb.escaped + " defective units reached the customer before, " + vs.escaped + " after. First-pass yield " + pct(vb.rate.fpy) + " to " + pct(vs.rate.fpy) + ".</p>";
@@ -249,9 +249,9 @@
     return h;
   };
   function chText(c) { return c.n + " known bad units: " + c.blocked + " blocked before the error happened, " + (c.caught) + " detected afterwards, " + c.missed + " missed, " + c.leaked + " flagged but not contained. " + c.reached + " reached the customer."; }
-  function renderVerdict(v, a) {
+  function renderVerdict(v, a, c) {
     const li = (ok, t) => '<li class="' + (ok ? "py-ok" : "py-bad") + '">' + (ok ? "Pass. " : "Fail. ") + esc(t) + "</li>";
-    return '<div class="py-chk"><div class="py-chk-h">Acceptance checks</div><ul>' + li(v.checks.target, "Customer escapes " + pct(a.rate.escapePerUnit, 2) + " of units, limit " + pct(v.target, 2) + " (validation shift must stay within 1.5 times the limit).") + li(v.checks.safe, v.violations.length ? v.violations[0].msg : "Safety-critical and quality-critical requirements are met.") + li(v.checks.budget, "Spent " + money(a.invest) + " of " + money(v.budget) + ".") + li(v.checks.capacity, "Shift needs " + Math.round(a.timeMin) + " min of " + v.avail + " min available (cycle " + a.cycleS.toFixed(1) + " s, " + Math.round(a.dt) + " min of stops).") + "</ul></div>";
+    return '<div class="py-chk"><div class="py-chk-h">Acceptance checks</div><ul>' + li(a.rate.escapePerUnit <= v.target, "In this shift, " + pct(a.rate.escapePerUnit, 2) + " of units reached the customer. Limit " + pct(v.target, 2) + ".") + (c ? li(c.vAfter.summary.rate.escapePerUnit <= v.target * 1.5, "In the validation shift (new random mistakes), " + pct(c.vAfter.summary.rate.escapePerUnit, 2) + " of units reached the customer. The limit is 1.5 times " + pct(v.target, 2) + ", which is " + pct(v.target * 1.5, 2) + ".") : "") + li(v.checks.safe, v.violations.length ? v.violations[0].msg : "Safety-critical and quality-critical requirements are met.") + li(v.checks.budget, "Spent " + money(a.invest) + " of " + money(v.budget) + ".") + li(v.checks.capacity, "Shift needs " + Math.round(a.timeMin) + " min of " + v.avail + " min available (cycle " + a.cycleS.toFixed(1) + " s, " + Math.round(a.dt) + " min of stops).") + "</ul></div>";
   }
   STEP.improve = function (m, s) {
     let h = '<p class="py-sh">Improve the design</p>';
@@ -310,7 +310,7 @@
     if (!$("py-tiles")) return; const m = M(), s = S(); U.lastDash = performance.now();
     let sa = null, sb = null, split = U.mode === "split", t = V ? V.time() : 0;
     const dur = V ? V.duration() : 0;
-    const sum = (which, res) => { if (!res || !V) return null; const recs = (t >= dur && dur > 0) ? res.recs : V.exitedBy(which, t); return E.summarize(recs, res.plan, m, U.diff, null); };
+    const sum = (which, res) => { if (!res || !V) return null; const done = t >= dur && dur > 0; const recs = done ? res.recs : V.exitedBy(which, t); const x = E.summarize(recs, res.plan, m, U.diff, null); if (done) return x; const c = V.evCounts(which, t); return Object.assign({}, x, { gen: c.gen, prev: c.prev, det: c.det }); };
     const resA = V && V.inst[0].res, resB = V && V.inst[1].res;
     if (resA) sa = sum(0, resA); if (split && resB) sb = sum(1, resB);
     const rows = [["Units produced", (x) => x.units], ["Good units", (x) => x.good], ["Defective units", (x) => x.defective], ["Errors generated", (x) => x.gen], ["Errors prevented", (x) => x.prev], ["Errors detected", (x) => x.det], ["Defects escaping downstream", (x) => x.passedSource], ["Rework (units)", (x) => x.reworked], ["Scrap (units)", (x) => x.scrapped], ["Production downtime", (x) => r1(x.dt) + " min"], ["Cost of poor quality", (x) => money(x.copq)]];

@@ -41,13 +41,13 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   const clampT = { min: new THREE.Vector3(-70, 0, -40), max: new THREE.Vector3(70, 10, 60) };
 
   /* ---------- presets ---------- */
-  const PRESETS = { all: { p: [-6, 30, 38], t: [-6, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-14, 9, -2], t: [-26, 1.4, 12] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
+  const PRESETS = { all: { p: [-8, 28, 35], t: [-8, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-14, 9, -2], t: [-26, 1.4, 12] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
   for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 1.2 : -1.2), 6.6, s[1] + (top ? 10.5 : -9.5)], t: [s[0] + (top ? 0.8 : -0.8), 0.4, s[1] - (top ? 1.2 : -1.2)] }; }
   let tween = null, view = "all";
   function go(name, instant) {
     const q = PRESETS[name]; if (!q) return; view = name; const dz = split && false ? 0 : 0;
     const p1 = new THREE.Vector3(q.p[0], q.p[1], q.p[2] + dz), t1 = new THREE.Vector3(q.t[0], q.t[1], q.t[2] + dz);
-    if (name === "all" || name === "line") { const W0 = stage.clientWidth || 1200, sr0 = stage.getBoundingClientRect(); let L0 = 0, R0 = 0; if (W0 >= 900) document.querySelectorAll(".lf-panel").forEach((pn) => { const cs = getComputedStyle(pn); if (cs.display === "none") return; const r = pn.getBoundingClientRect(); if (r.width < 10) return; if (r.left + r.width / 2 < sr0.left + W0 / 2) L0 = Math.max(L0, r.right - sr0.left); else R0 = Math.max(R0, sr0.right - r.left); }); const frac = Math.max(0.2, (W0 - L0 - R0 - 24) / W0), f = Math.min(2, Math.max(1, 0.45 / frac)); p1.sub(t1).multiplyScalar(f).add(t1); }
+    if (name === "all" || name === "line") { const W0 = stage.clientWidth || 1200, sr0 = stage.getBoundingClientRect(); let L0 = 0, R0 = 0; if (W0 >= 900) document.querySelectorAll(".lf-panel").forEach((pn) => { const cs = getComputedStyle(pn); if (cs.display === "none") return; const r = pn.getBoundingClientRect(); if (r.width < 10) return; if (r.left + r.width / 2 < sr0.left + W0 / 2) L0 = Math.max(L0, r.right - sr0.left); else R0 = Math.max(R0, sr0.right - r.left); }); const frac = Math.max(0.2, (W0 - L0 - R0 - 24) / W0), f = Math.min(2, Math.max(1, 0.58 / frac)); p1.sub(t1).multiplyScalar(f).add(t1); }
     if (instant || reduced) { camA.position.copy(p1); controls.target.copy(t1); tween = null; } else tween = { t: 0, p0: camA.position.clone(), p1, t0: controls.target.clone(), t1 };
   }
   camA.position.set(...PRESETS.all.p); controls.target.set(...PRESETS.all.t);
@@ -80,7 +80,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     // burst rings for events
     for (let i = 0; i < 20; i++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; I.root.add(m); I.rings.push({ m, life: 0 }); }
     // DOM labels
-    for (let n = 1; n <= 8; n++) { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-plate"; el.textContent = n + " " + NAMES[n]; labelRoot.appendChild(el); I.labels.push({ el, st: n, x: STPOS[n][0], y: 5.4, z: STPOS[n][1] + (n === 8 ? 0 : 0) }); }
+    for (let n = 1; n <= 8; n++) { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-plate"; el.textContent = n + " " + NAMES[n]; labelRoot.appendChild(el); I.labels.push({ el, st: n, x: STPOS[n][0], y: 5.4 + (n <= 5 ? (n % 2) * 1.7 : 0), z: STPOS[n][1] + (n === 8 ? 0 : 0) }); }
     I.root.updateMatrixWorld(true);
     return I;
   }
@@ -114,14 +114,14 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   /* ---------- replay ---------- */
   const NP = PATH.length;
   function buildTimeline(rec) {
-    let t = 0, pos = [PATH[0].p[0], PATH[0].y, PATH[0].p[1]]; const segs = [], states = [{ t: 0, s: "ok" }], evs = [], seenErr = {}; let gone = null, k = 1;
+    let t = 0, pos = [PATH[0].p[0], PATH[0].y, PATH[0].p[1]]; const segs = [], states = [{ t: 0, s: "ok" }], evs = [], seenErr = {}, visit = {}; let gone = null, k = 1;
     const push = (to, dur) => { segs.push({ t0: t, t1: t + dur, a: pos, b: to }); t += dur; pos = to; };
     const stop = (dur) => { segs.push({ t0: t, t1: t + dur, a: pos, b: pos }); t += dur; };
     for (; k < NP && gone == null; k++) {
       const n = PATH[k], to = [n.p[0], n.y, n.p[1]]; const d = Math.hypot(to[0] - pos[0], to[2] - pos[2]); push(to, Math.max(0.3, d / V));
       if (!n.st) continue;
-      const here = rec.ev.filter((e) => e.st === n.st); const tEv = t + 0.35;
-      here.forEach((e) => evs.push({ t: tEv, c: e.c, st: e.st, fm: e.fm, by: e.by, w: e.w, sc: e.sc }));
+      const here = rec.ev.filter((e) => e.st === n.st); const tEv = t + 0.35; visit[n.st] = tEv;
+      here.forEach((e) => evs.push({ t: tEv, c: e.c, st: e.st, o: e.o, fm: e.fm, by: e.by, w: e.w, sc: e.sc }));
       rec.ev.forEach((e) => { if (e.o === n.st && e.c !== "prev") states.push({ t: tEv, s: "bad" }); });
       rec.ev.forEach((e) => { if (e.o === n.st && e.c !== "prev" && e.c !== "fa" && e.fm && !seenErr[e.fm + n.st]) { seenErr[e.fm + n.st] = 1; evs.push({ t: t - 0.5, c: "err", st: n.st, fm: e.fm }); } });
       const fa = here.some((e) => e.c === "fa");
@@ -135,6 +135,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
         else { stop(1.6); states.push({ t, s: "fixed" }); push([n.p[0], n.y, n.p[1]], DT); }
       }
     }
+    evs.forEach((ev) => { ev.g = (ev.o && visit[ev.o] != null) ? visit[ev.o] : ev.t; });
     return { segs, states, evs, end: gone != null ? gone : t, scrap: gone != null, tStations: null };
   }
   function pose(T, tr, out) {
@@ -149,7 +150,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   function setReplay(I, res) {
     I.res = res; I.tl = []; I.ev = []; I.evi = 0; I.lastTr = -1;
     if (!res) { I.units.count = 0; I.cartons.count = 0; return; }
-    res.recs.forEach((r, u) => { const T = buildTimeline(r); T.u = u; T.t0 = u * IV; I.tl.push(T); T.evs.forEach((e) => I.ev.push({ T: T.t0 + e.t, c: e.c, st: e.st, fm: e.fm, by: e.by, w: e.w, u })); });
+    res.recs.forEach((r, u) => { const T = buildTimeline(r); T.u = u; T.t0 = u * IV; I.tl.push(T); T.evs.forEach((e) => I.ev.push({ T: T.t0 + e.t, G: T.t0 + (e.g != null ? e.g : e.t), c: e.c, st: e.st, fm: e.fm, by: e.by, w: e.w, u })); });
     I.ev.sort((a, b) => a.T - b.T);
     I.duration = res.recs.length * IV + Math.max.apply(null, I.tl.map((x) => x.end));
     I.exit = I.tl.map((T) => T.t0 + T.end);
@@ -158,7 +159,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   function burst(I, x, y, z, hex, big) { const r = I.rings.find((q) => q.life <= 0); if (!r) return; r.life = 1; r.big = big ? 1.8 : 1; r.m.position.set(x, y, z); r.m.material.color.setHex(hex); r.m.visible = true; }
   const floatPool = []; function floatText(I, st, text, cls) {
     if (I.k && !split) return; const el = document.createElement("div"); el.className = "lf-lbl lf-float " + cls; el.textContent = text; labelRoot.appendChild(el); const p = STPOS[st];
-    I.floats.push({ el, x: p[0], y: 3.9, z: p[1], life: 2.2 }); if (I.floats.length > 6) { const q = I.floats.shift(); q.el.remove(); }
+    I.floats.push({ el, x: p[0] + 3.8, y: 3.0, z: p[1], life: 2.2 }); if (I.floats.length > 6) { const q = I.floats.shift(); q.el.remove(); }
   }
   const FT = { err: ["", "bad"], prev: ["Prevented", "ok"], det: ["Detected", "warn"], miss: ["Missed", "bad"], leak: ["Contained? No", "bad"], fa: ["False alarm", "info"] };
   function fire(I, e) {
@@ -218,7 +219,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     badges();
   }
   const badgeEls = ["Before: no new controls", "After: with your controls"].map((t) => { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-badge"; el.textContent = t; el.style.display = "none"; labelRoot.appendChild(el); return el; });
-  function badges() { badgeEls.forEach((el, i) => { const v = vp[i]; if (!split || !v) { el.style.display = "none"; return; } el.style.display = ""; el.style.transform = "translate(" + Math.round(v.x + 10) + "px," + Math.round(v.y + (v.y < 50 ? 96 : 8)) + "px)"; }); }
+  function badges() { badgeEls.forEach((el, i) => { const v = vp[i]; if (!split || !v) { el.style.display = "none"; return; } el.style.display = ""; el.style.transform = "translate(" + Math.round(v.x + 10) + "px," + Math.round(v.y + (v.y < 90 ? Math.max(8, 100 - v.y) : 8)) + "px)"; }); }
   const projV = new THREE.Vector3();
   function placeLabels(I, cam, v) {
     const place = (el, x, y, z, show, minY) => {
@@ -230,7 +231,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     };
     I.labels.forEach((l) => place(l.el, l.x, l.y, l.z, true, 96));
     (I.tlabels || []).forEach((l) => { const d = Math.hypot(cam.position.x - l.x, cam.position.z - (l.z + I.root.position.z)); place(l.el, l.x, l.y, l.z, d < 34 && (!(I.k && !split)), 96); });
-    I.floats.forEach((f) => { f.life -= 0; place(f.el, f.x, f.y + (1.6 - f.life) * 1.1, f.z, true); });
+    I.floats.forEach((f) => { f.life -= 0; const d = Math.hypot(cam.position.x - f.x, cam.position.z - (f.z + I.root.position.z)); place(f.el, f.x, f.y + (1.6 - f.life) * 1.1, f.z, d < 42, 100); });
   }
 
   /* ---------- picking ---------- */
@@ -282,6 +283,8 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   api.step = (dt) => api.seek(tr + dt);
   api.duration = () => Math.max(inst[0].duration || 0, split ? (inst[1].duration || 0) : 0);
   api.time = () => tr;
+  /* Display only: mistakes, prevented and detected counted at the moment each one happens in the replay. At the end of the shift they equal the totals. */
+  api.evCounts = (which, t) => { const I = inst[which]; const o = { gen: 0, prev: 0, det: 0 }; if (!I.res) return o; for (let i = 0; i < I.ev.length; i++) { const e = I.ev[i]; if (!e.fm || e.c === "err" || e.c === "fa") continue; if (e.G <= t) o.gen++; if (e.T <= t) { if (e.c === "prev") o.prev++; else if (e.c === "det" || e.c === "leak") o.det++; } } return o; };
   api.exitedBy = (which, t) => { const I = inst[which]; if (!I.res) return []; const out = []; for (let u = 0; u < I.exit.length; u++) if (I.exit[u] <= t) out.push(I.res.recs[u]); return out; };
   api.resize = resize;
   api.hero = hero;

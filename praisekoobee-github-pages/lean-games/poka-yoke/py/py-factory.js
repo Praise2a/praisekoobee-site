@@ -221,7 +221,7 @@ function decorate(root) {
   // parked pallet jack and a tool cart
   d.box(0.6, 0.12, 1.5, 12, 0.2, 18.6, YEL, "paint"); d.box(0.1, 1.1, 0.1, 12, 0.7, 17.9, GRY, "paint"); d.box(0.9, 0.9, 0.7, 20.2, 0.5, 18.5, RED, "paint");
   // steel columns with yellow bases down both sides of the machine area, a crane runway beam, tote stacks and floor stock
-  for (let x = -45; x <= 45; x += 15) [-16.5, 16.5].forEach((z) => { d.box(0.5, 6.4, 0.5, x, 3.2, z, 0x3b4a5a, "paint"); d.box(0.9, 0.5, 0.9, x, 0.25, z, YEL, "paint"); d.box(0.8, 0.12, 0.8, x, 6.4, z, 0x2d3640, "metal"); });
+  [[-16.5, [-46, -36, -24.5, -13.5, -2.5, 8.5, 20, 34, 46]], [16.5, [-46, -36, -14, -7, 6.5, 22, 34, 46]]].forEach(([z, xs]) => xs.forEach((x) => { d.box(0.5, 6.4, 0.5, x, 3.2, z, 0x3b4a5a, "paint"); d.box(0.9, 0.5, 0.9, x, 0.25, z, YEL, "paint"); d.box(0.8, 0.12, 0.8, x, 6.4, z, 0x2d3640, "metal"); }));
   for (let k = 0; k < 2; k++) [-16.5, 16.5].forEach((z) => d.box(100, 0.45, 0.35, 0, 6.0 + k * 0.0, z, 0x59626a, "metal"));
   for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) d.box(1.1, 0.5, 0.8, -46 + i * 1.3, 0.25 + k * 0.52, -12.5, [BLUE, GRY, ORG, 0x3b7ea1][(i + k) % 4], "paint");
   for (let i = 0; i < 3; i++) { d.box(1.2, 0.14, 1.0, 22 + i * 1.5, 0.07, -12.8, PAL, "matte"); for (let k = 0; k < 4; k++) d.box(0.52, 0.42, 0.9, 21.7 + i * 1.5 + (k % 2) * 0.55, 0.35 + Math.floor(k / 2) * 0.43, -12.8, CAR[(i + k) % 3], "matte"); }
