@@ -447,6 +447,7 @@
     $("hj-cmpb").addEventListener("click", openCompare);
     $("hj-view2d").addEventListener("click", (e) => { S.view2d = !S.view2d; e.currentTarget.setAttribute("aria-pressed", String(S.view2d)); $("hj-2d").hidden = !S.view2d; $("hj-canvas").style.visibility = S.view2d ? "hidden" : "visible"; $("hj-lbls").style.display = S.view2d ? "none" : ""; render2d(); });
     $("hj-2d").addEventListener("click", (e) => { const b = e.target.closest("[data-st]"); if (b) { selStation = b.dataset.st; renderRight(); } });
+    { const mo = $("hj-motion"); if (mo) mo.addEventListener("click", () => { if (!view || !view.fleet) return; view.fleet.setMotion(!view.fleet.motion); mo.textContent = "Vehicles: " + (view.fleet.motion ? "on" : "off"); mo.setAttribute("aria-pressed", String(view.fleet.motion)); }); }
     $("hj-hide").addEventListener("click", (e) => { const a = $("hj-app"), on = !a.classList.contains("nopanels"); a.classList.toggle("nopanels", on); e.currentTarget.setAttribute("aria-pressed", String(on)); if (view) view.resize(); });
     $("hj-open-left").addEventListener("click", () => sheet("hj-left")); $("hj-open-right").addEventListener("click", () => sheet("hj-right"));
     document.querySelectorAll(".hj-x").forEach((b) => b.addEventListener("click", () => document.querySelectorAll(".lf-panel").forEach((p) => p.classList.remove("open"))));

@@ -210,6 +210,7 @@ export function create(THREE, opts) {
     const doorH = c.doorH || 4.3;
     // roller door, seals, leveler, yard bay markings
     const dg = new THREE.Group(); dg.position.set(c.wallX + 0.55, doorH, zd);
+    if (c.bare) dg.visible = false;
     const dt = (() => { const cv = document.createElement("canvas"); cv.width = 64; cv.height = 256; const g = cv.getContext("2d"); g.fillStyle = "#c9ced2"; g.fillRect(0, 0, 64, 256); g.fillStyle = "#8d949a"; for (let i = 0; i < 16; i++) g.fillRect(0, i * 16, 64, 2); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; })();
     const dm = new THREE.Mesh(new THREE.BoxGeometry(0.08, doorH, 5), new THREE.MeshStandardMaterial({ map: dt, roughness: 0.5, metalness: 0.4 })); dm.position.y = -doorH / 2; dm.castShadow = true; dg.add(dm); scene.add(dg); D.door = dg; D.doorMesh = dm;
     const SL = []; box(SL, 0.5, 4.5, 0.3, c.wallX - 0.2, 2.25, zd - 2.65, 0x1d2126); box(SL, 0.5, 4.5, 0.3, c.wallX - 0.2, 2.25, zd + 2.65, 0x1d2126); box(SL, 0.5, 0.3, 5.6, c.wallX - 0.2, 4.5, zd, 0x1d2126);
@@ -217,7 +218,7 @@ export function create(THREE, opts) {
     box(SL, 0.2, 0.5, 0.3, c.wallX - 0.3, yardY + 0.4, zd - 1.0, 0x15181b); box(SL, 0.2, 0.5, 0.3, c.wallX - 0.3, yardY + 0.4, zd + 1.0, 0x15181b);
     // bay lines on the asphalt
     box(SL, 14, 0.02, 0.14, c.wallX - 7.4, yardY + 0.02, zd - 1.8, 0xf2f2f2); box(SL, 14, 0.02, 0.14, c.wallX - 7.4, yardY + 0.02, zd + 1.8, 0xf2f2f2);
-    scene.add(merged(SL, MATS.matte));
+    if (!c.bare) scene.add(merged(SL, MATS.matte));
     // vehicles
     D.T = buildTruck({ cab: c.cab, logo: c.logo, logoBg: c.logoBg, logoFg: c.logoFg, stripe: c.stripe }); D.T.group.visible = false; scene.add(D.T.group);
     D.ta = truckActor(D.T, yardY); D.ta.setPose(0, 0, Math.PI);
@@ -349,6 +350,21 @@ export function create(THREE, opts) {
       S_.start(q); return true;
     };
     F.haulers.push(H); return H;
+  };
+  /* helpers other scenes can reuse */
+  F.matte = MATS.matte;
+  F.palletGeo = function (kind) {
+    const L = []; box(L, 1.2, 0.14, 1.0, 0, 0.07, 0, 0xb08a55); box(L, 1.2, 0.03, 0.12, 0, 0.155, -0.4, 0x8a6a3e); box(L, 1.2, 0.03, 0.12, 0, 0.155, 0.4, 0x8a6a3e);
+    if (kind === "tube") { for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) cyl(L, 0.055, 0.055, 1.15, -0.4 + c * 0.2, 0.28 + r * 0.115, 0, 0xaeb6bd, 0, Math.PI / 2, 10); box(L, 0.03, 0.4, 1.0, -0.3, 0.45, 0, 0x2b6cb0); box(L, 0.03, 0.4, 1.0, 0.3, 0.45, 0, 0x2b6cb0); }
+    else if (kind === "parts") { box(L, 1.1, 0.5, 0.9, 0, 0.42, 0, 0x3a444c); for (let i = 0; i < 10; i++) box(L, 0.07, 0.07, 0.6, -0.45 + i * 0.1, 0.7, 0, 0xc2c9cf); }
+    else { for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { box(L, 0.54, 0.42, 0.9, -0.28 + c * 0.56, 0.37 + r * 0.43, 0, 0xb8905a); box(L, 0.05, 0.43, 0.9, -0.28 + c * 0.56, 0.37 + r * 0.43, 0, 0xd9c28f); } }
+    return mergeGeometries(L.map((q) => (q.index ? q.toNonIndexed() : q)), false);
+  };
+  let asphaltMat = null;
+  F.addAsphalt = function (x0, x1, z0, z1) {
+    if (!asphaltMat) { const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d"); g.fillStyle = "#4a4d50"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 40 | 0; g.fillStyle = "rgba(" + v + "," + v + "," + (v + 3) + ",.55)"; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; asphaltMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 }); }
+    const m = asphaltMat.clone(); m.map = asphaltMat.map.clone(); m.map.needsUpdate = true; m.map.repeat.set((x1 - x0) / 5.4, (z1 - z0) / 8);
+    const q = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), m); q.rotation.x = -Math.PI / 2; q.position.set((x0 + x1) / 2, yardY, (z0 + z1) / 2); q.receiveShadow = true; scene.add(q); return q;
   };
   F.setMotion = function (on) { F.motion = !!on; F.docks.forEach((D) => { if (on) { D.hideStatic(); } else if (D.state === "idle") D.showStatic(); }); };
   F.update = function (dt) { const d = dt * F.ts; F.docks.forEach((D) => D.update(d)); F.walkers.forEach((W) => updWalker(W, dt)); if (F.motion) { F.workers.forEach((W) => updWorker(W, dt)); F.haulers.forEach((H) => { S_.run(H.q, dt); if (!H.q.done && H.K.beacon) H.K.beacon.emissiveIntensity = Math.sin(performance.now() / 120) > 0 ? 2.4 : 0.2; }); } };

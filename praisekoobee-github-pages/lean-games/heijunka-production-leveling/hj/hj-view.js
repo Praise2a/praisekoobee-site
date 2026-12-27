@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { freeFrame, watchPanels } from "../../lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const HJV = (window.HJV = {});
 const WORK = ["cut", "form", "weld", "insp", "pack"];
@@ -17,7 +19,8 @@ const PRESETS = {
   line: { p: [-4, 21, 22], t: [-4, 0, -7] },
   inventory: { p: [-8, 24, 32], t: [-8, 0, 7] },
   schedule: { p: [-9, 10, 14], t: [-9, 2.6, -1] },
-  flow: { p: [-1, 72, 6], t: [-1, 0, 0] }
+  flow: { p: [-1, 72, 6], t: [-1, 0, 0] },
+  yard: { p: [-52, 26, 56], t: [-26, 0, 24] }
 };
 const mats = {};
 function mat(c, r, m, e, ei) { const k = [c, r, m, e, ei].join("|"); return mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.6 : r, metalness: m || 0, emissive: e || 0, emissiveIntensity: ei || 0 })); }
@@ -33,12 +36,12 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = !opts.lite; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x181d23); scene.fog = new THREE.Fog(0x181d23, 120, 260);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x181d23); scene.fog = new THREE.Fog(0x181d23, 150, 320);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
   const camera = new THREE.PerspectiveCamera(34, 1.7, 0.5, 400); camera.position.set(...PRESETS.all.p);
   const controls = new OrbitControls(camera, canvas); controls.target.set(...PRESETS.all.t); controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 5; controls.maxDistance = 120; controls.screenSpacePanning = false; controls.enablePan = true;
-  const clampT = { min: new THREE.Vector3(-45, 0, -25), max: new THREE.Vector3(45, 8, 25) };
+  const clampT = { min: new THREE.Vector3(-70, 0, -25), max: new THREE.Vector3(45, 8, 60) };
   scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.95));
   const sun = new THREE.DirectionalLight(0xfff1dc, 1.8); sun.position.set(16, 50, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 30; sc.bottom = -30; sc.near = 5; sc.far = 140; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
@@ -48,7 +51,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const surround = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: 0x1b2026, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
-  [[0, -28.4, 100, 0.4], [0, 28.4, 100, 0.4]].forEach((w) => box(scene, w[2], 3.2, w[3], w[0], 1.6, w[1], mat(0x3a424b, 0.9), false));
+  [[0, -28.4, 100, 0.4], [-42.6, 28.4, 15.2, 0.4], [16.6, 28.4, 67.2, 0.4]].forEach((w) => box(scene, w[2], 3.2, w[3], w[0], 1.6, w[1], mat(0x3a424b, 0.9), false));   // the south wall has a gate for the trucks
   [-50.2, 50.2].forEach((x) => box(scene, 0.4, 3.2, 56, x, 1.6, 0, mat(0x3a424b, 0.9), false));
   const routeM = new THREE.MeshBasicMaterial({ color: 0xe8b83a, transparent: true, opacity: 0.55 });
   function route(x0, z0, x1, z1) { const L = Math.hypot(x1 - x0, z1 - z0), r = new THREE.Mesh(new THREE.BoxGeometry(L, 0.02, 0.18), routeM); r.position.set((x0 + x1) / 2, 0.03, (z0 + z1) / 2); r.rotation.y = -Math.atan2(z1 - z0, x1 - x0); scene.add(r); }
@@ -125,11 +128,16 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   });
   // customer shipping: dock and truck
   station("ship", (g) => {
-    box(g, 7, 0.2, 6, 0, 0.1, 0, dark); box(g, 7, 3.6, 0.3, 0, 1.9, -3.1, mat(0x4a525b, 0.7)); box(g, 3.2, 3, 0.1, 0, 1.6, -2.9, mat(0x1d2126, 0.9), false);
-    box(g, 6, 0.8, 1.6, 0, 0.5, 2.4, yellow); tower(g, -3.1, 0, 1.6, "ship");
+    box(g, 7, 1.2, 6, 0, 0.6, 0, dark); box(g, 7.1, 0.06, 0.3, 0, 1.23, 2.9, yellow); box(g, 7, 3.6, 0.3, 0, 1.9, -3.1, mat(0x4a525b, 0.7)); box(g, 3.2, 3, 0.1, 0, 1.6, -2.9, mat(0x1d2126, 0.9), false);
+    tower(g, -3.1, 0, 1.6, "ship");
   });
-  const truck = new THREE.Group(); box(truck, 7.5, 3, 2.6, -1.2, 2.0, 0, mat(0xdadee2, 0.5, 0.3)); box(truck, 2, 2.4, 2.4, 3.6, 1.7, 0, mat(0x2d5a8a, 0.4, 0.4)); [-3.4, 0.6, 3.6].forEach((x) => [-1.1, 1.1].forEach((z) => { const w = cyl(truck, 0.6, 0.4, x, 0.6, z, mat(0x1a1a1a, 0.8), 16); w.rotation.x = Math.PI / 2; }));
-  truck.position.set(POS.ship[0], 0, 17.5); truck.rotation.y = Math.PI / 2; truck.visible = false; scene.add(truck);
+  // the shipping dock is 1.2 m high, so a trailer floor meets it; trucks drive in on an asphalt yard south of the plant
+  const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const fgrp = new THREE.Group(); fgrp.position.set(POS.ship[0], 1.2, POS.ship[1] + 2.9); fgrp.rotation.y = Math.PI / 2; scene.add(fgrp);
+  const fleet = createFleet(THREE, { scene: fgrp, mergeGeometries, yardY: -1.2, reduced: reducedMotion });
+  const shipDock = fleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: fleet.palletGeo("carton"), palletMat: fleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
+  { const yq = fleet.addAsphalt(-80, 0, -36, 36); yq.position.y = -1.18; }
+  fleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
 
   /* ---------- the heijunka box on the wall ---------- */
   const bd = { x: -12, z: 0.2, cols: 24, w: 14 };
@@ -204,6 +212,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   }
   const cnt = [0, 0, 0], slotN = {};
   api.setTime = function (t) {
+    api.simAt = performance.now();
     if (!res) return;
     if (Math.abs(t - lastT) > 3 || t < lastT) snap = true; lastT = t;
     if (t < (res.units[lo] ? res.units[lo].rel : 0) || lo > 0 && res.units[lo - 1] && res.units[lo - 1].leave + 2 >= t) lo = 0;
@@ -237,10 +246,11 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
     api.fg = fg;
     // truck for the nearest pickup that moved something
     let tk = null; for (const e of res.ev) { if (e.ship[0] + e.ship[1] + e.ship[2] > 0 && t >= e.t - 14 && t <= e.t + 10) { tk = e; break; } }
-    truck.visible = !!tk; api.truckEv = tk;
+    if (tk && tk !== api.truckEv) shipDock.request(3); api.truckEv = tk;
     api.status = status; api.counts = counts;
     api.board(t);
   };
+  api.fleet = fleet; if (reducedMotion) fleet.setMotion(false); if (opts.lite) fleet.motion = false;
   api.board = function (t) {
     if (!res) return; const d = res.cal.dayOf(t), S = res.cal.start(d), n = board.cols.length;
     if (n && board.pitch) { const c = Math.max(0, Math.min(n - 1, Math.floor((t - S) / board.pitch))); const ok = t >= S && t < res.cal.end(d); hl.visible = ok && board.atPitch; hl.position.x = -6.3 + (c + 0.5) * (12.6 / bd.cols); hl.scale.x = 12.6 / bd.cols / 0.5; api.boardCol = c; }
@@ -264,6 +274,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
     if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; api.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.1); const k = tween.t * tween.t * (3 - 2 * tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
+    fleet.update(dt); if (performance.now() - (api.simAt || 0) > 3000) { shipDock.amb = shipDock.amb == null ? 6 : shipDock.amb - dt; if (shipDock.amb <= 0) { shipDock.amb = 75; shipDock.request(3); } }
     // machine motion and lamps
     const st = status || {};
     WORK.forEach((s) => { const c = COL[st[s] || "off"]; const l = lamps[s]; if (l) { l.material.color.setHex(c); l.material.emissive.setHex(c); l.material.emissiveIntensity = st[s] === "idle" || st[s] === "off" ? 0.3 : 1.4; } });
@@ -278,7 +289,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
     Object.keys(POS).forEach((k) => { const p = POS[k]; if (L[k].textContent !== NAMES[k]) L[k].textContent = NAMES[k]; place(L[k], p[0], 4.4, p[1], opts.lite); });
     WORK.forEach((k) => { const q = counts[k] || 0, p = POS[k], dir = k === "pack" ? 1 : -1, tx = q + " waiting"; if (LQ[k].textContent !== tx) LQ[k].textContent = tx; place(LQ[k], p[0] + dir * 5.4, 1.7, p[1] + (p[1] < 0 ? -0.2 : 0.2), opts.lite || q < 1); });
     place(lBoard, bd.x, 0.4, bd.z + 1.6, opts.lite || false);
-    if (truck.visible && api.truckEv) { const e = api.truckEv, tx = "Pickup: A " + e.ship[0] + ", B " + e.ship[1] + ", C " + e.ship[2] + (e.late[0] + e.late[1] + e.late[2] ? " (late " + (e.late[0] + e.late[1] + e.late[2]) + ")" : ""); if (lTruck.textContent !== tx) lTruck.textContent = tx; place(lTruck, POS.ship[0], 5, 17.5, false); } else lTruck.style.visibility = "hidden";
+    if (api.truckEv) { const e = api.truckEv, tx = "Pickup: A " + e.ship[0] + ", B " + e.ship[1] + ", C " + e.ship[2] + (e.late[0] + e.late[1] + e.late[2] ? " (late " + (e.late[0] + e.late[1] + e.late[2]) + ")" : ""); if (lTruck.textContent !== tx) lTruck.textContent = tx; place(lTruck, POS.ship[0], 5, 17.5, false); } else lTruck.style.visibility = "hidden";
     if (dtOverride != null || tween) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
   };
