@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {gatePose,visitorPose,roadFlow,RoadLanes} from '../vehicle-flow.js'
+import {gatePose,visitorPose,roadFlow,RoadLanes,GateSensors,gateSensor,gateArmAngle} from '../vehicle-flow.js'
 for(const route of [p=>gatePose('receiving',p),p=>gatePose('dispatch',p),visitorPose]){
  let previous=route(0)
  for(let i=1;i<=12000;i++){
@@ -24,3 +24,25 @@ for(let i=0;i<5000;i++){
  cars=c
 }
 console.log('PASS: 36,000 forward tangent samples, one-way gate routes, directional road lanes, safe headway and blocked-lane yielding')
+
+for(const gate of Object.values(GateSensors)){
+ assert.equal(gateSensor([],gate).open,false,'Empty gate must remain closed')
+ for(let x=-49;x<=49;x+=.1)for(const heading of [0,Math.PI]){
+  assert.equal(gateSensor([{x,z:RoadLanes.west,heading,visible:true}],gate).open,false,'Parallel road traffic must not open a gate')
+  assert.equal(gateSensor([{x,z:RoadLanes.east,heading,visible:true}],gate).open,false)
+ }
+ assert.equal(gateSensor([{x:gate.x,z:gate.z,heading:Math.PI/2,authorized:false}],gate).open,false)
+ let angle=1.43; for(let i=0;i<50;i++)angle=gateArmAngle(angle,{open:false,crossing:false});assert.equal(angle,0,'The arm must settle exactly closed')
+}
+for(const kind of ['receiving','dispatch']){
+ let entrySeen=false,exitSeen=false
+ for(let i=0;i<=10000;i++){
+  const p=i/10000,pose=gatePose(kind,p),vehicle={x:pose.position[0],z:pose.position[1],heading:pose.heading,visible:true}
+  const a=gateSensor([vehicle],GateSensors.entry),b=gateSensor([vehicle],GateSensors.exit)
+  assert.ok(!(a.open&&b.open),'Only the gate actually used can open')
+  if(a.crossing)entrySeen=true;if(b.crossing)exitSeen=true
+  if(p>=.4&&p<=.66)assert.ok(!a.open&&!b.open,'Both gates must close while truck is parked inside')
+ }
+ assert.ok(entrySeen&&exitSeen,'Scheduled carrier activates both of its gates')
+}
+console.log('PASS: no activation for 3,920 passing-road positions, parked trucks, unauthorized vehicles or empty gates; both route crossings detected')
