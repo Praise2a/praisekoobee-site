@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* Preview only: an in-memory store seeded with demo progress. #mixed (default), #all or #none. Not part of the site. */
+(function(){
+  var parts=(location.hash||'#mixed').slice(1).split('-'), mode=parts[0], mem={}, built=false; if(['mixed','none','all'].indexOf(mode)<0) mode='all'; if(parts.indexOf('modern')>=0) window.SSCERT_DESIGN='modern'; if(parts.indexOf('badge')>=0) window.SSCERT_DESIGN='badge'; if(parts.indexOf('sigma')>=0) window.SSCERT_DESIGN='sigma'; if(parts.indexOf('prestige')>=0) window.SSCERT_DESIGN='prestige'; if(parts.indexOf('bright')>=0) window.SSCERT_DESIGN='prestige-bright';
+  if(mode==='all') mem['pk-ssz-cert-name']='Sample Participant';
+  function build(){
+    built=true; var D=window.SSDATA; if(!D) return;
+    var st={v:1,lessons:{},last:{},hist:{}}, t='2026-12-27T15:30:00.000Z';
+    D.belts.forEach(function(b){
+      var ls=[]; b.domains.forEach(function(d){d.sections.forEach(function(s){s.lessons.forEach(function(l){ls.push(l)})})});
+      var n=mode==='none'?0:mode==='all'?ls.length:({yellow:ls.length,green:ls.length,black:40,master:0})[b.id]||0;
+      ls.slice(0,n).forEach(function(l){st.lessons[l.id]={id:l.id,status:'complete',started:t,updated:t,reviewedAt:t}});
+    });
+    mem['pk-ssz-v1']=JSON.stringify(st);
+  }
+  var fake={getItem:function(k){if(k==='pk-ssz-v1'&&!built)build();return k in mem?mem[k]:null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]},clear:function(){mem={}},key:function(i){return Object.keys(mem)[i]||null},get length(){return Object.keys(mem).length}};
+  try{Object.defineProperty(window,'localStorage',{value:fake,configurable:true})}catch(e){}
+  addEventListener('hashchange',function(){location.reload()});
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Certificate samples</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#e9e6df;font:15px Arial,sans-serif;color:#111}main{max-width:1100px;margin:0 auto;padding:20px}h2{font:600 18px Arial;margin:28px 0 10px}img{width:100%;height:auto;display:block;box-shadow:0 6px 22px rgba(0,0,0,.18)}body.one main{padding:12px;max-width:none;display:flex;justify-content:center}body.one h2{display:none}body.one img{width:auto;max-width:100%;max-height:calc(100vh - 24px)}</style>
+</head><body><main id="m"></main>
+<script src="ss-data.js"></script><script src="ss.js"></script><script src="ss-cert.js"></script>
+<script>{const run=()=>{const m=document.getElementById('m');const ps=location.hash.slice(1).split('-'),one=ps.filter(x=>SSDATA.belts.some(b=>b.id===x))[0],only=ps.indexOf('modern')>=0?['modern']:ps.indexOf('badge')>=0?['badge']:ps.indexOf('sigma')>=0?['sigma']:ps.indexOf('bright')>=0?['prestige-bright']:ps.indexOf('prestige')>=0?['prestige']:ps.indexOf('classic')>=0?['classic']:['classic','modern','badge','sigma','prestige','prestige-bright'];if(one)document.body.className='one';SSDATA.belts.filter(b=>!one||b.id===one).forEach(b=>{const st=SSCert.status(b);only.forEach(d=>{const h=document.createElement('h2');h.textContent=b.name+', version '+({classic:'1 (classic)',modern:'2 (modern)',badge:'3 (your template)',sigma:'4 (bell curve)',prestige:'5 (navy and gold)','prestige-bright':'5b (white)'})[d];const i=new Image();i.src=SSCert.draw(b,'Sample Participant',st,!st.open,d).toDataURL();m.append(h,i)})})};document.fonts.load('76px "Great Vibes"').then(run,run)}</script>
+</body></html>
