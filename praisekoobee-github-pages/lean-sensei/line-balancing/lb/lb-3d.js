@@ -8,6 +8,7 @@
      view.play(trace)           trace: {order:[station idx], S, D, p, N, cycle}  or null
      view.at(t)                 show simulated time t (model units)
      view.render(dt), view.camera(name), view.nudge(), view.onPick(fn), view.dispose()                                     */
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
@@ -22,7 +23,7 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "Blocks are tasks stacked on their station, and a block's height is its time. Click a block, then a station (its name tag, its bench or its pad) to move it there. The stations light up while a task is picked. Below, the line runs on your layout: work queues in front of the slowest station.", key: [["#ff3b2f", "red cap: station is over the target cycle"], ["#d9a441", "task block"], ["#ffe28a", "selected task"], ["#e0b25a", "work waiting at a station"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
-  let model = null, N = 0, x0 = 0, hallInfo = null, lamps = [], labels = [], tools = [], blocks = [], selMat = null, trace = null, tNow = 0, flowFx = null, pickFn = null, t = 0, tray = null;
+  let wfleet = null, wk = [], model = null, N = 0, x0 = 0, hallInfo = null, lamps = [], labels = [], tools = [], blocks = [], selMat = null, trace = null, tNow = 0, flowFx = null, pickFn = null, t = 0, tray = null;
   const MAXI = 600;
   const baseG = (() => { const b = kit.builder(); b.bx("p", 0.95, 0.22, 0.62, 0, 0.11, 0, 0x6d7478); b.bx("m", 0.95, 0.04, 0.05, 0, 0.24, 0.3, 0xa8b0b4); return kit.mergeGeometries(b.L.p.concat(b.L.m), false); })();
   const slabG = new THREE.BoxGeometry(0.85, 0.12, 0.54);
@@ -38,7 +39,7 @@ function create(host, opts) {
     model = m; N = m.stations.length; const allIds = m.stations.reduce((a, s) => a.concat(s.tasks.map((q) => q.id)), []).concat(m.unassigned.map((q) => q.id)).sort();
     m.allIds = allIds; clearAll(); x0 = -(N - 1) * PITCH / 2;
     hallInfo = kit.hall(S, x0 - 14, x0 + (N - 1) * PITCH + 12, 30, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: x0 + (N - 1) * PITCH + 12, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
-    const B = kit.builder();
+    const B = kit.builder(); wk = []; wfleet = createFleet(THREE, { scene: dyn, mergeGeometries: kit.mergeGeometries, yardY: 0, reduced: !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) });
     /* the line: roller conveyor on trestles from the feed end to the dock, with a workbench and operator per station */
     const xa = x0 - 5.5, xb = x0 + (N - 1) * PITCH + 5.5, cl = xb - xa;
     B.bx("m", cl, 0.08, 0.9, xa + cl / 2, 0.8, LINE_Z, 0x5a6166);
@@ -49,7 +50,7 @@ function create(host, opts) {
       B.bx("p", 2.6, 0.1, 1.0, sx - 0.2, 0.95, LINE_Z + 2.0, 0xc9c2b2); B.bx("m", 0.1, 0.95, 0.1, sx - 1.4, 0.47, LINE_Z + 1.6, 0x4f585d); B.bx("m", 0.1, 0.95, 0.1, sx + 1.0, 0.47, LINE_Z + 2.4, 0x4f585d); B.bx("m", 0.1, 0.95, 0.1, sx - 1.4, 0.47, LINE_Z + 2.4, 0x4f585d); B.bx("m", 0.1, 0.95, 0.1, sx + 1.0, 0.47, LINE_Z + 1.6, 0x4f585d);
       B.bx("p", 0.7, 1.1, 0.5, sx + 1.3, 0.55, LINE_Z + 3.0, 0x3a6f9a); B.bx("x", 0.5, 0.35, 0.03, sx + 1.3, 0.9, LINE_Z + 2.74, 0x162228);
       B.bx("m", 0.06, 2.4, 0.06, sx - 1.6, 1.2, LINE_Z - 1.0, COL.dsteel);
-      if (act) kit.person(B, sx, LINE_Z + 1.3, Math.PI, stColor(i) === 0 ? 0xd8e02a : [0xd8e02a, 0xf08a2a][i % 2]);
+      if (act) { const w = wfleet.addWorker({ x: sx, z: LINE_Z + 1.3, rot: Math.PI / 2, scale: 1.2, vest: [0xd8e02a, 0xf08a2a][i % 2], phase: i * 1.3 }); w.active = 0; wk[i] = w; }
       /* station sign on a gantry over the conveyor */
       B.bx("m", 0.1, 2.9, 0.1, sx - 2.2, 1.45, LINE_Z - 1.2, COL.dsteel); B.bx("m", 0.1, 2.9, 0.1, sx + 2.2, 1.45, LINE_Z - 1.2, COL.dsteel); B.bx("m", 4.5, 0.1, 0.1, sx, 2.9, LINE_Z - 1.2, COL.dsteel);
       /* yamazumi pad */
@@ -156,10 +157,10 @@ function create(host, opts) {
         const sel = model.selected, here = sel && s.tasks.some((q) => q.id === sel);
         if (sel && !here) { txt = "click to put " + sel + " here"; warn = false; }
         lamp.material.color.setHex(col); lamp.material.emissive.setHex(col === 0x404448 ? 0 : col); lb.draw("Station " + (i + 1), txt, warn, sel && !here ? "#ffe28a" : "");
-        tool.position.y = tool.userData.home + (on ? 0.25 * Math.sin(t * 7 + i) : 0.35);
+        tool.position.y = tool.userData.home + (on ? 0.25 * Math.sin(t * 7 + i) : 0.35); if (wk[i]) wk[i].active = on ? 1 : 0;
       });
       if (flowFx && info.finished != null) flowFx.fin.draw("Finished", info.finished + " unit" + (info.finished === 1 ? "" : "s"), false);
-      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
+      if (wfleet) wfleet.update(dt); if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       const w = (N - 1) * PITCH, cx = 0;
