@@ -229,3 +229,9 @@ function spread(k,rows,y,x,target,confidence,{first,second},num){
 }
 
 lessons.push(['Power and Sample Size · 1-Sample Z','Stat → Power and Sample Size → 1-Sample Z','Plan a test against a fixed mean.','The curve shows detection probability for each true shift. At zero the rejection probability equals α. The orange point marks the planned positive shift. Equal negative shifts have the same power. Assume independent normal readings and a known population standard deviation.','What does 90% power mean for the specified shift?','About 9 in 10 repeated studies detect that shift','The process has a 90% chance of being on target','Power is conditional on a particular true shift and sampling design.'])
+
+for(const [name,q,right,wrong,why] of [
+ ['1-Sample t','Why plan with t when pilot data provide a spread estimate?','The study will estimate the unknown population spread','A pilot estimate makes population spread known','Estimating spread adds uncertainty, especially with few tubes.'],
+ ['2-Sample t','The output gives 86 per group. How many independent tubes are needed?','172','86','This balanced design assigns 86 tubes to each of two groups.'],
+ ['Paired t','Which variability estimate belongs in this design?','Standard deviation of within-tube differences','Standard deviation of all readings pooled together','Pairing removes shared tube effects. Preserve the link between readings.']
+])lessons.push(['Power and Sample Size · '+name,'Stat → Power and Sample Size → '+name,'Plan a two-sided test.','The horizontal axis shows the true signed difference. The orange point marks power at the planned difference. At zero the curve reaches α. Power depends on the assumed spread and independent sampling units.',q,right,wrong,why])

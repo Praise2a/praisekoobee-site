@@ -89,3 +89,12 @@ formulas.push(
 formulas.push([tex`For wall thickness $Y$, test $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$. Let $\Delta=\mu-\mu_0$, $c=z_{1-\alpha/2}$ and $\Phi$ be the standard normal cumulative distribution function. Choose the smallest integer $n$ meeting the power target.`,
  ['Standardized shift',tex`\lambda=\frac{\Delta\sqrt n}{\sigma}`],
  ['Two-sided power',tex`1-\beta=\Phi(\lambda-c)+\Phi(-\lambda-c)`]])
+
+for(const [design,eq] of [
+ [tex`For wall thickness $Y$, $\Delta=\mu-\mu_0$ measures departure from target. Use a planning value for $\sigma$.`,tex`\nu=n-1,\quad\lambda=\frac{\Delta\sqrt n}{\sigma}`],
+ [tex`Setup $X$ defines two independent groups of $n$ tubes each. For wall thickness $Y$, $\Delta=\mu_1-\mu_2$ and $\sigma$ is the common within-group standard deviation.`,tex`\nu=2n-2,\quad\lambda=\frac{\Delta}{\sigma}\sqrt{\frac n2}`],
+ [tex`For gages $X$ and readings $Y$, let $D_i=Y_{iA}-Y_{iB}$ and $\Delta=E[D_i]$. Use $n$ independent pairs and the standard deviation $\sigma_D$ of their differences.`,tex`\nu=n-1,\quad\lambda=\frac{\Delta\sqrt n}{\sigma_D}`]
+])formulas.push([design+tex` Test $H_0:\Delta=0$ against $H_1:\Delta\ne0$. Here $F_{\nu,\lambda}$ is the noncentral t cumulative distribution function.`,
+ ['Degrees of freedom and noncentrality',eq],
+ ['Critical value',tex`c=t_{1-\alpha/2,\nu}`],
+ ['Two-sided power',tex`1-\beta=F_{\nu,\lambda}(-c)+1-F_{\nu,\lambda}(c)`]])

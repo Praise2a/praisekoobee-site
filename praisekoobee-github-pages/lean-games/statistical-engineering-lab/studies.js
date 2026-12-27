@@ -190,3 +190,32 @@ studies.push({
  read:'Compare target and actual power. Whole tubes make actual power slightly higher than requested in many designs. Try halving the difference and compare the inspection burden.',
  act:'Record the assumptions before sampling. If only 30 tubes are available, solve for power and decide whether the risk of missing the shift is acceptable.'
 })
+
+studies.push({
+ title:'How many tubes should verify the new sizing rolls?',
+ problem:'A pilot run suggests a wall thickness standard deviation of 0.020 mm. The population spread is unknown. A departure of 0.010 mm from 5.000 mm requires investigation.',
+ impact:'Releasing the rolls after a small trial risks missing a sustained wall shift.',
+ aim:'Plan a two-sided test of one mean at 5% significance and 90% power.',
+ why:'A fixed target and one sample call for a one-sample t design. The pilot spread is a planning assumption. Estimate spread again during the test.',
+ sample:'Select independent tubes through a stable run. Check approximate normality and avoid clustering measurements on one coil.',
+ read:'Compare the sample requirement with the known-spread Z plan. Student’s t accounts for estimating spread from the study.',
+ act:'Repeat with 0.025 mm spread to check sensitivity before booking inspection time.'
+},{
+ title:'How many tubes should compare two forming setups?',
+ problem:'Setup A and setup B produce different tubes. A 0.010 mm difference in mean wall thickness matters. Pilot data suggest a common within-setup standard deviation of 0.020 mm.',
+ impact:'An underpowered comparison may overlook a setup that shifts material consumption.',
+ aim:'Plan equal independent groups for 90% power at 5% two-sided significance.',
+ why:'Setup (X) has two independent groups. Wall thickness (Y) is continuous. The pooled t design assumes normal populations with equal variances.',
+ sample:'Balance grade and coil source. Randomize independent experimental units. Tubes from one shared setup run may be correlated. Use replicated runs if setup is assigned by run.',
+ read:'Sample size applies to each setup. Double it for total tubes. The standard deviation describes variation within a setup.',
+ act:'Verify the equal-spread assumption. Replan if variability differs materially or allocation is unequal.'
+},{
+ title:'How many tubes should compare two thickness gages?',
+ problem:'Each tube is measured by both gages at the same mark. The pilot standard deviation of paired differences is 0.020 mm. A mean bias of 0.010 mm matters.',
+ impact:'A systematic offset could change which tubes pass inspection.',
+ aim:'Plan complete pairs for 90% power to detect bias in either direction at 5% significance.',
+ why:'Gage (X) changes within each tube. Analyze the difference in readings (Y) on each tube. Assume approximately normal differences independent across tubes.',
+ sample:'Randomize gage order. Match by tube and location. Keep one complete pair per independent tube and define the sign as A minus B.',
+ read:'Each pair needs two readings. Missing one reading removes the pair. Use the spread of the differences, even if individual gage readings vary much more.',
+ act:'Budget for incomplete pairs. Assess agreement separately because a test of mean bias cannot establish interchangeability.'
+})
