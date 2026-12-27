@@ -18,7 +18,7 @@ with sync_playwright() as p:
    active=int(page.locator('.fyPortfolio button[aria-pressed="true"]').get_attribute('data-mill'));page.locator(f'.fyPortfolio button[data-mill="{1-active}"]').click()
  assert page.locator('#go').count()
  page.locator('.fyPortfolio button[data-mill="1"]').click()
- page.locator('button[data-jump="fyVisual"]').click();page.locator('.fyYardCanvas canvas').wait_for(timeout=30000)
+ page.locator('.fyQuickNav button[data-jump="fyVisual"]').click();page.locator('.fyYardCanvas canvas').wait_for(timeout=30000)
  page.wait_for_function("document.querySelector('#fyYardTrace').textContent.includes('S-C')",timeout=30000)
  page.select_option('#fyCamera',label='Aerial');page.select_option('#fyspeed','3600');page.click('#go')
  tag=page.locator('.materialTraceTag[data-material-kind="receiving"]:not([hidden])')

@@ -6,11 +6,11 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1440,'height':1000});page.add_init_script('let x=171; Math.random=()=>{x=x*16807%2147483647;return x/2147483647}')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')+'?view=campaign&flat=1');page.locator('#source').wait_for();page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
- page.locator('button[data-jump="fyTraceability"]').click()
+ page.locator('.fyQuickNav button[data-jump="fyTraceability"]').click()
  assert page.locator('#fyTraceability').is_visible()
  assert 'N-C0000001' in page.locator('#fyTraceability').inner_text()
  assert 'Opening balance · heat unknown' in page.locator('#fyTraceability').inner_text()
- page.locator('button[data-jump="fyEnterprise"]').click();page.check('#fyManagedSupply');page.select_option('#fyPOSupplier','0');page.select_option('#fyPOQty','240');page.click('#fyCreatePO')
+ page.locator('.fyQuickNav button[data-jump="fyEnterprise"]').click();page.check('#fyManagedSupply');page.select_option('#fyPOSupplier','0');page.select_option('#fyPOQty','240');page.click('#fyCreatePO')
  for target in [1,2,3]:
   for i in range(35):
    if page.locator('#go').count(): break
@@ -27,7 +27,7 @@ with sync_playwright() as p:
  state=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))")
  for plant in state['mills']:assert all(r['trace']['status']=='Reconciled' for r in plant['history'])
  assert state['mills'][0]['trace']['prefix']=='N' and state['mills'][1]['trace']['prefix']=='S'
- page.locator('.fyPortfolio button[data-mill="0"]').click();page.locator('button[data-jump="fyTraceability"]').click()
+ page.locator('.fyPortfolio button[data-mill="0"]').click();page.locator('.fyQuickNav button[data-jump="fyTraceability"]').click()
  assert 'Balanced' in page.locator('#fyTraceability').inner_text()
  first=state['mills'][0]['history'][0]['trace']['batches'][0]
  query=first['inputs'][0]['coil'];page.fill('#fyTraceSearch',query);page.locator('#fyTraceFind').click()

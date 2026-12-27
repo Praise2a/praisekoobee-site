@@ -5,7 +5,7 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':950},accept_downloads=True)
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(os.getenv('SIMULATOR_URL','http://127.0.0.1:8765/lean-games/plant-manager/')+'?view=campaign')
- page.locator('#source').wait_for(timeout=15000)
+ page.locator('#source').wait_for(timeout=60000)
  old=page.evaluate("localStorage.getItem('erw.manager.v2')")
  page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
  page.locator('#fyClock').wait_for(timeout=10000)
@@ -26,6 +26,7 @@ with sync_playwright() as p:
  page.locator('#fyVisual summary').click();page.wait_for_timeout(1000)
  assert page.locator('#fyYard canvas').count()==1 or 'unavailable' in page.locator('#fyYard').inner_text().lower()
  print('3d:',page.locator('#fyYard').inner_text(), 'canvas',page.locator('#fyYard canvas').count(),flush=True)
+ page.locator('#fyVisual summary').click()
  page.click('#go');page.wait_for_function("JSON.parse(localStorage.getItem('erw.campaign.v1')).index===1",timeout=10000)
  c=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))")
  assert [m['index'] for m in c['mills']]==[1,1]

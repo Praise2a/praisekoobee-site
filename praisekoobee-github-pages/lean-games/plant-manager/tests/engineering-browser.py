@@ -5,7 +5,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-gpu'])
  ctx=b.new_context(viewport={'width':1280,'height':960});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')+'?view=campaign&flat=1');page.locator('#source').wait_for();page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
- page.locator('button[data-jump="fyLabs"]').click();assert page.locator('.fyLabGrid section').count()==9
+ page.locator('.fyQuickNav button[data-jump="fyLabs"]').click();assert page.locator('.fyLabGrid section').count()==9
  with ctx.expect_page() as new:
   page.locator('.fyLabGrid section').nth(6).get_by_role('link',name='Open lab').click()
  lab=new.value;lab.get_by_text('Send recommendation to mill',exact=True).wait_for(timeout=30000)

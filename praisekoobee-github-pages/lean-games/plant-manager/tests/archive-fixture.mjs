@@ -7,6 +7,7 @@ import {configureDisruptions,disruptionPlan,scheduleMitigation} from '../disrupt
 import {scheduleTraining,trainingOptions,reviewEmployee} from '../talent.js'
 import {setHeatManaged,scheduleHeatReview,scheduleMSA,msaParts} from '../engineering-studies.js'
 import {pipe} from '../engine.js'
+import {enableCareer} from '../executive.js'
 import {createCampaign,advanceCampaign,extendCampaign} from '../campaign.js'
 import {prepare,closeShift} from '../fiscal.js'
 import {setWorkforceEnabled,recordAbsence,crewRoster,bookRelief} from '../workforce.js'
@@ -24,7 +25,8 @@ import {configurePredictive} from '../predictive-maintenance.js'
 import {enableSafetyManagement,reportObservation,investigateSafety,scheduleSafetyAction,completeSafetyTraining,verifySafetyAction,reviewSafetyEffectiveness,safetyCases,trainingModules} from '../safety-management.js'
 const dest=process.argv[2],mode=process.argv[3]||'short'
 let c=createCampaign('2028-01',{legacy:[],plans:[],fiscal:[]},'fresh');c.uid='archive-test-'+mode;c.revision=1
-const target=mode==='long'?2922:process.env.ARCHIVE_PROCUREMENT==='1'?65:process.env.ARCHIVE_INTERLOCKS==='1'?70:process.env.ARCHIVE_FINISHING==='1'?75:process.env.ARCHIVE_DISRUPTIONS==='1'?80:process.env.ARCHIVE_TALENT==='1'?85:process.env.ARCHIVE_STUDIES==='1'?90:process.env.ARCHIVE_FACILITY==='1'?95:process.env.ARCHIVE_AUX==='1'?100:process.env.ARCHIVE_FLOW==='1'?125:process.env.ARCHIVE_CREDIT==='1'?140:process.env.ARCHIVE_TREASURY==='1'?160:process.env.ARCHIVE_SPARES==='1'?180:240
+if(mode==='yearend')enableCareer(c)
+const target=mode==='yearend'?c.limit:mode==='long'?2922:process.env.ARCHIVE_PROCUREMENT==='1'?65:process.env.ARCHIVE_INTERLOCKS==='1'?70:process.env.ARCHIVE_FINISHING==='1'?75:process.env.ARCHIVE_DISRUPTIONS==='1'?80:process.env.ARCHIVE_TALENT==='1'?85:process.env.ARCHIVE_STUDIES==='1'?90:process.env.ARCHIVE_FACILITY==='1'?95:process.env.ARCHIVE_AUX==='1'?100:process.env.ARCHIVE_FLOW==='1'?125:process.env.ARCHIVE_CREDIT==='1'?140:process.env.ARCHIVE_TREASURY==='1'?160:process.env.ARCHIVE_SPARES==='1'?180:240
 if(process.env.ARCHIVE_WORKFORCE==='1')for(const [i,m] of c.mills.entries()){setWorkforceEnabled(m,i,true);const employee=crewRoster(i,m.index)[0];recordAbsence(m,employee.id,'Vacation',2);bookRelief(m,'production')}
 if(process.env.ARCHIVE_QUALITY==='1')for(const [i,m] of c.mills.entries())setQualityEnabled(m,i,true)
 if(process.env.ARCHIVE_SPARES==='1')for(const [i,m] of c.mills.entries())setManagedParts(m,i,true)

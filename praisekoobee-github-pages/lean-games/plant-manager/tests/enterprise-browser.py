@@ -6,7 +6,7 @@ with sync_playwright() as p:
  page=b.new_page(viewport={'width':1280,'height':960});page.add_init_script('let x=171; Math.random=()=>{x=x*16807%2147483647;return x/2147483647}')
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')+'?view=campaign&flat=1');page.locator('#source').wait_for();page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
- page.locator('button[data-jump="fyEnterprise"]').click();page.check('#fyManagedSupply');page.select_option('#fyPOSupplier','0');page.select_option('#fyPOQty','240');page.click('#fyCreatePO');assert 'PO-00001' in page.locator('#fyEnterprise').inner_text()
+ page.locator('.fyQuickNav button[data-jump="fyEnterprise"]').click();page.check('#fyManagedSupply');page.select_option('#fyPOSupplier','0');page.select_option('#fyPOQty','240');page.click('#fyCreatePO');assert 'PO-00001' in page.locator('#fyEnterprise').inner_text()
  page.select_option('#fyWOAsset','1');page.select_option('#fyWODue','0');page.select_option('#fyWOTech','1');page.click('#fyCreateWO');assert 'WO-00001' in page.locator('#fyEnterprise').inner_text()
  state=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))");assert state['mills'][0]['erp']['orders'][0]['due']==1;assert state['mills'][0]['cmms']['orders'][0]['asset']==1;assert not state['mills'][1].get('erp')
  if os.getenv('ENTERPRISE_SCREENSHOT'):page.locator('#fyEnterprise').evaluate('(e)=>e.scrollIntoView({block:"start"})');page.screenshot(path=os.environ['ENTERPRISE_SCREENSHOT'])

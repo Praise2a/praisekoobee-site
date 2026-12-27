@@ -208,7 +208,7 @@ export function grounds(host,onDepartment,options={}){
  const snowGeometry=new T.BufferGeometry(),snowPositions=new Float32Array(rainCount*3);snowGeometry.setAttribute('position',new T.BufferAttribute(snowPositions,3));const snow=new T.Points(snowGeometry,new T.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:.75}));snow.visible=false;scene.add(snow)
  // The yard borrows the legacy mill's user-activated audio context, or creates
  // its own user-activated context in the unified workspace. No autoplay.
- let audioMix=null,audioContext=null,audioEnabled=false,audioActive=true,viewportAudible=true,ownsAudio=false
+ let audioMix=null,audioContext=null,audioEnabled=false,audioActive=true,viewportAudible=true,viewportVisible=true,ownsAudio=false
  const previousAudio=new Map()
  const audioButton=options.sound?null:document.createElement('button')
  if(audioButton){audioButton.type='button';audioButton.className='yardSoundButton';audioButton.textContent='🔇 Yard sound off';audioButton.setAttribute('aria-pressed','false');host.append(audioButton)
@@ -221,7 +221,15 @@ export function grounds(host,onDepartment,options={}){
  function setAudioActive(active){audioActive=active;if(!active)muteAudio()}
  const visibilityAudio=()=>{if(document.hidden)muteAudio()}
  document.addEventListener('visibilitychange',visibilityAudio)
- const audioObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{viewportAudible=entries[0].intersectionRatio>.08;if(!viewportAudible)muteAudio()},{threshold:[0,.08,1]}):null
+ // Keep the model/telemetry current offscreen, but do not submit expensive
+ // WebGL frames to the GPU while the player is working in another panel.
+ const audioObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  const wasVisible=viewportVisible
+  viewportVisible=entries[0].isIntersecting
+  viewportAudible=entries[0].intersectionRatio>.08
+  if(!viewportAudible)muteAudio()
+  if(viewportVisible&&!wasVisible&&!document.hidden&&lastDraw)api.draw(...lastDraw)
+ },{threshold:[0,.08,1]}):null
  audioObserver?.observe(host)
  function audioVehicle(id,g,height,now){
   const p=[g.position.x,height,g.position.z],prev=previousAudio.get(id);previousAudio.set(id,{p,now})
@@ -275,7 +283,7 @@ export function grounds(host,onDepartment,options={}){
   const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(walk?.active||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
- view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshLabels();refreshMaterialTags()}})
+ view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){if(viewportVisible&&!document.hidden)renderer.render(scene,cam);refreshLabels();refreshMaterialTags()}})
  let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
  const audioTimer=setInterval(()=>{if(!lastDraw||document.hidden||!audioActive||!viewportAudible||!host.clientWidth||options.audible?.()===false){muteAudio();return}const now=performance.now();if(now-lastOrbitTime>(hardware?90:440))api.draw(...lastDraw);updateAudio(now,lastDraw[2],lastDraw[4],lastDraw[6],lastDraw[7])},110)
  const api={view,setAudioActive,dispose(){walk?.dispose();clearInterval(audioTimer);document.removeEventListener('visibilitychange',visibilityAudio);audioObserver?.disconnect();audioMix?.dispose();if(ownsAudio)audioContext?.close().catch(()=>{});audioButton?.remove();lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();materialLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
@@ -328,7 +336,7 @@ export function grounds(host,onDepartment,options={}){
   })
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)
   beacon.material.color.set(fault?(Math.floor(t*2)%2?0xff1f00:0x711608):active?0x00ff94:gold)
-  const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;if(!walk?.active)controls.update();renderer.render(scene,cam);refreshLabels();refreshMaterialTags()
+  const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;if(!walk?.active)controls.update();if(viewportVisible&&!document.hidden)renderer.render(scene,cam);refreshLabels();refreshMaterialTags()
  }}
  if(options.walkNavigation)walk=createWalkController({host,canvas:renderer.domElement,camera:cam,orbit:controls,type:'yard',onStart:()=>{follow=orbitMode=spin=false;orbitLabels.hidden=spinButton.hidden=true;scene.fog.near=48;scene.fog.far=175},onChange:()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshMaterialTags()}},onVisit:id=>options.onWalkVisit?.(id),onExit:()=>{view(lastView);if(lastDraw)api.draw(...lastDraw)}})
  return api
