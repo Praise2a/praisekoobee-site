@@ -1,12 +1,16 @@
 """Long-campaign browser migration, persistence, guarded revision and lab bridge."""
-import os,json,pathlib,subprocess,tempfile
+import os,json,pathlib,subprocess,tempfile,shutil
 from playwright.sync_api import sync_playwright
 fixtures=tempfile.TemporaryDirectory()
 def fixture(env,mode):
  path=pathlib.Path(os.getenv(env,str(pathlib.Path(fixtures.name)/(mode+'.json'))))
  if not path.exists():subprocess.run(['node',str(pathlib.Path(__file__).with_name('archive-fixture.mjs')),str(path),mode],check=True)
- return path.read_text()
-short=fixture('ARCHIVE_SHORT','short');long=fixture('ARCHIVE_LONG','long');short_shifts=json.loads(short)['index']
+ return path
+short=fixture("ARCHIVE_SHORT","short").read_text();long=fixture("ARCHIVE_LONG","long");short_shifts=json.loads(short)["index"]
+# Fetch the large fixture from the local test server instead of transferring a
+# nearly 100 MB JSON string through Python, Playwright, CDP and Chromium copies.
+# TemporaryDirectory cleans up the served fixture even if the test aborts.
+served=tempfile.TemporaryDirectory(prefix=".archive-fixture-",dir=pathlib.Path(__file__).resolve().parents[1]);fixture_path=pathlib.Path(served.name)/"campaign.json";shutil.copyfile(long,fixture_path);fixture_url="./"+pathlib.Path(served.name).name+"/campaign.json"
 url=os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-gpu'])
@@ -31,7 +35,7 @@ with sync_playwright() as p:
  ctx.close()
  # New profile: a full 4-year fixture exceeds normal localStorage limits.
  ctx=b.new_context(viewport={'width':1280,'height':940});page=ctx.new_page();page.goto(url+'?view=legacy&flat=1');page.locator('#unified').wait_for()
- page.evaluate("""async(raw)=>{const m=await import('./campaign-storage.js?v=archive1');await m.writeArchive(localStorage,'erw.campaign.v1',JSON.parse(raw),0)}""",long)
+ page.evaluate("""async(url)=>{const m=await import('./campaign-storage.js?v=archive1');const response=await fetch(url);if(!response.ok)throw Error("Fixture unavailable");await m.writeArchive(localStorage,'erw.campaign.v1',await response.json(),0)}""",fixture_url)
  page.click('#unified');page.locator('#extend').wait_for(timeout=60000);page.click('#extend');page.locator('#fyClock').wait_for(timeout=60000)
  page.wait_for_function("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return c.years===5&&c.index===2922&&c.mills.every(g=>g.history.length===2922)}",timeout=60000)
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
