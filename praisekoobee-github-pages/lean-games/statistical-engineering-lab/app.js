@@ -1,3 +1,4 @@
+import {training} from './curriculum.js?v=path25'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=practice24'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
@@ -29,11 +30,11 @@ import {studies} from './studies.js?v=laney21'
 import {analyze,lessons,fmt} from './methods.js?v=laney21'
 import {esc,plot} from './plot.js?v=ci13'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
-let columns,rows,model,topics=[],example,done=new Set(),k=0
+let columns,rows,model,example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
 const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t']
 for(const a of lessonsPlus){
- lessons.push(a.lesson)
+ a.lesson.family=a.family;lessons.push(a.lesson)
  const sample=a.cols.map((c,i)=>['Y','X','X₂'][i]+' = '+operationNames[c]).join(' · ')
  studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
 }
@@ -410,26 +411,9 @@ $('file').onchange=async e=>{
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
-function list(){
- const q=$('search').value.toLowerCase()
- $('progress').textContent=done.size+' of '+lessons.length+' knowledge checks passed · Saved in this browser'
- $('list').innerHTML='<h3>Available lessons</h3>'
- lessons.forEach(([name,path],i)=>{
-  if(!(name+path+(extra(i)?.family||'')).toLowerCase().includes(q))return
-  const b=document.createElement('button');b.textContent=(done.has(i)?'✓ ':'')+name
-  b.onclick=()=>{dialog.close();$('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()}
-  $('list').append(b)
- })
- const groups=new Map()
- for(const [family,item] of topics){
-  if((family==='Power'&&['1-sample t','2-sample t','Paired t','Proportions','One-way ANOVA'].includes(item))||(family==='Control charts'&&item.startsWith('Laney'))||(family==='ANOVA'&&item==='Equal variances')||lessonsPlus.some(a=>a.family===family&&a.topic===item)||(family==='Capability'&&['Binomial','Poisson','Normal','Nonnormal','Distribution identification','Box-Cox','Capability Sixpack'].includes(item))||(!['Power','Time series','Control charts'].includes(family)&&lessons.some(([name])=>name.toLowerCase()===item.toLowerCase()))||(family==='Control charts'&&lessons.slice(27,34).some(([name])=>name===item))||!(family+item).toLowerCase().includes(q))continue
-  if(!groups.has(family))groups.set(family,[])
-  groups.get(family).push(item)
- }
- if(groups.size)$('list').insertAdjacentHTML('beforeend','<h3>Planned topics</h3>'+[...groups].map(([family,items])=>'<p><b>'+esc(family)+'</b><br>'+esc(items.join(' · '))+'</p>').join(''))
+function selectLesson(i){
+ $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
-$('catalog').onclick=()=>{list();dialog.showModal()}
-$('search').oninput=list
 try{
  operations=Papa.parse(await (await fetch('Pipe-Operations.csv')).text(),{skipEmptyLines:true}).data
  gageData=await Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(async name=>Papa.parse(await (await fetch('Pipe-'+name+'.csv')).text(),{skipEmptyLines:true}).data))
@@ -438,5 +422,5 @@ try{
  controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
  example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=laney21')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
- topics=await (await fetch('topics.json')).json()
+ training(lessons,done,selectLesson,download)
 }catch(e){$('msg').textContent=e.message}
