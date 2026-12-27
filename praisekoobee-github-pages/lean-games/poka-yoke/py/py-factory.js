@@ -49,6 +49,10 @@ function stationModel(n, g) {
   b.box(8.6, 0.04, 0.16, 0, 0.045, 2.8, YEL, "matte"); b.box(8.6, 0.04, 0.16, 0, 0.045, -2.8, YEL, "matte");
   b.box(2.2, 0.03, 1.1, 0, 0.06, 2.0, 0x3c4a2e, "matte");
   const parts = {};
+  if (n >= 2 && n <= 7 && n !== 5) {   // task light over the bench, posts, and a monitor
+    b.box(0.07, 2.9, 0.07, -2.0, 1.45, -2.5, DARK); b.box(0.07, 2.9, 0.07, 2.0, 1.45, -2.5, DARK); b.box(4.2, 0.07, 0.07, 0, 2.9, -2.5, DARK); b.box(3.4, 0.07, 0.34, 0, 2.72, -2.0, 0xf6f6f0, "matte");
+    b.box(0.6, 0.42, 0.05, 1.4, 1.2, -2.35, 0x14181c, "matte"); b.box(0.12, 0.22, 0.1, 1.4, 0.98, -2.25, 0x2a2f35, "metal");
+  }
   if (n === 1) {   // material identification: plate rack, two bundles with different grade tags, scan table, pillar
     b.box(0.12, 2.6, 0.12, -3.4, 1.3, -2.6, BLUE); b.box(0.12, 2.6, 0.12, -1.0, 1.3, -2.6, BLUE); b.box(0.12, 2.6, 0.12, -3.4, 1.3, -1.6, BLUE); b.box(0.12, 2.6, 0.12, -1.0, 1.3, -1.6, BLUE);
     for (let lv = 0; lv < 3; lv++) { b.box(2.6, 0.1, 1.1, -2.2, 0.55 + lv * 0.85, -2.1, ORG); }
@@ -100,6 +104,7 @@ function stationModel(n, g) {
   if (n === 8) {   // shipping: raised dock; the fleet draws the truck
     b.box(7.0, 1.2, 6.0, 0, 0.6, 0, 0x7d858c, "matte"); b.box(7.0, 0.1, 0.2, 0, 1.0, 3.05, 0x1d2126, "matte"); b.box(0.5, 0.7, 0.3, -2.4, 0.5, 3.1, 0x1d2126, "matte"); b.box(0.5, 0.7, 0.3, 2.4, 0.5, 3.1, 0x1d2126, "matte"); b.box(7.1, 0.06, 0.3, 0, 1.23, 2.9, YEL); b.box(7.0, 3.6, 0.3, 0, 1.9, -3.1, 0xaab2b9, "matte"); b.box(3.6, 3.2, 0.2, 0, 1.7, -2.95, 0x39424a, "metal"); b.box(3.2, 3.0, 0.1, 0, 1.6, -2.9, 0x1d2126, "matte");
   }
+  if (n !== 8) { const sh = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.2), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.16, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(0, 0.075, -1.9); g.add(sh); }
   b.build(g);
   return parts;
 }
@@ -125,7 +130,7 @@ export function buildBelt(parent) {
 
 /* The small devices that appear when the learner installs a tool. Each is built facing the belt (+z) and returns a pulse function. */
 export function toolProp(id) {
-  const g = new THREE.Group(), b = new Mb(); let glow = null;
+  const g = new THREE.Group(), b = new Mb(); let glow = null, bar = null;
   const lamp = (x, y, z, c, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r || 0.06, 12, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })); m.position.set(x, y, z); g.add(m); return m; };
   if (id === "keyed") { b.box(1.1, 0.34, 0.7, 0, 0.17, 0, 0x3b4148, "metal"); b.box(0.5, 0.06, 0.4, 0, 0.37, 0, 0x555f68, "metal"); b.box(0.22, 0.2, 0.12, 0.2, 0.5, 0, 0xe8b83a, "metal"); }
   else if (id === "pins") { b.box(0.9, 0.08, 0.6, 0, 0.04, 0, 0x555f68, "metal"); b.cyl(0.05, 0.05, 0.4, -0.25, 0.28, -0.1, 0xe8b83a); b.cyl(0.05, 0.05, 0.4, 0.28, 0.28, 0.15, 0xe8b83a); b.cyl(0.03, 0.03, 0.3, 0.0, 0.23, -0.2, 0xe8b83a); }
@@ -136,7 +141,7 @@ export function toolProp(id) {
   else if (id === "vision") { b.box(0.1, 2.3, 0.1, 0, 1.15, -0.8, GRY); b.box(0.1, 2.3, 0.1, 0, 1.15, 0.8, GRY); b.box(0.14, 0.12, 1.8, 0, 2.3, 0, GRY); b.box(0.32, 0.22, 0.32, 0, 2.1, 0, 0x14181c); b.cyl(0.19, 0.19, 0.06, 0, 1.96, 0, 0xf4f4f4, "matte"); glow = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.95, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide })); glow.position.set(0, 1.45, 0); g.add(glow); }
   else if (id === "seqv") { b.box(0.16, 1.5, 0.16, 0, 0.75, 0, DARK); for (let i = 0; i < 5; i++) lamp(0, 0.35 + i * 0.25, 0.1, 0x2fb870, 0.07); b.box(0.5, 0.16, 0.1, 0, 1.6, 0.05, 0x14181c); }
   else if (id === "warn") { b.cyl(0.04, 0.04, 1.2, 0, 0.6, 0, 0x59626a); glow = lamp(0, 1.4, 0, 0xe5533d, 0.1); lamp(0, 1.22, 0, 0xe8b83a, 0.09); b.cyl(0.11, 0.11, 0.04, 0, 1.16, 0, 0x14181c); }
-  else if (id === "interlock") { b.box(0.14, 1.3, 0.14, 0, 0.65, -0.8, YEL); b.box(0.14, 1.3, 0.14, 0, 0.65, 0.8, YEL); b.box(0.1, 0.1, 1.6, 0, 1.15, 0, RED); b.box(0.2, 0.3, 0.26, 0, 1.0, 0.8, 0x14181c); glow = lamp(0, 1.25, 0.8, 0xe8b83a, 0.06); }
+  else if (id === "interlock") { b.box(0.14, 1.3, 0.14, 0, 0.65, -0.8, YEL); b.box(0.14, 1.3, 0.14, 0, 0.65, 0.8, YEL); bar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 1.6), mat(RED, 0.5)); bar.position.set(0, 1.4, 0); g.add(bar); b.box(0.2, 0.3, 0.26, 0, 1.0, 0.8, 0x14181c); glow = lamp(0, 1.25, 0.8, 0xe8b83a, 0.06); }
   else if (id === "holder") { b.box(1.1, 0.22, 0.6, 0, 0.11, 0, 0x30363c); b.box(0.4, 0.1, 0.4, -0.27, 0.25, 0, 0xe8b83a); b.cyl(0.22, 0.22, 0.12, 0.27, 0.27, 0, 0x4aa3df, "paint", 0, 0, 20); }
   else if (id === "checklist") { b.cyl(0.03, 0.03, 1.1, 0, 0.55, 0, 0x59626a); b.box(0.5, 0.36, 0.05, 0, 1.2, 0, 0x14181c); screen(g, 0.44, 0.3, 0, 1.2, 0.03, ["[x] Step 1", "[x] Step 2", "[ ] Step 3"], "#10202c", "#8fd6ff"); }
   else if (id === "prodid") { b.box(0.22, 1.2, 0.22, 0, 0.6, 0, GRY); b.box(0.45, 0.45, 0.12, 0, 1.35, 0.1, 0x14181c); glow = lamp(0, 1.35, 0.17, 0x5dd5ff, 0.07); b.cyl(0.18, 0.18, 0.02, 0, 1.6, 0.1, 0x5dd5ff, "metal", Math.PI / 2); }
@@ -145,7 +150,12 @@ export function toolProp(id) {
   else if (id === "visual") { b.box(0.05, 1.3, 0.05, 0, 0.65, 0, 0x59626a); b.box(0.7, 0.5, 0.04, 0, 1.3, 0, 0xf4f4f0, "matte"); b.box(0.2, 0.12, 0.05, -0.2, 1.4, 0.02, 0xe5533d, "matte"); b.box(0.2, 0.12, 0.05, 0.1, 1.4, 0.02, 0x4aa3df, "matte"); b.box(0.5, 0.05, 0.05, 0, 1.2, 0.02, 0x2a2f35, "matte"); }
   else if (id === "pmv") { b.box(0.5, 0.06, 0.6, 0, 0.03, 0, GRY); b.box(0.22, 0.34, 0.12, 0, 0.23, 0, ORG); b.box(0.08, 0.1, 0.22, 0, 0.35, 0.15, 0x2a2f35); glow = lamp(0, 0.4, 0.02, 0x5df29a, 0.04); }
   else if (id === "monitor") { b.cyl(0.03, 0.03, 1.2, 0, 0.6, 0, 0x59626a); b.cyl(0.24, 0.24, 0.08, 0, 1.3, 0, 0x14181c, "matte", Math.PI / 2); screen(g, 0.34, 0.3, 0, 1.3, 0.05, ["PRESS 160", "FEED 0.20"], "#10202c", "#8fd6ff"); }
-  b.build(g);
+  const LOW = { keyed: 1, pins: 1, guide: 1, holder: 1, pmv: 1 }; let ghost = null;
+  if (LOW[id]) {
+    const dev = new THREE.Group(); b.build(dev); dev.position.y = 0.5; g.add(dev);
+    const pb = new Mb(); pb.box(1.3, 0.5, 0.95, 0, 0.25, 0, 0x3b4148, "metal"); pb.box(1.34, 0.05, 0.99, 0, 0.5, 0, YEL, "paint"); pb.build(g);
+    if (id !== "pmv") { ghost = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.26, 0.36), new THREE.MeshStandardMaterial({ color: 0xe5533d, roughness: 0.5, transparent: true, opacity: 0.85 })); ghost.visible = false; g.add(ghost); }
+  } else b.build(g);
   const sides = []; g.traverse((o) => { if (o.isMesh && o.material && o.material.emissive && o !== glow) sides.push(o); });
   const prop = { group: g, glow, t: 0, col: null };
   prop.pulse = function (hex) { prop.t = 1; prop.col = new THREE.Color(hex); };
@@ -154,6 +164,15 @@ export function toolProp(id) {
     if (prop.t > 0) prop.t = Math.max(0, prop.t - dt * 1.4);
     const k = prop.t; if (glow && glow.material) { if (glow.material.emissive) { glow.material.emissiveIntensity = 0.8 + k * 3; if (prop.col && k > 0) glow.material.emissive.copy(prop.col); } else if (glow.material.opacity != null && glow.material.transparent) { glow.material.opacity = (id === "barcode" ? 0.7 : 0.12) + k * 0.5; if (prop.col && k > 0) glow.material.color.copy(prop.col); } }
     if (id === "autorej" && glow) glow.position.z = 0.95 - k * 0.75;
+    if (prop.anim) prop.anim(k);
+  };
+  if (glow && glow.material && !glow.material.emissive && glow.material.color) prop.base = glow.material.color.clone();
+  prop.anim = function (k) {
+    const u = 1 - k;
+    if (ghost) { ghost.visible = k > 0.02; if (k > 0.02) { ghost.position.set((Math.sin(u * 28) * 0.05) * k, 1.05 + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.1)) + (1 - Math.min(1, u * 3)) * 0.15, 0); ghost.rotation.z = Math.sin(u * 30) * 0.18 * k; } }
+    if (bar) bar.position.y = 1.4 - 0.55 * Math.min(1, k * 3);
+    if (id === "barcode" && glow) glow.position.y = k > 0.02 ? 0.95 + 1.0 * k : 1.5;
+    if (glow && glow.material && prop.base) { if (k > 0.02 && prop.col) glow.material.color.copy(prop.col); else glow.material.color.copy(prop.base); }
   };
   return prop;
 }
@@ -250,7 +269,7 @@ export function applyPlan(F, plan) {
   const used = {};
   plan.tools.forEach((q) => {
     const S = F.st[q.st]; if (!S) return; const j = used[q.st] || 0; used[q.st] = j + 1;
-    const p = toolProp(q.id); p.id = q.id; const gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1 }[q.id]; p.group.position.set(-2.6 + (j % 5) * 1.15, 0, gantry ? 0 : 1.75 - (j > 4 ? 1.0 : 0));
-    p.target = 1.7; p.group.scale.setScalar(0.01); p.pop = 0; S.group.add(p.group); S.props.push(p);
+    const p = toolProp(q.id); p.id = q.id; const gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1 }[q.id]; p.group.position.set(-2.6 + (j % 5) * 1.15, 0, gantry ? 0 : 1.25 - (j > 4 ? 0.9 : 0));
+    p.target = 1.9; p.group.scale.setScalar(0.01); p.pop = 0; S.group.add(p.group); S.props.push(p);
   });
 }
