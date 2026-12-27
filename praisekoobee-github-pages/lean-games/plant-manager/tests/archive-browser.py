@@ -41,6 +41,7 @@ with sync_playwright() as p:
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_TALENT')=='1':assert all(m['talent']['qualifications'] and m['talent']['reviews'] and any(r['workforce'].get('training',{}).get('completed') for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_STUDIES')=='1':assert all(m['studies']['msa']['result']['rows'] and any(r.get('studies',{}).get('msa') for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_FACILITY')=='1':assert all(m['weatherOps']['enabled'] and all(r['weatherOps']['version']==1 for r in m['history']) and any(r['weatherOps']['closed'] for r in m['history']) and m['meetings'] and all(x.get('actual') for x in m['meetings']) for m in export['mills'])
  if os.getenv('ARCHIVE_AUX')=='1':assert all(m['auxiliary']['enabled'] and all(len(r['auxiliary']['entries'])==14 for r in m['history']) and any(r['auxiliary']['work'] for r in m['history']) and all(e['closingWear']==m['auxiliary']['wear'][e['id']] for e in m['history'][-1]['auxiliary']['entries']) for m in export['mills'])

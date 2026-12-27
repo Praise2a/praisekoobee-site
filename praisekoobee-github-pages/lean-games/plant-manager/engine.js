@@ -217,7 +217,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.receivable=t.receivable=row.sales
  Object.assign(row,meters(u,row.hours,row.run))
  if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
- row.labor=9000+plan.extra*850+(workforce?.premium||0)
+ row.labor=9000+plan.extra*850+(workforce?.premium||0)+(workforce?.training?.fee||0)
  row.checks=(checks?850:0)+(plan.qaVerificationCost||0)
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
