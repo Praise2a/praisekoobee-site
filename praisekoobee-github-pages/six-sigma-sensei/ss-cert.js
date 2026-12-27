@@ -35,11 +35,12 @@
   /* Draws the certificate on an 1800 x 1200 canvas. Same frame, palette and type as the Plant Manager Simulator certificate. */
   /* Three looks: 'classic' (matches the Plant Manager Simulator), 'modern' (belt-colour band and seal)
      'badge' (grey panel with a faint sigma, round belt seal, belt-colour band along the bottom)
-     and 'sigma' (a shaded normal curve across the top and the four belts down the right).
+     'sigma' (a shaded normal curve across the top and the four belts down the right)
+     and 'prestige' (deep navy with gold, a script name, a tied belt and a rosette seal).
      The page picks one with window.SSCERT_DESIGN; classic is the default. */
   function draw(b, name, st, sample, design) {
     var d = design || window.SSCERT_DESIGN;
-    return (d === 'modern' ? drawModern : d === 'badge' ? drawBadge : d === 'sigma' ? drawSigma : drawClassic)(b, name, st, sample);
+    return (d === 'modern' ? drawModern : d === 'badge' ? drawBadge : d === 'sigma' ? drawSigma : d === 'prestige' ? drawPrestige : drawClassic)(b, name, st, sample);
   }
   function watermark(g) {
     g.save(); g.translate(900, 620); g.rotate(-0.42); g.globalAlpha = 0.11; g.fillStyle = '#0b3247';
@@ -213,6 +214,75 @@
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 70px ' + serif; g.fillText('\u03c3', BX + 52, 972); g.textBaseline = 'alphabetic';
     text('Six Sigma Sensei', BX + 124, 982, 36, '#007768', 'Arial', 'bold', 300);
     text('praisekoobee.com', BX + 126, 1024, 24, '#5b6b70', 'Arial', 'normal', 260);
+    if (sample) watermark(g);
+    return c;
+  }
+  function drawPrestige(b, name, st, sample) {
+    var c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
+    var g = c.getContext('2d'), info = BELT[b.id] || BELT.yellow, serif = 'Georgia, "Times New Roman", serif';
+    var GOLD = '#d4af5f', GOLD2 = '#a8843e', CREAM = '#f3ead6';
+    var bg = g.createLinearGradient(0, 0, 1800, 1200); bg.addColorStop(0, '#0a1f2e'); bg.addColorStop(1, '#14405a');
+    g.fillStyle = bg; g.fillRect(0, 0, 1800, 1200);
+    g.strokeStyle = GOLD; g.lineWidth = 6; g.strokeRect(40, 40, 1720, 1120);
+    g.strokeStyle = GOLD2; g.lineWidth = 2; g.strokeRect(62, 62, 1676, 1076);
+    /* Corner brackets. */
+    [[62, 62, 1, 1], [1738, 62, -1, 1], [62, 1138, 1, -1], [1738, 1138, -1, -1]].forEach(function (k) {
+      g.beginPath(); g.moveTo(k[0] + k[2] * 90, k[1] + k[3] * 18); g.lineTo(k[0] + k[2] * 18, k[1] + k[3] * 18); g.lineTo(k[0] + k[2] * 18, k[1] + k[3] * 90);
+      g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke();
+      g.beginPath(); g.arc(k[0] + k[2] * 18, k[1] + k[3] * 18, 7, 0, 2 * Math.PI); g.fillStyle = GOLD; g.fill();
+    });
+    function text(t, x, y, size, colour, font, weight, max, align) {
+      g.textAlign = align || 'center'; g.fillStyle = colour || CREAM; g.font = (weight || 'normal') + ' ' + size + 'px ' + (font || 'Arial'); g.fillText(t, x, y, max || 1500);
+    }
+    function spaced(t, y, size, colour, gap) {
+      g.font = 'bold ' + size + 'px Arial'; var w = 0, i; for (i = 0; i < t.length; i++) w += g.measureText(t[i]).width + gap; w -= gap;
+      var x = 900 - w / 2; g.textAlign = 'left'; g.fillStyle = colour;
+      for (i = 0; i < t.length; i++) { g.fillText(t[i], x, y); x += g.measureText(t[i]).width + gap; }
+    }
+    /* Monogram and programme name. */
+    g.beginPath(); g.arc(900, 150, 44, 0, 2 * Math.PI); g.strokeStyle = GOLD; g.lineWidth = 3; g.stroke();
+    g.fillStyle = GOLD; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 54px ' + serif; g.fillText('\u03c3', 900, 144); g.textBaseline = 'alphabetic';
+    spaced('SIX SIGMA SENSEI', 240, 26, GOLD, 9);
+    text('Certificate of Completion', 900, 345, 96, CREAM, serif, 'italic');
+    spaced('THIS IS PRESENTED TO', 420, 22, CREAM, 6);
+    text(name || 'Your name', 900, 545, 132, GOLD, SCRIPT, 'normal', 1300);
+    var lg = g.createLinearGradient(450, 0, 1350, 0); lg.addColorStop(0, 'rgba(212,175,95,0)'); lg.addColorStop(0.5, GOLD); lg.addColorStop(1, 'rgba(212,175,95,0)');
+    g.fillStyle = lg; g.fillRect(450, 578, 900, 2);
+    text('for completing every lesson of the Six Sigma Sensei training course', 900, 640, 30, CREAM, 'Arial', 'normal', 1300);
+    spaced(b.name.toUpperCase(), 718, 46, CREAM, 8);
+    /* A tied belt in the belt colour. */
+    var by = 758, bw = 620, bx = 900 - bw / 2;
+    g.fillStyle = info.colour; g.fillRect(bx, by, bw, 26);
+    g.strokeStyle = GOLD; g.lineWidth = 2; g.strokeRect(bx, by, bw, 26);
+    [[-1, -0.35], [1, 0.35]].forEach(function (t) {
+      g.save(); g.translate(900 + t[0] * 18, by + 22); g.rotate(t[1]);
+      g.fillStyle = info.colour; g.fillRect(-11, 0, 22, 52); g.strokeStyle = GOLD; g.strokeRect(-11, 0, 22, 52); g.restore();
+    });
+    g.fillStyle = info.colour; g.fillRect(876, by - 8, 48, 42); g.strokeStyle = GOLD; g.lineWidth = 2; g.strokeRect(876, by - 8, 48, 42);
+    /* Bottom row: date, rosette, signature. */
+    var rowY = 965;
+    text(longDate(st.when), 430, rowY, 34, CREAM, serif, 'normal', 460);
+    g.fillStyle = GOLD2; g.fillRect(230, rowY + 22, 400, 2);
+    spaced2('DATE COMPLETED', 430, rowY + 58);
+    text(st.total + ' lessons \u00b7 ' + b.domains.length + ' domains', 430, rowY + 92, 22, 'rgba(243,234,214,0.75)', 'Arial', 'normal', 460);
+    text('Praise Koobee', 1370, rowY - 4, 84, GOLD, SCRIPT, 'normal', 460);
+    g.fillStyle = GOLD2; g.fillRect(1170, rowY + 22, 400, 2);
+    spaced2('COURSE AUTHOR', 1370, rowY + 58);
+    text('Praise Koobee', 1370, rowY + 92, 22, 'rgba(243,234,214,0.75)', 'Arial', 'normal', 460);
+    function spaced2(t, cx, y) {
+      g.font = 'bold 18px Arial'; var w = 0, i, gap = 5; for (i = 0; i < t.length; i++) w += g.measureText(t[i]).width + gap; w -= gap;
+      var x = cx - w / 2; g.textAlign = 'left'; g.fillStyle = GOLD;
+      for (i = 0; i < t.length; i++) { g.fillText(t[i], x, y); x += g.measureText(t[i]).width + gap; }
+    }
+    var cx = 900, cy = 975, n = 28, i;
+    g.beginPath();
+    for (i = 0; i <= 2 * n; i++) { var a = Math.PI * i / n, r = i % 2 ? 104 : 120; g[i ? 'lineTo' : 'moveTo'](cx + r * Math.cos(a), cy + r * Math.sin(a)); }
+    g.closePath(); g.fillStyle = GOLD; g.fill();
+    g.beginPath(); g.arc(cx, cy, 92, 0, 2 * Math.PI); g.fillStyle = '#0e2c40'; g.fill();
+    g.beginPath(); g.arc(cx, cy, 84, 0, 2 * Math.PI); g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.arc(cx, cy, 62, 0, 2 * Math.PI); g.fillStyle = info.colour; g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke();
+    g.fillStyle = info.on; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 64px ' + serif; g.fillText('\u03c3', cx, cy - 6); g.textBaseline = 'alphabetic';
+    text('Training course certificate \u00b7 No professional qualification conferred \u00b7 Completion recorded in the learner\u2019s own browser, not independently verified', 900, 1112, 20, 'rgba(243,234,214,0.8)', 'Arial', 'normal', 1560);
     if (sample) watermark(g);
     return c;
   }
