@@ -678,6 +678,7 @@ footer{padding:72px 0 40px}
       <div class="fs-grid">
         <aside class="fs-task" id="fs-task" aria-label="Stage task panel"></aside>
         <div class="fs-center">
+          <div class="fs-hidebar"><button type="button" id="fs-hidep" aria-pressed="false" aria-controls="fs-task fs-dash">Hide panels</button></div>
           <div class="fs-views" id="fs-views" role="group" aria-label="Camera view"><button type="button" data-v="all" aria-pressed="true">Whole workshop</button><button type="button" data-v="bench" aria-pressed="false">Bench and shadow board</button><button type="button" data-v="cabinet" aria-pressed="false">Tool cabinet</button><button type="button" data-v="shelves" aria-pressed="false">Shelves and stores</button><button type="button" data-v="machines" aria-pressed="false">Machines</button><button type="button" data-v="tags" aria-pressed="false">Red-tag area</button></div>
           <div id="fs-scene"></div>
           <div class="fs-fb" id="fs-fb" role="status" aria-live="polite" hidden></div>
@@ -819,5 +820,6 @@ footer{padding:72px 0 40px}
 </script>
 
 <script src="fs/fs-data.js"></script><script src="fs/fs-engine.js"></script><script src="fs/fs-ui.js"></script><script src="fs/fs-ui2.js"></script><script type="module" src="fs/fs-3d.js"></script><script src="/nav.js"></script>
-<script src="/theme.js"></script><script src="/library-nav.js"></script></body>
+<script src="/theme.js"></script><script src="/library-nav.js"></script><script>(function(){var app=document.getElementById("fs-app"),b=document.getElementById("fs-hidep");if(!app||!b)return;var sh=document.createElement("button");sh.type="button";sh.className="fs-showp";sh.textContent="Show panels";sh.hidden=true;(document.getElementById("fs-scene")||app).appendChild(sh);function set(on){app.classList.toggle("fs-nop",on);b.textContent=on?"Show panels":"Hide panels";b.setAttribute("aria-pressed",String(on));sh.hidden=!on;setTimeout(function(){window.dispatchEvent(new Event("resize"))},30)}b.addEventListener("click",function(){set(!app.classList.contains("fs-nop"))});sh.addEventListener("click",function(){set(false)});document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA"||e.ctrlKey||e.metaKey)return;if(e.key==="h"||e.key==="H"){if(!document.getElementById("fs-game").hidden)set(!app.classList.contains("fs-nop"))}})})();</script>
+</body>
 </html>
