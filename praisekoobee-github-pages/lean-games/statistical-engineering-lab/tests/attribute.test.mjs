@@ -48,3 +48,25 @@ test('Rare proportions keep meaningful labels and signal detection',()=>{
  const svg=attributePlot(m,'','#0054a6')
  assert.ok(svg.length<50000);assert.match(svg,/Count 1/);assert.doesNotMatch(svg,/NaN/)
 })
+test('Default P and U training examples use equal sizes and genuine straight limits; variable examples remain available',()=>{
+ for (const k of [30,33]){
+  const equal=attribute(k,attributeExample(k).slice(1),1,0,{source:'column'})
+  const unequal=attribute(k,attributeExample(k,true).slice(1),1,0,{source:'column'})
+  assert.equal(equal.variable,false);assert.equal(unequal.variable,true)
+  for(const key of ['cl','lcl','ucl'])assert.equal(new Set(equal.points.map(p=>p[key])).size,1)
+  assert.ok(new Set(unequal.points.map(p=>p.ucl)).size>1)
+  const svg=attributePlot(equal,'','#0054a6');assert.doesNotMatch(svg,/unequal sample sizes/)
+  const limits=[...svg.matchAll(/<path d="([^"]+)" fill="none" stroke="(?:#14802e|#c8232b)"/g)].map(m=>m[1])
+  assert.equal(limits.length,3);assert.ok(limits.every(line=>!line.includes(' V ')))
+  assert.deepEqual(equal.signals.map(p=>p.id),['19'])
+ }
+})
+test('U assumed subgroup size only changes limits, not actual defects per inspected unit',()=>{
+ const data=[[9,40],[15,50],[19,60]],actual=attribute(33,data,0,1,{source:'column'}),fixed=attribute(33,data,0,1,{source:'column',limitSize:50})
+ close(actual.base,fixed.base)
+ assert.deepEqual(actual.points.map(p=>p.v),fixed.points.map(p=>p.v))
+ assert.equal(new Set(fixed.points.map(p=>p.ucl)).size,1)
+ close(fixed.points[0].ucl,fixed.base+3*Math.sqrt(fixed.base/50))
+ assert.match(attributePlot(fixed,'','#0054a6'),/assuming subgroup size 50/)
+ assert.throws(()=>attribute(33,data,0,1,{source:'column',limitSize:0}),/positive assumed/)
+})

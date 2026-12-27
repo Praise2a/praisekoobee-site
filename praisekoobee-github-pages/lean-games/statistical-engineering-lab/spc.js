@@ -110,7 +110,7 @@ function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value'
   const y=yp(points.at(-1)[key]);let d='M '+(left+interval*firstIndex)+' '+yp(points[0][key])
   points.forEach((p,i)=>{const edge=left+interval*(firstIndex+i+1);d+=' H '+edge;if(i+1<points.length)d+=' V '+yp(points[i+1][key])})
   // The line spans the complete shared time axis, while MR has no first observation.
-  if(firstIndex&&points.every(p=>p[key]===points[0][key]))d='M '+left+' '+yp(points[0][key])+' H '+right
+  if(points.every(p=>p[key]===points[0][key]))d='M '+left+' '+yp(points[0][key])+' H '+right
   svg+='<path d="'+d+'" fill="none" stroke="'+(key==='cl'?'#14802e':'#c8232b')+'" stroke-width="1.25"/>'
   const value=points.at(-1)[key],display=precision===null?fmt(value):value===0?'0':Math.abs(value)<.5*10**(-precision)?value.toExponential(3):trimCenter&&key==='cl'?String(Number(value.toFixed(precision))):value.toFixed(precision)
   rightLabels.push({y,text:(key==='cl'?center:key.toUpperCase())+'='+display,color:key==='cl'?'#176529':'#333'})
