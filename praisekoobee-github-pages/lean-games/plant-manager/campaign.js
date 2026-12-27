@@ -6,7 +6,7 @@ import {reconcilePhysical} from './physical-logistics.js'
 export const campaignKey='erw.campaign.v1'
 export const legacyKey='erw.manager.v2'
 export const fiscalKey=i=>'erw.fiscal.v1.'+i
-export const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
+export const expenses={steel:'Steel',labor:'Labor',maintenance:'Maintenance',energy:'Electricity',waterCost:'Water',checks:'Quality checks',finishingCost:'Downstream finishing',freight:'Freight and relief',late:'Late charges',eventCost:'Direct event costs',investment:'Capital projects',actionSpend:'Completed actions',escalationCost:'Overdue actions'}
 export const date=(game,index=game.index)=>new Date(Date.parse(game.start+'-01T00:00Z')+Math.floor(index/2)*86400000)
 export const stamp=(game,i)=>date(game,i).toISOString().slice(0,10)
 export const yearLimit=(start,years=1)=>{const first=new Date(start+'-01T00:00Z'),end=new Date(first);end.setUTCFullYear(end.getUTCFullYear()+years);return (end-first)/43200000}

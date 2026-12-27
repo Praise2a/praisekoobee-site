@@ -15,7 +15,7 @@ export function totals(rows){
  const working=inventory+receivable,ebitda=total('ebitda')
  const depreciation=rows.reduce((v,r,i)=>v+r.investment*(rows.length-i)/(365*5),0)
  const profit=ebitda-depreciation
- const madeCost=total('steel')+total('energy')+rows.reduce((v,r)=>v+(r.waterCost||0),0)+total('labor')+total('maintenance')+total('checks')
+ const madeCost=total('steel')+total('energy')+rows.reduce((v,r)=>v+(r.waterCost||0),0)+total('labor')+total('maintenance')+total('checks')+(rows.reduce((v,r)=>v+(r.finishingCost||0),0))
  const contribution=sales-680*tons
  const overhead=contribution-ebitda
  return {sales,good,tons,inventory,receivable,working,capex,ebitda,profit,depreciation,net:total('net'),
@@ -82,6 +82,6 @@ export function finance(s,plan){
  history(rows)+'<h3>Profit to cash reconciliation</h3>'+line('Operating profit',cash(d.profit))+line('Add back depreciation',cash(d.depreciation))+line('Less unpaid invoices',cash(-d.receivable))+line('Less finished stock at steel cost',cash(-d.inventory))+line('Less capital purchases',cash(-d.capex))+line('Net cash flow',cash(d.net))+
  '<p>Working capital includes unpaid invoices and yard stock. Coils are consigned and expenses are paid immediately. Projects depreciate over five years from purchase using a 365-day year. Taxes and financing are excluded.</p>'+
  '<h3>Unit economics · closed shifts</h3>'+line('Manufacturing cost per prime ton',cash(d.unit))+line('Scrap steel loss · already included',cash(sum(rows,'scrapCost')))+line('Steel contribution',cash(d.contribution))+line('Contribution margin',pct(d.sales?d.contribution/d.sales:null))+line('Shipped',count(d.tons)+' t')+line('Break-even shipments',d.breakEven===null?'Awaiting sales':count(d.breakEven)+' t')+
- '<p>Manufacturing cost includes steel, labor, power, maintenance and checks. For short-term break-even, only the $680 of steel per shipped ton varies with dispatch volume. Hold scrap, conversion costs and other period expenses constant at the observed mix. This estimates the shipments needed to cover costs, without testing capacity.</p>'+
+ '<p>Manufacturing cost includes steel, labor, power, maintenance, finishing and checks. For short-term break-even, only the $680 of steel per shipped ton varies with dispatch volume. Hold scrap, conversion costs and other period expenses constant at the observed mix. This estimates the shipments needed to cover costs, without testing capacity.</p>'+
  (forecast.length?projects(s,plan):'')
 }

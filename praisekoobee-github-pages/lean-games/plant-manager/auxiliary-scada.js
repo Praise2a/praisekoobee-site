@@ -35,6 +35,8 @@ export function queueAuxService(g,id){
 export function cancelAuxService(g){if(!g.auxiliary?.pending||g.elapsed||g.index>=g.limit)return false;g.auxiliary={...g.auxiliary,pending:null};return true}
 function duty(a,r){
  if(a.driver==='slit')return clamp(((r.flow?.active?r.flow.stagedT:r.gross)||0)/320,0,1)
+ if(a.driver==='inspect'&&r.finishing)return clamp((r.finishing.stages.find(s=>s.id==='verified')?.processed||0)/220,0,1)
+ if(a.driver==='dispatch'&&r.finishing&&['runout','bundler'].includes(a.id))return clamp((r.finishing.stages.find(s=>s.id==='packed')?.processed||0)/240,0,1)
  if(a.driver==='inspect')return r.workforce?.qualityAvailable===false||r.inspectionHold||r.hse?.siteHold?0:clamp(Math.max((r.run||0)/12,(r.shipped||0)/320),0,1)
  if(a.driver==='dispatch')return clamp(Math.max((r.good||0)/320,(r.shipped||0)/320),0,1)
  return clamp((r.run||0)/12,0,1)

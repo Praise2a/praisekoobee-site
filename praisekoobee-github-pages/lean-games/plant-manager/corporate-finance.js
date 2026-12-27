@@ -7,7 +7,7 @@ import {validFinanceRecord} from './treasury.js'
 import {qualityCost} from './working-capital.js'
 const finite=v=>Number.isFinite(v),sum=(rows,k)=>rows.reduce((a,r)=>a+(finite(r[k])?r[k]:0),0)
 export const budgetGroups=[
- ['operations','Production & steel',['steel','labor']],
+ ['operations','Production & steel',['steel','labor','finishingCost']],
  ['maintenance','Maintenance',['maintenance']],
  ['utilities','Electricity & water',['energy','waterCost']],
  ['qualityLogistics','Quality & logistics',['checks','freight']],
