@@ -1,5 +1,6 @@
 // Shared engineering evidence bridge. All records refer to one campaign, mill and
 // absolute shift. Lab results are proposals until an authorized simulation review.
+import {projectAllowed} from './executive.js'
 import {labs,describe,canApply} from './exchange.js'
 import {machines,queue} from './engine.js'
 import {names} from './career.js'
@@ -32,7 +33,7 @@ export function getStudy(storage,c,mill,i){try{const d=JSON.parse(storage.getIte
 export function applyUnifiedStudy(c,mill,i,d){
  if(!validStudy(d,c,mill,i)||c.elapsed||c.index>=c.limit||!canApply(i,d.value))return false
  const g=c.mills[mill];if(!g||g.labReviews?.some(x=>x.lab===i&&x.index===c.index&&(i!==0||x.stamp===d.stamp)))return false
- if(i===2&&(g.mill.installed.includes(1)||(g.mill.event===12&&!g.mill.eventResponse)||(g.project&&g.project!==2)))return false
+ if(i===2&&(!projectAllowed(g,2)||g.mill.installed.includes(1)||(g.mill.event===12&&!g.mill.eventResponse)||(g.project&&g.project!==2)))return false
  if(i===0)g.mill.inspectionHold=d.value>30
  if(i===1||i===8)g.quality=true
  if(i===2)g.project=2
@@ -51,6 +52,6 @@ export function engineeringPanel(c,mill,r,storage,locked){
  const g=c.mills[mill],evidence=labEvidence(g,r),review=(g.labReviews||[]).slice(-30).reverse()
  return '<details id="fyLabs" class="fyEngineering"><summary>Integrated engineering labs · '+(g.history||[]).length+' recorded shifts</summary><div class="fyLabHeader"><b>'+esc(names[mill])+' · '+stamp(g)+' · '+(c.index%2?'Night':'Day')+' shift</b><span>Campaign-linked evidence • proposals require manager approval</span></div><p>Every link opens the selected mill and shared shift. Download actual closed-shift records for analysis, or send a result back for approval. Training exercises are separate from actual production measurements.</p><div class="fyLabGrid">'+labs.map((lab,i)=>{
   const d=getStudy(storage,c,mill,i),applied=(g.labReviews||[]).some(x=>x.index===c.index&&x.lab===i&&(i!==0||x.stamp===d?.stamp)),href='../'+lab+'-lab/?campaign='+encodeURIComponent(c.uid)+'&plant='+mill+'&shift='+c.index
-  return '<section><small>ENGINEERING LAB '+String(i+1).padStart(2,'0')+'</small><h3>'+labNames[i]+'</h3><p>'+esc(evidence[i])+'</p>'+(d?'<p class="fyLabResult">'+esc(i<3?describe(i,d.value):'Recommendation submitted')+(applied?' · Approved':' · Awaiting review')+'</p>':'')+'<div class="fyLabActions"><a href="'+href+'" target="_blank" rel="noopener">Open lab ↗</a><button data-labexport="'+i+'">Export records ↓</button>'+(d&&!applied&&!locked&&canApply(i,d.value)&&!(i===2&&(g.mill.installed.includes(1)||(g.project&&g.project!==2)||(g.mill.event===12&&!g.mill.eventResponse)))?'<button class="fyLabApprove" data-labapprove="'+i+'">'+actions[i]+'</button>':'')+'</div></section>'
+  return '<section><small>ENGINEERING LAB '+String(i+1).padStart(2,'0')+'</small><h3>'+labNames[i]+'</h3><p>'+esc(evidence[i])+'</p>'+(d?'<p class="fyLabResult">'+esc(i<3?describe(i,d.value):'Recommendation submitted')+(applied?' · Approved':i===2&&!projectAllowed(g,2)?' · Corporate capital approval required':' · Awaiting review')+'</p>':'')+'<div class="fyLabActions"><a href="'+href+'" target="_blank" rel="noopener">Open lab ↗</a><button data-labexport="'+i+'">Export records ↓</button>'+(d&&!applied&&!locked&&canApply(i,d.value)&&!(i===2&&(!projectAllowed(g,2)||g.mill.installed.includes(1)||(g.project&&g.project!==2)||(g.mill.event===12&&!g.mill.eventResponse)))?'<button class="fyLabApprove" data-labapprove="'+i+'">'+actions[i]+'</button>':'')+'</div></section>'
  }).join('')+'</div><h3>Engineering decision register</h3>'+(review.length?'<div class="scroll"><table><tr><th>Shift</th><th>Study</th><th>Approved decision</th></tr>'+review.map(x=>'<tr><td>'+esc(x.date)+' '+esc(x.shift)+'</td><td>'+esc(labNames[x.lab])+'</td><td>'+esc(x.decision)+'</td></tr>').join('')+'</table></div>':'<p>No engineering decisions recorded yet.</p>')+'</details>'
 }
