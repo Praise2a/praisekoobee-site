@@ -1,5 +1,5 @@
 import {matrices} from './conference.js'
-import {seq,qr,term} from './stats.js'
+import {seq,qr,term,norm2} from './stats.js'
 export const letter=i=>String.fromCharCode(65+i%26)+(i>=26?'2':'')
 const requireValue=(ok,message)=>{if(!ok)throw Error(message)}
 const bits=n=>n.toString(2).split('1').length-1
@@ -139,7 +139,11 @@ export function fitPlan(plan,o,y,model){
  requireValue(df>=0&&columns.length<=150&&y.length*columns.length**2<80000000,'Model too large for this worksheet. Reduce terms or use more runs for an underspecified design.')
  const result=qr(runs.map((_,i)=>columns.map(c=>c[i])),y)
  requireValue(result,'Terms are aliased. Reduce the model or change the design.')
- return {df,sse:result.sse,terms:names.map((name,i)=>term(name,result.b[i],result.varB[i]*result.sse/df,df)),residuals:result.residuals}
+ // Match the mission engine's numerical-zero safeguard: roundoff is
+ // not independent process variation and cannot support t tests.
+ const sse=result.sse<=1e-24*Math.max(1,norm2(y))?0:result.sse
+ const mse=df>0&&sse>0?sse/df:0
+ return {df,sse,terms:names.map((name,i)=>term(name,result.b[i],result.varB[i]*mse,df)),residuals:sse?result.residuals:result.residuals.map(()=>0)}
 }
 
 // Representatives of one-dimensional subspaces over GF(q). For q=4 use x²+x+1.
@@ -166,9 +170,13 @@ export function splitFit(plan,o,y){
  const first=[...plots.values()].map(a=>runs[a[0]])
  const wholeX=first.map(r=>[1,...seq(blocks-1,j=>Number(r.block===j+2)),...r.x.slice(0,o.hard)])
  const withinX=runs.map(r=>r.x.slice(o.hard))
- const whole=qr(wholeX,[...means.values()])
- const sub=qr(withinX,runs.map((r,i)=>y[i]-means.get(r.wp)))
+ const wholeY=[...means.values()],subY=runs.map((r,i)=>y[i]-means.get(r.wp))
+ const whole=qr(wholeX,wholeY),sub=qr(withinX,subY)
+ requireValue(whole&&sub,'Terms are aliased. Add independent whole plots or use a different design.')
  const wholeDf=plots.size-wholeX[0].length,subDf=runs.length-plots.size-withinX[0].length
- const make=(names,fit,df,stratum)=>names.map((name,i)=>term(name,fit.b[i],fit.varB[i]*fit.sse/df,df,stratum))
- return {wholeDf,subDf,terms:[...make(['Constant',...seq(blocks-1,j=>'Block '+(j+2)),...o.names.slice(0,o.hard)],whole,wholeDf,'Whole plot'),...make(o.names.slice(o.hard),sub,subDf,'Subplot')]}
+ const make=(names,fit,df,stratum,response)=>{
+  const mse=df>0&&fit.sse>1e-24*Math.max(1,norm2(response))?fit.sse/df:0
+  return names.map((name,i)=>term(name,fit.b[i],fit.varB[i]*mse,df,stratum))
+ }
+ return {wholeDf,subDf,terms:[...make(['Constant',...seq(blocks-1,j=>'Block '+(j+2)),...o.names.slice(0,o.hard)],whole,wholeDf,'Whole plot',wholeY),...make(o.names.slice(o.hard),sub,subDf,'Subplot',subY)]}
 }

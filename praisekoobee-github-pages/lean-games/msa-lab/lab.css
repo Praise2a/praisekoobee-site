@@ -57,3 +57,5 @@
 .sheet-origin {padding:12px;background:#edf7f6;border-left:3px solid #096c68;margin:12px 0}
 .sheet-origin button {margin-left:10px}
 .sheet-origin p {margin-bottom:0}
+
+header a.help-link{display:inline-block;background:#e8f3f0;color:#0e4b42;border:1px solid #8fc7bd;border-radius:6px;padding:8px 12px;letter-spacing:.3px;text-transform:none;margin:0 0 9px}

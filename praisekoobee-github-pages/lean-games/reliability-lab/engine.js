@@ -76,11 +76,12 @@ function fit(data,id){
  check(Number.isFinite(minEvent),'At least one failure is required.')
  const start=[avg(x)]
  if(k!==1)start.push(log(max(.08,sd(x)||.3)))
- if(id>=7&&id!==8)start.push(0)
+ const freeThreshold=id>=7&&(id!==8||data.some(([a,b])=>b!==null&&a!==b))
+ if(freeThreshold)start.push(0)
  function unpack(v){
  const mu=positive?v[0]+log(scale):v[0]*scale
  const b=k===1?1:exp(v[1])*(positive?1:scale)
- const th=id===8?minEvent*(1-1e-9):id>=7?minEvent*(1-1e-5)/(1+exp(-v.at(-1))):0
+ const th=freeThreshold?minEvent*(1-1e-5)/(1+exp(-v.at(-1))):id===8?minEvent*(1-1e-9):0
  return {mu,b,th,...distribution(id,mu,b,th)}
  }
  function obj(v){
@@ -91,7 +92,7 @@ function fit(data,id){
  const res=optimize(obj,start),m=unpack(res.x)
  check(res.v<1e80&&m.q(.5)>0&&Number.isFinite(m.q(.5)),'Unidentifiable model.')
  const parameters=[0,1].includes(k)?[exp(m.mu),1/m.b]:[m.mu,m.b]
- return {...m,id,parameters,ll:-res.v,aic:2*(res.v+start.length+Number(id===8)),edge:id>=7&&(m.th<.001*minEvent||m.th>.999*minEvent)}
+ return {...m,id,parameters,ll:-res.v,aic:2*(res.v+start.length+Number(id===8&&!freeThreshold)),edge:id>=7&&(m.th<.001*minEvent||m.th>.999*minEvent)}
 }
 function km(data){
  let n=sum(data.map(v=>v[2]||1)),surv=1,g=0
@@ -124,7 +125,7 @@ function grouped(data,interval){
  return seq(Math.ceil(max(...data.map(v=>v[0]))/interval),i=>{
  const t=(i+1)*interval,g=data.filter(v=>v[0]>t-interval&&v[0]<=t)
  const d=sum(g.filter(v=>v[1]!==null).map(v=>v[2]||1)),c=sum(g.filter(v=>v[1]===null).map(v=>v[2]||1))
- const at=n-.5*c;s*=1-d/at;n-=c+d;return {t,at,d,c,s}
+ const at=n-.5*c;if(at>0)s*=1-d/at;n-=c+d;return {t,at,d,c,s}
  })
 }
 function cox(data){

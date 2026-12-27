@@ -1,12 +1,14 @@
-const J=jStat, mean=J.mean,sum=J.sum,sd=x=>J.stdev(x,true),sq=x=>x*x,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),trans=x=>x[0].map((_,i)=>x.map(r=>r[i])),dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),ss=x=>{const m=mean(x);return sum(x.map(v=>sq(v-m)))},norm=z=>J.normal.cdf(z,0,1),inv=p=>J.normal.inv(p,0,1),zt=z=>2*norm(-Math.abs(z)),tt=(t,d)=>2*J.studentt.cdf(-Math.abs(t),d),ft=(v,a,b)=>J.centralF.cdf(1/v,b,a),ct=(v,d)=>1-J.chisquare.cdf(v,d)
+const J=jStat, mean=J.mean,sum=J.sum,sd=x=>J.stdev(x,true),sq=x=>x*x,seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),trans=x=>x[0].map((_,i)=>x.map(r=>r[i])),dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),ss=x=>{const m=mean(x);return sum(x.map(v=>sq(v-m)))},norm=z=>J.normal.cdf(z,0,1),inv=p=>J.normal.inv(p,0,1),zt=z=>2*norm(-Math.abs(z)),tt=(t,d)=>2*J.studentt.cdf(-Math.abs(t),d),ft=(v,a,b)=>v===0?1:J.centralF.cdf(1/v,b,a),ct=(v,d)=>1-J.chisquare.cdf(v,d)
 function ok(c,s='Check the sample size, column variation and model rank.'){if(!c)throw Error(s)}
 function ties(x){let m=new Map;for(let v of x)m.set(v,(m.get(v)||0)+1);return sum([...m.values()].map(v=>v**3-v))}
 function solve(id,rows,a=.05,h=0,sigma=1){
+ ok(Array.isArray(rows)&&rows.length>=4&&Array.isArray(rows[0])&&rows[0].length>=1&&rows[0].length<=8&&rows.every(r=>Array.isArray(r)&&r.length===rows[0].length&&r.every(Number.isFinite)),'Use at least four complete numeric rows and one to eight columns.')
+ ok(Number.isFinite(a)&&a>0&&a<1,'Choose a significance level between zero and one.')
  let cols=trans(rows),[x,y,z]=cols,n=x.length,k=cols.length,m=mean(x),s=sd(x),d=n-1,q=inv(1-a/2),r={stats:{},tables:[],plot:[seq(n,i=>i+1),x,'Observation order','Column A']},stats=r.stats
  const test=(key,val,p,df)=>{ok(Number.isFinite(val)&&Number.isFinite(p));stats[key]=val;if(df!=null)stats.df=df;r.p=Math.max(0,Math.min(p,1))}
  const ci=(v,w)=>{ok(Number.isFinite(w));stats.Estimate=v;stats.Lower=v-w;stats.Upper=v+w}
  const table=(head,body)=>r.tables.push([head,body])
- const line=(v,se,df)=>{ok(se>0);ci(v,se*(df?J.studentt.inv(1-a/2,df):q));test(df?'t':'Z',(v-h)/se,df?tt((v-h)/se,df):zt((v-h)/se),df)}
+ const line=(v,se,df)=>{ok(se>0,'The test has zero standard error. Inspect the measurements or matched differences; uncertainty cannot be estimated.');ci(v,se*(df?J.studentt.inv(1-a/2,df):q));test(df?'t':'Z',(v-h)/se,df?tt((v-h)/se,df):zt((v-h)/se),df)}
  const paired=()=>x.map((v,i)=>v-y[i])
  ok(n>=4&&k<=8,'Use at least four rows and at most eight columns.')
  if(['welch','pair','twoP','ratio','mw','signed','pearson','spearman','linear','poly'].includes(id))ok(k===2,'This method needs exactly two columns.')
@@ -38,7 +40,7 @@ function solve(id,rows,a=.05,h=0,sigma=1){
  }else if(['oneP','twoP'].includes(id)){
  ok(cols.flat().every(v=>v===0||v===1),'Use 1 for a defect and 0 for a pass.')
  let p=id==='oneP'?h:(m+mean(y))/2
- ok(p>0&&p<1,'The reference probability must be between zero and one.')
+ ok(p>0&&p<1,id==='oneP'?'The reference probability must be between zero and one.':'The pooled proportion is zero or one; this normal approximation is undefined. Seek an exact analysis.')
  let v=id==='oneP'?m-h:m-mean(y),se=Math.sqrt(p*(1-p)*(id==='oneP'?1:2)/n)
  const bounds=t=>{let c=(t+q*q/(2*n))/(1+q*q/n),w=q*Math.sqrt(t*(1-t)/n+q*q/(4*n*n))/(1+q*q/n);return [c-w,c+w]}
  let [l,u]=bounds(m)
@@ -58,7 +60,9 @@ function solve(id,rows,a=.05,h=0,sigma=1){
  test(block?'Q':'H',stat/correction,ct(stat/correction,k-1),k-1)
  }else{
  let g=id==='levene'?cols.map(v=>v.map(t=>Math.abs(t-J.median(v)))):cols
- let means=g.map(mean),between=n*ss(means),within=sum(g.map(ss)),ms=within/(N-k),F=between/(k-1)/ms
+ let means=g.map(mean),between=n*ss(means),within=sum(g.map(ss)),ms=within/(N-k)
+ ok(ms>0,'Within-group error variance is zero; an F test cannot estimate uncertainty.')
+ let F=between/(k-1)/ms
  test('F',F,ft(F,k-1,N-k));table(['Source','df','SS','MS'],[['Groups',k-1,between,between/(k-1)],['Error',N-k,within,ms],['Total',N-1,between+within,'—']])
  if(id==='anova'){
  let pairs=[]
@@ -112,7 +116,8 @@ function model(id,rows,a,r,test,table){
  let m=mean(y),lr=2*sum(y.map((v,i)=>Math.log(v?fit[i]/m:(1-fit[i])/(1-m))))
  test('LR χ²',lr,ct(lr,k-1),k-1)
  }else{
- let F=(T-e)/(k-1)/ms;test('F',F,ft(F,k-1,d));r.stats['R²']=1-e/T;r.stats['Adj. R²']=1-ms*(n-1)/T;r.stats.S=Math.sqrt(ms)
+ ok(ms>0&&e>64*Number.EPSILON**2*Math.max(T,dot(y,y)),'Residual error variance is zero at calculation precision; an exact fit cannot estimate uncertainty.')
+ let F=Math.max(0,T-e)/(k-1)/ms;test('F',F,ft(F,k-1,d));r.stats['R²']=1-e/T;r.stats['Adj. R²']=1-ms*(n-1)/T;r.stats.S=Math.sqrt(ms)
  table(['Source','df','SS','MS'],[['Model',k-1,T-e,(T-e)/(k-1)],['Error',d,e,ms],['Total',n-1,T,'—']])
  }
  table(['Term','Coef','SE','Lower','Upper','p',...(log?['Odds ratio']:[])],b.map((v,i)=>{let se=Math.sqrt(G[i][i]*(log?1:ms));return [labels[i],v,se,v-q*se,v+q*se,log?zt(v/se):tt(v/se,d),...(log?[Math.exp(v)]:[])]}))

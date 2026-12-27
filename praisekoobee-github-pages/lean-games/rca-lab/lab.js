@@ -6,7 +6,7 @@ const money=v=>'$'+Math.round(v).toLocaleString('en-CA'),pct=(n,d=1000)=>(100*n/
 const link=name=>'<a href="https://praisekoobee.com/lean-games/'+name+'-lab/" target="_blank" rel="noopener">'
 const key='northline-rca-v1',method=()=>$('method').value
 let id=0,c,s,db={},wide=false,running=false,at=0,storageOK=true
-try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{storageOK=false}
+try{db=JSON.parse(localStorage.getItem(key)||'{}');if(!db||typeof db!=='object'||Array.isArray(db))throw Error()}catch{db={};storageOK=false}
 function save(){
  if(s.example){$('storage').textContent='Separate worked example. Use Save JSON to keep edits or Return to draft to exit.';return}
  db[c.id]=s
@@ -222,7 +222,7 @@ function draw(){
 }
 function define(){
  return '<small>INCIDENT INTAKE · LAST 1,000 '+c.unit.toUpperCase()+'</small><h2>State the gap before explaining it</h2><p>In the last review period the audit team recorded '+c.count+' '+c.defect+' in 1,000 '+c.unit+'. '+(c.safe?'The target is zero incursions. Review recorded footage and virtual trials only.':'The interim training target is 20 or fewer per 1,000. Each affected unit carries an estimated '+money(c.loss)+' of avoidable cost.')+'</p>'+
- (s.defined?note(s.defined):choose([c.count+' '+c.defect+' per 1,000 '+c.unit+' in the last review period.','The operator needs more training.','The process is unreliable and needs a new machine.'],'statement',1)+btn('Confirm problem','confirmGap()'))+
+ (s.defined?note(esc(s.defined)):choose([c.count+' '+c.defect+' per 1,000 '+c.unit+' in the last review period.','The operator needs more training.','The process is unreliable and needs a new machine.'],'statement',1)+btn('Confirm problem','confirmGap()'))+
  '<h3>5W2H · Problem definition</h3>'+worksheet('5W2H')+tool('Is / Is Not')+tool(method())
 }
 function confirmGap(){
@@ -246,7 +246,7 @@ function split(){
 }
 function pareto(){
  let n=c.count,a=Math.round(n*.46),b=Math.round(n*.28),d=Math.round(n*.17),cum=0
- return '<h3>Pareto · first point of detection</h3><p>Each finding is counted once. Detection location helps prioritize review but cannot establish a cause.</p>'+table(['Record source','Count','Relative frequency','Cumulative'],[a,b,d,n-a-b-d].map((v,i)=>{cum+=v;return [(c.safe?['Camera review','Observer log','Route audit','Team report']:['Final audit','In-process check','Shift review','Trace audit'])[i],v,'<div style="background:#19847a;height:12px;width:'+v/a*100+'%"></div>',pct(cum,n)]}))
+ return '<h3>Pareto · first point of detection</h3><p>Each finding is counted once. Detection location helps prioritize review but cannot establish a cause.</p>'+table(['Record source','Count','Relative frequency','Cumulative'],[a,b,d,n-a-b-d].map((v,i)=>{cum+=v;return [(c.safe?['Camera review','Observer log','Route audit','Team report']:['Final audit','In-process check','Shift review','Trace audit'])[i],v,'<div class="pareto-frequency"><div class="pareto-frequency-bar" aria-hidden="true"><span style="width:'+v/n*100+'%"></span></div><b>'+pct(v,n)+'</b></div>',pct(cum,n)]}))
 }
 function investigate(){
  return '<h2>Collect and challenge evidence</h2><p>Open each source. Record what supports or contradicts your initial theory. Each review costs $120 once.</p><div class="branch">'+names.map((v,i)=>'<div><b>E0'+(i+1)+' · '+v+'</b>'+(s.seen.includes(i)?'<p>'+evidence(i)+'</p>':btn('Review record','inspectRecord('+i+')'))+'</div>').join('')+'</div><div class="pair"><div><h3>Is / Is Not · matched exposure</h3>'+split()+tool('Is / Is Not')+'</div><div>'+pareto()+'</div></div>'+fields('evidence',['Observed differences and timing','Counterevidence / questions still open'])+ (s.seen.length===4?btn('Test a hypothesis →','jump(3)'):'')
@@ -818,7 +818,7 @@ function csv(n){
  download(c.id+'-'+n+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')
 }
 function help(){
- $('work').innerHTML='<h2>Lead the investigation</h2><p>Use the highlighted next step to move from a measured gap to containment, evidence, virtual tests and a control plan. The eight cases use scripted training data. A trial teaches the logic of verification. It cannot validate changes on real equipment.</p><h3>Choose a reporting method</h3><p>8D supports a formal corrective action response. A3 gives a single-sheet management summary. Change methods without losing the underlying case.</p><p>Use Case file to edit an individual form, copy evidence into empty fields and print it. Record approval references only after review. These are general training templates. Use the applicable customer form and site rating rules for formal submissions.</p><h3>Companion labs · open separately</h3>'+[['msa','Check the measurement system'],['spc','Monitor stability'],['inference','Select a statistical test'],['doe','Design a confirmation experiment'],['reliability','Review failure modes and PFMEA'],['supply-chain','Investigate material flow'],['monte-carlo','Quantify uncertainty']].map(([slug,title])=>'<p>'+link(slug)+title+'</a></p>').join('')+'<h3>Method references</h3>'+[['eight-disciplines-8d','8D'],['fishbone','Fishbone']].map(([href,label])=>'<a target="_blank" rel="noopener" href="https://asq.org/quality-resources/'+href+'">ASQ · '+label+'</a>').join(' &nbsp; ')+ '<p>'+btn('Return to case','draw()')+'</p>'
+ $('work').innerHTML='<h2>Lead the investigation</h2><p><a href="help.html">Open the complete Help Guide, with a worked case</a>.</p><p>Use the highlighted next step to move from a measured gap to containment, evidence, virtual tests and a control plan. The eight cases use scripted training data. A trial teaches the logic of verification. It cannot validate changes on real equipment.</p><h3>Choose a reporting method</h3><p>8D supports a formal corrective action response. A3 gives a single-sheet management summary. Change methods without losing the underlying case.</p><p>Use Case file to edit an individual form, copy evidence into empty fields and print it. Record approval references only after review. These are general training templates. Use the applicable customer form and site rating rules for formal submissions.</p><h3>Companion labs · open separately</h3>'+[['msa','Check the measurement system'],['spc','Monitor stability'],['inference','Select a statistical test'],['doe','Design a confirmation experiment'],['reliability','Review failure modes and PFMEA'],['supply-chain','Investigate material flow'],['monte-carlo','Quantify uncertainty']].map(([slug,title])=>'<p>'+link(slug)+title+'</a></p>').join('')+'<h3>Method references</h3>'+[['eight-disciplines-8d','8D'],['fishbone','Fishbone']].map(([href,label])=>'<a target="_blank" rel="noopener" href="https://asq.org/quality-resources/'+href+'">ASQ · '+label+'</a>').join(' &nbsp; ')+ '<p>'+btn('Return to case','draw()')+'</p>'
  $('tabs').scrollIntoView()
 }
 $('work').addEventListener('change',e=>{
@@ -866,7 +866,8 @@ $('file').onchange=async e=>{
  for(let k of ['rows','fields','meta'])check(v[k]&&Object.getPrototypeOf(v[k])===Object.prototype)
  for(let k of ['fields','meta'])check(Object.values(v[k]).every(t=>typeof t==='string'&&t.length<=2000))
  check(Object.keys(v.rows).length===2&&['CAPA','Control plan'].every(k=>num(v.rows[k],100)))
- check(Array.isArray(v.seen)&&v.seen.every(x=>num(x,3))&&Array.isArray(v.actions)&&v.actions.every(t=>typeof t==='string'))
+ check(v.defined==null||typeof v.defined==='string'&&v.defined.length<=2000)
+ check(Array.isArray(v.seen)&&v.seen.every(x=>num(x,3))&&new Set(v.seen).size===v.seen.length&&Array.isArray(v.actions)&&v.actions.every(t=>typeof t==='string'))
  check(Array.isArray(v.attempts)&&v.attempts.every(t=>num(t.a,2)&&[t.x,t.y,t.z].every(x=>num(x,200))))
  check(Array.isArray(v.runs)&&v.runs.every(t=>num(t.a,2)&&num(t.g,2)&&num(t.count,500)&&num(t.missed,20)))
  if(v.verified)check(Array.isArray(v.windows)&&v.windows.length===3&&v.windows.every(t=>num(t,1000)))

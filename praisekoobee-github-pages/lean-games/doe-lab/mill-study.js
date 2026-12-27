@@ -1,4 +1,4 @@
-import {compile,fitPlan,splitFit} from './builder-core.js'
+import {compile,fitPlan,splitFit} from './builder-core.js?v=labqa1'
 import {design,analyze} from './stats2.js'
 import {seq,avg,sum,qr,term} from './stats.js'
 import {random,gaussian,shuffle} from './missions.js'

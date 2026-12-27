@@ -1,5 +1,5 @@
 import {millAudio} from './mill-audio.js'
-import {openBuilder} from './builder.js'
+import {openBuilder} from './builder.js?v=labqa1'
 import {advanced} from './advanced.js'
 import {openReports} from './reports.js'
 import {planner as powerPanel,sizing,gaugeExercise,point,batchReport,compareModels,methodChecks} from './methods.js'

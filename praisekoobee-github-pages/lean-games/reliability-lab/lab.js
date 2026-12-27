@@ -26,8 +26,8 @@ function newCase(){
  baseline=Rel.fit(historyData,0)
  interval=Math.round(baseline.q(.5));cached={}
  $('controls').innerHTML='<div class="fields">'+select('policy','Replacement policy',['Run to failure','Replace at age','Condition check at age'])+number('age','Intervention age · h',interval)+'</div><p class="note">Failure repair '+asset.repair+' h · '+money(asset.fail)+' plus '+money(asset.loss)+'/h lost contribution. Planned work takes '+f(asset.repair/4,1)+' h and costs '+money(asset.pm)+' plus downtime.</p>'
- $('age').onchange=()=>{if($('age').valueAsNumber>=1)interval=Math.round(+$('age').value);$('age').value=interval;draw()}
- $('policy').onchange=draw
+ $('age').onchange=()=>{if(Number.isFinite($('age').valueAsNumber)&&$('age').valueAsNumber>=1){interval=Math.round(+$('age').value);sim.checked=0}$('age').value=interval;draw()}
+ $('policy').onchange=()=>{sim.checked=0;draw()}
  $('mission').textContent=asset.mode
  $('case').textContent='Asset '+String(idx('asset')+1).padStart(2,'0')+' / '+asset.name
  $('task').textContent='Keep the line available for one year. '+asset.effect+' Review 48 fleet records in Life data, then choose when to intervene.'
@@ -74,7 +74,7 @@ function replace(){
 }
 function advance(jump=false){
  if(sim.hold||sim.t>=year)return
- const policy=idx('policy'),due=policy?Math.max(interval,sim.checked):Infinity
+ const policy=idx('policy'),due=policy===1?interval:policy===2?Math.max(interval,sim.checked):Infinity
  const h=Math.min(year-sim.t,sim.life-sim.age,Math.max(0,due-sim.age),jump?Infinity:Number($('pace').value))
  sim.t+=h;sim.age+=h
  if(sim.age>=sim.life){
