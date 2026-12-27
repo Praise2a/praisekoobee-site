@@ -36,6 +36,9 @@ t = run((c) => { c.imp.tpm_weld = false; }); ok(t.r.tail.fill < 0.97, "no fixtur
 t = run((c) => { c.pitch = 20; c.imp.smed_assy = false; }); ok(t.r.tail.fill < 0.95, "pitch 20 without assembly quick changeover: short");
 t = run((c) => { c.pace = 2; }); ok(t.d.some((m) => /pacemaker/.test(m.t)), "supermarket downstream of the pacemaker is flagged");
 t = run((c) => { c.imp.weld2 = true; c.imp.std_weld = c.imp.tpm_weld = c.imp.smed_weld = false; }); ok(t.s.procs[2].ops === 5, "second fixture adds operators");
+t = run((c) => { c.sup.ca = false; c.flow.ca = true; }); ok(t.s.links[4].type === "fifo" && t.r.tail.fill > 0.999 && Math.abs(t.r.tail.ltDays - r1.tail.ltDays) < 0.05, "a lane into the pacemaker still works as a limit");
+ok(t.d.length === 1 && t.d[0].k === "warn" && /supermarket/.test(t.d[0].t), "a lane into the pacemaker gets a trade-off note, not an error");
+ok(f.links[4].type === "super", "reference puts a supermarket between coat and assembly");
 // determinism
 ok(JSON.stringify(VM.simulate(f, 10).daily) === JSON.stringify(VM.simulate(f, 10).daily), "deterministic");
 // every choice combination runs: sample 2,000 and check nothing blows up

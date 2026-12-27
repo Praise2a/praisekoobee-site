@@ -266,6 +266,21 @@
     n.props = props;
     return '<svg viewBox="0 0 ' + W + ' ' + H2 + '" width="' + W + '" height="' + H2 + '" aria-hidden="true" focusable="false">' + MARK + '<g transform="translate(' + (65 - 65 * sc) + ' ' + (t === 'process' || t === 'pacemaker' ? 20 : 0) + ') scale(' + sc + ')">' + V.sym(n, { demand: 100, bottleneck: '__none__' }) + '</g></svg>';
   };
+  /* Opens a map at a readable size over the page: fitted to the window first, or at its real size with scrolling. */
+  V.enlarge = function (svg, opener) {
+    if (!svg || typeof document === 'undefined') return;
+    var ov = document.createElement('div'), vb = (svg.getAttribute('viewBox') || '').split(/\s+/), nat = +vb[2] || svg.getBoundingClientRect().width;
+    ov.className = 'vm-full'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Map at full size');
+    ov.innerHTML = '<div class="vm-full-bar"><button type="button" class="jd-btn vm-full-size" aria-pressed="true">Fit to window</button><button type="button" class="jd-btn vm-full-close">Close</button></div><div class="vm-full-body"></div>';
+    var body = ov.querySelector('.vm-full-body'), c = svg.cloneNode(true); c.removeAttribute('id'); c.removeAttribute('width'); c.removeAttribute('height'); c.style.width = nat + 'px'; c.style.maxWidth = 'none'; c.style.height = 'auto'; body.appendChild(c);
+    var size = ov.querySelector('.vm-full-size');
+    size.onclick = function () { var on = size.getAttribute('aria-pressed') !== 'true'; size.setAttribute('aria-pressed', String(on)); size.textContent = on ? 'Fit to window' : 'Actual size'; c.style.width = on ? nat + 'px' : '100%'; };
+    function close() { document.removeEventListener('keydown', key); document.body.style.overflow = prev; ov.remove(); if (opener && opener.focus) opener.focus(); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    var prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    ov.querySelector('.vm-full-close').onclick = close; document.addEventListener('keydown', key);
+    document.body.appendChild(ov); ov.querySelector('.vm-full-close').focus();
+  };
   V.figs.map = function (a) { var m = JD.vmData.get(a.key, a.state || 'current'); return V.mapSVG(m, {}); };
   V.figs.symbolsStrip = function () { return '<div class="vm-strip">' + ['customer', 'process', 'inventory', 'supermarket', 'fifo', 'kaizen'].map(function (i) { return '<span>' + V.symbolIcon(i) + '</span>'; }).join('') + '</div>'; };
   V.figs.mapCompare = function (a) { var A = JD.vm.analyze(JD.vmData.get(a.key, 'current')), B = JD.vm.analyze(JD.vmData.get(a.key, 'future')); return V.hbars([['Current (days)', M.rnd(A.leadDays, 2), col.yellow], ['Future target (days)', M.rnd(B.leadDays, 2), col.green]], { title: 'Estimated lead time, current against future target', max: Math.max(A.leadDays, B.leadDays) * 1.2 }); };

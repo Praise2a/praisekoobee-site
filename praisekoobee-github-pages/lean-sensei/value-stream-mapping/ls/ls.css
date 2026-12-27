@@ -287,3 +287,12 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-mapbox .vm-zoom{background:#EAE2D6;color:#29241F;border:1px solid #8A7757;border-radius:3px;padding:6px 12px;font-size:12px}.vm-mapbox .vm-zoom:hover{background:#DDD0BB}
 .fig:has(.vm-map)::before{content:"Scroll sideways to see the whole map.";display:block;font-size:.78rem;color:var(--muted);margin:0 0 6px;padding:8px 14px 0}
 .vm-f3-chart{margin:8px 0}
+
+/* enlarged map (added 2026-12-27): fitted to the window, or at real size with scrolling */
+.vm-btns{display:flex;gap:8px;flex-wrap:wrap}
+.vm-enl{margin:8px 0 0}
+.vm-full{position:fixed;inset:0;z-index:9999;background:#FFFCF7;color:#29241F;display:flex;flex-direction:column}
+.vm-full-bar{display:flex;gap:10px;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid #C9BBA7;background:#F3EBDD}
+.vm-full-bar .jd-btn{color:#29241F;border-color:#8a7a63;background:#FFFCF7}
+.vm-full-body{flex:1;overflow:auto;padding:12px 16px}
+.vm-full-body svg{display:block;background:#fff}

@@ -55,7 +55,7 @@
   U.fig = function (b) {
     var f = h('figure', { class: 'fig' }), a = b.arg || {}, s = '';
     var fg = V.figs && V.figs[b.kind]; s = fg ? fg(a) : '<p>Missing figure ' + esc(b.kind) + '</p>';
-    f.innerHTML = s; if (b.caption) f.appendChild(h('figcaption', null, esc(b.caption))); return f;
+    f.innerHTML = s; if (b.kind === 'map') { var eb = h('button', { type: 'button', class: 'jd-btn vm-enl' }, 'Enlarge map'); eb.onclick = function () { V.enlarge(f.querySelector('svg'), eb); }; f.appendChild(eb); } if (b.caption) f.appendChild(h('figcaption', null, esc(b.caption))); return f;
   };
   U.topic = function (b) {
     var el = h('section', { class: 'jd-topic' }), id = uid('tp'); el.setAttribute('aria-labelledby', id);

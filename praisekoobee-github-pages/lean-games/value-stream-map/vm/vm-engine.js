@@ -72,12 +72,12 @@
   };
   /* The future-state choices, in the order the game asks them. Each one has a default of "no change". */
   VM.noChoices = function () {
-    return { fg: "push", flow: { cb: false, bw: false, ca: false }, sup: { wc: false, raw: false }, pace: null, level: false, pitch: 100,
+    return { fg: "push", flow: { cb: false, bw: false, ca: false }, sup: { wc: false, ca: false, raw: false }, pace: null, level: false, pitch: 100,
       imp: { smed_cb: false, smed_weld: false, smed_coat: false, smed_assy: false, std_weld: false, tpm_weld: false, weld2: false } };
   };
   VM.EVENTS = [ { day: 9, proc: 2, from: 3, hours: 4, text: "Weld robot down for 4 hours" }, { day: 21, proc: 3, from: 5, hours: 3, text: "Powder coat oven down for 3 hours" } ];
   VM.CONT = { cb: 60, bw: 60, wc: 50, ca: 100 };          // container sizes
-  VM.MAXQ = { cb: 60, bw: 120, wc: 400, ca: 200, direct: 150 };
+  VM.MAXQ = { cb: 60, bw: 120, wc: 400, ca: 200, cas: 200, direct: 150 };
   VM.fgMax = function (level, pitch) { return level ? 300 + 5 * pitch : 800; };
 
   VM.future = function (c) {
@@ -90,6 +90,7 @@
     if (c.flow.bw) { L[2] = { type: "fifo", max: VM.MAXQ.bw, cont: VM.CONT.bw }; }
     if (c.sup.wc) { L[3] = { type: "super", max: VM.MAXQ.wc, cont: VM.CONT.wc }; }
     if (c.flow.ca) { L[4] = { type: "fifo", max: VM.MAXQ.ca, cont: VM.CONT.ca }; }
+    if (c.sup.ca) { L[4] = { type: "super", max: VM.MAXQ.cas, cont: VM.CONT.ca }; }   // a supermarket beats a lane on the same link
     if (c.sup.raw) { s.supplier.every = 1; s.stocks[0] = 525; L[0] = { type: "super", max: 525, cont: 525 }; K.push({ at: "L0", text: "Daily delivery" }); }
     if (c.pace != null) s.control = { mode: "pacemaker", pace: c.pace };
     if (c.level) { s.level = true; s.pitch = c.pitch; }
@@ -195,6 +196,7 @@
     s.links.forEach(function (l, i) { if (l.type !== "push" && s.control.mode === "mrp" && i > 0) { msgs.push({ k: "bad", t: "A " + (l.type === "fifo" ? "lane" : "supermarket") + " is drawn after " + s.procs[i - 1].name + " but production control still releases a schedule to every process, so nothing stops the process when the lane or supermarket is full. Choose one point to schedule in step 5.", at: i }); } });
     var pace = s.control.pace;
     if (s.control.mode !== "mrp" && pace != null) { for (var k = pace + 2; k < s.links.length; k++) if (s.links[k].type === "super") msgs.push({ k: "bad", t: "A supermarket sits downstream of the pacemaker (" + s.procs[pace].name + "). Chairs that pass the pacemaker should flow in sequence, so that point cannot be pulled.", at: k }); }
+    if (s.control.mode !== "mrp" && pace != null && pace >= 1 && s.links[pace].type === "fifo" && s.links[pace - 1].type !== "fifo") msgs.push({ k: "warn", t: "A lane feeds " + s.procs[pace].name + " from " + s.procs[pace - 1].name + ". It works as a limit, because " + s.procs[pace - 1].name + " stops when the lane is full, and the model runs it that way. But a lane holds chairs in the order they were made, so " + s.procs[pace].name + " cannot take the colour it needs next, and nothing on the map tells " + s.procs[pace - 1].name + " what to make. A supermarket with a withdrawal and a production kanban does both.", at: pace });
     s.procs.forEach(function (p, i) { if (VM.effCT(p) > p.ct * 1.5 && s.links[i + 1].type !== "push") msgs.push({ k: "warn", t: p.name + " now runs lots of " + p.batch + " but the changeover is " + Math.round(p.co / 60) + " min, so " + Math.round(100 * (1 - p.ct / VM.effCT(p))) + "% of its time goes to changeovers. Cut the changeover first, or use a bigger lot here.", at: i }); });
     var se = Math.max(1, Math.round(s.shipEvery || 1)), fgc = s.links[5].type === "push" ? s.stocks[5] : s.links[5].max;
     if (se > 1 && fgc < se * dm) msgs.push({ k: "bad", t: "Trucks leave every " + se + " days, so each carries about " + Math.round(se * dm).toLocaleString("en-US") + " " + (s.unit || "chairs") + ", but finished goods hold at most " + Math.round(fgc).toLocaleString("en-US") + ". Make the stock point bigger or ship more often.", at: 5 });
@@ -205,7 +207,7 @@
   /* A set of choices that gives a plant that meets demand, used by the "show me one" button and by the tests. */
   VM.reference = function () {
     var c = VM.noChoices();
-    c.fg = "super"; c.flow = { cb: true, bw: true, ca: true }; c.sup = { wc: true, raw: true }; c.pace = 4; c.level = true; c.pitch = 50;
+    c.fg = "super"; c.flow = { cb: true, bw: true, ca: false }; c.sup = { wc: true, ca: true, raw: true }; c.pace = 4; c.level = true; c.pitch = 50;
     c.imp = { smed_cb: true, smed_weld: true, smed_coat: true, smed_assy: true, std_weld: true, tpm_weld: true, weld2: false };
     return c;
   };

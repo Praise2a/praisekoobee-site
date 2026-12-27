@@ -43,10 +43,10 @@
     function P(a, n) { return (x1 + ux * (m + a) + nx * n).toFixed(1) + " " + (y1 + uy * (m + a) + ny * n).toFixed(1); }
     return '<path d="M' + x1 + " " + y1 + "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0) + "L" + x2 + " " + y2 + '" fill="none" stroke="' + LINE + '" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#mA)"/>';
   }
-  function opath(pts, electronic) {   // information arrow with straight horizontal and vertical runs; electronic has one bolt in its longest run
+  function opath(pts, electronic, frac) {   // information arrow with straight horizontal and vertical runs; electronic has one bolt in its longest run
     var best = 0, bl = -1, i, L, d = "";
     for (i = 0; i < pts.length - 1; i++) { L = Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]); if (L > bl) { bl = L; best = i; } }
-    var p = pts[best], q = pts[best + 1], ux = Math.sign(q[0] - p[0]), uy = Math.sign(q[1] - p[1]), nx = -uy, ny = ux, m = bl * 0.5, hl = 14, hw = 10;
+    var p = pts[best], q = pts[best + 1], ux = Math.sign(q[0] - p[0]), uy = Math.sign(q[1] - p[1]), nx = -uy, ny = ux, m = bl * (frac || 0.5), hl = 14, hw = 10;
     function P(a, n) { return (p[0] + ux * (m + a) + nx * n).toFixed(1) + " " + (p[1] + uy * (m + a) + ny * n).toFixed(1); }
     for (i = 0; i <= best; i++) d += (i ? "L" : "M") + pts[i][0] + " " + pts[i][1];
     if (electronic && bl > 4 * hl) d += "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0);
@@ -146,12 +146,12 @@
       var org = [ctrlX, 92], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
       if (pace != null && fut && s.level) {   // schedule to the load levelling box above the pacemaker, then straight down into it
         var tx = PX[pace] - 48, by = 150, bx = tx;
-        b += opath([[org[0], org[1]], [org[0], 120], [bx, 120], [bx, by - 12]], esch) + lbox(Math.round((org[0] + bx) / 2), 120, s.lblSch || "Schedule to pacemaker");
+        b += opath([[org[0], org[1]], [org[0], 120], [bx, 120], [bx, by - 12]], esch, 0.88) + lbox(Math.round((org[0] + bx) / 2), 120, s.lblSch || "Schedule to pacemaker");
         b += '<g>' + r(bx - 32, by - 12, 64, 24, PANEL, LINE, 0, 1.5) + t(bx - 24, by + 5, "O", { size: 11, bold: 1 }) + t(bx - 8, by + 5, "X", { size: 11, bold: 1 }) + t(bx + 8, by + 5, "O", { size: 11, bold: 1 }) + t(bx + 24, by + 5, "X", { size: 11, bold: 1 }) + ln(bx - 16, by - 12, bx - 16, by + 12, LINE, 1) + ln(bx, by - 12, bx, by + 12, LINE, 1) + ln(bx + 16, by - 12, bx + 16, by + 12, LINE, 1) + t(bx - 38, by + 4, "Load levelling", { size: 9.5, anchor: "end" }) + "</g>";
         b += ln(bx, by + 12, bx, ptop - 1, LINE, 1.5, 'marker-end="url(#mA)"');
       } else if (pace != null) {   // one schedule to the pacemaker
         var tx2 = PX[pace] - 48;
-        b += opath([[org[0], org[1]], [org[0], 120], [tx2, 120], [tx2, ptop - 1]], esch) + lbox(Math.round((org[0] + tx2) / 2), 120, s.lblSch || "Schedule to pacemaker");
+        b += opath([[org[0], org[1]], [org[0], 120], [tx2, 120], [tx2, ptop - 1]], esch, 0.88) + lbox(Math.round((org[0] + tx2) / 2), 120, s.lblSch || "Schedule to pacemaker");
       } else {   // weekly schedule to every process: each line has its own run, the farthest ones highest so no line crosses another
         var L2 = targets.filter(function (i) { return PX[i] - 48 < org[0]; }).map(function (i) { return { tx: PX[i] - 48, el: esch }; }).sort(function (a, b3) { return a.tx - b3.tx; });
         var R2 = targets.filter(function (i) { return PX[i] - 48 >= org[0]; }).map(function (i) { return { tx: PX[i] - 48, el: esch }; }); R2.push({ tx: SH - 30, el: !mn.ship, ship: true }); R2.sort(function (a, b3) { return b3.tx - a.tx; });
