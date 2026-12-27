@@ -248,4 +248,11 @@ for(const [name,meaning,q,right,wrong,why] of [
  ['I-MR','Individuals and Moving Range','Which readings form the moving range at observation 8?','7 and 8','8 and 9','Each moving range ends at the current observation.'],
  ['Xbar-R','Subgroup Mean and Range','Which chart should you review first?','The range chart','The mean chart','Unstable ranges can distort the limits for means.'],
  ['Xbar-S','Subgroup Mean and Standard Deviation','What does S measure?','Variation within each subgroup','Variation between subgroup means','Each S uses all readings within one subgroup.']
-])lessons.push([name,'Stat → Control Charts → Variables Charts for '+(name==='I-MR'?'Individuals':'Subgroups')+' → '+name,'Use time-ordered data.',meaning+'. Inspect the lower panel first. Green marks the center line (CL). Red lines are upper and lower control limits (UCL and LCL). A red square marks a point beyond a limit. Customer specifications are separate.',q,right,wrong,why])
+])lessons.push([name,'Stat → Control Charts → Variables Charts for '+(name==='I-MR'?'Individuals':'Subgroups')+' → '+name,'Use time-ordered data.',meaning+'. Inspect the lower panel first. Green marks the center line (CL). Red lines are upper and lower control limits (UCL and LCL). A red square marks the ending point of a selected test signal. Customer specifications are separate.',q,right,wrong,why])
+
+for(const [name,meaning,q,right,wrong,why] of [
+ ['P','Fraction of tubes rejected','How many times is one tube with three flaws counted?','Once','Three times','Each tube has a single pass or fail outcome.'],
+ ['NP','Number of tubes rejected','What is plotted for 8 rejects among 200 tubes?','8','0.04','NP uses a count. The P chart uses a fraction.'],
+ ['C','Number of defects per fixed inspection area','When is a C chart appropriate?','Equal inspection opportunity','Different inspected lengths each period','Use a U chart when exposure changes.'],
+ ['U','Defects per unit of exposure','How many defects per metre are 12 indications over 80 m?','0.15','6.67','Divide defects by inspected length.']
+])lessons.push([name,'Stat → Control Charts → Attributes Charts → '+name,'Keep inspection order.',meaning+'. Green shows the expected value. Red lines show three-sigma limits. Red squares mark the last point of each detected pattern. Tests 2–4 look for runs, trends and alternation.',q,right,wrong,why])

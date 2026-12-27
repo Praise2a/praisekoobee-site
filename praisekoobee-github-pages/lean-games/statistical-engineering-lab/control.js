@@ -1,9 +1,10 @@
+import {detect,signalTable} from './signals.js?v=attr15'
 import {fmt} from './methods.js?v=spc14'
 import {esc} from './plot.js?v=ci13'
 const avg=v=>v.reduce((a,b)=>a+b,0)/v.length
 const d2=[0,0,1.128379,1.692569,2.058751,2.325929,2.534413,2.704357,2.847201]
 const d3=[0,0,.852502,.888368,.879808,.864082,.84804,.83321,.81983]
-export function control(k,rows,y,size){
+export function control(k,rows,y,size,selected=[1]){
  const single=k===27,sChart=k===29,n=single?1:size
  if(!single&&(!Number.isInteger(n)||n<2||n>(sChart?100:8)))throw Error('Use a whole subgroup size from 2 to '+(sChart?100:8)+'.')
  const v=rows.map((r,i)=>{
@@ -25,22 +26,22 @@ export function control(k,rows,y,size){
  const sigma=b/c
  function panel(name,values,center,width,offset,positive){
   const lo=positive?Math.max(0,center-width):center-width,hi=center+width
-  const flags=values.flatMap((x,i)=>x<lo||x>hi?[i+offset]:[])
-  return {name,values,center,lo,hi,offset,flags}
+  const tests=positive?selected.filter(id=>id<=4):selected
+  return {name,values,center,lo,hi,offset,...detect(values,tests,values.map(()=>center),values.map(()=>width/3),offset)}
  }
  const panels=[panel(single?'Individual Value':'Sample Mean',points,m,3*sigma/Math.sqrt(n),1,false),
  panel(single?'Moving Range':sChart?'Sample StDev':'Sample Range',spreads,b,3*sigma*(sChart?Math.sqrt(1-c*c):d3[r]),single?2:1,true)]
  const count=panels.reduce((t,p)=>t+p.flags.length,0)
- const note=(count?count+' Test 1 signal(s). Investigate the variation chart first, then the location chart.':'No points beyond three-sigma limits. This alone cannot establish stability.')+' Limits use all rows, including signals. Verify causes before revising the baseline.'+(points.length<20?' Few plotted points. Treat limits as preliminary.':'')
- return {k,n,sigma,panels,note}
+ const note=(count?count+' flagged chart point(s). Investigate the variation chart first, then the location chart.':'No signals under the selected tests. This alone cannot establish stability.')+' Limits use all rows, including signals. Verify causes before revising the baseline.'+(points.length<20?' Few plotted points. Treat limits as preliminary.':'')
+ return {k,n,sigma,panels,note,selected}
 }
-export function controlReport({panels,sigma}){
- return '<h3>Control limits</h3><p>Estimated within-process σ = '+fmt(sigma)+' · Test 1 only</p><div class="scroll"><table><thead><tr><th>Chart</th><th>Lower limit</th><th>Center</th><th>Upper limit</th><th>Points beyond limits</th></tr></thead><tbody>'+panels.map(p=>'<tr><td>'+p.name+'</td><td>'+fmt(p.lo)+'</td><td>'+fmt(p.center)+'</td><td>'+fmt(p.hi)+'</td><td>'+(p.flags.join(', ')||'None')+'</td></tr>').join('')+'</tbody></table></div>'
+export function controlReport({panels,sigma,selected}){
+ return '<h3>Control limits</h3><p>Estimated within-process σ = '+fmt(sigma)+'</p><div class="scroll"><table><thead><tr><th>Chart</th><th>Lower limit</th><th>Center</th><th>Upper limit</th><th>Flagged points</th></tr></thead><tbody>'+panels.map(p=>'<tr><td>'+p.name+'</td><td>'+fmt(p.lo)+'</td><td>'+fmt(p.center)+'</td><td>'+fmt(p.hi)+'</td><td>'+(p.flags.join(', ')||'None')+'</td></tr>').join('')+'</tbody></table></div>'+signalTable(panels,selected)
 }
 export function controlPlot({panels,k},title,color){
  const count=panels[0].values.length,X=i=>100+542*(i-1)/(count-1)
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 568" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" fill="#223444" text-anchor="middle"><rect width="800" height="568" fill="white"/><text x="400" y="26" font-size="19">'+esc(title.slice(0,70))+'</text>'
- panels.forEach(({name,values,lo,hi,center,offset,flags},j)=>{
+ panels.forEach(({name,values,lo,hi,center,offset,flags,hits},j)=>{
   const top=46+j*246,a=Math.min(lo,...values),b=Math.max(hi,...values),Y=x=>top+184-168*(x-a)/(b-a)
   svg+='<rect x="90" y="'+top+'" width="562" height="200" fill="none" stroke="#728090"/><text transform="translate(22 '+(top+100)+') rotate(-90)">'+name+'</text>'
   for(const [key,x] of [['UCL',hi],['CL',center],['LCL',lo]]){
@@ -59,8 +60,8 @@ export function controlPlot({panels,k},title,color){
   svg+='<polyline fill="none" stroke="'+color+'" points="'+values.map((v,i)=>X(i+offset)+','+Y(v)).join(' ')+'"/>'
   values.forEach((v,i)=>{
    const t=i+offset,x=X(t),y=Y(v),bad=flags.includes(t)
-   svg+=(bad?'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#bd2222">':'<circle cx="'+x+'" cy="'+y+'" r="'+(count>100?2:3.5)+'" fill="'+color+'">')+'<title>'+t+' · '+fmt(v)+(bad?' · Test 1':'')+'</title>'+(bad?'</rect>':'</circle>')
+   svg+=(bad?'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#bd2222">':'<circle cx="'+x+'" cy="'+y+'" r="'+(count>100?2:3.5)+'" fill="'+color+'">')+'<title>'+t+' · '+fmt(v)+(bad?' · Tests '+hits[t].join(', '):'')+'</title>'+(bad?'</rect>':'</circle>')
   })
  })
- return svg+'<text x="370" y="538">'+(k===27?'Observation':'Subgroup')+'</text><text x="400" y="559" fill="#ad2525">Red squares indicate Test 1 signals</text></svg>'
+ return svg+'<text x="370" y="538">'+(k===27?'Observation':'Subgroup')+'</text><text x="400" y="559" fill="#ad2525">Red squares indicate special-cause signals</text></svg>'
 }

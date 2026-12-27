@@ -125,3 +125,10 @@ formulas.push(
  ['Bias correction',tex`c_4=\sqrt{\frac{2}{n-1}}\frac{\Gamma(n/2)}{\Gamma((n-1)/2)},\quad\hat\sigma=\bar S/c_4`],
  ['Mean limits',tex`\bar{\bar Y}\pm3\hat\sigma/\sqrt n`],
  ['Standard deviation limits',tex`\bar S\pm3\hat\sigma\sqrt{1-c_4^2}`]])
+
+for(const [definition,value,center,sd] of [
+ [tex`With $d_i$ rejected among $n_i$ inspected, $\bar p=\sum_i d_i/\sum_i n_i$. Cap the upper limit at 1.`,tex`p_i=d_i/n_i`,tex`\bar p`,tex`\sqrt{\bar p(1-\bar p)/n_i}`],
+ [tex`For sample size $n_i$ and rejection count $d_i$, $\bar p=\sum_i d_i/\sum_i n_i$. Cap the upper limit at $n_i$.`,tex`d_i`,tex`n_i\bar p`,tex`\sqrt{n_i\bar p(1-\bar p)}`],
+ [tex`Count defects $c_i$ in each of $m$ equal inspection areas. Let $\bar c=\sum_i c_i/m$.`,tex`c_i`,tex`\bar c`,tex`\sqrt{\bar c}`],
+ [tex`For defects $c_i$ and exposure $n_i$, let $\bar u=\sum_i c_i/\sum_i n_i$.`,tex`u_i=c_i/n_i`,tex`\bar u`,tex`\sqrt{\bar u/n_i}`]
+])formulas.push([definition,['Plotted value',value],['Center line',tex`CL_i=`+center],['Standard deviation',tex`\sigma_i=`+sd],['Control limits',tex`LCL_i=\max(0,CL_i-3\sigma_i),\quad UCL_i=CL_i+3\sigma_i`]])
