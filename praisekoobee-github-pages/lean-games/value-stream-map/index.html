@@ -676,7 +676,9 @@ footer{padding:72px 0 40px}
       <button class="lf-chip" data-cam="all" type="button">Whole plant</button><button class="lf-chip" data-cam="recv" type="button">Receiving</button><button class="lf-chip" data-cam="p0" type="button">Cut</button><button class="lf-chip" data-cam="p1" type="button">Bend</button><button class="lf-chip" data-cam="p2" type="button">Weld</button><button class="lf-chip" data-cam="p3" type="button">Coat</button><button class="lf-chip" data-cam="p4" type="button">Assembly</button><button class="lf-chip" data-cam="ship" type="button">Shipping</button><button class="lf-chip" data-cam="office" type="button">Office</button><button class="lf-chip lf-chip-s" data-cam="top" type="button">From above</button>
       <span class="vm-state"><button class="lf-chip" id="vm-st-cur" type="button" aria-pressed="true">Show current plant</button><button class="lf-chip" id="vm-st-fut" type="button" aria-pressed="false">Show future plant</button></span>
     </div>
+    <button class="vm-showbtn" id="vm-show-panel" type="button" aria-controls="vm-left" aria-expanded="false" hidden>Show steps panel</button>
     <aside class="lf-panel lf-left vm-left" id="vm-left" aria-label="Steps">
+      <button class="vm-hidebtn" id="vm-hide-panel" type="button" aria-controls="vm-left" aria-expanded="true">Hide panel</button>
       <header><p class="lf-kick">Lean Games &middot; Value stream mapping</p><h1>Map the chair plant</h1><p class="lf-sub">Walk it, draw it, redesign it, run it. Illustrative model.</p></header>
       <div class="lf-tabs" role="tablist" aria-label="Mode" id="vm-mode"><button class="lf-tab on" id="vm-m-guided" role="tab" aria-selected="true" type="button">Guided</button><button class="lf-tab" id="vm-m-free" role="tab" aria-selected="false" type="button">Free build</button></div>
       <ol class="vm-prog" id="vm-prog" aria-label="Progress"></ol>

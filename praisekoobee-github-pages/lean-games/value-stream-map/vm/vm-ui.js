@@ -107,7 +107,7 @@
     img.src = url;
   }
 
-  function insets(v) { if (!view || !view.setInset) return; var w = window.innerWidth, h = $("vm-stage").clientHeight; if (w <= 900) { view.setInset(0, v === "split" ? h * 0.4 : 0); return; } view.setInset(v === "map" ? 0 : $("vm-left").offsetWidth + 56, v === "split" ? h * 0.54 : 0); }
+  function insets(v) { if (!view || !view.setInset) return; var w = window.innerWidth, h = $("vm-stage").clientHeight; if (w <= 900) { view.setInset(0, v === "split" ? h * 0.4 : 0); return; } view.setInset(v === "map" || $("vm-app").classList.contains("phide") ? 0 : $("vm-left").offsetWidth + 56, v === "split" ? h * 0.54 : 0); }
   window.addEventListener("resize", function () { insets($("vm-dock").getAttribute("data-view")); });
   /* ---------- left panel helpers ---------- */
   function progress() {
@@ -391,6 +391,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view && view.goto(b.getAttribute("data-cam")); }); });
     $("vm-v-plant").addEventListener("click", function () { dockView("plant"); }); $("vm-v-split").addEventListener("click", function () { dockView("split"); }); $("vm-v-map").addEventListener("click", function () { dockView("map"); });
     $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { peekOpen("fut"); }); $("vm-t-run").addEventListener("click", function () { peekOpen("run"); });
+    function panelHide(h) { $("vm-app").classList.toggle("phide", h); $("vm-show-panel").hidden = !h; $("vm-hide-panel").setAttribute("aria-expanded", String(!h)); $("vm-show-panel").setAttribute("aria-expanded", String(!h)); insets($("vm-dock").getAttribute("data-view")); $("vm-sr").textContent = h ? "Steps panel hidden. Use the Show steps panel button at the top left to bring it back." : "Steps panel shown."; (h ? $("vm-show-panel") : $("vm-hide-panel")).focus(); }
+    $("vm-hide-panel").addEventListener("click", function () { panelHide(true); }); $("vm-show-panel").addEventListener("click", function () { panelHide(false); });
     $("vm-open-left").addEventListener("click", function () { var l = $("vm-left"), o = !l.classList.contains("open"); l.classList.toggle("open", o); $("vm-app").classList.toggle("pnl", o); if (U.mode === "free") this.textContent = o ? "Hide editor" : "Show editor"; this.setAttribute("aria-expanded", String(o)); });
     $("vm-png-btn").addEventListener("click", function () { mapBlob(function (b) { dl(b, "value-stream-map.png"); }); });
     $("vm-st-cur").addEventListener("click", function () { U.plant = "cur"; syncScene(); $("vm-st-cur").setAttribute("aria-pressed", "true"); $("vm-st-fut").setAttribute("aria-pressed", "false"); });

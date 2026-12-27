@@ -119,3 +119,15 @@
 .vm-peek .lf-btn{flex:none}
 .vm-tab{border-collapse:collapse;width:100%;max-width:640px;margin-bottom:12px;color:#e8e2d6}.vm-tab th,.vm-tab td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;font-size:.9rem}.vm-tab td{font-weight:600}
 .vm-peekwrap{background:#17140f}
+
+/* hide and show the steps panel (2026-12-27): one control in guided and free build */
+.vm-hidebtn{position:sticky;top:0;float:right;margin:-6px -6px 6px 8px;z-index:3;font:600 .72rem/1 'IBM Plex Sans',sans-serif;color:#e8e2d6;background:rgba(255,255,255,.08);border:1px solid rgba(201,169,97,.55);padding:7px 10px;cursor:pointer}
+.vm-hidebtn:hover,.vm-hidebtn:focus-visible{background:rgba(201,169,97,.25)}
+.vm-showbtn{position:absolute;top:12px;left:12px;z-index:5;font:600 .82rem/1 'IBM Plex Sans',sans-serif;color:#17130d;background:#c9a961;border:0;padding:11px 15px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.vm-showbtn[hidden]{display:none}
+.vm-showbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#vm-app.phide .vm-left,#vm-app.phide.pnl .vm-left,#vm-app.phide .vm-left.open{display:none}
+#vm-app.phide .vm-dock,#vm-app.phide.pnl .vm-dock{left:12px}
+#vm-app.phide .lf-topbar.vm-top,#vm-app.phide.pnl .lf-topbar.vm-top{left:150px}
+#vm-app.free #vm-open-left{display:none}
+@media (max-width:900px){.vm-hidebtn,.vm-showbtn{display:none!important}#vm-app.free #vm-open-left{display:inline-block}}
