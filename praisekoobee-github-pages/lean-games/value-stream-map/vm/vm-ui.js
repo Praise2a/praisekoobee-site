@@ -128,7 +128,7 @@
     panel('<h2 class="vm-h">Map a plant, then redesign it</h2>' +
       '<p class="vm-p">You are in <b>Prairie Seating</b>, a plant that makes steel-tube stacking chairs for one distributor. Orders are <b>' + fmt(VM.DEMAND) + ' chairs a day</b> and the plant keeps missing them.</p>' +
       '<p class="vm-p">You will <b>walk the floor</b> and collect the data, <b>draw the current-state map</b> from it, read what it says, <b>design a future state</b>, and then <b>run both plants for 40 days</b> to see lead time, stock and deliveries change.</p>' +
-      '<p class="vm-p">One action at a time. The map, the 3D plant and every number come from the same data. It is an illustrative model, not a real plant. Drag to look around the plant and scroll to zoom.</p>' +
+      '<p class="vm-p">One action at a time. The map, the 3D plant and every number come from the same data. It is an illustrative model, not a real plant. Choose a camera above the plant or tap a named station. Drag to orbit, scroll or pinch to zoom. For the guided walk, tap the numbered markers or use the checklist.</p>' +
       '<div class="vm-btns">' + btn("vm-go", "Start the walk", 1) + btn("vm-skipall", "I know VSM: show me the finished current map") + "</div>");
     on("vm-go", startWalk); on("vm-skipall", function () { VM.WALK.forEach(function (w) { U.collected[w.id] = true; }); fillAllDraw(); startRead(); });
     syncScene(); view && view.setHot([]); view && view.goto("all");
@@ -331,7 +331,7 @@
     for (var g = 0; g <= 4; g++) { var y = T + (H - T - B) * (1 - g / 4); b += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="#2c2f33"/><text x="' + (L - 6) + '" y="' + (y + 3) + '" text-anchor="end" fill="#a9a298" font-size="9.5" font-family="IBM Plex Sans,Arial">' + fmtY(ymax * g / 4) + "</text>"; }
     [0, 10, 20, 30, 40].forEach(function (d) { var x = L + (W - L - R) * d / 40; b += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" fill="#a9a298" font-size="9.5" font-family="IBM Plex Sans,Arial">' + d + "</text>"; });
     VM.EVENTS.forEach(function (e) { if (!U.disrupt) return; var x = L + (W - L - R) * (e.day + 0.4) / 40; b += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (H - B) + '" stroke="#e0705a" stroke-dasharray="2 3"/>'; });
-    series.forEach(function (s) { var pts = s.v.map(function (v, i) { return (L + (W - L - R) * (i / (s.v.length - 1))).toFixed(1) + "," + (T + (H - T - B) * (1 - Math.min(1, v / ymax))).toFixed(1); }); b += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + s.c + '" stroke-width="2"/>'; });
+    series.forEach(function (s) { var seg = []; function flush() { if (!seg.length) return; b += '<polyline points="' + seg.join(" ") + '" fill="none" stroke="' + s.c + '" stroke-width="2"/>'; if (seg.length === 1) { var xy=seg[0].split(","); b += '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="2.5" fill="' + s.c + '"/>'; } seg=[]; } s.v.forEach(function (v, i) { if (v == null || !isFinite(v)) { flush(); return; } seg.push((L + (W - L - R) * ((i+1) / s.v.length)).toFixed(1) + "," + (T + (H - T - B) * (1 - Math.min(1, v / ymax))).toFixed(1)); }); flush(); });
     if (cursor) b += '<line id="vm-cursor" x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#e3b341" stroke-width="1.5"/>';
     return b + "</svg>";
   }
@@ -340,15 +340,15 @@
     var R = U.runs, c = R.cur, f = R.fut;
     var stockC = c.daily.map(function (d) { return d.st.reduce(function (a, q) { return a + q; }, 0); }), stockF = f.daily.map(function (d) { return d.st.reduce(function (a, q) { return a + q; }, 0); });
     var ymax = Math.max(500, Math.ceil(Math.max.apply(null, stockC.concat(stockF)) / 5000) * 5000);
-    var fillC = c.daily.map(function (d) { return 100 * d.shipped / d.dem; }), fillF = f.daily.map(function (d) { return 100 * d.shipped / d.dem; });
-    body.innerHTML = '<div class="vm-run"><div>' + lineChart("Chairs in the plant, by day (all stock points)", [{ v: stockC, c: "#e0705a" }, { v: stockF, c: "#7fd09c" }], ymax, function (v) { return fmt(v); }, U.mode !== "free") + '<p class="vm-key"><i style="background:#e0705a"></i>Current plant<i style="background:#7fd09c"></i>Future plant <i style="background:#e3b341"></i>Today</p>' + lineChart("Chairs shipped as a percent of chairs ordered, by day", [{ v: fillC.map(function (v) { return v; }), c: "#e0705a" }, { v: fillF, c: "#7fd09c" }], 100, function (v) { return Math.round(v) + "%"; }, false) + '</div><div>' + resultTable() + '<p class="vm-p" id="vm-readout" aria-live="off"></p></div></div>';
+    var fillC = c.daily.map(function (d) { return d.dem > 0 ? 100 * d.onTime / d.dem : null; }), fillF = f.daily.map(function (d) { return d.dem > 0 ? 100 * d.onTime / d.dem : null; });
+    body.innerHTML = '<div class="vm-run"><div>' + lineChart("Stock in the plant, by day (all stock points)", [{ v: stockC, c: "#e0705a" }, { v: stockF, c: "#7fd09c" }], ymax, function (v) { return fmt(v); }, U.mode !== "free") + '<p class="vm-key"><i style="background:#e0705a"></i>Current plant<i style="background:#7fd09c"></i>Future plant <i style="background:#e3b341"></i>Today</p>' + lineChart("Percent of orders due that shipped on time, by day", [{ v: fillC.map(function (v) { return v; }), c: "#e0705a" }, { v: fillF, c: "#7fd09c" }], 100, function (v) { return Math.round(v) + "%"; }, false) + '</div><div>' + resultTable() + '<p class="vm-p" id="vm-readout" aria-live="off"></p></div></div>';
   }
   function resultTable() {
     var R = U.runs, c = R.cur.tail, f = R.fut.tail, A = R.curA, B = R.futA;
-    function row(l, a, b, lowerBetter, fm) { var better = lowerBetter ? b < a : b > a, same = Math.abs(a - b) < 1e-9; return "<tr><td>" + l + "</td><td>" + fm(a) + '</td><td class="' + (same ? "" : (better ? "lf-better" : "lf-worse")) + '">' + fm(b) + "</td></tr>"; }
-    var pct = function (v) { return (v * 100).toFixed(0) + "%"; };
+    function row(l, a, b, lowerBetter, fm) { var better = lowerBetter ? b < a : b > a, same = a == null || b == null || Math.abs(a - b) < 1e-9; return "<tr><td>" + l + "</td><td>" + fm(a) + '</td><td class="' + (same ? "" : (better ? "lf-better" : "lf-worse")) + '">' + fm(b) + "</td></tr>"; }
+    var pct = function (v) { return v == null ? "— (no orders due)" : (v * 100).toFixed(0) + "%"; };
     return '<table class="vm-tab"><thead><tr><th scope="col">Last ten days</th><th scope="col">Current</th><th scope="col">Future</th></tr></thead><tbody>' +
-      row("Lead time on the map (days)", A.ltDays, B.ltDays, true, f1) + row("Lead time in the run (days)", c.ltDays, f.ltDays, true, f1) + row("Chairs in the plant", c.stock, f.stock, true, fmt) + row("Chairs shipped a day", c.shipped, f.shipped, false, fmt) + row("Shipped of ordered", c.fill, f.fill, false, pct) + row("Whole run shipped of ordered", R.cur.fill, R.fut.fill, false, pct) + row("Days shipping short", R.cur.shortDays, R.fut.shortDays, true, fmt) + row("People in the plant", A.ops, B.ops, true, fmt) + "</tbody></table>";
+      row("Lead time on the map (days)", A.ltDays, B.ltDays, true, f1) + row("Lead time in the run (days)", c.ltDays, f.ltDays, true, f1) + row("Units in the plant", c.stock, f.stock, true, fmt) + row("Units shipped a day", c.shipped, f.shipped, false, fmt) + row("Orders due shipped on time", c.fill, f.fill, false, pct) + row("Whole run shipped of ordered", R.cur.fill, R.fut.fill, false, pct) + row("Days shipping short", R.cur.shortDays, R.fut.shortDays, true, fmt) + row("People in the plant", A.ops, B.ops, true, fmt) + "</tbody></table>";
   }
 
   /* ---------- phase: review ---------- */
@@ -374,7 +374,7 @@
     document.body.appendChild(d); document.body.classList.add("vm-printing");
     var done = function () { document.body.classList.remove("vm-printing"); d.remove(); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); window.print(); setTimeout(done, 1500);
   }
-  function setMode(m) { Z = 1;
+  function setMode(m) { if (m === U.mode) return; Z = 1;
     U.mode = m; $("vm-m-guided").classList.toggle("on", m === "guided"); $("vm-m-free").classList.toggle("on", m === "free"); $("vm-m-guided").setAttribute("aria-selected", String(m === "guided")); $("vm-m-free").setAttribute("aria-selected", String(m === "free"));
     ["vm-undo", "vm-redo"].forEach(function (id) { $(id).hidden = m !== "free"; }); $("vm-prog").style.display = m === "free" ? "none" : "";
     if (m === "free") { U.playing = false; view && view.setHot([]); window.VMF.enter(); }
@@ -388,7 +388,7 @@
     setTab(t);
   }
   function wire() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view && view.goto(b.getAttribute("data-cam")); }); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { if ($("vm-dock").dataset.view === "map") dockView("plant"); view && view.goto(b.getAttribute("data-cam")); }); });
     var mo = $("vm-motion"); if (mo) { var syncMo = function () { var on = !view || view.motion !== false; mo.setAttribute("aria-pressed", on); mo.textContent = "Vehicles: " + (on ? "on" : "off"); }; mo.addEventListener("click", function () { if (view && view.setMotion) view.setMotion(!view.motion); syncMo(); }); setTimeout(syncMo, 400); }
     $("vm-v-plant").addEventListener("click", function () { dockView("plant"); }); $("vm-v-split").addEventListener("click", function () { dockView("split"); }); $("vm-v-map").addEventListener("click", function () { dockView("map"); });
     $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { peekOpen("fut"); }); $("vm-t-run").addEventListener("click", function () { peekOpen("run"); });

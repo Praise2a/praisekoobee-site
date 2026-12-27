@@ -168,7 +168,7 @@
     let h = '<header><p class="lf-kick">Lean Games &middot; Production leveling</p><h1>Heijunka Challenge</h1></header>' + roundBar();
     h += '<div class="hj-rt"><b>Round ' + r.no + ". " + esc(r.title) + '</b><p class="hj-small">' + esc(r.mission) + '</p></div>';
     h += '<div class="hj-stepbar" aria-hidden="true">' + st.map((s, k) => '<i class="' + (k < i ? "past" : k === i ? "on" : "") + '"></i>').join("") + '</div><p class="hj-small hj-stepno">Step ' + (i + 1) + " of " + st.length + "</p>";
-    h += '<div class="hj-body" id="hj-body">' + stepBody() + "</div>";
+    h += '<p class="hj-next">' + (isRev ? "Read the result, compare strategies, then retry or advance to the next round." : isRun ? "Run the week. The replay controls let you pause, step or jump to Friday." : "Read the task, make your choice or enter your answer, then choose Next.") + '</p><div class="hj-body" id="hj-body">' + stepBody() + "</div>";
     if (!isRev) h += '<div class="hj-nav">' + (i > 0 ? '<button type="button" class="lf-btn" data-act="back">Back</button>' : "") + (!isRun ? '<button type="button" class="lf-btn pri" data-act="next">' + (st[i + 1] && st[i + 1].t === "run" ? "Go to the run" : "Next") + "</button>" : "") + "</div>";
     else h += '<div class="hj-nav"><button type="button" class="lf-btn" data-act="back">Back to controls</button></div>';
     $("hj-left").innerHTML = h;
@@ -227,7 +227,7 @@
     const key = [
       tile("Customer demand", v(f0(m && m.demandToDate) + " of " + f0(m && m.demandTotal))),
       tile("Good units produced", v(f0(m && m.good)), z ? "" : "units produced " + f0(m.produced)),
-      tile("On-time delivery", v(pc(m && m.service)), z ? "" : "late " + f0(m.late) + ", owed " + f0(m.backlogTotal)),
+      tile("On-time delivery", v(m && m.demandToDate ? pc(m.service) : "–"), z ? "" : "late " + f0(m.late) + ", owed " + f0(m.backlogTotal)),
       tile("Work in process", v(f0(m && m.wip)), z ? "" : "average " + f1(m.wipAvg)),
       tile("Finished goods", v(f0(m && m.fgTotal)), z ? "" : "A " + m.fg[0] + ", B " + m.fg[1] + ", C " + m.fg[2]),
       tile("Production lead time", v(f0(m && m.lead) + " min"), z ? "" : "release to packed"),
@@ -235,11 +235,11 @@
       tile("Bottleneck utilization", v(pc(m && m.bottleneckUtil)), z ? "" : SN[m.bottleneck])
     ];
     const more = [
-      tile("Schedule adherence", v(pc(m && m.adherence)), "good units done by their planned day"),
+      tile("Schedule adherence", v(pc(m && m.adherence)), "good units completed on time / weekly plan"),
       tile("Overtime", v(f0(m && m.otUsed) + " min"), ""), tile("Material shortages", v(f0(m && m.shortDeferred)), "units that had to wait for material"),
       tile("Back orders", v(f0(m && m.backlogTotal)), ""), tile("Average equipment use", v(pc(m && m.utilAvg)), "five stations"),
-      tile("Daily volume variation", v(z ? "" : f1(m.volCV * 100) + "%"), "lower is more level"), tile("Product mix adherence", v(pc(m && m.mixAdh)), "against 3 : 2 : 1"),
-      tile("Estimated operating cost", v("$" + f0(m && m.cost)), "illustrative, not a saving"), tile("Scrap", v(f0(m && m.scrap)), ""),
+      tile("Daily volume variation", v(z ? "" : f1(m.volCV * 100) + "%"), "completed days only; lower is more level"), tile("Product mix adherence", v(pc(m && m.mixAdh)), "3 : 2 : 1; completed days only"),
+      tile("Estimated operating cost", v("$" + f0(m && m.cost)), "through replay time; illustrative"), tile("Scrap", v(f0(m && m.scrap)), ""),
       tile("Round score", S.scores[S.round] ? S.scores[S.round].total + "/100" : "–", "after the run")
     ];
     return key.join("") + '<button type="button" class="lf-btn hj-all" data-act="all" aria-expanded="' + S.showAll + '">' + (S.showAll ? "Show fewer measures" : "Show all 20 measures") + "</button>" + (S.showAll ? more.join("") : "");
@@ -250,7 +250,7 @@
     const path = (k) => "M" + sm.filter((s) => s.t <= t + 1e-6).map((s) => xx(s.w).toFixed(1) + "," + yy(s[k]).toFixed(1)).join("L");
     let g = ""; const yt = [0, 0.5, 1].map((f) => Math.round(my * f / 1.1 / 10) * 10);
     yt.forEach((y) => { g += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + yy(y) + '" y2="' + yy(y) + '" class="gl"/><text x="' + (L - 4) + '" y="' + (yy(y) + 4) + '" text-anchor="end">' + y + "</text>"; });
-    for (let d = 0; d < 5; d++) g += '<text x="' + xx(d * 450 + 225) + '" y="' + (H - 12) + '" text-anchor="middle">' + DAYS[d] + '</text><line x1="' + xx(d * 450) + '" x2="' + xx(d * 450) + '" y1="' + T + '" y2="' + (T + ih) + '" class="gl"/>';
+    for (let d = 0; d < 5; d++) g += '<text x="' + xx((tToW(res,res.cal.start(d)) + tToW(res,res.cal.end(d)))/2) + '" y="' + (H - 12) + '" text-anchor="middle">' + DAYS[d] + '</text><line x1="' + xx(tToW(res,res.cal.start(d))) + '" x2="' + xx(tToW(res,res.cal.start(d))) + '" y1="' + T + '" y2="' + (T + ih) + '" class="gl"/>';
     const nw = tToW(res, t); g += '<line x1="' + xx(nw) + '" x2="' + xx(nw) + '" y1="' + T + '" y2="' + (T + ih) + '" class="now"/>';
     return '<svg class="hj-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Units on the line and in finished goods during the week, up to the current time">' + g + '<path d="' + path("fg") + '" class="l1"/><path d="' + path("wip") + '" class="l2"/><text x="' + L + '" y="' + (H - 1) + '" class="ax">Working day, units on the vertical axis</text></svg><div class="hj-key"><i class="l1"></i>Finished goods <i class="l2"></i>Work in process</div>';
   }
@@ -261,12 +261,20 @@
     for (let d = 0; d < 5; d++) { const x = L + d * bw; g += '<rect x="' + (x + 6) + '" y="' + yy(dd[d]) + '" width="' + (bw / 2 - 7) + '" height="' + (yy(0) - yy(dd[d])) + '" class="bd"/><rect x="' + (x + bw / 2) + '" y="' + yy(out[d]) + '" width="' + (bw / 2 - 7) + '" height="' + (yy(0) - yy(out[d])) + '" class="bo"/><text x="' + (x + bw / 2) + '" y="' + (H - 11) + '" text-anchor="middle">' + DAYS[d] + "</text>"; }
     return '<svg class="hj-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Customer demand and good units produced for each day">' + g + '</svg><div class="hj-key"><i class="bd"></i>Demand <i class="bo"></i>Good units built (end of week)</div>';
   }
+  function liveStationState(res,t) {
+    const status={},counts={}; const working=res.cal.wins.some(w=>t>=w[0]&&t<w[1]);
+    WORK.forEach(k=>{status[k]=working?"idle":"off";counts[k]=0;});
+    (res.P.downs||[]).forEach(d=>{if(t>=d.t0&&t<d.t1&&status[d.s]==="idle")status[d.s]="down";});
+    res.coLog.forEach(c=>{if(t>=c.t0&&t<c.t1&&status[c.s]==="idle")status[c.s]="co";});
+    res.units.forEach(u=>{if(u.rel>t||u.leave<=t)return; for(let j=0;j<WORK.length;j++){if(u.fin[j]==null||t<u.fin[j]){const k=WORK[j]; if(u.st[j]!=null&&Number.isFinite(u.st[j])&&t>=u.st[j]) {if(status[k]==="idle")status[k]="run";} else counts[k]++; break;}}});
+    return {status,counts};
+  }
   function stationInfo(k) {
     const res = S.res; if (!k) return '<p class="hj-small">Select a station in the plant, or here, to see its times.</p>';
     const i = WORK.indexOf(k); const nm = D.stations.find((s) => s.id === k).name; let h = "<b>" + esc(nm) + "</b>";
     if (i >= 0) {
-      const m = metricsNow(); const co = D.co[k];
-      h += '<table class="hj-tab"><tr><th>Minutes per unit</th><td>' + [0, 1, 2].map((p) => chip(p) + " " + D.proc[k][p].toFixed(1)).join(" ") + "</td></tr><tr><th>Changeover</th><td>A to B " + f1(HJ.coTime(k, 0, 1, DIFF[S.diff].co)) + ", to or from C " + f1(HJ.coTime(k, 0, 2, DIFF[S.diff].co)) + " min</td></tr>" + (m ? "<tr><th>Use so far</th><td>" + pc(m.util[k]) + ", " + m.co[k].n + " changeovers</td></tr>" : "") + (view && view.status ? "<tr><th>Now</th><td>" + ({ run: "Running", co: "Changing over", down: "Stopped (breakdown)", idle: "Waiting for work", off: "Off shift" }[view.status[k]] || "") + ", queue " + (view.counts[k] || 0) + "</td></tr>" : "") + "</table>";
+      const m = metricsNow(); const co = D.co[k]; const live = res ? liveStationState(res,S.t) : null;
+      h += '<table class="hj-tab"><tr><th>Minutes per unit</th><td>' + [0, 1, 2].map((p) => chip(p) + " " + D.proc[k][p].toFixed(1)).join(" ") + "</td></tr><tr><th>Changeover</th><td>A to B " + f1(HJ.coTime(k, 0, 1, DIFF[S.diff].co)) + ", to or from C " + f1(HJ.coTime(k, 0, 2, DIFF[S.diff].co)) + " min</td></tr>" + (m ? "<tr><th>Use so far</th><td>" + pc(m.util[k]) + ", " + m.co[k].n + " changeovers</td></tr>" : "") + (live ? "<tr><th>Now</th><td>" + ({ run: "Running", co: "Changing over", down: "Stopped (breakdown)", idle: "Waiting for work", off: "Off shift" }[live.status[k]] || "") + ", queue " + (live.counts[k] || 0) + "</td></tr>" : "") + "</table>";
     } else if (k === "fg") h += "<p class=\"hj-small\">Finished goods stock is what customer pickups are filled from. Nothing ships that is not here.</p>";
     else if (k === "raw") h += "<p class=\"hj-small\">Steel bar and plate. Material arrives on schedule unless a shortage is set.</p>";
     else h += "<p class=\"hj-small\">Three pickups a day, at 2.5, 5 and 7.5 hours into the shift.</p>";
@@ -293,7 +301,7 @@
   }
   function onTime(force) {
     const res = S.res || A.blank; const t = S.t;
-    if (view) { view.setTime(t); }
+    if (view && !S.view2d && stageVisible) { view.setTime(t); }
     $("hj-scrub").value = S.res ? tToW(S.res, t) : 0;
     $("hj-scrub").max = S.res ? wTot(S.res) : 2250;
     $("hj-scrub").setAttribute("aria-valuetext", S.res ? clk(t, S.res.cal) : "not started");
@@ -302,7 +310,7 @@
     renderHead();
     const now = performance.now(); if (force || now - lastRight > 250) { lastRight = now; renderRight(); if (S.view2d) render2d(); }
   }
-  let last = performance.now();
+  let last = performance.now(), stageVisible = true;
   function loop() {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (S.playing && S.res) {
@@ -310,14 +318,14 @@
       const w = tToW(S.res, S.t) + S.speed * dt * (reduce ? 1 : 1);
       if (w >= wTot(S.res)) { S.t = S.res.cal.end(4); S.playing = false; onTime(true); } else { S.t = wToT(S.res, w); onTime(false); }
     }
-    if (view && !S.view2d && !document.hidden) view.frame();
+    if (view && !S.view2d && !document.hidden && stageVisible) view.frame();
     requestAnimationFrame(loop);
   }
 
   /* ---------- 2D fallback ---------- */
   function render2d() {
     const el = $("hj-2d"); if (!el) return; const res = S.res || A.blank, m = metricsNow() || { fg: [0, 0, 0] };
-    const vs = view && view.status ? view : null;
+    const vs = liveStationState(res,S.t);
     const card = (k) => { const s = D.stations.find((x) => x.id === k), st = vs ? vs.status[k] : "idle", q = vs ? vs.counts[k] || 0 : 0; return '<button type="button" class="hj-st ' + (st || "idle") + '" data-st="' + k + '"><b>' + esc(s.name) + "</b><span>" + ({ run: "Running", co: "Changing over", down: "Stopped", idle: "Waiting", off: "Off shift", undefined: "" }[st] || "") + '</span><i class="hj-q"><u style="width:' + Math.min(100, q * 6) + '%"></u></i><small>' + (WORK.indexOf(k) >= 0 ? "queue " + q : "") + "</small></button>"; };
     const fg = vs && vs.fg ? vs.fg : m.fg || [0, 0, 0];
     el.innerHTML = '<div class="hj-2d-row">' + ["raw", "cut", "form", "weld", "insp"].map(card).join('<span class="hj-ar">&rarr;</span>') + '</div><div class="hj-2d-row">' + ["pack"].map(card).join("") + '<span class="hj-ar">&rarr;</span><div class="hj-st fgb"><b>Finished goods warehouse</b>' + [0, 1, 2].map((p) => '<div class="hj-fgr">' + chip(p) + '<i><u style="width:' + Math.min(100, fg[p] * 1.2) + "%;background:" + PCOL[p] + '"></u></i><b>' + fg[p] + "</b></div>").join("") + '</div><span class="hj-ar">&rarr;</span>' + card("ship") + "</div>";
@@ -445,7 +453,7 @@
     $("hj-help").addEventListener("click", () => $("hj-helpd").showModal());
     $("hj-reset").addEventListener("click", () => { if (!confirm("Reset this round to its starting settings?")) return; S.cfg[S.round] = JSON.parse(JSON.stringify(DEF[S.round])); delete S.runs[S.round]; delete S.scores[S.round]; S.ans[S.round] = {}; gotoRound(S.round); });
     $("hj-cmpb").addEventListener("click", openCompare);
-    $("hj-view2d").addEventListener("click", (e) => { S.view2d = !S.view2d; e.currentTarget.setAttribute("aria-pressed", String(S.view2d)); $("hj-2d").hidden = !S.view2d; $("hj-canvas").style.visibility = S.view2d ? "hidden" : "visible"; $("hj-lbls").style.display = S.view2d ? "none" : ""; render2d(); });
+    $("hj-view2d").addEventListener("click", (e) => { if (!view) return; S.view2d = !S.view2d; e.currentTarget.setAttribute("aria-pressed", String(S.view2d)); $("hj-2d").hidden = !S.view2d; $("hj-canvas").style.visibility = S.view2d ? "hidden" : "visible"; $("hj-lbls").style.display = S.view2d ? "none" : ""; if (view && !S.view2d) view.setTime(S.t); render2d(); });
     $("hj-2d").addEventListener("click", (e) => { const b = e.target.closest("[data-st]"); if (b) { selStation = b.dataset.st; renderRight(); } });
     { const mo = $("hj-motion"); if (mo) mo.addEventListener("click", () => { if (!view || !view.fleet) return; view.fleet.setMotion(!view.fleet.motion); mo.textContent = "Vehicles: " + (view.fleet.motion ? "on" : "off"); mo.setAttribute("aria-pressed", String(view.fleet.motion)); }); }
     $("hj-hide").addEventListener("click", (e) => { const a = $("hj-app"), on = !a.classList.contains("nopanels"); a.classList.toggle("nopanels", on); e.currentTarget.setAttribute("aria-pressed", String(on)); if (view) view.resize(); });
@@ -479,8 +487,9 @@
     A.blank = HJ.run({ entries: [], open: [0, 0, 0] }); A.blank.sm = null;
     const cv = $("hj-canvas");
     view = window.HJV ? HJV.create(cv, $("hj-stage"), $("hj-lbls"), {}) : null;
-    if (!view) { S.view2d = true; $("hj-2d").hidden = false; cv.style.visibility = "hidden"; $("hj-nogl").hidden = false; $("hj-view2d").setAttribute("aria-pressed", "true"); } else { view.onPick = (k) => { selStation = k; renderRight(); }; view.setResult(A.blank); }
+    if (!view) { S.view2d = true; $("hj-2d").hidden = false; cv.style.visibility = "hidden"; $("hj-nogl").hidden = false; $("hj-view2d").setAttribute("aria-pressed", "true"); $("hj-view2d").disabled = true; $("hj-view2d").textContent = "2D (WebGL unavailable)"; } else { view.onPick = (k) => { selStation = k; renderRight(); }; view.setResult(A.blank); }
     wire(); refreshPre(); gotoRound(1);
+    if (window.IntersectionObserver) new IntersectionObserver(es=>{stageVisible=es[0].isIntersecting;if(stageVisible&&view&&!S.view2d)view.setTime(S.t);}).observe($("hj-stage"));
     requestAnimationFrame(loop);
     window.HJ_TEST = { S, view, doRun, gotoRound, onAct, cmp, runCompare, store, setCtl, replan, renderAll };
     document.documentElement.dataset.hjReady = "1";

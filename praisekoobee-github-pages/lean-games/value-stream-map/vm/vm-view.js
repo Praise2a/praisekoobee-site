@@ -68,7 +68,8 @@ function person(col) {
 VMV.create = function (canvas, stage, labelRoot) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const compact = window.matchMedia("(max-width:900px), (pointer:coarse)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = (() => { const c = document.createElement("canvas"); c.width = 8; c.height = 256; const g = c.getContext("2d"), q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, "#5f86b3"); q.addColorStop(0.55, "#b9cde0"); q.addColorStop(1, "#e4ebf1"); g.fillStyle = q; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(); scene.fog = new THREE.Fog(0xcfdbe6, 150, 340);
@@ -81,7 +82,7 @@ VMV.create = function (canvas, stage, labelRoot) {
   /* ---------- light ---------- */
   scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.72));
   const sun = new THREE.DirectionalLight(0xffeccf, 2.35); sun.position.set(20, 52, 34); sun.target.position.set(0, 0, 0); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -46; sc.right = 46; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = 130; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+  sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048); const sc = sun.shadow.camera; sc.left = -46; sc.right = 46; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = 130; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 
   /* ---------- hall ---------- */
@@ -302,6 +303,15 @@ VMV.create = function (canvas, stage, labelRoot) {
   const packetGeos = [0, 1, 2, 3, 4, 5].map((s) => palletGeo(s));
   const flowAcc = [0, 0, 0, 0, 0];
 
+  // Painted material-flow arrows distinguish the outbound and return sides of the U.
+  { const a = [], shape = new THREE.Shape();
+    shape.moveTo(-1.5,-.23); shape.lineTo(.45,-.23); shape.lineTo(.45,-.65); shape.lineTo(1.5,0); shape.lineTo(.45,.65); shape.lineTo(.45,.23); shape.lineTo(-1.5,.23); shape.closePath();
+    for (const [x,z,angle] of [[-25,-7.8,0],[-11,-7.8,0],[4,-7.8,0],[16,-7.8,0],[27,-6,-Math.PI/2],[27,5,-Math.PI/2],[16,7.8,Math.PI],[2,7.8,Math.PI],[-13,7.8,Math.PI],[-26,7.8,Math.PI]]) {
+      a.push(tint(new THREE.ShapeGeometry(shape).rotateX(-Math.PI/2).rotateY(angle).translate(x,.055,z),0xf0c84b));
+    }
+    scene.add(merged(a,MAT.matte,false));
+  }
+
   /* ---------- labels ---------- */
   const v3 = new THREE.Vector3(); let W = 1000, H = 600;
   const labels = [];  // {el, pos:Vector3, off}
@@ -310,7 +320,7 @@ VMV.create = function (canvas, stage, labelRoot) {
   const names = {};
   const NAMEPOS = { recv: [-33, 5.6, -11], ship: [-33, 5.6, 11], office: [27, 7.4, 0], p0: [-21, 4.4, -11], p1: [-7, 4.2, -11], p2: [9, 5.6, -11], p3: [18, 6.9, 11], p4: [-8, 4.7, 11], s0: [-28, 2.9, -11], s1: [-14, 2.9, -11], s2: [0, 2.9, -11], s3: [19, 2.9, -11], s4: [4, 2.9, 11], s5: [-22, 2.9, 11] };
   const NAMES = { recv: "Receiving", ship: "Shipping", office: "Production control", p0: "Tube cut", p1: "Tube bend", p2: "Weld", p3: "Powder coat", p4: "Assemble and pack", s0: "Tube store", s1: "After cut", s2: "After bend", s3: "After weld", s4: "After coat", s5: "Finished chairs" };
-  Object.keys(NAMEPOS).forEach((k) => { const p = NAMEPOS[k]; names[k] = mk("vm-lbl vm-name", NAMES[k], new THREE.Vector3(p[0], p[1], p[2])); });
+  Object.keys(NAMEPOS).forEach((k) => { const p = NAMEPOS[k]; const focus = /^p[0-4]$/.test(k) || ["recv","ship","office"].includes(k); names[k] = mk("vm-lbl vm-name" + (focus ? " vm-focus" : ""), (/^p[0-4]$/.test(k) ? (+k.slice(1)+1) + " · " : "") + NAMES[k], new THREE.Vector3(p[0], p[1], p[2]), focus ? () => goto(k) : null); if (focus) { names[k].el.setAttribute("aria-label","Focus on " + NAMES[k]); names[k].el.title = "Focus camera on " + NAMES[k]; } });
   const qtyLbl = []; for (let k = 0; k < 6; k++) { const p = NAMEPOS["s" + k]; qtyLbl.push(mk("vm-lbl vm-qty", "", new THREE.Vector3(p[0], p[1] - 1.5, p[2]))); }
   const dataLbl = []; for (let i = 0; i < 5; i++) { const p = NAMEPOS["p" + i]; dataLbl.push(mk("vm-lbl vm-data", "", new THREE.Vector3(p[0], p[1] - 1.0, p[2]))); }
   const hotLbl = {}; // hotspots, built on demand
@@ -369,7 +379,7 @@ VMV.create = function (canvas, stage, labelRoot) {
   resize();
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   let tween = null;
-  function goto(name) { let p = CAM[name]; if (!p) return; if (name === "all" && camera.aspect < 1) p = { p: [3, 70, 90], t: [0, 0, 1] }; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
+  function goto(name) { let p = CAM[name]; if (!p) return; if (name === "all" && camera.aspect < 1) p = { p: [3, 70, 90], t: [0, 0, 1] }; if (reducedMotion) { camera.position.set(...p.p); controls.target.set(...p.t); tween = null; controls.update(); } else tween = { t: 0, started: performance.now(), p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
 
   /* ---------- state from the game ---------- */
   const S = { every: 5, shipEvery: 1, lastDay: -1, runAt: -1e9, links: null, qty: [2100, 1500, 2100, 1000, 900, 1600], ops: [1, 2, 3, 2, 4], run: null, rate: [1, 1, 1, 1, 1], status: ["g", "g", "g", "g", "g"], paceIdx: null, level: false };
@@ -415,8 +425,8 @@ VMV.create = function (canvas, stage, labelRoot) {
   const hookD = new THREE.Object3D();
   function frame(dtOverride) {
     const now = performance.now(), dt = dtOverride != null ? dtOverride : Math.min(0.1, (now - clockT) / 1000); clockT = now; tclock += dt; const tt = tclock;
-    if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; VMV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
-    if (tween) { tween.t = Math.min(1, tween.t + dt / 1.2); const k = ease(tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
+    if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; VMV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > (compact ? 27 : 52) && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
+    if (tween) { tween.t = Math.min(1, dtOverride == null ? (now-tween.started)/1200 : tween.t + dt / 1.2); const k = ease(tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
     const rate = S.rate, st = S.status;
     // robot
@@ -440,12 +450,18 @@ VMV.create = function (canvas, stage, labelRoot) {
     if (!inRun && fleet.motion) { [dockR, dockS].forEach((D, i) => { D.amb = D.amb == null ? (i ? 22 : 3) : D.amb - dt; if (D.amb <= 0) { D.amb = 70; D.request(); } }); }
     fleet.update(dt);
     labels.forEach(place);
-    if ((++shadowTick & 3) === 0) renderer.shadowMap.needsUpdate = true;
+    if ((++shadowTick % (compact ? 6 : 4)) === 0) renderer.shadowMap.needsUpdate = true;
     if (!VMV.noRender) renderer.render(scene, camera);
   }
   VMV.frame = frame;
   const still = /[?&]still=1/.test(location.search);
-  function loop() { if (!document.hidden) frame(); requestAnimationFrame(loop); }
+  let onScreen = true, lastFrame = 0;
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage);
+  function loop(now) {
+    const dock = document.getElementById("vm-dock"), mapOnly = dock && dock.dataset.view === "map" && dock.offsetParent !== null;
+    if (!document.hidden && onScreen && !mapOnly && now-lastFrame >= (compact ? 1000/30-2 : 1000/60-2)) { lastFrame = now; frame(); }
+    requestAnimationFrame(loop);
+  }
   if (!still) requestAnimationFrame(loop); else { for (let i = 0; i < 10; i++) frame(0.1); }
   VMV.ready = true; return VMV;
 };

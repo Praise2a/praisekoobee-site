@@ -318,7 +318,7 @@ function shared() {
 
 /* ---------- Scene ---------- */
 function Scene(host, opt) {
-  opt = opt || {}; this.opt = opt; this.host = host; this.itemObj = {}; this.spotObj = {}; this.sig = {}; this.orb = { y: 0, p: 0 }; this.hotOn = {}; this.sel = null; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.lim = opt.nav ? { y: 1.3, p0: -.35, p1: .7 } : { y: .5, p0: -.22, p1: .3 };
+  opt = opt || {}; this.opt = opt; this.host = host; this.onScreen = true; this.coarse = matchMedia("(pointer:coarse)").matches; this.itemObj = {}; this.spotObj = {}; this.sig = {}; this.orb = { y: 0, p: 0 }; this.hotOn = {}; this.sel = null; this.zoom = 1; this.pan = { x: 0, y: 0 }; this.lim = opt.nav ? { y: 1.3, p0: -.35, p1: .7 } : { y: .5, p0: -.22, p1: .3 };
   const sh = shared();
   const cv = document.createElement("canvas"); cv.className = "fs-cv" + (opt.animate === false ? " noanim" : ""); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", opt.label || "The maintenance workshop");
   host.innerHTML = ""; host.appendChild(cv); this.canvas = cv; this.svg = cv; this.ctx = cv.getContext("2d");
@@ -330,6 +330,8 @@ function Scene(host, opt) {
   this.build(); this.raycaster = new THREE.Raycaster(); this.pending = true; this.kick();
   if (opt.nav) this.setupNav();
   if (window.ResizeObserver) { this.ro = new ResizeObserver(() => { this.need = true; this.kick(); }); this.ro.observe(host); }
+  if (window.IntersectionObserver) { this.io = new IntersectionObserver(([e]) => { this.onScreen = e.isIntersecting; if(this.onScreen) this.kick(); }); this.io.observe(host); }
+  this.onVisibility = () => { if (!document.hidden) this.kick(); }; document.addEventListener("visibilitychange", this.onVisibility);
 }
 Scene.VIEWS = { all: "all", bench: "bench", cabinet: "cabinet", shelves: "shelves", floor: "floor", machines: "machines", tags: "tags" };
 Scene.supported = () => !!shared();
@@ -337,7 +339,7 @@ Scene.supported = () => !!shared();
 Scene.prototype.build = function () {
   const sc = this.scene, G = getRoomGeo();
   sc.add(new THREE.HemisphereLight(0xdfe7ee, 0x6a655e, 0.62));
-  const sun = new THREE.DirectionalLight(0xfff1de, 1.55); sun.position.set(2.5, 6.2, 7.5); sun.target.position.set(0, 1, 1.8); sc.add(sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  const sun = new THREE.DirectionalLight(0xfff1de, 1.55); sun.position.set(2.5, 6.2, 7.5); sun.target.position.set(0, 1, 1.8); sc.add(sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(this.coarse ? 1024 : 1536, this.coarse ? 1024 : 1536);
   const sc2 = sun.shadow.camera; sc2.left = -6; sc2.right = 6; sc2.top = 5; sc2.bottom = -5; sc2.near = 1; sc2.far = 20; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   const fill = new THREE.DirectionalLight(0xbcd0ea, 0.35); fill.position.set(-5, 3, 5); sc.add(fill);
   /* a technician working beside the bench; still for reduced motion */
@@ -356,6 +358,7 @@ Scene.prototype.build = function () {
   plane(texSign("STORES ROOM", 600, 130, "#2f5d8c", "#ffffff", "25 m \u00B7 INFREQUENT ITEMS"), .72, .16, 3.21, 2.5, .655, 0);
   plane(texSign("M-01 DRILL PRESS", 520, 110, "#f1efe8", "#1c1f21"), .26, .055, DX, 1.4, DZ + .185, 0);
   plane(texSign("M-02 HYDRAULIC PACK", 520, 110, "#f1efe8", "#1c1f21"), .3, .06, 1.2, .62, 2.412, 0);
+  plane(texSign("WORK ORDER STATION", 600, 160, "#34444e", "#f1eee4", "INSPECT  ·  REPORT  ·  RECORD"), .92, .25, -1.8, 2.68, .018);
   plane(texSign("FIRE EXTINGUISHER", 420, 420, "#c0392b", "#ffffff"), .22, .22, -2.12, 1.1, .012, 0);
   plane(texSign("FLAMMABLE", 400, 180, "#c0392b", "#ffffff"), .3, .13, 2.46, 1.88, .53, 0);
   { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.6), new THREE.MeshBasicMaterial({ map: texMeshR(), transparent: true, side: THREE.DoubleSide, depthWrite: false })); m.position.set(3.5, .8, 2.68); m.rotation.y = Math.PI / 2; sc.add(m); }
@@ -369,7 +372,7 @@ Scene.prototype.build = function () {
 Scene.prototype.camTarget = function (name) { const c = CAMS[name] || CAMS.all; return { p: new THREE.Vector3(...c.p), t: new THREE.Vector3(...c.t), fov: c.fov }; };
 Scene.prototype.setCamNow = function (name) { const c = this.camTarget(name); this.cam.p.copy(c.p); this.cam.t.copy(c.t); this.cam.fov = c.fov; this.camTo = null; this.view = name; this.orb = { y: 0, p: 0 }; };
 Scene.prototype.setView = function (name, animate) {
-  if (!this.ok) return; const to = this.camTarget(name); this.view = name; this.orb = { y: 0, p: 0 };
+  if (!this.ok) return; const to = this.camTarget(name); this.view = name; this.orb = { y: 0, p: 0 }; if (this.onView) this.onView(name);
   if (!animate || this.opt.animate === false || matchMedia("(prefers-reduced-motion: reduce)").matches) { this.cam.p.copy(to.p); this.cam.t.copy(to.t); this.cam.fov = to.fov; this.camTo = null; this.need = true; this.kick(); return; }
   this.camTo = { from: { p: this.cam.p.clone(), t: this.cam.t.clone() }, to, t0: performance.now(), dur: 650 }; this.kick();
 };
@@ -512,6 +515,8 @@ Scene.prototype.hover = function (ev) {
 /* render loop */
 Scene.prototype.kick = function () { if (this.raf || !this.ok) return; this.raf = requestAnimationFrame((t) => { this.raf = 0; this.tick(t); }); };
 Scene.prototype.tick = function (t) {
+  if (!this.ok || !this.onScreen || document.hidden || !this.host.isConnected || !this.host.getClientRects().length) return;
+  if (this.coarse && this.last && performance.now() - this.last < 30) { this.kick(); return; }
   const now = performance.now(); const dt = Math.min(.1, (now - (this.last || now)) / 1000 || .016); this.last = now; let busy = false;
   if (this.camTo) { const c = this.camTo; let p = Math.min(1, (now - c.t0) / c.dur); const e = p * p * (3 - 2 * p); this.cam.p.lerpVectors(c.from.p, c.to.p, e); this.cam.t.lerpVectors(c.from.t, c.to.t, e); this.cam.fov = this.cam.fov + (c.to.fov - this.cam.fov) * e; if (p >= 1) this.camTo = null; else busy = true; }
   const k = 1 - Math.exp(-dt * 6.5);
@@ -522,16 +527,16 @@ Scene.prototype.tick = function (t) {
   Object.keys(this.spotObj).forEach((id) => { const s = this.spotObj[id]; const to = s.clean ? 0 : 1; if (Math.abs(s.op - to) > .01) { s.op += (to - s.op) * (1 - Math.exp(-dt * 4)); s.mesh.material.opacity = s.op; s.mesh.visible = true; busy = true; } else { s.op = to; s.mesh.material.opacity = to; s.mesh.visible = !s.clean; } });
   if (this.grimeTo != null) { const m = this.grime.material, d = this.grimeTo - m.opacity; if (Math.abs(d) > .005) { m.opacity += d * (1 - Math.exp(-dt * 3)); busy = true; } else m.opacity = this.grimeTo; }
   if (this.dragId) busy = busy || false;
-  if (this.fleet && this.motionOK) { this.fleet.update(dt); busy = true; }
+  if (this.fleet && this.motionOK && this.opt.animate !== false) { this.fleet.update(dt); busy = true; }
   this.render(); if (busy) { this.raf = requestAnimationFrame((tt) => { this.raf = 0; this.tick(tt); }); }
 };
 Scene.prototype.render = function () {
   const cv = this.canvas, host = this.host; const w = Math.max(160, Math.round(host.clientWidth || cv.clientWidth || 800)); const h = Math.round(w * 720 / 1200);
-  const dpr = Math.min(window.devicePixelRatio || 1, w > 900 ? 1.25 : 1.75); const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+  const dpr = Math.min(window.devicePixelRatio || 1, this.coarse ? 1.15 : 1.4); const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
   const r = this.sh.r; if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
   r.setPixelRatio(1); r.setSize(pw, ph, false); this.camera.aspect = pw / ph; this.applyCamera(); r.render(this.scene, this.camera);
   this.ctx.drawImage(r.domElement, 0, 0, pw, ph); this.need = false;
 };
 Scene.prototype.renderNow = function () { if (this.ok) this.render(); };
-Scene.prototype.destroy = function () { cancelAnimationFrame(this.raf); this.raf = 0; if (this.ro) this.ro.disconnect(); this.ok = false; this.host.innerHTML = ""; };
+Scene.prototype.destroy = function () { cancelAnimationFrame(this.raf); this.raf = 0; if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); if(this.onVisibility) document.removeEventListener("visibilitychange", this.onVisibility); this.ok = false; this.host.innerHTML = ""; };
 FS.Scene = Scene; document.dispatchEvent(new Event("fs-scene-ready"));

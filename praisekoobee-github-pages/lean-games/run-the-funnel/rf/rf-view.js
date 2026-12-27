@@ -1,6 +1,6 @@
 /* Run the Funnel: the 3D funnel hall. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -28,7 +28,7 @@ RFV.XC = XC; RFV.DRV = DRV;
 RFV.create = function (canvas, stage, labelRoot) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x181d23); scene.fog = new THREE.Fog(0x181d23, 90, 230);
@@ -39,17 +39,25 @@ RFV.create = function (canvas, stage, labelRoot) {
   const clampT = { min: new THREE.Vector3(-36, 0, -16), max: new THREE.Vector3(36, 6, 16) };
 
   scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
-  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(innerWidth < 900 ? 1024 : 2048, innerWidth < 900 ? 1024 : 2048);
   const sc = sun.shadow.camera; sc.left = -42; sc.right = 42; sc.top = 24; sc.bottom = -24; sc.near = 5; sc.far = 120; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
 
   /* ---------- ground and funnel floor ---------- */
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshStandardMaterial({ color: 0x2c333b, roughness: 0.9 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
     const stripe = canvasTex(128, 128, (g, w, h) => { g.fillStyle = "#3a1714"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e8b83a"; g.lineWidth = 16; for (let i = -h; i < w + h; i += 40) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h, 0); g.stroke(); } });
+  // Subtle expansion-joint grid and a marked perimeter walkway on the concrete apron.
+  const grid = new THREE.GridHelper(100, 20, 0x414b55, 0x343d45); grid.position.y = 0.015; scene.add(grid);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(61, 1.5), mat(0x555147, .85)); apron.rotation.x = -Math.PI / 2; apron.position.set(0,.025,15.2); apron.receiveShadow = true; scene.add(apron);
+  const joint = new THREE.Mesh(new THREE.PlaneGeometry(61,.1), mat(0xe0c786,.75)); joint.rotation.x = -Math.PI / 2; joint.position.set(0,.035,14.48); scene.add(joint);
+  const stageEdges = [];
   for (let i = 0; i < 6; i++) {
     const x0 = XC[i] - HW, x1 = XC[i] + HW, d0 = depthAt(x0) / 2, d1 = depthAt(x1) / 2;
     const sh = new THREE.Shape(); sh.moveTo(x0, -d0); sh.lineTo(x1, -d1); sh.lineTo(x1, d1); sh.lineTo(x0, d0); sh.closePath();
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: false }), mat(ZCOL[i], 0.75, 0.05)); m.rotation.x = -Math.PI / 2; m.position.y = 0; m.receiveShadow = true; scene.add(m);
+    // Highlight the active zone without changing its project colour or dimensions.
+    const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[x0,d0],[x1,d1],[x1,-d1],[x0,-d0]].map(([x,z])=>new THREE.Vector3(x,.38,z))), new THREE.LineBasicMaterial({color:0xf5d990}));
+    outline.visible = false; scene.add(outline); stageEdges.push(outline);
     // floor flow arrows along the front walkway
     const ar = new THREE.Shape(); ar.moveTo(1.9, 0); ar.lineTo(1.0, 0.55); ar.lineTo(1.0, 0.2); ar.lineTo(0, 0.2); ar.lineTo(0, -0.2); ar.lineTo(1.0, -0.2); ar.lineTo(1.0, -0.55); ar.closePath();
     for (let k = -1; k <= 1; k++) { const a = new THREE.Mesh(new THREE.ShapeGeometry(ar), new THREE.MeshBasicMaterial({ color: 0xd9d2c0, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide })); a.rotation.x = -Math.PI / 2; a.position.set(XC[i] - 0.9 + k * 3.1, 0.27, depthAt(XC[i]) / 2 - 0.85); scene.add(a); }
@@ -123,16 +131,20 @@ RFV.create = function (canvas, stage, labelRoot) {
   const NAMES = ["G0 Concept", "G1 Initiation", "G2 Planned", "G3 Execution", "G4 Transfer and tracking", "G5 Sustainment"];
   const zl = NAMES.map((n, i) => { const d = lbl("lf-lbl lf-tag lf-tag-n"); d.textContent = n; return d; });
   const fl = lbl("lf-lbl lf-tag info"); fl.style.visibility = "hidden";
-  let W = 1000, H = 600;
+  let W = 1000, H = 600, zoneText = NAMES.slice();
+  function updateLabels() { zoneText.forEach((t,i) => { zl[i].textContent = W < 700 ? t.split(" ")[0] + (t.indexOf("·") > 0 ? " " + t.slice(t.indexOf("·")) : "") : t; }); }
+  RFV.setActive = function(i) { zl.forEach((d,k)=>d.classList.toggle("rf-lbl-active",i===k)); stageEdges.forEach((d,k)=>d.visible=i===k); };
   function place(el, x, y, z) { v3.set(x, y, z).project(camera); if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.15 || Math.abs(v3.y) > 1.15) { el.style.visibility = "hidden"; return; } el.style.visibility = "visible"; el.style.transform = "translate(" + ((v3.x * 0.5 + 0.5) * W - el.offsetWidth / 2).toFixed(1) + "px," + ((-v3.y * 0.5 + 0.5) * H - el.offsetHeight - 4).toFixed(1) + "px)"; }
-  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 34; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H); camera.zoom = 1; if (W >= 900) { let L = 0, R = 0; const sr = stage.getBoundingClientRect(); document.querySelectorAll(".lf-panel").forEach((p) => { const cs = getComputedStyle(p); if (cs.display === "none") return; const r = p.getBoundingClientRect(); if (r.width < 10) return; if (r.left + r.width / 2 < sr.left + W / 2) L = Math.max(L, r.right - sr.left); else R = Math.max(R, sr.right - r.left); }); camera.zoom = Math.max(0.7, Math.min(1, 0.8 * (W - L - R - 24) / (0.9 * H))); } camera.updateProjectionMatrix();
+  function resize() { W = stage.clientWidth || 1000; H = stage.clientHeight || 600; renderer.setPixelRatio(Math.min(pr, Math.sqrt(2200000/(W*H)))); renderer.setSize(W, H, false); updateLabels(); canvas.style.width = "100%"; canvas.style.height = "100%"; camera.aspect = W / H; camera.fov = W / H < 1 ? 62 : 34; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H); camera.zoom = 1; if (W >= 900) { let L = 0, R = 0; const sr = stage.getBoundingClientRect(); document.querySelectorAll(".lf-panel").forEach((p) => { const cs = getComputedStyle(p); if (cs.display === "none") return; const r = p.getBoundingClientRect(); if (r.width < 10) return; if (r.left + r.width / 2 < sr.left + W / 2) L = Math.max(L, r.right - sr.left); else R = Math.max(R, sr.right - r.left); }); camera.zoom = Math.max(0.7, Math.min(1, 0.8 * (W - L - R - 24) / (0.9 * H))); } camera.updateProjectionMatrix();
     if (W < 900) { const sheet = document.querySelector(".lf-panel.open"); let bottom = H; if (sheet) { const r = sheet.getBoundingClientRect(), sr = stage.getBoundingClientRect(); bottom = Math.max(160, r.top - sr.top); } const top = 70, cy = top + (bottom - top) / 2; camera.setViewOffset(W, H, 0, H / 2 - cy, W, H); camera.updateProjectionMatrix(); }
     renderer.shadowMap.needsUpdate = true; }
   resize(); watchPanels(stage, resize); if (camera.aspect < 1) { camera.position.set(0, 86, 58); controls.target.set(0, 0, 0.5); }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   let tween = null;
+  controls.addEventListener("start", () => { tween = null; document.querySelectorAll("[data-cam]").forEach(b=>b.setAttribute("aria-pressed","false")); });
   RFV.goto = function (name) { let p = PRESETS[name]; if (!p) return;
-    if (camera.aspect < 1) { const k = name === "all" ? 1.4 : name === "top" ? 1.3 : 1.6, t = p.t, q = p.p; p = { t: t, p: [t[0] + (q[0] - t[0]) * k, t[1] + (q[1] - t[1]) * k, t[2] + (q[2] - t[2]) * k] }; } tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; };
+    document.querySelectorAll("[data-cam]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cam===name)));
+    if (camera.aspect < 1) { const k = name === "all" ? 1.4 : name === "top" ? 1.3 : 1.6, t = p.t, q = p.p; p = { t: t, p: [t[0] + (q[0] - t[0]) * k, t[1] + (q[1] - t[1]) * k, t[2] + (q[2] - t[2]) * k] }; } tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; if(reduced){camera.position.copy(tween.p1);controls.target.copy(tween.t1);tween=null;controls.update();} };
 
   /* ---------- state from the game ---------- */
   let snap = null, focusId = null, selId = null, moving = true;
@@ -144,7 +156,7 @@ RFV.create = function (canvas, stage, labelRoot) {
     list.forEach((c, k) => { const r = Math.floor(k / cols), cc = k % cols; c.tx = XC[zi] + (cc - (cols - 1) / 2) * sx; c.tz = -D0 / 2 + sz / 2 + r * sz - 0.4; c.ty = 0.26 + (sx < 1.8 && sz < 1.8 ? (k % 2) * 0.0 : 0); });
   }
   RFV.set = function (s) {
-    snap = s; const by = {}; s.items.forEach((it) => { by[it.id] = it; });
+    snap = s; const by = {}; s.items.forEach((it) => { by[it.id] = it; }); order.forEach(c=>{if(!by[c.id]){c.vis=false;c.shown=false;c.g.visible=false;}});
     const zones = [[], [], [], [], [], []];
     s.items.forEach((it) => {
       const c = crates[it.id] || makeCrate(it.id), show = STX[it.st] != null;
@@ -170,11 +182,12 @@ RFV.create = function (canvas, stage, labelRoot) {
     moving = true;
   };
   RFV.focus = function (id) { focusId = id; };
-  RFV.setZones = function (arr) { arr.forEach((t, i) => { if (zl[i]) zl[i].textContent = W < 700 ? t.split(" ")[0] + (t.indexOf("·") > 0 ? " " + t.slice(t.indexOf("·")) : "") : t; }); };
+  RFV.setZones = function (arr) { zoneText=arr.slice(); updateLabels(); };
   RFV.select = function (id) { selId = id; };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let downAt = null;
-  canvas.addEventListener("pointerdown", (e) => { downAt = { x: e.clientX, y: e.clientY }; });
-  canvas.addEventListener("pointerup", (e) => { if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return; const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(order.filter((c) => c.vis).map((c) => c.shell))[0]; if (hit && RFV.onPick) RFV.onPick(hit.object.userData.cid); });
+  canvas.addEventListener("pointerdown", (e) => { downAt = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null; });
+  canvas.addEventListener("pointercancel", () => { downAt = null; });
+  canvas.addEventListener("pointerup", (e) => { const start = downAt; downAt = null; if (!start || start.id !== e.pointerId || Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) return; const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(order.filter((c) => c.vis).map((c) => c.shell))[0]; if (hit && RFV.onPick) RFV.onPick(hit.object.userData.cid); });
   canvas.style.cursor = "grab";
 
   /* ---------- frame ---------- */
@@ -184,7 +197,7 @@ RFV.create = function (canvas, stage, labelRoot) {
     if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; RFV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.1); const k = ease(tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
-    let any = false; const kk = 1 - Math.exp(-dt * 6);
+    let any = false; const kk = reduced ? 1 : 1 - Math.exp(-dt * 6);
     order.forEach((c) => {
       if (!c.vis) return; c.g.visible = true; const g = c.g;
       const dx = c.tx - g.position.x, dz = c.tz - g.position.z;
@@ -195,17 +208,19 @@ RFV.create = function (canvas, stage, labelRoot) {
       c.shell.scale.set(wide, c.h, wide); c.edges.scale.copy(c.shell.scale); c.fillM.scale.set(wide - 0.08, Math.max(0.001, c.fh), wide - 0.08); c.fillM.visible = c.fh > 0.01;
       c.flag.position.set(-0.4, c.h, 0.4); c.flag.visible = c.flag.visible;
     });
-    people.forEach((p) => { const dx = p.tx - p.g.position.x, dz = p.tz - p.g.position.z, L = Math.hypot(dx, dz); if (L > 0.05) { const s = Math.min(L, dt * 3); p.g.position.x += dx / L * s; p.g.position.z += dz / L * s; p.g.rotation.y = Math.atan2(dx, dz); p.g.position.y = 0.26 + Math.abs(Math.sin(tt * 10)) * 0.05; any = true; } else { p.g.position.y = 0.3 + (p.busy ? Math.abs(Math.sin(tt * 5 + p.ph)) * 0.05 : 0); p.g.rotation.y += (Math.PI - p.g.rotation.y) * Math.min(1, dt * 4); } });
+    people.forEach((p) => { const dx = p.tx - p.g.position.x, dz = p.tz - p.g.position.z, L = Math.hypot(dx, dz); if (L > 0.05) { const s = reduced ? L : Math.min(L, dt * 3); p.g.position.x += dx / L * s; p.g.position.z += dz / L * s; p.g.rotation.y = Math.atan2(dx, dz); p.g.position.y = 0.26 + Math.abs(Math.sin(tt * 10)) * 0.05; any = true; } else { p.g.position.y = 0.3 + (p.busy ? Math.abs(Math.sin(tt * 5 + p.ph)) * 0.05 : 0); p.g.rotation.y += (Math.PI - p.g.rotation.y) * Math.min(1, dt * 4); } });
     // focus ring and label
     const fc = focusId && crates[focusId], sel = selId && crates[selId], t = fc && fc.vis ? fc : sel && sel.vis ? sel : null;
-    if (t) { ring.visible = true; ring.position.set(t.g.position.x, 0.32, t.g.position.z); const sc2 = 0.9 + 0.08 * Math.sin(tt * 4); ring.scale.set(sc2, sc2, sc2); beamM.visible = true; beamM.position.set(t.g.position.x, t.h + 4.1, t.g.position.z); fl.textContent = t.name; fl.style.visibility = "visible"; place(fl, t.g.position.x, t.h + 7.7, t.g.position.z); } else { ring.visible = false; beamM.visible = false; fl.style.visibility = "hidden"; }
+    if (t) { ring.visible = true; ring.position.set(t.g.position.x, 0.32, t.g.position.z); const sc2 = reduced ? 1 : 0.9 + 0.08 * Math.sin(tt * 4); ring.scale.set(sc2, sc2, sc2); beamM.visible = true; beamM.position.set(t.g.position.x, t.h + 4.1, t.g.position.z); fl.textContent = t.name; fl.style.visibility = "visible"; place(fl, t.g.position.x, t.h + 7.7, t.g.position.z); } else { ring.visible = false; beamM.visible = false; fl.style.visibility = "hidden"; }
     zl.forEach((d, i) => place(d, XC[i], 0.4, -depthAt(XC[i]) / 2 + (i === 3 ? 0.3 : 0.6)));
     if (any || tween || dtOverride != null) renderer.shadowMap.needsUpdate = true; else if ((++shadowTick & 7) === 0) renderer.shadowMap.needsUpdate = true;
     walkers.update(dt); renderer.render(scene, camera);
   }
   RFV.frame = frame; RFV.crates = crates; RFV.cam = camera; RFV.ctl = controls;
   const still = /[?&]still=1/.test(location.search);
-  function loop() { if (!document.hidden) frame(); requestAnimationFrame(loop); }
+  let visible = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(entries => { visible=entries[0].isIntersecting; }).observe(stage);
+  function loop(now) { if (!document.hidden && visible) frame(); else { clockT=now; frames=0; acc=0; } requestAnimationFrame(loop); }
   if (!still) requestAnimationFrame(loop);
   RFV.ready = true; return RFV;
 };

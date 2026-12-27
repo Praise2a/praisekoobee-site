@@ -7,7 +7,7 @@ const URL = process.argv[2] || "http://localhost:8765/lean-games/takt-time-chall
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; } else { fails++; console.log("FAIL: " + m); } };
 
-async function browser() { return chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); }
+async function browser() { return chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); }
 
 /* find a plan that wins, using the same engine the page runs */
 const findPlan = () => {

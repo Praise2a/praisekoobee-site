@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"SMED changeover."}]}</script>
-<link rel="stylesheet" href="/lean-games/lean-games.css"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css"><link rel="stylesheet" href="/lean-games/smed-changeover/sd.css"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/smed-changeover/sd.css?v=leanqa1"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
 <body data-route="lg-1">
 <style>
@@ -671,13 +671,15 @@ footer{padding:72px 0 40px}
       <div class="lf-lbls" id="sd-lbls" aria-hidden="true"></div>
     </div>
     <div class="lf-topbar" role="toolbar" aria-label="Camera views">
-      <button class="lf-mbtn" id="sd-open-left" type="button" aria-expanded="false">Plan</button>
+      <button class="lf-mbtn" id="sd-open-left" type="button" aria-expanded="false">Guide &amp; plan</button>
       <button class="lf-chip" data-cam="all" type="button">Whole hall</button><button class="lf-chip" data-cam="press" type="button">The press</button><button class="lf-chip" data-cam="store" type="button">Die store</button><button class="lf-chip" data-cam="tools" type="button">Kit and tools</button><button class="lf-chip lf-chip-s" data-cam="top" type="button">From above</button>
       <button class="lf-mbtn" id="sd-open-right" type="button" aria-expanded="false">Numbers</button>
     </div>
     <aside class="lf-panel lf-left" id="sd-left" aria-label="Guide and plan">
       <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>SMED changeover</h1><p class="lf-sub">Cut the time a press is stopped for a die change. Five short steps. Illustrative model.</p></header>
+      <p class="sd-quick">Start with Watch, classify the 16 activities, then spend your budget and compare. Use the camera buttons or drag to orbit; wheel/pinch to zoom.</p>
       <ol class="sd-prog" id="sd-prog" aria-label="Steps of the game"></ol>
+      <div class="sd-action" id="sd-action" aria-label="Current activity"><span id="sd-action-name">Ready to watch the baseline.</span><small id="sd-action-progress"></small><div class="sd-action-bar" aria-hidden="true"><i id="sd-action-fill"></i></div><div class="lf-grp"><button type="button" class="lf-btn" id="sd-focus">Focus activity</button><button type="button" class="lf-btn" id="sd-advance">Next activity</button></div></div>
       <div class="sd-clocks"><div><span>Changeover clock</span><b id="sd-clock">0:00</b></div><div><span>Press stopped</span><b id="sd-stopped">0:00 of 119:00</b></div></div>
       <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="60" type="button" aria-pressed="true">60&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="false">120&times;</button><button class="lf-btn" data-speed="240" type="button" aria-pressed="false">240&times;</button></div>
       <p id="sd-motion" hidden>Your device asks for reduced motion, so nothing runs until you press a Run button.</p>
@@ -913,9 +915,9 @@ footer{padding:72px 0 40px}
 })();
 </script>
 <script src="sd/sd-engine.js"></script>
-<script type="module" src="sd/sd-view.js"></script>
-<script src="sd/sd-ui.js"></script>
+<script type="module" src="sd/sd-view.js?v=leanqa1"></script>
+<script src="sd/sd-ui.js?v=leanqa1"></script>
 <script src="/nav.js"></script>
-<script src="/theme.js"></script><script src="/library-nav.js"></script><script src="/lean-games/lg-panels.js"></script><script>LGPanels.init("sd-app");</script>
+<script src="/theme.js"></script><script src="/library-nav.js"></script><script src="/lean-games/lg-panels.js?v=leanqa1"></script><script>LGPanels.init("sd-app");</script>
 </body>
 </html>

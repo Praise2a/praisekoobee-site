@@ -49,8 +49,8 @@
   }
   function S() { return F.tab === "fut" ? F.fut : F.cur; }
   function snapshot() { return JSON.stringify({ cur: F.cur, fut: F.fut, ex: F.ex }); }
-  function commit() { var j = snapshot(); if (F.hist[F.pos] === j) return; F.hist = F.hist.slice(0, F.pos + 1); F.hist.push(j); if (F.hist.length > 80) F.hist.shift(); F.pos = F.hist.length - 1; btns(); }
-  function restore(j) { var o = JSON.parse(j); F.cur = o.cur; F.fut = o.fut; F.ex = o.ex; norm(F.cur); norm(F.fut); F.hist[F.pos] = snapshot(); }
+  function commit() { var j = snapshot(); if (F.hist[F.pos] === j) return; F.hist = F.hist.slice(0, F.pos + 1); F.hist.push(j); if (F.hist.length > 80) F.hist.shift(); F.pos = F.hist.length - 1; U.runs = null; btns(); }
+  function restore(j) { var o = JSON.parse(j); F.cur = o.cur; F.fut = o.fut; F.ex = o.ex; norm(F.cur); norm(F.fut); F.hist[F.pos] = snapshot(); U.runs = null; }
   function btns() { $("vm-undo").disabled = F.pos <= 0; $("vm-redo").disabled = F.pos >= F.hist.length - 1; }
   function load(key) { var b = EX[key].build(); F.cur = norm(b.cur); F.fut = norm(b.fut); F.cur.name = "Current state"; F.fut.name = "Future state"; F.ex = key; F.sel = 0; U.runs = null; commit(); }
 
@@ -94,7 +94,7 @@
   }
   function bind() {
     var B = $("vm-body"), s = function () { return S(); };
-    function chg(id, fn) { var e = $(id); if (e) e.addEventListener("change", function () { fn(e.value); norm(s()); commit(); refresh(); if (id === "fb-pn") render(); }); }
+    function chg(id, fn) { var e = $(id); if (e) e.addEventListener("change", function () { fn(e.value); norm(s()); commit(); refresh(); if (/^fb-(dem|av|ev|ops|ct|co|up|lot|sq[0-5]|sm[0-5]|sev|pit|pn)$/.test(id)) { var z = s(), q = z.procs[F.sel], values = { dem:z.demand, av:z.avail, ev:z.supplier.every, ops:q.ops, ct:q.ct, co:q.co, up:Math.round(q.up*10000)/100, lot:q.batch, sev:z.shipEvery, pit:z.pitch, pn:q.name }; var k=id.slice(3); e.value = /^sq/.test(k) ? z.stocks[+k.slice(2)] : /^sm/.test(k) ? z.links[+k.slice(2)].max : values[k]; } if (id === "fb-pn") render(); }); }
     chg("fb-cust", function (v) { s().custName = v; }); chg("fb-sup", function (v) { s().supName = v; }); chg("fb-dem", function (v) { s().demand = v; }); chg("fb-av", function (v) { s().avail = v; }); chg("fb-unit", function (v) { s().unit = v || "units"; }); chg("fb-ev", function (v) { s().supplier.every = v; });
     chg("fb-pn", function (v) { s().procs[F.sel].name = v || "Process " + (F.sel + 1); }); chg("fb-ops", function (v) { s().procs[F.sel].ops = v; }); chg("fb-ct", function (v) { s().procs[F.sel].ct = v; }); chg("fb-co", function (v) { s().procs[F.sel].co = v; }); chg("fb-up", function (v) { s().procs[F.sel].up = num(v, 5, 100, 100) / 100; }); chg("fb-lot", function (v) { s().procs[F.sel].batch = v; });
     for (var k = 0; k < 6; k++) (function (k) { chg("fb-sq" + k, function (v) { s().stocks[k] = v; }); chg("fb-sm" + k, function (v) { s().links[k].max = v; }); })(k);
@@ -109,7 +109,7 @@
     $("fb-kadd").addEventListener("click", function () { var t = $("fb-ktx").value.trim(); if (!t) { $("fb-ktx").focus(); return; } s().kaizen.push({ at: $("fb-kat").value, text: t.slice(0, 40) }); commit(); render(); drawMap(); });
     $("fb-load").addEventListener("click", function () { load($("fb-ex").value); render(); drawDock(); });
     $("fb-copy").addEventListener("click", function () { var c = VM.clone(F.cur); c.name = "Future state"; F.fut = norm(c); commit(); if (F.tab === "cur") { F.tab = "fut"; X.setTab("fut"); } render(); drawDock(); });
-    $("fb-dis").addEventListener("click", function () { F.disrupt = !F.disrupt; render(); });
+    $("fb-dis").addEventListener("click", function () { F.disrupt = !F.disrupt; U.runs = null; render(); drawDock(); });
     $("fb-run").addEventListener("click", function () { runBoth(); });
   }
   function runBoth() {
@@ -122,13 +122,13 @@
   function scene() { var v = X.getView(); if (!v) return; var s = S(); norm(s); v.setState(s, s.simStocks || s.stocks); v.showNames(false); v.setDataLabels([null, null, null, null, null]); v.showQty([1, 1, 1, 1, 1, 1].map(function () { return true; })); }
 
   F.enter = function () {
-    U = X.U; $ = X.$; U.free = true;
+    U = X.U; $ = X.$; F.guidedRuns = U.runs; F.guidedDisrupt = U.disrupt; U.runs = F.runs || null; U.disrupt = F.disrupt; U.free = true;
     if (!F.cur) { load("chairs"); }
     F.tab = U.tab === "fut" ? "fut" : "cur"; if (F.tab === "run") F.tab = "cur";
     X.setTab(F.tab); X.dockView(window.innerWidth <= 900 ? "plant" : "map"); render(); scene(); btns();
     $("vm-app").classList.add("free", "pnl"); $("vm-left").classList.add("open"); $("vm-open-left").setAttribute("aria-expanded", "true"); $("vm-open-left").textContent = "Hide editor";
   };
-  F.leave = function () { U.free = false; $("vm-app").classList.remove("free", "pnl"); $("vm-open-left").textContent = "Steps"; $("vm-left").classList.remove("open"); var v = X.getView(); if (v) v.showNames(true); };
+  F.leave = function () { if (!U.free) return; F.runs = U.runs; U.runs = F.guidedRuns; U.disrupt = F.guidedDisrupt; U.free = false; $("vm-app").classList.remove("free", "pnl"); $("vm-open-left").textContent = "Steps"; $("vm-left").classList.remove("open"); var v = X.getView(); if (v) v.showNames(true); };
   F.drawDock = function () { var t = U.tab; if (t !== "run") { F.tab = t; render(); } else F.tab = "run"; scene(); drawDock(); };
   function undo() { if (F.pos > 0) { F.pos--; restore(F.hist[F.pos]); btns(); render(); scene(); drawDock(); } }
   function redo() { if (F.pos < F.hist.length - 1) { F.pos++; restore(F.hist[F.pos]); btns(); render(); scene(); drawDock(); } }

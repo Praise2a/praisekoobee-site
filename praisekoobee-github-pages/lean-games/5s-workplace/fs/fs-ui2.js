@@ -108,8 +108,10 @@
     modes = modes || ["side", "slider"]; let cur = view || "all"; let stageSc = null; let scs = []; const navAll = (f) => { const l = scs.length ? scs : stageSc ? [stageSc] : []; if (l[0]) f(l[0]); }; const names = { side: "Side by side", slider: "Slider", stages: "Stage by stage" };
     host.innerHTML = `<div class="fs-tabs" role="tablist" aria-label="Comparison view">${modes.map((m, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-m="${m}">${names[m]}</button>`).join("")}</div><div class="fs-cmpv" role="group" aria-label="Camera, the same for both views">${CAMS.map((c) => `<button type="button" data-cv="${c[0]}" aria-pressed="${c[0] === cur}">${c[1]}</button>`).join("")}</div><div class="fs-cmpt"><span class="fs-hint">Drag to turn the bay, scroll or pinch to zoom, Shift-drag or right-drag to move. Both sides move together. Double-click resets.</span><span class="fs-tbtn"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset">Reset</button><button type="button" data-z="max" aria-pressed="false">Full screen</button></span></div><div class="fs-cmp"></div>`;
     const body = $(".fs-cmp", host); let timer = null;
+    const release = () => { clearInterval(timer); scs.forEach((sc) => sc.destroy()); if (stageSc) stageSc.destroy(); scs = []; stageSc = null; };
+    host.fsDispose = release;
     const show = (m) => {
-      clearInterval(timer); scs = []; stageSc = null; $$("[role=tab]", host).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.m === m)));
+      release(); $$("[role=tab]", host).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.m === m)));
       if (m === "side") { body.innerHTML = `<div class="fs-side"><figure><figcaption>${labels[0]}</figcaption><div class="fs-sv" data-i="0"></div></figure><figure><figcaption>${labels[1]}</figcaption><div class="fs-sv" data-i="1"></div></figure></div>`; scs = [sceneOf($(".fs-sv[data-i='0']", body), snaps[from], labels[0], cur), sceneOf($(".fs-sv[data-i='1']", body), snaps[to], labels[1], cur)]; FS.Scene.link(scs); }
       else if (m === "slider") {
         body.innerHTML = `<div class="fs-slider" style="--p:50%"><div class="fs-sl a"></div><div class="fs-sl b"></div><div class="fs-sh" aria-hidden="true"><i></i></div><span class="fs-sb l">${labels[0]}</span><span class="fs-sb r">${labels[1]}</span></div><label class="fs-range">Drag to compare <input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></label>`;
@@ -143,7 +145,8 @@
     const st = U.st; const a = st.snaps[n - 1], b = st.snaps[n]; const mist = st.log.filter((l) => l.stage === n);
     const box = U.modal(`<p class="fs-kick">${review ? "Review" : "Stage complete"}</p><h2>${FS.STAGES[n - 1].name.toUpperCase()} <i>${FS.STAGES[n - 1].jp}</i> &middot; ${st.scores[n - 1]} / 20</h2><div id="fs-mcmp"></div><p class="fs-why">${WHY[n]}</p><ul class="fs-diff">${U.diffBullets(a.m, b.m)}</ul>${mist.length ? `<details class="fs-mist"><summary>${mist.length} wrong decision(s) in this stage</summary><ul>${mist.slice(0, 12).map((l) => `<li><b>${esc(l.item)}</b>: you chose ${esc(l.chosen)}; better: ${esc(l.correct)}. ${esc(l.why)}</li>`).join("")}</ul></details>` : '<p class="fs-settled">No wrong decisions in this stage.</p>'}<div class="fs-mbtn">${review ? '<button type="button" class="fs-btn" id="fs-replay">Replay this stage</button>' : ""}<button type="button" class="fs-btn gold" id="fs-mcont">${review ? "Close" : n === 5 ? "See the final result" : "Continue to " + FS.STAGES[n].name}</button></div>`, "wide");
     U.mountCompare($("#fs-mcmp", box), st.snaps, n - 1, n, [n === 1 ? "BEFORE SORT" : "BEFORE " + FS.STAGES[n - 1].name.toUpperCase(), "AFTER " + FS.STAGES[n - 1].name.toUpperCase()], ["side", "slider"], { 1: "floor", 2: "all", 3: "machines", 4: "all", 5: "all" }[n]);
-    $("#fs-mcont").onclick = () => { U.closeModal(); if (!review) { if (n === 5) U.finishGame(); else { U.sel = null; U.openTask = null; U.lastAns = null; U.scene.setView(FS.Scene.VIEWS.all, true); U.say("Stage " + (n + 1) + ": " + FS.STAGES[n].name + ". " + FS.STAGES[n].obj, "info"); U.render(); } } };
+    U.afterModal = () => { if (!review) { if (n === 5) U.finishGame(); else { U.sel = null; U.openTask = null; U.lastAns = null; U.scene.setView(FS.Scene.VIEWS.all, true); U.say("Stage " + (n + 1) + ": " + FS.STAGES[n].name + ". " + FS.STAGES[n].obj, "info"); U.render(); $("#fs-head button")?.focus(); } } };
+    $("#fs-mcont").onclick = U.closeModal;
     const rp = $("#fs-replay"); if (rp) rp.onclick = () => { U.closeModal(); U.st = E.replay(st, n); U.sel = null; U.openTask = null; U.lastAns = null; U.scene.setView(FS.Scene.VIEWS.all, false); if (U.st.status === "done") U.st.status = "play"; U.enter(); };
   };
   U.reviewStage = function (n) { U.stageModal(n, U.st.scores[n - 1], true); };
@@ -156,6 +159,7 @@
   };
   const ROWS = [["Tool search time (average per search)", "searchSec", fmtT, true], ["Walking distance per shift", "walkM", (v) => v + " m", true], ["Unnecessary items in work areas", "unnecessary", (v) => v, true], ["Tool retrieval time (walk plus search)", "retrieveSec", fmtT, true], ["Workplace organisation score", "org", (v) => v + "%", false], ["Visual management score", "visual", (v) => v + "%", false], ["5S audit score (model reference)", "audit", (v) => v + "%", false], ["Abnormalities identified", "found", (v, m) => v + " of " + m.abn, false], ["Open corrective actions (tracked)", "open", (v, m) => v + (m.assigned ? " (" + m.assigned + " with owner and date)" : ""), null], ["Sustainment performance (condition over periods)", "sustain", (v) => v == null ? "not measured" : v + "%", false]];
   U.showFinal = function () {
+    const old = $("#fs-fcmp"); if (old && old.fsDispose) old.fsDispose();
     const st = U.st, r = E.result(st), m0 = st.snaps[0].m, m5 = st.snaps[5].m; const root = $("#fs-final");
     $("#fs-game").hidden = true; $("#fs-start").hidden = true; root.hidden = false;
     const rel = ((m0.searchSec - m5.searchSec) / 60) * m5.searches, relW = ((m0.walkM - m5.walkM) / 1.2) / 60;
@@ -184,9 +188,9 @@
       <h3>Replay a stage</h3><div class="fs-fbtn">${names.map((n, i) => `<button type="button" class="fs-btn small" data-replay="${i + 1}">${n}</button>`).join("")}</div>
       ${U.hist().length > 1 ? `<h3>Your attempts</h3><table class="fs-tbl"><thead><tr><th>Date</th><th>Level</th><th>Score</th><th>Result</th></tr></thead><tbody>${U.hist().slice(-8).reverse().map((h) => `<tr><td>${new Date(h.ts).toLocaleDateString()}</td><td>${FS.LEVELS[h.level].name}</td><td>${h.total}</td><td>${h.pass ? "Pass" : "Not passed"}</td></tr>`).join("")}</tbody></table>` : ""}</div>`;
     U.mountCompare($("#fs-fcmp"), st.snaps, 0, 5, ["BEFORE: original workplace", "AFTER: final workplace"], ["side", "slider", "stages"]);
-    $("#fs-again").onclick = () => { U.store.del(U.KEY); U.st = null; U.showStart(); window.scrollTo({ top: $("#fs-app").offsetTop - 70 }); };
+    $("#fs-again").onclick = () => { $("#fs-fcmp").fsDispose(); U.store.del(U.KEY); U.st = null; U.showStart(); window.scrollTo({ top: $("#fs-app").offsetTop - 70 }); };
     $("#fs-review").onclick = () => $("#fs-cmp-h").scrollIntoView({ behavior: "smooth" }); $("#fs-perf").onclick = () => $("#fs-perf-h").scrollIntoView({ behavior: "smooth" });
-    $$("[data-replay]", root).forEach((b) => b.onclick = () => { U.st = E.replay(st, +b.dataset.replay); U.sel = null; U.openTask = null; U.lastAns = null; U.enter(); window.scrollTo({ top: $("#fs-app").offsetTop - 70 }); });
+    $$("[data-replay]", root).forEach((b) => b.onclick = () => { $("#fs-fcmp").fsDispose(); U.st = E.replay(st, +b.dataset.replay); U.sel = null; U.openTask = null; U.lastAns = null; U.enter(); window.scrollTo({ top: $("#fs-app").offsetTop - 70 }); });
     U.save(); root.scrollIntoView({ block: "start" });
   };
 

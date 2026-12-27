@@ -71,13 +71,26 @@
     }
   }
   function wait(bl, t) { return adv(bl, t, 0); }
+  // Intersect elapsed operating time with the station's merged calendar and
+  // downtime blocks; never count an off-shift or breakdown minute as work.
+  function activeMinutes(bl, a, b) {
+    if (!isFinite(a) || !(b > a) || !isFinite(b)) return 0;
+    let n = b - a;
+    for (const w of bl) { if (w[0] >= b) break; n -= Math.max(0, Math.min(b, w[1]) - Math.max(a, w[0])); }
+    return Math.max(0, n);
+  }
+  function lastActive(bl, a, b) {
+    if (!isFinite(a) || !(b > a) || !isFinite(b)) return a;
+    for (let i = bl.length - 1; i >= 0; i--) if (bl[i][0] < b && bl[i][1] >= b) b = bl[i][0];
+    return Math.max(a, b);
+  }
   function win(list, t) { // the entry of a window list active at t
     if (!list) return null; for (const w of list) if (t >= w.t0 && t < w.t1) return w; return null;
   }
 
   /* ---------- the line: five work stations in series, FIFO, one machine each ---------- */
   function Line(P, cal) {
-    this.P = P; this.cal = cal; this.units = []; this.unreleased = 0; this.lastRel = 0; this.cap = P.wipCap || 0;
+    this.P = P; this.cal = cal; this.units = []; this.unreleased = 0; this.unreleasedEntries = []; this.lastRel = 0; this.cap = P.wipCap || 0;
     this.free = {}; this.prev = {}; this.bl = {}; this.coLog = []; this.live = [];
     const downs = P.downs || [];
     WORK.forEach((s) => {
@@ -86,20 +99,26 @@
     });
     this.gaps = merge(cal.gaps.map((g) => [g[0], g[1]]));
   }
-  Line.prototype.add = function (e) {
-    const P = this.P, p = pi(e.p);
+  // The material gate and the actual release must use the same WIP-cap time.
+  // The preview is pure so looking ahead at another product does not mutate capacity.
+  Line.prototype.releaseTime = function (e) {
     let rel = wait(this.gaps, Math.max(e.t0 || 0, this.lastRel));
     if (this.cap && isFinite(rel)) {
       for (;;) {
-        this.live = this.live.filter((x) => x > rel);
-        if (this.live.length < this.cap) break;
-        const srt = this.live.slice().sort((a, b) => a - b); rel = wait(this.gaps, srt[srt.length - this.cap]);
+        const available = this.live.filter((x) => x > rel);
+        if (available.length < this.cap) break;
+        const srt = available.sort((a, b) => a - b); rel = wait(this.gaps, srt[srt.length - this.cap]);
         if (!isFinite(rel)) break;
       }
     }
-    if (!isFinite(rel)) { this.unreleased++; return null; }
+    return rel;
+  };
+  Line.prototype.add = function (e) {
+    const P = this.P, p = pi(e.p), rel = this.releaseTime(e);
+    if (!isFinite(rel)) { this.unreleased++; this.unreleasedEntries.push({ p, pd: e.pd == null ? e.day : e.pd }); return null; }
+    this.live = this.live.filter((x) => x > rel);
     this.lastRel = rel;
-    const id = this.units.length, u = { id, p, day: e.day, pd: e.pd == null ? e.day : e.pd, t0: e.t0 || 0, rel, arr: [], st: [], fin: [], coD: [], coS: [], good: true, leave: Infinity, finish: Infinity };
+    const id = this.units.length, u = { id, p, day: e.day, pd: e.pd == null ? e.day : e.pd, t0: e.t0 || 0, rel, arr: [], st: [], fin: [], procD: [], coD: [], coS: [], good: true, leave: Infinity, finish: Infinity };
     let arrive = rel;
     for (let k = 0; k < WORK.length; k++) {
       const s = WORK[k], b = this.bl[s];
@@ -118,7 +137,7 @@
       if (P.timeVar) dur *= 1 + (rnd(P.seed || 1, id, k) - 0.5) * 2 * P.timeVar;
       const sl = win(P.slows && P.slows.filter((w) => w.s === s), start); if (sl) dur /= sl.f;
       const fin = isFinite(start) ? adv(b, start, dur) : Infinity;
-      u.arr.push(arrive); u.st.push(start); u.fin.push(fin);
+      u.arr.push(arrive); u.st.push(start); u.fin.push(fin); u.procD.push(dur);
       this.free[s] = fin; this.prev[s] = p;
       if (!isFinite(fin)) { for (let j = k + 1; j < WORK.length; j++) { u.arr.push(Infinity); u.st.push(Infinity); u.fin.push(Infinity); u.coD.push(0); u.coS.push(null); } break; }
       if (s === "insp") {
@@ -139,7 +158,7 @@
 
   /* ---------- finished goods, back orders and shipping ---------- */
   function Ledger(open) {
-    this.fg = [open[0] || 0, open[1] || 0, open[2] || 0]; this.bl = [0, 0, 0]; this.ptr = 0; this.ev = [];
+    this.fg = [0,1,2].map(p => Math.max(0, Number.isFinite(open[p]) ? Math.floor(open[p]) : 0)); this.bl = [0, 0, 0]; this.ptr = 0; this.ev = [];
     this.series = [{ t: 0, fg: this.fg.slice() }];
   }
   Ledger.prototype.receive = function (line, t) {
@@ -170,14 +189,14 @@
     const blocked = (p, t) => sh.find((w) => w.p === p && t >= w.t0 && t < w.t1);
     const q = ents.slice();
     while (q.length) {
-      const rel0 = (e) => wait(line.gaps, Math.max(e.t0 || 0, line.lastRel));
+      const rel0 = (e) => line.releaseTime(e);
       let i = 0, w = blocked(pi(q[0].p), rel0(q[0]));
       if (w) {
+        if (!stat.seen.has(q[0])) { stat.seen.add(q[0]); stat.deferred++; stat.deferredLog.push(rel0(q[0])); }
         if (P.lookahead) {
           i = q.findIndex((e) => !blocked(pi(e.p), rel0(e)));
-          if (i < 0) { q[0].t0 = w.t1; stat.deferred++; continue; }
-          stat.deferred++;
-        } else { q[0].t0 = w.t1; stat.deferred++; stat.waited++; continue; }
+          if (i < 0) { q[0].t0 = w.t1; continue; }
+        } else { q[0].t0 = w.t1; stat.waited++; continue; }
       }
       const e = q.splice(i, 1)[0]; line.add(e);
     }
@@ -192,7 +211,7 @@
     return o;
   }
   function run(P0) {
-    const P = norm(P0), cal = makeCal(P.ot), line = new Line(P, cal), led = new Ledger(P.open), stat = { deferred: 0, waited: 0 };
+    const P = norm(P0), cal = makeCal(P.ot), line = new Line(P, cal), led = new Ledger(P.open), stat = { deferred: 0, waited: 0, seen: new Set(), deferredLog: [] };
     let all = [];
     for (let d = 0; d < 5; d++) {
       const ctx = { day: d, S: cal.start(d), E: cal.end(d), fg: led.fg.slice(), bl: led.bl.slice(), demand: P.demand, forecast: P.forecast, cal };
@@ -202,7 +221,7 @@
       const n = Math.max(1, P.pickups | 0);
       for (let k = 1; k <= n; k++) {
         const due = [0, 1, 2].map((p) => Math.round(P.demand[d][p] * k / n) - Math.round(P.demand[d][p] * (k - 1) / n));
-        led.shipAt(line, k === n ? cal.end(d) : cal.start(d) + k * 450 / n, due);
+        led.shipAt(line, k === n ? cal.end(d) : cal.start(d) + k * 450 / n, due).day = d;
       }
     }
     return finish(P, cal, line, led, stat, all.length, "push");
@@ -211,7 +230,7 @@
   /* ---------- pull: supermarket, kanban cards, heijunka box, customer withdrawals ---------- */
   function runPull(P0) {
     const P = norm(P0), K = P.pull, cal = makeCal(P.ot), line = new Line(P, cal);
-    const Q = K.Q, open = [K.K[0] * Q[0], K.K[1] * Q[1], K.K[2] * Q[2]], led = new Ledger(open), stat = { deferred: 0, waited: 0 };
+    const Q = K.Q, open = [K.K[0] * Q[0], K.K[1] * Q[1], K.K[2] * Q[2]], led = new Ledger(open), stat = { deferred: 0, waited: 0, seen: new Set(), deferredLog: [] };
     const events = [];
     for (let d = 0; d < 5; d++) {
       const n = Math.max(1, Math.ceil(450 / K.W));
@@ -238,7 +257,7 @@
           const nowCum = ev.k === ev.n ? P.demand[ev.d][p] : Math.round(P.demand[ev.d][p] * ev.frac);
           due[p] = nowCum - prevCum;
         }
-        const e = led.shipAt(line, ev.t, due);
+        const e = led.shipAt(line, ev.t, due); e.day = ev.d;
         for (let p = 0; p < 3; p++) {
           shippedTot[p] += e.ship[p];
           const nc = Math.floor(shippedTot[p] / Q[p]) - returned[p];
@@ -267,22 +286,32 @@
 
   /* ---------- result and metrics ---------- */
   function finish(P, cal, line, led, stat, planned, model) {
-    // let the ledger take any units finishing by the last shipment
+    // Receive all finished output through the modeled week end, including pull
+    // production after its final customer withdrawal in authorized overtime.
+    led.receive(line, cal.end(4));
     const units = line.units;
     const days = [];
     for (let d = 0; d < 5; d++) {
       const lo = cal.start(d), hi = cal.end(d);
       const out = [0, 0, 0], rel = [0, 0, 0], good = [0, 0, 0]; let last = lo + 450;
       units.forEach((u) => {
-        if (u.rel >= lo && u.rel < hi + 0.0001) rel[u.p]++;
-        if (u.finish >= lo && u.finish < hi + 0.0001) { out[u.p]++; good[u.p]++; }
-        for (const f of u.fin) if (f != null && f > cal.reg(d) && f <= hi) last = Math.max(last, f);
+        if (u.rel >= lo && u.rel < hi) rel[u.p]++;
+        if ((d === 0 ? u.finish >= lo : u.finish > lo) && u.finish <= hi) { out[u.p]++; good[u.p]++; }
+        WORK.forEach((s, k) => {
+          if (u.st[k] == null || !isFinite(u.st[k])) return;
+          const a = Math.max(u.st[k], cal.reg(d)), b = Math.min(u.fin[k], hi);
+          if (activeMinutes(line.bl[s], a, b) > 1e-9) last = Math.max(last, lastActive(line.bl[s], a, b));
+        });
       });
-      const ev = led.ev.filter((e) => e.t >= lo && e.t <= hi + 0.0001);
+      for (const c of line.coLog) {
+        const a = Math.max(c.t0, cal.reg(d)), b = Math.min(c.t1, hi);
+        if (activeMinutes(line.bl[c.s], a, b) > 1e-9) last = Math.max(last, lastActive(line.bl[c.s], a, b));
+      }
+      const ev = led.ev.filter((e) => e.day === d);
       const sum = (k) => [0, 1, 2].map((p) => ev.reduce((a, e) => a + e[k][p], 0));
-      days.push({ d, out, rel, due: sum("due"), ship: sum("ship"), ontime: sum("ontime"), late: sum("late"), ev, otUsed: Math.max(0, Math.min(P.ot[d] || 0, last - cal.reg(d))), fg: ev.length ? ev[ev.length - 1].fg.slice() : [0, 0, 0], bl: ev.length ? ev[ev.length - 1].bl.slice() : [0, 0, 0] });
+      days.push({ d, out, rel, due: sum("due"), ship: sum("ship"), ontime: sum("ontime"), late: sum("late"), ev, otUsed: Math.max(0, Math.min(P.ot[d] || 0, last - cal.reg(d))), fg: (led.series.filter((x) => x.t <= hi).at(-1) || led.series[0]).fg.slice(), bl: ev.length ? ev[ev.length - 1].bl.slice() : [0, 0, 0] });
     }
-    const res = { P, cal, model, units, led, ev: led.ev, series: led.series, days, coLog: line.coLog, planned, unreleased: line.unreleased, stat, last: units.length };
+    const res = { P, cal, model, units, led, ev: led.ev, series: led.series, days, coLog: line.coLog, blocks: line.bl, planned, unreleased: line.unreleased, unreleasedEntries: line.unreleasedEntries, stat: { deferred: stat.deferred, waited: stat.waited, deferredLog: stat.deferredLog }, last: units.length };
     res.otUsed = days.map((x) => x.otUsed);
     res.m = metrics(res);
     return res;
@@ -296,7 +325,7 @@
     return a;
   }
   function metrics(res, upto) {
-    const T = upto == null ? Infinity : upto, cal = res.cal, P = res.P;
+    const cal = res.cal, T = Math.max(0, Math.min(cal.end(4), upto == null ? cal.end(4) : upto)), P = res.P;
     const m = { T };
     const U = res.units.filter((u) => u.rel <= T);
     m.released = U.length; m.good = 0; m.scrap = 0; const goodP = [0, 0, 0];
@@ -331,35 +360,49 @@
     // changeovers and utilization by station
     m.co = {}; m.coCount = 0; m.coTime = 0; m.util = {}; m.busy = {};
     WORK.forEach((s) => { m.co[s] = { n: 0, t: 0 }; m.busy[s] = 0; });
-    res.coLog.forEach((c2) => { if (c2.t1 <= T && isFinite(c2.t1)) { m.co[c2.s].n++; m.co[c2.s].t += c2.d; } });
-    WORK.forEach((s, k) => { m.coCount += m.co[s].n; m.coTime += m.co[s].t; });
-    U.forEach((u) => { for (let k = 0; k < 5; k++) { if (u.fin[k] != null && isFinite(u.fin[k]) && u.fin[k] <= T) m.busy[WORK[k]] += D.proc[WORK[k]][u.p] * (P.timeVar ? 1 : 1); } });
+    res.coLog.forEach((c2) => {
+      if (c2.t1 <= T && isFinite(c2.t1)) m.co[c2.s].n++;
+      m.co[c2.s].t += activeMinutes(res.blocks[c2.s], c2.t0, Math.min(T, c2.t1));
+    });
+    WORK.forEach((s) => { m.coCount += m.co[s].n; m.coTime += m.co[s].t; });
+    U.forEach((u) => { for (let k = 0; k < 5; k++) {
+      if (u.st[k] != null && isFinite(u.st[k]) && u.fin[k] != null) m.busy[WORK[k]] += activeMinutes(res.blocks[WORK[k]], u.st[k], Math.min(T, u.fin[k]));
+    } });
     const av = availAt(res, T); m.avail = av;
     let bn = null, bu = -1;
     WORK.forEach((s) => { m.util[s] = av ? (m.busy[s] + m.co[s].t) / av : 0; if (m.util[s] > bu) { bu = m.util[s]; bn = s; } });
     m.bottleneck = bn; m.bottleneckUtil = bu; m.utilAvg = WORK.reduce((a, s) => a + m.util[s], 0) / WORK.length;
-    m.otUsed = res.otUsed.reduce((a, x) => a + x, 0);
+    m.otUsed = res.otUsed.reduce((a, x, d) => a + Math.max(0, Math.min(x, T - cal.reg(d))), 0);
     // daily volume variation and mix adherence (finished good units by day)
-    const out = res.days.map((x) => x.out[0] + x.out[1] + x.out[2]);
-    const mean = out.reduce((a, x) => a + x, 0) / 5, sd = Math.sqrt(out.reduce((a, x) => a + (x - mean) * (x - mean), 0) / 5);
-    m.volCV = mean ? sd / mean : 0; m.dailyOut = out;
+    const dayOut = res.days.map((_, d) => [0, 0, 0]);
+    U.forEach((u) => { if (u.good && u.finish <= T) {
+      const d = res.days.findIndex((_, d) => (d === 0 ? u.finish >= cal.start(d) : u.finish > cal.start(d)) && u.finish <= cal.end(d));
+      if (d >= 0) dayOut[d][u.p]++;
+    } });
+    m.dailyOut = dayOut.map((x) => x[0] + x[1] + x[2]);
+    const completed = dayOut.filter((_, d) => cal.end(d) <= T);
+    const out = completed.map((x) => x[0] + x[1] + x[2]);
+    const mean = out.length ? out.reduce((a, x) => a + x, 0) / out.length : 0, sd = out.length ? Math.sqrt(out.reduce((a, x) => a + (x - mean) * (x - mean), 0) / out.length) : 0;
+    m.volCV = mean ? sd / mean : 0;
     let ad = 0, an = 0;
-    res.days.forEach((x) => { const t = x.out[0] + x.out[1] + x.out[2]; if (!t) return; let dv = 0; for (let p = 0; p < 3; p++) dv += Math.abs(x.out[p] / t - D.mixTarget[p]); ad += 1 - dv / 2; an++; });
+    completed.forEach((x) => { const t = x[0] + x[1] + x[2]; if (!t) return; let dv = 0; for (let p = 0; p < 3; p++) dv += Math.abs(x[p] / t - D.mixTarget[p]); ad += 1 - dv / 2; an++; });
     m.mixAdh = an ? ad / an : 0;
     // schedule adherence: good units finished by the end of their planned day
-    let pl = 0, on = 0; U.forEach((u) => { pl++; if (u.good && u.finish <= cal.end(Math.min(4, u.pd))) on++; });
+    let pl = 0, on = 0; U.forEach((u) => { pl++; if (u.good && u.finish <= T && u.finish <= cal.end(Math.min(4, u.pd))) on++; });
     pl += res.unreleased; m.plannedUnits = res.planned; m.adherence = res.planned ? on / res.planned : 1;
-    m.shortDeferred = res.stat.deferred;
+    m.shortDeferred = res.stat.deferredLog.filter(t => t <= T).length;
     // cost, illustrative
-    const regH = (5 * 450) / 60; m.costLabor = regH * D.rate + (m.otUsed / 60) * D.rate * 1.5;
-    m.costHold = 0; for (let p = 0; p < 3; p++) m.costHold += m.fgAvgP[p] * D.hold[p] * 5;
-    m.costHold += m.wipAvg * 0.8 * 5;
-    let lateDays = 0; res.ev.forEach((e) => { lateDays += e.bl[0] + e.bl[1] + e.bl[2]; }); m.costLate = lateDays * D.lateCost;
+    const regH = (av - m.otUsed) / 60, elapsedDays = regH / (450 / 60); m.costLabor = regH * D.rate + (m.otUsed / 60) * D.rate * 1.5;
+    m.costHold = 0; for (let p = 0; p < 3; p++) m.costHold += m.fgAvgP[p] * D.hold[p] * elapsedDays;
+    m.costHold += m.wipAvg * 0.8 * elapsedDays;
+    let lateDays = 0; res.days.forEach((d) => { if (cal.end(d.d) <= T) lateDays += d.bl[0] + d.bl[1] + d.bl[2]; }); m.costLate = lateDays * D.lateCost;
     m.costScrap = 0; U.forEach((u) => { if (!u.good && u.leave <= T) m.costScrap += D.value[u.p]; });
     m.cost = m.costLabor + m.costHold + m.costLate + m.costScrap;
     // per-day load on each station against its availability (planned day)
     m.load = {}; WORK.forEach((s) => { m.load[s] = [0, 0, 0, 0, 0]; });
-    res.units.forEach((u) => { for (let k = 0; k < 5; k++) { m.load[WORK[k]][Math.min(4, u.pd)] += D.proc[WORK[k]][u.p] + (u.coD[k] || 0); } });
+    res.units.forEach((u) => { for (let k = 0; k < 5; k++) { m.load[WORK[k]][Math.min(4, u.pd)] += (u.procD[k] ?? D.proc[WORK[k]][u.p]) + (u.coD[k] || 0); } });
+    // Unreleased planned units still require processing capacity.
+    (res.unreleasedEntries || []).forEach((u) => { WORK.forEach(s => { m.load[s][Math.min(4, u.pd)] += D.proc[s][u.p] || 0; }); });
     return m;
   }
   /* A plan is infeasible when any station needs more minutes (work plus changeovers) than it has, counting day by day. */
@@ -367,9 +410,9 @@
     const P = res.P, cal = res.cal, issues = []; let ok = true;
     WORK.forEach((s) => {
       let need = 0, have = 0;
-      const down = (P.downs || []).filter((d) => d.s === s);
+      const down = merge((P.downs || []).filter((d) => d.s === s).map(d => [d.t0,d.t1]));
       for (let d = 0; d < 5; d++) {
-        need += res.m.load[s][d]; have += (cal.end(d) - cal.start(d)) - down.reduce((a, w) => a + Math.max(0, Math.min(w.t1, cal.end(d)) - Math.max(w.t0, cal.start(d))), 0);
+        need += res.m.load[s][d]; have += (cal.end(d) - cal.start(d)) - down.reduce((a, w) => a + Math.max(0, Math.min(w[1], cal.end(d)) - Math.max(w[0], cal.start(d))), 0);
         if (need > have + 0.5 && !issues.some((i) => i.s === s)) { ok = false; issues.push({ s, d, need: Math.round(need), have: Math.round(have) }); }
       }
     });
@@ -415,7 +458,7 @@
     // Round 5: the heijunka box. cols is the standard day: one card (or none) per pitch.
     box(cols, N, atPitch, pitch) {
       const ents = [];
-      for (let d = 0; d < 5; d++) cols.forEach((c, j) => { if (c == null || c === "") return; const p = pi(c); for (let i = 0; i < N; i++) ents.push({ p, t0: 600 * d + (atPitch ? j * pitch : 0), day: d, pd: d }); });
+      for (let d = 0; d < 5; d++) cols.forEach((c, j) => { if (c == null || c === "") return; const p = pi(c); if (p < 0 || p > 2) return; for (let i = 0; i < N; i++) ents.push({ p, t0: 600 * d + (atPitch ? j * pitch : 0), day: d, pd: d }); });
       return ents;
     },
     // Round 6: a rule that re-plans every morning from what is in stock, what is owed and the forecast
@@ -456,7 +499,7 @@
     if (!f.ok) { total = Math.min(total, 49); flags.push("infeasible"); }
     if (m.service < 0.9 && total > 79) { total = 79; flags.push("service"); }
     if (o.safety) { total = 0; flags.push("safety"); }
-    const out = { total: Math.round(total), parts: Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Math.round(v * 10) / 10])), feasible: f.ok, flags, pass: total >= 80 && f.ok && !o.safety, feas: f };
+    const out = { total: Math.round(total), parts: Object.fromEntries(Object.entries(s).map(([k, v]) => [k, Math.round(v * 10) / 10])), feasible: f.ok, flags, pass: Math.round(total) >= 80 && f.ok && !o.safety, feas: f };
     return out;
   }
 

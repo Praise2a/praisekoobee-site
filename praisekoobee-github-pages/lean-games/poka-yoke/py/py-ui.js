@@ -15,7 +15,7 @@
   const U = { simple: (function () { try { return localStorage.getItem("py-simple") !== "off"; } catch (e) { return true; } })(), diff: "i", mi: 0, tab: "mission", stepI: 0, sel: null, mode: "before", sess: {}, prog: load(), muted: false, lastDash: 0, challStation: null };
 
   /* ---------- saved progress ---------- */
-  function load() { try { const p = JSON.parse(localStorage.getItem(KEY)); if (p && p.v === 1) return p; } catch (e) { } return { v: 1, diff: "i", best: {}, ident: 0, tested: {}, concepts: {}, designs: {}, scen: [], final: "not started" }; }
+  function load() { try { const p = JSON.parse(localStorage.getItem(KEY)); if (p && p.v === 1 && DIFFN[p.diff] && ["best", "tested", "concepts", "designs"].every((k) => p[k] && typeof p[k] === "object" && !Array.isArray(p[k])) && Array.isArray(p.scen)) return p; } catch (e) { } return { v: 1, diff: "i", best: {}, ident: 0, tested: {}, concepts: {}, designs: {}, scen: [], final: "not started" }; }
   function save() { try { U.prog.diff = U.diff; localStorage.setItem(KEY, JSON.stringify(U.prog)); } catch (e) { } }
   U.diff = U.prog.diff || "i";
 
@@ -40,7 +40,7 @@
     if (U.mode === "before") { V.setPlan({ tools: [] }, 0); } else if (U.mode === "after") { V.setPlan(s.plan, 0); } else { V.setPlan({ tools: [] }, 0); V.setPlan(s.plan, 1); }
   }
   function showReplay(mode) { { const mm = document.getElementById("py-main"); if (mm) mm.classList.toggle("py-split", mode === "split"); }
-    const s = S(); U.mode = mode; if (!V) return; const c = s.cmp;
+    const s = S(); U.mode = mode; if (!V) { syncModeBtns(); renderDash(); return; } const c = s.cmp;
     if (mode === "before") { V.setSplit(false); V.setReplay(s.base || (c && c.base) || null, null); }
     else if (mode === "after") { V.setSplit(false); V.setReplay(c ? c.after : null, null); }
     else { V.setSplit(true); V.setReplay(c ? c.base : s.base, c ? c.after : null); }
@@ -80,7 +80,7 @@
     if (id === "observe") { d = !!s.base; t = d ? "You saw the mistakes. Press Next: Identify." : "Press the gold button below. Watch the 3D factory: red units carry a mistake."; }
     else if (id === "identify") { d = s.identDone; t = d ? "Read the result below, then press Next." : "Tick the boxes that could cause the mistake, then press Submit."; }
     else if (id === "cause") { d = s.causeDone; t = d ? "Read the result below, then press Next." : "Read the evidence, pick the most likely root cause, then press Submit."; }
-    else if (id === "design") { const useful = s.plan.tools.some((q) => E.applicable(q.id, q.st, m, U.diff).length > 0); d = useful; t = useful ? "Add another only if it is needed, then press Next: Test." : s.plan.tools.length ? "That tool does nothing for this mistake. Remove it and pick another." : "1. Press Open the toolbox.  2. Pick a tool.  3. Install it at the lit station."; }
+    else if (id === "design") { const useful = s.plan.tools.some((q) => E.applicable(q.id, q.st, m, U.diff).length > 0); d = useful && s.plan.tools.every(configured); t = d ? "Add another only if it is needed, then press Next: Test." : s.plan.tools.some((q) => !configured(q)) ? "Set every installed device that needs configuration." : s.plan.tools.length ? "That tool does nothing for this mistake. Remove it and pick another." : "1. Press Open the toolbox.  2. Pick a tool.  3. Install it at the lit station."; }
     else if (id === "test") { d = !!s.cmp; t = d ? "Compare the before and after numbers, then press Next." : "Press Run the test. The same shift runs again with your tool installed."; }
     else if (id === "improve") { d = !!s.cmp; t = d ? "Press Next when you are happy with the line." : "Fix the biggest remaining risk, then run the test again."; }
     else { d = !!s.score; t = d ? "Read the feedback below. Press Replay this mission to try a different tool, or open the next mission." : "Choose whether the solution is ready to release, then press Show my score."; }
@@ -105,11 +105,12 @@
     if (s.step > 0) nav.push('<button type="button" class="lf-btn" data-act="back">Back</button>');
     if (s.step < steps.length - 1) { const ok = canNext(id, s); nav.push('<button type="button" class="lf-btn pri" data-act="next"' + (ok ? "" : " disabled") + ">Next: " + STEPN[steps[s.step + 1]] + "</button>"); if (!ok) nav.push('<span class="py-small py-why">' + esc(nextWhy(id)) + "</span>"); }
     $("py-nav").innerHTML = nav.join("");
-    if (V) { V.setPads(id === "design" || id === "improve", id === "design" || id === "improve" ? (m.final ? [1, 2, 3, 4, 5, 6, 7] : m.st.concat(U.diff === "a" ? [D.FM[D.EXTRA_FM[m.id]].st] : [])) : null); V.hero.show(false); if (id === "cause" && m.id === "m2" || (id === "design" && m.id === "m2")) { V.hero.show(true, heroKeyed()); V.setView("hero"); } }
+    if (V) { V.setFocusStations(primaryStations()); V.setPads(id === "design" || id === "improve", id === "design" || id === "improve" ? (m.final ? [1, 2, 3, 4, 5, 6, 7] : m.st.concat(U.diff === "a" ? [D.FM[D.EXTRA_FM[m.id]].st] : [])) : null); V.hero.show(false); if (id === "cause" && m.id === "m2" || (id === "design" && m.id === "m2")) { V.hero.show(true, heroKeyed()); V.setView("hero"); } }
     $("py-body").scrollTop = 0;
   }
-  function canNext(id, s) { const m = M(); return id === "observe" ? s.observed : id === "identify" ? s.identDone : id === "cause" ? s.causeDone : id === "design" ? s.plan.tools.length > 0 : id === "test" ? !!s.cmp : id === "improve" ? !!s.cmp : true; }
-  function nextWhy(id) { return id === "observe" ? "Run the baseline shift and watch it first." : id === "identify" ? "Submit your answer to go on." : id === "cause" ? "Submit your answer to go on." : id === "design" ? "Install at least one countermeasure." : "Run the test first."; }
+  function configured(q) { const t = D.TOOL[q.id]; return !t.cfg || (t.cfg === "sequence" ? Array.isArray(q.cfg && q.cfg.order) && q.cfg.order.length === 5 : D.CFG[t.cfg].opts.some((x) => x.id === (q.cfg && q.cfg.opt))); }
+  function canNext(id, s) { const m = M(); return id === "observe" ? s.observed : id === "identify" ? s.identDone : id === "cause" ? s.causeDone : id === "design" ? s.plan.tools.length > 0 && s.plan.tools.every(configured) : id === "test" ? !!s.cmp : id === "improve" ? !!s.cmp : true; }
+  function nextWhy(id) { return id === "observe" ? "Run the baseline shift and watch it first." : id === "identify" ? "Submit your answer to go on." : id === "cause" ? "Submit your answer to go on." : id === "design" ? "Install at least one countermeasure and set every device that needs configuration." : "Run the test first."; }
 
   const STEP = {};
   STEP.observe = function (m, s) {
@@ -267,17 +268,17 @@
     h += '<div class="py-tw"><table class="py-tab"><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead><tbody>' + METRIC_ROWS.map((r) => '<tr><th title="' + esc(r[2]) + '">' + r[0] + '<small class="py-small">' + esc(r[2]) + "</small></th><td>" + r[1](b) + "</td><td>" + r[1](a) + "</td></tr>").join("") + "</tbody></table></div>";
     const vs = c.vAfter.summary, vb = c.vBase.summary;
     h += '<p class="py-small"><b>Validation shift</b> (a different shift, new random mistakes): ' + vb.escaped + " defective units reached the customer before, " + vs.escaped + " after. First-pass yield " + pct(vb.rate.fpy) + " to " + pct(vs.rate.fpy) + ".</p>";
-    h += '<div class="py-chk"><div class="py-chk-h">Challenge test with known bad units</div><p class="py-small">Verify the device the way an engineer would: feed it 40 units that all carry the error.</p>' + (m.final ? '<select class="py-sel" id="py-chfm">' + fmsOf().map((id) => '<option value="' + id + '"' + (U.challFm === id ? " selected" : "") + ">" + esc(D.FM[id].name) + "</option>").join("") + "</select> " : "") + '<button type="button" class="lf-btn" data-act="challenge">Run the challenge test</button>' + (s.chall ? '<p class="py-fb ' + (s.chall.reached === 0 ? "ok" : "bad") + '" role="status">' + chText(s.chall) + "</p>" : "") + "</div>";
+    h += '<div class="py-chk"><div class="py-chk-h">Challenge test with known bad units</div><p class="py-small">Verify the device the way an engineer would: feed it 40 units that all carry the error.</p>' + (fmsOf().length > 1 ? '<select class="py-sel" aria-label="Error for challenge test" id="py-chfm">' + fmsOf().map((id) => '<option value="' + id + '"' + (U.challFm === id ? " selected" : "") + ">" + esc(D.FM[id].name) + "</option>").join("") + "</select> " : "") + '<button type="button" class="lf-btn" data-act="challenge">Run the challenge test</button>' + (s.chall ? '<p class="py-fb ' + (s.chall.reached === 0 ? "ok" : "bad") + '" role="status">' + chText(s.chall) + "</p>" : "") + "</div>";
     return h;
   };
-  function chText(c) { return c.n + " known bad units: " + c.blocked + " blocked before the error happened, " + (c.caught) + " detected afterwards, " + c.missed + " missed, " + c.leaked + " flagged but not contained. " + c.reached + " reached the customer."; }
+  function chText(c) { return (c.fm ? D.FM[c.fm].name + ": " : "") + c.n + " known bad units: " + c.blocked + " blocked before the error happened, " + (c.caught) + " detected afterwards, " + c.missed + " missed, " + c.leaked + " flagged but not contained. " + c.reached + " reached the customer."; }
   function renderVerdict(v, a, c) {
     const li = (ok, t) => '<li class="' + (ok ? "py-ok" : "py-bad") + '">' + (ok ? "Pass. " : "Fail. ") + esc(t) + "</li>";
     return '<div class="py-chk"><div class="py-chk-h">Acceptance checks</div><ul>' + li(a.escaped <= E.allow(v.target, a.units), "In this shift, " + a.escaped + " of " + a.units + " units (" + pct(a.rate.escapePerUnit, 2) + ") reached the customer. Limit " + pct(v.target, 2) + ", plus normal shift-to-shift variation: up to " + E.allow(v.target, a.units) + " units.") + (c ? li(c.vAfter.summary.escaped <= E.allow(v.target * 1.5, c.vAfter.summary.units), "In the validation shift (new random mistakes), " + c.vAfter.summary.escaped + " of " + c.vAfter.summary.units + " units (" + pct(c.vAfter.summary.rate.escapePerUnit, 2) + ") reached the customer. The limit is 1.5 times " + pct(v.target, 2) + ", plus the same variation: up to " + E.allow(v.target * 1.5, c.vAfter.summary.units) + " units.") : "") + li(v.checks.safe, v.violations.length ? v.violations[0].msg : "Safety-critical and quality-critical requirements are met.") + li(v.checks.budget, "Spent " + money(a.invest) + " of " + money(v.budget) + ".") + li(v.checks.capacity, "Shift needs " + Math.round(a.timeMin) + " min of " + v.avail + " min available (cycle " + a.cycleS.toFixed(1) + " s, " + Math.round(a.dt) + " min of stops).") + "</ul></div>";
   }
   STEP.improve = function (m, s) {
     let h = '<p class="py-sh">Improve the design</p>';
-    if (!s.cmp) return h + "<p>Run the test first.</p>";
+    if (!s.cmp) return h + '<p>Run the test first.</p><button type="button" class="lf-btn" data-act="gotodesign">Back to Design</button>';
     const a = s.cmp.after.summary, rows = fmsOf().map((id) => ({ id, p: a.perFm[id] })).sort((x, y) => y.p.cost - x.p.cost);
     h += "<p>This is where the line stands. The bars show what each error type still costs after your controls. The cheapest next improvement is usually at the top.</p>";
     const mx = rows[0].p.cost || 1; h += '<div class="py-par">' + rows.map((r) => '<div class="py-par-r"><span class="py-par-n">' + esc(D.FM[r.id].name) + '</span><i style="width:' + Math.round(r.p.cost / mx * 100) + '%"></i><b>' + money(r.p.cost) + "</b></div>").join("") + "</div>";
@@ -293,8 +294,8 @@
     if (!s.score) {
       h += "<p><b>Decision.</b> Based on the results, is this solution ready to release to production?</p>";
       h += '<fieldset class="py-ctl"><label class="py-ck py-opt"><input type="radio" name="py-rel" data-rel="yes"' + (s.ready && s.ready.release ? " checked" : "") + '><span>Release it. The checks pass.</span></label><label class="py-ck py-opt"><input type="radio" name="py-rel" data-rel="no"' + (s.ready && s.ready.release === false ? " checked" : "") + '><span>Not yet. It needs more work.</span></label></fieldset>';
-      if (s.ready && s.ready.release === false) h += '<label class="py-cl">The main reason <select class="py-sel" id="py-why"><option value="">Choose</option><option value="safe">A safety or quality-critical requirement is not met</option><option value="target">Defects still reach the customer</option><option value="budget">It costs more than the budget</option><option value="capacity">It does not fit in the shift</option></select></label>';
-      h += '<p><button type="button" class="lf-btn pri" data-act="score"' + (s.ready ? "" : " disabled") + ">Show my score</button></p>";
+      if (s.ready && s.ready.release === false) h += '<label class="py-cl">The main reason <select class="py-sel" id="py-why"><option value="">Choose</option><option value="safe"' + (s.ready.why === "safe" ? " selected" : "") + '>A safety or quality-critical requirement is not met</option><option value="target"' + (s.ready.why === "target" ? " selected" : "") + '>Defects still reach the customer</option><option value="budget"' + (s.ready.why === "budget" ? " selected" : "") + '>It costs more than the budget</option><option value="capacity"' + (s.ready.why === "capacity" ? " selected" : "") + '>It does not fit in the shift</option></select></label>';
+      h += '<p><button type="button" class="lf-btn pri" data-act="score"' + (s.ready && (s.ready.release || s.ready.why) ? "" : " disabled") + ">Show my score</button></p>";
       return h;
     }
     const sc = s.score; h += '<div class="py-score"><div class="py-big-n ' + (sc.pass ? "ok" : "bad") + '">' + sc.total + "<small> / 100</small></div><div><b>" + (sc.unacceptable ? "Not acceptable: a safety-critical requirement is not met." : sc.pass ? "Passed. The pass mark is 80 and every check holds." : "Not passed yet. " + (v.ok ? "Score is under 80." : "A check fails.")) + "</b></div></div>";
@@ -309,12 +310,12 @@
     const m = M(), s = S(); const v = E.verdict(m, U.diff, s.plan, s.cmp.after, s.cmp);
     const ctx = { m, diff: U.diff, plan: s.plan, picks: s.picks, cause: causeVals(s, m), cmp: s.cmp, chall: !!s.chall, ready: s.ready, verdict: v, base: s.cmp.base, after: s.cmp.after, stationPicks: s.stPicks, prio: s.prio, topTruth: m8ctx().topTruth };
     const sc = SC.total(ctx); s.score = sc;
-    const k = key(), old = U.prog.best[k]; if (!old || sc.total > old.total || (sc.pass && !old.pass)) U.prog.best[k] = { total: sc.total, pass: sc.pass, when: Date.now() };
+    const k = key(), old = U.prog.best[k]; if (!old || (sc.pass && !old.pass) || (sc.pass === old.pass && sc.total > old.total)) U.prog.best[k] = { total: sc.total, pass: sc.pass, when: Date.now() };
     U.prog.ident = (U.prog.ident || 0) + (m.final ? m.st.filter((x) => s.stPicks.indexOf(x) >= 0).length : (s.picks.filter((i) => primary().candidates[i].yes).length));
     m.concepts.forEach((id) => { const cur = U.prog.concepts[id]; U.prog.concepts[id] = sc.pass ? "mastered" : (cur === "mastered" ? "mastered" : "improve"); });
     if (sc.cause < 10) U.prog.concepts["error-defect"] = U.prog.concepts["error-defect"] === "mastered" ? "mastered" : "improve";
     if (sc.design.hier < 4) U.prog.concepts["prevention"] = U.prog.concepts["prevention"] === "mastered" ? "mastered" : "improve";
-    if (m.final) U.prog.final = sc.pass ? "passed" : "attempted, not passed"; save(); renderHead(); renderChips();
+    if (m.final && (sc.pass || U.prog.final !== "passed")) U.prog.final = sc.pass ? "passed" : "attempted, not passed"; save(); renderHead(); renderChips();
   }
 
   /* ---------- run helpers ---------- */
@@ -334,11 +335,12 @@
     let sa = null, sb = null, split = U.mode === "split", t = V ? V.time() : 0;
     const dur = V ? V.duration() : 0;
     const sum = (which, res) => { if (!res || !V) return null; const done = t >= dur && dur > 0; const recs = done ? res.recs : V.exitedBy(which, t); const x = E.summarize(recs, res.plan, m, U.diff, null); if (done) return x; const c = V.evCounts(which, t); return Object.assign({}, x, { gen: c.gen, prev: c.prev, det: c.det }); };
-    const resA = V && V.inst[0].res, resB = V && V.inst[1].res;
-    if (resA) sa = sum(0, resA); if (split && resB) sb = sum(1, resB);
+    const resA = V ? V.inst[0].res : (U.mode === "after" && s.cmp ? s.cmp.after : s.base), resB = V ? V.inst[1].res : (s.cmp && s.cmp.after);
+    if (resA) sa = V ? sum(0, resA) : resA.summary; if (split && resB) sb = V ? sum(1, resB) : resB.summary;
     const rows = [["Units produced", (x) => x.units], ["Good units", (x) => x.good], ["Defective units", (x) => x.defective], ["Errors generated", (x) => x.gen], ["Errors prevented", (x) => x.prev], ["Errors detected", (x) => x.det], ["Defects escaping downstream", (x) => x.passedSource], ["Rework (units)", (x) => x.reworked], ["Scrap (units)", (x) => x.scrapped], ["Production downtime", (x) => r1(x.dt) + " min"], ["Cost of poor quality", (x) => money(x.copq)]];
     let h = ""; if (!sa) h = '<p class="py-small">Run a shift to see the numbers. They count only what has happened in the replay so far.</p>';
     else rows.forEach((r) => { if (U.simple && CORE.indexOf(r[0]) < 0) return; h += tile(r[0], r[1](sa), sb ? r[1](sb) : null, ""); });
+    if (sa && !V) h = '<p class="py-small">Completed shift totals (3D replay unavailable).</p>' + h;
     if (sa && split) h = '<p class="py-small">Left value: before. Second line: after.</p>' + h;
     $("py-tiles").innerHTML = h;
     $("py-prog").textContent = resA ? "Units handled " + (sa ? sa.units : 0) + " of " + resA.units : "";
@@ -363,6 +365,7 @@
   }
   const split3 = () => U.mode === "split";
   function showStation(n) {
+    if (V) V.setSelected(n);
     const m = M(), s = S(); const st = D.STATIONS[n - 1]; const f = fmsOf().filter((id) => D.FM[id].st === n); const tools = s.plan.tools.filter((q) => q.st === n);
     let h = '<h3 class="lf-ph">Station ' + n + ": " + esc(st.name) + "</h3>";
     h += f.length ? "<p class=\"py-small\">Error opportunities: " + f.map((id) => esc(D.FM[id].name)).join("; ") + ".</p>" : "<p class=\"py-small\">No error type is modelled here. " + (n === 6 ? D.INSPECT_NOTE : "") + "</p>";
@@ -384,7 +387,8 @@
   }
 
   /* ---------- events ---------- */
-  function go(i) { U.mi = i; U.tab = "mission"; { const fs = $("py-focus"), ps = $("py-sel"); if (fs) fs.value = ""; if (ps) ps.innerHTML = ""; } const m = M(), s = S(); U.mode = "before"; V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.final ? "all" : "s" + m.st[0]); }
+  function resetMission() { delete U.sess[key()]; delete U.prog.designs[key()]; save(); go(U.mi); toast("Mission reset. Your best score is kept."); }
+  function go(i) { U.mi = i; U.tab = "mission"; { const fs = $("py-focus"), ps = $("py-sel"); if (fs) fs.value = ""; if (ps) ps.innerHTML = ""; } const m = M(), s = S(); U.mode = "before"; $("py-main").classList.remove("py-split"); V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.final ? "all" : "s" + m.st[0]); }
   document.addEventListener("click", (e) => {
     const c = e.target.closest("[data-close]"); if (c) { const d = c.closest("dialog"); if (d) d.close(); return; }
     const vm = e.target.closest("[data-vm]"); if (vm && !vm.disabled) { showReplay(vm.dataset.vm); if (vm.dataset.vm !== "before") playFresh(U.speedPref || 3); return; }
@@ -410,7 +414,7 @@
     else if (a === "moretools") { U.moreTools = !U.moreTools; renderLeft(); }
     else if (a === "tab") { U.tab = b.dataset.t; renderLeft(); }
     else if (a === "compare") openCompare();
-    else if (a === "challenge") { const id = (m.final && $("py-chfm")) ? $("py-chfm").value : m.fm[0]; U.challFm = id; const st = D.FM[id].st; s.chall = E.challenge(m, U.diff, s.plan, id, 40); renderLeft(); announce(chText(s.chall)); }
+    else if (a === "challenge") { const id = $("py-chfm") ? $("py-chfm").value : m.fm[0]; U.challFm = id; const st = D.FM[id].st; s.chall = E.challenge(m, U.diff, s.plan, id, 40); renderLeft(); announce(chText(s.chall)); }
     else if (a === "gotodesign") { s.step = stepsOf(m).indexOf("design"); renderLeft(); }
     else if (a === "score") { finishScore(); renderLeft(); }
     else if (a === "replay") { delete U.sess[key()]; U.prog.designs[key()] = []; save(); go(U.mi); toast("Mission reset. Your best score is kept."); }
@@ -422,7 +426,7 @@
     else if (a === "resetprog") { U.prog = { v: 1, diff: U.diff, best: {}, ident: 0, tested: {}, concepts: {}, designs: {}, scen: [], final: "not started" }; U.sess = {}; save(); $("py-progd").close(); go(0); toast("Progress cleared."); }
     else if (a === "help") $("py-helpd").showModal();
     else if (a === "concepts") openConcepts();
-    else if (a === "reset") { delete U.sess[key()]; go(U.mi); toast("Mission reset."); }
+    else if (a === "reset") { resetMission(); }
     else if (a === "cam") { V && V.setView(b.dataset.cam); }
     else if (a === "layout") { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); V && V.setLayout(!on); }
     else if (a === "hidden") { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); V && V.setHidden(on); V && V.seek(V.time()); }
@@ -467,17 +471,21 @@
     $("py-stepb").addEventListener("click", () => { V && V.step(-4); renderDash(); }); $("py-step").addEventListener("click", () => { V && V.step(4); renderDash(); });
     $("py-scrub").addEventListener("input", (e) => { if (!V) return; V.play(false); $("py-play").textContent = "Play"; V.seek(+e.target.value / 1000 * V.duration()); renderDash(); });
     document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => V && V.setView(b.dataset.cam)));
+    $("py-reset-view").onclick = () => V && V.resetView();
+    $("py-jump-mission").onclick = () => { U.tab = "mission"; renderLeft(); if ($("py-main").classList.contains("nopanels")) $("py-main").querySelector(".lg-showpanels")?.click(); if (matchMedia("(max-width:900px)").matches && !$("py-left").classList.contains("open")) $("py-open-left").click(); $("py-main").scrollIntoView({block:"start"}); const h=$("py-body"); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); };
     $("py-focus").addEventListener("change", (e) => { if (e.target.value && V) { V.setView(e.target.value); const n = +e.target.value.slice(1); if (n) showStation(n); } });
     const setSimple = () => { document.body.classList.toggle("py-simple", U.simple); const b = $("py-simple"); b.setAttribute("aria-pressed", String(U.simple)); b.textContent = "Simple view: " + (U.simple ? "on" : "off"); try { localStorage.setItem("py-simple", U.simple ? "on" : "off"); } catch (e) { } };
     $("py-simple").addEventListener("click", () => { U.simple = !U.simple; setSimple(); renderDash(); }); setSimple();
-    $("py-help").addEventListener("click", () => $("py-helpd").showModal()); $("py-reset").addEventListener("click", () => { delete U.sess[key()]; go(U.mi); toast("Mission reset."); });
+    $("py-help").addEventListener("click", () => $("py-helpd").showModal()); $("py-reset").addEventListener("click", resetMission);
     $("py-conc-b").addEventListener("click", openConcepts); $("py-prog-b").addEventListener("click", openProgress);
-    document.querySelectorAll(".lf-mbtn").forEach((b) => b.addEventListener("click", () => { const p = $(b.id.indexOf("left") > 0 ? "py-left" : "py-right"); const on = !p.classList.contains("open"); document.querySelectorAll(".lf-panel").forEach((x) => x.classList.remove("open")); if (on) p.classList.add("open"); b.setAttribute("aria-expanded", String(on)); }));
-    $("py-stage").addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return; if (e.key === " ") { e.preventDefault(); $("py-play").click(); } else if (e.key === ",") { $("py-stepb").click(); } else if (e.key === ".") { $("py-step").click(); } else if (/^[1-8]$/.test(e.key)) { V && V.setView("s" + e.key); showStation(+e.key); } else if (e.key === "0") V && V.resetView(); });
+    document.querySelectorAll(".lf-mbtn").forEach((b) => b.addEventListener("click", () => { const p = $(b.id.indexOf("left") > 0 ? "py-left" : "py-right"); const on = !p.classList.contains("open"); document.querySelectorAll(".lf-panel").forEach((x) => x.classList.remove("open")); document.querySelectorAll(".lf-mbtn").forEach((x) => x.setAttribute("aria-expanded", "false")); if (on) p.classList.add("open"); b.setAttribute("aria-expanded", String(on)); }));
+    $("py-stage").addEventListener("keydown", (e) => { if (["INPUT", "SELECT", "TEXTAREA", "BUTTON", "A"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === " ") { e.preventDefault(); $("py-play").click(); } else if (e.key === ",") { $("py-stepb").click(); } else if (e.key === ".") { $("py-step").click(); } else if (/^[1-8]$/.test(e.key)) { V && V.setView("s" + e.key); showStation(+e.key); } else if (e.key === "0") V && V.resetView(); });
   }
-  let lastT = -1;
+  let lastT = -1, onScreen = true, lastDraw = 0;
+  const touchBudget = matchMedia("(pointer:coarse)").matches;
   function tick() {
-    requestAnimationFrame(tick); if (!V) return;
+    requestAnimationFrame(tick); if (!V || document.hidden || !onScreen) return;
+    const now = performance.now(); if (touchBudget && now - lastDraw < 30) return; lastDraw = now;
     try { V.frame(); } catch (e) { console.error(e); }
     const d = V.duration(), t = V.time(); if (d) $("py-scrub").value = Math.round(t / d * 1000);
     if (V.isPlaying() || t !== lastT) { if (performance.now() - U.lastDash > 220) renderDash(); lastT = t; }
@@ -491,6 +499,8 @@
     const boot = () => {
       const lite = /[?&]lite=1/.test(location.search); const v = window.PYV && PYV.create(canvas, stage, $("py-lbls"), { lite });
       if (!v) { $("py-nogl").hidden = false; return; } V = v;
+      if (window.IntersectionObserver) { const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }); io.observe(stage); }
+      V.onView = (name) => { const n = /^s[1-8]$/.test(name) ? +name.slice(1) : 0; const label = n ? "Station " + n + " · " + D.STATIONS[n-1].short : ({all:"Factory",line:"Overhead",dock:"Shipping dock",hero:"Orientation fixture"}[name] || "Factory"); $("py-active-camera").textContent = "Camera: " + label; $("py-focus").value = n ? name : ""; document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.cam === name))); V.setSelected(n || null); };
       const names = {}; D.TOOLS.forEach((t) => { names[t.id] = t.name; }); V.setToolNames(names);
       V.onStation = (n) => { if (U.padsMode) { } V.setView("s" + n); showStation(n); const s = S(), m = M(), steps = stepsOf(m); if (steps[s.step] === "identify" && m.final && !s.identDone) { const k = s.stPicks.indexOf(n); if (k >= 0) s.stPicks.splice(k, 1); else s.stPicks.push(n); renderLeft(); } };
       V.onSlot = (n) => { if (!U.sel) { toast("Pick a tool in the Toolbox tab first, then click the pad."); U.tab = "tools"; renderLeft(); return; } install(U.sel, n); };

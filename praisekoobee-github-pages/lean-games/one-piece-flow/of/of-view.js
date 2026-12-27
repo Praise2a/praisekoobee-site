@@ -1,6 +1,6 @@
 /* One-piece flow vs batch: the 3D hall. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -296,8 +296,8 @@ OFV.create = function (canvas, stage, labelRoot) {
       for (let k = 0; k < 4; k++) {
         const s = L.st[k], A = anim[l][k], O = ops[l][k], work = s.status === "work" && !L.done;
         const ph = tt * 5 + O.ph;
-        A.lamp.material.color.setHex(s.status === "work" ? 0x35d07a : s.status === "setup" ? 0xf0b429 : s.status === "stopped" ? 0xe0412f : 0x555b60);
-        A.lamp.material.emissive.setHex(s.status === "work" ? 0x1f9a52 : s.status === "setup" ? 0xb07d10 : s.status === "stopped" ? (Math.sin(tt * 8) > 0 ? 0xe0412f : 0x400a05) : 0x000000);
+        A.lamp.material.color.setHex(work ? 0x35d07a : s.status === "setup" ? 0xf0b429 : s.status === "stopped" ? 0xe0412f : 0x555b60);
+        A.lamp.material.emissive.setHex(work ? 0x1f9a52 : s.status === "setup" ? 0xb07d10 : s.status === "stopped" ? (Math.sin(tt * 8) > 0 ? 0xe0412f : 0x400a05) : 0x000000);
         if (k === 0) { A.blade.rotation.y += work ? dt * 30 : 0; A.arm.position.y = 1.9 - (work ? 0.28 * (0.5 + 0.5 * Math.sin(ph * 1.2)) : 0); }
         else if (k === 1) { A.ram.position.y = 2.3 - (work ? 0.55 * Math.max(0, Math.sin(ph * 0.9)) : 0); }
         else if (k === 2) { A.sh.rotation.z = work ? -0.35 + 0.25 * Math.sin(ph * 0.7) : -0.1; A.el.rotation.z = work ? -1.0 + 0.3 * Math.sin(ph * 0.9 + 1) : -0.5; A.sh.rotation.y = work ? 0.5 + 0.5 * Math.sin(ph * 0.5) : 0.5;
@@ -307,10 +307,10 @@ OFV.create = function (canvas, stage, labelRoot) {
         else { O.armL.rotation.x = 0.05 * Math.sin(ph * 0.3); O.armR.rotation.x = -0.05 * Math.sin(ph * 0.3); O.body.rotation.x = 0; O.body.position.y = 0; }
         O.head.rotation.y = work ? 0 : 0.5 * Math.sin(tt * 0.6 + O.ph);
         const qn = L.q[k].length, tag = stationLbl[l][k];
-        setTag(tag, NAMES[k] + (qn ? " · " + qn + " waiting" : ""), s.status === "work" ? "ok" : s.status === "setup" ? "warn" : s.status === "stopped" ? "bad" : "lf-tag-n");
+        setTag(tag, NAMES[k] + " · " + (L.done ? "Finished" : {work:"Working",setup:"Changeover",stopped:"Repair",starved:"Waiting",idle:"Ready"}[s.status]) + (qn ? " · " + qn + " queued" : ""), work ? "ok" : s.status === "setup" ? "warn" : s.status === "stopped" ? "bad" : "lf-tag-n");
         place(tag, X[k], 3.7, z);
       }
-      if (L.events.length > seenEv[l]) { const ev = L.events[L.events.length - 1]; seenEv[l] = L.events.length; floatLbl[l].textContent = "Defect found at Inspect: " + ev.n + " parts scrapped, line stopped for the fix"; floatLbl[l].style.display = ""; floatUntil[l] = now + 9000; }
+      if (L.events.length > seenEv[l]) { const ev = L.events[L.events.length - 1]; seenEv[l] = L.events.length; floatLbl[l].textContent = "Defect found at Inspect: " + ev.n + " parts scrapped, saw stopped for the fix"; floatLbl[l].style.display = ""; floatUntil[l] = now + 9000; }
       if (floatUntil[l] && now > floatUntil[l]) { floatLbl[l].style.display = "none"; floatUntil[l] = 0; }
       if (floatLbl[l].style.display !== "none") place(floatLbl[l], X[3], 5.2, z);
       drawCounter(l, L.shipped.length, 24, info && info.counterText ? info.counterText[l] : "");

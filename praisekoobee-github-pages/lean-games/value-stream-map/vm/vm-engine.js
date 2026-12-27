@@ -149,12 +149,12 @@
     var backlog = 0, shippedTot = 0, demandTot = 0, produced = new Array(N).fill(0);
     var blocked = new Array(N).fill(0), starved = new Array(N).fill(0), busy = new Array(N).fill(0);
     for (var d = 0; d < days; d++) {
-      var dem = VM.WEEK[d % 5] * dscale, dayShip = 0, dayProd = new Array(N).fill(0), dayStarve = 0;
+      var dem = VM.WEEK[d % 5] * dscale, dayShip = 0, dayOnTime = 0, dayProd = new Array(N).fill(0), dayStarve = 0;
       if (se > 1) { pend += dem; dem = (d % se === 0) ? pend : 0; if (dem > 0) { pend = 0; due = dem + carry; } else due = 0; }   // one truck every se days carries what has been ordered since the last one
       for (var m = 0; m < DAY_MIN; m++) {
         // customer takes chairs from finished stock through the day
-        if (se === 1) { var want = dem / DAY_MIN, take = Math.min(want, st[5]); st[5] -= take; dayShip += take; }
-        else if (m === 0 && dem > 0) { var lump = Math.min(due, st[5]); st[5] -= lump; dayShip += lump; carry = due - lump; }
+        if (se === 1) { var want = dem / DAY_MIN, take = Math.min(want, st[5]); st[5] -= take; dayShip += take; dayOnTime += take; }
+        else if (m === 0 && dem > 0) { var lump = Math.min(due, st[5]); st[5] -= lump; dayShip += lump; dayOnTime = Math.max(0, lump - carry); carry = due - lump; }
         for (var k = N - 1; k >= 0; k--) {
           var q = caps[k];
           for (var e = 0; e < ev.length; e++) if (ev[e].day === d && ev[e].proc === k && m >= ev[e].from * 60 && m < (ev[e].from + ev[e].hours) * 60) q = 0;
@@ -171,8 +171,8 @@
         if (m % 60 === 59) out.hourly.push({ d: d, h: (m + 1) / 60, st: st.slice() });
       }
       shippedTot += dayShip; demandTot += dem; backlog += dem - dayShip;
-      out.daily.push({ d: d, dem: dem, shipped: dayShip, st: st.slice(), prod: dayProd, lt: st.reduce(function (a, q, i) { return i === 0 ? a : a + q; }, 0) });
-      if (dayShip < dem - 0.5) out.shortDays++;
+      out.daily.push({ d: d, dem: dem, shipped: dayShip, onTime: dayOnTime, st: st.slice(), prod: dayProd, lt: st.reduce(function (a, q, i) { return i === 0 ? a : a + q; }, 0) });
+      if (dayOnTime < dem - 0.5) out.shortDays++;
     }
     out.shippedTot = shippedTot; out.demandTot = demandTot; out.fill = shippedTot / demandTot;
     out.util = { busy: busy, blocked: blocked, starved: starved };
@@ -181,7 +181,7 @@
       wip: L.reduce(function (a, x) { return a + x.st.slice(1, 5).reduce(function (b, q) { return b + q; }, 0); }, 0) / n,
       fgq: L.reduce(function (a, x) { return a + x.st[5]; }, 0) / n,
       shipped: L.reduce(function (a, x) { return a + x.shipped; }, 0) / n,
-      fill: L.reduce(function (a, x) { return a + x.shipped; }, 0) / L.reduce(function (a, x) { return a + x.dem; }, 0)
+      fill: L.some(function (x) { return x.dem > 0; }) ? L.reduce(function (a, x) { return a + x.onTime; }, 0) / L.reduce(function (a, x) { return a + x.dem; }, 0) : null
     };
     var stockTail = L.reduce(function (a, x) { return a + x.st.reduce(function (b, q) { return b + q; }, 0); }, 0) / n;
     out.tail.stock = stockTail + (s.stocks[0] > 0 ? 0 : 0);
@@ -200,7 +200,7 @@
     s.procs.forEach(function (p, i) { if (VM.effCT(p) > p.ct * 1.5 && s.links[i + 1].type !== "push") msgs.push({ k: "warn", t: p.name + " now runs lots of " + p.batch + " but the changeover is " + Math.round(p.co / 60) + " min, so " + Math.round(100 * (1 - p.ct / VM.effCT(p))) + "% of its time goes to changeovers. Cut the changeover first, or use a bigger lot here.", at: i }); });
     var se = Math.max(1, Math.round(s.shipEvery || 1)), fgc = s.links[5].type === "push" ? s.stocks[5] : s.links[5].max;
     if (se > 1 && fgc < se * dm) msgs.push({ k: "bad", t: "Trucks leave every " + se + " days, so each carries about " + Math.round(se * dm).toLocaleString("en-US") + " " + (s.unit || "chairs") + ", but finished goods hold at most " + Math.round(fgc).toLocaleString("en-US") + ". Make the stock point bigger or ship more often.", at: 5 });
-    if (r && r.tail.fill < 0.99) msgs.push({ k: "bad", t: "In the last ten days the plant shipped " + Math.round(100 * r.tail.fill) + "% of what was ordered.", at: -1 });
+    if (r && r.tail.fill != null && r.tail.fill < 0.99) msgs.push({ k: "bad", t: "In the last ten days the plant shipped " + Math.round(100 * r.tail.fill) + "% of what was due on time.", at: -1 });
     return msgs;
   };
 

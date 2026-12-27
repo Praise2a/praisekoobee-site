@@ -37,9 +37,10 @@
     const t = D.TOOL[inst.id]; if (!t) return null; const fx = t.fx[fmId]; if (!fx) return null;
     const d = D.DIFF[diff]; let p = fx.p, fp = fx.fp || 0, unsafe = false;
     const cfg = inst.cfg || {};
-    if (t.cfg === "rule" && cfg.opt) { const o = D.CFG.rule.opts.find((q) => q.id === cfg.opt); if (o) { p *= o.mul; fp += o.fpAdd; } }
-    if (t.cfg === "window" && cfg.opt) { const o = D.CFG.window.opts.find((q) => q.id === cfg.opt); if (o) { p *= o.mul; fp += o.fpAdd; unsafe = !!o.unsafe; } }
-    if (t.cfg === "sequence" && fmId === "seqSkip" && cfg.order) { const c = E.seqCorrectness(cfg.order, 5); p *= c; fp += (1 - c) * 0.15; }
+    if (t.cfg === "rule") { const o = D.CFG.rule.opts.find((q) => q.id === cfg.opt); if (!o) return null; p *= o.mul; fp += o.fpAdd; }
+    if (t.cfg === "window") { const o = D.CFG.window.opts.find((q) => q.id === cfg.opt); if (!o) return null; p *= o.mul; fp += o.fpAdd; unsafe = !!o.unsafe; }
+    if (t.cfg === "sequence" && (!Array.isArray(cfg.order) || cfg.order.length !== 5 || new Set(cfg.order).size !== 5 || cfg.order.some((x) => !Number.isInteger(x) || x < 0 || x > 4))) return null;
+    if (t.cfg === "sequence" && fmId === "seqSkip") { const c = E.seqCorrectness(cfg.order, 5); p *= c; fp += (1 - c) * 0.15; }
     if (fx.k === "D") p *= d.sensMul; if (fx.k === "W") p *= d.warnMul;
     fp = Math.max(0, fp * d.fpMul);
     return { k: fx.k, p: clamp(p, 0, 0.999), fp, w: fx.w || "self", unsafe };
@@ -122,7 +123,7 @@
         r.dt += det.w === "final" ? (autoAt[6] ? 0.2 : 0.5) : (autoAt[det.st] ? 0.3 : det.q.t.stop);
         if (hr(seed, u, P.fi, 51) < lk) { r.leak++; anyEsc = true; r.ev.push({ fm: P.id, o: f.st, c: "leak", st: det.st, w: det.w, by: det.by }); return; }
         const sc = det.w !== "source" && hr(seed, u, P.fi, 52) < f.scrapShare;
-        if (det.w === "source") r.cRework += f.scrap * 0.15;
+        if (det.w === "source") { anyRework = true; r.cRework += f.rework * D.WHERE_MULT.source; }
         else if (sc) { anyScrap = true; r.cScrap += f.scrap * (det.w === "final" ? 1.5 : det.w === "succ" ? 1.2 : 1); }
         else { anyRework = true; r.cRework += f.rework * D.WHERE_MULT[det.w]; }
         r.ev.push({ fm: P.id, o: f.st, c: "det", st: det.st, w: det.w, by: det.by, sc: sc ? 1 : 0 });
@@ -145,16 +146,16 @@
   /* Sum the first k unit records into the dashboard figures. Every unit has exactly one disposition, so nothing is counted twice. */
   E.summarize = function (recs, plan, m, diff, k, fmsOver) {
     const n = k == null ? recs.length : Math.min(k, recs.length);
-    const s = { units: n, good: 0, goodFirst: 0, held: 0, reworked: 0, scrapped: 0, escaped: 0, gen: 0, prev: 0, prevW: 0, occ: 0, det: 0, detLate: 0, missed: 0, leak: 0, faUnits: 0, defective: 0, passedSource: 0, dt: 0, cRework: 0, cScrap: 0, cEsc: 0, cFa: 0, perFm: {} };
+    const s = { units: n, good: 0, goodFirst: 0, held: 0, reworked: 0, scrapped: 0, escaped: 0, gen: 0, prev: 0, prevW: 0, occ: 0, det: 0, detLate: 0, missed: 0, leak: 0, faUnits: 0, falsePositiveUnits: 0, defective: 0, passedSource: 0, dt: 0, cRework: 0, cScrap: 0, cEsc: 0, cFa: 0, perFm: {} };
     const fms = fmsOver || E.activeFms(m, diff);
     fms.forEach((id) => { s.perFm[id] = { gen: 0, prev: 0, occ: 0, det: 0, missed: 0, esc: 0, cost: 0 }; });
     for (let i = 0; i < n; i++) {
       const r = recs[i];
       s.gen += r.gen; s.prev += r.prev; s.prevW += r.prevW; s.occ += r.occ; s.det += r.det; s.detLate += r.detLate; s.missed += r.missed; s.leak += r.leak;
-      s.faUnits += r.fa; s.defective += r.defective; s.passedSource += r.passed; s.dt += r.dt; s.cRework += r.cRework; s.cScrap += r.cScrap; s.cEsc += r.cEsc; s.cFa += r.cFa;
+      s.faUnits += r.fa; if (!r.defective) s.falsePositiveUnits += r.fa; s.defective += r.defective; s.passedSource += r.passed; s.dt += r.dt; s.cRework += r.cRework; s.cScrap += r.cScrap; s.cEsc += r.cEsc; s.cFa += r.cFa;
       if (r.disp === "good") { s.goodFirst++; } else if (r.disp === "held") s.held++; else if (r.disp === "rework") s.reworked++; else if (r.disp === "scrap") s.scrapped++; else if (r.disp === "escaped") s.escaped++;
       r.ev.forEach((e) => { if (!e.fm) return; const p = s.perFm[e.fm]; if (!p) return; const f = D.FM[e.fm];
-        p.gen++; if (e.c === "prev") p.prev++; else { p.occ++; if (e.c === "det") { p.det++; p.cost += (e.sc ? f.scrap : f.rework * D.WHERE_MULT[e.w || "self"]); } else { if (e.c === "leak") p.det++; else p.missed++; if (r.disp === "escaped") { p.esc++; p.cost += f.escape; } } } });
+        p.gen++; if (e.c === "prev") p.prev++; else { p.occ++; if (e.c === "det") { p.det++; p.cost += (e.sc ? f.scrap * (e.w === "final" ? 1.5 : e.w === "succ" ? 1.2 : 1) : f.rework * D.WHERE_MULT[e.w || "self"]); } else { if (e.c === "leak") p.det++; else p.missed++; if (r.disp === "escaped") { p.esc++; p.cost += f.escape; } } } });
     }
     s.good = s.goodFirst + s.held + s.reworked;                 // conforming units shipped
     s.dtCost = s.dt * D.LINE_RATE;
@@ -166,7 +167,7 @@
       generated: opps ? s.gen / opps : 0,                        // operator mistakes attempted / error opportunities
       defective: n ? s.defective / n : 0,                        // defective units / units
       detection: s.occ ? s.det / s.occ : 0,                      // errors detected / errors that occurred
-      falsePos: (n - s.defective) ? s.faUnits / (n - s.defective) : 0,   // good units flagged / units with no error
+      falsePos: (n - s.defective) ? s.falsePositiveUnits / (n - s.defective) : 0,   // good units flagged / units with no error
       falseNeg: s.occ ? s.missed / s.occ : 0,                    // errors missed / errors that occurred
       escape: s.defective ? s.escaped / s.defective : 0,         // defective units that reached the customer / defective units
       escapePerUnit: n ? s.escaped / n : 0,
@@ -201,7 +202,7 @@
   /* A challenge test: every unit carries a known error of one kind, the way an engineer tests a device with a known bad part. */
   E.challenge = function (m, diff, plan, fmId, n) {
     const r = E.run({ mission: m, diff, seed: 777, plan, units: n || 40, force: fmId });
-    const s = r.summary; return { n: r.units, blocked: s.prev, caught: s.det, missed: s.missed, leaked: s.leak, reached: s.escaped, falseStops: s.faUnits, run: r };
+    const s = r.summary; return { fm: fmId, n: r.units, blocked: s.prev, caught: s.det, missed: s.missed, leaked: s.leak, reached: s.escaped, falseStops: s.faUnits, run: r };
   };
 
   /* Units allowed to reach the customer in one shift: the limit plus normal shift-to-shift variation (one unit), so a sound design is not failed by one unlucky sample. */

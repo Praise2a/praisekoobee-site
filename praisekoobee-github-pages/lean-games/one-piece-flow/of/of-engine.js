@@ -27,7 +27,7 @@
       cfg: cfg, batch: batch, lot: lot, times: tm, t: 0, parts: [], q: [[], [], [], []], out: [[], [], [], []], st: [],
       transit: [], shipped: [], scrapN: 0, started: 0, stopUntil: -1, defectLive: defectAt > 0, detectedAt: -1,
       firstOut: -1, endT: -1, done: false, peakWip: 0, wip: 0, repl: [], replAt: -1,
-      hist: { ship: [0], wip: [0] }, work: [0, 0, 0, 0], setup: [0, 0, 0, 0], wait: [0, 0, 0, 0], events: []
+      hist: { ship: [0], wip: [0] }, work: [0, 0, 0, 0], setup: [0, 0, 0, 0], wait: [0, 0, 0, 0], stopped: [0, 0, 0, 0], events: []
     };
     for (var i = 0; i < N; i++) {
       L.parts.push({ id: i, v: seq[i], bad: false, done: 0, tStart: -1, tShip: -1, loc: "q", k: 0, dep: 0, arr: 0 });
@@ -50,18 +50,6 @@
     L.step = function () {
       if (L.done) return;
       var t = L.t, T = t + 1, i, k, det = false;
-      // lots that have arrived
-      for (i = L.transit.length - 1; i >= 0; i--) {
-        var tr = L.transit[i];
-        if (tr.arrive <= t) {
-          L.transit.splice(i, 1);
-          tr.parts.forEach(function (id) {
-            var p = L.parts[id];
-            if (tr.k === NST - 1) { p.loc = "ship"; p.tShip = t; L.shipped.push(id); if (L.firstOut < 0) L.firstOut = t; }
-            else { p.loc = "q"; p.k = tr.k + 1; L.q[tr.k + 1].push(id); }
-          });
-        }
-      }
       // replacement parts once the fault is fixed
       if (L.repl.length && T > L.stopUntil) {
         L.repl.forEach(function (v) {
@@ -73,7 +61,7 @@
       }
       for (k = NST - 1; k >= 0; k--) {
         var s = L.st[k];
-        if (k === 0 && T <= L.stopUntil) { s.status = "stopped"; continue; }
+        if (k === 0 && T <= L.stopUntil) { s.status = "stopped"; L.stopped[k]++; continue; }
         if (s.p < 0 && s.setupRem === 0 && L.q[k].length) {
           var nx = L.parts[L.q[k][0]];
           if (S > 0 && nx.v !== s.last) { s.setupRem = S; s.last = nx.v; }
@@ -114,6 +102,18 @@
         while (o.length >= lot) launch(k, o.splice(0, lot), T);
         if (o.length && pending(k) === 0) launch(k, o.splice(0, o.length), T);
       }
+      // lots that have arrived
+      for (i = L.transit.length - 1; i >= 0; i--) {
+        var tr = L.transit[i];
+        if (tr.arrive <= T) {
+          L.transit.splice(i, 1);
+          tr.parts.forEach(function (id) {
+            var p = L.parts[id];
+            if (tr.k === NST - 1) { p.loc = "ship"; p.tShip = T; L.shipped.push(id); if (L.firstOut < 0) L.firstOut = T; }
+            else { p.loc = "q"; p.k = tr.k + 1; L.q[tr.k + 1].push(id); }
+          });
+        }
+      }
       L.t = T;
       var w = 0; L.parts.forEach(function (p) { if (p.tStart >= 0 && p.loc !== "ship" && p.loc !== "dead") w++; });
       L.wip = w; if (w > L.peakWip) L.peakWip = w;
@@ -123,11 +123,11 @@
     };
     L.stats = function () {
       var lt = 0; L.shipped.forEach(function (id) { var p = L.parts[id]; lt += p.tShip - p.tStart; });
-      var tt = Math.max(1, L.t), wk = 0, su = 0, wa = 0;
-      for (var k = 0; k < NST; k++) { wk += L.work[k]; su += L.setup[k]; wa += L.wait[k]; }
-      var all = Math.max(1, wk + su + wa);
+      var wk = 0, su = 0, wa = 0, st = 0;
+      for (var k = 0; k < NST; k++) { wk += L.work[k]; su += L.setup[k]; wa += L.wait[k]; st += L.stopped[k]; }
+      var all = Math.max(1, wk + su + wa + st);
       return { first: L.firstOut, end: L.endT, shipped: L.shipped.length, wip: L.wip, peak: L.peakWip,
-        lead: L.shipped.length ? lt / L.shipped.length : -1, scrap: L.scrapN, work: wk / all, setup: su / all, wait: wa / all, detected: L.detectedAt };
+        lead: L.shipped.length ? lt / L.shipped.length : -1, scrap: L.scrapN, work: wk / all, setup: su / all, wait: wa / all, stopped: st / all, detected: L.detectedAt };
     };
     return L;
   }

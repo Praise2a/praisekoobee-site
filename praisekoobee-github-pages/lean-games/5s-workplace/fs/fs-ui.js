@@ -8,7 +8,7 @@
   const KEY = "pk-5s-v1", HKEY = "pk-5s-hist";
   U.store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) { } } };
   U.save = function () { if (U.st) U.store.set(KEY, { st: U.st, ts: Date.now() }); };
-  U.hist = () => U.store.get(HKEY) || [];
+  U.hist = () => { const h = U.store.get(HKEY); return Array.isArray(h) ? h.filter((x) => x && FS.LEVELS[x.level]) : []; };
   const fmtT = (s) => s >= 120 ? (s / 60).toFixed(1) + " min" : Math.round(s) + " s";
   U.fmtT = fmtT;
   const STORE = { bench: "On the workbench top, no designated place", floor: "On the floor", cabinet: "Loose in the tool cabinet, mixed with other items", shelfMid: "On the spare parts shelf, mixed with other items", cart: "On the cart, no designated place", rstore: "In the stores room", redtag: "In the red-tag holding area", waste: "In waste collection" };
@@ -21,12 +21,12 @@
     $("#fs-game").hidden = true; $("#fs-final").hidden = true; $("#fs-start").hidden = false;
     const saved = U.store.get(KEY); const hist = U.hist();
     const lv = [1, 2, 3].map((n) => `<button type="button" class="fs-lvl" data-lvl="${n}"><b>${FS.LEVELS[n].name}</b><span>${FS.LEVELS[n].blurb}</span></button>`).join("");
-    const resume = saved && saved.st && saved.st.status === "play" ? `<div class="fs-resume"><p>You have a ${FS.LEVELS[saved.st.level].name.toLowerCase()} game in progress: stage ${saved.st.stage}, ${E.stageName(saved.st.stage)}.</p><button type="button" class="fs-btn gold" id="fs-resume">Resume</button></div>` : "";
+    const resume = saved && saved.st && FS.LEVELS[saved.st.level] && (saved.st.status === "play" || saved.st.status === "done") ? `<div class="fs-resume"><p>Your saved ${FS.LEVELS[saved.st.level].name.toLowerCase()} game: stage ${saved.st.stage}, ${E.stageName(saved.st.stage)}.</p><button type="button" class="fs-btn gold" id="fs-resume">${saved.st.status === "done" ? "View final result" : "Resume"}</button></div>` : "";
     const hrows = hist.slice(-6).reverse().map((h) => `<tr><td>${new Date(h.ts).toLocaleDateString()}</td><td>${FS.LEVELS[h.level].name}</td><td>${h.total}</td><td>${h.pass ? "Pass" : "Not passed"}</td></tr>`).join("");
     $("#fs-start").innerHTML = `<div class="fs-brief"><p class="fs-kick">Lean Sensei &middot; 5S Workplace Transformation</p><h2>From workplace chaos to operational excellence</h2>
       <p class="fs-lead">You are the improvement lead in a maintenance workshop where nothing has a home. Sort what you do not need, give everything else a place, clean while you inspect, make it visible, and then prove it holds across eight operating periods. Every stage changes the same workshop, and what you decide is what you get.</p>
       ${resume}
-      <h3>Choose a difficulty</h3><div class="fs-lvls">${lv}</div>
+      <p class="fs-quick"><b>Quick start:</b> Choose Beginner, select one item, read its condition and use, then make a decision. Follow the highlighted next action at each stage. All game decisions also work from the task panel.</p><h3>Choose a difficulty</h3><div class="fs-lvls">${lv}</div>
       <p class="fs-note"><b>Scenario:</b> Maintenance Workshop. The model is illustrative: distances, times and the site colour standard are assumptions stated on this page, not your site's data.</p>
       ${hrows ? `<h3>Your recent attempts</h3><table class="fs-tbl"><thead><tr><th>Date</th><th>Level</th><th>Score</th><th>Result</th></tr></thead><tbody>${hrows}</tbody></table>` : ""}</div>`;
     $$(".fs-lvl").forEach((b) => b.addEventListener("click", () => U.begin(+b.dataset.lvl)));
@@ -85,12 +85,15 @@
   U.renderTask = function () {
     const st = U.st; const S = FS.STAGES[st.stage - 1]; const el = $("#fs-task");
     const req = U.requirements(); const hl = E.hintsLeft(st);
+    const next = ["Select an unsettled item, inspect its details and make a decision.", "Select an item that needs a home, then choose a storage location.", "Choose a cleaning tool and select a dirty spot. Respond to each hazard.", "Open the next unfinished standard task and submit it.", "Handle the next operating period, then verify and audit."][st.stage - 1];
     let html = `<div class="fs-stageh"><p class="fs-kick">Stage ${S.n} of 5</p><h2>${S.name.toUpperCase()} <i>${S.jp}</i></h2><p class="fs-obj">${S.obj}</p></div>
-      <ul class="fs-req">${req.map((r) => `<li class="${r.done ? "ok" : ""}"><i>${r.done ? "\u2713" : ""}</i>${r.t}</li>`).join("")}</ul>`;
+      <p class="fs-quick"><b>Next:</b> ${E.stageReady(st, st.stage) ? "Finish this stage to review your improvement." : next}</p><ul class="fs-req">${req.map((r) => `<li class="${r.done ? "ok" : ""}"><i>${r.done ? "\u2713" : ""}</i>${r.t}</li>`).join("")}</ul>`;
+    if (st.stage <= 2 && !E.stageReady(st, st.stage)) html += '<button type="button" class="fs-btn gold" id="fs-next-item">Select next unfinished item</button>';
     if (hl !== 0 && st.status === "play") html += `<button type="button" class="fs-btn small" id="fs-hint">Hint ${hl === Infinity ? "" : "(" + hl + " left)"}</button>`;
     html += `<div id="fs-body">${[U.bodyS1, U.bodyS2, U.bodyS3, U.bodyS4, U.bodyS5][st.stage - 1]()}</div>`;
     html += `<div class="fs-finish"><button type="button" class="fs-btn gold" id="fs-finish" ${E.stageReady(st, st.stage) ? "" : "disabled"}>Finish ${S.name}</button>${E.stageReady(st, st.stage) ? "" : `<small>${U.blockers()}</small>`}</div>`;
     const keepScroll = el.scrollTop; el.innerHTML = html; el.scrollTop = keepScroll;
+    const ni = $("#fs-next-item"); if (ni) ni.onclick = () => { const id = st.order.find((id) => st.stage === 1 ? !st.items[id].final : ["keep","relocate"].includes(E.def(id).best) && !st.items[id].placed); if (id) U.selectItem(id); };
     const h = $("#fs-hint"); if (h) h.onclick = () => { const t = E.hint(st); U.say(t ? "<b>Hint:</b> " + t : "No hints left at this level.", "info"); U.render(); };
     $("#fs-finish").onclick = U.finishStage; U.bindBody();
   };
@@ -125,8 +128,10 @@
     const adv = !L.immediate ? `<button type="button" class="fs-btn" id="fs-check">Check my sort (${st.order.filter((i) => st.items[i].pend && !st.items[i].final).length} pending)</button>` : "";
     return `<h4 class="fs-sub">Items in the workshop</h4><ul class="fs-list">${rows}</ul>${insp}${adv}`;
   };
-  U.selectItem = function (id) {
+  U.selectItem = function (id, scroll = true) {
     U.sel = id; U.scene.select(id); const it = U.st.items[id]; if (it) U.scene.setView(FS.Scene.VIEWS[VIEWFOR[it.loc] || "all"], true); U.renderTask();
+    const target = U.st.stage === 1 ? $(".fs-insp:not(.empty)") : $("[data-loc]");
+    if (target && scroll) target.scrollIntoView({block:"nearest",behavior:"auto"});
   };
   U.decide = function (act) {
     const st = U.st, id = U.sel; if (!id) return; const r = E.decide(st, id, act);
@@ -174,7 +179,7 @@
     if (r.code === "residue") { U.say("<b>Inspect, don't wipe.</b> " + esc(r.msg), "warn"); U.openAb = r.reveal; }
     else if (r.code === "unsafe") U.say("<b>Stop.</b> " + esc(r.msg), "bad");
     else if (r.code === "tool") U.say("<b>Wrong method.</b> " + esc(r.msg), "warn");
-    else if (r.ok) { if (r.reveal) { U.openAb = r.reveal; U.say("<b>Cleaning is inspection.</b> Under the dirt: " + esc(FS.ABN[r.reveal].name) + ". Decide the response in the panel.", "warn"); const A_ = FS.ABN[r.reveal]; U.scene.setView([Math.max(0, A_.x - 190), Math.max(0, A_.y - 140), 380, 228], true); } else U.say("Clean.", "good"); }
+    else if (r.ok) { if (r.reveal) { U.openAb = r.reveal; U.say("<b>Cleaning is inspection.</b> Under the dirt: " + esc(FS.ABN[r.reveal].name) + ". Decide the response in the panel.", "warn"); const A_ = FS.ABN[r.reveal]; U.scene.setView(/^m0/.test(A_.z) ? "machines" : A_.z, true); } else U.say("Clean.", "good"); }
     U.render(); if (r.reveal || r.code === "residue") { const f = $("#fs-body .fs-resp"); if (f) f.scrollIntoView({ block: "nearest" }); }
   };
   U.nextSpot = function () {
@@ -190,7 +195,7 @@
     $$("[data-act]", b).forEach((x) => x.onclick = () => U.decide(x.dataset.act));
     const ck = $("#fs-check"); if (ck) ck.onclick = U.checkSort;
     $$("[data-loc]", b).forEach((x) => x.onclick = () => { if (U.sel) U.place(U.sel, x.dataset.loc); });
-    $$("[data-zone]", b).forEach((x) => x.onclick = () => { U.zone = x.dataset.zone; const Z = FS.ZONES[U.zone]; U.scene.setView([Z.x - 30, Math.max(0, Z.y - 40), Math.max(360, Z.w + 60), Math.max(216, (Z.w + 60) * 0.6)], true); U.renderTask(); U.hotMode(); });
+    $$("[data-zone]", b).forEach((x) => x.onclick = () => { U.zone = x.dataset.zone; U.scene.setView(/^m0/.test(U.zone) ? "machines" : U.zone, true); U.renderTask(); U.hotMode(); });
     $$("input[name=tool]", b).forEach((x) => x.onchange = () => { U.tool = x.value; U.renderTask(); });
     const ns = $("#fs-next-spot"); if (ns) ns.onclick = U.nextSpot;
     $$("[data-ab].ab", b).forEach((x) => x.onclick = () => { U.openAb = U.openAb === x.dataset.ab ? null : x.dataset.ab; U.renderTask(); });
@@ -207,14 +212,20 @@
     sc.setHot(opts); sc.canvas.classList.toggle("is-place", st.stage === 2); sc.canvas.classList.toggle("is-clean", st.stage === 3); sc.select(U.sel && st.stage <= 2 ? U.sel : null);
   };
   U.bindScene = function () {
-    const sc = U.scene, cv = sc.canvas; if (!sc.ok) return; let drag = null, orb = null;
+    const sc = U.scene, cv = sc.canvas;
+    const camNames = {all:"Whole workshop",bench:"Bench and shadow board",cabinet:"Tool cabinet",shelves:"Shelves and stores",machines:"Machines",tags:"Red-tag area",floor:"Floor"};
+    sc.onView = (name) => { $("#fs-camera-view").textContent = "Camera: " + (camNames[name] || "Workshop"); $$("#fs-views button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === name))); };
+    $("#fs-jump").onclick = () => { if ($("#fs-app").classList.contains("fs-nop")) $("#fs-hidep").click(); $("#fs-task").scrollIntoView({block:"start"}); $("#fs-task").setAttribute("tabindex","-1"); $("#fs-task").focus({preventScroll:true}); };
+    if (!sc.ok) { $$("[data-camera],#fs-views button").forEach(b=>b.disabled=true); return; }
+    $$("[data-camera]").forEach((b) => b.onclick = () => { const a=b.dataset.camera; if (a==="left") sc.orbit(-45,0); else if (a==="right") sc.orbit(45,0); else if (a==="in") sc.zoomBy(.85); else if (a==="out") sc.zoomBy(1.18); else sc.resetCam(); });
+     let drag = null, orb = null;
     cv.addEventListener("click", (e) => {
       if (U.suppress) { U.suppress = false; return; }
       const st = U.st; const p = sc.pick(e);
       if (st.stage === 3 && p.ab) { U.openAb = p.ab; U.renderTask(); $("#fs-task").scrollTop = 99999; return; }
       if (st.stage === 3 && p.spot) { U.cleanSpot(p.spot); return; }
       if (st.stage === 2 && p.loc && U.sel) { U.place(U.sel, p.loc); return; }
-      if (p.item && st.stage <= 2) { U.selectItem(p.item); if (st.stage === 2) U.hotMode(); }
+      if (p.item && st.stage <= 2) { U.selectItem(p.item, st.stage !== 2); if (st.stage === 2) U.hotMode(); }
     });
     cv.addEventListener("pointerdown", (e) => {
       const st = U.st; if (e.button) return; const p = sc.pick(e);
@@ -223,7 +234,7 @@
     });
     cv.addEventListener("pointermove", (e) => {
       if (drag) { const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-        if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; U.selectItem(drag.id); U.hotMode(); sc.dragStart(drag.id); cv.classList.add("dragging"); }
+        if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; U.selectItem(drag.id, false); U.hotMode(); sc.dragStart(drag.id); cv.classList.add("dragging"); }
         if (drag.moved) { sc.dragMove(e); e.preventDefault(); } return; }
       if (orb) { const dx = e.clientX - orb.x, dy = e.clientY - orb.y; if (Math.abs(dx) + Math.abs(dy) > 3) { orb.moved = true; sc.orbit(dx, dy); orb.x = e.clientX; orb.y = e.clientY; } return; }
       if (e.pointerType === "mouse") sc.hover(e);
@@ -236,7 +247,7 @@
     };
     cv.addEventListener("pointerup", end);
     cv.addEventListener("pointercancel", () => { if (drag) { drag = null; cv.classList.remove("dragging"); sc.dragCancel(); U.render(); } if (orb) { orb = null; cv.classList.remove("orbiting"); } });
-    $$("#fs-views button").forEach((b) => b.addEventListener("click", () => { sc.setView(FS.Scene.VIEWS[b.dataset.v], true); $$("#fs-views button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+    $$("#fs-views button").forEach((b) => b.addEventListener("click", () => { sc.resetCam(); sc.setView(FS.Scene.VIEWS[b.dataset.v], true); }));
   };
 
   /* ---------- stage finish, help, reset ---------- */
@@ -247,10 +258,16 @@
   U.modal = function (html, cls) {
     let m = $("#fs-modal"); if (!m) { m = document.createElement("div"); m.id = "fs-modal"; document.body.appendChild(m); }
     m.className = "fs-modal " + (cls || ""); m.innerHTML = `<div class="fs-mbox" role="dialog" aria-modal="true" aria-label="Pop-up window" tabindex="-1"><button type="button" class="fs-mx" id="fs-mx" aria-label="Close this window">&times;</button>${html}</div>`; m.hidden = false; document.body.classList.add("fs-lock");
-    const box = $(".fs-mbox", m); box.focus(); m.onkeydown = (e) => { if (e.key === "Escape") U.closeModal(); };
+    const box = $(".fs-mbox", m); U.modalFocus = document.activeElement; box.focus(); m.onkeydown = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); U.closeModal(); }
+      if (e.key === "Tab") {
+        const a = $$('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]', box).filter((x) => x.getClientRects().length);
+        if (a.length && (e.shiftKey && (document.activeElement === a[0] || document.activeElement === box) || !e.shiftKey && document.activeElement === a[a.length - 1])) { e.preventDefault(); (e.shiftKey ? a[a.length - 1] : a[0]).focus(); }
+      }
+    };
     m.onclick = (e) => { if (e.target === m) U.closeModal(); }; $("#fs-mx", m).onclick = () => U.closeModal(); return box;
   };
-  U.closeModal = function () { const m = $("#fs-modal"); if (m) { m.hidden = true; m.innerHTML = ""; } document.body.classList.remove("fs-lock"); };
+  U.closeModal = function () { const m = $("#fs-modal"); if (m) { const cmp = $("#fs-mcmp", m); if (cmp && cmp.fsDispose) cmp.fsDispose(); m.hidden = true; m.innerHTML = ""; } document.body.classList.remove("fs-lock"); const after = U.afterModal; U.afterModal = null; if (after) after(); else if (U.modalFocus && U.modalFocus.isConnected) U.modalFocus.focus(); };
   U.help = function () {
     U.modal(`<h2>How this game works</h2><p>The workshop starts in a bad state. You move through five stages in order, and each one changes the same objects in the same 3D workshop.</p><ol class="fs-hl"><li><b>Sort.</b> Decide each item: keep, relocate, red tag, request repair or request disposal. Reasons matter. A duplicate is not always surplus.</li><li><b>Set in Order.</b> Drag each necessary item to a home (or select it and pick a location). Unsafe placements are refused with the reason.</li><li><b>Shine.</b> Choose a tool, clean the soiled spots and look at what was hiding. Respond to each abnormality. Never work around a hazard.</li><li><b>Standardize.</b> Write the standard: labels, floor colours, owners, frequencies, escalation and tool return.</li><li><b>Sustain.</b> Eight operating periods, then verification, a follow-up plan and a 25-question audit.</li></ol><p><b>Going back.</b> Click a finished stage in the bar at the top to review its before and after, or to replay that stage. Press Esc, the X, or click outside any window to close it.</p><p>Pass mark: 80 out of 100 and all five stages complete, with no safety-critical condition left open. Everything you can do with the mouse can be done with the keyboard from the panel.</p><button type="button" class="fs-btn gold" id="fs-mclose">Close</button>`); $("#fs-mclose").onclick = U.closeModal;
   };

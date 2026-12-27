@@ -1,6 +1,6 @@
 /* SMED changeover: the 3D press cell. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -18,6 +18,8 @@ const PRESETS = {
   press: { p: [7, 8, 15], t: [0, 2.6, 0] },
   store: { p: [-9, 9, 22], t: [-13, 1, 1] },
   tools: { p: [26, 10, 26], t: [14, 1, 4] },
+  qa: { p: [20, 7, 6], t: [16, 1.1, -6] },
+  panel: { p: [11, 6, 9], t: [6.4, 1.6, -0.6] },
   top:   { p: [2, 56, 6], t: [2, 0, 0.01] },
   thumb: { p: [13, 14, 27], t: [0, 2, 1] }
 };
@@ -47,7 +49,9 @@ const ease = (u) => u * u * (3 - 2 * u), clamp01 = (u) => Math.max(0, Math.min(1
 SDV.create = function (canvas, stage, labelRoot) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const compact = stage.clientWidth < 900 || matchMedia("(pointer: coarse)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, compact ? 1.1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); applySky(THREE, scene);
@@ -60,7 +64,7 @@ SDV.create = function (canvas, stage, labelRoot) {
   /* ---------- light ---------- */
   scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
   const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(18, 40, 26); sun.target.position.set(0, 0, 0); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -36; sc.right = 36; sc.top = 26; sc.bottom = -26; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+  sun.shadow.mapSize.set(compact ? 1024 : 1536, compact ? 1024 : 1536); const sc = sun.shadow.camera; sc.left = -36; sc.right = 36; sc.top = 26; sc.bottom = -26; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 
   /* ---------- hall ---------- */
@@ -147,7 +151,9 @@ SDV.create = function (canvas, stage, labelRoot) {
     for (let r = 0; r < 2; r++) for (const z of [-5.6, -1.2, 3.2]) box(m, 0.14, 4.2, 0.14, -21 + r * 3.4, 2.1, z, 0xd8742a);
     for (let r = 0; r < 2; r++) for (const y of [0.3, 2.0, 3.7]) for (let k = 0; k < 4; k++) if ((r * 7 + k * 3 + Math.round(y * 3)) % 5 !== 1) box(b, 1.2, 0.9, 1.7, -21 + r * 3.4, y + 0.5, -4.8 + k * 2.2, [0x56514c, 0x4a5560, 0x6a5a48][(k + r) % 3]);
     scene.add(merged(m, MAT.metal), merged(b, MAT.matte)); }
-  const nextHalo = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 2.0), new THREE.MeshBasicMaterial({ color: 0xe3b53a, transparent: true, opacity: 0.0 })); nextHalo.position.set(-17.7, 0.9, -1.2); scene.add(nextHalo);
+  // A thin floor marker shows the work zone without obscuring machinery.
+  const nextHalo = new THREE.Mesh(new THREE.RingGeometry(1.65, 1.88, 36), new THREE.MeshBasicMaterial({ color: 0xe3b53a, transparent: true, opacity: .85, depthWrite: false }));
+  nextHalo.rotation.x = -Math.PI / 2; nextHalo.position.y = .035; nextHalo.visible = false; scene.add(nextHalo);
   const NEW_STORE = new THREE.Vector3(-17.7, 0.3, -1.2), NEW_STAGE = new THREE.Vector3(-9.5, 0.3, 5.6), OLD_BAY = new THREE.Vector3(9.2, 0.3, -2.2);
   // staging bay marking and old-die bay marking
   box(P, 3.2, 0.012, 2.4, -9.5, 0.008, 5.6, 0xe3b53a); box(P, 3.0, 0.014, 2.2, -9.5, 0.01, 5.6, 0x8d8f90); box(P, 3.2, 0.012, 2.4, 9.2, 0.008, -2.2, 0xcc2b22); box(P, 3.0, 0.014, 2.2, 9.2, 0.01, -2.2, 0x8d8f90);
@@ -168,7 +174,14 @@ SDV.create = function (canvas, stage, labelRoot) {
     fork.add(merged(f, MAT.metal), merged(fb, MAT.plastic)); [-0.7, 0.7].forEach((dx) => [0.5, -0.9].forEach((dz) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 14), mat(0x1c1c1c, 0.9)); w.rotation.z = Math.PI / 2; w.position.set(dx, 0.34, dz); fork.add(w); })); }
   fork.position.set(-14.8, 0, -4.2); fork.rotation.y = -Math.PI / 2; scene.add(fork);
 
+  // Durable bay markings and station placards keep staging and inspection distinct.
+  [[LOC.kit,0x2f6fb0],[LOC.qa,0x2f8a56],[LOC.tools,0xe3b53a]].forEach(([p,c]) => {
+    for(const dx of [-1.8,1.8]) box(P,.09,.016,3.5,p[0]+dx,.017,p[1],c);
+    for(const dz of [-1.75,1.75]) box(P,3.6,.016,.09,p[0],.017,p[1]+dz,c);
+  });
   scene.add(merged(S, MAT.matte), merged(P, MAT.plastic), merged(MT, MAT.metal));
+  const signs = canvasTex(512,128,g=>{g.fillStyle="#263139";g.fillRect(0,0,512,128);g.fillStyle="#e2ba56";g.fillRect(0,0,12,128);g.fillStyle="#f2eee6";g.font="700 42px Arial";g.textAlign="center";g.fillText("FIRST PIECE CHECK",260,77);});
+  const qaSign=new THREE.Mesh(new THREE.PlaneGeometry(2.9,.72),new THREE.MeshBasicMaterial({map:signs.t}));qaSign.position.set(LOC.qa[0]+1.3,2.3,LOC.qa[1]-1.48);scene.add(qaSign);
   /* shipping dock in the east wall with a truck and loading forklift, and two people walking the front aisle */
   const dockY = addDock({ THREE, mergeGeometries }, { statics: scene }, { xEdge: 26.5, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 10, ambientEvery: 55 });
   const walkers = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches });
@@ -228,7 +241,7 @@ SDV.create = function (canvas, stage, labelRoot) {
   resize(); watchPanels(stage, resize); if (camera.aspect < 1) { camera.position.set(3, 27, 30); controls.target.set(0, 0, 3); }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   let tween = null;
-  function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [3, 27, 30], t: [0, 0, 3] }; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
+  function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [3, 27, 30], t: [0, 0, 3] }; if (!p) return; if (reduced) { tween=null; camera.position.set(...p.p); controls.target.set(...p.t); controls.update(); return; } tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
 
   /* ---------- the changeover, drawn from the engine's timeline ---------- */
   let clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, lastSim = 0, ramPh = 0;
@@ -251,18 +264,18 @@ SDV.create = function (canvas, stage, labelRoot) {
   const S_ = (B, id) => B.sel.indexOf(id) >= 0;
 
   function frame(B, simT, st, info) {
-    const now = performance.now(), dt = Math.min(0.1, (now - clockT) / 1000); clockT = now; const tt = now / 1000;
-    frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; SDV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; }
+    const now = performance.now(), elapsed = (now-clockT)/1000; if (compact && elapsed < 1/32) return; const dt = Math.min(0.1, elapsed); clockT = now; const tt = now / 1000;
+    frames++; acc += elapsed; if (acc > 1.5) { const fps = frames / acc; SDV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > (compact ? 29 : 52) && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.4); const k = ease(tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
-    st.t = simT;
+    st.t = simT; const animDt = info.playing ? dt : 0;
     const quick = S_(B, "s1"), hyd = S_(B, "s2"), cset = hyd ? "hyd" : quick ? "quick" : "bolt", railsOn = S_(B, "s3"), mode = railsOn ? "rails" : "crane";
     ["bolt", "quick", "hyd"].forEach((k) => { clampSets[k].g.visible = k === cset; });
     rails.visible = railsOn; pins.visible = S_(B, "s4");
     // press motion
     const running = st.running, trial = st.cur.some((s) => s.id === 15), p1 = prog(1, st);
     const moving = (running && !(st.phase === "after" && false)) || trial;
-    if (st.phase === "stop" && !trial) { /* stopped */ } else { ramPh += dt * (trial ? 3.2 : 5.2); }
+    if (st.phase === "stop" && !trial) { /* stopped */ } else { ramPh += animDt * (trial ? 3.2 : 5.2); }
     const stopped = st.phase === "stop" && !trial;
     const rv = stopped ? 0 : 0.5 - 0.5 * Math.cos(ramPh);
     ram.position.y = stopped ? 4.7 : 4.7 - 1.65 * rv;
@@ -285,7 +298,9 @@ SDV.create = function (canvas, stage, labelRoot) {
     else if (p4 >= 1) { fork.position.set(-12.6, 0, 8.8); fork.rotation.y = 0.3; }
     else { fork.position.set(-14.8, 0, -4.2); fork.rotation.y = -Math.PI / 2; }
     // die glow when it is "found" (e3)
-    nextHalo.material.opacity = p3 < 1 && p4 === 0 ? 0.0 : 0; nextHalo.visible = false;
+    const activity = st.cur[0];
+    nextHalo.visible = !!activity;
+    if (activity) { const at = LOC[activity.loc]; nextHalo.position.set(at[0], .035, at[1]); nextHalo.scale.setScalar(activity.loc === "press" ? 1.4 : 1); nextHalo.material.color.setHex(activity.ext ? 0x50dc91 : 0xf07054); }
     // new die dull until cleaned (e7)
     // crane trolley and cable follow whichever die is being lifted
     let crane = null;
@@ -305,7 +320,7 @@ SDV.create = function (canvas, stage, labelRoot) {
     const locked = st.done[2] && !st.done[14]; lock.visible = locked; panelLamp.material.color.setHex(locked ? 0xe0412f : 0x35d07a); panelLamp.material.emissive.setHex(locked ? 0x9a1a10 : 0x1f9a52);
     const gateOpen = st.phase === "stop" && !st.done[14] ? 1 : 0; gateL.rotation.y += ((gateOpen ? -1.45 : 0) - gateL.rotation.y) * (1 - Math.exp(-dt * 5)); gateR.rotation.y += ((gateOpen ? 1.45 : 0) - gateR.rotation.y) * (1 - Math.exp(-dt * 5));
     const lampRun = !stopped && !trial && st.phase !== "stop", lampAmb = trial || (st.phase === "prep" && B.prepSec > 0 && false);
-    andon[0].material.emissive.setHex(stopped ? (Math.sin(tt * 6) > 0 ? 0xe0412f : 0x501008) : 0x000000); andon[1].material.emissive.setHex(trial ? 0xd49a10 : 0x000000); andon[2].material.emissive.setHex(lampRun ? 0x1f9a52 : 0x000000);
+    andon[0].material.emissive.setHex(stopped ? (reduced || Math.sin(tt * 6) > 0 ? 0xe0412f : 0x501008) : 0x000000); andon[1].material.emissive.setHex(trial ? 0xd49a10 : 0x000000); andon[2].material.emissive.setHex(lampRun ? 0x1f9a52 : 0x000000);
     drawShut(st.done[13] ? "412" : "---");
     qaScreen.material.color.setHex(st.done[16] ? 0x3fd08a : st.cur.some((s) => s.id === 16) ? 0xe3b53a : 0x1d4d38);
     // parts in the crate: one more for every few seconds of running
@@ -317,13 +332,14 @@ SDV.create = function (canvas, stage, labelRoot) {
       // forklift driver rides along the forklift
       if (tg && tg.seg.id === 4 && p4 > 0 && p4 < 1) { tx = fork.position.x + 1.2; tz = fork.position.z - 0.6; }
       op.tgt.set(tx, 0, tz);
+      if (!info.playing) op.pos.copy(op.tgt);
       const dx = op.tgt.x - op.pos.x, dz = op.tgt.z - op.pos.z, dist = Math.hypot(dx, dz), vmax = 5.5 * Math.max(1, (info.speed || 60) / 40), step = Math.min(dist, vmax * dt);
       if (dist > 0.05) { op.pos.x += dx / dist * step; op.pos.z += dz / dist * step; op.yaw = Math.atan2(dx, dz); }
       op.moving = dist > 0.25;
       op.g.position.copy(op.pos);
       if (!op.moving && working) { const want = Math.atan2((tg.seg.loc === "press" ? 0 : LOC[tg.seg.loc][0]) - op.pos.x, (tg.seg.loc === "press" ? -3 : LOC[tg.seg.loc][1] - 2) - op.pos.z); op.yaw += (Math.atan2(Math.sin(want - op.yaw), Math.cos(want - op.yaw))) * (1 - Math.exp(-dt * 6)); }
       op.g.rotation.y = op.yaw;
-      op.ph += dt * (op.moving ? 9 : 4.5);
+      op.ph += animDt * (op.moving ? 9 : 4.5);
       if (op.moving) { op.legL.rotation.x = 0.7 * Math.sin(op.ph); op.legR.rotation.x = -0.7 * Math.sin(op.ph); op.armL.rotation.x = -0.6 * Math.sin(op.ph); op.armR.rotation.x = 0.6 * Math.sin(op.ph); op.body.rotation.x = 0.06; op.body.position.y = 0.02 * Math.abs(Math.sin(op.ph)); }
       else if (working) { op.legL.rotation.x = op.legR.rotation.x = 0; op.armL.rotation.x = -0.95 + 0.3 * Math.sin(op.ph); op.armR.rotation.x = -0.95 - 0.3 * Math.sin(op.ph); op.body.rotation.x = 0.16; op.body.position.y = 0; }
       else { op.legL.rotation.x = op.legR.rotation.x = 0; op.armL.rotation.x = 0.05 * Math.sin(op.ph * 0.3); op.armR.rotation.x = -0.05 * Math.sin(op.ph * 0.3); op.body.rotation.x = 0; op.body.position.y = 0; }
@@ -336,8 +352,8 @@ SDV.create = function (canvas, stage, labelRoot) {
     for (const k in PL) place(placeLbls[k], PL[k][1], PL[k][2], PL[k][3]);
     placeLbls.old.style.opacity = p9 >= 1 ? 1 : 0.0;
     drawBoard(info.board);
-    if (++shadowTick % 2 === 0) renderer.shadowMap.needsUpdate = true;
-    dockY.tick(dt, true); walkers.update(dt); renderer.render(scene, camera);
+    if (++shadowTick % (compact ? 5 : 3) === 0) renderer.shadowMap.needsUpdate = true;
+    dockY.tick(animDt, true); walkers.update(animDt); renderer.render(scene, camera);
   }
   function reset() { ramPh = 0; }
   return { frame, goto, reset, build: SDV.build, THREE, scene, camera, renderer };

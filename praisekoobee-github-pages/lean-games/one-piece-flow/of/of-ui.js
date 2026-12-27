@@ -23,7 +23,7 @@
   function build() {
     lines = [OF.createLine(cfgOf(P.A)), OF.createLine(cfgOf(P.B))]; simT = 0; running = false; started = false; finished = false; predicted = null;
     if (view) { view.reset(); view.drawBanner(0, "LINE A", desc(P.A)); view.drawBanner(1, "LINE B", desc(P.B)); }
-    $("of-done").hidden = true; setRunLabel(); refresh(true);
+    hidePredict(); $("of-sr").textContent = ""; $("of-done").hidden = true; setRunLabel(); refresh(true);
     var gk = P.time + "|" + P.slow; if (gk !== gridKey && $("of-grid1")) { gridKey = gk; buildGrids(); }
   }
 
@@ -65,7 +65,7 @@
   function markScen() { Array.prototype.forEach.call($("of-scen").children, function (b, i) { b.setAttribute("aria-pressed", i === scenIdx ? "true" : "false"); }); }
   function markCustom() { scenIdx = -1; markScen(); }
 
-  function setRunLabel() { var b = $("of-run"); b.textContent = finished ? "Run it again" : running ? "Pause" : started ? "Resume" : "Run the race"; }
+  function setRunLabel() { var b = $("of-run"); b.textContent = finished ? "Run it again" : running ? "Pause" : started ? "Resume" : "Run the race"; $("of-next").textContent = finished ? "Compare the results, then try a different scenario or run again." : running ? "Watch the queues and shipment counts. Pause or skip to see the results." : started ? "Resume the race or skip to the results." : "Start with the current settings. Run the race, predict the winner, then compare shipments."; }
   function startRun() { started = true; running = true; setRunLabel(); }
   function onRun() {
     if (finished) { build(); }
@@ -73,10 +73,11 @@
     if (!started && predicted == null && !$("of-predict").dataset.skip) { openPredict(); return; }
     startRun();
   }
-  function openPredict() { var m = $("of-predict"); m.hidden = false; var f = m.querySelector("button"); if (f) f.focus(); }
-  function closePredict(ans) { $("of-predict").hidden = true; if (ans) predicted = ans; startRun(); $("of-run").focus(); }
+  function hidePredict() { $("of-predict").hidden = true; ["of-left", "of-right"].forEach(function (id) { $(id).inert = false; }); }
+  function openPredict() { var m = $("of-predict"); m.hidden = false; ["of-left", "of-right"].forEach(function (id) { $(id).inert = true; }); var f = m.querySelector("button"); if (f) f.focus(); }
+  function closePredict(ans) { hidePredict(); if (ans) predicted = ans; startRun(); $("of-run").focus(); }
   function skip() {
-    if (finished) return; $("of-predict").hidden = true; started = true; running = false;
+    if (finished) return; hidePredict(); started = true; running = false;
     lines.forEach(function (L) { while (!L.done) L.step(); }); simT = Math.max(lines[0].t, lines[1].t); complete();
   }
   function complete() { finished = true; running = false; setRunLabel(); showDebrief(); refresh(true); }
@@ -90,8 +91,8 @@
     if (w === "tie") out.push("All " + N + " were shipped at " + fmt(a.end) + " on Line A and " + fmt(b.end) + " on Line B.");
     else { var win = w === "A" ? a : b, lose = w === "A" ? b : a; out.push("Line " + w + " shipped all " + N + " at " + fmt(win.end) + ", " + fmt(lose.end - win.end) + " ahead of Line " + (w === "A" ? "B" : "A") + " (" + fmt(lose.end) + ")."); }
     out.push("First good part out: A at " + fmt(a.first) + ", B at " + fmt(b.first) + ". Average time from first operation to shipping: A " + fmt(a.lead) + ", B " + fmt(b.lead) + ".");
-    out.push("Most parts started and not yet shipped: A " + a.peak + ", B " + b.peak + ". Lead time is work in process divided by output rate, so the line holding fewer parts waits less.");
-    if (P.defect) out.push("Defect: Line A found it at " + fmt(a.detected) + " and scrapped " + a.scrap + " parts. Line B found it at " + fmt(b.detected) + " and scrapped " + b.scrap + ". Each line then stopped 90 s for the fix.");
+    out.push("Most parts started and not yet shipped: A " + a.peak + ", B " + b.peak + ". In a stable flow Little’s law relates average work in process to average output rate and average time; these peak counts are not average WIP.");
+    if (P.defect) out.push("Defect: Line A found it at " + fmt(a.detected) + " and scrapped " + a.scrap + " parts. Line B found it at " + fmt(b.detected) + " and scrapped " + b.scrap + ". Each saw then stopped for 90 s; downstream good work could continue.");
     if (P.co) out.push("Changeovers took " + pc(a.setup) + " of Line A's station time and " + pc(b.setup) + " of Line B's.");
     var d = $("of-done"); d.innerHTML = ""; out.forEach(function (t) { d.appendChild(el("p", null, t)); }); d.hidden = false;
     $("of-sr").textContent = "Race finished. " + out.join(" ");
@@ -108,7 +109,8 @@
     ["Scrapped", function (s) { return s.scrap; }, null],
     ["Station time working", function (s) { return pc(s.work); }, null],
     ["Station time changing over", function (s) { return pc(s.setup); }, null],
-    ["Station time waiting for parts", function (s) { return pc(s.wait); }, null]
+    ["Station time waiting for parts", function (s) { return pc(s.wait); }, null],
+    ["Station time stopped for repair", function (s) { return pc(s.stopped); }, null]
   ];
   function buildTable() {
     var t = $("of-table"); t.innerHTML = "";
@@ -141,6 +143,10 @@
   function refresh(force) {
     $("of-clock").textContent = fmt(Math.max(lines[0].t, lines[1].t)) + (finished ? " · finished" : "");
     fillTable(); drawChart();
+    var host = $("of-stations"); if (host) {
+      var label = {work:"Working",setup:"Changeover",stopped:"Repair",starved:"Waiting",idle:"Ready"};
+      host.innerHTML = lines.map(function(L,i){return '<div class="of-status-line"><b>Line '+(i===0?'A':'B')+'</b>'+L.st.map(function(st,k){var mode=L.done?'done':st.status; return '<span class="of-status '+mode+'">'+OF.NAMES[k]+'<small>'+(L.done?'Finished':label[mode]||mode)+'</small></span>';}).join('')+'</div>';}).join('');
+    }
     var cs = lines.map(function (L) { var s = L.st[0]; return L.stopUntil >= L.t && L.detectedAt >= 0 ? "STOPPED for the fix" : desc(L === lines[0] ? P.A : P.B); });
     window._ofCounter = cs;
   }
@@ -151,11 +157,12 @@
     lines.forEach(function (L) { var guard = 0; while (!L.done && L.t < target && guard++ < 400) L.step(); });
     if (lines.every(function (L) { return L.done; })) { simT = Math.max(lines[0].t, lines[1].t); complete(); }
   }
+  var stageVisible = true;
   function loop(now) {
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (running) { simT += dt * speed; advance(); }
-    if (view) view.frame(lines, simT, { counterText: window._ofCounter || ["", ""] });
-    if (now - lastUi > 200) { lastUi = now; if (running || finished) refresh(); }
+    if (view && !document.hidden && stageVisible) view.frame(lines, simT, { counterText: window._ofCounter || ["", ""] });
+    if (now - lastUi > 200) { lastUi = now; if (running) refresh(); }
     requestAnimationFrame(loop);
   }
 
@@ -181,15 +188,22 @@
     Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (b) { b.addEventListener("click", function () { speed = +b.dataset.speed; Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); }); });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-pick]"), function (b) { b.addEventListener("click", function () { closePredict(b.dataset.pick); }); });
     $("of-nopredict").addEventListener("click", function () { closePredict(null); });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("of-predict").hidden) { closePredict(null); } });
+    doc.addEventListener("keydown", function (e) { if ($("of-predict").hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); hidePredict(); $("of-run").focus(); }
+      if (e.key === "Tab") { var b = $("of-predict").querySelectorAll("button"); if (e.shiftKey && doc.activeElement === b[0]) { e.preventDefault(); b[b.length-1].focus(); } else if (!e.shiftKey && doc.activeElement === b[b.length-1]) { e.preventDefault(); b[0].focus(); } } });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { if (view) view.goto(b.dataset.cam); }); });
     var app = $("of-app");
-    doc.addEventListener("keydown", function (e) { var tg = e.target && e.target.tagName; if (tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA") return; if (e.key === "h" || e.key === "H") app.classList.toggle("nopanels"); });
+    doc.addEventListener("keydown", function (e) { var tg = e.target && e.target.tagName; if (!$("of-predict").hidden || e.ctrlKey || e.metaKey || e.altKey || tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA") return; if (e.key === "h" || e.key === "H") app.classList.toggle("nopanels"); });
     [["of-open-left", "of-left", "of-open-right", "of-right"], ["of-open-right", "of-right", "of-open-left", "of-left"]].forEach(function (a) { $(a[0]).addEventListener("click", function () { var p = $(a[1]), o = $(a[3]); var open = !p.classList.contains("open"); p.classList.toggle("open", open); o.classList.remove("open"); $(a[0]).setAttribute("aria-expanded", open ? "true" : "false"); $(a[2]).setAttribute("aria-expanded", "false"); }); });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-chart]"), function (b) { b.addEventListener("click", function () { chartMode = b.dataset.chart; Array.prototype.forEach.call(doc.querySelectorAll("[data-chart]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); drawChart(); }); });
-    Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); $(x.getAttribute("aria-controls")).hidden = !on; }); }); });
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !on; }); }); });
+    var tabs = Array.from(doc.querySelectorAll("[data-tab]")); tabs.forEach(function (b,i) { b.tabIndex = i === 0 ? 0 : -1; b.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? (i+1)%tabs.length : e.key === "ArrowLeft" ? (i+tabs.length-1)%tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length-1 : -1;
+      if (j >= 0) { e.preventDefault(); tabs[j].click(); tabs[j].focus(); }
+    }); });
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { $("of-motion").hidden = false; }
     window.OFTEST = { cam: function (n) { if (view) view.goto(n); }, lines: function () { return lines; }, step: function (n) { simT += n; advance(); }, skip: skip, build: build, P: function () { return P; } };
+    if (window.IntersectionObserver) new IntersectionObserver(function(entries){ stageVisible=entries[0].isIntersecting; }).observe(stage);
     lastT = performance.now(); requestAnimationFrame(loop);
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);

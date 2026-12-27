@@ -49,7 +49,7 @@
       rework: [],                      // {back: time}
       customerWait: 0, orders: 0, filled: 0, missed: 0,
       produced: 0, goodFirstPass: 0, escaped: 0, andons: 0, searches: 0, walkSeconds: 0,
-      shipped: 0, leadTimes: [], log: [], reworkHours: 0, overproduction: 0
+      shipped: 0, leadTimes: [], leadTotal: 0, wipSeconds: 0, log: [], reworkHours: 0, overproduction: 0
     };
     for (var i = 0; i < N; i++) s.st.push({ unit: null, rem: 0, dur: 0, hold: false, busy: 0, starved: 0, blocked: 0, andon: 0, walkT: 0, state: "starved" });
     var mean = s.cfg.balance ? P.meanBalanced : P.meanUnbalanced;
@@ -61,7 +61,7 @@
       var d = mean[i] * Math.exp(P.cv * gauss() - P.cv * P.cv / 2);
       var walk = s.cfg.pou ? P.pouWalk : P.walk;
       var sp = s.cfg.pou ? P.pouSearchProb : P.searchProb;
-      d += walk; s.walkSeconds += walk; s.st[i].walkT = walk;
+      d += walk; s.st[i].walkT = walk;
       if (R() < sp) { d += P.searchTime; s.st[i].walkT += P.searchTime; s.searches++; if (s.searches <= 3 || s.searches % 25 === 0) note(P.names[i] + ": part not where it should be, " + P.searchTime + " s lost looking."); }
       if (s.cfg.jidoka) d += P.checkTime;
       if (R() < P.defectProb) {
@@ -72,8 +72,21 @@
     }
 
     s.step = function () {
+      if (s.t >= P.shiftSeconds) return;
+      // Account for the preceding one-second interval exactly once. Transitions
+      // at its end must not count the same second as both busy and blocked.
+      for (var j = 0; j < N; j++) {
+        var prev = s.st[j];
+        if (prev.unit) s.wipSeconds++;
+        if (j > 0) s.wipSeconds += s.q[j].length;
+        if (prev.unit && !prev.hold) {
+          prev.busy++;
+          if (prev.dur - prev.rem < prev.walkT) s.walkSeconds++;
+        } else if (prev.unit) prev.blocked++;
+        else prev.starved++;
+      }
       s.t++;
-      var i, c, k;
+      var i, k;
       // Customer takes one unit every takt
       s.customerWait++;
       if (s.customerWait >= P.takt && s.orders < P.demand) {
@@ -91,7 +104,7 @@
         var S = s.st[i];
         if (S.andon > 0) S.andon--;
         if (S.unit && !S.hold) {
-          S.rem--; S.busy++;
+          S.rem--;
           if (S.rem <= 0) { S.hold = true; S.unit.stage = i + 1; }
         }
         if (S.unit && S.hold) {
@@ -104,9 +117,9 @@
             } else if (s.cfg.pull) {
               if (s.endBuf.length < P.pullCap) { s.endBuf.push(u); s.goodFirstPass++; moved = true; }
             } else { s.endBuf.push(u); s.goodFirstPass++; moved = true; }
-            if (moved) { s.produced++; s.leadTimes.push(s.t - u.start); if (s.leadTimes.length > 30) s.leadTimes.shift(); }
+            if (moved) { s.produced++; s.leadTotal += s.t - u.start; s.leadTimes.push(s.t - u.start); if (s.leadTimes.length > 30) s.leadTimes.shift(); }
           } else if (s.q[i + 1].length < cap) { s.q[i + 1].push(u); moved = true; }
-          if (moved) { S.unit = null; S.hold = false; } else { S.blocked++; S.state = "blocked"; continue; }
+          if (moved) { S.unit = null; S.hold = false; } else { S.state = "blocked"; continue; }
         }
         if (!S.unit) {
           var nu = null;
@@ -114,7 +127,7 @@
             if (!s.cfg.pull || s.q[1].length < cap) nu = { id: s.nextId++, start: s.t, defect: false, stage: 0 };
           } else if (s.q[i].length) nu = s.q[i].shift();
           if (nu) { S.unit = nu; S.dur = S.rem = cycleTime(i, nu); S.hold = false; }
-          else { S.starved++; S.state = "starved"; continue; }
+          else { S.state = "starved"; continue; }
         }
         S.state = S.andon > 0 ? "andon" : "working";
       }
@@ -125,11 +138,11 @@
     s.metrics = function () {
       var T = Math.max(1, s.t), i, util = [], wip = 0;
       for (i = 0; i < N; i++) { util.push(s.st[i].busy / T); if (s.st[i].unit) wip++; if (i > 0) wip += s.q[i].length; }
-      wip += s.endBuf.length * 0;       // finished units are stock, not work in process
+      // Finished goods and the separate rework loop are not line WIP.
       var lt = 0; if (s.leadTimes.length) { for (i = 0; i < s.leadTimes.length; i++) lt += s.leadTimes[i]; lt /= s.leadTimes.length; }
       var fgTotal = s.fg + s.endBuf.length;
       return {
-        t: s.t, done: s.t >= P.shiftSeconds, util: util, wip: wip, leadTime: lt,
+        t: s.t, done: s.t >= P.shiftSeconds, util: util, wip: wip, leadTime: lt, avgLeadTime: s.produced ? s.leadTotal / s.produced : 0, avgWip: s.wipSeconds / T,
         produced: s.produced, goodFirstPass: s.goodFirstPass, escaped: s.escaped,
         fpy: s.produced ? s.goodFirstPass / s.produced : 1,
         orders: s.orders, filled: s.filled, missed: s.missed,

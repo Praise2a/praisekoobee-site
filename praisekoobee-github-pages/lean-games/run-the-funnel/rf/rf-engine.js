@@ -69,10 +69,11 @@
   RF.feasible = function (p) { return p.g2m >= 1; };
   RF.known = function (p) { return p.hidden && RF.feasible(p) ? p.effort * RF.PLANNED : p.effort; };
   RF.fin = function (cost, benefit) { return { cost: cost, benefit: benefit, roi: cost ? (benefit - cost) / cost : 0, pay: benefit > 0 ? cost / (benefit / 12) : Infinity }; };
-  RF.est = function (p) { var cost = RF.known(p) * RF.CREW + p.mat; if (p.reworked) cost = p.estCost; return RF.fin(p.estCost > cost && !p.reworked ? p.estCost : cost, p.estBenefit); };
+  RF.est = function (p) { var cost = (p.sunk + RF.known(p)) * RF.CREW + p.mat; return RF.fin(Math.max(cost, p.estCost), p.benefit); };
   RF.ratio = function (p) { return p.benefit / RF.known(p); };
 
   RF.newGame = function (limit) {
+    if (limit != null && !(limit === Infinity || Number.isInteger(limit) && limit >= 1)) throw new RangeError("G3 limit must be a positive integer or Infinity");
     var s = { month: 0, phase: "ideas", limit: limit == null ? 4 : limit, p: {}, order: [], hist: [], dec: { admit: {}, ask: {}, close: {}, fail: {} }, log: [], banked: 0, peak: 0, early: 0, slipped: 0 };
     RF.IDEAS.forEach(function (d) {
       var p = { id: d.id, name: d.name, driver: d.driver, arrive: d.arrive, effort: d.effort, real: d.effort, benefit: d.benefit, hidden: d.hidden, why: d.why, finding: d.finding, nocase: d.driver == null, caseBenefit: d.caseBenefit, status: "future", done: 0, g2m: 0, startMonth: null, finishMonth: null, closeMode: null, closeMonth: null, karLeft: 0, early: false, asked: false, weak: !!RF.WEAK[d.id], failType: null, reworked: false, sunk: 0, actCw: 0, verified: false, actCost: null, actBenefit: null };
@@ -98,12 +99,12 @@
   }
   function canPullAny(s) { return RF.of(s, "g2").length > 0 && RF.wip(s) < s.limit; }
   RF.next = next;
-  RF.setLimit = function (s, n) { s.limit = n; if (s.phase === "ideas" || s.phase === "done") return; s.phase = "pull"; next(s); };
-  RF.admit = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0" || p.nocase) return false; p.status = "g1"; p.admitMonth = s.month; s.dec.admit[id] = true; next(s); return true; };
-  RF.park = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0") return false; p.status = "parked"; next(s); return true; };
-  RF.askCase = function (s, id) { var p = s.p[id]; if (!p || p.status !== "g0" || !p.nocase) return false; p.status = "future"; p.arrive = s.month + 1; p.asked = true; p.nocase = false; p.driver = RF.ASKDRV[id] || "delivery"; p.benefit = p.caseBenefit; p.estBenefit = p.caseBenefit; p.mat = Math.round(p.benefit * RF.MATSHARE / 5) * 5; p.estCost = p.effort * RF.CREW + p.mat; s.dec.ask[id] = true; if (p.arrive >= RF.MONTHS) p.status = "parked"; next(s); return true; };
+  RF.setLimit = function (s, n) { if (s.phase === "done" || !(n === Infinity || Number.isInteger(n) && n >= 1)) return false; s.limit = n; if (s.phase !== "ideas") { s.phase = "pull"; next(s); } return true; };
+  RF.admit = function (s, id) { var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g0" || p.nocase) return false; p.status = "g1"; p.admitMonth = s.month; s.dec.admit[id] = true; next(s); return true; };
+  RF.park = function (s, id) { var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g0") return false; p.status = "parked"; next(s); return true; };
+  RF.askCase = function (s, id) { var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g0" || !p.nocase) return false; p.status = "future"; p.arrive = s.month + 1; p.asked = true; p.nocase = false; p.driver = RF.ASKDRV[id] || "delivery"; p.benefit = p.caseBenefit; p.estBenefit = p.caseBenefit; p.mat = Math.round(p.benefit * RF.MATSHARE / 5) * 5; p.estCost = p.effort * RF.CREW + p.mat; s.dec.ask[id] = true; if (p.arrive >= RF.MONTHS) p.status = "parked"; next(s); return true; };
   RF.pull = function (s, id) {
-    var p = s.p[id]; if (!p || p.status !== "g2" || RF.wip(s) >= s.limit) return false;
+    var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g2" || RF.wip(s) >= s.limit) return false;
     p.status = "g3"; p.startMonth = s.month;
     if (p.hidden) { if (RF.feasible(p)) p.real = p.effort * RF.PLANNED; else { p.real = p.effort * RF.SURPRISE; p.early = true; s.early++; } }
     s.peak = Math.max(s.peak, RF.wip(s)); next(s); return true;
@@ -112,20 +113,20 @@
   // Sign off G4 with the activities chosen: k = Knowledge (train the line, write the standard), a = Ability (the line runs it, measured against the baseline), r = Reinforcement (G5: ownership, audits and a live measure for three months)
   RF.ACT = { k: 0.3, a: 0.3 };
   RF.signoff = function (s, id, k, a, r) {
-    var p = s.p[id]; if (!p || p.status !== "g4") return false; k = !!k; a = !!a; r = !!r;
+    var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g4" || p.failType) return false; k = !!k; a = !!a; r = !!r;
     p.k = k; p.a = a; p.r = r; p.floor = 0.4 + 0.2 * (k + a + r); p.once = RF.ACT.k * k + RF.ACT.a * a; p.actCw = p.once + (r ? RF.KAR_COST * RF.KAR_MONTHS : 0); p.closeMonth = s.month; p.closeMode = k && a && r ? "hold" : "now";
     p.status = r ? "g5" : "closed"; p.karLeft = r ? RF.KAR_MONTHS : 0; s.dec.close[id] = { k: k, a: a, r: r }; next(s); return true;
   };
   // A project that fails the G4 check: back to G2 for proper planning, or out of the funnel
   RF.measured = function (p) { return p.failType === "case" ? Math.round(p.benefit * RF.WEAKSHARE) : 0; };
   RF.sendBack = function (s, id) {
-    var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
+    var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g4" || !p.failType) return false;
     if (p.failType === "case") p.benefit = Math.round(p.benefit * RF.WEAKSHARE);
     p.sunk += p.real + p.actCw; p.effort = Math.round(p.effort * RF.REWORK * 10) / 10; p.real = p.effort; p.done = 0; p.hidden = false; p.early = false; p.failType = null; p.reworked = true;
     p.status = "g2"; p.g2m = 0; p.finishMonth = null; p.startMonth = null; s.sent = (s.sent || 0) + 1; s.dec.fail[id] = "back"; next(s); return true;
   };
   RF.removeOut = function (s, id) {
-    var p = s.p[id]; if (!p || p.status !== "g4" || !p.failType) return false;
+    var p = s.p[id]; if (s.phase === "done" || !p || p.status !== "g4" || !p.failType) return false;
     p.status = "out"; p.writeOff = (p.sunk + p.real) * RF.CREW; p.finishMonth = null; p.failType = null; s.out = (s.out || 0) + 1; s.dec.fail[id] = "out"; next(s); return true;
   };
   RF.closeNow = function (s, id) { return RF.signoff(s, id, 0, 0, 0); };
@@ -137,11 +138,17 @@
     var k = Math.max(0, m - p.closeMonth); return p.floor + (1 - p.floor) * RF.DECAY[Math.min(k, RF.DECAY.length - 1)];
   };
   RF.runRate = function (s, m) { var t = 0; s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && !p.failType && p.finishMonth <= m) t += p.benefit * RF.retention(p, m); }); return t; };
+  // A single capacity calculation is shared by the forecast card and execution.
+  RF.capacity = function (s) {
+    var n = RF.wip(s), kar = RF.of(s, "g5").length;
+    var once = s.order.reduce(function (t, id) { return t + (s.p[id].once || 0); }, 0);
+    var pool = Math.max(0, RF.CAP - RF.KAR_COST * kar - once) * eff(n);
+    return { n: n, kar: kar, once: once, pool: pool, per: n ? Math.min(RF.PERPROJ, pool / n) : 0 };
+  };
   RF.run = function (s) {
     if (s.phase !== "run") return null;
-    var m = s.month, g3 = RF.of(s, "g3"), n = g3.length, kar = RF.of(s, "g5").length;
-    var once = 0; s.order.forEach(function (id) { var q = s.p[id]; if (q.once) { once += q.once; q.once = 0; } });
-    var pool = Math.max(0, RF.CAP - RF.KAR_COST * kar - once) * eff(n), per = n ? Math.min(RF.PERPROJ, pool / n) : 0;
+    var m = s.month, g3 = RF.of(s, "g3"), plan = RF.capacity(s), n = plan.n, kar = plan.kar, pool = plan.pool, per = plan.per;
+    s.order.forEach(function (id) { if (s.p[id].once) s.p[id].once = 0; });
     s.peak = Math.max(s.peak, n);
     var gain = 0;
     s.order.forEach(function (id) { var p = s.p[id]; if (p.finishMonth != null && !p.failType && p.finishMonth < m) { var r = RF.retention(p, m); gain += p.benefit / 12 * r; s.slipped += p.benefit / 12 * (1 - r); } });

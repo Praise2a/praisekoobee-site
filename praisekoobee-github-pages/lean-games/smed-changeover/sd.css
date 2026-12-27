@@ -64,3 +64,15 @@
 .sd-more{margin:12px 0;font-size:.8rem;color:#d6cfc3}.sd-more summary{cursor:pointer;color:#c9a961}
 #sd-best{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .lf-right .lf-tabs{flex-wrap:wrap}.lf-right .lf-tab{flex:1 1 auto;padding:9px 8px;font-size:.74rem}
+
+/* Playability: visible progress, task help and touch-friendly controls. */
+#sd-app .sd-quick{font-size:.76rem;color:#d6cfc3;margin:6px 0 8px;line-height:1.4}
+#sd-app .sd-action{padding:10px;border:1px solid #6c634d;background:rgba(201,169,97,.09);margin:8px 0;color:#f4efe6}
+#sd-app #sd-action-name{display:block;font-weight:600;font-size:.82rem}
+#sd-app #sd-action-progress{display:block;color:#cfc7ba;font-size:.73rem;margin:4px 0}
+#sd-app .sd-action-bar{height:5px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}
+#sd-app .sd-action-bar i{display:block;height:100%;background:#c9a961;width:0}
+#sd-app .lf-chip[aria-pressed=true]{border-color:#c9a961;color:#f0d99a;box-shadow:inset 0 -2px #c9a961}
+#sd-app button:focus-visible{outline:2px solid #f0d99a;outline-offset:2px}
+#sd-app button:disabled{opacity:.55;cursor:default}
+@media(max-width:900px){#sd-app .lf-chip,#sd-app .lf-mbtn,#sd-app .sd-sbtn button,#sd-app .lf-btn,#sd-app .sd-prog button{min-height:44px}#sd-app .sd-item{padding:12px 2px}#sd-app .sd-item input{width:22px;height:22px}}

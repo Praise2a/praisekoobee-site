@@ -5,8 +5,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
-import { freeFrame, watchPanels } from "../../lg-free.js";
-import { buildFactory, applyPlan, STPOS, PATH, mat, Mb, tex } from "./py-factory.js";
+import { freeFrame, watchPanels } from "../../lg-free.js?v=leanqa1";
+import { buildFactory, applyPlan, STPOS, PATH, mat, Mb, tex } from "./py-factory.js?v=leanqa1";
 
 const PYV = (window.PYV = {});
 const ZOFF = 300;                       // the "after" factory sits beside the "before" one, for the side-by-side view
@@ -24,14 +24,15 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.lite, powerPreference: "high-performance" }); } catch (e) { return null; }
   const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const coarse = matchMedia("(pointer:coarse)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite || coarse ? 1 : 1.35); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = !opts.lite; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x14181c, 1);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfdbe6); scene.fog = new THREE.Fog(0xcfdbe6, 260, 560);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.7;
   scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x8a8478, 0.95));
-  const sun = new THREE.DirectionalLight(0xfff4e2, 2.8); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
+  const sun = new THREE.DirectionalLight(0xfff4e2, 2.8); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(coarse ? 1024 : 1536, coarse ? 1024 : 1536);
   const sc = sun.shadow.camera; sc.left = -55; sc.right = 55; sc.top = 34; sc.bottom = -34; sc.near = 5; sc.far = 150; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
   const surround = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: 0xb4bcc2, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; surround.position.z = 150; scene.add(surround);
 
@@ -254,9 +255,9 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   /* ---------- the public handle ---------- */
   let tr = 0, playing = false, speed = 2, lastFrame = performance.now(), clockT = performance.now(), frames = 0, acc = 0;
   api.scene = scene; api.camera = camA; api.controls = controls; api.hero = hero;
-  api.setView = (n, instant) => { go(n, instant); };
+  api.setView = (n, instant) => { go(n, instant); if (api.onView) api.onView(view); };
   api.view = () => view;
-  api.resetView = () => go("all");
+  api.resetView = () => api.setView("all");
   api.setSplit = (on) => {
     split = !!on; inst[1].root.visible = split; inst[1].labels.forEach((l) => { l.el.style.display = split ? "" : "none"; });
     sun.castShadow = !opts.lite && !split; resize();
@@ -275,7 +276,8 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   api.setReplay = (resA, resB) => { setReplay(inst[0], resA); setReplay(inst[1], resB); tr = 0; playing = false; api.tr = 0; };
   api.setHidden = (on) => { showHidden = !!on; };
   api.setPads = (on, sts) => { api.padsOn = !!on; inst.forEach((I) => { Object.values(I.F.st).forEach((S) => { const sh = on && (!sts || sts.indexOf(S.n) >= 0); S.ring.visible = sh; S.plus.visible = sh; }); }); };
-  api.setSelected = (n) => { api.selStation = n; };
+  api.setSelected = (n) => { api.selStation = n; inst.forEach(I=>I.labels.forEach(l=>l.el.classList.toggle("py-plate-selected",l.st===n))); };
+  api.setFocusStations = (sts) => { inst.forEach(I => I.labels.forEach(l=>l.el.classList.toggle("py-plate-focus",sts.includes(l.st)))); };
   api.play = (on) => { playing = on == null ? !playing : !!on; return playing; };
   api.isPlaying = () => playing;
   api.setSpeed = (s) => { speed = s; inst.forEach((I) => { I.floor.ts = 1; }); };
@@ -294,7 +296,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   api.setLabelsVisible = (on) => { labelRoot.style.display = on ? "" : "none"; };
   api.frame = function (dtOverride, draw) {
     const now = performance.now(), dt = dtOverride != null ? dtOverride : Math.min(0.1, (now - clockT) / 1000); clockT = now;
-    if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; api.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
+    if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; api.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > (coarse ? 27 : 52) && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.0); const k = ease(tween.t); camA.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
     // camera B mirrors camera A, shifted to the other factory
@@ -310,7 +312,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
         const f = S.flash; if (f > 0) S.flash = Math.max(0, f - dt * 1.3);
         const on = S.flash > 0 ? S.flashCol : 2;
         S.lamps[0].material.emissiveIntensity = on === 0 ? 0.4 + S.flash * 3 : 0.1; S.lamps[1].material.emissiveIntensity = on === 1 ? 0.4 + S.flash * 3 : 0.1; S.lamps[2].material.emissiveIntensity = on === 2 ? (S.flash > 0 ? 0.9 + S.flash * 2 : 0.9) : 0.1;
-        if (S.ring.visible) { const sel = api.selStation === S.n; S.ring.material.opacity = 0.55 + Math.sin(now / 280) * 0.3; S.plus.material.opacity = sel ? 0.4 : 0.22; }
+        if (S.ring.visible) { const sel = api.selStation === S.n; S.ring.material.opacity = reduced ? 0.75 : 0.55 + Math.sin(now / 280) * 0.3; S.plus.material.opacity = sel ? 0.4 : 0.22; }
       });
       I.rings.forEach((r) => { if (r.life > 0) { r.life -= dt * 1.1; const k = 1 - r.life; r.m.scale.setScalar((1 + k * 3.2) * r.big); r.m.material.opacity = Math.max(0, r.life) * 0.85; if (r.life <= 0) r.m.visible = false; } });
       I.floats.forEach((f) => { f.life -= dt; }); I.floats = I.floats.filter((f) => { if (f.life <= 0) { f.el.remove(); return false; } return true; });
