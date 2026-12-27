@@ -38,3 +38,4 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 .statistical #result.chart-training-output{display:none}#chartTestOutput:empty{display:none}.chart-test-output{padding:0;margin:10px 0;border:0;border-radius:0}.chart-test-output h3{font-size:15px;border:0;color:#18344b;margin:0 0 3px}.chart-test-output p{font-size:13px;margin:4px 0}
 #plot svg.control-chart .chart-bg:hover{fill:white}#plot svg.control-chart .plot-frame:hover{fill:none}#plot svg.control-chart .signal-marker:hover{fill:#c8232b}#plot svg.control-chart circle:hover{fill:#0054a6}
 .control-rules{margin:10px 0;border-top:1px solid #d1dee8;padding-top:8px}.control-rules label{font-weight:400;margin:5px 0}.control-rules input{margin:0 5px 0 0;vertical-align:middle}
+.chart-limit-note{font-size:13px;color:#445a6b;margin:8px 0 12px}#pLimitSettings{border-top:1px solid #cbdce8;margin-top:10px;padding-top:3px}

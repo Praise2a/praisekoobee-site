@@ -1,19 +1,19 @@
-import {readMWX} from './mwx.js?v=attribute15'
-import {attribute,attributeExample,attributePlot,attributeReport} from './attribute.js?v=attribute15'
+import {readMWX} from './mwx.js?v=pchart16'
+import {attribute,attributeExample,attributePlot,attributeReport} from './attribute.js?v=pchart16'
 const attributeStudy=i=>i>=30&&i<=33,chartStudy=i=>i>=27&&i<=33
-import {spc,spcExample,spcPlot,spcReport,controlTestOutput} from './spc.js?v=attribute15'
+import {spc,spcExample,spcPlot,spcReport,controlTestOutput} from './spc.js?v=pchart16'
 const spcStudy=i=>i>=27&&i<=29, planningStudy=i=>i>=18&&i<=26
-import {designs,design,designReport} from './design.js?v=attribute15'
-import {plan,planReport,planPlot} from './power.js?v=attribute15'
-import {spreadPlot} from './report.js?v=attribute15'
+import {designs,design,designReport} from './design.js?v=pchart16'
+import {plan,planReport,planPlot} from './power.js?v=pchart16'
+import {spreadPlot} from './report.js?v=pchart16'
 const countStudy=i=>i===13||i===14
-import {rates,rateReport,ratePlot} from './rates.js?v=attribute15'
-import {procedure as guide} from './procedures.js?v=attribute15'
-import {report} from './report.js?v=attribute15'
-import {foundation} from './notation.js?v=attribute15'
-import {studies} from './studies.js?v=attribute15'
-import {analyze,lessons,fmt} from './methods.js?v=attribute15'
-import {esc,plot} from './plot.js?v=attribute15'
+import {rates,rateReport,ratePlot} from './rates.js?v=pchart16'
+import {procedure as guide} from './procedures.js?v=pchart16'
+import {report} from './report.js?v=pchart16'
+import {foundation} from './notation.js?v=pchart16'
+import {studies} from './studies.js?v=pchart16'
+import {analyze,lessons,fmt} from './methods.js?v=pchart16'
+import {esc,plot} from './plot.js?v=pchart16'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,activeExample,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -92,7 +92,8 @@ function setupSPC(reset){
 $('spcSettings').onchange=()=>{setupSPC(false);if(guided())run();else invalidate()}
 $('spcSettings').oninput=()=>invalidate()
 function setupAttribute(reset){
- if(reset){$('attributeSource').value=attributeStudy(activeExample)?'column':columns.length===1?'fixed':'column';$('attributeSize').value=k===32?50:k===33?50:200;$('attributeHistory').value='';document.querySelectorAll('.attribute-rule').forEach(e=>e.checked=e.value==='1')}
+ if(reset){$('attributeSource').value=attributeStudy(activeExample)?'column':columns.length===1?'fixed':'column';$('attributeSize').value=k===32?50:k===33?50:200;$('attributeHistory').value='';$('pLimitBasis').value='actual';$('pLimitSize').value='200';document.querySelectorAll('.attribute-rule').forEach(e=>e.checked=e.value==='1')}
+ $('pLimitSettings').hidden=k!==30;$('pLimitSize').parentElement.hidden=$('pLimitBasis').value!=='assumed'
  $('attributeSize').parentElement.hidden=$('attributeSource').value!=='fixed'
  $('by').hidden=$('attributeSource').value!=='column'
  $('xlabel').textContent=k<32?'Inspected units (denominator)':'Inspection exposure (denominator)'
@@ -327,7 +328,7 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=attributeStudy(k)?attribute(k,rows,y,x,{source:$('attributeSource').value,size:$('attributeSize').value,history:$('attributeHistory').value,tests:[...document.querySelectorAll('.attribute-rule:checked')].map(e=>+e.value)}):spcStudy(k)?spc(k,rows,y,x,{group:$('subgroupSource').value,size:$('subgroupSize').value,hMean:$('hMean').value,hSigma:$('hSigma').value,tests:[...document.querySelectorAll('.spc-rule:checked')].map(e=>+e.value)}):planningStudy(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=attributeStudy(k)?attribute(k,rows,y,x,{source:$('attributeSource').value,size:$('attributeSize').value,history:$('attributeHistory').value,limitSize:k===30&&$('pLimitBasis').value==='assumed'?$('pLimitSize').value:null,tests:[...document.querySelectorAll('.attribute-rule:checked')].map(e=>+e.value)}):spcStudy(k)?spc(k,rows,y,x,{group:$('subgroupSource').value,size:$('subgroupSize').value,hMean:$('hMean').value,hSigma:$('hSigma').value,tests:[...document.querySelectorAll('.spc-rule:checked')].map(e=>+e.value)}):planningStudy(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=attributeStudy(k)?lessons[k][0]+' Chart of '+columns[y]:spcStudy(k)?lessons[k][0]+' Chart of '+columns[y]:planningStudy(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
   $('counts').textContent=attributeStudy(k)?model.points.length+' subgroups · '+fmt(model.exposure)+' inspection exposure · '+(model.historical?'Historical':'Estimated')+' baseline':spcStudy(k)?model.all.n+' measurements · '+model.upper.length+' chart points · '+(model.historicSigma?'Historical σ':'Estimated within-process σ'):k===26?model.spread:planningStudy(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
   $('result').innerHTML=(attributeStudy(k)?attributeReport(model):spcStudy(k)?spcReport(model):k>=22?designReport(model):planningStudy(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
@@ -403,7 +404,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=attribute15')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=pchart16')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}

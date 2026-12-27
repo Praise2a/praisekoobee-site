@@ -27,7 +27,8 @@ export function controlRules(points,selected=[1],nRules=8){
   const p=points[i];p.tests=[]
   const win=n=>i+1>=n?points.slice(i+1-n,i+1):[]
   const z=q=>q.se>0?(q.v-q.cl)/q.se:0
-  if(tests.has(1)&&(p.v>p.ucl+1e-12||p.v<p.lcl-1e-12))p.tests.push(1)
+  const epsilon=Number.EPSILON*8*Math.max(Math.abs(p.v),Math.abs(p.ucl),Math.abs(p.lcl),Number.MIN_VALUE)
+  if(tests.has(1)&&(p.v>p.ucl+epsilon||p.v<p.lcl-epsilon))p.tests.push(1)
   let w=win(9);if(tests.has(2)&&w.length&&(w.every(q=>q.v>q.cl)||w.every(q=>q.v<q.cl)))p.tests.push(2)
   w=win(6);if(tests.has(3)&&w.length&&(w.every((q,j)=>!j||q.v>w[j-1].v)||w.every((q,j)=>!j||q.v<w[j-1].v)))p.tests.push(3)
   w=win(14);if(tests.has(4)&&w.length&&w.every((q,j)=>!j||(q.v!==w[j-1].v&&(j===1||(q.v-w[j-1].v)*(w[j-1].v-w[j-2].v)<0))))p.tests.push(4)
@@ -92,16 +93,16 @@ export function spcReport(m){
 // Original SVG rendering, using the statistical conventions of the documented Minitab examples.
 const chartText=(x,y,s,extra='')=>'<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(s)+'</text>'
 const chartSVG=(title,w,h,body)=>'<svg class="control-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'" style="background:#fff;font:14px Arial,sans-serif;color:#202020"><rect class="chart-bg" width="100%" height="100%" fill="#fff"/>'+chartText(w/2,24,title,'text-anchor="middle" font-size="20" font-weight="normal" fill="#202020"')+body+'</svg>'
-function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value',center='CL',nonnegative=false,maximum=Infinity,total=points.length,firstIndex=0,color='#0054a6',precision=null,trimCenter=false}={}){
+function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value',center='CL',nonnegative=false,maximum=Infinity,total=points.length,firstIndex=0,color='#0054a6',precision=null,trimCenter=false,tickDecimals=null}={}){
  const left=83,right=w-120,top=10,bottom=h-39
  const vals=points.flatMap(p=>[p.v,p.lcl,p.ucl]),min=Math.min(...vals),max=Math.max(...vals)
  const pad=(max-min||Math.max(1,Math.abs(max)))*.065
  const lo=nonnegative?Math.max(0,min-pad):min-pad,hi=Math.min(maximum,max+pad)
  const interval=(right-left)/Math.max(total,1),xp=i=>left+interval*(i+.5),yp=v=>top+(hi-v)/(hi-lo)*(bottom-top)
  const span=hi-lo,rough=span/4,exp=10**Math.floor(Math.log10(rough)),step=[1,2,2.5,5,10].map(v=>v*exp).find(v=>v>=rough*.82)||10*exp
- const tickFmt=v=>Number(v.toPrecision(6)).toString()
+ const tickFmt=v=>tickDecimals!==null?(step<1e-8&&v!==0?v.toExponential(2):v.toFixed(Math.min(12,Math.max(tickDecimals,-Math.floor(Math.log10(step))+1)))):Number(v.toPrecision(6)).toString()
  let svg='<g class="control-panel" transform="translate(0 '+offset+')"><rect class="plot-frame" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="none" stroke="#8a8a8a" stroke-width="1"/>'
- for(let t=Math.ceil((lo-1e-12)/step)*step;t<=hi+step*1e-8;t+=step){
+ for(let t=Math.ceil(lo/step-1e-9)*step;t<=hi+step*1e-8;t+=step){
   const y=yp(t);svg+='<line x1="'+(left-5)+'" x2="'+left+'" y1="'+y+'" y2="'+y+'" stroke="#666"/>'+chartText(left-9,y+4,tickFmt(t),'text-anchor="end" font-size="12" fill="#333"')
  }
  const keys=['ucl','cl','lcl'],rightLabels=[]
@@ -111,7 +112,7 @@ function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value'
   // The line spans the complete shared time axis, while MR has no first observation.
   if(firstIndex&&points.every(p=>p[key]===points[0][key]))d='M '+left+' '+yp(points[0][key])+' H '+right
   svg+='<path d="'+d+'" fill="none" stroke="'+(key==='cl'?'#14802e':'#c8232b')+'" stroke-width="1.25"/>'
-  const value=points.at(-1)[key],display=precision===null?fmt(value):value===0?'0':trimCenter&&key==='cl'?String(Number(value.toFixed(precision))):value.toFixed(precision)
+  const value=points.at(-1)[key],display=precision===null?fmt(value):value===0?'0':Math.abs(value)<.5*10**(-precision)?value.toExponential(3):trimCenter&&key==='cl'?String(Number(value.toFixed(precision))):value.toFixed(precision)
   rightLabels.push({y,text:(key==='cl'?center:key.toUpperCase())+'='+display,color:key==='cl'?'#176529':'#333'})
  }
  // Keep coincident or close labels readable without altering the plotted limits.
@@ -120,7 +121,7 @@ function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value'
  const coords=points.map((p,i)=>xp(i+firstIndex)+','+yp(p.v)).join(' ')
  svg+='<polyline points="'+coords+'" fill="none" stroke="'+esc(color)+'" stroke-width="1.25"/>'
  points.forEach((p,i)=>{
-  const x=xp(i+firstIndex),y=yp(p.v),flag=p.tests.length>0,tip='<title>'+esc('Sample '+(i+firstIndex+1)+' · ID '+p.id+' · Value '+fmt(p.v)+' · LCL '+fmt(p.lcl)+' · CL '+fmt(p.cl)+' · UCL '+fmt(p.ucl)+(flag?' · Tests '+p.tests.join(', '):''))+'</title>'
+  const x=xp(i+firstIndex),y=yp(p.v),flag=p.tests.length>0,tip='<title>'+esc('Sample '+(i+firstIndex+1)+' · ID '+p.id+(p.d!==undefined?' · Count '+p.d+' · Inspected '+fmt(p.n)+(p.limitN!==p.n?' · Assumed limit size '+fmt(p.limitN):''):'')+' · Value '+fmt(p.v)+' · LCL '+fmt(p.lcl)+' · CL '+fmt(p.cl)+' · UCL '+fmt(p.ucl)+(flag?' · Tests '+p.tests.join(', '):''))+'</title>'
   if(flag){svg+='<rect class="signal-marker" x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#c8232b">'+tip+'</rect>'+chartText(x,y-9,p.tests[0],'text-anchor="middle" fill="#b91c1c" font-size="11"')}
   else svg+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+esc(color)+'">'+tip+'</circle>'
  })
@@ -139,9 +140,10 @@ export function spcPlot(m,title,color,variable='Wall thickness (mm)',panel='both
  if(panel==='lower')return chartSVG(headline+' — '+names[2],w,h+42,lower(35))
  return chartSVG(headline,w,h*2+50+(m.variable?19:0),upper(35)+lower(35+h+7)+(m.variable?chartText(14,h*2+59,'Tests are performed with unequal subgroup sizes.','font-size="12" font-style="italic" fill="#555"'):'') )
 }
-export function controlPlot(points,name,subtitle,title,color,nonnegative=false,xLabel='Sample',maximum=Infinity,center='CL',precision=4,variable=false){
+export function controlPlot(points,name,subtitle,title,color,nonnegative=false,xLabel='Sample',maximum=Infinity,center='CL',precision=4,variable=false,options={}){
  const w=880,h=385,headline=title||name
- return chartSVG(headline,w,h+(variable?16:0),controlPanel(points,{w,h:h-53,offset:36,axis:xLabel,ylabel:subtitle,center,nonnegative,maximum,color,precision})+(variable?chartText(14,h+3,'Tests are performed with unequal sample sizes.','font-size="12" font-style="italic" fill="#555"'):''))
+ const footer=options.annotation||(variable?'Tests are performed with unequal sample sizes.':'')
+ return chartSVG(headline,w,h+(footer?16:0),controlPanel(points,{w,h:h-53,offset:36,axis:xLabel,ylabel:subtitle,center,nonnegative,maximum,color,precision,tickDecimals:options.tickDecimals??null})+(footer?chartText(14,h+3,footer,'font-size="12" font-style="italic" fill="#555"'):''))
 }
 
 export function controlTestOutput(series){
