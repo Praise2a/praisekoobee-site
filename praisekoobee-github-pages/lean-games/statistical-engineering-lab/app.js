@@ -1,7 +1,9 @@
-import {foundation,heading} from './notation.js?v=means6'
-import {studies} from './studies.js?v=means6'
-import {analyze,lessons,fmt} from './methods.js?v=means6'
-import {esc,plot} from './plot.js?v=means6'
+import {procedure as guide} from './procedures.js?v=audit7'
+import {report} from './report.js?v=audit7'
+import {foundation} from './notation.js?v=audit7'
+import {studies} from './studies.js?v=audit7'
+import {analyze,lessons,fmt} from './methods.js?v=audit7'
+import {esc,plot} from './plot.js?v=audit7'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -85,7 +87,7 @@ function showStep(i){
   [a.title,'Problem statement',a.problem,'Business impact',a.impact,'Study objective',a.aim],
   ['Method selection',name,a.why,'Mathematical foundation',foundation(k),'Conditions and limits',concept],
   ['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
-  [name+' in Minitab',path,procedure,'Example worksheet',k===10?'Compare Shift A minus B using Wall_mm.':k===11?'Subtract Wall_mm from Strip_mm on each row.':k===12?'Use the separate Reference_mm series with known σ = 0.020 mm.':'Choose Wall_mm as the response (Y).'+([5,7].includes(k)?' Use Strip_mm as X.':[0,3,4].includes(k)?' Use Shift as the factor (X).':k===6?' Set the target to 5.00 mm.':'')+' Verify options against your software version.'],
+  [name+' in Minitab'],
   ['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
   ['Read the figure','Graph guide',concept],
   ['Interpret the evidence','Reading the results',a.read],
@@ -93,7 +95,7 @@ function showStep(i){
   ['Check your reasoning','Practice','Answer the question below and explain what additional data would change your decision.']
  ]
  const [title,...parts]=sections[i]
- const detail=parts.map((v,j)=>i===2&&j===3?'</p>'+v:j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
+ const detail=i===4?guide(k):parts.map((v,j)=>i===2&&j===3?'</p>'+v:j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
  const hint=!guided()&&![1,5,9].includes(i)
  const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
  $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
@@ -160,6 +162,8 @@ function method(unlocked=false){
  if(challenge()&&unlocked!==true){startCase();return}
  k=Number($('method').value)
  $('custom').value=''
+ $('alternate').checked=false
+ $('intervalSwitch').hidden=![6,10,11,12].includes(k)
  $('by').hidden=![0,3,4,5,7,10,11].includes(k)
  $('levels').hidden=k!==10
  $('known').hidden=k!==12
@@ -196,7 +200,18 @@ function method(unlocked=false){
 function draw(){
  if(!model)return
  const y=columns[$('response').value],x=columns[$('factor').value]
- $('plot').innerHTML=plot(model,$('custom').value||([1,6].includes(k)?'Histogram':k===0?'Individual value plot':lessons[k][0])+' of '+y+(k===11?' − '+x:k===10?' · '+$('first').value+' − '+$('second').value:''),y,x,$('color').value)
+ const tukey=k===0&&!!model.tables[3]
+ $('intervalSwitch').hidden=!tukey&&!model.comparison
+ $('switchLabel').textContent=tukey?'Show Tukey simultaneous intervals':'Show supplementary confidence interval plot'
+ const useCI=$('alternate').checked&&(tukey||!!model.comparison)
+ const variable=k===11?y+' − '+x:y
+ const graphTitle=['Interval Plot of '+y+' vs '+x,'Histogram of '+y,'Histogram of '+y,'Boxplot of '+y,'Individual Value Plot of '+y,'Scatterplot of '+y+' vs '+x,'Histogram of '+y,'Fitted Line Plot','Summary Report for '+y,'Probability Plot of '+y,'Individual Value Plot of '+y,'Histogram of Differences','Histogram of '+y][k]
+ const graph={...model,showInterval:useCI}
+ if(k===10){
+  graph.groups=model.samples
+  graph.data=model.points
+ }
+ $('plot').innerHTML=plot(graph,$('custom').value||(useCI?(tukey?'Tukey Simultaneous '+model.confidence+'% CIs':'Interval Plot of '+variable):graphTitle),variable,x,$('color').value)
 }
 function run(){
  invalidate('')
@@ -205,7 +220,7 @@ function run(){
   model=analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
   $('counts').textContent=model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+(k===10?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
-  $('result').innerHTML=model.tables.map(([title,h,body])=>'<h3>'+title+'</h3><div class="scroll"><table><tr>'+h.map(c=>'<th>'+heading(c)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?fmt(v):esc(v))+'</td>').join('')+'</tr>').join('')+'</table></div>').join('')+(model.note?'<p class="note">'+model.note+'</p>':'')
+  $('result').innerHTML=report(model,columns[y],columns[x],rows.length-model.all.n)+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
   $('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){
    const debrief=document.createElement('div')
@@ -223,6 +238,7 @@ for(const id of ['teach','stats'])$(id).onclick=()=>{
  document.body.classList.toggle('statistical',id==='stats')
  for(const b of ['teach','stats'])$(b).setAttribute('aria-pressed',b===id)
 }
+$('alternate').onchange=draw
 $('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden}
 $('plot').ondblclick=$('edit').onclick
 $('custom').oninput=$('color').oninput=draw
@@ -269,7 +285,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=means6')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=audit7')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}

@@ -1,0 +1,313 @@
+const sources=[
+ [
+  [
+   "Example",
+   "statistical-modeling/anova/how-to/one-way-anova/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Options",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Comparisons",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-group-comparisons/"
+  ],
+  [
+   "Graphs",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Results",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/select-the-results-to-display/"
+  ],
+  [
+   "Storage",
+   "statistical-modeling/anova/how-to/one-way-anova/perform-the-analysis/store-statistics/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/display-descriptive-statistics/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Statistics",
+   "statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/select-the-statistics-to-display/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/display-descriptive-statistics/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Store statistics",
+   "statistics/basic-statistics/how-to/store-descriptive-statistics/perform-the-analysis/enter-your-data/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "graphs/histogram/before-you-start/example-of-a-simple-histogram/"
+  ],
+  [
+   "Graph types",
+   "graphs/histogram/create-the-graph/select-a-histogram/"
+  ],
+  [
+   "Data entry",
+   "graphs/histogram/create-the-graph/simple-histogram/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "graphs/boxplot/before-you-start/example/"
+  ],
+  [
+   "Graph types",
+   "graphs/boxplot/create-the-graph/select-a-boxplot/"
+  ],
+  [
+   "Data entry",
+   "graphs/boxplot/create-the-graph/boxplot-of-one-y-variable-with-groups/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "graphs/individual-value-plot/before-you-start/example-of-an-individual-value-plot-of-one-y-variable-with-groups/"
+  ],
+  [
+   "Graph types",
+   "graphs/individual-value-plot/create-the-graph/select-an-individual-value-plot/"
+  ],
+  [
+   "Data entry",
+   "graphs/individual-value-plot/create-the-graph/individual-value-plot-of-one-y-variable-with-groups/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "graphs/scatterplot/before-you-start/example-of-a-simple-scatterplot/"
+  ],
+  [
+   "Graph types",
+   "graphs/scatterplot/create-the-graph/select-a-scatterplot/"
+  ],
+  [
+   "Data entry",
+   "graphs/scatterplot/create-the-graph/simple-scatterplot/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/1-sample-t/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/1-sample-t/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Options",
+   "statistics/basic-statistics/how-to/1-sample-t/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/1-sample-t/perform-the-analysis/select-the-graphs-to-display/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistical-modeling/regression/how-to/fitted-line-plot/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistical-modeling/regression/how-to/fitted-line-plot/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Graphs",
+   "statistical-modeling/regression/how-to/fitted-line-plot/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Options",
+   "statistical-modeling/regression/how-to/fitted-line-plot/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Storage",
+   "statistical-modeling/regression/how-to/fitted-line-plot/perform-the-analysis/store-statistics/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/graphical-summary/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/graphical-summary/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Confidence level",
+   "statistics/basic-statistics/how-to/graphical-summary/perform-the-analysis/select-the-confidence-level/"
+  ],
+  [
+   "Methods and formulas",
+   "statistics/basic-statistics/how-to/graphical-summary/methods-and-formulas/methods-and-formulas/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/normality-test/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/normality-test/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Percentile lines",
+   "statistics/basic-statistics/how-to/normality-test/perform-the-analysis/specify-the-percentile-lines/"
+  ],
+  [
+   "Test selection",
+   "statistics/basic-statistics/how-to/normality-test/perform-the-analysis/select-a-test/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/2-sample-t/before-you-start/example/"
+  ],
+  [
+   "Subset worksheet",
+   "manipulate-data-in-worksheets-columns-and-rows/how-to/subset-a-worksheet/subset-the-worksheet/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/2-sample-t/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Options",
+   "statistics/basic-statistics/how-to/2-sample-t/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/2-sample-t/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Methods and version note",
+   "statistics/basic-statistics/how-to/2-sample-t/methods-and-formulas/methods-and-formulas/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/paired-t/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/paired-t/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Options",
+   "statistics/basic-statistics/how-to/paired-t/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/paired-t/perform-the-analysis/select-the-graphs-to-display/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/1-sample-z/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/1-sample-z/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Options",
+   "statistics/basic-statistics/how-to/1-sample-z/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/1-sample-z/perform-the-analysis/select-the-graphs-to-display/"
+  ]
+ ]
+]
+const basic='Stat → Basic Statistics → '
+const storage='The linked workflow documents display output. Save the project to retain results. For numeric worksheet columns use a separate storage command where available.'
+const grouped='Use one Y column with categorical grouping. Use Simple to omit grouping or Multiple Y’s when responses occupy separate columns.'
+const residuals='For residual checks, Four in one combines a normal probability plot, histogram, residuals versus fits and residuals versus order. Use actual collection order for the last plot.'
+const options='Under Options, set Confidence level to 95 and select the two-sided alternative (≠). Use a directional alternative only for a prespecified one-sided question.'
+const single=z=>[
+ basic+(z?'1-Sample Z':'1-Sample t'),
+ ['Select One or more samples, each in a column. Enter '+(z?'Reference_mm. Set Known standard deviation to 0.020 mm, supplied by the calibration case.':'Wall_mm. The test estimates the standard deviation from the data.'),'Select Perform hypothesis test. Set Hypothesized mean to 5.00. Leave the test unchecked for interval estimation alone.',options,'Under Graphs, select Histogram to inspect shape or Individual value plot to see every observation. Boxplot highlights spread and unusual values.'],
+ 'Summarized data is available when only counts and summary measures are known. Observation-level plots require raw readings.',
+ 'Look for Descriptive Statistics, a confidence interval for μ and a Test section with the hypotheses, '+(z?'Z-Value and P-Value. The standard error uses the known σ.':'T-Value, DF and P-Value. The degrees of freedom equal the usable count minus one.'),
+ storage]
+const groupGraph=(box)=>[
+ 'Graph → '+(box?'Boxplot':'Individual Value Plot')+' → One Y → With Groups',
+ ['Select the grouped layout for one Y variable.','Enter Wall_mm in Graph variables.','Enter Shift in Categorical variables for grouping (1–4, outermost first). Keep just this one grouping column.'],
+ grouped+' Each response normally receives its own graph. Grouping fields define nested categories in the order entered.',
+ box?'Compare median lines, boxes, whiskers and outliers. With five tubes per shift, inspect individual values as well.':'Look for one stack of observations per shift. Inspect the spacing and overlap. The lab spreads tied points horizontally.',
+ 'This graph uses the original worksheet columns. Save the project or export the graph for your report.']
+const docs=[
+ ['Stat → ANOVA → One-Way',
+ ['Choose Response data are in one column for all factor levels. Enter Wall_mm in Response (Y) and Shift in Factor (X).','In Options, select Assume equal variances, two-sided intervals and 95% confidence. Clearing the variance assumption requests Welch’s analysis.','Open Comparisons. Select Tukey for all pairs with a 5% family error rate. Select Interval plot for differences of means and Grouping information. Tests adds the individual comparison test results.','In Graphs, select Interval plot. Individual value plot shows the raw tubes and Boxplot of data summarizes spread. '+residuals,'Under Results choose Simple tables for the standard report or Expanded tables for more detail. Include method, factor information, analysis of variance, model summary and means.'],
+ 'Use separate response columns only for unstacked groups. That layout limits residual order and variable plots. Comparisons include Dunnett for a control, Hsu MCB for the best group and Fisher for individual errors. Use Games–Howell with unequal variances. The documented comparison error rate defaults to 5%.',
+ 'Check the pooled standard deviation, interval plot and Tukey groups. Means without a common letter differ significantly. The lab computes pooled comparisons for up to eight groups.',
+ 'Storage → Fits and Residuals writes FITS and RESI columns with numbered suffixes.'],
+ [basic+'Display Descriptive Statistics',
+ ['Enter Wall_mm in Variables. Leave By variables empty for the pooled lab summary or enter Shift for separate rows.','Open Statistics. Select N nonmissing, N missing, Mean, SE of mean, Standard deviation, Minimum, First quartile, Median, Third quartile and Maximum.','Under Graphs select Histogram of data for the lab view. The normal curve option overlays a fit. Individual value plot and Boxplot help identify extreme tubes.'],
+ 'Additional choices include variance, coefficient of variation, range, interquartile range, mode, trimmed mean, skewness, kurtosis, totals, cumulative counts and percentages, sums, sums of squares and mean squared successive differences. Change future defaults under File → Options → Individual Commands → Display Descriptive Statistics.',
+ 'Statistics reports one row per variable or group. N* counts missing values. SE Mean measures precision, while StDev measures observed spread.',
+ 'Use Stat → Basic Statistics → Store Descriptive Statistics to write summaries into the worksheet.'],
+ ['Graph → Histogram → Simple',['Choose Simple for a single distribution.','Enter Wall_mm in Graph variables. Leave grouping empty.'],
+ 'Additional variables produce separate graphs by default. With Fit adds a distribution curve. With Groups compares categories. With Fit and Groups combines both.',
+ 'Inspect frequency versus wall thickness. Check bin edges before comparing heights. The lab uses Sturges bins, so automatic breaks can differ.',
+ 'The graph uses raw measurements. Keep the project or export the figure.'],
+ groupGraph(true),groupGraph(false),
+ ['Graph → Scatterplot → Simple',['Choose Simple. Enter Wall_mm under Y variables.','On the corresponding row, enter Strip_mm under X variables. Each row of data must represent one tube.'],
+ 'With Groups distinguishes crews. With Regression adds a fit. With Regression and Groups compares fits. Connect options join ordered points, with or without groups.',
+ 'Read the direction and curvature of the cloud. Simple produces a graph. Correlation and slope are extra lab calculations.',
+ 'Keep the source columns and save the graph. Use Fitted Line Plot to store model results.'],
+ single(false),
+ ['Stat → Regression → Fitted Line Plot',
+ ['Enter Wall_mm in Response (Y) and Strip_mm in Predictor (X).','Select Linear for this exercise. Quadratic and Cubic add curvature. The linked official example illustrates a quadratic fit.','In Options, keep both variables on the original scale. Use Display confidence interval for the mean and Display prediction interval for a new observation when needed. Set the confidence level and title.','Under Graphs, choose regular, standardized or deleted residuals. '+residuals],
+ 'Log10 transformations can apply to X, Y or both. Review scale and residual assumptions before interpreting a transformed fit.',
+ 'Check the regression equation, S, R-sq, R-sq(adj) and the regression ANOVA. The lab fits a straight line on the original scale.',
+ 'Storage offers residuals, standardized residuals, deleted t residuals, fits and coefficients. Original-unit residuals and fits are available for transformed models.'],
+ [basic+'Graphical Summary',['Enter Wall_mm under Variables. Leave By variables blank for the combined report.','Set Confidence level to 95. Repeat with Shift as a By variable to examine the effect of mixing crews.'],
+ 'Higher confidence widens the intervals. Inspect the histogram and boxplot before accepting normal-model estimates.',
+ 'Read the Anderson–Darling results, moments, five-number summary and confidence intervals. Minitab uses nonlinear interpolation for median limits. The lab labels its alternative order-statistic interval separately.',
+ storage],
+ [basic+'Normality Test',['Set Variable to Wall_mm.','Choose Anderson-Darling to match this exercise.','For Percentile lines, choose None for the basic plot. At Y values accepts percentages and At data values accepts measurement values.'],
+ 'Ryan-Joiner assesses normality through correlation. Kolmogorov-Smirnov checks the largest cumulative discrepancy. Anderson–Darling gives greater emphasis to the tails.',
+ 'Inspect the normal probability plot and read Mean, StDev, N, AD and P-Value. The lab uses an approximate p-value and its own plotting positions. The lab confidence selector changes the decision threshold only.',
+ storage],
+ [basic+'2-Sample t',['First choose Data → Subset Worksheet. Use rows that match a condition, include matching rows and restrict Shift to A and B. Run the test in the resulting worksheet.','Choose Both samples are in one column. Set Samples to Wall_mm and Sample IDs to Shift. Confirm the first group in the Method output.','Under Options set Hypothesized difference to 0 and clear Assume equal variances for Welch’s test. '+options,'Graphs → Individual value plot compares tubes. Boxplot compares group spreads.'],
+ 'Separate sample columns and summarized data are also supported. Current Minitab retains fractional degrees of freedom. Desktop versions before 22.6 truncate them, which can alter p-values and interval limits.',
+ 'Read Method for the subtraction order, then Descriptive Statistics, Estimation for Difference and Test. Reversing group order reverses the estimate.',
+ storage],
+ [basic+'Paired t',['Choose Each sample is in a column. Enter Strip_mm in Sample 1 and Wall_mm in Sample 2. Keep both readings from a tube on the same row.','Under Options set Hypothesized difference to 0. '+options,'Under Graphs choose Individual value plot of differences. Histogram of differences and Boxplot of differences also assess the within-pair changes.'],
+ 'Summarized data (differences) uses the count, mean and standard deviation of paired differences. Two independent summaries cannot reconstruct the pairing.',
+ 'Check the two sample summaries, Estimation for Paired Difference and Test. Subtract sample 2 from sample 1 before interpreting signs.',
+ storage],
+ single(true)]
+export function procedure(k){
+ const [path,steps,settings,output,save]=docs[k]
+ const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
+ return '<div class="procedure"><p class="note">'+path+'</p><p>Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab. These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+}

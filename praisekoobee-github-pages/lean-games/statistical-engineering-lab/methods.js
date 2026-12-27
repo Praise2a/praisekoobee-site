@@ -1,9 +1,9 @@
 export const lessons=[
-['One-way ANOVA','Stat → ANOVA → One-Way','Select one stacked response and one categorical factor (X). Choose equal variances. Request residual plots and Tukey comparisons.','Analysis of variance compares independent group means. The orange lines are fitted group means. Inspect sampling independence, residual normality and similar spreads. Consider Welch’s test if variances differ.','What does a significant overall F test support?','At least one population mean differs','All pairs differ','A separate simultaneous comparison is needed to identify specific pairs.'],
+['One-way ANOVA','Stat → ANOVA → One-Way','Select one stacked response and one categorical factor (X). Choose equal variances. Request residual plots and Tukey comparisons.','Analysis of variance compares independent group means. Points are group means and the bars are individual confidence intervals using the pooled standard deviation. Inspect sampling independence, residual normality and similar spreads. Consider Welch’s test if variances differ.','What does a significant overall F test support?','At least one population mean differs','All pairs differ','A separate simultaneous comparison is needed to identify specific pairs.'],
 ['Display descriptive statistics','Stat → Basic Statistics → Display Descriptive Statistics','Choose a numeric variable. Select mean, standard deviation, quartiles and standard error.','The mean estimates center. The sample standard deviation s uses n − 1 degrees of freedom. The standard error measures precision of the mean under independent sampling. Quartiles here use interpolated positions (n + 1)p clipped to the sample.','Which statistic describes individual measurement spread?','Sample standard deviation','Standard error of the mean','Increasing sample size generally reduces the standard error even when the process spread stays the same.'],
 ['Histogram','Graph → Histogram → Simple','Select the response as the graph variable. Compare different interval widths in the graph editor.','Each bar counts observations in an interval. Intervals include their left boundary and the last includes its upper boundary. Look for gaps or multiple peaks. Pooling different shifts can hide the cause of variation.','What does a tall bar indicate?','Many observations in one interval','An observation outside specification','The vertical scale measures frequency. A specification requires an external engineering requirement.'],
 ['Boxplot','Graph → Boxplot → One Y → With Groups','Set the response as the graph variable and the shift as the grouping factor (X).','The box spans the middle half. The line marks the median. Whiskers reach observed values within 1.5 interquartile ranges of the box. Check isolated points against the source record before excluding anything.','What does the horizontal line inside a box represent?','Median','Mean','The median divides the ordered sample into halves.'],
-['Individual value plot','Graph → Individual Value Plot → One Y → With Groups','Select the response and a categorical factor (X).','Each dot is one reading. Repeated values are spread horizontally. Orange marks show means. Compare spread and overlap before interpreting group differences.','Do separated dots prove a shift caused a change?','No, check grade and coil differences','Yes, separation proves causation','Shift assignments can be confounded with material or product mix.'],
+['Individual value plot','Graph → Individual Value Plot → One Y → With Groups','Select the response and a categorical factor (X).','Each dot is one reading. Repeated values are spread horizontally. Compare spread and overlap before interpreting group differences.','Do separated dots prove a shift caused a change?','No, check grade and coil differences','Yes, separation proves causation','Shift assignments can be confounded with material or product mix.'],
 ['Scatterplot','Graph → Scatterplot → Simple','Select a numeric Y response and a meaningful numeric X predictor. Avoid arbitrary identifiers.','Each point represents one matched X and Y pair. Pearson correlation r standardizes covariance by the two sample standard deviations. Look for curvature, clusters and influential points. Use incoming strip thickness as X in the example.','Can a curved relationship have near-zero correlation?','Yes','No','Pearson correlation measures linear association.'],
 ['1-sample t','Stat → Basic Statistics → 1-Sample t','Select one sample in a column and enter the hypothesized mean. Choose a two-sided alternative.','Use independent measurements with a roughly normal population for small samples. The confidence interval estimates the population mean. It cannot certify individual tubes.','Does a large p-value establish equivalence?','No, define a margin and test equivalence','Yes','Failure to reject a difference can also reflect a small sample.'],
 ['Fitted line','Stat → Regression → Fitted Line Plot','Select numeric Y and X and choose a linear model. Inspect the residual plots.','Least squares minimizes the sum of squared residuals. The slope estimates change in Y per unit X. R² measures the share of sample Y variation explained. Check linearity, independent errors and constant spread. Avoid extrapolation.','Should you model a numeric serial number as a physical cause?','No','Yes','Choose a measured process variable and account for sampling design.']
@@ -32,7 +32,7 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
  const keys=grouped?[...new Set(data.map(d=>d.x))]:[]
  check(keys.length<=15,'Choose a factor with at most 15 levels.')
  const groups=keys.map(key=>describe(data.filter(d=>d.x===key).map(d=>d.y)))
- const tables=[],model={data,all,keys,groups,tables,k}
+ const tables=[],model={data,all,keys,groups,tables,k,confidence}
  const summary=(label,g)=>[label,g.n,g.m,g.s,g.se,g.lo,g.q1,g.med,g.q3,g.hi]
  const stats=()=>tables.push(['Descriptive statistics',['Sample','N','Mean','StDev','SE Mean','Min','Q1','Median','Q3','Max'],grouped?groups.map((g,i)=>summary(keys[i],g)):[summary('All',all)]])
  if(k===0){
@@ -42,11 +42,18 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
   const F=b/f/(e/d),pv=jStat.centralF.cdf(1/F,d,f)
   tables.push(['Analysis of variance',['Source','DF','Adj SS','Adj MS','F','P'],[['Factor',f,b,b/f,F,pv],['Error',d,e,e/d],['Total',n-1,b+e]]],['Model summary',['S','R² (%)','Adjusted R² (%)'],[[Math.sqrt(e/d),100*b/(b+e),100*(1-e/d/((b+e)/(n-1)))]]])
   model.note=(pv<p?'Evidence of different means. Use simultaneous comparisons to locate the differences.':'Insufficient evidence of different means.')+' Pooled F test at α = '+fmt(p)+'.'
+  const critical=jStat.studentt.inv(1-p/2,d)
+  for(const g of groups){
+   const margin=critical*Math.sqrt(e/d/g.n)
+   g.limits=[g.m-margin,g.m+margin]
+  }
+  model.significant=[]
   stats()
   if(groups.length<=8){
    const q=jStat.tukey.inv(confidence/100,groups.length,d),pairs=[]
-   for(let i=0;i<groups.length;i++)for(let j=0;j<i;j++){
+   for(let j=0;j<groups.length;j++)for(let i=j+1;i<groups.length;i++){
     const delta=groups[i].m-groups[j].m,h=q*Math.sqrt(e/d/2*(1/groups[i].n+1/groups[j].n))
+    if(Math.abs(delta)>h)model.significant.push([i,j])
     pairs.push([keys[i]+' − '+keys[j],delta,delta-h,delta+h,Math.abs(delta)>h?'Yes':'No'])
    }
    tables.push(['Tukey · '+confidence+'% simultaneous intervals',['Pair','Difference','Lower','Upper','Excludes zero'],pairs])
@@ -54,10 +61,12 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
  }else if(k===6){
   check(Number.isFinite(target)&&se>0,'Enter a target and use a sample with nonzero spread.')
   const t=(m-target)/se,h=jStat.studentt.inv(1-p/2,n-1)*se,pv=2*jStat.studentt.cdf(-Math.abs(t),n-1)
+  model.comparison={estimate:m,lower:m-h,upper:m+h,target,confidence,pv,df:n-1,se,t}
   tables.push(['Two-sided test · '+confidence+'% interval',['Target','Mean','Lower','Upper','T','DF','P'],[[target,m,m-h,m+h,t,n-1,pv]]])
   model.note=pv<p?'Evidence that the population mean differs from the target.':'Insufficient evidence of a difference from the target.'
   stats()
  }else if(paired){
+  if(k===7)check(n>=3,"A fitted line report needs at least three complete pairs.")
   const u=describe(data.map(d=>d.x)),cov=sum(data.map(d=>(d.x-u.m)*(d.y-m)))
   check(u.ss>0&&ss>0,'Both columns must have variation.')
   const slope=cov/u.ss,r=cov/Math.sqrt(ss*u.ss)
@@ -69,7 +78,7 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
 }
 
 lessons.push(
- ['Graphical summary','Stat → Basic Statistics → Graphical Summary','Choose Wall_mm under Variables. Set the confidence level and review the histogram, boxplot and mean interval.','The orange normal curve estimates expected bin counts. The box covers the middle 50% of observations. The interval below estimates the population mean assuming independent normal sampling.','Does a narrow confidence interval for the mean guarantee all tubes meet specification?','No, individual readings can vary widely','Yes, the interval contains every tube','Compare individual values to specifications and check stability before evaluating capability.'],
+ ['Graphical summary','Stat → Basic Statistics → Graphical Summary','Choose Wall_mm under Variables. Set the confidence level and review the histogram, boxplot and mean interval.','The red normal curve estimates expected bin counts. The box covers the middle 50% of observations. The interval below estimates the population mean assuming independent normal sampling.','Does a narrow confidence interval for the mean guarantee all tubes meet specification?','No, individual readings can vary widely','Yes, the interval contains every tube','Compare individual values to specifications and check stability before evaluating capability.'],
  ['Normality test','Stat → Basic Statistics → Normality Test','Select Wall_mm and choose Anderson–Darling. Compare the probability plot with the fitted line and read the test statistic and p-value.','Each point compares an ordered reading with its cumulative plotting position. A normal sample should fall roughly along the fitted line. Tail departures, curvature and clusters merit investigation.','Does a p-value of 0.20 prove normality at α = 0.05?','No, the test found insufficient evidence against normality','Yes, the population is certainly normal','Inspect the plot and sampling process as well. Small samples have limited power.']
 )
 
@@ -109,7 +118,7 @@ function normalStudy(model,confidence){
 }
 
 lessons.push(
- ['2-sample t','Stat → Basic Statistics → 2-Sample t','Subset the worksheet to the two planned shifts. Select both samples in one column, enter Wall_mm and Shift, and leave equal variances unchecked. Confirm the subtraction order.','Welch’s test compares independent group means. On the interval plot, the dot estimates the first mean minus the second. The dashed line marks the hypothesized difference.','Must both shifts have the same sample size?','No, each contributes its own sampling variance','Yes, each tube needs a match','Independent samples can differ in size. Each should represent its own population.'],
+ ['2-sample t','Stat → Basic Statistics → 2-Sample t','Subset the worksheet to the two planned shifts. Select both samples in one column, enter Wall_mm and Shift, and leave equal variances unchecked. Confirm the subtraction order.','Welch’s test compares independent group means. On the optional interval plot, the dot estimates the first mean minus the second. The dashed line marks the hypothesized difference.','Must both shifts have the same sample size?','No, each contributes its own sampling variance','Yes, each tube needs a match','Independent samples can differ in size. Each should represent its own population.'],
  ['Paired t','Stat → Basic Statistics → Paired t','Select Strip_mm as sample 1 and Wall_mm as sample 2. Set the hypothesized difference to zero and choose the two-sided alternative.','The dot estimates the mean within-tube change. The interval describes uncertainty about that mean. The test uses the spread of differences across complete pairs.','One tube lacks its final reading. What should you do?','Exclude that pair and investigate why it is missing','Pair its first reading with the next tube','Both measurements must correspond to the same unit.'],
  ['1-sample Z','Stat → Basic Statistics → 1-Sample Z','Choose Reference_mm. Enter 0.02 for the known standard deviation and test a mean of 5.00 using the two-sided alternative.','The interval uses the supplied population standard deviation. Compare the target line with the interval limits. The sample standard deviation is descriptive only.','Can you enter this sample’s standard deviation as the known population value?','No, use a one-sample t test when estimating spread from this sample','Yes, if the value has enough decimals','Knowing the population spread is a separate assumption.']
 )
@@ -117,7 +126,7 @@ lessons.push(
 function compareMeans(k,rows,y,x,target,confidence,settings,num){
  const {sigma,first,second}=settings
  check(Number.isFinite(target),'Enter a finite hypothesized value.')
- const data=[],groups=[],names=[]
+ const data=[],groups=[],names=[],firstValues=[],secondValues=[],points=[]
  const add=(name,a)=>{
   check(a.length>=2,'At least two complete observations per sample are required.')
   groups.push(describe(a));names.push(name)
@@ -126,13 +135,14 @@ function compareMeans(k,rows,y,x,target,confidence,settings,num){
   check(y!==x&&first&&second&&first!==second,'Select a factor and two distinct levels.')
   for(const key of [first,second]){
    const a=[]
-   rows.forEach((r,i)=>{if(r[x].trim()===key&&r[y].trim())a.push(num(r[y].trim(),i))})
+   rows.forEach((r,i)=>{if(r[x].trim()===key&&r[y].trim()){const value=num(r[y].trim(),i);a.push(value);points.push({x:key,y:value,i:i+1})}})
    add(key,a);data.push(...a)
   }
  }else{
   check(k!==11||x!==y,'Select two different paired measurements.')
   rows.forEach((r,i)=>{
    if(!r[y].trim()||(k===11&&!r[x].trim()))return
+   if(k===11){firstValues.push(num(r[y].trim(),i));secondValues.push(num(r[x].trim(),i))}
    data.push(num(r[y].trim(),i)-(k===11?num(r[x].trim(),i):0))
   })
   add(k===11?'Differences':'Sample',data)
@@ -159,5 +169,5 @@ function compareMeans(k,rows,y,x,target,confidence,settings,num){
  ['Estimate','Null value','SE',z?'Z':'T','DF','P'],[[estimate,target,se,t,z?'—':df,pv<1e-12?'< 10⁻¹²':pv]]],
  [confidence+'% confidence interval',['Lower','Upper'],[[lower,upper]]]]
  const note=(pv<alpha?'Reject the null hypothesis.':'Insufficient evidence to reject the null hypothesis.')+' Two-sided test at α = '+fmt(alpha)+'.'
- return {k,tables,note,all:describe(data),comparison:{estimate,lower,upper,target,confidence,pv,df,se,t}}
+ return {k,tables,note,all:describe(data),points,keys:names,sigma,confidence,samples:k===11?[describe(firstValues),describe(secondValues)]:groups,comparison:{estimate,lower,upper,target,confidence,pv,df,se,t}}
 }

@@ -47,7 +47,7 @@ export const studies=[
  aim:'Identify overlap, repeated values and isolated observations while keeping every tube visible.',
  why:'With a small grouped sample, plotting each observation reveals detail that a box or average can hide.',
  sample:'Retain the tube identifier and one independent result per tube. Record repeated instrument readings separately so they do not inflate the sample.',
- read:'Compare the nearest readings across shifts and the spread around each orange mean. Hover to identify original worksheet rows. Overlapping groups can still have different means.',
+ read:'Compare the nearest readings across shifts and the spread within each group. Hover to identify original worksheet rows. Overlapping groups can still have different means.',
  act:'Verify isolated readings against inspection records. Collect another balanced sample and check whether the separation repeats.'
 },
 {
