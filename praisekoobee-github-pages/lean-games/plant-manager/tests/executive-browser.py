@@ -27,6 +27,18 @@ with sync_playwright() as p:
  page.locator('#fyCareerRecipient').fill('Training participant')
  with page.expect_download() as dl:page.locator('button[data-careercert]').last.click()
  assert dl.value.suggested_filename.endswith('.png')
+ # Test the PNG emitted by the actual UI and the role/plant identity stamped at promotion.
+ assert state['profile']['awards'][0]['plant'] in (0,1)
+ assert ('North Mill' if state['profile']['awards'][0]['plant']==0 else 'South Mill') in page.locator('button[data-careercert]').last.inner_text()
+ from PIL import Image
+ with Image.open(dl.value.path()) as im:assert im.size==(1800,1200)
+ if os.getenv('CERT_PREVIEW_DIR'):
+  os.makedirs(os.environ['CERT_PREVIEW_DIR'],exist_ok=True)
+  # Illustrative records only: use the rendered PNG path, not any stored career changes.
+  for level,plant,person,filename in [(1,0,'Praise Koobee','shift-supervisor.png'),(7,None,'Sample Participant','director-example.png')]:
+   with page.expect_download() as example:
+    page.evaluate("""async ([level,plant,person])=>{const {certificate,careerAward}=await import('./career.js?v=cert1');certificate(careerAward(level,80,level===1?3:240,'2026-12-26',plant),person)}""",[level,plant,person])
+   example.value.save_as(os.path.join(os.environ['CERT_PREVIEW_DIR'],filename))
  if os.getenv('CAREER_SCREENSHOT'):page.locator('#fyCareer').evaluate('(e)=>e.scrollIntoView({block:"start"})');page.screenshot(path=os.environ['CAREER_SCREENSHOT'])
  page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=30000);page.click('#portfolio');page.wait_for_function("document.querySelector('#fyCareer')?.open",timeout=30000);assert 'Shift Supervisor' in page.locator('#fyCareer .fyCareerHero').inner_text()
  assert not errors,errors

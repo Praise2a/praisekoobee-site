@@ -314,7 +314,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(b.id==='oldYear'){box.close();playLegacyYear(site,name);return}
   if(b.id==='backup'||b.id==='campaignBackup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b.id==='campaignBackup'?campaign:{legacy:sources.old,fiscal:sources.fiscal},null,2)],{type:'application/json'}));a.download=b.id==='campaignBackup'?'ERW-unified-campaign.json':'ERW-original-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
   if(b.id==='fyWorkspaceToggle'){box.classList.toggle('fyWorkspaceExpanded');b.textContent=box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace';return}
-  if(b.dataset.careercert!==undefined){const input=find('fyCareerRecipient'),award=campaign.profile?.awards?.[Number(b.dataset.careercert)];if(award&&input?.reportValidity())certificate(award,input.value.trim());return}
+  if(b.dataset.careercert!==undefined){const input=find('fyCareerRecipient'),award=campaign.profile?.awards?.[Number(b.dataset.careercert)];if(award&&input){input.setCustomValidity(input.value.trim()?'':'Enter a recipient name.');if(input.reportValidity())certificate(award,input.value.trim())}return}
   if(b.id==='fyEnableCareer'||b.id==='fyPauseCareer'||b.dataset.interview!==undefined||b.dataset.objective||b.dataset.appraisal||b.id==='fySaveTargets'||b.id==='fySubmitCapital'||b.dataset.capreview||b.id==='fySendOrder'||b.id==='fySendKit'){
    if(running||g.elapsed)return
    if(b.id==='fyEnableCareer')careerFeedback=enableCareer(campaign)?'Graded career mode enabled.':'Career mode already active.'
