@@ -1,3 +1,4 @@
+import {setSafetyTargets,safetyScorecardCSV} from './safety-scorecard.js'
 import {pipe,initial,next,events,drawEvent,jobs,machines} from './engine.js'
 import {renew} from './annual.js'
 import {panel} from './safety.js'
@@ -287,7 +288,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(id==='ManagedSupply'){if(!running&&!g.elapsed)setManagedSupply(g,checked);render();return}
   if(['FundingType','FundingAmount','LoanProduct'].includes(id)){find('fyFundingQuoteResult').textContent='Selection changed. Review the updated funding quote.';return}
   if(['SparePart','SpareSupplier','SpareQty'].includes(id)){find('fySpareQuoteResult').textContent='Selection changed. Review the updated quote.';return}
-  if(['POSupplier','POQty','WOAsset','WODue','WOTech','AbsenceEmployee','AbsenceReason','AbsenceCount','ReliefAssignment','PaidRelief','HSEType','RepayLoan','RepayAmount','TransferCoil','TransferPart','TransferQty'].includes(id))return
+  if(['POSupplier','POQty','WOAsset','WODue','WOTech','AbsenceEmployee','AbsenceReason','AbsenceCount','ReliefAssignment','PaidRelief','HSEType','HSEOutcome','RIFRTarget','NearMissTarget','RepayLoan','RepayAmount','TransferCoil','TransferPart','TransferQty'].includes(id))return
   if(id==='ScadaPace'&&!running&&!g.elapsed)g.pace=Number(value)
   if(id==='LineHold'&&!running&&!g.elapsed)g.scadaHold=checked
   if(id==='DispatchHold'&&!running&&!g.elapsed)g.manualQualityHold=checked
@@ -362,18 +363,20 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
    workforceFeedback=ok?'Staffing plan updated. Shift forecast recalculated.':'This staffing change is unavailable or exceeds delegated authority; review current coverage and bookings.'
    workforceOpen=true;if(find('fyWorkforce'))find('fyWorkforce').open=true;render();return
   }
+  if(b.id==='fySafetyScoreCSV'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([safetyScorecardCSV(campaign)],{type:'text/csv'}));a.download='Corporate-safety-scorecard.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
   if(b.id==='fyHSECSV'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([safetyManagementCSV(g)],{type:'text/csv'}));a.download=names[active]+'-safety-register.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
-  if(['fyEnableHSE','fyReportHSE'].includes(b.id)||b.dataset.hseanswer||b.dataset.hseassign||b.dataset.hsetrain||b.dataset.hseverify||b.dataset.hsereview){
+  if(['fyEnableHSE','fyReportHSE','fySaveSafetyTargets'].includes(b.id)||b.dataset.hseanswer||b.dataset.hseassign||b.dataset.hsetrain||b.dataset.hseverify||b.dataset.hsereview){
    if(running||g.elapsed||g.index>=g.limit)return
    let ok=false,attempt=false
    if(b.id==='fyEnableHSE')ok=enableSafetyManagement(g,active)
-   if(b.id==='fyReportHSE')ok=reportObservation(g,find('fyHSEType').value)
+   if(b.id==='fyReportHSE')ok=reportObservation(g,find('fyHSEType').value,find('fyHSEOutcome').value)
+   if(b.id==='fySaveSafetyTargets')ok=setSafetyTargets(campaign,find('fyRIFRTarget').valueAsNumber,find('fyNearMissTarget').valueAsNumber)
    if(b.dataset.hseanswer){const [id,choice]=b.dataset.hseanswer.split('|');attempt=true;ok=investigateSafety(g,id,Number(choice))}
    if(b.dataset.hseassign)ok=scheduleSafetyAction(campaign,active,b.dataset.hseassign)
    if(b.dataset.hsetrain){const [id,choice]=b.dataset.hsetrain.split('|');attempt=true;ok=completeSafetyTraining(g,id,Number(choice))}
    if(b.dataset.hseverify){const [id,choice]=b.dataset.hseverify.split('|');attempt=true;ok=verifySafetyAction(g,id,Number(choice))}
    if(b.dataset.hsereview)ok=reviewSafetyEffectiveness(g,b.dataset.hsereview)
-   hseFeedback=ok?'Safety register updated. Both plant forecasts recalculated.':attempt?'Training response or verification not accepted. Review the evidence and required crew coverage.':'Action unavailable: check case status, due review, duplicate observation or staffing.';hseOpen=true;render();return
+   hseFeedback=b.id==='fySaveSafetyTargets'?(ok?'Shared safety targets saved.':'Enter a valid RIFR target (0 to 1,000) and an integer reporting target (0 to 120).'):ok?'Safety register updated. Both plant forecasts recalculated.':attempt?'Training response or verification not accepted. Review the evidence and required crew coverage.':'Action unavailable: check case status, due review, duplicate observation or staffing.';hseOpen=true;render();return
   }
   if(b.id==='fyTreasuryCSV'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([treasuryCSV(g)],{type:'text/csv'}));a.download=names[active]+'-treasury-transactions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
   if(b.id==='fyFundingQuote'){const amount=Number(find('fyFundingAmount').value),type=find('fyFundingType').value,product=loanProducts[Number(find('fyLoanProduct').value)],ok=Number.isInteger(amount)&&amount>=1000&&amount<=250000&&amount%1000===0,authority=financingAllowed(campaign)&&actionAllowed(campaign,queuedFinancing(g)+amount);find('fyFundingQuoteResult').textContent=!ok?'Enter $1,000 to $250,000 in $1,000 increments.':type==='Equity'?money(amount)+' equity contribution · no interest or principal'+(authority?' · Within delegated authority':' · Above delegated authority'):money(amount)+' principal · '+(product.rate*100).toFixed(1)+'% fictional APR · '+product.months+' × 30-day periods · '+money(amount/product.months)+' approximate scheduled principal per billing period · '+(amount*product.rate/730).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2})+' initial interest per shift'+(authority?' · Within delegated authority':' · Above delegated authority');return}
