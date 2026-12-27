@@ -173,6 +173,7 @@ HOME_MAIN = '''<main id="view-home">
         <h3>Learn</h3>
         <ul class="pk-list">
           <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Twelve courses with worked arithmetic</small></a></li>
+          <li><a href="/six-sigma-sensei/"><b>Six Sigma Sensei</b><small>Belt training with practice exams</small></a></li>
           <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
           <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
         </ul>
@@ -181,7 +182,7 @@ HOME_MAIN = '''<main id="view-home">
         <h3>Practice</h3>
         <div class="pk-games">
           <div><p>Ten interactive Lean games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
-          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li></ol></div>
+          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li><li><i>09</i>Poka-Yoke: The Error-Proofing Factory</li><li><i>10</i>Takt Time Challenge</li></ol></div>
           <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
         </div>
         <ul class="pk-list" style="margin-top:12px">
@@ -287,7 +288,7 @@ HOME_MAIN = '''<main id="view-home">
         <h4>Quality and performance management</h4>
         <p>I run quality assurance and internal audits, and keep people, velocity, quality and cost on a single scorecard.</p>
         <h4>Development of the Koobee Method</h4>
-        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Around it sit six other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, nine <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
+        <p>The centre of it is the G-Framework and its Asymmetric Funnel, a stage-gate portfolio that connects strategy planning, deployment and execution. Around it sit seven other frameworks I built where the standard answer did not fit, the <a href="/lean-sensei/">Lean Sensei</a> curriculum with its worked arithmetic and exercises, ten <a href="/lean-games/">Lean Games</a>, and a <a href="/consulting/">library of 99 consulting frameworks</a>, each with a diagram, the steps to run it and a worked example.</p>
       </details>
     </div>
     <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
@@ -458,7 +459,7 @@ def hub_page():
 
   <div class="pk-block" id="publications"><h2>Articles and Publications</h2>
   <p>Longer writing on strategy deployment and sustainment. The latest are <a href="/learning-hub/articles/what-a-business-case-must-prove/" style="color:var(--accent)">What a business case must prove before a project starts</a>, <a href="/learning-hub/articles/why-your-project-list-never-gets-shorter/" style="color:var(--accent)">Why your project list never gets shorter</a> and <a href="/learning-hub/articles/why-improvements-slip-back/" style="color:var(--accent)">Why improvements slip back after the project team leaves</a>. An article on PROFIT is in progress for ASQ&rsquo;s <em>Lean &amp; Six Sigma Review</em>. Shorter notes go out first in <a href="#brief" style="color:var(--accent)">The Operating Brief</a>.</p>
-  <p style="margin-top:12px">Case study: <a href="/learning-hub/case-studies/operational-readiness/" style="color:var(--accent)">Getting a new site ready to operate, gate by gate</a>, a worked example with invented figures that applies the 4D Approach along capital gates G0 to G5.</p>
+  <p style="margin-top:12px">Case study: <a href="/learning-hub/case-studies/operational-readiness/" style="color:var(--accent)">Getting a new site ready to operate, gate by gate</a>, a worked example with invented figures that applies the 4D Capital Revalidation Protocol (4D Approach) along capital gates G0 to G5.</p>
   <p style="margin-top:16px"><a class="btn btn-ghost" href="/learning-hub/articles/">All articles</a></p></div>
 </div></section>
 

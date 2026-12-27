@@ -128,7 +128,9 @@
     window.addEventListener('resize', function () { if (!map.classList.contains('has3d')) return; size(); kick(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { if (!map.classList.contains('has3d')) ready(); else size(); kick(); } }).observe(cv.parentNode);
-    } else { visible = true; ready(); }
+    } else { visible = true; }
+    // Show the 3D panel as soon as the script has run, even when the map is below the fold: a first frame is drawn now and the loop starts when it scrolls into view.
+    ready(); try { draw(0); } catch (e) { }
     document.addEventListener('visibilitychange', kick);
     cv.addEventListener('pointerdown', function (e) { spin = false; drag = { x: e.clientX, y: e.clientY, a: offYaw, b: offPitch }; try { cv.setPointerCapture(e.pointerId); } catch (_) { } });
     cv.addEventListener('pointermove', function (e) { if (!drag) return; offYaw = drag.a + (e.clientX - drag.x) * 0.01; offPitch = Math.max(-0.9, Math.min(0.9, drag.b - (e.clientY - drag.y) * 0.006)); kick(); });
