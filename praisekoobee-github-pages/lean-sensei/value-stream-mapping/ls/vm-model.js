@@ -20,7 +20,7 @@
     { id: 'material', name: 'Material flow', grp: 'Flow', meaning: 'Material moves on with no signal that it is wanted, or inside a flow.', usage: 'Plain arrow between boxes for flow that is not pushed against a schedule.', example: 'Weld to sizing in the same mill.', caution: 'Conventions differ. Add a legend to the map.' },
     { id: 'push', name: 'Push movement', grp: 'Flow', meaning: 'Material is moved on because a schedule says so, not because the next process asked.', usage: 'Striped arrow. Mark every place it happens, because each one is a queue generator.', example: 'Form releases to weld on a weekly schedule.', caution: 'A pushed arrow is not wrong in itself. Look at what it does to the queue.' },
     { id: 'info', name: 'Information flow (manual)', grp: 'Information', meaning: 'A paper, verbal or visual signal.', usage: 'Thin straight arrow. Label it: schedule, order, call.', example: 'A weekly paper schedule to the weld cell.', caution: 'Say how often.' },
-    { id: 'einfo', name: 'Electronic information flow', grp: 'Information', meaning: 'A signal sent through a system: EDI, ERP, email.', usage: 'Zigzag or lightning-bolt arrow. Label the frequency.', example: 'Daily electronic forecast from the customer.', caution: 'Electronic does not mean accurate. Check what was last updated.' },
+    { id: 'einfo', name: 'Electronic information flow', grp: 'Information', meaning: 'A signal sent through a system: EDI, ERP, email.', usage: 'A straight line with one lightning bolt in it. Label the frequency.', example: 'Daily electronic forecast from the customer.', caution: 'Electronic does not mean accurate. Check what was last updated.' },
     { id: 'control', name: 'Production control', grp: 'Information', meaning: 'The function that turns demand into schedules.', usage: 'Box at the top. Draw arrows to every process it schedules.', example: 'The planner who issues weekly schedules to four processes.', caution: 'More than one scheduling arrow is a sign of push.' },
     { id: 'shipment', name: 'Shipment / truck movement', grp: 'Flow', meaning: 'External movement to the customer or from the supplier.', usage: 'Truck icon on the arrow. Note frequency and transit time.', example: 'Daily truck, 4 hours in transit.', caution: 'Include transit time in the lead time if the customer counts it.' },
     { id: 'supermarket', name: 'Supermarket', grp: 'Pull', meaning: 'A controlled stock from which a downstream process takes what it needs.', usage: 'Drawn as open shelves: a back with shelves, the open side facing the supplying process. Write the maximum and the replenishment trigger.', example: 'Finished pipe by size, 90 joints maximum.', caution: 'A supermarket with no maximum is only a pile.' },
@@ -31,13 +31,13 @@
     { id: 'kaizen', name: 'Kaizen burst', grp: 'Improvement', meaning: 'A marked place where improvement is needed to reach the future state.', usage: 'Starburst with a short description. Attach an owner outside the map.', example: 'Reduce forming changeover from 90 to 40 min.', caution: 'A burst is a proposal, not a result.' },
     { id: 'timeline', name: 'Timeline', grp: 'Analysis', meaning: 'The ladder along the bottom showing waiting time and processing time.', usage: 'Waiting in the high steps, processing in the low steps. Total at the right.', example: '2.9 days waiting, 8 minutes processing.', caution: 'Waiting from coverage is an estimate.' },
     { id: 'operator', name: 'Operator', grp: 'Material', meaning: 'A person working at the process.', usage: 'Small person icon in the process box, or the number in the data box.', example: 'Two operators at inspection.', caution: 'Show the count in the data box as well.' },
-    { id: 'pacemaker', name: 'Pacemaker process', grp: 'Pull', meaning: 'The one process that receives the schedule. Everything downstream flows from it and everything upstream is replenished.', usage: 'A flag on the chosen process.', example: 'The coating line, where the families separate.', caution: 'Choose one. Two pacemakers are two schedules.' }
+    { id: 'pacemaker', name: 'Pacemaker process', grp: 'Pull', meaning: 'The one process that is signalled directly, by the schedule or by the finished-goods production kanban. Everything downstream flows from it and everything upstream is replenished.', usage: 'A flag on the chosen process.', example: 'The coating line, where the families separate.', caution: 'Choose one. Two pacemakers are two schedules.' }
   ];
 
   /* ---- Map construction ---- */
-  M.NODE_TYPES = ['supplier', 'process', 'inventory', 'supermarket', 'fifo', 'control', 'shipment', 'customer', 'kanban', 'kaizen'];
-  M.LINK_KINDS = ['material', 'push', 'pull', 'info', 'einfo'];
-  M.SIZE = { process: [104, 36], inventory: [44, 40], supermarket: [60, 44], fifo: [86, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52] };
+  M.NODE_TYPES = ['supplier', 'process', 'inventory', 'supermarket', 'fifo', 'control', 'shipment', 'customer', 'kanban', 'kaizen', 'level'];
+  M.LINK_KINDS = ['material', 'push', 'pull', 'info', 'einfo', 'kbw', 'kbp'];
+  M.SIZE = { process: [104, 36], inventory: [44, 40], supermarket: [60, 44], fifo: [86, 30], supplier: [72, 50], customer: [72, 50], control: [120, 40], shipment: [74, 40], kanban: [34, 26], kaizen: [76, 52], level: [64, 24] };
   var seq = 0;
   M.uid = function (p) { seq++; return p + '_' + seq + '_' + Math.floor(Math.random() * 1e4); };
   M.clone = function (m) { return JSON.parse(JSON.stringify(m)); };
@@ -53,6 +53,7 @@
       case 'shipment': return { name: 'Shipment', trans: 0, freq: '' };
       case 'kanban': return { name: 'Kanban', kind: 'production' };
       case 'kaizen': return { name: 'Improve', text: 'Describe the improvement' };
+      case 'level': return { name: 'Load levelling' };
     }
     return { name: type };
   };
@@ -80,8 +81,29 @@
     if (cust) links.push({ id: 'Lc', from: cust.id, to: 'ctl', kind: o.custInfo || 'einfo' });
     if (sup) links.push({ id: 'Ls', from: 'ctl', to: sup.id, kind: o.supInfo || 'einfo' });
     (o.sched || []).forEach(function (pid, i) { links.push({ id: 'Lp' + i, from: 'ctl', to: pid, kind: o.schedKind || 'info' }); });
-    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x, y: 248, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
-    (o.kanban || []).forEach(function (k, i) { var t = id2n[k[0]], tg = id2n[k[2]]; if (t) { nodes.push({ id: 'kb' + i, type: 'kanban', x: t.x + 70, y: 236, props: { name: 'Kanban', kind: k[1] } }); if (tg) links.push({ id: 'Lk' + i, from: 'kb' + i, to: k[2], kind: 'info' }); } });
+    (o.bursts || []).forEach(function (b, i) { var t = id2n[b[0]]; if (t) nodes.push({ id: 'kz' + i, type: 'kaizen', x: t.x + ((o.level === b[0] || o.pace === b[0]) ? -12 : 10), y: 246, props: { name: 'Kaizen ' + (i + 1), text: b[1] } }); });
+    /* Pull loops, drawn as lines with the card on them. Every supermarket gets a withdrawal loop (from the process that takes from it) and a production loop (back to the process that refills it, or to o.pk[id]).
+       The production kanban for o.levelFrom goes through a load levelling box above the pacemaker. */
+    if (o.pull) {
+      var order = o.steps.map(function (s) { return s[0] === 'P' || s[0] === 'S' ? s[1] : (s[0] === 'SM' ? s[1] : null); });
+      var isP = function (id) { return id2n[id] && id2n[id].type === 'process'; };
+      o.steps.forEach(function (s, i) {
+        if (s[0] !== 'SM') return;
+        var up = null, dn = null, j;
+        for (j = i - 1; j >= 0; j--) if (o.steps[j][0] === 'P') { up = o.steps[j][1]; break; }
+        for (j = i + 1; j < o.steps.length; j++) { if (o.steps[j][0] === 'P') { dn = o.steps[j][1]; break; } if (o.steps[j][0] === 'C') break; }
+        var tgt = (o.pk && o.pk[s[1]]) || up, lv = o.level && o.levelFrom === s[1] ? 'lv' : null;
+        if (dn) links.push({ id: 'Lw' + s[1], from: dn, to: s[1], kind: 'kbw' });
+        if (lv) links.push({ id: 'Lq' + s[1], from: s[1], to: 'lv', kind: 'kbp' });
+        else if (tgt) links.push({ id: 'Lq' + s[1], from: s[1], to: tgt, kind: 'kbp' });
+      });
+      if (o.level && id2n[o.level]) {
+        var pt = id2n[o.level];
+        nodes.push({ id: 'lv', type: 'level', x: pt.x + 46, y: 185, props: { name: 'Load levelling' } });
+        links.push({ id: 'Llv', from: 'lv', to: o.level, kind: 'kbp', nocard: true });
+        links.push({ id: 'Lcl', from: 'ctl', to: 'lv', kind: 'info' });
+      }
+    } else (o.kanban || []).forEach(function (k, i) { var t = id2n[k[0]], tg = id2n[k[2]]; if (t) { nodes.push({ id: 'kb' + i, type: 'kanban', x: t.x + 70, y: 236, props: { name: 'Kanban', kind: k[1] } }); if (tg) links.push({ id: 'Lk' + i, from: 'kb' + i, to: k[2], kind: 'info' }); } });
     (o.extra || []).forEach(function (n) { nodes.push(n); });
     return { name: o.name, state: o.state || 'current', demandUnit: o.unit || 'units', avail: o.avail, variants: o.variants || 1, showTimeline: true, nodes: nodes, links: links, note: o.note || '' };
   };

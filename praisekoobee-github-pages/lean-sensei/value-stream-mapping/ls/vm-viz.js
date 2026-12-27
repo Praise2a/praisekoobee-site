@@ -38,7 +38,7 @@
         b += rc(x - 52, y + 18, 104, 82, '#FFFCF7', edge, 0);
         var rows = ['C/T ' + p.ct + ' ' + (p.tu || 'min'), 'C/O ' + (p.co === '' || p.co == null ? 0 : p.co) + ' ' + (p.tu || 'min'), 'Up ' + p.up + '%', 'Ops ' + p.ops + '   Batch ' + p.batch, 'Scrap ' + (p.scrap === '' || p.scrap == null ? 0 : p.scrap) + '%', st ? 'Cap ' + Math.round(st.cap) + '/day' : ''];
         rows.forEach(function (r, i) { if (r) b += T(x - 47, y + 33 + i * 12.6, r, { size: 10, anchor: 'start', fill: i === 5 ? (bn ? col.red : col.green) : col.ink, bold: i === 5 }); });
-        if (p.pace) b += '<path d="M' + (x + 58) + ' ' + (y - 18) + 'L' + (x + 58) + ' ' + (y - 44) + 'L' + (x + 76) + ' ' + (y - 38) + 'L' + (x + 58) + ' ' + (y - 32) + '" fill="' + col.acc + '" stroke="' + col.acc + '" stroke-width="1.6"/>' + T(x + 58, y - 50, 'Pacemaker', { size: 10, fill: col.acc, anchor: 'start', bold: 1 });
+        if (p.pace) b += '<path d="M' + (x + 58) + ' ' + (y - 18) + 'L' + (x + 58) + ' ' + (y - 44) + 'L' + (x + 76) + ' ' + (y - 38) + 'L' + (x + 58) + ' ' + (y - 32) + '" fill="' + col.acc + '" stroke="' + col.acc + '" stroke-width="1.6"/>' + T(x + 58, y - 50, 'Pacemaker', { size: 9, fill: col.acc, anchor: 'start', bold: 1 });
         if (bn) b += T(x, y + 116, 'bottleneck', { size: 10.5, fill: col.red, bold: 1 });
         break; }
       case 'inventory':
@@ -65,8 +65,14 @@
         b += '<path d="M' + (x - 18) + ' ' + (y - 13) + 'L' + (x + 8) + ' ' + (y - 13) + 'L' + (x + 18) + ' ' + (y - 3) + 'L' + (x + 18) + ' ' + (y + 13) + 'L' + (x - 18) + ' ' + (y + 13) + 'Z" fill="' + (wk ? 'url(#vmStripeL)' : '#FFFFFF') + '" stroke="' + (sel || col.line) + '" stroke-width="1.6" stroke-linejoin="miter"/>' + (wk ? '<rect x="' + (x - 8) + '" y="' + (y - 6) + '" width="12" height="14" fill="#FFFFFF"/>' : '') + T(x - 2, y + 6, wk ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y - 19, wk ? 'withdrawal' : 'production', { size: 9.5, fill: col.mut });
         break; }
       case 'kaizen': {
-        var pts = [], rx = 46, ry = 30; for (var i = 0; i < 20; i++) { var a = Math.PI * i / 10, k2 = i % 2 ? .66 : 1; pts.push((x + Math.cos(a) * rx * k2).toFixed(1) + ',' + (y + Math.sin(a) * ry * k2).toFixed(1)); }
-        b += '<polygon points="' + pts.join(' ') + '" fill="#FBE3A1" stroke="' + (sel || col.acc) + '" stroke-width="1.6" stroke-linejoin="round"/>' + (function(){var L=lines(x, y, p.text || p.name, 15, 3, { size: 8.5, fill: col.ink, bold: 1 }); return lines(x, y - (L.n - 1) * L.step / 2 + 3, p.text || p.name, 15, 3, { size: 8.5, fill: col.ink, bold: 1 }).svg;})();
+        var pts = [], rx = 52, ry = 33; for (var i = 0; i < 20; i++) { var a = Math.PI * i / 10, k2 = i % 2 ? .7 : 1; pts.push((x + Math.cos(a) * rx * k2).toFixed(1) + ',' + (y + Math.sin(a) * ry * k2).toFixed(1)); }
+        var kl = wrapLines(p.text || p.name, 14, 4), kn = kl.length;
+        b += '<polygon points="' + pts.join(' ') + '" fill="#FBE3A1" stroke="' + (sel || col.acc) + '" stroke-width="1.6" stroke-linejoin="round"/>' + kl.map(function (l, i) { return T(x, y - (kn - 1) * 5 + i * 10 + 3, l, { size: 8.5, fill: col.ink, bold: 1 }); }).join('');
+        break; }
+      case 'level': {
+        b += rc(x - 32, y - 12, 64, 24, PANEL, sel || col.line, 0);
+        ['O', 'X', 'O', 'X'].forEach(function (c, i) { b += T(x - 24 + i * 16, y + 4, c, { size: 11, bold: 1 }); });
+        b += '<path d="M' + (x - 16) + ' ' + (y - 12) + 'L' + (x - 16) + ' ' + (y + 12) + 'M' + x + ' ' + (y - 12) + 'L' + x + ' ' + (y + 12) + 'M' + (x + 16) + ' ' + (y - 12) + 'L' + (x + 16) + ' ' + (y + 12) + '" stroke="' + (sel || col.line) + '" stroke-width="1"/>' + T(x - 38, y + 4, 'Load levelling', { size: 9.5, fill: col.mut, anchor: 'end' });
         break; }
       default: b += box(70, 40) + T(x, y + 4, cut(p.name || n.type, 12), { size: 10 });
     }
@@ -93,8 +99,45 @@
     return 'M' + out.map(function (c) { return c[0].toFixed(1) + ' ' + c[1].toFixed(1); }).join('L');
   }
   function poly(pts) { return 'M' + pts.map(function (c) { return c[0] + ' ' + c[1]; }).join('L'); }
+  function kbCard(x, y, wk) {
+    return '<path d="M' + (x - 14) + ' ' + (y - 11) + 'L' + (x + 5) + ' ' + (y - 11) + 'L' + (x + 14) + ' ' + (y - 2) + 'L' + (x + 14) + ' ' + (y + 11) + 'L' + (x - 14) + ' ' + (y + 11) + 'Z" fill="' + (wk ? 'url(#vmStripeL)' : '#FFFFFF') + '" stroke="' + col.line + '" stroke-width="1.6" stroke-linejoin="miter"/>' + (wk ? '<rect x="' + (x - 7) + '" y="' + (y - 6) + '" width="12" height="14" fill="#FFFFFF"/>' : '') + T(x - 1, y + 5, wk ? 'W' : 'P', { bold: 1, size: 11 });
+  }
+  function topOf(n) { var t = { process: 18, supermarket: 22, supplier: 26, customer: 26, shipment: 14, inventory: 20, fifo: 14, level: 12, kaizen: 30 }; return n.y - (t[n.type] || 14); }
+  function halfW(n) { return ({ process: 52, supermarket: 26, level: 32, supplier: 32, customer: 32 })[n.type] || half(n)[0]; }
+  /* Pull loops: a plain line with the card on it. Adjacent neighbours use the gap beside the supermarket, others go up and over. */
+  function kbRoute(m, l, a, b2, idx) {
+    var wk = l.kind === 'kbw', pts, cd;
+    if (b2.type === 'level') {   // production kanban into the load levelling box, from the right
+      var ys = topOf(a), ly = b2.y; pts = [[a.x - 8, ys], [a.x - 8, ly], [b2.x + 32, ly]]; cd = [a.x - 8, (ys + ly) / 2];
+    } else if (a.type === 'level') {   // from the levelling box straight down into the pacemaker
+      pts = [[a.x, a.y + 12], [a.x, topOf(b2)]]; cd = null;
+    } else if (wk && a.type === 'process' && b2.type === 'supermarket' && b2.x < a.x && (a.x - 52) - (b2.x + 26) < 90) {
+      var gx = Math.round(((a.x - 52) + (b2.x + 26)) / 2), lane = 218; pts = [[a.x - 52, a.y - 14], [gx, a.y - 14], [gx, lane], [b2.x + 8, lane], [b2.x + 8, topOf(b2)]]; cd = [gx, (a.y - 14 + lane) / 2 + 2];
+    } else if (!wk && a.type === 'supermarket' && b2.type === 'process' && b2.x < a.x && (a.x - 26) - (b2.x + 52) < 90) {
+      var gx2 = Math.round(((b2.x + 52) + (a.x - 26)) / 2), lane2 = 228; pts = [[a.x - 8, topOf(a)], [a.x - 8, lane2], [gx2, lane2], [gx2, b2.y - 14], [b2.x + 52, b2.y - 14]]; cd = [gx2, (lane2 + b2.y - 14) / 2];
+    } else {
+      var span = Math.abs(a.x - b2.x), lane3 = span < 350 ? 210 : span < 700 ? 194 : span < 1000 ? 178 : 164, sx = a.x + (a.type === 'process' ? 40 : (wk ? 8 : -8)), dx = b2.x + (b2.type === 'process' ? 40 : (b2.type === 'supplier' ? 16 : (wk ? 8 : -8)));
+      pts = [[sx, topOf(a)], [sx, lane3], [dx, lane3], [dx, topOf(b2)]]; cd = [sx, (topOf(a) + lane3) / 2];
+    }
+    return { pts: pts, cd: cd };
+  }
+  /* Electronic information: a straight line with one bolt in the longest segment. Manual information: a straight line. */
+  function boltPath(pts) {
+    var best = 0, bl = -1, i, L;
+    for (i = 0; i < pts.length - 1; i++) { L = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); if (L > bl) { bl = L; best = i; } }
+    var p = pts[best], q = pts[best + 1], dx = q[0] - p[0], dy = q[1] - p[1], ux = dx / bl, uy = dy / bl, nx = -uy, ny = ux, m = bl * 0.5, hl = 14, hw = 10;
+    function P(a2, n) { return (p[0] + ux * (m + a2) + nx * n).toFixed(1) + ' ' + (p[1] + uy * (m + a2) + ny * n).toFixed(1); }
+    var d = ''; for (i = 0; i <= best; i++) d += (i ? 'L' : 'M') + pts[i][0] + ' ' + pts[i][1];
+    if (bl > 4 * hl) d += 'L' + P(-hl, 0) + 'L' + P(-hl * 0.3, -hw) + 'L' + P(hl * 0.3, hw) + 'L' + P(hl, 0);
+    for (i = best + 1; i < pts.length; i++) d += 'L' + pts[i][0] + ' ' + pts[i][1];
+    return d;
+  }
   V.link = function (m, l, idx, o) {
     var a = M.node(m, l.from), b2 = M.node(m, l.to); if (!a || !b2) return '';
+    if (l.kind === 'kbw' || l.kind === 'kbp') {
+      var rr = kbRoute(m, l, a, b2, idx), dk = poly(rr.pts);
+      return '<g data-link="' + esc(l.id) + '"' + (o && o.selLink === l.id ? ' filter="drop-shadow(0 0 3px #B8975A)"' : '') + '><path d="' + dk + '" fill="none" stroke="#29241F" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#vmA)"/>' + (rr.cd && !l.nocard ? kbCard(rr.cd[0], rr.cd[1], l.kind === 'kbw') : '') + (o && o.interactive ? '<path class="vm-hit" d="' + dk + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
+    }
     var k = anchor(a, b2), x1 = k[0], y1 = k[1], x2 = k[2], y2 = k[3], d, st = '', mk = '', extra = '', pts, isInfo = l.kind === 'info' || l.kind === 'einfo', ctlLine = a.type === 'control' || b2.type === 'control';
     if (k[4] === 'h') { var pad = 3; x1 += x2 > x1 ? pad : -pad; x2 += x2 > x1 ? -pad : pad; pts = [[x1, y1], [x2, y2]]; }
     else if (ctlLine && (a.type === 'customer' || a.type === 'supplier' || b2.type === 'customer' || b2.type === 'supplier')) {
@@ -103,7 +146,7 @@
       pts = fac === a ? [[fx, fy], [fx, cy], [cx, cy]] : [[cx, cy], [fx, cy], [fx, fy - 2]];
     } else if (a.type === 'control' && b2.type === 'process') {
       /* production control to a process: down from the control box, across above the bursts, then straight into the top of the header */
-      var tx0 = b2.x - 49, bus = a.y + 52 + (idx % 5) * 13; pts = [[Math.max(a.x - 50, Math.min(a.x + 50, tx0)), a.y + 20], [Math.max(a.x - 50, Math.min(a.x + 50, tx0)), bus], [tx0, bus], [tx0, b2.y - 19]];
+      var kzn = m.nodes.filter(function (q) { return q.type === 'kaizen' && Math.abs(q.x - b2.x) < 30; })[0], tx0 = b2.x + (kzn && kzn.x < b2.x ? 46 : -49), bus = a.y + 52 + (idx % 5) * 13; pts = [[Math.max(a.x - 50, Math.min(a.x + 50, tx0)), a.y + 20], [Math.max(a.x - 50, Math.min(a.x + 50, tx0)), bus], [tx0, bus], [tx0, b2.y - 19]];
     } else {
       if (a.type === 'process' && k[4] === 'v' && b2.y < a.y) { y1 = a.y - 18; }
       if (b2.type === 'process' && k[4] === 'v' && b2.y > a.y) { y2 = b2.y - 19; }
@@ -127,8 +170,8 @@
           + '<path d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'A' + pr + ' ' + pr + ' 0 1 0 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="#29241F" stroke-width="2.2"/>'
           + '<polygon points="' + (ex + tx * 5).toFixed(1) + ',' + (ey + ty * 5).toFixed(1) + ' ' + (ex + nx2 * 4.5).toFixed(1) + ',' + (ey + ny2 * 4.5).toFixed(1) + ' ' + (ex - nx2 * 4.5).toFixed(1) + ',' + (ey - ny2 * 4.5).toFixed(1) + '" fill="#29241F"/>';
         break; }
-      case 'einfo': body = '<path d="' + zig(pts, 5, 40, 12) + '" fill="none" stroke="#1F5F8F" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#vmB)"/>'; break;
-      case 'info': body = String(l.id).indexOf('Lk') === 0 ? '<path d="' + d + '" fill="none" stroke="#29241F" stroke-width="1.5" marker-end="url(#vmA)"/>' : '<path d="' + zig(pts, 4, 36, 12) + '" fill="none" stroke="#51483D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#vmA)"/>'; break;
+      case 'einfo': body = '<path d="' + boltPath(pts) + '" fill="none" stroke="#1F5F8F" stroke-width="1.7" stroke-linejoin="miter" marker-end="url(#vmB)"/>'; break;
+      case 'info': body = '<path d="' + d + '" fill="none" stroke="#29241F" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#vmA)"/>'; break;
       default: body = '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.6" marker-end="url(#vmA)"/>';
     }
     return '<g data-link="' + esc(l.id) + '"' + sel + '>' + body + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
@@ -141,17 +184,22 @@
       if (n.type === 'inventory' || n.type === 'supermarket' || n.type === 'fifo') pts.push(['w', n.x, Number(n.props.qty) / A.demand, hw]);
       if (n.type === 'process') pts.push(['p', n.x, M.toMin(n.props.ct, n.props.tu), hw]);
     });
-    var stepped = '', cy = null;
+    var stepped = '', cy = null, endX = 0;
     pts.forEach(function (q, i) {
-      var yy = q[0] === 'w' ? y1 : y2, x0 = q[1] - q[3], x1 = q[1] + q[3];
+      var yy = q[0] === 'w' ? y1 : y2, x0 = q[1] - q[3], x1 = q[1] + q[3]; endX = Math.max(endX, x1);
       if (i === 0) stepped += 'M' + x0 + ' ' + yy; else stepped += 'L' + x0 + ' ' + cy + 'L' + x0 + ' ' + yy; stepped += 'L' + x1 + ' ' + yy; cy = yy;
       if (q[0] === 'w') b += T(q[1], y1 - 7, isFinite(q[2]) ? f1(q[2]) + ' d' : '?', { size: 10.5, fill: col.yellow, bold: 1 }); else b += T(q[1], y2 + 15, f1(q[2]) + ' min', { size: 10.5, fill: col.green, bold: 1 });
     });
+    var bx = endX + 28, by = Y0 - 20, bw = 206;
+    stepped += 'L' + bx + ' ' + cy;
     b = '<path d="' + stepped + '" fill="none" stroke="' + col.ink + '" stroke-width="1.8" stroke-linejoin="miter"/>' + b;
-    b += T(16, Y0 + 62, 'Lead time (estimate) ' + f2(A.leadDays) + ' days of available time  |  Processing ' + f1(A.processing) + ' min  |  Value-added ' + f1(A.va) + ' min  |  PCE ' + f2(A.pce) + '%', { anchor: 'start', size: 11.5, fill: col.acc, bold: 1 });
+    b += rc(bx, by, bw, 92, PANEL, col.line, 0);
+    [['Lead time', f2(A.leadDays) + ' days'], ['Processing time', f1(A.processing) + ' min'], ['Value-added time', f1(A.va) + ' min'], ['Process cycle efficiency', f2(A.pce) + ' %']].forEach(function (r2, i) {
+      b += T(bx + 10, by + 22 + i * 20, r2[0], { anchor: 'start', size: 10.5, fill: col.mut }) + T(bx + bw - 10, by + 22 + i * 20, r2[1], { anchor: 'end', size: 11, bold: 1 });
+    });
     return b;
   };
-  V.mapW = function (m) { var mx = 0; m.nodes.forEach(function (n) { mx = Math.max(mx, n.x + 70); }); return Math.max(900, mx + 20); };
+  V.mapW = function (m) { var mx = 0, le = 0; m.nodes.forEach(function (n) { mx = Math.max(mx, n.x + 70); if (['process', 'inventory', 'supermarket', 'fifo'].indexOf(n.type) >= 0) le = Math.max(le, n.x + half(n)[0]); }); var w = Math.max(900, mx + 20); if (m.showTimeline !== false) w = Math.max(w, le + 28 + 206 + 16); return w; };
   V.mapBody = function (m, o) {
     o = o || {}; var A = o.A || M.analyze(m), W = V.mapW(m), b = '';
     var bn = A.bottleneck && A.capacity < A.demand ? A.bottleneck.id : (o.markBottleneck && A.bottleneck ? A.bottleneck.id : null);
@@ -168,7 +216,7 @@
     (o.extraBody || '') && (b += o.extraBody);
     return b;
   };
-  V.mapH = function () { return 545; };
+  V.mapH = function () { return 565; };
   V.mapSVG = function (m, o) { return uniq(V.mapSVG0(m, o)); };
   V.mapSVG0 = function (m, o) {
     o = o || {}; var W = V.mapW(m), H = V.mapH(m), body = V.mapBody(m, o), A = o.A || M.analyze(m);
@@ -187,8 +235,8 @@
       var kind = t === 'flow' ? 'material' : t; var a = { type: 'inventory', x: 25, y: 48 }, bb = { type: 'inventory', x: 105, y: 48 };
       var zz = function (c, mk, w) { return '<path d="' + zig([[12, 48], [112, 48]], 5, 36, 14) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" marker-end="url(#' + mk + ')"/>'; };
       if (t === 'push') b = '<rect x="12" y="42" width="84" height="12" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.4"/><path d="M96 36L116 48L96 60Z" fill="#FFFFFF" stroke="#29241F" stroke-width="1.4" stroke-linejoin="miter"/>';
-      else if (t === 'info') b = zz('#51483D', 'vmA', 1.6);
-      else if (t === 'einfo') b = zz('#1F5F8F', 'vmB', 1.8);
+      else if (t === 'info') b = '<path d="M12 48L112 48" fill="none" stroke="#29241F" stroke-width="1.5" marker-end="url(#vmA)"/>';
+      else if (t === 'einfo') b = '<path d="' + boltPath([[12, 48], [112, 48]]) + '" fill="none" stroke="#1F5F8F" stroke-width="1.7" stroke-linejoin="miter" marker-end="url(#vmB)"/>';
       else b = '<path d="M10 48L112 48" fill="none" stroke="#51483D" stroke-width="2.6" marker-end="url(#vmA)"/>' + (t === 'flow' ? rc(18, 32, 38, 32, PANEL, col.line, 3) + rc(72, 32, 38, 32, PANEL, col.line, 3) : '');
       return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + MARK + b + '</svg>';
     }

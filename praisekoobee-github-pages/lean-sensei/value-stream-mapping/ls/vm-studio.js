@@ -2,8 +2,8 @@
 (function (g) {
   var JD = g.JD = g.JD || {}, M = JD.vm, V = JD.viz, U = JD.ui, D = JD.vmData, esc = V.esc, h = U.h, uid = U.uid;
   var Z = JD.studio = {}, KEY = 'vm.maps.v1';
-  var TYPE_LABEL = { process: 'Process', supplier: 'Supplier', customer: 'Customer', inventory: 'Inventory', supermarket: 'Supermarket', fifo: 'FIFO lane', control: 'Production control', shipment: 'Shipment', kanban: 'Kanban', kaizen: 'Kaizen burst' };
-  var LINK_LABEL = { material: 'Material flow (plain)', push: 'Push movement', pull: 'Pull / withdrawal', info: 'Information, manual', einfo: 'Information, electronic' };
+  var TYPE_LABEL = { process: 'Process', supplier: 'Supplier', customer: 'Customer', inventory: 'Inventory', supermarket: 'Supermarket', fifo: 'FIFO lane', control: 'Production control', shipment: 'Shipment', kanban: 'Kanban', kaizen: 'Kaizen burst', level: 'Load levelling' };
+  var LINK_LABEL = { material: 'Material flow (plain)', push: 'Push movement', pull: 'Pull / withdrawal', info: 'Information, manual', einfo: 'Information, electronic', kbw: 'Withdrawal kanban loop', kbp: 'Production kanban loop' };
   function store() { try { return JSON.parse(g.localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function putStore(o) { try { g.localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } }
   function opt(v, t, sel) { return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(t) + '</option>'; }
