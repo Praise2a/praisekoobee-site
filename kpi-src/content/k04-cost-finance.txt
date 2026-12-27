@@ -268,7 +268,7 @@ ex: A $800,000 automation project produces $1.25 million of verified savings ove
 int: ROI ignores timing. Use payback and net present value alongside it for projects with long lives.
 q: Did this investment pay off, and by how much?
 rel: payback-period | npv | return-on-assets | cost-savings-realization
-learn: /frameworks/profit/ | PROFIT business case framework
+learn: /frameworks/profit/ | One-Page Gate Case (PROFIT), the business case framework
 
 ## payback-period
 n: Payback Period

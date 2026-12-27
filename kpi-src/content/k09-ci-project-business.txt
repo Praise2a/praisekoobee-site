@@ -22,7 +22,7 @@ ex: An improvement portfolio has 44 projects due to close in a quarter; 31 pass 
 int: Pair with work in progress: completing more while starting fewer is the usual path, as Little's Law predicts.
 q: Are we finishing the improvement work we start?
 rel: improvement-portfolio-wip | cost-savings-realization | sustainment-rate
-learn: /frameworks/g-framework/ | The G-Framework
+learn: /frameworks/g-framework/ | The Dual-Funnel Stage-Gate System (G-Framework)
 
 ## improvement-portfolio-wip
 mis: Counting only projects with a charter and leaving out the informal ones that take the same people | Setting a WIP limit and letting leaders add projects above it as exceptions | Reading a low count as good when projects are stalled rather than finished | Counting by project when one large project takes as much effort as five small ones
