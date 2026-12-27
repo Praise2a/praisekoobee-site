@@ -7,7 +7,7 @@
      view.sync(snap, info)       snap: TOC Sim snapshot(); info: {constraint, showConstraint, label, scrap:[n], shippedTotal}
      view.event(e)               simulator events (move, ship, scrap, start, release)
      view.render(dt)             draw one frame; dt in seconds of real time
-     view.camera(name)           'overview' | 'line' | 'top' | 'constraint' | station index
+     view.camera(name)           'overview' | 'line' | 'dock' | 'top' | 'constraint' | station index
      view.nudge(dx, dz)          orbit and zoom from buttons (accessible alternative to dragging)
      view.onPick(fn)             fn(stationIndex) when a station is clicked or tapped
      view.dispose()                                                                                                        */
@@ -15,6 +15,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 
 const PITCH = 10, QLEN = 3.6, BAY_W = 26, BAY_H = 11.5;
@@ -191,7 +192,7 @@ function create(host, opts) {
   const hemi = new THREE.HemisphereLight(0xcfd9e6, 0x3a3128, 0.9); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff1dc, 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
   const statics = new THREE.Group(), dyn = new THREE.Group(); scene.add(statics); scene.add(dyn);
-  let st = [], len = 40, x0 = 0, movers = [], lamps = [], labels = [], pickBoxes = [], beacon = null, ring = null, crane = null, fork = null, partsA = null, partsB = null, scrapFill = [], palletGrp = null, truck = null;
+  let st = [], len = 40, x0 = 0, movers = [], lamps = [], labels = [], pickBoxes = [], beacon = null, ring = null, crane = null, fork = null, partsA = null, partsB = null, scrapFill = [], palletGrp = null, dockY = null, lastShp = 0, truck = null;
   const flying = [], tmp = new THREE.Object3D(), MAXP = 1400;
   let snap = null, info = {}, t = 0, pickFn = null, disposed = false;
 
@@ -237,7 +238,7 @@ function create(host, opts) {
     const CB = builder(); CB.bx("p", 1.0, 0.9, BAY_W - 1.6, 0, 0, 0, COL.yellow); CB.bx("p", 1.3, 0.5, 0.8, 0, 0.6, -half + 1.2, 0x2a2b2c); CB.bx("p", 1.3, 0.5, 0.8, 0, 0.6, half - 1.2, 0x2a2b2c); CB.bx("p", 1.5, 0.8, 1.4, 0, -0.75, 0, 0x2a2b2c); CB.cy("m", 0.03, 0.03, 4.0, 0, -3.1, 0, 0x777777); CB.bx("m", 0.4, 0.3, 0.3, 0, -5.1, 0, COL.yellow);
     crane = toGroup(CB, M); crane.position.set(cx, 9.6, 0); dyn.add(crane); crane.userData = { a: xa + 2, b: xb - 2 };
     /* truck at the dock */
-    truck = kit.truckRig(M, { cab: 0x2f5d8c }); dyn.add(truck.group); truck.xb = xb;
+    dockY = addDock(kit, { statics }, { xEdge: xb, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 50 });
     palletGrp = new THREE.Group(); dyn.add(palletGrp);
     /* forklift on a loop through the aisle */
     fork = forkliftModel(M); dyn.add(fork); fork.userData = { a: xa + 1, b: xb - 1, z: 4.4 };
@@ -302,7 +303,7 @@ function create(host, opts) {
     },
     render(dt) {
       if (disposed) return; dt = Math.min(0.1, dt || 0.016); t += dt;
-      if (truck && truck.update && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { truck.clock = (truck.clock === undefined ? 5 : truck.clock) - dt; if (truck.clock <= 0 && !truck.run) { truck.clock = 18; const X = truck.xb; truck.start({ pts: [[X + 60, -16], [X + 32, -6], [X + 14, 0], [X + 34, 14], [X + 70, 22]], dock: 2, dwell: 3, v: 10 }); } truck.update(dt); }
+      if (dockY) { dockY.tick(dt, !(snap && (snap.shipped || 0) > 0)); const shp = info.shippedTotal != null ? info.shippedTotal : (snap && snap.shipped) || 0; if (shp < lastShp) lastShp = 0; if (Math.floor(shp / 24) > Math.floor(lastShp / 24)) dockY.request(3); lastShp = shp; }
       const w = host.clientWidth || 640, h = host.clientHeight || 400; if (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
       ctl.update();
       if (crane) { const u = crane.userData; crane.position.x = u.a + (u.b - u.a) * (0.5 + 0.5 * Math.sin(t * 0.05)); }
@@ -339,6 +340,7 @@ function create(host, opts) {
       const L = Math.max(30, st.length * PITCH), mid = 0;
       let p, tg;
       if (name === "line") { p = [x0 - PITCH * 1.3, 4.5, 9]; tg = [x0 + PITCH * 2, 1.4, 0]; }
+      else if (name === "dock") { const dx = stationX(st.length - 1) + 14; p = [dx - 6, 15, 30]; tg = [dx + 6, 0.5, 0]; }
       else if (name === "top") { p = [mid, L * 0.95, 0.01]; tg = [mid, 0, 0]; }
       else if (typeof name === "number" || name === "constraint") { const i = name === "constraint" ? (info.constraint >= 0 ? info.constraint : 0) : name, sx = stationX(Math.max(0, Math.min(st.length - 1, i))); p = [sx - 7, 6.5, 11]; tg = [sx, 1.4, 0]; }
       else { p = [mid - L * 0.26, L * 0.34, L * 0.52]; tg = [mid, 0.5, 0]; }

@@ -2,6 +2,7 @@
    It replays a run of the course's own discrete-event model (JD.vmDes.run with trace on, which gives the same results as a run without it): each process is lit by its state,
    each stock point shows the units waiting in it, finished goods leave for the customer, and backorders show when stock runs out. Nothing is decided here.
    API: window.VM3D.create(host, opts) -> view | null.  view.setRun(res), view.at(minute), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const SP = 8, MAXC = 120;
@@ -13,7 +14,7 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "The mapped value stream, left to right. The lamp over each process shows what it is doing right now. Crates are the stock waiting in front of a process; once the run starts, the chart above gives the count at each stock point. The customer is at the right.", key: [["#3ddc6a", "running"], ["#ffb000", "starved: waiting for parts"], ["#4aa3ff", "blocked: next buffer full"], ["#ff3b2f", "down"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
-  let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], truck = null, lastShip = 0, truckT = -1;
+  let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], truck = null, dockY = null, lastShip = 0, truckT = -1;
   const bufX = (j) => (j === 0 ? px[0] - 5.2 : j === n ? px[n - 1] + 5.2 : (px[j - 1] + px[j]) / 2);
 
   function build() {
@@ -24,7 +25,7 @@ function create(host, opts) {
     kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true });
     const B = kit.builder();
     px.forEach((x, i) => { kit.machineModel(kit.KIND(null, tr.names[i]), B, x, -1.5); B.bx("e", 3.6, 0.012, 0.14, x, 0.007, 2.2, 0xd9a21f); });
-    const dock = px[n - 1] + 10.5; B.bx("p", 5.5, 0.4, 5, dock, 0.2, -1.5, 0x5a6166); B.bx("p", 5.5, 2.6, 0.2, dock, 1.7, -4.2, 0x4f585d);
+    const dock = px[n - 1] + 12; dockY = addDock(kit, S, { xEdge: px[n - 1] + 8.5, z: -1.5, label: "Customer", logo: "CUSTOMER", cab: 0x2d6f9f, ambient: false });
     B.bx("e", (n + 2) * SP, 0.012, 0.1, 0, 0.006, 3.4, 0x2d8f9f);
     statics.add(kit.toGroup(B, M));
     /* stock points: crate instances and cap frames */
@@ -39,8 +40,8 @@ function create(host, opts) {
       const wb = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.5, 0.62), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.5 })); wb.position.set(x, 1.35, 0.1); wb.visible = false; dyn.add(wb); wipBoxes.push(wb); });
     dockLab = kit.labelSprite(); dockLab.scale.set(4.2, 1.3, 1); dockLab.position.set(dock, 5.0, -1.5); dyn.add(dockLab);
     clockLab = kit.labelSprite(); clockLab.scale.set(4.4, 1.35, 1); clockLab.position.set(0, 8.2, -9); dyn.add(clockLab);
-    truck = kit.truckRig(M, { cab: 0x2d6f9f }); dyn.add(truck.group);
-    lastShip = 0; truck.run = null; truck.group.visible = false; view.camera("overview");
+    
+    lastShip = 0; view.camera("overview");
   }
   function snapAt(m) { const i = Math.max(0, Math.min(tr.rows.length - 1, Math.floor(m / tr.dt))); return tr.rows[i]; }
   const view = {
@@ -66,7 +67,7 @@ function create(host, opts) {
       }
       const sh = r.ship; dockLab.draw("Customer", "shipped " + sh + (r.back > 0 ? " \u00b7 backorder " + r.back : ""), r.back > 0);
       clockLab.draw("Day " + day + " of " + res.settings.days, "minute " + Math.floor(tm % avail) + " of " + avail + (day <= res.settings.warmDays ? " \u00b7 warm-up" : ""), false);
-            if (sh > lastShip && !truck.run && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { const X = bufX(n) + 10.5; truck.start({ pts: [[X + 34, 9], [X + 14, 4.5], [X + 9, 3], [X - 22, 8]], dock: 2, dwell: 1.4, v: 12 }); } lastShip = sh; truck.update(dt);
+            if (sh > lastShip && dockY) dockY.request(Math.min(3, sh - lastShip)); lastShip = sh; if (dockY) dockY.update(dt);
       S.draw();
     },
     camera(name) {
@@ -74,7 +75,7 @@ function create(host, opts) {
       if (name === "top") S.camera([0, Math.max(36, w * 0.7), 0.01], [0, 0, 0]);
       else if (name === "left") S.camera([-hx, 8, 17], [-hx, 1.2, -0.5]);
       else if (name === "right") S.camera([hx * 0.8, 8, 17], [hx * 0.8, 1.2, -0.5]);
-      else if (name === "customer") S.camera([bufX(n) + 6, 6, 13], [bufX(n) + 5, 1.4, -1]);
+      else if (name === "customer") S.camera([bufX(n) + 14, 13, 27], [bufX(n) + 12, 0.5, -1]);
       else S.camera([0, w * 0.26, w * 0.42], [0, 1.2, -0.5]);
     },
     nudge: S.nudge, dispose() { S.dispose(); }

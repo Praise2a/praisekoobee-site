@@ -2,6 +2,7 @@
    The view draws one period of the trace from JD.pk.trace and never decides anything: bins on the rack are stock, bins on the conveyor are containers being made,
    cards on the board are free cards, the customer line goes red when a period is short.
    API: window.PK3D.create(host, opts) -> view | null.  view.show(step, frac, info), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const RACK_COLS = 8, RACK_TIERS = 3, RACK_SLOTS = 24, RACK_X0 = -3.85, RACK_DX = 1.1, RACK_Z = -3, CONV_X0 = -17, CONV_X1 = -6, CONV_Y = 0.95, CONV_Z = -3;
@@ -40,7 +41,7 @@ function create(host, opts) {
   kit.person(B, 14.4, -0.2, Math.PI * 0.5, 0xf08a2a); kit.person(B, 14.6, 2.6, Math.PI * 0.5, 0xd8e02a);
   B.bx("m", 0.12, 4.6, 0.12, 12.2, 2.3, -5.4, 0x4f585d); B.bx("m", 4.0, 0.12, 0.12, 14.2, 4.6, -5.4, 0x4f585d);
   /* finished pallets and the truck at the dock */
-  const truck = kit.truckRig(M, { cab: 0x2f5d8c }); dyn.add(truck.group); const RMq = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; let truckClock = 6;
+  const dockY = addDock(kit, S, { xEdge: 26, z: 0, label: "Customer pickup", logo: "CUSTOMER", cab: 0x2f5d8c, ambientFirst: 8, ambientEvery: 45 }); let takenAcc = 0, lastPer = -1;
   statics.add(kit.toGroup(B, M));
   /* floor markings for the overflow stock area and walkways */
   const mk = new THREE.Mesh(new THREE.PlaneGeometry(FLOOR.cols * 1.12 + 1, FLOOR.rows * 1.0 + 1), new THREE.MeshBasicMaterial({ map: kit.hatch(), transparent: true, opacity: 0.35, depthWrite: false })); mk.rotation.x = -Math.PI / 2; mk.position.set(FLOOR.x0 + FLOOR.cols * 0.56 - 0.5, 0.012, FLOOR.z0 + FLOOR.rows * 0.5 - 0.5); statics.add(mk);
@@ -81,7 +82,8 @@ function create(host, opts) {
       prev = last;
     },
     render(dt) {
-      if (S.disposed) return; dt = Math.min(0.1, dt || 0.016); t += dt; if (!RMq) { truckClock -= dt; if (truckClock <= 0 && !truck.run) { truckClock = 16; truck.start({ pts: [[80, -22], [52, -10], [40, -8], [30, -24], [-10, -34]], dock: 2, dwell: 3, v: 10 }); } truck.update(dt); } const C = info.C, push = info.mode === "push", st = last;
+      if (S.disposed) return; dt = Math.min(0.1, dt || 0.016); t += dt; dockY.tick(dt, !(last && last.t > 0)); const C = info.C, push = info.mode === "push", st = last;
+      if (st && st.t !== lastPer) { if (st.t < lastPer) takenAcc = 0; lastPer = st.t; takenAcc += st.x || 0; if (takenAcc >= 36) { takenAcc -= 36; dockY.request(3); } } /* one truck for every 36 units the customer line takes */
       let nb = 0, nf = 0, nc = 0;
       /* forklift shuttle: it drives to the customer when a withdrawal has just happened */
       const fx = st && st.x > 0 ? -2 + (11 - (-2)) * Math.min(1, frac * 1.6) : -2 + 13 * Math.max(0, 1 - frac * 1.2); fork.position.set(fx, 0, 2.2); fork.rotation.y = Math.PI / 2;
