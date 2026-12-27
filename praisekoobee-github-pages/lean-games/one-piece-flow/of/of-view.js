@@ -4,6 +4,7 @@ import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { applySky } from "/lean-games/lg-sky.js";
 import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
@@ -71,7 +72,7 @@ OFV.create = function (canvas, stage, labelRoot) {
   const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1e23); scene.fog = new THREE.Fog(0x1a1e23, 110, 260);
+  const scene = new THREE.Scene(); applySky(THREE, scene);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(36, 1.7, 0.5, 400);
   camera.position.set(...PRESETS.all.p);
@@ -80,8 +81,8 @@ OFV.create = function (canvas, stage, labelRoot) {
   const clampT = { min: new THREE.Vector3(-10, 0, -20), max: new THREE.Vector3(72, 4, 20) };
 
   /* ---------- light ---------- */
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.9); sun.position.set(26, 44, 24); sun.target.position.set(31, 0, 0); sun.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(26, 44, 24); sun.target.position.set(31, 0, 0); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 30; sc.bottom = -30; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 

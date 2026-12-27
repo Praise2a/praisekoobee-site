@@ -11,7 +11,7 @@ const DEP = [24, 18, 13, 7.2, 11, 17];                                      // h
 const ZCOL = [0x2c3946, 0x2b4152, 0x2a4a60, 0x44494d, 0x2b4d47, 0x2c5640];
 const DRV = { safety: 0xe5533d, quality: 0x3f8fe0, cost: 0x2fb870, delivery: 0x9a6ee0, people: 0xe8b83a, none: 0x8d949b };
 const PRESETS = {
-  all: { p: [-1, 58, 34], t: [-1, 0, 1.5] },
+  all: { p: [-1, 48, 29], t: [-1, 0, 1.5] },
   intake: { p: [-19, 30, 18], t: [-19, 0, 1] },
   neck: { p: [1.5, 17, 19], t: [1.5, 0.5, 0] },
   after: { p: [15, 30, 18], t: [15, 0, 1] },
@@ -37,12 +37,12 @@ RFV.create = function (canvas, stage, labelRoot) {
   controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 6; controls.maxDistance = 110; controls.screenSpacePanning = false;
   const clampT = { min: new THREE.Vector3(-36, 0, -16), max: new THREE.Vector3(36, 6, 16) };
 
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.9); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -42; sc.right = 42; sc.top = 24; sc.bottom = -24; sc.near = 5; sc.far = 120; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
 
   /* ---------- ground and funnel floor ---------- */
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshStandardMaterial({ color: 0x20262d, roughness: 0.9 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshStandardMaterial({ color: 0x2c333b, roughness: 0.9 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
     const stripe = canvasTex(128, 128, (g, w, h) => { g.fillStyle = "#3a1714"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e8b83a"; g.lineWidth = 16; for (let i = -h; i < w + h; i += 40) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h, 0); g.stroke(); } });
   for (let i = 0; i < 6; i++) {
