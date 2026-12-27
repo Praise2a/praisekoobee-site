@@ -19,9 +19,9 @@ export function partPurchase(c,plant,id,supplier,qty){
  g.parts={...state,next:state.next+1,orders:[...state.orders,order]};return true
 }
 export function cancelPartPurchase(g,id){const p=g.parts?.orders.find(p=>p.id===id);if(!p||!open(p)||g.elapsed||g.index>=g.limit)return false;g.parts={...g.parts,orders:g.parts.orders.map(x=>x===p?{...x,status:'Cancelled',closed:g.index}:x)};return true}
-export function sparePlan(g){
+export function sparePlan(g,hse=null){
  if(!g.parts?.enabled)return null
- const state=g.parts,due=state.orders.filter(p=>open(p)&&p.due<=g.index).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id)),reason=workforcePlan(g)?.receivingHold?'Receiving crew unavailable':g.mill.event===1&&!g.mill.eventResponse?'Inbound disruption':''
+ const state=g.parts,due=state.orders.filter(p=>open(p)&&p.due<=g.index).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id)),reason=hse?.logisticsHold?'Safety management logistics restriction':workforcePlan(g)?.receivingHold?'Receiving crew unavailable':g.mill.event===1&&!g.mill.eventResponse?'Inbound disruption':''
  return {index:g.index,plant:state.plant,lots:state.lots,receipts:reason?[]:due,delayed:reason?due.map(p=>({id:p.id,part:p.part,qty:p.qty,reason})):[]}
 }
 export function closeParts(g,row){

@@ -72,7 +72,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
- const workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,rollingHold=!!plan.scadaHold||crewHold
+ const workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
+ if(hse){row.hse=structuredClone(hse);if(hse.lineHold)row.events.push('Safety management rolling restriction');if(hse.logisticsHold)row.events.push('Safety management logistics restriction');if(hse.siteHold)row.events.push('Safety management site restriction');for(const a of hse.actions)row.events.push(a.id+' · corrective action scheduled');for(const d of hse.deferred)row.events.push(d.id+' · corrective action deferred')}
  if(workforce){row.workforce=structuredClone(workforce);row.workforceHold=crewHold;row.workforceDispatchHold=workforce.dispatchHold}
  const incident=t.event||0,respond=!!incident&&!!t.eventResponse
  t.eventResponse=false
@@ -90,8 +91,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(modeled)row.componentCondition.open={...t.components}
  row.condition=conditions[incident]
  row.opening=t.stock??350
- row.received=event===1||workforce?.receivingHold?0:(plan.delivery??240)
- row.expedited=plan.rush&&!workforce?.receivingHold?120:0
+ row.received=event===1||workforce?.receivingHold||hse?.logisticsHold?0:(plan.delivery??240)
+ row.expedited=plan.rush&&!workforce?.receivingHold&&!hse?.logisticsHold?120:0
  row.slitLimit=(event===4&&!workforce?160:320)+(plan.second?160:0)
  if(workforce?.slitLimit!=null)row.slitLimit=Math.min(row.slitLimit,workforce.slitLimit+(plan.second?160:0))
  if(workforce){
@@ -111,7 +112,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.inspectionHold=!!t.inspectionHold||workforce?.qualityAvailable===false
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
- row.slots=row.inspectionHold||workforce?.dispatchHold||plan.qaGlobalHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
+ row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
  row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900+(row.physical?.freight||0)
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
@@ -149,7 +150,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   if(issue?.delay)row.events.push('Emergency spare sourcing · '+issue.delay.toFixed(2)+' h delay · $'+issue.cost.toFixed(0)+' parts')
   if(emergency)row.events.push('Qualified emergency maintenance callout · additional $2,200 and 1.5 h');if(thin)row.events.push('Reduced maintenance crew · additional 0.5 h');if(failed){row.failures++;row.station=i}
  }
- if(plan.service>=0){if(workforce?.maintenance===0||workforce?.maintenanceHold)row.events.push('Planned service deferred · required workforce coverage unavailable');else service(plan.service,false,plan.component)}
+ if(plan.service>=0){if(hse?.siteHold)row.events.push('Planned service deferred · managed site safety restriction');else if(workforce?.maintenance===0||workforce?.maintenanceHold)row.events.push('Planned service deferred · required workforce coverage unavailable');else service(plan.service,false,plan.component)}
  // Only the most exposed asset can fail in one shift.
  const critical=t.wear.indexOf(Math.max(...t.wear))
  const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
@@ -185,7 +186,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
+ row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
@@ -206,7 +207,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.checks=(checks?850:0)+(plan.qaVerificationCost||0)
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
- row.idle=Math.max(0,available)
+ if(hse)row.safetyManagementHours=hse.lineHold?Math.max(0,available):0
+ row.idle=Math.max(0,available-(row.safetyManagementHours||0))
  const increases=[7,10*u.wearFactor,8].map(rate=>rate*wearRate*row.run/12)
  if(modeled){ageComponents(t,increases);row.componentCondition.close={...t.components}}
  else t.wear=t.wear.map((v,i)=>Math.min(100,v+increases[i]))
@@ -215,7 +217,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.endWear=t.wear.slice()
  row.scrap=row.gross-row.good
  row.late=t.orders.filter(o=>!o.ship&&o.due<=d).length*3000
- row.actionSpend=(t.tasks||[]).reduce((v,a)=>v+(a.done===d?(a.budget||0):0),0)
+ row.actionSpend=(t.tasks||[]).reduce((v,a)=>v+(a.done===d?(a.budget||0):0),0)+(hse?.actionSpend||0)
  row.escalationCost=250*(t.tasks||[]).filter(a=>a.created&&!a.done&&a.due<d).length
  if(event===6)row.eventCost+=68*row.gross
  row.cost=row.eventCost+row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost

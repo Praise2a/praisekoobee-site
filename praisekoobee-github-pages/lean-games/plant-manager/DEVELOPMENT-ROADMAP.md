@@ -18,7 +18,7 @@ This roadmap records the twelve original functional areas and the seven-release 
 - **SCADA:** named equipment, data, alarms, and safe simulation-only decisions share the campaign timeline.
 - **ERP:** orders, production and procurement traceability with actual lead times and WIP status.
 - **CMMS:** asset/component history, parts and qualified resources; recorded failures feed reliability.
-- **Safety:** incident investigation, training verification, observations, emergency accountability and effectiveness records; no real-world authorization implied.
+- **Safety:** Optional persistent managed safety observations and modeled high-risk breakdown/exercise follow-ups; evidence investigations, named corrective action owners, actual accountable spend, crew training exercises, independent simulated verification, effectiveness review, scope-specific line/logistics/site restrictions, handover and SCADA integration. No real-world incident or authorization implied. Remaining: individual training qualification matrix and deeper incident severity / recurrence modeling.
 - **Finance:** consistent cash, inventory, budgets and statement reconciliation.
 - **Engineering Labs:** all nine read common history and write explicitly approved training improvements.
 - **Production meetings:** production, maintenance, quality, safety, logistics, finance and HR report from the same state, including staffing gaps and relief costs; actions persist and close with evidence.
