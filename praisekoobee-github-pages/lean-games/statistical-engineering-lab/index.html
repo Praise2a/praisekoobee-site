@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistical Engineering Lab — From Fundamentals to Master Black Belt | Engineering Lab</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="bar"><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><span>Independent Minitab training</span></div>
+<div class="bar"><h1>Statistical Engineering Lab <small>— From Fundamentals to Master Black Belt</small></h1><button id="catalog">Curriculum <span id="score"></span> ↗</button></div></header>
+<main>
+<div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size"></small></div><div><button id="restore">Load example</button> <button id="importBtn">Import CSV / Excel</button><input type="file" hidden id="file" accept=".csv,.xlsx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
+<p id="msg" role="alert"></p>
+<div class="layout">
+<aside>
+<section><h2>Analysis</h2><label>Method<select id="method"></select></label><label>Response (Y)<select id="response"></select></label><label id="by"><span id="xlabel">Factor</span><select id="factor"></select></label>
+<label id="param" hidden>Target mean<input type="number" step="any" id="target" value="5"></label>
+<label id="confidence">Confidence level<select id="level"><option>90</option><option selected>95</option><option>99</option></select></label>
+<button class="action" id="run">Run analysis →</button></section>
+<section><div class="bar"><h2>Worksheet</h2><button id="add">+ Row</button></div><div class="scroll" id="sheet"></div><small>Edit cells directly. Blank observations are excluded. Data stays in this tab. Export before leaving.</small></section>
+</aside>
+<article><section><div class="bar"><span class="tag">Session output</span><div class="switch"><button id="teach" aria-pressed="true">Training</button><button id="stats" aria-pressed="false">Statistical</button></div></div>
+<h2 id="heading"></h2><p id="counts"></p><div id="result"></div><div id="plot"></div>
+<div id="actions"><button id="svg">Save graph ↓</button> <button id="edit">Edit graph</button></div>
+<div id="settings" hidden><label>Chart title<input id="custom"></label><label>Mark color <input id="color" type="color" value="#1965ac"></label></div></section>
+<section id="lesson"></section></article></div>
+<footer>Independent educational implementation. Menu labels and defaults may differ by Minitab version. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/">Official help</a> · <a href="Pipe-Shifts.csv" download>Example data</a> · <a href="licenses.txt">Libraries</a></footer>
+</main>
+<dialog><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods and planned topics" aria-label="Search curriculum"><div id="list"></div></dialog>
+<script src="vendor.js"></script><script type="module" src="app.js"></script></html>
