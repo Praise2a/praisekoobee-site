@@ -1,21 +1,22 @@
-import {attributes,attributeReport,attributePlot} from './attributes.js?v=attr15'
-import {rules} from './signals.js?v=attr15'
+import {capability,capabilityReport,capabilityPlot} from './capability.js?v=cap16'
+import {attributes,attributeReport,attributePlot} from './attributes.js?v=cap16'
+import {rules} from './signals.js?v=cap16'
 let inspections
-const exampleFor=i=>i>=30?inspections:i>=27?controlData:example
+const exampleFor=i=>i>=30&&i<=33?inspections:i>=27?controlData:example
 function selectedTests(){return [...document.querySelectorAll('#testChoices input:checked')].map(el=>+el.value)}
-import {control,controlPlot,controlReport} from './control.js?v=attr15'
+import {control,controlPlot,controlReport} from './control.js?v=cap16'
 let controlData
 const planning=i=>i>=18&&i<27
-import {designs,design,designReport} from './design.js?v=attr15'
-import {plan,planReport,planPlot} from './power.js?v=attr15'
-import {spreadPlot} from './report.js?v=attr15'
+import {designs,design,designReport} from './design.js?v=cap16'
+import {plan,planReport,planPlot} from './power.js?v=cap16'
+import {spreadPlot} from './report.js?v=cap16'
 const countStudy=i=>i===13||i===14
-import {rates,rateReport,ratePlot} from './rates.js?v=attr15'
-import {procedure as guide} from './procedures.js?v=attr15'
-import {report} from './report.js?v=attr15'
-import {foundation} from './notation.js?v=attr15'
-import {studies} from './studies.js?v=attr15'
-import {analyze,lessons,fmt} from './methods.js?v=attr15'
+import {rates,rateReport,ratePlot} from './rates.js?v=cap16'
+import {procedure as guide} from './procedures.js?v=cap16'
+import {report} from './report.js?v=cap16'
+import {foundation} from './notation.js?v=cap16'
+import {studies} from './studies.js?v=cap16'
+import {analyze,lessons,fmt} from './methods.js?v=cap16'
 import {esc,plot} from './plot.js?v=ci13'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
@@ -103,7 +104,7 @@ function showStep(i){
   ['Method selection',name,a.why,'Mathematical foundation',foundation(k),'Conditions and limits',concept],
   k>=18?['Sampling plan','Sampling units',a.sample]:countStudy(k)?['Sampling plan','Count inspection outcomes',a.sample,'Check the design','Use independent random samples and one consistent rejection rule. Avoid repeated trials on the same tube.']:['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
   [name+' in Minitab'],
-  k>=27?['Run the analysis','Production sequence','Select a numeric response in time order. Keep consecutive rows together and run the analysis.']:planning(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
+  k===34?['Run the analysis','Specifications','Enter engineering limits and a target in the same units as the response. Use size 1 for individual readings, 2–8 for Rbar or 9–100 for Sbar. Run the analysis.']:k>=27?['Run the analysis','Production sequence','Select a numeric response in time order. Keep consecutive rows together and run the analysis.']:planning(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
   ['Read the figure','Graph guide',concept],
   ['Interpret the evidence','Reading the results',a.read],
   ['Engineering decision','Follow-up and verification',a.act],
@@ -114,7 +115,7 @@ function showStep(i){
  const hint=!guided()&&![1,5,9].includes(i)
  const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
  $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
- '<small>'+(k>=30?'Inspection data · One row per sample in time order.':planning(k)?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
+ '<small>'+(k>=30&&k<=33?'Inspection data · One row per sample in time order.':planning(k)?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
  Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 }
 steps.forEach((name,i)=>{
@@ -222,10 +223,17 @@ function method(unlocked=false){
   load(exampleFor(k),k>=27?'Pipe mill · Control charts':'Pipe mill · Wall thickness',true)
   for(const cell of document.querySelectorAll('#sheet input'))cell.readOnly=challenge()
  }
- $('subgroup').parentElement.hidden=k<28||k>=30
- $('special').hidden=k<27
+ $('capSettings').hidden=k!==34
+ $('subgroup').min=k===34?1:2
+ $('subgroup').parentElement.hidden=k<28||(k>=30&&k<=33)
+ if(k===34&&(previous!==k||challenge())){
+  $('lsl').value=4.95
+  $('nominal').value=5
+  $('usl').value=5.05
+ }
+ $('special').hidden=k<27||k===34
  if(k>=27&&(previous!==k||challenge())){
-  $('testChoices').innerHTML=rules.slice(0,k>=30?4:8).map((name,i)=>'<label><input type="checkbox" value="'+(i+1)+'" '+(i?'':'checked')+'>'+ (i+1)+' · '+name+'</label>').join('')
+  $('testChoices').innerHTML=rules.slice(0,k>=30&&k<=33?4:8).map((name,i)=>'<label><input type="checkbox" value="'+(i+1)+'" '+(i?'':'checked')+'>'+ (i+1)+' · '+name+'</label>').join('')
   $('testHint').textContent=(k<30?'Tests 5–8 apply only to the upper chart. ':'')+'More tests increase false alarms. Select before reviewing data.'
  }
  if(previous!==k||challenge())$('subgroup').value=k===29?10:5
@@ -245,13 +253,13 @@ function method(unlocked=false){
  $('by').hidden=![0,3,4,5,7,10,11,16,17,30,31,33].includes(k)
  $('levels').hidden=![10,16].includes(k)
  $('known').hidden=k!==12
- $('ylabel').textContent=k>=30?'Count (Y)':k===11?'First reading (Y₁)':'Response (Y)'
+ $('ylabel').textContent=k>=30&&k<=33?'Count (Y)':k===11?'First reading (Y₁)':'Response (Y)'
  $('nullLabel').textContent=k===15?'Hypothesized σ₀':k===16?'Hypothesized ratio σ₁/σ₂':[10,11].includes(k)?'Hypothesized difference (Δ₀)':'Target mean (μ₀)'
  if(previous!==k){$('target').value=k===15?0.02:k===16?1:[10,11].includes(k)?0:5;$('sigma').value=''}
- $('xlabel').textContent=k>=30?(k===33?'Exposure column':'Inspected count column'):k===11?'Second reading (Y₂)':[5,7].includes(k)?'Predictor (X)':'Factor (X)'
+ $('xlabel').textContent=k>=30&&k<=33?(k===33?'Exposure column':'Inspected count column'):k===11?'Second reading (Y₂)':[5,7].includes(k)?'Predictor (X)':'Factor (X)'
  if(sample()){
-  $('factor').value=k>=30?[1,7,0,5][k-30]:k===11?3:[5,7].includes(k)?1:2
-  $('response').value=k>=30?[2,3,4,6][k-30]:k>=27?1:k===11?1:[12,15].includes(k)?4:3
+  $('factor').value=k>=30&&k<=33?[1,7,0,5][k-30]:k===11?3:[5,7].includes(k)?1:2
+  $('response').value=k>=30&&k<=33?[2,3,4,6][k-30]:k>=27?1:k===11?1:[12,15].includes(k)?4:3
   $('target').value=k===15?0.02:k===16?1:[10,11].includes(k)?0:5
   $('sigma').value=0.02
   $('level').value=95
@@ -279,6 +287,7 @@ function draw(){
  $('saveInterval').hidden=true
  if(!model)return
  const y=columns[$('response').value],x=columns[$('factor').value]
+ if(k===34){$('plot').innerHTML=capabilityPlot(model,$('custom').value||'Process Capability Report for '+y,$('color').value,y);return}
  if(k>=30){$('plot').innerHTML=attributePlot(model,$('custom').value||lessons[k][0]+' Chart of '+y,$('color').value);return}
  if(k>=27){$('plot').innerHTML=controlPlot(model,$('custom').value||lessons[k][0]+' Chart of '+y,$('color').value);return}
  if(planning(k)){$('plot').innerHTML=planPlot(model,$('custom').value,$('color').value);return}
@@ -308,10 +317,10 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=k===34?capability(rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=planning(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
-  $('counts').textContent=k>=30?rows.length+' inspections in worksheet order':k>=27?rows.length+' readings · '+(k===27?'Moving range of 2':model.panels[0].values.length+' subgroups of '+model.n):k===26?model.spread:planning(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
-  $('result').innerHTML=(k>=30?attributeReport(model):k>=27?controlReport(model):k>=22?designReport(model):planning(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
+  $('counts').textContent=k===34?rows.length+' readings · Subgroup size '+model.n+' · '+model.method:k>=30?rows.length+' inspections in worksheet order':k>=27?rows.length+' readings · '+(k===27?'Moving range of 2':model.panels[0].values.length+' subgroups of '+model.n):k===26?model.spread:planning(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
+  $('result').innerHTML=(k===34?capabilityReport(model):k>=30?attributeReport(model):k>=27?controlReport(model):k>=22?designReport(model):planning(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
   $('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){
    const debrief=document.createElement('div')
@@ -321,7 +330,7 @@ function run(){
  }catch(e){invalidate(e.message)}
 }
 $('run').onclick=run;$('method').onchange=method
-for(const id of ['subgroup','response','factor','target','level','sigma','first','second'])$(id).onchange=()=>{$('custom').value='';if(guided())run();else invalidate()}
+for(const id of ['lsl','nominal','usl','subgroup','response','factor','target','level','sigma','first','second'])$(id).onchange=()=>{$('custom').value='';if(guided())run();else invalidate()}
 $('sigma').oninput=$('target').oninput=()=>invalidate()
 for(const id of ['teach','stats'])$(id).onclick=()=>{
  $('lesson').hidden=id==='stats'
@@ -369,7 +378,7 @@ function list(){
  })
  const groups=new Map()
  for(const [family,item] of topics){
-  if(lessons.some(([name])=>name.toLowerCase()===item.toLowerCase())||!(family+item).toLowerCase().includes(q))continue
+  if((family==='Capability'&&item==='Normal')||lessons.some(([name])=>name.toLowerCase()===item.toLowerCase())||!(family+item).toLowerCase().includes(q))continue
   if(!groups.has(family))groups.set(family,[])
   groups.get(family).push(item)
  }
@@ -380,7 +389,7 @@ $('search').oninput=list
 try{
  inspections=Papa.parse(await (await fetch('Pipe-Inspection.csv')).text(),{skipEmptyLines:true}).data
  controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=attr15')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=cap16')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}

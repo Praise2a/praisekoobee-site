@@ -84,7 +84,7 @@ lessons.push(
 )
 
 // Evaluate log Φ directly in the far left tail to avoid cancellation.
-function logPhi(z){
+export function logPhi(z){
  if(z < -6){
   let tail=0
   for(let i=30;i>0;i--)tail=i/(-z+tail)
@@ -256,3 +256,5 @@ for(const [name,meaning,q,right,wrong,why] of [
  ['C','Number of defects per fixed inspection area','When is a C chart appropriate?','Equal inspection opportunity','Different inspected lengths each period','Use a U chart when exposure changes.'],
  ['U','Defects per unit of exposure','How many defects per metre are 12 indications over 80 m?','0.15','6.67','Divide defects by inspected length.']
 ])lessons.push([name,'Stat → Control Charts → Attributes Charts → '+name,'Keep inspection order.',meaning+'. Green shows the expected value. Red lines show three-sigma limits. Red squares mark the last point of each detected pattern. Tests 2–4 look for runs, trends and alternation.',q,right,wrong,why])
+
+lessons.push(['Normal Capability Analysis','Stat → Quality Tools → Capability Analysis → Normal','Use measurements in production order.','The histogram shows observed frequencies. The dashed curve uses within-subgroup variation and the solid curve uses overall variation. Compare both with the lower specification limit (LSL), upper specification limit (USL) and target. Specifications come from engineering requirements. Control limits come from the process.','Which index reflects overall spread and proximity to the nearest specification?','Ppk','Cp','Ppk uses the overall standard deviation and the nearer specification. Cp compares the tolerance width with six within-process standard deviations.'])

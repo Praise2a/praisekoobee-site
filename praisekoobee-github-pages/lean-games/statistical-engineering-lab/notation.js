@@ -132,3 +132,12 @@ for(const [definition,value,center,sd] of [
  [tex`Count defects $c_i$ in each of $m$ equal inspection areas. Let $\bar c=\sum_i c_i/m$.`,tex`c_i`,tex`\bar c`,tex`\sqrt{\bar c}`],
  [tex`For defects $c_i$ and exposure $n_i$, let $\bar u=\sum_i c_i/\sum_i n_i$.`,tex`u_i=c_i/n_i`,tex`\bar u`,tex`\sqrt{\bar u/n_i}`]
 ])formulas.push([definition,['Plotted value',value],['Center line',tex`CL_i=`+center],['Standard deviation',tex`\sigma_i=`+sd],['Control limits',tex`LCL_i=\max(0,CL_i-3\sigma_i),\quad UCL_i=CL_i+3\sigma_i`]])
+
+formulas.push([tex`Let $L$ and $U$ denote the lower and upper specification limits, $T$ the target and $N$ the number of readings. Use $\hat\sigma_w$ for within variation and $s$ for overall variation. For each model set $Z_L=(\bar Y-L)/\sigma$ and $Z_U=(U-\bar Y)/\sigma$.`,
+ ['Within estimate by subgroup size',tex`\hat\sigma_w=\begin{cases}\overline{MR}/d_2(2)& n=1\\\bar R/d_2(n)&2\le n\le8\\\bar S/c_4(n)&n\ge9\end{cases}`],
+ ['Overall standard deviation',tex`s=\sqrt{\frac{\sum_i(Y_i-\bar Y)^2}{N-1}}`],
+ ['Potential capability',tex`C_p=\frac{U-L}{6\hat\sigma_w},\quad C_{pk}=\frac{\min(\bar Y-L,U-\bar Y)}{3\hat\sigma_w}`],
+ ['Overall capability',tex`P_p=\frac{U-L}{6s},\quad P_{pk}=\frac{\min(\bar Y-L,U-\bar Y)}{3s}`],
+ ['Target-adjusted capability',tex`C_{pm}=\frac{\min(T-L,U-T)}{3\sqrt{N^{-1}\sum_i(Y_i-T)^2}}`],
+ ['Expected nonconformance',tex`p=\Phi(-Z_L)+\Phi(-Z_U),\qquad \mathrm{PPM}=10^6p`],
+ ['Sigma levels',tex`Z_{\rm nearest}=\min(Z_L,Z_U),\qquad Z_{\rm Bench}=-\Phi^{-1}(p)`]])
