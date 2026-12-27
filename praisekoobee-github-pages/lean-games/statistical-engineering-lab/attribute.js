@@ -1,4 +1,4 @@
-import {controlPlot,controlTable,controlRules} from './spc.js?v=attribute15'
+import {controlPlot,controlTable,controlRules} from './spc.js?v=pchart16'
 const sum=x=>x.reduce((a,b)=>a+b,0)
 const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(6)).toString():'—'
 const names=['P','NP','C','U'],labels=['Proportion defective','Number defective','Defects per subgroup','Defects per inspected unit']
@@ -28,11 +28,14 @@ export function attribute(k,rows,y,x,opt={}){
  const estimate=total/(isC?data.length:exposure)
  const historical=String(opt.history??'').trim()!=='',base=historical?Number(opt.history):estimate
  if(!Number.isFinite(base)||base<0||(binomial&&base>1))throw Error('Historical '+(binomial?'proportion must be between 0 and 1.':'defect mean must be nonnegative.'))
+ const fixedLimit=j===0&&opt.limitSize!=null
+ const limitSize=fixedLimit?Number(opt.limitSize):null
+ if(fixedLimit&&(!Number.isSafeInteger(limitSize)||limitSize<1))throw Error('Enter a positive whole assumed subgroup size for the P chart limits.')
  const points=data.map(({id,d,n})=>{
   const v=j===0||j===3?d/n:d
   const cl=j===1?n*base:base
-  const se=j===0?Math.sqrt(base*(1-base)/n):j===1?Math.sqrt(n*base*(1-base)):isC?Math.sqrt(base):Math.sqrt(base/n)
-  return {id,d,n,v,cl,se,lcl:Math.max(0,cl-3*se),ucl:Math.min(j===0?1:j===1?n:Infinity,cl+3*se),tests:[]}
+  const se=j===0?Math.sqrt(base*(1-base)/(limitSize??n)):j===1?Math.sqrt(n*base*(1-base)):isC?Math.sqrt(base):Math.sqrt(base/n)
+  return {id,d,n,limitN:limitSize??n,v,cl,se,lcl:Math.max(0,cl-3*se),ucl:Math.min(j===0?1:j===1?n:Infinity,cl+3*se),tests:[]}
  })
  const degenerate=base===0||(binomial&&base===1)
  const selected=degenerate?[1]:(opt.tests??(opt.extra?[1,2,3,4]:[1]))
@@ -42,18 +45,22 @@ export function attribute(k,rows,y,x,opt={}){
  const warnings=[]
  if(degenerate)warnings.push('Baseline has zero modeled variation. Limits collapse; collect a longer baseline or use a suitable rare-event method.')
  if(sparse&&!degenerate)warnings.push('Some groups have small expected counts. Three-sigma limits may be inaccurate for sparse or highly discrete data.')
+ if(fixedLimit&&variable){
+  warnings.push('The assumed subgroup size affects control limits and signals only; each observed proportion and the baseline still use actual inspected totals.')
+  if(Math.min(...data.map(r=>r.n))/Math.max(...data.map(r=>r.n))<.8)warnings.push('Inspection sizes differ substantially. Minitab recommends using actual subgroup sizes when they differ significantly.')
+ }
  if(points.length<25)warnings.push('Fewer than 25 groups: treat estimated limits as preliminary.')
  let note=signals.length?signals.length+' subgroup(s) signal under the enabled tests. Investigate the inspection and process records for special causes before changing process settings.':'No signals under the enabled tests. This is not proof of stability or product conformance.'
- return {k,j,name:names[j],label:labels[j],points,signals,base,estimate,historical,variable,exposure,total,extra:selected.length>1,selected,degenerate,warnings,note}
+ return {k,j,name:names[j],label:labels[j],points,signals,base,estimate,historical,variable,fixedLimit,limitSize,exposure,total,extra:selected.length>1,selected,degenerate,warnings,note}
 }
 export function attributeReport(m){
  const range=key=>{const a=m.points.map(x=>x[key]);return fmt(Math.min(...a))+(Math.min(...a)===Math.max(...a)?'':' – '+fmt(Math.max(...a)))}
  const a=m.points[0],sample=m.j===0||m.j===3?fmt(a.d)+' / '+fmt(a.n)+' = '+fmt(a.v):fmt(a.d)
  const warning=m.warnings.length?'<div class="spc-warning"><strong>Assumption checks</strong><ul>'+m.warnings.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>':''
  return '<h3>Process parameters</h3>'+controlTable(['Statistic','Value'],[['Inspection subgroups',m.points.length],[m.j<2?'Defective tubes':'Defects',fmt(m.total)],['Total inspection exposure',fmt(m.exposure)],['Observed '+(m.j<2?'proportion':m.j===2?'mean defects per subgroup':'defects per unit'),fmt(m.estimate)],['Control-chart baseline ('+(m.historical?'historical':'estimated')+')',fmt(m.base)]])+
- '<h3>Control limits'+(m.variable?' (subgroup-specific)':'')+'</h3>'+controlTable(['LCL','Center line','UCL'],[[range('lcl'),range('cl'),range('ucl')]])+
- '<h3>Special-cause tests</h3><p>Enabled tests: '+(m.selected.join(', ')||'none')+'.'+'</p>'+
+ '<h3>Control limits'+(m.fixedLimit?' (assumed subgroup size '+m.limitSize+')':m.variable?' (subgroup-specific)':'')+'</h3>'+controlTable(['LCL','Center line','UCL'],[[range('lcl'),range('cl'),range('ucl')]])+
+ (m.j===0?'<p class="chart-limit-note">'+(m.fixedLimit?'Straight limits calculated using assumed subgroup size '+m.limitSize+'. Actual subgroup proportions are unchanged.':m.variable?'Limits change with each actual sample size. Right-edge labels are for the final subgroup; hover any point to see its own limits and inspection counts.':'Limits are constant because every subgroup has the same inspection size.')+'</p>':'')+'<h3>Special-cause tests</h3><p>Enabled tests: '+(m.selected.join(', ')||'none')+'.'+'</p>'+
  (m.signals.length?controlTable(['Subgroup','Count','Exposure','Plotted value','Tests'],m.signals.map(p=>[p.id,p.d,p.n,fmt(p.v),p.tests.join(', ')])):'<p>No points failed the enabled tests.</p>')+
  warning+'<details><summary>Worked calculation and chart data</summary><p>First point: '+sample+'. Center line = '+fmt(a.cl)+', modeled chart SD = '+fmt(a.se)+'. Calculate ±3 × '+fmt(a.se)+' around the center; truncate the lower limit at zero'+(m.j===0?' and upper limit at 1':m.j===1?' and upper limit at subgroup size':'')+'.</p>'+controlTable(['Subgroup','Count','Exposure','Plotted value','LCL','CL','UCL','Tests'],m.points.map(p=>[p.id,p.d,fmt(p.n),fmt(p.v),fmt(p.lcl),fmt(p.cl),fmt(p.ucl),p.tests.join(', ')||'—']))+'</details><p><small>Control limits differ from customer specifications. Check consistent inspection opportunity, independence and binomial or Poisson model fit; investigate overdispersion or underdispersion before relying on these limits.</small></p>'
 }
-export const attributePlot=(m,title,color,variable='Inspection counts')=>controlPlot(m.points,m.name+' Chart of '+variable,['Proportion','Sample Count','Sample Count','Sample Count Per Unit'][m.j],title,color,true,'Sample',m.j===0?1:Infinity,['P̄','NP̄','C̄','Ū'][m.j],m.j===0||m.j===3?4:2,m.variable)
+export const attributePlot=(m,title,color,variable='Inspection counts')=>controlPlot(m.points,m.name+' Chart of '+variable,['Proportion','Sample Count','Sample Count','Sample Count Per Unit'][m.j],title,color,true,'Sample',m.j===0?1:Infinity,['P̄','NP̄','C̄','Ū'][m.j],m.j===0||m.j===3?4:2,m.variable,{tickDecimals:m.j===0?3:null,annotation:m.j===0&&m.fixedLimit?'Control limits calculated assuming subgroup size '+m.limitSize+'.':null})

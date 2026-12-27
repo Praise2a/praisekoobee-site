@@ -31,3 +31,20 @@ test('All synthetic lesson examples render and exhibit a designed signal',()=>{
   assert.match(attributePlot(m,'Title','#0054a6'),/control-panel/);assert.match(attributeReport(m),/Special-cause tests/)
  }
 })
+test('P chart can assume a constant limit sample size without changing plotted proportions or baseline',()=>{
+ const rows=[[9,190],[12,210],[19,200]],actual=attribute(30,rows,0,1,{source:'column'}),fixed=attribute(30,rows,0,1,{source:'column',limitSize:200})
+ close(actual.base,fixed.base)
+ assert.deepEqual(actual.points.map(q=>q.v),fixed.points.map(q=>q.v))
+ assert.equal(new Set(actual.points.map(q=>q.ucl)).size,3)
+ assert.equal(new Set(fixed.points.map(q=>q.ucl)).size,1)
+ close(fixed.points[0].ucl,fixed.base+3*Math.sqrt(fixed.base*(1-fixed.base)/200))
+ assert.match(attributePlot(fixed,'','#0054a6'),/Control limits calculated assuming subgroup size 200/)
+ assert.match(attributePlot(actual,'','#0054a6'),/Inspected 190/)
+ for(const size of ['',0,2.2,-3])assert.throws(()=>attribute(30,rows,0,1,{source:'column',limitSize:size}),/positive whole/)
+})
+test('Rare proportions keep meaningful labels and signal detection',()=>{
+ const m=attribute(30,[[1,1e14],[0,1e14],[0,1e14]],0,1,{source:'column',history:0})
+ assert.equal(m.signals.length,1)
+ const svg=attributePlot(m,'','#0054a6')
+ assert.ok(svg.length<50000);assert.match(svg,/Count 1/);assert.doesNotMatch(svg,/NaN/)
+})
