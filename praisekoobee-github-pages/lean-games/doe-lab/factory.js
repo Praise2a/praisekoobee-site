@@ -3,6 +3,7 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {liftPose,liftParts,makeMill,panelReading,stationTeam} from './mill-scene.js';
 import {shiftLighting,lightingLabel} from '../plant-manager/shift-lighting.js';
+import {createWalkController} from '../plant-manager/walk-controller.js';
 const V=(...p)=>new T.Vector3(...p);
 const targets={
  overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
@@ -228,7 +229,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
  const small=container.clientWidth<540;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(44,16/9,.05,134);
  const params=new URLSearchParams(location.search);
- let flatFov,renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
+ let flatFov,renderer,orbit,mill,flat,observer,walk=null,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{},enhancedCrew:!!options.enhanced};
  const local=onState?null:floorSound(container,()=>state,options.soundBoost??1)
@@ -239,7 +240,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    if(renderer)renderer.setSize(width,height,false);
    camera.aspect=width/height;
    if(flat)flat.resize(width,height);
-   snap(focusID);dirty=true;
+   if(walk?.active){camera.updateProjectionMatrix();walk.resize()}else snap(focusID);dirty=true;
  }
  function snap(id){
    const {c,eye,f}=config(flat&&id==='walkthrough'?'plant':flat&&['dispatch','runout','bundler'].includes(id)?'inspection':flat&&['coilcar','accumulator'].includes(id)?'uncoiler':id,camera.aspect,flat);
@@ -250,7 +251,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
  }
  function focus(id){
    if(!Object.hasOwn(targets,id))return;
-   focusID=id;state.station=id;displays.hover('');onState?.(state);local?.sync()
+   walk?.stop(false);focusID=id;state.station=id;displays.hover('');onState?.(state);local?.sync()
    if(panels[id])state.arrived=true
    mill?.update(state);
    if(reduce.matches||flat){snap(id);return}
@@ -306,6 +307,9 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    if(!visible||document.hidden)return;
    const active=!state.unsafe&&(state.running||state.reject);
    if(flat&&!dirty&&!active&&focusID==='coil'&&!local?.enabled&&!onVehicle)return;
+   // A paused campaign clock already pins animation time; avoid continuously
+   // redrawing a large unchanged 3D mill while the visitor uses controls.
+   if(!dirty&&!pending&&Number.isFinite(state.simulatedSeconds)&&!state.running&&!state.reject)return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
    const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;else t+=dt;
    if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;else if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
@@ -331,7 +335,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
     const f=fitCrew?targets[focusID][2]:flatFov
     if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix()}
     flat.draw(t,travel,state);displays.draw(state,focusID,width,height,t);return}
-   orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);displays.draw(state,focusID,width,height,t);
+   if(!walk?.active)orbit.update();mill.animate(t,travel,state);renderer.render(scene,camera);displays.draw(state,focusID,width,height,t);
  }
  try{
    if(params.get('flat')==='1')throw new Error('2D view requested');
@@ -360,7 +364,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    useStills();
  }
  function useStills(){
-   mode='2D';canvas.remove();orbit?.dispose();mill?.dispose();renderer?.dispose();renderer=orbit=mill=null;
+   walk?.dispose();walk=null;mode='2D';canvas.remove();orbit?.dispose();mill?.dispose();renderer?.dispose();renderer=orbit=mill=null;
    canvas=canvas.cloneNode(false);container.prepend(canvas);
    canvas.style.touchAction='pan-y';canvas.style.cursor='default';
    canvas.setAttribute('aria-label','Tube line. Select a machine for a closer view.');
@@ -388,8 +392,9 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
      if(disposed)return;
      useStills();bind();resize();
    },{once:true});
-   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null});
+   canvas.addEventListener('pointerdown',e=>{if(walk?.active){down=null;return}down=e.isPrimary?[e.clientX,e.clientY]:null});
    canvas.addEventListener('pointermove',e=>{
+     if(walk?.active)return;
      if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)down=null;
      const hit=station(e)
      displays.hover(e.buttons?'':hit);dirty=true
@@ -398,16 +403,17 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    canvas.addEventListener('pointerleave',()=>{displays.hover('');dirty=true})
    canvas.addEventListener('pointercancel',()=>{down=null});
    canvas.addEventListener('pointerup',e=>{
-     if(down&&e.button===0){let id=station(e);if(id)onPick(id)}
+     if(!walk?.active&&down&&e.button===0){let id=station(e);if(id)onPick(id)}
      down=null;
    });
  }
  bind();
+ if(options.walkNavigation&&renderer&&orbit)walk=createWalkController({host:container,canvas,camera,orbit,type:'mill',onStart:()=>{pending=null;focusID='walkthrough';dirty=true},onChange:()=>{dirty=true},onVisit:id=>options.onWalkVisit?.(id),onExit:()=>focus('plant')})
  const size=new ResizeObserver(resize);size.observe(container);resize();
  if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true;if(!visible){local?.vehicle(null);onVehicle?.(null)}});observer.observe(container)}
  token=requestAnimationFrame(render);
  return {focus,update,sound:local,get mode(){return mode},dispose(){
-   disposed=true;local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
+   disposed=true;walk?.dispose();local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};
 }

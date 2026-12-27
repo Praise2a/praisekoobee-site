@@ -32,10 +32,10 @@ export function bookPhysical(c,from,kind,id,qty=1){
 export function cancelPhysical(c,id){const s=c.physical?.shipments.find(x=>x.id===id);if(c.elapsed||c.index>=c.limit||!s||s.status!=='Booked'||!transferAllowed(c))return false;c.physical={...c.physical,shipments:c.physical.shipments.map(x=>x.id===id?{...x,status:'Cancelled',closed:c.index}:x)};syncPhysical(c);return true}
 // Planning is pure: reservations remain unavailable for rolling/maintenance even
 // when loading is delayed. Arrivals become usable only in the due receiving shift.
-export function physicalPlan(g,hse=null){
+export function physicalPlan(g,hse=null,weather=null){
  const outbound=g.logistics?.outbound||[],inbound=(g.logistics?.inbound||[]).filter(s=>s.status==='In transit'&&s.due<=g.index)
  if(!outbound.length&&!inbound.length)return null
- const crew=workforcePlan(g),outReason=hse?.logisticsHold?'Safety management logistics restriction':crew?.dispatchHold?'Dispatch coverage unavailable':g.mill.event===2&&!g.mill.eventResponse?'Carrier shortage':g.index+1>=g.limit?'Awaiting next campaign year':'',inReason=hse?.logisticsHold?'Safety management logistics restriction':crew?.receivingHold?'Receiving coverage unavailable':g.mill.event===1&&!g.mill.eventResponse?'Inbound disruption':''
+ const crew=workforcePlan(g),outReason=hse?.logisticsHold?'Safety management logistics restriction':weather?.closed?'Modeled night snow carrier suspension':crew?.dispatchHold?'Dispatch coverage unavailable':g.mill.event===2&&!g.mill.eventResponse?'Carrier shortage':g.index+1>=g.limit?'Awaiting next campaign year':'',inReason=hse?.logisticsHold?'Safety management logistics restriction':weather?.closed?'Modeled night snow carrier suspension':crew?.receivingHold?'Receiving coverage unavailable':g.mill.event===1&&!g.mill.eventResponse?'Inbound disruption':''
  const departures=[],arrivals=[],delayed=[],reservations=[]
  for(const s of outbound){const material=s.kind==='coil'?g.trace?.raw?.find(x=>x.id===s.material.id):g.parts?.lots?.find(x=>x.id===s.material.id),valid=s.kind==='coil'?!!material&&near(material.remaining,s.qty)&&!g.trace.invalid&&!(g.flow?.enabled&&(g.flow.staged||[]).some(x=>x.id===s.material.id)):!!g.parts?.enabled&&!!material&&material.qty>=s.qty
   const reason=outReason||(!valid?'Reserved stock exception':'')
