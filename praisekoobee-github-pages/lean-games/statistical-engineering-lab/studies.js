@@ -150,3 +150,32 @@ studies.push({
  read:'Positive differences mean Line 1 rejected a higher share. An absolute difference of 0.03 is three percentage points. The normal interval and exact test use different methods and can disagree near the cutoff.',
  act:'Compare the estimated gap with the cost of rework. Audit the inspection stations and repeat with comparable lots before attributing the difference to a line.'
 })
+
+studies.push({
+ title:'Has reference thickness become less consistent?',
+ problem:'The historical standard deviation of reference readings was 0.020 mm. The mill needs to know whether dispersion has changed after a tooling adjustment.',
+ impact:'A wider distribution can increase thin-wall rejects even with the same average.',
+ aim:'Test for a change in either direction and estimate the current population standard deviation.',
+ why:'One independent normal sample is compared with a fixed historical benchmark. If the benchmark is itself uncertain, compare both samples.',
+ sample:'Use Reference_mm from 15 distinct tubes. Keep the grade, measurement location and calibration procedure constant.',
+ read:'Compare the interval in millimeters with 0.020 mm. The variance column is in square millimeters. A two-sided test detects both increased and decreased variation.',
+ act:'Check the time sequence and measurement system before changing tooling. If an upper limit matters, assess the upper bound against that requirement.'
+},{
+ title:'Do shifts A and B hold wall thickness equally consistently?',
+ problem:'Two crews run the same pipe size. Their average thicknesses differ, but the supervisor wants to compare variation within each shift.',
+ impact:'Changing the set point can correct a location shift while leaving excessive spread untouched.',
+ aim:'Estimate the ratio of wall thickness standard deviations for A relative to B and test against 1.',
+ why:'Two independent groups allow a direct comparison of dispersion. The F test requires normal populations and is sensitive to isolated extreme readings.',
+ sample:'Use Wall_mm as the response (Y) and Shift as the factor (X). Select A first and B second. Exclude C. Each shift contributes five separate tubes.',
+ read:'A ratio below 1 indicates less observed variation on A. A wide interval spanning 1 leaves both directions plausible.',
+ act:'Check gage agreement and sample additional independent coils on both shifts before transferring a setup practice.'
+},{
+ title:'Is wall thickness variation consistent across all three crews?',
+ problem:'Before pooling three shifts for a capability study, the process engineer needs to check whether within-shift variation differs.',
+ impact:'A common spread estimate could hide a shift with unusually high reject risk.',
+ aim:'Assess whether the three population spreads differ and quantify uncertainty by shift.',
+ why:'Median-centered Levene compares absolute deviations within groups. Bartlett uses variances directly and requires normality. Choose the primary method before reviewing p-values.',
+ sample:'Use Wall_mm (Y) by Shift (X) with five independent tubes per crew. Record coil source and tool age. Five observations give little power to detect moderate differences.',
+ read:'The lab uses Levene as the primary test. The second row shows Bartlett for comparison. Overlapping intervals alone cannot settle the global hypothesis.',
+ act:'Investigate any signal with multiplicity-adjusted comparisons. Check stability and shift means separately before pooling data.'
+})

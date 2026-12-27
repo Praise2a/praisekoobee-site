@@ -20,6 +20,7 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
  const grouped=[0,3,4].includes(k),paired=[5,7].includes(k),p=1-confidence/100
  check(!(grouped||paired)||x!==y,'Choose two different columns.')
  const num=(v,i)=>{check(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v)&&Number.isFinite(+v)&&Math.abs(+v)<1e50,'Expected a numeric reading at row '+(i+1)+'. Check your column selection.');return +v}
+ if(k>=15)return spread(k,rows,y,x,target,confidence,settings,num)
  if(k>=10)return compareMeans(k,rows,y,x,target,confidence,settings,num)
  const data=[]
  rows.forEach((row,i)=>{
@@ -176,3 +177,53 @@ lessons.push(
  ['1 proportion','Stat → Basic Statistics → 1 Proportion','Use summarized counts.','The dot is the observed proportion of rejected tubes. Compare the Wilson interval with the dashed reference. The displayed scale is percent.','What counts as one event?','One tube rejected on first inspection','Every weld flaw, even on the same tube','A proportion counts affected units once. Multiple defects on a tube do not create extra trials.'],
  ['2 proportions','Stat → Basic Statistics → 2 Proportions','Use independent sample counts.','The estimate is the first rate minus the second, in percentage points. Zero means equal rates. The interval uses separate variance estimates.','Can you use this test on the same tubes inspected twice?','No, the results are paired','Yes, if both sample sizes match','Use a matched binary analysis such as McNemar’s test for repeated classification of the same units.']
 )
+
+lessons.push(
+ ['1 Variance','Stat → Basic Statistics → 1 Variance','Test a standard deviation.','The red line marks the reference standard deviation. The interval assumes independent normal readings. Outliers can change both limits substantially.','What does σ measure?','Population spread in the original units','Distance from the nominal mean','A process can be centered and still vary too much.'],
+ ['2 Variances','Stat → Basic Statistics → 2 Variances','Compare two independent samples.','The point estimates the ratio of standard deviations in the selected order. The F interval assumes independent normal samples. Reversing the order reciprocates the ratio.','What does a ratio of 2 mean?','The first sample standard deviation is twice the second','The first variance is twice the second','The corresponding variance ratio is 4.'],
+ ['Test for Equal Variances','Stat → ANOVA → Test for Equal Variances','Compare independent groups.','Points show sample standard deviations with simultaneous normal-theory intervals. Use the global test to assess differences. Bartlett is sensitive to nonnormality.','Can a significant global test identify a specific pair?','No, investigate with adjusted comparisons','Yes, choose the two most distant points','Selecting extremes after viewing the data inflates false positives.']
+)
+function spread(k,rows,y,x,target,confidence,{first,second},num){
+ const one=k===15,two=k===16,alpha=1-confidence/100
+ check(one||x!==y,'Select different response and factor columns.')
+ if(one||two)check(Number.isFinite(target)&&target>0,'Enter a positive hypothesized value.')
+ if(two)check(first&&second&&first!==second,'Choose two distinct samples.')
+ const bins=new Map(one?[['Sample',[]]]:two?[[first,[]],[second,[]]]:[])
+ rows.forEach((row,i)=>{
+  const key=one?'Sample':row[x].trim(),v=row[y].trim()
+  if(!key||!v||(two&&!bins.has(key)))return
+  if(!bins.has(key))bins.set(key,[])
+  bins.get(key).push(num(v,i))
+ })
+ const g=bins.size,keys=[...bins.keys()]
+ check(one||two||(g>=3&&g<=20),'Use 3–20 groups here. For two groups select 2 Variances.')
+ const chi=jStat.chisquare,F=jStat.centralF,tail=alpha/(2*g)
+ const groups=[...bins.values()].map(v=>{
+  check(v.length>=2&&Math.min(...v)<Math.max(...v),'Each sample needs at least two observations with positive spread.')
+  const a=describe(v),df=a.n-1
+  return {...a,df,lower:Math.sqrt(a.ss/chi.inv(1-tail,df)),upper:Math.sqrt(a.ss/chi.inv(tail,df))}
+ })
+ const n=sum(groups.map(a=>a.n)),d=n-g,[a,b]=groups,tests=[]
+ let estimate=a.s,lower=a.lower,upper=a.upper
+ if(one){
+  const stat=a.ss/target**2,p=chi.cdf(stat,d)
+  tests.push(['Chi-Square',d,stat,2*Math.min(p,1-p)])
+ }else if(two){
+  estimate=a.s/b.s
+  const stat=(estimate/target)**2
+  lower=estimate/Math.sqrt(F.inv(1-alpha/2,a.df,b.df))
+  upper=estimate/Math.sqrt(F.inv(alpha/2,a.df,b.df))
+  tests.push(['F',a.df+', '+b.df,stat,Math.min(1,2*F.cdf(stat,a.df,b.df),2*F.cdf(1/stat,b.df,a.df))])
+ }else{
+  const z=groups.map(a=>describe(a.v.map(v=>Math.abs(v-a.med))))
+  const center=sum(z.map(a=>a.n*a.m))/n,within=sum(z.map(a=>a.ss))
+  check(within>0,'Levene’s test needs variation in absolute deviations within groups.')
+  const w=sum(z.map(a=>a.n*(a.m-center)**2))/(g-1)/(within/d)
+  const t=Math.max(0,(d*Math.log(sum(groups.map(a=>a.ss))/d)-sum(groups.map(a=>a.df*Math.log(a.ss/a.df))))/(1+(sum(groups.map(a=>1/a.df))-1/d)/(3*(g-1))))
+  tests.push(['Levene',g-1+', '+d,w,w?F.cdf(1/w,d,g-1):1],['Bartlett',g-1,t,1-chi.cdf(t,g-1)])
+ }
+ const [name,,,p]=tests[0]
+ const claim=one?'σ differs from '+fmt(target):two?'σ₁/σ₂ differs from '+fmt(target):'spread differs across groups'
+ const note=name+' test at α = '+fmt(alpha)+(p<alpha?' provides evidence that ':' gives insufficient evidence that ')+claim+'. A nonsignificant result does not establish equality.'
+ return {k,all:{n},keys,groups,confidence,target,estimate,lower,upper,tests,note}
+}

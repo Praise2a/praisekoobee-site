@@ -38,6 +38,7 @@ function grouping(m){
  return order.map(i=>[m.keys[i],m.groups[i].n,m.groups[i].m,sets.map((s,j)=>s.includes(i)?String.fromCharCode(65+j):'').filter(Boolean).join(' ')])
 }
 export function report(m,y,x,missing){
+ if(m.k>=15)return spreadReport(m,y,x)
  const {all:a,k,tables:t,confidence}=m
  if(k===6||k>=10)return inference(m,y,x)
  if(k===0){
@@ -63,4 +64,27 @@ export function report(m,y,x,missing){
  }
  if(k===1)return table('Statistics',['Variable','N','N*','Mean','SE Mean','StDev','Minimum','Q1','Median','Q3','Maximum'],[[y,a.n,missing,a.m,a.se,a.s,a.lo,a.q1,a.med,a.q3,a.hi]])
  return '<details class="extras"><summary>Additional lab statistics</summary>'+t.map(row=>table(...row)).join('')+'</details>'
+}
+
+function spreadReport(m,y,x){
+ const {k,confidence,target,groups,keys,tests}=m
+ const term=k===15?'σ':k===16?'σ₁/σ₂':'all population standard deviations'
+ const h=k===17?'H₀  All population standard deviations are equal.    H₁  At least one differs.':'H₀  '+term+' = '+fmt(target)+'    H₁  '+term+' ≠ '+fmt(target)
+ const limits=k===16?[]:[(k===17?'Bonferroni ':'')+confidence+'% CI for σ']
+ return title('Method')+paragraph(k===17?'Levene uses absolute deviations from group medians. Bartlett and the Bonferroni intervals assume normal populations. Results from both settings appear together.':'Two-sided normal-theory analysis of independent observations.')+
+ table('Descriptive Statistics',[k===15?'Variable':x,'N','StDev','Variance',...limits],groups.map((a,i)=>[k===15?y:keys[i],a.n,a.s,a.s**2,...(limits.length?[ci(a.lower,a.upper)]:[])]))+
+ (k===16?table('Ratio of Standard Deviations',['Sample 1','Sample 2','Ratio',confidence+'% CI using F'],[[...keys,m.estimate,ci(m.lower,m.upper)]]):'')+
+ title('Hypotheses')+paragraph(h)+table('Tests',['Method','DF','Test Statistic','P-Value'],tests.map(([name,d,t,p])=>[name,d,t,pv(p)]))
+}
+export function spreadPlot(m,y,custom,color){
+ const multi=m.k===17,ratio=m.k===16
+ const points=multi?m.groups.map((a,i)=>[m.keys[i],a.s,a.lower,a.upper]):[[ratio?'Ratio':'StDev',m.estimate,m.lower,m.upper]]
+ const high=Math.max(multi?0:m.target,...points.map(p=>p[3]))*1.08
+ const X=v=>140+520*v/high,H=140+points.length*48
+ const label=custom||((ratio?'Ratio of Standard Deviations':'Standard Deviation')+' of '+y)
+ return '<svg viewBox="0 0 720 '+H+'" role="img" aria-label="'+esc(label)+'" font-family="Arial" font-size="14" text-anchor="middle" fill="#253444"><text x="360" y="25" font-size="18" font-weight="bold">'+esc(label.slice(0,65))+'</text><text x="360" y="47">'+m.confidence+'% '+(multi?'Bonferroni ':'')+'Confidence Interval'+(multi?'s':'')+'</text><rect x="140" y="62" width="520" height="'+(H-120)+'" fill="#fff" stroke="#999"/>'+
+ Array.from({length:6},(_,i)=>'<path stroke="#ddd" d="M'+(140+i*104)+' 63 V'+(H-59)+'"/><text x="'+(140+i*104)+'" y="'+(H-36)+'">'+Number((high*i/5).toPrecision(4))+'</text>').join('')+
+ (multi?'':'<path stroke="#bf3827" stroke-dasharray="5 4" d="M'+X(m.target)+' 62 V'+(H-58)+'"/>')+
+ points.map(([key,s,l,u],i)=>'<g transform="translate(0 '+(90+i*48)+')"><text x="128" y="5" text-anchor="end">'+esc(key.slice(0,15))+'</text><path stroke="'+color+'" stroke-width="2" d="M'+X(l)+' -6 v12 m0 -6 H'+X(u)+' m0 -6 v12"/><circle cx="'+X(s)+'" r="5" fill="'+color+'"/></g>').join('')+
+ '<text x="400" y="'+(H-9)+'">'+(ratio?'σ₁/σ₂':'Standard deviation')+(multi?'':'   ·   Red line at '+fmt(m.target))+'</text></svg>'
 }

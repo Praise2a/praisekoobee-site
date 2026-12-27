@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=13?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+((k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -322,3 +322,107 @@ docs.push(
  [basic+'2 Proportions',['Select Summarized data. In Sample 1 enter 24 for Number of events and 400 for Number of trials. In Sample 2 use 12 and 420.','Under Options set Hypothesized difference to 0, use the two-sided alternative and select 95% confidence.','In Test method retain separate estimates of the proportions.'],
  'Separate estimates are the default. A pooled test is available for a zero null difference. Minitab still uses separate estimates for the confidence interval.',
  'Check the sample order in Method. Compare the difference and its normal interval with the normal and Fisher exact p-values. The lab adds a percentage-point plot and includes equally probable tables in both tails for Fisher’s test. Exact conventions may differ.',storage])
+
+sources.push(...[
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/1-variance/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/1-variance/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Analysis",
+   "statistics/basic-statistics/how-to/1-variance/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Key results",
+   "statistics/basic-statistics/how-to/1-variance/interpret-the-results/key-results/"
+  ],
+  [
+   "Methods",
+   "statistics/basic-statistics/how-to/1-variance/methods-and-formulas/methods-and-formulas/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistics/basic-statistics/how-to/2-variances/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistics/basic-statistics/how-to/2-variances/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Analysis",
+   "statistics/basic-statistics/how-to/2-variances/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistics/basic-statistics/how-to/2-variances/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Results",
+   "statistics/basic-statistics/how-to/2-variances/perform-the-analysis/select-the-results-to-display/"
+  ],
+  [
+   "Key results",
+   "statistics/basic-statistics/how-to/2-variances/interpret-the-results/key-results/"
+  ],
+  [
+   "Methods",
+   "statistics/basic-statistics/how-to/2-variances/methods-and-formulas/methods-and-formulas/"
+  ],
+  [
+   "Subset Worksheet",
+   "manipulate-data-in-worksheets-columns-and-rows/how-to/subset-a-worksheet/subset-the-worksheet/"
+  ]
+ ],
+ [
+  [
+   "Example",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/before-you-start/example/"
+  ],
+  [
+   "Data entry",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/perform-the-analysis/enter-your-data/"
+  ],
+  [
+   "Analysis",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/perform-the-analysis/select-the-analysis-options/"
+  ],
+  [
+   "Graphs",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/perform-the-analysis/select-the-graphs-to-display/"
+  ],
+  [
+   "Results",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/perform-the-analysis/select-the-results-to-display/"
+  ],
+  [
+   "Storage",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/perform-the-analysis/store-statistics/"
+  ],
+  [
+   "Key results",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/interpret-the-results/key-results/"
+  ],
+  [
+   "Methods",
+   "statistical-modeling/anova/how-to/test-for-equal-variances/methods-and-formulas/methods-and-formulas/"
+  ]
+ ]
+])
+docs.push(
+ [basic+'1 Variance',['Select One or more samples, each in a column. Enter Reference_mm.','Select Perform hypothesis test. For the standard deviation enter 0.020 in Value.','In Options use 95% confidence and the two-sided alternative.'],
+ 'Minitab provides Bonett and chi-square results. Use the chi-square row for this normal-population exercise.',
+ 'Check N, StDev, Variance and the confidence limits for σ. Compare the chi-square statistic and p-value. The lab adds a reference-line plot.',storage],
+ [basic+'2 Variances',['Use Data → Subset Worksheet to keep only Shift A and B in a new worksheet. Activate it.','Choose Both samples are in one column. Enter Wall_mm in Samples and Shift in Sample IDs.','In Options choose the ratio of standard deviations, hypothesized ratio 1, two-sided alternative and 95% confidence. Select Use test and confidence intervals based on normal distribution.','In Graphs request the summary plot.'],
+ 'The selected option gives the F test. The usual raw-data defaults use Bonett and Levene.',
+ 'Verify A is Sample 1. Check the ratio, F interval and p-value. The lab focuses on the ratio panel of the summary plot.',storage],
+ ['Stat → ANOVA → Test for Equal Variances',['Use the full worksheet. Choose Response data are in one column for all factor levels. Enter Wall_mm in Response and Shift in Factors.','In Options set 95% confidence for Bonferroni intervals. Leave Use test based on normal distribution unchecked.','In Graphs select the summary plot. Inspect individual values or boxplots for extreme observations.','Repeat with Use test based on normal distribution checked to obtain Bartlett for three groups.'],
+ 'The default includes multiple comparisons and Levene. The lab displays Levene and Bartlett together and draws normal-theory Bonferroni intervals.',
+ 'Compare Method, confidence intervals and Tests for each run. The lab omits the multiple comparisons procedure.',
+ 'Use Storage to save group standard deviations in STDEV, variances in VARIANCES and Bonferroni limits in BONFERRONI.'])

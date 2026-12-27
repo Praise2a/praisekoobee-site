@@ -71,3 +71,17 @@ formulas.push(
  ['Normal test and interval',tex`Z=\frac{D}{\sqrt V},\quad D\pm z_{1-\alpha/2}\sqrt V`],
  ['Conditional probability',tex`P(X_1=x)=\frac{\binom{n_1}{x}\binom{n_2}{K-x}}{\binom{n_1+n_2}{K}}`]]
 )
+
+formulas.push(
+ [tex`For $n$ independent normal readings $Y_i$, let $\nu=n-1$. Test $H_0:\sigma=\sigma_0$ against $H_1:\sigma\ne\sigma_0$. Quantile subscripts are lower-tail probabilities.`,
+ ['Sample variance',tex`s^2=\frac{\sum_{i=1}^n(Y_i-\bar Y)^2}{\nu}`],
+ ['Test statistic',tex`\chi^2=\frac{\nu s^2}{\sigma_0^2}`],
+ ['Interval for standard deviation',tex`\left[\sqrt{\frac{\nu s^2}{\chi^2_{1-\alpha/2,\nu}}},\sqrt{\frac{\nu s^2}{\chi^2_{\alpha/2,\nu}}}\right]`]],
+ [tex`Factor $X$ defines samples 1 and 2 of response $Y$. Test $H_0:\sigma_1/\sigma_2=r_0$ against $H_1:\sigma_1/\sigma_2\ne r_0$. Let $\nu_i=n_i-1$ and $F_p$ denote the quantile with degrees of freedom $(\nu_1,\nu_2)$.`,
+ ['Estimate and test statistic',tex`R=\frac{s_1}{s_2},\qquad F=\left(\frac{R}{r_0}\right)^2`],
+ ['Interval for the ratio',tex`\left[\frac{R}{\sqrt{F_{1-\alpha/2}}},\frac{R}{\sqrt{F_{\alpha/2}}}\right]`]],
+ [tex`Factor $X$ has $g$ levels with $N$ total responses. Test $H_0:\sigma_1=\cdots=\sigma_g$. Define $Z_{ij}=|Y_{ij}-\widetilde Y_i|$ using each group median. Let $\nu_i=n_i-1$ and $d=N-g$. For simultaneous normal intervals replace $\alpha$ by $\alpha/g$ in the one-sample interval.`,
+ ['Levene statistic',tex`W=\frac{d}{g-1}\frac{\sum_i n_i(\bar Z_i-\bar Z)^2}{\sum_{i,j}(Z_{ij}-\bar Z_i)^2}`],
+ ['Pooled variance',tex`s_p^2=\frac{\sum_i\nu_i s_i^2}{d}`],
+ ['Bartlett statistic',tex`B=\frac{d\ln s_p^2-\sum_i\nu_i\ln s_i^2}{1+\frac{\sum_i1/\nu_i-1/d}{3(g-1)}}`]]
+)
