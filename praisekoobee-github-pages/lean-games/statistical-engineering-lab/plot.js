@@ -82,7 +82,7 @@ export function plot(model,title,yName,xName,color){
   if(hist||paired)svg+=label(94+666*i/5,327,fmt(left+(right-left)*i/5))
  }
  svg+=line(94,60,94,306)+line(94,306,760,306)
- svg+='<g transform="translate(19 183) rotate(-90)">'+label(0,0,(hist?'Frequency':yName).slice(0,32))+'</g>'+label(427,359,(hist?yName:xName).slice(0,60))
+ svg+='<g transform="translate(19 183) rotate(-90)">'+label(0,0,(hist?'Frequency':yName+' (Y)').slice(0,32))+'</g>'+label(427,359,(hist?yName:xName+' (X)').slice(0,60))
  function dot(x,y,text){svg+='<circle cx="'+x+'" cy="'+Y(y)+'" r="4.5" fill="'+color+'" opacity=".85"><title>'+esc(text)+'</title></circle>'}
  if(hist){
   bins.forEach((b,i)=>{svg+='<rect x="'+X(left+i*width)+'" y="'+Y(b)+'" width="'+666/bins.length+'" height="'+(306-Y(b))+'" fill="'+color+'" stroke="white"><title>'+fmt(left+i*width)+' to '+fmt(left+(i+1)*width)+' · '+b+' readings</title></rect>'})

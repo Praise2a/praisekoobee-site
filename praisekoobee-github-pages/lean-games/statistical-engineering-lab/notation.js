@@ -1,0 +1,47 @@
+// Keep mathematical expressions in this registry. Never pass worksheet text to KaTeX.
+const tex=String.raw
+const mean=['Sample mean',tex`\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i`]
+const variance=['Sample variance',tex`s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}`]
+const se=['Standard error',tex`\operatorname{SE}(\bar{x})=\frac{s}{\sqrt n}`]
+const ci=['Confidence interval for μ',tex`\bar{x}\pm t_{1-\alpha/2,\,n-1}\frac{s}{\sqrt{n}}`]
+const terms=tex`$x_i$ is reading $i$, $n$ is the number of complete readings and $s$ is the sample standard deviation.`
+const cross=['Centered product sum',tex`S_{xy}=\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})`]
+const pairs=tex`Each $(x_i,y_i)$ is a matched pair. $S_{xx}$ and $S_{yy}$ are the centered sums of squares for the two variables. Bars denote sample means.`
+const formulas=[
+ [tex`The factor $X$ defines the groups and $y_{ij}$ is response $Y$ for observation $i$ in group $j$. For $k$ groups, $n_j$ is the size of group $j$ and $N=\sum_j n_j$. The null hypothesis is equal population means. The alternative is that at least one differs. Assume independent errors with similar variances and approximately normal distributions.`,
+ ['Null hypothesis',tex`H_0:\mu_1=\cdots=\mu_k`],
+ ['Between groups',tex`\mathrm{SS}_B=\sum_{j=1}^{k}n_j(\bar{y}_j-\bar{y})^2`],
+ ['Within groups',tex`\mathrm{SS}_E=\sum_{j=1}^{k}\sum_{i=1}^{n_j}(y_{ij}-\bar{y}_j)^2`],
+ ['Test statistic',tex`F=\frac{\mathrm{SS}_B/(k-1)}{\mathrm{SS}_E/(N-k)}`]],
+ [terms+tex` For the median, $x_{(i)}$ is the $i$th smallest reading. Variance requires $n\ge2$ and has squared measurement units.`,mean,variance,['Sample standard deviation',tex`s=\sqrt{s^2}`],se,
+ ['Median · odd sample size',tex`\tilde{x}=x_{((n+1)/2)}`],
+ ['Median · even sample size',tex`\tilde{x}=\frac{x_{(n/2)}+x_{(n/2+1)}}{2}`]],
+ [tex`$k$ is the bin count, $h$ is the width and $b_j$ is a bin boundary. The indicator is one when the condition holds and zero otherwise. Include the maximum in the last bin. Constant data use one bin.`,
+ ['Sturges rule',tex`k=\lceil1+\log_2 n\rceil`],['Bin width for varying data',tex`h=\frac{x_{\max}-x_{\min}}{k}`],
+ ['Frequency',tex`f_j=\sum_{i=1}^{n}\mathbf{1}\{b_{j-1}\le x_i<b_j\}`]],
+ [tex`$Q_1$ and $Q_3$ are the first and third quartiles of response $Y$ within each level of factor $X$. Whiskers stop at the most extreme observations inside the fences.`,
+ ['Interquartile range',tex`\mathrm{IQR}=Q_3-Q_1`],['Lower fence',tex`L=Q_1-1.5\,\mathrm{IQR}`],['Upper fence',tex`U=Q_3+1.5\,\mathrm{IQR}`]],
+ [tex`$y_{ij}$ is reading $i$ in group $j$ and $n_j$ is the number of readings in that group. The horizontal axis is the factor $X$ and the vertical axis is the response $Y$. Horizontal offsets separate ties.`,
+ ['Observation',tex`(j,y_{ij})`],['Group mean',tex`\bar{y}_j=\frac{1}{n_j}\sum_{i=1}^{n_j}y_{ij}`]],
+ [pairs,cross,['Pearson correlation',tex`r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}`],['Range',tex`-1\le r\le1`]],
+ [terms+tex` The target is $\mu_0$. The critical value uses $n-1$ degrees of freedom and significance level $\alpha$.`,
+ ['Two-sided hypotheses',tex`H_0:\mu=\mu_0\quad H_1:\mu\ne\mu_0`],se,['Test statistic',tex`t=\frac{\bar{x}-\mu_0}{s/\sqrt n}`],ci],
+ [pairs,cross,['Slope',tex`b_1=\frac{S_{xy}}{S_{xx}}`],['Intercept',tex`b_0=\bar{y}-b_1\bar{x}`],['Predicted response',tex`\hat{y}=b_0+b_1x`],['Coefficient of determination',tex`R^2=1-\frac{\sum_i(y_i-\hat{y}_i)^2}{\sum_i(y_i-\bar y)^2}`]],
+ [terms+tex` The interval uses the Student $t$ quantile with $n-1$ degrees of freedom. Confidence is $1-\alpha$. Exact coverage assumes independent normal readings.`,mean,variance,se,ci],
+ [tex`$x_{(i)}$ is the $i$th ordered reading. $\Phi$ is the standard normal cumulative distribution function. $A^2$ weights tail discrepancies. The adjusted statistic is used for the approximate $p$-value.`,
+ ['Normal null model',tex`H_0:X\sim\mathcal{N}(\mu,\sigma^2)`],
+ ['Fitted cumulative probability',tex`F_i=\Phi\left(\frac{x_{(i)}-\bar{x}}{s}\right)`],
+ ['Weighted log term',tex`w_i=(2i-1)\ln[F_i(1-F_{n+1-i})]`],
+ ['Anderson–Darling statistic',tex`A^2=-n-\frac{1}{n}\sum_{i=1}^{n}w_i`],
+ ['Sample-size adjustment',tex`A^{2*}=A^2\left(1+\frac{0.75}{n}+\frac{2.25}{n^2}\right)`]]
+]
+const math=(code,displayMode=false)=>katex.renderToString(code,{displayMode,trust:false})
+const inline=s=>s.replace(/\$([^$]+)\$/g,(_,code)=>math(code))
+export function foundation(k){
+ const [legend,...entries]=formulas[k]
+ return '<div class="equations">'+entries.map(([name,code])=>'<div><strong>'+inline(name)+'</strong>'+math(code,true)+'</div>').join('')+'</div><p>'+inline(legend)+'</p>'
+}
+const symbols={'Mean':tex`\bar x`,'StDev':'s','SE Mean':tex`\mathrm{SE}(\bar x)`,'Q1':'Q_1','Q3':'Q_3','Median':tex`\tilde x`,'P':'p','F':'F','T':'t','A²':'A^2','Adjusted A²':'A^{2*}','Approx. P':'p','α':tex`\alpha`,'Slope':'b_1','Intercept':'b_0','R² (%)':tex`R^2\,(\%)`,'Pearson r':'r'}
+export function heading(label){
+ return Object.hasOwn(symbols,label)?'<span title="'+label+'">'+math(symbols[label])+'</span>':label
+}

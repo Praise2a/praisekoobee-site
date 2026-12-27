@@ -7,8 +7,7 @@ export const studies=[
  aim:'Compare the three population means at 5% significance. Identify pairs worth investigating against a 0.05 mm engineering review threshold.',
  why:'Wall thickness is continuous and shift is one categorical factor with three independent groups. A single overall test avoids running three unadjusted t tests.',
  sample:'Randomly select five distinct tubes per shift for this pilot. Match grade, diameter, gage position and production window. Rotate coil lots across shifts where feasible. If the same tubes are remeasured, use a matched design.',
- theory:'H₀ means all three population means are equal. H₁ means at least one differs. For 15 complete readings in three groups, factor DF = 3 − 1 = 2 and error DF = 15 − 3 = 12. F compares variation between shifts with variation within shifts.',
- read:'Compare P with α. A small P supports a difference somewhere. For each Tukey interval, check whether it excludes zero and whether the entire interval lies beyond ±0.05 mm in one direction. A significant difference may still be too small to act on.',
+ read:'Compare the p-value with α. A small P supports a difference somewhere. For each Tukey interval, check whether it excludes zero and whether the entire interval lies beyond ±0.05 mm in one direction. A significant difference may still be too small to act on.',
  act:'Trace the largest practically important gap to incoming strip, setup records and gage calibration. Run a controlled trial, then compare new matched lots and track scrap cost separately.'
 },
 {
@@ -18,7 +17,6 @@ export const studies=[
  aim:'Summarize the typical wall thickness, spread, extremes and number of usable readings.',
  why:'This is a description of the observed sample. No population comparison or hypothesis test is needed.',
  sample:'Use one reading per selected tube and retain the shift label. Equal samples per shift describe an equally weighted mix. Weight by actual production volumes for a production-wide estimate.',
- theory:'Mean = sum of readings ÷ n. Sample variance = sum of squared deviations from the mean ÷ (n − 1). The median is the middle ordered observation for odd n.',
  read:'Check the omitted count first. Compare mean with median and the full range with Q3 − Q1. A large difference can indicate tails or mixed groups. A short standard error does not guarantee consistent tubes.',
  act:'Include sample size, units, center and spread on the handover. Repeat by shift with the same sampling plan before treating this as a baseline.'
 },
@@ -29,7 +27,6 @@ export const studies=[
  aim:'Find occupied thickness intervals, gaps and possible clusters without assuming a normal distribution.',
  why:'A histogram preserves the frequency of readings across numeric intervals. A single average loses that shape.',
  sample:'Collect wall readings at consistent precision. Keep raw values and coil IDs. Increase the sample across independent lots before interpreting apparent peaks.',
- theory:'Frequency in a bin counts readings from its lower edge up to the next edge. The suggested number of bins here is the ceiling of 1 + log₂(n) for a nonconstant sample.',
  read:'Hover over bars to read their intervals. Look for empty bins between peaks. With just 15 readings, rounding and bin placement can create apparent gaps.',
  act:'Split suspected clusters by shift and material. Repeat with more observations and different bin widths in Minitab before changing settings.'
 },
@@ -40,7 +37,6 @@ export const studies=[
  aim:'Compare group medians, interquartile ranges and unusually distant readings.',
  why:'Grouped boxes summarize the middle half of each group on one scale. A test of means alone cannot locate unusual readings.',
  sample:'Use comparable sampling windows and the same inspection method. Record the lot and time of each extreme. Five tubes per group give very uncertain quartiles.',
- theory:'Interquartile range = Q3 − Q1. The lower fence is Q1 − 1.5 × range and the upper fence is Q3 + 1.5 × range, using the interquartile range in both formulas.',
  read:'Compare box heights for spread and horizontal median marks for location. Dots beyond whiskers are candidates for review. Quartile conventions can shift the fences in small samples.',
  act:'Recheck flagged tubes with a verified gage. Document assignable causes and compare spreads from a larger follow-up sample.'
 },
@@ -51,7 +47,6 @@ export const studies=[
  aim:'Identify overlap, repeated values and isolated observations while keeping every tube visible.',
  why:'With a small grouped sample, plotting each observation reveals detail that a box or average can hide.',
  sample:'Retain the tube identifier and one independent result per tube. Record repeated instrument readings separately so they do not inflate the sample.',
- theory:'Each point has a group and a measured thickness. The group mean equals its total divided by its count. Horizontal offsets separate tied values and have no physical units.',
  read:'Compare the nearest readings across shifts and the spread around each orange mean. Hover to identify original worksheet rows. Overlapping groups can still have different means.',
  act:'Verify isolated readings against inspection records. Collect another balanced sample and check whether the separation repeats.'
 },
@@ -62,7 +57,6 @@ export const studies=[
  aim:'Inspect direction, curvature, clusters and isolated points for incoming strip versus finished wall.',
  why:'Two numeric readings belong to the same tube. A paired plot preserves their relationship while two separate distributions do not.',
  sample:'Match Strip_mm to Wall_mm on the same tube. Record coil and shift for follow-up. Tube_ID is an identifier and has no physical meaning as a predictor.',
- theory:'Pearson r = sum of paired deviations multiplied together ÷ the square root of the product of the two sums of squared deviations. It ranges from −1 to 1.',
  read:'Follow the point cloud from left to right. Compare the sign of r with its direction. Look for different trends within shifts and isolated high-leverage points.',
  act:'Repeat across coils within each shift. Check incoming gage calibration and possible confounding before revising supplier terms.'
 },
@@ -73,7 +67,6 @@ export const studies=[
  aim:'Evaluate the mean against 5.00 mm using a two-sided test at 5% significance and estimate the uncertainty.',
  why:'One numeric sample is compared with a fixed reference. Population standard deviation is unknown. Test a single stable population or justify the sampled mix first.',
  sample:'Sample independent tubes representative of the intended production mix. The demonstration pools shifts with equal weights. Inspect the shift pattern before trusting a pooled inference.',
- theory:'H₀ states μ = target. H₁ states μ differs from target. Degrees of freedom = n − 1. The interval is mean ± critical t × s/√n.',
  read:'If the target lies outside the matching two-sided interval, reject equality at that significance level. Check whether the size of the offset matters and whether pooling shifts is defensible.',
  act:'If shifts differ, examine the offset within each shift. Confirm any correction on new production. Use an equivalence study for a claim of acceptable closeness.'
 },
@@ -84,7 +77,6 @@ export const studies=[
  aim:'Estimate the change in finished wall for each 0.01 mm increase in incoming thickness within the sample range.',
  why:'The response and predictor are continuous. A linear fit provides a slope and intercept when the relationship is approximately straight.',
  sample:'Pair incoming Strip_mm and final Wall_mm for each tube. Collect across the operating range. Reserve new coils for validation and record shift, grade and roll settings.',
- theory:'Predicted Y = intercept + slope × X. Slope = sum of paired deviation products ÷ sum of squared X deviations. Intercept = mean Y − slope × mean X.',
  read:'Multiply the fitted slope by 0.01 to estimate the expected wall change in mm. R² describes variation explained in this sample. Check residuals versus fitted values and time before relying on predictions.',
  act:'Compare predictions with measurements on reserved coils. Record average error and large misses by shift. Keep final inspection until the model is independently validated.'
 }
@@ -97,7 +89,6 @@ studies.push({
  aim:'Combine a distribution, a boxplot and an interval estimate for the mean. Identify which lots deserve a separate review.',
  why:'A graphical summary shows center, shape, spread and uncertainty together. A histogram alone does not show how precisely the mean was estimated.',
  sample:'Record one gage reading per randomly selected tube. Sample proportionally across coils for a lot estimate. Our balanced shift example is illustrative. Pooling different populations can distort the curve.',
- theory:'The fitted curve uses the sample mean and sample standard deviation. A two-sided interval for the mean is mean ± critical t × s/√n with n − 1 degrees of freedom. Exact coverage assumes independent normal readings.',
  read:'Compare the histogram to the normal curve, then compare the box median with the mean. The confidence interval measures uncertainty in the mean. It is neither a tolerance interval nor a customer limit.',
  act:'Split the data by shift or steel grade if distinct bands appear. Repeat the summary on new lots and verify conformance using the actual customer limits.'
 },{
@@ -107,7 +98,6 @@ studies.push({
  aim:'Test whether independent readings are consistent with a normal population at 5% significance and identify departures on a probability plot.',
  why:'The Anderson–Darling test emphasizes the tails of the distribution. A comparison of means cannot answer this question.',
  sample:'Select independent tubes across a stable run and retain time, grade and shift. Check for rounded or censored values. For a regression study, examine model residuals instead of pooled wall readings.',
- theory:'H₀ states that the population is normal with unknown mean and variance. H₁ states that it is nonnormal. A² measures weighted disagreement between the empirical and fitted cumulative distributions. Larger values indicate poorer fit.',
  read:'Read the vertical axis as cumulative percent on a normal probability scale. Look for a bend, separate bands or departures at the ends. Compare the approximate p-value to α. A small sample can miss important differences.',
  act:'Check for mixed shifts, recording errors or process changes before choosing a different distribution. Replicate with independent data. Never remove a tail observation merely to increase the p-value.'
 })

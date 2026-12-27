@@ -1,6 +1,7 @@
-import {studies} from './studies.js?v=shape4'
-import {analyze,lessons,fmt} from './methods.js?v=shape4'
-import {esc,plot} from './plot.js?v=shape4'
+import {foundation,heading} from './notation.js'
+import {studies} from './studies.js?v=math5'
+import {analyze,lessons,fmt} from './methods.js?v=math5'
+import {esc,plot} from './plot.js?v=math5'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -63,14 +64,14 @@ const steps=['Overview','Problem Statement','Theory','Data Collection','Minitab 
 let step=1
 function interpret(){
  const {all,groups,keys,data,note}=model
- if(k===0)return note+' '+keys.map((key,j)=>key+' mean = '+fmt(groups[j].m)).join(' · ')+'.'
- if(k===1)return 'Mean '+fmt(all.m)+' · Median '+fmt(all.med)+' · Standard deviation '+fmt(all.s)+'.'
+ if(k===0)return note+' '+keys.map((key,j)=>key+' · x̄ = '+fmt(groups[j].m)).join(' · ')+'.'
+ if(k===1)return 'Mean x̄ = '+fmt(all.m)+' · Median x̃ = '+fmt(all.med)+' · Standard deviation s = '+fmt(all.s)+'.'
  if(k===2)return 'The '+all.n+' observations range from '+fmt(all.lo)+' to '+fmt(all.hi)+'. Compare the frequencies across that range.'
  if(k===3)return 'Interquartile ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.q3-g.q1)).join(' · ')
  if(k===4)return 'Observed ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.lo)+' to '+fmt(g.hi)).join(' · ')
  if(k===5)return 'Pearson r = '+fmt(model.tables[0][2][0][1])+'. '+note
  if(k===8||k===9)return 'A² = '+fmt(model.normal.ad)+'. '+note
- if(k===6)return 'Mean minus target = '+fmt(all.m-$('target').valueAsNumber)+'. '+note
+ if(k===6)return 'x̄ − μ₀ = '+fmt(all.m-$('target').valueAsNumber)+'. '+note
  return 'Expected change per +0.01 X = '+fmt(.01*model.slope)+' units of Y. '+note
 }
 function showStep(i){
@@ -79,9 +80,9 @@ function showStep(i){
  const sections=[
   [name,a.title,a.aim,'Why this method?',a.why],
   [a.title,'Problem statement',a.problem,'Business impact',a.impact,'Study objective',a.aim],
-  ['Method selection',name,a.why,'Mathematical foundation',a.theory,'Conditions and limits',concept],
+  ['Method selection',name,a.why,'Mathematical foundation',foundation(k),'Conditions and limits',concept],
   ['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
-  [name+' in Minitab',path,procedure,'Example worksheet','Choose Wall_mm as the response.'+([5,7].includes(k)?' Use Strip_mm as X.':[0,3,4].includes(k)?' Group by Shift.':k===6?' Set the target to 5.00 mm.':'')+' Verify options against your software version.'],
+  [name+' in Minitab',path,procedure,'Example worksheet','Choose Wall_mm as the response (Y).'+([5,7].includes(k)?' Use Strip_mm as X.':[0,3,4].includes(k)?' Use Shift as the factor (X).':k===6?' Set the target to 5.00 mm.':'')+' Verify options against your software version.'],
   ['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
   ['Read the figure','Graph guide',concept],
   ['Interpret the evidence','Reading the results',a.read],
@@ -89,7 +90,7 @@ function showStep(i){
   ['Check your reasoning','Practice','Answer the question below and explain what additional data would change your decision.']
  ]
  const [title,...parts]=sections[i]
- const detail=parts.map((v,j)=>j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
+ const detail=parts.map((v,j)=>i===2&&j===3?'</p>'+v:j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
  const hint=!guided()&&![1,5,9].includes(i)
  const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
  $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
@@ -147,7 +148,7 @@ function method(unlocked=false){
  k=Number($('method').value)
  $('custom').value=''
  $('by').hidden=![0,3,4,5,7].includes(k)
- $('xlabel').textContent=[5,7].includes(k)?'Predictor (X)':'Factor'
+ $('xlabel').textContent=[5,7].includes(k)?'Predictor (X)':'Factor (X)'
  if(sample()){
   $('factor').value=[5,7].includes(k)?1:2
   $('response').value=3
@@ -184,7 +185,7 @@ function run(){
   model=analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value)
   $('heading').textContent=lessons[k][0]+' · '+columns[y]+($('by').hidden?'':' by '+columns[x])
   $('counts').textContent=model.all.n+' observations · '+(rows.length-model.all.n)+' omitted'+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
-  $('result').innerHTML=model.tables.map(([title,h,body])=>'<h3>'+title+'</h3><div class="scroll"><table><tr>'+h.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?fmt(v):esc(v))+'</td>').join('')+'</tr>').join('')+'</table></div>').join('')+(model.note?'<p class="note">'+model.note+'</p>':'')
+  $('result').innerHTML=model.tables.map(([title,h,body])=>'<h3>'+title+'</h3><div class="scroll"><table><tr>'+h.map(c=>'<th>'+heading(c)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?fmt(v):esc(v))+'</td>').join('')+'</tr>').join('')+'</table></div>').join('')+(model.note?'<p class="note">'+model.note+'</p>':'')
   $('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){
    const debrief=document.createElement('div')
