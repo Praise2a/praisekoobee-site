@@ -1,3 +1,4 @@
+import {stageFlow} from './production-flow.js'
 import {utilityPlan,meters} from './utilities.js'
 import {scenario,drills} from './safety.js'
 import {componentOpening,componentFor,weakest,componentService,ageComponents,refreshAggregate} from './components.js'
@@ -107,7 +108,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
  }
  if(plan.physical){row.physical=structuredClone(plan.physical);const coil=s=>s.kind==='coil';row.transferOutT=row.physical.departures.filter(coil).reduce((n,s)=>n+s.qty,0);row.transferInT=row.physical.arrivals.filter(coil).reduce((n,s)=>n+s.qty,0);row.reservedCoilT=row.physical.reservations.filter(coil).reduce((n,s)=>n+s.qty,0);for(const s of row.physical.departures)row.events.push(s.id+' departed · interplant '+s.kind);for(const s of row.physical.arrivals)row.events.push(s.id+' received · interplant '+s.kind);for(const d of row.physical.delayed)row.events.push(d.id+' '+d.direction+' deferred · '+d.reason)}
  const supply=row.opening+row.received+row.expedited+(row.transferInT||0)-(row.transferOutT||0),usableSupply=Math.max(0,supply-(row.reservedCoilT||0))
- let strip=Math.min(row.slitLimit,usableSupply)
+ if(plan.flow)row.flow=stageFlow(plan.flow,row)
+ let strip=row.flow?.active?row.flow.availableT:Math.min(row.slitLimit,usableSupply)
+ if(strip>usableSupply+1e-5)throw Error('Prepared material exceeds available raw stock')
  row.openYard=inventory(t)
  row.contracts=(t.contracts||[]).filter(c=>c.day===d)
  for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
@@ -189,7 +192,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
+ row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(row.flow?.active?'Prepared strip buffer depleted':usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
