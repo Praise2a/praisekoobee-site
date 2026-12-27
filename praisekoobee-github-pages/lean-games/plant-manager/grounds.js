@@ -164,7 +164,8 @@ export function grounds(host,onDepartment){
  function refreshLabels(){if(!orbitMode)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;anchors.forEach((a,i)=>{const p=a.position.clone().project(cam),b=badges[i];b.hidden=p.z< -1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;b.style.left=(p.x*.5+.5)*w+'px';b.style.top=(-p.y*.5+.5)*h+'px'})}
  function view(i){
   follow=i===2;orbitMode=i===11;spin=false;spinButton.textContent='↻ Auto rotate';spinButton.setAttribute('aria-pressed','false');orbitLabels.hidden=spinButton.hidden=!orbitMode
-  if(orbitMode){cam.fov=44;cam.position.set(39,57,67);controls.target.set(0,0,0);controls.update();cam.updateProjectionMatrix();refreshLabels();return}
+  scene.fog.near=orbitMode?100:48;scene.fog.far=orbitMode?215:175;
+  if(orbitMode){cam.fov=40;cam.position.set(32,43,51);controls.target.set(0,0,0);controls.update();cam.updateProjectionMatrix();refreshLabels();return}
   const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
