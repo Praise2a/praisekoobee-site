@@ -166,11 +166,11 @@ v: s | Scheduled hours | hours | 600 | 0.01-
 x: u / s * 100
 r: Unplanned stops took {r}% of scheduled time.
 ex: A tube mill scheduled for 600 hours loses 38 hours to breakdowns and unplanned delays.
-int: Rank causes by hours, frequency and trend, not only by total. The DIFT Index on this site does this for downtime.
+int: Rank causes by hours, frequency and trend, not only by total. The DIFT Downtime Index on this site does this for downtime.
 q: How much time do we lose to stoppages we did not plan?
 rel: equipment-availability | planned-downtime | mtbf | mttr | oee | breakdown-frequency
 gl: downtime
-learn: /frameworks/dift-index/ | DIFT Index, downtime prioritization
+learn: /frameworks/dift-index/ | DIFT Downtime Index, downtime prioritization
 
 ## planned-downtime
 n: Planned Downtime

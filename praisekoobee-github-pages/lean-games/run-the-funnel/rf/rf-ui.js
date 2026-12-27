@@ -79,7 +79,7 @@
       o.appendChild(btn("Park it", "rf-opt", function () { RF.park(g, p.id); after("Parked: " + p.name + "."); }));
       host.appendChild(o);
     } else {
-      host.appendChild(html("p", "rf-p", "<b>Business case (PROFIT):</b> " + RF.DRIVERS[p.driver] + ". Effort about " + cw(p.effort) + " crew-weeks."));
+      host.appendChild(html("p", "rf-p", "<b>Business case (One-Page Gate Case):</b> " + RF.DRIVERS[p.driver] + ". Effort about " + cw(p.effort) + " crew-weeks."));
       host.appendChild(html("p", "rf-fin", finLine(RF.fin(p.estCost, p.estBenefit), "Estimated financial impact:") + ". Illustrative: crews at $" + RF.CREW + "k a crew-week plus materials."));
       host.appendChild(html("p", "rf-p2", "Taking it to G1 gives it an owner. It then waits in G2 for feasibility. Crews are limited, so every idea you take on is one more that has to wait or be pulled."));
       var o2 = el("div", "rf-opts");
@@ -97,7 +97,7 @@
     list.slice().sort(function (a, b) { return (RF.feasible(b) - RF.feasible(a)) || (RF.ratio(b) - RF.ratio(a)); }).forEach(function (p) {
       var li = el("li"); var top = el("div", "rf-ltop"); top.appendChild(chip(p.driver)); top.appendChild(el("b", null, p.name)); li.appendChild(top);
       var feas = RF.feasible(p), known = RF.known(p);
-      var d = feas ? "Feasibility finished (PETROL). " + (p.hidden ? "It found that " + p.finding + ", so effort is " + cw(known) + " crew-weeks, not " + cw(p.effort) + "." : "Effort " + cw(known) + " crew-weeks.") : "Feasibility not finished. Estimate " + cw(p.effort) + " crew-weeks, unchecked.";
+      var d = feas ? "Feasibility finished (G2 Readiness Filter). " + (p.hidden ? "It found that " + p.finding + ", so effort is " + cw(known) + " crew-weeks, not " + cw(p.effort) + "." : "Effort " + cw(known) + " crew-weeks.") : "Feasibility not finished. Estimate " + cw(p.effort) + " crew-weeks, unchecked.";
       if (p.reworked) d = "Back from G4 for proper planning. " + d; li.appendChild(el("p", feas ? "rf-lt ok" : "rf-lt warn", d));
       var ef = RF.est(p); li.appendChild(el("p", "rf-lt", "Estimated: cost " + k$(ef.cost) + " \u00b7 benefit " + k$(ef.benefit) + " a year \u00b7 ROI " + pct(ef.roi) + " \u00b7 payback " + pay(ef.pay)));
       var b = btn(wip >= g.limit ? "G3 is full" : "Pull into G3", wip >= g.limit ? "" : "pri", function () { RF.pull(g, p.id); after("Pulled into G3" + (feas ? "" : " before feasibility was finished") + ": " + p.name + "."); }); b.disabled = wip >= g.limit; li.appendChild(b);
