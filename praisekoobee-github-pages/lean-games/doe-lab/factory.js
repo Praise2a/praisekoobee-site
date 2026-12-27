@@ -182,7 +182,7 @@ function instruments(container,camera){
  function dataWidth(s,close){meter.font=close?'bold 19px Arial':'bold 16px Arial';return meter.measureText(s).width+18}
  return {draw,hover:id=>{hover=id},dispose:()=>layer.remove()}
 }
-function floorSound(container,current){
+function floorSound(container,current,soundBoost=1){
  const button=document.createElement('button')
  button.type='button';button.className='mill-sound'
  button.style.cssText='display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:600 13px Arial;padding:7px 10px;border-radius:6px;cursor:pointer'
@@ -206,7 +206,7 @@ function floorSound(container,current){
   e.stopPropagation();enabled=!enabled;label()
   try{
    if(enabled){
-    if(!mix){context=new (window.AudioContext||window.webkitAudioContext)();mix=millAudio(context)}
+    if(!mix){context=new (window.AudioContext||window.webkitAudioContext)();mix=millAudio(context,soundBoost)}
     await context.resume()
    }
    sync()
@@ -230,7 +230,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
  let flatFov,renderer,orbit,mill,flat,observer,mode='3D',focusID='overview',disposed=false;
  let width=1,height=1,lastTime=0,t=0,travel=0,pending=null,token=0,visible=true,dirty=true;
  let state={stations:panels,station:'overview',running:false,unsafe:false,reject:false,values:{},enhancedCrew:!!options.enhanced};
- const local=onState?null:floorSound(container,()=>state)
+ const local=onState?null:floorSound(container,()=>state,options.soundBoost??1)
  const displays=instruments(container,camera)
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
  function resize(){

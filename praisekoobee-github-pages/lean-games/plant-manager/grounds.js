@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {liftParts} from '../doe-lab/mill-scene.js'
-import {gateRoute,routePosition} from './living-yard.js'
+import {gatePose,visitorPose,roadFlow,RoadLanes} from './vehicle-flow.js'
 import {yardAudio} from './yard-audio.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
 
@@ -45,13 +45,14 @@ export function grounds(host,onDepartment,options={}){
   for(const side of [-1,1])block(scene,0,.03,z+side*2.4,55,.02,.11,gold)
  }
  // Perimeter fencing, independent pedestrian routes and staging zones.
- for(const z of [-18,19]){for(let x=-28;x<=28;x+=4)if(z<0||x<-26||x>-19)block(scene,x,.85,z,.12,1.7,.12,0x627581);for(const h of [.5,1.1,1.6]){if(z<0)block(scene,0,h,z,56,.04,.04,0x7b8c93);else{block(scene,-27,h,z,2,.04,.04,0x7b8c93);block(scene,4.5,h,z,47,.04,.04,0x7b8c93)}}}
+ for(const z of [-18,19]){for(let x=-28;x<=28;x+=4)if(z<0||x<-26||(x>-19&&x<22))block(scene,x,.85,z,.12,1.7,.12,0x627581);for(const h of [.5,1.1,1.6]){if(z<0)block(scene,0,h,z,56,.04,.04,0x7b8c93);else{block(scene,-27,h,z,2,.04,.04,0x7b8c93);block(scene,1.5,h,z,41,.04,.04,0x7b8c93)}}}
  for(const x of [-28,28]){for(let z=-18;z<20;z+=4)if(x<0||z<7.5||z>9.5)block(scene,x,.85,z,.12,1.7,.12,0x627581);for(const h of [.5,1.1,1.6]){if(x<0)block(scene,x,h,.5,.04,.04,37,0x7b8c93);else{block(scene,x,h,-5.25,.04,.04,25.5,0x7b8c93);block(scene,x,h,14.25,.04,.04,9.5,0x7b8c93)}}}
  for(const z of [7.5,9.5])block(scene,28,.85,z,.14,1.7,.14,0x627581)
  finish(block(scene,29,.035,8.5,3.4,.05,1.3,0xffffff),concrete,1,1);for(let x=26.8;x<30.7;x+=.45)block(scene,x,.07,8.5,.23,.02,1.0,0xe9eee4)
 
  // Outside access road, security barrier and an understated industrial landscape.
- finish(block(scene,0,-.06,24,90,.1,6,0xffffff),asphalt,20,2);finish(block(scene,-23,-.035,20,6,.12,7,0xffffff),asphalt,1,2);for(let x=-44;x<45;x+=4)block(scene,x,.01,24,2.4,.025,.12,0xe1e2d5);block(scene,-26.1,.55,20.1,.35,1.1,.35,0x223f4a);const gateArm=group(-26.1,1.04,20.1);block(gateArm,1.95,0,0,3.9,.14,.17,0xf1f1e9);for(let j=0;j<5;j++)block(gateArm,.1+j*.75,.01,.10,.30,.15,.055,0xd27a24);
+ finish(block(scene,0,-.06,24,108,.1,6,0xffffff),asphalt,20,2);finish(block(scene,-23,-.035,17.0,6,.12,12,0xffffff),asphalt,1,3);finish(block(scene,24.5,-.035,17.0,5,.12,12,0xffffff),asphalt,1,3);for(let x=-52;x<53;x+=4)block(scene,x,.01,24,2.4,.025,.12,0xe1e2d5);block(scene,-26.1,.55,20.1,.35,1.1,.35,0x223f4a);const gateArm=group(-26.1,1.04,20.1);block(gateArm,1.95,0,0,3.9,.14,.17,0xf1f1e9);for(let j=0;j<5;j++)block(gateArm,.1+j*.75,.01,.10,.30,.15,.055,0xd27a24);
+ const exitArm=group(21.9,1.04,20.1);block(scene,21.9,.55,20.1,.35,1.1,.35,0x223f4a);block(exitArm,2.7,0,0,5.4,.14,.17,0xf1f1e9);for(let j=0;j<5;j++)block(exitArm,.2+j*.85,.01,.1,.3,.15,.055,0xd27a24)
  // Full-scale parking stalls and vehicle models, outside vehicle routes and fenced plant.
  function passenger(x,z,color,heading=0,pickup=false){
   const g=group(x,0,z);g.rotation.y=heading;const glass=0x263e4b,trim=0x9baeb2,tire=0x202a30
@@ -64,6 +65,7 @@ export function grounds(host,onDepartment,options={}){
   block(g,1.96,.31,0,.07,.09,1.42,0x63777c);block(g,-1.96,.31,0,.07,.09,1.42,0x63777c);return g
  }
  function groundText(x,z,title,w,d){const c=document.createElement('canvas');c.width=512;c.height=128;const cx=c.getContext('2d');cx.fillStyle='#e9efe6';cx.font='bold 59px Arial';cx.textAlign='center';cx.fillText(title,256,79,500);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.06,z);scene.add(m)}
+ groundText(-23,20.7,'ENTRY',4,1.0);groundText(24.5,20.7,'EXIT',4,1.0);for(const x of [-38,0,38]){groundText(x,RoadLanes.east,'→',3,1.0);groundText(x,RoadLanes.west,'←',3,1.0)}
  const vehicleColors=[0xb7c2c5,0x31556a,0x9b3d39,0x526a5c,0x252e35,0xe3e7e5,0x466a9f,0x847458]
  const parkingCars=[]
  function parking(cx,cz,w,d,title,rows){
@@ -74,9 +76,12 @@ export function grounds(host,onDepartment,options={}){
  parking(-35.5,15,11,10,'VISITOR PARKING',[[-38.4,0,3,12.3]]);host.dataset.parkedCars=String(parkingCars.length)
  finish(block(scene,36,-.025,21.5,4.6,.12,4,0xffffff),asphalt,1,2);finish(block(scene,-33,-.025,21.0,4.6,.12,5.0,0xffffff),asphalt,1,2)
  // Public traffic is illustrative; the scheduled steel carriers still use the shared shift.
- const roadCars=[passenger(0,22.5,0x41698c),passenger(0,25.5,0x92403b,Math.PI),passenger(0,22.5,0xc7c8c2,0,true)]
- const gateCar=passenger(-42,22.5,0xd8d9d5,0,true);let gateProgress=0,gateTrafficTick=performance.now()
- function orient(g,x,z){const dx=x-g.position.x,dz=z-g.position.z,d=Math.hypot(dx,dz);if(d>.012&&d<28)g.rotation.y=Math.atan2(-dz,dx);g.position.x=x;g.position.z=z}
+ const roadCars=[passenger(-28,RoadLanes.east,0x41698c),passenger(20,RoadLanes.west,0x92403b,Math.PI),passenger(8,RoadLanes.east,0xc7c8c2,0,true)]
+ let roadState=[{x:-28,direction:1},{x:20,direction:-1},{x:8,direction:1}]
+ const gateCar=passenger(54,RoadLanes.west,0xd8d9d5,Math.PI,true);let gateProgress=0,gateTrafficTick=performance.now()
+ function placeVehicle(g,pose){g.position.x=pose.position[0];g.position.z=pose.position[1];g.rotation.y=pose.heading}
+ // The model's front points along local +X. All routes supply their own tangent,
+ // including stopped trucks and first frames after a shift seeks or wraps.
 
  for(let i=0;i<8;i++){const x=-41+i*11,z=-29+(i%3)*1.7,w=6+(i%3)*2,h=3+(i%4)*1.7;block(scene,x,h/2,z,w,h,6,0x7f9194);block(scene,x,h+.13,z,w+.2,.23,6.2,0x5d7379)}
  const treeTrunk=new T.CylinderGeometry(.13,.22,1.9,7),treeTop=new T.ConeGeometry(1.05,3.0,8),treeMat=new T.MeshStandardMaterial({color:0x4b6856,roughness:1}),trunkMat=new T.MeshStandardMaterial({color:0x756555,roughness:1});for(const [x,z] of [[-35,-23],[-35,-12],[-35,2],[-35,16],[44,-23],[44,-11],[45,1],[45,15],[9,-24],[14,-24],[19,-24]]){const tr=new T.Mesh(treeTrunk,trunkMat),top=new T.Mesh(treeTop,treeMat);tr.position.set(x,.95,z);top.position.set(x,2.55,z);tr.castShadow=top.castShadow=hardware;scene.add(tr,top)}
@@ -103,12 +108,12 @@ export function grounds(host,onDepartment,options={}){
  hall(-3,1,21,6,5,'01   ERW MILL',0x007c72,'line')
  hall(13,1,8,6,4,'QUALITY',0x286197,6)
  hall(22,1,7,6,6,'OFFICES',ink,9)
- hall(-23,16,6,4,3.7,'GATE',ink,8)
+ hall(-17.8,16.3,4.8,3.5,3.7,'GATE',ink,8)
  // Dedicated pedestrian walkway and striped crosswalks across vehicle lanes.
  for(let x=-24;x<26;x+=2)block(scene,x,.035,8.5,1.6,.02,.16,0xe9eeeb)
  for(const [a,b] of [[-23,-18],[-16,-2],[0,4],[6,13],[15,24]]){for(let x=a;x<=b;x+=1.8)block(scene,x,.47,5.9,.075,.94,.075,gold);block(scene,(a+b)/2,.9,5.9,b-a,.075,.075,gold);block(scene,(a+b)/2,.43,5.9,b-a,.065,.065,gold)}
  for(const x of [-17,4,15])for(let z=9;z<13;z+=.55)block(scene,x,.04,z,.9,.02,.24,0xe9eeeb)
- const musterGroup=group(23.8,0,16);block(musterGroup,0,.04,0,4.3,.025,3.5,0x1b9674);for(let i=-1;i<=1;i++)block(musterGroup,i*1.3,.06,0,.6,.02,2.5,0xe9fff0);const musterSign=block(musterGroup,0,1.3,-1.8,2.9,.55,.12,0x185c4d);const mc=document.createElement('canvas');mc.width=256;mc.height=64;const mx=mc.getContext('2d');mx.fillStyle='#185c4d';mx.fillRect(0,0,256,64);mx.fillStyle='white';mx.font='bold 30px Arial';mx.textAlign='center';mx.fillText('MUSTER',128,42);const mt=new T.CanvasTexture(mc);const ms=new T.Mesh(new T.PlaneGeometry(2.8,.5),new T.MeshBasicMaterial({map:mt}));ms.position.set(0,1.3,-1.72);musterGroup.add(ms);
+ const musterGroup=group(2.5,0,16);block(musterGroup,0,.04,0,4.3,.025,3.5,0x1b9674);for(let i=-1;i<=1;i++)block(musterGroup,i*1.3,.06,0,.6,.02,2.5,0xe9fff0);const musterSign=block(musterGroup,0,1.3,-1.8,2.9,.55,.12,0x185c4d);const mc=document.createElement('canvas');mc.width=256;mc.height=64;const mx=mc.getContext('2d');mx.fillStyle='#185c4d';mx.fillRect(0,0,256,64);mx.fillStyle='white';mx.font='bold 30px Arial';mx.textAlign='center';mx.fillText('MUSTER',128,42);const mt=new T.CanvasTexture(mc);const ms=new T.Mesh(new T.PlaneGeometry(2.8,.5),new T.MeshBasicMaterial({map:mt}));ms.position.set(0,1.3,-1.72);musterGroup.add(ms);
  for(const [x,z] of [[-25,8],[-12,8],[6,8],[16,8],[24,8]]){block(scene,x,.38,z,.14,.72,.14,gold);block(scene,x,.06,z,.48,.09,.48,ink)}
  const coilTextureCanvas=document.createElement('canvas');coilTextureCanvas.width=coilTextureCanvas.height=128;const coilContext=coilTextureCanvas.getContext('2d');coilContext.fillStyle='#a3b0b5';coilContext.fillRect(0,0,128,128);for(let r=24;r<64;r+=2){coilContext.beginPath();coilContext.strokeStyle=r%4===0?'#778d97':'#b7c3c6';coilContext.lineWidth=.6;coilContext.arc(64,64,r,0,Math.PI*2);coilContext.stroke()}const coilTex=new T.CanvasTexture(coilTextureCanvas);coilTex.colorSpace=T.SRGBColorSpace;
  const coilExterior=new T.MeshStandardMaterial({color:0x899ca5,metalness:.55,roughness:.38,side:T.DoubleSide}),coilBore=new T.MeshStandardMaterial({color:0x435961,metalness:.45,roughness:.52,side:T.DoubleSide}),coilFace=new T.MeshStandardMaterial({color:0xc8d3d6,map:coilTex,metalness:.42,roughness:.48,side:T.DoubleSide});const coilShell=new T.CylinderGeometry(1,1,1,24,1,true),coilInner=new T.CylinderGeometry(.36,.36,1,20,1,true),coilRing=new T.RingGeometry(.36,1,24)
@@ -205,7 +210,7 @@ export function grounds(host,onDepartment,options={}){
   const p=[g.position.x,height,g.position.z],prev=previousAudio.get(id);previousAudio.set(id,{p,now})
   const dt=prev?Math.max(.04,(now-prev.now)/1000):1,dx=prev?p[0]-prev.p[0]:0,dz=prev?p[2]-prev.p[2]:0,dist=Math.hypot(dx,dz)
   const moving=dist>.025&&dist<15
-  return {position:p,visible:g.visible,speed:moving?Math.min(1,dist/dt/5):0,moving,reversing:moving&&dx<-.03}
+  return {position:p,visible:g.visible,speed:moving?Math.min(1,dist/dt/5):0,moving,reversing:moving&&(dx*Math.cos(g.rotation.y)-dz*Math.sin(g.rotation.y))<-.03}
  }
  function updateAudio(now,active,shipping,service,activity){
   const offered=options.sound?.(),on=options.sound?offered?.enabled:audioEnabled,ctx=options.sound?offered?.context:audioContext
@@ -259,18 +264,21 @@ export function grounds(host,onDepartment,options={}){
   hook.position.x=activity?.crane?activity.crane.x:activity?(activity.receiving?-20.5+3*Math.sin(t*.55):-20.5):-20.5+3*Math.sin(t*.55)
   hook.position.y=activity?.crane?4.5+activity.crane.lift*.38:5.8
   craneCoil.visible=activity?.crane?activity.crane.loaded:(!activity||activity.receiving)
-  if(activity?.outbound){orient(truck,...activity.outbound);orient(inboundTruck,...activity.inbound);truck.visible=activity.shipping;inboundTruck.visible=activity.receiving;bundle.forEach(p=>p.visible=activity.dispatchLoaded);inboundCoils.forEach(p=>p.visible=activity.receiving&&!activity.crane.loaded)}
-  else{const p=shipping?[11,11]:gateRoute('dispatch',(t/24)%1);orient(truck,...p);truck.visible=!activity||shipping||activity.receiving;inboundTruck.visible=false;bundle.forEach(p=>p.visible=shipping)}
-  const trafficTime=performance.now()/1000
-  roadCars.forEach((car,i)=>{const east=i!==1,p=((trafficTime*4.4+i*37)%96)/96,x=east?-48+96*p:48-96*p;orient(car,x,east?22.5:25.5);car.rotation.y=east?0:Math.PI})
-  const truckAtGate=[truck,inboundTruck].some(v=>v.visible&&Math.abs(v.position.x+23)<4.5&&v.position.z>14&&v.position.z<24.5)
+  if(activity?.outbound){placeVehicle(truck,{position:activity.outbound,heading:activity.outboundHeading});placeVehicle(inboundTruck,{position:activity.inbound,heading:activity.inboundHeading});truck.visible=activity.shipping&&Math.abs(truck.position.x)<50;inboundTruck.visible=activity.receiving&&Math.abs(inboundTruck.position.x)<50;bundle.forEach(p=>p.visible=activity.dispatchLoaded);inboundCoils.forEach(p=>p.visible=activity.receiving&&!activity.crane.loaded)}
+  else{const p=shipping?gatePose('dispatch',.5):gatePose('dispatch',(t/35)%1);placeVehicle(truck,p);truck.visible=(!activity||shipping||activity.receiving)&&Math.abs(truck.position.x)<50;inboundTruck.visible=false;bundle.forEach(p=>p.visible=shipping)}
   const trafficNow=performance.now(),trafficDelta=Math.min(.25,(trafficNow-gateTrafficTick)/1000);gateTrafficTick=trafficNow
-  const carrierPriority=!!(activity?.receiving||activity?.shipping||truckAtGate)
-  // A visitor waits at the approach when the scheduled carrier has priority.
-  if(!(carrierPriority&&gateProgress>=.085&&gateProgress<=.12))gateProgress=(gateProgress+trafficDelta/52)%1
-  const gatePath=[[-46,22.5],[-29,22.5],[-23,22.5],[-23,20.8],[-23,19.2],[-23,13.3],[-17,13.3],[-17,13.3],[-23,13.3],[-23,19.2],[-23,25.5],[-46,25.5]],gatePos=routePosition(gatePath,gateProgress)
-  gateCar.visible=true;orient(gateCar,...gatePos)
-  host.dataset.traffic=JSON.stringify([...roadCars,gateCar].map(v=>[v.position.x,v.position.z]));const carAtGate=gateCar.visible&&Math.abs(gateCar.position.x+23)<4.5&&gateCar.position.z>14&&gateCar.position.z<24.5;gateArm.rotation.z+=( (truckAtGate||carAtGate?1.43:0)-gateArm.rotation.z)*.24
+  // Visitor traffic uses the visitor-lot loop instead of sharing the carrier's loading lane.
+  const carriers=[truck,inboundTruck].filter(v=>v.visible)
+  const atGate=(x)=>carriers.some(v=>Math.abs(v.position.x-x)<7&&v.position.z>11&&v.position.z<25.5)
+  const approachingVisitor=visitorPose(gateProgress).position
+  const visitorBlocked=carriers.some(v=>Math.abs(v.position.z-approachingVisitor[1])<3&&Math.abs(v.position.x-approachingVisitor[0])<10)
+  if(!visitorBlocked)gateProgress=(gateProgress+trafficDelta/32)%1
+  placeVehicle(gateCar,visitorPose(gateProgress));gateCar.visible=Math.abs(gateCar.position.x)<50&&!carriers.some(v=>Math.hypot(v.position.x-gateCar.position.x,v.position.z-gateCar.position.z)<7)
+  const blockers=[...carriers.map(v=>({x:v.position.x,z:v.position.z,clearance:8.5})),{x:gateCar.position.x,z:gateCar.position.z,clearance:6.2,visible:gateCar.visible}]
+  roadState=roadFlow(roadState,blockers,trafficDelta)
+  roadState.forEach((c,i)=>{placeVehicle(roadCars[i],{position:[c.x,c.z],heading:c.heading});roadCars[i].visible=c.visible})
+  host.dataset.traffic=JSON.stringify([...roadCars,gateCar].map(v=>[v.position.x,v.position.z]));host.dataset.vehicleFlow=JSON.stringify([...roadCars,gateCar,...carriers].map(v=>({x:v.position.x,z:v.position.z,heading:v.rotation.y,visible:v.visible})))
+  gateArm.rotation.z+=((atGate(-23)?1.43:0)-gateArm.rotation.z)*.24;exitArm.rotation.z+=((atGate(24.5)?1.43:0)-exitArm.rotation.z)*.24
   pipes.forEach((p,i)=>p.visible=i<Math.ceil(stock/24))
   workers.forEach(({g,legs,arms},i)=>{
    const w=activity?.workers?.[i]
