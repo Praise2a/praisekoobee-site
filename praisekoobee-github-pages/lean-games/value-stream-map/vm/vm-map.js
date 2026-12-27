@@ -64,6 +64,14 @@
   function supermarket(x, y, q, max, hot, dem) {   // open on the left, towards the process that supplies it; the labels go under it
     return '<g><path d="M' + (x - 22) + " " + (y - 23) + "L" + (x + 22) + " " + (y - 23) + "L" + (x + 22) + " " + (y + 23) + "L" + (x - 22) + " " + (y + 23) + "M" + (x - 22) + " " + (y - 8) + "L" + (x + 22) + " " + (y - 8) + "M" + (x - 22) + " " + (y + 8) + "L" + (x + 22) + " " + (y + 8) + '" stroke="' + (hot ? HIL : LINE) + '" stroke-width="' + (hot ? 2.8 : 2) + '" fill="none"/>' + t(x, y + 40, "max " + fmt(max), { size: 10.5, bold: 1 }) + t(x, y + 53, f1(max / dem) + " d", { size: 10, fill: MUTE }) + "</g>";
   }
+  function pullArrow(x1, x2, y, hot) {   // the circular pull arrow from Learning to See, between the supermarket and the process that withdraws, with a short stub each side
+    var cx = (x1 + x2) / 2, r = 8.5, a0 = -35 * Math.PI / 180, a1 = a0 - 290 * Math.PI / 180, c = hot ? HIL : LINE;
+    var sx = cx + r * Math.cos(a0), sy = y + r * Math.sin(a0), ex = cx + r * Math.cos(a1), ey = y + r * Math.sin(a1), tx = Math.sin(a1), ty = -Math.cos(a1), nx = -ty, ny = tx;
+    var out = x2 - x1 > 3 * r + 6;
+    return '<g data-sym="pull">' + (out ? ln(x1, y, cx - r, y, c, 1.7) + ln(cx + r, y, x2, y, c, 1.7, 'marker-end="url(#mA)"') : "")
+      + '<path d="M' + sx.toFixed(1) + " " + sy.toFixed(1) + "A" + r + " " + r + " 0 1 0 " + ex.toFixed(1) + " " + ey.toFixed(1) + '" fill="none" stroke="' + c + '" stroke-width="2.2"/>'
+      + '<polygon points="' + (ex + tx * 5.5).toFixed(1) + "," + (ey + ty * 5.5).toFixed(1) + " " + (ex + nx * 4.5).toFixed(1) + "," + (ey + ny * 4.5).toFixed(1) + " " + (ex - nx * 4.5).toFixed(1) + "," + (ey - ny * 4.5).toFixed(1) + '" fill="' + c + '"/></g>';
+  }
   function fifo(x, y, max) {
     return '<g>' + ln(x - 42, y - 12, x + 42, y - 12, LINE, 2.4) + ln(x - 42, y + 12, x + 42, y + 12, LINE, 2.4) + ln(x - 34, y, x + 34, y, LINE, 1.5, 'marker-end="url(#mA)"') + t(x, y - 18, "FIFO", { size: 10, bold: 1 }) + t(x, y + 32, "max " + fmt(max), { size: 10.5, bold: 1 }) + "</g>";
   }
@@ -147,7 +155,7 @@
       var showQty = all || (R.stock && R.stock[k]), q = (V && V.stock) ? V.stock[k] : qty[k], hot = hl === "stock" + k;
       if (k === 0 && shipIn) xl = cx0 + 8;
       if (l.type === "super") {
-        if (arrowsOn) b += ln(xl, y0, sxk - 24, y0, LINE, 1.7, 'marker-end="url(#mA)"') + dashed("M" + (sxk + 24) + " " + y0 + "L" + xr + " " + y0);
+        if (arrowsOn) b += ln(xl, y0, sxk - 24, y0, LINE, 1.7, 'marker-end="url(#mA)"') + pullArrow(sxk + 24, xr, y0, hot);
         if (showQty) {
           b += supermarket(sxk, y0, q, l.max, hot, D);
           if (arrowsOn) {
@@ -212,7 +220,7 @@
       bottom = Math.max(base + 52, bt + 130);
     }
     // key for the pull signals, only when the map has any
-    if (kan && arrowsOn) { b += '<g>' + dashed("M30 " + (bottom + 14) + "L70 " + (bottom + 14)) + t(76, bottom + 18, "Pull", { size: 10, anchor: "start" }) + card(140, bottom + 14, "w") + t(156, bottom + 18, "Withdrawal kanban", { size: 10, anchor: "start" }) + card(296, bottom + 14, "p") + t(312, bottom + 18, "Production kanban", { size: 10, anchor: "start" }) + "</g>"; bottom += 28; }
+    if (kan && arrowsOn) { b += '<g>' + pullArrow(30, 70, bottom + 14) + t(76, bottom + 18, "Pull", { size: 10, anchor: "start" }) + card(140, bottom + 14, "w") + t(156, bottom + 18, "Withdrawal kanban", { size: 10, anchor: "start" }) + card(296, bottom + 14, "p") + t(312, bottom + 18, "Production kanban", { size: 10, anchor: "start" }) + "</g>"; bottom += 28; }
     bottom += 10;
     MAP.H = bottom - 30;
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 ' + VBW + " " + (bottom - 30) + '" role="img" aria-label="' + esc((fut ? "Future" : "Current") + " state value stream map. Lead time " + f1(A.ltDays) + " days, process time " + A.ptSec + " seconds, takt time " + f1(A.takt) + " seconds.") + '">' + r(0, 0, W, bottom + 30, BG) + DEFS + b + "</svg>";

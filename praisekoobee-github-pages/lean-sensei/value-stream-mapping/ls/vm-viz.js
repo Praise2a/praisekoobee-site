@@ -14,9 +14,10 @@
     '<marker id="vmA" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#51483D"/></marker>' +
     '<marker id="vmG" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#285943"/></marker>' +
     '<marker id="vmB" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F5F8F"/></marker>' +
+    '<pattern id="vmStripeL" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#FFFFFF"/><rect width="1.6" height="5" fill="#29241F"/></pattern>' +
     '<pattern id="vmStripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFCF7"/><rect width="3.5" height="7" fill="#8A7757"/></pattern></defs>';
   var uidc = 0;
-  function uniq(str) { var u = 'u' + (++uidc); return str.replace(/\bvm(A|G|B|Stripe)\b/g, 'vm$1' + u); }
+  function uniq(str) { var u = 'u' + (++uidc); return str.replace(/\bvm(A|G|B|StripeL|Stripe)\b/g, 'vm$1' + u); }
   V.MARK = MARK;
   /* Draw one symbol centred at (x,y). n: {type, props}. o: {A: analysis, selected, bottleneck, demand} */
   V.sym = function (n, o) {
@@ -59,8 +60,9 @@
         b += rc(x - 32, y - 12, 40, 24, PANEL, sel || col.line, 3) + rc(x + 8, y - 5, 20, 17, PANEL, sel || col.line, 3) + '<circle cx="' + (x - 20) + '" cy="' + (y + 14) + '" r="4" fill="' + col.ink + '"/><circle cx="' + (x + 18) + '" cy="' + (y + 14) + '" r="4" fill="' + col.ink + '"/>' + T(x, y + 36, 'Shipment' + (Number(p.trans) > 0 ? ' ' + p.trans + ' min' : ''), { size: 10.5 }) + (p.freq ? T(x, y + 49, cut(p.freq, 16), { size: 10, fill: col.mut }) : '');
         break;
       case 'kanban': {
-        var kc = p.kind === 'withdrawal' ? col.blue : col.green;
-        b += '<path d="M' + (x - 18) + ' ' + (y - 13) + 'L' + (x + 8) + ' ' + (y - 13) + 'L' + (x + 18) + ' ' + (y - 3) + 'L' + (x + 18) + ' ' + (y + 13) + 'L' + (x - 18) + ' ' + (y + 13) + 'Z" fill="' + (p.kind === 'withdrawal' ? '#DCE8F2' : '#DCEBE1') + '" stroke="' + (sel || kc) + '" stroke-width="1.8"/>' + T(x - 2, y + 6, p.kind === 'withdrawal' ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y - 19, p.kind === 'withdrawal' ? 'withdrawal' : 'production', { size: 9.5, fill: col.mut });
+        /* withdrawal kanban: card with a cut corner and diagonal hatching; production kanban: the same card, plain white */
+        var wk = p.kind === 'withdrawal';
+        b += '<path d="M' + (x - 18) + ' ' + (y - 13) + 'L' + (x + 8) + ' ' + (y - 13) + 'L' + (x + 18) + ' ' + (y - 3) + 'L' + (x + 18) + ' ' + (y + 13) + 'L' + (x - 18) + ' ' + (y + 13) + 'Z" fill="' + (wk ? 'url(#vmStripeL)' : '#FFFFFF') + '" stroke="' + (sel || col.line) + '" stroke-width="1.6" stroke-linejoin="miter"/>' + (wk ? '<rect x="' + (x - 8) + '" y="' + (y - 6) + '" width="12" height="14" fill="#FFFFFF"/>' : '') + T(x - 2, y + 6, wk ? 'W' : 'P', { bold: 1, size: 12 }) + T(x, y - 19, wk ? 'withdrawal' : 'production', { size: 9.5, fill: col.mut });
         break; }
       case 'kaizen': {
         var pts = [], rx = 46, ry = 30; for (var i = 0; i < 20; i++) { var a = Math.PI * i / 10, k2 = i % 2 ? .66 : 1; pts.push((x + Math.cos(a) * rx * k2).toFixed(1) + ',' + (y + Math.sin(a) * ry * k2).toFixed(1)); }
@@ -117,7 +119,14 @@
           body = '<path d="M' + xs + ' ' + (y1 - sh) + 'L' + xb + ' ' + (y1 - sh) + 'L' + xb + ' ' + (y1 - hh) + 'L' + xe + ' ' + y1 + 'L' + xb + ' ' + (y1 + hh) + 'L' + xb + ' ' + (y1 + sh) + 'L' + xs + ' ' + (y1 + sh) + 'Z" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.3" stroke-linejoin="round"/>';
         } else body = '<path d="' + d + '" fill="none" stroke="#B8975A" stroke-width="6" stroke-dasharray="7 4" marker-end="url(#vmA)"/>';
         break; }
-      case 'pull': { var pcx = (x1 + x2) / 2, pcy = (y1 + y2) / 2; body = '<path d="' + d + '" fill="none" stroke="#285943" stroke-width="2.4" marker-end="url(#vmG)"/><circle cx="' + pcx + '" cy="' + (k[4] === 'h' ? pcy - 14 : pcy) + '" r="9" fill="' + BG + '" stroke="#285943" stroke-width="1.6"/><path d="M' + (pcx + 5) + ' ' + ((k[4] === 'h' ? pcy - 14 : pcy) - 3) + 'A6 6 0 1 0 ' + (pcx + 5.5) + ' ' + ((k[4] === 'h' ? pcy - 14 : pcy) + 2) + '" fill="none" stroke="#285943" stroke-width="1.8"/>'; break; }
+      case 'pull': {
+        /* pull arrow: the circular arrow of Learning to See, sitting on the line to the process that withdraws */
+        var pcx = (x1 + x2) / 2, pcy = (y1 + y2) / 2, pr = 11, A0 = -50 * Math.PI / 180, A1 = A0 - 290 * Math.PI / 180;
+        var sx = pcx + pr * Math.cos(A0), sy = pcy + pr * Math.sin(A0), ex = pcx + pr * Math.cos(A1), ey = pcy + pr * Math.sin(A1), tx = Math.sin(A1), ty = -Math.cos(A1), nx2 = -ty, ny2 = tx;
+        body = '<path d="' + d + '" fill="none" stroke="#29241F" stroke-width="1.8" marker-end="url(#vmA)"/><circle cx="' + pcx + '" cy="' + pcy + '" r="' + (pr + 4) + '" fill="' + BG + '"/>'
+          + '<path d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'A' + pr + ' ' + pr + ' 0 1 0 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" fill="none" stroke="#29241F" stroke-width="2.2"/>'
+          + '<polygon points="' + (ex + tx * 5).toFixed(1) + ',' + (ey + ty * 5).toFixed(1) + ' ' + (ex + nx2 * 4.5).toFixed(1) + ',' + (ey + ny2 * 4.5).toFixed(1) + ' ' + (ex - nx2 * 4.5).toFixed(1) + ',' + (ey - ny2 * 4.5).toFixed(1) + '" fill="#29241F"/>';
+        break; }
       case 'einfo': body = '<path d="' + zig(pts, 5, 40, 12) + '" fill="none" stroke="#1F5F8F" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#vmB)"/>'; break;
       case 'info': body = String(l.id).indexOf('Lk') === 0 ? '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#vmA)"/>' : '<path d="' + zig(pts, 4, 36, 12) + '" fill="none" stroke="#51483D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#vmA)"/>'; break;
       default: body = '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.6" marker-end="url(#vmA)"/>';
