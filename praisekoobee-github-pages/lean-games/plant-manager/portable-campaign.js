@@ -34,7 +34,7 @@ function orderedRows(rows,c,label,report){
 }
 const registerArrays={
  workforce:['absences','assignments','external'],talent:['training','qualifications','objectives','reviews','leadership'],disruptions:['episodes','pending','orders'],
- erp:['orders'],cmms:['orders'],trace:['raw','finished'],parts:['lots','orders'],qa:['holds','pending'],flow:['staged'],finishing:['entries'],interlocks:['trips','pending'],
+ erp:['orders'],cmms:['orders'],trace:['raw','finished'],parts:['lots','orders'],qa:['holds','pending'],flow:['staged'],finishing:['entries'],interlocks:['trips','pending'],procurement:['contracts'],
  studies:['msaHistory','doeHistory','rca','heats','heatPending'],credit:['invoices','collections','assessedMonths'],treasury:['loans','pending'],hse:['cases','training','events']
 }
 // Older unified saves remain importable. Validate known required structures,

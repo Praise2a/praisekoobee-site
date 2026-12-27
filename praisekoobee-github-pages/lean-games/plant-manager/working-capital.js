@@ -63,7 +63,7 @@ export function creditProjection(g,row,after){
  // Consigned raw material and component packs are billed on actual consumption,
  // not a purchase order, arrival, reservation or interplant movement.
  const supplierDue=ix+state.supplierDays*2
- if(row.steel>eps){invoice('AP','Steel consignment account',row.steel,supplierDue,'Actual steel consumed · '+row.gross.toFixed(2)+' t');apAccrued+=row.steel}
+ if(row.steel>eps){if(row.procurement){for(const x of row.procurement.consumption){invoice('AP',x.account,x.amount,ix+x.days*2,'Actual steel consumed · '+x.qty.toFixed(2)+' t'+(x.contract?' · '+x.contract:''),{contract:x.contract});apAccrued+=x.amount}}else{invoice('AP','Steel consignment account',row.steel,supplierDue,'Actual steel consumed · '+row.gross.toFixed(2)+' t');apAccrued+=row.steel}}
  const sources=new Map()
  for(const issue of row.parts?.issues||[])if(!issue.emergency){const source=issue.source||'Component consignment';const s=sources.get(source)||{amount:0,refs:[]};s.amount+=issue.cost;s.refs.push(issue.lot);sources.set(source,s)}
  for(const [source,s] of sources){invoice('AP',source,s.amount,supplierDue,'Actual service pack issues · '+s.refs.join(', '));apAccrued+=s.amount}
