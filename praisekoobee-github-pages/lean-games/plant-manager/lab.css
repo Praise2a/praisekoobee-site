@@ -183,3 +183,22 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 .fyTraceability .traceTable tbody tr:hover{background:#eaf5f3}
 .fyTraceability .traceTable .traceEmpty{color:#526e7b;padding:14px}
 @media(max-width:650px){.fyTraceability .fyEnterpriseBlock{padding:10px}.fyTraceability .traceTable th,.fyTraceability .traceTable td{padding:9px 10px}}
+
+/* Equipment component cards: nested condition monitoring in the SCADA HMI. */
+.scadaComponentPanel{margin-top:13px;border-top:1px solid #385968;padding-top:12px}
+.scadaComponentPanel h4{font-size:13px;margin:0 0 5px;color:#b8e6e5}
+.scadaComponent{margin:8px 0;padding:10px;border:1px solid #3e6574;background:#102c3a;border-radius:7px;min-width:0}
+.scadaComponentHead,.scadaComponentFoot{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.scadaComponentHead span{min-width:0}.scadaComponentHead b{display:block;font-size:13px;overflow-wrap:anywhere;color:#e2f3f4}
+.scadaComponentHead strong{text-align:right;white-space:nowrap;color:#8ce7e1;font-size:17px}
+.scadaComponentHead strong small{font-size:10px;font-weight:500}
+.scadaWear{height:6px;margin:9px 0 6px;border-radius:4px;background:#315565;overflow:hidden}
+.scadaWear i{display:block;height:100%;background:#6ec9b8}
+.scadaComponent[data-condition=watch] .scadaWear i{background:#dfab55}
+.scadaComponent[data-condition=high] .scadaWear i,.scadaComponent[data-condition=critical] .scadaWear i{background:#ed7868}
+.scadaComponent[data-condition=watch] .scadaComponentHead strong{color:#f1bf71}
+.scadaComponent[data-condition=high] .scadaComponentHead strong,.scadaComponent[data-condition=critical] .scadaComponentHead strong{color:#ff9b8d}
+.scadaComponentFoot small{font-size:10px}.scadaComponentFoot svg{max-width:90px;width:26%;height:30px}
+.scadaComponent button{margin-top:8px;width:100%}.scadaComponentWO{margin-top:8px;background:#254b55;border-radius:4px;padding:5px 7px;color:#b4f0df!important}
+
+.scadaSplit>section{min-width:0;overflow-wrap:anywhere}
