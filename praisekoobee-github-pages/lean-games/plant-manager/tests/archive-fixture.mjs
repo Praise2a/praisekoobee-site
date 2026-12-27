@@ -3,10 +3,20 @@ import {createCampaign,advanceCampaign,extendCampaign} from '../campaign.js'
 import {prepare,closeShift} from '../fiscal.js'
 import {setWorkforceEnabled,recordAbsence,crewRoster,bookRelief} from '../workforce.js'
 import {setQualityEnabled,scheduleVerification} from '../quality-inspection.js'
+import {setManagedParts,partPurchase} from '../spare-parts.js'
+import {partCatalog,countPart} from '../spare-catalog.js'
+import {bookPhysical,eligibleCoils,eligibleSpareLots} from '../physical-logistics.js'
+import {enableTreasury,scheduleFinancing} from '../treasury.js'
+import {configurePredictive} from '../predictive-maintenance.js'
+import {enableSafetyManagement,reportObservation,investigateSafety,scheduleSafetyAction,completeSafetyTraining,verifySafetyAction,reviewSafetyEffectiveness,safetyCases,trainingModules} from '../safety-management.js'
 const dest=process.argv[2],mode=process.argv[3]||'short'
 let c=createCampaign('2028-01',{legacy:[],plans:[],fiscal:[]},'fresh');c.uid='archive-test-'+mode;c.revision=1
-const target=mode==='long'?2922:240
+const target=mode==='long'?2922:process.env.ARCHIVE_TREASURY==='1'?160:process.env.ARCHIVE_SPARES==='1'?180:240
 if(process.env.ARCHIVE_WORKFORCE==='1')for(const [i,m] of c.mills.entries()){setWorkforceEnabled(m,i,true);const employee=crewRoster(i,m.index)[0];recordAbsence(m,employee.id,'Vacation',2);bookRelief(m,'production')}
 if(process.env.ARCHIVE_QUALITY==='1')for(const [i,m] of c.mills.entries())setQualityEnabled(m,i,true)
-while(c.index<target){if(c.index===c.limit)extendCampaign(c);if(process.env.ARCHIVE_QUALITY==='1')for(const m of c.mills)for(const h of m.qa.holds)scheduleVerification(m,h.batch);c=advanceCampaign(c,c.mills.map(g=>prepare(g,()=>.99)),closeShift,()=>.99)}
+if(process.env.ARCHIVE_SPARES==='1')for(const [i,m] of c.mills.entries())setManagedParts(m,i,true)
+if(process.env.ARCHIVE_TREASURY==='1')for(const [i,m] of c.mills.entries()){enableTreasury(m,i);scheduleFinancing(c,i,'Loan',100000,1);scheduleFinancing(c,i,'Equity',250000)}
+if(process.env.ARCHIVE_HSE==='1')for(const [i,m] of c.mills.entries()){enableSafetyManagement(m,i);reportObservation(m,i?'traffic':'guard',i?'potential-sif':'recordable')}
+if(process.env.ARCHIVE_PREDICTIVE==='1')for(const m of c.mills)configurePredictive(m,true,65,2)
+while(c.index<target){if(c.index===c.limit)extendCampaign(c);if(process.env.ARCHIVE_HSE==='1')for(const [i,m] of c.mills.entries()){if(c.index>0&&c.index%80===0)reportObservation(m,'housekeeping');for(const x of [...m.hse.cases]){const s=safetyCases.find(v=>v.id===x.type);if(x.status==='Reported')investigateSafety(m,x.id,s.correct);if(x.status==='Investigated')scheduleSafetyAction(c,i,x.id);if(x.status==='Awaiting verification'){completeSafetyTraining(m,x.module,trainingModules.find(v=>v.id===x.module).correct);verifySafetyAction(m,x.id,1)}if(x.status==='Monitoring')reviewSafetyEffectiveness(m,x.id)}}if(process.env.ARCHIVE_TREASURY==='1'&&c.index>0&&c.index%180===0)for(const [i,m] of c.mills.entries())scheduleFinancing(c,i,'Equity',50000);if(process.env.ARCHIVE_PHYSICAL==='1'&&c.index>0){const i=Math.floor(c.index/16)%2,m=c.mills[i];if(c.index%16===0){const co=eligibleCoils(m)[0];if(co)bookPhysical(c,i,'coil',co.id)}if(c.index%19===0){const lot=eligibleSpareLots(m)[0];if(lot)bookPhysical(c,i,'spare',lot.id,1)}}if(process.env.ARCHIVE_SPARES==='1')for(const [i,m] of c.mills.entries()){const p=partCatalog[c.index%9];if(countPart(m.parts.lots,p.id)<1&&!m.parts.orders.some(o=>o.part===p.id&&['Open','Delayed'].includes(o.status)))partPurchase(c,i,p.id,0,2)}if(process.env.ARCHIVE_QUALITY==='1')for(const m of c.mills)for(const h of m.qa.holds)scheduleVerification(m,h.batch);c=advanceCampaign(c,c.mills.map(g=>prepare(g,()=>.99)),closeShift,()=>.99)}
 fs.writeFileSync(dest,JSON.stringify(c));console.log('Fixture',mode,c.index,fs.statSync(dest).size)

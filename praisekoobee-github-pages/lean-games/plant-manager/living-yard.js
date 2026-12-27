@@ -23,21 +23,28 @@ export function activitySchedule(g,r){
  const physical=h=>Math.min(duration,h+(h>=hold?safety:0))
  const add=(start,end,kind,title,detail='')=>{start=clamp(start,0,duration);end=clamp(end,start,duration);if(end>start)items.push({start,end,kind,title,detail})}
  add(0,.25,'handover','Shift handover','Operators receive the open work list')
- if(r.received+r.expedited>0)add(0,1,'receiving','Inbound steel delivery',(r.received+r.expedited).toFixed(0)+' t scheduled at receiving')
+ if(r.received+r.expedited+(r.transferInT||0)>0)add(0,1,'receiving',r.transferInT?'Inbound steel / interplant coil receipt':'Inbound steel delivery',(r.received+r.expedited+(r.transferInT||0)).toFixed(0)+' t scheduled at receiving')
+ if(r.physical?.departures.length)add(0,.75,'transfer','Interplant carrier departure',r.physical.departures.map(s=>s.id+' · '+(s.kind==='coil'?s.material.id:'spare pack')).join(', '))
+ if(r.physical?.arrivals.some(s=>s.kind==='spare'))add(0,.5,'transfer','Interplant spare packs arriving',r.physical.arrivals.filter(s=>s.kind==='spare').map(s=>s.id).join(', '))
+ if(r.physical?.delayed.length)add(0,.25,'transfer','Interplant movement delayed',r.physical.delayed.map(s=>s.id+' · '+s.reason).join(', '))
  let cursor=0
  function process(h,kind,title,detail){if(!(h>0))return;const start=cursor,end=cursor+h;cursor=end
   // Split any working interval interrupted by the modeled safety exercise.
   if(safety&&start<hold&&end>hold){add(physical(start),hold,kind,title,detail);add(hold+safety,physical(end),kind,title,detail)}
   else add(physical(start),safety&&end===hold?hold:physical(end),kind,title,detail)
  }
- process(r.pm,'maintenance','Planned maintenance',`${(r.pm||0).toFixed(2)} h · scheduled assets`)
- process(r.repair,'repair',`${machines[r.station]||'Equipment'} breakdown`,`${(r.repair||0).toFixed(2)} h corrective repair`)
+ if(r.parts?.receipts?.length)add(0,.5,'stores','Spare parts receipt',r.parts.receipts.reduce((n,p)=>n+p.qty,0)+' component packs · workshop receiving')
+ if(r.parts?.deferred?.length)add(0,.25,'stores','Maintenance parts shortage','Planned job deferred · required component packs unavailable')
+ process(r.pm,'maintenance','Planned maintenance',`${(r.pm||0).toFixed(2)} h · scheduled assets`+(r.parts?' · specific service packs issued':''))
+ process(r.repair,'repair',`${machines[r.station]||'Equipment'} breakdown`,`${(r.repair||0).toFixed(2)} h corrective repair`+(r.parts?.emergencyHours?' · '+r.parts.emergencyHours.toFixed(2)+' h emergency parts delay':''))
  process(r.eventHours,'disruption',r.condition||'Industrial disruption',`${(r.eventHours||0).toFixed(2)} h hold`)
  for(const lot of r.lots||[]){
   const order=g.mill.orders.find(o=>o.id===lot.id),name=pipe[order?.sku]?.name||'Pipe'
   process(lot.setup,'changeover',`Changeover · order #${lot.id}`,name)
   process(lot.hours,'rolling',`Rolling · order #${lot.id}`,`${name} · ${lot.good.toFixed(1)} prime t forecast`)
  }
+ if(r.hse?.holds.length)add(0,Math.min(duration,1),'hse','Managed safety restriction',r.hse.holds.map(x=>x.id+' · '+x.scope).join(', '))
+ if(r.hse?.actions.length)add(0,.5,'hse','Safety corrective action team',r.hse.actions.map(x=>x.id+' · '+x.owner).join(', '))
  if(safety)add(hold,hold+safety,'safety','Safety exercise / controlled hold','Line stopped in the model; simulation clearance recorded separately')
  if(r.run>0&&r.workforce?.qualityAvailable!==false){const first=items.find(x=>x.kind==='rolling');if(first)add(first.start+Math.min(.15,(first.end-first.start)/3),Math.min(first.end,first.start+.5),'inspection','Quality sampling',`${(100*(r.defect||0)).toFixed(2)}% projected rejects`)}
  if(r.shipped>0)add(Math.max(0,duration-.75),duration,'dispatch','Load and dispatch finished orders',`${r.shipped.toFixed(1)} t · ${r.slots} available carrier slots`)
@@ -77,7 +84,7 @@ export function livingState(g,r,visual,paused){
  const presentCrew=workers.filter(w=>w.present!==false).length
  const muster=!!safety&&r.drill===1
  if(muster){const evacuationProgress=fraction(t,safety.start,Math.min(safety.end,safety.start+.4));workers=workers.map((w,i)=>({...w,...worker([w.position,[2.5,8.5],[2.5,14],[1.5+(i%3)*.8,15+Math.floor(i/3)*.85]],evacuationProgress,evacuationProgress<1&&w.present!==false,'Training muster')}))}
- const gross=visual.good/(1-(r?.defect||0)),coilStock=Math.max(0,(r?.opening||0)+(r?.received||0)+(r?.expedited||0)-gross)
+ const gross=visual.good/(1-(r?.defect||0)),coilStock=Math.max(0,(r?.opening||0)+(r?.received||0)+(r?.expedited||0)+(r?.transferInT||0)-(r?.transferOutT||0)-gross)
  const current=items.filter(e=>between(t,e.start,e.end)),upcoming=items.filter(e=>e.start>t).slice(0,4),completed=items.filter(e=>e.end<=t).slice(-3)
  return {weather:weatherFor(stamp(g,g.index)),receiving:!!receiving,shipping:!!dispatch,inbound:inbound.position,outbound:outbound.position,inboundHeading:inbound.heading,outboundHeading:outbound.heading,crane,forklift,forklifting,forkliftLoaded:forklifting&&cycle>=.2&&cycle<.75,forkliftPipe:!receiving,workers,coilStock,dispatchLoaded:!!dispatch&&dispatchP>.48,lighting:visual.hour,paused,emergency:!!safety,muster,musterCount:muster&&t>=safety.start+.4?presentCrew:0,presentCrew,current,upcoming,completed,all:items}
 }
@@ -85,8 +92,8 @@ export function clockLabel(index,h){const n=(index%2?1140:420)+Math.round(h*60);
 // The chronological radio log is derived from the forecast and shared elapsed time,
 // rather than generating unrelated fictional incidents.
 export function radioMessages(items,index,elapsed,workforce=null){
- const speakers={handover:'Jo · HR',receiving:'Priya · Logistics',maintenance:'Alex · Maintenance',repair:'Alex · Maintenance',disruption:'Luis · Production',changeover:'Luis · Production',rolling:'Luis · Production',inspection:'Sam · Quality',safety:'Ada · Safety',dispatch:'Priya · Logistics'}
- const speakerRole={handover:'supervisor',receiving:'logistics',maintenance:'maintenance',repair:'maintenance',disruption:'supervisor',changeover:'production',rolling:'production',inspection:'quality',safety:'safety',dispatch:'logistics'}
+ const speakers={handover:'Jo · HR',receiving:'Priya · Logistics',stores:'Alex · Maintenance',transfer:'Priya · Logistics',hse:'Ada · Safety',maintenance:'Alex · Maintenance',repair:'Alex · Maintenance',disruption:'Luis · Production',changeover:'Luis · Production',rolling:'Luis · Production',inspection:'Sam · Quality',safety:'Ada · Safety',dispatch:'Priya · Logistics'}
+ const speakerRole={handover:'supervisor',receiving:'logistics',stores:'maintenance',transfer:'logistics',hse:'safety',maintenance:'maintenance',repair:'maintenance',disruption:'supervisor',changeover:'production',rolling:'production',inspection:'quality',safety:'safety',dispatch:'logistics'}
  return items.filter(e=>e.start<=elapsed).slice(-7).map(e=>({time:clockLabel(index,e.start),speaker:workforce?(assignedWorker(workforce,speakerRole[e.kind])?.name||'Control room'):(speakers[e.kind]||'Control'),message:e.title+(e.detail?' · '+e.detail:'')}))
 }
 export function departmentStatus(index,g,r){
@@ -94,6 +101,6 @@ export function departmentStatus(index,g,r){
  const n=v=>Number(v||0).toFixed(1)
  const ready=g.mill.orders.filter(o=>!o.ship&&o.left<=1e-7).length
  const released=g.mill.orders.filter(o=>o.release<=g.mill.day&&!o.ship&&o.left>1e-7).length
- const entries=[['Site overview',`${released} open released orders · ${n(g.mill.stock)} t coils · ${ready} orders ready`,'Inspect the production plan.'],['Receiving & crane',`${n(r.opening)} t opening stock · ${n(r.received+r.expedited)} t planned inbound`,'Adjust normal or express coil deliveries before startup.'],['Forklift / material flow',`${n(r.gross)} t steel planned for consumption · ${n(r.yard)} t projected closing yard`,'Prioritize orders and adjust material flow.'],['Dispatch',`${r.slots} available slots · ${n(r.shipped)} t scheduled to ship · ${r.waiting} orders waiting`,'Adjust dispatch slots in Operations plan.'],['Slitting',`${r.slitLimit} t capacity · ${n(r.gross)} t allocated · ${r.blocked||'No forecast material stop'}`,'Adjust slitting relief before the shift.'],['Maintenance workshop',`${g.mill.kits} kits · ${machines[g.mill.wear.indexOf(Math.max(...g.mill.wear))]} highest wear (${n(Math.max(...g.mill.wear))}%)`,'Use the shift service and kit controls.'],['Quality laboratory',`${(100*r.defect).toFixed(2)}% projected defects · ${n(r.scrap)} t projected scrap`,'Toggle extra checks; detailed laboratory integration is a later release.'],['Utilities',`${n(r.kWh)} kWh · ${n(r.water)} m³ water · ${money(r.energy+r.waterCost)}`,'Adjust power, compressed air and cooling modes in Operations plan.'],['Security gate',`${r.received+r.expedited>0?'Inbound delivery scheduled':'No inbound delivery'} · ${r.shipped>0?'Outbound load scheduled':'No outbound load'} `,'Watch scheduled arrivals at the gate and illustrative visitor traffic. Vehicle and personnel registration remains a future addition.'],['Management office',`${money(r.net)} projected net cash · ${n(r.good)} t projected prime output`,'Review the shared plant plan and handover actions.'],['Yard crew / walkway',`${r.safety?'A modeled safety exercise is scheduled':'Normal yard staffing'} · ${g.mill.kits} maintenance kits`,'Observe staff, vehicle separation and their current simulated roles.']]
+ const entries=[['Site overview',`${released} open released orders · ${n(g.mill.stock)} t coils · ${ready} orders ready`,'Inspect the production plan.'],['Receiving & crane',`${n(r.opening)} t opening stock · ${n(r.received+r.expedited+(r.transferInT||0))} t planned inbound`,'Adjust normal or express coil deliveries before startup.'],['Forklift / material flow',`${n(r.gross)} t steel planned for consumption · ${n(r.yard)} t projected closing yard`,'Prioritize orders and adjust material flow.'],['Dispatch',`${r.slots} available slots · ${n(r.shipped)} t scheduled to ship · ${r.waiting} orders waiting`,'Adjust dispatch slots in Operations plan.'],['Slitting',`${r.slitLimit} t capacity · ${n(r.gross)} t allocated · ${r.blocked||'No forecast material stop'}`,'Adjust slitting relief before the shift.'],['Maintenance workshop',`${g.parts?.enabled?g.parts.lots.reduce((n,l)=>n+l.qty,0)+' component packs':g.mill.kits+' kits'} · ${machines[g.mill.wear.indexOf(Math.max(...g.mill.wear))]} highest wear (${n(Math.max(...g.mill.wear))}%)${r.parts?.deferred.length?' · PM deferred for parts':''}`,'Review CMMS and Maintenance stores.'],['Quality laboratory',`${(100*r.defect).toFixed(2)}% projected defects · ${n(r.scrap)} t projected scrap`,'Review the Quality Laboratory for simulated batch measurements and release decisions.'],['Utilities',`${n(r.kWh)} kWh · ${n(r.water)} m³ water · ${money(r.energy+r.waterCost)}`,'Adjust power, compressed air and cooling modes in Operations plan.'],['Security gate',`${r.received+r.expedited+(r.transferInT||0)>0?'Inbound delivery scheduled':'No inbound delivery'} · ${r.shipped>0||r.physical?.departures.length?'Outbound load scheduled':'No outbound load'} `,'Watch scheduled arrivals at the gate and illustrative visitor traffic. Vehicle and personnel registration remains a future addition.'],['Management office',`${money(r.cashNet??r.net)} projected net cash · ${n(r.good)} t projected prime output`,'Review the shared plant plan and handover actions.'],['Yard crew / walkway',`${r.safety?'A modeled safety exercise is scheduled':'Normal yard staffing'} · ${g.mill.kits} maintenance kits`,'Observe staff, vehicle separation and their current simulated roles.']]
  const [name,summary,help]=entries[index]||entries[0];const role=[null,'logistics','production','logistics','slitting','maintenance','quality',null,'security','supervisor','safety'][index],staffing=role&&r.workforce?' · '+r.workforce.coverage[role]+' rostered for role':'';return {name,summary:summary+staffing,help}
 }

@@ -15,7 +15,7 @@ const groupAsset=(group)=>group==='Entry'||group==='Forming'?0:group==='Weld'||g
 export function scadaFrame(g,r,v){
  if(!r)return {assets:[],alarms:[],utilities:{}}
  const run=v.runHours||0,ratio=r.run>0?clamp(run/r.run,0,1):0,elapsed=v.elapsed||0
- const live=v.running!==false,currentFault=v.phase==='Repair'&&r.failures&&(live||elapsed>0),blocked=v.phase==='Safety hold'||r.scadaHold||r.workforceHold,active=v.active&&!blocked&&live
+ const live=v.running!==false,currentFault=v.phase==='Repair'&&r.failures&&(live||elapsed>0),blocked=v.phase==='Safety hold'||r.scadaHold||r.workforceHold||r.hse?.lineHold,active=v.active&&!blocked&&live
  const supportDuty=r.run>0&&active
  const measured=assets.map((a,i)=>{
   const core=a.core,child=componentFor(a.component),proxy=core??child?.asset??groupAsset(a.group),original=g.mill.wear[proxy],job=(r.workOrders||[]).find(w=>w.asset===proxy)
@@ -25,7 +25,7 @@ export function scadaFrame(g,r,v){
   const isUtility=a.group==='Utilities',isShipping=live&&a.group==='Dispatch'&&v.shipping,isEntry=live&&a.group==='Entry'&&v.receiving
   const working=(a.group==='Dispatch'?isShipping||supportDuty:a.group==='Entry'?isEntry||supportDuty:isUtility?live&&!blocked:supportDuty)
   const fault=child&&parts.length?parts[0].status==='FAULT':!!currentFault&&core===r.station,service=child&&parts.length?parts[0].status==='SERVICE':live&&v.phase==='Service'&&core!=null&&(r.workOrders||[]).some(w=>w.asset===core)
-  const status=child&&parts.length?parts[0].status:fault?'FAULT':service?'SERVICE':blocked&&!isUtility?'HOLD':working?'RUN':'READY'
+  const status=child&&parts.length?parts[0].status:fault?'FAULT':service?'SERVICE':(blocked&&!isUtility||r.hse?.logisticsHold&&a.group==='Dispatch')?'HOLD':working?'RUN':'READY'
   const temp=fault?25+influence*.55+18:working?32+influence*.44+12*r.pace+2*Math.sin(elapsed*8+i):25
   const vibration=fault?Math.min(8,1.2+influence*.065):working?(.6+influence*.044)*Math.max(.3,r.pace):0
   // Utilities and support tags are illustrative duty estimates, not independent sensors or failure models.
@@ -43,10 +43,15 @@ export function scadaFrame(g,r,v){
   }
  }
  if(v.phase==='Safety hold')add('line','safety','critical','Simulated safety hold · line stopped')
+ if(r.hse?.lineHold)add('line','hse-line-hold','critical','Managed safety restriction · rolling held pending simulated verification')
+ if(r.hse?.logisticsHold)add('dispatch','hse-logistics-hold','critical','Managed safety restriction · receiving and dispatch held')
  if(r.scadaHold)add('line','manager-hold','warning','Manager-directed production hold · no new rolling')
  if(r.workforceHold)add('line','workforce-hold','critical','Workforce coverage hold · no new rolling')
+ if(r.physical?.delayed.length)add('dispatch','transfer-delay','warning',r.physical.delayed.length+' interplant movement(s) delayed')
  if(r.workforceDispatchHold)add('dispatch','workforce-dispatch','warning','Dispatch restricted · required roster coverage unavailable')
  if(r.inspectionHold)add('inspection','dispatch-hold','critical','Dispatch held · inspection restriction')
+ if(r.parts?.deferred?.length)add('maintenance','spare-stockout','warning','Preventive maintenance deferred · required component packs unavailable')
+ if(r.parts?.emergencyHours)add('maintenance','spare-expedite','warning','Emergency part sourcing · '+r.parts.emergencyHours.toFixed(2)+' h added repair delay')
  if(r.qaBlockedOrders?.length||r.qaGlobalHold)add('inspection','lot-quarantine','critical',r.qaGlobalHold?'Quality genealogy exception · dispatch held':r.qaBlockedOrders.length+' customer order(s) quarantined · verify batch records')
  if(r.utilities?.constraint&&r.utilities.constraint!=='None')add('utility','capacity','warning',r.utilities.constraint+' · operating speed constraint')
  if(r.incident&&!g.choice)add('plant','event','watch',r.condition+' · response not selected')
@@ -76,7 +81,7 @@ function chart(series,key,unit){const max=Math.max(key==='temp'?100:6,...series.
 export function scadaHTML(g,r,frame,selected,series,locked=false){const a=frame.assets.find(x=>x.id===selected)||frame.assets[0],util=frame.utilities
  const flow=[...new Set(frame.assets.map(a=>a.group))].map(group=>'<section><small>'+group+'</small>'+frame.assets.filter(a=>a.group===group).map(a=>'<button data-scada-asset="'+a.id+'" aria-pressed="'+(a.id===selected)+'" class="tag '+a.status.toLowerCase()+'"><span>'+a.tag+'</span><b>'+esc(a.name)+'</b><em>'+a.status+'</em></button>').join('')+'</section>').join('')
  const utilities=[['Electrical load',n(util.kw)+' kW'],['Energy this shift',n(util.kwh)+' kWh'],['Makeup water rate',n(util.waterFlow)+' m³/h'],['Air consumption',n(util.airFlow,0)+' Nm³/h'],['Speed constraint',esc(util.constraint)]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('')
- const componentPanel=a.components?.length?'<div class="scadaComponentPanel"><h4>Component condition · '+a.components.length+' units</h4><p class="scadaNote">Parent wear is the highest child wear. Each child deteriorates at its own modeled rate. Targeted service consumes the normal maintenance kit, specialist time and cost; it restores only that child.</p>'+a.components.map(c=>{
+ const componentPanel=a.components?.length?'<div class="scadaComponentPanel"><h4>Component condition · '+a.components.length+' units</h4><p class="scadaNote">Parent wear is the highest child wear. Each child deteriorates at its own modeled rate. Targeted service consumes a component pack in managed stores mode or a generic kit otherwise; it restores only that child.</p>'+a.components.map(c=>{
   const pending=(g.cmms?.orders||[]).find(w=>(w.status==='Scheduled'||w.status==='Overdue')&&w.asset===c.asset&&(!w.component||w.component===c.id))
   const signal=c.status==='FAULT'?'critical':c.wear>=80?'high':c.wear>=60?'watch':'normal'
   const history=(g.history||[]).filter(x=>Number.isFinite(x.componentCondition?.close?.[c.id])).slice(-8).map(x=>({wear:x.componentCondition.close[c.id],shift:x.index+1}))
