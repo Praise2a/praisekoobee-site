@@ -2,6 +2,7 @@
    One hall, seven signals. The view draws one period of a trace from JD.pk.sig.trace and never decides anything: where a card, triangle, empty bin, scan or card token goes
    is read from the events of that period. Bins on the rack, lane or shelf are stock; bins on the conveyor are being made.
    API: window.PKS3D.create(host, opts) -> view | null.  view.show(step, frac, info), view.event('step'), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const RACK_COLS = 8, RACK_SLOTS = 24, RACK_X0 = -3.85, RACK_DX = 1.1, RACK_Z = -3, CONV_X0 = -17, CONV_X1 = -6, CONV_Y = 0.95, CONV_Z = -3;
@@ -20,12 +21,13 @@ function boardPeg(i) { return [BOARD.x - 1.35 + (i % BOARD.cols) * 0.54, 1.95 - 
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a plant with a machining cell, a store and a customer line, showing how each kind of pull signal travels. The figures below list the same state.", renderer: opts.renderer, capture: opts.capture });
+  let dockY = null;
   if (!S) return null;
   const cap = kit.caption(host, { text: "", key: [["#888", "x"]] });
   const setCap = (text, key) => { const p = cap.querySelector("p"), kk = cap.querySelector(".ls3d-key"); if (p) p.textContent = text; if (kk) { kk.textContent = ""; key.forEach((q) => { const sp = document.createElement("span"), u = document.createElement("u"); u.style.background = q[0]; sp.appendChild(u); sp.appendChild(document.createTextNode(q[1])); kk.appendChild(sp); }); } };
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
   S.scene.fog.near = 80; S.scene.fog.far = 190;
-  kit.hall(S, -26, 26, 24, { open: true, noRoof: true });
+  kit.hall(S, -26, 26, 24, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: 26, z: 0, label: "Customer pickup", logo: "CUSTOMER", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
   const B = kit.builder();
   kit.machineModel("form", B, -21.5, 2.6); kit.machineModel("cut", B, -21.5, -4.8);
   kit.person(B, -19.4, 4.9, Math.PI * 0.6, 0xf08a2a); kit.person(B, -19.4, -2.7, Math.PI * 0.4, 0xd8e02a);
@@ -193,7 +195,7 @@ function create(host, opts) {
       for (let q = flights.length - 1; q >= 0; q--) { const f = flights[q]; f.t += dt / f.d; if (f.t >= 1) { if (f.p) { f.p.free = true; f.p.m.visible = false; } flights.splice(q, 1); continue; } if (f.t < 0) continue; const u = f.t, e = u * u * (3 - 2 * u), x = f.a[0] + (f.b[0] - f.a[0]) * e, y = f.a[1] + (f.b[1] - f.a[1]) * e + Math.sin(u * Math.PI) * f.arc, z = f.a[2] + (f.b[2] - f.a[2]) * e;
         if (f.ring) { ring.visible = true; ring.position.set(x, y, z); ring.rotation.y = t * 3; ring.rotation.x = Math.PI / 2; } else { f.p.m.visible = true; f.p.m.position.set(x, y, z); if (f.p.card) f.p.m.rotation.set(0, u * 6, 0); } }
       bins.count = nb; fills.count = nb; bins.instanceMatrix.needsUpdate = true; fills.instanceMatrix.needsUpdate = true;
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       const ty = info.type;

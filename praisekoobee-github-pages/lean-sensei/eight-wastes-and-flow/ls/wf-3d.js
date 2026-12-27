@@ -2,6 +2,7 @@
    It draws whatever JD.sim's bay holds at this minute (s.peek()): every joint waiting in the bay, oldest nearest the inspection booth and coloured by how long it has waited,
    joints in transit on the roller conveyor, the joint being inspected, and the finished stack. The model is stepped live; nothing is decided here.
    API: window.WF3D.create(host, opts) -> view | null.  view.setSim(sim), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const MAXI = 1500, BAY_X = 8.5, BLK = 3.7, ROW = 16, LAY = 12, CONV = { x0: -23, x1: -12.5, z: -9.5 }, BOOTH = { x: 14.5, z: 0.5 }, OUT_X = 21;
@@ -13,6 +14,7 @@ const oPos = (k) => { const c = k % 8, l = Math.floor(k / 8) % 8, b = Math.floor
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a pipe bay: joints waiting in front of one inspection booth. The figures beside it list the same state.", renderer: opts.renderer, capture: opts.capture });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "Each block is a pipe joint waiting in the bay; the oldest are nearest the inspection booth. Colour is how long the joint has waited. The chart above the scene counts the joints waiting, hour by hour.", key: [[0x7fb4d8, "under 2 hours"], [0xd9c24a, "2 to 8 hours"], [0xe0832a, "8 to 16 hours"], [0xd23a2e, "16 hours or more"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D(), col = new THREE.Color();
@@ -20,7 +22,7 @@ function create(host, opts) {
   const joints = (() => { const g = new THREE.CylinderGeometry(0.22, 0.22, 3.0, 12); g.rotateZ(Math.PI / 2); return new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.6 }), MAXI); })();
   joints.castShadow = true; joints.receiveShadow = true; joints.count = 0; joints.frustumCulled = false;
   function build() {
-    S.clear(); kit.hall(S, -30, 30, 30, { open: true, noRoof: true }); dyn.add(joints);
+    S.clear(); kit.hall(S, -30, 30, 30, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: 30, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 }); dyn.add(joints);
     const B = kit.builder();
     /* release: cutoff saw and roller conveyor to the bay */
     kit.machineModel("cut", B, -25, -7.5); kit.person(B, -22.4, -5.4, Math.PI * 0.6, 0xf08a2a);
@@ -77,7 +79,7 @@ function create(host, opts) {
         labs.board.draw("Hour " + hr + "   WIP " + wip, "oldest joint has waited " + oldest.toFixed(1) + " h", oldest > 12);
       }
       joints.count = n; joints.instanceMatrix.needsUpdate = true; if (joints.instanceColor) joints.instanceColor.needsUpdate = true;
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       if (name === "bay") S.camera([0, 11, 17], [-1, 1, 0]);

@@ -2,6 +2,7 @@
    It replays ONE cycle of the cell from JD.sw.analyze (the same timeline the studio tables use): each operator walks between the stations, works, inspects or waits exactly when the
    model says, machines light up while their automatic element runs, and a timeline wall shows every operator's cycle against takt. Nothing is decided here.
    API: window.SW3D.create(host, opts) -> view | null.  view.setProcess(p, an), view.at(minute), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const TC = { manual: 0x4aa3ff, auto: 0x7a8a99, walk: 0xffb000, wait: 0xff3b2f, inspect: 0xa06ad8, handling: 0x2d8f9f };
@@ -12,6 +13,7 @@ const WY = 4.4, DX = 5.8, ZS = -2.2, ZA = 2.6, WALL_Z = -12.4;
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a work cell. Operators walk between stations and work, inspect or wait as the timeline says, and a wall shows each operator's cycle against takt. The tables beside it list the same figures." });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "Operators walk between the stations and work, inspect or wait exactly as the time chart above says. A red ring under an operator means waiting; a green lamp on a machine means it is running on its own.", key: [[0x3ddc6a, "machine running"], ["#ff3b2f", "operator waiting"], [0xf08a2a, "operator 1"], [0xd8e02a, "operator 2"], [0x4fd1c5, "operator 3"]] });
   const { statics, dyn, M } = S;
@@ -24,7 +26,7 @@ function create(host, opts) {
     stNames = []; proc.els.forEach((e) => { const s = e.st || "Station"; if (stNames.indexOf(s) < 0) stNames.push(s); stOf[e.id] = s; });
     const n = stNames.length, W = Math.max(28, (n - 1) * DX + 22), x0 = -(n - 1) * DX / 2;
     stNames.forEach((s, i) => { stX[s] = x0 + i * DX; });
-    kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true });
+    kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: W / 2, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
     const B = kit.builder();
     stNames.forEach((s) => {
       const x = stX[s], auto = proc.els.some((e) => (e.st || "Station") === s && e.type === "auto");
@@ -81,7 +83,7 @@ function create(host, opts) {
       Object.keys(lamps).forEach((s) => { const on = an.ops.some((o) => o.segs.some((q) => q.type === "auto" && tm >= q.start && tm < q.end && stOf[q.id] === s)); lamps[s].material.color.setHex(on ? 0x3ddc6a : 0x333333); lamps[s].material.emissive.setHex(on ? 0x3ddc6a : 0x000000); });
       const over = tm > an.takt + 1e-9, done = tm >= an.cell - 1e-9;
       tk.draw("Clock " + Math.min(tm, an.cell).toFixed(2) + " min", over ? "past takt (" + an.takt.toFixed(2) + ")" : "takt " + an.takt.toFixed(2) + " min", over && !done || (done && !an.meets));
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       const n = stNames.length, w = (n - 1) * DX + 8;

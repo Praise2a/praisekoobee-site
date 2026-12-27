@@ -2,6 +2,7 @@
    It draws the studio model's own result (JD.jk.model): stations in order, the queue in front of each, a lamp for how busy each one is, the constraint marked on the floor, and the line's
    output, lead time and OEE on a board. Nothing is decided here.
    API: window.JK3D.create(host, opts) -> view | null.  view.setModel(env, m, tag), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const SP = 8.4, MAXQ = 60;
@@ -9,6 +10,7 @@ const SP = 8.4, MAXQ = 60;
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a production line. Each station shows the queue in front of it and a lamp for how busy it is. The constraint is marked on the floor, and a board shows output, lead time and OEE. The tables beside it list the same figures." });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "The line as the model sees it: stations in order, the queue of work in front of each, and a lamp for how busy each one is. The ring on the floor marks the constraint. The chart above gives the figures. Use this to check an investigation, not instead of one.", key: [["#3ddc6a", "lamp green: busy under 80%"], ["#ffb000", "amber: 80 to 97%"], ["#ff3b2f", "red: 97% or more"], ["#ff5b3f", "ring on floor: the constraint"], ["#c9a24b", "work waiting"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
@@ -19,7 +21,7 @@ function create(host, opts) {
     S.clear(); lamps = []; labs = []; qs = []; board = [];
     n = env.stations.length; const x0 = -(n - 1) * SP / 2; px = []; for (let i = 0; i < n; i++) px.push(x0 + i * SP);
     const W = Math.max(40, (n + 1) * SP + 16);
-    kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true });
+    kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: W / 2, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
     const B = kit.builder();
     px.forEach((x, i) => { kit.machineModel(kit.KIND(null, env.stations[i].name), B, x, -1.2); B.bx("e", 3.4, 0.012, 0.14, x, 0.007, 2.4, 0xd9a21f); });
     B.bx("m", (n + 1) * SP - 2, 0.12, 0.7, 0, 0.55, 0.9, 0x5a6166);
@@ -60,7 +62,7 @@ function create(host, opts) {
       const fc = new THREE.Color(0x4aa3ff);
       for (let k = 0; k < 24; k++) { const x = -L / 2 + ((k / 24 * L + t * v) % L); tmp.position.set(x, 0.75, 0.9); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, 1, 1); tmp.updateMatrix(); flow.setMatrixAt(k, tmp.matrix); flow.setColorAt(k, fc); }
       flow.instanceMatrix.needsUpdate = true; if (flow.instanceColor) flow.instanceColor.needsUpdate = true;
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       const w = (n + 1) * SP;

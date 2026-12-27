@@ -2,6 +2,7 @@
    It replays JD.kz.sustain (the course's own model): the three shifts change over once a week, each bar is that shift's changeover time that week, the red line is the old method and
    the green line what the event achieved, and the wall board adds up the cell mean week by week. Nothing is decided here.
    API: window.KZ3D.create(host, opts) -> view | null.  view.setRun(res, before, after), view.at(week), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const SHIFTKEY = [[0xf08a2a, "Shift A: the event team"], [0x4fd1c5, "Shift B"], [0xe06aa8, "Shift C: nights"], ["#ff5b3f", "Old method"], ["#3ddc6a", "After the event"]];
@@ -11,6 +12,7 @@ const BZ = 2.2, BW = 2.2, HMAX = 6.4, BX = 0, HX = -10.4, HZ = -9.2;
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a changeover cell over 26 weeks. Three bars show each shift's changeover time, with lines for the old method and the event result, and a wall board adds up the weekly mean. The table beside it lists the same figures." });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "Each bar is how long that shift's weekly changeover takes. The lines mark the old method and what the event achieved. The chart above the scene shows the same weeks.", key: SHIFTKEY });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
@@ -19,7 +21,7 @@ function create(host, opts) {
   function build() {
     S.clear(); bars = []; barLabs = []; people = [];
     if (!res) return;
-    kit.hall(S, -22, 22, 26, { open: true, noRoof: true });
+    kit.hall(S, -22, 22, 26, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: 22, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
     unit = HMAX / before;
     const B = kit.builder(); kit.machineModel("roll", B, -12, 3.5); kit.person(B, -9.8, 5.2, Math.PI * 0.7, 0xd8e02a);
     SH.forEach((s) => B.bx("p", BW + 0.6, 0.12, BW + 0.6, s[3] + BX, 0.06, BZ, 0x4a5257));
@@ -52,7 +54,7 @@ function create(host, opts) {
       mlab.draw("Changeover", run ? "week " + i + ": machine stopped" : "week " + i + ": running", run);
       const mean = res.series.cell[i], kept = (before - mean) / (before - after) * 100;
       wlab.draw("Cell mean " + mean.toFixed(0) + " min", Math.round(kept) + "% of the gain kept" + (kept < 75 ? " (target 75%)" : ""), kept < 75);
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) { if (name === "bars") S.camera([0, 5, 12], [0, 3, BZ]); else if (name === "top") S.camera([0, 48, 0.01], [0, 0, -2]); else S.camera([0, 9, 20], [0, 3.4, 0]); },
     nudge: S.nudge, dispose() { S.dispose(); }
