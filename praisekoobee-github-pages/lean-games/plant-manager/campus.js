@@ -1,12 +1,14 @@
 // Isometric industrial campus. Readings are provided by the existing shift engine;
 // all geometry and vehicle movements are illustrative, not separate production.
+import {shiftLighting,lightingLabel} from './shift-lighting.js'
 export const campusDepartments=[
  [0,'Coil store',1],[1,'Workshop',5],[2,'Utilities',7],[3,'Quality lab',6],
  [4,'ERW pipe mill','line'],[5,'Dispatch',3],[6,'Slitting',4],[7,'Security gate',8],[8,'Offices',9]
 ]
 export function campus(canvas,inspect){
  const c=canvas.getContext('2d'),W=1240,H=620,points=[],areas=[],tags=[]
- let transform={scale:1,x:0,y:0},hover=-1
+ const mix=(a,b,k)=>'#'+[16,8,0].map(n=>Math.round(((a>>n)&255)*(1-k)+((b>>n)&255)*k).toString(16).padStart(2,'0')).join('')
+ let transform={scale:1,x:0,y:0},hover=-1;const windows=[]
  const P=(x,z,h=0)=>[620+14*x-9*z,305+3.2*x+6.2*z-15*h]
  const poly=(pts,color,line,width=.7)=>{
   c.beginPath();pts.forEach(p=>c.lineTo(...p));c.closePath()
@@ -45,6 +47,7 @@ export function campus(canvas,inspect){
    box(x+i,z+d,doorW,.09,h*.55,'#6a838c','#405761','#2b444e')
    for(let j=.2;j<h*.55;j+=.22)path([P(x+i,z+d+.11,j),P(x+i+doorW,z+d+.11,j)],'#899b9c',.65)
    box(x+i,z+d+.03,doorW,.08,.43,'#426477','#375563','#293f48',h*.66)
+   windows.push([P(x+i,z+d+.14,h*.66),P(x+i+doorW,z+d+.14,h*.66),P(x+i+doorW,z+d+.14,h*.66+.43),P(x+i,z+d+.14,h*.66+.43)])
    path([P(x+i+doorW*.5,z+d+.14,h*.66),P(x+i+doorW*.5,z+d+.14,h*.66+.43)],'#a3bec5',.8)
    for(const p of [i-.17,i+doorW+.17])box(x+p,z+d+.32,.11,.12,.65,'#ffda68','#d09e2b','#91691a')
    deck(x+i,z+d+.12,doorW,.3,.02,'#e5c555')
@@ -106,8 +109,10 @@ export function campus(canvas,inspect){
   const device=Math.min(2,window.devicePixelRatio||1),width=Math.max(1,Math.round(r.width*device)),height=Math.max(1,Math.round(r.height*device))
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
   const scale=Math.min(r.width/W,r.height/H),x=(r.width-W*scale)/2,y=(r.height-H*scale)/2;transform={scale,x,y}
-  c.setTransform(device,0,0,device,0,0);const bg=c.createLinearGradient(0,0,r.width,r.height);bg.addColorStop(0,'#152f3b');bg.addColorStop(1,'#0c202b');c.fillStyle=bg;c.fillRect(0,0,r.width,r.height)
-  c.translate(x,y);c.scale(scale,scale);tags.length=points.length=areas.length=0
+  const lighting=shiftLighting(h,info.weather||'Clear'),dark=lighting.darkness
+  canvas.dataset.lighting=lightingLabel(lighting);canvas.dataset.daylight=lighting.light.toFixed(3)
+  c.setTransform(device,0,0,device,0,0);const bg=c.createLinearGradient(0,0,r.width,r.height);bg.addColorStop(0,mix(0x284453,0x091728,dark));bg.addColorStop(1,mix(0x132b38,0x060e1a,dark));c.fillStyle=bg;c.fillRect(0,0,r.width,r.height)
+  c.translate(x,y);c.scale(scale,scale);tags.length=points.length=areas.length=windows.length=0
   // Site footprint follows the departments and material flow in the 3D yard.
   box(-28,-18,56,37,.55,'#8a9790','#5f787b','#435d66',-.55)
   deck(-27,-17,54,35,.01,'#a5afac')
@@ -165,15 +170,16 @@ export function campus(canvas,inspect){
   for(let j=0;j<6;j++)worker(-14+(j*6+(active?t*.65:0))%39,8.25,j,t)
   if(active)deck(-14.95,6.65,21.8,.17,.045,'#6bd4a5')
   // Exterior luminaires cast soft pools at night, labels stay bright/readable.
-  const hour=((h%24)+24)%24,dark=Math.min(.58,Math.max(0,(hour-17)*.14,(7-hour)*.15))
-  if(dark) {c.fillStyle='rgba(5,17,35,'+dark+')';c.fillRect(0,0,W,H)}
-  for(const z of [-7,13])for(let i=-25;i<26;i+=6){box(i,z,.08,.08,1.65,'#80949e','#657d84','#4f626b');const a=P(i,z,1.65);path([a,[a[0]+6,a[1]]],'#9eb0b4',2);if(dark>.06){const p=P(i,z+.4),g=c.createRadialGradient(...p,0,...p,23);g.addColorStop(0,'#ffd783aa');g.addColorStop(1,'#ffe4a600');c.fillStyle=g;c.fillRect(p[0]-23,p[1]-23,46,46)}}
+  if(lighting.light>.02){c.fillStyle='rgba(255,238,198,'+(.075*lighting.light*lighting.cloud)+')';c.fillRect(0,0,W,H)}
+  if(dark>.01){c.fillStyle='rgba(6,13,32,'+(.74*dark)+')';c.fillRect(0,0,W,H)}
+  if(lighting.artificial>.01){c.save();c.globalAlpha=lighting.artificial*.82;for(const pane of windows)poly(pane,'#ffc98a','#98794d',.55);c.restore()}
+  for(const z of [-7,13])for(let i=-25;i<26;i+=6){box(i,z,.08,.08,1.65,'#80949e','#657d84','#4f626b');const a=P(i,z,1.65);path([a,[a[0]+6,a[1]]],dark>.3?'#ffe7b5':'#9eb0b4',2);if(lighting.artificial>.02){const p=P(i,z+.4),g=c.createRadialGradient(...p,0,...p,28);g.addColorStop(0,'rgba(255,210,125,'+(.54*lighting.artificial)+')');g.addColorStop(1,'#ffe4a600');c.fillStyle=g;c.fillRect(p[0]-28,p[1]-28,56,56)}}
   // Operational values: actual simulation balances and phase, not invented telemetry.
   const n=v=>Number.isFinite(v)?Math.round(v).toLocaleString()+' t':'—'
   const details={0:n(info.coils)+' coils',4:info.fault?'Hold / repair':active?'Producing':(info.phase||'Standby').slice(0,22),5:n(stock)+' finished stock'}
   for(const d of tags){const [x,y]=d.at;label([x,y],d.id,d.label,details[d.id],d.id===info.selected||d.id===hover,d.id===4?(info.fault?'#ff8b76':active?'#69e0ac':'#e5b76c'):'#96bac1')}
   c.fillStyle='#ecf5f3';c.font='700 22px system-ui';c.textAlign='left';c.fillText(info.name||'ERW industrial complex',28,39)
-  c.fillStyle='#9fbdc5';c.font='600 13px system-ui';c.fillText('SITE OVERVIEW  /  SELECT A DEPARTMENT',29,61)
+  c.fillStyle='#9fbdc5';c.font='600 13px system-ui';c.fillText('SITE OVERVIEW  /  '+lightingLabel(lighting).toUpperCase()+'  /  SELECT A DEPARTMENT',29,61)
   c.fillStyle='#b2ccd0';c.font='13px system-ui';c.fillText('Material movement illustrative  •  Shift balances from simulation',28,H-24)
   c.textAlign='right';c.fillStyle='#b2ccd0';c.fillText('● '+(info.fault?'HOLD':active?'PRODUCING':(info.phase||'STANDBY').toUpperCase().slice(0,22)),W-30,H-24)
  }

@@ -2,6 +2,7 @@ import {millAudio,millCall} from './mill-audio.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {liftPose,liftParts,makeMill,panelReading,stationTeam} from './mill-scene.js';
+import {shiftLighting,lightingLabel} from '../plant-manager/shift-lighting.js';
 const V=(...p)=>new T.Vector3(...p);
 const targets={
  overview:[[.15,1.60,.23],[7.62,4.63,8.77],44],
@@ -296,7 +297,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
   }
  }
  function update(next){
-   state={...state,...next};if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;dispatch();onState?.(state);local?.sync();
+   state={...state,...next};if(Number.isFinite(state.lightingHour)){const lighting=shiftLighting(state.lightingHour,state.lightingWeather||'Clear');container.dataset.lighting=lightingLabel(lighting);container.dataset.daylight=lighting.light.toFixed(3)}if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;dispatch();onState?.(state);local?.sync();
    mill?.update(state);dirty=true;
  }
  function render(at){
@@ -338,14 +339,15 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    if(!context)throw new Error('No WebGL2');
    const adapter=context.getExtension('WEBGL_debug_renderer_info');
    const backend=adapter?context.getParameter(adapter.UNMASKED_RENDERER_WEBGL):'';
-   if(params.get('flat')!=='0'&&/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(backend)){
+   const software=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(backend);
+   if(params.get('flat')!=='0'&&software){
      context.getExtension('WEBGL_lose_context')?.loseContext();
      throw new Error('Software graphics');
    }
    renderer=new T.WebGLRenderer({canvas,context,antialias:true});
    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
    renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.01;
-   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+   renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFShadowMap;
    renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
    orbit=new OrbitControls(camera,canvas);orbit.enableDamping=false;orbit.enablePan=false;
    orbit.minDistance=1.74;orbit.maxDistance=82;orbit.minPolarAngle=.38;orbit.maxPolarAngle=1.574;
@@ -496,6 +498,17 @@ function makeFlat(canvas,camera,refresh) {
    const k=(id==='plant'||state.responders.length&&panels[id]&&w/h>16/9?Math.min:Math.max)(w/16,h/9);
    ctx.save();ctx.beginPath();ctx.rect((w-k*16)/2,(h-k*9)/2,k*16,k*9);ctx.clip()
    ctx.drawImage(photo,(w-k*16)/2,(h-k*9)/2,k*16,k*9);
+   // A low-power still-image camera still follows the same simulated day/night
+   // profile. Retain safe factory visibility and illuminated control readouts.
+   if(Number.isFinite(state.lightingHour)){
+    const lighting=shiftLighting(state.lightingHour,state.lightingWeather||'Clear')
+    if(lighting.darkness>.01){
+     ctx.fillStyle='rgba(10,20,38,'+lighting.flatNightOpacity+')';ctx.fillRect(0,0,w,h)
+     ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=lighting.artificial*.45
+     for(const xx of [-20,-8,4,16,28]){const [lx,ly,lz]=project(xx,7.87,3);if(lz>0&&lz<1&&lx>=0&&lx<=w&&ly>=0&&ly<=h)paintGlow(ctx,lx,ly,Math.max(10,h*.075),'#d3e2fb')}
+     ctx.restore()
+    }
+   }
    const run=state.running&&!state.unsafe,alert=state.unsafe||state.reject;
    const c=alert?'#ff4f35':'#42ffba',v=state.values||{};
    if(state.unsafe){

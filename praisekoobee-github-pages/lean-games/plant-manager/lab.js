@@ -349,7 +349,7 @@ $('work').onchange=$('plan').onchange=e=>{
  render()
 }
 // CONTROL
-let paused=true,waiting=false,selected=1,historyData=[],lastPhase='',motion=0
+let paused=true,waiting=false,selected=1,historyData=[],lastPhase='',motion=0,plantLightingMinute=-1
 const map=campus($('campus'),i=>{
  $('area').selectedIndex=i
  if(i===4){if(document.fullscreenElement===$('yard'))document.exitFullscreen().catch(()=>{});$('yard').classList.remove('sceneExpanded');return focus('plant')}
@@ -432,6 +432,7 @@ function display(){
  if(r&&phase==='Idle'&&r.blocked)phase=r.blocked
  if(hold)phase=r.stage===3?'Verify release':r.stage===2?'Corrective work':'Safety hold'
  const hour=7+elapsed,clock=[Math.floor(hour),Math.floor(hour*60)%60].map(n=>String(n).padStart(2,'0')).join(':')
+ if(!$('floor').hidden&&plantLightingMinute!==Math.floor(hour*60)){plantLightingMinute=Math.floor(hour*60);plant.update({lightingHour:hour})}
  const fault=phase.startsWith('Repair'),rolling=phase.startsWith('Rolling'),active=rolling&&!paused
  if(fault&&!live.ack&&!waiting){
   waiting=paused=true;selected=r.station
