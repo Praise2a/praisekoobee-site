@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict'
+import {createCampaign,advanceCampaign} from '../campaign.js'
+import {prepare,shiftVisual,closeShift,operatingPlan} from '../fiscal.js'
+import {assets,scadaFrame,liveSeries,scadaHistory,scadaClose,scadaHTML} from '../scada.js'
+const c=createCampaign('2028-01',{legacy:[],plans:[],fiscal:[]},'fresh'),g=c.mills[0];g.mill.event=0;g.auto=false;g.plan={delivery:240,slots:2};let r=prepare(g,()=>.99).log.at(-1)
+const before=JSON.stringify(g);const frame=scadaFrame(g,r,shiftVisual(g,r,120));assert.equal(JSON.stringify(g),before);assert.equal(frame.assets.length,19);assert.equal(frame.assets.filter(a=>a.wear!==null).length,3);assert.ok(frame.assets.every(a=>Number.isFinite(a.temp)&&Number.isFinite(a.vibration)));assert(assets.some(a=>a.id==='accumulator'))
+const series=liveSeries(g,r,'welder',67,shiftVisual);assert.deepEqual(series.map(p=>p.minute),[0,15,30,45,60,67]);assert.ok(series.every(p=>Number.isFinite(p.temp)));assert.ok(scadaHTML(g,r,frame,'welder',series).flow.includes('Uncoiler'))
+// Training controls alter the production model; they cannot bypass other restrictions.
+g.scadaHold=true;g.failureRoll=0;let forecast=prepare(g,()=>0);assert.equal(forecast.log[0].gross,0);assert.equal(forecast.log[0].good,0);assert.equal(forecast.log[0].failures,0);assert.equal(forecast.log[0].scadaHold,true);assert(forecast.log[0].idle>=0)
+g.mill.orders[0].left=0;g.manualQualityHold=true;forecast=prepare(g,()=>.99);assert.equal(forecast.log[0].shipped,0);assert.equal(forecast.log[0].inspectionHold,true);g.scadaAcks=[{id:`${g.index}:line:manager-hold`,index:g.index,minute:0,asset:'line'}];const d=advanceCampaign(c,[forecast,prepare(c.mills[1],()=>.99)],closeShift,()=>.99);assert.equal(d.index,1);assert.equal(d.mills[0].mill.inspectionHold,false);assert.equal(d.mills[0].manualQualityHold,true);assert.equal(d.mills[0].history[0].scada.acknowledgments.length,1);assert(d.mills[0].history[0].scada.alarms.some(a=>a.code==='manager-hold'&&a.ack));assert(scadaHistory(d.mills[0],'welder').length===1);assert(scadaHistory(d.mills[0],'accumulator')[0].wear===null)
+const malfunction={...r,failures:1,station:1,repair:3};assert(scadaClose(g,malfunction,shiftVisual).alarms.some(a=>a.code==='repair'&&a.asset==='welder'))
+console.log('PASS: 19 equipment tags, three modeled asset conditions, time-series, actual holds, alarm acknowledgment history, atomic shifts and separate inspection restrictions')

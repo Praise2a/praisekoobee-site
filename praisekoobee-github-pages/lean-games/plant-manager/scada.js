@@ -1,0 +1,73 @@
+// Training telemetry calculated from the authoritative campaign forecast and elapsed shift.
+// Core equipment wear/failures are modeled by engine.js; other tags are explicit estimates.
+const entries=[
+ ['slitter','Slitting line','Entry',null,'coil'],['uncoiler','Uncoiler','Entry',null,'uncoiler'],['joiner','Coil-end joiner','Entry',null,'coilcar'],['accumulator','Strip accumulator','Entry',null,'accumulator'],
+ ['forming','Forming stands','Forming',0,'forming'],['finpass','Fin-pass stands','Forming',null,'forming'],['welder','HF welder','Weld',1,'welder'],['squeeze','Weld squeeze rolls','Weld',null,'squeeze'],['annealer','Seam annealer','Weld',null,'annealer'],['cooling','Cooling circulation','Finish',null,'cooling'],['sizing','Sizing stands','Finish',null,'forming'],['straightener','Straightener','Finish',null,'lathe'],['saw','Cutoff saw','Finish',2,'saw'],['ut','Ultrasonic inspection','Quality',null,'inspection'],['hydro','Hydrostatic testing','Quality',null,'lab'],['runout','Runout conveyor','Dispatch',null,'runout'],['bundler','Bundling station','Dispatch',null,'bundler'],['compressor','Compressed air','Utilities',null,null],['power','Electrical substation','Utilities',null,null]
+]
+export const assets=entries.map(([id,name,group,core,camera],i)=>({id,name,group,core,camera,tag:'M-'+String(i+1).padStart(2,'0')}))
+const n=(v,d=1)=>v==null?'—':Number(v).toFixed(d)
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const round=(v,d=2)=>Number(v.toFixed(d))
+const groupAsset=(group)=>group==='Entry'||group==='Forming'?0:group==='Weld'||group==='Quality'?1:2
+export function scadaFrame(g,r,v){
+ if(!r)return {assets:[],alarms:[],utilities:{}}
+ const run=v.runHours||0,ratio=r.run>0?clamp(run/r.run,0,1):0,elapsed=v.elapsed||0
+ const currentFault=v.phase==='Repair'&&r.failures,blocked=v.phase==='Safety hold'||r.scadaHold,active=v.active&&!blocked
+ const supportDuty=r.run>0&&active
+ const measured=assets.map((a,i)=>{
+  const core=a.core,proxy=core??groupAsset(a.group),original=g.mill.wear[proxy],job=(r.workOrders||[]).find(w=>w.asset===proxy)
+  const reset=job&&(elapsed>=(job.duration||0))&&!currentFault
+  const start=reset?5:original,end=r.endWear?.[proxy]??original,wear=core==null?null:clamp(start+(end-start)*ratio,0,100)
+  const influence=wear??clamp(18+original*.34,0,65)
+  const isUtility=a.group==='Utilities',isShipping=a.group==='Dispatch'&&v.shipping,isEntry=a.group==='Entry'&&v.receiving
+  const working=(a.group==='Dispatch'?isShipping||supportDuty:a.group==='Entry'?isEntry||supportDuty:isUtility?!blocked:supportDuty)
+  const fault=!!currentFault&&core===r.station,service=v.phase==='Service'&&core!=null&&(r.workOrders||[]).some(w=>w.asset===core)
+  const status=fault?'FAULT':service?'SERVICE':blocked&&!isUtility?'HOLD':working?'RUN':'READY'
+  const temp=fault?25+influence*.55+18:working?32+influence*.44+12*r.pace+2*Math.sin(elapsed*8+i):25
+  const vibration=fault?Math.min(8,1.2+influence*.065):working?(.6+influence*.044)*Math.max(.3,r.pace):0
+  // Utilities and support tags are illustrative duty estimates, not independent sensors or failure models.
+  return {...a,status,wear,health:wear==null?null:round(100-wear,1),temp:round(temp,1),vibration:round(vibration,2),source:core==null?'Duty estimate':'Modeled core asset'}
+ })
+ const alarms=[],add=(asset,code,severity,text)=>alarms.push({id:`${g.index}:${asset}:${code}`,asset,code,severity,message:text})
+ for(const a of measured){
+  if(a.status==='FAULT')add(a.id,'repair','critical',a.name+' · simulated breakdown / repair')
+  else if(a.core!=null&&a.wear>=80)add(a.id,'wear-high','warning',a.name+' · high modeled wear ('+n(a.wear,0)+'%)')
+  else if(a.core!=null&&a.wear>=60)add(a.id,'wear-watch','watch',a.name+' · inspect condition ('+n(a.wear,0)+'% wear)')
+ }
+ if(v.phase==='Safety hold')add('line','safety','critical','Simulated safety hold · line stopped')
+ if(r.scadaHold)add('line','manager-hold','warning','Manager-directed production hold · no new rolling')
+ if(r.inspectionHold)add('inspection','dispatch-hold','critical','Dispatch held · inspection restriction')
+ if(r.utilities?.constraint&&r.utilities.constraint!=='None')add('utility','capacity','warning',r.utilities.constraint+' · utility speed constraint')
+ if(r.incident&&!g.choice)add('plant','event','watch',r.condition+' · response not selected')
+ const acknowledgments=new Set((g.scadaAcks||[]).map(a=>a.id));for(const alarm of alarms)alarm.ack=acknowledgments.has(alarm.id)
+ const u=r.utilities||{},kw=(u.baseKW||0)+(active?(u.loadKW||0):0),waterFlow=active?(u.waterRate||0):0,airFlow=active?(u.airRate||0):0
+ return {assets:measured,alarms,utilities:{kw:round(kw,1),kwh:round((u.baseKW||0)*elapsed+(u.loadKW||0)*run,1),waterFlow:round(waterFlow,1),airFlow:round(airFlow,0),constraint:u.constraint||'None'},status:blocked?'HOLD':currentFault?'FAULT':active?'RUNNING':'STANDBY'}
+}
+export function scadaHistory(g,id){
+ const asset=assets.find(a=>a.id===id);if(!asset)return []
+ // Sample only the records that contain the historical engine-produced wear and pace fields.
+ return (g.history||[]).filter(r=>r.endWear&&Number.isFinite(r.pace)).slice(-12).map(r=>{
+  const core=asset.core,proxy=core??groupAsset(asset.group),wear=clamp(r.endWear[proxy],0,100),active=r.run>0&&!r.scadaHold,influence=core==null?18+wear*.34:wear
+  return {date:r.date,shift:r.shift,temp:round(active?32+influence*.44+12*r.pace:25,1),vibration:round(active?(.6+influence*.044)*r.pace:0,2),wear:core==null?null:wear,source:'End-of-shift derived estimate'}
+ })
+}
+export function liveSeries(g,r,id,elapsed,visualAt){
+ const minutes=Math.max(0,Math.min(r.hours*60,elapsed||0)),points=[]
+ for(let t=0;t<=minutes;t+=15){const a=scadaFrame(g,r,visualAt(g,r,t)).assets.find(x=>x.id===id);if(a)points.push({minute:t,temp:a.temp,vibration:a.vibration,wear:a.wear})}
+ if(minutes%15){const a=scadaFrame(g,r,visualAt(g,r,minutes)).assets.find(x=>x.id===id);if(a)points.push({minute:minutes,temp:a.temp,vibration:a.vibration,wear:a.wear})}
+ return points
+}
+export function scadaClose(g,r,visualAt){const frame=scadaFrame(g,r,visualAt(g,r,r.hours*60)),alarms=frame.alarms.slice(),acknowledgments=(g.scadaAcks||[]).slice();const add=(asset,code,severity,message)=>{const id=`${g.index}:${asset}:${code}`;if(!alarms.some(a=>a.id===id))alarms.push({id,asset,code,severity,message,ack:acknowledgments.some(a=>a.id===id)})};if(r.failures)add(['forming','welder','saw'][r.station],'repair','critical','Modeled breakdown · '+n(r.repair,2)+' h recorded repair');if(r.safety)add('line','safety','critical','Modeled safety exercise · '+n(r.safety,2)+' h recorded hold');if(r.incident)add('plant','event','watch',r.condition+' · '+r.response);return {alarms,acknowledgments}}
+export function scadaPanel(g,locked){
+ return '<details id="fyScada" class="fyScada"><summary>SCADA · industrial control room</summary><div class="scadaTop"><div><small>LIVE EQUIPMENT NETWORK</small><h3>Process monitoring and alarms</h3><p>Data follows the same simulated shift. Three core assets have modeled wear and failure; auxiliary tags are clearly labeled duty estimates.</p></div><span id="scadaAndon" class="scadaStatus">STANDBY</span></div><div id="scadaUtilities" class="scadaUtilities"></div><div id="scadaFlow"></div><div class="scadaSplit"><section id="scadaAsset"></section><section id="scadaAlarms"></section></div><section id="scadaTrend"></section><fieldset '+(locked?'disabled':'')+'><legend>Operator plan · applies to next simulated shift</legend><div class="row"><label>Line pace <select id="fyScadaPace">'+['88%','96%','100%'].map((s,i)=>'<option value="'+i+'" '+(g.pace===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label><label><input type="checkbox" id="fyLineHold" '+(g.scadaHold?'checked':'')+'> Schedule production hold</label><label><input type="checkbox" id="fyDispatchHold" '+(g.manualQualityHold?'checked':'')+'> Hold dispatch for review</label></div><p>Line hold prevents new rolling until withdrawn before a shift. Dispatch hold prevents shipment until withdrawn without releasing any existing measurement or safety restriction. Existing safety/event/repair gates remain independent; acknowledging a telemetry notice does not release them.</p></fieldset><small>Simulation-only indicators; temperature and vibration are illustrative model values. Auxiliary component failure models and real pressure/current instrumentation are not yet implemented.</small></details>'
+}
+function chart(series,key,unit){const max=Math.max(key==='temp'?100:6,...series.map(v=>v[key]||0)),p=series.map(v=>[40+(v.minute/720)*480,112-(v[key]/max)*95].join(',')).join(' ');return '<div class="scadaChart"><b>'+ (key==='temp'?'Temperature':'Vibration')+' · '+unit+'</b><svg viewBox="0 0 540 145" role="img" aria-label="Current shift '+key+' trend"><g stroke="#345263" fill="none"><path d="M40 17H520 M40 64.5H520 M40 112H520 M40 17V112"/></g><g fill="#a9c9ca" font-size="10"><text x="4" y="20">'+n(max,0)+'</text><text x="4" y="69">'+n(max/2,0)+'</text><text x="20" y="116">0</text><text x="40" y="132">00h</text><text x="273" y="132">06h</text><text x="498" y="132">12h</text></g><polyline points="'+p+'" stroke="'+(key==='temp'?'#edb64a':'#8ce7e1')+'" stroke-width="2.5" fill="none"/></svg></div>'}
+export function scadaHTML(g,r,frame,selected,series){const a=frame.assets.find(x=>x.id===selected)||frame.assets[0],util=frame.utilities
+ const flow=[...new Set(frame.assets.map(a=>a.group))].map(group=>'<section><small>'+group+'</small>'+frame.assets.filter(a=>a.group===group).map(a=>'<button data-scada-asset="'+a.id+'" aria-pressed="'+(a.id===selected)+'" class="tag '+a.status.toLowerCase()+'"><span>'+a.tag+'</span><b>'+esc(a.name)+'</b><em>'+a.status+'</em></button>').join('')+'</section>').join('')
+ const utilities=[['Electrical load',n(util.kw)+' kW'],['Energy this shift',n(util.kwh)+' kWh'],['Makeup water rate',n(util.waterFlow)+' m³/h'],['Air consumption',n(util.airFlow,0)+' Nm³/h'],['Speed constraint',esc(util.constraint)]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('')
+ const asset='<h3>'+esc(a.tag)+' · '+esc(a.name)+'</h3><small>'+a.source+' · '+a.status+'</small><div class="scadaAssetGrid"><div><small>Temperature</small><b>'+n(a.temp)+' °C</b></div><div><small>Vibration</small><b>'+n(a.vibration,2)+' mm/s</b></div><div><small>Wear</small><b>'+n(a.wear)+' '+(a.wear==null?'':'%')+'</b></div><div><small>Health</small><b>'+n(a.health)+' '+(a.health==null?'':'%')+'</b></div></div>'+(a.camera?'<button data-scada-camera="'+a.camera+'">Inspect station camera</button>':'<small>Dedicated utility camera not modeled yet.</small>')
+ const records=(g.history||[]).filter(row=>row.scada?.alarms?.length).slice(-5).reverse().flatMap(row=>row.scada.alarms.map(a=>'<p>'+esc(row.date)+' '+esc(row.shift)+' · '+esc(a.message)+(a.ack?' · acknowledged':'')+'</p>')).join('');const alarm='<h3>Active alarm register</h3>'+(frame.alarms.length?frame.alarms.map(a=>'<div class="scadaAlarm '+a.severity+'"><span>'+esc(a.severity.toUpperCase())+'</span><p>'+esc(a.message)+'</p>'+(a.ack?'<small>Acknowledged</small>':'<button data-ackalarm="'+esc(a.id)+'">Acknowledge notice</button>')+'</div>').join(''):'<p>No active modeled alerts.</p>')+'<p class="scadaNote">Acknowledgment records awareness only; it does not clear any safety hold or repair requirement.</p>'+(records?'<details><summary>Recent recorded alarms</summary>'+records+'</details>':'')
+ const hist=scadaHistory(g,a.id),trend='<h3>'+esc(a.name)+' · current shift trend</h3><div class="scadaCharts">'+chart(series,'temp','°C')+chart(series,'vibration','mm/s')+'</div><small>Sampled at modeled 15-minute intervals from the same shift, with the current partial interval included. Historical rows below use the closed shift records.</small><h3>Recent closed shift history</h3>'+(hist.length?'<div class="scroll"><table><tr><th>Date</th><th>Shift</th><th>Temp °C</th><th>Vibration mm/s</th><th>Wear %</th></tr>'+hist.slice().reverse().map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+esc(r.shift)+'</td><td>'+n(r.temp)+'</td><td>'+n(r.vibration,2)+'</td><td>'+n(r.wear)+'</td></tr>').join('')+'</table></div>':'<p>No raw closed-shift telemetry in this campaign yet.</p>')
+ return {flow,utilities,asset,alarm,trend,status:frame.status}
+}
