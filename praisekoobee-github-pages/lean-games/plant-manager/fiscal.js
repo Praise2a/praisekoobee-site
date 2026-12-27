@@ -1,13 +1,14 @@
 import {pipe,initial,next,events,drawEvent,jobs,machines} from './engine.js'
 import {renew} from './annual.js'
 import {panel} from './safety.js'
-import {names} from './career.js'
+import {names,certificate} from './career.js'
 import {campaignKey,legacySources,createCampaign,advanceCampaign,setClock,extendCampaign,reportRow,expenses,date,stamp,storageLabel} from './campaign.js'
 import {playYear as playLegacyYear} from './legacy-fiscal.js'
 import {livingState,clockLabel,radioMessages,departmentStatus} from './living-yard.js'
 import {campus,campusDepartments} from './campus.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
 import {archiveThreshold,isArchive,parseStored,revisionOf,readCampaign,readPreviousCampaign,writeArchive} from './campaign-storage.js'
+import {careerPanel,enableCareer,pauseCareer,syncAuthority,projectAllowed,actionAllowed,promotionStatus,answerInterview,setObjective,annualAppraisal,saveTargets,submitCapital,reviewCapital,recordCapitalOutcome,reconcileBoard,transferOrder,transferKit} from './executive.js'
 import {financePanel,saveFinanceBudget,financeCSV} from './corporate-finance.js'
 import {enterprisePanel,setManagedSupply,placePurchase,cancelPurchase,plannedCoilDelivery,reconcilePurchases,planMaintenance,cancelMaintenance,dueMaintenance,reconcileMaintenance} from './enterprise.js'
 import {ensureCampaignId,engineeringPanel,getStudy,applyUnifiedStudy,labRecordsCSV} from './engineering.js'
@@ -29,7 +30,7 @@ export function boundary(g){
 }
 export function operatingPlan(g){
  const s=g.mill,wear=Math.max(...s.wear),base=g.plan||{},automatic=g.auto!==false,booked=s.calendar?.[s.day],work=dueMaintenance(g)
- return {...base,extra:0,scadaHold:!!g.scadaHold,quality:g.quality,pace:g.pace,project:(g.project||0)-1,tech:booked?.tech??work?.tech??base.tech??0,slots:base.slots??2,delivery:plannedCoilDelivery(g,automatic?(s.stock<250?240:0):(base.delivery??0)),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??work?.asset??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1))}
+ return {...base,extra:0,scadaHold:!!g.scadaHold,quality:g.quality,pace:g.pace,project:projectAllowed(g,g.project||0)?(g.project||0)-1:-1,tech:booked?.tech??work?.tech??base.tech??0,slots:base.slots??2,delivery:plannedCoilDelivery(g,automatic?(s.stock<250?240:0):(base.delivery??0)),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??work?.asset??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1))}
 }
 export function prepare(g,random=Math.random){
  const s={...g.mill,inspectionHold:!!(g.mill.inspectionHold||g.manualQualityHold),reviews:(g.labReviews||[]).filter(x=>x.index===g.index).map(x=>({...x,day:g.mill.day})),log:[],tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null}))}
@@ -42,7 +43,7 @@ export function closeShift(g,after,random=Math.random){
  r.misses=g.safetyMisses||0;r.stage=r.safety?4:0;if(r.safety)r.events.push('Safety review completed · '+r.misses+' incorrect responses');after.strikes=(after.strikes||0)+r.misses
  delete after.tasks
  g.rows.push(reportRow({...g,mill:after},r,after.orders))
- reconcilePurchases(g,r);reconcileMaintenance(g,r);r.scada=scadaClose(g,r,shiftVisual);g.scadaAcks=[];after.inspectionHold=!!g.mill.inspectionHold;g.history??=[];g.history.push({...r,date:stamp(g),shift:g.index%2?'Night':'Day',index:g.index})
+ reconcilePurchases(g,r);reconcileMaintenance(g,r);recordCapitalOutcome(g,r,after);r.scada=scadaClose(g,r,shiftVisual);g.scadaAcks=[];after.inspectionHold=!!g.mill.inspectionHold;g.history??=[];g.history.push({...r,date:stamp(g),shift:g.index%2?'Night':'Day',index:g.index})
  g.index++;g.project=0
  g.plan??={};for(const k of ['rush','buy'])g.plan[k]=false;g.plan.service=-1;g.plan.drill=-1
  if(after.day>30){g.cycle=(g.cycle??0)+1;g.closedCycles??=[];g.closedCycles.push({cycle:g.cycle,orders:after.orders,contracts:after.contracts||[],reviews:after.reviews||[]});after.contracts=[];after.reviews=[];renew(after,g.cycle)}
@@ -103,7 +104,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   unavailable.querySelector('#downloadPrior').onclick=async()=>{const status=unavailable.querySelector('#archiveRecoveryStatus');try{const prior=await readPreviousCampaign(storage,campaignKey);if(!prior){status.textContent='No previous archived revision is available.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(prior,null,2)],{type:'application/json'}));a.download='ERW-previous-campaign.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);status.textContent='Previous revision downloaded.'}catch{status.textContent='The browser archive is currently inaccessible.'}}
   unavailable.querySelector('#closeArchiveError').onclick=()=>unavailable.close();unavailable.onclose=()=>unavailable.remove();unavailable.showModal();return
  }
- let campaign=loaded,active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1,labsOpen=false,enterpriseOpen=false,enterpriseFeedback='',financeOpen=false,financeScope='corporate',financePeriod='all',financeFeedback='',scadaOpen=false,scadaSelected='welder',scadaKey=''
+ let campaign=loaded,active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1,labsOpen=false,enterpriseOpen=false,enterpriseFeedback='',financeOpen=false,financeScope='corporate',financePeriod='all',financeFeedback='',careerOpen=false,careerFeedback='',scadaOpen=false,scadaSelected='welder',scadaKey=''
  let savedRevision=campaign?.revision??0,conflicted=false,saving=null,saveQueued=false,saveFailed=false,closing=false
  const sources=legacySources(storage),box=document.createElement('dialog')
  box.className='fiscal unifiedCampaign';document.body.append(box)
@@ -194,7 +195,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
  function render(){
   if(!campaign)return setup()
   g=campaign.mills[active]
-  visualOpen=find('fyVisual')?.open??visualOpen;operationsOpen=box.querySelector('.fyOperations')?.open??operationsOpen;lineOpen=find('fyLine')?.open??lineOpen;scadaOpen=find('fyScada')?.open??scadaOpen;labsOpen=find('fyLabs')?.open??labsOpen;enterpriseOpen=find('fyEnterprise')?.open??enterpriseOpen;financeOpen=find('fyFinance')?.open??financeOpen;ensureCampaignId(campaign)
+  visualOpen=find('fyVisual')?.open??visualOpen;operationsOpen=box.querySelector('.fyOperations')?.open??operationsOpen;lineOpen=find('fyLine')?.open??lineOpen;scadaOpen=find('fyScada')?.open??scadaOpen;labsOpen=find('fyLabs')?.open??labsOpen;enterpriseOpen=find('fyEnterprise')?.open??enterpriseOpen;financeOpen=find('fyFinance')?.open??financeOpen;careerOpen=find('fyCareer')?.open??careerOpen;syncAuthority(campaign);ensureCampaignId(campaign)
   const done=g.index>=g.limit,prev=g.rows.at(-1)
   if(!done){forecasts=campaign.mills.map(m=>prepare(m));after=forecasts[active]}
   else{forecasts=[];after=null;running=false}
@@ -202,9 +203,9 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   const corporate=campaign.mills.flatMap(m=>m.rows),total=key=>corporate.reduce((v,r)=>v+(r[key]||0),0)
   const staffed=corporate.reduce((v,r)=>v+(r.staffedHours??12),0)
   box.innerHTML='<header class="fyHero"><div><small>PRAISE KOOBEE · INDUSTRIAL SIMULATION</small><h2>Corporate operations <span>'+ (done?'Year closed':g.index%2?'NIGHT SHIFT':'DAY SHIFT')+'</span></h2><p>Shared shift '+(g.index+1)+' · '+stamp(g,g.index)+' · '+names[active]+' selected</p></div>'+button('exit','Save and close')+'</header><div class="fyPortfolio">'+campaign.mills.map((m,i)=>'<button data-mill="'+i+'" aria-pressed="'+(i===active)+'"><div><b>'+names[i]+'</b><span class="fyReady '+(!done&&holds[i]?'fyHold':'')+'">'+(done?'Closed':holds[i]||'Ready')+'</span></div><span>'+m.rows.length+' recorded shift'+(m.rows.length===1?'':'s')+'</span><span>'+m.mill.stock.toFixed(1)+' t coils · '+m.mill.kits+' kits</span></button>').join('')+'</div><div class="fyKPIs"><div><small>Corporate prime output</small><b>'+total('tons').toFixed(1)+' t</b></div><div><small>Net cash flow</small><b class="'+(total('net')<0?'fyNegative':'')+'">'+money(total('net'))+'</b></div><div><small>Combined OEE</small><b>'+(staffed?(100*total('earned')/staffed).toFixed(1)+'%':'—')+'</b></div><div><small>Shared shift index</small><b>'+g.index+' / '+g.limit+'</b></div></div>'+
-  '<div class="fyQuickNav"><button id="fyWorkspaceToggle">'+(box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace')+'</button><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyScada">SCADA control room</button><button data-jump="fyLabs">Engineering labs</button><button data-jump="fyEnterprise">ERP &amp; CMMS</button><button data-jump="fyFinance">Finance</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p><button id="fyCloseUnsaved" hidden>Close without saving latest changes</button>'+(error?'<p class="alert">'+error+'</p>':'')
+  '<div class="fyQuickNav"><button id="fyWorkspaceToggle">'+(box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace')+'</button><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyScada">SCADA control room</button><button data-jump="fyLabs">Engineering labs</button><button data-jump="fyEnterprise">ERP &amp; CMMS</button><button data-jump="fyFinance">Finance</button><button data-jump="fyCareer">Executive career</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p><button id="fyCloseUnsaved" hidden>Close without saving latest changes</button>'+(error?'<p class="alert">'+error+'</p>':'')
   if(prev&&!running)box.insertAdjacentHTML('beforeend','<section id="fyReview">'+review(g.rows,undefined,undefined,undefined,undefined,undefined,undefined,undefined,g.start)+'</section>')
-  if(done){find('fyPanel').innerHTML=financePanel(campaign,financeScope,financePeriod,true,financeFeedback)+handoff(g,null,true);find('fyFinance').open=financeOpen;save();return}
+  if(done){find('fyPanel').innerHTML=financePanel(campaign,financeScope,financePeriod,true,financeFeedback)+careerPanel(campaign,active,false,careerFeedback)+handoff(g,null,true);find('fyFinance').open=financeOpen;find('fyCareer').open=careerOpen;save();return}
   const r=after.log.at(-1),e=events[g.mill.event]
   const decision=g.mill.event&&!g.choice,safety=r.safety&&(g.stage||0)<3,fault=r.failures&&!g.ack
   const handoverHold=holds[active]==='Handover review',hold=decision||safety||fault||handoverHold,peerHold=holds[1-active]
@@ -220,7 +221,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   (running?button('pause','Pause both mills'):hold?'':peerHold?'<button data-mill="'+(1-active)+'">Resolve '+names[1-active]+' · '+peerHold+'</button>':button('go',g.target>g.index?'Resume both mills':'Run both mills'))+'</div>'+
   '<p>Both mills advance on the same clock. Either mill’s event, failure or safety drill pauses the run. Due actions require review. Each plant retains its own orders, stock, wear and cash. Both mills save together.</p><div class="row"><label><input id="fyauto" type="checkbox" '+(g.auto!==false?'checked':'')+' '+(running||g.elapsed?'disabled':'')+'> '+(g.erp?.enabled?'Automatic service (managed coil orders)':'Automatic replenishment and service')+'</label></div>'+(g.auto===false?'<fieldset class="row" '+(running||g.elapsed?'disabled':'')+'><label>Delivery (t) <select id="fyDelivery" '+(g.erp?.enabled?'disabled':'')+'>'+[0,120,240,360].map(v=>'<option '+((g.plan.delivery??0)===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Service <select id="fyService">'+['None',...machines].map((v,i)=>'<option value="'+(i-1)+'" '+((g.plan.service??-1)===i-1?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label><input id="fyBuy" type="checkbox" '+(g.plan.buy?'checked':'')+'> Purchase kit</label></fieldset>':'')+'<details id="fyVisual" '+(visualOpen?'open':'')+'><summary>Industrial yard &amp; plant overview</summary><div class="fyYardHUD"><b id="fyVisualStatus"></b><small id="fyYardMetrics"></small><label>View <select id="fyYardView"><option value="3d">3D yard</option><option value="overview">Plant overview</option></select></label><label>Department <select id="fyCamera"><option>Aerial</option><option>Coil crane</option><option>Forklift tracking</option><option>Truck loading</option><option>Slitting</option><option>Maintenance workshop</option><option>Quality laboratory</option><option>Utilities</option><option>Security gate</option><option>Management office</option><option>Yard crew / walkway</option><option>Campus orbit (360°)</option></select></label></div><div id="fyYard"></div><div id="fyDept" class="fyDept"></div><p class="muted">Select a building to focus its department. The overview uses the same clock and balances as the 3D yard. Illustrated vehicle movement and weather are training cues. In 3D, drag to rotate and scroll to zoom.</p><div id="fyTimeline" aria-label="Shift activity timeline"></div><div class="fyRadio"><b>Plant radio · shift activity</b><div id="fyRadio" role="log"></div></div></details><details id="fyLine" '+(lineOpen?'open':'')+'> <summary>Inside the ERW pipe mill</summary><div class="fyYardHUD"><b id="fyLineStatus"></b><label>Station <select id="fyLineCamera"><option value="plant">Full mill</option><option value="walkthrough">Walkthrough perspective</option><option value="dispatch">Dispatch station</option><option value="coil">Coil warehouse</option><option value="coilcar">Rail-guided coil car</option><option value="accumulator">Strip accumulator</option><option value="runout">Powered runout conveyor</option><option value="bundler">Chain transfer and bundling</option><option value="uncoiler">Uncoiler</option><option value="forming">Forming stands</option><option value="welder">HF welder</option><option value="squeeze">Squeeze rolls</option><option value="annealer">Annealing</option><option value="cooling">Cooling</option><option value="saw">Cutoff saw</option><option value="lathe">Threading</option><option value="coating">Coating</option><option value="inspection">Inspection</option><option value="lab">Quality lab</option></select></label></div><div id="fyLineHost"></div><p class="muted">Visual machine activity follows the selected mill’s shared shift and actual phase; only the current core assets have equipment-specific failure models.</p></details>'
   find('fyspan').disabled=running
-  find('fyPanel').insertAdjacentHTML('beforeend',scadaPanel(g,running||!!g.elapsed)+engineeringPanel(campaign,active,r,storage,running||!!g.elapsed)+enterprisePanel(g,r,running||!!g.elapsed,enterpriseFeedback)+financePanel(campaign,financeScope,financePeriod,running||!!g.elapsed,financeFeedback)+operatingControls(r,running||!!g.elapsed)+handoff(g,r,running||!!g.elapsed));find('fyScada').open=scadaOpen;find('fyScada').ontoggle=()=>{scadaOpen=!!find('fyScada')?.open;if(scadaOpen)drawScada()};box.querySelector('.fyOperations').open=operationsOpen;find('fyLabs').open=labsOpen;find('fyEnterprise').open=enterpriseOpen;find('fyFinance').open=financeOpen
+  find('fyPanel').insertAdjacentHTML('beforeend',scadaPanel(g,running||!!g.elapsed)+engineeringPanel(campaign,active,r,storage,running||!!g.elapsed)+enterprisePanel(g,r,running||!!g.elapsed,enterpriseFeedback)+financePanel(campaign,financeScope,financePeriod,running||!!g.elapsed,financeFeedback)+careerPanel(campaign,active,running||!!g.elapsed,careerFeedback)+operatingControls(r,running||!!g.elapsed)+handoff(g,r,running||!!g.elapsed));find('fyScada').open=scadaOpen;find('fyScada').ontoggle=()=>{scadaOpen=!!find('fyScada')?.open;if(scadaOpen)drawScada()};box.querySelector('.fyOperations').open=operationsOpen;find('fyLabs').open=labsOpen;find('fyEnterprise').open=enterpriseOpen;find('fyFinance').open=financeOpen;find('fyCareer').open=careerOpen
   const yard=find('fyYard');if(previewHost)yard.append(previewHost);if(overviewHost)yard.append(overviewHost)
   find('fyCamera').selectedIndex=cameraIndex;find('fyYardView').value=overviewMode?'overview':'3d'
   find('fyVisual').ontoggle=()=>{visualOpen=!!find('fyVisual')?.open;if(visualOpen)showYard()}
@@ -259,7 +260,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(id==='duty')find('owner').value=value
   if(['duty','owner','dueDate','dueShift','Budget'].includes(id))return
   if(id==='FinanceScope'||id==='FinancePeriod'){if(id==='FinanceScope')financeScope=value;else financePeriod=value;financeFeedback='';financeOpen=true;render();return}
-  if(e.target.hasAttribute('data-finbudget'))return
+  if(e.target.hasAttribute('data-finbudget')||e.target.hasAttribute('data-careertarget')||['CapMill','CapJob','CapBenefit','TransferOrder','CareerRecipient'].includes(id))return
   if(id==='ManagedSupply'){if(!running&&!g.elapsed)setManagedSupply(g,checked);render();return}
   if(['POSupplier','POQty','WOAsset','WODue','WOTech'].includes(id))return
   if(id==='ScadaPace'&&!running&&!g.elapsed)g.pace=Number(value)
@@ -270,6 +271,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(id==='Camera'){cameraIndex=e.target.selectedIndex;overviewSelected=campusDepartments.find(d=>d[2]===cameraIndex)?.[0]??-1;preview?.view(cameraIndex);drawPreview();return}
   if(id==='span'){clockPatch({span:value});clockPatch({target:boundary(g)})}
   if(id==='speed')clockPatch({speed:Number(value)})
+  if(id==='project'&&!projectAllowed(g,Number(value))){careerFeedback='This project exceeds delegated capital authority. Submit a corporate investment case.';careerOpen=true;if(find('fyCareer'))find('fyCareer').open=true;render();find('fyCareer')?.scrollIntoView({block:'start'});return}
   if(id==='pace'||id==='project')g[id]=Number(value)
   if(id==='auto')g.auto=checked
   if(id==='Delivery')g.plan.delivery=Number(value)
@@ -301,13 +303,26 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(b.id==='oldYear'){box.close();playLegacyYear(site,name);return}
   if(b.id==='backup'||b.id==='campaignBackup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b.id==='campaignBackup'?campaign:{legacy:sources.old,fiscal:sources.fiscal},null,2)],{type:'application/json'}));a.download=b.id==='campaignBackup'?'ERW-unified-campaign.json':'ERW-original-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
   if(b.id==='fyWorkspaceToggle'){box.classList.toggle('fyWorkspaceExpanded');b.textContent=box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace';return}
+  if(b.dataset.careercert!==undefined){const input=find('fyCareerRecipient'),award=campaign.profile?.awards?.[Number(b.dataset.careercert)];if(award&&input?.reportValidity())certificate(award,input.value.trim());return}
+  if(b.id==='fyEnableCareer'||b.id==='fyPauseCareer'||b.dataset.interview!==undefined||b.dataset.objective||b.dataset.appraisal||b.id==='fySaveTargets'||b.id==='fySubmitCapital'||b.dataset.capreview||b.id==='fySendOrder'||b.id==='fySendKit'){
+   if(running||g.elapsed)return
+   if(b.id==='fyEnableCareer')careerFeedback=enableCareer(campaign)?'Graded career mode enabled.':'Career mode already active.'
+   if(b.id==='fyPauseCareer')careerFeedback=pauseCareer(campaign)?'Open practice restored; career history retained.':'Career mode unavailable.'
+   if(b.dataset.interview!==undefined){const status=promotionStatus(campaign);if(status.eligible)careerFeedback=answerInterview(campaign,Number(b.dataset.interview))?'Interview passed. Promotion recorded!':'Interview unsuccessful. Review and try again after the next shift.'}
+   if(b.dataset.objective)careerFeedback=setObjective(campaign,b.dataset.objective)?'Development objective recorded.':'Objective unavailable.'
+   if(b.dataset.appraisal)careerFeedback=annualAppraisal(campaign,Number(b.dataset.appraisal))?'Annual appraisal recorded.':'Annual appraisal not available.'
+   if(b.id==='fySaveTargets'){const v=Object.fromEntries([...box.querySelectorAll('[data-careertarget]')].map(e=>[e.dataset.careertarget,e.value]));careerFeedback=saveTargets(campaign,v)?'Corporate targets saved.':'Target values or authority invalid.'}
+   if(b.id==='fySubmitCapital')careerFeedback=submitCapital(campaign,Number(find('fyCapMill').value),Number(find('fyCapJob').value),Number(find('fyCapBenefit').value))?'Capital request submitted for simulated board review.':'Request unavailable or invalid.'
+   if(b.dataset.capreview)careerFeedback=reviewCapital(campaign,b.dataset.capreview)
+   if(b.id==='fySendOrder')careerFeedback=transferOrder(campaign,active,Number(find('fyTransferOrder').value))?'Production order assigned to peer mill.':'Order unavailable or outside role authority.'
+   if(b.id==='fySendKit')careerFeedback=transferKit(campaign,active)?'Repair kit transferred to peer mill.':'Transfer unavailable or outside role authority.'
+   careerOpen=true;render();return
+  }
   if(b.id==='fyFinanceExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([financeCSV(campaign,financeScope,financePeriod)],{type:'text/csv'}));a.download='ERW-'+financeScope+'-'+financePeriod+'-statements.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
   if(b.id==='fySaveBudget'){if(running||g.elapsed||financeScope==='corporate')return;const values=Object.fromEntries([...box.querySelectorAll('[data-finbudget]')].map(e=>[e.dataset.finbudget,e.value]));financeFeedback=saveFinanceBudget(campaign.mills[Number(financeScope)],financePeriod,values)?'Monthly departmental budget saved.':'Enter valid, nonnegative budgets.';financeOpen=true;render();return}
   if(b.id==='fyCreatePO'||b.id==='fyCreateWO'||b.dataset.pocancel||b.dataset.wocancel){
    if(running||g.elapsed)return
-   if(b.id==='fyFinanceExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([financeCSV(campaign,financeScope,financePeriod)],{type:'text/csv'}));a.download='ERW-'+financeScope+'-'+financePeriod+'-statements.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
-  if(b.id==='fySaveBudget'){if(running||g.elapsed||financeScope==='corporate')return;const values=Object.fromEntries([...box.querySelectorAll('[data-finbudget]')].map(e=>[e.dataset.finbudget,e.value]));financeFeedback=saveFinanceBudget(campaign.mills[Number(financeScope)],financePeriod,values)?'Monthly departmental budget saved.':'Enter valid, nonnegative budgets.';financeOpen=true;render();return}
-  if(b.id==='fyCreatePO' )enterpriseFeedback=placePurchase(g,Number(find('fyPOSupplier').value),Number(find('fyPOQty').value))?'Purchase order scheduled.':'Cannot schedule this PO: check managed supply, pipeline limit or campaign end.'
+   if(b.id==='fyCreatePO')enterpriseFeedback=placePurchase(g,Number(find('fyPOSupplier').value),Number(find('fyPOQty').value))?'Purchase order scheduled.':'Cannot schedule this PO: check managed supply, pipeline limit or campaign end.'
    if(b.id==='fyCreateWO')enterpriseFeedback=planMaintenance(g,Number(find('fyWOAsset').value),Number(find('fyWODue').value),Number(find('fyWOTech').value))?'Maintenance work order scheduled.':'Cannot schedule this work order: check duplicate bookings, queue limit or campaign end.'
    if(b.dataset.pocancel)enterpriseFeedback=cancelPurchase(g,b.dataset.pocancel)?'Purchase order cancelled.':'This purchase order is no longer cancellable.'
    if(b.dataset.wocancel)enterpriseFeedback=cancelMaintenance(g,b.dataset.wocancel)?'Work order cancelled.':'This work order is no longer cancellable.'
@@ -354,6 +369,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
    if(!input.reportValidity()||!find('fyBudget').reportValidity())return
    const due=(input.valueAsNumber-date(g,0))/43200000+Number(shift.value)
    if(due<g.index){shift.setCustomValidity('Choose this shift or a later one.');shift.reportValidity();return}
+   if(!actionAllowed(campaign,+find('fyBudget').value)){careerFeedback='Handover budget exceeds delegated role authority.';careerOpen=true;if(find('fyCareer'))find('fyCareer').open=true;render();find('fyCareer')?.scrollIntoView({block:'start'});return}
    g.actions??=[]
    g.actions.push({duty:+find('duty').value,owner:+find('owner').value,budget:+find('fyBudget').value,due})
   }
@@ -379,7 +395,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   clockPatch({elapsed:(g.elapsed||0)+Math.min(250,now-tick)*g.speed/60000})
   tick=now
   if(g.elapsed>=720){
-   campaign=advanceCampaign(campaign,forecasts,closeShift);selectMill(active)
+   campaign=advanceCampaign(campaign,forecasts,closeShift);reconcileBoard(campaign);selectMill(active)
    if(g.index>=g.target)running=false
    save();render()
   }else{

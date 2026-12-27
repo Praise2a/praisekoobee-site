@@ -204,13 +204,13 @@ function trend(){
  bars+'<path d="M50 47h900" stroke="#b64712" stroke-dasharray="5 4"/>'+Array.from({length:30},(_,i)=>'<text x="'+(67+i*30)+'" y="178" text-anchor="middle">'+(i+1)+'</text>').join('')+'</svg></div>'
 }
 let openingUnified=false
-function openUnified(){if(busy){$('status').textContent='Finish the current shift before opening the unified campaign.';return}if(openingUnified||document.querySelector('dialog.unifiedCampaign[open]'))return;openingUnified=true;playYear(site,names[site],()=>render()).finally(()=>{openingUnified=false})}
+function openUnified(section){if(busy){$('status').textContent='Finish the current shift before opening the unified campaign.';return}if(openingUnified||document.querySelector('dialog.unifiedCampaign[open]'))return;openingUnified=true;playYear(site,names[site],()=>render()).then(()=>{if(typeof section==='string'){const target=document.querySelector('dialog.unifiedCampaign[open] #'+section);if(target){target.open=true;target.scrollIntoView({block:'start'})}}}).finally(()=>{openingUnified=false})}
 $('unified').onclick=openUnified
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
  if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11&&tab!==12)tab=5
  promote(profile,review(plants()))
- $('portfolio').textContent='Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
+ $('portfolio').textContent=hasCampaign()?'Executive career ▾':'Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
  $('metrics').innerHTML=[['Net cash',money(a.cash),a.cash<0],['Maintenance left',money(100000-a.pm),a.pm>100000],['OEE',pct(a.oee),a.h&&a.oee<.8],['Availability',pct(a.availability)],['On time',pct(a.delivery),a.delivery!==null&&a.delivery<.95],['Prime output',num(a.good)+' t']].map(([k,v,w])=>'<div class="card '+(w?'warn':'')+'"><small>'+k+'</small><b>'+v+'</b></div>').join('')
@@ -249,6 +249,7 @@ $('meeting').onchange=e=>{if(e.target.id==='task')$('lead').value=e.target.value
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-action]')?.dataset.action
  if(!action||busy)return
+ if(hasCampaign()&&e.target.closest('#portfolio'))return openUnified('fyCareer')
  if(hasCampaign()&&!action.startsWith('tab')&&!['switchMill','playYear','exportYear'].includes(action)&&!action.startsWith('award'))return
  const i=Number(action.slice(-1))
  if(action.startsWith('tab')){
