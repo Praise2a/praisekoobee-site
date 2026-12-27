@@ -76,7 +76,7 @@ export function adoptDOE(g){
 function doeResult(g,row,policy){
  if(!policy)return null
  const orderMap=new Map(g.mill.orders.map(o=>[o.id,o])),lots=(row.lots||[]).filter(x=>orderMap.get(x.id)?.sku===policy.sku),gross=sum(lots,x=>x.hours*pipe[policy.sku].rate*row.pace),prime=sum(lots,x=>x.good),run=sum(lots,x=>x.hours)
- const reason=gross<=1e-7?'Selected SKU did not produce':Math.abs(row.pace-[.88,.96,1][policy.pace])>1e-6?'Actual effective pace constrained':row.utilities.cooling!==policy.cooling?'Cooling factor changed':row.failures||row.auxiliary?.failures?'Equipment breakdown affected treatment':row.incident===8||row.incident===11?'Independent process disturbance affected treatment':''
+ const reason=gross<=1e-7?'Selected SKU did not produce':Math.abs(row.pace-[.88,.96,1][policy.pace])>1e-6?'Actual effective pace constrained':row.utilities.cooling!==policy.cooling?'Cooling factor changed':row.failures||row.auxiliary?.failures?'Equipment breakdown affected treatment':row.incident===8||row.incident===11||row.disruption?.rejectAdd?'Independent process disturbance affected treatment':''
  return {id:policy.id,code:policy.code,index:g.index,status:reason?'Deferred':'Recorded',reason,gross,prime,run,actualPace:row.pace,cooling:row.utilities.cooling,energyPerTon:row.good>0?row.kWh/row.good:null,reject:gross>0?100*(gross-prime)/gross:null}
 }
 export function rcaCandidates(g){
