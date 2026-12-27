@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=35&&k<=37?'Use the <a href="Pipe-Coating.csv" download>coating worksheet</a>.':k>=30&&k<=33?'Use the <a href="Pipe-Inspection.csv" download>inspection worksheet</a>.':k>=27?'Use the <a href="Pipe-Control.csv" download>time-ordered pipe worksheet</a>.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=39?'Use the <a href="Pipe-'+['GRR','Bias','Linearity','Stability'][k-39]+'.csv" download>gage study worksheet</a>.':k>=35&&k<=37?'Use the <a href="Pipe-Coating.csv" download>coating worksheet</a>.':k>=30&&k<=33?'Use the <a href="Pipe-Inspection.csv" download>inspection worksheet</a>.':k>=27?'Use the <a href="Pipe-Control.csv" download>time-ordered pipe worksheet</a>.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -502,3 +502,16 @@ for(const [path,name,steps,options,output] of [
  sources.push(refs)
  docs.push(['Stat → '+name,steps,options,output,'Save the worksheet and project with the model choice and original observations.'])
 }
+
+const gageRoot=qualityRoot+'measurement-system-analysis/how-to/gage-study/'
+for(const [slug,name,steps,options,read,formula] of [
+ ['crossed-gage-r-r-study','Gage R&R Study (Crossed)',['Enter Part in Part numbers, Operator in Operators and Reading_mm in Measurement data.','Select ANOVA. In Options set Process tolerance to Upper spec − Lower spec and enter 0.10.'],'Use six standard deviations and α = 0.05 for removing interaction.','Check the selected ANOVA model, variance components and distinct categories. The lab uses a six-panel report for balanced designs with 2–8 trials per cell.','anova-table'],
+ ['type-1-gage-study','Type 1 Gage Study',['Enter Reading_mm in Measurement data. Enter 5 in Reference.','For Tolerance choose Upper spec − Lower spec and enter 0.10.'],'Use 20% of tolerance and six standard deviations.','Review the run chart, bias test, Cg and Cgk. The lab adds a 95% interval for bias.','methods-and-formulas'],
+ ['gage-linearity-and-bias-study','Gage Linearity and Bias Study',['Enter Block in Part numbers, Reference_mm in Reference values and Reading_mm in Measurement data.','In Process variation enter 0.12.'],'In Options use the sample standard deviation method for repeatability and 95% confidence.','Compare slope, linearity and descriptive biases. The lab tests bias for each reference with its own sample standard deviation. Red squares show reference means.','gage-linearity']
+]){
+ const root=gageRoot+slug+'/'
+ sources.push([['Example',root+'before-you-start/example/'],['Methods',root+'methods-and-formulas/'+formula+'/']])
+ docs.push(['Stat → Quality Tools → Gage Study → '+name,steps,options,read,'Save the project and retain the source readings, reference records and study design.'])
+}
+sources.push(sources[27])
+docs.push(['Stat → Control Charts → Variables Charts for Individuals → I-MR',['Enter Reading_mm in Variables. Keep the shift sequence.','Open I-MR Options. Use average moving range of length 2 and select Tests 1 and 2.'],'Use the sample mean and estimated limits. The lab uses the certified value separately for bias.','Review both charts and check flagged shift numbers. This is an I-MR application for stability.','Retain the verification block ID and the original time order.'])

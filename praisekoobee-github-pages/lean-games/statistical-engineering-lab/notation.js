@@ -156,3 +156,19 @@ formulas.push(
  ['Standardized values',tex`Z_i=\begin{cases}(Y_i^\lambda-1)/(\lambda G^{\lambda-1})&\lambda\ne0\\G\ln Y_i&\lambda=0\end{cases}`],
  ['Optimal power',tex`\hat\lambda=\arg\min_{-5\le\lambda\le5}\frac{\sum_{i=2}^n|Z_i-Z_{i-1}|}{(n-1)d_2(2)}`]],
  formulas[34])
+
+formulas.push(
+ [tex`For $a$ parts, $b$ operators and $r$ repeats let $MS_P,MS_O,MS_{PO},MS_E$ denote the analysis of variance mean squares. When the interaction p-value is at least 0.05, pool interaction and error sums of squares and degrees of freedom. Use the pooled error mean square for both $MS_E$ and $MS_{PO}$ below. Set negative component estimates to zero.`,
+ ['Repeatability and interaction',tex`\hat\sigma_E^2=MS_E,\quad \hat\sigma_{PO}^2=(MS_{PO}-MS_E)/r`],
+ ['Operator and part',tex`\hat\sigma_O^2=\frac{MS_O-MS_{PO}}{ar},\quad \hat\sigma_P^2=\frac{MS_P-MS_{PO}}{br}`],
+ ['Total gage variation',tex`\sigma_{GRR}=\sqrt{\sigma_E^2+\sigma_O^2+\sigma_{PO}^2}`],
+ ['Distinct categories',tex`ndc=\max\left(1,\left\lfloor1.41\frac{\sigma_P}{\sigma_{GRR}}\right\rfloor\right)`]],
+ [tex`Let $R$ be the certified reference, $s$ the sample standard deviation and $T=USL-LSL$ the full tolerance. The study allocates 20% of tolerance to the gage and uses six standard deviations.`,
+ ['Bias and test statistic',tex`B=\bar Y-R,\quad t=\frac{B}{s/\sqrt n},\quad \nu=n-1`],
+ ['Precision',tex`C_g=\frac{0.20T}{6s}`],
+ ['Precision and bias',tex`C_{gk}=\frac{0.10T-|B|}{3s}`]],
+ [tex`Let $X_i$ be the certified reference, $Y_i$ the reading and $V$ the historical process variation. Test $H_0:\beta_1=0$ with $n-2$ degrees of freedom.`,
+ ['Bias regression',tex`B_i=Y_i-X_i=\beta_0+\beta_1 X_i+\varepsilon_i`],
+ ['Slope',tex`b_1=\frac{\sum_i(X_i-\bar X)(B_i-\bar B)}{\sum_i(X_i-\bar X)^2}`],
+ ['Linearity',tex`L=|b_1|V,\qquad \%L=100|b_1|`]],
+ formulas[27])
