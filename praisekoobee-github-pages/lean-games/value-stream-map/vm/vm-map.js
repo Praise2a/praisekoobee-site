@@ -81,10 +81,10 @@
   }
   function wrap(txts, n) {   // wrap each kaizen entry to lines of at most n characters
     var out = [];
-    txts.forEach(function (tx) { var w = String(tx).split(/\s+/), cur = ""; w.forEach(function (word) { if (cur && (cur + " " + word).length > n) { out.push(cur); cur = word; } else cur = cur ? cur + " " + word : word; }); if (cur) out.push(cur); });
-    return out.slice(0, 6);
+    txts.forEach(function (tx) { var w = String(tx).replace(/(\d) (s|min)\b/g, "$1\u00a0$2").split(" "), cur = ""; w.forEach(function (word) { if (cur && (cur + " " + word).length > n) { out.push(cur); cur = word; } else cur = cur ? cur + " " + word : word; }); if (cur) out.push(cur); });
+    return out.map(function (l) { return l.replace(/\u00a0/g, " "); }).slice(0, 6);
   }
-  function burstSize(lines) { return { rx: 58, ry: 12 + lines.length * 7.5 }; }
+  function burstSize(lines) { return { rx: 50, ry: 12 + lines.length * 7.5 }; }
   function burst(x, y, lines) {   // the star is as wide as a process box; text is wrapped to fit inside it
     var z = burstSize(lines), n = lines.length, rx = z.rx, ry = z.ry, pts = [], i, a, rr;
     for (i = 0; i < 20; i++) { a = Math.PI * i / 10; rr = i % 2 ? 0.8 : 1; pts.push((x + Math.cos(a) * rx * rr).toFixed(1) + "," + (y + Math.sin(a) * ry * rr).toFixed(1)); }
@@ -111,7 +111,7 @@
     if (has("cust")) b += factory(cx1, cy, cn, [["Demand", fmt(D) + " /day"], ["Takt", f1(A.takt) + " s"]], "cust");
     if (has("sup")) b += factory(cx0, cy, sn, [["Delivery", inEvery === 1 ? "daily" : "every " + inEvery + " d"], ["Unit", unit]], "sup");
     // production control with its MRP box
-    var ctrlX = 700;
+    var ctrlX = Math.round((cx0 + cx1) / 2);   // centred between the supplier and the customer
     if (has("ctrl")) b += '<g data-sym="ctrl">' + r(ctrlX - 85, 38, 170, 32, PANEL, LINE, 0, 1.6) + t(ctrlX, 59, pn.toUpperCase(), { size: 11, bold: 1 }) + r(ctrlX - 85, 70, 170, 22, PANEL, LINE, 0, 1.6) + t(ctrlX, 85, "MRP", { size: 10.5, bold: 1 }) + "</g>";
 
     // shipment arrows with the truck on each: supplier down to the first stock, shipping box up to the customer
@@ -132,7 +132,7 @@
       b += info(cLeft, 80, cR, 80, el("fo"), 0.18) + lbox(Math.round(cLeft - 0.6 * (cLeft - cR)), 80, s.lblFo || "Firm order, daily");
       b += info(cL, 54, sRight, 54, el("sf"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 54, s.lblSf || "Forecast, monthly");
       b += info(cL, 80, sRight, 80, el("ord"), 0.18) + lbox(Math.round(cL - 0.6 * (cL - sRight)), 80, supOrd);
-      var org = [ctrlX, 96], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
+      var org = [ctrlX, 92], targets = pace != null ? [pace] : [0, 1, 2, 3, 4], esch = !mn.sch;
       targets.forEach(function (i) {
         var tx = PX[i] - 48, ty = ptop;
         if (pace != null && fut && s.level) {   // the load levelling box sits on the line to the pacemaker
@@ -163,7 +163,7 @@
             kan = true;
             var ce = k === 5 ? SH - 56 : PX[k] - 56, xv = ce - 16, yW = PY - 62, yP = PY - 86, ty8 = ptop + 8;
             b += dashed("M" + ce + " " + ty8 + "L" + xv + " " + ty8 + "L" + xv + " " + yW + "L" + (sxk + 10) + " " + yW + "L" + (sxk + 10) + " " + (y0 - 25), hot) + card(xv, (ty8 + yW) / 2, "w");
-            if (k > 0) { var pe = PX[k - 1] + 56, xp = pe + 32; b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " " + yP + "L" + xp + " " + yP + "L" + xp + " " + ty8 + "L" + pe + " " + ty8, hot) + card(xp, (yP + ty8) / 2, "p"); }
+            if (k > 0) { var pe = PX[k - 1] + 56, xp = pe + 13; b += dashed("M" + (sxk - 14) + " " + (y0 - 25) + "L" + (sxk - 14) + " " + yP + "L" + xp + " " + yP + "L" + xp + " " + ty8 + "L" + pe + " " + ty8, hot) + card(xp, (yP + ty8) / 2, "p"); }
             else b += dashed("M" + (sxk - 10) + " " + (y0 - 25) + "L" + (sxk - 10) + " 168L" + (ctrlX - 86) + " 96") + card(sxk - 10, 205, "p");
           }
         }
@@ -191,13 +191,13 @@
       }
     }
 
-    // kaizen bursts sit on top of the process box they improve, shifted a little to the right so the schedule arrow and the kanban loops stay clear
+    // kaizen bursts sit on top of the process box they improve, centred over the box so the kanban loops in the gaps beside it stay clear
     if (fut) {
       var by = {}; (s.kaizen || []).forEach(function (kz) { var m = /^p(\d)$/.exec(kz.at); var key = m ? +m[1] : "L0"; (by[key] = by[key] || []).push(kz.text); });
       Object.keys(by).forEach(function (key) {
-        var lines = wrap(by[key], 15), z = burstSize(lines);
+        var lines = wrap(by[key], 14), z = burstSize(lines);
         if (key === "L0") b += burst(cx0 - 20, 330, lines);
-        else b += burst(PX[+key] + 18, ptop - z.ry + 4, lines);
+        else b += burst(PX[+key], ptop - z.ry + 4, lines);
       });
     }
 
