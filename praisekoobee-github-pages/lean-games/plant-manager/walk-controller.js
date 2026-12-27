@@ -3,6 +3,8 @@
 // moves a material, operates machinery or authorizes real industrial access.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 export const walkPaths={
+ workshop:{minX:-6.7,maxX:6.7,minZ:3.1,maxZ:4.2,z:3.55,startX:-5,eye:1.7,stations:[{id:'stores',name:'Spare parts cage',x:-5,yaw:0},{id:'bench',name:'Maintenance workbench',x:0,yaw:0},{id:'monitor',name:'Reliability station',x:5,yaw:0}]},
+ quality:{minX:-6.7,maxX:6.7,minZ:3.1,maxZ:4.2,z:3.55,startX:-5,eye:1.7,stations:[{id:'samples',name:'Sample receiving',x:-5,yaw:0},{id:'test',name:'Measurement bench',x:0,yaw:0},{id:'evidence',name:'Engineering evidence station',x:5,yaw:0}]},
  yard:{minX:-24,maxX:25,minZ:8.25,maxZ:8.95,z:8.6,startX:-20,eye:1.72,stations:[
  {id:'receiving',name:'Coil receiving',x:-21,yaw:0},{id:'gate',name:'Security gate',x:-17,yaw:Math.PI},{id:'slitting',name:'Slitting & stores',x:-9,yaw:0},{id:'line',name:'ERW pipe mill',x:-3,yaw:0},{id:'workshop',name:'Maintenance workshop',x:5,yaw:0},{id:'dispatch',name:'Dispatch loading',x:12,yaw:Math.PI},{id:'quality',name:'Quality laboratory',x:14,yaw:0},{id:'utilities',name:'Utilities',x:18,yaw:0},{id:'office',name:'Management office',x:22,yaw:0}]},
  mill:{minX:-18,maxX:34,minZ:4.85,maxZ:5.6,z:5.25,startX:-15,eye:1.7,stations:[
