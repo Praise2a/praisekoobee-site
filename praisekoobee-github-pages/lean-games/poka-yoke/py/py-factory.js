@@ -82,6 +82,7 @@ function stationModel(n, g) {
     b.box(0.5, 1.3, 0.5, 2.5, 0.65, -2.3, 0xcbd1d6); b.box(0.45, 0.3, 0.1, 2.5, 1.5, -2.02, 0x0d1115, "matte");
     b.box(0.08, 1.6, 0.08, -2.3, 0.8, -0.9, YEL); b.box(0.08, 1.6, 0.08, 2.3, 0.8, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 1.55, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 0.55, -0.9, YEL);
     b.box(0.2, 0.04, 0.9, 0, 1.0, -1.2, 0x333b42, "metal");
+    b.box(2.0, 1.05, 0.04, 0.2, 1.4, -3.72, 0x59626a, "metal"); b.box(1.8, 0.85, 0.05, 0.2, 1.4, -3.74, 0x1d2a35, "metal"); b.box(3.6, 0.12, 0.05, 0.2, 0.5, -3.72, YEL); b.box(0.9, 0.5, 0.04, -1.3, 1.9, -3.72, 0xeeeeee, "matte"); b.box(0.5, 0.3, 0.05, -1.3, 1.9, -3.74, RED, "matte");
   }
   if (n === 6) {   // inspection: gauge table, final-inspection gauge fixture, reject bin
     b.box(2.8, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(2.9, 0.07, 1.3, 0, 0.93, -1.9, 0x2a2f35, "metal");
@@ -97,8 +98,7 @@ function stationModel(n, g) {
     b.box(0.9, 0.55, 0.7, -2.5, 0.3, -1.9, 0xb8905a, "matte");
   }
   if (n === 8) {   // shipping: raised dock; the fleet draws the truck
-    b.box(7.0, 1.2, 6.0, 0, 0.6, 0, 0x30363c); b.box(7.1, 0.06, 0.3, 0, 1.23, 2.9, YEL); b.box(7.0, 3.6, 0.3, 0, 1.9, -3.1, 0x4a525b, "matte"); b.box(3.2, 3.0, 0.1, 0, 1.6, -2.9, 0x1d2126, "matte");
-    b.box(1.2, 0.14, 1.0, 2.3, 1.3, -0.8, 0xb08a55, "matte"); for (let i = 0; i < 4; i++) b.box(0.52, 0.42, 0.9, 2.05 + (i % 2) * 0.5, 1.5 + Math.floor(i / 2) * 0.43, -0.8, 0xb8905a, "matte");
+    b.box(7.0, 1.2, 6.0, 0, 0.6, 0, 0x7d858c, "matte"); b.box(7.0, 0.1, 0.2, 0, 1.0, 3.05, 0x1d2126, "matte"); b.box(0.5, 0.7, 0.3, -2.4, 0.5, 3.1, 0x1d2126, "matte"); b.box(0.5, 0.7, 0.3, 2.4, 0.5, 3.1, 0x1d2126, "matte"); b.box(7.1, 0.06, 0.3, 0, 1.23, 2.9, YEL); b.box(7.0, 3.6, 0.3, 0, 1.9, -3.1, 0xaab2b9, "matte"); b.box(3.6, 3.2, 0.2, 0, 1.7, -2.95, 0x39424a, "metal"); b.box(3.2, 3.0, 0.1, 0, 1.6, -2.9, 0x1d2126, "matte");
   }
   b.build(g);
   return parts;
@@ -158,6 +158,47 @@ export function toolProp(id) {
   return prop;
 }
 
+
+/* Static plant background: racking, machine bays, kitting benches, steel stock, signage. Merged geometry only, so it costs a few draw calls. */
+function decorate(root) {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const d = new Mb(), CAR = [0xb8905a, 0xc19a64, 0xa9824f], PAL = 0x9b7a4a;
+  // pallet racking along the north wall, three levels, loaded with pallets of cartons and steel bundles
+  for (let x = -36; x <= 33; x += 7) {
+    [-27.2, -24.6].forEach((z) => [-3.2, 3.2].forEach((dx) => d.box(0.12, 4.2, 0.12, x + dx, 2.1, z, BLUE, "paint")));
+    for (let lv = 0; lv < 2; lv++) {
+      const y = 0.55 + lv * 1.9; [-27.2, -24.6].forEach((z) => d.box(6.6, 0.14, 0.1, x, y, z, ORG, "paint"));
+      for (let i = 0; i < 3; i++) {
+        if (rnd() < 0.18) continue; const px = x - 2.1 + i * 2.1; d.box(1.7, 0.12, 1.9, px, y + 0.13, -25.9, PAL, "matte");
+        const kind = rnd();
+        if (kind < 0.62) { for (let k = 0; k < 3; k++) d.box(0.78, 0.55, 0.85, px - 0.4 + (k % 2) * 0.82, y + 0.46 + Math.floor(k / 2) * 0.56, -25.9, CAR[(i + lv + k) % 3], "matte"); }
+        else d.box(1.5, 0.9, 1.6, px, y + 0.64, -25.9, 0x8f9aa5, "metal");
+      }
+    }
+  }
+  // steel bar bundles on cradles and a plate stack, near the incoming material side
+  for (let i = 0; i < 3; i++) { const x = -37 + i * 4.6; d.box(0.3, 0.5, 3.4, x - 1.6, 0.25, -20.2, GRY, "paint"); d.box(0.3, 0.5, 3.4, x + 1.6, 0.25, -20.2, GRY, "paint"); for (let r = 0; r < 3; r++) for (let c = 0; c < 4 - r; c++) d.cyl(0.11, 0.11, 3.6, x - 0.4 * (3 - r) * 0.5 + c * 0.4 - 0.2, 0.62 + r * 0.34, -20.2, 0xa7b0b8, "metal", 0, Math.PI / 2, 10); }
+  for (let i = 0; i < 6; i++) d.box(3.2, 0.1, 1.6, -22, 0.12 + i * 0.13, -20, 0x7f8a94, "metal");
+  d.box(3.6, 0.14, 1.9, -22, 0.07, -20, PAL, "matte");
+  // east machine bays: three enclosed machine tools with window, control pendant, light curtain posts and hazard barrier rails
+  [[34, -4], [34, 6], [34, 16]].forEach(([x, z], i) => {
+    d.box(7.2, 0.05, 6.2, x, 0.03, z, 0x5d666c, "matte"); d.box(7.4, 0.05, 0.14, x, 0.06, z + 3.2, YEL, "matte"); d.box(7.4, 0.05, 0.14, x, 0.06, z - 3.2, YEL, "matte");
+    d.box(5.0, 2.7, 3.4, x + 0.6, 1.35, z, 0xd5dade, "paint"); d.box(5.1, 0.5, 3.5, x + 0.6, 0.25, z, GRY, "paint"); d.box(2.6, 1.3, 0.06, x + 0.6, 1.55, z + 1.74, 0x1d2a35, "metal"); d.box(2.7, 0.08, 0.1, x + 0.6, 2.22, z + 1.76, 0x9aa5b1, "metal");
+    d.box(0.9, 2.1, 1.3, x - 2.5, 1.05, z - 0.4, 0xc7cdd2, "paint"); d.box(0.6, 0.45, 0.06, x - 2.5, 1.55, z + 0.28, 0x0b1a12, "matte"); d.box(0.9, 0.3, 0.9, x + 0.6, 2.85, z, i === 1 ? YEL : GRN, "paint");
+    d.box(0.1, 1.7, 0.1, x - 3.3, 0.85, z + 2.6, YEL, "paint"); d.box(0.1, 1.7, 0.1, x + 4.5, 0.85, z + 2.6, YEL, "paint"); d.box(7.8, 0.06, 0.06, x + 0.6, 0.9, z + 2.6, YEL, "paint"); d.box(7.8, 0.06, 0.06, x + 0.6, 0.45, z + 2.6, YEL, "paint");
+    d.box(1.2, 0.8, 1.0, x + 3.8, 0.4, z - 1.2, 0x8f9aa5, "metal"); d.box(0.9, 0.55, 0.8, x + 3.8, 1.07, z - 1.2, 0xb8905a, "matte");
+  });
+  // kitting and packing benches in the south strip, with bins and parts
+  for (let i = 0; i < 3; i++) { const x = -8 + i * 8.2, z = 22.5; d.box(6.0, 0.1, 1.5, x, 0.95, z, 0xc5ccd2, "metal"); [-2.8, 2.8].forEach((dx) => [-0.6, 0.6].forEach((dz) => d.box(0.1, 0.95, 0.1, x + dx, 0.47, z + dz, GRY, "paint"))); d.box(6.0, 0.1, 0.9, x, 1.7, z - 0.8, ORG, "paint");
+    for (let k = 0; k < 5; k++) d.box(0.7, 0.34, 0.5, x - 2.3 + k * 1.15, 1.17, z + 0.1, [BLUE, RED, YEL, GRN, ORG][(i + k) % 5], "paint"); d.box(0.9, 0.5, 0.7, x + 1.2, 1.25, z - 0.2, 0xb8905a, "matte"); }
+  // parked pallet jack and a tool cart
+  d.box(0.6, 0.12, 1.5, 12, 0.2, 18.6, YEL, "paint"); d.box(0.1, 1.1, 0.1, 12, 0.7, 17.9, GRY, "paint"); d.box(0.9, 0.9, 0.7, 20.2, 0.5, 18.5, RED, "paint");
+  d.build(root, false);
+  // banner on the north wall
+  const bn = tex(1024, 192, (g, w, h) => { g.fillStyle = "#1c3f66"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8b83a"; g.fillRect(0, h - 14, w, 14); g.fillStyle = "#f4f1ea"; g.font = "bold 74px 'IBM Plex Sans',Arial"; g.fillText("PREVENT THE ERROR.", 40, 92); g.font = "600 44px 'IBM Plex Sans',Arial"; g.fillStyle = "#e8d9a8"; g.fillText("Protect the quality.   Zero defects start at the source.", 40, 152); });
+  const bm = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 2.53), new THREE.MeshStandardMaterial({ map: bn, roughness: 0.7 })); bm.position.set(-8, 5.5, -27.95); root.add(bm);
+}
+
 /* The complete factory in one group: hall, stations, belt, people, install pads. Returns handles for the replay. */
 export function buildFactory(opts) {
   const root = new THREE.Group(); const F = { root, st: {}, pads: [], props: [], lamps: {}, hits: [] };
@@ -166,7 +207,7 @@ export function buildFactory(opts) {
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
   const wl = new Mb(); const wallC = 0xc7ccd1;
-  wl.box(100, 7, 0.4, 0, 3.5, -28.4, wallC, "matte"); wl.box(15.2, 7, 0.4, -42.6, 3.5, 28.4, wallC, "matte"); wl.box(67.2, 7, 0.4, 16.6, 3.5, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 7, 56, x, 3.5, 0, wallC, "matte"));
+  wl.box(100, 7, 0.4, 0, 3.5, -28.4, wallC, "matte"); wl.box(15.2, 2.2, 0.4, -42.6, 1.1, 28.4, wallC, "matte"); wl.box(67.2, 2.2, 0.4, 16.6, 1.1, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 7, 56, x, 3.5, 0, wallC, "matte"));
   wl.box(100, 1.3, 0.5, 0, 0.65, -28.35, 0x2d5a8a, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.5, 1.3, 56, x, 0.65, 0, 0x2d5a8a, "matte"));
   for (let x = -46; x <= 46; x += 8) wl.box(5.2, 1.5, 0.12, x, 5.0, -28.15, 0xbfe3f5, "paint");
   for (let x = -45; x <= 45; x += 15) { wl.box(0.7, 7, 0.7, x, 3.5, -27.8, 0xb9c0c6, "matte"); }
@@ -199,9 +240,7 @@ export function buildFactory(opts) {
     F.st[n] = { n, group: sg, lamps, ring, plus, props: [], tools: [], flash: 0, flashCol: null };
   }
   // safety fence along the machine and a line of pallet staging between packaging and shipping
-  const dec = new Mb(); for (let i = 0; i < 3; i++) dec.box(1.2, 0.14, 1.0, -9 - i * 1.6, 0.07, 14.8, 0xb08a55, "matte");
-  for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) dec.box(0.52, 0.42, 0.9, -9.3 - i * 1.6 + (k % 2) * 0.55, 0.35 + Math.floor(k / 2) * 0.43, 14.8, 0xb8905a, "matte");
-  dec.build(root);
+  decorate(root);
   return F;
 }
 

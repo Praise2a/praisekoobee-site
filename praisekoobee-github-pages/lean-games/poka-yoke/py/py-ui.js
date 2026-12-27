@@ -361,7 +361,7 @@
   }
 
   /* ---------- events ---------- */
-  function go(i) { U.mi = i; U.tab = "mission"; const m = M(), s = S(); U.mode = "before"; V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.final ? "all" : "s" + m.st[0]); }
+  function go(i) { U.mi = i; U.tab = "mission"; { const fs = $("py-focus"), ps = $("py-sel"); if (fs) fs.value = ""; if (ps) ps.innerHTML = ""; } const m = M(), s = S(); U.mode = "before"; V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.final ? "all" : "s" + m.st[0]); }
   document.addEventListener("click", (e) => {
     const c = e.target.closest("[data-close]"); if (c) { const d = c.closest("dialog"); if (d) d.close(); return; }
     const vm = e.target.closest("[data-vm]"); if (vm && !vm.disabled) { showReplay(vm.dataset.vm); if (vm.dataset.vm !== "before") playFresh(U.speedPref || 3); return; }

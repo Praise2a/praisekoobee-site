@@ -41,12 +41,13 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   const clampT = { min: new THREE.Vector3(-70, 0, -40), max: new THREE.Vector3(70, 10, 60) };
 
   /* ---------- presets ---------- */
-  const PRESETS = { all: { p: [-6, 30, 38], t: [-6, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-62, 24, 62], t: [-26, 0, 20] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
-  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 5 : -5), 8.2, s[1] + (top ? 14 : -13)], t: [s[0], 1.9, s[1] - (top ? 1.2 : -1.2)] }; }
+  const PRESETS = { all: { p: [-6, 30, 38], t: [-6, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-14, 9, -2], t: [-26, 1.4, 12] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
+  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 1.5 : -1.5), 8.2, s[1] + (top ? 14 : -13)], t: [s[0] + (top ? 0.8 : -0.8), 1.9, s[1] - (top ? 1.2 : -1.2)] }; }
   let tween = null, view = "all";
   function go(name, instant) {
     const q = PRESETS[name]; if (!q) return; view = name; const dz = split && false ? 0 : 0;
     const p1 = new THREE.Vector3(q.p[0], q.p[1], q.p[2] + dz), t1 = new THREE.Vector3(q.t[0], q.t[1], q.t[2] + dz);
+    if (name === "all" || name === "line") { const W0 = stage.clientWidth || 1200, sr0 = stage.getBoundingClientRect(); let L0 = 0, R0 = 0; if (W0 >= 900) document.querySelectorAll(".lf-panel").forEach((pn) => { const cs = getComputedStyle(pn); if (cs.display === "none") return; const r = pn.getBoundingClientRect(); if (r.width < 10) return; if (r.left + r.width / 2 < sr0.left + W0 / 2) L0 = Math.max(L0, r.right - sr0.left); else R0 = Math.max(R0, sr0.right - r.left); }); const frac = Math.max(0.2, (W0 - L0 - R0 - 24) / W0), f = Math.min(2, Math.max(1, 0.45 / frac)); p1.sub(t1).multiplyScalar(f).add(t1); }
     if (instant || reduced) { camA.position.copy(p1); controls.target.copy(t1); tween = null; } else tween = { t: 0, p0: camA.position.clone(), p1, t0: controls.target.clone(), t1 };
   }
   camA.position.set(...PRESETS.all.p); controls.target.set(...PRESETS.all.t);
@@ -62,8 +63,11 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     I.dock = I.dockFleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: I.dockFleet.palletGeo("carton"), palletMat: I.dockFleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
     const yq = I.dockFleet.addAsphalt(-80, -16.5, -36, 36); yq.position.y = -1.18; I.dockFleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
     I.floor = createFleet(THREE, { scene: I.root, mergeGeometries, yardY: 0, reduced });
-    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 1.5, z: p[1] + (top ? 3.9 : -3.9), rot: top ? -Math.PI / 2 : Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
+    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + (n === 5 ? -3.0 : 1.5), z: p[1] + (top ? 3.9 : -3.9), rot: top ? -Math.PI / 2 : Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
     I.floor.addWalker({ pts: [[-44, 0.6], [-20, 0.2], [4, 0.8], [30, 0.4]], speed: 1.1, vest: 0xf08c28, shirt: 0xf3f3f0, hat: 0xffffff, phase: 0.2 });
+    I.floor.addWalker({ pts: [[-6, 20], [10, 20.5], [26, 19.5]], speed: 0.8, vest: 0x2fb870, shirt: 0xe9ecef, hat: 0xffffff, phase: 1.1 });
+    I.floor.addWalker({ pts: [[-30, -17], [-10, -17.5], [18, -16.8]], speed: 0.9, vest: 0x3a7bd5, shirt: 0xe9ecef, hat: 0xe5b83a, phase: 2.4 });
+    I.floor.addWorker({ x: 29.5, z: 6, rot: Math.PI / 2, scale: 1.45, vest: 0xe5b83a, shirt: 0xe9ecef, hat: 0xf2f2f2, phase: 0.7 });
     I.haul = I.floor.addHauler({ home: [-40, -12], heading: 0, color: 0xe5a62a, vest: 0xf08c28, palletGeo: I.floor.palletGeo("parts"), palletMat: I.floor.matte });
     I.nextHaul = 4;
     I.hand = {}; for (let n = 1; n <= 7; n++) { const hm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.26), new THREE.MeshStandardMaterial({ color: n === 3 ? 0x4aa3df : 0xc9d1d8, roughness: 0.35, metalness: 0.7 })); hm.castShadow = true; hm.visible = false; I.root.add(hm); I.hand[n] = hm; }
