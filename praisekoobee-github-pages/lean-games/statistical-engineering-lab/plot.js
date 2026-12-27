@@ -11,7 +11,7 @@ export function plot(model,title,yName,xName,color){
   const {lower,upper,estimate,target,confidence}=model.comparison
   const lo=Math.min(lower,target),hi=Math.max(upper,target),span=hi-lo||1
   const pos=x=>110+580*(x-lo)/span
-  svg+=label(400,58,confidence+'% confidence interval · '+(k===12?'Population mean':'Mean difference (first − second)'))
+  svg+=label(400,58,confidence+'% confidence interval · '+([6,12].includes(k)?'Population mean':'Mean difference (first − second)'))
   svg+=line(70,260,730,260)
   for(let i=0;i<=4;i++){
    const x=lo+span*i/4

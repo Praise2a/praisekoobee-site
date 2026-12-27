@@ -8,7 +8,7 @@ import {report} from './report.js?v=design12'
 import {foundation} from './notation.js?v=design12'
 import {studies} from './studies.js?v=design12'
 import {analyze,lessons,fmt} from './methods.js?v=design12'
-import {esc,plot} from './plot.js?v=design12'
+import {esc,plot} from './plot.js?v=ci13'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -256,6 +256,7 @@ function method(unlocked=false){
  else{invalidate('');$('waiting').textContent='Review the worksheet, choose your settings and run the analysis.'}
 }
 function draw(){
+ $('saveInterval').hidden=true
  if(!model)return
  const y=columns[$('response').value],x=columns[$('factor').value]
  if(k>=18){$('plot').innerHTML=planPlot(model,$('custom').value,$('color').value);return}
@@ -267,12 +268,19 @@ function draw(){
  const useCI=$('alternate').checked&&(tukey||!!model.comparison)
  const variable=k===11?y+' − '+x:y
  const graphTitle=['Interval Plot of '+y+' vs '+x,'Histogram of '+y,'Histogram of '+y,'Boxplot of '+y,'Individual Value Plot of '+y,'Scatterplot of '+y+' vs '+x,'Histogram of '+y,'Fitted Line Plot','Summary Report for '+y,'Probability Plot of '+y,'Individual Value Plot of '+y,'Histogram of Differences','Histogram of '+y][k]
- const graph={...model,showInterval:useCI}
+ const graph={...model,showInterval:useCI&&tukey}
  if(k===10){
   graph.groups=model.samples
   graph.data=model.points
  }
- $('plot').innerHTML=plot(graph,$('custom').value||(useCI?(tukey?'Tukey Simultaneous '+model.confidence+'% CIs':'Interval Plot of '+variable):graphTitle),variable,x,$('color').value)
+ const title=useCI&&tukey?'Tukey Simultaneous '+model.confidence+'% CIs':graphTitle
+ const color=$('color').value
+ let charts=plot(graph,$('custom').value||title,variable,x,color)
+ if(useCI&&model.comparison){
+  charts+=plot({...graph,showInterval:true},'Interval Plot of '+variable,variable,x,color)
+  $('saveInterval').hidden=false
+ }
+ $('plot').innerHTML=charts
 }
 function run(){
  invalidate('')
@@ -306,7 +314,8 @@ $('custom').oninput=$('color').oninput=draw
 function download(name,text,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-$('svg').onclick=()=>download('chart.svg',$('plot').innerHTML,'image/svg+xml')
+$('svg').onclick=()=>download('chart.svg',$('plot').firstElementChild.outerHTML,'image/svg+xml')
+$('saveInterval').onclick=()=>download('confidence-interval.svg',$('plot').lastElementChild.outerHTML,'image/svg+xml')
 $('download').onclick=()=>countStudy(k)?download('inspection-counts.csv',Papa.unparse([['Sample','Events','Trials'],...inputs().slice(0,k===13?1:2).map((v,i)=>[i+1,...v])]),'text/csv'):download('worksheet.csv',Papa.unparse([columns,...rows],{escapeFormulae:/^\s*(?:[=+@]|-(?![\d.]))/}),'text/csv')
 $('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?'))load(example,'Pipe mill · Wall thickness')}
 $('importBtn').onclick=()=>$('file').click()
