@@ -160,7 +160,7 @@ def footer_html():
     </div>
     <div class="fbot">
       <span>&copy; 2026 Praise Koobee</span>
-      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
+      <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>
 </footer>
