@@ -212,7 +212,7 @@
   }
   const cache = new Map();
   function runToEnd(scn, cfg) {
-    const key = JSON.stringify([scn.round, scn.diff, scn.demand, cfg]); if (cache.has(key)) return cache.get(key);
+    const key = JSON.stringify([scn, cfg]); if (cache.has(key)) return cache.get(key);
     const S = create(scn, cfg); while (!S.done) S.step(1); const r = S.result(); r.sim = null; if (cache.size > 400) cache.clear(); cache.set(key, r); return r;
   }
   /* an option is "necessary" when taking it out of a winning plan makes the plan lose */

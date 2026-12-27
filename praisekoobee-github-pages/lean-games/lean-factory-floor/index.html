@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Lean Factory Floor."}]}</script>
-<link rel="stylesheet" href="/lean-games/lean-games.css"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa1"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
 <body data-route="lg-1">
 <style>
@@ -556,6 +556,29 @@ footer{padding:72px 0 40px}
 .band-head .kf-sub em{font-style:italic}
 </style>
 <style>
+/* Factory-floor scoped accessibility and WebGL fallback. */
+#lf-app :focus-visible{outline:3px solid #f6d787;outline-offset:-3px}
+#lf-app [hidden]{display:none!important}
+#lf-motion-note{font-size:.8rem;color:#e8e2d6;margin:8px 0}
+#lf-app.lf-no3d [data-cam],#lf-app.lf-no3d [data-view-action],#lf-app.lf-no3d #lf-motion,#lf-app.lf-no3d .lf-hint{display:none}
+#lf-app.lf-no3d #lf-nogl{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:calc(100% - 704px);padding:12px;text-align:center}
+@media(max-width:900px){#lf-app.lf-no3d #lf-nogl{width:90%;top:22%}}
+#lf-app .lf-chip[aria-pressed=true]{background:#c9a961;color:#17130d;border-color:#f6d787}
+#lf-app .lf-quick{font-size:.76rem;color:#d6cfc3;line-height:1.45;border-left:2px solid #c9a961;padding:5px 0 5px 9px;margin:10px 0}
+#lf-app .lf-mobile-run{display:none}
+#lf-app .lf-flow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
+#lf-app .lf-flow button{padding:6px 8px;color:#f2eee6;border:1px solid #71665a;background:#242729;font-family:inherit;font-size:.75rem;font-weight:600;line-height:1.3;cursor:pointer}
+#lf-app .lf-flow button[data-state=working]{border-color:#60bb86} #lf-app .lf-flow button[data-state=blocked]{border-color:#e6b950} #lf-app .lf-flow button[data-state=andon]{border-color:#ef7866}
+#lf-app.lf-no3d .lf-flow{display:none}
+@media(max-width:900px){
+ #lf-app .lf-mobile-run{display:flex;align-items:center;justify-content:space-between;gap:8px;position:absolute;bottom:8px;left:8px;right:8px;z-index:1;padding:8px;background:#15191cdd;color:#f2eee6;border:1px solid #c9a96180;font-size:.8rem}
+ #lf-app .lf-mobile-run button{min-height:40px;padding:9px 13px}
+ #lf-app .lf-panel.open{bottom:60px;max-height:58%}
+ #lf-app .lf-chip,#lf-app .lf-mbtn{min-height:38px}
+ #lf-app [data-view-action]{min-width:40px}
+}
+@media(max-width:350px){#lf-app .lf-mobile-run{flex-wrap:wrap;justify-content:flex-start}#lf-app .lf-panel.open{bottom:96px}}
+@media(prefers-reduced-motion:reduce){#lf-app .lf-float{animation:none}}
 /* Consulting frameworks library */
 .cfp .page-head em{font-style:italic;color:var(--accent)}
 .cf-q{margin-top:14px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
@@ -670,32 +693,32 @@ footer{padding:72px 0 40px}
       <div id="lf-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The simulation numbers and tables still work.</div>
     </div>
     <div class="lf-topbar" role="toolbar" aria-label="Camera views">
-      <button class="lf-mbtn" id="lf-open-left" type="button" aria-expanded="false">Controls</button>
-      <button class="lf-chip" data-cam="plant" type="button">Whole plant</button><button class="lf-chip" data-cam="fab" type="button">Weld</button><button class="lf-chip" data-cam="paint" type="button">Paint</button><button class="lf-chip" data-cam="assembly" type="button">Assembly</button><button class="lf-chip" data-cam="fg" type="button">Finished goods</button><button class="lf-chip" data-cam="dock" type="button">Dock</button><button class="lf-chip" data-cam="yard" type="button">Yard</button><button class="lf-chip lf-chip-s" id="lf-motion" type="button" aria-pressed="true" title="Turn the trucks and forklifts on or off">Vehicles: on</button><button class="lf-chip lf-chip-s" id="lf-hide" type="button" aria-pressed="false">Hide panels</button>
-      <button class="lf-mbtn" id="lf-open-right" type="button" aria-expanded="false">Numbers</button>
+      <button class="lf-mbtn" id="lf-open-left" type="button" aria-expanded="false" aria-controls="lf-left">Controls</button>
+      <button class="lf-chip" data-cam="plant" type="button">Whole plant</button><button class="lf-chip" data-cam="fab" type="button">Weld</button><button class="lf-chip" data-cam="paint" type="button">Paint</button><button class="lf-chip" data-cam="assembly" type="button">Assembly</button><button class="lf-chip" data-cam="fg" type="button">Finished goods</button><button class="lf-chip" data-cam="dock" type="button">Dock</button><button class="lf-chip" data-cam="yard" type="button">Yard</button><button class="lf-chip" data-view-action="left" type="button" aria-label="Turn camera left">↶</button><button class="lf-chip" data-view-action="right" type="button" aria-label="Turn camera right">↷</button><button class="lf-chip" data-view-action="in" type="button" aria-label="Zoom in">+</button><button class="lf-chip" data-view-action="out" type="button" aria-label="Zoom out">−</button><button class="lf-chip lf-chip-s" id="lf-motion" type="button" aria-pressed="true" title="Turn the trucks and forklifts on or off">Vehicles: on</button><button class="lf-chip lf-chip-s" id="lf-hide" type="button" aria-pressed="false">Hide panels</button>
+      <button class="lf-mbtn" id="lf-open-right" type="button" aria-expanded="false" aria-controls="lf-right">Numbers</button>
     </div>
     <aside class="lf-panel lf-left" id="lf-left" aria-label="Controls">
       <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>Lean Factory Floor</h1><p class="lf-sub">Pump sets, one shift. Illustrative model.</p></header>
-      <div class="lf-clock"><span>Shift time</span><b id="lf-clock">0:00 of 7:15</b><div class="lf-progbar" aria-hidden="true"><i id="lf-prog"></i></div></div>
+      <p class="lf-quick" id="lf-quick">1. Run the baseline shift. 2. Pause or finish it. 3. Turn on one improvement and compare the numbers below.</p><div class="lf-clock"><span>Shift time</span><b id="lf-clock">0:00 of 7:15</b><div class="lf-progbar" aria-hidden="true"><i id="lf-prog"></i></div></div>
       <div class="lf-grp"><button class="lf-btn pri" id="lf-run" type="button">Run</button><button class="lf-btn" id="lf-reset" type="button">Restart</button><button class="lf-btn" id="lf-skip" type="button">Finish shift</button></div>
       <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="true">120&times;</button><button class="lf-btn" data-speed="480" type="button" aria-pressed="false">480&times;</button></div>
-      <p id="lf-motion" hidden>Your device asks for reduced motion, so the shift starts paused. Press Run to start it.</p>
+      <p id="lf-motion-note" hidden>Your device asks for reduced motion, so the shift starts paused. Press Run to start it.</p>
       <div id="lf-done" hidden><p id="lf-donetxt"></p></div>
       <h2 class="lf-ph">Four changes</h2>
       <div id="lf-switches"></div>
-      <p class="lf-fine">Changing a switch restarts the shift with the same random numbers, so any difference comes from the switch.</p>
+      <p class="lf-fine">Changing a switch starts a fresh shift with the same random seed for a reproducible comparison. A paused shift stays paused. The switch can change the sequence of events. The shift clock pauses while this tab is hidden.</p>
     </aside>
     <aside class="lf-panel lf-right" id="lf-right" aria-label="Numbers and terms">
       <div class="lf-tabs" role="tablist"><button class="lf-tab on" id="lf-tab-n" role="tab" aria-selected="true" aria-controls="lf-pn" type="button">Numbers</button><button class="lf-tab" id="lf-tab-t" role="tab" aria-selected="false" aria-controls="lf-pt" type="button">Terms</button></div>
       <div id="lf-pn" role="tabpanel" aria-labelledby="lf-tab-n">
         <div id="lf-tiles"></div>
-        <h2 class="lf-ph">Where each station spends its time</h2><div id="lf-util"></div>
+        <div class="lf-flow" id="lf-flow" aria-label="See station in 3D"></div><h2 class="lf-ph">Where each station spends its time</h2><div id="lf-util"></div>
         <p class="lf-legend"><i style="background:#c9a961"></i>Busy<i style="background:#c0564a"></i>Blocked<i style="background:#6e7a84"></i>Starved</p>
         <h2 class="lf-ph">What happened</h2><ol id="lf-log" reversed></ol>
       </div>
       <div id="lf-pt" role="tabpanel" aria-labelledby="lf-tab-t" hidden></div>
     </aside>
-    <p class="lf-hint">Drag to turn &middot; scroll to zoom &middot; arrow keys move &middot; H hides the panels</p>
+    <div class="lf-mobile-run"><span id="lf-mobile-clock">0:00 / 7:15</span><button id="lf-mobile-run" class="lf-btn pri" type="button">Run</button><button class="lf-btn" id="lf-mobile-finish" type="button">Finish shift</button></div><p class="lf-hint">Drag to turn &middot; scroll to zoom &middot; focus the view and use arrow keys to move &middot; H hides the panels</p>
     <p class="sr-only" id="lf-sr" aria-live="polite"></p>
   </section>
   <div class="wrap">
@@ -716,9 +739,9 @@ footer{padding:72px 0 40px}
       <ul class="lf-p">
         <li><strong>The constraint sets the pace.</strong> With everything off, the pump-fitting station (station 4) is busy 99% of the time and the others wait on it. Faster work anywhere else does nothing for the order count.</li>
         <li><strong>Balancing gets the output, pull controls the inventory.</strong> Balancing alone lifts on-time orders from 75% to 94%. Balance plus parts at the point of use, without pull, makes 515 units for 450 orders and leaves 69 finished units in stock. With all four on, the stock at the end of the shift is 4.</li>
-        <li><strong>Pull is mostly about lead time and work in process.</strong> On its own it takes work in process from about 41 units to about 10 and lead time from 53 minutes to 12, while on-time orders move from 75% to 76%. It makes the problems visible; it does not remove them.</li>
-        <li><strong>Stop-and-fix costs output until the line has room for it.</strong> On its own it lowers orders filled slightly (327 against 337), because each stop takes time. First-pass yield goes from 88% to 99.6%. Combined with the other three, the line fills every order and rework drops from about 15 hours to under one.</li>
-        <li><strong>Little's law holds.</strong> Work in process divided by output rate gives lead time. You can check it against the numbers under the table above.</li>
+        <li><strong>Pull is mostly about lead time and work in process.</strong> On its own it takes work in process from about 41 units to about 10 and substantially reduces lead time, while on-time orders move from 75% to 76%. It makes the problems visible; it does not remove them.</li>
+        <li><strong>Stop-and-fix costs output until the line has room for it.</strong> On its own it lowers orders filled slightly (327 against 337), because each stop takes time. First-pass yield goes from 88% to 99.6%. Combined with the other three, the line fills every order and rework drops from about 10 hours to under one.</li>
+        <li><strong>Little's law connects flow, inventory and lead time.</strong> Time-average WIP divided by output rate estimates lead time in steady flow. Compare it with the measured completed-unit mean above; the finite shift has unfinished work.</li>
       </ul>
       <p class="lf-p">These figures come from the model's averages of ten shifts at the time of writing. The table above is always the live result.</p>
 
@@ -736,9 +759,9 @@ footer{padding:72px 0 40px}
         <div><dt>Cycle time</dt><dd>How long one station takes to finish one unit, including walking and stops.</dd></div>
         <div><dt>Constraint (bottleneck)</dt><dd>The station that limits what the whole line can make.</dd></div>
         <div><dt>Line balancing</dt><dd>Spreading the work content across stations so none is far above takt and none sits idle.</dd></div>
-        <div><dt>Work in process (WIP)</dt><dd>Units started but not finished: on benches, in buffers, waiting.</dd></div>
+        <div><dt>Work in process (WIP)</dt><dd>Units on the production line: on benches or waiting in buffers. The separate rework loop is tracked separately.</dd></div>
         <div><dt>Lead time</dt><dd>Time from a unit entering the line to leaving it.</dd></div>
-        <div><dt>Pull and kanban</dt><dd>A station starts work only when the next one signals it has room. The cards cap how much can pile up.</dd></div>
+        <div><dt>Pull and kanban</dt><dd>The cards cap the waiting buffers. A completed unit waits at its station if the next buffer is full. The first station also needs room in its output buffer before starting.</dd></div>
         <div><dt>Blocked and starved</dt><dd>Blocked: finished but nowhere to put the unit. Starved: ready but nothing to work on.</dd></div>
         <div><dt>5S and point of use</dt><dd>A place for everything, kept in order, with parts at the bench so nobody walks for them.</dd></div>
         <div><dt>Jidoka and andon</dt><dd>The station detects its own defect and stops. The andon light tells the team where.</dd></div>
@@ -861,9 +884,9 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="lf/lf-engine.js"></script>
-<script type="module" src="lf/lf-view.js"></script>
-<script type="module" src="lf/lf-ui.js"></script>
+<script src="lf/lf-engine.js?v=leanqa1"></script>
+<script type="module" src="lf/lf-view.js?v=leanqa1"></script>
+<script type="module" src="lf/lf-ui.js?v=leanqa1"></script>
 <script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>

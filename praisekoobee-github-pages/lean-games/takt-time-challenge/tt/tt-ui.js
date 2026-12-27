@@ -1,6 +1,6 @@
 /* Takt Time Challenge: screen. Panels, dashboard, charts, scoring, run controls, comparison.
    Every number shown comes from the engine (window.TT). Nothing here decides a result. */
-import { createView } from "./tt-view.js";
+import { createView } from "./tt-view.js?v=leanqa1";
 const TT = window.TT, RR = window.TTRounds, ROUNDS = RR.ROUNDS, { num, f1, pct, stName, bnNames, bnText } = RR;
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
@@ -41,7 +41,7 @@ function setRound(n) {
 function refreshA() { G.A = TT.analyze(G.scn, G.cfg); }
 function info(cfg, scn) { const sc = scn || G.scn, A = TT.analyze(sc, cfg); return { par: A.machines[2] === 2, ct: A.ct, takt: G.takt || G.round > 1 ? A.takt : null, demand: sc.demand, net: A.net }; }
 function applyScenario7(i) {
-  G.sel7 = i; const s = TT.scenario(7, G.diff), c = TT.defaultConfig(s); RR.T7[i].mod(s, c); G.scn = s; G.cfg = c; c.ops = TT.machines(TT.allOpts(s, c)).slice(); G.cfgs[G.diff + 7] = c; refreshA(); resetRun();
+  G.sel7 = i; const s = TT.scenario(7, G.diff), c = TT.defaultConfig(s); RR.T7[i].mod(s, c); G.scn = s; G.cfg = c; c.ops = TT.machines(TT.allOpts(s, c)).slice(); G.cfgs[G.diff + 7] = c; G.baseRes = TT.runToEnd(s, TT.defaultConfig(s)); G.last = null; refreshA(); resetRun();
 }
 /* ---------- helpers for round text ---------- */
 G.tableCt = function () { const A = G.A, bn = bnNames(A); return "<table class='tt-tab'><thead><tr><th>Station</th><th>Cycle time (min per unit)</th><th>Against takt (" + mm(A.takt) + ")</th></tr></thead><tbody>" + A.ct.map((v, s) => "<tr class='" + (bn.indexOf(s) >= 0 ? "bn" : "") + "'><td>" + (s + 1) + ". " + TT.ST[s].name + "</td><td>" + mm(v) + (A.machines[s] > 1 ? " per press, " + A.machines[s] + " presses" : "") + "</td><td>" + (v / A.machines[s] > A.takt + 1e-9 ? "Too slow" : "Fast enough") + (bn.indexOf(s) >= 0 ? " (slowest)" : "") + "</td></tr>").join("") + "</tbody></table>"; };
@@ -69,7 +69,7 @@ function renderLeft() {
   const next = (label, fn, dis) => { const b = document.createElement("button"); b.type = "button"; b.className = "lf-btn pri"; b.textContent = label; b.disabled = !!dis; b.addEventListener("click", fn); nav.appendChild(b); return b; };
   const back = () => { if (G.step > 0) { const b = document.createElement("button"); b.type = "button"; b.className = "lf-btn"; b.textContent = "Back"; b.addEventListener("click", () => { G.step--; renderLeft(); }); nav.appendChild(b); } };
   const ss = G.stepState[G.step] = G.stepState[G.step] || {};
-  if (st.t === "info") { h += "<div class='tt-p'>" + st.html(G) + "</div>"; body.innerHTML = h; back(); next(G.step === R.steps.length - 1 ? "Finish round" : "Continue", advance); }
+  if (st.t === "info") { h += (G.round === 1 && G.step === 0 ? "<div class='tt-quick'><b>Start here</b><ol><li>Read the mission and calculate takt time.</li><li>Use Continue to work through the rounds.</li><li>Run the shift when asked; compare your plan with the baseline.</li></ol><small>Drag to orbit, scroll or pinch to zoom. Choose a station in the camera menu to inspect it.</small></div>" : "") + "<div class='tt-p'>" + st.html(G) + "</div>"; body.innerHTML = h; back(); next(G.step === R.steps.length - 1 ? "Finish round" : "Continue", advance); }
   else if (st.t === "calc") { h += renderCalc(st, ss); body.innerHTML = h; back(); bindCalc(st, ss); }
   else if (st.t === "choice") { h += renderChoice(st, ss, "c"); body.innerHTML = h; back(); bindChoice(st, ss, "c"); }
   else if (st.t === "run") { h += "<div class='tt-p'>" + st.html(G) + "</div><p class='tt-ok2' id='tt-runmsg'>" + (G.baseRes && G.last ? "The shift is finished. Continue to the questions." : "Press Start below the factory view.") + "</p>"; body.innerHTML = h; back(); next("Continue", advance, !G.last); }
@@ -93,8 +93,8 @@ function renderCalc(st, ss) {
 function bindCalc(st, ss) {
   $$("[data-hint]", body).forEach((b) => b.addEventListener("click", () => { b.hidden = true; b.nextElementSibling.hidden = false; }));
   const inp = $("#tt-in"), go = () => {
-    const raw = inp.value.replace(",", ".").replace(/[^0-9.\-]/g, ""); let v = parseFloat(raw);
-    if (isNaN(v) || raw === "") { $("#tt-msg").innerHTML = "<div class='tt-fb bad' role='alert'>Enter a number first, for example 2.5.</div>"; return; }
+    const raw = inp.value.trim().replace(",", "."); let v = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw) ? Number(raw) : NaN;
+    if (!Number.isFinite(v)) { $("#tt-msg").innerHTML = "<div class='tt-fb bad' role='alert'>Enter a number first, for example 2.5.</div>"; return; }
     const un = $("#tt-un"); if (un && un.value === "s") v = v / 60;
     const ans = st.ans(G), tol = st.abs ? st.tol : Math.max(0.005, ans * st.tol), ok = Math.abs(v - ans) <= tol + 1e-9;
     ss.val = inp.value; ss.tries = (ss.tries || 0) + 1;
@@ -180,7 +180,7 @@ function renderPlan(st, ss, head) {
   body.innerHTML = h;
   const bk = document.createElement("button"); bk.type = "button"; bk.className = "lf-btn"; bk.textContent = "Back"; if (G.step > 0) { bk.addEventListener("click", () => { G.step--; renderLeft(); }); nav.appendChild(bk); }
   const rb = document.createElement("button"); rb.type = "button"; rb.className = "lf-btn pri"; rb.textContent = "Run this plan"; rb.disabled = vio.length > 0 || run.state === "running"; rb.id = "tt-runplan"; rb.addEventListener("click", () => startRun()); nav.appendChild(rb);
-  const rs = document.createElement("button"); rs.type = "button"; rs.className = "lf-btn"; rs.textContent = "Reset plan"; rs.addEventListener("click", () => { G.cfg = TT.defaultConfig(G.scn); G.cfgs[G.diff + G.round] = G.cfg; if (st.sel7) applyScenario7(G.sel7); refreshA(); resetRun(); renderLeft(); renderTiles(); }); nav.appendChild(rs);
+  const rs = document.createElement("button"); rs.type = "button"; rs.className = "lf-btn"; rs.textContent = "Reset plan"; rs.addEventListener("click", () => { G.cfg = TT.defaultConfig(G.scn); G.cfgs[G.diff + G.round] = G.cfg; if (st.sel7) applyScenario7(G.sel7); planChanged(); }); nav.appendChild(rs);
   if (ss.res) { const c = document.createElement("button"); c.type = "button"; c.className = "lf-btn pri"; c.textContent = "Continue"; c.addEventListener("click", () => { commitPlan(st, ss); advance(); }); nav.appendChild(c); }
   // controls
   $$("[data-opt]", body).forEach((i) => i.addEventListener("change", () => { const k = i.dataset.opt, s = new Set(G.cfg.opts); if (i.checked) s.add(k); else s.delete(k); G.cfg.opts = Array.from(s); const m2 = TT.machines(TT.allOpts(G.scn, G.cfg)); G.cfg.ops = G.cfg.ops.map((v, j) => Math.max(v, 1)); if (m2[2] === 2 && G.cfg.ops[2] < 2 && (G.cfg.opts.indexOf("D") >= 0)) G.cfg.ops[2] = 2; if (m2[2] === 1 && G.cfg.ops[2] === 2 && k === "D") G.cfg.ops[2] = 1; planChanged(); }));
@@ -191,7 +191,7 @@ function renderPlan(st, ss, head) {
   $("#tt-as") && $("#tt-as").addEventListener("input", (e) => { G.cfg.assume = +e.target.value; e.target.nextElementSibling.textContent = e.target.value + "%"; refreshA(); renderTiles(); });
   $$("[name=tt-s7]", body).forEach((i) => i.addEventListener("change", () => { applyScenario7(+i.value); ss.res = null; renderLeft(); renderDemand(); renderTiles(); renderCharts(); updatePace(); }));
 }
-function planChanged() { refreshA(); resetRun(); renderDemand(); const ss = G.stepState[G.step]; if (ss) ss.res = null; renderLeft(); renderTiles(); renderCharts(); view && view.setInfo(0, info(G.cfg)); updatePace(); }
+function planChanged() { refreshA(); resetRun(); renderDemand(); const ss = G.stepState[G.step]; if (ss) ss.res = null; G.last = null; renderLeft(); renderTiles(); renderCharts(); view && view.setInfo(0, info(G.cfg)); updatePace(); }
 function planSummary(st, ss) {
   const r = ss.res, S = G.scn; let h = "<div class='tt-fb " + (r.met || G.round === 4 ? "ok" : "bad") + "' role='status'><b>Result of the run</b><br>Delivered <b>" + r.delivered + "</b> of " + S.demand + " good units" + (r.good > r.delivered ? " (" + r.good + " finished, " + (r.good - r.delivered) + " above what was needed)" : "") + ". " + (S.minOnTime ? "On-time delivery " + pct(r.onTimePct) + " (needs " + pct(S.minOnTime) + "). " : "On-time completion " + pct(r.onTimePct) + ". ") + (r.met ? "<b>The order was delivered.</b>" : (G.round === 4 ? "" : "<b>The order was not delivered.</b> Shortfall " + r.shortfall + " units.")) + "</div>";
   if (G.round === 4) { const base = G.baseRes.good; h += "<div class='tt-sect'><b>Each option tested on its own</b><table class='tt-tab'><thead><tr><th>Option</th><th>Good units</th><th>Change</th></tr></thead><tbody>" + S.offered.map((k) => { const c = Object.assign(TT.defaultConfig(S), { opts: [k] }); c.ops = TT.machines(TT.allOpts(S, c)).slice(); const x = TT.runToEnd(S, c).good; return "<tr class='" + (x > base ? "ok" : "") + "'><td>" + k + ". " + esc(TT.OPT[k].name) + "</td><td>" + x + "</td><td>" + (x - base >= 0 ? "+" : "") + (x - base) + (x > base ? " (raises throughput)" : " (no change)") + "</td></tr>"; }).join("") + "</tbody></table><p class='tt-small'>Baseline " + base + " units. Options that change a station other than the bottleneck leave output where it was.</p></div>"; }
@@ -329,7 +329,7 @@ function startRun() {
 }
 function setState(s) { run.state = s; transportState(); }
 function toggleRun() { if (run.state === "idle" || run.state === "done") startRun(); else if (run.state === "running") setState("paused"); else if (run.state === "paused") setState("running"); }
-function skipToEnd() { if (run.state === "idle" || run.state === "done") { if (run.state === "done") startRun(); else startRun(); } let n = 0; while (!run.sim.done && n++ < 200000) { run.sim.step(1); if (run.simB && !run.simB.done) run.simB.step(1); } while (run.simB && !run.simB.done) run.simB.step(1); onFinish(); }
+function skipToEnd() { if (run.state === "idle" || run.state === "done") { startRun(); } if (!run.sim || run.state === "idle") return; let n = 0; while (!run.sim.done && n++ < 200000) { run.sim.step(1); if (run.simB && !run.simB.done) run.simB.step(1); } while (run.simB && !run.simB.done) run.simB.step(1); onFinish(); }
 function onFinish() {
   run.state = "done"; const r = run.sim.result(); const A = G.A, st = curStep(), ss = G.stepState[G.step] || (G.stepState[G.step] = {});
   G.last = { cfg: JSON.parse(JSON.stringify(G.cfg)), res: r, A };
@@ -340,7 +340,7 @@ function onFinish() {
 }
 function transportState() {
   const s = run.state; $("#tt-start").hidden = !(s === "idle" || s === "done"); $("#tt-start").textContent = s === "done" ? "Run again" : "Start"; $("#tt-pause").hidden = s !== "running"; $("#tt-resume").hidden = s !== "paused";
-  $("#tt-rrun").disabled = s === "idle"; $("#tt-skip").disabled = s === "done"; $("#tt-replay").disabled = !(s === "done" || s === "paused" || s === "running"); $("#tt-cmp").disabled = !G.last && !G.baseRes; $("#tt-start").disabled = !!TT.validate(G.scn, G.cfg).length;
+  $("#tt-rrun").disabled = s === "idle"; $("#tt-skip").disabled = s === "done" || !!TT.validate(G.scn, G.cfg).length; $("#tt-replay").disabled = !(s === "done" || s === "paused" || s === "running"); $("#tt-cmp").disabled = !G.last && !G.baseRes; $("#tt-start").disabled = !!TT.validate(G.scn, G.cfg).length;
   $$("[data-speed]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.speed === run.speed)));
   const rp = $("#tt-runplan"); if (rp) rp.disabled = s === "running" || !!TT.validate(G.scn, G.cfg).length;
 }
@@ -412,12 +412,16 @@ function boot() {
   $$("[data-act=hidepanel]").forEach((b) => b.addEventListener("click", () => { b.closest(".lf-panel").classList.remove("open"); b.closest(".lf-panel").classList.add("tt-off"); $("#tt-main").classList.add("nopanels"); window.dispatchEvent(new Event("resize")); }));
   stage.addEventListener("keydown", (e) => { if (e.key === " ") { e.preventDefault(); toggleRun(); } else if (e.key >= "1" && e.key <= "5" && view) view.go("s" + (+e.key - 1)); else if (e.key === "0" && view) view.go("all"); });
   window.addEventListener("resize", () => { renderCharts(); });
-  let last = performance.now(), tAcc = 0;
+  let last = performance.now(), tAcc = 0, visualDt = 0, sceneOnScreen = true;
+  const visualInterval = window.matchMedia("(max-width:900px), (pointer:coarse)").matches ? 1/30 : 1/60;
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { sceneOnScreen = e.isIntersecting; }).observe(stage);
   function loop(now) {
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (run.state === "running" && run.sim) { run.acc += dt * SPS * run.speed; let n = 0; while (run.acc >= 1 && !run.sim.done && n < 800) { run.sim.step(1); if (run.simB && !run.simB.done) run.simB.step(1); run.acc -= 1; n++; } if (run.acc > 5000) run.acc = 0; if (run.sim.done && (!run.simB || run.simB.done)) onFinish(); }
     tAcc += dt; if (tAcc > 0.25) { tAcc = 0; if (run.sim) { renderTiles(); updatePace(); updateClock(); if (run.state === "running" && (Math.floor(run.sim.t / 60) % 5 === 0)) renderCharts(); } }
-    view && view.frame(dt); requestAnimationFrame(loop);
+    visualDt += dt;
+    if (view && !document.hidden && sceneOnScreen && visualDt >= visualInterval - .002) { view.frame(Math.min(.1,visualDt)); visualDt = 0; }
+    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop); window.TTGame = { G, run, view, setRound, startRun, skipToEnd, score, goStep: (n) => { G.step = n; renderLeft(); }, openCompare, enterSplit, openResults };
 }

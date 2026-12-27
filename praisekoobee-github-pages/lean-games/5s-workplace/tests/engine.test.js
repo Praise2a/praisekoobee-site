@@ -74,4 +74,8 @@ for (const lv of [1, 2, 3]) {
 // audit maths
 { const st = E.newGame(1); const ans = {}; FS.AUDIT.forEach((q) => ans[q.id] = { score: 4 }); ans.O3 = { na: true, just: "No heavy items here" }; let a = E.submitAudit(st, ans); ok(a.ok && a.max === 96 && a.sum === 96 && near(a.pct, 100), "NA adjusts the maximum");
   ans.S1 = { score: 2 }; ans.S2 = { score: 3 }; st.s5.audit = null; a = E.submitAudit(st, ans); ok(near(a.pct, 100 * (96 - 3) / 96, 0.06), "percentage " + a.pct); ans.O3 = { na: true, just: "x" }; st.s5.audit = null; a = E.submitAudit(st, ans); ok(!a.ok, "NA needs a reason"); }
+// Rechecking an unchanged rejected decision must not count another mistake.
+{ const st = E.newGame(3); E.decide(st, "wrench13", "redtag"); E.checkSort(st); const count = st.items.wrench13.tries; E.checkSort(st); ok(st.items.wrench13.tries === count && st.log.length === 1, "unchanged pending error counted once"); E.decide(st, "wrench13", "disposal"); E.checkSort(st); ok(st.items.wrench13.tries === count + 1, "changed wrong answer counted"); }
+// Replaying a stage restores its preceding snapshot, not abandoned mistakes.
+{ const { st } = play(2); st.log.push({ stage: 4, item: "later mistake" }); st.hints = 1; const re = E.replay(st, 3); ok(!re.log.some((x) => x.stage >= 3), "replay excludes abandoned future mistakes"); ok(re.hints === st.snaps[2].state.hints, "replay restores previous hint usage"); }
 console.log(fails ? fails + " FAILED" : "all engine checks passed"); process.exit(fails ? 1 : 0);

@@ -84,7 +84,7 @@
   }
   E.checkSort = function (st) {
     const r = { right: 0, wrong: [] };
-    st.order.forEach((id) => { const it = st.items[id]; if (it.final) return; const act = it.pend; if (!act) return; const v = E.verdict(id, act); const d = itemDef(id);
+    st.order.forEach((id) => { const it = st.items[id]; if (it.final) return; const act = it.pend; if (!act) return; if (it.flag === "wrong") { r.wrong.push(id); return; } const v = E.verdict(id, act); const d = itemDef(id);
       if (v === "wrong") { it.tries++; it.flag = "wrong"; r.wrong.push(id); st.log.push({ stage: 1, item: d.name, chosen: FS.ACTIONS[act].name, correct: FS.ACTIONS[d.best].name, why: d.why }); }
       else { it.verdictKind = v; applyDecision(st, it, act); it.pend = null; r.right++; } });
     return r;
@@ -143,7 +143,7 @@
   };
 
   /* ---------- metrics ---------- */
-  const WALK = 1.2; const ACTIVE = { bench: 1, floor: 1, cabinet: 1, shelfMid: 1, cart: 1, bdrawer: 1, sboard: 1, bins: 1, shelfLow: 1, chem: 1 };
+  const WALK = 1.2; const ACTIVE = { clean: 1, bench: 1, floor: 1, cabinet: 1, shelfMid: 1, cart: 1, bdrawer: 1, sboard: 1, bins: 1, shelfLow: 1, chem: 1 };
   E.labeled = (st, locId) => !!(st.locs[locId] && st.locs[locId].label && !st.locs[locId].faded);
   E.metrics = function (st) {
     const ids = st.order.filter((id) => inServiceDef(itemDef(id))); const all = st.order;
@@ -457,7 +457,8 @@
   E.replay = function (st, n) {
     if (n < 1 || n > 5 || !st.snaps[n - 1]) return st;
     const nx = clone(st.snaps[n - 1].state); nx.snaps = st.snaps.slice(0, n); nx.stage = n; nx.status = "play"; nx.complete = nx.complete.map((c, i) => i < n - 1 ? c : false); nx.scores = nx.scores.map((c, i) => i < n - 1 ? c : null);
-    nx.replays = (st.replays || 0) + 1; nx.log = st.log.slice(); nx.hints = 0; return nx;
+    nx.replays = (st.replays || 0) + 1; // Keep only the preceding stages' decisions and hint usage from the snapshot.
+    return nx;
   };
   E.hint = function (st) {
     const lv = FS.LEVELS[st.level]; if (lv.hints === 0 || (typeof lv.hints === "number" && st.hints >= lv.hints)) return null; st.hints++;

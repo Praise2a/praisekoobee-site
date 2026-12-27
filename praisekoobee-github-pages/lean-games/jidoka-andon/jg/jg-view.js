@@ -1,6 +1,6 @@
 /* Jidoka game: the 3D juice bottling plant. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -49,7 +49,9 @@ const ease = (u) => u * u * (3 - 2 * u), clamp01 = (u) => Math.max(0, Math.min(1
 JGV.create = function (canvas, stage, labelRoot) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const compact = stage.clientWidth < 900 || matchMedia("(pointer: coarse)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, compact ? 1.1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); applySky(THREE, scene);
@@ -62,7 +64,7 @@ JGV.create = function (canvas, stage, labelRoot) {
   /* ---------- light ---------- */
   scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
   const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(14, 40, 24); sun.target.position.set(0, 0, 0); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -38; sc.right = 38; sc.top = 24; sc.bottom = -24; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
+  sun.shadow.mapSize.set(compact ? 1024 : 1536, compact ? 1024 : 1536); const sc = sun.shadow.camera; sc.left = -38; sc.right = 38; sc.top = 24; sc.bottom = -24; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 
   /* ---------- hall ---------- */
@@ -80,7 +82,17 @@ JGV.create = function (canvas, stage, labelRoot) {
   // floor markings: yellow walkway edge, green safe route
   const mk = []; box(mk, 70, 0.02, 0.18, 0, 0.012, 4.4, 0xe9c32a); box(mk, 70, 0.02, 0.18, 0, 0.012, 7.4, 0xe9c32a); box(mk, 70, 0.02, 1.6, 0, 0.01, 5.9, 0x2f7d4d);
   for (let i = 0; i < 6; i++) box(mk, 0.18, 0.02, 3.1, -30 + i * 12, 0.012, 5.9, 0xffffff);
+  // Repeated directional chevrons and clear station numbers orient players along the flow.
+  for (let i=0;i<SX.length;i++) {
+    const x=SX[i]+3.5; for (let k=0;k<2;k++) {
+      const g=new THREE.BoxGeometry(.58,.018,.12);g.rotateY(k ? -.60 : .60);g.translate(x,.026,3.55+(k?-.16:.16));mk.push(tint(g,0xf1e8c9));
+    }
+  }
   scene.add(merged(mk, MAT.matte));
+  SX.forEach((x,i)=>{
+    const t=canvasTex(256,96,g=>{g.fillStyle="#26323b";g.fillRect(0,0,256,96);g.fillStyle="#dcb65b";g.fillRect(0,0,8,96);g.font="700 31px Arial";g.fillStyle="#f5f1e9";g.textAlign="center";g.fillText("0"+(i+1)+"  "+JG.STATIONS[i].short.toUpperCase(),132,59);});
+    const tag=new THREE.Mesh(new THREE.PlaneGeometry(3.0,1.12),new THREE.MeshBasicMaterial({map:t.t}));tag.rotation.x=-Math.PI/2;tag.position.set(x,.035,3.38);scene.add(tag);
+  });
   // back wall: racks with pallets, stainless tanks, pipes
   for (let r = 0; r < 4; r++) { const x = -32 + r * 7.5; for (let l = 0; l < 3; l++) { box(MT, 6.4, 0.18, 1.4, x, 0.2 + l * 1.9, -16.2, 0x2f6aa8); for (let p = 0; p < 3; p++) box(PL, 1.9, 1.35, 1.1, x - 2.0 + p * 2.0, 0.95 + l * 1.9, -16.2, p % 2 ? 0xb8905a : 0xc59d66); } for (const dx of [-3.1, 3.1]) box(MT, 0.18, 6, 1.4, x + dx, 3, -16.2, 0xd96a1d); }
   const tanks = []; for (let k = 0; k < 3; k++) { cyl(tanks, 1.7, 1.7, 5.6, -13 + k * 4.2, 3.4, -11, 0xc3cbd1, 0, 0, 28); cyl(tanks, 1.7, 0.2, 0.9, -13 + k * 4.2, 6.65, -11, 0xc3cbd1, 0, 0, 28); for (const a of [0.7, 2.4, 4.0, 5.6]) cyl(tanks, 0.08, 0.08, 2.0, -13 + k * 4.2 + Math.cos(a) * 1.8, 0.9, -11 + Math.sin(a) * 1.8, 0x8a9399); }
@@ -215,21 +227,23 @@ JGV.create = function (canvas, stage, labelRoot) {
   resize(); watchPanels(stage, resize); if (camera.aspect < 1) { camera.position.set(3, 38, 56); controls.target.set(3, 0, 0); }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   let tween = null;
-  function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [3, 38, 56], t: [3, 0, 0] }; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
+  function goto(name) { let p = PRESETS[name]; if (name === "all" && camera.aspect < 1) p = { p: [3, 38, 56], t: [3, 0, 0] }; if (!p) return; if (reduced) { tween=null; camera.position.set(...p.p); controls.target.set(...p.t); controls.update(); return; } tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
 
   /* ---------- state from the game ---------- */
   JGV.detected = {};
-  const state = { checks: false, markers: false, fault: null, mode: "run", stopSt: -1, mango: true, hold: 0, leader: -1, highlight: -1, tag: null };
+  let crateCount = -1, bottlesDirty = true;
+  const state = { visualPaused:false, checks: false, markers: false, fault: null, mode: "run", stopSt: -1, mango: true, hold: 0, leader: -1, highlight: -1, tag: null };
   JGV.set = function (o) {
+    if (o.markers != null && o.markers !== state.markers) bottlesDirty=true;
     Object.assign(state, o);
-    if (o.hold != null) placeCrates(Math.min(NH, Math.ceil(o.hold / 40)));
+    if (o.hold != null) { const n=Math.min(NH, Math.ceil(o.hold/40)); if(n!==crateCount){placeCrates(n); crateCount=n;} }
     if (o.board) { Object.assign(boardInfo, o.board); }
     if (o.mango != null) reelMat.color.setHex(o.mango ? COL.mangoLabel : COL.orangeLabel);
     if (o.highlight != null) { ring.visible = o.highlight >= 0; if (o.highlight >= 0) ring.position.x = SX[o.highlight]; }
     if (o.leader != null) { if (o.leader >= 0) lead.tgt.set(SX[o.leader] - 0.8, 0, 3.6); else lead.tgt.copy(lead.home); }
   };
   JGV.goto = goto; JGV.state = state;
-  JGV.reset = function () { B.forEach((b) => { b.on = false; }); serial = 0; packed = 0; placeCartons(0); for (let x = START + 14, i = 0; x < END - 2 && i < NB; x += GAP, i++) { const b = B[i]; b.on = true; b.x = x; b.n = serial++; applyStages(b, true); } };
+  JGV.reset = function () { bottlesDirty=true; B.forEach((b) => { b.on = false; b.filled=b.capDone=b.labDone=b.capped=b.loose=b.labelled=b.wrong=b.juiceOn=false; b.fill=0; }); serial = 0; packed = 0; placeCartons(0); for (let x = START + 14, i = 0; x < END - 2 && i < NB; x += GAP, i++) { const b = B[i]; b.on = true; b.x = x; b.n = serial++; applyStages(b, true); } };
   function applyStages(b, init) {
     const st = state.fault;
     b.juiceOn = b.x >= SX[1] - 0.2; if (b.juiceOn && !b.filled) { b.filled = true; b.fill = (st && st.kind === "fill" && st.active && b.n % 6 === 2) ? 0.58 : 0.93; }
@@ -273,21 +287,22 @@ JGV.create = function (canvas, stage, labelRoot) {
   /* ---------- frame ---------- */
   let clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, rotA = 0;
   function frame(dtOverride) {
-    const now = performance.now(), dt = dtOverride != null ? dtOverride : Math.min(0.1, (now - clockT) / 1000); clockT = now; const tt = now / 1000;
-    if (dtOverride == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; JGV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
+    const now = performance.now(), elapsed=(now-clockT)/1000; if(dtOverride==null && compact && elapsed<1/32)return; const dt = dtOverride != null ? dtOverride : Math.min(0.1, elapsed); clockT = now; const tt = now / 1000;
+    if (dtOverride == null) { frames++; acc += elapsed; if (acc > 1.5) { const fps = frames / acc; JGV.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > (compact ? 29 : 52) && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.2); const k = ease(tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
     const f = state.fault, mode = state.mode, stopped = (i) => mode === "plant" || (mode === "station" && state.stopSt === i);
-    simBottles(dt); drawBottles();
+    const animDt = state.visualPaused ? 0 : dt;
+    if (!state.visualPaused) { simBottles(animDt); drawBottles(); } else if (bottlesDirty) { drawBottles(); } bottlesDirty=false;
     const moving = (i) => B.some((b) => b.on && b.mv && Math.abs(b.x - SX[i]) < 2.2);
-    rotA += (moving(1) ? dt * 0.9 : 0); rot.rotation.y = rotA;
+    rotA += (moving(1) ? animDt * 0.9 : 0); rot.rotation.y = rotA;
     nozzles.forEach((n, i) => { const on = f && f.kind === "fill" && f.active && i === 2; n.ring.visible = on; n.ring.material.emissiveIntensity = on ? 0.6 + 0.4 * Math.sin(tt * 6) : 0; });
-    reel.rotation.y += moving(3) ? dt * 1.4 : 0;
+    reel.rotation.y += moving(3) ? animDt * 1.4 : 0;
     // towers
-    towers.forEach((t, i) => { const st = boardInfo.status[i]; t.lamps[0].material.emissiveIntensity = st === "r" ? (Math.sin(tt * 7) > 0 ? 2.4 : 0.5) : 0.03; t.lamps[1].material.emissiveIntensity = st === "a" ? (Math.sin(tt * 4) > 0 ? 2.2 : 0.4) : 0.03; t.lamps[2].material.emissiveIntensity = st === "g" ? 1.5 : 0.03; });
+    towers.forEach((t, i) => { const st = boardInfo.status[i]; t.lamps[0].material.emissiveIntensity = st === "r" ? (reduced || Math.sin(tt * 7) > 0 ? 2.4 : 0.5) : 0.03; t.lamps[1].material.emissiveIntensity = st === "a" ? (reduced || Math.sin(tt * 4) > 0 ? 2.2 : 0.4) : 0.03; t.lamps[2].material.emissiveIntensity = st === "g" ? 1.5 : 0.03; });
     // people walk
     people.forEach((p) => { const d = tmpV.subVectors(p.tgt, p.grp.position); d.y = 0; const L = d.length(); if (L > 0.05) { const s = Math.min(L, dt * 2.6); d.normalize(); p.grp.position.addScaledVector(d, s); p.grp.rotation.y = Math.atan2(d.x, d.z); p.grp.children[0].rotation.z = Math.sin(tt * 12) * 0.03; p.grp.position.y = Math.abs(Math.sin(tt * 10)) * 0.04; } else { p.grp.position.y = 0; p.grp.rotation.y += (p.ry - p.grp.rotation.y) * Math.min(1, dt * 4); p.grp.rotation.y = p.ry; } });
-    ring.material.opacity = 0.45 + 0.3 * Math.sin(tt * 4);
+    ring.material.opacity = reduced ? .75 : 0.45 + 0.3 * Math.sin(tt * 4);
     gates.forEach((g, i) => { g.visible = stopped(i); });
     if (state.checks && f && f.active && f.id != null && !JGV.detected[f.id] && mode === "run") { const hit = B.find((b) => b.on && b.x >= SX[f.st] + 0.45 && b.x < SX[f.st] + 1.0 && ((f.kind === "fill" && b.filled && b.fill < 0.8) || (f.kind === "cap" && b.loose) || (f.kind === "label" && b.labelled && b.wrong))); if (hit) JGV.detected[f.id] = true; }
     sensors.forEach((s, i) => { s.g.visible = state.checks; const bad = stopped(i) || (f && f.id != null && JGV.detected[f.id] && f.st === i && f.active); s.lamp.material.color.setHex(bad ? 0xe0412f : 0x35c27a); s.lamp.material.emissive.setHex(bad ? 0xe0412f : 0x35c27a); });
@@ -295,8 +310,8 @@ JGV.create = function (canvas, stage, labelRoot) {
     stLbl.forEach((d, i) => place(d, SX[i], 3.9 + (i === 1 ? 1.2 : 0.4), -0.5));
     place(holdLbl, HX, 3.4, HZ);
     if (state.tag) { tagLbl.textContent = state.tag.text; tagLbl.style.visibility = "visible"; place(tagLbl, SX[state.tag.st], 5.6 + (state.tag.st === 1 ? 1.2 : 0), -0.5); } else tagLbl.style.visibility = "hidden";
-    if ((++shadowTick & 1) === 0) renderer.shadowMap.needsUpdate = true;
-    dockY.tick(dt, true); walkers.update(dt); renderer.render(scene, camera);
+    if (++shadowTick % (compact ? 5 : 3) === 0) renderer.shadowMap.needsUpdate = true;
+    dockY.tick(animDt, true); walkers.update(animDt); renderer.render(scene, camera);
   }
   const tmpV = new THREE.Vector3();
   JGV.frame = frame;

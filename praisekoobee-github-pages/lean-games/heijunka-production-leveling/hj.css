@@ -107,3 +107,11 @@
 }
 @media (prefers-reduced-motion:reduce){.hj-main *{animation:none!important;transition:none!important}}
 .hj-main :focus-visible,.hj-dock :focus-visible,.hj-dlg :focus-visible,.hj-head :focus-visible{outline:3px solid #e0c786;outline-offset:2px}
+
+.hj-next{font-size:.77rem;line-height:1.35;margin:0 0 8px;padding:7px 9px;background:rgba(201,169,97,.12);border-left:3px solid #c9a961;color:#eee7d9}
+@media(max-width:900px){.hj-main .lf-btn,.hj-main .lf-chip,.hj-main .lf-mbtn,.hj-main select,.hj-hb .lf-btn{min-height:42px}.hj-main .hj-next{font-size:.73rem}}
+/* Keep replay controls reachable while either mobile sheet is open. */
+@media(max-width:900px){
+ .hj-main .lf-panel{bottom:116px;max-height:45%}
+ .hj-main .hj-tp{z-index:4}
+}

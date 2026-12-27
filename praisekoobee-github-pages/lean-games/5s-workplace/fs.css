@@ -132,3 +132,10 @@
 .fs-hidebar{display:flex;justify-content:flex-end;margin-bottom:6px}.fs-hidebar button{font:500 .72rem 'IBM Plex Sans',sans-serif;color:var(--tx);background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.3);padding:6px 10px;cursor:pointer;min-height:32px}
 .fs-app{position:relative}.fs-showp{position:absolute;left:12px;top:12px;z-index:6;font:600 .82rem 'IBM Plex Sans',sans-serif;color:#17130d;background:linear-gradient(180deg,#e2c982,#b99440);border:0;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);min-height:40px}.fs-showp[hidden]{display:none}
 .fs-nop .fs-task,.fs-nop .fs-dash{display:none}.fs-nop .fs-grid{grid-template-columns:1fr}
+/* Clear next action and touch-friendly camera remotes. */
+.fs-quick{margin:8px 0 12px;padding:10px 12px;border-left:3px solid var(--g);background:rgba(201,169,97,.1);color:var(--tx);font-size:.85rem}
+.fs-camera-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.fs-camera-tools span{margin-right:auto;color:var(--g2);font-size:.78rem;font-weight:600}.fs-camera-tools button{font:600 .8rem 'IBM Plex Sans',sans-serif;border:1px solid #776748;background:#24221d;color:#f0e8d5;padding:7px 12px;cursor:pointer;min-width:38px}
+.fs-viewtip{padding:7px 2px;color:var(--mt);font-size:.76rem;line-height:1.4}.fs-task-jump{display:none}
+#fs-task{scroll-margin-top:80px}#fs-next-item{margin-right:5px;margin-bottom:6px}
+@media(max-width:900px){.fs-task-jump{display:block;width:100%;margin:6px 0}.fs-camera-tools span{flex:1 0 100%}.fs-center{min-width:0}.fs-dash{max-height:280px;overflow:auto}.fs-row em{white-space:normal;text-align:right}}
+@media(pointer:coarse){.fs-camera-tools button,.fs-views button,.fs-btn,.fs-row,.fs-act,.fs-opt,.fs-tabs button,.fs-cmpv button,.fs-tbtn button{min-height:44px}.fs-camera-tools button{min-width:44px}}

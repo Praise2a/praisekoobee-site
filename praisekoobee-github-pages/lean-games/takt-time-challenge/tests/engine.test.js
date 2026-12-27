@@ -35,4 +35,10 @@ t("every round and difficulty can be won, and the baseline loses where it should
   }));
 });
 t("a winning plan has no wasted option flagged when minimal, and flags a wasted one", () => { const s = TT.scenario(5), w = cfgOf(s, ["D"]); assert.deepEqual(TT.wasted(s, w, run(s, w)), []); const x = cfgOf(s, ["D", "E"]); assert.deepEqual(TT.wasted(s, x, run(s, x)), ["E"]); });
+t("same round/difficulty/demand but different scenario does not reuse a stale simulation", () => {
+  const s = TT.scenario(1), c = cfgOf(s);
+  assert.equal(run(s,c).good,126);
+  const faster = Object.assign({},s,{ct:[2,2.5,2.5,2,2.5]});
+  assert(run(faster,c).good > 150);
+});
 console.log(n + " tests passed");

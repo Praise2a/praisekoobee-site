@@ -40,7 +40,7 @@
   function setBoard(step, msg, st) { V && V.set({ board: { clock: clock(S.plantMin), step: step, msg: msg, status: st || ["g", "g", "g", "g", "g"], made: Math.round(Math.max(0, JG.BPS * 60 * S.plantMin - S.cum.lost)), bad: Math.round(S.cum.bad + (S.live || 0)) } }); }
 
   /* ---------- cards ---------- */
-  function card() { var c = $("jg-card"); c.innerHTML = ""; return c; }
+  function card() { var c = $("jg-card"); c.innerHTML = ""; $("jg-left").scrollTop = 0; return c; }
   function choices(host, list, onPick, show) {
     var wrap = el("div", "jg-opts");
     list.forEach(function (o, k) { var b = el("button", "jg-opt"); b.type = "button"; b.appendChild(html("span", "jg-ot", o.t)); if (show && show(o, k)) b.appendChild(el("span", "jg-os", show(o, k))); b.addEventListener("click", function () { wrap.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); b.classList.add("picked"); onPick(k, b); }); wrap.appendChild(b); });
@@ -192,7 +192,7 @@
   }
   function finishCorrect(R) {
     V.set({ mode: "run", stopSt: -1, leader: -1, fault: null, mango: true, board: { status: ["g", "g", "g", "g", "g"], msg: "Restarted after " + JG.INC[S.i].name } });
-    S.plantMin += R.down; stepCause();
+    S.plantMin += R.down + (R.defStop + R.defRestart) / (JG.INC[S.i].rate * JG.BPS * 60); stepCause();
   }
   function stepCause() {
     var inc = JG.INC[S.i]; S.phase = "cause"; tracker(4, "part 1 of 2: find the cause"); var c = card();
@@ -229,12 +229,11 @@
   function finish() {
     S.phase = "result"; clearInterval(timer); V.set({ mode: "run", stopSt: -1, leader: -1, fault: null, highlight: -1 }); V.goto("all"); S.plantMin = 480;
     var opts = { checks: S.checks }, T = JG.total(S.ch, opts), Bs = JG.baseline(), Rf = JG.total(JG.best(), opts);
-    setBoard(0, "Shift complete", ["g", "g", "g", "g", "g"]);
-    S.cum.bad = T.defective; S.cum.escaped = T.escaped; S.cum.stopMin = T.down; S.cum.lost = T.lost; S.cum.held = T.held; tiles(); tracker(0);
+    S.cum.bad = T.defective; S.cum.escaped = T.escaped; S.cum.stopMin = T.down; S.cum.lost = T.lost; S.cum.held = T.held; S.live = 0; setBoard(0, "Shift complete", ["g", "g", "g", "g", "g"]); tiles(); tracker(0);
     logAdd("Shift over.", "");
     var c = card();
     c.appendChild(html("h2", "jg-h", "Your shift against a plant with no Jidoka"));
-    c.appendChild(html("p", "jg-p", "Same three faults, same line, three ways. <b>No Jidoka:</b> the faults are found at end-of-line inspection or by the customer, the line is never stopped, and a quick fix is the only response. <b>Your shift:</b> the choices you made. <b>Good response:</b> one sound answer to every step" + (S.checks ? ", with station checks on." : ".")));
+    c.appendChild(html("p", "jg-p", "Same three faults, same line, three ways. <b>No Jidoka:</b> the faults are found at end-of-line inspection or by the customer, the line runs until detection, then a quick fix is the only response. <b>Your shift:</b> the choices you made. <b>Good response:</b> one sound answer to every step" + (S.checks ? ", with station checks on." : ".")));
     var rows = [
       ["Bad bottles made", Bs.defective, T.defective, Rf.defective, n0],
       ["Bad bottles that reached customers", Bs.escaped, T.escaped, Rf.escaped, n0],
@@ -248,13 +247,13 @@
     rows.forEach(function (r) { var tr = el("tr"); tr.appendChild(el("th", null, r[0])); tr.appendChild(el("td", null, r[4](r[1]))); var td = el("td", r[2] < r[1] ? "lf-better" : r[2] > r[1] ? "lf-worse" : "", r[4](r[2])); tr.appendChild(td); tr.appendChild(el("td", null, r[4](r[3]))); tbd.appendChild(tr); });
     tb.appendChild(tbd); var sc = el("div", "lf-scroll"); sc.appendChild(tb); c.appendChild(sc);
     var cut = Bs.escaped > 0 ? Math.round((1 - T.escaped / Bs.escaped) * 100) : 0;
-    c.appendChild(html("p", "jg-p", "<b>" + (T.escaped < 1 ? "No bad bottle reached a customer." : n0(T.escaped) + " bad bottles reached customers, " + (cut >= 0 ? cut + "% fewer" : Math.abs(cut) + "% more") + " than with no Jidoka.") + "</b> " + (T.repeats ? T.repeats + " fault" + (T.repeats > 1 ? "s" : "") + " came back because the cause or the countermeasure was not right." : "None of the faults came back.") + " Stopping costs line time, so the stop minutes are higher than with no Jidoka. The bottles not made are the price of not shipping the bad ones.", ""));
+    c.appendChild(html("p", "jg-p", "<b>" + (T.escaped < 1 ? "No bad bottle reached a customer." : n0(T.escaped) + " bad bottles reached customers, " + (cut >= 0 ? cut + "% fewer" : Math.abs(cut) + "% more") + " than with no Jidoka.") + "</b> " + (T.repeats ? T.repeats + " fault" + (T.repeats > 1 ? "s" : "") + " came back because the cause or the countermeasure was not right." : "None of the faults came back.") + " Stopping costs line time, but prevents defects and recurrence. Compare the stop minutes and the bottles not made alongside escapes.", ""));
     // per-fault
     var det = el("details", "jg-det"); det.appendChild(el("summary", null, "Your choices, fault by fault"));
     JG.INC.forEach(function (inc, i) { var ch = S.ch[i], R = T.per[i]; var d = el("div", "jg-pf"); d.appendChild(html("h4", null, (i + 1) + ". " + inc.name + " at the " + JG.STATIONS[inc.st].name));
       var ul = el("ul"); [["Detect", "found after " + (R.lagS < 90 ? Math.round(R.lagS) + " s" : mins(R.lagS / 60)) + (ch.wrong ? ", " + ch.wrong + " wrong click" + (ch.wrong > 1 ? "s" : "") : "")], ["Stop", JG.STOPS[ch.stop].t], ["Correct", inc.fixes[ch.fix].t + "; " + JG.CONTAIN[ch.contain].t.toLowerCase() + "; " + JG.RESTART[ch.restart].t.toLowerCase()], ["Prevent", "cause: " + inc.causes[ch.cause].t + "; countermeasure: " + inc.counters[ch.counter].t]].forEach(function (x) { ul.appendChild(html("li", null, "<b>" + x[0] + ":</b> " + x[1])); }); d.appendChild(ul); det.appendChild(d); });
     c.appendChild(det);
-    c.appendChild(html("p", "jg-fine", "Illustrative model. Rates, times and costs are assumptions chosen to show the mechanisms, not data from a plant. The chapter's own simulator has the full model."));
+    c.appendChild(html("p", "jg-fine", "Illustrative model. Rates and times are assumptions, not plant data. This challenge compares estimated incident consequences, including later discovery or recurrence; the Simulation tab is the time-bounded eight-hour comparison."));
     var again = el("button", "lf-btn pri jg-next", "Play again" + (S.checks ? " with station checks off" : " with station checks on")); again.type = "button"; again.addEventListener("click", function () { S.checks = !S.checks; setup(); }); c.appendChild(again);
     var same = el("button", "lf-btn jg-next", "Play again, same setting"); same.type = "button"; same.addEventListener("click", setup); c.appendChild(same);
     sr("Shift finished. " + n0(T.escaped) + " bad bottles reached customers against " + n0(Bs.escaped) + " with no Jidoka.");
@@ -263,8 +262,11 @@
   /* ---------- page wiring ---------- */
   function init() {
     V = window.JGV.create($("jg-canvas"), $("jg-stage"), $("jg-lbls"));
-    if (!V) { $("jg-nogl").hidden = false; V = { set: function () {}, goto: function () {}, reset: function () {} }; window.JGV.onPick = null; }
+    if (!V) { window.JGV.detected = {}; $("jg-nogl").hidden = false; V = { set: function () {}, goto: function () {}, reset: function () {} }; window.JGV.onPick = null; }
+    var originalGoto = V.goto;
+    V.goto = function (name) { originalGoto.call(V, name); doc.querySelectorAll("[data-cam]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-cam") === name)); }); };
     doc.querySelectorAll("[data-cam]").forEach(function (b) { b.addEventListener("click", function () { V.goto(b.getAttribute("data-cam")); }); });
+    doc.querySelector("[data-cam=all]").setAttribute("aria-pressed", "true");
     var L = $("jg-left"), R = $("jg-right"), ol = $("jg-open-left"), or = $("jg-open-right");
     function toggle(p, btn, other, obtn) { var o = p.classList.toggle("open"); btn.setAttribute("aria-expanded", o); if (o) { other.classList.remove("open"); obtn.setAttribute("aria-expanded", "false"); } }
     ol.addEventListener("click", function () { toggle(L, ol, R, or); }); or.addEventListener("click", function () { toggle(R, or, L, ol); });

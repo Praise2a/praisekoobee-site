@@ -106,8 +106,7 @@
   function resolve(i, ch, opts) {
     ch = ch || {}; opts = opts || {};
     var inc = INC[i], R = { inc: i };
-    var lagS = opts.checks ? 20 : (ch.lagS != null ? Math.min(ch.lagS, inc.opDetectS) : inc.opDetectS);
-    lagS += 20 * (ch.wrong || 0);
+    var lagS = opts.checks ? 20 : Math.min(inc.opDetectS, (ch.lagS != null ? ch.lagS : inc.opDetectS) + 20 * (ch.wrong || 0));
     R.lagS = lagS;
     R.defDetect = inc.rate * BPS * lagS; R.suspDetect = BPS * lagS;
     var extraDefS = 0, extraBadS = 0, down = 0, buffer = 0;
@@ -133,8 +132,10 @@
     R.down = down; R.buffer = buffer;
     R.lost = BPS * 60 * Math.max(0, down - buffer);
     if (ch.contain != null) {
-      var H = ch.contain === 0 ? 12 : ch.contain === 1 ? Math.round(R.suspect) + 12 : Math.round(BPS * 60 * inc.onset);
-      var held = inc.rate * Math.min(H, R.suspect);
+      // Containment is chosen before restart; later restart defects cannot be retroactively held.
+      var suspectBeforeRestart = R.suspDetect + BPS * extraDefS;
+      var H = ch.contain === 0 ? 12 : ch.contain === 1 ? Math.round(suspectBeforeRestart) + 12 : Math.round(BPS * 60 * inc.onset + suspectBeforeRestart);
+      var held = inc.rate * Math.min(H, suspectBeforeRestart);
       R.held = H; R.heldBad = held; R.heldGood = H - held; R.escaped = Math.max(0, R.defTotal - held); R.inspectMin = H * 0.05;
     }
     if (ch.cause != null && ch.counter != null) {
@@ -188,12 +189,12 @@
         e.tDet = on + lag; e.tFix0 = e.tDet + cfg.resp; e.prodEnd = none ? e.tFix0 : e.tDet;
         e.fixEnd = e.tFix0 + rf.min; e.restart = e.fixEnd + (cfg.verify ? 3 : 0) + (cfg.stop === "plant" ? 6 : 0);
         e.downStart = none ? e.tFix0 : e.tDet; e.downEnd = e.restart; e.buffer = cfg.stop === "station" ? 3 : 0;
-        if (fail) { e.extraStart = e.restart; e.extraMin = 5; e.downEnd = e.restart + 10; e.restart = e.downEnd; }
+        if (fail) { e.extraStart = e.restart; e.extraMin = 5; e.secondDownStart = e.extraStart + e.extraMin; e.secondDownEnd = e.secondDownStart + 10; e.restart = e.secondDownEnd; }
         e.invEnd = e.restart + 25; e.fail = fail; if (cfg.prevent) inst[inc.kind] = e.invEnd;
       } else {
         e.tDet = on + inc.baseLagMin; e.tFix0 = e.tDet; e.prodEnd = e.tDet; e.downStart = e.tDet; e.downEnd = e.tDet + inc.baseDownMin; e.fixEnd = e.downEnd; e.restart = e.downEnd; e.invEnd = e.downEnd; e.buffer = 0;
       }
-      var prodMin = Math.max(0, Math.min(SHIFT_MIN, e.prodEnd) - on) + e.extraMin;
+      var prodMin = Math.max(0, Math.min(SHIFT_MIN, e.prodEnd) - on) + (e.extraMin ? ov(e.extraStart, e.extraStart + e.extraMin, SHIFT_MIN) : 0);
       e.defects = inc.rate * BPS * 60 * prodMin; e.suspect = BPS * 60 * prodMin;
       if (jidoka && cfg.contain) { e.held = Math.round(e.suspect) + 12; e.escapes = 0; } else { e.held = 0; e.escapes = e.defects * (1 - inc.baseCatch); }
       e.cfgStop = cfg.stop; ev.push(e);
@@ -206,10 +207,6 @@
     var M = { bad: 0, escaped: 0, held: 0, down: 0, lost: 0, detectSum: 0, detected: 0, repeats: 0, faults: 0 }, cur = null;
     tl.ev.forEach(function (e) {
       if (t < e.on) return; M.faults++;
-      var pm = ov(e.on, e.prodEnd, t) + (e.extraMin ? ov(e.extraStart, e.extraStart + e.extraMin, t) : 0), tot = Math.max(1e-9, Math.max(0, Math.min(SHIFT_MIN, e.prodEnd) - e.on) + e.extraMin), fr = Math.min(1, pm / tot);
-      M.bad += e.rate * BPS * 60 * pm; M.escaped += e.escapes * fr;
-      if (t >= e.downStart) M.held += e.held;
-      var dn = ov(e.downStart, e.downEnd, t); M.down += dn; M.lost += BPS * 60 * Math.max(0, dn - (dn >= e.downEnd - e.downStart ? e.buffer : 0));
       if (t >= e.tDet && e.tDet <= SHIFT_MIN) { M.detectSum += e.tDet - e.on; M.detected++; }
       var ph = null, step = 0;
       if (t < e.tDet) { ph = "unseen"; step = e.jidoka ? 1 : 0; }
@@ -219,6 +216,41 @@
       if (ph && !cur) cur = { e: e, phase: ph, step: step };
       if (!e.jidoka && t >= e.tDet) M.repeats += 0;
     });
+    // Sweep the actual time intervals rather than adding overlapping event totals:
+    // one line cannot lose the same minute twice, or make more bad bottles than it makes.
+    var edges = [0, t];
+    tl.ev.forEach(function (e) {
+      [e.on, e.prodEnd, e.downStart, Math.min(e.downStart + e.buffer, e.downEnd), e.downEnd,
+        e.extraStart, e.secondDownStart, e.secondDownEnd].forEach(function (v) {
+        if (v > 0 && v < t) edges.push(v);
+      });
+    });
+    edges.sort(function (a, b) { return a - b; });
+    var heldBy = {};
+    for (var z = 1; z < edges.length; z++) {
+      var span = edges[z] - edges[z - 1], mid = (edges[z] + edges[z - 1]) / 2;
+      if (span <= 0) continue;
+      var dn = false, loss = false, good = 1, notEscaped = 1, suspects = [];
+      tl.ev.forEach(function (e) {
+        var down1 = mid >= e.downStart && mid < e.downEnd;
+        var down2 = mid >= e.secondDownStart && mid < e.secondDownEnd;
+        dn = dn || down1 || down2;
+        loss = loss || (down1 && mid >= e.downStart + e.buffer) || down2;
+        var before = mid >= e.on && mid < e.prodEnd;
+        var after = e.extraMin && mid >= e.extraStart && mid < e.extraStart + e.extraMin;
+        if (!before && !after) return;
+        // Expected distinct bottles, treating simultaneous defects as independent.
+        good *= 1 - e.rate;
+        notEscaped *= 1 - e.rate * (e.jidoka && tl.cfg.contain ? 0 : 1 - INC[e.i].baseCatch);
+        if (e.jidoka && tl.cfg.contain && ((before && t >= e.downStart) || (after && t >= e.secondDownStart))) suspects.push(e.k);
+      });
+      if (dn) M.down += span;
+      if (loss) { M.lost += BPS * 60 * span; continue; }
+      M.bad += BPS * 60 * span * (1 - good);
+      M.escaped += BPS * 60 * span * (1 - notEscaped);
+      if (suspects.length) { M.held += BPS * 60 * span; suspects.forEach(function (k) { heldBy[k] = true; }); }
+    }
+    M.held += 12 * Object.keys(heldBy).length; // one extra case per containment
     var seen = {}; tl.ev.forEach(function (e) { if (t >= e.on) { if (seen[e.kind]) M.repeats++; seen[e.kind] = 1; } });
     M.made = BPS * 60 * t - M.lost; M.avgDetect = M.detected ? M.detectSum / M.detected : 0; M.cur = cur; M.t = t;
     return M;

@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"One-piece flow against batch."}]}</script>
-<link rel="stylesheet" href="/lean-games/lean-games.css"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css?v=leanqa1"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
 <body data-route="lg-1">
 <style>
@@ -685,6 +685,7 @@ footer{padding:72px 0 40px}
     </div>
     <aside class="lf-panel lf-left" id="of-left" aria-label="Controls">
       <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>One-piece flow against batch</h1><p class="lf-sub">The same order of 24 parts on two lines. Illustrative model.</p></header>
+      <p class="of-next" id="of-next">Start with the default settings. Run the race, make your prediction, then compare the first and last shipment.</p>
       <div class="lf-clock"><span>Race clock</span><b id="of-clock">0:00</b></div>
       <div class="lf-grp"><button class="lf-btn pri" id="of-run" type="button">Run the race</button><button class="lf-btn" id="of-skip" type="button">Skip to results</button><button class="lf-btn" id="of-reset" type="button">Restart</button></div>
       <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="8" type="button" aria-pressed="false">8&times;</button><button class="lf-btn" data-speed="16" type="button" aria-pressed="true">16&times;</button><button class="lf-btn" data-speed="32" type="button" aria-pressed="false">32&times;</button><button class="lf-btn" data-speed="64" type="button" aria-pressed="false">64&times;</button></div>
@@ -697,7 +698,7 @@ footer{padding:72px 0 40px}
     </aside>
     <aside class="lf-panel lf-right" id="of-right" aria-label="Numbers and terms">
       <div class="lf-tabs" role="tablist"><button class="lf-tab on" id="of-tab-n" role="tab" aria-selected="true" aria-controls="of-pn" data-tab type="button">Numbers</button><button class="lf-tab" id="of-tab-c" role="tab" aria-selected="false" aria-controls="of-pc" data-tab type="button">Chart</button><button class="lf-tab" id="of-tab-t" role="tab" aria-selected="false" aria-controls="of-pt" data-tab type="button">Terms</button></div>
-      <div id="of-pn" role="tabpanel" aria-labelledby="of-tab-n"><table id="of-table"></table><p class="lf-fine">Green marks the better line once the race is over. Parts started and not shipped is work in process.</p></div>
+      <div id="of-pn" role="tabpanel" aria-labelledby="of-tab-n"><div id="of-stations" aria-label="Live station status"></div><table id="of-table"></table><p class="lf-fine">Green marks the better line once the race is over. Parts started and not shipped is work in process.</p></div>
       <div id="of-pc" role="tabpanel" aria-labelledby="of-tab-c" hidden>
         <div class="lf-grp"><button class="lf-btn" data-chart="out" type="button" aria-pressed="true">Parts shipped</button><button class="lf-btn" data-chart="wip" type="button" aria-pressed="false">Work in process</button></div>
         <canvas id="of-chart" width="600" height="360" role="img" aria-label="Chart of parts shipped or work in process against race time, one line for each production line"></canvas>
@@ -732,12 +733,12 @@ footer{padding:72px 0 40px}
 
     <h2 class="lf-h2">What the model shows</h2>
     <ul class="lf-p">
-      <li><strong>With no changeover, batching gains nothing.</strong> A batch of 8 moved as a lot of 8 ships the order at 8:29. One-piece flow ships it at 4:47. The same batch of 8 moved one part at a time also ships at 4:47. The time was lost in waiting for a lot to fill, not in the batch itself.</li>
+      <li><strong>With no changeover, batching gains nothing.</strong> A batch of 8 moved as a lot of 8 ships the order at 8:28. One-piece flow ships it at 4:46. The same batch of 8 moved one part at a time also ships at 4:46. The time was lost in waiting for a lot to fill, not in the batch itself.</li>
       <li><strong>The first good part shows it best.</strong> One-piece flow ships the first part at 0:56. A batch of 8 moved together ships its first at 5:48, and a batch of 24 at 17:00. A customer waiting on one part waits for the whole lot.</li>
       <li><strong>Parts pile up in front of the next station.</strong> One-piece flow never has more than 6 parts started and unshipped. With a batch of 8 the saw has cut the whole order before the first lot leaves, so all 24 are on the floor at once.</li>
-      <li><strong>Changeover is the reason batches exist.</strong> At 60 s per change of variant, one-piece flow changes over on nearly every part at every station and takes 30:47 to ship the order. A batch of 8 moved as a lot takes 13:29. The best result in the table is a batch of 8 moved one part at a time: 9:47. Keep the batch while the changeover is long, and stop making parts wait for each other.</li>
-      <li><strong>A defect found late costs the whole queue.</strong> With the saw cutting short from part 8, the batch line scraps 17 parts and ships at 14:30. One-piece flow scraps 6 and ships at 7:09. Both lines find the fault at Inspect. The difference is how many parts are in the line by then.</li>
-      <li><strong>A slow station sets the pace, and flow shows where it hurts.</strong> With the weld cell at 16 s instead of 10 s, one-piece flow still ships first (7:11 against 10:53 for batch of 8), but parts now queue in front of the weld cell: up to 13 started and unshipped instead of 6. The fix is at the weld cell, not in the batch size.</li>
+      <li><strong>Changeover is the reason batches exist.</strong> At 60 s per change of variant, one-piece flow changes over on nearly every part at every station and takes 30:46 to ship the order. A batch of 8 moved as a lot takes 13:28. The best result in the table is a batch of 8 moved one part at a time: 9:46. Keep the batch while the changeover is long, and stop making parts wait for each other.</li>
+      <li><strong>A defect found late costs the whole queue.</strong> With the saw cutting short from part 8, the batch line scraps 17 parts and ships at 14:29. One-piece flow scraps 6 and ships at 7:08. Both lines find the fault at Inspect. The difference is how many parts are in the line by then.</li>
+      <li><strong>A slow station sets the pace, and flow shows where it hurts.</strong> With the weld cell at 16 s instead of 10 s, one-piece flow still ships first (7:10 against 10:52 for batch of 8), but parts now queue in front of the weld cell: up to 13 started and unshipped instead of 6. The fix is at the weld cell, not in the batch size.</li>
     </ul>
     <p class="lf-p">These figures were taken from the model at the default 10 s per part when I wrote this page. The race and the tables above always show the live result.</p>
 
@@ -876,10 +877,10 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="of/of-engine.js"></script>
-<script type="module" src="of/of-view.js"></script>
-<script src="of/of-ui.js"></script>
+<script src="of/of-engine.js?v=leanqa1"></script>
+<script type="module" src="of/of-view.js?v=leanqa1"></script>
+<script src="of/of-ui.js?v=leanqa1"></script>
 <script src="/nav.js"></script>
-<script src="/theme.js"></script><script src="/library-nav.js"></script><script src="/lean-games/lg-panels.js"></script><script>LGPanels.init("of-app");</script>
+<script src="/theme.js"></script><script src="/library-nav.js"></script><script src="/lean-games/lg-panels.js?v=leanqa1"></script><script>LGPanels.init("of-app");</script>
 </body>
 </html>

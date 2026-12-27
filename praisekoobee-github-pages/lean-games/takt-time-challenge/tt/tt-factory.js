@@ -93,6 +93,12 @@ export function buildFactory() {
   for (let i = -5; i <= 5; i++) wm.box(7, 1.3, 0.2, i * 10, 3.4, -25.2, 0x9fc3df, "metal");
   // line marking for the walkway
   wm.box(100, 0.02, 0.2, 0, 0.02, 7.8, YEL, "matte"); wm.box(100, 0.02, 0.2, 0, 0.02, -7.2, YEL, "matte");
+  // One merged set of floor-painted arrows makes the material direction visible from above.
+  for (const x of [-39,-20,-7,7,20,36]) {
+    wm.box(1.5,.025,.2,x,.04,5.4,YEL,"matte");
+    wm.box(.86,.025,.2,x+.65,.04,5.66,YEL,"matte",Math.PI/4);
+    wm.box(.86,.025,.2,x+.65,.04,5.14,YEL,"matte",-Math.PI/4);
+  }
   wm.build(root, false);
   buildBelt(root);
   // material store (left): racks with pallets of plate

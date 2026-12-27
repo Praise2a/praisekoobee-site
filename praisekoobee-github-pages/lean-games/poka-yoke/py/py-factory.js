@@ -236,7 +236,7 @@ function decorate(root) {
 export function buildFactory(opts) {
   const root = new THREE.Group(); const F = { root, st: {}, pads: [], props: [], lamps: {}, hits: [] };
   // floor, walls, columns
-  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#858d93"; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = "rgba(" + (i % 2 ? "255,255,255" : "90,98,104") + ",.05)"; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.strokeStyle = "rgba(60,66,72,.28)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
+  const floorT = tex(256, 256, (c, w, h) => { let seed=173; const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296;}; c.fillStyle = "#858d93"; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = "rgba(" + (i % 2 ? "255,255,255" : "90,98,104") + ",.05)"; c.fillRect(random() * w, random() * h, 2, 2); } c.strokeStyle = "rgba(60,66,72,.28)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
   const wl = new Mb(); const wallC = 0xc7ccd1;
@@ -247,6 +247,9 @@ export function buildFactory(opts) {
   wl.box(100, 0.3, 0.45, 0, 6.9, -28.4, YEL, "matte");
   // walkways painted on the floor, an aisle through the middle
   wl.box(100, 0.02, 3.2, 0, 0.025, 0, 0x4f9a6a, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 1.6, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -1.6, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -18, YEL, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 18, YEL, "matte");
+  // Painted pedestrian route arrows and a crossing at the center aisle (same merged mesh).
+  for(let x=-38;x<=38;x+=19){wl.box(.75,.012,.09,x,.049,0,0xe7ece8,"matte");wl.box(.35,.012,.09,x+.36,.049,.12,0xe7ece8,"matte",-.65);wl.box(.35,.012,.09,x+.36,.049,-.12,0xe7ece8,"matte",.65);}
+  for(let i=0;i<5;i++)wl.box(.28,.012,2.7,-.72+i*.36,.053,0,0xf2f2ed,"matte");
   // material storage at the west end and a spare-parts cage on the east
   for (let i = 0; i < 3; i++) { wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -22, BLUE); wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -19, BLUE); }
   for (let lv = 0; lv < 3; lv++) wl.box(5.6, 0.1, 3.0, -43.2, 0.7 + lv * 0.95, -20.5, ORG);

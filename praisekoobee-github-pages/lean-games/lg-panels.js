@@ -9,14 +9,17 @@
     document.head.appendChild(s);
   }
   function init(id, o) {
-    var app = document.getElementById(id); if (!app || app.getAttribute("data-lgp")) return; app.setAttribute("data-lgp", "1"); css();
-    var bar = app.querySelector(".lf-topbar"); if (!bar) return;
-    var hide = document.createElement("button"); hide.type = "button"; hide.className = "lf-chip lf-chip-s lg-hidebtn"; hide.setAttribute("aria-pressed", "false"); hide.textContent = "Hide panels"; bar.appendChild(hide);
-    var show = document.createElement("button"); show.type = "button"; show.className = "lg-showpanels"; show.hidden = true; show.textContent = "Show panels"; app.appendChild(show);
-    function sync() { var on = app.classList.contains("nopanels"); hide.textContent = on ? "Show panels" : "Hide panels"; hide.setAttribute("aria-pressed", String(on)); show.hidden = !on; }
-    function set(on) { app.classList.toggle("nopanels", on); sync(); setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 30); }
+    var app = document.getElementById(id); if (!app || app.getAttribute("data-lgp")) return;
+    var bar = app.querySelector(".lf-topbar"); if (!bar) return; app.setAttribute("data-lgp", "1"); css();
+    var hide = document.createElement("button"); hide.type = "button"; hide.className = "lf-chip lf-chip-s lg-hidebtn"; hide.setAttribute("aria-expanded", "true"); hide.textContent = "Hide panels"; bar.appendChild(hide);
+    var show = document.createElement("button"); show.type = "button"; show.className = "lg-showpanels"; show.hidden = true; show.setAttribute("aria-expanded", "false"); show.textContent = "Show panels"; app.appendChild(show);
+    function sync() { var on = app.classList.contains("nopanels"); hide.textContent = on ? "Show panels" : "Hide panels"; hide.setAttribute("aria-expanded", String(!on)); show.setAttribute("aria-expanded", String(!on)); show.hidden = !on; }
+    function set(on) {
+      var active = document.activeElement, panelFocus = on && active && app.contains(active) && active.closest(".lf-panel");
+      app.classList.toggle("nopanels", on); sync();
+      if (panelFocus || (!on && active === show)) hide.focus({preventScroll:true}); setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 30); }
     hide.addEventListener("click", function () { set(!app.classList.contains("nopanels")); }); show.addEventListener("click", function () { set(false); });
-    if (o && o.key) document.addEventListener("keydown", function (e) { var t = e.target && e.target.tagName; if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA" || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === "h" || e.key === "H") set(!app.classList.contains("nopanels")); });
+    if (o && o.key) document.addEventListener("keydown", function (e) { var t = e.target && e.target.tagName; if (e.repeat || e.isComposing || t === "INPUT" || t === "SELECT" || t === "TEXTAREA" || (e.target && e.target.isContentEditable) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === "h" || e.key === "H") set(!app.classList.contains("nopanels")); });
     new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ["class"] }); sync();
   }
   window.LGPanels = { init: init };

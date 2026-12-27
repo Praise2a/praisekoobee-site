@@ -1,0 +1,38 @@
+from playwright.sync_api import sync_playwright
+import os
+# Start an HTTP server at the site root. Disable WebGL to test the documented non-3D fallback.
+base = os.environ.get('QA_BASE_URL', 'http://127.0.0.1:8915')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM', '/tmp/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader','--disable-webgl'])
+ page=b.new_page(viewport={'width':1440,'height':900})
+ errs=[];page.on('pageerror',lambda e:errs.append(str(e)))
+ page.goto(base + '/lean-games/smed-changeover/',wait_until='domcontentloaded')
+ page.wait_for_function('window.SDTEST')
+ assert page.locator('#sd-action-name').is_visible()
+ page.locator('#sd-advance').click()
+ assert 'INTERNAL' in page.locator('#sd-action-name').inner_text()
+ page.locator('[data-cam=press]').click();assert page.locator('[data-cam=press]').get_attribute('aria-pressed')=='true'
+ page.locator('#sd-skip').click()
+ assert page.locator('#sd-done1').is_visible()
+ page.locator('#sd-next1').click()
+ page.locator('#sd-check').click();assert '16 left' in page.locator('#sd-sortmsg').inner_text()
+ for i in range(1,17): page.locator(f'#sd-sr{i} button[data-k="{ "ext" if 3<=i<=7 else "int" }"]').click()
+ page.locator('#sd-check').click();assert '16 of 16' in page.locator('#sd-sortmsg').inner_text()
+ page.locator('#sd-next2').click()
+ assert page.locator('#sd-i-c4').is_disabled()
+ page.locator('#sd-i-c3').check();page.locator('#sd-i-c4').check();page.locator('#sd-i-c3').uncheck()
+ assert not page.locator('#sd-i-c4').is_checked()
+ page.locator('#sd-i-c3').check();page.locator('#sd-i-c4').check()
+ for opt in ['c5','c6','s1','s3']: page.locator('#sd-i-'+opt).check()
+ assert page.locator('#sd-i-s2').is_enabled()
+ page.locator('#sd-i-s2').check();assert not page.locator('#sd-i-s1').is_checked()
+ page.locator('#sd-next3').click();page.locator('#sd-skip4').click();assert page.locator('#sd-done').is_visible()
+ page.locator('#sd-best-stop').click();assert page.locator('#sd-pg5').is_disabled()
+ page.locator('#sd-next3').click();page.locator('#sd-skip4').click();page.locator('#sd-reset').click()
+ assert page.locator('#sd-s1').is_visible()
+ assert not errs,errs
+ page.set_viewport_size({'width':390,'height':844});page.reload(wait_until='domcontentloaded');page.wait_for_function('window.SDTEST')
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+ assert page.locator('#sd-left').is_visible();page.locator('#sd-open-left').click();assert not page.locator('#sd-left').is_visible();page.locator('#sd-open-left').click();assert page.locator('#sd-left').is_visible()
+ print('PASS SMED desktop flow, incomplete sorting, prerequisites, compare, optimizer, reset, mobile panel',flush=True)
+ b.close()

@@ -131,3 +131,15 @@
 #vm-app.phide .lf-topbar.vm-top,#vm-app.phide.pnl .lf-topbar.vm-top{left:150px}
 #vm-app.free #vm-open-left{display:none}
 @media (max-width:900px){.vm-hidebtn,.vm-showbtn{display:none!important}#vm-app.free #vm-open-left{display:inline-block}}
+
+/* Camera and learning cues: maintain compact desktop controls, enlarge touch targets. */
+.vm-name.vm-focus{pointer-events:auto;cursor:pointer;border-radius:3px}
+.vm-name.vm-focus:hover,.vm-name.vm-focus:focus-visible{border-color:#f0c84b;background:#26241b;outline:2px solid #f0c84b}
+.vm-btns .pri{font-weight:700}
+@media (pointer:coarse),(max-width:900px){
+ .vm-hot{width:44px;height:44px}
+ .vm-clip button{min-width:44px;min-height:36px;text-align:center;padding:2px 5px}
+ .vm-btns .lf-btn,.vm-fbx .ptabs button{min-height:42px}
+ .vm-fbx input,.vm-fbx select{min-height:40px}
+ .vm-name.vm-focus{padding:8px 10px}
+}

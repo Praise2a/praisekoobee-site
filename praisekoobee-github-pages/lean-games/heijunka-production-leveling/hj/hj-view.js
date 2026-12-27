@@ -2,7 +2,7 @@
    three.js (MIT, vendored). Every model and texture is built here from basic shapes.
    The view only draws a result that the engine has already computed. It never decides anything. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "../../lg-free.js";
+import { freeFrame, watchPanels } from "../../lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -287,7 +287,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
     if (st.pack === "run") { parts.pack.position.y = 1.3 + (Math.sin(tt * 1.6) + 1) * 0.15; parts.pack.rotation.z += dt * 2; }
     if (view === "flow") arrows.forEach((a) => { const d = a.userData, u = (d.u + tt * 0.12) % 1; a.position.set(d.x0 + (d.x1 - d.x0) * u, 0.05, d.z0 + (d.z1 - d.z0) * u); }); else arrows.forEach((a) => { a.position.y = -5; });
     // labels
-    Object.keys(POS).forEach((k) => { const p = POS[k]; if (L[k].textContent !== NAMES[k]) L[k].textContent = NAMES[k]; place(L[k], p[0], 4.4, p[1], opts.lite); });
+    Object.keys(POS).forEach((k) => { const p = POS[k]; const tx=NAMES[k]+(WORK.includes(k)?" · "+({run:"Running",co:"Changeover",down:"Stopped",idle:"Waiting",off:"Off shift"}[st[k]]||"Ready"):""); if (L[k].textContent !== tx) L[k].textContent=tx; place(L[k], p[0], 4.4, p[1], opts.lite); });
     WORK.forEach((k) => { const q = counts[k] || 0, p = POS[k], dir = k === "pack" ? 1 : -1, tx = q + " waiting"; if (LQ[k].textContent !== tx) LQ[k].textContent = tx; place(LQ[k], p[0] + dir * 5.4, 1.7, p[1] + (p[1] < 0 ? -0.2 : 0.2), opts.lite || q < 1); });
     place(lBoard, bd.x, 0.4, bd.z + 1.6, opts.lite || false);
     if (api.truckEv) { const e = api.truckEv, tx = "Pickup: A " + e.ship[0] + ", B " + e.ship[1] + ", C " + e.ship[2] + (e.late[0] + e.late[1] + e.late[2] ? " (late " + (e.late[0] + e.late[1] + e.late[2]) + ")" : ""); if (lTruck.textContent !== tx) lTruck.textContent = tx; place(lTruck, POS.ship[0], 5, 17.5, false); } else lTruck.style.visibility = "hidden";

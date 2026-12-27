@@ -1,5 +1,5 @@
 /* Heijunka Production Leveling Challenge: screen. Built on lean-games.css. The game screen stays dark in both site themes. */
-.py-app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100vh - 86px);min-height:700px;max-height:1200px;background:#14181c;color:#e8e2d6;font-family:'IBM Plex Sans',Arial,sans-serif;overflow:hidden}
+.py-app{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:calc(100vh - 86px);min-height:700px;max-height:1200px;background:#14181c;color:#e8e2d6;font-family:'IBM Plex Sans',Arial,sans-serif;overflow:hidden}
 .py-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 14px;background:#101316;border-bottom:1px solid rgba(201,169,97,.35);font-size:.82rem}
 .py-t{display:flex;align-items:center;gap:10px}.py-t b{font:500 1.15rem/1 'Cormorant Garamond',Georgia,serif;color:#f2eee6;letter-spacing:.02em}
 .py-pill{border:1px solid #c9a961;color:#e0c786;padding:3px 9px;font:600 .72rem/1.2 'IBM Plex Sans',sans-serif;border-radius:99px}
@@ -265,3 +265,13 @@ body.py-simple .py-adv{display:none}
  .py-main .py-ck{min-height:44px}.py-main .py-ck input,.py-dlg .py-ck input{width:22px;height:22px}
  .py-main .py-tool summary,.py-main details summary{min-height:44px;display:flex;align-items:center}
 }
+/* The mission panel remains discoverable even in simple mode. */
+.py-quick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:10px 13px;background:#1c201f;color:#eee7db;border-left:3px solid #c9a961;font-size:.84rem;line-height:1.45}
+.py-quick b{color:#e0c786;margin-right:5px}.py-quick span{display:block;color:#c9c5be;font-size:.76rem;margin-top:3px}.py-quick button{flex-shrink:0;min-height:40px}
+body.py-simple .py-main .py-focus{display:flex!important;align-items:center;gap:4px}
+.py-main [data-cam][aria-pressed=true]{background:#c9a961;color:#17130d;border-color:#e0c786}
+.py-plate-focus{border:2px solid #e0c786!important;box-shadow:0 0 0 2px #252019;color:#f8e6b6!important}
+.py-plate-selected{background:#c9a961!important;color:#17130d!important;border:2px solid #f1e5c0!important}
+@media(max-width:900px){.py-quick{align-items:flex-start}.py-quick button{min-height:44px}.py-main .py-focus select{max-width:150px;min-height:38px}}
+/* Keep the top toolbar below the fixed site navigation when opened via Quick Start. */
+#py-main,.py-main .lf-topbar button,.py-main .lf-topbar select{scroll-margin-top:100px}

@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Run the Funnel."}]}</script>
-<link rel="stylesheet" href="/lean-games/lean-games.css"><link rel="stylesheet" href="/lean-games/run-the-funnel/rf.css"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/run-the-funnel/rf.css?v=leanqa1"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
 <body data-route="lg-1">
 <style>
@@ -670,7 +670,7 @@ footer{padding:72px 0 40px}
       <div id="rf-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The decisions, the numbers and the year-end comparison still work, but there is no picture of the funnel.</div>
       <div class="lf-lbls" id="rf-lbls" aria-hidden="true"></div>
     </div>
-    <div class="rf-line" id="rf-line">Each crate is a project. <b>Filled</b> means work done. <b>Colour</b> is the business case driver.</div>
+    <div class="rf-line" id="rf-line" role="status">Each crate is a project.</div>
     <div class="rf-key2" aria-label="Colour key"><span><i style="background:#e5533d"></i>Safety</span><span><i style="background:#3f8fe0"></i>Quality</span><span><i style="background:#2fb870"></i>Cost</span><span><i style="background:#9a6ee0"></i>Delivery</span><span><i style="background:#e8b83a"></i>People</span><span><i style="background:#8d949b"></i>No case</span></div>
     <div class="lf-topbar" role="toolbar" aria-label="Camera views">
       <button class="lf-mbtn" id="rf-open-left" type="button" aria-expanded="false">Decide</button>
@@ -691,14 +691,14 @@ footer{padding:72px 0 40px}
       <h2 class="lf-ph">What has happened</h2>
       <ol id="rf-log"></ol>
     </aside>
-    <p class="lf-hint">Drag to look around. Scroll to zoom. Click a crate to see what it is.</p>
+    <p class="lf-hint">Drag to orbit · Pinch or scroll to zoom · Tap or click a crate to inspect</p>
   </section>
 
   <div class="wrap" id="rf-root" style="padding:40px 24px 24px;max-width:1180px;margin:0 auto">
     <p class="eyebrow">Lean Games</p>
     <h2 class="lf-h2" style="margin-top:12px">What it shows</h2>
     <p class="lf-p">The hall is the Asymmetric Funnel built as a floor plan: wide at G0 where ideas arrive, narrow at G3 where the work is done, and wide again at G5 where a finished project turns into standards, training and measures someone has to keep watching. Each project is a crate. Its colour is the driver of its business case, and it fills as work gets done. Six crew members work at the crates in G3, and you can see how thin they are spread when too many crates are running.</p>
-    <p class="lf-p">Every month you make up to four decisions, one at a time. Then you run the month and watch the crates move. After twelve months the same ideas are played twice more, once with no G3 limit and once with a limit of three, so the only thing that changes is how much is allowed to run at once.</p>
+    <p class="lf-p">Every month has four steps, with one or more decisions in each. Then run the month and watch the crates move. After twelve months compare your year with scenarios that replay the recorded choices and fill in defaults where needed, using no G3 limit or a limit of three.</p>
     <h2 class="lf-h2">The rules it follows</h2>
     <p class="lf-p">The gates are the ones on the <a href="/frameworks/g-framework/">Dual-Funnel Stage-Gate System</a> page.</p>
     <ol class="lf-p">
@@ -857,9 +857,9 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="rf/rf-engine.js"></script>
-<script type="module" src="rf/rf-view.js"></script>
-<script src="rf/rf-ui.js"></script>
+<script src="rf/rf-engine.js?v=leanqa1"></script>
+<script type="module" src="rf/rf-view.js?v=leanqa1"></script>
+<script src="rf/rf-ui.js?v=leanqa1"></script>
 <script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>

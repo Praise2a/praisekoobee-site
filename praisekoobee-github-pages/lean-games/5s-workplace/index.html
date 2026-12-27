@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"5S Workplace Transformation."}]}</script>
-<link rel="stylesheet" href="fs.css"><script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="fs.css?v=leanqa1"><script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
 <body data-route="lean-games">
 <style>
@@ -680,7 +680,8 @@ footer{padding:72px 0 40px}
         <div class="fs-center">
           <div class="fs-hidebar"><button type="button" id="fs-hidep" aria-pressed="false" aria-controls="fs-task fs-dash">Hide panels</button></div>
           <div class="fs-views" id="fs-views" role="group" aria-label="Camera view"><button type="button" data-v="all" aria-pressed="true">Whole workshop</button><button type="button" data-v="bench" aria-pressed="false">Bench and shadow board</button><button type="button" data-v="cabinet" aria-pressed="false">Tool cabinet</button><button type="button" data-v="shelves" aria-pressed="false">Shelves and stores</button><button type="button" data-v="machines" aria-pressed="false">Machines</button><button type="button" data-v="tags" aria-pressed="false">Red-tag area</button></div>
-          <div id="fs-scene"></div>
+          <div class="fs-camera-tools" role="group" aria-label="Workshop camera controls"><span id="fs-camera-view">Camera: Whole workshop</span><button type="button" data-camera="left" aria-label="Rotate camera left">↶</button><button type="button" data-camera="right" aria-label="Rotate camera right">↷</button><button type="button" data-camera="in" aria-label="Zoom in">+</button><button type="button" data-camera="out" aria-label="Zoom out">−</button><button type="button" data-camera="reset">Reset</button></div>
+          <div id="fs-scene"></div><div class="fs-viewtip">Tap a tool or area, or use the task panel. Rotate and zoom using the camera buttons.</div><button type="button" class="fs-btn gold fs-task-jump" id="fs-jump">Go to current task ↓</button>
           <div class="fs-fb" id="fs-fb" role="status" aria-live="polite" hidden></div>
           <section class="fs-dash" id="fs-dash" aria-label="Performance dashboard"></section>
         </div>
@@ -819,7 +820,7 @@ footer{padding:72px 0 40px}
 })();
 </script>
 
-<script src="fs/fs-data.js"></script><script src="fs/fs-engine.js"></script><script src="fs/fs-ui.js"></script><script src="fs/fs-ui2.js"></script><script type="module" src="fs/fs-3d.js"></script><script src="/nav.js"></script>
+<script src="fs/fs-data.js"></script><script src="fs/fs-engine.js?v=leanqa1"></script><script src="fs/fs-ui.js?v=leanqa1"></script><script src="fs/fs-ui2.js?v=leanqa1"></script><script type="module" src="fs/fs-3d.js?v=leanqa1"></script><script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script><script>(function(){var app=document.getElementById("fs-app"),b=document.getElementById("fs-hidep");if(!app||!b)return;var sh=document.createElement("button");sh.type="button";sh.className="fs-showp";sh.textContent="Show panels";sh.hidden=true;(document.getElementById("fs-scene")||app).appendChild(sh);function set(on){app.classList.toggle("fs-nop",on);b.textContent=on?"Show panels":"Hide panels";b.setAttribute("aria-pressed",String(on));sh.hidden=!on;setTimeout(function(){window.dispatchEvent(new Event("resize"))},30)}b.addEventListener("click",function(){set(!app.classList.contains("fs-nop"))});sh.addEventListener("click",function(){set(false)});document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA"||e.ctrlKey||e.metaKey)return;if(e.key==="h"||e.key==="H"){if(!document.getElementById("fs-game").hidden)set(!app.classList.contains("fs-nop"))}})})();</script>
 </body>
 </html>

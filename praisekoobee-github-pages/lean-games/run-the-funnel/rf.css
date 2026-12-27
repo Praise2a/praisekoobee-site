@@ -57,3 +57,31 @@
 .rf-keep{font-size:.8rem;color:#f2eee6;margin:8px 0;padding:7px 9px;border-left:3px solid #c9a961;background:rgba(201,169,97,.1)}
 .rf-fin{font-size:.78rem;line-height:1.5;color:#e8e2d6;margin:0 0 10px;padding:7px 9px;border-left:3px solid #6fb3ff;background:rgba(111,179,255,.1)}.rf-fin b{color:#f2eee6}
 .rf-prog{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}.rf-prog li{font-size:.76rem;color:#e8e2d6;line-height:1.35}.rf-prog small{display:block;color:#b9b2a8;font-size:.72rem;margin-top:2px}.rf-pbar{height:5px;background:rgba(255,255,255,.15);margin-top:3px}.rf-pbar i{display:block;height:100%;background:#c9a961}
+/* Keyboard alternative to selecting a crate in the 3D view. */
+#rf-sel .rf-ph2{display:block}
+.rf-project-select{display:block;width:100%;max-width:100%;font:inherit;color:#f2eee6;background:#27221d;border:1px solid #8e7953;padding:8px;margin:4px 0 10px}
+.rf-project-select:focus-visible{outline:2px solid #e0c786;outline-offset:2px}
+
+/* Playability: prominent cues, comfortable touch targets and compact camera controls. */
+.rf-next{padding:8px 10px;margin:0 0 10px;background:#2c302b;border-left:3px solid #a6c9a1;color:#f1eee6;font-size:.8rem;line-height:1.35}
+.rf-quick{padding-left:1.25rem;margin:10px 0 14px;font-size:.81rem;line-height:1.5;color:#e8e2d6}
+.rf-quick li{padding:2px 0}.rf-quick b{color:#e0c786}
+.rf-steps li[aria-current=step]{box-shadow:0 0 0 1px #e0c786}
+.rf-lbl-active{background:#d8b96c!important;color:#17130d!important;box-shadow:0 0 0 2px #f0d99a;font-weight:700!important}
+.rf-page .lf-chip[aria-pressed=true]{background:#c9a961;color:#17130d;border-color:#e0c786}
+.rf-page .lf-chip:disabled{opacity:.5;cursor:not-allowed}
+.rf-page .lf-panel .rf-opt,.rf-page .rf-lb,.rf-page .rf-project-select{min-height:44px}
+.rf-page .lf-mbtn{min-height:44px}
+@media(max-width:900px){
+ .rf-page .lf-topbar{justify-content:flex-start;gap:4px}
+ .rf-page .lf-chip{padding:8px;min-height:38px}
+ .rf-page .lf-panel.open{max-height:64%}
+ .rf-page .rf-key2{display:none}
+ .rf-page .nopanels .rf-key2{display:flex}
+ .rf-page .lf-app:not(.nopanels) .lf-hint{display:none}
+ .rf-page .lf-app.nopanels .lf-hint{display:block;bottom:65px;font-size:.67rem;max-width:95%;white-space:normal;text-align:center}
+}
+@media(max-width:900px){
+ .rf-page .lf-app:not(:has(.lf-panel.open)) .lf-hint{display:block;bottom:65px;font-size:.67rem;max-width:95%;white-space:normal;text-align:center}
+ .rf-page .lf-app:not(:has(.lf-panel.open)) .rf-key2{display:flex}
+}

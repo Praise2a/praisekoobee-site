@@ -59,5 +59,15 @@ ok(bad === 0, bad + " of " + n + " combinations gave an invalid run");
   const r5 = VM.simulate(f5, 40, { disrupt: false }); ok(r5.tail.fill > 0.9 && isFinite(r5.tail.fill), "a weekly truck with a big enough stock point still ships: " + r5.tail.fill);
   const f5s = VM.future(VM.reference()); f5s.shipEvery = 5; ok(VM.diagnose(f5s, VM.simulate(f5s, 40, { disrupt: true })).some((m) => /Trucks leave every 5 days/.test(m.t)), "small stock point flagged for weekly trucks");
 }
+{ // For sparse scheduled shipments, distinguish no orders due from a missed shipment.
+  const f = VM.current(); f.shipEvery = 60;
+  const r = VM.simulate(f, 40, {disrupt:false});
+  ok(r.tail.fill === null, "no scheduled truck in the tail means no on-time rate");
+  ok(r.daily.slice(1).every(d => d.dem === 0 && d.onTime === 0), "non-delivery days have zero due and zero on-time deliveries");
+  const a = VM.future(VM.reference()); a.shipEvery = 3; a.links[5].max = 1500;
+  const q = VM.simulate(a, 40);
+  ok(q.daily.every(d => d.onTime <= d.dem + 1e-6), "catch-up shipments do not count as on-time");
+  ok(q.tail.fill >= 0 && q.tail.fill <= 1, "tail on-time percentage is bounded");
+}
 console.log(n + " design combinations run; " + (fails ? fails + " checks failed" : "all checks passed"));
 process.exit(fails ? 1 : 0);

@@ -8,15 +8,15 @@
   function min1(s) { return (Math.round(s / 6) / 10).toFixed(1) + " min"; }
   function usd(x) { return "$" + Math.round(x).toLocaleString("en-US"); }
   var scenIdx = 0, sel = [], base, B, mode = "base", simT = 0, running = false, started = false, finished = false, speed = 60, view, lastT = 0, lastUi = 0, st, ranPlan = false, step = 1, maxStep = 1, sortAns = {}, sortDone = false;
-  var N = SD.ELS.length;
+  var N = SD.ELS.length, renderedBuild = null, activeCamera = "all";
 
   function scen() { return SD.SCEN[scenIdx]; }
   function rebuild(resetRun) {
     base = SD.build([], scen()); B = SD.build(sel, scen());
-    if (resetRun) { simT = 0; running = false; started = false; finished = false; $("sd-done").hidden = true; $("sd-done1").hidden = true; }
+    if (resetRun) { ranPlan = false; maxStep = Math.min(maxStep, 4); if ($("sd-pg5")) $("sd-pg5").disabled = true; simT = 0; running = false; started = false; finished = false; $("sd-done").hidden = true; $("sd-done1").hidden = true; }
     cur(); setRunLabels(); refresh(true);
   }
-  function cur() { var b = mode === "base" ? base : B; if (view) view.build(b); st = SD.at(b, simT); return b; }
+  function cur() { var b = mode === "base" ? base : B; if (view && renderedBuild !== b) { view.build(b); renderedBuild = b; } st = SD.at(b, simT); return b; }
 
   /* ---------- plan list ---------- */
   var boxes = {};
@@ -54,7 +54,7 @@
     var spent = SD.costOf(sel), bud = scen().budget;
     SD.INV.forEach(function (it) {
       var cb = boxes[it.id]; cb.checked = sel.indexOf(it.id) >= 0; var dis = "";
-      if (!cb.checked) { var t = sel.concat([it.id]); (it.excl || []).forEach(function () {}); var why = ""; if (it.needs && it.needs.some(function (n) { return sel.indexOf(n) < 0; })) why = "Needs " + SD.byId(SD.INV, it.needs.filter(function (n) { return sel.indexOf(n) < 0; })[0]).name.toLowerCase() + " first."; else if (spent + it.cost > bud) why = "Over budget."; dis = why; }
+      if (!cb.checked) { var replacementCost = SD.costOf(sel.filter(function (id) { return (it.excl || []).indexOf(id) < 0; })) + it.cost; var why = ""; if (it.needs && it.needs.some(function (n) { return sel.indexOf(n) < 0; })) why = "Needs " + SD.byId(SD.INV, it.needs.filter(function (n) { return sel.indexOf(n) < 0; })[0]).name.toLowerCase() + " first."; else if (replacementCost > bud) why = "Over budget."; dis = why; }
       cb.disabled = !!dis && !cb.checked; cb.parentNode.classList.toggle("off", !!dis && !cb.checked); cb.parentNode.title = dis; it._eff.textContent = effText(it);
       var late = B.per && it.conv && B.per[it.conv] && B.per[it.conv].late && cb.checked; if (late) it._eff.textContent += " Did not fit in the " + scen().window + " minute running window, so it stays in the stop.";
     });
@@ -82,6 +82,22 @@
     if (running && mode === m) { running = false; setRunLabels(); return; }
     if (mode !== m || finished) { mode = m; simT = 0; finished = false; started = false; $("sd-done").hidden = true; $("sd-done1").hidden = true; cur(); }
     started = true; running = true; setRunLabels();
+  }
+  function activeSeg(b) { return st && st.cur[0] || b.segs.find(function (s) { return s.from > simT; }); }
+  function chooseCamera(name) { activeCamera = name; if (view) view.goto(name); Array.prototype.forEach.call(doc.querySelectorAll("[data-cam]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.cam === name)); }); }
+  function focusActivity() { var q = activeSeg(mode === "base" ? base : B); chooseCamera(q ? ({press:"press",panel:"panel",qa:"qa",stage:"store",store:"store",kit:"tools",tools:"tools"}[q.loc] || "all") : "all"); }
+  function advanceActivity() { var b = cur(); running = false; started = true;
+    var points = b.segs.map(function (s) { return s.from; }).concat(b.tEnd).filter(function (x) { return x > simT + .01; });
+    simT = points.length ? points[0] : b.tEnd; if (simT >= b.tEnd) { complete(); return; }
+    setRunLabels(); refresh(true);
+  }
+  function updateActivity(b) {
+    var q = st && st.cur[0], next = activeSeg(b), pct = q ? Math.max(0, Math.min(100, (simT-q.from)/(q.to-q.from)*100)) : finished ? 100 : 0;
+    $("sd-action-name").textContent = finished ? "Changeover complete" : q ? (q.ext ? "EXTERNAL • " : "INTERNAL • ") + q.name : next ? "Up next: " + next.name : "Ready to compare";
+    $("sd-action-progress").textContent = q ? mm(Math.max(0,q.to-simT)) + " remaining in this activity" : finished ? "All 16 activities finished" : "Press Play or step through each activity.";
+    $("sd-action-fill").style.width = pct + "%";
+    $("sd-advance").disabled = step !== 1 && step !== 4 || finished;
+    $("sd-focus").disabled = !view;
   }
   function skip() { var b = cur(); simT = b.tEnd; running = false; started = true; complete(); }
   function complete() { finished = true; running = false; setRunLabels(); showDebrief(); refresh(true); if (mode === "plan" && step === 4) go(5); }
@@ -128,7 +144,7 @@
     var h = el("thead"), r = el("tr"); ["Step", "Before", "After"].forEach(function (x) { r.appendChild(el("th", null, x)); }); h.appendChild(r); t.appendChild(h);
     var tb = el("tbody"); SD.ELS.forEach(function (e) { var tr = el("tr"); tr.id = "sd-r" + e.id; var c1 = el("th"); c1.appendChild(el("span", "sd-n", String(e.id))); c1.appendChild(doc.createTextNode(e.name)); if (e.safe) c1.appendChild(el("em", "sd-lock", " Safety step, never shortened")); tr.appendChild(c1); tr.appendChild(el("td", null, String(e.t))); tr.appendChild(el("td", null)); tb.appendChild(tr); }); t.appendChild(tb); host.appendChild(t);
   }
-  function badge(td, ext, txt, better) { td.innerHTML = ""; td.appendChild(el("i", ext ? "sd-ext" : "sd-int", ext ? "EXT" : "INT")); td.appendChild(doc.createTextNode(" " + txt)); td.className = "sd-b" + (better ? " lf-better" : ""); }
+  function badge(td, ext, txt, better) { var key = String(ext)+"|"+txt+"|"+String(better); if (td._badge === key) return; td._badge=key; td.innerHTML = ""; td.appendChild(el("i", ext ? "sd-ext" : "sd-int", ext ? "EXT" : "INT")); td.appendChild(doc.createTextNode(" " + txt)); td.className = "sd-b" + (better ? " lf-better" : ""); }
   function fillSteps() {
     SD.ELS.forEach(function (e) { var p = B.per[e.id], tr = $("sd-r" + e.id);
       badge(tr.children[1], false, String(e.t), false);
@@ -185,7 +201,7 @@
   function refresh(force) {
     var b = cur(); $("sd-clock").textContent = mm(Math.min(simT, b.tEnd));
     $("sd-stopped").textContent = mm(st.stoppedFor) + " of " + mm(b.stopSec);
-    fillTable(); fillSteps(); fillCompare(); drawTimeline(); syncPlan();
+    fillTable(); fillSteps(); fillCompare(); drawTimeline(); syncPlan(); updateActivity(b);
   }
 
   /* ---------- the guided path ---------- */
@@ -196,11 +212,11 @@
   }
   function tabTo(id) { var b = $(id); if (b && !b.classList.contains("on")) b.click(); }
   function go(n) {
-    step = n; maxStep = Math.max(maxStep, n);
+    step = n; $("sd-action").hidden = n !== 1 && n !== 4; maxStep = Math.max(maxStep, n);
     for (var i = 1; i <= 5; i++) { $("sd-s" + i).hidden = i !== n; var pb = $("sd-pg" + i); if (pb) { pb.disabled = i > maxStep; pb.className = i === n ? "on" : i < n ? "past" : ""; if (i === n) pb.setAttribute("aria-current", "step"); else pb.removeAttribute("aria-current"); } }
     var want = n <= 2 ? "base" : "plan";
     if (mode !== want && !(n === 5)) { mode = want; simT = 0; running = false; finished = false; started = false; $("sd-done").hidden = true; }
-    if (n === 1 && mode === "base" && !finished) { simT = 0; }
+    if (n !== 1 && n !== 4) running = false;
     if (n === 2) buildSort();
     cur(); setRunLabels(); refresh(true);
     tabTo(n === 5 ? "sd-tab-m" : n === 4 ? "sd-tab-c" : "sd-tab-s");
@@ -232,8 +248,8 @@
     var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     if (running) { var b = cur(); simT += dt * speed; if (simT >= b.tEnd) { simT = b.tEnd; complete(); } }
     var b2 = mode === "base" ? base : B; st = SD.at(b2, simT); st.t = simT;
-    if (view) view.frame(b2, simT, st, { board: boardInfo(b2), speed: speed });
-    if (now - lastUi > 200) { lastUi = now; $("sd-clock").textContent = mm(Math.min(simT, b2.tEnd)); $("sd-stopped").textContent = mm(st.stoppedFor) + " of " + mm(b2.stopSec); if (running || finished) { fillSteps(); drawTimeline(); } }
+    if (view && !doc.hidden) view.frame(b2, simT, st, { board: boardInfo(b2), speed: speed, playing: running });
+    if (now - lastUi > 200) { lastUi = now; $("sd-clock").textContent = mm(Math.min(simT, b2.tEnd)); $("sd-stopped").textContent = mm(st.stoppedFor) + " of " + mm(b2.stopSec); updateActivity(b2); if (running || finished) { fillSteps(); drawTimeline(); } }
     requestAnimationFrame(loop);
   }
   function loadBest(goal) { var r = SD.best(scen(), goal); sel = r.sel; go(3); mode = "plan"; rebuild(true); syncPlan(); flash("Loaded the plan the model found. Go to the next step to run it."); }
@@ -246,21 +262,23 @@
     base = SD.build([], scen()); B = SD.build(sel, scen()); cur(); syncPlan(); refresh(true); setRunLabels();
     $("sd-run-base").addEventListener("click", function () { startMode("base"); });
     $("sd-run-plan").addEventListener("click", function () { startMode("plan"); });
+    $("sd-focus").addEventListener("click", focusActivity); $("sd-advance").addEventListener("click", advanceActivity);
     $("sd-skip").addEventListener("click", skip); $("sd-skip4").addEventListener("click", skip);
     $("sd-next1").addEventListener("click", function () { go(2); }); $("sd-back2").addEventListener("click", function () { go(1); }); $("sd-next2").addEventListener("click", function () { go(3); }); $("sd-back3").addEventListener("click", function () { go(2); });
     $("sd-next3").addEventListener("click", function () { go(4); }); $("sd-back4").addEventListener("click", function () { go(3); }); $("sd-back5").addEventListener("click", function () { go(3); }); $("sd-check").addEventListener("click", checkSort);
     buildProg();
-    $("sd-reset").addEventListener("click", function () { sel = []; scenIdx = 0; markScen(); sortAns = {}; sortDone = false; maxStep = 1; mode = "plan"; go(1); rebuild(true); syncPlan(); });
+    $("sd-reset").addEventListener("click", function () { sel = []; scenIdx = 0; markScen(); sortAns = {}; sortDone = false; chooseCamera("all"); $("sd-sortmsg").textContent = ""; maxStep = 1; mode = "plan"; go(1); rebuild(true); syncPlan(); });
     $("sd-best-stop").addEventListener("click", function () { loadBest("stop"); }); $("sd-best-year").addEventListener("click", function () { loadBest("year"); });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (b) { b.addEventListener("click", function () { speed = +b.dataset.speed; Array.prototype.forEach.call(doc.querySelectorAll("[data-speed]"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); }); });
-    Array.prototype.forEach.call(doc.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { if (view) view.goto(b.dataset.cam); }); });
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { chooseCamera(b.dataset.cam); }); });
     var app = $("sd-app");
     doc.addEventListener("keydown", function (e) { var tg = e.target && e.target.tagName; if (tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA") return; if (e.key === "h" || e.key === "H") app.classList.toggle("nopanels"); });
     [["sd-open-left", "sd-left", "sd-open-right", "sd-right"], ["sd-open-right", "sd-right", "sd-open-left", "sd-left"]].forEach(function (a) { $(a[0]).addEventListener("click", function () { var p = $(a[1]), o = $(a[3]); var open = !p.classList.contains("open"); p.classList.toggle("open", open); o.classList.remove("open"); $(a[0]).setAttribute("aria-expanded", open ? "true" : "false"); $(a[2]).setAttribute("aria-expanded", "false"); }); });
     Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (b) { b.addEventListener("click", function () { Array.prototype.forEach.call(doc.querySelectorAll("[data-tab]"), function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on ? "true" : "false"); $(x.getAttribute("aria-controls")).hidden = !on; }); drawTimeline(); }); });
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) $("sd-motion").hidden = false;
     window.SDTEST = { go: function (n) { maxStep = 5; go(n); },  cam: function (n) { if (view) view.goto(n); }, set: function (s, m) { sel = s || []; mode = m || "plan"; rebuild(true); syncPlan(); }, at: function (t) { simT = t; cur(); st = SD.at(mode === "base" ? base : B, simT); }, skip: skip, scen: function (i) { scenIdx = i; sel = []; markScen(); mode = "base"; rebuild(true); syncPlan(); }, mode: function (m) { mode = m; cur(); }, view: function () { return view; }, run: function () { return { B: B, base: base, simT: simT, mode: mode }; } };
-    go(1); lastT = performance.now(); requestAnimationFrame(loop);
+    if (window.innerWidth <= 900) { $("sd-left").classList.add("open"); $("sd-open-left").setAttribute("aria-expanded", "true"); }
+    chooseCamera("all"); go(1); lastT = performance.now(); requestAnimationFrame(loop);
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();

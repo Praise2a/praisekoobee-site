@@ -1,6 +1,6 @@
 /* Lean Factory Floor v2: a large 3D plant. three.js (MIT, vendored). Every model, texture and layout here is built for this page from basic shapes. */
 import * as THREE from "three";
-import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
+import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -31,6 +31,9 @@ const PRESETS = {
   fab:     { p: [10, 7.5, -2], t: [11, 1.2, -13] },
   paint:   { p: [28, 10, 0], t: [28, 1.6, -12.5] },
   assembly:{ p: [47, 8.5, 14], t: [47, 1, -2] },
+  motor:   { p: [46, 7.5, -1], t: [46, 1, -12] },
+  pump:    { p: [46, 7.5, -6], t: [46, 1, 4] },
+  test:    { p: [28, 7.5, -6], t: [28, 1, 4] },
   fg:      { p: [14, 8, 20], t: [11, 0.8, 8] },
   dock:    { p: [10, 14, 10], t: [-8, 0.5, -3] },
   yard:    { p: [-70, 40, -62], t: [-24, -1, -12] }
@@ -140,7 +143,8 @@ const SLOTS = BUF.map(function (pts) {
 LF.View = function (canvas, stage) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const compact = window.matchMedia("(max-width:900px)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, compact ? 1 : 1.25); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = (function () { const c = document.createElement("canvas"); c.width = 8; c.height = 256; const g = c.getContext("2d"), q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, "#6a8fba"); q.addColorStop(0.55, "#bccfe1"); q.addColorStop(1, "#e4ebf1"); g.fillStyle = q; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(); scene.fog = new THREE.Fog("#cfdbe6", 120, 280);
@@ -149,13 +153,13 @@ LF.View = function (canvas, stage) {
   const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = 1.5; controls.minDistance = 2.5; controls.maxDistance = 95; controls.screenSpacePanning = false;
   controls.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }; controls.listenToKeyEvents(canvas); controls.keyPanSpeed = 20; canvas.tabIndex = 0;
   camera.position.set(...PRESETS.plant.p); controls.target.set(...PRESETS.plant.t); controls.update();
-  const clampT = new THREE.Box3(new THREE.Vector3(-8, 0, -26), new THREE.Vector3(70, 6, 28));
+  const clampT = new THREE.Box3(new THREE.Vector3(-35, 0, -35), new THREE.Vector3(70, 6, 28));
 
   /* ---- light ---- */
   scene.add(new THREE.HemisphereLight("#dce8f4", "#756d63", 0.7));
   const sunDir = new THREE.Vector3(0.38, -0.62, 0.68).normalize();
   const sun = new THREE.DirectionalLight("#fff0d6", 2.7); sun.target.position.set(31, 0, -1); sun.position.copy(sun.target.position).addScaledVector(sunDir, -85); scene.add(sun, sun.target);
-  sun.castShadow = true; sun.shadow.mapSize.set(3072, 3072); const sc = sun.shadow.camera; sc.left = -52; sc.right = 52; sc.top = 36; sc.bottom = -36; sc.near = 20; sc.far = 190; sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.05;
+  sun.castShadow = true; sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048); const sc = sun.shadow.camera; sc.left = -52; sc.right = 52; sc.top = 36; sc.bottom = -36; sc.near = 20; sc.far = 190; sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.05;
   const fill = new THREE.DirectionalLight("#c8dcf5", 0.5); fill.position.set(70, 30, 60); scene.add(fill);
 
   /* ---- hall shell ---- */
@@ -190,7 +194,16 @@ LF.View = function (canvas, stage) {
   // storage zones: hatched yellow boxes
   function zone(x, z, w, d) { tape(x, z - d / 2, w, 0.12, Y); tape(x, z + d / 2, w, 0.12, Y); tape(x - w / 2, z, 0.12, d, Y); tape(x + w / 2, z, 0.12, d, Y); }
   zone(12, 11, 16, 9); zone(3, -15.5, 8, 9); zone(60, -19.5, 11, 5); zone(2.5, 10, 8, 9);
-  // forklift lanes
+  // Direction-coded floor arrows alongside the conveyor, outside the operator path.
+  // Geometry is merged with existing floor markings; there are no extra draw calls.
+  function routeArrow(x,z,angle) {
+    const c=Math.cos(angle), sn=Math.sin(angle), q=(dx,dz)=>[x+dx*c-dz*sn,z+dx*sn+dz*c];
+    const a=q(-0.35,0); box("matte","#d4e6ed",0.95,0.014,0.13,a[0],0.011,a[1],-angle);
+    [-1,1].forEach(function(sign){ const b=q(0.25,sign*0.20); box("matte","#d4e6ed",0.58,0.014,0.13,b[0],0.011,b[1],-angle+sign*0.6); });
+  }
+  [16,20,36,40].forEach(x=>routeArrow(x,-14.3,0));
+  [-8,-3,1].forEach(z=>routeArrow(58.5,z,Math.PI/2));
+  [39,35,23,20].forEach(x=>routeArrow(x,6.5,Math.PI));
   // stencils
   [["FABRICATION", 10, -20, 11], ["PAINT AND CURE", 28, -20, 12], ["MOTOR AND PUMP ASSEMBLY", 46, -20, 18], ["TEST AND PACK", 28, 14.6, 13], ["PUMP FITTING", 46, 14.6, 12], ["FINISHED GOODS", 11.5, 16.8, 13], ["INBOUND DOCK", 1, -21, 9], ["OUTBOUND DOCK", 1.5, 15.5, 10], ["REWORK", 60, -22, 5]].forEach(function (a) { scene.add(textPlane(a[0], a[3], 1.7, "#f3ead2", 150, a[1], a[2], 0, { opacity: 0.72 })); });
 
@@ -271,8 +284,25 @@ LF.View = function (canvas, stage) {
   [8, 20, 36, 52].forEach(function (x) { box("plastic", "#2f8a58", 1.6, 0.8, 0.06, x, 2.4, HZ0 + 0.25); box("plastic", "#c0392b", 0.35, 0.55, 0.18, x + 1.2, 1.2, HZ0 + 0.3); });
   // rework bench
   box("plastic", "#d9d6cf", 3.2, 0.05, 1.1, 61, TOP - 0.025, -19.8); [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { box("metal", "#3f474f", 0.07, TOP - 0.1, 0.07, 61 + a * 1.5, (TOP - 0.1) / 2, -19.8 + b * 0.5); }); });
-  // overhead area signs on columns
-  // (HTML labels cover this)
+  // Practical utilities and station shadow boards, behind cells and outside travel aisles.
+  // Static, vertex-coloured detail shares the existing three material meshes.
+  [-23.65,-23.48].forEach((z,i)=>{
+    box("metal",i ? "#c7a041" : "#6f899e",65,0.13,0.14,31,3.4+i*0.24,z);
+    [3,15,27,39,51,63].forEach(x=>box("metal","#53606a",0.15,0.24,0.24,x,3.4+i*0.24,z));
+  });
+  [10,28,46].forEach(x=>{
+    box("metal","#687784",0.13,1.3,0.13,x,2.75,-23.48);
+    box("plastic","#d8dfe2",0.68,0.83,0.24,x,1.9,-23.55);
+    box("plastic","#273c47",0.36,0.16,0.05,x,2.05,-23.4);
+    box("plastic","#2f8f5b",0.11,0.11,0.05,x-0.12,1.76,-23.39);
+    box("plastic","#b84835",0.11,0.11,0.05,x+0.12,1.76,-23.39);
+  });
+  // Dock opening impact-protection posts sit beside, not inside, vehicle lanes.
+  [-17.3,-11.7,6.7,12.3].forEach(z=>{
+    cyl("metal","#e5b83a",0.13,1.05,-5.3,0.53,z);
+    cyl("matte","#242a2d",0.14,0.16,-5.3,0.78,z);
+    cyl("metal","#393b3d",0.22,0.06,-5.3,0.03,z);
+  });
 
   // merged static meshes
   ["matte", "plastic", "metal"].forEach(function (k) { const g = merged(S[k]); const m = new THREE.Mesh(g, M[k]); m.castShadow = true; m.receiveShadow = true; scene.add(m); });
@@ -358,7 +388,7 @@ LF.View = function (canvas, stage) {
   const rwBoxes = []; for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.3, 0.37), new THREE.MeshStandardMaterial({ color: "#b5483c", roughness: 0.6 })); m.position.set(59.9 + (k % 3) * 0.6, TOP + 0.15, -19.5 - (k >> 1 > 0 ? 0 : 0) + (k > 2 ? 0.45 : -0.1)); m.castShadow = true; scene.add(m); rwBoxes.push(m); }
 
   /* ---- labels (HTML over the canvas) ---- */
-  const lblHost = document.createElement("div"); lblHost.className = "lf-lbls"; stage.appendChild(lblHost);
+  const lblHost = document.createElement("div"); lblHost.className = "lf-lbls"; lblHost.setAttribute("aria-hidden","true"); stage.appendChild(lblHost);
   function label(cls) { const d = document.createElement("div"); d.className = "lf-lbl " + (cls || ""); lblHost.appendChild(d); return d; }
   const tags = ST.map(function () { return label("lf-tag"); });
   const leadTag = label("lf-tag lf-tag-n"), fkATag = label("lf-tag lf-tag-n"), fkBTag = label("lf-tag lf-tag-n"), rwTag = label("lf-tag lf-tag-n");
@@ -366,26 +396,28 @@ LF.View = function (canvas, stage) {
   const zoneLbl = [["Weld frame", 10, 5.2, -12.5, ""], ["Paint and cure", 28, 7.3, -12.5, ""], ["Mount motor", 46, 5.2, -12.5, ""], ["Fit pump and pipes", 46, 3.9, 4, ""], ["Test and pack", 28, 3.9, 4, ""]];
   const plates = zoneLbl.map(function (z, i) { const d = label("lf-plate"); const b = document.createElement("b"); b.textContent = String(i + 1); const sp = document.createElement("span"); sp.className = "nm"; sp.textContent = "  " + z[0]; d.appendChild(b); d.appendChild(sp); return d; });
   const stockLbl = label("lf-plate lf-plate-s"), storeLbls = STORE.map(function (p, i) { const d = label("lf-plate lf-plate-s"); d.textContent = "Parts store"; return d; });
-  const v3 = new THREE.Vector3(); let W = 1000, H = 560;
+  const v3 = new THREE.Vector3(); let W = 1000, H = 560, lastW = 0, lastH = 0, lastPR = 0;
   function place(el, x, y, z) { v3.set(x, y, z).project(camera); if (v3.z > 1 || v3.z < -1 || Math.abs(v3.x) > 1.1 || Math.abs(v3.y) > 1.1) { el.style.visibility = "hidden"; return; } el.style.visibility = "visible"; el.style.transform = "translate(" + ((v3.x * 0.5 + 0.5) * W) + "px," + ((-v3.y * 0.5 + 0.5) * H) + "px) translate(-50%,-100%)"; }
   function floatNote(txt, cls) { const d = label("lf-float " + cls); d.textContent = txt; v3.set(-2, 3.2, 9.5).project(camera); d.style.left = ((v3.x * 0.5 + 0.5) * W) + "px"; d.style.top = ((-v3.y * 0.5 + 0.5) * H) + "px"; setTimeout(function () { d.remove(); }, 1500); }
   function setTag(el, txt, cls) { if (el._t !== txt || el._c !== cls) { el.textContent = txt; el.className = "lf-lbl lf-tag " + cls; el._t = txt; el._c = cls; } }
 
   /* ---- sizing, presets, adaptive quality ---- */
   function resize() {
-    W = stage.clientWidth || 1000; H = stage.clientHeight || Math.round(W * 0.5625); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); canvas.style.width = "100%"; canvas.style.height = "100%";
+    W = stage.clientWidth || 1000; H = stage.clientHeight || Math.round(W * 0.5625); if (W !== lastW || H !== lastH || pr !== lastPR) { if (pr !== lastPR) renderer.setPixelRatio(pr); renderer.setSize(W, H, false); lastW=W;lastH=H;lastPR=pr; } canvas.style.width = "100%"; canvas.style.height = "100%";
     camera.aspect = W / H; camera.fov = W / H < 1 ? 60 : 36; camera.updateProjectionMatrix(); freeFrame(camera, stage, W, H);
   }
   resize(); watchPanels(stage, resize);
   let tween = null;
-  function goto(name) { const p = PRESETS[name]; if (!p) return; tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
+  function goto(name) { const p = PRESETS[name]; if (!p) return; if (reducedMotion) { tween=null;camera.position.set(...p.p);controls.target.set(...p.t);controls.update();return; } tween = { t: 0, p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p.p), t1: new THREE.Vector3(...p.t) }; }
+  function adjust(action) { tween = null; if (action === "left") controls.rotateLeft(Math.PI/8); else if (action === "right") controls.rotateLeft(-Math.PI/8); else if (action === "in") controls.dollyIn(0.8); else if (action === "out") controls.dollyOut(0.8); controls.update(); }
+  controls.addEventListener("start",()=>{tween=null;});
   let lastFilled = 0, lastMissed = 0, clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, pickT = 0;
   LF.fps = 60;
   function reset(s) { units.forEach(function (r) { }); units.clear(); gone.length = 0; lastFilled = s ? s.filled : 0; lastMissed = s ? s.missed : 0; boardLast = -1; shadowTick = 0; }
 
   function frame(s, tReal, frac) {
-    const now = performance.now(), dt = Math.min(0.1, (now - clockT) / 1000); clockT = now; const t = now / 1000, P = LF.params, c = s.cfg, f = frac || 0;
-    frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; LF.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; }
+    const now = performance.now(), actualDt = Math.max(0,(now-clockT)/1000), dt = Math.min(0.1,actualDt); clockT = now; const t = now / 1000, P = LF.params, c = s.cfg, f = frac || 0;
+    if(actualDt>2){frames=0;acc=0;} else {frames++; acc += actualDt;} if (acc > 1.5) { const fps = frames / acc; LF.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 1.5); const k = tween.t * tween.t * (3 - 2 * tween.t); camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
     binMesh.visible = c.pou; kanG.visible = c.pull;
@@ -411,7 +443,7 @@ LF.View = function (canvas, stage) {
       const lamp = S.state === "andon" ? 2 : (S.state === "working" ? 0 : 1), tw = towers[i], cols = ["#2ee06f", "#ffbe1f", "#ff3b2b"];
       for (let L = 0; L < 3; L++) tw.lamps[L].material.emissiveIntensity = L === lamp ? 2.8 : 0.05;
       tw.glow.material.color.set(cols[lamp]); tw.glow.position.y = 1.0 + lamp * 0.1 + 0.05; tw.glow.material.opacity = 0.55 + (lamp === 2 ? 0.3 * Math.sin(t * 9) : 0);
-      let txt, cls; if (S.state === "andon") { txt = "Andon: fixing a defect"; cls = "bad"; } else if (S.state === "starved") { txt = "Waits for work"; cls = "warn"; } else if (S.state === "blocked") { txt = "Waits: next is full"; cls = "warn"; } else if (walking && mode === "walk") { txt = "Walking to the parts store"; cls = "info"; } else { txt = P.verbs[i]; cls = "ok"; }
+      let txt, cls; if (S.state === "andon") { txt = "Andon: fixing a defect"; cls = "bad"; } else if (S.state === "starved") { txt = "Waits for work"; cls = "warn"; } else if (S.state === "blocked") { txt = "Waits: next is full"; cls = "warn"; } else if (walking && mode === "walk") { txt = "Walking to the parts store"; cls = "info"; } else { txt = P.verbs[i] + (S.unit && S.dur ? " · " + Math.floor(Math.min(1,prog/S.dur)*20)*5 + "%" : ""); cls = "ok"; }
       setTag(tags[i], txt, cls); place(tags[i], w.cur.x, 2.05, w.cur.z); place(plates[i], zoneLbl[i][1], zoneLbl[i][2], zoneLbl[i][3]);
     }
     // team leader
@@ -449,9 +481,9 @@ LF.View = function (canvas, stage) {
     lastFilled = s.filled; lastMissed = s.missed;
     LF.info = renderer.info.render;
     const far = camera.position.distanceTo(controls.target) > 55; storeLbls.forEach(function (d) { if (far) d.style.visibility = 'hidden'; }); if (far) { stockLbl.style.visibility = 'hidden'; }
-    shadowTick++; if (shadowTick % 2 === 0) renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
+    shadowTick++; if (shadowTick % (LF.fps < 28 || compact ? 4 : 2) === 0) renderer.shadowMap.needsUpdate = true;
+    renderer.render(scene, camera); LF.renderFrames = (LF.renderFrames || 0) + 1;
   }
   if (reducedMotion) fleet.setMotion(false);
-  return { frame, resize, reset, goto, canvas, renderer, fleet };
+  return { frame, resize, reset, goto, adjust, canvas, renderer, fleet };
 };

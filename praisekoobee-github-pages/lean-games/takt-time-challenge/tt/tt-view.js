@@ -6,8 +6,8 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { freeFrame, watchPanels } from "../../lg-free.js";
-import { buildFactory, STX, BELT_Y, DOCK_X, machineX, Mb } from "./tt-factory.js";
+import { freeFrame, watchPanels } from "../../lg-free.js?v=leanqa1";
+import { buildFactory, STX, BELT_Y, DOCK_X, machineX, Mb } from "./tt-factory.js?v=leanqa1";
 
 const ZOFF = 300, SLOT = 0.98, BATCH = 24, TRANSIT = 60;
 const PCOL = { A: 0x6fb0ee, B: 0x4fe0a8, C: 0xf3a04a };
@@ -20,7 +20,8 @@ export function createView(canvas, stage, labelRoot, opts) {
   opts = opts || {};
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.lite, powerPreference: "high-performance" }); } catch (e) { return null; }
   const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
+  const compact = window.matchMedia("(max-width:900px), (pointer:coarse)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite || compact ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = !opts.lite; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0x14181c, 1);
   const scene = new THREE.Scene(); applySky(THREE, scene);
@@ -33,7 +34,7 @@ export function createView(canvas, stage, labelRoot, opts) {
   const PRESETS = { split: { p: [8, 36, 158], t: [8, 2, -3] }, all: { p: [8, 22, 64], t: [10, 3, -3] }, top: { p: [3, 92, 16], t: [3, 0, -1] }, dock: { p: [24, 15, 38], t: [38, 1.5, 6] }, board: { p: [0, 14, 34], t: [0, 13, -24] } };
   STX.forEach((x, s) => { PRESETS["s" + s] = { p: [x + 5, 10, 20], t: [x, 2.0, -1.4] }; });
   let tween = null;
-  function go(name, instant) { const q = PRESETS[name]; if (!q) return; const p1 = new THREE.Vector3(...q.p), t1 = new THREE.Vector3(...q.t), W = stage.clientWidth || 1200; if (name === "all" && W < 900) { const f = W < 600 ? 2.4 : 1.55; p1.sub(t1).multiplyScalar(f).add(t1); } if (instant || reduced) { camA.position.copy(p1); controls.target.copy(t1); tween = null; } else tween = { t: 0, p0: camA.position.clone(), p1, t0: controls.target.clone(), t1 }; }
+  function go(name, instant) { const q = PRESETS[name]; if (!q) return; const p1 = new THREE.Vector3(...q.p), t1 = new THREE.Vector3(...q.t), W = stage.clientWidth || 1200; if (name === "all" && W < 900) { const f = W < 600 ? 2.4 : 1.55; p1.sub(t1).multiplyScalar(f).add(t1); } if (instant || reduced) { camA.position.copy(p1); controls.target.copy(t1); tween = null; } else tween = { t: 0, started: performance.now(), p0: camA.position.clone(), p1, t0: controls.target.clone(), t1 }; }
   camA.position.set(...PRESETS.all.p); controls.target.set(...PRESETS.all.t);
 
   /* ---------- factory instances (0: the factory you are working on, 1: the baseline, for the side-by-side view) ---------- */
@@ -43,7 +44,7 @@ export function createView(canvas, stage, labelRoot, opts) {
   function makeInstance(k) {
     const F = buildFactory(), I = { k, F, sim: null, par: false, cam: k ? camB : camA, px: new Float32Array(900), py: new Float32Array(900), pz: new Float32Array(900), seen: new Uint8Array(900), lab: [], wk: [], lights: [], shipV: 0, lastBoard: -1, cfg: null, scn: null, nextHaulFlag: 0 };
     F.root.position.z = k ? ZOFF : 0; scene.add(F.root);
-    const sun = new THREE.DirectionalLight(0xfff4e2, 2.6); sun.position.set(30, 60, 36 + (k ? ZOFF : 0)); sun.target.position.set(-2, 0, k ? ZOFF : 0); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
+    const sun = new THREE.DirectionalLight(0xfff4e2, 2.6); sun.position.set(30, 60, 36 + (k ? ZOFF : 0)); sun.target.position.set(-2, 0, k ? ZOFF : 0); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
     const sc = sun.shadow.camera; sc.left = -58; sc.right = 58; sc.top = 40; sc.bottom = -40; sc.near = 5; sc.far = 170; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target); I.sun = sun;
     // fleet: dock with customer truck, floor with operators and a supervisor
     const fg = new THREE.Group(); fg.position.set(DOCK_X, 1.2, 11.9); fg.rotation.y = Math.PI / 2; F.root.add(fg);
@@ -162,7 +163,7 @@ export function createView(canvas, stage, labelRoot, opts) {
       if (l.kind === "plate") {
         const st = S ? S.stat[l.s].mach.map((mc) => mc.state) : ["idle"]; let worst = st[0]; const rank = { down: 6, noop: 6, minor: 5, short: 5, blocked: 3, starved: 2, run: 1, idle: 0 }; st.forEach((q) => { if ((rank[q] || 0) > (rank[worst] || 0)) worst = q; });
         const txt = S ? (STATE_TXT[worst] || "") : "Ready"; l.el.querySelector(".st").textContent = txt; l.el.querySelector(".st").style.color = STATE_COL[worst] || "#9fb3c6";
-        const ct = d.ct ? d.ct[l.s] : null; l.el.querySelector(".ct").textContent = ct == null ? "" : (Math.floor(ct) + ":" + String(Math.round((ct % 1) * 60)).padStart(2, "0") + " per unit" + (l.s === 2 && I.par ? " x2 presses" : ""));
+        const ct = d.ct ? d.ct[l.s] : null; l.el.querySelector(".ct").textContent = ct == null ? "" : (window.TT.fmtMin(ct) + " per unit" + (l.s === 2 && I.par ? " x2 presses" : ""));
         l.el.classList.toggle("tt-bn", highlight === l.s);
       } else if (l.kind === "q") { const q = S ? S.stat[l.s].buf.length : 0; l.el.textContent = "Queue " + q; l.el.style.display = q > 0 && (I.k === 0 || compare) ? "" : "none"; l.el.classList.toggle("tt-full", S && q >= S.cap); }
       else if (l.kind === "gap") { const g = I.gap || 0; l.el.textContent = g ? g + " units behind takt (red outlines)" : "On pace"; l.el.style.display = g && (I.k === 0 || compare) ? "" : "none"; }
@@ -179,7 +180,7 @@ export function createView(canvas, stage, labelRoot, opts) {
   function frame(dtO) {
     const now = performance.now(), dt = dtO != null ? dtO : Math.min(0.1, (now - clockT) / 1000); clockT = now; api.dt = dt;
     if (dtO == null) { frames++; acc += dt; if (acc > 1.5) { const fps = frames / acc; api.fps = fps; if (fps < 24 && pr > 0.7) { pr = Math.max(0.7, pr * 0.85); resize(); } else if (fps > 52 && pr < MAXPR) { pr = Math.min(MAXPR, pr * 1.1); resize(); } frames = 0; acc = 0; } }
-    if (tween) { tween.t = Math.min(1, tween.t + dt / 1.0); const k = ease(tween.t); camA.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
+    if (tween) { tween.t = Math.min(1, (now-tween.started)/1000); const k = ease(tween.t); camA.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k); if (tween.t >= 1) tween = null; }
     controls.target.clamp(clampT.min, clampT.max); controls.update();
     camB.position.copy(camA.position).z += ZOFF; camB.quaternion.copy(camA.quaternion);
     inst.forEach((I) => {
@@ -187,14 +188,14 @@ export function createView(canvas, stage, labelRoot, opts) {
       placeUnits(I); I.floor.update(dt); I.dockFleet.update(dt);
       const S = I.sim;
       for (let s = 0; s < 5; s++) { const mcs = S ? S.stat[s].mach : [], lights = I.lights[s];
-        lights.forEach((lm, k) => { const st = mcs[k] ? mcs[k].state : "idle", c = new THREE.Color(STATE_COL[st] || "#9fb3c6"); lm.material.color.copy(c); lm.material.emissive.copy(c); lm.material.emissiveIntensity = st === "down" ? 1.0 + Math.sin(now / 150) * 0.9 : 1.2; });
+        lights.forEach((lm, k) => { const st = mcs[k] ? mcs[k].state : "idle"; if (lm.userData.state !== st) { lm.userData.state = st; lm.material.color.set(STATE_COL[st] || "#9fb3c6"); lm.material.emissive.copy(lm.material.color); } lm.material.emissiveIntensity = st === "down" ? 1.0 + Math.sin(now / 150) * 0.9 : 1.2; });
         const w = k2w(I, s, 0); if (w) w.active = !mcs[0] ? 0.3 : mcs[0].state === "run" ? 1 : 0.15; }
       if (I.par && I.wk2) I.wk2.active = S && S.stat[2].mach[1] && S.stat[2].mach[1].state === "run" ? 1 : 0.15;
       if (I.k === 0) { I.ring.visible = highlight >= 0; if (highlight >= 0) { I.ring.position.x = I.par && highlight === 2 ? STX[2] : STX[highlight]; I.ring.position.z = -2.0; const sc = 1 + Math.sin(now / 280) * 0.07 + (highlight === 2 && I.par ? 0.6 : 0); I.ring.scale.set(sc * (highlight === 2 && I.par ? 1.5 : 1), sc, sc); } }
       else { I.ring.visible = highlight >= 0; if (highlight >= 0) { I.ring.position.x = STX[highlight]; I.ring.position.z = -2.0; } }
       tmr += dt; boardDraw(I);
     });
-    shadowTick++; if (shadowTick % 3 === 0) renderer.shadowMap.needsUpdate = true;
+    shadowTick++; if (shadowTick % (compact ? 6 : 4) === 0) renderer.shadowMap.needsUpdate = true;
     render();
   }
   const k2w = (I, s, k) => I.wk[s];
