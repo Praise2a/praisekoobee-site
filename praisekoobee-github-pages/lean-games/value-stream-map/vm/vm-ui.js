@@ -317,7 +317,7 @@
     var run = curRun(), which = U.plant === "fut" ? "fut" : "cur", s = snap(which, U.hour), day = Math.min(39, Math.floor(U.hour / 15)), st = which === "fut" ? U.fut : cur;
     var dd = run.daily[day], rate = dd.prod.map(function (q, i) { return Math.min(1, q / VM.cap(st.procs[i])); });
     var status = rate.map(function (r, i) { var down = U.disrupt && VM.EVENTS.some(function (e) { return e.day === day && e.proc === i && (U.hour % 15) >= e.from && (U.hour % 15) < e.from + e.hours; }); return down ? "r" : (r < 0.35 ? "a" : "g"); });
-    if (view) { view.setStock(s.st); view.setRun({ rate: rate, status: status }); }
+    if (view) { view.setStock(s.st); view.setRun({ rate: rate, status: status, day: day, playing: U.playing, speed: U.speed }); }
     var de = $("vm-day"); if (de) { var nd = String(day + 1); if (de.textContent !== nd) { de.textContent = nd; var ev = VM.EVENTS.filter(function (e) { return U.disrupt && e.day === day; })[0], eb = $("vm-evt"); if (eb) { eb.hidden = !ev; eb.innerHTML = ev ? "<p><b>Day " + (day + 1) + ":</b> " + esc(ev.text) + ".</p>" : ""; } } }
     var sl = $("vm-day-r"); if (sl && U.playing) sl.value = Math.floor(U.hour);
     var cu = $("vm-cursor"); if (cu) { var x = 60 + (U.hour / 599) * (CH.W - 80); cu.setAttribute("x1", x); cu.setAttribute("x2", x); }
@@ -389,6 +389,7 @@
   }
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view && view.goto(b.getAttribute("data-cam")); }); });
+    var mo = $("vm-motion"); if (mo) { var syncMo = function () { var on = !view || view.motion !== false; mo.setAttribute("aria-pressed", on); mo.textContent = "Vehicles: " + (on ? "on" : "off"); }; mo.addEventListener("click", function () { if (view && view.setMotion) view.setMotion(!view.motion); syncMo(); }); setTimeout(syncMo, 400); }
     $("vm-v-plant").addEventListener("click", function () { dockView("plant"); }); $("vm-v-split").addEventListener("click", function () { dockView("split"); }); $("vm-v-map").addEventListener("click", function () { dockView("map"); });
     $("vm-t-cur").addEventListener("click", function () { setTab("cur"); }); $("vm-t-fut").addEventListener("click", function () { peekOpen("fut"); }); $("vm-t-run").addEventListener("click", function () { peekOpen("run"); });
     function panelHide(h) { $("vm-app").classList.toggle("phide", h); $("vm-show-panel").hidden = !h; $("vm-hide-panel").setAttribute("aria-expanded", String(!h)); $("vm-show-panel").setAttribute("aria-expanded", String(!h)); insets($("vm-dock").getAttribute("data-view")); $("vm-sr").textContent = h ? "Steps panel hidden. Use the Show steps panel button at the top left to bring it back." : "Steps panel shown."; (h ? $("vm-show-panel") : $("vm-hide-panel")).focus(); }
