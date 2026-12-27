@@ -1,3 +1,4 @@
+import {studies} from './studies.js'
 import {analyze,lessons,fmt} from './methods.js'
 import {esc,plot} from './plot.js'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
@@ -16,6 +17,7 @@ function load(data,name){
  $('response').value=columns.length-1
  $('factor').value=Math.max(0,columns.length-2)
  $('method').value=columns.length<2?1:0
+ $('mode').selectedIndex=0
  sheet();method()
 }
 function sheet(){
@@ -23,19 +25,113 @@ function sheet(){
  $('sheet').innerHTML='<table><thead><tr><th>#</th>'+columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map((v,j)=>'<td><input aria-label="Row '+(i+1)+' '+esc(columns[j])+'" data-row="'+i+'" data-col="'+j+'" value="'+esc(v)+'"></td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 function invalidate(reason='Data or settings changed. Run analysis to update the report.'){
- model=null;$('msg').textContent=reason;$('result').textContent='';$('plot').textContent='';$('counts').textContent='';$('heading').textContent='';$('actions').hidden=$('settings').hidden=true
+ $('waiting').textContent=''
+ model=null;if(step===7)showStep(step);$('msg').textContent=reason;$('result').textContent='';$('plot').textContent='';$('counts').textContent='';$('heading').textContent='';$('actions').hidden=$('settings').hidden=true
 }
-$('sheet').oninput=e=>{const d=e.target.dataset;rows[d.row][d.col]=e.target.value;invalidate()}
-$('add').onclick=()=>{if(rows.length>=2000)return;rows.push(columns.map(()=>''));sheet();invalidate();$('sheet').querySelector('tr:last-child td input').focus()}
-function method(){
+$('sheet').oninput=e=>{const d=e.target.dataset;rows[d.row][d.col]=e.target.value;showStep(step);invalidate()}
+$('add').onclick=()=>{if(rows.length>=2000)return;rows.push(columns.map(()=>''));sheet();showStep(step);invalidate();$('sheet').querySelector('tr:last-child td input').focus()}
+const guided=()=>$('mode').selectedIndex===0
+const challenge=()=>$('mode').selectedIndex===2
+const sample=()=>JSON.stringify([columns,...rows])===JSON.stringify(example)
+const steps=['Overview','Problem Statement','Theory','Data Collection','Minitab Procedure','Analysis','Graphs','Interpretation','Recommendations','Assessment']
+let step=1
+function interpret(){
+ const {all,groups,keys,data,note}=model
+ if(k===0)return note+' '+keys.map((key,j)=>key+' mean = '+fmt(groups[j].m)).join(' · ')+'.'
+ if(k===1)return 'Mean '+fmt(all.m)+' · Median '+fmt(all.med)+' · Standard deviation '+fmt(all.s)+'.'
+ if(k===2)return 'The '+all.n+' observations range from '+fmt(all.lo)+' to '+fmt(all.hi)+'. Compare the frequencies across that range.'
+ if(k===3)return 'Interquartile ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.q3-g.q1)).join(' · ')
+ if(k===4)return 'Observed ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.lo)+' to '+fmt(g.hi)).join(' · ')
+ if(k===5)return 'Pearson r = '+fmt(model.tables[0][2][0][1])+'. '+note
+ if(k===6)return 'Mean minus target = '+fmt(all.m-$('target').valueAsNumber)+'. '+note
+ return 'Expected change per +0.01 X = '+fmt(.01*model.slope)+' units of Y. '+note
+}
+function showStep(i){
+ step=i
+ const a=studies[k], [name,path,procedure,concept]=lessons[k]
+ const sections=[
+  [name,a.title,a.aim,'Why this method?',a.why],
+  [a.title,'Problem statement',a.problem,'Business impact',a.impact,'Study objective',a.aim],
+  ['Method selection',name,a.why,'Mathematical foundation',a.theory,'Conditions and limits',concept],
+  ['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
+  [name+' in Minitab',path,procedure,'Example worksheet','Choose Wall_mm as the response.'+([5,7].includes(k)?' Use Strip_mm as X.':[0,3,4].includes(k)?' Group by Shift.':k===6?' Set the target to 5.00 mm.':'')+' Verify options against your software version.'],
+  ['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
+  ['Read the figure','Graph guide',concept],
+  ['Interpret the evidence','Reading the results',a.read],
+  ['Engineering decision','Follow-up and verification',a.act],
+  ['Check your reasoning','Practice','Answer the question below and explain what additional data would change your decision.']
+ ]
+ const [title,...parts]=sections[i]
+ const detail=parts.map((v,j)=>j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
+ const hint=!guided()&&![1,5,9].includes(i)
+ const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
+ $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
+ '<small>'+(sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
+ Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+steps.forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name
+ b.onclick=()=>{
+  showStep(i)
+  if(i===5){$('method').focus();$('method').scrollIntoView({block:'center'})}
+  if(i===6){if(!model)run();$(model?'plot':'msg').scrollIntoView({block:'center'})}
+  if(i===9){$('lesson').hidden=false;$('lesson').scrollIntoView({block:'center'})}
+ }
+ $('steps').append(b)
+})
+$('case').innerHTML=studies.map((s,i)=>'<option value="'+i+'">'+esc(s.title)+'</option>').join('')
+$('choice').innerHTML='<option value="">Select a method</option>'+[...$('method').options].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>o.outerHTML).join('')
+function startCase(){
+ const a=studies[+$('case').value]
+ $('prompt').innerHTML='<p>'+a.problem+'</p><p>'+a.aim+'</p><small>Synthetic pipe mill data · Strip_mm is incoming steel thickness. Wall_mm is finished thickness.</small>'
+ $('reason').value=$('judgment').textContent=$('choice').value=''
+ document.body.classList.add('blind')
+ invalidate('')
+}
+$('case').onchange=startCase
+$('mode').onchange=()=>{
+ if(challenge()&&!sample()){
+  if(!confirm('The challenge uses the original example. Replace the current sheet? Export first to keep your edits.')){$('mode').selectedIndex=0;method();return}
+  load(example,'Pipe mill · Wall thickness');$('mode').selectedIndex=2
+ }
+ if(challenge())$('case').selectedIndex=Math.floor(Math.random()*studies.length)
+ method()
+}
+$('choice').onchange=$('reason').oninput=()=>{
+ $('judgment').textContent=''
+ document.body.classList.add('blind')
+ invalidate('')
+}
+$('submit').onclick=()=>{
+ if(!$('choice').value||$('reason').value.trim().length<15){$('judgment').textContent='Choose a method and explain your reasoning in at least 15 characters.';return}
+ if($('choice').value!==$('case').value){$('judgment').textContent='Try another primary method. Consider whether the objective asks for a test, a prediction or a specific visual comparison.';return}
+ $('method').value=$('choice').value
+ method(true)
+ $('judgment').textContent='Method matches this exercise. Self-review your explanation against the rationale below. '+studies[k].why+' Select your columns and run the study.'
+}
+function method(unlocked=false){
+ $('method').disabled=challenge()
+ for(const cell of document.querySelectorAll("#sheet input"))cell.readOnly=challenge()
+ document.body.classList.toggle('blind',challenge()&&unlocked!==true)
+ $('challenge').hidden=!challenge()
+ $('steps').hidden=$('brief').hidden=challenge()
+ $('badge').textContent=challenge()?'Independent investigation':'Study brief · '+(+$('method').value+1)+' of '+lessons.length
+ if(challenge()&&unlocked!==true){startCase();return}
  k=Number($('method').value)
  $('custom').value=''
  $('by').hidden=![0,3,4,5,7].includes(k)
  $('xlabel').textContent=[5,7].includes(k)?'Predictor (X)':'Factor'
- if([5,7].includes(k)&&!rows.every(r=>Number.isFinite(+r[$('factor').value])))$('factor').value=0
+ if(sample()){
+  $('factor').value=[5,7].includes(k)?1:2
+  $('response').value=3
+  $('target').value=5
+  $('level').value=95
+ }else if([5,7].includes(k)&&!rows.every(r=>Number.isFinite(+r[$('factor').value])))$('factor').value=0
  $('param').hidden=k!==6;$('confidence').hidden=![0,6].includes(k)
  const [title,path,steps,concept,q,right,wrong,why]=lessons[k]
- $('lesson').innerHTML='<span class="tag">Guided practice · '+(k+1)+' of '+lessons.length+'</span><h3>'+title+' in Minitab</h3><strong>'+path+'</strong><p>'+steps+'</p><p>'+concept+'</p><h3>Knowledge check</h3><p>'+q+'</p><div id="options"></div><p role="status" id="feedback"></p>'
+ $('lesson').innerHTML='<span class="tag">Assessment · '+(k+1)+' of '+lessons.length+'</span><h3>Knowledge check</h3><p>'+q+'</p><div id="options"></div><p role="status" id="feedback"></p>'
+ $('teach').click()
+ showStep(1)
  const answers=[right,wrong]
  if(k%2===0)answers.reverse()
  for(const answer of answers){
@@ -46,7 +142,8 @@ function method(){
   }
   $('options').append(b)
  }
- run()
+ if(guided())run()
+ else{invalidate('');$('waiting').textContent='Review the worksheet, choose your settings and run the analysis.'}
 }
 function draw(){
  if(!model)return
@@ -61,14 +158,21 @@ function run(){
   $('heading').textContent=lessons[k][0]+' · '+columns[y]+($('by').hidden?'':' by '+columns[x])
   $('counts').textContent=model.all.n+' observations · '+(rows.length-model.all.n)+' omitted'+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
   $('result').innerHTML=model.tables.map(([title,h,body])=>'<h3>'+title+'</h3><div class="scroll"><table><tr>'+h.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?fmt(v):esc(v))+'</td>').join('')+'</tr>').join('')+'</table></div>').join('')+(model.note?'<p class="note">'+model.note+'</p>':'')
-  $('actions').hidden=false;draw()
+  $('actions').hidden=false;draw();if(step===7)showStep(step)
+  if(challenge()){
+   const debrief=document.createElement('div')
+   debrief.innerHTML='<h3>Defend your recommendation</h3><p>'+studies[k].read+'</p><label>Record one estimate, a limitation and your verification plan<textarea rows="3"></textarea></label><details><summary>Compare with the engineering follow-up</summary><p>'+studies[k].act+'</p></details>'
+   $('result').append(debrief)
+  }
  }catch(e){invalidate(e.message)}
 }
 $('run').onclick=run;$('method').onchange=method
-for(const id of ['response','factor','target','level'])$(id).onchange=()=>{$('custom').value='';run()}
+for(const id of ['response','factor','target','level'])$(id).onchange=()=>{$('custom').value='';if(guided())run();else invalidate()}
 $('target').oninput=()=>invalidate()
 for(const id of ['teach','stats'])$(id).onclick=()=>{
  $('lesson').hidden=id==='stats'
+ $('study').hidden=id==='stats'&&!challenge()
+ document.body.classList.toggle('statistical',id==='stats')
  for(const b of ['teach','stats'])$(b).setAttribute('aria-pressed',b===id)
 }
 $('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden}
@@ -103,7 +207,7 @@ function list(){
  lessons.forEach(([name,path],i)=>{
   if(!(name+path).toLowerCase().includes(q))return
   const b=document.createElement('button');b.textContent=(done.has(i)?'✓ ':'')+name
-  b.onclick=()=>{dialog.close();$('method').value=i;$('teach').click();method();$('method').focus()}
+  b.onclick=()=>{dialog.close();$('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()}
   $('list').append(b)
  })
  const groups=new Map()
@@ -117,7 +221,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=study2')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}
