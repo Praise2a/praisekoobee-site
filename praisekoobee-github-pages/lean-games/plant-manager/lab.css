@@ -259,3 +259,12 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 
 /* Applied engineering study suite. */
 .fyStudies,.fyStudies .fyEnterpriseBlock{min-width:0;max-width:100%}.studyHero{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:18px;border-radius:9px;background:linear-gradient(120deg,#15384b,#337477);color:white}.studyHero h3{color:white;margin:5px 0}.studyHero small,.studyHero p{color:#d4eeea}.studyHero>b{font-size:11px;background:#e0f2eb;color:#225b50;padding:8px;border-radius:16px;white-space:nowrap}.studyCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.studyCards article{display:grid;gap:6px;align-content:start;padding:12px;background:linear-gradient(145deg,#fff,#edf6f6);border:1px solid #cadde1;border-radius:8px;min-width:0}.studyCards small{font-size:12px;color:#526f7e;font-weight:700}.studyCards b{font-size:19px;color:#19495f;overflow-wrap:anywhere}.studyCards span{font-size:12px;color:#4f6c78}.studyTable table{min-width:750px}.studyTable td{overflow-wrap:anywhere}.fyStudies .row{align-items:end;flex-wrap:wrap}.fyStudies .muted{font-size:13px;line-height:1.5}@media(max-width:650px){.studyHero{padding:12px;flex-wrap:wrap}.studyCards{grid-template-columns:repeat(2,minmax(0,1fr))}.studyCards article{padding:10px}.studyCards b{font-size:17px}}
+/* People development and resilience data remain inside the workspace at every width. */
+#fyTalent .studyTable,#fyDisruptions .studyTable{max-width:100%;overflow:auto;max-height:420px;border:1px solid #d7e2e5;border-radius:8px;margin:10px 0}
+#fyTalent .studyTable thead th,#fyDisruptions .studyTable thead th{position:sticky;top:0;z-index:1;background:#e7f0f1;text-align:left}
+#fyTalent .studyTable tbody tr:nth-child(even),#fyDisruptions .studyTable tbody tr:nth-child(even){background:#f5f9fa}
+#fyTalent fieldset,#fyDisruptions fieldset{display:flex;flex-wrap:wrap;gap:8px;align-items:end;min-width:0}
+#fyTalent fieldset article{flex:1 1 240px;min-width:0;border:1px solid #d7e2e5;border-radius:8px;padding:12px;margin:4px}
+#fyTalent fieldset article select{max-width:100%;white-space:normal}
+#fyDisruptions .workforceRecord{align-items:center;gap:12px;margin:8px 0}
+@media(max-width:650px){#fyTalent fieldset,#fyDisruptions fieldset{display:grid;grid-template-columns:minmax(0,1fr)}#fyTalent fieldset select,#fyDisruptions fieldset select{max-width:100%}#fyDisruptions .workforceRecord{flex-wrap:wrap}}

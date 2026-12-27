@@ -76,7 +76,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
- const aux=plan.auxiliary||null,weather=plan.weather||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
+ const disruption=plan.disruption||null,aux=plan.auxiliary||null,weather=plan.weather||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
  if(plan.predictive)row.predictive=structuredClone(plan.predictive)
  if(aux){row.auxiliary=structuredClone(aux);row.maintenance+=aux.cost;for(const w of aux.work)row.events.push(w.id+' · '+w.asset+' · '+(w.type==='CM'?'auxiliary fault / repair':'auxiliary service')+' · '+w.cost+' USD')}
  if(hse){row.hse=structuredClone(hse);if(hse.lineHold)row.events.push('Safety management rolling restriction');if(hse.logisticsHold)row.events.push('Safety management logistics restriction');if(hse.siteHold)row.events.push('Safety management site restriction');for(const a of hse.actions)row.events.push(a.id+' · corrective action scheduled');for(const d of hse.deferred)row.events.push(d.id+' · corrective action deferred')}
@@ -88,7 +88,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.response=respond?events[incident][2]:'Standard'
  row.eventCost=respond?events[incident][3]:({7:800,9:2000,10:500}[incident]||0)
  row.eventHours=({7:respond?.5:2,9:respond?.25:1,10:respond?.5:1.5}[incident]||0)
- const eventBase=row.eventHours;if(aux)row.eventHours+=aux.delay
+ const eventBase=row.eventHours;if(aux)row.eventHours+=aux.delay;if(disruption){row.disruption=structuredClone(disruption);row.eventCost+=disruption.fee;row.eventHours+=disruption.delay;for(const x of disruption.entries)row.events.push(x.id+' · '+x.title+(x.pending?' · response authorized':x.mitigated?' · mitigation active':''));for(const x of disruption.newOrders)row.events.push('Seasonal order #'+x.id+' · '+x.qty+' t accepted')}
  const modeled=!!plan.parts||!!plan.componentModel||!!t.components
  if(modeled){const opening=componentOpening(t);t.components=opening.wear;refreshAggregate(t);row.componentCondition={baseline:opening.baseline,opening:{...t.components}}}
  if(incident===8){
@@ -99,8 +99,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.condition=conditions[incident]
  if(weather){row.weatherOps=structuredClone(weather);row.eventCost+=weather.extraCost;if(weather.weather==='Rain'||weather.weather==='Snow')row.events.push(weather.reason+' · '+weather.extraCost+' USD yard preparation')}
  row.opening=t.stock??350
- row.received=event===1||workforce?.receivingHold||hse?.logisticsHold||weather?.closed?0:(plan.delivery??240)*(weather?.deliveryFactor??1)
- row.expedited=plan.rush&&!workforce?.receivingHold&&!hse?.logisticsHold&&!weather?.closed?120*(weather?.deliveryFactor??1):0
+ row.received=event===1||workforce?.receivingHold||hse?.logisticsHold||weather?.closed?0:(plan.delivery??240)*(weather?.deliveryFactor??1)*(disruption?.inboundFactor??1)
+ row.expedited=plan.rush&&!workforce?.receivingHold&&!hse?.logisticsHold&&!weather?.closed?120*(weather?.deliveryFactor??1)*(disruption?.inboundFactor??1):0
  row.slitLimit=(event===4&&!workforce?160:320)+(plan.second?160:0)
  if(workforce?.slitLimit!=null)row.slitLimit=Math.min(row.slitLimit,workforce.slitLimit+(plan.second?160:0))
  if(aux)row.slitLimit*=aux.slitFactor
@@ -124,7 +124,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(aux?.inspectHold)row.events.push('Auxiliary inspection restriction · no dispatch or release verification')
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
- row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold||weather?.closed?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))-(aux?.slotReduction||0)-(weather?.slotReduction||0))
+ row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold||weather?.closed?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))-(aux?.slotReduction||0)-(weather?.slotReduction||0)-(disruption?.slotReduction||0))
  row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900+(row.physical?.freight||0)
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
@@ -176,10 +176,11 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(row.safety)row.events.push(drills[row.drill][0]+" drill · "+row.safety+" h hold")
  const eventLimit=Math.max(0,row.hours-row.pm-row.repair-row.safety)
  row.eventHours=Math.min(row.eventHours,eventLimit)
- if(row.auxiliary)row.auxiliary.appliedDelay=Math.max(0,row.eventHours-Math.min(eventBase,eventLimit))
+ if(row.auxiliary)row.auxiliary.appliedDelay=Math.max(0,Math.min(row.auxiliary.delay,row.eventHours-Math.min(eventBase,eventLimit)))
+ if(row.disruption)row.disruption.appliedDelay=Math.max(0,Math.min(disruption.delay,row.eventHours-Math.min(eventBase+(aux?.delay||0),eventLimit)))
  let available=Math.max(0,row.hours-row.pm-row.repair-row.safety-row.eventHours)
  const checks=!!plan.quality&&workforce?.qualityAvailable!==false
- const defect=Math.max(.005,.012+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(checks?.012:0)-(t.installed.includes(1)?.014:0))
+ const defect=Math.max(.005,.012+(disruption?.rejectAdd||0)+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(checks?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  if(plan.scadaHold){row.scadaHold=true;row.events.push('Manager-directed production hold')}
  if(!rollingHold)for(const order of queue(t)){
