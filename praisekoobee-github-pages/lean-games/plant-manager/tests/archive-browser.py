@@ -1,0 +1,41 @@
+"""Long-campaign browser migration, persistence, guarded revision and lab bridge."""
+import os,json,pathlib,subprocess,tempfile
+from playwright.sync_api import sync_playwright
+fixtures=tempfile.TemporaryDirectory()
+def fixture(env,mode):
+ path=pathlib.Path(os.getenv(env,str(pathlib.Path(fixtures.name)/(mode+'.json'))))
+ if not path.exists():subprocess.run(['node',str(pathlib.Path(__file__).with_name('archive-fixture.mjs')),str(path),mode],check=True)
+ return path.read_text()
+short=fixture('ARCHIVE_SHORT','short');long=fixture('ARCHIVE_LONG','long')
+url=os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-gpu'])
+ ctx=b.new_context(viewport={'width':1280,'height':940});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(url+'?view=legacy&flat=1');page.locator('#unified').wait_for()
+ legacy=page.evaluate("localStorage.getItem('erw.manager.v2')")
+ page.evaluate("(raw)=>localStorage.setItem('erw.campaign.v1',raw)",short)
+ page.click('#unified');page.locator('#fyClock').wait_for(timeout=30000)
+ page.wait_for_function("JSON.parse(localStorage.getItem('erw.campaign.v1')).format==='erw-idb-v1'",timeout=30000)
+ meta=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))");assert meta['index']==240
+ data=page.evaluate("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return [c.index,c.mills.map(m=>m.history.length),c.uid]}")
+ assert data==[240,[240,240],'archive-test-short'];assert page.evaluate("localStorage.getItem('erw.manager.v2')")==legacy
+ page.locator('button[data-jump="fyLabs"]').click()
+ with ctx.expect_page() as new:page.locator('.fyLabGrid section').nth(6).get_by_role('link',name='Open lab').click()
+ lab=new.value;send=lab.get_by_text('Send recommendation to mill',exact=True);send.wait_for(timeout=30000);send.click();page.locator('button[data-labapprove="6"]').wait_for(timeout=30000);page.locator('button[data-labapprove="6"]').click()
+ page.wait_for_function("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return c.mills[0].plan.rush===true}",timeout=30000)
+ lab.close();page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=30000)
+ page.click('#unified');page.locator('#fyClock').wait_for(timeout=30000);assert 'Saved to browser archive' in page.locator('#fySaveStatus').inner_text() or 'Saving both' in page.locator('#fySaveStatus').inner_text()
+ page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=30000)
+ # Two simultaneous writers cannot both publish a current revision.
+ result=page.evaluate("""async()=>{const m=await import('./campaign-storage.js?v=archive1');const old=await m.readCampaign(localStorage,'erw.campaign.v1'),rev=old.revision;const a=structuredClone(old),b=structuredClone(old);a.revision=b.revision=rev+1;a.active=0;b.active=1;return (await Promise.allSettled([m.writeArchive(localStorage,'erw.campaign.v1',a,rev),m.writeArchive(localStorage,'erw.campaign.v1',b,rev)])).map(r=>r.status)}""");assert sorted(result)==['fulfilled','rejected'],result
+ assert not errors,errors
+ ctx.close()
+ # New profile: a full 4-year fixture exceeds normal localStorage limits.
+ ctx=b.new_context(viewport={'width':1280,'height':940});page=ctx.new_page();page.goto(url+'?view=legacy&flat=1');page.locator('#unified').wait_for()
+ page.evaluate("""async(raw)=>{const m=await import('./campaign-storage.js?v=archive1');await m.writeArchive(localStorage,'erw.campaign.v1',JSON.parse(raw),0)}""",long)
+ page.click('#unified');page.locator('#extend').wait_for(timeout=60000);page.click('#extend');page.locator('#fyClock').wait_for(timeout=60000)
+ page.wait_for_function("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return c.years===5&&c.index===2922&&c.mills.every(g=>g.history.length===2922)}",timeout=60000)
+ with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
+ path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
+ assert isinstance(export['mills'],list)
+ page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=60000)
+ print('PASS: raw migration, two-mill history, linked labs, explicit save/close, revision lease, 4-year archive and portable export',flush=True);b.close()

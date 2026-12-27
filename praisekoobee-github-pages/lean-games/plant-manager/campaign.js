@@ -11,7 +11,7 @@ export const stamp=(game,i)=>date(game,i).toISOString().slice(0,10)
 export const yearLimit=(start,years=1)=>{const first=new Date(start+'-01T00:00Z'),end=new Date(first);end.setUTCFullYear(end.getUTCFullYear()+years);return (end-first)/43200000}
 const clone=x=>structuredClone(x)
 export function readJSON(storage,key){try{return JSON.parse(storage.getItem(key)||'null')}catch{return null}}
-export function hasCampaign(storage=localStorage){return !!readJSON(storage,campaignKey)}
+export function hasCampaign(storage=localStorage){try{return storage.getItem(campaignKey)!==null}catch{return false}}
 export function legacySources(storage=localStorage){
  const old=readJSON(storage,legacyKey),fiscal=[0,1].map(i=>readJSON(storage,fiscalKey(i)))
  const legacy=old?.s?[old.s,old.other?.s]:[]
