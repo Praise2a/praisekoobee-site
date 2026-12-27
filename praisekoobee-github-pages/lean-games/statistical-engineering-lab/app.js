@@ -7,10 +7,12 @@ try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
 const score=()=>$('score').textContent=done.size+' / '+lessons.length
 score()
 $('method').innerHTML=lessons.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')
+const removed=[]
 function load(data,name){
  const [header,...body]=data.map(r=>r.map(c=>c instanceof Date?c.toISOString():String(c??'').trim()))
  if(!header?.length||header.some(c=>!c)||new Set(header).size!==header.length||!body.length)throw Error('Provide unique column headings and data rows.')
  if(body.length>2000||header.length>30||body.some(r=>r.length!==header.length))throw Error('Use a rectangular worksheet up to 2,000 rows and 30 columns.')
+ removed.length=0
  columns=header;rows=body
  $('filename').textContent=name
  for(const id of ['response','factor'])$(id).innerHTML=columns.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join('')
@@ -21,12 +23,36 @@ function load(data,name){
  sheet();method()
 }
 function sheet(){
+ $('undo').hidden=!removed.length
+ $('undo').disabled=$('add').disabled=rows.length>=2000
  $('size').textContent=rows.length+' rows × '+columns.length
- $('sheet').innerHTML='<table><thead><tr><th>#</th>'+columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map((v,j)=>'<td><input aria-label="Row '+(i+1)+' '+esc(columns[j])+'" data-row="'+i+'" data-col="'+j+'" value="'+esc(v)+'"></td>').join('')+'</tr>').join('')+'</tbody></table>'
+ $('sheet').innerHTML='<table><thead><tr><th>#</th>'+columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td><button data-remove="'+i+'" aria-label="Remove row '+(i+1)+'" title="Remove row '+(i+1)+'">−</button>'+(i+1)+'</td>'+r.map((v,j)=>'<td><input aria-label="Row '+(i+1)+' '+esc(columns[j])+'" data-row="'+i+'" data-col="'+j+'" value="'+esc(v)+'"></td>').join('')+'</tr>').join('')+'</tbody></table>'
 }
 function invalidate(reason='Data or settings changed. Run analysis to update the report.'){
  $('waiting').textContent=''
  model=null;if(step===7)showStep(step);$('msg').textContent=reason;$('result').textContent='';$('plot').textContent='';$('counts').textContent='';$('heading').textContent='';$('actions').hidden=$('settings').hidden=true
+}
+function refreshRows(index){
+ sheet()
+ showStep(step)
+ invalidate()
+ const buttons=$('sheet').querySelectorAll('[data-remove]')
+ const focus=buttons[Math.min(index,buttons.length-1)]||$('undo')
+ focus.focus({preventScroll:true})
+ focus.closest('tr')?.scrollIntoView({block:'nearest'})
+}
+$('sheet').onclick=e=>{
+ const button=e.target.closest('[data-remove]')
+ if(!button||challenge())return
+ const index=Number(button.dataset.remove)
+ removed.push({index,row:rows.splice(index,1)[0]})
+ refreshRows(index)
+}
+$('undo').onclick=()=>{
+ if(challenge()||!removed.length||rows.length>=2000)return
+ const {index,row}=removed.pop()
+ rows.splice(index,0,row)
+ refreshRows(index)
 }
 $('sheet').oninput=e=>{const d=e.target.dataset;rows[d.row][d.col]=e.target.value;showStep(step);invalidate()}
 $('add').onclick=()=>{if(rows.length>=2000)return;rows.push(columns.map(()=>''));sheet();showStep(step);invalidate();$('sheet').querySelector('tr:last-child td input').focus()}
