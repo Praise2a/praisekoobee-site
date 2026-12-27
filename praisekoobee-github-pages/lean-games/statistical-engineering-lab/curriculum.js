@@ -1,3 +1,5 @@
+import {capstone} from './capstones.js?v=doe27'
+import {experiment} from './experiments.js?v=doe27'
 import {fieldwork} from './fieldwork.js?v=engine26'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
@@ -25,7 +27,7 @@ const rubrics=[
  [['Measurement','Document calibration, sampling order and engineering specifications.'],['Stability','Investigate any control signals. Preserve both the baseline and the diagnostic findings.'],['Capability','Report within and overall variation, Cpk and Ppk, including whether the comparison is defensible.'],['Confirmation','Specify the next independent sample and a measurable improvement target.']],
  [['Training','Use periods 1–52. Preserve the final eight outcomes for testing.'],['Models','Compare linear trend and a seasonal method against the seasonal naive benchmark.'],['Testing','Generate eight fixed-origin forecasts. Report mean absolute error for each method.'],['Decision','Explain the cost of underforecasting and when to refit.']]
 ]
-export function training(lessons,done,select,download){
+export function training(lessons,done,select,download,operations,control){
  const box=$('fieldwork'),area=$('analysisArea'),catalog=$('catalog'),dialog=$('catalogDialog')
  const links={14:[1,71],31:[45,46],32:[5,72],36:[0],37:[90],38:[92],40:[92],41:[109],45:[109],54:[27,28,29],55:[28,29],61:[27,30],62:[34],65:[68],80:[91,92],105:[112],106:[113],111:[100,101,102],123:[74,76,78,93,30],125:[27,34,38],126:[103,104,107,108]}
  lessons.forEach((lesson,i)=>{if(Number.isInteger(lesson.field))links[lesson.field]=[i,...(links[lesson.field]||[])]})
@@ -63,6 +65,8 @@ export function training(lessons,done,select,download){
    rubric.map(([title,prompt],j)=>'<label>'+esc(title)+'<small>'+esc(prompt)+'</small><textarea rows="3" maxlength="4000" data-note="'+j+'">'+esc(data.notes?.[j]||'')+'</textarea></label>').join('')+
    '<label class="review"><input type="checkbox" id="reviewed"> I checked the evidence and assumptions against the instructions.</label><p id="savedState" role="status"></p>'+
    '<div class="bar"><button id="prevTask">← Previous</button><button id="portfolio">Export portfolio</button><button id="nextTask">Next exercise →</button></div>'
+  experiment(i,$("related"),download)
+  capstone(i-projects,$("related"),download,operations,control)
   familyNames.forEach(f=>$('family').add(new Option(f,f)))
   $('family').value=family
   $('family').onchange=()=>switchTo(fieldwork.findIndex(v=>v[0]===$('family').value))

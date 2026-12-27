@@ -1,4 +1,4 @@
-import {training} from './curriculum.js?v=engine26'
+import {training} from './curriculum.js?v=doe27'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=engine26'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
@@ -422,5 +422,5 @@ try{
  controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
  example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=laney21')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
- training(lessons,done,selectLesson,download)
+ training(lessons,done,selectLesson,download,operations,controlData)
 }catch(e){$('msg').textContent=e.message}

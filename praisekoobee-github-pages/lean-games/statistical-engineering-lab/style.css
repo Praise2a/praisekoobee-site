@@ -53,3 +53,18 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 #analysisArea[hidden],#fieldwork[hidden]{display:none!important}
 #brief .katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0}
 @media print{.tracks,#related{display:none}#fieldwork{border:none}#fieldwork textarea{border:0;resize:none}}
+#designer{margin:24px 0 12px;padding:16px;border:1px solid #bad0db;background:#f8fbfc}
+#designer .designControls,#designer #goals:not([hidden]){display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+#designer .designControls input,#designer #goalValue{width:94px}
+#designer #designTable .scroll{max-height:310px}
+#designer table{min-width:0;width:auto;background:white;font-size:13px;white-space:nowrap}
+#designer th{position:sticky;top:0;background:#e6f1f6;z-index:1}
+#designer td,#designer th{padding:5px 8px;text-align:right}
+#designer td input{width:116px;padding:5px}
+#designer svg{display:block;max-width:640px;width:100%;border:1px solid #d4e2e8}
+#designer button{margin:0 3px 5px 0}
+@media print{#designer #designTable .scroll{max-height:none;overflow:visible}}
+.capstone{margin:16px 0;padding:16px;border:1px solid #bad0db;background:#f8fbfc}
+.capstone svg{width:100%;background:white}
+.capstone input{max-width:210px}
+.capstone .scroll{margin:16px 0}
