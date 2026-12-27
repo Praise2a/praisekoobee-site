@@ -12,7 +12,7 @@
   const DIFFN = { b: "Beginner", i: "Intermediate", a: "Advanced" };
   const STEPN = { observe: "Observe", identify: "Identify", cause: "Investigate", design: "Design", test: "Test", improve: "Improve", review: "Review" };
   let V = null;                      // the 3D view, once loaded
-  const U = { diff: "i", mi: 0, tab: "mission", stepI: 0, sel: null, mode: "before", sess: {}, prog: load(), muted: false, lastDash: 0, challStation: null };
+  const U = { simple: (function () { try { return localStorage.getItem("py-simple") !== "off"; } catch (e) { return true; } })(), diff: "i", mi: 0, tab: "mission", stepI: 0, sel: null, mode: "before", sess: {}, prog: load(), muted: false, lastDash: 0, challStation: null };
 
   /* ---------- saved progress ---------- */
   function load() { try { const p = JSON.parse(localStorage.getItem(KEY)); if (p && p.v === 1) return p; } catch (e) { } return { v: 1, diff: "i", best: {}, ident: 0, tested: {}, concepts: {}, designs: {}, scen: [], final: "not started" }; }
@@ -75,11 +75,24 @@
     if (t === "mission") renderStep(); else renderToolbox();
   }
   function stepBar(steps, i) { return '<div class="py-stepbar" aria-hidden="true">' + steps.map((x, j) => '<i class="' + (j < i ? "past" : j === i ? "on" : "") + '"></i>').join("") + "</div>"; }
+  function nowBox(id, s, m) {
+    let t, d = false;
+    if (id === "observe") { d = !!s.base; t = d ? "You saw the mistakes. Press Next: Identify." : "Press the gold button below. Watch the 3D factory: red units carry a mistake."; }
+    else if (id === "identify") { d = s.identDone; t = d ? "Read the result below, then press Next." : "Tick the boxes that could cause the mistake, then press Submit."; }
+    else if (id === "cause") { d = s.causeDone; t = d ? "Read the result below, then press Next." : "Read the evidence, pick the most likely root cause, then press Submit."; }
+    else if (id === "design") { const useful = s.plan.tools.some((q) => E.applicable(q.id, q.st, m, U.diff).length > 0); d = useful; t = useful ? "Add another only if it is needed, then press Next: Test." : s.plan.tools.length ? "That tool does nothing for this mistake. Remove it and pick another." : "1. Press Open the toolbox.  2. Pick a tool.  3. Install it at the lit station."; }
+    else if (id === "test") { d = !!s.cmp; t = d ? "Compare the before and after numbers, then press Next." : "Press Run the test. The same shift runs again with your tool installed."; }
+    else if (id === "improve") { d = !!s.cmp; t = d ? "Press Next when you are happy with the line." : "Fix the biggest remaining risk, then run the test again."; }
+    else { d = !!s.score; t = d ? "Read the feedback below. Press Replay this mission to try a different tool, or open the next mission." : "Choose whether the solution is ready to release, then press Show my score."; }
+    return '<p class="py-now' + (d ? " done" : "") + '"><b>' + (d ? "Done" : "Do this now") + "</b> " + esc(t) + "</p>";
+  }
   function renderStep() {
     const m = M(), s = S(), steps = stepsOf(m), id = steps[s.step];
     let h = '<div class="py-rt"><b>' + esc(m.title) + '</b><span class="py-small">' + DIFFN[U.diff] + "</span></div>" + stepBar(steps, s.step) + '<p class="py-small py-stepno">Step ' + (s.step + 1) + " of " + steps.length + ": " + STEPN[id] + "</p>";
+    h = h.replace(/(<p class="py-small py-stepno">.*?<\/p>)/, "$1" + nowBox(id, s, m));
     h += STEP[id](m, s);
     $("py-body").innerHTML = h;
+    document.body.classList.toggle("py-hascmp", !!s.cmp);
     const nav = [];
     if (s.step > 0) nav.push('<button type="button" class="lf-btn" data-act="back">Back</button>');
     if (s.step < steps.length - 1) { const ok = canNext(id, s); nav.push('<button type="button" class="lf-btn pri" data-act="next"' + (ok ? "" : " disabled") + ">Next: " + STEPN[steps[s.step + 1]] + "</button>"); if (!ok) nav.push('<span class="py-small py-why">' + esc(nextWhy(id)) + "</span>"); }
@@ -92,7 +105,7 @@
 
   const STEP = {};
   STEP.observe = function (m, s) {
-    let h = '<p class="py-sh">What is going wrong</p><p>' + esc(m.scenario) + '</p><p class="py-ill"><b>Learning goal.</b> ' + esc(m.learn) + "</p>";
+    let h = '<p class="py-sh">What is going wrong</p><p>' + esc(m.scenario) + '</p><details class="py-ill"><summary>Why this matters</summary><p>' + esc(m.learn) + "</p></details>";
     if (dd().hints) h += '<p class="py-hint py-hl">Hint: watch the highlighted ' + (m.final ? "stations" : "Station " + m.st[0]) + ". Red units carry an error that nobody has caught yet.</p>";
     h += "<p>You are the quality and process improvement engineer. Run the baseline shift first: " + m.units + " units, no new controls, only the final inspection at Station 6 that every line already has.</p>";
     h += '<p><button type="button" class="lf-btn pri py-big" data-act="runbase">' + (s.base ? "Watch the baseline again" : "Run the baseline shift") + "</button></p>";
@@ -160,9 +173,9 @@
   STEP.design = function (m, s) {
     const bud = E.budget(m, U.diff), spent = s.plan.tools.reduce((a, q) => a + D.TOOL[q.id].cost, 0), cyc = E.cycleSeconds(s.plan, U.diff);
     let h = '<p class="py-sh">' + (m.final ? "Allocate the improvement budget" : "Design the countermeasure") + "</p>";
-    h += "<p>Choose tools in the Toolbox tab and install them at a station. " + (m.final ? "Click a gold pad in the 3D view, or use Install on a tool card." : "Station " + m.st[0] + " is lit in the 3D view.") + " Prevention first. Detection where prevention is not feasible. Containment for whatever gets flagged.</p>";
+    if (U.simple) h += "<p class=\"py-small\">Prevention first. Detection only where prevention is not feasible. " + (m.final ? "Gold pads in the 3D view show where tools can go." : "Station " + m.st[0] + " is lit in the 3D view.") + "</p>"; else h += "<p>Choose tools in the Toolbox tab and install them at a station. " + (m.final ? "Click a gold pad in the 3D view, or use Install on a tool card." : "Station " + m.st[0] + " is lit in the 3D view.") + " Prevention first. Detection where prevention is not feasible. Containment for whatever gets flagged.</p>";
     if (U.diff === "a" && !m.final) h += '<p class="py-hint py-hl">Advanced: a second error type is running at Station ' + D.FM[D.EXTRA_FM[m.id]].st + " (" + esc(D.FM[D.EXTRA_FM[m.id]].name.toLowerCase()) + "). It counts in the results.</p>";
-    h += '<div class="py-bud"><div class="py-bud-h"><span>Budget</span><b class="' + (spent > bud ? "py-bad" : "") + '">' + money(spent) + " of " + money(bud) + '</b></div><div class="py-ubar"><i style="width:' + Math.min(100, spent / bud * 100) + '%;background:' + (spent > bud ? "#e0705a" : "#c9a961") + '"></i></div><p class="py-small">Cycle time per unit: ' + cyc.toFixed(1) + " s (base " + D.TAKT_S + " s). Shift capacity allows " + r1(E.avail(m) * 60 / m.units) + " s per unit including stops.</p></div>";
+    h += '<div class="py-bud"><div class="py-bud-h"><span>Budget</span><b class="' + (spent > bud ? "py-bad" : "") + '">' + money(spent) + " of " + money(bud) + '</b></div><div class="py-ubar"><i style="width:' + Math.min(100, spent / bud * 100) + '%;background:' + (spent > bud ? "#e0705a" : "#c9a961") + '"></i></div><p class="py-small py-adv">Cycle time per unit: ' + cyc.toFixed(1) + " s (base " + D.TAKT_S + " s). Shift capacity allows " + r1(E.avail(m) * 60 / m.units) + " s per unit including stops.</p></div>";
     h += '<div class="py-chk"><div class="py-chk-h">Installed (' + s.plan.tools.length + ")</div>" + (s.plan.tools.length ? '<ul class="py-inst">' + s.plan.tools.map((q, i) => { const t = D.TOOL[q.id], eff = E.applicable(q.id, q.st, m, U.diff); return "<li><b>" + esc(t.name) + "</b> at Station " + q.st + " <span class=\"py-small\">" + money(t.cost) + (eff.length ? "" : " · no effect here") + "</span>" + (t.cfg ? ' <button type="button" class="lf-btn py-sm" data-act="cfg" data-i="' + i + '">' + (q.cfg && Object.keys(q.cfg).length ? "Settings" : "Set") + "</button>" : "") + ' <button type="button" class="lf-btn py-sm" data-act="remove" data-i="' + i + '" aria-label="Remove ' + esc(t.name) + '">Remove</button></li>'; }).join("") + "</ul>" : '<p class="py-small">Nothing yet. Open the Toolbox tab.</p>') + "</div>";
     h += '<p class="py-seg"><button type="button" class="lf-btn" data-act="tab" data-t="tools">Open the toolbox</button><button type="button" class="lf-btn" data-act="compare">Compare solutions</button></p>';
     if (m.id === "m2") h += heroPanel(s);
@@ -172,10 +185,11 @@
   function renderToolbox() {
     const m = M(), s = S(); let ids = (m.offer && !dd().showAll) ? m.offer.slice() : D.TOOLS.map((t) => t.id);
     if (m.final) ids = D.TOOLS.map((t) => t.id);
-    $("py-tbx").innerHTML = '<p class="py-small">Each tool has a purpose, a cost, an effectiveness assumption and a limit. All numbers are illustrative training assumptions. Pick a tool, then install it at a station.</p>' + ids.map((id) => {
+    const total = ids.length, trimmed = U.simple && !m.final && !U.moreTools && ids.length > 5; if (trimmed) ids = ids.slice(0, 5);
+    $("py-tbx").innerHTML = '<p class="py-small">Each tool has a purpose, a cost, an effectiveness assumption and a limit. All numbers are illustrative training assumptions. Pick a tool, then install it at a station.</p>' + (U.simple && !m.final ? '' : '') + ids.map((id) => {
       const t = D.TOOL[id], al = m.aliases && m.aliases[id], sel = U.sel === id; const where = D.FM_ORDER.filter((f) => t.fx[f] && fmsOf().indexOf(f) >= 0).map((f) => D.FM[f].st).filter((x, i, a) => a.indexOf(x) === i);
       return '<div class="py-tool' + (sel ? " sel" : "") + '"><div class="py-tool-h"><b>' + esc(t.name) + '</b><span class="py-cost">' + money(t.cost) + '</span></div><div class="py-small py-kind">' + esc(t.kind) + (al && dd().hints ? " · matches \u201c" + esc(al) + "\u201d" : "") + "</div><p>" + esc(t.purpose) + '</p><details><summary>Details</summary><p><b>Application:</b> ' + esc(t.application) + "</p><p><b>Effectiveness assumption:</b> " + esc(t.eff) + "</p><p><b>Limitations:</b> " + esc(t.limit) + "</p>" + (t.cycle ? "<p><b>Cycle time:</b> adds about " + t.cycle + " s per unit.</p>" : "") + "</details>" + (dd().hints ? '<p class="py-small ' + (where.length ? "py-ok" : "py-bad") + '">' + (where.length ? "Acts on errors at Station " + where.join(", ") : "Has no effect on the errors in this mission") + "</p>" : "") + '<div class="py-seg">' + (m.final ? '<select class="py-sel py-stsel" data-tsel="' + id + '" aria-label="Station for ' + esc(t.name) + '">' + [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "<option value=\"" + n + '"' + ((where[0] || 3) === n ? " selected" : "") + ">Station " + n + "</option>").join("") + "</select>" : "") + '<button type="button" class="lf-btn pri py-sm" data-act="install" data-id="' + id + '">' + (m.final ? "Install" : "Install at Station " + (primaryStations().length > 1 ? "" : m.st[0])) + "</button>" + (!m.final && primaryStations().length > 1 ? '<select class="py-sel py-stsel" data-tsel="' + id + '">' + primaryStations().map((n) => "<option value=\"" + n + '">Station ' + n + "</option>").join("") + "</select>" : "") + "</div></div>";
-    }).join("");
+    }).join("") + (U.simple && !m.final && total > 5 ? '<p><button type="button" class="lf-btn" data-act="moretools">' + (trimmed ? "Show " + (total - 5) + " more tools" : "Show fewer tools") + "</button></p>" : "");
   }
   function install(id, st) {
     const m = M(), s = S(); if (s.cmp && !m.final) { /* a changed design needs a fresh test */ }
@@ -306,6 +320,7 @@
 
   /* ---------- right panel: live numbers ---------- */
   function tile(l, a, b, cls) { return '<div class="lf-tile"><span class="lf-tl">' + l + '</span><b class="lf-tv ' + (cls || "") + '">' + a + "</b>" + (b != null ? '<span class="lf-ts">After: <b>' + b + "</b></span>" : "") + "</div>"; }
+  const CORE = ["Good units", "Defective units", "Errors generated", "Errors prevented", "Errors detected", "Defects escaping downstream", "Cost of poor quality"];
   function renderDash() {
     if (!$("py-tiles")) return; const m = M(), s = S(); U.lastDash = performance.now();
     let sa = null, sb = null, split = U.mode === "split", t = V ? V.time() : 0;
@@ -315,7 +330,7 @@
     if (resA) sa = sum(0, resA); if (split && resB) sb = sum(1, resB);
     const rows = [["Units produced", (x) => x.units], ["Good units", (x) => x.good], ["Defective units", (x) => x.defective], ["Errors generated", (x) => x.gen], ["Errors prevented", (x) => x.prev], ["Errors detected", (x) => x.det], ["Defects escaping downstream", (x) => x.passedSource], ["Rework (units)", (x) => x.reworked], ["Scrap (units)", (x) => x.scrapped], ["Production downtime", (x) => r1(x.dt) + " min"], ["Cost of poor quality", (x) => money(x.copq)]];
     let h = ""; if (!sa) h = '<p class="py-small">Run a shift to see the numbers. They count only what has happened in the replay so far.</p>';
-    else rows.forEach((r) => { h += tile(r[0], r[1](sa), sb ? r[1](sb) : null, ""); });
+    else rows.forEach((r) => { if (U.simple && CORE.indexOf(r[0]) < 0) return; h += tile(r[0], r[1](sa), sb ? r[1](sb) : null, ""); });
     if (sa && split) h = '<p class="py-small">Left value: before. Second line: after.</p>' + h;
     $("py-tiles").innerHTML = h;
     $("py-prog").textContent = resA ? "Units handled " + (sa ? sa.units : 0) + " of " + resA.units : "";
@@ -384,6 +399,7 @@
     else if (a === "cfg") openCfg(+b.dataset.i);
     else if (a === "cfgok") cfgOk();
     else if (a === "seqreset") { seqTmp = []; seqDraw(); }
+    else if (a === "moretools") { U.moreTools = !U.moreTools; renderLeft(); }
     else if (a === "tab") { U.tab = b.dataset.t; renderLeft(); }
     else if (a === "compare") openCompare();
     else if (a === "challenge") { const id = (m.final && $("py-chfm")) ? $("py-chfm").value : m.fm[0]; U.challFm = id; const st = D.FM[id].st; s.chall = E.challenge(m, U.diff, s.plan, id, 40); renderLeft(); announce(chText(s.chall)); }
@@ -444,6 +460,8 @@
     $("py-scrub").addEventListener("input", (e) => { if (!V) return; V.play(false); $("py-play").textContent = "Play"; V.seek(+e.target.value / 1000 * V.duration()); renderDash(); });
     document.querySelectorAll("[data-cam]").forEach((b) => b.addEventListener("click", () => V && V.setView(b.dataset.cam)));
     $("py-focus").addEventListener("change", (e) => { if (e.target.value && V) { V.setView(e.target.value); const n = +e.target.value.slice(1); if (n) showStation(n); } });
+    const setSimple = () => { document.body.classList.toggle("py-simple", U.simple); const b = $("py-simple"); b.setAttribute("aria-pressed", String(U.simple)); b.textContent = "Simple view: " + (U.simple ? "on" : "off"); try { localStorage.setItem("py-simple", U.simple ? "on" : "off"); } catch (e) { } };
+    $("py-simple").addEventListener("click", () => { U.simple = !U.simple; setSimple(); renderDash(); }); setSimple();
     $("py-help").addEventListener("click", () => $("py-helpd").showModal()); $("py-reset").addEventListener("click", () => { delete U.sess[key()]; go(U.mi); toast("Mission reset."); });
     $("py-conc-b").addEventListener("click", openConcepts); $("py-prog-b").addEventListener("click", openProgress);
     document.querySelectorAll(".lf-mbtn").forEach((b) => b.addEventListener("click", () => { const p = $(b.id.indexOf("left") > 0 ? "py-left" : "py-right"); const on = !p.classList.contains("open"); document.querySelectorAll(".lf-panel").forEach((x) => x.classList.remove("open")); if (on) p.classList.add("open"); b.setAttribute("aria-expanded", String(on)); }));
