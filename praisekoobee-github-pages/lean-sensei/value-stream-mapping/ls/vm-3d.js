@@ -14,7 +14,7 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "The mapped value stream, left to right. The lamp over each process shows what it is doing right now. Crates are the stock waiting in front of a process; once the run starts, the chart above gives the count at each stock point. The customer is at the right.", key: [["#3ddc6a", "running"], ["#ffb000", "starved: waiting for parts"], ["#4aa3ff", "blocked: next buffer full"], ["#ff3b2f", "down"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
-  let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], truck = null, dockY = null, lastShip = 0, truckT = -1;
+  let res = null, tr = null, tm = 0, t = 0, n = 0, px = [], bx = [], lamps = [], procLabs = [], bufLabs = [], crates = [], frames = [], dockLab = null, clockLab = null, wipBoxes = [], movers = [], truck = null, dockY = null, lastShip = 0, truckT = -1;
   const bufX = (j) => (j === 0 ? px[0] - 5.2 : j === n ? px[n - 1] + 5.2 : (px[j - 1] + px[j]) / 2);
 
   function build() {
@@ -24,6 +24,7 @@ function create(host, opts) {
     const W = Math.max(40, (n + 2) * SP + 18);
     kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true });
     const B = kit.builder();
+    movers = []; px.forEach((x, i) => { const mv = kit.moverFor(kit.KIND(null, tr.names[i]), M, x, -1.5); dyn.add(mv.group); movers.push(mv); });
     px.forEach((x, i) => { kit.machineModel(kit.KIND(null, tr.names[i]), B, x, -1.5); B.bx("e", 3.6, 0.012, 0.14, x, 0.007, 2.2, 0xd9a21f); });
     const dock = px[n - 1] + 12; dockY = addDock(kit, S, { xEdge: px[n - 1] + 8.5, z: -1.5, label: "Customer", logo: "CUSTOMER", cab: 0x2d6f9f, ambient: false });
     B.bx("e", (n + 2) * SP, 0.012, 0.1, 0, 0.006, 3.4, 0x2d8f9f);
@@ -62,7 +63,7 @@ function create(host, opts) {
       for (let i = 0; i < n; i++) {
         const down = r.down[i], busy = r.busy[i], inQ = i === 0 ? 1 : r.q[i], outFull = (() => { const c = tr.caps[i + 1]; return c && isFinite(c) && r.q[i + 1] + busy >= c; })();
         const st = down ? "down" : busy > 0 ? "run" : (inQ <= 0 ? "starved" : "blocked"), c = LC[st];
-        lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); wipBoxes[i].visible = busy > 0 && !down;
+        lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); wipBoxes[i].visible = busy > 0 && !down; if (movers[i]) movers[i].tick(t, busy > 0 && !down);
         procLabs[i].draw(tr.names[i], down ? "BROKEN DOWN" : busy > 0 ? "working" : st === "starved" ? "waiting for parts" : "blocked: output full", down || (st === "blocked"));
       }
       const sh = r.ship; dockLab.draw("Customer", "shipped " + sh + (r.back > 0 ? " \u00b7 backorder " + r.back : ""), r.back > 0);

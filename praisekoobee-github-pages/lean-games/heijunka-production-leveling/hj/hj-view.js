@@ -6,6 +6,7 @@ import { freeFrame, watchPanels } from "../../lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { applySky } from "/lean-games/lg-sky.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const HJV = (window.HJV = {});
@@ -36,21 +37,21 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = !opts.lite; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x181d23); scene.fog = new THREE.Fog(0x181d23, 150, 320);
+  const scene = new THREE.Scene(); applySky(THREE, scene);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
   const camera = new THREE.PerspectiveCamera(34, 1.7, 0.5, 400); camera.position.set(...PRESETS.all.p);
   const controls = new OrbitControls(camera, canvas); controls.target.set(...PRESETS.all.t); controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 5; controls.maxDistance = 120; controls.screenSpacePanning = false; controls.enablePan = true;
   const clampT = { min: new THREE.Vector3(-70, 0, -25), max: new THREE.Vector3(45, 8, 60) };
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.95));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.8); sun.position.set(16, 50, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(16, 50, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 30; sc.bottom = -30; sc.near = 5; sc.far = 140; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
 
   /* ---------- floor, walls, routes ---------- */
-  const floorT = tex(256, 256, (g, w, h) => { g.fillStyle = "#2a3037"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(255,255,255,.07)"; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); });
+  const floorT = tex(256, 256, (g, w, h) => { g.fillStyle = "#5d626a"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(0,0,0,.14)"; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); });
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const surround = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: 0x1b2026, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
+  const surround = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: 0x4d5258, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
   [[0, -28.4, 100, 0.4], [-42.6, 28.4, 15.2, 0.4], [16.6, 28.4, 67.2, 0.4]].forEach((w) => box(scene, w[2], 3.2, w[3], w[0], 1.6, w[1], mat(0x3a424b, 0.9), false));   // the south wall has a gate for the trucks
   [-50.2, 50.2].forEach((x) => box(scene, 0.4, 3.2, 56, x, 1.6, 0, mat(0x3a424b, 0.9), false));
   const routeM = new THREE.MeshBasicMaterial({ color: 0xe8b83a, transparent: true, opacity: 0.55 });

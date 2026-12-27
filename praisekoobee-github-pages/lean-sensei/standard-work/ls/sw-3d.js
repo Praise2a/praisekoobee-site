@@ -17,11 +17,11 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "Operators walk between the stations and work, inspect or wait exactly as the time chart above says. A red ring under an operator means waiting; a green lamp on a machine means it is running on its own.", key: [[0x3ddc6a, "machine running"], ["#ff3b2f", "operator waiting"], [0xf08a2a, "operator 1"], [0xd8e02a, "operator 2"], [0x4fd1c5, "operator 3"]] });
   const { statics, dyn, M } = S;
-  let proc = null, an = null, tm = 0, t = 0, stNames = [], stX = {}, ops = [], lamps = {}, curs = null, curW = 0, stLabs = [], tk = null, scale = 1, hall = null;
+  let proc = null, an = null, tm = 0, t = 0, stNames = [], stX = {}, ops = [], lamps = {}, movers = {}, curs = null, curW = 0, stLabs = [], tk = null, scale = 1, hall = null;
   const stOf = {}; // element id -> station
 
   function build() {
-    S.clear(); ops = []; lamps = {}; stLabs = [];
+    S.clear(); ops = []; lamps = {}; movers = {}; stLabs = [];
     if (!proc || !an || !an.ok) return;
     stNames = []; proc.els.forEach((e) => { const s = e.st || "Station"; if (stNames.indexOf(s) < 0) stNames.push(s); stOf[e.id] = s; });
     const n = stNames.length, W = Math.max(28, (n - 1) * DX + 22), x0 = -(n - 1) * DX / 2;
@@ -30,7 +30,7 @@ function create(host, opts) {
     const B = kit.builder();
     stNames.forEach((s) => {
       const x = stX[s], auto = proc.els.some((e) => (e.st || "Station") === s && e.type === "auto");
-      if (auto) kit.machineModel(kit.KIND(null, s), B, x, ZS);
+      if (auto) { kit.machineModel(kit.KIND(null, s), B, x, ZS); const mv = kit.moverFor(kit.KIND(null, s), M, x, ZS); dyn.add(mv.group); movers[s] = mv; }
       else { B.bx("p", 3.6, 0.12, 1.5, x, 0.95, ZS, 0x8a7a5a); [-1.6, 1.6].forEach((dx) => [-0.6, 0.6].forEach((dz) => B.bx("m", 0.12, 0.95, 0.12, x + dx, 0.47, ZS + dz, 0x4f585d))); B.bx("p", 1.1, 0.5, 0.7, x - 0.8, 1.26, ZS, 0xc9a24b); }
       B.bx("e", 3.2, 0.012, 0.14, x, 0.007, ZA - 0.9, 0xd9a21f);
     });
@@ -80,7 +80,7 @@ function create(host, opts) {
         o.lb.draw(o.name, title + (line ? " \u00b7 " + line : ""), waiting);
         o.ring.visible = !!waiting; if (waiting) o.ring.scale.setScalar(1 + 0.12 * Math.sin(t * 6));
       });
-      Object.keys(lamps).forEach((s) => { const on = an.ops.some((o) => o.segs.some((q) => q.type === "auto" && tm >= q.start && tm < q.end && stOf[q.id] === s)); lamps[s].material.color.setHex(on ? 0x3ddc6a : 0x333333); lamps[s].material.emissive.setHex(on ? 0x3ddc6a : 0x000000); });
+      Object.keys(lamps).forEach((s) => { const on = an.ops.some((o) => o.segs.some((q) => q.type === "auto" && tm >= q.start && tm < q.end && stOf[q.id] === s)); if (movers[s]) movers[s].tick(t, on); lamps[s].material.color.setHex(on ? 0x3ddc6a : 0x333333); lamps[s].material.emissive.setHex(on ? 0x3ddc6a : 0x000000); });
       const over = tm > an.takt + 1e-9, done = tm >= an.cell - 1e-9;
       tk.draw("Clock " + Math.min(tm, an.cell).toFixed(2) + " min", over ? "past takt (" + an.takt.toFixed(2) + ")" : "takt " + an.takt.toFixed(2) + " min", over && !done || (done && !an.meets));
       if (dockY) dockY.tick(dt || 0.016, true); S.draw();

@@ -14,7 +14,7 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "The line as the model sees it: stations in order, the queue of work in front of each, and a lamp for how busy each one is. The ring on the floor marks the constraint. The chart above gives the figures. Use this to check an investigation, not instead of one.", key: [["#3ddc6a", "lamp green: busy under 80%"], ["#ffb000", "amber: 80 to 97%"], ["#ff3b2f", "red: 97% or more"], ["#ff5b3f", "ring on floor: the constraint"], ["#c9a24b", "work waiting"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
-  let env = null, m = null, tag = "", built = "", n = 0, px = [], lamps = [], labs = [], qs = [], ring = null, board = [], flow = null, t = 0, speed = 1, tagLab = null;
+  let env = null, m = null, tag = "", built = "", n = 0, px = [], lamps = [], movers = [], labs = [], qs = [], ring = null, board = [], flow = null, t = 0, speed = 1, tagLab = null;
   const bx = (i) => px[i] - SP / 2 + 0.2;
 
   function build() {
@@ -23,6 +23,7 @@ function create(host, opts) {
     const W = Math.max(40, (n + 1) * SP + 16);
     kit.hall(S, -W / 2, W / 2, 26, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: W / 2, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
     const B = kit.builder();
+    movers = []; px.forEach((x, i) => { const mv = kit.moverFor(kit.KIND(null, env.stations[i].name), M, x, -1.2); dyn.add(mv.group); movers.push(mv); });
     px.forEach((x, i) => { kit.machineModel(kit.KIND(null, env.stations[i].name), B, x, -1.2); B.bx("e", 3.4, 0.012, 0.14, x, 0.007, 2.4, 0xd9a21f); });
     B.bx("m", (n + 1) * SP - 2, 0.12, 0.7, 0, 0.55, 0.9, 0x5a6166);
     B.bx("x", 34, 7, 0.2, 0, 7.0, -9.6, 0x1d2023);
@@ -49,7 +50,7 @@ function create(host, opts) {
         const s = m.stations[i], cnt = Math.min(MAXQ, Math.round(s.queue)), full = s.queue >= s.bufEff * 0.98; col.set(full ? 0xe0b020 : 0xc9a24b); let k = 0;
         for (let q = 0; q < cnt; q++) { const lay = Math.floor(q / 12), rem = q % 12; tmp.position.set(bx(i) + (rem % 4) * 0.7, 0.25 + lay * 0.52, 1.3 + Math.floor(rem / 4) * 0.7); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, 1, 1); tmp.updateMatrix(); qs[i].setMatrixAt(k, tmp.matrix); qs[i].setColorAt(k, col); k++; }
         qs[i].count = k; qs[i].instanceMatrix.needsUpdate = true; if (qs[i].instanceColor) qs[i].instanceColor.needsUpdate = true;
-        const c = s.rho >= 0.97 ? 0xff3b2f : s.rho >= 0.8 ? 0xffb000 : 0x3ddc6a; lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c);
+        const c = s.rho >= 0.97 ? 0xff3b2f : s.rho >= 0.8 ? 0xffb000 : 0x3ddc6a; lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); if (movers[i]) movers[i].tick(t, s.rho > 0.15);
         const isC = i === m.constraint; labs[i].draw(s.name.length > 24 ? s.name.slice(0, 23) + "\u2026" : s.name, Math.round(s.rho * 100) + "% busy \u00b7 queue " + (Math.round(s.queue * 10) / 10) + (isC ? " \u00b7 CONSTRAINT" : ""), isC);
       }
       ring.position.x += (px[m.constraint] - ring.position.x) * Math.min(1, dt * 6); ring.position.z = -1.2; ring.scale.setScalar(1 + 0.05 * Math.sin(t * 5));

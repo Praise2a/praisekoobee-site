@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const FS = window.FS; const E = FS.Engine;
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -339,6 +340,10 @@ Scene.prototype.build = function () {
   const sun = new THREE.DirectionalLight(0xfff1de, 1.55); sun.position.set(2.5, 6.2, 7.5); sun.target.position.set(0, 1, 1.8); sc.add(sun, sun.target); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   const sc2 = sun.shadow.camera; sc2.left = -6; sc2.right = 6; sc2.top = 5; sc2.bottom = -5; sc2.near = 1; sc2.far = 20; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   const fill = new THREE.DirectionalLight(0xbcd0ea, 0.35); fill.position.set(-5, 3, 5); sc.add(fill);
+  /* a technician working beside the bench; still for reduced motion */
+  this.motionOK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  this.fleet = createFleet(THREE, { scene: sc, mergeGeometries, yardY: 0, reduced: !this.motionOK });
+  this.fleet.addWorker({ x: -2.25, z: 1.0, rot: Math.PI / 2 + 0.5, scale: 0.8, vest: 0xe0a410, shirt: 0x2d5a8a, phase: 0.3 });
   const room = meshes(G); sc.add(room);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x1 * 2, ROOM.depth), new THREE.MeshStandardMaterial({ map: texFloor(), roughness: 0.78, metalness: 0.05 })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, ROOM.depth / 2); floor.receiveShadow = true; sc.add(floor);
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x1 * 2, ROOM.depth), new THREE.MeshBasicMaterial({ map: texGrime(), transparent: true, opacity: .9, depthWrite: false })); gr.rotation.x = -Math.PI / 2; gr.position.set(0, .004, ROOM.depth / 2); gr.renderOrder = 1; sc.add(gr); this.grime = gr;
@@ -517,6 +522,7 @@ Scene.prototype.tick = function (t) {
   Object.keys(this.spotObj).forEach((id) => { const s = this.spotObj[id]; const to = s.clean ? 0 : 1; if (Math.abs(s.op - to) > .01) { s.op += (to - s.op) * (1 - Math.exp(-dt * 4)); s.mesh.material.opacity = s.op; s.mesh.visible = true; busy = true; } else { s.op = to; s.mesh.material.opacity = to; s.mesh.visible = !s.clean; } });
   if (this.grimeTo != null) { const m = this.grime.material, d = this.grimeTo - m.opacity; if (Math.abs(d) > .005) { m.opacity += d * (1 - Math.exp(-dt * 3)); busy = true; } else m.opacity = this.grimeTo; }
   if (this.dragId) busy = busy || false;
+  if (this.fleet && this.motionOK) { this.fleet.update(dt); busy = true; }
   this.render(); if (busy) { this.raf = requestAnimationFrame((tt) => { this.raf = 0; this.tick(tt); }); }
 };
 Scene.prototype.render = function () {

@@ -16,7 +16,7 @@ function create(host, opts) {
   if (!S) return null;
   kit.caption(host, { text: "Six stations in a row, left to right. The lamp over each station is its andon light. When a station stops, the responder walks out from the team leader's desk. Scrap, rework and shipped units collect at the right.", key: [["#3ddc6a", "green: running"], ["#ffb000", "amber: calling for help"], ["#ff3b2f", "red: line stopped"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D(), col = new THREE.Color();
-  let sim = null, reveal = false, t = 0, lamps = [], labs = {}, rings = [], resp = null, smooth = {}, goneUnits = [], flights = [], prevM = null, sx = null, builtFor = "";
+  let sim = null, reveal = false, t = 0, lamps = [], movers = [], labs = {}, rings = [], resp = null, smooth = {}, goneUnits = [], flights = [], prevM = null, sx = null, builtFor = "";
   const unitG = (() => { const b = kit.builder(); b.bx("p", 1.5, 0.7, 1.1, 0, 0.35, 0, 0xffffff); b.bx("p", 0.9, 0.1, 0.7, 0, 0.75, 0, 0xffffff); return kit.mergeGeometries(b.L.p, false); })();
   const units = new THREE.InstancedMesh(unitG, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.15 }), MAXU);
   units.castShadow = true; units.receiveShadow = true; units.count = 0; units.frustumCulled = false;
@@ -26,6 +26,7 @@ function create(host, opts) {
     const B = kit.builder();
     B.bx("m", 56, 0.08, 1.0, 1, BELT_Y - 0.14, 0, 0x5a6166); for (let r = 0; r < 160; r++) B.cy("m", 0.05, 0.05, 0.9, -26 + r * 0.35, BELT_Y - 0.07, 0, 0x9ba2a6, "z", 8);
     for (let x = -25; x < 28; x += 2.2) { B.bx("m", 0.1, BELT_Y - 0.2, 0.1, x, (BELT_Y - 0.2) / 2, -0.45, 0x4f585d); B.bx("m", 0.1, BELT_Y - 0.2, 0.1, x, (BELT_Y - 0.2) / 2, 0.45, 0x4f585d); }
+    movers = []; SX.forEach((x, i) => { const mv = kit.moverFor(ST_KIND[i], M, x + 1.0, -2.6); dyn.add(mv.group); movers.push(mv); });
     SX.forEach((x, i) => {
       kit.machineModel(ST_KIND[i], B, x + 1.0, -2.6); kit.person(B, x - 1.2, -1.6, Math.PI * 0.1, [0xd8e02a, 0xf08a2a][i % 2]);
       B.bx("m", 0.08, 5.0, 0.08, x - 1.8, 2.5, 1.2, COL.dsteel); B.bx("p", 1.6, 0.5, 0.12, x - 1.8, 5.2, 1.2, 0x2b3236); B.cy("m", 0.03, 0.03, 1.4, x - 0.9, 1.0, 1.4, 0xc03930, null, 6);
@@ -79,7 +80,7 @@ function create(host, opts) {
         const open = sim.events.filter((e) => e.phase !== "closed"); let respEv = null, respFrac = 0;
         SX.forEach((x, i) => {
           const ev = open.filter((e) => e.station === i), anyStop = ev.some((e) => e.stops), hasAs = ev.length > 0; const c = anyStop ? 0xff3b2f : hasAs ? 0xffb000 : 0x3ddc6a;
-          lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); lamps[i].material.emissiveIntensity = anyStop ? 1.2 + 1.4 * Math.sin(t * 8) : 2.2;
+          if (movers[i]) movers[i].tick(t, !anyStop); lamps[i].material.color.setHex(c); lamps[i].material.emissive.setHex(c); lamps[i].material.emissiveIntensity = anyStop ? 1.2 + 1.4 * Math.sin(t * 8) : 2.2;
           const act = sim.conds.filter((q) => q.active && q.st === i); rings[i].visible = reveal && act.length > 0; if (rings[i].visible) rings[i].material.opacity = 0.35 + 0.35 * Math.sin(t * 4);
           const st = anyStop ? "STOPPED" : hasAs ? "assistance called" : "running", extra = reveal && act.length ? " \u00b7 hidden: " + act[0].type : "";
           labs["s" + i].draw("Station " + (i + 1), st + extra, anyStop);

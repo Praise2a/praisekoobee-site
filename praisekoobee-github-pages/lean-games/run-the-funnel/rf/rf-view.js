@@ -4,6 +4,7 @@ import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const RFV = (window.RFV = {});
 const XC = [-23.75, -14.25, -4.75, 4.75, 14.25, 23.75], HW = 4.75;           // zone centres and half width
@@ -87,6 +88,9 @@ RFV.create = function (canvas, stage, labelRoot) {
 
   /* ---------- crates ---------- */
   const unit = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), unitEdges = new THREE.EdgesGeometry(unit);
+  /* two people walking the apron in front of the funnel, as the PMO and a site lead would */
+  const walkers = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches });
+  walkers.addWalker({ pts: [[-30, 15.2], [-6, 15.2], [28, 15.2]], speed: 1.2, vest: 0xe0a410, phase: 0.1 }); walkers.addWalker({ pts: [[26, 17], [2, 17], [-28, 17]], speed: 1.0, vest: 0x2d8f9f, phase: 0.55 });
   const crates = {}, order = [];
   const flagMat = { amber: mat(0xe8b83a, 0.5, 0, 0xe8b83a, 0.5), green: mat(0x2fb870, 0.5, 0, 0x2fb870, 0.5), red: mat(0xe5533d, 0.5, 0, 0xe5533d, 0.5) };
   function makeCrate(id) {
@@ -197,7 +201,7 @@ RFV.create = function (canvas, stage, labelRoot) {
     if (t) { ring.visible = true; ring.position.set(t.g.position.x, 0.32, t.g.position.z); const sc2 = 0.9 + 0.08 * Math.sin(tt * 4); ring.scale.set(sc2, sc2, sc2); beamM.visible = true; beamM.position.set(t.g.position.x, t.h + 4.1, t.g.position.z); fl.textContent = t.name; fl.style.visibility = "visible"; place(fl, t.g.position.x, t.h + 7.7, t.g.position.z); } else { ring.visible = false; beamM.visible = false; fl.style.visibility = "hidden"; }
     zl.forEach((d, i) => place(d, XC[i], 0.4, -depthAt(XC[i]) / 2 + (i === 3 ? 0.3 : 0.6)));
     if (any || tween || dtOverride != null) renderer.shadowMap.needsUpdate = true; else if ((++shadowTick & 7) === 0) renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
+    walkers.update(dt); renderer.render(scene, camera);
   }
   RFV.frame = frame; RFV.crates = crates; RFV.cam = camera; RFV.ctl = controls;
   const still = /[?&]still=1/.test(location.search);
