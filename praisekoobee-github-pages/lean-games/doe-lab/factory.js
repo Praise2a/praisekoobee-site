@@ -186,12 +186,14 @@ function floorSound(container,current){
  const button=document.createElement('button')
  button.type='button';button.className='mill-sound'
  button.style.cssText='display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:600 13px Arial;padding:7px 10px;border-radius:6px;cursor:pointer'
- const mode=container.closest('section')?.querySelector('#mode')||document.getElementById('mode')
- if(mode)mode.after(button)
+ const mode=container.closest('dialog')?null:(container.closest('section')?.querySelector('#mode')||document.getElementById('mode'))
+ if(container.closest('dialog')){button.style.position='absolute';button.style.left='10px';button.style.bottom='10px';button.style.zIndex='20';container.append(button)}
+ else if(mode)mode.after(button)
  else container.before(button)
  let context,mix,enabled=false
  function sync(){
-  mix?.update(current(),enabled&&!document.hidden)
+  const r=container.getBoundingClientRect(),visible=container.clientWidth>0&&container.clientHeight>0&&r.bottom>0&&r.top<innerHeight&&(!document.querySelector('dialog.unifiedCampaign[open]')||!!container.closest('dialog'))
+  mix?.update(current(),enabled&&!document.hidden&&visible)
  }
  function label(){
   button.setAttribute('aria-pressed',String(enabled))
@@ -200,8 +202,8 @@ function floorSound(container,current){
   button.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="'+(enabled?'M15 8q4 4 0 8M18 5q7 7 0 14':'M16 9l6 6m0-6-6 6')+'"/></svg>Sound '+(enabled?'on':'off')
  }
  label()
- button.onclick=async()=>{
-  enabled=!enabled;label()
+ button.onclick=async e=>{
+  e.stopPropagation();enabled=!enabled;label()
   try{
    if(enabled){
     if(!mix){context=new (window.AudioContext||window.webkitAudioContext)();mix=millAudio(context)}
@@ -212,9 +214,9 @@ function floorSound(container,current){
    enabled=false;label();button.textContent='Retry sound';context?.close();mix=null
   }
  }
- document.addEventListener('visibilitychange',sync)
- return {sync,get enabled(){return enabled},vehicle:lift=>{if(enabled||!lift)mix?.vehicle(lift)},dispose(){
-  document.removeEventListener('visibilitychange',sync);button.remove();context?.close()
+ document.addEventListener('visibilitychange',sync);const visibilityTimer=setInterval(sync,250)
+ return {sync,get enabled(){return enabled},get context(){return context},vehicle:lift=>{if(enabled||!lift)mix?.vehicle(lift)},dispose(){
+  document.removeEventListener('visibilitychange',sync);clearInterval(visibilityTimer);button.remove();context?.close()
  }}
 }
 export function createFactory(container,onPick,onState,onVehicle,options={}){
@@ -402,7 +404,7 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
  const size=new ResizeObserver(resize);size.observe(container);resize();
  if('IntersectionObserver' in window){observer=new IntersectionObserver(items=>{visible=items[0].isIntersecting;dirty=true;if(!visible){local?.vehicle(null);onVehicle?.(null)}});observer.observe(container)}
  token=requestAnimationFrame(render);
- return {focus,update,get mode(){return mode},dispose(){
+ return {focus,update,sound:local,get mode(){return mode},dispose(){
    disposed=true;local?.dispose();displays.dispose();size.disconnect();observer?.disconnect();cancelAnimationFrame(token);
    orbit?.dispose();mill?.dispose();renderer?.dispose();canvas.remove();flat?.dispose();
  }};

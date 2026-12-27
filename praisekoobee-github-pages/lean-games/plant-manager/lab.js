@@ -40,7 +40,7 @@ const transmit=radio()
 function focus(id){
  $('outside').hidden=id!=='outside'
  if(id==='outside'&&!outside){
-  try{outside=grounds($('world'),id=>{const area=({1:0,5:1,7:2,6:3,line:4,3:5,4:6,8:7,9:8})[id];if(area===undefined)return;$('area').selectedIndex=area;if(area===4)focus('plant')})}
+  try{outside=grounds($('world'),id=>{const area=({1:0,5:1,7:2,6:3,line:4,3:5,4:6,8:7,9:8,12:7})[id];if(area===undefined)return;$('area').selectedIndex=area;if(area===4)focus('plant');else if(id===12){$('angle').selectedIndex=6;outside?.view(12)}else if(id===8){$('angle').selectedIndex=7;outside?.view(8)}},{sound:()=>plant.sound,audible:()=>!document.querySelector('dialog.unifiedCampaign[open]')})}
   catch{
    $('world').textContent='3D rendering unavailable. Select Plant overview to use the animated map.'
    $('angle').disabled=true
@@ -48,9 +48,9 @@ function focus(id){
  }
  $('camera').value=id;$('yard').hidden=id!=='site'
  $('floor').hidden=id==='site'||id==='outside'
- if(!$('floor').hidden)plant.focus(id)
+ outside?.setAudioActive(id==='outside');plant.sound?.sync();if(!$('floor').hidden)plant.focus(id)
 }
-$('angle').onchange=()=>outside?.view($('angle').selectedIndex===5?11:$('angle').selectedIndex)
+$('angle').onchange=()=>outside?.view($('angle').selectedIndex===5?11:$('angle').selectedIndex===6?12:$('angle').selectedIndex===7?8:$('angle').selectedIndex)
 $('campusOrbit').onclick=()=>{if(document.fullscreenElement===$('yard'))document.exitFullscreen().catch(()=>{});$('yard').classList.remove('sceneExpanded');focus('outside');$('angle').selectedIndex=5;outside?.view(11)}
 $('camera').onchange=()=>focus($('camera').value)
 focus('site')
@@ -495,7 +495,7 @@ function display(){
   live.warned=true
   transmit(s.day,clock,'Quality','Rejects above three percent. Review weld inspection.')
  }
- if(!$('outside').hidden)outside?.draw(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,fault||hold,phase.startsWith('Service')||fault)
+ if(!$('outside').hidden&&!document.querySelector('dialog.unifiedCampaign[open]'))outside?.draw(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,fault||hold,phase.startsWith('Service')||fault)
  if(!$('yard').hidden)map(motion,hour,active,yard,!!r&&r.sales>0&&good>=r.good-.01,{name:names[site],selected:$('area').selectedIndex,coils,phase:state,fault:hold||fault||waiting||state==='SAFETY HOLD',receiving:!!r&&elapsed<1&&(r.received+r.expedited)>0})
 }
 $('pause').onclick=()=>{paused=!paused;display();save()}
