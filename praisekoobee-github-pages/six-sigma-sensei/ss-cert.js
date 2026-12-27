@@ -33,10 +33,12 @@
   function keepName(v) { try { localStorage.setItem(NAME_KEY, v); } catch (e) {} }
 
   /* Draws the certificate on an 1800 x 1200 canvas. Same frame, palette and type as the Plant Manager Simulator certificate. */
-  /* Two looks: 'classic' (matches the Plant Manager Simulator) and 'modern' (belt-colour band and seal).
+  /* Three looks: 'classic' (matches the Plant Manager Simulator), 'modern' (belt-colour band and seal)
+     and 'badge' (grey panel with a faint sigma, round belt seal, belt-colour band along the bottom).
      The page picks one with window.SSCERT_DESIGN; classic is the default. */
   function draw(b, name, st, sample, design) {
-    return ((design || window.SSCERT_DESIGN) === 'modern' ? drawModern : drawClassic)(b, name, st, sample);
+    var d = design || window.SSCERT_DESIGN;
+    return (d === 'modern' ? drawModern : d === 'badge' ? drawBadge : drawClassic)(b, name, st, sample);
   }
   function watermark(g) {
     g.save(); g.translate(900, 620); g.rotate(-0.42); g.globalAlpha = 0.11; g.fillStyle = '#0b3247';
@@ -86,6 +88,66 @@
     g.textBaseline = 'alphabetic';
     text('Completion recorded in the learner\u2019s own browser. Not independently verified.', X, 1090, 22, '#49636c', 'Arial', 'bold', 1330);
     text('Training course only \u00b7 Not an ASQ certification \u00b7 No professional qualification conferred', X, 1126, 22, '#0b3247', 'Arial', 'bold', 1330);
+    if (sample) watermark(g);
+    return c;
+  }
+  function drawBadge(b, name, st, sample) {
+    var c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
+    var g = c.getContext('2d'), info = BELT[b.id] || BELT.yellow, serif = 'Georgia, "Times New Roman", serif';
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, 1800, 1200);
+    /* Grey panel with a curved right edge and a faint sigma behind the text. */
+    g.save();
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(1010, 0); g.bezierCurveTo(1190, 300, 1190, 860, 1050, 1135); g.lineTo(0, 1135); g.closePath();
+    g.fillStyle = '#EDEDEA'; g.fill(); g.clip();
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = 'bold 1250px ' + serif; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText('\u03c3', 640, 1010);
+    g.restore();
+    /* Belt-colour band along the bottom. */
+    g.fillStyle = info.colour; g.fillRect(0, 1135, 1800, 65);
+    g.fillStyle = '#ac762b'; g.fillRect(0, 1129, 1800, 6);
+    function text(t, x, y, size, colour, font, weight, max, align) {
+      g.textAlign = align || 'left'; g.fillStyle = colour || '#1d1d1b'; g.font = (weight || 'bold') + ' ' + size + 'px ' + (font || 'Arial'); g.fillText(t, x, y, max || 900);
+    }
+    var X = 110;
+    text('CERTIFICATE OF COMPLETION', X, 120, 26, '#007768');
+    text(name || 'Your name', X, 230, 68, '#1d1d1b', 'Arial', 'bold', 900);
+    text('has completed every lesson of the Six Sigma Sensei', X, 340, 34, '#2b2b2b', 'Arial', 'normal');
+    text('independent training course for the', X, 386, 34, '#2b2b2b', 'Arial', 'normal');
+    text(b.name.toUpperCase(), X, 505, 70, '#1d1d1b', 'Arial', 'normal', 900);
+    g.fillStyle = info.colour; g.fillRect(X, 535, 240, 12); g.strokeStyle = info.edge; g.lineWidth = 2; g.strokeRect(X, 535, 240, 12);
+    function pair(label, value, y) {
+      g.textAlign = 'left'; g.fillStyle = '#2b2b2b'; g.font = 'normal 32px Arial'; g.fillText(label, X, y);
+      var w = g.measureText(label).width; g.fillStyle = '#1d1d1b'; g.font = 'bold 32px Arial'; g.fillText(value, X + w + 8, y, 760);
+    }
+    pair('Completed:', longDate(st.when), 640);
+    pair('Lessons:', st.total + ' across ' + b.domains.length + ' domains', 690);
+    pair('Course author:', 'Praise Koobee', 740);
+    /* Six Sigma Sensei mark, bottom left. */
+    g.beginPath(); g.arc(X + 62, 975, 62, 0, 2 * Math.PI); g.fillStyle = '#007768'; g.fill();
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 84px ' + serif; g.fillText('\u03c3', X + 62, 966); g.textBaseline = 'alphabetic';
+    text('Six Sigma Sensei', X + 150, 975, 66, '#007768', 'Arial', 'bold', 700);
+    text('praisekoobee.com', X + 152, 1028, 30, '#5b6b70', 'Arial', 'normal', 700);
+    /* Round belt seal, top right. */
+    var cx = 1500, cy = 290;
+    g.beginPath(); g.arc(cx, cy, 200, 0, 2 * Math.PI); g.fillStyle = info.edge; g.fill();
+    g.beginPath(); g.arc(cx, cy, 190, 0, 2 * Math.PI); g.fillStyle = info.colour; g.fill();
+    g.beginPath(); g.arc(cx, cy, 160, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill();
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#0b3247';
+    g.font = 'bold 46px Arial'; g.fillText('SIX SIGMA', cx, cy - 74, 240);
+    g.font = 'bold 34px Arial'; g.fillText('SENSEI', cx, cy - 30, 280);
+    g.fillStyle = info.colour; g.fillRect(cx - 160, cy + 2, 320, 74);
+    g.fillStyle = info.on; g.font = 'bold ' + (info.seal.length > 12 ? 30 : 38) + 'px Arial'; g.fillText(info.seal, cx, cy + 40, 300);
+    g.fillStyle = '#0b3247'; g.font = 'bold 22px Arial'; g.fillText('COURSE COMPLETE', cx, cy + 104, 200);
+    g.textBaseline = 'alphabetic';
+    /* What this certificate is, where a credential would show a verification code. */
+    text('Training course certificate', cx, 640, 38, '#1d1d1b', 'Arial', 'bold italic', 560, 'center');
+    ['Not an ASQ certification', 'No professional qualification conferred', 'Completion recorded in the learner\u2019s own browser.', 'Not independently verified.'].forEach(function (t, i) {
+      text(t, cx, 692 + i * 34, 24, '#49636c', 'Arial', 'normal', 600, 'center');
+    });
+    /* Signature, bottom right. */
+    text('Praise Koobee', cx, 975, 82, '#123b51', SCRIPT, 'normal', 480, 'center');
+    g.fillStyle = '#1d1d1b'; g.fillRect(cx - 230, 998, 460, 2);
+    text('Praise Koobee, Course author', cx, 1040, 28, '#1d1d1b', 'Arial', 'normal', 460, 'center');
     if (sample) watermark(g);
     return c;
   }
