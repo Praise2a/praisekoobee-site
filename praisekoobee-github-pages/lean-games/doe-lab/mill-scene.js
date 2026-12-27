@@ -1,6 +1,7 @@
 // Mill dimensions in metres. X follows the stock, Y is up. All plant assets are generated locally.
 import * as T from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {shiftLighting} from '../plant-manager/shift-lighting.js';
 
 const controlKeys={uncoiler:'tension',forming:'speed',welder:'power',squeeze:'force',annealer:'temp',cooling:'flow',saw:'length',lathe:'rpm',coating:'pressure'};
 const units={speed:'m/min',tension:'kN',length:'m',power:'kW',force:'kN',temp:'°C',flow:'L/min',rpm:'rpm',pressure:'bar'};
@@ -29,6 +30,7 @@ export function makeMill(scene,renderer,small,options={}) {
  const paint=new T.MeshStandardMaterial({metalness:.27,roughness:.57});
  const mat=new T.MeshStandardMaterial({roughness:.95});
  const lit=new T.MeshBasicMaterial({toneMapped:false});
+ const windowLight=new T.MeshBasicMaterial({toneMapped:false,color:0xffffff}),highBay=new T.MeshBasicMaterial({toneMapped:false,color:0xffffff});
  const glass=new T.MeshStandardMaterial({color:0x77def2,opacity:.19,transparent:true,depthWrite:false,metalness:.48,roughness:.32});
  const cube=new T.BoxGeometry(), tube=new T.CylinderGeometry(1,1,1,small?16:24), disc=new T.CylinderGeometry(1,1,1,8);
  const orb=new T.SphereGeometry(1,16,8),flat=new T.PlaneGeometry();
@@ -107,6 +109,30 @@ export function makeMill(scene,renderer,small,options={}) {
  sun.castShadow=true;sun.shadow.mapSize.setScalar(small?1024:2048);
  Object.assign(sun.shadow.camera,{left:-22,right:22,bottom:-20,top:20,near:.25,far:42});sun.shadow.bias=-.00028;sun.shadow.normalBias=.014;
  const edge=new T.DirectionalLight(0xb7dbff,1.12);edge.position.set(-4,5,-8);scene.add(edge);
+ // The standalone engineering exercises retain their original lighting unless a
+ // plant-manager simulated hour is supplied. Night work has electric high bays.
+ const overhead=new T.DirectionalLight(0xffefd8,0);overhead.position.set(4,18,5);scene.add(overhead)
+ const dayWindow=new T.Color(0xffffff),nightWindow=new T.Color(0x122b49),warmWindow=new T.Color(0xe5ba91)
+ const dayBackground=new T.Color(0x86b6d7),nightBackground=new T.Color(0x101c30)
+ const dayFog=new T.Color(0x395869),nightFog=new T.Color(0x1b293b)
+ const workLights=[]
+ let lastLighting=''
+ function updateLighting(state){
+  if(!Number.isFinite(state.lightingHour))return
+  const lighting=shiftLighting(state.lightingHour,state.lightingWeather||'Clear'),key=Math.round(lighting.hour*60)+'|'+lighting.weather
+  if(key===lastLighting)return;lastLighting=key
+  const {light,darkness,twilight,artificial}=lighting
+  scene.background.copy(nightBackground).lerp(dayBackground,light)
+  scene.fog.color.copy(nightFog).lerp(dayFog,light)
+  sun.intensity=lighting.interiorSun;sun.color.set(0xffe8c9).lerp(new T.Color(0xffc68e),twilight*.85)
+  hemi.intensity=lighting.interiorAmbient;hemi.color.set(0xb3c2e0).lerp(new T.Color(0xd1e9ff),light)
+  edge.intensity=.35+light*.78;overhead.intensity=.30+artificial*lighting.interiorFill
+  scene.environmentIntensity=.24+light*(enhanced?.29:.20)
+  windowLight.color.copy(nightWindow).lerp(dayWindow,light).lerp(warmWindow,twilight*.18)
+  highBay.color.set(0xd2deea).lerp(new T.Color(0xffffff),artificial)
+  for(const lamp of workLights)lamp.intensity=(.75+artificial*.65)*lamp.userData.baseIntensity
+ }
+
  const sparkLight=new T.PointLight(0xff6e17,5,4);sparkLight.position.set(.23,1.78,.22);scene.add(sparkLight);
  // Stained concrete, expansion joints, painted access lanes.
  const pavement=tex(512,512,(g,W,H)=>{
@@ -134,7 +160,7 @@ export function makeMill(scene,renderer,small,options={}) {
    box(i,5,-11,5.99,10,.22,slate,mat);
    box(i,1.1,-10.86,6,2.2,.12,blue);
    for(let j=0;j<15;j++)box(i-2.85+.4*j,4.95,-10.86,.052,5.4,.12,grey);
-   box(i,6.2,-10.68,5.74,2.4,.12,0xc1e9ff,lit);
+   box(i,6.2,-10.68,5.74,2.4,.12,0xc1e9ff,windowLight);
    for(let j=1;j<8;j++)box(i-2.85+.71*j,6.2,-10.59,.055,2.44,.13,navy);
    for(let j of [-1,0,1])box(i,6.2+j*1.2,-10.56,5.86,.087,.13,navy);
    box(i-3,4.88,-9.86,.35,9.75,.31,blue);
@@ -145,14 +171,14 @@ export function makeMill(scene,renderer,small,options={}) {
    for(let j of [-7,-2,3,8]){
      box(i,9.9,j,6,.19,.15,slate);
      box(i,8,j,3.7,.2,.35,dark);
-     box(i,7.87,j,3.6,.064,.31,0xf6ffff,lit);
+     box(i,7.87,j,3.6,.064,.31,0xf6ffff,highBay);
      for(let u of [-1,1])cyl(i+u*1.5,8.94,j,.012,1.82,'y',rubber);
    }
  }
  for(const x of [-29,37]){
    box(x,5,-1,.2,10,22,grey);
    for(let i=-9;i<10;i+=4){
-     box(x-Math.sign(x)*.22,6.2,i,.12,2.4,3.4,0xe9f7ff,lit);
+     box(x-Math.sign(x)*.22,6.2,i,.12,2.4,3.4,0xe9f7ff,windowLight);
      for(let k of [-1,0,1]) box(x-Math.sign(x)*.32,6.2,i+k,.1,2.4,.07,slate);
    }
  }
@@ -621,8 +647,8 @@ export function makeMill(scene,renderer,small,options={}) {
    overheadHook=trolleyBlock(.07,2.0,.07,0,-1.3,0,rubber);const hook=new T.Mesh(new T.TorusGeometry(.17,.035,7,16,Math.PI*1.6),new T.MeshStandardMaterial({color:gold,metalness:.55}));hook.position.set(0,-2.38,0);overheadTrolley.add(hook);
    const coilGeo=new T.CylinderGeometry(.62,.62,.7,28,1,true);overheadCoil=new T.Mesh(coilGeo,new T.MeshStandardMaterial({color:steel,metalness:.62,roughness:.35,side:T.DoubleSide}));overheadCoil.rotation.x=pi/2;overheadCoil.position.set(0,-2.75,0);overheadTrolley.add(overheadCoil);overheadCoil.visible=false;
    // Industrial lighting in the rear aisle, ducts and blue compressed-air headers.
-   for(let x=-24;x<=30;x+=9){for(const z of [-6.1,5.5]){box(x,8.35,z,2.3,.22,.40,navy);box(x,8.20,z,2.18,.04,.31,0xeef9ff,lit);}}
-   const fill=new T.PointLight(0xd0eaff,48,20,1.8);fill.position.set(-5,7,2.8);scene.add(fill);const workLamp=new T.PointLight(0xffebc7,40,18,1.9);workLamp.position.set(14,6.7,-2.8);scene.add(workLamp);
+   for(let x=-24;x<=30;x+=9){for(const z of [-6.1,5.5]){box(x,8.35,z,2.3,.22,.40,navy);box(x,8.20,z,2.18,.04,.31,0xeef9ff,highBay);}}
+   const fill=new T.PointLight(0xd0eaff,48,20,1.8);fill.position.set(-5,7,2.8);scene.add(fill);const workLamp=new T.PointLight(0xffebc7,40,18,1.9);workLamp.position.set(14,6.7,-2.8);scene.add(workLamp);fill.userData.baseIntensity=48;workLamp.userData.baseIntensity=40;workLights.push(fill,workLamp);
    for(let x=-26;x<=30;x+=7){cyl(x,5.07,-8.98,.19,2.8,'x',0x7a919a,metal);cyl(x+1.4,5.07,-8.98,.22,.12,'x',slate,metal);beam(x,4.91,-9.0,x,3.75,-9.0,.05,blue,paint);}
    for(let x=-23;x<33;x+=8){cyl(x,3.8,-9.12,.06,2.8,'x',0x327bbb,paint);box(x,4.12,-9.12,.08,.65,.11,navy);}
    // Distinct marked storage and service zones, away from the modeled moving line.
@@ -696,6 +722,7 @@ export function makeMill(scene,renderer,small,options={}) {
  }));
  streams.frustumCulled=false;scene.add(streams);
  function update(state) {
+   updateLighting(state);
    for(const screen of screens) {
      const {id,map}=screen
      const g=map.image.getContext('2d'),data=panelReading(id,state);
