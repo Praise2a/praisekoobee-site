@@ -47,6 +47,8 @@ export function scadaFrame(g,r,v){
  if(r.workforceHold)add('line','workforce-hold','critical','Workforce coverage hold · no new rolling')
  if(r.workforceDispatchHold)add('dispatch','workforce-dispatch','warning','Dispatch restricted · required roster coverage unavailable')
  if(r.inspectionHold)add('inspection','dispatch-hold','critical','Dispatch held · inspection restriction')
+ if(r.parts?.deferred?.length)add('maintenance','spare-stockout','warning','Preventive maintenance deferred · required component packs unavailable')
+ if(r.parts?.emergencyHours)add('maintenance','spare-expedite','warning','Emergency part sourcing · '+r.parts.emergencyHours.toFixed(2)+' h added repair delay')
  if(r.qaBlockedOrders?.length||r.qaGlobalHold)add('inspection','lot-quarantine','critical',r.qaGlobalHold?'Quality genealogy exception · dispatch held':r.qaBlockedOrders.length+' customer order(s) quarantined · verify batch records')
  if(r.utilities?.constraint&&r.utilities.constraint!=='None')add('utility','capacity','warning',r.utilities.constraint+' · operating speed constraint')
  if(r.incident&&!g.choice)add('plant','event','watch',r.condition+' · response not selected')
@@ -76,7 +78,7 @@ function chart(series,key,unit){const max=Math.max(key==='temp'?100:6,...series.
 export function scadaHTML(g,r,frame,selected,series,locked=false){const a=frame.assets.find(x=>x.id===selected)||frame.assets[0],util=frame.utilities
  const flow=[...new Set(frame.assets.map(a=>a.group))].map(group=>'<section><small>'+group+'</small>'+frame.assets.filter(a=>a.group===group).map(a=>'<button data-scada-asset="'+a.id+'" aria-pressed="'+(a.id===selected)+'" class="tag '+a.status.toLowerCase()+'"><span>'+a.tag+'</span><b>'+esc(a.name)+'</b><em>'+a.status+'</em></button>').join('')+'</section>').join('')
  const utilities=[['Electrical load',n(util.kw)+' kW'],['Energy this shift',n(util.kwh)+' kWh'],['Makeup water rate',n(util.waterFlow)+' m³/h'],['Air consumption',n(util.airFlow,0)+' Nm³/h'],['Speed constraint',esc(util.constraint)]].map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('')
- const componentPanel=a.components?.length?'<div class="scadaComponentPanel"><h4>Component condition · '+a.components.length+' units</h4><p class="scadaNote">Parent wear is the highest child wear. Each child deteriorates at its own modeled rate. Targeted service consumes the normal maintenance kit, specialist time and cost; it restores only that child.</p>'+a.components.map(c=>{
+ const componentPanel=a.components?.length?'<div class="scadaComponentPanel"><h4>Component condition · '+a.components.length+' units</h4><p class="scadaNote">Parent wear is the highest child wear. Each child deteriorates at its own modeled rate. Targeted service consumes a component pack in managed stores mode or a generic kit otherwise; it restores only that child.</p>'+a.components.map(c=>{
   const pending=(g.cmms?.orders||[]).find(w=>(w.status==='Scheduled'||w.status==='Overdue')&&w.asset===c.asset&&(!w.component||w.component===c.id))
   const signal=c.status==='FAULT'?'critical':c.wear>=80?'high':c.wear>=60?'watch':'normal'
   const history=(g.history||[]).filter(x=>Number.isFinite(x.componentCondition?.close?.[c.id])).slice(-8).map(x=>({wear:x.componentCondition.close[c.id],shift:x.index+1}))

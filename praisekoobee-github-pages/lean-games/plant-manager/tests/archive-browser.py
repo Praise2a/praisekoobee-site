@@ -6,7 +6,7 @@ def fixture(env,mode):
  path=pathlib.Path(os.getenv(env,str(pathlib.Path(fixtures.name)/(mode+'.json'))))
  if not path.exists():subprocess.run(['node',str(pathlib.Path(__file__).with_name('archive-fixture.mjs')),str(path),mode],check=True)
  return path.read_text()
-short=fixture('ARCHIVE_SHORT','short');long=fixture('ARCHIVE_LONG','long')
+short=fixture('ARCHIVE_SHORT','short');long=fixture('ARCHIVE_LONG','long');short_shifts=json.loads(short)['index']
 url=os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-gpu'])
@@ -15,9 +15,9 @@ with sync_playwright() as p:
  page.evaluate("(raw)=>localStorage.setItem('erw.campaign.v1',raw)",short)
  page.click('#unified');page.locator('#fyClock').wait_for(timeout=30000)
  page.wait_for_function("JSON.parse(localStorage.getItem('erw.campaign.v1')).format==='erw-idb-v1'",timeout=30000)
- meta=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))");assert meta['index']==240
+ meta=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))");assert meta['index']==short_shifts
  data=page.evaluate("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return [c.index,c.mills.map(m=>m.history.length),c.uid]}")
- assert data==[240,[240,240],'archive-test-short'];assert page.evaluate("localStorage.getItem('erw.manager.v2')")==legacy
+ assert data==[short_shifts,[short_shifts,short_shifts],'archive-test-short'];assert page.evaluate("localStorage.getItem('erw.manager.v2')")==legacy
  page.locator('button[data-jump="fyLabs"]').click()
  with ctx.expect_page() as new:page.locator('.fyLabGrid section').nth(6).get_by_role('link',name='Open lab').click()
  lab=new.value;send=lab.get_by_text('Send recommendation to mill',exact=True);send.wait_for(timeout=30000);send.click();page.locator('button[data-labapprove="6"]').wait_for(timeout=30000);page.locator('button[data-labapprove="6"]').click()
@@ -37,6 +37,7 @@ with sync_playwright() as p:
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_SPARES')=='1':assert all(m['parts']['enabled'] and m['history'][0]['parts']['version']==1 and all(r['parts']['version']==1 for r in m['history']) and any(r['parts']['issues'] for r in m['history']) and any(r['parts']['receipts'] for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and m['history'][0]['qaInspection']['samples'] and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_WORKFORCE')=='1':assert all(m['workforce']['enabled'] and m['history'][0]['workforce']['premium']==1250 and len(m['history'][-1]['workforce']['people'])==15 for m in export['mills'])
  page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=60000)
