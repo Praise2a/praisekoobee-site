@@ -34,11 +34,12 @@
 
   /* Draws the certificate on an 1800 x 1200 canvas. Same frame, palette and type as the Plant Manager Simulator certificate. */
   /* Three looks: 'classic' (matches the Plant Manager Simulator), 'modern' (belt-colour band and seal)
-     and 'badge' (grey panel with a faint sigma, round belt seal, belt-colour band along the bottom).
+     'badge' (grey panel with a faint sigma, round belt seal, belt-colour band along the bottom)
+     and 'sigma' (a shaded normal curve across the top and the four belts down the right).
      The page picks one with window.SSCERT_DESIGN; classic is the default. */
   function draw(b, name, st, sample, design) {
     var d = design || window.SSCERT_DESIGN;
-    return (d === 'modern' ? drawModern : d === 'badge' ? drawBadge : drawClassic)(b, name, st, sample);
+    return (d === 'modern' ? drawModern : d === 'badge' ? drawBadge : d === 'sigma' ? drawSigma : drawClassic)(b, name, st, sample);
   }
   function watermark(g) {
     g.save(); g.translate(900, 620); g.rotate(-0.42); g.globalAlpha = 0.11; g.fillStyle = '#0b3247';
@@ -148,6 +149,70 @@
     text('Praise Koobee', cx, 975, 82, '#123b51', SCRIPT, 'normal', 480, 'center');
     g.fillStyle = '#1d1d1b'; g.fillRect(cx - 230, 998, 460, 2);
     text('Praise Koobee, Course author', cx, 1040, 28, '#1d1d1b', 'Arial', 'normal', 460, 'center');
+    if (sample) watermark(g);
+    return c;
+  }
+  function drawSigma(b, name, st, sample) {
+    var c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
+    var g = c.getContext('2d'), info = BELT[b.id] || BELT.yellow, serif = 'Georgia, "Times New Roman", serif';
+    var NAVY = '#0b3247', GOLD = '#ac762b';
+    g.fillStyle = '#fbf9f4'; g.fillRect(0, 0, 1800, 1200);
+    g.strokeStyle = NAVY; g.lineWidth = 10; g.strokeRect(30, 30, 1740, 1140);
+    g.strokeStyle = GOLD; g.lineWidth = 2; g.strokeRect(50, 50, 1700, 1100);
+    /* A normal curve across the top, shaded by sigma band in the belt colour. */
+    var L = 140, R = 1660, base = 300, h = 200, zMax = 3.6;
+    function px(z) { return L + (z + zMax) / (2 * zMax) * (R - L); }
+    function py(z) { return base - h * Math.exp(-z * z / 2); }
+    [[3, 0.12], [2, 0.22], [1, 0.4]].forEach(function (band) {
+      g.beginPath(); g.moveTo(px(-band[0]), base);
+      for (var z = -band[0]; z <= band[0] + 1e-9; z += 0.02) g.lineTo(px(z), py(z));
+      g.lineTo(px(band[0]), base); g.closePath();
+      g.globalAlpha = band[1]; g.fillStyle = info.colour; g.fill(); g.globalAlpha = 1;
+    });
+    g.beginPath(); for (var z = -zMax; z <= zMax + 1e-9; z += 0.02) { if (z === -zMax) g.moveTo(px(z), py(z)); else g.lineTo(px(z), py(z)); }
+    g.strokeStyle = NAVY; g.lineWidth = 4; g.stroke();
+    g.fillStyle = NAVY; g.fillRect(L, base, R - L, 2);
+    g.textAlign = 'center'; g.font = 'bold 20px Arial';
+    [-3, -2, -1, 0, 1, 2, 3].forEach(function (k) {
+      g.fillStyle = NAVY; g.fillRect(px(k) - 1, base, 2, 12);
+      g.fillStyle = '#49636c'; g.fillText(k === 0 ? '\u03bc' : (k > 0 ? '+' : '\u2212') + Math.abs(k) + '\u03c3', px(k), base + 36);
+    });
+    function text(t, x, y, size, colour, font, weight, max, align) {
+      g.textAlign = align || 'left'; g.fillStyle = colour || NAVY; g.font = (weight || 'bold') + ' ' + size + 'px ' + (font || 'Arial'); g.fillText(t, x, y, max || 1000);
+    }
+    var X = 140;
+    text('CERTIFICATE OF COMPLETION', X, 408, 26, '#007768');
+    text(name || 'Your name', X, 500, 84, NAVY, serif, 'bold', 1020);
+    g.fillStyle = GOLD; g.fillRect(X, 530, 960, 3);
+    text('has completed every lesson of the Six Sigma Sensei training course', X, 595, 32, '#2b2b2b', 'Arial', 'normal', 1000);
+    text(b.name, X, 690, 72, info.ink, 'Arial', 'bold', 1000);
+    text('Completed ' + longDate(st.when) + '   \u00b7   ' + st.total + ' lessons   \u00b7   ' + b.domains.length + ' domains', X, 760, 28, NAVY, 'Arial', 'normal', 1000);
+    /* Signature, bottom left. */
+    text('Praise Koobee', X, 960, 82, '#123b51', SCRIPT, 'normal', 560);
+    g.fillStyle = NAVY; g.fillRect(X, 985, 540, 2);
+    text('Praise Koobee \u00b7 Course author', X, 1025, 28, NAVY, 'Arial', 'bold', 700);
+    text('Training course certificate \u00b7 No professional qualification conferred', X, 1088, 22, NAVY, 'Arial', 'bold', 1000);
+    text('Completion recorded in the learner\u2019s own browser. Not independently verified.', X, 1120, 22, '#49636c', 'Arial', 'normal', 1000);
+    /* The four belts down the right, this one filled. */
+    var BX = 1270, BW = 380;
+    text('SIX SIGMA SENSEI BELTS', BX, 408, 22, '#007768', 'Arial', 'bold', BW);
+    ['yellow', 'green', 'black', 'master'].forEach(function (id, i) {
+      var bi = BELT[id], y = 440 + i * 92, mine = id === b.id, nm = (C.beltById(id) || { name: id }).name;
+      if (mine) {
+        g.fillStyle = bi.colour; g.fillRect(BX, y, BW, 70); g.strokeStyle = bi.edge; g.lineWidth = 2; g.strokeRect(BX, y, BW, 70);
+        g.fillStyle = bi.on; g.font = 'bold 30px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(nm, BX + 24, y + 36, BW - 90);
+        g.font = 'bold 34px Arial'; g.textAlign = 'right'; g.fillText('\u2713', BX + BW - 22, y + 36); g.textBaseline = 'alphabetic';
+      } else {
+        g.fillStyle = bi.colour; g.fillRect(BX, y, 14, 70);
+        g.strokeStyle = '#d6d1c6'; g.lineWidth = 2; g.strokeRect(BX, y, BW, 70);
+        g.fillStyle = '#8a8478'; g.font = 'normal 28px Arial'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(nm, BX + 36, y + 36, BW - 60); g.textBaseline = 'alphabetic';
+      }
+    });
+    /* Six Sigma Sensei mark, bottom right. */
+    g.beginPath(); g.arc(BX + 52, 980, 52, 0, 2 * Math.PI); g.fillStyle = '#007768'; g.fill();
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 70px ' + serif; g.fillText('\u03c3', BX + 52, 972); g.textBaseline = 'alphabetic';
+    text('Six Sigma Sensei', BX + 124, 982, 36, '#007768', 'Arial', 'bold', 300);
+    text('praisekoobee.com', BX + 126, 1024, 24, '#5b6b70', 'Arial', 'normal', 260);
     if (sample) watermark(g);
     return c;
   }
