@@ -1,11 +1,11 @@
-import {modules} from './modules.js?v=practice24'
+import {modules} from './modules.js?v=engine26'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
-export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path])=>{
+export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {family,key,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,guide],
- param:({subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -42,11 +42,12 @@ export function workshop(a,rows,headers,indices,param){
  const [yn,xn,zn]=ids.map(i=>headers[i])
  const col=(j,cat)=>rows.map((r,i)=>{
   const s=r[ids[j]]?.trim()
+  if(k==='missing')return s
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,k!=='multi'):[]
+ const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('fried','interaction','balanced','heat')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group)requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -79,6 +80,153 @@ export function workshop(a,rows,headers,indices,param){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
+ if(k==='missing'){
+  const counts=rows.map(r=>ids.filter(i=>!r[i]?.trim()||r[i].trim()==='*').length)
+  stats({Rows:n,'Complete pairs':counts.filter(t=>t===0).length,'Missing cells':sum(counts)})
+  categories(['Complete','One missing','Both missing'],[0,1,2].map(v=>counts.filter(c=>c===v).length))
+ }else if(is('copy','validate')){
+  transform(k==='copy'?y:y.map(v=>+(v<4.7||v>5.3)),k==='copy'?'Copy':'Review flag')
+  if(k==='validate')stats({Flagged:sum(chart.y),Reviewed:n})
+ }else if(is('random','seed')){
+  requireValue(Number.isSafeInteger(param),'Use a whole-number seed.')
+  let state=param>>>0
+  const values=I.map(()=>{state=(1664525*state+1013904223)>>>0;return jStat.normal.inv((state+.5)/4294967296,k==='seed'?0:m,k==='seed'?1:s)})
+  if(k==='random')requireValue(s>0)
+  transform(values,'Simulated')
+  stats({Seed:param,Mean:avg(values),StDev:Math.sqrt(variance(values))})
+ }else if(is('matrix','bubble','corr')){
+  chart={x,y,kind:'scatter',xlabel:xn,ylabel:yn}
+  if(k==='bubble'){
+   requireValue(z.every(v=>v>0),'Use positive bubble sizes.')
+   chart.area=z;chart.sizeLabel=zn
+   stats({N:n,'Minimum size':Math.min(...z),'Maximum size':Math.max(...z)})
+  }else if(k==='matrix'){
+   const xy=sum(I.map(i=>x[i]*y[i]))
+   table('Transpose product',['Column',yn,xn],[[yn,sum(y.map(sq)),xy],[xn,xy,sum(x.map(sq))]])
+  }else{
+   requireValue(ss(x)>0&&s>0)
+   const mx=avg(x),r=sum(I.map(i=>(x[i]-mx)*(y[i]-m)))/Math.sqrt(ss(x)*ss(y)),df=n-2
+   test({N:n,'Pearson r':r,DF:df},2*jStat.studentt.cdf(-Math.abs(r)*Math.sqrt(df/Math.max(1e-16,1-r*r)),df),'H₀ is zero population correlation.')
+  }
+ }else if(is('aggregate','split')){
+  table('Group summaries',[xn,'N','Total','Mean'],G.map((v,i)=>[groups[i],v.length,sum(v),avg(v)]))
+  if(k==='split')parts.forEach((p,i)=>table(groups[i],headers,p.map(j=>rows[j])))
+  else stats({'Weighted mean':m,N:n})
+  categories(groups,k==='split'?G.map(v=>v.length):G.map(avg),k==='split'?'Count':'Mean '+yn)
+ }else if(k==='rate'){
+  requireValue(y.every(Number.isInteger)&&Math.min(...y)>=0&&x.every(v=>v>0)&&param>0,'Enter nonnegative integer counts, positive exposures and a positive null rate.')
+  const d=sum(y),ex=sum(x),lambda=param*ex
+  stats({Events:d,Exposure:ex,Rate:d/ex,'Lower 95%':d?jStat.chisquare.inv(.025,2*d)/(2*ex):0,'Upper 95%':jStat.chisquare.inv(.975,2*d+2)/(2*ex)})
+  test({'Null rate':param},2*Math.min(1-jStat.lowRegGamma(d+1,lambda),d?jStat.lowRegGamma(d,lambda):1),'Two-sided exact Poisson test.')
+  chart.y=y.map((v,i)=>v/x[i]);chart.refs=[param];chart.ylabel='Events per exposure unit'
+ }else if(k==='oc'){
+  requireValue(y.every(v=>v>=0&&v<=1),'Use defect fractions from zero to one.')
+  const grid=sorted(y),plan=(n,c)=>grid.map(p=>p===0?1:p===1?0:jStat.binomial.cdf(c,n,p))
+  chart={probability:true,x:grid,y:plan(50,1),other:plan(100,2),primary:'n = 50, c = 1',otherName:'n = 100, c = 2',kind:'line',xlabel:'Fraction defective',ylabel:'Acceptance probability'}
+  table('Operating characteristics',['Fraction defective','n = 50, c = 1','n = 100, c = 2'],grid.map((v,i)=>[v,chart.y[i],chart.other[i]]))
+ }else if(is('tukey','games')){
+  requireValue(G.every(v=>v.length>=2&&variance(v)>0),'Each group must have at least two distinct observations.')
+  const pooled=sum(G.map(ss))/(n-g),pairs=[]
+  for(let i=0;i<g;i++)for(let j=i+1;j<g;j++){
+   const u=G[i],v=G[j],d=avg(u)-avg(v),a=variance(u)/u.length,b=variance(v)/v.length
+   const df=k==='tukey'?n-g:sq(a+b)/(sq(a)/(u.length-1)+sq(b)/(v.length-1))
+   const se=Math.sqrt((k==='tukey'?pooled*(1/u.length+1/v.length):a+b)/2)
+   const half=jStat.tukey.inv(.95,g,df)*se
+   requireValue(Number.isFinite(half),'The studentized range requires more residual degrees of freedom.')
+   pairs.push([groups[i]+' − '+groups[j],d,df,d-half,d+half,Math.max(0,1-jStat.tukey.cdf(Math.abs(d)/se,g,df))])
+  }
+  table('Simultaneous comparisons',['Pair','Difference','DF','Lower 95%','Upper 95%','Adjusted P'],pairs)
+  categories(pairs.slice(0,15).map(r=>r[0]),pairs.slice(0,15).map(r=>r[1]),'Difference','scatter')
+  chart.margin=pairs.slice(0,15).map(r=>r[4]-r[1]);chart.refs=[0]
+  if(pairs.length>15)note='The figure shows the first 15 contrasts. The table contains all pairs.'
+ }else if(is('balanced','heat')){
+  const levels=unique(z),h=levels.length
+  requireValue(h>=2&&h<=12&&g<=15,'Use 2–15 row levels and 2–12 column levels.')
+  const grid=parts.map(p=>levels.map(l=>p.filter(i=>z[i]===l).map(i=>y[i])))
+  requireValue(grid.flat().every(v=>v.length),'Supply at least one observation per cell.')
+  const means=grid.map(r=>r.map(avg))
+  table('Cell means',[xn,...levels],means.map((r,i)=>[groups[i],...r]))
+  table('Cell counts',[xn,...levels],grid.map((r,i)=>[groups[i],...r.map(v=>v.length)]))
+  chart={kind:'heat',grid:means,levels,groups,xlabel:zn,ylabel:xn}
+  if(k==='balanced'){
+   const rep=grid[0][0].length
+   requireValue(rep>=2&&grid.flat().every(v=>v.length===rep),'Use equal replication of at least two per cell.')
+   const A=h*rep*ss(G.map(avg)),B=g*rep*ss(levels.map((_,j)=>avg(means.map(r=>r[j]))))
+   const E=sum(grid.flat().map(ss)),df=n-g*h,M=E/df
+   requireValue(M>0)
+   const terms=[[xn,A,g-1],[zn,B,h-1],[xn+' × '+zn,Math.max(0,ss(y)-E-A-B),(g-1)*(h-1)]]
+   table('Analysis of variance',['Source','DF','SS','MS','F','P-Value'],[...terms.map(([label,v,d])=>[label,d,v,v/d,v/d/M,1-jStat.centralF.cdf(v/d/M,d,df)]),['Error',df,E,M],['Total',n-1,ss(y)]])
+  }
+ }else if(is('survive','weib','kmLife')){
+  requireValue(y.every(v=>v>0)&&x.every(v=>v===1||v===0)&&sum(x)>0,'Use positive life times and an event indicator of 1 for failure or 0 for censoring. Include at least one failure.')
+  let risk=n,S=1,greenwood=0,median=null,area=0,prev=0
+  const times=unique(sorted(y)),pathX=[0],pathY=[1],events=sum(x)
+  const life=times.map(t=>{
+   const at=I.filter(i=>y[i]===t),d=sum(at.map(i=>x[i])),c=at.length-d
+   area+=(t-prev)*S;prev=t
+   pathX.push(t,t);pathY.push(S)
+   S*=1-d/risk;pathY.push(S)
+   if(S<=.5&&median===null)median=t
+   if(risk>d)greenwood+=d/(risk*(risk-d))
+   const se=S*Math.sqrt(greenwood)
+   const row=[t,risk,d,c,S,se,Math.max(0,S-1.96*se),Math.min(1,S+1.96*se)]
+   risk-=at.length;return row
+  })
+  stats({Failures:events,Censored:n-events,Median:median??'Not reached','Restricted mean':area,'Through time':prev},'Kaplan–Meier estimates')
+  chart={x:pathX,y:pathY,kind:'step',probability:true,xlabel:yn,ylabel:'Survival probability'}
+  if(k==='weib'){
+   const logs=y.map(Math.log),maxLog=Math.max(...logs),fail=sum(logs.map((v,i)=>v*x[i]))/events
+   const weights=b=>logs.map(v=>Math.exp(b*(v-maxLog)))
+   const score=b=>{const w=weights(b);return 1/b+fail-sum(w.map((v,i)=>v*logs[i]))/sum(w)}
+   let l=.0001,u=1
+   while(u<1e5&&score(u)>0)u*=2
+   requireValue(score(u)<0&&events>=2,'Insufficient distinct failures to estimate the Weibull shape.')
+   for(let i=0;i<70;i++){const t=(l+u)/2;if(score(t)>0)l=t;else u=t}
+   const shape=(u+l)/2,scale=Math.exp(maxLog+Math.log(sum(weights(shape))/events)/shape)
+   stats({Shape:shape,Scale:scale,B10:scale*(-Math.log(.9))**(1/shape),Median:scale*Math.log(2)**(1/shape)},'Weibull maximum likelihood')
+   chart.other=pathX.map(t=>Math.exp(-((t/scale)**shape)));chart.otherName='Weibull fit';chart.primary='Kaplan–Meier'
+  }
+  table('Survival by time',['Time','At risk','Failed','Censored','S(t)','SE','Lower 95%','Upper 95%'],life)
+  note='The restricted mean integrates survival only through '+fmt(prev)+'. The median requires survival to reach 50%.'
+ }else if(is('binary','pois')){
+  const bin=k==='binary',ex=bin?I.map(()=>1):z
+  requireValue(x.length&&variance(x)>0&&ex.every(v=>v>0)&&y.every(v=>Number.isInteger(v)&&v>=0&&(!bin||v<=1))&&sum(y)>0&&(!bin||sum(y)<n),'Use variable X, valid counts, positive exposures and both outcomes for a binary response.')
+  const mu=avg(x),sd=Math.sqrt(variance(x)),t=x.map(v=>(v-mu)/sd)
+  let intercept=bin?Math.log(m/(1-m)):Math.log(sum(y)/sum(ex)),slope=0,info,fit,converged=false
+  const link=v=>bin?1/(1+Math.exp(-v)):Math.exp(v)
+  for(let it=0;it<80;it++){
+   fit=t.map((v,i)=>ex[i]*link(intercept+slope*v))
+   const w=fit.map(v=>bin?v*(1-v):v),A=sum(w),B=sum(w.map((v,i)=>v*t[i])),C=sum(w.map((v,i)=>v*t[i]*t[i])),D=A*C-B*B
+   requireValue(D>1e-12&&Number.isFinite(D),'Fit unstable. Check separation and predictor spread.')
+   const r=y.map((v,i)=>v-fit[i]),r0=sum(r),r1=sum(r.map((v,i)=>v*t[i]))
+   const da=(C*r0-B*r1)/D,db=(A*r1-B*r0)/D
+   info=[A,B,C,D]
+   if(Math.abs(da)+Math.abs(db)<1e-9){converged=true;break}
+   intercept+=da;slope+=db
+  }
+  requireValue(converged,'No convergence. Check for separation or extreme observations.')
+  const [A,B,C,D]=info,b=slope/sd,b0=intercept-mu*b
+  const se=[Math.sqrt((C+2*B*mu/sd+A*sq(mu/sd))/D),Math.sqrt(A/D)/sd]
+  table('Coefficients',['Term','Coef','SE','Z','P-Value'],[b0,b].map((v,i)=>[i?xn:'Constant',v,se[i],v/se[i],normalP(v/se[i])]))
+  stats({[bin?'Odds ratio':'Rate ratio']:Math.exp(b),'Lower 95%':Math.exp(b-1.96*se[1]),'Upper 95%':Math.exp(b+1.96*se[1]),'Pearson / DF':sum(fit.map((v,i)=>sq(y[i]-v)/(bin?v*(1-v):v)))/(n-2)})
+  const order=I.slice().sort((a,b)=>x[a]-x[b])
+  chart={probability:bin,x:order.map(i=>x[i]),y:order.map(i=>y[i]/ex[i]),other:order.map(i=>fit[i]/ex[i]),otherName:'Model',kind:'scatter',xlabel:xn,ylabel:bin?'Event':'Rate'}
+ }else if(k==='best'){
+  requireValue(n>=5&&s>0)
+  const results=[[x],[z],[x,z]].map(predictors=>{
+   const design=I.map(i=>[1,...predictors.map(v=>v[i])]),p=design[0].length
+   const product=(r,q)=>sum(r.map((v,i)=>v*q[i])),tr=seq(p).map(j=>design.map(r=>r[j]))
+   const matrix=tr.map(r=>tr.map(v=>product(r,v)))
+   requireValue(Math.abs(jStat.det(matrix))>1e-10,'Predictors must vary independently.')
+   const inv=jStat.inv(matrix),beta=inv.map(r=>product(r,tr.map(c=>product(c,y)))),e=design.map((r,i)=>y[i]-product(r,beta))
+   const press=sum(design.map((r,i)=>sq(e[i]/(1-product(r,inv.map(v=>product(v,r)))))))
+   requireValue(Number.isFinite(press),'A high-leverage point prevents leave-one-out prediction.')
+   return [predictors.map(v=>v===x?xn:zn).join(' + '),100*(1-sum(e.map(sq))/ss(y)),100*(1-sum(e.map(sq))/(n-p)/sq(s)),press,100*(1-press/ss(y))]
+  })
+  table('All predictor subsets',['Terms','R² %','Adjusted R² %','PRESS','Predicted R² %'],results)
+  categories(results.map(r=>r[0]),results.map(r=>r[3]),'PRESS')
+  chart.xlabel='Predictors'
+ }else
  if(is('rank','standard','row','calc','recode','lag','diff')){
   if(k==='standard')requireValue(s>0)
   transform(({rank:()=>ranks(y),standard:()=>y.map(v=>(v-m)/s),row:()=>y.map((v,i)=>(v+x[i])/2),calc:()=>y.map((v,i)=>v-x[i]),recode:()=>y.map(v=>+(v<param)),lag:()=>I.map(i=>i?y[i-1]:null),diff:()=>I.map(i=>i?y[i]-y[i-1]:null)})[k](),a.topic)
@@ -108,7 +256,7 @@ export function workshop(a,rows,headers,indices,param){
   const q=k==='inv'?jStat.normal.inv(param,m,s):param,fn=k==='pdf'?v=>jStat.normal.pdf(v,m,s):dist
   stats({Mean:m,StDev:s,Value:q,[k==='pdf'?'Density':'Cumulative probability']:fn(q)})
   const axis=seq(121).map(i=>m+s*(i/15-4))
-  chart={x:axis,y:axis.map(fn),xlabel:yn,ylabel:k==='pdf'?'Density':'Probability',kind:'line',mark:q}
+  chart={probability:k!=='pdf',x:axis,y:axis.map(fn),xlabel:yn,ylabel:k==='pdf'?'Density':'Probability',kind:'line',mark:q}
  }else if(is('dot','stem','ecdf','prob','sym')){
   const b=sorted(y),v=unique(b),counts=v.map(t=>y.filter(w=>w===t).length)
   if(k==='dot'){chart={x:b,y:b.map((v,i)=>i-b.indexOf(v)+1),kind:'scatter',xlabel:yn,ylabel:'Stack'};table('Frequencies',[yn,'Count'],v.map((t,i)=>[t,counts[i]]))}
@@ -118,7 +266,7 @@ export function workshop(a,rows,headers,indices,param){
    table('Leaf unit = 0.01 · 50 | 2 means 5.02',['Stem','Leaves'],[...stems]);histogram(y,yn)
   }
   if(k==='ecdf'){
-   chart={x:b.flatMap(v=>[v,v]),y:I.flatMap(i=>[i/n,(i+1)/n]),kind:'line',xlabel:yn,ylabel:'Cumulative fraction'}
+   chart={probability:true,x:b.flatMap(v=>[v,v]),y:I.flatMap(i=>[i/n,(i+1)/n]),kind:'line',xlabel:yn,ylabel:'Cumulative fraction'}
    table('Empirical distribution',[yn,'Fₙ'],v.map(t=>[t,(b.lastIndexOf(t)+1)/n]))
   }
   if(k==='prob'){
@@ -391,6 +539,21 @@ export function figure({chart:c},title,color){
  function text(x,y,str,sz=13,anchor='middle',fill='#223547'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+sz+'" fill="'+fill+'">'+esc(str)+'</text>'}
  function line(x,y,u,v,stroke,w=1){svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
  text(410,28,title.slice(0,73),19)
+ if(kind==='heat'){
+  const vals=c.grid.flat(),lo=Math.min(...vals),range=Math.max(...vals)-lo||1
+  const width=610/c.levels.length,height=320/c.groups.length
+  c.levels.forEach((label,j)=>text(137+(j+.5)*width,62,label.slice(0,9)))
+  c.grid.forEach((r,i)=>{
+   text(127,79+(i+.5)*height,c.groups[i].slice(0,12),12,'end')
+   r.forEach((v,j)=>{
+    const t=(v-lo)/range,h=94-63*t
+    svg+='<rect x="'+(137+j*width)+'" y="'+(74+i*height)+'" width="'+width+'" height="'+height+'" fill="hsl(202,65%,'+h+'%)" stroke="white"/>'
+    text(137+(j+.5)*width,79+(i+.5)*height,Number(v.toPrecision(4)),12,'middle',h<55?'white':'#14364b')
+   })
+  })
+  text(440,424,c.xlabel+' · darker cells indicate larger means')
+  return svg+'</svg>'
+ }
  if(kind==='pie'){
   let start=-Math.PI/2
   const total=sum(y)
@@ -407,7 +570,7 @@ export function figure({chart:c},title,color){
  if(margin)y.forEach((v,i)=>values.push(v-margin[i],v+margin[i]))
  if(kind==='bar')values.push(0)
  const min=Math.min(...values),max=Math.max(...values),pad=(max-min||Math.abs(max)||1)*.09
- const bottom=kind==='bar'&&min>=0?0:min-pad,top=c.cumulative?sum(y):max+pad
+ const bottom=c.probability?0:kind==='bar'&&min>=0?0:min-pad,top=c.probability?1:c.cumulative?sum(y):max+pad
  const x0=Math.min(...x),x1=Math.max(...x),gap=labels?.length||kind==='bar'?(x1-x0||1)/Math.max(1,x.length-1)*.55:(x1-x0||1)*.035
  const X=t=>99+620*(t-x0+gap)/(x1-x0+2*gap),Y=t=>355-285*(t-bottom)/(top-bottom)
  const short=v=>Number(v.toPrecision(4))
@@ -417,26 +580,30 @@ export function figure({chart:c},title,color){
   line(99,Y(t),719,Y(t),'#dde2e9');text(90,Y(t)+4,short(t),12,'end')
   if(c.cumulative)text(729,Y(t)+4,j*20+'%',12,'start')
  }
- const ticks=unique(sorted(x)),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
+ const ticks=labels||kind==='bar'||x0===x1?unique(sorted(x)):seq(6).map(i=>x0+(x1-x0)*i/5),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
  ticks.forEach((t,i)=>{if(i%stride===0)text(X(t),377,labels?String(labels[i]).slice(0,11):short(t),12)})
  text(410,411,c.xlabel.slice(0,72),15)
  svg+='<text transform="translate(20 215) rotate(-90)" text-anchor="middle">'+esc(c.ylabel.slice(0,38))+'</text>'
  refs.forEach(v=>line(99,Y(v),719,Y(v),refs.length>1?red:green,1.5))
  if(c.mark>=x0&&c.mark<=x1)line(X(c.mark),70,X(c.mark),355,orange,2)
  const path=(a,t)=>{svg+='<polyline fill="none" stroke="'+t+'" stroke-width="1.8" points="'+a.map((v,i)=>v==null?'':X(x[i])+','+Y(v)).join(' ')+'"/>'}
- if(kind==='line')path(y,color)
+ if(kind==='line'||kind==='step')path(y,color)
  if(high.length){path(high,red);path(low,red)}
  const flags=new Set(c.signals)
+ const maxSize=c.area?Math.max(...c.area):1
+ if(c.area)text(410,52,'Bubble area = '+c.sizeLabel+' · Maximum '+fmt(maxSize))
  y.forEach((v,i)=>{
   if(v==null)return
   const a=X(x[i]),b=Y(v),w=500/x.length
   const tip='<title>'+esc(labels?.[i]??fmt(x[i]))+' · '+fmt(v)+'</title>'
+  if(kind==='step'&&i>0&&i%2===0&&y[i-1]===v)line(a,b-4,a,b+4,color,1.4)
   if(margin)for(const sign of [-1,1]){
    const t=Y(v+sign*margin[i]);line(a,b,a,t,color,2);line(a-7,t,a+7,t,color,2)
   }
-  if(kind==='bar')svg+='<rect x="'+(a-w/2)+'" y="'+Math.min(b,Y(0))+'" width="'+w+'" height="'+Math.abs(Y(0)-b)+'" fill="'+color+'">'+tip+'</rect>'
+  if(c.area)svg+='<circle cx="'+a+'" cy="'+b+'" r="'+(17*Math.sqrt(c.area[i]/maxSize))+'" stroke="'+color+'" fill="'+color+'" fill-opacity=".25"><title>'+esc(c.sizeLabel)+' · '+fmt(c.area[i])+'</title></circle>'
+  else if(kind==='bar')svg+='<rect x="'+(a-w/2)+'" y="'+Math.min(b,Y(0))+'" width="'+w+'" height="'+Math.abs(Y(0)-b)+'" fill="'+color+'">'+tip+'</rect>'
   else if(flags.has(i))svg+='<rect x="'+(a-4)+'" y="'+(b-4)+'" width="8" height="8" fill="'+red+'">'+tip+'</rect>'
-  else if(x.length<200||kind==='scatter')svg+='<circle cx="'+a+'" cy="'+b+'" r="3" fill="'+(c.classes?.[i]?orange:color)+'">'+tip+'</circle>'
+  else if(kind!=='step'&&(x.length<200||kind==='scatter'))svg+='<circle cx="'+a+'" cy="'+b+'" r="3" fill="'+(c.classes?.[i]?orange:color)+'">'+tip+'</circle>'
  })
  if(other||c.classes||c.cumulative){
   if(other)path(other,orange)

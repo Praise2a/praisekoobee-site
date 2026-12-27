@@ -1,5 +1,5 @@
-import {training} from './curriculum.js?v=path25'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=practice24'
+import {training} from './curriculum.js?v=engine26'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=engine26'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -32,9 +32,9 @@ import {esc,plot} from './plot.js?v=ci13'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
-const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t']
+const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t','Weld_defects','Weld_metres','Hold_event','Incoming_fraction','Bearing_hours','Failed']
 for(const a of lessonsPlus){
- a.lesson.family=a.family;lessons.push(a.lesson)
+ a.lesson.family=a.family;a.lesson.field=a.field;lessons.push(a.lesson)
  const sample=a.cols.map((c,i)=>['Y','X','X₂'][i]+' = '+operationNames[c]).join(' · ')
  studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
 }
@@ -415,7 +415,7 @@ function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
 try{
- operations=Papa.parse(await (await fetch('Pipe-Operations.csv')).text(),{skipEmptyLines:true}).data
+ operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=engine26')).text(),{skipEmptyLines:true}).data
  gageData=await Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(async name=>Papa.parse(await (await fetch('Pipe-'+name+'.csv')).text(),{skipEmptyLines:true}).data))
  coating=Papa.parse(await (await fetch('Pipe-Coating.csv')).text(),{skipEmptyLines:true}).data
  inspections=Papa.parse(await (await fetch('Pipe-Inspection.csv')).text(),{skipEmptyLines:true}).data

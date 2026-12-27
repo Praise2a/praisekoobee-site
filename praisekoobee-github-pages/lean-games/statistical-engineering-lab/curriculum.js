@@ -1,4 +1,4 @@
-import {fieldwork} from './fieldwork.js?v=path25'
+import {fieldwork} from './fieldwork.js?v=engine26'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
 const key='sel.fieldnotes.v1'
@@ -28,6 +28,8 @@ const rubrics=[
 export function training(lessons,done,select,download){
  const box=$('fieldwork'),area=$('analysisArea'),catalog=$('catalog'),dialog=$('catalogDialog')
  const links={14:[1,71],31:[45,46],32:[5,72],36:[0],37:[90],38:[92],40:[92],41:[109],45:[109],54:[27,28,29],55:[28,29],61:[27,30],62:[34],65:[68],80:[91,92],105:[112],106:[113],111:[100,101,102],123:[74,76,78,93,30],125:[27,34,38],126:[103,104,107,108]}
+ lessons.forEach((lesson,i)=>{if(Number.isInteger(lesson.field))links[lesson.field]=[i,...(links[lesson.field]||[])]})
+ links[124]=[123,124,125]
  const familyNames=[...new Set(fieldwork.map(r=>r[0]))]
  const familyOf=i=>fieldwork[i][0]
  const save=()=>{
