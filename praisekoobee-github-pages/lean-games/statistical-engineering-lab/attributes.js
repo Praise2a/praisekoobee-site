@@ -48,23 +48,60 @@ export function attributeReport({panel:p,selected,mean,sizes,counts,k}){
  return '<h3>'+p.name+'</h3><p>'+(k<32?'Overall fraction rejected':k===32?'Mean defects per audit':'Defects per exposure unit')+' = '+fmt(mean)+(k===31&&!variable?' · Expected rejects per lot = '+fmt(p.center[0]):'')+' · '+(variable?'Limits vary with inspection size':'Constant inspection size')+'</p>'+signalTable([p],selected)+
  '<details><summary>Inspect all point values and control limits</summary><div class="scroll"><table><thead><tr><th>Row</th><th>Count</th><th>Size</th><th>Value</th><th>LCL</th><th>CL</th><th>UCL</th><th>Tests</th></tr></thead><tbody>'+p.values.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+counts[i]+'</td><td>'+sizes[i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(p.lo[i])+'</td><td>'+fmt(p.center[i])+'</td><td>'+fmt(p.hi[i])+'</td><td>'+(p.hits[i+1]?.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table></div></details>'
 }
-export function attributePlot({panel:p},title,color){
- const n=p.values.length,max=1.08*Math.max(...p.values,...p.hi),dx=660/n,X=i=>95+(i+.5)*dx,Y=v=>350-280*v/max
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="14" text-anchor="middle" fill="#24384b"><rect width="800" height="440" fill="white"/><text x="400" y="27" font-size="20">'+esc(title.slice(0,65))+'</text><text x="400" y="51" fill="#167341">Center line</text><text x="213" y="51" fill="#b22">Upper and lower limits</text><text x="593" y="51" fill="#b22">■ Special cause signal</text><text transform="translate(18 210) rotate(-90)">'+p.name+'</text>'
- for(let i=0;i<=5;i++){
-  const v=max*i/5
-  svg+='<path stroke="#ddd" d="M95 '+Y(v)+'h660"/><text x="85" text-anchor="end" y="'+(Y(v)+5)+'">'+Number(v.toPrecision(3))+'</text>'
- }
- const ticks=Math.min(n,10)
- for(let i=0;i<ticks;i++){
-  const j=Math.round(i*(n-1)/(ticks-1))
-  svg+='<text x="'+X(j)+'" y="375">'+(j+1)+'</text>'
- }
- for(const a of [p.lo,p.hi,p.center])svg+='<path fill="none" stroke="'+(a===p.center?'#167341':'#b22')+'" stroke-width="1.6" d="M95 '+Y(a[0])+a.map(v=>' V'+Y(v)+' h'+dx).join('')+'"/>'
- svg+='<polyline fill="none" stroke="'+color+'" points="'+p.values.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'
- p.values.forEach((v,i)=>{
-  const tests=p.hits[i+1]
-  svg+='<g transform="translate('+X(i)+' '+Y(v)+')"><title>Row '+(i+1)+' · '+fmt(v)+(tests?' · Tests '+tests.join(', '):'')+'</title>'+(tests?'<rect x="-4" y="-4" width="8" height="8" fill="#b22"/>':'<circle r="3" fill="'+color+'"/>')+'</g>'
- })
- return svg+'<text x="425" y="410">Inspection sequence</text></svg>'
+ // Minitab labels unequal-size limits using the last subgroup.
+export function attributePanel({panel,sizes,k,bin=k===30},color,compact=false){
+  let svg=''
+  function text(x,y,t,size=12,anchor='middle'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+(compact?size:size+2)+'">'+esc(String(t))+'</text>'}
+  const center=['P̄','NP̄','C̄','Ū'][k-30]|| (bin?'P̄':'Ū')
+  const axis=['Proportion','Sample Count','Sample Count','Sample Count per Unit'][k-30]||axis
+  const left=compact?82:96,right=compact?448:689,top=compact?67:54,bottom=compact?220:354,n=panel.values.length
+  const peak=Math.max(...panel.values,...panel.hi)
+  const span=peak-Math.min(...panel.lo,...panel.values)
+  const unit=10**Math.floor(Math.log10(span/5))
+  const step=[1,2,2.5,5,10].map(v=>v*unit).find(v=>v>=span/5)||10*unit
+  const decimals=Math.max(0,Math.ceil(-Math.log10(step))+(String(step/unit).startsWith('2.5')?1:0))
+  const base=Math.max(0,Math.floor(Math.min(...panel.lo,...panel.values)/step)*step)
+  const ticks=Math.ceil((peak-base)/step)
+  const X=i=>left+(i+.5)*(right-left)/n
+  const Y=v=>bottom-7-(bottom-top-17)*(v-base)/(ticks*step)
+  const format=v=>v>=100||decimals>6?Number(v.toPrecision(6)):v.toFixed(Math.min(12,Math.max(4,decimals+1)))
+  if(compact)text((left+right)/2,54,bin?'P Chart':'U Chart',15)
+  svg+='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="white" stroke="#777"/>'
+  svg+='<text transform="translate(17 '+(top+bottom)/2+') rotate(-90)">'+axis+'</text>'
+  for(let j=0;j<=ticks;j++){
+   const v=base+j*step,y=Y(v)
+   svg+='<path d="M'+(left-4)+' '+y+'H'+right+'" stroke="#e3e3e3"/>'
+   text(left-7,y+4,v.toFixed(Math.min(10,decimals)),12,'end')
+  }
+  const stride=Math.ceil(n/15)
+  for(let i=0;i<n;i+=stride){
+   svg+='<path d="M'+X(i)+' '+bottom+'v4" stroke="#777"/>'
+   text(X(i),bottom+17,i+1)
+  }
+  text((left+right)/2,bottom+36,'Sample')
+  if(new Set(sizes).size>1)svg+='<text x="28" y="'+(bottom+55)+'"  text-anchor="start" font-style="italic">Tests performed with unequal sample sizes.</text>'
+  const labels=[panel.hi[n-1],panel.center[n-1],panel.lo[n-1]].map(Y)
+  labels[1]=Math.max(top+16,Math.min(bottom-16,labels[1]))
+  labels[0]=Math.min(labels[0],labels[1]-16)
+  labels[2]=Math.max(labels[2],labels[1]+16)
+  ;[panel.hi,panel.center,panel.lo].forEach((arr,j)=>{
+   let path='M'+left+' '+Y(arr[0])
+   arr.forEach((v,i)=>{path+='V'+Y(v)+'H'+(left+(i+1)*(right-left)/n)})
+   svg+='<path d="'+path+'" stroke="'+(j===1?'#258443':'#b31520')+'" fill="none" stroke-width="1.5"/>'
+   text(right+6,labels[j]+4,['UCL',center,'LCL'][j]+'='+(arr[n-1]===0?'0':format(arr[n-1])),12,'start')
+  })
+  svg+='<polyline points="'+panel.values.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.4"/>'
+  panel.values.forEach((v,i)=>{
+   const x=X(i),y=Y(v),flag=panel.hits[i+1]
+   const tip='<title>Sample '+(i+1)+' · '+format(v)+' · '+center+' '+format(panel.center[i])+' · LCL '+format(panel.lo[i])+' · UCL '+format(panel.hi[i])+'</title>'
+   if(flag){
+    svg+='<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#c31522">'+tip+'</rect>'
+    svg+='<text x="'+x+'" y="'+(y<top+19?y+17:y-8)+'" fill="#c31522">'+flag.join(',')+'</text>'
+   }else svg+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+color+'">'+tip+'</circle>'
+  })
+  return svg
+}
+export function attributePlot(a,title,color){
+ const sigma=a.sigmaZ?' · Sigma Z = '+a.sigmaZ.toFixed(4):''
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 430" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" text-anchor="middle" fill="#24384b"><rect width="830" height="430" fill="white"/><text x="415" y="29" font-size="19">'+esc(title.slice(0,sigma?48:65))+sigma+'</text>'+attributePanel(a,color)+'</svg>'
 }

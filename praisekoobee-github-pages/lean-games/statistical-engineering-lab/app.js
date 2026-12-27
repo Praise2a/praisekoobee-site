@@ -1,4 +1,4 @@
-import {countCap,countPlot} from './countCap.js?v=limits22'
+import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
 import {msa,msaPlot} from './msa.js?v=laney21'
 let gageData=[]
@@ -6,7 +6,7 @@ import {advanced,advancedPlot,advancedReport} from './advanced.js?v=laney21'
 let coating
 const positiveStudy=i=>i>=35&&i<=37
 import {capability,capabilityReport,capabilityPlot} from './capability.js?v=laney21'
-import {attributes,attributeReport,attributePlot} from './attributes.js?v=laney21'
+import {attributes,attributeReport,attributePlot} from './attributes.js?v=steps23'
 import {rules} from './signals.js?v=laney21'
 let inspections
 const exampleFor=i=>i>=45?inspections:i>=39?gageData[i-39]:positiveStudy(i)?coating:i>=30&&i<=33?inspections:i>=27?controlData:example
