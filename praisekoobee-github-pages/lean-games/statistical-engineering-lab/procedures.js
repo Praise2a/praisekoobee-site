@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=27?'Load the study example and export its CSV worksheet for use in Minitab.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -453,4 +453,16 @@ for(const [name,fields,option,result] of [
  const path=zPlan.replace('1-sample-z',name.toLowerCase().replaceAll(' ','-')).replace('hypothesis-tests',name==='One-Way ANOVA'?'linear-models':'hypothesis-tests')
  sources.push([['Worked example',path+'before-you-start/example/'],...(name==='2 Variances'?[['Options',path+'perform-the-analysis/select-the-analysis-options/']]:[])])
  docs.push(['Stat → Power and Sample Size → '+name,['Leave Sample sizes blank. Enter 0.90 in Power values.',fields,option+' Set the significance level to 0.05.'],'For a fixed inspection budget enter Sample sizes and leave Power values blank.',result,'Record the sampling unit, assumptions, sample size and actual power in the trial plan.'])
+}
+
+for(const [name,slug,family] of [['I-MR','i-mr','individuals'],['Xbar-R','xbar-r','subgroups'],['Xbar-S','xbar-s','subgroups']]){
+ const i=name==='I-MR',path='quality-and-process-improvement/control-charts/how-to/variables-charts-for-'+family+'/'+slug+'-chart/'
+ sources.push([['Overview',path+'before-you-start/overview/'],['Data entry',path+'perform-the-analysis/enter-your-data/'],['Estimation options',path+'perform-the-analysis/'+slug+'-options/specify-estimation-options/'],['Historical parameters',path+'perform-the-analysis/'+slug+'-options/enter-historical-parameters/'],['Location chart formulas',path+'methods-and-formulas/'+(i?'methods-and-formulas-for-individuals-chart/':'xbar-chart/')],['Variation chart formulas',path+'methods-and-formulas/'+(i?'methods-and-formulas-for-moving-range-chart/':name==='Xbar-R'?'r-chart/':'s-chart/')],...(!i?[['Sigma estimation formulas',path+'methods-and-formulas/estimating-sigma/']]:[])])
+ docs.push(['Stat → Control Charts → Variables Charts for '+(i?'Individuals':'Subgroups')+' → '+name,
+ [i?'Enter Wall thickness (mm) as the measurement variable; keep worksheet order chronological.':'Choose All observations for a chart are in one column. Enter Wall thickness (mm), then enter the subgroup size or Subgroup column as the subgroup identifier.',
+ 'Open '+name+' Options → Estimate. Use '+(i?'Average moving range with length 2':name==='Xbar-R'?'Rbar (default range estimate)':'Sbar (default standard deviation estimate)')+'.',
+ 'In Parameters, leave the historical mean and standard deviation blank for a new baseline, or enter independently validated historical values. In Tests, enable Test 1 (default).'],
+ 'This lab uses the default estimator and offers optional Tests 2–4 on the location chart. It does not reproduce all alternative estimators, stages, excluded-subgroup settings or all eight Minitab tests.',
+ 'Inspect the '+(i?'moving range':name==='Xbar-R'?'R':'S')+' chart first, then the '+(i?'individuals':'Xbar')+' chart. Compare the center line, upper and lower control limits, point statistics and failed tests. The synthetic data are not Minitab published example data.',
+ 'Retain chronological measurements, subgroup ID, estimator, any historical parameters and the signal investigation log.'])
 }

@@ -1,22 +1,24 @@
-import {designs,design,designReport} from './design.js?v=design12'
-import {plan,planReport,planPlot} from './power.js?v=design12'
-import {spreadPlot} from './report.js?v=design12'
+import {spc,spcExample,spcPlot,spcReport} from './spc.js?v=spc14'
+const spcStudy=i=>i>=27&&i<=29, planningStudy=i=>i>=18&&i<=26
+import {designs,design,designReport} from './design.js?v=spc14'
+import {plan,planReport,planPlot} from './power.js?v=spc14'
+import {spreadPlot} from './report.js?v=spc14'
 const countStudy=i=>i===13||i===14
-import {rates,rateReport,ratePlot} from './rates.js?v=design12'
-import {procedure as guide} from './procedures.js?v=design12'
-import {report} from './report.js?v=design12'
-import {foundation} from './notation.js?v=design12'
-import {studies} from './studies.js?v=design12'
-import {analyze,lessons,fmt} from './methods.js?v=design12'
-import {esc,plot} from './plot.js?v=ci13'
+import {rates,rateReport,ratePlot} from './rates.js?v=spc14'
+import {procedure as guide} from './procedures.js?v=spc14'
+import {report} from './report.js?v=spc14'
+import {foundation} from './notation.js?v=spc14'
+import {studies} from './studies.js?v=spc14'
+import {analyze,lessons,fmt} from './methods.js?v=spc14'
+import {esc,plot} from './plot.js?v=spc14'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
-let columns,rows,model,topics=[],example,done=new Set(),k=0
+let columns,rows,model,topics=[],example,activeExample,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
 const score=()=>$('score').textContent=done.size+' / '+lessons.length
 score()
 $('method').innerHTML=lessons.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')
 const removed=[]
-function load(data,name){
+function load(data,name,selected=null,mode=null,render=true){
  const [header,...body]=data.map(r=>r.map(c=>c instanceof Date?c.toISOString():String(c??'').trim()))
  if(!header?.length||header.some(c=>!c)||new Set(header).size!==header.length||!body.length)throw Error('Provide unique column headings and data rows.')
  if(body.length>2000||header.length>30||body.some(r=>r.length!==header.length))throw Error('Use a rectangular worksheet up to 2,000 rows and 30 columns.')
@@ -27,9 +29,10 @@ function load(data,name){
  for(const id of ['response','factor'])$(id).innerHTML=columns.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join('')
  $('response').value=columns.length-1
  $('factor').value=Math.max(0,columns.length-2)
- $('method').value=columns.length<2?1:0
- $('mode').selectedIndex=0
- sheet();method()
+ $('method').value=selected??(columns.length<2?1:0)
+ $('mode').selectedIndex=mode??0
+ activeExample=name.startsWith('SPC example')?selected:name==='Pipe mill · Wall thickness'?'base':null
+ sheet();if(render)method()
 }
 function sheet(){
  $('undo').hidden=!removed.length
@@ -69,6 +72,21 @@ $('add').onclick=()=>{if(rows.length>=2000)return;rows.push(columns.map(()=>''))
 const guided=()=>$('mode').selectedIndex===0
 const challenge=()=>$('mode').selectedIndex===2
 const sample=()=>JSON.stringify([columns,...rows])===JSON.stringify(example)
+const pristine=()=>sample()||(spcStudy(activeExample)&&JSON.stringify([columns,...rows])===JSON.stringify(spcExample(activeExample)))
+function caseExample(i,mode=$('mode').selectedIndex){
+ if(spcStudy(i))load(spcExample(i),'SPC example · '+(mode===2?'Chronological measurements':lessons[i][0]),i,mode,false)
+ else load(example,'Pipe mill · Wall thickness',i,mode,false)
+}
+function setupSPC(reset){
+ const individual=k===27
+ if(reset){$('subgroupSource').value=spcStudy(activeExample)?'id':'size';$('subgroupSize').value=k===28?5:10;$('hMean').value=$('hSigma').value='';$('extraTests').checked=false}
+ $('subgroupSource').parentElement.hidden=individual
+ $('subgroupSize').parentElement.hidden=individual||$('subgroupSource').value==='id'
+ $('subgroupSize').max=k===28?25:100
+ $('by').hidden=individual||$('subgroupSource').value!=='id'
+}
+$('spcSettings').onchange=()=>{setupSPC(false);if(guided())run();else invalidate()}
+$('spcSettings').oninput=()=>invalidate()
 const steps=['Overview','Problem Statement','Theory','Data Collection','Minitab Procedure','Analysis','Graphs','Interpretation','Recommendations','Assessment']
 let step=1
 function interpret(){
@@ -92,9 +110,9 @@ function showStep(i){
   [name,a.title,a.aim,'Why this method?',a.why],
   [a.title,'Problem statement',a.problem,'Business impact',a.impact,'Study objective',a.aim],
   ['Method selection',name,a.why,'Mathematical foundation',foundation(k),'Conditions and limits',concept],
-  k>=18?['Sampling plan','Sampling units',a.sample]:countStudy(k)?['Sampling plan','Count inspection outcomes',a.sample,'Check the design','Use independent random samples and one consistent rejection rule. Avoid repeated trials on the same tube.']:['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
+  planningStudy(k)?['Sampling plan','Sampling units',a.sample]:countStudy(k)?['Sampling plan','Count inspection outcomes',a.sample,'Check the design','Use independent random samples and one consistent rejection rule. Avoid repeated trials on the same tube.']:spcStudy(k)?['Sampling plan','Measurement system','Use a calibrated gage and retain chronological order. Never sort readings by value.','Sampling units',a.sample]:['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
   [name+' in Minitab'],
-  k>=18?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
+  planningStudy(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
   ['Read the figure','Graph guide',concept],
   ['Interpret the evidence','Reading the results',a.read],
   ['Engineering decision','Follow-up and verification',a.act],
@@ -105,7 +123,7 @@ function showStep(i){
  const hint=!guided()&&![1,5,9].includes(i)
  const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
  $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
- '<small>'+(k>=18?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
+ '<small>'+(planningStudy(k)?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':pristine()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
  Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 }
 steps.forEach((name,i)=>{
@@ -121,7 +139,7 @@ steps.forEach((name,i)=>{
 $('case').innerHTML=studies.map((s,i)=>'<option value="'+i+'">'+esc(s.title)+'</option>').join('')
 $('choice').innerHTML='<option value="">Select a method</option>'+[...$('method').options].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>o.outerHTML).join('')
 function startCase(){
- const a=studies[+$('case').value]
+ const ci=+$('case').value;caseExample(ci,2);$('method').disabled=true;for(const cell of document.querySelectorAll('#sheet input'))cell.readOnly=true;const a=studies[ci]
  document.body.classList.toggle('countStudy',noSheet(+$('case').value))
  $('prompt').innerHTML='<p>'+a.problem+'</p><p>'+a.aim+'</p><small>Synthetic pipe mill data</small>'
  $('reason').value=$('judgment').textContent=$('choice').value=''
@@ -130,7 +148,7 @@ function startCase(){
 }
 $('case').onchange=startCase
 $('mode').onchange=()=>{
- if(challenge()&&!sample()){
+ if(challenge()&&!pristine()){
   if(!confirm('The challenge uses the original example. Replace the current sheet? Export first to keep your edits.')){$('mode').selectedIndex=0;method();return}
   load(example,'Pipe mill · Wall thickness');$('mode').selectedIndex=2
  }
@@ -171,7 +189,7 @@ for(const id of countFields){
  $(id).oninput=()=>invalidate('Counts changed. Run analysis to update the report.')
  $(id).onchange=()=>{if(guided())run()}
 }
-const noSheet=i=>countStudy(i)||i>=18
+const noSheet=i=>countStudy(i)||planningStudy(i)
 function setupPlan(reset){
  const spec=designs[k-22]
  $('planG').parentElement.hidden=k!==26
@@ -208,11 +226,13 @@ function method(unlocked=false){
  $('steps').hidden=$('brief').hidden=challenge()
  $('badge').textContent=challenge()?'Independent investigation':'Study brief · '+(+$('method').value+1)+' of '+lessons.length
  if(challenge()&&unlocked!==true){startCase();return}
- k=Number($('method').value)
+ const selected=Number($('method').value)
+ if(!challenge()&&pristine()&&((spcStudy(selected)&&activeExample!==selected)||(!spcStudy(selected)&&spcStudy(activeExample))))caseExample(selected)
+ k=selected
  document.body.classList.toggle('countStudy',noSheet(k))
- $('planning').hidden=k<18
- $('download').hidden=k>=18
- if(k>=18&&(previous!==k||challenge()))setupPlan(true)
+ $('planning').hidden=!planningStudy(k);$('spcSettings').hidden=!spcStudy(k)
+ $('download').hidden=planningStudy(k)
+ if(planningStudy(k)&&(previous!==k||challenge()))setupPlan(true)
  $('rates').hidden=!countStudy(k)
  $('sample2').hidden=k!==14
  $('baseRate').hidden=k!==13
@@ -236,6 +256,7 @@ function method(unlocked=false){
   $('sigma').value=0.02
   $('level').value=95
  }else if([5,7].includes(k)&&!rows.every(r=>Number.isFinite(+r[$('factor').value])))$('factor').value=0
+ if(spcStudy(k)){$('xlabel').textContent='Subgroup identifier';setupSPC(previous!==k||challenge());if(columns.length>1&&spcStudy(activeExample)){$('factor').value=0;$('response').value=1}}
  levels(true)
  $('param').hidden=![6,10,11,12,15,16].includes(k);$('confidence').hidden=![0,6,8,9,10,11,12,13,14,15,16,17].includes(k)
  const [title,path,steps,concept,q,right,wrong,why]=lessons[k]
@@ -256,10 +277,11 @@ function method(unlocked=false){
  else{invalidate('');$('waiting').textContent='Review the worksheet, choose your settings and run the analysis.'}
 }
 function draw(){
- $('saveInterval').hidden=true
+ $('saveInterval').hidden=true;$('saveInterval').textContent='Save interval plot ↓'
  if(!model)return
+ if(spcStudy(k)){$('plot').innerHTML=spcPlot(model,$('custom').value,$('color').value);$('saveInterval').hidden=false;$('saveInterval').textContent='Save variation chart ↓';return}
  const y=columns[$('response').value],x=columns[$('factor').value]
- if(k>=18){$('plot').innerHTML=planPlot(model,$('custom').value,$('color').value);return}
+ if(planningStudy(k)){$('plot').innerHTML=planPlot(model,$('custom').value,$('color').value);return}
  if(k>=15){$('plot').innerHTML=spreadPlot(model,y,$('custom').value,$('color').value);return}
  if(countStudy(k)){$('plot').innerHTML=ratePlot(model,$('custom').value,$('color').value);return}
  const tukey=k===0&&!!model.tables[3]
@@ -286,10 +308,10 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=k>=18?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
-  $('heading').textContent=k>=18?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
-  $('counts').textContent=k===26?model.spread:k>=18?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
-  $('result').innerHTML=(k>=22?designReport(model):k>=18?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
+  model=spcStudy(k)?spc(k,rows,y,x,{group:$('subgroupSource').value,size:$('subgroupSize').value,hMean:$('hMean').value,hSigma:$('hSigma').value,extra:$('extraTests').checked}):planningStudy(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  $('heading').textContent=spcStudy(k)?lessons[k][0]+' · '+columns[y]:planningStudy(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
+  $('counts').textContent=spcStudy(k)?model.all.n+' measurements · '+model.upper.length+' chart points · '+(model.historicSigma?'Historical σ':'Estimated within-process σ'):k===26?model.spread:planningStudy(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
+  $('result').innerHTML=(spcStudy(k)?spcReport(model):k>=22?designReport(model):planningStudy(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
   $('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){
    const debrief=document.createElement('div')
@@ -315,9 +337,9 @@ function download(name,text,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('svg').onclick=()=>download('chart.svg',$('plot').firstElementChild.outerHTML,'image/svg+xml')
-$('saveInterval').onclick=()=>download('confidence-interval.svg',$('plot').lastElementChild.outerHTML,'image/svg+xml')
+$('saveInterval').onclick=()=>download(spcStudy(k)?'variation-chart.svg':'confidence-interval.svg',$('plot').lastElementChild.outerHTML,'image/svg+xml')
 $('download').onclick=()=>countStudy(k)?download('inspection-counts.csv',Papa.unparse([['Sample','Events','Trials'],...inputs().slice(0,k===13?1:2).map((v,i)=>[i+1,...v])]),'text/csv'):download('worksheet.csv',Papa.unparse([columns,...rows],{escapeFormulae:/^\s*(?:[=+@]|-(?![\d.]))/}),'text/csv')
-$('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?'))load(example,'Pipe mill · Wall thickness')}
+$('restore').onclick=()=>{if(confirm('Replace this worksheet with the selected study example?')){caseExample(k);if(spcStudy(k))setupSPC(true);method()}}
 $('importBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
@@ -330,7 +352,7 @@ $('file').onchange=async e=>{
    if(parsed.errors.some(e=>e.code!=='UndetectableDelimiter'))throw Error('Check CSV quotes and delimiters.')
    data=parsed.data
   }
-  if(confirm('Replace the current worksheet? Excel imports use the first sheet.'))load(data,file.name)
+  if(confirm('Replace the current worksheet? Excel imports use the first sheet.'))load(data,file.name,spcStudy(k)?k:null)
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
@@ -355,7 +377,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=design12')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=spc14')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}
