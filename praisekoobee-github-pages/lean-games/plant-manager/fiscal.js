@@ -5,6 +5,7 @@ import {names} from './career.js'
 import {campaignKey,legacySources,readJSON,createCampaign,advanceCampaign,setClock,extendCampaign,reportRow,expenses,date,stamp,storageLabel} from './campaign.js'
 import {playYear as playLegacyYear} from './legacy-fiscal.js'
 import {livingState,clockLabel,radioMessages,departmentStatus} from './living-yard.js'
+import {installSceneFullscreen} from './scene-fullscreen.js'
 
 const staffed=rows=>rows.reduce((sum,r)=>sum+(r.staffedHours??12),0)
 const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -88,7 +89,7 @@ function handoff(g,r,locked){
  (tasks.length>open.length?'<details><summary>Completed actions</summary>'+tasks.filter(t=>t.closed!=null).reverse().map(t=>'<p>'+shiftName(g,t.closed)+' · '+duties[t.duty]+(t.note?' · '+esc(t.note):'')+' · '+leads[t.owner]+' · '+money(t.budget)+'</p>').join('')+'</details>':'')+'</details>'
 }
 export function playYear(site,name,onClose=()=>{},storage=localStorage){
- let campaign=readJSON(storage,campaignKey),active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null
+ let campaign=readJSON(storage,campaignKey),active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null
  let savedRevision=campaign?.revision??0,conflicted=false
  const sources=legacySources(storage),box=document.createElement('dialog')
  box.className='fiscal unifiedCampaign';document.body.append(box)
@@ -179,7 +180,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   find('fyCamera').selectedIndex=cameraIndex
   find('fyVisual').ontoggle=async()=>{visualOpen=!!find('fyVisual')?.open;if(!visualOpen)return;if(preview){drawPreview();return}try{const {grounds}=await import('./grounds.js');if(!find('fyYard')||preview)return;previewHost=document.createElement('div');previewHost.className='fyYardCanvas';find('fyYard').append(previewHost);preview=grounds(previewHost,id=>{if(id==='line'){find('fyLine').open=true;find('fyLine').scrollIntoView({block:'start'});return}cameraIndex=Number(id);find('fyCamera').selectedIndex=cameraIndex;preview.view(cameraIndex);drawPreview()});preview.view(cameraIndex);drawPreview()}catch{if(find('fyYard'))find('fyYard').textContent='3D unavailable on this device. The production clock and reports still work.'}}
   if(lineHost)find('fyLineHost').append(lineHost);find('fyLineCamera').value=lineView
-  find('fyLine').ontoggle=async()=>{lineOpen=!!find('fyLine')?.open;if(!lineOpen)return;if(line){drawPreview();return}try{const {createFactory}=await import('../doe-lab/factory.js');if(!find('fyLineHost')||line)return;lineHost=document.createElement('div');lineHost.className='fyLineCanvas';find('fyLineHost').append(lineHost);line=createFactory(lineHost,id=>{lineView=id;find('fyLineCamera').value=id;line.focus(id)},()=>{},undefined,{enhanced:true});line.focus(lineView);drawPreview()}catch{if(find('fyLineHost'))find('fyLineHost').textContent='Mill interior view is unavailable on this device.'}}
+  find('fyLine').ontoggle=async()=>{lineOpen=!!find('fyLine')?.open;if(!lineOpen)return;if(line){drawPreview();return}try{const {createFactory}=await import('../doe-lab/factory.js');if(!find('fyLineHost')||line)return;lineHost=document.createElement('div');lineHost.className='fyLineCanvas';find('fyLineHost').append(lineHost);line=createFactory(lineHost,id=>{lineView=id;find('fyLineCamera').value=id;line.focus(id)},()=>{},undefined,{enhanced:true});disposeLineFullscreen=installSceneFullscreen(lineHost);line.focus(lineView);drawPreview()}catch{if(find('fyLineHost'))find('fyLineHost').textContent='Mill interior view is unavailable on this device.'}}
   clock();save()
  }
  box.onchange=e=>{
@@ -298,7 +299,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
  },100)
  const storageChange=e=>{if(e.key===campaignKey&&!conflicted){conflicted=true;running=false;error='Another tab updated this campaign. Close and reopen this view.';render()}}
  window.addEventListener('storage',storageChange)
- box.onclose=()=>{window.removeEventListener('storage',storageChange);clearInterval(timer);preview?.dispose?.();line?.dispose?.();save();box.remove();onClose(campaign)}
+ box.onclose=()=>{window.removeEventListener('storage',storageChange);clearInterval(timer);preview?.dispose?.();disposeLineFullscreen?.();line?.dispose?.();save();box.remove();onClose(campaign)}
  render();box.showModal();if(find('fyClock'))clock()
 }
 

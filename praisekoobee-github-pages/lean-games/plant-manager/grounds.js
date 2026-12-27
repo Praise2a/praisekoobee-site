@@ -1,13 +1,14 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {liftParts} from '../doe-lab/mill-scene.js'
+import {installSceneFullscreen} from './scene-fullscreen.js'
 
 export function grounds(host,onDepartment){
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,2,.1,200)
  const renderer=new T.WebGLRenderer({antialias:true})
  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.16
  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info'),adapter=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'',hardware=!/swiftshader|llvmpipe|software rasterizer/i.test(adapter);renderer.shadowMap.enabled=hardware;renderer.shadowMap.type=T.PCFSoftShadowMap
- host.append(renderer.domElement)
+ renderer.domElement.style.cssText='display:block;width:100%;height:100%;touch-action:none';host.append(renderer.domElement);const disposeFullscreen=installSceneFullscreen(host)
  const controls=new OrbitControls(cam,renderer.domElement)
  controls.maxPolarAngle=1.46;controls.minDistance=5;controls.maxDistance=85
  const sun=new T.DirectionalLight(0xffefd5,2.6),sky=new T.HemisphereLight(0xf2ffff,0x82879a,1.65)
@@ -160,8 +161,9 @@ export function grounds(host,onDepartment){
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
  view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight)renderer.render(scene,cam)})
- return {view,dispose(){controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
-  const w=host.clientWidth,height=host.clientHeight
+ let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
+ const api={view,dispose(){lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
+  lastDraw=[t,h,active,stock,shipping,fault,service,activity];const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   renderer.getSize(viewport);if(viewport.x!==w||viewport.y!==height)renderer.setSize(w,height,false)
   cam.aspect=w/height;cam.updateProjectionMatrix()
@@ -190,5 +192,5 @@ export function grounds(host,onDepartment){
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)
   beacon.material.color.set(fault?(Math.floor(t*2)%2?0xff1f00:0x711608):active?0x00ff94:gold)
   controls.update();renderer.render(scene,cam)
- }}
+ }};return api
 }
