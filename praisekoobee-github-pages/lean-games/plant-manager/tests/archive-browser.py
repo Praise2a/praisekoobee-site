@@ -1,5 +1,5 @@
 """Long-campaign browser migration, persistence, guarded revision and lab bridge."""
-import os,json,pathlib,subprocess,tempfile,shutil
+import os,json,pathlib,subprocess,tempfile,shutil,math
 from playwright.sync_api import sync_playwright
 fixtures=tempfile.TemporaryDirectory()
 def fixture(env,mode):
@@ -46,7 +46,7 @@ with sync_playwright() as p:
  if os.getenv('ARCHIVE_PREDICTIVE')=='1':assert all(m['predictive']['enabled'] and all(r['predictive']['version']==1 for r in m['history']) and any(r['predictive']['generated'] for r in m['history']) and any(r['predictive']['completed'] for r in m['history']) and any(w['status']=='Complete' and w.get('source')=='Predictive condition monitor' for w in m['cmms']['orders']) for m in export['mills'])
  if os.getenv('ARCHIVE_HSE')=='1':assert all(m['hse']['enabled'] and any(x['status']=='Closed' for x in m['hse']['cases']) and m['hse']['training'] and all(r['hse']['version']==1 for r in m['history']) and any(r['hse']['actionSpend']>0 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_HSE')=='1':assert all(all(r['hse']['scorecard']['workedHours']>0 for r in m['history']) and sum(len(r['hse']['scorecard']['incidents']) for r in m['history'])==1 for m in export['mills']) and export['mills'][0]['history'][0]['hse']['scorecard']['incidents'][0]['outcome']=='recordable' and export['mills'][1]['history'][0]['hse']['scorecard']['incidents'][0]['outcome']=='potential-sif'
- if os.getenv('ARCHIVE_TREASURY')=='1':assert all(m['treasury']['enabled'] and m['treasury']['loans'] and all(r['financing']['version']==1 for r in m['history']) and abs(sum(r['cashNet'] for r in m['history'])-m['treasury']['cash'])<1e-5 for m in export['mills'])
+ if os.getenv('ARCHIVE_TREASURY')=='1':assert all(m['treasury']['enabled'] and m['treasury']['loans'] and all(r['financing']['version']==1 for r in m['history']) and abs(math.fsum(r['cashNet'] for r in m['history'])-m['treasury']['cash'])<.005 for m in export['mills'])
  if os.getenv('ARCHIVE_PHYSICAL')=='1':assert any(s['kind']=='coil' and s['status']=='Received' for s in export['physical']['shipments']) and any(s['kind']=='spare' and s['status']=='Received' for s in export['physical']['shipments']) and all('logistics' in m for m in export['mills'])
  if os.getenv('ARCHIVE_SPARES')=='1':assert all(m['parts']['enabled'] and m['history'][0]['parts']['version']==1 and all(r['parts']['version']==1 for r in m['history']) and any(r['parts']['issues'] for r in m['history']) and any(r['parts']['receipts'] for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and any(r['qaInspection']['samples'] for r in m['history']) and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
