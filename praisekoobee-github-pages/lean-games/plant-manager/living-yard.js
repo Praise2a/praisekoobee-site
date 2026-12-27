@@ -2,6 +2,7 @@
 import {machines,pipe,events} from './engine.js'
 import {stamp} from './campaign.js'
 import {gatePose} from './vehicle-flow.js'
+import {assignedWorker} from './workforce.js'
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
 const fraction=(t,a,b)=>b>a?clamp((t-a)/(b-a)):0
 const between=(t,a,b)=>t>=a&&t<b
@@ -38,7 +39,7 @@ export function activitySchedule(g,r){
   process(lot.hours,'rolling',`Rolling · order #${lot.id}`,`${name} · ${lot.good.toFixed(1)} prime t forecast`)
  }
  if(safety)add(hold,hold+safety,'safety','Safety exercise / controlled hold','Line stopped in the model; simulation clearance recorded separately')
- if(r.run>0){const first=items.find(x=>x.kind==='rolling');if(first)add(first.start+Math.min(.15,(first.end-first.start)/3),Math.min(first.end,first.start+.5),'inspection','Quality sampling',`${(100*(r.defect||0)).toFixed(2)}% projected rejects`)}
+ if(r.run>0&&r.workforce?.qualityAvailable!==false){const first=items.find(x=>x.kind==='rolling');if(first)add(first.start+Math.min(.15,(first.end-first.start)/3),Math.min(first.end,first.start+.5),'inspection','Quality sampling',`${(100*(r.defect||0)).toFixed(2)}% projected rejects`)}
  if(r.shipped>0)add(Math.max(0,duration-.75),duration,'dispatch','Load and dispatch finished orders',`${r.shipped.toFixed(1)} t · ${r.slots} available carrier slots`)
  add(Math.max(0,duration-.25),duration,'handover','Prepare next shift handover','Record completed work and remaining actions')
  return items.sort((a,b)=>a.start-b.start||a.kind.localeCompare(b.kind))
@@ -69,18 +70,24 @@ export function livingState(g,r,visual,paused){
   worker([[-23,14],[-23,14]],0,false,'Security gate'),
   worker([[15,8],[11,8],[15,8]],dispatchP,!!dispatch,'Dispatch team')
  ]
+ if(r?.workforce){
+  const representativeRoles=['production','maintenance','quality','supervisor','security','logistics']
+  workers=workers.map((worker,i)=>{const person=assignedWorker(r.workforce,representativeRoles[i]);return {...worker,present:!!person,walking:!!person&&worker.walking,label:person?.name||'Unstaffed '+representativeRoles[i],employee:person?.id||null}})
+ }
+ const presentCrew=workers.filter(w=>w.present!==false).length
  const muster=!!safety&&r.drill===1
- if(muster){const evacuationProgress=fraction(t,safety.start,Math.min(safety.end,safety.start+.4));workers=workers.map((w,i)=>worker([w.position,[2.5,8.5],[2.5,14],[1.5+(i%3)*.8,15+Math.floor(i/3)*.85]],evacuationProgress,evacuationProgress<1,'Training muster'))}
+ if(muster){const evacuationProgress=fraction(t,safety.start,Math.min(safety.end,safety.start+.4));workers=workers.map((w,i)=>({...w,...worker([w.position,[2.5,8.5],[2.5,14],[1.5+(i%3)*.8,15+Math.floor(i/3)*.85]],evacuationProgress,evacuationProgress<1&&w.present!==false,'Training muster')}))}
  const gross=visual.good/(1-(r?.defect||0)),coilStock=Math.max(0,(r?.opening||0)+(r?.received||0)+(r?.expedited||0)-gross)
  const current=items.filter(e=>between(t,e.start,e.end)),upcoming=items.filter(e=>e.start>t).slice(0,4),completed=items.filter(e=>e.end<=t).slice(-3)
- return {weather:weatherFor(stamp(g,g.index)),receiving:!!receiving,shipping:!!dispatch,inbound:inbound.position,outbound:outbound.position,inboundHeading:inbound.heading,outboundHeading:outbound.heading,crane,forklift,forklifting,forkliftLoaded:forklifting&&cycle>=.2&&cycle<.75,forkliftPipe:!receiving,workers,coilStock,dispatchLoaded:!!dispatch&&dispatchP>.48,lighting:visual.hour,paused,emergency:!!safety,muster,musterCount:muster&&t>=safety.start+.4?workers.length:0,current,upcoming,completed,all:items}
+ return {weather:weatherFor(stamp(g,g.index)),receiving:!!receiving,shipping:!!dispatch,inbound:inbound.position,outbound:outbound.position,inboundHeading:inbound.heading,outboundHeading:outbound.heading,crane,forklift,forklifting,forkliftLoaded:forklifting&&cycle>=.2&&cycle<.75,forkliftPipe:!receiving,workers,coilStock,dispatchLoaded:!!dispatch&&dispatchP>.48,lighting:visual.hour,paused,emergency:!!safety,muster,musterCount:muster&&t>=safety.start+.4?presentCrew:0,presentCrew,current,upcoming,completed,all:items}
 }
 export function clockLabel(index,h){const n=(index%2?1140:420)+Math.round(h*60);return String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 // The chronological radio log is derived from the forecast and shared elapsed time,
 // rather than generating unrelated fictional incidents.
-export function radioMessages(items,index,elapsed){
+export function radioMessages(items,index,elapsed,workforce=null){
  const speakers={handover:'Jo · HR',receiving:'Priya · Logistics',maintenance:'Alex · Maintenance',repair:'Alex · Maintenance',disruption:'Luis · Production',changeover:'Luis · Production',rolling:'Luis · Production',inspection:'Sam · Quality',safety:'Ada · Safety',dispatch:'Priya · Logistics'}
- return items.filter(e=>e.start<=elapsed).slice(-7).map(e=>({time:clockLabel(index,e.start),speaker:speakers[e.kind]||'Control',message:e.title+(e.detail?' · '+e.detail:'')}))
+ const speakerRole={handover:'supervisor',receiving:'logistics',maintenance:'maintenance',repair:'maintenance',disruption:'supervisor',changeover:'production',rolling:'production',inspection:'quality',safety:'safety',dispatch:'logistics'}
+ return items.filter(e=>e.start<=elapsed).slice(-7).map(e=>({time:clockLabel(index,e.start),speaker:workforce?(assignedWorker(workforce,speakerRole[e.kind])?.name||'Control room'):(speakers[e.kind]||'Control'),message:e.title+(e.detail?' · '+e.detail:'')}))
 }
 export function departmentStatus(index,g,r){
  const money=v=>Number(v||0).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -88,5 +95,5 @@ export function departmentStatus(index,g,r){
  const ready=g.mill.orders.filter(o=>!o.ship&&o.left<=1e-7).length
  const released=g.mill.orders.filter(o=>o.release<=g.mill.day&&!o.ship&&o.left>1e-7).length
  const entries=[['Site overview',`${released} open released orders · ${n(g.mill.stock)} t coils · ${ready} orders ready`,'Inspect the production plan.'],['Receiving & crane',`${n(r.opening)} t opening stock · ${n(r.received+r.expedited)} t planned inbound`,'Adjust normal or express coil deliveries before startup.'],['Forklift / material flow',`${n(r.gross)} t steel planned for consumption · ${n(r.yard)} t projected closing yard`,'Prioritize orders and adjust material flow.'],['Dispatch',`${r.slots} available slots · ${n(r.shipped)} t scheduled to ship · ${r.waiting} orders waiting`,'Adjust dispatch slots in Operations plan.'],['Slitting',`${r.slitLimit} t capacity · ${n(r.gross)} t allocated · ${r.blocked||'No forecast material stop'}`,'Adjust slitting relief before the shift.'],['Maintenance workshop',`${g.mill.kits} kits · ${machines[g.mill.wear.indexOf(Math.max(...g.mill.wear))]} highest wear (${n(Math.max(...g.mill.wear))}%)`,'Use the shift service and kit controls.'],['Quality laboratory',`${(100*r.defect).toFixed(2)}% projected defects · ${n(r.scrap)} t projected scrap`,'Toggle extra checks; detailed laboratory integration is a later release.'],['Utilities',`${n(r.kWh)} kWh · ${n(r.water)} m³ water · ${money(r.energy+r.waterCost)}`,'Adjust power, compressed air and cooling modes in Operations plan.'],['Security gate',`${r.received+r.expedited>0?'Inbound delivery scheduled':'No inbound delivery'} · ${r.shipped>0?'Outbound load scheduled':'No outbound load'} `,'Watch scheduled arrivals at the gate and illustrative visitor traffic. Vehicle and personnel registration remains a future addition.'],['Management office',`${money(r.net)} projected net cash · ${n(r.good)} t projected prime output`,'Review the shared plant plan and handover actions.'],['Yard crew / walkway',`${r.safety?'A modeled safety exercise is scheduled':'Normal yard staffing'} · ${g.mill.kits} maintenance kits`,'Observe staff, vehicle separation and their current simulated roles.']]
- const [name,summary,help]=entries[index]||entries[0];return {name,summary,help}
+ const [name,summary,help]=entries[index]||entries[0];const role=[null,'logistics','production','logistics','slitting','maintenance','quality',null,'security','supervisor','safety'][index],staffing=role&&r.workforce?' · '+r.workforce.coverage[role]+' rostered for role':'';return {name,summary:summary+staffing,help}
 }
