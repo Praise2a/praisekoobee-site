@@ -37,6 +37,7 @@ with sync_playwright() as p:
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_PHYSICAL')=='1':assert any(s['kind']=='coil' and s['status']=='Received' for s in export['physical']['shipments']) and any(s['kind']=='spare' and s['status']=='Received' for s in export['physical']['shipments']) and all('logistics' in m for m in export['mills'])
  if os.getenv('ARCHIVE_SPARES')=='1':assert all(m['parts']['enabled'] and m['history'][0]['parts']['version']==1 and all(r['parts']['version']==1 for r in m['history']) and any(r['parts']['issues'] for r in m['history']) and any(r['parts']['receipts'] for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and m['history'][0]['qaInspection']['samples'] and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_WORKFORCE')=='1':assert all(m['workforce']['enabled'] and m['history'][0]['workforce']['premium']==1250 and len(m['history'][-1]['workforce']['people'])==15 for m in export['mills'])
