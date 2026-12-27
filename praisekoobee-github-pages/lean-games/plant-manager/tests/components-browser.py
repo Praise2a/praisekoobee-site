@@ -8,7 +8,7 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')+'?view=campaign&flat=1')
  page.locator('#source').wait_for();page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
- page.click('#fyWorkspaceToggle');page.locator('button[data-jump="fyScada"]').click()
+ page.click('#fyWorkspaceToggle');page.locator('.fyQuickNav button[data-jump="fyScada"]').click()
  page.locator('button[data-scada-asset="welder"]').click()
  assert page.locator('.scadaComponent').count()==3
  page.locator('button[data-scada-asset="squeeze"]').click()
@@ -27,7 +27,7 @@ with sync_playwright() as p:
  state=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))")
  assert state['mills'][0]['cmms']['orders'][0]['component']=='weld-inductor'
  assert 'cmms' not in state['mills'][1]
- page.locator('button[data-jump="fyEnterprise"]').click()
+ page.locator('.fyQuickNav button[data-jump="fyEnterprise"]').click()
  assert 'Induction power module' in page.locator('#fyEnterprise').inner_text()
  for i in range(35):
   if page.locator('#go').count(): break
@@ -49,7 +49,7 @@ with sync_playwright() as p:
  assert north['history'][0]['componentCondition']['runStart']['weld-cool']==75
  assert len(south['mill']['components'])==9
  page.reload();page.locator('#fyClock').wait_for();page.locator('.fyPortfolio button[data-mill="0"]').click()
- page.locator('button[data-jump="fyScada"]').click();page.locator('button[data-scada-asset="welder"]').click()
+ page.locator('.fyQuickNav button[data-jump="fyScada"]').click();page.locator('button[data-scada-asset="welder"]').click()
  assert 'Last:' in page.locator('[data-component="weld-inductor"]').inner_text()
  assert page.locator('.scadaComponent svg').count()==3
  if os.getenv('COMPONENT_HISTORY_SCREENSHOT'):

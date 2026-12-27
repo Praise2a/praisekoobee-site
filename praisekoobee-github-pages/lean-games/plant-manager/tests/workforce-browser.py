@@ -16,15 +16,15 @@ with sync_playwright() as p:
  assert '11/13 posts covered' in page.locator('#fyWorkforce summary').inner_text()
  assert 'Simulated rolling hold' in page.locator('#fyWorkforce').inner_text()
  assert '0.0 prime t' in page.locator('#fyWorkforce').inner_text()
- page.locator('button[data-jump="fyScada"]').click();assert 'Workforce coverage hold' in page.locator('#scadaAlarms').inner_text()
+ page.locator('.fyQuickNav button[data-jump="fyScada"]').click();assert 'Workforce coverage hold' in page.locator('#scadaAlarms').inner_text()
  page.locator('button[data-jump="fyWorkforce"]').first.click()
  if os.getenv('WORKFORCE_GAP_SCREENSHOT'):
   page.locator('#fyWorkforce').evaluate('(e)=>e.scrollIntoView({block:"start"})');page.screenshot(path=os.environ['WORKFORCE_GAP_SCREENSHOT'])
  page.select_option('#fyReliefAssignment','N-D-14|production');page.click('#fyAssignRelief');assert '12/13 posts covered' in page.locator('#fyWorkforce summary').inner_text()
  # In graded entry-level career mode, the discretionary paid relief action is not available.
- page.locator('button[data-jump="fyCareer"]').click();page.click('#fyEnableCareer')
+ page.locator('.fyQuickNav button[data-jump="fyCareer"]').click();page.click('#fyEnableCareer')
  page.locator('button[data-jump="fyWorkforce"]').first.click();assert page.locator('#fyBookRelief').is_disabled()
- page.locator('button[data-jump="fyCareer"]').click();page.click('#fyPauseCareer')
+ page.locator('.fyQuickNav button[data-jump="fyCareer"]').click();page.click('#fyPauseCareer')
  page.locator('button[data-jump="fyWorkforce"]').first.click();page.select_option('#fyPaidRelief','production');page.click('#fyBookRelief')
  assert '13/13 posts covered' in page.locator('#fyWorkforce summary').inner_text()
  assert '$1,250' in page.locator('#fyWorkforce .workforceKPIs').inner_text()

@@ -279,3 +279,12 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 
 .fyDepartmentCanvas{min-width:0;margin-top:12px}.fyDepartmentScene{position:relative;width:100%;height:clamp(350px,62vh,660px);overflow:hidden;background:#d6e6e7;border-radius:11px;border:1px solid #96b3c0}.fyDepartmentScene .departmentRoomActions{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-wrap:wrap;gap:5px;max-width:70%}.fyDepartmentScene .departmentRoomActions button{background:#eaf5f4ef;color:#173c4c;border:1px solid #8bb1b9;padding:7px 10px;font-size:12px}.fyDepartmentScene .visitorWalkToggle{right:12px;top:52px;left:auto;bottom:auto;height:auto;width:auto}.fyDepartmentScene .visitorWalkControls{bottom:10px;left:10px;right:10px;top:auto}
 @media(max-width:650px){.fyDepartmentScene{height:420px}.fyDepartmentScene .departmentRoomActions{max-width:64%}.fyDepartmentScene .departmentRoomActions button{font-size:10px;padding:5px}.fyDepartmentScene .visitorWalkToggle{font-size:11px}}
+
+/* QA: native fieldsets otherwise retain the table's intrinsic width and
+   force the entire mobile campaign dialog to scroll horizontally. */
+.unifiedCampaign .fyOperations fieldset{min-inline-size:0;max-width:100%}
+.unifiedCampaign .fyOperations .row>label{min-width:0;max-width:100%}
+.unifiedCampaign .fyOperations .scroll{max-width:100%;overflow-x:auto}
+@media(max-width:520px){.unifiedCampaign .fyOperations .row{align-items:stretch;gap:4px 10px}.unifiedCampaign .fyOperations .row>label{flex:1 1 140px;margin:4px 0}}
+.fyYearEnd{border:1px solid #a9c9c5;background:#e8f5f2;color:#18495a;padding:16px;border-radius:9px;margin:12px 0}
+.fyYearEnd h3{margin:0 0 8px}.fyYearEnd button{background:#0a716a;color:white;border-color:#075c55}
