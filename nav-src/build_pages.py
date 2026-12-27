@@ -239,6 +239,13 @@ HOME_MAIN = '''<main id="view-home">
         <p>I work against a defined problem with a measurable exit. The detailed service descriptions are on <a href="/advisory/">the Advisory page</a>.</p>
       </div>
     </div>
+
+    <div class="pk-cases" style="margin-top:54px">
+      <p class="eyebrow">Leadership case studies</p>
+      <h3 style="font-family:var(--display);font-weight:400;font-size:1.6rem;margin:8px 0 18px">Where this has been done.</h3>
+      <div class="cs-grid"><a class="cs-card" href="/leadership-case-studies/strategy-deployment/"><span class="eyebrow">Performance management</span><b>Standardizing KPI reporting across eight mills</b><small>One reporting format, targets set for each product mix and weekly reviews, so mill leaders could act on recurring gaps.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/portfolio-management/"><span class="eyebrow">Portfolio management</span><b>Leading a portfolio of 1,200+ improvement projects</b><small>A business case before entry, a limit on work in progress, and a clear line between a promising case and a result Finance reports.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/team-development/"><span class="eyebrow">People leadership</span><b>Building and leading an operational excellence team of five</b><small>Changeovers on target went from about one in seven to more than nine in ten with the crews, and held for a year. The same thinking shaped how engineers were developed.</small><span class="go">Read the case study &rarr;</span></a></div>
+      <p class="cs-more"><a href="/leadership-case-studies/">All leadership case studies</a></p>
+    </div>
   </div>
 </section>
 
