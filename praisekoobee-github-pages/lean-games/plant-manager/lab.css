@@ -288,3 +288,10 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 @media(max-width:520px){.unifiedCampaign .fyOperations .row{align-items:stretch;gap:4px 10px}.unifiedCampaign .fyOperations .row>label{flex:1 1 140px;margin:4px 0}}
 .fyYearEnd{border:1px solid #a9c9c5;background:#e8f5f2;color:#18495a;padding:16px;border-radius:9px;margin:12px 0}
 .fyYearEnd h3{margin:0 0 8px}.fyYearEnd button{background:#0a716a;color:white;border-color:#075c55}
+
+/* Multi-line portfolio */
+.parallelGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+.lineCard{padding:12px;border:1px solid #c7dce0;border-radius:8px;background:#f6fafb;min-width:0}
+.lineCard h4{color:#17485b;margin:0 0 8px}.lineCard fieldset{min-inline-size:0}
+.lineCard label select,.lineCard label input[type=number]{max-width:100%}
+@media(max-width:520px){.parallelGrid{grid-template-columns:minmax(0,1fr)}}

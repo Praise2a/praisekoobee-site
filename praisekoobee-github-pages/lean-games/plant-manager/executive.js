@@ -48,16 +48,16 @@ export function syncAuthority(c){
 export function projectAllowed(g,project){
  if(!project)return true
  const job=jobs[project-1];if(!job)return false
- return g.capitalAuthority===undefined||job[1]<=g.capitalAuthority||(g.capitalAuthorization?.project===project-1&&g.capitalAuthorization?.index===g.index)
+ return g.capitalAuthority===undefined||job[1]+(g.mill.parallel?.lines||[]).reduce((n,l)=>n+(l.pending&&!l.installed?(l.id==='B'?24000:42000):0),0)<=g.capitalAuthority||(g.capitalAuthorization?.project===project-1&&g.capitalAuthorization?.index===g.index)
 }
 export function actionAllowed(c,budget){return !c.executive?.enabled||budget<=roleAuthority[level(c)].action}
 export function careerMetrics(c,from=0,to=Number.MAX_SAFE_INTEGER){
  const per=c.mills.map(g=>(g.history||[]).filter(r=>Number.isInteger(r.index)&&r.index>=from&&r.index<to&&finite(r.hours)))
- const rows=per.flat(),h=sum(rows,'hours'),gross=sum(rows,'gross'),misses=sum(rows,'misses')+rows.reduce((n,r)=>n+(r.hse?.errors||0),0),oee=h?sum(rows,'earned')/h:null,reject=gross?sum(rows,'scrap')/gross:null,penaltyFree=rows.length?rows.filter(r=>(r.late||0)===0).length/rows.length:null,net=sum(rows,'net')
+ const rows=per.flat(),h=rows.reduce((n,r)=>n+(r.parallel?.combined?.hours??r.hours),0),gross=sum(rows,'gross'),misses=sum(rows,'misses')+rows.reduce((n,r)=>n+(r.hse?.errors||0),0),oee=h?rows.reduce((n,r)=>n+(r.parallel?.combined?.earned??r.earned),0)/h:null,reject=gross?sum(rows,'scrap')/gross:null,penaltyFree=rows.length?rows.filter(r=>(r.late||0)===0).length/rows.length:null,net=sum(rows,'net')
  const s=rows.length?Math.round(Math.min(25,25*(oee||0)/.8)+(reject===null?0:Math.min(25,25*.025/Math.max(.0001,reject)))+Math.max(0,20-misses*2)+(net>=0?15:0)+Math.min(15,15*(penaltyFree||0)/.95)):null
- const pm=rows.reduce((a,r)=>a+(r.workOrders||[]).filter(w=>w.id?.startsWith('PM-')).length,0),engineered=c.mills.reduce((a,g)=>a+(g.labReviews||[]).filter(x=>x.index>=from&&x.index<to).length,0)
+ const pm=rows.reduce((a,r)=>a+(r.workOrders||[]).filter(w=>w.id?.startsWith('PM-')).length+(r.parallel?.lines||[]).filter(l=>l.serviceHours>0).length,0),engineered=c.mills.reduce((a,g)=>a+(g.labReviews||[]).filter(x=>x.index>=from&&x.index<to).length,0)
  const hseCorrective=rows.reduce((n,r)=>n+(r.hse?.actions.length||0),0),hseVerified=rows.reduce((n,r)=>n+(r.hse?.postedEvents||[]).filter(e=>e.type==='Simulated restriction released').length,0),safetyScopeHoldHours=sum(rows,'safetyManagementHours')
- return {hseCorrective,hseVerified,safetyScopeHoldHours,count:rows.length,paired:Math.min(...per.map(p=>p.length)),score:s,oee,reject,misses,net,penaltyFree,pm,engineered,gross,failures:sum(rows,'failures'),late:sum(rows,'late')}
+ return {hseCorrective,hseVerified,safetyScopeHoldHours,count:rows.length,paired:Math.min(...per.map(p=>p.length)),score:s,oee,reject,misses,net,penaltyFree,pm,engineered,gross,failures:sum(rows,'failures')+rows.reduce((n,r)=>n+(r.parallel?.lineFailures||0),0),late:sum(rows,'late')}
 }
 export function promotionStatus(c){
  const l=level(c),m=careerMetrics(c),gate=gates[l],attempt=c.executive?.interviews?.filter(x=>x.target===l+1).at(-1)
@@ -91,13 +91,13 @@ export function submitCapital(c,mill,job,benefit){
  if(!c.executive?.enabled||c.elapsed||c.index>=c.limit||!c.mills[mill]||!jobs[job]||!finite(benefit)||benefit<=0||benefit>1e9||c.mills[mill].mill.installed.includes(job)||c.executive.requests.some(r=>r.mill===mill&&r.job===job&&['Pending','Approved'].includes(r.status)))return false
  const e=c.executive;e.requests.push({id:'CAP-'+String(e.nextRequest++).padStart(4,'0'),mill,job,benefit,cost:jobs[job][1],index:c.index,date:stamp(c.mills[0]),status:'Pending'});return true
 }
-export function capitalPool(c){const month=stamp(c.mills[0]).slice(0,7),actual=c.mills.reduce((a,g)=>a+sum((g.history||[]).filter(r=>r.date?.slice(0,7)===month),'investment'),0),committed=(c.executive?.requests||[]).filter(r=>r.status==='Approved'&&r.approvedIndex===c.index).reduce((a,r)=>a+r.cost,0);return {limit:30000,actual,committed,available:Math.max(0,30000-actual-committed)}}
+export function capitalPool(c){const month=stamp(c.mills[0]).slice(0,7),actual=c.mills.reduce((a,g)=>a+sum((g.history||[]).filter(r=>r.date?.slice(0,7)===month),'investment'),0),committed=(c.executive?.requests||[]).filter(r=>r.status==='Approved'&&r.approvedIndex===c.index).reduce((a,r)=>a+r.cost,0)+c.mills.reduce((n,g)=>n+(g.strategy?.projects||[]).filter(p=>p.status==='Approved'&&p.approved===g.index).reduce((s,p)=>s+p.cost,0),0)+c.mills.reduce((n,g)=>n+(g.mill.parallel?.lines||[]).filter(l=>l.pending&&!l.installed).reduce((s,l)=>s+(l.id==='B'?24000:l.id==='C'?42000:0),0),0);return {limit:30000,actual,committed,available:Math.max(0,30000-actual-committed)}}
 export function reviewCapital(c,id){
  const r=c.executive?.requests.find(x=>x.id===id);if(!c.executive?.enabled||!r||r.status!=='Pending'||c.elapsed||c.index>=c.limit)return 'No pending request.'
  const g=c.mills[r.mill],pool=capitalPool(c)
  if(g.mill.installed.includes(r.job)){r.status='Rejected';r.reason='Already installed';return r.reason}
  if(r.cost/r.benefit>3){r.status='Rejected';r.reason='Business case exceeds three-year simple payback';return r.reason}
- if(g.project||r.cost>pool.available){return 'Deferred: insufficient available board allocation or a project is already scheduled.'}
+ if(g.project||g.strategy?.projects.some(p=>p.status==='Approved'&&p.approved===g.index)||r.cost>pool.available){return 'Deferred: insufficient available board allocation or a project is already scheduled.'}
  if(g.mill.event===12&&!g.mill.eventResponse)return 'Deferred: capital spending is frozen this shift.'
  r.status='Approved';r.approvedIndex=c.index;r.reason='Simulated board approval: payback and shared allocation';g.project=r.job+1;g.capitalAuthorization={id:r.id,index:c.index,project:r.job};return r.reason
 }

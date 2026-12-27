@@ -26,7 +26,7 @@ export function meetingData(c,plant,r){
   [w?w.filled+'/'+w.required+' covered':'Standard crew',w?(w.rosterSize-w.present)+' absent':'No roster mode']
  ]
  const departments=meetingDepartments.map((d,i)=>({...d,attendee:d.role&&w?assignedWorker(w,d.role)?.name||'Unstaffed':d.fallback,value:entries[i][0],detail:entries[i][1]}))
- return {plant,plantName:names[plant],index:g.index,date:stamp(g),shift:g.index%2?'Night':'Day',weather,departments,open:open.length,due,recorded:!!recorded,forecast:r?{good:r.good,shipped:r.shipped,net:r.cashNet??r.net,scrap:r.scrap,coreFaults:r.failures,auxFaults:r.auxiliary?.failures||0,oee:100*r.earned/r.hours}:null,last:last?{index:last.index,good:last.good,shipped:last.shipped,net:last.cashNet??last.net,scrap:last.scrap}:null}
+ return {plant,plantName:names[plant],index:g.index,date:stamp(g),shift:g.index%2?'Night':'Day',weather,departments,open:open.length,due,recorded:!!recorded,forecast:r?{good:r.good,shipped:r.shipped,net:r.cashNet??r.net,scrap:r.scrap,coreFaults:r.failures+(r.parallel?.lineFailures||0),auxFaults:r.auxiliary?.failures||0,oee:100*(r.parallel?.combined?.earned??r.earned)/(r.parallel?.combined?.hours??r.hours)}:null,last:last?{index:last.index,good:last.good,shipped:last.shipped,net:last.cashNet??last.net,scrap:last.scrap}:null}
 }
 export function recordMeeting(c,plant,r){
  const g=c.mills[plant];if(!r||c.elapsed||g.elapsed||g.index>=g.limit||g.meetings?.some(m=>m.index===g.index))return false
@@ -35,7 +35,7 @@ export function recordMeeting(c,plant,r){
 }
 export function closeMeeting(g,r){
  const record=(g.meetings||[]).find(x=>x.index===g.index);if(!record)return
- const actual={good:r.good,shipped:r.shipped,net:r.cashNet??r.net,scrap:r.scrap,coreFaults:r.failures,auxFaults:r.auxiliary?.failures||0,oee:100*r.earned/r.hours}
+ const actual={good:r.good,shipped:r.shipped,net:r.cashNet??r.net,scrap:r.scrap,coreFaults:r.failures+(r.parallel?.lineFailures||0),auxFaults:r.auxiliary?.failures||0,oee:100*(r.parallel?.combined?.earned??r.earned)/(r.parallel?.combined?.hours??r.hours)}
  r.meeting={...record,actual};g.meetings=g.meetings.map(x=>x.index===g.index?{...x,actual}:x);r.events.push('Recorded department meeting · actual shift outcome attached')
 }
 export function meetingPanel(c,plant,r,locked,feedback=''){
