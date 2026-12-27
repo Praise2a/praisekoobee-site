@@ -62,7 +62,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     I.dock = I.dockFleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: I.dockFleet.palletGeo("carton"), palletMat: I.dockFleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
     const yq = I.dockFleet.addAsphalt(-80, -16.5, -36, 36); yq.position.y = -1.18; I.dockFleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
     I.floor = createFleet(THREE, { scene: I.root, mergeGeometries, yardY: 0, reduced });
-    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 1.5, z: p[1] + (top ? 3.9 : -3.9), rot: top ? Math.PI / 2 : -Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
+    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 1.5, z: p[1] + (top ? 3.9 : -3.9), rot: top ? -Math.PI / 2 : Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
     I.floor.addWalker({ pts: [[-44, 0.6], [-20, 0.2], [4, 0.8], [30, 0.4]], speed: 1.1, vest: 0xf08c28, shirt: 0xf3f3f0, hat: 0xffffff, phase: 0.2 });
     I.haul = I.floor.addHauler({ home: [-40, -12], heading: 0, color: 0xe5a62a, vest: 0xf08c28, palletGeo: I.floor.palletGeo("parts"), palletMat: I.floor.matte });
     I.nextHaul = 4;
