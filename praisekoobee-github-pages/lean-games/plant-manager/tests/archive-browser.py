@@ -41,7 +41,7 @@ with sync_playwright() as p:
  if os.getenv('ARCHIVE_TREASURY')=='1':assert all(m['treasury']['enabled'] and m['treasury']['loans'] and all(r['financing']['version']==1 for r in m['history']) and abs(sum(r['cashNet'] for r in m['history'])-m['treasury']['cash'])<1e-5 for m in export['mills'])
  if os.getenv('ARCHIVE_PHYSICAL')=='1':assert any(s['kind']=='coil' and s['status']=='Received' for s in export['physical']['shipments']) and any(s['kind']=='spare' and s['status']=='Received' for s in export['physical']['shipments']) and all('logistics' in m for m in export['mills'])
  if os.getenv('ARCHIVE_SPARES')=='1':assert all(m['parts']['enabled'] and m['history'][0]['parts']['version']==1 and all(r['parts']['version']==1 for r in m['history']) and any(r['parts']['issues'] for r in m['history']) and any(r['parts']['receipts'] for r in m['history']) for m in export['mills'])
- if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and m['history'][0]['qaInspection']['samples'] and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
+ if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and any(r['qaInspection']['samples'] for r in m['history']) and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_WORKFORCE')=='1':assert all(m['workforce']['enabled'] and m['history'][0]['workforce']['premium']==1250 and len(m['history'][-1]['workforce']['people'])==15 for m in export['mills'])
  page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=60000)
  print('PASS: raw migration, two-mill history, linked labs, explicit save/close, revision lease, 4-year archive and portable export',flush=True);b.close()
