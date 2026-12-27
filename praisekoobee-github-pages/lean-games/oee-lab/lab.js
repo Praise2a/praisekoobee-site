@@ -1,4 +1,4 @@
-import {series,rank,pareto} from './pareto.js'
+import {series,rank,pareto} from './pareto.js?v=labqa1'
 import {createFactory} from '../doe-lab/factory.js'
 const $=id=>document.getElementById(id)
 const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']
@@ -252,13 +252,13 @@ function render(){
  $('history').innerHTML='<h3>Daily KPI history</h3>'+table(kpiHead,historyRows(m))+'<h3>Daily delay and quality log</h3>'+table(eventHead,eventLog(m))
  document.querySelector("#single .liveBases").innerHTML=delayMath(m.ops,m.ppt,m.ot,m.nop,m.fpt,m.cal)
  document.querySelector('#single .liveBases h4').textContent=title
- const denom=[m.ppt,m.ops,m.cal,m.ppt]
+ const denom=[m.ppt,m.ops,m.cal,m.cal]
  const diff=m.good-b.good
  const same=Math.abs(m.ot-b.ot)<1e-6&&m.ops===b.ops&&m.ideal===b.ideal&&m.good===b.good&&m.planned!==b.planned
  const explain=phase!=='Preview'?'Saved plan compared over the same dates. '+fmt(m.count,0)+' made · '+fmt(m.totals[5],0)+' rejected · '+fmt(m.good,0)+' good · '+(weight.validity.valid?fmt(m.good*weight.valueAsNumber/1000,2)+' prime t':'Enter a valid weight'):m.input.every((v,i)=>v===b.input[i])?'The forecast matches the saved baseline. Run the mill to see simulated results.':same?'Only the stop classification changed. Running hours and good output stayed the same. OEE changed because its planned time changed. OOE and TEEP stayed the same.':
  'Compared with '+fmt(b.good,0)+' baseline good tubes, this plan produces '+fmt(Math.abs(diff),0)+(diff<0?' fewer.':diff>0?' more.':' additional tubes.')
  $('report').innerHTML='<p><b>'+fmt(m.good,0)+' good tubes</b> ÷ '+fmt(m.ideal,0)+' tubes/h = <b>'+fmt(m.fpt,2)+' fully productive hours</b></p><div class="metrics">'+metrics.map((key,i)=>
- '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+fmt(denom[i])+'&nbsp;h</span><div class="track"><i style="width:'+m[key]+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
+ '<div class="metric" style="--tone:'+colors[i]+'"><b>'+key+'</b><strong>'+pct(m[key])+'</strong><span>'+basis[i]+' · '+(i===3?fmt(m.ppt)+' ÷ ':'')+fmt(denom[i])+'&nbsp;h</span><div class="track"><i style="width:'+(Number.isFinite(m[key])?m[key]:0)+'%"></i></div><span>'+signed(m[key]-b[key])+' pp vs baseline</span></div>').join('')+'</div><p class="note">'+explain+'</p>'+
  table(['OEE factors','Baseline','Current'],['Availability','Performance','Quality'].map((v,i)=>[v,pct(b['APQ'[i]]),pct(m['APQ'[i]])]))+
  '<h3>Daily OEE factors</h3>'+(phase!=='Preview'&&$('variation').checked?'<p>Daily delays vary. For this period, '+fmt(m.ot,2)+' run hours ÷ '+fmt(m.ppt,2)+' planned hours gives '+pct(m.A)+' availability. Weekly availability stays at the forecast when total downtime stays the same.</p>':'')+table(factorHead,factors(m))+
  '<p>Availability × performance × quality gives OEE when the factors are defined. A dash indicates a zero denominator. Changes are in percentage points (pp).</p>'
@@ -289,7 +289,8 @@ function refresh(){
   model=null;$('dailyWord').disabled=true;$('error').textContent=e.message
   for(const id of ['report','record','loss','waterfall','history'])$(id).textContent='Check the weekly plan.'
  }
- for(const id of ['play','export','save'])$(id).disabled=!model
+ for(const id of ['play','save'])$(id).disabled=!model
+ $('export').disabled=!model||!weight.validity.valid
 }
 function load(){
  controls.forEach((c,i)=>c.value=sets[$('scenario').selectedIndex][i])

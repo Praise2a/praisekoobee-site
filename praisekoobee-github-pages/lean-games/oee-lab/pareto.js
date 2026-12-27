@@ -1,5 +1,5 @@
 // Quantities are first-pass counts for output and ideal-rate equivalents for losses.
-const num=(v,n=2)=>v.toLocaleString('en-US',{maximumFractionDigits:n})
+const num=(v,n=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:n}):'—'
 const hours=x=>x>0&&x<.005?'<0.005':num(x,3)
 const percent=x=>num(x,1)+'%'
 export function series(m){
@@ -7,7 +7,7 @@ export function series(m){
  const core=[['Welder faults',unplanned],['Roll changes',setup],['Minor stops',minor],['Speed loss',Math.max(0,ot-minor-nop)],['Running rejects',(totals[5]-startup)/ideal],['Start-up scrap',startup/ideal]]
  const all=[...core,['Planned stops',planned],['Off schedule',m.cal-ops]]
  return ['OEE','OOE','TEEP'].map((key,i)=>({
-  key,base:['Planned production','Operations','Calendar'][i],den:[m.ppt,ops,168][i],eff:m[key],
+  key,base:['Planned production','Operations','Calendar'][i],den:[m.ppt,ops,m.cal][i],eff:m[key],
   items:all.slice(0,6+i).map(([name,h])=>[name,h,h*ideal])
  })).concat([{key:'Good output',good:true,items:m.daily.map(r=>[r[0],r[7]/ideal,r[7]])}])
 }
@@ -26,7 +26,7 @@ export function pareto(s){
  const total=rows.reduce((a,r)=>a+r[1],0),qty=rows.reduce((a,r)=>a+r[2],0)
  const unit=s.tons?'t':'tubes'
  const head='<div class="row"><h3>'+s.key+(s.good?' · volume Pareto':' · loss Pareto')+'</h3><strong>'+num(total)+' h &nbsp; / &nbsp; '+num(qty)+(s.good?' good ':' equivalent ')+unit+'</strong></div>'
- const intro=s.good&&s.tons?'Ranked by prime metric tons.':s.good?'Ranked by first-pass tube count. Hours are earned at the applicable ideal rate.':s.base+' · '+num(s.den)+' h &nbsp; | &nbsp; '+s.key+' '+num(s.eff,2)+'% &nbsp; | &nbsp; '+num(s.den-total)+' productive hours'
+ const intro=s.good&&s.tons?'Ranked by prime metric tons.':s.good?'Ranked by first-pass tube count. Hours are earned at the applicable ideal rate.':s.base+' · '+num(s.den)+' h &nbsp; | &nbsp; '+s.key+' '+(Number.isFinite(s.eff)?num(s.eff,2)+'%':'—')+' &nbsp; | &nbsp; '+num(s.den-total)+' productive hours'
  if(!n)return '<article>'+head+'<p>'+intro+'</p><p class="note">'+(s.good?'No good output recorded.':'No losses in this time base.')+'</p></article>'
  const w=Math.max(650,n*110+145),left=99,right=w-59,d=(right-left)/n
  const x=i=>left+d*(i+.5),y=p=>244-p*1.96

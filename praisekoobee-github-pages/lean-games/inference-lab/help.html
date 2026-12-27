@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hands-on guide to the Hypothesis Testing and Regression Lab: six industrial missions, method selection, data, results and study planning.">
+<title>Help Guide · Hypothesis Testing &amp; Regression Lab</title>
+<link rel="stylesheet" href="../lab-help.css?v=labqa1">
+</head>
+<body>
+<a class="skip" href="#start">Skip to guide content</a>
+<header class="topbar"><span class="brand">Praise Koobee · Engineering Lab</span><nav aria-label="Engineering Lab navigation"><a href="./">Open Hypothesis Testing &amp; Regression →</a><a href="/learning-hub/engineering-lab/">All labs</a></nav><a href="/learning-hub/engineering-lab/help.html">All Help Guides</a></header>
+<section class="hero">
+<p class="eyebrow">Player handbook / version 1.0</p>
+<h1>Hypothesis Testing &amp; Regression Lab Help Guide</h1>
+<p>Become an evidence-based process engineer at Northline Steel &amp; Tube. Investigate production decisions through planned sampling, valid statistical methods, uncertainty estimates and practical recommendations.</p>
+<div class="header-actions"><a class="button primary" href="./">Open the lab →</a><button class="button" type="button" onclick="window.print()">Print / Save guide as PDF</button></div>
+<div class="tag-row"><span class="tag">6 industrial missions</span><span class="tag">24 analysis methods</span><span class="tag">CSV / TSV worksheets</span><span class="tag">Study planning</span></div>
+</section>
+<div class="shell">
+<nav class="sidebar" aria-label="Guide chapters"><h2>In this guide</h2><ul>
+<li><a href="#start">01 · Quick start</a></li>
+<li><a href="#missions">02 · Mission map</a></li>
+<li><a href="#controls">03 · Controls &amp; worksheet</a></li>
+<li><a href="#choose">04 · Choose a method</a></li>
+<li><a href="#example">05 · Worked yield study</a></li>
+<li><a href="#results">06 · Interpret output</a></li>
+<li><a href="#planning">07 · Sample-size planning</a></li>
+<li><a href="#practice">08 · Practice exercises</a></li>
+<li><a href="#troubleshooting">09 · Troubleshooting &amp; limits</a></li>
+</ul></nav>
+<main class="content" id="main">
+<section class="chapter" id="start">
+<p class="chapter-no"><span>01</span> Quick start</p><h2>From a mill question to a defensible decision</h2>
+<p class="lead">The simulation generates synthetic data. Your goal is to choose a test that matches the measurement and sampling design, then decide whether the engineering evidence is strong enough to act.</p>
+<ol class="steps">
+<li><strong>Choose a mission.</strong> Select Yield, Shifts, Suppliers, Energy, Maintenance or Scrap. The first mission opens with a ready-to-analyze sample. Read its question and sampling instructions.</li>
+<li><strong>Collect observations.</strong> Set <span class="key">Sample rows</span> and <span class="key">Seed</span> (12–300 rows; integer seed 1–999999). Select <span class="key">Run mill</span> and wait until the progress bar finishes. A repeated seed and row count reproduce the case. Change the seed for another sample.</li>
+<li><strong>Check study design.</strong> Read <span class="key">Which test should I run?</span> in the Worksheet. The method advisor explains why paired, independent, binary, or modeling data need different tests.</li>
+<li><strong>Set parameters.</strong> Select <span class="key">Method</span> and the significance level α. Enter a reference value or known population SD only if the test requires it. Use <span class="key">Analyze →</span> to calculate.</li>
+<li><strong>Interpret evidence.</strong> Review the Method, summary tables, estimates, confidence interval, test results and graphs. Compare the direction and size of the effect to the mission’s practical target rather than treating p-values as a pass/fail business score.</li>
+<li><strong>Record and validate.</strong> Keep the data with <span class="key">Data CSV</span> and the result with <span class="key">Print report</span>. Collect a second independent campaign or investigate the process if the evidence is insufficient.</li>
+</ol>
+<div class="note"><strong>Keep your worksheet:</strong> Help Guide opens in a separate browser tab. Close the guide tab to continue your original session; use the Open lab link only if you want a new page. Export edited data before reloading or closing the lab.</div>
+</section>
+<section class="chapter" id="missions">
+<p class="chapter-no"><span>02</span> Mission map</p><h2>Six process-engineering studies</h2>
+<div class="table-wrap"><table><thead><tr><th>Mission</th><th>Columns and study design</th><th>Recommended test and engineering question</th></tr></thead><tbody>
+<tr><td>01 · Yield</td><td>A = after %, B = before %, same matched unit/order on each row.</td><td>Paired t: is the mean after − before change different from zero? The practical threshold is a gain above 1 percentage point.</td></tr>
+<tr><td>02 · Shifts</td><td>A = Day, B = Evening, C = Night; independent production windows (tonnes/hour).</td><td>One-way ANOVA + Tukey: do means differ and which shifts? Check grade mix, staffing and comparable conditions before attributing differences.</td></tr>
+<tr><td>03 · Suppliers</td><td>A = new, B = incumbent. One independent lot per observation, 1 = defect, 0 = pass. Default 180 lots per supplier; use at least 100.</td><td>Two proportions: a negative A − B favors the new supplier. Sparse outcomes may require Fisher’s exact test outside the lab.</td></tr>
+<tr><td>04 · Energy</td><td>A = energy (kWh/t), B = line speed (m/min), C = furnace temperature (°C); independent batches.</td><td>Multiple regression: estimate the conditional speed and temperature slopes while holding the other predictor fixed. Validate on new batches.</td></tr>
+<tr><td>05 · Maintenance</td><td>A = after, B = before downtime (minutes); matched windows on the same equipment.</td><td>Wilcoxon signed-rank: test a symmetric paired change centered at zero. Negative changes favor maintenance. Compare minutes saved and intervention cost.</td></tr>
+<tr><td>06 · Scrap</td><td>A = scrap %, independent production lots. Reference mean is 3%.</td><td>One-sample t: use the confidence interval to assess whether the mean is below 3%; confirm sustained performance with a time-ordered control chart.</td></tr>
+</tbody></table></div>
+<p>The default tests are two-sided. Direction matters in interpretation; a significant test may indicate deterioration as well as improvement.</p>
+</section>
+<section class="chapter" id="controls">
+<p class="chapter-no"><span>03</span> Controls &amp; worksheet</p><h2>Collect data or bring your own</h2>
+<div class="grid">
+<article class="card"><h3>Mill view</h3><p>The selected mission focuses the relevant mill station. Use <span class="key">Full facility</span> and <span class="key">Station</span> to switch viewpoints without changing the statistical analysis. The animation is illustrative.</p></article>
+<article class="card"><h3>Sample rows and seed</h3><p>The count applies to every sample column. Paired rows represent matched units; separate independent columns represent equally sized groups. Changing count or seed does not alter the existing worksheet until you run the mill again.</p></article>
+<article class="card"><h3>Data input</h3><p>Expand <span class="key">Upload data or change the question</span>. Set <span class="key">First row contains column names</span> before choosing a numeric CSV/TSV/TXT file. Or paste numeric comma- or tab-separated rows directly into the worksheet with no header.</p></article>
+<article class="card"><h3>Data layout</h3><p>Use 4–1,000 complete rows, 1–8 columns, with the same number of cells in each row. Use a row for a matched pair/block, separate columns for independent groups and response first for modeling. Text, missing values and rounded aggregate rates are not raw numeric observations.</p></article>
+</div>
+<h3>Small sample example</h3><p>These six illustrative matched yield readings have A = after and B = before. Paste the block without a header to explore how the paired t test works.</p>
+<pre>94.8,93.6
+95.0,94.2
+93.6,93.3
+96.1,94.4
+94.9,94.4
+95.4,94.3</pre>
+<p>Choose Compare averages or a target, then Matched or repeated on the same units. Use the suggested <strong>Paired t</strong> method with reference change 0. Do not use Welch for this paired sample.</p>
+<div class="warning"><strong>Preserve data:</strong> Running the mill again replaces simulated readings and asks before replacing edited readings. Mission switches retain the current worksheet and settings during the page session. The lab does not save worksheets across page reloads. Export raw data and print the report before leaving.</div>
+</section>
+<section class="chapter" id="choose">
+<p class="chapter-no"><span>04</span> Method selection</p><h2>Match the analysis to the question</h2>
+<p>The advisor uses your chosen question and design, not merely the numeric values. Specify whether observations are independent or matched. Use the suggested method or select a supported method explicitly.</p>
+<div class="table-wrap"><table><thead><tr><th>Question</th><th>Appropriate methods in the lab</th><th>Key assumptions / conditions</th></tr></thead><tbody>
+<tr><td>Describe the sample</td><td>Descriptive statistics</td><td>Summary by column, mean interval for A. Look at center, variation and range.</td></tr>
+<tr><td>Normality or candidate distribution</td><td>Anderson–Darling; Distribution comparison</td><td>One numeric column. Normality is approximate, not proved by p ≥ α. Lower AIC ranks candidates; check model fit. Lognormal parameters are in log units.</td></tr>
+<tr><td>One or two means</td><td>One-sample t, known-SD Z, Paired t, Welch two-sample t</td><td>Independent observations or independent matched pairs; specify population SD only when known independently. Approximate normality and absence of serious outliers. Welch permits unequal variances between equally sized groups.</td></tr>
+<tr><td>Compare multiple means / designed factors</td><td>One-way ANOVA + Tukey; Two-way ANOVA 2 × 2</td><td>Independent approximately normal errors with common variance; two-way uses A=response, B and C coded −1/+1, equal replication in every cell. Main-effect coefficients use coded levels and correspond to half the high-minus-low effect in the additive comparison.</td></tr>
+<tr><td>Defect rates</td><td>One proportion, Two proportions</td><td>One column per group, 1=defect, 0=pass. Wilson confidence interval for one proportion, Newcombe interval for independent difference; score / pooled Z tests need sufficient expected outcomes.</td></tr>
+<tr><td>Compare variability</td><td>One variance χ², Two variances F, median-centered Levene</td><td>Variance tests require independent samples and normal data; Levene uses absolute deviations from group medians and is more robust to nonnormality.</td></tr>
+<tr><td>Compare ranks</td><td>Mann–Whitney, Wilcoxon signed-rank, Kruskal–Wallis, Friedman</td><td>Respect independence/matching. Rank tests do not directly test equality of means; similar distribution shapes permit a location interpretation. Wilcoxon assumes symmetric paired differences and removes zeros. Large-sample approximations are not exact small-sample tests.</td></tr>
+<tr><td>Association</td><td>Pearson, Spearman correlation</td><td>Paired continuous or ordinal data. Pearson measures linear association; Spearman uses ranks to assess monotonic association. Neither demonstrates causation.</td></tr>
+<tr><td>Predict a response</td><td>Simple, Multiple or Quadratic regression; Binary logistic regression</td><td>Response first, predictors next. Inspect residuals, variation and model rank. Binary outcomes are 0/1. Avoid separated classes and validate predictions out of sample.</td></tr>
+</tbody></table></div>
+<div class="note"><strong>Outside this lab:</strong> Paired binary McNemar/Cochran Q, unequal group sizes, exact tests, repeated-measures ANOVA, Welch ANOVA, complex survey structures and categorical multi-level regression require another method or tool. Do not force incompatible data into independent equally sized columns.</div>
+</section>
+<section class="chapter" id="example">
+<p class="chapter-no"><span>05</span> Worked example</p><h2>Yield: improvement or insufficient gain?</h2>
+<p>Open Yield, set Sample rows to <strong>36</strong>, Seed to <strong>42</strong>, and run the mill. Use Paired t, α = 0.05, reference A − B = 0. For these reproducible illustrative data the result should be:</p>
+<div class="table-wrap"><table><thead><tr><th>Result</th><th>Value (approximately)</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>After mean / Before mean</td><td>94.7455% / 93.9324%</td><td>Average saleable yield of the two conditions.</td></tr>
+<tr><td>Mean matched gain</td><td>0.8131 percentage points</td><td>Positive direction favors the new setup.</td></tr>
+<tr><td>SD / SE of matched changes</td><td>1.0001 / 0.1667 points</td><td>Spread of individual changes and uncertainty in their mean.</td></tr>
+<tr><td>95% interval for mean gain</td><td>0.4747 to 1.1515 points</td><td>The plausible mean gain is above zero, but the interval includes improvements smaller than one point.</td></tr>
+<tr><td>t / df / p</td><td>4.8778 / 35 / &lt;0.001</td><td>Reject the zero-change null at α = 0.05. The result does not prove the gain exceeds one point.</td></tr>
+</tbody></table></div>
+<h3>How the calculation works</h3>
+<p>For each row compute <strong>d = after − before</strong>. The paired t statistic is (mean d − hypothesized change) / (SD of d / √n). The two-sided confidence interval is mean d ± t-critical × SE, with n − 1 degrees of freedom.</p>
+<p>Here t ≈ 0.8131 / 0.1667 = 4.88. The interval excludes zero, supporting a mean improvement; however its lower limit is 0.4747, below the business requirement of one percentage point.</p>
+<div class="warning"><strong>Decision:</strong> Keep the investigation going, do not automatically authorize a scale-up. Confirm with new comparable production data and review the predicted economic benefit.</div>
+</section>
+<section class="chapter" id="results">
+<p class="chapter-no"><span>06</span> Interpret results</p><h2>Read the output in the right order</h2>
+<ol class="steps">
+<li><strong>Method and sample.</strong> Confirm the columns, test, reference, α, sample size and confidence level match your planned study.</li>
+<li><strong>Estimate and interval.</strong> Read the units and sign. A two-sided 95% confidence interval represents repeated-study uncertainty in the estimation procedure; it is not a statement that 95% of the observations fall in the interval.</li>
+<li><strong>Test statistic and P-value.</strong> Under the null model the p-value measures the probability of a result at least as extreme. Reject at p &lt; α; failing to reject is not evidence of equality. Small p-values display as &lt;0.001, not exactly zero.</li>
+<li><strong>ANOVA and regression.</strong> ANOVA’s global F tests the group means together. Use the adjusted Tukey comparisons to identify pairs. Regression global F (or likelihood-ratio χ² for binary models) tests slopes jointly; coefficient intervals and p-values provide term-level evidence. R² is explained in-sample variation; adjusted R² penalizes predictor count and may be negative.</li>
+<li><strong>Graphs and assumptions.</strong> Observation-order plots reveal potential drift; normal quantile plots show shape; histograms reveal distribution features; range/quartile/median graphs extend to observed minima and maxima (not Tukey outlier whiskers). Residual versus fitted plots can reveal curvature and changing spread. Investigate observations, never delete them just to achieve significance.</li>
+</ol>
+<div class="note"><strong>Statistical versus operational significance:</strong> Plan a meaningful minimum effect and compare the interval to that threshold. A statistically significant one-minute gain may still be too small to justify service expense.</div>
+</section>
+<section class="chapter" id="planning">
+<p class="chapter-no"><span>07</span> Study planning</p><h2>How much data do you need?</h2>
+<p>The study-planning panel uses the normal approximation for a two-sided Z design with known planning SD. Choose <strong>One mean or paired change</strong> or <strong>Two independent means</strong>, then enter minimum effect, planning SD and target power (%) and select Calculate. The significance level comes from Worksheet.</p>
+<p>One mean/paired design: <strong>n = ceil[(z<sub>1−α/2</sub> + z<sub>power</sub>)² × (SD/effect)²]</strong>. For two independent means, multiply the quantity inside the brackets by 2 to obtain n per group.</p>
+<div class="grid"><article class="card"><p class="kicker">One mean or matched pairs</p><h3>43 observations or pairs</h3><p>With α = 0.05, effect = 1, SD = 2 and power = 90%, the calculation gives 43 (round up). Use the SD of paired changes for matching.</p></article><article class="card"><p class="kicker">Two independent means</p><h3>85 observations per group</h3><p>The same input gives 85 per group, or 170 total if both equally sized groups are enrolled.</p></article></div>
+<p>These are planning approximations, not guarantees. Unknown-variance small samples, proportion studies, nonnormal data, attrition and dependencies may need a different power calculation.</p>
+</section>
+<section class="chapter" id="practice">
+<p class="chapter-no"><span>08</span> Practice exercises</p><h2>Build confidence with repeatable cases</h2>
+<ul class="checklist">
+<li><strong>Yield:</strong> repeat the default trial with a new seed and compare the mean gain and lower confidence limit. Test the sensitivity of the conclusion to a one-point reference.</li>
+<li><strong>Shifts:</strong> run one-way ANOVA, find each significant Tukey pair and explain why the group differences might reflect grade or product mix instead of a shift effect.</li>
+<li><strong>Suppliers:</strong> run the recommended 180-row trial at seed 42 and a new seed. Compare the rates and the interval for their difference; discuss what a rare-defect warning means.</li>
+<li><strong>Energy:</strong> fit the multiple model; examine coefficients and residuals and identify a validation sample. Refit with new batches to observe stability of slopes.</li>
+<li><strong>Maintenance:</strong> interpret the median paired change and signed-rank statistic. Compare operational minutes saved versus maintenance cost.</li>
+<li><strong>Scrap:</strong> compare the sample to 3%; check whether the full interval is below target and propose a follow-up time-series measurement plan.</li>
+</ul>
+</section>
+<section class="chapter" id="troubleshooting">
+<p class="chapter-no"><span>09</span> Troubleshooting &amp; limitations</p><h2>Recover without losing the investigation</h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Run mill does not start</td><td>Use 12–300 sample rows and an integer seed 1–999999. If an edited worksheet is present, approve replacement only after exporting it.</td></tr>
+<tr><td>Upload is rejected</td><td>Set the header checkbox before selecting the file. Use numeric CSV/TSV/TXT of 4–1,000 complete rows, no more than eight columns and up to 500 KB. Files remain in the browser.</td></tr>
+<tr><td>Advisor asks about design</td><td>Choose the question and whether rows are matched. Correct the data layout or select a method valid for the actual sampling design.</td></tr>
+<tr><td>Test cannot estimate variation</td><td>Check for constant columns or matched changes, a perfectly fitted response, too few observations or collinear predictors. Collect more suitable data rather than interpreting an undefined statistic.</td></tr>
+<tr><td>Model does not converge</td><td>Check scaling, redundant predictors, binary coding and separated classes; consider specialist statistical software for rare outcomes or complex models.</td></tr>
+<tr><td>Mill scene is slow</td><td>Use a current browser with WebGL. The scene is supplemental and the statistics run separately; do not use animation as evidence of production performance.</td></tr>
+<tr><td>Need to resume later</td><td>Save the Data CSV and Print report to PDF; note the seed, mission, design, α and reference values. Re-upload numeric CSV without headers and reselect the intended design.</td></tr>
+</tbody></table></div>
+<p class="compact">Training models are independent illustrative calculations using jStat. They are not a reproduction of all capabilities of a commercial statistics package. Assess sampling quality, assumptions and business consequences with the quality team before implementing interventions on a real process.</p>
+<p class="compact">Statistical learning reference: <a href="https://www.itl.nist.gov/div898/handbook/">NIST/SEMATECH e-Handbook of Statistical Methods</a>.</p>
+<a class="back" href="#start">↑ Back to quick start</a>
+</section>
+</main>
+</div>
+<footer>Praise Koobee · Engineering Lab · Hypothesis Testing &amp; Regression · Training handbook · <a href="./">Return to the lab</a></footer>
+</body>
+</html>

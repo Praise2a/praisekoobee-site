@@ -75,7 +75,7 @@ function guide(resetReference=true){
 }
 function choose(i){
  if(busy)return
- if(source)stash[which]=['data','count','seed','method','alpha','target','sigma'].map(id=>$(id).value).concat(source)
+ if(source)stash[which]=['data','count','seed','method','alpha','target','sigma'].map(id=>$(id).value).concat(source, {question:$('question').value,layout:$('layout').value,trend:$('trend').selectedIndex,known:$('knownSD').checked,open:$('configure').open})
  which=i;wide=false;$('view').textContent='Full facility'
  let [name,title,cam,id,brief,labels]=current()
  $('title').textContent=title;$('brief').textContent=brief
@@ -89,7 +89,13 @@ function choose(i){
  $('status').textContent='Sample ready. Change the seed and run to resample.'
  $('line').textContent='Standby';$('bar').value=0
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- paint(true);refreshAdvice(true);analyze();plan()
+ paint(true);refreshAdvice(true)
+ const saved=stash[i]?.[8]
+ if(saved){
+  $('question').value=saved.question;$('layout').value=saved.layout;$('trend').selectedIndex=saved.trend;$('knownSD').checked=saved.known;$('configure').open=saved.open
+  refreshAdvice()
+ }
+ analyze();plan()
 }
 $('run').onclick=()=>{
  if(busy)return

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOE Lab Help Guide | Engineering Lab</title>
+<meta name="description" content="A practical help guide to designing and running industrial experiments, the DOE mission sequence, analysis, design builder, and confirmation.">
+<link rel="stylesheet" href="../lab-help.css?v=labqa1">
+</head>
+<body>
+<header class="topbar"><a href="./">← Return to DOE Lab</a><a href="../../learning-hub/engineering-lab/">Engineering Lab</a><a href="/learning-hub/engineering-lab/help.html">All Help Guides</a></header>
+<section class="hero">
+ <p class="eyebrow">Engineering Lab / User guide</p>
+ <h1>Design of Experiments Lab</h1>
+ <p>Learn how to plan an experiment, run simulated manufacturing trials, test a statistical model and verify a recommendation before changing production.</p>
+ <div class="header-actions"><a class="button primary" href="./">Open DOE Lab</a> <button type="button" onclick="window.print()">Print guide</button></div>
+</section>
+<main class="shell">
+<nav class="sidebar" aria-label="Guide chapters">
+ <h2>On this page</h2>
+ <ol>
+  <li><a href="#start">Get started</a></li><li><a href="#mission">Complete a mission</a></li><li><a href="#designs">Choose the design</a></li><li><a href="#floor">Run the mill</a></li><li><a href="#analysis">Interpret results</a></li><li><a href="#example">Worked example</a></li><li><a href="#workspaces">More workspaces</a></li><li><a href="#confirm">Confirm and hand over</a></li><li><a href="#troubleshooting">Troubleshooting and limitations</a></li>
+ </ol>
+</nav>
+<div class="content">
+<section class="chapter" id="start">
+ <h2>1. Get started</h2>
+ <p>DOE varies multiple input settings (factors) in a planned pattern to learn which ones influence a measured output (response). Northline Steel &amp; Tube is a fictional factory. The challenges present a business problem, resource limits and approved simulated settings. You can inspect the virtual mill, run experiments, and read statistical evidence without operating real equipment.</p>
+ <ol>
+  <li><strong>Missions:</strong> pick a problem, beginning with Screening 1A or Factorial 2A. The nine-step track across the top shows your current stage. An existing mission resumes from browser storage.</li>
+  <li><strong>Coaching mode:</strong> Guided offers additional hints and, for ordinary missions, a prepared run sheet. Practitioner and Expert ask you to make more decisions yourself. Guided scoring excludes the framing/design points if you use the prepared sheet.</li>
+  <li><strong>Advisor:</strong> enter your factor count, type, objective, possible curvature and constraints. It suggests a family and opens an example mission; that mission uses its own fixed factors and limits.</li>
+  <li><strong>Field guide, Checklist and Run sheet:</strong> use these in-lab tools to review the operating procedure and export a record. Run sheet/CSV appear once a plan is booked.</li>
+ </ol>
+ <p class="note"><strong>Practice versus assessment:</strong> Free practice, Create design and Advanced DOE use independent workspaces. Their rows are not automatically your mission evidence. Export those worksheets before changing screens.</p>
+</section>
+<section class="chapter" id="mission">
+ <h2>2. Complete a mission from beginning to end</h2>
+ <p><strong>Recommended first case:</strong> open <a href="./?mission=2A">Mission 2A – Rough threads at final cut</a>. Your response is thread surface roughness, Ra (µm), with a target no higher than 2.60 µm. Speed, feed and coolant are continuous factors. The settings in the simulator are training values, not operating instructions.</p>
+ <ol>
+  <li><strong>Brief:</strong> read the problem, target, material and time limits. Explore sample analysis is an example; it is not your measured trial data.</li>
+  <li><strong>Frame:</strong> select the actual business objective and response. Check the reference-part readings (Q1 meets the quick bias/range limit in this exercise). Classify manipulated inputs as controls, ambient variation as noise and the inspection method as held constant. Use the approved range. In split-plot cases, mark the furnace temperature or scheduled shift <em>Hard to change</em>. Select Review variables.</li>
+  <li><strong>Design:</strong> select the full 2-level factorial and its justification: separate interactions and test the center. One-factor-at-a-time trials can conceal interactions.</li>
+  <li><strong>Build:</strong> retain the default eight corners plus five centers (13 experimental runs) and three independent confirmations. Each run costs $100, uses 14 minutes and five blanks; all 16 planned trials use $1,600, 224 minutes and 80 blanks. Check actual remaining slots in the build panel; capacity is determined by the tightest resource limit.</li>
+  <li><strong>Run:</strong> check five preparation sign-offs, then Run safety pilot. Read the Run sheet and begin trials. At each reset match the assigned settings; address any interlock or modeled exception before continuing.</li>
+  <li><strong>Analyze:</strong> open the statistical workspace; inspect effects, interactions, ANOVA, center contrast and residual plots. Mark the diagnostic review only after reviewing the evidence.</li>
+  <li><strong>Decide:</strong> retain factors supported by evidence, choose a supported corner or center in 2A, review its prediction and lock the recommendation. A Guided suggestion is a starting point, not proof.</li>
+  <li><strong>Confirm:</strong> run the reserved fresh trials. Compare the mean with the target and prediction interval. Choose release with monitoring only if both support it, otherwise hold for investigation. Record standard work and owner.</li>
+  <li><strong>Debrief:</strong> answer the knowledge check, grade the decision, review the score and export the accepted, excluded, planned and confirmation data before restarting.</li>
+ </ol>
+</section>
+<section class="chapter" id="designs">
+ <h2>3. Which experimental design should I use?</h2>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Mission / family</th><th>When it is useful</th><th>Key limitation</th></tr></thead>
+  <tbody>
+   <tr><td>1A Plackett–Burman</td><td>Screen many suspects using a compact two-level design.</td><td>Main effects are mutually orthogonal but interactions may bias them. A mirrored foldover can separate main effects from pairwise terms.</td></tr>
+   <tr><td>1B Definitive screening</td><td>Look for important continuous factors and curvature with three levels.</td><td>Cannot estimate every quadratic and interaction from a small screen. Use a sparse, predeclared model.</td></tr>
+   <tr><td>2A Full factorial</td><td>Test every combination of the selected levels; estimate interactions; include centers for curvature.</td><td>Run count grows exponentially; a center contrast only detects overall curvature.</td></tr>
+   <tr><td>2B Fractional factorial</td><td>Reduce the initial runs while preserving a chosen alias structure.</td><td>With D = ABC, AB and CD share a column. The complementary D = −ABC half separates them; reversing every sign does not.</td></tr>
+   <tr><td>2C Split-plot / 2D General factorial</td><td>Group furnace resets or scheduled shift windows; cross categories explicitly.</td><td>Whole-plot effects use error between independent whole plots, not coupon error. Shift comparisons are associations, not necessarily causation.</td></tr>
+   <tr><td>3A Central composite / 3B Box–Behnken</td><td>Fit a second-order response surface with interactions and curvature.</td><td>Rotatable axial distance may exceed ordinary low/high limits. Face-centered stays inside limits; Box–Behnken leaves the all-extreme corners untested.</td></tr>
+   <tr><td>4A Simplex lattice / 4B Simplex centroid / 4C Extreme vertices</td><td>Optimize ingredient proportions while total mixture equals 100%; use constrained vertices for component limits.</td><td>Fractions are dependent. Pure-component predictions outside allowed bounds are extrapolations.</td></tr>
+   <tr><td>5A Taguchi static / 5B Taguchi dynamic</td><td>Compare controllable settings under crossed noise conditions; static targets a level, dynamic a response per unit of signal.</td><td>High S/N is not enough if mean or slope misses the target; retain independent fresh noise cycles.</td></tr>
+  </tbody>
+ </table></div>
+ <p><strong>Final Challenge 6F – Forty trials to ship:</strong> all study windows share a 40-trial limit. A full sequential route is a 12-run screen, eight retained-factor corners, 12 additional response-surface runs (six axial points and six centers), and three confirmations: 35 trial slots. Keep the same factors, levels, lot and measurement procedure when reusing the eight corners.</p>
+</section>
+<section class="chapter" id="floor">
+ <h2>4. Run the mill without corrupting the experiment</h2>
+ <ul>
+  <li>Use the camera bar to inspect the relevant station or select an overview. The numerical run sheet is authoritative. A 2D view is a presentation fallback for devices without suitable WebGL.</li>
+  <li>The safety pilot is a simulated prerequisite. Start unchecked deliberately triggers an interlock; do not bypass a hold. Resolve the indicated exception to resume. A missing label or incorrect startup sample is excluded and must be repeated when required.</li>
+  <li><strong>Verify guards &amp; test experiment</strong> opens the equipment panel. Apply all target settings or adjust them individually; wait until the setup is marked ready. Run mill follows the trial sequence including stabilization, sample collection, inspection and recording. Manual step-by-step gives additional control.</li>
+  <li><strong>Verify guards &amp; auto-run remaining:</strong> automatically follows the booked settings. It stops for exceptions; resolve the issue and restart automatic operation from the next guard step. Speed changes playback (1×, 2×, 5×), not experimental time or cost. Pause waits for the current trial.</li>
+  <li>Three measured pieces from one reset produce <em>one</em> run mean. Independent repeats require new resets; more readings on the same piece do not increase independent replication.</li>
+  <li>Keep run order, standard order, block, actual settings, sample labels and deviations. Randomization controls order effects; blocking groups known nuisance variation.</li>
+ </ul>
+ <p class="note">All procedures and settings are fictional training controls, not physical equipment authorization. Use your site’s qualified personnel, approved procedures and actual engineering constraints for real work.</p>
+</section>
+<section class="chapter" id="analysis">
+ <h2>5. Read the statistical evidence</h2>
+ <dl>
+  <dt>Coded levels and effects</dt><dd>Continuous factors use −1 (low), 0 (midpoint), +1 (high). A coefficient in a simple two-level coded model is half the high-minus-low effect when the other factors are held at their coded midpoint. A plot of interacting factors may have crossing or nonparallel lines: the effect changes with the other variable.</dd>
+  <dt>Aliasing and resolution</dt><dd>When columns share or partially share information, do not interpret aliased effects as separate causes. Inspect generators and alias tables; follow up with the appropriate complementary design.</dd>
+  <dt>ANOVA and uncertainty</dt><dd>Error degrees of freedom are the independent information left after fitting terms. Residual sum of squares (SSE) measures unexplained squared deviations; residual MSE is SSE divided by error df. A p-value is conditional on the model and assumptions, not the probability that a factor has no effect. With zero error df or zero estimable spread, inference may be withheld. A small p-value alone does not establish engineering importance.</dd>
+  <dt>Center points and residuals</dt><dd>Compare center versus corner means for overall curvature. Review residuals versus fitted, run order and normal plots for structure, drift, changing spread and unusual points. Investigate anomalies rather than deleting inconvenient observations. Lack of fit requires both repeated settings and remaining model df.</dd>
+  <dt>Prediction versus fitted uncertainty</dt><dd>Prediction intervals include new-run variation; fitted response intervals assess uncertainty in the modeled mean. Multiple separate response intervals do not guarantee joint coverage. Confirmation after selecting an optimum is independent evidence.</dd>
+  <dt>Response surface and mixture</dt><dd>Look for a supported feasible combination rather than extrapolating beyond design points. Respect simultaneous extremes, component totals and upper/lower bounds. A deterministic ingredient cost can have no random error to estimate.</dd>
+  <dt>Taguchi and advanced models</dt><dd>For nominal-is-best and dynamic studies, evaluate noise robustness alongside location (mean or slope). Grouped binomial logistic results describe log odds and odds ratios, not linear percentage changes. A log-SD model estimates relative dispersion, not mean shift. Confirm with fresh balanced trials.</dd>
+ </dl>
+</section>
+<section class="chapter" id="example">
+ <h2>6. Worked numerical example in Create design</h2>
+ <p>This example can be reproduced exactly without relying on a randomly simulated measurement. From the lab, open Create design → Custom design. Choose <strong>2-level factorial · default generators</strong>, two factors, four-run full design, two replicates, zero centers, no blocks, and turn Randomize runs off. Keep factor labels A/B and levels −1/+1. Create worksheet.</p>
+ <p>Paste these eight synthetic responses in the displayed <em>run order</em> (if you alter the run order, realign the readings first):</p>
+ <div class="table-wrap"><table><thead><tr><th>Run</th><th>A</th><th>B</th><th>Replicate</th><th>Response</th></tr></thead><tbody>
+ <tr><td>1</td><td>−1</td><td>−1</td><td>1</td><td>19</td></tr>
+ <tr><td>2</td><td>+1</td><td>−1</td><td>1</td><td>23</td></tr>
+ <tr><td>3</td><td>−1</td><td>+1</td><td>1</td><td>13</td></tr>
+ <tr><td>4</td><td>+1</td><td>+1</td><td>1</td><td>21</td></tr>
+ <tr><td>5</td><td>−1</td><td>−1</td><td>2</td><td>21</td></tr>
+ <tr><td>6</td><td>+1</td><td>−1</td><td>2</td><td>25</td></tr>
+ <tr><td>7</td><td>−1</td><td>+1</td><td>2</td><td>15</td></tr>
+ <tr><td>8</td><td>+1</td><td>+1</td><td>2</td><td>23</td></tr>
+ </tbody></table></div>
+ <p>In Analyze measurements select Main effects + two-factor interactions, then Analyze. The fitted equation is:</p>
+ <p class="note"><strong>ŷ = 20 + 3A − 2B + AB</strong><br>Error df = 8 − 4 = 4, residual SSE = 8, MSE = 2, residual standard deviation = √2 ≈ 1.414.</p>
+ <p>All four coefficients have standard error 0.5 in this balanced design; t statistics for A, B and AB are 6, −4 and 2, respectively. At B = −1, moving A from low to high changes predicted response from 20 to 24 (+4). At B = +1, the change is 14 to 22 (+8). That is the interaction. With only four error degrees of freedom, avoid concluding that AB is definitively negligible from a nonsignificant test.</p>
+ <p>Export CSV and check the worksheet retains all eight responses and factor levels in run order. If the objective is minimizing the response, A = −1 and B = +1 has the lowest fitted mean (14) among these tested settings. Re-run independently before making a recommendation.</p>
+</section>
+<section class="chapter" id="workspaces">
+ <h2>7. Free practice, Create design and Advanced DOE</h2>
+ <h3>Free practice</h3>
+ <p>Use the virtual mill to vary selected controls, run repeated batches and inspect evidence without changing the scored mission. Set the factor count, which variables to vary, repetitions and centers. Compare resulting run means and plan a formal design. Exit to resume your mission.</p>
+ <h3>Create design</h3>
+ <p>Load any worked mill experiment and select a simulation seed, or create a custom worksheet. Choose the family, number of factors, low/high or categorical levels, design size/generators, replication, blocks and randomization. Available designs shows the supported layouts and resolution. Check planned run count and safe factor ranges before running.</p>
+ <p>You can Run mill with Watch each run, Fast or Instant playback for synthetic data, export all measurements, or paste one numeric response per planned run. Select the model (main effects, interactions, quadratic where applicable). The builder refuses missing responses and unidentifiable models. Split-plot main effects use separate error strata. Static Taguchi builder regression is for measured responses; use missions 5A/5B for noise cycles and S/N.</p>
+ <h3>Advanced DOE</h3>
+ <p>Choose a manufacturing study. Standard design uses the supported study region; custom design accepts physical settings, and D-optimal search approximately maximizes the design information over a finite candidate set. Replication increases runs, cost where shown and precision. The workspace caps each plan at 300 runs and rejects rank-deficient models.</p>
+ <p>Run trials, review regression and diagnostic outputs, then select response goals. Enter an unacceptable and ideal endpoint for each response (which direction is good depends on the endpoint order); Find best settings evaluates composite desirability. For nonstandard plans, selection is restricted to submitted settings. Run 3 confirmation trials and export data including the additional confirmation rows. This workspace does not advance a mission.</p>
+</section>
+<section class="chapter" id="confirm">
+ <h2>8. Confirm, document and hand over</h2>
+ <p>Do not release product solely on a fitted prediction or favorable score. Fresh confirmation runs are deliberately separate from the fitting worksheet. Compare the measured confirmation mean with both the business limit and the appropriate model interval; missing intervals indicate insufficient information. If either test fails, keep the hold, check measurement capability, investigate model adequacy or drift and plan the next experiment.</p>
+ <p>Record the chosen settings, response limits, independent confirmation, monitored KPI, responsible person and reaction plan. The in-lab checklist and CSV support this evidence. If using the optional plant-manager engineering connection, only submit a recommendation through its explicit workflow; a DOE guide or unverified optimum is not an authorization.</p>
+</section>
+<section class="chapter" id="troubleshooting">
+ <h2>9. Troubleshooting and limits</h2>
+ <ul>
+  <li><strong>Pilot button disabled:</strong> check budget, time, stock, independent confirmations and preparation sign-offs. Reduce design size or avoid unnecessary runs, not safety checks.</li>
+  <li><strong>Automatic run stops:</strong> inspect the actual displayed exception; resolve it and start the remaining trials. Capacity exhausted means the full planned experiment is no longer feasible. Export the log before restarting.</li>
+  <li><strong>Model unavailable / aliased:</strong> add distinct settings or simplify terms. Replicate to estimate independent error. Check that the number and order of response values match worksheet runs. Do not fill missing responses with invented zeros.</li>
+  <li><strong>Unsupported recommendation:</strong> select a tested corner or valid interpolation, or qualify a larger design. Check mixture totals and constrained bounds before attempting to lock settings.</li>
+  <li><strong>Animation slow or unavailable:</strong> use the 2D fallback, minimize additional tabs or use the mill full-screen controls on a larger display. Numerical results and CSV remain the primary record.</li>
+  <li><strong>Missing saved progress:</strong> mission storage is browser-local, not an account-synced record. Use the same browser and profile. Export before clearing storage; custom and advanced workspaces may reset when the page closes.</li>
+  <li><strong>CSV opened incorrectly:</strong> import as UTF-8 comma-separated text and preserve headers, run and block identifiers. Keep independent confirmations separate from fitting data.</li>
+ </ul>
+ <p>The DOE Lab is an independent teaching simulation, unaffiliated with Minitab. It supports selected designs and simplified statistical assumptions; it does not replace validated analysis, measurement systems, site safety procedures, regulatory requirements or qualified engineering review. Randomized scenarios can generate different results at different seeds, and successful fictional missions do not constitute real process certification.</p>
+</section>
+</div>
+</main>
+<footer><a href="./">Return to DOE Lab</a> · <a href="../../learning-hub/engineering-lab/">Explore Engineering Labs</a></footer>
+</body></html>

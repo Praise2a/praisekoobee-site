@@ -196,3 +196,5 @@
 .doe button.startMill{flex:1;min-height:48px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .doe button.startMill:enabled{background:#11713e;color:#fff;border-color:#31a76b}
 .doe button.startMill:disabled{background:var(--pane);color:var(--muted);opacity:1;border-color:var(--line)}
+
+.doe .doe-help-link{display:inline-flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--accent);padding:5px 10px;border-radius:6px;text-decoration:none}.doe .doe-help-link:hover,.doe .doe-help-link:focus-visible{color:var(--paper);border-color:var(--paper)}

@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OEE, OOE &amp; TEEP Lab | Engineering Lab</title>
-<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="lab.css?v=labqa1">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <script src="../../lean-sensei/oee-ooe-and-teep/ls/oee-calc.js"></script></head>
 <body><main>
-<header><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><a href="/lean-sensei/oee-ooe-and-teep/">Study the formulas ↗</a></header>
+<header><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><a href="/lean-sensei/oee-ooe-and-teep/">Study the formulas ↗</a><a class="helpLink" href="help.html">Help Guide</a></header>
 <div class="row"><div><small>TUBE MILL &nbsp; / &nbsp; PRODUCTION EFFECTIVENESS</small><h1>OEE, OOE &amp; TEEP</h1></div><button id="export">Export CSV ↓</button></div>
 <p>Where did the week go? Compare the same good tubes against planned production, operations and calendar time.</p>
 <section class="stage"><div class="row"><b id="mode">Line 01</b><span id="status" role="status">Week ready</span><select aria-label="Camera" id="camera"><option value="plant">Full facility</option><option value="welder">HF welding</option><option value="forming">Forming</option><option value="inspection">Inspection gauge</option></select><select id="replaySpeed" aria-label="Replay speed"><option value="0.5">Slow · 0.5×</option><option value="1" selected>Normal · 1×</option><option value="2">Fast · 2×</option></select><button id="play">▶ Run week</button></div><div id="floor"></div></section>
@@ -134,4 +134,4 @@
 <p>Order C needs 480 extra good tubes at 120 tubes/h, 95% performance and 96% first-pass yield. Allow 1.5 h for setup. How many hours must you reserve, rounded up to the next tenth?</p>
 <div class="row"><label>Hours to reserve<input id="challenge" type="number" min="0" step=".1"></label><button id="check">Check answer</button><span id="feedback" role="status"></span></div></section>
 </div><footer id="weekNote">Training model · The baseline uses the saved plan for the same dates. Tube counts are rounded down to whole units. Weekly percentages use totals. The replay highlights the first breakdown and then summarizes each day.</footer>
-</main><script type="module" src="lab.js"></script><script type="module" src="../plant-manager/connect.js?v=archive1"></script></body></html>
+</main><script type="module" src="lab.js?v=labqa1"></script><script type="module" src="../plant-manager/connect.js?v=archive1"></script></body></html>

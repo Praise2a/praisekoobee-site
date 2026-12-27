@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Player handbook for Root Cause Analysis and Structured Problem Solving: 8D, A3, evidence, causal trials, CAPA and control plans.">
+<title>Help Guide · Root Cause Analysis &amp; Structured Problem Solving Lab</title>
+<link rel="stylesheet" href="../lab-help.css?v=labqa1">
+</head>
+<body>
+<a class="skip" href="#start">Skip to guide</a>
+<header class="topbar"><span class="brand">Praise Koobee · Engineering Lab</span><a href="./">Return to Root Cause Analysis Lab →</a><a href="/learning-hub/engineering-lab/help.html">All Help Guides</a></header>
+<section class="hero">
+  <p class="eyebrow">Player handbook · Root Cause Analysis &amp; Structured Problem Solving</p>
+  <h1>From a manufacturing problem to a verified corrective action</h1>
+  <p>Lead one of eight fictional Northline Steel &amp; Tube investigations. Protect affected people and customers, challenge competing explanations, validate the correction in three fresh samples and transfer responsibility to a control owner.</p>
+  <div class="header-actions"><a class="button primary" href="./">Open the lab →</a><button class="button" type="button" onclick="window.print()">Print / Save PDF</button></div>
+</section>
+<main class="shell">
+<nav class="sidebar" aria-label="Guide chapters"><h2>Contents</h2><ul>
+<li><a href="#start">01 · Start an investigation</a></li><li><a href="#workflow">02 · Investigation walkthrough</a></li><li><a href="#weld">03 · Worked weld case</a></li><li><a href="#tools">04 · Worksheets and records</a></li><li><a href="#interpret">05 · Interpret the results</a></li><li><a href="#troubleshooting">06 · Troubleshooting and limits</a></li>
+</ul></nav>
+<div class="content">
+<section class="chapter" id="start">
+  <p class="chapter-no">01 · Orientation</p><h2>What you are trying to accomplish</h2>
+  <p>This is a decision exercise, not a real-time equipment test. Each scenario starts with a count of findings in 1,000 inspected opportunities. Your objective is to define that gap, establish protective containment, use evidence to confirm the cause rather than guessing, prevent both occurrence and escape, and prove the improvement with fresh observations.</p>
+  <div class="card"><h3>Choose your scenario</h3><p>Weld integrity, yield loss, customer returns, equipment trips, dimensional variation, energy intensity, safety near misses, and production constraint use different production evidence and hazards. Their records are separate drafts saved in the current browser.</p></div>
+  <div class="grid">
+    <div class="card"><h3>8D</h3><p>A formal response from emergency planning and team formation through D8 recognition and closure. The eight investigation tabs organize these stages; the Case file holds the complete D0–D8 worksheet.</p></div>
+    <div class="card"><h3>A3</h3><p>A management summary of background, current condition, target, cause, countermeasures, implementation, results and follow-up. Switching reporting methods preserves the case and its trial history.</p></div>
+  </div>
+  <h3>Controls you will use</h3>
+  <div class="table-wrap"><table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody>
+  <tr><td>Investigation / Solving method</td><td>Choose the case and report type, then confirm the measured problem.</td></tr>
+  <tr><td>Continue / Current / Step tabs</td><td>Navigate between the eight stages. A later investigation stage remains locked until the necessary evidence or action is complete. Case file remains available.</td></tr>
+  <tr><td>Fishbone</td><td>Open the 6M diagram and editable candidate records. Select a hypothesis to trace its own 5 Whys.</td></tr>
+  <tr><td>Worked example</td><td>Open a separate completed weld investigation with review and closure still pending. Select Return to draft to resume your original investigation.</td></tr>
+  <tr><td>Case file</td><td>Review, edit and export the individual forms. Copy available findings fills empty fields without replacing your entries.</td></tr>
+  <tr><td>Save JSON / Load JSON / Restart</td><td>Export a portable case file, import an exported file, or clear the selected investigation and all its worksheets. Export before restarting. Import confirmation replaces an existing draft of the same case.</td></tr>
+  <tr><td>Field guide / Walkthrough</td><td>Open the brief in-lab reference, or follow the Guided Review prompts; use Next blank to locate incomplete entries. Hide walkthrough changes guidance visibility, not the recorded investigation.</td></tr>
+  <tr><td>Station / Full facility</td><td>Inspect the illustrative mill view. The live-looking instrument values are simulated visuals, not evidence recorded in the investigation.</td></tr>
+  </tbody></table></div>
+</section>
+<section class="chapter" id="workflow">
+  <p class="chapter-no">02 · Workflow</p><h2>Work through the eight investigation stages</h2>
+  <ol class="steps">
+    <li><strong>Define (8D D0–D2).</strong> Select the statement with the count, denominator and period, then Confirm problem. Avoid blame or a proposed machine before you have evidence. Review the editable 5W2H: what, where, when, who, why it matters, how detected and how many.</li>
+    <li><strong>Contain (D3).</strong> Choose the response that protects the entire affected boundary. Correct containment costs CAD $850 in the exercise; an inadequate response costs $350 and must be reconsidered. Record the owner, traceability, disposition and written removal criteria. A safety case means stopping exposure and escalating to the authorized safety team, not attempting a live hazardous trial.</li>
+    <li><strong>Evidence (D4).</strong> Review all four independent records: E01 operator interview, E02 maintenance/change records, E03 independent measurements, E04 control plan audit. Each costs $120 once. Compare matched groups of 500 using Is / Is Not. The detection-source Pareto counts each finding once; a large category prioritizes where to look, not which cause is proven.</li>
+    <li><strong>Root cause (D4).</strong> Read the 6M candidates (People, Machine, Method, Material, Measurement, Environment). Test a candidate with Run virtual trial · $600. The A–B–A exercise compares three groups of 200 opportunities: exposed, condition removed, condition reintroduced. For the simulated mechanism to pass, removal reduces the count by at least 70% and reintroduction rebounds to at least 80% of its initial count. Rejected hypotheses remain in trial history.</li>
+    <li><strong>Correct (D5).</strong> Select both the process correction and detection control. Run a 500-unit pilot ($1,500 per iteration). The normal target is at most 10 findings out of 500, and zero misses among 20 known exceptions. The safety scenario instead requires zero findings. A failed check leaves containment active; revise either action and test again.</li>
+    <li><strong>Verify (D6).</strong> Select Run three verification windows · $900. Each fresh window has 1,000 opportunities; each must meet ≤20 findings (or zero observed incursions for safety) and the accepted pilot must have no detection misses. Pilot results are excluded from the three-window trend.</li>
+    <li><strong>Control (D7).</strong> Enter the three handover fields, then fill at least one complete CAPA and control-plan row. Use Auto-fill Control Plan and CAPA for proposed entries, Guide me for field-by-field support, or Next blank field. Review the PFMEA, assess and assign risk ratings, and preserve authorization as pending if not obtained.</li>
+    <li><strong>Case file (D8).</strong> Check closure readiness only when the simulation is verified, both registers have rows and their required fields are complete. This checks field presence, not product release, actual approvals or real effectiveness. Review all worksheets, record open risks and export the record.</li>
+  </ol>
+  <div class="note"><strong>Baseline versus target:</strong> The main console shows baseline rate, target and cumulative simulated investigation cost. It does not display a quality percentage of the written root cause. Your progress follows completed decisions; revisiting records does not reset case spending.</div>
+</section>
+<section class="chapter" id="weld">
+  <p class="chapter-no">03 · Worked example</p><h2>NL-101 · Weld integrity</h2>
+  <p>Line 2 has 86 UT (ultrasonic testing) rejects in 1,000 tubes after an electrode change, and two lots reached the customer. The training baseline is 8.6%, with a target of 2.0% or less in each follow-up window. The estimated cost basis is $325 per finding.</p>
+  <div class="table-wrap"><table><thead><tr><th>Decision</th><th>Evidence and result</th><th>What to record</th></tr></thead><tbody>
+  <tr><td>Define and contain</td><td>Identify the 86/1,000 measured gap; hold suspect lots, trace shipments and arrange qualified reinspection.</td><td>Reference the last accepted check; record the affected scope and authorization pending.</td></tr>
+  <tr><td>Compare groups</td><td>71/500 after the electrode change = 14.2%; 15/500 before = 3.0%; difference 11.2 percentage points. E01 reports chatter on both shifts; E02 reports measured force sag and deferred regulator overhaul; E03 reports repeatable inspection and matched coils.</td><td>Separate observations, plausible hypotheses and independent measurement checks.</td></tr>
+  <tr><td>Reject a hypothesis</td><td>Heat restriction produces 27 → 25 → 28 findings per 200. Reduction = (27 − 25) / 27 ≈ 7.4%; insufficient.</td><td>Keep the rejected test and why it did not meet the reversal criteria.</td></tr>
+  <tr><td>Confirm mechanism</td><td>Removing squeeze-pressure drift produces 27 → 3 → 28 per 200. Reduction = 24 / 27 = 88.9%; rebound = 28 / 27 = 103.7%.</td><td>Verify pressure drift in the simulation, not the physical plant. E04 identifies the escape gap: release used the setpoint instead of actual force.</td></tr>
+  <tr><td>Correction and detection</td><td>Rebuild the regulator and verify actual force under load. A reminder-only challenge misses 6/20 exceptions, despite 5/500 findings. Add independent measured-force release checks: 5/500 and 0/20 misses.</td><td>Document the rejected pilot and accepted paired actions. Keep actual authorization pending.</td></tr>
+  <tr><td>Verify</td><td>8, 12 and 7 findings per 1,000, or 0.8%, 1.2%, 0.7%. All pass. Combined 27/3,000 = 0.9%.</td><td>Record each independent window, target and detection challenge; note residual regulator wear risk.</td></tr>
+  <tr><td>Control and review</td><td>Propose actual-force monitoring, an interlock release check, assigned review and recurrence prevention in the CAPA, control plan and PFMEA.</td><td>Require qualified engineering/quality review and customer disposition before lifting containment on real product.</td></tr>
+  </tbody></table></div>
+  <div class="grid">
+    <div class="card"><h3>Estimated savings</h3><p>Baseline costs $27,950 per 1,000. The combined follow-up rate corresponds to nine findings per thousand ($2,925). The simulated gross avoided cost is (86 − 9) × $325 = <strong>$25,025 per 1,000 tubes</strong>.</p></div>
+    <div class="card"><h3>Case expenditure</h3><p>$850 containment + 4 × $120 records + 2 × $600 trials + 2 × $1,500 pilots + $900 verification = <strong>$6,430</strong>. The built-in worked example includes exactly those attempts. An alternative sequence or rejected containment may cost more.</p></div>
+  </div>
+  <p>In Benefits, entering 100,000 comparable annual tubes and $2,500 annual recurring expense gives a gross estimate of $2,502,500 and first-year net estimate of $2,493,570 after the example's $6,430 investigation expense. This model assumes the simulated rate change persists, comparable mix and unit costs, and no additional capital; it is not a real forecast.</p>
+</section>
+<section class="chapter" id="tools">
+  <p class="chapter-no">04 · Worksheets and outputs</p><h2>Build the evidence file</h2>
+  <p>Choose a record in Case file. The editable forms are training drafts. In guided mode provisional information fills available fields; an edited field is preserved. Copy available findings updates blank fields from decisions made so far. Verify each owner, source, date and acceptance standard yourself.</p>
+  <div class="table-wrap"><table><thead><tr><th>Record</th><th>How to use it</th></tr></thead><tbody>
+  <tr><td>8D / A3</td><td>Carry the same evidence into a formal response or management report. Include D8 recognition/closure only when approval is actually obtained. A3 includes an implementation plan with owner, due date and status.</td></tr>
+  <tr><td>5W2H / Is / Is Not</td><td>Define measurable scope and compare affected/unaffected groups. “Is not” may still contain findings; unequal rates do not alone prove causation.</td></tr>
+  <tr><td>6M fishbone / 5 Whys</td><td>Review the three candidates per 6M category; trace occurrence, escape and system chains separately. Each selected hypothesis has its own notes. Stop at the last supported answer; leave further links as verification questions.</td></tr>
+  <tr><td>CAPA</td><td>Record finding, containment, root cause, action type, risk, owner, dates, status, implementation evidence, effectiveness criteria, residual risk and review/approval. Add or remove rows as necessary; do not invent signatures.</td></tr>
+  <tr><td>Control plan</td><td>Translate the verified correction into durable product and process checks: requirement, sampling, frequency, measurement method, responsible role, reaction, isolation and restart authority. Use approved limits, not the exercise thresholds.</td></tr>
+  <tr><td>PFMEA</td><td>Use one row per failure cause. Rate severity (SEV), occurrence (OCC) and detection (DET) from 1 to 10. Higher DET means harder detection. RPN = SEV × OCC × DET; reassess verified actions. The example 8 × 6 × 7 = 336 and 8 × 3 × 2 = 48 illustrates the arithmetic only. High severity still needs review.</td></tr>
+  <tr><td>Benefits</td><td>Project only after successful verification. Enter annual comparable volume and nonnegative recurring expense. Finance must validate assumptions. Safety outcomes are presented independently of financial estimates.</td></tr>
+  </tbody></table></div>
+  <h3>Save and share</h3><p>Use Print / PDF or Export worksheet CSV for an individual record; the JSON export retains the complete investigation and editable worksheets. Use the document-control panel to record site, revision, preparer, reviewer and authorization status. Save before switching browsers, clearing data or using another device.</p>
+</section>
+<section class="chapter" id="interpret">
+  <p class="chapter-no">05 · Interpretation</p><h2>What the statistics and decisions mean</h2>
+  <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Calculation or meaning</th></tr></thead><tbody>
+  <tr><td>Finding rate</td><td>Finding count ÷ inspected opportunities × 100. Always include the denominator. 20/1,000 = 2% and 10/500 = 2%.</td></tr>
+  <tr><td>Difference in rates</td><td>Subtract percentages in percentage points. Comparable groups need matched exposure; contrast supports a hypothesis but is not proof of occurrence.</td></tr>
+  <tr><td>Reversal test</td><td>100 × (exposed − removed) ÷ exposed; 100 × reintroduced ÷ exposed. Review both measures and the stated 70% reduction / 80% rebound criteria.</td></tr>
+  <tr><td>Detection miss rate</td><td>Misses ÷ 20 known exceptions. 6/20 = 30%; zero misses in the pilot is a gate, not proof of perfect detection.</td></tr>
+  <tr><td>Follow-up trend</td><td>Compare each of three independent 1,000-unit windows with the target. Do not average away a failed window.</td></tr>
+  <tr><td>Case cost</td><td>Sum containment, evidence reviews, virtual trials, pilots and verification. Avoid duplicating an evidence review or confusing costs with actual financial benefits.</td></tr>
+  </tbody></table></div>
+  <div class="warning"><strong>Safety and authorization:</strong> The safety near-miss case aims at zero observed incursions in the simulation. Even zero in 3,000 crossings is not zero risk. Keep the area protected and refer the actual corrective plan to competent EHS and engineering reviewers. The lab cannot authorize real equipment restart or customer release.</div>
+</section>
+<section class="chapter" id="troubleshooting">
+  <p class="chapter-no">06 · Troubleshooting</p><h2>If your investigation will not advance</h2>
+  <ul>
+    <li><strong>Later tab is locked:</strong> use the highlighted Continue button and complete the preceding decision. Evidence requires each of E01–E04; selecting a candidate does not itself verify a cause.</li>
+    <li><strong>Virtual trial fails:</strong> reread E02 and E03 and choose another supported candidate. A failure is meaningful evidence, not a software error.</li>
+    <li><strong>Pilot fails:</strong> check both process correction and detection control. A low defect rate alone does not pass if a known exception escapes.</li>
+    <li><strong>Closure readiness will not pass:</strong> complete all three handover fields and every field in each CAPA/control-plan row (or explain why it does not apply). Each register needs at least one row. Mark unresolved decisions or approval as pending; do not fabricate entries.</li>
+    <li><strong>Long tables on a phone:</strong> scroll within data tables; editable records stack at narrow widths. Use Print/PDF for a consolidated copy.</li>
+    <li><strong>Return from Worked example:</strong> choose Return to draft, not Restart. The example is separately stored from your browser draft; Save JSON if you need to keep your edits to it.</li>
+    <li><strong>Load fails or storage is unavailable:</strong> use an unmodified JSON file exported by this lab (up to 3 MB). Drafts use browser-local storage; export and keep a copy if that storage is unavailable.</li>
+  </ul>
+  <h3>Other Engineering Labs and method reference</h3>
+  <p>To extend your learning, use Measurement System Analysis to assess measurement error, SPC &amp; Process Capability to monitor sustained stability, Hypothesis Testing &amp; Regression or DOE for appropriate confirmation studies, and Reliability Engineering for risk review. These are independent simulations, not automatically populated evidence for this case.</p>
+  <p>Method reference: <a href="https://asq.org/quality-resources/eight-disciplines-8d" rel="noopener" target="_blank">ASQ · 8D</a> and <a href="https://asq.org/quality-resources/fishbone" rel="noopener" target="_blank">ASQ · Fishbone diagram</a>. Use site-approved methods, customer forms and risk-rating criteria for formal submissions.</p>
+  <p><a class="button" href="./">Return to the investigation →</a></p>
+</section>
+</div>
+</main>
+<footer>Training reference · Northline Steel &amp; Tube is fictional · Use approved procedures for actual operations.</footer>
+</body></html>

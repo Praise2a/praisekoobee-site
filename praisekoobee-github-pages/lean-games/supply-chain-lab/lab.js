@@ -55,6 +55,7 @@ function change(fn,msg='Plan updated. Changes apply to future decisions.'){
 }
 function policy(i,key,value){
  change(()=>{
+ if(typeof value==='string'&&!value.trim())throw Error('Enter a whole-tonne value before changing the policy.')
  let next={...p.items[i],[key]:+value},l=lanes[next.lane]
  if(key==='lane')next.qty=Math.min(l.max,Math.max(l.min,roundLot(next.qty,l.lot)))
  if(!Number.isInteger(next.rop)||next.rop<0||next.rop>2000||next.qty<l.min||next.qty>l.max||next.qty%l.lot)throw Error('Use a trigger of 0–2,000 whole tonnes and a lot of '+l.min+'–'+l.max+' t in multiples of '+l.lot+'.')
