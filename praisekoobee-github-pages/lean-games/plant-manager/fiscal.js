@@ -129,7 +129,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
  }
  function drawScada(){
   if(!box.open||!scadaOpen||!find('scadaFlow')||!after)return
-  const r=after.log.at(-1),key=[active,g.index,Math.floor(g.elapsed||0),scadaSelected,g.pace,g.scadaHold,g.manualQualityHold,g.scadaAcks?.length,r.good,r.cost,r.response].join('|');if(key===scadaKey&&find('scadaFlow').dataset.rendered)return;scadaKey=key;const v=shiftVisual(g,r,g.elapsed||0),frame=scadaFrame(g,r,v),series=liveSeries(g,r,scadaSelected,g.elapsed||0,shiftVisual),parts=scadaHTML(g,r,frame,scadaSelected,series)
+  const r=after.log.at(-1),key=[active,g.index,Math.floor(g.elapsed||0),scadaSelected,running,g.pace,g.scadaHold,g.manualQualityHold,g.scadaAcks?.length,r.good,r.cost,r.response].join('|');if(key===scadaKey&&find('scadaFlow').dataset.rendered)return;scadaKey=key;const v=shiftVisual(g,r,g.elapsed||0),frame=scadaFrame(g,r,{...v,running}),series=liveSeries(g,r,scadaSelected,g.elapsed||0,shiftVisual),parts=scadaHTML(g,r,frame,scadaSelected,series)
   for(const [id,value] of [['scadaFlow',parts.flow],['scadaUtilities',parts.utilities],['scadaAsset',parts.asset],['scadaAlarms',parts.alarm],['scadaTrend',parts.trend]]){const el=find(id);if(el.dataset.rendered!==value){el.innerHTML=value;el.dataset.rendered=value}}
   const status=find('scadaAndon');status.textContent=parts.status;status.dataset.signal=parts.status.toLowerCase()
  }
@@ -241,7 +241,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(b.id==='fyWorkspaceToggle'){box.classList.toggle('fyWorkspaceExpanded');b.textContent=box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace';return}
   if(b.dataset.scadaAsset){scadaSelected=b.dataset.scadaAsset;drawScada();return}
   if(b.dataset.scadaCamera){lineView=b.dataset.scadaCamera;const section=find('fyLine');section.open=true;find('fyLineCamera').value=lineView;line?.focus(lineView);section.scrollIntoView({block:'start'});return}
-  if(b.dataset.ackalarm){const r=after.log.at(-1),frame=scadaFrame(g,r,shiftVisual(g,r,g.elapsed||0));const alarm=frame.alarms.find(a=>a.id===b.dataset.ackalarm);if(alarm&&!alarm.ack){g.scadaAcks??=[];g.scadaAcks.push({id:alarm.id,index:g.index,minute:g.elapsed||0,asset:alarm.asset});save();drawScada()}return}
+  if(b.dataset.ackalarm){const r=after.log.at(-1),frame=scadaFrame(g,r,{...shiftVisual(g,r,g.elapsed||0),running});const alarm=frame.alarms.find(a=>a.id===b.dataset.ackalarm);if(alarm&&!alarm.ack){g.scadaAcks??=[];g.scadaAcks.push({id:alarm.id,index:g.index,minute:g.elapsed||0,asset:alarm.asset});save();drawScada()}return}
   if(b.dataset.jump){const section=find(b.dataset.jump);if(section){if(section.tagName==='DETAILS')section.open=true;section.scrollIntoView({block:'start',behavior:'smooth'})}return}
   if(b.dataset.mill!=null){selectMill(Number(b.dataset.mill));render();return}
   if(b.dataset.priority!=null){if(running||g.elapsed)return;const pos=g.mill.orders.findIndex(o=>o.id===Number(b.dataset.priority));if(pos>0)g.mill.orders.unshift(...g.mill.orders.splice(pos,1));render();return}

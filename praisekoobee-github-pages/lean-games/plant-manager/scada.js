@@ -13,16 +13,16 @@ const groupAsset=(group)=>group==='Entry'||group==='Forming'?0:group==='Weld'||g
 export function scadaFrame(g,r,v){
  if(!r)return {assets:[],alarms:[],utilities:{}}
  const run=v.runHours||0,ratio=r.run>0?clamp(run/r.run,0,1):0,elapsed=v.elapsed||0
- const currentFault=v.phase==='Repair'&&r.failures,blocked=v.phase==='Safety hold'||r.scadaHold,active=v.active&&!blocked
+ const live=v.running!==false,currentFault=v.phase==='Repair'&&r.failures&&(live||elapsed>0),blocked=v.phase==='Safety hold'||r.scadaHold,active=v.active&&!blocked&&live
  const supportDuty=r.run>0&&active
  const measured=assets.map((a,i)=>{
   const core=a.core,proxy=core??groupAsset(a.group),original=g.mill.wear[proxy],job=(r.workOrders||[]).find(w=>w.asset===proxy)
   const reset=job&&(elapsed>=(job.duration||0))&&!currentFault
   const start=reset?5:original,end=r.endWear?.[proxy]??original,wear=core==null?null:clamp(start+(end-start)*ratio,0,100)
   const influence=wear??clamp(18+original*.34,0,65)
-  const isUtility=a.group==='Utilities',isShipping=a.group==='Dispatch'&&v.shipping,isEntry=a.group==='Entry'&&v.receiving
-  const working=(a.group==='Dispatch'?isShipping||supportDuty:a.group==='Entry'?isEntry||supportDuty:isUtility?!blocked:supportDuty)
-  const fault=!!currentFault&&core===r.station,service=v.phase==='Service'&&core!=null&&(r.workOrders||[]).some(w=>w.asset===core)
+  const isUtility=a.group==='Utilities',isShipping=live&&a.group==='Dispatch'&&v.shipping,isEntry=live&&a.group==='Entry'&&v.receiving
+  const working=(a.group==='Dispatch'?isShipping||supportDuty:a.group==='Entry'?isEntry||supportDuty:isUtility?live&&!blocked:supportDuty)
+  const fault=!!currentFault&&core===r.station,service=live&&v.phase==='Service'&&core!=null&&(r.workOrders||[]).some(w=>w.asset===core)
   const status=fault?'FAULT':service?'SERVICE':blocked&&!isUtility?'HOLD':working?'RUN':'READY'
   const temp=fault?25+influence*.55+18:working?32+influence*.44+12*r.pace+2*Math.sin(elapsed*8+i):25
   const vibration=fault?Math.min(8,1.2+influence*.065):working?(.6+influence*.044)*Math.max(.3,r.pace):0
@@ -42,7 +42,7 @@ export function scadaFrame(g,r,v){
  if(r.incident&&!g.choice)add('plant','event','watch',r.condition+' · response not selected')
  const acknowledgments=new Set((g.scadaAcks||[]).map(a=>a.id));for(const alarm of alarms)alarm.ack=acknowledgments.has(alarm.id)
  const u=r.utilities||{},kw=(u.baseKW||0)+(active?(u.loadKW||0):0),waterFlow=active?(u.waterRate||0):0,airFlow=active?(u.airRate||0):0
- return {assets:measured,alarms,utilities:{kw:round(kw,1),kwh:round((u.baseKW||0)*elapsed+(u.loadKW||0)*run,1),waterFlow:round(waterFlow,1),airFlow:round(airFlow,0),constraint:u.constraint||'None'},status:blocked?'HOLD':currentFault?'FAULT':active?'RUNNING':'STANDBY'}
+ return {assets:measured,alarms,utilities:{kw:round(kw,1),kwh:round((u.baseKW||0)*elapsed+(u.loadKW||0)*run,1),waterFlow:round(waterFlow,1),airFlow:round(airFlow,0),constraint:u.constraint||'None'},status:blocked?'HOLD':currentFault?'FAULT':!live?'PAUSED':active?'RUNNING':'STANDBY'}
 }
 export function scadaHistory(g,id){
  const asset=assets.find(a=>a.id===id);if(!asset)return []
