@@ -2,8 +2,8 @@ import {detect,signalTable} from './signals.js?v=attr15'
 import {fmt} from './methods.js?v=spc14'
 import {esc} from './plot.js?v=ci13'
 const avg=v=>v.reduce((a,b)=>a+b,0)/v.length
-const d2=[0,0,1.128379,1.692569,2.058751,2.325929,2.534413,2.704357,2.847201]
-const d3=[0,0,.852502,.888368,.879808,.864082,.84804,.83321,.81983]
+export const d2=[0,0,1.128379,1.692569,2.058751,2.325929,2.534413,2.704357,2.847201]
+export const d3=[0,0,.852502,.888368,.879808,.864082,.84804,.83321,.81983]
 export function control(k,rows,y,size,selected=[1]){
  const single=k===27,sChart=k===29,n=single?1:size
  if(!single&&(!Number.isInteger(n)||n<2||n>(sChart?100:8)))throw Error('Use a whole subgroup size from 2 to '+(sChart?100:8)+'.')
