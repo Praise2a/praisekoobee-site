@@ -37,7 +37,7 @@
      'badge' (grey panel with a faint sigma, round belt seal, belt-colour band along the bottom)
      'sigma' (a shaded normal curve across the top and the four belts down the right)
      'prestige' (deep navy with gold, a script name, a tied belt and a rosette seal)
-     and 'prestige-bright' (the same layout on ivory).
+     and 'prestige-bright' (the same layout on white).
      The page picks one with window.SSCERT_DESIGN; classic is the default. */
   function draw(b, name, st, sample, design) {
     var d = design || window.SSCERT_DESIGN;
@@ -223,8 +223,8 @@
     var c = document.createElement('canvas'); c.width = 1800; c.height = 1200;
     var g = c.getContext('2d'), info = BELT[b.id] || BELT.yellow, serif = 'Georgia, "Times New Roman", serif';
     var GOLD = bright ? '#b8892c' : '#d4af5f', GOLD2 = bright ? '#c9a24f' : '#a8843e', CREAM = bright ? '#0b3247' : '#f3ead6';
-    var NAMEC = bright ? '#a77a22' : GOLD, SOFT = bright ? 'rgba(11,50,71,0.75)' : SOFT, FOOT = bright ? 'rgba(11,50,71,0.8)' : FOOT, SEALIN = bright ? '#fffaf0' : '#0e2c40';
-    var bg = g.createLinearGradient(0, 0, 1800, 1200); if (bright) { bg.addColorStop(0, '#fffdf7'); bg.addColorStop(1, '#f6ecd6'); } else { bg.addColorStop(0, '#0a1f2e'); bg.addColorStop(1, '#14405a'); }
+    var NAMEC = bright ? '#a77a22' : GOLD, SOFT = bright ? 'rgba(11,50,71,0.75)' : 'rgba(243,234,214,0.75)', FOOT = bright ? 'rgba(11,50,71,0.8)' : 'rgba(243,234,214,0.8)', SEALIN = bright ? '#ffffff' : '#0e2c40';
+    var bg = g.createLinearGradient(0, 0, 1800, 1200); if (bright) { bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#ffffff'); } else { bg.addColorStop(0, '#0a1f2e'); bg.addColorStop(1, '#14405a'); }
     g.fillStyle = bg; g.fillRect(0, 0, 1800, 1200);
     g.strokeStyle = GOLD; g.lineWidth = 6; g.strokeRect(40, 40, 1720, 1120);
     g.strokeStyle = GOLD2; g.lineWidth = 2; g.strokeRect(62, 62, 1676, 1076);
