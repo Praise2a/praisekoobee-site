@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Statistical Engineering Lab — From Fundamentals to Master Black Belt | Engineering Lab</title>
-<link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=tp11">
+<link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=design12">
 <header><div class="bar"><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><span>Independent Minitab training</span></div>
 <div class="bar"><h1>Statistical Engineering Lab <small>— From Fundamentals to Master Black Belt</small></h1><button id="catalog">Curriculum <span id="score"></span> ↗</button></div></header>
 <main>
@@ -26,6 +26,8 @@
 <label id="param" hidden><span id="nullLabel">Target mean</span><input type="number" step="any" id="target" value="5"></label>
 <div id="planning" hidden>
 <label>Solve for<select id="solve"><option value="n">Sample size</option><option value="p">Power</option><option value="d">Detectable difference</option></select></label>
+<label hidden>Number of levels<input id="planG" type="number" value="3"></label>
+<label hidden>Detectable alternative<select id="planDir"><option value="upper">Above reference</option><option value="lower">Below reference</option></select></label>
 <label>Sample size<input id="planN" type="number" value="30"></label>
 <label>Difference |Δ| (mm)<input id="planD" type="number" step="any" value="0.010"></label>
 <label>Target power (0–1)<input id="planP" type="number" step="any" value="0.90"></label>
@@ -49,7 +51,7 @@
 <div id="actions"><button id="svg">Save graph ↓</button> <button id="edit">Edit graph</button></div>
 <div id="settings" hidden><label>Chart title<input id="custom"></label><label>Mark color <input id="color" type="color" value="#0054a6"></label></div></section>
 <section id="lesson"></section></article></div>
-<footer>Independent educational implementation. Menu labels and defaults may differ by Minitab version. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/">Official help</a> · <a href="Pipe-Shifts.csv?v=tp11" download>Example data</a> · <a href="licenses.txt">Libraries</a></footer>
+<footer>Independent educational implementation. Menu labels and defaults may differ by Minitab version. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/">Official help</a> · <a href="Pipe-Shifts.csv?v=design12" download>Example data</a> · <a href="licenses.txt">Libraries</a></footer>
 </main>
 <dialog><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods and planned topics" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=tp11"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=design12"></script></html>

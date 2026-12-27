@@ -442,3 +442,15 @@ for(const name of ['1-Sample t','2-Sample t','Paired t']){
  'Compare target and actual power in Results. Sample size counts '+(paired?'complete pairs. For the published example, try 10 pairs, difference 3 and spread 5 with Power values blank.':two?'observations per group. The published example uses difference 5 and spread 10.':'independent observations. The published example uses difference 100 and spread 150.'),
  'Record the assumed variability, effect size, significance level and sampling unit before collecting data.'])
 }
+
+for(const [name,fields,option,result] of [
+ ['1 Proportion','Enter 0.03 in Comparison proportions and 0.06 in Hypothesized proportion.','Use the two-sided alternative.','Compare actual power with target power. The lab uses a normal approximation.'],
+ ['2 Proportions','Enter 0.03 in Comparison proportions and 0.06 in Baseline proportion.','Use the two-sided alternative.','Sample size is per group. For detectable proportions Minitab can report both directions. Select one direction at a time here.'],
+ ['1 Variance','Use ratios of standard deviations. Enter 0.8 in Ratios.','Use a two-sided test with normal data.','Check the standard deviation ratio and chi-square power.'],
+ ['2 Variances','Select Enter ratios of standard deviations. Enter 1.5 in Ratios.','In Options choose the F-test method for normal populations and a two-sided alternative.','Read n per sample. The linked example uses Levene’s test and variance ratios. Those settings give different results.'],
+ ['One-Way ANOVA','Enter 3 in Number of levels, 0.020 in Values of the maximum difference between means and 0.020 in Standard deviation.','Use the balanced overall F test.','Read sample size per level. This calculation addresses the global test.']
+]){
+ const path=zPlan.replace('1-sample-z',name.toLowerCase().replaceAll(' ','-')).replace('hypothesis-tests',name==='One-Way ANOVA'?'linear-models':'hypothesis-tests')
+ sources.push([['Worked example',path+'before-you-start/example/'],...(name==='2 Variances'?[['Options',path+'perform-the-analysis/select-the-analysis-options/']]:[])])
+ docs.push(['Stat → Power and Sample Size → '+name,['Leave Sample sizes blank. Enter 0.90 in Power values.',fields,option+' Set the significance level to 0.05.'],'For a fixed inspection budget enter Sample sizes and leave Power values blank.',result,'Record the sampling unit, assumptions, sample size and actual power in the trial plan.'])
+}

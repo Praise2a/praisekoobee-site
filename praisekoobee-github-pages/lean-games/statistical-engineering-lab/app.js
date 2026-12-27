@@ -1,13 +1,14 @@
-import {plan,planReport,planPlot} from './power.js?v=tp11'
-import {spreadPlot} from './report.js?v=tp11'
+import {designs,design,designReport} from './design.js?v=design12'
+import {plan,planReport,planPlot} from './power.js?v=design12'
+import {spreadPlot} from './report.js?v=design12'
 const countStudy=i=>i===13||i===14
-import {rates,rateReport,ratePlot} from './rates.js?v=tp11'
-import {procedure as guide} from './procedures.js?v=tp11'
-import {report} from './report.js?v=tp11'
-import {foundation} from './notation.js?v=tp11'
-import {studies} from './studies.js?v=tp11'
-import {analyze,lessons,fmt} from './methods.js?v=tp11'
-import {esc,plot} from './plot.js?v=tp11'
+import {rates,rateReport,ratePlot} from './rates.js?v=design12'
+import {procedure as guide} from './procedures.js?v=design12'
+import {report} from './report.js?v=design12'
+import {foundation} from './notation.js?v=design12'
+import {studies} from './studies.js?v=design12'
+import {analyze,lessons,fmt} from './methods.js?v=design12'
+import {esc,plot} from './plot.js?v=design12'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -172,12 +173,26 @@ for(const id of countFields){
 }
 const noSheet=i=>countStudy(i)||i>=18
 function setupPlan(reset){
+ const spec=designs[k-22]
+ $('planG').parentElement.hidden=k!==26
+ $('planDir').parentElement.hidden=true
+ $('planD').parentElement.firstChild.nodeValue=spec?spec[1]:'Difference |Δ| (mm)'
+ $('solve').options[2].textContent=spec?spec[1]:'Detectable difference'
+
  $('planN').parentElement.firstChild.nodeValue=k===20?'Sample size per group':k===21?'Number of complete pairs':'Sample size'
  $('planS').parentElement.firstChild.nodeValue=['Known σ','Planning SD','Common within-group SD','SD of paired differences'][k-18]+' (mm)'
 
  if(reset){
   $('solve').value='n'
-  ;[30,.01,.9,.02,.05].forEach((v,i)=>$('plan'+'NDPSA'[i]).value=v)
+  $('planG').value=3
+  $('planDir').value=k===22||k===23||k===24?'lower':'upper'
+  ;[spec?.[4]??30,spec?.[5]??.01,.9,spec?.[6]??.02,.05].forEach((v,i)=>$('plan'+'NDPSA'[i]).value=v)
+ }
+ $('planS').parentElement.hidden=!!spec&&!spec[2]
+ if(spec){
+  $('planS').parentElement.firstChild.nodeValue=spec[2]||''
+  $('planN').parentElement.firstChild.nodeValue=[23,25,26].includes(k)?'Sample size per group':'Sample size'
+  $('planDir').parentElement.hidden=k===26||$('solve').value!=='d'
  }
  for(const id of 'NDP')$('plan'+id).parentElement.hidden=$('solve').value===id.toLowerCase()
 }
@@ -263,10 +278,10 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=k>=18?plan($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=k>=18?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=k>=18?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
-  $('counts').textContent=k>=18?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
-  $('result').innerHTML=(k>=18?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
+  $('counts').textContent=k===26?model.spread:k>=18?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
+  $('result').innerHTML=(k>=22?designReport(model):k>=18?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
   $('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){
    const debrief=document.createElement('div')
@@ -331,7 +346,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=tp11')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=design12')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}

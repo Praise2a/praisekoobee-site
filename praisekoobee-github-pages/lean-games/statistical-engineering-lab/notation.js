@@ -98,3 +98,15 @@ for(const [design,eq] of [
  ['Degrees of freedom and noncentrality',eq],
  ['Critical value',tex`c=t_{1-\alpha/2,\nu}`],
  ['Two-sided power',tex`1-\beta=F_{\nu,\lambda}(-c)+1-F_{\nu,\lambda}(c)`]])
+
+for(const two of [false,true])formulas.push([
+ tex`Let $p$ be the comparison rate and $b$ the reference rate. Use $n$ per sample, $z=z_{1-\alpha/2}$ and $h=\sqrt n(p-b)$. The normal approximation uses the standard normal CDF $\Phi$.`,
+ ['Null and alternative scales',two?tex`m=(p+b)/2,\quad c=z\sqrt{2m(1-m)},\quad s=\sqrt{p(1-p)+b(1-b)}`:tex`c=z\sqrt{b(1-b)},\quad s=\sqrt{p(1-p)}`],
+ ['Two-sided power',tex`1-\beta\approx\Phi((h-c)/s)+\Phi((-h-c)/s)`]])
+for(const two of [false,true])formulas.push([
+ tex`Let $r$ be the standard deviation ratio. For $H_0:r=1$, use the null CDF $G$ with $\nu=n-1$ degrees of freedom per sample. Set $L=G^{-1}(\alpha/2)$ and $U=G^{-1}(1-\alpha/2)$.`,
+ ['Ratio and reference distribution',two?tex`r=\sigma_1/\sigma_2,\quad G=F_{\nu,\nu}\ \text{CDF}`:tex`r=\sigma/\sigma_0,\quad G=\chi^2_\nu\ \text{CDF}`],
+ ['Two-sided power',tex`1-\beta=G(L/r^2)+1-G(U/r^2)`]])
+formulas.push([tex`For factor $X$ with $g$ levels and response $Y$, let $\Delta=\max_i\mu_i-\min_i\mu_i$. Use $n$ independent units per level and common spread $\sigma$. Intermediate means lie midway between the extremes. Let $G_\lambda$ be the noncentral F CDF.`,
+ ['Degrees of freedom',tex`u=g-1,\qquad v=g(n-1)`],
+ ['Noncentrality and power',tex`\lambda=\frac{n\Delta^2}{2\sigma^2},\quad 1-\beta=1-G_\lambda(F_{1-\alpha;u,v})`]])

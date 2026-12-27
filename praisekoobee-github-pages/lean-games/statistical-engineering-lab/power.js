@@ -61,13 +61,13 @@ export function plan(mode,n,d,p,s,a,k=18){
 export function planReport({name,term,spread,unit,mode,n,d,p,s,a,actual}){
  return '<h3>'+name+' Test</h3><p>Testing '+term+' = 0 versus '+term+' ≠ 0<br>α = '+a+' &nbsp; '+spread+' = '+fmt(s)+' mm</p><h3>Results</h3><div class="scroll"><table><thead><tr><th>Difference (mm)</th><th>Sample Size<br>('+unit+')</th><th>Target Power</th><th>Actual Power</th></tr></thead><tbody><tr><td>'+fmt(d)+'</td><td>'+n+'</td><td>'+(mode==='p'?'—':fmt(p))+'</td><td>'+actual.toFixed(6)+'</td></tr></tbody></table></div>'
 }
-export function planPlot({name,unit,n,d,actual,limit,power},custom,color){
- const X=x=>366+300*x/limit,Y=y=>328-250*y
+export function planPlot({name,unit,n,d,actual,limit,power,low=-limit,high=limit,label="Difference (mm)"},custom,color){
+ const X=x=>66+600*(x-low)/(high-low),Y=y=>328-250*y
  let marks='',path=''
  for(let i=0;i<=4;i++){
-  const x=limit*(i-2)/2,y=i/4
+  const x=low+(high-low)*i/4,y=i/4
   marks+='<path stroke="#ddd" d="M66 '+Y(y)+'h600 M'+X(x)+' 78v250"/><text x="43" y="'+(Y(y)+4)+'">'+y+'</text><text x="'+X(x)+'" y="350">'+Number(x.toPrecision(4))+'</text>'
  }
- for(let i=-180;i<=180;i++){const x=limit*(i/180);path+=(i===-180?'M':'L')+X(x)+' '+Y(power(n,x))}
- return '<svg viewBox="0 0 720 394" role="img" aria-label="Two-sided power curve for '+n+' '+unit+'" text-anchor="middle" font-family="Arial" font-size="14" fill="#26384b"><text x="366" y="26" font-size="19" font-weight="bold">'+esc(custom.slice(0,60)||'Power Curve for '+name+' Test')+'</text><text x="366" y="52">'+n+' '+unit+' · Power = '+pct(actual)+'</text><rect x="66" y="78" width="600" height="250" fill="white"/>'+marks+'<path stroke="#666" fill="none" d="M66 78v250h600"/><path fill="none" stroke="'+color+'" stroke-width="2.6" d="'+path+'"/><path stroke="#b45021" stroke-dasharray="5 4" fill="none" d="M66 '+Y(actual)+'H'+X(d)+'V328"/><circle fill="#b45021" cx="'+X(d)+'" cy="'+Y(actual)+'" r="5"/><text x="366" y="381">Difference (mm)</text><text transform="translate(16 203) rotate(-90)">Power</text></svg>'
+ for(let i=-180;i<=180;i++){const x=low+(high-low)*(i+180)/360;path+=(i===-180?'M':'L')+X(x)+' '+Y(power(n,x))}
+ return '<svg viewBox="0 0 720 394" role="img" aria-label="Power curve for '+n+' '+unit+'" text-anchor="middle" font-family="Arial" font-size="14" fill="#26384b"><text x="366" y="26" font-size="19" font-weight="bold">'+esc(custom.slice(0,60)||'Power Curve for '+name+' Test')+'</text><text x="366" y="52">'+n+' '+unit+' · Power = '+pct(actual)+'</text><rect x="66" y="78" width="600" height="250" fill="white"/>'+marks+'<path stroke="#666" fill="none" d="M66 78v250h600"/><path fill="none" stroke="'+color+'" stroke-width="2.6" d="'+path+'"/><path stroke="#b45021" stroke-dasharray="5 4" fill="none" d="M66 '+Y(actual)+'H'+X(d)+'V328"/><circle fill="#b45021" cx="'+X(d)+'" cy="'+Y(actual)+'" r="5"/><text x="366" y="381">'+label+'</text><text transform="translate(16 203) rotate(-90)">Power</text></svg>'
 }
