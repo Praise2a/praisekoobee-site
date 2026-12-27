@@ -216,3 +216,8 @@ dialog h2,dialog h3,dialog h4{color:#f2eee6!important}.py-conc .py-h2{color:#e0c
 .py-main .lf-float{animation:py-pop 2.2s ease-out forwards;font-size:15px;padding:6px 12px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;z-index:6}
 .py-main .lf-float.ok{background:#1f8a4d}.py-main .lf-float.bad{background:#c0392b}.py-main .lf-float.warn{background:#b8860b}.py-main .lf-float.info{background:#2d5a8a}
 @keyframes py-pop{0%{opacity:1;margin-top:0}70%{opacity:1;margin-top:-24px}100%{opacity:0;margin-top:-40px}}
+
+/* dialogs sit outside the page wrapper: set their text colours directly so site styles cannot darken them */
+.py-dlg,.py-dlg label,.py-dlg label span,.py-dlg p,.py-dlg li,.py-dlg td,.py-dlg th,.py-dlg legend,.py-dlg summary,.py-dlg .py-small,.py-dlg .py-opt{color:#e8e2d6!important}
+.py-dlg .py-small{color:#c9c2b4!important}
+.py-dlg .lf-btn.pri{color:#15130f!important}
