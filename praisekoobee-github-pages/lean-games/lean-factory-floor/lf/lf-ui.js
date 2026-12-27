@@ -140,6 +140,7 @@
   function init() {
     var canvas = $("lf-canvas"); view = LF.View(canvas, $("lf-stage"));
     if (!view) { $("lf-nogl").hidden = false; canvas.hidden = true; view = { frame: function () {}, resize: function () {}, reset: function () {}, goto: function () {} }; }
+    var mo = $("lf-motion"); if (mo && view.fleet) { mo.textContent = "Vehicles: " + (view.fleet.motion ? "on" : "off"); mo.setAttribute("aria-pressed", view.fleet.motion); mo.addEventListener("click", function () { view.fleet.setMotion(!view.fleet.motion); mo.textContent = "Vehicles: " + (view.fleet.motion ? "on" : "off"); mo.setAttribute("aria-pressed", view.fleet.motion); }); }
     Array.prototype.forEach.call(doc.querySelectorAll("[data-cam]"), function (b) { b.addEventListener("click", function () { view.goto(b.dataset.cam); }); }); buildSwitches(); buildTiles();
     $("lf-run").addEventListener("click", function () { if (sim.t >= P.shiftSeconds) { restart(true); return; } running = !running; syncButtons(); });
     $("lf-reset").addEventListener("click", function () { running = false; restart(false); });

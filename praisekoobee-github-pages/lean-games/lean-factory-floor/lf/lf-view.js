@@ -4,6 +4,7 @@ import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const LF = (window.LF = window.LF || {});
 const TOP = 0.85;                                   // work surface height
@@ -31,7 +32,8 @@ const PRESETS = {
   paint:   { p: [28, 10, 0], t: [28, 1.6, -12.5] },
   assembly:{ p: [47, 8.5, 14], t: [47, 1, -2] },
   fg:      { p: [14, 8, 20], t: [11, 0.8, 8] },
-  dock:    { p: [12, 10, 14], t: [-4, 1.0, -3] }
+  dock:    { p: [10, 14, 10], t: [-8, 0.5, -3] },
+  yard:    { p: [-70, 40, -62], t: [-24, -1, -12] }
 };
 
 /* ---------- geometry helpers: everything static is merged by material class, colours are baked into vertices ---------- */
@@ -141,7 +143,7 @@ LF.View = function (canvas, stage) {
   const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color("#aeb9c2"); scene.fog = new THREE.Fog("#aeb9c2", 95, 190);
+  const scene = new THREE.Scene(); scene.background = (function () { const c = document.createElement("canvas"); c.width = 8; c.height = 256; const g = c.getContext("2d"), q = g.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, "#6a8fba"); q.addColorStop(0.55, "#bccfe1"); q.addColorStop(1, "#e4ebf1"); g.fillStyle = q; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(); scene.fog = new THREE.Fog("#cfdbe6", 120, 280);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.38;
   const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.3, 260);
   const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = 1.5; controls.minDistance = 2.5; controls.maxDistance = 95; controls.screenSpacePanning = false;
@@ -160,7 +162,14 @@ LF.View = function (canvas, stage) {
   const HX0 = -6, HX1 = 68, HZ0 = -24, HZ1 = 22;
   const floorTex = noiseTexture(512, "#8b8984", 300, [74 / 4, 50 / 4], true);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(HX1 - HX0, HZ1 - HZ0), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.58, bumpMap: floorTex, bumpScale: 0.5 })); floor.rotation.x = -Math.PI / 2; floor.position.set((HX0 + HX1) / 2, 0, (HZ0 + HZ1) / 2); floor.receiveShadow = true; scene.add(floor);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: "#5d625f", roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; ground.receiveShadow = true; scene.add(ground);
+  const YARD = -1.2;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: "#6a7a58", roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = YARD - 0.06; ground.receiveShadow = true; scene.add(ground);
+  { // the hall stands on a plinth so the dock doors meet trailer floors; the yard is asphalt at road level
+    const ac = document.createElement("canvas"); ac.width = ac.height = 512; const ag = ac.getContext("2d"); ag.fillStyle = "#4a4d50"; ag.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 40 | 0; ag.fillStyle = "rgba(" + v + "," + v + "," + (v + 3) + ",.55)"; ag.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
+    const at = new THREE.CanvasTexture(ac); at.colorSpace = THREE.SRGBColorSpace; at.wrapS = at.wrapT = THREE.RepeatWrapping; at.repeat.set(14, 18); const am = new THREE.MeshStandardMaterial({ map: at, roughness: 0.92 });
+    [[-6.6 - 40, 0, 80, 150], [31, -24.4 - 25, 76, 50], [31, 22.4 + 22, 76, 44], [68.6 + 20, 0, 40, 150]].forEach(function (a) { const q = new THREE.Mesh(new THREE.PlaneGeometry(a[2], a[3]), am); q.rotation.x = -Math.PI / 2; q.position.set(a[0], YARD, a[1]); q.receiveShadow = true; scene.add(q); });
+    box("matte", "#a5a7a4", 75.4, 1.18, 46.9, 31, YARD / 2 - 0.02, -1); box("matte", "#c4c6c2", 75.6, 0.1, 47.1, 31, -0.08, -1);
+  }
   const WH = 12;
   box("matte", "#b7b2aa", HX1 - HX0, 3.4, 0.4, (HX0 + HX1) / 2, 1.7, HZ0); box("metal", "#a3b2bd", HX1 - HX0, WH - 3.4, 0.4, (HX0 + HX1) / 2, 3.4 + (WH - 3.4) / 2, HZ0);
   box("matte", "#b7b2aa", 0.4, 3.4, HZ1 - HZ0, HX1, 1.7, (HZ0 + HZ1) / 2); box("metal", "#a3b2bd", 0.4, WH - 3.4, HZ1 - HZ0, HX1, 3.4 + (WH - 3.4) / 2, (HZ0 + HZ1) / 2);
@@ -246,11 +255,18 @@ LF.View = function (canvas, stage) {
   [[56, -2], [60, 2.5], [61, -2.5], [63, 8]].forEach(function (a, i) { pallet(a[0], a[1], 2 + (i % 2), 0); });
   for (let i = 0; i < 5; i++) pallet(6 + (i % 3) * 3.4, 12.5 + Math.floor(i / 3) * 0, 0, 0);       // FG pallet bases
   [[8, 8], [11.5, 8], [15, 8], [8, 13.5], [11.5, 13.5], [15, 13.5]].forEach(function (a) { pallet(a[0], a[1], 0, 0); });
-  // dock doors and trailers
-  const i0 = (z) => (z < 0 ? "#2d5f94" : "#b0382a");
-  [[-14.5], [8]].forEach(function (a) { const z = a[0] === -14.5 ? -14.5 : 9.5; box("metal", "#cfd2d4", 0.15, 4.2, 5.0, HX0 + 0.25, 2.1, z); for (let k = 0; k < 14; k++) box("metal", "#8e969b", 0.1, 0.05, 4.96, HX0 + 0.3, 0.25 + k * 0.3, z); box("matte", "#e8b923", 0.4, 4.6, 0.3, HX0 + 0.3, 2.3, z - 2.7); box("matte", "#e8b923", 0.4, 4.6, 0.3, HX0 + 0.3, 2.3, z + 2.7); box("matte", "#3a3f44", 3.2, 0.5, 5.2, HX0 - 1.6, 0.25, z);
-    box("plastic", "#eceff1", 12, 3.0, 2.7, HX0 - 6.8, 2.3, z); box("matte", "#2a2e33", 12, 0.3, 2.5, HX0 - 6.8, 0.65, z); box("plastic", i0(z) , 2.2, 2.2, 2.6, HX0 - 13.9, 1.8, z); [-3.5, -7, -9.6, -11.9].forEach(function (o) { [-1.1, 1.1].forEach(function (zz) { cyl("matte", "#17191a", 0.5, 0.35, HX0 + o - 0.5, 0.5, z + zz, Math.PI / 2); }); }); });
-  
+  // west wall with two dock door openings, then the fleet: trucks, forklifts and the yard road
+  box("matte", "#b7b2aa", 0.4, 3.4, 7, HX0 - 0.2, 1.7, -20.5); box("matte", "#b7b2aa", 0.4, 3.4, 19, HX0 - 0.2, 1.7, -2.5); box("matte", "#b7b2aa", 0.4, 3.4, 10, HX0 - 0.2, 1.7, 17);
+  box("metal", "#a3b2bd", 0.4, WH - 3.4, HZ1 - HZ0, HX0 - 0.2, 3.4 + (WH - 3.4) / 2, (HZ0 + HZ1) / 2);
+  [[-14.5], [9.5]].forEach(function (a) { box("matte", "#b7b2aa", 0.4, 0.9, 5, HX0 - 0.2, 3.85, a[0]); box("matte", "#e8b923", 0.45, 0.12, 5.1, HX0 - 0.2, 4.35, a[0]); });
+  const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: YARD, reduced: reducedMotion });
+  const palIn = merged([T(BOX, "#b08a55", 1.2, 0.14, 1.0, 0, 0.07, 0), T(BOX, "#8e969b", 1.1, 0.5, 0.9, 0, 0.42, 0), T(BOX, "#c2c9cf", 1.0, 0.3, 0.8, 0, 0.82, 0)]);
+  const palOut = merged([T(BOX, "#b08a55", 1.2, 0.14, 1.0, 0, 0.07, 0), T(BOX, "#c9a468", 0.54, 0.42, 0.9, -0.28, 0.37, 0), T(BOX, "#c9a468", 0.54, 0.42, 0.9, 0.28, 0.37, 0), T(BOX, "#c9a468", 0.54, 0.42, 0.9, -0.28, 0.8, 0), T(BOX, "#c9a468", 0.54, 0.42, 0.9, 0.28, 0.8, 0)]);
+  const dockIn = fleet.addDock({ name: "Inbound", wallX: -6.7, zd: -14.5, k: -1, mode: "unload", cab: 0x2d5f94, logo: "PARTS SUPPLY", logoBg: "#eceae4", logoFg: "#2d5f94", palletGeo: palIn, palletMat: M.matte, trips: 3, target: [2.8, -14.5], park: [-2.0, -19.5], parkHeading: Math.PI / 2, fkColor: 0xf0b400, vest: 0xf26a1b, doorH: 4.3 });
+  const dockOut = fleet.addDock({ name: "Outbound", wallX: -6.7, zd: 9.5, k: 1, mode: "load", cab: 0xb0382a, logo: "PUMP SETS", logoBg: "#eceae4", logoFg: "#b0382a", palletGeo: palOut, palletMat: M.matte, trips: 3, target: [4.4, 9.5], park: [-2.0, 14.5], parkHeading: Math.PI / 2, fkColor: 0xe0701c, vest: 0xf26a1b, doorH: 4.3 });
+  fleet.addRoad({ wallX: -6.7, zMin: -75, zMax: 75, lamps: [-45, -15, 15, 45], containers: [[-58, -50, 1], [-51.4, -50, 0], [-58, -47.4, 0]] });
+  LF.fleet = fleet;
   // safety, first aid, signs on the back wall
   [8, 20, 36, 52].forEach(function (x) { box("plastic", "#2f8a58", 1.6, 0.8, 0.06, x, 2.4, HZ0 + 0.25); box("plastic", "#c0392b", 0.35, 0.55, 0.18, x + 1.2, 1.2, HZ0 + 0.3); });
   // rework bench
@@ -311,8 +327,6 @@ LF.View = function (canvas, stage) {
     const drv = makeWorker({ seated: true, vest: "#f26a1b", skin: SKIN[1] }); drv.root.position.set(-0.55, 0.45, 0); drv.root.rotation.y = Math.PI / 2; g.add(drv.root); poseWorker(drv, "sit", 0, 0);
     scene.add(g); return { g, forks, load, drv, pos: 0, dir: 1, wait: 0 };
   }
-  const fkA = makeForklift("#f0b400"), fkB = makeForklift("#e0701c");
-  const pathA = polyInfo([[-2.5, -17.5], [4, -17.5], [7.5, -14.5]]), pathB = polyInfo([[-2.5, 12.3], [4, 12.3], [17, 12.3]]);
   function runFork(f, info, speed, dt) {
     f.wait -= dt; if (f.wait <= 0) { f.pos += f.dir * speed * dt; if (f.pos >= info.tot) { f.pos = info.tot; f.dir = -1; f.wait = 2.2; f.load.visible = false; } else if (f.pos <= 0) { f.pos = 0; f.dir = 1; f.wait = 2.2; f.load.visible = true; } }
     const a = atDist(info, f.pos), yaw = Math.atan2(-f.dir * a.dz, f.dir * a.dx); f.g.position.set(a.x, 0, a.z); f.g.rotation.y = yaw; f.forks.position.y = 0.15 + (f.load.visible ? 0.15 : 0);
@@ -403,7 +417,10 @@ LF.View = function (canvas, stage) {
     // team leader
     leadWait -= dt; if (leadWait <= 0) { const d = leadTarget - lead.root.position.x; if (Math.abs(d) < 0.08) { leadWait = 3; leadTarget = 6 + Math.random() * 46; lead.root.rotation.y = Math.PI; poseWorker(lead, "idle", 0, t); } else { lead.root.position.x += Math.sign(d) * dt * 1.2; lead.root.rotation.y = d > 0 ? Math.PI / 2 : -Math.PI / 2; lead.ph += dt * 7; poseWorker(lead, "walk", lead.ph, t); } } else poseWorker(lead, "idle", 0, t);
     lead.root.position.z = -3.6; place(leadTag, lead.root.position.x, 2.05, -3.6);
-    runFork(fkA, pathA, 2.2, dt); runFork(fkB, pathB, 2.2, dt); place(fkATag, fkA.g.position.x, 2.9, fkA.g.position.z); place(fkBTag, fkB.g.position.x, 2.9, fkB.g.position.z);
+    fleet.update(dt); { const a = dockIn.K.group.position, b = dockOut.K.group.position; place(fkATag, a.x, 2.9, a.z); place(fkBTag, b.x, 2.9, b.z); if (!dockIn.busy()) fkATag.style.visibility = "hidden"; if (!dockOut.busy()) fkBTag.style.visibility = "hidden"; }
+    { [dockIn, dockOut].forEach(function (D, i) { D.amb = D.amb == null ? (i ? 26 : 4) : D.amb - dt; if (D.amb <= 0) { D.amb = 85; D.request(); } }); }
+    if (s.filled < (LF.shipMark || 0)) LF.shipMark = 0;
+    if (s.filled - (LF.shipMark || 0) >= 8) { LF.shipMark = s.filled; dockOut.request(); }
     const rwN = s.rework.length; poseWorker(reworkW, rwN ? "work" : "idle", 0, t); setTag(rwTag, rwN ? "Reworking defects (" + rwN + " waiting)" : "Rework: nothing waiting", rwN ? "ok" : "warn"); place(rwTag, 61, 2.05, -19.0);
     poseWorker(checker, "idle", 0, t + 1);
     pickT += dt; const pz = 11 + Math.sin(pickT * 0.25) * 1.5, px = 17.5 + Math.sin(pickT * 0.18) * 3; picker.root.position.set(px, 0, pz); picker.root.rotation.y = Math.cos(pickT * 0.18) > 0 ? Math.PI / 2 : -Math.PI / 2; picker.ph += dt * 5.5; poseWorker(picker, "walk", picker.ph, t);
@@ -435,5 +452,6 @@ LF.View = function (canvas, stage) {
     shadowTick++; if (shadowTick % 2 === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
   }
-  return { frame, resize, reset, goto, canvas, renderer };
+  if (reducedMotion) fleet.setMotion(false);
+  return { frame, resize, reset, goto, canvas, renderer, fleet };
 };

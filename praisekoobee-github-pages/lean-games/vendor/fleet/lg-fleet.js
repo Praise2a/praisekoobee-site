@@ -306,8 +306,11 @@ export function create(THREE, opts) {
     };
     D.hideStatic = function () { if (!D.static) return; D.static = false; D.T.group.visible = false; D.T.setRoof(1); D.T.setDoors(0); doorOpen(0); };
     D.busy = () => D.state !== "idle";
-    D.request = function (n) { if (D.busy() || !F.motion) { D.skipped++; return false; } D.hideStatic(); D.n = Math.max(1, Math.min(trips, n || trips)); buildTruckSeq(); S_.start(D.truckSeq); return true; };
-    D.update = function (dt) { if (!F.motion) return; S_.run(D.truckSeq, dt); S_.run(D.forkSeq, dt); if (D.K.beaconOn && D.forkSeq && !D.forkSeq.done) { D.K.beacon.emissiveIntensity = Math.sin(performance.now() / 120) > 0 ? 2.4 : 0.2; } };
+    const YARD_BUSY = { arriving: 1, reversing: 1, leaving: 1 };
+    const blocked = () => F.docks.some((o) => o !== D && YARD_BUSY[o.state]);       // two trucks never manoeuvre in the yard together
+    D.request = function (n) { if (D.busy() || !F.motion || D.pending) { D.skipped++; return false; } if (blocked()) { D.pending = n || trips; return true; } return D.start(n); };
+    D.start = function (n) { D.hideStatic(); D.n = Math.max(1, Math.min(trips, n || trips)); buildTruckSeq(); S_.start(D.truckSeq); return true; };
+    D.update = function (dt) { if (!F.motion) return; if (D.pending && !D.busy() && !blocked()) { const n = D.pending; D.pending = 0; D.start(n); } S_.run(D.truckSeq, dt); S_.run(D.forkSeq, dt); if (D.K.beaconOn && D.forkSeq && !D.forkSeq.done) { D.K.beacon.emissiveIntensity = Math.sin(performance.now() / 120) > 0 ? 2.4 : 0.2; } };
     F.docks.push(D); return D;
   };
 
