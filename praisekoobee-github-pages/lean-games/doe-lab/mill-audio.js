@@ -5,8 +5,8 @@ export function millAudio(context){
  bus.gain.value=0
  bus.connect(limiter).connect(context.destination)
  const buffer=context.createBuffer(1,context.sampleRate*5,context.sampleRate)
- const samples=buffer.getChannelData(0)
- for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+ const samples=buffer.getChannelData(0);let audioSeed=71;const random=()=>{audioSeed=audioSeed*16807%2147483647;return audioSeed/2147483647}
+ for(let i=0;i<samples.length;i++)samples[i]=random()*2-1
  function layer(node){
   const gain=context.createGain()
   gain.gain.value=0
@@ -30,7 +30,7 @@ export function millAudio(context){
    }
    src.buffer=pulse
   }
-  src.start(0,impact?0:Math.random()*4)
+  src.start(0,impact?0:random()*4)
   return {level,speed:src.playbackRate}
  }
  const fan=noise(360,.65),roller=noise(175,1.8),jet=noise(1450,.7),arc=noise(3650,1.5),impact=noise(680,2,true)

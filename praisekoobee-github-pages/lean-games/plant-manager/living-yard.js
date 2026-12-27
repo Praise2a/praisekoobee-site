@@ -8,6 +8,12 @@ export function routePosition(points,progress){
  const p=clamp(progress)*(points.length-1),i=Math.min(points.length-2,Math.floor(p)),f=p-i
  return points[i].map((v,j)=>v+(points[i+1][j]-v)*f)
 }
+// Gate-aware vehicle paths: timed approach, stop, yard loading and departure.
+export function gateRoute(kind,progress){
+ const end=kind==='receiving'?-17:11
+ const frames=[[0,[-45,22.5]],[.12,[-23,22.5]],[.20,[-23,19.2]],[.30,[-23,11]],[.39,[end,11]],[.67,[end,11]],[.78,[-23,11]],[.87,[-23,19.2]],[.93,[-23,25.5]],[1,[-45,25.5]]]
+ const p=clamp(progress);for(let i=1;i<frames.length;i++)if(p<=frames[i][0]){const [a,pa]=frames[i-1],[b,pb]=frames[i],f=(p-a)/(b-a);return pa.map((v,j)=>v+(pb[j]-v)*f)}return frames.at(-1)[1]
+}
 export function weatherFor(day){
  const m=+day.slice(5,7),n=+day.slice(8,10),y=+day.slice(0,4),v=(y*31+m*17+n*13)%11
  if([12,1,2,3].includes(m))return v<4?'Snow':v<7?'Overcast':'Clear'
@@ -46,10 +52,10 @@ export function livingState(g,r,visual,paused){
  const receiving=inWindow('receiving'),dispatch=inWindow('dispatch'),production=inWindow('rolling'),inspection=inWindow('inspection')
  const maintenance=inWindow('maintenance')||inWindow('repair'),safety=inWindow('safety'),handover=inWindow('handover')
  const receiveP=receiving?fraction(t,receiving.start,receiving.end):0,dispatchP=dispatch?fraction(t,dispatch.start,dispatch.end):0
- const inbound=receiving?routePosition([[-25,11],[-14,11],[-17,11],[-17,11],[-27,11]],receiveP):[-29,11]
- const outbound=dispatch?routePosition([[-26,11],[13,11],[11,11],[11,11],[29,11]],dispatchP):[30,11]
- const craneP=receiving?clamp((receiveP-.25)/.5):0
- const crane={x:routePosition([[-24],[-24],[-17],[-17]],craneP)[0],lift:0.5+2.1*Math.sin(Math.PI*craneP),loaded:!!receiving&&receiveP>=.25&&receiveP<.75}
+ const inbound=receiving?gateRoute('receiving',receiveP):[-45,22.5]
+ const outbound=dispatch?gateRoute('dispatch',dispatchP):[-45,22.5]
+ const craneP=receiving?clamp((receiveP-.40)/.27):0
+ const crane={x:routePosition([[-24],[-24],[-17],[-17]],craneP)[0],lift:0.5+2.1*Math.sin(Math.PI*craneP),loaded:!!receiving&&receiveP>=.40&&receiveP<.67}
  const forklifting=!!receiving||!!production||!!dispatch
  const cycle=receiving?receiveP:dispatch?dispatchP:production?fraction(t,production.start,production.end):0
  const forkliftRoute=receiving?[[-20,7.3],[-17,7.3],[-7,7.3],[-20,7.3]]:dispatch?[[10,7.3],[18,7.3],[11,10],[10,7.3]]:[[-4,7.3],[3,7.3],[15,7.3],[-4,7.3]]
@@ -84,6 +90,6 @@ export function departmentStatus(index,g,r){
  const n=v=>Number(v||0).toFixed(1)
  const ready=g.mill.orders.filter(o=>!o.ship&&o.left<=1e-7).length
  const released=g.mill.orders.filter(o=>o.release<=g.mill.day&&!o.ship&&o.left>1e-7).length
- const entries=[['Site overview',`${released} open released orders · ${n(g.mill.stock)} t coils · ${ready} orders ready`,'Inspect the production plan.'],['Receiving & crane',`${n(r.opening)} t opening stock · ${n(r.received+r.expedited)} t planned inbound`,'Adjust normal or express coil deliveries before startup.'],['Forklift / material flow',`${n(r.gross)} t steel planned for consumption · ${n(r.yard)} t projected closing yard`,'Prioritize orders and adjust material flow.'],['Dispatch',`${r.slots} available slots · ${n(r.shipped)} t scheduled to ship · ${r.waiting} orders waiting`,'Adjust dispatch slots in Operations plan.'],['Slitting',`${r.slitLimit} t capacity · ${n(r.gross)} t allocated · ${r.blocked||'No forecast material stop'}`,'Adjust slitting relief before the shift.'],['Maintenance workshop',`${g.mill.kits} kits · ${machines[g.mill.wear.indexOf(Math.max(...g.mill.wear))]} highest wear (${n(Math.max(...g.mill.wear))}%)`,'Use the shift service and kit controls.'],['Quality laboratory',`${(100*r.defect).toFixed(2)}% projected defects · ${n(r.scrap)} t projected scrap`,'Toggle extra checks; detailed laboratory integration is a later release.'],['Utilities',`${n(r.kWh)} kWh · ${n(r.water)} m³ water · ${money(r.energy+r.waterCost)}`,'Adjust power, compressed air and cooling modes in Operations plan.'],['Security gate',`${r.received+r.expedited>0?'Inbound delivery scheduled':'No inbound delivery'} · ${r.shipped>0?'Outbound load scheduled':'No outbound load'} `,'Vehicle and personnel register will be expanded in a later release.'],['Management office',`${money(r.net)} projected net cash · ${n(r.good)} t projected prime output`,'Review the shared plant plan and handover actions.'],['Yard crew / walkway',`${r.safety?'A modeled safety exercise is scheduled':'Normal yard staffing'} · ${g.mill.kits} maintenance kits`,'Observe staff, vehicle separation and their current simulated roles.']]
+ const entries=[['Site overview',`${released} open released orders · ${n(g.mill.stock)} t coils · ${ready} orders ready`,'Inspect the production plan.'],['Receiving & crane',`${n(r.opening)} t opening stock · ${n(r.received+r.expedited)} t planned inbound`,'Adjust normal or express coil deliveries before startup.'],['Forklift / material flow',`${n(r.gross)} t steel planned for consumption · ${n(r.yard)} t projected closing yard`,'Prioritize orders and adjust material flow.'],['Dispatch',`${r.slots} available slots · ${n(r.shipped)} t scheduled to ship · ${r.waiting} orders waiting`,'Adjust dispatch slots in Operations plan.'],['Slitting',`${r.slitLimit} t capacity · ${n(r.gross)} t allocated · ${r.blocked||'No forecast material stop'}`,'Adjust slitting relief before the shift.'],['Maintenance workshop',`${g.mill.kits} kits · ${machines[g.mill.wear.indexOf(Math.max(...g.mill.wear))]} highest wear (${n(Math.max(...g.mill.wear))}%)`,'Use the shift service and kit controls.'],['Quality laboratory',`${(100*r.defect).toFixed(2)}% projected defects · ${n(r.scrap)} t projected scrap`,'Toggle extra checks; detailed laboratory integration is a later release.'],['Utilities',`${n(r.kWh)} kWh · ${n(r.water)} m³ water · ${money(r.energy+r.waterCost)}`,'Adjust power, compressed air and cooling modes in Operations plan.'],['Security gate',`${r.received+r.expedited>0?'Inbound delivery scheduled':'No inbound delivery'} · ${r.shipped>0?'Outbound load scheduled':'No outbound load'} `,'Watch scheduled arrivals at the gate and illustrative visitor traffic. Vehicle and personnel registration remains a future addition.'],['Management office',`${money(r.net)} projected net cash · ${n(r.good)} t projected prime output`,'Review the shared plant plan and handover actions.'],['Yard crew / walkway',`${r.safety?'A modeled safety exercise is scheduled':'Normal yard staffing'} · ${g.mill.kits} maintenance kits`,'Observe staff, vehicle separation and their current simulated roles.']]
  const [name,summary,help]=entries[index]||entries[0];return {name,summary,help}
 }

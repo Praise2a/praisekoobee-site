@@ -157,7 +157,7 @@ export function campus(canvas,inspect){
   box(-19.2,16.1,3.4,.12,.12,'#f1eade','#d9d6c9','#aeb4aa',.85)
   for(let i=0;i<4;i++)box(-19+i*.74,16.1,.28,.13,.12,'#c7754b','#c7754b','#b46a41',.86)
   // Front verge, marked visitor parking and planted security perimeter.
-  for(let i=-14;i<16;i+=2.6){deck(i,14.5,2.1,2.15,.035,'#75878a','#dbe2d4');deck(i+.2,14.6,1.7,.08,.04,'#e8e9de')}
+  for(let i=-14,j=0;i<16;i+=2.6,j++){deck(i,14.5,2.1,2.15,.035,'#75878a','#dbe2d4');deck(i+.2,14.6,1.7,.08,.04,'#e8e9de');if(j%3!==1){const colors=['#aebfc0','#37627b','#976251','#d0d7d3','#4f615c'],color=colors[j%colors.length];box(i+.4,14.7,1.42,1.7,.4,color,color,'#4c6067',.18);box(i+.55,15.15,1.12,.8,.42,'#9cbdc3','#36535e','#283d48',.57);for(const z of [15.02,16.02]){const a=P(i+1.78,z,.24);ellipse(...a,2.6,3.2,'#203139');ellipse(...a,1.1,1.6,'#a9b7b9')}}}
   for(const x of [-15.5,-6.8,7.2,15.8]){box(x,17.0,.13,.13,.63,'#8b7354','#695b44','#5f5040');const a=P(x,17,1.12);ellipse(...a,7,8,'#526f57');ellipse(a[0]-2,a[1]-3,5,5,'#759577')}
   for(const x of [-23,-7,8,21]){const a=P(x,8.88,.04);c.save();c.translate(...a);c.rotate(.225);c.fillStyle='#dce5d8';c.font='700 8px system-ui';c.fillText('→',0,0);c.restore()}
   // Muster zone, guardrails and staff walking on a marked route.
