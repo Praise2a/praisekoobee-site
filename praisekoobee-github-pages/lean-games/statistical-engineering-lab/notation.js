@@ -122,3 +122,15 @@ for(const s of [false,true])formulas.push([tex`For rational subgroup $i$ of size
  ['Unequal-size estimate',s?tex`\hat\sigma=\frac{\sum_i w_i S_i/c_4(n_i)}{\sum_i w_i},\quad w_i=c_4(n_i)^2/c_5(n_i)^2`:tex`\hat\sigma=\frac{\sum_i w_i R_i/d_2(n_i)}{\sum_i w_i},\quad w_i=d_2(n_i)^2/d_3(n_i)^2`],
  ['Mean chart',tex`\bar Y_i=\frac{\sum_jY_{ij}}{n_i},\quad CL=\bar Y,\quad LCL,UCL=\bar Y\mp3\hat\sigma/\sqrt{n_i}`],
  ['Variation chart',s?tex`CL=c_4\hat\sigma,\quad LCL=\max(0,(c_4-3c_5)\hat\sigma),\quad UCL=(c_4+3c_5)\hat\sigma`:tex`CL=d_2\hat\sigma,\quad LCL=\max(0,(d_2-3d_3)\hat\sigma),\quad UCL=(d_2+3d_3)\hat\sigma`]])
+
+const attrCommon=tex`Let $d_i$ denote the observed count and $n_i$ the number of inspected units or comparable inspection exposure in chronological subgroup $i$; $m$ is the number of subgroups. Historical parameters may replace estimates. Limits are truncated at the natural bounds.`
+formulas.push([attrCommon+tex` For defective units, each inspection has a binary outcome $Y$. Assume independent Bernoulli trials with a common probability during stable operation.`,
+ ['Plotted fraction',tex`p_i=d_i/n_i`],['Weighted baseline',tex`\bar p=\frac{\sum_i d_i}{\sum_i n_i}`],
+ ['Sampling variation',tex`\sigma_{p_i}=\sqrt{\bar p(1-\bar p)/n_i}`],['Center and control limits',tex`CL_i=\bar p,\quad LCL_i=\max(0,\bar p-3\sigma_{p_i}),\quad UCL_i=\min(1,\bar p+3\sigma_{p_i})`]])
+formulas.push([attrCommon+tex` The response $d_i$ is a binomial count of nonconforming units, not the count of flaws; one tube can be classified defective only once.`,
+ ['Weighted baseline',tex`\bar p=\frac{\sum_i d_i}{\sum_i n_i}`],['Plotted count and center',tex`NP_i=d_i,\quad CL_i=n_i\bar p`],['Sampling variation',tex`\sigma_i=\sqrt{n_i\bar p(1-\bar p)}`],['Control limits',tex`LCL_i=\max(0,n_i\bar p-3\sigma_i),\quad UCL_i=\min(n_i,n_i\bar p+3\sigma_i)`]])
+formulas.push([attrCommon+tex` The count of distinct defects follows a Poisson model with constant comparable exposure in each subgroup. Multiple defects can occur on a single unit.`,
+ ['Plotted count',tex`c_i=d_i`],['Mean count',tex`\bar c=\frac{\sum_i d_i}{m}`],['Sampling variation',tex`\sigma_c=\sqrt{\bar c}`],['Center and control limits',tex`CL=\bar c,\quad LCL=\max(0,\bar c-3\sqrt{\bar c}),\quad UCL=\bar c+3\sqrt{\bar c}`]])
+formulas.push([attrCommon+tex` The response count of flaws is modeled by a Poisson distribution with mean $n_i\lambda$, where $\lambda$ is the stable rate per unit of exposure.`,
+ ['Plotted rate',tex`u_i=d_i/n_i`],['Exposure-weighted rate',tex`\bar u=\frac{\sum_i d_i}{\sum_i n_i}`],['Sampling variation',tex`\sigma_{u_i}=\sqrt{\bar u/n_i}`],
+ ['Center and control limits',tex`CL_i=\bar u,\quad LCL_i=\max(0,\bar u-3\sigma_{u_i}),\quad UCL_i=\bar u+3\sigma_{u_i}`]])

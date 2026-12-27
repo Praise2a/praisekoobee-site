@@ -19,20 +19,28 @@ export function spcExample(k){
  }
  return [[k===27?'Tube sequence':'Subgroup','Wall thickness (mm)'],...rows]
 }
-function flags(points,extra){
+// Minitab standard special-cause rule definitions. Each signal is recorded at the window end.
+export const ruleDefaults=[3,9,6,14,2,4,15,8]
+export function controlRules(points,selected=[1],nRules=8){
+ const tests=new Set(selected.filter(t=>t>=1&&t<=nRules))
  for(let i=0;i<points.length;i++){
   const p=points[i];p.tests=[]
-  if(p.v>p.ucl||p.v<p.lcl)p.tests.push(1)
-  if(!extra)continue
   const win=n=>i+1>=n?points.slice(i+1-n,i+1):[]
-  let w=win(9);if(w.length&&(w.every(q=>q.v>q.cl)||w.every(q=>q.v<q.cl)))p.tests.push(2)
-  w=win(6);if(w.length&&(w.every((q,j)=>!j||q.v>w[j-1].v)||w.every((q,j)=>!j||q.v<w[j-1].v)))p.tests.push(3)
-  w=win(14);if(w.length&&w.every((q,j)=>!j||(q.v!==w[j-1].v&&(j===1||(q.v-w[j-1].v)*(w[j-1].v-w[j-2].v)<0))))p.tests.push(4)
+  const z=q=>q.se>0?(q.v-q.cl)/q.se:0
+  if(tests.has(1)&&(p.v>p.ucl+1e-12||p.v<p.lcl-1e-12))p.tests.push(1)
+  let w=win(9);if(tests.has(2)&&w.length&&(w.every(q=>q.v>q.cl)||w.every(q=>q.v<q.cl)))p.tests.push(2)
+  w=win(6);if(tests.has(3)&&w.length&&(w.every((q,j)=>!j||q.v>w[j-1].v)||w.every((q,j)=>!j||q.v<w[j-1].v)))p.tests.push(3)
+  w=win(14);if(tests.has(4)&&w.length&&w.every((q,j)=>!j||(q.v!==w[j-1].v&&(j===1||(q.v-w[j-1].v)*(w[j-1].v-w[j-2].v)<0))))p.tests.push(4)
+  w=win(3);if(tests.has(5)&&w.length&&(w.filter(q=>z(q)>2).length>=2||w.filter(q=>z(q)<-2).length>=2))p.tests.push(5)
+  w=win(5);if(tests.has(6)&&w.length&&(w.filter(q=>z(q)>1).length>=4||w.filter(q=>z(q)<-1).length>=4))p.tests.push(6)
+  w=win(15);if(tests.has(7)&&w.length&&w.every(q=>Math.abs(z(q))<1))p.tests.push(7)
+  w=win(8);if(tests.has(8)&&w.length&&w.every(q=>Math.abs(z(q))>1))p.tests.push(8)
  }
 }
 export function spc(k,rows,y,x,opt={}){
  if(!rows.length)throw Error('Enter chronological measurements.')
  const data=rows.map((r,i)=>number(r[y],i)),individual=k===27
+ const precision=Math.min(9,Math.max(...rows.map(r=>{const [digits,e]=String(r[y]).toLowerCase().split("e");return Math.max(0,(digits.split(".")[1]?.length||0)-Number(e||0))})))
  const max=k===28?25:100
  let groups=[]
  if(individual){
@@ -62,39 +70,84 @@ export function spc(k,rows,y,x,opt={}){
  const historicMean=String(opt.hMean??'').trim()!=='',historicSigma=String(opt.hSigma??'').trim()!==''
  const mu=historicMean?Number(opt.hMean):mean(data),sigma=historicSigma?Number(opt.hSigma):est
  if(!Number.isFinite(mu)||!Number.isFinite(sigma)||sigma<=0)throw Error('Enter a finite historical mean and a positive standard deviation, or supply observations with nonzero within-process variation.')
- const upper=groups.map(g=>({id:g.id,n:g.a.length,v:mean(g.a),cl:mu,lcl:mu-3*sigma/Math.sqrt(g.a.length),ucl:mu+3*sigma/Math.sqrt(g.a.length)}))
- const lower=spread.map(g=>{const [a,b]=constants(g.n);return {...g,cl:a*sigma,lcl:Math.max(0,(a-3*b)*sigma),ucl:(a+3*b)*sigma}})
- flags(upper,opt.extra);flags(lower,false)
+ const upper=groups.map(g=>({id:g.id,n:g.a.length,v:mean(g.a),se:sigma/Math.sqrt(g.a.length),cl:mu,lcl:mu-3*sigma/Math.sqrt(g.a.length),ucl:mu+3*sigma/Math.sqrt(g.a.length)}))
+ const lower=spread.map(g=>{const [a,b]=constants(g.n);return {...g,se:b*sigma,cl:a*sigma,lcl:Math.max(0,(a-3*b)*sigma),ucl:(a+3*b)*sigma}})
+ const selected=opt.tests??(opt.extra?[1,2,3,4]:[1]);controlRules(upper,selected,8);controlRules(lower,selected,4)
  const numSignals=p=>p.filter(q=>q.tests.length).length
  const m=numSignals(upper),v=numSignals(lower)
- return {k,mu,sigma,est,upper,lower,groups,all:{n:data.length},historicMean,historicSigma,extra:!!opt.extra,variable:!individual&&new Set(groups.map(g=>g.a.length)).size>1,note:v?'Variation chart: '+v+' signal point(s). Investigate special causes in within-process variability before interpreting the location chart ('+m+' signal point(s)).':m?'Variation chart: no enabled-test signal. Location chart: '+m+' signal point(s). Investigate changes in process location; the chart does not establish the cause.':'No signal under the enabled tests. This does not prove stability or capability; collect additional chronological evidence and confirm the measurement system.'}
+ return {k,mu,sigma,est,upper,lower,groups,precision,all:{n:data.length},historicMean,historicSigma,extra:selected.length>1,selected,variable:!individual&&new Set(groups.map(g=>g.a.length)).size>1,note:v?'Variation chart: '+v+' signal point(s). Investigate special causes in within-process variability before interpreting the location chart ('+m+' signal point(s)).':m?'Variation chart: no enabled-test signal. Location chart: '+m+' signal point(s). Investigate changes in process location; the chart does not establish the cause.':'No signal under the enabled tests. This does not prove stability or capability; collect additional chronological evidence and confirm the measurement system.'}
 }
 const chartNames=k=>k===27?['Individuals Chart','Moving Range Chart']:k===28?['X̄ Chart','R Chart']:['X̄ Chart','S Chart']
-const table=(h,r)=>'<div class="spc-table"><table><thead><tr>'+h.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+export const controlTable=(h,r)=>'<div class="spc-table"><table><thead><tr>'+h.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 export function spcReport(m){
  const names=chartNames(m.k),bounds=p=>['LCL','CL','UCL'].map((s,i)=>{let v=p.map(x=>x[s.toLowerCase()]);return fmt(Math.min(...v))+(Math.min(...v)!==Math.max(...v)?' – '+fmt(Math.max(...v)):'')})
  const sig=[m.upper,m.lower].flatMap((p,i)=>p.filter(q=>q.tests.length).map(q=>[names[i],q.id,fmt(q.v),q.tests.join(', ')]))
  const first=m.upper[0],v=m.lower[0]
- return '<h3>Process parameters</h3>'+table(['Estimate','Value','Source'],[['Process mean μ',fmt(m.mu),m.historicMean?'Historical':'All observations'],['Within-process σ',fmt(m.sigma),m.historicSigma?'Historical':m.k===27?'Average moving range / d₂':m.k===28?'Range estimate':'Standard deviation estimate'],['Measurements',m.all.n,'Chronological'],['Chart points',m.upper.length,'Location']])+
- '<h3>Control limits'+(m.variable?' (vary by subgroup size)':'')+'</h3>'+table(['Chart','LCL','Center line','UCL'],[[names[1],...bounds(m.lower)],[names[0],...bounds(m.upper)]])+
- '<h3>Special-cause tests</h3><p>Test 1: point beyond 3σ limits on both charts.'+(m.extra?' Location chart also uses test 2 (9 on one side), test 3 (6 increasing/decreasing) and test 4 (14 alternating).':'')+' Signals are investigative clues, not proof of a root cause.</p>'+
- (sig.length?table(['Chart','Point / subgroup','Observed statistic','Test'],sig):'<p>No points failed the enabled tests.</p>')+
- '<details><summary>Worked calculation and chart data</summary><p>First location point: '+fmt(first.v)+'; lower limit = '+fmt(m.mu)+' − 3 × '+fmt(m.sigma)+' / √'+first.n+' = '+fmt(first.lcl)+'. First variation point: '+fmt(v.v)+', center = '+fmt(v.cl)+'.</p>'+table(['Point','n','Statistic','LCL','CL','UCL','Tests'],m.upper.map(q=>[q.id,q.n,fmt(q.v),fmt(q.lcl),fmt(q.cl),fmt(q.ucl),q.tests.join(', ')||'—']))+table(['Point','n','Variation','LCL','CL','UCL','Tests'],m.lower.map(q=>[q.id,q.n,fmt(q.v),fmt(q.lcl),fmt(q.cl),fmt(q.ucl),q.tests.join(', ')||'—']))+'</details><p><small>Control limits are not engineering specification limits. Estimates use the indicated within-subgroup method and published rounded constants; no automatic exclusion of signals.</small></p>'
+ return '<h3>Process parameters</h3>'+controlTable(['Estimate','Value','Source'],[['Process mean μ',fmt(m.mu),m.historicMean?'Historical':'All observations'],['Within-process σ',fmt(m.sigma),m.historicSigma?'Historical':m.k===27?'Average moving range / d₂':m.k===28?'Range estimate':'Standard deviation estimate'],['Measurements',m.all.n,'Chronological'],['Chart points',m.upper.length,'Location']])+
+ '<h3>Control limits'+(m.variable?' (vary by subgroup size)':'')+'</h3>'+controlTable(['Chart','LCL','Center line','UCL'],[[names[1],...bounds(m.lower)],[names[0],...bounds(m.upper)]])+
+ '<h3>Special-cause tests</h3><p>Enabled tests: '+(m.selected.join(', ')||'none')+'. Tests 1–8 apply to the location chart; Tests 1–4 apply to variation.'+' Signals are investigative clues, not proof of a root cause.</p>'+
+ (sig.length?controlTable(['Chart','Point / subgroup','Observed statistic','Test'],sig):'<p>No points failed the enabled tests.</p>')+
+ '<details><summary>Worked calculation and chart data</summary><p>First location point: '+fmt(first.v)+'; lower limit = '+fmt(m.mu)+' − 3 × '+fmt(m.sigma)+' / √'+first.n+' = '+fmt(first.lcl)+'. First variation point: '+fmt(v.v)+', center = '+fmt(v.cl)+'.</p>'+controlTable(['Point','n','Statistic','LCL','CL','UCL','Tests'],m.upper.map(q=>[q.id,q.n,fmt(q.v),fmt(q.lcl),fmt(q.cl),fmt(q.ucl),q.tests.join(', ')||'—']))+controlTable(['Point','n','Variation','LCL','CL','UCL','Tests'],m.lower.map(q=>[q.id,q.n,fmt(q.v),fmt(q.lcl),fmt(q.cl),fmt(q.ucl),q.tests.join(', ')||'—']))+'</details><p><small>Control limits are not engineering specification limits. Estimates use the indicated within-subgroup method and published rounded constants; no automatic exclusion of signals.</small></p>'
 }
-export function spcPlot(m,title,color){
- const names=chartNames(m.k)
- return [m.upper,m.lower].map((points,ci)=>{
-  const W=940,H=300,L=76,R=145,T=56,B=48,right=W-R,bottom=H-B
-  const vals=points.flatMap(p=>[p.v,p.lcl,p.ucl]),min=Math.min(...vals),max=Math.max(...vals),pad=(max-min||1)*.10,lo=ci?Math.max(0,min-pad):min-pad,hi=max+pad
-  const xp=i=>L+(right-L)*(points.length===1?.5:i/(points.length-1)),yp=v=>T+(hi-v)/(hi-lo)*(bottom-T)
-  const line=key=>points.map((p,i)=>xp(i).toFixed(2)+','+yp(p[key]).toFixed(2)).join(' ')
-  const text=(x,y,s,extra='')=>'<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(s)+'</text>'
-  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(names[ci])+'" style="background:white;font:13px system-ui,sans-serif;color:#1e293b"><rect width="100%" height="100%" fill="#fff"/>'+text(W/2,25,(title?title+' · ':'')+names[ci],'text-anchor="middle" font-size="19" font-weight="600" fill="#172b42"')+text(W/2,43,ci?'Within-process variation':'Process location','text-anchor="middle" fill="#64748b" font-size="12"')
-  for(let j=0;j<=4;j++){const val=lo+(hi-lo)*j/4,y=yp(val);svg+='<line x1="'+L+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="#e2e8f0"/>'+text(L-8,y+4,fmt(val),'text-anchor="end" fill="#64748b" font-size="11"')}
-  for(const key of ['ucl','cl','lcl']){svg+='<polyline points="'+line(key)+'" fill="none" stroke="'+(key==='cl'?'#17825b':'#287a68')+'" stroke-width="1.5" stroke-dasharray="'+(key==='cl'?'0':'5 4')+'"/>'+text(right+8,yp(points.at(-1)[key])+4,key.toUpperCase()+'='+fmt(points.at(-1)[key]),'fill="#17664b" font-size="12"')}
-  svg+='<polyline points="'+line('v')+'" fill="none" stroke="'+esc(color||'#0054a6')+'" stroke-width="1.6"/>'
-  const stride=Math.max(1,Math.ceil(points.length/12))
-  points.forEach((p,i)=>{const x=xp(i),y=yp(p.v),flag=p.tests.length>0;svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(flag?4.5:3)+'" fill="'+(flag?'#bc3434':esc(color||'#0054a6'))+'"><title>'+esc('Point '+p.id+': '+fmt(p.v)+(flag?' · Tests '+p.tests.join(', '):''))+'</title></circle>';if(flag)svg+=text(x,y-8,p.tests.join(','),'text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold"');if(i%stride===0||i===points.length-1)svg+=text(x,bottom+16,p.id,'text-anchor="middle" fill="#64748b" font-size="11"')})
-  return svg+text(W/2,H-10,m.k===27?'Observation (collection order)':'Subgroup (collection order)','text-anchor="middle" fill="#334155"')+'</svg>'
+// Original SVG rendering, using the statistical conventions of the documented Minitab examples.
+const chartText=(x,y,s,extra='')=>'<text x="'+x+'" y="'+y+'" '+extra+'>'+esc(s)+'</text>'
+const chartSVG=(title,w,h,body)=>'<svg class="control-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'" style="background:#fff;font:14px Arial,sans-serif;color:#202020"><rect class="chart-bg" width="100%" height="100%" fill="#fff"/>'+chartText(w/2,24,title,'text-anchor="middle" font-size="20" font-weight="normal" fill="#202020"')+body+'</svg>'
+function controlPanel(points,{w=880,h=256,offset=36,axis='Sample',ylabel='Value',center='CL',nonnegative=false,maximum=Infinity,total=points.length,firstIndex=0,color='#0054a6',precision=null,trimCenter=false}={}){
+ const left=83,right=w-120,top=10,bottom=h-39
+ const vals=points.flatMap(p=>[p.v,p.lcl,p.ucl]),min=Math.min(...vals),max=Math.max(...vals)
+ const pad=(max-min||Math.max(1,Math.abs(max)))*.065
+ const lo=nonnegative?Math.max(0,min-pad):min-pad,hi=Math.min(maximum,max+pad)
+ const interval=(right-left)/Math.max(total,1),xp=i=>left+interval*(i+.5),yp=v=>top+(hi-v)/(hi-lo)*(bottom-top)
+ const span=hi-lo,rough=span/4,exp=10**Math.floor(Math.log10(rough)),step=[1,2,2.5,5,10].map(v=>v*exp).find(v=>v>=rough*.82)||10*exp
+ const tickFmt=v=>Number(v.toPrecision(6)).toString()
+ let svg='<g class="control-panel" transform="translate(0 '+offset+')"><rect class="plot-frame" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="none" stroke="#8a8a8a" stroke-width="1"/>'
+ for(let t=Math.ceil((lo-1e-12)/step)*step;t<=hi+step*1e-8;t+=step){
+  const y=yp(t);svg+='<line x1="'+(left-5)+'" x2="'+left+'" y1="'+y+'" y2="'+y+'" stroke="#666"/>'+chartText(left-9,y+4,tickFmt(t),'text-anchor="end" font-size="12" fill="#333"')
+ }
+ const keys=['ucl','cl','lcl'],rightLabels=[]
+ for(const key of keys){
+  const y=yp(points.at(-1)[key]);let d='M '+(left+interval*firstIndex)+' '+yp(points[0][key])
+  points.forEach((p,i)=>{const edge=left+interval*(firstIndex+i+1);d+=' H '+edge;if(i+1<points.length)d+=' V '+yp(points[i+1][key])})
+  // The line spans the complete shared time axis, while MR has no first observation.
+  if(firstIndex&&points.every(p=>p[key]===points[0][key]))d='M '+left+' '+yp(points[0][key])+' H '+right
+  svg+='<path d="'+d+'" fill="none" stroke="'+(key==='cl'?'#14802e':'#c8232b')+'" stroke-width="1.25"/>'
+  const value=points.at(-1)[key],display=precision===null?fmt(value):value===0?'0':trimCenter&&key==='cl'?String(Number(value.toFixed(precision))):value.toFixed(precision)
+  rightLabels.push({y,text:(key==='cl'?center:key.toUpperCase())+'='+display,color:key==='cl'?'#176529':'#333'})
+ }
+ // Keep coincident or close labels readable without altering the plotted limits.
+ rightLabels.sort((a,b)=>a.y-b.y)
+ rightLabels.forEach((v,i)=>{const y=Math.max(v.y,i?rightLabels[i-1].labelY+14:top);v.labelY=y;svg+=chartText(right+7,y+4,v.text,'font-size="12" fill="'+v.color+'"')})
+ const coords=points.map((p,i)=>xp(i+firstIndex)+','+yp(p.v)).join(' ')
+ svg+='<polyline points="'+coords+'" fill="none" stroke="'+esc(color)+'" stroke-width="1.25"/>'
+ points.forEach((p,i)=>{
+  const x=xp(i+firstIndex),y=yp(p.v),flag=p.tests.length>0,tip='<title>'+esc('Sample '+(i+firstIndex+1)+' · ID '+p.id+' · Value '+fmt(p.v)+' · LCL '+fmt(p.lcl)+' · CL '+fmt(p.cl)+' · UCL '+fmt(p.ucl)+(flag?' · Tests '+p.tests.join(', '):''))+'</title>'
+  if(flag){svg+='<rect class="signal-marker" x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#c8232b">'+tip+'</rect>'+chartText(x,y-9,p.tests[0],'text-anchor="middle" fill="#b91c1c" font-size="11"')}
+  else svg+='<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="'+esc(color)+'">'+tip+'</circle>'
+ })
+ const stride=Math.max(1,Math.ceil(total/14))
+ for(let i=0;i<total;i++)if(i%stride===0||i===total-1){const x=xp(i);svg+='<line x1="'+x+'" x2="'+x+'" y1="'+bottom+'" y2="'+(bottom+4)+'" stroke="#8a8a8a"/>'+chartText(x,bottom+17,i+1,'text-anchor="middle" fill="#333" font-size="11"')}
+ svg+=chartText((left+right)/2,h-5,axis,'text-anchor="middle" font-size="13" fill="#222"')
+ svg+=chartText(19,(top+bottom)/2,ylabel,'text-anchor="middle" transform="rotate(-90 19 '+((top+bottom)/2)+')" font-size="13" fill="#222"')
+ return svg+'</g>'
+}
+export function spcPlot(m,title,color,variable='Wall thickness (mm)',panel='both'){
+ const names=m.k===27?['I-MR','Individual Value','Moving Range','X̄','MR̄','Observation']:m.k===28?['Xbar-R','Sample Mean','Sample Range','X̄','R̄','Sample']:['Xbar-S','Sample Mean','Sample StDev','X̄','S̄','Sample']
+ const headline=title||names[0]+' Chart of '+variable,w=880,h=256,common={w,h,axis:names[5],color,total:m.upper.length}
+ const upper=offset=>controlPanel(m.upper,{...common,offset,ylabel:names[1],center:names[3],precision:Math.min(10,m.precision+(m.k===28?2:1))})
+ const lower=offset=>controlPanel(m.lower,{...common,offset,ylabel:names[2],center:names[4],nonnegative:true,firstIndex:m.k===27?1:0,precision:Math.min(10,m.precision+(m.k===29?1:2)),trimCenter:m.k===28})
+ if(panel==='upper')return chartSVG(headline+' — '+names[1],w,h+42,upper(35))
+ if(panel==='lower')return chartSVG(headline+' — '+names[2],w,h+42,lower(35))
+ return chartSVG(headline,w,h*2+50+(m.variable?19:0),upper(35)+lower(35+h+7)+(m.variable?chartText(14,h*2+59,'Tests are performed with unequal subgroup sizes.','font-size="12" font-style="italic" fill="#555"'):'') )
+}
+export function controlPlot(points,name,subtitle,title,color,nonnegative=false,xLabel='Sample',maximum=Infinity,center='CL',precision=4,variable=false){
+ const w=880,h=385,headline=title||name
+ return chartSVG(headline,w,h+(variable?16:0),controlPanel(points,{w,h:h-53,offset:36,axis:xLabel,ylabel:subtitle,center,nonnegative,maximum,color,precision})+(variable?chartText(14,h+3,'Tests are performed with unequal sample sizes.','font-size="12" font-style="italic" fill="#555"'):''))
+}
+
+export function controlTestOutput(series){
+ const labels={1:'One point beyond the three-sigma control limits.',2:'Nine consecutive points on the same side of the center line.',3:'Six consecutive points increasing or decreasing.',4:'Fourteen consecutive points alternating up and down.',5:'Two of three points beyond two standard deviations on the same side.',6:'Four of five points beyond one standard deviation on the same side.',7:'Fifteen consecutive points within one standard deviation of the center.',8:'Eight consecutive points more than one standard deviation from the center, either side.'}
+ return series.map(({name,points})=>{
+  const tests=[1,2,3,4].map(n=>({n,ids:points.filter(p=>p.tests.includes(n)).map(p=>p.id)})).filter(r=>r.ids.length)
+  return '<section class="chart-test-output"><h3>Test Results for '+esc(name)+'</h3>'+(tests.length?tests.map(t=>'<p><strong>TEST '+t.n+'.</strong> '+labels[t.n]+'<br>Test failed at points: '+esc(t.ids.join(', '))+'</p>').join(''):'<p>No failures for the enabled tests.</p>')+'</section>'
  }).join('')
 }

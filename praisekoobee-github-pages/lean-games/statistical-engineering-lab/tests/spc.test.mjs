@@ -37,7 +37,17 @@ test('rules, invalid chronological observations, and example charts',()=>{
  for(let k=27;k<=29;k++){
   const m=spc(k,spcExample(k).slice(1),1,0,{group:'id'})
   assert.equal(m.upper.length,25);assert.ok(m.upper.find(x=>x.id==='19').tests.includes(1))
-  assert.equal(spcPlot(m,'Title','#0054a6').match(/<svg /g).length,2)
+  assert.equal(spcPlot(m,'Title','#0054a6').match(/class="control-panel"/g).length,2)
   assert.match(spcReport(m),/Control limits/)
  }
+})
+test('Supplementary standard rules 5–8 apply to location charts only',()=>{
+ const hist={hMean:0,hSigma:1,tests:[1,2,3,4,5,6,7,8]}
+ let m=spc(27,[[2.5],[.1],[2.3],[1.2],[1.4]],0,0,hist)
+ assert.ok(m.upper[2].tests.includes(5));assert.ok(m.upper[4].tests.includes(6))
+ assert.ok(m.lower.every(q=>q.tests.every(t=>t<=4)))
+ m=spc(27,Array.from({length:15},(_,i)=>[i%2?.2:-.2]),0,0,hist)
+ assert.ok(m.upper[14].tests.includes(7))
+ m=spc(27,Array.from({length:8},(_,i)=>[i%2?1.5:-1.5]),0,0,hist)
+ assert.ok(m.upper[7].tests.includes(8))
 })
