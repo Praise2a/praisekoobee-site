@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=39?'Use the <a href="Pipe-'+['GRR','Bias','Linearity','Stability','Nested','Agreement'][k-39]+'.csv" download>gage study worksheet</a>.':k>=35&&k<=37?'Use the <a href="Pipe-Coating.csv" download>coating worksheet</a>.':k>=30&&k<=33?'Use the <a href="Pipe-Inspection.csv" download>inspection worksheet</a>.':k>=27?'Use the <a href="Pipe-Control.csv" download>time-ordered pipe worksheet</a>.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=45?'Use the <a href="Pipe-Inspection.csv" download>inspection worksheet</a>.':k>=39?'Use the <a href="Pipe-'+['GRR','Bias','Linearity','Stability','Nested','Agreement'][k-39]+'.csv" download>gage study worksheet</a>.':k>=35&&k<=37?'Use the <a href="Pipe-Coating.csv" download>coating worksheet</a>.':k>=30&&k<=33?'Use the <a href="Pipe-Inspection.csv" download>inspection worksheet</a>.':k>=27?'Use the <a href="Pipe-Control.csv" download>time-ordered pipe worksheet</a>.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -527,3 +527,13 @@ docs.push(['Stat → Quality Tools → Gage Study → Gage R&R Study (Nested)',
  ['Under Data are arranged as choose Attribute column and enter Rating.','Use Coupon in Samples, Appraiser in Appraisers and Standard in Known standard/attribute.','Leave ordered categories unchecked for this nominal Pass/Reject exercise.'],
  'Use 95% confidence. The published example uses ordered categories. This lab covers overall nominal agreement and Fleiss’ kappa, without ordinal coefficients or per-category tests.',
  'Compare the four agreement tables. Inspect the confidence intervals in the two-panel plot.','Keep the reference decision and the repeated blind ratings together.'])
+
+for(const type of ['Binomial','Poisson']){
+ const bin=type==='Binomial',root=qualityRoot+'capability-analysis/how-to/capability-analysis/'+type.toLowerCase()+'-capability-analysis/'
+ sources.push([['Example',root+'before-you-start/example/'],['Statistics',root+'methods-and-formulas/capability-statistics/'],['Intervals',root+'methods-and-formulas/confidence-intervals-and-bounds/']])
+ docs.push(['Stat → Quality Tools → Capability Analysis → '+type,
+ [bin?'In Defectives enter Rejected.':'In Defects enter Weld_defects.','Under Sample size select Use sizes in column and enter '+(bin?'Inspected.':'Weld_metres.')],
+ 'Keep the 95% confidence level and zero target. Use unequal sample sizes for this exercise.',
+ 'Check the '+(bin?'P':'U')+' chart first. Read the cumulative estimate, rate by size and histogram. The lab uses a common rate plot for both fixed and unequal samples.',
+ 'Retain inspection order and the corresponding sample sizes.'])
+}

@@ -316,3 +316,9 @@ studies.push({
  read:'Within-appraiser agreement requires identical ratings across trials. Against the standard, every trial must be correct. A unanimous wrong decision counts as between-appraiser agreement only.',
  act:'Open the disagreement table. Prioritize false acceptances and review borderline indications against the approved acceptance criteria. Repeat the blind exercise on new coupons.'
 })
+
+studies.push({
+ title:'How often does a finished tube fail release?',problem:'Shipping needs a reject forecast. Lots vary in size and a single tube can fail several tests.',impact:'Counting every failed test inflates replacement orders.',aim:'Estimate the long-run fraction of tubes rejected and its uncertainty.',why:'Each inspected tube has one pass or fail outcome. Assume independent outcomes with a common probability.',sample:'Pair Rejected with Inspected for each lot in time order.',read:'Compare the P chart limits across lot sizes. A small lot has wider limits. Look for a persistent relationship between size and rejection rate.',act:'Investigate signals by product and shift before forecasting. Multiply the stable pooled fraction by the next order quantity.'
+},{
+ title:'How many weld repairs should the mill expect?',problem:'The inspection team needs to plan repairs for a kilometre of weld. Runs differ in length.',impact:'A raw count can make longer runs look worse even with identical weld quality.',aim:'Estimate indications per metre with a confidence interval.',why:'Count separate defects along a continuous length. Assume independent events with a constant rate per metre.',sample:'Pair Weld_defects with Weld_metres in inspection order. Count every distinct indication.',read:'A rising cumulative rate can reflect a change in welding conditions. Check the U chart and compare short and long runs.',act:'Investigate unusual lots and clusters. For a stable process multiply defects per metre by 1,000 to forecast indications per kilometre.'
+})
