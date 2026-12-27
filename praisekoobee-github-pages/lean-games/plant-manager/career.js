@@ -1,6 +1,22 @@
 import {initial,stats} from './engine.js'
 export const names=['North Mill','South Mill']
 export const roles=['Production Engineer','Shift Supervisor','Maintenance Manager','Production Manager','Operations Manager','Plant Manager','General Manager','Director of Operations']
+// Fictional management organization for simulator awards, not real signatures.
+const managementSigners=[
+ ['Production Manager','Alex Morgan'],['Production Manager','Alex Morgan'],
+ ['Operations Manager','Jordan Bennett'],['Operations Manager','Jordan Bennett'],
+ ['Plant Manager','Morgan Ellis'],['General Manager','Taylor Chen'],
+ ['Director of Operations','Renee Lawson'],['Chief Operating Officer','Adrian Cole']
+]
+export const reportingManager=level=>managementSigners[level]?.[0]||''
+export function awardIdentity(award){
+ const [title,signer]=managementSigners[award.level]||['Management','Simulation Management']
+ const site=award.level>=6?'Corporate Operations · North Mill & South Mill':names[award.plant]||'North Mill & South Mill · Plant Portfolio'
+ return {site,title,signer}
+}
+export function careerAward(level,score,shifts,date,plant){
+ return {level,score,shifts,date,...(level<6&&(plant===0||plant===1)?{plant}:{})}
+}
 export function newMill(id){
  const s=initial()
  if(id===1){
@@ -41,11 +57,11 @@ export function review(plants){
  ]
  return {shifts,oee,delivery,cash,factors,score,steps}
 }
-export function promote(profile,r){
+export function promote(profile,r,plant){
  if(!r.shifts)return
  while(profile.level<7&&r.steps[profile.level+1][0]){
   profile.level++
-  profile.awards.push({level:profile.level,score:r.score,shifts:r.shifts,date:new Date().toISOString().slice(0,10)})
+  profile.awards.push(careerAward(profile.level,r.score,r.shifts,new Date().toISOString().slice(0,10),plant))
  }
 }
 export function board(plants,id,profile){
@@ -64,26 +80,32 @@ export function board(plants,id,profile){
  '<p class="note">'+(r.score===100?'All rating targets met.':worst[3])+'</p>':'<p>Close a shift to receive your first review.</p>')+
  '<details><summary>How the rating works</summary><p>Safety starts at 20 and loses 2 per incorrect response. Effectiveness and delivery earn up to 25 each at 80% OEE and 95% on-time delivery. We combine earned hours and orders due across both mills. Delivery is excluded before the first due date and the remaining score scales to 100. Maintenance earns 10 within the prorated $100,000 per mill budget, otherwise 10 × budget ÷ spend. Positive combined net cash earns 20.</p></details>'+
  '<h3>Career milestones</h3>'+roles.map((role,i)=>'<p><b>'+(i<=level?'✓ ':i+1+'. ')+role+'</b> · '+r.steps[i][1]+'</p>').join('')+
- '<h3>Achievement certificates</h3>'+(profile.awards.length?'<label>Recipient name<input id="recipient" maxlength="48" placeholder="Your name" required></label>'+profile.awards.map(a=>'<div class="line"><span>'+roles[a.level]+' · '+a.date+'</span><button data-action="award'+a.level+'">Download PNG</button></div>').join(''):'Close a shift to earn your first promotion.')+
- '<p>Resetting a mill restarts its operating results. Earned roles and certificates stay in this browser. These awards recognize simulator progress only.</p>'
+ '<h3>Achievement certificates</h3>'+(profile.awards.length?'<label>Recipient name<input id="recipient" maxlength="48" placeholder="Your name" required></label>'+profile.awards.map(a=>'<div class="line"><span>'+roles[a.level]+' · '+a.date+' · '+awardIdentity(a).site+'</span><button data-action="award'+a.level+'">Download PNG</button></div>').join(''):'Close a shift to earn your first promotion.')+
+ '<p>Resetting a mill restarts its operating results. Earned roles and certificates stay in this browser. Earlier certificates without a recorded plant display the two-mill portfolio. These awards recognize simulator progress only.</p>'
 }
 export function certificate(award,name){
  const c=document.createElement('canvas');c.width=1800;c.height=1200
- const g=c.getContext('2d')
+ const g=c.getContext('2d'),{site,title,signer}=awardIdentity(award)
  g.fillStyle='#f8faf6';g.fillRect(0,0,1800,1200)
  for(const [inset,color,width] of [[35,'#0b3247',16],[63,'#ac762b',3]]){
   g.strokeStyle=color;g.lineWidth=width;g.strokeRect(inset,inset,1800-2*inset,1200-2*inset)
  }
- function label(text,y,size,color='#0b3247',font='Arial'){
-  g.textAlign='center';g.fillStyle=color;g.font='bold '+size+'px '+font;g.fillText(text,900,y,1520)
+ function label(text,y,size,color='#0b3247',font='Arial',weight='bold'){
+  g.textAlign='center';g.fillStyle=color;g.font=weight+' '+size+'px '+font;g.fillText(text,900,y,1520)
  }
- label('ENGINEERING LAB   /   PIPE MILL SIMULATION',185,36,'#007768')
- label('Certificate of Achievement',345,89,'#0b3247','Georgia')
- label('Awarded to',455,36)
- label(name,590,90,'#007768','Georgia')
- label('for reaching level '+(award.level+1)+' in the Plant Manager Simulator',697,39)
- label(roles[award.level],815,68,'#996316')
- label(award.shifts+' shifts     •     Rating '+award.score+'/100     •     '+award.date,955,36)
- label('Training simulation only · No professional qualification conferred',1080,26)
+ label('ENGINEERING LAB   /   PIPE MILL SIMULATION',151,31,'#007768')
+ label(site,211,41,'#0b3247','Georgia')
+ label('Certificate of Achievement',337,83,'#0b3247','Georgia')
+ label('Awarded to',425,33)
+ label(name,537,90,'#007768','Georgia')
+ label('for reaching level '+(award.level+1)+' in the Plant Manager Simulator',624,37)
+ label(roles[award.level],724,66,'#996316')
+ label(award.shifts+' shifts     •     Rating '+award.score+'/100     •     '+award.date,811,34)
+ // A stylized simulated signature, accompanied by the printed name and authority.
+ label(signer,916,60,'#123b51','"Segoe Script", "Brush Script MT", "Lucida Handwriting", "Caveat", "URW Chancery L", cursive','italic')
+ g.beginPath();g.moveTo(620,931);g.lineTo(1180,931);g.strokeStyle='#ac762b';g.lineWidth=2;g.stroke()
+ label(signer+' · '+title,974,32)
+ label('Authorized by immediate reporting manager (simulated)',1017,23,'#49636c')
+ label('Training simulation only · No professional qualification conferred',1090,24)
  const a=document.createElement('a');a.href=c.toDataURL();a.download='mill-level-'+(award.level+1)+'.png';a.click()
 }
