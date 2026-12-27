@@ -39,7 +39,7 @@
     if (!V) return; const s = S();
     if (U.mode === "before") { V.setPlan({ tools: [] }, 0); } else if (U.mode === "after") { V.setPlan(s.plan, 0); } else { V.setPlan({ tools: [] }, 0); V.setPlan(s.plan, 1); }
   }
-  function showReplay(mode) {
+  function showReplay(mode) { { const mm = document.getElementById("py-main"); if (mm) mm.classList.toggle("py-split", mode === "split"); }
     const s = S(); U.mode = mode; if (!V) return; const c = s.cmp;
     if (mode === "before") { V.setSplit(false); V.setReplay(s.base || (c && c.base) || null, null); }
     else if (mode === "after") { V.setSplit(false); V.setReplay(c ? c.after : null, null); }
@@ -297,7 +297,7 @@
 
   /* ---------- run helpers ---------- */
   function runBase() {
-    const m = M(), s = S(); s.base = E.run({ mission: m, diff: U.diff, seed: seedOf(), plan: { tools: [] } }); s.observed = true; showReplay("before"); playFresh(U.speedPref || 3); renderLeft(); V && V.setView("all"); announce("Baseline shift started."); if (m.final === undefined) { }
+    const m = M(), s = S(); s.base = E.run({ mission: m, diff: U.diff, seed: seedOf(), plan: { tools: [] } }); s.observed = true; showReplay("before"); playFresh(U.speedPref || 3); renderLeft(); V && V.setView(m.final ? "all" : "s" + m.st[0]); announce("Baseline shift started."); if (m.final === undefined) { }
   }
   function runTest() {
     const m = M(), s = S(); s.cmp = E.compare({ mission: m, diff: U.diff, seed: seedOf(), plan: s.plan }); s.runs++; s.score = null; s.ready = null;
@@ -361,7 +361,7 @@
   }
 
   /* ---------- events ---------- */
-  function go(i) { U.mi = i; U.tab = "mission"; const m = M(), s = S(); U.mode = "before"; V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.id === "m2" ? "s2" : "all"); }
+  function go(i) { U.mi = i; U.tab = "mission"; const m = M(), s = S(); U.mode = "before"; V && V.play(false); V && V.setReplay(s.base || null, null); V && V.setSplit(false); ensurePlanInView(); renderLeft(); renderDash(); syncModeBtns(); V && V.setView(m.final ? "all" : "s" + m.st[0]); }
   document.addEventListener("click", (e) => {
     const c = e.target.closest("[data-close]"); if (c) { const d = c.closest("dialog"); if (d) d.close(); return; }
     const vm = e.target.closest("[data-vm]"); if (vm && !vm.disabled) { showReplay(vm.dataset.vm); if (vm.dataset.vm !== "before") playFresh(U.speedPref || 3); return; }
@@ -370,6 +370,7 @@
     if (a === "mission") { go(+b.dataset.i); }
     else if (a === "next") { s.step = Math.min(stepsOf(m).length - 1, s.step + 1); if (stepsOf(m)[s.step] === "improve") renderLeft(); renderLeft(); }
     else if (a === "back") { s.step = Math.max(0, s.step - 1); renderLeft(); }
+    else if (a === "hidepanel") { if (matchMedia("(max-width:900px)").matches) { document.querySelectorAll(".lf-panel").forEach((x) => x.classList.remove("open")); document.querySelectorAll(".lf-mbtn").forEach((x) => x.setAttribute("aria-expanded", "false")); } else { const hb = [...document.querySelectorAll(".lf-topbar button")].find((x) => /Hide panels/.test(x.textContent)); hb && hb.click(); } }
     else if (a === "runbase") runBase();
     else if (a === "runtest") runTest();
     else if (a === "look") V && V.setView("s" + b.dataset.st);
@@ -403,7 +404,20 @@
     else if (a === "hidden") { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); V && V.setHidden(on); V && V.seek(V.time()); }
   });
   function prompt0(msg, def) { try { return window.prompt(msg, def); } catch (e) { return def; } }
-  function openConcepts() { const d = $("py-conc"); d.innerHTML = '<div class="py-dlgi py-dlgi-w"><div class="py-dh"><h2>The principles behind the game</h2><button type="button" class="lf-btn" data-close>Close</button></div>' + D.CONCEPTS.map((c) => "<h4 class=\"py-cl\">" + esc(c.t) + "</h4><p class=\"py-small2\">" + esc(c.x) + "</p>").join("") + '<p class="py-small">Source for the history: Shigeo Shingo, Zero Quality Control: Source Inspection and the Poka-Yoke System, Productivity Press, 1986.</p></div>'; d.showModal(); }
+  function openConcepts() {
+    const d = $("py-conc"), G = [
+      ["Part 1. What poka-yoke is", "The idea, where it came from, and the difference between an error and a defect.", ["definition", "origin", "error-defect"]],
+      ["Part 2. Prevent, detect, contain", "Prevention comes first. Detection is the fallback. Containment limits the damage when both fail.", ["prevention", "source", "self", "successive", "containment", "layered"]],
+      ["Part 3. Methods", "How a device recognises that something is wrong.", ["contact", "fixed", "motion", "sequence"]],
+      ["Part 4. Devices", "What you can install, from strongest to weakest.", ["physical", "sensor", "interlock", "control", "warning", "visual"]],
+      ["Part 5. Measuring and testing", "How to tell whether a countermeasure works.", ["effectiveness", "false", "verification", "fma", "prioritize"]],
+      ["Part 6. Limits and judgment", "Where poka-yoke stops, and what else has to hold.", ["limits", "tradeoff", "safety", "traceability", "jidoka"]]
+    ], by = {}; D.CONCEPTS.forEach((c) => { by[c.id] = c; });
+    const used = {}; let h = '<div class="py-dlgi py-dlgi-w py-conc"><div class="py-dh"><h2 class="py-h1">The principles behind the game</h2><button type="button" class="lf-btn" data-close>Close</button></div><p class="py-lead">Each idea below comes up in at least one mission.</p>';
+    G.forEach((g) => { h += '<section class="py-sec"><h3 class="py-h2">' + esc(g[0]) + '</h3><p class="py-sub">' + esc(g[1]) + "</p>"; g[2].forEach((id) => { const c = by[id]; if (!c) return; used[id] = 1; h += '<h4 class="py-h3">' + esc(c.t) + '</h4><p class="py-small2">' + esc(c.x) + "</p>"; }); h += "</section>"; });
+    const rest = D.CONCEPTS.filter((c) => !used[c.id]); if (rest.length) { h += '<section class="py-sec"><h3 class="py-h2">More</h3>'; rest.forEach((c) => { h += '<h4 class="py-h3">' + esc(c.t) + '</h4><p class="py-small2">' + esc(c.x) + "</p>"; }); h += "</section>"; }
+    h += '<p class="py-small">Source for the history: Shigeo Shingo, Zero Quality Control: Source Inspection and the Poka-Yoke System, Productivity Press, 1986.</p></div>'; d.innerHTML = h; d.showModal();
+  }
   document.addEventListener("change", (e) => {
     const t = e.target, s = S(), m = M();
     if (t.dataset.pick != null) { const i = +t.dataset.pick; const k = s.picks.indexOf(i); if (t.checked && k < 0) s.picks.push(i); else if (!t.checked && k >= 0) s.picks.splice(k, 1); }

@@ -5,7 +5,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 export const STPOS = { 1: [-30, -9], 2: [-19, -9], 3: [-8, -9], 4: [3, -9], 5: [14, -9], 6: [13, 9], 7: [0, 9], 8: [-26, 9] };
 export const ROWA = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };           // top row: operator on the north side
-export const BELT_Y = 0.95, DOCK_Y = 1.3;
+export const SC = 1.2;
+export const BELT_Y = 1.12, DOCK_Y = 1.3;
 export const PATH = [
   { p: [-41, -9], y: BELT_Y }, { p: STPOS[1], y: BELT_Y, st: 1 }, { p: STPOS[2], y: BELT_Y, st: 2 }, { p: STPOS[3], y: BELT_Y, st: 3 }, { p: STPOS[4], y: BELT_Y, st: 4 }, { p: STPOS[5], y: BELT_Y, st: 5 },
   { p: [25, -9], y: BELT_Y }, { p: [25, 9], y: BELT_Y }, { p: STPOS[6], y: BELT_Y, st: 6 }, { p: STPOS[7], y: BELT_Y, st: 7 }, { p: [-14, 9], y: BELT_Y },
@@ -44,7 +45,7 @@ function screen(parent, w, h, x, y, z, lines, bg, fg, ry) { const m = new THREE.
 function stationModel(n, g) {
   const b = new Mb();
   // common: floor pad, supports under the belt, operator mat
-  b.box(8.6, 0.04, 5.6, 0, 0.02, 0, 0x2f363d, "matte");
+  b.box(8.6, 0.04, 5.6, 0, 0.02, 0, 0x7b848a, "matte");
   b.box(8.6, 0.04, 0.16, 0, 0.045, 2.8, YEL, "matte"); b.box(8.6, 0.04, 0.16, 0, 0.045, -2.8, YEL, "matte");
   b.box(2.2, 0.03, 1.1, 0, 0.06, 2.0, 0x3c4a2e, "matte");
   const parts = {};
@@ -149,6 +150,7 @@ export function toolProp(id) {
   const prop = { group: g, glow, t: 0, col: null };
   prop.pulse = function (hex) { prop.t = 1; prop.col = new THREE.Color(hex); };
   prop.update = function (dt) {
+    if (prop.pop != null && prop.pop < 1) { prop.pop = Math.min(1, prop.pop + dt * 1.6); const x = prop.pop, k2 = 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); g.scale.setScalar(Math.max(0.01, (prop.target || 1.7) * k2)); }
     if (prop.t > 0) prop.t = Math.max(0, prop.t - dt * 1.4);
     const k = prop.t; if (glow && glow.material) { if (glow.material.emissive) { glow.material.emissiveIntensity = 0.8 + k * 3; if (prop.col && k > 0) glow.material.emissive.copy(prop.col); } else if (glow.material.opacity != null && glow.material.transparent) { glow.material.opacity = (id === "barcode" ? 0.7 : 0.12) + k * 0.5; if (prop.col && k > 0) glow.material.color.copy(prop.col); } }
     if (id === "autorej" && glow) glow.position.z = 0.95 - k * 0.75;
@@ -160,15 +162,17 @@ export function toolProp(id) {
 export function buildFactory(opts) {
   const root = new THREE.Group(); const F = { root, st: {}, pads: [], props: [], lamps: {}, hits: [] };
   // floor, walls, columns
-  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#2a3037"; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(255,255,255,.07)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
+  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#a9b0b4"; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = "rgba(" + (i % 2 ? "255,255,255" : "90,98,104") + ",.05)"; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.strokeStyle = "rgba(60,66,72,.28)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
-  const wl = new Mb(); const wallC = 0x3a424b;
-  wl.box(100, 3.4, 0.4, 0, 1.7, -28.4, wallC, "matte"); wl.box(15.2, 3.4, 0.4, -42.6, 1.7, 28.4, wallC, "matte"); wl.box(67.2, 3.4, 0.4, 16.6, 1.7, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 3.4, 56, x, 1.7, 0, wallC, "matte"));
-  for (let x = -45; x <= 45; x += 15) { wl.box(0.7, 3.4, 0.7, x, 1.7, -27.8, 0x4a525b, "matte"); }
-  wl.box(100, 0.3, 0.45, 0, 3.55, -28.4, YEL, "matte");
+  const wl = new Mb(); const wallC = 0xdfe3e6;
+  wl.box(100, 7, 0.4, 0, 3.5, -28.4, wallC, "matte"); wl.box(15.2, 7, 0.4, -42.6, 3.5, 28.4, wallC, "matte"); wl.box(67.2, 7, 0.4, 16.6, 3.5, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 7, 56, x, 3.5, 0, wallC, "matte"));
+  wl.box(100, 1.3, 0.5, 0, 0.65, -28.35, 0x2d5a8a, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.5, 1.3, 56, x, 0.65, 0, 0x2d5a8a, "matte"));
+  for (let x = -46; x <= 46; x += 8) wl.box(5.2, 1.5, 0.12, x, 5.0, -28.15, 0xbfe3f5, "paint");
+  for (let x = -45; x <= 45; x += 15) { wl.box(0.7, 7, 0.7, x, 3.5, -27.8, 0xb9c0c6, "matte"); }
+  wl.box(100, 0.3, 0.45, 0, 6.9, -28.4, YEL, "matte");
   // walkways painted on the floor, an aisle through the middle
-  wl.box(100, 0.02, 0.2, 0, 0.03, 0, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -18, YEL, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 18, YEL, "matte");
+  wl.box(100, 0.02, 3.2, 0, 0.025, 0, 0x4f9a6a, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 1.6, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -1.6, 0xf2f2f2, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, -18, YEL, "matte"); wl.box(100, 0.02, 0.2, 0, 0.03, 18, YEL, "matte");
   // material storage at the west end and a spare-parts cage on the east
   for (let i = 0; i < 3; i++) { wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -22, BLUE); wl.box(0.14, 3.0, 0.14, -46 + i * 2.8, 1.5, -19, BLUE); }
   for (let lv = 0; lv < 3; lv++) wl.box(5.6, 0.1, 3.0, -43.2, 0.7 + lv * 0.95, -20.5, ORG);
@@ -176,13 +180,10 @@ export function buildFactory(opts) {
   wl.box(7, 2.4, 0.08, 40, 1.2, -20, 0x59626a, "metal"); wl.box(7, 2.4, 0.08, 40, 1.2, -14, 0x59626a, "metal"); wl.box(0.08, 2.4, 6, 36.5, 1.2, -17, 0x59626a, "metal"); wl.box(0.08, 2.4, 6, 43.5, 1.2, -17, 0x59626a, "metal");
   wl.box(2.2, 1.0, 1.0, 40, 0.5, -17, 0x3c4a2e, "matte");
   wl.build(root, false);
-  // overhead light bars
-  const lb = new Mb(); for (let x = -40; x <= 40; x += 16) for (const z of [-14, 0, 14]) lb.box(6, 0.1, 0.4, x, 7.6, z, 0xfff1d0, "matte"); lb.build(root, false);
-
   buildBelt(root);
   const rowsA = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 };
   for (let n = 1; n <= 8; n++) {
-    const sg = new THREE.Group(); const p = STPOS[n]; sg.position.set(p[0], 0, p[1]); sg.rotation.y = rowsA[n] ? Math.PI : 0;
+    const sg = new THREE.Group(); const p = STPOS[n]; sg.position.set(p[0], 0, p[1]); sg.rotation.y = rowsA[n] ? Math.PI : 0; if (n !== 8) sg.scale.setScalar(SC);
     stationModel(n, sg); root.add(sg);
     // status lamp tower at the machine side of each station
     const tw = new THREE.Group(); tw.position.set(-3.6, 0, -2.2); sg.add(tw); cy(tw, 0.05, 1.8, 0, 0.9, 0, mat(0x59626a, 0.5, 0.6), 8);
@@ -211,6 +212,6 @@ export function applyPlan(F, plan) {
   plan.tools.forEach((q) => {
     const S = F.st[q.st]; if (!S) return; const j = used[q.st] || 0; used[q.st] = j + 1;
     const p = toolProp(q.id); p.id = q.id; const gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1 }[q.id]; p.group.position.set(-2.6 + (j % 5) * 1.15, 0, gantry ? 0 : 1.75 - (j > 4 ? 1.0 : 0));
-    p.group.scale.setScalar(1.35); S.group.add(p.group); S.props.push(p);
+    p.target = 1.7; p.group.scale.setScalar(0.01); p.pop = 0; S.group.add(p.group); S.props.push(p);
   });
 }

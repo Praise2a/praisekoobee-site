@@ -9,7 +9,7 @@ import { freeFrame, watchPanels } from "../../lg-free.js";
 import { buildFactory, applyPlan, STPOS, PATH, mat, Mb, tex } from "./py-factory.js";
 
 const PYV = (window.PYV = {});
-const ZOFF = 100;                       // the "after" factory sits beside the "before" one, for the side-by-side view
+const ZOFF = 300;                       // the "after" factory sits beside the "before" one, for the side-by-side view
 const V = 6.5, DW = 0.9, DT = 0.7, IV = 0.35;
 const COL = { ok: 0x9fb3c6, bad: 0xe5533d, held: 0xe8b83a, fixed: 0x7fd6a0 };
 const CARTON = { ok: 0xb8905a, bad: 0xe5533d, held: 0xe8b83a, fixed: 0x7fd6a0 };
@@ -26,23 +26,23 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const MAXPR = Math.min(window.devicePixelRatio || 1, opts.lite ? 1 : 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = !opts.lite; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x14181c, 1);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x181d23); scene.fog = new THREE.Fog(0x181d23, 160, 340);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.7); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfdbe6); scene.fog = new THREE.Fog(0xcfdbe6, 260, 560);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.95;
+  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x9a948a, 1.25));
+  const sun = new THREE.DirectionalLight(0xfff4e2, 2.3); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -55; sc.right = 55; sc.top = 34; sc.bottom = -34; sc.near = 5; sc.far = 150; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
-  const surround = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x1b2026, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
+  const surround = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: 0xb4bcc2, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; surround.position.z = 150; scene.add(surround);
 
-  const camA = new THREE.PerspectiveCamera(34, 1.7, 0.5, 500), camB = new THREE.PerspectiveCamera(34, 1.7, 0.5, 500);
+  const camA = new THREE.PerspectiveCamera(34, 1.7, 0.5, 900), camB = new THREE.PerspectiveCamera(34, 1.7, 0.5, 900);
   const controls = new OrbitControls(camA, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 4; controls.maxDistance = 150; controls.screenSpacePanning = false;
   controls.keys = { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }; controls.listenToKeyEvents(stage);
   const clampT = { min: new THREE.Vector3(-70, 0, -40), max: new THREE.Vector3(70, 10, 60) };
 
   /* ---------- presets ---------- */
-  const PRESETS = { all: { p: [-8, 40, 44], t: [-8, 0, 3] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-62, 24, 62], t: [-26, 0, 20] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
-  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 5 : -5), 9, s[1] + (top ? 13 : -12)], t: [s[0], 1.1, s[1]] }; }
+  const PRESETS = { all: { p: [-6, 30, 38], t: [-6, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-62, 24, 62], t: [-26, 0, 20] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
+  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 5 : -5), 8.2, s[1] + (top ? 14 : -13)], t: [s[0], 1.9, s[1] - (top ? 1.2 : -1.2)] }; }
   let tween = null, view = "all";
   function go(name, instant) {
     const q = PRESETS[name]; if (!q) return; view = name; const dz = split && false ? 0 : 0;
@@ -54,7 +54,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   /* ---------- two factories: before (A) and after (B) ---------- */
   const inst = [];
   function makeInstance(k) {
-    const I = { k, F: buildFactory(), tl: [], ev: [], evi: 0, res: null, labels: [], floats: [], rings: [], units: null, cartons: null, show: true, walkers: [], step: 0, cam: k ? camB : camA };
+    const I = { k, F: buildFactory(), tl: [], ev: [], evi: 0, res: null, labels: [], wk: {}, floats: [], rings: [], units: null, cartons: null, show: true, walkers: [], step: 0, cam: k ? camB : camA };
     I.root = I.F.root; I.root.position.z = k ? ZOFF : 0; scene.add(I.root);
     // fleet for the dock (truck) and one for the floor (forklift, supervisor)
     const fgrp = new THREE.Group(); fgrp.position.set(STPOS[8][0], 1.2, STPOS[8][1] + 2.9); fgrp.rotation.y = Math.PI / 2; I.root.add(fgrp);
@@ -62,20 +62,20 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     I.dock = I.dockFleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: I.dockFleet.palletGeo("carton"), palletMat: I.dockFleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
     const yq = I.dockFleet.addAsphalt(-80, -16.5, -36, 36); yq.position.y = -1.18; I.dockFleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
     I.floor = createFleet(THREE, { scene: I.root, mergeGeometries, yardY: 0, reduced });
-    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.floor.addWorker({ x: p[0] + 0.2, z: p[1] + (top ? -2.9 : 2.9), rot: top ? -Math.PI / 2 : Math.PI / 2, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
+    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 0.2, z: p[1] + (top ? -3.7 : 3.7), rot: top ? -Math.PI / 2 : Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
     I.floor.addWalker({ pts: [[-44, 0.6], [-20, 0.2], [4, 0.8], [30, 0.4]], speed: 1.1, vest: 0xf08c28, shirt: 0xf3f3f0, hat: 0xffffff, phase: 0.2 });
     I.haul = I.floor.addHauler({ home: [-40, -12], heading: 0, color: 0xe5a62a, vest: 0xf08c28, palletGeo: I.floor.palletGeo("parts"), palletMat: I.floor.matte });
     I.nextHaul = 4;
     // units (brackets) and cartons
-    const bl = new Mb(); bl.box(0.5, 0.1, 0.36, 0, 0.05, 0, 0xffffff, "metal"); bl.box(0.1, 0.28, 0.36, -0.2, 0.24, 0, 0xffffff, "metal"); bl.box(0.2, 0.05, 0.2, 0.18, 0.1, 0.26, 0xffffff, "metal");
+    const bl = new Mb(); bl.box(0.7, 0.14, 0.5, 0, 0.07, 0, 0xffffff, "metal"); bl.box(0.14, 0.4, 0.5, -0.28, 0.34, 0, 0xffffff, "metal"); bl.box(0.3, 0.07, 0.3, 0.26, 0.12, 0.36, 0xffffff, "metal"); bl.box(0.34, 0.22, 0.34, 0.1, 0.25, 0, 0xffffff, "metal");
     const bg = mergeGeometries(bl.l.metal.map((q) => (q.index ? q.toNonIndexed() : q)), false);
     I.units = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38, metalness: 0.75, vertexColors: true }), 260); I.units.castShadow = true; I.units.frustumCulled = false; I.units.count = 0; I.root.add(I.units);
-    const cg = new THREE.BoxGeometry(0.62, 0.42, 0.46); cg.translate(0, 0.21, 0);
+    const cg = new THREE.BoxGeometry(0.85, 0.55, 0.65); cg.translate(0, 0.27, 0);
     I.cartons = new THREE.InstancedMesh(cg, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), 260); I.cartons.castShadow = true; I.cartons.frustumCulled = false; I.cartons.count = 0; I.root.add(I.cartons);
     // burst rings for events
     for (let i = 0; i < 20; i++) { const m = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.62, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.visible = false; I.root.add(m); I.rings.push({ m, life: 0 }); }
     // DOM labels
-    for (let n = 1; n <= 8; n++) { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-plate"; el.textContent = n + " " + NAMES[n]; labelRoot.appendChild(el); I.labels.push({ el, st: n, x: STPOS[n][0], y: 3.6, z: STPOS[n][1] + (n === 8 ? 0 : 0) }); }
+    for (let n = 1; n <= 8; n++) { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-plate"; el.textContent = n + " " + NAMES[n]; labelRoot.appendChild(el); I.labels.push({ el, st: n, x: STPOS[n][0], y: 5.4, z: STPOS[n][1] + (n === 8 ? 0 : 0) }); }
     I.root.updateMatrixWorld(true);
     return I;
   }
@@ -109,7 +109,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   /* ---------- replay ---------- */
   const NP = PATH.length;
   function buildTimeline(rec) {
-    let t = 0, pos = [PATH[0].p[0], PATH[0].y, PATH[0].p[1]]; const segs = [], states = [{ t: 0, s: "ok" }], evs = []; let gone = null, k = 1;
+    let t = 0, pos = [PATH[0].p[0], PATH[0].y, PATH[0].p[1]]; const segs = [], states = [{ t: 0, s: "ok" }], evs = [], seenErr = {}; let gone = null, k = 1;
     const push = (to, dur) => { segs.push({ t0: t, t1: t + dur, a: pos, b: to }); t += dur; pos = to; };
     const stop = (dur) => { segs.push({ t0: t, t1: t + dur, a: pos, b: pos }); t += dur; };
     for (; k < NP && gone == null; k++) {
@@ -118,6 +118,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
       const here = rec.ev.filter((e) => e.st === n.st); const tEv = t + 0.35;
       here.forEach((e) => evs.push({ t: tEv, c: e.c, st: e.st, fm: e.fm, by: e.by, w: e.w, sc: e.sc }));
       rec.ev.forEach((e) => { if (e.o === n.st && e.c !== "prev") states.push({ t: tEv, s: "bad" }); });
+      rec.ev.forEach((e) => { if (e.o === n.st && e.c !== "prev" && e.c !== "fa" && e.fm && !seenErr[e.fm + n.st]) { seenErr[e.fm + n.st] = 1; evs.push({ t: t - 0.5, c: "err", st: n.st, fm: e.fm }); } });
       const fa = here.some((e) => e.c === "fa");
       const det = here.find((e) => e.c === "det");
       stop(DW + (fa ? 1.0 : 0));
@@ -152,11 +153,12 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   function burst(I, x, y, z, hex, big) { const r = I.rings.find((q) => q.life <= 0); if (!r) return; r.life = 1; r.big = big ? 1.8 : 1; r.m.position.set(x, y, z); r.m.material.color.setHex(hex); r.m.visible = true; }
   const floatPool = []; function floatText(I, st, text, cls) {
     if (I.k && !split) return; const el = document.createElement("div"); el.className = "lf-lbl lf-float " + cls; el.textContent = text; labelRoot.appendChild(el); const p = STPOS[st];
-    I.floats.push({ el, x: p[0], y: 2.8, z: p[1], life: 1.6 }); if (I.floats.length > 6) { const q = I.floats.shift(); q.el.remove(); }
+    I.floats.push({ el, x: p[0], y: 3.9, z: p[1], life: 2.2 }); if (I.floats.length > 6) { const q = I.floats.shift(); q.el.remove(); }
   }
-  const FT = { prev: ["Prevented", "ok"], det: ["Detected", "warn"], miss: ["Missed", "bad"], leak: ["Contained? No", "bad"], fa: ["False alarm", "info"] };
+  const FT = { err: ["", "bad"], prev: ["Prevented", "ok"], det: ["Detected", "warn"], miss: ["Missed", "bad"], leak: ["Contained? No", "bad"], fa: ["False alarm", "info"] };
   function fire(I, e) {
     const S = I.F.st[e.st]; if (!S) return; const p = STPOS[e.st];
+    if (e.c === "err") { burst(I, p[0], 0.1, p[1], 0xe5533d, false); S.flash = 0.8; S.flashCol = 0; if (!(I.k && !split)) floatText(I, e.st, "Mistake: " + ((window.PYD && PYD.FM[e.fm] && PYD.FM[e.fm].name) || "error"), "bad"); return; }
     burst(I, p[0], 0.1, p[1], EVCOL[e.c] || 0xffffff, e.c === "miss" || e.c === "leak");
     S.flash = 1; S.flashCol = e.c === "prev" ? 2 : e.c === "det" || e.c === "fa" ? 1 : 0;
     S.props.forEach((q) => { if (q.id === e.by || (e.c === "det" && q.id === "autorej")) q.pulse(EVCOL[e.c]); });
@@ -168,10 +170,11 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     if (playing && tr >= prev && tr - prev < 1.5) { while (I.evi < I.ev.length && I.ev[I.evi].T <= tr) { if (I.ev[I.evi].T > prev) fire(I, I.ev[I.evi]); I.evi++; } }
     else { I.evi = 0; while (I.evi < I.ev.length && I.ev[I.evi].T <= tr) I.evi++; }
     // draw units
-    let nu = 0, nc = 0; const N = I.tl.length; I.idU = []; I.idC = [];
+    let nu = 0, nc = 0; const N = I.tl.length; const occ = {}; I.idU = []; I.idC = [];
     for (let u = Math.max(0, Math.floor((tr - 60) / IV)); u < N; u++) {
       const T = I.tl[u], rel = tr - T.t0; if (rel < 0) break; if (rel > T.end) continue;
       if (!pose(T, rel, tmp)) continue;
+      for (let q = 1; q <= 7; q++) if (Math.abs(tmp[0] - STPOS[q][0]) < 1.8 && Math.abs(tmp[2] - STPOS[q][1]) < 1.8) occ[q] = 1;
       let st = "ok"; for (let i = T.states.length - 1; i >= 0; i--) if (T.states[i].t <= rel) { st = T.states[i].s; break; }
       if (!showHidden && st === "bad") st = "ok";
       // after packaging the unit is in a carton
@@ -183,6 +186,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
       if (inCarton) { if (nc < 260) { I.cartons.setMatrixAt(nc, dummy.matrix); col.setHex(CARTON[st]); I.cartons.setColorAt(nc, col); I.idC[nc] = u; nc++; } }
       else if (nu < 260) { I.units.setMatrixAt(nu, dummy.matrix); col.setHex(COL[st]); I.units.setColorAt(nu, col); I.idU[nu] = u; nu++; }
     }
+    for (let q = 1; q <= 7; q++) if (I.wk[q]) I.wk[q].active = occ[q] ? 1 : 0.2;
     I.units.count = nu; I.cartons.count = nc; I.units.instanceMatrix.needsUpdate = true; I.cartons.instanceMatrix.needsUpdate = true;
     if (I.units.instanceColor) I.units.instanceColor.needsUpdate = true; if (I.cartons.instanceColor) I.cartons.instanceColor.needsUpdate = true;
   }
@@ -209,7 +213,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     badges();
   }
   const badgeEls = ["Before: no new controls", "After: with your controls"].map((t) => { const el = document.createElement("div"); el.className = "lf-lbl lf-plate py-badge"; el.textContent = t; el.style.display = "none"; labelRoot.appendChild(el); return el; });
-  function badges() { badgeEls.forEach((el, i) => { const v = vp[i]; if (!split || !v) { el.style.display = "none"; return; } el.style.display = ""; el.style.transform = "translate(" + Math.round(v.x + 10) + "px," + Math.round(v.y + 8) + "px)"; }); }
+  function badges() { badgeEls.forEach((el, i) => { const v = vp[i]; if (!split || !v) { el.style.display = "none"; return; } el.style.display = ""; el.style.transform = "translate(" + Math.round(v.x + 10) + "px," + Math.round(v.y + (v.y < 50 ? 96 : 8)) + "px)"; }); }
   const projV = new THREE.Vector3();
   function placeLabels(I, cam, v) {
     const place = (el, x, y, z, show) => {
@@ -225,7 +229,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   }
 
   /* ---------- picking ---------- */
-  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let downAt = null; const api = { fps: 0 };
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let downAt = null; const api = { fps: 0, sun, inst, scene };
   canvas.addEventListener("pointerdown", (e) => { downAt = { x: e.clientX, y: e.clientY }; });
   canvas.addEventListener("pointerup", (e) => {
     if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return; const r = canvas.getBoundingClientRect(); const px = e.clientX - r.left;
@@ -306,7 +310,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     if (draw === false) return;
     if (dtOverride != null || tween || playing) renderer.shadowMap.needsUpdate = true;
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.clear(); renderer.setScissorTest(true);
-    vp.forEach((v, i) => { const gy = H - v.y - v.h; renderer.setViewport(v.x, gy, v.w, v.h); renderer.setScissor(v.x, gy, v.w, v.h); const cam = i ? camB : camA; renderer.render(scene, cam); placeLabels(inst[i], cam, v); });
+    vp.forEach((v, i) => { sun.position.set(18, 52, 30 + (i ? ZOFF : 0)); sun.target.position.set(0, 0, i ? ZOFF : 0); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); const gy = H - v.y - v.h; renderer.setViewport(v.x, gy, v.w, v.h); renderer.setScissor(v.x, gy, v.w, v.h); const cam = i ? camB : camA; renderer.render(scene, cam); placeLabels(inst[i], cam, v); });
   };
   api.inst = inst;
   new ResizeObserver(resize).observe(stage); resize(); go("all", true);

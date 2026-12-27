@@ -679,7 +679,7 @@ footer{padding:72px 0 40px}
         <div class="lf-lbls" id="py-lbls" aria-hidden="true"></div>
         <div class="py-toast" id="py-toast" role="status" hidden></div>
       </div>
-      <div class="py-line" id="py-line"><i style="background:#9fb3c6"></i>good unit <i style="background:#e5533d"></i>unit carrying an error <i style="background:#e8b83a"></i>held <i style="background:#7fd6a0"></i>reworked &nbsp;|&nbsp; rings: <i class="g"></i>prevented <i class="a"></i>detected <i class="r"></i>missed</div>
+      <div class="py-line" id="py-line"><i style="background:#9fb3c6"></i>Good unit <i style="background:#e5533d"></i>Unit carrying an error <i style="background:#e8b83a"></i>Held <i style="background:#7fd6a0"></i>Reworked &nbsp;|&nbsp; Rings: <i class="g"></i>Prevented <i class="a"></i>Detected <i class="r"></i>Missed</div>
       <div class="lf-topbar" role="toolbar" aria-label="Views">
         <button class="lf-mbtn" id="py-open-left" type="button" aria-expanded="false">Mission</button>
         <button class="lf-chip" data-cam="all" type="button">Factory</button><button class="lf-chip" data-cam="line" type="button">Overhead</button><button class="lf-chip" data-cam="dock" type="button">Dock</button>
@@ -700,6 +700,7 @@ footer{padding:72px 0 40px}
         <input type="range" id="py-scrub" class="py-rng" min="0" max="1000" step="1" value="0" aria-label="Time in the shift">
       </div>
       <aside class="lf-panel lf-left py-left" id="py-left" aria-label="Mission">
+        <button type="button" class="py-x" data-act="hidepanel" aria-label="Hide this panel">Hide &times;</button>
         <div class="py-mchips" id="py-mchips" role="group" aria-label="Missions"></div>
         <div class="py-tabs" role="tablist"><button type="button" role="tab" data-tab="mission" aria-selected="true">Mission</button><button type="button" role="tab" data-tab="tools" aria-selected="false">Toolbox</button></div>
         <div class="py-body" id="py-body"></div>
@@ -707,12 +708,14 @@ footer{padding:72px 0 40px}
         <div class="py-nav" id="py-nav"></div>
       </aside>
       <aside class="lf-panel lf-right" id="py-right" aria-label="Live performance">
+        <button type="button" class="py-x" data-act="hidepanel" aria-label="Hide this panel">Hide &times;</button>
         <h2 class="lf-ph">Live performance <span class="py-small" id="py-prog"></span></h2>
         <div id="py-tiles"></div>
         <h2 class="lf-ph">Charts</h2>
         <div id="py-chartbox"></div>
         <div id="py-sel"></div>
         <p class="py-small">Click a unit, a station or a pad in the 3D view to inspect it.</p>
+        <p class="py-small py-keyp"><b>Key.</b> <i style="background:#9fb3c6"></i>Good unit <i style="background:#e5533d"></i>Unit carrying an error <i style="background:#e8b83a"></i>Held <i style="background:#7fd6a0"></i>Reworked &nbsp;|&nbsp; Rings: <i class="g"></i>Prevented <i class="a"></i>Detected <i class="r"></i>Missed</p>
       </aside>
       <p class="sr-only" id="py-sr" role="status" aria-live="polite"></p>
     </section>
