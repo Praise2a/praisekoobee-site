@@ -243,15 +243,18 @@ function stage(host, opts) {
   try { renderer = opts.renderer || new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opts.capture }); } catch (e) { return null; }
   if (!renderer || !renderer.getContext()) return null;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = opts.renderer ? 1.05 : 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cv = renderer.domElement; cv.className = "tc3d-canvas"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", opts.label || "Real-time 3D view. The table beside it lists the same figures."); cv.tabIndex = 0; host.appendChild(cv);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1917); scene.fog = new THREE.Fog(0x1a1917, 70, 170);
+  const scene = new THREE.Scene(), LIFT = !opts.renderer; /* a host that brings its own renderer (the TPM line) keeps the original look */
+  if (!LIFT) { scene.background = new THREE.Color(0x1a1917); scene.fog = new THREE.Fog(0x1a1917, 70, 170); } else scene.fog = new THREE.Fog(0x8a97a3, 90, 230);
+  if (LIFT) { const c = document.createElement("canvas"); c.width = 8; c.height = 256; const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#2f4a66"); gr.addColorStop(0.55, "#7f9bb3"); gr.addColorStop(0.78, "#b9c4cc"); gr.addColorStop(1, "#8a97a3"); g.fillStyle = gr; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+  if (LIFT) { const gm = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: 0x4d5258, roughness: 1 })); gm.rotation.x = -Math.PI / 2; gm.position.y = -0.03; gm.receiveShadow = true; scene.add(gm); }
   const pm = opts.renderer ? { dispose() {} } : new THREE.PMREMGenerator(renderer);
-  if (!opts.renderer) { scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35; }
+  if (!opts.renderer) { scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = LIFT ? 0.5 : 0.35; }
   const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   const ctl = new OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.maxPolarAngle = Math.PI * 0.47; ctl.minDistance = 4; ctl.maxDistance = 120; ctl.screenSpacePanning = true;
-  scene.add(new THREE.HemisphereLight(0xcfd9e6, 0x3a3128, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
+  scene.add(new THREE.HemisphereLight(LIFT ? 0xdbe6f2 : 0xcfd9e6, LIFT ? 0x4a4036 : 0x3a3128, LIFT ? 1.15 : 0.9));
+  const sun = new THREE.DirectionalLight(LIFT ? 0xffe9cc : 0xfff1dc, LIFT ? 2.4 : 1.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 3; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target); if (LIFT) { const fill = new THREE.DirectionalLight(0xb8cde6, 0.55); fill.position.set(-30, 20, -25); scene.add(fill); }
   const statics = new THREE.Group(), dyn = new THREE.Group(); scene.add(statics); scene.add(dyn);
   const S = { THREE, renderer, scene, cam, ctl, sun, statics, dyn, canvas: cv, pickBoxes: [], disposed: false, M: MATS(), pickFn: null };
   S.camera = (p, t) => { cam.position.set(p[0], p[1], p[2]); ctl.target.set(t[0], t[1], t[2]); ctl.update(); };
@@ -316,6 +319,12 @@ function hall(S, xa, xb, w, opts) {
   for (let x = xa + 4.5; x < xb && !opts.noRoof; x += 9) { B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, -4, 0xa7b4bd); B.bx("e", 6, 0.05, 1.6, x, BAY_H + 2.35, 4, 0xa7b4bd); [-7, 0, 7].forEach((z) => { B.cy("m", 0.35, 0.5, 0.45, x, BAY_H - 0.5, z, 0x5e676c); B.cy("e", 0.42, 0.42, 0.04, x, BAY_H - 0.75, z, 0xfff3d6); B.bx("m", 0.02, 1.0, 0.02, x, BAY_H + 0.05, z, 0x333333); }); }
   for (let x = xa; x < xb; x += 3) { if (Math.floor((x - xa) / 3) % 4 === 3) continue; B.bx("p", 0.1, 1.0, 0.1, x, 0.5, -half + 2.4, COL.safety); B.bx("p", 3.0, 0.1, 0.12, x + 1.5, 0.95, -half + 2.4, COL.safety); B.bx("p", 3.0, 0.1, 0.12, x + 1.5, 0.45, -half + 2.4, COL.safety); }
   for (let x = xa + 6; x < xb - 4; x += 18) { B.bx("p", 1.0, 2.0, 0.5, x, 1.0, -half + 1.0, 0x8f9a9e); B.bx("e", 0.25, 0.25, 0.02, x, 1.7, -half + 1.26, 0xffcc33); B.cy("p", 0.12, 0.12, 0.55, x + 1.6, 0.9, -half + 0.8, 0xc03930); }
+  /* racking against the back wall with boxed stock, skipping the cabinet positions */
+  if (!opts.noRacks) { const rr = rngOf ? rngOf(7 + Math.round(L)) : Math.random; for (let x = xa + 2; x < xb - 2; x += 3.4) { const k = ((x - xa - 6) % 18 + 18) % 18; if (k < 3 || k > 15.4) continue; const zr = -half + 0.7;
+    [-1.6, 1.6].forEach((dx) => { B.bx("m", 0.1, 5.2, 0.1, x + dx, 2.6, zr - 0.5, 0xd9622b); B.bx("m", 0.1, 5.2, 0.1, x + dx, 2.6, zr + 0.5, 0xd9622b); });
+    [1.5, 3.1, 4.7].forEach((y, li) => { B.bx("m", 3.3, 0.12, 0.1, x, y, zr - 0.5, 0x2f5d8c); B.bx("m", 3.3, 0.12, 0.1, x, y, zr + 0.5, 0x2f5d8c);
+      for (let q = 0; q < 3; q++) if (rr() > 0.22) B.bx("p", 0.9, 0.7 + rr() * 0.3, 0.8, x - 1.0 + q * 1.0, y + 0.4, zr, [0xc9a46b, 0xb88c52, 0xd4b27a][(q + li) % 3]); });
+    B.bx("x", 3.2, 0.14, 1.0, x, 0.07, zr, 0x8c6a42); } }
   const sun = S.sun; sun.position.set(cx - 25, 38, 22); sun.target.position.set(cx, 0, 0); const sc = sun.shadow.camera; sc.left = -L / 2 - 8; sc.right = L / 2 + 8; sc.top = 22; sc.bottom = -22; sc.near = 1; sc.far = 120; sc.updateProjectionMatrix();
   statics.add(toGroup(B, M)); return { cx, L, half };
 }
