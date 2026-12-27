@@ -42,7 +42,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
 
   /* ---------- presets ---------- */
   const PRESETS = { all: { p: [-6, 30, 38], t: [-6, 0, 1] }, line: { p: [-2, 82, 20], t: [-2, 0, 0] }, dock: { p: [-14, 9, -2], t: [-26, 1.4, 12] }, hero: { p: [-12, 7.5, -8], t: [-19, 1.6, -15] } };
-  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 1.5 : -1.5), 8.2, s[1] + (top ? 14 : -13)], t: [s[0] + (top ? 0.8 : -0.8), 1.9, s[1] - (top ? 1.2 : -1.2)] }; }
+  for (let n = 1; n <= 8; n++) { const s = STPOS[n], top = n <= 5; PRESETS["s" + n] = n === 8 ? { p: [s[0] - 10, 9, s[1] + 17], t: [s[0], 1.2, s[1] + 2] } : { p: [s[0] + (top ? 1.2 : -1.2), 6.6, s[1] + (top ? 10.5 : -9.5)], t: [s[0] + (top ? 0.8 : -0.8), 0.4, s[1] - (top ? 1.2 : -1.2)] }; }
   let tween = null, view = "all";
   function go(name, instant) {
     const q = PRESETS[name]; if (!q) return; view = name; const dz = split && false ? 0 : 0;
@@ -221,15 +221,15 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   function badges() { badgeEls.forEach((el, i) => { const v = vp[i]; if (!split || !v) { el.style.display = "none"; return; } el.style.display = ""; el.style.transform = "translate(" + Math.round(v.x + 10) + "px," + Math.round(v.y + (v.y < 50 ? 96 : 8)) + "px)"; }); }
   const projV = new THREE.Vector3();
   function placeLabels(I, cam, v) {
-    const place = (el, x, y, z, show) => {
+    const place = (el, x, y, z, show, minY) => {
       if (!show) { el.style.visibility = "hidden"; return; } projV.set(x, y, z + I.root.position.z).project(cam);
       if (projV.z > 1 || projV.z < -1) { el.style.visibility = "hidden"; return; }
       const sx = v.x + (projV.x * 0.5 + 0.5) * v.w, sy = v.y + (-projV.y * 0.5 + 0.5) * v.h;
-      if (sx < v.x + 4 || sx > v.x + v.w - 4 || sy < v.y + 4 || sy > v.y + v.h) { el.style.visibility = "hidden"; return; }
+      if (sx < v.x + 4 || sx > v.x + v.w - 4 || sy < v.y + (minY || 4) || sy > v.y + v.h) { el.style.visibility = "hidden"; return; }
       el.style.visibility = "visible"; el.style.transform = "translate(" + Math.round(sx) + "px," + Math.round(sy) + "px) translate(-50%,-100%)";
     };
-    I.labels.forEach((l) => place(l.el, l.x, l.y, l.z, true));
-    (I.tlabels || []).forEach((l) => { const d = Math.hypot(cam.position.x - l.x, cam.position.z - (l.z + I.root.position.z)); place(l.el, l.x, l.y, l.z, d < 34 && (!(I.k && !split))); });
+    I.labels.forEach((l) => place(l.el, l.x, l.y, l.z, true, 96));
+    (I.tlabels || []).forEach((l) => { const d = Math.hypot(cam.position.x - l.x, cam.position.z - (l.z + I.root.position.z)); place(l.el, l.x, l.y, l.z, d < 34 && (!(I.k && !split)), 96); });
     I.floats.forEach((f) => { f.life -= 0; place(f.el, f.x, f.y + (1.6 - f.life) * 1.1, f.z, true); });
   }
 
@@ -265,8 +265,8 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   api.layout = () => (layoutStack ? "stack" : "side");
   watchPanels(stage, () => resize());
   const TN = {}; function toolLabels(I) {
-    (I.tlabels || []).forEach((l) => l.el.remove()); I.tlabels = [];
-    Object.values(I.F.st).forEach((S) => S.props.forEach((p) => { const el = document.createElement("div"); el.className = "lf-lbl lf-plate-s py-tl"; el.textContent = TN[p.id] || p.id; labelRoot.appendChild(el); const w = new THREE.Vector3(); p.group.getWorldPosition(w); I.tlabels.push({ el, x: w.x, y: 2.9, z: w.z - I.root.position.z, st: S.n }); }));
+    (I.tlabels || []).forEach((l) => l.el.remove()); labelRoot.querySelectorAll('.py-tl[data-k="' + I.k + '"]').forEach((e) => e.remove()); I.tlabels = [];
+    Object.values(I.F.st).forEach((S) => S.props.forEach((p, ji) => { const el = document.createElement("div"); el.className = "lf-lbl lf-plate-s py-tl"; el.dataset.k = I.k; el.style.visibility = "hidden"; el.textContent = TN[p.id] || p.id; labelRoot.appendChild(el); const w = new THREE.Vector3(); p.group.getWorldPosition(w); I.tlabels.push({ el, x: w.x, y: 2.9 + (ji % 3) * 0.6, z: w.z - I.root.position.z, st: S.n }); }));
   }
   api.setToolNames = (m) => { Object.assign(TN, m); };
   api.setPlan = (plan, which) => { const I = inst[which == null ? 1 : which]; applyPlan(I.F, plan); I.root.updateMatrixWorld(true); toolLabels(I); };
@@ -317,6 +317,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     if (dtOverride != null || tween || playing) renderer.shadowMap.needsUpdate = true;
     renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.clear(); renderer.setScissorTest(true);
     vp.forEach((v, i) => { sun.position.set(18, 52, 30 + (i ? ZOFF : 0)); sun.target.position.set(0, 0, i ? ZOFF : 0); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); const gy = H - v.y - v.h; renderer.setViewport(v.x, gy, v.w, v.h); renderer.setScissor(v.x, gy, v.w, v.h); const cam = i ? camB : camA; renderer.render(scene, cam); placeLabels(inst[i], cam, v); });
+    if (!split) { (inst[1].tlabels || []).forEach((l) => { l.el.style.visibility = "hidden"; }); inst[1].labels.forEach((l) => { l.el.style.visibility = "hidden"; }); }
   };
   api.inst = inst;
   new ResizeObserver(resize).observe(stage); resize(); go("all", true);

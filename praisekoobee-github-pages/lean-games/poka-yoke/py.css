@@ -206,3 +206,8 @@ dialog h2,dialog h3,dialog h4{color:#f2eee6!important}.py-conc .py-h2{color:#e0c
  .py-main .lf-chip{padding:7px 9px;font-size:.74rem}
 }
 :root:root[data-theme="light"] .py-f{color:#d6cfc3!important}
+
+/* round 3: one Show panels control, toast clear of the view buttons, count on its own line */
+.lg-showpanels{display:none!important}
+.py-toast{top:auto!important;bottom:104px}
+.lf-ph #py-prog{display:block;margin-top:5px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;opacity:.85}

@@ -78,11 +78,16 @@ function stationModel(n, g) {
   if (n === 4) {   // fasteners: torque tool on a balancer arm, tray of bolts, plate with four holes
     b.box(3.0, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(3.1, 0.07, 1.3, 0, 0.93, -1.9, LGRY, "metal");
     b.box(0.1, 2.8, 0.1, 1.4, 1.4, -2.6, DARK); b.box(1.8, 0.07, 0.07, 0.6, 2.7, -2.6, DARK); b.cyl(0.06, 0.06, 0.9, -0.2, 2.2, -2.3, 0x2a2f35, "metal"); b.cyl(0.1, 0.1, 0.35, -0.2, 1.55, -2.3, ORG, "paint");
+    b.box(0.05, 0.9, 0.05, -0.2, 2.6, -2.3, 0x1d2126); b.cyl(0.03, 0.03, 1.2, 0.9, 2.5, -2.4, 0x1d2126, "matte", 0, Math.PI / 2, 6); b.box(0.3, 0.42, 0.3, -0.2, 1.75, -2.3, 0x2d5a8a, "paint");
     b.box(0.9, 0.08, 0.6, -1.0, 1.0, -1.7, 0x3b4148, "metal"); for (let i = 0; i < 24; i++) b.cyl(0.03, 0.03, 0.12, -1.3 + (i % 8) * 0.085, 1.06, -1.9 + Math.floor(i / 8) * 0.12, 0xd2d6d9, "metal", Math.PI / 2, 0, 6);
     b.box(0.8, 0.1, 0.6, 0.9, 1.02, -1.5, 0x555f68, "metal"); for (const [x, z] of [[-0.25, -0.18], [0.25, -0.18], [-0.25, 0.18], [0.25, 0.18]]) b.cyl(0.04, 0.04, 0.03, 0.9 + x, 1.08, -1.5 + z, 0x0f1114, "matte");
   }
   if (n === 5) {   // machining: CNC cell with guarding and a control panel
     b.box(3.6, 2.2, 2.2, 0.2, 1.1, -2.6, 0xdfe3e6); b.box(3.7, 0.15, 2.3, 0.2, 2.25, -2.6, BLUE); b.box(1.4, 1.1, 0.06, -0.2, 1.4, -1.46, 0x1d2a35, "metal");
+    b.box(0.06, 1.3, 0.1, -0.9, 1.4, -1.45, 0xaab2b9, "metal"); b.box(0.06, 1.3, 0.1, 0.5, 1.4, -1.45, 0xaab2b9, "metal"); b.box(1.5, 0.08, 0.1, -0.2, 2.02, -1.45, 0xaab2b9, "metal"); b.box(1.5, 0.08, 0.1, -0.2, 0.78, -1.45, 0xaab2b9, "metal");
+    b.box(0.5, 0.35, 0.5, -0.2, 1.3, -2.3, 0x59626a, "metal"); b.cyl(0.14, 0.14, 0.3, -0.2, 1.35, -2.0, 0x9aa5b1, "metal", Math.PI / 2, 0, 16);
+    b.box(1.1, 0.6, 0.9, -2.6, 0.3, -2.9, 0x2d5a8a, "paint"); b.box(0.5, 0.3, 0.6, 2.2, 2.55, -2.6, YEL, "paint"); b.cyl(0.07, 0.07, 0.3, 2.2, 2.65, -2.6, GRN, "paint");
+    b.box(0.08, 2.0, 0.08, 1.5, 1.1, -1.4, 0x59626a, "metal"); b.box(0.6, 0.06, 0.06, 1.3, 2.0, -1.4, 0x59626a, "metal"); b.box(0.42, 0.3, 0.1, 1.1, 1.75, -1.35, 0x14181c, "matte");
     b.box(0.5, 1.3, 0.5, 2.5, 0.65, -2.3, 0xcbd1d6); b.box(0.45, 0.3, 0.1, 2.5, 1.5, -2.02, 0x0d1115, "matte");
     b.box(0.08, 1.6, 0.08, -2.3, 0.8, -0.9, YEL); b.box(0.08, 1.6, 0.08, 2.3, 0.8, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 1.55, -0.9, YEL); b.box(4.6, 0.06, 0.06, 0, 0.55, -0.9, YEL);
     b.box(0.2, 0.04, 0.9, 0, 1.0, -1.2, 0x333b42, "metal");
@@ -90,6 +95,7 @@ function stationModel(n, g) {
   }
   if (n === 6) {   // inspection: gauge table, final-inspection gauge fixture, reject bin
     b.box(2.8, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(2.9, 0.07, 1.3, 0, 0.93, -1.9, 0x2a2f35, "metal");
+    b.box(0.08, 0.9, 0.08, -0.5, 1.4, -1.5, 0xaeb6bd, "metal"); b.box(0.08, 0.9, 0.08, 0.9, 1.4, -1.5, 0xaeb6bd, "metal"); b.box(1.5, 0.1, 0.12, 0.2, 1.88, -1.5, 0xaeb6bd, "metal"); b.cyl(0.03, 0.03, 0.4, 0.2, 1.65, -1.5, 0x2a2f35); b.box(0.4, 0.3, 0.04, 1.4, 1.5, -2.45, 0x14181c);
     b.box(0.9, 0.5, 0.6, 0.2, 1.2, -1.9, 0xaeb6bd, "metal"); b.box(0.15, 0.5, 0.15, 0.2, 1.6, -1.9, BLUE); b.box(0.9, 0.5, 0.05, -0.9, 1.5, -2.45, 0x14181c);
     b.box(0.9, 0.7, 0.8, 2.4, 0.35, -1.9, RED, "matte"); b.box(0.82, 0.04, 0.72, 2.4, 0.72, -1.9, 0x1a1f24, "matte");
     b.box(0.9, 0.7, 0.8, -2.4, 0.35, -1.9, 0x3b7ea1, "matte");
@@ -97,6 +103,7 @@ function stationModel(n, g) {
   if (n === 7) {   // packaging and labeling: table, label printer, three label rolls, cartons
     b.box(3.4, 0.9, 1.2, 0, 0.45, -1.9, GRY); b.box(3.5, 0.07, 1.3, 0, 0.93, -1.9, 0xd7dcdf, "metal");
     b.box(0.8, 0.4, 0.6, -0.9, 1.17, -2.0, 0x2a2f35); b.box(0.5, 0.05, 0.5, -0.9, 1.4, -2.0, 0x3d474f, "metal");
+    b.box(0.08, 1.2, 0.08, 1.9, 1.5, -2.3, 0x59626a, "metal"); b.box(1.0, 0.07, 0.07, 1.4, 2.1, -2.3, 0x59626a, "metal"); b.box(0.4, 0.25, 0.3, 0.95, 1.95, -2.3, 0x2d5a8a, "paint"); b.box(0.12, 0.3, 0.12, 0.95, 1.7, -2.3, 0xe5533d, "paint");
     [0x4aa3df, 0xe8b83a, 0xe5533d].forEach((c, i) => { b.cyl(0.2, 0.2, 0.16, 0.35 + i * 0.5, 1.08, -2.2, c, "matte", Math.PI / 2, 0, 18); });
     for (let i = 0; i < 6; i++) b.box(0.9, 0.55, 0.7, 2.7, 0.3 + i % 3 * 0.57, -1.9 + Math.floor(i / 3) * 0.0, 0xb8905a, "matte");
     b.box(0.9, 0.55, 0.7, -2.5, 0.3, -1.9, 0xb8905a, "matte");
@@ -132,46 +139,47 @@ export function buildBelt(parent) {
 export function toolProp(id) {
   const g = new THREE.Group(), b = new Mb(); let glow = null, bar = null;
   const lamp = (x, y, z, c, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r || 0.06, 12, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.8 })); m.position.set(x, y, z); g.add(m); return m; };
-  if (id === "keyed") { b.box(1.1, 0.34, 0.7, 0, 0.17, 0, 0x3b4148, "metal"); b.box(0.5, 0.06, 0.4, 0, 0.37, 0, 0x555f68, "metal"); b.box(0.22, 0.2, 0.12, 0.2, 0.5, 0, 0xe8b83a, "metal"); }
-  else if (id === "pins") { b.box(0.9, 0.08, 0.6, 0, 0.04, 0, 0x555f68, "metal"); b.cyl(0.05, 0.05, 0.4, -0.25, 0.28, -0.1, 0xe8b83a); b.cyl(0.05, 0.05, 0.4, 0.28, 0.28, 0.15, 0xe8b83a); b.cyl(0.03, 0.03, 0.3, 0.0, 0.23, -0.2, 0xe8b83a); }
-  else if (id === "guide") { b.box(0.08, 0.35, 0.7, -0.35, 0.18, 0, 0x4aa3df, "metal", 0.35); b.box(0.08, 0.35, 0.7, 0.35, 0.18, 0, 0x4aa3df, "metal", -0.35); b.box(0.9, 0.05, 0.6, 0, 0.03, 0, 0x555f68, "metal"); }
-  else if (id === "presence") { b.cyl(0.04, 0.04, 1.6, 0, 0.8, 0, 0x59626a); b.box(0.5, 0.05, 0.05, 0, 1.55, 0.2, 0x59626a, "metal"); b.box(0.16, 0.12, 0.2, 0, 1.5, 0.45, 0x2d5a8a, "paint"); glow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.75, 14, 1, true), new THREE.MeshBasicMaterial({ color: 0x5dd5ff, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })); glow.position.set(0, 1.1, 0.45); g.add(glow); }
+  if (id === "keyed") { b.box(1.2, 0.06, 0.8, 0, 0.03, 0, 0x2f353b, "metal"); [[0, -0.28, 0.72, 0.07], [-0.36, -0.02, 0.07, 0.55], [0.36, -0.02, 0.07, 0.55], [-0.24, 0.26, 0.24, 0.07], [0.24, 0.26, 0.24, 0.07]].forEach(([x, z, w, d]) => b.box(w, 0.2, d, x, 0.16, z, YEL, "paint")); b.box(0.14, 0.2, 0.14, 0.28, 0.16, -0.18, ORG, "paint"); b.box(0.5, 0.01, 0.38, -0.02, 0.07, 0, 0x14181c, "matte"); glow = lamp(-0.5, 0.2, 0.32, 0xe5533d, 0.045); }
+  else if (id === "pins") { b.box(1.2, 0.06, 0.8, 0, 0.03, 0, 0x2f353b, "metal"); b.cyl(0.075, 0.075, 0.3, -0.28, 0.21, -0.05, YEL, "paint"); b.cyl(0.045, 0.045, 0.3, 0.3, 0.21, 0.12, YEL, "paint"); b.cyl(0.095, 0.095, 0.03, -0.28, 0.075, -0.05, ORG, "paint"); b.box(0.5, 0.02, 0.38, 0.0, 0.07, 0.0, 0x14181c, "matte"); glow = lamp(-0.5, 0.2, 0.32, 0xe5533d, 0.045); }
+  else if (id === "guide") { b.box(1.2, 0.06, 0.8, 0, 0.03, 0, 0x2f353b, "metal"); b.box(0.07, 0.26, 0.62, -0.33, 0.19, 0.0, 0x4aa3df, "paint", 0.32); b.box(0.07, 0.26, 0.62, 0.33, 0.19, 0.0, 0x4aa3df, "paint", -0.32); b.box(0.45, 0.2, 0.08, 0, 0.16, -0.3, 0x4aa3df, "paint"); glow = lamp(-0.5, 0.2, 0.32, 0xe5533d, 0.045); }
+  else if (id === "presence") { [-0.3, 0.3].forEach((z, i) => { b.cyl(0.035, 0.035, 0.85, 0, 0.425, z, 0x59626a); b.box(0.14, 0.2, 0.16, 0, 0.86, z, i ? 0x1d2a35 : 0x2d5a8a, "paint"); b.cyl(0.035, 0.035, 0.03, 0, 0.86, z - Math.sign(z) * 0.09, i ? 0x8fd6ff : 0x5dd5ff, "metal", Math.PI / 2); }); b.box(0.2, 0.03, 0.9, 0, 0.01, 0, 0x2f353b, "metal"); glow = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0x5dd5ff, transparent: true, opacity: 0.95 })); glow.rotation.x = Math.PI / 2; glow.position.set(0, 0.86, 0); g.add(glow); }
   else if (id === "counter") { b.cyl(0.03, 0.03, 1.3, 0, 0.65, 0, 0x59626a); b.box(0.5, 0.34, 0.14, 0, 1.4, 0, 0x2a2f35); screen(g, 0.4, 0.2, 0, 1.4, 0.075, ["COUNT 4/4"], "#0b1a12", "#5df29a"); }
-  else if (id === "barcode") { b.box(0.1, 2.0, 0.1, 0, 1.0, -0.8, DARK); b.box(0.1, 2.0, 0.1, 0, 1.0, 0.8, DARK); b.box(0.2, 0.14, 1.8, 0, 2.0, 0, DARK); glow = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 1.2), new THREE.MeshBasicMaterial({ color: 0xff3030, transparent: true, opacity: 0.7 })); glow.position.set(0, 1.5, 0); glow.rotation.x = -Math.PI / 2; g.add(glow); b.box(0.12, 0.3, 0.4, 0, 1.75, 0.82, 0x14181c); }
+  else if (id === "barcode") { b.box(0.1, 1.5, 0.1, 0, 0.75, -0.8, DARK); b.box(0.1, 1.5, 0.1, 0, 0.75, 0.8, DARK); b.box(0.2, 0.14, 1.8, 0, 1.5, 0, DARK); b.box(0.3, 0.22, 0.34, 0, 1.38, 0, 0x2d5a8a, "paint"); b.box(0.16, 0.14, 0.04, 0, 1.28, 0.0, 0xff3030, "metal"); b.box(0.12, 0.3, 0.4, 0, 1.25, 0.82, 0x14181c); glow = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 1.1), new THREE.MeshBasicMaterial({ color: 0xff3030, transparent: true, opacity: 0.8 })); glow.position.set(0, 1.2, 0); glow.rotation.x = -Math.PI / 2; g.add(glow); }
   else if (id === "vision") { b.box(0.1, 2.3, 0.1, 0, 1.15, -0.8, GRY); b.box(0.1, 2.3, 0.1, 0, 1.15, 0.8, GRY); b.box(0.14, 0.12, 1.8, 0, 2.3, 0, GRY); b.box(0.32, 0.22, 0.32, 0, 2.1, 0, 0x14181c); b.cyl(0.19, 0.19, 0.06, 0, 1.96, 0, 0xf4f4f4, "matte"); glow = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.95, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide })); glow.position.set(0, 1.45, 0); g.add(glow); }
   else if (id === "seqv") { b.box(0.16, 1.5, 0.16, 0, 0.75, 0, DARK); for (let i = 0; i < 5; i++) lamp(0, 0.35 + i * 0.25, 0.1, 0x2fb870, 0.07); b.box(0.5, 0.16, 0.1, 0, 1.6, 0.05, 0x14181c); }
   else if (id === "warn") { b.cyl(0.04, 0.04, 1.2, 0, 0.6, 0, 0x59626a); glow = lamp(0, 1.4, 0, 0xe5533d, 0.1); lamp(0, 1.22, 0, 0xe8b83a, 0.09); b.cyl(0.11, 0.11, 0.04, 0, 1.16, 0, 0x14181c); }
-  else if (id === "interlock") { b.box(0.14, 1.3, 0.14, 0, 0.65, -0.8, YEL); b.box(0.14, 1.3, 0.14, 0, 0.65, 0.8, YEL); bar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 1.6), mat(RED, 0.5)); bar.position.set(0, 1.4, 0); g.add(bar); b.box(0.2, 0.3, 0.26, 0, 1.0, 0.8, 0x14181c); glow = lamp(0, 1.25, 0.8, 0xe8b83a, 0.06); }
-  else if (id === "holder") { b.box(1.1, 0.22, 0.6, 0, 0.11, 0, 0x30363c); b.box(0.4, 0.1, 0.4, -0.27, 0.25, 0, 0xe8b83a); b.cyl(0.22, 0.22, 0.12, 0.27, 0.27, 0, 0x4aa3df, "paint", 0, 0, 20); }
+  else if (id === "interlock") { b.box(0.14, 1.7, 0.14, 0, 0.85, -0.8, YEL); b.box(0.14, 1.7, 0.14, 0, 0.85, 0.8, YEL); b.box(0.14, 0.14, 1.74, 0, 1.7, 0, YEL); b.box(0.22, 0.34, 0.28, 0, 1.3, 0.8, 0x14181c); b.box(0.04, 0.12, 0.12, 0.13, 1.35, 0.8, 0xe8b83a, "paint"); b.box(0.04, 0.1, 0.1, 0.13, 1.2, 0.8, RED, "paint"); bar = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xe0701f, roughness: 0.5, transparent: true, opacity: 0.55 })); bar.position.set(0, 1.5, 0); g.add(bar); glow = lamp(0, 1.82, 0.8, 0xe8b83a, 0.07); }
+  else if (id === "holder") { b.box(1.2, 0.06, 0.8, 0, 0.03, 0, 0x2f353b, "metal"); b.box(1.05, 0.2, 0.62, 0, 0.16, 0, 0x4a525b, "metal"); b.box(0.42, 0.04, 0.42, -0.27, 0.27, 0, 0x0d1115, "matte"); b.cyl(0.19, 0.19, 0.04, 0.27, 0.27, 0, 0x0d1115, "matte", 0, 0, 24); b.box(0.46, 0.02, 0.46, -0.27, 0.265, 0, YEL, "paint"); b.cyl(0.215, 0.215, 0.02, 0.27, 0.265, 0, YEL, "paint", 0, 0, 24); glow = lamp(0, 0.2, 0.34, 0xe5533d, 0.045); }
   else if (id === "checklist") { b.cyl(0.03, 0.03, 1.1, 0, 0.55, 0, 0x59626a); b.box(0.5, 0.36, 0.05, 0, 1.2, 0, 0x14181c); screen(g, 0.44, 0.3, 0, 1.2, 0.03, ["[x] Step 1", "[x] Step 2", "[ ] Step 3"], "#10202c", "#8fd6ff"); }
   else if (id === "prodid") { b.box(0.22, 1.2, 0.22, 0, 0.6, 0, GRY); b.box(0.45, 0.45, 0.12, 0, 1.35, 0.1, 0x14181c); glow = lamp(0, 1.35, 0.17, 0x5dd5ff, 0.07); b.cyl(0.18, 0.18, 0.02, 0, 1.6, 0.1, 0x5dd5ff, "metal", Math.PI / 2); }
   else if (id === "recipe") { b.box(0.16, 1.1, 0.16, 0, 0.55, 0, GRY); b.box(0.62, 0.42, 0.08, 0, 1.25, 0, 0x14181c); screen(g, 0.54, 0.34, 0, 1.25, 0.05, ["RECIPE R-45", "OK 150-170"], "#10202c", "#8fd6ff"); }
   else if (id === "autorej") { b.box(0.14, 0.14, 1.0, 0, 1.3, 1.3, GRY, "metal"); glow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.34, 0.5), mat(RED, 0.5)); glow.position.set(0, 1.1, 0.95); g.add(glow); b.box(1.0, 0.5, 0.9, 0, 0.25, -1.9, RED, "matte"); b.box(0.92, 0.04, 0.82, 0, 0.5, -1.9, 0x1a1f24, "matte"); }
   else if (id === "visual") { b.box(0.05, 1.3, 0.05, 0, 0.65, 0, 0x59626a); b.box(0.7, 0.5, 0.04, 0, 1.3, 0, 0xf4f4f0, "matte"); b.box(0.2, 0.12, 0.05, -0.2, 1.4, 0.02, 0xe5533d, "matte"); b.box(0.2, 0.12, 0.05, 0.1, 1.4, 0.02, 0x4aa3df, "matte"); b.box(0.5, 0.05, 0.05, 0, 1.2, 0.02, 0x2a2f35, "matte"); }
-  else if (id === "pmv") { b.box(0.5, 0.06, 0.6, 0, 0.03, 0, GRY); b.box(0.22, 0.34, 0.12, 0, 0.23, 0, ORG); b.box(0.08, 0.1, 0.22, 0, 0.35, 0.15, 0x2a2f35); glow = lamp(0, 0.4, 0.02, 0x5df29a, 0.04); }
+  else if (id === "pmv") { b.box(0.9, 0.05, 0.5, 0, 0.025, 0, 0x2f353b, "metal"); b.box(0.3, 0.34, 0.14, 0, 0.22, 0, ORG, "paint"); b.box(0.1, 0.1, 0.34, 0, 0.42, 0.15, 0x2a2f35, "metal"); b.box(0.34, 0.2, 0.04, 0.0, 0.25, 0.09, 0x14181c, "matte"); glow = lamp(0.1, 0.35, 0.08, 0x5df29a, 0.035); }
   else if (id === "monitor") { b.cyl(0.03, 0.03, 1.2, 0, 0.6, 0, 0x59626a); b.cyl(0.24, 0.24, 0.08, 0, 1.3, 0, 0x14181c, "matte", Math.PI / 2); screen(g, 0.34, 0.3, 0, 1.3, 0.05, ["PRESS 160", "FEED 0.20"], "#10202c", "#8fd6ff"); }
   const LOW = { keyed: 1, pins: 1, guide: 1, holder: 1, pmv: 1 }; let ghost = null;
-  if (LOW[id]) {
-    const dev = new THREE.Group(); b.build(dev); dev.position.y = 0.5; g.add(dev);
-    const pb = new Mb(); pb.box(1.3, 0.5, 0.95, 0, 0.25, 0, 0x3b4148, "metal"); pb.box(1.34, 0.05, 0.99, 0, 0.5, 0, YEL, "paint"); pb.build(g);
-    if (id !== "pmv") { ghost = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.26, 0.36), new THREE.MeshStandardMaterial({ color: 0xe5533d, roughness: 0.5, transparent: true, opacity: 0.85 })); ghost.visible = false; g.add(ghost); }
-  } else b.build(g);
+  b.build(g);
+  if (LOW[id] && id !== "pmv") {
+    ghost = new THREE.Group(); const pm = new THREE.MeshStandardMaterial({ color: 0xaab4bd, roughness: 0.35, metalness: 0.7 });
+    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.36), pm); const tb = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.12), pm); tb.position.set(-0.3, 0, 0.1); const ln = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.02, 0.38), new THREE.MeshStandardMaterial({ color: 0xe5533d, roughness: 0.5 })); ln.position.y = -0.08;
+    [bl, tb, ln].forEach((m) => { m.castShadow = true; ghost.add(m); }); ghost.visible = false; g.add(ghost);
+  }
   const sides = []; g.traverse((o) => { if (o.isMesh && o.material && o.material.emissive && o !== glow) sides.push(o); });
   const prop = { group: g, glow, t: 0, col: null };
   prop.pulse = function (hex) { prop.t = 1; prop.col = new THREE.Color(hex); };
   prop.update = function (dt) {
     if (prop.pop != null && prop.pop < 1) { prop.pop = Math.min(1, prop.pop + dt * 1.6); const x = prop.pop, k2 = 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); g.scale.setScalar(Math.max(0.01, (prop.target || 1.7) * k2)); }
     if (prop.t > 0) prop.t = Math.max(0, prop.t - dt * 1.4);
-    const k = prop.t; if (glow && glow.material) { if (glow.material.emissive) { glow.material.emissiveIntensity = 0.8 + k * 3; if (prop.col && k > 0) glow.material.emissive.copy(prop.col); } else if (glow.material.opacity != null && glow.material.transparent) { glow.material.opacity = (id === "barcode" ? 0.7 : 0.12) + k * 0.5; if (prop.col && k > 0) glow.material.color.copy(prop.col); } }
+    const k = prop.t; if (glow && glow.material) { if (glow.material.emissive) { glow.material.emissiveIntensity = 0.8 + k * 3; if (prop.col && k > 0) glow.material.emissive.copy(prop.col); } else if (glow.material.opacity != null && glow.material.transparent) { glow.material.opacity = (id === "barcode" ? 0.7 : id === "presence" ? 0.9 : 0.12) + k * 0.5; if (prop.col && k > 0) glow.material.color.copy(prop.col); } }
     if (id === "autorej" && glow) glow.position.z = 0.95 - k * 0.75;
     if (prop.anim) prop.anim(k);
   };
   if (glow && glow.material && !glow.material.emissive && glow.material.color) prop.base = glow.material.color.clone();
   prop.anim = function (k) {
     const u = 1 - k;
-    if (ghost) { ghost.visible = k > 0.02; if (k > 0.02) { ghost.position.set((Math.sin(u * 28) * 0.05) * k, 1.05 + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.1)) + (1 - Math.min(1, u * 3)) * 0.15, 0); ghost.rotation.z = Math.sin(u * 30) * 0.18 * k; } }
-    if (bar) bar.position.y = 1.4 - 0.55 * Math.min(1, k * 3);
-    if (id === "barcode" && glow) glow.position.y = k > 0.02 ? 0.95 + 1.0 * k : 1.5;
+    if (ghost) { ghost.visible = k > 0.02; if (k > 0.02) { ghost.position.set((Math.sin(u * 28) * 0.05) * k, 0.3 + 0.4 * Math.sin(Math.PI * Math.min(1, u * 1.1)) + (1 - Math.min(1, u * 3)) * 0.12, 0); ghost.rotation.z = Math.sin(u * 30) * 0.18 * k; } }
+    if (bar) bar.position.y = 1.5 - 0.5 * Math.min(1, k * 3);
+    if (id === "barcode" && glow) glow.position.y = k > 0.02 ? 0.92 + 0.5 * k : 1.2;
     if (glow && glow.material && prop.base) { if (k > 0.02 && prop.col) glow.material.color.copy(prop.col); else glow.material.color.copy(prop.base); }
   };
   return prop;
@@ -212,9 +220,15 @@ function decorate(root) {
     for (let k = 0; k < 5; k++) d.box(0.7, 0.34, 0.5, x - 2.3 + k * 1.15, 1.17, z + 0.1, [BLUE, RED, YEL, GRN, ORG][(i + k) % 5], "paint"); d.box(0.9, 0.5, 0.7, x + 1.2, 1.25, z - 0.2, 0xb8905a, "matte"); }
   // parked pallet jack and a tool cart
   d.box(0.6, 0.12, 1.5, 12, 0.2, 18.6, YEL, "paint"); d.box(0.1, 1.1, 0.1, 12, 0.7, 17.9, GRY, "paint"); d.box(0.9, 0.9, 0.7, 20.2, 0.5, 18.5, RED, "paint");
+  // steel columns with yellow bases down both sides of the machine area, a crane runway beam, tote stacks and floor stock
+  for (let x = -45; x <= 45; x += 15) [-16.5, 16.5].forEach((z) => { d.box(0.5, 6.4, 0.5, x, 3.2, z, 0x3b4a5a, "paint"); d.box(0.9, 0.5, 0.9, x, 0.25, z, YEL, "paint"); d.box(0.8, 0.12, 0.8, x, 6.4, z, 0x2d3640, "metal"); });
+  for (let k = 0; k < 2; k++) [-16.5, 16.5].forEach((z) => d.box(100, 0.45, 0.35, 0, 6.0 + k * 0.0, z, 0x59626a, "metal"));
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) d.box(1.1, 0.5, 0.8, -46 + i * 1.3, 0.25 + k * 0.52, -12.5, [BLUE, GRY, ORG, 0x3b7ea1][(i + k) % 4], "paint");
+  for (let i = 0; i < 3; i++) { d.box(1.2, 0.14, 1.0, 22 + i * 1.5, 0.07, -12.8, PAL, "matte"); for (let k = 0; k < 4; k++) d.box(0.52, 0.42, 0.9, 21.7 + i * 1.5 + (k % 2) * 0.55, 0.35 + Math.floor(k / 2) * 0.43, -12.8, CAR[(i + k) % 3], "matte"); }
+  for (let i = 0; i < 3; i++) { d.box(1.2, 0.14, 1.0, 20 + i * 1.5, 0.07, 13, PAL, "matte"); d.box(1.1, 0.7, 0.9, 20 + i * 1.5, 0.5, 13, 0x8f9aa5, "metal"); }
   d.build(root, false);
   // banner on the north wall
-  const bn = tex(1024, 192, (g, w, h) => { g.fillStyle = "#1c3f66"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8b83a"; g.fillRect(0, h - 14, w, 14); g.fillStyle = "#f4f1ea"; g.font = "bold 74px 'IBM Plex Sans',Arial"; g.fillText("PREVENT THE ERROR.", 40, 92); g.font = "600 44px 'IBM Plex Sans',Arial"; g.fillStyle = "#e8d9a8"; g.fillText("Protect the quality.   Zero defects start at the source.", 40, 152); });
+  const bn = tex(1024, 192, (g, w, h) => { g.fillStyle = "#1c3f66"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8b83a"; g.fillRect(0, h - 14, w, 14); g.fillStyle = "#f4f1ea"; g.font = "bold 74px 'IBM Plex Sans',Arial"; g.fillText("PREVENT THE ERROR.", 40, 92); g.font = "600 44px 'IBM Plex Sans',Arial"; g.fillStyle = "#e8d9a8"; g.fillText("Protect the quality at the source.", 40, 152); });
   const bm = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 2.53), new THREE.MeshStandardMaterial({ map: bn, roughness: 0.7 })); bm.position.set(-8, 5.5, -27.95); root.add(bm);
 }
 
@@ -265,11 +279,14 @@ export function buildFactory(opts) {
 
 /* Install the plan: props appear at the chosen station, one per tool. */
 export function applyPlan(F, plan) {
-  Object.values(F.st).forEach((S) => { S.props.forEach((p) => S.group.remove(p.group)); S.props = []; });
+  Object.values(F.st).forEach((S) => { S.props.forEach((p) => S.group.remove(p.group)); S.props = []; S.nlow = 0; });
   const used = {};
   plan.tools.forEach((q) => {
     const S = F.st[q.st]; if (!S) return; const j = used[q.st] || 0; used[q.st] = j + 1;
-    const p = toolProp(q.id); p.id = q.id; const gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1 }[q.id]; p.group.position.set(-2.6 + (j % 5) * 1.15, 0, gantry ? 0 : 1.25 - (j > 4 ? 0.9 : 0));
-    p.target = 1.9; p.group.scale.setScalar(0.01); p.pop = 0; S.group.add(p.group); S.props.push(p);
+    const p = toolProp(q.id); p.id = q.id; const low = { keyed: 1, pins: 1, guide: 1, holder: 1, pmv: 1 }[q.id], gantry = { barcode: 1, vision: 1, interlock: 1, autorej: 1, presence: 1 }[q.id];
+    if (low) { const jl = (S.nlow = (S.nlow || 0) + 1) - 1; p.group.position.set(q.st === 1 ? 2.4 : -1.0 + (jl % 2) * 2.0, 0.97, -1.8); p.target = 2.0; }
+    else if (gantry) { p.group.position.set(-1.2 + (j % 4) * 1.3, 0, 0); p.target = { barcode: 0.95, vision: 0.85, interlock: 1.0, autorej: 1.0, presence: 1.3 }[q.id]; }
+    else { p.group.position.set(-2.6 + (j % 5) * 1.15, 0, -1.0 - (j > 4 ? 0.0 : 0)); p.target = 1.3; }
+    p.group.scale.setScalar(0.01); p.pop = 0; S.group.add(p.group); S.props.push(p);
   });
 }
