@@ -205,3 +205,15 @@
 :root[data-theme="light"] .lt-spec{color:#29241F!important;background:#F3ECDD}
 :root[data-theme="light"] .lt-buy{border-top-color:#C9BBA7}
 :root[data-theme="light"] .lt-free{color:#6B5F4E!important}
+
+/* Leadership case study cards (Home and Advisory) */
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.cs-card{display:block;padding:22px 24px;border:1px solid var(--line);background:var(--panel);text-decoration:none!important;color:inherit!important}
+.cs-card:hover,.cs-card:focus-visible{border-color:var(--accent)}
+.cs-card .eyebrow{display:block}
+.cs-card b{display:block;font-family:var(--display);font-size:1.3rem;font-weight:400;color:var(--paper);margin:8px 0}
+.cs-card small{display:block;color:var(--t2,var(--t3));font-size:.92rem;line-height:1.6}
+.cs-card .go{display:inline-block;margin-top:12px;color:var(--accent);font-size:.9rem}
+:root[data-theme="light"] .cs-card .go{color:var(--atext)}
+.cs-more{margin-top:22px;font-size:.95rem}
+@media(max-width:860px){.cs-grid{grid-template-columns:1fr}}
