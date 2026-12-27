@@ -76,7 +76,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
- const aux=plan.auxiliary||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
+ const aux=plan.auxiliary||null,weather=plan.weather||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
  if(plan.predictive)row.predictive=structuredClone(plan.predictive)
  if(aux){row.auxiliary=structuredClone(aux);row.maintenance+=aux.cost;for(const w of aux.work)row.events.push(w.id+' · '+w.asset+' · '+(w.type==='CM'?'auxiliary fault / repair':'auxiliary service')+' · '+w.cost+' USD')}
  if(hse){row.hse=structuredClone(hse);if(hse.lineHold)row.events.push('Safety management rolling restriction');if(hse.logisticsHold)row.events.push('Safety management logistics restriction');if(hse.siteHold)row.events.push('Safety management site restriction');for(const a of hse.actions)row.events.push(a.id+' · corrective action scheduled');for(const d of hse.deferred)row.events.push(d.id+' · corrective action deferred')}
@@ -97,9 +97,10 @@ export function next(s,plan,forecast=false,modelFailure=false){
  }
  if(modeled)row.componentCondition.open={...t.components}
  row.condition=conditions[incident]
+ if(weather){row.weatherOps=structuredClone(weather);row.eventCost+=weather.extraCost;if(weather.weather==='Rain'||weather.weather==='Snow')row.events.push(weather.reason+' · '+weather.extraCost+' USD yard preparation')}
  row.opening=t.stock??350
- row.received=event===1||workforce?.receivingHold||hse?.logisticsHold?0:(plan.delivery??240)
- row.expedited=plan.rush&&!workforce?.receivingHold&&!hse?.logisticsHold?120:0
+ row.received=event===1||workforce?.receivingHold||hse?.logisticsHold||weather?.closed?0:(plan.delivery??240)*(weather?.deliveryFactor??1)
+ row.expedited=plan.rush&&!workforce?.receivingHold&&!hse?.logisticsHold&&!weather?.closed?120*(weather?.deliveryFactor??1):0
  row.slitLimit=(event===4&&!workforce?160:320)+(plan.second?160:0)
  if(workforce?.slitLimit!=null)row.slitLimit=Math.min(row.slitLimit,workforce.slitLimit+(plan.second?160:0))
  if(aux)row.slitLimit*=aux.slitFactor
@@ -123,7 +124,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(aux?.inspectHold)row.events.push('Auxiliary inspection restriction · no dispatch or release verification')
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
- row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))-(aux?.slotReduction||0))
+ row.slots=row.inspectionHold||workforce?.dispatchHold||hse?.logisticsHold||plan.qaGlobalHold||weather?.closed?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))-(aux?.slotReduction||0)-(weather?.slotReduction||0))
  row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900+(row.physical?.freight||0)
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
