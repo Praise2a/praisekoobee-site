@@ -1,6 +1,6 @@
 /* Lean Sensei shared 3D kit: textures, geometry builder, people, forklift, machine models and an industrial hall, built from basic shapes and canvas drawing.
    three.js r188 (MIT) from /lean-games/vendor/three/. The models are taken from the Theory of Constraints academy view (tc-3d.js) so every course looks like the same plant.
-   window.LS3D = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK } */
+   window.LS3D = { truckRig, THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK } */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -243,7 +243,7 @@ function stage(host, opts) {
   try { renderer = opts.renderer || new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opts.capture }); } catch (e) { return null; }
   if (!renderer || !renderer.getContext()) return null;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cv = renderer.domElement; cv.className = "tc3d-canvas"; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", opts.label || "Real-time 3D view. The table beside it lists the same figures."); cv.tabIndex = 0; host.appendChild(cv);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1917); scene.fog = new THREE.Fog(0x1a1917, 70, 170);
   const pm = opts.renderer ? { dispose() {} } : new THREE.PMREMGenerator(renderer);
@@ -266,6 +266,33 @@ function stage(host, opts) {
   cv.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || !S.pickFn) return; const r = cv.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam); const hits = ray.intersectObjects(S.pickBoxes, false), hit = hits.find((q) => !q.object.userData.low) || hits[0]; if (hit) S.pickFn(hit.object.userData.id); }); /* a box marked userData.low (a wide catch zone) gives way to any other pick box further along the same ray */
   cv.addEventListener("keydown", (e) => { const k = e.key; if (k === "ArrowLeft") S.nudge(0.12); else if (k === "ArrowRight") S.nudge(-0.12); else if (k === "ArrowUp") S.nudge(0, 0.88); else if (k === "ArrowDown") S.nudge(0, 1.14); else return; e.preventDefault(); });
   return S;
+}
+
+
+/* ---------- truck rig: tractor + box trailer with spinning wheels, lights, and a drive-in/dwell/drive-out runner. Local +x is forward. ---------- */
+function truckRig(M, opts) {
+  opts = opts || {}; const B = builder(), cab = opts.cab || 0x2f5d8c, box = opts.box || 0xe6e2da;
+  B.bx("p", 9, 2.7, 2.5, -2.2, 2.45, 0, box); B.bx("x", 9.05, 0.22, 2.55, -2.2, 3.9, 0, 0xcfcac0); B.bx("x", 9.0, 0.3, 2.3, -2.2, 1.0, 0, 0x2a2b2c);
+  B.bx("p", 2.5, 2.3, 2.4, 3.9, 2.0, 0, cab); B.bx("p", 1.5, 1.0, 2.3, 4.3, 3.45, 0, cab); B.bx("x", 0.06, 0.8, 2.0, 5.07, 3.4, 0, 0x1a2430);
+  B.bx("x", 0.1, 0.3, 0.5, 5.12, 1.5, 0.75, 0xfff2c4); B.bx("x", 0.1, 0.3, 0.5, 5.12, 1.5, -0.75, 0xfff2c4); B.bx("x", 0.08, 0.35, 2.5, -6.75, 0.9, 0, 0x2a2b2c);
+  B.bx("x", 0.1, 0.25, 0.4, -6.78, 1.3, 0.9, 0xd33a2f); B.bx("x", 0.1, 0.25, 0.4, -6.78, 1.3, -0.9, 0xd33a2f);
+  const g = toGroup(B, M, true), wheels = [], wm = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.9 }), hm = new THREE.MeshStandardMaterial({ color: 0x8c9399, roughness: 0.5, metalness: 0.5 });
+  [[-5.3, 1.05], [-5.3, -1.05], [-3.9, 1.05], [-3.9, -1.05], [4.2, 1.05], [4.2, -1.05]].forEach((w) => { const t = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.42, 20), wm), h = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.44, 10), hm); m.rotation.x = h.rotation.x = Math.PI / 2; t.add(m, h); t.position.set(w[0], 0.55, w[1]); m.castShadow = true; g.add(t); wheels.push(t); });
+  const R = { group: g, wheels, state: 0, t: 0, run: null, heading: 0, speed: 0 };
+  /* run: {pts:[[x,z],...] path to follow, dock: index of the stop point, dwell seconds, v metres per second} */
+  R.start = (run) => { R.run = Object.assign({ v: 7, dwell: 3 }, run); R.i = 0; R.state = 1; R.t = 0; R.d = 0; g.visible = true; R.at(R.run.pts[0], R.run.pts[1]); g.position.set(R.run.pts[0][0], 0, R.run.pts[0][1]); };
+  R.at = (a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1]; if (Math.hypot(dx, dz) > 1e-6) { const h = Math.atan2(-dz, dx); let d = h - R.heading; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; R.heading += d * 0.25; g.rotation.y = R.heading; } };
+  R.update = (dt) => {
+    if (!R.run) return false; if (R.state === 2) { R.t += dt; if (R.t >= R.run.dwell) { R.state = 1; R.i++; } return true; }
+    const r = R.run, a = r.pts[R.i], b = r.pts[R.i + 1]; if (!b) { R.run = null; R.state = 0; g.visible = false; return false; }
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), last = R.i + 1 === r.dock, first = R.i === r.dock; R.d = R.d || 0;
+    let v = r.v; if (last) v = Math.max(1.2, r.v * Math.min(1, (len - R.d) / 8)); if (first) v = Math.max(1.2, r.v * Math.min(1, R.d / 6 + 0.2));
+    const step = v * dt; R.d += step; wheels.forEach((w) => { w.children.forEach((c) => { c.rotation.z -= step / 0.55; }); });
+    const f = Math.min(1, R.d / len); g.position.set(a[0] + (b[0] - a[0]) * f, 0, a[1] + (b[1] - a[1]) * f); R.at(a, b);
+    if (f >= 1) { R.d = 0; if (R.i + 1 === r.dock) { R.state = 2; R.t = 0; } else R.i++; }
+    return true;
+  };
+  g.visible = false; return R;
 }
 
 /* ---------- hall: floor, cladding walls, columns, roof, lamps, barriers, cabinets. Spans x from xa to xb, width w (z from -w/2 to w/2). Returns {cx, L}. ---------- */
@@ -293,6 +320,6 @@ function hall(S, xa, xb, w, opts) {
   statics.add(toGroup(B, M)); return { cx, L, half };
 }
 
-const kit = { THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK, clearGroup, mergeGeometries, version: 1 };
+const kit = { truckRig, THREE, COL, TEX, rngOf, canvasTex, concrete, cladding, hatch, stencil, tint, builder, MATS, toGroup, person, forkliftModel, KIND, machineModel, moverFor, stackLight, labelSprite, attachLabels, caption, barChart, lineChart, injectCss, stage, hall, webglOK, clearGroup, mergeGeometries, version: 1 };
 window.LS3D = kit; window.dispatchEvent(new Event("ls3d-ready"));
 export default kit;

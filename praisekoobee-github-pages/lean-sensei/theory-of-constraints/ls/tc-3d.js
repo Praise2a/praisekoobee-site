@@ -237,8 +237,7 @@ function create(host, opts) {
     const CB = builder(); CB.bx("p", 1.0, 0.9, BAY_W - 1.6, 0, 0, 0, COL.yellow); CB.bx("p", 1.3, 0.5, 0.8, 0, 0.6, -half + 1.2, 0x2a2b2c); CB.bx("p", 1.3, 0.5, 0.8, 0, 0.6, half - 1.2, 0x2a2b2c); CB.bx("p", 1.5, 0.8, 1.4, 0, -0.75, 0, 0x2a2b2c); CB.cy("m", 0.03, 0.03, 4.0, 0, -3.1, 0, 0x777777); CB.bx("m", 0.4, 0.3, 0.3, 0, -5.1, 0, COL.yellow);
     crane = toGroup(CB, M); crane.position.set(cx, 9.6, 0); dyn.add(crane); crane.userData = { a: xa + 2, b: xb - 2 };
     /* truck at the dock */
-    const TB = builder(); TB.bx("p", 9, 2.6, 2.5, 0, 2.2, 0, 0xe6e2da); TB.bx("p", 2.4, 2.4, 2.4, 5.8, 1.6, 0, 0x2f5d8c); TB.bx("x", 0.05, 0.9, 2.0, 7.02, 2.1, 0, 0x1a2430); [[-3, 1.1], [-3, -1.1], [-1.8, 1.1], [-1.8, -1.1], [5.6, 1.1], [5.6, -1.1]].forEach((w) => TB.cy("x", 0.5, 0.5, 0.35, w[0], 0.5, w[1], 0x161616, "z"));
-    truck = toGroup(TB, M); truck.position.set(xb + 12, 0, 0); truck.rotation.y = Math.PI; dyn.add(truck);
+    truck = kit.truckRig(M, { cab: 0x2f5d8c }); dyn.add(truck.group); truck.xb = xb;
     palletGrp = new THREE.Group(); dyn.add(palletGrp);
     /* forklift on a loop through the aisle */
     fork = forkliftModel(M); dyn.add(fork); fork.userData = { a: xa + 1, b: xb - 1, z: 4.4 };
@@ -303,6 +302,7 @@ function create(host, opts) {
     },
     render(dt) {
       if (disposed) return; dt = Math.min(0.1, dt || 0.016); t += dt;
+      if (truck && truck.update && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { truck.clock = (truck.clock === undefined ? 5 : truck.clock) - dt; if (truck.clock <= 0 && !truck.run) { truck.clock = 18; const X = truck.xb; truck.start({ pts: [[X + 60, -16], [X + 32, -6], [X + 14, 0], [X + 34, 14], [X + 70, 22]], dock: 2, dwell: 3, v: 10 }); } truck.update(dt); }
       const w = host.clientWidth || 640, h = host.clientHeight || 400; if (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
       ctl.update();
       if (crane) { const u = crane.userData; crane.position.x = u.a + (u.b - u.a) * (0.5 + 0.5 * Math.sin(t * 0.05)); }
