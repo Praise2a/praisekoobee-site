@@ -268,3 +268,11 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 #fyTalent fieldset article select{max-width:100%;white-space:normal}
 #fyDisruptions .workforceRecord{align-items:center;gap:12px;margin:8px 0}
 @media(max-width:650px){#fyTalent fieldset,#fyDisruptions fieldset{display:grid;grid-template-columns:minmax(0,1fr)}#fyTalent fieldset select,#fyDisruptions fieldset select{max-width:100%}#fyDisruptions .workforceRecord{flex-wrap:wrap}}
+
+/* Portable campaign transfer: an isolated, keyboard-accessible modal. */
+.portableCampaign{width:min(710px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid #b3c7cd;border-radius:14px;padding:20px;color:#193d50;background:#f9fcfc;box-shadow:0 20px 80px #10293955;font-family:inherit}
+.portableCampaign::backdrop{background:#17323e99}.portableCampaign header{background:linear-gradient(130deg,#15384b,#327477);color:white;border-radius:9px;padding:17px}.portableCampaign header h2{margin:5px 0;color:white}.portableCampaign header small{letter-spacing:.08em;color:#c7ebee}
+.portableCampaign section{border:1px solid #c4d5da;border-radius:9px;padding:14px;margin-top:14px;background:white}.portableCampaign label{display:grid;gap:6px;font-size:13px;font-weight:600}.portableCampaign input[type=file]{max-width:100%;padding:7px;border:1px solid #b4cbd0;border-radius:6px}
+.portableCampaign .portableActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.portableCampaign button{font:inherit;border:1px solid #9ab4bf;background:white;color:#1b475b;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:600}.portableCampaign button:disabled{opacity:.48;cursor:not-allowed}.portableCampaign #portableRestore:not(:disabled){background:#17625c;color:white;border-color:#17625c}
+.portableSummary{background:#edf5f5;border-radius:7px;padding:12px;margin:12px 0;overflow-wrap:anywhere}.portableSummary p{margin:6px 0}.portableSummary h4{margin:0 0 6px}.portableCampaign label.portableConfirm{display:flex;align-items:flex-start;gap:8px}.portableCampaign #portableStatus{min-height:20px;color:#275c63}.portableCampaign .alert{color:#744821;background:#fff5df;padding:8px;border-radius:5px}
+@media(max-width:600px){.portableCampaign{padding:12px}.portableCampaign .portableActions button{flex:1 1 100%}}

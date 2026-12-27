@@ -50,8 +50,50 @@ export async function writeArchive(storage,key,snapshot,expectedRevision){
  // The existing localStorage entry remains authoritative until this pointer update.
  // If the tab lost its revision lease, do not replace the newer entry.
  if(storage.getItem(key)!==original){archiveDelete(archiveKey).catch(()=>{});throw Error('Another tab has newer campaign progress.')}
- const pointer={format:archiveFormat,uid:snapshot.uid,index:snapshot.index,revision:snapshot.revision,archiveKey,previous:isArchive(previous)?previous.archiveKey:null}
+ const pointer={format:archiveFormat,uid:snapshot.uid,index:snapshot.index,revision:snapshot.revision,archiveKey,previous:isArchive(previous)?previous.archiveKey:null,...(isArchive(previous)&&previous.restoreBackup?{restoreBackup:previous.restoreBackup}:{})}
  try{storage.setItem(key,JSON.stringify(pointer))}catch(e){archiveDelete(archiveKey).catch(()=>{});throw e}
  if(isArchive(previous)&&previous.previous)archiveDelete(previous.previous).catch(()=>{})
  return pointer
+}
+
+// The current revision before an explicit import is retained separately from
+// rolling autosave revisions; autosaves never delete this recovery copy.
+export async function readRestoreBackup(storage,key){
+ const stored=parseStored(storage.getItem(key)),ref=stored?.restoreBackup
+ if(!isArchive(stored)||!ref)return null
+ const value=await archiveGet(ref.key)
+ if(!value||value.uid!==ref.uid||value.index!==ref.index||value.revision!==ref.revision)throw Error('Pre-restore recovery copy could not be verified.')
+ return value
+}
+export async function restoreArchive(storage,key,candidate,expectedRaw){
+ const original=storage.getItem(key)
+ if(original!==expectedRaw)throw Error('Another tab changed the campaign. Reopen before restoring.')
+ const previous=parseStored(original)
+ const existing=await readCampaign(storage,key)
+ const revision=(previous?.revision??0)+1
+ // A restored instance gets a fresh identity, so recommendations from old
+ // open engineering lab tabs cannot silently attach to the imported campaign.
+ const snapshot={...candidate,uid:token(),revision}
+ const archiveKey=snapshot.uid+':'+revision+':'+token()
+ let rescue=null,createdRescue=false
+ try{
+  if(existing){
+   const rescueKey=isArchive(previous)?previous.archiveKey:'pre-restore:'+token()
+   if(!isArchive(previous)){await archivePut(rescueKey,existing);createdRescue=true}
+   rescue={key:rescueKey,uid:existing.uid,index:existing.index,revision:existing.revision}
+  }
+  await archivePut(archiveKey,snapshot)
+  if(storage.getItem(key)!==original)throw Error('Another tab changed the campaign. Reopen before restoring.')
+  const pointer={format:archiveFormat,uid:snapshot.uid,index:snapshot.index,revision,archiveKey,previous:null,restoreBackup:rescue}
+  storage.setItem(key,JSON.stringify(pointer))
+ }catch(e){
+  archiveDelete(archiveKey).catch(()=>{})
+  if(createdRescue)archiveDelete(rescue?.key).catch(()=>{})
+  throw e
+ }
+ // Cleanup is best effort only after the new pointer is committed.
+ if(isArchive(previous)){
+  for(const old of [previous.previous,previous.restoreBackup?.key])if(old&&old!==rescue?.key)archiveDelete(old).catch(()=>{})
+ }
+ return snapshot
 }
