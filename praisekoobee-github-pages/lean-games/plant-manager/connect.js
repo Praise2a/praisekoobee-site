@@ -1,4 +1,5 @@
-import {campaignKey,readJSON} from './campaign.js'
+import {campaignKey} from './campaign.js'
+import {readCampaign} from './campaign-storage.js'
 import {campaignStudyKey,labEvidence,labRecordsCSV,validStudy} from './engineering.js'
 import {names} from './career.js'
 import {prepare} from './fiscal.js'
@@ -45,8 +46,9 @@ function connectUnified(){
  const dock=document.createElement('details');dock.open=true;dock.style.cssText='display:block;background:#102f41;color:white;padding:12px 18px;font:14px/1.6 Arial;margin:0;position:relative;z-index:2'
  dock.innerHTML='<summary style="color:white;cursor:pointer">Plant Manager · unified engineering evidence</summary><div></div><output style="color:#86f2d6;display:block"></output><button type="button" style="padding:8px 12px;background:white;color:#12455c;border-radius:5px">Send recommendation to mill</button> <button type="button" style="padding:8px 12px;background:white;color:#12455c;border-radius:5px">Download actual shift records</button>'
  document.body.prepend(dock);const [summary,text,out,send,download]=dock.children;let value=index<3?null:1
- function refresh(){
-  const c=readJSON(localStorage,campaignKey),g=c?.mills?.[mill];send.disabled=download.disabled=true
+ let version=0
+ async function refresh(){
+  const v=++version;send.disabled=download.disabled=true;let c;try{c=await readCampaign(localStorage,campaignKey)}catch{if(v===version)text.textContent='Campaign archive is currently unavailable.';return}if(v!==version)return;const g=c?.mills?.[mill]
   if(!c||!g||c.uid!==id||c.index!==shift||c.index>=c.limit){text.textContent='This campaign shift is no longer current. Reopen the lab from Engineering Labs in the plant manager.';out.textContent='';return}
   let r;try{r=prepare(g,()=>.99999).log.at(-1)}catch{}
   summary.textContent=names[mill]+' · Shared shift '+(shift+1)+' · '+(g.history||[]).length+' recorded shifts';text.textContent=labEvidence(g,r)[index];download.disabled=false
@@ -54,8 +56,8 @@ function connectUnified(){
   return c
  }
  window.addEventListener('mill-evidence',e=>{value=e.detail;refresh()});window.addEventListener('storage',refresh)
- download.onclick=()=>{const c=refresh();if(!c)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([labRecordsCSV(c.mills[mill],index)],{type:'text/csv'}));a.download=names[mill]+'-'+labs[index]+'-shift-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
- send.onclick=()=>{const c=refresh();if(!c||value===null||c.elapsed)return;const d={campaign:id,mill,shift,lab:index,value,stamp:Date.now()};if(!validStudy(d,c,mill,index))return;try{localStorage.setItem(campaignStudyKey(id,mill,shift,index),JSON.stringify(d));out.textContent='Sent for approval. Return to Plant Manager → Engineering labs.'}catch{out.textContent='Browser storage unavailable.'}}
+ download.onclick=async()=>{const c=await refresh();if(!c)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([labRecordsCSV(c.mills[mill],index)],{type:'text/csv'}));a.download=names[mill]+'-'+labs[index]+'-shift-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ send.onclick=async()=>{const c=await refresh();if(!c||value===null||c.elapsed)return;const d={campaign:id,mill,shift,lab:index,value,stamp:Date.now()};if(!validStudy(d,c,mill,index))return;try{localStorage.setItem(campaignStudyKey(id,mill,shift,index),JSON.stringify(d));out.textContent='Sent for approval. Return to Plant Manager → Engineering labs.'}catch{out.textContent='Browser storage unavailable.'}}
  refresh()
 }
 if(query.has('campaign')&&index>=0)connectUnified();else if(query.has('mill')&&index>=0)connect()

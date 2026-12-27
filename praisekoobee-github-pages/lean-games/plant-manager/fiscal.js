@@ -2,11 +2,12 @@ import {pipe,initial,next,events,drawEvent,jobs,machines} from './engine.js'
 import {renew} from './annual.js'
 import {panel} from './safety.js'
 import {names} from './career.js'
-import {campaignKey,legacySources,readJSON,createCampaign,advanceCampaign,setClock,extendCampaign,reportRow,expenses,date,stamp,storageLabel} from './campaign.js'
+import {campaignKey,legacySources,createCampaign,advanceCampaign,setClock,extendCampaign,reportRow,expenses,date,stamp,storageLabel} from './campaign.js'
 import {playYear as playLegacyYear} from './legacy-fiscal.js'
 import {livingState,clockLabel,radioMessages,departmentStatus} from './living-yard.js'
 import {campus,campusDepartments} from './campus.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
+import {archiveThreshold,isArchive,parseStored,revisionOf,readCampaign,readPreviousCampaign,writeArchive} from './campaign-storage.js'
 import {financePanel,saveFinanceBudget,financeCSV} from './corporate-finance.js'
 import {enterprisePanel,setManagedSupply,placePurchase,cancelPurchase,plannedCoilDelivery,reconcilePurchases,planMaintenance,cancelMaintenance,dueMaintenance,reconcileMaintenance} from './enterprise.js'
 import {ensureCampaignId,engineeringPanel,getStudy,applyUnifiedStudy,labRecordsCSV} from './engineering.js'
@@ -93,14 +94,46 @@ function handoff(g,r,locked){
  tasks.map((t,i)=>t.closed!=null?'':'<p class="'+(t.due<g.index?'alert':'note')+'">'+duties[t.duty]+(t.note?' · '+esc(t.note):'')+' · '+leads[t.owner]+' · '+money(t.budget)+' · '+(t.due<g.index?'Overdue':'Due')+' '+shiftName(g,t.due)+(locked?'':' <button data-finish="'+i+'">Complete</button>')+'</p>').join('')+
  (tasks.length>open.length?'<details><summary>Completed actions</summary>'+tasks.filter(t=>t.closed!=null).reverse().map(t=>'<p>'+shiftName(g,t.closed)+' · '+duties[t.duty]+(t.note?' · '+esc(t.note):'')+' · '+leads[t.owner]+' · '+money(t.budget)+'</p>').join('')+'</details>':'')+'</details>'
 }
-export function playYear(site,name,onClose=()=>{},storage=localStorage){
- let campaign=readJSON(storage,campaignKey),active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1,labsOpen=false,enterpriseOpen=false,enterpriseFeedback='',financeOpen=false,financeScope='corporate',financePeriod='all',financeFeedback='',scadaOpen=false,scadaSelected='welder',scadaKey=''
- let savedRevision=campaign?.revision??0,conflicted=false
+export async function playYear(site,name,onClose=()=>{},storage=localStorage){
+ let loaded,archived=false
+ try{archived=isArchive(parseStored(storage.getItem(campaignKey)));loaded=await readCampaign(storage,campaignKey)}
+ catch(e){
+  const unavailable=document.createElement('dialog');unavailable.className='fiscal unifiedCampaign';document.body.append(unavailable)
+  unavailable.innerHTML='<h2>Campaign save unavailable</h2><p>The existing save could not be verified. It has not been overwritten. Try reopening this browser or export the previous archived revision if available.</p><p id="archiveRecoveryStatus" role="status"></p><button id="downloadPrior">Download previous archive</button> <button id="closeArchiveError">Close</button>'
+  unavailable.querySelector('#downloadPrior').onclick=async()=>{const status=unavailable.querySelector('#archiveRecoveryStatus');try{const prior=await readPreviousCampaign(storage,campaignKey);if(!prior){status.textContent='No previous archived revision is available.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(prior,null,2)],{type:'application/json'}));a.download='ERW-previous-campaign.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);status.textContent='Previous revision downloaded.'}catch{status.textContent='The browser archive is currently inaccessible.'}}
+  unavailable.querySelector('#closeArchiveError').onclick=()=>unavailable.close();unavailable.onclose=()=>unavailable.remove();unavailable.showModal();return
+ }
+ let campaign=loaded,active=campaign?.active??site,g=campaign?.mills[active],running=false,tick=0,after,forecasts=[],lastSave=0,preview=null,previewHost=null,previewFrame=0,error='',visualOpen=false,cameraIndex=0,operationsOpen=false,lineOpen=false,lineView='plant',line=null,lineHost=null,disposeLineFullscreen=null,overviewMode=false,overview=null,overviewHost=null,disposeOverview=null,overviewSelected=-1,labsOpen=false,enterpriseOpen=false,enterpriseFeedback='',financeOpen=false,financeScope='corporate',financePeriod='all',financeFeedback='',scadaOpen=false,scadaSelected='welder',scadaKey=''
+ let savedRevision=campaign?.revision??0,conflicted=false,saving=null,saveQueued=false,saveFailed=false,closing=false
  const sources=legacySources(storage),box=document.createElement('dialog')
  box.className='fiscal unifiedCampaign';document.body.append(box)
  const find=id=>box.querySelector('#'+id)
  const button=(id,label)=>'<button id="'+id+'">'+label+'</button>'
- const save=()=>{if(campaign&&!conflicted){ensureCampaignId(campaign);campaign.active=active;try{const current=readJSON(storage,campaignKey);if((current?.revision??0)!==savedRevision){conflicted=true;running=false;error='Another tab has newer campaign progress. Close and reopen this view.';return}campaign.revision=savedRevision+1;storage.setItem(campaignKey,JSON.stringify(campaign));savedRevision=campaign.revision;error='';if(find('fySaveStatus'))find('fySaveStatus').textContent='Saved locally · both mills'}catch{running=false;error='Browser storage full or unavailable. Export unified save before closing.';if(find('fySaveStatus'))find('fySaveStatus').textContent=error}}}
+ const storageFailure=e=>{running=false;saveFailed=true;if(String(e?.message).includes('Another tab')){conflicted=true;error='Another tab has newer campaign progress. Close and reopen this view.'}else error='Browser storage unavailable. Export the unified save before closing.';if(find('fySaveStatus'))find('fySaveStatus').textContent=error;if(find('fyCloseUnsaved')&&!conflicted)find('fyCloseUnsaved').hidden=false}
+ const saved=()=>{saveFailed=false;error='';if(find('fyCloseUnsaved'))find('fyCloseUnsaved').hidden=true;if(find('fySaveStatus'))find('fySaveStatus').textContent=archived?'Saved to browser archive · both mills':'Saved locally · both mills'}
+ const save=()=>{
+  if(!campaign||conflicted)return
+  ensureCampaignId(campaign);campaign.active=active
+  if(saving){saveQueued=true;return saving}
+  try{
+   if(revisionOf(storage.getItem(campaignKey))!==savedRevision)throw Error('Another tab has newer campaign progress.')
+   if(!archived){
+    campaign.revision=savedRevision+1;const raw=JSON.stringify(campaign)
+    if(raw.length<archiveThreshold){try{storage.setItem(campaignKey,raw);savedRevision=campaign.revision;saved();return}catch(e){if(!globalThis.indexedDB)throw e}}
+    archived=true
+   }
+   const snapshot=structuredClone(campaign);snapshot.revision=savedRevision+1
+   if(find('fySaveStatus'))find('fySaveStatus').textContent='Saving both mills to browser archive…'
+   saving=writeArchive(storage,campaignKey,snapshot,savedRevision).then(()=>{savedRevision=snapshot.revision;campaign.revision=savedRevision;saved()}).catch(storageFailure).finally(()=>{saving=null;if(saveQueued&&!conflicted&&!saveFailed){saveQueued=false;save()}})
+   return saving
+  }catch(e){storageFailure(e)}
+ }
+ async function requestClose(){
+  if(closing)return;closing=true;running=false;save()
+  while(saving)await saving
+  if(saveFailed&&!conflicted){closing=false;return}
+  box.close()
+ }
  const selectMill=i=>{active=i;g=campaign.mills[i];campaign.active=i;enterpriseFeedback=''}
  const clockPatch=patch=>{setClock(campaign,patch);g=campaign.mills[active]}
  function setup(){
@@ -169,7 +202,7 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
   const corporate=campaign.mills.flatMap(m=>m.rows),total=key=>corporate.reduce((v,r)=>v+(r[key]||0),0)
   const staffed=corporate.reduce((v,r)=>v+(r.staffedHours??12),0)
   box.innerHTML='<header class="fyHero"><div><small>PRAISE KOOBEE · INDUSTRIAL SIMULATION</small><h2>Corporate operations <span>'+ (done?'Year closed':g.index%2?'NIGHT SHIFT':'DAY SHIFT')+'</span></h2><p>Shared shift '+(g.index+1)+' · '+stamp(g,g.index)+' · '+names[active]+' selected</p></div>'+button('exit','Save and close')+'</header><div class="fyPortfolio">'+campaign.mills.map((m,i)=>'<button data-mill="'+i+'" aria-pressed="'+(i===active)+'"><div><b>'+names[i]+'</b><span class="fyReady '+(!done&&holds[i]?'fyHold':'')+'">'+(done?'Closed':holds[i]||'Ready')+'</span></div><span>'+m.rows.length+' recorded shift'+(m.rows.length===1?'':'s')+'</span><span>'+m.mill.stock.toFixed(1)+' t coils · '+m.mill.kits+' kits</span></button>').join('')+'</div><div class="fyKPIs"><div><small>Corporate prime output</small><b>'+total('tons').toFixed(1)+' t</b></div><div><small>Net cash flow</small><b class="'+(total('net')<0?'fyNegative':'')+'">'+money(total('net'))+'</b></div><div><small>Combined OEE</small><b>'+(staffed?(100*total('earned')/staffed).toFixed(1)+'%':'—')+'</b></div><div><small>Shared shift index</small><b>'+g.index+' / '+g.limit+'</b></div></div>'+
-  '<div class="fyQuickNav"><button id="fyWorkspaceToggle">'+(box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace')+'</button><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyScada">SCADA control room</button><button data-jump="fyLabs">Engineering labs</button><button data-jump="fyEnterprise">ERP &amp; CMMS</button><button data-jump="fyFinance">Finance</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p>'+(error?'<p class="alert">'+error+'</p>':'')
+  '<div class="fyQuickNav"><button id="fyWorkspaceToggle">'+(box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace')+'</button><button data-jump="fyPanel">Shift control</button><button data-jump="fyVisual">3D industrial yard</button><button data-jump="fyLine">Pipe mill interior</button><button data-jump="fyScada">SCADA control room</button><button data-jump="fyLabs">Engineering labs</button><button data-jump="fyEnterprise">ERP &amp; CMMS</button><button data-jump="fyFinance">Finance</button><button data-jump="fyOperations">Operations plan</button>'+(prev?'<button data-jump="fyReview">Reports</button>':'')+'</div><h3 class="fyPlantHeading">'+names[active]+'</h3><div id="fyPanel"></div>'+report()+(prev?'<p>Last recorded shift · '+prev.date+' '+prev.shift+' · '+prev.event+' · '+prev.tons.toFixed(1)+' prime t · '+money(prev.net)+'</p>'+button('download','Export mill history CSV'):'')+' '+(corporate.length?button('corporateCSV','Export both mills CSV'):'')+(done?button('extend','Continue another year'):'')+button('backup','Export original saves')+' '+button('campaignBackup','Export unified save')+'<p id="fySaveStatus" role="status"></p><button id="fyCloseUnsaved" hidden>Close without saving latest changes</button>'+(error?'<p class="alert">'+error+'</p>':'')
   if(prev&&!running)box.insertAdjacentHTML('beforeend','<section id="fyReview">'+review(g.rows,undefined,undefined,undefined,undefined,undefined,undefined,undefined,g.start)+'</section>')
   if(done){find('fyPanel').innerHTML=financePanel(campaign,financeScope,financePeriod,true,financeFeedback)+handoff(g,null,true);find('fyFinance').open=financeOpen;save();return}
   const r=after.log.at(-1),e=events[g.mill.event]
@@ -263,7 +296,8 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
    chart.querySelector('[aria-pressed="true"]').focus({preventScroll:true})
    return
   }
-  if(b.id==='exit'){box.close();return}
+  if(b.id==='exit'){requestClose();return}
+  if(b.id==='fyCloseUnsaved'&&saveFailed&&!saving){closing=true;running=false;box.close();return}
   if(b.id==='oldYear'){box.close();playLegacyYear(site,name);return}
   if(b.id==='backup'||b.id==='campaignBackup'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(b.id==='campaignBackup'?campaign:{legacy:sources.old,fiscal:sources.fiscal},null,2)],{type:'application/json'}));a.download=b.id==='campaignBackup'?'ERW-unified-campaign.json':'ERW-original-saves.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
   if(b.id==='fyWorkspaceToggle'){box.classList.toggle('fyWorkspaceExpanded');b.textContent=box.classList.contains('fyWorkspaceExpanded')?'Restore workspace':'Expand workspace';return}
@@ -355,7 +389,8 @@ export function playYear(site,name,onClose=()=>{},storage=localStorage){
  },100)
  const storageChange=e=>{if(campaign&&e.key?.startsWith('erw.study.'+campaign.uid+'.'+active+'.'+g.index+'.')&&!running&&!g.elapsed){render();return}if(e.key===campaignKey&&!conflicted){conflicted=true;running=false;error='Another tab updated this campaign. Close and reopen this view.';render()}}
  window.addEventListener('storage',storageChange)
- box.onclose=()=>{window.removeEventListener('storage',storageChange);clearInterval(timer);preview?.dispose?.();disposeOverview?.();disposeLineFullscreen?.();line?.dispose?.();save();box.remove();onClose(campaign)}
+ box.oncancel=e=>{e.preventDefault();requestClose()}
+ box.onclose=()=>{window.removeEventListener('storage',storageChange);clearInterval(timer);preview?.dispose?.();disposeOverview?.();disposeLineFullscreen?.();line?.dispose?.();if(!closing)save();box.remove();onClose(campaign)}
  render();box.showModal();if(find('fyClock'))clock()
 }
 

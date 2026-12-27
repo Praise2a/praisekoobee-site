@@ -203,7 +203,8 @@ function trend(){
  [0,.5,1].map(v=>'<path d="M50 '+(155-135*v)+'h900" stroke="#cad6da"/><text text-anchor="end" x="45" y="'+(160-135*v)+'">'+num(v*scale)+'</text><text x="954" y="'+(160-135*v)+'">'+v*100+'%</text>').join('')+
  bars+'<path d="M50 47h900" stroke="#b64712" stroke-dasharray="5 4"/>'+Array.from({length:30},(_,i)=>'<text x="'+(67+i*30)+'" y="178" text-anchor="middle">'+(i+1)+'</text>').join('')+'</svg></div>'
 }
-function openUnified(){if(busy){$('status').textContent='Finish the current shift before opening the unified campaign.';return}playYear(site,names[site],()=>render())}
+let openingUnified=false
+function openUnified(){if(busy){$('status').textContent='Finish the current shift before opening the unified campaign.';return}if(openingUnified||document.querySelector('dialog.unifiedCampaign[open]'))return;openingUnified=true;playYear(site,names[site],()=>render()).finally(()=>{openingUnified=false})}
 $('unified').onclick=openUnified
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
