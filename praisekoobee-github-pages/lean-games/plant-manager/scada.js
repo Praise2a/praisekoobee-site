@@ -45,6 +45,7 @@ export function scadaFrame(g,r,v){
  if(v.phase==='Safety hold')add('line','safety','critical','Simulated safety hold · line stopped')
  if(r.scadaHold)add('line','manager-hold','warning','Manager-directed production hold · no new rolling')
  if(r.workforceHold)add('line','workforce-hold','critical','Workforce coverage hold · no new rolling')
+ if(r.physical?.delayed.length)add('dispatch','transfer-delay','warning',r.physical.delayed.length+' interplant movement(s) delayed')
  if(r.workforceDispatchHold)add('dispatch','workforce-dispatch','warning','Dispatch restricted · required roster coverage unavailable')
  if(r.inspectionHold)add('inspection','dispatch-hold','critical','Dispatch held · inspection restriction')
  if(r.parts?.deferred?.length)add('maintenance','spare-stockout','warning','Preventive maintenance deferred · required component packs unavailable')

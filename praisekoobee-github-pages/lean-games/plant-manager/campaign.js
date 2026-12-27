@@ -2,6 +2,7 @@
 import {pipe} from './engine.js'
 import {newMill,names} from './career.js'
 import {renew} from './annual.js'
+import {reconcilePhysical} from './physical-logistics.js'
 export const campaignKey='erw.campaign.v1'
 export const legacyKey='erw.manager.v2'
 export const fiscalKey=i=>'erw.fiscal.v1.'+i
@@ -90,7 +91,7 @@ export function advanceCampaign(c,forecasts,close,random=Math.random){
  const advanced={...c,mills:c.mills.map(m=>({...m,mill:clone(m.mill),plan:clone(m.plan||{}),actions:clone(m.actions||[]),rows:m.rows.slice(),history:(m.history||[]).slice(),closedCycles:(m.closedCycles||[]).slice()}))}
  advanced.mills.forEach((m,i)=>close(m,clone(forecasts[i]),random,i))
  if(advanced.mills.some(m=>m.index!==c.index+1))throw Error('Plant clocks diverged.')
- setClock(advanced,{index:c.index+1,elapsed:0});return advanced
+ reconcilePhysical(advanced,c.index);setClock(advanced,{index:c.index+1,elapsed:0});return advanced
 }
 export function extendCampaign(c){c.years++;return setClock(c,{limit:yearLimit(c.start,c.years),target:c.index})}
 export function storageLabel(c){return names.map((n,i)=>n+': '+c.mills[i].rows.length+' recorded shifts').join(' · ')}

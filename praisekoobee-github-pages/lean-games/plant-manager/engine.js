@@ -101,8 +101,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
   if(workforce.premium)row.events.push('Qualified shift relief · $'+workforce.premium)
   if(workforce.slitLimit!=null)row.events.push('Staffed slitting capacity · '+row.slitLimit+' t')
  }
- const supply=row.opening+row.received+row.expedited
- let strip=Math.min(row.slitLimit,supply)
+ if(plan.physical){row.physical=structuredClone(plan.physical);const coil=s=>s.kind==='coil';row.transferOutT=row.physical.departures.filter(coil).reduce((n,s)=>n+s.qty,0);row.transferInT=row.physical.arrivals.filter(coil).reduce((n,s)=>n+s.qty,0);row.reservedCoilT=row.physical.reservations.filter(coil).reduce((n,s)=>n+s.qty,0);for(const s of row.physical.departures)row.events.push(s.id+' departed · interplant '+s.kind);for(const s of row.physical.arrivals)row.events.push(s.id+' received · interplant '+s.kind);for(const d of row.physical.delayed)row.events.push(d.id+' '+d.direction+' deferred · '+d.reason)}
+ const supply=row.opening+row.received+row.expedited+(row.transferInT||0)-(row.transferOutT||0),usableSupply=Math.max(0,supply-(row.reservedCoilT||0))
+ let strip=Math.min(row.slitLimit,usableSupply)
  row.openYard=inventory(t)
  row.contracts=(t.contracts||[]).filter(c=>c.day===d)
  for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
@@ -111,7 +112,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
  row.slots=row.inspectionHold||workforce?.dispatchHold||plan.qaGlobalHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
- row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
+ row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900+(row.physical?.freight||0)
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
   t.installed.push(plan.project)
@@ -184,7 +185,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
+ row.blocked=plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
