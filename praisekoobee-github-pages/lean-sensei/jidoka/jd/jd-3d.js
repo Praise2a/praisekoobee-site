@@ -3,6 +3,7 @@
    to the station in the time the model gives, hidden conditions (only when "show hidden defects" is on), scrapped and reworked units, shipped good units and defects that escaped.
    It reads the simulation and never changes it.
    API: window.JD3D.create(host, opts) -> view | null.  view.show(sim, reveal), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const SX = [-20, -12, -4, 4, 12, 20], ST_KIND = ["prep", "form", "weld", "insp", "gen", "pack"], BELT_Y = 0.95, AISLE_Z = 6.2, HOME = [-26, AISLE_Z];
@@ -11,6 +12,7 @@ const MAXU = 400;
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a six-station line with an andon light at each station. The event history and figures beside it list the same run.", renderer: opts.renderer, capture: opts.capture });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "Six stations in a row, left to right. The lamp over each station is its andon light. When a station stops, the responder walks out from the team leader's desk. Scrap, rework and shipped units collect at the right.", key: [["#3ddc6a", "green: running"], ["#ffb000", "amber: calling for help"], ["#ff3b2f", "red: line stopped"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D(), col = new THREE.Color();
@@ -20,7 +22,7 @@ function create(host, opts) {
   units.castShadow = true; units.receiveShadow = true; units.count = 0; units.frustumCulled = false;
 
   function build(names) {
-    S.clear(); kit.hall(S, -34, 38, 30, { open: true, noRoof: true }); dyn.add(units); lamps = []; rings = [];
+    S.clear(); kit.hall(S, -34, 38, 30, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: 38, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 }); dyn.add(units); lamps = []; rings = [];
     const B = kit.builder();
     B.bx("m", 56, 0.08, 1.0, 1, BELT_Y - 0.14, 0, 0x5a6166); for (let r = 0; r < 160; r++) B.cy("m", 0.05, 0.05, 0.9, -26 + r * 0.35, BELT_Y - 0.07, 0, 0x9ba2a6, "z", 8);
     for (let x = -25; x < 28; x += 2.2) { B.bx("m", 0.1, BELT_Y - 0.2, 0.1, x, (BELT_Y - 0.2) / 2, -0.45, 0x4f585d); B.bx("m", 0.1, BELT_Y - 0.2, 0.1, x, (BELT_Y - 0.2) / 2, 0.45, 0x4f585d); }
@@ -90,7 +92,7 @@ function create(host, opts) {
         const down = stopAll ? (sim.forced > sim.t ? "BREAKDOWN, line down" : "LINE STOPPED") : "line running";
         labs.banner.draw(down, "minute " + Math.round(sim.t * sim.minPerTick) + " of " + sim.cfg.shiftMin + (sim.pending ? "  \u00b7  waiting for your decision" : ""), stopAll || !!sim.pending);
       }
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       if (name === "front") S.camera([-8, 7, 18], [-8, 2, 0]);

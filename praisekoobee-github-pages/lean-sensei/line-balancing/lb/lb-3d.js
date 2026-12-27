@@ -8,6 +8,7 @@
      view.play(trace)           trace: {order:[station idx], S, D, p, N, cycle}  or null
      view.at(t)                 show simulated time t (model units)
      view.render(dt), view.camera(name), view.nudge(), view.onPick(fn), view.dispose()                                     */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const PITCH = 8, LINE_Z = 0, BAR_Z = -9.5, TASK_COL = [0xd9a441, 0x6ba7d6, 0x6fb58a, 0xc9707a, 0xa58bd6, 0xe0b25a, 0x5cb8b2, 0xd08a4a, 0x8aa6d8, 0xb5c76a, 0xd27ab0, 0x7fa0a8];
@@ -17,6 +18,7 @@ const stColor = (i) => TASK_COL[i % TASK_COL.length];
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of an assembly line with a stack of task blocks behind each station. The figures beside it list the same loads.", renderer: opts.renderer, capture: opts.capture });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "Blocks are tasks stacked on their station, and a block's height is its time. Click a block, then a station (its name tag, its bench or its pad) to move it there. The stations light up while a task is picked. Below, the line runs on your layout: work queues in front of the slowest station.", key: [["#ff3b2f", "red cap: station is over the target cycle"], ["#d9a441", "task block"], ["#ffe28a", "selected task"], ["#e0b25a", "work waiting at a station"]] });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
@@ -35,7 +37,7 @@ function create(host, opts) {
   function layout(m) {
     model = m; N = m.stations.length; const allIds = m.stations.reduce((a, s) => a.concat(s.tasks.map((q) => q.id)), []).concat(m.unassigned.map((q) => q.id)).sort();
     m.allIds = allIds; clearAll(); x0 = -(N - 1) * PITCH / 2;
-    hallInfo = kit.hall(S, x0 - 14, x0 + (N - 1) * PITCH + 12, 30, { open: true, noRoof: true });
+    hallInfo = kit.hall(S, x0 - 14, x0 + (N - 1) * PITCH + 12, 30, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: x0 + (N - 1) * PITCH + 12, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 });
     const B = kit.builder();
     /* the line: roller conveyor on trestles from the feed end to the dock, with a workbench and operator per station */
     const xa = x0 - 5.5, xb = x0 + (N - 1) * PITCH + 5.5, cl = xb - xa;
@@ -157,7 +159,7 @@ function create(host, opts) {
         tool.position.y = tool.userData.home + (on ? 0.25 * Math.sin(t * 7 + i) : 0.35);
       });
       if (flowFx && info.finished != null) flowFx.fin.draw("Finished", info.finished + " unit" + (info.finished === 1 ? "" : "s"), false);
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       const w = (N - 1) * PITCH, cx = 0;
