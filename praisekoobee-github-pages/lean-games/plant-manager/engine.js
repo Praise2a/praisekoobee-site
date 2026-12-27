@@ -1,3 +1,4 @@
+import {runFinishing,completeFinishing} from './finishing.js'
 import {finalizeAuxiliary} from './auxiliary-scada.js'
 import {stageFlow} from './production-flow.js'
 import {utilityPlan,meters} from './utilities.js'
@@ -197,23 +198,25 @@ export function next(s,plan,forecast=false,modelFailure=false){
   available-=hours+setup
   if(order.left<1e-7){
    order.left=0
-   row.events.push('#'+order.id+' bundled')
+   row.events.push('#'+order.id+(plan.finishing?' rolling completed':' bundled'))
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
  row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(row.flow?.active?'Prepared strip buffer depleted':usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
+ if(plan.finishing)row.finishing=runFinishing(plan.finishing,s.orders,t.orders,row)
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
  const qaBlocked=new Set(plan.qaBlockedOrders||[])
  if(qaBlocked.size||plan.qaGlobalHold){row.qaBlockedOrders=[...qaBlocked];row.qaGlobalHold=!!plan.qaGlobalHold;row.events.push(plan.qaGlobalHold?'Quality genealogy exception · all dispatch held':'Lot quality quarantine · ' +qaBlocked.size+' order(s) held')}
- for(const order of ready.filter(o=>!qaBlocked.has(o.id)).slice(0,row.slots)){
+ for(const order of ready.filter(o=>!qaBlocked.has(o.id)&&(!row.finishing||row.finishing.ready.includes(o.id))).slice(0,row.slots)){
   order.ship=d;row.sales+=order.qty*(order.price??pipe[order.sku].price)
   row.shipped+=order.qty
   row.events.push('#'+order.id+' dispatched')
  }
  row.waiting=ready.filter(o=>!o.ship).length
  row.yard=inventory(t)
+ if(row.finishing)completeFinishing(row,t.orders)
  row.receipts=t.receivable||0
  row.receivable=t.receivable=row.sales
  Object.assign(row,meters(u,row.hours,row.run))
@@ -235,7 +238,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.actionSpend=(t.tasks||[]).reduce((v,a)=>v+(a.done===d?(a.budget||0):0),0)+(hse?.actionSpend||0)
  row.escalationCost=250*(t.tasks||[]).filter(a=>a.created&&!a.done&&a.due<d).length
  if(event===6)row.eventCost+=68*row.gross
- row.cost=row.eventCost+row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
+ if(row.finishing)row.finishingCost=row.finishing.cost
+ row.cost=(row.finishingCost||0)+row.eventCost+row.maintenance+row.investment+row.steel+row.labor+row.late+row.checks+row.freight+row.energy+row.waterCost+row.actionSpend+row.escalationCost
  row.net=row.receipts-row.cost
  row.ebitda=row.sales-row.cost+row.investment+(row.yard-row.openYard)*680
  if(!forecast){
