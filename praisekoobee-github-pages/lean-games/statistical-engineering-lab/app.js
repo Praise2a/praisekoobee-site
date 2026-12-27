@@ -1,19 +1,19 @@
-import {readMWX} from './mwx.js?v=pchart16'
-import {attribute,attributeExample,attributePlot,attributeReport} from './attribute.js?v=pchart16'
+import {readMWX} from './mwx.js?v=straight17'
+import {attribute,attributeExample,attributePlot,attributeReport} from './attribute.js?v=straight17'
 const attributeStudy=i=>i>=30&&i<=33,chartStudy=i=>i>=27&&i<=33
-import {spc,spcExample,spcPlot,spcReport,controlTestOutput} from './spc.js?v=pchart16'
+import {spc,spcExample,spcPlot,spcReport,controlTestOutput} from './spc.js?v=straight17'
 const spcStudy=i=>i>=27&&i<=29, planningStudy=i=>i>=18&&i<=26
-import {designs,design,designReport} from './design.js?v=pchart16'
-import {plan,planReport,planPlot} from './power.js?v=pchart16'
-import {spreadPlot} from './report.js?v=pchart16'
+import {designs,design,designReport} from './design.js?v=straight17'
+import {plan,planReport,planPlot} from './power.js?v=straight17'
+import {spreadPlot} from './report.js?v=straight17'
 const countStudy=i=>i===13||i===14
-import {rates,rateReport,ratePlot} from './rates.js?v=pchart16'
-import {procedure as guide} from './procedures.js?v=pchart16'
-import {report} from './report.js?v=pchart16'
-import {foundation} from './notation.js?v=pchart16'
-import {studies} from './studies.js?v=pchart16'
-import {analyze,lessons,fmt} from './methods.js?v=pchart16'
-import {esc,plot} from './plot.js?v=pchart16'
+import {rates,rateReport,ratePlot} from './rates.js?v=straight17'
+import {procedure as guide} from './procedures.js?v=straight17'
+import {report} from './report.js?v=straight17'
+import {foundation} from './notation.js?v=straight17'
+import {studies} from './studies.js?v=straight17'
+import {analyze,lessons,fmt} from './methods.js?v=straight17'
+import {esc,plot} from './plot.js?v=straight17'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,activeExample,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -75,10 +75,11 @@ $('add').onclick=()=>{if(rows.length>=2000)return;rows.push(columns.map(()=>''))
 const guided=()=>$('mode').selectedIndex===0
 const challenge=()=>$('mode').selectedIndex===2
 const sample=()=>JSON.stringify([columns,...rows])===JSON.stringify(example)
-const chartExample=i=>spcStudy(i)?spcExample(i):attributeExample(i)
-const pristine=()=>sample()||(chartStudy(activeExample)&&JSON.stringify([columns,...rows])===JSON.stringify(chartExample(activeExample)))
-function caseExample(i,mode=$('mode').selectedIndex){
- if(chartStudy(i))load(chartExample(i),'SPC example · '+(mode===2?'Chronological measurements':lessons[i][0]),i,mode,false)
+const variableExample=i=>i===30||i===33
+const chartExample=(i,unequal=false)=>spcStudy(i)?spcExample(i):attributeExample(i,unequal)
+const pristine=()=>sample()||(chartStudy(activeExample)&&[false,...(variableExample(activeExample)?[true]:[])].some(v=>JSON.stringify([columns,...rows])===JSON.stringify(chartExample(activeExample,v))))
+function caseExample(i,mode=$('mode').selectedIndex,unequal=mode===2&&variableExample(i)){
+ if(chartStudy(i))load(chartExample(i,unequal),'SPC example · '+(mode===2?'Chronological measurements':lessons[i][0]+(variableExample(i)?unequal?' · Unequal sample sizes':' · Equal sample sizes':'')),i,mode,false)
  else load(example,'Pipe mill · Wall thickness',i,mode,false)
 }
 function setupSPC(reset){
@@ -92,8 +93,8 @@ function setupSPC(reset){
 $('spcSettings').onchange=()=>{setupSPC(false);if(guided())run();else invalidate()}
 $('spcSettings').oninput=()=>invalidate()
 function setupAttribute(reset){
- if(reset){$('attributeSource').value=attributeStudy(activeExample)?'column':columns.length===1?'fixed':'column';$('attributeSize').value=k===32?50:k===33?50:200;$('attributeHistory').value='';$('pLimitBasis').value='actual';$('pLimitSize').value='200';document.querySelectorAll('.attribute-rule').forEach(e=>e.checked=e.value==='1')}
- $('pLimitSettings').hidden=k!==30;$('pLimitSize').parentElement.hidden=$('pLimitBasis').value!=='assumed'
+ if(reset){$('attributeSource').value=attributeStudy(activeExample)?'column':columns.length===1?'fixed':'column';$('attributeSize').value=k===32?50:k===33?50:200;$('attributeHistory').value='';$('pLimitBasis').value='actual';$('pLimitSize').value=k===33?'50':'200';document.querySelectorAll('.attribute-rule').forEach(e=>e.checked=e.value==='1')}
+ $('pLimitSettings').hidden=!variableExample(k);$('pLimitSize').step=k===33?'any':'1';$('pLimitSize').min=k===33?'0.000001':'1';$('pLimitSize').parentElement.hidden=$('pLimitBasis').value!=='assumed'
  $('attributeSize').parentElement.hidden=$('attributeSource').value!=='fixed'
  $('by').hidden=$('attributeSource').value!=='column'
  $('xlabel').textContent=k<32?'Inspected units (denominator)':'Inspection exposure (denominator)'
@@ -237,7 +238,7 @@ $('planning').onchange=()=>{if(guided())run()}
 $('resetPlan').onclick=()=>{setupPlan(true);invalidate();if(guided())run()}
 function method(unlocked=false){
  const previous=k
- $('method').disabled=challenge()
+ $('loadUnequal').hidden=challenge();$('method').disabled=challenge()
  for(const cell of document.querySelectorAll("#sheet input"))cell.readOnly=challenge()
  document.body.classList.toggle('blind',challenge()&&unlocked!==true)
  $('challenge').hidden=!challenge()
@@ -247,6 +248,7 @@ function method(unlocked=false){
  const selected=Number($('method').value)
  if(!challenge()&&pristine()&&((chartStudy(selected)&&activeExample!==selected)||(!chartStudy(selected)&&chartStudy(activeExample))))caseExample(selected)
  k=selected
+ $('loadUnequal').hidden=!variableExample(k)||challenge()
  document.body.classList.toggle('countStudy',noSheet(k))
  $('planning').hidden=!planningStudy(k);$('spcSettings').hidden=!spcStudy(k);$('attributeSettings').hidden=!attributeStudy(k)
  $('download').hidden=planningStudy(k)
@@ -328,7 +330,7 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=attributeStudy(k)?attribute(k,rows,y,x,{source:$('attributeSource').value,size:$('attributeSize').value,history:$('attributeHistory').value,limitSize:k===30&&$('pLimitBasis').value==='assumed'?$('pLimitSize').value:null,tests:[...document.querySelectorAll('.attribute-rule:checked')].map(e=>+e.value)}):spcStudy(k)?spc(k,rows,y,x,{group:$('subgroupSource').value,size:$('subgroupSize').value,hMean:$('hMean').value,hSigma:$('hSigma').value,tests:[...document.querySelectorAll('.spc-rule:checked')].map(e=>+e.value)}):planningStudy(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=attributeStudy(k)?attribute(k,rows,y,x,{source:$('attributeSource').value,size:$('attributeSize').value,history:$('attributeHistory').value,limitSize:variableExample(k)&&$('pLimitBasis').value==='assumed'?$('pLimitSize').value:null,tests:[...document.querySelectorAll('.attribute-rule:checked')].map(e=>+e.value)}):spcStudy(k)?spc(k,rows,y,x,{group:$('subgroupSource').value,size:$('subgroupSize').value,hMean:$('hMean').value,hSigma:$('hSigma').value,tests:[...document.querySelectorAll('.spc-rule:checked')].map(e=>+e.value)}):planningStudy(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=attributeStudy(k)?lessons[k][0]+' Chart of '+columns[y]:spcStudy(k)?lessons[k][0]+' Chart of '+columns[y]:planningStudy(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
   $('counts').textContent=attributeStudy(k)?model.points.length+' subgroups · '+fmt(model.exposure)+' inspection exposure · '+(model.historical?'Historical':'Estimated')+' baseline':spcStudy(k)?model.all.n+' measurements · '+model.upper.length+' chart points · '+(model.historicSigma?'Historical σ':'Estimated within-process σ'):k===26?model.spread:planningStudy(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
   $('result').innerHTML=(attributeStudy(k)?attributeReport(model):spcStudy(k)?spcReport(model):k>=22?designReport(model):planningStudy(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
@@ -366,6 +368,7 @@ $('saveInterval').onclick=()=>download(spcStudy(k)?'variation-chart.svg':'confid
 $('saveLocation').onclick=()=>download('location-chart.svg',spcPlot(model,$('custom').value,$('color').value,columns[$('response').value],'upper'),'image/svg+xml')
 $('download').onclick=()=>countStudy(k)?download('inspection-counts.csv',Papa.unparse([['Sample','Events','Trials'],...inputs().slice(0,k===13?1:2).map((v,i)=>[i+1,...v])]),'text/csv'):download('worksheet.csv',Papa.unparse([columns,...rows],{escapeFormulae:/^\s*(?:[=+@]|-(?![\d.]))/}),'text/csv')
 $('restore').onclick=()=>{if(confirm('Replace this worksheet with the selected study example?')){caseExample(k);if(spcStudy(k))setupSPC(true);if(attributeStudy(k))setupAttribute(true);method()}}
+$('loadUnequal').onclick=()=>{if(variableExample(k)&&!challenge()&&confirm('Replace this worksheet with the unequal sample-size example?')){caseExample(k,$('mode').selectedIndex,true);setupAttribute(true);method()}}
 $('importBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
@@ -404,7 +407,7 @@ function list(){
 $('catalog').onclick=()=>{list();dialog.showModal()}
 $('search').oninput=list
 try{
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=pchart16')).text(),{skipEmptyLines:true}).data
+ example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=straight17')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
  topics=await (await fetch('topics.json')).json()
 }catch(e){$('msg').textContent=e.message}
