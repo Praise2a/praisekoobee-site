@@ -322,7 +322,7 @@ export function grounds(host,onDepartment,options={}){
   pipes.forEach((p,i)=>p.visible=i<Math.ceil(stock/24))
   workers.forEach(({g,legs,arms},i)=>{
    const w=activity?.workers?.[i]
-   if(w){const px=g.position.x,pz=g.position.z;g.position.set(w.position[0],0,w.position[1]);if(Math.hypot(px-g.position.x,pz-g.position.z)>.001)g.rotation.y=Math.atan2(g.position.x-px,g.position.z-pz);legs.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+j*Math.PI)*.34:0);arms.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+(1-j)*Math.PI)*.27:.05);g.visible=true}
+   if(w){const px=g.position.x,pz=g.position.z;g.position.set(w.position[0],0,w.position[1]);if(Math.hypot(px-g.position.x,pz-g.position.z)>.001)g.rotation.y=Math.atan2(g.position.x-px,g.position.z-pz);legs.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+j*Math.PI)*.34:0);arms.forEach((l,j)=>l.rotation.x=w.walking?Math.sin(t*6+(1-j)*Math.PI)*.27:.05);g.visible=w.present!==false}
    else{g.visible=i<4;g.position.set([-7+5*Math.sin(t*.4),service?-4:4,12+2*Math.sin(t*.7),-17+2*Math.sin(t*.55),-23,14][i],0,i===1&&!service?-7.2:4.9);legs.forEach((l,j)=>l.rotation.x=i===1?0:Math.sin(t*6+j*Math.PI)*.34);arms.forEach((l,j)=>l.rotation.x=i===1?.05:Math.sin(t*6+(1-j)*Math.PI)*.23)}
   })
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)

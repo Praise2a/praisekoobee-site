@@ -71,6 +71,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
+ const workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,rollingHold=!!plan.scadaHold||crewHold
+ if(workforce){row.workforce=structuredClone(workforce);row.workforceHold=crewHold;row.workforceDispatchHold=workforce.dispatchHold}
  const incident=t.event||0,respond=!!incident&&!!t.eventResponse
  t.eventResponse=false
  const event=respond?0:incident
@@ -87,19 +89,28 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(modeled)row.componentCondition.open={...t.components}
  row.condition=conditions[incident]
  row.opening=t.stock??350
- row.received=event===1?0:(plan.delivery??240)
- row.expedited=plan.rush?120:0
- row.slitLimit=(event===4?160:320)+(plan.second?160:0)
+ row.received=event===1||workforce?.receivingHold?0:(plan.delivery??240)
+ row.expedited=plan.rush&&!workforce?.receivingHold?120:0
+ row.slitLimit=(event===4&&!workforce?160:320)+(plan.second?160:0)
+ if(workforce?.slitLimit!=null)row.slitLimit=Math.min(row.slitLimit,workforce.slitLimit+(plan.second?160:0))
+ if(workforce){
+  if(crewHold)row.events.push('Workforce rolling hold · '+workforce.holdReasons.join('; '))
+  if(workforce.receivingHold)row.events.push('Receiving deferred · workforce coverage')
+  if(workforce.dispatchHold)row.events.push('Dispatch held · workforce coverage')
+  if(workforce.premium)row.events.push('Qualified shift relief · $'+workforce.premium)
+  if(workforce.slitLimit!=null)row.events.push('Staffed slitting capacity · '+row.slitLimit+' t')
+ }
  const supply=row.opening+row.received+row.expedited
  let strip=Math.min(row.slitLimit,supply)
  row.openYard=inventory(t)
  row.contracts=(t.contracts||[]).filter(c=>c.day===d)
  for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
  row.labDecisions=(t.reviews||[]).filter(v=>v.day===d)
- row.inspectionHold=!!t.inspectionHold
- if(row.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
- row.slots=row.inspectionHold?0:Math.max(0,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0))
- row.freight=(row.received?550:0)+(plan.rush?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
+ row.inspectionHold=!!t.inspectionHold||workforce?.qualityAvailable===false
+ if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
+ if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
+ row.slots=row.inspectionHold||workforce?.dispatchHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
+ row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
   t.installed.push(plan.project)
@@ -120,22 +131,23 @@ export function next(s,plan,forecast=false,modelFailure=false){
   const tech=plan.tech===1?1:0
   const stocked=t.kits>0
   if(stocked)t.kits--
-  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)-(tech?(failed?1:.25):0)
-  const cost=(failed?5200:used?1100:1650)+(stocked?0:2600)+tech*650
-  row.workOrders.push({id:(failed?'CM':'PM')+'-'+d,asset:i,tech,duration,cost,stocked,wear:part?t.components[component]:t.wear[i],...(part?{component}:{} )})
+  const emergency=!!workforce&&workforce.maintenance===0&&failed,thin=!!workforce&&workforce.maintenance===1
+  const duration=(failed?3:used?.5:1)+(stocked?0:1.5)-(tech?(failed?1:.25):0)+(emergency?1.5:thin?.5:0)
+  const cost=(failed?5200:used?1100:1650)+(stocked?0:2600)+tech*650+(emergency?2200:0)
+  row.workOrders.push({id:(failed?'CM':'PM')+'-'+d,asset:i,tech,duration,cost,stocked,wear:part?t.components[component]:t.wear[i],...(part?{component}:{} ),...(emergency?{externalRepair:true}:thin?{reducedCrew:true}:{})})
   row[failed?'repair':'pm']+=duration
   row.maintenance+=cost
   if(modeled)componentService(t,i,component)
   else t.wear[i]=5
   row.events.push(machines[i]+(part?' · '+part.name:'')+(failed?' failure':' service')+(stocked?'':' · expedited kit'))
-  if(failed){row.failures++;row.station=i}
+  if(emergency)row.events.push('Qualified emergency maintenance callout · additional $2,200 and 1.5 h');if(thin)row.events.push('Reduced maintenance crew · additional 0.5 h');if(failed){row.failures++;row.station=i}
  }
- if(plan.service>=0)service(plan.service,false,plan.component)
+ if(plan.service>=0){if(workforce?.maintenance===0||workforce?.maintenanceHold)row.events.push('Planned service deferred · required workforce coverage unavailable');else service(plan.service,false,plan.component)}
  // Only the most exposed asset can fail in one shift.
  const critical=t.wear.indexOf(Math.max(...t.wear))
  const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
  row.risk=risk;row.critical=critical;if(modeled)row.criticalComponent=weakest(t.components,critical)
- if(!plan.scadaHold&&(forecast?modelFailure&&risk>0:Math.random()<risk))service(critical,true)
+ if(!rollingHold&&(forecast?modelFailure&&risk>0:Math.random()<risk))service(critical,true)
  if(modeled)row.componentCondition.runStart={...t.components}
  row.drill=scenario(d,plan.drill)
  row.safety=drills[row.drill]?.[10]||0
@@ -143,11 +155,12 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.stopAt=row.pm+row.repair+2
  if(row.safety)row.events.push(drills[row.drill][0]+" drill · "+row.safety+" h hold")
  row.eventHours=Math.min(row.eventHours,Math.max(0,row.hours-row.pm-row.repair-row.safety))
- let available=row.hours-row.pm-row.repair-row.safety-row.eventHours
- const defect=Math.max(.005,.012+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
+ let available=Math.max(0,row.hours-row.pm-row.repair-row.safety-row.eventHours)
+ const checks=!!plan.quality&&workforce?.qualityAvailable!==false
+ const defect=Math.max(.005,.012+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(checks?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
  if(plan.scadaHold){row.scadaHold=true;row.events.push('Manager-directed production hold')}
- if(!plan.scadaHold)for(const order of queue(t)){
+ if(!rollingHold)for(const order of queue(t)){
   const product=pipe[order.sku]
   const setup=Math.abs(t.last-order.sku)*(t.installed.includes(0)?.5:1.25)
   if(strip<1e-7||available<=setup+1e-7)break
@@ -165,7 +178,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=plan.scadaHold?'Manager line hold':strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
+ row.blocked=plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
@@ -180,8 +193,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.receivable=t.receivable=row.sales
  Object.assign(row,meters(u,row.hours,row.run))
  if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
- row.labor=9000+plan.extra*850
- row.checks=plan.quality?850:0
+ row.labor=9000+plan.extra*850+(workforce?.premium||0)
+ row.checks=checks?850:0
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
  row.idle=Math.max(0,available)
@@ -201,7 +214,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(!forecast){
   if(d<30)drawEvent(t,Math.random())
  }
- row.pace=pace;row.quality=plan.quality
+ row.pace=pace;row.quality=workforce?checks:plan.quality
  t.log.push(row);t.day++;t.cleared=false
  return t
 }
