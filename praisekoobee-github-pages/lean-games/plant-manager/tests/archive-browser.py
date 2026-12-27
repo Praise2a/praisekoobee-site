@@ -37,6 +37,7 @@ with sync_playwright() as p:
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_QUALITY')=='1':assert all(m['qa']['enabled'] and m['history'][0]['qaInspection']['samples'] and all(r['qaInspection']['version']==1 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_WORKFORCE')=='1':assert all(m['workforce']['enabled'] and m['history'][0]['workforce']['premium']==1250 and len(m['history'][-1]['workforce']['people'])==15 for m in export['mills'])
  page.click('#exit');page.locator('dialog.unifiedCampaign').wait_for(state='detached',timeout=60000)
  print('PASS: raw migration, two-mill history, linked labs, explicit save/close, revision lease, 4-year archive and portable export',flush=True);b.close()

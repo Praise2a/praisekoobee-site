@@ -301,3 +301,9 @@ window.openSPC=index=>{
  }
 }
 $('studioLaunch').onclick=()=>window.openSPC()
+
+// Imported campaign subgroups are independent of this lab's scenario measurements.
+window.openCampaignSPC=(data,plant)=>{
+ if(!Array.isArray(data?.rows)||data.rows.length<2||data.rows.length>100||!data.rows.every(r=>Array.isArray(r.readings)&&r.readings.length===5&&r.readings.every(Number.isFinite))||!Number.isFinite(data.lsl)||!Number.isFinite(data.usl))return
+ pause();render();d.showModal();ui('chart').value='XR';setup();source='user';ui('source').textContent=plant+' · '+data.product+' · '+data.metric+' · '+data.rows.length+' posted simulated groups';ui('data').value=data.rows.map(r=>r.readings.join(', ')).join('\n');ui('policy').value='one';ui('lsl').value=data.lsl;ui('usl').value=data.usl;ui('mode').value='off';ui('apply').hidden=true;ui('help').textContent+=' Linked production data is simulated. '+(data.rows.length<25?'Preliminary study: collect at least 25 stable reference groups before making capability claims.':'Review baseline stability before interpreting limits.');analyze()
+}
