@@ -45,3 +45,16 @@ const symbols={'Mean':tex`\bar x`,'StDev':'s','SE Mean':tex`\mathrm{SE}(\bar x)`
 export function heading(label){
  return Object.hasOwn(symbols,label)?'<span title="'+label+'">'+math(symbols[label])+'</span>':label
 }
+
+formulas.push(
+ [tex`$Y$ is wall thickness and $X$ identifies the two shifts. Each sample has size $n_j$, mean $\bar y_j$ and standard deviation $s_j$. Test $H_0:\mu_1-\mu_2=\Delta_0$ against a two-sided alternative. Use independent, approximately normal samples.`,
+ ['Variance contributions',tex`v_j=\frac{s_j^2}{n_j}`],
+ ['Welch statistic',tex`t=\frac{\bar y_1-\bar y_2-\Delta_0}{\sqrt{v_1+v_2}}`],
+ ['Degrees of freedom',tex`\nu=\frac{(v_1+v_2)^2}{v_1^2/(n_1-1)+v_2^2/(n_2-1)}`],
+ ['Confidence interval',tex`\bar y_1-\bar y_2\pm t_{1-\alpha/2,\nu}\sqrt{v_1+v_2}`]],
+ [tex`$d_i$ is the difference for pair $i$. For $n$ independent pairs, test $H_0:\mu_d=\Delta_0$ against $H_1:\mu_d\ne\Delta_0$. The test uses $n-1$ degrees of freedom and the sample standard deviation of the differences $s_d$.`,
+ ['Within-pair difference',tex`d_i=y_{1i}-y_{2i}`],['Average difference',tex`\bar d=\frac{1}{n}\sum_{i=1}^{n}d_i`],
+ ['Paired statistic',tex`t=\frac{\bar d-\Delta_0}{s_d/\sqrt n}`],['Confidence interval',tex`\bar d\pm t_{1-\alpha/2,n-1}\frac{s_d}{\sqrt n}`]],
+ [tex`$\sigma$ is the known population standard deviation. $\bar y$ is the mean of $n$ readings. The critical value $z_{1-\alpha/2}$ comes from the standard normal distribution.`,
+ ['Two-sided hypotheses',tex`H_0:\mu=\mu_0\quad H_1:\mu\ne\mu_0`],['Test statistic',tex`Z=\frac{\bar y-\mu_0}{\sigma/\sqrt n}`],['Confidence interval',tex`\bar y\pm z_{1-\alpha/2}\frac{\sigma}{\sqrt n}`]]
+)

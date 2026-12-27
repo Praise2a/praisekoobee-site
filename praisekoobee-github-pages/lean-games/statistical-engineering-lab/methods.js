@@ -16,10 +16,11 @@ function describe(a){
  function q(p){const h=Math.max(0,Math.min(n-1,(n+1)*p-1)),i=Math.floor(h);return v[i]+(h-i)*((v[i+1]??v[i])-v[i])}
  return {v,n,m,ss,s,se:s/Math.sqrt(n),lo:v[0],hi:v[n-1],q1:q(.25),med:q(.5),q3:q(.75)}
 }
-export function analyze(k,rows,y,x,target,confidence){
+export function analyze(k,rows,y,x,target,confidence,settings={}){
  const grouped=[0,3,4].includes(k),paired=[5,7].includes(k),p=1-confidence/100
  check(!(grouped||paired)||x!==y,'Choose two different columns.')
  const num=(v,i)=>{check(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v)&&Number.isFinite(+v)&&Math.abs(+v)<1e50,'Expected a numeric reading at row '+(i+1)+'. Check your column selection.');return +v}
+ if(k>=10)return compareMeans(k,rows,y,x,target,confidence,settings,num)
  const data=[]
  rows.forEach((row,i)=>{
   const a=row[y].trim(),b=row[x].trim()
@@ -105,4 +106,58 @@ function normalStudy(model,confidence){
   model.normal.interval=[m-h,m+h]
   tables.push([confidence+'% confidence interval for the mean',['Lower','Mean','Upper'],[[m-h,m,m+h]]])
  }
+}
+
+lessons.push(
+ ['2-sample t','Stat → Basic Statistics → 2-Sample t','Subset the worksheet to the two planned shifts. Select both samples in one column, enter Wall_mm and Shift, and leave equal variances unchecked. Confirm the subtraction order.','Welch’s test compares independent group means. On the interval plot, the dot estimates the first mean minus the second. The dashed line marks the hypothesized difference.','Must both shifts have the same sample size?','No, each contributes its own sampling variance','Yes, each tube needs a match','Independent samples can differ in size. Each should represent its own population.'],
+ ['Paired t','Stat → Basic Statistics → Paired t','Select Strip_mm as sample 1 and Wall_mm as sample 2. Set the hypothesized difference to zero and choose the two-sided alternative.','The dot estimates the mean within-tube change. The interval describes uncertainty about that mean. The test uses the spread of differences across complete pairs.','One tube lacks its final reading. What should you do?','Exclude that pair and investigate why it is missing','Pair its first reading with the next tube','Both measurements must correspond to the same unit.'],
+ ['1-sample Z','Stat → Basic Statistics → 1-Sample Z','Choose Reference_mm. Enter 0.02 for the known standard deviation and test a mean of 5.00 using the two-sided alternative.','The interval uses the supplied population standard deviation. Compare the target line with the interval limits. The sample standard deviation is descriptive only.','Can you enter this sample’s standard deviation as the known population value?','No, use a one-sample t test when estimating spread from this sample','Yes, if the value has enough decimals','Knowing the population spread is a separate assumption.']
+)
+
+function compareMeans(k,rows,y,x,target,confidence,settings,num){
+ const {sigma,first,second}=settings
+ check(Number.isFinite(target),'Enter a finite hypothesized value.')
+ const data=[],groups=[],names=[]
+ const add=(name,a)=>{
+  check(a.length>=2,'At least two complete observations per sample are required.')
+  groups.push(describe(a));names.push(name)
+ }
+ if(k===10){
+  check(y!==x&&first&&second&&first!==second,'Select a factor and two distinct levels.')
+  for(const key of [first,second]){
+   const a=[]
+   rows.forEach((r,i)=>{if(r[x].trim()===key&&r[y].trim())a.push(num(r[y].trim(),i))})
+   add(key,a);data.push(...a)
+  }
+ }else{
+  check(k!==11||x!==y,'Select two different paired measurements.')
+  rows.forEach((r,i)=>{
+   if(!r[y].trim()||(k===11&&!r[x].trim()))return
+   data.push(num(r[y].trim(),i)-(k===11?num(r[x].trim(),i):0))
+  })
+  add(k===11?'Differences':'Sample',data)
+ }
+ const [a,b]=groups
+ let estimate=a.m,se=a.se,df=a.n-1
+ if(k===10){
+  const u=a.ss/(a.n-1)/a.n,v=b.ss/(b.n-1)/b.n
+  estimate-=b.m;se=Math.sqrt(u+v)
+  df=(u+v)**2/(u*u/(a.n-1)+v*v/(b.n-1))
+ }
+ if(k===12){
+  check(Number.isFinite(sigma)&&sigma>0,'Enter a positive known population standard deviation.')
+  se=sigma/Math.sqrt(a.n)
+ }
+ check(se>0&&Number.isFinite(se),'Zero standard error. Check the measurements and pairing.')
+ const alpha=1-confidence/100,t=(estimate-target)/se
+ const z=k===12,crit=z?jStat.normal.inv(1-alpha/2,0,1):jStat.studentt.inv(1-alpha/2,df)
+ const pv=z?jStat.erfc(Math.abs(t)/Math.SQRT2):2*jStat.studentt.cdf(-Math.abs(t),df)
+ const lower=estimate-crit*se,upper=estimate+crit*se
+ const tables=[
+ ['Sample statistics',['Sample','N','Mean','StDev'],groups.map((g,i)=>[names[i],g.n,g.m,g.s])],
+ [k===10?'Welch · '+first+' − '+second:k===11?'Paired differences · first − second':'Known population spread · σ = '+fmt(sigma),
+ ['Estimate','Null value','SE',z?'Z':'T','DF','P'],[[estimate,target,se,t,z?'—':df,pv<1e-12?'< 10⁻¹²':pv]]],
+ [confidence+'% confidence interval',['Lower','Upper'],[[lower,upper]]]]
+ const note=(pv<alpha?'Reject the null hypothesis.':'Insufficient evidence to reject the null hypothesis.')+' Two-sided test at α = '+fmt(alpha)+'.'
+ return {k,tables,note,all:describe(data),comparison:{estimate,lower,upper,target,confidence,pv,df,se,t}}
 }

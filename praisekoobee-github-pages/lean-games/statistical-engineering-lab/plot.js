@@ -1,4 +1,4 @@
-import {fmt} from './methods.js?v=shape4'
+import {fmt} from './methods.js?v=means6'
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function plot(model,title,yName,xName,color){
  const {k,all,keys,groups,data,u}=model
@@ -6,6 +6,23 @@ export function plot(model,title,yName,xName,color){
  const label=(x,y,s,anchor='middle',size=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'">'+esc(s)+'</text>'
  const line=(a,b,c,d,stroke='#95a9ba',w=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 385" role="img" aria-label="'+esc(title)+'" style="font-family:Arial;background:white;fill:#193958">'+label(400,29,title.slice(0,75),'middle',18)
+ if(model.comparison){
+  const {lower,upper,estimate,target,confidence}=model.comparison
+  const lo=Math.min(lower,target),hi=Math.max(upper,target),span=hi-lo||1
+  const pos=x=>110+580*(x-lo)/span
+  svg+=label(400,58,confidence+'% confidence interval · '+(k===12?'Population mean':'Mean difference (first − second)'))
+  svg+=line(70,260,730,260)
+  for(let i=0;i<=4;i++){
+   const x=lo+span*i/4
+   svg+=line(pos(x),112,pos(x),265,'#d7e4ed')+label(pos(x),286,fmt(x))
+  }
+  svg+='<g stroke-dasharray="6 4">'+line(pos(target),103,pos(target),260,'#ba501a',2)+'</g>'+label(pos(target),93,'H₀ · '+fmt(target))
+  svg+=line(pos(lower),176,pos(upper),176,color,4)
+  for(const x of [lower,upper])svg+=line(pos(x),163,pos(x),189,color,3)
+  svg+='<circle cx="'+pos(estimate)+'" cy="176" r="8" fill="'+color+'"><title>'+fmt(estimate)+'</title></circle>'
+  svg+=label(pos(estimate),151,fmt(estimate),'middle',16)
+  return svg+label(400,322,'Lower '+fmt(lower)+'    ·    Upper '+fmt(upper))+label(400,355,'Dashed line · Hypothesized value')+'</svg>'
+ }
  if(k===8||k===9){
   const {n,m,s,v,lo,hi,q1,med,q3}=all
   const {ad,pv,interval,confidence}=model.normal

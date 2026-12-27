@@ -101,3 +101,32 @@ studies.push({
  read:'Read the vertical axis as cumulative percent on a normal probability scale. Look for a bend, separate bands or departures at the ends. Compare the approximate p-value to α. A small sample can miss important differences.',
  act:'Check for mixed shifts, recording errors or process changes before choosing a different distribution. Replicate with independent data. Never remove a tail observation merely to increase the p-value.'
 })
+
+studies.push({
+ title:'Do two relief crews need different roll settings?',
+ problem:'Before the trial, production selected shifts A and B for a comparison. Each crew ran different tubes of the same grade. Their wall readings may have different spreads.',
+ impact:'Changing both setups could disrupt a crew already on target.',
+ aim:'Estimate the difference in average wall thickness between A and B. Test equality without assuming equal variances.',
+ why:'Two independent samples have unknown spreads. Welch’s method allows different variances and sample sizes. For three shifts together use the omnibus analysis instead.',
+ sample:'Choose independent tubes within each shift. Set the contrast before looking at results. The example excludes Shift C. Review coil mix and outliers, especially with five readings per shift.',
+ read:'A negative estimate means the first shift averaged thinner walls. Compare the interval with zero and with an engineering threshold such as 0.05 mm. Selecting the largest gap after examining many pairs changes the false alarm risk.',
+ act:'Check incoming strip, lot and gage differences. Repeat the planned comparison on fresh production before changing settings.'
+},{
+ title:'How much thickness changes during forming?',
+ problem:'The mill measures incoming strip and the corresponding finished wall on each tracked tube. Engineering wants to quantify average thickness reduction.',
+ impact:'An incorrect allowance can waste steel or leave too little wall thickness.',
+ aim:'Estimate the mean incoming minus finished thickness and test whether it differs from zero.',
+ why:'The two readings belong to the same physical unit. Subtracting within tubes accounts for differences in initial strip thickness.',
+ sample:'Keep one matched pair per row. Verify traceability, comparable gages and measurement positions. Check independent tubes and approximate normality of their differences. Rows missing either reading are omitted together.',
+ read:'A positive value indicates a thinner finished wall on average. The confidence interval covers plausible mean reductions. Individual tubes can change by more or less.',
+ act:'Check gage bias before attributing reduction to forming. Repeat the study with independent coils and compare the interval against the process allowance.'
+},{
+ title:'Has the reference stand drifted?',
+ problem:'A metrology station checks a 5.00 mm reference. For this exercise a separate validated study establishes a stable population standard deviation of 0.020 mm.',
+ impact:'A biased station can incorrectly release or reject production.',
+ aim:'Test for a shift in either direction and estimate the mean reading with known population spread.',
+ why:'These independent normal readings have an externally established population standard deviation. If the spread must be estimated from the sample, use a one-sample t procedure.',
+ sample:'Reference_mm is a separate synthetic calibration series. Its rows are unrelated to the production tubes. Confirm stable temperature, independent readings and applicability of the supplied spread.',
+ read:'Subtract the certified value from the mean to estimate bias. Compare the target to the interval and the size of the bias to the approved calibration criterion.',
+ act:'Check the reference certificate, environment and calibration records. Verify any correction with fresh independent readings.'
+})
