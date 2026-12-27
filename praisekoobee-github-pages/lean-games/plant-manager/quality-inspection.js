@@ -23,7 +23,7 @@ function measure(batch,row,index,verify=false){
  }
  return {values,violations}
 }
-const available=(g,row)=>!g.mill.inspectionHold&&!row.hse?.siteHold&&!row.auxiliary?.inspectHold&&row.workforce?.qualityAvailable!==false
+const available=(g,row)=>!g.mill.inspectionHold&&!row.hse?.siteHold&&!row.auxiliary?.inspectHold&&!row.interlocks?.dispatchHold&&row.workforce?.qualityAvailable!==false
 const inspector=row=>row.workforce?assignedWorker(row.workforce,'quality')?.name||'Unstaffed':'Standard simulated QA crew'
 export function setQualityEnabled(g,plant,enabled){
  if(g.elapsed||g.index>=g.limit||!!g.qa?.enabled===enabled)return false
