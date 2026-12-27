@@ -322,3 +322,14 @@ studies.push({
 },{
  title:'How many weld repairs should the mill expect?',problem:'The inspection team needs to plan repairs for a kilometre of weld. Runs differ in length.',impact:'A raw count can make longer runs look worse even with identical weld quality.',aim:'Estimate indications per metre with a confidence interval.',why:'Count separate defects along a continuous length. Assume independent events with a constant rate per metre.',sample:'Pair Weld_defects with Weld_metres in inspection order. Count every distinct indication.',read:'A rising cumulative rate can reflect a change in welding conditions. Check the U chart and compare short and long runs.',act:'Investigate unusual lots and clusters. For a stable process multiply defects per metre by 1,000 to forecast indications per kilometre.'
 })
+
+for(const bin of [true,false])studies.push({
+ title:bin?'Do large inspection lots trigger too many rejection alarms?':'Does weld defect variation follow the Poisson model?',
+ problem:bin?'Rejection fractions vary across campaigns even when the inspection method is unchanged. Large lots produce tight binomial limits.':'Long weld inspections can include clusters of indications. The variance of the counts may differ from the expected Poisson variance.',
+ impact:'Excess alarms waste investigation time. Limits that are too wide can hide real changes.',
+ aim:bin?'Compare conventional and adjusted limits for the fraction of tubes rejected.':'Estimate a dispersion adjustment for the number of defects per metre.',
+ why:'Standardizing each rate accounts for different sample sizes. Moving ranges between adjacent standardized values estimate the remaining variation.',
+ sample:bin?'Use Rejected and Inspected by lot. A rejected tube counts once.':'Use Weld_defects and Weld_metres by lot. Count every indication.',
+ read:'Compare the same rows on the conventional '+(bin?'P':'U')+' chart. Sigma Z of 1.5 expands the distance to each limit by 50% before clipping to the feasible range.',
+ act:'Review product families and shift patterns. Separate distinct processes before changing the alarm policy. Never widen limits solely to clear an alarm.'
+})

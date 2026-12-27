@@ -194,3 +194,10 @@ formulas.push(
  ['Lot rate',tex`u_i=\frac{c_i}{n_i}`],
  ['Defects per unit',tex`\bar u=\frac{\sum_i c_i}{\sum_i n_i}`],
  ['Expected count over length L',tex`E[C]=L\bar u`]])
+
+for(const bin of [true,false])formulas.push([
+ tex`For sample $i$, let $r_i$ be its observed rate, $n_i$ its size and $\bar r$ the pooled rate.`,
+ ['Standard error',bin?tex`s_i=\sqrt{\frac{\bar p(1-\bar p)}{n_i}}`:tex`s_i=\sqrt{\frac{\bar u}{n_i}}`],
+ ['Standardized rate',tex`z_i=\frac{r_i-\bar r}{s_i}`],
+ ['Sigma Z',tex`\hat\sigma_Z=\frac{\overline{MR}_Z}{1.128},\quad MR_{Z,i}=|z_i-z_{i-1}|`],
+ ['Limits before clipping',tex`\bar r\pm3\hat\sigma_Z s_i`]])

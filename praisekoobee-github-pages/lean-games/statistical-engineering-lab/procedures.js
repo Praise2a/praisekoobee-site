@@ -537,3 +537,13 @@ for(const type of ['Binomial','Poisson']){
  'Check the '+(bin?'P':'U')+' chart first. Read the cumulative estimate, rate by size and histogram. The lab uses a common rate plot for both fixed and unequal samples.',
  'Retain inspection order and the corresponding sample sizes.'])
 }
+
+for(const t of ['P′','U′']){
+ const bin=t==='P′',root=qualityRoot+'control-charts/how-to/attributes-charts/laney-'+(bin?'p':'u')+'-chart/'
+ sources.push([['Example',root+'before-you-start/example/'],['Methods and formulas',root+'methods-and-formulas/methods-and-formulas/']])
+ docs.push(['Stat → Control Charts → Attributes Charts → Laney '+t,
+ ['In Variables enter '+(bin?'Rejected.':'Weld_defects.'),'In Subgroup sizes enter '+(bin?'Inspected.':'Weld_metres.')],
+ 'Start with Test 1. Match any additional tests in the Tests tab of the chart options.',
+ 'Compare Sigma Z and the flagged samples with the ordinary '+(bin?'P':'U')+' chart.',
+ 'Record the sampling order. Sorting by rate changes the moving ranges and the control limits.'])
+}

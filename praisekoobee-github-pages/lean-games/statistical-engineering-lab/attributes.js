@@ -2,6 +2,8 @@ import {detect,signalTable} from './signals.js?v=attr15'
 import {fmt} from './methods.js?v=attr15'
 import {esc} from './plot.js?v=ci13'
 export function attributes(k,rows,y,x,selected){
+ const laney=k>=47
+ if(laney)k=k===47?30:33
  const bin=k<32,rate=k===30||k===33,c=k===32
  if(!c&&x===y)throw Error('Select separate count and subgroup size columns.')
  if(rows.length<2)throw Error('Supply at least two inspections.')
@@ -21,12 +23,25 @@ export function attributes(k,rows,y,x,selected){
  const values=counts.map((v,i)=>rate?v/sizes[i]:v)
  const center=sizes.map(n=>rate?mean:mean*n)
  const sd=sizes.map(n=>Math.sqrt(mean*(bin?1-mean:1)*(rate?1/n:n)))
+ let sigmaZ=1
+ if(laney){
+  const z=values.map((v,i)=>(v-mean)/sd[i])
+  sigmaZ=sum(z.slice(1).map((v,i)=>Math.abs(v-z[i])))/(z.length-1)/1.128
+  if(sigmaZ<1e-12)throw Error('All standardized rates are identical. Sigma Z cannot provide useful control limits.')
+  sd.forEach((s,i)=>sd[i]=s*sigmaZ)
+ }
  const lo=center.map((m,i)=>Math.max(0,m-3*sd[i]))
  const hi=center.map((m,i)=>Math.min(bin?(rate?1:sizes[i]):Infinity,m+3*sd[i]))
  const name=['Fraction rejected','Rejected tubes','Defects','Defects per unit'][k-30]
  const panel={values,center,lo,hi,name,...detect(values,selected,center,sd)}
  const note=(panel.flags.length?'Investigate inspection rows '+panel.flags.join(', ')+'.':'No signals under the selected tests.')+' Limits use all inspections. Check sampling consistency and dispersion before changing the process.'
- return {panel,selected,mean,sizes,counts,note,k}
+ const result={panel,selected,mean,sizes,counts,note,k}
+ if(laney){
+  result.sigmaZ=sigmaZ
+  result.summary=rows.length+' samples · Sigma Z = '+sigmaZ.toFixed(4)
+  result.html='<h3>Laney '+(bin?'P′':'U′')+' Chart</h3><p>Sigma Z = '+sigmaZ.toFixed(4)+' · '+(sigmaZ>1?'Wider':sigmaZ<1?'Narrower':'Unchanged')+' limits compared with the conventional chart. Check product mix, sampling and time order before attributing the difference to the process.</p>'+attributeReport(result)
+ }
+ return result
 }
 export function attributeReport({panel:p,selected,mean,sizes,counts,k}){
  const variable=new Set(sizes).size>1
