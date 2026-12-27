@@ -22,7 +22,7 @@ with sync_playwright() as p:
  meta=page.evaluate("JSON.parse(localStorage.getItem('erw.campaign.v1'))");assert meta['index']==short_shifts
  data=page.evaluate("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return [c.index,c.mills.map(m=>m.history.length),c.uid]}")
  assert data==[short_shifts,[short_shifts,short_shifts],'archive-test-short'];assert page.evaluate("localStorage.getItem('erw.manager.v2')")==legacy
- page.locator('button[data-jump="fyLabs"]').click()
+ page.locator('button[data-jump="fyLabs"]').first.click()
  with ctx.expect_page() as new:page.locator('.fyLabGrid section').nth(6).get_by_role('link',name='Open lab').click()
  lab=new.value;send=lab.get_by_text('Send recommendation to mill',exact=True);send.wait_for(timeout=30000);send.click();page.locator('button[data-labapprove="6"]').wait_for(timeout=30000);page.locator('button[data-labapprove="6"]').click()
  page.wait_for_function("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return c.mills[0].plan.rush===true}",timeout=30000)
@@ -41,6 +41,7 @@ with sync_playwright() as p:
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_STUDIES')=='1':assert all(m['studies']['msa']['result']['rows'] and any(r.get('studies',{}).get('msa') for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_FACILITY')=='1':assert all(m['weatherOps']['enabled'] and all(r['weatherOps']['version']==1 for r in m['history']) and any(r['weatherOps']['closed'] for r in m['history']) and m['meetings'] and all(x.get('actual') for x in m['meetings']) for m in export['mills'])
  if os.getenv('ARCHIVE_AUX')=='1':assert all(m['auxiliary']['enabled'] and all(len(r['auxiliary']['entries'])==14 for r in m['history']) and any(r['auxiliary']['work'] for r in m['history']) and all(e['closingWear']==m['auxiliary']['wear'][e['id']] for e in m['history'][-1]['auxiliary']['entries']) for m in export['mills'])
  if os.getenv('ARCHIVE_FLOW')=='1':assert all(m['flow']['enabled'] and all(r['flow']['version']==1 for r in m['history']) and any(r['flow'].get('stagedT',0)>0 for r in m['history']) and all(abs(r['flow']['openingT']+r['flow']['stagedT']-r['gross']-r['flow']['closingT'])<1e-5 for r in m['history'] if r['flow']['active']) for m in export['mills'])
