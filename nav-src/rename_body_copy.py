@@ -34,7 +34,11 @@ def convert(s):
                 return art + new + (br if first else '')
             t = re.sub(pat, rep, t)
         parts[i] = t
-    return ''.join(parts)
+    out = ''.join(parts)
+    # grammar: article in the middle of a sentence, and links split the text, so work on the whole document
+    out = re.sub(r'(?<=[a-z] )((?:<[^>]+>)*)The (Dual-Funnel)', r'\1the \2', out)
+    out = re.sub(r'\b(and |why )((?:<[^>]+>)*)(One-Page Gate Case \(powered by PROFIT\)|G2 Readiness Filter runs)', r'\1the \2\3', out)
+    return out
 
 for rel in PAGES:
     p = os.path.join(ROOT, rel)

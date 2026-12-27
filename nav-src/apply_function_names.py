@@ -50,7 +50,7 @@ earlier = '; '.join('%s is the %s' % (esc(FN.NAMES[k]['legacy'].replace('The ', 
 earlier = earlier.replace('4D Approach is', 'the 4D Approach is').replace('DIFT Index is', 'DIFT Index is now')
 sec = '''<section class="pk-sec pk-block" id="frameworks"><div class="wrap">
   <div class="pk-head"><h2>The original frameworks</h2>
-  <p class="lede">Eight original frameworks in two tiers: four core operating systems and four supporting gate instruments, SCALE among them. Start with the problem you recognize.</p></div>
+  <p class="lede">Eight original frameworks in two tiers: four core operating systems and four supporting frameworks, SCALE among them. Start with the problem you recognize.</p></div>
   <p class="pk-note">Earlier names, still used inside the framework pages, articles and case studies: %s.</p>
   <h3 class="pk-tierh" id="core">%s</h3>
   <ul class="pk-rows">
