@@ -128,6 +128,18 @@ export function create(THREE, opts) {
     g.add(blob(0.9, 0.9));
     return W;
   }
+  /* a person at a workstation: arms move while the station runs (W.active 0..1) */
+  F.workers = [];
+  F.addWorker = function (o) {
+    const W = buildWalker(o); W.active = 1; W.ph = o.phase || Math.random() * 6; W.scale = o.scale || 1.12; W.group.scale.setScalar(W.scale); W.group.position.set(o.x, 0, o.z); W.group.rotation.y = o.rot || 0;
+    scene.add(W.group); F.workers.push(W); return W;
+  };
+  F.removeWorker = function (W) { scene.remove(W.group); F.workers.splice(F.workers.indexOf(W), 1); };
+  function updWorker(W, dt) {
+    W.ph += dt * (2.6 + W.active * 2.2); const a = W.active, sw = Math.sin(W.ph), sw2 = Math.sin(W.ph * 0.5 + 1);
+    W.arms[0].rotation.z = -0.9 * a + sw * 0.35 * a; W.arms[1].rotation.z = -0.9 * a - sw * 0.35 * a + sw2 * 0.1;
+    W.legs[0].rotation.z = 0; W.legs[1].rotation.z = 0; W.group.position.y = Math.abs(sw) * 0.02 * a;
+  }
   F.addWalker = function (o) { // o: {pts:[[x,z],...] ping-pong route, speed, vest, shirt, delay}
     const W = buildWalker(o); W.pts = o.pts.map((p) => new THREE.Vector3(p[0], 0, p[1])); W.curve = new THREE.CatmullRomCurve3(W.pts, false, "centripetal"); W.L = W.curve.getLength(); W.u = (o.phase || 0); W.dir = 1; W.speed = o.speed || 1.15; W.wait = 0; W.ph = 0;
     scene.add(W.group); F.walkers.push(W); updWalker(W, 0); return W;
@@ -216,12 +228,12 @@ export function create(THREE, opts) {
     for (let i = 0; i < trips; i++) { const m = new THREE.Mesh(c.palletGeo, c.palletMat); m.castShadow = true; D.T.group.add(m); D.slots.push({ m, xw: 0 }); }
     const layout = () => D.slots.forEach((z, i) => { z.xw = c.wallX - 1.3 - 1.35 * (c.mode === "unload" ? i : (D.n - 1 - i)); z.m.position.set(xc - z.xw, 1.26, 0); });
     D.truckSeq = seq(D.ta); D.forkSeq = seq(D.ka);
-    const R = (x, zr) => [x, zd + k * zr];                     // yard point relative to the dock line
     const rx = rear - 6.5, atDock = [rx, zd];
-    const la = k < 0 ? -67.2 : -61.2, dl = k < 0 ? -61.2 : -67.2;     // right-hand traffic on the yard road
-    const arrive = [R(la, 34), R(la, 9), R(la - 0.8, -3), R(la - 5, -8.2), R(-71, -9.5), R(-78, -9.5)];
-    const reverse = [R(-78, -9.5), R(-66, -9.0), R(-57, -5.0), R(-52, -1.4), R(rx - 4, 0), atDock];
-    const departPts = [atDock, [-52, zd], [dl + 5, zd + k * 1.2], [dl + 0.8, zd + k * 6], [dl, zd + k * 14], [dl, zd + k * 26], [dl, zd + k * 40]];
+    const sh = c.wallX + 38.6, SX = (x) => x + sh;                  // the yard layout below is drawn for a wall face at x = -38.6
+    const la = SX(k < 0 ? -67.2 : -61.2), dl = SX(k < 0 ? -61.2 : -67.2);     // right-hand traffic on the yard road
+    const arrive = [[la, zd + k * 34], [la, zd + k * 9], [la - 0.8, zd - k * 3], [la - 5, zd - k * 8.2], [SX(-71), zd - k * 9.5], [SX(-78), zd - k * 9.5]];
+    const reverse = [[SX(-78), zd - k * 9.5], [SX(-66), zd - k * 9.0], [SX(-57), zd - k * 5.0], [SX(-52), zd - k * 1.4], [rx - 4, zd], atDock];
+    const departPts = [atDock, [SX(-52), zd], [dl + 5, zd + k * 1.2], [dl + 0.8, zd + k * 6], [dl, zd + k * 14], [dl, zd + k * 26], [dl, zd + k * 40]];
     const tx = c.target[0], tz = c.target[1], X = (x, z) => [x, z];
     const doorOpen = (u) => { dg.position.y = doorH + 0.0; dm.scale.y = Math.max(0.02, 1 - u * 0.97); dm.position.y = -dm.scale.y * doorH / 2; };
     D.doorOpen = doorOpen; doorOpen(0);
@@ -299,8 +311,44 @@ export function create(THREE, opts) {
     F.docks.push(D); return D;
   };
 
+  /* asphalt road with two lanes, lamp posts, for a wall face at wallX; zMin..zMax is the length of road */
+  F.addRoad = function (o) {
+    const sh = o.wallX + 38.6, y = yardY + 0.02, R = [], Lp = [];
+    for (let z = o.zMin; z < o.zMax; z += 5) box(R, 0.16, 0.02, 2.4, -64.2 + sh, y, z, 0xf2f2f2);
+    box(R, 0.2, 0.02, o.zMax - o.zMin, -58.2 + sh, y, (o.zMin + o.zMax) / 2, 0xe5b83a); box(R, 0.2, 0.02, o.zMax - o.zMin, -70.2 + sh, y, (o.zMin + o.zMax) / 2, 0xe5b83a);
+    scene.add(merged(R, MATS.matte, false));
+    (o.lamps || []).forEach((z) => { box(Lp, 0.2, 9, 0.2, -52 + sh, 4.5 + yardY, z, 0x59626a); box(Lp, 1.6, 0.18, 0.5, -51.2 + sh, 9 + yardY, z, 0x59626a); box(Lp, 1.2, 0.08, 0.35, -51.2 + sh, 8.88 + yardY, z, 0xfff1c9); });
+    if (Lp.length) scene.add(merged(Lp, MATS.metal));
+    const cols = [0x2f5d8c, 0xb5472f, 0x4e7d57, 0xc9a13a], C = [];
+    (o.containers || []).forEach((p, i) => { const c = cols[i % 4]; box(C, 6.1, 2.6, 2.44, p[0], 1.3 + yardY, p[1], c); for (let r = 0; r < 12; r++) box(C, 0.06, 2.5, 2.5, p[0] - 3 + r * 0.55, 1.3 + yardY, p[1], (c >> 1) & 0x7f7f7f); if (p[2]) box(C, 6.1, 2.6, 2.44, p[0], 3.9 + yardY, p[1], cols[(i + 1) % 4]); });
+    if (C.length) scene.add(merged(C, MATS.matte));
+  };
+  /* a forklift that carries one pallet from A to B on request, then goes home */
+  F.haulers = [];
+  F.addHauler = function (o) {
+    const K = buildForklift({ palletGeo: o.palletGeo, palletMat: o.palletMat, color: o.color, vest: o.vest }), a = forkActor(K), q = seq(a), H = { K, a, q, home: o.home, busy: false };
+    a.started = true; a.setPose(o.home[0], o.home[1], o.heading || 0); a.heading = o.heading || 0; scene.add(K.group);
+    const face = (p, t) => Math.atan2(-(t[1] - p[1]), t[0] - p[0]);
+    H.haul = function (from, to, geo, done) {
+      if (H.busy || !F.motion) return false; H.busy = true; const st = q.steps = [], cur = () => [K.group.position.x, K.group.position.z];
+      const un = (p, t, back) => { const d = Math.hypot(t[0] - p[0], t[1] - p[1]) || 1; return [t[0] - (t[0] - p[0]) / d * back, t[1] - (t[1] - p[1]) / d * back]; };
+      st.push(cl(() => { K.beaconOn(true); K.carried.geometry = geo; K.carried.visible = false; }));
+      st.push({ k: "turn", to: 0, dur: 0.5, init() { this.to = face(cur(), from); this.h0 = null; } });
+      st.push(mv(() => { const c = cur(); return [c, un(c, from, 1.9)]; }, 4.2, false, { snap: true }));
+      st.push(an(0.4, (u) => { K.setLift(0.22 * u); K.carried.visible = true; K.carried.scale.setScalar(Math.max(0.05, u)); }));
+      st.push({ k: "turn", to: 0, dur: 0.6, init() { this.to = face(from, to); this.h0 = null; } });
+      st.push(mv(() => { const p = un(cur(), from, -0.0); return [cur(), un(from, to, 1.9)]; }, 3.6, false, { snap: true }));
+      st.push(an(0.4, (u) => { K.setLift(0.22 * (1 - u)); }));
+      st.push(an(0.4, (u) => { K.carried.scale.setScalar(Math.max(0.02, 1 - u)); }));
+      st.push(cl(() => { K.carried.visible = false; K.beaconOn(false); }));
+      st.push(mv(() => [cur(), [cur()[0] + (H.home[0] - cur()[0]) * 0.5, cur()[1] + (H.home[1] - cur()[1]) * 0.5], H.home], 4.2, false, { snap: true }));
+      st.push(cl(() => { H.busy = false; if (done) done(); }));
+      S_.start(q); return true;
+    };
+    F.haulers.push(H); return H;
+  };
   F.setMotion = function (on) { F.motion = !!on; F.docks.forEach((D) => { if (on) { D.hideStatic(); } else if (D.state === "idle") D.showStatic(); }); };
-  F.update = function (dt) { const d = dt * F.ts; F.docks.forEach((D) => D.update(d)); F.walkers.forEach((W) => updWalker(W, dt)); };
+  F.update = function (dt) { const d = dt * F.ts; F.docks.forEach((D) => D.update(d)); F.walkers.forEach((W) => updWalker(W, dt)); if (F.motion) { F.workers.forEach((W) => updWorker(W, dt)); F.haulers.forEach((H) => { S_.run(H.q, dt); if (!H.q.done && H.K.beacon) H.K.beacon.emissiveIntensity = Math.sin(performance.now() / 120) > 0 ? 2.4 : 0.2; }); } };
   F.dispose = function () { };
   return F;
 }

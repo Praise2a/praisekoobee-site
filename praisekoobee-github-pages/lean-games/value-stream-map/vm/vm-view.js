@@ -14,7 +14,7 @@ const POS = {
 };
 const PROC_TOP = [3.4, 3.4, 5.2, 4.6, 4.2];
 const CAM = {
-  all: { p: [4, 48, 68], t: [0, 0, 1] }, thumb: { p: [-14, 12, 27], t: [-2, 0, -5] }, top: { p: [0, 78, 4], t: [0, 0, 0.01] },
+  all: { p: [-5, 54, 78], t: [-5, 0, 3] }, thumb: { p: [-14, 12, 27], t: [-2, 0, -5] }, top: { p: [0, 78, 4], t: [0, 0, 0.01] },
   dockR: { p: [-50, 22, -19], t: [-40, 0, -11] }, dockS: { p: [-50, 22, 3], t: [-40, 0, 11] }, yardR: { p: [-90, 36, -52], t: [-52, -1, -10] }, yardS: { p: [-90, 36, 52], t: [-52, -1, 10] }, recv: { p: [-24, 7, -2], t: [-33, 1.5, -11] }, ship: { p: [-24, 7, 22], t: [-33, 1.5, 11] }, office: { p: [14, 8, 14], t: [27, 4, 0] },
   s0: { p: [-26, 9, 2], t: [-28, 1, -11] }, p0: { p: [-15, 6, -1], t: [-21, 1.2, -11] }, s1: { p: [-12, 9, 2], t: [-14, 1, -11] }, p1: { p: [-1, 6, -1], t: [-7, 1.2, -11] },
   s2: { p: [2, 9, 2], t: [0, 1, -11] }, p2: { p: [16, 10, 2], t: [9, 1.5, -11] }, s3: { p: [21, 9, 2], t: [19, 1, -11] }, p3: { p: [20, 14, 28], t: [18, 1.5, 11] },
@@ -79,14 +79,16 @@ VMV.create = function (canvas, stage, labelRoot) {
   const clampT = { min: new THREE.Vector3(-82, 0, -50), max: new THREE.Vector3(40, 10, 50) };
 
   /* ---------- light ---------- */
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.95));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.7); sun.position.set(20, 52, 34); sun.target.position.set(0, 0, 0); sun.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.72));
+  const sun = new THREE.DirectionalLight(0xffeccf, 2.35); sun.position.set(20, 52, 34); sun.target.position.set(0, 0, 0); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -46; sc.right = 46; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = 130; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 
   /* ---------- hall ---------- */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), new THREE.MeshStandardMaterial({ map: concrete(512, [14, 7.5]), roughness: 0.82 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), new THREE.MeshStandardMaterial({ map: concrete(512, [14, 7.5]), color: 0xc9c9c6, roughness: 0.62, metalness: 0.04 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const YARD = -1.15;
+  const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: YARD, reduced: reducedMotion });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), mat(0x6a7a58, 1)); ground.rotation.x = -Math.PI / 2; ground.position.y = YARD - 0.06; ground.receiveShadow = true; scene.add(ground);
   { // the hall stands on a plinth so the dock doors meet the trailer floors; the yard is asphalt at road level
     const asphalt = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#4a4d50"; g.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 40 | 0; g.fillStyle = "rgba(" + v + "," + v + "," + (v + 3) + ",.55)"; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.strokeStyle = "rgba(20,22,24,.5)"; g.lineWidth = 1.5; for (let i = 0; i < 6; i++) { g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let j = 0; j < 6; j++) { x += (Math.random() - 0.5) * 80; y += (Math.random() - 0.5) * 80; g.lineTo(x, y); } g.stroke(); } });
@@ -237,7 +239,8 @@ VMV.create = function (canvas, stage, labelRoot) {
       while (g.children.length) g.remove(g.children[0]);
       const p = POS["p" + i];
       const n = ops[i], slots = PPOS[i].slice(); while (slots.length < n) slots.push([slots[slots.length - 1][0] + 1.6, slots[slots.length - 1][1]]);
-      for (let k = 0; k < n; k++) { const pr2 = person(VEST[i]); const sl = slots[k % slots.length]; pr2.position.set(p[0] + sl[0], 0, p[1] + sl[1]); pr2.rotation.y = i === 3 ? 0 : (i === 4 ? Math.PI : (sl[1] > 0 ? Math.PI : 0)); pr2.userData.k = k; g.add(pr2); }
+      g.userData.w = g.userData.w || []; g.userData.w.forEach((w) => fleet.removeWorker(w)); g.userData.w = [];
+      for (let k = 0; k < n; k++) { const sl = slots[k % slots.length]; const w = fleet.addWorker({ x: p[0] + sl[0], z: p[1] + sl[1], rot: (i === 3 ? 0 : (i === 4 ? Math.PI : (sl[1] > 0 ? Math.PI : 0))) - Math.PI / 2, vest: VEST[i], shirt: 0xe9ecef, hat: i === 2 ? 0xe5b83a : 0xf2f2f2, phase: k * 1.7 + i }); g.userData.w.push(w); }
     });
   }
   setPeople([1, 2, 3, 2, 4]);
@@ -296,11 +299,8 @@ VMV.create = function (canvas, stage, labelRoot) {
   }
 
   /* ---------- moving pallets between zones (a visible stream) ---------- */
-  const PK = 14, packets = [];
-  { const pg = palletGeo(5); for (let i = 0; i < PK; i++) { const m = new THREE.Mesh(pg, MAT.matte); m.visible = false; m.castShadow = true; scene.add(m); packets.push({ m, on: false, t: 0, from: null, to: null, dur: 5, stg: 0 }); } }
   const packetGeos = [0, 1, 2, 3, 4, 5].map((s) => palletGeo(s));
   const flowAcc = [0, 0, 0, 0, 0];
-  function spawnPacket(i) { const pk = packets.find((p) => !p.on); if (!pk) return; const a = POS["p" + i], b = POS["s" + (i + 1)]; pk.on = true; pk.t = 0; pk.from = new THREE.Vector3(a[0], 0, a[1] + (i < 3 ? 2.6 : -2.6)); pk.to = new THREE.Vector3(b[0], 0, b[1]); pk.dur = Math.max(3, pk.from.distanceTo(pk.to) / 3.2); pk.m.geometry = packetGeos[i + 1]; pk.m.visible = true; }
 
   /* ---------- labels ---------- */
   const v3 = new THREE.Vector3(); let W = 1000, H = 600;
@@ -315,9 +315,32 @@ VMV.create = function (canvas, stage, labelRoot) {
   const dataLbl = []; for (let i = 0; i < 5; i++) { const p = NAMEPOS["p" + i]; dataLbl.push(mk("vm-lbl vm-data", "", new THREE.Vector3(p[0], p[1] - 1.0, p[2]))); }
   const hotLbl = {}; // hotspots, built on demand
 
+
+  /* ---------- depth cues: contact shadows under machines and stock, warm task-light pools, racking on the back wall ---------- */
+  { const mkTex = (inner, outer) => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 6, 64, 64, 62); r.addColorStop(0, inner); r.addColorStop(1, outer); g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const aoM = new THREE.MeshBasicMaterial({ map: mkTex("rgba(10,12,14,.55)", "rgba(10,12,14,0)"), transparent: true, depthWrite: false });
+    const poolM = new THREE.MeshBasicMaterial({ map: mkTex("rgba(255,226,170,.30)", "rgba(255,226,170,0)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const decal = (m, x, z, w, d, y, ro) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); q.rotation.x = -Math.PI / 2; q.position.set(x, y, z); q.renderOrder = ro; scene.add(q); };
+    const fp = [["p0", 10, 5], ["p1", 9, 5], ["p2", 13, 9], ["p3", 26, 7], ["p4", 18, 6]];
+    fp.forEach(([k, w, d]) => { const p = POS[k]; decal(aoM, p[0] + (k === "p3" ? -1 : 0), p[1], w, d, 0.016, 1); decal(poolM, p[0] + (k === "p3" ? -1 : 0), p[1], w * 1.9, d * 2.1, 0.03, 2); });
+    for (let k = 0; k < 6; k++) { const p = POS["s" + k]; decal(aoM, p[0], p[1], 11, 8, 0.016, 1); }
+    for (const x of [-30, -15, 0, 15, 30]) for (const z of [-18, 18]) decal(aoM, x, z, 2.4, 2.4, 0.016, 1);
+    // racking along the back wall with boxes and pallets
+    const RK = [], BX = [], pal = [0xc9a468, 0x6f8fb0, 0xb8905a, 0x8a9a6a, 0xcf6a4a];
+    [[-31, 4], [-17, 3], [-3, 4], [13, 4], [29, 3]].forEach(([x0, bays]) => { for (let b = 0; b <= bays; b++) for (const dz of [-0.55, 0.55]) box(RK, 0.1, 4.6, 0.1, x0 + b * 2.4, 2.3, -18.5 + dz, 0x2f5d8c);
+      for (let lv = 0; lv < 3; lv++) for (const dz of [-0.55, 0.55]) box(RK, bays * 2.4, 0.1, 0.1, x0 + bays * 1.2, 0.5 + lv * 1.45, -18.5 + dz, 0xe07a1f);
+      for (let b = 0; b < bays; b++) for (let lv = 0; lv < 3; lv++) { box(RK, 2.2, 0.12, 1.1, x0 + b * 2.4 + 1.2, 0.56 + lv * 1.45, -18.5, COL.wood); if ((b * 3 + lv + Math.round(x0)) % 4 !== 3) { const c = pal[(b + lv * 2 + Math.round(x0 / 7) + 20) % 5]; box(BX, 1.9, 0.85, 0.95, x0 + b * 2.4 + 1.2, 1.05 + lv * 1.45, -18.5, c); box(BX, 1.92, 0.07, 0.97, x0 + b * 2.4 + 1.2, 1.2 + lv * 1.45, -18.5, 0xd9c28f); } } });
+    scene.add(merged(RK, MAT.metal)); scene.add(merged(BX, MAT.matte));
+    // aisle furniture: gemba board, bins, parts carts, safety station
+    const AF = [];
+    box(AF, 2.4, 1.5, 0.08, -26, 1.7, 6.4, 0xe9e6df); box(AF, 0.1, 1.2, 0.1, -27, 0.6, 6.4, 0x59626a); box(AF, 0.1, 1.2, 0.1, -25, 0.6, 6.4, 0x59626a); box(AF, 2.2, 0.1, 0.1, -26, 2.35, 6.4, 0x2f8f5a);
+    for (const [bx, bz, c] of [[-33, 6.6, 0x2f8f5a], [-32.3, 6.6, 0xc0392b], [-31.6, 6.6, 0x2f5d8c]]) { cyl(AF, 0.28, 0.24, 0.8, bx, 0.4, bz, c, 0, 0, 14); }
+    for (const [cx, cz] of [[-8, 5.6], [24, -5.8], [10, 5.8]]) { box(AF, 1.3, 0.08, 0.8, cx, 0.4, cz, 0x59626a); box(AF, 1.3, 0.08, 0.8, cx, 0.9, cz, 0x59626a); for (const dx of [-0.6, 0.6]) for (const dz of [-0.35, 0.35]) box(AF, 0.05, 1.0, 0.05, cx + dx, 0.5, cz + dz, 0x8e9498); box(AF, 0.5, 0.3, 0.4, cx - 0.3, 1.1, cz, 0x6f8fb0); box(AF, 0.4, 0.25, 0.4, cx + 0.3, 0.57, cz, 0xcf6a4a); }
+    box(AF, 0.8, 1.6, 0.4, 35.5, 0.8, 6.0, 0x2f8f5a); box(AF, 0.5, 0.5, 0.05, 35.5, 1.3, 5.78, 0xf2f2f2); box(AF, 0.3, 0.1, 0.05, 35.5, 1.3, 5.77, 0x2f8f5a);
+    scene.add(merged(AF, MAT.plastic));
+  }
+
   /* ---------- fleet: trucks that arrive, dock and leave; forklifts that carry; people who walk the aisles ---------- */
-  const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: YARD, reduced: reducedMotion });
   const dockR = fleet.addDock({ name: "Receiving", wallX: -38.6, zd: -11, k: -1, mode: "unload", cab: 0x2f5d8c, logo: "TUBE MILL", logoBg: "#eceae4", logoFg: "#2f5d8c", palletGeo: packetGeos[0], palletMat: MAT.matte, trips: 3, target: [-30.6, -11], park: [-34.6, -6.0], parkHeading: Math.PI / 2, fkColor: 0xe5a62a, vest: 0xf08c28 });
   const dockS = fleet.addDock({ name: "Shipping", wallX: -38.6, zd: 11, k: 1, mode: "load", cab: 0xc0392b, logo: "NORTHLINE", logoBg: "#eceae4", logoFg: "#c0392b", palletGeo: packetGeos[5], palletMat: MAT.matte, trips: 3, target: [-25.6, 11], park: [-34.6, 15.5], parkHeading: Math.PI / 2, fkColor: 0xd8d8d2, vest: 0x2f8f5a });
   fleet.addWalker({ pts: [[-31, -1.8], [-12, -2.2], [8, -1.6], [24, -2.0]], speed: 1.15, vest: 0xe5b83a, shirt: 0xf3f3f0, hat: 0xffffff, phase: 0.1 });
@@ -335,6 +358,8 @@ VMV.create = function (canvas, stage, labelRoot) {
     const R = []; for (let z = -70; z < 70; z += 5) { box(R, 0.16, 0.02, 2.4, -64.2, YARD + 0.02, z, 0xf2f2f2); } box(R, 0.2, 0.02, 140, -58.2, YARD + 0.02, 0, COL.yellow); box(R, 0.2, 0.02, 140, -70.2, YARD + 0.02, 0, COL.yellow);
     scene.add(merged(R, MAT.matte, false));
   }
+  const haulers = [[-18, -5.5], [12, -5.5], [-14, 6.6]].map((h, n) => fleet.addHauler({ home: h, heading: 0, color: [0xe5a62a, 0xd9d9d3, 0xe5a62a][n], vest: [0xf08c28, 0x3a7bd5, 0xf08c28][n], palletGeo: packetGeos[1], palletMat: MAT.matte }));
+  const FLOWMAP = [0, 0, 1, 1, 2];
   const dockLbl = [dockR, dockS].map((D, i) => { const o = mk("vm-lbl vm-name vm-trucklbl", "", new THREE.Vector3(-45, 4.9, D.c.zd)); o.hidden = true; return o; });
   const noteLbl = mk("vm-lbl vm-note", "", new THREE.Vector3(0, 0, 0)); noteLbl.hidden = true;
 
@@ -383,7 +408,7 @@ VMV.create = function (canvas, stage, labelRoot) {
   };
   VMV.goto = goto; VMV.camera = camera; VMV.fleet = fleet;
   VMV.highlight = null;
-  VMV.reset = function () { flowAcc.fill(0); packets.forEach((p) => { p.on = false; p.m.visible = false; }); };
+  VMV.reset = function () { flowAcc.fill(0); };
 
   /* ---------- frame ---------- */
   const tmpV = new THREE.Vector3(); let clockT = performance.now(), frames = 0, acc = 0, shadowTick = 0, tclock = 0;
@@ -404,10 +429,12 @@ VMV.create = function (canvas, stage, labelRoot) {
     // lamp towers
     procLamps.forEach((ls, i) => { const s = st[i]; ls[0].material.emissiveIntensity = s === "r" ? (Math.sin(tt * 7) > 0 ? 2.4 : 0.5) : 0.04; ls[1].material.emissiveIntensity = s === "a" ? (Math.sin(tt * 4) > 0 ? 2.2 : 0.4) : 0.04; ls[2].material.emissiveIntensity = s === "g" ? 1.4 : 0.04; });
     // people shift weight a little when the process runs
-    peopleGroups.forEach((g, i) => g.children.forEach((p, k) => { p.position.y = Math.max(0, Math.sin(tt * 3 + k * 1.7)) * 0.03 * (rate[i] > 0.02 ? 1 : 0); }));
+    peopleGroups.forEach((g, i) => (g.userData.w || []).forEach((w) => { w.active = rate[i] > 0.02 ? Math.min(1, 0.4 + rate[i]) : 0.05; }));
     // pallets moving along (a visible stream proportional to what each process produces)
-    for (let i = 0; i < 5; i++) { flowAcc[i] += (S.rate[i] || 0) * dt * 0.35; if (flowAcc[i] >= 1) { flowAcc[i] -= 1; if (S.rate[i] > 0.02) spawnPacket(i); } }
-    packets.forEach((p) => { if (!p.on) return; p.t += dt; const u = Math.min(1, p.t / p.dur); p.m.position.lerpVectors(p.from, p.to, ease(u)); p.m.position.y = 0.35 * Math.sin(Math.PI * u) + 0.0; if (u >= 1) { p.on = false; p.m.visible = false; } });
+    for (let i = 0; i < 5; i++) {
+      flowAcc[i] = Math.min(1.5, flowAcc[i] + (S.rate[i] || 0) * dt * 0.12);
+      if (flowAcc[i] >= 1 && S.rate[i] > 0.02 && fleet.motion) { const a = POS["p" + i], b = POS["s" + (i + 1)]; if (haulers[FLOWMAP[i]].haul([a[0], a[1] + (i < 3 ? 2.6 : -2.6)], [b[0], b[1]], packetGeos[i + 1])) flowAcc[i] -= 1; }
+    }
     const inRun = (performance.now() - S.runAt) < 700;
     if (inRun !== S.inRun) { S.inRun = inRun; dockLbl.forEach((o) => { o.hidden = !inRun; }); if (!inRun) { fleet.ts = 1; S.lastDay = -1; } }
     if (!inRun && fleet.motion) { [dockR, dockS].forEach((D, i) => { D.amb = D.amb == null ? (i ? 22 : 3) : D.amb - dt; if (D.amb <= 0) { D.amb = 70; D.request(); } }); }
