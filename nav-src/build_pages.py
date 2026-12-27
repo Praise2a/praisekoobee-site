@@ -273,7 +273,7 @@ HOME_MAIN = '''<main id="view-home">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span><span class="pk-ln">Heavy Manufacturing</span><span class="pk-ln">Transportation &amp; Logistics</span><span class="pk-ln">Energy</span></span></li>
         <li><b>Location</b><span>Regina, Saskatchewan, Canada</span></li>
-        <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
+        <li><b>Email</b><span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span></li>
       </ul>
     </div>
     <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
@@ -292,7 +292,7 @@ HOME_MAIN = '''<main id="view-home">
         <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send message</button></p>
       </form>
       <p id="enquiremsg" role="status" hidden></p>
-      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
+      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
       <div class="pk-brief" id="brief">
         <h4>The Operating Brief</h4>
         <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>

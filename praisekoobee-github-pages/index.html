@@ -896,7 +896,7 @@ footer{padding:72px 0 40px}
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span><span class="pk-ln">Heavy Manufacturing</span><span class="pk-ln">Transportation &amp; Logistics</span><span class="pk-ln">Energy</span></span></li>
         <li><b>Location</b><span>Regina, Saskatchewan, Canada</span></li>
-        <li><b>Email</b><span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span></li>
+        <li><b>Email</b><span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span></li>
       </ul>
     </div>
     <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
@@ -915,7 +915,7 @@ footer{padding:72px 0 40px}
         <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send message</button></p>
       </form>
       <p id="enquiremsg" role="status" hidden></p>
-      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
+      <p class="pk-fn">Prefer email? Reach me at <a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
       <div class="pk-brief" id="brief">
         <h4>The Operating Brief</h4>
         <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
@@ -997,7 +997,7 @@ footer{padding:72px 0 40px}
     </div>
     <div class="fbot">
       <span>&copy; 2026 Praise Koobee</span>
-      <span><a href="mailto:praisekoobee@gmail.com">praisekoobee@gmail.com</a></span>
+      <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>
 </footer>
@@ -1029,7 +1029,7 @@ footer{padding:72px 0 40px}
   var FORM_KEY = 'd6ca0f79-00b8-4f52-b9a0-059021ac6b99';
   function sendForm(form, subject, ok, bad){
     return new Promise(function(resolve){
-      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email praisekoobee@gmail.com directly.'}); return; }
+      if (!FORM_KEY) { resolve({ok:false, text:'This form is not switched on yet. Please email brief@praisekoobee.com directly.'}); return; }
       var data = {}; new FormData(form).forEach(function(v,k){ data[k]=v; });
       data.access_key = FORM_KEY; data.subject = subject; data.from_name = 'praisekoobee.com';
       fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)})
@@ -1057,7 +1057,7 @@ footer{padding:72px 0 40px}
       }
       if (document.getElementById('eq-hp').value) { msg.textContent = 'Thanks. Your message is on its way.'; eform.reset(); return; }
       msg.textContent = 'Sending...';
-      sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', 'Your message did not go through. Please email praisekoobee@gmail.com instead.')
+      sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', 'Your message did not go through. Please email brief@praisekoobee.com instead.')
         .then(function(x){ msg.textContent = x.text; if (x.ok) eform.reset(); });
     });
   }
@@ -1099,7 +1099,7 @@ footer{padding:72px 0 40px}
     fd.append('email_address', v);
     fetch('https://app.kit.com/forms/10372818/subscriptions', {method:'POST', mode:'no-cors', body:fd})
       .then(function(){ msg.textContent = 'Almost done. Check your inbox for a confirmation email from me and click the link in it. It comes from brief@praisekoobee.com. If you do not see it within a few minutes, check Spam and Promotions, and move it to your inbox so the Brief reaches you.'; form.reset(); })
-      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email praisekoobee@gmail.com and I will add you.'; });
+      .catch(function(){ msg.textContent = 'Sign-up did not go through. Please email brief@praisekoobee.com and I will add you.'; });
   });
 })();
 </script>
