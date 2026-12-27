@@ -1,5 +1,6 @@
-import {training} from './curriculum.js?v=doe27'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=engine26'
+import {minitab} from './worksheet.js?v=models28'
+import {training} from './curriculum.js?v=models28'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=models28'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -401,13 +402,14 @@ $('file').onchange=async e=>{
  try{
   if(file.size>2000000)throw Error('Choose a file under 2 MB.')
   let data
-  if(/\.xlsx$/i.test(file.name))data=await excel(file)
+  if(/\.mwx$/i.test(file.name))data=await minitab(file)
+  else if(/\.xlsx$/i.test(file.name))data=await excel(file)
   else{
    const parsed=Papa.parse(await file.text(),{skipEmptyLines:'greedy',delimitersToGuess:[',',';','\t']})
    if(parsed.errors.some(e=>e.code!=='UndetectableDelimiter'))throw Error('Check CSV quotes and delimiters.')
    data=parsed.data
   }
-  if(confirm('Replace the current worksheet? Excel imports use the first sheet.'))load(data,file.name)
+  if(confirm('Replace the current worksheet? Excel and MWX use the first sheet. MWX imports numeric and text values only. Verify date encoding and missing values.'))load(data,file.name)
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
@@ -415,7 +417,7 @@ function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
 try{
- operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=engine26')).text(),{skipEmptyLines:true}).data
+ operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=models28')).text(),{skipEmptyLines:true}).data
  gageData=await Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(async name=>Papa.parse(await (await fetch('Pipe-'+name+'.csv')).text(),{skipEmptyLines:true}).data))
  coating=Papa.parse(await (await fetch('Pipe-Coating.csv')).text(),{skipEmptyLines:true}).data
  inspections=Papa.parse(await (await fetch('Pipe-Inspection.csv')).text(),{skipEmptyLines:true}).data

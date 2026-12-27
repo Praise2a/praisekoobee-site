@@ -1,6 +1,6 @@
-import {capstone} from './capstones.js?v=doe27'
-import {experiment} from './experiments.js?v=doe27'
-import {fieldwork} from './fieldwork.js?v=engine26'
+import {capstone} from './capstones.js?v=models28'
+import {experiment} from './experiments.js?v=models28'
+import {fieldwork} from './fieldwork.js?v=models28'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
 const key='sel.fieldnotes.v1'

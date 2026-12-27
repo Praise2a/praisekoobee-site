@@ -1,11 +1,12 @@
-import {modules} from './modules.js?v=engine26'
+import {predictive} from './predictive.js?v=models28'
+import {modules} from './modules.js?v=models28'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
  return {family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ param:({cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -80,7 +81,10 @@ export function workshop(a,rows,headers,indices,param){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(k==='missing'){
+ if(family==='Predictive analytics'){
+  const result=predictive(k,y,[x,z],[xn,zn],param,table,stats)
+  chart=result.chart;note=result.note
+ }else if(k==='missing'){
   const counts=rows.map(r=>ids.filter(i=>!r[i]?.trim()||r[i].trim()==='*').length)
   stats({Rows:n,'Complete pairs':counts.filter(t=>t===0).length,'Missing cells':sum(counts)})
   categories(['Complete','One missing','Both missing'],[0,1,2].map(v=>counts.filter(c=>c===v).length))
