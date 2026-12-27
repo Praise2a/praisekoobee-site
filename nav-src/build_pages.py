@@ -60,7 +60,7 @@ FOCUS = {  # key: (x range on the funnel, emphasise gate rings, where it acts)
     'higher': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
     'gframe': ('all', 0, 'The whole funnel, G0 to G5'),
     'petrol': ('-0.33,-0.06', 0, 'G2: the feasibility check before work enters the backlog as pullable'),
-    'dift': ('-1,-0.06', 0, 'G0 to G2: DIFT shows why a project is needed'),
+    'dift': ('-1,-0.06', 0, 'G0 to G2: the DIFT Downtime Index shows why a project is needed'),
     'funnel': ('all', 1, 'The whole funnel and every gate'),
     'scale': ('0.06,1', 0, 'Strategy deployment: the widening side of the funnel, G4 to G5'),
     'fourd': ('none', 0, 'Capital programs: runs alongside the funnel, so no single gate is lit'),
