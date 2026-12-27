@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k>=27?'Use the <a href="Pipe-Control.csv" download>time-ordered pipe worksheet</a>.':k>=18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -453,4 +453,17 @@ for(const [name,fields,option,result] of [
  const path=zPlan.replace('1-sample-z',name.toLowerCase().replaceAll(' ','-')).replace('hypothesis-tests',name==='One-Way ANOVA'?'linear-models':'hypothesis-tests')
  sources.push([['Worked example',path+'before-you-start/example/'],...(name==='2 Variances'?[['Options',path+'perform-the-analysis/select-the-analysis-options/']]:[])])
  docs.push(['Stat → Power and Sample Size → '+name,['Leave Sample sizes blank. Enter 0.90 in Power values.',fields,option+' Set the significance level to 0.05.'],'For a fixed inspection budget enter Sample sizes and leave Power values blank.',result,'Record the sampling unit, assumptions, sample size and actual power in the trial plan.'])
+}
+
+for(const [name,size,estimate] of [['I-MR',1,'Average moving range with length 2'],['Xbar-R',5,'Rbar'],['Xbar-S',10,'Sbar']]){
+ const group=size===1?'Individuals':'Subgroups',slug=name.toLowerCase()
+ const path='quality-and-process-improvement/control-charts/how-to/variables-charts-for-'+group.toLowerCase()+'/'+slug+'-chart/'
+ sources.push([['Example',path+'before-you-start/example/'],['Estimation',path+'perform-the-analysis/'+slug+'-options/specify-estimation-options/']])
+ docs.push(['Stat → Control Charts → Variables Charts for '+group+' → '+name,
+ [size===1?'In Variables enter Wall_mm.':'Choose All observations for a chart are in one column. Enter Wall_mm and set Subgroup sizes to '+size+'.',
+ 'Open '+name+' Options. Under Estimate use '+estimate+' with unbiasing constants where available.',
+ 'Under Tests select only Test 1 with K = 3.'],
+ 'Use the entire sequence without historical parameters or stages. The linked example enables additional tests.',
+ 'Review the lower chart for dispersion before interpreting the upper chart. Compare the center lines, limits and flagged point numbers.',
+ 'Save the project and retain the original time order for traceability.'])
 }

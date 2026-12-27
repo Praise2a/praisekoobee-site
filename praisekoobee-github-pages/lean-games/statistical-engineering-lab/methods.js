@@ -243,3 +243,9 @@ for(const [name,guide,q,right,wrong,why] of [
  ['2 Variances','The F curve assumes independent normal groups. Ratios on either side of 1 represent opposite directions.','Which spread belongs in the numerator?','The first group’s standard deviation','The larger standard deviation in every study','Predefine the order to preserve the engineering interpretation.'],
  ['One-Way ANOVA','The horizontal axis is the largest gap between population means. Intermediate means are placed at the midpoint for conservative power. Assume independent normal errors and common variance.','Does adequate global power guarantee power for every pair?','No','Yes','Plan specific pairwise contrasts separately.']
 ])lessons.push(['Power and Sample Size · '+name,'Stat → Power and Sample Size → '+name,'Plan the study before sampling.',guide+' The orange point marks the selected design.',q,right,wrong,why])
+
+for(const [name,meaning,q,right,wrong,why] of [
+ ['I-MR','Individuals and Moving Range','Which readings form the moving range at observation 8?','7 and 8','8 and 9','Each moving range ends at the current observation.'],
+ ['Xbar-R','Subgroup Mean and Range','Which chart should you review first?','The range chart','The mean chart','Unstable ranges can distort the limits for means.'],
+ ['Xbar-S','Subgroup Mean and Standard Deviation','What does S measure?','Variation within each subgroup','Variation between subgroup means','Each S uses all readings within one subgroup.']
+])lessons.push([name,'Stat → Control Charts → Variables Charts for '+(name==='I-MR'?'Individuals':'Subgroups')+' → '+name,'Use time-ordered data.',meaning+'. Inspect the lower panel first. Green marks the center line (CL). Red lines are upper and lower control limits (UCL and LCL). A red square marks a point beyond a limit. Customer specifications are separate.',q,right,wrong,why])

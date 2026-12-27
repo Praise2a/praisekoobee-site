@@ -110,3 +110,18 @@ for(const two of [false,true])formulas.push([
 formulas.push([tex`For factor $X$ with $g$ levels and response $Y$, let $\Delta=\max_i\mu_i-\min_i\mu_i$. Use $n$ independent units per level and common spread $\sigma$. Intermediate means lie midway between the extremes. Let $G_\lambda$ be the noncentral F CDF.`,
  ['Degrees of freedom',tex`u=g-1,\qquad v=g(n-1)`],
  ['Noncentrality and power',tex`\lambda=\frac{n\Delta^2}{2\sigma^2},\quad 1-\beta=1-G_\lambda(F_{1-\alpha;u,v})`]])
+
+formulas.push(
+ [tex`For observations $Y_i$ in time order, use moving ranges of length two. The first range ends at observation 2. Each pair of limits gives the lower and upper control limits around its center.`,
+ ['Moving range',tex`MR_i=|Y_i-Y_{i-1}|,\quad \hat\sigma=\overline{MR}/d_2(2)`],
+ ['Individuals',tex`\bar Y\pm3\hat\sigma`],
+ ['Moving range limits',tex`0,\quad\overline{MR}+3d_3(2)\hat\sigma`]],
+ [tex`For equal subgroups of size $n$, $\bar{\bar Y}$ is the grand mean. The constants $d_2$ and $d_3$ are the mean and standard deviation of the range of $n$ independent standard normal readings.`,
+ ['Within-group range',tex`R_i=\max_j Y_{ij}-\min_j Y_{ij},\quad\hat\sigma=\bar R/d_2(n)`],
+ ['Mean limits',tex`\bar{\bar Y}\pm3\hat\sigma/\sqrt n`],
+ ['Range limits',tex`\max(0,\bar R-3d_3(n)\hat\sigma),\quad\bar R+3d_3(n)\hat\sigma`]],
+ [tex`For subgroup size $n$, let $\bar S$ be the average sample standard deviation and $\bar{\bar Y}$ the grand mean. Truncate a negative lower dispersion limit at zero.`,
+ ['Sample standard deviation',tex`S_i=\sqrt{\frac{\sum_j(Y_{ij}-\bar Y_i)^2}{n-1}}`],
+ ['Bias correction',tex`c_4=\sqrt{\frac{2}{n-1}}\frac{\Gamma(n/2)}{\Gamma((n-1)/2)},\quad\hat\sigma=\bar S/c_4`],
+ ['Mean limits',tex`\bar{\bar Y}\pm3\hat\sigma/\sqrt n`],
+ ['Standard deviation limits',tex`\bar S\pm3\hat\sigma\sqrt{1-c_4^2}`]])
