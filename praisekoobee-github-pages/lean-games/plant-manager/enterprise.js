@@ -1,3 +1,4 @@
+import {purchaseQuote,supplierDeferred,quoteLabel} from './procurement.js'
 // Enterprise operations: simulated consigned steel POs and preventive maintenance
 // schedules. Existing automatic procurement remains unchanged until opted in.
 import {stamp} from './campaign.js'
@@ -11,25 +12,27 @@ const dateShift=(g,i)=>stamp(g,i)+' · '+(i%2?'Night':'Day')
 const openPO=p=>p.status==='Open'||p.status==='Delayed'||p.status==='Partial'
 const openWO=w=>w.status==='Scheduled'||w.status==='Overdue'||w.status==='Waiting for parts'
 export function setManagedSupply(g,enabled){
- if(!enabled&&g.erp?.orders?.some(openPO))return false
+ if(!enabled&&(g.erp?.orders?.some(openPO)||g.procurement?.enabled))return false
  g.erp??={orders:[],next:1,enabled:false};g.erp.enabled=!!enabled;return true
 }
 export function placePurchase(g,supplier,qty){
  if(!g.erp?.enabled||!suppliers[supplier]||![120,240,360].includes(qty)||g.index+suppliers[supplier].lead>=g.limit)return false
  if(g.erp.orders.filter(openPO).length>=12)return false
- g.erp.orders.push({id:'PO-'+String(g.erp.next++).padStart(5,'0'),supplier,qty,received:0,ordered:g.index,due:g.index+suppliers[supplier].lead,originalDue:g.index+suppliers[supplier].lead,status:'Open',delays:0});return true
+ const commercial=purchaseQuote(g,supplier,qty)
+ g.erp.orders.push({id:'PO-'+String(g.erp.next++).padStart(5,'0'),supplier,qty,received:0,ordered:g.index,due:g.index+suppliers[supplier].lead,originalDue:g.index+suppliers[supplier].lead,status:'Open',delays:0,...(commercial?{commercial}:{})});return true
 }
 export function cancelPurchase(g,id){const p=g.erp?.orders?.find(x=>x.id===id);if(!p||!openPO(p)||p.received>0)return false;p.status='Cancelled';p.cancelled=g.index;return true}
 export const duePurchases=g=>(g.erp?.orders||[]).filter(p=>openPO(p)&&p.due<=g.index).sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id))
-export function plannedCoilDelivery(g,defaultTons){return g.erp?.enabled?duePurchases(g).reduce((a,p)=>a+p.qty-p.received,0):defaultTons}
+export const deliverablePurchases=g=>duePurchases(g).filter(p=>!supplierDeferred(g,p))
+export function plannedCoilDelivery(g,defaultTons){return g.erp?.enabled?deliverablePurchases(g).reduce((a,p)=>a+p.qty-p.received,0):defaultTons}
 // Mutate a fresh copy, never the original campaign during an atomic two-mill close.
 export function reconcilePurchases(g,r){
  if(!g.erp?.enabled)return
  g.erp=structuredClone(g.erp);let available=Math.max(0,r.received||0),receipts=[],deferred=0
  for(const p of duePurchases(g)){
-  const received=Math.min(available,p.qty-p.received)
-  if(received>0){p.received+=received;available-=received;receipts.push({id:p.id,supplier:p.supplier,qty:received,shift:g.index});p.lastReceipt=g.index}
-  if(p.received>=p.qty){p.status='Received';p.closed=g.index}else{p.status=received?'Partial':'Delayed';p.delays++;p.due=g.index+1;deferred++;r.events.push(p.id+' receipt deferred · '+(p.qty-p.received)+' t outstanding')}
+  const supplierHold=supplierDeferred(g,p),received=supplierHold?0:Math.min(available,p.qty-p.received)
+  if(received>0){p.received+=received;available-=received;receipts.push({id:p.id,supplier:p.supplier,qty:received,shift:g.index,...(p.commercial?{commercial:p.commercial}:{})});p.lastReceipt=g.index}
+  if(p.received>=p.qty){p.status='Received';p.closed=g.index}else{p.status=received?'Partial':'Delayed';p.delays++;p.due=g.index+1;deferred++;if(supplierHold)p.supplierDelays=(p.supplierDelays||0)+1;r.events.push(p.id+(supplierHold?' supplier-specific delay':' receipt deferred')+' · '+(p.qty-p.received)+' t outstanding')}
  }
  r.purchaseReceipts=receipts;r.purchaseDeferred=deferred
  for(const receipt of receipts)r.events.push(receipt.id+' received · '+receipt.qty+' t')
@@ -62,8 +65,8 @@ export function enterprisePanel(g,r,locked,feedback=''){
  const assetName=w=>machines[w.asset]+(w.component?' · '+(componentFor(w.component)?.name||w.component):'')
  const kpi=(label,value)=>'<div><small>'+esc(label)+'</small><b>'+esc(value)+'</b></div>'
  return '<details id="fyEnterprise" class="fyEnterprise"><summary>ERP &amp; CMMS · Materials and asset management</summary><div class="fyEnterpriseTitle"><div><small>ENTERPRISE OPERATIONS</small><h3>Materials, maintenance &amp; production records</h3></div><b>'+g.index+' shared shifts closed</b></div>'+(feedback?'<p role="status" class="note">'+esc(feedback)+'</p>':'')+'<div class="fyEnterpriseKPIs">'+kpi('Coil stock',n(g.mill.stock)+' t')+kpi('Purchase pipeline',n(ordered)+' t')+kpi(g.parts?.enabled?'Managed spares':'Repair kits',g.parts?.enabled?g.parts.lots.reduce((n,l)=>n+l.qty,0)+' packs':g.mill.kits+' available')+kpi('Open work orders',waiting.length)+'</div>'+
- '<section class="fyEnterpriseBlock"><h3>Purchasing &amp; receiving</h3><p>Consigned steel is costed when consumed. Freight remains the existing simulation charge. Lead times use the shared day/night shift clock; delayed inbound consignments carry forward automatically.</p><label><input type="checkbox" id="fyManagedSupply" '+(state?'checked ':'')+(locked||open.length?'disabled ':'')+'> Use managed purchase orders instead of standard replenishment</label><p class="muted">'+(state?'Managed mode: only due purchase orders arrive; emergency express orders are still available.':'Standard replenishment remains active until you choose managed mode.')+(open.length?' Open POs must be received or cancelled before changing mode.':'')+'</p>'+
- (state?'<fieldset '+(locked?'disabled':'')+'><div class="row"><label>Supplier <select id="fyPOSupplier">'+options(suppliers.map((s,i)=>[i,s.name+' · '+s.lead+' shift lead']))+'</select></label><label>Quantity <select id="fyPOQty">'+options([120,240,360].map(q=>[q,q+' t']))+'</select></label><button id="fyCreatePO" type="button">Create purchase order</button></div></fieldset>':'')+
+ '<section class="fyEnterpriseBlock"><h3>Purchasing &amp; receiving</h3><p>Consigned steel is costed when consumed. Freight remains the existing simulation charge. Lead times use the shared day/night shift clock; delayed inbound consignments carry forward automatically.</p><label><input type="checkbox" id="fyManagedSupply" '+(state?'checked ':'')+(locked||open.length||g.procurement?.enabled?'disabled ':'')+'> Use managed purchase orders instead of standard replenishment</label><p class="muted">'+(state?'Managed mode: only due purchase orders arrive; emergency express orders are still available.':'Standard replenishment remains active until you choose managed mode.')+(open.length?' Open POs must be received or cancelled before changing mode.':'')+'</p>'+
+ (state?'<fieldset '+(locked?'disabled':'')+'><div class="row"><label>Supplier <select id="fyPOSupplier">'+options(suppliers.map((s,i)=>[i,s.name+' · '+s.lead+' shift lead']))+'</select></label><label>Quantity <select id="fyPOQty">'+options([120,240,360].map(q=>[q,q+' t']))+'</select></label><button id="fyCreatePO" type="button">Create purchase order</button></div><p id="fyPOCommercial">'+esc(quoteLabel(g,0,120))+'</p></fieldset>':'')+
  '<p><b>Current shift forecast:</b> '+n(r?.received)+' t scheduled coils · '+n(r?.expedited)+' t express · '+n(r?.stock)+' t closing coil stock.</p><div class="scroll"><table><tr><th>PO</th><th>Supplier</th><th>Ordered</th><th>Due / closed</th><th>Ordered / received</th><th>Status</th><th>Action</th></tr>'+
  (po.length?po.slice(-30).reverse().map(p=>'<tr><td>'+esc(p.id)+'</td><td>'+esc(suppliers[p.supplier]?.name)+'</td><td>'+esc(dateShift(g,p.ordered))+'</td><td>'+esc(dateShift(g,p.closed??p.cancelled??p.due))+'</td><td>'+p.qty+' / '+p.received+' t</td><td>'+tag(p.status)+(p.delays?' · '+p.delays+' delay'+(p.delays===1?'':'s'):'')+'</td><td>'+(!locked&&openPO(p)&&!p.received?'<button data-pocancel="'+esc(p.id)+'">Cancel</button>':'—')+'</td></tr>').join(''):'<tr><td colspan="7">No purchase orders. Enable managed purchasing to create one.</td></tr>')+'</table></div></section>'+
  '<section class="fyEnterpriseBlock"><h3>Maintenance planning (CMMS)</h3><p>Schedule preventive maintenance against an actual modeled asset or its component. Whole-asset service resets all components; targeted service resets only the chosen component. An existing engineering booking takes priority. With the optional predictive policy enabled, the dispatch board selects a qualified, parts-ready due order by condition and due date. One preventive job per shift; additional due jobs remain overdue. Corrective repairs still occur independently.</p><fieldset '+(locked?'disabled':'')+'><div class="row"><label>Asset <select id="fyWOAsset">'+options(machines.map((m,i)=>[i,m]).concat(components.map(c=>['component:'+c.id,machines[c.asset]+' · '+c.name])))+'</select></label><label>Due <select id="fyWODue">'+options([0,1,2,4,6,14].map(i=>[i,i?i+' shifts ahead':'This shift']))+'</select></label><label>Technician <select id="fyWOTech"><option value="0">Regular maintenance crew</option><option value="1">Specialist technician</option></select></label><button id="fyCreateWO" type="button">Schedule work order</button></div></fieldset><p>Spare stock: <b>'+(g.parts?.enabled?'Managed component packs · '+g.parts.lots.reduce((n,l)=>n+l.qty,0)+' on hand':g.mill.kits+' generic repair kits')+'</b> · '+(r?r.workOrders?.length||0:0)+' forecast preventive/corrective jobs · model charges actual labor, parts and downtime. <button data-jump="fySpares">Maintenance stores</button></p><div class="scroll"><table><tr><th>WO</th><th>Asset</th><th>Due</th><th>Technician</th><th>Status</th><th>Required packs</th><th>Actual cost / downtime</th><th>Action</th></tr>'+

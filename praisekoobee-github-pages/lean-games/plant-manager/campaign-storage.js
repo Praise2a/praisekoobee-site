@@ -15,18 +15,66 @@ function database(){
   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Cannot open campaign archive.'));req.onblocked=()=>reject(Error('Campaign archive is blocked by another tab.'))
  })
 }
+// IndexedDB implementations impose a per-value size ceiling. Keep each revision
+// a single transaction, but split long top-level plant registers into bounded
+// segments. The localStorage lease and legacy single-value records stay valid.
+export const segmentFormat='erw-segments-v1',segmentSize=64
+const chunked=v=>v?.format===segmentFormat
+function segmentArchive(key,value){
+ const base={...value,mills:value.mills.map(m=>({...m}))},segments=[],writes=[]
+ for(const [plant,m] of value.mills.entries()){
+  for(const [field,list] of Object.entries(m)){
+   if(!Array.isArray(list)||list.length<=segmentSize)continue
+   const keys=[]
+   for(let at=0;at<list.length;at+=segmentSize){const k=key+':segment:'+plant+':'+field+':'+at;keys.push(k);writes.push([k,list.slice(at,at+segmentSize)])}
+   base.mills[plant][field]=[]
+   segments.push({plant,field,count:list.length,keys})
+  }
+ }
+ return {header:{format:segmentFormat,base,segments},writes}
+}
 async function archiveGet(key){
  const db=await database()
- try{return await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),req=tx.objectStore(storeName).get(key);let value;req.onsuccess=()=>{value=req.result};tx.oncomplete=()=>resolve(value);tx.onerror=tx.onabort=()=>reject(tx.error||Error('Cannot read campaign archive.'))})}finally{db.close()}
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction(storeName,'readonly'),store=tx.objectStore(storeName),req=store.get(key);let value,problem=null
+  const fail=message=>{problem=Error(message);try{tx.abort()}catch{}}
+  req.onsuccess=()=>{
+   const root=req.result
+   if(!chunked(root)){value=root;return}
+   if(!root.base||!Array.isArray(root.base.mills)||!Array.isArray(root.segments)){fail('Campaign segment manifest is invalid.');return}
+   value=root.base
+   for(const s of root.segments){
+    if(![0,1].includes(s.plant)||!Array.isArray(value.mills[s.plant]?.[s.field])||!Number.isInteger(s.count)||s.count<0||!Array.isArray(s.keys)||s.keys.length!==Math.ceil(s.count/segmentSize)||s.keys.some(k=>typeof k!=='string'||!k.startsWith(key+':segment:'))){fail('Campaign segment manifest is invalid.');return}
+    const loaded=new Array(s.keys.length),field=value.mills[s.plant][s.field]
+    let pending=s.keys.length
+    s.keys.forEach((k,i)=>{const read=store.get(k);read.onsuccess=()=>{
+     const list=read.result,expected=Math.min(segmentSize,s.count-i*segmentSize)
+     if(!Array.isArray(list)||list.length!==expected){fail('A campaign history segment is missing or incomplete.');return}
+     loaded[i]=list;pending--
+     if(!pending){for(const part of loaded)field.push(...part);if(field.length!==s.count)fail('Campaign history count does not reconcile.')}
+    }})
+   }
+  }
+  tx.oncomplete=()=>problem?reject(problem):resolve(value);tx.onerror=tx.onabort=()=>reject(problem||tx.error||Error('Cannot read campaign archive.'))
+ })}finally{db.close()}
 }
 async function archivePut(key,value){
  const db=await database()
- try{await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).put(value,key);tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||Error('Cannot save campaign archive.'))})}finally{db.close()}
+ try{await new Promise((resolve,reject)=>{
+  const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName)
+  tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error||Error('Cannot save campaign archive.'))
+  try{const {header,writes}=segmentArchive(key,value);store.put(header,key);for(const [k,list] of writes)store.put(list,k)}
+  catch(e){try{tx.abort()}catch{}reject(e)}
+ })}finally{db.close()}
 }
 async function archiveDelete(key){
  if(!key)return
  const db=await database()
- try{await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).delete(key);tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error)})}finally{db.close()}
+ try{await new Promise((resolve,reject)=>{
+  const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName),req=store.get(key)
+  req.onsuccess=()=>{const root=req.result;if(chunked(root)&&Array.isArray(root.segments))for(const s of root.segments)for(const k of s.keys||[])if(typeof k==='string'&&k.startsWith(key+':segment:'))store.delete(k);store.delete(key)}
+  tx.oncomplete=()=>resolve();tx.onerror=tx.onabort=()=>reject(tx.error)
+ })}finally{db.close()}
 }
 export async function readCampaign(storage,key){
  const stored=parseStored(storage.getItem(key))

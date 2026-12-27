@@ -2,7 +2,7 @@
 // Coils/heat references are simulation entities, not supplier certificates or measured physical chemistry.
 import {workforcePlan} from './workforce.js'
 import {pipe,inventory} from './engine.js'
-import {duePurchases,suppliers} from './enterprise.js'
+import {deliverablePurchases,suppliers} from './enterprise.js'
 const EPS=1e-6,TOL=1e-5,COIL_TONS=25
 const sum=(rows,field)=>rows.reduce((a,x)=>a+(Number(x[field])||0),0)
 const near=(a,b)=>Math.abs(a-b)<=TOL
@@ -12,10 +12,10 @@ const money=x=>Number(x||0).toLocaleString('en-US',{style:'currency',currency:'U
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const prefix=i=>i===1?'S':'N'
 function nextID(ledger,kind){const key=kind==='C'?'nextCoil':kind==='B'?'nextBatch':'nextReceipt';return ledger.prefix+'-'+kind+String(ledger[key]++).padStart(7,'0')}
-function createCoils(ledger,qty,source,ref,index,opening=false){
+function createCoils(ledger,qty,source,ref,index,opening=false,commercial=null){
  const coils=[],receipt=nextID(ledger,'R'),heat=opening?'Opening balance · heat unknown':receipt.replace('-R','-H')
- for(let left=qty;left>EPS;){const amount=Math.min(COIL_TONS,left),coil={id:nextID(ledger,'C'),heat,receipt,source,ref,index,qty:amount,remaining:amount,opening};coils.push(coil);left-=amount}
- ledger.raw.push(...coils);return {id:receipt,heat,source,ref,qty,coils:coils.map(({id,qty})=>({id,qty})),opening}
+ for(let left=qty;left>EPS;){const amount=Math.min(COIL_TONS,left),coil={id:nextID(ledger,'C'),heat,receipt,source,ref,index,qty:amount,remaining:amount,opening,...(commercial?{commercial:structuredClone(commercial)}:{})};coils.push(coil);left-=amount}
+ ledger.raw.push(...coils);return {id:receipt,heat,source,ref,qty,coils:coils.map(({id,qty})=>({id,qty})),opening,...(commercial?{commercial:structuredClone(commercial)}:{})}
 }
 function seed(g,plant){
  const prev=g.trace||{},ledger={version:1,prefix:prefix(plant),started:g.index,nextCoil:prev.nextCoil||1,nextBatch:prev.nextBatch||1,nextReceipt:prev.nextReceipt||1,raw:[],finished:[]}
@@ -34,8 +34,8 @@ function starting(g,plant){
 function requireNear(a,b,label){if(!Number.isFinite(a)||!Number.isFinite(b)||!near(a,b))throw Error(label+' does not reconcile')}
 function receiptGroups(g,r,committed){
  let left=r.received||0,groups=[]
- const po=committed?r.purchaseReceipts||[]:g.erp?.enabled?duePurchases(g).map(p=>({id:p.id,supplier:p.supplier,qty:p.qty-p.received})):[]
- for(const p of po){const qty=Math.min(left,p.qty);if(qty>EPS){groups.push({qty,source:suppliers[p.supplier]?.name||'Managed supplier',ref:p.id});left-=qty}}
+ const po=committed?r.purchaseReceipts||[]:g.erp?.enabled?deliverablePurchases(g).map(p=>({id:p.id,supplier:p.supplier,qty:p.qty-p.received,commercial:p.commercial})):[]
+ for(const p of po){const qty=Math.min(left,p.qty);if(qty>EPS){groups.push({qty,source:suppliers[p.supplier]?.name||'Managed supplier',ref:p.id,commercial:p.commercial});left-=qty}}
  if(left>EPS)groups.push({qty:left,source:'Standard replenishment',ref:'Standard delivery'})
  if(r.expedited>EPS)groups.push({qty:r.expedited,source:'Express replenishment',ref:'Express delivery'})
  return groups
@@ -45,7 +45,7 @@ function consume(ledger,qty,reserved=new Set(),allowed=null){
  while(left>EPS&&ledger.raw.length){
   const at=ledger.raw.findIndex(c=>!reserved.has(c.id)&&(!allowed||(allowed.get(c.id)||0)>EPS));if(at<0)break
   const coil=ledger.raw[at],used=Math.min(left,coil.remaining,allowed?(allowed.get(coil.id)||0):Infinity)
-  if(used>EPS)inputs.push({coil:coil.id,heat:coil.heat,receipt:coil.receipt,source:coil.source,ref:coil.ref,...(coil.lastTransfer?{transfer:coil.lastTransfer}:{}),gross:used})
+  if(used>EPS)inputs.push({coil:coil.id,heat:coil.heat,receipt:coil.receipt,source:coil.source,ref:coil.ref,...(coil.lastTransfer?{transfer:coil.lastTransfer}:{}),gross:used,...(coil.commercial?{commercial:structuredClone(coil.commercial)}:{})})
   coil.remaining-=used;left-=used;if(allowed)allowed.set(coil.id,Math.max(0,(allowed.get(coil.id)||0)-used))
   if(coil.remaining<=EPS)ledger.raw.splice(at,1)
  }
@@ -61,7 +61,7 @@ export function traceProjection(g,r,after,plant=0,committed=false){
   for(const s of (r.physical?.departures||[]).filter(s=>s.kind==='coil')){const i=ledger.raw.findIndex(x=>x.id===s.material.id);if(i<0)throw Error('Reserved transfer coil missing');requireNear(ledger.raw[i].remaining,s.qty,'Transfer coil quantity');transfersOut.push({id:s.id,coil:{...ledger.raw[i]},qty:s.qty,to:s.to});ledger.raw.splice(i,1)}
   for(const s of (r.physical?.arrivals||[]).filter(s=>s.kind==='coil')){if(ledger.raw.some(x=>x.id===s.material.id))throw Error('Duplicate incoming transfer coil');requireNear(s.material.remaining,s.qty,'Incoming transfer coil quantity');const coil={...s.material,lastTransfer:s.id};ledger.raw.push(coil);transfersIn.push({id:s.id,coil:{...coil},qty:s.qty,from:s.from})}
   requireNear(sum(transfersOut,'qty'),r.transferOutT||0,'Outbound transfer steel');requireNear(sum(transfersIn,'qty'),r.transferInT||0,'Inbound transfer steel')
-  for(const p of receiptGroups(g,r,committed))receipts.push(createCoils(ledger,p.qty,p.source,p.ref,g.index))
+  for(const p of receiptGroups(g,r,committed))receipts.push(createCoils(ledger,p.qty,p.source,p.ref,g.index,false,p.commercial))
   requireNear(sum(receipts,'qty'),(r.received||0)+(r.expedited||0),'Inbound steel')
   const allowed=r.flow?.active?new Map(r.flow.allowed.map(x=>[x.id,x.qty])):null
   const actualLots=r.lots||[]
