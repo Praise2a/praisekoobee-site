@@ -1,5 +1,6 @@
 // Deterministic material genealogy over the authoritative shift model.
 // Coils/heat references are simulation entities, not supplier certificates or measured physical chemistry.
+import {workforcePlan} from './workforce.js'
 import {pipe,inventory} from './engine.js'
 import {duePurchases,suppliers} from './enterprise.js'
 const EPS=1e-6,TOL=1e-5,COIL_TONS=25
@@ -65,7 +66,7 @@ export function traceProjection(g,r,after,plant=0,committed=false){
    const gross=i===actualLots.length-1?r.gross-grossAllocated:lot.hours*pipe[order.sku].rate*r.pace
    grossAllocated+=gross
    const inputs=consume(ledger,gross)
-   const b={id:nextID(ledger,'B'),index:g.index,order:order.id,sku:order.sku,gross,prime:lot.good,scrap:Math.max(0,gross-lot.good),inputs,inspection:r.inspectionHold?'Dispatch hold in effect':r.quality?'Extra checks modeled':'Standard inspection model',hold:!!r.inspectionHold,opening:false}
+   const b={id:nextID(ledger,'B'),index:g.index,order:order.id,sku:order.sku,gross,prime:lot.good,scrap:Math.max(0,gross-lot.good),inputs,inspection:r.inspectionHold||r.workforceDispatchHold?'Dispatch hold in effect':r.quality?'Extra checks modeled':'Standard inspection model',hold:!!(r.inspectionHold||r.workforceDispatchHold),opening:false}
    batches.push(b);ledger.finished.push(b)
   }
   requireNear(sum(batches,'gross'),r.gross,'Production gross');requireNear(sum(batches,'prime'),r.good,'Prime output');requireNear(sum(batches,'scrap'),r.scrap,'Scrap output')
@@ -80,7 +81,7 @@ export function traceProjection(g,r,after,plant=0,committed=false){
   requireNear(sum(shipments,'qty'),r.shipped,'Dispatched tons');requireNear(sum(shipments,'invoice'),r.sales,'Invoiced sales')
   const closingRaw=sum(ledger.raw,'remaining'),closingYard=sum(ledger.finished,'prime')
   requireNear(closingRaw,r.stock,'Closing steel');requireNear(closingYard,r.yard,'Closing finished stock')
-  return {ledger,record:{version:1,index:g.index,openingReceipts,openingBatches,receipts,batches,shipments,balance:{openingRaw,inbound:sum(receipts,'qty'),gross:r.gross,closingRaw,openingYard,prime:r.good,scrap:r.scrap,shipped:r.shipped,closingYard,invoice:r.sales},hold:!!r.inspectionHold,status:'Reconciled'}}
+  return {ledger,record:{version:1,index:g.index,openingReceipts,openingBatches,receipts,batches,shipments,balance:{openingRaw,inbound:sum(receipts,'qty'),gross:r.gross,closingRaw,openingYard,prime:r.good,scrap:r.scrap,shipped:r.shipped,closingYard,invoice:r.sales},hold:!!(r.inspectionHold||r.workforceDispatchHold),status:'Reconciled'}}
  }catch(error){return {error:error.message}}
 }
 export function commitTrace(g,r,after,plant=0){
@@ -101,7 +102,7 @@ export function traceLive(projection,r,v,state){
  const dispatch=(state?.shipping||v.shipping)&&t.shipments.length?'Dispatch '+t.shipments.map(s=>s.id).join(', '):''
  const rolling=v.active&&active?'Slitting/rolling '+active.batch+' · parent '+active.coil:''
  const inspection=state?.current?.some(x=>x.kind==='inspection')&&active?'Inspection '+active.batch:''
- const holds=r.inspectionHold?'Dispatch hold active':''
+ const holds=r.inspectionHold||r.workforceDispatchHold?'Dispatch hold active':''
  const mode=state?.paused?'Paused shift plan · ':'Projected current activity · ';return {yard:mode+([truck,rolling,inspection,dispatch,holds].filter(Boolean).join(' | ')||'No current material movement'),line:mode+([rolling,inspection,holds].filter(Boolean).join(' | ')||'No batch currently rolling'),receivingTag:state?.receiving?currentCoil?.id:null,batchTag:v.active?active?.batch:null,parentCoil:v.active?active?.coil:null,dispatchTag:(state?.shipping||v.shipping)?t.shipments[0]?.id:null,paused:!!state?.paused}
 }
 const describeBatch=b=>b.opening?'Opening finished balance':b.inspection
@@ -132,11 +133,11 @@ export function traceCSV(g){
 }
 export function tracePanel(g,plant,projection,query=''){
  const base=starting(g,plant).ledger,last=(g.history||[]).filter(r=>r.trace?.status==='Reconciled').at(-1),exception=(g.history||[]).filter(r=>r.trace?.status==='Reconciliation exception').at(-1)
- const latest=(g.history||[]).filter(r=>r.trace).at(-1)?.trace,status=latest?.status==='Reconciliation exception'?'Exception':last?'Balanced':'Awaiting shift close';const current=projection?.record,results=traceSearch(g,query),rawShown=base.raw.slice(0,100),finishedShown=base.finished.slice(0,100),hold=!!(g.mill.inspectionHold||g.manualQualityHold)
+ const latest=(g.history||[]).filter(r=>r.trace).at(-1)?.trace,status=latest?.status==='Reconciliation exception'?'Exception':last?'Balanced':'Awaiting shift close';const current=projection?.record,results=traceSearch(g,query),rawShown=base.raw.slice(0,100),finishedShown=base.finished.slice(0,100),hold=!!(g.mill.inspectionHold||g.manualQualityHold||workforcePlan(g)?.dispatchHold)
  const receipts=(g.history||[]).slice(-12).flatMap(r=>(r.trace?.receipts||[]).map(x=>({...x,shift:r.index+1}))).reverse().slice(0,20)
  const batches=(g.history||[]).slice(-12).flatMap(r=>(r.trace?.batches||[]).map(x=>({...x,shift:r.index+1}))).reverse().slice(0,20)
  const shipments=(g.history||[]).slice(-24).flatMap(r=>(r.trace?.shipments||[]).map(x=>({...x,shift:r.index+1}))).reverse().slice(0,20)
- return '<details id="fyTraceability" class="fyEnterprise fyTraceability"><summary>Material traceability · coil to finished pipe</summary><div class="fyEnterpriseBlock"><small>LOT GENEALOGY · SIMULATED MATERIAL RECORDS</small><h3>'+(plant===1?'South Mill':'North Mill')+' · Material control centre</h3><p>Nominal 25-ton coils, simulated heat references and FIFO consumption reconcile to the actual shared-shift engine. Opening stock and unfinished orders from prior saves are clearly marked as untracked; no historical heat IDs or mill test certificates are invented.</p><div class="fyTraceKpis">'+card('Raw steel',mass(sum(base.raw,'remaining')),base.raw.length+' coils on hand')+card('Finished yard',mass(sum(base.finished,'prime')),base.finished.length+' batch lots')+card('Quality / dispatch',hold?'HOLD':'Available',hold?'Shipment blocked by quality rules':'Normal model release rules')+card('Reconciliation',status,last?'Last verified shift '+(last.index+1):'Opening balances matched')+'</div>'+(exception?'<p class="alert">Trace exception on shift '+(exception.index+1)+': '+esc(exception.trace.error)+'. Later stock is reopened as untracked; prior records are retained.</p>':'')+
+ return '<details id="fyTraceability" class="fyEnterprise fyTraceability"><summary>Material traceability · coil to finished pipe</summary><div class="fyEnterpriseBlock"><small>LOT GENEALOGY · SIMULATED MATERIAL RECORDS</small><h3>'+(plant===1?'South Mill':'North Mill')+' · Material control centre</h3><p>Nominal 25-ton coils, simulated heat references and FIFO consumption reconcile to the actual shared-shift engine. Opening stock and unfinished orders from prior saves are clearly marked as untracked; no historical heat IDs or mill test certificates are invented.</p><div class="fyTraceKpis">'+card('Raw steel',mass(sum(base.raw,'remaining')),base.raw.length+' coils on hand')+card('Finished yard',mass(sum(base.finished,'prime')),base.finished.length+' batch lots')+card('Quality / dispatch',hold?'HOLD':'Available',hold?'Shipment blocked by inspection or staffing rules':'Normal model release rules')+card('Reconciliation',status,last?'Last verified shift '+(last.index+1):'Opening balances matched')+'</div>'+(exception?'<p class="alert">Trace exception on shift '+(exception.index+1)+': '+esc(exception.trace.error)+'. Later stock is reopened as untracked; prior records are retained.</p>':'')+
  '<div id="fyTraceLive" class="fyTraceLive" role="status">Traceability follows the shared shift clock.</div></div>'+
  '<section class="fyEnterpriseBlock"><h3>Current shift plan · projected records</h3><p>References below become posted receiving, batch and shipment records only when both mills close the shift.</p>'+(projection?.error?'<p class="alert">'+esc(projection.error)+'</p>':current?table(['Event','Reference','Quantity','Link'],[...current.receipts.map(r=>['Receive',r.id,mass(r.qty),r.ref+' · '+r.coils.length+' coils']),...current.batches.map(b=>['Roll & inspect',b.id,mass(b.prime)+' prime','#'+b.order+' · '+b.inputs.map(i=>i.coil).join(', ')]),...current.shipments.map(s=>['Dispatch',s.id,mass(s.qty),'#'+s.order+' · '+money(s.invoice)])],'No trace events forecast.'):'<p>No active shift forecast.</p>')+'</section>'+
  '<section class="fyEnterpriseBlock"><h3>Coil store · available stock</h3>'+(base.raw.length>rawShown.length?'<p>Showing first '+rawShown.length+' of '+base.raw.length+' coils in FIFO order. Use genealogy search and CSV for more.</p>':'')+table(['Coil ID','Heat / receiving lot','Receipt source','Original t','Balance t'],rawShown.map(c=>[c.id,c.heat,c.ref+' · '+c.source,n(c.qty),n(c.remaining)]),'No coils on hand.')+'</section>'+
