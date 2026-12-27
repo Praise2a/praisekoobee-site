@@ -52,15 +52,15 @@ export function attributeReport({panel:p,selected,mean,sizes,counts,k}){
 export function attributePanel({panel,sizes,k,bin=k===30},color,compact=false){
   let svg=''
   function text(x,y,t,size=12,anchor='middle'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+(compact?size:size+2)+'">'+esc(String(t))+'</text>'}
-  const center=['P̄','NP̄','C̄','Ū'][k-30]|| (bin?'P̄':'Ū')
-  const axis=['Proportion','Sample Count','Sample Count','Sample Count per Unit'][k-30]||axis
+  const center=['P̄','NP̄','C̄','Ū'][k-30]||'CL'
+  const axis=['Proportion','Sample Count','Sample Count','Sample Count per Unit'][k-30]||panel.axis
   const left=compact?82:96,right=compact?448:689,top=compact?67:54,bottom=compact?220:354,n=panel.values.length
   const peak=Math.max(...panel.values,...panel.hi)
   const span=peak-Math.min(...panel.lo,...panel.values)
   const unit=10**Math.floor(Math.log10(span/5))
   const step=[1,2,2.5,5,10].map(v=>v*unit).find(v=>v>=span/5)||10*unit
   const decimals=Math.max(0,Math.ceil(-Math.log10(step))+(String(step/unit).startsWith('2.5')?1:0))
-  const base=Math.max(0,Math.floor(Math.min(...panel.lo,...panel.values)/step)*step)
+  const base=Math.max(panel.split?-Infinity:0,Math.floor(Math.min(...panel.lo,...panel.values)/step)*step)
   const ticks=Math.ceil((peak-base)/step)
   const X=i=>left+(i+.5)*(right-left)/n
   const Y=v=>bottom-7-(bottom-top-17)*(v-base)/(ticks*step)
@@ -80,6 +80,11 @@ export function attributePanel({panel,sizes,k,bin=k===30},color,compact=false){
   }
   text((left+right)/2,bottom+36,'Sample')
   if(new Set(sizes).size>1)svg+='<text x="28" y="'+(bottom+55)+'"  text-anchor="start" font-style="italic">Tests performed with unequal sample sizes.</text>'
+  if(panel.split){
+   const x=left+panel.split*(right-left)/n
+   svg+='<path d="M'+x+' '+top+'V'+bottom+'" stroke="#788696" stroke-dasharray="4 3"/>'
+   text((x+left)/2,top-6,'Before');text((right+x)/2,top-6,'After')
+  }
   const labels=[panel.hi[n-1],panel.center[n-1],panel.lo[n-1]].map(Y)
   labels[1]=Math.max(top+16,Math.min(bottom-16,labels[1]))
   labels[0]=Math.min(labels[0],labels[1]-16)

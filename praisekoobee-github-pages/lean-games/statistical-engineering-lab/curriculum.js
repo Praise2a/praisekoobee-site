@@ -1,6 +1,7 @@
-import {capstone} from './capstones.js?v=models28'
-import {experiment} from './experiments.js?v=models28'
-import {fieldwork} from './fieldwork.js?v=models28'
+import {learning} from './learning.js?v=path30'
+import {capstone} from './capstones.js?v=graph29'
+import {experiment} from './experiments.js?v=graph29'
+import {fieldwork} from './fieldwork.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
 const key='sel.fieldnotes.v1'
@@ -27,7 +28,7 @@ const rubrics=[
  [['Measurement','Document calibration, sampling order and engineering specifications.'],['Stability','Investigate any control signals. Preserve both the baseline and the diagnostic findings.'],['Capability','Report within and overall variation, Cpk and Ppk, including whether the comparison is defensible.'],['Confirmation','Specify the next independent sample and a measurable improvement target.']],
  [['Training','Use periods 1–52. Preserve the final eight outcomes for testing.'],['Models','Compare linear trend and a seasonal method against the seasonal naive benchmark.'],['Testing','Generate eight fixed-origin forecasts. Report mean absolute error for each method.'],['Decision','Explain the cost of underforecasting and when to refit.']]
 ]
-export function training(lessons,done,select,download,operations,control){
+export function training(lessons,done,select,download,operations,control,topics){
  const box=$('fieldwork'),area=$('analysisArea'),catalog=$('catalog'),dialog=$('catalogDialog')
  const links={14:[1,71],31:[45,46],32:[5,72],36:[0],37:[90],38:[92],40:[92],41:[109],45:[109],54:[27,28,29],55:[28,29],61:[27,30],62:[34],65:[68],80:[91,92],105:[112],106:[113],111:[100,101,102],123:[74,76,78,93,30],125:[27,34,38],126:[103,104,107,108]}
  lessons.forEach((lesson,i)=>{if(Number.isInteger(lesson.field))links[lesson.field]=[i,...(links[lesson.field]||[])]})
@@ -38,12 +39,15 @@ export function training(lessons,done,select,download,operations,control){
   try{localStorage.setItem(key,JSON.stringify(records));$('savedState').textContent='Saved in this browser.'}
   catch{$('savedState').textContent='Browser storage unavailable. Export your portfolio before leaving.'}
  }
+ let badge
  function dashboard(){
+  badge?.()
   $('score').textContent=done.size+' / '+lessons.length
   $('fieldCount').textContent=fieldwork.slice(0,projects).filter((_,i)=>finished(i)).length+' / '+projects
   $('portfolioCount').textContent=fieldwork.slice(projects).filter((_,i)=>finished(i+projects)).length+' / 4'
  }
  function switchTo(i){
+  $('learning').hidden=true;$('pathOpen').setAttribute('aria-pressed','false')
   if(dialog.open)dialog.close()
   current=i;if(i<projects)lastExercise=i;else lastProject=i
   area.hidden=true;box.hidden=false
@@ -125,6 +129,7 @@ export function training(lessons,done,select,download,operations,control){
   box.scrollIntoView({block:'start'})
  }
  function showLab(){
+  $('learning').hidden=true;$('pathOpen').setAttribute('aria-pressed','false')
   box.hidden=true;area.hidden=false
   for(const b of ['labOpen','fieldOpen','projectOpen'])$(b).setAttribute('aria-pressed',String(b==='labOpen'))
  }
@@ -160,5 +165,7 @@ export function training(lessons,done,select,download,operations,control){
  }
  catalog.onclick=()=>{list();dialog.showModal()}
  $('search').oninput=list
+ badge=learning({topics,lessons,fieldwork,done,finished,openTask:switchTo,openLab:i=>{showLab();select(i)},download})
  dashboard()
+ return badge
 }

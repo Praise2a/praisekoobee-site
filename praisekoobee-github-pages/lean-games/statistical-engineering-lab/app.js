@@ -1,6 +1,6 @@
-import {minitab} from './worksheet.js?v=models28'
-import {training} from './curriculum.js?v=models28'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=models28'
+import {minitab} from './worksheet.js?v=graph29'
+import {training} from './curriculum.js?v=path30'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=graph29'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -10,7 +10,7 @@ import {advanced,advancedPlot,advancedReport} from './advanced.js?v=laney21'
 let coating
 const positiveStudy=i=>i>=35&&i<=37
 import {capability,capabilityReport,capabilityPlot} from './capability.js?v=laney21'
-import {attributes,attributeReport,attributePlot} from './attributes.js?v=steps23'
+import {attributes,attributeReport,attributePlot} from './attributes.js?v=graph29'
 import {rules} from './signals.js?v=laney21'
 let inspections
 let operations
@@ -33,13 +33,14 @@ import {esc,plot} from './plot.js?v=ci13'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
-const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t','Weld_defects','Weld_metres','Hold_event','Incoming_fraction','Bearing_hours','Failed']
+const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t','Weld_defects','Weld_metres','Hold_event','Incoming_fraction','Bearing_hours','Failed','Incident_day','Incident_time_days']
 for(const a of lessonsPlus){
- a.lesson.family=a.family;a.lesson.field=a.field;lessons.push(a.lesson)
+ a.lesson.topic=a.topic;a.lesson.family=a.family;a.lesson.field=a.field;lessons.push(a.lesson)
  const sample=a.cols.map((c,i)=>['Y','X','X₂'][i]+' = '+operationNames[c]).join(' · ')
  studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
 }
-const score=()=>$('score').textContent=done.size+' / '+lessons.length
+let refreshPath
+const score=()=>{$('score').textContent=done.size+' / '+lessons.length;refreshPath?.()}
 score()
 $('method').innerHTML=lessons.map(([s],i)=>'<option value="'+i+'">'+s+'</option>').join('')
 const removed=[]
@@ -417,12 +418,12 @@ function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
 try{
- operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=models28')).text(),{skipEmptyLines:true}).data
+ operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=graph29')).text(),{skipEmptyLines:true}).data
  gageData=await Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(async name=>Papa.parse(await (await fetch('Pipe-'+name+'.csv')).text(),{skipEmptyLines:true}).data))
  coating=Papa.parse(await (await fetch('Pipe-Coating.csv')).text(),{skipEmptyLines:true}).data
  inspections=Papa.parse(await (await fetch('Pipe-Inspection.csv')).text(),{skipEmptyLines:true}).data
  controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
  example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=laney21')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
- training(lessons,done,selectLesson,download,operations,controlData)
+ refreshPath=training(lessons,done,selectLesson,download,operations,controlData,await (await fetch('topics.json')).json())
 }catch(e){$('msg').textContent=e.message}

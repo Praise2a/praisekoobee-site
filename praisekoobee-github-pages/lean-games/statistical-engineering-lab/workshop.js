@@ -1,12 +1,13 @@
-import {predictive} from './predictive.js?v=models28'
-import {modules} from './modules.js?v=models28'
+import {monitoring,graphic} from './graphics.js?v=graph29'
+import {predictive} from './predictive.js?v=graph29'
+import {modules} from './modules.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
  return {family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ param:({stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -47,8 +48,8 @@ export function workshop(a,rows,headers,indices,param){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('fried','interaction','balanced','heat')):[]
+ const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group)requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -81,6 +82,56 @@ export function workshop(a,rows,headers,indices,param){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
+ if(is('rareG','rareT','stage')){
+  chart=monitoring(k,y,param,stats,table);note=chart.note
+ }else if(is('matrixPlot','marginal','panels','contour','surface')){
+  const series=k==='panels'?[y]:k==='marginal'?[y,x]:[y,x,z],names=[yn,xn,zn]
+  requireValue(series.every(v=>ss(v)>0),'Each measurement must vary.')
+  chart={style:k,series,names,groups,factor:x}
+  if(k==='panels'){
+   requireValue(g<=12,'Use at most twelve panels.')
+   table('Panel summaries',[xn,'N','Mean','StDev'],G.map((v,i)=>[groups[i],v.length,avg(v),v.length>1?Math.sqrt(variance(v)):'—']))
+  }else{
+   table('Variable ranges',['Name','Minimum','Mean','Maximum'],series.map((v,i)=>[names[i],Math.min(...v),avg(v),Math.max(...v)]))
+   const centered=series.map(v=>{const m=avg(v);return v.map(t=>t-m)})
+   table('Correlations',['Variable',...names.slice(0,series.length)],centered.map((v,i)=>[names[i],...centered.map(w=>sum(v.map((t,j)=>t*w[j]))/Math.sqrt(sum(v.map(sq))*sum(w.map(sq))))]))
+  }
+ }else if(k==='runs'){
+  const median=med(y),signs=y.map(v=>Math.sign(v-median)).filter(Boolean),directions=y.slice(1).map((v,i)=>Math.sign(v-y[i])).filter(Boolean)
+  const count=v=>v.filter((t,i)=>!i||v[i-1]!==t).length
+  stats({Median:median,'Runs around median':count(signs),'Runs up or down':count(directions),'Ties at median':n-signs.length})
+  chart.refs=[median]
+ }else if(k==='arima'){
+  requireValue(n>=8,'Use at least eight equally spaced observations.')
+  const lag=y.slice(0,-1),values=y.slice(1),u=avg(lag),v=avg(values)
+  requireValue(ss(lag)>0)
+  const phi=sum(lag.map((t,i)=>(t-u)*(values[i]-v)))/ss(lag),b=v-phi*u
+  const fit=lag.map(t=>b+phi*t),e=fit.map((t,i)=>values[i]-t),sd=Math.sqrt(sum(e.map(sq))/(n-3))
+  stats({Constant:b,'AR(1)':phi,'Residual StDev':sd},'Conditional least squares')
+  let next=y.at(-1),w=0
+  const forecast=seq(5).map(i=>{
+   next=b+phi*next;w=1+phi*phi*w
+   const half=1.96*sd*Math.sqrt(w)
+   return [n+i+1,next,next-half,next+half]
+  })
+  table('Forecasts · approximate 95% prediction intervals',['Period','Forecast','Lower','Upper'],forecast)
+  table('Residuals',['Period','Fit','Error'],fit.map((t,i)=>[i+2,t,e[i]]))
+  chart.other=[null,...fit];chart.otherName='AR(1) fit'
+  note=(Math.abs(phi)>=1?'Nonstationary estimate. Reconsider differencing. ':'Check residual autocorrelation. ')+'Intervals assume Gaussian innovations and fixed fitted coefficients.'
+ }else if(k==='accept'){
+  requireValue(y.every(v=>v>=0&&v<=1),'Use defect fractions from zero to one.')
+  const prob=(size,c,p)=>p<=0?1:p>=1?0:jStat.binomial.cdf(c,size,p)
+  let size=1,c=0
+  for(;size<=1000;size++){
+   while(c<size&&prob(size,c,.01)<.95)c++
+   if(prob(size,c,.06)<=.1)break
+  }
+  requireValue(size<=1000)
+  stats({Sample:size,Accept:c,Reject:c+1,'Producer risk':1-prob(size,c,.01),'Consumer risk':prob(size,c,.06)})
+  const grid=sorted(y)
+  chart={x:grid,y:grid.map(v=>prob(size,c,v)),kind:'line',probability:true,xlabel:'Fraction defective',ylabel:'Probability of acceptance'}
+  note='Randomly inspect '+size+' units. Accept at most '+c+' defectives. This example assumes independent units in a large lot.'
+ }else
  if(family==='Predictive analytics'){
   const result=predictive(k,y,[x,z],[xn,zn],param,table,stats)
   chart=result.chart;note=result.note
@@ -331,19 +382,20 @@ export function workshop(a,rows,headers,indices,param){
     test({N:d.length,'W+':w,'Absolute Z':z},normalP(z),'Normal approximation for the signed ranks.')
    }
   }
- }else if(is('interval','store','main','interaction','welch','mw','kw','fried')){
+ }else if(is('vari','interval','store','main','interaction','welch','mw','kw','fried')){
   requireValue(G.every(v=>v.length>1),'Each level needs at least two readings.')
   const means=G.map(avg),ns=G.map(v=>v.length),vs=G.map(variance),margin=ns.map((v,i)=>jStat.studentt.inv(.975,v-1)*Math.sqrt(vs[i]/v))
   table('Descriptive statistics',[xn,'N','Mean','StDev','Median','Lower 95%','Upper 95%'],G.map((v,i)=>[groups[i],v.length,means[i],Math.sqrt(vs[i]),med(v),means[i]-margin[i],means[i]+margin[i]]))
   categories(groups,means,'Mean '+yn,k==='main'?'line':'scatter')
   if(is('interval','welch','store'))chart.margin=margin
   if(k==='main')chart.refs=[m]
-  if(k==='interaction'){
+  if(is('interaction','vari')){
    const levels=unique(z)
    requireValue(levels.length===2,'Select a second factor with two levels.')
    const values=levels.map(l=>parts.map(p=>avg(p.filter(i=>z[i]===l).map(i=>y[i]))))
    requireValue(values.flat().every(Number.isFinite),'Supply every factor combination.')
    chart.kind='line';chart.y=values[0];chart.other=values[1];chart.otherName=levels[1];chart.primary=levels[0]
+   if(k==='vari'){chart.refs=[m];table('Shift means',[xn,'Mean'],groups.map((v,i)=>[v,means[i]]))}
    table('Cell means',[xn,...levels],groups.map((v,i)=>[v,values[0][i],values[1][i]]))
   }
   if(k==='welch'){
@@ -537,6 +589,7 @@ export function workshop(a,rows,headers,indices,param){
 }
 
 export function figure({chart:c},title,color){
+ if(c.style||c.monitor)return graphic(c,title,color)
  const {x,y,kind,other,margin,labels,refs=[],high=[],low=[]}=c
  const orange='#b44816',green='#137854',red='#b6222b'
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 448" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" fill="#223547"><rect width="820" height="448" fill="white"/>'
