@@ -251,3 +251,41 @@ studies.push({
  read:'Cp and Pp compare tolerance width with six standard deviations. Cpk and Ppk also reflect centering. Cpm penalizes deviation from target. Compare observed parts per million with model estimates. Z.Bench converts both fitted tails to an equivalent one-sided sigma level.',
  act:'Review flagged groups on Xbar-R and check coil and tooling logs. Investigate unusual readings before estimating future defect rates. If a stable process remains nonnormal, choose a justified distribution. Apply the customer’s capability threshold only after validating the analysis.'
 })
+
+studies.push({
+ title:'How often could coating thickness miss its limits?',
+ problem:'The coating contract accepts 50 to 180 µm. The sample is visibly right-skewed. Quality needs an estimate of both thin and excessive coating.',
+ impact:'Undercoating increases corrosion exposure. Excess coating wastes material and may interfere with fit.',
+ aim:'Estimate observed and fitted parts per million beyond each limit and compare overall capability under two models.',
+ why:'Coating thickness (Y) is positive. A lognormal model represents multiplicative variation. A two-parameter Weibull model provides a second tail shape.',
+ sample:'Use Coating_um in production order. Select Lognormal, enter 50 and 180, then repeat with Weibull. Keep the same readings and limits.',
+ read:'Compare both tails separately. Ppk uses the nearer specification on the equivalent normal scale. Fitted rejects can be nonzero even if none were observed.',
+ act:'Investigate process signals and check the proposed distribution on another production run. If the models disagree substantially, collect more tail data.'
+},{
+ title:'Which distribution describes coating thickness?',
+ problem:'The mill has 120 independent readings from a coating run. Engineers disagree about the model to use for estimating rare thin spots.',
+ impact:'A model that fits the middle but misses the lower tail may underestimate corrosion risk.',
+ aim:'Compare normal, lognormal and Weibull fits to the same measurements.',
+ why:'Maximum likelihood estimates the parameters of each candidate. Anderson–Darling emphasizes tail discrepancies. AIC compares relative fit with a parameter penalty.',
+ sample:'Use Coating_um. Verify positive uncensored measurements from one stable grade and a consistent inspection method.',
+ read:'Look for departures from the diagonal at both ends. Compare AIC and the raw Anderson–Darling statistic. The lab uses maximum likelihood throughout and omits distribution-specific p-values.',
+ act:'Retain physically plausible candidates and check predictions against independent measurements before choosing a capability model.'
+},{
+ title:'Can a power transformation stabilize coating readings?',
+ problem:'A coating line shows right-skewed individual measurements. The engineer wants a working scale for charting consecutive inspections.',
+ impact:'A poor scale can distort the apparent frequency of process signals.',
+ aim:'Find the Box-Cox power that minimizes standardized moving-range variation and compare it with a simple log transformation.',
+ why:'The standardized objective allows comparison across powers. Moving ranges depend on row order. Reordering readings changes the study.',
+ sample:'Keep Coating_um in production sequence. Run Optimal, then choose 0 for natural logs. Export the transformed readings for comparison.',
+ read:'Inspect the profile near its minimum. A shallow minimum may support a simpler power. Compare the quantile plots and check for remaining tail curvature.',
+ act:'Verify the chosen scale on a new run. Transform specifications consistently and keep original measurements for customer reporting.'
+},{
+ title:'Should the mill release its capability report?',
+ problem:'The customer asks for evidence that 5.000 mm pipe walls consistently meet limits of 4.950 and 5.050 mm. A single index may hide intermittent disturbances.',
+ impact:'An unrepresentative baseline can create false confidence in future shipments.',
+ aim:'Review six linked views of stability, distribution and process spread before signing off.',
+ why:'Time order reveals process changes that a histogram can hide. The capability indices are meaningful only under defensible process and model assumptions.',
+ sample:'Use Wall_mm and five consecutive tubes per subgroup. Preserve all 40 groups. Use size 1 for individual observations or 10 to examine larger groups.',
+ read:'Read the dispersion chart before the mean chart. Check recent groups, compare the red overall and dashed blue within fits, then review normal quantiles and the spread comparison.',
+ act:'Trace highlighted periods to coil and tooling records. Address assignable causes and collect a new stable baseline before predicting customer risk.'
+})

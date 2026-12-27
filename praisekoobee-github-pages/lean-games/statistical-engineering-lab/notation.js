@@ -141,3 +141,18 @@ formulas.push([tex`Let $L$ and $U$ denote the lower and upper specification limi
  ['Target-adjusted capability',tex`C_{pm}=\frac{\min(T-L,U-T)}{3\sqrt{N^{-1}\sum_i(Y_i-T)^2}}`],
  ['Expected nonconformance',tex`p=\Phi(-Z_L)+\Phi(-Z_U),\qquad \mathrm{PPM}=10^6p`],
  ['Sigma levels',tex`Z_{\rm nearest}=\min(Z_L,Z_U),\qquad Z_{\rm Bench}=-\Phi^{-1}(p)`]])
+
+formulas.push(
+ [tex`Let $F$ be the fitted cumulative distribution function, $\Phi$ the standard normal CDF, and $L,U$ the specification limits. Minitab’s Z-score method maps both limits to normal quantiles.`,
+ ['Normal scores',tex`z_L=\Phi^{-1}(F(L)),\quad z_U=\Phi^{-1}(F(U))`],
+ ['Overall capability',tex`P_p=\frac{z_U-z_L}{6},\quad P_{pk}=\frac{\min(-z_L,z_U)}{3}`],
+ ['Expected parts per million',tex`10^6[F(L)+1-F(U)]`]],
+ [tex`Fit each candidate to the same $n$ readings by maximum likelihood. Here $k=2$ is the parameter count. $Y_{(i)}$ denotes the ordered response.`,
+ ['Log likelihood',tex`\ell(\theta)=\sum_i\ln f(Y_i;\theta)`],
+ ['Akaike information criterion',tex`\mathrm{AIC}=2k-2\ell(\hat\theta)`],
+ ['Anderson–Darling statistic',tex`A^2=-n-\frac1n\sum_{i=1}^n(2i-1)\left[\ln F(Y_{(i)})+\ln(1-F(Y_{(n+1-i)}))\right]`]],
+ [tex`Use positive individual readings in time order. $G$ is their geometric mean. Compare the standardized series $Z$ across powers. The worksheet export uses the unstandardized series $W$.`,
+ ['Transformation',tex`W_i=\begin{cases}Y_i^\lambda&\lambda\ne0\\\ln Y_i&\lambda=0\end{cases}`],
+ ['Standardized values',tex`Z_i=\begin{cases}(Y_i^\lambda-1)/(\lambda G^{\lambda-1})&\lambda\ne0\\G\ln Y_i&\lambda=0\end{cases}`],
+ ['Optimal power',tex`\hat\lambda=\arg\min_{-5\le\lambda\le5}\frac{\sum_{i=2}^n|Z_i-Z_{i-1}|}{(n-1)d_2(2)}`]],
+ formulas[34])

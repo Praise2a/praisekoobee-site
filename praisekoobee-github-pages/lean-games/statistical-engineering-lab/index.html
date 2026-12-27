@@ -61,11 +61,14 @@
 <label id="known" hidden>Known population σ<input id="sigma" type="number" step="any" min="0" placeholder="Required"></label>
 <label id="param" hidden><span id="nullLabel">Target mean</span><input type="number" step="any" id="target" value="5"></label>
 <label hidden>Subgroup size (consecutive rows)<input type="number" id="subgroup" min="2" value="5"></label>
+<label hidden>Fit distribution<select id="dist"><option>Lognormal</option><option>Weibull</option></select></label>
+<label hidden>Transformation λ<select id="lambda"><option value="auto">Optimal</option><option value="-1">−1 · Reciprocal</option><option value="-0.5">−0.5 · Reciprocal root</option><option value="0">0 · Natural log</option><option value="0.5">0.5 · Square root</option><option value="1">1 · Original</option><option value="2">2 · Square</option></select></label>
+<button hidden id="exportBox">Export transformed CSV ↓</button>
 <fieldset id="capSettings" hidden><legend>Engineering specifications</legend>
 <label>Lower spec (LSL)<input type="number" step="any" id="lsl" value="4.95"></label>
 <label>Target (T)<input type="number" step="any" id="nominal" value="5"></label>
 <label>Upper spec (USL)<input type="number" step="any" id="usl" value="5.05"></label>
-<small>Use the same units as the measured response. Size 1 uses moving ranges.</small></fieldset>
+<small>Use the same units as the measured response.</small></fieldset>
 <fieldset id="special" hidden><legend>Special-cause tests</legend><div id="testChoices"></div><small id="testHint"></small></fieldset>
 <div id="planning" hidden>
 <label>Solve for<select id="solve"><option value="n">Sample size</option><option value="p">Power</option><option value="d">Detectable difference</option></select></label>
@@ -113,4 +116,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods and planned topics" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=cap16"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=ext17"></script></html>
