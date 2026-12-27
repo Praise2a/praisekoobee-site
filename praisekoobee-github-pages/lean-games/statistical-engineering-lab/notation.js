@@ -85,3 +85,7 @@ formulas.push(
  ['Pooled variance',tex`s_p^2=\frac{\sum_i\nu_i s_i^2}{d}`],
  ['Bartlett statistic',tex`B=\frac{d\ln s_p^2-\sum_i\nu_i\ln s_i^2}{1+\frac{\sum_i1/\nu_i-1/d}{3(g-1)}}`]]
 )
+
+formulas.push([tex`For wall thickness $Y$, test $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$. Let $\Delta=\mu-\mu_0$, $c=z_{1-\alpha/2}$ and $\Phi$ be the standard normal cumulative distribution function. Choose the smallest integer $n$ meeting the power target.`,
+ ['Standardized shift',tex`\lambda=\frac{\Delta\sqrt n}{\sigma}`],
+ ['Two-sided power',tex`1-\beta=\Phi(\lambda-c)+\Phi(-\lambda-c)`]])

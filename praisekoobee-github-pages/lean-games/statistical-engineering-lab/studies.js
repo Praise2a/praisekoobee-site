@@ -179,3 +179,14 @@ studies.push({
  read:'The lab uses Levene as the primary test. The second row shows Bartlett for comparison. Overlapping intervals alone cannot settle the global hypothesis.',
  act:'Investigate any signal with multiplicity-adjusted comparisons. Check stability and shift means separately before pooling data.'
 })
+
+studies.push({
+ title:'How many tubes should the mill inspect after a roll change?',
+ problem:'The mill targets a 5.000 mm wall. A shift of 0.010 mm in either direction matters. Assume the population standard deviation is known to be 0.020 mm.',
+ impact:'Too few samples can miss a costly shift. Excess inspection delays release.',
+ aim:'Find the minimum number of independent tubes for 90% power at a two-sided 5% significance level.',
+ why:'Plan a one-sample Z test because the reference mean is fixed and population spread is known. If spread must be estimated from this sample, plan a one-sample t test instead.',
+ sample:'Randomly select distinct tubes across the stable run. Avoid counting repeated gage readings on one tube as independent samples. Check for serial correlation and coil effects.',
+ read:'Compare target and actual power. Whole tubes make actual power slightly higher than requested in many designs. Try halving the difference and compare the inspection burden.',
+ act:'Record the assumptions before sampling. If only 30 tubes are available, solve for power and decide whether the risk of missing the shift is acceptable.'
+})

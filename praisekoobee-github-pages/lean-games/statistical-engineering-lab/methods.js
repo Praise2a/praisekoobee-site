@@ -227,3 +227,5 @@ function spread(k,rows,y,x,target,confidence,{first,second},num){
  const note=name+' test at α = '+fmt(alpha)+(p<alpha?' provides evidence that ':' gives insufficient evidence that ')+claim+'. A nonsignificant result does not establish equality.'
  return {k,all:{n},keys,groups,confidence,target,estimate,lower,upper,tests,note}
 }
+
+lessons.push(['Power and Sample Size · 1-Sample Z','Stat → Power and Sample Size → 1-Sample Z','Plan a test against a fixed mean.','The curve shows detection probability for each true shift. At zero the rejection probability equals α. The orange point marks the planned positive shift. Equal negative shifts have the same power. Assume independent normal readings and a known population standard deviation.','What does 90% power mean for the specified shift?','About 9 in 10 repeated studies detect that shift','The process has a 90% chance of being on target','Power is conditional on a particular true shift and sampling design.'])

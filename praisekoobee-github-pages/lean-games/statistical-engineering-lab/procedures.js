@@ -309,7 +309,7 @@ const docs=[
 export function procedure(k){
  const [path,steps,settings,output,save]=docs[k]
  const links=sources[k].map(([name,url])=>'<a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+url+'">'+name+' ↗</a>').join(' · ')
- return '<div class="procedure"><p class="note">'+path+'</p><p>'+((k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
+ return '<div class="procedure"><p class="note">'+path+'</p><p>'+(k===18?'No worksheet is required.':(k===13||k===14)?'Use the summarized inspection counts in Minitab.':'Use the <a href="Pipe-Shifts.csv?v=means6" download>pipe mill worksheet</a> in Minitab.')+' These settings reproduce the lesson. Your saved defaults may differ.</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'<li>Confirm each open dialog with OK. Check the variables and usable sample size in the output.</li></ol><h3>Options and defaults</h3><p>'+settings+'</p><h3>Expected output</h3><p>'+output+'</p><h3>Storage</h3><p>'+save+'</p><h3>Minitab Support</h3><p>'+links+'</p><small>English online help · Procedure checked against documentation. No specific installed desktop or web build has been tested. Follow the linked pages for full option lists.</small></div>'
 }
 
 for(const slug of ['1-proportion','2-proportions']){
@@ -426,3 +426,7 @@ docs.push(
  'The default includes multiple comparisons and Levene. The lab displays Levene and Bartlett together and draws normal-theory Bonferroni intervals.',
  'Compare Method, confidence intervals and Tests for each run. The lab omits the multiple comparisons procedure.',
  'Use Storage to save group standard deviations in STDEV, variances in VARIANCES and Bonferroni limits in BONFERRONI.'])
+
+const zPlan='statistics/power-and-sample-size/how-to/hypothesis-tests/power-and-sample-size-for-1-sample-z/'
+sources.push([['Worked example',zPlan+'before-you-start/example/']])
+docs.push(['Stat → Power and Sample Size → 1-Sample Z',['Leave Sample sizes empty. In Differences enter 0.010.','In Power values enter 0.90. In Standard deviation enter 0.020.','Use a two-sided test with significance level 0.05.'],'To calculate power instead, enter a sample size and leave Power values blank. To solve for a detectable shift, leave Differences blank.','Read Difference, Sample Size, Target Power and Actual Power. Compare the marked shift with the power curve.','Record the planned sample size and assumptions in the inspection plan.'])
