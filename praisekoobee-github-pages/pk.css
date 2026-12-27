@@ -355,3 +355,7 @@ body.locked{overflow:hidden}
 .js3d .pk-map .pk-f3d{display:block}
 .js3d .pk-map .pk-funnel{visibility:hidden}
 .js3d .pk-map:not(.has3d) .pk-fwrap::after{content:"Loading the 3D funnel";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:500 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:#7d756b;pointer-events:none}
+/* /frameworks/: the cards only locate a framework on the funnel; the description sits once, in the list below */
+.pk-compact .pk-detail{display:none}
+.pk-compact .pk-core .pk-fw{padding:14px 16px 16px}
+.pk-compact .pk-core .pk-fw b{font-size:1.25rem}
