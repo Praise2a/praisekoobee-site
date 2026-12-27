@@ -34,3 +34,7 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 
 #spcSettings{background:#f1f6fa;border:1px solid #dbe5ed;border-radius:8px;padding:10px;margin:10px 0}#spcSettings input[type=checkbox]{width:auto} .spc-table{overflow-x:auto;margin-bottom:12px}.spc-table table{width:100%;white-space:nowrap}#plot svg+svg{margin-top:16px}
 [hidden]{display:none!important}#result .spc-table table{width:100%}
+#attributeSettings{background:#f1f6fa;border:1px solid #dbe5ed;border-radius:8px;padding:10px;margin:10px 0}#attributeSettings input[type=checkbox]{width:auto}.spc-warning{background:#fff6da;border-left:3px solid #b47a11;padding:10px;margin:12px 0}.spc-warning ul{padding-left:22px;margin-bottom:0}
+.statistical #result.chart-training-output{display:none}#chartTestOutput:empty{display:none}.chart-test-output{padding:0;margin:10px 0;border:0;border-radius:0}.chart-test-output h3{font-size:15px;border:0;color:#18344b;margin:0 0 3px}.chart-test-output p{font-size:13px;margin:4px 0}
+#plot svg.control-chart .chart-bg:hover{fill:white}#plot svg.control-chart .plot-frame:hover{fill:none}#plot svg.control-chart .signal-marker:hover{fill:#c8232b}#plot svg.control-chart circle:hover{fill:#0054a6}
+.control-rules{margin:10px 0;border-top:1px solid #d1dee8;padding-top:8px}.control-rules label{font-weight:400;margin:5px 0}.control-rules input{margin:0 5px 0 0;vertical-align:middle}
