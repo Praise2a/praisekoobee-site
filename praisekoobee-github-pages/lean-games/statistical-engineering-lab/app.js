@@ -1,6 +1,6 @@
-import {studies} from './studies.js'
-import {analyze,lessons,fmt} from './methods.js'
-import {esc,plot} from './plot.js'
+import {studies} from './studies.js?v=shape4'
+import {analyze,lessons,fmt} from './methods.js?v=shape4'
+import {esc,plot} from './plot.js?v=shape4'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,topics=[],example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
@@ -69,6 +69,7 @@ function interpret(){
  if(k===3)return 'Interquartile ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.q3-g.q1)).join(' · ')
  if(k===4)return 'Observed ranges · '+groups.map((g,j)=>keys[j]+' = '+fmt(g.lo)+' to '+fmt(g.hi)).join(' · ')
  if(k===5)return 'Pearson r = '+fmt(model.tables[0][2][0][1])+'. '+note
+ if(k===8||k===9)return 'A² = '+fmt(model.normal.ad)+'. '+note
  if(k===6)return 'Mean minus target = '+fmt(all.m-$('target').valueAsNumber)+'. '+note
  return 'Expected change per +0.01 X = '+fmt(.01*model.slope)+' units of Y. '+note
 }
@@ -153,7 +154,7 @@ function method(unlocked=false){
   $('target').value=5
   $('level').value=95
  }else if([5,7].includes(k)&&!rows.every(r=>Number.isFinite(+r[$('factor').value])))$('factor').value=0
- $('param').hidden=k!==6;$('confidence').hidden=![0,6].includes(k)
+ $('param').hidden=k!==6;$('confidence').hidden=![0,6,8,9].includes(k)
  const [title,path,steps,concept,q,right,wrong,why]=lessons[k]
  $('lesson').innerHTML='<span class="tag">Assessment · '+(k+1)+' of '+lessons.length+'</span><h3>Knowledge check</h3><p>'+q+'</p><div id="options"></div><p role="status" id="feedback"></p>'
  $('teach').click()

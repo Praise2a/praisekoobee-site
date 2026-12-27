@@ -89,3 +89,25 @@ export const studies=[
  act:'Compare predictions with measurements on reserved coils. Record average error and large misses by shift. Keep final inspection until the model is independently validated.'
 }
 ]
+
+studies.push({
+ title:'Is one average enough for the release meeting?',
+ problem:'The shipping team wants a one-page picture of pipe wall thickness before dispatch. Averages alone might conceal two production bands or an isolated thin tube.',
+ impact:'Releasing a mixed lot based on its mean could pass costly defects to the customer.',
+ aim:'Combine a distribution, a boxplot and an interval estimate for the mean. Identify which lots deserve a separate review.',
+ why:'A graphical summary shows center, shape, spread and uncertainty together. A histogram alone does not show how precisely the mean was estimated.',
+ sample:'Record one gage reading per randomly selected tube. Sample proportionally across coils for a lot estimate. Our balanced shift example is illustrative. Pooling different populations can distort the curve.',
+ theory:'The fitted curve uses the sample mean and sample standard deviation. A two-sided interval for the mean is mean ± critical t × s/√n with n − 1 degrees of freedom. Exact coverage assumes independent normal readings.',
+ read:'Compare the histogram to the normal curve, then compare the box median with the mean. The confidence interval measures uncertainty in the mean. It is neither a tolerance interval nor a customer limit.',
+ act:'Split the data by shift or steel grade if distinct bands appear. Repeat the summary on new lots and verify conformance using the actual customer limits.'
+},{
+ title:'Can quality use a normal model for tail risk?',
+ problem:'Quality wants to estimate the chance of exceptionally thin walls using a fitted normal distribution. The engineer suspects the combined readings may have a different shape.',
+ impact:'An inappropriate distribution can underestimate the frequency of extreme measurements and lead to insufficient inspection.',
+ aim:'Test whether independent readings are consistent with a normal population at 5% significance and identify departures on a probability plot.',
+ why:'The Anderson–Darling test emphasizes the tails of the distribution. A comparison of means cannot answer this question.',
+ sample:'Select independent tubes across a stable run and retain time, grade and shift. Check for rounded or censored values. For a regression study, examine model residuals instead of pooled wall readings.',
+ theory:'H₀ states that the population is normal with unknown mean and variance. H₁ states that it is nonnormal. A² measures weighted disagreement between the empirical and fitted cumulative distributions. Larger values indicate poorer fit.',
+ read:'Read the vertical axis as cumulative percent on a normal probability scale. Look for a bend, separate bands or departures at the ends. Compare the approximate p-value to α. A small sample can miss important differences.',
+ act:'Check for mixed shifts, recording errors or process changes before choosing a different distribution. Replicate with independent data. Never remove a tail observation merely to increase the p-value.'
+})

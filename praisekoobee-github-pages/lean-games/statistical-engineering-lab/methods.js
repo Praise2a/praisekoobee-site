@@ -63,6 +63,46 @@ export function analyze(k,rows,y,x,target,confidence){
   Object.assign(model,{slope,intercept:m-slope*u.m,u})
   tables.push(['Linear association',['N','Pearson r','Slope','Intercept','R² (%)'],[[n,r,slope,model.intercept,100*r*r]]])
   model.note='Observed X range '+fmt(u.lo)+' to '+fmt(u.hi)+'. Check for outliers and nonlinear patterns.'
- }else stats()
+ }else {if(k===8||k===9)normalStudy(model,confidence);stats()}
  return model
+}
+
+lessons.push(
+ ['Graphical summary','Stat → Basic Statistics → Graphical Summary','Choose Wall_mm under Variables. Set the confidence level and review the histogram, boxplot and mean interval.','The orange normal curve estimates expected bin counts. The box covers the middle 50% of observations. The interval below estimates the population mean assuming independent normal sampling.','Does a narrow confidence interval for the mean guarantee all tubes meet specification?','No, individual readings can vary widely','Yes, the interval contains every tube','Compare individual values to specifications and check stability before evaluating capability.'],
+ ['Normality test','Stat → Basic Statistics → Normality Test','Select Wall_mm and choose Anderson–Darling. Compare the probability plot with the fitted line and read the test statistic and p-value.','Each point compares an ordered reading with its cumulative plotting position. A normal sample should fall roughly along the fitted line. Tail departures, curvature and clusters merit investigation.','Does a p-value of 0.20 prove normality at α = 0.05?','No, the test found insufficient evidence against normality','Yes, the population is certainly normal','Inspect the plot and sampling process as well. Small samples have limited power.']
+)
+
+// Evaluate log Φ directly in the far left tail to avoid cancellation.
+function logPhi(z){
+ if(z < -6){
+  let tail=0
+  for(let i=30;i>0;i--)tail=i/(-z+tail)
+  return -.5*z*z-.5*Math.log(2*Math.PI)-Math.log(-z+tail)
+ }
+ return Math.log(jStat.normal.cdf(z,0,1))
+}
+function normalStudy(model,confidence){
+ const {all:{v,n,m,s,se,lo,hi},tables,k}=model
+ check(n>=8,'Use at least eight complete observations for the normality assessment.')
+ check(hi>lo&&s>0,'Normality requires variation. Check the measurement resolution.')
+ let total=0
+ for(let i=0;i<n;i++){
+  total+=(2*i+1)*(logPhi((v[i]-m)/s)+logPhi((m-v[n-1-i])/s))
+ }
+ const ad=-n-total/n
+ // Stephens correction and piecewise approximation for estimated normal parameters.
+ const a=ad*(1+.75/n+2.25/(n*n))
+ const pv=a<.2?-Math.expm1(-13.436+101.14*a-223.73*a*a):
+  a<.34?-Math.expm1(-8.318+42.796*a-59.938*a*a):
+  a<.6?Math.exp(.9177-4.279*a-1.38*a*a):
+  a>13?0:Math.exp(1.2937-5.709*a+.0186*a*a)
+ const alpha=(100-confidence)/100
+ model.normal={ad,pv,confidence}
+ tables.push(['Anderson–Darling · estimated normal parameters',['N','A²','Adjusted A²','Approx. P','α'],[[n,ad,a,pv<.0001?'< 0.0001':pv,alpha]]])
+ model.note=(pv<alpha?'Evidence against normality. Investigate the distribution before using normal estimates.':'Insufficient evidence against normality. This does not establish a normal distribution.')+' Test level '+(100-confidence)+'%.'
+ if(k===8){
+  const h=se*jStat.studentt.inv(1-alpha/2,n-1)
+  model.normal.interval=[m-h,m+h]
+  tables.push([confidence+'% confidence interval for the mean',['Lower','Mean','Upper'],[[m-h,m,m+h]]])
+ }
 }
