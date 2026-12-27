@@ -86,6 +86,14 @@
     else { d = !!s.score; t = d ? "Read the feedback below. Press Replay this mission to try a different tool, or open the next mission." : "Choose whether the solution is ready to release, then press Show my score."; }
     return '<p class="py-now' + (d ? " done" : "") + '"><b>' + (d ? "Done" : "Do this now") + "</b> " + esc(t) + "</p>";
   }
+  /* Phone held upright: fold the mission sheet away while a shift plays so the factory shows, then bring it back at the end. */
+  let peekTimer = 0;
+  function peekSheet() {
+    if (!matchMedia("(max-width:900px)").matches || matchMedia("(orientation:landscape)").matches) return;
+    const left = $("py-left"), btn = $("py-open-left"); if (!left || !left.classList.contains("open")) return;
+    left.classList.remove("open"); if (btn) btn.setAttribute("aria-expanded", "false"); clearInterval(peekTimer);
+    setTimeout(() => { peekTimer = setInterval(() => { if (!V || V.duration() <= 0 || V.time() >= V.duration() - 0.01) { clearInterval(peekTimer); left.classList.add("open"); if (btn) btn.setAttribute("aria-expanded", "true"); toast("The shift is done. The mission panel is back."); } }, 400); }, 1500);
+  }
   function renderStep() {
     const m = M(), s = S(), steps = stepsOf(m), id = steps[s.step];
     let h = '<div class="py-rt"><b>' + esc(m.title) + '</b><span class="py-small">' + DIFFN[U.diff] + "</span></div>" + stepBar(steps, s.step) + '<p class="py-small py-stepno">Step ' + (s.step + 1) + " of " + steps.length + ": " + STEPN[id] + "</p>";
@@ -386,8 +394,8 @@
     else if (a === "next") { s.step = Math.min(stepsOf(m).length - 1, s.step + 1); if (stepsOf(m)[s.step] === "improve") renderLeft(); renderLeft(); }
     else if (a === "back") { s.step = Math.max(0, s.step - 1); renderLeft(); }
     else if (a === "hidepanel") { if (matchMedia("(max-width:900px)").matches) { document.querySelectorAll(".lf-panel").forEach((x) => x.classList.remove("open")); document.querySelectorAll(".lf-mbtn").forEach((x) => x.setAttribute("aria-expanded", "false")); } else { const hb = [...document.querySelectorAll(".lf-topbar button")].find((x) => /Hide panels/.test(x.textContent)); hb && hb.click(); } }
-    else if (a === "runbase") runBase();
-    else if (a === "runtest") runTest();
+    else if (a === "runbase") { runBase(); peekSheet(); }
+    else if (a === "runtest") { runTest(); peekSheet(); }
     else if (a === "look") V && V.setView("s" + b.dataset.st);
     else if (a === "submit-ident") { s.identDone = true; save(); renderLeft(); }
     else if (a === "submit-cause") { s.causeDone = true; renderLeft(); }

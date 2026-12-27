@@ -256,3 +256,12 @@ body.py-simple .py-adv{display:none}
  .py-main .py-mchips{gap:4px}.py-main .py-mchips button{padding:6px 0}
  .py-main .py-left .py-x{padding:4px 10px}
 }
+
+/* Touch targets: about 44px on phones and tablets */
+@media (pointer:coarse){
+ .py-main .lf-btn,.py-main .lf-chip,.py-main .lf-mbtn,.py-main .py-x,.py-dlg .lf-btn,.py-hb .lf-btn,.py-main select,.py-dlg select{min-height:44px}
+ .py-main .py-mchips button,.py-main .py-tabs button{min-height:44px}
+ .py-tp .py-rng{height:44px;margin:0}
+ .py-main .py-ck{min-height:44px}.py-main .py-ck input,.py-dlg .py-ck input{width:22px;height:22px}
+ .py-main .py-tool summary,.py-main details summary{min-height:44px;display:flex;align-items:center}
+}
