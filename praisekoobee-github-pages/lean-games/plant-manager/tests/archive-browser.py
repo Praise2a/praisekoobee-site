@@ -1,12 +1,16 @@
 """Long-campaign browser migration, persistence, guarded revision and lab bridge."""
-import os,json,pathlib,subprocess,tempfile
+import os,json,pathlib,subprocess,tempfile,shutil
 from playwright.sync_api import sync_playwright
 fixtures=tempfile.TemporaryDirectory()
 def fixture(env,mode):
  path=pathlib.Path(os.getenv(env,str(pathlib.Path(fixtures.name)/(mode+'.json'))))
  if not path.exists():subprocess.run(['node',str(pathlib.Path(__file__).with_name('archive-fixture.mjs')),str(path),mode],check=True)
- return path.read_text()
-short=fixture('ARCHIVE_SHORT','short');long=fixture('ARCHIVE_LONG','long');short_shifts=json.loads(short)['index']
+ return path
+short=fixture("ARCHIVE_SHORT","short").read_text();long=fixture("ARCHIVE_LONG","long");short_shifts=json.loads(short)["index"]
+# Fetch the large fixture from the local test server instead of transferring a
+# nearly 100 MB JSON string through Python, Playwright, CDP and Chromium copies.
+# TemporaryDirectory cleans up the served fixture even if the test aborts.
+served=tempfile.TemporaryDirectory(prefix=".archive-fixture-",dir=pathlib.Path(__file__).resolve().parents[1]);fixture_path=pathlib.Path(served.name)/"campaign.json";shutil.copyfile(long,fixture_path);fixture_url="./"+pathlib.Path(served.name).name+"/campaign.json"
 url=os.getenv('SIMULATOR_URL','http://127.0.0.1:8778/lean-games/plant-manager/')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or None,headless=True,args=['--no-sandbox','--disable-gpu'])
@@ -31,12 +35,13 @@ with sync_playwright() as p:
  ctx.close()
  # New profile: a full 4-year fixture exceeds normal localStorage limits.
  ctx=b.new_context(viewport={'width':1280,'height':940});page=ctx.new_page();page.goto(url+'?view=legacy&flat=1');page.locator('#unified').wait_for()
- page.evaluate("""async(raw)=>{const m=await import('./campaign-storage.js?v=archive1');await m.writeArchive(localStorage,'erw.campaign.v1',JSON.parse(raw),0)}""",long)
+ page.evaluate("""async(url)=>{const m=await import('./campaign-storage.js?v=archive1');const response=await fetch(url);if(!response.ok)throw Error("Fixture unavailable");await m.writeArchive(localStorage,'erw.campaign.v1',await response.json(),0)}""",fixture_url)
  page.click('#unified');page.locator('#extend').wait_for(timeout=60000);page.click('#extend');page.locator('#fyClock').wait_for(timeout=60000)
  page.wait_for_function("async()=>{const m=await import('./campaign-storage.js?v=archive1');const c=await m.readCampaign(localStorage,'erw.campaign.v1');return c.years===5&&c.index===2922&&c.mills.every(g=>g.history.length===2922)}",timeout=60000)
  with page.expect_download(timeout=60000) as dl:page.click('#campaignBackup')
  path=dl.value.path();export=json.loads(path.read_text());assert export['years']==5 and all(len(m['history'])==2922 for m in export['mills'])
  assert isinstance(export['mills'],list)
+ if os.getenv('ARCHIVE_CREDIT')=='1':assert all(m['credit']['enabled'] and all(r['credit']['version']==1 for r in m['history']) and abs(m['mill']['receivable']-m['history'][-1]['credit']['closingAR'])<1e-5 and any(r['credit']['arAccrued']>0 for r in m['history']) and any(r['credit']['apAccrued']>0 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_PREDICTIVE')=='1':assert all(m['predictive']['enabled'] and all(r['predictive']['version']==1 for r in m['history']) and any(r['predictive']['generated'] for r in m['history']) and any(r['predictive']['completed'] for r in m['history']) and any(w['status']=='Complete' and w.get('source')=='Predictive condition monitor' for w in m['cmms']['orders']) for m in export['mills'])
  if os.getenv('ARCHIVE_HSE')=='1':assert all(m['hse']['enabled'] and any(x['status']=='Closed' for x in m['hse']['cases']) and m['hse']['training'] and all(r['hse']['version']==1 for r in m['history']) and any(r['hse']['actionSpend']>0 for r in m['history']) for m in export['mills'])
  if os.getenv('ARCHIVE_HSE')=='1':assert all(all(r['hse']['scorecard']['workedHours']>0 for r in m['history']) and sum(len(r['hse']['scorecard']['incidents']) for r in m['history'])==1 for m in export['mills']) and export['mills'][0]['history'][0]['hse']['scorecard']['incidents'][0]['outcome']=='recordable' and export['mills'][1]['history'][0]['hse']['scorecard']['incidents'][0]['outcome']=='potential-sif'
