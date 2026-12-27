@@ -175,7 +175,7 @@ HOME_MAIN = '''<main id="view-home">
       <div>
         <h3>Practice</h3>
         <div class="pk-games">
-          <div><p>Eight interactive Lean games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
+          <div><p>Ten interactive Lean games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
           <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li></ol></div>
           <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
         </div>
@@ -452,7 +452,7 @@ def hub_page():
 
   <div class="pk-block"><p class="eyebrow">Practice</p>
   <h2 style="margin-top:10px">Lean Games</h2>
-  <p>Eight interactive Lean games. Each one lets you change a decision and see the effect on the numbers.</p>
+  <p>Ten interactive Lean games. Each one lets you change a decision and see the effect on the numbers.</p>
   {lst(games)}
   <p style="margin-top:20px"><a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a></p></div>
 

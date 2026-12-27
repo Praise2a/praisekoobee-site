@@ -34,7 +34,7 @@ HUB = [
         ('Explore all eight labs', '/learning-hub/engineering-lab/', 'Quality, risk, supply chain and problem solving'),
     ]),
     ('Practice', [
-        ('Lean Games', '/lean-games/', 'Eight interactive Lean games'),
+        ('Lean Games', '/lean-games/', 'Ten interactive Lean games'),
         ('Interactive Simulations', '/learning-hub/#simulations', 'Simulators inside the courses and games'),
         ('Templates and Tools', '/library/templates/', 'Audit and A3 templates, free to download'),
         ('Self-Assessment', '/assessment/', 'How mature is your operational excellence system?'),
