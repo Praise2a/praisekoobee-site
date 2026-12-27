@@ -114,8 +114,12 @@ export function transferAllowed(c){return !c.executive?.enabled||level(c)>=4}
 export function transferOrder(c,from,id){
  if(c.elapsed||c.index>=c.limit||!transferAllowed(c)||![0,1].includes(from))return false
  const a=c.mills[from],b=c.mills[1-from],o=eligibleOrders(a).find(x=>x.id===id);if(!o)return false
- c.nextTransferOrder??=900000000;c.transfers??=[]
- const newId=c.nextTransferOrder++;a.mill.orders=a.mill.orders.filter(x=>x.id!==o.id);b.mill.orders.push({...o,id:newId,sourceOrder:o.sourceOrder??o.id,sourcePlant:o.sourcePlant??from,release:b.mill.day+(o.release-a.mill.day),due:b.mill.day+(o.due-a.mill.day)})
+ // Older campaigns could issue rush IDs from the highest current order ID.
+ // Advance past every previously used transfer-range reference before allocating.
+ let high=899999999;const observe=id=>{if(Number.isInteger(id)&&id>=900000000)high=Math.max(high,id)}
+ for(const m of c.mills){for(const o of m.mill.orders)observe(o.id);for(const cycle of m.closedCycles||[])for(const o of cycle.orders||[])observe(o.id);for(const r of m.history||[])for(const l of r.lots||[])observe(l.id)}
+ c.transfers??=[];for(const t of c.transfers){observe(t.source);observe(t.destination)}
+ c.nextTransferOrder=Math.max(c.nextTransferOrder??900000000,high+1);const newId=c.nextTransferOrder++;a.mill.orders=a.mill.orders.filter(x=>x.id!==o.id);b.mill.orders.push({...o,id:newId,sourceOrder:o.sourceOrder??o.id,sourcePlant:o.sourcePlant??from,release:b.mill.day+(o.release-a.mill.day),due:b.mill.day+(o.due-a.mill.day)})
  c.transfers.push({type:'Production order',index:c.index,date:stamp(a),from,to:1-from,source:o.id,destination:newId,qty:o.qty});return true
 }
 export function transferKit(c,from){
