@@ -231,3 +231,28 @@ body.py-simple [data-cam="line"],body.py-simple [data-cam="dock"],body.py-simple
 body.py-simple:not(.py-hascmp) .py-modes{display:none!important}
 body.py-simple #py-line{display:none}
 body.py-simple .py-adv{display:none}
+
+/* Phone held sideways: fit the game to the short window and use side panels, not a sheet over the whole scene */
+@media (max-height:560px) and (orientation:landscape){
+ .py-main.lf-app{height:calc(100vh - 56px);min-height:300px}
+ .py-main .lf-topbar{top:4px;left:4px;right:4px}
+ .py-main .py-left{left:4px;right:auto;top:44px;bottom:4px;width:min(48vw,380px);max-height:none;height:auto}
+ .py-main .lf-right{left:auto;right:4px;top:44px;bottom:4px;width:min(46vw,340px);max-height:none}
+ .py-tp{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(60vw,520px)!important;bottom:4px!important}
+ .py-now{font-size:.88rem;padding:6px 9px;margin:4px 0 6px}
+}
+@media (max-height:560px) and (orientation:landscape){
+ .py-main .py-mchips{gap:3px;margin:0 0 4px}.py-main .py-mchips button{padding:3px 0;min-height:30px}
+ .py-main .py-x{padding:3px 8px;margin-bottom:2px}.py-main .py-tabs button{padding:5px 0}
+ .py-main .lf-panel{padding:8px 10px}
+ .py-rt b{font-size:1rem}
+}
+@media (max-height:560px) and (orientation:landscape){
+ .py-main .py-left .py-x,.py-main .py-left .py-rt,.py-main .py-left .py-stepbar{display:none}
+}
+/* Phone upright: give the step text the room, keep the progress bar and title out of the sheet */
+@media (max-width:900px){
+ .py-main .py-left .py-rt,.py-main .py-left .py-stepbar{display:none}
+ .py-main .py-mchips{gap:4px}.py-main .py-mchips button{padding:6px 0}
+ .py-main .py-left .py-x{padding:4px 10px}
+}
