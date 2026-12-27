@@ -18,6 +18,7 @@
   S.refPlan = function (m, diff) {
     const l = REF[m.id].map(([id, st]) => ({ id, st, cfg: cfgFor(id) }));
     const ex = D.EXTRA_FM[m.id]; if (!m.final && D.DIFF[diff].extra && ex) { const [id, st] = REF_EXTRA[ex]; l.push({ id, st, cfg: cfgFor(id) }); }
+    if (m.id === "m3" && diff === "a") l.push({ id: "counter", st: 4, cfg: cfgFor("counter") });
     return { tools: l };
   };
   S.cfgFor = cfgFor;

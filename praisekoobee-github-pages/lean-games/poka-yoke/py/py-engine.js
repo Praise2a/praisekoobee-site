@@ -204,11 +204,14 @@
     const s = r.summary; return { n: r.units, blocked: s.prev, caught: s.det, missed: s.missed, leaked: s.leak, reached: s.escaped, falseStops: s.faUnits, run: r };
   };
 
+  /* Units allowed to reach the customer in one shift: the limit plus normal shift-to-shift variation (one unit), so a sound design is not failed by one unlucky sample. */
+  E.allow = function (tgt, units) { const mu = tgt * units; return Math.floor(mu) + 1; };
+
   /* Checks on a plan: budget, capacity, critical risks. */
   E.verdict = function (m, diff, plan, after, cmp) {
     const s = after.summary, bud = E.budget(m, diff), tgt = E.target(m, diff), v = E.violations(m, diff, plan);
     const checks = {
-      budget: s.invest <= bud, capacity: s.timeMin <= E.avail(m), target: s.rate.escapePerUnit <= tgt && (!cmp || cmp.vAfter.summary.rate.escapePerUnit <= tgt * 1.5), safe: v.length === 0
+      budget: s.invest <= bud, capacity: s.timeMin <= E.avail(m), target: s.escaped <= E.allow(tgt, s.units) && (!cmp || cmp.vAfter.summary.escaped <= E.allow(tgt * 1.5, cmp.vAfter.summary.units)), safe: v.length === 0
     };
     return { checks, violations: v, ok: checks.budget && checks.capacity && checks.target && checks.safe, budget: bud, target: tgt, avail: E.avail(m) };
   };
