@@ -106,8 +106,10 @@ export function traceLive(projection,r,v,state){
 }
 const describeBatch=b=>b.opening?'Opening finished balance':b.inspection
 const h=(items)=>items.map(esc).join(', ')
-const row=(cells)=>'<tr>'+cells.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>'
-const table=(heads,rows,empty)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row).join(''):'<tr><td colspan="'+heads.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>'
+const numericHeads=new Set(['Shift','Order','Original t','Balance t','Prime t','Received','Gross / prime / scrap','Tons','Invoice','Quantity'])
+const columnClass=head=>numericHeads.has(head)?' class="traceNumeric"':''
+const row=(cells,heads)=>'<tr>'+cells.map((c,i)=>'<td'+columnClass(heads[i])+'>'+esc(c)+'</td>').join('')+'</tr>'
+const table=(heads,rows,empty)=>'<div class="scroll traceTableScroll" tabindex="0" role="region" aria-label="'+esc(heads.join(', '))+'"><table class="traceTable"><thead><tr>'+heads.map(x=>'<th scope="col"'+columnClass(x)+'>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(c=>row(c,heads)).join(''):'<tr><td class="traceEmpty" colspan="'+heads.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>'
 const card=(title,value,detail)=>'<div><small>'+esc(title)+'</small><b>'+esc(value)+'</b><span>'+esc(detail)+'</span></div>'
 function entries(r){
  const tr=r.trace;if(!tr||tr.status!=='Reconciled')return []

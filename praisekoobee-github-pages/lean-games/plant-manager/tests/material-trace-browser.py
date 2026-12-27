@@ -32,6 +32,25 @@ with sync_playwright() as p:
  first=state['mills'][0]['history'][0]['trace']['batches'][0]
  query=first['inputs'][0]['coil'];page.fill('#fyTraceSearch',query);page.locator('#fyTraceFind').click()
  assert first['id'] in page.locator('#fyTraceability').inner_text()
+ # The coil table must align both headers and cells by data type, and keep
+ # long references contained without forcing the dashboard wider on mobile.
+ def check_layout(width):
+  page.set_viewport_size({'width':width,'height':1000})
+  table=page.locator('#fyTraceability .fyEnterpriseBlock').filter(has=page.locator('h3',has_text='Coil store')).locator('table')
+  table.wait_for()
+  assert table.locator('th').nth(1).evaluate("(e)=>getComputedStyle(e).textAlign")=='left'
+  assert table.locator('th').nth(2).evaluate("(e)=>getComputedStyle(e).textAlign")=='left'
+  assert table.locator('th').nth(4).evaluate("(e)=>getComputedStyle(e).textAlign")=='right'
+  assert table.locator('tbody tr').first.locator('td').nth(2).evaluate("(e)=>getComputedStyle(e).textAlign")=='left'
+  assert table.locator('tbody tr').first.locator('td').nth(4).evaluate("(e)=>getComputedStyle(e).textAlign")=='right'
+  assert table.evaluate("(e)=>getComputedStyle(e).whiteSpace")=='normal'
+  assert table.evaluate("(e)=>e.parentElement.getBoundingClientRect().right<=window.innerWidth+1")
+  assert table.evaluate("(e)=>e.parentElement.scrollWidth>=e.parentElement.clientWidth")
+  if width>1000: assert table.evaluate("(e)=>e.parentElement.scrollWidth<=e.parentElement.clientWidth+1")
+  else: assert table.evaluate("(e)=>getComputedStyle(e.parentElement).overflowX=='auto'")
+ check_layout(1440)
+ check_layout(390)
+ page.set_viewport_size({'width':1440,'height':1000})
  with page.expect_download() as dl:page.locator('#fyTraceExport').click()
  downloaded=dl.value.path().read_text();assert query in downloaded and first['id'] in downloaded
  if os.getenv('TRACE_SCREENSHOT'):
