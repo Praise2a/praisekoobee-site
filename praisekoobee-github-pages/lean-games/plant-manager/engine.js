@@ -123,7 +123,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const critical=t.wear.indexOf(Math.max(...t.wear))
  const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
  row.risk=risk;row.critical=critical
- if(forecast?modelFailure&&risk>0:Math.random()<risk)service(critical,true)
+ if(!plan.scadaHold&&(forecast?modelFailure&&risk>0:Math.random()<risk))service(critical,true)
  row.drill=scenario(d,plan.drill)
  row.safety=drills[row.drill]?.[10]||0
  row.stage=0;row.misses=0
@@ -133,7 +133,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  let available=row.hours-row.pm-row.repair-row.safety-row.eventHours
  const defect=Math.max(.005,.012+(incident===11?(respond?.01:.04):0)+Math.max(0,t.wear[1]-40)*.00065+(pace===1?.024:0)-(plan.quality?.012:0)-(t.installed.includes(1)?.014:0))
  row.defect=defect
- for(const order of queue(t)){
+ if(plan.scadaHold){row.scadaHold=true;row.events.push('Manager-directed production hold')}
+ if(!plan.scadaHold)for(const order of queue(t)){
   const product=pipe[order.sku]
   const setup=Math.abs(t.last-order.sku)*(t.installed.includes(0)?.5:1.25)
   if(strip<1e-7||available<=setup+1e-7)break
@@ -151,7 +152,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
+ row.blocked=plan.scadaHold?'Manager line hold':strip<1e-7&&queue(t).length>0&&available>0?(supply<=row.slitLimit?'Coil shortage':'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
