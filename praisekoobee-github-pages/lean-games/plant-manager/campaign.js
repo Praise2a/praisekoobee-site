@@ -2,6 +2,7 @@
 import {pipe} from './engine.js'
 import {newMill,names} from './career.js'
 import {renew} from './annual.js'
+import {reconcilePhysical} from './physical-logistics.js'
 export const campaignKey='erw.campaign.v1'
 export const legacyKey='erw.manager.v2'
 export const fiscalKey=i=>'erw.fiscal.v1.'+i
@@ -30,7 +31,7 @@ export function reportRow(g,r,orders,index=g.index){
   products[p.name+' gross t']=hours*p.rate*r.pace
   products[p.name+' prime t']=lots.reduce((sum,l)=>sum+l.good,0)
  }
- return {...products,mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:r.hours*mixTPH,staffedHours:r.hours,date:stamp(g,index),shift:index%2?'Night':'Day',index,tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,event:r.condition,response:r.response,repair:r.repair,safety:r.safety,earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]||0]))}
+ return {...products,mixTPH,grossT:r.gross,rejectT:r.scrap,speedT:Math.max(0,r.run*mixTPH-r.gross),capacityT:r.hours*mixTPH,staffedHours:r.hours,date:stamp(g,index),shift:index%2?'Night':'Day',index,tons:r.good,speedLoss:r.run*(1-r.pace),qualityLoss:r.run*r.pace-r.earned,hours:r.run,net:r.net,...(r.financing?{cashNet:r.cashNet,loanDraw:r.financing.draw,equityContribution:r.financing.equity,principalPaid:r.financing.principalPaid,interestExpense:r.financing.interestExpense,interestPaid:r.financing.interestPaid,closingDebt:r.financing.closingDebt,closingInterestPayable:r.financing.closingInterest,closingCash:r.financing.closingCash}:{}),event:r.condition,response:r.response,repair:r.repair,safety:r.safety==null?undefined:r.safety+(r.safetyManagementHours||0),...(r.hse?{safetyManagementHours:r.safetyManagementHours||0,safetyActionSpend:r.hse.actionSpend||0,safetyErrors:(r.hse.errors||0)+(r.misses||0),managedSafetyErrors:r.hse.errors||0,drillResponseErrors:r.misses||0}:{}),earned:r.earned,investment:r.investment,actionSpend:r.actionSpend,escalationCost:r.escalationCost,...Object.fromEntries(['pm','setup','eventHours','idle','receipts','cost',...Object.keys(expenses)].map(k=>[k,r[k]||0]))}
 }
 const dutyMap=[1,4,2,4,3,0,5,6]
 function importedMill(c,source,plan,id){
@@ -90,7 +91,7 @@ export function advanceCampaign(c,forecasts,close,random=Math.random){
  const advanced={...c,mills:c.mills.map(m=>({...m,mill:clone(m.mill),plan:clone(m.plan||{}),actions:clone(m.actions||[]),rows:m.rows.slice(),history:(m.history||[]).slice(),closedCycles:(m.closedCycles||[]).slice()}))}
  advanced.mills.forEach((m,i)=>close(m,clone(forecasts[i]),random,i))
  if(advanced.mills.some(m=>m.index!==c.index+1))throw Error('Plant clocks diverged.')
- setClock(advanced,{index:c.index+1,elapsed:0});return advanced
+ reconcilePhysical(advanced,c.index);setClock(advanced,{index:c.index+1,elapsed:0});return advanced
 }
 export function extendCampaign(c){c.years++;return setClock(c,{limit:yearLimit(c.start,c.years),target:c.index})}
 export function storageLabel(c){return names.map((n,i)=>n+': '+c.mills[i].rows.length+' recorded shifts').join(' · ')}

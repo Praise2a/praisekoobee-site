@@ -4,6 +4,9 @@ import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { applySky } from "/lean-games/lg-sky.js";
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const SDV = (window.SDV = {});
 const LOC = {            // where each kind of work happens: [x, z] in metres
@@ -47,7 +50,7 @@ SDV.create = function (canvas, stage, labelRoot) {
   const MAXPR = Math.min(window.devicePixelRatio || 1, 1.5); let pr = MAXPR; renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a1e23); scene.fog = new THREE.Fog(0x1a1e23, 100, 240);
+  const scene = new THREE.Scene(); applySky(THREE, scene);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(36, 1.7, 0.5, 400); camera.position.set(...PRESETS.all.p);
   const controls = new OrbitControls(camera, canvas); controls.target.set(...PRESETS.all.t); controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -55,8 +58,8 @@ SDV.create = function (canvas, stage, labelRoot) {
   const clampT = { min: new THREE.Vector3(-30, 0, -18), max: new THREE.Vector3(32, 5, 22) };
 
   /* ---------- light ---------- */
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.9); sun.position.set(18, 40, 26); sun.target.position.set(0, 0, 0); sun.castShadow = true;
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(18, 40, 26); sun.target.position.set(0, 0, 0); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -36; sc.right = 36; sc.top = 26; sc.bottom = -26; sc.near = 5; sc.far = 110; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   scene.add(sun, sun.target);
 
@@ -64,7 +67,7 @@ SDV.create = function (canvas, stage, labelRoot) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(130, 80), new THREE.MeshStandardMaterial({ map: concrete(1024, [26, 16]), roughness: 0.62, metalness: 0.05 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const S = [], P = [], MT = [];
-  box(S, 70, 12, 0.4, 0, 6, -21, 0xc9ccce); box(S, 0.4, 12, 42, -35, 6, 0, 0xc4c7ca); box(S, 0.4, 12, 42, 35, 6, 0, 0xc4c7ca); box(S, 70, 0.9, 0.5, 0, 0.45, -20.9, 0x56606a);
+  box(S, 70, 12, 0.4, 0, 6, -21, 0xc9ccce); box(S, 0.4, 12, 42, -35, 6, 0, 0xc4c7ca); box(S, 0.4, 12, 17, 35, 6, -12, 0xc4c7ca); box(S, 0.4, 12, 17, 35, 6, 12, 0xc4c7ca); box(S, 0.4, 7, 8, 35, 8.5, 0, 0xc4c7ca); box(S, 0.5, 0.3, 8.4, 35, 5.0, 0, 0xe0b020); box(S, 70, 0.9, 0.5, 0, 0.45, -20.9, 0x56606a);
   for (let i = 0; i < 6; i++) { const x = -30 + i * 12; box(MT, 0.5, 11, 0.5, x, 5.5, -20, 0x39424b); box(MT, 0.9, 0.3, 0.9, x, 0.15, -20, 0x2a3036); }
   box(MT, 70, 0.5, 0.4, 0, 11, -20, 0x39424b);
   const bright = []; for (let i = 0; i < 7; i++) box(bright, 6, 3, 0.1, -30 + i * 10, 7.6, -20.75, 0xffffff);
@@ -166,6 +169,10 @@ SDV.create = function (canvas, stage, labelRoot) {
   fork.position.set(-14.8, 0, -4.2); fork.rotation.y = -Math.PI / 2; scene.add(fork);
 
   scene.add(merged(S, MAT.matte), merged(P, MAT.plastic), merged(MT, MAT.metal));
+  /* shipping dock in the east wall with a truck and loading forklift, and two people walking the front aisle */
+  const dockY = addDock({ THREE, mergeGeometries }, { statics: scene }, { xEdge: 26.5, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 10, ambientEvery: 55 });
+  const walkers = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches });
+  walkers.addWalker({ pts: [[-30, 13.5], [-6, 13.5], [26, 13.5]], speed: 1.15, vest: 0xe0a410, phase: 0.2 }); walkers.addWalker({ pts: [[24, 15.5], [0, 15.5], [-28, 15.5]], speed: 1.0, vest: 0x2d8f9f, phase: 0.6 });
 
   /* ---------- operators ---------- */
   function operator(vest, skin) {
@@ -330,7 +337,7 @@ SDV.create = function (canvas, stage, labelRoot) {
     placeLbls.old.style.opacity = p9 >= 1 ? 1 : 0.0;
     drawBoard(info.board);
     if (++shadowTick % 2 === 0) renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
+    dockY.tick(dt, true); walkers.update(dt); renderer.render(scene, camera);
   }
   function reset() { ramPh = 0; }
   return { frame, goto, reset, build: SDV.build, THREE, scene, camera, renderer };

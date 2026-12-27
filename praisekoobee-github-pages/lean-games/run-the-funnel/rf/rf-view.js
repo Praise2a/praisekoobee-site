@@ -4,6 +4,7 @@ import { freeFrame, watchPanels } from "/lean-games/lg-free.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const RFV = (window.RFV = {});
 const XC = [-23.75, -14.25, -4.75, 4.75, 14.25, 23.75], HW = 4.75;           // zone centres and half width
@@ -11,7 +12,7 @@ const DEP = [24, 18, 13, 7.2, 11, 17];                                      // h
 const ZCOL = [0x2c3946, 0x2b4152, 0x2a4a60, 0x44494d, 0x2b4d47, 0x2c5640];
 const DRV = { safety: 0xe5533d, quality: 0x3f8fe0, cost: 0x2fb870, delivery: 0x9a6ee0, people: 0xe8b83a, none: 0x8d949b };
 const PRESETS = {
-  all: { p: [-1, 58, 34], t: [-1, 0, 1.5] },
+  all: { p: [-1, 48, 29], t: [-1, 0, 1.5] },
   intake: { p: [-19, 30, 18], t: [-19, 0, 1] },
   neck: { p: [1.5, 17, 19], t: [1.5, 0.5, 0] },
   after: { p: [15, 30, 18], t: [15, 0, 1] },
@@ -37,12 +38,12 @@ RFV.create = function (canvas, stage, labelRoot) {
   controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 6; controls.maxDistance = 110; controls.screenSpacePanning = false;
   const clampT = { min: new THREE.Vector3(-36, 0, -16), max: new THREE.Vector3(36, 6, 16) };
 
-  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 1.9); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  scene.add(new THREE.HemisphereLight(0xe8eefb, 0x4a443c, 1.1));
+  const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.position.set(14, 44, 26); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -42; sc.right = 42; sc.top = 24; sc.bottom = -24; sc.near = 5; sc.far = 120; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
 
   /* ---------- ground and funnel floor ---------- */
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshStandardMaterial({ color: 0x20262d, roughness: 0.9 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 160), new THREE.MeshStandardMaterial({ color: 0x2c333b, roughness: 0.9 }));
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
     const stripe = canvasTex(128, 128, (g, w, h) => { g.fillStyle = "#3a1714"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e8b83a"; g.lineWidth = 16; for (let i = -h; i < w + h; i += 40) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + h, 0); g.stroke(); } });
   for (let i = 0; i < 6; i++) {
@@ -87,6 +88,9 @@ RFV.create = function (canvas, stage, labelRoot) {
 
   /* ---------- crates ---------- */
   const unit = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), unitEdges = new THREE.EdgesGeometry(unit);
+  /* two people walking the apron in front of the funnel, as the PMO and a site lead would */
+  const walkers = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced: window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches });
+  walkers.addWalker({ pts: [[-30, 15.2], [-6, 15.2], [28, 15.2]], speed: 1.2, vest: 0xe0a410, phase: 0.1 }); walkers.addWalker({ pts: [[26, 17], [2, 17], [-28, 17]], speed: 1.0, vest: 0x2d8f9f, phase: 0.55 });
   const crates = {}, order = [];
   const flagMat = { amber: mat(0xe8b83a, 0.5, 0, 0xe8b83a, 0.5), green: mat(0x2fb870, 0.5, 0, 0x2fb870, 0.5), red: mat(0xe5533d, 0.5, 0, 0xe5533d, 0.5) };
   function makeCrate(id) {
@@ -197,7 +201,7 @@ RFV.create = function (canvas, stage, labelRoot) {
     if (t) { ring.visible = true; ring.position.set(t.g.position.x, 0.32, t.g.position.z); const sc2 = 0.9 + 0.08 * Math.sin(tt * 4); ring.scale.set(sc2, sc2, sc2); beamM.visible = true; beamM.position.set(t.g.position.x, t.h + 4.1, t.g.position.z); fl.textContent = t.name; fl.style.visibility = "visible"; place(fl, t.g.position.x, t.h + 7.7, t.g.position.z); } else { ring.visible = false; beamM.visible = false; fl.style.visibility = "hidden"; }
     zl.forEach((d, i) => place(d, XC[i], 0.4, -depthAt(XC[i]) / 2 + (i === 3 ? 0.3 : 0.6)));
     if (any || tween || dtOverride != null) renderer.shadowMap.needsUpdate = true; else if ((++shadowTick & 7) === 0) renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
+    walkers.update(dt); renderer.render(scene, camera);
   }
   RFV.frame = frame; RFV.crates = crates; RFV.cam = camera; RFV.ctl = controls;
   const still = /[?&]still=1/.test(location.search);

@@ -2,6 +2,7 @@
    It replays one simulated week from JD.sim.record (the same run the model reports). The machine, the stack light, the totes of good output, the scrap bin, the hour-by-hour
    board on the wall and the six time bars (calendar time down to fully productive time) all read the record at the current minute; nothing is decided here.
    API: window.OEE3D.create(host, opts) -> view | null.  view.setRun(rec, ghostRec), view.at(minute), view.render(dt), view.camera(name), view.nudge(), view.dispose() */
+import { addDock } from "/lean-sensei/shared/ls3d-dock.js";
 import kit from "/lean-sensei/shared/ls3d-kit.js";
 const { THREE, COL } = kit;
 const KC = [0x555a5e, 0x4aa3ff, 0x2d8f9f, 0x7a8a99, 0xff3b2f, 0xa06ad8, 0xffb000, 0x3ddc6a];
@@ -14,6 +15,7 @@ const MACH = { caster: "form", packaging: "pack", press: "form", cell: "cut" };
 function create(host, opts) {
   opts = opts || {};
   const S = kit.stage(host, { label: opts.label || "Real-time 3D view of a machine running a simulated week, with its output, scrap, an hour-by-hour board and six time bars. The figures beside it list the same week.", renderer: opts.renderer, capture: opts.capture });
+  let dockY = null;
   if (!S) return null;
   kit.caption(host, { text: "One machine runs a simulated week. The stack light shows what it is doing now, the totes hold good output, the bin holds scrap, and the six bars shrink from calendar time to fully productive time. The chart above the scene gives the hours.", key: KC.map((c, i) => [c, KN[i].toLowerCase()]).reverse() });
   const { statics, dyn, M } = S, tmp = new THREE.Object3D();
@@ -22,7 +24,7 @@ function create(host, opts) {
   const TOTE_MAX = 200;
 
   function build() {
-    S.clear(); kit.hall(S, -28, 28, 26, { open: true, noRoof: true }); bars = []; barLabels = []; ghosts = [];
+    S.clear(); kit.hall(S, -28, 28, 26, { open: true, noRoof: true }); dockY = addDock(kit, S, { xEdge: 28, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 7, ambientEvery: 45 }); bars = []; barLabels = []; ghosts = [];
     const B = kit.builder(), kind = MACH[scen] || "form";
     kit.machineModel(kind, B, -21, 2); kit.person(B, -18.6, 4.4, Math.PI * 0.7, 0xf08a2a); kit.person(B, -23.5, 4.8, Math.PI * 0.3, 0xd8e02a);
     B.bx("m", 8.5, 0.08, 0.9, -11.5, 0.8, 2, 0x5a6166); for (let r = 0; r < 24; r++) B.cy("m", 0.05, 0.05, 0.8, -15.5 + r * 0.35, 0.87, 2, 0x9ba2a6, "z", 8);
@@ -91,7 +93,7 @@ function create(host, opts) {
       BARS.forEach((b, q) => { const v = Math.max(0, c[b[1]]), hgt = Math.max(0.05, v * HSCALE); bars[q].scale.y = hgt; bars[q].position.y = 0.12 + hgt / 2; barLabels[q].position.y = 0.12 + hgt + 1.1 + (q % 2) * 1.5; barLabels[q].draw(b[0], v.toFixed(1) + " h" + (prev != null ? "  \u2212" + Math.max(0, prev - v).toFixed(1) : ""), false); prev = v; });
       const OEE = c.pptH > 0 ? c.fptH / c.pptH * 100 : 0, OOE = c.operationsH > 0 ? c.fptH / c.operationsH * 100 : 0, TEEP = c.calendarH > 0 ? c.fptH / c.calendarH * 100 : 0;
       labs.kpi[0].draw("OEE " + OEE.toFixed(1) + "%", "of planned production", false); labs.kpi[1].draw("OOE " + OOE.toFixed(1) + "%", "of operations time", false); labs.kpi[2].draw("TEEP " + TEEP.toFixed(1) + "%", "of calendar time", false);
-      S.draw();
+      if (dockY) dockY.tick(dt || 0.016, true); S.draw();
     },
     camera(name) {
       if (name === "machine") S.camera([-14, 6, 14], [-19, 2, 2]);

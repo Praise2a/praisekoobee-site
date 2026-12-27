@@ -69,3 +69,5 @@ aside{padding-top:18px;min-width:0}#machine{color:#b9f5e4}
 .wallSettings label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px}
 .wallSettings input[type=checkbox]{width:16px;height:16px;accent-color:#006c64;margin:0}
 .wallSettings select{max-width:100%;padding:7px}
+
+#spcStudio .qc-summary h2,#spcStudio .qc-summary h3{color:#fff}

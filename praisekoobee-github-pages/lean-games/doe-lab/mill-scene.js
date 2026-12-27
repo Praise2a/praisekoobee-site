@@ -845,6 +845,8 @@ export function stationTeam(t,state,draw,visit){
  if(state.enhancedCrew)posts.push(['coilcar',[-19,1.2]],['accumulator',[-8,-1.7]],['runout',[27.4,2.55]],['bundler',[33,3.43]])
  for(const person of state.responders||[])posts.push([person.id,[person.x,person.z],person])
  for(const [id,[x,z],person] of posts){
+   const staffingRole=['coil','coilcar','uncoiler','accumulator'].includes(id)?'slitting':['lab','bench','inspection'].includes(id)?'quality':['runout','bundler','dispatch'].includes(id)?'logistics':'production'
+   if(state.workforceCoverage&&!person&&!state.workforceCoverage[staffingRole])continue
    const phase=person?person.phase:seconds*6.4+(id==='east'?1:-1)
    const stride=person?person.stride:1
    const direction=person?person.direction:id==='east'?1:id==='west'?-1:0

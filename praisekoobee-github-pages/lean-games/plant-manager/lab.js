@@ -209,7 +209,7 @@ $('unified').onclick=openUnified
 function render(){
  const a=stats(s),end=s.day>30,last=s.log.at(-1)
  if(end&&tab!==7&&tab!==9&&tab!==10&&tab!==11&&tab!==12)tab=5
- promote(profile,review(plants()))
+ promote(profile,review(plants()),site)
  $('portfolio').textContent=hasCampaign()?'Executive career ▾':'Career · '+names[site]+' · Level '+(profile.level+1)+' · '+roles[profile.level]+' ▾'
  $('reset').textContent='Restart '+names[site]
  $('date').textContent=end?'Day 30 · Final review':'Day '+s.day+' of 30 · '+queue(s).length+' open orders'
