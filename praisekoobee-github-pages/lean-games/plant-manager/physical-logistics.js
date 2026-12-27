@@ -16,7 +16,7 @@ export function syncPhysical(c){
 const reserved=(g,kind,id)=>(g.logistics?.outbound||[]).filter(s=>s.kind===kind&&s.material.id===id&&s.status==='Booked').reduce((n,s)=>n+s.qty,0)
 export function eligibleCoils(g){
  if(!g.trace||g.trace.invalid||!near(sum(g.trace.raw,c=>c.remaining),g.mill.stock))return []
- return g.trace.raw.filter(c=>near(c.remaining,c.qty)&&c.remaining>EPS&&!reserved(g,'coil',c.id))
+ return g.trace.raw.filter(c=>near(c.remaining,c.qty)&&c.remaining>EPS&&!reserved(g,'coil',c.id)&&!(g.flow?.enabled&&(g.flow.staged||[]).some(x=>x.id===c.id)))
 }
 export function eligibleSpareLots(g){if(!g.parts?.enabled)return [];return g.parts.lots.map(l=>({...l,available:l.qty-reserved(g,'spare',l.id)})).filter(l=>l.available>0)}
 export function bookPhysical(c,from,kind,id,qty=1){
@@ -37,7 +37,7 @@ export function physicalPlan(g,hse=null){
  if(!outbound.length&&!inbound.length)return null
  const crew=workforcePlan(g),outReason=hse?.logisticsHold?'Safety management logistics restriction':crew?.dispatchHold?'Dispatch coverage unavailable':g.mill.event===2&&!g.mill.eventResponse?'Carrier shortage':g.index+1>=g.limit?'Awaiting next campaign year':'',inReason=hse?.logisticsHold?'Safety management logistics restriction':crew?.receivingHold?'Receiving coverage unavailable':g.mill.event===1&&!g.mill.eventResponse?'Inbound disruption':''
  const departures=[],arrivals=[],delayed=[],reservations=[]
- for(const s of outbound){const material=s.kind==='coil'?g.trace?.raw?.find(x=>x.id===s.material.id):g.parts?.lots?.find(x=>x.id===s.material.id),valid=s.kind==='coil'?!!material&&near(material.remaining,s.qty)&&!g.trace.invalid:!!g.parts?.enabled&&!!material&&material.qty>=s.qty
+ for(const s of outbound){const material=s.kind==='coil'?g.trace?.raw?.find(x=>x.id===s.material.id):g.parts?.lots?.find(x=>x.id===s.material.id),valid=s.kind==='coil'?!!material&&near(material.remaining,s.qty)&&!g.trace.invalid&&!(g.flow?.enabled&&(g.flow.staged||[]).some(x=>x.id===s.material.id)):!!g.parts?.enabled&&!!material&&material.qty>=s.qty
   const reason=outReason||(!valid?'Reserved stock exception':'')
   if(reason){reservations.push(s);delayed.push({id:s.id,direction:'Departure',reason})}else departures.push(s)
  }

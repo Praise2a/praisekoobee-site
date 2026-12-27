@@ -40,13 +40,13 @@ function receiptGroups(g,r,committed){
  if(r.expedited>EPS)groups.push({qty:r.expedited,source:'Express replenishment',ref:'Express delivery'})
  return groups
 }
-function consume(ledger,qty,reserved=new Set()){
+function consume(ledger,qty,reserved=new Set(),allowed=null){
  let left=qty,inputs=[]
  while(left>EPS&&ledger.raw.length){
-  const at=ledger.raw.findIndex(c=>!reserved.has(c.id));if(at<0)break
-  const coil=ledger.raw[at],used=Math.min(left,coil.remaining)
+  const at=ledger.raw.findIndex(c=>!reserved.has(c.id)&&(!allowed||(allowed.get(c.id)||0)>EPS));if(at<0)break
+  const coil=ledger.raw[at],used=Math.min(left,coil.remaining,allowed?(allowed.get(coil.id)||0):Infinity)
   if(used>EPS)inputs.push({coil:coil.id,heat:coil.heat,receipt:coil.receipt,source:coil.source,ref:coil.ref,...(coil.lastTransfer?{transfer:coil.lastTransfer}:{}),gross:used})
-  coil.remaining-=used;left-=used
+  coil.remaining-=used;left-=used;if(allowed)allowed.set(coil.id,Math.max(0,(allowed.get(coil.id)||0)-used))
   if(coil.remaining<=EPS)ledger.raw.splice(at,1)
  }
  requireNear(left,0,'Coil input');return inputs
@@ -63,6 +63,7 @@ export function traceProjection(g,r,after,plant=0,committed=false){
   requireNear(sum(transfersOut,'qty'),r.transferOutT||0,'Outbound transfer steel');requireNear(sum(transfersIn,'qty'),r.transferInT||0,'Inbound transfer steel')
   for(const p of receiptGroups(g,r,committed))receipts.push(createCoils(ledger,p.qty,p.source,p.ref,g.index))
   requireNear(sum(receipts,'qty'),(r.received||0)+(r.expedited||0),'Inbound steel')
+  const allowed=r.flow?.active?new Map(r.flow.allowed.map(x=>[x.id,x.qty])):null
   const actualLots=r.lots||[]
   let grossAllocated=0
   for(let i=0;i<actualLots.length;i++){
@@ -70,7 +71,7 @@ export function traceProjection(g,r,after,plant=0,committed=false){
    if(!order)throw Error('Production order missing from forecast')
    const gross=i===actualLots.length-1?r.gross-grossAllocated:lot.hours*pipe[order.sku].rate*r.pace
    grossAllocated+=gross
-   const inputs=consume(ledger,gross,reserved)
+   const inputs=consume(ledger,gross,reserved,allowed)
    const b={id:nextID(ledger,'B'),index:g.index,order:order.id,sku:order.sku,gross,prime:lot.good,scrap:Math.max(0,gross-lot.good),inputs,inspection:r.qaBlockedOrders?.includes(order.id)||r.qaGlobalHold?'Lot quality quarantine':r.inspectionHold||r.workforceDispatchHold?'Dispatch hold in effect':r.quality?'Extra checks modeled':'Standard inspection model',hold:!!(r.inspectionHold||r.workforceDispatchHold||r.qaBlockedOrders?.includes(order.id)||r.qaGlobalHold),opening:false}
    batches.push(b);ledger.finished.push(b)
   }
@@ -86,7 +87,9 @@ export function traceProjection(g,r,after,plant=0,committed=false){
   requireNear(sum(shipments,'qty'),r.shipped,'Dispatched tons');requireNear(sum(shipments,'invoice'),r.sales,'Invoiced sales')
   const closingRaw=sum(ledger.raw,'remaining'),closingYard=sum(ledger.finished,'prime')
   requireNear(closingRaw,r.stock,'Closing steel');requireNear(closingYard,r.yard,'Closing finished stock')
-  return {ledger,record:{version:1,index:g.index,openingReceipts,openingBatches,receipts,batches,shipments,...(r.physical?{transfersIn,transfersOut}:{}),balance:{openingRaw,inbound:sum(receipts,'qty'),...(r.physical?{transferIn:r.transferInT||0,transferOut:r.transferOutT||0}:{}),gross:r.gross,closingRaw,openingYard,prime:r.good,scrap:r.scrap,shipped:r.shipped,closingYard,invoice:r.sales},hold:!!(r.inspectionHold||r.workforceDispatchHold),status:'Reconciled'}}
+  const flowClosing=allowed?r.flow.allowed.map(x=>({...x,qty:allowed.get(x.id)||0})).filter(x=>x.qty>EPS):null
+  if(flowClosing){requireNear(sum(flowClosing,'qty'),r.flow.availableT-r.gross,'Line-side strip WIP');for(const x of flowClosing)requireNear(ledger.raw.find(c=>c.id===x.id)?.remaining,x.qty,'Closing strip '+x.id)}
+  return {ledger,record:{version:1,index:g.index,...(flowClosing?{flowClosing}:{}),openingReceipts,openingBatches,receipts,batches,shipments,...(r.physical?{transfersIn,transfersOut}:{}),balance:{openingRaw,inbound:sum(receipts,'qty'),...(r.physical?{transferIn:r.transferInT||0,transferOut:r.transferOutT||0}:{}),gross:r.gross,closingRaw,openingYard,prime:r.good,scrap:r.scrap,shipped:r.shipped,closingYard,invoice:r.sales},hold:!!(r.inspectionHold||r.workforceDispatchHold),status:'Reconciled'}}
  }catch(error){return {error:error.message}}
 }
 export function commitTrace(g,r,after,plant=0){
@@ -104,12 +107,13 @@ export function traceLive(projection,r,v,state){
  for(const i of inputs){gross+=i.gross;if(runningGross<gross+EPS){active=i;break}}
  const received=[...(t.transfersIn||[]).map(x=>x.coil),...t.receipts.flatMap(x=>x.coils)],receiveProgress=Math.max(0,Math.min(1,(v.elapsed-.4)/.27)),currentCoil=received[Math.min(received.length-1,Math.floor(receiveProgress*received.length))]
  const truck=state?.receiving&&received.length?(v.elapsed<.39?'Truck approaches receiving · '+received[0].id:v.elapsed<.67?'Coil crane unloads · '+currentCoil?.id:'Receiving to coil store · '+received.length+' coils'):''
+ const staging=r.flow?.active&&r.flow.stagedNew.length&&v.elapsed<.8?'Strip preparation · '+r.flow.stagedNew.map(x=>x.id).slice(0,3).join(', '):''
  const transfer=(t.transfersOut||[]).length&&v.elapsed<1?'Interplant departure '+t.transfersOut.map(x=>x.id+' · '+x.coil.id).join(', '):''
  const dispatch=(state?.shipping||v.shipping)&&t.shipments.length?'Dispatch '+t.shipments.map(s=>s.id).join(', '):''
  const rolling=v.active&&active?'Slitting/rolling '+active.batch+' · parent '+active.coil:''
  const inspection=state?.current?.some(x=>x.kind==='inspection')&&active?'Inspection '+active.batch:''
  const holds=r.inspectionHold||r.workforceDispatchHold?'Dispatch hold active':r.qaBlockedOrders?.length||r.qaGlobalHold?'Lot quality quarantine active':''
- const mode=state?.paused?'Paused shift plan · ':'Projected current activity · ';return {yard:mode+([truck,transfer,rolling,inspection,dispatch,holds].filter(Boolean).join(' | ')||'No current material movement'),line:mode+([rolling,inspection,holds].filter(Boolean).join(' | ')||'No batch currently rolling'),receivingTag:state?.receiving?currentCoil?.id:null,batchTag:v.active?active?.batch:null,parentCoil:v.active?active?.coil:null,dispatchTag:(state?.shipping||v.shipping)?t.shipments[0]?.id:null,paused:!!state?.paused}
+ const mode=state?.paused?'Paused shift plan · ':'Projected current activity · ';return {yard:mode+([truck,transfer,staging,rolling,inspection,dispatch,holds].filter(Boolean).join(' | ')||'No current material movement'),line:mode+([staging,rolling,inspection,holds].filter(Boolean).join(' | ')||'No batch currently rolling'),receivingTag:state?.receiving?currentCoil?.id:null,batchTag:v.active?active?.batch:null,parentCoil:v.active?active?.coil:null,dispatchTag:(state?.shipping||v.shipping)?t.shipments[0]?.id:null,paused:!!state?.paused}
 }
 const describeBatch=b=>b.opening?'Opening finished balance':b.inspection
 const h=(items)=>items.map(esc).join(', ')
@@ -147,7 +151,7 @@ export function tracePanel(g,plant,projection,query=''){
  return '<details id="fyTraceability" class="fyEnterprise fyTraceability"><summary>Material traceability · coil to finished pipe</summary><div class="fyEnterpriseBlock"><small>LOT GENEALOGY · SIMULATED MATERIAL RECORDS</small><h3>'+(plant===1?'South Mill':'North Mill')+' · Material control centre</h3><p>Nominal 25-ton coils, simulated heat references and FIFO consumption reconcile to the actual shared-shift engine. Opening stock and unfinished orders from prior saves are clearly marked as untracked; no historical heat IDs or mill test certificates are invented.</p><div class="fyTraceKpis">'+card('Raw steel',mass(sum(base.raw,'remaining')),base.raw.length+' coils on hand')+card('Finished yard',mass(sum(base.finished,'prime')),base.finished.length+' batch lots')+card('Quality / dispatch',hold?'HOLD':g.qa?.holds?.length||g.qa?.untrackedOrders?.length?'Lot holds':'Available',hold?'Shipment blocked by inspection or staffing rules':g.qa?.holds?.length||g.qa?.untrackedOrders?.length?'Affected order dispatch blocked':'Normal model release rules')+card('Reconciliation',status,last?'Last verified shift '+(last.index+1):'Opening balances matched')+'</div>'+(exception?'<p class="alert">Trace exception on shift '+(exception.index+1)+': '+esc(exception.trace.error)+'. Later stock is reopened as untracked; prior records are retained.</p>':'')+
  '<div id="fyTraceLive" class="fyTraceLive" role="status">Traceability follows the shared shift clock.</div></div>'+
  '<section class="fyEnterpriseBlock"><h3>Current shift plan · projected records</h3><p>References below become posted receiving, batch and shipment records only when both mills close the shift.</p>'+(projection?.error?'<p class="alert">'+esc(projection.error)+'</p>':current?table(['Event','Reference','Quantity','Link'],[...current.receipts.map(r=>['Receive',r.id,mass(r.qty),r.ref+' · '+r.coils.length+' coils']),...(current.transfersIn||[]).map(x=>['Transfer receipt',x.id,mass(x.qty),x.coil.id]),...(current.transfersOut||[]).map(x=>['Transfer departure',x.id,mass(x.qty),x.coil.id]),...current.batches.map(b=>['Roll & inspect',b.id,mass(b.prime)+' prime','#'+b.order+' · '+b.inputs.map(i=>i.coil).join(', ')]),...current.shipments.map(s=>['Dispatch',s.id,mass(s.qty),'#'+s.order+' · '+money(s.invoice)])],'No trace events forecast.'):'<p>No active shift forecast.</p>')+'</section>'+
- '<section class="fyEnterpriseBlock"><h3>Coil store · available stock</h3>'+(base.raw.length>rawShown.length?'<p>Showing first '+rawShown.length+' of '+base.raw.length+' coils in FIFO order. Use genealogy search and CSV for more.</p>':'')+table(['Coil ID','Heat / receiving lot','Receipt source','Original t','Balance t','Stock status'],rawShown.map(c=>[c.id,c.heat,c.ref+' · '+c.source,n(c.qty),n(c.remaining),g.logistics?.outbound.some(s=>s.kind==='coil'&&s.material.id===c.id)?'Reserved for transfer':c.lastTransfer?'Received via '+c.lastTransfer:'Available']),'No coils on hand.')+'</section>'+
+ '<section class="fyEnterpriseBlock"><h3>Coil store · available stock</h3>'+(base.raw.length>rawShown.length?'<p>Showing first '+rawShown.length+' of '+base.raw.length+' coils in FIFO order. Use genealogy search and CSV for more.</p>':'')+table(['Coil ID','Heat / receiving lot','Receipt source','Original t','Balance t','Stock status'],rawShown.map(c=>[c.id,c.heat,c.ref+' · '+c.source,n(c.qty),n(c.remaining),g.logistics?.outbound.some(s=>s.kind==='coil'&&s.material.id===c.id)?'Reserved for transfer':(g.flow?.staged||[]).some(x=>x.id===c.id)?'Prepared strip buffer':c.lastTransfer?'Received via '+c.lastTransfer:'Available']),'No coils on hand.')+'</section>'+
  '<section class="fyEnterpriseBlock"><h3>Finished pipe yard · batch inventory</h3>'+(base.finished.length>finishedShown.length?'<p>Showing first '+finishedShown.length+' of '+base.finished.length+' batches. Use genealogy search and CSV for more.</p>':'')+table(['Batch ID','Order','Pipe','Prime t','Parent coils','Inspection record'],finishedShown.map(b=>[b.id,'#'+b.order,pipe[b.sku]?.name||'—',n(b.prime),b.inputs.map(i=>i.coil).join(', ')||'Unknown (opening balance)',hold?'Dispatch hold active':g.qa?.holds?.some(h=>h.batch===b.id)?'Lot quality quarantine':describeBatch(b)==='Lot quality quarantine'?'Previously quarantined · check verification register':describeBatch(b)]),'No finished batch inventory.')+'</section>'+
  '<section class="fyEnterpriseBlock"><h3>Recent posted receipts, batches and shipments</h3>'+table(['Shift','Receipt','Source','Received','Coils'],receipts.map(r=>[r.shift,r.id,r.ref+' · '+r.source,mass(r.qty),r.coils.map(c=>c.id).join(', ')]),'No newly posted receipts.')+table(['Shift','Batch','Order','Gross / prime / scrap','Parent coil allocations'],batches.map(b=>[b.shift,b.id,'#'+b.order,[b.gross,b.prime,b.scrap].map(n).join(' / ')+' t',b.inputs.map(i=>i.coil+' ('+n(i.gross)+' t)').join(', ')]),'No newly posted pipe batches.')+table(['Shift','Dispatch','Order','Tons','Batches','Invoice'],shipments.map(s=>[s.shift,s.id,'#'+s.order,n(s.qty),s.batches.map(b=>b.id).join(', '),money(s.invoice)]),'No newly posted shipments.')+'</section>'+
  '<section class="fyEnterpriseBlock"><h3>Search material genealogy</h3><p>Find a coil, heat, purchase order, customer order, pipe batch or dispatch reference in this mill’s recorded history.</p><div class="row"><input id="fyTraceSearch" maxlength="100" placeholder="e.g. '+base.prefix+'-C0000001" value="'+esc(query)+'" aria-label="Search trace records"><button id="fyTraceFind">Find records</button><button id="fyTraceExport">Export complete genealogy CSV</button></div>'+(query?table(['Record','Reference','Shift','Order','Parents / heat','Quantity','Details'],results.map(e=>[e.kind,e.id,e.shift,e.order,e.parents||e.reference,mass(e.qty??e.prime),e.detail]),'No matching posted records.'):'' )+'</section></details>'
