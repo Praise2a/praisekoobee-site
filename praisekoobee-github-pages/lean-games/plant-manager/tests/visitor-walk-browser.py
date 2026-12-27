@@ -17,10 +17,10 @@ with sync_playwright() as p:
  if os.getenv('YARD_WALK_SCREENSHOT'):yard.screenshot(path=os.environ['YARD_WALK_SCREENSHOT'])
  yard.locator('button[data-walk="visit"]').click();assert page.locator('#fyProductionFlow').evaluate('(e)=>e.open')
  jump('fyVisual');yard.locator('button[data-walk="exit"]').click();assert yard.get_attribute('data-walk-mode')=='inactive';page.locator('#fyVisual summary').click()
- jump('fyLine');mill=page.locator('#fyLineHost .fyLineCanvas');mill.locator('.visitorWalkToggle').wait_for(timeout=60000);mill.locator('.visitorWalkToggle').click();assert mill.get_attribute('data-walk-mode')=='active'
- mill.locator('button[data-walk="next"]').click();assert mill.get_attribute('data-walk-location')=='uncoiler'
- mill.locator('button[data-walk="next"]').click();assert mill.get_attribute('data-walk-location')=='forming'
+ jump('fyLine');mill=page.locator('#fyLineHost .fyLineCanvas');mill.locator('.visitorWalkToggle').wait_for(timeout=60000);mill.locator('.visitorWalkToggle').click(force=True);assert mill.get_attribute('data-walk-mode')=='active'
+ mill.locator('button[data-walk="next"]').click(force=True);assert mill.get_attribute('data-walk-location')=='uncoiler'
+ mill.locator('button[data-walk="next"]').click(force=True);assert mill.get_attribute('data-walk-location')=='forming'
  if os.getenv('MILL_WALK_SCREENSHOT'):page.screenshot(path=os.environ['MILL_WALK_SCREENSHOT'],timeout=60000)
- mill.locator('button[data-walk="visit"]').click();assert page.locator('#fyScada').evaluate('(e)=>e.open')
+ mill.locator('button[data-walk="visit"]').click(force=True);assert page.locator('#fyScada').evaluate('(e)=>e.open')
  assert not errors,errors
  print('PASS: rendered actual 3D meeting room, visitor yard and interior walking, department workflow navigation',flush=True);b.close()

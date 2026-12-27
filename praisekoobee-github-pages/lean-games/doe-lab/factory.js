@@ -307,6 +307,9 @@ export function createFactory(container,onPick,onState,onVehicle,options={}){
    if(!visible||document.hidden)return;
    const active=!state.unsafe&&(state.running||state.reject);
    if(flat&&!dirty&&!active&&focusID==='coil'&&!local?.enabled&&!onVehicle)return;
+   // A paused campaign clock already pins animation time; avoid continuously
+   // redrawing a large unchanged 3D mill while the visitor uses controls.
+   if(!dirty&&!pending&&Number.isFinite(state.simulatedSeconds)&&!state.running&&!state.reject)return;
    if(!dirty&&!pending&&(reduce.matches||at-lastTime<(active?33:small?95:76)))return;
    const dt=Math.min(.12,(at-lastTime)/1e3);lastTime=at;if(Number.isFinite(state.simulatedSeconds))t=state.simulatedSeconds;else t+=dt;
    if(Number.isFinite(state.simulatedTravel))travel=state.simulatedTravel;else if(state.running&&!state.unsafe)travel+=dt*(state.rate||1)*(Math.max(.4,Math.min(1.94,+state.values?.speed/20||1)));
