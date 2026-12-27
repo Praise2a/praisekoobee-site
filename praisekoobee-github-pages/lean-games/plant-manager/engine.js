@@ -1,3 +1,4 @@
+import {evaluatePermissives} from './interlocks.js'
 import {runFinishing,completeFinishing} from './finishing.js'
 import {finalizeAuxiliary} from './auxiliary-scada.js'
 import {stageFlow} from './production-flow.js'
@@ -77,7 +78,8 @@ export function next(s,plan,forecast=false,modelFailure=false){
  const d=t.day
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
- const disruption=plan.disruption||null,aux=plan.auxiliary||null,weather=plan.weather||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
+ const disruption=plan.disruption||null,aux=plan.auxiliary||null,weather=plan.weather||null,workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,interlocks=evaluatePermissives(plan.interlocks,s,plan),rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold||!!interlocks?.rollingHold
+ if(interlocks){row.interlocks=interlocks;for(const e of interlocks.checks)row.events.push(e.id+' · '+e.status);for(const e of interlocks.held)row.events.push(e.id+' · '+e.scope+' interlock held')}
  if(plan.predictive)row.predictive=structuredClone(plan.predictive)
  if(aux){row.auxiliary=structuredClone(aux);row.maintenance+=aux.cost;for(const w of aux.work)row.events.push(w.id+' · '+w.asset+' · '+(w.type==='CM'?'auxiliary fault / repair':'auxiliary service')+' · '+w.cost+' USD')}
  if(hse){row.hse=structuredClone(hse);if(hse.lineHold)row.events.push('Safety management rolling restriction');if(hse.logisticsHold)row.events.push('Safety management logistics restriction');if(hse.siteHold)row.events.push('Safety management site restriction');for(const a of hse.actions)row.events.push(a.id+' · corrective action scheduled');for(const d of hse.deferred)row.events.push(d.id+' · corrective action deferred')}
@@ -121,7 +123,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.contracts=(t.contracts||[]).filter(c=>c.day===d)
  for(const c of row.contracts)row.events.push('Rush #'+c.id+(c.choice==='decline'?' declined':' accepted'))
  row.labDecisions=(t.reviews||[]).filter(v=>v.day===d)
- row.inspectionHold=!!t.inspectionHold||workforce?.qualityAvailable===false||!!aux?.inspectHold
+ row.inspectionHold=!!t.inspectionHold||workforce?.qualityAvailable===false||!!aux?.inspectHold||!!interlocks?.dispatchHold
  if(aux?.inspectHold)row.events.push('Auxiliary inspection restriction · no dispatch or release verification')
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
@@ -202,7 +204,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
   }
  }
  row.stock=t.stock=Math.max(0,supply-row.gross)
- row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':strip<1e-7&&queue(t).length>0&&available>0?(row.flow?.active?'Prepared strip buffer depleted':usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
+ row.blocked=hse?.lineHold?'Safety management hold':plan.scadaHold?'Manager line hold':crewHold?'Workforce line hold':interlocks?.rollingHold?'Latched rolling interlock':strip<1e-7&&queue(t).length>0&&available>0?(row.flow?.active?'Prepared strip buffer depleted':usableSupply<=row.slitLimit?(row.reservedCoilT?'Interplant reserved coils':'Coil shortage'):'Slitting limit'):''
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  if(plan.finishing)row.finishing=runFinishing(plan.finishing,s.orders,t.orders,row)
@@ -222,7 +224,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  Object.assign(row,meters(u,row.hours,row.run))
  if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
  row.labor=9000+plan.extra*850+(workforce?.premium||0)+(workforce?.training?.fee||0)
- row.checks=(checks?850:0)+(plan.qaVerificationCost||0)
+ row.checks=(checks?850:0)+(plan.qaVerificationCost||0)+(interlocks?.fee||0)
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
  if(hse)row.safetyManagementHours=hse.lineHold?Math.max(0,available):0
