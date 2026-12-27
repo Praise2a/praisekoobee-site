@@ -295,3 +295,8 @@ dialog.fiscal{width:min(820px,90vw);max-height:88vh;padding:20px;color:#103354;b
 .lineCard h4{color:#17485b;margin:0 0 8px}.lineCard fieldset{min-inline-size:0}
 .lineCard label select,.lineCard label input[type=number]{max-width:100%}
 @media(max-width:520px){.parallelGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Player handbook: a separate tab leaves the running campaign unchanged. */
+.guideLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#0a635d;text-decoration:none;font-weight:750;border:1px solid #85b9b2;border-radius:6px;background:#e9f7f3;padding:9px 12px;font-size:14px;white-space:nowrap}
+.guideLink:hover{color:#064a43;background:#d4eee7}.guideLink:focus-visible{outline:3px solid #d6a73c;outline-offset:2px}
+.fyQuickNav .guideLink{padding:7px 10px;font-size:12px}
