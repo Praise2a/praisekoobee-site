@@ -45,7 +45,7 @@ function screen(parent, w, h, x, y, z, lines, bg, fg, ry) { const m = new THREE.
 function stationModel(n, g) {
   const b = new Mb();
   // common: floor pad, supports under the belt, operator mat
-  b.box(8.6, 0.04, 5.6, 0, 0.02, 0, 0x7b848a, "matte");
+  b.box(8.6, 0.04, 5.6, 0, 0.02, 0, 0x5d666c, "matte");
   b.box(8.6, 0.04, 0.16, 0, 0.045, 2.8, YEL, "matte"); b.box(8.6, 0.04, 0.16, 0, 0.045, -2.8, YEL, "matte");
   b.box(2.2, 0.03, 1.1, 0, 0.06, 2.0, 0x3c4a2e, "matte");
   const parts = {};
@@ -162,10 +162,10 @@ export function toolProp(id) {
 export function buildFactory(opts) {
   const root = new THREE.Group(); const F = { root, st: {}, pads: [], props: [], lamps: {}, hits: [] };
   // floor, walls, columns
-  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#a9b0b4"; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = "rgba(" + (i % 2 ? "255,255,255" : "90,98,104") + ",.05)"; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.strokeStyle = "rgba(60,66,72,.28)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
+  const floorT = tex(256, 256, (c, w, h) => { c.fillStyle = "#858d93"; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = "rgba(" + (i % 2 ? "255,255,255" : "90,98,104") + ",.05)"; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.strokeStyle = "rgba(60,66,72,.28)"; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, h - 2); });
   floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
-  const wl = new Mb(); const wallC = 0xdfe3e6;
+  const wl = new Mb(); const wallC = 0xc7ccd1;
   wl.box(100, 7, 0.4, 0, 3.5, -28.4, wallC, "matte"); wl.box(15.2, 7, 0.4, -42.6, 3.5, 28.4, wallC, "matte"); wl.box(67.2, 7, 0.4, 16.6, 3.5, 28.4, wallC, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.4, 7, 56, x, 3.5, 0, wallC, "matte"));
   wl.box(100, 1.3, 0.5, 0, 0.65, -28.35, 0x2d5a8a, "matte"); [-50.2, 50.2].forEach((x) => wl.box(0.5, 1.3, 56, x, 0.65, 0, 0x2d5a8a, "matte"));
   for (let x = -46; x <= 46; x += 8) wl.box(5.2, 1.5, 0.12, x, 5.0, -28.15, 0xbfe3f5, "paint");

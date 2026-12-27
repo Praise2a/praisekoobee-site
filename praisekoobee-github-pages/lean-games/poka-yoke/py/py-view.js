@@ -29,9 +29,9 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setClearColor(0x14181c, 1);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfdbe6); scene.fog = new THREE.Fog(0xcfdbe6, 260, 560);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.95;
-  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x9a948a, 1.25));
-  const sun = new THREE.DirectionalLight(0xfff4e2, 2.3); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.7;
+  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x8a8478, 0.95));
+  const sun = new THREE.DirectionalLight(0xfff4e2, 2.8); sun.position.set(18, 52, 30); sun.castShadow = !opts.lite; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = -55; sc.right = 55; sc.top = 34; sc.bottom = -34; sc.near = 5; sc.far = 150; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
   const surround = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: 0xb4bcc2, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; surround.position.z = 150; scene.add(surround);
 
@@ -62,10 +62,11 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     I.dock = I.dockFleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: I.dockFleet.palletGeo("carton"), palletMat: I.dockFleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
     const yq = I.dockFleet.addAsphalt(-80, -16.5, -36, 36); yq.position.y = -1.18; I.dockFleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
     I.floor = createFleet(THREE, { scene: I.root, mergeGeometries, yardY: 0, reduced });
-    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 0.2, z: p[1] + (top ? -3.7 : 3.7), rot: top ? -Math.PI / 2 : Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
+    for (let n = 1; n <= 8; n++) { if (n === 8) continue; const top = n <= 5, p = STPOS[n]; I.wk[n] = I.floor.addWorker({ x: p[0] + 1.5, z: p[1] + (top ? 3.9 : -3.9), rot: top ? Math.PI / 2 : -Math.PI / 2, scale: 1.45, vest: n === 6 ? 0x3a7bd5 : 0xe5b83a, shirt: 0xe9ecef, hat: n % 2 ? 0xf2f2f2 : 0xe5b83a, phase: n * 1.3 }); }
     I.floor.addWalker({ pts: [[-44, 0.6], [-20, 0.2], [4, 0.8], [30, 0.4]], speed: 1.1, vest: 0xf08c28, shirt: 0xf3f3f0, hat: 0xffffff, phase: 0.2 });
     I.haul = I.floor.addHauler({ home: [-40, -12], heading: 0, color: 0xe5a62a, vest: 0xf08c28, palletGeo: I.floor.palletGeo("parts"), palletMat: I.floor.matte });
     I.nextHaul = 4;
+    I.hand = {}; for (let n = 1; n <= 7; n++) { const hm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.26), new THREE.MeshStandardMaterial({ color: n === 3 ? 0x4aa3df : 0xc9d1d8, roughness: 0.35, metalness: 0.7 })); hm.castShadow = true; hm.visible = false; I.root.add(hm); I.hand[n] = hm; }
     // units (brackets) and cartons
     const bl = new Mb(); bl.box(0.7, 0.14, 0.5, 0, 0.07, 0, 0xffffff, "metal"); bl.box(0.14, 0.4, 0.5, -0.28, 0.34, 0, 0xffffff, "metal"); bl.box(0.3, 0.07, 0.3, 0.26, 0.12, 0.36, 0xffffff, "metal"); bl.box(0.34, 0.22, 0.34, 0.1, 0.25, 0, 0xffffff, "metal");
     const bg = mergeGeometries(bl.l.metal.map((q) => (q.index ? q.toNonIndexed() : q)), false);
@@ -295,6 +296,7 @@ PYV.create = function (canvas, stage, labelRoot, opts) {
     inst.forEach((I) => {
       if (I.k && !split) return;
       if (playing) { I.nextTruck = (I.nextTruck == null ? 14 : I.nextTruck) - dt * speed; if (I.nextTruck <= 0) { I.nextTruck = 22; I.dock.request(3); } }
+      for (let n = 1; n <= 7; n++) { const w = I.wk[n], hm = I.hand[n]; if (!w || !hm) continue; if (w.active > 0.5 && playing) { const top = n <= 5, side = top ? 1 : -1, p = STPOS[n], tz = p[1] + side * 2.3, ph = ((performance.now() / 1000) * 0.7 + n * 0.37) % 1; const a = [p[0] - 1.1, 1.55, tz + side * 0.2], b = [p[0] + 0.5, 1.45, tz - side * 0.1]; const k = ph < 0.55 ? ph / 0.55 : 1; hm.visible = true; hm.position.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * 0.55, a[2] + (b[2] - a[2]) * k); hm.rotation.y = k * 1.2; if (ph > 0.55) hm.position.y = b[1] + (ph - 0.55) * -0.15; } else hm.visible = false; }
       I.floor.update(dt); I.dockFleet.update(dt); if (!reduced) { I.nextHaul -= dt; if (I.nextHaul <= 0) { I.nextHaul = 16; I.haul.haul([-41.5, -17.5], [STPOS[1][0] - 3.5, -13.5], I.floor.palletGeo("parts")); } }
       Object.values(I.F.st).forEach((S) => {
         S.props.forEach((p) => p.update(dt));
