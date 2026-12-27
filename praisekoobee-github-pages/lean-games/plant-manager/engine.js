@@ -5,6 +5,8 @@ import {beginParts,issueParts,finishParts,partFor} from './spare-catalog.js'
 // Training assumptions. Tons are continuous and each order ships when complete.
 export const machines=['Forming rolls','HF welder','Cutoff saw']
 export const stations=['forming','welder','saw']
+export const wearRateForPace=pace=>pace<=.88?.72:pace<=.96?.72+(pace-.88)*3.5:1.48
+export const modeledFailureRisk=(wear,pace)=>Math.min(1,Math.max(0,(wear-60)/40)*wearRateForPace(pace))
 export const pipe=[
  {name:'4″ Standard',rate:18,price:940},
  {name:'6″ Structural',rate:23,price:905},
@@ -73,6 +75,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(d>30||(!forecast&&!t.cleared))throw Error('Safety clearance required')
  const row={day:d,hours:12+plan.extra,setup:0,repair:0,pm:0,run:0,gross:0,good:0,earned:0,sales:0,maintenance:0,investment:0,late:0,failures:0,station:null,events:[],lots:[],scrap:0}
  const workforce=plan.workforce||null,crewHold=!!workforce?.lineHold,hse=plan.hse||null,rollingHold=!!plan.scadaHold||crewHold||!!hse?.lineHold
+ if(plan.predictive)row.predictive=structuredClone(plan.predictive)
  if(hse){row.hse=structuredClone(hse);if(hse.lineHold)row.events.push('Safety management rolling restriction');if(hse.logisticsHold)row.events.push('Safety management logistics restriction');if(hse.siteHold)row.events.push('Safety management site restriction');for(const a of hse.actions)row.events.push(a.id+' · corrective action scheduled');for(const d of hse.deferred)row.events.push(d.id+' · corrective action deferred')}
  if(workforce){row.workforce=structuredClone(workforce);row.workforceHold=crewHold;row.workforceDispatchHold=workforce.dispatchHold}
  const incident=t.event||0,respond=!!incident&&!!t.eventResponse
@@ -123,7 +126,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(!plan.parts&&plan.buy&&t.kits<4){t.kits++;row.maintenance+=1200}
  const used=t.installed.includes(2)
  const u=row.utilities=utilityPlan(plan,event),pace=u.pace
- const wearRate=pace<=.88?.72:pace<=.96?.72+(pace-.88)*3.5:1.48
+ const wearRate=wearRateForPace(pace)
  row.workOrders=[]
  row.openKits=s.kits
  if(plan.parts){row.parts=beginParts(plan.parts);row.maintenance+=row.parts.freight;for(const p of row.parts.receipts)row.events.push(p.id+' · '+p.qty+' '+partFor(p.part).sku+' received');for(const p of row.parts.delayed)row.events.push(p.id+' delayed · '+p.reason)}
@@ -153,7 +156,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(plan.service>=0){if(hse?.siteHold)row.events.push('Planned service deferred · managed site safety restriction');else if(workforce?.maintenance===0||workforce?.maintenanceHold)row.events.push('Planned service deferred · required workforce coverage unavailable');else service(plan.service,false,plan.component)}
  // Only the most exposed asset can fail in one shift.
  const critical=t.wear.indexOf(Math.max(...t.wear))
- const risk=Math.min(1,Math.max(0,(t.wear[critical]-60)/40)*wearRate)
+ const risk=modeledFailureRisk(t.wear[critical],pace)
  row.risk=risk;row.critical=critical;if(modeled)row.criticalComponent=weakest(t.components,critical)
  if(!rollingHold&&(forecast?modelFailure&&risk>0:Math.random()<risk))service(critical,true)
  if(modeled)row.componentCondition.runStart={...t.components}
