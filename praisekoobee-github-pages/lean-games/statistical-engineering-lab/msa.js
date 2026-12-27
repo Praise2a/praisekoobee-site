@@ -10,6 +10,28 @@ const pF=(f,a,b)=>f===0?1:jStat.centralF.cdf(1/f,b,a)
 function table(name,heads,rows){
  return '<h3>'+name+'</h3><div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(typeof x==='number'?fmt(x):x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+function nested(v,part,op,T){
+ const ops=unique(op),b=ops.length
+ const batches=ops.map(o=>unique(part.filter((_,i)=>op[i]===o)))
+ const a=batches[0].length
+ requireValue(a>=2&&b>=2&&batches.every(p=>p.length===a),'Use equal numbers of at least two batches per operator with at least two operators.')
+ const cells=ops.map((o,i)=>batches[i].map(p=>v.filter((_,j)=>op[j]===o&&part[j]===p)))
+ const r=cells[0][0].length
+ requireValue(r>=2&&r<=8&&cells.every(row=>row.every(c=>c.length===r)),'Use 2–8 equal replicates per operator and batch.')
+ const means=cells.map(row=>row.map(mean))
+ const O=a*r*ss(means.map(mean)),P=r*sum(means.map(row=>ss(row))),E=sum(cells.flatMap(row=>row.map(c=>ss(c))))
+ const dof=b-1,dp=b*(a-1),de=b*a*(r-1),mo=O/dof,mp=P/dp,me=E/de
+ requireValue(me>0&&mp>0,'Check repeatability and between-batch variation before fitting the nested model.')
+ const repro=Math.max(0,(mo-mp)/(a*r)),piece=Math.max(0,(mp-me)/r),grr=me+repro,total=grr+piece
+ const ndc=Math.max(1,Math.floor(1.41*Math.sqrt(piece/grr)))
+ const sources=[['Total Gage R&R',grr],['Repeatability',me],['Reproducibility',repro],['Part-to-Part',piece],['Total Variation',total]]
+ const html=table('Gage R&R (Nested)',['Source','DF','SS','MS','F','P'],[
+ ['Operator',dof,O,mo,mo/mp,pF(mo/mp,dof,dp)],['Part (Operator)',dp,P,mp,mp/me,pF(mp/me,dp,de)],['Repeatability',de,E,me,'',''],['Total',v.length-1,O+P+E,'','','']])+
+ table('Variance Components',['Source','VarComp','%Contribution (of VarComp)'],sources.map(([q,x])=>[q,x,100*x/total]))+
+ table('Gage Evaluation',['Source','StdDev (SD)','Study Var (6 × SD)','%Study Var (%SV)','%Tolerance (SV/Toler)'],sources.map(([q,x])=>[q,Math.sqrt(x),6*Math.sqrt(x),100*Math.sqrt(x/total),600*Math.sqrt(x)/T]))
+ return {T,parts:batches[0],batches,ops,cells,means,sources,total,grr,ndc,html,summary:b+' operators × '+a+' batches × '+r+' replicates',note:'Number of distinct categories = '+ndc+'. Gage R&R uses '+fmt(600*Math.sqrt(grr)/T)+'% of tolerance. Each operator and batch combination is treated as a distinct batch. Check specimen homogeneity before attributing repeat variation to the instrument.'}
+}
+
 function crossed(v,part,op,T){
  const parts=unique(part),ops=unique(op),a=parts.length,b=ops.length,N=v.length,r=N/(a*b)
  requireValue(a>=2&&b>=2&&Number.isInteger(r)&&r>=2,'Use at least two parts and two operators with equal replication of at least two per cell.')
@@ -50,14 +72,14 @@ export function msa(k,rows,y,x,j,ref,T){
  requireValue(N>=3,'Provide at least three readings.')
  if(k!==42)requireValue(T>0&&Number.isFinite(T),'Enter a positive tolerance width or process variation.')
  const base={k,v,summary:N+' measurements'}
- if(k===39||k===41){
+ if(k===39||k===41||k===43){
   requireValue(new Set([y,x,j]).size===3,'Choose three distinct columns.')
   const part=rows.map(row=>row[x]?.trim())
   requireValue(part.every(Boolean),'Each measurement needs a part identifier.')
-  if(k===39){
+  if(k===39||k===43){
    const op=rows.map(row=>row[j]?.trim())
    requireValue(op.every(Boolean),'Each measurement needs an operator.')
-   return {...base,...crossed(v,part,op,T)}
+   return {...base,...(k===43?nested:crossed)(v,part,op,T)}
   }
   const X=rows.map((row,i)=>num(row,j,i)),levels=unique(X),bias=v.map((q,i)=>q-X[i])
   requireValue(levels.length>=3&&unique(part).length===levels.length&&levels.every(z=>{
@@ -97,7 +119,7 @@ export function msaPlot(m,title,color){
  const line=(x,y,b,t,c,d)=>path([[x,y],[b,t]],c,d)
  const dot=(x,y,c,v)=>'<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="'+c+'"><title>'+esc(v)+'</title></circle>'
  const blue='#245484',red='#bc3428',green='#0a7965',gray='#d6e1eb'
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 '+(m.k===39?650:433)+'" role="img" aria-label="'+esc(title)+'" font-family="Arial" text-anchor="middle"><rect width="820" height="650" fill="white"/>'+text(410,28,title.slice(0,70),19)
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 '+([39,43].includes(m.k)?650:433)+'" role="img" aria-label="'+esc(title)+'" font-family="Arial" text-anchor="middle"><rect width="820" height="650" fill="white"/>'+text(410,28,title.slice(0,70),19)
  function frame(top,values,labels,name){
   const a=Math.min(...values),b=Math.max(...values),Y=v=>top+232-212*(v-a)/(b-a||1)
   const X=i=>105+650*i/(labels.length-1)
@@ -109,7 +131,7 @@ export function msaPlot(m,title,color){
   svg+=text(420,top+280,name,14)
   return {X,Y}
  }
- if(m.k===39){
+ if(m.k===39||m.k===43){
   const {parts,ops,means,cells,total,T}=m,a=parts.length,b=ops.length,r=cells[0][0].length
   const all=cells.flat(2),grand=mean(all),ranges=cells.flat().map(v=>Math.max(...v)-Math.min(...v))
   const rb=mean(ranges),sigma=rb/d2[r],h=3*sigma*d3[r]
@@ -135,7 +157,16 @@ export function msaPlot(m,title,color){
    names.forEach((s,i)=>{svg+=text(x+115+105*i,y+29,s,11,col(i))})
    bars.forEach((row,i)=>row.forEach((v,j)=>{svg+='<rect x="'+(X(i)+13*j-19)+'" y="'+Y(v)+'" width="12" height="'+(Y(0)-Y(v))+'" fill="'+col(j)+'"><title>'+names[j]+' '+fmt(v)+'</title></rect>'}))
   })
-  panel(1,'Measurement by Part',all,parts,(X,Y)=>{
+  if(m.k===43){
+   panel(1,'Measurement by Part (Operator)',all,m.batches.flat(),(X,Y,x,y)=>{
+    means.forEach((row,i)=>{
+     svg+=text(x+63+(i+.5)*316/b,y+29,String(ops[i]).slice(0,8),11)
+     cells[i].forEach((c,j)=>c.forEach(v=>{svg+=dot(X(i*a+j),Y(v),'#a8b5c5',fmt(v))}))
+     svg+=path(row.map((v,j)=>[X(i*a+j),Y(v)]),color)
+     row.forEach((v,j)=>{svg+=dot(X(i*a+j),Y(v),color,m.batches[i][j]+' · '+fmt(v))})
+    })
+   })
+  }else panel(1,'Measurement by Part',all,parts,(X,Y)=>{
    const pm=parts.map((_,i)=>mean(means.map(row=>row[i])))
    cells.forEach(row=>row.forEach((v,i)=>v.forEach(q=>{svg+=dot(X(i),Y(q),'#a8b5c5',fmt(q))})))
    svg+=path(pm.map((q,i)=>[X(i),Y(q)]),color)
@@ -143,7 +174,7 @@ export function msaPlot(m,title,color){
   })
   function grouped(idx,name,values,center,width){
    const l=idx===2?Math.max(0,center-width):center-width,u=center+width
-   panel(idx,name,[...values,l,u],values.map((_,j)=>parts[j%a]),(X,Y,x,y)=>{
+   panel(idx,name,[...values,l,u],m.batches?.flat()||values.map((_,j)=>parts[j%a]),(X,Y,x,y)=>{
     for(const q of [l,center,u])svg+=line(x+60,Y(q),x+382,Y(q),q===center?green:red)
     ops.forEach((o,i)=>{
      const pos=x+63+i*316/b
@@ -151,7 +182,7 @@ export function msaPlot(m,title,color){
      if(i%Math.ceil(b/7)===0)svg+=text(pos+158/b,y+30,String(o).slice(0,8),11)
      const row=values.slice(i*a,i*a+a)
      svg+=path(row.map((v,j)=>[X(i*a+j),Y(v)]),color)
-     row.forEach((v,j)=>{svg+=dot(X(i*a+j),Y(v),v<l||v>u?red:color,o+' · '+parts[j]+' · '+fmt(v))})
+     row.forEach((v,j)=>{svg+=dot(X(i*a+j),Y(v),v<l||v>u?red:color,o+' · '+(m.batches?.[i][j]||parts[j])+' · '+fmt(v))})
     })
    })
   }
@@ -168,7 +199,7 @@ export function msaPlot(m,title,color){
    })
    svg+=path(cells.map((row,i)=>[X(i),Y(mean(row.flat()))]),color)
   })
-  panel(5,'Part × Operator Interaction',means.flat(),parts,(X,Y,x,y)=>{
+  if(m.k===39)panel(5,'Part × Operator Interaction',means.flat(),parts,(X,Y,x,y)=>{
    means.forEach((row,i)=>{
     if(i<6)svg+=text(x+90+i*51,y+29,String(ops[i]).slice(0,6),11,col(i))
     svg+=path(row.map((v,j)=>[X(j),Y(v)]),col(i))

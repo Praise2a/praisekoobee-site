@@ -63,6 +63,7 @@
 <label id="known" hidden>Known population σ<input id="sigma" type="number" step="any" min="0" placeholder="Required"></label>
 <label id="param" hidden><span id="nullLabel">Target mean</span><input type="number" step="any" id="target" value="5"></label>
 <label hidden><span id="gageExtraLabel">Operator</span><select id="gageExtra"></select></label>
+<label hidden>Known standard<select id="standardCol"></select></label>
 <label hidden>Certified reference<input id="gageRef" type="number" step="any" value="5"></label>
 <label hidden><span id="gageWidthLabel">Tolerance width</span><input id="gageWidth" type="number" step="any" value="0.10"></label>
 <label hidden>Subgroup size (consecutive rows)<input type="number" id="subgroup" min="2" value="5"></label>
@@ -121,4 +122,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods and planned topics" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=msa18"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=msa19"></script></html>

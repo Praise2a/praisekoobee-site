@@ -296,3 +296,23 @@ for(const [title,problem,aim,why,sample,read,act] of [
  ['Does gage error increase on thicker pipe?','The calibration shop suspects opposite errors on thin and thick walls. A single average bias may hide them.','Test for a slope in measurement bias across the operating range.','Regress signed error (Y) on certified thickness (X). Assume independent errors of similar variance across the standards.','Use Reading_mm, Block and Reference_mm. Enter historical process variation 0.12 mm. One operator measures five certified standards in random order, 12 times each.','Inspect bias at each reference. Percent linearity equals 100 times the absolute slope. A small average bias can coexist with a significant slope.','Verify calibration across the full range. Review probe selection, sound velocity settings and block condition.'],
  ['Has the reference reading drifted over successive shifts?','The mill checks the same 5.000 mm standard at each shift start. Operators report a recent jump.','Locate changes in gage behavior over time.','An individuals and moving range chart (I-MR) tracks changes in level and short-term dispersion on one unchanged standard.','Use Reading_mm (Y) in shift order and reference 5. Keep the block, operator method and temperature conditions comparable.','The center line estimates the observed process mean. Compare that mean separately with the certified reference. Limits use all readings and are preliminary.','Trace the first signal to calibration, probe changes and temperature records. Review affected inspections and establish a verified stable baseline.']
 ])studies.push({title,problem,aim,why,sample,read,act,impact:'Measurement error can reject acceptable pipe, release nonconforming pipe or prompt unnecessary mill adjustments.'})
+
+studies.push({
+ title:'How much variation comes from destructive coating tests?',
+ problem:'Three technicians section different pipe batches for microscopy. Each receives ten batches and cuts two comparable coupons per batch. The full tolerance width is 0.10 mm.',
+ impact:'Differences between coupons can be mistaken for poor technician repeatability and lead to unnecessary retraining.',
+ aim:'Separate repeat variation, operator variation and batch differences when the same coupon cannot be tested twice.',
+ why:'Batches are nested within operators. The model assumes independent random operators, comparable batch populations and homogeneous replicate specimens. A crossed model would require shared parts.',
+ sample:'Use Thickness_mm (Y), Batch (X₁) and Operator (X₂). Enter a tolerance width of 0.10. Assign batches randomly and verify that adjacent coupons are comparable.',
+ read:'The denominator for the operator F test is the batch-within-operator mean square. The batch test uses repeat error. Negative variance estimates are set to zero.',
+ act:'Verify coupon homogeneity, cutting technique and preparation before assigning the observed error to the gage. Compare the study variation with the required measurement resolution.'
+},{
+ title:'Do weld inspectors classify the same coupons correctly?',
+ problem:'Three inspectors classify 50 weld coupons as Pass or Reject twice. Each coupon has a verified reference decision. A consistent but wrong call can still release a defective weld.',
+ impact:'False acceptance creates customer risk. False rejection consumes reinspection and repair time.',
+ aim:'Compare repeat agreement, agreement between inspectors and agreement with the known reference.',
+ why:'The response is a nominal category. Exact matching measures consistency across all trials. Fleiss’ kappa accounts for expected chance agreement and depends on category prevalence.',
+ sample:'Use Rating (Y), Coupon (X₁), Appraiser (X₂) and Standard. Randomize each blind round. Keep trials in chronological order within each coupon and appraiser. Use the same number of trials for every coupon and inspector.',
+ read:'Within-appraiser agreement requires identical ratings across trials. Against the standard, every trial must be correct. A unanimous wrong decision counts as between-appraiser agreement only.',
+ act:'Open the disagreement table. Prioritize false acceptances and review borderline indications against the approved acceptance criteria. Repeat the blind exercise on new coupons.'
+})

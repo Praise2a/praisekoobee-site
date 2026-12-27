@@ -172,3 +172,14 @@ formulas.push(
  ['Slope',tex`b_1=\frac{\sum_i(X_i-\bar X)(B_i-\bar B)}{\sum_i(X_i-\bar X)^2}`],
  ['Linearity',tex`L=|b_1|V,\qquad \%L=100|b_1|`]],
  formulas[27])
+
+formulas.push(
+ [tex`With $a$ batches per operator and $r$ replicates per batch, let $MS_O$, $MS_{P(O)}$ and $MS_E$ be the operator, nested batch and repeatability mean squares. Truncate negative component estimates at zero.`,
+ ['Operator and batch tests',tex`F_O=\frac{MS_O}{MS_{P(O)}},\qquad F_{P(O)}=\frac{MS_{P(O)}}{MS_E}`],
+ ['Repeat and batch variation',tex`\hat\sigma_E^2=MS_E,\quad\hat\sigma_{P(O)}^2=\frac{MS_{P(O)}-MS_E}{r}`],
+ ['Operator variation',tex`\hat\sigma_O^2=\frac{MS_O-MS_{P(O)}}{ar}`],
+ ['Gage variation',tex`\sigma_{GRR}=\sqrt{\sigma_E^2+\sigma_O^2}`]],
+ [tex`For $N$ samples and $r$ ratings per sample, $n_{ij}$ counts ratings in category $j$ on sample $i$. Let $p_j$ be the overall fraction of ratings in category $j$. For comparison to a standard, compute kappa separately for each trial against the reference and average the trial kappas.`,
+ ['Exact agreement',tex`100\frac{\text{matched samples}}{\text{inspected samples}}\%`],
+ ['Pairwise agreement',tex`\bar P=\frac{\sum_i\sum_j n_{ij}(n_{ij}-1)}{Nr(r-1)}`],
+ ['Fleiss’ kappa',tex`P_e=\sum_j p_j^2,\qquad \kappa=\frac{\bar P-P_e}{1-P_e}`]])
