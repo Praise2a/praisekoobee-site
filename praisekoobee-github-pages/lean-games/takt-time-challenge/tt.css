@@ -144,3 +144,5 @@
 .tt-main .tt-opt em,.tt-main .tt-opt summary{color:#e8c875!important;opacity:1!important}
 .tt-split .lf-plate,.tt-split .lf-plate-s{font-size:.66rem;padding:2px 4px}
 .tt-split .tt-fg{display:none!important}.tt-split .lf-plate{font-size:.6rem}
+/* Light theme: primary buttons keep dark text on the gold, as in the dark theme. */
+.tt-main .lf-btn.pri,.tt-dlg .lf-btn.pri,.tt-main .lf-mbtn.pri{color:#1b1608!important}
