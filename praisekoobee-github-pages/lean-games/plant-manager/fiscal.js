@@ -14,6 +14,7 @@ import {traceProjection,commitTrace,tracePanel,traceLive,traceCSV} from './mater
 import {enterprisePanel,setManagedSupply,placePurchase,cancelPurchase,plannedCoilDelivery,reconcilePurchases,planMaintenance,cancelMaintenance,dueMaintenance,reconcileMaintenance} from './enterprise.js'
 import {ensureCampaignId,engineeringPanel,getStudy,applyUnifiedStudy,labRecordsCSV} from './engineering.js'
 import {scadaFrame,liveSeries,scadaClose,scadaPanel,scadaHTML} from './scada.js'
+import {componentFor} from './components.js'
 
 const staffed=rows=>rows.reduce((sum,r)=>sum+(r.staffedHours??12),0)
 const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
@@ -31,9 +32,10 @@ export function boundary(g){
 }
 export function operatingPlan(g){
  const s=g.mill,wear=Math.max(...s.wear),base=g.plan||{},automatic=g.auto!==false,booked=s.calendar?.[s.day],work=dueMaintenance(g)
- return {...base,extra:0,scadaHold:!!g.scadaHold,quality:g.quality,pace:g.pace,project:projectAllowed(g,g.project||0)?(g.project||0)-1:-1,tech:booked?.tech??work?.tech??base.tech??0,slots:base.slots??2,delivery:plannedCoilDelivery(g,automatic?(s.stock<250?240:0):(base.delivery??0)),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??work?.asset??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1))}
+ return {...base,extra:0,scadaHold:!!g.scadaHold,quality:g.quality,pace:g.pace,project:projectAllowed(g,g.project||0)?(g.project||0)-1:-1,tech:booked?.tech??work?.tech??base.tech??0,slots:base.slots??2,delivery:plannedCoilDelivery(g,automatic?(s.stock<250?240:0):(base.delivery??0)),drill:base.drill??-1,buy:automatic?s.kits<2:!!base.buy,service:booked?.service??work?.asset??(automatic?(wear>=70?s.wear.indexOf(wear):-1):(base.service??-1)),component:booked?null:work?.component??null,componentModel:!!s.components||(g.componentModel??!g.elapsed)}
 }
 export function prepare(g,random=Math.random){
+ g.componentModel??=!!g.mill.components||!g.elapsed
  const s={...g.mill,inspectionHold:!!(g.mill.inspectionHold||g.manualQualityHold),reviews:(g.labReviews||[]).filter(x=>x.index===g.index).map(x=>({...x,day:g.mill.day})),log:[],tasks:(g.actions||[]).filter(t=>t.closed==null||t.closed===g.index).map(t=>({created:true,due:g.mill.day+t.due-g.index,budget:t.budget,done:t.closed===g.index?g.mill.day:null}))}
  const plan=operatingPlan(g),after=next(s,plan,true)
  if(g.failureRoll==null)g.failureRoll=random()
@@ -50,7 +52,7 @@ export function closeShift(g,after,random=Math.random,plant=0){
  if(after.day>30){g.cycle=(g.cycle??0)+1;g.closedCycles??=[];g.closedCycles.push({cycle:g.cycle,orders:after.orders,contracts:after.contracts||[],reviews:after.reviews||[]});after.contracts=[];after.reviews=[];renew(after,g.cycle)}
  drawEvent(after,random())
  g.mill=after
- for(const k of ['failureRoll','stage','retry','choice','ack','elapsed','reviewed','safetyMisses'])delete g[k]
+ for(const k of ['failureRoll','stage','retry','choice','ack','elapsed','reviewed','safetyMisses','componentModel'])delete g[k]
 }
 // Derived from the same production row: no independent visual simulation clock.
 export function shiftVisual(g,r,minutes){
@@ -170,7 +172,7 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
  }
  function drawScada(){
   if(!box.open||!scadaOpen||!find('scadaFlow')||!after)return
-  const r=after.log.at(-1),key=[active,g.index,Math.floor(g.elapsed||0),scadaSelected,running,g.pace,g.scadaHold,g.manualQualityHold,g.scadaAcks?.length,r.good,r.cost,r.response].join('|');if(key===scadaKey&&find('scadaFlow').dataset.rendered)return;scadaKey=key;const v=shiftVisual(g,r,g.elapsed||0),frame=scadaFrame(g,r,{...v,running}),series=liveSeries(g,r,scadaSelected,g.elapsed||0,shiftVisual),parts=scadaHTML(g,r,frame,scadaSelected,series)
+  const r=after.log.at(-1),key=[active,g.index,Math.floor(g.elapsed||0),scadaSelected,running,g.pace,g.scadaHold,g.manualQualityHold,g.scadaAcks?.length,r.good,r.cost,r.response].join('|');if(key===scadaKey&&find('scadaFlow').dataset.rendered)return;scadaKey=key;const v=shiftVisual(g,r,g.elapsed||0),frame=scadaFrame(g,r,{...v,running}),series=liveSeries(g,r,scadaSelected,g.elapsed||0,shiftVisual),parts=scadaHTML(g,r,frame,scadaSelected,series,running||!!g.elapsed)
   for(const [id,value] of [['scadaFlow',parts.flow],['scadaUtilities',parts.utilities],['scadaAsset',parts.asset],['scadaAlarms',parts.alarm],['scadaTrend',parts.trend]]){const el=find(id);if(el.dataset.rendered!==value){el.innerHTML=value;el.dataset.rendered=value}}
   const status=find('scadaAndon');status.textContent=parts.status;status.dataset.signal=parts.status.toLowerCase()
  }
@@ -329,13 +331,19 @@ export async function playYear(site,name,onClose=()=>{},storage=localStorage){
   if(b.id==='fyCreatePO'||b.id==='fyCreateWO'||b.dataset.pocancel||b.dataset.wocancel){
    if(running||g.elapsed)return
    if(b.id==='fyCreatePO')enterpriseFeedback=placePurchase(g,Number(find('fyPOSupplier').value),Number(find('fyPOQty').value))?'Purchase order scheduled.':'Cannot schedule this PO: check managed supply, pipeline limit or campaign end.'
-   if(b.id==='fyCreateWO')enterpriseFeedback=planMaintenance(g,Number(find('fyWOAsset').value),Number(find('fyWODue').value),Number(find('fyWOTech').value))?'Maintenance work order scheduled.':'Cannot schedule this work order: check duplicate bookings, queue limit or campaign end.'
+   if(b.id==='fyCreateWO'){const value=find('fyWOAsset').value,part=value.startsWith('component:')?componentFor(value.slice(10)):null;enterpriseFeedback=planMaintenance(g,part?.asset??Number(value),Number(find('fyWODue').value),Number(find('fyWOTech').value),part?.id??null)?'Maintenance work order scheduled.':'Cannot schedule this work order: check duplicate bookings, queue limit or campaign end.'}
    if(b.dataset.pocancel)enterpriseFeedback=cancelPurchase(g,b.dataset.pocancel)?'Purchase order cancelled.':'This purchase order is no longer cancellable.'
    if(b.dataset.wocancel)enterpriseFeedback=cancelMaintenance(g,b.dataset.wocancel)?'Work order cancelled.':'This work order is no longer cancellable.'
    enterpriseOpen=true;render();return
   }
   if(b.dataset.labexport!==undefined){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([labRecordsCSV(g,Number(b.dataset.labexport))],{type:'text/csv'}));a.download=names[active]+'-engineering-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return}
   if(b.dataset.labapprove!==undefined){if(running||g.elapsed)return;const i=Number(b.dataset.labapprove),d=getStudy(storage,campaign,active,i);if(applyUnifiedStudy(campaign,active,i,d)){labsOpen=true;render()}return}
+  if(b.dataset.componentWo){
+   if(running||g.elapsed)return
+   const part=componentFor(b.dataset.componentWo)
+   if(part)enterpriseFeedback=planMaintenance(g,part.asset,0,1,part.id)?'Targeted component service scheduled for this shift.':'Cannot schedule this component: an overlapping work order, queue limit or campaign end.'
+   scadaOpen=true;enterpriseOpen=true;if(find('fyEnterprise'))find('fyEnterprise').open=true;render();return
+  }
   if(b.dataset.scadaAsset){scadaSelected=b.dataset.scadaAsset;drawScada();return}
   if(b.dataset.scadaCamera){lineView=b.dataset.scadaCamera;const section=find('fyLine');section.open=true;find('fyLineCamera').value=lineView;line?.focus(lineView);section.scrollIntoView({block:'start'});return}
   if(b.dataset.ackalarm){const r=after.log.at(-1),frame=scadaFrame(g,r,{...shiftVisual(g,r,g.elapsed||0),running});const alarm=frame.alarms.find(a=>a.id===b.dataset.ackalarm);if(alarm&&!alarm.ack){g.scadaAcks??=[];g.scadaAcks.push({id:alarm.id,index:g.index,minute:g.elapsed||0,asset:alarm.asset});save();drawScada()}return}
