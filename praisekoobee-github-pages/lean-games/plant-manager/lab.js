@@ -40,7 +40,7 @@ const transmit=radio()
 function focus(id){
  $('outside').hidden=id!=='outside'
  if(id==='outside'&&!outside){
-  try{outside=grounds($('world'))}
+  try{outside=grounds($('world'),id=>{const area=({1:0,5:1,7:2,6:3,line:4,3:5,4:6,8:7,9:8})[id];if(area===undefined)return;$('area').selectedIndex=area;if(area===4)focus('plant')})}
   catch{
    $('world').textContent='3D rendering unavailable. Select Plant overview to use the animated map.'
    $('angle').disabled=true
@@ -50,7 +50,8 @@ function focus(id){
  $('floor').hidden=id==='site'||id==='outside'
  if(!$('floor').hidden)plant.focus(id)
 }
-$('angle').onchange=()=>outside?.view($('angle').selectedIndex)
+$('angle').onchange=()=>outside?.view($('angle').selectedIndex===5?11:$('angle').selectedIndex)
+$('campusOrbit').onclick=()=>{if(document.fullscreenElement===$('yard'))document.exitFullscreen().catch(()=>{});$('yard').classList.remove('sceneExpanded');focus('outside');$('angle').selectedIndex=5;outside?.view(11)}
 $('camera').onchange=()=>focus($('camera').value)
 focus('site')
 function save(){

@@ -10,7 +10,7 @@ export function grounds(host,onDepartment){
  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info'),adapter=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'',hardware=!/swiftshader|llvmpipe|software rasterizer/i.test(adapter);renderer.shadowMap.enabled=hardware;renderer.shadowMap.type=T.PCFSoftShadowMap
  renderer.domElement.style.cssText='display:block;width:100%;height:100%;touch-action:none';host.append(renderer.domElement);const disposeFullscreen=installSceneFullscreen(host)
  const controls=new OrbitControls(cam,renderer.domElement)
- controls.maxPolarAngle=1.46;controls.minDistance=5;controls.maxDistance=85
+ controls.maxPolarAngle=1.46;controls.minDistance=5;controls.maxDistance=125
  const sun=new T.DirectionalLight(0xffefd5,2.6),sky=new T.HemisphereLight(0xf2ffff,0x82879a,1.65)
  sun.position.set(-27,39,23);scene.add(sun,sky);sun.castShadow=hardware;if(hardware){Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:.5,far:100});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0002;sun.shadow.normalBias=.025}
  scene.fog=new T.Fog(0xb8cbd2,48,175);const background=new T.Color();const viewport=new T.Vector2()
@@ -50,7 +50,7 @@ export function grounds(host,onDepartment){
  for(let i=0;i<8;i++){const x=-41+i*11,z=-29+(i%3)*1.7,w=6+(i%3)*2,h=3+(i%4)*1.7;block(scene,x,h/2,z,w,h,6,0x7f9194);block(scene,x,h+.13,z,w+.2,.23,6.2,0x5d7379)}
  const treeTrunk=new T.CylinderGeometry(.13,.22,1.9,7),treeTop=new T.ConeGeometry(1.05,3.0,8),treeMat=new T.MeshStandardMaterial({color:0x4b6856,roughness:1}),trunkMat=new T.MeshStandardMaterial({color:0x756555,roughness:1});for(const [x,z] of [[-35,-23],[-35,-12],[-35,2],[-35,16],[35,-23],[35,-11],[35,1],[35,14],[9,-24],[14,-24],[19,-24]]){const tr=new T.Mesh(treeTrunk,trunkMat),top=new T.Mesh(treeTop,treeMat);tr.position.set(x,.95,z);top.position.set(x,2.55,z);tr.castShadow=top.castShadow=hardware;scene.add(tr,top)}
  function hall(x,z,w,d,h,title,color,department){
-  const g=group(x,0,z);g.userData.department=department;halls.push(g)
+  const g=group(x,0,z);g.userData.department=department;g.userData.title=title;g.userData.labelHeight=h+1.4;halls.push(g)
   finish(block(g,0,h/2,0,w,h,d,0xffffff),metal,Math.max(3,Math.round(w/2)),2,0xf0f5f5,.22)
   const roof=block(g,0,h,0,w+.5,.3,d+.5,color);roof.material=new T.MeshStandardMaterial({color,metalness:.35,roughness:.64});for(const xx of [-w/4,w/4]){block(g,xx,h+.34,-d*.12,1.15,.4,1.5,0x647782);block(g,xx,h+.57,-d*.12,1.32,.09,1.7,0x324954);for(let j=-2;j<=2;j++)block(g,xx+j*.2,h+.63,-d*.12,.05,.035,1.5,0x91a0a6)}
   block(g,0,h-.05,d/2+.28,w+.55,.16,.22,0x6f818a);for(const xx of [-w/2+.25,w/2-.25])block(g,xx,h*.48,d/2+.29,.12,h*.93,.12,0x6b8088)
@@ -154,15 +154,23 @@ export function grounds(host,onDepartment){
  rainGeometry.setAttribute('position',new T.BufferAttribute(rainPositions,3));const rain=new T.LineSegments(rainGeometry,new T.LineBasicMaterial({color:0x9fbbd0,transparent:true,opacity:.5}));scene.add(rain);rain.visible=false
  const snowGeometry=new T.BufferGeometry(),snowPositions=new Float32Array(rainCount*3);snowGeometry.setAttribute('position',new T.BufferAttribute(snowPositions,3));const snow=new T.Points(snowGeometry,new T.PointsMaterial({color:0xffffff,size:.13,transparent:true,opacity:.75}));snow.visible=false;scene.add(snow)
  const spots=[[16,26,46,0,1,0],[-11,6,16,-20,2,1],[lift.position.x+1,3.35,9.4,lift.position.x+.3,1,6.5],[23,7,25,11,1,12],[1,10,1,-6,2,-11],[10,6,1,5,2,-9],[20,7,10,13,2,1],[29,10,0,18,3,-10],[-15,7,24,-23,2,16],[29,7,13,22,2,1],[16,3.8,10.5,13,1.1,5]]
- let follow=false
+ let follow=false,orbitMode=false,spin=false,lastOrbitTime=0
+ const orbitLabels=document.createElement('div');orbitLabels.className='campusOrbitLabels';orbitLabels.hidden=true;host.append(orbitLabels)
+ const spinButton=document.createElement('button');spinButton.className='campusSpinButton';spinButton.type='button';spinButton.textContent='↻ Auto rotate';spinButton.hidden=true;spinButton.setAttribute('aria-pressed','false');host.append(spinButton)
+ spinButton.onclick=()=>{spin=!spin;spinButton.textContent=spin?'Ⅱ Pause rotation':'↻ Auto rotate';spinButton.setAttribute('aria-pressed',String(spin));lastOrbitTime=performance.now()}
+ const anchors=halls.map(g=>({id:g.userData.department,label:g.userData.title,position:new T.Vector3(g.position.x,g.userData.labelHeight,g.position.z)}))
+ anchors.push({id:3,label:'DISPATCH',position:new T.Vector3(12,3,13)})
+ const badges=anchors.map(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label.replace(/^01\s+/,'');b.className='campusOrbitBadge';if(onDepartment)b.onclick=()=>onDepartment(a.id);else b.tabIndex=-1;orbitLabels.append(b);return b})
+ function refreshLabels(){if(!orbitMode)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;anchors.forEach((a,i)=>{const p=a.position.clone().project(cam),b=badges[i];b.hidden=p.z< -1||p.z>1||Math.abs(p.x)>1||Math.abs(p.y)>1;b.style.left=(p.x*.5+.5)*w+'px';b.style.top=(-p.y*.5+.5)*h+'px'})}
  function view(i){
-  follow=i===2
+  follow=i===2;orbitMode=i===11;spin=false;spinButton.textContent='↻ Auto rotate';spinButton.setAttribute('aria-pressed','false');orbitLabels.hidden=spinButton.hidden=!orbitMode
+  if(orbitMode){cam.fov=44;cam.position.set(39,57,67);controls.target.set(0,0,0);controls.update();cam.updateProjectionMatrix();refreshLabels();return}
   const [x,y,z,a,b,c]=spots[i]||spots[0];cam.fov=i===2?68:42;cam.position.set(x,y,z);controls.target.set(a,b,c);controls.update()
  }
  if(onDepartment){const ray=new T.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),cam);const hits=ray.intersectObjects(halls,true);if(hits.length){let o=hits[0].object;while(o&&!Object.hasOwn(o.userData,'department'))o=o.parent;if(o)onDepartment(o.userData.department)}})}
- view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight)renderer.render(scene,cam)})
+ view(0);controls.addEventListener('change',()=>{if(host.clientWidth&&host.clientHeight){renderer.render(scene,cam);refreshLabels()}})
  let lastDraw=null,resizeFrame=0;const observer=new ResizeObserver(()=>{if(!lastDraw||resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(lastDraw)api.draw(...lastDraw)})});observer.observe(host);
- const api={view,dispose(){lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
+ const api={view,dispose(){lastDraw=null;observer.disconnect();cancelAnimationFrame(resizeFrame);disposeFullscreen();controls.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}});renderer.dispose();renderer.domElement.remove();orbitLabels.remove();spinButton.remove()},draw(t,h,active,stock,shipping,fault,service,activity=null){
   lastDraw=[t,h,active,stock,shipping,fault,service,activity];const w=host.clientWidth,height=host.clientHeight
   if(!w||!height)return
   renderer.getSize(viewport);if(viewport.x!==w||viewport.y!==height)renderer.setSize(w,height,false)
@@ -191,6 +199,6 @@ export function grounds(host,onDepartment){
   })
   musterSign.material.emissive?.set(activity?.muster?0x1d6241:0x000000)
   beacon.material.color.set(fault?(Math.floor(t*2)%2?0xff1f00:0x711608):active?0x00ff94:gold)
-  controls.update();renderer.render(scene,cam)
+  const now=performance.now();if(orbitMode&&spin){const offset=cam.position.clone().sub(controls.target);offset.applyAxisAngle(new T.Vector3(0,1,0),Math.min(.2,(now-lastOrbitTime)/1000)*.35);cam.position.copy(controls.target).add(offset)}lastOrbitTime=now;controls.update();renderer.render(scene,cam);refreshLabels()
  }};return api
 }

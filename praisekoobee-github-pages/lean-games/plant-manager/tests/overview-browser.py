@@ -17,11 +17,16 @@ with sync_playwright() as p:
  if os.getenv('OVERVIEW_SCREENSHOT'):page.locator('#yard').screenshot(path=os.environ['OVERVIEW_SCREENSHOT'])
  page.locator('#yard .sceneFullscreenButton').click();page.wait_for_function("document.fullscreenElement?.id==='yard'||document.querySelector('#yard').classList.contains('sceneExpanded')");assert fits('#yard');page.locator('#yard .sceneFullscreenButton').click();page.wait_for_function("!document.fullscreenElement&&!document.querySelector('#yard').classList.contains('sceneExpanded')")
  click_point('#campus',542,211);assert page.locator('#camera').input_value()=='plant'
+ page.select_option('#camera','site');page.locator('#campusOrbit').click();page.locator('#world .campusSpinButton').wait_for(timeout=30000)
+ badge=page.locator('#world .campusOrbitBadge').first;badge.wait_for();before=badge.evaluate('(e)=>e.style.left')
+ page.locator('#world .campusSpinButton').click();page.wait_for_function("(old)=>document.querySelector('#world .campusOrbitBadge').style.left!==old",arg=before);assert page.locator('#world .campusSpinButton').get_attribute('aria-pressed')=='true'
+ page.locator('#world .campusSpinButton').click();assert page.locator('#world .campusSpinButton').get_attribute('aria-pressed')=='false'
+ if os.getenv('ORBIT_SCREENSHOT'):page.locator('#world').screenshot(path=os.environ['ORBIT_SCREENSHOT'])
  page.select_option('#camera','site');page.set_viewport_size({'width':842,'height':526});page.wait_for_timeout(300);assert fits('#yard')
  page.click('#unified');page.locator('#source').wait_for();page.select_option('#source','fresh');page.fill('#startMonth','2028-02');page.click('#begin')
  page.locator('#fyVisual summary').click();page.select_option('#fyYardView','overview');page.locator('.fyOverviewCanvas canvas').wait_for(timeout=20000);assert fits('.fyOverviewCanvas')
  page.select_option('#fyCamera',label='Utilities');assert 'Utilities' in page.locator('#fyDept').inner_text()
- previous=page.locator('#fyClock').inner_text();page.select_option('#fyYardView','3d');page.locator('.fyYardCanvas canvas').wait_for(timeout=30000);page.select_option('#fyYardView','overview');assert fits('.fyOverviewCanvas');assert page.locator('#fyClock').inner_text()==previous
+ previous=page.locator('#fyClock').inner_text();page.locator('.fyOverviewCanvas .campusOrbitButton').click();page.locator('.fyYardCanvas .campusSpinButton').wait_for(timeout=30000);assert page.locator('#fyCamera').input_value()=='Campus orbit (360°)';page.select_option('#fyYardView','overview');assert fits('.fyOverviewCanvas');assert page.locator('#fyClock').inner_text()==previous
  assert not errors,errors
  print('Map fills viewport, clickable departments and mill navigation work, fullscreen works, unified view and 3D share clock without advancing it.',flush=True)
  b.close()
