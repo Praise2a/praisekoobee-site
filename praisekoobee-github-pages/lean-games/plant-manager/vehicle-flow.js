@@ -58,3 +58,33 @@ export function roadFlow(cars,blockers,dt){
   return {x,z,direction:dir,heading:roadHeading(dir),visible:Math.abs(x)<50&&!occluded}
  })
 }
+
+// Gate sensors distinguish an authorized carrier actually using the gate from
+// one driving along the public road. Use its body footprint and forward path.
+export const GateSensors={
+ entry:{x:-23,z:20.1,halfWidth:2.8,direction:-1},
+ exit:{x:24.5,z:20.1,halfWidth:2.7,direction:1}
+}
+export function gateSensor(vehicles,gate){
+ let approaching=false,crossing=false
+ for(const v of vehicles){
+  if(v.visible===false||v.authorized===false||![v.x,v.z,v.heading].every(Number.isFinite))continue
+  const fx=Math.cos(v.heading),fz=-Math.sin(v.heading),halfLength=v.halfLength??5.15,halfWidth=v.halfWidth??1.25
+  const xRadius=Math.abs(fx)*halfLength+Math.abs(fz)*halfWidth
+  const zRadius=Math.abs(fz)*halfLength+Math.abs(fx)*halfWidth
+  // A truck's rear must clear the barrier as well as its front.
+  if(Math.abs(v.z-gate.z)<=zRadius+.12&&Math.abs(v.x-gate.x)<=xRadius+gate.halfWidth)crossing=true
+  // A parallel road vehicle is not approaching the driveway.
+  if(gate.direction*fz<=.24)continue
+  const ahead=(gate.z-v.z)/fz,intersectionX=v.x+fx*ahead
+  if(ahead>=0&&ahead<=halfLength+3.6&&Math.abs(intersectionX-gate.x)<=gate.halfWidth+.25)approaching=true
+ }
+ return {approaching,crossing,open:approaching||crossing}
+}
+export function gateArmAngle(angle,sensor){
+ const open=1.43,target=sensor.open?open:0
+ // If a fast simulation step puts a truck under the arm, clear it immediately.
+ if(sensor.crossing)return open
+ const next=angle+(target-angle)*(sensor.open?.45:.27)
+ return Math.abs(next-target)<.012?target:next
+}
