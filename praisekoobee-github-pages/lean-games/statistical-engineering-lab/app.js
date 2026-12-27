@@ -1,4 +1,4 @@
-import {countCap,countPlot} from './countCap.js?v=laney21'
+import {countCap,countPlot} from './countCap.js?v=limits22'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
 import {msa,msaPlot} from './msa.js?v=laney21'
 let gageData=[]
