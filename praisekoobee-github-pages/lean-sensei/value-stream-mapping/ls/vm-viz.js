@@ -15,7 +15,7 @@
     '<marker id="vmG" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#285943"/></marker>' +
     '<marker id="vmB" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1F5F8F"/></marker>' +
     '<pattern id="vmStripeL" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#FFFFFF"/><rect width="1.6" height="5" fill="#29241F"/></pattern>' +
-    '<pattern id="vmStripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFCF7"/><rect width="3.5" height="7" fill="#8A7757"/></pattern></defs>';
+    '<pattern id="vmStripe" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#FFFFFF"/><rect width="4.5" height="8" fill="#29241F"/></pattern></defs>';
   var uidc = 0;
   function uniq(str) { var u = 'u' + (++uidc); return str.replace(/\bvm(A|G|B|StripeL|Stripe)\b/g, 'vm$1' + u); }
   V.MARK = MARK;
@@ -116,7 +116,7 @@
       case 'push': {
         if (k[4] === 'h') {
           var dir = x2 > x1 ? 1 : -1, L = Math.abs(x2 - x1), hl = Math.min(13, L * 0.45), sh = 6, hh = 11, xs = x1, xe = x2, xb = xe - dir * hl;
-          body = '<path d="M' + xs + ' ' + (y1 - sh) + 'L' + xb + ' ' + (y1 - sh) + 'L' + xb + ' ' + (y1 - hh) + 'L' + xe + ' ' + y1 + 'L' + xb + ' ' + (y1 + hh) + 'L' + xb + ' ' + (y1 + sh) + 'L' + xs + ' ' + (y1 + sh) + 'Z" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.3" stroke-linejoin="round"/>';
+          body = '<rect x="' + Math.min(xs, xb) + '" y="' + (y1 - sh) + '" width="' + Math.abs(xb - xs) + '" height="' + (2 * sh) + '" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.3"/><path d="M' + xb + ' ' + (y1 - hh) + 'L' + xe + ' ' + y1 + 'L' + xb + ' ' + (y1 + hh) + 'Z" fill="#FFFFFF" stroke="#29241F" stroke-width="1.3" stroke-linejoin="miter"/>';
         } else body = '<path d="' + d + '" fill="none" stroke="#B8975A" stroke-width="6" stroke-dasharray="7 4" marker-end="url(#vmA)"/>';
         break; }
       case 'pull': {
@@ -128,7 +128,7 @@
           + '<polygon points="' + (ex + tx * 5).toFixed(1) + ',' + (ey + ty * 5).toFixed(1) + ' ' + (ex + nx2 * 4.5).toFixed(1) + ',' + (ey + ny2 * 4.5).toFixed(1) + ' ' + (ex - nx2 * 4.5).toFixed(1) + ',' + (ey - ny2 * 4.5).toFixed(1) + '" fill="#29241F"/>';
         break; }
       case 'einfo': body = '<path d="' + zig(pts, 5, 40, 12) + '" fill="none" stroke="#1F5F8F" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#vmB)"/>'; break;
-      case 'info': body = String(l.id).indexOf('Lk') === 0 ? '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#vmA)"/>' : '<path d="' + zig(pts, 4, 36, 12) + '" fill="none" stroke="#51483D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#vmA)"/>'; break;
+      case 'info': body = String(l.id).indexOf('Lk') === 0 ? '<path d="' + d + '" fill="none" stroke="#29241F" stroke-width="1.5" marker-end="url(#vmA)"/>' : '<path d="' + zig(pts, 4, 36, 12) + '" fill="none" stroke="#51483D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#vmA)"/>'; break;
       default: body = '<path d="' + d + '" fill="none" stroke="#51483D" stroke-width="1.6" marker-end="url(#vmA)"/>';
     }
     return '<g data-link="' + esc(l.id) + '"' + sel + '>' + body + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
@@ -186,7 +186,7 @@
       var m = { nodes: [{ id: 'a', type: 'process', x: 20, y: 48, props: {} }, { id: 'b', type: 'process', x: 110, y: 48, props: {} }], links: [] };
       var kind = t === 'flow' ? 'material' : t; var a = { type: 'inventory', x: 25, y: 48 }, bb = { type: 'inventory', x: 105, y: 48 };
       var zz = function (c, mk, w) { return '<path d="' + zig([[12, 48], [112, 48]], 5, 36, 14) + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linejoin="round" marker-end="url(#' + mk + ')"/>'; };
-      if (t === 'push') b = '<path d="M12 42L96 42L96 36L116 48L96 60L96 54L12 54Z" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.4" stroke-linejoin="round"/>';
+      if (t === 'push') b = '<rect x="12" y="42" width="84" height="12" fill="url(#vmStripe)" stroke="#29241F" stroke-width="1.4"/><path d="M96 36L116 48L96 60Z" fill="#FFFFFF" stroke="#29241F" stroke-width="1.4" stroke-linejoin="miter"/>';
       else if (t === 'info') b = zz('#51483D', 'vmA', 1.6);
       else if (t === 'einfo') b = zz('#1F5F8F', 'vmB', 1.8);
       else b = '<path d="M10 48L112 48" fill="none" stroke="#51483D" stroke-width="2.6" marker-end="url(#vmA)"/>' + (t === 'flow' ? rc(18, 32, 38, 32, PANEL, col.line, 3) + rc(72, 32, 38, 32, PANEL, col.line, 3) : '');

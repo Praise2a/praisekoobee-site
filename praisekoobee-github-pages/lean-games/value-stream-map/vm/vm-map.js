@@ -20,6 +20,7 @@
   function f1(n) { return (Math.round(n * 10) / 10).toString(); }
   var DEFS = '<defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + LINE + '"/></marker>' +
     '<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="' + LINE + '" stroke-width="1.6"/></pattern>' +
+    '<pattern id="hatchv" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4.5" height="8" fill="' + LINE + '"/></pattern>' +
     '<pattern id="hatchl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><line x1="0" y1="0" x2="0" y2="4" stroke="' + LINE + '" stroke-width="1.1"/></pattern></defs>';
 
   /* ---------- symbols ---------- */
@@ -43,7 +44,7 @@
     return '<path d="M' + x1 + " " + y1 + "L" + P(-hl, 0) + "L" + P(-hl * 0.3, -hw) + "L" + P(hl * 0.3, hw) + "L" + P(hl, 0) + "L" + x2 + " " + y2 + '" fill="none" stroke="' + LINE + '" stroke-width="1.6" stroke-linejoin="miter" marker-end="url(#mA)"/>';
   }
   function arrow(x1, y1, x2, y2, extra) { return ln(x1, y1, x2, y2, LINE, 1.5, 'marker-end="url(#mA)" ' + (extra || "")); }
-  function dashed(d, hot) { return '<path d="' + d + '" fill="none" stroke="' + (hot ? HIL : LINE) + '" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#mA)"/>'; }
+  function dashed(d, hot) { return '<path d="' + d + '" fill="none" stroke="' + (hot ? HIL : LINE) + '" stroke-width="1.5" marker-end="url(#mA)"/>'; }
   function vbar(x, y1, y2, head) {   // vertical striped shipment arrow, optional arrowhead at the top
     var h = 8, top = head ? y1 + 13 : y1, s = '<rect x="' + (x - h) + '" y="' + top + '" width="' + (2 * h) + '" height="' + (y2 - top) + '" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
     if (head) s += '<path d="M' + (x - h - 5) + " " + (y1 + 13) + "L" + x + " " + y1 + "L" + (x + h + 5) + " " + (y1 + 13) + 'Z" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
@@ -57,15 +58,15 @@
   function tri(x, y, qty, days, hot) {   // inventory triangle on the material line, quantity and time under it
     return '<g>' + '<path d="M' + x + " " + (y - 22) + "L" + (x + 24) + " " + (y + 17) + "L" + (x - 24) + " " + (y + 17) + 'Z" fill="' + PANEL + '" stroke="' + (hot ? HIL : LINE) + '" stroke-width="' + (hot ? 2.8 : 1.7) + '"/>' + t(x, y + 11, "I", { size: 13, bold: 1 }) + t(x, y + 36, qty == null ? "?" : fmt(qty), { size: 11, bold: 1 }) + t(x, y + 49, days == null ? "" : f1(days) + " d", { size: 10, fill: MUTE }) + "</g>";
   }
-  function pushArrow(x1, x2, y) {   // striped block arrow
-    var h = 7, hd = 11;
-    return '<path d="M' + x1 + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h) + "L" + (x2 - hd) + " " + (y - h - 5) + "L" + x2 + " " + y + "L" + (x2 - hd) + " " + (y + h + 5) + "L" + (x2 - hd) + " " + (y + h) + "L" + x1 + " " + (y + h) + 'Z" fill="url(#hatch)" stroke="' + LINE + '" stroke-width="1.3"/>';
+  function pushArrow(x1, x2, y) {   // striped shaft (vertical black and white stripes) with a plain white head
+    var len = x2 - x1, sc = Math.max(0.55, Math.min(1, len / 40)), h = 7 * sc, hd = Math.min(11 * sc, len * 0.45), hx = 5 * sc;
+    return '<rect x="' + x1 + '" y="' + (y - h) + '" width="' + Math.max(0, x2 - hd - x1) + '" height="' + (2 * h) + '" fill="url(#hatchv)" stroke="' + LINE + '" stroke-width="1.3"/><path d="M' + (x2 - hd) + " " + (y - h - hx) + "L" + x2 + " " + y + "L" + (x2 - hd) + " " + (y + h + hx) + 'Z" fill="#fff" stroke="' + LINE + '" stroke-width="1.3" stroke-linejoin="miter"/>';
   }
   function supermarket(x, y, q, max, hot, dem) {   // open on the left, towards the process that supplies it; the labels go under it
     return '<g><path d="M' + (x - 22) + " " + (y - 23) + "L" + (x + 22) + " " + (y - 23) + "L" + (x + 22) + " " + (y + 23) + "L" + (x - 22) + " " + (y + 23) + "M" + (x - 22) + " " + (y - 8) + "L" + (x + 22) + " " + (y - 8) + "M" + (x - 22) + " " + (y + 8) + "L" + (x + 22) + " " + (y + 8) + '" stroke="' + (hot ? HIL : LINE) + '" stroke-width="' + (hot ? 2.8 : 2) + '" fill="none"/>' + t(x, y + 40, "max " + fmt(max), { size: 10.5, bold: 1 }) + t(x, y + 53, f1(max / dem) + " d", { size: 10, fill: MUTE }) + "</g>";
   }
   function pullArrow(x1, x2, y, hot) {   // the circular pull arrow from Learning to See, between the supermarket and the process that withdraws, with a short stub each side
-    var cx = (x1 + x2) / 2, r = 8.5, a0 = -35 * Math.PI / 180, a1 = a0 - 290 * Math.PI / 180, c = hot ? HIL : LINE;
+    var cx = (x1 + x2) / 2, r = 10.5, a0 = -35 * Math.PI / 180, a1 = a0 - 290 * Math.PI / 180, c = hot ? HIL : LINE;
     var sx = cx + r * Math.cos(a0), sy = y + r * Math.sin(a0), ex = cx + r * Math.cos(a1), ey = y + r * Math.sin(a1), tx = Math.sin(a1), ty = -Math.cos(a1), nx = -ty, ny = tx;
     var out = x2 - x1 > 3 * r + 6;
     return '<g data-sym="pull">' + (out ? ln(x1, y, cx - r, y, c, 1.7) + ln(cx + r, y, x2, y, c, 1.7, 'marker-end="url(#mA)"') : "")
@@ -151,7 +152,7 @@
 
     // material line: stock between the boxes. Triangle with push arrows through it, FIFO lane, or supermarket with pull arrow and kanban loops.
     for (var k = 0; k < 6; k++) {
-      var l = links[k], shipIn = k === 0 && tk, xl = k === 0 ? (tk ? cx0 + 8 : 125) : PX[k - 1] + 56, xr = k === 5 ? SH - 56 : PX[k] - 56, sxk = SX[k];
+      var l = links[k], shipIn = k === 0 && tk, xl = k === 0 ? (tk ? cx0 + 8 : 125) : PX[k - 1] + 56, xr = k === 5 ? SH - 56 : PX[k] - 56, sxk = SX[k] - (links[k].type === "super" && k > 0 ? 8 : 0);
       var showQty = all || (R.stock && R.stock[k]), q = (V && V.stock) ? V.stock[k] : qty[k], hot = hl === "stock" + k;
       if (k === 0 && shipIn) xl = cx0 + 8;
       if (l.type === "super") {
