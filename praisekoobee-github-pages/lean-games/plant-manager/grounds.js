@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {liftParts} from '../doe-lab/mill-scene.js'
-import {gatePose,visitorPose,roadFlow,RoadLanes} from './vehicle-flow.js'
+import {gatePose,visitorPose,roadFlow,RoadLanes,GateSensors,gateSensor,gateArmAngle} from './vehicle-flow.js'
 import {yardAudio} from './yard-audio.js'
 import {installSceneFullscreen} from './scene-fullscreen.js'
 
@@ -51,7 +51,7 @@ export function grounds(host,onDepartment,options={}){
  finish(block(scene,29,.035,8.5,3.4,.05,1.3,0xffffff),concrete,1,1);for(let x=26.8;x<30.7;x+=.45)block(scene,x,.07,8.5,.23,.02,1.0,0xe9eee4)
 
  // Outside access road, security barrier and an understated industrial landscape.
- finish(block(scene,0,-.06,24,108,.1,6,0xffffff),asphalt,20,2);finish(block(scene,-23,-.035,17.0,6,.12,12,0xffffff),asphalt,1,3);finish(block(scene,24.5,-.035,17.0,5,.12,12,0xffffff),asphalt,1,3);for(let x=-52;x<53;x+=4)block(scene,x,.01,24,2.4,.025,.12,0xe1e2d5);block(scene,-26.1,.55,20.1,.35,1.1,.35,0x223f4a);const gateArm=group(-26.1,1.04,20.1);block(gateArm,1.95,0,0,3.9,.14,.17,0xf1f1e9);for(let j=0;j<5;j++)block(gateArm,.1+j*.75,.01,.10,.30,.15,.055,0xd27a24);
+ finish(block(scene,0,-.06,24,108,.1,6,0xffffff),asphalt,20,2);finish(block(scene,-23,-.035,17.0,6,.12,12,0xffffff),asphalt,1,3);finish(block(scene,24.5,-.035,17.0,5,.12,12,0xffffff),asphalt,1,3);for(let x=-52;x<53;x+=4)block(scene,x,.01,24,2.4,.025,.12,0xe1e2d5);block(scene,-26.1,.55,20.1,.35,1.1,.35,0x223f4a);const gateArm=group(-26.1,1.04,20.1);block(gateArm,2.8,0,0,5.6,.14,.17,0xf1f1e9);for(let j=0;j<7;j++)block(gateArm,.2+j*.85,.01,.10,.30,.15,.055,0xd27a24);
  const exitArm=group(21.9,1.04,20.1);block(scene,21.9,.55,20.1,.35,1.1,.35,0x223f4a);block(exitArm,2.7,0,0,5.4,.14,.17,0xf1f1e9);for(let j=0;j<5;j++)block(exitArm,.2+j*.85,.01,.1,.3,.15,.055,0xd27a24)
  // Full-scale parking stalls and vehicle models, outside vehicle routes and fenced plant.
  function passenger(x,z,color,heading=0,pickup=false){
@@ -269,7 +269,8 @@ export function grounds(host,onDepartment,options={}){
   const trafficNow=performance.now(),trafficDelta=Math.min(.25,(trafficNow-gateTrafficTick)/1000);gateTrafficTick=trafficNow
   // Visitor traffic uses the visitor-lot loop instead of sharing the carrier's loading lane.
   const carriers=[truck,inboundTruck].filter(v=>v.visible)
-  const atGate=(x)=>carriers.some(v=>Math.abs(v.position.x-x)<7&&v.position.z>11&&v.position.z<25.5)
+  const gateVehicles=carriers.map(v=>({x:v.position.x,z:v.position.z,heading:v.rotation.y,visible:v.visible,authorized:true}))
+  const entrySensor=gateSensor(gateVehicles,GateSensors.entry),exitSensor=gateSensor(gateVehicles,GateSensors.exit)
   const approachingVisitor=visitorPose(gateProgress).position
   const visitorBlocked=carriers.some(v=>Math.abs(v.position.z-approachingVisitor[1])<3&&Math.abs(v.position.x-approachingVisitor[0])<10)
   if(!visitorBlocked)gateProgress=(gateProgress+trafficDelta/32)%1
@@ -278,7 +279,7 @@ export function grounds(host,onDepartment,options={}){
   roadState=roadFlow(roadState,blockers,trafficDelta)
   roadState.forEach((c,i)=>{placeVehicle(roadCars[i],{position:[c.x,c.z],heading:c.heading});roadCars[i].visible=c.visible})
   host.dataset.traffic=JSON.stringify([...roadCars,gateCar].map(v=>[v.position.x,v.position.z]));host.dataset.vehicleFlow=JSON.stringify([...roadCars,gateCar,...carriers].map(v=>({x:v.position.x,z:v.position.z,heading:v.rotation.y,visible:v.visible})))
-  gateArm.rotation.z+=((atGate(-23)?1.43:0)-gateArm.rotation.z)*.24;exitArm.rotation.z+=((atGate(24.5)?1.43:0)-exitArm.rotation.z)*.24
+  gateArm.rotation.z=gateArmAngle(gateArm.rotation.z,entrySensor);exitArm.rotation.z=gateArmAngle(exitArm.rotation.z,exitSensor);host.dataset.gates=JSON.stringify({entry:{...entrySensor,angle:gateArm.rotation.z},exit:{...exitSensor,angle:exitArm.rotation.z}})
   pipes.forEach((p,i)=>p.visible=i<Math.ceil(stock/24))
   workers.forEach(({g,legs,arms},i)=>{
    const w=activity?.workers?.[i]
