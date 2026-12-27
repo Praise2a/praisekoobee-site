@@ -12,17 +12,11 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
 CARET = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>'
 
 # (label, address, one line of description)
-METHOD = [
-    ('Overview', '/frameworks/', 'How the eight frameworks work as one method'),
-    ('DIFT Index', '/frameworks/dift-index/', 'Downtime prioritization'),
-    ('PROFIT', '/frameworks/profit/', 'Business cases for gate and capital reviews'),
-    ('The G-Framework', '/frameworks/g-framework/', 'Applies the Asymmetric Funnel: gates G0 to G5, WIP limit at G3'),
-    ('PETROL', '/frameworks/petrol/', 'Feasibility check at G2'),
-    ('H.I.G.H.E.R. S.I.D.', '/frameworks/higher-sid/', 'Systems thinking'),
-    ('POST AT LAB', '/frameworks/post-at-lab/', 'KPI design'),
-    ('The 4D Approach', '/frameworks/4d-approach/', 'Capital programs and commissioning'),
-    ('SCALE', '/frameworks/scale/', 'Yield targets by product mix'),
-]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fw_names as _fw
+METHOD = [('Overview', '/frameworks/', 'How the eight frameworks work as one method')] + [
+    (_fw.NAMES[k]['name'], _fw.url(k), _fw.NAMES[k]['tag'] + (' (%s)' % _fw.NAMES[k]['legacy'].replace('The ','') if _fw.NAMES[k]['sub'] else ''))
+    for k in _fw.CORE_ORDER + _fw.SUPPORT_ORDER]
 
 HUB = [
     ('Learn', [

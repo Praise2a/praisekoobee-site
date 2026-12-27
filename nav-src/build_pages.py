@@ -6,6 +6,8 @@ Run:  python3 -I nav-src/build_pages.py praisekoobee-github-pages   (then nav-sr
 Text that makes a factual claim is taken from pages already on the site; see the notes in the thread report.
 """
 import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fw_names as FN
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else 'praisekoobee-github-pages'
 SITE = 'https://praisekoobee.com'
@@ -69,11 +71,16 @@ def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
+SLUG = {'postatlab': 'post-at-lab', 'profit': 'profit', 'higher': 'higher-sid', 'gframe': 'g-framework', 'petrol': 'petrol', 'dift': 'dift-index', 'scale': 'scale', 'fourd': '4d-approach'}
+
+
 def fw_btn(k, sub=None):
     n, st, pr, tx, hr, lk = FW[k]
     fo, ri, wh = FOCUS[k]
-    return ('<button class="pk-fw" type="button" aria-pressed="false" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b><span>%s</span></button>'
-            % (fo, ri, esc(wh), esc(n), esc(st), esc(pr), esc(tx), hr, esc(lk), esc(n), esc(sub or pr)))
+    nm = FN.NAMES[SLUG[k]]
+    return ('<button class="pk-fw" type="button" aria-pressed="false" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-sub="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b>%s<span>%s</span></button>'
+            % (fo, ri, esc(wh), esc(nm['name']), esc(nm['sub']), esc(st), esc(pr), esc(tx), hr, esc(nm['name']),
+               esc(nm['name']), ('<em>%s</em>' % esc(nm['sub'])) if nm['sub'] else '', esc(nm['line'] if nm['tier'] == 'core' else nm['tag'])))
 
 
 FUNNEL_SVG = '''<svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
@@ -84,19 +91,17 @@ FUNNEL_SVG = '''<svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-la
 </svg>'''
 
 
+SK = {'post-at-lab': 'postatlab', 'profit': 'profit', 'higher-sid': 'higher', 'g-framework': 'gframe', 'petrol': 'petrol', 'dift-index': 'dift', 'scale': 'scale', '4d-approach': 'fourd'}
+
+
 def method_map(extra_class=''):
+    core = ''.join(fw_btn(SK[x]) for x in FN.CORE_ORDER)
+    sup = ''.join(fw_btn(SK[x]) for x in FN.SUPPORT_ORDER)
     return f'''<div class="pk-map {extra_class}">
   <div class="pk-fwrap">{FUNNEL_SVG}<canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Drag it, or use the arrow keys, to turn it."></canvas></div>
   <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
-  <div class="pk-cols">
-    <div class="pk-col"><h3>Strategy planning</h3>{fw_btn('dift')}{fw_btn('postatlab')}{fw_btn('profit')}{fw_btn('petrol')}</div>
-    <div class="pk-col"><h3>Strategy deployment</h3>{fw_btn('higher')}{fw_btn('scale')}</div>
-    <div class="pk-col"><h3>Strategy execution</h3>{fw_btn('gframe')}</div>
-  </div>
-  <div class="pk-spine">
-    {fw_btn('funnel', 'How the other seven connect')}
-    {fw_btn('fourd', 'Capital programs')}
-  </div>
+  <div class="pk-tier"><h3>Core operating systems</h3><div class="pk-core">{core}</div></div>
+  <div class="pk-tier"><h3>Supporting frameworks</h3><div class="pk-support">{sup}</div></div>
   <div class="pk-detail" aria-live="polite">
     <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
     <a class="pk-link" href="/frameworks/"></a>
@@ -148,7 +153,7 @@ HOME_MAIN = '''<main id="view-home">
     <div class="pk-head">
       <p class="eyebrow">The Koobee Method</p>
       <h2 id="h-method">Eight frameworks, <em>one way of working.</em></h2>
-      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the G-Framework and the Asymmetric Funnel it applies at the centre. Choose a framework to see the problem it was built for.</p>
+      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with the Dual-Funnel Stage-Gate System at the centre: the G-Framework, which applies the Asymmetric Funnel. Choose a framework to see the problem it was built for.</p>
     </div>
     ''' + method_map() + '''
     <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>
