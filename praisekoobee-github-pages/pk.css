@@ -349,3 +349,9 @@ body.locked{overflow:hidden}
 @media (max-width:1100px){.pk-core,.pk-support{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.pk-core,.pk-support{grid-template-columns:1fr}}
 .pk-tierh{font-family:var(--body);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:34px 0 4px}
+
+/* First paint of the funnel: when canvas works (class js3d, set in <head>) show the dark 3D panel at once and hide the flat SVG,
+   so the flat drawing never flashes before the 3D one. The wrapper already reserves the final height (aspect-ratio). */
+.js3d .pk-map .pk-f3d{display:block}
+.js3d .pk-map .pk-funnel{visibility:hidden}
+.js3d .pk-map:not(.has3d) .pk-fwrap::after{content:"Loading the 3D funnel";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:500 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:#7d756b;pointer-events:none}

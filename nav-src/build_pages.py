@@ -358,6 +358,9 @@ HEAD = '''<!DOCTYPE html>
 <link rel="stylesheet" href="/pk.css">
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/dark-shop.css">
+<!-- pk-f3d-first-paint -->
+<script>(function(){try{var c=document.createElement('canvas');if(!c.getContext||!c.getContext('2d'))return;var d=document.documentElement;d.classList.add('js3d');setTimeout(function(){if(!window.__pkF3d)d.classList.remove('js3d')},4000)}catch(e){}})()</script>
+<!-- /pk-f3d-first-paint -->
 </head>
 <body data-route="%(route)s">
 <nav class="nav"></nav>
@@ -365,7 +368,7 @@ HEAD = '''<!DOCTYPE html>
 <footer></footer>
 <script src="/nav.js"></script>
 <script src="/pk.js"></script>
-<script src="/funnel3d.js" defer></script>
+<script src="/funnel3d.js" defer onerror="document.documentElement.classList.remove('js3d')"></script>
 <script src="/theme.js"></script>
 </body>
 </html>
@@ -514,7 +517,7 @@ def main():
     if 'src="/pk.js"' not in s:
         s = s.replace('<script src="/nav.js"></script>', '<script src="/nav.js"></script>\n<script src="/pk.js"></script>', 1)
     if 'src="/funnel3d.js"' not in s:
-        s = s.replace('<script src="/pk.js"></script>', '<script src="/pk.js"></script>\n<script src="/funnel3d.js" defer></script>', 1)
+        s = s.replace('<script src="/pk.js"></script>', '<script src="/pk.js"></script>\n<script src="/funnel3d.js" defer onerror="document.documentElement.classList.remove(\'js3d\')"></script>', 1)
     open(p, 'w', encoding='utf-8').write(s)
     write(os.path.join(ROOT, 'frameworks', 'index.html'), frameworks_page())
     write(os.path.join(ROOT, 'learning-hub', 'index.html'), hub_page())

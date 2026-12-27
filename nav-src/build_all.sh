@@ -12,3 +12,4 @@ python3 -I nav-src/build_related.py $R
 python3 -I nav-src/build_seo.py $R
 # build_pages.py (home body only) is run separately, then restore frameworks/ and learning-hub/ index.html from git (see its header).
 # then: python3 -I nav-src/rename_body_copy.py praisekoobee-github-pages (function-first names in home, About, Advisory, assessment, Q&A, Learning Hub copy)
+python3 -I nav-src/apply_funnel_first_paint.py praisekoobee-github-pages   # after build_pages: funnel first paint on /frameworks/

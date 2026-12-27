@@ -30,6 +30,9 @@
 <script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
 <link rel="stylesheet" href="/pk.css">
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css">
+<!-- pk-f3d-first-paint -->
+<script>(function(){try{var c=document.createElement('canvas');if(!c.getContext||!c.getContext('2d'))return;var d=document.documentElement;d.classList.add('js3d');setTimeout(function(){if(!window.__pkF3d)d.classList.remove('js3d')},4000)}catch(e){}})()</script>
+<!-- /pk-f3d-first-paint -->
 <script type="application/ld+json" data-pk="seo">
 {
  "@context": "https://schema.org",
@@ -168,7 +171,7 @@
 <!-- pk-footer:end -->
 <script src="/nav.js"></script>
 <script src="/pk.js"></script>
-<script src="/funnel3d.js" defer></script>
+<script src="/funnel3d.js" defer onerror="document.documentElement.classList.remove('js3d')"></script>
 <script src="/theme.js"></script>
 </body>
 </html>

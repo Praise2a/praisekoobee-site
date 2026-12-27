@@ -3,14 +3,16 @@
    and lights the part of the funnel where the chosen framework acts. Stays on a dark panel in both themes.
    If canvas is not available the SVG funnel in the page stays visible. Respects prefers-reduced-motion. */
 (function () {
+  window.__pkF3d = 1;   // the head script keeps the first-paint hold only while this has not run
   var maps = document.querySelectorAll('.pk-map');
-  Array.prototype.forEach.call(maps, function (map) { try { init(map); } catch (e) { /* SVG fallback stays */ } });
+  function fallBack() { document.documentElement.classList.remove('js3d'); }
+  Array.prototype.forEach.call(maps, function (map) { try { if (!init(map)) fallBack(); } catch (e) { fallBack(); /* SVG fallback stays */ } });
 
   function init(map) {
     var cv = map.querySelector('canvas.pk-f3d');
-    if (!cv || !cv.getContext) return;
+    if (!cv || !cv.getContext) return false;
     var ctx = cv.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return false;
     var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var NECK = 0.075, RIN = 0.64, ROUT = 0.40, NH = 0.06;
     function r(x) { var t; if (x < -NH) { t = (-x - NH) / (1 - NH); return NECK + (RIN - NECK) * Math.pow(t, 1.55); } if (x > NH) { t = (x - NH) / (1 - NH); return NECK + (ROUT - NECK) * Math.pow(t, 1.55); } return NECK; }
@@ -136,5 +138,6 @@
       if (h) { e.preventDefault(); spin = false; kick(); }
     });
     function end() { drag = null; } cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    return true;
   }
 })();
