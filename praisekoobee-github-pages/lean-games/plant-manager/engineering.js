@@ -5,6 +5,7 @@ import {labs,describe,canApply} from './exchange.js'
 import {machines,queue} from './engine.js'
 import {names} from './career.js'
 import {stamp} from './campaign.js'
+import {componentFor} from './components.js'
 export const labNames=['Measurement systems','Statistical process control','Designed experiments','Equipment effectiveness','Reliability','Root cause analysis','Supply chain','Monte Carlo','Statistical inference']
 const actions=['Apply Gage R&R decision','Enable extra inspection checks','Approve weld process trial · $18,000','Record OEE review','Schedule highest-wear asset','Assign corrective-action investigation','Request express coils · $3,200','Select conservative line pace','Enable quality checks']
 export const campaignStudyKey=(id,mill,shift,lab)=>'erw.study.'+id+'.'+mill+'.'+shift+'.'+lab
@@ -14,12 +15,13 @@ const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 export function labEvidence(g,r){
  const rows=(g.history||[]).filter(x=>Number.isFinite(x.hours)),running=rows.filter(x=>x.gross>0),h=sum(rows,'hours'),run=sum(rows,'run'),gross=sum(rows,'gross'),reject=sum(rows,'scrap'),actualFailures=sum(rows,'failures'),repair=sum(rows,'repair'),wear=g.mill.wear||[],critical=wear.indexOf(Math.max(...wear)),withChecks=running.filter(x=>x.quality===true),withoutChecks=running.filter(x=>x.quality===false)
  const latest=running.at(-1),issues=rows.filter(x=>x.failures||x.eventHours||x.scrap>5).slice(-5).reverse()
+ const lastPartRepair=rows.slice().reverse().flatMap(x=>x.workOrders||[]).find(w=>w.component&&w.id?.startsWith('CM-')),criticalPart=componentFor(r?.criticalComponent)
  return [
   'Measurement-system hold: '+(g.mill.inspectionHold?'active':'not active')+'. Independent manual dispatch hold: '+(g.manualQualityHold?'active':'not active')+'. Complete a Gage R&R exercise; shift totals do not contain repeated gauge measurements.',
   running.length?running.length+' completed producing shifts · weighted reject rate '+pct(reject,gross)+' · last producing shift '+pct(latest.scrap,latest.gross)+'. Shift totals are actual simulated records, not measured subgroups.':'No producing shifts yet. Complete a shift to obtain a reject-rate record.',
   'Weld process trial: '+(g.mill.installed.includes(1)?'installed (persistent modeled reduction in rejects)':'not installed')+'. '+(r?'Current forecast rejects '+pct(r.scrap,r.gross)+'. ':'')+'Use the linked DOE study to validate a training recommendation; approval charges the simulation capital budget.',
   rows.length?rows.length+' closed shifts · OEE/OOE '+pct(sum(rows,'earned'),h)+' · run utilization '+pct(run,h)+' · TEEP '+pct(sum(rows,'earned'),Math.max(12*(g.index||0),h))+'. Shared campaign elapsed time includes gaps; no missing shifts invented.':'Close a shift to measure effectiveness.',
-  n(run)+' run h · '+actualFailures+' actual modeled failures · MTBF '+(actualFailures?n(run/actualFailures)+' h':'not estimable')+' · MTTR '+(actualFailures?n(repair/actualFailures)+' h':'not estimable')+' · highest wear '+(machines[critical]||'—')+' '+n(wear[critical])+'%.',
+  n(run)+' run h · '+actualFailures+' actual modeled failures · MTBF '+(actualFailures?n(run/actualFailures)+' h':'not estimable')+' · MTTR '+(actualFailures?n(repair/actualFailures)+' h':'not estimable')+' · highest wear '+(machines[critical]||'—')+' '+n(wear[critical])+'%.'+(criticalPart?' Current forecast exposure: '+criticalPart.name+'.':'')+(lastPartRepair?' Last recorded component failure: '+componentFor(lastPartRepair.component)?.name+'.':''),
   'Total scrap '+n(reject)+' t · '+issues.length+' recent loss records. '+(issues[0]?('Latest: '+(issues[0].condition||'Normal')+', '+n(issues[0].repair)+' h repair, '+n(issues[0].scrap)+' t scrap. '):'')+'Correlations and event records do not establish root cause.',
   'Actual coil balance '+n(g.mill.stock)+' t · '+queue(g.mill).length+' released orders. '+(r?'Next shift forecast: '+n((r.received||0)+(r.expedited||0))+' t inbound, '+n(r.stock)+' t closing stock, '+n(r.shipped)+' t dispatch.':''),
   r?'Current modeled breakdown probability '+pct(r.risk,1)+' · forecast '+n(r.good)+' prime t, net cash '+n(r.net)+' USD. A single forecast is not a distribution; use the lab to explore scenario risk.':'No active forecast.',
@@ -44,7 +46,7 @@ export function applyUnifiedStudy(c,mill,i,d){
  g.labReviews??=[];g.labReviews.push({index:c.index,date:stamp(g),shift:c.index%2?'Night':'Day',lab:i,value:d.value,decision:actions[i],stamp:d.stamp,scope:mill});return true
 }
 export function labRecordsCSV(g,lab){
- const history=g.history||[],common=['date','shift','index'],fields=lab===4?['run','failures','station','repair','pm','risk','critical','endWear','workOrders']:lab===6?['opening','received','expedited','gross','stock','openYard','yard','shipped','waiting','blocked']:lab===3?['hours','run','earned','setup','repair','pm','safety','eventHours','idle','gross','good','scrap']:lab===5?['condition','response','events','workOrders','repair','scrap','eventHours']:['hours','gross','good','scrap','defect','quality','pace','endWear','condition','risk','net','labDecisions']
+ const history=g.history||[],common=['date','shift','index'],fields=lab===4?['run','failures','station','repair','pm','risk','critical','criticalComponent','endWear','componentCondition','workOrders']:lab===6?['opening','received','expedited','gross','stock','openYard','yard','shipped','waiting','blocked']:lab===3?['hours','run','earned','setup','repair','pm','safety','eventHours','idle','gross','good','scrap']:lab===5?['condition','response','events','workOrders','repair','scrap','eventHours']:['hours','gross','good','scrap','defect','quality','pace','endWear','condition','risk','net','labDecisions']
  const keys=[...common,...fields],cell=v=>'"'+String(v==null?'':typeof v==='object'?JSON.stringify(v):v).replaceAll('"','""')+'"'
  return [keys,...history.map(x=>keys.map(k=>x[k]))].map(x=>x.map(cell).join(',')).join('\r\n')
 }
