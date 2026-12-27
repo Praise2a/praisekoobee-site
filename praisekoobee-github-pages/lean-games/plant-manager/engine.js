@@ -109,7 +109,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  row.inspectionHold=!!t.inspectionHold||workforce?.qualityAvailable===false
  if(t.inspectionHold)row.events.push('Inspection hold · dispatch blocked')
  if(workforce?.qualityAvailable===false)row.events.push('Quality staffing gap · inspections and dispatch restricted')
- row.slots=row.inspectionHold||workforce?.dispatchHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
+ row.slots=row.inspectionHold||workforce?.dispatchHold||plan.qaGlobalHold?0:Math.max(0,Math.min(workforce?.maxSlots??Infinity,(plan.slots??1)-(event===2?1:0)+(incident===5&&respond?1:0)))
  row.freight=(row.received?550:0)+(row.expedited?3200:0)+(plan.second?1800:0)+Math.max(0,(plan.slots??1)-1)*900
  if(incident)row.events.push(row.condition+" · "+row.response)
  if(event!==12&&plan.project>=0&&!t.installed.includes(plan.project)){
@@ -182,7 +182,9 @@ export function next(s,plan,forecast=false,modelFailure=false){
  if(row.blocked)row.events.push(row.blocked)
  row.shipped=0
  const ready=t.orders.filter(o=>!o.ship&&!o.left).sort((a,b)=>a.due-b.due)
- for(const order of ready.slice(0,row.slots)){
+ const qaBlocked=new Set(plan.qaBlockedOrders||[])
+ if(qaBlocked.size||plan.qaGlobalHold){row.qaBlockedOrders=[...qaBlocked];row.qaGlobalHold=!!plan.qaGlobalHold;row.events.push(plan.qaGlobalHold?'Quality genealogy exception · all dispatch held':'Lot quality quarantine · ' +qaBlocked.size+' order(s) held')}
+ for(const order of ready.filter(o=>!qaBlocked.has(o.id)).slice(0,row.slots)){
   order.ship=d;row.sales+=order.qty*(order.price??pipe[order.sku].price)
   row.shipped+=order.qty
   row.events.push('#'+order.id+' dispatched')
@@ -194,7 +196,7 @@ export function next(s,plan,forecast=false,modelFailure=false){
  Object.assign(row,meters(u,row.hours,row.run))
  if(u.constraint!=='None')row.events.push(u.constraint+' speed limit · '+Math.round(pace*100)+'%')
  row.labor=9000+plan.extra*850+(workforce?.premium||0)
- row.checks=checks?850:0
+ row.checks=(checks?850:0)+(plan.qaVerificationCost||0)
  row.steel=row.gross*680
  row.scrapCost=(row.gross-row.good)*680
  row.idle=Math.max(0,available)

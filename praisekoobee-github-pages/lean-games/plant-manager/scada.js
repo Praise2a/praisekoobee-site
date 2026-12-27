@@ -47,6 +47,7 @@ export function scadaFrame(g,r,v){
  if(r.workforceHold)add('line','workforce-hold','critical','Workforce coverage hold · no new rolling')
  if(r.workforceDispatchHold)add('dispatch','workforce-dispatch','warning','Dispatch restricted · required roster coverage unavailable')
  if(r.inspectionHold)add('inspection','dispatch-hold','critical','Dispatch held · inspection restriction')
+ if(r.qaBlockedOrders?.length||r.qaGlobalHold)add('inspection','lot-quarantine','critical',r.qaGlobalHold?'Quality genealogy exception · dispatch held':r.qaBlockedOrders.length+' customer order(s) quarantined · verify batch records')
  if(r.utilities?.constraint&&r.utilities.constraint!=='None')add('utility','capacity','warning',r.utilities.constraint+' · operating speed constraint')
  if(r.incident&&!g.choice)add('plant','event','watch',r.condition+' · response not selected')
  const acknowledgments=new Set((g.scadaAcks||[]).map(a=>a.id));for(const alarm of alarms)alarm.ack=acknowledgments.has(alarm.id)
