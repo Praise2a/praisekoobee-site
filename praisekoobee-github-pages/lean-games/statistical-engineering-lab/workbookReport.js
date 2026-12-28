@@ -2,7 +2,7 @@ import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
 const text=v=>esc(String(v??''))
 export function decorate(){
- for(const svg of $('plot').querySelectorAll('svg')){
+ for(const svg of $('plot').querySelectorAll(':scope > svg')){
   const [sub,foot]=['chartSub','chartFoot'].map(k=>$(k).value.trim())
   const box=svg.viewBox.baseVal
   if(!box.width||(!sub&&!foot))continue
