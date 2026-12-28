@@ -9,6 +9,7 @@ VER = hashlib.md5(open(os.path.join(ROOT, 'labtheme.css'), 'rb').read()).hexdige
 UNDO = '--undo' in sys.argv
 MARK = '<!-- pk-lab-theme -->'
 BLOCK = MARK + '<link rel="stylesheet" href="/labtheme.css?v='+VER+'"><script>document.documentElement.setAttribute("data-theme","light")</script>'
+CTA = '<p class="ft-cta"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a><a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a></p>'
 # Engineering Lab (someone else's work): never touched
 SKIP_DIRS = ('learning-hub/engineering-lab', 'lean-games/statistical-engineering-lab', 'lean-games/plant-manager')
 def skip(rel):
@@ -35,6 +36,8 @@ for r, ds, fs in os.walk(ROOT):
                 s = s.replace('<!-- pk-theme-js-removed -->', '<script src="/theme.js"></script>')
         else:
             s = wrap_head(s)
+            if 'class="ft-cta"' not in s and 'class="ft-brand"' in s:   # footer: Get in Touch button, email and LinkedIn (links already on the site)
+                s = re.sub(r'(<div class="ft-brand">.*?</p>)', lambda m: m.group(1) + CTA, s, count=1, flags=re.S)
             if MARK not in s:
                 s = s.replace('</head>', BLOCK + '</head>', 1)
             s = re.sub(r'href="/labtheme\.css(\?v=\w+)?"', 'href="/labtheme.css?v=' + VER + '"', s)
