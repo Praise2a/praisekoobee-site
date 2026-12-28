@@ -100,18 +100,21 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 </div>
 <aside>
 <div class="box"><label>Walkthrough<select id="level"><option>Beginner</option><option>Green Belt</option><option>Black Belt</option><option>Master Black Belt</option></select></label><div id="walk"></div><details id="lesson"><summary>Guided exercise</summary><div id="exercise"></div></details>
-<div class="row"><small class="tag">Shift control</small><span id="count"></span></div><progress max="30" value="0"></progress>
+<div class="row"><small class="tag">Shift control</small><span id="count"></span></div><progress max="72" value="0"></progress>
+<label>Shift length<select id="duration"><option value="30">5 hours · 30 samples</option><option value="48">8 hours · 48 samples</option><option value="72" selected>12 hours · 72 samples</option><option value="144">24 hours · 144 samples</option></select></label>
+<label>Automatic pauses<select id="pauses"><option value="off">Continuous · log alerts only</option><option value="spec">First out-of-spec tube per incident</option><option value="all">Every signal or spec miss</option></select></label>
+<p>All alerts stay in the shift history under Costs. Use Hold &amp; inspect anytime during sampling.</p>
 <div id="status" aria-live="polite"></div>
 <div id="investigate" hidden><h3>Inspection evidence</h3><p id="evidence"></p><label>Probable cause<select id="cause"><option value="">Choose a cause</option><option>Worn insert</option><option>Setup stop displaced</option><option>Loose rolls</option><option>Common variation</option><option>Previous adjustment</option></select></label><button id="diagnose">Check diagnosis</button></div>
 <div id="actions"><div><button id="run" class="primary">▶ Run shift</button><button id="step">Next sample</button></div>
 <button id="hold">Hold &amp; inspect</button><button id="fix">Correct cause</button><button id="adjust">Adjust to target</button><button id="release">Resume unchanged</button></div>
 <div id="log"></div></div>
 <div class="box"><h3>Supervisor’s brief</h3><p>Keep wall thickness near 5.00 mm. Investigate a control signal before changing the mill. A stable process can still miss customer specifications.</p>
-<details><summary>Scoring and sampling</summary><p>One sample every 10 simulated minutes. The automatic run pauses at the first new signal. Inspecting costs $80, a repair $250 and an adjustment $40. Each sampled tube outside specifications costs $45 for rework or $120 for scrap. Downtime costs $15 per minute. See Costs for assumptions. Restarting or changing the scenario or plan clears the shift.</p></details>
+<details><summary>Scoring and sampling</summary><p>One sample every 10 simulated minutes. Choose when signals pause the shift under Shift control. Inspecting costs $80, a repair $250 and an adjustment $40. Each sampled tube outside specifications costs $45 for rework or $120 for scrap. Downtime costs $15 per minute. See Costs for assumptions. Restarting or changing the scenario or plan clears the shift.</p></details>
 </div></aside></div>
 <footer>Training simulation · All measurements are synthetic. &nbsp; <a href="https://praisekoobee.com/lean-games/doe-lab/">Open DOE Lab ↗</a></footer>
 </main>
-<script src="rules.js"></script><script src="analysis.js?v=continuous62"></script><script type="module" src="studio.js?v=quality1"></script><script src="spc.js?v=continuous62"></script><script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=quality1"></script><!-- pk-footer:start -->
+<script src="rules.js"></script><script src="analysis.js?v=continuous62"></script><script type="module" src="studio.js?v=quality1"></script><script src="spc.js?v=long63"></script><script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=quality1"></script><!-- pk-footer:start -->
 <footer>
   <div class="wrap">
     <div class="ft-band"><div class="ft-band-t"><p class="ft-band-h">Discuss Your Operational Challenge</p><p class="ft-band-p">I work against a defined problem with a measurable exit.</p></div><div class="ft-band-a"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a></div></div><div class="ft">

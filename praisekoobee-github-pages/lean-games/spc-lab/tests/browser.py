@@ -7,6 +7,7 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(url,wait_until='domcontentloaded')
  page.locator('#step').wait_for(timeout=60000)
+ page.select_option('#duration','30')
  # deterministic scenario with an assignable cause; act after S7.
  for j in range(10):page.locator('#step').click()
  page.locator('#hold').click();page.locator('#cause').select_option(index=1);page.locator('#diagnose').click()
