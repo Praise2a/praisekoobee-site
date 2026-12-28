@@ -1,7 +1,7 @@
 /* Takt Time Challenge: the shipping dock, drawn from the plan in hk-ship.js. Door racks, the forklift, trailers, dock door and the
    set-aside rack. Everything is a function of the shift clock: nothing here decides anything. */
-import * as SH from "./hk-ship.js?v=hk13";
-import { BELT_Z, SLOTSP, RACK_N, RACK_L, RACK_W, RACK_H, DECK, XL, XR, XM, CAGE, DOCK, PARK, XF, zcOf } from "./hk-const.js?v=hk13";
+import * as SH from "./hk-ship.js?v=hk15";
+import { BELT_Z, SLOTSP, RACK_N, RACK_L, RACK_W, RACK_H, DECK, XL, XR, XM, CAGE, DOCK, PARK, XF, zcOf } from "./hk-const.js?v=hk15";
 
 export function buildDock(THREE, scene, mergeGeometries, makePerson, reduced) {
   const col = (c) => new THREE.Color(c);
@@ -20,7 +20,7 @@ export function buildDock(THREE, scene, mergeGeometries, makePerson, reduced) {
   {
     const g = new THREE.Group(); scene.add(g);
     const zl = Z - OPEN / 2, zr = Z + OPEN / 2, zmin = -15, zmax = 9.4;
-    const parts = [B(0.6, 4.9, zl - zmin, W + 0.1, 2.45, (zl + zmin) / 2, 0x6d7780), B(0.6, 4.9, zmax - zr, W + 0.1, 2.45, (zr + zmax) / 2, 0x6d7780), B(0.6, 4.9 - OPENH, OPEN, W + 0.1, OPENH + (4.9 - OPENH) / 2, Z, 0x6d7780),
+    const parts = [B(0.6, 4.3, zl - zmin, W + 0.1, 2.15, (zl + zmin) / 2, 0x4a5560), B(0.6, 4.3, zmax - zr, W + 0.1, 2.15, (zr + zmax) / 2, 0x4a5560), B(0.6, 4.3 - OPENH, OPEN, W + 0.1, OPENH + (4.3 - OPENH) / 2, Z, 0x4a5560),
       B(0.2, OPENH, 0.35, W - 0.28, OPENH / 2, zl - 0.18, 0xf1c232), B(0.2, OPENH, 0.35, W - 0.28, OPENH / 2, zr + 0.18, 0xf1c232), B(0.2, 0.35, OPEN + 0.7, W - 0.28, OPENH + 0.18, Z, 0xf1c232),
       B(0.5, 0.7, 0.5, W + 0.55, 0.9, Z - OPEN / 2 + 0.4, 0x15191d), B(0.5, 0.7, 0.5, W + 0.55, 0.9, Z + OPEN / 2 - 0.4, 0x15191d),            // bumpers
       B(0.5, OPENH + 0.2, 0.3, W + 0.5, OPENH / 2 + 0.1, zl - 0.0, 0x1c2024), B(0.5, OPENH + 0.2, 0.3, W + 0.5, OPENH / 2 + 0.1, zr + 0.0, 0x1c2024), B(0.5, 0.3, OPEN + 0.6, W + 0.5, OPENH + 0.1, Z, 0x1c2024), // dock seal

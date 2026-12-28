@@ -6,14 +6,14 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk13";
-import { buildDock } from "./hk-dock.js?v=hk13";
-import * as SHP from "./hk-ship.js?v=hk13";
-import { X, SP, XF, RAIL_Y, BELT_Z, XM, XL, CAGE, DOCK, RACK_N, SLOTSP } from "./hk-const.js?v=hk13";
+import { buildSite } from "./hk-site.js?v=hk15";
+import { buildDock } from "./hk-dock.js?v=hk15";
+import * as SHP from "./hk-ship.js?v=hk15";
+import { X, SP, XF, RAIL_Y, BELT_Z, XM, XL, CAGE, DOCK, RACK_N, SLOTSP } from "./hk-const.js?v=hk15";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
-export { X, XF } from "./hk-const.js?v=hk13";
+export { X, XF } from "./hk-const.js?v=hk15";
 
-const STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15;
+const STK_DX = -3.7, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15;
 
 const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
 const col = (h) => new THREE.Color(h);
@@ -63,7 +63,7 @@ export function createView(canvas, stage) {
   const andon = [], tools = [];
   X.forEach((x, i) => {
     stat.box(0.12, 0.03, 5.6, x - SP / 2, 0.045, 0.6, YEL, "matte");                                                 // edge of this operator's zone
-    stat.box(1.9, 0.03, 0.08, x - 0.2, 0.045, 1.75, YEL, "matte"); stat.box(1.9, 0.03, 0.08, x - 0.2, 0.045, 0.05, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x - 1.15, 0.045, 0.9, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x + 0.75, 0.045, 0.9, YEL, "matte");   // where the operator stands
+    stat.box(1.9, 0.03, 0.08, x - 2.0, 0.045, 1.75, YEL, "matte"); stat.box(1.9, 0.03, 0.08, x - 2.0, 0.045, 0.05, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x - 2.95, 0.045, 0.9, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x - 1.05, 0.045, 0.9, YEL, "matte");   // where the operator stands
     const rx = x - 0.7, rz = -3.3;                                                                                  // parts rack
     [-1.95, 1.95].forEach((dx) => { stat.box(0.12, 3.3, 0.12, rx + dx, 1.65, rz - 0.45, STEEL); stat.box(0.12, 3.3, 0.12, rx + dx, 1.65, rz + 0.45, STEEL); });
     [0.35, 1.4, 2.45].forEach((y) => stat.box(3.9, 0.08, 1.0, rx, y, rz, ORG)); stat.box(3.9, 0.07, 0.07, rx, 3.3, rz - 0.45, STEEL); stat.box(3.9, 0.07, 0.07, rx, 3.3, rz + 0.45, STEEL);
@@ -71,7 +71,7 @@ export function createView(canvas, stage) {
     stat.box(0.16, 5.4, 0.16, x + 2.2, 2.7, -1.8, STEEL, "metal"); stat.box(2.0, 0.14, 0.14, x + 1.25, 5.3, -1.8, STEEL, "metal");   // torque tool balancer
     stat.box(0.4, 2.7, 0.4, x - 2.1, 1.35, -1.8, STEEL, "metal"); stat.rod([x - 2.1, 2.6, -1.8], [x - 1.4, 3.4, -1.7], 0.09, 0x9aa6b0); stat.rod([x - 1.4, 3.4, -1.7], [x - 0.75, 2.7, -1.35], 0.08, 0x9aa6b0); stat.cyl(0.3, 0.3, 0.12, x - 0.7, 2.62, -1.3, 0x1d2329, "matte", Math.PI / 2, 0, 14);   // lift assist with suction pad
     stat.box(0.14, 4.5, 0.14, x - 3.0, 2.25, -2.4, STEEL, "metal"); stat.box(0.55, 1.5, 0.55, x - 3.0, 5.1, -2.4, 0x15191d, "matte");   // andon tower
-    planeAt(signTex("STATION " + (i + 1), 300, 80, "#10222c", "#ffffff"), 2.5, 0.66, rx, 3.9, rz - 0.38);
+    { const fm = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: signTex(String(i + 1), 128, 128, "#10222c", "#ffffff"), transparent: true, opacity: 0.92 })); fm.rotation.x = -Math.PI / 2; fm.position.set(x - 2.0, 0.07, 2.65); scene.add(fm); }
     const lamp = (c, y) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.05, roughness: 0.3 })); m.position.set(x - 3.0, y, -2.08); scene.add(m); return m; };
     andon.push([lamp(0x20c060, 4.65), lamp(0xf5c518, 5.1), lamp(0xe5342c, 5.55)]);
     const tg = new THREE.Group(); tg.position.set(x + 0.4, 5.3, -1.8); scene.add(tg); const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), new THREE.MeshStandardMaterial({ color: 0x1d2329 })); cab.position.y = -0.8; tg.add(cab);
@@ -80,7 +80,7 @@ export function createView(canvas, stage) {
   { // finish line: chequered band, gantry and sign
     const chk = canvasTex(64, 416, (g) => { for (let r = 0; r < 13; r++) for (let c = 0; c < 2; c++) { g.fillStyle = (r + c) % 2 ? "#f4f6f7" : "#14181b"; g.fillRect(c * 32, r * 32, 32, 32); } });
     const band = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 6.6), new THREE.MeshStandardMaterial({ map: chk, roughness: 0.7 })); band.rotation.x = -Math.PI / 2; band.position.set(XF, 0.055, -0.4); band.receiveShadow = true; scene.add(band);
-    [3.5, -4.5].forEach((z) => { stat.box(0.5, 8.7, 0.5, XF, 4.35, z, YEL); for (let k = 0; k < 6; k++) stat.box(0.52, 0.45, 0.52, XF, 0.6 + k * 1.45, z, 0x1d2329); });
+    [3.5, -4.5].forEach((z) => { const pw = z > 0 ? 0.2 : 0.5; stat.box(pw, 8.7, pw, XF, 4.35, z, YEL); if (z < 0) for (let k = 0; k < 6; k++) stat.box(0.52, 0.45, 0.52, XF, 0.6 + k * 1.45, z, 0x1d2329); });
     stat.box(0.5, 0.5, 8.5, XF, 8.65, -0.5, YEL);
   }
   { // set-aside rack spur: floor mark and sign
@@ -114,8 +114,8 @@ export function createView(canvas, stage) {
     g.userData.arms = arms; return g;
   }
   const AN = { t: 0 };
-  const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 0.2, 0, 0.9); g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
-  const workerShadow = X.map((x) => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x - 0.2, 0.05, 0.9); scene.add(m); return m; });
+  const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 2.0, 0, 0.9); g.rotation.y = -0.65; g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
+  const workerShadow = X.map((x) => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x - 2.0, 0.05, 0.9); scene.add(m); return m; });
 
   /* ---- parts bins: one coloured bin per work step; they move with the step when it is passed to another operator ---- */
   const TASK_COLS = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
@@ -126,10 +126,10 @@ export function createView(canvas, stage) {
 
   const dock = buildDock(THREE, scene, mergeGeometries, person, reduced);
   /* ---- the doors ---- */
-  const DMAX = 12, BLUE = 0x2f6fae;
+  const DMAX = 12, BLUE = 0x1c7be8;
   function makeDoor() {
     const g = new THREE.Group(), body = new Mb();
-    body.box(2.5, 1.5, 0.1, 0, 0.75, 0, BLUE, "paint"); body.box(2.28, 1.26, 0.05, 0, 0.78, 0.075, 0x626c75, "matte");
+    body.box(2.5, 1.5, 0.1, 0, 0.75, 0, BLUE, "paint"); body.box(2.28, 1.26, 0.05, 0, 0.78, 0.075, 0xc7d1d9, "matte");
     body.box(0.1, 1.5, 0.18, -1.2, 0.75, 0.04, BLUE, "paint"); body.box(0.1, 1.5, 0.18, 1.2, 0.75, 0.04, BLUE, "paint"); body.box(2.5, 0.1, 0.18, 0, 0.05, 0.04, BLUE, "paint"); body.box(2.5, 0.12, 0.18, 0, 1.56, 0.04, 0x1d2329, "paint");
     body.box(0.12, 0.96, 0.12, -1.19, 2.02, 0, BLUE, "paint"); body.box(0.12, 0.96, 0.12, 1.19, 2.02, 0, BLUE, "paint"); body.box(2.5, 0.12, 0.12, 0, 2.44, 0, BLUE, "paint");
     body.box(0.14, 0.55, 0.14, -0.7, 2.76, 0, 0x8d98a3, "metal"); body.box(0.14, 0.55, 0.14, 0.7, 2.76, 0, 0x8d98a3, "metal"); body.box(1.6, 0.14, 0.18, 0, 3.02, 0, 0x8d98a3, "metal"); body.box(0.12, 2.0, 0.12, 0, 4.0, 0, 0x8d98a3, "metal"); body.box(0.8, 0.4, 0.7, 0, 5.1, 0, 0x2a3946, "metal");
@@ -137,12 +137,12 @@ export function createView(canvas, stage) {
     const mk = (fn) => { const pm = new Mb(), grp = new THREE.Group(); fn(pm, grp); pm.build(grp, false); g.add(grp); parts.push(grp); return grp; };
     const glassMat = (c, o, r, m) => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: o, roughness: r, metalness: m, depthWrite: false });
     mk((m) => { m.box(1.9, 0.07, 0.07, 0, 0.3, 0.14, 0x20262b, "matte"); m.box(0.07, 0.95, 0.07, 0.95, 0.78, 0.14, 0x20262b, "matte"); m.box(0.07, 0.6, 0.07, -0.95, 0.6, 0.14, 0x20262b, "matte"); m.box(0.22, 0.14, 0.1, -0.95, 0.3, 0.16, 0xe8741f, "paint"); m.box(0.22, 0.14, 0.1, 0.95, 1.25, 0.16, 0xe8741f, "paint"); });
-    mk((m) => { m.box(0.3, 0.5, 0.2, 1.0, 0.85, 0.16, 0xaeb6bd, "metal"); m.box(0.12, 0.22, 0.1, 0.84, 0.85, 0.28, 0x15191d, "matte"); });
-    mk((m, grp) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.02), glassMat(0xdfe3e6, 0.6, 0.6, 0)); s.position.set(0, 0.85, 0.13); grp.add(s); });
+    mk((m) => { m.box(0.3, 0.5, 0.2, 1.0, 0.85, 0.16, 0x59626a, "metal"); m.box(0.12, 0.22, 0.1, 0.84, 0.85, 0.28, 0x15191d, "matte"); });
+    mk((m, grp) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.02), glassMat(0x2f4452, 0.82, 0.6, 0)); s.position.set(0, 0.85, 0.13); grp.add(s); });
     mk((m) => { m.box(0.08, 1.5, 0.08, -0.55, 1.15, 0.17, 0x39424a, "metal"); m.box(0.08, 1.5, 0.08, 0.55, 1.15, 0.17, 0x39424a, "metal"); m.box(0.5, 0.35, 0.2, 0, 0.5, 0.18, 0x2a3036, "metal"); m.box(1.2, 0.06, 0.06, 0, 1.0, 0.16, 0x7a8a99, "metal"); });
     mk((m, grp) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.84, 0.03), glassMat(0x8fd3ef, 0.38, 0.05, 0.3)); s.position.set(0, 2.0, 0.0); grp.add(s); });
     mk((m) => { m.cyl(0.32, 0.32, 0.12, -0.65, 0.78, 0.2, 0x15191d, "matte", Math.PI / 2, 0, 18); m.cyl(0.14, 0.2, 0.06, -0.65, 0.78, 0.27, 0xaeb6bd, "metal", Math.PI / 2, 0, 14); });
-    mk((m) => { m.box(2.2, 1.2, 0.1, 0, 0.78, 0.2, 0xcabfae, "matte"); m.box(1.5, 0.16, 0.25, 0, 0.92, 0.3, 0xbdb09d, "matte"); m.box(0.8, 0.2, 0.08, -0.5, 0.5, 0.27, 0x8f8576, "matte"); });
+    mk((m) => { m.box(2.2, 1.2, 0.1, 0, 0.78, 0.2, 0x30353a, "matte"); m.box(1.5, 0.16, 0.25, 0, 0.92, 0.3, 0xcabfae, "matte"); m.box(0.8, 0.2, 0.08, -0.5, 0.5, 0.27, 0x4a5157, "matte"); });
     mk((m) => { m.box(0.85, 0.1, 0.13, 0.55, 1.22, 0.36, 0xc8d0d6, "metal"); m.box(0.12, 0.1, 0.1, 0.2, 1.17, 0.32, 0xc8d0d6, "metal"); });
     mk((m) => { m.box(0.55, 0.38, 0.04, -0.85, 1.3, 0.38, 0x2fb870, "glow"); m.box(0.1, 0.1, 0.05, -0.85, 1.3, 0.41, 0xffffff, "glow"); });
     const c = document.createElement("canvas"); c.width = 320; c.height = 200; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -175,7 +175,7 @@ export function createView(canvas, stage) {
   const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
   let tween = null; const ease = (t) => t * t * (3 - 2 * t);
   function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
-  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(44, Math.min(160, Math.max(52 / (2 * 0.1317 * aspect), 14.8 / (2 * 0.1317)))); HOME.p.set(10.6, 2.2 + d * 0.33, d); HOME.t.set(10.6, 3.4, 0.8); }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(44, Math.min(160, Math.max(52 / (2 * 0.1317 * aspect), 13.4 / (2 * 0.1317)))); HOME.p.set(10.6, 2.2 + d * 0.33, d); HOME.t.set(10.6, 3.4, 0.8); }
   fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
 
   /* ---- state the page gives us ---- */
@@ -234,7 +234,7 @@ export function createView(canvas, stage) {
     // ---- shipping ----
     dock.update(sim, t, dt, AN.t);
     workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a2 = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a2 + 0.12 + Math.sin(ph) * 0.3 * a2) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a2 + 0.1 + Math.sin(ph + 2) * 0.26 * a2) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a2; W.arms[0].fo.rotation.x = 0.45 * a2;
-      if (mvOn) { const idle = 1 - a2; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a2 + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a2 * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; const follow = busy[i] ? Math.max(-1.1, Math.min(1.1, dx[i] - X[i])) * 0.55 : 0; W.g.position.x += (X[i] - 0.2 + follow + Math.sin(ph * 0.7) * 0.07 * a2 - W.g.position.x) * Math.min(1, dt * 5); } else W.g.rotation.y = 0.28;
+      if (mvOn) { const idle = 1 - a2; W.g.rotation.y = -0.65 + Math.sin(ph * 0.5) * 0.1 * a2 + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a2 * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; const follow = busy[i] ? Math.max(-1.1, Math.min(1.1, dx[i] - X[i])) * 0.55 : 0; W.g.position.x += (X[i] - 2.0 + follow + Math.sin(ph * 0.7) * 0.07 * a2 - W.g.position.x) * Math.min(1, dt * 5); } else W.g.rotation.y = -0.65;
       workerShadow[i].position.x = W.g.position.x; });
     const dim = (i) => state[i]; void dim;
     rulers.forEach((r, i) => { r.userData.over = stackTop[i] > taktH + 0.001; });
