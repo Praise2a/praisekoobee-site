@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk4";
+import { buildSite } from "./hk-site.js?v=hk7";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -177,7 +177,7 @@ export function createView(canvas, stage) {
 
   /* ---- state the page gives us ---- */
   const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
-  S.ph = [0, 0, 0, 0]; const api = { shipped: () => site.shipped(), fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
+  S.ph = [0, 0, 0, 0]; const api = { shipped: () => site.shipped(), truckInfo: () => site.truckInfo(S.sim), shippingIdle: () => site.shippingIdle(S.sim), fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
   api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
   api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
   api.setClock = (t) => { S.clock = t; };
@@ -239,7 +239,7 @@ export function createView(canvas, stage) {
       }
     }
     hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
-    site.shipTick(sim, t, (XR - XG) / v, AN.t, dt);
+    site.shipTick(sim, t, (XR - XG) / v, AN.t, sim && t >= sim.end ? dt * 3 : dt); site.inboundTick(sim, t, AN.t);
     parts.count = lips.count = PMAX;
     AN.t += dt; animateMachines(dt, busy);
     workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a + 0.12 + Math.sin(ph) * 0.3 * a) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a + 0.1 + Math.sin(ph + 2) * 0.26 * a) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a; W.arms[0].fo.rotation.x = 0.45 * a; if (mvOn) { const idle = 1 - a; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; W.g.position.x = X[i] - 0.2 + Math.sin(ph * 0.7) * 0.07 * a + Math.sin(AN.t * 0.8 + W.ph) * 0.03 * idle; } else W.g.rotation.y = 0.28; });
