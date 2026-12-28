@@ -1,6 +1,6 @@
 const common=['Pipe-Life.csv',['Hours','Failed','Temp_C','Load_kN']]
 export const lifeFiles={
- intervalLife:['Pipe-Intervals.csv',['Start_h','End_h']],overview:common,accelerate:common,coxOne:common,
+ intervalLife:['Pipe-Intervals.csv',['Start_h','End_h']],overview:['Pipe-Winding.csv',['Hours70','Failed70','Hours100','Failed100']],accelerate:common,coxOne:common,
  claims:['Pipe-Warranty.csv',['Installed','Returned','Exposure_months']],
  growth:['Pipe-Repairs.csv',['Cumulative_h']],
  demoLife:['Pipe-TestPlans.csv',['Shape','ScaleGoal_h','Units']]
@@ -51,13 +51,6 @@ export function life(k,y,x,z,param,table,stats){
  }
  check(positive&&x.every(v=>v===0||v===1)&&sum(x)>=2,'Use positive hours and at least two failures. Enter 1 for failure and 0 for right censoring.')
  const D=sum(x),rate=D/sum(y)
- if(k==='overview'){
-  const t=grid(end)
-  stats({'Failures':D,'Right censored':n-D,'Mean':1/rate,'Median':Math.LN2/rate,'B10':-Math.log(.9)/rate},'Exponential Distribution')
-  const data=t.map(v=>[v,rate*Math.exp(-rate*v),Math.exp(-rate*v),rate,rate*v])
-  table('Distribution Overview',['Time','PDF','Survival','Hazard','Cumulative Hazard'],data)
-  return result({...curve(t,data.map(v=>v[2]),'Hours','Probability'),primary:'Survival',other:t.map(v=>-Math.expm1(-rate*v)),otherName:'Failure'},'Inspect the hazard assumption. B10 estimates the time by which 10% fail. A constant failure rate cannot describe progressive wear.')
- }
  if(k==='accelerate'){
   const temps=[...new Set(z)].sort((a,b)=>a-b)
   check(temps.length===2&&temps[0]>-273.15&&param> -273.15,'Use two distinct test temperatures and a use temperature above absolute zero.')

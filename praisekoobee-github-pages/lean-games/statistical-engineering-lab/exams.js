@@ -1,5 +1,6 @@
+import {fieldwork} from './fieldwork.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
-import {mapTopics} from './learning.js?v=desk42'
+import {mapTopics} from './learning.js?v=auto53'
 const titles=['Yellow Belt','Green Belt','Black Belt','Master Black Belt']
 const stages=[[0],[1,2],[3],[4]]
 const shuffle=a=>{
@@ -20,18 +21,60 @@ function practical(level){
   [['Mill bearing life follows a Weibull model with shape 2 and scale '+c+' days. Find survival at '+b+' days (%).',100*Math.exp(-((b/c)**2)),'Multiply exp(−(time / scale)²) by 100.'],
    ['A weld alarm detects '+b+' actual defects and misses '+a+'. It also raises 12 false alarms. Find sensitivity (%).',100*b/(b+a),'Sensitivity is true positives divided by all actual positives, expressed as a percentage.']]
  ]
- return cases[level].map(([prompt,answer,why])=>({prompt,answer,why,area:'Applied calculations'}))
+ const more=[
+  [
+   ['A coil change starts at 23:50 and ends at 00:'+b+' the next day. How many minutes was the line stopped?',10+b,'Add the ten minutes before midnight to the minutes after midnight.'],
+   ['A line produces '+c+' pipes in '+a+' minutes. At a constant rate how many pipes per hour is that?',c*60/a,'Divide by elapsed minutes and multiply by 60.'],
+   ['A quality team records '+a+' cut defects, '+b+' seam defects and '+c+' surface defects. What percentage of all defects are seam defects?',100*b/(a+b+c),'Divide the seam count by all three defect counts.'],
+   ['Two shifts process '+a+' and '+b+' tons with mean wall thicknesses 5.1 and 4.9 mm. Find the tonnage-weighted mean thickness in mm.',(5.1*a+4.9*b)/(a+b),'Weight each mean by its tonnage and divide by total tons.'],
+   ['The range of a diameter sample is required. Readings in mm are '+[c,c+a,c-2,c+b,c+4].join(', ')+'. Find the range in mm.',b+2,'Subtract the minimum reading from the maximum.'],
+   ['A batch has '+c+' pipes and '+a+' recorded defects. Each pipe has four defect opportunities. Find defects per million opportunities.',a*1e6/(4*c),'Divide defects by four times the pipe count and multiply by one million.']
+  ],
+  [
+   ['The average moving range for successive wall readings is '+a/100+' mm. Use d₂ = 1.128. Estimate within-process σ in mm.',a/100/1.128,'Divide the mean moving range by d₂.'],
+   ['A stable normally distributed diameter has tolerance width '+b/10+' mm and within σ = '+a/100+' mm. Find Cp.',(b/10)/(6*a/100),'Cp is tolerance width divided by six within standard deviations.'],
+   ['A weld sample shows '+b+' defects in '+c+' metres. Find defects per 100 metres.',100*b/c,'Divide defect count by inspected length and multiply by 100.'],
+   ['For a 95% two-sided mean interval with known σ = '+a+' MPa, desired half-width 2 MPa and z = 1.96, find the minimum whole sample size.',Math.ceil((1.96*a/2)**2),'Square zσ divided by the margin and round up.'],
+   ['The stable defect proportion is 0.05. Find the upper three-sigma P chart limit in percent for '+c+' inspected tubes.',100*(.05+3*Math.sqrt(.05*.95/c)),'Add three binomial standard errors to the historical proportion, then convert to percent.'],
+   ['The gage variance is '+a+' and total variance is '+c+' in the same squared units. Find percent study variation for the gage.',100*Math.sqrt(a/c),'Study variation uses the ratio of standard deviations. Take the square root of the variance ratio.']
+  ],
+  [
+   ['In a weld trial the treatment sum of squares is '+c+' with 2 DF. Error sum of squares is '+b+' with 12 DF. Calculate the F statistic.',6*c/b,'Divide the treatment mean square by the error mean square.'],
+   ['A fitted tensile model has total sum of squares '+c+' and residual sum of squares '+b+'. Find R² in percent.',100*(1-b/c),'Subtract residual SS divided by total SS from one, then multiply by 100.'],
+   ['A factorial experiment has three factors at two levels, '+a+' complete replicates and three additional center runs in total. Find the run count.',8*a+3,'Each replicate requires eight combinations. Add the three center runs once.'],
+   ['The fitted model in coded units is Y = '+c+' + '+a+'A − 2B + 3AB. Predict Y at A = 1 and B = −1.',c+a-1,'Substitute both signs, including their product in the interaction term.'],
+   ['For a mixture with A = '+a+'% and B = '+b+'%, find the required percentage of C.',100-a-b,'The component percentages sum to 100.'],
+   ['A fitted logistic coefficient for speed is '+a/100+'. What is the odds ratio for a five-unit increase, holding other predictors fixed?',Math.exp(5*a/100),'Exponentiate the coefficient times the five-unit change.']
+  ],
+  [
+   ['A right-censored exponential bearing study records '+a+' independent failures over '+c*100+' total exposure hours. Estimate mean lifetime in hours.',c*100/a,'Divide total exposure including censored exposure by the number of failures.'],
+   ['A forecast has errors '+a+', −'+b+' and 0 tons. Calculate the root mean squared error in tons.',Math.sqrt((a*a+b*b)/3),'Average the three squared errors, then take the square root.'],
+   ['A classifier correctly flags '+b+' defective welds but flags '+a+' conforming welds too. Find positive predictive value in percent.',100*b/(b+a),'Divide true positives by all positive predictions.'],
+   ['The first two eigenvalues of a three-variable correlation matrix are 1.6 and '+(b/40).toFixed(3)+'. What percent of total variance do they explain?',100*(1.6+b/40)/3,'Divide their sum by the trace of the correlation matrix, which is three.'],
+   ['A two-response optimization gives individual desirabilities '+a/20+' and '+b/40+'. Calculate the equal-weight composite desirability.',Math.sqrt(a*b/800),'Take the geometric mean of the two desirabilities.'],
+   ['A reliability demonstration assumes exponential life with target mean '+c+' hours. At 95% confidence and zero failures, find the required total exposure hours.',-c*Math.log(.05),'Multiply the target mean by the negative natural log of the allowed 5% tail probability.']
+  ]
+ ]
+ return shuffle([...cases[level],...more[level]]).slice(0,2).map(([prompt,answer,why])=>({prompt,answer,why,area:'Applied calculations'}))
+
 }
 const correct=(q,v)=>q.options?v===q.answer:String(v??'').trim()!==''&&Number.isFinite(+v)&&Math.abs(+v-q.answer)<.00501
 export function academy(lessons,topics,download){
  const root=document.getElementById('examBody'),key='sel.assessments.v1'
  const state=JSON.parse(localStorage.getItem(key)||'{"history":[]}')
  const save=()=>localStorage.setItem(key,JSON.stringify(state))
- const items=mapTopics(topics,lessons,[])
- const pools=stages.map(group=>items.filter(t=>group.includes(t.stage)).flatMap(t=>t.labs.map(i=>{
+ const items=mapTopics(topics,lessons,fieldwork)
+ const pools=stages.map(group=>items.filter(t=>group.includes(t.stage)).flatMap(t=>{
+  const questions=t.labs.map(i=>{
   const [name,,,,prompt,answer,wrong,why]=lessons[i]
   return {name,prompt,answer,options:[answer,wrong],why,area:t.family}
- })).filter(q=>q.prompt&&q.answer&&q.options[1]&&q.answer!==q.options[1]))
+  })
+  if(t.field>=0){
+   const [,name,,,prompt,answer,wrong,why]=fieldwork[t.field]
+   questions.push({name,prompt,answer,options:[answer,wrong],why,area:t.family})
+  }
+  return questions
+ }).filter(q=>q.prompt&&q.answer&&q.options[1]&&q.answer!==q.options[1]))
  let timer
  const button=(id,txt)=>'<button id="'+id+'" type="button">'+txt+'</button>'
  const id=k=>root.querySelector('#'+k)
@@ -43,7 +86,7 @@ export function academy(lessons,topics,download){
  function dashboard(){
   clearInterval(timer)
   const h=state.history
-  root.innerHTML='<p>Eight randomized knowledge questions and two numerical assignments per attempt. Allow 20 minutes. Pass with at least 80% and both calculations correct. The clock continues if you leave. Records and names stay in this browser. Certificates document independent lab assessments only.</p><div class="bar"><label>Learner name <input maxlength="48" id="learner" autocomplete="off"></label><label>Assessment <select id="belt">'+titles.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label>'+button('takeExam','Start timed assessment')+'</div><p id="examMsg" role="status"></p><div id="reportCard"></div>'
+  root.innerHTML='<p>Eight knowledge questions across subject areas and two numerical assignments drawn from eight industrial cases per level. Allow 20 minutes. Pass with at least 80% and both calculations correct. The clock continues if you leave. Records and names stay in this browser. Certificates document independent lab assessments only.</p><div class="bar"><label>Learner name <input maxlength="48" id="learner" autocomplete="off"></label><label>Assessment <select id="belt">'+titles.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select></label>'+button('takeExam','Start timed assessment')+'</div><p id="examMsg" role="status"></p><div id="reportCard"></div>'
   const card=()=>{
    const name=id('learner').value.trim(),records=h.filter(r=>r.name===name)
    const scores={}
@@ -64,7 +107,9 @@ export function academy(lessons,topics,download){
    if(!name){id('examMsg').textContent='Enter the name for your individual record.';return}
    const unique=[...new Map(shuffle(pools[level]).map(q=>[q.prompt,q])).values()]
    if(unique.length<8){id('examMsg').textContent='Insufficient unique questions.';return}
-   const questions=unique.slice(0,8).map(q=>({...q,options:shuffle(q.options)})).concat(practical(level))
+   const areas=new Set()
+   const spread=unique.filter(q=>{if(areas.has(q.area))return false;areas.add(q.area);return true})
+   const questions=shuffle([...spread,...unique.filter(q=>!spread.includes(q))].slice(0,8)).map(q=>({...q,options:shuffle(q.options)})).concat(practical(level))
    state.active={name,level,until:Date.now()+1200000,questions,answers:{}}
    save();run()
   }

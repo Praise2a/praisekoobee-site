@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  from statsmodels.miscmodels.ordinal_model import OrderedModel
  from scipy.optimize import curve_fit
  rows=list(csv.reader(open('Pipe-Cure.csv')))[1:]
- t=p.evaluate("""async r=>{const w=await import('./workshop.js?v=reg35');return w.lessonsPlus.slice(115,119).map(a=>w.workshop(a,r,['X','Y','Pull','Grade','Defect','Wall'],a.cols,a.param?.[1]).tables)}""",rows)
+ t=p.evaluate("""async r=>{const w=await import('./workshop.js?v=life52');return w.lessonsPlus.slice(115,119).map(a=>w.workshop(a,r,['X','Y','Pull','Grade','Defect','Wall'],a.cols,a.param?.[1]).tables)}""",rows)
  r=np.array(rows)
  x,y,z,h=[r[:,i].astype(float) for i in (0,1,2,5)]
  def compare(a,b):

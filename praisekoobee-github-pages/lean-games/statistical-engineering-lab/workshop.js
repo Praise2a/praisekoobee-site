@@ -1,7 +1,8 @@
+import {overview,overviewPlot} from './overview.js?v=life52'
 import {variableRoles} from './teaching.js?v=learn46'
 import {johnson,johnsonGraph} from './johnson.js?v=j41'
 import {multi,multiRun,multiFile,treePlot} from './multiLab.js?v=multi40'
-import {lifeFiles,life} from './lifeLab.js?v=life39'
+import {lifeFiles,life} from './lifeLab.js?v=life52'
 import {plans,quality,bones} from './qualityLab.js?v=var45'
 import {joint,jointChart} from './multivariateSPC.js?v=joint36'
 import {regress,regression} from './regressionLab.js?v=reg35'
@@ -13,7 +14,7 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=var45'
+import {modules} from './modules.js?v=life52'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
@@ -37,8 +38,12 @@ export function setup(extra,columns,$,sample){
  }else if(multi[key]){
   cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel'][i]).textContent=key==='lda2'&&!i?'Group (Y)':'Variable '+(i+1))
  }else if(lifeFiles[key]){
-  const names=lifeFiles[key][1]
-  cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel'][i]).textContent=names[c].replaceAll('_',' '))
+  const names=key==='overview'?['Time (sample 1)','Event (sample 1)','Time (sample 2)','Event (sample 2)']:lifeFiles[key][1]
+  if(key==='overview'){
+   $('standardCol').parentElement.hidden=false
+   $('lifeOptions').hidden=false
+  }
+  cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel','standardLabel'][i]).textContent=names[c].replaceAll('_',' '))
  }else if(plans[key]){
   $('confidence').hidden=key!=='precisionN'
   $('standardCol').parentElement.hidden=cols.length<4
@@ -83,10 +88,11 @@ function ranks(a){
 const ties=a=>sum(unique(a).map(v=>{const t=a.filter(x=>x===v).length;return t**3-t}))
 const requireValue=(v,msg='Insufficient variation. Check the selected columns.')=>{if(!v)throw Error(msg)}
 const show=v=>typeof v==='number'?fmt(v):esc(v??'')
-export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95){
+export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95,distribution="Lognormal"){
  const {key:k,cols,family}=a,is=(...keys)=>keys.includes(k)
  const n=rows.length,I=seq(n),ids=indices.slice(0,cols.length)
  requireValue(n>=4&&new Set(ids).size===cols.length&&ids.every(i=>headers[i]),'Select distinct input columns and at least four rows.')
+ if(k==="overview")return overview(rows,ids,headers,distribution)
  if(a.param)requireValue(Number.isFinite(param),'Supply a finite parameter.')
  const [yn,xn,zn]=ids.map(i=>headers[i])
  const col=(j,cat)=>rows.map((r,i)=>{
@@ -685,6 +691,7 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95)
 }
 
 export function figure({chart:c},title,color){
+ if(c.lifePanels)return overviewPlot(c,c.customTitle,color)
  if(c.johnson)return johnsonGraph(c.johnson,title);  if(c.tree)return treePlot(c)
  if(c.branches)return bones(c.branches)
  if(c.bwPanels)return controlPlot({panels:c.bwPanels},title,color)

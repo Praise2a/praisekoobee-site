@@ -11,7 +11,7 @@ Models are scoped teaching implementations. See the release notes below for nume
 
 ## 3. Software and worksheets — coverage and limits
 
-Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter and simulated read-only integration. Full native macro and database execution require desktop software.
+All 127 practice and project activities export dated evidence reports. Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter, read-only CSV joins, .MAC templates and .MTB files. Native execution requires desktop software.
 
 
 ## 4. Cross-course validation still required
@@ -22,14 +22,14 @@ Practice panels cover 21 desktop workflow topics. Shared training tools use samp
 
 ## 5. Academy acceptance criteria
 
-Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two numerical assignments per level, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Broader practical banks, item calibration and additional industrial cases remain open.
+Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two required numerical assignments per attempt drawn from 32 scenarios across four levels, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Item calibration requires learner response data.
 
 ## 6. Release order
 
 1. Advanced ANOVA — five scoped models implemented. Balanced mixed model checked against Alfalfa.MWX. Full desktop options and comparison of every table remain open.
 2. Regression — two-predictor stepwise, exponential saturation, three-category ordinal and nominal exercises implemented. Example coefficients checked against SciPy and statsmodels. Desktop comparison remains open.
 3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson quantile search reproduced CalciumContent.MWX p-values 0.046 and 0.986. Additional datasets remain open.
-4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Full distribution choices and multi-panel comparisons remain open.
+4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Four-panel lognormal, exponential and Weibull overview implemented. EngineWindingReliability.MWX reproduced both lognormal fits, failure and censor counts and AD* values. Other distributions and full desktop comparisons remain open.
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans use published formulas and numerical integration verified against the noncentral t distribution.
 7. DOE — coded and factored uncoded equations, ANOVA, effect plots, residual panels, lack-of-fit when estimable, two-response grid optimization and confirmation. Balanced split-plot inference and component bounds implemented. Combined linear mixture constraints, response overlays and dual confirmation tested. Full desktop comparison remains open.

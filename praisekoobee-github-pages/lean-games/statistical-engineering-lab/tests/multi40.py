@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  import numpy as np,csv
  from scipy.cluster.hierarchy import linkage
  rows=list(csv.reader(open('Pipe-Patterns.csv')))[1:]
- t=p.evaluate("""async rows=>{const w=await import('./workshop.js?v=j41');return w.lessonsPlus.slice(133,139).map(a=>w.workshop(a,rows,a.file[1],a.cols).tables)}""",rows)
+ t=p.evaluate("""async rows=>{const w=await import('./workshop.js?v=life52');return w.lessonsPlus.slice(133,139).map(a=>w.workshop(a,rows,a.file[1],a.cols).tables)}""",rows)
  v=np.array(rows)[:,:3].astype(float)
  r=np.corrcoef(v.T)
  eq=np.testing.assert_allclose
