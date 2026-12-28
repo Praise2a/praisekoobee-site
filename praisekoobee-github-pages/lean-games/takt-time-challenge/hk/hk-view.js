@@ -6,12 +6,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk22";
+import { buildSite } from "./hk-site.js?v=hk32";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
 export const XG = 18, XE = 20.2, XR = 24.0;            // ship gate, pallet side, end of the overhead rail
-const RAIL_Y = 8.4, BELT_Y = 1.0, BELT_Z = -0.6, STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15, HOOK_GAP = 5.0;
+const RAIL_Y = 8.4, BELT_Y = 1.0, BELT_Z = -0.6, STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15, HOOK_GAP = 7.6, XFIN = X[3] + 3.8, DROP = 4.9;
 const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
 const col = (h) => new THREE.Color(h);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -50,12 +50,6 @@ export function createView(canvas, stage) {
 
   /* ---- bench line: belt, benches and machines ---- */
   const stat = new Mb();
-  { // belt
-    stat.box(XG - X[0] + 8, 0.12, 0.95, (X[0] - 5 + XG) / 2 + 0.0, BELT_Y - 0.08, BELT_Z, 0x232a30, "matte");
-    stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z + 0.5, 0xaab2b9, "metal"); stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z - 0.5, 0xaab2b9, "metal");
-    for (let x = X[0] - 5; x < XG + 3; x += 3.2) { stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z + 0.4, 0x59626a); stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z - 0.4, 0x59626a); }
-    for (let x = X[0] - 5; x < XG + 3; x += 0.7) stat.cyl(0.05, 0.05, 0.86, x, BELT_Y - 0.02, BELT_Z, 0x7d8892, "metal", Math.PI / 2, 0, 8);
-  }
   const NAVY = 0x2f6aa8, TEAL = 0x1cb9aa, GREY = 0x5a6670, LG = 0xcfd6dc, YEL = 0xf1c232, ORG = 0xe0654f;
   X.forEach((x, i) => {
     stat.box(5.2, 0.9, 2.0, x, 0.45, -2.9, 0xc9d0d6); stat.box(5.3, 0.1, 2.1, x, 0.95, -2.9, 0x2c343b, "metal");   // bench
@@ -164,6 +158,10 @@ export function createView(canvas, stage) {
   const PMAX = 60, partGeo = new THREE.BoxGeometry(1.1, 0.3, 0.8), parts = new THREE.InstancedMesh(partGeo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 }), PMAX); parts.frustumCulled = false; parts.castShadow = true; scene.add(parts);
   const lipGeo = new THREE.BoxGeometry(1.1, 0.4, 0.14), lips = new THREE.InstancedMesh(lipGeo, parts.material, PMAX); lips.frustumCulled = false; lips.castShadow = true; scene.add(lips);
   const crates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), new THREE.MeshStandardMaterial({ color: 0xb8905a, roughness: 0.9 }), 60); crates.castShadow = true; scene.add(crates);
+  { // finish line: chequered band on the floor and a gantry over the rail
+    const chk = canvasTex(64, 416, (g) => { for (let r = 0; r < 13; r++) for (let c = 0; c < 2; c++) { g.fillStyle = (r + c) % 2 ? "#f4f6f7" : "#14181b"; g.fillRect(c * 32, r * 32, 32, 32); } });
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 6.6), new THREE.MeshStandardMaterial({ map: chk, roughness: 0.7 })); band.rotation.x = -Math.PI / 2; band.position.set(XFIN, 0.06, -0.4); band.receiveShadow = true; scene.add(band);
+  }
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshBasicMaterial({ color: 0x555f68 })); lamp.position.set(XG, 4.2, BELT_Z + 1.1); scene.add(lamp);
 
   /* ---- camera ---- */
@@ -198,49 +196,38 @@ export function createView(canvas, stage) {
 
   let freeClock = 0;
   function draw(dt) {
-    const sim = S.sim, t = S.clock, tk = S.takt, v = HOOK_GAP / tk, T0 = sim ? sim.T0 : S.T0;
+    const sim = S.sim, t = S.clock, tk = S.takt, v = HOOK_GAP / tk, T0 = sim ? sim.T0 : 4 * tk, busy = X.map(() => false);
     // blocks glide to their place
     const a = 1 - Math.exp(-dt * 9);
     bpos.forEach((b, i) => { b.x += (b.tx - b.x) * a; b.y += (b.ty - b.y) * a; b.h += (b.th - b.h) * a; setM(blocks, i, b.x, b.y, STK_Z, 1.0, b.h, 1.0); });
     blocks.instanceMatrix.needsUpdate = true;
     // hooks
-    const k0 = Math.max(0, Math.ceil((t + (XG - 24.2) / v - T0) / tk)), k1 = Math.floor((t + (XG + 17) / v - T0) / tk), N = sim ? sim.N : 1e9; let n = 0; const missedFlag = []; S.hv = [];
+    const k0 = Math.max(0, Math.ceil((t - T0 - (24.2 - XFIN) / v) / tk)), k1 = Math.floor((t - T0 + (XFIN - (X[0] - 3.8 - HOOK_GAP - 0.1)) / v) / tk), N = sim ? sim.N : 1e9; let n = 0, np = 0; const missedFlag = []; S.hv = [];
+    const DOCK_X = (XR - XFIN) / v;
     for (let k = k0; k <= k1 && k < N && n < HMAX; k++, n++) {
-      const due = T0 + k * tk, x = XG + (t - due) * v, h = sim ? sim.hooks[k] : null;
-      setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 1.05, BELT_Z); P.set(x, RAIL_Y - 2.0, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
-      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.5, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); };
-      
+      const due = T0 + k * tk, enter = k * tk, x = XFIN + (t - due) * v, h = sim ? sim.hooks[k] : null;
+      setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 0.2 - (DROP - 0.5) / 2, BELT_Z, 1, (DROP - 0.5) / 1.9, 1); P.set(x, RAIL_Y - DROP + 0.7, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
+      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.5, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); }
       if (h && !h.caught && t >= due) setM(flags, n, x - 0.65, RAIL_Y + 0.05, BELT_Z + 0.5); else setM(flags, n, 0, -50, 0, 0.0001, 0.0001, 0.0001);
-    }
-    [carriers, rods, hooksJ, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); for (let q = n; q < HMAX; q++) tagMeshes[q].visible = false;
-    // parts
-    let np = 0, crateN = 0; const busy = X.map(() => false);
-    if (sim) {
-      const m = sim.times.length, hungOf = {}; sim.hooks.forEach((h) => { if (h.caught) hungOf[h.unit] = h; });
-      const waitRank = (arr, u, cond) => { let r = 0; for (const o of arr) { if (o.k < u.k && cond(o)) r++; } return r; };
-      for (const u of sim.units) {
-        if (np >= PMAX) break; const first = u.s[0]; if (t < first - 0.001) continue;
-        const hk = hungOf[u.k]; let x = X[0], y = BELT_Y + 0.28, z = BELT_Z, frac = 0, hung = false;
-        if (hk && t >= hk.due) { // on its hook
-          const hx = XG + (t - hk.due) * v; if (hx > XR) { continue; } x = hx; y = RAIL_Y - 2.7; z = BELT_Z; frac = 1; hung = true;
-        } else {
-          let placed = false;
-          for (let i = 0; i < m && !placed; i++) {
-            if (t >= u.s[i] && t < u.f[i]) { x = X[i] - 0.2; frac = i / m + ((t - u.s[i]) / (u.f[i] - u.s[i])) / m; busy[i] = true; S.ph[i] = (t - u.s[i]) / (u.f[i] - u.s[i]); placed = true; }
-            else if (t >= u.f[i] && (i + 1 < m ? t < u.s[i + 1] : !hk || t < hk.due)) {
-              frac = (i + 1) / m; const toX = i + 1 < m ? X[i + 1] - 2.1 - 0.8 * waitRank(sim.units, u, (o) => t >= o.f[i] && t < o.s[i + 1]) : XG - 0.85 * waitRank(sim.units, u, (o) => t >= o.done && !(hungOf[o.k] && t >= hungOf[o.k].due));
-              const into = clamp01((t - u.f[i]) / 0.7); x = X[i] + (toX - X[i]) * ease(into); placed = true;
-              if (i + 1 === m && hk && t > hk.due - 0.9) { const lift = clamp01((t - (hk.due - 0.9)) / 0.9); x = XG; y = BELT_Y + 0.28 + (RAIL_Y - 2.7 - BELT_Y - 0.28) * ease(lift); }
-            }
+      // the part on this hook: it is loaded by operator 1 and changes as each step is done
+      if (sim && np < PMAX) {
+        const off = t - enter, d = sim.doneAt, loadAt = d[0];
+        if (loadAt !== null && off >= loadAt - 1e-9 && !(h && !h.caught && x > XG + 1.2)) {
+          if (!(h && h.caught && x > XR)) {
+            let done = 0, bent = false; d.forEach((q, j) => { if (q !== null && off >= q - 1e-9) { done++; if (sim.station && HK.TASKS[j].id === 'bend') bent = true; } });
+            const frac = done / d.length, fin = h && t >= due, bad = fin && !h.caught;
+            tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(frac)); if (bad) tmpC.lerp(col(0xe5605a), 0.65); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
+            const K = 2.1, yy = RAIL_Y - DROP, sway = Math.sin(t * 2 + k) * 0.03;
+            setM(parts, np, x, yy, BELT_Z + 0.45 + sway, K, K, K); setM(lips, np, x, yy + 0.2 * K * (bent ? 1 : 0), BELT_Z + 0.45 - 0.33 * K, K, K * (bent ? 1 : 0.0001), K); np++;
           }
-          if (!placed && t < u.s[0]) continue; if (!placed) { x = X[0] - 2.4 - 0.8 * waitRank(sim.units, u, (o) => t < o.s[0] && t >= o.s[0] - 99); }
         }
-        const e = frac; tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(e)); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
-        const tilt = hung ? Math.sin(t * 2 + u.k) * 0.04 : 0; const bend = hung ? 1 : clamp01((frac - 0.42) * 8), zz = hung ? BELT_Z + 0.69 : (y > BELT_Y + 0.4 ? BELT_Z + 0.69 * clamp01((y - BELT_Y - 0.28) / 2) : z); const K = hung ? 2.1 : 1.6; setM(parts, np, x, y, zz, K, K, K); setM(lips, np, x, y + 0.2 * K * bend, zz - 0.33 * K, K, K * Math.max(bend, 0.0001), K); np++; void tilt;
+        for (let i = 0; i < X.length; i++) { const w0 = i * tk, wl = Math.min(sim.times[i], tk); if (off >= w0 && off < w0 + tk && off - w0 < wl) { busy[i] = true; S.ph[i] = (off - w0) / wl; } }
       }
     }
+    [carriers, rods, hooksJ, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); for (let q = n; q < HMAX; q++) tagMeshes[q].visible = false;
+    hide(crates, 0); crates.instanceMatrix.needsUpdate = true;
     hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
-    site.shipTick(sim, t, (XR - XG) / v, AN.t, sim && t >= sim.end ? dt * 3 : dt); site.inboundTick(sim, t, AN.t);
+    site.shipTick(sim, t, (XR - XFIN) / v, AN.t, sim && t >= sim.end ? dt * 3 : dt); site.inboundTick(sim, t, AN.t);
     parts.count = lips.count = PMAX;
     AN.t += dt; animateMachines(dt, busy);
     workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a + 0.12 + Math.sin(ph) * 0.3 * a) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a + 0.1 + Math.sin(ph + 2) * 0.26 * a) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a; W.arms[0].fo.rotation.x = 0.45 * a; if (mvOn) { const idle = 1 - a; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; W.g.position.x = X[i] - 0.2 + Math.sin(ph * 0.7) * 0.07 * a + Math.sin(AN.t * 0.8 + W.ph) * 0.03 * idle; } else W.g.rotation.y = 0.28; });

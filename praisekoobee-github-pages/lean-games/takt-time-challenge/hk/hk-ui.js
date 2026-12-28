@@ -1,5 +1,5 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk22";
+import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk32";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -59,7 +59,7 @@ function placeChips() {
   const tk = chips.takt; tk.style.display = show ? "" : "none"; if (show) { tk.textContent = "Takt line " + f1(an.takt) + " min"; pos(tk, view.project(X[0] - 2.2, view.taktHeight() + 0.2, 1.5), 0, 0); }
   const narrow = stage.clientWidth < 700; ["takt", "ship"].forEach((k) => { chips[k].style.display = narrow ? "none" : ""; }); if (narrow) chips.takt.style.display = "none";
   for (let i = 0; i < 10; i++) chips["h" + i].style.display = "none"; if (false) { const hv = view.hooksShown(); for (let i = 0; i < 10; i++) { const e = chips["h" + i], q = hv[i]; if (!q || q.x < -17.5 || q.x > 22 || (narrow && q.k % 3 !== 0)) { e.style.display = "none"; continue; } e.style.display = ""; e.className = "hk-chip hk " + q.state; e.textContent = q.state === "caught" ? "\u2713 Caught" : q.state === "missed" ? "\u2717 Missed" : "Order " + (q.k + 1); pos(e, view.project(q.x, 7.5, -0.1), 0, 0); } }
-  chips.gate.textContent = "Ship gate"; pos(chips.gate, view.project(XG, 0.1, 2.0)); chips.orders.style.display = "none";
+  chips.gate.textContent = "Finish line"; pos(chips.gate, view.project(X[3] + 3.8, 0.1, 2.6)); chips.orders.style.display = "none";
   { const ti = view.truckInfo(), e = chips.truck; if (!ti || narrow) e.style.display = "none"; else { e.style.display = ""; e.textContent = ti.text; pos(e, view.project(ti.x + 1.5, 2.6, -9.0), 0, 0); } }
   chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped orders"; pos(chips.ship, view.project(XE + 5.4, 0.1, 3.6));
 }
@@ -94,7 +94,7 @@ function planSay() {
     return;
   }
   const an = HK.analyse(lv, G.counts);
-  const intro = G.level === 2 ? `Hooks come every <b>${f1(an.takt)} minutes</b>. Pass steps between neighbouring operators until every stack is under the teal takt line, then press Run.` : `Orders go up: the customer now wants <b>${lv.demand} parts</b>. Takt is ${lv.net} ÷ ${lv.demand} = <b>${f1(an.takt)} minutes</b>, so hooks come faster. This layout was set up for the old pace. Re-balance the steps, then press Run.`;
+  const intro = G.level === 2 ? `Each hook carries one order through all four operators and moves on every <b>${f1(an.takt)} minutes</b>. Pass steps between neighbouring operators until every stack is under the teal takt line, then press Run.` : `Orders go up: the customer now wants <b>${lv.demand} parts</b>. Takt is ${lv.net} ÷ ${lv.demand} = <b>${f1(an.takt)} minutes</b>, so the hooks move on faster. This layout was set up for the old pace. Re-balance the steps, then press Run.`;
   if (G.state === "plan") say(G.level === 2 ? "Catch every hook" : "Orders go up", intro, [{ label: "Run the shift", pri: true, big: true, fn: run }]);
 }
 function pick(g) {
@@ -110,7 +110,7 @@ function run() {
   renderOps(); hud(); runSay();
 }
 function runSay() {
-  say("Running the shift", `Parts are made along the bench and hung on each hook at the ship gate. A hook that passes empty is a missed order.`, [{ label: G.speed > 1 ? "Normal speed" : "Faster", fn: () => { G.speed = G.speed > 1 ? 1 : 2; runSay(); } }, { label: "Stop", fn: () => { G.sim = null; G.state = "plan"; view && view.setRun(null, 0); renderOps(); hud(); planSay(); } }]);
+  say("Running the shift", `Each hook carries one plate through all four operators to the finish line. A part that reaches the finish line with a step missing is set aside as a missed order. A complete part goes to the pallet and onto a truck.`, [{ label: G.speed > 1 ? "Normal speed" : "Faster", fn: () => { G.speed = G.speed > 1 ? 1 : 2; runSay(); } }, { label: "Stop", fn: () => { G.sim = null; G.state = "plan"; view && view.setRun(null, 0); renderOps(); hud(); planSay(); } }]);
 }
 function finish() {
   G.state = "done"; const lv = HK.level(G.level), s = G.sim, an = HK.analyse(lv, G.counts), slow = an.times.indexOf(an.cycle) + 1; renderOps(); hud();
@@ -120,7 +120,7 @@ function finish() {
     say(`All ${s.N} orders caught`, why, G.level < 3 ? [{ label: "Next level: orders go up", pri: true, big: true, fn: () => setLevel(3) }, { label: "Run again", fn: replay }] : [{ label: "What I learned", pri: true, big: true, fn: () => $("#hk-doned").showModal() }, { label: "Run again", fn: replay }], "ok");
     if (G.level === 3) setTimeout(() => $("#hk-doned").showModal && $("#hk-doned").showModal(), 900);
   } else {
-    say(`Missed ${s.missed} of ${s.N} orders`, `Operator ${slow} needs <b>${f1(an.cycle)} minutes</b> per part but a hook comes every ${f1(an.takt)}. The line can only go as fast as its slowest operator, so the parts fall behind the hooks. Move work away from Operator ${slow} and try again.`, [{ label: "Try again", pri: true, big: true, fn: replay }], "bad");
+    say(`Missed ${s.missed} of ${s.N} orders`, `Operator ${slow} needs <b>${f1(an.cycle)} minutes</b> per part, but each hook spends only ${f1(an.takt)} at a station. The line keeps moving, so every part leaves Operator ${slow} without ${s.missing.map((id) => HK.TASKS.find((q) => q.id === id).name.toLowerCase()).join(" and ")} and reaches the finish line incomplete. Some plants stop the line instead. Move work away from Operator ${slow} and try again.`, [{ label: "Try again", pri: true, big: true, fn: replay }], "bad");
   }
 }
 function replay() { G.sim = null; G.state = "plan"; G.clock = 0; view && view.setRun(null, 0); renderOps(); hud(); planSay(); }
