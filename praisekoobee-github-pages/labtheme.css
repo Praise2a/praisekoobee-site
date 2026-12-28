@@ -430,3 +430,36 @@ html footer .ft li{margin:0 0 13px!important}
 @media (min-width:1000px){.lt-pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lt-pgrid .lt-bundle{grid-column:span 2;flex-direction:row}.lt-bundle .lt-shot{flex:0 0 44%;display:flex;align-items:center}.lt-bundle .lt-pbody{flex:1}}
 @media (min-width:640px) and (max-width:999px){.lt-pgrid .lt-bundle{grid-column:1/-1;flex-direction:row}.lt-bundle .lt-shot{flex:0 0 44%;display:flex;align-items:center}}
 @media (min-width:640px) and (max-width:999px){.lt-pgrid>.lt-prod:nth-last-child(2){grid-column:1/-1;flex-direction:row}.lt-pgrid>.lt-prod:nth-last-child(2) .lt-shot{flex:0 0 44%;display:flex;align-items:center}}
+/* card readability, shared by Lean Sensei, Six Sigma Sensei, Library, Lean Games, Engineering Lab landing, Industry Toolkits, case studies (2026-12-28).
+   Small caps labels get a readable size, normal tracking and navy text; titles use the site navy; the open link is a clear teal link. */
+:root .lsx-card{padding:26px 26px 22px;gap:12px}
+:root .lsx-track,:root .lsx-card .ssx-plbl,:root .cf-tile .tc,:root .pg-card .eyebrow,:root .cs-card .eyebrow,:root .ssc-tile .ssc-state{font-size:.8rem!important;letter-spacing:.1em!important;font-weight:600}
+:root .lsx-fmt{font-size:.74rem!important;letter-spacing:.06em!important;padding:5px 12px!important;font-weight:600}
+:root .lsx-card h3{font-size:1.55rem;line-height:1.2;letter-spacing:-.01em}
+:root .lsx-hook,:root .lsx-card p.lsx-hook{font-size:1.02rem;line-height:1.6}
+:root .lsx-chips li{font-size:.84rem;padding:4px 10px;line-height:1.35}
+:root .lsx-det h4{font-size:.78rem;letter-spacing:.1em;font-weight:600}
+:root .lsx-det ul{font-size:.95rem;line-height:1.5}
+:root .lsx-det .formula{font-size:.9rem}
+:root .lsx-more summary{font-size:.86rem;letter-spacing:.04em;text-transform:none;font-weight:600;padding:4px 0}
+:root .lsx-go{font-size:.95rem;letter-spacing:.02em;text-transform:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+:root .lsx-go:hover{text-decoration-color:currentColor}
+:root .lg-card .lg-chip{font-size:.8rem}
+:root .pk-cards small{font-size:.92rem}
+:root[data-theme="light"] .lsx-card h3 a,:root[data-theme="light"] .lsx-card h3{color:#18344B}
+:root[data-theme="light"] .lsx-card h3 a:hover{color:#08736A}
+:root[data-theme="light"] .lsx-track,:root[data-theme="light"] .lsx-card .ssx-plbl,:root[data-theme="light"] .cf-tile .tc{color:#33516A}
+:root[data-theme="light"] .lsx-hook,:root[data-theme="light"] .lsx-card p.lsx-hook{color:#2b4a60}
+:root[data-theme="light"] .lsx-fmt{color:#0A5A54;border-color:#08736A;background:#E6F6F3}
+:root[data-theme="light"] .lsx-card[data-fmt^=Interactive] .lsx-fmt{color:#0A5A54;border-color:#08736A}
+:root[data-theme="light"] .lsx-more summary{color:#18344B}
+:root[data-theme="light"] .lsx-more summary::after{color:#08736A;font-size:1.1em}
+:root[data-theme="light"] .lsx-go{color:#08736A}
+:root[data-theme="light"] .lsx-go:hover{color:#0A5A54}
+:root[data-theme="light"] .lsx-chips li{background:#F0F4F7;border-color:#C3D5E0;color:#18344B}
+:root[data-theme="light"] .lsx-det h4{color:#08736A}
+:root[data-theme="light"] .lsx-det ul{color:#18344B}
+:root[data-theme="light"] .lg-card .lg-chip{color:#33516A}
+/* "Interactive module" is on all twelve Lean Sensei cards, so it tells nothing; the facts box already says it */
+:root .lsx-card[data-fmt="Interactive module"] .lsx-fmt{display:none}
+@media (max-width:640px){:root .lsx-card{padding:22px 20px 18px}:root .lsx-card h3{font-size:1.45rem}}
