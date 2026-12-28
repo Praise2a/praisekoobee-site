@@ -1,6 +1,6 @@
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=path30'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=msa32'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=bw33'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -265,9 +265,9 @@ function method(unlocked=false){
  $('subgroup').min=k>=34?1:2
  $('subgroup').parentElement.hidden=k>=39||k<28||(k>=30&&k<=33)||positiveStudy(k)
  if(k>=34&&(previous!==k||challenge())){
-  $('lsl').value=k===35?50:4.95
-  $('nominal').value=5
-  $('usl').value=k===35?180:5.05
+  $('lsl').value=extra(k)?.key==='bwcap'?47:k===35?50:4.95
+  $('nominal').value=extra(k)?.key==='bwcap'?50:5
+  $('usl').value=extra(k)?.key==='bwcap'?53:k===35?180:5.05
  }
  $('special').hidden=k<27||k>=34&&k<47
  if(k>=27&&(previous!==k||challenge())){
@@ -364,7 +364,7 @@ function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=extra(k)?workshop(extra(k),rows,columns,[y,x,+$('gageExtra').value,+$('standardCol').value],$('target').valueAsNumber):k>=47?attributes(k,rows,y,x,selectedTests()):k>=45?countCap(k,rows,y,x):k===44?agreement(rows,y,x,+$('gageExtra').value,+$('standardCol').value):k>=39?msa(k,rows,y,x,+$('gageExtra').value,$('gageRef').valueAsNumber,$('gageWidth').valueAsNumber):k>=35?advanced(k,rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),$('dist').value,$('lambda').value):k===34?capability(rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=extra(k)?workshop(extra(k),rows,columns,[y,x,+$('gageExtra').value,+$('standardCol').value],$('target').valueAsNumber,['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=47?attributes(k,rows,y,x,selectedTests()):k>=45?countCap(k,rows,y,x):k===44?agreement(rows,y,x,+$('gageExtra').value,+$('standardCol').value):k>=39?msa(k,rows,y,x,+$('gageExtra').value,$('gageRef').valueAsNumber,$('gageWidth').valueAsNumber):k>=35?advanced(k,rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),$('dist').value,$('lambda').value):k===34?capability(rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=planning(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
   $('counts').textContent=k>=39?model.summary:positiveStudy(k)?rows.length+' positive measurements':k>=34?rows.length+' readings · Subgroup size '+model.n+' · '+model.method:k>=30?rows.length+' inspections in worksheet order':k>=27?rows.length+' readings · '+(k===27?'Moving range of 2':model.panels[0].values.length+' subgroups of '+model.n):k===26?model.spread:planning(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
   $('result').innerHTML=(k>=39?model.html:k>=35?advancedReport(model):k===34?capabilityReport(model):k>=30?attributeReport(model):k>=27?controlReport(model):k>=22?designReport(model):planning(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')

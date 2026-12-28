@@ -1,14 +1,17 @@
+import {control,controlPlot} from './control.js?v=bw33'
+import {capability,capabilityPlot} from './capability.js?v=bw33'
+const rollStudy=k=>['imrr','between','bwcap'].includes(k)
 import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=msa32'
+import {modules} from './modules.js?v=bw33'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ return {file:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
  param:({analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
@@ -21,7 +24,11 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(extra.file){
+ if(rollStudy(key)){
+  $('ylabel').textContent='Measurement (Y)'
+  $('xlabel').textContent='Subgroup ID (X)'
+  $('capSettings').hidden=key!=='bwcap'
+ }else if(extra.file){
   $('standardCol').parentElement.hidden=cols.length<4
   $('ylabel').textContent=key==='stations'?'Measurement (Y)':'Accepted out of 20 (Y)'
   $('xlabel').textContent=key==='stations'?'Part (X₁)':'Reference (X)'
@@ -44,7 +51,7 @@ function ranks(a){
 const ties=a=>sum(unique(a).map(v=>{const t=a.filter(x=>x===v).length;return t**3-t}))
 const requireValue=(v,msg='Insufficient variation. Check the selected columns.')=>{if(!v)throw Error(msg)}
 const show=v=>typeof v==='number'?fmt(v):esc(v??'')
-export function workshop(a,rows,headers,indices,param){
+export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
  const {key:k,cols,family}=a,is=(...keys)=>keys.includes(k)
  const n=rows.length,I=seq(n),ids=indices.slice(0,cols.length)
  requireValue(n>=4&&new Set(ids).size===cols.length&&ids.every(i=>headers[i]),'Select distinct input columns and at least four rows.')
@@ -56,11 +63,11 @@ export function workshop(a,rows,headers,indices,param){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
  const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
- if(group&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
+ if(group&&!rollStudy(k)&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
  let html='',tables=[],note='',chart={x:X,y,kind:'line',xlabel:'Observation',ylabel:yn}
  const table=(title,heads,data)=>{
   tables.push([title,heads,data])
@@ -90,7 +97,32 @@ export function workshop(a,rows,headers,indices,param){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(is('stations','analytic')){
+ if(rollStudy(k)){
+  const size=G[0].length
+  requireValue(g>=3&&size>=2&&size<=100&&parts.every(p=>p.length===size&&p.at(-1)-p[0]===size-1),'Use at least three consecutive subgroups of equal size (2–100 readings each). Keep each ID together.')
+  const within=control(size<=8?28:29,rows,ids[0],size)
+  const means=control(27,G.map(v=>[String(avg(v))]),0,1)
+  const panels=[...means.panels,within.panels[1]]
+  panels[0].name='Subgroup Mean'
+  const w=k==='bwcap'?Math.sqrt(avg(G.map(v=>variance(v)))):within.sigma,b=Math.sqrt(Math.max(0,means.sigma**2-w*w/size)),bw=Math.hypot(w,b)
+  stats({Subgroups:g,Size:size,'Within σ':w,'Between σ':b,'B/W σ':bw,'Overall σ':s},'Process variation')
+  table('Control limits · Test 1',['Chart','LCL','Center','UCL','Flagged IDs'],panels.map(p=>[p.name,p.lo,p.center,p.hi,p.flags.map(i=>x[(i-1)*size]).join(', ')||'None']))
+  note=panels.some(p=>p.flags.length)?'Investigate flagged subgroups before using these estimates for release.':'No Test 1 signals. Verify independence and stable variation over a longer run.'
+  if(k==='bwcap'){
+   const fit=capability(rows,ids[0],size,...specs,bw)
+   const {within:c,overall:o,observed}=fit
+   stats({LSL:fit.l,Target:fit.t,USL:fit.u,Mean:m,N:n},'Process data')
+   stats({Cp:c.spread,CPL:c.lower,CPU:c.upper,Cpk:c.pk},'Potential capability · B/W')
+   stats({Pp:o.spread,PPL:o.lower,PPU:o.upper,Ppk:o.pk,Cpm:fit.cpm},'Overall capability')
+   table('Performance in parts per million',['Tail','Observed','Expected B/W','Expected overall'],['Below LSL','Above USL','Total'].map((label,i)=>[label,...[observed,c.tails,o.tails].map(v=>1e6*(i===2?v[0]+v[1]:v[i]))]))
+   if(fit.normal.pv<.05)note+=' The Anderson–Darling test indicates nonnormality. Treat normal tail predictions as exploratory.'
+   chart={bwFit:fit,yn}
+  }else{
+   chart={bwPanels:panels}
+   if(k==='between')note+=' Between-roll differences account for '+(100*(b/bw)**2).toFixed(1)+'% of combined variance. Compare coil suppliers and coating settings before assigning a cause.'
+   table('Subgroup details',[xn,'Mean','Moving range',panels[2].name],G.map((v,i)=>[x[i*size],...panels.map(p=>p.values[i+1-p.offset]??'—')]))
+  }
+ }else if(is('stations','analytic')){
   const result=gaugeStudy(k,rows,ids,param,table,stats)
   chart=result.chart;note=result.note
  }else if(is('rareG','rareT','stage')){
@@ -600,6 +632,8 @@ export function workshop(a,rows,headers,indices,param){
 }
 
 export function figure({chart:c},title,color){
+ if(c.bwPanels)return controlPlot({panels:c.bwPanels},title,color)
+ if(c.bwFit)return capabilityPlot({...c.bwFit,combined:true},title,color,c.yn)
  if(c.expanded)return msaPlot(c.expanded,title,color)
  if(c.gauge)return acceptancePlot(c,title,color)
  if(c.style||c.monitor)return graphic(c,title,color)

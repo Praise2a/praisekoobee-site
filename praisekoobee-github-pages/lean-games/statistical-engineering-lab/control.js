@@ -40,7 +40,8 @@ export function controlReport({panels,sigma,selected}){
 }
 export function controlPlot({panels,k},title,color){
  const count=panels[0].values.length,X=i=>100+542*(i-1)/(count-1)
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 568" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" fill="#223444" text-anchor="middle"><rect width="800" height="568" fill="white"/><text x="400" y="26" font-size="19">'+esc(title.slice(0,70))+'</text>'
+ const h=568+(panels.length-2)*246
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 '+h+'" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" fill="#223444" text-anchor="middle"><rect width="800" height="'+h+'" fill="white"/><text x="400" y="26" font-size="19">'+esc(title.slice(0,70))+'</text>'
  panels.forEach(({name,values,lo,hi,center,offset,flags,hits},j)=>{
   const top=46+j*246,a=Math.min(lo,...values),b=Math.max(hi,...values),Y=x=>top+184-168*(x-a)/(b-a)
   svg+='<rect x="90" y="'+top+'" width="562" height="200" fill="none" stroke="#728090"/><text transform="translate(22 '+(top+100)+') rotate(-90)">'+name+'</text>'
@@ -63,5 +64,5 @@ export function controlPlot({panels,k},title,color){
    svg+=(bad?'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="#bd2222">':'<circle cx="'+x+'" cy="'+y+'" r="'+(count>100?2:3.5)+'" fill="'+color+'">')+'<title>'+t+' · '+fmt(v)+(bad?' · Tests '+hits[t].join(', '):'')+'</title>'+(bad?'</rect>':'</circle>')
   })
  })
- return svg+'<text x="370" y="538">'+(k===27?'Observation':'Subgroup')+'</text><text x="400" y="559" fill="#ad2525">Red squares indicate special-cause signals</text></svg>'
+ return svg+'<text x="370" y="'+(h-30)+'">'+(k===27?'Observation':'Subgroup')+'</text><text x="400" y="'+(h-9)+'" fill="#ad2525">Red squares indicate special-cause signals</text></svg>'
 }

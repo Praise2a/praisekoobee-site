@@ -2,13 +2,13 @@ import {analyze,fmt,logPhi} from './methods.js?v=cap16'
 import {control} from './control.js?v=attr15'
 import {esc} from './plot.js?v=ci13'
 
-export function capability(rows,y,n,l,t,u){
+export function capability(rows,y,n,l,t,u,combined){
  if(![l,u,t].every(Number.isFinite)||!(l<t&&t<u))throw Error('Enter both specification limits and a target strictly between them.')
  if(!Number.isInteger(n)||n<1||n>100)throw Error('Use a whole subgroup size from 1 through 100.')
  const chart=control(n===1?27:n<=8?28:29,rows,y,n)
  const {all,normal}=analyze(9,rows,y,y,0,95)
  const {m,s,v}=all
- const w=chart.sigma
+ const w=combined??chart.sigma
  const rms=Math.sqrt(v.reduce((sum,x)=>sum+(x-t)**2,0)/v.length)
  const cpm=Math.min(t-l,u-t)/(3*rms)
  function fit(sd){
@@ -55,7 +55,7 @@ export function capabilityPlot(m,title,color,y){
  const Y=q=>387-275*q/max
  const text=(x,y,s,size=13,fill='#20374b')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'">'+esc(s)+'</text>'
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 492" role="img" aria-label="'+esc(title)+'" font-family="Arial" text-anchor="middle"><rect width="800" height="492" fill="white"/>'+text(400,28,title.slice(0,66),19)+
- '<path d="M245 54h38" stroke="#b52d2d" stroke-width="2"/><path d="M433 54h38" stroke="#103e84" stroke-width="2" stroke-dasharray="6 4"/>'+text(326,59,'Overall')+text(514,59,'Within')+
+ '<path d="M245 54h38" stroke="#b52d2d" stroke-width="2"/><path d="M433 54h38" stroke="#103e84" stroke-width="2" stroke-dasharray="6 4"/>'+text(326,59,'Overall')+text(528,59,m.combined?'B/W':'Within')+
  '<text transform="translate(23 248) rotate(-90)" fill="#20374b" font-size="14">Frequency</text>'
  for(let i=0;i<=5;i++){
   const q=Math.round(max*i/5)
