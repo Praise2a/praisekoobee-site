@@ -1,3 +1,4 @@
+import {reportFile,decorate} from './workbookReport.js?v=report43'
 import {academy} from './exams.js?v=desk42'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=desk42'
@@ -118,7 +119,7 @@ function interpret(){
 }
 function showStep(i){
  step=i
- const a=studies[k], [name,path,procedure,concept]=lessons[k]
+ const a=studies[k], [name,path,procedure,concept,q,,wrong]=lessons[k]
  const sections=[
   [name,a.title,a.aim,'Why this method?',a.why],
   [a.title,'Problem statement',a.problem,'Business impact',a.impact,'Study objective',a.aim],
@@ -126,10 +127,10 @@ function showStep(i){
   k>=18?['Sampling plan','Sampling units',a.sample]:countStudy(k)?['Sampling plan','Count inspection outcomes',a.sample,'Check the design','Use independent random samples and one consistent rejection rule. Avoid repeated trials on the same tube.']:['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
   [name+' in Minitab'],
   k>=45?['Run the analysis','Inspection plan',a.sample]:k>=39?['Run the analysis','Measurement plan',a.sample]:positiveStudy(k)?['Run the analysis','Positive readings',a.sample]:k>=34?['Run the analysis','Specifications','Enter engineering limits and a target in the same units as the response. Use size 1 for individual readings, 2–8 for Rbar or 9–100 for Sbar. Run the analysis.']:k>=27?['Run the analysis','Production sequence','Select a numeric response in time order. Keep consecutive rows together and run the analysis.']:planning(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
-  ['Read the figure','Graph guide',concept],
+  ['Read the figure','Graph guide',concept,'Check the evidence','Use the worksheet units and verify the axis scales. Select a plotted observation with a tooltip to inspect its value.'],
   ['Interpret the evidence','Reading the results',a.read],
   ['Engineering decision','Follow-up and verification',a.act],
-  ['Check your reasoning','Practice','Answer the question below and explain what additional data would change your decision.']
+  ['Check your reasoning','Independent practice','Save a baseline report. Repeat on another lot or change one input on a copy. Record the numerical change, explain whether the action changes and identify one limitation.','Common mistake to avoid',done.has(k)?wrong:'Complete the knowledge check before reviewing the misconception.','Assessment',q]
  ]
  const [title,...parts]=sections[i]
  const detail=i===4?(extra(k)?guidePlus(extra(k),operationNames):guide(k)):parts.map((v,j)=>i===2&&j===3?'</p>'+v:j%2?' <span>'+v+'</span></p>':'<p><b>'+v+'</b>').join('')
@@ -286,7 +287,7 @@ function method(unlocked=false){
  $('response').parentElement.hidden=noSheet(k)
  if(countStudy(k)&&(previous!==k||challenge()))resetCounts()
  $('download').textContent=countStudy(k)?'Export counts':'Export CSV'
- $('custom').value=''
+ $('chartSub').value=$('chartFoot').value=$('custom').value=''
  $('alternate').checked=false
  $('intervalSwitch').hidden=![6,10,11,12].includes(k)
  $('by').hidden=![0,3,4,5,7,10,11,16,17,30,31,33,39,41,43,44,45,46,47,48].includes(k)
@@ -326,6 +327,10 @@ function method(unlocked=false){
  else{invalidate('');$('waiting').textContent='Review the worksheet, choose your settings and run the analysis.'}
 }
 function draw(){
+ renderPlot()
+ decorate()
+}
+function renderPlot(){
  $('saveInterval').hidden=true
  if(!model)return
  const y=columns[$('response').value],x=columns[$('factor').value]
@@ -390,7 +395,12 @@ $('special').onchange=()=>{if(guided())run();else invalidate()}
 $('alternate').onchange=draw
 $('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden}
 $('plot').ondblclick=$('edit').onclick
-$('custom').oninput=$('color').oninput=draw
+$('custom').oninput=$('chartSub').oninput=$('chartFoot').oninput=$('color').oninput=draw
+$('reportFile').onclick=()=>{
+ if(!model)return
+ const [title,path,,,,,,why]=lessons[k]
+ reportFile({title,study:studies[k],comment:interpret(),theory:extra(k)?katex.renderToString(extra(k).formula,{displayMode:true,trust:false}):foundation(k),path,question:lessons[k][4],explanation:done.has(k)?why:'Complete the knowledge check to include its explanation.',download})
+}
 function download(name,text,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
