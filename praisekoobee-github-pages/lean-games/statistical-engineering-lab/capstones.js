@@ -1,4 +1,4 @@
-import {workshop,lessonsPlus,figure} from './workshop.js?v=life52'
+import {workshop,lessonsPlus,figure} from './workshop.js?v=qa20261228'
 import {capability,capabilityPlot} from './capability.js?v=laney21'
 import {fmt} from './methods.js?v=laney21'
 import {esc} from './plot.js?v=steps23'

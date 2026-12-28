@@ -22,7 +22,9 @@ export function life(k,y,x,z,param,table,stats){
  }
  if(k==='growth'){
   check(positive&&param>=end&&I.every(i=>!i||y[i]>y[i-1]),'Enter increasing cumulative event times for one system. The observation end must cover every event.')
-  const beta=n/sum(y.map(v=>Math.log(param/v))),eta=param/n**(1/beta)
+  const exposure=sum(y.map(v=>Math.log(param/v)))
+  check(exposure>0&&Number.isFinite(exposure),'The power-law shape has no finite estimate when all events occur at the observation end. Extend observation time or collect more failure history.')
+  const beta=n/exposure,eta=param/n**(1/beta)
   stats({'Shape':beta,'Scale':eta,'End time':param,'Rate at end':beta*n/param},'Power-Law Process · Maximum Likelihood')
   const t=[0,...y,param]
   return result({...curve(t,[0,...I.map(i=>i+1),n],'Cumulative hours','Cumulative failures'),kind:'scatter',other:t.map(v=>n*(v/param)**beta),primary:'Observed',otherName:'Power law'},'The fitted failure intensity '+(beta>1?'increases':beta<1?'decreases':'is constant')+' with age. Check for overhaul or duty-cycle changes before attributing the trend to repair quality.')
