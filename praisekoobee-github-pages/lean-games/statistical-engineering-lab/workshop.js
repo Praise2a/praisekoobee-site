@@ -1,3 +1,4 @@
+import {plans,quality,bones} from './qualityLab.js?v=quality38'
 import {joint,jointChart} from './multivariateSPC.js?v=joint36'
 import {regress,regression} from './regressionLab.js?v=reg35'
 import {advanced,anova} from './advancedAnova.js?v=av34'
@@ -8,14 +9,14 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=joint36'
+import {modules} from './modules.js?v=quality38'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:plans[key]?plans[key]:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({variablesPlan:['Lot size',2500],crossover:['Equivalence margin',.05],mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -27,7 +28,12 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(joint.includes(key)){
+ if(plans[key]){
+  $('confidence').hidden=key!=='precisionN'
+  $('standardCol').parentElement.hidden=cols.length<4
+  const names={precisionN:['Planning standard deviation','Margin of error'],fishbone:['Potential cause','Category','Verification action'],variablesPlan:['AQL (ppm)','RQL (ppm)','Lower specification limit','Historical standard deviation'],crossover:['Period 1','Period 2','Sequence']}[key]
+  names.forEach((v,i)=>$(['ylabel','xlabel','gageExtraLabel','standardLabel'][i]).textContent=v)
+ }else if(joint.includes(key)){
   $('ylabel').textContent='Characteristic (X₁)'
   $('xlabel').textContent='Characteristic (X₂)'
   $('gageExtraLabel').textContent='Subgroup ID'
@@ -66,7 +72,7 @@ function ranks(a){
 const ties=a=>sum(unique(a).map(v=>{const t=a.filter(x=>x===v).length;return t**3-t}))
 const requireValue=(v,msg='Insufficient variation. Check the selected columns.')=>{if(!v)throw Error(msg)}
 const show=v=>typeof v==='number'?fmt(v):esc(v??'')
-export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
+export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95){
  const {key:k,cols,family}=a,is=(...keys)=>keys.includes(k)
  const n=rows.length,I=seq(n),ids=indices.slice(0,cols.length)
  requireValue(n>=4&&new Set(ids).size===cols.length&&ids.every(i=>headers[i]),'Select distinct input columns and at least four rows.')
@@ -78,8 +84,8 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('ordinal3','nominal3','missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,joint.includes(k)||is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
+ const cat=is('fishbone','ordinal3','nominal3','missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('fishbone')||advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('fishbone','crossover')||joint.includes(k)||is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group&&!rollStudy(k)&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -112,7 +118,10 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(joint.includes(k)){
+ if(plans[k]){
+  const result=quality(k,y,x,z,ids.length>3?col(3,false):[],param,table,level)
+  chart=result.chart;note=result.note
+ }else if(joint.includes(k)){
   const result=jointChart(k,y,x,z,yn,xn,zn,param,table)
   chart=result.chart;note=result.note
  }else if(regress.includes(k)){
@@ -656,6 +665,7 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
 }
 
 export function figure({chart:c},title,color){
+ if(c.branches)return bones(c.branches)
  if(c.bwPanels)return controlPlot({panels:c.bwPanels},title,color)
  if(c.bwFit)return capabilityPlot({...c.bwFit,combined:true},title,color,c.yn)
  if(c.expanded)return msaPlot(c.expanded,title,color)

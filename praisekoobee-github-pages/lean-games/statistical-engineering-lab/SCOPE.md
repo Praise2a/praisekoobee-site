@@ -2,15 +2,11 @@
 
 ## 1. Coverage
 
-236 topics, 171 browser studies, 166 distinct study topics, 27 additional experiment topics, 4 projects and 39 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+236 topics, 175 browser studies, 170 distinct study topics, 27 additional experiment topics, 4 projects and 35 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
 
 ## 2. Statistical analyses still requiring exercises
 
-- [ ] Equivalence — 2 by 2 crossover
-- [ ] Power — Estimation precision
 - [ ] Capability — Johnson transformation
-- [ ] Quality tools — Cause and effect
-- [ ] Quality tools — Variables acceptance sampling
 - [ ] Reliability — Arbitrary censoring
 - [ ] Reliability — Distribution overview
 - [ ] Reliability — Accelerated life
@@ -66,7 +62,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson remains open.
 4. Reliability
 5. Multivariate
-6. Quality and sampling
+6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE
 8. Worksheet and graph editor
 9. Assistant and automation

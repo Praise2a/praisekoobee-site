@@ -41,7 +41,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson remains open.
 4. Reliability
 5. Multivariate
-6. Quality and sampling
+6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE
 8. Worksheet and graph editor
 9. Assistant and automation

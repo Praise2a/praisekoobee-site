@@ -1,0 +1,13 @@
+Cause,Category,Verification
+Impeder wear,Equipment,Measure impeder condition against service limits
+Cooling instability,Equipment,Review flow trend at the time of each reject
+Edge mismatch,Method,Compare setup records and edge alignment readings
+Incorrect speed,Method,Compare speed logs for matched pipe sizes
+Edge damage,Material,Trace incoming edge inspection by coil
+Strip camber,Material,Compare camber by supplier lot
+Training gap,People,Observe setup using the approved checklist
+Handover gap,People,Audit shift change records
+Probe drift,Measurement,Review reference block checks
+Sensor bias,Measurement,Run a blind reference study
+Coolant temperature,Environment,Match temperature logs to weld timestamps
+Contamination,Environment,Inspect samples for surface oil
