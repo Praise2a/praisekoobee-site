@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean Factory Floor Helper Guide | Lean Games</title>
+<meta name="description" content="A practical printable guide to running the Lean Factory Floor simulation, testing Lean improvements and interpreting production measures.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="../lab-help.css">
+<!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=0c578380"><script>document.documentElement.setAttribute("data-theme","light")</script></head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header class="topbar"><a href="./">← Lean Factory Floor</a><nav aria-label="Guide navigation"><a href="../help.html">All Lean Games helper guides</a></nav></header>
+<section class="hero">
+<p class="eyebrow">Lean Games · Helper guide</p>
+<h1>Lean Factory Floor</h1>
+<p>Manage a pump-set assembly line for one shift. Learn to improve customer delivery, flow and quality together, rather than making individual stations look busy.</p>
+<div class="header-actions"><a class="button primary" href="./">Open the game</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="tag-row"><span class="tag">Introductory</span><span class="tag">3D simulation</span><span class="tag">Four Lean improvements</span><span class="tag">Self-paced</span></div>
+</section>
+<main class="shell" id="main">
+<aside class="sidebar"><h2>In this guide</h2><nav aria-label="Chapters"><ul>
+<li><a href="#objective">1. Mission and objective</a></li>
+<li><a href="#controls">2. Controls and 3D view</a></li>
+<li><a href="#play">3. Play a complete shift</a></li>
+<li><a href="#changes">4. Four Lean changes</a></li>
+<li><a href="#measures">5. Interpret your results</a></li>
+<li><a href="#case">6. Worked factory case</a></li>
+<li><a href="#strategy">7. Improve and experiment</a></li>
+<li><a href="#transfer">8. Troubleshoot and apply</a></li>
+</ul></nav></aside>
+<div class="content">
+<section class="chapter" id="objective"><p class="chapter-no"><span>01</span> Mission</p><h2>Deliver 450 pump sets in a shift</h2>
+<p>The challenge is a five-station line with a seven-hour, fifteen-minute productive shift, six finished units in stock at the start and one customer order every 58 seconds. There are 240 seconds of work content per pump set, plus fetching parts, quality checks and any disruptions.</p>
+<div class="flow" aria-label="Production sequence"><b>1. Weld frame</b><span>→</span><b>2. Paint and cure</b><span>→</span><b>3. Mount motor</b><span>→</span><b>4. Fit pump and pipes</b><span>→</span><b>5. Test and pack</b><span>→</span><b>Finished goods</b></div>
+<div class="grid"><div class="card"><h3>Customer outcome</h3><p>Fill as many of the 450 orders on time as possible. Avoid making unnecessary excess stock.</p></div><div class="card"><h3>Process outcome</h3><p>Reduce line work in process (WIP), lead time, defects and time spent fetching parts without sacrificing customer delivery.</p></div></div>
+<p>This is an exploratory simulation, not a timed quiz or a graded assessment. There is no point score, penalty countdown or separate mission level; the performance measures are the result. You can repeat a shift or compare all sixteen configurations.</p>
+<div class="note"><b>Takt:</b> 26,100 available seconds ÷ 450 orders = <strong>58 seconds per order</strong>. Work content is not the same as takt: several stations work concurrently.</div>
+</section>
+<section class="chapter" id="controls"><p class="chapter-no"><span>02</span> Interface</p><h2>Find your way around the floor</h2>
+<div class="table-wrap" role="region" aria-label="Game controls" tabindex="0"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>Run / Pause / Run again</td><td>Start the initially paused shift, pause its clock, or replay a completed shift with the current settings.</td></tr>
+<tr><td>Restart</td><td>Return to shift time zero and stay paused. Your four improvement settings are retained.</td></tr>
+<tr><td>Finish shift</td><td>Simulate the rest of the shift immediately. Read the completion summary and final numbers.</td></tr>
+<tr><td>30×, 120×, 480×</td><td>Change simulation speed. Choose 30× for closer observation and 480× for quick comparisons.</td></tr>
+<tr><td>Camera toolbar</td><td>Whole plant, Weld, Paint, Assembly, Finished goods, Dock and Yard jump to useful viewpoints. Turn left/right and +/− buttons orbit and zoom.</td></tr>
+<tr><td>Drag, scroll, keyboard</td><td>Drag to orbit, scroll to zoom; focus the 3D canvas and use arrow keys to move the camera. H hides or shows panels while focus is in the game.</td></tr>
+<tr><td>Vehicles / Hide panels</td><td>Toggle truck and forklift animation or clear the panels for a larger floor view. Vehicle animation illustrates material handling; switching it does not alter production totals.</td></tr>
+<tr><td>Numbers / Terms</td><td>Numbers shows live KPIs, station states, utilization and events. Station shortcuts jump to a station; Terms explains the Lean vocabulary.</td></tr>
+</tbody></table></div>
+<p>On phones, open <b>Controls</b> or <b>Numbers</b> using the toolbar; Run and Finish shift are also available in the lower strip. Use the camera buttons for predictable touch navigation. If WebGL is unavailable, the 3D controls are hidden and the numerical simulation remains playable.</p>
+</section>
+<section class="chapter" id="play"><p class="chapter-no"><span>03</span> Walkthrough</p><h2>Run the baseline and improve it</h2>
+<ol class="steps">
+<li><strong>Establish the baseline.</strong> Open the game. Leave all four improvements off. Note the shift clock and customer demand.</li>
+<li><strong>Observe the bottleneck.</strong> Press Run at 30× or 120×. Explore Weld, Paint and Assembly views. Observe queues forming and workers waiting or fetching parts. Pause to inspect numbers and events.</li>
+<li><strong>Finish and record.</strong> Select Finish shift. Write down delivery, WIP, lead time, first-pass yield and stock. Scroll below the floor to read the average of ten shifts.</li>
+<li><strong>Change one variable.</strong> Enable Balance the line only. The shift restarts from zero with the same random seed; a paused shift stays paused. Run or Finish shift.</li>
+<li><strong>Compare results.</strong> Compare the ten-shift average with the all-off column. Record what improved and what did not. Try Pull, Point of use and Jidoka individually, switching the previous improvement off first.</li>
+<li><strong>Combine the changes.</strong> Enable all four and Finish shift. Compare the combined result against the baseline and single changes, then open Show all 16 combinations.</li>
+<li><strong>Reflect and replay.</strong> Select Restart or Run again to repeat the setup. Identify one change you would pilot in a real process and the measures you would monitor.</li>
+</ol>
+<p class="note">Changing a switch starts a new shift rather than applying the change midway. The random seed is the same, but changes in event sequence mean individual random draws need not correspond exactly. The clock pauses when the browser tab is hidden.</p>
+</section>
+<section class="chapter" id="changes"><p class="chapter-no"><span>04</span> Improvement levers</p><h2>Understand the four switches</h2>
+<div class="table-wrap" role="region" aria-label="Improvement assumptions" tabindex="0"><table><thead><tr><th scope="col">Switch</th><th scope="col">Model assumption</th><th scope="col">Observe</th></tr></thead><tbody>
+<tr><td>Balance the line</td><td>Mean work times of 38, 52, 34, 66, 50 seconds become 48 seconds each. Total remains 240 seconds.</td><td>Less waiting on the original pump-fitting constraint; higher output.</td></tr>
+<tr><td>Pull, with two cards between stations</td><td>Each waiting buffer drops from 12 to 2 units. Completed work waits if the next buffer is full; the first station needs room before starting. Finished-line buffer is card-limited as well.</td><td>Less WIP, shorter lead time; remaining constraints become visible.</td></tr>
+<tr><td>Parts at the point of use (5S)</td><td>Part fetching drops from 9 to 1 second per cycle. Missing-part searches occur in 8% versus 1% of cycles; each search takes 30 seconds.</td><td>Less motion and searching; additional productive capacity.</td></tr>
+<tr><td>Stop and fix at the source (jidoka)</td><td>Checks add 2 seconds per cycle. The model assumes a 2.5% defect chance per station, 95% detection at source, and a 40-second stop to correct a caught defect.</td><td>More visible stops, fewer defects sent to rework. Capacity may initially fall.</td></tr>
+</tbody></table></div>
+<p>These switches demonstrate complementary mechanisms. Pull does not fix a slow constraint. Balancing does not remove poor quality. Parts at point of use does not make a defect acceptable. Jidoka needs enough capacity to absorb stops while protecting delivery.</p>
+</section>
+<section class="chapter" id="measures"><p class="chapter-no"><span>05</span> Measures</p><h2>Read the numbers, not just the animations</h2>
+<div class="table-wrap" role="region" aria-label="KPI formulas" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Meaning and calculation</th></tr></thead><tbody>
+<tr><td>Orders filled on time</td><td>Filled orders ÷ orders requested × 100. Missed orders are not subsequently credited as on-time.</td></tr>
+<tr><td>Good units shipped</td><td>Count of filled orders. Includes available opening stock and units returning from rework, not merely new production.</td></tr>
+<tr><td>Work in process</td><td>Units on the production line and in waiting buffers. Excludes finished goods and the separate rework loop.</td></tr>
+<tr><td>Lead time</td><td>Time from entering to leaving the line. Live tile averages up to the last 30 completed units; comparison table averages each shift's completed-unit mean over ten shifts.</td></tr>
+<tr><td>First-pass yield (FPY)</td><td>Good first-pass units ÷ all units completing the line × 100. Reworked units are not credited as first-pass good.</td></tr>
+<tr><td>Finished stock</td><td>Good units remaining in storage or the finished-line buffer. Starts at six units.</td></tr>
+<tr><td>Fetching and searching</td><td>Elapsed labor minutes spent fetching or searching for materials, summed across stations. Search events have their own count.</td></tr>
+<tr><td>Stops to fix defects</td><td>Defects caught and corrected by jidoka. A high count can reveal underlying quality problems rather than prove a worse outcome.</td></tr>
+<tr><td>Station time</td><td>Busy, blocked and starved time as shares of elapsed shift time. Busy includes fetching, processing and defect checks/stops. Blocked means a finished unit cannot move; starved means the station waits for work or permission to start.</td></tr>
+<tr><td>Rework labor</td><td>Modeled at 0.25 hour per unit sent to rework. Rework returns to stock after a 900-second delay.</td></tr>
+</tbody></table></div>
+<p>Use the event log to understand missed orders, searches and defects; station status labels indicate where work or waiting occurs. A fully busy line is not automatically effective. Prioritize on-time orders, quality and reasonable inventory.</p>
+</section>
+<section class="chapter" id="case"><p class="chapter-no"><span>06</span> Worked case</p><h2>Reproduce a comparison with actual model numbers</h2>
+<p>These examples use the game's illustrative assumptions and its fixed live seed (3), and the comparison table's ten seeds (1–10). They are simulation results, not observed plant performance.</p>
+<h3>One baseline shift</h3>
+<ul>
+<li>340 orders filled of 450: 340 ÷ 450 × 100 = <b>75.6%</b> on time (display rounds to 76%). 110 orders missed.</li>
+<li>336 units completed the production line, 287 passed without rework and 49 were sent to rework. FPY = 287 ÷ 336 × 100 = <b>85.4%</b>.</li>
+<li>Modeled rework labor = 49 × 0.25 = <b>12.25 hours</b>. End-of-shift line WIP is 41 units; finished stock is zero.</li>
+</ul>
+<h3>Ten-shift average, same model</h3>
+<div class="table-wrap" role="region" aria-label="Ten-shift results" tabindex="0"><table><thead><tr><th scope="col">Setup</th><th scope="col">Delivery %</th><th scope="col">End WIP</th><th scope="col">Mean lead time (min)</th><th scope="col">FPY %</th><th scope="col">End stock</th></tr></thead><tbody>
+<tr><td>All off</td><td>74.9</td><td>40.8</td><td>43.9</td><td>87.6</td><td>0.3</td></tr>
+<tr><td>Balance only</td><td>94.5</td><td>17.0</td><td>12.2</td><td>87.7</td><td>1.1</td></tr>
+<tr><td>Pull only</td><td>75.6</td><td>9.8</td><td>12.3</td><td>87.8</td><td>0.1</td></tr>
+<tr><td>Point of use only</td><td>86.5</td><td>40.6</td><td>39.8</td><td>87.7</td><td>0.6</td></tr>
+<tr><td>Jidoka only</td><td>72.7</td><td>40.7</td><td>44.9</td><td>99.6</td><td>0.0</td></tr>
+<tr><td>All four on</td><td>100.0</td><td>10.8</td><td>10.2</td><td>99.4</td><td>4.4</td></tr>
+</tbody></table></div>
+<p>Pull alone reduces end WIP by (40.8 − 9.8) ÷ 40.8 = <b>76.0%</b>, with only a small delivery change. Jidoka alone improves first-pass yield but decreases delivery. All four together deliver every order in these ten shifts. The game rounds some displayed values differently.</p>
+<h3>Check Little's law</h3>
+<p>The baseline time-average WIP is 36.12 units and mean line output is 333 units per 435 available minutes. Throughput = 333 ÷ 435 ≈ 0.766 units/minute. Estimated lead time = 36.12 ÷ 0.766 ≈ <b>47.2 minutes</b>. The measured completed-unit mean is 43.9 minutes. Finite shifts begin with empty line WIP and end with unfinished units, so these measures need not match exactly. Do not substitute end WIP into the steady-state relationship.</p>
+</section>
+<section class="chapter" id="strategy"><p class="chapter-no"><span>07</span> Strategy</p><h2>Learn by making controlled changes</h2>
+<div class="grid"><div class="card"><h3>Start with the system constraint</h3><p>Station 4 has the longest baseline work content. Investigate its cycle time and upstream queues before optimizing already faster stations.</p></div><div class="card"><h3>Improve availability of parts</h3><p>Compare missing-part searches and total fetching time before and after 5S. Avoid mistaking extra motion for productive work.</p></div><div class="card"><h3>Control inventory</h3><p>Compare Push with Pull and observe smaller buffers. A reduction in WIP without delivery improvement can still be valuable, but monitor both.</p></div><div class="card"><h3>Build quality into work</h3><p>Compare FPY, rework hours and delivery before and after jidoka. Then combine it with the capacity improvements.</p></div></div>
+<h3>Practice questions</h3>
+<ul><li>Which single change delivers the greatest increase in orders filled in your run?</li><li>Can the line make excess inventory when balanced and supplied with point-of-use materials but without pull? Check finished stock against customer demand.</li><li>Why might a station with low busy time be correctly paced instead of underperforming?</li><li>When would you prioritize reducing rework even if the immediate delivery count falls?</li></ul>
+<p>Write a short conclusion with baseline, chosen setup, delivery, WIP, lead time, FPY and stock. Explain the tradeoff that made your chosen setup preferable.</p>
+</section>
+<section class="chapter" id="transfer"><p class="chapter-no"><span>08</span> Transfer</p><h2>Troubleshoot and apply the learning at work</h2>
+<dl><dt>Nothing moves when I open the game.</dt><dd>The shift starts paused. Press Run. If panels are hidden, select Show panels. On a phone, use the lower Run button.</dd>
+<dt>The 3D picture is unavailable or slow.</dt><dd>Continue using the Numbers panel and Finish shift; the engine works without WebGL. Toggle Vehicles off to reduce decorative motion, or select a closer camera preset.</dd>
+<dt>The live shift and ten-shift table differ.</dt><dd>This is expected: the visible shift uses a specific seed, while the table averages ten seeds. Live lead time is a rolling value.</dd>
+<dt>My production improvement did not help every measure.</dt><dd>Compare customer delivery, quality and inventory together; inspect the log and bottleneck before adding another switch.</dd></dl>
+<h3>Transfer to a real process</h3>
+<ul class="checklist"><li>Map the actual sequence and identify customer demand, available time and constraints.</li><li>Measure cycles, travel, queues, defects and rework across representative shifts.</li><li>Engage operators to design safe standard work, ergonomic point-of-use storage and a replenishment system.</li><li>Pilot under approved procedures, measure results over time and adjust with Plan–Do–Check–Act.</li></ul>
+<div class="warning"><b>Training boundary.</b> The model uses one product, steady demand, simplified random variability, unlimited raw material and no equipment breakdowns or changeovers. Changes are instantaneous and free. The 3D scene is illustrative, not a plant layout, safety plan or validated investment model. Real changes require risk assessment, engineering, workforce participation and verification.</div>
+<a class="back" href="#main">Back to chapters ↑</a>
+</section>
+</div></main>
+<footer>Lean Factory Floor · Lean Games Helper Guide · For learning and training. <a href="../help.html">All helper guides</a></footer>
+</body></html>

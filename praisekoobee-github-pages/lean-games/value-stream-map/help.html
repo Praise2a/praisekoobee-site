@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Walk a steel-tube chair plant, map the current state, redesign flow and test whether a leaner future state can actually meet customer demand.">
+<title>Helper Guide · Value Stream Map Builder</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../lab-help.css">
+<!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=0c578380"><script>document.documentElement.setAttribute("data-theme","light")</script></head>
+<body>
+<a class="skip" href="#main">Skip to handbook</a>
+<header class="topbar"><span class="brand">Praise Koobee · Lean Games</span><nav aria-label="Game navigation"><a href="./">Open game →</a><a href="../">All Lean Games</a><a href="../help.html">All Helper Guides</a></nav></header>
+<section class="hero" aria-labelledby="title"><p class="eyebrow">Player handbook · Lean Games</p><h1 id="title">Value Stream Map Builder Helper Guide</h1><p>Walk a steel-tube chair plant, map the current state, redesign flow and test whether a leaner future state can actually meet customer demand.</p><div class="header-actions"><a class="button primary" href="./">Open the game →</a><button class="button" type="button" onclick="window.print()">Print / Save guide as PDF</button></div><div class="tag-row"><span class="tag">6 guided stages</span><span class="tag">14 observation points</span><span class="tag">40-day comparison</span><span class="tag">Free build &amp; printable maps</span></div></section>
+<div class="shell"><nav class="sidebar" aria-label="Guide chapters"><h2>In this guide</h2><ul><li><a href="#start">01 · Quick start</a></li><li><a href="#controls">02 · Navigation &amp; controls</a></li><li><a href="#walk">03 · Current state</a></li><li><a href="#metrics">04 · Worked calculations</a></li><li><a href="#design">05 · Future-state design</a></li><li><a href="#run">06 · Run &amp; interpret</a></li><li><a href="#free">07 · Free build</a></li><li><a href="#transfer">08 · Practice &amp; pitfalls</a></li></ul></nav><main class="content" id="main">
+<section class="chapter" id="start"><p class="chapter-no"><span>01</span> Quick start</p><h2>Follow the product from customer to supplier</h2>
+
+<p class="lead">Prairie Seating makes stacking steel-tube chairs for Northline Furniture. Orders average 1,050 chairs each day, but the plant misses deliveries. The exercise connects physical stock, production information and capacity on a single map.</p>
+<ol class="steps"><li><strong>Choose Guided.</strong> Select <span class="key">Start the walk</span> and investigate the plant. Experienced learners may select <span class="key">I know VSM: show me the finished current map</span> to begin the interpretation questions.</li><li><strong>Collect and draw.</strong> Record the fourteen observations; construct the data boxes, inventories, and information flow.</li><li><strong>Interpret and redesign.</strong> Work through the map questions, then choose pull links, pacemaker, levelling and process improvements.</li><li><strong>Test, compare and save.</strong> Check your design, run both plants for 40 days, examine the review, and save your map.</li></ol>
+<div class="note"><strong>Success is not simply lower inventory.</strong> Reduce lead time and unnecessary work in progress while meeting delivery demand, maintaining capacity and avoiding contradictory scheduling rules. Free build is an alternative sandbox, not an additional compulsory stage.</div>
+
+</section>
+<section class="chapter" id="controls"><p class="chapter-no"><span>02</span> Navigation &amp; controls</p><h2>Move between the plant, map and results</h2>
+
+<div class="table-wrap"><table><thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>Whole plant, Receiving, Cut, Bend, Weld, Coat, Assembly, Shipping, Office, Yard, From above</td><td>Focus the camera on a location. Drag to orbit; scroll or pinch to zoom. Named station labels can also focus the camera.</td></tr>
+<tr><td>Numbered walk markers / Go</td><td>Open one observation. Select Write it on the clipboard to record it. Recorded items have a check mark; Again revisits them.</td></tr>
+<tr><td>Plant / Split / Map, full width</td><td>Switch between the 3D facility, the plant plus map, and a full-width map. Steps or the editor toggle brings the working panel back on smaller screens.</td></tr>
+<tr><td>Current state / Future state / Run</td><td>Choose the map or run-results tab. Before reaching the design/run stage in Guided, previews are not the completed analysis.</td></tr>
+<tr><td>Show current plant / Show future plant</td><td>Switch the physical model during Guided. The selected map and physical view can be viewed separately.</td></tr>
+<tr><td>Vehicles: on/off</td><td>Reduce ambient vehicle and people motion; it does not change the mathematical model.</td></tr>
+<tr><td>Zoom in / Fit / Save as PNG / Print</td><td>Inspect and export the active map.</td></tr>
+</tbody></table></div><p>On a phone, use the Steps/editor button to alternate between instructions and the facility. The map can scroll inside its panel. If WebGL is unavailable, the checklist, mapping tools and numerical run still work using the same data.</p>
+
+</section>
+<section class="chapter" id="walk"><p class="chapter-no"><span>03</span> Current state</p><h2>Collect facts, then construct the map</h2>
+
+<div class="flow"><b>Tube store</b><span>→</span><b>Cut</b><span>→</span><b>Bend</b><span>→</span><b>Weld</b><span>→</span><b>Powder coat</b><span>→</span><b>Assemble &amp; pack</b><span>→</span><b>Shipping</b></div>
+<p>Collect the customer, supplier, production control office, five processes and six inventories. One pallet represents 100 chairs. Note cycle time (seconds per chair), changeover (seconds), uptime, operators and batch size. Capacity is calculated separately from cycle time.</p>
+<ol class="steps"><li><strong>Record all fourteen points.</strong> Use each marker or Go, then Write it on the clipboard. Collect everything for me is available if you need to bypass the walk.</li><li><strong>Draw the current-state map.</strong> Select the appropriate customer, supplier, process and information-flow symbols. Complete the data boxes and inventory counts from the recorded observations; the optional fill-from-notes controls show the source values.</li><li><strong>Complete the timeline.</strong> Distinguish the days spent waiting in inventory from seconds spent processing. Use the Read the map questions to identify takt, bottleneck and the primary source of delay.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Current step</th><th>Cycle</th><th>Changeover</th><th>Uptime</th><th>Batch</th></tr></thead><tbody><tr><td>Cut</td><td>22 s</td><td>1,200 s</td><td>95%</td><td>500</td></tr><tr><td>Bend</td><td>35 s</td><td>1,800 s</td><td>90%</td><td>300</td></tr><tr><td>Weld</td><td>48 s</td><td>900 s</td><td>85%</td><td>200</td></tr><tr><td>Coat</td><td>30 s</td><td>2,700 s</td><td>92%</td><td>400</td></tr><tr><td>Assembly</td><td>40 s</td><td>300 s</td><td>98%</td><td>100</td></tr></tbody></table></div>
+
+</section>
+<section class="chapter" id="metrics"><p class="chapter-no"><span>04</span> Worked calculations</p><h2>Calculate what the map actually means</h2>
+
+<p>Illustrative baseline data from the guided game: two productive shifts of 7.5 hours, giving 54,000 seconds/day. Demand averages 1,050 chairs/day.</p>
+<div class="grid"><article class="card"><h3>Takt time</h3><p>54,000 ÷ 1,050 = <span class="metric">51.43 seconds/chair</span>. Customer takt is not the speed of any single machine.</p></article><article class="card"><h3>Effective weld capacity</h3><p>54,000 × 0.85 ÷ (48 + 900 ÷ 200) = <span class="metric">874.29 chairs/day</span>. Capacity is about 176 chairs/day below demand.</p></article><article class="card"><h3>Inventory waiting</h3><p>(2,100 + 1,500 + 2,100 + 1,000 + 900 + 1,600) ÷ 1,050 = <span class="metric">8.762 days</span>.</p></article><article class="card"><h3>Processing and lead time</h3><p>22 + 35 + 48 + 30 + 40 = 175 seconds. Add 175 ÷ 54,000 days to inventory waiting, giving <span class="metric">8.765 days</span> total. Processing is about 0.037% of that time.</p></article></div>
+<p>Capacity values use productive time × uptime divided by cycle time plus changeover time spread over the batch. Smaller lots improve responsiveness but spread setup over fewer units. A future-state lane or supermarket map counts its designed maximum, while the simulation measures actual stock. The model treats all cycle time as processing when displaying the value-adding share; in a real study, classify each element of work by customer value first.</p>
+
+</section>
+<section class="chapter" id="design"><p class="chapter-no"><span>05</span> Future-state design</p><h2>Build pull and capacity together</h2>
+
+<ol class="steps"><li><strong>Choose finished goods policy.</strong> A supermarket protects a varying order pattern with capped stock; direct-to-truck needs reliable flow and enough capacity.</li><li><strong>Choose FIFO lanes.</strong> Cut-to-bend and bend-to-weld can move small containers in sequence; a full lane prevents further upstream release.</li><li><strong>Choose supermarkets.</strong> Weld-to-coat and coat-to-assembly allow withdrawal of the needed colour and replenishment by kanban. A daily tube-store replenishment reduces raw-stock coverage.</li><li><strong>Choose one pacemaker.</strong> Schedule assembly close to the customer; upstream work replenishes what is withdrawn. Leaving the weekly schedule at every process overrides limits in this model.</li><li><strong>Level the mix.</strong> With a pack-out of 50 chairs, pitch is 50 × 51.43 ÷ 60 = <span class="metric">42.86 minutes</span>. Smaller pitches demand shorter changeovers.</li><li><strong>Improve processes.</strong> Select appropriate SMED, weld standard work and planned fixture care. Check my design reports capacity gaps and contradictory scheduling.</li></ol>
+<div class="note"><strong>Experiment:</strong> Show me one that works (on the first design question) loads a reference with a finished-goods supermarket, cut–bend and bend–weld lanes, three supermarket choices, assembly pacemaker, 50-chair levelling and the six non-capital improvements. Do not assume this is the cheapest possible real plant design. Try removing one improvement or switching the pacemaker, then check again.</div>
+
+</section>
+<section class="chapter" id="run"><p class="chapter-no"><span>06</span> Run &amp; interpret</p><h2>Compare realistic performance, not just the drawing</h2>
+
+<p>Select Run both plants for 40 days after Check my design. Both scenarios start from existing inventory and face the same order pattern. Play/Pause, Restart, the day slider, 0.5×/1×/2×/4× and Current plant/Future plant let you replay the comparison. Include two breakdowns adds four hours of weld downtime on day 10 and three hours of coating downtime on day 22. Select See the review when ready.</p>
+<div class="table-wrap"><table><caption>Illustrative reference output, 40 days with both breakdowns (rounded)</caption><thead><tr><th>Metric</th><th>Current</th><th>Reference future</th></tr></thead><tbody><tr><td>Map lead time</td><td>8.77 days</td><td>1.77 days</td></tr><tr><td>Run lead time, last ten days</td><td>15.15 days</td><td>1.75 days</td></tr><tr><td>Stock in plant, last ten days</td><td>15,901</td><td>1,839 chairs</td></tr><tr><td>Orders due shipped on time, last ten days</td><td>83.3%</td><td>100%</td></tr><tr><td>Whole run shipped of ordered</td><td>91.0%</td><td>100%</td></tr><tr><td>Days shipping short</td><td>22</td><td>0</td></tr></tbody></table></div>
+<p>The current weld constraint creates a growing queue and customer shortfalls. Initial finished inventory hides the shortage at first. The reference future state increases capacity at weld and uses controlled replenishment; stock and lead time fall while shipments improve. Takt remains unchanged: the customer did not change the order.</p>
+<p>There is no points-based pass mark in this game. The review flags design weaknesses and shows performance. Use Change the design to revise and Start over for a new guided attempt. Save the future map as PNG, save the current map, or print a map for comparison.</p>
+
+</section>
+<section class="chapter" id="free"><p class="chapter-no"><span>07</span> Free build</p><h2>Adapt the map to another process</h2>
+
+<ol class="steps"><li><strong>Switch to Free build.</strong> Choose the chair plant, bracket shop, carton line or Blank map under Start from, then Load it.</li><li><strong>Set the current map.</strong> Enter daily demand, available seconds/day, names, cycle and changeover times, uptime percentage, lot sizes, people, stocks and supplier/customer shipment intervals. Choose a process tab or a process on the map to edit it.</li><li><strong>Create the future state.</strong> Copy current to future, then change the future process, inventory, FIFO/supermarket limits, information flow, pacemaker and Kaizen bursts. Use Undo/Redo for edits.</li><li><strong>Compare.</strong> Choose Include two breakdowns if appropriate, then Run both maps for 40 days. If you edit after a run, rerun for updated results. Dates with no scheduled shipment have no on-time shipment percentage.</li></ol>
+<p>The animated facility depicts the chair plant even when a different product or process name is entered. The numerical map and comparison use your edited inputs; the 3D scene is not a custom factory designer. Save or print both maps before leaving.</p>
+
+</section>
+<section class="chapter" id="transfer"><p class="chapter-no"><span>08</span> Practice &amp; pitfalls</p><h2>Turn the exercise into a process-improvement review</h2>
+
+<ul class="checklist"><li>Start with independently observed cycle times and production order, not desired targets.</li><li>Make capacities at least equal to demand before shrinking buffers. Do not confuse a full FIFO lane with an unconstrained pile.</li><li>Place the single schedule where customer demand can govern downstream flow; use replenishment upstream.</li><li>Reduce changeover before forcing tiny lots; test downtime and order variation.</li><li>Measure both inventory and customer delivery, and show current versus proposed states on the same basis.</li></ul>
+<div class="warning"><strong>Real-world limits:</strong> The model is deterministic, with invented data, two optional fixed breakdowns and simplified supplier replenishment. It excludes costs, variable staffing, quality loss, supplier delays, overtime, and safety risks. Do not use it alone for investment, production or safety decisions.</div><p><strong>Practice:</strong> Compare the reference design with (1) no weld quick changeover, (2) no assembly quick changeover and a 20-chair pitch, and (3) the weekly schedule left in place. Write one observed consequence, one causal explanation and one countermeasure for each.</p>
+
+</section>
+<a class="back" href="#title">Back to top ↑</a>
+</main></div>
+<footer>Praise Koobee · Lean Games · Illustrative learning simulation. <a href="../help.html">All Helper Guides</a></footer>
+</body>
+</html>

@@ -250,3 +250,6 @@ html footer .ft li{margin:0 0 13px!important}
 :root[data-theme="light"] .cfg figure figcaption{color:#33516a}
 :root[data-theme="light"] :is(.lg-chip,a.tl,.pk-tags span,.chip){font-size:13.5px!important}
 :root[data-theme="light"] .cs-card p,:root[data-theme="light"] a.cs-card p{font-size:15px;line-height:1.6}
+/* Filled links keep light text (the generic link colour was winning) */
+:root[data-theme="light"] :is(.km-views a.on,.km-views a[aria-current],.lg-guide-hub a){color:#fff!important}
+:root[data-theme="light"] .lg-quickpaths small{color:#33516a!important;display:block;font-size:13px;margin-top:4px}
