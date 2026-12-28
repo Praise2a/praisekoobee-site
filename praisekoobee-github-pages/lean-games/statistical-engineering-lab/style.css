@@ -79,3 +79,15 @@ body:has(#challenge:not([hidden])) :is([data-remove],#undo){display:none}
 .pathRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e0e9ed;padding:7px 0}
 .pathRow strong{font-size:14px;flex:1 1 200px}
 .pathRow button{margin:0}
+
+/* Supply the shared navigation palette within the lab. */
+body .nav,body .menu{--paper:#f7fcff;--line:#365567;--muted:#c4d7e1;--panel:#123449;--panel-2:#1c475f;--accent:#89ede0;--t4:#c1d7e4;--c-45403a:#547483;--body:system-ui,sans-serif;--display:system-ui,sans-serif;color:var(--paper);background:#0c2433}
+body .nav .wrap{width:94%;max-width:1280px;margin:auto}
+.nav a.brand,footer a.brand{color:var(--paper);display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;white-space:nowrap}
+.brand .mono{display:inline-grid;place-items:center;border:1px solid var(--accent);color:var(--accent);height:36px;width:36px;border-radius:5px}
+.brand .bname small{font-size:inherit;color:inherit;margin-left:4px}
+body .nav .btn,body .menu .btn{display:inline-flex;background:var(--accent);color:#0a2838;border-radius:5px;font-size:14px;font-weight:650;text-decoration:none;padding:10px 14px}
+body .nav .navtoggle{margin-left:auto;margin-right:0}
+body footer{--line:#c7d8e0;--muted:#364f64;--paper:#15334d;--accent:#00685e;--body:system-ui,sans-serif}
+@media(max-width:1099px){body .nav .navcta.btn{display:none}}
+@media print{body .nav,body .menu,body footer{display:none!important}}
