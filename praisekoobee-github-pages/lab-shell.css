@@ -56,3 +56,24 @@ html body>footer:has(.ft) .ft div:nth-child(3){grid-column:auto!important}
 }
 html body>footer:has(.ft) .ft ul{display:block!important;gap:0!important}
 html body>footer:has(.ft) .ft li{margin:0 0 13px!important}
+:root[data-theme="light"] a.pk-fw{color:#18344b;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+:root[data-theme="light"] a.pk-fw::after{color:#08736a}
+:root[data-theme="light"] a.pk-fw:hover,:root[data-theme="light"] a.pk-fw:focus-visible,:root[data-theme="light"] a.pk-fw.on{border-color:#08736a;box-shadow:0 8px 20px rgba(12,36,51,.14);transform:translateY(-2px)}
+/* Advisory service cards: even padding, matching rows across the three, a real "open" button */
+:root[data-theme="light"] .adv-cols{gap:24px;border-top:0}
+:root[data-theme="light"] .adv-col,:root[data-theme="light"] .adv-col+.adv-col{padding:30px 30px 26px;border:1px solid #d0dee7;border-left:1px solid #d0dee7;box-sizing:border-box;box-shadow:0 1px 2px rgba(12,36,51,.04)}
+:root[data-theme="light"] .adv-col>p{max-width:none}
+:root[data-theme="light"] .adv-col details{margin:20px 0 0}
+:root[data-theme="light"] .adv-col summary{border:1px solid #08736a;border-radius:8px;padding:12px 16px;min-height:0;justify-content:space-between;color:#08736a;font-weight:700;background:#f3faf9;transition:background .15s,color .15s}
+:root[data-theme="light"] .adv-col summary:hover{background:#08736a;color:#fff;text-decoration:none}
+:root[data-theme="light"] .adv-col details[open] summary{background:#08736a;color:#fff}
+@media (min-width:901px){
+:root[data-theme="light"] .adv-cols{grid-template-rows:auto}
+:root[data-theme="light"] .adv-col{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start}
+:root[data-theme="light"] .adv-col details{align-self:end}
+}
+/* even inner padding on white bars and boxes (found by measuring text-to-edge distance in every white card) */
+:root[data-theme="light"] .lsx-bar,:root[data-theme="light"] .gl-bar,:root[data-theme="light"] .ssx-bar{padding:18px 22px!important;box-sizing:border-box}
+:root[data-theme="light"] .lt-buy{padding:20px 18px!important;box-sizing:border-box}
+:root[data-theme="light"] .lsx-card p,:root[data-theme="light"] .lsx-card .lsx-desc{color:#3f5a6b}
+@media (max-width:640px){:root[data-theme="light"] .lsx-bar,:root[data-theme="light"] .gl-bar,:root[data-theme="light"] .ssx-bar{padding:16px 16px!important}}
