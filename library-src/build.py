@@ -133,8 +133,24 @@ TEMPLATES=[
   preview=False),
 ]
 
+# cover palettes: original (dark) colours -> new colours. Same hexes as the options Praise picked from.
+_BASE={'sheet':'#0F0E0D','edge':'#F3EEE6','ttl':'#F3EDE4','acc':'#CDB894','mut':'#8D816C','sub':'#A8977A','foot':'#9A8F7D','l1':'#34302B','l2':'#38332D'}
+PAL={
+ 'navy':dict(sheet='#12324A',edge='#FFFFFF',ttl='#FFFFFF',acc='#89EDE0',mut='#89EDE0',sub='#B9D3E2',foot='#B9D3E2',l1='#3B5B73',l2='#4A6C85',band=None,nm='navy sheet with mint lettering'),
+ 'white':dict(sheet='#FFFFFF',edge='#C3D3DE',ttl='#12324A',acc='#08736A',mut='#08736A',sub='#4A6579',foot='#4A6579',l1='#D0DEE7',l2='#B5C9D6',band='#08736A',nm='white sheet with a teal band'),
+ 'teal':dict(sheet='#08736A',edge='#FFFFFF',ttl='#FFFFFF',acc='#A2E6DD',mut='#A2E6DD',sub='#D3F2EE',foot='#D3F2EE',l1='#3A938B',l2='#58A79F',band=None,nm='teal sheet'),
+}
+def _paint(g,pk,x,y,w,h):
+    P=PAL[pk]
+    # two-step swap so one colour is never remapped twice
+    for i,k in enumerate(_BASE): g=g.replace(_BASE[k],'@@%d@@'%i)
+    for i,k in enumerate(_BASE): g=g.replace('@@%d@@'%i,P[k])
+    g=g.replace('Cormorant Garamond,Georgia,serif','IBM Plex Sans,Arial,sans-serif').replace('font-style="italic"','')
+    if P['band']:
+        g=g.replace('<line x1="%.1f"'%(x+.13*w),'<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/><line x1="%.1f"'%(x,y,w,.045*h,P['band'],x+.13*w),1)
+    return g
 _SID=[0]
-def _cover(x,y,w,h,kind,lines,ed):
+def _cover(x,y,w,h,kind,lines,ed,pk='navy'):
     s=w/168.0; F='font-family="IBM Plex Sans,Arial,sans-serif"'; S='font-family="Cormorant Garamond,Georgia,serif"'
     g='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#000" opacity=".30" filter="url(#sh)"/>'%(x+3*s,y+5*s,w,h)
     g+='<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F3EEE6"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#0F0E0D"/>'%(x+1.8*s,y+1.8*s,w,h,x,y,w,h)
@@ -180,24 +196,27 @@ def _cover(x,y,w,h,kind,lines,ed):
         bw=.17*w; bh=22*s
         g+='<g fill="none" stroke="#8D816C" stroke-width=".8"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></g>'%(dx,dy-bh,bw,bh*.55,dx,dy-bh*.4,bw,bh*.4,dx+bw+3*s,dy-bh,bw,bh)
     g+='<text x="%.1f" y="%.1f" %s font-size="%.1f" fill="#9A8F7D">Praise Koobee</text>'%(lx,y+.945*h,S,6.4*s)
-    return g
+    return _paint(g,pk,x,y,w,h)
 _SN=[0]
 def _scene(label,covers):
     _SN[0]+=1; n=_SN[0]
-    s=('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0EAE1"/><stop offset="1" stop-color="#E7E0D5"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CEBF"/><stop offset="1" stop-color="#CCC1B0"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+    s=('<svg viewBox="0 0 453 287" role="img" aria-label="%s"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF4F8"/><stop offset="1" stop-color="#E1EBF2"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFDDE7"/><stop offset="1" stop-color="#C0D1DD"/></linearGradient><filter id="sh" x="-20%%" y="-20%%" width="140%%" height="140%%"><feGaussianBlur stdDeviation="4"/></filter></defs>'
             '<rect width="453" height="287" fill="url(#bg)"/><rect y="244" width="453" height="43" fill="url(#fl)"/><rect y="244" width="453" height="1" fill="#000" opacity=".08"/>%s</svg>')%(label,covers)
     for k in ('bg','fl','sh'): s=s.replace('id="%s"'%k,'id="%s%d"'%(k,n)).replace('url(#%s)'%k,'url(#%s%d)'%(k,n))
     return s
 L5=['5S Audit','Checklist']; L3=['A3 Problem-','Solving Report']
+COVER_PK={'P':'teal','5':'navy','C':'white','M':'navy','F':'teal','W':'navy','3':'white'}
 def scene_single(k):
-    if k=='P': return _scene('Cover of the Pugh Matrix, a dark sheet with a small grid line drawing',_cover(145,26,162,228,'grid',['Pugh','Matrix'],'Excel workbook, prioritisation'))
-    if k=='5': return _scene('Cover of the 5S Audit Checklist, a dark sheet with a five-step staircase line drawing',_cover(145,26,162,228,'stairs',L5,'Excel workbook'))
-    if k=='C': return _scene('Cover of the Control Chart Template, a dark sheet with a control chart line drawing',_cover(145,26,162,228,'cc',['Control Chart','Template'],'Excel workbook'))
-    if k=='M': return _scene('Cover of the FMEA Template, a dark sheet with four rising bars',_cover(145,26,162,228,'bars',['FMEA','Template'],'Excel workbook'))
-    if k=='F': return _scene('Cover of the Root Cause Analysis Workbook, a dark sheet with a fishbone line drawing',_cover(145,26,162,228,'fish',['Root Cause','Analysis'],'Excel workbook'))
-    if k=='W': return _scene('Cover of the SWOT Analysis, a dark sheet with a four-box line drawing',_cover(145,26,162,228,'quad',['SWOT','Analysis'],'Excel workbook, prints on one page'))
-    return _scene('Cover of the A3 Problem-Solving Report, a dark sheet with a two-column page line drawing',_cover(145,26,162,228,'sheet',L3,'Word document, one page'))
-SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Root Cause Analysis Workbook, the Pugh Matrix and the SWOT Analysis standing together',_cover(6,138,84,118,'stairs',L5,'Excel workbook')+_cover(72,118,96,136,'sheet',L3,'Word document')+_cover(146,96,108,152,'fish',['Root Cause','Analysis'],'Excel workbook')+_cover(232,72,120,169,'grid',['Pugh','Matrix'],'Excel workbook')+_cover(316,46,132,186,'quad',['SWOT','Analysis'],'Excel workbook'))
+    pk=COVER_PK[k]; nm=PAL[pk]['nm']
+    D={'P':('Pugh Matrix','a small grid line drawing','grid',['Pugh','Matrix'],'Excel workbook, prioritisation'),
+       '5':('5S Audit Checklist','a five-step staircase line drawing','stairs',L5,'Excel workbook'),
+       'C':('Control Chart Template','a control chart line drawing','cc',['Control Chart','Template'],'Excel workbook'),
+       'M':('FMEA Template','four rising bars','bars',['FMEA','Template'],'Excel workbook'),
+       'F':('Root Cause Analysis Workbook','a fishbone line drawing','fish',['Root Cause','Analysis'],'Excel workbook'),
+       'W':('SWOT Analysis','a four-box line drawing','quad',['SWOT','Analysis'],'Excel workbook, prints on one page'),
+       '3':('A3 Problem-Solving Report','a two-column page line drawing','sheet',L3,'Word document, one page')}[k]
+    return _scene('Cover of the %s, a %s with %s'%(D[0],nm,D[1]),_cover(145,26,162,228,D[2],D[3],D[4],pk))
+SCENE_SET=_scene('Covers of the 5S Audit Checklist, the A3 Problem-Solving Report, the Root Cause Analysis Workbook, the Pugh Matrix and the SWOT Analysis standing together, in navy, white and teal',_cover(6,138,84,118,'stairs',L5,'Excel workbook',COVER_PK['5'])+_cover(72,118,96,136,'sheet',L3,'Word document',COVER_PK['3'])+_cover(146,96,108,152,'fish',['Root Cause','Analysis'],'Excel workbook',COVER_PK['F'])+_cover(232,72,120,169,'grid',['Pugh','Matrix'],'Excel workbook','navy')+_cover(316,46,132,186,'quad',['SWOT','Analysis'],'Excel workbook','white'))
 
 G='/library/glossary/#/term/'
 QA=[
@@ -373,7 +392,7 @@ CSS='''<style>
 .lt-item{padding:0;border:0;background:none}
 .lt-pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin-bottom:10px}
 .lt-prod{display:flex;flex-direction:column;background:#1B1917;border:1px solid rgba(205,184,148,.14);border-radius:18px;overflow:hidden;color:#D9CFC3}
-.lt-shot{display:block;background:#ECE6DE;line-height:0}.lt-shot svg{width:100%;height:auto;display:block}
+.lt-shot{display:block;background:#E1EBF2;line-height:0}.lt-shot svg{width:100%;height:auto;display:block}
 .lt-pbody{flex:1;display:flex;flex-direction:column;padding:26px}
 .lt-tag{align-self:flex-start;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#CDB894!important;border:1px solid #CDB894;padding:6px 10px;margin-bottom:16px}
 .lt-pbody h2{font-size:26px;line-height:1.15;margin:0;color:#F3EDE4!important}

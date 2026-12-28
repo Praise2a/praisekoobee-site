@@ -319,9 +319,7 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 :root[data-theme="light"] .lt-dl{background:#08736a;color:#fff}
 :root[data-theme="light"] .menu{background:#0c2433}
 :root[data-theme="light"] .lt-shot{background:#e1ebf2!important}
-:root[data-theme="light"] .lt-shot svg rect:first-child{fill:#e1ebf2}
 :root .gl-fig,:root .cfg figure,:root[data-theme="light"] figure.gl-fig{background:#fff}
-:root[data-theme="light"] .lt-shot svg{filter:hue-rotate(175deg) saturate(.65)}
 :root[data-theme="light"] .ss-jump{background:transparent!important;border-top:1px solid #365567}
 :root[data-theme="light"] .ss-jump a{color:#a2e6dd}
 :root[data-theme="light"] :is(h1,h2){font-weight:700}
