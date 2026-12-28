@@ -1,5 +1,5 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XG, XE } from "./hk-view.js?v=hk1";
+import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk1";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -57,16 +57,16 @@ function placeChips() {
   if (!view) return; const lv = HK.level(G.level), an = G.counts ? HK.analyse(lv, G.counts) : null, show = G.level > 1;
   X.forEach((x, i) => { const e = chips["s" + i]; e.style.display = show ? "" : "none"; if (!show) return; const p = view.project(x + 2.6, view.stackTop(i) + 0.5, 1.5), t = an.times[i], over = t > an.takt + 1e-9; e.textContent = f1(t) + " min" + (over ? " ▲" : ""); e.classList.toggle("bad", over); pos(e, p); });
   const tk = chips.takt; tk.style.display = show ? "" : "none"; if (show) { tk.textContent = "Takt line " + f1(an.takt) + " min"; pos(tk, view.project(X[0] + 0.3, view.taktHeight() + 0.2, 1.5), 0, 0); }
-  const narrow = stage.clientWidth < 700; ["takt", "orders", "ship"].forEach((k) => { chips[k].style.display = narrow ? "none" : ""; }); if (narrow) chips.takt.style.display = "none";
+  const narrow = stage.clientWidth < 700; ["takt", "ship"].forEach((k) => { chips[k].style.display = narrow ? "none" : ""; }); if (narrow) chips.takt.style.display = "none";
   for (let i = 0; i < 10; i++) chips["h" + i].style.display = "none"; if (false) { const hv = view.hooksShown(); for (let i = 0; i < 10; i++) { const e = chips["h" + i], q = hv[i]; if (!q || q.x < -17.5 || q.x > 22 || (narrow && q.k % 3 !== 0)) { e.style.display = "none"; continue; } e.style.display = ""; e.className = "hk-chip hk " + q.state; e.textContent = q.state === "caught" ? "\u2713 Caught" : q.state === "missed" ? "\u2717 Missed" : "Order " + (q.k + 1); pos(e, view.project(q.x, 7.5, -0.1), 0, 0); } }
-  chips.gate.textContent = "Ship gate"; pos(chips.gate, view.project(XG, 0.1, 2.0)); chips.orders.textContent = "Orders come in here"; pos(chips.orders, view.project(-16.2, 9.6, -0.6), 0, 6);
+  chips.gate.textContent = "Ship gate"; pos(chips.gate, view.project(XG, 0.1, 2.0)); chips.orders.style.display = "none";
   chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped orders"; pos(chips.ship, view.project(XE + 5.5, 3.0, -0.4));
 }
 function pos(e, p, dx, dy) { e.style.left = (p.x + (dx || 0)) + "px"; e.style.top = (p.y + (dy || 0)) + "px"; e.style.visibility = p.behind ? "hidden" : "visible"; }
 
 /* ---------- numbers ---------- */
 const counted = () => { if (!G.sim) return { c: 0, m: 0 }; let c = 0, m = 0; G.sim.hooks.forEach((h) => { if (G.clock >= h.due) { h.caught ? c++ : m++; } }); return { c, m }; };
-function shipped() { if (!G.sim) return 0; const v = 5 / G.sim.takt; return G.sim.hooks.filter((h) => h.caught && G.clock >= h.due + (XE - XG) / v).length; }
+function shipped() { if (!G.sim) return 0; const v = 5 / G.sim.takt; return G.sim.hooks.filter((h) => h.caught && G.clock >= h.due + (XR - XG) / v).length; }
 function hud() {
   const lv = HK.level(G.level), n = counted();
   $("#hk-n-takt").textContent = G.level === 1 && !G.picked ? "?" : f1(HK.takt(lv.net, lv.demand)) + " min";
