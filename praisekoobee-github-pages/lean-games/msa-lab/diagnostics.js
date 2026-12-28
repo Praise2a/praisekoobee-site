@@ -1,43 +1,43 @@
-import {esc,plot,pct,f} from './ui.js'
-import {binCI} from './quality.js'
-import {avg,seq} from './studies.js'
+import {variation,byOperator,valuesPlot} from './panels.js?v=nelson58'
+import {table,esc,plot,pct,f} from './ui.js?v=nelson58'
+import {agreementCI as binCI} from './quality.js?v=nelson58'
+import {avg,seq} from './studies.js?v=nelson58'
 
-// Horizontal intervals leave room for names and avoid connecting categorical observations.
+// Appraisers share a common vertical percent scale. The combined estimate is tabulated separately.
 export function intervals({results,N,R,known},level=.95,repeat=true,standard=true,together=true){
  const keys=[]
  if(repeat&&R>1)keys.push(1)
  if(standard&&known)keys.push(2)
  if(!keys.length)return ''
- const names=['','Within appraiser','Against standard'],colors=['','#096c68','#a74710']
- function chart(series){
-  const title=series.map(j=>names[j]).join(' · '),step=series.length*24+26,H=results.length*step+43
-  let body=seq(5,i=>'<path stroke="#ccdce2" d="M'+(15+i*104)+' 24V'+H+'"/><text x="'+(15+i*104)+'" y="16" text-anchor="middle">'+25*i+'%</text>').join('')
-  results.forEach((row,i)=>{
-   const y=40+step*i
-   body+='<text x="15" y="'+y+'">'+esc(row[0].slice(0,45))+'</text>'
-   series.forEach((j,k)=>{
-    const hits=row[j],v=hits/N,[lo,hi]=binCI(hits,N,level),x=n=>15+416*n
-    body+='<g transform="translate(0 '+(y+15+k*24)+')" stroke="'+colors[j]+'"><title>'+esc(row[0])+' · '+names[j]+' · '+hits+'/'+N+' · '+pct(lo)+' – '+pct(hi)+'</title><path stroke-width="2" d="M'+x(lo)+' -5v10m0 -5H'+x(hi)+'m0 -5v10"/><circle cx="'+x(v)+'" r="5" fill="'+colors[j]+'"/><text stroke="none" x="442" y="4">'+pct(v)+'</text></g>'
-   })
+ const rows=results.slice(0,-1),names=['','Within Appraisers','Appraiser vs Standard']
+ const start=Math.max(0,Math.floor(10*Math.min(...rows.flatMap(row=>keys.map(j=>binCI(row[j],N,level)[0]))))-1)*10
+ const Y=v=>244-206*(v*100-start)/(100-start)
+ function chart(j){
+  const W=Math.max(360,80+rows.length*66),X=i=>55+(i+.5)*(W-75)/rows.length
+  let body='<text x="'+W/2+'" y="20" text-anchor="middle">'+names[j]+'</text><rect x="55" y="32" width="'+(W-75)+'" height="218" stroke="#777" fill="white"/>'
+  for(let t=100;t>=start;t-=start<30?20:10){
+   const y=Y(t/100)
+   body+='<path stroke="#ddd" d="M55 '+y+'H'+(W-20)+'"/><text x="48" y="'+(y+4)+'" text-anchor="end">'+t+'</text>'
+  }
+  rows.forEach((row,i)=>{
+   const v=row[j]/N,[lo,hi]=binCI(row[j],N,level),x=X(i)
+   body+='<g><title>'+esc(row[0])+' · '+pct(v)+' ('+pct(lo)+', '+pct(hi)+')</title><path stroke="#aa2024" d="M'+x+' '+Y(lo)+'V'+Y(hi)+'"/>'
+   for(const y of [Y(lo),Y(hi)])body+='<path stroke="#235679" d="M'+(x-4)+' '+(y-4)+'l8 8m0 -8l-8 8"/>'
+   body+='<circle cx="'+x+'" cy="'+Y(v)+'" r="3.5" fill="#005eab"/><text x="'+x+'" y="268" text-anchor="middle">'+esc(row[0].length>9?row[0].slice(0,8)+'…':row[0])+'</text></g>'
   })
-  return '<div class="plot"><h3>'+title+'</h3><div class="legend">'+series.map(j=>'<span style="color:'+colors[j]+'">● '+names[j]+'</span>').join(' ')+'</div><svg role="img" aria-label="'+title+'" viewBox="0 0 500 '+H+'">'+body+'</svg></div>'
+  return '<svg role="img" aria-label="'+names[j]+'" viewBox="0 0 '+W+' 300">'+body+'<text transform="translate(14 142) rotate(-90)" text-anchor="middle">Percent</text><text x="'+(W/2)+'" y="292" text-anchor="middle">Appraiser</text></svg>'
  }
- return (together?chart(keys):keys.map(j=>chart([j])).join(''))+'<p>Bars show '+pct(level)+' exact binomial intervals. A sample counts only when all applicable ratings agree. The final row combines every appraiser. Wide intervals suggest collecting more independent samples.</p>'
+ const panel=a=>'<div class="plot"><h3>Assessment Agreement · '+a.map(j=>names[j]).join(' and ')+'</h3><div class="agreement-panels">'+a.map(chart).join('')+'</div><p>● Percent matched　× '+pct(level)+' exact confidence bounds</p></div>'
+ return together?panel(keys):keys.map(j=>panel([j])).join('')
 }
 
 export function diagnostics(k,rows,P,ops,R,names,variances,total,g,tol){
- const categories=['Total R&R',...names],vs=[g,...variances]
+ const e=k===0?variances[0]:variances.at(-1)
+ const categories=['Gage R&R','Repeatability','Reproducibility','Part-To-Part'],vs=[g,e,Math.max(0,g-e),total-g]
  let out='<h3>Components of variation</h3><p>Compare measurement error with part variation and the tolerance width. Total R&R includes all non-part terms.</p>'
  const measures=[v=>100*v/total,v=>100*Math.sqrt(v/total),v=>600*Math.sqrt(v)/tol]
  const max=Math.max(100,...vs.flatMap(v=>measures.map(fn=>fn(v))))
- const series=['Contribution','Study variation','Tolerance']
- const percent=x=>x>0&&x<.01?'&lt;0.01%':x.toFixed(x>0&&x<.1?2:1)+'%'
- out+='<div class="plot variation" role="group" aria-label="Components of variation">'+
-  '<div class="variation-key">'+series.map((label,j)=>`<span class="series-${j}">${label}</span>`).join('')+'</div>'+
-  categories.map((name,i)=>`<div class="variation-group"><strong>${esc(name)}</strong><div>${measures.map((fn,j)=>{
-   const x=fn(vs[i])
-   return `<div class="variation-row series-${j}"><span style="width:${100*x/max}%"><i></i></span><span aria-label="${series[j]} ${x.toFixed(3)}%">${percent(x)}</span></div>`
-  }).join('')}</div></div>`).join('')+'</div>'
+ out+=variation(categories,vs,measures,max)
  const stations=[...new Set(rows.map(t=>t.station||0))].sort((a,b)=>a-b)
  const stationMeans=[]
  for(const station of stations){
@@ -47,10 +47,14 @@ export function diagnostics(k,rows,P,ops,R,names,variances,total,g,tol){
   const rb=avg(ranges.flat()),center=avg(means.flat()),upper=rb*[0,0,3.267,2.574,2.282,2.114][R],delta=rb*[0,0,1.88,1.023,.729,.577][R]
   const labels=seq(P,i=>(k===5?'Lot ':'P')+(i+1))
   const limits=(mid,d)=>[mid-d,mid,mid+d]
-  const control=(title,series,limits)=>plot(title+key,series,labels,ops,limits)+'<p>LCL / center / UCL · '+limits.map(v=>f(v)).join(' / ')+' mm · '+series.flat().filter(v=>v<limits[0]||v>limits[2]).length+' points outside limits.</p>'
-  out+=control('R chart by operator',ranges,[0,rb,upper])+control('X̄ chart by operator',means,limits(center,delta))+'<p>Check unusually large ranges first. Part means outside the X̄ limits can indicate useful discrimination between parts.</p>'
+  const control=(title,series,limits)=>{
+   const fails=series.flatMap((values,j)=>values.flatMap((v,i)=>v<limits[0]||v>limits[2]?[[ops[j],labels[i],f(v,6),v>limits[2]?'Above UCL':'Below LCL']]:[]))
+   return byOperator(title+key,series,labels,ops,limits)+'<p>LCL / center / UCL · '+limits.map(v=>f(v,6)).join(' / ')+' mm · '+fails.length+' points outside limits.</p>'+
+    (fails.length?'<details><summary>Test 1 results · '+title+key+'</summary>'+table(['Appraiser','Part','Value (mm)','Signal'],fails)+'</details>':'')
+  }
+  out+=control('R chart by operator',ranges,[0,rb,upper])+control('X̄ chart by operator',means,limits(center,delta))+'<p>Test 1 marks points outside the limits. Parts are grouped by appraiser, so chronological runs are not tested here. Check unusually large ranges first. Part means outside the X̄ limits can indicate useful discrimination between parts.</p>'
   const grouped=k===5?cells.flat():seq(P,i=>cells.flatMap(a=>a[i]))
-  const dots=(name,groups,labels)=>plot(name+key,seq(groups[0].length,i=>groups.map(a=>a[i])),labels,[],[],true)
+  const dots=(name,groups,labels)=>valuesPlot(name+key,groups,labels)
   out+=dots('Measurements by part · mm',grouped,k===5?ops.flatMap((_,i)=>seq(P,n=>(i+1)+'/'+(n+1))):labels)
   out+=dots('Measurements by operator · mm',cells.map(a=>a.flat()),ops.map((_,j)=>'Op '+(j+1)))
   out+='<p>'+ops.map((name,j)=>'Op '+(j+1)+' · '+esc(name)).join(' / ')+(k===5?'. Each lot belongs to one operator. Part labels show operator/lot.':'')+'</p>'

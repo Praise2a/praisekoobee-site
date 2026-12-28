@@ -1,11 +1,15 @@
-import {graphIndex} from './ui.js'
-import {intervals} from './diagnostics.js'
+import {protocol} from './protocol.js?v=nelson58'
+import {procedure} from './guide.js?v=nelson58'
+import {agreementTables} from './agreement.js?v=nelson58'
+import {attach} from './export.js?v=nelson58'
+import {graphIndex} from './ui.js?v=nelson58'
+import {intervals} from './diagnostics.js?v=nelson58'
 const toggle=(id,label,on=true)=>'<label class="switch"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+label+'</label>'
 const checked=id=>$(id).checked
-import {seq,people,avg,create,sd} from './studies.js'
-import {report} from './reports.js?v=labqa1'
-import {check,assess,binCI,analytic,sampling} from './quality.js'
-import {$,table,cards,plot,f,pct,select,csv} from './ui.js'
+import {seq,people,avg,create,sd} from './studies.js?v=nelson58'
+import {report} from './reports.js?v=nelson58'
+import {check,assess,agreementCI as binCI,analytic,cdf,sampling} from './quality.js?v=nelson58'
+import {$,table,cards,plot,f,pct,select,csv} from './ui.js?v=nelson58'
 const num=(id,title,v,step=1)=>'<label>'+title+'<input id="'+id+'" type="number" step="'+step+'" value="'+v+'"></label>'
 const text=(id,title,v='')=>'<label>'+title+'<input id="'+id+'" value="'+v+'"></label>'
 const value=id=>$(id).valueAsNumber
@@ -16,7 +20,7 @@ const write=a=>$('input').value=a.map(r=>r.join('\t')).join('\n')
 const unique=a=>[...new Set(a)]
 const nums=r=>{check(r.every(v=>v!==''&&Number.isFinite(+v)),'Enter finite numeric values.');return r.map(Number)}
 const area='<textarea id="input" aria-label="Study data" rows="7" spellcheck="false"></textarea>'
-const menus=['Create Gage R&R worksheet','Create attribute agreement worksheet','Attribute agreement analysis','Analyze Gage R&R worksheet','Attribute gage · analytic method','Acceptance sampling · attributes','Acceptance sampling · variables','Multi-vari chart','Variability chart','Symmetry plot']
+const menus=['Create Gage R&R worksheet','Create attribute agreement worksheet','Attribute agreement analysis','Analyze Gage R&R worksheet','Attribute gage · analytic method','Acceptance sampling · attributes','Acceptance sampling · variables','Multi-vari chart','Variability chart','Symmetry plot','Type 1 gage study','Gage linearity and bias','Stability · I-MR']
 const names=(id,n,prefix)=>{const v=$(id).value.trim()?$(id).value.split(',').map(s=>s.trim()):seq(n,i=>prefix+(i+1));check(v.length===n&&v.every(Boolean)&&unique(v).length===n,'Supply '+n+' distinct '+prefix+' names or clear the field for defaults.');return v}
 function sampleAssignments(){
  const P=value('P'),O=value('O'),R=value('R')
@@ -54,7 +58,13 @@ export function tools(plan,count,k){
   title.textContent=(index('tool')===3?'Gage R&R study':'Attribute agreement analysis')+' · '+origin.textContent.split(' · ')[0]
   $('out').prepend(title)
  }
- graphIndex($('out'));$('download').hidden=!output}catch(e){$('err').textContent=e.message}
+ graphIndex($('out'))
+ const key=index('tool')
+ if(key===2||key===4)$('out').insertAdjacentHTML('beforeend',procedure(key===2?4:7))
+ const data=key>=2&&$('input')?lines():null
+ const fields=[...$('controls').querySelectorAll('label input,label select')].filter(c=>!c.disabled).map(c=>[c.closest('label').firstChild.textContent,c.tagName==='SELECT'?c.selectedOptions[0]?.textContent:c.type==='checkbox'?c.checked?'Yes':'No':c.value])
+ attach($('out'),menus[key],data?()=>[['Input row',...seq(Math.max(...data.map(r=>r.length)),j=>'C'+(j+1))],...data.map((r,i)=>[i+1,...r])]:null,fields)
+ $('download').hidden=!output}catch(e){$('err').textContent=e.message}
  }
  $('download').onclick=()=>csv('Worksheet',output)
  const simulate=document.createElement('button')
@@ -129,6 +139,7 @@ export function tools(plan,count,k){
  function build(){
  clearTimeout(refreshTimer)
  const i=index('tool')
+ protocol(i,true)
  simulate.hidden=i>=2
  $('go').textContent=i<2?'Create worksheet':i===5||i===6?'Calculate plan':'Analyze'
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true
@@ -158,11 +169,11 @@ export function tools(plan,count,k){
  previousExample=$('input').value
  };$('layout').onchange()
  }else if(i===3){
- panel.innerHTML=fields(select('design','Study design',['Crossed · includes EMP','Nested · parts within appraiser','Expanded · crossed stations'])+select('sheetMethod','Crossed analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R'])+num('width','Tolerance width (mm)',.3,.01))+
- '<p>Paste sample, appraiser, trial and measurement (mm) without headers. For expanded studies insert station before measurement. Use 2–20 parts per person, 2–3 appraisers, 2–5 trials and balanced cells. Nested parts belong to only one person. Expanded studies use 2–6 random stations.</p><button id="demoDesign">Load design example</button>'+area
+ panel.innerHTML=fields(select('design','Study design',['Crossed · includes EMP','Nested · parts within appraiser','Expanded · crossed stations'])+select('sheetMethod','Crossed analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R'])+select('stationModelSheet','Expanded station effect',['Random · all interactions','Fixed · part × operator and operator × station'])+num('width','Tolerance width (mm)',.3,.01))+
+ '<p>Paste sample, appraiser, trial and measurement (mm) without headers. For expanded studies insert station before measurement. Use 2–100 parts per person, 2–10 appraisers, 2–5 trials (one allowed for a fixed station model) and balanced cells. Nested parts belong to only one person. Expanded studies use 2–6 random stations.</p><button id="demoDesign">Load design example</button>'+area
  const example=()=>write(create([0,5,6][index('design')],10,3,2).map(t=>[(index('design')===1?people[t.j]+'-':'')+(t.i+1),people[t.j],t.r+1,...(index('design')===2?[(t.station||0)+1]:[]),t.y]))
  $('demoDesign').onclick=()=>{example();panel.oninput()}
- $('design').onchange=()=>{$('sheetMethod').disabled=!!index('design')}
+ $('stationModelSheet').disabled=true; $('design').onchange=()=>{protocol(3,true);$('sheetMethod').disabled=!!index('design');$('stationModelSheet').disabled=index('design')!==2}
  example()
  }else if(i===4){
  panel.innerHTML=fields(select('limit','Tolerance side',['Lower','Upper'])+num('threshold','Tolerance limit',5,.001)+select('test','Bias test',['Regression','AIAG · 6 partial × 20']))+
@@ -173,6 +184,12 @@ export function tools(plan,count,k){
  (i===5?fields(select('model','Distribution',['Binomial · defectives','Poisson · defects per 100 units'])+num('bad','Observed count',2)):
  fields(select('sigmaType','Variation',['Known σ','Estimated from sample'])+select('side','One-sided normal plan',['Lower limit','Upper limit'])+num('spec','Specification',4.85,.01)+num('sigma','SD · σ or sample s',.035,.001)+num('mean','Observed sample mean',5,.001)))+
  '<p>Single sampling for a large lot. The decision assumes the observed result came from exactly the calculated sample size.</p>'
+ }else if(i>=10){
+ const mode=i-9
+ panel.innerHTML=(i===10?fields(num('master','Reference (mm)',5,'any')+num('tolerance','Tolerance width (mm)',.3,'any')):i===11?fields(select('biasTest','Bias test',['Sample range','Sample standard deviation'])+num('processSpread','Historical process variation (mm) · optional','','any')):'')+
+ '<p>'+(i===11?'Paste reference and measurement in two columns. Use equal repeats per reference.':i===12?'Enter one reading per shift, in time order. The first 20 establish the baseline.':'Enter repeated readings of one master, one per row.')+' Omit the header.</p>'+area
+ const src=count===plan.length&&k===mode?plan:create(mode,mode===1?1:mode===2?5:40,1,mode===1?50:mode===2?10:1)
+ write(src.map(t=>mode===2?[t.x,t.y]:[t.y]))
  }else{
  panel.innerHTML='<p>'+(i===9?'Paste one numeric measurement per row.':'Paste part, appraiser and measurement per row. Use a balanced two-factor layout.')+' No header. '+(count===plan.length&&k===0?'Loaded from the completed crossed study.':'Example study loaded.')+'</p>'+area
  write((count===plan.length&&k===0?plan:create(0,10,3,3)).map(t=>i===9?[t.y]:[t.i+1,people[t.j],t.y]))
@@ -187,6 +204,20 @@ export function tools(plan,count,k){
  }
  }
  function compute(i){
+ if(i>=10){
+  const data=lines().map(nums),linear=i===11
+  check(data.length<=(linear?1000:2000)&&data.length>=(linear?6:i===12?21:2)&&data.every(r=>r.length===(linear?2:1)),'Check the worksheet dimensions and minimum sample size.')
+  const refs=linear?unique(data.map(t=>t[0])).sort((a,b)=>a-b):[]
+  const ref=i===10?value('master'):5,tol=i===10?value('tolerance'):.3
+  check(tol>0&&Number.isFinite(tol+ref),'Supply a finite reference and positive tolerance.')
+  const spread=linear&&$('processSpread').value!==''?value('processSpread'):null
+  check(spread===null||Number.isFinite(spread)&&spread>0,'Process variation must be positive.')
+  if(linear)check(refs.length>=3&&refs.length<=100&&refs.every(x=>data.filter(a=>a[0]===x).length===data.length/refs.length)&&data.length>=2*refs.length,'Use 3–100 masters and equal replication of at least two per master.')
+  const rows=data.map((v,j)=>({i:linear?refs.indexOf(v[0]):j,x:linear?v[0]:ref,y:v.at(-1)}))
+  const r=report(i-9,rows,linear?refs.length:data.length,1,1,linear?index('biasTest'):0,tol,null,spread,null)
+  output=[linear?['Reference','Reading']:['Reading'],...data]
+  return r.html+'<p>'+r.interpret+'</p>'
+ }
  if(i<2){
  const a=sampleAssignments(),standards=new Map()
  if(i&&index('std')){
@@ -247,7 +278,7 @@ export function tools(plan,count,k){
   extra='<h3>Disagreement by reference category</h3>'+table(h,disagreements)
  }
  return (info.length?table(['Study information','Entry'],info):'')+
- (show?'<p>'+N+' samples · '+R+' trials · '+pct(level)+' exact binomial intervals. Agreement requires unanimity. A dash indicates insufficient ratings or an undefined statistic.</p>'+table(head,rows)+extra:'')+
+ (show?agreementTables(study,level,!index('detail'),checked('disagree'))+'<h3>Summary by Appraiser</h3><p>'+N+' samples · '+R+' trials · '+pct(level)+' exact binomial intervals. Agreement requires unanimity. A dash indicates insufficient ratings or an undefined statistic.</p>'+table(head,rows)+extra:'')+
  graphs+(!show&&!graphs?'<p>No visible output selected. Choose a valid graph or show results.</p>':'')
  }
  if(i===3){
@@ -255,7 +286,8 @@ export function tools(plan,count,k){
  const stations=design===6?unique(data.map(a=>a[3])):['1']
  const groups=o.map(op=>unique(data.filter(a=>design!==5||a[1]===op).map(a=>a[0])))
  const P=groups[0].length
- check(P>=2&&P<=20&&o.length>=2&&o.length<=3&&r.length>=2&&r.length<=5&&value('width')>0,'Check the balanced design dimensions and tolerance width.')
+ const fixedModel=design===6&&index('stationModelSheet')===1
+ check(P>=2&&P<=100&&o.length>=2&&o.length<=10&&r.length>=(fixedModel?1:2)&&r.length<=5&&value('width')>0&&Number.isFinite(value('width')),'Check the balanced design dimensions and tolerance width.')
  check(design!==6||stations.length>=2&&stations.length<=6,'Enter 2–6 station names before the measurement column.')
  check(design!==5||unique(groups.flat()).length===P*o.length&&groups.every(g=>g.length===P),'Use equally many distinct parts per appraiser. Give each nested part a unique ID.')
  const cells=new Set()
@@ -266,7 +298,7 @@ export function tools(plan,count,k){
   return {i:groups[j].indexOf(row[0]),j,station:design===6?stations.indexOf(row[3]):0,y:nums([row.at(-1)])[0]}
  })
  check(a.length===P*o.length*r.length*stations.length,'Supply every trial for each part, appraiser and applicable station.')
- const result=report(design,a,P,o.length,r.length,index('sheetMethod'),value('width'),o)
+ const result=report(design,a,P,o.length,r.length,fixedModel?3:index('sheetMethod'),value('width'),o)
  const mapping=design===5?groups.map((g,j)=>[o[j]+' lots',g.join(', ')]):[['P1 onward',groups[0].join(', ')]]
  if(design===6)mapping.push(['Stations',stations.join(', ')])
  return table(['Plot labels in order','Your worksheet'],[...mapping,['Appraisers',o.join(', ')]])+result.html+'<p>'+result.interpret+'</p>'+plot('Gage run chart · worksheet order (mm)',[a.map(t=>t.y)],seq(a.length,i=>i+1))
@@ -275,7 +307,13 @@ export function tools(plan,count,k){
  const a=lines().map(nums).sort((a,b)=>a[0]-b[0])
  check(Number.isFinite(value('threshold'))&&a.every(v=>v.length===3),'Check limit and three columns.')
  const q=analytic(a,value('threshold'),index('limit'),index('test'))
- return cards([['Bias',f(q.bias)],['0.5–99.5% span',f(q.span)],['Adjusted span',f(q.repeat)],['R²',pct(q.r2)],['|t|',f(q.t)],['df',q.df],['Bias p',f(q.p)]])+plot('Normal probability scores by ordered reference',[q.z,q.x.map(q.fit)],q.x,['Adjusted score','Regression'],[0])+'<p>Normal scores regressed on the master values. The 50% crossing estimates the switching point. Adjusted span uses the 1.08 divisor. Check sensitivity before accepting the gauge.</p>'
+ const xx=seq(81,j=>Math.min(...q.x)+(Math.max(...q.x)-Math.min(...q.x))*j/80)
+ const study=[['Bias',f(q.bias,7)],['Pre-adjusted repeatability',f(q.span,7)],['Repeatability',f(q.repeat,7)],['Constant',f(q.fit(0),6)],['Slope',f(q.b,6)],['R-Sq',f(q.r2,6)],['50% crossing',f(-q.fit(0)/q.b,7)]]
+ output=[['Statistic','Value'],...study,[],['T','DF','P'],[q.t,q.df,q.p]]
+ return '<h3>Attribute Gage Report (Analytic)</h3>'+table(output[0],study)+'<h3>'+ (index('test')?'AIAG · approximate':'Regression')+' Test of Bias = 0 vs ≠ 0</h3>'+table(['T','DF','P'],[[f(q.t,5),q.df,f(q.p,7)]])+(index('test')?'<p>Minitab Support uses the multiplier 31.3. For AutomotiveBolt.MWX this formula gives T = 6.69346. The example displays 6.70123. Both indicate significant bias at 5%.</p>':'')+
+ plot('Probability of acceptance by reference',[xx.map(v=>cdf(q.fit(v)))],xx.map(v=>f(v,4)),[],[0,.5,1])+
+ table(['Reference','Accepted','Trials','Adjusted probability','Fitted probability'],q.x.map((v,j)=>[...a.find(r=>r[0]===v),f(cdf(q.z[j]),5),f(cdf(q.fit(v)),5)]))+
+ cards([['Bias',f(q.bias)],['0.5–99.5% span',f(q.span)],['Adjusted span',f(q.repeat)],['R²',pct(q.r2)],['|t|',f(q.t)],['df',q.df],['Bias p',f(q.p)]])+plot('Normal probability scores by ordered reference',[q.z,q.x.map(q.fit)],q.x,['Adjusted score','Regression'],[0])+'<p>Normal scores regressed on the master values. The 50% crossing estimates the switching point. Adjusted span uses the 1.08 divisor. Check sensitivity before accepting the gauge.</p>'
  }
  if(i===5||i===6){
  const a=value('aql')/100,b=value('rql')/100
@@ -292,7 +330,9 @@ export function tools(plan,count,k){
  }
  const points=seq(31,j=>Math.min(.999,b*1.6)*j/30)
  output=[['Quality %','Acceptance probability'],...points.map(v=>[v*100,v===0?1:plan.accept(v)])]
- return cards([['Sample size',plan.n],['P(accept) · AQL',pct(plan.accept(a))],['P(accept) · RQL',pct(plan.accept(b))],['Decision',accept?'Accept':'Reject']])+'<p>'+rule+'</p>'+(plan.accept(a)<1-value('alpha')/100-1e-8||plan.accept(b)>value('beta')/100+1e-8?'<p class="call warn">Achieved risk exceeds the requested limit. Review the plan before using the lot decision.</p>':'')+plot('Operating characteristic · probability vs quality %',[output.slice(1).map(r=>r[1])],points.map(v=>f(v*100,2)))
+ return '<h3>Sampling Plan</h3>'+table(['Sample size','Decision rule','Observed','Lot decision'],[[plan.n,rule,i===5?value('bad'):value('mean'),accept?'Accept':'Reject']])+
+ '<h3>Operating Characteristics</h3>'+table(['Quality level','Percent','P(Accept)','P(Reject)','Requested risk','Actual risk'],[a,b].map((v,j)=>[j?'RQL':'AQL',f(100*v,3),f(plan.accept(v),6),f(1-plan.accept(v),6),pct(value(j?'beta':'alpha')/100),pct(j?plan.accept(v):1-plan.accept(v))]))+
+ cards([['Sample size',plan.n],['P(accept) · AQL',pct(plan.accept(a))],['P(accept) · RQL',pct(plan.accept(b))],['Decision',accept?'Accept':'Reject']])+'<p>'+rule+'</p>'+(plan.accept(a)<1-value('alpha')/100-1e-8||plan.accept(b)>value('beta')/100+1e-8?'<p class="call warn">Achieved risk exceeds the requested limit. Review the plan before using the lot decision.</p>':'')+plot('Operating characteristic · probability vs quality %',[output.slice(1).map(r=>r[1])],points.map(v=>f(v*100,2)))
  }
  if(i===9){
  const x=lines().map(a=>nums(a)[0]).sort((a,b)=>a-b),n=x.length
