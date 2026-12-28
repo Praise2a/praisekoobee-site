@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk3";
+import { buildSite } from "./hk-site.js?v=hk4";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -172,12 +172,12 @@ export function createView(canvas, stage) {
   const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
   let tween = null; const ease = (t) => t * t * (3 - 2 * t);
   function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
-  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 21 / (0.1317 * aspect))); HOME.p.set(4.6, 4.4 + d * 0.27, d); HOME.t.set(4.6, 4.1, -2.5); }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 24 / (0.1317 * aspect))); HOME.p.set(6.9, 4.4 + d * 0.27, d); HOME.t.set(6.9, 4.1, -2.5); }
   fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
 
   /* ---- state the page gives us ---- */
   const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
-  S.ph = [0, 0, 0, 0]; const api = { fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
+  S.ph = [0, 0, 0, 0]; const api = { shipped: () => site.shipped(), fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
   api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
   api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
   api.setClock = (t) => { S.clock = t; };
@@ -237,10 +237,9 @@ export function createView(canvas, stage) {
         const e = frac; tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(e)); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
         const tilt = hung ? Math.sin(t * 2 + u.k) * 0.04 : 0; const bend = hung ? 1 : clamp01((frac - 0.42) * 8), zz = hung ? BELT_Z + 0.69 : (y > BELT_Y + 0.4 ? BELT_Z + 0.69 * clamp01((y - BELT_Y - 0.28) / 2) : z); const K = hung ? 2.1 : 1.6; setM(parts, np, x, y, zz, K, K, K); setM(lips, np, x, y + 0.2 * K * bend, zz - 0.33 * K, K, K * Math.max(bend, 0.0001), K); np++; void tilt;
       }
-      sim.hooks.forEach((h) => { if (h.caught && t >= h.due + (XR - XG) / v && crateN < 60) { const i = crateN++, col6 = i % 6, row = Math.floor(i / 6) % 2, layer = Math.floor(i / 12); setM(crates, i, XE + 2.6 + col6 * 1.0, 0.18 + 0.35 + layer * 0.72, -2.2 + row * 1.0 + 0.3); } });
     }
     hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
-    hide(crates, crateN); crates.instanceMatrix.needsUpdate = true; crates.count = 60;
+    site.shipTick(sim, t, (XR - XG) / v, AN.t, dt);
     parts.count = lips.count = PMAX;
     AN.t += dt; animateMachines(dt, busy);
     workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a + 0.12 + Math.sin(ph) * 0.3 * a) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a + 0.1 + Math.sin(ph + 2) * 0.26 * a) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a; W.arms[0].fo.rotation.x = 0.45 * a; if (mvOn) { const idle = 1 - a; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; W.g.position.x = X[i] - 0.2 + Math.sin(ph * 0.7) * 0.07 * a + Math.sin(AN.t * 0.8 + W.ph) * 0.03 * idle; } else W.g.rotation.y = 0.28; });

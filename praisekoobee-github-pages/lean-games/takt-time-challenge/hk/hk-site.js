@@ -46,7 +46,6 @@ export function buildSite(THREE, scene, mergeGeometries, createFleet, fleet, red
   press(-17.5, -9.6, 0x3d5a78); guard(-21.2, -13.8, -11.4, -7.6);
   cnc(-5.5, -9.8, 0x4a6a62); guard(-8.1, -2.0, -11.4, -8.0);
   roller(9.2, -9.8);
-  press(21.5, -9.8, 0x6a5a48); guard(18.0, 25.0, -11.6, -7.8);
   /* ---- columns and roof steel, high-bay lights ---- */
   for (let x = -24; x <= 40; x += 16) { box(0.7, 12.4, 0.7, x, 6.2, ZB + 0.45, 0x2f3d4a); box(1.0, 0.25, 1.0, x, 0.12, ZB + 0.45, 0x1f2830); }
   for (let x = -26; x <= 40; x += 8) { box(0.35, 0.55, 26, x, 12.0, -1, 0x39495a); box(0.2, 0.2, 26, x, 11.4, -1, 0x4c5f73); for (let z = -13; z <= 11; z += 4) box(0.14, 0.9, 0.14, x, 11.7, z, 0x4c5f73); }
@@ -88,6 +87,55 @@ export function buildSite(THREE, scene, mergeGeometries, createFleet, fleet, red
   const palletGeo = fleet.palletGeo("tube");
   const hauler = fleet.addHauler({ home: [-18, -6.2], heading: 0, color: 0xe5a62a, vest: 0xf08c28, palletGeo, palletMat: fleet.matte });
   let tH = 3;
-  const api = { update(dt, t) { if (!reduced) ramM.forEach((m, i) => { m.position.y = rams[i][1] - 0.55 * Math.max(0, Math.sin(t * 1.3 + i * 2.1)); }); tH -= dt; if (tH <= 0 && !reduced) { tH = 16; const a = [-8, -12.6], b = [8, -9.2]; hauler.haul(Math.floor(t / 16) % 2 ? a : b, Math.floor(t / 16) % 2 ? b : a, palletGeo); } crane.position.x = 6 + Math.sin(t * 0.07) * 14; } };
+
+  const shipHauler = fleet.addHauler({ home: [29.5, 2.2], heading: Math.PI, color: 0xe5a62a, vest: 0xf08c28, palletGeo, palletMat: fleet.matte });
+  /* ---- shipping: caught brackets drop onto a pallet, the forklift loads the truck, the truck leaves ---- */
+  const SPOT = [[22.8, -0.6], [26.4, -0.6]], LOADPT = [26.3, -7.4], TX0 = 22.2, TZ = -9.0, PER = 8, CAP = 2;
+  const wood = 0xa98657, teal = 0x1fc7b3;
+  function bracketGeo() { const a = [], mk = (w, h, d, x, y, z, c) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); a.push(tint(g, c, 1)); }; mk(0.9, 0.1, 0.62, 0, 0.05, 0, teal); mk(0.9, 0.3, 0.09, 0, 0.2, -0.27, teal); return mergeGeometries(a.map((q) => (q.index ? q.toNonIndexed() : q)), false); }
+  const slotXZ = (i) => [-1.05 + (i % 4) * 0.7, -0.35 + Math.floor(i / 4) * 0.7];
+  function palletGeoFor(flags) { const a = [], mk = (w, h, d, x, y, z, c) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); a.push(tint(g, c, 1)); }; mk(2.9, 0.14, 1.55, 0, 0.07, 0, wood); mk(2.9, 0.05, 0.16, 0, 0.165, -0.6, 0x8a6a3e); mk(2.9, 0.05, 0.16, 0, 0.165, 0.6, 0x8a6a3e); flags.forEach((on, i) => { if (!on) return; const [x, z] = slotXZ(i); mk(0.9, 0.1, 0.62, x, 0.25, z, teal); mk(0.9, 0.3, 0.09, x, 0.4, z - 0.27, teal); }); return mergeGeometries(a.map((q) => (q.index ? q.toNonIndexed() : q)), false); }
+  const palletMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
+  const baseGeo = palletGeoFor([]);
+  const bases = SPOT.map((p) => { const m = new THREE.Mesh(baseGeo, palletMat); m.position.set(p[0], 0.0, p[1]); m.receiveShadow = true; scene.add(m); return m; });
+  const loaded = new THREE.InstancedMesh(bracketGeo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.5 }), 16); loaded.frustumCulled = false; loaded.castShadow = true; scene.add(loaded);
+  const truck = new THREE.Group(); truck.position.set(TX0, 0, TZ); scene.add(truck);
+  { const col = (c) => C(c).multiplyScalar(0.8), M = (c, r, m) => new THREE.MeshStandardMaterial({ color: col(c), roughness: r === undefined ? 0.6 : r, metalness: m || 0 }), add = (w, h, d, x, y, z, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; truck.add(m); return m; };
+    add(8.6, 0.28, 2.7, 4.3, 1.2, 0, M(0x39424a)); add(8.6, 2.7, 0.12, 4.3, 2.7, -1.29, M(0xcfd6dc)); add(8.6, 0.14, 2.8, 4.3, 4.1, 0, M(0xe6eaee)); add(0.12, 2.7, 2.7, 8.6, 2.7, 0, M(0xcfd6dc));
+    [0, 8.6].forEach((x) => add(0.16, 2.8, 0.16, x, 2.7, 1.3, M(0x5a6670, 0.4, 0.5))); add(8.6, 0.12, 0.12, 4.3, 3.95, 1.3, M(0x5a6670, 0.4, 0.5)); add(8.6, 0.12, 0.12, 4.3, 1.4, 1.3, M(0x5a6670, 0.4, 0.5));
+    add(2.1, 2.5, 2.6, 9.8, 1.95, 0, M(0x2f5d8c, 0.45, 0.2)); add(0.06, 1.0, 2.2, 10.85, 2.7, 0, M(0x9fd8ee, 0.1, 0.1)); add(2.4, 0.6, 2.7, 9.7, 0.9, 0, M(0x232b33));
+    [[1.2, 1.15], [2.5, 1.15], [9.9, 1.15], [1.2, -1.15], [2.5, -1.15], [9.9, -1.15]].forEach(([x, z]) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 16), M(0x15191d, 0.9)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.55, z); w.castShadow = true; truck.add(w); }); }
+  const cargoM = [0, 1].map(() => { const m = new THREE.Mesh(baseGeo, palletMat); m.visible = false; m.castShadow = true; scene.add(m); return m; });
+  const SH = { lastT: -1, queue: [], done: new Set(), taken: new Set(), geo: {}, cur: null, cargo: [], inTruck: 0, D: 0, mode: "parked", off: 0, baseOff: [0, 0], n: 0 };
+  const flagsOf = (sim, g) => { const f = []; for (let i = 0; i < PER; i++) { const h = sim.hooks[g * PER + i]; f.push(!!(h && h.caught)); } return f; };
+  const countOf = (sim, g) => flagsOf(sim, g).filter(Boolean).length;
+  function shReset() { SH.queue = []; SH.done = new Set(); SH.taken = new Set(); SH.geo = {}; SH.cur = null; SH.cargo = []; SH.inTruck = 0; SH.D = 0; SH.mode = "parked"; SH.off = 0; SH.baseOff = [0, 0]; cargoM.forEach((m) => { m.visible = false; }); }
+  const dumM = new THREE.Matrix4(), dumP = new THREE.Vector3(), dumQ = new THREE.Quaternion(), dumS = new THREE.Vector3(1, 1, 1);
+  function shipTick(sim, t, dropAfter, AN, dt) {
+    if (!sim || t < SH.lastT - 1e-6) { shReset(); if (!sim) { loaded.count = 0; bases.forEach((b) => { b.visible = true; }); truck.position.x = TX0; SH.lastT = -1; return; } }
+    SH.lastT = t; const N = sim.N, groups = Math.ceil(N / PER), mv = fleet.motion;
+    // which pallets are complete
+    for (let g = 0; g < groups; g++) { if (SH.done.has(g)) continue; const last = Math.min(g * PER + PER - 1, N - 1), hk = sim.hooks[last]; if (t >= hk.due + dropAfter) { SH.done.add(g); SH.queue.push(g); } }
+    // forklift
+    const cur = SH.cur;
+    if (!cur && SH.queue.length && SH.mode === "parked" && SH.cargo.length < CAP) { const g = SH.queue.shift(), sp = SPOT[g % 2], geo = palletGeoFor(flagsOf(sim, g)); SH.cur = { g, at: AN + 1.4, cargoAt: AN + 9.5, picked: false }; if (mv) shipHauler.haul([sp[0] + 0.0, sp[1]], LOADPT, geo, () => {}); else { SH.cur.at = AN; SH.cur.cargoAt = AN + 0.2; } SH.geo[g] = geo; }
+    else if (cur) {
+      if (!cur.picked && AN >= cur.at) { cur.picked = true; SH.taken.add(cur.g); SH.baseOff[cur.g % 2] = AN + 3.2; }
+      if (AN >= cur.cargoAt) { SH.cargo.push(cur.g); SH.inTruck += countOf(sim, cur.g); const m = cargoM[SH.cargo.length - 1]; m.geometry = SH.geo[cur.g]; m.position.set(24.6 + (SH.cargo.length - 1) * 3.4, 1.34, TZ); m.visible = true; SH.cur = null; }
+    }
+    // truck leaves when it holds CAP pallets, or when everything is loaded at the end of the shift
+    const allTaken = SH.done.size === groups && SH.taken.size === groups && !SH.cur;
+    if (SH.mode === "parked" && SH.cargo.length && (SH.cargo.length >= CAP || allTaken && t >= sim.end - 1e-6)) SH.mode = "leaving";
+    if (SH.mode === "leaving") { SH.off += dt * 7; if (SH.off > 22) { SH.D += SH.inTruck; SH.inTruck = 0; SH.cargo = []; cargoM.forEach((m) => { m.visible = false; }); SH.mode = "arriving"; SH.off = 22; } }
+    else if (SH.mode === "arriving") { SH.off -= dt * 7; if (SH.off <= 0) { SH.off = 0; SH.mode = "parked"; } }
+    truck.position.x = TX0 + SH.off; cargoM.forEach((m, i) => { if (m.visible) m.position.x = 24.6 + i * 3.4 + SH.off; });
+    // pallets and brackets on them
+    bases.forEach((b, i) => { b.visible = AN >= SH.baseOff[i]; });
+    let n = 0;
+    for (let k = 0; k < N && n < 16; k++) { const h = sim.hooks[k]; if (!h.caught) continue; const dT = h.due + dropAfter; if (t < dT) continue; const g = Math.floor(k / PER); if (SH.taken.has(g)) continue; const sp = SPOT[g % 2], [sx, sz] = slotXZ(k % PER), u = Math.min(1, (t - dT) / 0.4), e = u * u;
+      dumP.set(24.0 + (sp[0] + sx - 24.0) * u, 5.6 * (1 - e) + 0.3 * e, -0.6 + (sp[1] + sz + 0.6) * u); dumQ.identity(); dumM.compose(dumP, dumQ, dumS); loaded.setMatrixAt(n++, dumM); }
+    loaded.count = n; loaded.instanceMatrix.needsUpdate = true;
+  }
+  const api = { shipTick, shipped: () => SH.D + SH.inTruck, update(dt, t) { if (!reduced) ramM.forEach((m, i) => { m.position.y = rams[i][1] - 0.55 * Math.max(0, Math.sin(t * 1.3 + i * 2.1)); }); tH -= dt; if (tH <= 0 && !reduced) { tH = 16; const a = [-8, -12.6], b = [8, -9.2]; hauler.haul(Math.floor(t / 16) % 2 ? a : b, Math.floor(t / 16) % 2 ? b : a, palletGeo); } crane.position.x = 6 + Math.sin(t * 0.07) * 14; } };
   return api;
 }
