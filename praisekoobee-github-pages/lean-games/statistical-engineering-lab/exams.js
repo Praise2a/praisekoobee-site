@@ -1,5 +1,5 @@
 import {esc} from './plot.js?v=steps23'
-import {mapTopics} from './learning.js?v=path30'
+import {mapTopics} from './learning.js?v=desk42'
 const titles=['Yellow Belt','Green Belt','Black Belt','Master Black Belt']
 const stages=[[0],[1,2],[3],[4]]
 const shuffle=a=>{
@@ -83,7 +83,7 @@ export function academy(lessons,topics,download){
    const r={level,name,date:new Date().toISOString(),results,score,pass:score>=80&&results.slice(-2).every(q=>q.ok)}
    state.history.push(r);delete state.active;save();review(r)
   }
-  root.innerHTML='<h3>'+titles[level]+' · '+esc(name)+' · <span id="remaining"></span></h3>'+questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.name||'Mill assignment')+'</legend><p>'+esc(q.prompt)+'</p>'+(q.options?q.options.map((v,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===v?'checked':'')+'> '+esc(v)+'</label>').join(''):'<label>Round to two decimals <input type="number" name="q'+i+'" step="any" value="'+esc(answers[i]||'')+'"></label>')+'</fieldset>').join('')+button('gradeExam','Submit and grade')
+  root.innerHTML='<h3>'+titles[level]+' · '+esc(name)+' · <span id="examRemaining"></span></h3>'+questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.name||'Mill assignment')+'</legend><p>'+esc(q.prompt)+'</p>'+(q.options?q.options.map((v,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'" '+(answers[i]===v?'checked':'')+'> '+esc(v)+'</label>').join(''):'<label>Round to two decimals <input type="number" name="q'+i+'" step="any" value="'+esc(answers[i]||'')+'"></label>')+'</fieldset>').join('')+button('gradeExam','Submit and grade')
   root.querySelectorAll('input').forEach(el=>el.oninput=()=>{
    if(Date.now()>=until){finish();return}
    const i=+el.name.slice(1)
@@ -93,7 +93,7 @@ export function academy(lessons,topics,download){
   const tick=()=>{
    const s=Math.ceil((until-Date.now())/1000)
    if(s<=0){finish();return}
-   id('remaining').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' remaining'
+   id('examRemaining').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' remaining'
   }
   timer=setInterval(tick,1000);tick()
  }

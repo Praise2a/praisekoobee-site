@@ -10,17 +10,20 @@ labs.update((r[0],r[2]) for r in modules)
 desktop=registry('fieldwork')
 designs={tuple(desktop[int(i)][:2]) for i in re.findall(r'([0-9]+):',Path('experiments.js').read_text().split('const defaults={')[1].split('}')[0])}
 projects={tuple(r[:2]) for r in desktop if r[0]=='Applied projects'}
-openTopics=[tuple(t[:2]) for t in topics if tuple(t[:2]) not in labs|designs|projects]
-assert len(labs|designs|projects)+len(openTopics)==len(topics)
+software={tuple(desktop[i][:2]) for i in json.loads(Path("practice.js").read_text().split("practicalIds=")[1].splitlines()[0])}
+openTopics=[tuple(t[:2]) for t in topics if tuple(t[:2]) not in labs|designs|projects|software]
+assert len(labs|designs|projects|software)+len(openTopics)==len(topics)
 report=f"""# Statistical Engineering Lab delivery audit
 
 ## 1. Coverage
 
-{len(topics)} topics, {len(legacy)+len(modules)} browser studies, {len(labs)} distinct study topics, {len(designs-labs)} additional experiment topics, {len(projects)} projects and {len(openTopics)} topics without a dedicated browser exercise. The {len(desktop)-len(projects)} non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+{len(topics)} topics, {len(legacy)+len(modules)} browser studies, {len(labs)} distinct study topics, {len(designs-labs)} additional experiment topics, {len(software)} interactive software practice topics, {len(projects)} projects and {len(openTopics)} topics without a dedicated browser exercise. The {len(desktop)-len(projects)} non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
 
 """
 for i,title in enumerate(['Statistical analyses','Software and worksheets'],2):
- report+=f'## {i}. {title} still requiring exercises\n\n'
+ report+=f'## {i}. {title} — coverage and limits\n\n'
+ if not openTopics:
+  report+=("Models are scoped teaching implementations. See the release notes below for numerical checks and limitations.\n\n" if i==2 else "Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter and simulated read-only integration. Full native macro and database execution require desktop software.\n\n")
  for family,name in openTopics:
   if (family in ['Orientation','Data','Graphs','Assistant and automation'])==(i==3):report+=f'- [ ] {family} — {name}\n'
  report+='\n'
@@ -43,8 +46,8 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE
-8. Worksheet and graph editor
-9. Assistant and automation
+8. Worksheet and graph editor — practice plots support editing. Extend to all report types.
+9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.
 10. Statistical validation
 11. Examinations and internal certification — self-assessments implemented. External accreditation is outside this course.
 

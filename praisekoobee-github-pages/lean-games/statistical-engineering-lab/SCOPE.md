@@ -2,34 +2,17 @@
 
 ## 1. Coverage
 
-236 topics, 189 browser studies, 184 distinct study topics, 27 additional experiment topics, 4 projects and 21 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+236 topics, 189 browser studies, 184 distinct study topics, 27 additional experiment topics, 21 interactive software practice topics, 4 projects and 0 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
 
-## 2. Statistical analyses still requiring exercises
+## 2. Statistical analyses — coverage and limits
+
+Models are scoped teaching implementations. See the release notes below for numerical checks and limitations.
 
 
-## 3. Software and worksheets still requiring exercises
+## 3. Software and worksheets — coverage and limits
 
-- [ ] Orientation — Projects
-- [ ] Orientation — Worksheets
-- [ ] Orientation — Output pane
-- [ ] Orientation — Navigator
-- [ ] Orientation — History
-- [ ] Orientation — Options
-- [ ] Orientation — Help
-- [ ] Orientation — Reports
-- [ ] Data — Open Excel
-- [ ] Data — Import text and CSV
-- [ ] Data — Date and time
-- [ ] Data — Merge
-- [ ] Data — Export
-- [ ] Graphs — Graph Builder
-- [ ] Graphs — Graph editing
-- [ ] Graphs — Export figures
-- [ ] Assistant and automation — Assistant workflows
-- [ ] Assistant and automation — Session commands
-- [ ] Assistant and automation — Exec files
-- [ ] Assistant and automation — Macros
-- [ ] Assistant and automation — Integration options
+Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter and simulated read-only integration. Full native macro and database execution require desktop software.
+
 
 ## 4. Cross-course validation still required
 
@@ -50,8 +33,8 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE
-8. Worksheet and graph editor
-9. Assistant and automation
+8. Worksheet and graph editor — practice plots support editing. Extend to all report types.
+9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.
 10. Statistical validation
 11. Examinations and internal certification — self-assessments implemented. External accreditation is outside this course.
 

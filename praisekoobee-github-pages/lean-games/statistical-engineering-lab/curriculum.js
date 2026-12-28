@@ -1,4 +1,5 @@
-import {learning} from './learning.js?v=path30'
+import {practice} from "./practice.js?v=desk42"
+import {learning} from './learning.js?v=desk42'
 import {capstone} from './capstones.js?v=graph29'
 import {experiment} from './experiments.js?v=graph29'
 import {fieldwork} from './fieldwork.js?v=graph29'
@@ -69,6 +70,7 @@ export function training(lessons,done,select,download,operations,control,topics)
    rubric.map(([title,prompt],j)=>'<label>'+esc(title)+'<small>'+esc(prompt)+'</small><textarea rows="3" maxlength="4000" data-note="'+j+'">'+esc(data.notes?.[j]||'')+'</textarea></label>').join('')+
    '<label class="review"><input type="checkbox" id="reviewed"> I checked the evidence and assumptions against the instructions.</label><p id="savedState" role="status"></p>'+
    '<div class="bar"><button id="prevTask">← Previous</button><button id="portfolio">Export portfolio</button><button id="nextTask">Next exercise →</button></div>'
+  practice(i,$("related"),download,operations)
   experiment(i,$("related"),download)
   capstone(i-projects,$("related"),download,operations,control)
   familyNames.forEach(f=>$('family').add(new Option(f,f)))
@@ -78,7 +80,7 @@ export function training(lessons,done,select,download,operations,control,topics)
   $('exercise').value=i
   $('exercise').onchange=()=>switchTo(+$('exercise').value)
   function update(){
-   data.notes=[...box.querySelectorAll('textarea')].map(t=>t.value)
+   data.notes=[...box.querySelectorAll('textarea[data-note]')].map(t=>t.value)
    const ready=data.passed&&data.notes.every(t=>t.trim().length>=15)
    $('reviewed').disabled=!ready
    if(!ready)$('reviewed').checked=false
@@ -96,7 +98,7 @@ export function training(lessons,done,select,download,operations,control,topics)
    $('savedState').textContent+=finished(i)?' Exercise recorded.':' To complete, pass the check, write at least 15 characters in each field and confirm your review.'
   }
   $('savedState').textContent=finished(i)?'Exercise recorded.':'Pass the check, write at least 15 characters in each field and confirm your review.'
-  for(const b of box.querySelectorAll('textarea'))b.oninput=()=>{$('reviewed').checked=false;commit()}
+  for(const b of box.querySelectorAll('textarea[data-note]'))b.oninput=()=>{$('reviewed').checked=false;commit()}
   $('reviewed').onchange=commit
   for(const answer of i%2?[wrong,right]:[right,wrong]){
    const b=document.createElement('button');b.textContent=answer
@@ -114,7 +116,7 @@ export function training(lessons,done,select,download,operations,control,topics)
   $('nextTask').disabled=i===fieldwork.length-1
   $('nextTask').onclick=()=>switchTo(i+1)
   $('printEntry').onclick=()=>{
-   for(const t of box.querySelectorAll('textarea')){t.style.height='auto';t.style.height=t.scrollHeight+8+'px'}
+   for(const t of box.querySelectorAll('textarea[data-note]')){t.style.height='auto';t.style.height=t.scrollHeight+8+'px'}
    print()
   }
   $('portfolio').onclick=()=>{
