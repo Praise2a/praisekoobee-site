@@ -137,7 +137,7 @@ export function msaPlot(m,title,color){
   const rb=mean(ranges),sigma=rb/d2[r],h=3*sigma*d3[r]
   const palette=[color,green,red,'#744098','#bb7310']
   const col=i=>palette[i]||'hsl('+i*71+' 55% 38%)'
-  svg+=text(410,49,'Study variation = 6σ  ·  Tolerance = '+fmt(T)+'  ·  '+m.summary,13)
+  svg+=text(410,49,'Study variation = 6σ  ·  '+(T?'Tolerance = '+fmt(T)+'  ·  ':'')+m.summary,13)
   function panel(index,name,data,labels,draw){
    const x=14+index%2*402,y=65+Math.floor(index/2)*199
    const lo=Math.min(...data),hi=Math.max(...data)
@@ -151,11 +151,11 @@ export function msaPlot(m,title,color){
    draw(X,Y,x,y)
   }
   const metrics=[0,1,2,m.sources.length-2].map(i=>m.sources[i][1])
-  const bars=metrics.map(v=>[100*v/total,100*Math.sqrt(v/total),600*Math.sqrt(v)/T])
+  const bars=metrics.map(v=>[100*v/total,100*Math.sqrt(v/total),...(T?[600*Math.sqrt(v)/T]:[])])
   panel(0,'Components of Variation',[0,100,...bars.flat()],['R&R','Repeat','Reprod','Part'],(X,Y,x,y)=>{
-   const names=['%Contribution','%Study Var','%Tolerance']
+   const names=['%Contribution','%Study Var',...(T?['%Tolerance']:[])]
    names.forEach((s,i)=>{svg+=text(x+115+105*i,y+29,s,11,col(i))})
-   bars.forEach((row,i)=>row.forEach((v,j)=>{svg+='<rect x="'+(X(i)+13*j-19)+'" y="'+Y(v)+'" width="12" height="'+(Y(0)-Y(v))+'" fill="'+col(j)+'"><title>'+names[j]+' '+fmt(v)+'</title></rect>'}))
+   bars.forEach((row,i)=>row.forEach((v,j)=>{svg+='<rect x="'+(X(i)+13*j-(T?19:13))+'" y="'+Y(v)+'" width="12" height="'+(Y(0)-Y(v))+'" fill="'+col(j)+'"><title>'+names[j]+' '+fmt(v)+'</title></rect>'}))
   })
   if(m.k===43){
    panel(1,'Measurement by Part (Operator)',all,m.batches.flat(),(X,Y,x,y)=>{

@@ -91,3 +91,4 @@ body .nav .navtoggle{margin-left:auto;margin-right:0}
 body footer{--line:#c7d8e0;--muted:#364f64;--paper:#15334d;--accent:#00685e;--body:system-ui,sans-serif}
 @media(max-width:1099px){body .nav .navcta.btn{display:none}}
 @media print{body .nav,body .menu,body footer{display:none!important}}
+#plot,#plot svg,#lesson,#learning,#study,#fieldwork{scroll-margin-top:92px}

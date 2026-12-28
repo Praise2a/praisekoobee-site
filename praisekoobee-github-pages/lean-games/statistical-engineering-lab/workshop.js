@@ -1,13 +1,15 @@
+import {msaPlot} from './msa.js?v=msa32'
+import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=graph29'
+import {modules} from './modules.js?v=msa32'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -19,12 +21,18 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra'][i]).value=c)
+ if(extra.file){
+  $('standardCol').parentElement.hidden=cols.length<4
+  $('ylabel').textContent=key==='stations'?'Measurement (Y)':'Accepted out of 20 (Y)'
+  $('xlabel').textContent=key==='stations'?'Part (X₁)':'Reference (X)'
+  $('gageExtraLabel').textContent=key==='stations'?'Operator (X₂)':'Part ID'
+ }
+ if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra','standardCol'][i]).value=c)
 }
 export function guidePlus(a,columns){
- const vars=a.cols.map((c,i)=>['Y','X','X₂'][i]+' = '+esc(columns[c])).join(' · ')
+ const vars=a.cols.map((c,i)=>['Y','X','X₂','X₃'][i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
  const opt=a.param?' Default '+a.param.join(' = ')+'.':''
- return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="Pipe-Operations.csv" download>pipe operations worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
+ return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="'+(a.file?.[0]||'Pipe-Operations.csv')+'" download>example worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
 }
 const sum=a=>a.reduce((s,v)=>s+v,0),avg=a=>sum(a)/a.length,sq=x=>x*x,ss=a=>{const m=avg(a);return sum(a.map(x=>sq(x-m)))},variance=a=>ss(a)/(a.length-1)
 const sorted=a=>a.slice().sort((a,b)=>a-b),unique=a=>[...new Set(a)],med=a=>jStat.median(a)
@@ -48,11 +56,11 @@ export function workshop(a,rows,headers,indices,param){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('fried','interaction','balanced','heat','vari')):[]
+ const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
- if(group)requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
+ if(group&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
  let html='',tables=[],note='',chart={x:X,y,kind:'line',xlabel:'Observation',ylabel:yn}
  const table=(title,heads,data)=>{
   tables.push([title,heads,data])
@@ -82,7 +90,10 @@ export function workshop(a,rows,headers,indices,param){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(is('rareG','rareT','stage')){
+ if(is('stations','analytic')){
+  const result=gaugeStudy(k,rows,ids,param,table,stats)
+  chart=result.chart;note=result.note
+ }else if(is('rareG','rareT','stage')){
   chart=monitoring(k,y,param,stats,table);note=chart.note
  }else if(is('matrixPlot','marginal','panels','contour','surface')){
   const series=k==='panels'?[y]:k==='marginal'?[y,x]:[y,x,z],names=[yn,xn,zn]
@@ -585,10 +596,12 @@ export function workshop(a,rows,headers,indices,param){
  }else if(k==='series')stats({N:n,First:y[0],Last:y[n-1],Mean:m})
  else throw Error('Unknown method.')
  note=note||a.guide
- return {summary:n+' observations · '+family,html:html+'<p class="note">'+esc(note)+'</p>',note,chart,tables}
+ return {summary:n+' observations · '+family,html:html+(html.includes(esc(note))?'':'<p class="note">'+esc(note)+'</p>'),note,chart,tables}
 }
 
 export function figure({chart:c},title,color){
+ if(c.expanded)return msaPlot(c.expanded,title,color)
+ if(c.gauge)return acceptancePlot(c,title,color)
  if(c.style||c.monitor)return graphic(c,title,color)
  const {x,y,kind,other,margin,labels,refs=[],high=[],low=[]}=c
  const orange='#b44816',green='#137854',red='#b6222b'
