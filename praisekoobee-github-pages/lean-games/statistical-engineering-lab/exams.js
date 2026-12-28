@@ -80,7 +80,7 @@ export function academy(lessons,topics,download){
  const id=k=>root.querySelector('#'+k)
  function certificate(r){
   const label=titles[r.level]
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 740" width="1100" height="740"><rect width="1100" height="740" fill="#f9fbfc"/><rect x="32" y="32" width="1036" height="676" fill="none" stroke="#0b6470" stroke-width="5"/><g text-anchor="middle" font-family="Georgia" fill="#123451">'+[[116,26,'Statistical Engineering Lab'],[206,52,'Certificate of achievement'],[294,23,'Awarded to'],[364,Math.min(47,860/r.name.length),r.name],[438,24,'for passing the internal assessment'],[512,42,label],[575,24,r.score+'%   ·   '+r.date.slice(0,10)],[644,18,'Independent training record • No external accreditation or Minitab endorsement']].map(([y,s,t])=>'<text x="550" y="'+y+'" font-size="'+s+'">'+esc(t)+'</text>').join('')+'</g></svg>'
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 740" width="1100" height="740"><rect width="1100" height="740" fill="#f9fbfc"/><rect x="32" y="32" width="1036" height="676" fill="none" stroke="#0b6470" stroke-width="5"/><g text-anchor="middle" font-family="Georgia" fill="#123451">'+[[116,26,'Applied Statistics & Analytics Lab'],[206,52,'Certificate of achievement'],[294,23,'Awarded to'],[364,Math.min(47,860/r.name.length),r.name],[438,24,'for passing the internal assessment'],[512,42,label],[575,24,r.score+'%   ·   '+r.date.slice(0,10)],[644,18,'Independent training record • No external accreditation or Minitab endorsement']].map(([y,s,t])=>'<text x="550" y="'+y+'" font-size="'+s+'">'+esc(t)+'</text>').join('')+'</g></svg>'
   download(label+' certificate.svg',svg,'image/svg+xml')
  }
  function dashboard(){
