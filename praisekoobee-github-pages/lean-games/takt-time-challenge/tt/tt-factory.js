@@ -1,4 +1,5 @@
 /* Takt Time Challenge: 3D factory models. Basic shapes only (three.js, MIT). The factory only draws; it never decides anything. */
+import { plantFloor } from "/lean-games/lg-plant.js?v=lab1";
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
@@ -87,6 +88,7 @@ const sprite = { signs: null };
 export function buildFactory() {
   const root = new THREE.Group(), S = { root, mach: [], pad: [], par: null, ring: [] };
   const floor = new THREE.Mesh(new THREE.BoxGeometry(110, 0.3, 46), new THREE.MeshStandardMaterial({ color: 0xaeb4b8, roughness: 0.92 })); floor.position.set(0, -0.15, -3); floor.receiveShadow = true; root.add(floor);
+  plantFloor(THREE, root, { w: 110, d: 46, cx: 0, cz: -3, y: 0.01, ppm: 12, zones: [{ x: 0, z: 0, w: 76, d: 9 }], walkways: [{ x: 0, z: 9, w: 100, d: 1.6 }] });
   const wm = new Mb();
   wm.box(110, 26, 0.5, 0, 13, -25.5, 0xe9e6df, "matte"); wm.box(110, 1.2, 0.6, 0, 6.2, -25.2, 0x2d5a8a, "matte"); wm.box(110, 0.4, 0.6, 0, 25.6, -25.2, 0x2d5a8a, "matte");
   wm.box(0.5, 26, 46, -55, 13, -2.5, 0xe9e6df, "matte");

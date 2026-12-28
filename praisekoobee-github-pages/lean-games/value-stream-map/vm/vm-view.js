@@ -1,5 +1,6 @@
 /* Value stream map game: the 3D chair plant. three.js (MIT, vendored). Every model and texture is built here from basic shapes.
    The stock on the floor, the people at each process, the lanes and supermarkets all come from the state in vm-engine.js. */
+import { plantFloor } from "/lean-games/lg-plant.js?v=lab1";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -87,6 +88,7 @@ VMV.create = function (canvas, stage, labelRoot) {
 
   /* ---------- hall ---------- */
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(76, 40), new THREE.MeshStandardMaterial({ map: concrete(512, [14, 7.5]), color: 0xc9c9c6, roughness: 0.62, metalness: 0.04 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  plantFloor(THREE, scene, { w: 76, d: 40, cx: 0, cz: 0, y: 0.01, ppm: 12, noperim: false, walkways: [{ x: 0, z: 0, w: 70, d: 1.6 }] });
   const YARD = -1.15;
   const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: YARD, reduced: reducedMotion });

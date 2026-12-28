@@ -32,7 +32,7 @@ export function plantFloor(THREE, scene, o) {
   });
   map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(o.w, o.d), new THREE.MeshStandardMaterial({ map, roughness: 0.9, metalness: 0 }));
-  m.rotation.x = -Math.PI / 2; m.position.set(o.cx, 0, o.cz); m.receiveShadow = true; scene.add(m);
+  m.rotation.x = -Math.PI / 2; m.position.set(o.cx, o.y == null ? 0.004 : o.y, o.cz); m.receiveShadow = true; scene.add(m);
   return m;
 }
 
