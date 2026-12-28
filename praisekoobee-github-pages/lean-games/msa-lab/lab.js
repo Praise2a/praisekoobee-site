@@ -66,7 +66,7 @@ function update(){
  $('display').textContent=count?value(t.y)+(k===4?'':' mm'):'READY'
  $('count').textContent=count+' / '+plan.length+' readings'+(done?' · Complete':'')
  document.querySelector('progress').value=count/plan.length
- $('auto').disabled=done;$('one').disabled=done||!!clock;$('csv').disabled=!count
+ $('one').disabled=done||!!clock;$('csv').disabled=!count
  $('auto').textContent=clock?'Pause':'Run study'
  $('setup').querySelectorAll('select').forEach(e=>e.disabled=count>0||!!clock)
  plant?.update({running:!!clock,readingStation:$('camera').value,reading:$('display').textContent,inspect:count?performance.now():0,values:{speed:18},change:!clock&&count?{station:$('camera').value,start:performance.now(),label:$('display').textContent}:null})
@@ -78,6 +78,7 @@ $('book').ontoggle=()=>{if($('book').open)writeSheet()}
 function tick(){if(count<plan.length)count++;if(count===plan.length)stop();update()}
 $('auto').onclick=()=>{
  if(clock){stop();update();return}
+ if(count===plan.length)start(fixed)
  clock=setInterval(tick,Math.min(340,Math.max(22,7200/plan.length)))
  $('coach').textContent='Collecting measurements. Pause to review individual readings.'
  update()
@@ -88,12 +89,12 @@ function finish(){
  if(k===0&&Number.isFinite(a.score))window.dispatchEvent(new CustomEvent('mill-evidence',{detail:a.score}))
  plant?.update({call:a.issue?'gage':''})
  $('heading').textContent=modes[k][0]+' · '+(fixed?'Confirmation':'Results')
- $('coach').innerHTML='Study complete. <a href="#results">Review results ↓</a>'
+ $('coach').innerHTML='Study complete. Run study again or <a href="#results">review results ↓</a>'
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
  (k===4||k===3?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
  graphIndex($('report'))
  attach($('report'),$('heading').textContent,sheet)
- if(fixed){$('decision').innerHTML='<b>Verification complete.</b> Export this run sheet or reset to repeat the exercise.';return}
+ if(fixed){$('decision').innerHTML='<b>Verification complete.</b> Choose Run study to replay the confirmation or Reset to return to the initial study.';return}
  first=a
  $('decision').innerHTML='<h3>Supervisor decision</h3>Choose the first corrective action to test. Export your readings before starting the confirmation run.<div>'+remedies.map(v=>'<button>'+v+'</button>').join('')+'</div><p role="status"></p>'
  $('decision').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
