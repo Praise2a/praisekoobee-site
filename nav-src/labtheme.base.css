@@ -1,0 +1,81 @@
+/* Lab theme demo: colours and type taken from the Statistical Engineering Lab page (style.css). */
+:root[data-theme="light"]{
+ --ink:#f0f4f7;--panel:#ffffff;--panel-2:#eef5fa;--line:#d0dee7;--paper:#18344b;--muted:#526c7c;
+ --accent:#08736a;--accent-2:#0a5a54;--steel:#526c7c;--gold:#1cb9aa;--card:#ffffff;--ink-2:#33516a;
+ --t1:#18344b;--t2:#18344b;--t3:#33516a;--t4:#33516a;--atext:#08736a;
+ --c-221f1d:#eef5fa;--c-1a1715:#ffffff;--c-c9c5be:#18344b;--c-c5bdb2:#33516a;--c-b5ada3:#526c7c;--c-3b352f:#d0dee7;--c-4a443c:#d0dee7;--c-2a2521:#eef5fa;
+ --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+:root[data-theme="light"] body{background:#f0f4f7;color:#18344b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:-.03em;color:#18344b}
+:root[data-theme="light"] h1{letter-spacing:-.04em}
+:root[data-theme="light"] em{font-style:normal;color:#08736a}
+:root[data-theme="light"] .eyebrow,:root[data-theme="light"] .num{color:#08736a;font-weight:700}
+:root[data-theme="light"] a{color:#116199}
+/*@GENERATED@*/
+/* nav */
+:root[data-theme="light"] .nav,:root[data-theme="light"] .menu{background:#0c2433!important;--paper:#f7fcff;--line:#365567;--muted:#c4d7e1;--panel:#123449;--panel-2:#1c475f;--accent:#89ede0;--t1:#f7fcff;--t2:#f7fcff;--t3:#c1d7e4;--t4:#c1d7e4;color:#f7fcff;background:#0c2433;border-bottom:0}
+:root[data-theme="light"] .nav a,:root[data-theme="light"] .menu a{color:#f7fcff}
+:root[data-theme="light"] .nav .link.on{border-bottom-color:#89ede0}
+:root[data-theme="light"] .brand .mono{border:1px solid #89ede0;color:#89ede0;border-radius:5px}
+:root[data-theme="light"] .nav .btn,:root[data-theme="light"] .menu .btn{background:#89ede0;color:#0a2838;border:0;box-shadow:none;border-radius:5px;font-weight:650}
+:root[data-theme="light"] .drop .dp{background:#123449;border-color:#365567}
+:root[data-theme="light"] .drop .dp a b{color:#f7fcff}
+:root[data-theme="light"] .drop .dp a small,:root[data-theme="light"] .drop .dh{color:#c4d7e1}
+/* navy header bands */
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero){background:#102f46;border-bottom:4px solid #1cb9aa;--paper:#ffffff;--t1:#d9e8f0;--t2:#d9e8f0;--t3:#bde9ee;--t4:#bde9ee;--muted:#bde9ee;--accent:#89ede0;--accent-2:#a2e6dd;--atext:#89ede0;--line:#365567;--panel:#123449;--panel-2:#1c475f;color:#d9e8f0}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) :is(h1,h2,h3){color:#fff}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) em{color:#89ede0}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) a:not(.btn){color:#a2e6dd}
+/* buttons */
+:root[data-theme="light"] .btn-solid{background:#08736a;color:#fff;border:1px solid #08736a;box-shadow:none;border-radius:5px;font-weight:650}
+:root[data-theme="light"] .btn-solid:hover{background:#0a5a54}
+:root[data-theme="light"] .btn-ghost{background:#fff;color:#134568;border:1px solid #b7cbd9;border-radius:5px}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) .btn-solid{background:#89ede0;color:#0a2838;border-color:#89ede0}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) .btn-ghost{background:transparent;color:#fff;border-color:#a2e6dd}
+/* cards */
+:root[data-theme="light"] :is(.pk-path,.cs-card,.adv-col,.ac-card,.pk-fw,.post,.card){background:#fff;border:1px solid #d0dee7;border-radius:10px}
+:root[data-theme="light"] footer,:root[data-theme="light"] .foot,:root[data-theme="light"] .footer{background:#fff;border-top:1px solid #c7d8e0;--paper:#15334d;--muted:#364f64;--accent:#00685e;--line:#c7d8e0}
+:root[data-theme="light"] .field input,:root[data-theme="light"] .field select,:root[data-theme="light"] .field textarea{background:#fff;border-color:#b7cbd9;border-radius:5px}
+
+:root[data-theme="light"] .nav a.link,:root[data-theme="light"] .nav a.link:visited{color:#f7fcff;opacity:.9}
+:root[data-theme="light"] .nav a.link.on,:root[data-theme="light"] .nav a.link:hover{opacity:1;color:#fff}
+:root[data-theme="light"] .nav .caret{color:#f7fcff}
+:root[data-theme="light"] .nav a.brand,:root[data-theme="light"] .menu a.m{color:#f7fcff}
+:root[data-theme="light"] .menu{border-top:1px solid #365567}
+:root[data-theme="light"] .menu a.m,:root[data-theme="light"] .menu .msub a{color:#f7fcff;border-color:#365567}
+:root[data-theme="light"] .menu .msub small,:root[data-theme="light"] .menu .mh{color:#c4d7e1}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) .eyebrow,:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) .num{color:#89ede0}
+:root[data-theme="light"] .pk-metrics b,:root[data-theme="light"] .pk-metrics li b{font-weight:700}
+:root[data-theme="light"] footer .ft a,:root[data-theme="light"] footer .fbot a,:root[data-theme="light"] footer .ft-brand p,:root[data-theme="light"] footer .fbot{color:#364f64}
+:root[data-theme="light"] footer .ft a:hover{color:#00685e}
+:root[data-theme="light"] footer .ft h4,:root[data-theme="light"] footer .ft p.fh{color:#15334d}
+:root[data-theme="light"] footer a.brand{color:#15334d}
+:root[data-theme="light"] footer .brand .mono{border-color:#00685e;color:#00685e}
+:root[data-theme="light"] .btn-solid,:root[data-theme="light"] button.btn-solid{background:#08736a!important;color:#fff!important}
+:root[data-theme="light"] .nav .btn-solid,:root[data-theme="light"] .menu .btn-solid,:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero) .btn-solid{background:#89ede0!important;color:#0a2838!important}
+
+:root[data-theme="light"] .crossbar{background:#102f46;border-top:4px solid #1cb9aa;color:#d9e8f0}
+:root[data-theme="light"] .crossbar a{color:#89ede0}
+:root[data-theme="light"] footer .fbot span,:root[data-theme="light"] footer .fbot p,:root[data-theme="light"] footer small,:root[data-theme="light"] footer .copy{color:#364f64}
+
+/* ---- second pass: cream and brown surfaces used by the courses, library and toolkits ---- */
+:root[data-theme="light"] :is(.lt-spec,.jd-card,.jd-box,.cx-kpi,.cx-res,.gl-bar,.gl-facts,.lsx-bar,.lsx-card,.ssc-tile,.cf-tile,.lt-prod,.lt-buy,.formula,.lsx-fmt,.ss-card,.ac-card){background:#fff;border-color:#d0dee7}
+:root[data-theme="light"] .jd-meter{background:#d7e3ec}
+:root[data-theme="light"] .lt-shot{background:#e1ebf2}
+:root[data-theme="light"] .lt-dl{background:#08736a;color:#fff}
+:root[data-theme="light"] .menu{background:#0c2433}
+:root[data-theme="light"] .lt-shot{background:#e1ebf2!important}
+:root[data-theme="light"] .lt-shot svg rect:first-child{fill:#e1ebf2}
+:root .gl-fig,:root .cfg figure,:root[data-theme="light"] figure.gl-fig{background:#fff}
+:root[data-theme="light"] .lt-shot svg{filter:hue-rotate(175deg) saturate(.65)}
+:root[data-theme="light"] .ss-jump{background:transparent!important;border-top:1px solid #365567}
+:root[data-theme="light"] .ss-jump a{color:#a2e6dd}
+:root[data-theme="light"] :is(h1,h2){font-weight:700}
+:root[data-theme="light"] :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){border-color:#b7cbd9}
+:root[data-theme="light"] .gl-btn{border-color:#b7cbd9}
+:root[data-theme="light"] .gl-lh{border-color:#1cb9aa}
+:root[data-theme="light"] .lsx-fmt{border-color:#d0dee7}
+:root[data-theme="light"] .qa-group h2{color:#08736a;border-top-color:#1cb9aa}
+:root[data-theme="light"] .gl-fig,:root[data-theme="light"] .cfg figure{background:#fff}
+:root[data-theme="light"] .pk-games{background:linear-gradient(160deg,#123449,#0c2433);border-color:#365567;--paper:#fff;--muted:#c4d7e1;--accent:#89ede0;color:#d9e8f0}
+:root[data-theme="light"] .pk-games :is(h3,h4,b){color:#fff}

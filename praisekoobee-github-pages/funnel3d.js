@@ -23,7 +23,7 @@
     for (k = 0; k <= 56; k++) xs.push(-1 + 2 * k / 56);
     GATES.forEach(function (g) { if (xs.indexOf(g) < 0) xs.push(g); });
     xs.sort(function (a, b) { return a - b; });
-    var GOLD = [201, 169, 97], STEEL = [138, 154, 160], PAPER = [239, 235, 228], MUTED = [176, 168, 158];
+    var GOLD = [28, 185, 170], STEEL = [138, 154, 160], PAPER = [247, 252, 255], MUTED = [176, 168, 158];
     var W = 0, H = 0, dpr = 1, yaw = 0.55, pitch = 0.24, drag = null, offYaw = 0, offPitch = 0, visible = false, raf = 0, spin = false, lastT = 0;
     var focus = null, rings = false, fade = 1, fadeTo = 1;
 
@@ -113,7 +113,7 @@
         ctx.beginPath(); ctx.moveTo(pt[0], pt[1]); ctx.lineTo(o.lx, up ? ly + fs * 1.3 : ly - fs * 1.3);
         ctx.strokeStyle = 'rgba(' + MUTED[0] + ',' + MUTED[1] + ',' + MUTED[2] + ',' + (lit ? 0.7 : 0.3) + ')'; ctx.lineWidth = 1; ctx.stroke();
         ctx.font = '600 ' + fs + 'px "IBM Plex Sans",Helvetica,Arial,sans-serif';
-        ctx.save(); ctx.fillStyle = '#131110'; ctx.globalAlpha = 0.85; var bw = minGap - 2, bx = o.lx - bw / 2, by = ly - fs * 1.25, bh = fs * 3.1;
+        ctx.save(); ctx.fillStyle = '#102f46'; ctx.globalAlpha = 0.85; var bw = minGap - 2, bx = o.lx - bw / 2, by = ly - fs * 1.25, bh = fs * 3.1;
         ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 5); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.restore();
         ctx.globalAlpha = lit ? 1 : 0.5;
         ctx.fillStyle = 'rgb(' + GOLD.join(',') + ')'; ctx.fillText(st[0], o.lx, ly - fs * 0.55);

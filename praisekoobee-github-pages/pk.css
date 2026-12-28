@@ -65,7 +65,7 @@ body.locked{overflow:hidden}
 .pk-map{position:relative;margin-top:6px}
 .pk-fwrap{position:relative;aspect-ratio:1000/330;background:#131110;border:1px solid var(--line);overflow:hidden}
 .pk-funnel{position:absolute;inset:0;display:block;width:100%;height:100%;padding:6px 10px}
-.pk-f3d{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y;background:#131110}
+.pk-f3d{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y;background:#102f46}
 .pk-f3d:active{cursor:grabbing}
 .pk-map.has3d .pk-f3d{display:block}
 .pk-map.has3d .pk-funnel{display:none}
