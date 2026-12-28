@@ -1,3 +1,4 @@
+import {academy} from './exams.js?v=belt37'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=path30'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=joint36'
@@ -430,5 +431,7 @@ try{
  controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
  example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=laney21')).text(),{skipEmptyLines:true}).data
  load(example,'Pipe mill · Wall thickness')
- refreshPath=training(lessons,done,selectLesson,download,operations,controlData,await (await fetch('topics.json')).json())
+ const topics=await (await fetch('topics.json')).json()
+ refreshPath=training(lessons,done,selectLesson,download,operations,controlData,topics)
+ academy(lessons,topics,download)
 }catch(e){$('msg').textContent=e.message}

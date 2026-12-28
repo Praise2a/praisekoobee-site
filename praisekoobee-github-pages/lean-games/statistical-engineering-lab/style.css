@@ -92,3 +92,11 @@ body footer{--line:#c7d8e0;--muted:#364f64;--paper:#15334d;--accent:#00685e;--bo
 @media(max-width:1099px){body .nav .navcta.btn{display:none}}
 @media print{body .nav,body .menu,body footer{display:none!important}}
 #plot,#plot svg,#lesson,#learning,#study,#fieldwork{scroll-margin-top:92px}
+#assessments{background:white;border:1px solid #ccdbe3;border-radius:6px;margin:10px auto;padding:14px;max-width:100%;grid-column:1/-1}
+#assessments summary{color:#104a79;font-weight:700;cursor:pointer}
+#examBody .bar{flex-wrap:wrap;gap:12px;align-items:end}
+#examBody fieldset{margin:16px 0;border:1px solid #ccdae1;min-width:0}
+#examBody fieldset label{display:block;padding:7px;font-weight:400}
+#examBody input[type=radio]{width:auto;vertical-align:middle;margin-right:7px}
+#examBody legend{font-weight:bold;color:#144b74}
+@media print{#assessments{display:none}}

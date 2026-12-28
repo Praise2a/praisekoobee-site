@@ -32,7 +32,7 @@ report+='''## 4. Cross-course validation still required
 
 ## 5. Academy acceptance criteria
 
-Yellow, Green, Black and Master Black Belt examinations, randomized questions, timers, practical assignments, automatic numerical grading, competency dashboards, downloadable internal certificates, individual records and additional industrial cases.
+Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two numerical assignments per level, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Broader practical banks, item calibration and additional industrial cases remain open.
 
 ## 6. Release order
 
@@ -46,7 +46,7 @@ Yellow, Green, Black and Master Black Belt examinations, randomized questions, t
 8. Worksheet and graph editor
 9. Assistant and automation
 10. Statistical validation
-11. Examinations and internal certification
+11. Examinations and internal certification — self-assessments implemented. External accreditation is outside this course.
 
 ## 7. Acceptance checklist for each tool
 
