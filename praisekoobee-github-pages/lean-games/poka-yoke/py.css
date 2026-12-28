@@ -2,11 +2,11 @@
 .py-app{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:calc(100vh - 86px);min-height:700px;max-height:1200px;background:#0f2536;color:#e4edf2;font-family:'IBM Plex Sans',Arial,sans-serif;overflow:hidden}
 .py-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 14px;background:#0c1f2e;border-bottom:1px solid rgba(137,237,224,.35);font-size:.82rem}
 .py-t{display:flex;align-items:center;gap:10px}.py-t b{font:500 1.15rem/1 'IBM Plex Sans',system-ui,sans-serif;color:#f0f4f7;letter-spacing:.02em}
-.py-pill{border:1px solid #89ede0;color:#b6f3ea;padding:3px 9px;font:600 .72rem/1.2 'IBM Plex Sans',sans-serif;border-radius:99px}
+.py-pill{border:1px solid #89ede0;color:#b6f3ea;padding:3px 9px;font:600 .78rem/1.2 'IBM Plex Sans',sans-serif;border-radius:99px}
 .py-f{color:#d3e0e9;display:flex;align-items:center;gap:6px}.py-f b{color:#f0f4f7;font-weight:600}
 .py-f select,.py-tp select,.py-sel,.py-ctls select{background:#1b3a50;color:#f0f4f7;border:1px solid rgba(255,255,255,.25);padding:6px 8px;font:inherit}
 .py-hb{margin-left:auto;display:flex;gap:6px}.py-hb .lf-btn{padding:7px 11px;font-size:.78rem;color:#f0f4f7;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2)}
-.py-small{font-size:.76rem;color:#a8bccb;line-height:1.45}
+.py-small{font-size:.8rem;color:#a8bccb;line-height:1.45}
 .py-main.lf-app{height:auto;min-height:0;max-height:none}
 .py-main .lf-topbar{left:430px;right:372px;top:10px}
 .py-left{width:408px;display:flex;flex-direction:column;overflow:hidden;height:calc(100% - 24px)}
@@ -29,14 +29,14 @@
 .py-body p{margin:0 0 9px;color:#e4edf2;font-size:.84rem;line-height:1.55}.py-body ul.py-list{margin:0 0 10px;padding-left:18px}.py-body li{margin-bottom:6px;font-size:.82rem;line-height:1.5}
 .py-ill{border-left:3px solid #89ede0;padding:4px 9px;background:rgba(137,237,224,.1);color:#cfdde7}
 .py-pc{display:inline-block;min-width:18px;text-align:center;color:#0c1f2e;font-weight:700;border-radius:3px;padding:0 4px;font-size:.78rem}
-.py-tab{border-collapse:collapse;width:100%;font-size:.76rem;margin:6px 0 10px}
+.py-tab{border-collapse:collapse;width:100%;font-size:.8rem;margin:6px 0 10px}
 .py-tab th,.py-tab td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right;color:#e4edf2;font-variant-numeric:tabular-nums}
-.py-tab th:first-child{text-align:left;font-weight:400;color:#cfdde7}.py-tab thead th{font:600 .68rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.04em;color:#89ede0}
+.py-tab th:first-child{text-align:left;font-weight:400;color:#cfdde7}.py-tab thead th{font:600 .78rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.04em;color:#89ede0}
 .py-tab td.best{background:rgba(63,167,107,.2);color:#9be2b6;font-weight:600}.py-tab td.bad{color:#f0907a}
 .py-ctl{margin:0 0 12px;border:0;padding:0}.py-fs{min-width:0}.py-cl{display:block;font:600 .78rem/1.3 'IBM Plex Sans',sans-serif;color:#f0f4f7;margin:0 0 5px;padding:0}
 .py-cl output{color:#b6f3ea;margin-left:6px}
 .py-seg{display:flex;flex-wrap:wrap;gap:5px}.py-seg .lf-btn{padding:8px 10px!important;font-size:.8rem!important}
-.py-hint{font-size:.74rem!important;color:#a8bccb!important;margin:5px 0 0!important;line-height:1.45!important}.py-hl{border-left:3px solid #89ede0;background:rgba(137,237,224,.1);padding:6px 9px}
+.py-hint{font-size:.8rem!important;color:#a8bccb!important;margin:5px 0 0!important;line-height:1.45!important}.py-hl{border-left:3px solid #89ede0;background:rgba(137,237,224,.1);padding:6px 9px}
 .py-rng{width:100%}
 .py-sel{width:100%}
 .py-ck{display:flex;gap:9px;align-items:flex-start;margin:0 0 8px;font-size:.8rem;line-height:1.4;cursor:pointer}.py-ck input{margin-top:4px;accent-color:#89ede0;width:16px;height:16px}.py-ck small{color:#a8bccb}
@@ -46,35 +46,35 @@
 .py-fb{margin:8px 0;padding:8px 10px;border-left:3px solid;font-size:.8rem;line-height:1.5}.py-fb.ok{border-color:#3fa76b;background:rgba(63,167,107,.14)}.py-fb.bad{border-color:#e0705a;background:rgba(224,112,90,.14)}
 .py-nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
 .py-big{padding:14px 20px!important;font-size:.95rem!important}
-.py-chk{margin:12px 0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);padding:9px 11px}.py-chk-h{font:600 .66rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#89ede0;margin-bottom:6px}
+.py-chk{margin:12px 0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);padding:9px 11px}.py-chk-h{font:600 .78rem/1 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#89ede0;margin-bottom:6px}
 .py-chk ul{margin:0;padding-left:16px}.py-chk li{font-size:.78rem;line-height:1.5;margin-bottom:4px}
 .py-ok{color:#8fdcae}.py-bad{color:#f0907a}
-.py-pat{display:flex;gap:5px;margin:4px 0 8px}.py-slot{flex:1;min-width:0;height:54px;background:var(--pc);color:#0c1f2e;border:2px solid rgba(255,255,255,.3);font:700 1.3rem/1 'IBM Plex Sans',sans-serif;cursor:pointer;position:relative}.py-slot small{position:absolute;left:4px;top:3px;font-size:.62rem;font-weight:600}
+.py-pat{display:flex;gap:5px;margin:4px 0 8px}.py-slot{flex:1;min-width:0;height:54px;background:var(--pc);color:#0c1f2e;border:2px solid rgba(255,255,255,.3);font:700 1.3rem/1 'IBM Plex Sans',sans-serif;cursor:pointer;position:relative}.py-slot small{position:absolute;left:4px;top:3px;font-size:.8rem;font-weight:600}
 .py-tray{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.py-card{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--pc);color:#0c1f2e;font-weight:700;cursor:grab;border:1px solid rgba(255,255,255,.3)}
 .py-mixline{font-size:.78rem;margin-top:6px;color:#cfdde7}
 /* score and review */
 .py-score{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.py-big-n{font:600 2.6rem/1 'IBM Plex Sans',sans-serif}.py-big-n small{font-size:1rem;color:#a8bccb}.py-big-n.ok{color:#8fdcae}.py-big-n.bad{color:#f0c27a}
-.py-cats{display:grid;gap:6px;margin:0 0 12px}.py-cat{display:grid;grid-template-columns:140px 1fr 48px;gap:8px;align-items:center;font-size:.76rem}.py-cat i{height:7px;background:rgba(255,255,255,.14)}.py-cat u{display:block;height:100%;background:#89ede0}.py-cat b{text-align:right}
-.py-rv h4{font:600 .66rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#89ede0;margin:12px 0 3px}.py-rv p,.py-rv dd,.py-rv li{font-size:.82rem;line-height:1.55;color:#e4edf2;margin:0 0 6px}.py-rv dt{font-weight:600;color:#f0f4f7;margin-top:6px;font-size:.82rem}.py-rv dd{margin-left:0;color:#cfdde7}.py-rv ul{padding-left:16px;margin:0}
+.py-cats{display:grid;gap:6px;margin:0 0 12px}.py-cat{display:grid;grid-template-columns:140px 1fr 48px;gap:8px;align-items:center;font-size:.8rem}.py-cat i{height:7px;background:rgba(255,255,255,.14)}.py-cat u{display:block;height:100%;background:#89ede0}.py-cat b{text-align:right}
+.py-rv h4{font:600 .78rem/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#89ede0;margin:12px 0 3px}.py-rv p,.py-rv dd,.py-rv li{font-size:.82rem;line-height:1.55;color:#e4edf2;margin:0 0 6px}.py-rv dt{font-weight:600;color:#f0f4f7;margin-top:6px;font-size:.82rem}.py-rv dd{margin-left:0;color:#cfdde7}.py-rv ul{padding-left:16px;margin:0}
 /* right */
 .py-main .lf-right .lf-tile{padding:6px 0}
 .py-all{width:100%;margin:8px 0}
 .py-chart{width:100%;height:auto;display:block;margin:4px 0;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1)}
 .py-chart text{fill:#cfdde7;font:11px 'IBM Plex Sans',Arial,sans-serif}.py-chart .gl{stroke:rgba(255,255,255,.12);stroke-width:1}.py-chart .now{stroke:#f0d99a;stroke-width:1.5;stroke-dasharray:3 2}
 .py-chart .l1{fill:none;stroke:#6fb3ff;stroke-width:2}.py-chart .l2{fill:none;stroke:#e8b83a;stroke-width:2}.py-chart .bd{fill:#6c7782}.py-chart .bo{fill:#89ede0}
-.py-key{font-size:.74rem;color:#cfdde7;margin:2px 0 10px}.py-key i{display:inline-block;width:12px;height:12px;margin:0 5px -2px 8px}.py-key i:first-child{margin-left:0}.py-key i.l1{background:#6fb3ff}.py-key i.l2{background:#e8b83a}.py-key i.bd{background:#6c7782}.py-key i.bo{background:#89ede0}
-.py-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.py-chips .lf-chip{padding:6px 8px;font-size:.72rem}.py-chips .lf-chip.on{border-color:#89ede0;color:#b6f3ea}
+.py-key{font-size:.8rem;color:#cfdde7;margin:2px 0 10px}.py-key i{display:inline-block;width:12px;height:12px;margin:0 5px -2px 8px}.py-key i:first-child{margin-left:0}.py-key i.l1{background:#6fb3ff}.py-key i.l2{background:#e8b83a}.py-key i.bd{background:#6c7782}.py-key i.bo{background:#89ede0}
+.py-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.py-chips .lf-chip{padding:6px 8px;font-size:.8rem}.py-chips .lf-chip.on{border-color:#89ede0;color:#b6f3ea}
 #py-sel{font-size:.8rem}#py-sel b{color:#f0f4f7}
 /* dock */
 .py-dockw{position:relative;background:#0c1f2e;border-top:1px solid rgba(137,237,224,.35)}
 .py-dock{padding:8px 14px 10px;max-height:228px;overflow:auto;font-size:.8rem}.py-dock[hidden]{display:none}
-.py-dk-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px;color:#e4edf2}.py-dk-h b{color:#f0f4f7}.py-dk-h .lf-btn{padding:6px 10px;font-size:.74rem;color:#f0f4f7;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2)}
-.py-sched{max-width:620px}.py-sched td{font-size:.74rem;line-height:1.3}
-.py-strip{display:flex;gap:2px;height:30px;max-width:760px;margin-top:4px}.py-run{display:flex;align-items:center;justify-content:center;gap:3px;background:var(--pc);color:#0c1f2e;font:700 .78rem/1 'IBM Plex Sans',sans-serif;min-width:20px;overflow:hidden}.py-run small{font-weight:600;font-size:.64rem}
+.py-dk-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:6px;color:#e4edf2}.py-dk-h b{color:#f0f4f7}.py-dk-h .lf-btn{padding:6px 10px;font-size:.8rem;color:#f0f4f7;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2)}
+.py-sched{max-width:620px}.py-sched td{font-size:.8rem;line-height:1.3}
+.py-strip{display:flex;gap:2px;height:30px;max-width:760px;margin-top:4px}.py-run{display:flex;align-items:center;justify-content:center;gap:3px;background:var(--pc);color:#0c1f2e;font:700 .78rem/1 'IBM Plex Sans',sans-serif;min-width:20px;overflow:hidden}.py-run small{font-weight:600;font-size:.8rem}
 .py-box{display:grid;grid-template-columns:34px repeat(var(--n),minmax(30px,1fr));gap:3px;overflow-x:auto;padding-bottom:4px}
-.py-bh{font-size:.64rem;color:#a8bccb;text-align:center;padding:2px 0}.py-bp b{display:grid;place-items:center;height:100%;min-height:34px;color:#0c1f2e;font-weight:700}
+.py-bh{font-size:.8rem;color:#a8bccb;text-align:center;padding:2px 0}.py-bp b{display:grid;place-items:center;height:100%;min-height:34px;color:#0c1f2e;font-weight:700}
 .py-cell{height:34px;min-width:30px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.28);color:#0c1f2e;font:700 .78rem/1 'IBM Plex Sans',sans-serif;cursor:pointer}.py-cell.on{background:var(--pc);border:1px solid #fff;cursor:grab}.py-cell:hover{border-color:#b6f3ea}
-.py-bchk{margin-top:6px;font-size:.76rem;color:#cfdde7;line-height:1.7}
+.py-bchk{margin-top:6px;font-size:.8rem;color:#cfdde7;line-height:1.7}
 .py-kb{display:grid;gap:6px}.py-kbr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.py-kbr>b{display:grid;place-items:center;width:28px;height:28px;color:#0c1f2e}.py-kc{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--pc);color:#0c1f2e;font-weight:700;border:2px solid #fff;font-size:.8rem}
 /* 2D */
 .py-2d{position:absolute;inset:0;background:#0f2536;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:70px 440px 80px 430px;overflow:auto;line-height:1.3}
@@ -91,7 +91,7 @@
 .py-ctls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0}.py-ctls label{display:flex;gap:8px;align-items:center;font-size:.84rem}
 .py-cmp-ch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}.py-cmp-ch b{font-size:.8rem}
 .py-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.py-stage2{position:relative;height:300px;background:#0f2536;border:1px solid rgba(255,255,255,.18);overflow:hidden}.py-stage2 canvas{width:100%;height:100%;display:block}.py-tagv{position:absolute;left:8px;top:8px;background:rgba(12,31,46,.8);padding:4px 9px;font-weight:600;font-size:.8rem;border:1px solid rgba(137,237,224,.5)}
-.py-lbl{font-size:10.5px!important;padding:2px 6px!important}
+.py-lbl{font-size:12.5px!important;padding:2px 6px!important}
 @media (max-width:1100px){.py-main .lf-topbar{left:12px;right:12px;top:auto;bottom:64px}.py-tp{width:calc(100% - 24px);min-width:0}.py-2d{padding:70px 24px 120px}.py-app{min-height:760px}}
 @media (max-width:900px){
  .py-app{display:block;height:auto;min-height:0;max-height:none}
@@ -99,11 +99,11 @@
  .py-head{gap:6px 12px}.py-hb{margin-left:0}
  .py-main .lf-topbar{left:8px;right:8px;top:8px;bottom:auto;justify-content:flex-start}
  .py-left,.py-main .lf-right{width:auto}
- .py-line{top:auto;bottom:100px;font-size:.7rem;white-space:normal;text-align:center;width:calc(100% - 16px)}
+ .py-line{top:auto;bottom:100px;font-size:.8rem;white-space:normal;text-align:center;width:calc(100% - 16px)}
  .py-tp{bottom:8px;flex-wrap:wrap;padding:6px}.py-tp .lf-btn{padding:8px 9px}.py-rng{min-width:100px}
  .py-dock{max-height:none}
  .py-2d{padding:60px 10px 150px}.py-two{grid-template-columns:1fr}.py-cmp-ch{grid-template-columns:1fr 1fr}.py-cat{grid-template-columns:110px 1fr 44px}
- .py-tab{font-size:.72rem}
+ .py-tab{font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce){.py-main *{animation:none!important;transition:none!important}}
 .py-main :focus-visible,.py-dock :focus-visible,.py-dlg :focus-visible,.py-head :focus-visible{outline:3px solid #b6f3ea;outline-offset:2px}
@@ -120,7 +120,7 @@
 .py-nav{flex:none;margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .py-why{flex:1 1 100%}
 .py-big{width:100%}
-.py-sm{padding:5px 9px!important;font-size:.74rem!important}
+.py-sm{padding:5px 9px!important;font-size:.8rem!important}
 .py-cand{border:1px solid rgba(255,255,255,.14);padding:8px 9px;margin:0 0 7px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:start}
 .py-cand .py-small{grid-column:1/3;margin:0}.py-cand.ok{border-color:#3fa76b;background:rgba(63,167,107,.12)}.py-cand.miss{border-color:#e8b83a;background:rgba(232,184,58,.1)}.py-cand.bad{border-color:#e0705a;background:rgba(224,112,90,.12)}
 .py-ck{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;line-height:1.4;cursor:pointer}.py-ck input{margin-top:3px;accent-color:#89ede0;width:16px;height:16px;flex:none}
@@ -136,20 +136,20 @@
 .py-tool details{margin:0 0 7px;font-size:.78rem}.py-tool summary{cursor:pointer;color:#b6f3ea}
 .py-stsel{min-width:0;max-width:130px}
 .py-seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.py-tw{overflow-x:auto;margin:6px 0 10px}.py-tab small{display:block;font-weight:400;font-size:.66rem;color:#a8bccb;line-height:1.3;max-width:230px}
+.py-tw{overflow-x:auto;margin:6px 0 10px}.py-tab small{display:block;font-weight:400;font-size:.8rem;color:#a8bccb;line-height:1.3;max-width:230px}
 .py-sel{background:#1b3a50;color:#f0f4f7;border:1px solid rgba(255,255,255,.25);padding:7px;font:inherit;max-width:100%}
 .py-list{margin:0 0 10px;padding-left:18px}.py-list li{margin-bottom:6px;font-size:.8rem;line-height:1.5}
 .py-small2{font-size:.84rem;color:#cfdde7;margin:0 0 6px}
 .py-seqs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.py-seqo{margin:6px 0 10px;padding-left:22px}
-.py-lgd{display:flex;gap:10px;font-size:.72rem;color:#cfdde7}
-.py-legend{display:flex;gap:6px;align-items:center;font-size:.72rem;color:#cfdde7;margin:4px 0 8px}.py-legend i{display:inline-block;width:11px;height:11px}.py-legend i.b,.py-bc i.b{background:#8a9aa0}.py-legend i.a,.py-bc i.a{background:#89ede0}
-.py-bc{margin:0 0 9px;font-size:.74rem;color:#cfdde7}.py-bc div{display:grid;grid-template-columns:1fr 62px;align-items:center;gap:6px;margin-top:2px}.py-bc i{display:block;height:8px;min-width:2px}.py-bc em{font-style:normal;text-align:right;color:#f0f4f7}
-.py-sk{margin:0 0 8px;font-size:.72rem;color:#cfdde7}.py-sk div{display:flex;height:9px;background:rgba(255,255,255,.1);margin:3px 0}.py-sk i{display:block;height:100%}.py-sk i.p,.py-sw.p{background:#3fd07f}.py-sk i.d,.py-sw.d{background:#e8b83a}.py-sk i.m,.py-sw.m{background:#e5533d}.py-sk em{font-style:normal;color:#f0f4f7}
+.py-lgd{display:flex;gap:10px;font-size:.8rem;color:#cfdde7}
+.py-legend{display:flex;gap:6px;align-items:center;font-size:.8rem;color:#cfdde7;margin:4px 0 8px}.py-legend i{display:inline-block;width:11px;height:11px}.py-legend i.b,.py-bc i.b{background:#8a9aa0}.py-legend i.a,.py-bc i.a{background:#89ede0}
+.py-bc{margin:0 0 9px;font-size:.8rem;color:#cfdde7}.py-bc div{display:grid;grid-template-columns:1fr 62px;align-items:center;gap:6px;margin-top:2px}.py-bc i{display:block;height:8px;min-width:2px}.py-bc em{font-style:normal;text-align:right;color:#f0f4f7}
+.py-sk{margin:0 0 8px;font-size:.8rem;color:#cfdde7}.py-sk div{display:flex;height:9px;background:rgba(255,255,255,.1);margin:3px 0}.py-sk i{display:block;height:100%}.py-sk i.p,.py-sw.p{background:#3fd07f}.py-sk i.d,.py-sw.d{background:#e8b83a}.py-sk i.m,.py-sw.m{background:#e5533d}.py-sk em{font-style:normal;color:#f0f4f7}
 .py-sw{display:inline-block;width:10px;height:10px;margin:0 4px 0 8px}
 .py-rv h4{margin-top:10px}
 .py-toast{position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:5;max-width:min(560px,80%);background:rgba(12,31,46,.94);border:1px solid #89ede0;padding:9px 14px;font-size:.84rem;line-height:1.4;color:#f0f4f7}
 .py-toast[hidden]{display:none}
-.py-plate{pointer-events:none}.py-tl{font-weight:500;font-size:11px;background:rgba(137,237,224,.88);color:#06302c;border-color:transparent}
+.py-plate{pointer-events:none}.py-tl{font-weight:500;font-size:12.5px;background:rgba(137,237,224,.88);color:#06302c;border-color:transparent}
 #py-nogl{padding:70px 40px;color:#f0f4f7;max-width:60ch;position:absolute;inset:0;background:#0f2536;z-index:1}
 .py-main .lf-right{width:342px}.py-main .lf-topbar{left:440px;right:370px}
 .py-modes{display:flex;gap:0}.py-modes .lf-btn{border-radius:0;margin-left:-1px}
@@ -169,7 +169,7 @@
 }
 @media (min-width:1281px) and (max-width:1560px){ .py-line{bottom:122px} }
 
-.py-x{position:sticky;top:0;float:right;z-index:3;margin:0 0 4px 8px;padding:5px 10px;font:600 .74rem/1 'IBM Plex Sans',sans-serif;color:#f0f4f7;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer}.py-x:hover{background:#89ede0;color:#06302c}
+.py-x{position:sticky;top:0;float:right;z-index:3;margin:0 0 4px 8px;padding:5px 10px;font:600 .78rem/1 'IBM Plex Sans',sans-serif;color:#f0f4f7;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);cursor:pointer}.py-x:hover{background:#89ede0;color:#06302c}
 
 /* Narrow windows: the view buttons wrap onto more lines and never run over a panel */
 @media (max-width:1100px){
@@ -178,7 +178,7 @@
 @media (max-width:900px){
  .py-main .lf-topbar{top:6px;bottom:auto;left:6px;right:6px}
  .py-main .lf-panel{max-height:calc(100% - 150px);z-index:5}
- .py-main .lf-chip,.py-main .lf-mbtn{padding:6px 8px;font-size:.7rem}
+ .py-main .lf-chip,.py-main .lf-mbtn{padding:6px 8px;font-size:.8rem}
 }
 @media (max-width:900px){
  .py-main .py-left{display:none;width:auto;left:6px;right:6px;height:auto;max-height:calc(100% - 150px)}
@@ -203,14 +203,14 @@ dialog h2,dialog h3,dialog h4{color:#f0f4f7!important}.py-conc .py-h2{color:#b6f
 @media (min-width:901px) and (max-width:1280px){
  .py-main .lf-topbar{left:396px;right:362px;top:10px;flex-wrap:wrap;justify-content:center;gap:4px}
  .py-main .lf-right{width:340px}
- .py-main .lf-chip{padding:7px 9px;font-size:.74rem}
+ .py-main .lf-chip{padding:7px 9px;font-size:.8rem}
 }
 :root:root[data-theme="light"] .py-f{color:#cfdde7!important}
 
 /* round 3: one Show panels control, toast clear of the view buttons, count on its own line */
 .lg-showpanels{display:none!important}
 .py-toast{top:auto!important;bottom:104px}
-.lf-ph #py-prog{display:block;margin-top:5px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;opacity:.85}
+.lf-ph #py-prog{display:block;margin-top:5px;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:500;opacity:.85}
 
 /* solid event popups that hold before fading */
 .py-main .lf-float{animation:py-pop 2.2s ease-out forwards;font-size:15px;padding:6px 12px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;z-index:6}
@@ -224,7 +224,7 @@ dialog h2,dialog h3,dialog h4{color:#f0f4f7!important}.py-conc .py-h2{color:#b6f
 
 /* Do this now strip and Simple view */
 .py-now{margin:8px 0 10px;padding:9px 12px;border-left:4px solid #89ede0;background:rgba(137,237,224,.14);font-size:.95rem;line-height:1.45;color:#f0f4f7}
-.py-now b{display:block;font:600 .72rem/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#b6f3ea;margin-bottom:2px}
+.py-now b{display:block;font:600 .78rem/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;color:#b6f3ea;margin-bottom:2px}
 .py-now.done{border-left-color:#3fa76b;background:rgba(63,167,107,.14)}.py-now.done b{color:#7bd1a0}
 details.py-ill summary{cursor:pointer;color:#b6f3ea;font-size:.85rem}details.py-ill p{margin:6px 0 0}
 body.py-simple [data-cam="line"],body.py-simple [data-cam="dock"],body.py-simple .py-focus,body.py-simple [data-act="hidden"],body.py-simple [data-act="layout"],body.py-simple #py-rst,body.py-simple #py-stepb,body.py-simple #py-step,body.py-simple #py-end,body.py-simple #py-spd{display:none!important}
@@ -267,7 +267,7 @@ body.py-simple .py-adv{display:none}
 }
 /* The mission panel remains discoverable even in simple mode. */
 .py-quick{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:10px 13px;background:#1c201f;color:#eee7db;border-left:3px solid #89ede0;font-size:.84rem;line-height:1.45}
-.py-quick b{color:#b6f3ea;margin-right:5px}.py-quick span{display:block;color:#c9c5be;font-size:.76rem;margin-top:3px}.py-quick button{flex-shrink:0;min-height:40px}
+.py-quick b{color:#b6f3ea;margin-right:5px}.py-quick span{display:block;color:#c9c5be;font-size:.8rem;margin-top:3px}.py-quick button{flex-shrink:0;min-height:40px}
 body.py-simple .py-main .py-focus{display:flex!important;align-items:center;gap:4px}
 .py-main [data-cam][aria-pressed=true]{background:#89ede0;color:#06302c;border-color:#b6f3ea}
 .py-plate-focus{border:2px solid #b6f3ea!important;box-shadow:0 0 0 2px #252019;color:#f8e6b6!important}
@@ -276,3 +276,4 @@ body.py-simple .py-main .py-focus{display:flex!important;align-items:center;gap:
 /* Keep the top toolbar below the fixed site navigation when opened via Quick Start. */
 #py-main,.py-main .lf-topbar button,.py-main .lf-topbar select{scroll-margin-top:100px}
 .py-tp .lf-btn.pri,.py-tp .lf-btn.pri:disabled{color:#06302c!important;opacity:1}.py-tp .lf-btn.pri:disabled{background:#6fb9b0;cursor:default}
+.py-app .lf-btn.pri,.py-main .lf-btn.pri,.py-dlg .lf-btn.pri{color:#06302c!important;background:#89ede0}
