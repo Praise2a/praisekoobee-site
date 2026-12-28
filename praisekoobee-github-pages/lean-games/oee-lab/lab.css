@@ -16,7 +16,7 @@ article h3{margin:0;color:#153a55;font-size:18px}article strong{color:#00655f}ar
 article svg{width:100%;display:block;font:14px Arial;background:#fff}article svg rect:hover{fill:#0a405d}
 .take{background:#f0f5f8;padding:10px;border-radius:4px}details{padding:12px 0}summary{cursor:pointer;color:#12598a;font-weight:bold}
 .flow{display:grid;grid-template-columns:155px 1fr 86px;gap:10px;align-items:center;font-size:14px}
-.flow>div{display:flex;background:#eff3f6;height:20px}.flow i{background:#156293}.flow em{background:#e6a432}.flow b{text-align:right}
+.flow>div{display:flex;background:#eff3f6;height:20px}.flow i{background:#156293}.flow em{background:#89ede0}.flow b{text-align:right}
 #mix input{width:90px}#mix td{padding:7px}#challenge{max-width:160px}
 @media(max-width:550px){.flow{grid-template-columns:113px 1fr 68px;font-size:12px;gap:5px}}
 .tons th,.tons td{padding:10px 9px;font-size:13px;font-variant-numeric:tabular-nums}.tons :is(th,td):nth-child(2){text-align:left}.tons td b{color:#984300}.tons tbody tr:last-child{background:#e7f6f2}
@@ -39,7 +39,7 @@ article svg{width:100%;display:block;font:14px Arial;background:#fff}article svg
 #issue{color:#993912;font-weight:bold}
 #mixedReport tbody tr:last-child{background:#e7f6f2;font-weight:600}
 #waterfall .paired .lossbar i{background:#08766e}
-.lossbar>div{display:flex}.lossbar em,.losskey::before{background:#e6a432}.losskey::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px}.losskey{font-size:13px;color:#30485c;letter-spacing:normal}
+.lossbar>div{display:flex}.lossbar em,.losskey::before{background:#89ede0}.losskey::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px}.losskey{font-size:13px;color:#30485c;letter-spacing:normal}
 .stagegrid{display:grid;grid-template-columns:126px minmax(0,1fr) auto;gap:12px 8px;margin:12px 0}
 .stagegrid .lossbar{grid-column:1/-1;grid-template-columns:subgrid;margin:0}
 .stageAxis{grid-column:2;position:relative;container-type:inline-size;height:24px;border-top:1px solid #7791a4;margin:0;min-width:0}

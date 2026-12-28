@@ -88,7 +88,7 @@ function choose(i){
  if(stash[i])['data','count','seed','alpha','target','sigma'].forEach((key,j)=>$(key).value=stash[i][[0,1,2,4,5,6][j]])
  $('status').textContent='Sample ready. Change the seed and run to resample.'
  $('line').textContent='Standby';$('bar').value=0
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('nav:not(.nav) button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  paint(true);refreshAdvice(true)
  const saved=stash[i]?.[8]
  if(saved){
@@ -104,13 +104,13 @@ $('run').onclick=()=>{
  if(source==='Edited worksheet'&&!confirm('Replace the edited worksheet with simulated data?'))return
  busy=true;sampleStart=performance.now();$('bar').value=0;invalidate();$('bar').max=n
  let rows=generate(n,seed),i=0
- document.querySelectorAll('nav button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=true)
+ document.querySelectorAll('nav:not(.nav) button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=true)
  $('line').textContent='Running';paint()
  timer=setInterval(()=>{
  i=Math.min(n,i+Math.ceil(n/28));$('bar').value=i;paint();$('status').textContent='Collecting '+i+' of '+n+' rows'
  if(i<n)return
  clearInterval(timer);busy=false;$('line').textContent='Complete';paint()
- document.querySelectorAll('nav button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=false)
+ document.querySelectorAll('nav:not(.nav) button,#panel :is(button,select,input,textarea),#run,#count,#seed').forEach(t=>t.disabled=false)
  $('data').value=rows;source='Simulated · seed '+seed;$('status').textContent=n+' rows collected. Review the results below.'
  $('method').value=current()[3];guide();refreshAdvice(true);analyze();$('panel').scrollIntoView({block:'start',behavior:'smooth'})
  },100)
@@ -202,7 +202,7 @@ function analyze(){
  }catch(e){$('report').textContent=e.message}
 }
 $('missions').innerHTML=cases.map((c,i)=>'<button>0'+(i+1)+' &nbsp; '+c[0]+'</button>').join('')
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>choose(i))
+document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>choose(i))
 $('method').innerHTML=Object.entries(methods).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')
 $('method').onchange=()=>{guide();refreshAdvice();scheduleAnalysis()}
 $('panel').oninput=e=>{if(e.target.id==='data'){let fresh=source!=='Edited worksheet';source='Edited worksheet';headings[which]='';refreshAdvice(fresh);guide(false)}scheduleAnalysis();plan()}

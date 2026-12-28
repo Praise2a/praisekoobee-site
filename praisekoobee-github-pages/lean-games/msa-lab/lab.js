@@ -13,7 +13,7 @@ const modes=[
  ['Expanded R&R','Compare two stations','Measure each tube at both stations with every operator. Check station variation before standardizing the line.',10,3,2,5]]
 const remedies=['Standardize the measuring technique','Re-zero against the master','Calibrate across the full span','Stabilize gauge temperature','Retrain with boundary samples','Align both fixtures']
 let k=0,P,O,R,T,method,plan,count,clock,first,fixed,plant,change
-const nav=document.querySelector('nav')
+const nav=document.querySelector('nav:not(.nav)')
 nav.innerHTML=modes.map(m=>'<button>'+m[0]+'</button>').join('')+'<button>Quality tools &amp; worksheets</button>'
 function focus(id){plant?.focus(id)}
 $('camera').onchange=()=>focus($('camera').value)

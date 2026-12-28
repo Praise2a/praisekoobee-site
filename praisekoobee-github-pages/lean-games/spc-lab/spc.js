@@ -270,7 +270,7 @@ function render(){
  $('adjust').disabled=done||!shift()||!!timer||held
  $('release').disabled=!held
  $('log').innerHTML=events.slice(0,4).map(t=>'<p>'+t+'</p>').join('')
- document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab))
+ document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab))
  view()
 }
 $('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}
@@ -285,7 +285,7 @@ $('fix').onclick=()=>{if(active())repaired=true;held=false;repairs++;minutes+=12
 $('release').onclick=()=>{held=false;log('Line released without changes. Continue sampling.');render()}
 $('adjust').onclick=()=>{offset+=target-rows.at(-1).m;tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
 $('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
+document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
  const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})

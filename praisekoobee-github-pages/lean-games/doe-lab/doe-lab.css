@@ -4,7 +4,7 @@
  margin:auto;max-width:1440px;padding:26px clamp(14px,3.5vw,54px) 40px;color:var(--ink);font-size:15px;line-height:1.48;
  font-variant-numeric:tabular-nums;scroll-margin-top:92px
 }
-:root[data-theme=light] .doe{--base:#f4f1e9;--panel:#fffdf8;--pane:#efece4;--ink:#272624;--line:#d5cfc3;--muted:#615f5a;--aqua:#146859;--warn:#9a3615;--accent:#825914}
+:root[data-theme=light] .doe{--base:#f0f4f7;--panel:#fff;--pane:#eaf1f5;--ink:#18344b;--line:#c7d8e0;--muted:#364f64;--aqua:#00685e;--warn:#9a3615;--accent:#00685e}
 .doe [hidden]{display:none!important}
 .doe *{min-width:0}
 .doe button,.doe select,.doe input,.doe textarea{font:inherit;color:inherit;background:var(--pane);border:1px solid var(--line);border-radius:6px;min-height:40px;max-width:100%;padding:8px 12px}
@@ -198,3 +198,6 @@
 .doe button.startMill:disabled{background:var(--pane);color:var(--muted);opacity:1;border-color:var(--line)}
 
 .doe .doe-help-link{display:inline-flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:600;color:var(--accent);border:1px solid var(--accent);padding:5px 10px;border-radius:6px;text-decoration:none}.doe .doe-help-link:hover,.doe .doe-help-link:focus-visible{color:var(--paper);border-color:var(--paper)}
+
+/* Lab look: teal action buttons instead of gold */
+:root[data-theme=light] .doe button.main{background:#00685e;border-color:#00685e;color:#fff}

@@ -210,7 +210,11 @@ def process(path):
     if '<!-- pk-nav:start -->' in s:
         s = re.sub(r'<!-- pk-nav:start -->.*?<!-- pk-nav:end -->', lambda m: nav_html(), s, count=1, flags=re.S)
     else:
-        i = s.find('<nav')
+        # Only a page's own site menu (<nav class="nav">) may be replaced. A page's own <nav> (tabs, steps, chapters) is never touched:
+        # the 2026-12-27 run took those for the site menu and wrecked the Engineering Lab pages. Pages without a menu go through apply_lab_shell.py.
+        i = s.find('<nav class="nav"')
+        if i < 0:
+            return False
         j = s.find('</nav>', i) + len('</nav>')
         k = s.find('<div class="menu"', j)
         end = balanced_div_end(s, k) if k >= 0 else j
@@ -224,9 +228,11 @@ def process(path):
     if '<!-- pk-footer:start -->' in s:
         s = re.sub(r'<!-- pk-footer:start -->.*?<!-- pk-footer:end -->', lambda m: footer_html(), s, count=1, flags=re.S)
     else:
-        i = s.find('<footer')
-        j = s.find('</footer>', i) + len('</footer>')
-        s = s[:i] + footer_html() + s[j:]
+        # Same rule for the footer: replace only a site footer (it holds <div class="ft">), never a page's own <footer> note.
+        m = re.search(r'<footer>\s*<div class="wrap">\s*<div class="ft">', s)
+        if m:
+            i = m.start(); j = s.find('</footer>', i) + len('</footer>')
+            s = s[:i] + footer_html() + s[j:]
     s = patch_script(s)
     for a, b in REWRITES:
         s = s.replace(a, b)

@@ -4,32 +4,20 @@ Idempotent. Adds /labtheme.css, forces the light theme and drops the light/dark 
 Run:  python3 -I nav-src/apply_lab_theme.py praisekoobee-github-pages        (--undo removes the theme link; the header wrapper is removed with git checkout)
 """
 import os, re, sys, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = sys.argv[1]
 VER = hashlib.md5(open(os.path.join(ROOT, 'labtheme.css'), 'rb').read()).hexdigest()[:8]   # busts the browser cache whenever labtheme.css changes
 UNDO = '--undo' in sys.argv
 MARK = '<!-- pk-lab-theme -->'
 BLOCK = MARK + '<link rel="stylesheet" href="/labtheme.css?v='+VER+'"><script>document.documentElement.setAttribute("data-theme","light")</script>'
-CTA = '<p class="ft-cta"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a><a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a></p>'
-ICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+from labfooter import CTA, ICON, BAND, BOT, new_footer
 OLD_ICON = re.compile(r'<link rel="icon" href="data:image/svg\+xml[^"]*">')
-BAND = '<div class="ft-band"><div class="ft-band-t"><p class="ft-band-h">Discuss Your Operational Challenge</p><p class="ft-band-p">I work against a defined problem with a measurable exit.</p></div><div class="ft-band-a"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a></div></div>'
-BOT = '<div class="fbot"><span>&copy; 2026 Praise Koobee</span><span class="fb-links"><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a><a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a></span></div>'
-def new_footer(s):
-    """Footer redesign: closing band with the invitation, an even link grid, slim bottom bar. Duplicate links (Contact, LinkedIn, second Get in Touch) are dropped from the columns; each stays reachable from the band or the bottom bar."""
-    if 'class="ft-band"' in s or '<footer>' not in s or 'class="ft-brand"' not in s: return s
-    s = re.sub(r'<p class="ft-cta">.*?</p>', '', s, count=1, flags=re.S)
-    a, b = s.split('<footer>', 1)
-    f, c = b.split('</footer>', 1)
-    f = f.replace('<div class="ft">', BAND + '<div class="ft">', 1)
-    f = re.sub(r'<li><a href="/#contact" data-contact>(?:Get in Touch|Contact)</a></li>', '', f)
-    f = re.sub(r'<li><a href="https://www\.linkedin\.com/in/praisekoobee/"[^>]*>LinkedIn</a></li>', '', f)
-    f = re.sub(r'<div class="fbot">.*?</div>', BOT, f, count=1, flags=re.S)
-    return a + '<footer>' + f + '</footer>' + c
 # Engineering Lab (someone else's work): never touched
 SKIP_DIRS = ('learning-hub/engineering-lab', 'lean-games/statistical-engineering-lab', 'lean-games/plant-manager')
 def skip(rel):
     if rel == 'learning-hub/engineering-lab/index.html': return False   # landing page only (Praise, 2026-12-28); the labs and help pages stay untouched
     d = os.path.dirname(rel)
+    if rel == 'lean-games/doe-lab/index.html': return False   # the DOE Lab page is built on the site theme (theme.css), so it takes the Lab look; its help guide has its own styles
     return any(d == s or d.startswith(s + '/') for s in SKIP_DIRS) or re.match(r'lean-games/[a-z-]+-lab(/|$)', d)
 n = 0
 def wrap_head(s):

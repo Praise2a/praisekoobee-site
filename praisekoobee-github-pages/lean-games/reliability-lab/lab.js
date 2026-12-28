@@ -127,7 +127,7 @@ function navigate(i,fromMenu=false){
  if(!fromMenu){analysisChoice=null;$('relMenu').value=''}
  stopMill();current=i;draw()
  $('simulation').hidden=i!==0;$('work').hidden=i===0
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('nav:not(.nav) button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  if(!i){refreshMill(true);return}
  $('work').innerHTML='<small>'+esc(asset.name)+' · '+esc(asset.mode)+'</small><h2>'+esc(analysisChoice?.title||pages[i])+'</h2><div id="form"></div><div id="output"></div>'
  if(i===8)recordEditor()
@@ -135,10 +135,10 @@ function navigate(i,fromMenu=false){
  else study(i)
 }
 $('asset').innerHTML=assets.map(a=>'<option>'+a.name+' · '+a.mode+'</option>').join('')
-document.querySelector('nav').insertAdjacentHTML('beforebegin','<label class="relSelect">Reliability / Survival<select id="relMenu"><option value="">Choose an analysis…</option>'+relMenus.map(([title,page,options],g)=>'<optgroup label="'+title+'">'+options.map((name,i)=>'<option value="'+g+'-'+i+'">'+name+'</option>').join('')+'</optgroup>').join('')+'</select></label>')
+document.querySelector('nav:not(.nav)').insertAdjacentHTML('beforebegin','<label class="relSelect">Reliability / Survival<select id="relMenu"><option value="">Choose an analysis…</option>'+relMenus.map(([title,page,options],g)=>'<optgroup label="'+title+'">'+options.map((name,i)=>'<option value="'+g+'-'+i+'">'+name+'</option>').join('')+'</optgroup>').join('')+'</select></label>')
 $('relMenu').onchange=e=>{if(e.target.value)openAnalysis(e.target.value)}
-document.querySelector('nav').innerHTML=pages.map(p=>'<button>'+p+'</button>').join('')
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>navigate(i))
+document.querySelector('nav:not(.nav)').innerHTML=pages.map(p=>'<button>'+p+'</button>').join('')
+document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>navigate(i))
 function startMill(){
  if(timer||sim.hold||sim.t>=year)return
  sim.cross=performance.now()
