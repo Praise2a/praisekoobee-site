@@ -177,3 +177,66 @@ html footer .ft li{margin:0 0 13px!important}
 @media (min-width:640px) and (max-width:999px){.lt-pgrid .lt-bundle{grid-column:1/-1;flex-direction:row}.lt-bundle .lt-shot{flex:0 0 44%;display:flex;align-items:center}}
 @media (min-width:640px) and (max-width:999px){.lt-pgrid .lt-bundle{grid-column:1/-1;flex-direction:row}.lt-bundle .lt-shot{flex:0 0 44%;display:flex;align-items:center}}
 @media (min-width:640px) and (max-width:999px){.lt-pgrid>.lt-prod:nth-last-child(2){grid-column:1/-1;flex-direction:row}.lt-pgrid>.lt-prod:nth-last-child(2) .lt-shot{flex:0 0 44%;display:flex;align-items:center}}
+
+/* ===== Readability and colour cleanup (2026-12-28) ===== */
+/* Secondary text: darker slate instead of the old grey-brown, so notes and captions read on the pale page. */
+:root[data-theme="light"]{--muted:#3f5567;--steel:#3f5567}
+:root[data-theme="light"] :is(.pk-hero,.adv-hero,header.pk-page,.pg-hero,.cs-hero,.ps-hero,.art-hero,.lab-head,.page-head,.ar-head),:root[data-theme="light"] .nav,:root[data-theme="light"] .menu,:root[data-theme="light"] .pk-games{--muted:#c4d7e1}
+:root[data-theme="light"] footer{--muted:#364f64}
+/* Small notes, hints, sources and sub-lines that were 12-13px in brown */
+:root[data-theme="light"] :is(p.hint,p.note,p.src,p.jd-sub,p.lb-sub,p.lt-note,p.lt-free,p.disclose,p.pk-note,p.adv-note,p.pk-metnote,.cf-foot,.cf-key,.cf-up,.km-card-d,.tq,.ac-note div span,.ac-sub,.jd-crumbs,.lsx-stat){font-size:14.5px!important;line-height:1.6}
+:root[data-theme="light"] :is(p.hint,p.note,p.src,p.jd-sub,p.lb-sub,p.lt-note,p.lt-free,p.disclose,.cf-foot,.cf-up,.km-card-d,.tq,.jd-crumbs,.jd-crumbs a){color:#3f5567}
+:root[data-theme="light"] :is(.ac-note div span){font-size:14.5px;color:#33516a}
+:root[data-theme="light"] .ac-note b{font-size:15.5px}
+:root[data-theme="light"] .ac-k,:root[data-theme="light"] .ac-card dt,:root[data-theme="light"] dt{font-size:12px!important;letter-spacing:.08em!important}
+:root[data-theme="light"] .ac-sub{font-size:14px;color:#33516a}
+/* Eyebrows, kickers and table headings: bigger, less spaced out */
+:root[data-theme="light"] :is(.eyebrow,p.eyebrow,span.eyebrow,p.kick,.kicker,span.k,span.num,.ph-tag,p.kick,.status-label,p.lt-sub,.lt-tag,.lt-look,.lt-dl,span.tag,span.lbl,.jd-lvn,.lb-lvn,.ar-sub,p.lv,.pk-link,.km-card-f,.km-calc-i,p.bh){font-size:12.5px!important;letter-spacing:.1em!important;line-height:1.45}
+:root[data-theme="light"] :is(th,h5){font-size:12.5px!important;letter-spacing:.06em!important}
+:root[data-theme="light"] :is(caption,figcaption){font-size:14px!important;line-height:1.55}
+:root[data-theme="light"] summary{font-size:15.5px!important}
+:root[data-theme="light"] :is(label,.field label){font-size:12.5px!important;letter-spacing:.08em!important}
+/* Buttons: legible size, shorter tracking */
+:root[data-theme="light"] :is(.btn,button.btn,a.btn,label.btn,.btn2,.gl-btn,.tagbtn,.lsx-chip,button.ss-toctoggle){font-size:12.5px!important;letter-spacing:.08em!important}
+:root[data-theme="light"] :is(.jd-btn,.lb-btn){font-size:14px!important;letter-spacing:.02em!important;padding:10px 20px}
+:root[data-theme="light"] .jd-btn.small{font-size:13px!important;padding:6px 14px}
+:root[data-theme="light"] .ss-lnav-t,:root[data-theme="light"] span.ss-lnav-t{font-size:13px!important}
+:root[data-theme="light"] .jd-opt{font-size:16px!important}
+:root[data-theme="light"] .jd-qn{font-size:14px;color:#33516a;background:#fff;border-color:#b7cbd9}
+:root[data-theme="light"] .jd-lessons li a{font-size:inherit}
+/* Course quizzes and buttons: teal for selection, progress and primary action (green stays for right answers) */
+:root[data-theme="light"] .jd-btn{background:#fff;color:#18344b;border:1px solid #b7cbd9}
+:root[data-theme="light"] .jd-btn:hover:not(:disabled){border-color:#08736a;color:#08736a;background:#f2fbf9}
+:root[data-theme="light"] .jd-btn.ghost{background:transparent}
+:root[data-theme="light"] .jd-btn.solid,:root[data-theme="light"] .lb-btn.solid{background:#08736a!important;color:#fff!important;border-color:#08736a;font-weight:650}
+:root[data-theme="light"] .jd-btn.solid:hover{background:#0a5a54!important;filter:none;color:#fff!important}
+:root[data-theme="light"] :is(.jd-opt.picked,.jd-opt[aria-checked=true],.lb-opt.picked){background:#e3f4f1!important;border-color:#08736a!important}
+:root[data-theme="light"] .jd-qn.a{background:#e3f4f1!important;color:#18344b!important;border-color:#5fb8ac!important}
+:root[data-theme="light"] .jd-qn.cur{outline:2px solid #08736a;outline-offset:1px}
+:root[data-theme="light"] .jd-rev.part{border-left-color:#d9a441}
+:root[data-theme="light"] :is(.jd-meter i,.jd-prog i,.lb-meter i,.lb-prog i){background:#08736a!important}
+:root[data-theme="light"] :is(.jd-meter,.jd-prog,.lb-meter,.lb-prog){background:#d9e6ee;border-color:#c4d7e1}
+:root[data-theme="light"] :is(.jd-path li.done b,.lb-path li.done b){background:#08736a;border-color:#08736a;color:#fff}
+:root[data-theme="light"] :is(.jd-path li.done+li::before,.lb-path li.done+li::before){border-color:#08736a}
+
+:root[data-theme="light"] :is(.lsx-track,.lsx-fmt,.lsx-go,.lsx-count,.cf-q,.cf-prog,span.tc,.go){font-size:13px!important;letter-spacing:.06em!important}
+/* Framework pages: lettered lists, formula boxes, tables and notes */
+:root[data-theme="light"] .prose .elems{padding-left:0;margin-left:0}
+:root[data-theme="light"] .elems li{grid-template-columns:44px 1fr;padding:18px 0}
+:root[data-theme="light"] .elems .ltr{font-size:1.75rem;font-weight:700;color:#08736a}
+:root[data-theme="light"] .elems b{font-size:1.06rem;margin-bottom:5px}
+:root[data-theme="light"] .elems span{font-size:1rem;line-height:1.65;color:#33516a}
+:root[data-theme="light"] .dform span{font-size:1.05rem;padding:11px 16px;color:#18344b}
+:root[data-theme="light"] .dtab table{font-size:.95rem}
+:root[data-theme="light"] .dtab caption,:root[data-theme="light"] .dquad figcaption{font-size:.92rem;color:#33516a}
+:root[data-theme="light"] .dtab td{color:#33516a}
+:root[data-theme="light"] .prose .refs{font-size:.95rem}
+:root[data-theme="light"] .prose .disclose{font-size:.95rem;color:#33516a;background:#fff;border-color:#b7cbd9}
+:root[data-theme="light"] .gap p{font-size:1rem;color:#33516a}
+:root[data-theme="light"] .gap b{font-size:.8rem}
+:root[data-theme="light"] aside.spec{font-size:.98rem}
+:root[data-theme="light"] aside.spec :is(h4,h5,dt,.k){font-size:12px!important;letter-spacing:.08em!important;color:#33516a}
+:root[data-theme="light"] aside.spec :is(dd,li,p,a){font-size:.98rem}
+:root[data-theme="light"] .fx-more details p{color:#33516a;font-size:1rem}
+:root[data-theme="light"] .fx-more h3{font-size:.82rem;letter-spacing:.1em;color:#08736a}
+:root[data-theme="light"] .tagbtn{font-size:12.5px}
