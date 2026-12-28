@@ -2,17 +2,10 @@
 
 ## 1. Coverage
 
-236 topics, 182 browser studies, 177 distinct study topics, 27 additional experiment topics, 4 projects and 28 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+236 topics, 189 browser studies, 184 distinct study topics, 27 additional experiment topics, 4 projects and 21 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
 
 ## 2. Statistical analyses still requiring exercises
 
-- [ ] Capability — Johnson transformation
-- [ ] Multivariate — Factor analysis
-- [ ] Multivariate — Cluster observations
-- [ ] Multivariate — Cluster variables
-- [ ] Multivariate — Discriminant analysis
-- [ ] Multivariate — Simple correspondence
-- [ ] Multivariate — Multiple correspondence
 
 ## 3. Software and worksheets still requiring exercises
 
@@ -52,9 +45,9 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 
 1. Advanced ANOVA — five scoped models implemented. Balanced mixed model checked against Alfalfa.MWX. Full desktop options and comparison of every table remain open.
 2. Regression — two-predictor stepwise, exponential saturation, three-category ordinal and nominal exercises implemented. Example coefficients checked against SciPy and statsmodels. Desktop comparison remains open.
-3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson remains open.
+3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson quantile search reproduced CalciumContent.MWX p-values 0.046 and 0.986. Additional datasets remain open.
 4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Full distribution choices and multi-panel comparisons remain open.
-5. Multivariate
+5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE
 8. Worksheet and graph editor
