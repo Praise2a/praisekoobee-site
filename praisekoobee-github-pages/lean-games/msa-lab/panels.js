@@ -1,5 +1,5 @@
-import {esc,f} from './ui.js'
-import {avg} from './studies.js'
+import {esc,f} from './ui.js?v=nelson58'
+import {avg} from './studies.js?v=nelson58'
 const text=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(String(t))+'</text>'
 const line=(x,y,x2,y2,c='#ddd')=>'<path stroke="'+c+'" d="M'+x+' '+y+'L'+x2+' '+y2+'"/>'
 const panel=(title,body,w=740)=>'<div class="plot"><h3>'+esc(title)+'</h3><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 '+w+' 285">'+body+'</svg></div>'
@@ -43,7 +43,7 @@ export function byOperator(title,groups,labels,ops,limits){
    const flag=v<limits[0]||v>limits[2],x=X(j,i),y=Y(v)
    if(i%Math.ceil(ops.length*n/14)===0)body+=text(x,250,labels[i])
    const tip='<title>'+esc(ops[j])+' · '+esc(labels[i])+' · '+f(v,6)+'</title>'
-   body+=flag?'<rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="#bd2727">'+tip+'</rect>':'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#075992">'+tip+'</circle>'
+   body+=flag?text(x,y-6,'1')+'<rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="#bd2727">'+tip+'</rect>':'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#075992">'+tip+'</circle>'
   })
  })
  return panel(title,body+text(78+width/2,274,'Part within operator panel'),w)

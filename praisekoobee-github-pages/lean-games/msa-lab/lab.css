@@ -68,3 +68,12 @@ header a.help-link{display:inline-block;background:#e8f3f0;color:#0e4b42;border:
 @media print{.sessionActions,.graphIndex{display:none}}
 .agreement-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px}
 .agreement-panels svg{width:100%;height:auto;min-width:0}
+.protocol{background:white;border:1px solid #cfdddf;border-left:4px solid #08786b;border-radius:5px;margin:0 0 16px;padding:14px 20px;font:14px/1.55 Arial;color:#172f44}
+.protocol h3,.protocol p{margin:0 0 6px}.protocol summary{color:#075d90;cursor:pointer;font-weight:bold}.protocol li{margin:8px 0;max-width:96ch}
+:is(#report,#out) .plot{background:white;border-radius:0;border:1px solid #ccd4da;overflow:auto;padding:12px}
+:is(#report,#out) .plot h3{font:600 15px Arial;color:#222;text-align:center;margin:4px 0 10px}
+:is(#report,#out) table{font:14px/1.4 Arial;font-variant-numeric:tabular-nums;border-collapse:collapse;color:#222}
+:is(#report,#out) th{color:#222;background:white;border-bottom:1px solid #333}
+:is(#report,#out) h3{break-after:avoid}
+.spc svg{display:block;width:100%;min-width:720px;max-width:980px;margin:auto;font:12px Arial}
+@media print{.spc svg{min-width:0}.plot{overflow:visible!important}}

@@ -1,11 +1,12 @@
-import {procedure} from './guide.js'
-import {fixedStation} from './fixed.js'
-import {anovaTable,components,typeOne,linearity,stabilityOutput} from './session.js'
-import {agreementTables} from './agreement.js'
-import {diagnostics,intervals} from './diagnostics.js?v=session57'
-import {assess} from './quality.js?v=session57'
-import {avg,seq,people,crossed,rangeMethod,nested,expanded,bias,linear,stability,agreement} from './studies.js?v=session57'
-import {cards,table,plot,f,pct} from './ui.js'
+import {stabilityOutput} from './spc.js?v=nelson58'
+import {procedure} from './guide.js?v=nelson58'
+import {fixedStation} from './fixed.js?v=nelson58'
+import {anovaTable,components,typeOne,linearity} from './session.js?v=nelson58'
+import {agreementTables} from './agreement.js?v=nelson58'
+import {diagnostics,intervals} from './diagnostics.js?v=nelson58'
+import {assess} from './quality.js?v=nelson58'
+import {avg,seq,people,crossed,rangeMethod,nested,expanded,bias,linear,stability,agreement} from './studies.js?v=nelson58'
+import {cards,table,plot,f,pct} from './ui.js?v=nelson58'
 import {fp} from '../doe-lab/stats.js'
 const s=Math.sqrt
 export function report(k,rows,P,O,R,method,tol,customOps,processSpread=null,recording=.0001){
@@ -73,9 +74,9 @@ export function report(k,rows,P,O,R,method,tol,customOps,processSpread=null,reco
  }else if(k===3){
  const a=stability(rows)
  metric='Monitoring signals';score=a.signals.filter(i=>i>20).length
- html=cards([['Center',f(a.c)],['LCL',f(a.lo)],['UCL',f(a.hi)],['Signals after 20',score]])+stabilityOutput(a,y)+plot('Reference readings by shift · mm',[y],seq(P,i=>i+1),[],[a.lo,a.c,a.hi])+plot('Moving range · mm',[a.mr],seq(P,i=>i+2),[],[0,a.d,3.267*a.d])
- issue=score>0
- interpret='Frozen I–MR limits from shifts 1–20. Three-sigma signals on either chart at shifts '+(a.signals.join(', ')||'none')+'. Review the reference and environmental log before adjusting.'
+ html=cards([['Center',f(a.c)],['LCL',f(a.lo)],['UCL',f(a.hi)],['Signals after 20',score]])+stabilityOutput(a,y)
+ issue=!a.d||a.signals.length>0
+ interpret=(!a.d?'Insufficient baseline variation. ':a.signals.some(n=>n<=20)?'Investigate baseline signals before relying on these limits. ':'')+score+' monitoring shifts flagged. Check the master, fixture and temperature log before adjusting the mill.'
  }else{
  const a=agreement(rows,P,O)
  metric='Overall disagreement %';score=100*(1-avg(a.map(q=>q.match)))

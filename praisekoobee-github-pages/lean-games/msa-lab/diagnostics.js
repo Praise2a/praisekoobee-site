@@ -1,7 +1,7 @@
-import {variation,byOperator,valuesPlot} from './panels.js'
-import {esc,plot,pct,f} from './ui.js'
-import {agreementCI as binCI} from './quality.js?v=session57'
-import {avg,seq} from './studies.js?v=session57'
+import {variation,byOperator,valuesPlot} from './panels.js?v=nelson58'
+import {table,esc,plot,pct,f} from './ui.js?v=nelson58'
+import {agreementCI as binCI} from './quality.js?v=nelson58'
+import {avg,seq} from './studies.js?v=nelson58'
 
 // Appraisers share a common vertical percent scale. The combined estimate is tabulated separately.
 export function intervals({results,N,R,known},level=.95,repeat=true,standard=true,together=true){
@@ -47,8 +47,12 @@ export function diagnostics(k,rows,P,ops,R,names,variances,total,g,tol){
   const rb=avg(ranges.flat()),center=avg(means.flat()),upper=rb*[0,0,3.267,2.574,2.282,2.114][R],delta=rb*[0,0,1.88,1.023,.729,.577][R]
   const labels=seq(P,i=>(k===5?'Lot ':'P')+(i+1))
   const limits=(mid,d)=>[mid-d,mid,mid+d]
-  const control=(title,series,limits)=>byOperator(title+key,series,labels,ops,limits)+'<p>LCL / center / UCL · '+limits.map(v=>f(v)).join(' / ')+' mm · '+series.flat().filter(v=>v<limits[0]||v>limits[2]).length+' points outside limits.</p>'
-  out+=control('R chart by operator',ranges,[0,rb,upper])+control('X̄ chart by operator',means,limits(center,delta))+'<p>Check unusually large ranges first. Part means outside the X̄ limits can indicate useful discrimination between parts.</p>'
+  const control=(title,series,limits)=>{
+   const fails=series.flatMap((values,j)=>values.flatMap((v,i)=>v<limits[0]||v>limits[2]?[[ops[j],labels[i],f(v,6),v>limits[2]?'Above UCL':'Below LCL']]:[]))
+   return byOperator(title+key,series,labels,ops,limits)+'<p>LCL / center / UCL · '+limits.map(v=>f(v,6)).join(' / ')+' mm · '+fails.length+' points outside limits.</p>'+
+    (fails.length?'<details><summary>Test 1 results · '+title+key+'</summary>'+table(['Appraiser','Part','Value (mm)','Signal'],fails)+'</details>':'')
+  }
+  out+=control('R chart by operator',ranges,[0,rb,upper])+control('X̄ chart by operator',means,limits(center,delta))+'<p>Test 1 marks points outside the limits. Parts are grouped by appraiser, so chronological runs are not tested here. Check unusually large ranges first. Part means outside the X̄ limits can indicate useful discrimination between parts.</p>'
   const grouped=k===5?cells.flat():seq(P,i=>cells.flatMap(a=>a[i]))
   const dots=(name,groups,labels)=>valuesPlot(name+key,groups,labels)
   out+=dots('Measurements by part · mm',grouped,k===5?ops.flatMap((_,i)=>seq(P,n=>(i+1)+'/'+(n+1))):labels)

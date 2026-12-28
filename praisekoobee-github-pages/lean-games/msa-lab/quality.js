@@ -1,4 +1,4 @@
-import {avg,seq,sd} from './studies.js?v=session57'
+import {avg,seq,sd} from './studies.js?v=nelson58'
 import {betaI,fp,logGamma} from '../doe-lab/stats.js'
 export function check(v,text){if(!v)throw Error(text)}
 const sum=a=>a.reduce((x,y)=>x+y,0)

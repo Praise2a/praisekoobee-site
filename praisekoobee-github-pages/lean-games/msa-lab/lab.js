@@ -1,9 +1,10 @@
-import {attach} from './export.js'
-import {graphIndex} from './ui.js'
-import {create,people,seq} from './studies.js?v=session57'
-import {report} from './reports.js?v=session57'
-import {$,select,table,plot,csv,f} from './ui.js'
-import {tools} from './tools.js?v=session57'
+import {protocol} from './protocol.js?v=nelson58'
+import {attach} from './export.js?v=nelson58'
+import {graphIndex} from './ui.js?v=nelson58'
+import {create,people,seq} from './studies.js?v=nelson58'
+import {report} from './reports.js?v=nelson58'
+import {$,select,table,plot,csv,f} from './ui.js?v=nelson58'
+import {tools} from './tools.js?v=nelson58'
 const modes=[
  ['Crossed R&R + EMP','Can the crew agree on thickness?','Each appraiser measures every tube in random order. Separate equipment variation from differences in technique.',10,3,3,0],
  ['Type 1','Check the master','One operator measures a certified 5.000 mm reference. Check repeatability and bias before releasing the gauge.',1,1,50,1],
@@ -27,6 +28,7 @@ function choose(i){
  $('tools').hidden=i!==7
  if(i===7){tools(plan,count,k);return}
  k=i
+ protocol(i)
  const [name,title,task,p,o,r]=modes[k]
  $('label').textContent='Study 0'+(k+1)+' / '+name;$('title').textContent=title;$('task').textContent=task
  const opt=(id,label,a,x)=>select(id,label,a,a.indexOf(x))
@@ -88,7 +90,7 @@ function finish(){
  $('heading').textContent=modes[k][0]+' · '+(fixed?'Confirmation':'Results')
  $('coach').innerHTML='Study complete. <a href="#results">Review results ↓</a>'
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
- (k===4?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
+ (k===4||k===3?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
  graphIndex($('report'))
  attach($('report'),$('heading').textContent,sheet)
  if(fixed){$('decision').innerHTML='<b>Verification complete.</b> Export this run sheet or reset to repeat the exercise.';return}

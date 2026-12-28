@@ -1,14 +1,15 @@
-import {procedure} from './guide.js'
-import {agreementTables} from './agreement.js'
-import {attach} from './export.js'
-import {graphIndex} from './ui.js'
-import {intervals} from './diagnostics.js?v=session57'
+import {protocol} from './protocol.js?v=nelson58'
+import {procedure} from './guide.js?v=nelson58'
+import {agreementTables} from './agreement.js?v=nelson58'
+import {attach} from './export.js?v=nelson58'
+import {graphIndex} from './ui.js?v=nelson58'
+import {intervals} from './diagnostics.js?v=nelson58'
 const toggle=(id,label,on=true)=>'<label class="switch"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+label+'</label>'
 const checked=id=>$(id).checked
-import {seq,people,avg,create,sd} from './studies.js?v=session57'
-import {report} from './reports.js?v=session57'
-import {check,assess,agreementCI as binCI,analytic,cdf,sampling} from './quality.js?v=session57'
-import {$,table,cards,plot,f,pct,select,csv} from './ui.js'
+import {seq,people,avg,create,sd} from './studies.js?v=nelson58'
+import {report} from './reports.js?v=nelson58'
+import {check,assess,agreementCI as binCI,analytic,cdf,sampling} from './quality.js?v=nelson58'
+import {$,table,cards,plot,f,pct,select,csv} from './ui.js?v=nelson58'
 const num=(id,title,v,step=1)=>'<label>'+title+'<input id="'+id+'" type="number" step="'+step+'" value="'+v+'"></label>'
 const text=(id,title,v='')=>'<label>'+title+'<input id="'+id+'" value="'+v+'"></label>'
 const value=id=>$(id).valueAsNumber
@@ -138,6 +139,7 @@ export function tools(plan,count,k){
  function build(){
  clearTimeout(refreshTimer)
  const i=index('tool')
+ protocol(i,true)
  simulate.hidden=i>=2
  $('go').textContent=i<2?'Create worksheet':i===5||i===6?'Calculate plan':'Analyze'
  $('out').innerHTML='';$('err').textContent='';$('download').hidden=true
@@ -171,7 +173,7 @@ export function tools(plan,count,k){
  '<p>Paste sample, appraiser, trial and measurement (mm) without headers. For expanded studies insert station before measurement. Use 2–100 parts per person, 2–10 appraisers, 2–5 trials (one allowed for a fixed station model) and balanced cells. Nested parts belong to only one person. Expanded studies use 2–6 random stations.</p><button id="demoDesign">Load design example</button>'+area
  const example=()=>write(create([0,5,6][index('design')],10,3,2).map(t=>[(index('design')===1?people[t.j]+'-':'')+(t.i+1),people[t.j],t.r+1,...(index('design')===2?[(t.station||0)+1]:[]),t.y]))
  $('demoDesign').onclick=()=>{example();panel.oninput()}
- $('stationModelSheet').disabled=true; $('design').onchange=()=>{$('sheetMethod').disabled=!!index('design');$('stationModelSheet').disabled=index('design')!==2}
+ $('stationModelSheet').disabled=true; $('design').onchange=()=>{protocol(3,true);$('sheetMethod').disabled=!!index('design');$('stationModelSheet').disabled=index('design')!==2}
  example()
  }else if(i===4){
  panel.innerHTML=fields(select('limit','Tolerance side',['Lower','Upper'])+num('threshold','Tolerance limit',5,.001)+select('test','Bias test',['Regression','AIAG · 6 partial × 20']))+

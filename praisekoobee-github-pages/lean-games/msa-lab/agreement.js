@@ -1,5 +1,5 @@
-import {table,f} from './ui.js'
-import {cdf,agreementCI} from './quality.js?v=session57'
+import {table,f} from './ui.js?v=nelson58'
+import {cdf,agreementCI} from './quality.js?v=nelson58'
 import {logGamma} from '../doe-lab/stats.js'
 const sum=a=>a.reduce((u,v)=>u+v,0)
 const mean=a=>sum(a)/a.length

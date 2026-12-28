@@ -1,3 +1,4 @@
+import {detect} from '../statistical-engineering-lab/signals.js?v=attr15'
 import {fp,t95,logGamma} from '../doe-lab/stats.js'
 export const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i))
 export const avg=a=>a.reduce((s,x)=>s+x,0)/a.length
@@ -60,8 +61,10 @@ export function linear(rows){
 export function stability(rows){
  const y=rows.map(r=>r.y),mr=y.slice(1).map((v,i)=>Math.abs(v-y[i]))
  const c=avg(y.slice(0,20)),d=avg(mr.slice(0,19)),h=3*d/1.128379167
- const signals=y.flatMap((v,i)=>Math.abs(v-c)>h||mr[i-1]>3.267*d?[i+1]:[])
- return {c,lo:c-h,hi:c+h,mr,d,signals}
+ const check=(v,m,s,n,count)=>d?detect(v,seq(count,i=>i+1),v.map(()=>m),v.map(()=>s),n):{hits:{},flags:[]}
+ const upper=3.267*d,I=check(y,c,h/3,1,8),M=check(mr,d,(upper-d)/3,2,4)
+ const signals=[...new Set([...I.flags,...M.flags])].sort((a,b)=>a-b)
+ return {c,lo:c-h,hi:c+h,mr,d,signals,I,M,upper}
 }
 export function agreement(rows,P,O){
  return seq(O,j=>{

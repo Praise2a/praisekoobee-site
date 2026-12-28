@@ -1,6 +1,6 @@
-import {f,table,esc,plot} from './ui.js'
+import {f,table,esc,plot} from './ui.js?v=nelson58'
 import {fp,t95} from '../doe-lab/stats.js'
-import {avg,sd,seq,rangeConstants} from './studies.js?v=session57'
+import {avg,sd,seq,rangeConstants} from './studies.js?v=nelson58'
 const sum=a=>a.reduce((s,v)=>s+v,0)
 const pval=p=>Number.isFinite(p)?p.toFixed(3):'—'
 export function anovaTable(title,names,terms,expanded=false){
@@ -60,15 +60,4 @@ export function linearity(rows,a,b,x,processSpread,range=true){
  '<p>Bias tests use '+(range?'sample ranges with finite-group range factors and approximate equivalent degrees of freedom':'sample standard deviations with pooled within-master variance for average bias')+'. When the slope is significant, interpret each reference separately.</p>'+
  plot('Bias by reference · individual readings (mm)',dots,x.map(v=>f(v,2)),[],[0],true)+
  plot('Fitted bias and 95% confidence limits',[x.map(a.fit),x.map(v=>a.fit(v)-pred(v)),x.map(v=>a.fit(v)+pred(v))],x.map(v=>f(v,2)),['Fit','Lower','Upper'],[0])
-}
-export function stabilityOutput(a,y){
- const rows=[['Individuals',a.lo,a.c,a.hi],['Moving Range',0,a.d,3.267*a.d]]
- const flags=[]
- y.forEach((v,i)=>{
-  if(v<a.lo||v>a.hi)flags.push(['Individuals',i+1,f(v,6),v>a.hi?'Above UCL':'Below LCL'])
-  if(i&&a.mr[i-1]>3.267*a.d)flags.push(['Moving Range',i+1,f(a.mr[i-1],6),'Above UCL'])
- })
- return '<h3>I-MR Chart of Reference Readings</h3><p>Historical estimates from shifts 1–20 · moving range length = 2 · estimated σ = '+f(a.d/1.128379167,7)+' mm.</p>'+table(['Chart','LCL','Center Line','UCL'],rows.map(([name,...v])=>[name,...v.map(x=>f(x,6))]))+
- '<h3>Test Results · Test 1</h3>'+(flags.length?table(['Chart','Shift','Value','Signal'],flags):'<p>No points outside the control limits.</p>')+
- '<details><summary>Individual values and moving ranges</summary>'+table(['Shift','Phase','Reading','MR'],y.map((v,i)=>[i+1,i<20?'Baseline':'Monitoring',f(v),f(a.mr[i-1])]))+'</details>'
 }

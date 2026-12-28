@@ -18,6 +18,11 @@ with sync_playwright() as pw:
   if os.getenv('REPORT_DIR'):
    dl.value.save_as(os.path.join(os.environ['REPORT_DIR'],dl.value.suggested_filename))
   assert '<script' not in raw and '<button' not in raw
+  assert 'How to conduct the experiment and collect data' in raw and 'Problem to solve' in raw
+  assert p.locator('#case li').count()>=3
+  if q.locator('.spc').count():
+   assert 'Test Results for Special Causes' in raw and 'Monitoring shifts' in raw
+   assert q.locator('.spc rect[fill="#cf202b"]').count()==15
   assert raw.count('<svg')==q.locator('svg').count()
   assert raw.count('<table')>=q.locator('table').count()
   assert '<title>' in raw

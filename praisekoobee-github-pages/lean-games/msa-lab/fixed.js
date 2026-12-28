@@ -1,5 +1,5 @@
-import {table,f} from './ui.js'
-import {avg} from './studies.js?v=session57'
+import {table,f} from './ui.js?v=nelson58'
+import {avg} from './studies.js?v=nelson58'
 import {fp} from '../doe-lab/stats.js'
 // Balanced mixed model with part and operator random, station fixed.
 // Part × station and three-way variation belong to the residual.
