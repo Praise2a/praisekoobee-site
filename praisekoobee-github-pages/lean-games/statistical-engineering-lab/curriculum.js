@@ -1,4 +1,4 @@
-import {evidenceReport} from './evidence.js?v=portfolio51'
+import {evidenceReport} from './evidence.js?v=analyticsname1'
 import {practice} from "./practice.js?v=auto53"
 import {learning} from './learning.js?v=auto53'
 import {capstone} from './capstones.js?v=qa20261228'
@@ -122,7 +122,7 @@ export function training(lessons,done,select,download,operations,control,topics)
    print()
   }
   $('portfolio').onclick=()=>{
-   const lines=['Statistical Engineering Lab',new Date().toISOString().slice(0,10),'Browser knowledge checks passed '+done.size+' / '+lessons.length,...[...done].map(j=>lessons[j]?.[0]),'','Exercises reviewed '+fieldwork.slice(0,projects).filter((_,i)=>finished(i)).length+' / '+projects]
+   const lines=['Applied Statistics & Analytics Lab',new Date().toISOString().slice(0,10),'Browser knowledge checks passed '+done.size+' / '+lessons.length,...[...done].map(j=>lessons[j]?.[0]),'','Exercises reviewed '+fieldwork.slice(0,projects).filter((_,i)=>finished(i)).length+' / '+projects]
    fieldwork.forEach(([f,t,url,task],j)=>{
     const r=record(j)
     if(!r.passed&&!r.notes?.some(Boolean))return
