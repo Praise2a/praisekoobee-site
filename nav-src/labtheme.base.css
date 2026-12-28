@@ -148,3 +148,6 @@ html footer .ft div:nth-child(3){grid-column:auto!important}
 }
 html footer .ft ul{display:block!important;gap:0!important}
 html footer .ft li{margin:0 0 13px!important}
+:root[data-theme="light"] a.pk-fw{color:#18344b;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+:root[data-theme="light"] a.pk-fw::after{color:#08736a}
+:root[data-theme="light"] a.pk-fw:hover,:root[data-theme="light"] a.pk-fw:focus-visible,:root[data-theme="light"] a.pk-fw.on{border-color:#08736a;box-shadow:0 8px 20px rgba(12,36,51,.14);transform:translateY(-2px)}

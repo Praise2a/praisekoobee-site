@@ -18,7 +18,7 @@ RULES = [  # (pattern, new name, bracket added on first mention)
     (G + r'POST AT LAB', 'Actionable KPI Architecture', ' (POST AT LAB)'),
     (G + r'(?:The |the )?4D Approach', '4D Capital Revalidation Protocol', ' (4D Approach)'),
 ]
-SKIP = re.compile(r'(<!-- pk-nav:start -->.*?<!-- pk-nav:end -->|<!-- pk-footer:start -->.*?<!-- pk-footer:end -->|<button class="pk-fw".*?</button>|<(?:script|style|title)\b.*?</(?:script|style|title)>|<[^>]+>)', re.S)
+SKIP = re.compile(r'(<!-- pk-nav:start -->.*?<!-- pk-nav:end -->|<!-- pk-footer:start -->.*?<!-- pk-footer:end -->|<(?:button|a) class="pk-fw".*?</(?:button|a)>|<(?:script|style|title)\b.*?</(?:script|style|title)>|<[^>]+>)', re.S)
 
 def convert(s):
     seen = set()

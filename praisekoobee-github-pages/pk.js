@@ -1,5 +1,5 @@
 /* Interactive Koobee Method map (home page and /frameworks/).
-   Each .pk-fw button carries data-* text; choosing one fills the detail panel. */
+   Each .pk-fw is a link to its framework page and carries data-* text; hovering or focusing one fills the detail panel and lights the funnel. */
 (function () {
   var maps = document.querySelectorAll('.pk-map');
   Array.prototype.forEach.call(maps, function (map) {
@@ -8,7 +8,7 @@
     if (!btns.length || !box) return;
     var t = box.querySelector('h3'), p = box.querySelector('.pd-text'), pp = box.querySelector('.pp'), pr = box.querySelector('.pd-prob'), a = box.querySelector('a.pk-link'), where = map.querySelector('.pk-where');
     function show(b) {
-      Array.prototype.forEach.call(btns, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      Array.prototype.forEach.call(btns, function (x) { x.classList.toggle('on', x === b); });
       t.textContent = b.getAttribute('data-name');
       if (b.getAttribute('data-sub')) { var sm = document.createElement('small'); sm.className = 'pd-sub'; sm.textContent = b.getAttribute('data-sub'); t.appendChild(sm); }
       pp.textContent = b.getAttribute('data-stage');
@@ -22,7 +22,6 @@
       try { map.dispatchEvent(new Event('pk-focus')); } catch (e) { }
     }
     Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener('click', function () { show(b); });
       b.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover)').matches) show(b); });
       b.addEventListener('focus', function () { show(b); });
     });

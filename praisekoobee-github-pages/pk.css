@@ -359,3 +359,10 @@ body.locked{overflow:hidden}
 .pk-compact .pk-detail{display:none}
 .pk-compact .pk-core .pk-fw{padding:14px 16px 16px}
 .pk-compact .pk-core .pk-fw b{font-size:1.25rem}
+
+/* framework cards are links: click or tap anywhere on a card opens that framework */
+a.pk-fw{text-decoration:none;color:var(--paper);display:flex;box-sizing:border-box}
+a.pk-fw::after{content:"View framework \2192";margin-top:auto;padding-top:10px;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--accent)}
+a.pk-fw:hover::after,a.pk-fw:focus-visible::after,a.pk-fw.on::after{text-decoration:underline}
+a.pk-fw:hover b,a.pk-fw:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

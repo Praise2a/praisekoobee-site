@@ -78,8 +78,8 @@ def fw_btn(k, sub=None):
     n, st, pr, tx, hr, lk = FW[k]
     fo, ri, wh = FOCUS[k]
     nm = FN.NAMES[SLUG[k]]
-    return ('<button class="pk-fw" type="button" aria-pressed="false" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-sub="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b>%s<span>%s</span></button>'
-            % (fo, ri, esc(wh), esc(nm['name']), esc(nm['sub']), esc(st), esc(pr), esc(tx), hr, esc(nm['name']),
+    return ('<a class="pk-fw" href="%s" data-focus="%s" data-rings="%d" data-where="%s" data-name="%s" data-sub="%s" data-stage="%s" data-problem="%s" data-text="%s" data-href="%s" data-link="%s"><b>%s</b>%s<span>%s</span></a>'
+            % (hr, fo, ri, esc(wh), esc(nm['name']), esc(nm['sub']), esc(st), esc(pr), esc(tx), hr, esc(nm['name']),
                esc(nm['name']), ('<em>%s</em>' % esc(nm['sub'])) if nm['sub'] else '', esc(nm['line'] if nm['tier'] == 'core' else nm['tag'])))
 
 
