@@ -16,8 +16,8 @@ with sync_playwright() as p:
  for j in range(20):page.locator('#step').click()
  assert '30 / 30' in page.locator('#count').inner_text()
  for i in range(7):
-  page.locator('nav button').nth(i).click();assert page.locator('#view').inner_text().strip()
- page.locator('nav button').nth(1).click();assert 'Process Capability Report' in page.locator('#view').inner_text()
+  page.locator('nav:not(.nav) button').nth(i).click();assert page.locator('#view').inner_text().strip()
+ page.locator('nav:not(.nav) button').nth(1).click();assert 'Process Capability Report' in page.locator('#view').inner_text()
  with page.expect_download() as dl:page.locator('#csv').click()
  assert 'CUSUM+' in dl.value.path().read_text()
  # advanced Studio defaults, all chart families and all 28 chart types
@@ -42,7 +42,7 @@ with sync_playwright() as p:
  page.locator('header a.help-link').click();assert page.locator('.chapter').count()==7
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
  page.locator('nav.sidebar a').last.click();assert page.evaluate('location.hash')=='#troubleshooting'
- page.locator('header a').click();assert page.locator('#step').count()==1
+ page.locator('header a[href="index.html"]').click();assert page.locator('#step').count()==1
  assert not errors,errors
  print('PASS SPC desktop/modes, 30-shift diagnosis + repair, all seven views and 28 chart studio types, CSV, mobile/help navigation',flush=True)
  b.close()
