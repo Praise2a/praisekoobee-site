@@ -1,6 +1,6 @@
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=path30'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=av34'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=reg35'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'

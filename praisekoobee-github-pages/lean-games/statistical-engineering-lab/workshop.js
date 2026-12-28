@@ -1,3 +1,4 @@
+import {regress,regression} from './regressionLab.js?v=reg35'
 import {advanced,anova} from './advancedAnova.js?v=av34'
 import {control,controlPlot} from './control.js?v=bw33'
 import {capability,capabilityPlot} from './capability.js?v=bw33'
@@ -6,14 +7,14 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=av34'
+import {modules} from './modules.js?v=reg35'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -25,7 +26,11 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(advanced[key]){
+ if(regress.includes(key)){
+  $('ylabel').textContent='Response (Y)'
+  $('xlabel').textContent='Predictor (X₁)'
+  $('gageExtraLabel').textContent='Predictor (X₂)'
+ }else if(advanced[key]){
   $('ylabel').textContent=key==='multiY'?'Response (Y₁)':'Response (Y)'
   $('xlabel').textContent='Factor (X₁)'
   $('gageExtraLabel').textContent=advanced[key]
@@ -68,7 +73,7 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const cat=is('ordinal3','nominal3','missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
  const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
@@ -102,7 +107,10 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(advanced[k]){
+ if(regress.includes(k)){
+  const result=regression(k,y,x,z,yn,xn,zn,table,param)
+  chart=result.chart;note=result.note
+ }else if(advanced[k]){
   const result=anova(k,y,x,z,yn,xn,zn,table,stats)
   chart=result.chart;note=result.note
  }else if(rollStudy(k)){

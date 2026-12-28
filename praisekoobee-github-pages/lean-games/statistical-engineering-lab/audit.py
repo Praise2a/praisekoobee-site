@@ -1,0 +1,71 @@
+"""Run from the lab directory after each release to reconcile the audited scope."""
+import json,re
+from pathlib import Path
+def registry(file):return json.loads(Path(file+'.js').read_text().split('=',1)[1].strip().rstrip(';'))
+topics=json.load(open('topics.json'))
+legacy=json.loads(Path('learning.js').read_text().split('legacy=')[1].split('const stages')[0])
+labs={tuple(topics[i][:2]) for i in legacy}
+modules=registry('modules')
+labs.update((r[0],r[2]) for r in modules)
+desktop=registry('fieldwork')
+designs={tuple(desktop[int(i)][:2]) for i in re.findall(r'([0-9]+):',Path('experiments.js').read_text().split('const defaults={')[1].split('}')[0])}
+projects={tuple(r[:2]) for r in desktop if r[0]=='Applied projects'}
+openTopics=[tuple(t[:2]) for t in topics if tuple(t[:2]) not in labs|designs|projects]
+assert len(labs|designs|projects)+len(openTopics)==len(topics)
+report=f"""# Statistical Engineering Lab delivery audit
+
+## 1. Coverage
+
+{len(topics)} topics, {len(legacy)+len(modules)} browser studies, {len(labs)} distinct study topics, {len(designs-labs)} additional experiment topics, {len(projects)} projects and {len(openTopics)} topics without a dedicated browser exercise. The {len(desktop)-len(projects)} non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+
+"""
+for i,title in enumerate(['Statistical analyses','Software and worksheets'],2):
+ report+=f'## {i}. {title} still requiring exercises\n\n'
+ for family,name in openTopics:
+  if (family in ['Orientation','Data','Graphs','Assistant and automation'])==(i==3):report+=f'- [ ] {family} — {name}\n'
+ report+='\n'
+report+='''## 4. Cross-course validation still required
+
+- Graphs — editable titles and subtitles, scales, reference lines, annotations, confidence and prediction bands, panels, point identification and consistent formatting.
+- DOE — ANOVA, coded and uncoded equations, aliases, generators, Pareto and normal effects, interactions, response surfaces, multiple-response desirability, confirmations, residuals and mixture constraints.
+- Evidence per method — Minitab Support procedure and worksheet, numeric baselines, formulas, confidence intervals, tests, invalid inputs, edge cases and visual comparison. Screen rendering alone does not establish agreement.
+
+## 5. Academy acceptance criteria
+
+Yellow, Green, Black and Master Black Belt examinations, randomized questions, timers, practical assignments, automatic numerical grading, competency dashboards, downloadable internal certificates, individual records and additional industrial cases.
+
+## 6. Release order
+
+1. Advanced ANOVA — five scoped models implemented. Balanced mixed model checked against Alfalfa.MWX. Full desktop options and comparison of every table remain open.
+2. Regression — two-predictor stepwise, exponential saturation, three-category ordinal and nominal exercises implemented. Example coefficients checked against SciPy and statsmodels. Desktop comparison remains open.
+3. SPC and capability
+4. Reliability
+5. Multivariate
+6. Quality and sampling
+7. DOE
+8. Worksheet and graph editor
+9. Assistant and automation
+10. Statistical validation
+11. Examinations and internal certification
+
+## 7. Acceptance checklist for each tool
+
+1. Industrial problem
+2. Purpose
+3. Business and engineering implications
+4. Dataset and dictionary
+5. Responses and factors
+6. Mathematics
+7. Assumptions
+8. Official procedure
+9. Interactive calculation
+10. Tables
+11. Graphs
+12. Interpretation
+13. Engineering recommendation
+14. Common mistakes
+15. Independent practice
+16. Assessment and feedback
+17. Downloadable analysis report
+'''
+Path('SCOPE.md').write_text(report)
