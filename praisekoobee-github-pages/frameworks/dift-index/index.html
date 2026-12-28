@@ -692,11 +692,11 @@ footer{padding:72px 0 40px}
         </ul>
 
         <h3>Calculating the raw measures</h3>
-        <p>For each loss reason <i>j</i>, the inputs are ordinary downtime records: hours lost (<i>H</i>), the number of valid events (<i>N</i>) and the scheduled hours available (<i>ST</i>).</p>
+        <p>For each loss reason <i>j</i>, the inputs are ordinary downtime records: hours lost (<i>H</i>), the number of valid events (<i>N</i>) and the scheduled hours available (<i>ST</i>). Duration is in minutes per event, Impact in percent of scheduled time, and Frequency in events per 100 scheduled hours.</p>
         <div class="dform">
-          <span>D<sub>j</sub> = H<sub>j</sub> &divide; N<sub>j</sub></span>
-          <span>I<sub>j</sub> = H<sub>j</sub> &divide; ST</span>
-          <span>F<sub>j</sub> = N<sub>j</sub> &divide; ST</span>
+          <span>D<sub>j</sub> = (H<sub>j</sub> &divide; N<sub>j</sub>) &times; 60</span>
+          <span>I<sub>j</sub> = (H<sub>j</sub> &divide; ST) &times; 100</span>
+          <span>F<sub>j</sub> = (N<sub>j</sub> &divide; ST) &times; 100</span>
           <span>T<sub>j</sub> = I<sub>j, current</sub> &minus; I<sub>j, baseline</sub></span>
         </div>
         <p>The denominator deserves close attention. A small change in how scheduled time is defined can make the result look more precise than it is. The event definition, reason-code structure and scheduled-time basis have to stay the same across the whole population and across both periods. If they do not, the Trend number is not worth much.</p>
