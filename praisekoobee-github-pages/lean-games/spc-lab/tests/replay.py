@@ -6,6 +6,7 @@ with sync_playwright() as pw:
     p=b.new_page(ignore_https_errors=True)
     p.goto(sys.argv[1],wait_until='domcontentloaded')
     p.wait_for_selector('#step')
+    p.select_option('#duration','30')
     for i,control in enumerate(['step','run','quick']):
         p.select_option('#plan',index=i)
         p.evaluate("""()=>{for(let i=0;i<30;i++)document.getElementById('step').click()}""")

@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id),mean=a=>a.reduce((s,v)=>s+v,0)/a.length
 const sd=a=>{const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))}
 const fmt=(v,k=3)=>Number.isFinite(v)?v.toFixed(k):'—'
 const base=25,mid=5
+const shiftLength=()=>Number($('duration').value)
 let plan,scenario,rows,limits,timer,n,seed,offset,repaired,held,events,tab=0,L=4.85,U=5.15,target=5,notice,windowStart
 function uniform(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296}
 function normal(){return Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform())}
@@ -61,7 +62,7 @@ function financial(){
 }
 function guidance(){
  const r=rows.at(-1)
- const next=held?checked?'Apply the indicated action or release unchanged.':'Compare the evidence with the possible causes, then check your diagnosis.':shift()===30?'Review Costs and Sixpack. Export the final run sheet.':windowStart===rows.length?'Collect fresh samples to verify the intervention.':r.reason||r.x.some(bad)?'Hold and inspect. Check for a physical cause before adjusting.':!shift()?'Press Run shift. Sampling will pause at a signal.':'Continue sampling. Avoid chasing individual readings.'
+ const next=held?checked?'Apply the indicated action or release unchanged.':'Compare the evidence with the possible causes, then check your diagnosis.':shift()===shiftLength()?'Review Costs and Sixpack. Export the final run sheet.':windowStart===rows.length?'Collect fresh samples to verify the intervention.':r.reason||r.x.some(bad)?'Hold and inspect. Check for a physical cause before adjusting.':!shift()?'Press Run shift. Watch for red signals and check the shift history.':'Continue sampling. Avoid chasing individual readings.'
  const lessons=[
  [['Start a shift','Run shift and watch the first 25 baseline points stay fixed.'],['Read the signal','Check spread first. A red range point suggests a change in variation.'],['Check the equipment','Hold and inspect. Match the measured condition to a cause.'],['Verify','After correction, collect fresh readings. Check the Sixpack before concluding.']],
  [['Estimate variation','Compare X̄–R with X̄–S by replaying the same shift.'],['Separate limits','Open Capability. Tighten the specifications and check that control limits stay fixed.'],['Explain the gap','Compare within and overall variation. Review Cpk and Ppk after drift.'],['Quantify the result','Use Costs to compare early intervention with a late hold.']],
@@ -105,7 +106,7 @@ function reset(){
 function log(message){events.unshift('Sample '+shift()+' · '+message);notice=message}
 function active(){return shift()>=7&&!repaired&&scenario!==3}
 function step(){
- if(held||shift()>=30)return
+ if(held||shift()>=shiftLength())return
  const i=shift()+1,on=i>=7&&!repaired
  const bias=on?[Math.min(.19,(i-6)*.012),.125,0,0][scenario]:0
  const r=group(mid+bias+offset,on&&scenario===2?.122:.035)
@@ -113,9 +114,15 @@ function step(){
  rows.push(r);r.reason=signal(rows.length-1)
  notice='Sample '+i+' recorded. Review both charts before intervening.'
  if(r.reason||r.x.some(bad)){
- pause();log((r.reason||'Sample outside specification')+'. Review the run sheet and inspect the line.')
+ const mode=$('pauses').value
+ const miss=r.x.some(bad)
+ const newMiss=miss&&(i===1||windowStart===rows.length-1||!rows.at(-2).x.some(bad))
+ const stopped=!!timer&&(mode==='all'||(mode==='spec'&&newMiss))
+ if(stopped)pause()
+ log([r.reason,miss?'Sample outside specification':''].filter(Boolean).join(' · ')+
+     (stopped?'. Paused for review.':timer?'. Sampling continues.':'. Review the run sheet.'))
  }
- if(i===30){pause();notice='Shift complete. '+(r.reason?r.reason+'. ':'')+'Export the run sheet before starting a new shift with Run shift or Next sample.'}
+ if(i===shiftLength()){pause();notice='Shift complete. '+(r.reason?r.reason+'. ':'')+'Export the run sheet before starting a new shift with Run shift or Next sample.'}
  render()
 }
 function money(){return ledger().reduce((a,[,q,p])=>a+q*p,0)}
@@ -254,12 +261,15 @@ function view(){
  }
 }
 function render(){
- const r=rows.at(-1),done=shift()===30
+ const r=rows.at(-1),done=shift()===shiftLength()
  if(done)window.dispatchEvent(new CustomEvent('mill-evidence',{detail:rows.slice(base).filter(q=>q.reason).length}))
  $('stats').innerHTML=[['Latest mean',fmt(r.m)+' mm'],['Shift signals',rows.slice(base).filter(q=>q.reason).length],['Tubes outside spec',rows.slice(base).flatMap(q=>q.x).filter(bad).length],['Shift cost','$'+money()]].map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')
  $('machine').textContent=done?'Shift complete':held?'Line held':timer?'● Inspecting':r.reason?'Check line':'Ready'
  plant();guidance();$('investigate').hidden=!held
- $('count').textContent=shift()+' / 30';document.querySelector('progress').value=shift()
+ $('count').textContent=shift()+' / '+shiftLength()
+ $('duration').disabled=!!timer||held||(!done&&shift()>0)
+ document.querySelector('progress').max=shiftLength()
+ document.querySelector('progress').value=shift()
  $('status').textContent=notice;$('status').className=r.reason&&!held?'alert':''
  $('run').textContent=timer?'Ⅱ Pause':'▶ Run shift'
  $('run').disabled=held;$('step').disabled=held||!!timer
@@ -273,8 +283,8 @@ function render(){
  document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab))
  view()
 }
-$('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{if(shift()===30)reset();crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}
-$('step').onclick=()=>{if(shift()===30)reset();step()}
+$('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{if(shift()===shiftLength())reset();crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}
+$('step').onclick=()=>{if(shift()===shiftLength())reset();step()}
 $('hold').onclick=()=>{
  pause();held=true;holds++;minutes+=4;checked=false
  $('cause').selectedIndex=0;$('evidence').textContent=clues[causeIndex()]
@@ -284,8 +294,8 @@ $('hold').onclick=()=>{
 $('fix').onclick=()=>{if(active())repaired=true;held=false;repairs++;minutes+=12;offset=0;windowStart=rows.length;log('Cause corrected. Collect fresh samples and verify recovery.');render()}
 $('release').onclick=()=>{held=false;log('Line released without changes. Continue sampling.');render()}
 $('adjust').onclick=()=>{offset+=target-rows.at(-1).m;tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
-$('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
-document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;if(shift()<30&&!held)notice='Sampling paused. Select Run shift to continue.';render()})
+$('duration').onchange=$('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
+document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;if(shift()<shiftLength()&&!held)notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
  const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
