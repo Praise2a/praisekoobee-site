@@ -107,3 +107,4 @@ body footer{--line:#c7d8e0;--muted:#364f64;--paper:#15334d;--accent:#00685e;--bo
 #practiceDesk [role=status]{color:#075e61;font-weight:bold;margin:10px 0}
 #practiceDesk button{max-width:100%}
 @media print{#practiceDesk .bar,#practiceDesk button{display:none}}
+#main [hidden]{display:none!important}
