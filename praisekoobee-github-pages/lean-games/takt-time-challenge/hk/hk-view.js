@@ -9,7 +9,7 @@ import { applySky } from "/lean-games/lg-sky.js";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
-export const XG = 18, XE = 20.2;                      // ship gate, end of the overhead run
+export const XG = 18, XE = 20.2, XR = 24.0;            // ship gate, pallet side, end of the overhead rail
 const RAIL_Y = 8.4, BELT_Y = 1.0, BELT_Z = -0.6, STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15, HOOK_GAP = 5.0;
 const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
 const col = (h) => new THREE.Color(h);
@@ -152,7 +152,7 @@ export function createView(canvas, stage) {
 
   /* ---- state the page gives us ---- */
   const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
-  const api = { fps: 0, state: S, home, camera: cam };
+  const api = { fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips }) };
   api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
   api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
   api.setClock = (t) => { S.clock = t; };
@@ -196,7 +196,7 @@ export function createView(canvas, stage) {
         if (np >= PMAX) break; const first = u.s[0]; if (t < first - 0.001) continue;
         const hk = hungOf[u.k]; let x = X[0], y = BELT_Y + 0.28, z = BELT_Z, frac = 0, hung = false;
         if (hk && t >= hk.due) { // on its hook
-          const hx = XG + (t - hk.due) * v; if (hx > XE + 0.2) { continue; } x = hx; y = RAIL_Y - 2.7; z = BELT_Z; frac = 1; hung = true;
+          const hx = XG + (t - hk.due) * v; if (hx > XR) { continue; } x = hx; y = RAIL_Y - 2.7; z = BELT_Z; frac = 1; hung = true;
         } else {
           let placed = false;
           for (let i = 0; i < m && !placed; i++) {
@@ -212,7 +212,7 @@ export function createView(canvas, stage) {
         const e = frac; tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(e)); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
         const tilt = hung ? Math.sin(t * 2 + u.k) * 0.04 : 0; const bend = hung ? 1 : clamp01((frac - 0.42) * 8), zz = hung ? BELT_Z + 0.69 : (y > BELT_Y + 0.4 ? BELT_Z + 0.69 * clamp01((y - BELT_Y - 0.28) / 2) : z); const K = hung ? 2.1 : 1.6; setM(parts, np, x, y, zz, K, K, K); setM(lips, np, x, y + 0.2 * K * bend, zz - 0.33 * K, K, K * Math.max(bend, 0.0001), K); np++; void tilt;
       }
-      sim.hooks.forEach((h) => { if (h.caught && t >= h.due + (XE - XG) / v && crateN < 60) { const i = crateN++, col6 = i % 6, row = Math.floor(i / 6) % 2, layer = Math.floor(i / 12); setM(crates, i, XE + 2.6 + col6 * 1.0, 0.18 + 0.35 + layer * 0.72, -2.2 + row * 1.0 + 0.3); } });
+      sim.hooks.forEach((h) => { if (h.caught && t >= h.due + (XR - XG) / v && crateN < 60) { const i = crateN++, col6 = i % 6, row = Math.floor(i / 6) % 2, layer = Math.floor(i / 12); setM(crates, i, XE + 2.6 + col6 * 1.0, 0.18 + 0.35 + layer * 0.72, -2.2 + row * 1.0 + 0.3); } });
     }
     hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
     hide(crates, crateN); crates.instanceMatrix.needsUpdate = true; crates.count = 60;
