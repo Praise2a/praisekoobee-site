@@ -1,7 +1,7 @@
 import {practice} from "./practice.js?v=desk42"
 import {learning} from './learning.js?v=desk42'
 import {capstone} from './capstones.js?v=graph29'
-import {experiment} from './experiments.js?v=doe44'
+import {experiment} from './experiments.js?v=split49'
 import {fieldwork} from './fieldwork.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)

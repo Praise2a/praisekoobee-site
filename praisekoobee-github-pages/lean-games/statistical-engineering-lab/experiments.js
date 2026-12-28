@@ -1,4 +1,4 @@
-import {diagnostics,uncoded,optimize} from './doeOutput.js?v=doe44'
+import {diagnostics,uncoded,optimize} from './doeOutput.js?v=split49'
 // Fixed teaching designs. Run order is randomized within the design restrictions.
 const ids=n=>Array.from({length:n},(_,i)=>i)
 const sum=v=>v.reduce((a,b)=>a+b,0)
@@ -17,7 +17,7 @@ const designs={
  half:['Half fraction · resolution IV','D = ABC. The defining relation I = ABCD confounds AB with CD, AC with BD and AD with BC. Only main effects are fitted.'],
  block:['Blocked factorial','Block on ABC. The block contrast is confounded with the three-way interaction. Each block contains four runs per replicate.'],
  center:['Factorial with center points','Three added centers per replicate estimate overall curvature. A single curvature term distinguishes the center from the corners.'],
- split:['Split plot','A is hard to change. Run each whole plot together and randomize the B and C combinations inside it. Coefficients are descriptive. Inference requires a separate whole-plot error term.'],
+ split:['Split plot','A is hard to change. Run each whole plot together and randomize the B and C combinations inside it. Replicate independently to estimate separate whole-plot and subplot error terms.'],
  pb:['Plackett–Burman · 8 runs','Seven orthogonal two-level columns from an order-eight Hadamard matrix. The main effects model is saturated with one replicate. Two-factor interactions can be confounded with main effects.'],
  screen:['Definitive screening · 4 factors','A four-column conference matrix, its negative and a center produce nine runs. Main effects are orthogonal to quadratic and two-factor effects. The lab fits main effects only.'],
  general:['General full factorial','A is a three-level quantitative setting. B and C are two-level factors. The fitted model uses a quadratic term for A and pairwise interactions.'],
@@ -62,12 +62,17 @@ export function generate(type,reps,seed){
   return {x,y,block,std:rep*matrix.length+i+1}
  }))
  for(let i=runs.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[runs[i],runs[j]]=[runs[j],runs[i]]}
+ if(type==='split'){
+  const blocks=[...new Set(runs.map(r=>r.block))]
+  return runs.sort((a,b)=>blocks.indexOf(a.block)-blocks.indexOf(b.block))
+ }
  return runs.sort((a,b)=>a.block-b.block)
 }
 const isMix=t=>['lattice','centroid','vertices'].includes(t)
 function terms(t,x,block){
  const out=isMix(t)?{}:{Constant:1}
  x.forEach((v,i)=>out['ABCDEFG'[i]]=v)
+ if(t==='split')out.ABC=x[0]*x[1]*x[2]
  if(t==='block')out['Block 2']=+(block===2)
  if(t==='center')out.Center=+(dot(x,x)===0)
  if(!['pb','half','screen'].includes(t)){
