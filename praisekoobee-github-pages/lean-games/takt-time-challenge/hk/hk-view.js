@@ -1,20 +1,17 @@
-/* Takt Time Challenge, "Catch the Hook": the 3D scene. A vehicle door line. It only draws what the engine and the shipping plan
-   have worked out; it decides nothing. Each hook carries one door from the first operator to the finish line. */
+/* Takt Time Challenge, "Catch the Hook": the 3D scene. It only draws what the engine has worked out; it decides nothing.
+   Hooks on the overhead conveyor are customer orders. Parts are made along the bench line and hung on the hooks at the ship gate. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk15";
-import { buildDock } from "./hk-dock.js?v=hk15";
-import * as SHP from "./hk-ship.js?v=hk15";
-import { X, SP, XF, RAIL_Y, BELT_Z, XM, XL, CAGE, DOCK, RACK_N, SLOTSP } from "./hk-const.js?v=hk15";
+import { buildSite } from "./hk-site.js?v=hk20";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
-export { X, XF } from "./hk-const.js?v=hk15";
 
-const STK_DX = -3.7, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15;
-
+export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
+export const XG = 18, XE = 20.2, XR = 24.0;            // ship gate, pallet side, end of the overhead rail
+const RAIL_Y = 8.4, BELT_Y = 1.0, BELT_Z = -0.6, STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15, HOOK_GAP = 5.0;
 const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
 const col = (h) => new THREE.Color(h);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -28,8 +25,6 @@ class Mb {
   build(parent, shadow) { Object.keys(this.l).forEach((k) => { if (!this.l[k].length) return; const g = mergeGeometries(this.l[k].map((q) => (q.index ? q.toNonIndexed() : q)), false), m = new THREE.Mesh(g, VM[k]); m.castShadow = shadow !== false && k !== "glow"; m.receiveShadow = k !== "glow"; parent.add(m); }); return parent; }
 }
 function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-
-Mb.prototype.rod = function (a, b, r, c, k) { const A = new THREE.Vector3(a[0], a[1], a[2]), Bv = new THREE.Vector3(b[0], b[1], b[2]), d = Bv.clone().sub(A), len = d.length(), g = new THREE.CylinderGeometry(r, r, len, 10), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.applyQuaternion(q); const mid = A.clone().add(Bv).multiplyScalar(0.5); g.translate(mid.x, mid.y, mid.z); this.l[k || "metal"].push(this.tint(g, c)); return this; };
 
 export function createView(canvas, stage) {
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
@@ -46,55 +41,58 @@ export function createView(canvas, stage) {
 
   /* ---- building and floor ---- */
   const n0 = scene.children.length;
-  plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 6.6, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
   const n1 = scene.children.length;
   plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
   const dim = (from, to, f) => scene.children.slice(from, to).forEach((o) => o.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); (typeof f === 'number' ? m.material.color.multiplyScalar(f) : m.material.color.multiply(f)); } })); dim(n0, n1, 0.62); dim(n1, scene.children.length, new THREE.Color(0.3, 0.46, 0.66));
   const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced }); fleet.motion = !reduced; const site = buildSite(THREE, scene, mergeGeometries, createFleet, fleet, reduced);
-  /* ---- the door line: rail, station equipment, finish line, set-aside rack ---- */
-  const HK = window.HK;
-  const NAVY = 0x2f6aa8, TEAL = 0x1cb9aa, YEL = 0xf1c232, ORG = 0xd9892b, STEEL = 0x44525e;
+
+  /* ---- bench line: belt, benches and machines ---- */
   const stat = new Mb();
-  stat.box(41.4, 0.4, 0.42, -0.6, RAIL_Y + 0.35, BELT_Z, 0x2a3946, "metal"); stat.box(41.4, 0.1, 0.8, -0.6, RAIL_Y + 0.58, BELT_Z, 0x48708f, "metal");
-  stat.box(0.3, 0.3, 4.2, XM, RAIL_Y + 0.35, -2.7, 0x2a3946, "metal"); stat.box(0.4, 0.1, 4.2, XM, RAIL_Y + 0.58, -2.7, 0x48708f, "metal");
-  [-19.2, -12.4, -5.6, 1.2, 8.0, 15.8, 20.0].forEach((x) => { stat.box(0.3, RAIL_Y + 0.5, 0.3, x, (RAIL_Y + 0.5) / 2, -5.4, 0x3b5266); stat.box(0.3, 0.3, 4.9, x, RAIL_Y + 0.55, -3.0, 0x3b5266); });
-  const signTex = (txt, w, h, bg, fg) => canvasTex(w, h, (g) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = "700 " + Math.round(h * 0.5) + "px IBM Plex Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, w / 2, h / 2 + 2); });
-  const planeAt = (tex, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex })); m.position.set(x, y, z); scene.add(m); return m; };
-  const andon = [], tools = [];
-  X.forEach((x, i) => {
-    stat.box(0.12, 0.03, 5.6, x - SP / 2, 0.045, 0.6, YEL, "matte");                                                 // edge of this operator's zone
-    stat.box(1.9, 0.03, 0.08, x - 2.0, 0.045, 1.75, YEL, "matte"); stat.box(1.9, 0.03, 0.08, x - 2.0, 0.045, 0.05, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x - 2.95, 0.045, 0.9, YEL, "matte"); stat.box(0.08, 0.03, 1.7, x - 1.05, 0.045, 0.9, YEL, "matte");   // where the operator stands
-    const rx = x - 0.7, rz = -3.3;                                                                                  // parts rack
-    [-1.95, 1.95].forEach((dx) => { stat.box(0.12, 3.3, 0.12, rx + dx, 1.65, rz - 0.45, STEEL); stat.box(0.12, 3.3, 0.12, rx + dx, 1.65, rz + 0.45, STEEL); });
-    [0.35, 1.4, 2.45].forEach((y) => stat.box(3.9, 0.08, 1.0, rx, y, rz, ORG)); stat.box(3.9, 0.07, 0.07, rx, 3.3, rz - 0.45, STEEL); stat.box(3.9, 0.07, 0.07, rx, 3.3, rz + 0.45, STEEL);
-    stat.box(1.6, 1.4, 0.08, x + 2.35, 2.2, -4.3, 0x39454f); [[0.5, 0xd9892b], [0.15, 0x7a8a99], [-0.2, 0xe0654f], [-0.5, 0x4aa3df]].forEach(([dy, c], q) => stat.box(0.9 - q * 0.12, 0.12, 0.1, x + 2.35, 2.2 + dy, -4.22, c, "paint"));   // tool board
-    stat.box(0.16, 5.4, 0.16, x + 2.2, 2.7, -1.8, STEEL, "metal"); stat.box(2.0, 0.14, 0.14, x + 1.25, 5.3, -1.8, STEEL, "metal");   // torque tool balancer
-    stat.box(0.4, 2.7, 0.4, x - 2.1, 1.35, -1.8, STEEL, "metal"); stat.rod([x - 2.1, 2.6, -1.8], [x - 1.4, 3.4, -1.7], 0.09, 0x9aa6b0); stat.rod([x - 1.4, 3.4, -1.7], [x - 0.75, 2.7, -1.35], 0.08, 0x9aa6b0); stat.cyl(0.3, 0.3, 0.12, x - 0.7, 2.62, -1.3, 0x1d2329, "matte", Math.PI / 2, 0, 14);   // lift assist with suction pad
-    stat.box(0.14, 4.5, 0.14, x - 3.0, 2.25, -2.4, STEEL, "metal"); stat.box(0.55, 1.5, 0.55, x - 3.0, 5.1, -2.4, 0x15191d, "matte");   // andon tower
-    { const fm = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ map: signTex(String(i + 1), 128, 128, "#10222c", "#ffffff"), transparent: true, opacity: 0.92 })); fm.rotation.x = -Math.PI / 2; fm.position.set(x - 2.0, 0.07, 2.65); scene.add(fm); }
-    const lamp = (c, y) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.05, roughness: 0.3 })); m.position.set(x - 3.0, y, -2.08); scene.add(m); return m; };
-    andon.push([lamp(0x20c060, 4.65), lamp(0xf5c518, 5.1), lamp(0xe5342c, 5.55)]);
-    const tg = new THREE.Group(); tg.position.set(x + 0.4, 5.3, -1.8); scene.add(tg); const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), new THREE.MeshStandardMaterial({ color: 0x1d2329 })); cab.position.y = -0.8; tg.add(cab);
-    const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.7, 12), new THREE.MeshStandardMaterial({ color: 0xd9892b, roughness: 0.4, metalness: 0.3 })); tb.position.y = -1.9; tb.castShadow = true; tg.add(tb); tools.push(tg);
-  });
-  { // finish line: chequered band, gantry and sign
-    const chk = canvasTex(64, 416, (g) => { for (let r = 0; r < 13; r++) for (let c = 0; c < 2; c++) { g.fillStyle = (r + c) % 2 ? "#f4f6f7" : "#14181b"; g.fillRect(c * 32, r * 32, 32, 32); } });
-    const band = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 6.6), new THREE.MeshStandardMaterial({ map: chk, roughness: 0.7 })); band.rotation.x = -Math.PI / 2; band.position.set(XF, 0.055, -0.4); band.receiveShadow = true; scene.add(band);
-    [3.5, -4.5].forEach((z) => { const pw = z > 0 ? 0.2 : 0.5; stat.box(pw, 8.7, pw, XF, 4.35, z, YEL); if (z < 0) for (let k = 0; k < 6; k++) stat.box(0.52, 0.45, 0.52, XF, 0.6 + k * 1.45, z, 0x1d2329); });
-    stat.box(0.5, 0.5, 8.5, XF, 8.65, -0.5, YEL);
+  { // belt
+    stat.box(XG - X[0] + 8, 0.12, 0.95, (X[0] - 5 + XG) / 2 + 0.0, BELT_Y - 0.08, BELT_Z, 0x232a30, "matte");
+    stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z + 0.5, 0xaab2b9, "metal"); stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z - 0.5, 0xaab2b9, "metal");
+    for (let x = X[0] - 5; x < XG + 3; x += 3.2) { stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z + 0.4, 0x59626a); stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z - 0.4, 0x59626a); }
+    for (let x = X[0] - 5; x < XG + 3; x += 0.7) stat.cyl(0.05, 0.05, 0.86, x, BELT_Y - 0.02, BELT_Z, 0x7d8892, "metal", Math.PI / 2, 0, 8);
   }
-  { // set-aside rack spur: floor mark and sign
-    stat.box(3.4, 0.03, 0.1, CAGE.x, 0.045, -1.0, 0xe5342c, "matte"); stat.box(3.4, 0.03, 0.1, CAGE.x, 0.045, -6.1, 0xe5342c, "matte");
-    planeAt(signTex("SET ASIDE", 300, 80, "#7a1f1a", "#ffffff"), 2.5, 0.66, CAGE.x, 3.65, -6.15);
+  const NAVY = 0x2f6aa8, TEAL = 0x1cb9aa, GREY = 0x5a6670, LG = 0xcfd6dc, YEL = 0xf1c232, ORG = 0xe0654f;
+  X.forEach((x, i) => {
+    stat.box(5.2, 0.9, 2.0, x, 0.45, -2.9, 0xc9d0d6); stat.box(5.3, 0.1, 2.1, x, 0.95, -2.9, 0x2c343b, "metal");   // bench
+    stat.box(0.5, 0.5, 0.06, x + 1.6, 1.8, -3.5, 0x10151a); stat.box(0.12, 0.7, 0.12, x + 1.6, 1.3, -3.5, 0x59626a);  // monitor
+    if (i === 0) { // laser cutter
+      stat.box(0.35, 2.3, 2.2, x - 1.7, 2.1, -2.9, NAVY); stat.box(0.35, 2.3, 2.2, x + 1.1, 2.1, -2.9, NAVY); stat.box(3.5, 0.5, 0.6, x - 0.3, 3.1, -2.9, NAVY);
+      
+    }
+    if (i === 1) { // press brake
+      stat.box(0.6, 3.0, 1.5, x - 1.5, 2.2, -3.0, NAVY); stat.box(0.6, 3.0, 1.5, x + 1.5, 2.2, -3.0, NAVY); stat.box(3.6, 0.8, 1.4, x, 3.5, -3.0, NAVY);
+       stat.box(2.4, 0.2, 0.9, x, 1.25, -3.0, 0x6c7680, "metal");
+    }
+    if (i === 2) { // weld cell with robot arm
+      stat.box(3.8, 0.1, 1.7, x, 1.05, -2.9, 0x2a3138, "metal"); stat.cyl(0.4, 0.5, 0.6, x - 1.0, 1.4, -3.3, 0x39414a, "metal");
+      stat.cyl(0.18, 0.18, 1.6, x - 1.0, 2.2, -3.3, YEL); 
+      stat.box(0.08, 2.4, 0.08, x - 2.4, 1.2, -1.9, YEL); stat.box(0.08, 2.4, 0.08, x + 2.4, 1.2, -1.9, YEL); stat.box(4.8, 0.08, 0.08, x, 2.4, -1.9, YEL);
+    }
+    if (i === 3) { // inspection and packing
+      stat.box(2.2, 0.08, 1.4, x - 0.6, 1.04, -2.9, 0x2a3138, "metal"); stat.box(0.2, 1.6, 0.2, x - 1.5, 1.9, -3.4, 0xaeb6bd, "metal"); stat.box(1.8, 0.14, 0.2, x - 0.7, 2.7, -3.4, 0xaeb6bd, "metal");
+      stat.box(1.1, 0.9, 1.0, x + 1.7, 1.45, -3.0, 0xb8905a, "matte"); stat.box(1.1, 0.9, 1.0, x + 1.7, 2.35, -3.0, 0xc29a62, "matte");
+    }
+    stat.box(5.6, 0.04, 0.2, x, 0.05, 1.9, YEL, "matte");                                      // floor marking in front of the station
+    stat.box(1.5, 0.5, 1.5, x + STK_DX, PLINTH / 2, STK_Z, 0x2b3640); stat.box(0.1, 5.8, 0.1, x + STK_DX - 0.62, 3.4, STK_Z - 0.55, 0x44525e, "metal"); stat.box(0.1, 5.8, 0.1, x + STK_DX + 0.62, 3.4, STK_Z - 0.55, 0x44525e, "metal");                         // plinth the work stack stands on
+  });
+  { // gate roller table, ship gate frame and the loading end
+    stat.box(5.0, 0.14, 1.1, XG - 2.2, BELT_Y - 0.08, BELT_Z, 0x232a30, "matte");
+    for (let x = XG - 4.6; x < XG + 0.4; x += 0.6) stat.cyl(0.06, 0.06, 1.0, x, BELT_Y, BELT_Z, 0xc3cbd2, "metal", Math.PI / 2, 0, 8);
+    for (const dz of [-1.0, 1.0]) stat.box(0.34, 3.7, 0.34, XG, 1.85, BELT_Z + dz, YEL);
+    stat.box(0.4, 0.4, 2.34, XG, 3.9, BELT_Z, YEL); stat.box(0.2, 0.6, 1.7, XG, 4.4, BELT_Z, NAVY); stat.box(0.05, 0.3, 1.3, XG - 0.12, 4.4, BELT_Z, TEAL, "glow");
+    stat.box(7.5, 0.18, 6.0, XE + 5.5, 0.09, 0.2, 0x39454f, "matte"); stat.box(7.5, 0.02, 0.2, XE + 5.5, 0.19, -2.8, YEL, "glow");      // pallet area
+  }
+  { // overhead rail with posts
+    stat.box(44, 0.4, 0.42, 4, RAIL_Y + 0.35, BELT_Z, 0x2a3946, "metal"); stat.box(44, 0.1, 0.8, 4, RAIL_Y + 0.58, BELT_Z, 0x48708f, "metal");
+    for (let x = -16; x <= 24; x += 8) { stat.box(0.3, RAIL_Y + 0.5, 0.3, x, (RAIL_Y + 0.5) / 2, -4.9, 0x3b5266); stat.box(0.3, 0.3, 4.6, x, RAIL_Y + 0.55, -2.6, 0x3b5266); }
+    stat.box(0.5, 1.2, 1.4, -17.2, RAIL_Y + 0.3, BELT_Z, 0x2a3946);      // where the orders come in
+    stat.box(0.5, 1.2, 1.4, 24.6, RAIL_Y + 0.3, BELT_Z, 0x2a3946);
   }
   stat.build(scene);
-  const finSign = (() => { const c = document.createElement("canvas"); c.width = 640; c.height = 170; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.7), new THREE.MeshBasicMaterial({ map: t })); m.position.set(XF - 4.0, 7.7, 3.7); scene.add(m); return { c, t, key: "" }; })();
-  function drawFinSign(done, aside, next, flash) {
-    const key = done + "|" + aside + "|" + next + "|" + flash; if (key === finSign.key) return; finSign.key = key; const g = finSign.c.getContext("2d");
-    g.fillStyle = flash === "ok" ? "#1f9d57" : flash === "bad" ? "#c0392b" : "#10222c"; g.fillRect(0, 0, 640, 170); g.fillStyle = "#fff"; g.fillRect(6, 6, 628, 158); g.fillStyle = "#10222c"; g.fillRect(12, 12, 616, 146);
-    g.fillStyle = "#f1c232"; g.font = "800 44px IBM Plex Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("FINISH LINE", 320, 48);
-    g.fillStyle = "#fff"; g.font = "700 38px IBM Plex Sans, sans-serif"; g.fillText(next, 320, 98); g.font = "600 30px IBM Plex Sans, sans-serif"; g.fillStyle = "#9be8c4"; g.fillText("Finished " + done, 175, 138); g.fillStyle = aside ? "#ffb3a8" : "#c8d3da"; g.fillText("Set aside " + aside, 465, 138); finSign.t.needsUpdate = true;
-  }
 
   /* ---- people ---- */
   const SK = [0xe0b090, 0xc58c6a, 0x8d5a3c, 0xf0c8a8];
@@ -113,54 +111,37 @@ export function createView(canvas, stage) {
     const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.08, 10, 8), M(0x2f6f9f), 0, -0.34, 0, fo); return { sh, fo }; });
     g.userData.arms = arms; return g;
   }
-  const AN = { t: 0 };
-  const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 2.0, 0, 0.9); g.rotation.y = -0.65; g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
-  const workerShadow = X.map((x) => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.55, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(x - 2.0, 0.05, 0.9); scene.add(m); return m; });
+  const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 0.2, 0, 0.9); g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
+  const sparks = [0, 1, 2, 3].map(() => new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd36b })));
+  sparks[0].position.set(X[0] - 0.4, 1.35, -2.9); sparks[2].position.set(X[2] + 0.45, 1.3, -3.2);
+  sparks[1].position.set(X[1], 1.5, -3.0); sparks[3].position.set(X[3] - 0.6, 1.3, -2.9); sparks[1].material.color.setHex(0xaef0ff); sparks[3].material.color.setHex(0x6bff9c); sparks.forEach((q) => { q.visible = false; scene.add(q); });
+  const laser = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, 0.06), new THREE.MeshBasicMaterial({ color: 0xff5a45 })); laser.position.set(X[0] - 0.4, 1.8, -2.9); laser.visible = false; scene.add(laser);
 
-  /* ---- parts bins: one coloured bin per work step; they move with the step when it is passed to another operator ---- */
-  const TASK_COLS = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
-  const bins = HK.TASKS.map((t, j) => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.5, 0.62), new THREE.MeshStandardMaterial({ color: TASK_COLS[j], roughness: 0.5 })); b.castShadow = true; b.receiveShadow = true; g.add(b);
-    const lab = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.22), new THREE.MeshBasicMaterial({ map: canvasTex(128, 48, (c) => { c.fillStyle = "#fff"; c.fillRect(0, 0, 128, 48); c.fillStyle = "#10222c"; c.font = "800 34px IBM Plex Sans, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(j + 1), 64, 26); }) })); lab.position.set(0, 0.04, 0.32); g.add(lab);
-    g.position.set(X[0], 0.64, -3.3); g.userData = { tx: X[0], ty: 0.64, tz: -3.3 }; scene.add(g); return g; });
-  function layoutBins(instant) { const g = HK.groups(S.counts); g.forEach((grp, i) => grp.forEach((t, c) => { const j = HK.TASKS.findIndex((q) => q.id === t.id), b = bins[j], row = Math.floor(c / 3), col = c % 3; b.userData.tx = X[i] - 0.7 + (col - 1) * 1.22; b.userData.ty = 0.64 + row * 1.05; b.userData.tz = -3.28 + (row ? 0.08 : 0); if (instant) b.position.set(b.userData.tx, b.userData.ty, b.userData.tz); })); }
-
-  const dock = buildDock(THREE, scene, mergeGeometries, person, reduced);
-  /* ---- the doors ---- */
-  const DMAX = 12, BLUE = 0x1c7be8;
-  function makeDoor() {
-    const g = new THREE.Group(), body = new Mb();
-    body.box(2.5, 1.5, 0.1, 0, 0.75, 0, BLUE, "paint"); body.box(2.28, 1.26, 0.05, 0, 0.78, 0.075, 0xc7d1d9, "matte");
-    body.box(0.1, 1.5, 0.18, -1.2, 0.75, 0.04, BLUE, "paint"); body.box(0.1, 1.5, 0.18, 1.2, 0.75, 0.04, BLUE, "paint"); body.box(2.5, 0.1, 0.18, 0, 0.05, 0.04, BLUE, "paint"); body.box(2.5, 0.12, 0.18, 0, 1.56, 0.04, 0x1d2329, "paint");
-    body.box(0.12, 0.96, 0.12, -1.19, 2.02, 0, BLUE, "paint"); body.box(0.12, 0.96, 0.12, 1.19, 2.02, 0, BLUE, "paint"); body.box(2.5, 0.12, 0.12, 0, 2.44, 0, BLUE, "paint");
-    body.box(0.14, 0.55, 0.14, -0.7, 2.76, 0, 0x8d98a3, "metal"); body.box(0.14, 0.55, 0.14, 0.7, 2.76, 0, 0x8d98a3, "metal"); body.box(1.6, 0.14, 0.18, 0, 3.02, 0, 0x8d98a3, "metal"); body.box(0.12, 2.0, 0.12, 0, 4.0, 0, 0x8d98a3, "metal"); body.box(0.8, 0.4, 0.7, 0, 5.1, 0, 0x2a3946, "metal");
-    body.build(g); const parts = [];
-    const mk = (fn) => { const pm = new Mb(), grp = new THREE.Group(); fn(pm, grp); pm.build(grp, false); g.add(grp); parts.push(grp); return grp; };
-    const glassMat = (c, o, r, m) => new THREE.MeshStandardMaterial({ color: c, transparent: true, opacity: o, roughness: r, metalness: m, depthWrite: false });
-    mk((m) => { m.box(1.9, 0.07, 0.07, 0, 0.3, 0.14, 0x20262b, "matte"); m.box(0.07, 0.95, 0.07, 0.95, 0.78, 0.14, 0x20262b, "matte"); m.box(0.07, 0.6, 0.07, -0.95, 0.6, 0.14, 0x20262b, "matte"); m.box(0.22, 0.14, 0.1, -0.95, 0.3, 0.16, 0xe8741f, "paint"); m.box(0.22, 0.14, 0.1, 0.95, 1.25, 0.16, 0xe8741f, "paint"); });
-    mk((m) => { m.box(0.3, 0.5, 0.2, 1.0, 0.85, 0.16, 0x59626a, "metal"); m.box(0.12, 0.22, 0.1, 0.84, 0.85, 0.28, 0x15191d, "matte"); });
-    mk((m, grp) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.02), glassMat(0x2f4452, 0.82, 0.6, 0)); s.position.set(0, 0.85, 0.13); grp.add(s); });
-    mk((m) => { m.box(0.08, 1.5, 0.08, -0.55, 1.15, 0.17, 0x39424a, "metal"); m.box(0.08, 1.5, 0.08, 0.55, 1.15, 0.17, 0x39424a, "metal"); m.box(0.5, 0.35, 0.2, 0, 0.5, 0.18, 0x2a3036, "metal"); m.box(1.2, 0.06, 0.06, 0, 1.0, 0.16, 0x7a8a99, "metal"); });
-    mk((m, grp) => { const s = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.84, 0.03), glassMat(0x8fd3ef, 0.38, 0.05, 0.3)); s.position.set(0, 2.0, 0.0); grp.add(s); });
-    mk((m) => { m.cyl(0.32, 0.32, 0.12, -0.65, 0.78, 0.2, 0x15191d, "matte", Math.PI / 2, 0, 18); m.cyl(0.14, 0.2, 0.06, -0.65, 0.78, 0.27, 0xaeb6bd, "metal", Math.PI / 2, 0, 14); });
-    mk((m) => { m.box(2.2, 1.2, 0.1, 0, 0.78, 0.2, 0x30353a, "matte"); m.box(1.5, 0.16, 0.25, 0, 0.92, 0.3, 0xcabfae, "matte"); m.box(0.8, 0.2, 0.08, -0.5, 0.5, 0.27, 0x4a5157, "matte"); });
-    mk((m) => { m.box(0.85, 0.1, 0.13, 0.55, 1.22, 0.36, 0xc8d0d6, "metal"); m.box(0.12, 0.1, 0.1, 0.2, 1.17, 0.32, 0xc8d0d6, "metal"); });
-    mk((m) => { m.box(0.55, 0.38, 0.04, -0.85, 1.3, 0.38, 0x2fb870, "glow"); m.box(0.1, 0.1, 0.05, -0.85, 1.3, 0.41, 0xffffff, "glow"); });
-    const c = document.createElement("canvas"); c.width = 320; c.height = 200; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    const tag = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.5, 0.08), [0, 1, 2, 3, 4, 5].map((f) => new THREE.MeshStandardMaterial(f === 4 ? { map: t, roughness: 0.5 } : { color: 0x2a3946, roughness: 0.6 }))); tag.position.set(0, 3.45, 0.55); tag.castShadow = true; g.add(tag);
-    g.userData = { parts, tag, c, t, key: "" }; g.visible = false; scene.add(g); return g;
-  }
-  const doorPool = Array.from({ length: DMAX }, makeDoor);
-  function drawTag(d, k, state, miss) {
-    const u = d.userData, key = k + state + miss; if (u.key === key) return; u.key = key; const g = u.c.getContext("2d");
-    const bg = state === "caught" ? "#4ade80" : state === "missed" ? "#ff7a6b" : "#f4c95d", ink = state === "missed" ? "#2a0805" : state === "caught" ? "#052b14" : "#10222c";
-    g.fillStyle = bg; g.fillRect(0, 0, 320, 200); g.fillStyle = "#10222c"; g.fillRect(0, 0, 320, 52); g.fillStyle = "#fff"; g.font = "700 34px IBM Plex Sans, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ORDER", 160, 27);
-    g.fillStyle = ink; g.font = "800 104px IBM Plex Sans, sans-serif"; g.fillText(String(k + 1), 160, state === "open" ? 122 : 100);
-    if (state !== "open") { g.font = "700 36px IBM Plex Sans, sans-serif"; g.fillText(state === "caught" ? "\u2713 Caught" : "\u2717 Missed", 160, miss ? 150 : 168); if (miss) { g.font = "600 27px IBM Plex Sans, sans-serif"; g.fillText("Missing: " + miss, 160, 182); } }
-    u.t.needsUpdate = true;
+  /* ---- moving parts of the four machines, driven by each station's real work ---- */
+  const AN = { t: 0 }, mm = (w, h, d, c, metal) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c, roughness: metal ? 0.3 : 0.55, metalness: metal ? 0.7 : 0.1 })); m.castShadow = true; return m; };
+  const cutHead = new THREE.Group(); cutHead.position.set(X[0] - 0.4, 2.9, -2.9); { const a = mm(0.9, 0.3, 0.7, 0xdfe6ea, true), b = mm(0.6, 0.8, 0.5, 0xe0654f), c = mm(0.14, 0.5, 0.14, 0x9aa6b0, true); b.position.y = -0.45; c.position.y = -1.0; cutHead.add(a, b, c); } scene.add(cutHead);
+  const ram = new THREE.Group(); ram.position.set(X[1], 0, -3.0); { const a = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.1, 14), new THREE.MeshStandardMaterial({ color: 0xaab2b9, roughness: 0.3, metalness: 0.8 })), b = mm(2.4, 0.35, 0.8, 0x424b53, true); a.position.y = 2.6; b.position.y = 1.9; a.castShadow = true; ram.add(a, b); } scene.add(ram);
+  const weld = new THREE.Group(); weld.position.set(X[2] - 1.0, 2.95, -3.3); const torch = new THREE.Group(); torch.position.x = 1.45; { const a = mm(1.5, 0.22, 0.22, 0xf1c232), b = mm(0.15, 0.7, 0.15, 0x39414a, true), c = mm(0.12, 0.12, 0.12, 0x7fd6ff); a.position.x = 0.7; b.position.y = -0.35; c.position.y = -0.76; weld.add(a); torch.add(b, c); weld.add(torch); } scene.add(weld);
+  const probe = new THREE.Group(); probe.position.set(X[3] - 1.3, 2.7, -3.3); { const a = mm(0.4, 0.2, 0.3, 0xaeb6bd, true), b = mm(0.08, 0.8, 0.08, 0x8a929a, true), c = mm(0.5, 0.25, 0.4, 0x2fb8a8, true); b.position.y = -0.45; c.position.y = -0.95; probe.add(a, b, c); } scene.add(probe);
+  const sweep = (u, n) => 0.5 - 0.5 * Math.cos(u * n * Math.PI * 2);
+  const PH = [-1, -1, -1, -1], lerp = (a, b, k) => a + (b - a) * k;
+  function animateMachines(dt, busy) {
+    const k = 1 - Math.exp(-dt * 7);
+    PH.forEach((v, i) => { if (busy[i] && PH[i] < 0) PH[i] = 0; });
+    const mv = !reduced;
+    const u0 = busy[0] ? S.ph[0] : -1, u1 = busy[1] ? S.ph[1] : -1, u2 = busy[2] ? S.ph[2] : -1, u3 = busy[3] ? S.ph[3] : -1;
+    const hx = u0 >= 0 && mv ? X[0] - 1.3 + 1.9 * sweep(u0, 1.5) : X[0] - 0.4; cutHead.position.x = lerp(cutHead.position.x, hx, k);
+    const pr = u1 >= 0 && mv ? Math.max(0, Math.sin(u1 * 6 * Math.PI - Math.PI / 2) * 0.5 + 0.5) : 0; ram.position.y = lerp(ram.position.y, -0.6 * pr, Math.min(1, k * 1.6));
+    const wy = u2 >= 0 && mv ? Math.sin(u2 * 5 * Math.PI) * 0.32 : 0; weld.rotation.y = lerp(weld.rotation.y, wy, k); const dip = u2 >= 0 && mv ? 0.28 * (0.5 + 0.5 * Math.sin(u2 * 10 * Math.PI)) : 0; torch.position.y = lerp(torch.position.y, -dip, k);
+    const px = u3 >= 0 && mv ? X[3] - 1.4 + 1.5 * sweep(u3, 2) : X[3] - 1.3; probe.position.x = lerp(probe.position.x, px, k);
+    sparks[0].position.set(cutHead.position.x, 1.12, -2.9); laser.position.set(cutHead.position.x, 1.55, -2.9);
+    sparks[2].position.set(weld.position.x + 1.45 * Math.cos(weld.rotation.y), weld.position.y - 0.8 + torch.position.y, weld.position.z - 1.45 * Math.sin(weld.rotation.y));
+    sparks[3].position.set(probe.position.x, 1.55, -3.2); sparks[1].position.set(X[1], 1.28, -3.0);
+    S.pr = pr;
   }
 
   /* ---- work stacks (one block per work step) ---- */
-  const blockGeo = new THREE.BoxGeometry(1, 1, 1);
+  const HK = window.HK, blockGeo = new THREE.BoxGeometry(1, 1, 1);
   const blocks = new THREE.InstancedMesh(blockGeo, new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.15 }), HK.TASKS.length); blocks.castShadow = blocks.receiveShadow = true; blocks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const bcol = new THREE.Color(); HK.TASKS.forEach((t, i) => blocks.setColorAt(i, bcol.setHex(TASK_COL[i]))); scene.add(blocks);
   const bpos = HK.TASKS.map(() => ({ x: 0, y: 0, h: 1, tx: 0, ty: 0, th: 1 })); let layoutSet = false;
@@ -168,6 +149,22 @@ export function createView(canvas, stage) {
   const tlineM = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x1aa598, emissiveIntensity: 0.9 }), tline = new THREE.Mesh(new THREE.BoxGeometry(1, 0.16, 0.16), tlineM), tband = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); scene.add(tline, tband);
   { const x0 = X[0] + STK_DX - 1.6, x1 = X[3] + STK_DX + 1.6; tline.scale.x = x1 - x0; tline.position.x = (x0 + x1) / 2; tline.position.z = STK_Z; tband.scale.set(x1 - x0, 1.2, 1); tband.position.set((x0 + x1) / 2, 0, STK_Z - 0.01); }
   let taktH = 3.45, stackTop = X.map(() => PLINTH);
+
+  /* ---- hooks, parts, crates ---- */
+  function tagTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 160); g.fillStyle = '#10222c'; g.fillRect(0, 0, 256, 38); g.fillStyle = '#fff'; g.font = '700 28px sans-serif'; g.textAlign = 'center'; g.fillText('ORDER', 128, 29); g.fillStyle = '#10222c'; g.lineWidth = 8;  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  const HMAX = 16, hookMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.35, metalness: 0.8 });
+  const carriers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.45, 0.7), hookMat, HMAX), rods = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.9, 0.1), hookMat, HMAX),
+    hooksJ = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.07, 8, 18, Math.PI * 1.4), hookMat, HMAX),
+    
+    flags = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 1.6, 0.12), new THREE.MeshStandardMaterial({ color: 0xff4d3d, emissive: 0x661008, roughness: 0.5 }), HMAX);
+  [carriers, rods, hooksJ, flags].forEach((m) => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
+  const tagMeshes = Array.from({ length: HMAX }, () => { const c = document.createElement('canvas'); c.width = 320; c.height = 200; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.625, 0.1), [0, 1, 2, 3, 4, 5].map((f) => new THREE.MeshStandardMaterial(f === 4 ? { map: t, roughness: 0.5 } : { color: 0x2a3946, roughness: 0.6 }))); m.castShadow = true; m.frustumCulled = false; m.userData = { c, t, key: '' }; scene.add(m); return m; });
+  function drawTag(m, k, state) { const key = k + state; if (m.userData.key === key) return; m.userData.key = key; const c = m.userData.c, g = c.getContext('2d'), bg = state === 'caught' ? '#4ade80' : state === 'missed' ? '#ff7a6b' : '#f4c95d', ink = state === 'missed' ? '#2a0805' : state === 'caught' ? '#052b14' : '#10222c'; g.fillStyle = bg; g.fillRect(0, 0, 320, 200); g.fillStyle = '#10222c'; g.fillRect(0, 0, 320, 52); g.fillStyle = '#fff'; g.font = '700 34px IBM Plex Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ORDER', 160, 27); g.fillStyle = ink; g.font = '800 104px IBM Plex Sans, sans-serif'; g.fillText(String(k + 1), 160, state === 'open' ? 122 : 106); if (state !== 'open') { g.font = '700 38px IBM Plex Sans, sans-serif'; g.fillText(state === 'caught' ? '\u2713 Caught' : '\u2717 Missed', 160, 174); } m.userData.t.needsUpdate = true; }
+  const PMAX = 60, partGeo = new THREE.BoxGeometry(1.1, 0.3, 0.8), parts = new THREE.InstancedMesh(partGeo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 }), PMAX); parts.frustumCulled = false; parts.castShadow = true; scene.add(parts);
+  const lipGeo = new THREE.BoxGeometry(1.1, 0.4, 0.14), lips = new THREE.InstancedMesh(lipGeo, parts.material, PMAX); lips.frustumCulled = false; lips.castShadow = true; scene.add(lips);
+  const crates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), new THREE.MeshStandardMaterial({ color: 0xb8905a, roughness: 0.9 }), 60); crates.castShadow = true; scene.add(crates);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshBasicMaterial({ color: 0x555f68 })); lamp.position.set(XG, 4.2, BELT_Z + 1.1); scene.add(lamp);
+
   /* ---- camera ---- */
   const cam = new THREE.PerspectiveCamera(15, 1.7, 0.5, 600);
   const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 14; controls.maxDistance = 150; controls.enablePan = true; controls.screenSpacePanning = true;
@@ -175,69 +172,82 @@ export function createView(canvas, stage) {
   const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
   let tween = null; const ease = (t) => t * t * (3 - 2 * t);
   function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
-  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(44, Math.min(160, Math.max(52 / (2 * 0.1317 * aspect), 13.4 / (2 * 0.1317)))); HOME.p.set(10.6, 2.2 + d * 0.33, d); HOME.t.set(10.6, 3.4, 0.8); }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 24 / (0.1317 * aspect))); HOME.p.set(6.9, 4.4 + d * 0.27, d); HOME.t.set(6.9, 4.1, -2.5); }
   fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
 
   /* ---- state the page gives us ---- */
-  const S = { clock: 0, takt: 3, sim: null, counts: [2, 3, 2, 2] };
-  const api = { fps: 0, state: S, home, camera: cam };
-  const planNow = () => SHP.planOf(S.sim);
-  api.shipped = () => SHP.shippedCount(planNow(), S.clock);
-  api.shippingIdle = () => !S.sim || SHP.idle(planNow(), S.clock);
-  api.truckInfo = () => { const p = planNow(); if (!p) return null; const T = SHP.currentTruck(p, S.clock); if (!T) return null; const tp = SHP.truckPose(p, T.j, S.clock); if (!tp || !tp.vis) return null; return { text: T.text, x: SHP.TRAILER_SLOT[0] + tp.off + 3.2 }; };
-  api.counts = () => { const s = S.sim; if (!s) return { done: 0, aside: 0 }; let done = 0, aside = 0; s.hooks.forEach((h) => { if (S.clock >= h.due) { h.caught ? done++ : aside++; } }); return { done, aside }; };
-  api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutBins(!layoutSet); layoutSet = true; };
-  api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; if (!sim) freeClock = 0; };
+  const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
+  S.ph = [0, 0, 0, 0]; const api = { shipped: () => site.shipped(), truckInfo: () => site.truckInfo(S.sim), shippingIdle: () => site.shippingIdle(S.sim), fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
+  api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
+  api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
   api.setClock = (t) => { S.clock = t; };
-  api.showRulers = (on) => { rulers.forEach((r) => { r.visible = on; }); tline.visible = tband.visible = on; }; api.stackTop = (i) => stackTop[i]; api.taktHeight = () => taktH;
+  api.hooksShown = () => S.hv || []; api.showRulers = (on) => { rulers.forEach((r) => { r.visible = on; }); tline.visible = tband.visible = on; }; api.stackTop = (i) => stackTop[i]; api.taktHeight = () => taktH;
   api.project = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam), W = stage.clientWidth, H = stage.clientHeight; return { x: (v.x * 0.5 + 0.5) * W, y: (1 - (v.y * 0.5 + 0.5)) * H, behind: v.z > 1 }; };
-  api.dbg = () => ({ info: renderer.info });
 
   function layoutBlocks(instant) {
-    const g = HK.groups(S.counts); stackTop = X.map(() => PLINTH);
-    g.forEach((grp, i) => { let y = PLINTH; grp.forEach((t) => { const h = t.min * HEIGHT_PER_MIN - 0.06, b = bpos[HK.TASKS.findIndex((q) => q.id === t.id)]; b.tx = X[i] + STK_DX; b.ty = y + h / 2 + 0.03; b.th = h; if (instant) { b.x = b.tx; b.y = b.ty; b.h = b.th; } y += t.min * HEIGHT_PER_MIN; }); stackTop[i] = y; });
+    const g = HK.groups(S.counts); let id = 0; stackTop = X.map(() => PLINTH);
+    g.forEach((grp, i) => { let y = PLINTH; grp.forEach((t) => { const h = t.min * HEIGHT_PER_MIN - 0.06, b = bpos[HK.TASKS.findIndex((q) => q.id === t.id)]; b.tx = X[i] + STK_DX; b.ty = y + h / 2 + 0.03; b.th = h; if (instant) { b.x = b.tx; b.y = b.ty; b.h = b.th; } y += t.min * HEIGHT_PER_MIN; id++; }); stackTop[i] = y; });
+    rulers.forEach((r) => { r.position.y = taktH; r.children.forEach((m) => { m.scale.y = 1; }); });
     rulers.forEach((r) => { r.position.y = taktH; r.scale.set(1, 1, 1); }); tline.position.y = taktH; tband.position.y = taktH - 0.6;
   }
-  layoutBlocks(true); layoutBins(true);
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1);
+  layoutBlocks(true);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), tmpC = new THREE.Color();
   const setM = (mesh, i, x, y, z, sx, sy, sz) => { P.set(x, y, z); SC.set(sx || 1, sy || 1, sz || 1); M.compose(P, Q, SC); mesh.setMatrixAt(i, M); };
-  const nameOf = (id) => { const q = HK.TASKS.find((x) => x.id === id); return q ? q.name.toLowerCase() : ""; };
-  let freeClock = 0;
+  const hide = (mesh, from) => { for (let i = from; i < mesh.count; i++) setM(mesh, i, 0, -50, 0, 0.0001, 0.0001, 0.0001); };
 
+  let freeClock = 0;
   function draw(dt) {
-    const sim = S.sim, t = S.clock, tk = S.takt, v = SP / tk, plan = SHP.planOf(sim), RATE_ = 1;
-    AN.t += dt; void RATE_;
+    const sim = S.sim, t = S.clock, tk = S.takt, v = HOOK_GAP / tk, T0 = sim ? sim.T0 : S.T0;
+    // blocks glide to their place
     const a = 1 - Math.exp(-dt * 9);
-    bpos.forEach((b, i) => { b.x += (b.tx - b.x) * a; b.y += (b.ty - b.y) * a; b.h += (b.th - b.h) * a; setM(blocks, i, b.x, b.y, STK_Z, 1.0, b.h, 1.0); }); blocks.instanceMatrix.needsUpdate = true;
-    bins.forEach((b) => { b.position.x += (b.userData.tx - b.position.x) * a; b.position.y += (b.userData.ty - b.position.y) * a; b.position.z += (b.userData.tz - b.position.z) * a; });
-    // ---- doors on the line ----
-    let n = 0; const busy = X.map(() => false), dx = X.map((x) => x), state = X.map(() => "off");
-    const kLo = Math.max(0, Math.floor(t / tk) - 8), kHi = Math.ceil((t + (XF + 21) / v) / tk), N = sim ? sim.N : 1e9;
-    for (let k = kLo; k <= kHi && k < N && n < DMAX; k++) {
-      let pose; if (sim) { pose = SHP.doorPose(plan, k, t); if (pose.phase === "settled") continue; } else { const x = XF - SP * 4 + (t - k * tk) * v; if (x > XL + 1) continue; pose = { x, y: 1.2, z: BELT_Z, rot: 0 }; }
-      if (pose.x < -20.5) continue;
-      const d = doorPool[n++]; d.visible = true; d.position.set(pose.x, pose.y, pose.z); d.rotation.y = pose.rot || 0;
-      if (sim) {
-        const h = sim.hooks[k], st = t >= h.due ? (h.caught ? "caught" : "missed") : "open"; drawTag(d, k, st, st === "missed" ? nameOf(h.missing[0]) : "");
-        d.userData.parts.forEach((p, j) => { const at = sim.doneAt[j], ta = at === null || at === undefined ? Infinity : h.enter + at, s = SHP.ease((t - ta) / (0.4 * tk)); p.visible = s > 0.001; p.position.z = (1 - s) * 0.6; });
-      } else { drawTag(d, k, "open", ""); d.userData.parts.forEach((p) => { p.visible = false; }); }
+    bpos.forEach((b, i) => { b.x += (b.tx - b.x) * a; b.y += (b.ty - b.y) * a; b.h += (b.th - b.h) * a; setM(blocks, i, b.x, b.y, STK_Z, 1.0, b.h, 1.0); });
+    blocks.instanceMatrix.needsUpdate = true;
+    // hooks
+    const k0 = Math.max(0, Math.ceil((t + (XG - 24.2) / v - T0) / tk)), k1 = Math.floor((t + (XG + 17) / v - T0) / tk), N = sim ? sim.N : 1e9; let n = 0; const missedFlag = []; S.hv = [];
+    for (let k = k0; k <= k1 && k < N && n < HMAX; k++, n++) {
+      const due = T0 + k * tk, x = XG + (t - due) * v, h = sim ? sim.hooks[k] : null;
+      setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 1.05, BELT_Z); P.set(x, RAIL_Y - 2.0, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
+      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.75, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); };
+      
+      if (h && !h.caught && t >= due) setM(flags, n, x - 0.65, RAIL_Y + 0.05, BELT_Z + 0.5); else setM(flags, n, 0, -50, 0, 0.0001, 0.0001, 0.0001);
     }
-    for (let q = n; q < DMAX; q++) doorPool[q].visible = false;
-    // which door is at which operator
-    if (sim) X.forEach((x, i) => { const k = Math.floor(t / tk) - i; if (k < 0 || k >= sim.N) return; const e = t - (k + i) * tk; if (e < 0 || e >= tk) return; busy[i] = e < Math.min(sim.times[i], tk) - 1e-9; dx[i] = X[i] - SP / 2 + e * v; const over = sim.times[i] > tk + 1e-9, f = e / tk; state[i] = over ? (f > 0.9 ? "red" : f > 0.55 ? "yellow" : "green") : "green"; });
-    andon.forEach((ls, i) => ls.forEach((m, q) => { const on = (state[i] === "green" && q === 0) || (state[i] === "yellow" && q === 1) || (state[i] === "red" && q === 2); m.material.emissiveIntensity += ((on ? 2.4 : 0.05) - m.material.emissiveIntensity) * Math.min(1, dt * 12); }));
-    tools.forEach((tg, i) => { tg.rotation.z = Math.sin(AN.t * 1.3 + i) * 0.03 + (busy[i] && !reduced ? Math.sin(AN.t * 7 + i) * 0.1 : 0); tg.rotation.x = busy[i] && !reduced ? Math.sin(AN.t * 5 + i) * 0.05 : 0; });
-    // finish sign
-    { let done = 0, aside = 0, flash = "", next = "Door every " + (Math.round(tk * 10) / 10) + " min";
-      if (sim) { let nd = Infinity; sim.hooks.forEach((h) => { if (t >= h.due) { h.caught ? done++ : aside++; if (t - h.due < 0.8 * tk) flash = h.caught ? "ok" : "bad"; } else nd = Math.min(nd, h.due); }); next = nd < Infinity ? "Next door in " + (Math.round((nd - t) * 10) / 10).toFixed(1) + " min" : "Last door has passed"; }
-      drawFinSign(done, aside, next, flash); }
-    // ---- shipping ----
-    dock.update(sim, t, dt, AN.t);
-    workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a2 = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a2 + 0.12 + Math.sin(ph) * 0.3 * a2) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a2 + 0.1 + Math.sin(ph + 2) * 0.26 * a2) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a2; W.arms[0].fo.rotation.x = 0.45 * a2;
-      if (mvOn) { const idle = 1 - a2; W.g.rotation.y = -0.65 + Math.sin(ph * 0.5) * 0.1 * a2 + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a2 * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; const follow = busy[i] ? Math.max(-1.1, Math.min(1.1, dx[i] - X[i])) * 0.55 : 0; W.g.position.x += (X[i] - 2.0 + follow + Math.sin(ph * 0.7) * 0.07 * a2 - W.g.position.x) * Math.min(1, dt * 5); } else W.g.rotation.y = -0.65;
-      workerShadow[i].position.x = W.g.position.x; });
-    const dim = (i) => state[i]; void dim;
-    rulers.forEach((r, i) => { r.userData.over = stackTop[i] > taktH + 0.001; });
+    [carriers, rods, hooksJ, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); for (let q = n; q < HMAX; q++) tagMeshes[q].visible = false;
+    // parts
+    let np = 0, crateN = 0; const busy = X.map(() => false);
+    if (sim) {
+      const m = sim.times.length, hungOf = {}; sim.hooks.forEach((h) => { if (h.caught) hungOf[h.unit] = h; });
+      const waitRank = (arr, u, cond) => { let r = 0; for (const o of arr) { if (o.k < u.k && cond(o)) r++; } return r; };
+      for (const u of sim.units) {
+        if (np >= PMAX) break; const first = u.s[0]; if (t < first - 0.001) continue;
+        const hk = hungOf[u.k]; let x = X[0], y = BELT_Y + 0.28, z = BELT_Z, frac = 0, hung = false;
+        if (hk && t >= hk.due) { // on its hook
+          const hx = XG + (t - hk.due) * v; if (hx > XR) { continue; } x = hx; y = RAIL_Y - 2.7; z = BELT_Z; frac = 1; hung = true;
+        } else {
+          let placed = false;
+          for (let i = 0; i < m && !placed; i++) {
+            if (t >= u.s[i] && t < u.f[i]) { x = X[i] - 0.2; frac = i / m + ((t - u.s[i]) / (u.f[i] - u.s[i])) / m; busy[i] = true; S.ph[i] = (t - u.s[i]) / (u.f[i] - u.s[i]); placed = true; }
+            else if (t >= u.f[i] && (i + 1 < m ? t < u.s[i + 1] : !hk || t < hk.due)) {
+              frac = (i + 1) / m; const toX = i + 1 < m ? X[i + 1] - 2.1 - 0.8 * waitRank(sim.units, u, (o) => t >= o.f[i] && t < o.s[i + 1]) : XG - 0.85 * waitRank(sim.units, u, (o) => t >= o.done && !(hungOf[o.k] && t >= hungOf[o.k].due));
+              const into = clamp01((t - u.f[i]) / 0.7); x = X[i] + (toX - X[i]) * ease(into); placed = true;
+              if (i + 1 === m && hk && t > hk.due - 0.9) { const lift = clamp01((t - (hk.due - 0.9)) / 0.9); x = XG; y = BELT_Y + 0.28 + (RAIL_Y - 2.7 - BELT_Y - 0.28) * ease(lift); }
+            }
+          }
+          if (!placed && t < u.s[0]) continue; if (!placed) { x = X[0] - 2.4 - 0.8 * waitRank(sim.units, u, (o) => t < o.s[0] && t >= o.s[0] - 99); }
+        }
+        const e = frac; tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(e)); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
+        const tilt = hung ? Math.sin(t * 2 + u.k) * 0.04 : 0; const bend = hung ? 1 : clamp01((frac - 0.42) * 8), zz = hung ? BELT_Z + 0.69 : (y > BELT_Y + 0.4 ? BELT_Z + 0.69 * clamp01((y - BELT_Y - 0.28) / 2) : z); const K = hung ? 2.1 : 1.6; setM(parts, np, x, y, zz, K, K, K); setM(lips, np, x, y + 0.2 * K * bend, zz - 0.33 * K, K, K * Math.max(bend, 0.0001), K); np++; void tilt;
+      }
+    }
+    hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
+    site.shipTick(sim, t, (XR - XG) / v, AN.t, sim && t >= sim.end ? dt * 3 : dt); site.inboundTick(sim, t, AN.t);
+    parts.count = lips.count = PMAX;
+    AN.t += dt; animateMachines(dt, busy);
+    workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a + 0.12 + Math.sin(ph) * 0.3 * a) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a + 0.1 + Math.sin(ph + 2) * 0.26 * a) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a; W.arms[0].fo.rotation.x = 0.45 * a; if (mvOn) { const idle = 1 - a; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; W.g.position.x = X[i] - 0.2 + Math.sin(ph * 0.7) * 0.07 * a + Math.sin(AN.t * 0.8 + W.ph) * 0.03 * idle; } else W.g.rotation.y = 0.28; });
+    sparks.forEach((q, i) => { q.visible = !reduced && (i === 1 ? busy[1] && S.pr > 0.85 : busy[i]); q.scale.setScalar(0.7 + 0.8 * Math.abs(Math.sin(AN.t * 14 + i * 3))); }); laser.visible = busy[0] && !reduced;
+    // gate lamp: shows the last order for a moment
+    let lampC = 0x555f68; if (sim) { for (const h of sim.hooks) { if (t >= h.due && t < h.due + 1.0) { lampC = h.caught ? 0x34ff8a : 0xff4d3d; } } } lamp.material.color.setHex(lampC);
+    // the takt rulers glow when a stack is over
+    rulers.forEach((r, i) => { const over = stackTop[i] > taktH + 0.001; r.children.forEach((m) => { m.visible = true; }); r.userData.over = over; });
   }
 
   /* ---- loop ---- */
@@ -245,7 +255,7 @@ export function createView(canvas, stage) {
   api.tick = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now; fr++; acc += dt; if (acc > 1.5) { api.fps = fr / acc; fr = 0; acc = 0; }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 0.9); const e = ease(tween.t); cam.position.lerpVectors(tween.p0, HOME.p, e); controls.target.lerpVectors(tween.t0, HOME.t, e); if (tween.t >= 1) tween = null; }
-    controls.update(); fleet.update && fleet.update(dt); site.update(dt, AN.t); if (!S.sim) { freeClock += dt * 1.6; S.clock = freeClock; }
+    controls.update(); fleet.update && fleet.update(dt); site.update(dt, AN.t); if (!S.sim) { freeClock += dt * 2.5; S.clock = freeClock; }
     draw(dt); renderer.render(scene, cam);
   };
   api.freeRun = (on) => { if (on) { S.sim = null; } };
@@ -253,4 +263,3 @@ export function createView(canvas, stage) {
   window.addEventListener("resize", () => { resize(); if (!tween) { const keep = cam.position.clone(); void keep; } }); resize();
   return api;
 }
-
