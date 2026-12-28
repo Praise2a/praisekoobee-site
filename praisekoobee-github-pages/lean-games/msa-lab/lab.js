@@ -1,8 +1,9 @@
+import {attach} from './export.js'
 import {graphIndex} from './ui.js'
-import {create,people,seq} from './studies.js'
-import {report} from './reports.js?v=labqa1'
+import {create,people,seq} from './studies.js?v=session57'
+import {report} from './reports.js?v=session57'
 import {$,select,table,plot,csv,f} from './ui.js'
-import {tools} from './tools.js?v=labqa1'
+import {tools} from './tools.js?v=session57'
 const modes=[
  ['Crossed R&R + EMP','Can the crew agree on thickness?','Each appraiser measures every tube in random order. Separate equipment variation from differences in technique.',10,3,3,0],
  ['Type 1','Check the master','One operator measures a certified 5.000 mm reference. Check repeatability and bias before releasing the gauge.',1,1,50,1],
@@ -13,7 +14,7 @@ const modes=[
  ['Expanded R&R','Compare two stations','Measure each tube at both stations with every operator. Check station variation before standardizing the line.',10,3,2,5]]
 const remedies=['Standardize the measuring technique','Re-zero against the master','Calibrate across the full span','Stabilize gauge temperature','Retrain with boundary samples','Align both fixtures']
 let k=0,P,O,R,T,method,plan,count,clock,first,fixed,plant,change
-const nav=document.querySelector('nav:not(.nav)')
+const nav=document.querySelector('nav[aria-label=Study]')
 nav.innerHTML=modes.map(m=>'<button>'+m[0]+'</button>').join('')+'<button>Quality tools &amp; worksheets</button>'
 function focus(id){plant?.focus(id)}
 $('camera').onchange=()=>focus($('camera').value)
@@ -32,7 +33,7 @@ function choose(i){
  $('setup').innerHTML=(o>1?opt('parts',k===5?'Lots per person':'Parts',k===4?[10,20,30,50]:[5,10,15,20],p)+opt('ops','Appraisers',[2,3],o):'')+
  (k!==3?opt('reps',k===1?'Readings':'Repeats',k===1?[25,50,100]:k===2?[5,10,15]:[2,3,4,5],r):'')+
  ([0,1,5,6].includes(k)?opt('tol','Tolerance width · mm',[.1,.2,.3,.5],.3):'')+
- (k===0?select('method','Analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R']):'')
+ (k===0?select('method','Analysis',['ANOVA · pool if p > .05','ANOVA · retain interaction','X̄ and R']):k===2?select('method','Bias test',['Sample range','Sample standard deviation']):k===6?select('stationModel','Station effect',['Random · all interactions','Fixed · part × operator and operator × station']):'')
  $('setup').onchange=()=>start()
  start()
 }
@@ -41,7 +42,7 @@ function start(retest=false){
  stop();fixed=retest
  if(!fixed)first=null
  P=Number($('parts')?.value||modes[k][3]);O=Number($('ops')?.value||modes[k][4]);R=Number($('reps')?.value||modes[k][5])
- T=Number($('tol')?.value||.3);method=$('method')?.selectedIndex||0
+ T=Number($('tol')?.value||.3);method=$('stationModel')?.selectedIndex?3:$('method')?.selectedIndex||0
  plan=create(k,P,O,R,fixed)
  if(k===5)plan.forEach(t=>{const delta=.006*Math.sin(4*t.i+7*t.j);t.x+=delta;t.y+=delta})
  if(k===6)plan.forEach(t=>t.station??=0)
@@ -89,6 +90,7 @@ function finish(){
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
  (k===4?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
  graphIndex($('report'))
+ attach($('report'),$('heading').textContent,sheet)
  if(fixed){$('decision').innerHTML='<b>Verification complete.</b> Export this run sheet or reset to repeat the exercise.';return}
  first=a
  $('decision').innerHTML='<h3>Supervisor decision</h3>Choose the first corrective action to test. Export your readings before starting the confirmation run.<div>'+remedies.map(v=>'<button>'+v+'</button>').join('')+'</div><p role="status"></p>'

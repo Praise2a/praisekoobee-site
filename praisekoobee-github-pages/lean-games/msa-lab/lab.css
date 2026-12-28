@@ -59,3 +59,12 @@
 .sheet-origin p {margin-bottom:0}
 
 header a.help-link{display:inline-block;background:#e8f3f0;color:#0e4b42;border:1px solid #8fc7bd;border-radius:6px;padding:8px 12px;letter-spacing:.3px;text-transform:none;margin:0 0 9px}
+.stat-result .session{margin:1.8rem 0;padding-top:.45rem;border-top:1px solid #c6d2de}
+.stat-result h4{color:#145892;font:600 15px/1.35 Arial;margin:18px 0 6px}
+.sessionActions{margin:10px 0 18px}
+.sessionActions button:first-child{background:#145892;color:white}
+.stat-result .session table{width:auto;min-width:min(480px,100%)}
+.stat-result .session td,.stat-result .session th{padding:5px 12px;font-variant-numeric:tabular-nums}
+@media print{.sessionActions,.graphIndex{display:none}}
+.agreement-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px}
+.agreement-panels svg{width:100%;height:auto;min-width:0}

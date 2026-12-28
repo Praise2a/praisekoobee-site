@@ -1,4 +1,4 @@
-import {avg,seq,sd} from './studies.js'
+import {avg,seq,sd} from './studies.js?v=session57'
 import {betaI,fp,logGamma} from '../doe-lab/stats.js'
 export function check(v,text){if(!v)throw Error(text)}
 const sum=a=>a.reduce((x,y)=>x+y,0)
@@ -38,7 +38,7 @@ function tau(a,b){
  return s*t?v/Math.sqrt(s*t):null
 }
 export function assess(data,ordered){
- const parts=unique(data.map(r=>r[0])),ops=unique(data.map(r=>r[1]))
+ const parts=unique(data.map(r=>r[0])),ops=unique(data.map(r=>r[1])).sort((a,b)=>String(a).localeCompare(String(b),"en",{numeric:true}))
  check(parts.length>=2&&parts.length<=200&&ops.length<=10,'Use 2–200 samples and up to 10 appraisers.')
  const lookup=new Map(),standards=new Map()
  for(const [part,op,v,x] of data){
@@ -63,13 +63,13 @@ export function assess(data,ordered){
  const ranks=m.map(a=>a.map(v=>order.indexOf(v)))
  return [ops[j]||'All appraisers',m[0].length>1?best:null,known?count:null,m[0].length>1?fleiss(m):null,m[0].length===2?cohen(m.map(a=>a[0]),m.map(a=>a[1])):null,known?cohen(m.flat(),ref.flatMap(v=>m[0].map(()=>v))):null,order.length&&m[0].length>1?concordance(ranks):null,order.length&&known?avg(seq(m[0].length,k=>tau(ranks.map(a=>a[k]),ref.map(x=>order.indexOf(x)))??NaN)):null]
  })
- return {results,known,N:parts.length,ops,R}
+ return {results,known,N:parts.length,ops,R,parts,matrices,all,ref,order}
 }
 export function binCI(k,n,level){
  function quant(a,b,p){let l=0,h=1;for(let i=0;i<48;i++){const x=(l+h)/2;if(betaI(a,b,x)<p)l=x;else h=x}return (l+h)/2}
  return [k?quant(k,n-k+1,(1-level)/2):0,k<n?quant(k+1,n-k,(1+level)/2):1]
 }
-function cdf(z){
+export function cdf(z){
  if(Math.abs(z)>8.3)return z>0?1:0
  let v=z,total=z
  for(let i=1;i<180;i++){
@@ -117,7 +117,13 @@ export function sampling(type,a,b,alpha,beta){
  }
  const prob=(n,c,p)=>{
  if(type===0)return c>=n?1:betaI(n-c,c+1,1-p)
- if(n*p>700)return 0
+ if(n*p>700){
+  // Start at c in log space. exp(-lambda) alone underflows for large lots.
+  const lambda=n*p
+  let term=Math.exp(-lambda+c*Math.log(lambda)-logGamma(c+1)),v=term
+  for(let i=c;i>0;i--){term*=i/lambda;v+=term}
+  return Math.min(1,v)
+ }
  let term=Math.exp(-n*p),v=term
  for(let i=1;i<=c;i++){term*=n*p/i;v+=term}
  return v
@@ -128,4 +134,11 @@ export function sampling(type,a,b,alpha,beta){
  if(prob(n,c,b)<=beta)return {n,c,accept:p=>prob(n,c,p)}
  }
  throw Error('No plan found within 5,000 units. Increase separation between the quality levels.')
+}
+
+// Minitab uses a one-sided exact bound at 0% and 100% assessment agreement.
+export function agreementCI(k,n,level){
+ if(k===0)return [0,1-(1-level)**(1/n)]
+ if(k===n)return [(1-level)**(1/n),1]
+ return binCI(k,n,level)
 }

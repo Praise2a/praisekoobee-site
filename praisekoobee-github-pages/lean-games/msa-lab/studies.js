@@ -1,4 +1,4 @@
-import {fp,t95} from '../doe-lab/stats.js'
+import {fp,t95,logGamma} from '../doe-lab/stats.js'
 export const seq=(n,f=i=>i)=>Array.from({length:n},(_,i)=>f(i))
 export const avg=a=>a.reduce((s,x)=>s+x,0)/a.length
 const ss=(a,c)=>a.reduce((s,x)=>s+(x-c)**2,0)
@@ -111,11 +111,43 @@ export function nested(rows,P,O,R){
 }
 export function rangeMethod(rows,P,O,R){
  // Standard normal range mean and variance, integrated over the joint density of min and max.
- const d2=[0, 0, 1.12837917, 1.69256875, 2.05875075, 2.32592895, 2.53441272, 2.70435675, 2.84720061, 2.97002632, 3.07750546, 3.1728727, 3.25845528, 3.33598035, 3.40676311, 3.47182689, 3.53198279, 3.58788396, 3.64006376, 3.68896302, 3.73495012],d3sq=[0, 0, 0.72676045, 0.78919782, 0.77406246, 0.74663759, 0.71917132, 0.69423114, 0.67212368, 0.65259624, 0.63528979, 0.61986434, 0.60602853, 0.59354115, 0.58220423, 0.57185573, 0.56236212, 0.55361307, 0.54551643, 0.53799513, 0.53098379]
- const factor=(m,g=1)=>Math.sqrt(d2[m]**2+d3sq[m]/g)
+ const factor=(m,g=1)=>rangeConstants(m,g).factor
  const range=a=>Math.max(...a)-Math.min(...a)
  const {op,cells}=crossed(rows,P,O,R)
  const ve=(avg(seq(P,i=>avg(seq(O,j=>range(rows.filter(t=>t.i===i&&t.j===j).map(t=>t.y))))))/factor(R,P*O))**2
  const vo=Math.max(0,(range(op)/factor(O))**2-ve/(P*R)),vp=(range(cells.map(avg))/factor(P))**2
  return [ve,vo,0,vp]
+}
+
+ const d2=[0, 0, 1.12837917, 1.69256875, 2.05875075, 2.32592895, 2.53441272, 2.70435675, 2.84720061, 2.97002632, 3.07750546, 3.1728727, 3.25845528, 3.33598035, 3.40676311, 3.47182689, 3.53198279, 3.58788396, 3.64006376, 3.68896302, 3.73495012],d3sq=[0, 0, 0.72676045, 0.78919782, 0.77406246, 0.74663759, 0.71917132, 0.69423114, 0.67212368, 0.65259624, 0.63528979, 0.61986434, 0.60602853, 0.59354115, 0.58220423, 0.57185573, 0.56236212, 0.55361307, 0.54551643, 0.53799513, 0.53098379]
+
+export function rangeConstants(m,g=1){
+ if(m>20&&!d2[m]){
+  // Integrate the joint density of the two extremes of m standard normal draws.
+  const h=.04
+  function normal(x){
+   let v=x,total=x
+   for(let i=1;i<160;i++){v*=x*x/(2*i+1);total+=v}
+   return .5+total*Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)
+  }
+  const grid=seq(401,i=>{
+   const x=-8+i*h
+   return {x,d:h*Math.exp(-x*x/2)/Math.sqrt(2*Math.PI),F:normal(x)}
+  })
+  let s=0,q=0,mass=0
+  for(const l of grid)for(const r of grid){
+   if(r.x<=l.x)continue
+   const p=m*(m-1)*l.d*r.d*(r.F-l.F)**(m-2),w=r.x-l.x
+   mass+=p;s+=p*w;q+=p*w*w
+  }
+  d2[m]=s/mass;d3sq[m]=q/mass-d2[m]**2
+ }
+ const factor=Math.sqrt(d2[m]**2+d3sq[m]/g)
+ // Equivalent degrees of freedom from the first two range moments.
+ let lo=1,hi=1e6
+ for(let j=0;j<48;j++){
+  const f=(lo+hi)/2,c=Math.sqrt(2/f)*Math.exp(logGamma((f+1)/2)-logGamma(f/2))
+  if(c<d2[m]/factor)lo=f;else hi=f
+ }
+ return {factor,df:Math.round((lo+hi)/2)}
 }
