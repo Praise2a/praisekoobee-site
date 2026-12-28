@@ -86,6 +86,9 @@
 .lf-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0}
 .lf-terms dt{font-weight:600;color:var(--paper);margin-top:14px}
 .lf-terms dd{margin:2px 0 0;color:#d3e0e9;font-size:.92rem}
+:root[data-theme=light] .lf-terms dd{color:#33475a}
+:root[data-theme=light] .lf-box :is(.lf-urow,#lf-log,.lf-table th,.lf-table td){color:#18344b}
+:root[data-theme=light] .lf-right .lf-worse{color:#ff9d8a!important}:root[data-theme=light] .lf-right .lf-better{color:#7fd9a0!important}
 /* catalogue */
 .lg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:22px}
 .lg-card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .18s,transform .18s}
