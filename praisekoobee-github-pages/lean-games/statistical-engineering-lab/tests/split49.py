@@ -28,3 +28,20 @@ with sync_playwright() as pw:
  p.evaluate("""()=>{const e=document.querySelector('#designResults>details:last-child');e.querySelectorAll('details input').forEach((t,i)=>{if(i<6&&i%2===0)t.value=0.5});e.querySelector('button').click()}""")
  assert 'No grid points' in p.locator('#designResults').inner_html()
  print('Split plot and infeasible mixture checks passed')
+ assert p.locator('#designResults fieldset').evaluate('e=>e.disabled')
+ result=p.evaluate("""()=>{
+ const e=document.querySelector('#designResults>details:last-child'),a=e.querySelector('.limits textarea')
+ e.querySelectorAll('.limits input').forEach((t,i)=>{if(i<6&&i%2===0)t.value=0})
+ a.value='1,1,0,0.35,0.65\\n1,-1,0,,0.1'
+ e.querySelector('button').click()
+ const rows=[...e.querySelectorAll('tbody tr')].map(r=>[...r.cells].map(t=>+t.textContent))
+ const f=e.querySelector('fieldset')
+ f.querySelectorAll('input').forEach((t,i)=>t.value=rows[0][3+i])
+ f.oninput()
+ const summary=f.textContent
+ a.value='1,2,0,0.9,0.1';a.dispatchEvent(new Event('input',{bubbles:true}))
+ return [rows,summary,f.disabled,!e.querySelector('svg')]
+ }""")
+ assert result[0] and all(.35-1e-6<=row[0]+row[1]<=.65+1e-6 and row[0]-row[1]<=.100001 for row in result[0])
+ assert result[1].count('observed minus fitted')==2 and all(result[2:])
+ print('Linear bounds, dual confirmation and stale result checks passed')
