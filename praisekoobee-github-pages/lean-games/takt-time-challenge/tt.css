@@ -60,3 +60,10 @@
 .hk-chip.hk{transform:translate(-50%,-50%);background:#fff;color:#10222c!important;border:2px solid #10222c;font-size:.95rem;font-weight:700;padding:3px 8px}.hk-chip.hk.caught{background:#4ade80;color:#052b14!important;border-color:#052b14}.hk-chip.hk.missed{background:#ff7a6b;color:#2a0805!important;border-color:#2a0805}
 @media (max-width:700px){.hk-chip{font-size:.72rem;padding:2px 5px}.hk-chip.hk{font-size:.72rem}.hk-n b{font-size:1.2rem}.hk-stage{height:clamp(300px,46vh,420px)}}
 .hk-chip.tr{background:#0f2a39;border-color:var(--hk-teal);font-size:.9rem}
+
+/* readability pass */
+.hk-chip{font:700 1.05rem/1.2 'IBM Plex Sans',sans-serif;padding:6px 10px;border-width:2px;background:rgba(5,16,24,.96)}
+.hk-chip.tk{font-size:1.05rem}
+.hk-op .hk-op-s{font-size:1rem}.hk-op li{font-size:1rem}.hk-op-h{font-size:1.1rem}.hk-op-h b{font-size:1.35rem}
+.hk-op-b .hk-btn{font-size:1rem;padding:10px 4px;min-height:44px}
+.hk-op{padding:10px 12px}

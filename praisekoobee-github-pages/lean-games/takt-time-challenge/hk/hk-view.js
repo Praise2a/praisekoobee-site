@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk20";
+import { buildSite } from "./hk-site.js?v=hk22";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -44,6 +44,7 @@ export function createView(canvas, stage) {
   plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
   const n1 = scene.children.length;
   plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
+  { const veil = new THREE.Mesh(new THREE.PlaneGeometry(110, 16), new THREE.MeshBasicMaterial({ color: 0x0a1822, transparent: true, opacity: 0.58, depthWrite: false })); veil.position.set(5, 8, -5.9); veil.renderOrder = 5; scene.add(veil); }
   const dim = (from, to, f) => scene.children.slice(from, to).forEach((o) => o.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); (typeof f === 'number' ? m.material.color.multiplyScalar(f) : m.material.color.multiply(f)); } })); dim(n0, n1, 0.62); dim(n1, scene.children.length, new THREE.Color(0.3, 0.46, 0.66));
   const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced }); fleet.motion = !reduced; const site = buildSite(THREE, scene, mergeGeometries, createFleet, fleet, reduced);
 
@@ -158,8 +159,8 @@ export function createView(canvas, stage) {
     
     flags = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 1.6, 0.12), new THREE.MeshStandardMaterial({ color: 0xff4d3d, emissive: 0x661008, roughness: 0.5 }), HMAX);
   [carriers, rods, hooksJ, flags].forEach((m) => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
-  const tagMeshes = Array.from({ length: HMAX }, () => { const c = document.createElement('canvas'); c.width = 320; c.height = 200; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.625, 0.1), [0, 1, 2, 3, 4, 5].map((f) => new THREE.MeshStandardMaterial(f === 4 ? { map: t, roughness: 0.5 } : { color: 0x2a3946, roughness: 0.6 }))); m.castShadow = true; m.frustumCulled = false; m.userData = { c, t, key: '' }; scene.add(m); return m; });
-  function drawTag(m, k, state) { const key = k + state; if (m.userData.key === key) return; m.userData.key = key; const c = m.userData.c, g = c.getContext('2d'), bg = state === 'caught' ? '#4ade80' : state === 'missed' ? '#ff7a6b' : '#f4c95d', ink = state === 'missed' ? '#2a0805' : state === 'caught' ? '#052b14' : '#10222c'; g.fillStyle = bg; g.fillRect(0, 0, 320, 200); g.fillStyle = '#10222c'; g.fillRect(0, 0, 320, 52); g.fillStyle = '#fff'; g.font = '700 34px IBM Plex Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ORDER', 160, 27); g.fillStyle = ink; g.font = '800 104px IBM Plex Sans, sans-serif'; g.fillText(String(k + 1), 160, state === 'open' ? 122 : 106); if (state !== 'open') { g.font = '700 38px IBM Plex Sans, sans-serif'; g.fillText(state === 'caught' ? '\u2713 Caught' : '\u2717 Missed', 160, 174); } m.userData.t.needsUpdate = true; }
+  const tagMeshes = Array.from({ length: HMAX }, () => { const c = document.createElement('canvas'); c.width = 480; c.height = 300; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(3.5, 2.19, 0.1), [0, 1, 2, 3, 4, 5].map((f) => new THREE.MeshStandardMaterial(f === 4 ? { map: t, roughness: 0.5 } : { color: 0x2a3946, roughness: 0.6 }))); m.castShadow = true; m.frustumCulled = false; m.userData = { c, t, key: '' }; scene.add(m); return m; });
+  function drawTag(m, k, state) { const key = k + state; if (m.userData.key === key) return; m.userData.key = key; const c = m.userData.c, g = c.getContext('2d'), bg = state === 'caught' ? '#4ade80' : state === 'missed' ? '#ff7a6b' : '#f4c95d', ink = state === 'missed' ? '#2a0805' : state === 'caught' ? '#052b14' : '#10222c'; g.fillStyle = bg; g.fillRect(0, 0, 480, 300); g.fillStyle = '#10222c'; g.fillRect(0, 0, 480, 78); g.fillStyle = '#fff'; g.font = '800 52px IBM Plex Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ORDER', 240, 41); g.fillStyle = ink; g.font = '800 160px IBM Plex Sans, sans-serif'; g.fillText(String(k + 1), 240, state === 'open' ? 184 : 156); if (state !== 'open') { g.font = '800 58px IBM Plex Sans, sans-serif'; g.fillText(state === 'caught' ? '\u2713 Caught' : '\u2717 Missed', 240, 258); } m.userData.t.needsUpdate = true; }
   const PMAX = 60, partGeo = new THREE.BoxGeometry(1.1, 0.3, 0.8), parts = new THREE.InstancedMesh(partGeo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 }), PMAX); parts.frustumCulled = false; parts.castShadow = true; scene.add(parts);
   const lipGeo = new THREE.BoxGeometry(1.1, 0.4, 0.14), lips = new THREE.InstancedMesh(lipGeo, parts.material, PMAX); lips.frustumCulled = false; lips.castShadow = true; scene.add(lips);
   const crates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), new THREE.MeshStandardMaterial({ color: 0xb8905a, roughness: 0.9 }), 60); crates.castShadow = true; scene.add(crates);
@@ -207,7 +208,7 @@ export function createView(canvas, stage) {
     for (let k = k0; k <= k1 && k < N && n < HMAX; k++, n++) {
       const due = T0 + k * tk, x = XG + (t - due) * v, h = sim ? sim.hooks[k] : null;
       setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 1.05, BELT_Z); P.set(x, RAIL_Y - 2.0, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
-      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.75, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); };
+      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.5, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); };
       
       if (h && !h.caught && t >= due) setM(flags, n, x - 0.65, RAIL_Y + 0.05, BELT_Z + 0.5); else setM(flags, n, 0, -50, 0, 0.0001, 0.0001, 0.0001);
     }
