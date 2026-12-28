@@ -10,7 +10,7 @@ ck("starts on level 1",(await say())==="Set the pace");
 await p.click("text=2 minutes");ck("2 min gives 'Too fast'",(await say())==="Too fast");
 await p.click("text=4 minutes");ck("4 min gives 'Too slow'",(await say())==="Too slow");
 await p.click("text=3 minutes");ck("3 min right",(await say())==="Right: 3 minutes");
-await p.click("text=Next level: catch every hook");ck("level 2 loaded",(await say())==="Catch every hook");
+await p.click("text=Next level: send every door out");ck("level 2 loaded",(await say())==="Send every door out");
 ck("run button present",await p.locator("text=Run the shift").count()===1);
 // lose first
 await p.click("#hk-say-a >> text=Run the shift");await p.evaluate(()=>{if(TTGame.G.speed<2)document.querySelector("#hk-say-a button").click()});

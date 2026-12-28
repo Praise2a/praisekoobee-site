@@ -6,12 +6,12 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk12";
-import { buildDock } from "./hk-dock.js?v=hk12";
-import * as SHP from "./hk-ship.js?v=hk12";
-import { X, SP, XF, RAIL_Y, BELT_Z, XM, XL, CAGE, DOCK, RACK_N, SLOTSP } from "./hk-const.js?v=hk12";
+import { buildSite } from "./hk-site.js?v=hk13";
+import { buildDock } from "./hk-dock.js?v=hk13";
+import * as SHP from "./hk-ship.js?v=hk13";
+import { X, SP, XF, RAIL_Y, BELT_Z, XM, XL, CAGE, DOCK, RACK_N, SLOTSP } from "./hk-const.js?v=hk13";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
-export { X, XF } from "./hk-const.js?v=hk12";
+export { X, XF } from "./hk-const.js?v=hk13";
 
 const STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15;
 

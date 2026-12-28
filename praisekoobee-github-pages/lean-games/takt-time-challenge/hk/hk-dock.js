@@ -1,7 +1,7 @@
 /* Takt Time Challenge: the shipping dock, drawn from the plan in hk-ship.js. Door racks, the forklift, trailers, dock door and the
    set-aside rack. Everything is a function of the shift clock: nothing here decides anything. */
-import * as SH from "./hk-ship.js?v=hk12";
-import { BELT_Z, SLOTSP, RACK_N, RACK_L, RACK_W, RACK_H, DECK, XL, XR, XM, CAGE, DOCK, PARK, XF, zcOf } from "./hk-const.js?v=hk12";
+import * as SH from "./hk-ship.js?v=hk13";
+import { BELT_Z, SLOTSP, RACK_N, RACK_L, RACK_W, RACK_H, DECK, XL, XR, XM, CAGE, DOCK, PARK, XF, zcOf } from "./hk-const.js?v=hk13";
 
 export function buildDock(THREE, scene, mergeGeometries, makePerson, reduced) {
   const col = (c) => new THREE.Color(c);
