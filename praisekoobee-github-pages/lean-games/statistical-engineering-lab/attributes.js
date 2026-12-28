@@ -49,7 +49,7 @@ export function attributeReport({panel:p,selected,mean,sizes,counts,k}){
  '<details><summary>Inspect all point values and control limits</summary><div class="scroll"><table><thead><tr><th>Row</th><th>Count</th><th>Size</th><th>Value</th><th>LCL</th><th>CL</th><th>UCL</th><th>Tests</th></tr></thead><tbody>'+p.values.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+counts[i]+'</td><td>'+sizes[i]+'</td><td>'+fmt(v)+'</td><td>'+fmt(p.lo[i])+'</td><td>'+fmt(p.center[i])+'</td><td>'+fmt(p.hi[i])+'</td><td>'+(p.hits[i+1]?.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table></div></details>'
 }
  // Minitab labels unequal-size limits using the last subgroup.
-export function attributePanel({panel,sizes,k,bin=k===30},color,compact=false){
+export function attributePanel({panel,sizes,k,bin=k===30,axis:editAxis},color,compact=false){
   let svg=''
   function text(x,y,t,size=12,anchor='middle'){svg+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+(compact?size:size+2)+'">'+esc(String(t))+'</text>'}
   const center=['P̄','NP̄','C̄','Ū'][k-30]||'CL'
@@ -58,10 +58,15 @@ export function attributePanel({panel,sizes,k,bin=k===30},color,compact=false){
   const peak=Math.max(...panel.values,...panel.hi)
   const span=peak-Math.min(...panel.lo,...panel.values)
   const unit=10**Math.floor(Math.log10(span/5))
-  const step=[1,2,2.5,5,10].map(v=>v*unit).find(v=>v>=span/5)||10*unit
-  const decimals=Math.max(0,Math.ceil(-Math.log10(step))+(String(step/unit).startsWith('2.5')?1:0))
-  const base=Math.max(panel.split?-Infinity:0,Math.floor(Math.min(...panel.lo,...panel.values)/step)*step)
-  const ticks=Math.ceil((peak-base)/step)
+  let step=[1,2,2.5,5,10].map(v=>v*unit).find(v=>v>=span/5)||10*unit
+  let decimals=Math.max(0,Math.ceil(-Math.log10(step))+(String(step/unit).startsWith('2.5')?1:0))
+  let base=Math.max(panel.split?-Infinity:0,Math.floor(Math.min(...panel.lo,...panel.values)/step)*step)
+  let ticks=Math.ceil((peak-base)/step)
+  const limits=editAxis?.(base,base+ticks*step,Math.min(...panel.values,...panel.lo),peak)
+  if(limits){
+   base=limits[0];ticks=5;step=(limits[1]-base)/ticks
+   decimals=Math.min(10,Math.max(1,Math.ceil(-Math.log10(step))+2))
+  }
   const X=i=>left+(i+.5)*(right-left)/n
   const Y=v=>bottom-7-(bottom-top-17)*(v-base)/(ticks*step)
   const format=v=>v>=100||decimals>6?Number(v.toPrecision(6)):v.toFixed(Math.min(12,Math.max(4,decimals+1)))

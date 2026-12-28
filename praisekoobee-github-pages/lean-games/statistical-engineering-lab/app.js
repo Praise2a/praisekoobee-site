@@ -3,7 +3,7 @@ import {reportFile,decorate} from './workbookReport.js?v=learn46'
 import {academy} from './exams.js?v=desk42'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=doe44'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=learn46'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=scale48'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -13,7 +13,7 @@ import {advanced,advancedPlot,advancedReport} from './advanced.js?v=laney21'
 let coating
 const positiveStudy=i=>i>=35&&i<=37
 import {capability,capabilityReport,capabilityPlot} from './capability.js?v=laney21'
-import {attributes,attributeReport,attributePlot} from './attributes.js?v=graph29'
+import {attributes,attributeReport,attributePlot} from './attributes.js?v=scale48'
 import {rules} from './signals.js?v=laney21'
 let inspections
 let operations
@@ -71,6 +71,7 @@ function sheet(){
 }
 function invalidate(reason='Data or settings changed. Run analysis to update the report.'){
  levels()
+ $('pointInfo').hidden=true
  $('waiting').textContent=''
  $('exportBox').hidden=true;model=null;if(step===7)showStep(step);$('msg').textContent=reason;$('result').textContent='';$('plot').textContent='';$('counts').textContent='';$('heading').textContent='';$('actions').hidden=$('settings').hidden=true
 }
@@ -287,6 +288,7 @@ function method(unlocked=false){
  $('response').parentElement.hidden=noSheet(k)
  if(countStudy(k)&&(previous!==k||challenge()))resetCounts()
  $('download').textContent=countStudy(k)?'Export counts':'Export CSV'
+ $('axisMin').value=$('axisMax').value=''
  $('fitOptions').hidden=k!==7
  $('refOptions').hidden=![0,3,4,5,7].includes(k)
  $('bands').selectedIndex=0;$('referenceY').value=''
@@ -330,6 +332,24 @@ function method(unlocked=false){
  else{invalidate('');$('waiting').textContent='Review the worksheet, choose your settings and run the analysis.'}
 }
 function draw(){
+ $('pointInfo').hidden=true
+ $('vertical').hidden=true
+ $('axisMessage').textContent=''
+ if(model){
+  const axis=(low,high,min,max)=>{
+   $('vertical').hidden=false
+   const a=$('axisMin').valueAsNumber,b=$('axisMax').valueAsNumber
+   $('axisMin').placeholder=fmt(low);$('axisMax').placeholder=fmt(high)
+   const l=Number.isFinite(a)?a:low,h=Number.isFinite(b)?b:high
+   if(l>=h||l>min+1e-12||h<max-1e-12||!Number.isFinite(h-l)){
+    $('axisMessage').textContent='Automatic scale retained. Include all readings and limits from '+fmt(min)+' through '+fmt(max)+'.'
+    return null
+   }
+   return Number.isFinite(a)||Number.isFinite(b)?[l,h]:null
+  }
+  model.axis=axis
+  if(model.chart)model.chart.axisEditor=axis
+ }
  renderPlot()
  decorate()
 }
@@ -395,6 +415,14 @@ for(const id of ['teach','stats'])$(id).onclick=()=>{
  for(const b of ['teach','stats'])$(b).setAttribute('aria-pressed',b===id)
 }
 $('special').onchange=()=>{if(guided())run();else invalidate()}
+$('axisMin').oninput=$('axisMax').oninput=draw
+$('axisAuto').onclick=()=>{$('axisMin').value=$('axisMax').value='';draw()}
+$('plot').addEventListener('click',e=>{
+ const tip=e.target.querySelector('title')
+ if(!tip||e.target.tagName.toLowerCase()==='svg')return
+ $('pointInfo').textContent=tip.textContent
+ $('pointInfo').hidden=false
+})
 $('bands').onchange=$('referenceY').oninput=$('alternate').onchange=draw
 $('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden}
 $('plot').ondblclick=$('edit').onclick

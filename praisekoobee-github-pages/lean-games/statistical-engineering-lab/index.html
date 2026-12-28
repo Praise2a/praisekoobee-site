@@ -109,8 +109,8 @@
 </aside>
 <article><section id="session"><div class="bar"><span class="tag">Session output</span><div class="switch"><button id="teach" aria-pressed="true">Training</button><button id="stats" aria-pressed="false">Statistical</button></div></div>
 <h2 id="heading"></h2><p id="counts"></p><p id="waiting"></p><div id="result"></div><label id="intervalSwitch" hidden><input id="alternate" type="checkbox"> <span id="switchLabel">Show supplementary confidence interval plot</span></label><div id="plot"></div>
-<div id="actions"><button id="reportFile">Download report</button><button id="saveTable" hidden>Save results CSV</button><button id="svg">Save graph ↓</button> <button id="saveInterval" hidden>Save interval plot ↓</button> <button id="edit">Edit graph</button></div>
-<div id="settings" hidden><label>Chart title<input id="custom"></label><label hidden id="fitOptions">Fitted line intervals<select id="bands"><option>None</option><option>Confidence</option><option>Prediction</option><option>Confidence and prediction</option></select></label><label hidden id="refOptions">Y reference<input type="number" step="any" id="referenceY"></label><label>Subtitle<input id="chartSub" maxlength="85"></label><label>Figure note<input id="chartFoot" maxlength="100"></label><label>Mark color <input id="color" type="color" value="#0054a6"></label></div></section>
+<p id="pointInfo" role="status" hidden></p><div id="actions"><button id="reportFile">Download report</button><button id="saveTable" hidden>Save results CSV</button><button id="svg">Save graph ↓</button> <button id="saveInterval" hidden>Save interval plot ↓</button> <button id="edit">Edit graph</button></div>
+<div id="settings" hidden><label>Chart title<input id="custom"></label><fieldset id="vertical" hidden><legend>Vertical scale</legend><label>Minimum<input id="axisMin" step="any" type="number"></label><label>Maximum<input id="axisMax" step="any" type="number"></label><button type="button" id="axisAuto">Automatic</button><small role="status" id="axisMessage"></small></fieldset><label hidden id="fitOptions">Fitted line intervals<select id="bands"><option>None</option><option>Confidence</option><option>Prediction</option><option>Confidence and prediction</option></select></label><label hidden id="refOptions">Y reference<input type="number" step="any" id="referenceY"></label><label>Subtitle<input id="chartSub" maxlength="85"></label><label>Figure note<input id="chartFoot" maxlength="100"></label><label>Mark color <input id="color" type="color" value="#0054a6"></label></div></section>
 <section id="lesson"></section></article></div>
 </div>
 <!-- pk-footer:start -->
@@ -132,4 +132,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog id="catalogDialog"><div class="bar"><h2>Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods, exercises and projects" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=fit46"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=scale48"></script></html>
