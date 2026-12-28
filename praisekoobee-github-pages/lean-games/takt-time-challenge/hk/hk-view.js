@@ -130,22 +130,24 @@ export function createView(canvas, stage) {
   const HMAX = 16, hookMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.35, metalness: 0.8 });
   const carriers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.45, 0.7), hookMat, HMAX), rods = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.9, 0.1), hookMat, HMAX),
     hooksJ = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.07, 8, 18, Math.PI * 1.4), hookMat, HMAX),
-    tags = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 1.2, 0.1), new THREE.MeshStandardMaterial({ roughness: 0.5, map: tagTex() }), HMAX),
+    
     flags = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 1.6, 0.12), new THREE.MeshStandardMaterial({ color: 0xff4d3d, emissive: 0x661008, roughness: 0.5 }), HMAX);
-  [carriers, rods, hooksJ, tags, flags].forEach((m) => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
+  [carriers, rods, hooksJ, flags].forEach((m) => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
+  const tagMeshes = Array.from({ length: HMAX }, () => { const c = document.createElement('canvas'); c.width = 320; c.height = 200; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.625, 0.1), [0, 1, 2, 3, 4, 5].map((f) => new THREE.MeshStandardMaterial(f === 4 ? { map: t, roughness: 0.5 } : { color: 0x2a3946, roughness: 0.6 }))); m.castShadow = true; m.frustumCulled = false; m.userData = { c, t, key: '' }; scene.add(m); return m; });
+  function drawTag(m, k, state) { const key = k + state; if (m.userData.key === key) return; m.userData.key = key; const c = m.userData.c, g = c.getContext('2d'), bg = state === 'caught' ? '#4ade80' : state === 'missed' ? '#ff7a6b' : '#f4c95d', ink = state === 'missed' ? '#2a0805' : state === 'caught' ? '#052b14' : '#10222c'; g.fillStyle = bg; g.fillRect(0, 0, 320, 200); g.fillStyle = '#10222c'; g.fillRect(0, 0, 320, 52); g.fillStyle = '#fff'; g.font = '700 34px IBM Plex Sans, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('ORDER', 160, 27); g.fillStyle = ink; g.font = '800 104px IBM Plex Sans, sans-serif'; g.fillText(String(k + 1), 160, state === 'open' ? 122 : 106); if (state !== 'open') { g.font = '700 38px IBM Plex Sans, sans-serif'; g.fillText(state === 'caught' ? '\u2713 Caught' : '\u2717 Missed', 160, 174); } m.userData.t.needsUpdate = true; }
   const PMAX = 60, partGeo = new THREE.BoxGeometry(1.1, 0.3, 0.8), parts = new THREE.InstancedMesh(partGeo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 }), PMAX); parts.frustumCulled = false; parts.castShadow = true; scene.add(parts);
   const lipGeo = new THREE.BoxGeometry(1.1, 0.4, 0.14), lips = new THREE.InstancedMesh(lipGeo, parts.material, PMAX); lips.frustumCulled = false; lips.castShadow = true; scene.add(lips);
   const crates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), new THREE.MeshStandardMaterial({ color: 0xb8905a, roughness: 0.9 }), 60); crates.castShadow = true; scene.add(crates);
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshBasicMaterial({ color: 0x555f68 })); lamp.position.set(XG, 4.2, BELT_Z + 1.1); scene.add(lamp);
 
   /* ---- camera ---- */
-  const cam = new THREE.PerspectiveCamera(27, 1.7, 0.5, 600);
-  const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 12; controls.maxDistance = 90; controls.enablePan = true; controls.screenSpacePanning = true;
+  const cam = new THREE.PerspectiveCamera(15, 1.7, 0.5, 600);
+  const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 14; controls.maxDistance = 150; controls.enablePan = true; controls.screenSpacePanning = true;
   controls.minAzimuthAngle = -0.9; controls.maxAzimuthAngle = 0.9;
   const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
   let tween = null; const ease = (t) => t * t * (3 - 2 * t);
   function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
-  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(24, Math.min(70, 21 / (0.244 * aspect))); HOME.p.set(4.6, 7.6 + d * 0.12, d); HOME.t.set(4.6, 2.4, -1); }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 21 / (0.1317 * aspect))); HOME.p.set(4.6, 4.2 + d * 0.2, d); HOME.t.set(4.6, 4.2, -1); }
   fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
 
   /* ---- state the page gives us ---- */
@@ -180,11 +182,11 @@ export function createView(canvas, stage) {
     for (let k = k0; k <= k1 && k < N && n < HMAX; k++, n++) {
       const due = T0 + k * tk, x = XG + (t - due) * v, h = sim ? sim.hooks[k] : null;
       setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 1.05, BELT_Z); P.set(x, RAIL_Y - 2.0, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
-      setM(tags, n, x, RAIL_Y - 0.55, BELT_Z + 0.5); S.hv.push({ k, x, state: h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open' });
-      let c = 0xe9b44c; if (h && t >= due) c = h.caught ? 0x34c77b : 0xff4d3d; tags.setColorAt(n, tmpC.setHex(c));
+      { const st = h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open', tm = tagMeshes[n]; tm.visible = true; tm.position.set(x, RAIL_Y - 0.75, BELT_Z + 0.5); drawTag(tm, k, st); S.hv.push({ k, x, state: st }); };
+      
       if (h && !h.caught && t >= due) setM(flags, n, x - 0.65, RAIL_Y + 0.05, BELT_Z + 0.5); else setM(flags, n, 0, -50, 0, 0.0001, 0.0001, 0.0001);
     }
-    [carriers, rods, hooksJ, tags, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); if (tags.instanceColor) tags.instanceColor.needsUpdate = true;
+    [carriers, rods, hooksJ, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); for (let q = n; q < HMAX; q++) tagMeshes[q].visible = false;
     // parts
     let np = 0, crateN = 0; const busy = X.map(() => false);
     if (sim) {
