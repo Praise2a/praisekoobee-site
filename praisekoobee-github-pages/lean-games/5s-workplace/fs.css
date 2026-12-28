@@ -140,3 +140,4 @@
 @media(max-width:900px){.fs-task-jump{display:block;width:100%;margin:6px 0}.fs-camera-tools span{flex:1 0 100%}.fs-center{min-width:0}.fs-dash{max-height:280px;overflow:auto}.fs-row em{white-space:normal;text-align:right}}
 @media(pointer:coarse){.fs-camera-tools button,.fs-views button,.fs-btn,.fs-row,.fs-act,.fs-opt,.fs-tabs button,.fs-cmpv button,.fs-tbtn button{min-height:44px}.fs-camera-tools button{min-width:44px}}
 .fs-modal h1,.fs-modal h2,.fs-modal h3,.fs-modal h4{color:#f0f4f7;font-family:"IBM Plex Sans",system-ui,sans-serif}.fs-stage:disabled,.fs-stage[aria-disabled=true]{opacity:.85}
+:root[data-theme] .fs-modal :is(h1,h2,h3,h4){color:#f0f4f7!important}

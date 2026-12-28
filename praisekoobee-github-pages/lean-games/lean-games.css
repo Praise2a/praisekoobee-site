@@ -175,3 +175,4 @@
 /* Readability floor for scene labels and small panel text (2026-12-28) */
 .lf-lbl{font-size:12.5px;padding:4px 9px}
 .lf-kick,.lf-ph,.lf-ts,.lf-state,.lf-up,.lf-legend,.jg-fine{font-size:max(12px,.78rem)}
+:root[data-theme] :is(dialog,.of-modal,.fs-modal,.lf-dlg,[class*="-dlg"]) :is(h1,h2,h3,h4){color:#f0f4f7!important}
