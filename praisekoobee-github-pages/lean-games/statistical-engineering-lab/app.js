@@ -1,7 +1,7 @@
 import {academy} from './exams.js?v=belt37'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=path30'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=quality38'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=life39'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -39,7 +39,7 @@ const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line
 for(const a of lessonsPlus){
  a.lesson.topic=a.topic;a.lesson.family=a.family;a.lesson.field=a.field;lessons.push(a.lesson)
  const sample=a.cols.map((c,i)=>['Y','X','X₂','X₃'][i]+' = '+(a.file?.[1]||operationNames)[c]).join(' · ')
- studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
+ studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Reliability'?'A biased lifetime estimate can cause early replacements, missed failures or insufficient warranty reserves.':a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
 }
 let refreshPath
 const score=()=>{$('score').textContent=done.size+' / '+lessons.length;refreshPath?.()}
@@ -136,7 +136,7 @@ function showStep(i){
  const hint=!guided()&&![1,5,9].includes(i)
  const live=i===7?(model?'<p class="note">'+esc(interpret())+'</p>':'<p>Run the current worksheet to see its interpretation.</p>'):''
  $('brief').innerHTML=live+'<h2>'+title+'</h2>'+(hint?'<details><summary>Show optional hint</summary>'+detail+'</details>':detail)+
- '<small>'+(extra(k)&&sample()?'Synthetic ERW mill · Wall thickness in mm and dispatch in metric tons.':positiveStudy(k)?'Positive measurements · Example coating thickness in µm.':k>=30&&k<=33?'Inspection data · One row per sample in time order.':planning(k)?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
+ '<small>'+(extra(k)&&sample()?'Synthetic ERW mill · '+esc(extra(k).file?.[1].join(' · ')||'Operations worksheet'):positiveStudy(k)?'Positive measurements · Example coating thickness in µm.':k>=30&&k<=33?'Inspection data · One row per sample in time order.':planning(k)?'Prospective study · Uses planning assumptions only.':countStudy(k)?'Synthetic inspection case · Calculations use the entered counts only.':sample()?'Synthetic ERW pipe mill case · Measurements in mm':'Example case only · The worksheet has changed. Check the units, sampling plan and study question before applying this guidance.')+'</small>'
  Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 }
 steps.forEach((name,i)=>{
@@ -241,7 +241,7 @@ function method(unlocked=false){
  if(challenge()&&unlocked!==true){startCase();return}
  k=Number($('method').value)
  if(sample()&&columns[0]!==exampleFor(k)[0][0]){
-  load(exampleFor(k),extra(k)?.file?'Pipe mill · Measurement study':extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':positiveStudy(k)?'Pipe mill · Coating thickness':k>=27?'Pipe mill · Control charts':'Pipe mill · Wall thickness',true)
+  load(exampleFor(k),extra(k)?.file?extra(k).file[0]:extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':positiveStudy(k)?'Pipe mill · Coating thickness':k>=27?'Pipe mill · Control charts':'Pipe mill · Wall thickness',true)
   for(const cell of document.querySelectorAll('#sheet input'))cell.readOnly=challenge()
  }
  $('gageExtra').parentElement.hidden=![39,41,43,44].includes(k)
@@ -399,7 +399,7 @@ $('saveTable').onclick=()=>download('results.csv',Papa.unparse(model.tables.flat
 $('svg').onclick=()=>download('chart.svg',$('plot').firstElementChild.outerHTML,'image/svg+xml')
 $('saveInterval').onclick=()=>download('confidence-interval.svg',$('plot').lastElementChild.outerHTML,'image/svg+xml')
 $('download').onclick=()=>countStudy(k)?download('inspection-counts.csv',Papa.unparse([['Sample','Events','Trials'],...inputs().slice(0,k===13?1:2).map((v,i)=>[i+1,...v])]),'text/csv'):download('worksheet.csv',Papa.unparse([columns,...rows],{escapeFormulae:/^\s*(?:[=+@]|-(?![\d.]))/}),'text/csv')
-$('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?')){if(k>=27){load(exampleFor(k),extra(k)?.file?'Pipe mill · Measurement study':extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':'Pipe mill · Control charts',true);method()}else load(example,'Pipe mill · Wall thickness')}}
+$('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?')){if(k>=27){load(exampleFor(k),extra(k)?.file?extra(k).file[0]:extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':'Pipe mill · Control charts',true);method()}else load(example,'Pipe mill · Wall thickness')}}
 $('importBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return

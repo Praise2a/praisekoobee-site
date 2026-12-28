@@ -39,7 +39,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 1. Advanced ANOVA — five scoped models implemented. Balanced mixed model checked against Alfalfa.MWX. Full desktop options and comparison of every table remain open.
 2. Regression — two-predictor stepwise, exponential saturation, three-category ordinal and nominal exercises implemented. Example coefficients checked against SciPy and statsmodels. Desktop comparison remains open.
 3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson remains open.
-4. Reliability
+4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Full distribution choices and multi-panel comparisons remain open.
 5. Multivariate
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
 7. DOE

@@ -1,3 +1,4 @@
+import {lifeFiles,life} from './lifeLab.js?v=life39'
 import {plans,quality,bones} from './qualityLab.js?v=quality38'
 import {joint,jointChart} from './multivariateSPC.js?v=joint36'
 import {regress,regression} from './regressionLab.js?v=reg35'
@@ -9,14 +10,14 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=quality38'
+import {modules} from './modules.js?v=life39'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:plans[key]?plans[key]:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({variablesPlan:['Lot size',2500],crossover:['Equivalence margin',.05],mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:lifeFiles[key]?lifeFiles[key]:plans[key]?plans[key]:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({accelerate:['Use temperature (°C)',40],demoLife:['Confidence (%)',95],claims:['Forecast months',12],growth:['Observation end (h)',1000],variablesPlan:['Lot size',2500],crossover:['Equivalence margin',.05],mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -28,7 +29,10 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(plans[key]){
+ if(lifeFiles[key]){
+  const names=lifeFiles[key][1]
+  cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel'][i]).textContent=names[c].replaceAll('_',' '))
+ }else if(plans[key]){
   $('confidence').hidden=key!=='precisionN'
   $('standardCol').parentElement.hidden=cols.length<4
   const names={precisionN:['Planning standard deviation','Margin of error'],fishbone:['Potential cause','Category','Verification action'],variablesPlan:['AQL (ppm)','RQL (ppm)','Lower specification limit','Historical standard deviation'],crossover:['Period 1','Period 2','Sequence']}[key]
@@ -118,7 +122,10 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95)
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(plans[k]){
+ if(lifeFiles[k]){
+  const result=life(k,y,x,z,param,table,stats)
+  chart=result.chart;note=result.note
+ }else if(plans[k]){
   const result=quality(k,y,x,z,ids.length>3?col(3,false):[],param,table,level)
   chart=result.chart;note=result.note
  }else if(joint.includes(k)){
