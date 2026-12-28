@@ -1,10 +1,10 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk4";
+import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk7";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
 const TASK_COL = ["#e0a43a", "#4aa3df", "#9b7bd6", "#e0654f", "#e58a2e", "#7a8a99", "#45b07c", "#d16fa6", "#3fb8b0"];
-const KEY = "hk-progress-v1", RATE = 2.5;        // 2.5 minutes of shift time per second at normal speed
+const TAIL = 6, KEY = "hk-progress-v1", RATE = 2.5;        // 2.5 minutes of shift time per second at normal speed
 
 const canvas = $("#hk-canvas"), stage = $("#hk-stage"), view = createView(canvas, stage);
 if (!view) $("#hk-nogl").hidden = false;
@@ -52,7 +52,7 @@ function placeOps() {
 const chips = {};
 function chip(id, cls) { const e = document.createElement("div"); e.className = "hk-chip " + (cls || ""); e.id = "hk-c-" + id; $("#hk-labels").appendChild(e); chips[id] = e; return e; }
 ["s0", "s1", "s2", "s3"].forEach((k) => chip(k, "st"));
-for (let i = 0; i < 10; i++) chip("h" + i, "hk"); chip("takt", "tk"); chip("gate", "gt"); chip("orders", "or"); chip("ship", "sh");
+for (let i = 0; i < 10; i++) chip("h" + i, "hk"); chip("takt", "tk"); chip("gate", "gt"); chip("orders", "or"); chip("ship", "sh"); chip("truck", "tr");
 function placeChips() {
   if (!view) return; const lv = HK.level(G.level), an = G.counts ? HK.analyse(lv, G.counts) : null, show = G.level > 1;
   X.forEach((x, i) => { const e = chips["s" + i]; e.style.display = show ? "" : "none"; if (!show) return; const p = view.project(x + 2.6, view.stackTop(i) + 0.5, 1.5), t = an.times[i], over = t > an.takt + 1e-9; e.textContent = f1(t) + " min" + (over ? " ▲" : ""); e.classList.toggle("bad", over); pos(e, p); });
@@ -60,6 +60,7 @@ function placeChips() {
   const narrow = stage.clientWidth < 700; ["takt", "ship"].forEach((k) => { chips[k].style.display = narrow ? "none" : ""; }); if (narrow) chips.takt.style.display = "none";
   for (let i = 0; i < 10; i++) chips["h" + i].style.display = "none"; if (false) { const hv = view.hooksShown(); for (let i = 0; i < 10; i++) { const e = chips["h" + i], q = hv[i]; if (!q || q.x < -17.5 || q.x > 22 || (narrow && q.k % 3 !== 0)) { e.style.display = "none"; continue; } e.style.display = ""; e.className = "hk-chip hk " + q.state; e.textContent = q.state === "caught" ? "\u2713 Caught" : q.state === "missed" ? "\u2717 Missed" : "Order " + (q.k + 1); pos(e, view.project(q.x, 7.5, -0.1), 0, 0); } }
   chips.gate.textContent = "Ship gate"; pos(chips.gate, view.project(XG, 0.1, 2.0)); chips.orders.style.display = "none";
+  { const ti = view.truckInfo(), e = chips.truck; if (!ti || narrow) e.style.display = "none"; else { e.style.display = ""; e.textContent = ti.text; pos(e, view.project(ti.x, 4.7, -9.0), 0, 0); } }
   chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped orders"; pos(chips.ship, view.project(XE + 5.4, 0.1, 3.6));
 }
 function pos(e, p, dx, dy) { e.style.left = (p.x + (dx || 0)) + "px"; e.style.top = (p.y + (dy || 0)) + "px"; e.style.visibility = p.behind ? "hidden" : "visible"; }
@@ -128,7 +129,7 @@ function replay() { G.sim = null; G.state = "plan"; G.clock = 0; view && view.se
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (G.state === "running" && G.sim) { G.clock = Math.min(G.sim.end, G.clock + dt * RATE * G.speed); view && view.setRun(G.sim, G.clock); hud(); if (G.clock >= G.sim.end) finish(); }
+  if (G.state === "running" && G.sim) { G.clock = Math.min(G.sim.end + TAIL, G.clock + dt * RATE * G.speed); view && view.setRun(G.sim, G.clock); hud(); if (G.clock >= G.sim.end + TAIL) { G.tail = (G.tail || 0) + dt; if (!view || view.shippingIdle() || G.tail > 150) { G.tail = 0; finish(); } } }
   if (view) { view.tick(now); placeChips(); loop.n = (loop.n || 0) + 1; if (loop.n % 30 === 0) placeOps(); }
   requestAnimationFrame(loop);
 }
@@ -141,4 +142,4 @@ $("#hk-start-over").addEventListener("click", () => { G.done = {}; save(); setLe
 $("#hk-home").addEventListener("click", () => view && view.home());
 window.addEventListener("resize", () => { placeOps(); });
 renderLevels(); setLevel(1); requestAnimationFrame(loop);
-window.TTGame = { G, HK, view, setLevel, run, pick, pass: (i, d) => { const c = HK.pass(G.counts, i, d); if (c) { G.counts = c; afterChange(true); } return !!c; }, finishNow: () => { if (G.sim) { G.clock = G.sim.end; view && view.setRun(G.sim, G.clock); finish(); } } };
+window.TTGame = { G, HK, view, setLevel, run, pick, pass: (i, d) => { const c = HK.pass(G.counts, i, d); if (c) { G.counts = c; afterChange(true); } return !!c; }, finishNow: () => { if (G.sim) { G.clock = G.sim.end + TAIL; view && view.setRun(G.sim, G.clock); finish(); } } };
