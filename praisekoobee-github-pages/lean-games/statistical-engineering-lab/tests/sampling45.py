@@ -9,7 +9,7 @@ with sync_playwright() as pw:
  print(p.locator('#method option').count(),flush=True)
  from scipy.stats import nct,norm
  import numpy as np
- a=p.evaluate("""async()=>{const w=await import('./workshop.js?v=life52');const a=w.lessonsPlus.find(l=>l.key==='variablesPlan');const rows=Papa.parse(await(await fetch(a.file[0])).text(),{skipEmptyLines:true}).data.slice(1);return w.workshop(a,rows,a.file[1],a.cols,2500).tables}""")
+ a=p.evaluate("""async()=>{const w=await import('./workshop.js?v=checks56');const a=w.lessonsPlus.find(l=>l.key==='variablesPlan');const rows=Papa.parse(await(await fetch(a.file[0])).text(),{skipEmptyLines:true}).data.slice(1);return w.workshop(a,rows,a.file[1],a.cols,2500).tables}""")
  assert a[0][2][0][4:6]==[104,'3.55750']
  for known,unknown in zip(a[0][2],a[2][2]):
   A,B=norm.isf(np.array(known[:2])/1e6)

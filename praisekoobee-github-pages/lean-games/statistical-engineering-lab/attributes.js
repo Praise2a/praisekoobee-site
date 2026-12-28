@@ -69,7 +69,8 @@ export function attributePanel({panel,sizes,k,bin=k===30,axis:editAxis},color,co
   }
   const X=i=>left+(i+.5)*(right-left)/n
   const Y=v=>bottom-7-(bottom-top-17)*(v-base)/(ticks*step)
-  const format=v=>v>=100||decimals>6?Number(v.toPrecision(6)):v.toFixed(Math.min(12,Math.max(4,decimals+1)))
+  const digits=panel.axis&&!panel.split?2:panel.axis?Math.min(10,Math.max(4,decimals+1)):k===31||k===32?2:peak<.1?5:4
+  const format=v=>v!==0&&(Math.abs(v)<10**-digits/2||Math.abs(v)>=10000)?v.toExponential(3):v.toFixed(digits)
   if(compact)text((left+right)/2,54,bin?'P Chart':'U Chart',15)
   svg+='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="white" stroke="#777"/>'
   svg+='<text transform="translate(17 '+(top+bottom)/2+') rotate(-90)">'+axis+'</text>'
@@ -83,7 +84,7 @@ export function attributePanel({panel,sizes,k,bin=k===30,axis:editAxis},color,co
    svg+='<path d="M'+X(i)+' '+bottom+'v4" stroke="#777"/>'
    text(X(i),bottom+17,i+1)
   }
-  text((left+right)/2,bottom+36,'Sample')
+  text((left+right)/2,bottom+36,panel.axis?'Observation':'Sample')
   if(new Set(sizes).size>1)svg+='<text x="28" y="'+(bottom+55)+'"  text-anchor="start" font-style="italic">Tests performed with unequal sample sizes.</text>'
   if(panel.split){
    const x=left+panel.split*(right-left)/n
@@ -112,6 +113,7 @@ export function attributePanel({panel,sizes,k,bin=k===30,axis:editAxis},color,co
   return svg
 }
 export function attributePlot(a,title,color){
- const sigma=a.sigmaZ?' · Sigma Z = '+a.sigmaZ.toFixed(4):''
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 430" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" text-anchor="middle" fill="#24384b"><rect width="830" height="430" fill="white"/><text x="415" y="29" font-size="19">'+esc(title.slice(0,sigma?48:65))+sigma+'</text>'+attributePanel(a,color)+'</svg>'
+ const sub=a.sigmaZ?'Sigma Z = '+a.sigmaZ.toFixed(5):a.subtitle
+ const sigma=sub?'<text x="415" y="45" font-size="14">'+esc(sub)+'</text>':''
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 430" role="img" aria-label="'+esc(title)+'" font-family="Arial" font-size="13" text-anchor="middle" fill="#24384b"><rect width="830" height="430" fill="white"/><text x="415" y="24" font-size="19">'+esc(title.slice(0,65))+'</text>'+sigma+attributePanel(a,color)+'</svg>'
 }

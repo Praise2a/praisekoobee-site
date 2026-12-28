@@ -14,6 +14,7 @@ export function gaugeStudy(key,rows,ids,limit,table,stats){
  })
  const y=col(0,true)
  if(key==='analytic'){
+  ensure(Number.isFinite(limit),'Enter a finite lower specification limit.')
   const x=col(1,true),part=col(2)
   ensure(new Set(part).size===rows.length&&new Set(x).size===rows.length,'Provide a unique ID and reference for each part.')
   ensure(y.every(v=>Number.isInteger(v)&&v>=0&&v<=20),'Enter acceptance counts from 0 through 20.')
@@ -27,11 +28,12 @@ export function gaugeStudy(key,rows,ids,limit,table,stats){
   const fit=ref.map(v=>a+b*v),bias=limit+a/b,span=2*jStat.normal.inv(.995,0,1)/b,adjusted=span/1.08
   const t=31.3*Math.abs(bias)/adjusted,p=2*jStat.studentt.cdf(-t,19)
   stats({Bias:bias,'Pre-adjusted repeatability':span,Repeatability:adjusted,'50% threshold':-a/b},'Attribute Gage Study · Analytic Method')
-  stats({Constant:a,Slope:b,'R-sq (%)':100*(1-sum(fit.map((v,i)=>sq(v-scores[i])))/ss(scores))},'Fitted line · normal scores')
+  const r2=1-sum(fit.map((v,i)=>sq(v-scores[i])))/ss(scores)
+  stats({Constant:a,Slope:b,'R-sq (%)':100*r2},'Fitted line · normal scores')
   stats({'Approx. T':t,DF:19,'P-Value':p},'AIAG test of bias = 0')
   table('Points used in the fit',['Part','Reference','Accepted','Adjusted probability','Normal score'],subset.map((row,i)=>[...row,probs[i],scores[i]]))
   const note=(p<.05?'Evidence of a nonzero bias. Check calibration before release.':'Insufficient evidence of bias at α = 0.05. Compare uncertainty with the tolerance.')+' The fit uses the two nearest bounding parts and six partial counts. The calculation uses the published 31.3 multiplier. T and the p-value can differ slightly from Minitab’s displayed output.'
-  return {note,chart:{gauge:true,ref,probs,scores,fit,a,b,limit,bias}}
+  return {note,chart:{gauge:true,ref,probs,scores,fit,a,b,limit,bias,span,adjusted,t,p,r2}}
  }
  const part=col(1),operator=col(2),station=col(3),n=y.length
  const groups=[part,operator,station].map(v=>[...new Set(v)].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))
@@ -83,24 +85,32 @@ export function gaugeStudy(key,rows,ids,limit,table,stats){
 }
 export function acceptancePlot(c,title,color){
  const {ref,limit,a,b,scores,fit,probs}=c
- const lo=Math.min(ref[0],limit),hi=Math.max(ref.at(-1),limit),X=x=>90+640*(x-lo)/(hi-lo)
- const span=Math.max(2.5,...fit.map(Math.abs)),Y=z=>205-120*z/span
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 600" role="img" font-family="Arial" font-size="13" text-anchor="middle" fill="#19344a"><rect width="820" height="600" fill="white"/>'
+ const lo=Math.min(ref[0],limit),hi=Math.max(ref.at(-1),limit),X=x=>90+350*(x-lo)/(hi-lo),left=Math.min(lo,(-3-a)/b),right=Math.max(hi,(3-a)/b),U=x=>535+236*(x-left)/(right-left)
+ const span=Math.max(2.5,...fit.map(Math.abs)),Y=z=>268-166*z/span
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 515" role="img" font-family="Arial" font-size="13" text-anchor="middle" fill="#19344a"><rect width="820" height="515" fill="white"/>'
  const text=(x,y,t,size=13)=>{svg+='<text x="'+x+'" y="'+y+'" font-size="'+size+'">'+esc(t)+'</text>'}
  const line=(x,y,u,v,stroke)=>{svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+stroke+'" stroke-width="1.5"/>'}
- text(410,28,title.slice(0,70),18);text(410,57,'Probability plot · normal score scale',15)
+ text(410,28,title.slice(0,70),18);text(265,66,'Percent acceptance · normal probability scale',15)
+ const fmt=x=>Number(x.toPrecision(6))
+ const rows=[['Bias',c.bias],['Pre-adjusted repeatability',c.span],['Repeatability',c.adjusted],['Constant',a],['Slope',b],['R-sq',c.r2],['Approx. T',c.t],['DF',19],['P-Value',c.p]]
+ rows.forEach(([name,value],i)=>{
+  const y=62+i*23
+  svg+='<text x="502" y="'+y+'" text-anchor="start">'+name+'</text><text x="795" y="'+y+'" text-anchor="end">'+fmt(value)+'</text>'
+ })
+ text(650,276,'T ≈ 31.3 × |bias| / repeatability',13)
  for(const t of [1,5,20,50,80,95,99]){
   const y=Y(jStat.normal.inv(t/100,0,1))
-  line(88,y,735,y,'#d9e0e7');text(60,y+4,t+'%')
+  line(88,y,442,y,'#d9e0e7');text(60,y+4,t+'%')
  }
  line(X(ref[0]),Y(fit[0]),X(ref.at(-1)),Y(fit.at(-1)),'#b43425')
  ref.forEach((v,i)=>{svg+='<circle cx="'+X(v)+'" cy="'+Y(scores[i])+'" r="4" fill="'+color+'"><title>'+esc(v)+' · '+(probs[i]*100).toFixed(1)+'%</title></circle>'})
- text(410,382,'Fitted probability of acceptance',15)
- for(const p of [0,.5,1]){line(88,535-125*p,735,535-125*p,'#d9e0e7');text(58,539-125*p,p)}
- const path=Array.from({length:161},(_,i)=>{const t=lo+i*(hi-lo)/160;return X(t)+','+(535-125*jStat.normal.cdf(a+b*t,0,1))})
+ text(650,310,'Fitted probability of acceptance',15)
+ for(const p of [0,.5,1]){line(535,434-95*p,771,434-95*p,'#d9e0e7');text(512,438-95*p,p)}
+ const path=Array.from({length:161},(_,i)=>{const t=left+i*(right-left)/160;return U(t)+','+(434-95*jStat.normal.cdf(a+b*t,0,1))})
  svg+='<polyline points="'+path.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>'
- line(X(limit),410,X(limit),535,'#b43425');text(X(limit),402,'Lower limit')
- for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5;for(const y of [348,555])text(X(v),y,Number(v.toPrecision(5)))}
- text(410,583,'Certified reference value')
+ line(U(limit),339,U(limit),434,'#b43425');text(U(limit),331,'Lower limit')
+ for(let i=0;i<=5;i++){const v=lo+(hi-lo)*i/5;text(X(v),458,Number(v.toPrecision(5)))}
+ for(let j=0;j<3;j++){const v=left+(right-left)*j/2;text(U(v),458,fmt(v))}
+ text(265,489,'Reference value of measured part');text(653,489,'Reference value of measured part')
  return svg+'</svg>'
 }

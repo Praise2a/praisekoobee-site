@@ -1,8 +1,8 @@
 import {evidenceReport} from './evidence.js?v=analyticsname1'
-import {practice} from "./practice.js?v=auto53"
+import {practice} from "./practice.js?v=checks56"
 import {learning} from './learning.js?v=auto53'
-import {capstone} from './capstones.js?v=qa20261228'
-import {experiment} from './experiments.js?v=constraints50'
+import {capstone} from './capstones.js?v=checks56'
+import {experiment} from './experiments.js?v=checks56'
 import {fieldwork} from './fieldwork.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
@@ -74,6 +74,7 @@ export function training(lessons,done,select,download,operations,control,topics)
   practice(i,$("related"),download,operations)
   experiment(i,$("related"),download)
   capstone(i-projects,$("related"),download,operations,control)
+  evidenceGuide(i,project)
   familyNames.forEach(f=>$('family').add(new Option(f,f)))
   $('family').value=family
   $('family').onchange=()=>switchTo(fieldwork.findIndex(v=>v[0]===$('family').value))
@@ -172,4 +173,26 @@ export function training(lessons,done,select,download,operations,control,topics)
  badge=learning({topics,lessons,fieldwork,done,finished,openTask:switchTo,openLab:i=>{showLab();select(i)},download})
  dashboard()
  return badge
+}
+function evidenceGuide(i,project){
+ const design=!!document.getElementById('designType')
+ const notes=project?[
+ 'Define the pipe lot, customer requirement and cost of an incorrect release. Separate evidence for containment from evidence for permanent change.',
+ 'Identify the measured response Y, the factors X and the independent sampling unit. Keep units, exclusions and a record of missing observations with the worksheet.',
+ 'Choose the model before interpreting results. Check its conditions and compare the estimate and interval with the engineering threshold. A significant result alone does not authorize release.',
+ 'Repeat the analysis on a second lot. Include the before and after table and figure, describe the main risk and assign a follow-up check.'
+ ]:design?[
+ 'Use the trial to choose a feasible mill setting. An unconfirmed optimum can waste coils or produce off-specification pipe.',
+ 'Record one row per experimental run. Y is the measured response. Each X is a controlled input. Preserve actual settings, units, blocks and randomized run order.',
+ 'For a two-level factor, effect = mean Y at high X − mean Y at low X. Check aliases before assigning a cause. For a mixture, keep the component sum fixed and compare feasible blends. Check the error terms against the randomization scheme.',
+ 'Compare the fitted response with a confirmation run at the recommended setting. Report observed Y − predicted Y. Repeated measurements on one specimen do not replace independent runs.'
+ ]:[
+ 'Preserve the evidence for a mill release decision. Losing a row, changing units or reporting an outdated figure can change which lot is released.',
+ 'Use Sample as the row key in the operations worksheet. Wall_mm is measured wall thickness Y in millimetres. Shift and Line are categorical grouping factors X. Reference_mm is the comparison reading.',
+ 'For a transfer that should preserve every record, check ΔN = N after − N before and compare keys and values. Zero difference in counts can hide a duplicate and a missing key. For filters, record intended exclusions separately.',
+ 'Repeat on a second copy with one changed reading. Verify the affected sample and compare the output. If a label, scale or export hides the difference, correct it before sharing.'
+ ]
+ const box=document.createElement('details')
+ box.innerHTML='<summary>Engineering context and independent practice</summary>'+notes.map((v,j)=>'<p><b>'+['Decision','Worksheet','Checks and assumptions','Independent practice'][j]+'</b> · '+esc(v)+'</p>').join('')
+ $('related').before(box)
 }

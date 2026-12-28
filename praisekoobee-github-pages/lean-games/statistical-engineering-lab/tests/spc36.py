@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  import numpy as np,csv
  from scipy.stats import f
  rows=list(csv.reader(open('Pipe-Dimensions.csv')))[1:]
- data=p.evaluate("""async r=>{const w=await import('./workshop.js?v=life52');return w.lessonsPlus.slice(119,122).map(a=>w.workshop(a,r,['OD','Wall','Sample'],a.cols,10).tables)}""",rows)
+ data=p.evaluate("""async r=>{const w=await import('./workshop.js?v=checks56');return w.lessonsPlus.slice(119,122).map(a=>w.workshop(a,r,['OD','Wall','Sample'],a.cols,10).tables)}""",rows)
  pairs=np.array(rows,float)[:,:2].reshape(-1,5,2)
  cov=np.array([np.cov(v.T) for v in pairs])
  inv=np.linalg.inv(cov.mean(axis=0))

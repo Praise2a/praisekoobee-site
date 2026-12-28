@@ -1,5 +1,5 @@
 import {esc} from './plot.js?v=steps23'
-import {attributePlot} from './attributes.js?v=graph29'
+import {attributePlot} from './attributes.js?v=checks56'
 import {detect} from './signals.js?v=laney21'
 const seq=n=>Array.from({length:n},(_,i)=>i)
 const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length
@@ -9,6 +9,8 @@ export function monitoring(key,raw,split,stats,table){
  const stage=key==='stage',geom=key==='rareG',y=stage?raw:raw.slice(1).map((v,i)=>v-raw[i])
  const n=y.length,index=seq(n)
  const hits={},hi=[],lo=[],center=[],duration=geom?'Days between events':'Elapsed time'
+ let subtitle=''
+ requireOk(raw.every(Number.isFinite)&&n>=2,'Provide at least three finite event times or two complete stages.')
  let axis=stage?'Individual value':duration
  if(stage){
   requireOk(Number.isInteger(split)&&split>=3&&split<=n-3,'Leave at least three observations in each stage.')
@@ -28,6 +30,7 @@ export function monitoring(key,raw,split,stats,table){
     const a=Math.floor(Math.log1p(-q)/Math.log1p(-p)),tail=(1-p)**a
     return Math.max(0,a-1+(q-1+tail)/(p*tail))
    }
+   subtitle='Event Probability = '+p.toFixed(3)
    stats({Intervals:n,'Event probability':p,'Benneyan run length':run})
    let len=0
    y.forEach((v,i)=>{len=v===0?len+1:0;if(len>=run)hits[i+1]=['B']})
@@ -41,6 +44,7 @@ export function monitoring(key,raw,split,stats,table){
    }
    const shape=(l+u)/2,scale=Math.exp(max+Math.log(mean(w(shape)))/shape)
    quantile=p=>scale*(-Math.log1p(-p))**(1/shape)
+   subtitle='Weibull fit · Shape = '+shape.toFixed(3)+', Scale = '+scale.toFixed(3)
    stats({Intervals:n,Shape:shape,Scale:scale})
   }
   const tail=geom?.00135:jStat.normal.cdf(-3,0,1)
@@ -51,7 +55,7 @@ export function monitoring(key,raw,split,stats,table){
  for(const i of index)if(y[i]<lo[i]||y[i]>hi[i])hits[i+1]=[1,...(hits[i+1]||[])]
  table('Individual results',['Observation','Value','LCL','CL','UCL','Signal'],index.map(i=>[i+1,y[i],lo[i],center[i],hi[i],hits[i+1]?.join(', ')||'—']))
  const flags=Object.keys(hits)
- return {monitor:true,sizes:index.map(()=>1),panel:{values:y,center,lo,hi,hits,axis,split:stage?split:null},note:(flags.length?'Investigate observations '+flags.join(', ')+'.':'No signals under the selected rules.')+(geom?' B marks a Benneyan run of zero gaps.':'')}
+ return {monitor:true,subtitle,sizes:index.map(()=>1),panel:{values:y,center,lo,hi,hits,axis,split:stage?split:null},note:(flags.length?'Investigate observations '+flags.join(', ')+'.':'No signals under the selected rules.')+(geom?' B marks a Benneyan run of zero gaps.':'')}
 }
 export function graphic(c,title,color){
  if(c.monitor)return attributePlot(c,title,color)

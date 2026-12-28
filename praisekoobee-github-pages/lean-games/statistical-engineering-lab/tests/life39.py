@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  import numpy as np
  from statsmodels.duration.hazard_regression import PHReg
  from scipy.optimize import minimize_scalar
- t=p.evaluate("""async()=>{const w=await import('./workshop.js?v=life52');return Promise.all(w.lessonsPlus.slice(126,133).map(async a=>{const rows=Papa.parse(await(await fetch(a.file[0])).text(),{skipEmptyLines:true}).data.slice(1);return w.workshop(a,rows,a.file[1],a.cols,a.param?.[1]).tables}))}""")
+ t=p.evaluate("""async()=>{const w=await import('./workshop.js?v=checks56');return Promise.all(w.lessonsPlus.slice(126,133).map(async a=>{const rows=Papa.parse(await(await fetch(a.file[0])).text(),{skipEmptyLines:true}).data.slice(1);return w.workshop(a,rows,a.file[1],a.cols,a.param?.[1]).tables}))}""")
  v=np.loadtxt('Pipe-Life.csv',delimiter=',',skiprows=1)
  fit=PHReg(v[:,0],v[:,3,None],status=v[:,1],ties='efron').fit()
  np.testing.assert_allclose(t[-1][1][2][0][:2],[fit.params[0],fit.bse[0]],rtol=1e-6)

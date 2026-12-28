@@ -18,7 +18,7 @@ with sync_playwright() as pw:
   p.select_option('#lifeModel',name)
   assert 'Hazard Function' in p.inner_text('#plot')
   assert 'NaN' not in p.locator('#plot').inner_html()
-  out=p.evaluate("""async r=>{const w=await import('./workshop.js?v=life52');const a=w.lessonsPlus.find(l=>l.key==='overview');return w.workshop(a,r,a.file[1],a.cols,0,[],95,document.querySelector('#lifeModel').value).tables[0][2]}""",rows)
+  out=p.evaluate("""async r=>{const w=await import('./workshop.js?v=checks56');const a=w.lessonsPlus.find(l=>l.key==='overview');return w.workshop(a,r,a.file[1],a.cols,0,[],95,document.querySelector('#lifeModel').value).tables[0][2]}""",rows)
   for i,fit in enumerate(out):
    x=data[:,2*i];e=data[:,2*i+1].astype(bool)
    if dist:

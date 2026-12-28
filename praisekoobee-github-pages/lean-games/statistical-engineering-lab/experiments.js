@@ -1,3 +1,4 @@
+import {sequence} from './sequence56.js'
 import {diagnostics,uncoded,optimize} from './doeOutput.js?v=constraints50'
 // Fixed teaching designs. Run order is randomized within the design restrictions.
 const ids=n=>Array.from({length:n},(_,i)=>i)
@@ -144,12 +145,14 @@ export function experiment(index,host,download){
    const levels=effects.map(v=>T[v.indexOf(Math.max(...v))])
    const predicted=sum(effects.map(v=>Math.max(...v)))-3*avg(sn)
    out.innerHTML='<h3>Smaller-is-better signal to noise (dB)</h3>'+tab(['Factor','−1','0','+1','Delta'],effects.map((v,i)=>['ABCD'[i],...v.map(round),round(Math.max(...v)-Math.min(...v))]))+'<p>Candidate A–D levels '+levels.join(', ')+'. Additive S/N prediction '+round(predicted)+' dB. Verify with three fresh noise trials.</p>'+tab(['Run','Mean loss','S/N'],runs.map((r,i)=>[i+1,round(avg(r.y)),round(sn[i])]))
+   out.insertAdjacentHTML("beforeend",sequence(sn,"Run order","Signal-to-noise ratio (dB)"))
    return
   }
   const model=estimate(type,runs),{names,b,fit,pred,sse,df,r2}=model
   out.innerHTML='<h3>Fitted model · coded units</h3><p>Residual DF '+df+' · SSE '+round(sse)+' · R² '+(r2==null?'undefined':round(r2)+'%')+'</p>'+(df?'':'<p>No residual degrees of freedom. Replicate before drawing conclusions about error.</p>')+tab(['Term','Coefficient'],names.map((n,i)=>[n,round(b[i])]))+'<details><summary>Fits and residuals</summary>'+tab(['Run','Response','Fit','Residual'],runs.map((r,i)=>[i+1,r.y[0],round(pred[i]),round(r.y[0]-pred[i])]))+'</details>'
   out.insertAdjacentHTML("beforeend",diagnostics(type,runs,model,tab))
   if(!isMix(type))uncoded(out,model)
+  if(!out.querySelector("svg"))out.insertAdjacentHTML("beforeend",sequence(runs.map(r=>r.y[0]),"Run order","Observed response by run order"))
   if(!$('goals').hidden){
    const target=$('goalValue').valueAsNumber,goal=$('designGoal').value
    if(goal==='target'&&!Number.isFinite(target)){out.insertAdjacentHTML('beforeend','<p>Enter a numeric target.</p>');return}

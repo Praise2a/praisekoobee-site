@@ -48,7 +48,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 7. DOE — coded and factored uncoded equations, ANOVA, effect plots, residual panels, lack-of-fit when estimable, two-response grid optimization and confirmation. Balanced split-plot inference and component bounds implemented. Combined linear mixture constraints, response overlays and dual confirmation tested. Full desktop comparison remains open.
 8. Worksheet and graph editor — subtitle and figure notes, fitted-line confidence and prediction bands, selected reference lines and practice axes implemented. Extend scale controls to all report types.
 9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.
-10. Statistical validation — 319 unique help destinations found in the Minitab index. Report rendering tested across 189 studies. Full manual output comparison remains open.
+10. Statistical validation — 319 unique help destinations found in the Minitab index. Release 56 checks selected quantities across 188 example analyses and the cause mapping for the qualitative exercise. Coverage checks inspect all 17 elements for 236 topics. Guided work requires learner interpretation. The published AIAG example differs in T (6.69346 versus 6.70123). Native execution and full output comparison remain open.
 11. Examinations and internal certification — self-assessments implemented. External accreditation is outside this course.
 
 ## 7. Acceptance checklist for each tool

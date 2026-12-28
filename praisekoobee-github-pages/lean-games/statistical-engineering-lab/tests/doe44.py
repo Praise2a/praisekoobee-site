@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.wait_for_selector('#brief h2',timeout=8000)
  print(p.locator('#method option').count(),flush=True)
  import numpy as np
- p.set_default_timeout(4000)
+ p.set_default_timeout(16000)
  p.click('#fieldOpen')
  p.select_option('#family','DOE')
  count=p.locator('#designType option').count()

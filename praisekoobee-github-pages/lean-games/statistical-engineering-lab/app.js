@@ -1,9 +1,9 @@
 import {studyFor} from './teaching.js?v=life52'
 import {reportFile,decorate} from './workbookReport.js?v=analyticsname1'
-import {academy} from './exams.js?v=analyticsname1'
+import {academy} from './exams.js?v=checks56'
 import {minitab} from './worksheet.js?v=graph29'
-import {training} from './curriculum.js?v=analyticsname1'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=qa20261228'
+import {training} from './curriculum.js?v=checks56'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=checks56'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -13,7 +13,7 @@ import {advanced,advancedPlot,advancedReport} from './advanced.js?v=laney21'
 let coating
 const positiveStudy=i=>i>=35&&i<=37
 import {capability,capabilityReport,capabilityPlot} from './capability.js?v=laney21'
-import {attributes,attributeReport,attributePlot} from './attributes.js?v=scale48'
+import {attributes,attributeReport,attributePlot} from './attributes.js?v=checks56'
 import {rules} from './signals.js?v=laney21'
 let inspections
 let operations

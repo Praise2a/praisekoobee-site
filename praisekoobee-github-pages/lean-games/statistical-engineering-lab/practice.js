@@ -1,3 +1,4 @@
+import {sequence} from './sequence56.js'
 import {esc} from './plot.js?v=steps23'
 export const practicalIds=[0,1,2,3,4,5,6,7,8,9,11,13,17,21,28,30,118,119,120,121,122]
 const button=(id,label)=>'<button type="button" data-op="'+id+'">'+label+'</button>'
@@ -24,6 +25,7 @@ export function practice(i,host,download,operations){
  const [headers,...data]=operations
  const source=data.map(r=>[r[0],r[2],r[3],r[4],r[6]])
  const head=['Sample','Shift','Wall_mm','Reference_mm','Decision'],wall=source.map(r=>+r[2])
+ if(![21,28,30].includes(i))el.insertAdjacentHTML("beforeend",'<details><summary>Original worksheet · comparison before edits</summary><p>Compare the row count, mean and pattern with your output. This baseline always shows the original 60 samples.</p>'+summary(wall)+sequence(wall,"Sample","Original wall thickness (mm)")+"</details>")
  const exportCSV=(name,rows)=>download(name+'.csv',Papa.unparse(rows,{escapeFormulae:true}),'text/csv')
  const sheet=rows=>grid(head,rows)
  if([8,9,17].includes(i)){

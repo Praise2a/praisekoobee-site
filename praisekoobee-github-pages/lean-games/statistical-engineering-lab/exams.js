@@ -9,8 +9,7 @@ const shuffle=a=>{
  return b
 }
 const pick=n=>Math.floor(Math.random()*n)
-function practical(level){
- const a=5+pick(10),b=20+pick(12),c=100+pick(30)
+function caseBank(level,a,b,c){
  const cases=[
   [['A pipe lot contains '+c+' tubes. '+a+' fail ultrasonic testing. Find first-pass yield (%).',100*(c-a)/c,'Divide first-pass good count by total count and multiply by 100.'],
    ['Five diameter readings in mm are '+[c-1,c,c+1,c+2,c+3].join(', ')+'. Find the sample mean (mm).',c+1,'Divide the sum of all five measurements by five.']],
@@ -50,12 +49,15 @@ function practical(level){
    ['A right-censored exponential bearing study records '+a+' independent failures over '+c*100+' total exposure hours. Estimate mean lifetime in hours.',c*100/a,'Divide total exposure including censored exposure by the number of failures.'],
    ['A forecast has errors '+a+', −'+b+' and 0 tons. Calculate the root mean squared error in tons.',Math.sqrt((a*a+b*b)/3),'Average the three squared errors, then take the square root.'],
    ['A classifier correctly flags '+b+' defective welds but flags '+a+' conforming welds too. Find positive predictive value in percent.',100*b/(b+a),'Divide true positives by all positive predictions.'],
-   ['The first two eigenvalues of a three-variable correlation matrix are 1.6 and '+(b/40).toFixed(3)+'. What percent of total variance do they explain?',100*(1.6+b/40)/3,'Divide their sum by the trace of the correlation matrix, which is three.'],
+   ['The first two eigenvalues of a three-variable correlation matrix are 1.6 and '+((b+10)/40).toFixed(3)+'. What percent of total variance do they explain?',100*(1.6+(b+10)/40)/3,'Divide their sum by the trace of the correlation matrix, which is three.'],
    ['A two-response optimization gives individual desirabilities '+a/20+' and '+b/40+'. Calculate the equal-weight composite desirability.',Math.sqrt(a*b/800),'Take the geometric mean of the two desirabilities.'],
    ['A reliability demonstration assumes exponential life with target mean '+c+' hours. At 95% confidence and zero failures, find the required total exposure hours.',-c*Math.log(.05),'Multiply the target mean by the negative natural log of the allowed 5% tail probability.']
   ]
  ]
- return shuffle([...cases[level],...more[level]]).slice(0,2).map(([prompt,answer,why])=>({prompt,answer,why,area:'Applied calculations'}))
+ return [...cases[level],...more[level]]
+}
+function practical(level){
+ return shuffle(caseBank(level,5+pick(10),20+pick(12),100+pick(30))).slice(0,2).map(([prompt,answer,why])=>({prompt,answer,why,area:'Applied calculations'}))
 
 }
 const correct=(q,v)=>q.options?v===q.answer:String(v??'').trim()!==''&&Number.isFinite(+v)&&Math.abs(+v-q.answer)<.00501
