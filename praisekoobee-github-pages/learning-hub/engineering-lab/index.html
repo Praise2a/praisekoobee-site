@@ -670,14 +670,36 @@ footer{padding:72px 0 40px}
       <h1 class="lf-h1">Engineering <em>Lab</em></h1>
       <p class="lf-lead">Investigate a production problem using simulated mill data. Start with measurement quality or choose the decision you need to make.</p>
       <p class="lf-p" style="margin: 10px 0 18px;"><a href="./help.html" style="font-weight:600;">Engineering Lab Help Guides &rarr;</a> &nbsp; Step-by-step walkthroughs, worked examples and printable handbooks.</p>
+      <style>
+        .lg-card.stat-card{gap:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #b9d2df;box-shadow:0 3px 12px rgba(21,58,78,.09)}
+        .lg-card.stat-card:hover{border-color:#087d7c;box-shadow:0 8px 22px rgba(18,65,80,.14)}
+        .lg-card.stat-card:focus-visible{outline:3px solid #087d7c;outline-offset:4px}
+        .lg-card.stat-card .stat-cover{background:#0c2339;aspect-ratio:16/9;object-fit:contain}
+        .lg-card.stat-card .lg-body{padding:18px 19px 20px;gap:8px;flex:1}
+        .lg-card.stat-card .stat-kicker{font-size:.71rem;line-height:1.35;font-weight:700;color:#087173;letter-spacing:.035em;display:flex;align-items:center;gap:6px}
+        .lg-card.stat-card .stat-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#14a69c}
+        .lg-card.stat-card h3{font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.16;color:#112f49;letter-spacing:-.025em;font-weight:750;margin:1px 0 0}
+        .lg-card.stat-card .stat-path{font-weight:600;color:#285b73;font-size:.83rem;line-height:1.45;margin:0}
+        .lg-card.stat-card .stat-description{font-size:.88rem;line-height:1.55;color:#36566b;margin:2px 0}
+        .lg-card.stat-card .stat-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 5px}
+        .lg-card.stat-card .stat-metrics span{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;font-size:.72rem;color:#34556b;background:#eef6f7;border:1px solid #d9e9ec;border-radius:7px;padding:7px 10px;line-height:1.25}
+        .lg-card.stat-card .stat-metrics b{font-size:1.15rem;line-height:1.1;color:#086e71;font-variant-numeric:tabular-nums}
+        .lg-card.stat-card .stat-action{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;margin-top:auto;border-radius:7px;background:#096b70;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
+        .lg-card.stat-card:hover .stat-action{background:#07575e}
+        .lg-card.stat-card .stat-action span{font-size:1.1rem;line-height:1}
+      </style>
       <div class="lg-grid">
-        <a class="lg-card" href="/lean-games/statistical-engineering-lab/">
-          <img class="lg-thumb" src="/lean-games/statistical-engineering-lab/chart.svg" width="1280" height="720" alt="Wall thickness measurements by shift">
+        <a class="lg-card stat-card" href="/lean-games/statistical-engineering-lab/">
+          <img class="lg-thumb stat-cover" src="/lean-games/statistical-engineering-lab/card-cover.svg" width="800" height="450" alt="Illustrative statistical workbench with control chart and distribution">
           <div class="lg-body">
-            <div class="lg-chips"><span class="lg-chip">Statistics</span><span class="lg-chip">Interactive worksheet</span></div>
-            <h3>Statistical Engineering Lab — From Fundamentals to Master Black Belt</h3>
-            <p>Compare mill shifts, explore distributions and interpret statistical output. Follow independent Minitab lessons or analyze your own data.</p>
-            <span class="lg-go">Open statistical lab &rarr;</span>
+            <div class="stat-kicker"><span class="stat-dot"></span> Statistical analysis · Interactive workbook</div>
+            <h3>Statistical Engineering Lab</h3>
+            <p class="stat-path">Fundamentals to Master Black Belt</p>
+            <p class="stat-description">Analyze real-world mill scenarios, explore statistical methods and interpret results. Use example worksheets or bring your own data.</p>
+            <div class="stat-metrics" aria-label="236 topics and 189 interactive studies">
+              <span><b>236</b> topics</span><span><b>189</b> browser studies</span>
+            </div>
+            <span class="lg-go stat-action">Explore the lab <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
         <a class="lg-card" href="/lean-games/msa-lab/">
