@@ -1,3 +1,4 @@
+import {joint,jointChart} from './multivariateSPC.js?v=joint36'
 import {regress,regression} from './regressionLab.js?v=reg35'
 import {advanced,anova} from './advancedAnova.js?v=av34'
 import {control,controlPlot} from './control.js?v=bw33'
@@ -7,14 +8,14 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=reg35'
+import {modules} from './modules.js?v=joint36'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -26,7 +27,11 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(regress.includes(key)){
+ if(joint.includes(key)){
+  $('ylabel').textContent='Characteristic (X₁)'
+  $('xlabel').textContent='Characteristic (X₂)'
+  $('gageExtraLabel').textContent='Subgroup ID'
+ }else if(regress.includes(key)){
   $('ylabel').textContent='Response (Y)'
   $('xlabel').textContent='Predictor (X₁)'
   $('gageExtraLabel').textContent='Predictor (X₂)'
@@ -47,7 +52,7 @@ export function setup(extra,columns,$,sample){
  if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra','standardCol'][i]).value=c)
 }
 export function guidePlus(a,columns){
- const vars=a.cols.map((c,i)=>(a.key==='multiY'?['Y₁','X₁','Y₂']:['Y','X₁','X₂','X₃'])[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
+ const vars=a.cols.map((c,i)=>(joint.includes(a.key)?['X₁','X₂','Subgroup ID']:a.key==='multiY'?['Y₁','X₁','Y₂']:['Y','X₁','X₂','X₃'])[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
  const opt=a.param?' Default '+a.param.join(' = ')+'.':''
  return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="'+(a.file?.[0]||'Pipe-Operations.csv')+'" download>example worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
 }
@@ -74,7 +79,7 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   return cat?s:+s
  })
  const cat=is('ordinal3','nominal3','missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,joint.includes(k)||is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group&&!rollStudy(k)&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -107,7 +112,10 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(regress.includes(k)){
+ if(joint.includes(k)){
+  const result=jointChart(k,y,x,z,yn,xn,zn,param,table)
+  chart=result.chart;note=result.note
+ }else if(regress.includes(k)){
   const result=regression(k,y,x,z,yn,xn,zn,table,param)
   chart=result.chart;note=result.note
  }else if(advanced[k]){
@@ -700,11 +708,21 @@ export function figure({chart:c},title,color){
   line(99,Y(t),719,Y(t),'#dde2e9');text(90,Y(t)+4,short(t),12,'end')
   if(c.cumulative)text(729,Y(t)+4,j*20+'%',12,'start')
  }
- const ticks=labels||kind==='bar'||x0===x1?unique(sorted(x)):seq(6).map(i=>x0+(x1-x0)*i/5),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
+ const ticks=c.joint?unique(seq(6).map(i=>Math.round(x0+(x1-x0)*i/5))):labels||kind==='bar'||x0===x1?unique(sorted(x)):seq(6).map(i=>x0+(x1-x0)*i/5),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
  ticks.forEach((t,i)=>{if(i%stride===0)text(X(t),377,labels?String(labels[i]).slice(0,11):short(t),12)})
  text(410,411,c.xlabel.slice(0,72),15)
  svg+='<text transform="translate(20 215) rotate(-90)" text-anchor="middle">'+esc(c.ylabel.slice(0,38))+'</text>'
- refs.forEach(v=>line(99,Y(v),719,Y(v),refs.length>1?red:green,1.5))
+ if(!c.joint&&Number.isFinite(c.center))line(99,Y(c.center),719,Y(c.center),green,1.5)
+ if(c.joint){
+  const marks=[['UCL',refs[1],red]]
+  if(c.center!==null)marks.push(['CL',c.center,green],['LCL',refs[0],red])
+  let last=58
+  for(const [name,v,hue] of marks){
+   last=Math.max(last+16,Y(v)+4)
+   line(99,Y(v),719,Y(v),hue,1.5)
+   text(723,last,name+'='+short(v),11,'start',hue)
+  }
+ }else refs.forEach(v=>line(99,Y(v),719,Y(v),refs.length>1?red:green,1.5))
  if(c.mark>=x0&&c.mark<=x1)line(X(c.mark),70,X(c.mark),355,orange,2)
  const path=(a,t)=>{svg+='<polyline fill="none" stroke="'+t+'" stroke-width="1.8" points="'+a.map((v,i)=>v==null?'':X(x[i])+','+Y(v)).join(' ')+'"/>'}
  if(kind==='line'||kind==='step')path(y,color)

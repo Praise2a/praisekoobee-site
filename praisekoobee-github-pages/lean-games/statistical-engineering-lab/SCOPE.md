@@ -2,15 +2,12 @@
 
 ## 1. Coverage
 
-236 topics, 168 browser studies, 163 distinct study topics, 27 additional experiment topics, 4 projects and 42 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
+236 topics, 171 browser studies, 166 distinct study topics, 27 additional experiment topics, 4 projects and 39 topics without a dedicated browser exercise. The 123 non-project desktop activities overlap these counts. Coverage measures access to an exercise only.
 
 ## 2. Statistical analyses still requiring exercises
 
 - [ ] Equivalence — 2 by 2 crossover
 - [ ] Power — Estimation precision
-- [ ] Control charts — Multivariate T squared
-- [ ] Control charts — Generalized variance
-- [ ] Control charts — MEWMA
 - [ ] Capability — Johnson transformation
 - [ ] Quality tools — Cause and effect
 - [ ] Quality tools — Variables acceptance sampling
@@ -66,7 +63,7 @@ Yellow, Green, Black and Master Black Belt examinations, randomized questions, t
 
 1. Advanced ANOVA — five scoped models implemented. Balanced mixed model checked against Alfalfa.MWX. Full desktop options and comparison of every table remain open.
 2. Regression — two-predictor stepwise, exponential saturation, three-category ordinal and nominal exercises implemented. Example coefficients checked against SciPy and statsmodels. Desktop comparison remains open.
-3. SPC and capability
+3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson remains open.
 4. Reliability
 5. Multivariate
 6. Quality and sampling
