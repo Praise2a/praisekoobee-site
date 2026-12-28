@@ -510,3 +510,13 @@ html footer .ft li{margin:0 0 13px!important}
 :root[data-theme="light"] .fx-more details p{color:#33516a;font-size:1rem}
 :root[data-theme="light"] .fx-more h3{font-size:.82rem;letter-spacing:.1em;color:#08736a}
 :root[data-theme="light"] .tagbtn{font-size:12.5px}
+/* Menu dropdowns and phone menu: larger descriptions and headings */
+:root[data-theme="light"] .drop .dp a small,:root[data-theme="light"] .menu .msub small{font-size:12.5px!important;line-height:1.4;letter-spacing:0}
+:root[data-theme="light"] .drop .dp a b{font-size:15px!important}
+:root[data-theme="light"] .drop .dh,:root[data-theme="light"] .menu .mh{font-size:12px!important;letter-spacing:.1em!important}
+:root[data-theme="light"] .drop a.all,:root[data-theme="light"] .drop .dp a.all{font-size:12px!important;letter-spacing:.08em!important}
+:root[data-theme="light"] .drop .dp{max-height:calc(100vh - 100px);overflow-y:auto}
+:root[data-theme="light"] .menu .msub a{font-size:1.02rem!important}
+:root[data-theme="light"] .cfg figure figcaption{color:#33516a}
+:root[data-theme="light"] :is(.lg-chip,a.tl,.pk-tags span,.chip){font-size:13.5px!important}
+:root[data-theme="light"] .cs-card p,:root[data-theme="light"] a.cs-card p{font-size:15px;line-height:1.6}
