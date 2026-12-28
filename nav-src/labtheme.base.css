@@ -96,3 +96,15 @@
 :root[data-theme="light"] a.lt-dl,:root[data-theme="light"] .lt-buy a.lt-dl{color:#fff!important}
 :root[data-theme="light"] .lt-items a{color:#18344b!important}
 :root[data-theme="light"] .lt-items span{color:#526c7c!important}
+:root[data-theme="light"] .pk-metrics li{min-width:0;padding-right:30px}
+:root[data-theme="light"] .pk-metrics li:nth-child(even){padding-left:30px}
+:root[data-theme="light"] .pk-metrics b{font-size:clamp(1.9rem,3.4vw,2.7rem);letter-spacing:-.025em;line-height:1.05;white-space:nowrap}
+:root[data-theme="light"] .ar-keys li{grid-template-columns:172px minmax(0,1fr);gap:22px}
+:root[data-theme="light"] .ar-keys b{font-size:1.2rem;overflow-wrap:anywhere}
+@media (max-width:640px){:root[data-theme="light"] .ar-keys li{grid-template-columns:1fr;gap:4px}}
+:root[data-theme="light"] .cs-gk span{font-size:.64rem;overflow-wrap:anywhere;hyphens:auto}
+:root[data-theme="light"] .lt-guide{overflow-x:auto;max-width:100%}
+:root[data-theme="light"] .lt-guide table{min-width:0}
+:root[data-theme="light"] .lt-guide th{white-space:normal}
+@media (max-width:480px){:root[data-theme="light"] .pk-metrics b{font-size:clamp(1.5rem,7.2vw,1.9rem)}:root[data-theme="light"] .pk-metrics li{padding-right:14px}:root[data-theme="light"] .pk-metrics li:nth-child(even){padding-left:14px}}
+:root[data-theme="light"] .warn b{overflow-wrap:anywhere;hyphens:auto}
