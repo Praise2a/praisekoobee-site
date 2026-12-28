@@ -90,3 +90,9 @@
 :root[data-theme="light"] .adv-table td{color:#33516a}
 :root[data-theme="light"] .lt-items a{color:#116199}
 :root[data-theme="light"] .cs-gc.cs-gv{filter:hue-rotate(150deg)}
+:root[data-theme="light"] .pk-games :is(p,ol,li,a:not(.btn),span,small){color:#d9e8f0}
+:root[data-theme="light"] .pk-games li i{color:#89ede0}
+:root[data-theme="light"] .pk-games h3{color:#fff!important}
+:root[data-theme="light"] a.lt-dl,:root[data-theme="light"] .lt-buy a.lt-dl{color:#fff!important}
+:root[data-theme="light"] .lt-items a{color:#18344b!important}
+:root[data-theme="light"] .lt-items span{color:#526c7c!important}

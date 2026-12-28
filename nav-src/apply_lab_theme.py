@@ -11,6 +11,7 @@ BLOCK = MARK + '<link rel="stylesheet" href="/labtheme.css"><script>document.doc
 # Engineering Lab (someone else's work): never touched
 SKIP_DIRS = ('learning-hub/engineering-lab', 'lean-games/statistical-engineering-lab', 'lean-games/plant-manager')
 def skip(rel):
+    if rel == 'learning-hub/engineering-lab/index.html': return False   # landing page only (Praise, 2026-12-28); the labs and help pages stay untouched
     d = os.path.dirname(rel)
     return any(d == s or d.startswith(s + '/') for s in SKIP_DIRS) or re.match(r'lean-games/[a-z-]+-lab(/|$)', d)
 n = 0
