@@ -1,4 +1,4 @@
-import {diagnostics,uncoded,optimize} from './doeOutput.js?v=split49'
+import {diagnostics,uncoded,optimize} from './doeOutput.js?v=constraints50'
 // Fixed teaching designs. Run order is randomized within the design restrictions.
 const ids=n=>Array.from({length:n},(_,i)=>i)
 const sum=v=>v.reduce((a,b)=>a+b,0)

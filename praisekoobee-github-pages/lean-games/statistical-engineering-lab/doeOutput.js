@@ -100,39 +100,81 @@ export function uncoded(out,model){
  }
  box.oninput=update;update()
 }
-export function optimize(out,type,runs,points,estimate,goal,target,tab,best){
+export function optimize(out,type,runs,points,estimate,goal,target,tab){
+ const mix=['lattice','centroid','vertices'].includes(type)
  const box=document.createElement('details')
  out.append(box)
- box.innerHTML='<summary>Two-response optimization and confirmation</summary><p>Enter a second response to minimize, such as scrap. These are simulated starting values. Both responses must come from the same runs. The desirability scale uses the fitted grid range for each response with equal weights.</p><label>Secondary response in run order<textarea rows="4">'+runs.map(r=>r.secondary).join(', ')+'</textarea></label><button type="button">Optimize both responses</button><div></div><label>Independent confirmation reading for Y₁<input type="number" step="any"></label><p></p>'
- const input=box.querySelector('input'),results=box.querySelector('div')
- const feasible=['lattice','centroid','vertices'].includes(type)?mixtureBounds(box,points):()=>true
- let predicted=best
- function confirm(){
-  box.lastElementChild.textContent='At '+predicted.x.map(v=>fmt(v,3)).join(', ')+', fitted Y₁ = '+fmt(predicted.y)+'. '+(Number.isFinite(input.valueAsNumber)?'Observed minus fitted = '+fmt(input.valueAsNumber-predicted.y)+'. Compare against a predeclared tolerance and repeat on independent runs.':'Enter a new observation at these settings.')
+ const field=(name,value='')=>'<label>'+name+'<input type="number" step="any" value="'+value+'"></label>'
+ box.innerHTML='<summary>Two-response optimization and confirmation</summary><p>Match both responses by run. The initial Y₂ readings are simulated. Replace them with actual measurements before interpreting the optimum. Y₂ is minimized. Each desirability uses the original fitted grid range, with equal weights.</p><label>Y₂ in run order<textarea rows="4">'+runs.map(r=>r.secondary).join(', ')+'</textarea></label>'+
+ '<details class="limits"><summary>'+(mix?'Mixture bounds and response requirements':'Response requirements')+'</summary>'+
+ (mix?'<p>Enter proportions. The search retains A + B + C = 1 and the original design bounds.</p>'+['A','B','C'].map(name=>field(name+' minimum',0)+field(name+' maximum',1)).join(''):'')+
+ field('Minimum Y₁')+field('Maximum Y₂')+field('Maximum Y₁')+field('Minimum Y₂')+
+ (mix?'<label>Linear mixture constraints<textarea rows="3" placeholder="1, 1, 0, 0.35, 0.65"></textarea></label><p>One row per constraint. Enter coefficients for A, B, C followed by the lower and upper limits. The example requires 0.35 ≤ A + B ≤ 0.65. Leave either limit blank for a one-sided constraint.</p>':'')+
+ '</details><button type="button">Optimize both responses</button><div role="status"></div><fieldset disabled><legend>Independent confirmation</legend>'+field('Observed Y₁')+field('Observed Y₂')+'<p></p></fieldset>'
+ const limits=box.querySelector('.limits'),results=box.querySelector('div'),fields=box.querySelector('fieldset')
+ const obs=[...fields.querySelectorAll('input')]
+ let selected=null
+ function clear(message){
+  selected=null
+  results.textContent=message
+  fields.disabled=true
+  obs.forEach(el=>el.value='')
+  fields.querySelector('p').textContent=''
  }
- input.oninput=confirm;confirm()
- box.querySelectorAll('details input').forEach(el=>el.oninput=()=>{results.textContent='Bounds changed. Optimize again.';predicted=best;input.value='';confirm()})
- box.querySelector('textarea').oninput=()=>{results.textContent='Recalculate after editing.';predicted=best;input.value='';confirm()}
+ function confirm(){
+  if(!selected)return
+  fields.querySelector('p').textContent=obs.map((input,i)=>{
+   const fit=i?selected.v:selected.y
+   return (i?'Y₂':'Y₁')+' fitted '+fmt(fit)+(Number.isFinite(input.valueAsNumber)?', observed minus fitted '+fmt(input.valueAsNumber-fit):'')
+  }).join(' · ')+'. Check both errors against predeclared tolerances on independent runs.'
+ }
+ fields.oninput=confirm
+ box.querySelector('textarea').oninput=limits.oninput=()=>clear('Inputs changed. Optimize again before confirmation.')
  box.querySelector('button').onclick=()=>{
+  clear('')
   const data=box.querySelector('textarea').value.trim().split(/[\s,]+/).map(Number)
-  if(data.length!==runs.length||!data.every(Number.isFinite)){results.textContent='Enter one finite measurement per design row.';return}
+  if(data.length!==runs.length||!data.every(Number.isFinite))return clear('Enter one finite measurement per design row.')
+  const nums=[...limits.querySelectorAll('input')]
+  if(nums.some(el=>el.validity.badInput))return clear('Use numeric limits.')
+  const bounds=nums.map(el=>el.valueAsNumber)
+  const component=mix?bounds.splice(0,6):[]
+  if(component.some((v,i)=>!(v>=0&&v<=1)||i%2&&v<component[i-1]))return clear('Each component needs ordered bounds between 0 and 1.')
+  const [min1,max2,max1,min2]=bounds
+  if(min1>max1||min2>max2)return clear('A response minimum exceeds its maximum.')
+  const constraints=[]
+  if(mix)for(const line of limits.querySelector('textarea').value.split(/\r?\n/)){
+   if(!line.trim())continue
+   const cells=line.split(',').map(s=>s.trim())
+   const [a,b,c,lo,hi]=cells.map(Number)
+   if(cells.length!==5||cells.slice(0,3).some(s=>!s)||(!cells[3]&&!cells[4])||![a,b,c,lo,hi].every(Number.isFinite)||(cells[3]&&cells[4]&&lo>hi))return clear('Use three numeric coefficients and two ordered limit fields. At least one limit is required.')
+   constraints.push({a,b,c,l:cells[3]?lo:-Infinity,h:cells[4]?hi:Infinity})
+  }
   runs.forEach((r,i)=>r.secondary=data[i])
   const model=estimate(type,runs.map((r,i)=>({...r,y:[data[i]]})))
   const p=points.map(t=>({...t,v:model.fit(t.x)}))
   const range=key=>[Math.min(...p.map(t=>t[key])),Math.max(...p.map(t=>t[key]))]
   const [a,b]=range('y'),[l,h]=range('v')
-  if(b-a<1e-10||h-l<1e-10){results.textContent='Both fitted responses must vary over the candidate region.';return}
+  if(![a,b,l,h].every(Number.isFinite)||b-a<1e-10||h-l<1e-10)return clear('Both fitted responses must vary over the candidate region.')
   for(const t of p){
    const d=goal==='target'?1-Math.abs(t.y-target)/Math.max(Math.abs(b-target),Math.abs(a-target)):goal==='max'?(t.y-a)/(b-a):(b-t.y)/(b-a)
    t.score=Math.sqrt(Math.max(0,d*(h-t.v)/(h-l)))
+   t.ok=!(t.y<min1||t.y>max1||t.v<min2||t.v>max2)
+   if(mix)t.ok=t.ok&&t.x.every((x,i)=>x>=component[2*i]-1e-9&&x<=component[2*i+1]+1e-9)&&constraints.every(({a,b,c,l,h})=>{
+    const v=a*t.x[0]+b*t.x[1]+c*t.x[2]
+    return v>=l-1e-9&&v<=h+1e-9
+   })
   }
-  const usable=p.filter(feasible)
-  if(!usable.length){results.textContent='No grid points meet all bounds. Review the feasible region and units.';return}
-  p.length=0;p.push(...usable)
-  p.sort((a,b)=>b.score-a.score)
-  predicted=p[0]
-  results.innerHTML='<h3>Response Optimizer</h3>'+tab(['A','B','C','Fit Y₁','Fit Y₂','Composite desirability'],p.slice(0,5).map(t=>[...t.x,t.y,t.v,t.score].map(v=>fmt(v))))+'<p>Grid search only. Confirm both outcomes on new material. Save the secondary readings before changing the design.</p>'
-  input.value='';confirm()
+  const usable=p.filter(t=>t.ok).sort((a,b)=>b.score-a.score)
+  if(!usable.length)return clear('No grid points meet all bounds. A narrow feasible region may fall between grid points.')
+  selected=usable[0]
+  const xy=t=>[64+t.i*8,376-t.j*8]
+  const [cx,cy]=xy(selected)
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 565 440" role="img" aria-label="Overlaid response requirements" font-family="Arial" font-size="13"><rect width="565" height="440" fill="white"/><text x="55" y="26" font-size="17">Overlaid response requirements</text>'+
+   p.map(t=>{const [x,y]=xy(t);return '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8.1" height="8.1" fill="'+(t.ok?'hsl(177,68%,'+(87-61*t.score)+'%)':'#e4e8ec')+'"><title>'+t.x.map(v=>fmt(v,3)).join(', ')+' · Y₁ '+fmt(t.y)+' · Y₂ '+fmt(t.v)+'</title></rect>'}).join('')+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="6" stroke="#ad261f" stroke-width="3" fill="none"/><text x="215" y="423">A</text><text x="14" y="222">B</text><text x="404" y="100">Teal · feasible</text><text x="404" y="125">Gray · excluded</text><text x="404" y="150">Ring · best fit</text><text x="404" y="175">'+(mix?'C = 1 − A − B':'C = 0')+'</text>'+
+   [0,1,2,3,4].map(i=>'<text x="'+(56+i*80)+'" y="397">'+(mix?i/4:i/2-1)+'</text><text x="27" y="'+(380-i*80)+'">'+(mix?i/4:i/2-1)+'</text>').join('')+'</svg>'
+  results.innerHTML='<h3>Response Optimizer</h3>'+tab(['A','B','C','Fit Y₁','Fit Y₂','Composite desirability'],usable.slice(0,5).map(t=>[...t.x,t.y,t.v,t.score].map(v=>fmt(v))))+svg+'<p>'+usable.length+' of '+p.length+' grid points meet the requirements. Darker teal indicates greater desirability. Confirm both outcomes before adopting settings.</p>'
+  fields.disabled=false;confirm()
  }
 }
 
@@ -155,13 +197,4 @@ export function splitANOVA(runs,tab){
  rows.splice(1,0,['Whole plot error',df1,fmt(wa),fmt(wa/df1),'','',''])
  rows.push(['Subplot error',df2,fmt(wb),fmt(wb/df2),'','',''],['Total',n-1,fmt(total),'','','',''])
  return '<h3>Analysis of Variance · Balanced split plot</h3>'+tab(['Source','DF','Adj SS','Adj MS','Error stratum','F-Value','P-Value'],rows)+'<p>The hard-to-change factor A uses independent whole plots as replicates. Test B, C and their interactions against the subplot error. This balanced analysis assumes constant variance within each stratum.</p>'
-}
-export function mixtureBounds(box,points){
- const controls=document.createElement('details')
- controls.innerHTML='<summary>Mixture bounds and response requirements</summary><p>Restrict the fitted region. The three proportions must sum to 1. Each candidate must also satisfy the original design bounds. Bounds apply to the two-response optimizer.</p>'+['A','B','C'].map(name=>'<label>'+name+' minimum<input type="number" step="0.025" value="0"></label><label>'+name+' maximum<input type="number" step="0.025" value="1"></label>').join('')+'<label>Minimum Y₁ (optional)<input type="number" step="any"></label><label>Maximum Y₂ (optional)<input type="number" step="any"></label>'
- box.insertBefore(controls,box.querySelector('button'))
- return t=>{
-  const v=[...controls.querySelectorAll('input')].map(el=>el.valueAsNumber)
-  return t.x.every((x,i)=>v[i*2]>=0&&v[i*2+1]<=1&&v[2*i]<=x+1e-8&&x<=v[2*i+1]+1e-8)&&(!Number.isFinite(v[6])||t.y>=v[6])&&(!Number.isFinite(v[7])||t.v<=v[7])
- }
 }

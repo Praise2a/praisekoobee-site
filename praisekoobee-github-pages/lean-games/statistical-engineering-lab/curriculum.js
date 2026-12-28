@@ -1,7 +1,8 @@
+import {evidenceReport} from './evidence.js?v=portfolio51'
 import {practice} from "./practice.js?v=desk42"
 import {learning} from './learning.js?v=desk42'
 import {capstone} from './capstones.js?v=graph29'
-import {experiment} from './experiments.js?v=split49'
+import {experiment} from './experiments.js?v=constraints50'
 import {fieldwork} from './fieldwork.js?v=graph29'
 import {esc} from './plot.js?v=steps23'
 const $=id=>document.getElementById(id)
@@ -59,7 +60,7 @@ export function training(lessons,done,select,download,operations,control,topics)
   const data=record(i),project=i>=projects
   const rubric=rubrics[i-projects]||[['Inputs','Describe the data, units and assumptions needed for this task.'],['Evidence','Record the output, a figure or a numerical check and what it shows.'],['Decision','State one limitation and how you would verify your conclusion.']]
   const support='<a target="_blank" rel="noopener" href="'+guide+url+'">'+esc(label)+' ↗</a>'
-  box.innerHTML='<div class="bar"><label>Topic family<select id="family"></select></label><label>Exercise<select id="exercise"></select></label><button id="printEntry">Print exercise</button></div>'+
+  box.innerHTML='<div class="bar"><label>Topic family<select id="family"></select></label><label>Exercise<select id="exercise"></select></label><button id="reportEntry">Download evidence report</button><button id="printEntry">Print exercise</button></div>'+
    '<p class="tag">'+(project?'Applied project '+(i-projects+1)+' of 4':'Minitab practice · '+(i+1)+' of '+projects)+'</p><h2>'+esc(name)+'</h2><p>'+esc(task)+'</p>'+
    '<h3>Study materials</h3>'+(path?'<p class="note">'+esc(path)+'</p>':'')+
    '<p>'+support+(file?' · <a href="'+root+file+'">Official example worksheet (.MWX)</a>':'')+'</p>'+
@@ -115,6 +116,7 @@ export function training(lessons,done,select,download,operations,control,topics)
   $('prevTask').onclick=()=>switchTo(i-1)
   $('nextTask').disabled=i===fieldwork.length-1
   $('nextTask').onclick=()=>switchTo(i+1)
+  $("reportEntry").onclick=()=>evidenceReport(box,name,family,finished(i),download)
   $('printEntry').onclick=()=>{
    for(const t of box.querySelectorAll('textarea[data-note]')){t.style.height='auto';t.style.height=t.scrollHeight+8+'px'}
    print()
