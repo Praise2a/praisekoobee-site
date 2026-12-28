@@ -421,3 +421,8 @@ html footer .ft li{margin:0 0 13px!important}
 :root[data-theme="light"] .lt-buy{padding:20px 18px!important;box-sizing:border-box}
 :root[data-theme="light"] .lsx-card p,:root[data-theme="light"] .lsx-card .lsx-desc{color:#3f5a6b}
 @media (max-width:640px){:root[data-theme="light"] .lsx-bar,:root[data-theme="light"] .gl-bar,:root[data-theme="light"] .ssx-bar{padding:16px 16px!important}}
+/* template cards: description no longer stretches, spec line lines up with the text, button as wide as the text */
+.lt-pbody .lt-desc{flex:0 0 auto;margin-bottom:14px}
+.lt-pbody .lt-spec{padding:0!important;background:none!important;margin:0 0 10px;font-size:13px;color:inherit}
+:root[data-theme="light"] .lt-pbody .lt-spec{background:none!important}
+:root[data-theme="light"] .lt-buy,.lt-buy{padding:16px 0 0!important}
