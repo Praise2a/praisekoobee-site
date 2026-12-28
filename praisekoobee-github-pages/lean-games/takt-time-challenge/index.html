@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Takt Time Challenge: Catch the Hook | Praise Koobee</title>
-<meta name="description" content="A 3D vehicle door assembly line. Each hook carries one door past four operators to a finish line. Set the takt, share nine fitting steps between the operators and send every door out complete.">
+<meta name="description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/takt-time-challenge/">
@@ -16,12 +16,12 @@
 <meta property="og:image:alt" content="Praise Koobee: operational excellence and strategy execution">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Takt Time Challenge: Catch the Hook | Praise Koobee">
-<meta property="og:description" content="A 3D vehicle door assembly line. Each hook carries one door past four operators to a finish line. Set the takt, share nine fitting steps between the operators and send every door out complete.">
+<meta property="og:description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
 <meta name="twitter:title" content="Takt Time Challenge: Catch the Hook | Praise Koobee">
-<meta name="twitter:description" content="A 3D vehicle door assembly line. Each hook carries one door past four operators to a finish line. Set the takt, share nine fitting steps between the operators and send every door out complete.">
+<meta name="twitter:description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Takt Time Challenge."}]}</script>
-<link rel="stylesheet" href="../lean-games.css?v=leanqa1"><link rel="stylesheet" href="tt.css?v=hk15"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="../lean-games.css?v=leanqa1"><link rel="stylesheet" href="tt.css?v=hk20"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=a4c64c85"><script>document.documentElement.setAttribute("data-theme","light")</script></head>
 <body data-route="lg-1">
 <style>
@@ -669,8 +669,8 @@ footer{padding:72px 0 40px}
       <div class="hk-levels" id="hk-levels" role="group" aria-label="Levels"></div>
       <div class="hk-hud" id="hk-hud" role="group" aria-label="Score for this run">
         <div class="hk-n"><span>Takt time</span><b id="hk-n-takt">3.0 min</b></div>
-        <div class="hk-n"><span>Doors caught</span><b id="hk-n-caught">0</b></div>
-        <div class="hk-n"><span>Doors missed</span><b id="hk-n-missed">0</b></div>
+        <div class="hk-n"><span>Orders caught</span><b id="hk-n-caught">0</b></div>
+        <div class="hk-n"><span>Orders missed</span><b id="hk-n-missed">0</b></div>
       </div>
       <div class="hk-hb"><button type="button" class="hk-btn" id="hk-help">How to play</button><button type="button" class="hk-btn" id="hk-start-over">Start over</button></div>
     </div>
@@ -678,7 +678,7 @@ footer{padding:72px 0 40px}
       <div class="hk-say-t"><h2 id="hk-say-h">Set the pace</h2><p id="hk-say-p" aria-live="polite"></p></div>
       <div class="hk-say-a" id="hk-say-a"></div>
     </div>
-    <section class="hk-stage" id="hk-stage" aria-label="3D door assembly line: an overhead conveyor carries one door per hook past four operators to a finish line">
+    <section class="hk-stage" id="hk-stage" aria-label="3D factory: an overhead conveyor carries one hook for every customer order past four operators">
       <canvas id="hk-canvas" tabindex="0" aria-label="3D factory view. Drag to turn the view, scroll to zoom. The same information is in the text above and the operator cards below."></canvas>
       <div class="hk-labels" id="hk-labels" aria-hidden="true"></div>
       <div class="hk-nogl" id="hk-nogl" hidden><p>This browser could not start 3D. The game still works in text: the numbers above and the operator cards below show everything that happens.</p></div>
@@ -689,11 +689,11 @@ footer{padding:72px 0 40px}
   <dialog id="hk-helpd" class="hk-dlg" aria-labelledby="hk-ht"><div class="hk-dlgi">
     <h2 id="hk-ht">How to play</h2>
     <h3>What you see</h3>
-    <p>Each hook on the overhead conveyor carries one car door, and one door is one customer order. The gap between hooks is takt time. All the hooks move forward together, one station every takt, so one door should cross the finish line per takt. A door that arrives with a step missing is set aside. A complete door goes into a rack and onto a truck.</p>
+    <p>Each hook on the overhead conveyor is one customer order. The gap between hooks is takt time. A finished part has to be hung on every hook at the ship gate. A hook that goes by empty is a missed order.</p>
     <h3>What you do</h3>
-    <p>The nine steps of fitting one door are shared between four operators, in order. Use the buttons on each operator card to pass a step to a neighbour. Keep every stack under the teal takt line, then press Run. At each station the light turns yellow, then red, when the operator is running out of time.</p>
+    <p>The nine steps of making one bracket are shared between four operators, in order. Use the buttons on each operator card to pass a step to a neighbour. Keep every stack under the teal takt line, then press Run.</p>
     <h3>What to watch</h3>
-    <p>Takt time comes from demand. It does not change when you move work. The slowest operator sets how fast the whole line can go. Some plants stop the line rather than let an unfinished door pass. Here the door is set aside, so you can see what a missed takt costs.</p>
+    <p>Takt time comes from demand. It does not change when you move work. The slowest operator sets how fast the whole line can go.</p>
     <p><button type="button" class="hk-btn pri" data-close>Got it</button></p></div></dialog>
   <dialog id="hk-doned" class="hk-dlg" aria-labelledby="hk-dt"><div class="hk-dlgi">
     <h2 id="hk-dt">You caught every order</h2>
@@ -708,26 +708,26 @@ footer{padding:72px 0 40px}
   <div class="wrap hk-text" id="hk-root">
     <p class="eyebrow">Lean Games</p>
     <h2 class="lf-h2">What it shows</h2>
-    <p class="lf-p">Takt time is the pace the customer sets: the time available divided by the number of parts wanted. Cycle time is how long the work takes. This game puts the two side by side. The hooks are the customer's pace. The operators' stacks are the work. When a stack is too tall, the operator runs out of time and the door leaves the station without its last steps.</p>
+    <p class="lf-p">Takt time is the pace the customer sets: the time available divided by the number of parts wanted. Cycle time is how long the work takes. This game puts the two side by side. The hooks are the customer's pace. The operators' stacks are the work. When the stacks are too tall, hooks go by empty.</p>
     <h2 class="lf-h2">The three levels</h2>
     <ol class="lf-p">
-      <li><strong>Set the pace.</strong> Work out the time between doors from demand and available time.</li>
-      <li><strong>Send every door out complete.</strong> Share nine steps between four operators so that nobody is slower than takt.</li>
+      <li><strong>Set the pace.</strong> Work out the time between hooks from demand and available time.</li>
+      <li><strong>Catch every hook.</strong> Share nine steps between four operators so that nobody is slower than takt.</li>
       <li><strong>Orders go up.</strong> Takt falls from 3.0 to 2.5 minutes. Only one way of sharing the steps still works.</li>
     </ol>
     <h2 class="lf-h2">How the model works</h2>
     <ul class="lf-p">
-      <li>One door is built per order. The nine steps (wiring harness, latch, water shield, window regulator, window glass, speaker, trim panel, handle and final check) take 10.0 minutes of work per door in total, and every step takes a whole multiple of half a minute. The step names and order follow public descriptions of door module assembly. The minutes are our own illustrative values.</li>
+      <li>One part is made per order. The nine steps take 10.0 minutes of work per part in total, and every step takes a whole multiple of half a minute.</li>
       <li>Steps stay in their order. Each operator does a run of steps, and you can only pass the first step to the operator before or the last step to the operator after.</li>
-      <li>An operator's time per door is the sum of their steps. The line cannot go faster than its slowest operator.</li>
-      <li>The hooks move together, one station every takt. A door enters station 1 at a multiple of the takt and reaches the finish line four takts later, so the first door finishes after four takts and then one door finishes per takt.</li>
-      <li>At each station an operator fits their steps in order. A step is fitted only if it is finished inside that operator's takt. Steps that do not fit are not fitted on any door, so a stack over the takt line means every door leaves incomplete. Complete doors are caught. Incomplete doors are set aside.</li>
+      <li>An operator's time per part is the sum of their steps. The line cannot make parts faster than its slowest operator.</li>
+      <li>The first hook reaches the ship gate 11 minutes into the shift, one minute after a part could first come through an empty line. Every later hook follows one takt time after the one before.</li>
+      <li>The line stops building when it is four parts ahead of the orders, so it does not pile up stock. A hook is caught if a finished part is waiting when it arrives.</li>
       <li>Everything is deterministic: the same layout always gives the same result. The engine is a separate file from the 3D view.</li>
     </ul>
     <h2 class="lf-h2">What is not in the model</h2>
     <ul class="lf-p">
       <li>Breakdowns, scrap, walking and carrying time, breaks and absence. The 360 minutes are net available time.</li>
-      <li>Different door types. Every door is the same.</li>
+      <li>Different products. Every part is the same bracket.</li>
       <li>All times and quantities are illustrative training numbers, not data from a real plant.</li>
     </ul>
     <h2 class="lf-h2">Terms used</h2>
@@ -735,7 +735,7 @@ footer{padding:72px 0 40px}
       <div><dt>Takt time</dt><dd>Net available production time divided by customer demand. The pace the customer requires.</dd></div>
       <div><dt>Cycle time</dt><dd>The time one operator needs for their steps on one part.</dd></div>
       <div><dt>Line balancing</dt><dd>Sharing the work steps between operators so that no one is much slower than the others.</dd></div>
-      <div><dt>Overproduction</dt><dd>Making more or earlier than the customer orders. Here the hooks move at takt, so the line cannot run ahead of the orders.</dd></div>
+      <div><dt>Overproduction</dt><dd>Making parts faster than the customer orders them. They pile up as stock. The line here stops building four parts ahead.</dd></div>
     </dl>
     <p class="lf-p" style="margin-top:28px">The other Lean Games are <a href="/lean-games/">in the catalogue</a>. Related courses: <a href="/lean-sensei/line-balancing/">Line balancing</a> and <a href="/lean-sensei/theory-of-constraints/">Theory of Constraints</a>.</p>
   </div>
@@ -849,8 +849,8 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="hk/hk-engine.js?v=hk15"></script>
-<script type="module" src="hk/hk-ui.js?v=hk15"></script>
+<script src="hk/hk-engine.js?v=hk20"></script>
+<script type="module" src="hk/hk-ui.js?v=hk20"></script>
 <script src="/nav.js"></script>
 <!-- pk-theme-js-removed --><script src="/library-nav.js"></script></body>
 </html>
