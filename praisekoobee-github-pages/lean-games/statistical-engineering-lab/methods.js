@@ -40,7 +40,7 @@ export function analyze(k,rows,y,x,target,confidence,settings={}){
   const f=groups.length-1,d=n-groups.length,e=sum(groups.map(g=>g.ss)),b=sum(groups.map(g=>g.n*(g.m-m)**2))
   check(f>0&&groups.every(g=>g.n>=2),'Use two or more groups with at least two readings each.')
   check(e>0,'Within-group variation is zero. The pooled F test is undefined.')
-  const F=b/f/(e/d),pv=jStat.centralF.cdf(1/F,d,f)
+  const F=b/f/(e/d),pv=F===0?1:jStat.centralF.cdf(1/F,d,f)
   tables.push(['Analysis of variance',['Source','DF','Adj SS','Adj MS','F','P'],[['Factor',f,b,b/f,F,pv],['Error',d,e,e/d],['Total',n-1,b+e]]],['Model summary',['S','R² (%)','Adjusted R² (%)'],[[Math.sqrt(e/d),100*b/(b+e),100*(1-e/d/((b+e)/(n-1)))]]])
   model.note=(pv<p?'Evidence of different means. Use simultaneous comparisons to locate the differences.':'Insufficient evidence of different means.')+' Pooled F test at α = '+fmt(p)+'.'
   const critical=jStat.studentt.inv(1-p/2,d)
