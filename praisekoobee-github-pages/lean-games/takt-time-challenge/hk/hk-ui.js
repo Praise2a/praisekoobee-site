@@ -1,6 +1,6 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XF } from "./hk-view.js?v=hk13";
-import { RATE, XM, CAGE, DOCK } from "./hk-const.js?v=hk13";
+import { createView, X, XF } from "./hk-view.js?v=hk15";
+import { RATE, XM, CAGE, DOCK } from "./hk-const.js?v=hk15";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -57,7 +57,7 @@ function chip(id, cls) { const e = document.createElement("div"); e.className = 
 chip("takt", "tk"); chip("ship", "sh"); chip("truck", "tr"); chip("aside", "sh"); chip("fin", "gt");
 function placeChips() {
   if (!view) return; const lv = HK.level(G.level), an = G.counts ? HK.analyse(lv, G.counts) : null, show = G.level > 1, narrow = stage.clientWidth < 700;
-  X.forEach((x, i) => { const e = chips["s" + i]; e.style.display = show ? "" : "none"; if (!show) return; const p = view.project(x + 2.6, view.stackTop(i) + 0.5, 1.5), t = an.times[i], over = t > an.takt + 1e-9; e.textContent = f1(t) + " min" + (over ? " \u25B2" : ""); e.classList.toggle("bad", over); pos(e, p); });
+  X.forEach((x, i) => { const e = chips["s" + i]; e.style.display = show ? "" : "none"; if (!show) return; const p = view.project(x - 3.7, view.stackTop(i) + 0.5, 1.5), t = an.times[i], over = t > an.takt + 1e-9; e.textContent = f1(t) + " min" + (over ? " \u25B2" : ""); e.classList.toggle("bad", over); pos(e, p); });
   const tk = chips.takt; tk.style.display = show && !narrow ? "" : "none"; if (show) { tk.textContent = "Takt line " + f1(an.takt) + " min"; pos(tk, view.project(X[0] + 0.3, view.taktHeight() + 0.2, 1.5), 0, 0); }
   chips.ship.style.display = narrow ? "none" : ""; chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped doors"; pos(chips.ship, view.project(DOCK.ramp0 - 1.6, 0.1, DOCK.z + 3.0));
   { const ti = view.truckInfo(), e = chips.truck; if (!ti || narrow) e.style.display = "none"; else { e.style.display = ""; e.textContent = ti.text; pos(e, view.project(Math.min(ti.x, DOCK.ramp0 + 1.5) - 3.2, 4.4, DOCK.z + 2.5), 0, 0); } }
