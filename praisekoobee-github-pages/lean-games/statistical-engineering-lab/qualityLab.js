@@ -40,12 +40,29 @@ export function quality(k,y,x,z,w,param,table,level){
    ensure(n<=param,'Required sample exceeds lot size at row '+(i+1)+'. Review quality levels or use full inspection.')
    const c=(A+B+(Q(.1)-Q(.05))/Math.sqrt(n))/2
    const pa=p=>normal.cdf((Q(p/1e6)-c)*Math.sqrt(n),0,1)
-   return {n,c,pa}
+   const critical=(Q(.05)*B+Q(.10)*A)/(Q(.05)+Q(.10))
+   const required=Math.ceil((1+critical**2/2)*((Q(.05)+Q(.10))/(A-B))**2)
+   // Integrate over the chi-distributed sample SD for the noncentral t acceptance probability.
+   const df=required-1,root=Math.sqrt(df),start=Math.max(0,root-9),step=(root+9-start)/256
+   function estimated(p){
+    const z=Q(p/1e6),factor=Math.sqrt(required)
+    let num=0,den=0
+    for(let j=0;j<=256;j++){
+     const t=start+j*step
+     if(!t)continue
+     const weight=(j===0||j===256?1:j%2?4:2)*Math.exp((df-1)*Math.log(t/root)-(t*t-df)/2)
+     num+=weight*normal.cdf((z-critical*t/root)*factor,0,1)
+     den+=weight
+    }
+    return num/den
+   }
+   return {n,c,pa,critical,required,estimated}
   })
   table('Generated Plan(s)',['AQL ppm','RQL ppm','LSL','Historical StDev','Sample Size','Critical Distance (k Value)','Minimum sample mean'],plans.map(({n,c},i)=>[y[i],x[i],z[i],w[i],n,c.toFixed(5),z[i]+w[i]*c]))
   table('Operating Characteristics',['Plan','Defectives Per Million','Probability Accepting','Probability Rejecting','AOQ','ATI'],plans.flatMap(({n,pa},i)=>[y[i],x[i]].map(v=>[i+1,v,pa(v),1-pa(v),v*pa(v)*(1-n/param),n+(param-n)*(1-pa(v))])))
+  table('Estimated Standard Deviation · Comparison',['Plan','Sample Size','Critical Distance (k Value)','P(accept | AQL)','P(accept | RQL)','Lot check'],plans.map(({required,critical,estimated},i)=>[i+1,required,critical.toFixed(5),estimated(y[i]),estimated(x[i]),required>param?'Exceeds lot size':estimated(x[i])>.10||estimated(y[i])<.95?'Review achieved risks':'Meets risk targets']))
   const t=Array.from({length:101},(_,i)=>Math.min(999999,2*x[0])*i/100)
-  return {chart:{kind:'line',x:t,y:t.map(v=>v?plans[0].pa(v):1),probability:true,xlabel:'Defectives Per Million · Plan 1',ylabel:'Probability of Acceptance'},note:'Known historical σ only. Producer risk 0.05 and consumer risk 0.10. Accept when the sample mean meets the minimum. Average outgoing quality and average total inspection assume rejected lots receive rectifying inspection. Use a separate estimated-σ plan if historical σ is unavailable.'}
+  return {chart:{kind:'line',x:t,y:t.map(v=>v?plans[0].pa(v):1),primary:'Known σ',otherName:'Estimated σ',other:t.map(v=>v?plans[0].estimated(v):1),probability:true,xlabel:'Defectives Per Million · Plan 1',ylabel:'Probability of Acceptance'},note:'Producer risk 0.05 and consumer risk 0.10. Accept when the sample mean meets the minimum. Average outgoing quality and average total inspection assume rejected lots receive rectifying inspection. For estimated σ, use the second plan and accept when (sample mean − LSL) / sample standard deviation ≥ its k value. The noncentral t probabilities use numerical integration. Check achieved risks before use. Approximate sample sizing can exceed the nominal consumer risk. Never apply a plan that exceeds lot size.'}
  }
  ensure(param>0,'Predefine a positive absolute equivalence margin.')
  const labels=[...new Set(z)].sort()

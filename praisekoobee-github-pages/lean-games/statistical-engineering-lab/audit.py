@@ -44,7 +44,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 3. SPC and capability — paired T², generalized variance and MEWMA checks against NumPy. MEWMA uses an external UCL. Johnson quantile search reproduced CalciumContent.MWX p-values 0.046 and 0.986. Additional datasets remain open.
 4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Full distribution choices and multi-panel comparisons remain open.
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
-6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
+6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans use published formulas and numerical integration verified against the noncentral t distribution.
 7. DOE — coded and factored uncoded equations, ANOVA, effect plots, residual panels, lack-of-fit when estimable, two-response grid optimization and confirmation. Split-plot inference, arbitrary mixture constraints and desktop comparisons remain open.
 8. Worksheet and graph editor — practice plots support editing. Extend to all report types.
 9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.

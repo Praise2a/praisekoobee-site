@@ -2,7 +2,7 @@ import {reportFile,decorate} from './workbookReport.js?v=report43'
 import {academy} from './exams.js?v=desk42'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=doe44'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=j41'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=var45'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
