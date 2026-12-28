@@ -31,7 +31,7 @@ with sync_playwright() as pw:
  def nav(i):p.locator('nav[aria-label=Study] button').nth(i).click()
  for i in range(7):
   nav(i)
-  p.evaluate("""()=>{let b=document.getElementById('one');for(let i=0;i<500&&!b.disabled;i++)b.click()}""")
+  p.evaluate("""()=>{let b=document.getElementById('one');for(let i=0;i<500&&!document.getElementById('count').textContent.includes('Complete');i++)b.click()}""")
   check('#report')
   if i in (0,5,6):
    assert 'ANOVA' in p.inner_text('#report') or 'Analysis of Variance' in p.inner_text('#report')

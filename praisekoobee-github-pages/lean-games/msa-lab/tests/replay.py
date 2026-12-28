@@ -13,10 +13,13 @@ with sync_playwright() as pw:
             page.evaluate("""phase=>{
                 const el=id=>document.getElementById(id)
                 function finish(){
-                    for(let i=0;i<500&&!el('one').disabled;i++)el('one').click()
-                    if(!el('count').textContent.includes('Complete')||el('auto').disabled||
+                    for(let i=0;i<500&&!el('count').textContent.includes('Complete');i++)el('one').click()
+                    if(!el('count').textContent.includes('Complete')||el('auto').disabled||el('one').disabled||document.querySelector('#setup select:disabled')||
                        !el('part').textContent.includes(phase)) throw Error('completion')
                 }
+                finish()
+                el('one').click()
+                if(!el('count').textContent.startsWith('1 /')||document.querySelector('#setup select:enabled'))throw Error('manual replay')
                 finish()
                 const result=el('report').innerText
                 el('auto').click()
@@ -32,5 +35,12 @@ with sync_playwright() as pw:
             }""",phase)
             if phase=='Initial':
                 page.locator('#decision button').nth(action).click()
+        if i==0:
+            for field in ['parts','ops','reps','tol','method']:
+                page.select_option('#'+field,index=2 if field=='method' else 0)
+            assert page.inner_text('#count').startswith('0 / 20 ')
+            assert not page.locator('#report .metrics').count()
+            page.click('#one')
+            assert page.inner_text('#count').startswith('1 / 20 ')
     print('Passed replay and resume for all 14 runs')
     browser.close()

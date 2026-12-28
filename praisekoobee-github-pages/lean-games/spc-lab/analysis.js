@@ -113,7 +113,7 @@ function controlOutput(title,axis,points,mode){
   let d=''
   points.forEach((p,i)=>{
    if(p[key]==null)return
-   const y=Y(p[key]),start=!i||p.restart&&(!variable||showGates)
+   const y=Y(p[key]),start=!i||p.restart&&(!variable||byStage&&showGates)
    if((attr||variable)&&name)d+=(start?'M'+X(i-.5)+' '+y:'V'+y)+'H'+X(i+.5)
    else if(name)d+=(start?'M'+X(i-.5)+' '+y+'H'+X(i):'L'+X(i)+' '+y)+(i===count-1||points[i+1]?.restart?'H'+X(i+.5):'')
    else if(p[key]!=null)d+=(start||points[i-1][key]==null?'M':'L')+X(i)+' '+y

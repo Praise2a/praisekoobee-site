@@ -109,13 +109,13 @@ function step(){
  const i=shift()+1,on=i>=7&&!repaired
  const bias=on?[Math.min(.19,(i-6)*.012),.125,0,0][scenario]:0
  const r=group(mid+bias+offset,on&&scenario===2?.122:.035)
- Object.assign(r,lot(rows.length,on&&scenario!==3?(scenario===0?Math.min(1,(i-6)/10):1):0));scan=performance.now();if(windowStart===rows.length&&plan===2)r.v=null
+ Object.assign(r,lot(rows.length,on&&scenario!==3?(scenario===0?Math.min(1,(i-6)/10):1):0));scan=performance.now()
  rows.push(r);r.reason=signal(rows.length-1)
  notice='Sample '+i+' recorded. Review both charts before intervening.'
  if(r.reason||r.x.some(bad)){
  pause();log((r.reason||'Sample outside specification')+'. Review the run sheet and inspect the line.')
  }
- if(i===30){pause();notice='Shift complete. '+(r.reason?r.reason+'. ':'')+'Review capability and export the run sheet.'}
+ if(i===30){pause();notice='Shift complete. '+(r.reason?r.reason+'. ':'')+'Export the run sheet before starting a new shift with Run shift or Next sample.'}
  render()
 }
 function money(){return ledger().reduce((a,[,q,p])=>a+q*p,0)}
@@ -135,7 +135,7 @@ function wallStages(){
  return stages
 }
 function wallControls(stages){
- const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Tests restart at shift start and after each intervention.'
+ const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Lines connect across stage dividers. Tests restart at shift start and after each intervention.'
  const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
  return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits"><option>Fixed baseline</option><option '+(byStage?'selected':'')+'>Estimate by stage</option></select></label></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
 }
@@ -262,7 +262,7 @@ function render(){
  $('count').textContent=shift()+' / 30';document.querySelector('progress').value=shift()
  $('status').textContent=notice;$('status').className=r.reason&&!held?'alert':''
  $('run').textContent=timer?'Ⅱ Pause':'▶ Run shift'
- $('run').disabled=held||done;$('step').disabled=held||!!timer||done
+ $('run').disabled=held;$('step').disabled=held||!!timer
  $('quick').textContent=$('run').textContent;$('quick').disabled=$('run').disabled
  $('ticker').hidden=!shift()&&!timer;$('ticker').textContent=notice
  $('hold').disabled=held||done||!shift()
@@ -273,8 +273,8 @@ function render(){
  document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab))
  view()
 }
-$('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}
-$('step').onclick=step
+$('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{if(shift()===30)reset();crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}
+$('step').onclick=()=>{if(shift()===30)reset();step()}
 $('hold').onclick=()=>{
  pause();held=true;holds++;minutes+=4;checked=false
  $('cause').selectedIndex=0;$('evidence').textContent=clues[causeIndex()]
@@ -285,7 +285,7 @@ $('fix').onclick=()=>{if(active())repaired=true;held=false;repairs++;minutes+=12
 $('release').onclick=()=>{held=false;log('Line released without changes. Continue sampling.');render()}
 $('adjust').onclick=()=>{offset+=target-rows.at(-1).m;tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
 $('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
-document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;notice='Sampling paused. Select Run shift to continue.';render()})
+document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;if(shift()<30&&!held)notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
  const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})

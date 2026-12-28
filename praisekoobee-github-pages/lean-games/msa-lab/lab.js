@@ -66,9 +66,9 @@ function update(){
  $('display').textContent=count?value(t.y)+(k===4?'':' mm'):'READY'
  $('count').textContent=count+' / '+plan.length+' readings'+(done?' · Complete':'')
  document.querySelector('progress').value=count/plan.length
- $('one').disabled=done||!!clock;$('csv').disabled=!count
+ $('one').disabled=!!clock;$('csv').disabled=!count
  $('auto').textContent=clock?'Pause':'Run study'
- $('setup').querySelectorAll('select').forEach(e=>e.disabled=count>0||!!clock)
+ $('setup').querySelectorAll('select').forEach(e=>e.disabled=!!clock||(count>0&&!done))
  plant?.update({running:!!clock,readingStation:$('camera').value,reading:$('display').textContent,inspect:count?performance.now():0,values:{speed:18},change:!clock&&count?{station:$('camera').value,start:performance.now(),label:$('display').textContent}:null})
  if($('book').open||done||!count)writeSheet()
  if(done)finish()
@@ -83,13 +83,14 @@ $('auto').onclick=()=>{
  $('coach').textContent='Collecting measurements. Pause to review individual readings.'
  update()
 }
-$('one').onclick=tick;$('reset').onclick=()=>start();$('csv').onclick=()=>csv(modes[k][0],sheet())
+$('one').onclick=()=>{if(count===plan.length)start(fixed);tick()}
+$('reset').onclick=()=>start();$('csv').onclick=()=>csv(modes[k][0],sheet())
 function finish(){
  const a=report(k,plan,P,O,R,method,T)
  if(k===0&&Number.isFinite(a.score))window.dispatchEvent(new CustomEvent('mill-evidence',{detail:a.score}))
  plant?.update({call:a.issue?'gage':''})
  $('heading').textContent=modes[k][0]+' · '+(fixed?'Confirmation':'Results')
- $('coach').innerHTML='Study complete. Run study again or <a href="#results">review results ↓</a>'
+ $('coach').innerHTML='Study complete. Export results before changing settings or starting again. <a href="#results">Review results ↓</a>'
  $('report').innerHTML=(fixed?'<div class="call">'+a.metric+' · Before '+f(first.score)+' → After '+f(a.score)+'. '+(a.score<first.score?'The metric improved.':'No improvement on this metric.')+' Review the remaining risks before release.</div>':'')+'<div class="call">'+a.interpret+'</div>'+a.html+
  (k===4||k===3?'':plot('Gage run chart · reading order (mm)',[plan.map(t=>t.y)],seq(count,i=>i+1)))
  graphIndex($('report'))
