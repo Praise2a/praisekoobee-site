@@ -92,3 +92,19 @@ body footer{--line:#c7d8e0;--muted:#364f64;--paper:#15334d;--accent:#00685e;--bo
 @media(max-width:1099px){body .nav .navcta.btn{display:none}}
 @media print{body .nav,body .menu,body footer{display:none!important}}
 #plot,#plot svg,#lesson,#learning,#study,#fieldwork{scroll-margin-top:92px}
+#assessments{background:white;border:1px solid #ccdbe3;border-radius:6px;margin:10px auto;padding:14px;max-width:100%;grid-column:1/-1}
+#assessments summary{color:#104a79;font-weight:700;cursor:pointer}
+#examBody .bar{flex-wrap:wrap;gap:12px;align-items:end}
+#examBody fieldset{margin:16px 0;border:1px solid #ccdae1;min-width:0}
+#examBody fieldset label{display:block;padding:7px;font-weight:400}
+#examBody input[type=radio]{width:auto;vertical-align:middle;margin-right:7px}
+#examBody legend{font-weight:bold;color:#144b74}
+@media print{#assessments{display:none}}
+#practiceDesk{margin:20px 0;padding:16px;background:#f4f8fb;border:1px solid #c9dae7;border-radius:6px;min-width:0}
+#practiceDesk .bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+#practiceDesk label{max-width:100%}
+#practiceDesk svg{display:block;width:100%;margin:14px auto;background:white}
+#practiceDesk [role=status]{color:#075e61;font-weight:bold;margin:10px 0}
+#practiceDesk button{max-width:100%}
+@media print{#practiceDesk .bar,#practiceDesk button{display:none}}
+#main [hidden]{display:none!important}

@@ -1,3 +1,4 @@
+import {practicalIds} from './practice.js?v=desk42'
 import {esc} from './plot.js?v=steps23'
 // Original lesson indices are stable because progress is saved with these IDs.
 const legacy=[
@@ -63,7 +64,7 @@ export function learning({topics,lessons,fieldwork,done,finished,openTask,openLa
       const b=document.createElement('button');b.textContent=(pass?'✓ ':'')+label;b.onclick=onclick;row.append(b)
      }
      o.labs.forEach(i=>add(o.labs.length>1?lessons[i][0]:'Browser lab',done.has(i),()=>openLab(i)))
-     if(o.field>=0)add(o.stage===5?'Open project':'Minitab practice',finished(o.field),()=>openTask(o.field))
+     if(o.field>=0)add(o.stage===5?'Open project':practicalIds.includes(o.field)?'Interactive practice':'Minitab practice',finished(o.field),()=>openTask(o.field))
      section.append(row)
     }
    }

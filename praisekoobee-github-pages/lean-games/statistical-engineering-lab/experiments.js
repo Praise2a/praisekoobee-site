@@ -1,3 +1,4 @@
+import {diagnostics,uncoded,optimize} from './doeOutput.js?v=doe44'
 // Fixed teaching designs. Run order is randomized within the design restrictions.
 const ids=n=>Array.from({length:n},(_,i)=>i)
 const sum=v=>v.reduce((a,b)=>a+b,0)
@@ -96,7 +97,7 @@ export function estimate(type,runs){
  const fit=(x,block=1)=>dot(b,Object.values(terms(type,x,block)))
  const pred=matrix.map(v=>dot(v,b)),sse=sum(pred.map((v,i)=>(y[i]-v)**2)),sst=sum(y.map(v=>(v-avg(y))**2))
  const df=y.length-names.length
- return {names,b,fit,pred,sse,df,r2:sst?100*(1-sse/sst):null}
+ return {names,b,fit,pred,sse,df,R,r2:sst?100*(1-sse/sst):null}
 }
 function grid(type,fit,goal,target){
  const points=[]
@@ -115,7 +116,7 @@ function grid(type,fit,goal,target){
  })
  const start=isMix(type)?0:-1
  svg+='<circle cx="'+(70.5+best.i*7)+'" cy="'+(303.5-best.j*7)+'" r="6" stroke="#9f241d" stroke-width="2" fill="white"/><text x="65" y="323">'+start+'</text><text x="345" y="323">1</text><text x="45" y="306">'+start+'</text><text x="45" y="26">1</text><text x="205" y="343">A</text><text x="20" y="163">B</text><text x="380" y="75">Fitted response</text><text x="380" y="102">Light · '+round(lo)+'</text><text x="380" y="128">Dark · '+round(hi)+'</text><text x="380" y="171" fill="#9f241d">○ Selected point</text><text x="380" y="195">Fit = '+round(best.y)+'</text></svg>'
- return {svg,best}
+ return {svg,best,points}
 }
 const tab=(headers,rows)=>'<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 export function experiment(index,host,download){
@@ -140,13 +141,22 @@ export function experiment(index,host,download){
    out.innerHTML='<h3>Smaller-is-better signal to noise (dB)</h3>'+tab(['Factor','−1','0','+1','Delta'],effects.map((v,i)=>['ABCD'[i],...v.map(round),round(Math.max(...v)-Math.min(...v))]))+'<p>Candidate A–D levels '+levels.join(', ')+'. Additive S/N prediction '+round(predicted)+' dB. Verify with three fresh noise trials.</p>'+tab(['Run','Mean loss','S/N'],runs.map((r,i)=>[i+1,round(avg(r.y)),round(sn[i])]))
    return
   }
-  const {names,b,fit,pred,sse,df,r2}=estimate(type,runs)
+  const model=estimate(type,runs),{names,b,fit,pred,sse,df,r2}=model
   out.innerHTML='<h3>Fitted model · coded units</h3><p>Residual DF '+df+' · SSE '+round(sse)+' · R² '+(r2==null?'undefined':round(r2)+'%')+'</p>'+(df?'':'<p>No residual degrees of freedom. Replicate before drawing conclusions about error.</p>')+tab(['Term','Coefficient'],names.map((n,i)=>[n,round(b[i])]))+'<details><summary>Fits and residuals</summary>'+tab(['Run','Response','Fit','Residual'],runs.map((r,i)=>[i+1,r.y[0],round(pred[i]),round(r.y[0]-pred[i])]))+'</details>'
+  out.insertAdjacentHTML("beforeend",diagnostics(type,runs,model,tab))
+  if(!isMix(type))uncoded(out,model)
   if(!$('goals').hidden){
    const target=$('goalValue').valueAsNumber,goal=$('designGoal').value
    if(goal==='target'&&!Number.isFinite(target)){out.insertAdjacentHTML('beforeend','<p>Enter a numeric target.</p>');return}
-   const {svg,best}=grid(type,fit,goal,target)
+   const {svg,best,points}=grid(type,fit,goal,target)
    out.insertAdjacentHTML('beforeend','<h3>Response map</h3>'+svg+'<p>Selected A, B, C = '+best.x.map(round).join(', ')+'. Fitted response '+round(best.y)+'. Search uses '+(isMix(type)?'feasible fractions on a 0.025 grid.':'A and B from −1 to +1 in steps of 0.05 at C = 0.')+' This is a grid candidate. Confirm it on new runs.</p>')
+   optimize(out,type,runs,points,estimate,goal,target,tab,best)
+   const secondary=out.querySelector('textarea')
+   secondary.addEventListener('input',()=>{
+    edited=true
+    const data=secondary.value.trim().split(/[\s,]+/).map(Number)
+    if(data.length===runs.length&&data.every(Number.isFinite))runs.forEach((r,i)=>r.secondary=data[i])
+   })
    $('mapSVG').hidden=false
   }
  }
@@ -155,6 +165,8 @@ export function experiment(index,host,download){
   if(!Number.isInteger(reps)||reps<1||reps>8||!Number.isSafeInteger(seed)){$('designStatus').textContent='Enter 1–8 replicates and an integer seed.';return}
   if(edited&&!confirm('Replace your edited run sheet with newly generated responses?'))return
   type=$('designType').value;runs=generate(type,reps,seed);edited=false
+  runs.forEach((r,i)=>r.secondary=round(5+1.4*r.x[0]+r.x[1]**2-.6*r.x[2]+.07*Math.sin(i)))
+  $('designResults').innerHTML=''
   const names=ids(runs[0].x.length).map(j=>'ABCDEFG'[j])
   headers=['Run','Std',type==='split'?'Whole plot':type==='fold'?'Stage':'Block',...names,...(type==='l9'?['Y₁','Y₂','Y₃']:['Y'])]
   $('designStatus').textContent=designs[type][0]+' · '+runs.length+' runs · '+designs[type][1]
@@ -165,7 +177,12 @@ export function experiment(index,host,download){
  $('generate').onclick=build
  $('designTable').oninput=e=>{const d=e.target.dataset;runs[d.run].y[d.pos]=e.target.valueAsNumber;edited=true;analyze()}
  $('designGoal').onchange=$('goalValue').oninput=analyze
- $('planCSV').onclick=()=>download('experiment.csv',Papa.unparse([headers,...runs.map((r,i)=>[i+1,r.std,r.block,...r.x,...r.y.map(v=>Number.isFinite(v)?v:'')])]),'text/csv')
- $('mapSVG').onclick=()=>download('fitted-response.svg',$('designResults').querySelector('svg').outerHTML,'image/svg+xml')
+ $('planCSV').onclick=()=>{
+  const secondary=el.querySelector('#designResults textarea')
+  const extras=secondary?secondary.value.trim().split(/[\s,]+/).map(Number):[]
+  if(secondary&&(extras.length!==runs.length||!extras.every(Number.isFinite))){$('designStatus').textContent='Complete the second response for each run before export.';return}
+  download('experiment.csv',Papa.unparse([[...headers,...(secondary?['Y2']:[])],...runs.map((r,i)=>[i+1,r.std,r.block,...r.x,...r.y.map(v=>Number.isFinite(v)?v:''),...(secondary?[extras[i]]:[])])]),'text/csv')
+ }
+ $('mapSVG').onclick=()=>download('fitted-response.svg',$('designResults').querySelector('svg[aria-label="Fitted response map"]').outerHTML,'image/svg+xml')
  build()
 }

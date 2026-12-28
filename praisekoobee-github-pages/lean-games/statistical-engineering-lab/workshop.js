@@ -1,3 +1,10 @@
+import {variableRoles} from './teaching.js?v=learn46'
+import {johnson,johnsonGraph} from './johnson.js?v=j41'
+import {multi,multiRun,multiFile,treePlot} from './multiLab.js?v=multi40'
+import {lifeFiles,life} from './lifeLab.js?v=life39'
+import {plans,quality,bones} from './qualityLab.js?v=var45'
+import {joint,jointChart} from './multivariateSPC.js?v=joint36'
+import {regress,regression} from './regressionLab.js?v=reg35'
 import {advanced,anova} from './advancedAnova.js?v=av34'
 import {control,controlPlot} from './control.js?v=bw33'
 import {capability,capabilityPlot} from './capability.js?v=bw33'
@@ -6,14 +13,14 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=av34'
+import {modules} from './modules.js?v=var45'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
- param:({analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
+ return {file:key==='johnson'?['Pipe-CoatWeight.csv',['Coat_g_m2']]:multi[key]?multiFile:lifeFiles[key]?lifeFiles[key]:plans[key]?plans[key]:joint.includes(key)?['Pipe-Dimensions.csv',['OD_mm','Wall_mm','Sample']]:regress.includes(key)?['Pipe-Cure.csv',['Cure_min','Coating_um','Pull_MPa','Grade','Defect','Thickness_mm']]:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ param:({johnson:['P-value criterion',.1],accelerate:['Use temperature (°C)',40],demoLife:['Confidence (%)',95],claims:['Forecast months',12],growth:['Observation end (h)',1000],variablesPlan:['Lot size',2500],crossover:['Equivalence margin',.05],mewma:['Upper control limit',10],selection:['Alpha to enter and remove',.15],saturate:['Starting rate',.3],analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
  const {cols,param,key}=extra
@@ -25,7 +32,27 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(advanced[key]){
+ if(key==='johnson'){
+  $('ylabel').textContent='Measurement (Y)'
+ }else if(multi[key]){
+  cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel'][i]).textContent=key==='lda2'&&!i?'Group (Y)':'Variable '+(i+1))
+ }else if(lifeFiles[key]){
+  const names=lifeFiles[key][1]
+  cols.forEach((c,i)=>$(['ylabel','xlabel','gageExtraLabel'][i]).textContent=names[c].replaceAll('_',' '))
+ }else if(plans[key]){
+  $('confidence').hidden=key!=='precisionN'
+  $('standardCol').parentElement.hidden=cols.length<4
+  const names={precisionN:['Planning standard deviation','Margin of error'],fishbone:['Potential cause','Category','Verification action'],variablesPlan:['AQL (ppm)','RQL (ppm)','Lower specification limit','Historical standard deviation'],crossover:['Period 1','Period 2','Sequence']}[key]
+  names.forEach((v,i)=>$(['ylabel','xlabel','gageExtraLabel','standardLabel'][i]).textContent=v)
+ }else if(joint.includes(key)){
+  $('ylabel').textContent='Characteristic (X₁)'
+  $('xlabel').textContent='Characteristic (X₂)'
+  $('gageExtraLabel').textContent='Subgroup ID'
+ }else if(regress.includes(key)){
+  $('ylabel').textContent='Response (Y)'
+  $('xlabel').textContent='Predictor (X₁)'
+  $('gageExtraLabel').textContent='Predictor (X₂)'
+ }else if(advanced[key]){
   $('ylabel').textContent=key==='multiY'?'Response (Y₁)':'Response (Y)'
   $('xlabel').textContent='Factor (X₁)'
   $('gageExtraLabel').textContent=advanced[key]
@@ -42,7 +69,7 @@ export function setup(extra,columns,$,sample){
  if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra','standardCol'][i]).value=c)
 }
 export function guidePlus(a,columns){
- const vars=a.cols.map((c,i)=>(a.key==='multiY'?['Y₁','X₁','Y₂']:['Y','X₁','X₂','X₃'])[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
+ const vars=a.cols.map((c,i)=>variableRoles(a)[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
  const opt=a.param?' Default '+a.param.join(' = ')+'.':''
  return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="'+(a.file?.[0]||'Pipe-Operations.csv')+'" download>example worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
 }
@@ -56,7 +83,7 @@ function ranks(a){
 const ties=a=>sum(unique(a).map(v=>{const t=a.filter(x=>x===v).length;return t**3-t}))
 const requireValue=(v,msg='Insufficient variation. Check the selected columns.')=>{if(!v)throw Error(msg)}
 const show=v=>typeof v==='number'?fmt(v):esc(v??'')
-export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
+export function workshop(a,rows,headers,indices,param,specs=[47,50,53],level=95){
  const {key:k,cols,family}=a,is=(...keys)=>keys.includes(k)
  const n=rows.length,I=seq(n),ids=indices.slice(0,cols.length)
  requireValue(n>=4&&new Set(ids).size===cols.length&&ids.every(i=>headers[i]),'Select distinct input columns and at least four rows.')
@@ -68,8 +95,8 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
+ const cat=multi[k]?.includes(0)||is('fishbone','ordinal3','nominal3','missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=multi[k]?.includes(1)||is('fishbone')||advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,multi[k]?.includes(2)||is('fishbone','crossover')||joint.includes(k)||is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group&&!rollStudy(k)&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -102,7 +129,25 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(advanced[k]){
+ if(k==='johnson'){
+  const result=johnson(y,param,table)
+  chart=result.chart;note=result.note
+ }else if(multi[k]){
+  const result=multiRun(k,[y,x,z].slice(0,ids.length),[yn,xn,zn].slice(0,ids.length),table)
+  chart=result.chart;note=result.note
+ }else if(lifeFiles[k]){
+  const result=life(k,y,x,z,param,table,stats)
+  chart=result.chart;note=result.note
+ }else if(plans[k]){
+  const result=quality(k,y,x,z,ids.length>3?col(3,false):[],param,table,level)
+  chart=result.chart;note=result.note
+ }else if(joint.includes(k)){
+  const result=jointChart(k,y,x,z,yn,xn,zn,param,table)
+  chart=result.chart;note=result.note
+ }else if(regress.includes(k)){
+  const result=regression(k,y,x,z,yn,xn,zn,table,param)
+  chart=result.chart;note=result.note
+ }else if(advanced[k]){
   const result=anova(k,y,x,z,yn,xn,zn,table,stats)
   chart=result.chart;note=result.note
  }else if(rollStudy(k)){
@@ -640,6 +685,8 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
 }
 
 export function figure({chart:c},title,color){
+ if(c.johnson)return johnsonGraph(c.johnson,title);  if(c.tree)return treePlot(c)
+ if(c.branches)return bones(c.branches)
  if(c.bwPanels)return controlPlot({panels:c.bwPanels},title,color)
  if(c.bwFit)return capabilityPlot({...c.bwFit,combined:true},title,color,c.yn)
  if(c.expanded)return msaPlot(c.expanded,title,color)
@@ -692,11 +739,21 @@ export function figure({chart:c},title,color){
   line(99,Y(t),719,Y(t),'#dde2e9');text(90,Y(t)+4,short(t),12,'end')
   if(c.cumulative)text(729,Y(t)+4,j*20+'%',12,'start')
  }
- const ticks=labels||kind==='bar'||x0===x1?unique(sorted(x)):seq(6).map(i=>x0+(x1-x0)*i/5),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
+ const ticks=c.joint?unique(seq(6).map(i=>Math.round(x0+(x1-x0)*i/5))):labels||kind==='bar'||x0===x1?unique(sorted(x)):seq(6).map(i=>x0+(x1-x0)*i/5),stride=Math.max(1,Math.ceil(ticks.length/(labels?7:9)))
  ticks.forEach((t,i)=>{if(i%stride===0)text(X(t),377,labels?String(labels[i]).slice(0,11):short(t),12)})
  text(410,411,c.xlabel.slice(0,72),15)
  svg+='<text transform="translate(20 215) rotate(-90)" text-anchor="middle">'+esc(c.ylabel.slice(0,38))+'</text>'
- refs.forEach(v=>line(99,Y(v),719,Y(v),refs.length>1?red:green,1.5))
+ if(!c.joint&&Number.isFinite(c.center))line(99,Y(c.center),719,Y(c.center),green,1.5)
+ if(c.joint){
+  const marks=[['UCL',refs[1],red]]
+  if(c.center!==null)marks.push(['CL',c.center,green],['LCL',refs[0],red])
+  let last=58
+  for(const [name,v,hue] of marks){
+   last=Math.max(last+16,Y(v)+4)
+   line(99,Y(v),719,Y(v),hue,1.5)
+   text(723,last,name+'='+short(v),11,'start',hue)
+  }
+ }else refs.forEach(v=>line(99,Y(v),719,Y(v),refs.length>1?red:green,1.5))
  if(c.mark>=x0&&c.mark<=x1)line(X(c.mark),70,X(c.mark),355,orange,2)
  const path=(a,t)=>{svg+='<polyline fill="none" stroke="'+t+'" stroke-width="1.8" points="'+a.map((v,i)=>v==null?'':X(x[i])+','+Y(v)).join(' ')+'"/>'}
  if(kind==='line'||kind==='step')path(y,color)
@@ -707,6 +764,7 @@ export function figure({chart:c},title,color){
  y.forEach((v,i)=>{
   if(v==null)return
   const a=X(x[i]),b=Y(v),w=500/x.length
+  if(c.pointNames)text(a,b-8,c.pointNames[i].slice(0,22),11,a<164?'start':a>655?'end':'middle')
   const tip='<title>'+esc(labels?.[i]??fmt(x[i]))+' · '+fmt(v)+'</title>'
   if(kind==='step'&&i>0&&i%2===0&&y[i-1]===v)line(a,b-4,a,b+4,color,1.4)
   if(margin)for(const sign of [-1,1]){
