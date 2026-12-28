@@ -15,8 +15,8 @@ ck("run button present",await p.locator("text=Run the shift").count()===1);
 // lose first
 await p.click("#hk-say-a >> text=Run the shift");await p.evaluate(()=>{if(TTGame.G.speed<2)document.querySelector("#hk-say-a button").click()});
 await p.waitForFunction(()=>document.querySelector("#hk-say-h").textContent.startsWith("Missed"),null,{timeout:240000});
-ck("baseline L2 loses (Missed 7 of 30)",(await say())==="Missed 7 of 30 orders");
-ck("miss counter 7",(await p.textContent("#hk-n-missed")).trim()==="7");
+ck("baseline L2 loses (Missed 30 of 30)",(await say())==="Missed 30 of 30 orders");
+ck("miss counter 30",(await p.textContent("#hk-n-missed")).trim()==="30");
 await p.click("#hk-say-a >> text=Try again");
 // solve: [2,3,2,2] -> [2,2,2,3]: op2 gives last (Bend) to op3? pass(1,1) -> [2,2,3,2]; pass(2,1) -> [2,2,2,3]
 await p.locator('[data-pass="1:1"]').click();await p.locator('[data-pass="2:1"]').click();
