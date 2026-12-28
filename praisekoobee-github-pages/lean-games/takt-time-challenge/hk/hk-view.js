@@ -1,0 +1,238 @@
+/* Takt Time Challenge, "Catch the Hook": the 3D scene. It only draws what the engine has worked out; it decides nothing.
+   Hooks on the overhead conveyor are customer orders. Parts are made along the bench line and hung on the hooks at the ship gate. */
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
+import { applySky } from "/lean-games/lg-sky.js";
+import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
+
+export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
+export const XG = 18, XE = 20.2;                      // ship gate, end of the overhead run
+const RAIL_Y = 8.4, BELT_Y = 1.0, BELT_Z = -0.6, STK_DX = 2.6, STK_Z = 1.5, PLINTH = 0.5, HEIGHT_PER_MIN = 1.15, HOOK_GAP = 5.0;
+const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x45b07c, 0xd16fa6, 0x3fb8b0];
+const col = (h) => new THREE.Color(h);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+const VM = { matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.2 }), metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.85 }), glow: new THREE.MeshBasicMaterial({ vertexColors: true }) };
+class Mb {
+  constructor() { this.l = { matte: [], paint: [], metal: [], glow: [] }; }
+  tint(g, c) { const k = col(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; }
+  box(w, h, d, x, y, z, c, k) { let g; const m = Math.min(w, h, d); if (m >= 0.28) { const r = Math.min(0.07, m * 0.22), sh = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r; sh.moveTo(-a, -b - r); sh.lineTo(a, -b - r); sh.absarc(a, -b, r, -Math.PI / 2, 0); sh.lineTo(a + r, b); sh.absarc(a, b, r, 0, Math.PI / 2); sh.lineTo(-a, b + r); sh.absarc(-a, b, r, Math.PI / 2, Math.PI); sh.lineTo(-a - r, -b); sh.absarc(-a, -b, r, Math.PI, Math.PI * 1.5); g = new THREE.ExtrudeGeometry(sh, { depth: d - 2 * r, bevelEnabled: true, bevelThickness: r, bevelSize: 0.0001, bevelSegments: 1, curveSegments: 3 }); g.translate(0, 0, -(d - 2 * r) / 2); } else g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); this.l[k || "paint"].push(this.tint(g, c)); return this; }
+  cyl(rt, rb, h, x, y, z, c, k, rx, rz, seg) { const g = new THREE.CylinderGeometry(rt, rb, h, seg || 14); if (rx) g.rotateX(rx); if (rz) g.rotateZ(rz); g.translate(x, y, z); this.l[k || "metal"].push(this.tint(g, c)); return this; }
+  build(parent, shadow) { Object.keys(this.l).forEach((k) => { if (!this.l[k].length) return; const g = mergeGeometries(this.l[k].map((q) => (q.index ? q.toNonIndexed() : q)), false), m = new THREE.Mesh(g, VM[k]); m.castShadow = shadow !== false && k !== "glow"; m.receiveShadow = k !== "glow"; parent.add(m); }); return parent; }
+}
+function canvasTex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+
+export function createView(canvas, stage) {
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
+  const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const compact = window.matchMedia("(max-width:900px), (pointer:coarse)").matches;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2); renderer.setPixelRatio(MAXPR);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(); applySky(THREE, scene);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
+  scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x5d6670, 0.6));
+  const sun = new THREE.DirectionalLight(0xfff0d8, 2.8); sun.position.set(-16, 34, 24); sun.target.position.set(6, 0, -2); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 26, bottom: -26, near: 5, far: 100 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
+
+  /* ---- building and floor ---- */
+  const n0 = scene.children.length;
+  plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  const n1 = scene.children.length;
+  plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
+  const dim = (from, to, f) => scene.children.slice(from, to).forEach((o) => o.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); (typeof f === 'number' ? m.material.color.multiplyScalar(f) : m.material.color.multiply(f)); } })); dim(n0, n1, 0.62); dim(n1, scene.children.length, new THREE.Color(0.3, 0.46, 0.66));
+  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced }); fleet.motion = !reduced;
+
+  /* ---- bench line: belt, benches and machines ---- */
+  const stat = new Mb();
+  { // belt
+    stat.box(XG - X[0] + 8, 0.12, 0.95, (X[0] - 5 + XG) / 2 + 0.0, BELT_Y - 0.08, BELT_Z, 0x232a30, "matte");
+    stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z + 0.5, 0xaab2b9, "metal"); stat.box(XG - X[0] + 8, 0.16, 0.07, (X[0] - 5 + XG) / 2, BELT_Y, BELT_Z - 0.5, 0xaab2b9, "metal");
+    for (let x = X[0] - 5; x < XG + 3; x += 3.2) { stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z + 0.4, 0x59626a); stat.box(0.12, BELT_Y - 0.18, 0.12, x, (BELT_Y - 0.18) / 2, BELT_Z - 0.4, 0x59626a); }
+    for (let x = X[0] - 5; x < XG + 3; x += 0.7) stat.cyl(0.05, 0.05, 0.86, x, BELT_Y - 0.02, BELT_Z, 0x7d8892, "metal", Math.PI / 2, 0, 8);
+  }
+  const NAVY = 0x2f6aa8, TEAL = 0x1cb9aa, GREY = 0x5a6670, LG = 0xcfd6dc, YEL = 0xf1c232, ORG = 0xe0654f;
+  X.forEach((x, i) => {
+    stat.box(5.2, 0.9, 2.0, x, 0.45, -2.9, 0xc9d0d6); stat.box(5.3, 0.1, 2.1, x, 0.95, -2.9, 0x2c343b, "metal");   // bench
+    stat.box(0.5, 0.5, 0.06, x + 1.6, 1.8, -3.5, 0x10151a); stat.box(0.12, 0.7, 0.12, x + 1.6, 1.3, -3.5, 0x59626a);  // monitor
+    if (i === 0) { // laser cutter
+      stat.box(0.35, 2.3, 2.2, x - 1.7, 2.1, -2.9, NAVY); stat.box(0.35, 2.3, 2.2, x + 1.1, 2.1, -2.9, NAVY); stat.box(3.5, 0.5, 0.6, x - 0.3, 3.1, -2.9, NAVY);
+      stat.box(0.6, 0.8, 0.5, x - 0.4, 2.5, -2.9, ORG); stat.box(0.05, 1.0, 0.05, x - 0.4, 1.7, -2.9, 0xff6a55, "glow");
+    }
+    if (i === 1) { // press brake
+      stat.box(0.6, 3.0, 1.5, x - 1.5, 2.2, -3.0, NAVY); stat.box(0.6, 3.0, 1.5, x + 1.5, 2.2, -3.0, NAVY); stat.box(3.6, 0.8, 1.4, x, 3.5, -3.0, NAVY);
+      stat.cyl(0.3, 0.3, 1.1, x, 2.6, -3.0, 0xaab2b9, "metal"); stat.box(2.4, 0.35, 0.8, x, 1.9, -3.0, 0x424b53, "metal"); stat.box(2.4, 0.2, 0.9, x, 1.25, -3.0, 0x6c7680, "metal");
+    }
+    if (i === 2) { // weld cell with robot arm
+      stat.box(3.8, 0.1, 1.7, x, 1.05, -2.9, 0x2a3138, "metal"); stat.cyl(0.4, 0.5, 0.6, x - 1.0, 1.4, -3.3, 0x39414a, "metal");
+      stat.cyl(0.18, 0.18, 1.6, x - 1.0, 2.2, -3.3, YEL); stat.box(1.5, 0.22, 0.22, x - 0.3, 2.95, -3.3, YEL); stat.box(0.15, 0.7, 0.15, x + 0.45, 2.55, -3.3, 0x39414a, "metal"); stat.box(0.12, 0.12, 0.12, x + 0.45, 2.15, -3.3, 0x7fd6ff, "glow");
+      stat.box(0.08, 2.4, 0.08, x - 2.4, 1.2, -1.9, YEL); stat.box(0.08, 2.4, 0.08, x + 2.4, 1.2, -1.9, YEL); stat.box(4.8, 0.08, 0.08, x, 2.4, -1.9, YEL);
+    }
+    if (i === 3) { // inspection and packing
+      stat.box(2.2, 0.08, 1.4, x - 0.6, 1.04, -2.9, 0x2a3138, "metal"); stat.box(0.2, 1.6, 0.2, x - 1.5, 1.9, -3.4, 0xaeb6bd, "metal"); stat.box(1.8, 0.14, 0.2, x - 0.7, 2.7, -3.4, 0xaeb6bd, "metal");
+      stat.box(1.1, 0.9, 1.0, x + 1.7, 1.45, -3.0, 0xb8905a, "matte"); stat.box(1.1, 0.9, 1.0, x + 1.7, 2.35, -3.0, 0xc29a62, "matte");
+    }
+    stat.box(5.6, 0.04, 0.2, x, 0.05, 1.9, YEL, "matte");                                      // floor marking in front of the station
+    stat.box(1.5, 0.5, 1.5, x + STK_DX, PLINTH / 2, STK_Z, 0x2b3640); stat.box(0.1, 5.8, 0.1, x + STK_DX - 0.62, 3.4, STK_Z - 0.55, 0x44525e, "metal"); stat.box(0.1, 5.8, 0.1, x + STK_DX + 0.62, 3.4, STK_Z - 0.55, 0x44525e, "metal");                         // plinth the work stack stands on
+  });
+  { // gate roller table, ship gate frame and the loading end
+    stat.box(5.0, 0.14, 1.1, XG - 2.2, BELT_Y - 0.08, BELT_Z, 0x232a30, "matte");
+    for (let x = XG - 4.6; x < XG + 0.4; x += 0.6) stat.cyl(0.06, 0.06, 1.0, x, BELT_Y, BELT_Z, 0xc3cbd2, "metal", Math.PI / 2, 0, 8);
+    for (const dz of [-1.0, 1.0]) stat.box(0.34, 3.7, 0.34, XG, 1.85, BELT_Z + dz, YEL);
+    stat.box(0.4, 0.4, 2.34, XG, 3.9, BELT_Z, YEL); stat.box(0.2, 0.6, 1.7, XG, 4.4, BELT_Z, NAVY); stat.box(0.05, 0.3, 1.3, XG - 0.12, 4.4, BELT_Z, TEAL, "glow");
+    stat.box(7.5, 0.18, 6.0, XE + 5.5, 0.09, 0.2, 0x39454f, "matte"); stat.box(7.5, 0.02, 0.2, XE + 5.5, 0.19, -2.8, YEL, "glow");      // pallet area
+  }
+  { // overhead rail with posts
+    stat.box(44, 0.4, 0.42, 4, RAIL_Y + 0.35, BELT_Z, 0x2a3946, "metal"); stat.box(44, 0.1, 0.8, 4, RAIL_Y + 0.58, BELT_Z, 0x48708f, "metal");
+    for (let x = -16; x <= 24; x += 8) { stat.box(0.3, RAIL_Y + 0.5, 0.3, x, (RAIL_Y + 0.5) / 2, -4.9, 0x3b5266); stat.box(0.3, 0.3, 4.6, x, RAIL_Y + 0.55, -2.6, 0x3b5266); }
+    stat.box(0.5, 1.2, 1.4, -17.2, RAIL_Y + 0.3, BELT_Z, 0x2a3946);      // where the orders come in
+    stat.box(0.5, 1.2, 1.4, 24.6, RAIL_Y + 0.3, BELT_Z, 0x2a3946);
+  }
+  stat.build(scene);
+
+  /* ---- people ---- */
+  const SK = [0xe0b090, 0xc58c6a, 0x8d5a3c, 0xf0c8a8];
+  function person(vestC, hatC, skin) {
+    const g = new THREE.Group(), M = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.7 : r, metalness: m || 0 }), add = (geo, mat, x, y, z, par) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; (par || g).add(o); return o; };
+    const dark = M(0x232b33), shirt = M(0xe9eef1), vest = M(vestC, 0.55), skinM = M(skin, 0.6), hat = M(hatC, 0.35, 0.05);
+    [-0.14, 0.14].forEach((dx) => { add(new THREE.CapsuleGeometry(0.115, 0.62, 4, 10), dark, dx, 0.46, 0); add(new THREE.BoxGeometry(0.2, 0.1, 0.34), M(0x15191d), dx, 0.05, -0.05); });
+    add(new THREE.CapsuleGeometry(0.27, 0.34, 4, 12), shirt, 0, 1.18, 0).scale.set(1, 1, 0.68);
+    add(new THREE.CapsuleGeometry(0.295, 0.26, 4, 12), vest, 0, 1.15, 0).scale.set(1, 1, 0.76);
+    const stripe = add(new THREE.TorusGeometry(0.29, 0.03, 6, 20), M(0xeaf3ff, 0.3, 0.2), 0, 1.0, 0); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 0.76, 1);
+    add(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 10), skinM, 0, 1.55, 0);
+    add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0);
+    const dome = add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, 1.73, 0); add(new THREE.CylinderGeometry(0.235, 0.235, 0.025, 20), hat, 0, 1.735, -0.02); add(new THREE.BoxGeometry(0.34, 0.05, 0.16), hat, 0, 1.745, -0.2); void dome;
+    add(new THREE.BoxGeometry(0.3, 0.07, 0.04), M(0x9fd8ee, 0.1, 0.1), 0, 1.7, -0.165);
+    const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.08, 10, 8), M(0x2f6f9f), 0, -0.34, 0, fo); return { sh, fo }; });
+    g.userData.arms = arms; return g;
+  }
+  const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 0.2, 0, 0.9); g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
+  const sparks = [0, 1, 2, 3].map(() => new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd36b })));
+  sparks[0].position.set(X[0] - 0.4, 1.35, -2.9); sparks[2].position.set(X[2] + 0.45, 1.3, -3.2);
+  sparks[1].position.set(X[1], 1.5, -3.0); sparks[3].position.set(X[3] - 0.6, 1.3, -2.9); sparks[1].material.color.setHex(0xaef0ff); sparks[3].material.color.setHex(0x6bff9c); sparks.forEach((q) => { q.visible = false; scene.add(q); });
+  const laser = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, 0.06), new THREE.MeshBasicMaterial({ color: 0xff5a45 })); laser.position.set(X[0] - 0.4, 1.8, -2.9); laser.visible = false; scene.add(laser);
+
+  /* ---- work stacks (one block per work step) ---- */
+  const HK = window.HK, blockGeo = new THREE.BoxGeometry(1, 1, 1);
+  const blocks = new THREE.InstancedMesh(blockGeo, new THREE.MeshPhysicalMaterial({ roughness: 0.22, metalness: 0.15, clearcoat: 0.8, clearcoatRoughness: 0.15 }), HK.TASKS.length); blocks.castShadow = blocks.receiveShadow = true; blocks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const bcol = new THREE.Color(); HK.TASKS.forEach((t, i) => blocks.setColorAt(i, bcol.setHex(TASK_COL[i]))); scene.add(blocks);
+  const bpos = HK.TASKS.map(() => ({ x: 0, y: 0, h: 1, tx: 0, ty: 0, th: 1 })); let layoutSet = false;
+  const rulers = X.map((x) => { const m = new Mb(); m.box(0.08, 1, 0.08, -0.75, 0, 0, TEAL, "glow"); m.box(0.08, 1, 0.08, 0.75, 0, 0, TEAL, "glow"); m.box(1.5, 0.08, 0.08, 0, 0, 0, TEAL, "glow"); const g = new THREE.Group(); m.build(g, false); g.position.set(x + STK_DX, 0, STK_Z); scene.add(g); return g; });
+  const tlineM = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, emissive: 0x1aa598, emissiveIntensity: 0.9 }), tline = new THREE.Mesh(new THREE.BoxGeometry(1, 0.16, 0.16), tlineM), tband = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); scene.add(tline, tband);
+  { const x0 = X[0] + STK_DX - 1.6, x1 = X[3] + STK_DX + 1.6; tline.scale.x = x1 - x0; tline.position.x = (x0 + x1) / 2; tline.position.z = STK_Z; tband.scale.set(x1 - x0, 1.2, 1); tband.position.set((x0 + x1) / 2, 0, STK_Z - 0.01); }
+  let taktH = 3.45, stackTop = X.map(() => PLINTH);
+
+  /* ---- hooks, parts, crates ---- */
+  function tagTex() { const c = document.createElement('canvas'); c.width = 256; c.height = 160; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 160); g.fillStyle = '#10222c'; g.fillRect(0, 0, 256, 38); g.fillStyle = '#fff'; g.font = '700 28px sans-serif'; g.textAlign = 'center'; g.fillText('ORDER', 128, 29); g.fillStyle = '#10222c'; g.lineWidth = 8;  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+  const HMAX = 16, hookMat = new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.35, metalness: 0.8 });
+  const carriers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.7, 0.45, 0.7), hookMat, HMAX), rods = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.9, 0.1), hookMat, HMAX),
+    hooksJ = new THREE.InstancedMesh(new THREE.TorusGeometry(0.4, 0.07, 8, 18, Math.PI * 1.4), hookMat, HMAX),
+    tags = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 1.2, 0.1), new THREE.MeshStandardMaterial({ roughness: 0.5, map: tagTex() }), HMAX),
+    flags = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 1.6, 0.12), new THREE.MeshStandardMaterial({ color: 0xff4d3d, emissive: 0x661008, roughness: 0.5 }), HMAX);
+  [carriers, rods, hooksJ, tags, flags].forEach((m) => { m.frustumCulled = false; m.castShadow = true; scene.add(m); });
+  const PMAX = 60, partGeo = new THREE.BoxGeometry(1.1, 0.3, 0.8), parts = new THREE.InstancedMesh(partGeo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 }), PMAX); parts.frustumCulled = false; parts.castShadow = true; scene.add(parts);
+  const lipGeo = new THREE.BoxGeometry(1.1, 0.4, 0.14), lips = new THREE.InstancedMesh(lipGeo, parts.material, PMAX); lips.frustumCulled = false; lips.castShadow = true; scene.add(lips);
+  const crates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), new THREE.MeshStandardMaterial({ color: 0xb8905a, roughness: 0.9 }), 60); crates.castShadow = true; scene.add(crates);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshBasicMaterial({ color: 0x555f68 })); lamp.position.set(XG, 4.2, BELT_Z + 1.1); scene.add(lamp);
+
+  /* ---- camera ---- */
+  const cam = new THREE.PerspectiveCamera(27, 1.7, 0.5, 600);
+  const controls = new OrbitControls(cam, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 12; controls.maxDistance = 90; controls.enablePan = true; controls.screenSpacePanning = true;
+  controls.minAzimuthAngle = -0.9; controls.maxAzimuthAngle = 0.9;
+  const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
+  let tween = null; const ease = (t) => t * t * (3 - 2 * t);
+  function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(24, Math.min(70, 21 / (0.244 * aspect))); HOME.p.set(4.6, 7.6 + d * 0.12, d); HOME.t.set(4.6, 2.4, -1); }
+  fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
+
+  /* ---- state the page gives us ---- */
+  const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
+  const api = { fps: 0, state: S, home, camera: cam };
+  api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
+  api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
+  api.setClock = (t) => { S.clock = t; };
+  api.hooksShown = () => S.hv || []; api.showRulers = (on) => { rulers.forEach((r) => { r.visible = on; }); tline.visible = tband.visible = on; }; api.stackTop = (i) => stackTop[i]; api.taktHeight = () => taktH;
+  api.project = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam), W = stage.clientWidth, H = stage.clientHeight; return { x: (v.x * 0.5 + 0.5) * W, y: (1 - (v.y * 0.5 + 0.5)) * H, behind: v.z > 1 }; };
+
+  function layoutBlocks(instant) {
+    const g = HK.groups(S.counts); let id = 0; stackTop = X.map(() => PLINTH);
+    g.forEach((grp, i) => { let y = PLINTH; grp.forEach((t) => { const h = t.min * HEIGHT_PER_MIN - 0.06, b = bpos[HK.TASKS.findIndex((q) => q.id === t.id)]; b.tx = X[i] + STK_DX; b.ty = y + h / 2 + 0.03; b.th = h; if (instant) { b.x = b.tx; b.y = b.ty; b.h = b.th; } y += t.min * HEIGHT_PER_MIN; id++; }); stackTop[i] = y; });
+    rulers.forEach((r) => { r.position.y = taktH; r.children.forEach((m) => { m.scale.y = 1; }); });
+    rulers.forEach((r) => { r.position.y = taktH; r.scale.set(1, 1, 1); }); tline.position.y = taktH; tband.position.y = taktH - 0.6;
+  }
+  layoutBlocks(true);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), SC = new THREE.Vector3(1, 1, 1), tmpC = new THREE.Color();
+  const setM = (mesh, i, x, y, z, sx, sy, sz) => { P.set(x, y, z); SC.set(sx || 1, sy || 1, sz || 1); M.compose(P, Q, SC); mesh.setMatrixAt(i, M); };
+  const hide = (mesh, from) => { for (let i = from; i < mesh.count; i++) setM(mesh, i, 0, -50, 0, 0.0001, 0.0001, 0.0001); };
+
+  let freeClock = 0;
+  function draw(dt) {
+    const sim = S.sim, t = S.clock, tk = S.takt, v = HOOK_GAP / tk, T0 = sim ? sim.T0 : S.T0;
+    // blocks glide to their place
+    const a = 1 - Math.exp(-dt * 9);
+    bpos.forEach((b, i) => { b.x += (b.tx - b.x) * a; b.y += (b.ty - b.y) * a; b.h += (b.th - b.h) * a; setM(blocks, i, b.x, b.y, STK_Z, 1.0, b.h, 1.0); });
+    blocks.instanceMatrix.needsUpdate = true;
+    // hooks
+    const k0 = Math.max(0, Math.ceil((t + (XG - 24.2) / v - T0) / tk)), k1 = Math.floor((t + (XG + 17) / v - T0) / tk), N = sim ? sim.N : 1e9; let n = 0; const missedFlag = []; S.hv = [];
+    for (let k = k0; k <= k1 && k < N && n < HMAX; k++, n++) {
+      const due = T0 + k * tk, x = XG + (t - due) * v, h = sim ? sim.hooks[k] : null;
+      setM(carriers, n, x, RAIL_Y, BELT_Z); setM(rods, n, x, RAIL_Y - 1.05, BELT_Z); P.set(x, RAIL_Y - 2.0, BELT_Z); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -0.7); M.compose(P, Q, new THREE.Vector3(1, 1, 1)); hooksJ.setMatrixAt(n, M); Q.identity();
+      setM(tags, n, x, RAIL_Y - 0.55, BELT_Z + 0.5); S.hv.push({ k, x, state: h && t >= due ? (h.caught ? 'caught' : 'missed') : 'open' });
+      let c = 0xe9b44c; if (h && t >= due) c = h.caught ? 0x34c77b : 0xff4d3d; tags.setColorAt(n, tmpC.setHex(c));
+      if (h && !h.caught && t >= due) setM(flags, n, x - 0.65, RAIL_Y + 0.05, BELT_Z + 0.5); else setM(flags, n, 0, -50, 0, 0.0001, 0.0001, 0.0001);
+    }
+    [carriers, rods, hooksJ, tags, flags].forEach((m) => { hide(m, n); m.instanceMatrix.needsUpdate = true; }); if (tags.instanceColor) tags.instanceColor.needsUpdate = true;
+    // parts
+    let np = 0, crateN = 0; const busy = X.map(() => false);
+    if (sim) {
+      const m = sim.times.length, hungOf = {}; sim.hooks.forEach((h) => { if (h.caught) hungOf[h.unit] = h; });
+      const waitRank = (arr, u, cond) => { let r = 0; for (const o of arr) { if (o.k < u.k && cond(o)) r++; } return r; };
+      for (const u of sim.units) {
+        if (np >= PMAX) break; const first = u.s[0]; if (t < first - 0.001) continue;
+        const hk = hungOf[u.k]; let x = X[0], y = BELT_Y + 0.28, z = BELT_Z, frac = 0, hung = false;
+        if (hk && t >= hk.due) { // on its hook
+          const hx = XG + (t - hk.due) * v; if (hx > XE + 0.2) { continue; } x = hx; y = RAIL_Y - 2.7; z = BELT_Z; frac = 1; hung = true;
+        } else {
+          let placed = false;
+          for (let i = 0; i < m && !placed; i++) {
+            if (t >= u.s[i] && t < u.f[i]) { x = X[i] - 0.2; frac = i / m + ((t - u.s[i]) / (u.f[i] - u.s[i])) / m; busy[i] = true; placed = true; }
+            else if (t >= u.f[i] && (i + 1 < m ? t < u.s[i + 1] : !hk || t < hk.due)) {
+              frac = (i + 1) / m; const toX = i + 1 < m ? X[i + 1] - 2.1 - 0.8 * waitRank(sim.units, u, (o) => t >= o.f[i] && t < o.s[i + 1]) : XG - 0.85 * waitRank(sim.units, u, (o) => t >= o.done && !(hungOf[o.k] && t >= hungOf[o.k].due));
+              const into = clamp01((t - u.f[i]) / 0.7); x = X[i] + (toX - X[i]) * ease(into); placed = true;
+              if (i + 1 === m && hk && t > hk.due - 0.9) { const lift = clamp01((t - (hk.due - 0.9)) / 0.9); x = XG; y = BELT_Y + 0.28 + (RAIL_Y - 2.7 - BELT_Y - 0.28) * ease(lift); }
+            }
+          }
+          if (!placed && t < u.s[0]) continue; if (!placed) { x = X[0] - 2.4 - 0.8 * waitRank(sim.units, u, (o) => t < o.s[0] && t >= o.s[0] - 99); }
+        }
+        const e = frac; tmpC.setHex(0xb4bcc5).lerp(col(0x1fc7b3), clamp01(e)); parts.setColorAt(np, tmpC); lips.setColorAt(np, tmpC);
+        const tilt = hung ? Math.sin(t * 2 + u.k) * 0.04 : 0; const bend = hung ? 1 : clamp01((frac - 0.42) * 8), zz = hung ? BELT_Z + 0.69 : (y > BELT_Y + 0.4 ? BELT_Z + 0.69 * clamp01((y - BELT_Y - 0.28) / 2) : z); const K = hung ? 2.1 : 1.6; setM(parts, np, x, y, zz, K, K, K); setM(lips, np, x, y + 0.2 * K * bend, zz - 0.33 * K, K, K * Math.max(bend, 0.0001), K); np++; void tilt;
+      }
+      sim.hooks.forEach((h) => { if (h.caught && t >= h.due + (XE - XG) / v && crateN < 60) { const i = crateN++, col6 = i % 6, row = Math.floor(i / 6) % 2, layer = Math.floor(i / 12); setM(crates, i, XE + 2.6 + col6 * 1.0, 0.18 + 0.35 + layer * 0.72, -2.2 + row * 1.0 + 0.3); } });
+    }
+    hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
+    hide(crates, crateN); crates.instanceMatrix.needsUpdate = true; crates.count = 60;
+    parts.count = lips.count = PMAX;
+    workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = performance.now() / 1000 * 4 + W.ph; W.arms[1].sh.rotation.x = -1.0 * a - 0.12 + Math.sin(ph) * 0.35 * a; W.arms[0].sh.rotation.x = -0.9 * a - 0.1 + Math.sin(ph + 2) * 0.3 * a; W.arms[1].fo.rotation.x = -0.5 * a; W.arms[0].fo.rotation.x = -0.45 * a; W.g.rotation.y = 0; });
+    sparks.forEach((q, i) => { q.visible = busy[i] && !reduced; q.scale.setScalar(0.7 + 0.8 * Math.abs(Math.sin(performance.now() / 70 + i * 3))); }); laser.visible = busy[0] && !reduced;
+    // gate lamp: shows the last order for a moment
+    let lampC = 0x555f68; if (sim) { for (const h of sim.hooks) { if (t >= h.due && t < h.due + 1.0) { lampC = h.caught ? 0x34ff8a : 0xff4d3d; } } } lamp.material.color.setHex(lampC);
+    // the takt rulers glow when a stack is over
+    rulers.forEach((r, i) => { const over = stackTop[i] > taktH + 0.001; r.children.forEach((m) => { m.visible = true; }); r.userData.over = over; });
+  }
+
+  /* ---- loop ---- */
+  let last = performance.now(), fr = 0, acc = 0;
+  api.tick = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now; fr++; acc += dt; if (acc > 1.5) { api.fps = fr / acc; fr = 0; acc = 0; }
+    if (tween) { tween.t = Math.min(1, tween.t + dt / 0.9); const e = ease(tween.t); cam.position.lerpVectors(tween.p0, HOME.p, e); controls.target.lerpVectors(tween.t0, HOME.t, e); if (tween.t >= 1) tween = null; }
+    controls.update(); fleet.update && fleet.update(dt); if (!S.sim) { freeClock += dt * 2.5; S.clock = freeClock; }
+    draw(dt); renderer.render(scene, cam);
+  };
+  api.freeRun = (on) => { if (on) { S.sim = null; } };
+  function resize() { const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+  window.addEventListener("resize", () => { resize(); if (!tween) { const keep = cam.position.clone(); void keep; } }); resize();
+  return api;
+}

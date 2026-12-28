@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Takt Time Challenge: Can your factory keep up with customer demand? | Praise Koobee</title>
-<meta name="description" content="Play a production supervisor in a 3D steel components factory. Calculate takt time, find the bottleneck.">
+<title>Takt Time Challenge: Catch the Hook | Praise Koobee</title>
+<meta name="description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/takt-time-challenge/">
@@ -15,13 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Praise Koobee: operational excellence and strategy execution">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Takt Time Challenge: Can your factory keep up with customer demand? | Praise Koobee">
-<meta property="og:description" content="Play a production supervisor in a 3D steel components factory. Calculate takt time, find the bottleneck.">
+<meta property="og:title" content="Takt Time Challenge: Catch the Hook | Praise Koobee">
+<meta property="og:description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
-<meta name="twitter:title" content="Takt Time Challenge: Can your factory keep up with customer demand? | Praise Koobee">
-<meta name="twitter:description" content="Play a production supervisor in a 3D steel components factory. Calculate takt time, find the bottleneck.">
+<meta name="twitter:title" content="Takt Time Challenge: Catch the Hook | Praise Koobee">
+<meta name="twitter:description" content="A 3D steel components factory where each hook on an overhead conveyor is a customer order. Set the takt, share the work between four operators and catch every hook.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Takt Time Challenge."}]}</script>
-<link rel="stylesheet" href="../lean-games.css?v=leanqa1"><link rel="stylesheet" href="tt.css?v=leanqa1"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="../lean-games.css?v=leanqa1"><link rel="stylesheet" href="tt.css?v=hk1"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=a4c64c85"><script>document.documentElement.setAttribute("data-theme","light")</script></head>
 <body data-route="lg-1">
 <style>
@@ -662,124 +662,80 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-<article class="lf-page tt-page" id="view-lg-9">
-  <div class="tt-app" id="tt-app">
-    <div class="tt-head" role="banner">
-      <div class="tt-t"><b>Takt Time Challenge</b><span id="tt-mode" class="tt-pill">Round 1 of 10</span></div>
-      <label class="tt-f">Difficulty <select id="tt-diff"><option value="b">Beginner</option><option value="i" selected>Intermediate</option><option value="a">Advanced</option></select></label>
-      <div class="tt-f">Simulation clock <b id="tt-clock">Not started</b></div>
-      <div class="tt-f">Score <b id="tt-score">0 / 100</b></div>
-      <div class="tt-hb"><button type="button" class="lf-btn" id="tt-prog-b">My progress</button> <button type="button" class="lf-btn" id="tt-help">Help</button> <button type="button" class="lf-btn" id="tt-reset">Reset round</button></div>
+<article class="lf-page hk-page" id="view-lg-9">
+  <div class="hk-app" id="hk-app">
+    <div class="hk-head">
+      <div class="hk-title"><b>Takt Time Challenge</b><span>Catch the Hook</span></div>
+      <div class="hk-levels" id="hk-levels" role="group" aria-label="Levels"></div>
+      <div class="hk-hud" id="hk-hud" role="group" aria-label="Score for this run">
+        <div class="hk-n"><span>Takt time</span><b id="hk-n-takt">3.0 min</b></div>
+        <div class="hk-n"><span>Orders caught</span><b id="hk-n-caught">0</b></div>
+        <div class="hk-n"><span>Orders missed</span><b id="hk-n-missed">0</b></div>
+      </div>
+      <div class="hk-hb"><button type="button" class="hk-btn" id="hk-help">How to play</button><button type="button" class="hk-btn" id="hk-start-over">Start over</button></div>
     </div>
-    <section class="lf-app tt-main" id="tt-main" aria-label="Takt Time Challenge, a 3D steel components factory">
-      <div class="lf-stage" id="tt-stage" tabindex="0" aria-label="Factory view. Drag to orbit, scroll to zoom, arrow keys to pan. Press space to start, pause or resume the shift, 1 to 5 to focus a station, 0 to reset the view.">
-        <canvas id="tt-canvas" role="img" aria-label="A 3D steel components factory. Five stations along one conveyor: material preparation, cutting, forming, inspection and packaging, then a shipping dock. A board above the line shows takt time, customer due units and good units finished."></canvas>
-        <div id="tt-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The mission panel, controls and live numbers still work and use the same simulation.</div>
-        <div class="lf-lbls" id="tt-lbls" aria-hidden="true"></div>
-        <div class="tt-toast" id="tt-toast" role="status" hidden></div>
-      </div>
-      <div class="tt-top">
-        <div class="lf-topbar" role="toolbar" aria-label="Views">
-          <button class="lf-mbtn" id="tt-open-left" type="button" aria-expanded="false">Mission</button>
-          <button class="lf-chip" data-cam="all" type="button">Factory overview</button><button class="lf-chip" data-cam="top" type="button">Overhead</button><button class="lf-chip" data-cam="board" type="button">Takt board</button><button class="lf-chip" data-cam="dock" type="button">Dock</button>
-          <label class="lf-chip lf-chip-s tt-focus">Focus <select id="tt-focus" aria-label="Focus on a workstation"><option value="">Choose station</option><option value="s0">1 Material Preparation</option><option value="s1">2 Cutting</option><option value="s2">3 Forming</option><option value="s3">4 Inspection</option><option value="s4">5 Packaging</option></select></label>
-          <button class="lf-chip lf-chip-s" data-cam="all" type="button">Reset view</button>
-                  </div>
-        <div class="tt-pace" id="tt-pace" role="status" aria-label="Customer pace against actual output"></div>
-        <div class="tt-cmpbar" id="tt-cmpbar" hidden></div>
-      </div>
-      <div class="tt-bot">
-        <div class="tt-tp" role="group" aria-label="Run controls">
-          <button type="button" class="lf-btn pri" id="tt-start">Start</button>
-          <button type="button" class="lf-btn" id="tt-pause" hidden>Pause</button>
-          <button type="button" class="lf-btn pri" id="tt-resume" hidden>Resume</button>
-          <button type="button" class="lf-btn" id="tt-rrun" title="Clear the run and go back to an empty line">Reset run</button>
-          <span class="tt-spd" role="group" aria-label="Speed"><button type="button" class="lf-btn" data-speed="1" aria-pressed="true">1x</button><button type="button" class="lf-btn" data-speed="2" aria-pressed="false">2x</button><button type="button" class="lf-btn" data-speed="5" aria-pressed="false">5x</button><button type="button" class="lf-btn" data-speed="20" aria-pressed="false">20x</button></span>
-          <button type="button" class="lf-btn" id="tt-skip">Skip to end</button>
-          <button type="button" class="lf-btn" id="tt-replay">Replay</button>
-          <button type="button" class="lf-btn" id="tt-cmp">Compare results</button>
-          <button type="button" class="lf-btn" id="tt-exitsplit" hidden>Leave side by side</button>
-        </div>
-      </div>
-      <aside class="lf-panel lf-left tt-left" id="tt-left" aria-label="Mission">
-        <button type="button" class="tt-x" data-act="hidepanel" aria-label="Hide this panel">Hide &times;</button>
-        <div class="tt-mchips" id="tt-mchips" role="group" aria-label="Rounds"></div>
-        <div class="tt-body" id="tt-body"></div>
-        <div class="tt-nav" id="tt-nav"></div>
-      </aside>
-      <p class="sr-only" id="tt-sr" role="status" aria-live="polite"></p>
+    <div class="hk-say" id="hk-say">
+      <div class="hk-say-t"><h2 id="hk-say-h">Set the pace</h2><p id="hk-say-p" aria-live="polite"></p></div>
+      <div class="hk-say-a" id="hk-say-a"></div>
+    </div>
+    <section class="hk-stage" id="hk-stage" aria-label="3D factory: an overhead conveyor carries one hook for every customer order past four operators">
+      <canvas id="hk-canvas" tabindex="0" aria-label="3D factory view. Drag to turn the view, scroll to zoom. The same information is in the text above and the operator cards below."></canvas>
+      <div class="hk-labels" id="hk-labels" aria-hidden="true"></div>
+      <div class="hk-nogl" id="hk-nogl" hidden><p>This browser could not start 3D. The game still works in text: the numbers above and the operator cards below show everything that happens.</p></div>
+      <div class="hk-camrow"><button type="button" class="hk-btn hk-sm" id="hk-home">Reset view</button></div>
     </section>
-    <section class="tt-dock" id="tt-dock" aria-label="Live performance" data-tab="num">
-      <div class="tt-dtabs" role="tablist"><button type="button" role="tab" data-tab="num" aria-selected="true">Live performance</button><button type="button" role="tab" data-tab="chart" aria-selected="false">Charts</button><button type="button" class="tt-dhide" id="tt-dhide" aria-expanded="true">Hide numbers</button></div>
-      <div class="tt-dnum" id="tt-dnum"><div class="tt-demandc"><h2 class="tt-dh2">Customer demand</h2><div id="tt-demand"></div></div><div id="tt-tiles"></div></div>
-      <div class="tt-dchart" id="tt-dchart" hidden>
-        <div><h2 class="tt-dh2">Customer pace against output</h2><canvas id="tt-c1" aria-label="Line chart of units the customer has asked for against good units finished over the shift"></canvas><div class="tt-key"><i style="background:#e8b83a"></i>Customer pace (dashed) <i style="background:#3fd07f"></i>Good units finished</div></div>
-        <div><h2 class="tt-dh2">Station cycle times against takt</h2><canvas id="tt-c2" aria-label="Bar chart of station cycle times with the takt time as a dashed line"></canvas><div class="tt-key"><i style="background:#c9a961"></i>Slowest station <i style="background:#7f95a8"></i>Other stations <i style="background:#ffd23f"></i>Takt time</div></div>
-      </div>
-    </section>
+    <div class="hk-ops" id="hk-ops" aria-label="Operators"></div>
   </div>
-  <dialog id="tt-helpd" class="tt-dlg" aria-labelledby="tt-ht"><div class="tt-dlgi"><h2 id="tt-ht">How to play</h2>
-    <p>You are the production supervisor of a steel components plant. Ten rounds take you from one calculation to a full shift with breakdowns, scrap and several products. In every round the numbers you work with come from a real simulation of the five-station line, not from a lookup table.</p>
-    <ul><li><b>Left panel:</b> the round, one step at a time. Calculate, choose, then set up the line and run it.</li><li><b>Factory view:</b> drag to orbit, scroll to zoom, arrow keys to pan. The Station list and the camera buttons jump to a workstation. The board on the back wall shows takt time against what the customer wants and what the line has finished.</li><li><b>Live performance strip below the factory:</b> the customer demand and the live numbers for the shift, and a Charts tab. Each status shows a symbol and a word, never colour alone.</li><li><b>Run controls:</b> Start, Pause, Resume, speed, Skip to end, Replay. Space starts and pauses the shift when the factory view has focus. The H key hides the panels.</li></ul>
-    <p><b>The three ideas:</b> takt time is set by demand and available time. Cycle time is set by the process. Capacity decides whether the two can meet.</p>
-    <p>The pass mark is 80 out of 100. Every number is an illustrative training assumption. Progress is saved in this browser only.</p>
-    <p><button type="button" class="lf-btn pri" data-close>Close</button></p></div></dialog>
-  <dialog id="tt-cmpd" class="tt-dlg tt-dlg-w" aria-label="Compare results"></dialog>
-  <dialog id="tt-progd" class="tt-dlg" aria-label="My progress"></dialog>
-  <dialog id="tt-resd" class="tt-dlg" aria-label="Results"></dialog>
-
-  <div class="wrap" id="tt-root" style="padding:40px 24px 24px;max-width:1180px;margin:0 auto">
-    <p class="eyebrow">Lean Games</p>
-    <h2 class="lf-h2" style="margin-top:12px">What it shows</h2>
-    <p class="lf-p">Takt time is the pace at which a factory must deliver good units to meet customer demand. It is easy to calculate and easy to confuse with other times. This game keeps three ideas apart: <strong>takt time is set by demand</strong>, <strong>cycle time is set by the process</strong>, and <strong>capacity decides whether the process can meet the demand</strong>.</p>
-    <p class="lf-p">You play the production supervisor of a five-station steel components line. You calculate takt, find the bottleneck, spend a limited budget, run a real shift in 3D and read what happened. The factory responds to every decision: queues build, machines stop, and units the customer has asked for but the line has not made show up as red outlines near the dock.</p>
-    <h2 class="lf-h2">The ten rounds</h2>
-    <ol class="lf-p">
-      <li><strong>Calculate takt time.</strong> Net available time divided by demand.</li>
-      <li><strong>Identify the capacity gap.</strong> Find the bottleneck and compare theoretical capacity with demand.</li>
-      <li><strong>Run the baseline factory.</strong> Predict, run, and see where work piles up.</li>
-      <li><strong>Improve the bottleneck.</strong> Five options, a budget, and a test of each option on its own.</li>
-      <li><strong>Meet customer demand.</strong> Deliver 150 good units in a finite shift that starts with an empty line.</li>
-      <li><strong>Customer demand increases.</strong> Takt falls to 2.5 minutes and the constraint moves.</li>
-      <li><strong>Available production time changes.</strong> Extra breaks, a short shift, overtime and two shifts.</li>
-      <li><strong>Downtime and quality losses.</strong> Breakdowns, minor stops, slow running, scrap, rework and material shortages.</li>
-      <li><strong>Multi-product production.</strong> A mix of products with different work content and a changeover at forming.</li>
-      <li><strong>Final master challenge.</strong> Rising demand, uneven stations and losses on a limited budget, then a recommendation.</li>
-    </ol>
-    <h2 class="lf-h2">The data</h2>
-    <p class="lf-p">All numbers are illustrative and consistent with each other. None come from a real plant.</p>
-    <ul class="lf-p">
-      <li>Shift 8 hours (480 minutes) with 30 minutes of breaks, so net available production time is 450 minutes. Demand is 150 good units, so takt time is 450 / 150 = 3 minutes per good unit.</li>
-      <li>Station cycle times in minutes per unit: material preparation 2.0, cutting 2.5, forming 3.5, inspection 2.0, packaging 2.5. One unit at a time per station, one serial route. Forming is the bottleneck.</li>
-      <li>Theoretical capacity is 450 / 3.5 = 128.6 units. The simulated baseline shift finishes <strong>126</strong> whole units, because the line starts empty and the first unit needs 12.5 minutes to get through.</li>
-      <li>Improvement options and their costs (training assumptions): A forming method $12,000, B cutting speed $18,000, C packaging method $9,000, D second forming press $60,000 plus one operator, E material presentation $6,000, F planned maintenance $10,000, G mistake-proofing at forming $14,000. Overtime costs $1,500 per 30 minutes and is limited to 90 minutes. An extra operator costs $2,000.</li>
-      <li>Maintenance (F) is assumed to double the time between breakdowns and mistake-proofing (G) to halve scrap. These are assumptions, not measured results, and the game says so wherever it uses them.</li>
+  <dialog id="hk-helpd" class="hk-dlg" aria-labelledby="hk-ht"><div class="hk-dlgi">
+    <h2 id="hk-ht">How to play</h2>
+    <h3>What you see</h3>
+    <p>Each hook on the overhead conveyor is one customer order. The gap between hooks is takt time. A finished part has to be hung on every hook at the ship gate. A hook that goes by empty is a missed order.</p>
+    <h3>What you do</h3>
+    <p>The nine steps of making one bracket are shared between four operators, in order. Use the buttons on each operator card to pass a step to a neighbour. Keep every stack under the teal takt line, then press Run.</p>
+    <h3>What to watch</h3>
+    <p>Takt time comes from demand. It does not change when you move work. The slowest operator sets how fast the whole line can go.</p>
+    <p><button type="button" class="hk-btn pri" data-close>Got it</button></p></div></dialog>
+  <dialog id="hk-doned" class="hk-dlg" aria-labelledby="hk-dt"><div class="hk-dlgi">
+    <h2 id="hk-dt">You caught every order</h2>
+    <h3>What the game showed</h3>
+    <ul>
+      <li><b>Takt time is set by demand.</b> 360 minutes divided by 120 parts is 3 minutes. At 144 parts it is 2.5 minutes. Moving work or adding people did not change it.</li>
+      <li><b>Cycle time is set by the work.</b> Each operator's time is the sum of their steps. The slowest operator sets the pace of the line.</li>
+      <li><b>The line catches every order only if the slowest operator is at or under takt.</b> When demand rose, the same people and the same steps had to be re-balanced.</li>
+      <li><b>At exactly 2.5 minutes there is no spare time.</b> One more increase would need fewer steps, a faster method or another operator.</li>
     </ul>
+    <p><button type="button" class="hk-btn pri" data-close>Close</button> <button type="button" class="hk-btn" id="hk-again">Play again</button></p></div></dialog>
+  <div class="wrap hk-text" id="hk-root">
+    <p class="eyebrow">Lean Games</p>
+    <h2 class="lf-h2">What it shows</h2>
+    <p class="lf-p">Takt time is the pace the customer sets: the time available divided by the number of parts wanted. Cycle time is how long the work takes. This game puts the two side by side. The hooks are the customer's pace. The operators' stacks are the work. When the stacks are too tall, hooks go by empty.</p>
+    <h2 class="lf-h2">The three levels</h2>
+    <ol class="lf-p">
+      <li><strong>Set the pace.</strong> Work out the time between hooks from demand and available time.</li>
+      <li><strong>Catch every hook.</strong> Share nine steps between four operators so that nobody is slower than takt.</li>
+      <li><strong>Orders go up.</strong> Takt falls from 3.0 to 2.5 minutes. Only one way of sharing the steps still works.</li>
+    </ol>
     <h2 class="lf-h2">How the model works</h2>
     <ul class="lf-p">
-      <li>The simulation steps through the shift one second at a time. Each machine takes a unit from the queue in front of it, works for the unit's cycle time, and passes it on if the next queue has room. If not, the machine is blocked. If the queue is empty, the machine waits. Queue space between stations is limited.</li>
-      <li>Breakdowns, minor stops, scrap and rework are drawn from fixed random numbers tied to the machine or the unit. Buying an improvement therefore never changes which events happen, only what they cost. The baseline and your plan face identical events, and a shift always gives the same result.</li>
-      <li>The forming press with two machines shares one queue. Each press has its own operator. A machine without an operator cannot run, and the game will not let you start the shift in that state.</li>
-      <li>On-time completion compares each good unit with its due time. The customer pull starts when the first unit could have come through an empty line and then asks for one unit every takt time. A unit is on time if it is finished by its due time or, for the last units, by the end of the shift.</li>
-      <li>The simulation engine is a separate file from the 3D view. With 3D unavailable the numbers are the same.</li>
-      <li>Scoring is 100 points: takt calculation 20, bottleneck identification 20, capacity analysis 20, improvement decisions 20, customer demand fulfillment 20. Infeasible plans cannot earn full points and a plan that cannot run safely or within budget is not accepted.</li>
+      <li>One part is made per order. The nine steps take 10.0 minutes of work per part in total, and every step takes a whole multiple of half a minute.</li>
+      <li>Steps stay in their order. Each operator does a run of steps, and you can only pass the first step to the operator before or the last step to the operator after.</li>
+      <li>An operator's time per part is the sum of their steps. The line cannot make parts faster than its slowest operator.</li>
+      <li>The first hook reaches the ship gate 11 minutes into the shift, one minute after a part could first come through an empty line. Every later hook follows one takt time after the one before.</li>
+      <li>The line stops building when it is four parts ahead of the orders, so it does not pile up stock. A hook is caught if a finished part is waiting when it arrives.</li>
+      <li>Everything is deterministic: the same layout always gives the same result. The engine is a separate file from the 3D view.</li>
     </ul>
     <h2 class="lf-h2">What is not in the model</h2>
     <ul class="lf-p">
-      <li>Travel time between stations is not counted. Units move along the conveyor instantly in the model; the 3D view animates the move.</li>
-      <li>Breaks are not simulated. The clock counts net available time only.</li>
-      <li>Learning curves, absenteeism, supplier delays and engineering changes. Each product has a fixed time at each station.</li>
-      <li>Real maintenance and quality effects. The size of the effect of options F and G is an assumption set for teaching.</li>
+      <li>Breakdowns, scrap, walking and carrying time, breaks and absence. The 360 minutes are net available time.</li>
+      <li>Different products. Every part is the same bracket.</li>
+      <li>All times and quantities are illustrative training numbers, not data from a real plant.</li>
     </ul>
     <h2 class="lf-h2">Terms used</h2>
     <dl class="lf-terms">
       <div><dt>Takt time</dt><dd>Net available production time divided by customer demand. The pace the customer requires.</dd></div>
-      <div><dt>Cycle time</dt><dd>The time one unit takes at a station, set by the process.</dd></div>
-      <div><dt>Net available time</dt><dd>Planned production time minus planned breaks, plus authorized overtime.</dd></div>
-      <div><dt>Bottleneck</dt><dd>The station with the lowest output rate. It sets the rate of the whole line.</dd></div>
-      <div><dt>Theoretical capacity</dt><dd>Net time divided by the bottleneck cycle time, before any losses and before filling the line.</dd></div>
-      <div><dt>Effective capacity</dt><dd>What the line can actually deliver after downtime, slow running and quality losses.</dd></div>
-      <div><dt>Lead time</dt><dd>The time one unit needs to get through the whole line. It is not takt time and not cycle time.</dd></div>
+      <div><dt>Cycle time</dt><dd>The time one operator needs for their steps on one part.</dd></div>
+      <div><dt>Line balancing</dt><dd>Sharing the work steps between operators so that no one is much slower than the others.</dd></div>
+      <div><dt>Overproduction</dt><dd>Making parts faster than the customer orders them. They pile up as stock. The line here stops building four parts ahead.</dd></div>
     </dl>
     <p class="lf-p" style="margin-top:28px">The other Lean Games are <a href="/lean-games/">in the catalogue</a>. Related courses: <a href="/lean-sensei/line-balancing/">Line balancing</a> and <a href="/lean-sensei/theory-of-constraints/">Theory of Constraints</a>.</p>
   </div>
@@ -893,9 +849,8 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="tt/tt-engine.js?v=leanqa1"></script>
-<script src="tt/tt-rounds.js"></script>
-<script type="module" src="tt/tt-ui.js?v=leanqa1"></script>
+<script src="hk/hk-engine.js?v=hk1"></script>
+<script type="module" src="hk/hk-ui.js?v=hk1"></script>
 <script src="/nav.js"></script>
-<!-- pk-theme-js-removed --><script src="/library-nav.js"></script><script src="/lean-games/lg-panels.js?v=leanqa1"></script><script>LGPanels.init("tt-main", { key: true });</script></body>
+<!-- pk-theme-js-removed --><script src="/library-nav.js"></script></body>
 </html>
