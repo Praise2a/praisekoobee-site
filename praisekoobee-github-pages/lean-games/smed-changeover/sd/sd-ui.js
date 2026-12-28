@@ -167,12 +167,12 @@
     var g = c.getContext("2d"), w = c.width, hh = c.height, mx = Math.max(intB + extB, intA + extA, 1), X = function (v) { return 150 + (w - 170) * v / mx; };
     g.font = "21px 'IBM Plex Sans',Arial,sans-serif"; g.textBaseline = "middle";
     [["Before", intB, extB, 40], ["After", intA, extA, 140]].forEach(function (r) {
-      g.fillStyle = "#e8e2d6"; g.textAlign = "right"; g.fillText(r[0], 136, r[3] + 22);
+      g.fillStyle = "#e4edf2"; g.textAlign = "right"; g.fillText(r[0], 136, r[3] + 22);
       g.fillStyle = "#c8503f"; g.fillRect(150, r[3], X(r[1]) - 150, 44);
       g.fillStyle = "#3fa76b"; g.fillRect(X(r[1]), r[3], X(r[1] + r[2]) - X(r[1]), 44);
       g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(min(r[1]) + (r[2] ? " + " + min(r[2]) : ""), Math.min(X(r[1] + r[2]) + 8, w - 140), r[3] + 22);
     });
-    g.fillStyle = "#a9a298"; g.textAlign = "left"; g.fillText("minutes", 150, hh - 16);
+    g.fillStyle = "#a8bccb"; g.textAlign = "left"; g.fillText("minutes", 150, hh - 16);
     host.appendChild(el("p", "sd-key")); host.lastChild.innerHTML = '<i style="background:#c8503f"></i>Internal<i style="background:#3fa76b"></i>External';
     function list(title, arr, fn, none) { host.appendChild(el("h2", "lf-ph", title)); if (!arr.length) { host.appendChild(el("p", "lf-fine", none)); return; } var ul = el("ul", "sd-list"); arr.forEach(function (e) { ul.appendChild(el("li", null, fn(e))); }); host.appendChild(ul); }
     list("Moved from internal to external", moved, function (e) { return e.id + ". " + e.name + " (" + e.t + " min)"; }, "Nothing yet. Pick a step under 1 in the plan.");
@@ -184,13 +184,13 @@
     var b = mode === "base" ? base : B, c = $("sd-chart"), g = c.getContext("2d"), w = c.width, h = c.height, pad = { l: 118, r: 14, t: 16, b: 34 };
     g.clearRect(0, 0, w, h); var tmax = Math.max(base.tEnd, B.tEnd), X = function (t) { return pad.l + (w - pad.l - pad.r) * t / tmax; };
     var rows = { A: 0, B: 1, P: 2 }, rh = (h - pad.t - pad.b) / 3;
-    g.font = "20px 'IBM Plex Sans',Arial,sans-serif"; g.textBaseline = "middle"; g.textAlign = "right"; g.fillStyle = "#a9a298";
+    g.font = "20px 'IBM Plex Sans',Arial,sans-serif"; g.textBaseline = "middle"; g.textAlign = "right"; g.fillStyle = "#a8bccb";
     [["Operator A", 0], ["Operator B", 1], ["Press", 2]].forEach(function (r) { g.fillText(r[0], pad.l - 10, pad.t + rh * (r[1] + 0.5)); g.strokeStyle = "rgba(255,255,255,.1)"; g.beginPath(); g.moveTo(pad.l, pad.t + rh * (r[1] + 1)); g.lineTo(w - pad.r, pad.t + rh * (r[1] + 1)); g.stroke(); });
     function bar(row, f, t, col) { g.fillStyle = col; g.fillRect(X(f), pad.t + rh * row + 7, Math.max(1.5, X(t) - X(f)), rh - 14); }
     b.segs.forEach(function (s) { var col = s.ext ? "#3fa76b" : "#c8503f"; if (s.both) { bar(0, s.from, s.to, col); bar(1, s.from, s.to, col); } else bar(rows[s.op], s.from, s.to, col); });
     bar(2, 0, b.tStop, "#3fa76b"); bar(2, b.tStop, b.tStop + b.stopSec, "#c8503f"); bar(2, b.tStop + b.stopSec, b.tEnd, "#3fa76b");
-    g.fillStyle = "#a9a298"; g.textAlign = "center"; g.textBaseline = "alphabetic"; var step = tmax > 5400 ? 1800 : 900; for (var t = 0; t <= tmax; t += step) g.fillText(Math.round(t / 60) + "", X(t), h - 12); 
-    var x = X(Math.min(simT, tmax)); g.strokeStyle = "#f2eee6"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, pad.t); g.lineTo(x, h - pad.b); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = "#a8bccb"; g.textAlign = "center"; g.textBaseline = "alphabetic"; var step = tmax > 5400 ? 1800 : 900; for (var t = 0; t <= tmax; t += step) g.fillText(Math.round(t / 60) + "", X(t), h - 12); 
+    var x = X(Math.min(simT, tmax)); g.strokeStyle = "#f0f4f7"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, pad.t); g.lineTo(x, h - pad.b); g.stroke(); g.lineWidth = 1;
   }
   function boardInfo(b) {
     var s = st, done = 0; for (var k in s.done) done++; var acc = { i: 0, e: 0 }; b.segs.forEach(function (q) { var d = Math.max(0, Math.min(simT, q.to) - q.from); if (q.stopped) acc.i += d; else acc.e += d; });

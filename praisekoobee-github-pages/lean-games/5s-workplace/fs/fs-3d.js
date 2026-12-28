@@ -164,7 +164,7 @@ function texMark(key, color, w, d, kind) {
 const spriteTex = {};
 function texMarker(kind) {
   return canvasTex("mkr|" + kind, 128, 128, (g) => {
-    g.clearRect(0, 0, 128, 128); const col = kind === "done" ? "#2e8b57" : kind === "crit" ? "#d6392b" : kind === "hint" ? "#e0c786" : "#e0a31a";
+    g.clearRect(0, 0, 128, 128); const col = kind === "done" ? "#2e8b57" : kind === "crit" ? "#d6392b" : kind === "hint" ? "#b6f3ea" : "#e0a31a";
     if (kind === "hint") { g.strokeStyle = col; g.lineWidth = 6; g.setLineDash([12, 10]); g.beginPath(); g.arc(64, 64, 52, 0, 6.3); g.stroke(); g.setLineDash([]); g.fillStyle = col; g.font = "700 64px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("?", 64, 68); return; }
     g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = 7; g.beginPath(); g.moveTo(64, 12); g.lineTo(118, 108); g.lineTo(10, 108); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#fff"; g.font = "700 62px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(kind === "done" ? "\u2713" : "!", 64, 78);
   });
@@ -365,7 +365,7 @@ Scene.prototype.build = function () {
   const bm = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), new THREE.MeshBasicMaterial({ map: texMesh(), transparent: true, side: THREE.DoubleSide, depthWrite: false })); bm.position.set(2.75, .8, 1.5); bm.scale.set(1, 1.6, 1); sc.add(bm);
   this.gItems = new THREE.Group(); this.gSpots = new THREE.Group(); this.gFix = new THREE.Group(); this.gMark = new THREE.Group(); this.gHot = new THREE.Group();
   sc.add(this.gItems, this.gSpots, this.gFix, this.gMark, this.gHot);
-  this.hotMesh = {}; Object.keys(HB).forEach((k) => { const b = HB[k]; const m = new THREE.Mesh(new THREE.BoxGeometry(b[1] - b[0], b[3] - b[2], b[5] - b[4]), new THREE.MeshBasicMaterial({ color: 0xe0c786, transparent: true, opacity: .2, depthWrite: false })); m.position.set((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2); m.visible = false; m.userData.loc = k; m.renderOrder = 3; this.gHot.add(m); this.hotMesh[k] = m; });
+  this.hotMesh = {}; Object.keys(HB).forEach((k) => { const b = HB[k]; const m = new THREE.Mesh(new THREE.BoxGeometry(b[1] - b[0], b[3] - b[2], b[5] - b[4]), new THREE.MeshBasicMaterial({ color: 0xb6f3ea, transparent: true, opacity: .2, depthWrite: false })); m.position.set((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2); m.visible = false; m.userData.loc = k; m.renderOrder = 3; this.gHot.add(m); this.hotMesh[k] = m; });
 };
 
 /* camera */
@@ -427,7 +427,7 @@ Scene.prototype.makeItem = function (id, d) {
   const m = meshes(modelGeo(d.g)); m.traverse((c) => { if (c.isMesh) c.userData.id = id; }); inner.add(m);
   const bb = itemBox(d.g); const sz = new THREE.Vector3(); bb.getSize(sz); const ctr = new THREE.Vector3(); bb.getCenter(ctr);
   const hit = new THREE.Mesh(new THREE.BoxGeometry(Math.max(.1, sz.x + .04), Math.max(.06, sz.y + .02), Math.max(.1, sz.z + .04)), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(ctr); hit.userData.id = id; hit.userData.hit = true; inner.add(hit);
-  const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x + .05, sz.y + .04, sz.z + .05)); const fb = new THREE.LineSegments(eg, new THREE.LineDashedMaterial({ color: 0xe0c786, dashSize: .03, gapSize: .02 })); fb.computeLineDistances(); fb.position.copy(ctr); fb.visible = false; inner.add(fb);
+  const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(sz.x + .05, sz.y + .04, sz.z + .05)); const fb = new THREE.LineSegments(eg, new THREE.LineDashedMaterial({ color: 0xb6f3ea, dashSize: .03, gapSize: .02 })); fb.computeLineDistances(); fb.position.copy(ctr); fb.visible = false; inner.add(fb);
   const rm = new THREE.Mesh(new THREE.RingGeometry(Math.max(sz.x, sz.z) * .62, Math.max(sz.x, sz.z) * .62 + .018, 28), new THREE.MeshBasicMaterial({ color: 0xf2a33a, side: THREE.DoubleSide, transparent: true, opacity: .95 })); rm.rotation.x = -Math.PI / 2; rm.position.y = .004; rm.visible = false; inner.add(rm);
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: texTag("red"), depthTest: false, transparent: true })); spr.scale.set(.2, .12, 1); spr.position.set(0, sz.y + .1, .02); spr.visible = false; spr.renderOrder = 6; grp.add(spr);
   grp.traverse((c) => { if (c.isMesh && !c.userData.hit) { c.castShadow = true; } }); this.gItems.add(grp);
@@ -476,11 +476,11 @@ Scene.prototype.drawMarks = function (st, o) {
 /* highlights */
 Scene.prototype.setHot = function (opts) {
   if (!this.ok) return; opts = opts || {}; Object.keys(this.hotMesh).forEach((k) => { this.hotMesh[k].visible = false; }); this.hotOn = {};
-  (opts.locs || []).forEach((k) => { const m = this.hotMesh[k.id]; if (!m) return; m.visible = true; this.hotOn[k.id] = 1; m.material.color.set(k.ok == null ? 0xe0c786 : k.ok ? 0x3fa76b : 0xe0705a); m.material.opacity = k.ok == null ? .2 : .26; });
+  (opts.locs || []).forEach((k) => { const m = this.hotMesh[k.id]; if (!m) return; m.visible = true; this.hotOn[k.id] = 1; m.material.color.set(k.ok == null ? 0xb6f3ea : k.ok ? 0x3fa76b : 0xe0705a); m.material.opacity = k.ok == null ? .2 : .26; });
   this.cleanMode = !!opts.clean; this.need = true; this.kick();
 };
 Scene.prototype.select = function (id) { this.sel = id; Object.keys(this.itemObj).forEach((k) => { const o = this.itemObj[k]; const sel = k === id; o.selOn = sel; }); this.refreshSel(); };
-Scene.prototype.refreshSel = function () { Object.keys(this.itemObj).forEach((k) => { const o = this.itemObj[k]; const st = this.st && this.st.items[k]; const pend = st && ((st.flag === "wrong") || (!!st.pend && !st.final)); o.flagBox.visible = !!o.selOn || !!pend; if (o.selOn) o.flagBox.material.color.set(0xe0c786); else if (st && st.flag === "wrong") o.flagBox.material.color.set(0xf2a33a); else o.flagBox.material.color.set(0x7fb2ff); }); this.need = true; this.kick(); };
+Scene.prototype.refreshSel = function () { Object.keys(this.itemObj).forEach((k) => { const o = this.itemObj[k]; const st = this.st && this.st.items[k]; const pend = st && ((st.flag === "wrong") || (!!st.pend && !st.final)); o.flagBox.visible = !!o.selOn || !!pend; if (o.selOn) o.flagBox.material.color.set(0xb6f3ea); else if (st && st.flag === "wrong") o.flagBox.material.color.set(0xf2a33a); else o.flagBox.material.color.set(0x7fb2ff); }); this.need = true; this.kick(); };
 
 /* picking and dragging */
 Scene.prototype.ray = function (ev) { const r = this.canvas.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width * 2 - 1, y = -((ev.clientY - r.top) / r.height) * 2 + 1; this.applyCamera(); this.camera.updateMatrixWorld(); this.raycaster.setFromCamera({ x, y }, this.camera); return this.raycaster; };

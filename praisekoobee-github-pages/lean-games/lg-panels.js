@@ -5,7 +5,7 @@
   var styled = false;
   function css() {
     if (styled) return; styled = true; var s = document.createElement("style");
-    s.textContent = ".lg-showpanels{position:absolute;left:12px;top:12px;z-index:6;font:600 .82rem/1 'IBM Plex Sans',Arial,sans-serif;color:#17130d;background:linear-gradient(180deg,#e2c982,#b99440);border:0;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);min-height:40px}.lg-showpanels:hover{filter:brightness(1.08)}.lg-showpanels[hidden]{display:none}.lg-hidebtn{min-height:36px}";
+    s.textContent = ".lg-showpanels{position:absolute;left:12px;top:12px;z-index:6;font:600 .82rem/1 'IBM Plex Sans',Arial,sans-serif;color:#06302c;background:linear-gradient(180deg,#e2c982,#b99440);border:0;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);min-height:40px}.lg-showpanels:hover{filter:brightness(1.08)}.lg-showpanels[hidden]{display:none}.lg-hidebtn{min-height:36px}";
     document.head.appendChild(s);
   }
   function init(id, o) {

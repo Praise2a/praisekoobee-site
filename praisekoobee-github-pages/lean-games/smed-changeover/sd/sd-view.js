@@ -180,7 +180,7 @@ SDV.create = function (canvas, stage, labelRoot) {
     for(const dz of [-1.75,1.75]) box(P,3.6,.016,.09,p[0],.017,p[1]+dz,c);
   });
   scene.add(merged(S, MAT.matte), merged(P, MAT.plastic), merged(MT, MAT.metal));
-  const signs = canvasTex(512,128,g=>{g.fillStyle="#263139";g.fillRect(0,0,512,128);g.fillStyle="#e2ba56";g.fillRect(0,0,12,128);g.fillStyle="#f2eee6";g.font="700 42px Arial";g.textAlign="center";g.fillText("FIRST PIECE CHECK",260,77);});
+  const signs = canvasTex(512,128,g=>{g.fillStyle="#263139";g.fillRect(0,0,512,128);g.fillStyle="#e2ba56";g.fillRect(0,0,12,128);g.fillStyle="#f0f4f7";g.font="700 42px Arial";g.textAlign="center";g.fillText("FIRST PIECE CHECK",260,77);});
   const qaSign=new THREE.Mesh(new THREE.PlaneGeometry(2.9,.72),new THREE.MeshBasicMaterial({map:signs.t}));qaSign.position.set(LOC.qa[0]+1.3,2.3,LOC.qa[1]-1.48);scene.add(qaSign);
   /* shipping dock in the east wall with a truck and loading forklift, and two people walking the front aisle */
   const dockY = addDock({ THREE, mergeGeometries }, { statics: scene }, { xEdge: 26.5, z: 0, label: "Shipping", logo: "SHIPPING", cab: 0x2f5d8c, ambientFirst: 10, ambientEvery: 55 });

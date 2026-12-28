@@ -187,15 +187,15 @@ JGV.create = function (canvas, stage, labelRoot) {
   function drawBoard() {
     const key = JSON.stringify(boardInfo); if (key === boardKey) return; boardKey = key;
     const g = board.g, w = 2048, h = 640, I = boardInfo;
-    g.fillStyle = "#101316"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#0c1f2e"; g.fillRect(0, 0, w, h);
     g.fillStyle = "#1b2026"; g.fillRect(14, 14, w - 28, h - 28);
-    g.fillStyle = "#c9a961"; g.font = "600 40px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "left"; g.fillStyle = I.nojd ? "#e0705a" : "#c9a961"; g.fillText(I.title, 52, 76);
+    g.fillStyle = "#89ede0"; g.font = "600 40px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "left"; g.fillStyle = I.nojd ? "#e0705a" : "#89ede0"; g.fillText(I.title, 52, 76);
     g.fillStyle = "#f4efe6"; g.font = "700 76px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "right"; g.fillText(I.clock, w - 52, 82);
     const names = ["RINSER", "FILLER", "CAPPER", "LABELLER", "PACKER"], tw = 360, gp = 36, x0 = 52;
     for (let i = 0; i < 5; i++) { const x = x0 + i * (tw + gp), c = SCOL[I.status[i]]; g.fillStyle = c; g.globalAlpha = I.status[i] === "g" ? 0.88 : 1; g.fillRect(x, 120, tw, 190); g.globalAlpha = 1; g.fillStyle = I.status[i] === "a" ? "#1a1a1a" : "#08130d"; g.font = "700 52px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "center"; g.fillText(names[i], x + tw / 2, 200); g.font = "600 36px IBM Plex Sans, Arial, sans-serif"; g.fillText(I.status[i] === "g" ? "RUNNING" : I.status[i] === "a" ? "CHECK" : "STOPPED", x + tw / 2, 262); }
-    g.textAlign = "left"; g.fillStyle = "#e8e2d6"; g.font = "500 40px IBM Plex Sans, Arial, sans-serif"; g.fillText(I.msg, 52, 372);
-    const sw = 470, sg = 40; for (let i = 0; i < 4; i++) { const x = 52 + i * (sw + sg), on = I.step === i + 1, past = I.step > i + 1; g.fillStyle = on ? "#c9a961" : past ? "#2c5a43" : "#262c32"; g.fillRect(x, 410, sw, 130); g.strokeStyle = on ? "#f0d99a" : "#3a424a"; g.lineWidth = 4; g.strokeRect(x, 410, sw, 130); g.fillStyle = on ? "#17130d" : past ? "#bfe8cf" : "#8e877d"; g.textAlign = "left"; g.font = "700 36px IBM Plex Sans, Arial, sans-serif"; g.fillText("STEP " + (i + 1), x + 24, 458); g.font = "700 56px IBM Plex Sans, Arial, sans-serif"; g.fillText(STEPS[i], x + 24, 516); }
-    g.fillStyle = "#a9a298"; g.font = "500 34px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "left"; g.fillText("Bottles made: " + I.made.toLocaleString("en-US") + "     Bad so far: " + I.bad.toLocaleString("en-US"), 52, 592);
+    g.textAlign = "left"; g.fillStyle = "#e4edf2"; g.font = "500 40px IBM Plex Sans, Arial, sans-serif"; g.fillText(I.msg, 52, 372);
+    const sw = 470, sg = 40; for (let i = 0; i < 4; i++) { const x = 52 + i * (sw + sg), on = I.step === i + 1, past = I.step > i + 1; g.fillStyle = on ? "#89ede0" : past ? "#2c5a43" : "#262c32"; g.fillRect(x, 410, sw, 130); g.strokeStyle = on ? "#f0d99a" : "#3a424a"; g.lineWidth = 4; g.strokeRect(x, 410, sw, 130); g.fillStyle = on ? "#06302c" : past ? "#bfe8cf" : "#8e877d"; g.textAlign = "left"; g.font = "700 36px IBM Plex Sans, Arial, sans-serif"; g.fillText("STEP " + (i + 1), x + 24, 458); g.font = "700 56px IBM Plex Sans, Arial, sans-serif"; g.fillText(STEPS[i], x + 24, 516); }
+    g.fillStyle = "#a8bccb"; g.font = "500 34px IBM Plex Sans, Arial, sans-serif"; g.textAlign = "left"; g.fillText("Bottles made: " + I.made.toLocaleString("en-US") + "     Bad so far: " + I.bad.toLocaleString("en-US"), 52, 592);
     board.t.needsUpdate = true;
   }
   /* ---------- people ---------- */

@@ -362,7 +362,7 @@ export function create(THREE, opts) {
   };
   let asphaltMat = null;
   F.addAsphalt = function (x0, x1, z0, z1) {
-    if (!asphaltMat) { const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d"); g.fillStyle = "#4a4d50"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 40 | 0; g.fillStyle = "rgba(" + v + "," + v + "," + (v + 3) + ",.55)"; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; asphaltMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 }); }
+    if (!asphaltMat) { const cv = document.createElement("canvas"); cv.width = cv.height = 512; const g = cv.getContext("2d"); g.fillStyle = "#585d62"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { const v = 60 + Math.random() * 40 | 0; g.fillStyle = "rgba(" + v + "," + v + "," + (v + 3) + ",.55)"; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; asphaltMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 }); }
     const m = asphaltMat.clone(); m.map = asphaltMat.map.clone(); m.map.needsUpdate = true; m.map.repeat.set((x1 - x0) / 5.4, (z1 - z0) / 8);
     const q = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), m); q.rotation.x = -Math.PI / 2; q.position.set((x0 + x1) / 2, yardY, (z0 + z1) / 2); q.receiveShadow = true; scene.add(q); return q;
   };

@@ -131,7 +131,7 @@
     if (chartMode === "wip") { ymax = Math.max(6, lines[0].peakWip, lines[1].peakWip); }
     var tEnd = lines.every(function (L) { return L.done; }) ? tmax : Math.max(tmax, 120); tmax = Math.max(tEnd, 60);
     var X = function (t) { return pad.l + (w - pad.l - pad.r) * t / tmax; }, Y = function (v) { return h - pad.b - (h - pad.t - pad.b) * v / ymax; };
-    g.font = "22px 'IBM Plex Sans',Arial,sans-serif"; g.fillStyle = "#a9a298"; g.strokeStyle = "rgba(255,255,255,.14)"; g.lineWidth = 1.5;
+    g.font = "22px 'IBM Plex Sans',Arial,sans-serif"; g.fillStyle = "#a8bccb"; g.strokeStyle = "rgba(255,255,255,.14)"; g.lineWidth = 1.5;
     var ticks = chartMode === "wip" ? Math.min(ymax, 6) : 4; for (var i = 0; i <= ticks; i++) { var v = Math.round(ymax * i / ticks); g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); g.textAlign = "right"; g.fillText(String(v), pad.l - 10, Y(v) + 8); }
     var step = tmax > 600 ? 300 : tmax > 240 ? 120 : 60; g.textAlign = "center"; for (var t = 0; t <= tmax; t += step) g.fillText(fmt(t), X(t), h - 14);
     lines.forEach(function (L, li) {

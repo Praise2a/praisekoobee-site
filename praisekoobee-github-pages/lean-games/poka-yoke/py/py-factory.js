@@ -268,8 +268,8 @@ export function buildFactory(opts) {
     lamps[2].material.emissiveIntensity = 0.9;
     // install pad: a glowing plate where tools are placed; props of installed tools sit on it, one slot per tool
     const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.0, 0.0, 0.01), mat(0xffffff)); pad.visible = false; sg.add(pad);
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), new THREE.MeshBasicMaterial({ color: 0xe0c786, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.07, 1.65); ring.visible = false; sg.add(ring);
-    const plus = new THREE.Mesh(new THREE.CircleGeometry(0.75, 36), new THREE.MeshBasicMaterial({ color: 0xe0c786, transparent: true, opacity: 0.22, depthWrite: false })); plus.rotation.x = -Math.PI / 2; plus.position.set(0, 0.065, 1.65); plus.visible = false; sg.add(plus);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.95, 40), new THREE.MeshBasicMaterial({ color: 0xb6f3ea, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.07, 1.65); ring.visible = false; sg.add(ring);
+    const plus = new THREE.Mesh(new THREE.CircleGeometry(0.75, 36), new THREE.MeshBasicMaterial({ color: 0xb6f3ea, transparent: true, opacity: 0.22, depthWrite: false })); plus.rotation.x = -Math.PI / 2; plus.position.set(0, 0.065, 1.65); plus.visible = false; sg.add(plus);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(8, 3.4, 5.6), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.7; hit.userData.st = n; sg.add(hit); F.hits.push(hit);
     const slotHit = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.4, 16), new THREE.MeshBasicMaterial({ visible: false })); slotHit.position.set(0, 0.2, 1.65); slotHit.userData.slot = n; sg.add(slotHit); F.hits.push(slotHit);
     // an operator on the mat

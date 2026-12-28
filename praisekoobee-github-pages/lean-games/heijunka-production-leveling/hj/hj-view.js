@@ -7,6 +7,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { applySky } from "/lean-games/lg-sky.js";
+import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 
 const HJV = (window.HJV = {});
@@ -48,12 +49,12 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   const sc = sun.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 30; sc.bottom = -30; sc.near = 5; sc.far = 140; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04; scene.add(sun, sun.target);
 
   /* ---------- floor, walls, routes ---------- */
-  const floorT = tex(256, 256, (g, w, h) => { g.fillStyle = "#5d626a"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(0,0,0,.14)"; g.lineWidth = 2; g.strokeRect(1, 1, w - 2, h - 2); });
-  floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(30, 17);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 56), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.85 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const surround = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: 0x4d5258, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
-  [[0, -28.4, 100, 0.4], [-42.6, 28.4, 15.2, 0.4], [16.6, 28.4, 67.2, 0.4]].forEach((w) => box(scene, w[2], 3.2, w[3], w[0], 1.6, w[1], mat(0x3a424b, 0.9), false));   // the south wall has a gate for the trucks
-  [-50.2, 50.2].forEach((x) => box(scene, 0.4, 3.2, 56, x, 1.6, 0, mat(0x3a424b, 0.9), false));
+  plantFloor(THREE, scene, { w: 100, d: 56, cx: 0, cz: 0, ppm: 16,
+    zones: [{ x: -1, z: -9, w: 66, d: 9 }, { x: 5, z: 9, w: 56, d: 9 }, { x: -26, z: 21, w: 20, d: 14, c: "rgba(38,44,50,.72)" }],
+    walkways: [{ x: -1, z: -17.5, w: 92, d: 1.6 }, { x: 0, z: 0, w: 70, d: 1.6 }],
+    lines: [{ x0: -44, z0: 22, x1: 44, z1: 22, c: "#f1c232", wd: 0.2, dash: true }, { x0: -26, z0: 28, x1: -26, z1: 12, c: "#ffffff", wd: 0.15, dash: true }] });
+  plantShell(THREE, scene, { w: 100, d: 56, cx: 0, cz: 0, h: 8, gate: { x0: -35, x1: -17 }, colEvery: 12.5 });
   const routeM = new THREE.MeshBasicMaterial({ color: 0xe8b83a, transparent: true, opacity: 0.55 });
   function route(x0, z0, x1, z1) { const L = Math.hypot(x1 - x0, z1 - z0), r = new THREE.Mesh(new THREE.BoxGeometry(L, 0.02, 0.18), routeM); r.position.set((x0 + x1) / 2, 0.03, (z0 + z1) / 2); r.rotation.y = -Math.atan2(z1 - z0, x1 - x0); scene.add(r); }
   const flowPts = [[-28, -9], [-17, -9], [-6, -9], [5, -9], [16, -9], [27, -9], [27, 9], [16, 9], [-6, 9], [-26, 9]];
@@ -137,7 +138,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   const fgrp = new THREE.Group(); fgrp.position.set(POS.ship[0], 1.2, POS.ship[1] + 2.9); fgrp.rotation.y = Math.PI / 2; scene.add(fgrp);
   const fleet = createFleet(THREE, { scene: fgrp, mergeGeometries, yardY: -1.2, reduced: reducedMotion });
   const shipDock = fleet.addDock({ name: "Customer pickup", bare: true, wallX: 0, zd: 0, k: 1, mode: "load", cab: 0x2d5a8a, logo: "CUSTOMER", logoBg: "#eceae4", logoFg: "#2d5a8a", palletGeo: fleet.palletGeo("carton"), palletMat: fleet.matte, trips: 3, target: [4.6, 0], park: [2.6, 2.6], parkHeading: Math.PI / 2, fkColor: 0xe8b83a, vest: 0x2fb870 });
-  { const yq = fleet.addAsphalt(-80, 0, -36, 36); yq.position.y = -1.18; }
+  { const yq = fleet.addAsphalt(-80, -16.1, -36, 36); yq.position.y = -1.18; }
   fleet.addRoad({ wallX: 0, zMin: -36, zMax: 36, lamps: [-30, 0, 30] });
 
   /* ---------- the heijunka box on the wall ---------- */

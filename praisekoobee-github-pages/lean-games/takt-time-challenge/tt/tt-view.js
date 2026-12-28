@@ -133,24 +133,24 @@ export function createView(canvas, stage, labelRoot, opts) {
     const sec = Math.floor(S.t / 5); if (sec === I.lastBoard) return; I.lastBoard = sec;
     const due = Math.min(S.dueCount(), S.scn.demand), good = S.good, gap = Math.max(0, due - good), next = (() => { const T = S.takt; const lead = S.dueFn(S.scn.products ? Object.keys(S.scn.products)[0] : "A", 1); if (S.t < lead) return lead - S.t; const k = Math.floor((S.t - lead) / T) + 1; return lead + k * T - S.t; })();
     const mm = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-    g.fillStyle = "#0b1015"; g.fillRect(0, 0, W, H); g.fillStyle = "#c9a961"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
+    g.fillStyle = "#0b1015"; g.fillRect(0, 0, W, H); g.fillStyle = "#89ede0"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
     g.textBaseline = "alphabetic"; g.font = "600 44px 'IBM Plex Sans',Arial"; g.fillStyle = "#9fb3c6";
     g.fillText("TAKT TIME (customer pace)", 60, 80); g.fillText("CUSTOMER DUE", 760, 80); g.fillText("GOOD UNITS DONE", 1180, 80); g.fillText("NEXT PULL IN", 1640, 80);
-    g.font = "700 190px 'IBM Plex Sans',Arial"; g.fillStyle = "#f2eee6"; g.fillText(mm(S.takt), 60, 290); g.fillText(String(due), 760, 290); g.fillStyle = "#5df29a"; g.fillText(String(good), 1180, 290); g.fillStyle = "#ffd23f"; g.fillText(mm(next), 1640, 290);
+    g.font = "700 190px 'IBM Plex Sans',Arial"; g.fillStyle = "#f0f4f7"; g.fillText(mm(S.takt), 60, 290); g.fillText(String(due), 760, 290); g.fillStyle = "#5df29a"; g.fillText(String(good), 1180, 290); g.fillStyle = "#ffd23f"; g.fillText(mm(next), 1640, 290);
     g.font = "500 40px 'IBM Plex Sans',Arial"; g.fillStyle = "#c8c2b6"; g.fillText("per unit", 60, 350); g.fillText("by now", 760, 350); g.fillText("shipped as good", 1180, 350);
     // pace bar
     const bx = 60, bw = 1928, by = 420, bh = 70, mx = Math.max(1, S.scn.demand);
     g.fillStyle = "#222a31"; g.fillRect(bx, by, bw, bh); g.fillStyle = "#e8b83a"; g.fillRect(bx, by, bw * Math.min(1, due / mx), bh); g.fillStyle = gap > 0 ? "#2fb870" : "#2fb870"; g.fillRect(bx, by + 38, bw * Math.min(1, good / mx), 32);
-    g.fillStyle = "#f2eee6"; g.font = "500 36px 'IBM Plex Sans',Arial"; g.fillText("Gold: units the customer has asked for so far.  Green: good units finished.  Full bar = " + mx + " units.", 60, 540);
+    g.fillStyle = "#f0f4f7"; g.font = "500 36px 'IBM Plex Sans',Arial"; g.fillText("Gold: units the customer has asked for so far.  Green: good units finished.  Full bar = " + mx + " units.", 60, 540);
     g.font = "700 64px 'IBM Plex Sans',Arial"; g.fillStyle = gap > 0 ? "#ff6b57" : "#5df29a"; g.fillText(gap > 0 ? "BEHIND by " + gap + " units" : "ON PACE", 60, 600);
     B.t.needsUpdate = true;
   }
   function boardIdle(I) {
     const d = I.info || {}, key = JSON.stringify([d.takt, d.demand, d.net]); if (I.lastBoard === key) return; I.lastBoard = key; const B = I.F.board, g = B.ctx, W = 2048, H = 640;
     const mm = (s) => { s = Math.round(s * 60); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-    g.fillStyle = "#0b1015"; g.fillRect(0, 0, W, H); g.fillStyle = "#c9a961"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
+    g.fillStyle = "#0b1015"; g.fillRect(0, 0, W, H); g.fillStyle = "#89ede0"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
     g.font = "600 44px 'IBM Plex Sans',Arial"; g.fillStyle = "#9fb3c6"; g.fillText("TAKT TIME (customer pace)", 60, 80); g.fillText("CUSTOMER DEMAND", 760, 80); g.fillText("NET AVAILABLE TIME", 1300, 80);
-    g.font = "700 190px 'IBM Plex Sans',Arial"; g.fillStyle = "#f2eee6"; g.fillText(d.takt ? mm(d.takt) : "?", 60, 290); g.fillText(d.demand || "-", 760, 290); g.fillText(d.net ? d.net : "-", 1300, 290);
+    g.font = "700 190px 'IBM Plex Sans',Arial"; g.fillStyle = "#f0f4f7"; g.fillText(d.takt ? mm(d.takt) : "?", 60, 290); g.fillText(d.demand || "-", 760, 290); g.fillText(d.net ? d.net : "-", 1300, 290);
     g.font = "500 40px 'IBM Plex Sans',Arial"; g.fillStyle = "#c8c2b6"; g.fillText(d.takt ? "min per unit" : "calculate it", 60, 350); g.fillText("good units", 760, 350); g.fillText("minutes", 1300, 350);
     g.font = "600 52px 'IBM Plex Sans',Arial"; g.fillStyle = "#ffd23f"; g.fillText("Press Start: this board then tracks the customer against the line", 60, 520);
     B.t.needsUpdate = true;
