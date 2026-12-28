@@ -3,11 +3,12 @@
 Idempotent. Adds /labtheme.css, forces the light theme and drops the light/dark toggle script.
 Run:  python3 -I nav-src/apply_lab_theme.py praisekoobee-github-pages        (--undo removes the theme link; the header wrapper is removed with git checkout)
 """
-import os, re, sys
+import os, re, sys, hashlib
 ROOT = sys.argv[1]
+VER = hashlib.md5(open(os.path.join(ROOT, 'labtheme.css'), 'rb').read()).hexdigest()[:8]   # busts the browser cache whenever labtheme.css changes
 UNDO = '--undo' in sys.argv
 MARK = '<!-- pk-lab-theme -->'
-BLOCK = MARK + '<link rel="stylesheet" href="/labtheme.css"><script>document.documentElement.setAttribute("data-theme","light")</script>'
+BLOCK = MARK + '<link rel="stylesheet" href="/labtheme.css?v='+VER+'"><script>document.documentElement.setAttribute("data-theme","light")</script>'
 # Engineering Lab (someone else's work): never touched
 SKIP_DIRS = ('learning-hub/engineering-lab', 'lean-games/statistical-engineering-lab', 'lean-games/plant-manager')
 def skip(rel):
@@ -28,7 +29,7 @@ for r, ds, fs in os.walk(ROOT):
         if skip(rel): continue
         s = open(p, encoding='utf-8').read(); o = s
         if UNDO:
-            s = s.replace(BLOCK, '').replace(MARK, '')
+            s = re.sub(re.escape(MARK) + r'<link rel="stylesheet" href="/labtheme\.css[^"]*"><script>document.documentElement.setAttribute\("data-theme","light"\)</script>', '', s).replace(MARK, '')
             s = re.sub(r'<div class="lab-head">(.*?)</div>(?=\s*(?:<p|<h2|<section|<div|<ul|<figure))', r'\1', s, count=1, flags=re.S) if False else s
             if 'src="/theme.js"' not in s and '<!-- pk-theme-js-removed -->' in s:
                 s = s.replace('<!-- pk-theme-js-removed -->', '<script src="/theme.js"></script>')
@@ -36,6 +37,7 @@ for r, ds, fs in os.walk(ROOT):
             s = wrap_head(s)
             if MARK not in s:
                 s = s.replace('</head>', BLOCK + '</head>', 1)
+            s = re.sub(r'href="/labtheme\.css(\?v=\w+)?"', 'href="/labtheme.css?v=' + VER + '"', s)
             s = s.replace('<script src="/theme.js"></script>', '<!-- pk-theme-js-removed -->')
         if s != o:
             open(p, 'w', encoding='utf-8').write(s); n += 1
