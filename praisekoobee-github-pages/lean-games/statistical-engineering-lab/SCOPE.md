@@ -32,7 +32,7 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 4. Reliability — seven scoped models implemented. Weibull plan, interval MLE and Cox fit checked. Full distribution choices and multi-panel comparisons remain open.
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans remain open.
-7. DOE
+7. DOE — coded and factored uncoded equations, ANOVA, effect plots, residual panels, lack-of-fit when estimable, two-response grid optimization and confirmation. Split-plot inference, arbitrary mixture constraints and desktop comparisons remain open.
 8. Worksheet and graph editor — practice plots support editing. Extend to all report types.
 9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.
 10. Statistical validation
