@@ -1,6 +1,6 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XF } from "./hk-view.js?v=hk12";
-import { RATE, XM, CAGE, DOCK } from "./hk-const.js?v=hk12";
+import { createView, X, XF } from "./hk-view.js?v=hk13";
+import { RATE, XM, CAGE, DOCK } from "./hk-const.js?v=hk13";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -60,7 +60,7 @@ function placeChips() {
   X.forEach((x, i) => { const e = chips["s" + i]; e.style.display = show ? "" : "none"; if (!show) return; const p = view.project(x + 2.6, view.stackTop(i) + 0.5, 1.5), t = an.times[i], over = t > an.takt + 1e-9; e.textContent = f1(t) + " min" + (over ? " \u25B2" : ""); e.classList.toggle("bad", over); pos(e, p); });
   const tk = chips.takt; tk.style.display = show && !narrow ? "" : "none"; if (show) { tk.textContent = "Takt line " + f1(an.takt) + " min"; pos(tk, view.project(X[0] + 0.3, view.taktHeight() + 0.2, 1.5), 0, 0); }
   chips.ship.style.display = narrow ? "none" : ""; chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped doors"; pos(chips.ship, view.project(DOCK.ramp0 - 1.6, 0.1, DOCK.z + 3.0));
-  { const ti = view.truckInfo(), e = chips.truck; if (!ti || narrow) e.style.display = "none"; else { e.style.display = ""; e.textContent = ti.text; pos(e, view.project(ti.x, 5.1, DOCK.z), 0, 0); } }
+  { const ti = view.truckInfo(), e = chips.truck; if (!ti || narrow) e.style.display = "none"; else { e.style.display = ""; e.textContent = ti.text; pos(e, view.project(Math.min(ti.x, DOCK.ramp0 + 1.5) - 3.2, 4.4, DOCK.z + 2.5), 0, 0); } }
   { const c = view.counts(), e = chips.aside; e.style.display = G.sim && !narrow ? "" : "none"; e.textContent = "Set aside: " + c.aside; e.classList.toggle("bad", c.aside > 0); pos(e, view.project(XM, 0.1, -0.1)); }
   chips.fin.style.display = "none";
 }
@@ -96,13 +96,13 @@ function planSay() {
   }
   const an = HK.analyse(lv, G.counts);
   const intro = G.level === 2 ? `One door reaches the finish line every <b>${f1(an.takt)} minutes</b>, so each operator gets ${f1(an.takt)} minutes per door. Pass steps to a neighbour until every stack is under the teal takt line, then press Run.` : `Orders go up: the customer now wants <b>${lv.demand} doors</b>. Takt is ${lv.net} ÷ ${lv.demand} = <b>${f1(an.takt)} minutes</b>, so the line moves faster and each operator gets less time per door. This layout was set up for the old pace. Re-balance the steps, then press Run.`;
-  if (G.state === "plan") say(G.level === 2 ? "Catch every hook" : "Orders go up", intro, [{ label: "Run the shift", pri: true, big: true, fn: run }]);
+  if (G.state === "plan") say(G.level === 2 ? "Send every door out" : "Orders go up", intro, [{ label: "Run the shift", pri: true, big: true, fn: run }]);
 }
 function pick(g) {
   const lv = HK.level(1), r = HK.paceCheck(lv, g); G.picked = g; hud(); view && view.setRun(null, 0, g);
   if (r.ok) {
     G.done[1] = true; save(); renderLevels(); $("#hk-n-takt").textContent = "3.0 min";
-    say("Right: 3 minutes", `${lv.net} minutes ÷ ${lv.demand} doors = <b>${r.takt} minutes</b> per door. That is takt time. It comes from demand and available time, nothing else. At this pace exactly ${r.passes} hooks pass in the shift, one for each order.`, [{ label: "Next level: catch every hook", pri: true, big: true, fn: () => setLevel(2) }], "ok");
+    say("Right: 3 minutes", `${lv.net} minutes ÷ ${lv.demand} doors = <b>${r.takt} minutes</b> per door. That is takt time. It comes from demand and available time, nothing else. At this pace exactly ${r.passes} hooks pass in the shift, one for each order.`, [{ label: "Next level: send every door out", pri: true, big: true, fn: () => setLevel(2) }], "ok");
   } else if (r.extra) say("Too fast", `At ${g} minutes, ${r.passes} hooks pass in the shift. The customer only wants ${lv.demand}, so you would build <b>${r.extra} doors nobody ordered</b>. Takt = ${lv.net} ÷ ${lv.demand}. Watch the hooks, then pick again.`, [2, 3, 4].map((x) => ({ label: x + " minutes", fn: () => pick(x), big: true })), "bad");
   else say("Too slow", `At ${g} minutes, only ${r.passes} hooks pass in the shift. The customer wants ${lv.demand}, so <b>${r.short} orders would never be filled</b>. Takt = ${lv.net} ÷ ${lv.demand}. Watch the hooks, then pick again.`, [2, 3, 4].map((x) => ({ label: x + " minutes", fn: () => pick(x), big: true })), "bad");
 }
