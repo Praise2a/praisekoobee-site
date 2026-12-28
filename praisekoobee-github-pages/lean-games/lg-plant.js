@@ -26,7 +26,7 @@ export function plantFloor(THREE, scene, o) {
     (o.lines || []).forEach((l) => { g.strokeStyle = l.c || "#f1c232"; g.lineWidth = (l.wd || 0.18) * ppm; g.setLineDash(l.dash ? [ppm * 0.9, ppm * 0.6] : []); g.beginPath(); g.moveTo(X(l.x0), Z(l.z0)); g.lineTo(X(l.x1), Z(l.z1)); g.stroke(); });
     g.setLineDash([]);
     // perimeter safety stripe just inside the walls
-    g.strokeStyle = "#f1c232"; g.lineWidth = 0.22 * ppm; g.strokeRect(ppm * 1.3, ppm * 1.3, W - ppm * 2.6, H - ppm * 2.6);
+    if (!o.noperim) { g.strokeStyle = "#f1c232"; g.lineWidth = 0.22 * ppm; g.strokeRect(ppm * 1.3, ppm * 1.3, W - ppm * 2.6, H - ppm * 2.6); }
     // oil-stain scuffs and tyre marks near the gate side: faint, to make it look used
     for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(20,25,30,.07)"; g.beginPath(); g.ellipse(R() * W, R() * H, 6 + R() * 22, 3 + R() * 8, R() * 3, 0, 6.3); g.fill(); }
   });

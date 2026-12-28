@@ -1,4 +1,5 @@
 /* SMED changeover: the 3D press cell. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
+import { plantFloor } from "/lean-games/lg-plant.js?v=lab1";
 import * as THREE from "three";
 import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -69,7 +70,8 @@ SDV.create = function (canvas, stage, labelRoot) {
 
   /* ---------- hall ---------- */
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(130, 80), new THREE.MeshStandardMaterial({ map: concrete(1024, [26, 16]), roughness: 0.62, metalness: 0.05 }));
-  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; floor.receiveShadow = true; scene.add(floor);
+  plantFloor(THREE, scene, { w: 130, d: 80, cx: 0, cz: 0, ppm: 10, noperim: true, zones: [{ x: 0, z: 0, w: 22, d: 16 }], walkways: [{ x: 0, z: 14, w: 60, d: 1.8 }] });
   const S = [], P = [], MT = [];
   box(S, 70, 12, 0.4, 0, 6, -21, 0xc9ccce); box(S, 0.4, 12, 42, -35, 6, 0, 0xc4c7ca); box(S, 0.4, 12, 17, 35, 6, -12, 0xc4c7ca); box(S, 0.4, 12, 17, 35, 6, 12, 0xc4c7ca); box(S, 0.4, 7, 8, 35, 8.5, 0, 0xc4c7ca); box(S, 0.5, 0.3, 8.4, 35, 5.0, 0, 0xe0b020); box(S, 70, 0.9, 0.5, 0, 0.45, -20.9, 0x56606a);
   for (let i = 0; i < 6; i++) { const x = -30 + i * 12; box(MT, 0.5, 11, 0.5, x, 5.5, -20, 0x39424b); box(MT, 0.9, 0.3, 0.9, x, 0.15, -20, 0x2a3036); }

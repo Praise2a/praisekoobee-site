@@ -1,4 +1,5 @@
 /* One-piece flow vs batch: the 3D hall. three.js (MIT, vendored). Every model and texture is built here from basic shapes. */
+import { plantFloor } from "/lean-games/lg-plant.js?v=lab1";
 import * as THREE from "three";
 import { freeFrame, watchPanels } from "/lean-games/lg-free.js?v=leanqa1";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -89,7 +90,8 @@ OFV.create = function (canvas, stage, labelRoot) {
   /* ---------- floor, walls, frames ---------- */
   const floorT = concrete(1024, [30, 14]);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 70), new THREE.MeshStandardMaterial({ map: floorT, roughness: 0.62, metalness: 0.05 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(31, 0, 0); floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(31, -0.01, 0); floor.receiveShadow = true; scene.add(floor);
+  plantFloor(THREE, scene, { w: 85.4, d: 38.4, cx: 31, cz: 0.8, ppm: 14, zones: [{ x: 31, z: -7.5, w: 80, d: 8 }, { x: 31, z: 7.5, w: 80, d: 8 }], walkways: [{ x: 31, z: 0, w: 82, d: 1.8 }], lines: [] });
   const S = [], P = [], MT = [];   // matte, plastic, metal lists
   // walls: back and both ends, windows high up
   box(S, 86, 12, 0.4, 31, 6, -19.2, 0xc9ccce); box(S, 0.4, 12, 40, -11.8, 6, 0, 0xc4c7ca); box(S, 0.4, 12, 16, 73.8, 6, -12, 0xc4c7ca); box(S, 0.4, 12, 16, 73.8, 6, 12, 0xc4c7ca); box(S, 0.4, 7, 8, 73.8, 8.5, 0, 0xc4c7ca); box(S, 0.5, 0.3, 8.4, 73.8, 5.0, 0, 0xe0b020);
