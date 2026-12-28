@@ -61,21 +61,41 @@ export function practice(i,host,download,operations){
  }
  if(i===13||i===122){
   tools.innerHTML=select('key','Incoming key',['Sample','Shift'])+select('field','Incoming value',['Decision','Reference_mm'])+select('error','Incoming extract',['Reversed','Duplicate ID','Missing ID'])+button('go',i===13?'Merge by key':'Validate and map')
-  click('go',()=>{
+  tools.insertAdjacentHTML('beforeend','<label>Optional inspection extract<input type="file" data-op="incoming" accept=".csv,.tsv,.txt"></label>'+button('sampleExtract','Download example extract'))
+  click('sampleExtract',()=>exportCSV('incoming',[['Sample','Decision','Reference_mm'],...source.map(r=>[r[0],r[4],r[3]]).reverse()]))
+  let revision=0
+  tools.onchange=()=>{revision++;view.replaceChildren();say('Inputs changed. Validate again.')}
+  click('go',async()=>{
+   const version=++revision
+   view.replaceChildren()
    const key=+$('key').value,v=+$('field').value?3:4
-   const incoming=source.map(r=>[r[key],r[v]]).reverse()
-   if(+$('error').value===1)incoming.push(incoming[0])
-   if(+$('error').value===2)incoming.pop()
+   const file=$('incoming').files[0]
+   let incoming
+   if(file){
+    check(file.size<=2000000,'Select a text extract no larger than 2 MB.')
+    const result=Papa.parse(await file.text(),{skipEmptyLines:'greedy'})
+    if(version!==revision)return
+    check(!result.errors.length,'Check the delimiter, quotation marks and row lengths.')
+    const [columns,...records]=result.data
+    check(columns&&unique(columns).length===columns.length&&columns.includes(head[key])&&columns.includes(head[v]),'Expected unique headers including '+head[key]+' and '+head[v]+'.')
+    incoming=records.map(row=>[row[columns.indexOf(head[key])]?.trim(),row[columns.indexOf(head[v])]?.trim()])
+    check(incoming.every(([id,value])=>id&&value&&(v!==3||number(value))),'Missing key, blank value or nonnumeric reference measurement.')
+    check(incoming.every(([id])=>source.some(r=>r[key]===id)),'Unknown key. Reconcile unmatched source records before joining.')
+   }else{
+    incoming=source.map(r=>[r[key],r[v]]).reverse()
+    if(+$('error').value===1)incoming.push(incoming[0])
+    if(+$('error').value===2)incoming.pop()
+   }
    view.innerHTML=grid([head[key],head[v]],incoming.slice(0,4))
    const join=new Map(incoming)
-   check(join.size===incoming.length,'Duplicate keys. Use Sample and resolve duplicates before joining.')
+   check(join.size===incoming.length&&unique(source.map(r=>r[key])).length===source.length,'Duplicate keys. Use Sample and resolve duplicates before joining.')
    check(source.every(r=>join.has(r[key])),'Missing match. Quarantine unmatched records and reconcile counts.')
    const merged=source.map(r=>[r[0],r[1],r[2],join.get(r[key])])
    view.innerHTML=grid(['Sample','Shift','Wall_mm',head[v]],merged.slice(0,8))+button('save','Export joined table')
    click('save',()=>exportCSV('joined',[['Sample','Shift','Wall_mm',head[v]],...merged]))
    say(merged.length+' of '+source.length+' rows matched. Original sample order retained.')
   })
-  tip('Simulated read-only source. Compare reversed order, duplicate IDs and a missing ID. The lab reads an in-memory extract and never writes to a database.')
+  tip('Use the built-in failure scenarios or choose your own read-only CSV extract. A file overrides the scenarios. Match Sample and Decision or Reference_mm by exact header name. Database connections and credentials stay outside this browser.')
   return
  }
  if(i===6||i===118){
@@ -89,17 +109,43 @@ export function practice(i,host,download,operations){
  }
  if([119,120,121].includes(i)){
   tools.innerHTML='<label>Training script<textarea data-op="script" rows="4">DESCRIBE C3.\nDESCRIBE C4.</textarea></label>'+select('arg','Macro column',['Wall_mm','Reference_mm'])+button('go',i===121?'Run for selected column':'Run commands')+button('save','Export .MTB')+'<label>Reopen script<input data-op="load" type="file" accept=".mtb,.txt"></label>'
+  tools.insertAdjacentHTML('beforeend',button('worksheet','Download five-column worksheet')+button('macro','Download local macro')+button('call','Download macro call')+'<details><summary>Run in Minitab desktop</summary><p>Open the five-column worksheet with headers. Verify C3 is Wall_mm and C4 is Reference_mm. The full operations file uses a different column order.</p><ol><li>To run an Exec directly, choose File → Run an Exec. Select inspect.MTB and run it once.</li><li>For a reusable local macro, save PIPESTAT.MAC in your configured macro folder. Use the call displayed below in the Command Line pane, or run the matching call.MTB once.</li><li>Compare N, Mean and StDev against the browser. Change the selected column and repeat. A different N can indicate missing measurements. Check data types, units and the source column before accepting the result.</li></ol><p><a href="https://support.minitab.com/en-us/minitab/macro-library/macro-help/macro-basics/" target="_blank" rel="noopener">Minitab macro basics ↗</a> · <a href="https://support.minitab.com/en-us/minitab/macro-library/macro-help/macro-specific-commands-and-syntax/" target="_blank" rel="noopener">Command syntax ↗</a></p><pre data-op="preview"></pre></details>')
   if(i===121)$('script').value='DESCRIBE $COLUMN.'
   const code=()=>$('script').value.replaceAll('$COLUMN',+$('arg').value?'C4':'C3')
-  $('load').onchange=async()=>{const f=$('load').files[0];if(f&&f.size<10000)$('script').value=await f.text();else say('Use a text script below 10 KB.')}
+  const macro=['MACRO','PIPESTAT readings','MCOLUMN readings','DESCRIBE readings.','ENDMACRO',''].join('\r\n')
+  const call=()=>'%PIPESTAT C'+(3+Number($('arg').value))
+  function resetScript(){
+   $('preview').textContent=macro+'\n'+call()
+   view.replaceChildren();say('')
+  }
+  $('arg').onchange=$('script').oninput=resetScript
+  resetScript()
+  $('load').onchange=async()=>{
+   const f=$('load').files[0]
+   if(f&&f.size<10000){$('script').value=await f.text();resetScript()}
+   else say('Use a text script below 10 KB.')
+  }
   function commands(){
    const lines=code().trim().split(/\r?\n/).filter(t=>t.trim())
-   check(lines.length&&lines.length<=12&&lines.every(t=>/^DESCRIBE C[34]\.$/i.test(t.trim())),'Use only DESCRIBE C3. or DESCRIBE C4. with one command per line, up to 12 commands.')
-   return lines.map(t=>t.trim())
+   check(lines.length&&lines.length<=12&&lines.every(t=>/^(DESCRIBE C[34]\.|%PIPESTAT C[34]\.?)$/i.test(t.trim())),'Use only DESCRIBE C3., DESCRIBE C4. or a PIPESTAT call with C3 or C4. Use one command per line, up to 12 commands.')
+   return lines.map(t=>t.trim().toUpperCase())
   }
-  click('go',()=>{view.innerHTML=commands().map(t=>{const j=+t.at(-2)-1;return '<h3>'+head[j]+'</h3>'+summary(source.map(r=>+r[j]))}).join('')})
-  click('save',()=>download('inspect.MTB',commands().join('\r\n'),'text/plain'))
-  tip('Use the five-column practice worksheet in the order Sample, Shift, Wall_mm, Reference_mm, Decision. This restricted command exercise substitutes $COLUMN before export. Native Minitab macros require desktop Minitab.')
+  click('go',()=>{
+   view.replaceChildren()
+   view.innerHTML=commands().map(t=>{
+    const j=Number(t.match(/C([34])\.?$/)[1])-1
+    const v=source.map(r=>+r[j]),q=v.slice().sort((a,b)=>a-b)
+    const quant=p=>{const pos=(v.length+1)*p-1,lo=Math.floor(pos);return q[lo]+(pos-lo)*(q[lo+1]-q[lo])}
+    const sd=jStat.stdev(v,true)
+    return '<h3>Descriptive Statistics · '+head[j]+'</h3>'+grid(['Variable','N','N*','Mean','SE Mean','StDev','Minimum','Q1','Median','Q3','Maximum'],[[head[j],v.length,0,...[avg(v),sd/Math.sqrt(v.length),sd,q[0],quant(.25),quant(.5),quant(.75),q.at(-1)].map(a=>a.toFixed(5))]])
+   }).join('')
+  })
+  click('worksheet',()=>exportCSV('inspection',[head,...source]))
+  click('save',()=>download('inspect.MTB',commands().join('\r\n')+'\r\n','text/plain'))
+  click('macro',()=>download('PIPESTAT.MAC',macro,'text/plain'))
+  click('call',()=>download('call.MTB',call()+'\r\n','text/plain'))
+  tip('The browser recognizes the displayed descriptive commands only. Export .MTB saves the reviewed script. The local macro always describes the one column passed to it. $COLUMN is a training placeholder resolved before export.')
+
   return
  }
  const graph=[3,7,21,28,30].includes(i)

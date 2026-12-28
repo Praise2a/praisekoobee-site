@@ -11,7 +11,7 @@ Models are scoped teaching implementations. See the release notes below for nume
 
 ## 3. Software and worksheets — coverage and limits
 
-All 127 practice and project activities export dated evidence reports. Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter and simulated read-only integration. Full native macro and database execution require desktop software.
+All 127 practice and project activities export dated evidence reports. Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter, read-only CSV joins, .MAC templates and .MTB files. Native execution requires desktop software.
 
 
 ## 4. Cross-course validation still required
@@ -22,7 +22,7 @@ All 127 practice and project activities export dated evidence reports. Practice 
 
 ## 5. Academy acceptance criteria
 
-Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two numerical assignments per level, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Broader practical banks, item calibration and additional industrial cases remain open.
+Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two required numerical assignments per attempt drawn from 32 scenarios across four levels, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Item calibration requires learner response data.
 
 ## 6. Release order
 

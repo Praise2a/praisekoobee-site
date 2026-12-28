@@ -1,8 +1,8 @@
 import {studyFor} from './teaching.js?v=life52'
 import {reportFile,decorate} from './workbookReport.js?v=life52'
-import {academy} from './exams.js?v=desk42'
+import {academy} from './exams.js?v=auto53'
 import {minitab} from './worksheet.js?v=graph29'
-import {training} from './curriculum.js?v=portfolio51'
+import {training} from './curriculum.js?v=auto53'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=scale48'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'

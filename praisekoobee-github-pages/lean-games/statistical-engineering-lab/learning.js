@@ -1,4 +1,4 @@
-import {practicalIds} from './practice.js?v=desk42'
+import {practicalIds} from './practice.js?v=auto53'
 import {esc} from './plot.js?v=steps23'
 // Original lesson indices are stable because progress is saved with these IDs.
 const legacy=[

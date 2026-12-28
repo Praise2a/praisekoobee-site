@@ -23,7 +23,7 @@ report=f"""# Statistical Engineering Lab delivery audit
 for i,title in enumerate(['Statistical analyses','Software and worksheets'],2):
  report+=f'## {i}. {title} — coverage and limits\n\n'
  if not openTopics:
-  report+=("Models are scoped teaching implementations. See the release notes below for numerical checks and limitations.\n\n" if i==2 else "All 127 practice and project activities export dated evidence reports. Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter and simulated read-only integration. Full native macro and database execution require desktop software.\n\n")
+  report+=("Models are scoped teaching implementations. See the release notes below for numerical checks and limitations.\n\n" if i==2 else "All 127 practice and project activities export dated evidence reports. Practice panels cover 21 desktop workflow topics. Shared training tools use sample snapshots, first-sheet Excel import, a restricted DESCRIBE interpreter, read-only CSV joins, .MAC templates and .MTB files. Native execution requires desktop software.\n\n")
  for family,name in openTopics:
   if (family in ['Orientation','Data','Graphs','Assistant and automation'])==(i==3):report+=f'- [ ] {family} — {name}\n'
  report+='\n'
@@ -35,7 +35,7 @@ report+='''## 4. Cross-course validation still required
 
 ## 5. Academy acceptance criteria
 
-Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two numerical assignments per level, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Broader practical banks, item calibration and additional industrial cases remain open.
+Implemented internal Yellow, Green, Black and Master Black Belt assessments, randomized questions, timers, two required numerical assignments per attempt drawn from 32 scenarios across four levels, automatic grading, competency summaries, downloadable internal certificates and browser-local records. Item calibration requires learner response data.
 
 ## 6. Release order
 
