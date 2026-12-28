@@ -1,3 +1,4 @@
+import {advanced,anova} from './advancedAnova.js?v=av34'
 import {control,controlPlot} from './control.js?v=bw33'
 import {capability,capabilityPlot} from './capability.js?v=bw33'
 const rollStudy=k=>['imrr','between','bwcap'].includes(k)
@@ -5,13 +6,13 @@ import {msaPlot} from './msa.js?v=msa32'
 import {sampleFiles,gaugeStudy,acceptancePlot} from './gauges.js?v=msa32'
 import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
-import {modules} from './modules.js?v=bw33'
+import {modules} from './modules.js?v=av34'
 import {esc} from './plot.js?v=steps23'
 import {fmt} from './methods.js?v=laney21'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
- return {file:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
+ return {file:advanced[key]?['Pipe-Welds.csv',['Strength_MPa','Procedure','Coil','Heat_kJ','Hardness_HV']]:rollStudy(key)?['Pipe-Rolls.csv',['Roll','Coating_um']]:sampleFiles[key],family,key,field,topic,url,cols,question,guide,formula,path,name,lesson:[name,path,guide,guide,quiz,right,wrong,why||guide],
  param:({analytic:['Lower tolerance limit',4.95],stage:['Last row before intervention',30],cartC:['Tree depth',3],cartR:['Tree depth',3],validateTree:['Tree depth',3],forest:['Trees',50],roc:['Trees',50],boost:['Trees',30],seed:['Seed',27],random:['Seed',27],rate:['Null rate',.03],subset:['Review threshold',5],recode:['Review threshold',5],cdf:['Threshold',5],pdf:['Evaluation point',5],inv:['Probability',.95],sign:['Median under H₀',5],wilcox:['Center under H₀',5],predict:['New X',5.05],eq1:['Margin ±',.05],eq2:['Margin ±',.05],eqp:['Margin ±',.05],boot:['Seed',27],perm:['Seed',27]})[key]}
 })
 export function setup(extra,columns,$,sample){
@@ -24,7 +25,11 @@ export function setup(extra,columns,$,sample){
  $('gageExtraLabel').textContent=key==='fried'?'Block':'Third column (X₂)'
  $('param').hidden=!param
  if(param){$('nullLabel').textContent=param[0];$('target').value=param[1]}
- if(rollStudy(key)){
+ if(advanced[key]){
+  $('ylabel').textContent=key==='multiY'?'Response (Y₁)':'Response (Y)'
+  $('xlabel').textContent='Factor (X₁)'
+  $('gageExtraLabel').textContent=advanced[key]
+ }else if(rollStudy(key)){
   $('ylabel').textContent='Measurement (Y)'
   $('xlabel').textContent='Subgroup ID (X)'
   $('capSettings').hidden=key!=='bwcap'
@@ -37,7 +42,7 @@ export function setup(extra,columns,$,sample){
  if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra','standardCol'][i]).value=c)
 }
 export function guidePlus(a,columns){
- const vars=a.cols.map((c,i)=>['Y','X','X₂','X₃'][i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
+ const vars=a.cols.map((c,i)=>(a.key==='multiY'?['Y₁','X₁','Y₂']:['Y','X₁','X₂','X₃'])[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
  const opt=a.param?' Default '+a.param.join(' = ')+'.':''
  return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="'+(a.file?.[0]||'Pipe-Operations.csv')+'" download>example worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
 }
@@ -63,8 +68,8 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   requireValue(s&&s!=='*'&&(cat||Number.isFinite(+s)),'Check '+headers[ids[j]]+' in row '+(i+1)+'. Supply complete '+(cat?'categories.':'numeric values.'))
   return cat?s:+s
  })
- const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
- const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('analytic','stations','fried','interaction','balanced','heat','vari')):[]
+ const cat=is('missing','bar','pie','tally','pareto','fit','chi','cross','fisher'),group=advanced[k]||rollStudy(k)||is('stations','vari','panels','tukey','games','aggregate','split','balanced','heat','chi','cross','fisher','unstack','interval','store','main','interaction','mw','mood','kw','fried','eq2','perm','welch')
+ const y=col(0,cat),x=ids.length>1?col(1,group):[],z=ids.length>2?col(2,is('nested2','fixed2','randomBlock','analytic','stations','fried','interaction','balanced','heat','vari')):[]
  const m=cat?0:avg(y),s=cat?0:Math.sqrt(variance(y)),X=I.map(i=>i+1)
  const groups=group?unique(x):[],parts=groups.map(g=>I.filter(i=>x[i]===g)),G=parts.map(p=>p.map(i=>y[i])),g=groups.length
  if(group&&!rollStudy(k)&&k!=='stations')requireValue(g>=2&&g<=30,'Select a factor with 2–30 levels.')
@@ -97,7 +102,10 @@ export function workshop(a,rows,headers,indices,param,specs=[47,50,53]){
   chart={kind:'bar',x:b.map((_,i)=>lo+(i+.5)*w),y:b,xlabel:label,ylabel:'Frequency'}
  }
  const dist=v=>jStat.normal.cdf(v,m,s)
- if(rollStudy(k)){
+ if(advanced[k]){
+  const result=anova(k,y,x,z,yn,xn,zn,table,stats)
+  chart=result.chart;note=result.note
+ }else if(rollStudy(k)){
   const size=G[0].length
   requireValue(g>=3&&size>=2&&size<=100&&parts.every(p=>p.length===size&&p.at(-1)-p[0]===size-1),'Use at least three consecutive subgroups of equal size (2–100 readings each). Keep each ID together.')
   const within=control(size<=8?28:29,rows,ids[0],size)
