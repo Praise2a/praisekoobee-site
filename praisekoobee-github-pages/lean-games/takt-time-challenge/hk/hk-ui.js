@@ -1,5 +1,5 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk1";
+import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk3";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
@@ -60,7 +60,7 @@ function placeChips() {
   const narrow = stage.clientWidth < 700; ["takt", "ship"].forEach((k) => { chips[k].style.display = narrow ? "none" : ""; }); if (narrow) chips.takt.style.display = "none";
   for (let i = 0; i < 10; i++) chips["h" + i].style.display = "none"; if (false) { const hv = view.hooksShown(); for (let i = 0; i < 10; i++) { const e = chips["h" + i], q = hv[i]; if (!q || q.x < -17.5 || q.x > 22 || (narrow && q.k % 3 !== 0)) { e.style.display = "none"; continue; } e.style.display = ""; e.className = "hk-chip hk " + q.state; e.textContent = q.state === "caught" ? "\u2713 Caught" : q.state === "missed" ? "\u2717 Missed" : "Order " + (q.k + 1); pos(e, view.project(q.x, 7.5, -0.1), 0, 0); } }
   chips.gate.textContent = "Ship gate"; pos(chips.gate, view.project(XG, 0.1, 2.0)); chips.orders.style.display = "none";
-  chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped orders"; pos(chips.ship, view.project(XE + 5.5, 3.0, -0.4));
+  chips.ship.textContent = G.sim ? "Shipped: " + shipped() : "Shipped orders"; pos(chips.ship, view.project(XE + 3.2, 3.0, -0.4));
 }
 function pos(e, p, dx, dy) { e.style.left = (p.x + (dx || 0)) + "px"; e.style.top = (p.y + (dy || 0)) + "px"; e.style.visibility = p.behind ? "hidden" : "visible"; }
 

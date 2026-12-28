@@ -6,6 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
+import { buildSite } from "./hk-site.js?v=hk3";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -44,7 +45,7 @@ export function createView(canvas, stage) {
   const n1 = scene.children.length;
   plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
   const dim = (from, to, f) => scene.children.slice(from, to).forEach((o) => o.traverse((m) => { if (m.isMesh && m.material && m.material.color) { m.material = m.material.clone(); (typeof f === 'number' ? m.material.color.multiplyScalar(f) : m.material.color.multiply(f)); } })); dim(n0, n1, 0.62); dim(n1, scene.children.length, new THREE.Color(0.3, 0.46, 0.66));
-  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced }); fleet.motion = !reduced;
+  const fleet = createFleet(THREE, { scene, mergeGeometries, yardY: 0, reduced }); fleet.motion = !reduced; const site = buildSite(THREE, scene, mergeGeometries, createFleet, fleet, reduced);
 
   /* ---- bench line: belt, benches and machines ---- */
   const stat = new Mb();
@@ -60,15 +61,15 @@ export function createView(canvas, stage) {
     stat.box(0.5, 0.5, 0.06, x + 1.6, 1.8, -3.5, 0x10151a); stat.box(0.12, 0.7, 0.12, x + 1.6, 1.3, -3.5, 0x59626a);  // monitor
     if (i === 0) { // laser cutter
       stat.box(0.35, 2.3, 2.2, x - 1.7, 2.1, -2.9, NAVY); stat.box(0.35, 2.3, 2.2, x + 1.1, 2.1, -2.9, NAVY); stat.box(3.5, 0.5, 0.6, x - 0.3, 3.1, -2.9, NAVY);
-      stat.box(0.6, 0.8, 0.5, x - 0.4, 2.5, -2.9, ORG); stat.box(0.05, 1.0, 0.05, x - 0.4, 1.7, -2.9, 0xff6a55, "glow");
+      
     }
     if (i === 1) { // press brake
       stat.box(0.6, 3.0, 1.5, x - 1.5, 2.2, -3.0, NAVY); stat.box(0.6, 3.0, 1.5, x + 1.5, 2.2, -3.0, NAVY); stat.box(3.6, 0.8, 1.4, x, 3.5, -3.0, NAVY);
-      stat.cyl(0.3, 0.3, 1.1, x, 2.6, -3.0, 0xaab2b9, "metal"); stat.box(2.4, 0.35, 0.8, x, 1.9, -3.0, 0x424b53, "metal"); stat.box(2.4, 0.2, 0.9, x, 1.25, -3.0, 0x6c7680, "metal");
+       stat.box(2.4, 0.2, 0.9, x, 1.25, -3.0, 0x6c7680, "metal");
     }
     if (i === 2) { // weld cell with robot arm
       stat.box(3.8, 0.1, 1.7, x, 1.05, -2.9, 0x2a3138, "metal"); stat.cyl(0.4, 0.5, 0.6, x - 1.0, 1.4, -3.3, 0x39414a, "metal");
-      stat.cyl(0.18, 0.18, 1.6, x - 1.0, 2.2, -3.3, YEL); stat.box(1.5, 0.22, 0.22, x - 0.3, 2.95, -3.3, YEL); stat.box(0.15, 0.7, 0.15, x + 0.45, 2.55, -3.3, 0x39414a, "metal"); stat.box(0.12, 0.12, 0.12, x + 0.45, 2.15, -3.3, 0x7fd6ff, "glow");
+      stat.cyl(0.18, 0.18, 1.6, x - 1.0, 2.2, -3.3, YEL); 
       stat.box(0.08, 2.4, 0.08, x - 2.4, 1.2, -1.9, YEL); stat.box(0.08, 2.4, 0.08, x + 2.4, 1.2, -1.9, YEL); stat.box(4.8, 0.08, 0.08, x, 2.4, -1.9, YEL);
     }
     if (i === 3) { // inspection and packing
@@ -102,9 +103,10 @@ export function createView(canvas, stage) {
     add(new THREE.CapsuleGeometry(0.27, 0.34, 4, 12), shirt, 0, 1.18, 0).scale.set(1, 1, 0.68);
     add(new THREE.CapsuleGeometry(0.295, 0.26, 4, 12), vest, 0, 1.15, 0).scale.set(1, 1, 0.76);
     const stripe = add(new THREE.TorusGeometry(0.29, 0.03, 6, 20), M(0xeaf3ff, 0.3, 0.2), 0, 1.0, 0); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 0.76, 1);
+    const refl = M(0xeaf3ff, 0.3, 0.2); [-0.12, 0.12].forEach((dx) => add(new THREE.BoxGeometry(0.06, 0.5, 0.02), refl, dx, 1.18, 0.205)); add(new THREE.BoxGeometry(0.5, 0.06, 0.02), refl, 0, 1.02, 0.215); add(new THREE.BoxGeometry(0.42, 0.05, 0.02), refl, 0, 1.3, 0.205); add(new THREE.BoxGeometry(0.2, 0.2, 0.03), M(0x232b33), 0, 1.5, 0.19);
     add(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 10), skinM, 0, 1.55, 0);
     add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0);
-    const dome = add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, 1.73, 0); add(new THREE.CylinderGeometry(0.235, 0.235, 0.025, 20), hat, 0, 1.735, -0.02); add(new THREE.BoxGeometry(0.34, 0.05, 0.16), hat, 0, 1.745, -0.2); void dome;
+    const dome = add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, 1.73, 0); add(new THREE.CylinderGeometry(0.235, 0.235, 0.025, 20), hat, 0, 1.735, -0.02); add(new THREE.BoxGeometry(0.34, 0.05, 0.16), hat, 0, 1.745, -0.2); add(new THREE.BoxGeometry(0.26, 0.06, 0.04), M(0x232b33), 0, 1.7, 0.19); add(new THREE.BoxGeometry(0.1, 0.16, 0.03), M(0x232b33), 0, 1.66, 0.18); void dome;
     add(new THREE.BoxGeometry(0.3, 0.07, 0.04), M(0x9fd8ee, 0.1, 0.1), 0, 1.7, -0.165);
     const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.08, 10, 8), M(0x2f6f9f), 0, -0.34, 0, fo); return { sh, fo }; });
     g.userData.arms = arms; return g;
@@ -114,6 +116,29 @@ export function createView(canvas, stage) {
   sparks[0].position.set(X[0] - 0.4, 1.35, -2.9); sparks[2].position.set(X[2] + 0.45, 1.3, -3.2);
   sparks[1].position.set(X[1], 1.5, -3.0); sparks[3].position.set(X[3] - 0.6, 1.3, -2.9); sparks[1].material.color.setHex(0xaef0ff); sparks[3].material.color.setHex(0x6bff9c); sparks.forEach((q) => { q.visible = false; scene.add(q); });
   const laser = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, 0.06), new THREE.MeshBasicMaterial({ color: 0xff5a45 })); laser.position.set(X[0] - 0.4, 1.8, -2.9); laser.visible = false; scene.add(laser);
+
+  /* ---- moving parts of the four machines, driven by each station's real work ---- */
+  const AN = { t: 0 }, mm = (w, h, d, c, metal) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: c, roughness: metal ? 0.3 : 0.55, metalness: metal ? 0.7 : 0.1 })); m.castShadow = true; return m; };
+  const cutHead = new THREE.Group(); cutHead.position.set(X[0] - 0.4, 2.9, -2.9); { const a = mm(0.9, 0.3, 0.7, 0xdfe6ea, true), b = mm(0.6, 0.8, 0.5, 0xe0654f), c = mm(0.14, 0.5, 0.14, 0x9aa6b0, true); b.position.y = -0.45; c.position.y = -1.0; cutHead.add(a, b, c); } scene.add(cutHead);
+  const ram = new THREE.Group(); ram.position.set(X[1], 0, -3.0); { const a = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 1.1, 14), new THREE.MeshStandardMaterial({ color: 0xaab2b9, roughness: 0.3, metalness: 0.8 })), b = mm(2.4, 0.35, 0.8, 0x424b53, true); a.position.y = 2.6; b.position.y = 1.9; a.castShadow = true; ram.add(a, b); } scene.add(ram);
+  const weld = new THREE.Group(); weld.position.set(X[2] - 1.0, 2.95, -3.3); const torch = new THREE.Group(); torch.position.x = 1.45; { const a = mm(1.5, 0.22, 0.22, 0xf1c232), b = mm(0.15, 0.7, 0.15, 0x39414a, true), c = mm(0.12, 0.12, 0.12, 0x7fd6ff); a.position.x = 0.7; b.position.y = -0.35; c.position.y = -0.76; weld.add(a); torch.add(b, c); weld.add(torch); } scene.add(weld);
+  const probe = new THREE.Group(); probe.position.set(X[3] - 1.3, 2.7, -3.3); { const a = mm(0.4, 0.2, 0.3, 0xaeb6bd, true), b = mm(0.08, 0.8, 0.08, 0x8a929a, true), c = mm(0.5, 0.25, 0.4, 0x2fb8a8, true); b.position.y = -0.45; c.position.y = -0.95; probe.add(a, b, c); } scene.add(probe);
+  const sweep = (u, n) => 0.5 - 0.5 * Math.cos(u * n * Math.PI * 2);
+  const PH = [-1, -1, -1, -1], lerp = (a, b, k) => a + (b - a) * k;
+  function animateMachines(dt, busy) {
+    const k = 1 - Math.exp(-dt * 7);
+    PH.forEach((v, i) => { if (busy[i] && PH[i] < 0) PH[i] = 0; });
+    const mv = !reduced;
+    const u0 = busy[0] ? S.ph[0] : -1, u1 = busy[1] ? S.ph[1] : -1, u2 = busy[2] ? S.ph[2] : -1, u3 = busy[3] ? S.ph[3] : -1;
+    const hx = u0 >= 0 && mv ? X[0] - 1.3 + 1.9 * sweep(u0, 1.5) : X[0] - 0.4; cutHead.position.x = lerp(cutHead.position.x, hx, k);
+    const pr = u1 >= 0 && mv ? Math.max(0, Math.sin(u1 * 6 * Math.PI - Math.PI / 2) * 0.5 + 0.5) : 0; ram.position.y = lerp(ram.position.y, -0.6 * pr, Math.min(1, k * 1.6));
+    const wy = u2 >= 0 && mv ? Math.sin(u2 * 5 * Math.PI) * 0.32 : 0; weld.rotation.y = lerp(weld.rotation.y, wy, k); const dip = u2 >= 0 && mv ? 0.28 * (0.5 + 0.5 * Math.sin(u2 * 10 * Math.PI)) : 0; torch.position.y = lerp(torch.position.y, -dip, k);
+    const px = u3 >= 0 && mv ? X[3] - 1.4 + 1.5 * sweep(u3, 2) : X[3] - 1.3; probe.position.x = lerp(probe.position.x, px, k);
+    sparks[0].position.set(cutHead.position.x, 1.12, -2.9); laser.position.set(cutHead.position.x, 1.55, -2.9);
+    sparks[2].position.set(weld.position.x + 1.45 * Math.cos(weld.rotation.y), weld.position.y - 0.8 + torch.position.y, weld.position.z - 1.45 * Math.sin(weld.rotation.y));
+    sparks[3].position.set(probe.position.x, 1.55, -3.2); sparks[1].position.set(X[1], 1.28, -3.0);
+    S.pr = pr;
+  }
 
   /* ---- work stacks (one block per work step) ---- */
   const HK = window.HK, blockGeo = new THREE.BoxGeometry(1, 1, 1);
@@ -147,12 +172,12 @@ export function createView(canvas, stage) {
   const HOME = { p: new THREE.Vector3(6.5, 10.5, 34), t: new THREE.Vector3(6.5, 4.0, -1) };
   let tween = null; const ease = (t) => t * t * (3 - 2 * t);
   function home(instant) { fitHome(); if (instant || reduced) { cam.position.copy(HOME.p); controls.target.copy(HOME.t); tween = null; } else tween = { t: 0, p0: cam.position.clone(), t0: controls.target.clone() }; }
-  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 21 / (0.1317 * aspect))); HOME.p.set(4.6, 4.2 + d * 0.2, d); HOME.t.set(4.6, 4.2, -1); }
+  function fitHome() { const aspect = (stage.clientWidth || 1200) / (stage.clientHeight || 700), d = Math.max(40, Math.min(130, 21 / (0.1317 * aspect))); HOME.p.set(4.6, 4.4 + d * 0.27, d); HOME.t.set(4.6, 4.1, -2.5); }
   fitHome(); cam.position.copy(HOME.p); controls.target.copy(HOME.t);
 
   /* ---- state the page gives us ---- */
   const S = { clock: 0, takt: 3, T0: 11, sim: null, counts: [2, 3, 2, 2], free: true, caught: 0, missed: 0, flashT: -9, flashOk: true };
-  const api = { fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips }) };
+  S.ph = [0, 0, 0, 0]; const api = { fps: 0, state: S, home, camera: cam, dbg: () => ({ parts, lips, info: renderer.info }) };
   api.setLayout = (counts, takt) => { S.counts = counts.slice(); S.takt = takt; taktH = PLINTH + takt * HEIGHT_PER_MIN; layoutBlocks(!layoutSet); layoutSet = true; };
   api.setRun = (sim, clock, takt) => { S.sim = sim; S.clock = clock; if (takt) S.takt = takt; };
   api.setClock = (t) => { S.clock = t; };
@@ -200,7 +225,7 @@ export function createView(canvas, stage) {
         } else {
           let placed = false;
           for (let i = 0; i < m && !placed; i++) {
-            if (t >= u.s[i] && t < u.f[i]) { x = X[i] - 0.2; frac = i / m + ((t - u.s[i]) / (u.f[i] - u.s[i])) / m; busy[i] = true; placed = true; }
+            if (t >= u.s[i] && t < u.f[i]) { x = X[i] - 0.2; frac = i / m + ((t - u.s[i]) / (u.f[i] - u.s[i])) / m; busy[i] = true; S.ph[i] = (t - u.s[i]) / (u.f[i] - u.s[i]); placed = true; }
             else if (t >= u.f[i] && (i + 1 < m ? t < u.s[i + 1] : !hk || t < hk.due)) {
               frac = (i + 1) / m; const toX = i + 1 < m ? X[i + 1] - 2.1 - 0.8 * waitRank(sim.units, u, (o) => t >= o.f[i] && t < o.s[i + 1]) : XG - 0.85 * waitRank(sim.units, u, (o) => t >= o.done && !(hungOf[o.k] && t >= hungOf[o.k].due));
               const into = clamp01((t - u.f[i]) / 0.7); x = X[i] + (toX - X[i]) * ease(into); placed = true;
@@ -217,8 +242,9 @@ export function createView(canvas, stage) {
     hide(parts, np); hide(lips, np); parts.instanceMatrix.needsUpdate = lips.instanceMatrix.needsUpdate = true; if (parts.instanceColor) parts.instanceColor.needsUpdate = lips.instanceColor.needsUpdate = true;
     hide(crates, crateN); crates.instanceMatrix.needsUpdate = true; crates.count = 60;
     parts.count = lips.count = PMAX;
-    workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = performance.now() / 1000 * 4 + W.ph; W.arms[1].sh.rotation.x = -1.0 * a - 0.12 + Math.sin(ph) * 0.35 * a; W.arms[0].sh.rotation.x = -0.9 * a - 0.1 + Math.sin(ph + 2) * 0.3 * a; W.arms[1].fo.rotation.x = -0.5 * a; W.arms[0].fo.rotation.x = -0.45 * a; W.g.rotation.y = 0; });
-    sparks.forEach((q, i) => { q.visible = busy[i] && !reduced; q.scale.setScalar(0.7 + 0.8 * Math.abs(Math.sin(performance.now() / 70 + i * 3))); }); laser.visible = busy[0] && !reduced;
+    AN.t += dt; animateMachines(dt, busy);
+    workers.forEach((W, i) => { W.active += ((busy[i] ? 1 : 0.1) - W.active) * Math.min(1, dt * 6); const a = W.active, ph = AN.t * 4 + W.ph, mvOn = !reduced; W.arms[1].sh.rotation.x = (1.0 * a + 0.12 + Math.sin(ph) * 0.3 * a) * (mvOn ? 1 : 0.6); W.arms[0].sh.rotation.x = (0.9 * a + 0.1 + Math.sin(ph + 2) * 0.26 * a) * (mvOn ? 1 : 0.6); W.arms[1].fo.rotation.x = 0.5 * a; W.arms[0].fo.rotation.x = 0.45 * a; if (mvOn) { const idle = 1 - a; W.g.rotation.y = 0.28 + Math.sin(ph * 0.5) * 0.1 * a + Math.sin(AN.t * 0.5 + W.ph) * 0.07 * idle; W.g.rotation.x = -0.08 * a * (0.5 + 0.5 * Math.sin(ph * 2)) - 0.02 * idle; W.g.position.x = X[i] - 0.2 + Math.sin(ph * 0.7) * 0.07 * a + Math.sin(AN.t * 0.8 + W.ph) * 0.03 * idle; } else W.g.rotation.y = 0.28; });
+    sparks.forEach((q, i) => { q.visible = !reduced && (i === 1 ? busy[1] && S.pr > 0.85 : busy[i]); q.scale.setScalar(0.7 + 0.8 * Math.abs(Math.sin(AN.t * 14 + i * 3))); }); laser.visible = busy[0] && !reduced;
     // gate lamp: shows the last order for a moment
     let lampC = 0x555f68; if (sim) { for (const h of sim.hooks) { if (t >= h.due && t < h.due + 1.0) { lampC = h.caught ? 0x34ff8a : 0xff4d3d; } } } lamp.material.color.setHex(lampC);
     // the takt rulers glow when a stack is over
@@ -230,7 +256,7 @@ export function createView(canvas, stage) {
   api.tick = (now) => {
     const dt = Math.min(0.1, (now - last) / 1000); last = now; fr++; acc += dt; if (acc > 1.5) { api.fps = fr / acc; fr = 0; acc = 0; }
     if (tween) { tween.t = Math.min(1, tween.t + dt / 0.9); const e = ease(tween.t); cam.position.lerpVectors(tween.p0, HOME.p, e); controls.target.lerpVectors(tween.t0, HOME.t, e); if (tween.t >= 1) tween = null; }
-    controls.update(); fleet.update && fleet.update(dt); if (!S.sim) { freeClock += dt * 2.5; S.clock = freeClock; }
+    controls.update(); fleet.update && fleet.update(dt); site.update(dt, AN.t); if (!S.sim) { freeClock += dt * 2.5; S.clock = freeClock; }
     draw(dt); renderer.render(scene, cam);
   };
   api.freeRun = (on) => { if (on) { S.sim = null; } };
