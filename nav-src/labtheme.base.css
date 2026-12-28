@@ -108,3 +108,5 @@
 :root[data-theme="light"] .lt-guide th{white-space:normal}
 @media (max-width:480px){:root[data-theme="light"] .pk-metrics b{font-size:clamp(1.5rem,7.2vw,1.9rem)}:root[data-theme="light"] .pk-metrics li{padding-right:14px}:root[data-theme="light"] .pk-metrics li:nth-child(even){padding-left:14px}}
 :root[data-theme="light"] .warn b{overflow-wrap:anywhere;hyphens:auto}
+:root[data-theme="light"] .pk-metrics li{text-align:center;padding-left:14px!important;padding-right:14px!important}
+:root[data-theme="light"] .pk-metrics b,:root[data-theme="light"] .pk-metrics span{text-align:center}
