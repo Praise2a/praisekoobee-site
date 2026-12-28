@@ -140,7 +140,7 @@ function makeDevice(id) {
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
   return g;
 }
-const installed = [];
+const installed = [], DEVSCALE = 1.45;
 function clearDevices() { installed.forEach((d) => { scene.remove(d.group); }); installed.length = 0; }
 function placeDevice(slot, id) {
   const lv = E.LEVELS[U.level], mk = lv.mistakes.find((m) => m.id === slot.mistake), stn = (slot.station || (mk ? mk.st : 1)) - 1;
@@ -172,7 +172,7 @@ function floatLabel(text, kind, worldPos) { const el = document.createElement("d
 const tmp = new THREE.Vector3();
 function updateLabels(now) {
   const w = stage.clientWidth, h = stage.clientHeight;
-  for (let i = labels.length - 1; i >= 0; i--) { const l = labels[i], age = (now - l.born) / l.life; if (age > 1) { l.el.remove(); labels.splice(i, 1); continue; } tmp.copy(l.pos); tmp.y += age * 0.9; tmp.project(camera); l.el.style.transform = "translate(" + ((tmp.x * 0.5 + 0.5) * w) + "px," + ((-tmp.y * 0.5 + 0.5) * h) + "px) translate(-50%,-100%)"; l.el.style.opacity = age < 0.8 ? 1 : (1 - age) / 0.2; }
+  for (let i = labels.length - 1; i >= 0; i--) { const l = labels[i], age = (now - l.born) / l.life; if (age > 1) { l.el.remove(); labels.splice(i, 1); continue; } tmp.copy(l.pos); tmp.y += age * 0.9; tmp.project(camera); l.el.style.transform = "translate(" + Math.max(70, Math.min(w - 70, (tmp.x * 0.5 + 0.5) * w)) + "px," + ((-tmp.y * 0.5 + 0.5) * h) + "px) translate(-50%,-100%)"; l.el.style.opacity = age < 0.8 ? 1 : (1 - age) / 0.2; }
   stNames.forEach((n) => { tmp.set(n.x, 3.4, 2.6); tmp.project(camera); n.el.style.transform = "translate(" + ((tmp.x * 0.5 + 0.5) * w) + "px," + ((-tmp.y * 0.5 + 0.5) * h) + "px) translate(-50%,-100%)"; });
   devTags.forEach((n) => { if (!n.g.parent) return; tmp.set(n.g.position.x, n.g.position.y + 2.7, n.g.position.z); tmp.project(camera); n.el.style.transform = "translate(" + ((tmp.x * 0.5 + 0.5) * w) + "px," + ((-tmp.y * 0.5 + 0.5) * h) + "px) translate(-50%,-100%)"; });
 }
@@ -248,7 +248,7 @@ function drawUnits(t) {
 function animateRest(now, dt) {
   people.forEach((p, i) => { const k = Math.sin(now / 420 + p.userData.ph) * 0.16; p.userData.armL.position.z = -0.36 + k * 0.5; p.userData.armR.position.z = -0.36 - k * 0.5; p.position.y = Math.abs(Math.sin(now / 840 + i)) * 0.01; });
   station.forEach((g) => { const lp = g.userData.lamp; if (lp) { const on = lp.userData.flashUntil && now < lp.userData.flashUntil; lp.material.color.setHex(on ? 0xe8a21a : 0x1fa05a); lp.material.emissive.setHex(on ? 0xe8a21a : 0x1fa05a); } });
-  installed.forEach((d) => { const g = d.group; const a = Math.min(1, (now - d.born) / 380), e = 1 - Math.pow(1 - a, 3); g.scale.setScalar(Math.max(0.01, e * (1 + Math.sin(a * Math.PI) * 0.12)));
+  installed.forEach((d) => { const g = d.group; const a = Math.min(1, (now - d.born) / 380), e = 1 - Math.pow(1 - a, 3); g.scale.setScalar(Math.max(0.01, e * DEVSCALE * (1 + Math.sin(a * Math.PI) * 0.12)));
     if (g.userData.ghost) { const b = g.userData.bounce ? (now - g.userData.bounce) / 700 : 2; const gh = g.userData.ghost; if (b < 1) { gh.position.y = 0.75 - Math.sin(Math.min(1, b * 2) * Math.PI) * 0.4 + (b > 0.5 ? (b - 0.5) * 0.5 : 0); gh.position.x = Math.sin(b * Math.PI * 3) * 0.12 * (1 - b); gh.material.color.setHex(0xe8a21a); } else { gh.position.y = 0.75 + Math.sin(now / 600) * 0.03; gh.position.x = 0; gh.material.color.setHex(0xb8c0c8); } }
     if (g.userData.beam) { const f = g.userData.flash ? (now - g.userData.flash) / 600 : 2; const b = g.userData.beam; if (b.material && b.material.color) b.material.color.setHex(f < 1 ? 0xffb020 : (d.id === "aoihi" ? 0xff7a2d : (d.id === "tabsensor" || d.id === "alarm" ? 0xff3a2d : 0x7fe3ff))); if (d.id === "barcode") b.position.z = Math.sin(now / 260) * 0.7; } });
 }
@@ -312,7 +312,7 @@ function stack(b, sum) { const seg = (v, c, l) => v ? '<span class="' + c + '" s
 
 function setLevel(i) {
   U.level = i; U.picks = {}; U.res = null; U.playing = false; U.done = false; TL = null; clearDevices(); labels.forEach((l) => l.el.remove()); labels.length = 0;
-  const lv = E.LEVELS[i]; lv.view = lv.view || [8.5, 10.5, 15][i]; lv.cx = lv.cx != null ? lv.cx : [-4.5, 1.5, 0.5][i]; lv.stations = lv.stations || (lv.scene === "auto" ? ["Load panel", "Fit hardware", "Check", "Final inspection"] : lv.scene === "elec" ? ["Print paste", "Reflow", "Inspect", "Final inspection"] : ["Load material", "Kit bolts", "Machine", "Final inspection"]);
+  const lv = E.LEVELS[i]; lv.view = lv.view || [8.5, 9.5, 12.5][i]; lv.cx = lv.cx != null ? lv.cx : [-4.5, 1.0, 0.5][i]; lv.stations = lv.stations || (lv.scene === "auto" ? ["Load panel", "Fit hardware", "Check", "Final inspection"] : lv.scene === "elec" ? ["Print paste", "Reflow", "Inspect", "Final inspection"] : ["Load material", "Kit bolts", "Machine", "Final inspection"]);
   buildWorld(lv.scene); setStationNames(lv); setDevTags(); frame(); resetScore(); $("qk-result").hidden = true; stage.classList.remove("running"); $("qk-skip").hidden = true; renderLevelBar(); renderDock();
 }
 
