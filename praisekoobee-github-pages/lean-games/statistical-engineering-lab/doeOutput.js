@@ -54,7 +54,7 @@ export function diagnostics(type,runs,model,tab){
  const mix=!names.includes('Constant')
  const equation=names.map((name,i)=>(i?(b[i]<0?' − ':' + '):b[i]<0?'−':'')+fmt(Math.abs(b[i]))+(name==='Constant'?'':' '+name)).join('')
  let html='<h3>Regression Equation in '+(mix?'Component Proportions':'Coded Units')+'</h3><p>Y = '+equation+'</p>'
- if(type==='split')return html+'<p>Whole plots require a separate error term. These descriptive coefficients do not support ordinary least-squares significance tests.</p>'
+ if(type==='split')return html+splitANOVA(runs,tab)
  if(!df||sse<1e-20)return html+'<p>Replicate with independent observations to estimate residual error.</p>'
  const mse=sse/df,grand=sum(y)/n,sst=sum(y.map(v=>sq(v-grand))),ssm=Math.max(0,sst-sse),d=n-1-df
  const se=names.map((_,i)=>{
@@ -94,7 +94,7 @@ export function uncoded(out,model){
    f[k]='(('+k+' − ('+fmt((h+l)/2)+')) / '+fmt((h-l)/2)+')'
   }
   eq.textContent='Y = '+model.names.map((name,i)=>{
-   const term=name==='Constant'?'':/^([A-G]{1,2}|[A-G]²)$/.test(name)?name.split('').map(v=>f[v]||v).join(' '):name
+   const term=name==='Constant'?'':/^([A-G]{1,3}|[A-G]²)$/.test(name)?name.split('').map(v=>f[v]||v).join(' '):name
    return (model.b[i]<0?' − ':i?' + ':'')+fmt(Math.abs(model.b[i]))+' '+term
   }).join('')
  }
@@ -105,11 +105,13 @@ export function optimize(out,type,runs,points,estimate,goal,target,tab,best){
  out.append(box)
  box.innerHTML='<summary>Two-response optimization and confirmation</summary><p>Enter a second response to minimize, such as scrap. These are simulated starting values. Both responses must come from the same runs. The desirability scale uses the fitted grid range for each response with equal weights.</p><label>Secondary response in run order<textarea rows="4">'+runs.map(r=>r.secondary).join(', ')+'</textarea></label><button type="button">Optimize both responses</button><div></div><label>Independent confirmation reading for Y₁<input type="number" step="any"></label><p></p>'
  const input=box.querySelector('input'),results=box.querySelector('div')
+ const feasible=['lattice','centroid','vertices'].includes(type)?mixtureBounds(box,points):()=>true
  let predicted=best
  function confirm(){
   box.lastElementChild.textContent='At '+predicted.x.map(v=>fmt(v,3)).join(', ')+', fitted Y₁ = '+fmt(predicted.y)+'. '+(Number.isFinite(input.valueAsNumber)?'Observed minus fitted = '+fmt(input.valueAsNumber-predicted.y)+'. Compare against a predeclared tolerance and repeat on independent runs.':'Enter a new observation at these settings.')
  }
  input.oninput=confirm;confirm()
+ box.querySelectorAll('details input').forEach(el=>el.oninput=()=>{results.textContent='Bounds changed. Optimize again.';predicted=best;input.value='';confirm()})
  box.querySelector('textarea').oninput=()=>{results.textContent='Recalculate after editing.';predicted=best;input.value='';confirm()}
  box.querySelector('button').onclick=()=>{
   const data=box.querySelector('textarea').value.trim().split(/[\s,]+/).map(Number)
@@ -124,9 +126,42 @@ export function optimize(out,type,runs,points,estimate,goal,target,tab,best){
    const d=goal==='target'?1-Math.abs(t.y-target)/Math.max(Math.abs(b-target),Math.abs(a-target)):goal==='max'?(t.y-a)/(b-a):(b-t.y)/(b-a)
    t.score=Math.sqrt(Math.max(0,d*(h-t.v)/(h-l)))
   }
+  const usable=p.filter(feasible)
+  if(!usable.length){results.textContent='No grid points meet all bounds. Review the feasible region and units.';return}
+  p.length=0;p.push(...usable)
   p.sort((a,b)=>b.score-a.score)
   predicted=p[0]
   results.innerHTML='<h3>Response Optimizer</h3>'+tab(['A','B','C','Fit Y₁','Fit Y₂','Composite desirability'],p.slice(0,5).map(t=>[...t.x,t.y,t.v,t.score].map(v=>fmt(v))))+'<p>Grid search only. Confirm both outcomes on new material. Save the secondary readings before changing the design.</p>'
   input.value='';confirm()
+ }
+}
+
+// Balanced 2^3 split plots. Each independent whole plot contains all four B × C pairs.
+export function splitANOVA(runs,tab){
+ const blocks=[...new Set(runs.map(r=>r.block))]
+ if(blocks.length<4)return '<p>Use two or more independent whole plots at each level of A to estimate the whole-plot and subplot errors.</p>'
+ const y=runs.map(r=>r.y[0]),n=runs.length,mean=v=>sum(v)/v.length
+ const total=sum(y.map(t=>sq(t-mean(y))))
+ const plotMeans=blocks.map(b=>mean(runs.filter(r=>r.block===b).map(r=>r.y[0])))
+ const between=4*sum(plotMeans.map(t=>sq(t-mean(y))))
+ const terms=['A','B','C','AB','AC','BC','ABC']
+ const ss=terms.map(label=>sq(sum(runs.map(r=>[...label].reduce((v,k)=>v*r.x['ABC'.indexOf(k)],r.y[0]))))/n)
+ const df1=blocks.length-2,df2=3*blocks.length-6
+ const wa=Math.max(0,between-ss[0]),wb=Math.max(0,total-between-sum(ss.slice(1)))
+ const rows=terms.map((name,i)=>{
+  const df=i?df2:df1,error=i?wb:wa,f=ss[i]*df/error
+  return [name,1,fmt(ss[i]),fmt(ss[i]),i?'Subplot':'Whole plot',error>1e-16?fmt(f,3):'—',error>1e-16?fmt(jStat.centralF.cdf(1/Math.max(f,1e-100),df,1),3):'—']
+ })
+ rows.splice(1,0,['Whole plot error',df1,fmt(wa),fmt(wa/df1),'','',''])
+ rows.push(['Subplot error',df2,fmt(wb),fmt(wb/df2),'','',''],['Total',n-1,fmt(total),'','','',''])
+ return '<h3>Analysis of Variance · Balanced split plot</h3>'+tab(['Source','DF','Adj SS','Adj MS','Error stratum','F-Value','P-Value'],rows)+'<p>The hard-to-change factor A uses independent whole plots as replicates. Test B, C and their interactions against the subplot error. This balanced analysis assumes constant variance within each stratum.</p>'
+}
+export function mixtureBounds(box,points){
+ const controls=document.createElement('details')
+ controls.innerHTML='<summary>Mixture bounds and response requirements</summary><p>Restrict the fitted region. The three proportions must sum to 1. Each candidate must also satisfy the original design bounds. Bounds apply to the two-response optimizer.</p>'+['A','B','C'].map(name=>'<label>'+name+' minimum<input type="number" step="0.025" value="0"></label><label>'+name+' maximum<input type="number" step="0.025" value="1"></label>').join('')+'<label>Minimum Y₁ (optional)<input type="number" step="any"></label><label>Maximum Y₂ (optional)<input type="number" step="any"></label>'
+ box.insertBefore(controls,box.querySelector('button'))
+ return t=>{
+  const v=[...controls.querySelectorAll('input')].map(el=>el.valueAsNumber)
+  return t.x.every((x,i)=>v[i*2]>=0&&v[i*2+1]<=1&&v[2*i]<=x+1e-8&&x<=v[2*i+1]+1e-8)&&(!Number.isFinite(v[6])||t.y>=v[6])&&(!Number.isFinite(v[7])||t.v<=v[7])
  }
 }

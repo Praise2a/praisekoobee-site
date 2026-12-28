@@ -729,7 +729,11 @@ export function figure({chart:c},title,color){
  if(margin)y.forEach((v,i)=>values.push(v-margin[i],v+margin[i]))
  if(kind==='bar')values.push(0)
  const min=Math.min(...values),max=Math.max(...values),pad=(max-min||Math.abs(max)||1)*.09
- const bottom=c.probability?0:kind==='bar'&&min>=0?0:min-pad,top=c.probability?1:c.cumulative?sum(y):max+pad
+ let bottom=c.probability?0:kind==='bar'&&min>=0?0:min-pad,top=c.probability?1:c.cumulative?sum(y):max+pad
+ if(!c.cumulative&&c.axisEditor){
+  const limits=c.axisEditor(bottom,top,min,max)
+  if(limits)[bottom,top]=limits
+ }
  const x0=Math.min(...x),x1=Math.max(...x),gap=labels?.length||kind==='bar'?(x1-x0||1)/Math.max(1,x.length-1)*.55:(x1-x0||1)*.035
  const X=t=>99+620*(t-x0+gap)/(x1-x0+2*gap),Y=t=>355-285*(t-bottom)/(top-bottom)
  const short=v=>Number(v.toPrecision(4))
