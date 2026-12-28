@@ -1,3 +1,4 @@
+import {variableRoles} from './teaching.js?v=learn46'
 import {johnson,johnsonGraph} from './johnson.js?v=j41'
 import {multi,multiRun,multiFile,treePlot} from './multiLab.js?v=multi40'
 import {lifeFiles,life} from './lifeLab.js?v=life39'
@@ -68,7 +69,7 @@ export function setup(extra,columns,$,sample){
  if(sample)cols.forEach((c,i)=>$(['response','factor','gageExtra','standardCol'][i]).value=c)
 }
 export function guidePlus(a,columns){
- const vars=a.cols.map((c,i)=>(joint.includes(a.key)?['X₁','X₂','Subgroup ID']:a.key==='multiY'?['Y₁','X₁','Y₂']:['Y','X₁','X₂','X₃'])[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
+ const vars=a.cols.map((c,i)=>variableRoles(a)[i]+' = '+esc((a.file?.[1]||columns)[c])).join(' · ')
  const opt=a.param?' Default '+a.param.join(' = ')+'.':''
  return '<div class="procedure"><p class="note">'+a.path+'</p><ol><li>Open the <a href="'+(a.file?.[0]||'Pipe-Operations.csv')+'" download>example worksheet</a>. Preserve its original row order.</li><li>'+vars+'. '+(a.key==='fried'?'Use X as treatment and X₂ as block. ':['mw','perm'].includes(a.key)?'Unstack Y by X for separate sample columns. ':a.key==='fisher'?'Select Fisher’s exact test under Other Stats. ':'')+a.guide+opt+'</li><li>Run the command and compare the result with the lab. Published examples may use different data, estimators or defaults.</li></ol><a target="_blank" rel="noopener" href="https://support.minitab.com/en-us/minitab/help-and-how-to/'+a.url+'">Minitab Support ↗</a></div>'
 }

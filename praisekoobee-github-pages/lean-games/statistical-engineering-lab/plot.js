@@ -136,9 +136,33 @@ export function plot(model,title,yName,xName,color){
  }else{
   const bounds=anova?groups.flatMap(g=>g.limits):[lo,hi]
   if(fit)bounds.push(model.intercept+model.slope*u.lo,model.intercept+model.slope*u.hi)
+  const bands=[]
+  if(fit&&model.bands){
+   const n=data.length,crit=jStat.studentt.inv(.5+model.confidence/200,n-2)
+   for(const pred of [false,true]){
+    if(!(model.bands&(pred?2:1)))continue
+    const pts=Array.from({length:81},(_,i)=>{
+     const x=u.lo+i*(u.hi-u.lo)/80,estimate=model.intercept+model.slope*x
+     const h=crit*model.fit[0]*Math.sqrt(Number(pred)+1/n+(x-u.m)**2/u.ss)
+     bounds.push(estimate-h,estimate+h)
+     return [x,estimate-h,estimate+h]
+    })
+    bands.push({pts,pred})
+   }
+  }
+  if(Number.isFinite(model.reference))bounds.push(model.reference)
   const Y=scale(Math.min(...bounds),Math.max(...bounds),bottom,top)
   for(const z of Y.ticks)svg+=line(84,Y(z),end,Y(z),grid)+label(75,Y(z)+4,fmt(z),'end')
   svg+=axis(20,260,yName)
+  if(Number.isFinite(model.reference)){
+   const py=Y(model.reference)
+   svg+=line(84,py,end,py,'#964607',1.3)+label(end-5,py-5,'Ref = '+fmt(model.reference),'end',12)
+  }
+  bands.forEach(({pts,pred},j)=>{
+   const hue=pred?'#793a91':'#00865b',py=200+j*26
+   for(const k of [1,2])svg+='<polyline stroke="'+hue+'" fill="none" stroke-dasharray="6 3" stroke-width="1.6" points="'+pts.map(p=>X(p[0])+','+Y(p[k])).join(' ')+'"/>'
+   svg+=line(572,py,603,py,hue,2)+label(611,py+4,model.confidence+'% '+(pred?'PI':'CI'),'start')
+  })
   if(u){
    svg+=ticks(X,top,bottom)
    if(fit){

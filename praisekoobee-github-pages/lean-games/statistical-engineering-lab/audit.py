@@ -46,9 +46,9 @@ Implemented internal Yellow, Green, Black and Master Black Belt assessments, ran
 5. Multivariate — six exercises checked against NumPy and SciPy. Full desktop method options remain open.
 6. Quality and sampling — crossover, precision, cause-and-effect and known-σ acceptance exercises implemented. Estimated-σ plans use published formulas and numerical integration verified against the noncentral t distribution.
 7. DOE — coded and factored uncoded equations, ANOVA, effect plots, residual panels, lack-of-fit when estimable, two-response grid optimization and confirmation. Split-plot inference, arbitrary mixture constraints and desktop comparisons remain open.
-8. Worksheet and graph editor — practice plots support editing. Extend to all report types.
+8. Worksheet and graph editor — subtitle and figure notes, fitted-line confidence and prediction bands, selected reference lines and practice axes implemented. Extend scale controls to all report types.
 9. Assistant and automation — practice panels implemented. Native commands are outside the browser sandbox.
-10. Statistical validation
+10. Statistical validation — 319 unique help destinations found in the Minitab index. Report rendering tested across 189 studies. Full manual output comparison remains open.
 11. Examinations and internal certification — self-assessments implemented. External accreditation is outside this course.
 
 ## 7. Acceptance checklist for each tool

@@ -1,8 +1,9 @@
-import {reportFile,decorate} from './workbookReport.js?v=report43'
+import {studyFor} from './teaching.js?v=learn46'
+import {reportFile,decorate} from './workbookReport.js?v=learn46'
 import {academy} from './exams.js?v=desk42'
 import {minitab} from './worksheet.js?v=graph29'
 import {training} from './curriculum.js?v=doe44'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=var45'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=learn46'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -32,15 +33,14 @@ import {report} from './report.js?v=laney21'
 import {foundation} from './notation.js?v=laney21'
 import {studies} from './studies.js?v=laney21'
 import {analyze,lessons,fmt} from './methods.js?v=laney21'
-import {esc,plot} from './plot.js?v=ci13'
+import {esc,plot} from './plot.js?v=fit46'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,example,done=new Set(),k=0
 try{done=new Set(JSON.parse(localStorage.getItem('sel.progress')||'[]'))}catch{}
 const operationNames=['Sample','Strip_mm','Shift','Wall_mm','Reference_mm','Line','Decision','Coil','Indication','Dispatch_t','Weld_defects','Weld_metres','Hold_event','Incoming_fraction','Bearing_hours','Failed','Incident_day','Incident_time_days']
 for(const a of lessonsPlus){
  a.lesson.topic=a.topic;a.lesson.family=a.family;a.lesson.field=a.field;lessons.push(a.lesson)
- const sample=a.cols.map((c,i)=>['Y','X','X₂','X₃'][i]+' = '+(a.file?.[1]||operationNames)[c]).join(' · ')
- studies.push({title:a.question,problem:a.question,aim:'Use the inspection records to support a decision and report the uncertainty or limitation.',impact:a.family==='Reliability'?'A biased lifetime estimate can cause early replacements, missed failures or insufficient warranty reserves.':a.family==='Time series'?'Forecast error can lead to missed dispatches or excess inventory.':'Incorrect conclusions can trigger unnecessary holds or cause the mill to release nonconforming pipe.',why:a.guide,sample,read:a.guide,act:'Verify the result on a new production run. Document the units, sampling order and any changes in product mix.'})
+ studies.push(studyFor(a,a.file?.[1]||operationNames))
 }
 let refreshPath
 const score=()=>{$('score').textContent=done.size+' / '+lessons.length;refreshPath?.()}
@@ -126,9 +126,9 @@ function showStep(i){
   ['Method selection',name,a.why,'Mathematical foundation',extra(k)?katex.renderToString(extra(k).formula,{displayMode:true,trust:false}):foundation(k),'Conditions and limits',concept],
   k>=18?['Sampling plan','Sampling units',a.sample]:countStudy(k)?['Sampling plan','Count inspection outcomes',a.sample,'Check the design','Use independent random samples and one consistent rejection rule. Avoid repeated trials on the same tube.']:['Sampling plan','Measurement system','Use a calibrated ultrasonic thickness gage at a defined position. Verify repeatability and reproducibility. Keep the original readings and investigate missing values.', 'Sampling units',a.sample,'Before expanding the study','Define the smallest meaningful change and justify sample size using precision or power. The 15 synthetic tubes illustrate the workflow.'],
   [name+' in Minitab'],
-  k>=45?['Run the analysis','Inspection plan',a.sample]:k>=39?['Run the analysis','Measurement plan',a.sample]:positiveStudy(k)?['Run the analysis','Positive readings',a.sample]:k>=34?['Run the analysis','Specifications','Enter engineering limits and a target in the same units as the response. Use size 1 for individual readings, 2–8 for Rbar or 9–100 for Sbar. Run the analysis.']:k>=27?['Run the analysis','Production sequence','Select a numeric response in time order. Keep consecutive rows together and run the analysis.']:planning(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
-  ['Read the figure','Graph guide',concept,'Check the evidence','Use the worksheet units and verify the axis scales. Select a plotted observation with a tooltip to inspect its value.'],
-  ['Interpret the evidence','Reading the results',a.read],
+  extra(k)?['Run the analysis','Example inputs',a.sample,'Analysis settings',extra(k).guide]:k>=45?['Run the analysis','Inspection plan',a.sample]:k>=39?['Run the analysis','Measurement plan',a.sample]:positiveStudy(k)?['Run the analysis','Positive readings',a.sample]:k>=34?['Run the analysis','Specifications','Enter engineering limits and a target in the same units as the response. Use size 1 for individual readings, 2–8 for Rbar or 9–100 for Sbar. Run the analysis.']:k>=27?['Run the analysis','Production sequence','Select a numeric response in time order. Keep consecutive rows together and run the analysis.']:planning(k)?['Run the analysis','Study design','Choose a quantity to solve for. Enter the remaining assumptions and run the analysis.']:countStudy(k)?['Run the analysis','Summarized data','Enter the event and trial counts. Check the confidence level and select Run analysis.']:['Run the analysis','Worksheet','Review your columns and settings below. Select Run analysis to calculate the current results.'],
+  ['Read the figure','Graph guide',extra(k)?a.read:concept,'Check the evidence','Use the worksheet units and verify the axis scales. Select a plotted observation with a tooltip to inspect its value.'],
+  ['Interpret the evidence','Reading the results',a.read,'Decision check',done.has(k)?lessons[k][7]:'State which numerical result would change your recommendation.'],
   ['Engineering decision','Follow-up and verification',a.act],
   ['Check your reasoning','Independent practice','Save a baseline report. Repeat on another lot or change one input on a copy. Record the numerical change, explain whether the action changes and identify one limitation.','Common mistake to avoid',done.has(k)?wrong:'Complete the knowledge check before reviewing the misconception.','Assessment',q]
  ]
@@ -287,6 +287,9 @@ function method(unlocked=false){
  $('response').parentElement.hidden=noSheet(k)
  if(countStudy(k)&&(previous!==k||challenge()))resetCounts()
  $('download').textContent=countStudy(k)?'Export counts':'Export CSV'
+ $('fitOptions').hidden=k!==7
+ $('refOptions').hidden=![0,3,4,5,7].includes(k)
+ $('bands').selectedIndex=0;$('referenceY').value=''
  $('chartSub').value=$('chartFoot').value=$('custom').value=''
  $('alternate').checked=false
  $('intervalSwitch').hidden=![6,10,11,12].includes(k)
@@ -307,7 +310,7 @@ function method(unlocked=false){
   $('level').value=95
  }else if([5,7].includes(k)&&!rows.every(r=>Number.isFinite(+r[$('factor').value])))$('factor').value=0
  levels(true)
- $('param').hidden=![6,10,11,12,15,16].includes(k);$('confidence').hidden=![0,6,8,9,10,11,12,13,14,15,16,17].includes(k)
+ $('param').hidden=![6,10,11,12,15,16].includes(k);$('confidence').hidden=![0,6,7,8,9,10,11,12,13,14,15,16,17].includes(k)
  if(extra(k))setup(extra(k),columns,$,sample())
  const [title,path,steps,concept,q,right,wrong,why]=lessons[k]
  $('lesson').innerHTML='<span class="tag">Assessment · '+(k+1)+' of '+lessons.length+'</span><h3>Knowledge check</h3><p>'+q+'</p><div id="options"></div><p role="status" id="feedback"></p>'
@@ -352,7 +355,7 @@ function renderPlot(){
  const useCI=$('alternate').checked&&(tukey||!!model.comparison)
  const variable=k===11?y+' − '+x:y
  const graphTitle=['Interval Plot of '+y+' vs '+x,'Histogram of '+y,'Histogram of '+y,'Boxplot of '+y,'Individual Value Plot of '+y,'Scatterplot of '+y+' vs '+x,'Histogram of '+y,'Fitted Line Plot','Summary Report for '+y,'Probability Plot of '+y,'Individual Value Plot of '+y,'Histogram of Differences','Histogram of '+y][k]
- const graph={...model,showInterval:useCI&&tukey}
+ const graph={...model,bands:$('bands').selectedIndex,reference:$('referenceY').valueAsNumber,showInterval:useCI&&tukey}
  if(k===10){
   graph.groups=model.samples
   graph.data=model.points
@@ -392,7 +395,7 @@ for(const id of ['teach','stats'])$(id).onclick=()=>{
  for(const b of ['teach','stats'])$(b).setAttribute('aria-pressed',b===id)
 }
 $('special').onchange=()=>{if(guided())run();else invalidate()}
-$('alternate').onchange=draw
+$('bands').onchange=$('referenceY').oninput=$('alternate').onchange=draw
 $('edit').onclick=()=>{$('settings').hidden=!$('settings').hidden}
 $('plot').ondblclick=$('edit').onclick
 $('custom').oninput=$('chartSub').oninput=$('chartFoot').oninput=$('color').oninput=draw
