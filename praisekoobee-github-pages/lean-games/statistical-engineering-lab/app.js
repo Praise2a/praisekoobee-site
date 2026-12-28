@@ -2,8 +2,8 @@ import {studyFor} from './teaching.js?v=life52'
 import {reportFile,decorate} from './workbookReport.js?v=life52'
 import {academy} from './exams.js?v=auto53'
 import {minitab} from './worksheet.js?v=graph29'
-import {training} from './curriculum.js?v=sync54'
-import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=life52'
+import {training} from './curriculum.js?v=qa20261228'
+import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=qa20261228'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
@@ -32,7 +32,7 @@ import {procedure as guide} from './procedures.js?v=laney21'
 import {report} from './report.js?v=laney21'
 import {foundation} from './notation.js?v=laney21'
 import {studies} from './studies.js?v=laney21'
-import {analyze,lessons,fmt} from './methods.js?v=laney21'
+import {analyze,lessons,fmt} from './methods.js?v=qa20261228'
 import {esc,plot} from './plot.js?v=fit46'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let columns,rows,model,example,done=new Set(),k=0
@@ -154,8 +154,14 @@ steps.forEach((name,i)=>{
 $('case').innerHTML=studies.map((s,i)=>'<option value="'+i+'">'+esc(s.title)+'</option>').join('')
 $('choice').innerHTML='<option value="">Select a method</option>'+[...$('method').options].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>o.outerHTML).join('')
 function startCase(){
- const a=studies[+$('case').value]
- document.body.classList.toggle('countStudy',noSheet(+$('case').value))
+ const index=+$('case').value,a=studies[index]
+ // The unseen case must use its own worksheet, not the previous lesson's sample.
+ // Keep the sample read-only while the learner selects and defends a method.
+ if(exampleFor(index)!==undefined){
+  load(exampleFor(index),'Pipe mill · Investigation worksheet',true)
+  for(const cell of document.querySelectorAll('#sheet input'))cell.readOnly=true
+ }
+ document.body.classList.toggle('countStudy',noSheet(index))
  $('prompt').innerHTML='<p>'+a.problem+'</p><p>'+a.aim+'</p><small>Synthetic pipe mill data</small>'
  $('reason').value=$('judgment').textContent=$('choice').value=''
  document.body.classList.add('blind')
@@ -441,7 +447,7 @@ $('saveTable').onclick=()=>download('results.csv',Papa.unparse(model.tables.flat
 $('svg').onclick=()=>download('chart.svg',$('plot').firstElementChild.outerHTML,'image/svg+xml')
 $('saveInterval').onclick=()=>download('confidence-interval.svg',$('plot').lastElementChild.outerHTML,'image/svg+xml')
 $('download').onclick=()=>countStudy(k)?download('inspection-counts.csv',Papa.unparse([['Sample','Events','Trials'],...inputs().slice(0,k===13?1:2).map((v,i)=>[i+1,...v])]),'text/csv'):download('worksheet.csv',Papa.unparse([columns,...rows],{escapeFormulae:/^\s*(?:[=+@]|-(?![\d.]))/}),'text/csv')
-$('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?')){if(k>=27){load(exampleFor(k),extra(k)?.file?extra(k).file[0]:extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':'Pipe mill · Control charts',true);method()}else load(example,'Pipe mill · Wall thickness')}}
+$('restore').onclick=()=>{if(confirm('Replace this worksheet with the pipe mill example?')){load(exampleFor(k),extra(k)?.file?extra(k).file[0]:extra(k)?'Pipe mill · Operations':k>=45?'Pipe mill · Inspections':k>=39?'Pipe mill · Measurement study':positiveStudy(k)?'Pipe mill · Coating thickness':k>=27?'Pipe mill · Control charts':'Pipe mill · Wall thickness',true);method()}}
 $('importBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return

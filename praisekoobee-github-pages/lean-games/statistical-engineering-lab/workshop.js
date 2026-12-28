@@ -2,7 +2,7 @@ import {overview,overviewPlot} from './overview.js?v=life52'
 import {variableRoles} from './teaching.js?v=learn46'
 import {johnson,johnsonGraph} from './johnson.js?v=j41'
 import {multi,multiRun,multiFile,treePlot} from './multiLab.js?v=multi40'
-import {lifeFiles,life} from './lifeLab.js?v=life52'
+import {lifeFiles,life} from './lifeLab.js?v=qa20261228'
 import {plans,quality,bones} from './qualityLab.js?v=var45'
 import {joint,jointChart} from './multivariateSPC.js?v=joint36'
 import {regress,regression} from './regressionLab.js?v=reg35'
@@ -16,7 +16,7 @@ import {monitoring,graphic} from './graphics.js?v=graph29'
 import {predictive} from './predictive.js?v=graph29'
 import {modules} from './modules.js?v=life52'
 import {esc} from './plot.js?v=steps23'
-import {fmt} from './methods.js?v=laney21'
+import {fmt} from './methods.js?v=qa20261228'
 
 export const lessonsPlus=modules.map(([family,key,topic,url,cols,question,guide,formula,quiz,right,wrong,path,field,why])=>{
  const name=['Equivalence','Control charts','Time series'].includes(family)?family+' · '+topic:topic
