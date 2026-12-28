@@ -23,7 +23,7 @@
     for (k = 0; k <= 56; k++) xs.push(-1 + 2 * k / 56);
     GATES.forEach(function (g) { if (xs.indexOf(g) < 0) xs.push(g); });
     xs.sort(function (a, b) { return a - b; });
-    var GOLD = [28, 185, 170], STEEL = [138, 154, 160], PAPER = [247, 252, 255], MUTED = [176, 168, 158];
+    var GOLD = [24, 196, 178], STEEL = [96, 190, 235], PAPER = [246, 252, 255], MUTED = [215, 240, 245], MINT = [150, 244, 230], PANELC = [11, 35, 53];
     var W = 0, H = 0, dpr = 1, yaw = 0.55, pitch = 0.24, drag = null, offYaw = 0, offPitch = 0, visible = false, raf = 0, spin = false, lastT = 0;
     var focus = null, rings = false, fade = 1, fadeTo = 1;
 
@@ -79,10 +79,10 @@
         if (it.t === 0) {
           var c, k2, on = inFocus(it.x), dim = on ? 1 : 0.5;
           if (it.out) {
-            k2 = 0.30 + 0.62 * Math.max(0, it.l) + 0.30 * Math.pow(Math.max(0, it.l), 12);
-            var mix = it.x < -NH ? 0 : (it.x > NH ? 0.35 : 0.15);
+            k2 = 0.45 + 0.62 * Math.max(0, it.l) + 0.30 * Math.pow(Math.max(0, it.l), 12);
+            var mix = it.x < -NH ? 0 : (it.x > NH ? 0.5 : 0.15);
             c = [GOLD[0] * (1 - mix) + STEEL[0] * mix, GOLD[1] * (1 - mix) + STEEL[1] * mix, GOLD[2] * (1 - mix) + STEEL[2] * mix];
-          } else { k2 = 0.16 + 0.30 * Math.abs(it.l); c = STEEL; }
+          } else { k2 = 0.34 + 0.22 * Math.abs(it.l); c = [GOLD[0] * 0.75 + PANELC[0] * 0.25, GOLD[1] * 0.75 + PANELC[1] * 0.25, GOLD[2] * 0.75 + PANELC[2] * 0.25]; }
           if (focus && on) k2 = Math.min(1.25, k2 * 1.25 + 0.08);
           var f = on ? 1 : dim;
           var col = 'rgb(' + Math.min(255, c[0] * k2 * f | 0) + ',' + Math.min(255, c[1] * k2 * f | 0) + ',' + Math.min(255, c[2] * k2 * f | 0) + ')';
@@ -97,8 +97,8 @@
         }
       });
       /* gate labels, kept apart from each other */
-      var fs = Math.max(11, Math.min(14, W * 0.028)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      var minGap = Math.max(fs * 5.4, 70), side;
+      var fs = Math.max(12, Math.min(15, W * 0.03)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + fs + 'px "IBM Plex Sans",Helvetica,Arial,sans-serif'; var minGap = ctx.measureText('Sustainment').width + 22, side;
       var lab = STAGES.map(function (st) { var x = st[2], up = st[3] > 0, rr = r(x), pt = proj(rot(x, up ? rr : -rr, 0)); return { st: st, up: up, pt: pt, lx: pt[0] }; });
       [true, false].forEach(function (u) {
         side = lab.filter(function (o) { return o.up === u; }).sort(function (p, q) { return p.pt[0] - q.pt[0]; });
@@ -111,14 +111,14 @@
       lab.forEach(function (o) {
         var st = o.st, pt = o.pt, up = o.up, ly = up ? H * 0.09 : H * 0.91, lit = inFocus(st[2]);
         ctx.beginPath(); ctx.moveTo(pt[0], pt[1]); ctx.lineTo(o.lx, up ? ly + fs * 1.3 : ly - fs * 1.3);
-        ctx.strokeStyle = 'rgba(' + MUTED[0] + ',' + MUTED[1] + ',' + MUTED[2] + ',' + (lit ? 0.7 : 0.3) + ')'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + MINT.join(',') + ',' + (lit ? 0.85 : 0.35) + ')'; ctx.lineWidth = 1.3; ctx.stroke();
         ctx.font = '600 ' + fs + 'px "IBM Plex Sans",Helvetica,Arial,sans-serif';
-        ctx.save(); ctx.fillStyle = '#102f46'; ctx.globalAlpha = 0.85; var bw = minGap - 2, bx = o.lx - bw / 2, by = ly - fs * 1.25, bh = fs * 3.1;
-        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 5); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.restore();
+        ctx.save(); ctx.fillStyle = '#0b2335'; ctx.globalAlpha = 0.95; var bw = minGap - 2, bx = o.lx - bw / 2, by = ly - fs * 1.25, bh = fs * 3.1;
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 6); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.globalAlpha = lit ? 0.9 : 0.3; ctx.strokeStyle = 'rgb(' + MINT.join(',') + ')'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
         ctx.globalAlpha = lit ? 1 : 0.5;
-        ctx.fillStyle = 'rgb(' + GOLD.join(',') + ')'; ctx.fillText(st[0], o.lx, ly - fs * 0.55);
-        ctx.font = (st[0] === 'G3' ? '600 ' : '') + (fs * 0.92) + 'px "IBM Plex Sans",Helvetica,Arial,sans-serif';
-        ctx.fillStyle = st[0] === 'G3' ? 'rgb(' + PAPER.join(',') + ')' : 'rgb(' + MUTED.join(',') + ')'; ctx.fillText(st[1], o.lx, ly + fs * 0.6);
+        ctx.fillStyle = 'rgb(' + MINT.join(',') + ')'; ctx.fillText(st[0], o.lx, ly - fs * 0.55);
+        ctx.font = '600 ' + (fs * 0.95) + 'px "IBM Plex Sans",Helvetica,Arial,sans-serif';
+        ctx.fillStyle = '#ffffff'; ctx.fillText(st[1], o.lx, ly + fs * 0.6);
         ctx.globalAlpha = 1;
       });
     }
