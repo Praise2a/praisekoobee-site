@@ -109,7 +109,7 @@ function step(){
  const i=shift()+1,on=i>=7&&!repaired
  const bias=on?[Math.min(.19,(i-6)*.012),.125,0,0][scenario]:0
  const r=group(mid+bias+offset,on&&scenario===2?.122:.035)
- Object.assign(r,lot(rows.length,on&&scenario!==3?(scenario===0?Math.min(1,(i-6)/10):1):0));scan=performance.now();if(windowStart===rows.length&&plan===2)r.v=null
+ Object.assign(r,lot(rows.length,on&&scenario!==3?(scenario===0?Math.min(1,(i-6)/10):1):0));scan=performance.now()
  rows.push(r);r.reason=signal(rows.length-1)
  notice='Sample '+i+' recorded. Review both charts before intervening.'
  if(r.reason||r.x.some(bad)){
@@ -135,7 +135,7 @@ function wallStages(){
  return stages
 }
 function wallControls(stages){
- const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Tests restart at shift start and after each intervention.'
+ const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Lines connect across stage dividers. Tests restart at shift start and after each intervention.'
  const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
  return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits"><option>Fixed baseline</option><option '+(byStage?'selected':'')+'>Estimate by stage</option></select></label></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
 }
