@@ -113,3 +113,9 @@ footer .ft-band a.ft-btn{display:inline-block;background:linear-gradient(135deg,
 footer .ft-band a.ft-btn:hover{filter:brightness(1.06)}
 footer .fb-links{display:inline-flex;gap:18px;flex-wrap:wrap}
 @media(max-width:700px){footer .ft-band-a{width:100%}footer .ft-band a.ft-btn{display:block;text-align:center}}
+/* Course figures and worked examples (2026-12-29): figures fill the column instead of leaving an empty strip,
+   captions stay readable on the dark panel, and step numbers stay inside the worked-example box. */
+html .fig svg.jd-svg{margin-inline:auto}
+html .fig figcaption,html .fig .fig-cap{color:#cfc8bc}
+html:root[data-theme="light"] .fig figcaption,html:root[data-theme="light"] .fig .fig-cap{color:#dcd5ca}
+html ol.jd-steps{padding:.7rem .9rem .7rem 2.4rem}

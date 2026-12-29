@@ -175,7 +175,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 
 /* ---- Jidoka additions ---- */
 .jd-svg{display:block;width:100%;height:auto;max-width:100%}
-.fig .jd-svg{max-width:780px}
+.fig .jd-svg{max-width:980px}
 .jd-simgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:24px;align-items:start}
 .jd-controls{background:var(--panel);border:1px solid var(--line);padding:16px;display:grid;gap:12px}
 .jd-controls input[type=range]{width:100%}
@@ -219,7 +219,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-sym{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 6px;padding:6px 4px;background:var(--c-15110e,#15110E);color:var(--paper);border:1px solid var(--line);cursor:grab;font:inherit;font-size:.74rem}
 .vm-sym svg{max-width:100%;height:40px;width:auto;background:#fff;padding:2px}
 .vm-sym:hover,.vm-sym:focus-visible{border-color:var(--accent)}
-.vm-canvas{grid-area:canvas;overflow:auto;border:1px solid var(--line);background:#FFFCF7;max-height:720px;min-width:0}
+.vm-canvas{grid-area:canvas;overflow:auto;border:1px solid var(--line);background:#FFFFFF;max-height:720px;min-width:0}
 .vm-canvas svg{display:block;width:auto;max-width:none;height:auto}
 .vm-node{cursor:move}
 .vm-node:focus{outline:3px solid var(--c-d9a441,#D9A441);outline-offset:2px}
@@ -249,7 +249,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-ref svg,.vm-cmp svg,.vm-simout svg{max-width:100%;height:auto}
 .vm-mode{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .vm-maps2{display:block}
-.vm-mapbox{background:#FFFCF7;border:1px solid #C9BBA7;padding:12px 14px 10px;margin:0 0 18px;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--line:#C9BBA7}
+.vm-mapbox{background:#FFFFFF;border:1px solid #C9BBA7;padding:12px 14px 10px;margin:0 0 18px;color:#29241F;--ink:#FFFCF7;--paper:#29241F;--muted:#51483D;--line:#C9BBA7}
 .vm-mapbox h4{margin:0;font-size:14px;color:#29241F}
 .vm-maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .vm-mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -283,9 +283,9 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (max-width:560px){.vm-f3-view{aspect-ratio:4/3;min-height:240px}}
 .vm-f3-clock{margin-left:auto;font-size:.85rem}
 
-.fig .vm-map{width:auto;max-width:none;min-width:0;background:#FFFCF7}.fig:has(.vm-map){overflow-x:auto}
+.fig .vm-map{width:100%;height:auto;max-width:100%;min-width:0;background:#FFFFFF;border:0}.fig:has(.vm-map){overflow-x:visible;background:#FFFFFF;border:1px solid #C9BBA7;padding:10px;color:#29241F;--muted:#51483D}.fig:has(.vm-map) figcaption,.fig:has(.vm-map) .fig-cap{color:#3c342b}
 .vm-mapbox .vm-zoom{background:#EAE2D6;color:#29241F;border:1px solid #8A7757;border-radius:3px;padding:6px 12px;font-size:12px}.vm-mapbox .vm-zoom:hover{background:#DDD0BB}
-.fig:has(.vm-map)::before{content:"Scroll sideways to see the whole map.";display:block;font-size:.78rem;color:var(--muted);margin:0 0 6px;padding:8px 14px 0}
+.fig:has(.vm-map)::before{content:none;display:none;font-size:.78rem;color:var(--muted);margin:0 0 6px;padding:8px 14px 0}
 .vm-f3-chart{margin:8px 0}
 
 /* enlarged map (added 2026-12-27): fitted to the window, or at real size with scrolling */
@@ -296,3 +296,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .vm-full-bar .jd-btn{color:#29241F;border-color:#8a7a63;background:#FFFCF7}
 .vm-full-body{flex:1;overflow:auto;padding:12px 16px}
 .vm-full-body svg{display:block;background:#fff}
+
+/* Lesson maps (2026-12-29): the whole map shows at desktop width; the figure breaks out of the text column so the drawing stays as large as the window allows. "Enlarge map" opens it at full size. */
+@media (min-width:1000px){.fig:has(.vm-map){width:min(1500px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);box-sizing:border-box}}
+.fig:has(.vm-map) .jd-btn,.fig:has(.vm-map) button{margin-top:8px}
