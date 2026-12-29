@@ -24,19 +24,25 @@ export function range(canvas){
  }
  for(const s of [-1,1]){
   box(white,8,.01,s*2.45,24,.005,.05)
+  if(s===1)continue
   box(0x294453,8,.19,s*3,26,.38,.08)
   for(let i=-4;i<22;i+=2){
    box(steel,i,.46,s*3,.04,.92,.04)
    box(white,i,.35,s*3,.32,.06,.1)
   }
   box(steel,8,.9,s*3,26,.035,.035)
-  for(let i=0;i<30;i++){
-   let x=i*1.1-6,z=s*(6+i%4)
-   cyl(0x655447,x,.5,z,.12,1)
-   mesh(new T.ConeGeometry(.8,2.5+i%3*.6,8),i%2?0x315955:0x407366,x,1.7,z)
-  }
  }
- for(let i=0;i<19;i++)mesh(new T.ConeGeometry(4+i%4,5+i%6,7),0x7a9c9c,20*Math.cos(i),1,20*Math.sin(i))
+ // Packed stands on the far touchline. Use a separate random stream for scenery.
+ const stands=new T.Group();scene.add(stands)
+ const crowd=texture(4096,512,paintStand)
+ const facade=new T.Mesh(new T.PlaneGeometry(40,5),new T.MeshBasicMaterial({map:crowd,fog:false}))
+ facade.position.set(7,2.5,-4.5);stands.add(facade)
+ box(coal,7,5.02,-4.4,40,.14,1.8,stands)
+ box(steel,7,5.11,-3.5,40,.06,.08,stands)
+ for(let i=-12;i<27;i+=2){
+  box(coal,i,4.85,-4,.07,.25,1.3,stands)
+  box(white,i,4.91,-3.47,1.65,.05,.05,stands)
+ }
  for(let i=0;i<5;i++)cyl(i%2?white:orange,7,.012+i*.004,0,1.05-i*.22,.004)
  cyl(coal,7,.75,-1.24,.023,1.5);box(orange,7.29,1.33,-1.24,.58,.33,.02)
  for(let i=1;i<=16;i++){
@@ -223,10 +229,79 @@ export function range(canvas){
 function fallback(c){
  const g=c.getContext('2d')
  return (x,s,t)=>{
-  c.width=900;c.height=460;g.fillStyle='#bee4ef';g.fillRect(0,0,900,460);g.fillStyle='#398c78';g.fillRect(0,365,900,95)
+  c.width=900;c.height=460;g.fillStyle='#bee4ef';g.fillRect(0,0,900,460);g.save();g.translate(-240,30);g.scale(.52,.58);paintStand(g);g.restore();g.fillStyle='#398c78';g.fillRect(0,365,900,95)
   const k=770/Math.max(8,s?.y[0]||0)
   g.fillStyle='#fd7028';g.fillRect(80+6.65*k,364,.7*k,10)
   g.fillStyle='#193545';g.fillRect(25,330,90,35);g.save();g.translate(70,332);g.rotate(-x[2]*Math.PI/180);g.fillRect(-35,-9,x[1]*1.8,18);g.restore()
   if(s){g.beginPath();for(let i=0;i<=80;i++){const [a,b]=s.at(i*t/80);g.lineTo(80+k*a,365-k*b)}g.stroke();g.fillStyle='gold';g.beginPath();g.arc(80+k*s.at(t)[0],365-k*s.at(t)[1],9,0,7);g.fill()}
  }
+}
+
+function paintStand(g){
+ let seed=938
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const pick=a=>a[Math.floor(rand()*a.length)]
+ const rect=(color,x,y,w,h)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+ const oval=(color,x,y,w,h)=>{
+  g.fillStyle=color;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()
+ }
+ const line=(color,w,x,y,a,b)=>{
+  g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()
+ }
+ g.lineCap='round'
+ rect('#102535',0,0,4096,512)
+ const shirts=['#fb593b','#f7f4e9','#069f95','#f9b92e','#247bc9','#233656','#d6284e','#9cd9ed']
+ for(let tier=0;tier<2;tier++){
+  const top=tier*219
+  for(let j=0;j<6;j++){
+   const y=top+33+j*31
+   rect('#314557',0,y+5,4096,24)
+   rect('#17293a',0,y+26,4096,6)
+   for(let section=0;section<10;section++){
+    const left=section*410
+    for(let k=0;k<3;k++){
+     rect('#687785',left,y+k*10,42,9)
+     rect('#e9be6a',left,y+k*10,42,2)
+    }
+    for(let i=0;i<13;i++){
+     const x=left+57+i*28+rand()*6,h=y-rand()*9
+     const skin=pick(['#ffd7aa','#a55e38','#693e2d','#e3a678','#bd7b55'])
+     const shirt=rand()<.32?shirts[(section+2*tier)%shirts.length]:pick(shirts)
+     const hair=pick(['#241d1b','#151a26','#744027','#bf8442','#3d281f'])
+     const cheer=rand()<.19
+     rect('#172d47',x-13,y+12,27,20)
+     for(const s of [-1,1]){
+      const hand=x+s*(10+rand()*7),hy=h+(cheer?-11:27)+rand()*7
+      line(skin,4,x+s*10,h+15,hand,hy)
+      oval(skin,hand,hy,2.6,3)
+      line(shirt,7,x+s*6,h+11,x+s*11,cheer?h+5:h+18)
+     }
+     oval(shirt,x,h+24,11,16)
+     rect(skin,x-3,h+3,6,8)
+     oval(hair,x,h,7.2,9);oval(skin,x,h+2,6,7)
+     oval(hair,x,h-4,6.7,3.7)
+     if(rand()<.24){oval(shirt,x,h-5,7.6,4);rect(shirt,x-8,h-4,17,2)}
+     rect('#452e28',x-3,h+1,1.4,1.4);rect('#452e28',x+2,h+1,1.4,1.4)
+     if(rand()<.35)rect('#ffffffaa',x-9,h+17,18,3)
+    }
+   }
+  }
+  const shade=g.createLinearGradient(0,top,0,top+200)
+  shade.addColorStop(0,'#041225c0');shade.addColorStop(1,'#10253b35')
+  rect(shade,0,top,4096,200)
+  rect('#d4e4ec',0,top+193,4096,3)
+  rect('#0e2437',0,top+196,4096,24)
+  for(let x=0;x<4096;x+=410){
+   rect('#24cfbb',x,top+201,170,4)
+   rect('#ff8937',x+202,top+201,178,4)
+  }
+ }
+ rect('#091e2e',0,424,4096,88)
+ g.textAlign='center';g.font='bold 21px Arial'
+ for(let i=0;i<13;i++){
+  const x=i*330
+  rect(i%2?'#006f73':'#0b3149',x,431,327,54)
+  g.fillStyle='#fff';g.fillText(i%2?'PRECISION   /   PL–07':'ENGINEERING   LAB',x+164,465)
+ }
+ rect('#ff8537',0,486,4096,4)
 }
