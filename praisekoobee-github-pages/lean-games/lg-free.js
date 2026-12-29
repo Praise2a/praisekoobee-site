@@ -26,12 +26,12 @@ function panelSpace(stage, W, H) {
   return result;
 }
 
-export function freeFrame(camera, stage, W, H) {
+export function freeFrame(camera, stage, W, H, scale) {
   if (!(W > 0 && H > 0)) return;
   const { L, R } = panelSpace(stage, W, H), free = W - L - R - 24;
   let args = null;
   if ((L || R) && free > 320) {
-    const fw = free * 1.25, fh = fw * H / W;
+    const fw = free * (scale || 1.25), fh = fw * H / W;
     args = [fw, fh, -(L + 12 - (fw - free) / 2), -(H - fh) / 2, W, H];
   }
   const signature = [W,H,L,R,camera.fov,camera.zoom,camera.aspect,camera.near,camera.far].join("|");
