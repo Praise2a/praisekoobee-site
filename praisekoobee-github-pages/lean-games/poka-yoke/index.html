@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poka-Yoke: Mistake-Proof the Line | Lean Games | Praise Koobee</title>
-<meta name="description" content="A short 3D Lean game on error-proofing. Choose devices that prevent, warn or detect mistakes on three manufacturing lines, then run the shift and see where each mistake ended up.">
+<title>Poka-Yoke: Try to Make the Mistake | Lean Games | Praise Koobee</title>
+<meta name="description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/poka-yoke/">
@@ -15,13 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Praise Koobee: operational excellence and strategy execution">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Poka-Yoke: Mistake-Proof the Line">
-<meta property="og:description" content="A short 3D Lean game on error-proofing. Choose devices that prevent, warn or detect mistakes on three manufacturing lines, then run the shift and see where each mistake ended up.">
+<meta property="og:title" content="Poka-Yoke: Try to Make the Mistake">
+<meta property="og:description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
-<meta name="twitter:title" content="Poka-Yoke: Mistake-Proof the Line">
-<meta name="twitter:description" content="A short 3D Lean game on error-proofing. Choose devices that prevent, warn or detect mistakes on three manufacturing lines, then run the shift and see where each mistake ended up.">
+<meta name="twitter:title" content="Poka-Yoke: Try to Make the Mistake">
+<meta name="twitter:description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,8 +74,8 @@ img{max-width:100%}
 .ac-bars em{font-style:normal;position:absolute;left:-3px;right:-3px;border-top:1px dashed var(--ink)}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Poka-Yoke: Mistake-Proof the Line."}]}</script>
-<link rel="stylesheet" href="../lean-games.css?v=leanqa2"><link rel="stylesheet" href="qk/qk.css?v=qk2"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Poka-Yoke: Try to Make the Mistake."}]}</script>
+<link rel="stylesheet" href="../lean-games.css?v=leanqa2"><link rel="stylesheet" href="hands/ph.css?v=ph1"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=0c578380"><script>document.documentElement.setAttribute("data-theme","light")</script><link rel="stylesheet" href="/lean-games/game-guide-links.css?v=guide1"></head>
 <body data-route="lg-1">
 <style>
@@ -662,49 +662,32 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-<article class="qk-page" id="view-lg-9">
-  <div class="qk-top">
-    <h1>Poka-Yoke: Mistake-Proof the Line</h1>
-    <p>Mistakes will happen. Pick the device that stops them, finds them, or keeps them from shipping. Three real manufacturing lines.</p>
-    <div class="qk-levels" id="qk-levels" role="group" aria-label="Levels"></div>
+<div class="ph-page">
+ <div class="ph-top"><h1>Poka-Yoke: Try to Make the Mistake</h1><p>Six short rounds on a door line. You make the mistake on purpose, then see what stops it.</p></div>
+ <div class="ph-grid">
+  <div class="ph-left">
+   <div class="ph-stage" id="ph-stage"><canvas id="ph-canvas" aria-label="3D door assembly bench with a conveyor to the customer"></canvas><div class="ph-labels" id="ph-labels"></div><div class="ph-nogl" id="ph-nogl" hidden>This game needs WebGL. Try another browser, or the full game below.</div></div>
+   <section class="ph-board" aria-label="Plant board">
+    <div><p class="ph-bt">Plant board</p><div class="ph-nums"><div class="g"><b id="ph-n-good">0</b><span>Good doors</span></div><div class="g"><b id="ph-n-stop">0</b><span>Stopped by a device</span></div><div class="a"><b id="ph-n-warn">0</b><span>Warned, shipped</span></div><div class="r"><b id="ph-n-def">0</b><span>Defects to customer</span></div></div></div>
+    <div class="ph-chart" id="ph-chart"></div>
+   </section>
   </div>
-  <section class="qk-stage" id="qk-stage" aria-label="3D manufacturing line. Drag to turn the view, scroll to zoom.">
-    <canvas id="qk-canvas" tabindex="0" aria-label="3D view of the production line. Drag to look around."></canvas>
-    <div class="qk-labels" id="qk-labels" aria-hidden="true"></div>
-    <div class="qk-score" role="status" aria-live="polite" aria-label="Live results">
-      <div><b id="qk-n-prev">0</b><span>Prevented</span></div>
-      <div><b id="qk-n-caught">0</b><span>Caught</span></div>
-      <div class="bad"><b id="qk-n-esc">0</b><span>Reached customer</span></div>
-      <div class="fa"><b id="qk-n-fa">0</b><span>False alarms</span></div>
-      <i class="qk-clk"><i id="qk-clock"></i></i>
-    </div>
-    <button type="button" class="qk-skip" id="qk-skip" hidden>Skip to result</button>
-    <p class="qk-nogl" id="qk-nogl" hidden>This game needs 3D graphics, which this browser did not start. Try another browser or device.</p>
-  </section>
-  <p class="qk-rot">Tip: turn your phone sideways for a bigger view of the line.</p>
-<section class="qk-dock" aria-label="Your decision">
-    <div class="qk-dh"><div><h2 id="qk-title">Level 1</h2><p id="qk-story"></p></div><div class="qk-dr"><span id="qk-budget"></span><button type="button" class="qk-ghost" id="qk-help">How it works</button></div></div>
-    <p class="qk-hint" id="qk-hint"></p>
-    <div id="qk-slots"></div>
-    <div class="qk-go"><button type="button" class="qk-run" id="qk-run" disabled>Run the shift</button></div>
-  </section>
-  <section class="qk-result" id="qk-result" hidden aria-live="polite">
-    <div class="qk-rh"><div class="qk-v" id="qk-verdict"></div><div class="qk-st5" id="qk-stars"></div></div>
-    <p id="qk-why"></p>
-    <h3>Where each mistake ended up</h3>
-    <div class="qk-chartbox" id="qk-chart"></div>
-    <h3>What to take from it</h3>
-    <p id="qk-learn"></p>
-    <h3>Where this is used in manufacturing</h3>
-    <ul class="qk-apps" id="qk-apps"></ul>
-    <div class="qk-go"><button type="button" class="qk-ghost" id="qk-again">Change my choices</button><button type="button" class="qk-run" id="qk-next" hidden></button></div>
-  </section>
-  <p class="qk-foot">Rates, costs and catch rates are illustrative training values, not data from a plant. Prevention stops the mistake. Detection finds it after it happens. Containment keeps a found defect from shipping. <a href="full/">Play the full 8-mission version</a> <button type="button" class="qk-link" id="qk-reset">Reset my stars</button></p>
-  <dialog id="qk-helpd" class="qk-dlg" aria-labelledby="qk-ht"><div class="qk-dlgi"><h2 id="qk-ht">How it works</h2>
-    <ol><li>Read the problem. A mistake keeps happening on the line.</li><li>Choose one device for each step. Each shows its cost and whether it <b>prevents</b>, <b>detects</b> or only <b>warns</b>.</li><li>Press Run the shift. You will see each mistake made, and what your device did about it.</li><li>Stay in budget, keep defects from the customer, and avoid stopping the line for good parts.</li></ol>
-    <p><b>Prevent</b> makes the mistake impossible. <b>Detect</b> finds it after it happens. <b>Warn</b> only reminds a person. Stars: 1 for passing, 2 for few false alarms and nothing left uncontained, 3 when most mistakes never happened at all.</p>
-    <p><button type="button" class="qk-run" data-close>Got it</button></p></div></dialog>
-</article>
+  <aside class="ph-side" id="ph-play" aria-label="Round">
+   <div class="ph-dots" id="ph-dots" role="group" aria-label="Rounds"></div>
+   <h2 id="ph-title"></h2>
+   <p class="ph-task" id="ph-task"></p>
+   <div class="ph-modes" id="ph-modes" role="group" aria-label="Device"></div>
+   <div class="ph-acts" id="ph-acts"></div>
+   <p class="ph-out" id="ph-out" role="status" aria-live="polite"></p>
+   <p class="ph-small" id="ph-hint"></p>
+   <div class="ph-card" id="ph-card" hidden></div>
+   <div class="ph-foot"><span><button class="ph-b" id="ph-help" type="button">How it works</button> <button class="ph-b" id="ph-reset" type="button">Start over</button></span><button class="ph-b go" id="ph-next" type="button" disabled>Next round</button></div>
+  </aside>
+  <aside class="ph-side" id="ph-final" hidden></aside>
+ </div>
+ <p class="ph-note">Counts and rates are illustrative training values, not plant data. Prefer the longer version? <a href="full/">Play the full 8-mission game</a>.</p>
+</div>
+<dialog class="ph-dlg" id="ph-helpd"><div class="ph-dlgi"><h2>How it works</h2><p>Each round has one job on a door line and one poka-yoke idea. Do the job, make the mistake on purpose, then switch the device on and try again. The plant board counts what actually happened at the bench: defects that reached the customer, mistakes a device stopped, and warnings that were ignored.</p><p>The round numbers across the top let you jump to any round. Everything is a conceptual training simulation. <a href="full/" style="color:#e0c786">Play the full 8-mission game</a>.</p><p><button class="ph-b go" id="ph-helpx" type="button">Close</button></p></div></dialog>
 </main>
 <!-- pk-footer:start -->
 <footer>
@@ -804,8 +787,7 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script src="qk/qk-engine.js?v=qk2"></script>
-<script type="module" src="qk/qk-app.js?v=qk2"></script>
+<script type="module" src="hands/ph.js?v=ph1"></script>
 <script src="/nav.js"></script>
 <!-- pk-theme-js-removed --><script src="/library-nav.js"></script></body>
 </html>
