@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { createScene, ST_X, BELT, STATIONS, box, mat, ctex } from "./pcx-scene.js";
 
 const E = window.PCX, $ = (id) => document.getElementById(id), REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S3 = createScene($("pcx-stage"), $("pcx-canvas"), $("pcx-nogl")), { scene, camera, controls, renderer, stationG, people, unitPool, pickables, makeDevice } = S3;
+const S3 = createScene($("pcx-stage"), $("pcx-canvas"), $("pcx-nogl")), { scene, camera, controls, renderer, stationG, people, unitPool, unitPoolB, pickables, makeDevice } = S3; camera.layers.enableAll();
 const SAVE = "pcx-progress-v1"; let saved = { best: 0, done: false }; try { saved = JSON.parse(localStorage.getItem(SAVE)) || saved; } catch (e) { }
 const persist = () => { try { localStorage.setItem(SAVE, JSON.stringify(saved)); } catch (e) { } };
 const $$ = (sel, el) => [...(el || document).querySelectorAll(sel)];
@@ -88,7 +88,8 @@ function play(plan, units, seed, opt) {
   G.running = true; $("pcx-skip").hidden = false; render();
   return new Promise((resolve) => {
     run = { t: 0, total, evs, fired: 0, byU, res, tin, done: false, resolve, defU, escU, plan, units, stopsDev, opt, SP };
-    unitPool.forEach((m) => { m.visible = false; m.material.color.set(0x8a9097); m.userData.gone = false; m.position.z = BELT.z; });
+    if (opt.cmp) { const rb = E.simulate(units, opt.cmp, seed), eb = rb.events.map((e) => ({ ...e, t: tAt(e.u, E.ERRORS[e.err].station) + 0.04, st: E.ERRORS[e.err].station })), bu = {}; eb.forEach((e) => { (bu[e.u] = bu[e.u] || []).push(e); }); run.cmpB = { byU: bu }; }
+    unitPool.concat(unitPoolB).forEach((m) => { m.visible = false; m.material.color.set(0x8a9097); m.userData.gone = false; m.position.z = BELT.z; });
   });
 }
 function fire(e, quiet) {
@@ -99,19 +100,22 @@ function fire(e, quiet) {
   bd.def = run.defU.size; bd.esc = run.escU.size; board();
 }
 function bounce(d) { if (!d.ghostBounce) { d.ghostBounce = true; setTimeout(() => { d.ghostBounce = false; }, 600); } }
-function frameRun(now, dt) {
-  if (!run || run.done) return; run.t += dt * (run.opt.skip ? 40 : 1);
-  const t = run.t; while (run.fired < run.evs.length && run.evs[run.fired].t <= t) { fire(run.evs[run.fired], run.opt.skip); run.fired++; }
-  for (let u = 0; u < run.units; u++) {
-    const m = unitPool[u], x = X0 + (t - run.tin(u)) * SPEED; if (x < X0 - 0.2 || x > BELT.x1 + 0.2) { m.visible = false; continue; }
-    let z = BELT.z, col = 0x8a9097, hide = false, xx = x; (run.byU[u] || []).forEach((e) => { if (t >= e.t) { if (e.type === "escaped") col = 0xd9402e; if (e.type === "detected") { col = 0xe8a21a; const k = Math.min(1, (t - e.t) / 0.7); z = BELT.z - 3.0 * k; xx = ST_X[e.st - 1] - 0.5 + (t - e.t) * 0.3; if (t - e.t > 1.3) hide = true; } } });
+function place(units, tin, byU, pool, t) {
+  for (let u = 0; u < units; u++) {
+    const m = pool[u], x = X0 + (t - tin(u)) * SPEED; if (x < X0 - 0.2 || x > BELT.x1 + 0.2) { m.visible = false; continue; }
+    let z = BELT.z, col = 0x8a9097, hide = false, xx = x; (byU[u] || []).forEach((e) => { if (t >= e.t) { if (e.type === "escaped") col = 0xd9402e; if (e.type === "detected") { col = 0xe8a21a; const k = Math.min(1, (t - e.t) / 0.7); z = BELT.z - 3.0 * k; xx = ST_X[e.st - 1] - 0.5 + (t - e.t) * 0.3; if (t - e.t > 1.3) hide = true; } } });
     m.visible = !hide; m.position.set(xx, BELT.y + 0.28, z); m.material.color.set(col);
   }
+}
+function frameRun(now, dt) {
+  if (!run || run.done) return; run.t += dt * (run.opt.skip ? 40 : 1);
+  const t = run.t; while (run.fired < run.evs.length && run.evs[run.fired].t <= t) { fire(run.evs[run.fired], run.opt.skip || run.opt.quiet); run.fired++; }
+  place(run.units, run.tin, run.byU, unitPool, t); if (run.cmpB) place(run.units, run.tin, run.cmpB.byU, unitPoolB, t);
   if (t > run.total) endRun();
 }
 function endRun() {
   const r = run; r.done = true; run = null; const R = r.res; $("pcx-skip").hidden = true; G.running = false; board({ gen: R.tally.generated, prev: R.tally.prevented, det: R.tally.detected, def: R.defectiveUnits, esc: R.escapedUnits, cost: R.qualityCost });
-  unitPool.forEach((m) => { if (!r.opt.keep) m.visible = false; }); r.resolve(R); render();
+  unitPool.concat(unitPoolB).forEach((m) => { if (!r.opt.keep) m.visible = false; }); r.resolve(R); render();
 }
 $("pcx-skip").addEventListener("click", () => { if (run) run.opt.skip = true; });
 
@@ -211,7 +215,7 @@ function renderDone(P) {
   P.innerHTML = '<table class="pcx-tbl"><caption>Score by challenge</caption>' + Object.keys(names).map((k) => "<tr><th scope='row'>" + names[k] + "</th><td>" + (G.pts[k] == null ? 0 : G.pts[k]) + " / 20</td></tr>").join("") + "</table>" +
     '<table class="pcx-tbl"><caption>The final line, before and after</caption><tr><th></th><th scope="col">Before</th><th scope="col">After</th></tr>' + row("Errors generated", b.tally.generated, af.tally.generated) + row("Errors prevented", b.tally.prevented, af.tally.prevented) + row("Errors detected", b.tally.detected, af.tally.detected) + row("Defective products", b.defectiveUnits, af.defectiveUnits) + row("Defects escaped", b.escapedUnits, af.escapedUnits) + row("Rework units", b.reworkUnits, af.reworkUnits) + row("Quality cost", money(b.qualityCost), money(af.qualityCost)) + row("Device spend", "$0", money(E.spend(E.FINAL.errors.map((e) => ({ err: e, dev: F.picks[e] || null }))))) + "</table>" +
     "<p class='pcx-note'>" + improvement(b, af) + "</p><p class='pcx-small'>Methods learned: contact, fixed-value and motion-step, warning and control, and prevention versus detection.</p>";
-  $("pcx-acts").innerHTML = btn("Replay before", "replay", "b", "", G.running) + btn("Replay after", "replay", "a", "", G.running) + btn("PLAY AGAIN", "again", null, "go") + btn("REVIEW CONCEPTS", "concepts") + '<a class="pcx-b" href="/lean-games/">BACK TO LEAN GAMES</a>';
+  $("pcx-acts").innerHTML = btn("Side by side", "replay", "s", "go", G.running) + btn("Replay before", "replay", "b", "", G.running) + btn("Replay after", "replay", "a", "", G.running) + btn("PLAY AGAIN", "again", null, "go") + btn("REVIEW CONCEPTS", "concepts") + '<a class="pcx-b" href="/lean-games/">BACK TO LEAN GAMES</a>';
   chart(b, af, "Final line: before and after");
 }
 function improvement(b, a) { const parts = []; parts.push("Before: " + b.tally.generated + " errors, " + b.escapedUnits + " defective units reached the customer."); parts.push("After: " + a.tally.prevented + " errors were prevented, " + a.tally.detected + " were detected and held, and " + a.escapedUnits + " defective units escaped."); parts.push("Quality cost fell from " + money(b.qualityCost) + " to " + money(a.qualityCost) + " (device spend " + money(E.spend(E.FINAL.errors.map((e) => ({ err: e, dev: G.f.picks[e] || null })))) + ")."); return parts.join(" "); }
@@ -247,6 +251,7 @@ async function act(a, arg) {
   else if (a === "insp") { G.f.seen[arg] = true; const e = E.ERRORS[arg]; view("st", e.station); flag("Error found", "bad", stPos(e.station, 3.2)); say(e.name + " at station " + e.station + ". The operator makes this on about " + Math.round(e.p * 100) + " of every 100 units (training assumption).", ""); render(); }
   else if (a === "pickf") { const e = arg.startsWith("none:") ? arg.slice(5) : E.FINAL.errors.find((x) => E.FINAL.options[x].includes(arg)); if (arg.startsWith("none:")) delete G.f.picks[e]; else G.f.picks[e] = arg; render(); }
   else if (a === "runf") await runFinal();
+  else if (a === "replay" && arg === "s") { await sideBySide(); }
   else if (a === "replay") { const F = G.f; const plan = E.FINAL.errors.map((e) => ({ err: e, dev: arg === "a" ? (F.picks[e] || null) : null })); uninstall(); if (arg === "a") E.FINAL.errors.forEach((e) => F.picks[e] && install(F.picks[e], E.ERRORS[e].station)); view("overview"); flag(arg === "a" ? "After poka-yoke" : "Before poka-yoke", arg === "a" ? "ok" : "bad", new THREE.Vector3(0, 4.2, 0.5), 3000); await play(plan, E.FINAL.units, E.FINAL.seed); }
   else if (a === "again") { G = fresh(); $$(".pcx-dots button")[0].click(); }
   else if (a === "concepts") { $("pcx-concepts").showModal(); }
@@ -297,11 +302,28 @@ $("pcx-concepts-body").innerHTML = SLIDES.map((s) => "<h3>" + s.h + "</h3><p>" +
 
 /* ---------- loop ---------- */
 let last = performance.now();
+
+/* ---------- side by side: the same line with and without the devices, run at the same moment ---------- */
+let cmp = false;
+async function sideBySide() {
+  const F = G.f, Fi = E.FINAL; uninstall(); clearTags(); Fi.errors.forEach((e) => F.picks[e] && install(F.picks[e], E.ERRORS[e].station)); clearTags();
+  installed.forEach((i) => i.d.group.traverse((o) => o.layers.set(1)));
+  const planA = Fi.errors.map((e) => ({ err: e, dev: F.picks[e] || null })), planB = Fi.errors.map((e) => ({ err: e, dev: null }));
+  cmp = true; $("pcx-cmp").hidden = false; const sz = renderer.getSize(new THREE.Vector2()); camera.aspect = (sz.x / 2) / sz.y; camera.updateProjectionMatrix(); view("overview");
+  try { await play(planA, Fi.units, Fi.seed, { quiet: true, cmp: planB, keep: false }); } finally { cmp = false; $("pcx-cmp").hidden = true; S3.resize(); view("overview"); camera.layers.enableAll(); }
+}
+function renderFrame() {
+  if (!cmp) { renderer.render(scene, camera); return; }
+  const sz = renderer.getSize(new THREE.Vector2()), hw = Math.floor(sz.x / 2); renderer.setScissorTest(true);
+  renderer.setViewport(0, 0, hw, sz.y); renderer.setScissor(0, 0, hw, sz.y); camera.layers.disableAll(); camera.layers.enable(0); camera.layers.enable(2); renderer.render(scene, camera);
+  renderer.setViewport(hw, 0, sz.x - hw, sz.y); renderer.setScissor(hw, 0, sz.x - hw, sz.y); camera.layers.disableAll(); camera.layers.enable(0); camera.layers.enable(1); camera.layers.enable(3); renderer.render(scene, camera);
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, sz.x, sz.y); camera.layers.enableAll();
+}
 function loop(now) {
   requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTw(now); camStep(now); frameRun(now, dt);
   people.forEach((p, i) => { const k = Math.sin(now / 380 + i) * 0.1; p.userData.aL.position.z = -0.4 + k; p.userData.aR.position.z = -0.4 - k; });
   installed.forEach((i) => { const d = i.d; if (d.ghost && comp && G.stage === "c1") { /* the fixture is passive */ } if (d.laser) d.laser.position.z = 0.55 + Math.sin(now / 250) * 0.35; });
-  if (controls) controls.update(); if (renderer) renderer.render(scene, camera); labelsFrame(now);
+  if (controls) controls.update(); if (renderer) renderFrame(); labelsFrame(now);
 }
 G = fresh(); requestAnimationFrame(loop); S3.resize(); go("intro"); document.documentElement.dataset.pcx = "ready";
 window.PCXGame = { state: () => G, act, go, E, board: () => ({ ...bd }), view };

@@ -82,7 +82,9 @@ export function createScene(stage, canvas, nogl) {
 
   /* ----- units on the belt ----- */
   const unitPool = [];
-  for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.38, 0.72), new THREE.MeshStandardMaterial({ color: 0x8a9097, metalness: 0.7, roughness: 0.4 })); m.castShadow = true; m.visible = false; dyn.add(m); unitPool.push(m); }
+  for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.38, 0.72), new THREE.MeshStandardMaterial({ color: 0x8a9097, metalness: 0.7, roughness: 0.4 })); m.castShadow = true; m.visible = false; m.layers.set(3); dyn.add(m); unitPool.push(m); }
+  const unitPoolB = [];
+  for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.38, 0.72), new THREE.MeshStandardMaterial({ color: 0x8a9097, metalness: 0.7, roughness: 0.4 })); m.castShadow = true; m.visible = false; m.layers.set(2); dyn.add(m); unitPoolB.push(m); }
 
   /* ----- devices ----- */
   const yellow = mat(0xf0c23a, 0.45, 0.1), dark = mat(0x23282d, 0.5, 0.5), steel = mat(0xbfc7ce, 0.3, 0.9);
@@ -110,5 +112,5 @@ export function createScene(stage, canvas, nogl) {
 
   function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; if (renderer) renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   addEventListener("resize", resize); if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); resize();
-  return { THREE, scene, camera, controls, renderer, root, dyn, stationG, people, unitPool, pickables, makeDevice, resize, person };
+  return { THREE, scene, camera, controls, renderer, root, dyn, stationG, people, unitPool, unitPoolB, pickables, makeDevice, resize, person };
 }

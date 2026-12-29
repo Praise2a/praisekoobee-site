@@ -65,3 +65,5 @@
 .pcx-opt *{color:inherit}.pcx-opt small{color:#cfd3d6!important}.pcx-opt em,.pcx-opt .pc{color:#e0c786!important}
 a.pcx-b{color:#f2eee6!important}
 @media (max-height:700px) and (min-width:1001px){.pcx-grp .pcx-opt{min-height:34px;padding:3px 8px}.pcx-grp .pcx-opt b{font-size:.82rem}.pcx-grp .pcx-opt em{font-size:.74rem}.pcx-side h2{font-size:1.15rem}.pcx-side p{font-size:.85rem}}
+.pcx-cmp{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;line-height:1.2}.pcx-cmp[hidden]{display:none}.pcx-cmp span{align-self:end;justify-self:center;margin-bottom:12px;padding:5px 14px;background:rgba(18,32,43,.92);color:#f2eee6;font:700 .9rem 'IBM Plex Sans',Arial,sans-serif}.pcx-cmp span+span{background:#1b7f4a}.pcx-cmp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#e0c786}
+@media (max-width:1000px){.pcx-tb{flex-wrap:nowrap;overflow-x:auto;right:8px}.pcx-tb button{flex:none}}
