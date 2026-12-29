@@ -124,9 +124,9 @@ export function range(canvas){
   const u=i*Math.PI/36
   box(white,.31*Math.sin(u),.47,.31*Math.cos(u),.004,i%3?.019:.035,.004,rig).rotation.y=u
  }
- box(orange,0,.515,.312,.014,.035,.014,swivel)
+ const indexMark=box(orange,0,.515,.312,.014,.035,.014,swivel)
  // Graduated trunnion and moving elevation index.
- disk(swivel,0,.72,.207,.154,.027,coal)
+ const axlePin=disk(swivel,0,.72,.207,.154,.027,coal)
  label(swivel,0,.72,.222,.302,.302,g=>{
   g.translate(256,256);g.fillStyle='#f4f5ef';g.beginPath();g.arc(0,0,246,0,7);g.fill()
   g.fillStyle='#152e3d';g.textAlign='center';g.font='bold 29px Arial'
@@ -184,7 +184,22 @@ export function range(canvas){
  })
  const ball=sphere(0xffda32,0,0,0,.066),trail=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffde41}))
  scene.add(trail)
- let x,shot,t,side=false,orbit=0,start
+ const strip=texture(4096,64,g=>{
+  g.fillStyle='#ffda50';g.fillRect(0,0,4096,64)
+  g.fillStyle='#112838';g.font='bold 32px Arial'
+  for(let n=0;n<400;n++){
+   g.fillRect(n*10.24,0,2,n%20===0?60:n%10===0?30:14)
+   if(n%20===0)g.fillText(n/20+' m',n*10.24+8,50)
+  }
+ })
+ const tape=new T.Mesh(new T.PlaneGeometry(20,.25),new T.MeshBasicMaterial({map:strip}))
+ tape.rotation.x=-Math.PI/2;tape.position.set(10,.038,1.62);scene.add(tape)
+ const marker=new T.Mesh(new T.RingGeometry(.095,.106,56),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}))
+ marker.rotation.x=-Math.PI/2;scene.add(marker)
+ const pulse=new T.Mesh(new T.RingGeometry(.091,.102,40),new T.MeshBasicMaterial({color:0xdaffff,transparent:true,side:T.DoubleSide}))
+ pulse.rotation.y=Math.PI/2;end.add(pulse)
+ const pins=[regulator,scale,axlePin,ball,bore,indexMark]
+ let x,shot,t,side=false,orbit=0,start,charge=1,zoom=0
  const draw=()=>{
   if(!x)return
   const a=x[2]*Math.PI/180,b=x[5]*Math.PI/180,l=x[1]/100
@@ -194,7 +209,7 @@ export function range(canvas){
   const wide=!!(side||shot)
   outdoor.forEach(o=>o.visible=wide);scene.background=wide?sky:studio
   floor.visible=contact.visible=!wide;sun.castShadow=!wide
-  needle.rotation.z=-(135+9*x[0])*Math.PI/180
+  needle.rotation.z=-(135+9*x[0]*charge)*Math.PI/180
   scale.scale.x=l-.15;scale.position.x=l/2-.025
   if(last!==x.join()){
    last=x.join()
@@ -203,17 +218,40 @@ export function range(canvas){
    line.geometry.dispose()
    line.geometry=new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-.55,.322,.215),new T.Vector3(-.68,.34,.22),new T.Vector3(-.69,.59,.1),v]),40,.017,12)
   }
+  pulse.visible=!!shot&&t<.22
+  if(pulse.visible){
+   pulse.position.x=.03+1.35*t
+   pulse.scale.setScalar(1+t*8)
+   pulse.material.opacity=.88*(1-t/.22)
+  }
+  tape.visible=wide&&zoom<.5
+  marker.visible=!!shot&&t>=shot.time
+  if(marker.visible)marker.position.set(shot.y[0],.04,shot.y[1])
   ball.scale.setScalar((x[3]/40)**(1/3))
   const at=u=>new T.Vector3(...shot.at(u))
   if(shot){
-   ball.position.copy(at(t));ball.position.y=Math.max(.065,ball.position.y)
+   ball.position.copy(at(t));ball.position.y=Math.max(.037+.066*ball.scale.x,ball.position.y)
    trail.geometry.dispose();trail.geometry=new T.BufferGeometry().setFromPoints(Array.from({length:61},(_,i)=>at(t*i/60)))
   }else ball.position.set(0,.72+l*Math.sin(a),0)
-  trail.visible=!!shot
+  if(!shot&&charge<1){
+   const gap=.26*(1-Math.min(1,charge*2.6))**2
+   ball.position.addScaledVector(new T.Vector3(Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)),gap)
+  }
+  trail.visible=!!shot&&zoom<.75
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
-  if(side||shot){
+  if(shot){
+   const ease=zoom*zoom*(3-2*zoom)
+   const focus=ball.position.clone()
+   focus.y=Math.max(.9,focus.y*.84)
+   const depth=Math.max(4.3,4.1/cam.aspect)
+   cam.position.set(focus.x,focus.y+1.8,focus.z+depth)
+   const impact=new T.Vector3(shot.y[0],.04,shot.y[1])
+   cam.position.lerp(impact.clone().add(new T.Vector3(0,1.14,1.03)),ease)
+   focus.lerp(impact.clone().add(new T.Vector3(0,0,.13)),ease)
+   cam.lookAt(focus)
+  }else if(side){
    const d=Math.max(target[0]+1,8,shot?.y[0]||0)
    cam.position.set(d*.48,3,Math.max(5.6,(d+2)/cam.aspect*.1*13.4));cam.lookAt(d*.45,1,0)
   }else{
@@ -222,20 +260,42 @@ export function range(canvas){
    cam.lookAt(rig.position.x,.47,rig.position.z)
   }
   renderer.render(scene,cam)
+  if(!wide&&charge===1){
+   const occupied=[]
+   pins.forEach((o,i)=>{
+    const pin=document.getElementById('pin'+i)
+    if(!pin||pin.hidden)return
+    const v=o.getWorldPosition(new T.Vector3()).project(cam)
+    const cx=(v.x+1)*w/2,cy=(1-v.y)*h/2
+    let left,top
+    for(let n=0;n<72;n++){
+     const r=(i===0||i===2?Math.min(h*.16,76):33)+Math.floor(n/12)*18,u=[2.9,-.65,.1,-1.4,0,1.7][i]+n*Math.PI/6
+     left=Math.max(16,Math.min(w-16,cx+r*Math.cos(u)))
+     top=Math.max(57,Math.min(h-24,cy+r*Math.sin(u)))
+     if(occupied.every(([a,b])=>Math.hypot(left-a,top-b)>31))break
+    }
+    occupied.push([left,top]);pin.style.left=left+'px';pin.style.top=top+'px'
+   })
+  }
  }
  canvas.onpointerdown=e=>{start=e.clientX;canvas.setPointerCapture(e.pointerId)}
  canvas.onpointermove=e=>{if(start!=null&&!side&&!shot){orbit=Math.max(-4,Math.min(4,orbit+(e.clientX-start)/115));start=e.clientX;draw()}}
  canvas.onpointerup=canvas.onpointercancel=()=>start=null
  new ResizeObserver(draw).observe(canvas)
- return (settings,s=null,time=0,wide=false)=>{x=settings;shot=s;t=time;side=wide;draw()}
+ return (settings,s=null,time=0,wide=false,pressure=1,close=0)=>{charge=pressure;zoom=close;x=settings;shot=s;t=time;side=wide;draw()}
 }
 function fallback(c){
  const g=c.getContext('2d')
- return (x,s,t)=>{
+ document.getElementById('pins').style.display='none'
+ return (x,s,t,charge,pressure,zoom)=>{
   c.width=900;c.height=460;g.fillStyle='#bee4ef';g.fillRect(0,0,900,460);g.save();g.translate(-240,30);g.scale(.52,.58);paintStand(g);g.restore();g.fillStyle='#398c78';g.fillRect(0,365,900,95)
   const k=770/Math.max(target[0]+1,8,s?.y[0]||0)
   g.fillStyle='#fd7028';g.fillRect(80+(target[0]-.35)*k,364,.7*k,10)
   g.fillStyle='#193545';g.fillRect(25,330,90,35);g.save();g.translate(70,332);g.rotate(-x[2]*Math.PI/180);g.fillRect(-35,-9,x[1]*1.8,18);g.restore()
+  if(zoom>0){
+   g.translate(450,190);g.scale(1+zoom*2,1+zoom*2);g.translate(-80-k*s.y[0],-365)
+   g.fillStyle='#398c78';g.fillRect(0,315,1600,200)
+  }
   if(s){g.beginPath();for(let i=0;i<=80;i++){const [a,b]=s.at(i*t/80);g.lineTo(80+k*a,365-k*b)}g.stroke();g.fillStyle='gold';g.beginPath();g.arc(80+k*s.at(t)[0],365-k*s.at(t)[1],9,0,7);g.fill()}
  }
 }

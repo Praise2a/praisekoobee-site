@@ -1,5 +1,5 @@
 import {sample,fit,center,levels,factors,codes,plan,tol,target,optimize,loss} from './model.js?v=doe3'
-import {range} from './range.js?v=doe3'
+import {range} from './range.js?v=flight1'
 const $=id=>document.getElementById(id),draw=range($('field')),names=['Distance','Lateral offset'],fmt=(v,k=3)=>Number.isFinite(v)?v.toFixed(k):'—'
 const table=(headers,rows)=>'<div class="scroll"><table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 let settings=[...center],data=[],history=[],page='range',mode=1,spent=0,busy=false,side=false,status='',best=null
@@ -23,7 +23,7 @@ function configure(){
  $('fixed').textContent='Active  '+active.map(i=>codes[i]+' '+factors[i][0]).join(' · ')+
   (active.length===6?'':'   |   Fixed  '+center.map((v,i)=>active.includes(i)?'':codes[i]+' = '+v+' '+factors[i][1]).filter(Boolean).join(' · '))
  center.forEach((_,i)=>{
-  $('n'+i).parentElement.hidden=$('s'+i).hidden=!active.includes(i)
+  $('pin'+i).hidden=$('n'+i).parentElement.hidden=$('s'+i).hidden=!active.includes(i)
  })
  const corners=2**active.length
  $('design').innerHTML='<option value="full">Full factorial · '+corners+'</option>'+
@@ -59,9 +59,16 @@ function stats(){
  $('offsetBox').hidden=mode===1
  $('fire').disabled=busy||cost()<60;$('confirmShots').disabled=cost()<50
 }
+function clearLanding(){
+ $('landing').hidden=$('flight').hidden=true
+ $('fire').textContent='Launch ball · $10'
+}
 function set(x){
+ clearLanding()
+ $('pins').hidden=side
  settings=[...x]
  settings.forEach((v,i)=>{$('n'+i).value=$('s'+i).value=v})
+ if(!$('adjust').hidden)showDial(edited)
  $('camera').textContent=side?'Rig view':'Side view'
  draw(settings,null,0,side)
  $('distance').textContent=$('offset').textContent='—';$('result').textContent='Ready'
@@ -76,12 +83,24 @@ center.forEach((_,i)=>{
  }
  $('s'+i).oninput=edit;$('n'+i).onchange=edit
 })
-$('camera').onclick=()=>{side=$('camera').textContent==='Side view';$('camera').textContent=side?'Rig view':'Side view';draw(settings,null,0,side)}
+let edited=0
+function showDial(i){
+ edited=i
+ const [name,unit,min,max]=factors[i]
+ $('factorName').textContent=codes[i]+' · '+name+'   '+settings[i]+' '+unit
+ Object.assign($('dial'),{min,max,value:settings[i]})
+ $('adjust').hidden=false
+}
+$('pins').innerHTML=center.map((_,i)=>'<button class="pin" id="pin'+i+'" aria-label="Adjust '+factors[i][0]+'">'+codes[i]+'</button>').join('')
+center.forEach((_,i)=>$('pin'+i).onclick=()=>showDial(i))
+$('done').onclick=()=>$('adjust').hidden=true
+$('dial').oninput=()=>{settings[edited]=+$('dial').value;set(settings)}
+$('camera').onclick=()=>{clearLanding();$('adjust').hidden=true;side=$('camera').textContent==='Side view';$('pins').hidden=side;$('camera').textContent=side?'Rig view':'Side view';draw(settings,null,0,side)}
 $('zero').onclick=()=>set(center)
 $('guide').onclick=()=>$('help').showModal()
 function open(id){
  if(busy)return
- page=id;for(const s of ['range','sheet','report','verify'])$(s).hidden=s!==id
+ $('adjust').hidden=true;page=id;for(const s of ['range','sheet','report','verify'])$(s).hidden=s!==id
  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id))
  say('');stats()
  if(id==='sheet')grid()
@@ -107,17 +126,41 @@ function record(row){
  row.y=s.y;row.order=spent/10
  return s
 }
+function measureTape(d){
+ const width=$('tape').clientWidth
+ if(!width)return
+ const px=Math.max(5,width/105),cm=d*100
+ let ticks=''
+ for(let n=Math.floor(cm-width/(2*px));n<=cm+width/(2*px);n++){
+  ticks+='<i style="left:'+((n-cm)*px+width/2)+'px;height:'+(n%10===0?18:n%5===0?13:7)+'px">'+(n%10===0?'<span>'+(n/100).toFixed(1)+'</span>':'')+'</i>'
+ }
+ $('tape').innerHTML=ticks+'<strong></strong>'
+}
+let lastDistance
+new ResizeObserver(()=>{if(!$('landing').hidden)measureTape(lastDistance)}).observe($('tape'))
+$('repeat').onclick=()=>$('fire').click()
 $('fire').onclick=()=>{
+ if(busy||cost()<60)return
+ clearLanding();$('pins').hidden=$('adjust').hidden=true
+ $('flight').hidden=false
+ $('distance').textContent=$('offset').textContent='—';$('result').textContent='Ready'
  const row={x:[...settings]},s=record(row);data.push(row)
  lock(true);say('Launch in progress…')
  const start=performance.now()
  function frame(now){
-  const t=Math.min(s.time,Math.max(0,now-start)/1500)
-  draw(settings,s,t,side)
-  if(t<s.time)return requestAnimationFrame(frame)
+  const elapsed=Math.max(0,now-start),charge=Math.min(1,elapsed/1250)
+  const t=Math.max(0,Math.min(s.time,(elapsed-1400)/1500))
+  const zoom=Math.min(1,Math.max(0,(elapsed-1400-1500*s.time)/950))
+  $('flight').textContent=elapsed<480?'Loading foam ball':elapsed<1250?'Charging · '+Math.round(charge*settings[0])+' kPa':elapsed<1550?'Pressure release':zoom?'Measuring landing':'In flight · '+fmt(s.at(t)[0],2)+' m'
+  draw(settings,elapsed<1400?null:s,t,false,charge,zoom)
+  if(zoom<1)return requestAnimationFrame(frame)
+  $('flight').hidden=true;$('landing').hidden=false
+  lastDistance=s.y[0];measureTape(lastDistance)
+  $('landingData').textContent=fmt(lastDistance)+' m  ·  Offset '+(s.y[1]>0?'+':'')+fmt(s.y[1])+' m'
+  $('fire').textContent='Fire again · $10'
   $('distance').textContent=fmt(s.y[0])+' m';$('offset').textContent=fmt(s.y[1])+' m'
   $('result').textContent=hit(s.y)?'Hit':'Miss';$('camera').textContent='Rig view'
-  lock(false);say('Shot '+row.order+' recorded. '+(cost()<60?'Use the remaining budget for confirmation.':'Adjust a factor or build a design in Experiment grid.'))
+  lock(false);$('repeat').disabled=cost()<60;say('Shot '+row.order+' recorded. '+(cost()<60?'Use the remaining budget for confirmation.':'Adjust a factor or build a design in Experiment grid.'))
  }
  requestAnimationFrame(frame)
 }

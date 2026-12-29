@@ -45,9 +45,19 @@ with sync_playwright() as w:
  p.wait_for_selector('#apply')
  p.select_option('#level','4')
  p.select_option('#mode','2')
+ p.click('#pin0')
+ p.locator('#dial').press('ArrowRight')
+ assert p.input_value('#n0')=='19'
+ p.click('#done')
  p.click('#fire')
  p.wait_for_function("document.getElementById('result').textContent!=='Ready'")
+ assert p.inner_text('#distance') in p.inner_text('#landingData')
+ p.click('#repeat')
+ p.wait_for_selector('#repeat:visible')
+ assert p.inner_text('#shots')=='2'
+ assert p.inner_text('#cash')=='$1480'
  p.click('nav [data-page=sheet]')
+ assert p.locator('#grid tbody tr').count()==2
  for kind,n in [('half',32),('surface',50)]:
   p.select_option('#design',kind)
   p.click('#generate')

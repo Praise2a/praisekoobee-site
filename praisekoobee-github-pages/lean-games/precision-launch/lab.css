@@ -11,3 +11,19 @@
 #analysis svg{background:white;border:1px solid #c2ccd6;color:#153e74}
 @media print{#analysis details>*{display:block}#analysis .scroll{overflow:visible}#setup button{display:none}}
 #setup strong{color:#134354;font-size:15px}
+.pin,#flight,#adjust,#landing{position:absolute;z-index:1}
+.pin{background:#073d4e;color:white;box-shadow:0 1px 6px #15233080;border:2px solid white;border-radius:100%;width:28px;height:28px;padding:0;transform:translate(-50%,-50%);font:700 13px monospace}
+.pin:hover,.pin:focus{background:#007c73}
+#adjust,#flight,#landing{bottom:10px;left:3%;width:94%;background:#092c3ef5;color:white;border-radius:9px;overflow:hidden}
+#adjust,.reading{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px}
+#adjust label{color:white;white-space:nowrap}
+#adjust input{min-width:55px;flex:1;margin:0;padding:0}
+#flight{text-align:center;padding:10px;font-weight:650;pointer-events:none}
+#tape{position:relative;height:39px;background:linear-gradient(#ffe779,#f2bc38);color:#112938;overflow:hidden}
+#tape i{position:absolute;top:0;border-left:1px solid}
+#tape span{position:absolute;top:19px;transform:translateX(-50%);font:600 12px monospace}
+#tape strong{position:absolute;left:50%;height:100%;border-left:2px solid #ca3014}
+#tape strong:before{content:'';position:absolute;left:-8px;border:7px solid transparent;border-top:9px solid #ca3014}
+#repeat,#done{padding:6px 9px;background:#a3f3da;color:#093547;border:0;white-space:nowrap}
+.reading{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.reading,#adjust label,#repeat,#done{font-size:11px}.reading,#adjust{padding:6px;gap:5px}.pin{width:24px;height:24px;font-size:11px}}
