@@ -60,3 +60,7 @@
  .ph-grid{grid-template-columns:minmax(0,1fr) 320px;height:calc(100vh - 20px);min-height:300px;gap:6px}.ph-left{grid-template-rows:minmax(0,1fr) auto}
  .ph-chart{display:none}.ph-board{grid-template-columns:1fr;padding:4px 8px}.ph-nums b{font-size:1.1rem}.ph-nums>div{min-width:56px}.ph-side{overflow:auto;padding:8px 10px}.ph-stage{height:auto}
 }
+@media (max-width:1000px) and (orientation:portrait),(max-width:1000px) and (min-height:521px){
+ .ph-left{display:contents}.ph-stage{order:1;position:sticky;top:68px;z-index:6;height:clamp(220px,34vh,340px);border-bottom:3px solid #e0c786}.ph-side{order:2}.ph-board{order:3}
+}
+@media (max-width:700px){.ph-tag{font-size:.6rem;padding:2px 5px}.ph-f{font-size:.72rem;padding:4px 8px}}
