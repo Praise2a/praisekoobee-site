@@ -286,3 +286,12 @@ html:root[data-theme="light"] body .hx-search label{font-weight:650;letter-spaci
 html:root[data-theme="light"] body .hx-types button{border-radius:999px;border:1px solid #bccdd6;background:#fff;color:var(--pk-text);padding:8px 16px;font-weight:600;transition:background .15s,border-color .15s}
 html:root[data-theme="light"] body .hx-types button:hover{border-color:var(--pk-teal);background:#f0f9f7}
 html:root[data-theme="light"] body .hx-types button[aria-pressed="true"],html:root[data-theme="light"] body .hx-types button.on{background:var(--pk-teal);border-color:var(--pk-teal);color:#fff}
+/* Round 2 (2026-12-29): shared finish for text links, article list spacing, card hover. */
+html:root[data-theme="light"] body main :is(p,li) a:not([class]){color:var(--pk-teal);text-decoration-color:rgba(9,109,100,.4);text-underline-offset:3px;text-decoration-thickness:1.5px;transition:text-decoration-color .15s}
+html:root[data-theme="light"] body main :is(p,li) a:not([class]):hover{text-decoration-color:var(--pk-teal)}
+html:root[data-theme="light"] body main section.pk-sec.first{padding-top:36px}
+html:root[data-theme="light"] body .ar-list>*{transition:background-color .15s}
+html:root[data-theme="light"] body .ar-list>*:hover{background:rgba(9,109,100,.04)}
+html:root[data-theme="light"] body :is(.lsx-card,.lg-card,.lt-prod,.ss-card,.cf-tile){transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}
+html:root[data-theme="light"] body :is(.lsx-card,.lt-prod,.ss-card):hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){html:root[data-theme="light"] body :is(.lsx-card,.lt-prod,.ss-card,.cs-card,.pk-path):hover{transform:none!important}}
