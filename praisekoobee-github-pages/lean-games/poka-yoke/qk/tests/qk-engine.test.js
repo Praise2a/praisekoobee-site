@@ -1,0 +1,18 @@
+const assert = require("assert"); const E = require("../qk-engine.js");
+let pass = 0; const t = (n, f) => { try { f(); console.log("ok   " + n); pass++; } catch (e) { console.log("FAIL " + n + ": " + e.message); process.exitCode = 1; } };
+const L = (i) => E.LEVELS[i - 1];
+const seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const rate = (lv, picks, f) => seeds.map((s) => { const r = E.run(lv, picks, s); return f(r, E.verdict(lv, picks, r)); });
+t("same seed gives the same shift", () => { const a = E.run(L(1), { 0: "sign" }, 3), b = E.run(L(1), { 0: "sign" }, 3); assert.deepStrictEqual(a.summary, b.summary); });
+t("every unit outcome is counted once: made = prevented + warned + caught + escaped", () => { E.LEVELS.forEach((lv) => seeds.forEach((s) => { const r = E.run(lv, E.reference(lv), s).summary; assert.strictEqual(r.made, r.prevented + r.warned + r.caughtStation + r.caughtEnd + r.escaped); })); });
+t("the reference answer passes every level on every seed", () => { E.LEVELS.forEach((lv) => rate(lv, E.reference(lv), (r, v) => assert.ok(v.ok, "level " + lv.id + " " + v.why.join(" ")))); });
+t("doing nothing fails every level on most seeds", () => { E.LEVELS.forEach((lv) => { const f = rate(lv, {}, (r, v) => v.ok ? 0 : 1).reduce((a, b) => a + b, 0); assert.ok(f >= 8, "level " + lv.id + " failed " + f + " of 10"); }); });
+t("a warning sign alone does not pass level 1", () => { const f = rate(L(1), { 0: "sign" }, (r, v) => v.ok ? 0 : 1).reduce((a, b) => a + b, 0); assert.ok(f >= 7, "failed " + f); });
+t("prevention scores more stars than detection, detection more than nothing", () => { const avg = (p) => rate(L(1), p, (r, v) => v.stars).reduce((a, b) => a + b, 0) / 10; assert.ok(avg({ 0: "keyed" }) > avg({ 0: "tabsensor" })); assert.ok(avg({ 0: "tabsensor" }) > avg({})); });
+t("a detected defect is not counted as prevented", () => { const r = E.run(L(1), { 0: "tabsensor" }, 2).summary; assert.strictEqual(r.prevented, 0); assert.ok(r.caughtStation > 0); });
+t("detection without containment lets flagged units leak", () => { const a = E.run(L(2), { 0: "aoi" }, 4).summary, b = E.run(L(2), { 0: "aoi", 1: "auto" }, 4).summary; assert.ok(a.leaked > b.leaked); assert.strictEqual(b.leaked, 0); assert.ok(a.escaped >= b.escaped); });
+t("the high-sensitivity camera stops the line more often", () => { const a = E.run(L(2), { 0: "aoi", 1: "auto" }, 5).summary, b = E.run(L(2), { 0: "aoihi", 1: "auto" }, 5).summary; assert.ok(b.falseAlarms > a.falseAlarms); });
+t("level 3 cannot be passed by buying all three best devices", () => { const picks = { 0: "barcode", 1: "ptl", 2: "recipe" }; assert.ok(E.spend(L(3), picks) > L(3).budget); const r = E.run(L(3), picks, 1); assert.ok(E.verdict(L(3), picks, r).over); });
+t("a checklist for a quality-critical step is not enough on level 3", () => { const f = rate(L(3), { 0: "checklist", 1: "checklist", 2: "alarm" }, (r, v) => v.ok ? 0 : 1).reduce((a, b) => a + b, 0); assert.ok(f >= 8); });
+t("every option on every level exists", () => { E.LEVELS.forEach((lv) => lv.slots.forEach((s) => s.options.forEach((o) => assert.ok(s.contain ? E.CONTAIN[o] : E.DEVICES[o], o)))); });
+console.log("\n" + pass + " passed");
