@@ -41,7 +41,6 @@ with sync_playwright() as pw:
         assert text==p.inner_text('#scopeInfo')
         tab(1)
     assert "S17–S72 · 56 samples · 280 tubes · 0 flagged samples" in text
-    assert 'S17–S72 · 56 samples · 280 tubes · 0 flagged samples' in text
     print(text)
     p.click('#view button')
     assert len(p.input_value('#qc-data').splitlines())==56

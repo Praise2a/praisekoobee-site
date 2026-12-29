@@ -32,10 +32,10 @@ with sync_playwright() as p:
  assert 'Original data' in dl.value.path().read_text()
  d.locator('#qc-close').click()
  # Every live control chart / scenario can collect a complete run and render summaries.
- for sc in range(4):
+ for sc in range(9):
   page.locator('#scenario').select_option(index=sc)
   page.locator('#plan').select_option(index=sc%3)
-  for j in range(30):page.locator('#step').click()
+  page.evaluate("()=>{for(let i=0;i<30;i++)document.getElementById('step').click()}")
   assert '30 / 30' in page.locator('#count').inner_text()
  page.set_viewport_size({'width':390,'height':844})
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
