@@ -1,5 +1,5 @@
 /* Takt Time Challenge, "Catch the Hook": page logic. The engine (HK) decides everything; the view only draws it. */
-import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk32";
+import { createView, X, XG, XE, XR } from "./hk-view.js?v=hk42";
 const HK = window.HK, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);

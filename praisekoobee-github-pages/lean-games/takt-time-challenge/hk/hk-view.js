@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk32";
+import { buildSite } from "./hk-site.js?v=hk42";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -16,7 +16,19 @@ const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x
 const col = (h) => new THREE.Color(h);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
-const VM = { matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.2 }), metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.85 }), glow: new THREE.MeshBasicMaterial({ vertexColors: true }) };
+/* Procedural surface maps, generated here so nothing has to be downloaded and no licence applies. They give steel, paint and
+   concrete real roughness and bump variation instead of one flat value. */
+function mapTex(w, h, draw, rx, ry) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx || 1, ry || 1); t.anisotropy = 4; return t; }
+let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const brushedMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { g.fillStyle = "#8a8a8a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const y = rnd() * h, l = 20 + rnd() * 160, x = rnd() * w, v = Math.floor(90 + rnd() * 120); g.strokeStyle = `rgba(${v},${v},${v},${0.05 + rnd() * 0.12})`; g.lineWidth = 0.6 + rnd() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (rnd() - 0.5) * 0.8); g.stroke(); } }, rx, ry);
+const peelMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { const im = g.createImageData(w, h), n = new Float32Array(w * h); for (let i = 0; i < n.length; i++) n[i] = rnd(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) v += n[((y + dy + h) % h) * w + ((x + dx + w) % w)]; v = 90 + (v / 9 - 0.5) * 420; const k = (y * w + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = Math.max(0, Math.min(255, v)); im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }, rx, ry);
+const grainMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { g.fillStyle = "#9a9a9a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { const v = Math.floor(rnd() * 255); g.fillStyle = `rgba(${v},${v},${v},${0.08 + rnd() * 0.12})`; const r = 0.6 + rnd() * 2.4; g.fillRect(rnd() * w, rnd() * h, r, r); } for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,60,60,${0.05 + rnd() * 0.07})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 30, 4 + rnd() * 14, rnd() * 3, 0, 6.3); g.fill(); } }, rx, ry);
+const stdVM = (o) => new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true }, o));
+const VM = {
+  matte: stdVM({ roughness: 1, roughnessMap: grainMap(3, 3), bumpMap: grainMap(4, 4), bumpScale: 0.6 }),
+  paint: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.15, clearcoat: 0.45, clearcoatRoughness: 0.28, bumpMap: peelMap(6, 6), bumpScale: 0.35 }),
+  metal: stdVM({ roughness: 0.75, metalness: 0.9, roughnessMap: brushedMap(2, 2), bumpMap: brushedMap(3, 3), bumpScale: 0.5 }),
+  glow: new THREE.MeshBasicMaterial({ vertexColors: true }) };
 class Mb {
   constructor() { this.l = { matte: [], paint: [], metal: [], glow: [] }; }
   tint(g, c) { const k = col(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; }
@@ -34,14 +46,15 @@ export function createView(canvas, stage) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); applySky(THREE, scene);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
   scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x5d6670, 0.6));
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.8); sun.position.set(-16, 34, 24); sun.target.position.set(6, 0, -2); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 26, bottom: -26, near: 5, far: 100 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
 
   /* ---- building and floor ---- */
   const n0 = scene.children.length;
-  plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  const floorM = plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  { const old = floorM.material, m = new THREE.MeshPhysicalMaterial({ map: old.map, roughness: 0.78, metalness: 0, roughnessMap: grainMap(22, 8), bumpMap: grainMap(30, 11), bumpScale: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.5 }); floorM.material = m; }
   const n1 = scene.children.length;
   plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
   { const veil = new THREE.Mesh(new THREE.PlaneGeometry(110, 16), new THREE.MeshBasicMaterial({ color: 0x0a1822, transparent: true, opacity: 0.58, depthWrite: false })); veil.position.set(5, 8, -5.9); veil.renderOrder = 5; scene.add(veil); }
@@ -94,16 +107,17 @@ export function createView(canvas, stage) {
   function person(vestC, hatC, skin) {
     const g = new THREE.Group(), M = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.7 : r, metalness: m || 0 }), add = (geo, mat, x, y, z, par) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; (par || g).add(o); return o; };
     const dark = M(0x232b33), shirt = M(0xe9eef1), vest = M(vestC, 0.55), skinM = M(skin, 0.6), hat = M(hatC, 0.35, 0.05);
-    [-0.14, 0.14].forEach((dx) => { add(new THREE.CapsuleGeometry(0.115, 0.62, 4, 10), dark, dx, 0.46, 0); add(new THREE.BoxGeometry(0.2, 0.1, 0.34), M(0x15191d), dx, 0.05, -0.05); });
+    [-0.14, 0.14].forEach((dx) => { add(new THREE.CapsuleGeometry(0.115, 0.62, 4, 10), dark, dx, 0.46, 0); const boot = add(new THREE.CapsuleGeometry(0.095, 0.2, 4, 10), M(0x2b2420, 0.55), dx, 0.07, -0.07); boot.rotation.x = Math.PI / 2; boot.scale.set(1.15, 1, 1.15); add(new THREE.CylinderGeometry(0.125, 0.125, 0.22, 12), M(0x2b2420, 0.55), dx, 0.2, 0); });
+    add(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 18), M(0x15191d, 0.5), 0, 0.82, 0).scale.set(1, 1, 0.7); add(new THREE.BoxGeometry(0.14, 0.16, 0.08), M(0x4a3a2a, 0.7), 0.22, 0.78, 0.12);
     add(new THREE.CapsuleGeometry(0.27, 0.34, 4, 12), shirt, 0, 1.18, 0).scale.set(1, 1, 0.68);
     add(new THREE.CapsuleGeometry(0.295, 0.26, 4, 12), vest, 0, 1.15, 0).scale.set(1, 1, 0.76);
     const stripe = add(new THREE.TorusGeometry(0.29, 0.03, 6, 20), M(0xeaf3ff, 0.3, 0.2), 0, 1.0, 0); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 0.76, 1);
     const refl = M(0xeaf3ff, 0.3, 0.2); [-0.12, 0.12].forEach((dx) => add(new THREE.BoxGeometry(0.06, 0.5, 0.02), refl, dx, 1.18, 0.205)); add(new THREE.BoxGeometry(0.5, 0.06, 0.02), refl, 0, 1.02, 0.215); add(new THREE.BoxGeometry(0.42, 0.05, 0.02), refl, 0, 1.3, 0.205); add(new THREE.BoxGeometry(0.2, 0.2, 0.03), M(0x232b33), 0, 1.5, 0.19);
     add(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 10), skinM, 0, 1.55, 0);
-    add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0);
+    add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0); [-1, 1].forEach((sd) => add(new THREE.SphereGeometry(0.04, 8, 6), skinM, sd * 0.17, 1.69, 0)); add(new THREE.SphereGeometry(0.19, 14, 8, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.4), M(0x3a2c22, 0.9), 0, 1.7, -0.03);
     const dome = add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, 1.73, 0); add(new THREE.CylinderGeometry(0.235, 0.235, 0.025, 20), hat, 0, 1.735, -0.02); add(new THREE.BoxGeometry(0.34, 0.05, 0.16), hat, 0, 1.745, -0.2); add(new THREE.BoxGeometry(0.26, 0.06, 0.04), M(0x232b33), 0, 1.7, 0.19); add(new THREE.BoxGeometry(0.1, 0.16, 0.03), M(0x232b33), 0, 1.66, 0.18); void dome;
     add(new THREE.BoxGeometry(0.3, 0.07, 0.04), M(0x9fd8ee, 0.1, 0.1), 0, 1.7, -0.165);
-    const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.08, 10, 8), M(0x2f6f9f), 0, -0.34, 0, fo); return { sh, fo }; });
+    const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.095, 12, 10), M(0x1f2a33, 0.6), 0, -0.34, 0, fo); return { sh, fo }; });
     g.userData.arms = arms; return g;
   }
   const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 0.2, 0, 0.9); g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
