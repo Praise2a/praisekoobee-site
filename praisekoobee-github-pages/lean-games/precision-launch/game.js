@@ -1,5 +1,5 @@
 import {sample,fit,center,levels,factors,codes,plan,tol,target,optimize,loss} from './model.js'
-import {range} from './range.js'
+import {range} from './range.js?v=pl07'
 const $=id=>document.getElementById(id),draw=range($('field')),names=['Distance','Lateral offset'],fmt=(v,k=3)=>Number.isFinite(v)?v.toFixed(k):'—'
 const table=(headers,rows)=>'<div class="scroll"><table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 let settings=[...center],data=[],history=[],page='range',mode=2,spent=0,busy=false,side=false,status='',best=null
