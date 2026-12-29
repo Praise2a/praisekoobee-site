@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poka-Yoke: Try to Make the Mistake | Lean Games | Praise Koobee</title>
-<meta name="description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
+<title>Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee</title>
+<meta name="description" content="A short 3D Lean game on error-proofing. Install a keyed fixture, a fastener counter and sequence verification in a five-station plant, compare a warning with a control, then spend a budget on a line with three errors and see the before and after.">
 <meta name="author" content="Praise Koobee">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/poka-yoke/">
@@ -15,13 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Praise Koobee: operational excellence and strategy execution">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Poka-Yoke: Try to Make the Mistake">
-<meta property="og:description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
+<meta property="og:title" content="Poka-Yoke: Prevent the Mistake">
+<meta property="og:description" content="A short 3D Lean game on error-proofing. Install a keyed fixture, a fastener counter and sequence verification in a five-station plant, compare a warning with a control, then spend a budget on a line with three errors and see the before and after.">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://praisekoobee.com/img/og-share.png">
-<meta name="twitter:title" content="Poka-Yoke: Try to Make the Mistake">
-<meta name="twitter:description" content="A short 3D Lean game on error-proofing. Make the mistake on purpose on a door line, then see how a keyed fixture, counted tray, sequence sensors, warning or stop gate deals with it.">
+<meta name="twitter:title" content="Poka-Yoke: Prevent the Mistake">
+<meta name="twitter:description" content="A short 3D Lean game on error-proofing. Install a keyed fixture, a fastener counter and sequence verification in a five-station plant, compare a warning with a control, then spend a budget on a line with three errors and see the before and after.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,8 +74,8 @@ img{max-width:100%}
 .ac-bars em{font-style:normal;position:absolute;left:-3px;right:-3px;border-top:1px dashed var(--ink)}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Poka-Yoke: Try to Make the Mistake."}]}</script>
-<link rel="stylesheet" href="../lean-games.css?v=leanqa2"><link rel="stylesheet" href="hands/ph.css?v=ph2"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"Poka-Yoke: Prevent the Mistake."}]}</script>
+<link rel="stylesheet" href="../lean-games.css?v=leanqa2"><link rel="stylesheet" href="pcx/pcx.css?v=1"><script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><!-- pk-lab-theme --><link rel="stylesheet" href="/labtheme.css?v=0c578380"><script>document.documentElement.setAttribute("data-theme","light")</script><link rel="stylesheet" href="/lean-games/game-guide-links.css?v=guide1"></head>
 <body data-route="lg-1">
 <style>
@@ -662,32 +662,33 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-<div class="ph-page">
- <div class="ph-top"><h1>Poka-Yoke: Try to Make the Mistake</h1><p>Six short rounds on a door line. You make the mistake on purpose, then see what stops it.</p></div>
- <div class="ph-grid">
-  <div class="ph-left">
-   <div class="ph-stage" id="ph-stage"><canvas id="ph-canvas" aria-label="3D door assembly bench with a conveyor to the customer"></canvas><div class="ph-labels" id="ph-labels"></div><div class="ph-nogl" id="ph-nogl" hidden>This game needs WebGL. Try another browser, or the full game below.</div></div>
-   <section class="ph-board" aria-label="Plant board">
-    <div><p class="ph-bt">Plant board</p><div class="ph-nums"><div class="g"><b id="ph-n-good">0</b><span>Good doors</span></div><div class="g"><b id="ph-n-stop">0</b><span>Stopped by a device</span></div><div class="a"><b id="ph-n-warn">0</b><span>Warned, shipped</span></div><div class="r"><b id="ph-n-def">0</b><span>Defects to customer</span></div></div></div>
-    <div class="ph-chart" id="ph-chart"></div>
+<div class="pcx-page">
+ <div class="pcx-top"><h1>Poka-Yoke: Prevent the Mistake</h1>
+  <ol class="pcx-dots" aria-label="Progress"><li><button type="button" data-st="intro" aria-label="Introduction">Learn</button></li><li><button type="button" data-st="c1">1 Contact</button></li><li><button type="button" data-st="c2">2 Fixed-value</button></li><li><button type="button" data-st="c3">3 Motion-step</button></li><li><button type="button" data-st="c4">4 Warning/control</button></li><li><button type="button" data-st="final">5 Final</button></li><li><button type="button" data-st="done">Result</button></li></ol>
+  <div class="pcx-sc"><span>Score</span><b id="pcx-score">0</b><span>/ 100</span><button class="pcx-b" id="pcx-help" type="button">Concepts</button></div></div>
+ <div class="pcx-grid">
+  <div class="pcx-left">
+   <div class="pcx-stage" id="pcx-stage"><canvas id="pcx-canvas" aria-label="3D manufacturing plant with five workstations. Use the station buttons if you prefer not to drag."></canvas><div class="pcx-labels" id="pcx-labels"></div>
+    <div class="pcx-tb" role="group" aria-label="Camera and stations"><button type="button" id="pcx-reset">Whole plant</button><button type="button" data-st="1" aria-pressed="false">1 Assembly</button><button type="button" data-st="2" aria-pressed="false">2 Fasteners</button><button type="button" data-st="3" aria-pressed="false">3 Machining</button><button type="button" data-st="4" aria-pressed="false">4 Inspection</button><button type="button" data-st="5" aria-pressed="false">5 Packaging</button></div>
+    <button type="button" class="pcx-skip" id="pcx-skip" hidden>Skip to result</button><div class="pcx-nogl" id="pcx-nogl" hidden>This game needs WebGL. Try another browser, or the full game below.</div></div>
+   <section class="pcx-board" aria-label="Plant board">
+    <div><p class="pcx-bt">Plant board</p><div class="pcx-nums"><div><b id="pcx-n-gen">0</b><span>Errors generated</span></div><div class="g"><b id="pcx-n-prev">0</b><span>Prevented</span></div><div class="a"><b id="pcx-n-det">0</b><span>Detected</span></div><div><b id="pcx-n-def">0</b><span>Defective products</span></div><div class="r"><b id="pcx-n-esc">0</b><span>Defects escaped</span></div><div><b id="pcx-n-cost">$0</b><span>Quality cost</span></div></div></div>
+    <div class="pcx-chart" id="pcx-chart"></div>
    </section>
   </div>
-  <aside class="ph-side" id="ph-play" aria-label="Round">
-   <div class="ph-dots" id="ph-dots" role="group" aria-label="Rounds"></div>
-   <h2 id="ph-title"></h2>
-   <p class="ph-task" id="ph-task"></p>
-   <div class="ph-modes" id="ph-modes" role="group" aria-label="Device"></div>
-   <div class="ph-acts" id="ph-acts"></div>
-   <p class="ph-out" id="ph-out" role="status" aria-live="polite"></p>
-   <p class="ph-small" id="ph-hint"></p>
-   <div class="ph-card" id="ph-card" hidden></div>
-   <div class="ph-foot"><span><button class="ph-b" id="ph-help" type="button">How it works</button> <button class="ph-b" id="ph-reset" type="button">Start over</button></span><button class="ph-b go" id="ph-next" type="button" disabled>Next round</button></div>
+  <aside class="pcx-side" id="pcx-panel" aria-label="Challenge">
+   <ol class="pcx-steps" id="pcx-steps"></ol>
+   <h2 id="pcx-title"></h2><p class="pcx-scn" id="pcx-scn"></p>
+   <div id="pcx-body"></div>
+   <div class="pcx-acts" id="pcx-acts"></div>
+   <p class="pcx-out" id="pcx-out" role="status" aria-live="polite" hidden></p>
+   <div class="pcx-card" id="pcx-card" hidden></div>
+   <div class="pcx-foot"><button class="pcx-b go" id="pcx-next" type="button" hidden>Next</button></div>
   </aside>
-  <aside class="ph-side" id="ph-final" hidden></aside>
  </div>
- <p class="ph-note">Counts and rates are illustrative training values, not plant data. Prefer the longer version? <a href="full/">Play the full 8-mission game</a>.</p>
+ <p class="pcx-fine">Rates, costs and unit counts are illustrative training assumptions (operator error rates of 15 to 20 percent, $40 per rework, $600 per escaped defect, $15 per held unit). Definitions follow the <a href="https://asq.org/quality-resources/mistake-proofing">ASQ mistake-proofing page</a>. <a href="full/">Play the full 8-mission game</a>.</p>
 </div>
-<dialog class="ph-dlg" id="ph-helpd"><div class="ph-dlgi"><h2>How it works</h2><p>Each round has one job on a door line and one poka-yoke idea. Do the job, make the mistake on purpose, then switch the device on and try again. The plant board counts what actually happened at the bench: defects that reached the customer, mistakes a device stopped, and warnings that were ignored.</p><p>The round numbers across the top let you jump to any round. Everything is a conceptual training simulation. <a href="full/" style="color:#e0c786">Play the full 8-mission game</a>.</p><p><button class="ph-b go" id="ph-helpx" type="button">Close</button></p></div></dialog>
+<dialog class="pcx-dlg" id="pcx-concepts"><div class="pcx-dlgi"><h2>Review concepts</h2><div id="pcx-concepts-body"></div><p><button class="pcx-b go" id="pcx-helpx" type="button">Close</button></p></div></dialog>
 </main>
 <!-- pk-footer:start -->
 <footer>
@@ -787,7 +788,8 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script type="module" src="hands/ph.js?v=ph2"></script>
+<script src="pcx/pcx-engine.js?v=1"></script>
+<script type="module" src="pcx/pcx-app.js?v=1"></script>
 <script src="/nav.js"></script>
 <!-- pk-theme-js-removed --><script src="/library-nav.js"></script></body>
 </html>
