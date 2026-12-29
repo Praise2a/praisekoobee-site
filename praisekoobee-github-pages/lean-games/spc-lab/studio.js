@@ -33,13 +33,14 @@ function numberIn(id,lo,hi,integer=false){
  return x
 }
 const familyKey=t=>t==='ZM'||t==='C'||family(t)===5?t:family(t)===2?(['P','LP','NP','PD'].includes(t)?'bin':'rate'):family(t)
-function populate(live){
+function populate(live,cap=false){
  const t=selected(),f=family(t)
  let a=[]
  if(live){
-  if(f===2)a=rows.map(r=>t==='C'?[r.fixed,200]:[familyKey(t)==='bin'?r.rejects:r.defects,r.size])
-  else if(f===1)a=rows.flatMap(r=>r.x.map(v=>[v]))
-  else a=rows.map(r=>r.x)
+  const snapshot=cap?rows.slice(reportStart()):rows
+  if(f===2)a=snapshot.map(r=>t==='C'?[r.fixed,200]:[familyKey(t)==='bin'?r.rejects:r.defects,r.size])
+  else if(f===1)a=snapshot.flatMap(r=>r.x.map(v=>[v]))
+  else a=snapshot.map(r=>r.x)
   source='mill'
  }else{
   source='example'
@@ -58,18 +59,18 @@ function populate(live){
    else a.push(Array.from({length:f===0?5:1},sample))
   }
  }
- ui('source').textContent=(live?'Mill snapshot':'Example')+' · '+a.length+' rows'
+ ui('source').textContent=(cap?'Capability selection':live?'Mill snapshot':'Example')+' · '+a.length+' rows'
  ui('data').value=a.map(r=>r.join(', ')).join('\n')
- const cut=live?(windowStart||base)*(f===1?n:1):25
+ const cut=live?base*(f===1?n:1):25
  ui('ends').value=cut
- ui('names').value='Before, After'
- ui('policy').value=a.length>=cut+2?(live?'freeze':'each'):'one'
+ ui('names').value=live?'Baseline, Production':'Before, After'
+ ui('policy').value=!cap&&a.length>=cut+(live&&!['PD','UD'].includes(t)?1:2)?(live?'freeze':'each'):'one'
  if(f===4)ui('p').value=2
  ui('lsl').value=live?L:''
  ui('usl').value=live?U:''
  analyze()
 }
-function setup(live=false){
+function setup(live=false,cap=false){
  const t=selected(),f=family(t)
  ui('help').textContent=(t==='ZM'?'Reading, product ID. Keep like products together.':f===0?'One subgroup per row. R needs 2–10 readings, S accepts up to 100.':f===1?'One measurement per row.':f===2?(t==='C'?'Defect count per equal inspection area. Optional second column for constant area.':familyKey(t)==='bin'?'Rejected units, inspected units per lot.':'Defects, positive exposure per lot.'):f===3?'One reading or equal-sized subgroup per row.':f===4?'Each row is a subgroup. For two variables enter x1, y1, x2, y2, … in that order.':'One '+(t==='T'?'nonnegative elapsed duration':'nonnegative count of opportunities between events')+' per row.')+' Use commas or tabs, without a header.'
  ui('live').disabled=f>=4||t==='ZM'||f===0&&n===1&&!['X','Zone'].includes(t)
@@ -89,7 +90,7 @@ function setup(live=false){
   source='user';ui('source').textContent='Your data'
   ;['data','ends','names','policy','lsl','usl'].forEach((id,i)=>ui(id).value=cache[i])
   analyze()
- }else populate((live||source==='mill')&&!ui('live').disabled)
+ }else populate((live||source==='mill')&&!ui('live').disabled,cap)
 }
 function tests(){
  return defaultsSPC.map((_,i)=>ui('on'+i).checked?numberIn('k'+i,[.1,2,2,3,1,1,2,2][i],i?100:6,i>0):0)
@@ -105,7 +106,7 @@ function read(){
   return r
  })
  const n=a[0].length
- if(a.length>2500||a.length*n>25000||!a.every(r=>r.length===n))problem('Use equal row widths, up to 2,500 rows and 25,000 entries.')
+ if(a.length>5000||a.length*n>25000||!a.every(r=>r.length===n))problem('Use equal row widths, up to 5,000 rows and 25,000 entries.')
  if((f===2||t==='ZM')&&n!==2||(f===1&&t!=='ZM'||f===5)&&n!==1)problem('Check the required column count above the data.')
  if(f===0&&n<2&&!['X','Zone'].includes(t)||[0,3].includes(f)&&n>100||n>10&&(['R','XR'].includes(t)||t==='BW'&&ui('within').selectedIndex===0))problem('Check subgroup size. Choose S for more than ten readings.')
  return a
@@ -126,6 +127,11 @@ function graphic(charts,names,count){
   if(j)s+='<path d="M'+left+' 6V265" stroke="#49647b" stroke-dasharray="4 4"/>'
   for(const [key,color] of [['l','#ba2424'],['u','#ba2424'],['c','#008472'],['v','#164d81']]){
    let path='',last
+   const previous=charts[j-1]?.points.at(-1)?.v
+   if(key==='v'&&ui('policy').value==='freeze'&&Number.isFinite(previous)&&chart.points[0].v!=null&&[0,1,2].includes(family(selected()))){
+    last=previous
+    path='M'+x(offset-1)+' '+y(previous)
+   }
    chart.points.forEach((r,i)=>{
     const v=r[key]
     if(v==null){last=null;return}
@@ -165,7 +171,7 @@ function report(){
  if(names.length!==ends.length+1||names.some(v=>!v)||new Set(names).size!==names.length||names.length>10)problem('Give each stage one distinct name, up to ten stages.')
  const cuts=[0,...ends,a.length]
  const parts=names.map((_,i)=>{
-  if(!Number.isInteger(cuts[i+1])||cuts[i+1]-cuts[i]<2)problem('Enter increasing stage ends with at least two rows per stage.')
+  if(!Number.isInteger(cuts[i+1])||cuts[i+1]-cuts[i]<(i&&policy==='freeze'&&[0,1,2,3].includes(family(t))&&!['PD','UD'].includes(t)?1:2))problem('Enter increasing stage ends with at least two rows per estimated stage.')
   return a.slice(cuts[i],cuts[i+1])
  })
  const o={tests:tests(),exponential:ui('dist')?.selectedIndex===1,useS:ui('within')?.selectedIndex===1}
@@ -294,7 +300,7 @@ ui('print').onclick=()=>window.print()
 window.openSPC=index=>{
  pause();render()
  d.showModal()
- if(index==='capability'){ui('chart').value=['XR','XS','IM'][plan];setup(true);ui('trans').open=true;return}
+ if(index==='capability'){ui('chart').value=['XR','XS','IM'][plan];setup(true,true);ui('trans').open=true;return}
  if(typeof index==='number'||!current||source==='mill'){
   if(typeof index==='number'||!current||source==='mill'&&family(selected())<=1)ui('chart').value=typeof index==='number'?['P','NP','C','U','LP','LU'][index]:['XR','XS','IM'][plan]
   setup(true)
