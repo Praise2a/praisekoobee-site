@@ -49,7 +49,7 @@ RFV.create = function (canvas, stage, labelRoot) {
   // Subtle expansion-joint grid and a marked perimeter walkway on the concrete apron.
   const grid = new THREE.GridHelper(100, 20, 0x414b55, 0x343d45); grid.position.y = 0.015; scene.add(grid);
   const apron = new THREE.Mesh(new THREE.PlaneGeometry(61, 1.5), mat(0x555147, .85)); apron.rotation.x = -Math.PI / 2; apron.position.set(0,.025,15.2); apron.receiveShadow = true; scene.add(apron);
-  const joint = new THREE.Mesh(new THREE.PlaneGeometry(61,.1), mat(0xb6f3ea,.75)); joint.rotation.x = -Math.PI / 2; joint.position.set(0,.035,14.48); scene.add(joint);
+  const joint = new THREE.Mesh(new THREE.PlaneGeometry(61,.1), mat(0xe0c786,.75)); joint.rotation.x = -Math.PI / 2; joint.position.set(0,.035,14.48); scene.add(joint);
   const stageEdges = [];
   for (let i = 0; i < 6; i++) {
     const x0 = XC[i] - HW, x1 = XC[i] + HW, d0 = depthAt(x0) / 2, d1 = depthAt(x1) / 2;
@@ -65,7 +65,7 @@ RFV.create = function (canvas, stage, labelRoot) {
     [-1, 1].forEach((sd) => {
       const dx = x1 - x0, dz = sd * (d1 - d0), L = Math.hypot(dx, dz), ang = -Math.atan2(dz, dx);
       const rail = new THREE.Mesh(new THREE.BoxGeometry(L, 0.9, 0.22), mat(0xcfd3d6, 0.5, 0.2)); rail.position.set((x0 + x1) / 2, 0.7, sd * (d0 + d1) / 2); rail.rotation.y = ang; rail.castShadow = true; rail.receiveShadow = true; scene.add(rail);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(L, 0.08, 0.3), mat(0x89ede0, 0.4, 0.5)); cap.position.copy(rail.position); cap.position.y = 1.18; cap.rotation.y = ang; scene.add(cap);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(L, 0.08, 0.3), mat(0xc9a961, 0.4, 0.5)); cap.position.copy(rail.position); cap.position.y = 1.18; cap.rotation.y = ang; scene.add(cap);
     });
   }
   // end walls of intake and deployment
@@ -90,7 +90,7 @@ RFV.create = function (canvas, stage, labelRoot) {
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
     const g = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.12, 2.7), mat(0x2d5a8a, 0.5, 0.3, 0x14385c, 0.5)); base.receiveShadow = true; g.add(base);
     const lock = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.16, 2.7), new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.6 })); g.add(lock);
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.7, 0.14, 2.7)), new THREE.LineBasicMaterial({ color: 0xb6f3ea })); g.add(edge);
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.7, 0.14, 2.7)), new THREE.LineBasicMaterial({ color: 0xe0c786 })); g.add(edge);
     g.position.set(XC[3] + PADX[c], 0.32, PADZ[r]); scene.add(g); pads.push({ base, lock, g }); padPos.push([XC[3] + PADX[c], PADZ[r]]);
   }
 

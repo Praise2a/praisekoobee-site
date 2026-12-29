@@ -78,11 +78,11 @@
   }
   function drawChart(t) {
     var cv = refs.cv, g = cv.getContext("2d"), W = cv.width, H = cv.height, pad = 70, mx = 1; series.forEach(function (s) { mx = Math.max(mx, s[1], s[2]); }); mx = Math.ceil(mx / 100) * 100 || 100;
-    g.fillStyle = "#0f2536"; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(255,255,255,.12)"; g.fillStyle = "#a8bccb"; g.font = "22px IBM Plex Sans, Arial, sans-serif"; g.lineWidth = 1;
+    g.fillStyle = "#14181c"; g.fillRect(0, 0, W, H); g.strokeStyle = "rgba(255,255,255,.12)"; g.fillStyle = "#a9a298"; g.font = "22px IBM Plex Sans, Arial, sans-serif"; g.lineWidth = 1;
     for (var k = 0; k <= 4; k++) { var y = H - pad - (H - pad - 12) * k / 4; g.beginPath(); g.moveTo(pad + 4, y); g.lineTo(W - 8, y); g.stroke(); g.textAlign = "right"; g.fillText(n0(mx * k / 4), pad - 2, y + 7); }
     g.textAlign = "center"; [0, 120, 240, 360, 480].forEach(function (m) { var x = pad + 4 + (W - pad - 12) * m / 480; g.fillText(clk(m), x, H - 14); });
     [[1, "#e0705a"], [2, "#7fd09c"]].forEach(function (L) { g.strokeStyle = L[1]; g.lineWidth = 2.5; g.beginPath(); var started = false; series.forEach(function (s) { if (s[0] > t) return; var x = pad + 4 + (W - pad - 12) * s[0] / 480, y = H - pad - (H - pad - 12) * s[L[0]] / mx; if (!started) { g.moveTo(x, y); started = true; } else g.lineTo(x, y); }); var M = JG.at(L[0] === 1 ? tlOff : tlOn, t); g.lineTo(pad + 4 + (W - pad - 12) * t / 480, H - pad - (H - pad - 12) * M.bad / mx); g.stroke(); });
-    var cx = pad + 4 + (W - pad - 12) * t / 480; g.strokeStyle = "#89ede0"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, 10); g.lineTo(cx, H - pad); g.stroke();
+    var cx = pad + 4 + (W - pad - 12) * t / 480; g.strokeStyle = "#c9a961"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, 10); g.lineTo(cx, H - pad); g.stroke();
   }
   function drawNow(force) {
     if (!active) return;

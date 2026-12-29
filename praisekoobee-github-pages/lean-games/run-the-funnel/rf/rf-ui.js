@@ -15,7 +15,7 @@
   function pct(x) { return Math.round(x * 100) + "%"; }
   function pay(m) { return m === Infinity ? "never" : (m < 10 ? (Math.round(m * 10) / 10) : Math.round(m)) + " months"; }
   function finLine(f, lead) { return "<b>" + lead + "</b> cost " + k$(f.cost) + " \u00b7 benefit " + k$(f.benefit) + " a year \u00b7 ROI " + pct(f.roi) + " \u00b7 payback " + pay(f.pay); }
-  function chip(drv) { var c = el("span", "rf-chip", drv ? RF.DRIVERS[drv] : "No case"); c.style.borderColor = drv ? DRV[drv] : "#8d949b"; c.style.color = drv ? DRV[drv] : "#a8bccb"; return c; }
+  function chip(drv) { var c = el("span", "rf-chip", drv ? RF.DRIVERS[drv] : "No case"); c.style.borderColor = drv ? DRV[drv] : "#8d949b"; c.style.color = drv ? DRV[drv] : "#a9a298"; return c; }
   function btn(txt, cls, fn) { var b = el("button", "lf-btn " + (cls || ""), txt); b.type = "button"; b.addEventListener("click", fn); return b; }
   function push() { var g = S.g; V.set(RF.snapshot(g)); V.setZones(RF.zoneText(g)); }
   function focusCard() { var h = $("rf-card").querySelector("h2"); if (h) { h.tabIndex = -1; h.focus(); } }
@@ -28,9 +28,9 @@
     function X(i) { return L + (w - L - R) * (i / (n - 1)); }
     function Y(v) { return T + (h - T - B) * (1 - v / max); }
     var o = '<svg class="rf-chart" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + opt.label + '">';
-    for (var t = 0; t <= 4; t++) { var v = max * t / 4; o += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.14)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="#cfdde7">' + Math.round(v) + "</text>"; }
-    for (var i = 0; i < n; i += 1) if (i === 0 || i === 5 || i === 11 || i === 2 || i === 8) o += '<text x="' + X(i) + '" y="' + (h - 17) + '" text-anchor="middle" font-size="12" fill="#cfdde7">' + (i + 1) + "</text>";
-    o += '<text x="' + ((L + w - R) / 2) + '" y="' + (h - 3) + '" text-anchor="middle" font-size="12" fill="#a8bccb">Month</text>';
+    for (var t = 0; t <= 4; t++) { var v = max * t / 4; o += '<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="rgba(255,255,255,.14)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="#d6cfc3">' + Math.round(v) + "</text>"; }
+    for (var i = 0; i < n; i += 1) if (i === 0 || i === 5 || i === 11 || i === 2 || i === 8) o += '<text x="' + X(i) + '" y="' + (h - 17) + '" text-anchor="middle" font-size="12" fill="#d6cfc3">' + (i + 1) + "</text>";
+    o += '<text x="' + ((L + w - R) / 2) + '" y="' + (h - 3) + '" text-anchor="middle" font-size="12" fill="#a9a298">Month</text>';
     series.forEach(function (s) { if (!s.v.length) return; var d = s.v.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" "); o += '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="' + (s.w || 2.5) + '"' + (s.dash ? ' stroke-dasharray="5 4"' : "") + "/>"; var li = s.v.length - 1; o += '<circle cx="' + X(li) + '" cy="' + Y(s.v[li]) + '" r="3.5" fill="' + s.c + '"/>'; });
     return o + "</svg>";
   }
@@ -192,7 +192,7 @@
     rows.forEach(function (r) { var d = el("div", "lf-tile"); d.appendChild(el("span", "lf-tl", r[0])); d.appendChild(el("span", "lf-tv", r[1])); d.appendChild(el("span", "lf-ts", r[2])); host.appendChild(d); });
     var ch = $("rf-chartbox"); ch.innerHTML = "";
     if (g.hist.length) {
-      var ser = [{ n: "Gain running, $k a year", c: "#b6f3ea", v: sm.rateByMonth }]; ch.appendChild(html("h3", "rf-ph2", "Gain running, by month")); ch.appendChild(html("div", "", chart(ser, { label: "Gain running by month, in thousands of dollars a year", max: 400, step: 200 }))); ch.appendChild(legend(ser));
+      var ser = [{ n: "Gain running, $k a year", c: "#e0c786", v: sm.rateByMonth }]; ch.appendChild(html("h3", "rf-ph2", "Gain running, by month")); ch.appendChild(html("div", "", chart(ser, { label: "Gain running by month, in thousands of dollars a year", max: 400, step: 200 }))); ch.appendChild(legend(ser));
       var wser = [{ n: "Projects running in G3", c: "#6fb3ff", v: sm.wipByMonth }]; ch.appendChild(html("h3", "rf-ph2", "Projects running in G3, by month")); ch.appendChild(html("div", "", chart(wser, { label: "Projects running in G3 by month", max: 4, step: 4 }))); ch.appendChild(legend(wser));
     }
   }
@@ -256,7 +256,7 @@
     host.appendChild(html("p", "rf-fine2", "Illustrative model. Capacity, effort, benefit and slip-back figures are assumptions chosen to show the mechanisms, not data from any site."));
     // right panel chart
     var ch = $("rf-chartbox"); ch.innerHTML = ""; $("rf-tiles").innerHTML = "";
-    var ser = [{ n: "Your year", c: "#b6f3ea", v: a.rateByMonth, w: 3 }, { n: "No G3 limit", c: "#e5533d", v: b.rateByMonth, dash: true }, { n: "Limit of 3", c: "#6fd29c", v: c3.rateByMonth, dash: true }];
+    var ser = [{ n: "Your year", c: "#e0c786", v: a.rateByMonth, w: 3 }, { n: "No G3 limit", c: "#e5533d", v: b.rateByMonth, dash: true }, { n: "Limit of 3", c: "#6fd29c", v: c3.rateByMonth, dash: true }];
     ch.appendChild(html("h3", "rf-ph2", "Gain running, by month")); ch.appendChild(html("div", "", chart(ser, { label: "Gain running by month in thousands of dollars a year, your year against no limit and a limit of 3", max: 400, step: 200 }))); ch.appendChild(legend(ser));
     ch.appendChild(html("p", "rf-read", "Read it as: the line shows the yearly benefit of projects that have finished and stuck. Where it stays flat at zero, nothing finished."));
     renderInspector(); focusCard(); sr("Year finished. Gain running " + k$(a.rate) + " a year, against " + k$(b.rate) + " with no G3 limit and " + k$(c3.rate) + " with a limit of 3.");
