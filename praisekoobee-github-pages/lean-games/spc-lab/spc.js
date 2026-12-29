@@ -33,18 +33,19 @@ function calibrate(a){
 let lessonStep=0,checked=false,minutes=0,repairs=0,holds=0,tweaks=0,scan=0,crossing=null
 const causeIndex=()=>active()?(scenario>=4?scenario+1:scenario):offset?4:3
 const fixes=['Replace insert','Restore setup stop','Reset roll clearance','Resume unchanged','Restore original setting',
- 'Replace damaged bearing','Balance drive coupling','Isolate coil and change stock','Service pressure regulator','Restore roll preload']
+ 'Replace damaged bearing','Balance drive coupling','Isolate coil and change stock','Service pressure regulator','Restore roll preload','Replace damaged drive shaft']
 const clues=['The wear land is 0.46 mm. The replacement threshold is 0.30 mm. The setup stop and roll gap are correct.','The setup witness marks differ by 0.12 mm. Tool wear and roll clearance are in range.','Clearance changes by 0.18 mm under load. The maximum allowed change is 0.05 mm.','Gauge check, setup marks, tooling and clearance pass. No assignable cause found.','The operator log shows a manual offset. Tooling and setup checks pass.']
 clues.push(
  'The bearing housing is heating up. Vibration at the outer race frequency has grown steadily. The roll gap remains within tolerance.',
  'Short vibration bursts coincide with drive speed changes. The coupling has lost a balance weight. Bearing temperature is normal.',
  'The incoming strip gauge shows thickness steps at coil transitions. Stand settings and hydraulic pressure are steady.',
  'Cylinder pressure cycles above and below the setpoint in time with the thickness changes. Incoming strip gauge is steady.',
- 'Clearance under load has grown over several checks. The locknut witness mark has moved. Bearing temperatures are normal.'
+ 'Clearance under load has grown over several checks. The locknut witness mark has moved. Bearing temperatures are normal.',
+ 'The drive shaft runout exceeds the service limit. The motor current and wall spread rose abruptly together.'
 )
 // Training assumptions in mm. Each profile sets the location shift, within-subgroup
 // standard deviation and severity for the independent surface inspection lot.
-const onset=()=>[7,7,7,Infinity,9,6,8,5,11][scenario]
+const onset=()=>[7,7,7,Infinity,9,6,8,5,11,8][scenario]
 function profile(i){
  const t=i-onset()
  if(t<0||repaired)return [0,.035,0]
@@ -52,7 +53,7 @@ function profile(i){
  switch(scenario){
   case 0:return [Math.min(.19,(t+1)*.012),.035,Math.min(1,(t+1)/10)]
   case 1:return [.125,.035,1]
-  case 2:return [0,.122,1]
+  case 2:return [.035*Math.sin(t),.122,1]
   case 4:return [0,.035+.085*ramp,.8*ramp]
   case 5:return [0,1,5].includes(t%11)?[0,.145,.9]:[0,.035,0]
   case 6:return [[.095,-.075,.055,-.105][Math.floor(t/6)%4],.035,.35]
@@ -60,6 +61,7 @@ function profile(i){
    const cycle=Math.sin((t+1)*Math.PI/5)
    return [.105*cycle,.045+.043*Math.abs(cycle),.75*Math.abs(cycle)]
   }
+  case 9:return [.17,.14,1]
   case 8:return [-.115*ramp,.035+.075*ramp,ramp]
   default:return [0,.035,0]
  }
@@ -85,7 +87,7 @@ function signal(i){
 function ledger(){
  const parts=rows.slice(base).flatMap(r=>r.x)
  const failures=parts.filter(bad),scrap=failures.filter(x=>x<L-.035||x>U+.035).length
- return [['Scrap',scrap,120],['Rework',failures.length-scrap,45],['Investigation',holds,80],['Repairs',repairs,250],['Adjustments',tweaks,40],['Downtime · min',minutes,15]]
+ return [['Scrap',scrap,120],['Rework',failures.length-scrap,45],['Investigation',holds,80],['Repairs',repairs,250],['Adjustments',tweaks,40],['Incorrect diagnosis',errorsMade,50],['Downtime · min',minutes,15]]
 }
 function financial(){
  return '<h2>Cost of poor quality</h2><p>Shift to date · '+shift()+' samples · '+minutes+' minutes lost. Estimates cover sampled tubes and interventions only.</p><table><tr><th>Loss</th><th>Qty</th><th>Rate</th><th>Total</th></tr>'+ledger().map(([key,q,p])=>'<tr><td>'+key+'</td><td>'+q+'</td><td>$'+p+'</td><td>$'+q*p+'</td></tr>').join('')+'</table><h3>Total · $'+money()+'</h3><p>Tubes more than 0.035 mm outside tolerance are scrapped. Other misses are reworked. Changing specifications reclassifies all shift samples. An inspection takes 4 minutes, a repair 12 and a manual adjustment 2. These are training assumptions.</p><h3>Shift history</h3>'+events.map(v=>'<p>'+v+'</p>').join('')
@@ -116,7 +118,7 @@ const bad=v=>v<L||v>U
 const shift=()=>rows.length-base
 function pause(){clearInterval(timer);timer=null}
 function reset(){
- pause();reportScope='shift';checked=false;minutes=holds=repairs=tweaks=scan=0;crossing=null;plan=$('plan').selectedIndex;scenario=$('scenario').selectedIndex
+ pause();reportScope='shift';checked=false;minutes=holds=repairs=tweaks=scan=0;crossing=null;plan=$('plan').selectedIndex;scenario=$('scenario').selectedIndex;beginTraining()
  const size=$('subgroup')
  if(size.dataset.chart!==String(plan)){
   const [min,max,initial]=[[2,9,5],[9,25,10],[1,1,1]][plan]
@@ -137,7 +139,7 @@ function log(message){events.unshift('Sample '+shift()+' · '+message);notice=me
 function active(){return shift()>=onset()&&!repaired}
 function step(){
  if(held||shift()>=shiftLength())return
- const i=shift()+1,[bias,spread,severity]=profile(i)
+ const i=shift()+1,[bias,spread,severity]=faultResponse(i)
  const r=group(mid+bias+offset,spread)
  Object.assign(r,lot(rows.length,severity));scan=performance.now()
  rows.push(r);r.reason=signal(rows.length-1)
@@ -171,11 +173,11 @@ function wallStages(){
  return stages
 }
 function wallControls(stages){
- const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use the baseline.':'All stages use B1–B25 limits. Lines connect across stage dividers. Tests restart at shift start and after each intervention.'
+ const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use '+refName()+'.':refName()+' · Lines connect across stage dividers. Tests restart at shift start and after each intervention.'
  const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
- return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits"><option>Fixed baseline</option><option '+(byStage?'selected':'')+'>Estimate by stage</option></select></label></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
+ return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits">'+referenceControls()+'</select></label></div><div id="refEditor"></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
 }
-function chart(key,j,title,stages){
+function chart(key,j,title,stages,series){
  const points=stages.flatMap(({start,samples,bounds,pending})=>{
   const [l,c,u]=bounds[j],z=[],sigma=(u-c)/(shiftTests[0]||3)
   return samples.map((r,k)=>{
@@ -191,7 +193,8 @@ function chart(key,j,title,stages){
    return {id:code(i),v,l:pending?null:l,c:pending?null:c,u:pending?null:u,tests,restart:i>0&&!k}
   })
  })
- return controlOutput(['X̄','X̄','I','R','S','MR'][plan+j*3]+' Chart of Wall Thickness',title+' (mm)',points,'variable')
+ series.push(points)
+ return controlOutput(['X̄','X̄','I','R','S','MR'][plan+j*3]+' Chart of Wall Thickness',title+' (mm)',points,'variable')+wallMath(points,j)
 }
 const code=i=>i<base?'B'+(i+1):'S'+(i-base+1)
 function indices(rr){
@@ -251,7 +254,7 @@ function reportSummary(){
  [['shift','Full production shift'],['after','Since last intervention'],['all','Baseline and shift']].map(([key,label])=>'<option value="'+key+'" '+(key===reportScope?'selected':'')+'>'+label+'</option>').join('')+
  '</select></label><p><b>'+(shift()?span:'Baseline preview · B1–B25')+'</b> · '+a.length+' samples · '+a.length*n+' tubes · '+counts(a)+'</p>'+
  (start!==base?'<p>Full production shift · '+counts(rows.slice(base))+'</p>':'')+
- '<p>Fixed baseline alarms · Location '+a.filter(r=>r.rules.length).length+' · Spread '+a.filter(r=>r.spreadRules.length).length+' · CUSUM '+a.filter(r=>r.reason.includes('CUSUM')).length+' · EWMA '+a.filter(r=>r.reason.includes('EWMA')).length+'. A sample can trigger multiple tests and counts once. Surface inspection is separate.</p></section>'
+ '<p>'+refName()+' alarms · Location '+a.filter(r=>r.rules.length).length+' · Spread '+a.filter(r=>r.spreadRules.length).length+' · CUSUM '+a.filter(r=>r.reason.includes('CUSUM')).length+' · EWMA '+a.filter(r=>r.reason.includes('EWMA')).length+'. A sample can trigger multiple tests and counts once. Surface inspection is separate.</p></section>'
 }
 function capability(){
  const rr=rows.slice(reportStart()),flag=rr.some(r=>r.reason)
@@ -259,7 +262,7 @@ function capability(){
  if(rr.length<2)return body+'Collect at least two fresh samples in this selection.'
  const fit=indices(rr)
  body+='<p class="'+(flag?'signal':'')+'">'+(flag?'Control signals detected. These figures describe the sample only. Investigate instability before making a capability claim.':rr.length<25?'Preliminary estimates. Collect at least 25 subgroups and review stability.':'No control signals in the selected samples. Check independence and distribution shape before relying on the indices.')+'</p>'
- return body+capabilityReport(fit)
+ return body+capabilityReport(fit)+capMath(fit)
 }
 function records(){
  return [['Sample',...Array.from({length:n},(_,i)=>'Tube '+(i+1)),n===1?'I':'Mean',['R','S','MR'][plan],'Outside','Signal'],...rows.map((r,i)=>[code(i),...r.x,fmt(r.m,5),r.v==null?'':fmt(r.v,5),r.x.filter(bad).length,r.reason])]
@@ -267,19 +270,21 @@ function records(){
 function view(){
  const headings=[['Subgroup mean','Range'],['Subgroup mean','Sample standard deviation'],['Individual thickness','Moving range']][plan]
  const root=$('view')
+ const expanded=[...root.querySelectorAll('details[open][data-math]')].map(el=>el.dataset.math)
  if(tab===3){root.innerHTML=attributes();$('kind').onchange=()=>{kind=$('kind').selectedIndex;view()}}
  if(tab===4)root.innerHTML=advancedView()
  if(tab===5)root.innerHTML=sixpack()
  if(tab===6)root.innerHTML=financial()
  if(tab===0){
- const stages=wallStages()
- root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p>'+wallControls(stages)+'<p>Red squares indicate failed tests. Shift totals count samples flagged by location, spread, CUSUM or EWMA against the fixed baseline. Each sample counts once.</p>'+chart('m',0,headings[0],stages)+chart('v',1,headings[1],stages)+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Fixed limits use 25 baseline samples. Stage estimates use only samples in that stage. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
+ const stages=wallStages(),series=[]
+ root.innerHTML='<h2>Wall thickness</h2><p>'+ (n===1?'One tube per sample. Moving range is the absolute difference between consecutive readings.':n+' tubes per subgroup. Each point shows the subgroup mean or '+(plan===1?'sample standard deviation.':'range.')) +'</p>'+wallControls(stages)+'<p>Red squares indicate failed tests. Shift totals count samples flagged by location, spread, CUSUM or EWMA against '+refName()+'. Each sample counts once.</p>'+chart('m',0,headings[0],stages,series)+chart('v',1,headings[1],stages,series)+chartPair(series)+'<details><summary>How to read the charts</summary><p>Check spread first. The location chart uses the enabled Nelson tests. The spread chart uses enabled tests 1–4. Using multiple tests increases false alarms. Location patterns restart at shift start and after intervention.<ol>'+descriptions.map((d,i)=>shiftTests[i]?'<li>'+d+'</li>':'<li>Off</li>').join('')+'</ol> Fixed limits use 25 baseline samples. Stage estimates use only samples in that stage. Within σ uses '+['average range','average sample SD','average moving range'][plan]+' / '+fmt(spreadFactors()[0])+'. Specifications apply to individual tubes.</p></details>'
  $('showGates').onchange=e=>{showGates=e.target.checked;view();$('showGates').focus({preventScroll:true})}
- $('wallLimits').onchange=e=>{byStage=!!e.target.selectedIndex;view();$('wallLimits').focus({preventScroll:true})}
+ bindReference()
  }
  if(tab===1){
  root.innerHTML=capability()
  const spec=$('spec')
+ if(blind)spec.querySelectorAll('input,button').forEach(el=>el.disabled=true)
  spec.oninput=()=>{
   const output=root.querySelector('.capReport')
   if(output)output.hidden=true
@@ -288,6 +293,7 @@ function view(){
  spec.onsubmit=e=>{
  e.preventDefault()
  const values=[...e.target.querySelectorAll('input')].map(el=>el.valueAsNumber)
+ if(blind){$('error').textContent='Specifications stay fixed during a blind challenge.';return}
  if(!(values[0]<values[1]&&values[1]<values[2])){$('error').textContent='Target must lie between the specification limits.';return}
  ;[L,target,U]=values;render()
  }
@@ -300,6 +306,7 @@ function view(){
    if(detailScale)root.querySelectorAll('.statFrame').forEach(frame=>{frame.scrollLeft=frame.scrollWidth})
   }
  }
+ root.querySelectorAll('details[data-math]').forEach(el=>el.open=expanded.includes(el.dataset.math))
  if(tab===1||tab===5)$('scope').onchange=e=>{reportScope=e.target.value;view()}
  if(tab===2){
  const [head,...data]=records()
@@ -308,6 +315,7 @@ function view(){
 }
 function render(){
  const r=rows.at(-1),done=shift()===shiftLength()
+ challengePanel(done)
  if(done)window.dispatchEvent(new CustomEvent('mill-evidence',{detail:rows.slice(base).filter(q=>q.reason).length}))
  $('stats').innerHTML=[['Latest mean',fmt(r.m)+' mm'],['Shift samples flagged',rows.slice(base).filter(q=>q.reason).length],['Tubes outside spec',rows.slice(base).flatMap(q=>q.x).filter(bad).length],['Shift cost','$'+money()]].map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')
  $('machine').textContent=done?'Shift complete':held?'Line held':timer?'● Inspecting':r.reason?'Check line':'Ready'
@@ -337,14 +345,14 @@ $('hold').onclick=()=>{
  log('Line held for inspection. Review the evidence.')
  render()
 }
-$('fix').onclick=()=>{const causeIndexBefore=causeIndex();if(active())repaired=true;held=false;repairs++;minutes+=12;offset=0;windowStart=rows.length;log(fixes[causeIndexBefore]+'. Cause corrected. Collect fresh samples and verify recovery.');render()}
+$('fix').onclick=()=>{const causeIndexBefore=causeIndex();if(active()){repaired=true;repairAt=shift()}lastTune=-20;held=false;repairs++;minutes+=12;offset=0;windowStart=rows.length;log(fixes[causeIndexBefore]+'. Cause corrected. Collect fresh samples and verify recovery.');render()}
 $('release').onclick=()=>{held=false;log('Line released without changes. Continue sampling.');render()}
-$('adjust').onclick=()=>{offset+=target-rows.at(-1).m;tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
-$('duration').onchange=$('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
+$('adjust').onclick=()=>{lastTune=shift();offset+=(target-rows.at(-1).m)*(tweaks?1.2:1);offset=Math.max(-.35,Math.min(.35,offset));tweaks++;minutes+=2;windowStart=rows.length;log('Adjusted using one sample. Chasing random noise can increase variation.');render()}
+$('modeSelect').onchange=$('duration').onchange=$('reset').onclick=$('scenario').onchange=$('plan').onchange=$('subgroup').onchange=reset
 document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.onclick=()=>{pause();tab=i;if(shift()<shiftLength()&&!held)notice='Sampling paused. Select Run shift to continue.';render()})
 $('csv').onclick=()=>{
  const a=document.createElement('a')
- const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[$('scenario').selectedOptions[0].textContent,code(a.testStart),a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Scenario','Test sequence start','Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
+ const data=records().map((r,i)=>{const a=rows[i-1];return r.concat(i?[blind&&shift()<shiftLength()?'Blind challenge':$('scenario').options[scenario].textContent,refName(),code(a.testStart),a.size,a.rejects,a.defects,a.fixed,i>base?a.track.pos:'',i>base?a.track.neg:'',i>base?a.track.w:'',i>base?limits[0][1]+a.track.w*(limits[0][2]-limits[0][1])/(shiftTests[0]||3):'']:['Scenario','Reference','Test sequence start','Lot size','Rejected','Defects','C chart defects per 200','CUSUM+','CUSUM-','EWMA (SE)','EWMA (mm)']).concat(i?[L,target,U,...limits.flat()]:['LSL','Target','USL','Location LCL','Location CL','Location UCL','Spread LCL','Spread CL','Spread UCL'])})
  a.href=URL.createObjectURL(new Blob([data.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='Northline-SPC.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 $('level').onchange=()=>{lessonStep=0;guidance();$('lesson').open=true}
@@ -355,8 +363,12 @@ $('focusActions').onclick=()=>{
 }
 $('cause').onchange=()=>{checked=false;render()}
 $('diagnose').onclick=()=>{
+ if(!$('cause').selectedIndex||checked)return
+ attempts++
  checked=$('cause').selectedIndex===causeIndex()+1
- notice=checked?'Evidence supports your diagnosis. '+fixes[causeIndex()]+'.':'Check the evidence again. Compare measured values with their limits.'
+ if(!checked){errorsMade++;minutes+=2;log('Incorrect diagnosis. Two minutes lost and $50 investigation cost.')}
+ if(checked&&active()&&diagnosedAt===null)diagnosedAt=shift()
+ notice=checked?'Evidence supports your diagnosis. '+fixes[causeIndex()]+'.':'Incorrect diagnosis. Two minutes and $50 added. Compare the evidence with the limits.'
  render()
 }
 $('expand').onclick=()=>{

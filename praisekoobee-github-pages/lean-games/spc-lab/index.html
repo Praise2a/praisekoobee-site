@@ -11,7 +11,7 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 @media(max-width:840px){.layout{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr;padding:12px}dd{font-size:20px}.box{padding:12px}.photo{display:none}nav{gap:5px}button,select{padding:9px;font-size:13px}header>div{padding:14px 3%}#actions{grid-template-columns:1fr 1fr}#actions div{grid-column:1/-1}main{padding-top:12px}#controls{display:grid;grid-template-columns:1fr 1fr}#controls label:first-child{grid-column:1/-1}#controls button{align-self:end}}
 @media(prefers-reduced-motion:reduce){.photo.running:after{animation:none}}
 .layout>*{min-width:0}#view dl{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}@media(max-width:840px){.layout{grid-template-columns:minmax(0,1fr)}nav{justify-content:space-between}nav button{padding:9px 6px}}
-</style><link rel="stylesheet" href="phase.css?v=shell1">
+</style><link rel="stylesheet" href="phase.css?v=training65">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script><link rel="stylesheet" href="../statistical-output.css"><script type="application/ld+json" data-pk="seo">
 {
  "@context": "https://schema.org",
@@ -87,13 +87,13 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 <header><div><div><small><a href="/learning-hub/engineering-lab/">Praise Koobee &nbsp; / &nbsp; Engineering Lab</a></small><h1>SPC &amp; Process Capability Lab</h1></div><div><a href="help.html" class="help-link">Help Guide ↗</a><span>Northline Steel &amp; Tube &nbsp; / &nbsp; Line 10</span></div></div></header>
 <main id="main">
 <div class="row" id="controls">
-<label>Shift scenario<select id="scenario"><option>01 · Gradual tool wear</option><option>02 · Sudden setup shift</option><option>03 · Loose forming rolls</option><option>04 · Common variation only</option><option>05 · Bearing deterioration</option><option>06 · Intermittent vibration</option><option>07 · Inconsistent coil thickness</option><option>08 · Hydraulic pressure fluctuations</option><option>09 · Progressive roll looseness</option></select></label>
+<label>Exercise<select id="modeSelect"><option value="guided">Guided scenario</option><option value="blind">Blind challenge</option></select></label><label>Shift scenario<select id="scenario"><option>01 · Gradual tool wear</option><option>02 · Sudden setup shift</option><option>03 · Loose forming rolls</option><option>04 · Common variation only</option><option>05 · Bearing deterioration</option><option>06 · Intermittent vibration</option><option>07 · Inconsistent coil thickness</option><option>08 · Hydraulic pressure fluctuations</option><option>09 · Progressive roll looseness</option><option>10 · Severe drive failure</option></select></label>
 <label>Control chart<select id="plan"><option>X̄–R</option><option>X̄–S</option><option>I–MR</option></select></label>
 <label>Subgroup size (n)<select id="subgroup"></select></label>
 <button class="primary" id="studioLaunch">Chart studio · Tests &amp; stages</button><button id="reset">Restart shift</button><button id="csv">Export CSV ↓</button>
 </div>
 <section id="stage"><div class="row"><small id="mode">Inspection station</small><span id="machine"></span><button id="quick">▶ Run shift</button><button id="focusActions">Shift controls ↓</button><select id="camera" aria-label="Station camera"><option value="inspection">Inspection gauge</option><option value="forming">Forming rolls</option><option value="lathe">Tooling</option><option value="lab">Test lab</option><option value="plant">Full facility</option></select><button id="expand">Expand</button><button id="toggle">Hide floor</button></div><div id="floor"></div><div id="ticker" hidden></div></section>
-<dl id="stats"></dl>
+<dl id="stats"></dl><section class="labGuide" id="challenge" hidden></section>
 <div class="layout"><div>
 <nav><button>Control charts</button><button>Capability</button><button>Run sheet</button><button>Attributes</button><button>CUSUM &amp; EWMA</button><button>Sixpack</button><button>Costs</button></nav>
 <section class="stat-result box" id="view"></section>
@@ -105,7 +105,7 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 <label>Automatic pauses<select id="pauses"><option value="off">Continuous · log alerts only</option><option value="spec">First out-of-spec tube per incident</option><option value="all">Every signal or spec miss</option></select></label>
 <p>All alerts stay in the shift history under Costs. Use Hold &amp; inspect anytime during sampling.</p>
 <div id="status" aria-live="polite"></div>
-<div id="investigate" hidden><h3>Inspection evidence</h3><p id="evidence"></p><label>Probable cause<select id="cause"><option value="">Choose a cause</option><option>Worn insert</option><option>Setup stop displaced</option><option>Loose rolls</option><option>Common variation</option><option>Previous adjustment</option><option>Bearing damage</option><option>Drive vibration</option><option>Incoming strip variation</option><option>Unstable hydraulic pressure</option><option>Roll clearance increasing</option></select></label><button id="diagnose">Check diagnosis</button></div>
+<div id="investigate" hidden><h3>Inspection evidence</h3><p id="evidence"></p><label>Probable cause<select id="cause"><option value="">Choose a cause</option><option>Worn insert</option><option>Setup stop displaced</option><option>Loose rolls</option><option>Common variation</option><option>Previous adjustment</option><option>Bearing damage</option><option>Drive vibration</option><option>Incoming strip variation</option><option>Unstable hydraulic pressure</option><option>Roll clearance increasing</option><option>Drive shaft damage</option></select></label><button id="diagnose">Check diagnosis</button></div>
 <div id="actions"><div><button id="run" class="primary">▶ Run shift</button><button id="step">Next sample</button></div>
 <button id="hold">Hold &amp; inspect</button><button id="fix">Correct cause</button><button id="adjust">Adjust to target</button><button id="release">Resume unchanged</button></div>
 <div id="log"></div></div>
@@ -114,7 +114,7 @@ nav{justify-content:start;margin:18px 0 12px;border-bottom:1px solid #cad4d1;pad
 </div></aside></div>
 <footer>Training simulation · All measurements are synthetic. &nbsp; <a href="https://praisekoobee.com/lean-games/doe-lab/">Open DOE Lab ↗</a></footer>
 </main>
-<script src="rules.js"></script><script src="analysis.js?v=mill64"></script><script type="module" src="studio.js?v=mill64"></script><script src="spc.js?v=mill64"></script><script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=mill64"></script><!-- pk-footer:start -->
+<script src="rules.js"></script><script src="analysis.js?v=training65"></script><script type="module" src="studio.js?v=training65"></script><script src="training.js?v=training65"></script><script src="spc.js?v=training65"></script><script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=training65"></script><!-- pk-footer:start -->
 <footer>
   <div class="wrap">
     <div class="ft-band"><div class="ft-band-t"><p class="ft-band-h">Discuss Your Operational Challenge</p><p class="ft-band-p">I work against a defined problem with a measurable exit.</p></div><div class="ft-band-a"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a></div></div><div class="ft">

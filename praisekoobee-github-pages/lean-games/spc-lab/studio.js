@@ -1,4 +1,4 @@
-import {groups,family,calculate,markSignals,transform} from './studio-math.js'
+import {groups,family,calculate,markSignals,transform} from './studio-math.js?v=training65'
 const labels=Object.assign({},...groups.map(a=>a[1]))
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const val=v=>v==null?'—':Number(v.toPrecision(6))
@@ -41,7 +41,8 @@ function populate(live,cap=false){
   if(f===2)a=snapshot.map(r=>t==='C'?[r.fixed,200]:[familyKey(t)==='bin'?r.rejects:r.defects,r.size])
   else if(f===1)a=snapshot.flatMap(r=>r.x.map(v=>[v]))
   else a=snapshot.map(r=>r.x)
-  source='mill'
+  source=cap?'capability':'mill'
+  if(!cap)ui('mode').value='off'
  }else{
   source='example'
   let seed=329
@@ -194,6 +195,11 @@ function report(){
   }
   trans+='</details>'
  }
+ if(source==='mill'&&referenceMode&&policy==='freeze'&&ends[0]===base&&ui('mode').value==='off'&&
+    (family(t)!==1||n===1)&&['XR','XS','R','S','X','I','IM','MR','EW','CU','MA','Zone'].includes(t)){
+  o.reference={mu:limits[0][1],sigma:limits[1][1]/spreadFactors()[0]}
+  trans='<p>Mill reference · '+refName()+' · μ '+fmt(o.reference.mu,6)+' mm · σ '+fmt(o.reference.sigma,6)+' mm. The selected studio tests apply.</p>'+trans
+ }
  const results=data.map(stage=>calculate(t,stage,policy==='freeze'?data[0]:stage,o))
  let total=0,body=''
  const head=['Chart','Stage','Row','n / exposure','Value','LCL','Center','UCL','Tests','Original data','Chart inputs']
@@ -222,7 +228,7 @@ function report(){
     }
    })
   })
-  body+='<article><h3>'+esc(first.name)+'</h3>'+graphic(charts,names,a.length)+
+  body+='<article><h3>'+esc(first.name)+'</h3>'+graphic(charts,names,a.length)+studioMath(charts,first.name)+
   table(['Stage','Points','Mean','LCL','Center','UCL','Alerts'],summary)+
   charts.map((ch,i)=>ch.note&&(i===0||ch.note!==first.note)?'<p>'+esc(names[i])+' · '+esc(ch.note)+'</p>':'').join('')+
   (first.prob?charts.map((ch,i)=>probability(ch,names[i])).join(''):'')+
@@ -278,9 +284,10 @@ for(const id of ['all','none','default'])ui(id).onclick=()=>{
 }
 ui('apply').onclick=()=>{
  try{
+  if(blind)problem('Mill tests are fixed during a blind challenge.')
   shiftTests=tests()
   descriptions=ruleLabels(shiftTests)
-  limits=calibrate(rows.slice(0,base))
+  limits=referenceLimits()
   rows.forEach((r,i)=>r.reason=signal(i))
   render()
   ui('applied').textContent='Mill settings updated for this session.'
@@ -301,8 +308,8 @@ window.openSPC=index=>{
  pause();render()
  d.showModal()
  if(index==='capability'){ui('chart').value=['XR','XS','IM'][plan];setup(true,true);ui('trans').open=true;return}
- if(typeof index==='number'||!current||source==='mill'){
-  if(typeof index==='number'||!current||source==='mill'&&family(selected())<=1)ui('chart').value=typeof index==='number'?['P','NP','C','U','LP','LU'][index]:['XR','XS','IM'][plan]
+ if(typeof index==='number'||!current||source==='mill'||source==='capability'){
+  if(typeof index==='number'||!current||source==='capability'||source==='mill'&&family(selected())<=1)ui('chart').value=typeof index==='number'?['P','NP','C','U','LP','LU'][index]:['XR','XS','IM'][plan]
   setup(true)
  }
 }

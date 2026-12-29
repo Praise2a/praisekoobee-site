@@ -7,7 +7,7 @@ with sync_playwright() as w:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(sys.argv[1],wait_until='domcontentloaded')
  p.wait_for_selector('#scenario')
- for scenario in range(9):
+ for scenario in range(10):
   print(scenario+1,p.evaluate("""sc=>{
     const check=(ok,msg)=>{if(!ok)throw Error(msg+' chart '+plan)}
     const result=[]

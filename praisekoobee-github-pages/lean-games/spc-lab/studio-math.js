@@ -139,7 +139,7 @@ export function calculate(t,data,ref,o){
   }
   return [{name:groups[2][1][t],max:4,points,note:'Pooled rate from total counts divided by total exposure. '+(t.startsWith('L')?'Laney σZ = '+fix(sz)+'. ':'')+(t==='C'?'Equal exposure required.':'Each point uses its own denominator.')}]
  }
- const y=data.map(r=>t==='ZM'?r[0]:mean(r)),x=ref.map(r=>t==='ZM'?r[0]:mean(r)),n=t==='ZM'?1:data[0].length,c=mean(x)
+ const y=data.map(r=>t==='ZM'?r[0]:mean(r)),x=ref.map(r=>t==='ZM'?r[0]:mean(r)),n=t==='ZM'?1:data[0].length,c=o.reference?.mu??mean(x)
  if(f===5){
   const geo=t==='G'
   assert([...x,...y].every(v=>geo?Number.isInteger(v)&&v>=0:v>=0),geo?'Use integer counts between events, starting at zero.':'Enter nonnegative durations between events.')
@@ -184,8 +184,8 @@ export function calculate(t,data,ref,o){
  }
  const useS=['XS','S'].includes(t)||n>10||t==='BW'&&o.useS
  const spread=a=>a.map(v=>useS?sd(v):range(v))
- const pool=n>1?mean(spread(ref)):0
- const within=n===1?avgMR(x)/d2[2]:pool/(useS?c4(n):d2[n])
+ const pool=n>1?(o.reference?o.reference.sigma*(useS?c4(n):d2[n]):mean(spread(ref))):0
+ const within=o.reference?.sigma??(n===1?avgMR(x)/d2[2]:pool/(useS?c4(n):d2[n]))
  const se=within/Math.sqrt(n)
  assert(se>0,'No within-process spread. Check reference readings and subgrouping.')
  if(f===3){
@@ -211,7 +211,7 @@ export function calculate(t,data,ref,o){
   }),zone:true,note:'Weights 0, 2, 4, 8. Reset after a signal or side change.'}]
  }
  if(f===1||t==='BW'){
-  let a=y,mu=c,r=avgMR(x)
+  let a=y,mu=c,r=o.reference?o.reference.sigma*d2[2]:avgMR(x)
   if(t==='ZM'){
    const standards=new Map()
    for(const [,id] of ref){

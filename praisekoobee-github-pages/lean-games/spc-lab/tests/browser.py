@@ -32,7 +32,7 @@ with sync_playwright() as p:
  assert 'Original data' in dl.value.path().read_text()
  d.locator('#qc-close').click()
  # Every live control chart / scenario can collect a complete run and render summaries.
- for sc in range(9):
+ for sc in range(10):
   page.locator('#scenario').select_option(index=sc)
   page.locator('#plan').select_option(index=sc%3)
   page.evaluate("()=>{for(let i=0;i<30;i++)document.getElementById('step').click()}")

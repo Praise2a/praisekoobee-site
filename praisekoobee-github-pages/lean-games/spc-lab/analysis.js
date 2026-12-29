@@ -77,12 +77,12 @@ function sixpack(){
  const bands=i=>limits[i].map(v=>a.map(()=>v))
  const ordered=data.slice().sort((a,b)=>a-b),expected=ordered.map((_,i)=>m+overall*quantile((i+.5)/ordered.length))
  const intervals=[within,overall].map(v=>[m-3*v,m,m+3*v])
- return '<h2>Capability Sixpack</h2>'+reportSummary()+'<p>Fixed baseline limits. '+(a.some(r=>r.reason)?'Control signals present. Resolve instability before interpreting capability.':'Verify stability and independence before interpreting capability.')+'</p><div class="grid6">'+
+ return '<h2>Capability Sixpack</h2>'+reportSummary()+'<p>Limits from '+refName()+'. '+(a.some(r=>r.reason)?'Control signals present. Resolve instability before interpreting capability.':'Verify stability and independence before interpreting capability.')+'</p><div class="grid6">'+
  [plot(n===1?'Individuals':'Subgroup means',[loc],bands(0),labels,false,a.map(r=>r.rules)),plot(['Range','Standard deviation','Moving range'][plan],[spread],bands(1),labels,false,a.map(r=>r.spreadRules)),
  plot('Last '+last.length+' samples · individual tubes',Array.from({length:n},(_,j)=>last.map(r=>r.x[j])),[L,U].map(v=>last.map(()=>v)),labels.slice(-25),true),
  '<h3>Thickness vs specifications</h3>'+histogram(data),
  plot('Normal Q–Q · ordered vs expected',[ordered],[expected],['Low rank','High rank'],true)+'<p>'+(ad?'Anderson–Darling A² '+fmt(ad.A)+' · approximate p '+(ad.p<.001?'&lt;0.001':fmt(ad.p))+' · '+(ad.p<.05?'Evidence against normality.':'Normality not rejected at 5%.'):'Need eight nonconstant readings.')+'</p>',
- '<h3>Capability · mean ± 3σ</h3>'+['Within','Overall'].map((v,i)=>'<p>'+v+' · '+intervals[i].map(x=>fmt(x)).join(' / ')+'</p>').join('')+'<p>'+values.map((v,i)=>['Cp','Cpk','Pp','Ppk','Cpm'][i]+' '+fmt(v,2)).join(' · ')+'</p>'].map(v=>'<div>'+v+'</div>').join('')+'</div><p>Dimensions in mm. Red points mark location or spread tests and individual specification misses. CUSUM and EWMA have separate charts. The dashed Q–Q reference follows the fitted normal quantiles. Review the Capability tab to change specifications.</p>'
+ '<h3>Capability · mean ± 3σ</h3>'+['Within','Overall'].map((v,i)=>'<p>'+v+' · '+intervals[i].map(x=>fmt(x)).join(' / ')+'</p>').join('')+'<p>'+values.map((v,i)=>['Cp','Cpk','Pp','Ppk','Cpm'][i]+' '+fmt(v,2)).join(' · ')+'</p>'].map(v=>'<div>'+v+'</div>').join('')+'</div>'+capMath(indices(a))+'<p>Dimensions in mm. Red points mark location or spread tests and individual specification misses. CUSUM and EWMA have separate charts. The dashed Q–Q reference follows the fitted normal quantiles. Review the Capability tab to change specifications.</p>'
 }
 const decisionH=4
 function controlOutput(title,axis,points,mode){
@@ -94,7 +94,7 @@ function controlOutput(title,axis,points,mode){
  const text=(x,y,t,color='#202833',align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'">'+t+'</text>'
  const path=(d,c,width=1.6)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+width+'"/>'
  const red='#ba2424',blue='#145ba4',green='#18804b'
- let g='<g font-size="18" font-weight="600">'+text(86+width/2,23,title)+'</g>'+text(86+width/2,43,variable?(byStage?'Stage estimates':'Baseline B1–B25')+'     ·     Subgroup size = '+n:attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="'+width+'" height="207"  stroke="#90959a" fill="white"/>'
+ let g='<g font-size="18" font-weight="600">'+text(86+width/2,23,title)+'</g>'+text(86+width/2,43,variable?(byStage?'Stage estimates':refName())+'     ·     Subgroup size = '+n:attr?'Reference lots B1–B25     |     Production starts at S1':cu?'Upper (+) and lower (−) sums     ·     k = 0.5     h = '+decisionH:'λ = 0.20     ·     3σ limits')+'<rect x="86" y="54" width="'+width+'" height="207"  stroke="#90959a" fill="white"/>'
  const digits=variable?4:attr?([1,2].includes(kind)?2:5):cu?2:4
  for(let i=0;i<=4;i++){
   const v=min+i*span/4
@@ -140,8 +140,8 @@ function advancedView(){
   {v:t.pos,other:t.neg,c:0,u:decisionH,l:-decisionH}:
   {v:mu+se*t.w,c:mu,u:mu+se*t.h,l:mu-se*t.h})}))
  return '<h2>Detect small shifts</h2><p>Reference mean '+fmt(mu,5)+' mm · Standard error '+fmt(se,5)+' mm. Dashed dividers mark restarts after adjustments.</p>'+(a.length?
- controlOutput('CUSUM Chart of Wall Thickness','Cumulative sum (SE)',series(true),'cu')+
- controlOutput('EWMA Chart of Wall Thickness','EWMA (mm)',series(false),'ew')+
+ controlOutput('CUSUM Chart of Wall Thickness','Cumulative sum (SE)',series(true),'cu')+timeMath(true)+
+ controlOutput('EWMA Chart of Wall Thickness','EWMA (mm)',series(false),'ew')+timeMath(false)+
  '<p>Right-side limits apply to the latest sample. EWMA starts at the reference mean and assigns 20% weight to each new reading.</p>':'Select Next sample to start monitoring.')
 }
 let kind=0
@@ -154,6 +154,6 @@ function attributes(){
   return tests
  })
  return '<h2>Attribute inspection</h2><label>Chart<select id="kind">'+kinds.map((v,i)=>'<option '+(kind===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>Independent surface lots · Alarm sequences restart after interventions. Surface flags are excluded from thickness totals. '+(kind===2?'Equal areas of 200 tubes. Use U for changing exposure.':'120–320 tubes per lot. Limits use the actual lot size and the pooled rate from the first 25 lots.')+'</p>'+
- controlOutput(kinds[kind]+' Chart of '+['Defective Tubes','Defective Tubes','Surface Defects','Surface Defects','Defective Tubes','Surface Defects'][kind],['Proportion','Defective count','Defects','Defects per tube','Proportion','Defects per tube'][kind],points,'lot')+
+ controlOutput(kinds[kind]+' Chart of '+['Defective Tubes','Defective Tubes','Surface Defects','Surface Defects','Defective Tubes','Surface Defects'][kind],['Proportion','Defective count','Defects','Defects per tube','Proportion','Defects per tube'][kind],points,'lot')+lotMath(last)+
  '<p>Latest lot · n = '+last.n+' · LCL '+fmt(last.l,5)+' · CL '+fmt(last.c,5)+' · UCL '+fmt(last.u,5)+(kind>=4?' · σZ '+fmt(last.sz):'')+'</p><p>Right-side limits apply to the latest lot. Red squares mark signals.</p><button onclick="openSPC(kind)">Inspect limits by lot and stage</button>'
 }
