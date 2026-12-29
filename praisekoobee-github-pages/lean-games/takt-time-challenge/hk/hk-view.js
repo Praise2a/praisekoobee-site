@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk32";
+import { buildSite } from "./hk-site.js?v=hk41";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -16,7 +16,19 @@ const TASK_COL = [0xe0a43a, 0x4aa3df, 0x9b7bd6, 0xe0654f, 0xe58a2e, 0x7a8a99, 0x
 const col = (h) => new THREE.Color(h);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
-const VM = { matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.2 }), metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.85 }), glow: new THREE.MeshBasicMaterial({ vertexColors: true }) };
+/* Procedural surface maps, generated here so nothing has to be downloaded and no licence applies. They give steel, paint and
+   concrete real roughness and bump variation instead of one flat value. */
+function mapTex(w, h, draw, rx, ry) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx || 1, ry || 1); t.anisotropy = 4; return t; }
+let seed = 12345; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const brushedMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { g.fillStyle = "#8a8a8a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const y = rnd() * h, l = 20 + rnd() * 160, x = rnd() * w, v = Math.floor(90 + rnd() * 120); g.strokeStyle = `rgba(${v},${v},${v},${0.05 + rnd() * 0.12})`; g.lineWidth = 0.6 + rnd() * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (rnd() - 0.5) * 0.8); g.stroke(); } }, rx, ry);
+const peelMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { const im = g.createImageData(w, h), n = new Float32Array(w * h); for (let i = 0; i < n.length; i++) n[i] = rnd(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) v += n[((y + dy + h) % h) * w + ((x + dx + w) % w)]; v = 90 + (v / 9 - 0.5) * 420; const k = (y * w + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = Math.max(0, Math.min(255, v)); im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }, rx, ry);
+const grainMap = (rx, ry) => mapTex(256, 256, (g, w, h) => { g.fillStyle = "#9a9a9a"; g.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { const v = Math.floor(rnd() * 255); g.fillStyle = `rgba(${v},${v},${v},${0.08 + rnd() * 0.12})`; const r = 0.6 + rnd() * 2.4; g.fillRect(rnd() * w, rnd() * h, r, r); } for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,60,60,${0.05 + rnd() * 0.07})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 30, 4 + rnd() * 14, rnd() * 3, 0, 6.3); g.fill(); } }, rx, ry);
+const stdVM = (o) => new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true }, o));
+const VM = {
+  matte: stdVM({ roughness: 1, roughnessMap: grainMap(3, 3), bumpMap: grainMap(4, 4), bumpScale: 0.6 }),
+  paint: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.15, clearcoat: 0.45, clearcoatRoughness: 0.28, bumpMap: peelMap(6, 6), bumpScale: 0.35 }),
+  metal: stdVM({ roughness: 0.75, metalness: 0.9, roughnessMap: brushedMap(2, 2), bumpMap: brushedMap(3, 3), bumpScale: 0.5 }),
+  glow: new THREE.MeshBasicMaterial({ vertexColors: true }) };
 class Mb {
   constructor() { this.l = { matte: [], paint: [], metal: [], glow: [] }; }
   tint(g, c) { const k = col(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b; } g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; }
@@ -34,14 +46,15 @@ export function createView(canvas, stage) {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); applySky(THREE, scene);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
   scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x5d6670, 0.6));
   const sun = new THREE.DirectionalLight(0xfff0d8, 2.8); sun.position.set(-16, 34, 24); sun.target.position.set(6, 0, -2); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 26, bottom: -26, near: 5, far: 100 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
 
   /* ---- building and floor ---- */
   const n0 = scene.children.length;
-  plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  const floorM = plantFloor(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, y: 0.01, ppm: 14, zones: X.map((x) => ({ x, z: -0.6, w: 7, d: 8 })), walkways: [{ x: 5, z: 6.4, w: 66, d: 1.6 }] });
+  { const old = floorM.material, m = new THREE.MeshPhysicalMaterial({ map: old.map, roughness: 0.78, metalness: 0, roughnessMap: grainMap(22, 8), bumpMap: grainMap(30, 11), bumpScale: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.5 }); floorM.material = m; }
   const n1 = scene.children.length;
   plantShell(THREE, scene, { w: 70, d: 24, cx: 5, cz: -3, h: 13, hs: 0.25, gate: null, colEvery: 500 });
   { const veil = new THREE.Mesh(new THREE.PlaneGeometry(110, 16), new THREE.MeshBasicMaterial({ color: 0x0a1822, transparent: true, opacity: 0.58, depthWrite: false })); veil.position.set(5, 8, -5.9); veil.renderOrder = 5; scene.add(veil); }
