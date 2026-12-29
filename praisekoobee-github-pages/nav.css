@@ -1,3 +1,4 @@
+@import url("/site-design.css?v=20261229");
 /* Shared navigation, mobile menu and footer for every page.
    Source of the markup: nav-src/build_nav.py (it rewrites <nav>, the phone menu and <footer> on each page).
    Colours come from the page variables (--ink, --panel, --line, --paper, --muted, --accent), so the light look needs no extra rules. */

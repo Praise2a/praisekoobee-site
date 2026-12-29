@@ -42,7 +42,7 @@ def rules(css):
             out.append((pre, body, False))
         i = k
     return out
-SKIP = ('labtheme', 'dark-shop.css')
+SKIP = ('labtheme', 'dark-shop.css', 'site-design.css')
 parts = []
 for r, ds, fs in sorted(os.walk(ROOT)):
     rel = os.path.relpath(r, ROOT)
