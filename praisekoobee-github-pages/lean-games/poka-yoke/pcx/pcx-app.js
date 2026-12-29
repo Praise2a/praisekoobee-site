@@ -1,6 +1,7 @@
 /* Poka-Yoke: Prevent the Mistake. Game flow, interface and replay. Rules live in pcx-engine.js; the plant is drawn by pcx-scene.js. */
 import * as THREE from "three";
-import { createScene, ST_X, BELT, STATIONS, box, mat, ctex } from "./pcx-scene.js";
+import { addLife } from "./pcx-life.js?v=2";
+import { createScene, ST_X, BELT, STATIONS, box, mat, ctex } from "./pcx-scene.js?v=2";
 
 const E = window.PCX, $ = (id) => document.getElementById(id), REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S3 = createScene($("pcx-stage"), $("pcx-canvas"), $("pcx-nogl")), { scene, camera, controls, renderer, stationG, people, unitPool, unitPoolB, pickables, makeDevice } = S3; camera.layers.enableAll();
@@ -26,7 +27,7 @@ function stepTw(now) { for (let i = tweens.length - 1; i >= 0; i--) { const t = 
 let camAnim = null;
 function view(kind, st) {
   const a = camera.aspect || 1.9, tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * a; let tg, ps;
-  if (kind === "overview") { const d = Math.max(16, 20 / tanH); tg = new THREE.Vector3(2.5, 1.2, -0.8); ps = new THREE.Vector3(2.5, 3.8 + d * 0.2, d * 0.95); }
+  if (kind === "overview") { const d = Math.max(17, 25 / tanH); tg = new THREE.Vector3(5.5, 1.7, 2.0); ps = new THREE.Vector3(5.5, 4.6 + d * 0.2, d * 0.95); }
   else { const x = ST_X[st - 1], d = Math.max(10.5, 6.2 / tanH, 6 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); tg = new THREE.Vector3(x + 0.2, 2.1, -0.4); ps = new THREE.Vector3(x + 0.8, 4.6 + d * 0.3, d * 0.92); }
   camAnim = { t0: performance.now(), ms: REDUCED ? 1 : 900, p0: camera.position.clone(), t0v: controls ? controls.target.clone() : tg, p1: ps, t1: tg };
   $$(".pcx-tb button[data-st]").forEach((b) => b.setAttribute("aria-pressed", String(kind !== "overview" && +b.dataset.st === st)));
@@ -301,7 +302,7 @@ $("pcx-help").addEventListener("click", () => $("pcx-concepts").showModal()); $(
 $("pcx-concepts-body").innerHTML = SLIDES.map((s) => "<h3>" + s.h + "</h3><p>" + (s.p || "") + "</p><ul>" + s.l.map((x) => "<li><b>" + x[0] + ":</b> " + x[1] + "</li>").join("") + "</ul>" + (s.note ? "<p>" + s.note + "</p>" : "")).join("");
 
 /* ---------- loop ---------- */
-let last = performance.now();
+let last = performance.now(); let life = null; try { life = addLife(S3, SPEED); } catch (e) { console.warn("plant activity not drawn", e); }
 
 /* ---------- side by side: the same line with and without the devices, run at the same moment ---------- */
 let cmp = false;
@@ -320,7 +321,7 @@ function renderFrame() {
   renderer.setScissorTest(false); renderer.setViewport(0, 0, sz.x, sz.y); camera.layers.enableAll();
 }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTw(now); camStep(now); frameRun(now, dt);
+  requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTw(now); camStep(now); frameRun(now, dt); if (life) life.update(dt);
   people.forEach((p, i) => { const k = Math.sin(now / 380 + i) * 0.1; p.userData.aL.position.z = -0.4 + k; p.userData.aR.position.z = -0.4 - k; });
   installed.forEach((i) => { const d = i.d; if (d.ghost && comp && G.stage === "c1") { /* the fixture is passive */ } if (d.laser) d.laser.position.z = 0.55 + Math.sin(now / 250) * 0.35; });
   if (controls) controls.update(); if (renderer) renderFrame(); labelsFrame(now);
