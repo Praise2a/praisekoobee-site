@@ -12,3 +12,10 @@
 .lg-guide-hub a:hover{background:#07575e}
 @media(max-width:480px){.lg-guidebar{padding:5px 12px;gap:4px 8px}.lg-guidebar span{font-size:.72rem;max-width:46%}.lg-guidebar a{min-height:40px;padding:7px 10px}.lg-guide-hub a{width:100%;white-space:normal;justify-content:center}}
 @media print{.lg-guidebar,.lg-guide-hub{display:none}}
+/* Initial dark look restored 2026-12-29: the helper-guide strip and quick paths follow the dark palette. */
+:root:not([data-theme="light"]) .lg-guide-hub{background:#1c1a17;border-color:#3b352f;color:#c9c5be}
+:root:not([data-theme="light"]) .lg-guide-hub b{color:#ece3da}
+:root:not([data-theme="light"]) .lg-guide-hub a{background:linear-gradient(135deg,#937D59,#EFE3C6 55%,#D6C5A4);color:#161513;border-color:transparent}
+:root:not([data-theme="light"]) .lg-quickpaths p{color:#b5ada3}
+:root:not([data-theme="light"]) .lg-quickpaths a{color:#ece3da}
+:root:not([data-theme="light"]) .lg-guide-hub p{color:#b5ada3}

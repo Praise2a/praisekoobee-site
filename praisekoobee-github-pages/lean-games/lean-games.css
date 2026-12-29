@@ -161,7 +161,7 @@
 
 /* Lean Games directory only: a clear optional path for first-time learners. */
 .lg-quickpaths{display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,2fr);gap:16px;align-items:center;padding:18px 20px;margin:22px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent)}
-.lg-quickpaths strong{font-size:1rem;color:var(--accent);display:block}.lg-quickpaths p{margin:6px 0 0;color:#3f5567;font-size:.87rem;line-height:1.45}
+.lg-quickpaths strong{font-size:1rem;color:var(--accent);display:block}.lg-quickpaths p{margin:6px 0 0;color:var(--muted,#3f5567);font-size:.87rem;line-height:1.45}
 .lg-quickpaths ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
 .lg-quickpaths li{padding:12px;background:rgba(127,127,127,.06);border:1px solid var(--line);min-width:0}.lg-quickpaths a{display:block;font-weight:650;line-height:1.35;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.lg-quickpaths small{display:block;margin-top:6px;font-size:.78rem;color:#d3e0e9}
 .lg-quickpaths a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
