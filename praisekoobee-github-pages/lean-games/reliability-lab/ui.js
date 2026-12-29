@@ -19,7 +19,7 @@ function csv(name,rows){
  download(name+'.csv','\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')
 }
 function graph(title,series,axis='Operating hours'){
- const colors=['#126393','#c36120','#148172','#765794','#9b3553']
+ const colors=['#126393','#a84f14','#148172','#765794','#9b3553']
  const W=innerWidth<560?345:555,H=238
  const data=series.flatMap(t=>t[1]).filter(a=>a.every(Number.isFinite))
  if(!data.length)return ''
