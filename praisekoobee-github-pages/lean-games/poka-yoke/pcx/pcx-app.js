@@ -1,7 +1,8 @@
 /* Poka-Yoke: Prevent the Mistake. Game flow, interface and replay. Rules live in pcx-engine.js; the plant is drawn by pcx-scene.js. */
 import * as THREE from "three";
-import { addLife } from "./pcx-life.js?v=2";
-import { createScene, ST_X, BELT, STATIONS, box, mat, ctex } from "./pcx-scene.js?v=2";
+import { addLife } from "./pcx-life.js?v=3";
+import { bracketGeometry } from "./pcx-detail.js?v=3";
+import { createScene, ST_X, BELT, STATIONS, box, mat, ctex } from "./pcx-scene.js?v=3";
 
 const E = window.PCX, $ = (id) => document.getElementById(id), REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const S3 = createScene($("pcx-stage"), $("pcx-canvas"), $("pcx-nogl")), { scene, camera, controls, renderer, stationG, people, unitPool, unitPoolB, pickables, makeDevice } = S3; camera.layers.enableAll();
@@ -27,8 +28,8 @@ function stepTw(now) { for (let i = tweens.length - 1; i >= 0; i--) { const t = 
 let camAnim = null;
 function view(kind, st) {
   const a = camera.aspect || 1.9, tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * a; let tg, ps;
-  if (kind === "overview") { const d = Math.max(17, 25 / tanH); tg = new THREE.Vector3(5.5, 1.7, 2.0); ps = new THREE.Vector3(5.5, 4.6 + d * 0.2, d * 0.95); }
-  else { const x = ST_X[st - 1], d = Math.max(10.5, 6.2 / tanH, 6 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); tg = new THREE.Vector3(x + 0.2, 2.1, -0.4); ps = new THREE.Vector3(x + 0.8, 4.6 + d * 0.3, d * 0.92); }
+  if (kind === "overview") { const d = Math.max(23, 22 / tanH); tg = new THREE.Vector3(2.5, 2.2, -0.8); ps = new THREE.Vector3(2.5+d*.27, 2.2+d*.52, -0.8+d*.83); }
+  else { const x=ST_X[st-1], d=Math.max(7.8,4.6/tanH,3.4/Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));tg=new THREE.Vector3(x+.05,1.43,-.2);ps=new THREE.Vector3(x-d*.30,1.4+d*.40,-.2+d*.92); }
   camAnim = { t0: performance.now(), ms: REDUCED ? 1 : 900, p0: camera.position.clone(), t0v: controls ? controls.target.clone() : tg, p1: ps, t1: tg };
   $$(".pcx-tb button[data-st]").forEach((b) => b.setAttribute("aria-pressed", String(kind !== "overview" && +b.dataset.st === st)));
 }
@@ -55,14 +56,14 @@ function chart(before, after, title) {
 /* ---------- devices in the plant ---------- */
 function install(id, st) {
   const d = makeDevice(id); stationG[st - 1].add(d.group); d.group.scale.setScalar(0.01); const t0 = performance.now(); (function grow() { const k = Math.min(1, (performance.now() - t0) / 400); d.group.scale.setScalar(Math.max(0.01, k)); if (k < 1) requestAnimationFrame(grow); })();
-  installed.push({ id, st, d }); if (id === "keyed" && plainFix) plainFix.visible = false; if (d.tag) tag(d.tag, new THREE.Vector3(ST_X[st - 1] + (id === "label_gate" ? 1.6 : 0.4), id === "label_gate" ? 3.3 : 3.2, 0.9)); return d;
+  installed.push({ id, st, d }); showDevice(d,"ready");d.group.traverse(o=>{if(o.isMesh){o.userData.info={name:E.DEVICES[id].name,text:E.DEVICES[id].how};pickables.push(o);}}); if (id === "keyed" && plainFix) plainFix.visible = false; if (d.tag) tag(d.tag, new THREE.Vector3(ST_X[st - 1] + (id === "label_gate" ? 1.6 : 0.4), id === "label_gate" ? 3.3 : 3.2, 0.9)); return d;
 }
-function uninstall() { installed.forEach((i) => i.d.group.parent && i.d.group.parent.remove(i.d.group)); installed = []; if (plainFix) plainFix.visible = true; clearTags(); }
+function uninstall() { installed.forEach(i=>{i.d.group.traverse(o=>{const k=pickables.indexOf(o);if(k>=0)pickables.splice(k,1);if(o.isMesh){o.geometry.dispose();if(o.material?.map){o.material.map.dispose();o.material.dispose();}}});if(i.d.group.parent)i.d.group.parent.remove(i.d.group);}); installed = []; if (plainFix) plainFix.visible = true; clearTags(); }
 function setupBench() {
   // plain fixture and the bracket at station 1
   const g = stationG[0]; if (!comp) {
     plainFix = new THREE.Group(); box(plainFix, 1.7, 0.16, 1.2, 0, 1.08, 0.3, mat(0x3f4a54, 0.5, 0.6)); box(plainFix, 1.4, 0.05, 0.9, 0, 1.18, 0.3, mat(0x1d232a, 0.7)); g.add(plainFix);
-    comp = new THREE.Group(); box(comp, 1.1, 0.18, 0.6, 0, 0, 0, mat(0xbfc7ce, 0.3, 0.9)); box(comp, 0.28, 0.18, 0.32, -0.6, 0, 0, mat(0xe8b83a, 0.4, 0.5)); const arr = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.3), new THREE.MeshBasicMaterial({ map: ctex(128, 64, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.fillStyle = "#111"; c.font = "700 30px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("<- TAB", w / 2, h / 2 + 2); }) })); arr.rotation.x = -Math.PI / 2; arr.position.set(0.15, 0.1, 0); comp.add(arr); g.add(comp); comp.userData.info = { name: "Bracket", text: "The tab must be on the left. Installed the other way round, the assembly is nonconforming." }; comp.children.forEach((c) => { c.userData.info = comp.userData.info; pickables.push(c); });
+    comp = new THREE.Group(); const bracket=new THREE.Mesh(bracketGeometry(),mat(0xbfc8ca,.34,.76));bracket.castShadow=true;bracket.receiveShadow=true;comp.add(bracket);box(comp,.20,.018,.26,-.65,.087,0,mat(0xd9ac41,.55,.28)); const arr = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.3), new THREE.MeshBasicMaterial({ map: ctex(128, 64, (c, w, h) => { c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.fillStyle = "#111"; c.font = "700 30px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("<- TAB", w / 2, h / 2 + 2); }) })); arr.rotation.x = -Math.PI / 2; arr.position.set(0.15, 0.1, 0); comp.add(arr); g.add(comp); comp.userData.info = { name: "Bracket", text: "The tab must be on the left. Installed the other way round, the assembly is nonconforming." }; comp.children.forEach((c) => { c.userData.info = comp.userData.info; pickables.push(c); });
   }
   comp.visible = true; plainFix.visible = true; comp.position.set(-1.35, 1.2, 0.5); comp.rotation.y = 0; comp1 = { back: false, busy: false };
 }
@@ -72,7 +73,7 @@ async function rotateComp() { if (comp1.busy) return; comp1.busy = true; comp1.b
 async function insertComp() {
   if (comp1.busy) return; const C = G.c.c1, keyed = installed.some((i) => i.id === "keyed"); comp1.busy = true; G.running = true; render();
   await mv(comp, { x: 0, y: 2.1, z: 0.3 }, 500);
-  if (keyed && comp1.back) { await mv(comp, { y: 1.45 }, 300); flag("Blocked: it will not go in backward", "ok", stPos(1, 3.2)); await mv(comp, { y: 1.75 }, 200); await mv(comp, { y: 1.45 }, 200); await wait(250); say("The keyed fixture refused the backward bracket. The error was prevented, not just noticed.", "ok"); C.manualBlocked = true; await mv(comp, { x: home.x, y: 2.0, z: home.z }, 450); await mv(comp, { y: home.y }, 250); }
+  if (keyed && comp1.back) { await mv(comp, { y: 1.53 }, 300); flag("Blocked: it will not go in backward", "ok", stPos(1, 3.2)); await mv(comp, { y: 1.75 }, 200); await mv(comp, { y: 1.53 }, 200); await wait(250); say("The keyed fixture refused the backward bracket. The error was prevented, not just noticed.", "ok"); C.manualBlocked = true; await mv(comp, { x: home.x, y: 2.0, z: home.z }, 450); await mv(comp, { y: home.y }, 250); }
   else { await mv(comp, { y: 1.28 }, 300); await wait(400); if (comp1.back) { flag("Installed backward: defect", "bad", stPos(1, 3.2)); C.sawError = true; say(keyed ? "" : "Nothing stopped it: the bracket went in backward. This is the error. The defect follows if it goes downstream.", "bad"); } else { flag("Installed correctly", "ok", stPos(1, 3.2)); say("Correct orientation. The risk is the next time someone is rushed or tired.", ""); }
     await wait(700); await mv(comp, { x: home.x, y: 2.0, z: home.z }, 450); await mv(comp, { y: home.y }, 250); }
   comp.rotation.y = 0; comp1.back = false; comp1.busy = false; G.running = false; render();
@@ -86,26 +87,61 @@ function play(plan, units, seed, opt) {
   const byU = {}; evs.forEach((e) => { (byU[e.u] = byU[e.u] || []).push(e); });
   const stopsDev = plan.some((p) => p.dev && E.DEVICES[p.dev].stops);
   const total = tEnd(units - 1) + 1.2; board({ gen: 0, prev: 0, det: 0, def: 0, esc: 0, cost: 0 }); const defU = new Set(), escU = new Set();
-  G.running = true; $("pcx-skip").hidden = false; render();
+  installed.forEach(x=>{x.d.manualUntil=0;showDevice(x.d,"ready");});G.running = true; $("pcx-skip").hidden = false; render();
   return new Promise((resolve) => {
     run = { t: 0, total, evs, fired: 0, byU, res, tin, done: false, resolve, defU, escU, plan, units, stopsDev, opt, SP };
     if (opt.cmp) { const rb = E.simulate(units, opt.cmp, seed), eb = rb.events.map((e) => ({ ...e, t: tAt(e.u, E.ERRORS[e.err].station) + 0.04, st: E.ERRORS[e.err].station })), bu = {}; eb.forEach((e) => { (bu[e.u] = bu[e.u] || []).push(e); }); run.cmpB = { byU: bu }; }
-    unitPool.concat(unitPoolB).forEach((m) => { m.visible = false; m.material.color.set(0x8a9097); m.userData.gone = false; m.position.z = BELT.z; });
+    unitPool.concat(unitPoolB).forEach((m) => { m.visible = false; m.material.color.set(0xc5cbd0); m.userData.gone = false; m.position.z = BELT.z; });
   });
 }
 function fire(e, quiet) {
   const dv = run.plan.find((p) => p.err === e.err), dev = dv && dv.dev ? E.DEVICES[dv.dev] : null, I = installed.find((i) => i.d.id === (dv && dv.dev));
   if (e.type === "prevented") { bd.gen++; bd.prev++; if (!quiet) { flag("Prevented: " + E.ERRORS[e.err].short, "ok", stPos(e.st, 3.3)); if (I && I.d.ghost) bounce(I.d); } }
-  else if (e.type === "detected") { bd.gen++; bd.det++; bd.cost += E.COST.rework + (dev && dev.stops ? E.COST.stop : 0); run.defU.add(e.u); if (!quiet) { flag(dev && dev.kind === "W" ? "Warning heeded: corrected" : "Detected: held for rework", "warn", stPos(e.st, 3.3)); if (I && I.d.light) I.d.light.material.color.set(0xe8a21a), I.d.light.material.emissive.set(0xe8a21a), setTimeout(() => { I.d.light.material.color.set(0x1fa05a); I.d.light.material.emissive.set(0x1fa05a); }, 700); if (I && I.d.leds) I.d.leds.forEach((l) => l.material.color.set(0xff3a2d)); } }
+  else if (e.type === "detected") { bd.gen++; bd.det++; bd.cost += E.COST.rework + (dev && dev.stops ? E.COST.stop : 0); run.defU.add(e.u); if (!quiet) { flag(dev && dev.kind === "W" ? "Warning heeded: corrected" : "Detected: held for rework", "warn", stPos(e.st, 3.3));  } }
   else { bd.gen++; bd.esc += 0; run.defU.add(e.u); run.escU.add(e.u); bd.cost += E.COST.escape; if (!quiet) flag(e.warned ? "Warned, but it went on" : "Not stopped: " + E.ERRORS[e.err].short, "bad", stPos(e.st, 3.3)); }
   bd.def = run.defU.size; bd.esc = run.escU.size; board();
+}
+function lamp(d,mode){
+  if(!d.light)return;let ls=d.light.userData.lenses;
+  if(ls)ls.forEach((m,k)=>m.material.emissiveIntensity=k===mode?1.35:.035);
+  else {let c=[0x27ac67,0xe8a21a,0xd84937][mode];d.light.material.color.setHex(c);d.light.material.emissive.setHex(c);}
+}
+function showDevice(d,status){
+  // status = ready, pass, hold, blocked or warning, based on actual challenge/run result.
+  d.status=status;const bad=status==="hold"||status==="blocked",warning=status==="warning";
+  lamp(d,bad?2:warning?1:0);
+  if(d.id==="counter"){const n=status==="ready"?0:bad?3:4;d.setScreen?.(n+" / 4"+(bad?"  HOLD":""),bad);d.bolts?.forEach((b,i)=>b.visible=i<n);}
+  if(d.id==="seq"){
+    d.leds?.forEach((l,k)=>{let c=status==="ready"?0x637078:bad&&k===2?0xd84937:0x30c98c;l.material.color.setHex(c);l.material.emissive.setHex(c);l.material.emissiveIntensity=status==="ready"?.1:.95;});
+    if(d.bar)d.bar.position.y=bad?1.38:1.76;
+  }
+  if(d.id==="label_gate"){
+    d.gateTarget=bad?1.43:2.0;d.setScreen?.(status==="ready"?"AWAIT SCAN":bad?"MISMATCH · HOLD":"MATCH · RELEASE",bad);
+    if(d.laser)d.laser.material.color.setHex(bad?0xff6953:0x49d4b4);
+  }
+  if(d.sample){d.sample.visible=!!d.manualUntil&&performance.now()<d.manualUntil&&status!=="ready";d.sample.position.x=(bad||warning)?1.06:1.90;d.sample.userData.setLabel?.(bad||warning?"ORD B":"ORD A",bad||warning);}
+}
+function updateDeviceDisplays(){
+  for(const I of installed){
+    let d=I.d;
+    if(run&&run.done!==true){
+      const t=run.t,at=.5+(ST_X[I.st-1]-X0)/SPEED,i=Math.min(run.units-1,Math.floor((t-at)/run.SP));
+      let relevant=null;if(i>=0){
+        // Keep an abnormal outcome visible while the physical hold/rework action takes place.
+        for(let u=i;u>=Math.max(0,i-5);u--){const ev=(run.byU[u]||[]).find(q=>q.st===I.st&&q.t<=t&&t-q.t<=.75);if(ev){relevant=ev;break;}}
+      }
+      let status=i<0?"ready":relevant?relevant.type==="prevented"?"blocked":relevant.warned?"warning":relevant.type==="detected"?"hold":"warning":"pass";
+      if(d.status!==status)showDevice(d,status);
+    }else if(!d.manualUntil||performance.now()>d.manualUntil){if(d.status!=="ready")showDevice(d,"ready");}
+    if(d.gate)d.gate.position.y=REDUCED?(d.gateTarget??2):d.gate.position.y+((d.gateTarget??2)-d.gate.position.y)*.22;
+  }
 }
 function bounce(d) { if (!d.ghostBounce) { d.ghostBounce = true; setTimeout(() => { d.ghostBounce = false; }, 600); } }
 function place(units, tin, byU, pool, t) {
   for (let u = 0; u < units; u++) {
     const m = pool[u], x = X0 + (t - tin(u)) * SPEED; if (x < X0 - 0.2 || x > BELT.x1 + 0.2) { m.visible = false; continue; }
-    let z = BELT.z, col = 0x8a9097, hide = false, xx = x; (byU[u] || []).forEach((e) => { if (t >= e.t) { if (e.type === "escaped") col = 0xd9402e; if (e.type === "detected") { col = 0xe8a21a; const k = Math.min(1, (t - e.t) / 0.7); z = BELT.z - 3.0 * k; xx = ST_X[e.st - 1] - 0.5 + (t - e.t) * 0.3; if (t - e.t > 1.3) hide = true; } } });
-    m.visible = !hide; m.position.set(xx, BELT.y + 0.28, z); m.material.color.set(col);
+    let z = BELT.z, col = 0xc5cbd0, hide = false, xx = x, yy = BELT.y+.24; (byU[u] || []).forEach((e) => { if (t >= e.t) { if (e.type === "escaped") col = 0xd9402e; if (e.type === "detected") { col = 0xe8a21a; const age=t-e.t,k=Math.min(1,Math.max(0,(age-.18)/.70)); z=BELT.z-1.3*k; xx=ST_X[e.st-1]+2.45*Math.min(1,age/.88); yy=BELT.y+.24-.18*k; if(age>1.40)hide=true; } } });
+    m.visible = !hide; m.position.set(xx, yy, z); m.material.color.set(col);
   }
 }
 function frameRun(now, dt) {
@@ -154,6 +190,13 @@ const TXT = {
   c3: { st: 3, scenario: "Three operations are needed: 1 position the component, 2 secure it, 3 verify the assembly. Sometimes verification is skipped.", identify: "Watch the line with no device and see what reaches the customer." },
   c4: { st: 5, scenario: "A product with an incorrect label approaches the packaging station.", identify: "Watch the line with no device, then test both options and choose." }
 };
+const REAL_CASE = {
+  c1:["Automotive/industrial assembly","A handed pump or actuator bracket fits on only one side. Use an asymmetric nest, deliberately challenge a reversed part, then check a conforming part. A worn key or swapped fixture can defeat it."],
+  c2:["Powered fastening station","A four-bolt assembly uses a nutrunner with a completed-fastening count. The release signal must remain inhibited at three. A count alone does not verify torque, screw type or thread condition."],
+  c3:["Guarded assembly or machining cell","A position sensor, clamp confirmation and verified completion signal are checked in sequence. Try skipping verification and then perform the normal cycle. Real machine safeguarding requires independent, qualified safety validation."],
+  c4:["Order verification at packaging","Scan the product identifier and its shipping label against the active order. A mismatch calls for segregation and authorized correction. Verify a correct label releases and an incorrect one does not."]
+};
+function realCase(id){const v=REAL_CASE[id];return '<details class="pcx-fieldcase"><summary>Real-life application · '+v[0]+'</summary><p>'+v[1]+'</p></details>';}
 const resultLine = (R) => "Of " + R.tally.generated + " errors made by the operator: " + R.tally.prevented + " prevented, " + R.tally.detected + " detected, " + R.tally.escaped + " escaped to the customer.";
 
 /* ---------- render ---------- */
@@ -192,6 +235,11 @@ function renderChallenge(P, id) {
       else if (ph === "installed") a = (id === "c1" ? btn("Rotate the bracket", "rot", null, "", busy) + btn("Insert the bracket", "ins", null, "", busy) : "") + btn("Test the process", "test", null, "go", busy) + btn("Choose another device", "back", null, "", busy);
       else a = btn("Test again", "test", null, "", busy) + (C.done ? "" : btn("Choose another device", "back", null, "go", busy));
     }
+  }
+  h+=realCase(id);
+  if(!busy&&ph!=="identify"&&installed.some(x=>["counter","seq","label_gate","label_light"].includes(x.id))){
+    const I=installed.find(x=>["counter","seq","label_gate","label_light"].includes(x.id));const descriptions={counter:["Try 3 of 4 fasteners","Try all 4 fasteners"],seq:["Skip verification","Perform all three steps"],label_gate:["Try wrong label (order B)","Try correct label (order A)"],label_light:["Try wrong label (warning)","Try correct label (order A)"]};
+    h+='<div class="pcx-manual"><b>Hands-on challenge test</b><p>Try a known-bad and a known-good sample before the production trial.</p><div class="pcx-acts">'+btn(descriptions[I.id][0],"manual","bad")+btn(descriptions[I.id][1],"manual","good")+"</div></div>";
   }
   P.innerHTML = h; $("pcx-acts").innerHTML = a;
   if (C.done) { $("pcx-card").hidden = false; $("pcx-card").innerHTML = "<h3>" + EXPL[id][0] + "</h3><p>" + EXPL[id][1] + "</p><p class=\"pcx-pts\">+" + G.pts[id] + " points</p>"; $("pcx-next").hidden = false; $("pcx-next").textContent = id === "c4" ? "Final challenge" : "Next challenge"; }
@@ -239,13 +287,22 @@ async function act(a, arg) {
   const C = G.c[G.stage]; if (G.running && !["skipx"].includes(a)) return;
   if (a === "slide") { G.slide = +arg; render(); }
   else if (a === "start") go("c1");
-  else if (a === "rot") rotateComp();
-  else if (a === "ins") insertComp();
+  else if (a === "rot") await rotateComp();
+  else if (a === "ins") await insertComp();
   else if (a === "tosel") { C.phase = "select"; say(""); render(); }
   else if (a === "watch") { const d = E.CHALLENGES[G.stage]; const R = await play([{ err: d.err, dev: null }], d.units, d.seed); C.before = R; C.sawError = true; say(resultLine(R) + " Nothing prevented or caught them.", "bad"); chart(); C.phase = "select"; render(); }
   else if (a === "pick") { C.picked = arg; render(); }
   else if (a === "inst") { const d = E.CHALLENGES[G.stage]; if (G.stage === "c3" && C.picked === "seq" && !E.sequenceOk(C.config)) C.badConfig = true; else C.badConfig = false; install(C.picked, d.station); C.phase = "installed"; say("Installed. Now test the process.", ""); render(); }
   else if (a === "back") { uninstall(); if (G.stage === "c1") { setupBench(); comp.visible = true; plainFix.visible = true; } C.phase = "select"; C.picked = null; say(""); render(); }
+  else if(a==="manual"){
+    const I=installed.find(x=>["counter","seq","label_gate","label_light"].includes(x.id));if(!I)return;
+    const bad=arg==="bad",d=I.d;const badCfg=I.id==="seq"&&C?.badConfig;
+    const status=badCfg?"blocked":bad?(I.id==="label_light"?"warning":I.id==="seq"?"blocked":"hold"):"pass";
+    d.manualUntil=Infinity;showDevice(d,status);view("st",I.st);
+    const msg=badCfg?"Wrong sequence configuration: even the approved sample cannot be released. Return to design and correct the sequence.":I.id==="counter"?(bad?"3 / 4 completed: the release interlock remains closed. Incomplete assemblies go to rework.":"4 / 4 completed: the count criterion is met and release is permitted."):I.id==="seq"?(bad?"Position and secure confirmed; verification is missing. The release interlock remains closed.":"Position → secure → verify: all three signals are confirmed."):I.id==="label_gate"?(bad?"Order B does not match product A: the gate stays lowered and prevents dispatch.":"Order A matches the actual product. The gate opens."):bad?"The warning indicator illuminates but there is no stop gate. The operator still decides whether to act.":"The correct label matches; the warning indicator is clear.";
+    flag(badCfg?"Configuration rejected":status==="warning"?"Warning only":bad?"Challenge held":"Valid sample released",badCfg||status==="warning"?"warn":bad?"ok":"ok",stPos(I.st,3.05),3800);
+    say(msg,status==="warning"||badCfg?"warn":"ok");
+  }
   else if (a === "test") await testChallenge(G.stage, C);
   else if (a === "t4") { await test4(C, arg); }
   else if (a === "ch4") { choose4(C, arg); }
@@ -297,12 +354,18 @@ $("pcx-canvas").addEventListener("pointerup", (e) => {
 });
 $$(".pcx-tb button[data-st]").forEach((b) => b.addEventListener("click", () => { view("st", +b.dataset.st); const s = STATIONS[+b.dataset.st - 1]; say(s.name + ": " + s.text, ""); }));
 $("pcx-reset").addEventListener("click", () => view("overview"));
+const stageEl=$("pcx-stage"),fsBtn=$("pcx-fullscreen");
+function updateFullView(){const yes=document.fullscreenElement===stageEl||stageEl.classList.contains("pcx-expanded");fsBtn.textContent=yes?"Exit full screen":"Full screen";fsBtn.setAttribute("aria-pressed",String(yes));S3.resize();}
+fsBtn.addEventListener("click",async()=>{try{if(document.fullscreenElement===stageEl){await document.exitFullscreen();}else if(stageEl.classList.contains("pcx-expanded")){stageEl.classList.remove("pcx-expanded");updateFullView();}else if(stageEl.requestFullscreen){await stageEl.requestFullscreen();}else{stageEl.classList.add("pcx-expanded");updateFullView();}}catch{stageEl.classList.toggle("pcx-expanded");updateFullView();}});
+document.addEventListener("fullscreenchange",updateFullView);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stageEl.classList.contains("pcx-expanded")){stageEl.classList.remove("pcx-expanded");updateFullView();}});
+
 $$(".pcx-dots button").forEach((b) => b.addEventListener("click", () => { if (G.running) return; if (b.dataset.st === "done" && !G.f.after) return; go(b.dataset.st); }));
 $("pcx-help").addEventListener("click", () => $("pcx-concepts").showModal()); $("pcx-helpx").addEventListener("click", () => $("pcx-concepts").close());
-$("pcx-concepts-body").innerHTML = SLIDES.map((s) => "<h3>" + s.h + "</h3><p>" + (s.p || "") + "</p><ul>" + s.l.map((x) => "<li><b>" + x[0] + ":</b> " + x[1] + "</li>").join("") + "</ul>" + (s.note ? "<p>" + s.note + "</p>" : "")).join("");
+$("pcx-concepts-body").innerHTML = SLIDES.map((s) => "<h3>" + s.h + "</h3><p>" + (s.p || "") + "</p><ul>" + s.l.map((x) => "<li><b>" + x[0] + ":</b> " + x[1] + "</li>").join("") + "</ul>" + (s.note ? "<p>" + s.note + "</p>" : "")).join("") + "<h3>Real factory applications</h3>" + Object.keys(REAL_CASE).map(realCase).join("");
 
 /* ---------- loop ---------- */
-let last = performance.now(); let life = null; try { life = addLife(S3, SPEED); } catch (e) { console.warn("plant activity not drawn", e); }
+let last = performance.now(), lastDraw=0,lastShadow=0; let life = null; try { life = addLife(S3, SPEED); } catch (e) { console.warn("plant activity not drawn", e); }
 
 /* ---------- side by side: the same line with and without the devices, run at the same moment ---------- */
 let cmp = false;
@@ -310,21 +373,26 @@ async function sideBySide() {
   const F = G.f, Fi = E.FINAL; uninstall(); clearTags(); Fi.errors.forEach((e) => F.picks[e] && install(F.picks[e], E.ERRORS[e].station)); clearTags();
   installed.forEach((i) => i.d.group.traverse((o) => o.layers.set(1)));
   const planA = Fi.errors.map((e) => ({ err: e, dev: F.picks[e] || null })), planB = Fi.errors.map((e) => ({ err: e, dev: null }));
+  if(!renderer){say("3D comparison is unavailable on this device. The numeric before/after comparison is still available below.","");await play(planA,Fi.units,Fi.seed,{quiet:true});return;}
   cmp = true; $("pcx-cmp").hidden = false; const sz = renderer.getSize(new THREE.Vector2()); camera.aspect = (sz.x / 2) / sz.y; camera.updateProjectionMatrix(); view("overview");
   try { await play(planA, Fi.units, Fi.seed, { quiet: true, cmp: planB, keep: false }); } finally { cmp = false; $("pcx-cmp").hidden = true; S3.resize(); view("overview"); camera.layers.enableAll(); }
 }
 function renderFrame() {
   if (!cmp) { renderer.render(scene, camera); return; }
-  const sz = renderer.getSize(new THREE.Vector2()), hw = Math.floor(sz.x / 2); renderer.setScissorTest(true);
+  const sz = renderer.getSize(new THREE.Vector2()), hw = Math.floor(sz.x / 2);const ratio=hw/Math.max(1,sz.y);if(Math.abs(camera.aspect-ratio)>.001){camera.aspect=ratio;camera.updateProjectionMatrix();} renderer.setScissorTest(true);
   renderer.setViewport(0, 0, hw, sz.y); renderer.setScissor(0, 0, hw, sz.y); camera.layers.disableAll(); camera.layers.enable(0); camera.layers.enable(2); renderer.render(scene, camera);
   renderer.setViewport(hw, 0, sz.x - hw, sz.y); renderer.setScissor(hw, 0, sz.x - hw, sz.y); camera.layers.disableAll(); camera.layers.enable(0); camera.layers.enable(1); camera.layers.enable(3); renderer.render(scene, camera);
   renderer.setScissorTest(false); renderer.setViewport(0, 0, sz.x, sz.y); camera.layers.enableAll();
 }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTw(now); camStep(now); frameRun(now, dt); if (life) life.update(dt);
-  people.forEach((p, i) => { const k = Math.sin(now / 380 + i) * 0.1; p.userData.aL.position.z = -0.4 + k; p.userData.aR.position.z = -0.4 - k; });
-  installed.forEach((i) => { const d = i.d; if (d.ghost && comp && G.stage === "c1") { /* the fixture is passive */ } if (d.laser) d.laser.position.z = 0.55 + Math.sin(now / 250) * 0.35; });
-  if (controls) controls.update(); if (renderer) renderFrame(); labelsFrame(now);
+  requestAnimationFrame(loop); const dt = Math.min(0.1, (now - last) / 1000); last = now; stepTw(now); camStep(now); frameRun(now, dt); if (life) life.update(dt,run);
+  people.forEach((p,i)=>{const working=!!run||installed.some(d=>d.st===i+1&&d.d.manualUntil>now);const k=working?Math.sin(now/310+i)*.16:Math.sin(now/1150+i)*.025;
+    p.userData.aL.rotation.x=.40+k;p.userData.aR.rotation.x=.40-k;
+    if(p.userData.aL.userData.fore)p.userData.aL.userData.fore.rotation.x=.81+k;
+    if(p.userData.aR.userData.fore)p.userData.aR.userData.fore.rotation.x=.86-k;
+  });updateDeviceDisplays();
+  installed.forEach((i) => { const d = i.d; if (d.ghost && comp && G.stage === "c1") { /* the fixture is passive */ } if(d.laser)d.laser.position.z=(d.laser.userData.homeZ??.55)+(run?Math.sin(now/250)*.10:0); });
+  if(controls)controls.update();if(renderer&&now-lastDraw>=30){if(now-lastShadow>=100){renderer.shadowMap.needsUpdate=true;lastShadow=now;}renderFrame();lastDraw=now;}labelsFrame(now);
 }
 G = fresh(); requestAnimationFrame(loop); S3.resize(); go("intro"); document.documentElement.dataset.pcx = "ready";
 window.PCXGame = { state: () => G, act, go, E, board: () => ({ ...bd }), view };
