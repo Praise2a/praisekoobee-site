@@ -178,4 +178,35 @@
 /* Readability floor for scene labels and small panel text (2026-12-28) */
 .lf-lbl{font-size:12.5px;padding:4px 9px}
 .lf-kick,.lf-ph,.lf-ts,.lf-state,.lf-up,.lf-legend,.jg-fine{font-size:max(12px,.78rem)}
-:root[data-theme] :is(dialog,.of-modal,.fs-modal,.lf-dlg,[class*="-dlg"]) :is(h1,h2,h3,h4){color:#f0f4f7!important}
+/* Only actual dark game surfaces need light headings. Native dialogs in the
+   Engineering Labs are often white; styling every dialog dark made their
+   headings unreadable. Keep each light dialog's local text palette. */
+:root[data-theme] :is(.of-modal,.fs-modal,.lf-dlg,.hk-dlg,.hj-dlg,.pcx-dlg) :is(h1,h2,h3,h4){color:#f0f4f7!important}
+:root[data-theme="light"] .doe #drawer :is(h2,h3,h4,h5,h6){color:var(--ink,#18344b);font-weight:650}
+:root[data-theme="light"] .doe #drawer h2{font-weight:700}
+
+/* The shared light application palette also targets form labels. Keep labels
+   readable in the intentionally dark comparison/game dialogs. */
+html:root[data-theme="light"] body :is(.hj-dlg,.pcx-dlg,.fs-modal,.of-modal,.lf-dlg) label{color:#e4edf2!important}
+:root[data-theme="light"] .doe #track [aria-current="step"]>span{opacity:1}
+:root[data-theme="light"] .hj-dlg .lf-btn.pri{color:#102b3b!important}
+html:root[data-theme="light"] body .lf-panel em{color:#a6e9dc!important}
+/* When WebGL is unavailable the mobile game is a set of reading/decision
+   panels. Make the notice and the open panel flow normally instead of
+   obscuring the guide or its buttons with a floating warning. */
+@media(max-width:900px){
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden])){height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;gap:8px;padding:8px;overflow:visible}
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden]))>.lf-stage{position:relative;inset:auto;min-height:0;height:auto}
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden]))>.lf-stage>[id$="-nogl"]:not([hidden]){position:relative;inset:auto;transform:none;max-width:none;width:100%;padding:12px 14px;font-size:.88rem;line-height:1.5;box-sizing:border-box}
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden]))>.lf-topbar{position:relative;inset:auto;order:-1}
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden]))>.lf-panel.open{position:relative;inset:auto;width:100%;max-height:none;box-sizing:border-box}
+}
+@media(max-width:900px){
+ .hj-rounds{flex-wrap:wrap}
+ .hj-rounds .hj-rb{flex:0 0 30px}
+}
+@media(max-width:900px){
+ :is(#sd-app,#of-app,#jg-app,#rf-app):has(>.lf-stage>[id$="-nogl"]:not([hidden]))>.lf-stage canvas[hidden]{display:none!important}
+}
+/* A fallback notice belongs to the scene, not above active decision panels. */
+:is(#hj-nogl,#vm-nogl){z-index:0;pointer-events:none}

@@ -205,3 +205,19 @@ html:root[data-theme="light"] body .km-views a[aria-current="true"]{color:#fff!i
 /* Keep compact simulation actions legible on their existing mint and slate controls. */
 html:root[data-theme="light"] body .lf-mobile-run .lf-btn.pri{color:#102b3b!important}
 html:root[data-theme="light"] body [aria-current="step"]>span{opacity:1}
+
+/* Expanded assessments and consulting worksheets are also reading surfaces.
+   Contain wide data tables within their own scrollable region on small screens. */
+html:root[data-theme="light"] body[data-route="assessment"] details.pg-note{max-width:100%;overflow-x:auto}
+@media(max-width:760px){
+ html:root[data-theme="light"] body[data-route^="cf-"] .cfa-in{min-width:0;max-width:100%;overflow-x:auto}
+ html:root[data-theme="light"] body[data-route^="cf-"] .cfa .box9{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:root[data-theme="light"] body[data-route^="cf-"] .cfa .box9 :is(h5,span){overflow-wrap:anywhere}
+ html:root[data-theme="light"] body[data-route^="cf-"] .cfa .scroll{max-width:100%}
+}
+/* Primary analysis/decision buttons keep a dark teal fill on hover. Several
+   workspaces use a pale general hover state, which otherwise hides white text. */
+html:root[data-theme="light"] body button.primary:hover:enabled:not(:is(.hero *,.lf-app *,.pcx-page *,.fs-modal *)),
+html body:has(.stat-result) button.primary:hover:enabled{
+ background:var(--pk-teal-hover);color:#fff;border-color:var(--pk-teal-hover)
+}
