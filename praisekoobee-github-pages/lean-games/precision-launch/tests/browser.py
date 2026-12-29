@@ -11,6 +11,40 @@ with sync_playwright() as w:
  p.goto(sys.argv[1],wait_until='domcontentloaded')
  p.wait_for_selector('#s0')
  print(p.evaluate("!!document.getElementById('field').getContext('webgl2')"),flush=True)
+ assert p.locator('#controls input[type=range]:visible').count()==3
+ for level,n in [(0,4),(1,8),(2,16),(3,32),(4,64),(5,20)]:
+  p.select_option('#level',str(level))
+  p.click('nav [data-page=sheet]')
+  p.click('#generate')
+  assert p.locator('#grid tbody tr').count()==n
+  p.click('#batch')
+  p.click('nav [data-page=report]')
+  p.wait_for_selector('#apply')
+  if level==3:
+   assert '32 measured rows' in p.inner_text('#analysis')
+   p.click('#follow')
+   assert p.locator('#grid tbody tr').count()==20
+   p.click('#batch')
+   p.click('nav [data-page=report]')
+   p.click('#apply')
+   assert p.locator('#source option').count()==21
+   p.select_option('#source','0')
+   p.click('#confirmShots')
+   p.click('nav [data-page=sheet]')
+   with p.expect_download() as dl:p.click('#export')
+   assert len(dl.value.path().read_text().splitlines())==58
+ p.click('#choose')
+ p.locator('#choices input').nth(0).uncheck()
+ p.locator('#choices input').nth(5).check()
+ p.click('#accept')
+ p.click('nav [data-page=sheet]')
+ p.click('#generate')
+ assert p.locator('input[data-j="0"]').count()==0
+ p.click('#batch')
+ p.click('nav [data-page=report]')
+ p.wait_for_selector('#apply')
+ p.select_option('#level','4')
+ p.select_option('#mode','2')
  p.click('#fire')
  p.wait_for_function("document.getElementById('result').textContent!=='Ready'")
  p.click('nav [data-page=sheet]')

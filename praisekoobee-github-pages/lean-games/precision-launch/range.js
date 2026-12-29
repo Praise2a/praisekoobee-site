@@ -1,3 +1,4 @@
+import {target} from "./model.js?v=doe3"
 import * as T from '../vendor/three/three.module.min.js'
 export function range(canvas){
  const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
@@ -43,8 +44,9 @@ export function range(canvas){
   box(coal,i,4.85,-4,.07,.25,1.3,stands)
   box(white,i,4.91,-3.47,1.65,.05,.05,stands)
  }
- for(let i=0;i<5;i++)cyl(i%2?white:orange,7,.012+i*.004,0,1.05-i*.22,.004)
- cyl(coal,7,.75,-1.24,.023,1.5);box(orange,7.29,1.33,-1.24,.58,.33,.02)
+ const goal=new T.Group();scene.add(goal)
+ for(let i=0;i<5;i++)cyl(i%2?white:orange,7,.012+i*.004,0,1.05-i*.22,.004,goal)
+ cyl(coal,7,.75,-1.24,.023,1.5,goal);box(orange,7.29,1.33,-1.24,.58,.33,.02,goal)
  for(let i=1;i<=16;i++){
   const c=document.createElement('canvas');c.width=128;c.height=80
   const ctx=c.getContext('2d');ctx.fillStyle='#143542';ctx.fillRect(0,0,128,80);ctx.fillStyle='#fff';ctx.font='bold 49px Arial';ctx.textAlign='center';ctx.fillText(i+'m',64,63)
@@ -188,6 +190,7 @@ export function range(canvas){
   const a=x[2]*Math.PI/180,b=x[5]*Math.PI/180,l=x[1]/100
   swivel.rotation.y=-b;gun.rotation.z=a;barrel.scale.y=l;barrel.position.x=l/2;end.position.x=l;bore.scale.x=bore.scale.z=x[4]/14
   rig.position.set(-l*Math.cos(a)*Math.cos(b),0,-l*Math.cos(a)*Math.sin(b))
+  goal.position.set(target[0]-7,0,target[1])
   const wide=!!(side||shot)
   outdoor.forEach(o=>o.visible=wide);scene.background=wide?sky:studio
   floor.visible=contact.visible=!wide;sun.castShadow=!wide
@@ -211,7 +214,7 @@ export function range(canvas){
   if(!w||!h)return
   renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
   if(side||shot){
-   const d=Math.max(8,shot?.y[0]||0)
+   const d=Math.max(target[0]+1,8,shot?.y[0]||0)
    cam.position.set(d*.48,3,Math.max(5.6,(d+2)/cam.aspect*.1*13.4));cam.lookAt(d*.45,1,0)
   }else{
    const d=Math.max(2.04,2.22/cam.aspect),u=orbit+.36
@@ -230,8 +233,8 @@ function fallback(c){
  const g=c.getContext('2d')
  return (x,s,t)=>{
   c.width=900;c.height=460;g.fillStyle='#bee4ef';g.fillRect(0,0,900,460);g.save();g.translate(-240,30);g.scale(.52,.58);paintStand(g);g.restore();g.fillStyle='#398c78';g.fillRect(0,365,900,95)
-  const k=770/Math.max(8,s?.y[0]||0)
-  g.fillStyle='#fd7028';g.fillRect(80+6.65*k,364,.7*k,10)
+  const k=770/Math.max(target[0]+1,8,s?.y[0]||0)
+  g.fillStyle='#fd7028';g.fillRect(80+(target[0]-.35)*k,364,.7*k,10)
   g.fillStyle='#193545';g.fillRect(25,330,90,35);g.save();g.translate(70,332);g.rotate(-x[2]*Math.PI/180);g.fillRect(-35,-9,x[1]*1.8,18);g.restore()
   if(s){g.beginPath();for(let i=0;i<=80;i++){const [a,b]=s.at(i*t/80);g.lineTo(80+k*a,365-k*b)}g.stroke();g.fillStyle='gold';g.beginPath();g.arc(80+k*s.at(t)[0],365-k*s.at(t)[1],9,0,7);g.fill()}
  }
