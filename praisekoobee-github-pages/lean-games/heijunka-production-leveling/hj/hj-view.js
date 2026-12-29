@@ -51,7 +51,7 @@ HJV.create = function (canvas, stage, labelRoot, opts) {
   /* ---------- floor, walls, routes ---------- */
   const surround = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), new THREE.MeshStandardMaterial({ color: 0x4d5258, roughness: 1 })); surround.rotation.x = -Math.PI / 2; surround.position.y = -0.05; scene.add(surround);
   plantFloor(THREE, scene, { w: 100, d: 56, cx: 0, cz: 0, ppm: 16,
-    zones: [{ x: -1, z: -9, w: 66, d: 9 }, { x: 5, z: 9, w: 56, d: 9 }, { x: -26, z: 21, w: 20, d: 14, c: "rgba(38,44,50,.72)" }],
+    zones: [{ x: -1, z: -9, w: 66, d: 9 }, { x: 5, z: 9, w: 56, d: 9 }, { x: -26, z: 21, w: 20, d: 14, c: "0x3a424b" }],
     walkways: [{ x: -1, z: -17.5, w: 92, d: 1.6 }, { x: 0, z: 0, w: 70, d: 1.6 }],
     lines: [{ x0: -44, z0: 22, x1: 44, z1: 22, c: "#f1c232", wd: 0.2, dash: true }, { x0: -26, z0: 28, x1: -26, z1: 12, c: "#ffffff", wd: 0.15, dash: true }] });
   plantShell(THREE, scene, { w: 100, d: 56, cx: 0, cz: 0, h: 8, gate: { x0: -35, x1: -17 }, colEvery: 12.5 });

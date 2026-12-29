@@ -68,7 +68,7 @@ export function buildSite(THREE, scene, mergeGeometries, createFleet, fleet, red
     const c = document.createElement("canvas"); c.width = 256; c.height = 256; const g = c.getContext("2d"); g.textAlign = "center"; g.textBaseline = "middle";
     if (kind === "exit") { g.fillStyle = "#1f8f4e"; g.fillRect(0, 0, 256, 256); g.fillStyle = "#fff"; g.font = "700 74px sans-serif"; g.fillText("EXIT", 128, 128); }
     else if (kind === "ppe") { g.fillStyle = "#1f5fa8"; g.beginPath(); g.arc(128, 128, 118, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(128, 135, 56, Math.PI, 0); g.fill(); g.fillRect(60, 135, 136, 18); }
-    else { g.fillStyle = "#f1c232"; g.beginPath(); g.moveTo(128, 14); g.lineTo(246, 230); g.lineTo(10, 230); g.closePath(); g.fill(); g.fillStyle = "#10222c"; g.font = "700 120px sans-serif"; g.fillText("!", 128, 160); }
+    else { g.fillStyle = "#f1c232"; g.beginPath(); g.moveTo(128, 14); g.lineTo(246, 230); g.lineTo(10, 230); g.closePath(); g.fill(); g.fillStyle = "#171513"; g.font = "700 120px sans-serif"; g.fillText("!", 128, 160); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); m.position.set(x, y, ZB + 0.06); scene.add(m);
   }
   sign(-12.2, 6.2, 1.5, "ppe"); sign(-0.5, 6.2, 1.5, "warn"); sign(14.5, 6.2, 1.5, "ppe"); sign(28.5, 6.4, 1.7, "exit"); sign(-23.5, 6.2, 1.5, "warn");
