@@ -10,3 +10,4 @@
 #analysis td,#history td{border-bottom:0;padding-block:4px}
 #analysis svg{background:white;border:1px solid #c2ccd6;color:#153e74}
 @media print{#analysis details>*{display:block}#analysis .scroll{overflow:visible}#setup button{display:none}}
+#setup strong{color:#134354;font-size:15px}
