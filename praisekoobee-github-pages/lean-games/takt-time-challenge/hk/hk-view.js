@@ -6,7 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { create as createFleet } from "/lean-games/vendor/fleet/lg-fleet.js";
 import { applySky } from "/lean-games/lg-sky.js";
-import { buildSite } from "./hk-site.js?v=hk41";
+import { buildSite } from "./hk-site.js?v=hk42";
 import { plantFloor, plantShell } from "/lean-games/lg-plant.js?v=lab1";
 
 export const X = [-11.4, -3.8, 3.8, 11.4];            // the four operator stations
@@ -107,16 +107,17 @@ export function createView(canvas, stage) {
   function person(vestC, hatC, skin) {
     const g = new THREE.Group(), M = (c, r, m) => new THREE.MeshStandardMaterial({ color: c, roughness: r === undefined ? 0.7 : r, metalness: m || 0 }), add = (geo, mat, x, y, z, par) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; (par || g).add(o); return o; };
     const dark = M(0x232b33), shirt = M(0xe9eef1), vest = M(vestC, 0.55), skinM = M(skin, 0.6), hat = M(hatC, 0.35, 0.05);
-    [-0.14, 0.14].forEach((dx) => { add(new THREE.CapsuleGeometry(0.115, 0.62, 4, 10), dark, dx, 0.46, 0); add(new THREE.BoxGeometry(0.2, 0.1, 0.34), M(0x15191d), dx, 0.05, -0.05); });
+    [-0.14, 0.14].forEach((dx) => { add(new THREE.CapsuleGeometry(0.115, 0.62, 4, 10), dark, dx, 0.46, 0); const boot = add(new THREE.CapsuleGeometry(0.095, 0.2, 4, 10), M(0x2b2420, 0.55), dx, 0.07, -0.07); boot.rotation.x = Math.PI / 2; boot.scale.set(1.15, 1, 1.15); add(new THREE.CylinderGeometry(0.125, 0.125, 0.22, 12), M(0x2b2420, 0.55), dx, 0.2, 0); });
+    add(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 18), M(0x15191d, 0.5), 0, 0.82, 0).scale.set(1, 1, 0.7); add(new THREE.BoxGeometry(0.14, 0.16, 0.08), M(0x4a3a2a, 0.7), 0.22, 0.78, 0.12);
     add(new THREE.CapsuleGeometry(0.27, 0.34, 4, 12), shirt, 0, 1.18, 0).scale.set(1, 1, 0.68);
     add(new THREE.CapsuleGeometry(0.295, 0.26, 4, 12), vest, 0, 1.15, 0).scale.set(1, 1, 0.76);
     const stripe = add(new THREE.TorusGeometry(0.29, 0.03, 6, 20), M(0xeaf3ff, 0.3, 0.2), 0, 1.0, 0); stripe.rotation.x = Math.PI / 2; stripe.scale.set(1, 0.76, 1);
     const refl = M(0xeaf3ff, 0.3, 0.2); [-0.12, 0.12].forEach((dx) => add(new THREE.BoxGeometry(0.06, 0.5, 0.02), refl, dx, 1.18, 0.205)); add(new THREE.BoxGeometry(0.5, 0.06, 0.02), refl, 0, 1.02, 0.215); add(new THREE.BoxGeometry(0.42, 0.05, 0.02), refl, 0, 1.3, 0.205); add(new THREE.BoxGeometry(0.2, 0.2, 0.03), M(0x232b33), 0, 1.5, 0.19);
     add(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 10), skinM, 0, 1.55, 0);
-    add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0);
+    add(new THREE.SphereGeometry(0.17, 18, 14), skinM, 0, 1.7, 0); [-1, 1].forEach((sd) => add(new THREE.SphereGeometry(0.04, 8, 6), skinM, sd * 0.17, 1.69, 0)); add(new THREE.SphereGeometry(0.19, 14, 8, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.4), M(0x3a2c22, 0.9), 0, 1.7, -0.03);
     const dome = add(new THREE.SphereGeometry(0.2, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, 1.73, 0); add(new THREE.CylinderGeometry(0.235, 0.235, 0.025, 20), hat, 0, 1.735, -0.02); add(new THREE.BoxGeometry(0.34, 0.05, 0.16), hat, 0, 1.745, -0.2); add(new THREE.BoxGeometry(0.26, 0.06, 0.04), M(0x232b33), 0, 1.7, 0.19); add(new THREE.BoxGeometry(0.1, 0.16, 0.03), M(0x232b33), 0, 1.66, 0.18); void dome;
     add(new THREE.BoxGeometry(0.3, 0.07, 0.04), M(0x9fd8ee, 0.1, 0.1), 0, 1.7, -0.165);
-    const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.08, 10, 8), M(0x2f6f9f), 0, -0.34, 0, fo); return { sh, fo }; });
+    const arms = [-1, 1].map((sd) => { const sh = new THREE.Group(); sh.position.set(sd * 0.34, 1.4, 0); g.add(sh); add(new THREE.SphereGeometry(0.1, 10, 8), vest, 0, 0, 0, sh); add(new THREE.CapsuleGeometry(0.075, 0.3, 4, 8), shirt, 0, -0.22, 0, sh); const fo = new THREE.Group(); fo.position.set(0, -0.42, 0); sh.add(fo); add(new THREE.CapsuleGeometry(0.065, 0.26, 4, 8), shirt, 0, -0.14, 0, fo); add(new THREE.SphereGeometry(0.095, 12, 10), M(0x1f2a33, 0.6), 0, -0.34, 0, fo); return { sh, fo }; });
     g.userData.arms = arms; return g;
   }
   const workers = X.map((x, i) => { const g = person([0xf1c232, 0x1cb9aa, 0xf08a3c, 0x7cc4ff][i], [0xf4f4f4, 0xffd24d, 0xf4f4f4, 0xcfeeff][i], SK[i]); g.position.set(x - 0.2, 0, 0.9); g.scale.setScalar(1.5); scene.add(g); return { g, arms: g.userData.arms, active: 0.1, ph: i * 1.7 }; });
