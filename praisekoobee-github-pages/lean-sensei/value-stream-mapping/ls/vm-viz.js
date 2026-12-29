@@ -2,7 +2,7 @@
 (function (g) {
   var JD = g.JD = g.JD || {}, V = JD.viz, M = JD.vm, col = V.colors, tx = V.txt, rc = V.rect, esc = V.esc;
   /* Maps are drawn dark-on-warm-white so the builder, the comparison, the lesson figures, the export and print all read the same way in either theme. */
-  var BG = '#FFFCF7', PANEL = '#F3ECDD';
+  var BG = '#FFFFFF', PANEL = '#F3ECDD';
   var col = { ink: '#29241F', mut: '#51483D', line: '#29241F', acc: '#74551F', green: '#285943', yellow: '#8A5E0C', red: '#A8321F', blue: '#1F5F8F', gold: '#B8975A', tint: '#FBF0D4' };
   function f1(x) { return isFinite(x) ? (Math.round(x * 10) / 10).toString() : '?'; }
   function f2(x) { return isFinite(x) ? (Math.round(x * 100) / 100).toString() : '?'; }
@@ -143,6 +143,7 @@
       var rr = kbRoute(m, l, a, b2, idx), dk = poly(rr.pts);
       return '<g data-link="' + esc(l.id) + '"' + (o && o.selLink === l.id ? ' filter="drop-shadow(0 0 3px #B8975A)"' : '') + '><path d="' + dk + '" fill="none" stroke="#29241F" stroke-width="1.5" stroke-linejoin="miter" marker-end="url(#vmA)"/>' + (rr.cd && !l.nocard ? kbCard(rr.cd[0], rr.cd[1], l.kind === 'kbw') : '') + (o && o.interactive ? '<path class="vm-hit" d="' + dk + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';
     }
+    if (l.kind === 'info' && (a.type === 'control' || a.type === 'customer' || b2.type === 'supplier')) { l = Object.assign({}, l, { kind: 'einfo' }); } /* orders, forecasts and MRP schedules are electronic: zigzag */
     var k = anchor(a, b2), x1 = k[0], y1 = k[1], x2 = k[2], y2 = k[3], d, st = '', mk = '', extra = '', pts, isInfo = l.kind === 'info' || l.kind === 'einfo', ctlLine = a.type === 'control' || b2.type === 'control';
     if (k[4] === 'h') { var pad = 3; x1 += x2 > x1 ? pad : -pad; x2 += x2 > x1 ? -pad : pad; pts = [[x1, y1], [x2, y2]]; }
     else if (ctlLine && (a.type === 'customer' || a.type === 'supplier' || b2.type === 'customer' || b2.type === 'supplier')) {
@@ -151,7 +152,11 @@
       pts = fac === a ? [[fx, fy], [fx, cy], [cx, cy]] : [[cx, cy], [fx, cy], [fx, fy]];
     } else if (a.type === 'control' && b2.type === 'process') {
       /* production control to a process: down from the control box, across above the bursts, then straight into the top of the header */
-      var kzn = m.nodes.filter(function (q) { return q.type === 'kaizen' && Math.abs(q.x - b2.x) < 30; })[0], tx0 = b2.x + (kzn && kzn.x < b2.x ? 46 : -49), bus = a.y + 52 + (idx % 5) * 13; pts = [[Math.max(a.x - 50, Math.min(a.x + 50, tx0)), a.y + 20], [Math.max(a.x - 50, Math.min(a.x + 50, tx0)), bus], [tx0, bus], [tx0, b2.y - 19]];
+      var kzn = m.nodes.filter(function (q) { return q.type === 'kaizen' && Math.abs(q.x - b2.x) < 30; })[0], tx0 = b2.x + (kzn && kzn.x < b2.x ? 46 : -49), side = tx0 < a.x ? -1 : 1;
+      /* lines to the same side leave the box and run across so that none cross: the farthest target takes the highest bus and the outermost start */
+      var sibs = m.links.filter(function (q) { var qb = M.node(m, q.to); return q.from === a.id && qb && qb.type === 'process' && (qb.x < a.x ? -1 : 1) === side; }).map(function (q) { return Math.abs(M.node(m, q.to).x - a.x); }).sort(function (u, v) { return v - u; });
+      var rk = Math.max(0, sibs.indexOf(Math.abs(b2.x - a.x))), ns = sibs.length, bus = a.y + 44 + rk * 13, sx0 = a.x + side * (ns > 1 ? 46 - rk * (38 / (ns - 1)) : 24);
+      pts = [[sx0, a.y + 20], [sx0, bus], [tx0, bus], [tx0, b2.y - 19]];
     } else {
       if (a.type === 'process' && k[4] === 'v' && b2.y < a.y) { y1 = a.y - 18; }
       if (b2.type === 'process' && k[4] === 'v' && b2.y > a.y) { y2 = b2.y - 19; }
@@ -183,7 +188,7 @@
     if (isInfo) {
       var ltxt = l.label || (a.type === 'customer' ? 'Customer orders' : (b2.type === 'supplier' ? supLabel(m, b2) : (a.type === 'control' && b2.type === 'level' ? 'Mix pattern' : (a.type === 'control' && idx === firstSched(m) ? 'Schedule' : ''))));
       if (ltxt) { var bl = -1, bi = 0, ii, LL; for (ii = 0; ii < pts.length - 1; ii++) { LL = Math.hypot(pts[ii + 1][0] - pts[ii][0], pts[ii + 1][1] - pts[ii][1]); if (LL > bl) { bl = LL; bi = ii; } }
-        var lx = pts[bi][0] + (pts[bi + 1][0] - pts[bi][0]) * 0.2, ly = pts[bi][1] + (pts[bi + 1][1] - pts[bi][1]) * 0.2, lw = ltxt.length * 5.3 + 12;
+        var lf = (a.type === 'control' && b2.type === 'process') ? 0.5 : 0.2, lx = pts[bi][0] + (pts[bi + 1][0] - pts[bi][0]) * lf, ly = pts[bi][1] + (pts[bi + 1][1] - pts[bi][1]) * lf, lw = ltxt.length * 5.3 + 12;
         lab = '<rect x="' + (lx - lw / 2).toFixed(1) + '" y="' + (ly - 8).toFixed(1) + '" width="' + lw.toFixed(1) + '" height="16" fill="' + BG + '" stroke="#29241F" stroke-width="0.9"/>' + T(lx, ly + 3.5, ltxt, { size: 9.5 }); }
     }
     return '<g data-link="' + esc(l.id) + '"' + sel + '>' + body + lab + (o && o.interactive ? '<path class="vm-hit" d="' + d + '" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" style="cursor:pointer"/>' : '') + '</g>';

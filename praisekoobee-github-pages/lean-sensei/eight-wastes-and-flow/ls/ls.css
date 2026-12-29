@@ -175,7 +175,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 
 /* ---- Jidoka additions ---- */
 .jd-svg{display:block;width:100%;height:auto;max-width:100%}
-.fig .jd-svg{max-width:780px}
+.fig .jd-svg{max-width:980px}
 .jd-simgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:24px;align-items:start}
 .jd-controls{background:var(--panel);border:1px solid var(--line);padding:16px;display:grid;gap:12px}
 .jd-controls input[type=range]{width:100%}
