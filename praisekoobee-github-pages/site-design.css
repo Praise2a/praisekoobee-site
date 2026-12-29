@@ -221,3 +221,68 @@ html:root[data-theme="light"] body button.primary:hover:enabled:not(:is(.hero *,
 html body:has(.stat-result) button.primary:hover:enabled{
  background:var(--pk-teal-hover);color:#fff;border-color:var(--pk-teal-hover)
 }
+
+/* ---- Polish layer 2026-12-29: spacing, card consistency, link and panel finish.
+   Appearance only. No wording, data, scripts or game/simulation styles. ---- */
+html:root[data-theme="light"] body{--pk-ease:cubic-bezier(.2,.7,.2,1)}
+html:root[data-theme="light"] body :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid #1cb9aa;outline-offset:2px;border-radius:6px}
+html:root[data-theme="light"] body a.pk-more,html:root[data-theme="light"] body .cs-more a,html:root[data-theme="light"] body .pk-sec>.wrap>a:not([class]){color:var(--pk-teal);font-weight:650;text-decoration:none;border-bottom:1.5px solid rgba(9,109,100,.35);transition:border-color .15s}
+html:root[data-theme="light"] body :is(.cs-more a):hover{border-bottom-color:var(--pk-teal)}
+/* Home: hero figures sit on a quiet glass panel instead of floating between hairlines */
+html:root[data-theme="light"] body .pk-metrics{background:rgba(255,255,255,.055);border:1px solid rgba(139,225,209,.22);border-radius:16px;padding:10px 6px;backdrop-filter:blur(2px)}
+html:root[data-theme="light"] body .pk-metrics li{padding-top:22px;padding-bottom:22px}
+html:root[data-theme="light"] body .pk-metrics span{letter-spacing:.14em;font-size:11.5px;font-weight:600;color:#c9e0e8;margin-top:6px;display:block}
+/* Home: every three-up card row shares one card shape */
+html:root[data-theme="light"] body .pk-paths{gap:20px;border:0;background:none}
+html:root[data-theme="light"] body .pk-path,html:root[data-theme="light"] body .pk-path+.pk-path{background:#fff;border:1px solid var(--pk-border);border-radius:var(--pk-radius);box-shadow:var(--pk-shadow);transition:transform .2s var(--pk-ease),box-shadow .2s,border-color .2s}
+html:root[data-theme="light"] body .pk-path:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:var(--pk-shadow-hover);border-color:#83bdb6;background:#fff}
+html:root[data-theme="light"] body .pk-path h3{font-weight:700;letter-spacing:-.02em}
+html:root[data-theme="light"] body .pk-path .go{margin-top:auto;padding-top:18px;font-weight:700;letter-spacing:.08em}
+html:root[data-theme="light"] body .cs-grid{align-items:stretch}
+html:root[data-theme="light"] body .cs-card{display:flex;flex-direction:column;padding:26px 26px 24px;transition:transform .2s var(--pk-ease),box-shadow .2s,border-color .2s}
+html:root[data-theme="light"] body .cs-card:hover{transform:translateY(-3px);box-shadow:var(--pk-shadow-hover);border-color:#83bdb6}
+html:root[data-theme="light"] body .cs-card b{font-weight:700;letter-spacing:-.022em;font-size:1.28rem;line-height:1.3;color:var(--pk-text)}
+html:root[data-theme="light"] body .cs-card small{display:block;margin:10px 0 22px;font-size:15px;line-height:1.6;color:var(--pk-secondary)}
+html:root[data-theme="light"] body .cs-card .go{margin-top:auto;font-weight:700}
+html:root[data-theme="light"] body .cs-card .eyebrow{margin-bottom:10px}
+/* Framework tiles: one title weight, one rhythm */
+html:root[data-theme="light"] body a.pk-fw{border-radius:var(--pk-radius);box-shadow:var(--pk-shadow)}
+html:root[data-theme="light"] body a.pk-fw b{font-weight:700;letter-spacing:-.02em;color:var(--pk-text)}
+html:root[data-theme="light"] body a.pk-fw.on{border-color:var(--pk-teal);background:linear-gradient(180deg,#fff,#f0f9f7)}
+html:root[data-theme="light"] body a.pk-fw.on b{color:var(--pk-teal)}
+/* Selected-framework panel */
+html:root[data-theme="light"] body .pk-detail{background:#fff;border:1px solid var(--pk-border);border-left:4px solid var(--pk-teal);border-radius:var(--pk-radius);box-shadow:var(--pk-shadow);padding:28px 32px}
+html:root[data-theme="light"] body .pk-detail h3{letter-spacing:-.025em;font-weight:700}
+html:root[data-theme="light"] body .pk-detail .pk-link{display:inline-flex;align-items:center;padding:12px 18px;background:var(--pk-teal);color:#fff;border-radius:8px;font-weight:700;letter-spacing:.06em;font-size:.72rem}
+html:root[data-theme="light"] body .pk-detail .pk-link:hover{background:var(--pk-teal-hover);text-decoration:none}
+/* Learning Hub block on Home: link lists as tidy tiles */
+html:root[data-theme="light"] body .pk-hubgrid{gap:22px}
+html:root[data-theme="light"] body .pk-hubgrid>div,html:root[data-theme="light"] body .pk-hubgrid>div+div{border-left:0;padding:22px 24px;background:#fff;border:1px solid var(--pk-border);border-radius:var(--pk-radius);box-shadow:var(--pk-shadow)}
+html:root[data-theme="light"] body .pk-hubgrid>div.pk-games{background:linear-gradient(160deg,#102b41,#173d50);border-color:#173d50;margin-right:0}
+html:root[data-theme="light"] body .pk-hubgrid a:not(.btn){text-decoration:none}
+html:root[data-theme="light"] body .pk-hubgrid a:not(.btn) b{color:var(--pk-teal);font-weight:680;display:block}
+html:root[data-theme="light"] body .pk-hubgrid a:not(.btn) small{color:var(--pk-secondary);font-weight:400;display:block;margin-top:2px}
+html:root[data-theme="light"] body .pk-hubgrid a:not(.btn):hover b{text-decoration:underline;text-underline-offset:3px}
+html:root[data-theme="light"] body .pk-hubgrid .pk-games{border-radius:10px;border-top-width:3px}
+html:root[data-theme="light"] body .pk-hubgrid .pk-games a:not(.btn){color:inherit!important}
+html:root[data-theme="light"] body .pk-metrics{border-top-width:1px}
+html:root[data-theme="light"] body .pk-metrics li{border-top:0!important;border-bottom:0!important}
+html:root[data-theme="light"] body .pk-metrics li:nth-child(n+3){border-top:1px solid rgba(139,225,209,.18)!important}
+html:root[data-theme="light"] body .pk-metrics::before,html:root[data-theme="light"] body .pk-metrics::after{display:none}
+html:root[data-theme="light"] body .pk-cases-sec :is(h2,h3):not(.cs-card *){font-weight:700;letter-spacing:-.03em}
+html:root[data-theme="light"] body #h-cases{font-weight:700!important;font-size:clamp(1.6rem,2.6vw,2.1rem)!important;letter-spacing:-.03em;margin:8px 0 26px!important}
+/* Learning Hub: role pathways as cards, friendlier search and filters */
+html:root[data-theme="light"] body .hx-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;border:0}
+html:root[data-theme="light"] body .hx-path,html:root[data-theme="light"] body .hx-path+.hx-path{background:#fff;border:1px solid var(--pk-border);border-radius:var(--pk-radius);box-shadow:var(--pk-shadow);padding:24px 26px 26px;min-width:0}
+html:root[data-theme="light"] body .hx-path h3{font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+html:root[data-theme="light"] body .hx-path ol{margin:14px 0 0;padding-left:22px}
+html:root[data-theme="light"] body .hx-path li{margin:7px 0;padding-left:2px}
+html:root[data-theme="light"] body .hx-path li::marker{color:var(--pk-teal);font-weight:700}
+html:root[data-theme="light"] body .hx-path a{color:var(--pk-text);text-decoration:none;border-bottom:1px solid rgba(9,109,100,.35);transition:color .15s,border-color .15s}
+html:root[data-theme="light"] body .hx-path a:hover{color:var(--pk-teal);border-bottom-color:var(--pk-teal)}
+html:root[data-theme="light"] body .hx-search input{border-radius:10px;border:1px solid #afc2ce;box-shadow:var(--pk-shadow);padding:15px 18px;background:#fff}
+html:root[data-theme="light"] body .hx-search input:focus{border-color:var(--pk-teal);outline:3px solid rgba(28,185,170,.3);outline-offset:0}
+html:root[data-theme="light"] body .hx-search label{font-weight:650;letter-spacing:.09em;font-size:12px;color:var(--pk-secondary)}
+html:root[data-theme="light"] body .hx-types button{border-radius:999px;border:1px solid #bccdd6;background:#fff;color:var(--pk-text);padding:8px 16px;font-weight:600;transition:background .15s,border-color .15s}
+html:root[data-theme="light"] body .hx-types button:hover{border-color:var(--pk-teal);background:#f0f9f7}
+html:root[data-theme="light"] body .hx-types button[aria-pressed="true"],html:root[data-theme="light"] body .hx-types button.on{background:var(--pk-teal);border-color:var(--pk-teal);color:#fff}
