@@ -1,3 +1,4 @@
+import {issue,carry,movement} from './inventory.mjs'
 import {labor,eligible,skilled,active} from './crew.mjs'
 import {conflicts,book,week} from "./planning.mjs"
 import {taskCost,taskMinutes} from './pm.mjs'
@@ -52,8 +53,8 @@ export function action(s,o,tech,when,permit=false){
   const conflict=conflicts(s,o,{...o,when:s.h},true).critical
   if(conflict.length)return conflict.join(' ')
   if((s.staff[o.tech].inspectionUntil??0)>s.h||s.staff[o.tech].away>s.h||s.orders.some(p=>p.tech===o.tech&&p.state===3))return 'Technician unavailable.'
-  if(!s.stock[o.part])return 'Part unavailable. Order from Stores.'
-  s.stock[o.part]--;o.start=s.h;o.end=s.h+o.duration
+  const error=issue(s,o);if(error)return error
+  o.start=s.h;o.end=s.h+o.duration
   const wage=labor(s,s.staff[o.tech],s.h,o.duration)
   o.cost=wage.charge;o.extra=wage.extra
   o.skill=s.staff[o.tech].skill
@@ -81,7 +82,7 @@ export function fault(s,a){
  a.fail++;a.stop=true;s.fail++;a.lives.push(a.life);a.life=0
  const o=request(s,a.i)
  if(o.kind!=='Repair'){
-  delete o.clearance
+  delete o.clearance;o.reserved=false
   if(s.frozen?.[week(o.when)])(s.exceptions??=[]).push({at:s.h,id:o.id,from:o.when,to:s.h})
   Object.assign(o,{part:bad(a),state:0,kind:'Repair',tech:-1,when:s.h,tool:0,after:0,window:0,due:s.h+8})
  }
@@ -91,7 +92,7 @@ export function step(s){
  let alert=false
  const before=s.good,oldDown=s.down
  for(const a of s.assets)if(!a.stop&&due(a))a.dueAt??=s.h
- for(const d of s.deliveries)if(!d.received&&d.eta<=s.h){s.stock[d.part]+=d.qty;d.received=true;log(s,parts[d.part]+' received')}
+
  const jobs=new Map(s.orders.filter(o=>o.state<5).map(o=>[o.i,o]))
  if(s.auto){
   for(const a of s.assets){
@@ -126,7 +127,9 @@ export function step(s){
   const gross=1.8*s.load/100*(1-Math.max(0,worst-65)*.003)
   for(const a of group)a.tonnes=(a.tonnes??0)+gross; s.total+=gross;s.good+=gross*(.992-Math.max(0,worst-65)*.001)
  }
+ carry(s)
  s.h++
+ for(const d of s.deliveries)if(!d.received&&!d.cancelled&&d.eta<=s.h){movement(s,d.part,d.qty,d.source||'Delivery');d.received=true;log(s,parts[d.part]+' received')}
  for(const a of s.assets){
   if(!a.stop&&due(a)&&a.dueAt==null){
    a.dueAt=s.h

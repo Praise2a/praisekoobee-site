@@ -1,3 +1,4 @@
+import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs'
 import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs'
 import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs'
 import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs'
@@ -112,7 +113,7 @@ function orders(){
  return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Open planner','go','Planner')+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
  jobs().map(o=>{
  const a=s.assets[o.i],n=o.id
- return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>skilled(t,o.part%3)&&active(t,s.h)&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
+ return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+(o.state<3?btn(o.reserved?'Release part':'Reserve part','reserve',o.id):'')+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>skilled(t,o.part%3)&&active(t,s.h)&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
  ([1,4].includes(o.state)?'<label><input type="checkbox" id="ok'+n+'"> '+(o.state===1?'Simulated permit, isolation and crew qualifications reviewed':'Simulated acceptance test passed and handback approved')+'</label>':'')+
  (o.state===3?'Complete at '+date(s,o.end):btn(['Plan','Authorize','Start','','Verify and close'][o.state],'work',n,'primary')))
  }).join('')+box('Work history',table('WO|Asset|Task|State|Start hour|Finish hour|Labor',s.orders.slice().reverse().map(o=>[o.id,tag(o.i),o.kind,stages[o.state],o.start??'—',o.closed??'—',money(o.cost||0)])))
@@ -257,6 +258,22 @@ function staffPage(){
  }))+'<p>Repeat repairs flag a need for review. They do not establish technician fault.</p>')
 }
 
+let sku=0
+function stockPage(){
+ const rows=classify(s),x=rows.find(r=>r.i===sku),out=rows.reduce((n,r)=>n+r.issued,0)
+ return box('Inventory · '+money(sum(rows.map(r=>r.value)))+' at standard cost',
+ '<p>Carrying expense '+money(s.carrying||0)+' · '+(s.stockouts||0)+' stockouts · '+out+' issues. Holding expense is an economic estimate outside the cash budget.</p>'+
+ table('Part|Type|On hand|Reserved|Free|Open jobs|Inbound|Position|Order suggestion',rows.map(r=>[btn(parts[r.i],'sku',r.i,r.i===sku?'active':''),types[r.type],s.stock[r.i],r.reserved,r.free,r.pending.length,r.incoming,r.position,r.order||'—']))+
+ btn('Purchase stock','go','Purchasing')+btn('Movement CSV','movesCSV'))+
+ cols(box(parts[sku]+' · stock policy',select('spareClass',types,x.type)+field('Min',x.min,0)+field('Max',x.max)+field('Safety',x.safety,0)+field('LeadDays',x.lead)+field('DemandPerYear',x.annual,0)+field('OrderFee',x.fee,0)+field('HoldingPercent',x.holding)+btn('Save policy','stockPolicy')),
+ box('Replenishment calculation','<p>Economic order quantity = √(2DS/H) → '+x.eoq+' units. D = '+x.annual+' per year, S = '+money(x.fee)+' per order and H = $'+num(prices[sku]*x.holding/100,2)+' per unit-year.</p><p>Reorder point = '+x.annual+' × '+x.lead+' / 365 + '+x.safety+' → '+x.rop+' units, rounded up. Position includes inbound stock less all pending demand. Order suggestions respect maximum position.</p>'))+
+ box('Count and repair · '+parts[sku],field('Count',s.stock[sku],0)+btn('Post count','countStock')+' · '+(s.cores?.[sku]||0)+' cores '+btn('Rebuild one · 72 h · '+money(prices[sku]*.35),'rebuild')+
+ table('WO|Asset|Due|Material assignment',x.pending.map(o=>[o.id,tag(o.i),date(s,o.due),btn(o.reserved?'Release':'Reserve','reserve',o.id)])))+
+ box('ABC and XYZ analysis',table('Part|Annual demand value|ABC|Issues|CV|XYZ',rows.map(r=>[parts[r.i],money(r.annualValue),r.abc,r.issued,pct(r.cv),r.xyz]))+
+ '<p>Annual demand value ranks items into A, B and C using cumulative shares before each item of 80% and 95%. XYZ uses the coefficient of variation of 12 consecutive 730-hour issue counts. X ≤ 50%, Y ≤ 100%, Z above 100%. A full year with positive demand is required.</p>')+
+ box('Stock movements',table('Date|Part|Change|Balance|Source',(s.moves||[]).slice(-100).reverse().map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,esc(r)])))
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -274,7 +291,8 @@ function content(a){
  case 'Planner':return planner()
  case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
  case 'Workforce':return staffPage()
- case 'Stores':case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts)+field('Quantity',5,1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
+ case 'Stores':return stockPage()
+ case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts,sku)+field('Quantity',Math.min(200,ledger(s,sku).order||5),1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
  default:return learning(a)
@@ -433,6 +451,12 @@ document.addEventListener('click',e=>{
  if(reason)return note(reason)
  person=s.staff.length-1;log(s,s.staff[person].name+' joined the crew');note('Added '+s.staff[person].name);break
  }
+ case 'sku':sku=i;break
+ case 'stockPolicy':note(configureStock(s,sku,{min:val('Min'),max:val('Max'),lead:val('LeadDays'),safety:val('Safety'),annual:val('DemandPerYear'),fee:val('OrderFee'),holding:val('HoldingPercent'),type:val('spareClass')})||'Stock policy saved.');break
+ case 'countStock':note(reconcile(s,sku,val('Count'))||'Cycle count recorded.');break
+ case 'reserve':note(reserve(s,s.orders[i-1])||'Reservation updated.');break
+ case 'rebuild':note(refurbish(s,sku)||'Rebuild booked.');break
+ case 'movesCSV':return download('moves.csv',['Date,Part,Change,Balance,Reason',...(s.moves||[]).map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,r].join(','))].join('\n'),'text/csv')
  case 'buy':if(!Number.isInteger(val('Quantity'))||val('Quantity')<1||val('Quantity')>200)return note('Use 1–200 whole units.')
  buy(s,val('part'),val('Quantity'),val('supplier'));break
  case 'upgrade':unit.upgraded=true;s.cost[3]+=4500;break
@@ -453,7 +477,7 @@ document.addEventListener('click',e=>{
  case 'next':lesson=(lesson+1)%lessons.length;break
  case 'answer':if(!$('Answer').value||Math.abs(val('Answer')-Number(lessons[lesson][2]))>.001){$('feedback').textContent='Review the method · '+lessons[lesson][3];return}
  if(!s.done.includes(lesson))s.done.push(lesson);note('Correct · lesson passed.');break
- case 'fault':case 'shortage':id=val('equipment');if(a==='fault')fault(s,s.assets[id]);else s.stock[bad(s.assets[id])]=0;tab='Plant overview';break
+ case 'fault':case 'shortage':id=val('equipment');if(a==='fault')fault(s,s.assets[id]);else note(reconcile(s,bad(s.assets[id]),0,'Instructor adjustment'));tab='Plant overview';break
  case 'new':if(!$('start').value||val('Budget')<=0||!confirm('Replace this local campaign? Download a backup first to keep it.'))return
  s=create($('start').value,val('Seed'));s.budget=val('Budget');id=3;tab='Plant overview';break
  case 'backup':return download('campaign.json',JSON.stringify(s),'application/json')

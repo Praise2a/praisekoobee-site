@@ -46,6 +46,8 @@ with sync_playwright() as w:
    p.fill("#ContractDays","7");click("hire")
    assert "Contractor 15" in p.inner_text("#page")
    click("crew")
+  if name=='Stores':
+   click('stockPolicy');click('countStock');assert 'Cycle count recorded' in p.inner_text('#msg')
   if name=='Statistics':click('calc');click('compare')
  p.reload();p.wait_for_selector('#strip button')
  page('Academy');assert '1 / 70' in p.inner_text('#page')

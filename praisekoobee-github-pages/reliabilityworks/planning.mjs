@@ -39,7 +39,7 @@ export function conflicts(s,o,p,executing=false){
   if(other.tech===tech)critical.push('Technician conflict with WO '+other.id+'.')
   if(tool&&other.tool===tool)critical.push('Shared tool booked on WO '+other.id+'.')
  }
- if(s.stock[o.part]<=booked.filter(x=>x.state<3&&x.part===o.part&&(x.when<when||x.when===when&&x.id<o.id)).length)warnings.push('Check material shortage.')
+ if(!o.reserved&&s.stock[o.part]<=s.orders.filter(x=>x.id!==o.id&&x.state<3&&x.part===o.part&&(x.reserved||(x.state>0&&(x.when<when||x.when===when&&x.id<o.id)))).length)warnings.push('Check material shortage.')
  if(end>o.due)warnings.push('Expected finish beyond deadline.')
  if(o.state<2)warnings.push('Clearance pending.')
  if(s.frozen?.[week(when)]&&!s.frozen[week(when)].some(x=>x.id===o.id))warnings.push('Addition to frozen schedule.')
