@@ -1,13 +1,13 @@
 /* The live turnaround is distinct from the optional standalone schedule exercise.
    It uses ordinary campaign work orders, personnel, permits, clock and ledger.
    All authorizations and inspections below refer to the fictional simulation. */
-import {request,action,step,tag,bad,log} from './engine.mjs?v=rw5'
-import {assetLine,assetMaster,operational,serviceCatalog,editWork,reviewRequest,requiredMaterials,workCrew,workTools} from './asset-core.mjs?v=rw5'
-import {eligible,skilled,active,recruit,workday} from './crew.mjs?v=rw5'
-import {book,conflicts,duration,finishOf,startOf,week,overlap} from './planning.mjs?v=rw5'
-import {reserve} from './inventory.mjs?v=rw5'
-import {bookExclusion} from './enterprise.mjs?v=rw5'
-import {approvePermit,handback} from './risk-system.mjs?v=rw5'
+import {request,action,step,tag,bad,log} from './engine.mjs?v=rw6'
+import {assetLine,assetMaster,operational,serviceCatalog,editWork,reviewRequest,requiredMaterials,workCrew,workTools} from './asset-core.mjs?v=rw6'
+import {eligible,skilled,active,recruit,workday} from './crew.mjs?v=rw6'
+import {book,conflicts,duration,finishOf,startOf,week,overlap} from './planning.mjs?v=rw6'
+import {reserve} from './inventory.mjs?v=rw6'
+import {bookExclusion} from './enterprise.mjs?v=rw6'
+import {approvePermit,handback,documentedPermitGate} from './risk-system.mjs?v=rw6'
 const sum=a=>a.reduce((x,y)=>x+y,0),valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 const cash=s=>sum(s.cost||[])
 const linked=(s,live,id)=>s.orders.find(o=>o.id===live.links[id]?.wo)
@@ -27,9 +27,9 @@ const scopeFor=(a,t)=>{const position=t.line?(t.id-2)%8:-1,failed=a.stop
 }
 function linkOne(s,sh,t,assetOverride=null){
  const live=sh.live,i=assetOverride??t.asset??globalAssets[t.id],a=s.assets[i]
- if(live.links[t.id]&&!linked(s,live,t.id)?.cancelled)return ''
+ if(linked(s,live,t.id)&&!linked(s,live,t.id).cancelled)return ''
  if(!a||!operational(a))return 'Select an active substitute asset for this activity.'
- if(Object.entries(live.links).some(([k,x])=>+k!==t.id&&x.asset===i&&!linked(s,live,+k)?.cancelled))return 'Another WBS activity already uses this asset. Select another.'
+ if(Object.entries(live.links).some(([k,x])=>+k!==t.id&&x.asset===i&&linked(s,live,+k)&&!linked(s,live,+k).cancelled))return 'Another WBS activity already uses this asset. Select another.'
  if(t.line&&assetLine(a)!==t.line)return 'Use an active asset on the activity\'s production line.'
  if(s.orders.some(o=>o.i===i&&o.state<5))return 'Existing open WO on '+tag(i)+'. Complete or independently resolve it first; it will not be overwritten.'
  const o=request(s,i)
@@ -275,10 +275,11 @@ export function liveReadiness(s,sh){
  if(Object.keys(live.links).length!==85)issues.push('All 85 distinct activities must be linked.')
  for(const t of sh.rows){
   const o=linked(s,live,t.id)
-  if(!o||o.cancelled)continue
+  if(!o||o.cancelled||o.shutdownId!==live.id||o.shutdownActivity!==t.id){issues.push('WBS '+t.id+' has no valid linked work order.');continue}
   if(o.approval!=='Approved'&&o.state<3)issues.push('WBS '+t.id+' request is not approved.')
   if(o.state===0)issues.push('WBS '+t.id+' remains unplanned.')
   if(o.state===1)issues.push('WBS '+t.id+' requires documented permit and authorization.')
+  if(o.state>=2&&o.state<5){const gate=documentedPermitGate(s,o,false,true);if(gate)issues.push('WBS '+t.id+': '+gate)}
   if(o.state<3&&requiredMaterials(o).length&&!o.reserved)issues.push('WBS '+t.id+' materials not reserved.')
  }
  return issues
@@ -316,7 +317,7 @@ export function liveGate(s,o){
  if(live.pending&&(live.pending.scope==='plant'||live.pending.scope==='contract'&&t.contract||live.pending.scope==='crane'&&t.crane||live.pending.activity===t.id))return 'Resolve the pending simulated turnaround issue first.'
  const disruption=currentDisruption(sh,t,s.h,o.state===4);if(disruption)return 'Turnaround disruption: '+disruption.name+' until hour '+disruption.until+'.'
  if(o.state===4)return ''
- if(!live.ready||s.h<live.start||s.h>=live.allowedEnd)return 'Live turnaround is not ready or outside its authorized work window.'
+ if(!live.ready||s.h<live.start||s.h>=live.allowedEnd||s.h+o.duration>live.allowedEnd)return 'Live turnaround is not ready or outside its authorized work window.'
  if(t.deps.some(x=>!done(linked(s,live,x))))return 'All WBS predecessor orders must be verified closed before this activity starts.'
  const crew=workCrew(o),intern=crew.filter(j=>s.staff[j]?.contractEnd==null).length,external=crew.length-intern
  if(intern<t.crew||external<t.contract)return 'Actual internal and external crew assignments do not cover the WBS task.'
@@ -414,18 +415,30 @@ export function resolveLiveDisruption(s,sh,choice){
  }
  log(s,'Turnaround '+e.name+' response · '+choice+' '+delay+' h · $'+cost);return ''
 }
+// Lower-bound forecast from actual progress, booked dates, known holds and dependencies.
+ // Future shared-resource releveling or new disruptions may lengthen this estimate.
+function forecastFinish(records,asof,live){
+ const ends={}
+ for(const {t,o} of records){
+  const deps=Math.max(0,...t.deps.map(id=>ends[id]??asof))
+  const holds=live.disruptions.filter(x=>x.until>asof&&(x.scope==='plant'||x.scope==='crane'&&t.crane||x.scope==='contract'&&t.contract||x.activity===t.id))
+  const until=Math.max(asof,...holds.map(x=>x.until))
+  ends[t.id]=done(o)?o.closed:o.state===4?until:o.state===3?Math.max(until,o.end):Math.max(until,deps,startOf(o))+(o.duration??t.d)
+ }
+ return Object.values(ends)
+}
 export function liveMetrics(s,sh){
  const live=sh.live,asof=live.acceptedAt??s.h,elapsed=Math.max(0,asof-live.start),records=sh.rows.map(t=>({t,o:linked(s,live,t.id)}))
  const completed=records.filter(x=>done(x.o)),planned=sh.schedule.rows,
  ev=sum(completed.map(x=>x.t.cost)),pv=sum(planned.map(t=>t.cost*Math.max(0,Math.min(1,(elapsed-t.start)/t.d))))
  const ac=live.mobilizationCost+live.extra+sum(records.map(({o})=>o?.start!=null?(o.cost||0)+(o.materialCost||0)+(o.scopeCost||0):0))
- const scheduled=records.filter(x=>x.o&&x.o.state>0&&!x.o.cancelled),forecast=scheduled.length===85?Math.max(elapsed,...scheduled.map(({o})=>(done(o)?o.closed:Math.max(asof,finishOf(o)))-live.start)):null
+ const scheduled=records.filter(x=>x.o&&x.o.state>0&&!x.o.cancelled),forecast=scheduled.length===85?Math.max(elapsed,...forecastFinish(records,asof,live).map(end=>end-live.start)):null
  return {elapsed,completed:completed.length,linked:records.filter(x=>x.o&&!x.o.cancelled).length,approved:records.filter(x=>x.o?.approval==='Approved'&&!x.o.cancelled).length,planned:scheduled.length,ev,pv,ac,spi:pv?ev/pv:null,cpi:ac?ev/ac:null,forecast,late:Math.max(0,elapsed-72),predictedLate:forecast==null?null:Math.max(0,forecast-72),cashDelta:(live.acceptedCash??cash(s))-live.startCash,accepted:!!live.accepted}
 }
 export function acceptLiveShutdown(s,sh,checks,evidence){
  const live=sh?.live
  if(!live||live.accepted||checks.length!==4||checks.some(x=>!x)||!String(evidence).trim())return 'Confirm final simulated handback and document evidence.'
- if(live.pending||live.disruptions.some(x=>x.scope==='plant'&&x.until>s.h))return 'Resolve facility-wide disruptions before final handback.'
+ if(live.pending||live.disruptions.some(x=>x.until>s.h))return 'Resolve facility-wide disruptions before final handback.'
  if(liveMetrics(s,sh).completed!==85)return 'Every linked WBS activity must have an actual completed and verified CMMS order.'
  if(s.orders.some(o=>o.shutdownId===live.id&&o.induced&&s.assets[o.i]?.conditionAlert))return 'Review maintenance-induced condition warnings before final release.'
  live.accepted=true;live.acceptedAt=s.h;live.acceptedCash=cash(s);live.evidence=String(evidence).trim().slice(0,500)

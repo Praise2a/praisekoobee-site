@@ -1,5 +1,5 @@
 // Local simulated departmental review and support-task workflows.
-import {active} from './crew.mjs?v=rw5'
+import {active} from './crew.mjs?v=rw6'
 const validDue=(s,due)=>Number.isInteger(due)&&due>s.h&&due<=s.h+8760
 const sum=x=>x.reduce((n,v)=>n+(Number(v)||0),0)
 const taskTypes={Planner:['Scope / capacity review','Shutdown sequence review'], 'Reliability engineer':['Condition investigation','Maintenance strategy review'], Supervisor:['Shift work review','Quality and handback review']}

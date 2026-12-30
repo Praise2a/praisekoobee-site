@@ -1,6 +1,6 @@
-import {availableForJob} from './inventory.mjs?v=rw5'
-import {eligible,skilled,workday,active,labor} from './crew.mjs?v=rw5'
-import {assetLine,assetMaster,workCrew,workTools,requiredMaterials,serviceCatalog,priorities,operational} from './asset-core.mjs?v=rw5'
+import {availableForJob} from './inventory.mjs?v=rw6'
+import {eligible,skilled,workday,active,labor} from './crew.mjs?v=rw6'
+import {assetLine,assetMaster,workCrew,workTools,requiredMaterials,serviceCatalog,priorities,operational} from './asset-core.mjs?v=rw6'
 export const windows=[24,168,720,8760]
 export const spans=['Day','Week','30 days','365 days']
 export const duration=(s,o,tech=o.tech)=>o.shutdownId&&Number.isInteger(o.shutdownHours)&&o.shutdownHours>=1&&o.shutdownHours<=24?o.shutdownHours+3-(s.staff[tech]?.skill??1):o.serviceType?Math.max(1,Math.min(12,(serviceCatalog[o.serviceType]?.hours??4)+2-(s.staff[tech]?.skill??1))):(o.kind==='Repair'?8:4)+3-(s.staff[tech]?.skill??1)

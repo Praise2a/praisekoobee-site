@@ -170,9 +170,10 @@ export function createService({dbPath=':memory:',setupKey='',secureCookie=true}=
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const port=Number(process.env.PORT||8787),dir=path.resolve(process.env.RW_DATA_DIR||path.join(path.dirname(fileURLToPath(import.meta.url)),'rw-private-data'))
  fs.mkdirSync(dir,{recursive:true,mode:0o700})
- const setup=process.env.RW_SETUP_KEY||randomBytes(24).toString('hex')
  const secure=process.env.RW_LOCAL_HTTP!=='1'
+ const setup=process.env.RW_SETUP_KEY||(secure?'':randomBytes(24).toString('hex'))
+ if(secure&&setup.length<32)throw Error('Production requires a strong RW_SETUP_KEY supplied through the authorized host secret manager (32+ characters).')
  if(!secure&&process.env.RW_BIND&&process.env.RW_BIND!=='127.0.0.1')throw Error('Insecure local mode is loopback only.')
  const server=createService({dbPath:path.join(dir,'classroom.sqlite'),setupKey:setup,secureCookie:secure})
- server.listen(port,process.env.RW_BIND||'127.0.0.1',()=>{console.log('ReliabilityWorks Classroom listening on port '+port);console.log('Initial instructor setup key (first account only): '+setup)})
+ server.listen(port,process.env.RW_BIND||'127.0.0.1',()=>{console.log('ReliabilityWorks Classroom listening on port '+port);if(!secure)console.log('Local-only instructor setup key (first account only): '+setup);else console.log('Production instructor setup key supplied privately through host configuration; not logged.')})
 }

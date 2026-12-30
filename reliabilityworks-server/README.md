@@ -32,3 +32,12 @@ Mount a private persistent data volume at /data, inject a secure setup key from 
 
 ### Database backup
 Run `node reliabilityworks-server/backup.mjs /private/data/classroom.sqlite /private/backups/classroom-YYYY-MM-DD.sqlite` on an authorized host. The script performs the SQLite online backup, writes a private file and checks its integrity. Restore only during a controlled maintenance window with the service stopped, and preserve the previous database.
+
+### Activate the public website link after secure hosting
+A production startup requires a 32+ character RW_SETUP_KEY from the host secret manager; the server does not log it. Use a separate authorized HTTPS classroom origin (or reverse proxy same-origin /reliabilityworks/ and /reliabilityworks/api/). Before inviting anyone to sign in, run:
+
+    node reliabilityworks-server/host-check.mjs https://your-authorized-host/reliabilityworks/
+
+If using a separate origin, update the existing static classroom-host.json to contain "url": "https://your-authorized-host/reliabilityworks/" and "status": "verified" only after preflight succeeds. The existing site's Instructor screen will show an explicit link. Passwords and sessions remain on the classroom host; the public GitHub Pages site never transmits them across origins. Do not set up an unaudited substitute API or publish real student data as static files.
+
+No persistent production server, DNS record, account or paid service has been selected or activated in this repository.

@@ -1,14 +1,15 @@
-import {lineDecision,recordLineResult} from './production-plan.mjs?v=rw5'
-import {archiveReading,archiveEvents} from './history.mjs?v=rw5'
-import {initializeEnterprise,enterpriseSnapshot,productionOpen,enterpriseHour,utilityLineOpen} from './enterprise.mjs?v=rw5'
-import {permitGate,shutdownLineHeld,liveTick} from './risk-system.mjs?v=rw5'
-import {receive,assignLot,failureNotice} from './purchasing.mjs?v=rw5'
-import {issue,carry,movement,settings,traceIssue,availableForJob,verifyIssuedSerials,receiveRepairable,arriveCatalogDelivery} from './inventory.mjs?v=rw5'
-import {labor,eligible,skilled,active} from './crew.mjs?v=rw5'
-import {conflicts,book,week} from "./planning.mjs?v=rw5"
-import {taskCost,taskMinutes} from './pm.mjs?v=rw5'
-import {assetType,assetLine,assetTag,assetMaster,operational,strategies as strategySpecs,strategyDue,plannedTask,resetService,deterioration,failureHazard,workCrew,requiredMaterials,serviceCatalog,inspectionMeasure} from './asset-core.mjs?v=rw5'
-export {assetType,assetLine,assetMaster,operational,healthBand} from './asset-core.mjs?v=rw5'
+import {lineDecision,recordLineResult} from './production-plan.mjs?v=rw6'
+import {archiveReading,archiveEvents} from './history.mjs?v=rw6'
+import {initializeEnterprise,enterpriseSnapshot,productionOpen,enterpriseHour,utilityLineOpen} from './enterprise.mjs?v=rw6'
+import {permitGate,shutdownLineHeld,liveTick} from './risk-system.mjs?v=rw6'
+import {receive,assignLot,failureNotice} from './purchasing.mjs?v=rw6'
+import {issue,carry,movement,settings,traceIssue,availableForJob,verifyIssuedSerials,receiveRepairable,arriveCatalogDelivery} from './inventory.mjs?v=rw6'
+import {labor,eligible,skilled,active} from './crew.mjs?v=rw6'
+import {conflicts,book,week} from "./planning.mjs?v=rw6"
+import {taskCost,taskMinutes} from './pm.mjs?v=rw6'
+import {periodMaintenance,missedService} from './maintenance-period.mjs?v=rw6'
+import {assetType,assetLine,assetTag,assetMaster,operational,strategies as strategySpecs,strategyDue,plannedTask,resetService,deterioration,failureHazard,workCrew,requiredMaterials,serviceCatalog,inspectionMeasure} from './asset-core.mjs?v=rw6'
+export {assetType,assetLine,assetMaster,operational,healthBand} from './asset-core.mjs?v=rw6'
 export const names=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 export const trades=['Mechanical','Electrical','Instrumentation']
 export const parts=['Bearing','Drive','Sensor','Seal','Coupling']
@@ -88,7 +89,7 @@ export function action(s,o,tech,when,permit=false){
    if(o.installLots[o.part])Object.assign(o,o.installLots[o.part])
    o.reserved=false;if(o.blockedAt!=null)o.waited=s.h-o.blockedAt
   }
-  o.start=s.h;o.end=s.h+o.duration
+  o.start=s.h;o.end=s.h+o.duration;o.startedCrew=crew.slice();o.startedEmergency=o.kind==='Repair'||!!o.emergency
   o.cost=jobWage;o.extra=wages.reduce((n,v)=>n+v.extra,0);o.crewCosts=crew.map((j,i)=>({tech:j,cost:wages[i].charge,extra:wages[i].extra}))
   o.actualMaterials=materials.map(m=>({...m}));o.materialCost=materials.reduce((n,m)=>n+m.qty*[78,410,105,48,150][m.part],0)
   a.materialUsageCost=(a.materialUsageCost||0)+o.materialCost
@@ -144,8 +145,8 @@ export function action(s,o,tech,when,permit=false){
   }
   verifyIssuedSerials(s,o);resetService(a,s);if(!a.stop)delete a.standbyUntil;if(o.induced)a.conditionAlert=true;o.actualLabor=workCrew(o).length*o.duration;o.actualCost=o.cost+(o.materialCost||0)+(o.scopeCost||0);o.costVariance=o.actualCost-(o.estimatedCost??o.actualCost)
   o.verifiedHealth=health(a)
-  if(o.kind==='Corrective'&&a.dueAt!=null){s.pm++;if(s.h<=a.dueAt+24)s.ontime++}
-  if(o.kind==='Repair'){s.fixed++;s.repair+=o.duration}else if(o.kind==='PM'){s.pm++;if(s.h<=o.due)s.ontime++}
+  if(o.kind==='Corrective'&&a.dueAt!=null){o.pmDeadline=a.dueAt+24;s.pm++;if(s.h<=o.pmDeadline)s.ontime++}
+  if(o.kind==='Repair'){s.fixed++;s.repair+=o.duration}else if(o.kind==='PM'){o.pmDeadline=Math.min(o.due??Infinity,a.dueAt!=null?a.dueAt+24:Infinity);if(!Number.isFinite(o.pmDeadline))o.pmDeadline=s.h;s.pm++;if(s.h<=o.pmDeadline)s.ontime++}
   delete a.dueAt
   o.closed=s.h
  }else return 'Order is not actionable.'
@@ -160,7 +161,7 @@ export function buy(s,part,qty,fast){
 export function fault(s,a){
  if(!operational(a)||a.stop||open(s,a.i)?.state>=3)return
  failureNotice(s,a,bad(a))
- if(a.dueAt!=null){s.missedPM=(s.missedPM||0)+1;delete a.dueAt}
+ if(a.dueAt!=null){missedService(s,a,'Failure before verified preventive service');delete a.dueAt}
  a.fail++;a.stop=true;s.fail++;a.lives.push(a.life);a.life=0
  if(a.standbyInstalled){a.standbyUntil=s.h+24;log(s,tag(a.i)+' simulated standby supplying line for up to 24 h')}
  const o=request(s,a.i)
@@ -256,9 +257,8 @@ export function step(s){
 }
 export function kpi(s){
  const div=(a,b)=>b?a/b:null
- const unrequested=s.assets.filter(a=>a.dueAt!=null&&a.dueAt+24<s.h&&!open(s,a.i)).length
  const planned=s.enterprise?.plannedHours??10*s.h
- return [div(s.run,planned),div(s.total,(s.nominalRate??1.8)*s.run),div(s.good,s.total),div(s.good,(s.nominalRate??1.8)*planned),div(s.run,s.fail),div(s.repair,s.fixed),div(s.ontime,s.pm+unrequested+(s.missedPM||0)+s.orders.filter(o=>o.kind==='PM'&&o.state!==5&&o.due<s.h).length)]
+ return [div(s.run,planned),div(s.total,(s.nominalRate??1.8)*s.run),div(s.good,s.total),div(s.good,(s.nominalRate??1.8)*planned),div(s.run,s.fail),div(s.repair,s.fixed),periodMaintenance(s).pm]
 }
 export function renewal(beta,eta,cp,cf,T){
  let area=0
@@ -354,5 +354,6 @@ export function audit(s){
  const records=s.inspections||[],pending=s.assets.filter(a=>a.plan?.trigger!=null)
  const late=pending.filter(a=>s.h>a.plan.deadline)
  const timely=records.filter(r=>r.at<=r.deadline).length
- return {records,pending,late,timely,rate:records.length+late.length?timely/(records.length+late.length):null}
+ const compliance=periodMaintenance(s)
+ return {records,pending,late,timely,rate:compliance.inspection,assessed:compliance.inspectionDue,missed:compliance.inspectionDetail.missed}
 }

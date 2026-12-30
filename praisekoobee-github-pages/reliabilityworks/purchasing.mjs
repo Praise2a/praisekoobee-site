@@ -1,4 +1,4 @@
-import {movement,prices,settings} from './inventory.mjs?v=rw5'
+import {movement,prices,settings} from './inventory.mjs?v=rw6'
 export const vendors=[
  {name:'Northline Supply',cost:1,hours:168,quality:.96,onTime:.94,life:1,warranty:90},
  {name:'Ridge Components',cost:.78,hours:336,quality:.87,onTime:.8,life:.81,warranty:30},

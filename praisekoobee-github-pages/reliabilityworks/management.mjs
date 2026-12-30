@@ -1,4 +1,5 @@
-import {initializeEnterprise} from './enterprise.mjs'
+import {initializeEnterprise,syncFinance,annualFinance} from './enterprise.mjs'
+import {periodMaintenance} from './maintenance-period.mjs'
 import {accountInterplantStock,accountInterplantFinished} from './modeled-finance.mjs'
 import {trackedOnHand} from './inventory.mjs'
 import {liveMetrics} from './shutdown-live.mjs'
@@ -62,26 +63,27 @@ function riskSafety(s){
 }
 const defaultTargets={availability:.95,oee:.85,pm:.95,schedule:.90,planned:.80,emergency:.10,backlogMin:2,backlogMax:4,breakdownReduction:.40,annualTonnes:120000,overdueSafety:0,safety:1}
 export function indicators(s,engineKpi=[],enterprise={}){
- const m=ensureManagement(s),target={...defaultTargets,...m.targets},done=closed(s),started=s.orders.filter(o=>o.start!=null),planned=done.filter(o=>o.kind!=='Repair'),reactive=done.filter(o=>o.kind==='Repair')
- const sf=riskSafety(s),totalCost=sum(s.cost),annualBudget=s.budget,availableCapacity=(s.capacity?.shift??8)*(s.capacity?.days??5)*(s.capacity?.utilization??75)/100*s.staff.filter(t=>t.contractEnd==null&&t.trade<3&&!t.resigned).length
+ const m=ensureManagement(s),target={...defaultTargets,...m.targets},done=closed(s),started=s.orders.filter(o=>o.start!=null)
+ const sf=riskSafety(s),totalCost=sum(s.cost),annualBudget=Object.hasOwn(enterprise,'assessmentBudget')?enterprise.assessmentBudget:s.budget,availableCapacity=(s.capacity?.shift??8)*(s.capacity?.days??5)*(s.capacity?.utilization??75)/100*s.staff.filter(t=>t.contractEnd==null&&t.trade<3&&!t.resigned).length
  const backlogHours=sum(s.orders.filter(o=>o.state<5).map(o=>o.duration??(o.kind==='Repair'?8:4)))
  let onSchedule=0,scheduleTotal=0
  for(const [w,entries] of Object.entries(s.frozen||{}))if(Number(w)+168<=s.h)for(const entry of entries){scheduleTotal++;const o=s.orders.find(o=>o.id===entry.id);if(o?.state===5&&o.closed<=Number(w)+168&&o.start>=Number(w))onSchedule++}
  const shortage=(s.stock||[]).filter(x=>x<=0).length,stockAvailability=div((s.stock||[]).length-shortage,(s.stock||[]).length)
  const skills=s.staff.filter(t=>t.contractEnd==null&&!t.resigned)
- const laborDone=sum(done.map(o=>o.duration??0)),reactiveHours=sum(reactive.map(o=>o.duration??0))
  const baseline=m.baseline.breakdownHours;const breakdown=enterprise.unplannedDowntime??null
- const av=enterprise.availability??engineKpi[0]??div(s.run,10*s.h),oee=enterprise.oee??engineKpi[3]??div(s.good,18*s.h)
+ const measure=(key,fallback)=>Object.hasOwn(enterprise,key)?enterprise[key]:fallback
+ const av=measure('availability',engineKpi[0]??div(s.run,10*s.h)),oee=measure('oee',engineKpi[3]??div(s.good,18*s.h))
+ const maintenance=Object.hasOwn(enterprise,'pm')&&Object.hasOwn(enterprise,'plannedMaintenance')&&Object.hasOwn(enterprise,'emergencyMaintenance')?null:periodMaintenance(s,0,s.h)
  const actual={
-  availability:av,oee,pm:enterprise.pm??engineKpi[6]??div(s.ontime,s.pm),schedule:enterprise.schedule??div(onSchedule,scheduleTotal),
-  planned:enterprise.plannedMaintenance??div(laborDone-reactiveHours,laborDone),emergency:enterprise.emergencyMaintenance??div(reactiveHours,laborDone),
-  backlog:enterprise.backlogWeeks??div(backlogHours,availableCapacity),breakdownReduction:s.h>0&&finite(baseline)&&baseline>0&&finite(breakdown)?1-breakdown/(baseline*Math.min(1,s.h/8760)):null,
-  expenditure:s.h>0?totalCost:null,production:s.h>0?s.good:null,overdueSafety:sf.overdue,safety:sf.compliance,
+  availability:av,oee,pm:measure('pm',maintenance?.pm??null),schedule:measure('schedule',div(onSchedule,scheduleTotal)),
+  planned:measure('plannedMaintenance',maintenance?.plannedMaintenance??null),emergency:measure('emergencyMaintenance',maintenance?.emergencyMaintenance??null),
+  backlog:measure('backlogWeeks',div(backlogHours,availableCapacity)),breakdownReduction:s.h>0&&finite(baseline)&&baseline>0&&finite(breakdown)?1-breakdown/(baseline*Math.min(1,s.h/8760)):null,
+  expenditure:measure('assessmentExpenditure',s.h>0||totalCost>0?totalCost:null),production:s.h>0?s.good:null,overdueSafety:measure('overdueSafety',sf.overdue),safety:measure('safety',sf.compliance),
   stockAvailability,skillDevelopment:div(skills.filter(t=>t.skill>=3).length,skills.length),lessonProgress:div((s.done||[]).length,70),
   firstTimeFix:enterprise.firstTimeFix??null,meanDowntime:enterprise.meanDowntime??null,activeOrders:s.orders.filter(o=>o.state<5).length,
-  serious:sf.serious,annualBudget,backlogHours,completedOrders:done.length,startedOrders:started.length
+  serious:measure('serious',sf.serious),annualBudget,backlogHours,completedOrders:done.length,startedOrders:started.length
  }
- const prorated=target.annualTonnes*Math.min(1,s.h/8760)
+ const prorated=target.annualTonnes*(s.h/8760)
  const objective=[
   ['Operational availability',actual.availability,target.availability,'min','%'],
   ['Overall equipment effectiveness',actual.oee,target.oee,'min','%'],
@@ -137,15 +139,15 @@ export function setTargets(s,t){
  m.targets={...m.targets,...t};return ''
 }
 export function recordAppraisal(s,card,reason='Management review'){
- const m=ensureManagement(s);m.reviews.push({h:s.h,rank:m.rank,reason,score:card.score,coverage:card.coverage,grade:card.grade,serious:card.serious,objective:card.objective.map(o=>({label:o.label,actual:o.actual,target:o.target,score:o.score}))});return m.reviews.at(-1)
+ const m=ensureManagement(s);m.reviews.push({h:s.h,rank:m.rank,reason,calculationVersion:2,scope:card.scope||'campaign-to-date',score:card.score,coverage:card.coverage,grade:card.grade,serious:card.serious,actual:card.actual,categories:card.categories,provisional:card.provisional,year:card.year,periodFrom:card.periodFrom,periodTo:card.periodTo,measuredHours:card.measuredHours,periodMetrics:card.periodMetrics,objective:card.objective.map(o=>({label:o.label,actual:o.actual,target:o.target,unit:o.unit,direction:o.direction,score:o.score}))});return m.reviews.at(-1)
 }
 export function promotionRequirements(s,card){
  const m=ensureManagement(s),next=m.rank+1,passed=(s.done||[]).length,work=closed(s).length
  if(next>=careerRoles.length)return []
  const r=[['Passed distinct lessons',passed,next*5,passed>=next*5],['Verified closed work orders',work,next,work>=next],['Passed role interview',m.interviews.some(i=>i.rank===next&&i.passed)?1:0,1,m.interviews.some(i=>i.rank===next&&i.passed)]]
- if(next>=5)r.push(['Simulated serious safety breaches',card.serious,0,!card.serious],['Performance review score',card.score,70,card.score>=70&&card.coverage>=40])
+ if(next>=5)r.push(['Simulated serious safety breaches',riskSafety(s).serious,0,!riskSafety(s).serious],['Performance review score',card.score,70,card.score>=70&&card.coverage>=40])
  if(next>=9)r.push(['Verified development objectives',m.development.filter(d=>d.done).length,1,m.development.some(d=>d.done)])
- if(next>=13)r.push(['Management appraisals recorded',m.reviews.length,2,m.reviews.length>=2])
+ if(next>=13)r.push(['Management appraisals recorded',m.reviews.filter(r=>r.calculationVersion>=2).length,2,m.reviews.filter(r=>r.calculationVersion>=2).length>=2])
  // Role portfolio, based on the relevant live records, in addition to lesson passes.
  const risk=s.rwRisk||{},practice=Object.values(s.academyPracticum||{}).filter(p=>p.attempts?.some(x=>x.score>=80)).length
  const req=(name,actual,target=1)=>r.push([name,actual,target,actual>=target])
@@ -290,8 +292,7 @@ export function challengeProgress(s,card){
 export function managementTick(s,card){
  const m=ensureManagement(s)
  if(m.challenge?.status==='Active')challengeProgress(s,card)
- const year=Math.floor(s.h/8760)
- if(year>0&&year>(m.lastReviewYear||0)){recordAppraisal(s,card,'Annual performance appraisal · year '+year);m.lastReviewYear=year}
+ // Annual appraisals are issued only by annualReview using measured year-boundary snapshots.
 }
 export function commissionPlant(s,create,name){
  const m=ensureManagement(s)
@@ -310,7 +311,7 @@ export function advancePortfolio(s,step){
 export function transferCapital(s,from,to,amount){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to)
  if(!a||!b||a===b||!finite(amount)||amount<=0||amount>a.budget-sum(a.cost))return 'Select different sites and an amount within available budget.'
- a.budget-=amount;b.budget+=amount;m.decisionLog.push({h:s.h,type:'Capital transfer',from,to,amount});return ''
+ initializeEnterprise(a);initializeEnterprise(b);syncFinance(a);syncFinance(b);const donor=annualFinance(a);if(donor.budget==null||donor.actual==null||amount>Math.max(0,donor.budget-donor.actual))return 'Transfer only funds remaining in the measured current-year appropriation.';a.budget-=amount;b.budget+=amount;syncFinance(a);syncFinance(b);m.decisionLog.push({h:s.h,type:'Capital transfer',from,to,amount});return ''
 }
 export function transferStock(s,from,to,part,qty){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to),reserved=a?.orders.filter(o=>o.part===part&&o.reserved&&o.state<3).length||0
@@ -366,7 +367,7 @@ export async function baselineReplay(s,step,enterprise){
 }
 // Capture exact year-boundary counters so an appraisal reflects the measured period,
 // not an accumulated multi-year total. Older saves start recording from the migration point.
-const yearCounters=['run','good','total','down','fail','repair','fixed','pm','ontime']
+const yearCounters=['run','good','total','down','fail','repair','fixed','pm','ontime','missedPM']
 function yearSnapshot(s,e){
  return {h:s.h,fields:Object.fromEntries(yearCounters.map(k=>[k,s[k]||0])),cost:(s.cost||[]).slice(),calendar:e.calendarHours??s.h*10,planned:e.plannedHours??s.h*10,operations:e.operationsHours??s.h*10,unplanned:e.unplannedDowntime||0,plannedDown:e.plannedDowntime||0,budget:s.enterprise?.annualBudget??s.budget}
 }
@@ -375,22 +376,67 @@ export function initializeYear(s,enterprise){
  if(!m.yearBase){m.yearBase=yearSnapshot(s,enterprise(s));m.lastReviewYear=Math.max(m.lastReviewYear||0,Math.floor(s.h/8760))}
  return m.yearBase
 }
+const assessedBetween=(h,from,to)=>finite(h)&&(from===0?h>=0:h>from)&&h<=to
+function periodSchedule(s,from,to){
+ const rows=Object.entries(s.frozen||{}).flatMap(([w,r])=>(Array.isArray(r)?r:r?.jobs||[]).map(x=>({...x,week:+w}))).filter(x=>assessedBetween(x.week+168,from,to))
+ if(rows.length)return div(rows.filter(x=>{const o=s.orders.find(o=>o.id===x.id);return o?.state===5&&!o.cancelled&&o.closed<=x.week+168&&o.start>=x.week}).length,rows.length)
+ const closed=s.orders.filter(o=>o.state===5&&!o.cancelled&&assessedBetween(o.closed,from,to)&&finite(o.when))
+ return div(closed.filter(o=>finite(o.start)&&o.start<=o.when).length,closed.length)
+}
+function periodFix(s,from,to){
+ const repairs=s.orders.filter(o=>o.state===5&&!o.cancelled&&o.kind==='Repair'&&assessedBetween(o.closed,from,to))
+ const repeat=repairs.filter(o=>s.orders.some(p=>p!==o&&p.kind==='Repair'&&p.i===o.i&&p.part===o.part&&p.at>=o.closed&&p.at<o.closed+48&&p.at<=to))
+ return div(repairs.length-repeat.length,repairs.length)
+}
+function periodSafety(s,from,to){
+ const eligible=s.orders.filter(o=>o.start!=null&&o.start>=from&&o.start<to&&!o.cancelled)
+ const missing=eligible.filter(o=>o.clearance==null||o.clearance>o.start).length
+ const incidents=(s.rwRisk?.incidents||s.safety?.incidents||s.safetyIncidents||s.rwSafety?.incidents||[]).filter(x=>assessedBetween(x.at,from,to))
+ const ser=missing+incidents.filter(x=>x.serious===true||/serious|critical/i.test(String(x.severity))).length
+ return {safety:div(eligible.length-missing,eligible.length),serious:ser,overdueSafety:riskSafety(s).overdue}
+}
+export function yearPeriodCard(s,kpi,enterprise,{completed=false}={}){
+ const m=ensureManagement(s),b=initializeYear(s,enterprise),e=enterprise(s),end=yearSnapshot(s,e),hours=Math.max(0,end.h-b.h)
+ const year=completed?Math.floor(s.h/8760):1+Math.floor(s.h/8760)
+ const finance=annualFinance(s,year)
+ const maintenance=periodMaintenance(s,b.h,s.h,{legacyBaseline:b.fields})
+ const relative=v=>finite(v)?v-b.h:v
+ const orders=s.orders.filter(o=>o.at>=b.h||o.start>=b.h||o.closed>=b.h||o.state<5||(o.start!=null&&(o.end??s.h)>b.h)).map(o=>({...o,at:relative(o.at),when:relative(o.when),due:relative(o.due),start:relative(o.start),end:relative(o.end),closed:relative(o.closed),clearance:relative(o.clearance)}))
+ const cost=end.cost.map((x,i)=>(x||0)-(b.cost[i]||0))
+ // Current-year allocation must come from the effective approval and adjustment record,
+ // while the measured period expenditure is the exact difference between immutable counters.
+ const expense=sum(cost)
+ const period={...s,h:hours,budget:finance.budget,orders,assets:s.assets.map(a=>({...a,dueAt:relative(a.dueAt)})),cost,rwRisk:{...s.rwRisk,incidents:(s.rwRisk?.incidents||[]).filter(r=>assessedBetween(r.at,b.h,s.h))},management:{...m,portfolio:[],reviews:[],targets:{...m.targets},baseline:{...m.baseline}}}
+ for(const key of yearCounters)period[key]=finite(b.fields[key])?end.fields[key]-b.fields[key]:0
+ const planned=end.planned-b.planned,ops=end.operations-b.operations,calendar=end.calendar-b.calendar
+ const rate=s.nominalRate??1.8,ep={availability:div(period.run,planned),performance:div(period.total,rate*period.run),quality:div(period.good,period.total),oee:div(period.good,rate*planned),ooe:div(period.good,rate*ops),teep:div(period.good,rate*calendar),
+  pm:maintenance.pmCoverageComplete===false?null:maintenance.pm,plannedMaintenance:maintenance.plannedMaintenance,emergencyMaintenance:maintenance.emergencyMaintenance,schedule:periodSchedule(s,b.h,s.h),firstTimeFix:periodFix(s,b.h,s.h),backlogWeeks:e.backlogWeeks,unplannedDowntime:end.unplanned-b.unplanned,plannedDowntime:end.plannedDown-b.plannedDown,
+  assessmentBudget:finance.budget,assessmentExpenditure:hours>0||expense>0?expense:null,...periodSafety(s,b.h,s.h)}
+ const c=scorecard(period,[],ep)
+ c.scope='management-year';c.year=year;c.periodFrom=b.h;c.periodTo=s.h;c.measuredHours=hours;c.periodMetrics={...ep,maintenance,finance:{...finance,fullYearActual:finance.actual,actual:expense,variance:finance.budget==null?null:finance.budget-expense,variancePct:finance.budget>0?(finance.budget-expense)/finance.budget:null,overrun:finance.budget==null?null:Math.max(0,expense-finance.budget),overrunPct:finance.budget>0?Math.max(0,(expense-finance.budget)/finance.budget):null}}
+ return c
+}
 export function annualReview(s,kpi,enterprise){
  const m=ensureManagement(s),b=initializeYear(s,enterprise)
  if(!s.h||s.h%8760||s.h<=b.h||Math.floor(s.h/8760)<=(m.lastReviewYear||0))return null
- const e=enterprise(s),end=yearSnapshot(s,e),hours=end.h-b.h
- const relative=v=>Number.isFinite(v)?v-b.h:v
- const orders=s.orders.filter(o=>o.at>=b.h||o.start>=b.h||o.closed>=b.h||o.state<5).map(o=>({...o,at:relative(o.at),when:relative(o.when),due:relative(o.due),start:relative(o.start),end:relative(o.end),closed:relative(o.closed),clearance:relative(o.clearance)}))
- const period={...s,h:hours,budget:b.budget,orders,assets:s.assets.map(a=>({...a,dueAt:relative(a.dueAt)})),frozen:Object.fromEntries(Object.entries(s.frozen||{}).filter(([w])=>+w>=b.h&&+w<s.h).map(([w,rs])=>[String(+w-b.h),rs.map(x=>({...x,when:relative(x.when)}))])),cost:end.cost.map((x,i)=>(x||0)-(b.cost[i]||0)),rwRisk:{...s.rwRisk,incidents:(s.rwRisk?.incidents||[]).filter(r=>r.at>=b.h&&r.at<=s.h)},management:{...m,portfolio:[],reviews:[],targets:{...m.targets},baseline:{...m.baseline}},enterprise:{...s.enterprise,plannedHours:end.planned-b.planned}}
- for(const key of yearCounters)period[key]=end.fields[key]-b.fields[key]
- const planned=end.planned-b.planned,ops=end.operations-b.operations,calendar=end.calendar-b.calendar
- const executed=orders.filter(o=>o.start!=null&&o.start<hours),plannedWork=sum(executed.filter(o=>o.kind!=='Repair').map(o=>Math.max(0,Math.min(hours,o.end??hours)-Math.max(0,o.start)))),reactive=sum(executed.filter(o=>o.kind==='Repair').map(o=>Math.max(0,Math.min(hours,o.end??hours)-Math.max(0,o.start))))
- const rate=s.nominalRate??1.8
- const ep={availability:div(period.run,planned),performance:div(period.total,rate*period.run),quality:div(period.good,period.total),oee:div(period.good,rate*planned),ooe:div(period.good,rate*ops),teep:div(period.good,rate*calendar),pm:div(period.ontime,period.pm),plannedMaintenance:div(plannedWork,plannedWork+reactive),emergencyMaintenance:div(reactive,plannedWork+reactive),backlogWeeks:e.backlogWeeks,unplannedDowntime:end.unplanned-b.unplanned,plannedDowntime:end.plannedDown-b.plannedDown}
- const c=scorecard(period,kpi(period),ep)
- const review=recordAppraisal(s,c,'Annual performance appraisal · year '+Math.floor(s.h/8760)+(hours<8760?' (partial from migration)':''))
- review.periodFrom=b.h;review.periodTo=s.h;review.signedBy=careerRoles[m.rank+1]?.name||'Chief Operating Officer';review.measuredHours=hours
- m.yearBase=end;m.lastReviewYear=Math.floor(s.h/8760);return review
+ syncFinance(s,s.h-1) // The closing hour is part of the completed management year.
+ const c=yearPeriodCard(s,kpi,enterprise,{completed:true}),hours=c.measuredHours
+ const review=recordAppraisal(s,c,'Annual performance appraisal · year '+c.year+(hours<8760?' (partial from migration)':''))
+ review.periodFrom=c.periodFrom;review.periodTo=c.periodTo;review.signedBy=careerRoles[m.rank+1]?.name||'Chief Operating Officer';review.measuredHours=hours;review.year=c.year;review.periodMetrics=c.periodMetrics
+ m.yearBase=yearSnapshot(s,enterprise(s));m.lastReviewYear=c.year;return review
+}
+// Historical erroneous reviews are retained as original records, rather than silently
+// editing evidence or guessing historic inputs. Exact new cohorts and approvals are shown separately.
+export function legacyAnnualCorrection(s,review){
+ if(review.calculationVersion>=2||!finite(review.periodFrom)||!finite(review.periodTo)||!String(review.reason).startsWith('Annual performance appraisal'))return null
+ const maintenance=periodMaintenance(s,review.periodFrom,review.periodTo),year=Math.max(1,Math.ceil(review.periodTo/8760)),finance=annualFinance(s,year)
+ const values={
+  'PM compliance':maintenance.pmCoverageComplete===false?null:maintenance.pm,
+  'Planned maintenance':maintenance.plannedMaintenance,
+  'Emergency maintenance share':maintenance.emergencyMaintenance,
+  'Maintenance expenditure':review.objective?.find(x=>x.label==='Maintenance expenditure')?.actual??finance.actual
+ }
+ return {year,from:review.periodFrom,to:review.periodTo,maintenance,finance,values,note:'Original pre-correction appraisal retained for audit. Recomputed supported measures shown separately; no full historical grade is asserted where period evidence is missing.'}
 }
 
 export function benchmarkBacklog(s,{request,log}){

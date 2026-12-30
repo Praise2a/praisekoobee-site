@@ -1,11 +1,13 @@
+import {periodMaintenance,workCrewSize} from './maintenance-period.mjs'
+import {liveMetrics} from './shutdown-live.mjs'
 // Independent grading uses frozen campaign records. All calculations and ratings are local training.
-import {curriculum} from './academy-content.mjs?v=rw5'
-import {practicalCheck} from './academy-evidence.mjs?v=rw5'
-import {enterpriseKPIs} from './enterprise.mjs?v=rw5'
-import {ledger,settings,prices} from './inventory.mjs?v=rw5'
-import {capacity} from './planning.mjs?v=rw5'
-import {shutdownMetrics} from './risk-system.mjs?v=rw5'
-import {fit,km} from './life.mjs?v=rw5'
+import {curriculum} from './academy-content.mjs?v=rw6'
+import {practicalCheck} from './academy-evidence.mjs?v=rw6'
+import {enterpriseKPIs,annualFinance} from './enterprise.mjs?v=rw6'
+import {ledger,settings,prices} from './inventory.mjs?v=rw6'
+import {capacity} from './planning.mjs?v=rw6'
+import {shutdownMetrics} from './risk-system.mjs?v=rw6'
+import {fit,km} from './life.mjs?v=rw6'
 const arr=v=>Array.isArray(v)?v:[]
 const sum=v=>v.reduce((a,b)=>a+(Number.isFinite(b)?b:0),0)
 const div=(a,b)=>b>0&&Number.isFinite(a)?a/b:null
@@ -17,7 +19,7 @@ const n=v=>finite(v)?Number(v.toFixed(6)).toLocaleString('en-US',{maximumFractio
 const metric=(prompt,formula,rows,answer,unit,scope='Campaign observation')=>({prompt,formula,rows,answer:finite(answer)?answer:null,unit,scope})
 const missing=(message)=>metric(message,'Required recorded values first',[],null,'')
 export function practicalSpec(s,i,assetIndex){
- const a=s.assets[assetIndex]??s.assets[0],e=s.enterprise||{},r=s.rwRisk||{},m=s.management||{},orders=arr(s.orders),wo=orders.filter(x=>x.i===a.i&&!x.cancelled),closed=wo.filter(x=>x.state===5&&finite(x.closed)),job=last(closed),planned=last(wo.filter(x=>x.state>=1&&finite(x.duration)&&x.tech>=0)),survey=last(arr(a.surveys)),readings=arr(a.readings),cur=last(readings),prior=readings.length>1?readings[readings.length-2]:null,ins=last(arr(s.inspections).filter(x=>x.i===a.i)),stockPart=Math.max(0,Math.min(4,a.wear.indexOf(Math.max(...a.wear)))),stock=s.stock?.[stockPart],catalog=settings(s,stockPart),fmea=last(arr(r.fmea).filter(x=>x.i===a.i)),rcm=last(arr(r.rcm).filter(x=>x.i===a.i)),invest=last(arr(r.investigations).filter(x=>x.i===a.i)),failure=arr(a.lives).filter(x=>finite(x)&&x>0),life=[...failure.map(x=>[x,1]),...(a.life>0?[[a.life,0]]:[])],spend=sum(s.cost||[]),crew=o=>Math.max(1,1+arr(o?.helpers).length)
+ const a=s.assets[assetIndex]??s.assets[0],e=s.enterprise||{},r=s.rwRisk||{},m=s.management||{},orders=arr(s.orders),wo=orders.filter(x=>x.i===a.i&&!x.cancelled),closed=wo.filter(x=>x.state===5&&finite(x.closed)),job=last(closed),planned=last(wo.filter(x=>x.state>=1&&finite(x.duration)&&x.tech>=0)),survey=last(arr(a.surveys)),readings=arr(a.readings),cur=last(readings),prior=readings.length>1?readings[readings.length-2]:null,ins=last(arr(s.inspections).filter(x=>x.i===a.i)),stockPart=Math.max(0,Math.min(4,a.wear.indexOf(Math.max(...a.wear)))),stock=s.stock?.[stockPart],catalog=settings(s,stockPart),fmea=last(arr(r.fmea).filter(x=>x.i===a.i)),rcm=last(arr(r.rcm).filter(x=>x.i===a.i)),invest=last(arr(r.investigations).filter(x=>x.i===a.i)),failure=arr(a.lives).filter(x=>finite(x)&&x>0),life=[...failure.map(x=>[x,1]),...(a.life>0?[[a.life,0]]:[])],spend=sum(s.cost||[]),crew=o=>workCrewSize(o)
  let k={};try{k=enterpriseKPIs(s)}catch{}
  const record=(ids)=>last(arr(s.experimentRecords).filter(x=>x.asset===a.i&&(!ids||ids.includes(x.input?.protocol))&&x.result?.rows?.length>1))
  const compare=(ids,focus='cost')=>{
@@ -56,7 +58,7 @@ export function practicalSpec(s,i,assetIndex){
   ()=>planned?metric('Calculate planned person-hours for the selected scheduled job.','Duration × assigned people',[['Duration h',planned.duration],['Assigned people',crew(planned)],['WO',planned.id]],planned.duration*crew(planned),'person-hours'):missing('Schedule a job for the selected asset.'),
   ()=>{const c=personnel();return c.length?num('Find total available net electrical-trade person-hours during the next 168 hours.',sum(c.map((x,j)=>s.staff[j]?.trade===1?x.net:0)),'Forecast net electrical capacity','person-hours'):missing('Open Planner and calculate available trade capacity.')},
   ()=>latest(7,'Read the latest simulated leakage indicator for the selected asset; this is a training proxy, not a pressure test.','simulated leakage units'),
-  ()=>{const unrequested=s.assets.filter(z=>z.dueAt!=null&&z.dueAt+24<s.h&&!open.some(o=>o.i===z.i)).length,overdue=open.filter(o=>o.kind==='PM'&&o.due<s.h).length;return ratio('Calculate preventive maintenance compliance from recorded PM and overdue populations.','100 × timely PM / (completed PM + unrequested overdue + missed PM + overdue open PM)',s.ontime,(s.pm||0)+unrequested+(s.missedPM||0)+overdue,'Timely PM','Applicable PM population')},
+  ()=>{const p=periodMaintenance(s);return metric('Calculate preventive maintenance compliance using the same assessed-obligation cohort as the live dashboard.','100 × timely assessed PM / all assessed PM obligations',[['Timely obligations',p.pmTimely],['Assessed obligations',p.pmDue],['Overdue open',p.pmDetail.overdue],['Explicit misses',p.pmDetail.missed],['Late completions',p.pmDetail.late]],p.pmCoverageComplete===false||p.pm==null?null:100*p.pm,'%','Recorded campaign obligation population; '+p.legacyPMCoverage)},
   ()=>record([0,2,4])?compare([0,2,4]):metric('Calculate submitted inspection plus verified work records for this selected asset.','Inspection count + closed work-order count',[['Inspections',arr(s.inspections).filter(x=>x.i===a.i).length],['Verified closed work',closed.length]],arr(s.inspections).filter(x=>x.i===a.i).length+closed.length,'records'),
   ()=>num('Count selected-asset maintenance requests in the CMMS history.',wo.length,'Noncancelled selected-asset requests'),
   ()=>num('Count reviewed/progressed selected-asset requests.',wo.filter(x=>x.reviewed!=null||x.reviewStatus||x.state>=1).length,'Requests with review/progress evidence'),
@@ -71,7 +73,7 @@ export function practicalSpec(s,i,assetIndex){
   ()=>difference('Calculate latest change in observed condition health index.',4,'% index points'),
   ()=>{const x=last(arr(s.academyRuns).filter(x=>x.i===a.i&&x.kind==='pf'));const rec=record([4,10]);return rec?compare([4,10],'failures'):x?num('Count valid P–F study runs recorded against the selected asset.',arr(s.academyRuns).filter(z=>z.i===a.i&&z.kind==='pf').length,'Recorded valid P–F trial runs'):missing('Run a P–F detection study or saved inspection-frequency experiment.')},
   ()=>latest(2,'Identify the selected asset’s latest recorded simulated vibration velocity; no universal ISO alert limit is assumed.','mm/s'),
-  ()=>{const x=statRun('spectrum')||last(arr(s.academyRuns).filter(x=>x.kind==='diagnostic'&&x.i===a.i));const rpm=x?.rpm;return finite(rpm)?metric('Calculate shaft frequency from saved signal speed.','RPM / 60',[['Recorded shaft RPM',rpm]],rpm/60,'Hz'):missing('Capture a signal with saved RPM evidence; method-only records cannot validate frequency arithmetic.')},
+  ()=>{const x=statRun('spectrum')||last(arr(s.academyRuns).filter(x=>['diagnostic','diagnostics'].includes(x.kind)&&x.i===a.i));const rpm=x?.rpm;return finite(rpm)?metric('Calculate shaft frequency from saved signal speed.','RPM / 60',[['Recorded shaft RPM',rpm]],rpm/60,'Hz'):missing('Capture a signal with saved RPM evidence; method-only records cannot validate frequency arithmetic.')},
   ()=>survey&&cur?diff('Calculate recorded survey peak versus selected asset’s last recorded temperature.','Thermogram peak − recorded overall temperature',survey.peak,cur[1],'Recorded thermal peak °C','Latest asset temperature °C','°C'):missing('Record a thermal condition survey and asset temperature.'),
   ()=>survey?num('Read the iron wear-debris indicator in the latest stored survey.',survey.iron,'Survey iron indicator','ppm'):missing('Save a condition survey.'),
   ()=>ins?num('Count abnormal submitted inspection items that need review (not a leak-rate estimate).',arr(ins.defects).length,'Flagged inspection tasks'):missing('Submit inspection findings.'),
@@ -96,23 +98,23 @@ export function practicalSpec(s,i,assetIndex){
   ()=>{const x=statRun('design of experiments');return x?.rowCount?num('Count the observed factorial design runs from the saved DOE worksheet.',x.rowCount,'Saved design row count','runs'):missing('Run and retain factorial design with saved observation count.')},
   ()=>{if(history.length<2)return missing('Advance two days to observe exposure history.');return ratio('Calculate observed selected-asset failure frequency per 1,000 operating hours over recorded asset exposure.','1,000 × failures / recorded asset operating hours',(a.fail??0)*1000,a.hours,'Failures × 1000','Asset run hours','failures/1000 h')},
   ()=>compare([5,11,13,15]),
-  ()=>{if(!sh?.schedule)return missing('Create and complete a shutdown scenario.');let z=shutdownMetrics(sh);return diff('Calculate forecast shutdown time overrun against planned window. Negative means forecast spare time.','Forecast elapsed duration − planned window',z.forecast,sh.window,'Forecast total hours','Planned window hours','h')},
-  ()=>{if(!sh?.schedule)return missing('Complete shutdown activity and project verification.');let z=shutdownMetrics(sh);return diff('Calculate forecast cost overrun against baseline shutdown cost.','Forecast total cost − planned cost',z.predictedCost,sh.plannedCost,'Forecast cost $','Baseline planned cost $','$')},
+  ()=>{if(!sh?.schedule)return missing('Create and complete a shutdown scenario.');let z=sh.live?liveMetrics(s,sh):shutdownMetrics(sh);return diff('Calculate forecast shutdown time overrun against planned window. Negative means forecast spare time.','Forecast elapsed duration − planned window',z.forecast,sh.window,'Forecast total hours','Planned window hours','h')},
+  ()=>{if(!sh?.schedule)return missing('Complete shutdown activity and project verification.');let z=sh.live?liveMetrics(s,sh):shutdownMetrics(sh);return sh.live?diff('Calculate recorded live direct cost variance against the approved shutdown budget. Negative means below budget.','Recorded live direct cost − approved shutdown budget',z.ac,sh.budget,'Recorded actual direct cost $','Approved shutdown budget $','$'):diff('Calculate forecast cost overrun against baseline shutdown cost.','Forecast total cost − planned cost',z.predictedCost,sh.plannedCost,'Forecast cost $','Baseline planned cost $','$')},
   ()=>ratio('Calculate fraction of current staff with simulated skill level ≥3.','100 × count/ staff headcount',s.staff.filter(x=>x.skill>=3).length,s.staff.length,'Staff with skill ≥3','Total registered staff'),
-  ()=>metric('Calculate equal monthly funding reference from current approved annual budget (does not replace monthly allocations).','Annual funding / 12',[['Annual budget $',s.budget],['Months',12]],s.budget/12,'$/month'),
-  ()=>diff('Calculate cumulative unfavorable expenditure variance against the campaign budget. Negative means under budget.','Actual cumulative expenditure − annual budget',spend,s.budget,'Actual expenditure $','Budget $','$'),
+  ()=>{const f=annualFinance(s);return metric('Calculate equal monthly funding reference from current approved annual budget (does not replace monthly allocations).','Annual funding / 12',[['Current management year',f.year],['Approved annual budget $',f.budget],['Months',12]],f.approved&&finite(f.budget)?f.budget/12:null,'$/month')},
+  ()=>{const f=annualFinance(s);return diff('Calculate current management-year overrun; negative means under budget.','Current-year actual expenditure − current-year allocation',f.actual,f.budget,'Current-year expenditure $','Current-year approved allocation $','$')},
   ()=>a.master?metric('Calculate stated selected-asset acquisition plus installation capital cost.','Acquisition cost + installation cost',[['Acquisition cost',a.master.acquisitionCost],['Installation cost',a.master.installationCost]],finite(a.master.acquisitionCost)&&finite(a.master.installationCost)?a.master.acquisitionCost+a.master.installationCost:null,'$ historical training estimate','Capital component only, not complete discounted lifecycle cost'):missing('Register/review the validated asset master cost components.'),
   ()=>cap?num('Read the actual approved simulated capital expenditure.',cap.cost,'Last approved capital project $','$'):missing('Approve a supported training capital proposal.'),
   ()=>diff('Count staff still below simulated skill level 3.','Staff count − skill level ≥3',s.staff.length,s.staff.filter(x=>x.skill>=3).length,'Staff','Skill ≥3','employees'),
   ()=>ratio('Calculate maintenance cost as percentage of recorded replacement asset value.','100 × cumulative direct cost / fleet replacement asset value',spend,k.replacementAssetValue,'Actual cumulative spend $','Fleet replacement asset value $'),
-  ()=>ratio('Calculate fraction of closed orders with recorded authorization/acceptance timestamps.','100 × closed orders containing clearance and closure / closed orders',orders.filter(o=>o.state===5&&!o.cancelled&&finite(o.closed)&&o.clearance!=null).length,orders.filter(o=>o.state===5&&!o.cancelled&&finite(o.closed)).length,'Closed with recorded clearance','Noncancelled verified closures'),
+  ()=>ratio('Calculate fraction of closed orders with recorded authorization/acceptance timestamps.','100 × closed orders containing clearance and closure / closed orders',orders.filter(o=>o.state===5&&!o.cancelled&&finite(o.closed)&&finite(o.clearance)&&finite(o.start)&&o.clearance<=o.start).length,orders.filter(o=>o.state===5&&!o.cancelled&&finite(o.closed)).length,'Closed with recorded clearance','Noncancelled verified closures'),
   ()=>num('Count recorded regional/corporate portfolio plant entries.',arr(m.portfolio).length,'Recorded portfolio plants'),
-  ()=>metric('Calculate remaining good-output tonnes against the 120,000 t annual training target (negative means exceeded target).','Annual target − recorded good output',[['Target tonnes',120000],['Good output t',s.good]],120000-s.good,'tonnes remaining')
+  ()=>{const target=m.targets?.annualTonnes??120000,good=finite(m.yearBase?.fields?.good)?s.good-m.yearBase.fields.good:s.h<8760?s.good:null;return metric('Calculate remaining good-output tonnes against the current management-year target (negative means exceeded target).','Annual target − recorded year-to-date good output',[['Target tonnes',target],['Year-to-date good output t',good]],finite(good)?target-good:null,'tonnes remaining')}
  ]
  if(tasks.length!==70)throw Error('Practicum does not contain 70 task definitions.')
  let data;try{data=tasks[i]()}catch(error){data=missing('Required source record is incomplete: revisit the linked practice area.')}
  const check=practicalCheck(s,i,assetIndex)
- return {...data,module:i+1,asset:a.i,h:s.h,seed:s.initial,recordCheck:check,ready:check.passed&&finite(data.answer),sourceVersion:'rw-practicum-1'}
+ return {...data,module:i+1,asset:a.i,h:s.h,seed:s.initial,recordCheck:check,ready:check.passed&&finite(data.answer),sourceVersion:'rw-practicum-2'}
 }
 
 export function practicalRecord(s,i){return s.academyPracticum?.[i]??{attempts:[]}}

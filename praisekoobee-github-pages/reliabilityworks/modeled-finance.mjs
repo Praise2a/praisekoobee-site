@@ -1,8 +1,8 @@
 // Internally balanced double-entry TRAINING statements; amounts are fictional,
 // not GAAP/IFRS financial statements, lending capacity or actual accounting advice.
 // Integer cents avoid accumulated binary floating-point imbalance.
-import {prices} from './inventory.mjs?v=rw5'
-import {assetMaster} from './asset-core.mjs?v=rw5'
+import {prices} from './inventory.mjs?v=rw6'
+import {assetMaster} from './asset-core.mjs?v=rw6'
 const cents=x=>Math.round((Number(x)||0)*100)
 const usd=x=>x/100
 const sum=a=>a.reduce((n,x)=>n+(Number(x)||0),0)
@@ -88,7 +88,7 @@ function settleDeliveries(s,a,h){
   r.received=true
  }
 }
-function syncAssets(s,a,h){
+function syncAssets(s,a,h,postingHour=h){
  for(const x of s.assets){
   const old=a.assetRegister[x.i]
   if(!old&&!x.master?.disposed){
@@ -107,8 +107,8 @@ function syncAssets(s,a,h){
  if(h>a.lastDepHour){
   const elapsed=h-a.lastDepHour
   for(const x of Object.values(a.assetRegister))if(!x.disposed){
-   const n=Math.min(x.gross-x.accum,Math.round(x.gross*.10*elapsed/8760))
-   if(n>0){x.accum+=n;posting(a,h,'Depreciation','AccumulatedDepreciation',usd(n),'Modeled straight-line equipment depreciation · 10%/year','Noncash','Depreciation')}
+   const raw=x.gross*.10*elapsed/8760+(x.depRemainder||0),n=Math.min(x.gross-x.accum,Math.round(raw));x.depRemainder=x.accum+n>=x.gross?0:raw-n
+   if(n>0){x.accum+=n;posting(a,postingHour,'Depreciation','AccumulatedDepreciation',usd(n),'Modeled straight-line equipment depreciation · 10%/year','Noncash','Depreciation')}
   }
   a.lastDepHour=h
  }
@@ -128,7 +128,7 @@ function syncSales(s,a,h){
  }
 }
 export function postManufacturing(s,before){
- const a=ensureAccounting(s),h=s.h
+ const a=ensureAccounting(s),h=before.h??s.h
  // Engine supplies exact line output by product; fallback migration retains
  // the prior one-product behavior and allocates unobserved rejects as zero.
  const output=before.lineResults?.length?before.lineResults.filter(x=>x.good>0||x.gross>0).map(x=>({product:x.decision.product,gross:x.gross,good:x.good})):
@@ -191,7 +191,7 @@ export function syncAccounting(s,at=s.h){
  if(energy>a.energyCursor)posting(a,at,'Energy','Cash',energy-a.energyCursor,'Daily modeled metered energy charge','Operating','Energy')
  if(penalty>a.penaltyCursor)posting(a,at,'CustomerPenalty','Cash',penalty-a.penaltyCursor,'Modeled customer delay penalty','Operating')
  a.energyCursor=energy;a.penaltyCursor=penalty
- syncAssets(s,a,s.h)
+ syncAssets(s,a,s.h,at)
  return a
 }
 export function fundOperatingCash(s,amount){
@@ -218,7 +218,8 @@ function buildStatements(a){
  // Negative cash is presented as a modeled funding gap liability, not a real borrowing.
  const gap=Math.max(0,-(balance.Cash||0)),liabilities=-(balance.Payables||0)+gap,equity=-(balance.OwnerFunding||0)+revenue-expenses
  const cash={Opening:0,Operating:0,Investing:0,Financing:0,Noncash:0}
- for(const row of a.journal){const delta=(row.dr==='Cash'?row.cents:0)-(row.cr==='Cash'?row.cents:0);cash[row.flow]=(cash[row.flow]||0)+usd(delta)}
+ for(const row of a.journal){const delta=(row.dr==='Cash'?row.cents:0)-(row.cr==='Cash'?row.cents:0);cash[row.flow]=(cash[row.flow]||0)+delta}
+ for(const k of Object.keys(cash))cash[k]=usd(cash[k])
  const trial=sum(Object.values(a.balances))/100
  return {balance,revenue,expenses,profit:revenue-expenses,assets:assets+gap,liabilities,equity,gap,trialBalance:trial,
   balanceDifference:assets+gap-liabilities-equity,cash,endingCash:balance.Cash||0,cashDifference:sum(Object.values(cash))-(balance.Cash||0),
@@ -236,4 +237,25 @@ export function consolidatedStatements(s){
  // Interplant transfers are equity reallocations at standard cost and therefore
  // cancel in the aggregate; no internal sales are credited as customer revenue.
  return {...buildStatements(aggregate),sites:sites.map(p=>({name:p.name,...p.result}))}
+}
+
+// Period statements use the same double-entry journal. Period boundaries are
+// half-open; historical opening balances are carried independently from period
+// income and cash flows. A daily aggregate that crosses a requested cut cannot
+// be disaggregated reliably, so return a clear coverage flag.
+export function periodFinancialStatements(s,from,to=s.h+1){
+ const a=syncAccounting(s)
+ if(!a||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<=from||to>s.h+1)return {coverageComplete:false,reason:'Invalid accounting period.',from,to}
+ if(from<a.openedAt)return {coverageComplete:false,reason:'The accounting journal opened after the requested period began.',from,to}
+ const before={balances:{},journal:[]},end={balances:{},journal:[]},activity={balances:{},journal:[]}
+ function add(target,row){target.journal.push(row);target.balances[row.dr]=(target.balances[row.dr]||0)+row.cents;target.balances[row.cr]=(target.balances[row.cr]||0)-row.cents}
+ for(const r of a.journal){
+  if((r.h<from&&r.through>=from)||(r.h<to&&r.through>=to))return {coverageComplete:false,reason:'A daily aggregate crosses this boundary; select whole campaign days.',from,to}
+  if(r.h<from||r.h===a.openedAt&&r.flow==='Opening'){add(before,r);add(end,r)}
+  else if(r.h<to){add(end,r);add(activity,r)}
+ }
+ const start=buildStatements(before),closing=buildStatements(end),period=buildStatements(activity)
+ const openingCash=start.endingCash,endingCash=closing.endingCash
+ return {coverageComplete:true,from,to,openingCash,endingCash,revenue:period.revenue,expenses:period.expenses,profit:period.profit,cash:period.cash,
+   cashDifference:endingCash-openingCash-sum(Object.values(period.cash)),trialBalance:closing.trialBalance,balanceDifference:closing.balanceDifference,closing}
 }

@@ -24,7 +24,8 @@ with sync_playwright() as w:
    p.select_option('#facilityModel',str(k));assert p.locator('#facilityPartButtons button').count()==5
    p.locator('#facilityPartButtons button').nth(3).click();assert 'Reference inspection point' in p.locator('#facilityPartDetail').inner_text()
   p.click('#facilityAssemble');assert p.get_attribute('#facilityAssemble','aria-pressed')=='true'
-  p.click('#facilityMotion');assert p.get_attribute('#facilityMotion','aria-pressed')=='true';p.click('#facilityMotion')
+  assert p.locator('#facilityMotion').is_disabled();p.click('#facilityAssemble');p.select_option('#facilityModel','8')
+  if software:p.click('#facilityMotion');assert p.get_attribute('#facilityMotion','aria-pressed')=='true';p.click('#facilityMotion')
   p.click('#facilityLeft');p.click('#facilityZoomIn');p.click('#facilityZoomOut')
   p.click('#facilityExpand');assert p.locator('#plant').evaluate("e=>e.classList.contains('facility-expanded')")
   p.keyboard.press('Escape');assert not p.locator('#plant').evaluate("e=>e.classList.contains('facility-expanded')")

@@ -1,6 +1,6 @@
 // Matched, independent experimental runs of a stylized component/line renewal model.
 // Inputs and outputs are modeling assumptions, not recommendations for real service.
-import {tCritical} from './analytics.mjs?v=rw5'
+import {tCritical} from './analytics.mjs?v=rw6'
 const avg=x=>x.reduce((a,b)=>a+b,0)/x.length,sd=x=>Math.sqrt(x.reduce((a,b)=>a+(b-avg(x))**2,0)/(x.length-1))
 const base={policy:0,interval:800,lubrication:250,load:85,inspection:120,restoration:.85,skill:2,stock:85,redundancy:0,staff:2,monitor:0,quality:1,backlog:24,replacement:0,shutdown:72,budget:Infinity,shape:2.5,induced:3,autonomous:0,improvement:0}
 export const protocols=[
@@ -18,10 +18,10 @@ export const protocols=[
  ['Component quality','Relative life (%)',75,100,130,'quality',50,200,'Higher-quality parts have greater characteristic life and acquisition cost.'],
  ['Maintenance backlog','Waiting for planned service (h)',72,24,8,'backlog',0,240,'Long queues increase opportunity cost and risk.'],
  ['Equipment replacement','Asset renewal (0 keep, 1 replace)',0,1,1,'replacement',0,1,'Replacement restores initial life at a capital outlay.'],
- ['Shutdown optimization','Planned shutdown allowance (h)',48,72,96,'shutdown',12,200,'Bundled maintenance trades planned downtime against overrun risk.'],
- ['Maintenance budget','Budget ($)',12000,20000,40000,'budget',1000,100000,'Restricted budgets defer discretionary PM and investment.'],
+ ['Shutdown optimization','Planned shutdown allowance (h)',48,72,96,'shutdown',12,200,'Short allowances increase overrun risk; excess reserved time also consumes modeled production capacity.'],
+ ['Maintenance budget','Budget ($)',2000,5000,10000,'budget',1000,100000,'Restricted discretionary maintenance budget defers age PM after spent funds exceed the allowance; mandatory corrective work can exceed budget.'],
  ['Failure distribution','Weibull shape β',0.8,2.5,4,'shape',.2,8,'Different failure patterns change the benefit of age replacement.'],
- ['Maintenance-induced failures','Risk per service (%)',12,4,0,'induced',0,100,'Intervention risk can introduce early failures.'],
+ ['Maintenance-induced failures','Risk per planned service (%)',12,4,0,'induced',0,100,'Intervention risk can introduce early failures.'],
  ['Autonomous maintenance','Operator rounds (0 off, 1 on)',0,1,1,'autonomous',0,1,'Daily basic care lowers deterioration at a recurring cost.'],
  ['Reliability improvement','Improvement (0 none, 1 upgrade)',0,1,1,'improvement',0,1,'A reliability investment reduces wear and failure exposure.']
 ].map(([name,unit,baseline,a,b,factor,min,max,note],id)=>({id,name,unit,baseline,a,b,factor,min,max,note}))
@@ -48,7 +48,7 @@ function trial(c,horizon,rnd){
   const planned=scheduled<lifetime
   let repair=(planned?4:18)*(2/c.skill)**.4+Math.max(0,2/c.staff-1)*5+c.backlog*(planned?.04:.12)
   if(!planned&&stockU>c.stock/100){repair+=36;stockouts++;cost+=180}
-  if(c.shutdown<72&&planned)repair+=(72-c.shutdown)*.08
+  if(planned)repair+=Math.max(0,72-c.shutdown)*.08+Math.max(0,c.shutdown-72)*.025
   cost+=(planned?450:2500)*(.65+.35*c.quality)*(0.9+.1*c.restoration)
   if(planned)pm++;else failures++
   let actual=Math.min(repair,horizon-h);outage+=actual*(c.redundancy?.12:1);h+=actual

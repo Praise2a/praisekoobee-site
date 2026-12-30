@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import {create,step} from '../engine.mjs'
+import * as E from '../enterprise.mjs'
+import * as F from '../modeled-finance.mjs'
+const s=create('2026-01-01',247)
+s.budget=1500000;E.syncFinance(s)
+assert.equal(E.annualFinance(s).budget,1500000)
+s.h=8759;s.cost[0]=100000;E.syncFinance(s)
+assert.ok(E.renewBudget(s,900000))
+s.h=8760
+assert.equal(E.annualFinance(s).approved,false)
+assert.equal(E.annualFinance(s).budget,0)
+assert.equal(E.renewBudget(s,900000),'')
+assert.ok(E.renewBudget(s,900000))
+assert.equal(s.budget,2400000)
+s.h=8761;s.cost[0]+=1000000;E.syncFinance(s)
+let y=E.annualFinance(s)
+assert.equal(y.budget,900000);assert.equal(y.actual,1000000)
+assert.equal(y.overrun,100000);assert.equal(y.variance,-100000);assert.equal(y.overrunPct,1/9)
+assert.equal(E.annualFinance(s,1).actual,100000)
+assert.equal(E.periodExpenditure(s,0,8760).actual,100000)
+assert.equal(E.periodExpenditure(s,8760,8762).actual,1000000)
+assert.equal(E.enterpriseKPIs(s).funds,1300000)
+assert.equal(E.enterpriseKPIs(s).currentYearCost,1000000)
+assert.equal(E.enterpriseKPIs(s).annualBudget,900000)
+// Budget amendments in year two must not alter year-one comparisons.
+s.budget+=20000;E.syncFinance(s);assert.equal(E.annualFinance(s).budget,920000)
+assert.equal(E.annualFinance(s,1).budget,1500000)
+s.h=17520;assert.equal(E.annualFinance(s).approved,false)
+s.h+=48;assert.equal(E.renewBudget(s,800000),'')
+assert.ok(E.renewBudget(s,1));assert.equal(E.annualFinance(s).budget,800000)
+assert.equal(E.annualFinance(s,2).budget,920000)
+// Calendar-month estimates do not reprice old months.
+assert.ok(E.budgetRows(s,'2026-02').reduce((n,r)=>n+r.budget,0)>E.budgetRows(s,'2027-02').reduce((n,r)=>n+r.budget,0))
+let f=F.financialStatements(s)
+assert.ok(Math.abs(f.balanceDifference)<1e-6);assert.ok(Math.abs(f.cashDifference)<1e-6);assert.equal(f.trialBalance,0)
+const r=JSON.parse(JSON.stringify(s));assert.equal(E.annualFinance(r,2).actual,1000000)
+assert.equal(E.annualFinance(r,2).budget,920000)
+const legacy=create('2026-01-01',247);legacy.h=10000;legacy.cost[0]=120;delete legacy.enterprise
+assert.equal(E.periodExpenditure(legacy,0,10001).actual,null)
+assert.equal(E.annualFinance(legacy,1).actual,null)
+assert.equal(E.annualFinance(legacy,2).actual,null)
+assert.equal(E.periodExpenditure(legacy,10000,10001).actual,0)
+console.log('Annual renewals, late approval, year-boundary attribution, historical month shares, overrun, transfer amendments, financial balancing and legacy migration PASS')
+const once=F.periodFinancialStatements(s,0,8760),twice=F.periodFinancialStatements(s,8760,17520),third=F.periodFinancialStatements(s,17520,s.h+1)
+for(const period of [once,twice,third]){
+ assert.equal(period.coverageComplete,true);assert.ok(Math.abs(period.cashDifference)<1e-6)
+ assert.ok(Math.abs(period.balanceDifference)<1e-6);assert.equal(period.trialBalance,0)
+}
+assert.equal(once.endingCash,twice.openingCash)
+assert.equal(twice.endingCash,third.openingCash)
+assert.ok(Math.abs(third.endingCash-f.endingCash)<1e-6)
+assert.ok(Math.abs(once.profit+twice.profit+third.profit-f.profit)<1e-6)
+assert.equal(F.periodFinancialStatements(legacy,0,8760).coverageComplete,false)
+console.log('Accounting period income, opening/closing cash continuity, no double counting, balance/trial reconciliation and coverage PASS')
