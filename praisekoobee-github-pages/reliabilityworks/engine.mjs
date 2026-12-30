@@ -67,7 +67,7 @@ export function fault(s,a){
  if(a.stop||open(s,a.i)?.state>=3)return
  a.fail++;a.stop=true;s.fail++;a.lives.push(a.life);a.life=0
  const o=request(s,a.i)
- if(o.kind!=='Repair'){Object.assign(o,{part:bad(a),state:0,kind:'Repair',tech:-1,when:s.h})}
+ if(o.kind!=='Repair'){delete o.clearance;Object.assign(o,{part:bad(a),state:0,kind:'Repair',tech:-1,when:s.h})}
  log(s,tag(a.i)+' failed · '+parts[o.part]+' · review WO '+o.id)
 }
 export function step(s){
@@ -79,7 +79,7 @@ export function step(s){
   for(const a of s.assets){
    let o=jobs.get(a.i)
    if(!o&&due(a)&&!a.stop){o=request(s,a.i);jobs.set(a.i,o)}
-   if(!o||o.kind==='Repair'||a.critical)continue
+   if(!o||o.review||o.kind==='Repair'||a.critical)continue
    if(!o.state){
     const tech=s.staff.findIndex((t,j)=>t.trade===o.part%3&&t.away<=s.h&&!s.orders.some(p=>p.tech===j&&p.state>0&&p.state<4))
     if(tech>=0)action(s,o,tech,s.h)
@@ -98,7 +98,7 @@ export function step(s){
   s.run++
   let worst=0
   for(const a of group){
-   a.hours++;a.age++;a.life++
+   a.cycles=(a.cycles??0)+Math.round(60*s.load/100);a.hours++;a.age++;a.life++
    for(let j=0;j<5;j++)a.wear[j]+=(.014+.023*random(s))*(s.load/100)**2*(a.upgraded?.65:1)
    const w=100-health(a);worst=Math.max(worst,w)
    if(w>=100||random(s)<.000003+.00075*(w/100)**6){
@@ -106,10 +106,11 @@ export function step(s){
    }
   }
   const gross=1.8*s.load/100*(1-Math.max(0,worst-65)*.003)
-  s.total+=gross;s.good+=gross*(.992-Math.max(0,worst-65)*.001)
+  for(const a of group)a.tonnes=(a.tonnes??0)+gross; s.total+=gross;s.good+=gross*(.992-Math.max(0,worst-65)*.001)
  }
  s.h++
- for(const o of jobs.values())if(o.state===3&&o.end<=s.h){o.state=4;log(s,'WO '+o.id+' ready for verification');if(!s.auto||o.kind==='Repair'||s.assets[o.i].critical)alert=true}
+ for(const a of s.assets)if(a.plan&&inspectDue(s,a))alert=true
+ for(const o of jobs.values())if(o.state===3&&o.end<=s.h){o.state=4;log(s,'WO '+o.id+' ready for verification');if(o.review||!s.auto||o.kind==='Repair'||s.assets[o.i].critical)alert=true}
  if(s.h%24===0){
   for(const a of s.assets)inspect(s,a)
   const e=random(s)
@@ -130,4 +131,79 @@ export function renewal(beta,eta,cp,cf,T){
  for(let i=0;i<600;i++)area+=Math.exp(-(((i+.5)*T/600/eta)**beta))*T/600
  const r=Math.exp(-((T/eta)**beta))
  return [T,r,(cp*r+cf*(1-r))/area,area]
+}
+
+// Inspection deadlines are independent of service intervals and work order closure.
+export const bases=['Calendar hours','Operating hours','Gross tonnes','Calendar or operating hours','Calendar months','Production cycles','Condition threshold']
+export const checks=[
+ ['Temperature','°C',80,'below'],
+ ['Vibration','mm/s',4.5,'below'],
+ ['Oil particles','ppm',150,'below'],
+ ['Health','%',35,'above']
+]
+export const fails=(r,j)=>j===3?r[j+1]<checks[j][2]:r[j+1]>checks[j][2]
+function meters(s,a){return [s.h,a.hours,a.tonnes??0,0,s.h,a.cycles??0,health(a)]}
+export function schedule(s,i,basis,interval,limit,grace,items,owner){
+ if(!bases[basis]||![interval,grace,limit].every(Number.isInteger)||interval<1||interval>87600||limit<1||limit>87600||grace<0||grace>168||!items.length||items.some(j=>!checks[j])||!s.staff[owner])return 'Choose tasks, an interval of 1–87,600 and a grace period of 0–168 hours.'
+ if(basis===4&&interval>120)return 'Choose 1 to 120 calendar months.'
+ if(basis===6&&interval>100)return 'Use a health threshold from 1 to 100 percent.'
+ const a=s.assets[i]
+ if(a.plan?.trigger!=null)return 'Complete the due inspection before changing its schedule.'
+ a.plan={basis,interval,limit,grace,items,owner,start:meters(s,a)}
+ inspectDue(s,a)
+ log(s,tag(i)+' inspection scheduled · '+bases[basis])
+ return ''
+}
+export function distances(s,a){
+ const p=a.plan,m=meters(s,a)
+ if(p.basis===6)return [[6,health(a)-p.interval]]
+ if(p.basis===4){
+  const start=new Date(Date.parse(s.start+'T07:00Z')+p.start[0]*3600000)
+  const next=new Date(start)
+  next.setUTCDate(1);next.setUTCMonth(next.getUTCMonth()+p.interval)
+  const end=new Date(next);end.setUTCMonth(end.getUTCMonth()+1,0)
+  next.setUTCDate(Math.min(end.getUTCDate(),start.getUTCDate()))
+  return [[0,(next-start)/3600000+p.start[0]-s.h]]
+ }
+ return (p.basis===3?[0,1]:[p.basis]).map(j=>[j,p.start[j]+(j===1&&p.basis===3?p.limit:p.interval)-m[j]])
+}
+export function inspectDue(s,a){
+ const p=a.plan
+ if(!p||p.trigger!=null)return false
+ if(p.latched){
+  if(health(a)>p.interval)p.latched=false
+  return false
+ }
+ const hit=distances(s,a).find(([,left])=>left<=1e-8)
+ if(!hit)return false
+ p.trigger=s.h;p.deadline=s.h+p.grace;p.meter=hit[0]
+ log(s,tag(a.i)+' checklist due · '+bases[p.meter])
+ return true
+}
+export function complete(s,i,answers,memo){
+ const a=s.assets[i],p=a.plan
+ if(!p||p.trigger==null)return 'No open inspection.'
+ if(s.staff[p.owner].away>s.h||s.orders.some(o=>o.tech===p.owner&&o.state===3))return 'Inspector unavailable. Reassign the inspection.'
+ const r=inspect(s,a)
+ if(answers.length!==p.items.length||answers.some(x=>![1,2].includes(x)))return 'Record Pass or Fail for every task.'
+ if(p.items.some((j,n)=>answers[n]!==1+Number(fails(r,j))))return 'Review your decisions against the displayed limits. Equality passes.'
+ const defects=p.items.filter(j=>fails(r,j))
+ if(defects.length&&!memo.trim())return 'Document the abnormal reading and proposed follow-up.'
+ if(defects.length&&[3,4].includes(open(s,i)?.state))return 'Verify the ongoing maintenance first, then reassess.'
+ const o=defects.length?request(s,i):null
+ if(o){
+  o.review=true;o.priority='High';o.due=Math.min(o.due,s.h+24)
+  if(o.state>0){o.state=0;o.tech=-1;delete o.clearance}
+ }
+ const record={i,at:s.h,trigger:p.trigger,deadline:p.deadline,owner:p.owner,meter:p.meter,items:p.items,values:r,defects,memo:memo.trim().slice(0,240),wo:o?.id}
+ ;(s.inspections??=[]).push(record)
+ log(s,tag(i)+' inspection '+(o?'flagged · WO '+o.id:'passed'))
+ p.start=meters(s,a);p.latched=p.basis===6&&health(a)<=p.interval;delete p.deadline;delete p.trigger;delete p.meter
+ return ''
+}
+export function audit(s){
+ const records=s.inspections||[],pending=s.assets.filter(a=>a.plan?.trigger!=null)
+ const late=pending.filter(a=>s.h>a.plan.deadline)
+ const timely=records.filter(r=>r.at<=r.deadline).length
+ return {records,pending,late,timely,rate:records.length+late.length?timely/(records.length+late.length):null}
 }
