@@ -1,0 +1,192 @@
+/* ReliabilityWorks adopts the site's real Inter typography, navy/teal light
+   palette, and near-black/gold dark palette (root colors from dark-shop.css, without its generic heading overrides). This stylesheet is presentation
+   only: original engine, chart series, state colors, 3D lighting and controls
+   are deliberately preserved. Selectors outrank the asynchronously loaded
+   Academy/facility styles without changing other labs. */
+html:root[data-rw-theme="light"]{
+ color-scheme:light;
+ --rw-bg:var(--pk-bg,#f5f8fa);--rw-card:var(--pk-white,#fff);--rw-soft:var(--pk-soft,#ecf3f5);
+ --rw-text:var(--pk-text,#183348);--rw-secondary:var(--pk-secondary,#40596a);--rw-muted:var(--pk-muted,#516579);
+ --rw-line:var(--pk-border,#d3dfe5);--rw-control-line:#a8bec9;--rw-control:#fff;
+ --rw-accent:var(--pk-teal,#096d64);--rw-accent-hover:var(--pk-teal-hover,#07574f);--rw-on-accent:#fff;--rw-focus:var(--pk-teal,#096d64);
+ --rw-nav:var(--pk-deep,#0d2337);--rw-nav-2:var(--pk-navy-2,#173d50);--rw-nav-text:#edf5fa;--rw-nav-muted:#b5cad7;--rw-nav-accent:var(--pk-mint,#8be1d1);
+ --rw-nav-selected:#17645f;--rw-nav-selected-text:#fff;--rw-nav-border:#3b586b;--rw-hero:linear-gradient(132deg,#102b41,#173d50);
+ --rw-stage:#102b41;--rw-stage-panel:#173d50;--rw-stage-sub:#214555;--rw-stage-card:#102b41;--rw-stage-active:#d5f3e9;--rw-stage-active-text:#102b41;
+ --rw-success-bg:#e9f5ef;--rw-success-text:#24563f;--rw-success-line:#8ebfab;--rw-warn-bg:#fff2d9;--rw-warn-text:#77420e;--rw-warn-line:#c47b25;--rw-danger:#a42424;
+ --rw-shadow:var(--pk-shadow,0 3px 14px rgba(16,43,65,.065));--rw-radius:var(--pk-radius,12px);
+}
+html:root[data-rw-theme="dark"]{
+ color-scheme:dark;
+ --rw-bg:var(--ink,#161513);--rw-card:var(--panel,#1e1c19);--rw-soft:var(--panel-2,#252320);
+ --rw-text:var(--paper,#ece3da);--rw-secondary:var(--t2,#d2cac0);--rw-muted:var(--t4,#b2aa9f);
+ --rw-line:var(--line,#363330);--rw-control-line:#625b4f;--rw-control:#201e1b;
+ --rw-accent:var(--accent,#d1b676);--rw-accent-hover:var(--accent-2,#efe3c6);--rw-on-accent:#17120a;--rw-focus:#e5ca8d;
+ --rw-nav:var(--ink-deep,#0d0c0b);--rw-nav-2:#252320;--rw-nav-text:#ece3da;--rw-nav-muted:#b2aa9f;--rw-nav-accent:var(--accent,#d1b676);
+ --rw-nav-selected:#d1b676;--rw-nav-selected-text:#17120a;--rw-nav-border:#4a463f;--rw-hero:linear-gradient(130deg,#201e1b,#302b24);
+ --rw-stage:#171512;--rw-stage-panel:#252320;--rw-stage-sub:#302b24;--rw-stage-card:#201e1b;--rw-stage-active:#d1b676;--rw-stage-active-text:#17120a;
+ --rw-success-bg:#24392d;--rw-success-text:#bce0c8;--rw-success-line:#638b72;--rw-warn-bg:#3a2d19;--rw-warn-text:#f4d6a0;--rw-warn-line:#cfa464;--rw-danger:#ffaba0;
+ --rw-shadow:0 4px 16px #0003;--rw-radius:12px;
+}
+html body.rw-app{margin:0;background:var(--rw-bg);color:var(--rw-text);font-family:var(--pk-font,"PK Inter",Inter,system-ui,sans-serif);font-size:15.5px;line-height:1.6}
+html body.rw-app main{padding:26px clamp(16px,2.6vw,44px);max-width:1900px}
+html body.rw-app h1,html body.rw-app h2,html body.rw-app h3,html body.rw-app h4,html body.rw-app h5{color:var(--rw-text);font-weight:680;letter-spacing:-.025em;line-height:1.25}
+html body.rw-app header h2{font-size:clamp(24px,2.1vw,32px);margin:4px 0 12px}
+html body.rw-app h3{font-size:18px}
+html body.rw-app h4{font-size:15px}
+html body.rw-app p,html body.rw-app footer{color:var(--rw-secondary)}
+html body.rw-app small{color:var(--rw-muted);font-family:var(--pk-font,system-ui);font-size:12px;letter-spacing:.055em}
+html body.rw-app a{color:var(--rw-accent);text-underline-offset:3px}
+html body.rw-app header{gap:14px;align-items:center}
+html body.rw-app #siteLabel{color:var(--rw-accent);letter-spacing:.085em;font-size:12px;font-weight:720}
+html body.rw-app #clock{font:650 13px var(--pk-font,system-ui);font-variant-numeric:tabular-nums;background:var(--rw-card);color:var(--rw-text);border:1px solid var(--rw-line);border-radius:8px;padding:9px 12px;white-space:nowrap}
+/* Existing sidebar remains app navigation, with the site's matching theme toggle. */
+html body.rw-app aside{background:var(--rw-nav);color:var(--rw-nav-text);border-right:1px solid var(--rw-nav-border);padding:22px 14px;scrollbar-color:var(--rw-nav-border) var(--rw-nav);scrollbar-width:thin}
+html body.rw-app aside h1{font-size:20px;font-weight:720;letter-spacing:-.035em;color:var(--rw-nav-text);white-space:nowrap}
+html body.rw-app aside h1 span,html body.rw-app aside .rw-brand small,html body.rw-app aside .hub{color:var(--rw-nav-accent)}
+html body.rw-app aside .rw-brand small{font-size:10px;font-weight:700;letter-spacing:.105em}
+html body.rw-app aside .hub{display:block;font-size:12px;font-weight:600;margin:11px 0;text-decoration:none}
+html body.rw-app aside .hub:hover{text-decoration:underline}
+html body.rw-app aside nav small{color:var(--rw-nav-muted);font-size:10.5px;font-weight:700;letter-spacing:.115em;margin:20px 9px 6px}
+html body.rw-app aside nav button{background:transparent;border:1px solid transparent;color:var(--rw-nav-text);font:600 13px/1.4 var(--pk-font,system-ui);padding:8px 10px;min-height:34px;border-radius:7px;box-shadow:none}
+html body.rw-app aside nav button:hover{background:var(--rw-nav-2);border-color:var(--rw-nav-border);color:var(--rw-nav-accent)}
+html body.rw-app aside nav button.active,html body.rw-app aside nav button.active:hover{background:var(--rw-nav-selected);color:var(--rw-nav-selected-text);font-weight:700;border-color:var(--rw-nav-selected)}
+html body.rw-app aside .rw-theme-toggle{background:var(--rw-nav-2);border:1px solid var(--rw-nav-border);color:var(--rw-nav-accent);border-radius:7px;display:block;width:100%;font-size:12px;padding:8px 10px;text-align:left;margin:0 0 12px;min-height:34px}
+html body.rw-app aside .rw-theme-toggle:hover{border-color:var(--rw-nav-accent)}
+/* Cards, input controls, opened work forms, tables, disclosure states and readouts. */
+html body.rw-app article,html body.rw-app #metrics>div{background:var(--rw-card);color:var(--rw-text);border:1px solid var(--rw-line);border-radius:var(--rw-radius);box-shadow:var(--rw-shadow)}
+html body.rw-app article{padding:18px}
+html body.rw-app #metrics>div{padding:12px 13px;color:var(--rw-muted);font-size:12px;font-weight:560;min-width:0}
+html body.rw-app #metrics b{font-size:clamp(17px,1.45vw,23px);line-height:1.2;margin-top:5px;color:var(--rw-text);font-weight:720;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html body.rw-app .bar{gap:8px;align-items:center}
+html body.rw-app button,html body.rw-app :is(input,select,textarea){font-family:var(--pk-font,"PK Inter",Inter,system-ui)!important;border:1px solid var(--rw-control-line);border-radius:7px;background:var(--rw-control);color:var(--rw-text);font-size:13.5px;line-height:1.35;padding:9px 11px;max-width:100%;min-width:0}
+html body.rw-app label{color:var(--rw-secondary);font-size:13px;font-weight:550;max-width:100%;overflow-wrap:anywhere}
+html body.rw-app input[type=number]{width:108px;max-width:100%}
+html body.rw-app :is(input[type=checkbox],input[type=radio]){accent-color:var(--rw-accent);padding:0;min-width:auto}
+html body.rw-app :is(input,textarea)::placeholder{color:var(--rw-muted);opacity:1}
+html body.rw-app textarea{resize:vertical;font-size:14px}
+html body.rw-app :is(button,input,select,textarea,summary,a,[tabindex]):focus-visible{outline:3px solid var(--rw-focus);outline-offset:2px}
+html body.rw-app button{font-weight:650;cursor:pointer;transition:background .12s,border-color .12s}
+html body.rw-app main button:hover:not(:disabled){background:var(--rw-soft);border-color:var(--rw-accent);color:var(--rw-accent)}
+html body.rw-app main :is(#play,.primary,button.active):not(:disabled){background:var(--rw-accent);border-color:var(--rw-accent);color:var(--rw-on-accent)}
+html body.rw-app main :is(#play,.primary,button.active):hover:not(:disabled){background:var(--rw-accent-hover);color:var(--rw-on-accent);border-color:var(--rw-accent-hover)}
+html:root[data-rw-theme="dark"] body.rw-app main :is(#play,.primary):not(:disabled){background:linear-gradient(100deg,#937d59 0%,#b39e79 22%,#efe3c6 62%,#d6c5a4 100%);border-color:#b39e79;color:#17120a}
+html body.rw-app button:disabled{background:var(--rw-soft);color:var(--rw-muted);opacity:.76;border-color:var(--rw-line);cursor:not-allowed}
+html body.rw-app .scroll{max-width:100%;scrollbar-color:var(--rw-control-line) var(--rw-soft)}
+html body.rw-app table{font-size:13px;color:var(--rw-text)}
+html body.rw-app th{background:var(--rw-soft);color:var(--rw-secondary);font-weight:680}
+html body.rw-app td,html body.rw-app th{border-bottom-color:var(--rw-line)}
+html body.rw-app td{color:var(--rw-text)}
+html body.rw-app tr:hover td{background-color:var(--rw-soft)}
+html body.rw-app :is(.tip,#msg:not(:empty)){background:var(--rw-warn-bg);border-left-color:var(--rw-warn-line);color:var(--rw-warn-text);border-radius:0 7px 7px 0}
+html body.rw-app progress{accent-color:var(--rw-accent);max-width:100%}
+html body.rw-app summary{color:var(--rw-text);font-weight:650}
+html body.rw-app details{color:var(--rw-text)}
+html body.rw-app footer{padding:14px 0;border-top:1px solid var(--rw-line);background:transparent;font-size:12px}
+html body.rw-app .rw-editor-grid :is(input,select,textarea),html body.rw-app .rxtext textarea{background:var(--rw-control);color:var(--rw-text);border-color:var(--rw-control-line)}
+html body.rw-app .rw-editor-grid label{color:var(--rw-secondary)}
+/* Dark stage inset remains appropriate on the light site. The scene itself
+   retains original industrial materials and day/night/weather lighting. */
+html body.rw-app #plant{background:var(--rw-stage);color:var(--rw-nav-text);border:1px solid var(--rw-nav-border);border-radius:var(--rw-radius);box-shadow:var(--rw-shadow)}
+html body.rw-app #plant :is(.tools,.facility-controls,#strip){background:var(--rw-stage);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
+html body.rw-app #plant .tools b{font-size:14px;letter-spacing:.025em;color:var(--rw-nav-text)}
+html body.rw-app #plant :is(label,p,small){color:var(--rw-nav-muted)}
+html body.rw-app #plant :is(button,select,#facilityProbe){background:var(--rw-stage-sub);border:1px solid var(--rw-nav-border);color:var(--rw-nav-text);font-size:13px}
+html body.rw-app #plant :is(button,select):hover:not(:disabled){background:var(--rw-stage-panel);color:var(--rw-nav-accent);border-color:var(--rw-nav-accent)}
+html body.rw-app #plant :is(button,select):focus-visible,html body.rw-app #plant #mill:focus-visible{outline-color:var(--rw-nav-accent)}
+html body.rw-app #plant :is(button[aria-pressed=true],#strip button.active,.facility-expanded-button){background:var(--rw-stage-active);color:var(--rw-stage-active-text);border-color:var(--rw-stage-active)}
+html body.rw-app #plant #strip button{min-width:85px;border-bottom:3px solid var(--rw-nav-accent)}
+html body.rw-app #plant :is(.facility-caption,.facility-component,.facility-logistics,.facility-practical){background:var(--rw-stage-panel);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
+html body.rw-app #plant :is(.facility-caption b,.facility-component b,.facility-logistics-title,.facility-practical-title,.facility-logistics-card b,.facility-map-title){color:var(--rw-nav-accent)}
+html body.rw-app #plant :is(.facility-logistics-card,.facility-practice-steps span){background:var(--rw-stage-card);border-color:var(--rw-nav-border);color:var(--rw-nav-text)}
+html body.rw-app #plant .facility-fallback{background:linear-gradient(var(--rw-stage-sub),var(--rw-stage))}
+html body.rw-app #plant .facility-fallback button.active{background:var(--rw-stage-panel);color:var(--rw-nav-text);border:2px solid var(--rw-nav-accent)}
+html body.rw-app #plant .facility-practice-steps .current{background:#f4d6a0;color:#32240c;border-color:#f4d6a0}
+html body.rw-app #plant .facility-practice-steps .done{background:#e1f3eb;color:#124038;border-color:#93cbbd}
+html body.rw-app #plant .facility-practice-result{color:#c9e8cf}
+html body.rw-app #plant #facilityPracticeMsg:not(:empty){color:#ffcf83}
+html body.rw-app #plant.facility-expanded{border-radius:0;border:0}
+html body.rw-app #plant .facility-caption{font-size:13px;line-height:1.45}
+/* Management, scorecard, reports, engineering worksheets. */
+html body.rw-app .mg-hero{background:var(--rw-hero);border-color:var(--rw-nav-border);color:var(--rw-nav-text);box-shadow:var(--rw-shadow)}
+html body.rw-app .mg-hero h2{color:var(--rw-nav-text)}
+html body.rw-app .mg-hero p{color:var(--rw-nav-muted)}
+html body.rw-app .mg-hero .mg-eyebrow{color:var(--rw-nav-accent);font-size:12px}
+html body.rw-app .mg-hero button:not(.primary){background:var(--rw-nav-2);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
+html body.rw-app .mg-hero button:not(.primary):hover{color:var(--rw-nav-accent);border-color:var(--rw-nav-accent)}
+html body.rw-app .mg-hero progress{accent-color:var(--rw-nav-accent)}
+html body.rw-app .mg-card h3,html body.rw-app .mg-report h2,html body.rw-app .mg-report h3{color:var(--rw-text)}
+html body.rw-app .mg-card label,html body.rw-app .mg-score-row div span{color:var(--rw-muted)}
+html body.rw-app .mg-score-row strong{color:var(--rw-accent)}
+html body.rw-app :is(.mg-report section,.mg-score-row){border-color:var(--rw-line)}
+html body.rw-app .rxwork .rxcard{border-top-color:var(--rw-accent)}
+html body.rw-app .rxcard h4{color:var(--rw-text)}
+html body.rw-app .rxkpi>div{background:var(--rw-soft);border-color:var(--rw-line);color:var(--rw-muted)}
+html body.rw-app .rxkpi b{color:var(--rw-text)}
+html body.rw-app .rxbar{background:var(--rw-soft)}
+html body.rw-app :is(.track,.rxgantt){background:repeating-linear-gradient(90deg,var(--rw-line) 0 1px,var(--rw-soft) 1px 8.333%)}
+html body.rw-app .track button{color:white;border:0}
+html body.rw-app .track button:hover:not(:disabled){color:white;filter:brightness(1.12)}
+html body.rw-app :is(.rxmatrix,.rxpill).low{background:#d8efe4;color:#185b3a}
+html body.rw-app :is(.rxmatrix,.rxpill).med{background:#f8e4a7;color:#795019}
+html body.rw-app :is(.rxmatrix,.rxpill).high{background:#f2c3c3;color:#812a29}
+html body.rw-app .rxmatrix.selected{outline:3px solid var(--rw-focus)}
+html body.rw-app [style="color:#a32524"]{color:var(--rw-danger)!important}
+/* Academy: all chapter cards, quiz and expanded rubrics share both modes. */
+html body.rw-app .academy-page{--academy-ink:var(--rw-text);--academy-teal:var(--rw-accent);--academy-muted:var(--rw-muted);--academy-border:var(--rw-line);color:var(--rw-text)}
+html body.rw-app :is(.academy-header,.academy-card,.academy-mapping,.academy-exams,.academy-practicum,.academy-standards-accept,.academy-portfolio){background:var(--rw-card);border-color:var(--rw-line);color:var(--rw-text);box-shadow:var(--rw-shadow)}
+html body.rw-app .academy-header{border-top-color:var(--rw-accent)}
+html body.rw-app :is(.academy-subhead,.academy-header h3,.academy-card h4,.academy-ref h4,.academy-exam-stage h4,.academy-exam-form h4,.academy-prac-box h4){color:var(--rw-text)}
+html body.rw-app :is(.academy-header small,.academy-card p,.academy-bar span,.academy-bar b,.academy-figure figcaption,.academy-prac-box small,.academy-criterion){color:var(--rw-secondary);font-family:var(--pk-font,system-ui)}
+html body.rw-app :is(.academy-option,.academy-ref,.academy-exam-stage,.academy-exam-form fieldset,.academy-prac-box){background:var(--rw-soft);border-color:var(--rw-line);color:var(--rw-text)}
+html body.rw-app :is(.academy-page fieldset legend,.academy-mapping summary,.academy-portfolio summary,.academy-standards-accept summary,.academy-trainer-guide summary,.academy-prac-result summary){color:var(--rw-accent)}
+html body.rw-app :is(.academy-captured,.academy-prac-result,.academy-trainer-guide,.academy-exam-review){border-color:var(--rw-line)}
+html body.rw-app .academy-exam-form{border-top-color:var(--rw-accent)}
+html body.rw-app .academy-track{background:var(--rw-soft);border:1px solid var(--rw-line)}
+html body.rw-app :is(.academy-competency,.academy-feedback,#academyPracStatus:not(:empty),#academyStandardFeedback:not(:empty)){background:var(--rw-success-bg);color:var(--rw-success-text)!important;border-color:var(--rw-success-line)}
+html body.rw-app #academyExamFeedback:not(:empty){background:var(--rw-warn-bg);color:var(--rw-warn-text)}
+/* Graphs retain the application's tested scientific color semantics. A
+   neutral chart paper is a deliberate inset in both site themes. */
+html body.rw-app #page svg{background:#fff;fill:#27516b;border-radius:7px;max-width:100%;font-family:var(--pk-font,system-ui);color-scheme:light}
+html body.rw-app #page .analytical-chart{border:1px solid var(--rw-line);border-radius:8px;background:#fff}
+html body.rw-app #page .analytical-chart svg{max-width:none}
+html body.rw-app #page .scroll svg[style*="min-width"]{max-width:none}
+@media(max-width:850px){
+ html body.rw-app main{margin:0;padding:14px}
+ html body.rw-app aside{padding:12px;border-right:0;border-bottom:1px solid var(--rw-nav-border)}
+ html body.rw-app aside .rw-brand{display:inline-block;vertical-align:middle}
+ html body.rw-app aside .rw-brand small{display:block}
+ html body.rw-app aside .hub{display:inline-block;margin:5px 9px}
+ html body.rw-app aside .rw-theme-toggle{display:inline-block;width:auto;min-height:34px;margin:5px 0;vertical-align:middle}
+ html body.rw-app aside nav{padding:5px 0;gap:5px}
+ html body.rw-app aside nav button{width:auto;min-height:37px;white-space:nowrap}
+ html body.rw-app #metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ html body.rw-app main{padding:12px}
+ html body.rw-app #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.rw-app article{padding:13px;max-width:100%}
+ html body.rw-app .bar{align-items:center;gap:6px}
+ html body.rw-app :is(.bar button,.bar select){font-size:12.5px;min-height:37px;padding:7px 9px}
+ html body.rw-app #plant .facility-controls{gap:6px;padding:8px}
+ html body.rw-app #plant :is(button,select){font-size:12px;padding:6px 8px;min-height:34px}
+ html body.rw-app #plant .facility-caption{font-size:11.5px}
+ html body.rw-app label{min-width:0}
+ html body.rw-app :is(input[type="file"],textarea){max-width:100%;min-width:0}
+ html body.rw-app .academy-page label{display:block;max-width:100%}
+ html body.rw-app .academy-option{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html body.rw-app button{transition:none}}
+@media print{
+ html:root[data-rw-theme]{color-scheme:light;--rw-bg:#fff;--rw-card:#fff;--rw-soft:#f1f5f7;--rw-text:#183348;--rw-secondary:#40596a;--rw-muted:#516579;--rw-line:#ccc;--rw-accent:#096d64;--rw-shadow:none;--rw-success-bg:#fff;--rw-success-text:#24563f;--rw-warn-bg:#fff;--rw-warn-text:#77420e}
+ html body.rw-app .mg-hero{background:#fff;color:#183348;border-color:#aaa}
+ html body.rw-app .mg-hero :is(h2,p,.mg-eyebrow){color:#183348}
+ html body.rw-app article{box-shadow:none}
+ html body.rw-app .scroll{overflow:visible;max-height:none}
+ html body.rw-app #page svg{background:#fff}
+ html body.rw-app #page .analytical-chart{overflow:visible}
+ html body.rw-app #page .analytical-chart svg{min-width:0!important;max-width:100%}
+}
+/* Semantic light-filled risk badges need their own dark foreground in both
+   themes; the planner axis lives on the surrounding themed card. */
+html body.rw-app .rxmatrix small{color:inherit}
+html body.rw-app .axis{color:var(--rw-secondary)}
