@@ -64,7 +64,7 @@ export function millAudio(context,outputGain=1){
  }
  // Radio calls use the same context as the mill, with a separate voice channel.
  const clips=new Map()
- let activeCall='',source=null,request=0
+ let activeCall='',source=null,request=0,wasRadioMuted=false
  function stopCall(){
   request++
   if(source){source.onended=null;source.stop();source.disconnect();source=null}
@@ -104,8 +104,13 @@ export function millAudio(context,outputGain=1){
   const now=context.currentTime
   const set=(param,value,t=.09)=>param.setTargetAtTime(value,now,t)
   const call=millCall(state)
-  announce(call,enabled)
-  set(bus.gain,enabled?(source?.16:.56):0,.018)
+  const radioMuted=!!(state.crewDialogue||state.briefing)
+  if(radioMuted){
+   if(!wasRadioMuted||source||activeCall!==call)stopCall()
+   activeCall=call // no overlapping one-way radio; do not replay it after the briefing.
+  }else announce(call,enabled)
+  wasRadioMuted=radioMuted
+  set(bus.gain,enabled?(state.briefing?.12:source?.16:.56):0,.018)
   const run=state.running&&!state.unsafe,v=state.values||{},at=state.station
   const ratio=Math.min(1.8,Math.max(.45,(Number(v.speed)||20)/20))
   const flow=Math.max(0,Math.min(1.6,(Number(v.flow??42)||0)/42))

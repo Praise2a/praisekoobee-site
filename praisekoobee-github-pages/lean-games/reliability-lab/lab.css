@@ -48,68 +48,16 @@ body:has(.stage.full){overflow:hidden}
 /* Keep the training help route discoverable on desktop and mobile. */
 .help-link{display:inline-block;padding:9px 13px;border:1px solid #d7cec1;border-radius:7px;background:#f6f4f0;color:#443d35;font-weight:700;text-decoration:underline}
 
-/* Case-grounded shop-floor conversation, scoped to the Reliability Lab. */
-#interviewOpen{background:#d8f0ea;color:#134c43;border-color:#a3d7ca;font-weight:700}
-#interviewOpen:hover{background:#e7faf5;color:#123e37}
-#relInterview{padding:0;width:min(1000px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:auto;border:1px solid #9cafb4;border-radius:16px;background:#f5f7f7;color:#172e37;box-shadow:0 24px 90px #07182455;font-family:inherit;overscroll-behavior:contain}
-#relInterview::backdrop{background:#081f29b8;backdrop-filter:blur(3px)}
-#relInterview .ri-head{position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px;background:#153740;color:#fff}
-#relInterview .ri-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.025em;line-height:1.15;color:#fff;margin:5px 0 4px;font-weight:700}
-#relInterview .ri-head p{margin:0;color:#d2e7e9;font-size:14px}
-#relInterview .ri-eyebrow{color:#9ee9d4;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
-#relInterview button,#relInterview select,#relInterview input{font:inherit;line-height:1.4;min-height:40px;color:#193e45;border-radius:9px}
-#relInterview #riClose{background:#fff;border-color:#f1f6f6;color:#193e45;font-size:13px;white-space:nowrap}
-#relInterview .ri-status{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 24px;background:#e3f1ec;border-bottom:1px solid #c8ded6;font-size:12px;font-weight:700;color:#23584e}
-#relInterview .ri-fault{color:#8f251d;background:#ffebe7;border-radius:5px;padding:4px 8px}
-#relInterview .ri-body{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);min-height:0;padding:16px;gap:14px}
-#relInterview .ri-side,#relInterview .ri-conversation{min-width:0;background:#fff;border:1px solid #d6e2e3;border-radius:12px;padding:15px}
-#relInterview .ri-role{display:flex;align-items:center;gap:7px;font-size:12px;white-space:nowrap;color:#23584e}
-#relInterview .ri-role select{padding:5px 9px;font-size:12px;background:#fff;border:1px solid #adc9c1;min-height:34px}
-#relInterview .ri-side h3{font-size:15px;margin:0 0 10px;color:#193e45}
-#relInterview .ri-topics{display:grid;gap:6px;max-height:405px;overflow:auto;padding:3px 4px 3px 1px;scrollbar-width:thin}
-#relInterview .ri-topics button,#relInterview #riFollow button{background:#f4faf8;border:1px solid #b8d6cf;color:#184d45;text-align:left;font-size:13px;font-weight:600;padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
-#relInterview .ri-topics button:hover,#relInterview #riFollow button:hover{background:#dcf3eb;border-color:#5dafa1}
-#relInterview .ri-conversation{display:flex;flex-direction:column}
-#relInterview .ri-conversation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e9e9;padding:0 0 11px}
-#relInterview .ri-conversation-head strong{display:block;font-size:15px;color:#173b40}
-#relInterview .ri-conversation-head small{display:block;font-size:11px;color:#4c676e;font-weight:500;letter-spacing:normal;text-transform:none}
-#relInterview #riVoice{background:#f1f6f5;border:1px solid #b6cdcb;color:#24534c;white-space:nowrap;font-size:12px;padding:7px 10px}
-#relInterview #riVoice[aria-pressed=true]{background:#16594e;color:white}
-#relInterview .ri-log{height:clamp(180px,39dvh,350px);overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:14px 0;scrollbar-width:thin}
-#relInterview .ri-message{display:flex;align-items:flex-start;gap:9px;flex:0 0 auto}
-#relInterview .ri-manager{flex-direction:row-reverse;margin-left:24px}
-#relInterview .ri-operator{margin-right:15px}
-#relInterview .ri-avatar{flex:0 0 32px;height:32px;border-radius:50%;background:#e0efec;color:#1f574b;display:grid;place-items:center;font-size:13px;font-weight:700}
-#relInterview .ri-manager .ri-avatar{background:#173d48;color:#fff}
-#relInterview .ri-bubble{background:#eff6f3;border:1px solid #d6e6df;border-radius:2px 12px 12px 12px;max-width:85%;padding:10px 12px;overflow-wrap:anywhere}
-#relInterview .ri-manager .ri-bubble{background:#e7eef2;border-color:#d1dee4;border-radius:12px 2px 12px 12px}
-#relInterview .ri-meta{font-size:11px;color:#365b65;font-weight:700;line-height:1.3;margin-bottom:6px}
-#relInterview .ri-bubble p{margin:0;font-size:14px;line-height:1.5;color:#183841}
-#relInterview .ri-follow{border-top:1px solid #e0e9e9;padding-top:10px}
-#relInterview .ri-follow small{display:block;color:#43676c;font-size:10px;letter-spacing:.07em;margin-bottom:6px}
-#relInterview #riFollow{display:flex;gap:6px;flex-wrap:wrap}
-#relInterview #riFollow button{font-size:12px;min-height:36px}
-#relInterview #riForm{margin-top:12px}
-#relInterview .ri-inputlabel{font-size:12px;color:#37565b;margin-bottom:5px}
-#relInterview #riForm>div{display:flex;gap:7px}
-#relInterview #riQuestion{flex:1;min-width:0;border:1px solid #a9c5c3;background:white;padding:9px 11px;font-size:14px}
-#relInterview .ri-send{background:#176457;color:#fff;min-width:64px;border:1px solid #176457;font-weight:700}
-#relInterview .ri-caption{margin:10px 0 0;font-size:11px;color:#536c70;line-height:1.45}
-#relInterview :is(button,select,input):focus-visible{outline:3px solid #198d83;outline-offset:2px}
-@media(max-width:700px){
- #relInterview{width:calc(100% - 14px);max-height:calc(100dvh - 14px);border-radius:12px}
- #relInterview .ri-head{padding:15px 12px}
- #relInterview .ri-status{padding:8px 12px;gap:4px}
- #relInterview .ri-body{display:flex;flex-direction:column;padding:8px;gap:8px}
- #relInterview .ri-side{order:2;padding:10px}
- #relInterview .ri-conversation{order:1;padding:11px}
- #relInterview .ri-log{height:clamp(160px,31dvh,260px)}
- #relInterview .ri-topics{grid-template-columns:repeat(2,minmax(0,1fr));max-height:205px}
- #relInterview .ri-topics button{font-size:12px;padding:7px}
- #relInterview .ri-bubble{max-width:calc(100% - 39px);padding:9px}
- #relInterview .ri-message{margin:0}
- #relInterview .ri-head h2{font-size:22px}
-}
-
-#relInterview :is(input,button,select){scroll-margin-top:145px}
-@media(max-width:700px){#relInterview .ri-role{width:100%;justify-content:space-between}#relInterview .ri-role select{flex:1;min-width:0}#relInterview .ri-head{align-items:flex-start}#relInterview .ri-status{align-items:flex-start}#relInterview .ri-head p{font-size:12px}#relInterview .ri-eyebrow{font-size:10px}}
+/* Recorded, hands-free shop-floor dialogue. Caption is read-only and outside the 3D canvas. */
+#crewPlay{background:#d8f0ea;color:#134c43;border-color:#a3d7ca;font-weight:700;white-space:nowrap}
+#crewPlay:hover{background:#e7faf5;color:#123e37}
+#crewPlay[aria-pressed=true]{background:#176457;color:#fff;border-color:#a3d7ca}
+#crewPlay:focus-visible{outline:3px solid #edca8d;outline-offset:2px}
+.crew-caption{display:flex;align-items:flex-start;gap:10px;flex-shrink:0;min-width:0;padding:10px 12px;margin:0 0 10px;border-radius:8px;background:#143a43;color:white;border:1px solid #85b6ba;box-shadow:0 4px 12px #0002}
+.crew-caption[hidden]{display:none!important}
+.crew-mark{flex:0 0 31px;height:31px;display:grid;place-items:center;background:#22645d;border:1px solid #8dd3c1;border-radius:50%;font-size:11px;font-weight:700;color:#fff}
+.crew-words{flex:1;min-width:0}
+.crew-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#b8eadb;font-size:12px;line-height:1.35}
+.crew-meta strong{font-size:13px;font-weight:700;color:#b8eadb}
+#crewLine{margin:4px 0 0;color:white;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:480px){#crewPlay{font-size:12px;padding:6px 8px}.crew-caption{padding:8px;gap:7px}#crewLine{font-size:13px}.crew-meta{font-size:11px}.crew-mark{display:none}}

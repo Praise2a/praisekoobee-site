@@ -56,7 +56,7 @@ function refreshMill(move=false){
  const stop=sim.hold||sim.t>=year
  $('mode').textContent=sim.hold?'FAULT · Line stopped':stop?'Year complete':'Sim · '+samples[asset.cam]
  $('mode').title=asset.name+' · Illustrative instrument reading'
- window.showMill?.(move?cam:null,{running:!!timer&&!stop,call:sim.hold?'fault-'+asset.cam:'',unsafe:sim.hold,reject:sim.hold,rate:1.3,values:stop?{}:values,reading:stop?'END':reading,crossing:sim.cross,crewChecks:!quietCrew.matches&&!stop})
+ window.showMill?.(move?cam:null,{running:!!timer&&!stop,call:sim.hold?'fault-'+asset.cam:window.relCrew?.active?'case-'+asset.cam:'',briefing:!!window.relCrew?.active,crewDialogue:true,unsafe:sim.hold,reject:sim.hold,rate:1.3,values:stop?{}:values,reading:stop?'END':reading,crossing:sim.cross,crewChecks:!quietCrew.matches&&!stop})
 }
 setInterval(()=>{if(!current&&!document.hidden&&sim&&!sim.hold&&sim.t<year&&!timer)refreshMill()},800)
 window.refreshMill=refreshMill
@@ -120,7 +120,7 @@ function draw(){
  (sim.events.length?table(eventHead,[...sim.events].reverse()):'<p>Completed work orders appear here. Failure costs post when you repair the asset.</p>')+
  '<details><summary>Simulation assumptions</summary><p>Each change restores the component to new condition. A condition check costs $180 plus one hour of downtime. It detects 85% of failures within the next 35% of the selected age interval and has an 8% false alarm rate. A clear result schedules another check after one quarter of the interval. Failure takes priority over planned work. No production occurs during downtime.</p></details>'
  $('replay').onclick=restartYear;$('logExport').onclick=()=>csv('Maintenance-log',[eventHead,...sim.events])
- refreshMill()
+ window.relCrew?.onState();refreshMill()
 }
 const eventHead=['Calendar h','Age h','Work performed','Lost hours','Direct $','Lost margin $']
 function navigate(i,fromMenu=false){
@@ -170,7 +170,7 @@ function setExpanded(full){
 }
 expand.onclick=()=>setExpanded(!stage.classList.contains('full'))
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&stage.classList.contains('full')&&!$('relInterview')?.open){
+ if(e.key==='Escape'&&stage.classList.contains('full')){
   e.preventDefault()
   setExpanded(false)
  }
