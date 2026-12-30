@@ -1,4 +1,4 @@
-import {requiredMaterials,assetMaster} from './asset-core.mjs?v=rw6'
+import {requiredMaterials,assetMaster} from './asset-core.mjs?v=rw7'
 const demandQty=(o,i)=>requiredMaterials(o).filter(m=>m.part===i).reduce((n,m)=>n+m.qty,0)
 export const prices=[78,410,105,48,150]
 export const types=['Standard','Critical','Insurance','Repairable','Obsolete']

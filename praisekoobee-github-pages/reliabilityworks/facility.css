@@ -64,3 +64,9 @@ body:has(#plant.facility-expanded){overflow:hidden}
 @media(max-width:600px){#plant .facility-logistics,#plant .facility-practical{padding:7px}
 #plant .facility-logistics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #plant .facility-practice-steps span{font-size:11px}}
+#plant .facility-condition{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;background:var(--rw-stage-panel,#213e4e);color:var(--rw-nav-text,#edf8fb);border-bottom:1px solid var(--rw-nav-border,#577789);font-size:12px;line-height:1.4}
+#plant .facility-condition b{color:var(--rw-nav-accent,#bce8dc);flex-basis:100%}
+#plant .facility-condition span{overflow-wrap:anywhere}
+#plant .facility-condition[data-status=FAILED] b{color:#ffc0ba}
+#plant.facility-expanded .facility-condition{flex-shrink:0}
+@media(max-width:600px){#plant .facility-condition{padding:7px;font-size:11px}}

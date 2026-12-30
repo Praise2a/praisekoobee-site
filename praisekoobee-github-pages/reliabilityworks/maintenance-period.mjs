@@ -45,7 +45,7 @@ function assess(records,from,to){
  let due=0,timely=0,overdue=0,missed=0,late=0
  for(const r of records){
   const deadline=finite(r.deadline)?r.deadline:Infinity
-  const h=Math.min(deadline+1,r.completed??Infinity,r.missed??Infinity)
+  const h=Math.max(0,Math.min(deadline+1,r.completed??Infinity,r.missed??Infinity))
   if(!within(h,from,to))continue
   due++
   if(finite(r.completed)&&r.completed<=deadline&&r.completed<=to)timely++
@@ -85,7 +85,8 @@ export function periodMaintenance(s,from=0,to=s.h,{legacyBaseline=null}={}){
  const overlap=(a,b)=>Math.max(0,Math.min(to,b)-Math.max(from,a))
  for(const o of s.orders||[])if(finite(o.start)){
   const end=finite(o.end)?o.end:finite(o.duration)?o.start+o.duration:to
-  const hours=overlap(o.start,end)*workCrewSize(o)
+  const paused=(o.workPauses||[]).filter(r=>Array.isArray(r)&&r.length===2&&finite(r[0])&&finite(r[1])&&r[1]>r[0]).map(r=>[Math.max(from,o.start,r[0]),Math.min(to,end,r[1])]).filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]);let pausedHours=0,last=-Infinity;for(const [a,b] of paused){pausedHours+=Math.max(0,b-Math.max(a,last));last=Math.max(last,b)}
+  const hours=Math.max(0,overlap(o.start,end)-pausedHours)*workCrewSize(o)
   if(o.startedEmergency??(o.kind==='Repair'||!!o.emergency))emergencyLabor+=hours
   else plannedLabor+=hours
  }

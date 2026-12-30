@@ -1,8 +1,8 @@
 // Internally balanced double-entry TRAINING statements; amounts are fictional,
 // not GAAP/IFRS financial statements, lending capacity or actual accounting advice.
 // Integer cents avoid accumulated binary floating-point imbalance.
-import {prices} from './inventory.mjs?v=rw6'
-import {assetMaster} from './asset-core.mjs?v=rw6'
+import {prices} from './inventory.mjs?v=rw7'
+import {assetMaster} from './asset-core.mjs?v=rw7'
 const cents=x=>Math.round((Number(x)||0)*100)
 const usd=x=>x/100
 const sum=a=>a.reduce((n,x)=>n+(Number(x)||0),0)

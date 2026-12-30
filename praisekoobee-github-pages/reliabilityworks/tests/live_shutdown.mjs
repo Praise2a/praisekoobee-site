@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {create,request,action,step} from '../engine.mjs?v=rw3'
 import {newShutdown,permitGate} from '../risk-system.mjs?v=rw3'
 import {bindLiveShutdown,syncLiveLinks,mobilizeLive,authorizeLiveOvertime,reviewLiveRequests,reserveLiveMaterials,planLiveSchedule,reviseDisruptedPlans,reviseChangedLiveRequests,extendLiveWindow,approveLiveReadiness,authorizeLivePermits,startLiveReady,verifyLiveJobs,advanceLiveShutdown,resolveLiveDisruption,liveMetrics,acceptLiveShutdown,shutdownLineHeld} from '../shutdown-live.mjs'
-const safety=Array(6).fill(true),ready=Array(5).fill(true),verify=Array(4).fill(true),evidence='Training scope, permit checks and simulated acceptance evidence reviewed.'
+const safety=Array(7).fill(true),ready=Array(5).fill(true),verify=Array(4).fill(true),evidence='Training scope, permit checks and simulated acceptance evidence reviewed.'
 // Existing work is not hijacked, overwritten or silently rejected.
 const other=create(),existing=request(other,3),shOther=newShutdown(other)
 assert.equal(bindLiveShutdown(other,shOther,4,false),'')

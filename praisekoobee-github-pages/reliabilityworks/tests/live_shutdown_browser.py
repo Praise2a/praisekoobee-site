@@ -21,7 +21,7 @@ with sync_playwright() as p:
         fill('rxliveextend','48');click('extendLive');click('planLive')
     assert all(o['state']==1 for o in state()['orders'])
     fill('rxlivejsa','Simulated planning and documented permit review')
-    for j in range(6):check('rxlivepermit'+str(j))
+    for j in range(7):check('rxlivepermit'+str(j))
     click('authorizeLive');assert all(o['state']==2 for o in state()['orders'])
     for j in range(5):check('rxliveready'+str(j))
     click('readyLive');assert state()['rwRisk']['shutdown']['live']['ready']

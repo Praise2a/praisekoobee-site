@@ -1,6 +1,6 @@
 // Matched, independent experimental runs of a stylized component/line renewal model.
 // Inputs and outputs are modeling assumptions, not recommendations for real service.
-import {tCritical} from './analytics.mjs?v=rw6'
+import {tCritical} from './analytics.mjs?v=rw7'
 const avg=x=>x.reduce((a,b)=>a+b,0)/x.length,sd=x=>Math.sqrt(x.reduce((a,b)=>a+(b-avg(x))**2,0)/(x.length-1))
 const base={policy:0,interval:800,lubrication:250,load:85,inspection:120,restoration:.85,skill:2,stock:85,redundancy:0,staff:2,monitor:0,quality:1,backlog:24,replacement:0,shutdown:72,budget:Infinity,shape:2.5,induced:3,autonomous:0,improvement:0}
 export const protocols=[
@@ -61,9 +61,20 @@ function trial(c,horizon,rnd){
 export function runProtocol({protocol,values,horizon,replications,seed,calibration=null}){
  if(calibration&&(!Number.isFinite(calibration.shape)||calibration.shape<.2||calibration.shape>8||!Number.isFinite(calibration.scale)||calibration.scale<24||calibration.scale>10000000))throw Error('Calibration exceeds supported independent-model bounds (shape 0.2–8, scale 24–10,000,000 h).');const p=protocols[protocol];if(!p||!Array.isArray(values)||values.length!==3||values.some(v=>!Number.isFinite(v)||v<p.min||v>p.max)||!Number.isInteger(horizon)||horizon<24||horizon>87600||!Number.isInteger(replications)||replications<3||replications>200||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('Check factor settings, 24–87,600 h, 3–200 replications and integer seed.')
  const integer=['policy','redundancy','monitor','replacement','autonomous','improvement','skill','staff'];if(integer.includes(p.factor)&&values.some(v=>!Number.isInteger(v)))throw Error('This factor requires integer levels.')
- const rows=values.map((value,index)=>{let samples=Array.from({length:replications},(_,i)=>trial(config(p,value,calibration),horizon,stream((seed+Math.imul(i+1,0x9e3779b1))>>>0)));let metrics=Object.fromEntries(Object.keys(samples[0]).map(k=>[k,avg(samples.map(v=>v[k]))]));return {index,value,samples,metrics}})
+ // Randomize arm execution independently of the paired episode RNG; present rows
+ // in design order. This avoids coupling treatment order to trial sampling.
+ const samplesByArm=[[],[],[]],orders=[],ordering=stream((seed^0xa511e9b3)>>>0)
+ const configurations=values.map(v=>config(p,v,calibration))
+ for(let i=0;i<replications;i++){let order=[0,1,2];for(let j=2;j>0;j--){const k=Math.floor(ordering()*(j+1));[order[j],order[k]]=[order[k],order[j]]}orders.push(order)
+  let trialSeed=(seed+Math.imul(i+1,0x9e3779b1))>>>0
+  for(const arm of order)samplesByArm[arm].push(trial(configurations[arm],horizon,stream(trialSeed)))
+ }
+ const rows=values.map((value,index)=>{let samples=samplesByArm[index],metrics=Object.fromEntries(Object.keys(samples[0]).map(k=>[k,avg(samples.map(v=>v[k]))]));return {index,value,samples,metrics}})
  const reference=rows[0].samples
  rows.forEach(r=>{let d=r.samples.map((a,i)=>a.cost-reference[i].cost),m=avg(d),se=sd(d)/Math.sqrt(d.length),half=tCritical(d.length-1)*se;r.delta=m;r.se=se;r.low=m-half;r.high=m+half})
  const recommendation=rows.reduce((a,b)=>b.metrics.cost<a.metrics.cost?b:a)
- return {protocol:p,horizon,replications,seed,calibration,rows,recommendation}
+ const controlled=Object.keys(configurations[0]).filter(k=>configurations.every(c=>c[k]===configurations[0][k])).sort(),changed=Object.keys(configurations[0]).filter(k=>!controlled.includes(k))
+ const financialReconciled=rows.every(r=>r.samples.every(x=>Math.abs(x.cost-x.direct-x.loss)<=1e-7*Math.max(1,x.cost)&&Math.abs(x.availability-(1-x.outage/horizon))<1e-10))
+ const intervalsValid=rows.every(r=>[r.delta,r.se,r.low,r.high].every(Number.isFinite)&&r.low<=r.delta&&r.delta<=r.high)
+ return {protocol:p,horizon,replications,seed,calibration,rows,recommendation,audit:{orders,controlled,changed,financialReconciled,intervalsValid,distinctLevels:new Set(values).size}}
 }

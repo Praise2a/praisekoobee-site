@@ -1,10 +1,11 @@
-import {productionPlanPage,modeledFinancePage,meetingConference,supportTaskPage,supplierReviewsPage,handleAdvanced} from './enterprise-advanced-ui.mjs?v=rw6'
-import {availableToShip} from './production-plan.mjs?v=rw6'
-import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw6'
-import * as E from './enterprise.mjs?v=rw6'
-import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw6'
-import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw6'
-import {active,recent} from './crew.mjs?v=rw6'
+import {assetMaster} from './asset-core.mjs?v=rw7'
+import {productionPlanPage,modeledFinancePage,meetingConference,supportTaskPage,supplierReviewsPage,handleAdvanced} from './enterprise-advanced-ui.mjs?v=rw7'
+import {availableToShip} from './production-plan.mjs?v=rw7'
+import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw7'
+import * as E from './enterprise.mjs?v=rw7'
+import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw7'
+import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw7'
+import {active,recent} from './crew.mjs?v=rw7'
 const parts=['Bearing','Drive','Sensor','Seal','Coupling']
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const n=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
@@ -26,11 +27,10 @@ const checked=id=>!!document.getElementById(id)?.checked
 const dateInput=(s,shift=0)=>date(s,s.h+shift).slice(0,10)
 const month=(s)=>dateInput(s).slice(0,7)
 const check=(id,t,selected)=>'<label><input type="checkbox" id="'+id+'"'+(selected?' checked':'')+'> '+esc(t)+'</label>'
-let financeMonth='',investmentResult=null,staffIndex=0
+let financeMonth='',investmentResult=null,replacementResult=null,staffIndex=0
 export function renderFinance(s,id){
  const e=E.syncFinance(s),metrics=E.enterpriseKPIs(s),m=financeMonth||month(s),rows=E.budgetRows(s,m)
- const worked=s.orders.filter(o=>o.start!=null),labor=worked.reduce((n,o)=>n+(o.cost||0),0),contract=worked.filter(o=>s.staff[o.tech]?.contractEnd!=null).reduce((n,o)=>n+(o.cost||0),0)
- const overtime=worked.reduce((n,o)=>{let h=(o.end||0)-o.start;return n+(h>0?(o.cost||0)*.5*(o.extra||0)/(h+.5*(o.extra||0)):0)},0)
+ const laborBreakdown=E.maintenanceLaborBreakdown(s),loss=E.productionLossBridge(s),asset=assetMaster(s,s.assets[id]||s.assets[0])
  const initial=e.openingStock,annual=E.annualFinance(s),history=E.annualFinanceHistory(s)
  return modeledFinancePage(s)+cols(box('Maintenance finances',table('Indicator|Actual',[
  ['Campaign year',annual.year],['Approved annual maintenance allocation',money(annual.budget)],['Annual actual expenditure',money(annual.actual)],['Annual favorable / (unfavorable) variance',money(annual.variance)],['Annual budget overrun',money(annual.overrun)+' · '+financialPct(annual.overrunPct)],['Cumulative maintenance funding',money(s.budget)],['Cumulative expenditure',money(metrics.cost)],['Cumulative spending authority remaining',money(metrics.funds)],
@@ -47,14 +47,18 @@ export function renderFinance(s,id){
  table('Renewed at|Year|Amount',(e.renewals||[]).map(x=>[date(s,x.h),x.year??1+Math.floor(x.h/8760),money(x.amount)]))+
  tip('Campaign budget years are 8,760 elapsed simulated hours. Each year has one initial appropriation; amendments and transfers adjust the effective year. Prior-year underspend remains in cumulative spending authority but does not increase the next annual budget. An unapproved year has no initial allocation; excess spending is shown as an annual overrun. Annual history is retained.')+
  (history.some(x=>!x.coverageComplete||!x.budgetCovered)?tip('Older campaign: some historical expenditure or budgets were not time-stamped and cannot be assigned to specific years. Missing values are shown as —; cumulative amounts remain preserved.'):''))+
- box('Detailed labor breakdown',table('Metric|Actual or allocation',[['Work order labor total',money(labor)],['Contractor labor (subset)',money(contract)],['Overtime premium (subset)',money(overtime)],['Inspections / other labor remainder',money(Math.max(0,(s.cost[0]||0)-labor))]])+tip('Contractor and overtime amounts are overlapping subsets of work-order labor, not additional expenses.'))+
+ box('Detailed labor breakdown',table('Metric|Actual or allocation',[['Work order labor total',money(laborBreakdown.labor)],['Contractor labor (subset)',money(laborBreakdown.contract)],['Overtime premium (subset)',money(laborBreakdown.overtime)],['Contracted utility services',money(laborBreakdown.utility)],['Unallocated legacy mixed-crew labor (subset)',money(laborBreakdown.unattributed)],['Inspections / support / other labor remainder',money(laborBreakdown.other)]])+tip('Contractor and overtime amounts are overlapping subsets of work-order labor, calculated from each member’s recorded wages. Contracted utility services are separate labor expenses; legacy mixed crews without wage details cannot be split reliably.'))+
+ box('Production and quality loss bridge',table('Loss component|Tonnes / simulated value',[['Planned nominal tonnes',n(loss.nominal,3)],['Unplanned downtime',n(loss.unplanned,3)],['Planned service inside production window',n(loss.service,3)],['Intentional idle / setup',n(loss.idle,3)],['Speed / product-mix performance loss',n(loss.performance,3)],['Non-prime quality loss',n(loss.quality,3)],['Good tonnes',n(loss.good,3)],['Unreconciled residual',n(loss.residual,3)],['Booked modeled scrap production cost',money(loss.qualityCost)],['Maintenance downtime contribution exposure',money(loss.unplannedContribution)]])+tip('Nominal tonnes = all planned line-hours × nominal line rate. Each loss component is separate. Downtime exposure assumes $120/t contribution and is not booked cash; quality cost is the modeled actual scrap conversion expense. Product mix contributes to performance loss. Legacy migrated observations can leave a residual.'))+
  box('Life-cycle and replacement economics',field('entCapital','Acquisition ($)',4500)+field('entInstall','Installation ($)',500)+field('entOperation','Annual operation ($)',300)+field('entMaint','Annual maintenance ($)',200)+field('entDispose','Disposal at end ($)',200)+field('entSalvage','Salvage at end ($)',500)+field('entSavings','Annual gross savings ($)',2400)+field('entYears','Years',5,1,100)+field('entRate','Discount %',8,0,100,.1)+b('Evaluate','Investment')+
  (investmentResult?table('LCC / decision measure|Result',[
- ['Undiscounted life-cycle cost',money(investmentResult.lcc)],['Discounted total ownership cost',money(investmentResult.pvCost)],['NPV',money(investmentResult.npv)],['ROI',pc(investmentResult.roi)],['IRR (conventional cash flows)',pc(investmentResult.irr)],['Simple operating payback',Number.isFinite(investmentResult.payback)?n(investmentResult.payback,2)+' years':'—'],['Equivalent annual cost',money(investmentResult.eac)]])+ '<p>Cash flows: '+investmentResult.cash.map(money).join(' · ')+'</p>':'')+
- tip('Uses year-end recurring flows and terminal salvage less disposal. IRR is not reported for nonconventional cash flows; payback excludes terminal effects. Verify actual quotes before making decisions.'))+
- box('Capital project proposals · selected equipment '+esc(s.assets[id]?.tag||('Asset '+(id+1))),table('Investment|Capital cost|Decision',E.investments.map((x,i)=>[x.name,money(x.capital),e.capitalProjects.some(p=>p.index===i&&p.assetId===id)?'Approved':b('Approve project','Capital',i)]))+
+ ['Undiscounted life-cycle cost / total cost of ownership',money(investmentResult.lcc)],['Discounted total ownership cost',money(investmentResult.pvCost)],['NPV',money(investmentResult.npv)],['ROI',pc(investmentResult.roi)],['IRR (conventional cash flows)',pc(investmentResult.irr)],['Simple operating payback',Number.isFinite(investmentResult.payback)?n(investmentResult.payback,2)+' years':'—'],['Equivalent annual cost',money(investmentResult.eac)]])+ '<p>Cash flows: '+investmentResult.cash.map(money).join(' · ')+'</p>':'')+
+ tip('Uses year-end recurring flows and terminal salvage less disposal. IRR is not reported for nonconventional cash flows; payback excludes terminal effects and is not shown if not recovered within the stated horizon. ROI is lifetime net benefit divided by initial acquisition and installation. Verify actual quotes before making decisions.'))+
+ box('Keep versus replace · common-horizon discounted comparison',field('entRepCapital','New acquisition ($)',asset.acquisitionCost)+field('entRepInstall','Installation ($)',asset.installationCost)+field('entTradeIn','Immediate old-equipment sale ($)',0)+field('entKeepAnnual','Keep: annual operation + maintenance + loss ($)',asset.annualOperatingCost*2)+field('entReplaceAnnual','Replace: annual operation + maintenance + loss ($)',asset.annualOperatingCost)+field('entKeepResidual','Keep residual ($)',0)+field('entReplaceResidual','Replace residual ($)',0)+field('entRepYears','Common horizon (years)',5,1,100)+field('entRepRate','Discount %',8,0,100,.1)+b('Compare alternatives','Replacement')+
+ (replacementResult?table('Economic measure|Result',[['Keep present cost',money(replacementResult.keepPV)],['Replace present cost',money(replacementResult.replacePV)],['Incremental NPV of replacing',money(replacementResult.incrementalNPV)],['Keep EAC',money(replacementResult.keepEAC)],['Replace EAC',money(replacementResult.replaceEAC)],['Lower modeled ownership cost',replacementResult.preferred]]):'')+
+ tip('Enter realistic expected annual costs for each alternative, including production losses only once. Trade-in is a year-zero receipt. Compare common horizons and residual values; engineering, safety and reliability constraints still govern the decision. These are unbooked scenario estimates.'))+
+ box('Capital project proposals · selected equipment '+esc(s.assets[id]?.tag||('Asset '+(id+1))),table('Investment|Estimated cost|Decision',E.investments.map((x,i)=>[x.name,money(x.assetType==='replace'?asset.replacement:x.capital),e.capitalProjects.some(p=>p.index===i&&p.assetId===id)?'Approved':b('Approve project','Capital',i)]))+
  tip('Monitoring changes intervention policy; lubrication and specialist support improve wear factors in the advanced engine. Replacement requires a separate authorized work order; standby and warehouse capacity projects are reviewed as enterprise plans.')+
- table('Date|Asset ID|Project|Booked cost|Effect',e.capitalProjects.map(x=>[date(s,x.h),x.assetId+1,esc(x.name),money(x.cost),esc(x.effect)])))
+ table('Date|Asset ID|Project|Estimate|Booked cost|Effect',e.capitalProjects.map(x=>[date(s,x.h),x.assetId+1,esc(x.name),money(x.estimatedCost??x.cost),money(x.cost),esc(x.effect)])))
 }
 export function renderProduction(s){
  const e=E.initializeEnterprise(s),c=e.calendar,k=E.enterpriseKPIs(s),st=E.calendarStatus(s)
@@ -147,6 +151,7 @@ export function enterpriseAction(s,a,v,id,sku,person){
  case 'entBudgetMonth':message=E.budgetMonth(s,read('entMonth')||month(s),val('entBudgetCat'),val('entBudgetAmount'));financeMonth=read('entMonth')||month(s);break
  case 'entExpense':message=E.expense(s,val('entExpenseType')+5,val('entExpense'),read('entExpenseNote'));break
  case 'entInvestment':try{investmentResult=E.investmentAnalysis({capital:val('entCapital'),installation:val('entInstall'),operation:val('entOperation'),maintenance:val('entMaint'),disposal:val('entDispose'),salvage:val('entSalvage'),annualSavings:val('entSavings'),years:val('entYears'),rate:val('entRate')/100})}catch(x){message=x.message};break
+ case 'entReplacement':try{replacementResult=E.replacementEconomics({capital:val('entRepCapital'),installation:val('entRepInstall'),tradeIn:val('entTradeIn'),keepAnnual:val('entKeepAnnual'),replaceAnnual:val('entReplaceAnnual'),keepResidual:val('entKeepResidual'),replaceResidual:val('entReplaceResidual'),years:val('entRepYears'),rate:val('entRepRate')/100})}catch(x){message=x.message};break
  case 'entCapital':message=E.approveInvestment(s,i,id);break
  case 'entRenewBudget':message=E.renewBudget(s,val('entRenewal'));break
  case 'entFinanceCSV':csvFile('maintenance-monthly.csv',[['Month','Category','Budget','Actual','Variance','Forecast'],...Object.keys(e.monthly).sort().flatMap(m=>E.budgetRows(s,m).map(r=>[m,r.name,r.budget,r.actual,r.variance,r.forecast]))]);break

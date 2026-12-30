@@ -1,8 +1,8 @@
-import {reviewSupplier,supplierScore,vendors} from './purchasing.mjs?v=rw6'
-import * as P from './production-plan.mjs?v=rw6'
-import * as F from './modeled-finance.mjs?v=rw6'
-import * as G from './governance-operations.mjs?v=rw6'
-import {calendarStatus,products,annualFinanceHistory} from './enterprise.mjs?v=rw6'
+import {reviewSupplier,supplierScore,vendors} from './purchasing.mjs?v=rw7'
+import * as P from './production-plan.mjs?v=rw7'
+import * as F from './modeled-finance.mjs?v=rw7'
+import * as G from './governance-operations.mjs?v=rw7'
+import {calendarStatus,products,annualFinanceHistory} from './enterprise.mjs?v=rw7'
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
 const money=v=>Number.isFinite(v)?'$'+num(v,2):'—'

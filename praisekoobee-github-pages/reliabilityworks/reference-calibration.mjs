@@ -1,6 +1,6 @@
 // Numerical reference import and evidence calibration. Never represents a teaching dataset as Minitab or field data.
-import {descriptive,regression,welch,anova,imr,reliabilityBlock,growth,factorial,accelerated,lifeDetails,tCritical} from './analytics.mjs'
-import {fit,km,validate} from './life.mjs'
+import {descriptive,regression,welch,anova,imr,reliabilityBlock,growth,factorial,accelerated,lifeDetails,tCritical} from './analytics.mjs?v=rw7'
+import {fit,km,validate} from './life.mjs?v=rw7'
 const avg=x=>x.reduce((a,b)=>a+b,0)/x.length
 const finiteNumbers=r=>Array.isArray(r)&&r.every(Number.isFinite)
 export const referenceMethods=[

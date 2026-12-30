@@ -1,4 +1,4 @@
-import {missedService,missedInspection} from './maintenance-period.mjs?v=rw6'
+import {missedService,missedInspection} from './maintenance-period.mjs?v=rw7'
 // ReliabilityWorks asset master and maintenance policy model. All equipment values
 // and interventions are fictional training assumptions, not real service instructions.
 export const equipmentNames=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
@@ -57,15 +57,15 @@ function defaultInstallation(start,i){
 }
 export function assetMaster(s,a){
  const t=assetType(a),installed=defaultInstallation(s.start,a.i)
- return {name:equipmentNames[t],type:t,line:assetLine(a),department:departments[t],manufacturer:'RW Training Equipment Co.',model:'RW-'+String(t+1).padStart(2,'0'),serial:'RW-'+String(a.i+1).padStart(4,'0'),installed,replacement:values[t],acquisitionCost:Math.round(values[t]*.86),installationCost:Math.round(values[t]*.12),annualOperatingCost:Math.round(values[t]*.06),criticality:a.riskClass||(a.critical?'A':'B'),team:[0,1,2][t%3],manual:'Training manual '+String(t+1).padStart(2,'0'),drawing:'RW-DWG-'+(t+101),notes:'',retired:false,disposed:false,temperature:22,moisture:40,dust:1,lubrication:95,alignment:95,installation:95,maintenance:95,operator:95,...a.master,criticality:a.riskClass||a.master?.criticality||(a.critical?'A':'B')}
+ return {name:equipmentNames[t],type:t,line:assetLine(a),department:departments[t],manufacturer:'RW Training Equipment Co.',model:'RW-'+String(t+1).padStart(2,'0'),serial:'RW-'+String(a.i+1).padStart(4,'0'),installed,replacement:values[t],acquisitionCost:Math.round(values[t]*.86),installationCost:Math.round(values[t]*.12),annualOperatingCost:Math.round(values[t]*.06),criticality:a.riskClass||(a.critical?'A':'B'),team:[0,1,2][t%3],manual:'Training manual '+String(t+1).padStart(2,'0'),drawing:'RW-DWG-'+(t+101),notes:'',retired:false,disposed:false,temperature:22,moisture:40,dust:1,lubrication:95,alignment:95,installation:95,maintenance:95,operator:95,mechanicalLoad:100,...a.master,criticality:a.riskClass||a.master?.criticality||(a.critical?'A':'B')}
 }
 function safeText(v,n=100){return String(v??'').trim().slice(0,n)}
 function validatedMaster(s,p){
  const m={name:safeText(p.name),type:Number(p.type),line:Number(p.line),department:safeText(p.department),manufacturer:safeText(p.manufacturer),model:safeText(p.model),serial:safeText(p.serial),installed:safeText(p.installed),replacement:Number(p.replacement),acquisitionCost:Number(p.acquisitionCost??p.replacement),installationCost:Number(p.installationCost??0),annualOperatingCost:Number(p.annualOperatingCost??0),criticality:p.criticality,team:Number(p.team),manual:safeText(p.manual),drawing:safeText(p.drawing),notes:safeText(p.notes,350)}
  if(Object.values(m).some(v=>typeof v==='string'&&/[<>]/.test(v)))return 'Asset master fields cannot contain HTML markup.'
  if(!m.name||!equipmentNames[m.type]||!Number.isInteger(m.line)||m.line<1||m.line>10||!m.department||!m.manufacturer||!m.serial||!m.model||!/^\d{4}-\d\d-\d\d$/.test(m.installed)||!Number.isFinite(Date.parse(m.installed))||Date.parse(m.installed)>Date.parse(s.start+'T00:00:00Z')+s.h*3600000||!Number.isFinite(m.replacement)||m.replacement<0||m.replacement>1e9||![m.acquisitionCost,m.installationCost,m.annualOperatingCost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||!['A','B','C'].includes(m.criticality)||![0,1,2].includes(m.team))return 'Complete the asset name, department, manufacturer, serial, model, installation date, valid replacement value and assigned team.'
- for(const [key,lo,hi] of [['temperature',-20,65],['moisture',0,100],['dust',.1,3],['lubrication',0,100],['alignment',0,100],['installation',0,100],['maintenance',0,100],['operator',0,100]]){
-  const value=Number(p[key]);if(!Number.isFinite(value)||value<lo||value>hi)return 'Check the '+key+' training environment value.';m[key]=value
+ for(const [key,lo,hi] of [['temperature',-20,65],['moisture',0,100],['dust',.1,3],['lubrication',0,100],['alignment',0,100],['installation',0,100],['maintenance',0,100],['operator',0,100],['mechanicalLoad',50,150]]){
+  const value=Number(p[key]??(key==='mechanicalLoad'?100:NaN));if(!Number.isFinite(value)||value<lo||value>hi)return 'Check the '+key+' training environment value.';m[key]=value
  }
  return m
 }
@@ -84,6 +84,7 @@ export function saveMaster(s,i,p,{register=false}={}){
   a.master={...assetMaster(s,a),...m};a.critical=m.criticality==='A';if(a.riskClass)a.riskClass=m.criticality
  }
  const record=s.assets[register?s.assets.length-1:i]
+ record.physicalAgeYears=equipmentAgeYears(s,record)
  ;(record.masterRevisions??=[]).push({at:s.h,record:{...record.master}})
  return ''
 }
@@ -103,26 +104,57 @@ export function componentBOM(a){
  const t=assetType(a),prefix='RW-'+String(t+1).padStart(2,'0')
  return componentNames.map((name,j)=>({sku:prefix+'-'+['BRG','DRV','SNS','SEL','CPL'][j],name,qty:1,stockGroup:j,subsystem:['Mechanical support','Power transmission','Instrumentation','Fluid / sealing','Mechanical transmission'][j]}))
 }
-export function deterioration(a,j,load,variation){
- const m=a.master||{},p=profile(a),env=1+Math.max(0,(m.temperature??22)-35)/80+Math.max(0,(m.moisture??40)-55)/200+Math.max(0,(m.dust??1)-1)*.24
- const lubrication=1+Math.max(0,95-(m.lubrication??95))*.012*(j===0||j===3?1:.4)
- const alignment=1+Math.max(0,95-(m.alignment??95))*.01*(j===0||j===4?1:.35)
- const quality=1+Math.max(0,95-(m.installation??95))*.006+Math.max(0,95-(m.operator??95))*.006
- return (.014+.023*variation)*p[j]*(load/100)**2*(a.upgraded?.65:1)*(a.capitalWear??1)*env*lubrication*alignment*quality/(a.quality?.[j]||1)
+// Training-only normalized model. The influence factors are monotonic within
+// supported inputs, component-sensitive, deliberately bounded and not OEM limits.
+export function equipmentAgeYears(s,a){
+ const at=Date.parse(s.start+'T07:00Z')+s.h*3600000
+ const installed=Date.parse(a.master?.installed||defaultInstallation(s.start,a.i))
+ return Math.max(0,(at-installed)/(365.2425*86400000))
+}
+export function effectiveComponentAges(a){
+ if(!Array.isArray(a.componentAges)||a.componentAges.length!==5||a.componentAges.some(x=>!Number.isFinite(x)||x<0))a.componentAges=Array(5).fill(Math.max(0,a.age||0))
+ return a.componentAges
+}
+const ageYears=a=>Math.max(0,a.physicalAgeYears??0)
+const workmanship=a=>Math.max(0,Math.min(100,a.master?.maintenance??95))
+const positive=x=>Math.max(0,x)
+export function deteriorationFactors(a,j,speed,variation=.5){
+ const m=a.master||{},p=profile(a)
+ const temperature=1+positive((m.temperature??22)-35)/80+positive(0-(m.temperature??22))/100
+ const moisture=1+positive((m.moisture??40)-55)/200*(j===2||j===3?1:.65)
+ const contamination=1+positive((m.dust??1)-1)*.24*(j===0||j===3?1:.6)
+ const lubrication=1+positive(95-(m.lubrication??95))*.012*(j===0||j===3?1:.4)
+ const alignment=1+positive(95-(m.alignment??95))*.01*(j===0||j===4?1:.35)
+ const practices=1+positive(95-(m.installation??95))*.006+positive(95-(m.operator??95))*.006+positive(95-workmanship(a))*.004
+ return {base:(.014+.023*variation)*p[j],speed:(speed/100)**1.2,mechanicalLoad:((m.mechanicalLoad??100)/100)**1.5,calendarAge:1+Math.min(.45,ageYears(a)*.015),temperature,moisture,contamination,lubrication,alignment,practices,componentQuality:1/Math.max(.25,a.quality?.[j]||1),design:a.upgraded?.65:1,capital:a.capitalWear??1}
+}
+export function deterioration(a,j,speed,variation){
+ return Object.values(deteriorationFactors(a,j,speed,variation)).reduce((x,y)=>x*y,1)
+}
+export function idleDeterioration(a,j){
+ const f=deteriorationFactors(a,j,100,.5)
+ // Slow corrosion/contamination during inactivity; no cycle/load aging.
+ return .0006*f.calendarAge*f.temperature*f.moisture*f.contamination*(j===2||j===3?1.25:.75)
+}
+export function restorationEffect(a,o){
+ const skill=Math.max(1,Math.min(3,o.skill??2)),quality=workmanship(a)/100
+ const workmanshipFactor=.55+.45*quality
+ const competencyFactor=.78+.07*skill
+ return {skill,workmanship:quality*100,workmanshipFactor,competencyFactor,
+  restoration:Math.min(1,(serviceCatalog[o.serviceType]?.restoration??.3)*competencyFactor*workmanshipFactor),
+  inducedRisk:Math.min(.12,.003+(3-skill)*.009+(1-quality)*.045)}
 }
 export function failureHazard(a){
- // Optional user-selected teaching distribution replaces only the stochastic failure term.
- // Keep the independent wear-based deterministic failure condition in the engine.
+ // Optional fitted distribution changes the stochastic baseline only; wear and
+ // documented maintenance-induced defects remain separate competing mechanisms.
  const f=a.trainingHazard
  if(f&&Number.isFinite(f.shape)&&f.shape>0&&Number.isFinite(f.scale)&&f.scale>0){
   const t=Math.max(1,a.life||1),delta=(t/f.scale)**f.shape-((t-1)/f.scale)**f.shape
   return Math.max(0,Math.min(1,-Math.expm1(-Math.max(0,delta))))
  }
- const h=100-Math.max(0,100-Math.max(...a.wear)),p=profile(a)
- // The age-based hazard is bounded to retain deterministic campaign simulation and
- // prevent an unrealistic guaranteed failure of an otherwise newly refurbished asset.
- const age=Math.max(1,a.age),ageHazard=(p[5]/p[6])*((age/p[6])**(p[5]-1))
- return Math.min(.1,.000003+.00075*(h/100)**6+.12*ageHazard)
+ const h=Math.max(0,Math.max(...a.wear)),p=profile(a),ages=a.componentAges||Array(5).fill(a.age||0)
+ const ageHazard=ages.reduce((n,age,j)=>n+(p[5]/p[6])*((Math.max(1,age)/p[6])**(p[5]-1))/Math.max(.25,a.quality?.[j]||1),0)/5
+ return Math.min(.1,(.000003+.00075*(h/100)**6+.12*ageHazard)*(1+Math.min(.5,ageYears(a)*.018)))
 }
 const now=a=>[a.calendarHours??a.hours??0,a.hours??0,a.tonnes??0,a.cycles??0]
 function monthDistance(s,months){
@@ -163,9 +195,9 @@ export function strategyDue(a){
  return false
 }
 export const plannedTask=a=>a.servicePlan?.service||strategies[a.policy]?.task||'replace'
-export function resetService(a,s){
+export function resetService(a,s,{clearCondition=true}={}){
  if(a.servicePlan){a.servicePlan.start=now(a);if(a.servicePlan.basis===4&&s)a.servicePlan.calendarDeadline=a.servicePlan.start[0]+monthDistance(s,a.interval)}
- delete a.conditionAlert
+ if(clearCondition)delete a.conditionAlert
 }
 export function workCrew(o){return [...new Set([o.tech,...(o.helpers||[])].filter(x=>Number.isInteger(x)&&x>=0))]}
 export function workTools(o){return [...new Set([o.tool,...(o.tools||[])].filter(x=>Number.isInteger(x)&&x>0))]}
@@ -211,7 +243,7 @@ export function archiveTrainingDocument(record,id){
  d.archived=true;return ''
 }
 export function lifeCycle(s,a){
- const m=assetMaster(s,a),service=(a.cost||0)+(a.inspectionCost||0),parts=a.materialUsageCost||0,operation=(m.annualOperatingCost||0)*(a.hours||0)/8760,loss=(a.down||0)*1.8*120
+ const m=assetMaster(s,a),service=(a.cost||0)+(a.inspectionCost||0),parts=a.materialUsageCost||0,operation=(m.annualOperatingCost||0)*(a.hours||0)/8760,loss=(a.down||0)*(s.nominalRate??1.8)*120
  const capital=m.acquisitionCost+m.installationCost
  return {capital,service,parts,operation,loss,salvage:m.salvage||0,total:capital+service+parts+operation+loss-(m.salvage||0)}
 }

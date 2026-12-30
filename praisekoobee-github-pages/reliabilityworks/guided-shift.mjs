@@ -1,6 +1,6 @@
 // Minute-specific educational checkpoints around the existing whole-hour production engine.
 // No physical safety authorization or unrecorded work is inferred.
-import {ensureManagement} from './management.mjs?v=rw6'
+import {ensureManagement} from './management.mjs?v=rw7'
 const def=[
  ['06:45','Shift handover','Shift meeting','Review the previous shift’s open work and carry-over actions.'],
  ['07:00','Morning maintenance meeting','Shift meeting','Review departmental status and priorities.'],

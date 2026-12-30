@@ -1,11 +1,13 @@
 import * as T from './vendor/three.module.min.js'
-import {health,open,tag,inspect} from './engine.mjs?v=rw6'
-import {instrumentsFor} from './diagnostics.mjs?v=rw6'
-import {models,liveModels,departments,weatherLabel,visualShift} from './facility-data.mjs?v=rw6'
-import {projectYard,ringPositions,gateFor,routeLocation,inboundFork,dispatchFork,maintenanceFork} from './facility-logistics.mjs?v=rw6'
-import {utilitySpecs} from './utilities.mjs?v=rw6'
-import {productionOpen} from './enterprise.mjs?v=rw6'
-import {locationDescriptions,actions,suggestedAction,readLocation,newPractice,advancePractice,practiceFinding,requestDraft,practicalSteps} from './facility-practical.mjs?v=rw6'
+import {health,open,tag,inspect} from './engine.mjs?v=rw7'
+import {instrumentsFor} from './diagnostics.mjs?v=rw7'
+import {models,liveModels,departments,weatherLabel,visualShift} from './facility-data.mjs?v=rw7'
+import {projectYard,ringPositions,gateFor,routeLocation,inboundFork,dispatchFork,maintenanceFork} from './facility-logistics.mjs?v=rw7'
+import {utilitySpecs} from './utilities.mjs?v=rw7'
+import {productionOpen} from './enterprise.mjs?v=rw7'
+import {shutdownLineHeld} from './risk-system.mjs?v=rw7'
+import {assetVisual,scheduledVisual,warehouseVisual,audioVisual} from './facility-state.mjs?v=rw7'
+import {locationDescriptions,actions,suggestedAction,readLocation,newPractice,advancePractice,practiceFinding,requestDraft,practicalSteps} from './facility-practical.mjs?v=rw7'
 
 const NAMES=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 const C={navy:0x23465a,steel:0x9facb4,teal:0x2f858b,shale:0x466170,orange:0xc97127,yellow:0xedc452,cream:0xcbd4d4,grey:0x7f939a,dark:0x23343d,glass:0x80bfcd,green:0x6fa57b,red:0xb33425}
@@ -33,12 +35,12 @@ function colorFor(a){return a.stop?'#ff8780':health(a)<40?'#ffd481':'#a5e9cb'}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 function el(tag,attrs={},content=''){let e=document.createElement(tag);Object.assign(e,attrs);e.innerHTML=content;return e}
 export function factory(canvas,select){
- const root=canvas.closest('#plant'), style=el('link',{rel:'stylesheet',href:'facility.css?v=rw6'})
+ const root=canvas.closest('#plant'), style=el('link',{rel:'stylesheet',href:'facility.css?v=rw7'})
  document.head.append(style)
  canvas.tabIndex=0;canvas.setAttribute('aria-label','Interactive 3D facility. Drag to rotate; use mouse wheel or zoom controls. Equipment and areas can also be selected with the controls.')
  let sceneMode='line',state,index=0,lastMode=0,lastTab='',currentDepartment=0,lastModel=-1,modelOverride=-1,component=0,exploded=false,yaw=.72,pitch=.60,distance=1
- let renderer,scene,cam,sun,hemi,lineScene,campus,modelScene,practiceTray,units=[],pickables=[],spinners=[],crew=[],hoist,forklift,stockTruck,stacks=[],weatherBits=[],buildingLights=[],alarms=[],leaks=[],wearPatches=[],labels=[],modelParts=[],rotors=[],campusTraffic=[],campusWalkers=[],yardGate,workTeams=[],dockTrucks=[],queueTrucks=[],stagedBundles=[],utilityLamps=[],yardData=null,yardClock=0,lastYardFrame=0,practical=null,practicalAsset=null,demonstrate=false,frame=0,prev=0,visible=true,raf,resize
- let audioCtx,audioBus,motorGain,alarmGain,sound=false,chosenInstrument='',locationKey='',probeError=0,modelClock=0,lineClock=0
+ let renderer,scene,cam,sun,hemi,lineScene,campus,modelScene,practiceTray,units=[],pickables=[],spinners=[],crew=[],hoist,forklift,stockTruck,stacks=[],weatherBits=[],buildingLights=[],campusLights=[],craneLoad,craneCable,craneHook,warehouseProps=[],failureSigns=[],oilDrops=[],facilitySoundState={},visualClock=0,activeVisual=null,alarms=[],leaks=[],wearPatches=[],labels=[],modelParts=[],rotors=[],campusTraffic=[],campusWalkers=[],yardGate,workTeams=[],dockTrucks=[],queueTrucks=[],stagedBundles=[],utilityLamps=[],yardData=null,yardClock=0,lastYardFrame=0,practical=null,practicalAsset=null,demonstrate=false,frame=0,prev=0,visible=true,raf,resize
+ let audioCtx,audioBus,motorGain,alarmGain,truckGain,handlingGain,workGain,rainGain,sound=false,chosenInstrument='',locationKey='',probeError=0,modelClock=0,lineClock=0
  const panel=el('div',{className:'facility-controls'})
  const areas=['<option value="-1">Production line</option>','<option value="-2">Whole facility</option>','<option value="-3">Equipment assembly</option>']
  for(const group of [...new Set(departments.map(d=>d.group))])areas.push('<optgroup label="'+group+'">'+departments.map((d,i)=>d.group===group?'<option value="'+i+'">'+esc(d.name)+'</option>':'').join('')+'</optgroup>')
@@ -47,13 +49,14 @@ export function factory(canvas,select){
  const info=el('div',{className:'facility-caption'});info.setAttribute('role','status');info.setAttribute('aria-live','polite')
  info.innerHTML='<div><b id="facilityHeading"></b><span id="facilityText"></span> <span id="facilityWork"></span><span id="facilityUtility"></span></div><div><b id="facilityShift"></b><span id="facilityWeather"></span></div>'
  canvas.after(info)
+ const operationalDesk=el('div',{className:'facility-condition',hidden:false});operationalDesk.innerHTML='<b id="facilityLineState"></b><span id="facilityCondition"></span><span id="facilityInventory"></span><span id="facilityAudioState" role="status">Sound off</span>';info.after(operationalDesk)
  const fallback=el('div',{className:'facility-fallback',hidden:true})
  canvas.after(fallback)
  const comp=el('div',{className:'facility-component',hidden:true})
  comp.innerHTML='<b id="facilityPartTitle"></b><div class="facility-parts" id="facilityPartButtons"></div><span id="facilityPartDetail"></span><div class="facility-read"><label>Instrument <select id="facilityInstrument" aria-label="Inspect with instrument"></select></label><label>Probe bias (%) <input id="facilityProbe" type="number" min="-20" max="20" step="0.5" value="0" aria-label="Simulated probe bias"></label><button type="button" id="facilityRead">Collect reading</button><span id="facilityReading" role="status"></span></div>'
  const yardDesk=el('div',{className:'facility-logistics',hidden:true})
  yardDesk.innerHTML='<div class="facility-logistics-title"><b>YARD / MATERIAL MOVEMENT</b><span>Read-only live campaign projection · animations are illustrative</span></div><div id="facilityLogistics" class="facility-logistics-grid"></div><div class="facility-logistics-links"><button type="button" id="facilityPurchasing">Open purchasing</button><button type="button" id="facilityDispatch">Open production</button><button type="button" id="facilityStores">Open stores</button><button type="button" id="facilityUtilityDesk" hidden>Open utilities</button></div>'
- info.after(yardDesk);yardDesk.after(comp)
+ operationalDesk.after(yardDesk);yardDesk.after(comp)
  const practicalDesk=el('div',{className:'facility-practical',hidden:true})
  practicalDesk.innerHTML='<div class="facility-practical-title"><b>Interactive maintenance practical</b><span>Virtual teaching model · no actual work authorization</span></div><div id="facilityPractical"></div>'
  comp.after(practicalDesk)
@@ -99,8 +102,9 @@ export function factory(canvas,select){
  $('facilityRead').onclick=()=>{
   const a=state.assets[index],name=$('facilityInstrument').value
   if(modelOverride>=0||!activeAsset(a))return
+  const bias=Number($('facilityProbe').value);if($('facilityProbe').value===''||!Number.isFinite(bias)||Math.abs(bias)>20){$('facilityReading').textContent='Enter a simulated calibration bias between -20% and +20%.';return}
   const raw=readInstrument(a,name);if(!raw){$('facilityReading').textContent='No simulated signal is available for this instrument.';return}
-  const r=readLocation(a,state,component,name,raw,Number($('facilityProbe').value))
+  const r=readLocation(a,state,component,name,raw,bias)
   if(!r){$('facilityReading').textContent='Enter a simulated calibration bias between -20% and +20%.';return}
   a.facilityChecks??=[];a.facilityChecks.push({h:state.h,location:component,instrument:name,...r});if(a.facilityChecks.length>100)a.facilityChecks.shift()
   select(index)
@@ -142,18 +146,36 @@ export function factory(canvas,select){
  }
  function audio(on){
   sound=on;$('facilitySound').setAttribute('aria-pressed',String(sound));$('facilitySound').textContent=sound?'Sound on':'Sound off'
-  if(!on){if(audioCtx)audioCtx.suspend().catch(()=>{});return}
+  if(!on){if(audioCtx)audioCtx.suspend().catch(()=>{});$('facilityAudioState').textContent='Sound off';operationalDesk.dataset.audio='off';return}
   try{
    if(!audioCtx){
     const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error()
-    audioCtx=new A();audioBus=audioCtx.createGain();audioBus.gain.value=.055;audioBus.connect(audioCtx.destination)
+    audioCtx=new A();audioBus=audioCtx.createGain();audioBus.gain.value=.20;audioBus.connect(audioCtx.destination)
     const m=audioCtx.createOscillator();m.frequency.value=72;m.type='triangle';motorGain=audioCtx.createGain();motorGain.gain.value=0;m.connect(motorGain);motorGain.connect(audioBus);m.start()
     const a=audioCtx.createOscillator();a.frequency.value=820;a.type='sine';alarmGain=audioCtx.createGain();alarmGain.gain.value=0;a.connect(alarmGain);alarmGain.connect(audioBus);a.start()
+    const tone=(f,type)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type=type;g.gain.value=0;o.connect(g);g.connect(audioBus);o.start();return g}
+    truckGain=tone(48,'triangle');handlingGain=tone(110,'sawtooth');workGain=tone(236,'triangle')
+    const n=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),samples=n.getChannelData(0);let seed=49;for(let j=0;j<samples.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;samples[j]=(seed/4294967296-.5)*.5}const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter();src.buffer=n;src.loop=true;filter.type='lowpass';filter.frequency.value=1200;rainGain=audioCtx.createGain();rainGain.gain.value=0;src.connect(filter);filter.connect(rainGain);rainGain.connect(audioBus);src.start()
    }
-   audioCtx.resume().catch(()=>audio(false))
+   audioCtx.resume().then(()=>updateAudio()).catch(()=>audio(false))
   }catch{sound=false;$('facilitySound').textContent='Audio unavailable';$('facilitySound').setAttribute('aria-pressed','false')}
  }
  $('facilitySound').onclick=()=>audio(!sound)
+ function operationalState(){
+  const a=state.assets[index],line=assetLine(a),list=lineAssets(state,a),sched=scheduledVisual(state,line),running=$('play')?.textContent==='Running'
+  const reason=!productionOpen(state)?'Calendar / production closed':shutdownLineHeld(state)?'Shutdown hold':utilityLineBlocked(state,line)?'Utility unavailable':list.some(u=>isDown(state,u)&&!standbyCovered(state,u))?'Breakdown / maintenance hold':!sched.allow?sched.reason:'Available for production'
+  const blocked=reason!=='Available for production',current=assetVisual(a,open(state,a.i)),wh=warehouseVisual(state),weather=actualWeather(state)
+  return {reason,blocked,current,wh,weather,running,failed:list.filter(u=>u.stop).length,work:list.filter(u=>[3,4].includes(open(state,u.i)?.state)).length}
+ }
+ function updateOperationalDesk(){
+  const v=operationalState(),d=departments[currentDepartment],a=state.assets[index];activeVisual=v
+  $('facilityLineState').textContent=sceneMode==='model'&&modelOverride>=0?'REFERENCE MODEL — NOT LIVE':sceneMode==='campus'?'CAMPUS • Selected line '+assetLine(a)+' · '+v.reason:'Line '+assetLine(a)+' · '+v.reason
+  $('facilityCondition').textContent=sceneMode==='model'&&modelOverride>=0?'Illustrative assembly motion only':v.current.label+' · '+Math.round(v.current.wear)+'% modeled maximum wear'+(v.current.oilRisk>0?' · modeled seal-risk visual cue':'')+(v.current.vibration>0?' · modeled vibration cue':'')+(v.failed?' · '+v.failed+' failed asset(s) on selected line':'')+(v.work?' · '+v.work+' active service / verification':'')
+  $('facilityInventory').hidden=sceneMode==='model'||sceneMode==='line'||sceneMode==='department'&&!['warehouse','stores','receiving','packaging','handling','tools'].includes(d.kind)
+  $('facilityInventory').textContent='Warehouse · '+v.wh.stockTotal+' spare units · '+v.wh.finishedTotal.toFixed(1)+' t finished stock · display bands, not exact units per model prop'
+  operationalDesk.dataset.status=v.current.label;operationalDesk.dataset.blocked=String(v.blocked);operationalDesk.dataset.wear=String(v.current.wear);operationalDesk.dataset.oilRisk=String(v.current.oilRisk);operationalDesk.dataset.vibration=String(v.current.vibration);operationalDesk.dataset.finished=String(v.wh.finishedTotal);operationalDesk.dataset.spare=String(v.wh.stockTotal);operationalDesk.dataset.weather=v.weather
+  return v
+ }
  function syncUI(){
   if(!state)return
   const a=state.assets[index],d=departments[currentDepartment],m=models[modelOverride<0?liveModels[assetType(a)]:modelOverride]
@@ -183,7 +205,7 @@ export function factory(canvas,select){
    const last=a.facilityChecks?.filter(c=>c.location===component).at(-1)
    $('facilityReading').textContent=modelOverride>=0?'Reference model — select a live asset for readings.':!activeAsset(a)?'Retired asset — no operating measurement is available.':last?'Recorded H'+last.h+' · '+last.signal+': '+Number(last.value).toFixed(2)+' '+last.unit+(last.limit!=null?(last.value>last.limit?' · Above illustrative alert limit':' · Within illustrative alert limit'):'')+'. '+(last.reference!=null?'Training reference '+Number(last.reference).toFixed(2)+' '+last.unit+' · probe bias '+last.probeError+'%. ':'')+(last.model||'Asset-level training measurement.'):'Select a tool; Collect reading stores the current simulated asset reading.'
   }
-  showPractical(a,m);if(!renderer)renderFallback()
+  updateOperationalDesk();showPractical(a,m);if(!renderer)renderFallback()
  }
  function renderFallback(){
   const a=state.assets[index]
@@ -193,7 +215,7 @@ export function factory(canvas,select){
    const d=departments[currentDepartment];html+='<div><b>'+esc(d.name)+'</b><p style="color:#e5edf2">'+esc(d.purpose)+'</p></div><button type="button" data-area="-2">Return to campus</button>'
    if(d.asset!==null)html+='<button type="button" data-asset="'+(linePositions(state,a)[d.asset].i)+'">Open live equipment</button>'
   }else if(sceneMode==='model'){const mod=models[modelOverride<0?liveModels[assetType(a)]:modelOverride];html+=mod.component.map((p,i)=>'<button type="button" data-part="'+i+'" class="'+(i===component?'active':'')+'">'+esc(p)+'<small>'+(modelOverride<0?Math.round(100-partFor(a,i))+'%':'Reference')+'</small></button>').join('')}
-  else html+=lineAssets(state,a).map(a=>'<button type="button" data-asset="'+a.i+'" class="'+(index===a.i?'active':'')+'">'+esc(assetName(a))+'<small style="color:'+colorFor(a)+'">'+Math.round(health(a))+'%</small></button>').join('')
+  else html+=lineAssets(state,a).map(a=>'<button type="button" data-asset="'+a.i+'" class="'+(index===a.i?'active':'')+'">'+esc(assetName(a))+'<small style="color:'+colorFor(a)+'">'+Math.round(health(a))+'% · '+esc(assetVisual(a,open(state,a.i)).label)+'</small></button>').join('')
   fallback.innerHTML=html+'</div>';fallback.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>setArea(+b.dataset.area));fallback.querySelectorAll('[data-asset]').forEach(b=>b.onclick=()=>select(+b.dataset.asset));fallback.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{component=+b.dataset.part;syncUI()})
  }
  try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=false}catch{canvas.hidden=true;fallback.hidden=false;fallback.style.display='block'}
@@ -268,6 +290,8 @@ export function factory(canvas,select){
   let lamp=cyl(g,C.green,-.95,2.76,.65,.23,.24,.23);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.72})
   alarms.push(lamp)
   let oil=mesh(g,0x302f29,-.5,.025,.90,.8,.025,.42,'sphere');oil.visible=false;leaks.push(oil);g.userData.unit=i;let patch=box(g,0xa96a3c,.31,.55,.95,.72,.26,.012);patch.material=new T.MeshStandardMaterial({color:0xa66b3b,transparent:true,opacity:0,depthWrite:false});wearPatches.push(patch)
+  const failure=new T.Group();g.add(failure);failure.visible=false;box(failure,C.red,0,2.75,.76,2.02,.35,.16);label(failure,'FAILED · STOPPED',0,3.57,.75,2.65,'#9e3026');for(let x of [-.8,.8])box(failure,C.yellow,x,1.7,1.18,.12,1.9,.12);box(failure,C.yellow,0,.8,1.18,1.66,.11,.11);failureSigns.push(failure)
+  const drop=mesh(g,0x433123,-.5,.50,.90,.07,.17,.07,'sphere');drop.visible=false;oilDrops.push(drop)
   for(let j=startSpinners;j<spinners.length;j++)spinners[j].userData.unit=i;label(g,NAMES[i],0,3.15,0,2.4);return g
  }
  function makeLine(){
@@ -276,12 +300,12 @@ export function factory(canvas,select){
   for(let x=-20;x<=20;x+=4)box(g,0x4b626e,x,.005,0,.025,.012,16)
   for(let z of [-3,2.1,4.4,-6])box(g,C.yellow,0,.01,z,42,.014,.07)
   box(g,C.shale,0,3.9,-8.2,42,7.8,.22)
-  for(let x=-19;x<=19;x+=3.5){box(g,C.dark,x,3.9,-8,.16,7.8,.30);box(g,C.glass,x+1.5,4.9,-7.92,2.8,1.65,.1);let a=box(g,0xd2e5e7,x+1.5,6.2,-7.85,2.6,.10,.1);buildingLights.push(a)}
-  box(g,C.yellow,0,5.1,-3.7,34,.28,.36);hoist=new T.Group();g.add(hoist);hoist.position.set(0,4.92,-3.7);box(hoist,C.dark,0,0,0,1.3,.45,.70);box(hoist,C.dark,0,-1.2,0,.055,2.2,.055);ring(hoist,C.yellow,0,-2.3,0,.37,.34,.34)
+  for(let x=-19;x<=19;x+=3.5){box(g,C.dark,x,3.9,-8,.16,7.8,.30);box(g,C.glass,x+1.5,4.9,-7.92,2.8,1.65,.1);let a=box(g,0xd2e5e7,x+1.5,6.2,-7.85,2.6,.10,.1);a.material=new T.MeshStandardMaterial({color:0xd2e5e7,emissive:0xffdca0,emissiveIntensity:0});buildingLights.push(a)}
+  box(g,C.yellow,0,5.1,-3.7,34,.28,.36);hoist=new T.Group();g.add(hoist);hoist.position.set(0,4.92,-3.7);box(hoist,C.dark,0,0,0,1.3,.45,.70);craneCable=box(hoist,C.dark,0,-1.2,0,.055,2.2,.055);craneHook=ring(hoist,C.yellow,0,-2.3,0,.37,.34,.34);craneLoad=new T.Group();hoist.add(craneLoad);craneLoad.position.set(0,-3.0,0);cyl(craneLoad,C.steel,0,0,0,1.15,.76,1.15,'z');ring(craneLoad,C.dark,0,0,.40,1.10,1.10,1.10);craneLoad.visible=false
   for(let i=0;i<10;i++){units.push(machine(g,(i-4.5)*3.2,i));if(i!==9)box(g,C.steel,(i-4.5)*3.2+1.6,1.33,0,.73,.11,.28)}
   for(let i=0;i<10;i++){let m=cyl(g,C.steel,-17+i*1.6,.65,-5.7,1.15,.78,1.15,'z');m.material=mat(C.steel,.6)}
   for(let i=0;i<4;i++)pipeStack(g,10+i*2,5.2,5)
-  forklift=vehicle(g,C.yellow,-15,3.85,true);stockTruck=vehicle(g,C.teal,12,6.0,false)
+  forklift=vehicle(g,C.yellow,-15,3.85,true);stockTruck=vehicle(g,C.teal,12,6.0,false);forklift.userData.bundle=cyl(forklift,C.steel,1.10,.50,0,.50,.76,.50,'z')
   for(let i=0;i<5;i++)crew.push(person(g,-13+i*6,0,2.8,i%2?C.yellow:C.orange))
   // Work crews appear only where a live work order is In progress or Verify.
   for(let i=0;i<10;i++){
@@ -299,13 +323,13 @@ export function factory(canvas,select){
  }
  function departmentDetails(p,d,scale=1){
   // Individual departments contain characteristic industrial equipment rather than identical boxes.
-  const g=new T.Group();g.scale.setScalar(scale);p.add(g)
+  const g=new T.Group();g.scale.setScalar(scale);p.add(g);g.userData.rackRows=[]
   box(g,C.grey,0,.06,0,8.6,.15,7.7)
   if(d.kind==='receiving'){for(let x of [-2.6,0,2.6]){for(let z of [-1.0,-2.9]){box(g,C.dark,x,.19,z,1.9,.30,1.3);cyl(g,C.steel,x,.91,z,1.38,1.0,1.38,'z');ring(g,C.dark,x,.91,z+.51,1.3,1.3,1.3)}}vehicle(g,C.yellow,-2,1.4,true);label(g,'COIL CRADLES',0,2.4,-2.6,3)}
   else if(d.kind==='handling'){for(let x of [-2.7,0,2.7]){box(g,C.shale,x,.4,-2,2.25,.65,1.4);for(let j=0;j<5;j++)cyl(g,C.steel,x-.9+j*.45,.81,-2,.30,1.4,.30,'z')}vehicle(g,C.yellow,-2,1.45,true);box(g,C.yellow,0,3.55,-1.2,7.7,.23,.3);box(g,C.dark,0,3.05,-1.2,.11,.8,.11);ring(g,C.yellow,0,2.6,-1.2,.38,.38,.38)}
   else if(d.kind==='contractor'){for(let x of [-2.8,0,2.8]){box(g,C.steel,x,.45,-2.4,1.75,.82,1.3);box(g,C.dark,x,.84,-2.4,1.82,.10,1.32)}box(g,C.navy,1.7,.68,1.2,2.2,1.25,1.1);vehicle(g,C.yellow,-2,1.6,true);label(g,'CONTRACTOR LAYDOWN',0,2.2,-2.1,3)}
   else if(['warehouse','stores','packaging','tools'].includes(d.kind)){
-   for(let x of [-2.7,0,2.7]){for(let y of [.4,1.1,1.8]){box(g,C.shale,x,y,-2.4,2.1,.12,.72);if(d.kind==='receiving')cyl(g,C.steel,x,y+.3,-2.4,.57,.9,.57,'z');else if(d.kind==='warehouse'||d.kind==='packaging'){const row=new T.Group();row.position.y=y;g.add(row);pipeStack(row,x,-2.4,3)}else box(g,C.orange,x,y+.3,-2.4,.78,.53,.52)}for(let a of [-1.05,1.05])box(g,C.yellow,x+a,1.2,-2.4,.09,2.2,.86)}
+   for(let x of [-2.7,0,2.7]){for(let y of [.4,1.1,1.8]){box(g,C.shale,x,y,-2.4,2.1,.12,.72);if(d.kind==='receiving')cyl(g,C.steel,x,y+.3,-2.4,.57,.9,.57,'z');else if(d.kind==='warehouse'||d.kind==='packaging'){const row=new T.Group();row.position.y=y;g.add(row);pipeStack(row,x,-2.4,3);if(d.kind==='warehouse')g.userData.rackRows.push(row)}else {const carton=box(g,C.orange,x,y+.3,-2.4,.78,.53,.52);if(d.kind==='stores')g.userData.rackRows.push(carton)}}for(let a of [-1.05,1.05])box(g,C.yellow,x+a,1.2,-2.4,.09,2.2,.86)}
    if(d.kind==='tools'){for(let x of [-2,0,2]){box(g,C.navy,x,1.0,1.2,1.45,1.8,.2);for(let j=0;j<4;j++){box(g,C.steel,x-.5+j*.32,1.20,1.37,.12,.54,.10);cyl(g,C.orange,x-.5+j*.32,.90,1.37,.20,.15,.20)}}}
    else if(d.kind==='packaging'){pipeStack(g,0,1.2,6);for(let z of [.83,1.57])box(g,C.dark,0,.86,z,1.75,.08,.10);box(g,C.teal,-2.6,.55,1.5,1.5,.92,1.2);label(g,'BUNDLE / STRAP',0,2.2,1.1,3)}
    else{vehicle(g,C.yellow,-2,1.5,true);pallet(g,1.3,1.4);pallet(g,2.8,1.4)}
@@ -413,9 +437,9 @@ export function factory(canvas,select){
   // Distinct cutaway manufacturing, utility yards and workshops/offices.
   departments.forEach((d,i)=>{
    let {x,z}=campusPosition(i),bay=new T.Group();bay.position.set(x,0,z);g.add(bay);bay.userData.department=i
-   if(i<12){departmentDetails(bay,d,1.05);productionShell(bay,i,d)}
+   if(i<12){const room=departmentDetails(bay,d,1.05);if(d.kind==='warehouse')warehouseProps.push({kind:d.kind,rows:room.userData.rackRows});productionShell(bay,i,d)}
    else if(i<21){box(bay,0xa2abaa,0,.02,0,10.4,.12,9.75);departmentDetails(bay,d,.9);utilityShell(bay,d);let pole=box(bay,C.dark,4.1,1.2,3.7,.12,2.35,.12);let lamp=cyl(bay,C.green,4.1,2.50,3.7,.42,.33,.42);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.4});let tech=person(bay,3.2,0,3.15,C.orange);tech.visible=false;utilityLamps.push({i:i-12,lamp,tech})}
-   else{box(bay,0xa5b0ad,0,.02,0,10.4,.12,9.5);departmentDetails(bay,d,.9);maintenanceShell(bay,d)}
+   else{box(bay,0xa5b0ad,0,.02,0,10.4,.12,9.5);const room=departmentDetails(bay,d,.9);if(d.kind==='stores')warehouseProps.push({kind:d.kind,rows:room.userData.rackRows});maintenanceShell(bay,d)}
    label(bay,d.name,0,i<12?6.50:i<21?4.55:5.35,0,i<12?6.7:5.6,d.group==='Manufacturing'?'#245c60':d.group==='Utilities'?'#3f505b':'#58613e');pickables.push(bay)
   })
   // Utility interconnects and separated pedestrian walkways.
@@ -447,6 +471,7 @@ export function factory(canvas,select){
   box(g,C.navy,-51.3,1.65,46.0,.43,3.3,.4);yardGate=new T.Group();yardGate.position.set(-51.3,1.82,46.0);g.add(yardGate);for(let i=0;i<12;i++)box(yardGate,i%2?C.red:C.cream,.28+i*.53,0,0,.53,.17,.15)
   for(let x=-41;x<40;x+=4)box(g,C.shale,x,.60,49.0,.11,1.2,.11);box(g,C.shale,0,.80,49.0,81,.07,.07)
   box(g,C.teal,-24,1.75,48.1,13.7,2.9,.32);label(g,'NORTHLINE STEEL & TUBE',-24,3.8,48.5,14)
+  for(let x of [-39,-15,15,38]){box(g,C.dark,x,2.6,45.9,.14,5.2,.14);box(g,C.dark,x+.6,5.08,45.9,1.2,.12,.15);const l=box(g,C.cream,x+1.15,4.98,45.9,.60,.13,.40);l.material=new T.MeshStandardMaterial({color:0xf6ecd0,emissive:0xffd98d,emissiveIntensity:0});campusLights.push(l)}
   label(g,'SECURITY / TRUCK ENTRY',-37,3.0,45.5,7)
   // Lower-speed freight queue and loading aprons are off the one-way ring.
   // A visible truck is a projection of a current order/receipt/dispatch record.
@@ -464,8 +489,9 @@ export function factory(canvas,select){
  function makeDepartment(i){
   const g=new T.Group();scene.add(g);box(g,0x829598,0,-.16,0,15,.2,14);box(g,C.shale,0,2.2,-6.6,15,4.4,.2);for(let x=-6;x<=6;x+=3)box(g,C.glass,x,2.7,-6.42,2.5,1.4,.08)
   for(let x=-6;x<=6;x+=3)box(g,C.dark,x,2.25,-6.36,.16,4.5,.2)
-  departmentDetails(g,departments[i],1.47);label(g,departments[i].name,0,6.05,-4.7,7);detailUtility=null
+  const room=departmentDetails(g,departments[i],1.47);g.userData.rackRows=room.userData.rackRows;g.userData.kind=departments[i].kind;label(g,departments[i].name,0,6.05,-4.7,7);detailUtility=null
   if(i>=12&&i<21){box(g,C.dark,5.5,1.2,3.5,.16,2.4,.16);const lamp=cyl(g,C.green,5.5,2.45,3.5,.52,.35,.52);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.65});const technician=person(g,4.0,0,2.3,C.orange);technician.visible=false;const banner=label(g,'SIMULATED UTILITY WORK',4,2.5,2.3,3.9,'#815126');banner.visible=false;detailUtility={i:i-12,lamp,technician,banner}}
+  if(i>=21&&i<=23){const worker=person(g,3.4,0,2.4,C.orange);worker.visible=false;const sign=label(g,'ACTIVE CRAFT WORK RECORD',3.4,2.55,2.4,3.7,'#815126');sign.visible=false;g.userData.workshop={worker,sign,trade:i-21}}
   return g
  }
  function detailedModel(modelIndex){
@@ -537,14 +563,18 @@ export function factory(canvas,select){
  }
  function render(t=0){
   if(!renderer||!state||root.hidden||!canvas.clientWidth||!canvas.clientHeight)return
-  const w=canvas.clientWidth,h=canvas.clientHeight,a=state.assets[index],d=departments[currentDepartment],running=document.getElementById('play')?.textContent==='Running',stopped=!productionOpen(state)||lineAssets(state,a).some(u=>isDown(state,u)&&!standbyCovered(state,u))||utilityLineBlocked(state,assetLine(a)),day=visualShift(state.h)==='Day shift',weather=actualWeather(state)
+  const w=canvas.clientWidth,h=canvas.clientHeight,a=state.assets[index],d=departments[currentDepartment],running=document.getElementById('play')?.textContent==='Running',stopped=(activeVisual=operationalState()).blocked,day=visualShift(state.h)==='Day shift',weather=actualWeather(state)
   if(renderer.domElement.width!==Math.round(w*renderer.getPixelRatio())||renderer.domElement.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
-  canvas.dataset.scene=sceneMode;canvas.dataset.selectedArea=String(currentDepartment);canvas.dataset.selectedModel=String(modelOverride<0?liveModels[assetType(a)]:modelOverride);canvas.dataset.selectedPart=String(component);canvas.dataset.productionMoving=String(running&&!stopped);let target=new T.Vector3(),dist=37;const positions=linePositions(state,a)
+  canvas.dataset.scene=sceneMode;canvas.dataset.selectedArea=String(currentDepartment);canvas.dataset.selectedModel=String(modelOverride<0?liveModels[assetType(a)]:modelOverride);canvas.dataset.selectedPart=String(component);canvas.dataset.productionMoving=String(running&&!stopped);canvas.dataset.weather=weather;canvas.dataset.shift=day?'day':'night';canvas.dataset.lightIntensity=String(day?2.45:.6);let target=new T.Vector3(),dist=37;const positions=linePositions(state,a)
   lineScene.visible=sceneMode==='line';campus.visible=sceneMode==='campus'
   if(detailScene)detailScene.visible=false;if(modelScene)modelScene.visible=false
   if(sceneMode==='department'){
    if(detailIndex!==currentDepartment||!detailScene){if(detailScene)removeTransient(detailScene);detailScene=makeDepartment(currentDepartment);detailIndex=currentDepartment}
    detailScene.visible=true;target.set(0,.85,0);dist=22
+   updateRacks([{kind:d.kind,rows:detailScene.userData.rackRows||[]}],activeVisual.wh)
+   const craft=detailScene.userData.workshop
+   if(craft){const has=state.orders.some(o=>[3,4].includes(o.state)&&state.staff[o.tech]?.trade===craft.trade);craft.worker.visible=craft.sign.visible=has;if(has)craft.worker.rotation.x=running?.13*Math.sin(frame*3):0;canvas.dataset.workshopActive=String(has)}
+   canvas.dataset.warehouseVisible=String((detailScene.userData.rackRows||[]).filter(o=>o.visible).length)
    if(detailUtility){const u=state.enterprise?.utilities?.systems?.[detailUtility.i],c=!u?C.grey:u.failed||u.offline?C.red:u.health<75?C.yellow:C.green;detailUtility.lamp.material.color.set(c);detailUtility.lamp.material.emissive.set(c);const job=state.enterprise?.utilities?.jobs?.find(j=>j.i===detailUtility.i&&['In progress','Awaiting verification'].includes(j.status));detailUtility.technician.visible=!!job;detailUtility.banner.visible=!!job}
   }else if(sceneMode==='model'){
    const k=modelOverride<0?liveModels[assetType(a)]:modelOverride
@@ -552,15 +582,18 @@ export function factory(canvas,select){
    modelScene.visible=true;target.set(0,1.6,0);dist=14
    const removePart=modelOverride<0&&practical?.asset===index&&practical.removed&&!practical.assembled?practical.part:-1;if(practiceTray)practiceTray.visible=removePart>=0;if(removePart>=0){target.z=.9;dist=14.4}if(exploded)dist=Math.max(dist,15);canvas.dataset.exploded=String(exploded);canvas.dataset.operationMotion=String(demonstrate&&!exploded);canvas.dataset.rotorCount=String(rotors.length);canvas.dataset.removedPart=String(removePart)
    modelParts.forEach((q,j)=>{q.label.material.color.set(j===component?0xffe3a1:0xffffff);q.label.scale.set(j===component?2.65:2.2,(j===component?2.65:2.2)*100/512,1);q.node.position.copy(q.base).add(new T.Vector3(exploded?(j===0?-1.6:j===4?1.7:0):0,exploded?(j===2?1.15:0):0,exploded?(j===3?1.5:0):0));if(j===removePart){q.node.position.set(0,0,3.6);q.node.position.y=-.45}q.node.traverse(o=>{if(o.isMesh){o.userData.original??=o.material;let chosen=j===component;if(o.userData.locator)o.visible=chosen;const translucent=o.userData.shell&&exploded;if(translucent){o.userData.cutaway??=o.userData.original.clone();o.userData.cutaway.transparent=true;o.userData.cutaway.opacity=.22;o.userData.cutaway.depthWrite=false;o.material=o.userData.cutaway;return}if(chosen){o.userData.highlight??=o.userData.original.clone();o.userData.highlight.emissive.set(0xe4a524);o.userData.highlight.emissiveIntensity=.24;o.material=o.userData.highlight}else o.material=o.userData.original}})});rotors.forEach(({q,axis},j)=>{if(axis==='swing'){q.rotation.y=demonstrate&&!exploded?Math.sin(modelClock)*.65:0}else if(axis==='slide'){q.position.x=demonstrate&&!exploded?Math.sin(modelClock*1.6)*.6:0}else q.rotation[axis]=demonstrate&&!exploded?modelClock*(j%2?-1.7:1.7):0})
-  }else if(sceneMode==='campus'){target.set(0,0,4);dist=146;sun.intensity=day?2.45:1.0;campusMotion(running)}
-  else{let x=units[assetType(a)].position.x;target.set(lastMode===1?0:x*.35,1.05,0);dist=lastMode===1?52:36;units.forEach((unit,j)=>{const u=positions[j];wearPatches[j].material.opacity=activeAsset(u)?clamp((100-health(u)-40)/80,0,.60):.1;alarms[j].material.color.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissive.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissiveIntensity=u.stop?(.6+.4*(Math.sin(frame*7)+1)):.60;leaks[j].visible=partFor(u,3)>65;unit.position.y=running&&!stopped&&health(u)<36?Math.sin(frame*18+j)*.024:0});if(running&&!stopped){spinners.forEach((wheel,j)=>{if(!isDown(state,positions[wheel.userData.unit]))wheel.rotation.y=lineClock*(1.8+j%2)});stacks.forEach((q,j)=>{q.position.x=-15.3+phase(lineClock+j*2.5,.075)*30.6})}bodyMotion(running,stopped,a)}
+  }else if(sceneMode==='campus'){target.set(0,0,4);dist=146;sun.intensity=day?2.45:1.0;campusMotion(running);updateRacks(warehouseProps,activeVisual.wh)}
+  else{let x=units[assetType(a)].position.x;target.set(lastMode===1?0:x*.35,1.05,0);dist=lastMode===1?52:36;units.forEach((unit,j)=>{const u=positions[j],v=assetVisual(u,open(state,u.i));wearPatches[j].material.opacity=v.wearTint;const c=v.retired?C.grey:v.verify?0x88c9f6:v.working?C.yellow:v.failed?C.red:v.wear>=75?C.orange:C.green;alarms[j].material.color.set(c);alarms[j].material.emissive.set(c);alarms[j].material.emissiveIntensity=v.failed?(.6+.4*(Math.sin(frame*7)+1)):.60;failureSigns[j].visible=v.failed&&!v.working&&!v.verify;leaks[j].visible=v.oilRisk>0;leaks[j].scale.set(.45+v.oilRisk*.7,.025,.22+v.oilRisk*.45);oilDrops[j].visible=v.oilRisk>0&&!v.retired;oilDrops[j].position.y=.12+.5*(1-phase(lineClock+j*.16,1));unit.position.y=running&&!stopped?Math.sin(lineClock*18+j)*v.vibration*.065:0});canvas.dataset.failedAssets=String(positions.filter(u=>u.stop).length);canvas.dataset.deterioratedAssets=String(positions.filter(u=>assetVisual(u,open(state,u.i)).wear>=75).length);canvas.dataset.leakCues=String(leaks.filter(u=>u.visible).length);canvas.dataset.vibrationCues=String(positions.filter(u=>assetVisual(u,open(state,u.i)).vibration>0).length);canvas.dataset.failureSigns=String(failureSigns.filter(u=>u.visible).length);if(running&&!stopped){spinners.forEach((wheel,j)=>{if(!isDown(state,positions[wheel.userData.unit]))wheel.rotation.y=lineClock*(1.8+j%2)});stacks.forEach((q,j)=>{q.position.x=-15.3+phase(lineClock+j*2.5,.075)*30.6})}bodyMotion(running,stopped,a)}
   const outdoors=sceneMode==='campus'
   scene.background.set(outdoors?(day?(weather==='Overcast'?0x8795a1:0xb6d1da):0x1c3349):day?0x9cafb3:0x394753)
   hemi.intensity=outdoors?(day?2.3:1.15):day?2.2:1.8;sun.intensity=outdoors?(day?2.45:.6):day?2.8:1.25
-  for(let q of weatherBits){q.visible=outdoors&&weatherCanRain(weather);if(q.visible)q.position.y=-phase(frame,weather==='Light rain'?.65:.16)*9}
+  for(const q of [...buildingLights,...campusLights])q.material.emissiveIntensity=day?.05:1.0;canvas.dataset.nightLights=String(!day);canvas.dataset.weatherParticles=String(outdoors&&weatherCanRain(weather));for(let q of weatherBits){q.visible=outdoors&&weatherCanRain(weather);if(q.visible){q.material.color.set(weather==='Light snow'?0xffffff:0xaecce9);q.material.size=weather==='Light snow'?.13:.07;q.position.y=-phase(frame,weather==='Light snow'?.16:.65)*9}}
   const radius=dist*distance*Math.max(1,.92/cam.aspect)
   cam.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*radius,target.y+Math.sin(pitch)*radius,target.z+Math.cos(yaw)*Math.cos(pitch)*radius);cam.lookAt(target);renderer.render(scene,cam)
   updateAudio(running,stopped)
+ }
+ function updateRacks(records,wh){
+  for(const r of records){const count=r.kind==='warehouse'?wh.finishedSlots:r.kind==='stores'?Math.min(9,Math.ceil(wh.stockTotal/10)):r.rows.length;r.rows.forEach((o,j)=>o.visible=j<count)}
  }
  function campusMotion(running){
   const dt=clamp(frame-lastYardFrame,0,.12);lastYardFrame=frame
@@ -586,9 +619,9 @@ export function factory(canvas,select){
  function bodyMotion(running,stopped,a){
   if(!hoist)return
   const yd=yardData||projectYard(state)
-  forklift.visible=yd.work.some(o=>o.line===assetLine(a))||running&&!stopped
+  forklift.visible=yd.work.some(o=>o.line===assetLine(a))||running&&!stopped;forklift.userData.bundle.visible=forklift.visible&&running&&phase(lineClock,.045)<.5
   stockTruck.visible=yd.receipts.length>0||yd.shipments.length>0||yd.dispatch.length>0
-  hoist.position.x=11*Math.sin(lineClock*.28)
+  if(running&&!stopped){hoist.position.x=11*Math.sin(lineClock*.28);craneLoad.position.y=-2.7-.35*Math.sin(lineClock*.56);craneHook.position.y=craneLoad.position.y+.60;craneCable.position.y=craneHook.position.y/2;craneCable.scale.y=Math.abs(craneHook.position.y)}craneLoad.visible=running&&!stopped;canvas.dataset.craneLoaded=String(craneLoad.visible);canvas.dataset.forkliftMoving=String(forklift.visible&&running)
   forklift.position.x=-15+phase(lineClock,.045)*30;stockTruck.position.x=-14+phase(lineClock+20,.025)*28
   for(let i=0;i<crew.length;i++){
    const c=crew[i];c.position.x=-14+phase(lineClock+i*4,.042)*28;c.rotation.y=Math.PI*.5;gait(c,lineClock+i,running)
@@ -600,14 +633,18 @@ export function factory(canvas,select){
    w.checker.rotation.y=verify?Math.PI*.80:Math.PI
   })
  }
- function updateAudio(running,stopped){
-  if(!audioCtx||!sound||audioCtx.state!=='running')return
-  const on=!root.hidden&&!document.hidden&&sceneMode==='line';motorGain.gain.setTargetAtTime(on&&running&&!stopped?.20:0,audioCtx.currentTime,.08);alarmGain.gain.setTargetAtTime(on&&stopped&&(Math.floor(frame*2)%2===0)?.16:0,audioCtx.currentTime,.04)
+ function updateAudio(){
+  if(!audioCtx||!sound||audioCtx.state!=='running'||!state)return
+  const v=activeVisual||operationalState(),yd=yardData||projectYard(state),visible=!root.hidden&&!document.hidden
+  const levels=audioVisual({scene:sceneMode,running:$('play')?.textContent==='Running',blocked:v.blocked,weather:v.weather,failed:v.failed,work:v.work,trucks:yd.transportCount,transfer:yd.work.length+yd.dispatch.length+yd.quarantine.length+(sceneMode==='line'&&!v.blocked?1:0),demo:demonstrate&&!exploded,visible})
+  for(const [key,g] of [['motor',motorGain],['alarm',alarmGain],['truck',truckGain],['handling',handlingGain],['work',workGain],['weather',rainGain]])if(g){const pulse=key==='alarm'?Math.floor(frame*2)%2===0: key==='work'?Math.sin(frame*8)>.15:key==='handling'?Math.sin(frame*3)>.5:true;g.gain.setTargetAtTime(pulse?levels[key]:0,audioCtx.currentTime,.06)}
+  const desc=Object.keys(levels).filter(k=>levels[k]>0).join(', ')||'ambient idle'
+  if(operationalDesk.dataset.audio!==desc){operationalDesk.dataset.audio=desc;$('facilityAudioState').textContent='Sound on · '+desc+' (synthetic effects)'}
  }
  function loop(t){
   raf=requestAnimationFrame(loop);if(t-prev<(sceneMode==='campus'?85:44))return
   let delta=clamp((t-prev)/1000,0,.12);prev=t;frame+=delta;if(sceneMode==='model'&&demonstrate&&!exploded)modelClock+=delta;if(sceneMode==='line'&&document.getElementById('play')?.textContent==='Running')lineClock+=delta
-  if(!document.hidden&&!root.hidden&&renderer){const running=document.getElementById('play')?.textContent==='Running';if(running||sceneMode==='model'&&demonstrate||sound&&sceneMode==='line')render(t)}else if(audioCtx&&sound)updateAudio(false,false)
+  if(!document.hidden&&!root.hidden&&renderer){const running=document.getElementById('play')?.textContent==='Running';if(running||sceneMode==='model'&&demonstrate||sound||sceneMode==='line'&&activeVisual?.failed)render(t)}if(audioCtx&&sound)updateAudio()
  }
  raf=requestAnimationFrame(loop)
  let dragging=null,moved=false

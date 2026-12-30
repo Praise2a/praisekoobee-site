@@ -1,6 +1,6 @@
-import {curriculum} from './academy-content.mjs?v=rw6'
-import {lessons} from './lessons.mjs?v=rw6'
-import {alignment} from './academy-standards.mjs?v=rw6'
+import {curriculum} from './academy-content.mjs?v=rw7'
+import {lessons} from './lessons.mjs?v=rw7'
+import {alignment} from './academy-standards.mjs?v=rw7'
 const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const arr=v=>Array.isArray(v)?v:[]
 const stages=['Fundamentals','PM practitioner','Planner/scheduler','Predictive specialist','Reliability engineer','Advanced engineering','Management']

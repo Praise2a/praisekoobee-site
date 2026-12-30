@@ -1,16 +1,16 @@
-import {configureStrategy,operational,workCrew,workTools,requiredMaterials} from './asset-core.mjs?v=rw6'
-import {liveGate} from './shutdown-live.mjs?v=rw6'
-export {shutdownLineHeld,liveTick} from './shutdown-live.mjs?v=rw6'
+import {configureStrategy,operational,workCrew,workTools,requiredMaterials,assetLine} from './asset-core.mjs?v=rw7'
+import {liveGate} from './shutdown-live.mjs?v=rw7'
+export {shutdownLineHeld,liveTick} from './shutdown-live.mjs?v=rw7'
 /* ReliabilityWorks safety, reliability improvement & turnaround studies.
    All ratings and authorizations are simulation records, never real-world approvals. */
-import {tag,names,parts,health,bad,request,log,date,stages} from './engine.mjs?v=rw6'
+import {tag,names,parts,health,bad,request,log,date,stages} from './engine.mjs?v=rw7'
 const whole=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
 const bounded=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b
 const sum=a=>a.reduce((x,y)=>x+y,0)
 const limits={risk:['Safety','Environment','Production','Quality','Maintenance cost','Spare availability','Repair duration','Lack of redundancy','Regulatory'],consequence:['Hidden protective function','Safety / environmental','Operational','Non-operational economic']}
 export const pillars=['Autonomous maintenance','Planned maintenance','Focused improvement','Quality maintenance','Early equipment management','Education and training','Safety, health and environment','Office TPM']
 export const permitTypes=['Mechanical / guarding','Electrical / energy isolation','Stored energy','Confined space','Work at height','Hot work','Lifting operations','Contractor work','General maintenance']
-const permitChecks=['Task-specific job safety analysis reviewed','Required PPE and competency reviewed','Energy isolation / stored-energy controls verified by authorized personnel','Applicable task-specific permit and emergency arrangements reviewed','Area, guarding and affected personnel reviewed']
+const permitChecks=['Task-specific job safety analysis reviewed','Required PPE and competency reviewed','Simulated lockout/tagout (LOTO), isolation and stored-energy review documented by authorized personnel','Applicable task-specific permit and emergency arrangements reviewed','Area, guarding and affected personnel reviewed']
 const taskSpecific=[
  ['Mechanical guarding and unexpected movement reviewed'],
  ['Qualified electrical authorization and verification reviewed'],
@@ -21,7 +21,7 @@ const taskSpecific=[
  ['Approved lifting plan, exclusion zone and qualified personnel reviewed'],
  ['Contractor induction and authorization reviewed'],
  ['Task-specific site requirements reviewed']]
-export function riskBook(s){return s.rwRisk??={criticality:{},fmea:[],rcm:[],investigations:[],tpm:[],skills:{},tags:[],permits:[],incidents:[],audits:[],safetyStrict:false,shutdown:null}}
+export function riskBook(s){return s.rwRisk??={criticality:{},fmea:[],rcm:[],investigations:[],tpm:[],skills:{},tags:[],permits:[],incidents:[],audits:[],safetyStrict:false,shutdown:null,safetyHolds:[]}}
 const safeText=s=>String(s??'').replace(/[<>&]/g,'').trim().slice(0,1200)
 export const riskValue=(p,c)=>p*Math.max(...c)
 export const classFor=(p,c,override=false)=>override||c[0]===5||c[8]===5||riskValue(p,c)>=15?'A':riskValue(p,c)>=6?'B':'C'
@@ -106,20 +106,59 @@ export function autonomousPlan(s,i,owner,interval,service){
  return configureStrategy(s,s.assets[i],{policy:11,interval,basis:0,threshold:65,lead:72,service,owner,tool:0,operatingLimit:interval})
 }
 export function permitChecklist(type){return [...permitChecks,...(taskSpecific[type]||[])]}
+// A scenario hazard declaration is additive and persists independently of strict mode.
+export function declareHazards(s,wo,types,evidence){
+ const o=s.orders.find(o=>o.id===wo)
+ if(!o||o.cancelled||o.state>2||!Array.isArray(types)||!types.length||types.some(t=>!whole(t,0,8))||!safeText(evidence))return 'Choose pending work, scenario hazards and assessment evidence.'
+ const combined=[...new Set([...(o.safetyHazards||[]),...types])].sort((a,b)=>a-b)
+ if(JSON.stringify(combined)!==JSON.stringify(o.safetyHazards||[])){
+  const p=latestPermit(s,o.id);if(p&&['Approved','Handback verified'].includes(p.status))p.status='Reassess required'
+  if(o.state===2){o.state=1;delete o.clearance}
+ }
+ o.safetyHazards=combined;o.manual=true;o.hazardEvidence=safeText(evidence)
+ log(s,'WO '+wo+' scenario hazards declared; documented task authorization required.')
+ return ''
+}
+export function requiredPermitTypes(s,o){
+ // Explicit hazard scenarios and all linked turnaround activities cannot opt out.
+ // A shutdown permit includes contractor review plus the designated task category.
+ return [...new Set(o.safetyHazards||[])]
+}
+export const activeSafetyHolds=s=>(s.rwRisk?.safetyHolds||[]).filter(h=>!h.released)
+export const safetyWorkHeld=(s,o)=>activeSafetyHolds(s).some(h=>h.i===o.i)
+export const safetyLineHeld=(s,line)=>activeSafetyHolds(s).some(h=>s.assets[h.i]&&assetLine(s.assets[h.i])===line)
+export function raiseSafetyHold(s,i,owner,evidence){
+ if(!s.assets[i]||!operational(s.assets[i])||!s.staff[owner]||!safeText(evidence))return 'Select active equipment, emergency-response owner and simulated evidence.'
+ if(activeSafetyHolds(s).some(h=>h.i===i))return 'Emergency stop-work hold is already active.'
+ const book=riskBook(s),holds=book.safetyHolds??=[]
+ holds.push({id:holds.length+1,i,owner,raised:s.h,evidence:safeText(evidence),released:false})
+ log(s,tag(i)+' simulated emergency response: stop-work and line hold');return ''
+}
+export function releaseSafetyHold(s,id,owner,checks,evidence){
+ const h=(riskBook(s).safetyHolds||[]).find(h=>h.id===id)
+ if(!h||h.released||!s.staff[owner]||!Array.isArray(checks)||checks.length!==3||!checks.every(x=>x===true)||!safeText(evidence))return 'Record authorized simulated response review, three confirmations and evidence before releasing hold.'
+ h.released=true;h.releaseHour=s.h;h.releaseOwner=owner;h.releaseEvidence=safeText(evidence)
+ // Existing approvals remain documented but cannot authorize newly declared hazards.
+ log(s,tag(h.i)+' simulated emergency hold cleared; normal permit and handback gates still apply.')
+ return ''
+}
 const permitScope=o=>JSON.stringify({materials:requiredMaterials(o),trades:o.requiredTrades||[],crew:workCrew(o),tools:workTools(o),when:o.when??null,duration:o.duration??null,window:o.window||0})
 export const latestPermit=(s,wo)=>s.rwRisk?.permits?.filter(x=>x.wo===wo).at(-1)
 export function documentedPermitGate(s,o,verify=o.state===4,force=false){
  const b=s.rwRisk,p=latestPermit(s,o.id)
- if(!p&&!force&&!b?.safetyStrict&&!o.shutdownId)return ''
+ const required=requiredPermitTypes(s,o)
+ if(!p&&!force&&!b?.safetyStrict&&!o.shutdownId&&!required.length)return ''
  if(!p)return 'Document a simulated task permit on the Safety desk before proceeding.'
  if(p.kind!==undefined&&(p.kind!==o.kind||p.part!==o.part||p.asset!==o.i||p.serviceType!==undefined&&p.serviceType!==(o.serviceType??null)||p.scope!==undefined&&p.scope!==(o.scope??'')))return 'The documented permit scope changed. Reassess and approve before proceeding.'
  if(p.plan!==undefined&&p.plan!==permitScope(o))return 'The permit work plan, crew, materials or schedule changed. Reassess and approve before proceeding.'
+ if(required.some(type=>![p.type,...(p.extraTypes||[])].includes(type)))return 'Required scenario hazard approvals are missing: '+required.filter(type=>![p.type,...(p.extraTypes||[])].includes(type)).map(type=>permitTypes[type]).join(', ')+'.'
  if(p.status!=='Approved'&&p.status!=='Handback verified')return 'The documented permit is not approved. Review it at Safety.'
  if(verify&&p.status!=='Handback verified')return 'Confirm documented return-to-service handback on the Safety desk.'
  return ''
 }
 export function permitGate(s,o){
  if(!o||o.state===0||o.state===5)return ''
+ if(safetyWorkHeld(s,o))return 'Simulated emergency stop-work hold active; authorized response review required.'
  const linkedGate=liveGate(s,o);if(linkedGate)return linkedGate
  return documentedPermitGate(s,o)
 }
@@ -135,6 +174,7 @@ export function approvePermit(s,r){
  if(!o||o.cancelled||o.state>2||!whole(r.type,0,permitTypes.length-1)||!whole(r.owner,0,s.staff.length-1)||!safeText(r.jsa)||!safeText(r.hazards))return 'Select pending work, permit type, reviewer, JSA and task-specific hazards.'
  const extraTypes=r.extraTypes||[]
  if(!Array.isArray(extraTypes)||extraTypes.some(t=>!whole(t,0,permitTypes.length-1)||t===r.type)||new Set(extraTypes).size!==extraTypes.length)return 'Select distinct additional hazard permits.'
+ if(requiredPermitTypes(s,o).some(type=>![r.type,...extraTypes].includes(type)))return 'Approve every declared scenario hazard; an unrelated permit is insufficient.'
  const required=permitChecklist(r.type).length+extraTypes.length
  if(!Array.isArray(r.checks)||r.checks.length!==required||!r.checks.every(x=>x===true))return 'All simulated review checkpoints must be confirmed.'
  const p={...r,extraTypes,asset:o.i,kind:o.kind,part:o.part,serviceType:o.serviceType??null,scope:o.scope??'',plan:permitScope(o),jsa:safeText(r.jsa),hazards:safeText(r.hazards),status:'Approved',at:s.h,id:b.permits.length+1}
@@ -145,8 +185,24 @@ export function approvePermit(s,r){
 export function handback(s,id,checks,evidence){
  const p=riskBook(s).permits.find(x=>x.id===id),o=s.orders.find(o=>o.id===p?.wo)
  if(!p||p!==latestPermit(s,p.wo)||p.status!=='Approved'||o?.state!==4||!Array.isArray(checks)||checks.length!==4||!checks.every(x=>x===true)||!safeText(evidence))return 'Technician must reach Verify; confirm all four simulated checks and record evidence.'
+ if(safetyWorkHeld(s,o))return 'Simulated emergency stop-work hold active; authorized response review required.'
  const gate=documentedPermitGate(s,o,false)||liveGate(s,o);if(gate)return gate
  p.status='Handback verified';p.handback=s.h;p.evidence=safeText(evidence);log(s,'WO '+o.id+' simulated handback recorded')
+ return ''
+}
+export function recordSafetyIncident(s,r){
+ if(!s.assets[r.i]||!s.staff[r.owner]||!['Near miss','Incident','Audit finding','Regulatory finding','Hazard report'].includes(r.type)||!['Observation','Minor','Major','Serious simulated violation'].includes(r.severity)||!safeText(r.text)||!safeText(r.action)||!bounded(r.deadline,s.h,1e8)||!bounded(r.budget,0,1e8))return 'Document simulated incident, severity, containment, owner, deadline and budget.'
+ const incidents=riskBook(s).incidents
+ incidents.push({...r,text:safeText(r.text),action:safeText(r.action),at:s.h,closed:false})
+ log(s,tag(r.i)+' simulated safety report · '+r.severity);return ''
+}
+export function closeSafetyIncident(s,index,evidence,investigation){
+ const incident=riskBook(s).incidents[index]
+ if(!incident||incident.closed||!safeText(evidence))return 'Document corrective-action effectiveness before closure.'
+ if(incident.task!=null&&!s.tasks[incident.task]?.closed)return 'Close the assigned corrective action first.'
+ if(incident.wo&&!s.orders.some(o=>o.id===incident.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return 'Verify and close the linked work order first.'
+ if(['Major','Serious simulated violation'].includes(incident.severity)&&!safeText(investigation))return 'Major and serious simulated incidents require documented cause investigation before closure.'
+ incident.closed=true;incident.evidence=safeText(evidence);incident.investigation=safeText(investigation);incident.completed=s.h
  return ''
 }
 export const faultTree=(a,b,gate)=>gate==='AND'?a*b:1-(1-a)*(1-b)

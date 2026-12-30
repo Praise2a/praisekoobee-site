@@ -1,13 +1,13 @@
 /* The live turnaround is distinct from the optional standalone schedule exercise.
    It uses ordinary campaign work orders, personnel, permits, clock and ledger.
    All authorizations and inspections below refer to the fictional simulation. */
-import {request,action,step,tag,bad,log} from './engine.mjs?v=rw6'
-import {assetLine,assetMaster,operational,serviceCatalog,editWork,reviewRequest,requiredMaterials,workCrew,workTools} from './asset-core.mjs?v=rw6'
-import {eligible,skilled,active,recruit,workday} from './crew.mjs?v=rw6'
-import {book,conflicts,duration,finishOf,startOf,week,overlap} from './planning.mjs?v=rw6'
-import {reserve} from './inventory.mjs?v=rw6'
-import {bookExclusion} from './enterprise.mjs?v=rw6'
-import {approvePermit,handback,documentedPermitGate} from './risk-system.mjs?v=rw6'
+import {request,action,step,tag,bad,log} from './engine.mjs?v=rw7'
+import {assetLine,assetMaster,operational,serviceCatalog,editWork,reviewRequest,requiredMaterials,workCrew,workTools} from './asset-core.mjs?v=rw7'
+import {eligible,skilled,active,recruit,workday} from './crew.mjs?v=rw7'
+import {book,conflicts,duration,finishOf,startOf,week,overlap} from './planning.mjs?v=rw7'
+import {reserve} from './inventory.mjs?v=rw7'
+import {bookExclusion} from './enterprise.mjs?v=rw7'
+import {approvePermit,handback,documentedPermitGate,requiredPermitTypes} from './risk-system.mjs?v=rw7'
 const sum=a=>a.reduce((x,y)=>x+y,0),valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 const cash=s=>sum(s.cost||[])
 const linked=(s,live,id)=>s.orders.find(o=>o.id===live.links[id]?.wo)
@@ -37,7 +37,7 @@ function linkOne(s,sh,t,assetOverride=null){
  const spec=scopeFor(a,t),description=t.name+(a.stop?' · simulated active failure requires restorative replacement before acceptance.':' · simulated turnaround task; verify scope and handback.')
  const error=editWork(s,o,{...spec,priority:a.stop?'Emergency':'High',due:Math.max(s.h,live.allowedEnd),requestedBy:'Turnaround WBS '+t.id,scope:description,failureCode:'Unknown',causeCode:'Unverified',remedyCode:spec.serviceType==='replace'?'Replace':spec.serviceType==='align'?'Align':spec.serviceType==='clean'?'Lubricate / clean':spec.serviceType==='overhaul'?'Repair':'Inspect / monitor',documentRef:'Training turnaround '+live.id+' / WBS '+t.id})
  if(error)return error
- Object.assign(o,{manual:true,shutdownId:live.id,shutdownActivity:t.id,shutdownHours:t.d,shutdownCrew:t.crew,shutdownContract:t.contract,shutdownCrane:t.crane})
+ Object.assign(o,{manual:true,shutdownId:live.id,shutdownActivity:t.id,shutdownHours:t.d,shutdownCrew:t.crew,shutdownContract:t.contract,shutdownCrane:t.crane,safetyHazards:[t.crane?6:spec.requiredTrades.includes(1)?1:0,7]})
  live.links[t.id]={wo:o.id,asset:i,at:s.h}
  if(a.stop)addScope(live,t,'Active breakdown mapped to corrective replacement, requiring separate scope approval.')
  if(assetOverride!=null)addScope(live,t,'Substitute asset '+tag(i)+' approved for task.')
@@ -293,12 +293,13 @@ export function approveLiveReadiness(s,sh,checks){
 const permitTypeFor=t=>t.crane?6:t.line&&(t.id-2)%8===5?1:0
 export function authorizeLivePermits(s,sh,owner,checks,evidence){
  const live=sh?.live
- if(!live||!s.staff[owner]||checks.length!==6||checks.some(x=>!x)||!String(evidence).trim())return {authorized:0,blocked:['Confirm each simulated review and provide reviewer/evidence.']}
+ if(!live||!s.staff[owner]||checks.length!==7||checks.some(x=>!x)||!String(evidence).trim())return {authorized:0,blocked:['Confirm each simulated review and provide reviewer/evidence.']}
  let authorized=0,blocked=[]
  for(const t of sh.rows){
   const o=linked(s,live,t.id)
   if(!o||o.state!==1||o.cancelled)continue
-  const e=approvePermit(s,{wo:o.id,type:permitTypeFor(t),owner,jsa:'Training job review · '+t.name+' · '+String(evidence).slice(0,300),hazards:'Task-specific simulator controls reviewed; no real-world authorization.',checks:checks.slice()})
+  const type=requiredPermitTypes(s,o)[0]??permitTypeFor(t),extras=requiredPermitTypes(s,o).filter(x=>x!==type);if(extras.some(x=>x!==7)){blocked.push(t.id+': extra declared hazard requires individual Safety desk approval');continue}
+  const e=approvePermit(s,{wo:o.id,type,extraTypes:extras,owner,jsa:'Training job review · '+t.name+' · '+String(evidence).slice(0,300),hazards:'Task-specific simulator controls reviewed; no real-world authorization.',checks:checks.slice(0,6+extras.length)})
   if(e){blocked.push(t.id+': '+e);continue}
   const err=action(s,o,o.tech,o.when,true)
   if(err)blocked.push(t.id+': '+err);else authorized++

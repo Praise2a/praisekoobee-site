@@ -1,13 +1,13 @@
-import {periodMaintenance,workCrewSize} from './maintenance-period.mjs'
-import {liveMetrics} from './shutdown-live.mjs'
+import {periodMaintenance,workCrewSize} from './maintenance-period.mjs?v=rw7'
+import {liveMetrics} from './shutdown-live.mjs?v=rw7'
 // Independent grading uses frozen campaign records. All calculations and ratings are local training.
-import {curriculum} from './academy-content.mjs?v=rw6'
-import {practicalCheck} from './academy-evidence.mjs?v=rw6'
-import {enterpriseKPIs,annualFinance} from './enterprise.mjs?v=rw6'
-import {ledger,settings,prices} from './inventory.mjs?v=rw6'
-import {capacity} from './planning.mjs?v=rw6'
-import {shutdownMetrics} from './risk-system.mjs?v=rw6'
-import {fit,km} from './life.mjs?v=rw6'
+import {curriculum} from './academy-content.mjs?v=rw7'
+import {practicalCheck} from './academy-evidence.mjs?v=rw7'
+import {enterpriseKPIs,annualFinance} from './enterprise.mjs?v=rw7'
+import {ledger,settings,prices} from './inventory.mjs?v=rw7'
+import {capacity} from './planning.mjs?v=rw7'
+import {shutdownMetrics} from './risk-system.mjs?v=rw7'
+import {fit,km} from './life.mjs?v=rw7'
 const arr=v=>Array.isArray(v)?v:[]
 const sum=v=>v.reduce((a,b)=>a+(Number.isFinite(b)?b:0),0)
 const div=(a,b)=>b>0&&Number.isFinite(a)?a/b:null
@@ -19,7 +19,7 @@ const n=v=>finite(v)?Number(v.toFixed(6)).toLocaleString('en-US',{maximumFractio
 const metric=(prompt,formula,rows,answer,unit,scope='Campaign observation')=>({prompt,formula,rows,answer:finite(answer)?answer:null,unit,scope})
 const missing=(message)=>metric(message,'Required recorded values first',[],null,'')
 export function practicalSpec(s,i,assetIndex){
- const a=s.assets[assetIndex]??s.assets[0],e=s.enterprise||{},r=s.rwRisk||{},m=s.management||{},orders=arr(s.orders),wo=orders.filter(x=>x.i===a.i&&!x.cancelled),closed=wo.filter(x=>x.state===5&&finite(x.closed)),job=last(closed),planned=last(wo.filter(x=>x.state>=1&&finite(x.duration)&&x.tech>=0)),survey=last(arr(a.surveys)),readings=arr(a.readings),cur=last(readings),prior=readings.length>1?readings[readings.length-2]:null,ins=last(arr(s.inspections).filter(x=>x.i===a.i)),stockPart=Math.max(0,Math.min(4,a.wear.indexOf(Math.max(...a.wear)))),stock=s.stock?.[stockPart],catalog=settings(s,stockPart),fmea=last(arr(r.fmea).filter(x=>x.i===a.i)),rcm=last(arr(r.rcm).filter(x=>x.i===a.i)),invest=last(arr(r.investigations).filter(x=>x.i===a.i)),failure=arr(a.lives).filter(x=>finite(x)&&x>0),life=[...failure.map(x=>[x,1]),...(a.life>0?[[a.life,0]]:[])],spend=sum(s.cost||[]),crew=o=>workCrewSize(o)
+ const a=s.assets[assetIndex]??s.assets[0],e=s.enterprise||{},r=s.rwRisk||{},m=s.management||{},orders=arr(s.orders),wo=orders.filter(x=>x.i===a.i&&!x.cancelled),closed=wo.filter(x=>x.state===5&&finite(x.closed)),job=last(closed),planned=last(wo.filter(x=>x.state>=1&&finite(x.duration)&&x.tech>=0)),survey=last(arr(a.surveys)),readings=arr(a.readings),cur=last(readings),prior=readings.slice(0,-1).findLast(x=>finite(x?.[0])&&finite(cur?.[0])&&x[0]<cur[0]),ins=last(arr(s.inspections).filter(x=>x.i===a.i)),stockPart=Math.max(0,Math.min(4,a.wear.indexOf(Math.max(...a.wear)))),stock=s.stock?.[stockPart],catalog=settings(s,stockPart),fmea=last(arr(r.fmea).filter(x=>x.i===a.i)),rcm=last(arr(r.rcm).filter(x=>x.i===a.i)),invest=last(arr(r.investigations).filter(x=>x.i===a.i)),failure=arr(a.lives).filter(x=>finite(x)&&x>0),life=[...failure.map(x=>[x,1]),...(a.life>0?[[a.life,0]]:[])],spend=sum(s.cost||[]),crew=o=>workCrewSize(o)
  let k={};try{k=enterpriseKPIs(s)}catch{}
  const record=(ids)=>last(arr(s.experimentRecords).filter(x=>x.asset===a.i&&(!ids||ids.includes(x.input?.protocol))&&x.result?.rows?.length>1))
  const compare=(ids,focus='cost')=>{
@@ -46,12 +46,12 @@ export function practicalSpec(s,i,assetIndex){
   ()=>compare([0]),
   ()=>num('How many registered maintainable assets exist in this campaign?',s.assets.filter(z=>!z.master?.retired&&!z.master?.disposed).length,'Registered non-retired assets'),
   ()=>difference('Calculate the change in recorded vibration since the previous observation.',2,'mm/s'),
-  ()=>{const p=arr(r.permits).filter(x=>x.asset===a.i);return num('Count the selected asset’s approved or verified simulated permits.',p.filter(x=>['Approved','Handback verified'].includes(x.status)).length,'Qualifying permits')},
+  ()=>{const p=arr(r.permits).filter(x=>x.asset===a.i);return num('Count the selected asset’s approved or verified simulated permits.',p.filter(x=>['approved','handback verified','closed'].includes(String(x.status).toLowerCase())).length,'Qualifying permits')},
   ()=>ins?ratio('Calculate the fraction of inspection items flagged for follow-up.','100 × flagged defects / inspection items',arr(ins.defects).length,arr(ins.items).length,'Defects','Checked items'):missing('Submit a selected-asset inspection.'),
-  ()=>num('Count active training documents on the selected asset, excluding archived revisions.',arr(a.documents).filter(x=>!x.archived).length,'Active documents'),
+  ()=>{const docs=[...arr(a.documents),...arr(a.master?.documents),...arr(s.documents).filter(x=>x.i===a.i||x.asset===a.i)].filter(x=>!x.archived);return docs.length?num('Count distinct current training documents for selected asset, excluding archived copies.',new Set(docs.map(x=>x.id??x.name??x.title??JSON.stringify(x))).size,'Distinct active documents'):missing('Attach a current selected-asset document.')},
   ()=>firstDay?num('What recorded good output was achieved in the latest daily ledger?',lastDay.good,'Latest historical day output','t'):missing('Advance the campaign to collect a daily ledger.'),
   ()=>pmPlan?num('Identify the number of saved revisions of the current preventive service scope.',pmPlan.revision,'Recorded plan revision'):missing('Save a PM scope.'),
-  ()=>pmPlan?diff('Calculate remaining operating hours to service if the active plan uses operating-hour age.','Operating-hour interval − service age (negative is overdue)',pmPlan.basis===1?serviceInterval:null,a.age,'Interval (operating hours)','Current service age (operating hours)','h'):missing('Save an operating-hour age-based plan.'),
+  ()=>pmPlan?diff('Calculate remaining operating hours to service if the active plan uses operating-hour age.','Operating-hour interval − service age (negative is overdue)',pmPlan.basis===1?serviceInterval:null,a.servicePlan&&finite(a.servicePlan.start?.[1])&&finite(a.hours)?a.hours-a.servicePlan.start[1]:a.age,'Interval (operating hours)','Current service age (operating hours)','h'):missing('Save an operating-hour age-based plan.'),
   ()=>pmPlan?num('Read the scheduled interval from the approved service or inspection record.',serviceInterval,'Recorded interval in its configured basis','basis units'):missing('Save a planned interval.'),
   ()=>ins?diff('How many submitted inspection items did not flag a defect?','Item count − defect count',arr(ins.items).length,arr(ins.defects).length,'Submitted item count','Flagged items','items'):missing('Complete an inspection with recorded item results.'),
   ()=>difference('Calculate the change in oil contamination proxy between two selected-asset observations.',3,'ppm'),
@@ -82,7 +82,7 @@ export function practicalSpec(s,i,assetIndex){
   ()=>survey?num('Read the recorded condition-survey anomaly flag count.',survey.flags,'Flagged instrument indications'):missing('Save a validated condition survey.'),
   ()=>life.length?metric('Calculate the empirical survival estimate at the final recorded event/censoring time (Kaplan–Meier).','Multiply survival factors (1 − events/risk set) in ascending recorded exposure',[['Completed lifetimes h',failure.join(', ')],['Right-censored interval h',a.life>0?a.life:'none']],100*last(km(life))[4],'% survival','Observed selected-asset lifetime sample'):missing('Collect positive observed/censored service lifetimes.'),
   ()=>ratio('Calculate selected-asset empirical MTBF (not plant-line exposure).','Asset operating h / observed failures',a.hours,a.fail,'Asset operating hours','Recorded asset failures','h/failure'),
-  ()=>failure.length?metric('Estimate exponential survival for a 100 h mission from the complete-lifetime mean (simplified complete-case teaching estimate).','100 × exp(−100 / mean completed life)',[['Completed failure times h',failure.join(', ')],['Mission h',100]],100*Math.exp(-100/(sum(failure)/failure.length)),'%','Conditional teaching estimate: ignores right censoring; not the production fit'):missing('Collect completed service lifetimes.'),
+  ()=>failure.length&&life.length?metric('Estimate exponential survival for a 100 h mission from a constant-hazard fit to failures and right-censored exposure.','100 × exp(−100 × observed failures / total exposure h)',[['Completed failure times h',failure.join(', ')],['Right-censored interval h',a.life>0?a.life:0],['Observed failures',failure.length],['Total exposure h',sum(life.map(x=>x[0]))],['Mission h',100]],100*Math.exp(-100*failure.length/sum(life.map(x=>x[0]))),'%','Model assumes constant hazard and noninformative right censoring; compare fit with empirical survival'):missing('Collect at least one completed lifetime and any positive censored exposure.'),
   ()=>{if(!failure.length)return missing('Collect failures and right-censored exposure for Weibull fitting.');let model;try{model=fit(life).find(x=>x.name==='Weibull')}catch{}if(!model)return missing('Insufficient distinct observations for Weibull fitting.');return metric('Read the Weibull model survival estimate at 100 operating hours.','100 × exp[−(100 / scale)^shape]',[['Fitted shape β',model.params[0]],['Fitted scale η (h)',model.params[1]],['Mission h',100]],100*model.survival(100),'%','Model estimate from selected-asset observations including right censoring')},
   ()=>metric('Count right-censored observations in the selected-asset lifetime dataset.','Count currently surviving positive interval(s)',[['Completed observed failures',failure.length],['Current open service interval h',a.life??0]],a.life>0?1:0,'observations'),
   ()=>{const x=statRun('block');return x?.values?.length>=2?metric('Calculate independent series reliability for saved component reliabilities.','100 × product(component reliabilities)',[['Component reliability inputs',x.values.join(', ')]],100*x.values.reduce((n,v)=>n*v,1),'%'):missing('Save a reliability-block calculation with recorded component inputs. Method-only evidence is not enough to verify the result.')},
