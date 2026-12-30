@@ -249,11 +249,11 @@
     var b = beltById(beltId), ls = allLessons(b), me = ls.filter(function (l) { return l.id === lessonId; })[0];
     var R = rec(lessonId) || null;
     var st = R || { obs: [], prop: [], skipped: '', gap: '', freq: '', oneEvent: '', hints: 0, selfReview: [], retr: {}, pred: '', step: 'learn', subs: [] };
-    if (!st.obs) st.obs = []; if (!st.prop) st.prop = []; if (!st.selfReview) st.selfReview = []; if (!st.retr) st.retr = {}; if (!st.subs) st.subs = [];
-    function save(extra) { var p = { obs: st.obs, prop: st.prop, skipped: st.skipped, gap: st.gap, freq: st.freq, oneEvent: st.oneEvent, hints: st.hints | 0, selfReview: st.selfReview, retr: st.retr, pred: st.pred, step: st.step, subs: st.subs };
+    if (!st.mc) st.mc = {}; if (!st.obs) st.obs = []; if (!st.prop) st.prop = []; if (!st.selfReview) st.selfReview = []; if (!st.retr) st.retr = {}; if (!st.subs) st.subs = [];
+    function save(extra) { var p = { mc: st.mc, obs: st.obs, prop: st.prop, skipped: st.skipped, gap: st.gap, freq: st.freq, oneEvent: st.oneEvent, hints: st.hints | 0, selfReview: st.selfReview, retr: st.retr, pred: st.pred, step: st.step, subs: st.subs };
       if (!R || (R.status !== 'complete' && R.status !== 'submitted')) p.status = 'in_progress';
       for (var k in (extra || {})) p[k] = extra[k];
-      R = patch(lessonId, p); $('#ss-saved').textContent = (canSave ? 'Saved on this device ' : 'Not saved (browser blocks storage) ') + fmt(R.updated); }
+      R = patch(lessonId, p); var sv = $('#ss-saved'); if (sv) sv.textContent = (canSave ? 'Saved on this device ' : 'Not saved (browser blocks storage) ') + fmt(R.updated); }
 
     /* contents drawer */
     var toggle = $('#ss-toc-btn'), toc = $('#ss-toc');
@@ -290,6 +290,7 @@
     var rv = $('#ss-reveal'), ro = $('#ss-revealed');
     if (rv) rv.addEventListener('click', function () { if (!st.pred) { say('Pick an answer first. It is not scored, but the prediction is the point.'); $('#ss-pred-msg').textContent = 'Pick an answer first. It is not scored.'; return; } ro.hidden = false; $('#ss-pred-msg').textContent = ''; });
 
+    if ($('#ss-obs-pal')) {
     /* ---- map editor ---- */
     var palObs = ['pack', 'verify', 'release', 'request', 'hold', 'pick', 'invoice'];
     var palMain = ['pack', 'verify', 'release', 'pick', 'invoice', 'd_complete', 'd_urgent'];
@@ -463,7 +464,35 @@
     }
     $('#ss-csv').addEventListener('click', function () { getOut('release-process-maps.csv', csv(), 'text/csv'); });
     $('#ss-evid').addEventListener('click', function () { getOut('release-process-evidence.md', evidence(), 'text/markdown'); });
+
+    }
     var log = $('#ss-log-csv'); if (log) log.addEventListener('click', function () { getOut('observation-log-simulated.csv', 'time,order,event,note\r\n09:40,PW-1041,Pack > Verify inspection record > Release,record found\r\n11:15,PW-1043,Pack > Verify inspection record > Release,record found\r\n13:05,PW-1046,Pack > Verify inspection record > Release,record found\r\n14:00,PW-1052,Pack > Release,urgent order; no verification step observed\r\n14:20,PW-1052,Clerk requests missing inspection record,shipment already released\r\n15:30,PW-1055,Pack > Verify inspection record > Release,record found\r\n', 'text/csv'); });
+    /* pick-the-answer questions: immediate feedback and the reason, or show the answer. Nothing blocks moving on. */
+    var mcs = $$('.lab-mcq');
+    if (mcs.length) {
+      var sumEl = $('#lab-nums-sum');
+      var tally = function () {
+        var ok = 0, shown = 0; mcs.forEach(function (q) { var a = st.mc[q.getAttribute('data-field')]; if (a === 'shown') shown++; else if (a && a === q.getAttribute('data-key')) ok++; });
+        if (sumEl) sumEl.textContent = ok + ' of ' + mcs.length + ' correct' + (shown ? ', ' + shown + ' shown' : '') + '.';
+      };
+      mcs.forEach(function (q) {
+        var id = q.getAttribute('data-field'), key = q.getAttribute('data-key'), fb = $('.ss-qfb', q);
+        function paint() {
+          var a = st.mc[id]; $$('label', q).forEach(function (l) { l.classList.remove('ss-right'); });
+          if (!a) { fb.textContent = ''; fb.className = 'ss-qfb'; tally(); return; }
+          var r0 = $('input[value="' + key + '"]', q);
+          if (a === 'shown') { fb.textContent = q.getAttribute('data-how'); fb.className = 'ss-qfb'; if (r0) r0.parentNode.classList.add('ss-right'); tally(); return; }
+          var good = a === key, ex = q.querySelector('[data-e="' + a + '"]');
+          fb.textContent = (good ? '' : 'Not quite. ') + (ex ? ex.textContent : ''); fb.className = 'ss-qfb ' + (good ? 'ok' : 'no');
+          if (good && r0) r0.parentNode.classList.add('ss-right'); tally();
+        }
+        $$('input', q).forEach(function (r) { if (st.mc[id] === r.value) r.checked = true; r.addEventListener('change', function () { st.mc[id] = r.value; save(); paint(); }); });
+        var sb = $('.lab-mc-show', q);
+        if (sb) sb.addEventListener('click', function () { $$('input', q).forEach(function (r) { r.checked = false; }); st.mc[id] = 'shown'; save(); paint(); });
+        paint();
+      });
+      var rs0 = $('#lab-restart'); if (rs0) rs0.addEventListener('click', function () { st.mc = {}; save(); location.reload(); });
+    }
 
     /* ---- retrieval check ---- */
     $$('.ss-q').forEach(function (q) {
@@ -480,8 +509,8 @@
       paint();
     });
     function setStatus() { initMarks(lessonId); }
-    renderEditors(); showHints(); setStatus(); show(first);
-    if (R && R.subs && R.subs.length && R.status !== 'in_progress') { var res = evaluate(); showResult(res, true, 'Showing your current maps scored against the rubric. Your submission history is kept.', true); }
+    if ($('#ss-obs-pal')) renderEditors(); if ($('#ss-hints')) showHints(); setStatus(); show(first);
+    if ($('#ss-obs-pal') && R && R.subs && R.subs.length && R.status !== 'in_progress') { var res = evaluate(); showResult(res, true, 'Showing your current maps scored against the rubric. Your submission history is kept.', true); }
     saveBanner();
   }
 

@@ -97,10 +97,10 @@
       function hasOwn() { return flds().some(function (f) { var v = st.f[f.getAttribute('data-field')]; return v !== undefined && String(v).trim() !== ''; }); }
       function apply(m) {
         mode = m; box.setAttribute('data-xf-mode', m);
-        flds().forEach(function (f) { var k = f.getAttribute('data-field'); if (m === 'ex') { f.value = ex[k] !== undefined ? ex[k] : ''; f.readOnly = true; } else { f.value = st.f[k] !== undefined ? st.f[k] : ''; f.readOnly = false; } });
-        stt.textContent = m === 'ex' ? 'Worked example, simulated data. Nothing typed here is saved.' : 'Your own entries, saved on this device as you type.';
-        q('try').hidden = m !== 'ex'; q('example').hidden = m === 'ex'; q('clear').hidden = m === 'ex';
-        var ar = q('addrow'); if (ar) ar.hidden = m === 'ex';
+        flds().forEach(function (f) { var k = f.getAttribute('data-field'); if (m === 'ex') { f.value = ex[k] !== undefined ? ex[k] : ''; f.readOnly = true; } else { f.value = st.f[k] !== undefined ? st.f[k] : ''; f.readOnly = true; } });
+        stt.textContent = m === 'ex' ? 'Worked example, simulated data. Read it as a pattern.' : 'Your earlier entries, read-only.';
+        q('try').hidden = true; q('example').hidden = m === 'ex'; q('clear').hidden = true;
+        var ar = q('addrow'); if (ar) ar.hidden = true;
         $('.ssx-ask', box).hidden = true; box.dispatchEvent(new CustomEvent('xf-refresh')); window.xfGrow();
       }
       function setMode(m) { st.f[mk] = m; save(); apply(m); }
@@ -118,7 +118,7 @@
           var hb = $$('button').filter(function (x) { return x.textContent === (on ? 'Hide contents' : 'Show contents'); })[0]; if (hb) hb.click(); setTimeout(function () { box.scrollIntoView({ block: 'start' }); }, 60); }
         else if (a === 'print') { printXf(box); }
       });
-      apply(st.f[mk] || (hasOwn() ? 'mine' : 'ex'));
+      apply(hasOwn() && st.f[mk] !== 'ex' ? 'mine' : 'ex');
     });
     function printXf(box) {
       var sty = document.createElement('style'); sty.textContent = '@page{size:landscape;margin:8mm}'; document.head.appendChild(sty);
@@ -255,6 +255,14 @@
     var ex = $('#lab-export'); if (ex) ex.addEventListener('click', function () {
       var out = '# Project evidence: ' + (document.querySelector('h1') || {}).textContent + '\n\nSimulated data, fictional manufacturer Prairie Works. Exported ' + C.fmt(new Date().toISOString()) + '. Content version ' + D.version + '.\n\n';
       $$('[data-export]').forEach(function (f) { out += '## ' + f.getAttribute('data-export') + '\n' + (st.f[f.getAttribute('data-field')] || '(empty)') + '\n\n'; }); C.getOut('lesson-evidence.md', out, 'text/markdown'); });
+    $$('.ss-prev').forEach(function (el) {
+      var list = []; try { list = JSON.parse(el.getAttribute('data-prev') || '[]'); } catch (e) {}
+      var rows = list.filter(function (p) { var v = st.f[p[0]]; return v !== undefined && String(v).trim() !== ''; });
+      if (!rows.length) { el.parentNode.removeChild(el); return; }
+      el.hidden = false; el.className = 'ss-callout';
+      var h = document.createElement('p'); h.innerHTML = '<b>What you typed earlier</b> <span class="ss-dim">(read-only)</span>'; el.appendChild(h);
+      var dl = document.createElement('dl'); rows.forEach(function (p) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = p[1]; dd.textContent = String(st.f[p[0]]); dl.appendChild(dt); dl.appendChild(dd); }); el.appendChild(dl);
+    });
     var rst = $('#lab-restart');
     if (rst) rst.addEventListener('click', function () { Object.keys(st.f).forEach(function (k) { if (/^(mc_|d_)/.test(k)) delete st.f[k]; }); save(); location.reload(); });
     var rs = $('#lab-reset'), rc = $('#lab-reset-confirm');
