@@ -31,7 +31,7 @@
 /* Layout idea: warm near-black editorial — champagne gold on charcoal, high-contrast serif display against a neutral sans, stacked bands over a centered 1180px column with one full-bleed hero panel. */
 :root{
   --ink:#131110; --panel:#1B1917; --panel-2:var(--c-221f1d,#221F1D); --line:#2E2A27;
-  --t1:#CFC8BE; --t2:var(--c-c9c5be,#C9C5BE); --t3:var(--c-c5bdb2,#C5BDB2); --t4:var(--c-b5ada3,#B5ADA3); --paper:#EFEBE4; --muted:#9A938B; --accent:#C9A961; --accent-2:#E0C786; --steel:#8A9AA0;
+  --t1:#CFC8BE; --t2:var(--c-c9c5be,#C9C5BE); --t3:var(--c-c5bdb2,#C5BDB2); --t4:var(--c-b5ada3,#B5ADA3); --paper:#EFEBE4; --muted:#9A938B; --accent:#C9A961; --accent-2:#E0C786; --steel:#a0978a;
   --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
   --col:1180px; color-scheme:dark;
@@ -294,7 +294,7 @@ a.card:hover .expand{color:var(--accent)}
 #about p.bio{color:var(--muted);margin-top:18px}
 #about p.bio+p.bio{margin-top:14px}
 #about p.creds{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;letter-spacing:.02em;color:var(--muted);line-height:1.7}
-.portrait{aspect-ratio:1/1;background:linear-gradient(150deg,#22272B,#141617);border:1px solid var(--line);display:flex;align-items:flex-end;padding:20px}
+.portrait{aspect-ratio:1/1;background:linear-gradient(150deg,#2b2722,#171614);border:1px solid var(--line);display:flex;align-items:flex-end;padding:20px}
 .portrait span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 </style>
 <style>
@@ -479,7 +479,7 @@ aside.spec a:hover{text-decoration:underline}
 .cx-track .lbl{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .cx-rail{height:10px;background:var(--c-221f1d,#221F1D);border:1px solid var(--line);position:relative;overflow:hidden}
 .cx-fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.85;transition:width .18s}
-.cx-fill.b{background:#8A9AA0}
+.cx-fill.b{background:#a0978a}
 .cx-fill.c{background:#C2563F}
 .cx-note{margin-top:18px;font-size:.88rem;color:var(--t3);line-height:1.55;border-left:2px solid var(--accent);padding-left:16px;min-height:1.2em}
 @media (max-width:900px){.cx-grid{grid-template-columns:1fr 1fr}.cx-res{grid-template-columns:1fr 1fr}}
@@ -583,7 +583,7 @@ footer{padding:72px 0 40px}
 .cf-foot{margin:48px 0 72px;color:var(--muted);font-size:.82rem;max-width:80ch}
 .cf-pn{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:24px 0 72px;margin-top:8px}
 .cf-pn a{color:var(--accent);text-decoration:none;font-size:.9rem}
-.cfg{--cn:#3B3530;--cb:#7A5C24;--cs:#9AAAB0;--ca:#C9A961;--cg:#5E5852;--cp:#E8D6A4;--cr:#B04A32;--ce:#D9D3C9}
+.cfg{--cn:#3B3530;--cb:#7A5C24;--cs:#b0a79a;--ca:#C9A961;--cg:#5E5852;--cp:#E8D6A4;--cr:#B04A32;--ce:#D9D3C9}
 .cfg .fw{padding:8px 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
 .cfg .kick{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .cfg h3{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:300;margin-top:10px}
@@ -609,7 +609,7 @@ footer{padding:72px 0 40px}
 .cfg aside p{margin:6px 0}
 .cfg .bh{display:inline-block;font-size:.66rem!important;letter-spacing:.16em;text-transform:uppercase;padding:3px 10px;margin:0 0 6px!important;color:var(--ink)!important}
 .cfg .myth{border:1px solid var(--c-6e5a2e,#6E5A2E);background:rgba(201,169,97,.06)}.cfg .myth .bh{background:var(--accent)}
-.cfg .tip{border:1px solid var(--c-46545a,#46545A);background:rgba(138,154,160,.07)}.cfg .tip .bh{background:var(--steel)}
+.cfg .tip{border:1px solid var(--c-46545a,#5a5246);background:rgba(160,151,138,.07)}.cfg .tip .bh{background:var(--steel)}
 .cfg .no{font-weight:600;color:var(--c-e39a84,#E39A84)}.cfg .yes{font-weight:600;color:var(--c-9ccfa8,#9CCFA8)}
 .cfg .src{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
 .cfg .src b{color:var(--t2);font-weight:600}
@@ -671,21 +671,21 @@ footer{padding:72px 0 40px}
       <p class="lf-lead">Investigate a production problem using simulated mill data. Start with measurement quality or choose the decision you need to make.</p>
       <p class="lf-p" style="margin: 10px 0 18px;"><a href="./help.html" style="font-weight:600;">Engineering Lab Help Guides &rarr;</a> &nbsp; Step-by-step walkthroughs, worked examples and printable handbooks.</p>
       <style>
-        .lg-card.stat-card{gap:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #b9d2df;box-shadow:0 3px 12px rgba(21,58,78,.09)}
-        .lg-card.stat-card:hover{border-color:#087d7c;box-shadow:0 8px 22px rgba(18,65,80,.14)}
-        .lg-card.stat-card:focus-visible{outline:3px solid #087d7c;outline-offset:4px}
-        .lg-card.stat-card .stat-cover{background:#0c2339;aspect-ratio:16/9;object-fit:contain}
+        .lg-card.stat-card{gap:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #d7cec1;box-shadow:0 3px 12px rgba(55,50,44,.09)}
+        .lg-card.stat-card:hover{border-color:#514534;box-shadow:0 8px 22px rgba(55,49,43,.14)}
+        .lg-card.stat-card:focus-visible{outline:3px solid #514534;outline-offset:4px}
+        .lg-card.stat-card .stat-cover{background:#27231e;aspect-ratio:16/9;object-fit:contain}
         .lg-card.stat-card .lg-body{padding:18px 19px 20px;gap:8px;flex:1}
-        .lg-card.stat-card .stat-kicker{font-size:.71rem;line-height:1.35;font-weight:700;color:#087173;letter-spacing:.035em;display:flex;align-items:center;gap:6px}
-        .lg-card.stat-card .stat-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#14a69c}
-        .lg-card.stat-card h3{font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.16;color:#112f49;letter-spacing:-.025em;font-weight:750;margin:1px 0 0}
-        .lg-card.stat-card .stat-path{font-weight:600;color:#285b73;font-size:.83rem;line-height:1.45;margin:0}
-        .lg-card.stat-card .stat-description{font-size:.88rem;line-height:1.55;color:#36566b;margin:2px 0}
+        .lg-card.stat-card .stat-kicker{font-size:.71rem;line-height:1.35;font-weight:700;color:#453e36;letter-spacing:.035em;display:flex;align-items:center;gap:6px}
+        .lg-card.stat-card .stat-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#8c6f2f}
+        .lg-card.stat-card h3{font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.16;color:#322d28;letter-spacing:-.025em;font-weight:750;margin:1px 0 0}
+        .lg-card.stat-card .stat-path{font-weight:600;color:#745c27;font-size:.83rem;line-height:1.45;margin:0}
+        .lg-card.stat-card .stat-description{font-size:.88rem;line-height:1.55;color:#62543f;margin:2px 0}
         .lg-card.stat-card .stat-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 5px}
-        .lg-card.stat-card .stat-metrics span{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;font-size:.72rem;color:#34556b;background:#eef6f7;border:1px solid #d9e9ec;border-radius:7px;padding:7px 10px;line-height:1.25}
-        .lg-card.stat-card .stat-metrics b{font-size:1.15rem;line-height:1.1;color:#086e71;font-variant-numeric:tabular-nums}
-        .lg-card.stat-card .stat-action{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;margin-top:auto;border-radius:7px;background:#096b70;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
-        .lg-card.stat-card:hover .stat-action{background:#07575e}
+        .lg-card.stat-card .stat-metrics span{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;font-size:.72rem;color:#61533e;background:#f5f3f0;border:1px solid #e9e4dc;border-radius:7px;padding:7px 10px;line-height:1.25}
+        .lg-card.stat-card .stat-metrics b{font-size:1.15rem;line-height:1.1;color:#443d35;font-variant-numeric:tabular-nums}
+        .lg-card.stat-card .stat-action{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;margin-top:auto;border-radius:7px;background:#443d35;color:#fff;font-weight:700;font-size:.88rem;line-height:1.3}
+        .lg-card.stat-card:hover .stat-action{background:#39332c}
         .lg-card.stat-card .stat-action span{font-size:1.1rem;line-height:1}
       </style>
       <div class="lg-grid">

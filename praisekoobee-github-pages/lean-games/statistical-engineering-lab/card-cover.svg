@@ -3,43 +3,43 @@
   <desc id="desc">Illustrative control chart and distribution plots on a navy and teal dashboard. These are decorative, not calculated lab results.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1">
-      <stop stop-color="#0c2339"/><stop offset="1" stop-color="#10565d"/>
+      <stop stop-color="#27231e"/><stop offset="1" stop-color="#3d3730"/>
     </linearGradient>
     <linearGradient id="area" x2="0" y2="1">
-      <stop stop-color="#71e2d2" stop-opacity=".27"/><stop offset="1" stop-color="#71e2d2" stop-opacity="0"/>
+      <stop stop-color="#d4ba7f" stop-opacity=".27"/><stop offset="1" stop-color="#d4ba7f" stop-opacity="0"/>
     </linearGradient>
     <pattern id="mesh" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#d5f7f2" stroke-opacity=".055"/>
+      <path d="M40 0H0V40" fill="none" stroke="#ece7e0" stroke-opacity=".055"/>
     </pattern>
   </defs>
   <rect width="800" height="450" fill="url(#bg)"/>
   <rect width="800" height="450" fill="url(#mesh)"/>
-  <path d="M682 0L800 118V0Z" fill="#81f0df" opacity=".10"/>
+  <path d="M682 0L800 118V0Z" fill="#dcc695" opacity=".10"/>
   <g font-family="system-ui,Arial,sans-serif">
-    <circle cx="50" cy="50" r="7" fill="#8df0dc"/>
-    <text x="70" y="59" fill="#c4f7ed" font-size="23" font-weight="700" letter-spacing="2.6">ANALYSIS WORKBENCH</text>
-    <text x="42" y="113" fill="#f6fffe" font-size="42" font-weight="740" letter-spacing="-.8">Data into evidence.</text>
+    <circle cx="50" cy="50" r="7" fill="#dfcb9e"/>
+    <text x="70" y="59" fill="#e5dfd6" font-size="23" font-weight="700" letter-spacing="2.6">ANALYSIS WORKBENCH</text>
+    <text x="42" y="113" fill="#fbfbfa" font-size="42" font-weight="740" letter-spacing="-.8">Data into evidence.</text>
     <g transform="translate(42 147)">
-      <rect width="456" height="247" rx="15" fill="#0d2d40" stroke="#5e9a9e" stroke-opacity=".8" stroke-width="2"/>
-      <text x="26" y="40" fill="#e5f7f6" font-size="25" font-weight="650">Control chart</text>
-      <path d="M26 65H430M26 115H430M26 165H430M26 211H430" stroke="#6fa9b3" stroke-opacity=".35" stroke-width="2"/>
+      <rect width="456" height="247" rx="15" fill="#2b2722" stroke="#9a8462" stroke-opacity=".8" stroke-width="2"/>
+      <text x="26" y="40" fill="#f2efea" font-size="25" font-weight="650">Control chart</text>
+      <path d="M26 65H430M26 115H430M26 165H430M26 211H430" stroke="#a99679" stroke-opacity=".35" stroke-width="2"/>
       <path d="M26 65H430M26 211H430" stroke="#e0b57c" stroke-dasharray="9 7" stroke-width="2"/>
-      <path d="M26 139H430" stroke="#9ee9da" stroke-opacity=".65" stroke-dasharray="6 6" stroke-width="2"/>
+      <path d="M26 139H430" stroke="#e1cfa6" stroke-opacity=".65" stroke-dasharray="6 6" stroke-width="2"/>
       <path d="M35 157L74 177L113 137L152 149L191 108L230 127L269 89L308 128L347 114L386 151L424 124V211H35Z" fill="url(#area)"/>
-      <path d="M35 157L74 177L113 137L152 149L191 108L230 127L269 89L308 128L347 114L386 151L424 124" fill="none" stroke="#78e6d7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <g fill="#b9fff1" stroke="#0d2d40" stroke-width="2">
+      <path d="M35 157L74 177L113 137L152 149L191 108L230 127L269 89L308 128L347 114L386 151L424 124" fill="none" stroke="#d7be87" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#e4ded4" stroke="#2b2722" stroke-width="2">
         <circle cx="35" cy="157" r="6"/><circle cx="74" cy="177" r="6"/><circle cx="113" cy="137" r="6"/><circle cx="152" cy="149" r="6"/><circle cx="191" cy="108" r="6"/><circle cx="230" cy="127" r="6"/><circle cx="269" cy="89" r="7"/><circle cx="308" cy="128" r="6"/><circle cx="347" cy="114" r="6"/><circle cx="386" cy="151" r="6"/><circle cx="424" cy="124" r="6"/>
       </g>
-      <text x="26" y="232" fill="#a9cdd2" font-size="17">Production sequence</text>
+      <text x="26" y="232" fill="#ccc0af" font-size="17">Production sequence</text>
     </g>
     <g transform="translate(516 147)">
-      <rect width="242" height="247" rx="15" fill="#0d2d40" stroke="#5e9a9e" stroke-opacity=".8" stroke-width="2"/>
-      <text x="22" y="40" fill="#e5f7f6" font-size="25" font-weight="650">Distribution</text>
-      <path d="M22 84H220M22 127H220M22 170H220M22 211H220" stroke="#6fa9b3" stroke-opacity=".35" stroke-width="2"/>
-      <g fill="#62c9bf"><rect x="25" y="190" width="22" height="21" rx="3"/><rect x="53" y="165" width="22" height="46" rx="3"/><rect x="81" y="128" width="22" height="83" rx="3"/><rect x="109" y="91" width="22" height="120" rx="3"/><rect x="137" y="122" width="22" height="89" rx="3"/><rect x="165" y="161" width="22" height="50" rx="3"/><rect x="193" y="193" width="22" height="18" rx="3"/></g>
+      <rect width="242" height="247" rx="15" fill="#2b2722" stroke="#9a8462" stroke-opacity=".8" stroke-width="2"/>
+      <text x="22" y="40" fill="#f2efea" font-size="25" font-weight="650">Distribution</text>
+      <path d="M22 84H220M22 127H220M22 170H220M22 211H220" stroke="#a99679" stroke-opacity=".35" stroke-width="2"/>
+      <g fill="#caaa61"><rect x="25" y="190" width="22" height="21" rx="3"/><rect x="53" y="165" width="22" height="46" rx="3"/><rect x="81" y="128" width="22" height="83" rx="3"/><rect x="109" y="91" width="22" height="120" rx="3"/><rect x="137" y="122" width="22" height="89" rx="3"/><rect x="165" y="161" width="22" height="50" rx="3"/><rect x="193" y="193" width="22" height="18" rx="3"/></g>
       <path d="M25 201C60 200 70 180 90 140S111 83 121 83 146 130 157 154 187 199 215 201" fill="none" stroke="#f7c78b" stroke-width="4" stroke-linecap="round"/>
-      <text x="22" y="232" fill="#a9cdd2" font-size="17">Measured values</text>
+      <text x="22" y="232" fill="#ccc0af" font-size="17">Measured values</text>
     </g>
-    <text x="42" y="426" fill="#a6d7d3" font-size="19" font-weight="500" letter-spacing=".5">EXPLORE · MODEL · INTERPRET</text>
+    <text x="42" y="426" fill="#cdc1b0" font-size="19" font-weight="500" letter-spacing=".5">EXPLORE · MODEL · INTERPRET</text>
   </g>
 </svg>

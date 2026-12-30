@@ -1,7 +1,7 @@
 /* Interactive response surfaces and three-component mixture diagrams */
 .doe-surfaces {
   color:var(--ink); font:inherit; min-width:0; container-type:inline-size;
-  --ds-palette:linear-gradient(90deg,#273f69,#215b78,#207777,#369376,#8bb867,#d1d379,#ffdd88);
+  --ds-palette:linear-gradient(90deg,#6c5624,#735b26,#715a26,#977832,#8bb867,#d1d379,#ffdd88);
   --ds-shadow:color-mix(in srgb,var(--ink) 7%,transparent)
 }
 .doe-surfaces * {box-sizing:border-box; min-width:0}

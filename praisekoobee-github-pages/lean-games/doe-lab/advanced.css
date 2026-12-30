@@ -1,4 +1,4 @@
-dialog.ax{box-sizing:border-box;width:min(980px,96vw);max-width:96vw;max-height:92dvh;padding:clamp(14px,3vw,32px);background:#f4f7fa;color:#183858;border:1px solid #bdcedd;border-radius:12px;font:15px/1.5 "IBM Plex Sans",sans-serif;color-scheme:light;overflow:auto}
+dialog.ax{box-sizing:border-box;width:min(980px,96vw);max-width:96vw;max-height:92dvh;padding:clamp(14px,3vw,32px);background:#f9f7f5;color:#3f3931;border:1px solid #d8cfc2;border-radius:12px;font:15px/1.5 "IBM Plex Sans",sans-serif;color-scheme:light;overflow:auto}
 .ax::backdrop{background:#0e2139b3}
 .ax header,.ax-row,.ax nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
 .ax header{justify-content:space-between;position:static;background:none;height:auto;padding:0}
@@ -6,61 +6,61 @@ dialog.ax{box-sizing:border-box;width:min(980px,96vw);max-width:96vw;max-height:
 .ax h2{font-size:clamp(22px,4vw,30px);line-height:1.15}
 .ax h3{font-size:19px}
 .ax summary,.ax button,.ax-map [data-pt]{cursor:pointer}
-.ax section{padding:clamp(10px,2vw,22px);border:1px solid #c8d7e4;background:#fff;border-radius:8px;margin:15px 0}
-.ax button,.ax input,.ax select,.ax textarea,.ax-row select,.ax-row button{background:#fff;color:#174576;border:1px solid #9bb4ca;border-radius:5px;padding:8px;font:inherit;max-width:100%;min-width:0;white-space:normal}
+.ax section{padding:clamp(10px,2vw,22px);border:1px solid #dfd8cd;background:#fff;border-radius:8px;margin:15px 0}
+.ax button,.ax input,.ax select,.ax textarea,.ax-row select,.ax-row button{background:#fff;color:#564a37;border:1px solid #c3b6a2;border-radius:5px;padding:8px;font:inherit;max-width:100%;min-width:0;white-space:normal}
 .ax input[type=number]{width:95px}
 .ax-row label,.ax label{display:grid;gap:4px;font-size:13px;min-width:0;max-width:100%}
 .ax-row label:has([type=checkbox]){display:flex}
 .ax [hidden]{display:none}
-.ax button:hover,.ax button[aria-pressed=true],.ax .ax-primary{background:#134d7d;color:white}
-.ax-band,.ax-info,.ax-read{background:#e6f6f2;color:#12514d;border-left:3px solid #158578;padding:10px;margin:12px 0}
+.ax button:hover,.ax button[aria-pressed=true],.ax .ax-primary{background:#6c5624;color:white}
+.ax-band,.ax-info,.ax-read{background:#f2efea;color:#37322c;border-left:3px solid #745c27;padding:10px;margin:12px 0}
 .ax-table{overflow:auto;max-height:260px;margin:10px 0}
 .ax table{width:100%;border-collapse:collapse;font-size:14px}
-.ax td,.ax th{text-align:left;padding:8px;border-bottom:1px solid #d1e0ed;white-space:nowrap;color:#183858}
-.ax th{position:sticky;top:0;background:#eaf1f8}
+.ax td,.ax th{text-align:left;padding:8px;border-bottom:1px solid #e6e0d8;white-space:nowrap;color:#3f3931}
+.ax th{position:sticky;top:0;background:#f4f2ee}
 .ax-map{text-align:center}
 .ax-map small{display:block}
 .ax [role=alert]{color:#98370f}
 .ax.ax-running{background:transparent;border:0;box-shadow:none;overflow:hidden;pointer-events:none}
 .ax-running::backdrop{background:#09192b33}
 .ax-running>*:not(.ax-status){visibility:hidden}
-.ax-status{position:fixed;bottom:6vh;left:10%;width:80%;background:#103654;color:#fff;text-align:center;padding:14px;box-sizing:border-box;border-radius:8px}
+.ax-status{position:fixed;bottom:6vh;left:10%;width:80%;background:#38322c;color:#fff;text-align:center;padding:14px;box-sizing:border-box;border-radius:8px}
 @media(prefers-color-scheme:dark){.ax::backdrop{background:#020913b0}}
-dialog.ax :is(h2,h3,th,td,summary){color:#163b60!important}
-dialog.ax .ax-primary,dialog.ax button[aria-pressed=true]{color:white!important;background:#134d7d!important}
+dialog.ax :is(h2,h3,th,td,summary){color:#423c34!important}
+dialog.ax .ax-primary,dialog.ax button[aria-pressed=true]{color:white!important;background:#6c5624!important}
 dialog.ax .ax-status{color:white!important}
 .ax-row select{width:auto}
 body.ax-trial .doe #desk #mill{display:block;position:fixed;inset:7vh 3vw auto;z-index:99999;box-shadow:0 0 0 100vmax #0c1926ed}
 body.ax-trial .doe #desk #mill #viewport{aspect-ratio:auto;height:75dvh;max-height:none;min-height:0}
 body.ax-trial #mill :is(#cam,#instrument,#cameraBar){display:none}
-.ax .doe-report{--ink:#173855;--muted:#45647f;--line:#cddbe8;--accent:#955c0c;--aqua:#007766;--panel:#fff;--bg:#f5f8fa}
+.ax .doe-report{--ink:#3c3730;--muted:#78664c;--line:#e3dcd2;--accent:#955c0c;--aqua:#433c34;--panel:#fff;--bg:#f9f8f6}
 .ax .doe-report svg{width:100%;height:auto}
-.ax .doe-report h4{color:#183858!important}
-.ax details{padding:9px 0;border-top:1px solid #dce6ef}
-.ax summary{font-weight:600;color:#164c7e!important}
+.ax .doe-report h4{color:#3f3931!important}
+.ax details{padding:9px 0;border-top:1px solid #ebe7e0}
+.ax summary{font-weight:600;color:#6f5825!important}
 .ax .ax-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
-.ax .ax-summary div{padding:10px;background:#edf5fc;border-radius:6px;font-size:13px}
-.ax .ax-summary strong{display:block;font-size:18px;color:#16538b}
-.ax .ax-equation{padding:12px;background:#f1f4f7;font:14px/1.6 monospace;overflow-wrap:anywhere}
+.ax .ax-summary div{padding:10px;background:#f7f5f2;border-radius:6px;font-size:13px}
+.ax .ax-summary strong{display:block;font-size:18px;color:#796028}
+.ax .ax-equation{padding:12px;background:#f6f4f2;font:14px/1.6 monospace;overflow-wrap:anywhere}
 .db .db-check{display:flex;gap:8px;align-items:center}
-.db .db-check input{width:17px;height:17px;accent-color:#066964}
+.db .db-check input{width:17px;height:17px;accent-color:#3e3831}
 .db #db-error{color:#963514;font-weight:600}
-.db summary{cursor:pointer;color:#075d76;font-weight:600}
+.db summary{cursor:pointer;color:#463f37;font-weight:600}
 .db #db-factors input{width:145px}
-.db #db-size{color:#076a61}
+.db #db-size{color:#3f3932}
 .db #db-result{scroll-margin:10px}
 
 /* Shared print and screen palette for statistical output, independent of the mill theme. */
 :is(.doe-report,.doe-surfaces,.rp,.ax) svg[viewBox]:not([aria-hidden=true]){
- --ink:#202a35;--muted:#374656;--aqua:#155ea1;--base:white;--accent:#b03a30;--line:#dae0e5;
- background:white;color:#202a35;font-family:Arial,sans-serif;
- box-shadow:0 0 0 1px #ccd3db;break-inside:avoid
+ --ink:#302b25;--muted:#564a37;--aqua:#886c2e;--base:white;--accent:#b03a30;--line:#e5e1da;
+ background:white;color:#302b25;font-family:Arial,sans-serif;
+ box-shadow:0 0 0 1px #dbd5cc;break-inside:avoid
 }
 :is(.doe-report,.doe-surfaces,.rp,.ax) svg text{font-family:Arial,sans-serif!important;letter-spacing:normal}
 .ax .ax-map,.ax .trace{overflow-x:auto;padding:6px}
 .ax .ax-map svg,.ax .trace svg{min-width:435px;margin:6px auto;display:block}
 .ax .ax-map small{font-size:14px;line-height:1.5}
-.ax .ax-map g[data-pt]:hover rect{stroke:#145ba0;stroke-width:2}
-.ax .doe-report{--ink:#202a35;--muted:#374656;--line:#d9dee4;--base:white;--aqua:#155ea1;--accent:#a1362c}
+.ax .ax-map g[data-pt]:hover rect{stroke:#876b2d;stroke-width:2}
+.ax .doe-report{--ink:#302b25;--muted:#564a37;--line:#e4e0d9;--base:white;--aqua:#886c2e;--accent:#a1362c}
 .ax .doe-report .rp-figure{max-width:820px;margin:auto}
-.ax .rp-figure text{font-size:13px;fill:#202a35}
+.ax .rp-figure text{font-size:13px;fill:#302b25}
