@@ -3,3 +3,28 @@
 @media print{aside,.bar,button,#plant,footer{display:none}main{margin:0;padding:0}.scroll{max-height:none;overflow:visible}article{break-inside:avoid}}
 .hub{display:block;color:#a2e4dc;text-decoration:none;font-size:13px;margin:9px 0}#page svg{font:12px system-ui;fill:#27516b}
 .gantt{min-width:740px;padding:6px 0}.jobline{display:grid;grid-template-columns:140px 1fr;font-size:12px;align-items:center;min-height:38px}.track{height:36px;position:relative;background:repeating-linear-gradient(to right,#dae4eb 0 1px,#f1f6fa 1px 12.5%)}#page .track button{position:absolute;top:4px;margin:0;min-width:7px;height:28px;border:none;color:white;padding:1px;overflow:hidden;font:600 11px system-ui}.track button[draggable=true]{cursor:grab}.axis{margin-left:140px;display:grid;grid-template-columns:repeat(8,1fr);font:12px monospace;color:#385063}
+
+/* Reliability design, safety and turnaround worksheets */
+.rxwork .rxcard{border-top:3px solid #197a72}
+.rxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 12px}
+.rxgrid label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.rxgrid label.rxtext{display:block}.rxtext{display:block}
+.rxtext textarea{display:block;width:100%;font:inherit;color:#193748;border:1px solid #bacbd6;border-radius:6px;resize:vertical;min-height:58px;background:#f9fcfc;padding:9px;margin:4px 0}
+.rxmatrix{min-width:77px;width:100%;display:block;text-align:center;color:#172f3f;border:1px solid #bacbd6}
+.rxmatrix small{display:block;color:inherit;font-size:10px;letter-spacing:0}.rxmatrix.selected{outline:3px solid #174e83;outline-offset:-3px}
+.rxmatrix.low,.rxpill.low{background:#d8efe4;color:#185b3a}.rxmatrix.med,.rxpill.med{background:#f8e4a7;color:#795019}.rxmatrix.high,.rxpill.high{background:#f2c3c3;color:#812a29}
+.rxmatrix:hover{filter:brightness(.93)}.rxpill{padding:3px 9px;border-radius:30px;font-weight:700}
+.rxtable td{white-space:normal;min-width:65px;max-width:420px;overflow-wrap:anywhere}
+.rxtable th{white-space:normal;font-size:12px;min-width:65px}
+.rxbar{height:24px;background:#edf2f7;border-radius:5px;min-width:90px;overflow:hidden;position:relative;margin:5px 0}.rxbar span{display:block;min-width:24px;height:100%;color:white;text-align:center;background:#a85043;font-weight:700;font-size:12px;line-height:24px}.rxbar.residual span{background:#107870}
+.rxkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:7px;margin:12px 0}.rxkpi>div{padding:11px;background:#f1f6f7;border:1px solid #d1e3e7;border-radius:7px;font-size:12px;color:#416174}.rxkpi b{display:block;font-size:18px;color:#164452}
+.rxgantt{width:200px;position:relative;height:26px;background:repeating-linear-gradient(90deg,#e4ebee 0 1px,#f4f8fa 1px 12.5%)}.rxgantt span{position:absolute;top:3px;height:20px;color:white;min-width:24px;line-height:20px;font-size:10px;text-align:center;overflow:hidden}
+.rxcard h4{margin:19px 0 8px;color:#224f62}.rxcard input[type=text]{max-width:100%}
+@media(max-width:480px){.rxgrid label{justify-content:flex-start}.rxmatrix{min-width:65px}.rxkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rxcard{padding:10px}.rxtext textarea{font-size:15px}}
+/* ReliabilityWorks asset master, CMMS and planning editors */
+.rw-editor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+.rw-editor-grid label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:650;min-width:0}
+.rw-editor-grid input,.rw-editor-grid select,.rw-editor-grid textarea{width:100%;min-width:0;max-width:100%;font:inherit;background:#fff;border:1px solid #b1c7ce;border-radius:6px;padding:8px;color:#17313e}
+.rw-editor-grid textarea{resize:vertical;min-height:64px}
+.rw-editor-grid :is(input,select,textarea):focus-visible{outline:2px solid #087c77;outline-offset:2px}
+@media(max-width:500px){.rw-editor-grid{grid-template-columns:1fr}}

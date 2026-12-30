@@ -1,0 +1,224 @@
+// ReliabilityWorks asset master and maintenance policy model. All equipment values
+// and interventions are fictional training assumptions, not real service instructions.
+export const equipmentNames=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
+export const departments=['Receiving','Slitting','Coil preparation','Forming','Welding','Sizing','Cutting','Testing','Packaging','Utilities']
+export const componentNames=['Bearing','Drive','Sensor','Seal','Coupling']
+const values=[180000,360000,180000,280000,550000,195000,240000,185000,115000,65000]
+const profiles=[
+ [1.08,1.18,.91,.97,1.12,2.8,3400], [1.27,1.1,.90,.95,1.18,3.1,3200],
+ [.95,1.07,.89,.96,1.24,3.4,3700],[1.28,1.12,.95,.98,1.08,3.5,3100],
+ [.98,1.28,1.22,1.12,1.00,2.7,3500],[1.23,1.15,.95,1.04,1.13,3.3,3600],
+ [1.1,1.22,1.05,.94,1.17,3.0,3300],[.88,.98,1.21,1.23,.91,2.6,3900],
+ [.94,1.12,.98,1.25,1.01,3.0,4000],[1.22,1.13,.94,1.3,1.02,3.1,3800]
+]
+export const priorities=['Low','Normal','High','Emergency']
+export const strategies=[
+ {name:'Interval PM',task:'replace',basis:'Operating hours',why:'Preventive component renewal on an established interval.'},
+ {name:'Condition based',task:'minor',basis:'Health threshold',why:'Intervene when measured health crosses a threshold.'},
+ {name:'Run to failure',task:'replace',basis:'Failure',why:'Low-consequence asset only: replace after functional failure.'},
+ {name:'Breakdown maintenance',task:'replace',basis:'Failure',why:'Restore function after a breakdown; keep an emergency job plan.'},
+ {name:'Corrective maintenance',task:'minor',basis:'Defect alert',why:'Repair a known defect before functional failure.'},
+ {name:'Time-based maintenance',task:'overhaul',basis:'Calendar hours',why:'Service regardless of operating utilization.'},
+ {name:'Usage-based maintenance',task:'replace',basis:'Operating meters',why:'Trigger on hours, cycles or throughput.'},
+ {name:'Predictive maintenance',task:'minor',basis:'Predicted health',why:'Forecast threshold crossing using the observed wear rate.'},
+ {name:'Risk-based maintenance',task:'replace',basis:'Risk threshold',why:'Intervene earlier for high-consequence equipment.'},
+ {name:'Reliability-centered maintenance',task:'replace',basis:'Consequence / failure mode',why:'Select an applicable task using failure mode and criticality.'},
+ {name:'Total productive maintenance',task:'clean',basis:'Calendar hours',why:'Planned cleaning and inspection to restore basic conditions.'},
+ {name:'Autonomous maintenance',task:'lubricate',basis:'Calendar hours',why:'Operator-led lubrication and visual checks at approved intervals.'},
+ {name:'Proactive maintenance',task:'align',basis:'Operating hours',why:'Correct persistent alignment/loading degradation.'},
+ {name:'Design-out maintenance',task:'design',basis:'Repeat failures',why:'Improve the recurring weakness rather than repeating repairs.'},
+ {name:'Opportunistic maintenance',task:'minor',basis:'Available outage',why:'Coordinate eligible work with an existing production interruption.'},
+ {name:'Failure-finding maintenance',task:'test',basis:'Calendar hours',why:'Exercise a protective function to detect latent failure.'}
+]
+export const serviceCatalog={
+ inspect:{name:'Visual inspection',hours:1,fee:8,materials:false,restoration:0},
+ test:{name:'Failure-finding test',hours:2,fee:30,materials:false,restoration:0},
+ condition:{name:'Condition monitoring',hours:2,fee:25,materials:false,restoration:0},
+ lubricate:{name:'Lubrication',hours:2,fee:46,materials:false,restoration:.16,component:0},
+ clean:{name:'Cleaning',hours:2,fee:25,materials:false,restoration:.12},
+ align:{name:'Alignment correction',hours:3,fee:35,materials:false,restoration:.35,component:4},
+ minor:{name:'Minor repair',hours:4,fee:95,materials:false,restoration:.42},
+ overhaul:{name:'Major overhaul',hours:8,fee:240,materials:true,restoration:.76},
+ replace:{name:'Component replacement',hours:6,fee:20,materials:true,restoration:1},
+ equipment:{name:'Complete equipment replacement',hours:10,fee:0,materials:false,restoration:1},
+ design:{name:'Design modification',hours:6,fee:4500,materials:false,restoration:.55}
+}
+export const serviceKeys=Object.keys(serviceCatalog)
+export const assetType=a=>a.master?.type??a.i%10
+export const assetLine=a=>a.master?.line??1+Math.floor(a.i/10)
+export const assetTag=a=>a.i<100?'L'+String(1+Math.floor(a.i/10)).padStart(2,'0')+'-'+String(a.i%10+1).padStart(2,'0'):'AUX-'+String(a.i-99).padStart(3,'0')
+export const assetName=a=>a.master?.name||equipmentNames[assetType(a)]
+export const operational=a=>!a.master?.retired&&!a.master?.disposed
+export const healthBand=h=>h<=0?'Failed':h<20?'Severe deterioration':h<40?'Critical':h<60?'Poor':h<75?'Degrading':h<90?'Good':'Excellent'
+export const profile=a=>profiles[assetType(a)]||profiles[0]
+function defaultInstallation(start,i){
+ const d=new Date(start+'T00:00:00Z');d.setUTCFullYear(d.getUTCFullYear()-(2+i%13));return d.toISOString().slice(0,10)
+}
+export function assetMaster(s,a){
+ const t=assetType(a),installed=defaultInstallation(s.start,a.i)
+ return {name:equipmentNames[t],type:t,line:assetLine(a),department:departments[t],manufacturer:'RW Training Equipment Co.',model:'RW-'+String(t+1).padStart(2,'0'),serial:'RW-'+String(a.i+1).padStart(4,'0'),installed,replacement:values[t],acquisitionCost:Math.round(values[t]*.86),installationCost:Math.round(values[t]*.12),annualOperatingCost:Math.round(values[t]*.06),criticality:a.riskClass||(a.critical?'A':'B'),team:[0,1,2][t%3],manual:'Training manual '+String(t+1).padStart(2,'0'),drawing:'RW-DWG-'+(t+101),notes:'',retired:false,disposed:false,temperature:22,moisture:40,dust:1,lubrication:95,alignment:95,installation:95,maintenance:95,operator:95,...a.master,criticality:a.riskClass||a.master?.criticality||(a.critical?'A':'B')}
+}
+function safeText(v,n=100){return String(v??'').trim().slice(0,n)}
+function validatedMaster(s,p){
+ const m={name:safeText(p.name),type:Number(p.type),line:Number(p.line),department:safeText(p.department),manufacturer:safeText(p.manufacturer),model:safeText(p.model),serial:safeText(p.serial),installed:safeText(p.installed),replacement:Number(p.replacement),acquisitionCost:Number(p.acquisitionCost??p.replacement),installationCost:Number(p.installationCost??0),annualOperatingCost:Number(p.annualOperatingCost??0),criticality:p.criticality,team:Number(p.team),manual:safeText(p.manual),drawing:safeText(p.drawing),notes:safeText(p.notes,350)}
+ if(!m.name||!equipmentNames[m.type]||!Number.isInteger(m.line)||m.line<1||m.line>10||!m.department||!m.manufacturer||!m.serial||!m.model||!/^\d{4}-\d\d-\d\d$/.test(m.installed)||!Number.isFinite(Date.parse(m.installed))||Date.parse(m.installed)>Date.parse(s.start+'T00:00:00Z')+s.h*3600000||!Number.isFinite(m.replacement)||m.replacement<0||m.replacement>1e9||![m.acquisitionCost,m.installationCost,m.annualOperatingCost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||!['A','B','C'].includes(m.criticality)||![0,1,2].includes(m.team))return 'Complete the asset name, department, manufacturer, serial, model, installation date, valid replacement value and assigned team.'
+ for(const [key,lo,hi] of [['temperature',-20,65],['moisture',0,100],['dust',.1,3],['lubrication',0,100],['alignment',0,100],['installation',0,100],['maintenance',0,100],['operator',0,100]]){
+  const value=Number(p[key]);if(!Number.isFinite(value)||value<lo||value>hi)return 'Check the '+key+' training environment value.';m[key]=value
+ }
+ return m
+}
+export function saveMaster(s,i,p,{register=false}={}){
+ const a=register?null:s.assets[i],m=validatedMaster(s,p)
+ if(typeof m==='string')return m
+ if(!register&&(!a||!operational(a)))return 'Select an active asset.'
+ if(a&&a.i<100&&(m.type!==assetType(a)||m.line!==assetLine(a)))return 'Original line assets retain their equipment type and line. Register an additional machine to change the plant.'
+ if(s.assets.some(z=>z!==a&&assetMaster(s,z).serial.toLowerCase()===m.serial.toLowerCase()))return 'Serial number already exists.'
+ if(register){
+  if(s.assets.length>=300)return 'Training campaign supports up to 300 registered assets.'
+  const index=s.assets.length
+  s.assets.push({i:index,master:{...m,retired:false,disposed:false,created:s.h},wear:[0,0,0,0,0],hours:0,age:0,interval:500,policy:0,critical:m.criticality==='A',fail:0,stop:false,readings:[],life:0,lives:[],cost:0,down:0,calendarHours:0})
+ }else{
+  if(s.orders.some(o=>o.i===i&&o.state<5)&&(m.type!==assetType(a)||m.line!==assetLine(a)))return 'Resolve active work before moving the asset.'
+  a.master={...assetMaster(s,a),...m};a.critical=m.criticality==='A';if(a.riskClass)a.riskClass=m.criticality
+ }
+ const record=s.assets[register?s.assets.length-1:i]
+ ;(record.masterRevisions??=[]).push({at:s.h,record:{...record.master}})
+ return ''
+}
+export function retireMaster(s,a,dispose=false,salvage=0){
+ if(!a)return 'Unknown asset.'
+ const m=assetMaster(s,a)
+ if(dispose){
+  if(!m.retired||m.disposed||!Number.isFinite(salvage)||salvage<0||salvage>m.replacement)return 'Retire the asset first and enter a valid simulated salvage amount.'
+  a.master={...m,disposed:true,disposedAt:s.h,salvage};return ''
+ }
+ if(m.retired)return 'Asset already retired.'
+ if(s.orders.some(o=>o.i===a.i&&o.state<5)||a.plan?.trigger!=null)return 'Close open work and inspections first.'
+ if(a.i<100&&!s.assets.some(z=>z!==a&&operational(z)&&assetLine(z)===m.line&&assetType(z)===m.type))return 'Register an active replacement for this essential line position before retirement.'
+ a.master={...m,retired:true,retiredAt:s.h};delete a.dueAt;delete a.plan;return ''
+}
+export function componentBOM(a){
+ const t=assetType(a),prefix='RW-'+String(t+1).padStart(2,'0')
+ return componentNames.map((name,j)=>({sku:prefix+'-'+['BRG','DRV','SNS','SEL','CPL'][j],name,qty:1,stockGroup:j,subsystem:['Mechanical support','Power transmission','Instrumentation','Fluid / sealing','Mechanical transmission'][j]}))
+}
+export function deterioration(a,j,load,variation){
+ const m=a.master||{},p=profile(a),env=1+Math.max(0,(m.temperature??22)-35)/80+Math.max(0,(m.moisture??40)-55)/200+Math.max(0,(m.dust??1)-1)*.24
+ const lubrication=1+Math.max(0,95-(m.lubrication??95))*.012*(j===0||j===3?1:.4)
+ const alignment=1+Math.max(0,95-(m.alignment??95))*.01*(j===0||j===4?1:.35)
+ const quality=1+Math.max(0,95-(m.installation??95))*.006+Math.max(0,95-(m.operator??95))*.006
+ return (.014+.023*variation)*p[j]*(load/100)**2*(a.upgraded?.65:1)*(a.capitalWear??1)*env*lubrication*alignment*quality/(a.quality?.[j]||1)
+}
+export function failureHazard(a){
+ const h=100-Math.max(0,100-Math.max(...a.wear)),p=profile(a)
+ // The age-based hazard is bounded to retain deterministic campaign simulation and
+ // prevent an unrealistic guaranteed failure of an otherwise newly refurbished asset.
+ const age=Math.max(1,a.age),ageHazard=(p[5]/p[6])*((age/p[6])**(p[5]-1))
+ return Math.min(.1,.000003+.00075*(h/100)**6+.12*ageHazard)
+}
+const now=a=>[a.calendarHours??a.hours??0,a.hours??0,a.tonnes??0,a.cycles??0]
+function monthDistance(s,months){
+ const start=new Date(Date.parse(s.start+'T07:00:00Z')+s.h*3600000),next=new Date(start)
+ next.setUTCDate(1);next.setUTCMonth(next.getUTCMonth()+months)
+ const end=new Date(next);end.setUTCMonth(end.getUTCMonth()+1,0);next.setUTCDate(Math.min(start.getUTCDate(),end.getUTCDate()))
+ return (next-start)/3600000
+}
+export function configureStrategy(s,a,{policy,interval,basis,threshold,lead,service,operatingLimit=500,owner=0,tool=0}){
+ if(!operational(a)||!strategies[policy]||!Number.isInteger(interval)||interval<1||interval>87600||!Number.isInteger(basis)||basis<0||basis>6||basis===4&&interval>120||!Number.isInteger(operatingLimit)||operatingLimit<1||operatingLimit>87600||!Number.isInteger(threshold)||threshold<10||threshold>95||!Number.isInteger(lead)||lead<1||lead>720||!serviceCatalog[service]||!s.staff[owner]||!Number.isInteger(tool)||tool<0||tool>4)return 'Enter a valid strategy, interval (1–87,600 meter units or 1–120 months), threshold, lead, owner and activity.'
+ if(a.critical&&[2,3].includes(policy))return 'Safety-critical assets require a proactive policy.'
+ a.policy=policy;a.interval=interval;a.calendarHours??=s.h
+ const start=now(a)
+ a.servicePlan={basis,threshold,lead,service,operatingLimit,owner,tool,start,revision:(a.servicePlan?.revision??0)+1,created:s.h,approvedBy:'Maintenance planner',calendarDeadline:basis===4?start[0]+monthDistance(s,interval):null}
+ ;(a.serviceRevisions??=[]).push({...a.servicePlan,policy,interval})
+ return ''
+}
+export function strategyDue(a){
+ if(!operational(a))return false
+ if(a.dueAt!=null)return true
+ if(a.stop)return false
+ const policy=a.policy??0,plan=a.servicePlan,threshold=plan?.threshold??32,h=Math.max(0,100-Math.max(...a.wear)),i=a.interval??500
+ const elapsed=plan?now(a).map((v,j)=>v-(plan.start[j]||0)):[a.age,a.age,a.tonnes??0,a.cycles??0]
+ const basis=plan?.basis??1,interval=basis===4?(a.calendarHours??0)>=plan.calendarDeadline:basis===5?elapsed[0]>=i||elapsed[1]>=plan.operatingLimit:basis===6?h<=threshold:elapsed[basis]>=i
+ const timeDue=basis===4||basis===5?interval:elapsed[0]>=i
+ if(policy===0)return plan?interval:a.age>=i
+ if(policy===1)return h<threshold
+ if(policy===2||policy===3)return false
+ if(policy===4)return h<threshold||!!a.conditionAlert
+ if(policy===5||policy===10||policy===11||policy===15)return timeDue
+ if(policy===6)return interval
+ if(policy===7){const wearRate=Math.max(.005,(a.readings?.length>=2?(a.readings[0][4]-a.readings.at(-1)[4])/Math.max(1,a.readings.at(-1)[0]-a.readings[0][0]):.035));return h<=threshold+wearRate*(plan?.lead??72)}
+ if(policy===8)return h<(a.critical?Math.max(60,threshold):threshold)||interval
+ if(policy===9)return a.critical?h<Math.max(45,threshold)||interval:interval
+ if(policy===12)return interval||h<Math.max(50,threshold)
+ if(policy===13)return !a.upgraded&&(a.fail>=2||interval&&h<50)
+ if(policy===14)return !!a.opportunity&&(interval||h<75)
+ return false
+}
+export const plannedTask=a=>a.servicePlan?.service||strategies[a.policy]?.task||'replace'
+export function resetService(a,s){
+ if(a.servicePlan){a.servicePlan.start=now(a);if(a.servicePlan.basis===4&&s)a.servicePlan.calendarDeadline=a.servicePlan.start[0]+monthDistance(s,a.interval)}
+ delete a.conditionAlert
+}
+export function workCrew(o){return [...new Set([o.tech,...(o.helpers||[])].filter(x=>Number.isInteger(x)&&x>=0))]}
+export function workTools(o){return [...new Set([o.tool,...(o.tools||[])].filter(x=>Number.isInteger(x)&&x>0))]}
+export function requiredMaterials(o){
+ if(Array.isArray(o.materials))return o.materials.map(x=>({part:x.part,qty:x.qty}))
+ if(o.serviceType&&!serviceCatalog[o.serviceType]?.materials)return []
+ return [{part:o.part,qty:1}]
+}
+export const failureCodes=['Wear / fatigue','Electrical fault','Contamination','Leakage','Misalignment','Control / instrumentation','Unknown']
+export const causeCodes=['Unverified','Age / cycles','Lubrication','Installation','Loading','Environment','Human / process','Supplier']
+export const remedyCodes=['Inspect / monitor','Lubricate / clean','Align','Repair','Replace','Design improvement','No fault found']
+export function reviewRequest(s,o,approve,reviewer='Maintenance planner'){
+ if(!o||o.state!==0||o.approval!=='Pending')return 'Only a requested order awaiting review can be decided.'
+ if(!approve&&(s.assets[o.i].stop||o.kind==='Repair'))return 'An active breakdown cannot be rejected; document the recovery plan.'
+ o.approval=approve?'Approved':'Rejected';o.reviewer=safeText(reviewer);o.reviewedAt=s.h
+ if(!approve){o.cancelled=true;o.state=5;o.reserved=false}
+ return ''
+}
+export function editWork(s,o,p){
+ if(!o||o.state>0)return 'Only an unplanned request can be edited. Reschedule or reopen first.'
+ if(!serviceCatalog[p.serviceType]||!priorities.includes(p.priority)||!Number.isInteger(p.part)||p.part<0||p.part>4||!Number.isInteger(p.due)||p.due<s.h||!safeText(p.requestedBy)||!safeText(p.scope,350)||!failureCodes.includes(p.failureCode)||!causeCodes.includes(p.causeCode)||!remedyCodes.includes(p.remedyCode))return 'Complete requester, job scope, activity, priority, deadline and failure / cause / remedy codes.'
+ if(s.assets[o.i].stop&&['inspect','test','condition','lubricate','clean','align'].includes(p.serviceType))return 'Failed equipment requires a restorative repair or replacement.'
+ if(!Array.isArray(p.materials)||p.materials.some(m=>!Number.isInteger(m.part)||m.part<0||m.part>4||!Number.isInteger(m.qty)||m.qty<1||m.qty>10)||new Set(p.materials.map(m=>m.part)).size!==p.materials.length)return 'Select distinct material categories and quantities of 1–10.'
+ o.documented=true;o.approval='Pending';o.requestedBy=safeText(p.requestedBy);o.scope=safeText(p.scope,350);o.priority=p.priority;o.serviceType=p.serviceType;o.part=p.part;o.due=p.due
+ o.failureCode=p.failureCode;o.causeCode=p.causeCode;o.remedyCode=p.remedyCode;o.materials=p.materials;o.requiredTrades=p.requiredTrades||[];o.documentRef=safeText(p.documentRef,200)
+ o.reserved=false
+ return ''
+}
+
+// Local training records: text only, bounded and downloadable. Never execute markup.
+export function attachTrainingDocument(s,record,{name,text,kind='Technical evidence'}){
+ if(!record||typeof text!=='string'||!text.trim()||new TextEncoder().encode(text).length>32768)return 'Use a nonempty text / Markdown / CSV attachment of at most 32 KiB.'
+ const docs=record.documents??=[]
+ if(docs.length>=12)return 'Document limit reached (12 revisions).'
+ const safeName=safeText(name,120)
+ if(!safeName||!/[.](?:txt|md|csv)$/i.test(safeName))return 'Attach TXT, Markdown or CSV training evidence.'
+ docs.push({id:docs.length+1,at:s.h,name:safeName,kind:safeText(kind,80),text,archived:false})
+ return ''
+}
+export function archiveTrainingDocument(record,id){
+ const d=record?.documents?.find(x=>x.id===id)
+ if(!d||d.archived)return 'Document not found or already archived.'
+ d.archived=true;return ''
+}
+export function lifeCycle(s,a){
+ const m=assetMaster(s,a),service=(a.cost||0)+(a.inspectionCost||0),parts=a.materialUsageCost||0,operation=(m.annualOperatingCost||0)*(a.hours||0)/8760,loss=(a.down||0)*1.8*120
+ const capital=m.acquisitionCost+m.installationCost
+ return {capital,service,parts,operation,loss,salvage:m.salvage||0,total:capital+service+parts+operation+loss-(m.salvage||0)}
+}
+const manuals=[
+ ['Coil handler','Secure and transfer coil stock','Brake drag and drive loading','Review guarding, travel interlocks, abnormal drive heat and reported motion','Record no-load and loaded condition, compare prior drive trends.'],
+ ['Slitter','Cut strip to the specified width','Spindle wear and unexpected movement','Review guarding, cutting condition, sensor indications and reported vibration','Record spindle readings, strip dimensions and maintenance history.'],
+ ['Straightener','Flatten the strip in the process line','Roll skew and coupling degradation','Check simulated alignment evidence, roll condition and speed deviation','Record dimensional variation and repeat validated alignment survey.'],
+ ['Forming stand','Shape tube to specification','Bearing contamination and vibration','Check bearing evidence, oil particles, mounting and profile variation','Record vibration and quality trend; verify the simulated product after service.'],
+ ['HF welder','Join the longitudinal seam','Cooling restriction and drive/sensor faults','Review cooling flow indications, electrical condition and weld sample results','Compare cooling and quality trends. Qualified signoff is required.'],
+ ['Sizing mill','Control tube dimensions','Roll wear and misalignment','Compare dimensions, vibration indication and coupling condition','Review pre/post service dimensional evidence against training limits.'],
+ ['Flying saw','Cut product to specified length','Drive overload and speed deviation','Review drive and blade condition indicators and guarding','Confirm training length tolerance and post-maintenance acceptance.'],
+ ['Hydrotester','Verify pressure integrity','Transducer drift or sealing degradation','Compare reference measurement and leakage reports','Record reference evidence and verification. Use authorized simulated procedure only.'],
+ ['Bundler','Secure output for handling','Seal deterioration and actuator performance','Review hydraulic leakage, sensor and restraint conditions','Verify simulated bundle security and report abnormal readings.'],
+ ['Cooling pump','Maintain cooling circulation','Impeller imbalance or seal leakage','Review vibration, cooling return temperature and leakage evidence','Verify sustained flow condition and compare the maintenance log.']
+]
+export function trainingManual(a){
+ const [name,purpose,mode,checks,verification]=manuals[assetType(a)]
+ return {name,purpose,mode,checks,verification,steps:['Review the current equipment state, service history and intended function.','Select approved simulated inspection evidence and compare with the relevant training limits.','Create a planned work request for unresolved findings, review resources, safety authorization and possible production effects.','Only authorize a qualified simulation crew. Record completion findings and verify readiness before returning to service.'],disclaimer:'Fictional training instructions; never use these values or this simulated workflow as a real maintenance, electrical, lifting or energy-isolation procedure.'}
+}
