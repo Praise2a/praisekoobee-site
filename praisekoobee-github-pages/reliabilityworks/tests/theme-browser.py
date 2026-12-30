@@ -12,7 +12,7 @@ with sync_playwright() as w:
  p.wait_for_timeout(600)
  assert p.evaluate("localStorage.getItem('pk-theme')==='light' && document.documentElement.dataset.rwTheme==='light'")
  assert p.evaluate("document.fonts.check('16px PK Inter')")
- assert p.evaluate("getComputedStyle(document.body).backgroundColor")== 'rgb(245, 248, 250)'
+ assert p.evaluate("getComputedStyle(document.body).backgroundColor")== 'rgb(245, 241, 234)'
  def nav(s):p.locator('nav button[data-v="'+s+'"]').click()
  entries=p.locator('nav button').evaluate_all('(els)=>els.map(e=>e.dataset.v)')
  print('Screens',len(entries),flush=True)
