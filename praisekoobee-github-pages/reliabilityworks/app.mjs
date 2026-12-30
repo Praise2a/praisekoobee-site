@@ -1,3 +1,4 @@
+import {trace,statistics,fft,faults,instrumentsFor} from './diagnostics.mjs'
 import {vendors,warranty,quote,requisition,decide,release,claim} from './purchasing.mjs'
 import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs'
 import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs'
@@ -7,7 +8,7 @@ import {bases,checks,distances,complete,audit,schedule,random,create,step,action
 import {lessons} from './lessons.mjs'
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
-const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
+const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
 const pages=Object.values(groups).flat()
 const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -145,6 +146,7 @@ function render(){
  }
  $('interrupt').checked=s.pause
  $('page').innerHTML=content(a);resources();if(tab==='Purchasing')quotation()
+ if(tab==='Diagnostic lab'){thermal(a);$('signal').hidden=hiddenSignal;capture()}
  save()
 }
 let windowType=1,origin=null,chosen=0
@@ -302,6 +304,54 @@ function quotation(){
  }))
 }
 
+let defect=0,series=[]
+function diagnosticPage(a){
+ const catalog=instrumentsFor(s,a)
+ const rpm=Math.round(catalog[1][2]/60)*60
+ return box('Condition survey · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Readings','go','Condition monitoring')+
+ tip('Simulated estimates based on wear and load. Limits are illustrative. Use multiple readings to confirm the suspected cause. The signal exercise below is a separate experiment.')+
+ table('Instrument|Measurement|Value|Limit|Review',catalog.map(([n,m,v,u,l])=>[n,m,num(v,2)+' '+u,l==null?'Reference':num(l),l!=null&&v>l?'Investigate':'Monitor']))+
+ btn('Record survey','survey')+btn('Request work','request',id)+btn('Export survey','surveyCSV'))+
+ cols(box('Thermal scan · °C','<p>Compare the bearing housing on the left with the drive on the right. Select a location on the map to sample a temperature.</p><div id="therm"></div><b id="temp">Select a location</b>'),
+ box('Previous surveys',table('Hour|Peak °C|Flags|Iron ppm|Water ppm',(a.surveys||[]).slice().reverse().map(v=>[v.h,num(v.peak),v.flags,num(v.iron),num(v.water)]))+
+ chart((a.surveys||[]).slice(-24).map((v,i)=>[i+1,v.iron]),'Wear debris · Fe ppm','Survey')))+
+ box('Vibration analyzer · simulated test bench',select('signal',faults,defect)+select('rpm',Array.from({length:31},(_,i)=>(i+15)*60+' rpm'),Math.max(0,Math.min(30,rpm/60-15)))+select('channel',['Velocity · mm/s','Acceleration · m/s²','Displacement · μm','Envelope · mm/s'])+btn('Capture','capture')+btn('Blind test','blind')+btn('Signal CSV','signalCSV')+
+ '<p>1 second · 4,096 samples · 1 Hz resolution · single-sided peak amplitudes. Displacement uses centered integration. Acceleration uses a central difference. The envelope is an eight-sample moving RMS with its mean removed.</p><div id="signalPlots"></div>')+
+ box('Interpretation','<p>Compare 1× shaft speed with 2× and higher harmonics. A strong 1× response may reflect imbalance or resonance. Sweep speed and watch for a peak near a natural frequency. Misalignment often increases 2×. Looseness can add multiple harmonics. Look for repeating impacts and modulation in the envelope.</p><p>This bench assumes eight rolling elements, a diameter ratio of 0.25 and zero contact angle. Outer race frequency = 4f(1 − 0.25). Inner race frequency = 4f(1 + 0.25). Compare the sidebands separated by shaft frequency. Confirm with other evidence.</p>'+
+ select('guess',faults)+btn('Check diagnosis','diagnose')+'<p id="diagnosis"></p>')
+}
+let hiddenSignal=false,signalData
+const heat=(a,x,y)=>25+(14+Math.max(a.wear[0],a.wear[1])*.64)*Math.exp(-((y-.5)**2)*9)*(.32+.68*Math.max(Math.exp(-((x-.26)**2)*38)*(.42+a.wear[0]*.007),Math.exp(-((x-.74)**2)*38)*(.42+a.wear[1]*.007)))
+function thermal(a){
+ let cells=''
+ for(let j=0;j<18;j++)for(let i=0;i<36;i++){
+ const t=heat(a,i/35,j/17),h=Math.max(0,245-3.7*(t-25))
+ cells+='<rect x="'+i*10+'" y="'+j*10+'" width="10.2" height="10.2" fill="hsl('+h+',85%,48%)" data-t="'+t.toFixed(1)+'"/>'
+ }
+ $('therm').innerHTML='<svg viewBox="0 0 360 180">'+cells+'</svg>'
+ $('therm').onclick=e=>{if(e.target.dataset.t)$('temp').textContent=e.target.dataset.t+' °C'}
+}
+function plotSignal(values,maxX,xLabel,title){
+ const low=Math.min(0,...values),high=Math.max(1e-9,...values),x=i=>63+456*i/(values.length-1),y=v=>180-145*(v-low)/(high-low)
+ return '<svg viewBox="0 0 545 228"><text x="62" y="17">'+title+'</text>'+[0,.25,.5,.75,1].map(q=>'<path d="M63 '+y(low+q*(high-low))+'h456" stroke="#d8e1ea"/><text x="55" text-anchor="end" y="'+(y(low+q*(high-low))+4)+'">'+num(low+q*(high-low),2)+'</text><text x="'+(63+456*q)+'" text-anchor="middle" y="200">'+num(q*maxX)+'</text>').join('')+'<polyline stroke="#116f98" fill="none" stroke-width="1.3" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/><text x="252" y="222">'+xLabel+'</text></svg>'
+}
+function capture(){
+ if(!hiddenSignal)defect=val('signal')
+ const rpm=(val('rpm')+15)*60,t=trace(rpm,defect),channel=val('channel')
+ const y=[t.wave,t.acceleration,t.displacement,t.envelope][channel],spec=fft(y),stats=statistics(y)
+ const units=['mm/s','m/s²','μm','mm/s'][channel]
+ const top=spec.map((v,i)=>[i,v]).slice(1).sort((a,b)=>b[1]-a[1]).slice(0,6)
+ signalData={y,spec,units,rpm}
+ series.push({rpm,spec,channel})
+ if(series.length>8)series.shift()
+ const rows=series.filter(v=>v.channel===channel)
+ const max=Math.max(...rows.map(v=>Math.max(...v.spec)))
+ $('signalPlots').innerHTML=table('Shaft Hz|Outer Hz|Inner Hz|RMS|Peak|Crest factor|Kurtosis',[[t.f,t.bpfo,t.bpfi,...[stats.rms,stats.peak,stats.crest,stats.kurtosis].map(v=>num(v,3))]])+
+ cols(plotSignal(y.slice(0,513),125,'Time (ms)','Waveform · '+units),plotSignal(spec.slice(0,1501),1500,'Frequency (Hz)','FFT · '+units))+
+ table('Peak Hz|Amplitude ('+units+')|Order',top.map(([j,v])=>[j,num(v,4),num(j/t.f,2)]))+
+ '<h3>Speed waterfall · '+units+'</h3><p>Capture multiple speeds. Each trace uses the same scale of 0 to '+num(max,2)+' '+units+'. Most recent capture at bottom.</p><svg viewBox="0 0 570 '+(rows.length*49+40)+'">'+rows.map((r,j)=>'<text x="2" y="'+(j*49+30)+'">'+r.rpm+' rpm</text><polyline fill="none" stroke="#006b64" points="'+r.spec.slice(0,301).map((v,i)=>(80+1.5*i)+','+(j*49+45-42*v/max)).join(' ')+'"/>').join('')+[0,100,200,300].map(f=>'<text x="'+(80+1.5*f)+'" text-anchor="middle" y="'+(rows.length*49+17)+'">'+f+' Hz</text>').join('')+'</svg>'
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -321,6 +371,7 @@ function content(a){
  case 'Workforce':return staffPage()
  case 'Stores':return stockPage()
  case 'Purchasing':return purchasePage()
+ case 'Diagnostic lab':return diagnosticPage(a)
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
  default:return learning(a)
@@ -485,6 +536,17 @@ document.addEventListener('click',e=>{
  case 'reserve':note(reserve(s,s.orders[i-1])||'Reservation updated.');break
  case 'rebuild':note(refurbish(s,sku)||'Rebuild booked.');break
  case 'movesCSV':return download('moves.csv',['Date,Part,Change,Balance,Reason',...(s.moves||[]).map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,r].join(','))].join('\n'),'text/csv')
+ case 'capture':return capture()
+ case 'survey':{
+ const data=instrumentsFor(s,unit)
+ if(unit.surveys?.at(-1)?.h===s.h)return note('A survey is already recorded for this hour.')
+ ;(unit.surveys??=[]).push({h:s.h,peak:Math.max(...[.26,.74].map(x=>heat(unit,x,.5))),flags:data.filter(r=>r[4]!=null&&r[2]>r[4]).length,iron:data[10][2],water:data[9][2]})
+ log(s,tag(id)+' condition survey recorded');break
+ }
+ case 'surveyCSV':return download('survey.csv',['Asset,Hour,Instrument,Reading,Value,Unit,Limit',...instrumentsFor(s,unit).map(r=>[tag(id),s.h,...r].join(','))].join('\n'),'text/csv')
+ case 'signalCSV':return download('signal.csv',['rpm,Time s,Signal '+signalData.units+',Frequency Hz,Peak amplitude',...signalData.y.map((y,j)=>[signalData.rpm,j/4096,y,j<signalData.spec.length?j:'',signalData.spec[j]??''].join(','))].join('\n'),'text/csv')
+ case 'blind':hiddenSignal=true;defect=Math.floor(Math.random()*faults.length);series=[];$('signal').hidden=true;$('diagnosis').textContent='Change speed or channel and capture again before diagnosing.';return capture()
+ case 'diagnose':$('diagnosis').textContent=(val('guess')===defect?'Correct · ':'Recheck the spectrum · ')+faults[defect];hiddenSignal=false;$('signal').hidden=false;$('signal').value=defect;return
  case 'quotes':return quotation()
  case 'requisition':sku=val('part');note(requisition(s,sku,val('Quantity'),i)||'Requisition awaiting approval.');break
  case 'approve':case 'decline':note(decide(s,s.requests[i-1],a==='approve')||'Decision recorded.');break
