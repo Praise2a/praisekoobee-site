@@ -371,3 +371,16 @@ a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pk-metwrap .pk-metrics{margin-top:0}
 @media (min-width:1000px){.pk-herogrid .pk-metwrap{margin-top:0}}
 .pk-metrics span{line-height:1.45;overflow-wrap:anywhere}
+
+/* Light option: near-black hero band (Home, Learning Hub) with cream below. Revert by deleting this block and the pk-dark-hero class. */
+:root[data-theme="light"] .pk-dark-hero{--ink:#161513;--panel:#1F1C19;--panel-2:#26221E;--line:#4D4338;--paper:#EFEBE4;--muted:#D2C7B5;--accent:#D8BE7E;--accent-2:#E8D6A4;--steel:#8A9AA0;--t1:#CFC8BE;--t2:#C9C5BE;--t3:#C5BDB2;--t4:#B5ADA3;--atext:#D8BE7E;color-scheme:dark;--c-c5bdb2:#51483D;--c-c9c5be:#29241F;--c-b5ada3:#51483D;--c-b9b2a8:#51483D;--c-7c766c:#706453;--c-6f695f:#706453;--c-3b352f:#CDBFAB;--c-4a443c:#C9BBA7;--c-1a1715:#1a1715;--c-221f1d:#221f1d;--c-221f1c:#221f1c;--c-171513:#171513;--c-15110e:#15110e;--c-2a1a16:#2a1a16;--c-241f17:#241f17;--c-3a3020:#3a3020;--c-2a2521:#2a2521;--c-9ad6b0:#285943;--c-9fd39f:#285943;--c-f2b8a9:#f2b8a9;--c-f08a7c:#f08a7c;--c-e5c06a:#e5c06a;--c-d9a441:#d9a441;--c-e3b341:#e3b341;--c-e5604d:#e5604d;--c-e0705a:#e0705a;--c-6fb58a:#285943;--c-5fb37c:#285943;--c-6ba7d6:#6ba7d6;--c-6fb36f:#285943;--c-9ccfa8:#285943;--c-e39a84:#e39a84;--c-6a5a33:#6a5a33;--c-2f4a38:#2f4a38;--c-5a2c22:#5a2c22;--c-241f1c:#241f1c;--c-16251c:#16251c;--c-201b13:#201b13;--c-5a4e36:#5a4e36;--c-5a5248:#5a5248;--c-45403a:#45403a;--c-6e7376:#51483D;--c-7e766c:#706453;--c-857c71:#706453;--c-6e5a2e:#6e5a2e;--c-46545a:#46545a;background:#161513;color:#F5F1EA}
+:root[data-theme="light"] .pk-dark-hero{padding-bottom:56px}
+:root[data-theme="light"] .pk-hero.pk-dark-hero{padding-top:76px;margin-bottom:0}
+:root[data-theme="light"] .pk-dark-hero h1,:root[data-theme="light"] .pk-dark-hero h2{color:#EFEBE4}
+:root[data-theme="light"] .pk-dark-hero h1 em,:root[data-theme="light"] .pk-dark-hero h2 em{color:#D8BE7E}
+:root[data-theme="light"] .pk-dark-hero .eyebrow{color:#D8BE7E}
+:root[data-theme="light"] .pk-dark-hero .lede,:root[data-theme="light"] .pk-dark-hero p{color:#CFC8BE}
+:root[data-theme="light"] .pk-dark-hero a:not(.btn){color:#E8D6A4}
+:root[data-theme="light"] .pk-dark-hero .btn-solid,:root[data-theme="light"] .pk-dark-hero a.btn-solid{background:linear-gradient(135deg,#937D59,#EFE3C6 50%,#D6C5A4);color:#161513}
+:root[data-theme="light"] .pk-dark-hero .btn-ghost,:root[data-theme="light"] .pk-dark-hero .btn-line{color:#EFEBE4;border-color:rgba(239,235,228,.45);background:transparent}
+:root[data-theme="light"] .pk-dark-hero .pk-jump a{color:#CFC8BE;border-color:rgba(239,235,228,.3)}
