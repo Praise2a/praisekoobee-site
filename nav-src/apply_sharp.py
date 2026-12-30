@@ -1,6 +1,6 @@
 import sys,glob,os,re
 root=sys.argv[1];undo='--undo' in sys.argv
-LINK='<link rel="stylesheet" href="/sharp.css?v=b1">'
+LINK='<link rel="stylesheet" href="/sharp.css?v=b2">'
 ex=('lean-games/','plant-manager','statistical-engineering-lab','learning-hub/engineering-lab/','nav-src','node_modules','/lab')
 keep=('lean-games/index.html','lean-games/help.html')
 n=0

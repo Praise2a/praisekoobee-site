@@ -20,3 +20,19 @@ small,.fine,.pk-note{font-size:.92rem}
   .pk-hero .cta .btn{padding:15px 24px;font-size:.7rem;letter-spacing:.12em;white-space:nowrap}
 }
 .pk-tile,.pk-card,.cs-card{border-top:2px solid var(--accent,#C9A961)}
+html body .cx-kpi b,html body .jd-dash b,html body td,html body th,html body [class*="kpi"] b,html body [class*="metric"] b,html body [class*="stat"] b{font-variant-numeric:lining-nums tabular-nums}
+/* Advisory top section: headline uses the width, side panel lines up with the text */
+@media(min-width:1081px){
+  .adv-hero .grid{grid-template-columns:minmax(0,1.7fr) minmax(0,.6fr);gap:56px;align-items:start}
+  .adv-hero h1{font-size:clamp(2.7rem,4.2vw,4.1rem)}
+  .adv-hero .cta .btn{padding-inline:22px;font-size:.7rem;letter-spacing:.1em}
+  .adv-for{margin-top:34px}
+}
+/* Lean Sensei: no focus box around the page container (focused by script on load); links and buttons keep theirs */
+#jd-main:focus,#jd-main:focus-visible,[role="main"][tabindex="-1"]:focus,[role="main"][tabindex="-1"]:focus-visible,main[tabindex="-1"]:focus,main[tabindex="-1"]:focus-visible{outline:0!important}
+/* Lean Sensei level path: the line passes behind the circles */
+.jd-path b{position:relative;z-index:1;background:#171412}
+:root[data-theme="light"] .jd-path b{background:#FBF7EF}
+.jd-path li.done b{background:var(--accent)}
+/* Six Sigma contents list: an empty status tag was taking a line of its own */
+#ss-toc small.ssl-st:empty,.ss-toc small.ssl-st:empty{display:none}
