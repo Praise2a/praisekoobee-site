@@ -39,6 +39,9 @@ with sync_playwright() as w:
   if name=='Academy':
    p.fill('#Answer','14');click('answer')
    assert 'Correct' in p.inner_text('#msg')
+  if name=='PM review':
+   click('runPM');assert 'Lowest mean cost' in p.inner_text('#trialResults')
+   click('adopt');assert 'Plan updated' in p.inner_text('#msg')
   if name=='Statistics':click('calc');click('compare')
  p.reload();p.wait_for_selector('#strip button')
  page('Academy');assert '1 / 70' in p.inner_text('#page')

@@ -1,8 +1,9 @@
+import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs'
 import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs'
 import {lessons} from './lessons.mjs'
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
-const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
+const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
 const pages=Object.values(groups).flat()
 const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -26,6 +27,48 @@ const technician=t=>t.name+' · '+trades[t.trade]
 const roles='Trainee|Technician|Senior technician|Planner|Scheduler|Supervisor|PdM specialist|Reliability engineer|Senior engineer|Superintendent|Maintenance manager|Engineering manager|Plant reliability manager|Regional manager|Corporate director'.split('|')
 const score=()=>Math.min(14,Math.floor(s.done.length/5),s.orders.filter(o=>o.state===5).length)
 const summary=()=>table('Time|Activity',s.events.slice(0,60).map(([h,t])=>[date(s,h),esc(t)]))
+function pmReview(a){
+ const r=serviceReview(s,a),[purpose,mode,signal,hours]=handbook[a.i%10]
+ return box('Program review · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Checklist','inspectAsset',id)+btn('Print review','print')+
+ '<p>'+purpose+' · '+(a.critical?'Critical A':'Standard B')+' · '+a.hours+' running hours · '+a.fail+' failures</p>'+
+ '<p>Simulated supplier sheet RW–'+(a.i%10+1)+' recommends reviewing '+mode.toLowerCase()+' every '+hours+' operating hours. Check '+signal.toLowerCase()+'. Compare with your local history before changing intervals. These fictional recommendations apply only to this exercise.</p>')+
+ cols(box('Effectiveness indicators',table('Measure|Result',[
+ ['Completed checks',r.visits.length],['Checks with findings',r.findings.length],['Late inspections',r.late.length],['Inspection expenses',money(r.costs)],['Service labor',money(a.cost)],['PM at ≥80% health',r.early.length],['Repeat repairs within 48 h',r.repeated.length],['Repairs without inspection link',r.missed.length]])),
+ box('Review decisions',[
+ r.early.length?'Review early replacements for unnecessary cost. Compare longer intervals.':'No high-health replacements recorded.',
+ r.repeated.length?'Review maintenance quality and unresolved causes. Timing alone cannot prove a maintenance-induced failure.':'No repeat repairs inside 48 hours.',
+ r.missed.length?'Check whether the plan covers the failure mode and whether inspection frequency allows time to intervene.':'No unlinked closed repairs.',
+ r.late.length?'Review crew capacity and task duration before shortening the interval.':'No late completed rounds.'
+ ].map(v=>'<p>'+v+'</p>').join('')))+
+ box('Replacement interval experiment','<p>Test when extra preventive work costs more than it saves. Compare the current plan and supplier interval with alternatives using paired Weibull lifetimes. Each trial begins with a new component. An early defect after planned work restricts the next life to 12 h. This experiment runs separately from plant wear.</p>'+
+ '<div class="row">'+field('Horizon',8760,24,87600)+field('Trials',30,2,100)+field('Shape',3.2,0.2,10)+field('Scale',2500,100,50000)+field('Loss',1200,0,1000000)+field('Induced',1,0,100)+'</div>'+
+ '<p>Horizon and scale in hours. Loss in dollars per unavailable hour. Induced risk in percent per preventive replacement. Each planned job costs $450 and 2 h. A breakdown costs $2,500 and 10 h.</p>'+
+ '<label>Intervals (operating hours) <input id="intervals" value="'+[...new Set([a.interval,hours,250,500,750,1000,1250,1500,2000,2500])].join(', ')+'"></label>'+btn('Compare intervals','runPM','','primary')+'<div id="trialResults"></div>')+
+ box('Revision history',table('Revision|Created|Trigger|Tasks|Inspector',(a.plans||[]).slice().reverse().map(p=>[p.revision,date(s,p.at),p.interval+' '+bases[p.basis]+(p.basis===3?' / '+p.limit+' operating h':''),p.items.map(j=>checks[j][0]).join(' · '),s.staff[p.owner].name])))+
+ box('Service evidence',table('WO|Component|Initial health|Closed|Labor',r.orders.map(o=>[o.id,parts[o.part],pct(o.initialHealth==null?null:o.initialHealth/100),date(s,o.closed),money(o.cost)])))
+}
+let trials=[]
+function runPM(){
+ const intervals=$('intervals').value.split(',').map(Number)
+ if(intervals.length>20)return note('Compare up to 20 intervals at a time.')
+ try{
+ trials=study({seed:s.initial,horizon:val('Horizon'),trials:val('Trials'),beta:val('Shape'),eta:val('Scale'),loss:val('Loss'),induced:val('Induced'),intervals})
+ }catch(e){return note(e.message)}
+ const best=trials.reduce((a,b)=>a.cost<b.cost?a:b)
+ const title=r=>Number.isFinite(r.interval)?r.interval+' h':'Run to failure'
+ $('trialResults').innerHTML=tip('Lowest mean cost · '+title(best)+' at '+money(best.cost)+'. Estimates vary by seed. Compare uncertainty and risk before choosing a setting.')+
+ table('Interval|Mean PM|Failures|Induced|Lost h|Availability|Cost|SE cost|Action',trials.map(r=>[title(r),num(r.pm),num(r.fail,2),num(r.ind,2),num(r.down),pct(r.availability),money(r.cost),money(r.se),Number.isFinite(r.interval)?btn('Use interval','adopt',r.interval):'Benchmark']))+
+ '<p>Mean values across trials. SE cost is the sample standard deviation divided by √n. Each lost hour is counted only inside the selected horizon. Using an interval affects future PM requests for this asset only.</p>'+
+ btn('Export trial costs','trialCSV')
+}
+function resources(){
+ if(!$('resourcePreview'))return
+ const tasks=checks.map((_,j)=>j).filter(j=>$('task'+j).checked)
+ const cost=taskCost(tasks,hourly(s.staff[val('inspector')]))
+ $('resourcePreview').textContent=taskMinutes(tasks)+' min · $'+cost.toFixed(2)+' per visit · '+tasks.map(j=>instruments[j][0]).join(' / ')
+}
+document.addEventListener('change',e=>{if(e.target.id==='inspector'||e.target.id.startsWith('task'))resources()})
+
 function inspectionPage(a){
  const {records,pending,late,timely,rate}=audit(s),p=a.plan
  const details=records.filter(r=>r.i===id),owner=p?.owner??0
@@ -35,14 +78,14 @@ function inspectionPage(a){
  const jobs=details.filter(r=>r.items.includes(j)),bad=jobs.filter(r=>r.defects.includes(j)),pending=new Set(bad.filter(r=>s.orders[r.wo-1]?.state!==5).map(r=>r.wo))
  return [n,jobs.length,bad.length,pending.size,pending.size?'Review open work':bad.length>1?'Check recurring cause':jobs.length>=5&&!bad.length?'Review sampling cost':'Build history']
  }))+'<p>Repeated passes alone do not justify removing safety checks. Compare the failure mechanism, interval and detection history.</p>')
- const fields=checks.map(([n,u,l,d],j)=>'<label><input type="checkbox" id="task'+j+'" '+(!p||p.items.includes(j)?'checked':'')+'> '+n+' · '+(d==='below'?'≤ ':'≥ ')+l+' '+u+'</label>').join('')
+ const fields=checks.map(([n,u,l,d],j)=>'<label><input type="checkbox" id="task'+j+'" '+((p?p.items.includes(j):j<4)?'checked':'')+'> '+n+' · '+(d==='below'?'≤ ':'≥ ')+l+' '+u+'</label>').join('')
  const readings=inspect(s,a)
  const scope=box('Maintenance basis · '+tag(id),'<p>'+['Deliver coils','Cut strip to width','Flatten strip','Form the tube','Join the seam','Control diameter','Cut to length','Verify pressure integrity','Secure bundles','Maintain cooling flow'][id%10]+' · '+(a.critical?'Critical A':'Standard B')+' · '+a.fail+' recorded failures · '+a.hours+' operating hours.</p><p>Most worn component · '+parts[bad(a)]+'. Review '+['bearing wear and contamination','drive heating','instrument drift','seal loss','coupling misalignment'][bad(a)]+'. Compare previous readings and service history before selecting a frequency. Training limits are simulated.</p>'+btn('Sensor history','go','Condition monitoring')+btn('Failure modes','go','FMEA & RCM'))
  const instructions=dueNow?box('Inspection due · '+date(s,p.trigger),tip('Complete by '+date(s,p.deadline)+' · '+bases[p.meter]+'. Evaluate each reading against the training limits. Equality passes.')+
  choices+btn('Reassign','reassign')+table('Check|Observed|Acceptable|Decision',p.items.map(j=>[checks[j][0],readings[j+1]+' '+checks[j][1],(j===3?'≥ ':'≤ ')+checks[j][2],select('decision'+j,['Choose','Pass','Fail'])]))+
  '<label>Findings and next action <input maxlength="240" id="memo" placeholder="Document defects"></label>'+btn('Submit inspection','submitCheck','','primary')):box(p?'Edit recurring inspection':'Create recurring inspection',
- '<p>Choose one or more checks. The next interval begins when the checklist closes. One overdue checklist stays open until reviewed.</p><div class="row">'+select('basis',bases,p?.basis)+field('Every',p?.interval??24,1,87600)+'<span id="limitBox" '+(p?.basis===3?'':'hidden')+'>'+field('OperatingLimit',p?.limit??16,1,87600)+'</span>'+field('Grace',p?.grace??8,0,168)+' h '+choices+'</div><p id="basisHint">'+hints[p?.basis??0]+'</p>'+fields+'<div>'+btn('Save inspection schedule','schedule','','primary')+(p?btn('Retire schedule','retire'):'')+'</div>')
- return box('Inspection rounds · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Service intervals','go','PM plans')+btn('Export inspection CSV','checksCSV')+
+ '<p>Choose one or more checks. The next interval begins when the checklist closes. One overdue checklist stays open until reviewed.</p><div class="row">'+select('basis',bases,p?.basis)+field('Every',p?.interval??24,1,87600)+'<span id="limitBox" '+(p?.basis===3?'':'hidden')+'>'+field('OperatingLimit',p?.limit??16,1,87600)+'</span>'+field('Grace',p?.grace??8,0,168)+' h '+choices+'</div><p id="basisHint">'+hints[p?.basis??0]+'</p>'+btn('Use supplier checklist','template')+fields+'<p id="resourcePreview"></p><div>'+btn('Save inspection schedule','schedule','','primary')+(p?btn('Retire schedule','retire'):'')+'</div>')
+ return box('Inspection rounds · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Service intervals','go','PM plans')+btn('Review effectiveness','go','PM review')+btn('Export inspection CSV','checksCSV')+
  '<p>'+pending.length+' pending · '+late.length+' overdue · '+timely+' timely · '+pct(rate)+' inspection compliance</p><p>On-time inspections ÷ (completed + currently overdue). Service order compliance is reported separately.</p>')+
  scope+instructions+box('Inspection schedule',table('Asset|Inspector|Trigger|Next review|Status',s.assets.filter(a=>a.plan).sort((a,b)=>(a.plan.deadline??Infinity)-(b.plan.deadline??Infinity)).map(a=>{
  const p=a.plan
@@ -67,7 +110,7 @@ function orders(){
  return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
  jobs().map(o=>{
  const a=s.assets[o.i],n=o.id
- return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>t.trade===o.part%3))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
+ return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>t.trade===o.part%3&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
  ([1,4].includes(o.state)?'<label><input type="checkbox" id="ok'+n+'"> '+(o.state===1?'Simulated permit, isolation and crew qualifications reviewed':'Simulated acceptance test passed and handback approved')+'</label>':'')+
  (o.state===3?'Complete at '+date(s,o.end):btn(['Plan','Authorize','Start','','Verify and close'][o.state],'work',n,'primary')))
  }).join('')+box('Work history',table('WO|Asset|Task|State|Start hour|Finish hour|Labor',s.orders.slice().reverse().map(o=>[o.id,tag(o.i),o.kind,stages[o.state],o.start??'—',o.closed??'—',money(o.cost||0)])))
@@ -82,7 +125,7 @@ function equipment(a){
 function report(){
  const [av,p,q,o,b,r,c]=kpi(s)
  return box('Campaign to date · '+date(s),btn('Print / PDF','print')+btn('Daily CSV','csv')+btn('Work orders CSV','woCSV')+btn('Word-compatible report','word')+
- table('Indicator|Value|Basis',[['Availability',pct(av),'Running line-hours / calendar line-hours'],['Performance',pct(p),'Gross tonnes / running capacity'],['Quality',pct(q),'Good / gross tonnes'],['OEE · OOE · TEEP',pct(o),'Continuous 24/7 plan with no exclusions'],['MTBF',num(b)+' h','Running line-hours per failure'],['MTTR',num(r)+' h','Active repair hours per closed repair'],['Inspection compliance',pct(audit(s).rate),'On time / completed and overdue inspections'],['PM order compliance',pct(c),'On-time PM / closed and overdue PM orders'],['Backlog',sum(jobs().map(o=>o.duration||4))+' h','Unplanned requests estimated at 4 h'],['Maintenance per tonne',s.good?money(sum(s.cost)/s.good):'—','Cash spent / good output']]))+
+ table('Indicator|Value|Basis',[['Availability',pct(av),'Running line-hours / calendar line-hours'],['Performance',pct(p),'Gross tonnes / running capacity'],['Quality',pct(q),'Good / gross tonnes'],['OEE · OOE · TEEP',pct(o),'Continuous 24/7 plan with no exclusions'],['MTBF',num(b)+' h','Running line-hours per failure'],['MTTR',num(r)+' h','Active repair hours per closed repair'],['Inspection compliance',pct(audit(s).rate),'On time / completed and overdue inspections'],['PM order compliance',pct(c),'On-time PM / closed, overdue and missed obligations'],['Backlog',sum(jobs().map(o=>o.duration||4))+' h','Unplanned requests estimated at 4 h'],['Maintenance per tonne',s.good?money(sum(s.cost)/s.good):'—','Cash spent / good output']]))+
  cols(...['good','down','cost'].map((k,j)=>box(['Production','Lost time','Cash spent'][j],chart(s.history.slice(-30).map(r=>[r.day/24+1,r[k]]),['Good tonnes','Line-hours','Cumulative $'][j]))))+box('Daily ledger',table('Day beginning|Good t|Lost line-hours|Spend to date',s.history.slice().reverse().map(r=>[date(s,r.day),num(r.good),r.down,money(r.cost)])))
 }
 function render(){
@@ -97,7 +140,7 @@ function render(){
  draw?.(s,id,view)
  }
  $('interrupt').checked=s.pause
- $('page').innerHTML=content(a)
+ $('page').innerHTML=content(a);resources()
  save()
 }
 function content(a){
@@ -111,13 +154,14 @@ function content(a){
  const g=s.assets.slice(l*10,l*10+10),b=g.find(a=>a.stop||[3,4].includes(open(s,a.i)?.state));return [l+1,b?pick(b.i):'Clear',g[0].hours,num((s.h-g[0].hours)*1.8)]
  })))
  case 'Safety':return box('Safety desk',tip('Training decisions only. Real work requires site procedures and qualified authorization. A failed unit stays locked until verified. Critical PM and repairs require manual clearance.')+table('WO|Equipment|Clearance hour|Status',jobs().map(o=>[o.id,tag(o.i),o.clearance??'Pending',stages[o.state]]))+btn('Review permits','go','Work orders'))
+ case 'PM review':return pmReview(a)
  case 'Inspections':return inspectionPage(a)
- case 'PM plans':return box(asset(id),btn('Inspection schedule','inspectAsset',id)+select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Full service renews the most worn component and removes 24% of remaining wear elsewhere.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Policy|Action',s.assets.filter(due).map(a=>[pick(a.i),a.age+' h',strategies[a.policy],btn('Request','request',a.i)])))
+ case 'PM plans':return box(asset(id),btn('Inspection schedule','inspectAsset',id)+btn('Program review','go','PM review')+select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Once due, the service has a 24-hour completion window. Changing policy does not erase an existing obligation. Full service renews the most worn component and removes 24% of remaining wear elsewhere.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Deadline|Policy|Action',s.assets.filter(a=>!a.stop&&due(a)).map(a=>[pick(a.i),a.age+' h',date(s,(a.dueAt??s.h)+24),strategies[a.policy],btn('Request','request',a.i)])))
  case 'Planner':case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
  case 'Workforce':return box('Crew board · skill levels 1–3',table('Staff|Trade|Level|Assignment|Training',s.staff.map((t,i)=>[t.name,trades[t.trade],t.skill,t.away>s.h?'Away':jobs().filter(o=>o.tech===i).map(o=>'WO '+o.id).join(' ')||'Free',t.skill<3?btn('Train $600','train',i):'Senior'])))
  case 'Stores':case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts)+field('Quantity',5,1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
- case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %',a.readings.slice().reverse()))
- case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Service labor','Purchasing','Training','Upgrades'].map((n,i)=>[n,money(s.cost[i])]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
+ case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
+ case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades'].map((n,i)=>[n,money(s.cost[i])]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
  default:return learning(a)
  }
 }
@@ -195,6 +239,14 @@ document.addEventListener('click',e=>{
  case 'pick':id=val('equipment');break
  case 'request':request(s,i);tab='Work orders';break
  case 'inspectAsset':id=i;tab='Inspections';break
+ case 'template':
+ checks.forEach((_,j)=>$('task'+j).checked=templates[id%10].includes(j))
+ $('basis').value=1;$('basis').dispatchEvent(new Event('change',{bubbles:true}));$('Every').value=handbook[id%10][3];resources();return
+ case 'runPM':return runPM()
+ case 'trialCSV':return download('trials.csv',['Interval (h),Trial,Total cost ($)',...trials.flatMap(r=>r.samples.map((x,j)=>[Number.isFinite(r.interval)?r.interval:'Run to failure',j+1,x].join(',')))].join('\n'),'text/csv')
+ case 'adopt':
+ if(!trials.some(r=>r.interval===i))return
+ unit.policy=0;unit.interval=i;log(s,tag(id)+' adopted interval '+i+' h');tab='PM plans';note('Plan updated. Review existing work orders separately.');break
  case 'schedule':{
   const message=schedule(s,id,val('basis'),val('Every'),val('OperatingLimit'),val('Grace'),checks.map((_,j)=>j).filter(j=>$('task'+j).checked),val('inspector'))
   if(message)return note(message)
@@ -203,6 +255,7 @@ document.addEventListener('click',e=>{
  case 'retire':if(unit.plan?.trigger==null&&confirm('Retire this schedule and keep its inspection history?'))delete unit.plan;break
  case 'reassign':unit.plan.owner=val('inspector');log(s,tag(id)+' inspector reassigned');break
  case 'submitCheck':{
+  if(unit.plan.owner!==val('inspector'))return note('Confirm the new inspector with Reassign before submitting.')
   const message=complete(s,id,unit.plan.items.map(j=>val('decision'+j)),$('memo').value)
   if(message)return note(message)
   const o=s.inspections.at(-1).wo
@@ -214,7 +267,7 @@ document.addEventListener('click',e=>{
  case 'work':note(action(s,s.orders[i-1],+$('tech'+i)?.value,+$('Hour'+i)?.value,$('ok'+i)?.checked));break
  case 'load':if(val('Load')>=60&&val('Load')<=100)s.load=val('Load');else note('Choose 60 to 100%.');break
  case 'auto':s.auto=!s.auto;break
- case 'allPM':s.assets.filter(due).forEach(a=>request(s,a.i));tab='Work orders';break
+ case 'allPM':s.assets.filter(a=>!a.stop&&due(a)).forEach(a=>request(s,a.i));tab='Work orders';break
  case 'shutdown':if(!Number.isInteger(val('Line'))||val('Line')<1||val('Line')>10)return note('Choose line 1–10.')
  s.assets.filter(a=>line(a.i)===val('Line')).forEach(a=>request(s,a.i));tab='Work orders';break
  case 'pm':case 'fleet':{
@@ -255,7 +308,7 @@ document.addEventListener('click',e=>{
  case 'compare':{
  const h=val('Hours');if(!Number.isInteger(h)||h<1||h>8760)return note('Choose 1–8760 hours.')
  $('comp').innerHTML=table('Policy|PM|Failures|Cost',strategies.map((name,policy)=>{
- const copy=structuredClone(unit),stream={seed:s.initial}
+ const copy=structuredClone(unit),stream={seed:s.initial};delete copy.dueAt
  let pm=0,f=0
  for(let j=0;j<h;j++){
  copy.age++;copy.policy=policy
