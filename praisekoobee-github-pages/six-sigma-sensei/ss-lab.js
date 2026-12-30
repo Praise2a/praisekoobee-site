@@ -255,6 +255,8 @@
     var ex = $('#lab-export'); if (ex) ex.addEventListener('click', function () {
       var out = '# Project evidence: ' + (document.querySelector('h1') || {}).textContent + '\n\nSimulated data, fictional manufacturer Prairie Works. Exported ' + C.fmt(new Date().toISOString()) + '. Content version ' + D.version + '.\n\n';
       $$('[data-export]').forEach(function (f) { out += '## ' + f.getAttribute('data-export') + '\n' + (st.f[f.getAttribute('data-field')] || '(empty)') + '\n\n'; }); C.getOut('lesson-evidence.md', out, 'text/markdown'); });
+    var rst = $('#lab-restart');
+    if (rst) rst.addEventListener('click', function () { Object.keys(st.f).forEach(function (k) { if (/^(mc_|d_)/.test(k)) delete st.f[k]; }); save(); location.reload(); });
     var rs = $('#lab-reset'), rc = $('#lab-reset-confirm');
     if (rs) { rs.addEventListener('click', function () { rc.hidden = false; $('#lab-reset-yes').focus(); }); $('#lab-reset-no').addEventListener('click', function () { rc.hidden = true; rs.focus(); });
       $('#lab-reset-yes').addEventListener('click', function () { st.f = {}; st.checks = {}; save(); location.reload(); }); }
