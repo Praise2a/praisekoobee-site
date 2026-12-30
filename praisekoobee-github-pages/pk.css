@@ -408,3 +408,12 @@ a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .pk-hero-b .pk-metrics li:nth-child(n+3){border-top:1px solid var(--line)!important}
  .pk-hero-b .pk-metrics li:nth-child(even){padding-left:16px!important}
 }
+
+/* Phone spacing on Home (2026-12-30): roomier framework cards and spacing between blocks. Undo: delete this block. */
+@media (max-width:560px){
+ .pk-core,.pk-support{gap:16px}
+ .pk-core>*,.pk-support>*{margin-bottom:0}
+ .pk-sec .pk-more{margin-top:26px}
+ .pk-sec h2+p{margin-top:16px}
+ .pk-sec{padding:56px 0}
+}

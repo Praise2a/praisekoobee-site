@@ -129,3 +129,8 @@ html ol.jd-steps{padding:.7rem .9rem .7rem 2.4rem}
   table[data-stack] td{border:0!important;padding:4px 0!important;text-align:left!important}
   table[data-stack] td[data-label]::before{content:attr(data-label);display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
 }
+
+/* Closing band button matches the pill buttons used in the page (Praise, 2026-12-30). Undo: delete this block. */
+footer .ft-band a.ft-btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:15px 26px;font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(135deg,#937D59,#EFE3C6 55%,#D6C5A4);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:currentColor;opacity:.8}
+@media(max-width:700px){footer .ft-band a.ft-btn{display:flex;justify-content:center}}
