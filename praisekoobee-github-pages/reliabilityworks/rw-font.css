@@ -1,0 +1,4 @@
+/* Fonts only: the ReliabilityWorks theme (rw-theme.css) supplies every colour. Replaces the full /site-design.css, whose navy and teal rules leaked into the game. */
+@font-face{font-family:"PK Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-variable.woff2") format("woff2")}
+@font-face{font-family:"PK Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-italic-variable.woff2") format("woff2")}
+html:root{--pk-font:"PK Inter",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
