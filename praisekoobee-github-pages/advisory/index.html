@@ -179,6 +179,53 @@ img{max-width:100%}
 @media (max-width:900px){.adv .as{padding:60px 0}.adv-cols{grid-template-columns:1fr}.adv-col,.adv-col+.adv-col{padding:30px 0 6px;border-left:0}.adv-col+.adv-col{border-top:1px solid var(--line)}.adv-cols{border-top:0}.adv-work{grid-template-columns:1fr}}
 @media (max-width:700px){.adv-metrics{grid-template-columns:1fr 1fr;margin-top:44px}.adv-metrics li:nth-child(odd){padding-left:0;border-left:0}.adv-metrics li:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}.adv-metrics li:nth-child(n+3){border-top:1px solid var(--line);margin-top:18px;padding-top:22px}.adv-hero{padding-top:44px}.adv-for,.adv-facts{grid-template-columns:1fr}.adv-hero .cta .btn{width:100%;justify-content:center;padding-left:18px;padding-right:18px}}
 @media (max-width:420px){.adv-hero .cta .btn{font-size:.66rem;letter-spacing:.12em;gap:10px}.adv-hero .cta .btn::after{display:none}}
+
+/* Light option: near-black hero band (Home, Learning Hub) with cream below. Revert by deleting this block and the pk-dark-hero class. */
+:root[data-theme="light"] .pk-dark-hero{--ink:#161513;--panel:#1F1C19;--panel-2:#26221E;--line:#4D4338;--paper:#EFEBE4;--muted:#D2C7B5;--accent:#D8BE7E;--accent-2:#E8D6A4;--steel:#8A9AA0;--t1:#CFC8BE;--t2:#C9C5BE;--t3:#C5BDB2;--t4:#B5ADA3;--atext:#D8BE7E;color-scheme:dark;--c-c5bdb2:#51483D;--c-c9c5be:#29241F;--c-b5ada3:#51483D;--c-b9b2a8:#51483D;--c-7c766c:#706453;--c-6f695f:#706453;--c-3b352f:#CDBFAB;--c-4a443c:#C9BBA7;--c-1a1715:#1a1715;--c-221f1d:#221f1d;--c-221f1c:#221f1c;--c-171513:#171513;--c-15110e:#15110e;--c-2a1a16:#2a1a16;--c-241f17:#241f17;--c-3a3020:#3a3020;--c-2a2521:#2a2521;--c-9ad6b0:#285943;--c-9fd39f:#285943;--c-f2b8a9:#f2b8a9;--c-f08a7c:#f08a7c;--c-e5c06a:#e5c06a;--c-d9a441:#d9a441;--c-e3b341:#e3b341;--c-e5604d:#e5604d;--c-e0705a:#e0705a;--c-6fb58a:#285943;--c-5fb37c:#285943;--c-6ba7d6:#6ba7d6;--c-6fb36f:#285943;--c-9ccfa8:#285943;--c-e39a84:#e39a84;--c-6a5a33:#6a5a33;--c-2f4a38:#2f4a38;--c-5a2c22:#5a2c22;--c-241f1c:#241f1c;--c-16251c:#16251c;--c-201b13:#201b13;--c-5a4e36:#5a4e36;--c-5a5248:#5a5248;--c-45403a:#45403a;--c-6e7376:#51483D;--c-7e766c:#706453;--c-857c71:#706453;--c-6e5a2e:#6e5a2e;--c-46545a:#46545a;background:#161513;color:#F5F1EA}
+:root[data-theme="light"] .pk-dark-hero{padding-bottom:56px}
+:root[data-theme="light"] .pk-hero.pk-dark-hero{padding-top:76px;margin-bottom:0}
+:root[data-theme="light"] .pk-dark-hero h1,:root[data-theme="light"] .pk-dark-hero h2{color:#EFEBE4}
+:root[data-theme="light"] .pk-dark-hero h1 em,:root[data-theme="light"] .pk-dark-hero h2 em{color:#D8BE7E}
+:root[data-theme="light"] .pk-dark-hero .eyebrow{color:#D8BE7E}
+:root[data-theme="light"] .pk-dark-hero .lede,:root[data-theme="light"] .pk-dark-hero p{color:#CFC8BE}
+:root[data-theme="light"] .pk-dark-hero a:not(.btn){color:#E8D6A4}
+:root[data-theme="light"] .pk-dark-hero .btn-solid,:root[data-theme="light"] .pk-dark-hero a.btn-solid{background:linear-gradient(135deg,#937D59,#EFE3C6 50%,#D6C5A4);color:#161513}
+:root[data-theme="light"] .pk-dark-hero .btn-ghost,:root[data-theme="light"] .pk-dark-hero .btn-line{color:#EFEBE4;border-color:rgba(239,235,228,.45);background:transparent}
+:root[data-theme="light"] .pk-dark-hero .pk-jump a{color:#CFC8BE;border-color:rgba(239,235,228,.3)}
+
+/* Home hero option B (Praise, 2026-12-30): portrait right, four numbers in one row. Undo: delete this block and the pk-hero-b / pk-heroph markup. */
+.pk-hero-b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px 56px;align-items:center}
+.pk-hero-b .pk-heroph{margin:0;justify-self:end;width:100%;max-width:430px}
+.pk-hero-b .pk-heroph img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pk-hero-b .pk-metwrap{grid-column:1/-1;margin-top:16px}
+.pk-hero-b .pk-metlabel{display:none}
+.pk-hero-b .pk-metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin:0}
+.pk-hero-b .pk-metrics li{padding:22px 20px 24px 0!important;border:0!important;min-width:0;text-align:left}
+.pk-hero-b .pk-metrics li+li{padding-left:22px!important;border-left:1px solid var(--line)!important}
+.pk-hero-b .pk-metrics b{white-space:nowrap}
+.pk-hero-b .pk-metnote{grid-column:1/-1;margin:0;max-width:70ch}
+@media (min-width:821px){.pk-hero-b.pk-herogrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}.pk-hero-b .pk-hero .cta,.pk-hero.pk-dark-hero .pk-hero-b .cta{flex-wrap:wrap}}
+@media (max-width:820px){
+ .pk-hero-b{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:28px}
+ .pk-hero-b .eyebrow,.pk-hero-b h1,.pk-hero-b .lede,.pk-hero-b .pk-metnote{margin-left:0;margin-right:0;text-align:left;align-self:flex-start}
+ .pk-hero-b .cta{align-self:flex-start}
+ .pk-hero-b .pk-heroph{order:-1;max-width:200px!important;align-self:flex-start}
+ .pk-hero-b .pk-metwrap{margin-top:4px;width:100%}
+ .pk-hero-b .pk-metrics{grid-template-columns:1fr 1fr}
+ .pk-hero-b .pk-metrics li:nth-child(odd){padding-left:0!important;border-left:0!important}
+ .pk-hero-b .pk-metrics li:nth-child(n+3){border-top:1px solid var(--line)!important}
+ .pk-hero-b .pk-metrics li:nth-child(even){padding-left:16px!important}
+}
+
+/* Phone spacing on Home (2026-12-30): roomier framework cards and spacing between blocks. Undo: delete this block. */
+@media (max-width:560px){
+ .pk-core,.pk-support{gap:16px}
+ .pk-core>*,.pk-support>*{margin-bottom:0}
+ .pk-sec .pk-more{margin-top:26px}
+ .pk-sec h2+p{margin-top:16px}
+ .pk-sec{padding:56px 0}
+}
+
 </style>
 </head>
 <body data-route="advisory">
@@ -768,7 +815,7 @@ footer{padding:72px 0 40px}
 <!-- pk-nav:end -->
 
 <main class="adv" id="view-advisory">
-<section class="as adv-hero" id="intro" aria-labelledby="h-intro">
+<section class="as adv-hero pk-dark-hero" id="intro" aria-labelledby="h-intro">
   <div class="wrap">
     <div class="grid">
       <div>
