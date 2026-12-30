@@ -1,5 +1,5 @@
 // Campaign evidence links and auditable experiments; no changes to live state until approval.
-import {protocols,runProtocol} from './protocols.mjs?v=rw3'
+import {protocols,runProtocol} from './protocols.mjs?v=rw5'
 const sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>x.length?sum(x)/x.length:null,finite=v=>Number.isFinite(v)?v:null,div=(n,d)=>d>0?n/d:null
 const identity=s=>[s.start,s.initial].join('|')
 const policyValue={0:1,1:2,2:0}
@@ -34,9 +34,10 @@ export function experimentEvidence(s,a,p){
  if(factor!=null&&(!Number.isFinite(factor)||factor<protocols[p].min||factor>protocols[p].max)){note+=' Observed factor is outside experiment bounds; retain default reference.';factor=null}
  return {campaign:identity(s),hour:s.h,asset:a.i,modelFactor:factor,note,rows:[...rows,...extra].map(([k,v])=>[k,typeof v==='number'?finite(v):v])}
 }
-const designKey=input=>JSON.stringify([input.protocol,input.values,input.horizon,input.replications])
+const designKey=input=>JSON.stringify([input.protocol,input.values,input.horizon,input.replications,input.calibration?.id??null,input.calibration?.shape??null,input.calibration?.scale??null])
 const brief=r=>({protocol:r.protocol.id,seed:r.seed,horizon:r.horizon,replications:r.replications,recommendation:r.recommendation.index,rows:r.rows.map(x=>({index:x.index,value:x.value,metrics:x.metrics,delta:x.delta,se:x.se,low:x.low,high:x.high}))})
 export function runCampaignExperiment(s,a,input,confirmation=false,recordId=null){
+ if(input.calibration){const c=(s.calibrationRecords||[]).find(x=>x.id===input.calibration.id&&x.asset===a.i&&x.kind==='lifetime');if(!c||c.result.shape!==input.calibration.shape||c.result.scale!==input.calibration.scale)throw Error('Choose a valid saved lifetime calibration for this exact asset.')}
  const evidence=experimentEvidence(s,a,input.protocol)
  const records=s.experimentRecords??=[]
  const previous=records.find(r=>r.id===recordId)

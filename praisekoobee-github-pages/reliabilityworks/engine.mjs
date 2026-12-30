@@ -1,13 +1,14 @@
-import {archiveReading,archiveEvents} from './history.mjs?v=rw3'
-import {initializeEnterprise,enterpriseSnapshot,productionOpen,enterpriseHour,utilityLineOpen} from './enterprise.mjs?v=rw3'
-import {permitGate} from './risk-system.mjs?v=rw3'
-import {receive,assignLot,failureNotice} from './purchasing.mjs?v=rw3'
-import {issue,carry,movement,settings,traceIssue} from './inventory.mjs?v=rw3'
-import {labor,eligible,skilled,active} from './crew.mjs?v=rw3'
-import {conflicts,book,week} from "./planning.mjs?v=rw3"
-import {taskCost,taskMinutes} from './pm.mjs?v=rw3'
-import {assetType,assetLine,assetTag,assetMaster,operational,strategies as strategySpecs,strategyDue,plannedTask,resetService,deterioration,failureHazard,workCrew,requiredMaterials,serviceCatalog} from './asset-core.mjs?v=rw3'
-export {assetType,assetLine,assetMaster,operational,healthBand} from './asset-core.mjs?v=rw3'
+import {lineDecision,recordLineResult} from './production-plan.mjs?v=rw5'
+import {archiveReading,archiveEvents} from './history.mjs?v=rw5'
+import {initializeEnterprise,enterpriseSnapshot,productionOpen,enterpriseHour,utilityLineOpen} from './enterprise.mjs?v=rw5'
+import {permitGate,shutdownLineHeld,liveTick} from './risk-system.mjs?v=rw5'
+import {receive,assignLot,failureNotice} from './purchasing.mjs?v=rw5'
+import {issue,carry,movement,settings,traceIssue,availableForJob,verifyIssuedSerials,receiveRepairable,arriveCatalogDelivery} from './inventory.mjs?v=rw5'
+import {labor,eligible,skilled,active} from './crew.mjs?v=rw5'
+import {conflicts,book,week} from "./planning.mjs?v=rw5"
+import {taskCost,taskMinutes} from './pm.mjs?v=rw5'
+import {assetType,assetLine,assetTag,assetMaster,operational,strategies as strategySpecs,strategyDue,plannedTask,resetService,deterioration,failureHazard,workCrew,requiredMaterials,serviceCatalog,inspectionMeasure} from './asset-core.mjs?v=rw5'
+export {assetType,assetLine,assetMaster,operational,healthBand} from './asset-core.mjs?v=rw5'
 export const names=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 export const trades=['Mechanical','Electrical','Instrumentation']
 export const parts=['Bearing','Drive','Sensor','Seal','Coupling']
@@ -22,7 +23,7 @@ export const bad=a=>a.wear.indexOf(Math.max(...a.wear))
 export const tag=i=>assetTag({i})
 export const log=(s,msg)=>{s.events.unshift([s.h,msg]);archiveEvents(s)}
 export function create(start='2026-01-05',seed=247){
- const s={v:1,start,seed,initial:seed,h:0,budget:1500000,load:100,auto:false,pause:true,orders:[],tasks:[],events:[],deliveries:[],cost:[0,0,0,0],done:[],risks:[],history:[],notes:[],stock:[24,15,18,15,20],staff:Array.from({length:14},(_,i)=>({name:'Technician '+(i+1),trade:i<8?0:i<12?1:2,skill:i%3+1,away:0})),run:0,good:0,total:0,down:0,fail:0,repair:0,fixed:0,pm:0,ontime:0}
+ const s={v:1,start,seed,initial:seed,h:0,budget:1500000,load:100,auto:false,pause:true,orders:[],tasks:[],events:[],deliveries:[],cost:[0,0,0,0,0,0,0,0],done:[],risks:[],history:[],notes:[],stock:[24,15,18,15,20],staff:Array.from({length:14},(_,i)=>({name:'Technician '+(i+1),trade:i<8?0:i<12?1:2,skill:i%3+1,away:0})),run:0,good:0,total:0,down:0,fail:0,repair:0,fixed:0,pm:0,ontime:0}
  s.assets=Array.from({length:100},(_,i)=>({i,wear:parts.map(()=>random(s)*49),hours:0,age:Math.floor(random(s)*330),interval:500,policy:0,critical:[0,4,7,9].includes(i%10),fail:0,stop:false,readings:[],life:0,lives:[],cost:0,down:0}))
  s.assets[3].dueAt=0;s.assets[3].wear[0]=83;s.assets[3].age=502
  log(s,'Morning handover · High vibration on L01-04. Review the inspection and plan service.')
@@ -76,13 +77,13 @@ export function action(s,o,tech,when,permit=false){
   // allocate their complete BOM atomically; no materials are consumed on a shortage.
   if(!scope&&!o.materials){const error=issue(s,o);if(error)return error;assignLot(s,o)}
   else{
-   const short=materials.find(m=>s.stock[m.part]-s.orders.filter(p=>p.id!==o.id&&p.state<3&&p.reserved).reduce((n,p)=>n+requiredMaterials(p).filter(x=>x.part===m.part).reduce((t,x)=>t+x.qty,0),0)<m.qty)
-   if(short){if(o.blockedAt==null){o.blockedAt=s.h;s.stockouts=(s.stockouts||0)+1}return parts[short.part]+' unavailable for the complete planned material requirement.'}
+   const short=materials.find(m=>availableForJob(s,o,m.part)<m.qty||s.stock[m.part]-s.orders.filter(p=>p.id!==o.id&&p.state<3&&p.reserved).reduce((n,p)=>n+requiredMaterials(p).filter(x=>x.part===m.part).reduce((t,x)=>t+x.qty,0),0)<m.qty)
+   if(short){if(o.blockedAt==null){o.blockedAt=s.h;s.stockouts=(s.stockouts||0)+1};(o.blockedParts??=[]);if(!o.blockedParts.includes(short.part))o.blockedParts.push(short.part);return parts[short.part]+' unavailable for the complete planned material requirement.'}
    o.installLots={}
    for(const m of materials){
     for(let j=0;j<m.qty;j++){const item={part:m.part};assignLot(s,item);if(j===0)o.installLots[m.part]=item}
-    movement(s,m.part,-m.qty,'Issue WO '+o.id);traceIssue(s,o,m.part,m.qty)
-    if(settings(s,m.part).type===3)s.cores={...s.cores,[m.part]:(s.cores?.[m.part]||0)+m.qty}
+    movement(s,m.part,-m.qty,'Issue WO '+o.id);const returned=traceIssue(s,o,m.part,m.qty)
+    if(returned)s.cores={...s.cores,[m.part]:(s.cores?.[m.part]||0)+returned}
    }
    if(o.installLots[o.part])Object.assign(o,o.installLots[o.part])
    o.reserved=false;if(o.blockedAt!=null)o.waited=s.h-o.blockedAt
@@ -141,7 +142,7 @@ export function action(s,o,tech,when,permit=false){
     }
    }
   }
-  resetService(a,s);if(!a.stop)delete a.standbyUntil;if(o.induced)a.conditionAlert=true;o.actualLabor=workCrew(o).length*o.duration;o.actualCost=o.cost+(o.materialCost||0)+(o.scopeCost||0);o.costVariance=o.actualCost-(o.estimatedCost??o.actualCost)
+  verifyIssuedSerials(s,o);resetService(a,s);if(!a.stop)delete a.standbyUntil;if(o.induced)a.conditionAlert=true;o.actualLabor=workCrew(o).length*o.duration;o.actualCost=o.cost+(o.materialCost||0)+(o.scopeCost||0);o.costVariance=o.actualCost-(o.estimatedCost??o.actualCost)
   o.verifiedHealth=health(a)
   if(o.kind==='Corrective'&&a.dueAt!=null){s.pm++;if(s.h<=a.dueAt+24)s.ontime++}
   if(o.kind==='Repair'){s.fixed++;s.repair+=o.duration}else if(o.kind==='PM'){s.pm++;if(s.h<=o.due)s.ontime++}
@@ -196,11 +197,12 @@ export function step(s){
  const groups=Array.from({length:10},()=>[])
  for(const a of s.assets)if(operational(a))groups[assetLine(a)-1]?.push(a)
  if(productionOpen(s))for(let l=0;l<10;l++){
-  const group=groups[l]
-  if(!utilityLineOpen(s,l+1)){s.down++;for(const a of group){a.runningLastHour=false;a.opportunity=true}continue}
+  const group=groups[l],decision=lineDecision(s,l+1)
+  if(!utilityLineOpen(s,l+1)||shutdownLineHeld(s)){s.down++;recordLineResult(enterpriseBefore,l+1,decision,0,0,true);for(const a of group){a.runningLastHour=false;a.opportunity=true}continue}
+  if(!decision.allow&&!decision.setup){s.down++;recordLineResult(enterpriseBefore,l+1,decision);for(const a of group){a.runningLastHour=false;a.opportunity=true}continue}
   const covered=a=>a.stop&&a.standbyInstalled&&a.standbyUntil>s.h
   if(group.some(a=>!covered(a)&&(a.stop||jobs.get(a.i)?.state>=3&&jobs.get(a.i)?.state<5))){
-   s.down++;for(const a of group){
+   s.down++;recordLineResult(enterpriseBefore,l+1,decision,0,0,true);for(const a of group){
     a.opportunity=true;a.runningLastHour=false
     if(a.stop||[3,4].includes(jobs.get(a.i)?.state))a.down++
     else if(due(a))a.dueAt??=s.h
@@ -209,6 +211,7 @@ export function step(s){
    }
    continue
   }
+  if(!decision.allow){s.down++;recordLineResult(enterpriseBefore,l+1,decision);for(const a of group){a.runningLastHour=false;a.opportunity=true}continue}
   s.run++
   let worst=0
   for(const a of group){
@@ -222,12 +225,12 @@ export function step(s){
     fault(s,a);alert=true
    }
   }
-  const gross=(s.nominalRate??1.8)*s.load/100*(1-Math.max(0,worst-65)*.003)
-  for(const a of group)if(!covered(a))a.tonnes=(a.tonnes??0)+gross; s.total+=gross;s.good+=gross*(.992-Math.max(0,worst-65)*.001)
+  const gross=(s.nominalRate??1.8)*s.load/100*(1-Math.max(0,worst-65)*.003)*decision.factor
+  for(const a of group)if(!covered(a))a.tonnes=(a.tonnes??0)+gross; s.total+=gross;const prime=gross*(.992-Math.max(0,worst-65)*.001);s.good+=prime;recordLineResult(enterpriseBefore,l+1,decision,gross,prime)
  }else for(const a of s.assets)if(operational(a)){a.opportunity=true;a.runningLastHour=false}
  carry(s)
  s.h++
- for(const d of s.deliveries)if(!d.received&&!d.cancelled&&d.arrived==null&&d.eta<=s.h){receive(s,d);log(s,parts[d.part]+(d.received?' received':' awaiting inspection'))}
+ for(const d of s.deliveries)if(!d.received&&!d.cancelled&&d.arrived==null&&d.eta<=s.h){if(!d.catalogSku){receive(s,d);receiveRepairable(s,d)}else arriveCatalogDelivery(s,d);log(s,parts[d.part]+(d.received?' received':' awaiting inspection'))}
  for(const a of s.assets){
   if(!operational(a))continue
   a.calendarHours=(a.calendarHours??s.h-1)+1
@@ -248,7 +251,7 @@ export function step(s){
  }
  if((s.h-1)%24===0)s.history.push({day:s.h-1,good:0,down:0})
  const day=s.history.at(-1);day.good+=s.good-before;day.down+=s.down-oldDown;day.cost=sum(s.cost)
- alert=enterpriseHour(s,enterpriseBefore)||alert;archiveEvents(s)
+ const turnaroundAlert=liveTick(s);alert=enterpriseHour(s,enterpriseBefore)||turnaroundAlert||alert;archiveEvents(s)
  return alert&&s.pause
 }
 export function kpi(s){
@@ -274,7 +277,7 @@ export const checks=[
  ['Noise','dBA',75,'below'],['Reference error','%',2,'below'],
  ['Leakage','mL/min',3,'below'],['Speed deviation','%',5,'below'],['Lubricant level / condition','%',65,'above'],['Mounting / alignment deviation','mm',3.5,'below'],['Electrical imbalance','%',4,'below'],['Cooling return temperature','°C',78,'below']
 ]
-export const fails=(r,j)=>checks[j][3]==='above'?r[j+1]<checks[j][2]:r[j+1]>checks[j][2]
+export const fails=(r,j,a=null,s=null)=>{if(a&&s){const m=inspectionMeasure(s,a,j,r[j+1]);return m.direction==='min'?m.value<m.limit-1e-9:m.value>m.limit+1e-9}return checks[j][3]==='above'?r[j+1]<checks[j][2]:r[j+1]>checks[j][2]}
 function meters(s,a){return [s.h,a.hours,a.tonnes??0,0,s.h,a.cycles??0,health(a)]}
 export function schedule(s,i,basis,interval,limit,grace,items,owner){
  if(!s.assets[i]||!operational(s.assets[i])||!bases[basis]||![interval,grace,limit].every(Number.isInteger)||interval<1||interval>87600||limit<1||limit>87600||grace<0||grace>168||!items.length||new Set(items).size!==items.length||items.some(j=>!checks[j])||!s.staff[owner])return 'Choose tasks, an interval of 1–87,600 and a grace period of 0–168 hours.'
@@ -325,10 +328,11 @@ export function complete(s,i,answers,memo){
  if(unavailable)return unavailable
  if((s.staff[p.owner].inspectionUntil??0)>s.h)return 'Inspector booked this hour. Reassign or advance the clock.'
  if(s.staff[p.owner].away>s.h||s.orders.some(o=>workCrew(o).includes(p.owner)&&o.state===3))return 'Inspector unavailable. Reassign the inspection.'
- const r=inspect(s,a)
+ const r=inspect(s,a),measurements=p.items.map(j=>inspectionMeasure(s,a,j,r[j+1]))
+ if(measurements.some(m=>m.blocked))return measurements.find(m=>m.blocked).blocked
  if(answers.length!==p.items.length||answers.some(x=>![1,2].includes(x)))return 'Record Pass or Fail for every task.'
- if(p.items.some((j,n)=>answers[n]!==1+Number(fails(r,j))))return 'Review your decisions against the displayed limits. Equality passes.'
- const defects=p.items.filter(j=>fails(r,j))
+ if(p.items.some((j,n)=>answers[n]!==1+Number(fails(r,j,a,s))))return 'Review your decisions against the displayed limits. Equality passes.'
+ const defects=p.items.filter(j=>fails(r,j,a,s))
  if(defects.length&&!memo.trim())return 'Document the abnormal reading and proposed follow-up.'
  if(defects.length&&[3,4].includes(open(s,i)?.state))return 'Verify the ongoing maintenance first, then reassess.'
  const o=defects.length?request(s,i):null
@@ -339,7 +343,8 @@ export function complete(s,i,answers,memo){
  }
  s.staff[p.owner].inspectionUntil=s.h+Math.ceil(minutes/60)
  s.cost[0]+=cost;a.inspectionCost=(a.inspectionCost||0)+cost
- const record={i,cost,minutes,revision:p.revision,at:s.h,trigger:p.trigger,deadline:p.deadline,owner:p.owner,meter:p.meter,items:p.items,values:r,defects,memo:memo.trim().slice(0,240),wo:o?.id}
+ const values=r.slice();p.items.forEach((j,k)=>{values[j+1]=measurements[k].value})
+ const record={i,cost,minutes,revision:p.revision,at:s.h,trigger:p.trigger,deadline:p.deadline,owner:p.owner,meter:p.meter,items:p.items,values,rawValues:r,limitEvidence:p.items.map((j,k)=>({j,...measurements[k]})),defects,memo:memo.trim().slice(0,240),wo:o?.id}
  ;(s.inspections??=[]).push(record)
  log(s,tag(i)+' inspection '+(o?'flagged · WO '+o.id:'passed'))
  p.start=meters(s,a);p.latched=p.basis===6&&health(a)<=p.interval;delete p.deadline;delete p.trigger;delete p.meter

@@ -1,8 +1,10 @@
-import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw3'
-import * as E from './enterprise.mjs?v=rw3'
-import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw3'
-import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw3'
-import {active,recent} from './crew.mjs?v=rw3'
+import {productionPlanPage,modeledFinancePage,meetingConference,supportTaskPage,supplierReviewsPage,handleAdvanced} from './enterprise-advanced-ui.mjs?v=rw5'
+import {availableToShip} from './production-plan.mjs?v=rw5'
+import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw5'
+import * as E from './enterprise.mjs?v=rw5'
+import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw5'
+import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw5'
+import {active,recent} from './crew.mjs?v=rw5'
 const parts=['Bearing','Drive','Sensor','Seal','Coupling']
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const n=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
@@ -29,7 +31,7 @@ export function renderFinance(s,id){
  const worked=s.orders.filter(o=>o.start!=null),labor=worked.reduce((n,o)=>n+(o.cost||0),0),contract=worked.filter(o=>s.staff[o.tech]?.contractEnd!=null).reduce((n,o)=>n+(o.cost||0),0)
  const overtime=worked.reduce((n,o)=>{let h=(o.end||0)-o.start;return n+(h>0?(o.cost||0)*.5*(o.extra||0)/(h+.5*(o.extra||0)):0)},0)
  const initial=e.openingStock
- return cols(box('Maintenance finances',table('Indicator|Actual',[
+ return modeledFinancePage(s)+cols(box('Maintenance finances',table('Indicator|Actual',[
  ['Annual maintenance budget',money(s.budget)],['Expenditure',money(metrics.cost)],['Funds left',money(metrics.funds)],
  ['Maintenance cost / good tonne',money(metrics.costPerTonne)],['Replacement asset value · training',money(metrics.replacementAssetValue)],['Maintenance cost as share of asset value',pc(metrics.costPctReplacement)],['Lost contribution estimate (not cash)',money(metrics.lostContribution)],['Inventory carrying estimate',money(s.carrying||0)],['Customer penalties (outside maintenance cash)',money(e.financeEstimates.penalties)],['Energy expense estimate (outside maintenance cash)',money(e.financeEstimates.energyCost)],['Opening standard-cost stock',money(initial)]]
  )),box('Expense posting — consumables, tools, freight',sel('entExpenseType','Category',E.costCategories.slice(5))+field('entExpense','Amount ($)',100,.01,100000,.01)+txt('entExpenseNote','Reference')+b('Post simulated expense','Expense')+tip('Existing work order and purchase payments post automatically. Use this form only for additional consumables, lubricants, tools or emergency freight.'))) +
@@ -51,11 +53,11 @@ export function renderFinance(s,id){
 }
 export function renderProduction(s){
  const e=E.initializeEnterprise(s),c=e.calendar,k=E.enterpriseKPIs(s),st=E.calendarStatus(s)
- return cols(box('Production coordination',field('Load','Mill load %',s.load,60,100)+'<button data-a="load">Apply load</button>'+
+ return productionPlanPage(s)+cols(box('Production coordination',field('Load','Mill load %',s.load,60,100)+'<button data-a="load">Apply load</button>'+
  table('Calendar|Current state',[['Nominal plant capacity',n((s.nominalRate??1.8)*8760*10,0)+' t/year'],['Operating window',st.operations?'Open':'Closed'],['Planned production',st.planned?'Scheduled':'Excluded'],['Production permitted',st.production?'Yes':'No'],['Current product',E.products[e.product]],['Finished inventory',n(e.finished.reduce((a,b)=>a+b,0))+' t'],['Delivered output',n(k.shipped)+' t'],['Order delivery performance',pc(k.orderOTD)]])
  +tip('The schedule stops production and equipment running-hour wear outside the planned window. Maintenance commitments continue. Utility outages inside planned production time are unplanned losses.')),
  box('Effectiveness and time denominators',table('Indicator|Actual',[
- ['Calendar line-hours',n(k.calendarHours)],['Operations line-hours',n(k.operationsHours)],['Planned production line-hours',n(k.plannedHours)],['Operating availability',pc(k.availability)],['Performance',pc(k.performance)],['Quality',pc(k.quality)],['OEE · planned production',pc(k.oee)],['OOE · operations',pc(k.ooe)],['TEEP · calendar',pc(k.teep)],['Planned downtime incl. service/exclusions',n(k.plannedDowntime)],['Planned service within production time',n(k.plannedServiceDowntime)],['Unplanned lost line-hours',n(k.unplannedDowntime)],['Estimated lost tonnes',n(k.lostTonnes)],['Utility-blocked line-hours',n(k.utilityLostLineHours)]]))) +
+ ['Calendar line-hours',n(k.calendarHours)],['Operations line-hours',n(k.operationsHours)],['Planned production line-hours',n(k.plannedHours)],['Operating availability',pc(k.availability)],['Performance',pc(k.performance)],['Quality',pc(k.quality)],['OEE · planned production',pc(k.oee)],['OOE · operations',pc(k.ooe)],['TEEP · calendar',pc(k.teep)],['Planned downtime incl. service/exclusions',n(k.plannedDowntime)],['Planned service within production time',n(k.plannedServiceDowntime)],['Intentional unbooked/setup line-hours',n(k.plannedIdleDowntime)],['Unplanned lost line-hours',n(k.unplannedDowntime)],['Estimated lost tonnes',n(k.lostTonnes)],['Utility-blocked line-hours',n(k.utilityLostLineHours)]]))) +
  box('Maintenance and reliability KPI dashboard',table('Indicator|Actual|Interpretation',[
  ['Mean downtime',n(k.meanDowntime)+' h','Unplanned line-hours per recorded failure'],
  ['Failure frequency',n(k.failureFrequency,5),'Failures per operating line-hour'],['Inherent availability',pc(k.inherentAvailability),'MTBF / (MTBF + MTTR)'],
@@ -71,7 +73,7 @@ export function renderProduction(s){
  txt('entCustomer','Customer')+sel('entProduct','Product',E.products)+field('entTonnes','Order tonnes',100,.1,1e7,.1)+field('entDue','Due campaign hour',s.h+72,s.h+1,s.h+87600)+field('entPrice','Revenue per tonne ($)',1000)+field('entPenalty','Late penalty per outstanding tonne ($)',80)+b('Create production order','CreateOrder')+
  check('entAutoDispatch','Automatically dispatch finished stock by earliest due date',e.autoDispatch)+b('Apply auto-dispatch','AutoDispatch')+b('Dispatch all available now','DispatchAll')+
  table('Order / customer|Product|Ordered t|Shipped t|Due|Penalty|Status|Dispatch',e.orders.map(o=>[o.id+' · '+esc(o.customer),E.products[o.product],n(o.tonnes),n(o.shipped),date(s,o.due),money(o.charges||0),o.complete!=null?(o.complete<=o.due?'Complete · on time':'Complete · late'):s.h>o.due?'Overdue':'Open',
- o.complete!=null?'—':field('entShip'+o.id,'Tonnes',(Math.floor(Math.max(0,Math.min(o.tonnes-o.shipped,e.finished[o.product]))*100)/100).toFixed(2),0,o.tonnes,.01)+b('Dispatch','Ship',o.id)]))+
+ o.complete!=null?'—':field('entShip'+o.id,'Tonnes',(Math.floor(availableToShip(s,o)*100)/100).toFixed(2),0,o.tonnes,.01)+b('Dispatch','Ship',o.id)]))+
  tip('One-time simulated delivery penalty is assessed on outstanding tonnes after the due hour. Orders and shipments affect finished inventory, customer commitments and financial estimates; the maintenance cash budget remains separate.'))+
  cols(box('Operating calendar',field('entOpDays','Operating days/week (Mon onward)',c.operationDays,1,7)+field('entOpHours','Operating hours/day from 07:00',c.operationHours,1,24)+field('entPlanDays','Planned production days/week',c.plannedDays,1,7)+field('entPlanHours','Planned production hours/day',c.plannedHours,1,24)+b('Save calendar','Calendar')+
  txt('entHoliday','Holiday',dateInput(s,24),'date')+b('Add holiday','Holiday')+table('Holiday|Action',c.holidays.map(d=>[esc(d),b('Remove','RemoveHoliday',d)]))),
@@ -89,7 +91,7 @@ export function eventPage(s){
 }
 export function renderMeeting(s){
  const e=E.initializeEnterprise(s),row=E.latestMeeting(s)
- return box('Automatic shift meeting · '+['Day','Evening','Night'][row.shift],'<p>Handover generated at '+date(s,row.h)+' · next meeting '+date(s,Math.floor(s.h/8)*8+8)+'</p>'+b('Review latest figures','MeetingRefresh')+table('Department representative|Report',row.data.map(([d,x])=>[esc(d),esc(x)]))+
+ return meetingConference(s,row)+box('Automatic shift meeting · '+['Day','Evening','Night'][row.shift],'<p>Handover generated at '+date(s,row.h)+' · next meeting '+date(s,Math.floor(s.h/8)*8+8)+'</p>'+b('Review latest figures','MeetingRefresh')+table('Department representative|Report',row.data.map(([d,x])=>[esc(d),esc(x)]))+
  '<p>Outstanding actions are carried into shift records. Assign a priority, responsible person, resource request and due hour.</p>')+
  box('Meeting action register',txt('entAction','Action')+sel('entOwner','Owner',s.staff.map(t=>t.name))+sel('entPriority','Priority',['Routine','High','Urgent'])+txt('entResources','Resources required')+field('entDeadline','Deadline hour',s.h+24,s.h+1)+field('entFunding','Estimated funding ($)',0,0)+b('Assign follow-up','MeetingAction')+
  table('Action|Owner|Priority|Resources|Deadline|Budget|Status',(s.tasks||[]).map((t,i)=>[esc(t.text),esc(s.staff[t.owner]?.name||'Unassigned'),esc(t.priority||'Routine'),esc(t.resources||'—'),date(s,t.deadline),money(t.amount||0),t.closed?'Closed':b(t.deadline<s.h?'Escalated · close action':'Close action','MeetingClose',i)])))+
@@ -99,7 +101,7 @@ export function workforceExtra(s,person){
  const e=E.initializeEnterprise(s)
  staffIndex=person
  const t=s.staff[person]||s.staff[0]
- return box('Organizational structure and support team',table('Role|Name|Assigned shift|Competence|Satisfaction',e.support.map(x=>[esc(x.role),esc(x.name),['Day','Evening','Night'][x.shift],x.skill,n(x.satisfaction)+'%']))+sel('entSupportRole','Hire support role',['Planner','Reliability engineer','Supervisor'])+sel('entSupportShift','Shift',['Day','Evening','Night'])+b('Recruit · $2,500','SupportHire')+tip('Support personnel assist planning, analysis and supervision; they are not counted as qualified repair technicians or double-booked into the technician resource pool.'))+
+ return supportTaskPage(s)+box('Organizational structure and support team',table('Role|Name|Assigned shift|Competence|Satisfaction',e.support.map(x=>[esc(x.role),esc(x.name),['Day','Evening','Night'][x.shift],x.skill,n(x.satisfaction)+'%']))+sel('entSupportRole','Hire support role',['Planner','Reliability engineer','Supervisor'])+sel('entSupportShift','Shift',['Day','Evening','Night'])+b('Recruit · $2,500','SupportHire')+tip('Support personnel assist planning, analysis and supervision; they are not counted as qualified repair technicians or double-booked into the technician resource pool.'))+
  cols(box('Development plan · '+t.name,txt('entDevelopment','Development objective')+field('entDevDue','Deadline hour',s.h+168,s.h+1)+b('Add objective','Development')+
  table('Objective|Due|Status',(e.staffPlans[person]||[]).map((r,i)=>[esc(r.objective),date(s,r.due),r.closed!=null?'Complete':b('Complete','DevelopmentClose',i)]))),
  box('Individual review · '+t.name,field('entRating','Rating (1–5)',3,1,5)+txt('entReview','Evidence / feedback')+b('Record appraisal','StaffReview')+
@@ -119,7 +121,7 @@ export function storesExtra(s,sku){
 }
 export function purchasingExtra(s,sku){
  const e=E.initializeEnterprise(s)
- return box('Formal requests for quotation',sel('entRFQPart','Part',parts,sku)+field('entRFQQty','Units',10,1,200)+b('Issue RFQ to qualified vendors','RFQ')+
+ return supplierReviewsPage(s)+box('Formal requests for quotation',sel('entRFQPart','Part',parts,sku)+field('entRFQQty','Units',10,1,200)+b('Issue RFQ to qualified vendors','RFQ')+
  e.rfqs.slice(-20).reverse().map(r=>'<h4>RFQ '+r.id+' · '+parts[r.part]+' · '+r.qty+' units · '+r.state+'</h4>'+table('Bidder|Total|Lead h|Quality|On-time|Select',r.bids.map((x,i)=>[vendors[i].name,money(x.amount),x.lead,pc(x.quality),pc(x.onTime),r.state==='Open'&&!s.suspended?.[i]?field('entDiscount'+r.id+'-'+i,'Negotiated discount %',0,0,10,.1)+b('Award · requisition','Award',r.id+':'+i):r.vendor===i?'Awarded':'—']))).join(''))+
  box('Supplier service-level agreements',sel('entVendor','Supplier',vendors.map(x=>x.name))+field('entContractDisc','Discount %',0,0,20,.1)+field('entContractLead','Promised lead h',168,24,1440)+field('entContractSLA','On-time SLA %',95,50,100)+field('entContractTerm','Term days',90,1,365)+b('Record agreement','Contract')+
  table('Supplier|Agreement|Observed delivery|Observed pass|Score|Claims|Open actions',vendors.map((v,i)=>{let r=supplierScore(s,i),c=e.supplierContracts[i];return [esc(v.name),c&&c.to>s.h?c.discount+'% · '+c.lead+' h · '+c.sla+'% SLA':'None / expired',pc(r.on),pc(r.quality),n(r.score),r.claims,r.openActions]}))+tip('Bid negotiation and active agreement terms change actual requisition cost and promised lead time. Score = 45% observed delivery + 55% inspection pass rate; no score before both observations.'))+
@@ -132,6 +134,7 @@ function csvFile(name,rows){
 }
 export function enterpriseAction(s,a,v,id,sku,person){
  const e=E.initializeEnterprise(s),i=Number(v)
+ if(a.startsWith('entAdvanced')){const r=handleAdvanced(s,a,v);E.syncFinance(s);return r}
  if(a.startsWith('entUtility')){const result=handleUtility(s,a,v);E.syncFinance(s);return result}
  let message='',selectSku
  switch(a){

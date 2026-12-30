@@ -1,4 +1,4 @@
-import {utilitySpecs,ensureUtilities,utilityDue,utilityBlocks,requestUtility,authorizeUtility,startUtility,verifyUtility,faultUtility,setBackup,refuelBackup} from './utilities.mjs?v=rw3'
+import {utilitySpecs,ensureUtilities,utilityDue,utilityBlocks,requestUtility,authorizeUtility,startUtility,verifyUtility,faultUtility,setBackup,refuelBackup,inspectUtility,orderUtilityKits} from './utilities.mjs?v=rw5'
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
 const money=v=>Number.isFinite(v)?'$'+num(v,0):'—'
@@ -25,6 +25,11 @@ export function utilityPage(s){
  box('Standby emergency power · limited production provision','<p>Automatic transfer: '+(u.backup.automatic?'Enabled':'Disabled')+' · Available modeled fuel '+num(u.backup.hours)+' / '+u.backup.max+' h · Historical duty '+num(u.backup.used)+' h</p>'+
  b(u.backup.automatic?'Disable automatic transfer':'Enable automatic transfer','Backup')+b('Restore modeled fuel provision · when normal power restored','Refuel')+
  '<p>When electrical distribution is unavailable, an available standby unit can supply lines 1–3 for at most 24 h. Other utility restrictions still apply. Fuel replenishment is permitted in the simulation only after normal power and standby equipment have been restored. It is charged to consumables at $75 per replacement duty-hour. No physical switching, fuel-handling or electrical procedure is instructed.</p>')+
+ box('Utility inspection and material-kit logistics',table('System|Latest inspection|Current modeled condition|Available corrective kits|Order action',u.systems.map(x=>{
+ const d=utilitySpecs[x.i],last=x.inspections?.at(-1)
+ return [esc(d.name),last?date(s,last.h)+' · '+num(last.condition)+'% · '+(last.available?'Available':'Unavailable'):'No recorded inspection',num(x.health)+'%',x.kits??2,'<label>Inspection evidence <input id="entUtilityInspect'+x.i+'" maxlength="160"></label>'+b('Record modeled inspection','Inspect',x.i)+'<label>Repair kits <input type="number" min="1" max="5" id="entUtilityKit'+x.i+'" value="1"></label>'+check('entUtilityExpedite'+x.i,'Expedite · 6 h')+b('Order kits','Kit',x.i)]
+ }))+table('Kit order|System|Qty|Booked consumable cost|Due|Receipt status',(u.kitOrders||[]).slice(-40).reverse().map(j=>[j.id,utilitySpecs[j.i].name,j.qty,money(j.amount),date(s,j.eta),j.received!=null?'Received '+date(s,j.received):'In transit']))+
+ '<p>Corrective utility work consumes one modeled material kit. Initial prepositioned kits are teaching consumables; replenishment charges actual simulated consumable funding and arrives after 24 h (6 h expedited). Measurements record normalized modeled condition and availability, not field pressure, voltage or certified life-safety test results.</p>')+
  box('Utility service and recovery workflow',
  '<p>Separate external qualified utility specialist capacity: up to two simultaneous interventions. No internal technician is charged or double-booked for these contractor tasks. Requests remain open through simulated authorization, work and verification. Utility outages continue until authorized handback; the clock cannot restart an unavailable utility automatically.</p>'+
  (u.jobs.filter(v=>v.status!=='Closed'&&v.status!=='Cancelled').map(j=>{
@@ -52,6 +57,8 @@ export function handleUtility(s,a,v){
  case 'entUtilityVerify':message=verifyUtility(s,i,checked(prefix+'Maintenance'),checked(prefix+'Operation'),checked(prefix+'Safety'));break
  case 'entUtilityBackup':message=setBackup(s,!ensureUtilities(s).backup.automatic);break
  case 'entUtilityRefuel':message=refuelBackup(s);break
+ case 'entUtilityInspect':message=inspectUtility(s,i,document.getElementById('entUtilityInspect'+i)?.value||'');break
+ case 'entUtilityKit':message=orderUtilityKits(s,i,Number(document.getElementById('entUtilityKit'+i)?.value),checked('entUtilityExpedite'+i));break
  case 'entUtilityInject':{const unit=Number(document.getElementById('entUtilityScenario')?.value);if(confirm('Inject a simulated utility failure into this local campaign?'))message=faultUtility(s,unit)?'Scenario fault recorded. Review the generated work request.':'Utility is already unavailable.';break}
  default:return {handled:false}
  }

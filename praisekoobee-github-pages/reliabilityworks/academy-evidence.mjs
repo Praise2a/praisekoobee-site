@@ -7,7 +7,7 @@ export function practicalCheck(s,i,assetIndex){
  const match=(re)=>logs.find(x=>re.test(String(x[1])))
  const closed=assetOrders.filter(o=>o.state===5&&o.closed!=null),qualified=assetOrders.filter(o=>o.tech>=0&&o.when!=null&&o.duration>0&&o.state>=1&&o.state<6)
  const ins=list(s.inspections).filter(x=>x.i===a.i&&Array.isArray(x.values)&&x.values.length>1),surveys=list(a.surveys),readings=list(a.readings),runs=[...list(s.academyRuns),...list(m.experiments)]
- const run=(k)=>runs.filter(x=>k.includes(x.kind??x.type))
+ const run=(k)=>runs.filter(x=>k.includes(x.kind??x.type)&&(x.i??x.asset)===a.i)
  const recorded=(description,requirement,ids)=>({passed:ids.length>0,requirement,observed:ids.length?description+' · '+ids.slice(-3).join('; '):'No matching completed record yet',records:ids.slice(-3)})
  const rec=(desc,req,v,f=x=>x.id!=null?'ID '+x.id:x.at!=null?'Hour '+x.at:x.h!=null?'Hour '+x.h:'Recorded entry')=>recorded(desc,req,list(v).map(f))
  const event=(description,req,re)=>recorded(description,req,match(re)?['Hour '+match(re)[0]+' · '+String(match(re)[1]).slice(0,120)]:[])

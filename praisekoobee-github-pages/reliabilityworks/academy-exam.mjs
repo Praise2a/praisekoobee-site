@@ -1,5 +1,5 @@
-import {lessons} from './lessons.mjs?v=rw3'
-import {curriculum} from './academy-content.mjs?v=rw3'
+import {lessons} from './lessons.mjs?v=rw5'
+import {curriculum} from './academy-content.mjs?v=rw5'
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 export const examPass=80
 export function examOptions(i,attempt=0){const c=curriculum[i],a=[c.correct,...c.distractors],shift=(i+attempt)%3;return a.map((_,j)=>a[(j+shift)%3])}

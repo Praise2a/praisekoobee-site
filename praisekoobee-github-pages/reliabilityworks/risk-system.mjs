@@ -1,6 +1,9 @@
+import {configureStrategy,operational} from './asset-core.mjs?v=rw5'
+import {liveGate} from './shutdown-live.mjs?v=rw5'
+export {shutdownLineHeld,liveTick} from './shutdown-live.mjs?v=rw5'
 /* ReliabilityWorks safety, reliability improvement & turnaround studies.
    All ratings and authorizations are simulation records, never real-world approvals. */
-import {tag,names,parts,health,bad,request,log,date,stages} from './engine.mjs?v=rw3'
+import {tag,names,parts,health,bad,request,log,date,stages} from './engine.mjs?v=rw5'
 const whole=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
 const bounded=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b
 const sum=a=>a.reduce((x,y)=>x+y,0)
@@ -32,7 +35,8 @@ export function saveCriticality(s,i,record){
  if(!whole(i,0,s.assets.length-1)||!whole(p,1,5)||!whole(rp,1,5)||c.length!==9||rc.length!==9||![...c,...rc].every(x=>whole(x,1,5))||!whole(owner,0,s.staff.length-1)||!bounded(deadline,s.h,1e8)||!bounded(budget,0,1e8))return 'Check ratings, owner, deadline and budget.'
  if(record.verified&&!safeText(record.mitigation))return 'Describe and verify the mitigation evidence first.'
  const book=riskBook(s),old=book.criticality[i]
- const r={...record,mitigation:safeText(record.mitigation),review:[...(old?.review||[]),{h:s.h,p,c:c.slice(),rp,rc:rc.slice(),verified:!!record.verified}].slice(-50)}
+ if(record.verified&&old?.wo&&!s.orders.some(o=>o.id===old.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return 'Verify and close linked work before claiming residual risk.'
+ const r={...record,i,wo:old?.wo??null,task:old?.task??null,mitigation:safeText(record.mitigation),review:[...(old?.review||[]),{h:s.h,p,c:c.slice(),rp,rc:rc.slice(),verified:!!record.verified}].slice(-50)}
  book.criticality[i]=r
  const klass=classFor(record.verified?rp:p,record.verified?rc:c,record.override)
  s.assets[i].riskClass=klass;s.assets[i].critical=klass==='A'
@@ -45,42 +49,68 @@ export const rpn=x=>x[0]*x[1]*x[2]
 export const priority=x=>x[0]>=9||x[0]>=7&&x[1]>=5||rpn(x)>=200?'High':x[0]>=6||rpn(x)>=80?'Medium':'Low'
 export function fmeaSave(s,i,r){
  if(!whole(r.part,0,parts.length-1)||!r.x.every(x=>whole(x,1,10))||!r.rx.every(x=>whole(x,1,10))||!whole(r.owner,0,s.staff.length-1)||!bounded(r.deadline,s.h,1e8)||!bounded(r.budget,0,1e8))return 'Rate each dimension 1–10; set a valid owner, deadline and budget.'
+ if(!s.assets[i]||!operational(s.assets[i]))return 'Select active equipment for FMEA.'
  const required=['function','functional','mode','effect','cause','prevent','detect','action']
  if(required.some(k=>!safeText(r[k])))return 'Complete all worksheet descriptions.'
  if(r.verified&&!safeText(r.evidence))return 'Record how the completed action was verified before claiming residual risk.'
+ const prior=riskBook(s).fmea.find(x=>x.id===r.id);if(r.verified&&prior?.wo&&!s.orders.some(o=>o.id===prior.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return 'Verify and close the linked work order before claiming residual risk.'
  const b=riskBook(s),id=r.id??b.fmea.length+1,old=b.fmea.find(x=>x.id===id)
- const out={...r,id,i,...Object.fromEntries([...required,'evidence'].map(k=>[k,safeText(r[k])])),at:s.h}
+ const out={...r,id,i,wo:old?.wo??null,task:old?.task??null,...Object.fromEntries([...required,'evidence'].map(k=>[k,safeText(r[k])])),at:s.h}
  if(old)Object.assign(old,out);else b.fmea.push(out)
  log(s,tag(i)+' FMEA '+id+' saved · '+priority(r.x)+' initial priority')
  return ''
 }
 export function rcmDecision(r){
  const cost=r.taskCost*r.frequency,benefit=r.failCost*r.failProb
- if(r.detectable&&r.feasible&&(r.consequence===1||cost<=benefit))return {decision:'Condition monitoring',policy:1,cost,benefit,reason:'Detectable deterioration with a feasible intervention before functional failure.'}
- if(r.ageRelated&&r.feasible&&(r.consequence===1||cost<=benefit))return {decision:r.restore?'Scheduled restoration':'Scheduled replacement',policy:0,cost,benefit,reason:'Age-related wear justifies a feasible proactive task.'}
- if(r.consequence===0&&r.feasible)return {decision:'Failure-finding inspection',policy:0,cost,benefit,reason:'Hidden protective failure requires a validated proof-test interval.'}
+ if(r.consequence===0&&r.feasible)return {decision:'Failure-finding inspection',policy:15,service:'test',basis:0,cost,benefit,reason:'Hidden protective failure requires a feasible, validated scheduled proof-test interval; the live program creates failure-finding test orders.'}
+ if(r.consequence!==0&&r.detectable&&r.feasible&&(r.consequence===1||cost<=benefit))return {decision:'Condition monitoring',policy:1,service:'minor',basis:6,cost,benefit,reason:'Detectable deterioration supports condition-triggered restorative work; confirm the monitoring route and intervention threshold.'}
+ if(r.consequence!==0&&r.ageRelated&&r.feasible&&(r.consequence===1||cost<=benefit))return {decision:r.restore?'Scheduled restoration':'Scheduled replacement',policy:r.restore?5:0,service:r.restore?'overhaul':'replace',basis:r.restore?0:1,cost,benefit,reason:'Age-related wear justifies a feasible proactive task.'}
  if(r.consequence<=1)return {decision:'Design modification / additional protective measures',policy:null,cost,benefit,reason:'Unacceptable safety, environmental or hidden risk cannot be accepted by economics alone.'}
  if(r.consequence===2)return {decision:'Operational modification / design review',policy:null,cost,benefit,reason:'Operational consequence remains; review alternatives and exposure.'}
- return {decision:'Run-to-failure',policy:2,cost,benefit,reason:'Lower economic consequence and no effective justified proactive task.'}
+ return {decision:'Run-to-failure',policy:2,service:'replace',basis:1,cost,benefit,reason:'Lower economic consequence and no effective justified proactive task.'}
 }
 export function saveRCM(s,i,r,apply=false){
  const keys=['function','functional','cause','effect','consequences','proactive','fallback']
  if(keys.some(k=>!safeText(r[k]))||!whole(r.consequence,0,3)||!bounded(r.taskCost,0,1e8)||!bounded(r.frequency,0,8760)||!bounded(r.failCost,0,1e8)||!bounded(r.failProb,0,1)||!whole(r.interval,24,5000))return 'Complete all seven answers and validate cost, probability and interval.'
  const d=rcmDecision(r)
  if(apply&&(d.policy==null||d.policy===2&&s.assets[i].critical))return 'This decision requires engineering/protective review before it can be applied as a policy.'
- const b=riskBook(s),rec={...r,...Object.fromEntries(keys.map(k=>[k,safeText(r[k])])),i,at:s.h,...d}
+ const a=s.assets[i];if(!a||!operational(a))return 'Select active equipment.'
+ if(apply){const error=configureStrategy(s,a,{policy:d.policy,interval:r.interval,basis:d.basis??1,threshold:r.threshold??50,lead:r.lead??72,service:d.service??'replace',owner:r.owner??0,tool:0,operatingLimit:r.interval});if(error)return error}
+ const b=riskBook(s),rec={...r,...Object.fromEntries(keys.map(k=>[k,safeText(r[k])])),i,at:s.h,...d,applied:apply,revision:apply?a.servicePlan?.revision:null}
  b.rcm.push(rec)
- if(apply){s.assets[i].policy=d.policy;s.assets[i].interval=r.interval}
  log(s,tag(i)+' RCM decision · '+d.decision+(apply?' · policy applied':''))
  return ''
 }
+export function linkImprovement(s,record,kind,createWO=false){
+ if(!record||!s.assets[record.i]||!operational(s.assets[record.i])||!safeText(record.action||record.mitigation||record.standard||record.text))return 'Save an action and active asset before linking work.'
+ if(!s.staff[record.owner])return 'Select a responsible person.'
+ if(createWO){
+  if(record.wo&&s.orders.some(o=>o.id===record.wo))return 'A linked work order already exists.'
+  const prior=s.orders.find(o=>o.i===record.i&&o.state<5)
+  const o=prior||request(s,record.i)
+  if(!o)return 'Asset work request unavailable.'
+  if(!prior){o.review=true;o.manual=true}
+  record.wo=o.id
+  log(s,tag(record.i)+' '+kind+' follow-up linked to WO '+o.id+(prior?' (existing scope retained)':''))
+ }else{
+  if(record.task!=null&&s.tasks[record.task])return 'An existing assigned action is already linked.'
+  record.task=s.tasks.length;s.tasks.push({id:record.i,text:kind+' · '+safeText(record.action||record.mitigation||record.standard||record.text).slice(0,240),owner:record.owner,deadline:Math.max(s.h,record.deadline??s.h+24),amount:record.budget??0,closed:false,source:kind})
+ }
+ return ''
+}
+export function autonomousPlan(s,i,owner,interval,service){
+ if(!s.assets[i]||!operational(s.assets[i])||!['clean','lubricate','inspect'].includes(service))return 'Select an approved simulated operator-led task.'
+ return configureStrategy(s,s.assets[i],{policy:11,interval,basis:0,threshold:65,lead:72,service,owner,tool:0,operatingLimit:interval})
+}
+export function permitChecklist(type){return [...permitChecks,...(taskSpecific[type]||[])]}
 export function permitGate(s,o){
  const b=s.rwRisk
  if(!b||!o||o.state===0||o.state===5)return ''
+ const linkedGate=liveGate(s,o);if(linkedGate)return linkedGate
  const p=b.permits.filter(x=>x.wo===o.id).at(-1)
- if(!p&&!b.safetyStrict)return ''
+ if(!p&&!b.safetyStrict&&!o.shutdownId)return ''
  if(!p)return 'Document a simulated task permit on the Safety desk before proceeding.'
- if(p.kind!==undefined&&(p.kind!==o.kind||p.part!==o.part||p.asset!==o.i))return 'The documented permit scope changed. Reassess and approve before proceeding.'
+ if(p.kind!==undefined&&(p.kind!==o.kind||p.part!==o.part||p.asset!==o.i||p.serviceType!==undefined&&p.serviceType!==(o.serviceType??null)||p.scope!==undefined&&p.scope!==(o.scope??'')))return 'The documented permit scope changed. Reassess and approve before proceeding.'
  if(p.status!=='Approved'&&p.status!=='Handback verified')return 'The documented permit is not approved. Review it at Safety.'
  if(o.state===4&&p.status!=='Handback verified')return 'Confirm documented return-to-service handback on the Safety desk.'
  return ''
@@ -88,9 +118,11 @@ export function permitGate(s,o){
 export function approvePermit(s,r){
  const b=riskBook(s),o=s.orders.find(x=>x.id===r.wo)
  if(!o||o.state>2||!whole(r.type,0,permitTypes.length-1)||!whole(r.owner,0,s.staff.length-1)||!safeText(r.jsa)||!safeText(r.hazards))return 'Select pending work, permit type, reviewer, JSA and task-specific hazards.'
- const required=permitChecks.length+taskSpecific[r.type].length
+ const extraTypes=r.extraTypes||[]
+ if(!Array.isArray(extraTypes)||extraTypes.some(t=>!whole(t,0,permitTypes.length-1)||t===r.type)||new Set(extraTypes).size!==extraTypes.length)return 'Select distinct additional hazard permits.'
+ const required=permitChecklist(r.type).length+extraTypes.length
  if(r.checks.length!==required||!r.checks.every(Boolean))return 'All simulated review checkpoints must be confirmed.'
- const p={...r,asset:o.i,kind:o.kind,part:o.part,jsa:safeText(r.jsa),hazards:safeText(r.hazards),status:'Approved',at:s.h,id:b.permits.length+1}
+ const p={...r,extraTypes,asset:o.i,kind:o.kind,part:o.part,serviceType:o.serviceType??null,scope:o.scope??'',jsa:safeText(r.jsa),hazards:safeText(r.hazards),status:'Approved',at:s.h,id:b.permits.length+1}
  b.permits.push(p);o.manual=true;log(s,'WO '+o.id+' task-specific permit approved in simulator')
  return ''
 }

@@ -1,9 +1,10 @@
-import {allReadings,allEvents} from './history.mjs?v=rw3'
-import {fit} from './life.mjs?v=rw3'
-import {lifeDetails} from './analytics.mjs?v=rw3'
-import {assetTag,assetMaster} from './asset-core.mjs?v=rw3'
-import {budgetRows,costCategories} from './enterprise.mjs?v=rw3'
-import {scorecard} from './management.mjs?v=rw3'
+import {liveMetrics} from './shutdown-live.mjs'
+import {allReadings,allEvents} from './history.mjs?v=rw5'
+import {fit} from './life.mjs?v=rw5'
+import {lifeDetails} from './analytics.mjs?v=rw5'
+import {assetTag,assetMaster} from './asset-core.mjs?v=rw5'
+import {budgetRows,costCategories} from './enterprise.mjs?v=rw5'
+import {scorecard} from './management.mjs?v=rw5'
 export const reports=['Daily maintenance report','Shift handover report','Weekly maintenance performance report','Monthly maintenance management report','Quarterly reliability report','Annual maintenance report','Equipment history report','Equipment condition report','Preventive maintenance compliance report','Maintenance backlog report','Work order report','Breakdown investigation report','Spare parts inventory report','Maintenance expenditure report','Technician productivity report','Shutdown performance report','Weibull analysis report','FMEA report','Root cause analysis report','Equipment replacement report','Capital investment proposal','Maintenance strategy comparison report','Training assessment report','Final management presentation']
 const valid=x=>typeof x==='number'&&Number.isFinite(x),num=(x,d=2)=>valid(x)?+x.toFixed(d):'—',pct=x=>valid(x)?(x*100).toFixed(1)+'%':'Not measured',cash=x=>valid(x)?'$'+Math.round(x).toLocaleString('en-US'):'—',sum=v=>v.reduce((a,b)=>a+(valid(b)?b:0),0)
 const date=(s,h)=>valid(h)?new Date(Date.parse(s.start+'T07:00Z')+h*3600000).toISOString().slice(0,16).replace('T',' '):'—'
@@ -14,7 +15,7 @@ const section=(title,head,rows,note='')=>({title,head:head.split('|'),rows,note}
 const within=(h,from,to)=>valid(h)&&h>=from&&h<=to
 const closed=o=>o.state===5&&!o.cancelled&&o.closed!=null
 export function generateReport(s,{kind=0,from=0,to=s.h,assetId=0,engine=[],enterprise={},lessonTitles=[]}={}){
- from=Math.max(0,Math.min(s.h,Number(from)||0));to=Math.max(from,Math.min(s.h,Number(to)||s.h));kind=Math.max(0,Math.min(reports.length-1,Number(kind)||0))
+ from=Math.max(0,Math.min(s.h,Number(from)||0));to=Math.max(from,Math.min(s.h,Number.isFinite(Number(to))?Number(to):s.h));kind=Math.max(0,Math.min(reports.length-1,Number(kind)||0))
  const c=scorecard(s,engine,enterprise),unit=s.assets[assetId]||s.assets[0],orders=s.orders.filter(o=>within(o.at,from,to)||within(o.start,from,to)||within(o.closed,from,to)||o.state<5&&o.at<=to),done=orders.filter(closed),ins=(s.inspections||[]).filter(r=>within(r.at,from,to)),risk=s.rwRisk||{},hist=s.history.filter(d=>d.day>=Math.floor(from/24)*24&&d.day<=to)
  const sectionRows=[]
  const push=(...x)=>sectionRows.push(section(...x))
@@ -45,7 +46,7 @@ export function generateReport(s,{kind=0,from=0,to=s.h,assetId=0,engine=[],enter
  else if(kind===12)stock()
  else if(kind===13){finance();ledger()}
  else if(kind===14){push('Workforce productivity','Technician|Trade|Skill|Verified jobs|Observed work hours|Labor cost',s.staff.map((t,j)=>{const w=orders.filter(o=>o.tech===j||o.crew?.includes(j));return [t.name,['Mechanical','Electrical','Instrumentation','Planner','Reliability engineer'][t.trade]||t.role||'Support',t.skill,w.filter(closed).length,num(sum(w.map(o=>o.start==null?0:Math.max(0,Math.min(to,o.end??to)-Math.max(from,o.start))))),cash(sum(w.map(o=>o.cost||0)))]}));work()}
- else if(kind===15){push('Shutdown plan and completed activities','Item|Recorded detail',Object.entries(risk.shutdown||{}).filter(([k])=>k!=='activities').map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):v]));if(risk.shutdown?.activities)push('Shutdown activities','Activity|Description|Status|Duration',risk.shutdown.activities.map((a,i)=>[a.id||i+1,a.name||a.title||a.task,a.status||a.state||'Planned',a.duration??'—']));work()}
+ else if(kind===15){if(risk.shutdown?.live){const sh=risk.shutdown,m=liveMetrics(s,sh);push('Actual linked turnaround performance','Measure|Actual|Constraint',[['Verified activities',m.completed,85],['Elapsed hours',m.elapsed,72],['Direct cost',cash(m.ac),cash(sh.budget)],['Overrun hours',m.late,0],['Final handback',m.accepted?'Accepted':'Pending','All 85 verified'],['Schedule performance index',num(m.spi),'1.0'],['Cost performance index',num(m.cpi),'1.0']],'Results reflect actual linked work orders; overruns and incomplete handback remain explicit.');push('Live WBS to CMMS traceability','Activity|Description|Work order|Status|Verified close',sh.rows.map(t=>{const o=s.orders.find(x=>x.id===sh.live.links[t.id]?.wo);return [t.id,t.name||t.title||t.task,o?.id||'—',o?['Requested','Planned','Authorized','In progress','Verify','Closed'][o.state]:'Not linked',date(s,o?.closed)]}))}push('Shutdown plan and completed activities','Item|Recorded detail',Object.entries(risk.shutdown||{}).filter(([k])=>k!=='activities').map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):v]));if(risk.shutdown?.activities)push('Shutdown activities','Activity|Description|Status|Duration',risk.shutdown.activities.map((a,i)=>[a.id||i+1,a.name||a.title||a.task,a.status||a.state||'Planned',a.duration??'—']));work()}
  else if(kind===16){history();const data=[...(unit.lives||[]).filter(v=>v>0).map(v=>[v,1]),...(unit.life>0?[[unit.life,0]]:[])];push('Lifetime observations','Hours|Event',data.map(([v,e])=>[v,e?'Failure':'Right-censored interval']),'Lifetime hours from this asset. Values reflect simulated maintenance decisions.')
   if(data.some(r=>r[1])){try{const mission=Math.max(1,unit.interval||500),fits=fit(data);push('Lifetime model estimates','Distribution|Parameters|Log-likelihood|AIC|B10 h|MTTF h|Mission survival|Hazard per hour',fits.map(m=>{const q=lifeDetails(m,data,mission);return [m.name,m.params.map(v=>num(v,4)).join(' / '),num(m.ll,4),num(m.aic,4),num(m.b10,3),num(q.mean,3),pct(m.survival(mission)),num(q.hazard,6)]}),'Maximum-likelihood fits including right-censoring; independent numerical verification, not a Minitab Desktop comparison.');push('Parameter uncertainty','Distribution|Parameter index|Estimate|Standard error|95% confidence interval',fits.flatMap(m=>{const q=lifeDetails(m,data,mission);return m.params.map((v,i)=>[m.name,i+1,num(v,4),num(q.se[i],4),q.ci[i].map(x=>num(x,4)).join(' to ')])}))}catch(e){push('Estimation limits','Finding',[[e.message]])}}
   else push('Estimation limits','Finding',[['No observed failures; lifetime parameters cannot be estimated from this asset record.']])
@@ -58,5 +59,11 @@ export function generateReport(s,{kind=0,from=0,to=s.h,assetId=0,engine=[],enter
  else if(kind===22){push('Training assessment record','Module|Title|Recorded result',Array.from({length:70},(_,i)=>[i+1,lessonTitles[i]||'Module '+(i+1),(s.done||[]).includes(i)?'Passed':'Not passed']));push('Career development','Objective|Deadline|Result',(s.management?.development||[]).map(d=>[d.text,date(s,d.due),d.done?'Completed':'Open']))}
  else {metrics();scores();finance();ledger();actions();stock();investigations();const b=s.management?.baselineScenario?.result;if(b)push('Controlled baseline comparison','Indicator|Observed|Counterfactual|Difference',Object.keys(b.observed).map(k=>[k,num(b.observed[k]),num(b.counterfactual[k]),num(b.differences[k])]),'Same saved starting state and elapsed hours; baseline continuation excludes later manual intervention.');push('Recommended management actions','Priority|Evidence|Recommended action',c.objective.filter(o=>o.score!==1).map(o=>[o.label,o.score==null?'No evidence':'Below target','Review the relevant operational records, set an owner, confirm the baseline and verify the improvement.']))}
  if(!sectionRows.length)push('Evidence','Status',[['No qualifying data']])
- return {title:reports[kind],subtitle:'Northline Steel · '+date(s,from)+' to '+date(s,to)+' · Campaign seed '+s.initial,sections:sectionRows,series:hist.map(d=>[date(s,d.day),d.good]),kind,from,to}
+ let series=hist.map(d=>[date(s,d.day),d.good]),seriesLabel='Good production (tonnes)'
+ if(kind===7){series=allReadings(unit,from,to).map(r=>[date(s,r[0]),r[4]]);seriesLabel='Equipment health (%)'}
+ else if(kind===13||kind===20){series=hist.map(d=>[date(s,d.day),d.cost]);seriesLabel='Cumulative expenditure ($)'}
+ else if(kind===16){series=(unit.lives||[]).map((v,i)=>['Failure '+(i+1),v]);seriesLabel='Completed lifetime (hours)'}
+ else if(kind===10||kind===11){series=done.filter(o=>o.closed!=null).sort((a,b)=>a.closed-b.closed).map(o=>[date(s,o.closed),o.cost||0]);seriesLabel='Verified work direct labor ($)'}
+ series=series.filter(r=>Number.isFinite(r[1]))
+ return {title:reports[kind],subtitle:'Northline Steel · '+date(s,from)+' to '+date(s,to)+' · Campaign seed '+s.initial,sections:sectionRows,series,seriesLabel,kind,from,to}
 }

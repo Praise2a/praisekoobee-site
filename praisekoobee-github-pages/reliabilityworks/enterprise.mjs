@@ -1,8 +1,11 @@
-import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw3'
-export {utilityLineOpen} from './utilities.mjs?v=rw3'
+import {supportHour} from './governance-operations.mjs?v=rw5'
+import {ensureAccounting,syncAccounting,postManufacturing} from './modeled-finance.mjs?v=rw5'
+import {productionState,availableToShip,dispatchRemaining,recordShipmentCapacity,reconcileProductionHour} from './production-plan.mjs?v=rw5'
+import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw5'
+export {utilityLineOpen} from './utilities.mjs?v=rw5'
 // Campaign-local enterprise operations. All data and amounts are synthetic.
-import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw3'
-import {active,workday} from './crew.mjs?v=rw3'
+import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw5'
+import {active,workday} from './crew.mjs?v=rw5'
 const sum=a=>a.reduce((n,v)=>n+(Number(v)||0),0)
 const div=(a,b)=>b>0?a/b:null
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -23,7 +26,9 @@ const supportDefaults=()=>[
  {name:'Jordan — Maintenance supervisor',role:'Supervisor',skill:3,satisfaction:85,shift:0}
 ]
 export function initializeEnterprise(s,newCampaign=false){
- if(s.enterprise?.v===1){ensureUtilities(s);return s.enterprise}
+ // Populate all cost categories; sparse arrays serialize as null and break backup validation.
+ if(s.cost.length<8||s.cost.some(x=>x==null))s.cost=Array.from({length:Math.max(8,s.cost.length)},(_,i)=>Number.isFinite(s.cost[i])?s.cost[i]:0)
+ if(s.enterprise?.v===1){ensureUtilities(s);ensureAccounting(s);return s.enterprise}
  const e=s.enterprise={v:1,startHour:s.h,calendarHours:s.h*10,operationsHours:s.h*10,plannedHours:s.h*10,
   productionRun:s.run||0,plannedDown:0,plannedServiceDown:0,unplannedDown:s.down||0,
   calendar:{operationDays:7,operationHours:24,plannedDays:7,plannedHours:24,holidays:[],exclusions:[],changeovers:[],outageUntil:0},
@@ -33,7 +38,7 @@ export function initializeEnterprise(s,newCampaign=false){
   lastCosts:Array.from({length:costCategories.length},(_,i)=>s.cost[i]||0),capitalProjects:[],financeEstimates:{energyRate:0.10,energyKwh:0,energyCost:0,penalties:0},
   orders:[],finished:products.map((_,i)=>i===0?(s.good||0):0),product:0,autoDispatch:false,shipments:[],meetings:[],events:[],rng:(s.initial^0x58af2231)>>>0,
   annualBudget:s.budget,lastBudgetRenewal:0,renewals:[],eventEvery:168,eventEnabled:true,interrupts:{meeting:false,stock:true,business:true,safety:true,financial:true},lastEvent:Math.floor(s.h/168)*168,lastMeeting:-1}
- ensureUtilities(s)
+ ensureUtilities(s);ensureAccounting(s)
  // Migration: preserve every pre-existing total and distinguish historic attribution.
  if(s.cost.some(x=>x>0)){
   e.priorCost=e.lastCosts.slice()
@@ -118,6 +123,7 @@ export function syncFinance(s,at=s.h){
   e.ledger.push({h:at,kind:costCategories[i],amount:delta})
   e.lastCosts[i]=cost
  }
+ syncAccounting(s,s.h)
  return e
 }
 export function budgetMonth(s,month,category,value){
@@ -211,8 +217,9 @@ export function createCustomerOrder(s,input){
 }
 export function shipOrder(s,id,tonnes){
  const e=initializeEnterprise(s),o=e.orders.find(x=>x.id===id)
- if(!o||!finite(tonnes,.000001,1e9)||tonnes>o.tonnes-o.shipped+1e-7||tonnes>e.finished[o.product]+1e-7)return 'Shipment exceeds available finished stock or outstanding demand.'
+ if(!o||!finite(tonnes,.000001,1e9)||tonnes>availableToShip(s,o)+1e-7)return 'Shipment exceeds eligible finished stock, unreserved quantity, dispatch capacity, or outstanding demand.'
  e.finished[o.product]=Math.max(0,e.finished[o.product]-tonnes);o.shipped=Math.min(o.tonnes,o.shipped+tonnes)
+ recordShipmentCapacity(s,o,tonnes)
  e.shipments.push({h:s.h,id,product:o.product,tonnes,revenue:tonnes*o.price,late:s.h>o.due})
  if(o.shipped>=o.tonnes-1e-7)o.complete=s.h
  return ''
@@ -220,7 +227,7 @@ export function shipOrder(s,id,tonnes){
 export function shipAvailable(s){
  const e=initializeEnterprise(s)
  for(const o of [...e.orders].sort((a,b)=>a.due-b.due||a.id-b.id)){
-  const q=Math.min(o.tonnes-o.shipped,e.finished[o.product])
+  const q=availableToShip(s,o)
   if(q>1e-7)shipOrder(s,o.id,q)
  }
 }
@@ -248,7 +255,7 @@ export function closeDevelopment(s,id,idx){
 }
 export function resignStaff(s,id){
  const t=s.staff[id]
- if(!t||t.contractEnd!=null||t.resigned!=null||s.orders.some(o=>o.tech===id&&o.state<5&&o.state>=1))return 'Reassign active work before processing an employee resignation.'
+ if(!t||t.contractEnd!=null||t.resigned!=null||s.orders.some(o=>(o.tech===id||o.helpers?.includes(id))&&o.state<5&&o.state>=1))return 'Reassign active work before processing an employee resignation.'
  t.resigned=s.h;t.contractEnd=s.h;return ''
 }
 function pushEvent(s,event){
@@ -314,7 +321,7 @@ export function enterpriseKPIs(s){
   pm,schedule,plannedMaintenance:div(plannedLabor,plannedLabor+emergencyLabor),emergencyMaintenance:div(emergencyLabor,plannedLabor+emergencyLabor),
   backlogHours,backlogWeeks,meanDowntime:div(e.unplannedDown,failures),failureFrequency:div(failures,s.run),mtbf,mttr,inherentAvailability:mtbf!=null&&mttr!=null?div(mtbf,mtbf+mttr):null,
   wrenchTime:div(availableWork,laborScheduled),firstTimeFix:div(completedRepairs.length-repeat.length,completedRepairs.length),repeatFailure:div(repeat.length,completedRepairs.length),inventoryTurnover:s.h>0?div(issues*8760/s.h,(e.openingStock+stockValue)/2):null,stockoutRate:div(s.stockouts||0,worked.length+(s.stockouts||0)),costPerTonne:div(sum(s.cost),s.good),replacementAssetValue:replacementValue,costPctReplacement:div(sum(s.cost),replacementValue),
-  plannedDowntime:e.plannedDown,plannedServiceDowntime:e.plannedServiceDown||0,unplannedDowntime:e.unplannedDown,lostTonnes:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate,calendarHours:e.calendarHours,operationsHours:e.operationsHours,plannedHours:e.plannedHours,stockValue,shipped:sum(e.orders.map(o=>o.shipped)),utilityLostLineHours:e.utilities?.affectedLineHours||0,utilityPlannedLineHours:e.utilities?.plannedAffectedLineHours||0,orderOTD:div(e.orders.filter(o=>o.complete!=null&&o.complete<=o.due).length,e.orders.filter(o=>o.complete!=null||o.due<s.h).length),
+  plannedDowntime:e.plannedDown,plannedServiceDowntime:e.plannedServiceDown||0,plannedIdleDowntime:e.plannedIdleDown||0,unplannedDowntime:e.unplannedDown,lostTonnes:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate,calendarHours:e.calendarHours,operationsHours:e.operationsHours,plannedHours:e.plannedHours,stockValue,shipped:sum(e.orders.map(o=>o.shipped)),utilityLostLineHours:e.utilities?.affectedLineHours||0,utilityPlannedLineHours:e.utilities?.plannedAffectedLineHours||0,orderOTD:div(e.orders.filter(o=>o.complete!=null&&o.complete<=o.due).length,e.orders.filter(o=>o.complete!=null||o.due<s.h).length),
   cost:sum(s.cost),funds:s.budget-sum(s.cost),lostContribution:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate*120}
 }
 function meeting(s){
@@ -333,7 +340,7 @@ function meeting(s){
  ['Procurement',s.deliveries.filter(d=>!d.received&&!d.cancelled).length+' inbound shipments']
  ]
  const row={h:s.h,shift:Math.floor(s.h/8)%3,data,actions:s.tasks.filter(t=>!t.closed).map((t,i)=>({id:t.id,text:t.text,deadline:t.deadline})).slice(0,30)}
- if(e.meetings.at(-1)?.h===s.h)e.meetings[e.meetings.length-1]=row;else e.meetings.push(row);if(e.meetings.length>180)e.meetings.shift()
+ if(e.meetings.at(-1)?.h===s.h){const old=e.meetings.at(-1);row.reviews=old.reviews;row.closed=old.closed;e.meetings[e.meetings.length-1]=row}else e.meetings.push(row);if(e.meetings.length>180)e.meetings.shift()
  e.lastMeeting=s.h
  return row
 }
@@ -359,23 +366,25 @@ export function enterpriseHour(s,before){
  e.calendarHours+=10
  if(stat.operations)e.operationsHours+=10
  if(stat.planned)e.plannedHours+=10
- const deltaRun=s.run-before.run,deltaGood=Math.max(0,s.good-before.good)
+ const deltaRun=s.run-before.run,deltaGood=Math.max(0,s.good-before.good),intentional=reconcileProductionHour(s,before)
  if(stat.planned&&!stat.production){
   const extra=Math.max(0,10-deltaRun-(s.down-before.down))
   s.down+=extra;if(s.history.at(-1))s.history.at(-1).down+=extra
  }
  if(!stat.planned)e.plannedDown+=stat.operations?10:0
  else{
-  const lost=Math.max(0,10-deltaRun),service=stat.production?Math.min(lost,before.plannedServiceLoss||0):0
-  e.plannedDown+=service;e.plannedServiceDown=(e.plannedServiceDown||0)+service;e.unplannedDown+=lost-service
+  const lost=Math.max(0,10-deltaRun),idle=Math.min(lost,intentional),service=stat.production?Math.min(lost-idle,before.plannedServiceLoss||0):0
+  e.plannedDown+=service+idle;e.plannedServiceDown=(e.plannedServiceDown||0)+service;e.unplannedDown+=lost-service-idle;e.plannedIdleDown=(e.plannedIdleDown||0)+idle
  }
- e.finished[before.product]+=deltaGood
+ if(!before.lineResults?.length)e.finished[before.product]+=deltaGood
+ postManufacturing(s,before)
  if(stat.production){const kwh=deltaRun*35;e.financeEstimates.energyKwh+=kwh;e.financeEstimates.energyCost+=kwh*e.financeEstimates.energyRate}
  for(const o of e.orders){
   if(s.h>o.due&&!o.assessed){o.assessed=s.h;o.charges=Math.max(0,o.tonnes-o.shipped)*o.penalty;e.financeEstimates.penalties+=o.charges}
  }
  if(e.autoDispatch)shipAvailable(s)
  for(const x of e.calendar.exclusions)if(!x.cancelled&&x.product!=null&&x.to===s.h)e.product=x.product
+ supportHour(s)
  alert=utilityHour(s,before)||alert
  syncFinance(s,before.h)
  if(s.h%8===0&&e.lastMeeting!==s.h){meeting(s);if(e.interrupts.meeting){s.events.unshift([s.h,'Shift handover · review departmental reports']);alert=true}}

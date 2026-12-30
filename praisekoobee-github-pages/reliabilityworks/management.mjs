@@ -1,3 +1,7 @@
+import {initializeEnterprise} from './enterprise.mjs'
+import {accountInterplantStock,accountInterplantFinished} from './modeled-finance.mjs'
+import {trackedOnHand} from './inventory.mjs'
+import {liveMetrics} from './shutdown-live.mjs'
 // Management and teaching modes are kept separate from the simulation's seeded equipment RNG.
 export const modes=[
  {id:'academy',name:'Academy',desc:'Learn and practice 70 maintenance topics, with recorded assessments.',target:'Pass the lessons and applied assessments.',pages:['Academy','Equipment lab','Lifetime data','Statistics','Experiments']},
@@ -142,6 +146,26 @@ export function promotionRequirements(s,card){
  if(next>=5)r.push(['Simulated serious safety breaches',card.serious,0,!card.serious],['Performance review score',card.score,70,card.score>=70&&card.coverage>=40])
  if(next>=9)r.push(['Verified development objectives',m.development.filter(d=>d.done).length,1,m.development.some(d=>d.done)])
  if(next>=13)r.push(['Management appraisals recorded',m.reviews.length,2,m.reviews.length>=2])
+ // Role portfolio, based on the relevant live records, in addition to lesson passes.
+ const risk=s.rwRisk||{},practice=Object.values(s.academyPracticum||{}).filter(p=>p.attempts?.some(x=>x.score>=80)).length
+ const req=(name,actual,target=1)=>r.push([name,actual,target,actual>=target])
+ const surveys=s.assets.reduce((n,a)=>n+(a.surveys?.length||0),0)
+ switch(next){
+ case 2:req('Recorded equipment condition survey',surveys);break
+ case 3:req('Verified planned work with documented scope',closed(s).filter(o=>o.scope&&o.kind!=='Repair').length);break
+ case 4:req('Frozen maintenance schedule',Object.keys(s.frozen||{}).length);break
+ case 5:req('Confirmed simulated task handback',(risk.permits||[]).filter(p=>p.status==='Handback verified').length);break
+ case 6:req('Independent condition surveys',surveys,2);req('Recorded P–F study',(s.academyRuns||[]).filter(x=>x.kind==='pf').length);break
+ case 7:req('Statistical study and lifetime evidence',(s.academyRuns||[]).filter(x=>x.kind==='statistics').length,2);req('Graded live practical evidence',practice);break
+ case 8:req('RCM decision record',risk.rcm?.length||0);req('Closed root cause or verified corrective action',(risk.investigations||[]).filter(x=>x.closed).length+(s.tasks||[]).filter(x=>x.closed).length);break
+ case 9:req('Turnaround handback or published maintenance schedule',Number(!!risk.shutdown?.recommissioned)+Object.keys(s.frozen||{}).length);req('Verified departmental jobs',work,10);break
+ case 10:req('Management appraisal',m.reviews.length);r.push(['Expenditure within approved budget',sum(s.cost),s.budget,sum(s.cost)<=s.budget]);break
+ case 11:req('Approved capital or life-cycle investment decision',s.enterprise?.capitalProjects?.length||0);break
+ case 12:req('Controlled baseline comparison',Number(!!m.baselineScenario?.result));req('Graded live practical evidence',practice,3);break
+ case 13:req('Confirmed improvement experiment',(s.experimentRecords||[]).filter(x=>x.confirmation||x.adopted).length);req('Verified development objectives',m.development.filter(d=>d.done).length,2);break
+ case 14:req('Regional manufacturing sites commissioned',m.portfolio.length);req('Recorded interplant resource allocation',m.decisionLog.filter(x=>/transfer/i.test(x.type)).length);break
+ }
+
  return r.map(([label,actual,target,met])=>({label,actual,target,met}))
 }
 export function interview(s,index){
@@ -246,7 +270,7 @@ export function challengeProgress(s,card){
  case 'recurring':tests.push(ok('Corrective action verified',s.tasks.filter(t=>t.id===c.asset&&t.closed).length,1,s.tasks.some(t=>t.id===c.asset&&t.closed)||!!s.rwRisk?.investigations?.some(t=>t.i===c.asset&&t.verified&&t.closed)),ok('Asset restored',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop));break
  case 'budget':tests.push(ok('Availability',av,.90,av>=.90),ok('Completed simulated period',hrs,c.deadline-c.start,s.h>=c.deadline));break
  case 'supplier':tests.push(ok('Received inspected supplies',(s.deliveries||[]).filter(d=>d.received).length,1,(s.deliveries||[]).some(d=>d.received)),ok('Usable component stock',s.stock[0],1,s.stock[0]>0));break
- case 'shutdown':{const sh=s.rwRisk?.shutdown,scope=sh?.schedule?.rows||[],actual=scope.filter(a=>a.end<=sh?.productive).length;tests.push(ok('Turnaround activities completed',actual,85,actual===85),ok('Shutdown handback verified',Number(!!sh?.recommissioned||!!sh?.verified||sh?.status==='Complete'||sh?.status==='Closed'),1,!!sh?.recommissioned||!!sh?.verified||sh?.status==='Complete'||sh?.status==='Closed'),ok('Shutdown within window (h)',sh?.elapsed??null,72,sh?.elapsed<=72),ok('Shutdown direct cost within budget',sh?.plannedCost==null?null:sh.plannedCost+(sh.extra||0),350000,sh?.plannedCost!=null&&sh.plannedCost+(sh.extra||0)<=350000));break}
+ case 'shutdown':{const sh=s.rwRisk?.shutdown,x=sh?.live?liveMetrics(s,sh):null;tests.push(ok('Live verified CMMS activities',x?.completed??0,85,x?.completed===85),ok('Live shutdown handback verified',Number(!!x?.accepted),1,!!x?.accepted),ok('Live shutdown within window (h)',x?.elapsed??null,72,x!=null&&x.elapsed<=72),ok('Live shutdown direct cost within budget',x?.ac??null,c.budget,x!=null&&x.ac<=c.budget));break}
  case 'aging':{const h=same.reduce((n,a)=>n+health(a),0)/same.length;tests.push(ok('Average line health improvement',h-c.initialHealth,15,h-c.initialHealth>=15),ok('Verified line jobs',done.filter(o=>same.some(a=>a.i===o.i)).length,4,done.filter(o=>same.some(a=>a.i===o.i)).length>=4));break}
  case 'predictive':tests.push(ok('Monitoring plan in service',Number(!!s.assets[c.asset].plan||s.assets[c.asset].policy===1),1,!!s.assets[c.asset].plan||s.assets[c.asset].policy===1),ok('Diagnostic survey',s.assets[c.asset].surveys?.length||0,1,(s.assets[c.asset].surveys?.length||0)>0));break
  case 'understaffed':tests.push(ok('Staff recruitment',s.staff.length-c.initialStaff,2,s.staff.length>=c.initialStaff+2),ok('Qualified skilled staff',s.staff.filter(t=>t.skill>=3).length,6,s.staff.filter(t=>t.skill>=3).length>=6));break
@@ -276,7 +300,7 @@ export function commissionPlant(s,create,name){
  const title=String(name).trim()
  if(!title||title.length>60||m.portfolio.some(p=>p.name===title))return 'Enter a unique plant name.'
  const plant=create(new Date(Date.parse(s.start+'T00:00Z')+Math.floor(s.h/24)*86400000).toISOString().slice(0,10),(s.initial+7919*(m.portfolio.length+1))>>>0)
- delete plant.management;plant.auto=true;plant.pause=false
+ delete plant.management;plant.auto=true;plant.pause=false;plant.minute=s.minute||0
  m.portfolio.push({id:m.portfolio.length+1,name:title,commissioned:s.h,campaign:plant});return ''
 }
 export function advancePortfolio(s,step){
@@ -291,7 +315,32 @@ export function transferCapital(s,from,to,amount){
 export function transferStock(s,from,to,part,qty){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to),reserved=a?.orders.filter(o=>o.part===part&&o.reserved&&o.state<3).length||0
  if(!a||!b||a===b||!Number.isInteger(part)||part<0||part>=a.stock.length||!Number.isInteger(qty)||qty<1||a.stock[part]-reserved<qty)return 'Insufficient unreserved stock or invalid transfer.'
+ if(a.stock[part]-reserved-trackedOnHand(a,part).length<qty)return 'Transfer only untagged, unreserved family stock. Serialized stock must retain its traceability.'
+ initializeEnterprise(a);initializeEnterprise(b);accountInterplantStock(a,b,part,qty)
  a.stock[part]-=qty;b.stock[part]+=qty;m.decisionLog.push({h:s.h,type:'Interplant material transfer',from,to,part,qty});return ''
+}
+export function transferFinished(s,from,to,product,qty){
+ const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to)
+ if(!a||!b||a===b||!Number.isInteger(product)||product<0||product>2||!Number.isFinite(qty)||qty<=0)return 'Select different plants, valid product and positive tonnes.'
+ const ea=initializeEnterprise(a),eb=initializeEnterprise(b),reserved=sum(ea.orders.filter(o=>o.product===product).map(o=>o.reserved||0))
+ if(ea.finished[product]-reserved+1e-10<qty)return 'Insufficient unreserved finished stock.'
+ accountInterplantFinished(a,b,product,qty);ea.finished[product]-=qty;eb.finished[product]+=qty
+ m.decisionLog.push({h:s.h,type:'Interplant finished goods transfer',from,to,product,qty});return ''
+}
+export function capitalRequest(s,site,{title,amount,annualSavings,years,risk}){
+ const m=ensureManagement(s),p=site===0?s:m.portfolio.find(p=>p.id===site)?.campaign
+ if(!p||typeof title!=='string'||!title.trim()||title.trim().length>100||![amount,annualSavings,years,risk].every(Number.isFinite)||amount<=0||annualSavings<0||!Number.isInteger(years)||years<1||years>20||risk<1||risk>5)return 'Choose a site, proposal, positive amount, years 1–20 and risk rating 1–5.'
+ const npv=annualSavings*(1-1.1**(-years))/.1-amount,requests=m.capitalRequests??=[]
+ requests.push({id:requests.length?requests.at(-1).id+1:1,site,title:title.trim().replace(/[<>]/g,''),amount,annualSavings,years,risk,npv,requestedAt:s.h,status:'Pending'});return ''
+}
+export function resolveCapitalRequest(s,id,approve){
+ const m=ensureManagement(s),r=m.capitalRequests?.find(x=>x.id===id)
+ if(!r||r.status!=='Pending')return 'Choose a pending proposal.'
+ if(approve&&m.mode==='career'&&m.rank<13)return 'Regional or corporate authority required.'
+ if(approve&&r.site===0){r.status='Approved within primary budget';if(r.amount>s.budget-sum(s.cost)){r.status='Pending';return 'Primary plant budget is insufficient.'}}
+ else if(approve){const err=transferCapital(s,0,r.site,r.amount);if(err)return err;r.status='Approved and apportioned'}
+ else r.status='Rejected'
+ r.reviewedAt=s.h;m.decisionLog.push({h:s.h,type:'Corporate capital proposal '+r.status,to:r.site,amount:r.amount});return ''
 }
 // Controlled saved-state comparison against an independent continuation. Same starting case
 // and RNG, without subsequent manual decisions in baseline; not a randomized significance test.

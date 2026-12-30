@@ -28,3 +28,10 @@
 .rw-editor-grid textarea{resize:vertical;min-height:64px}
 .rw-editor-grid :is(input,select,textarea):focus-visible{outline:2px solid #087c77;outline-offset:2px}
 @media(max-width:500px){.rw-editor-grid{grid-template-columns:1fr}}
+/* Keep long customer/order/asset selector labels within narrow viewport cards. */
+@media(max-width:480px){
+ #page article:not(.mg-card) label{max-width:calc(100% - 8px);min-width:0;overflow-wrap:anywhere}
+ #page article label select{max-width:100%;min-width:0}
+ #page article label:has(select){display:block}
+ #page article label:has(select) select{display:block;width:min(100%,440px)}
+}

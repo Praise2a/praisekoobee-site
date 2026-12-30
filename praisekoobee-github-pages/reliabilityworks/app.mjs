@@ -1,28 +1,31 @@
-import {allReadings,allEvents} from './history.mjs?v=rw3'
-import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw3'
-import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw3'
-import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw3'
-import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw3'
-import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument} from './asset-core.mjs?v=rw3'
-import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI} from './core-ui.mjs?v=rw3'
-import {levelSchedule,criticalPath} from './planning.mjs?v=rw3'
-import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw3'
-import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw3'
-import {km,fit as fitLife} from './life.mjs?v=rw3'
-import {detectionStudy,combinedDetectionStudy} from './detection.mjs?v=rw3'
-import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview} from './diagnostics.mjs?v=rw3'
-import {regression as trendFit} from './analytics.mjs?v=rw3'
-import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw3'
-import {adoptExperiment} from './experiment-records.mjs?v=rw3'
-import {vendors,warranty,quote,requisition,decide,release,claim} from './purchasing.mjs?v=rw3'
-import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw3'
-import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw3'
-import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw3'
-import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw3'
-import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw3'
-import {lessons} from './lessons.mjs?v=rw3'
-import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw3'
-const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw3';document.head.append(academyStyle)
+import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw5'
+import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw5'
+import {allReadings,allEvents} from './history.mjs?v=rw5'
+import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw5'
+import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw5'
+import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw5'
+import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw5'
+import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw5'
+import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw5'
+import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw5'
+import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw5'
+import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw5'
+import {km,fit as fitLife} from './life.mjs?v=rw5'
+import {detectionStudy,combinedDetectionStudy} from './detection.mjs?v=rw5'
+import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview} from './diagnostics.mjs?v=rw5'
+import {regression as trendFit} from './analytics.mjs?v=rw5'
+import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw5'
+import {adoptExperiment} from './experiment-records.mjs?v=rw5'
+import {referencePanel,calibrationPanel,referenceAction} from './reference-ui.mjs?v=rw5'
+import {vendors,warranty,quote,requisition,decide,release,claim,reviewSupplier} from './purchasing.mjs?v=rw5'
+import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw5'
+import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw5'
+import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw5'
+import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw5'
+import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw5'
+import {lessons} from './lessons.mjs?v=rw5'
+import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw5'
+const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw5';document.head.append(academyStyle)
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=await restoreActive(validateCampaign)||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
 let rootCampaign=s,activeSite=0
@@ -31,15 +34,40 @@ function selectSite(site){
  if(site!==0&&!plant)return false
  activeSite=site;s=plant?plant.campaign:rootCampaign;id=Math.min(3,s.assets.length-1);view=0;tab='Plant overview';ensureManagement(s);return true
 }
+function allSites(){return [rootCampaign,...ensureManagement(rootCampaign).portfolio.map(p=>p.campaign)]}
+let lastRunPause=''
 function advanceAll(){
- initializeYear(rootCampaign,enterpriseKPIs)
- const primaryPause=step(rootCampaign);if(rootCampaign.h%8760===0)annualReview(rootCampaign,kpi,enterpriseKPIs)
- let activePause=activeSite===0?primaryPause:false
- for(const p of ensureManagement(rootCampaign).portfolio){initializeYear(p.campaign,enterpriseKPIs);const paused=step(p.campaign);if(p.campaign.h%8760===0)annualReview(p.campaign,kpi,enterpriseKPIs);if(p.id===activeSite)activePause=paused}
- return activePause
+ let why=''
+ for(const plant of allSites()){
+  initializeYear(plant,enterpriseKPIs)
+  const before=snapshotPause(plant),legacy=step(plant)
+  if(plant.h%8760===0)annualReview(plant,kpi,enterpriseKPIs)
+  if(plant.h%24===0)dailySnapshot(plant)
+  const reason=pauseReason(plant,before,legacy);why||=reason
+ }
+ return why
+}
+function advanceClock(requested){
+ let left=requested
+ const tools={inspect,fault,log}
+ while(left>0){
+  const sites=allSites()
+  let why=''
+  for(const plant of sites){const result=executeMinuteEvents(plant,tools);why||=result}
+  if(why){lastRunPause=why;break}
+  const now=minutes(rootCampaign),next=Math.min(...sites.map(nextMinute)),boundary=60-(rootCampaign.minute||0)
+  const delta=Math.min(left,boundary,Math.max(0,next-now))
+  if(delta<=0)break
+  const elapsed=(rootCampaign.minute||0)+delta;left-=delta
+  for(const plant of sites)plant.minute=elapsed%60
+  if(elapsed===60){why=advanceAll();if(why){lastRunPause=why;break}}
+  why='';for(const plant of sites){const result=executeMinuteEvents(plant,tools);why||=result}
+  if(why){lastRunPause=why;break}
+ }
+ return requested-left
 }
 
-const groups={'START':['Home','Guided day','Help Guide'],'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','P–F study','Failure analysis','FMEA & RCM','TPM','Lifetime data','Statistics','Experiments','Baseline comparison'],MANAGEMENT:['Finance','Scorecard','Reports','Career','Challenges','Corporate portfolio'],LEARNING:['Academy','Instructor','Campaigns']}
+const groups={'START':['Home','Guided day','Clock & calendar','Help Guide'],'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','P–F study','Failure analysis','FMEA & RCM','TPM','Lifetime data','Statistics','Experiments','Baseline comparison'],MANAGEMENT:['Finance','Scorecard','Reports','Career','Challenges','Corporate portfolio'],LEARNING:['Academy','Instructor','Campaigns']}
 const pages=Object.values(groups).flat()
 const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -115,16 +143,16 @@ function inspectionPage(a){
  const jobs=details.filter(r=>r.items.includes(j)),bad=jobs.filter(r=>r.defects.includes(j)),pending=new Set(bad.filter(r=>s.orders[r.wo-1]?.state!==5).map(r=>r.wo))
  return [n,jobs.length,bad.length,pending.size,pending.size?'Review open work':bad.length>1?'Check recurring cause':jobs.length>=5&&!bad.length?'Review sampling cost':'Build history']
  }))+'<p>Repeated passes alone do not justify removing safety checks. Compare the failure mechanism, interval and detection history.</p>')
- const fields=checks.map(([n,u,l,d],j)=>'<label><input type="checkbox" id="task'+j+'" '+((p?p.items.includes(j):j<4)?'checked':'')+'> '+n+' · '+(d==='below'?'≤ ':'≥ ')+l+' '+u+'</label>').join('')
- const readings=inspect(s,a)
+ const readings=inspect(s,a),measures=checks.map((_,j)=>inspectionMeasure(s,a,j,readings[j+1]))
+ const fields=checks.map(([n,u,l,d],j)=>'<label><input type="checkbox" id="task'+j+'" '+((p?p.items.includes(j):j<4)?'checked':'')+'> '+n+' · '+(measures[j].direction==='max'?'≤ ':'≥ ')+measures[j].limit+' '+u+'</label>').join('')
  const scope=box('Maintenance basis · '+tag(id),'<p>'+['Deliver coils','Cut strip to width','Flatten strip','Form the tube','Join the seam','Control diameter','Cut to length','Verify pressure integrity','Secure bundles','Maintain cooling flow'][assetType(a)]+' · '+(a.critical?'Critical A':'Standard B')+' · '+a.fail+' recorded failures · '+a.hours+' operating hours.</p><p>Most worn component · '+parts[bad(a)]+'. Review '+['bearing wear and contamination','drive heating','instrument drift','seal loss','coupling misalignment'][bad(a)]+'. Compare previous readings and service history before selecting a frequency. Training limits are simulated.</p>'+btn('Sensor history','go','Condition monitoring')+btn('Failure modes','go','FMEA & RCM'))
  const instructions=dueNow?box('Inspection due · '+date(s,p.trigger),tip('Complete by '+date(s,p.deadline)+' · '+bases[p.meter]+'. Evaluate each reading against the training limits. Equality passes.')+
- choices+btn('Reassign','reassign')+table('Check|Observed|Acceptable|Decision',p.items.map(j=>[checks[j][0],readings[j+1]+' '+checks[j][1],(checks[j][3]==='above'?'≥ ':'≤ ')+checks[j][2],select('decision'+j,['Choose','Pass','Fail'])]))+
+ choices+btn('Reassign','reassign')+table('Check|Raw observation|Applied measurement|Acceptable limit / source|Decision',p.items.map(j=>{const m=measures[j];return [checks[j][0],num(m.raw,3)+' '+checks[j][1],num(m.value,3)+' '+checks[j][1]+(m.calibration?' · ref #'+m.calibration:''),(m.direction==='min'?'≥ ':'≤ ')+m.limit+' '+checks[j][1]+'<br><small>'+esc(m.source)+(m.blocked?' · '+esc(m.blocked):'')+'</small>',select('decision'+j,['Choose','Pass','Fail'])]}))+
  '<label>Findings and next action <input maxlength="240" id="memo" placeholder="Document defects"></label>'+btn('Submit inspection','submitCheck','','primary')):box(p?'Edit recurring inspection':'Create recurring inspection',
  '<p>Choose one or more checks. The next interval begins when the checklist closes. One overdue checklist stays open until reviewed.</p><div class="row">'+select('basis',bases,p?.basis)+field('Every',p?.interval??24,1,87600)+'<span id="limitBox" '+(p?.basis===3?'':'hidden')+'>'+field('OperatingLimit',p?.limit??16,1,87600)+'</span>'+field('Grace',p?.grace??8,0,168)+' h '+choices+'</div><p id="basisHint">'+hints[p?.basis??0]+'</p>'+btn('Use supplier checklist','template')+fields+'<p id="resourcePreview"></p><div>'+btn('Save inspection schedule','schedule','','primary')+(p?btn('Retire schedule','retire'):'')+'</div>')
  return box('Inspection rounds · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Service intervals','go','PM plans')+btn('Review effectiveness','go','PM review')+btn('Export inspection CSV','checksCSV')+
  '<p>'+pending.length+' pending · '+late.length+' overdue · '+timely+' timely · '+pct(rate)+' inspection compliance</p><p>On-time inspections ÷ (completed + currently overdue). Service order compliance is reported separately.</p>')+
- scope+instructions+box('Inspection schedule',table('Asset|Inspector|Trigger|Next review|Status',s.assets.filter(a=>a.plan).sort((a,b)=>(a.plan.deadline??Infinity)-(b.plan.deadline??Infinity)).map(a=>{
+ scope+instructions+oemAndCalibrationUI(s,a)+box('Inspection schedule',table('Asset|Inspector|Trigger|Next review|Status',s.assets.filter(a=>a.plan).sort((a,b)=>(a.plan.deadline??Infinity)-(b.plan.deadline??Infinity)).map(a=>{
  const p=a.plan
  return [btn(tag(a.i),'inspectAsset',a.i),s.staff[p.owner].name,bases[p.basis],p.trigger!=null?date(s,p.deadline):p.latched?'Awaiting recovery':distances(s,a).map(([j,n])=>num(n,2)+' '+(j===6?'health points':bases[j].toLowerCase())+' left').join(' or '),p.trigger==null?'Scheduled':s.h>p.deadline?'Overdue':'Due']
  })))+review+box('Completed inspections · '+tag(id),table('Date|Inspector|Observations|Finding|Work order|Timeliness',details.slice().reverse().map(r=>[date(s,r.at),s.staff[r.owner].name,r.items.map(j=>checks[j][0]+' '+r.values[j+1]+' '+checks[j][1]+' · '+(r.defects.includes(j)?'Fail':'Pass')).join('<br>'),esc(r.memo),r.wo?btn('WO '+r.wo+' · '+stages[s.orders[r.wo-1].state],'go','Work orders'):'—',r.at<=r.deadline?'On time':'Late'])))
@@ -163,7 +191,7 @@ function equipment(a){
 function report(){return managementUI.page('Reports')}
 const managementUI=createManagementUI({
  state:()=>s,primary:()=>rootCampaign,activeSite:()=>activeSite,selectSite,assetId:()=>id,kpi,enterprise:enterpriseKPIs,openingBenchmark,create,
- engineTools:{fault,request,log,health,inspect,step,businessEvent,advancePortfolio:t=>advancePortfolio(t,step)},lessonTitles:lessons.map(x=>x[0]),setTab:t=>{tab=t},render:()=>render(),note:t=>note(t),
+ save,engineTools:{fault,request,log,health,inspect,step,businessEvent,advancePortfolio:t=>advancePortfolio(t,step)},lessonTitles:lessons.map(x=>x[0]),setTab:t=>{tab=t},render:()=>render(),note:t=>note(t),
  replace:(t,target='Plant overview')=>{halt();confirmNew();rootCampaign=s=t;activeSite=0;ensureManagement(s);id=3;tab=target;view=0},download:(...args)=>download(...args)
 })
 ensureManagement(s)
@@ -189,7 +217,7 @@ function render(){
  save()
 }
 let windowType=1,origin=null,chosen=0
-const tools=['No shared tool','Mill crane','Alignment kit','Thermal camera','Lift platform']
+const tools=['No shared tool','Mill crane','Alignment kit','Thermal camera','Lift platform','Mill crane 2']
 const optionList=(name,rows,v)=>'<select id="'+name+'" aria-label="'+name+'">'+rows.map(([id,label])=>'<option value="'+id+'" '+(id===v?'selected':'')+'>'+label+'</option>').join('')+'</select>'
 function capacityReport(from,to){
  const data=forecast(s,from,to)
@@ -217,7 +245,7 @@ function planner(){
  select('worker',s.staff.map(technician),selected.tech>=0?selected.tech:s.staff.findIndex(t=>t.trade===selected.part%3))+
  optionList('rwHelper1',[[-1,'No assistant'],...s.staff.map((t,j)=>[j,technician(t)])],selected.helpers?.[0]??-1)+optionList('rwHelper2',[[-1,'No second assistant'],...s.staff.map((t,j)=>[j,technician(t)])],selected.helpers?.[1]??-1)+
  field('StartHour',Math.max(s.h,selected.when),s.h)+select('tool',tools,selected.tool)+select('rwTool2',tools,selected.tools?.[0]??0)+
- optionList('predecessor',[[0,'No predecessor'],...s.orders.filter(o=>o.id!==chosen&&o.state>0&&o.state!==5).map(o=>[o.id,'After WO '+o.id])],selected.after)+
+ optionList('predecessor',[[0,'No predecessor'],...s.orders.filter(o=>o.id!==chosen&&o.state!==5&&!o.cancelled).map(o=>[o.id,'After WO '+o.id])],selected.after)+optionList('rwPredecessor2',[[0,'No second predecessor'],...s.orders.filter(o=>o.id!==chosen&&o.state!==5&&!o.cancelled).map(o=>[o.id,'Also after WO '+o.id])],selected.predecessors?.[0]??0)+
  optionList('outage',[[0,'No shutdown window'],...list.filter(w=>w.line===assetLine(s.assets[selected.i])).map(w=>[w.id,'H'+w.from+'–'+w.to])],selected.window)+
  btn('Check conflicts','checkSlot')+btn('Schedule','book','','primary')+'</div><p>Required · '+trades[selected.part%3]+' · '+parts[selected.part]+' · deadline '+date(s,selected.due)+'. Rescheduling clears previous authorization.</p><div id="conflictText"></div>'
  return box('Schedule · '+date(s,from)+' to '+date(s,to),select('period',spans,windowType)+btn('Previous','prevWindow')+btn('Current','thisWindow')+btn('Next','nextWindow')+btn('Request due PM','allPM')+btn('Work orders','go','Work orders')+
@@ -229,7 +257,11 @@ function planner(){
  return '<div class="jobline"><b>WO '+o.id+' · '+tag(o.i)+'</b><div class="track" data-job="'+o.id+'"><button title="'+technician(s.staff[o.tech])+' · '+date(s,startOf(o))+' · '+o.duration+' h" data-a="editSlot" data-v="'+o.id+'" draggable="'+(o.state<3)+'" style="left:'+left+'%;width:'+width+'%;background:'+(o.state===5?'#607285':flags?.critical.length?'#ae4022':o.kind==='Repair'?'#be6724':'#00756b')+'">'+o.duration+'h</button></div></div>'
  }).join('')+'</div></div>'+(scheduled.length?'':'<p>No jobs booked in this period.</p>'))+
  box('Plan work · '+pending.length+' awaiting start',editor)+
- box('Resource leveling and critical path',field('rwLevelStart',Math.max(s.h,from),s.h)+field('rwLevelHours',168,1,8760)+btn('Preview optimized assignments','coreLevelPreview')+btn('Apply feasible schedule','coreLevelApply','','primary')+btn('Analyze critical path','coreCPM')+'<p>Preview is reversible; only the apply action commits approved feasible jobs. Frozen baselines are never silently overwritten.</p><div id="rwLevelResults"></div>')+
+ box('Resource-constrained scheduling and critical path',field('rwLevelStart',Math.max(s.h,from),s.h)+field('rwLevelHours',168,1,8760)+
+ '<p>Optimization minimizes explicit training planning points: priority-weighted unplanned work, 8× weighted late hours, weighted wait, estimated cost / $1,000 and distinct scheduled-production outage line-hours. Search exhaustively for ≤4 jobs / ≤48 h when within the evaluation budget; otherwise show a feasible incumbent and lower bound.</p><label><input type="checkbox" id="rwStrictWindows"> Require a shutdown window for planned work</label>'+
+ btn('Preview optimized assignments','coreLevelPreview')+btn('Apply feasible schedule','coreLevelApply','','primary')+btn('Analyze critical path','coreCPM')+
+ '<h4>Emergency replanning</h4><p>Releases unstarted lower-priority planned jobs only in the selected horizon. Optionally allow explicit exceptions for authorized work and frozen baselines. Any affected documented permit requires re-review before execution.</p><label><input type="checkbox" id="rwAllowAuthorized"> Include authorized work; reauthorize before start</label> <label><input type="checkbox" id="rwAllowFrozen"> Permit frozen-baseline exceptions (recorded)</label>'+
+ btn('Preview emergency replan','coreEmergencyPreview')+btn('Apply emergency replan','coreEmergencyApply','','primary')+'<p>Preview never changes the campaign. Apply recomputes and validates against the current schedule; no approved work starts automatically.</p><div id="rwLevelResults"></div>')+
  box('Weekly baseline · '+date(s,baseline),count?'Closed within week · '+done+' of '+count+' ('+pct(done/count)+')'+table('Order|Frozen hour|Latest hour|Change|Status',s.frozen[baseline].map(r=>{
  const o=s.orders[r.id-1]
  return [r.id,r.when,o.when,o.when-r.when,stages[o.state]]
@@ -237,12 +269,12 @@ function planner(){
  box('Capacity forecast · shifts start at 07:00',field('ShiftHours',c.shift,1,24)+field('DaysPerWeek',c.days,1,7)+field('ProductivePercent',c.utilization,1,100)+btn('Update capacity','capacity')+
  '<p>Working days start on Monday. Off-shift work requires overtime approval. Check trade coverage in Workforce.</p>'+
  table('Crew|Available h|Productive h|Assigned h|Remaining h|Load',loads.map((l,i)=>[technician(s.staff[i]),l.hours,num(l.net),l.load,num(l.net-l.load),l.load>l.net?'Over capacity':l.net?pct(l.load/l.net):'Off shift'])))+
- capacityReport(from,to)+box('Schedule exceptions',table('Recorded|WO|Previous start|New start',(s.exceptions||[]).slice().reverse().map(e=>[date(s,e.at),e.id,date(s,e.from),date(s,e.to)])))+
+ capacityReport(from,to)+box('Schedule exceptions',table('Recorded|WO|Previous start|New start',(s.exceptions||[]).slice().reverse().map(e=>[date(s,e.at),e.id,date(s,e.from),e.deferred?'Deferred / exception':date(s,e.to)])))+
  box('Production windows',field('WindowLine',assetLine(s.assets[id]),1,10)+field('FromHour',s.h,s.h)+field('ToHour',s.h+8,s.h+1)+btn('Add window','window')+
  table('Line|Start|Finish|Hours',list.map(w=>[w.line,date(s,w.from),date(s,w.to),w.to-w.from])))
 }
 function previewSlot(apply){
- const o=s.orders[chosen-1],p={tech:val('worker'),helpers:[val('rwHelper1'),val('rwHelper2')].filter(x=>x>=0),when:val('StartHour'),tool:val('tool'),tools:[val('rwTool2')].filter(Boolean),after:val('predecessor'),window:val('outage')}
+ const o=s.orders[chosen-1],p={tech:val('worker'),helpers:[val('rwHelper1'),val('rwHelper2')].filter(x=>x>=0),when:val('StartHour'),tool:val('tool'),tools:[val('rwTool2')].filter(Boolean),after:val('predecessor'),predecessors:[val('rwPredecessor2')].filter(Boolean),window:val('outage')}
  const r=conflicts(s,o,p)
  const messages=[...r.critical,...r.warnings]
  $('conflictText').innerHTML=tip('Finish H'+r.end+' · '+(messages.join(' ')||'No conflicts found.'))
@@ -321,7 +353,7 @@ function stockPage(){
  table('WO|Asset|Due|Material assignment',x.pending.map(o=>[o.id,tag(o.i),date(s,o.due),btn(o.reserved?'Release':'Reserve','reserve',o.id)])))+
  box('ABC and XYZ analysis',table('Part|Annual demand value|ABC|Issues|CV|XYZ',rows.map(r=>[parts[r.i],money(r.annualValue),r.abc,r.issued,pct(r.cv),r.xyz]))+
  '<p>Annual demand value ranks items into A, B and C using cumulative shares before each item of 80% and 95%. XYZ uses the coefficient of variation of 12 consecutive 730-hour issue counts. X ≤ 50%, Y ≤ 100%, Z above 100%. A full year with positive demand is required.</p>')+
- box('Stock movements',table('Date|Part|Change|Balance|Source',(s.moves||[]).slice(-100).reverse().map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,esc(r)])))+storesExtra(s,sku)
+ box('Stock movements',table('Date|Part|Change|Balance|Source',(s.moves||[]).slice(-100).reverse().map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,esc(r)])))+storesExtra(s,sku)+warehouseUI(s,sku)
 }
 
 function purchasePage(){
@@ -386,6 +418,7 @@ function plotSignal(values,maxX,xLabel,title){
  return '<svg viewBox="0 0 545 228"><text x="62" y="17">'+title+'</text>'+[0,.25,.5,.75,1].map(q=>'<path d="M63 '+y(low+q*(high-low))+'h456" stroke="#d8e1ea"/><text x="55" text-anchor="end" y="'+(y(low+q*(high-low))+4)+'">'+num(low+q*(high-low),2)+'</text><text x="'+(63+456*q)+'" text-anchor="middle" y="200">'+num(q*maxX)+'</text>').join('')+'<polyline stroke="#116f98" fill="none" stroke-width="1.3" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/><text x="252" y="222">'+xLabel+'</text></svg>'
 }
 function capture(){
+ signalData=null
  if(!hiddenSignal)defect=val('signal')
  const rpm=(val('rpm')+15)*60,channel=val('channel');let t
  try{t=advancedTrace({rpm,mode:defect,fs:[1024,2048,4096,8192][val('sampleRate')],n:[1024,2048,4096,8192][val('sampleCount')],elements:val('RollingElements'),ratio:val('DiameterRatio'),angle:val('ContactAngle'),axis:val('Axis'),mount:val('Mount'),location:val('Location'),seed:s.initial})}catch(e){$('signalPlots').textContent=e.message;return}
@@ -407,6 +440,7 @@ function capture(){
 function pfPage(a){
  return box('Potential to functional failure · '+asset(id),'<p>A deterioration mechanism first becomes detectable at P. At F the equipment loses its required function. An alarm must leave enough time to arrange an intervention. Find an interval that balances detection, risk and cost.</p>'+
  select('method',['Vibration · 120 h','Thermal · 72 h','Oil · 168 h','Operator round · 24 h'])+btn('Load training case','method')+
+ '<label style="display:block;max-width:100%;margin:4px 0">Optional fitted detection profile <select id="pfCalProfile" style="display:block;width:min(100%,440px);min-width:0"><option value="0">Teaching assumptions</option>'+ (s.calibrationRecords||[]).filter(r=>r.asset===a.i&&r.kind==='detection').map(r=>'<option value="'+r.id+'">#'+r.id+' · '+esc(r.instrument)+' · '+esc(r.category)+'</option>').join('')+'</select></label>'+btn('Load calibration assumptions','pfUseCalibration')+'<div id="pfCalibrationNote"></div>'+
  '<div>'+field('PFhours',120)+field('Variation',20,0,90)+field('Sensitivity',90,0,100)+field('FalseAlarm',3,0,100)+field('LeadHours',24,0,2000)+'</div>'+
  '<p>Variation is a uniform ± percentage about P–F hours. Sensitivity and false alarm probability are percentages per check. Lead time includes parts and labor preparation.</p>'+
  field('CheckCost',32)+field('PlannedCost',2850)+field('BreakdownCost',14500)+
@@ -426,10 +460,13 @@ function runPF(){
  tip('Lowest simulated cost · '+best.every+' h at '+money(best.cost)+' per episode. Timely detection '+pct(best.timely/best.runs)+'.')+
  table('Interval h|Detected|Timely|Late|Missed|False alarms|Mean lead h¹|Mean cost|Schedule',pfRows.map(r=>[r.every,pct(r.detected/r.runs),pct(r.timely/r.runs),r.late,r.missed,r.alarms,num(r.margin),money(r.cost),btn('Draft','draftPF',r.every)]))+
  '<p>¹ Among detections only. Counts cover 500 episodes. Draft opens a calendar checklist for review. It leaves existing deadlines unchanged until saved.</p>'+btn('Export study','pfDownload')
- recordAnalysisEvidence('pf','single-technology detection study')
+ const calibration=(s.calibrationRecords||[]).find(x=>x.id===Number($('pfCalProfile')?.value)&&x.asset===id&&x.kind==='detection')
+ const d=calibration?.result,matched=d&&Math.abs(d.meanPF-opt.pf)<1e-8&&Math.abs(100*Math.sqrt(3)*d.sdPF/d.meanPF-opt.spread)<1e-8&&Math.abs(d.sensitivity*100-opt.sensitivity)<1e-8&&Math.abs(d.falseAlarm*100-opt.falseAlarm)<1e-8
+ if(matched)$('pfResults').innerHTML+=tip('Evidence-linked profile #'+calibration.id+' ('+esc(calibration.category)+'); results are a synthetic uniform-window study based on sample estimates, not field validation.')
+ recordAnalysisEvidence('pf',matched?'single-technology calibrated profile #'+calibration.id:'single-technology detection study')
 }
 
-function recordAnalysisEvidence(kind,method){const runs=(s.academyRuns??=[]);runs.push({kind,h:s.h,i:id,method:String(method).replaceAll('&','and')});if(runs.length>160)runs.shift();save()}
+function recordAnalysisEvidence(kind,method,extra={}){const runs=(s.academyRuns??=[]);runs.push({kind,h:s.h,i:id,method:String(method).replaceAll('&','and'),...extra});if(runs.length>160)runs.shift();save()}
 let lifeRows=[]
 function lifePage(){
  return box('Lifetime worksheet · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+
@@ -470,7 +507,7 @@ function analyzeLife(){
 }
 
 function content(a){
- if(['Home','Guided day','Baseline comparison','Help Guide','Scorecard','Corporate portfolio','Career','Challenges','Instructor','Campaigns','Reports'].includes(tab))return managementUI.page(tab)
+ if(['Home','Guided day','Clock & calendar','Baseline comparison','Help Guide','Scorecard','Corporate portfolio','Career','Challenges','Instructor','Campaigns','Reports'].includes(tab))return managementUI.page(tab)
  switch(tab){
  case 'Plant overview':return overview(a)
  case 'Asset register':return assetRegisterUI(s,a,{newAsset:coreNewAsset,...coreAssetFilters})
@@ -489,9 +526,9 @@ function content(a){
  case 'Workforce':return staffPage()
  case 'Stores':return stockPage()
  case 'Purchasing':return purchasePage()
- case 'P–F study':return pfPage(a)
- case 'Lifetime data':return lifePage()
- case 'Diagnostic lab':return diagnosticPage(a)
+ case 'P–F study':return pfPage(a)+calibrationPanel(s,a)
+ case 'Lifetime data':return lifePage()+referencePanel('lifetime',s)+calibrationPanel(s,a)
+ case 'Diagnostic lab':return diagnosticPage(a)+calibrationPanel(s,a)
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab')+btn('Export full condition history','historyCSV')+'<p>'+ (a.readingArchive?.count||0)+' archived observations; most recent '+a.readings.length+' displayed. Full exact readings remain available for export.</p>')+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return renderFinance(s,id)+box('Existing reliability upgrade · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))
  default:return learning(a)
@@ -504,7 +541,7 @@ function learning(a){
  case 'Shift meeting':return renderMeeting(s)
  case 'TPM':case 'Failure analysis':return riskView(s,id,tab)+box(tab==='Shift meeting'?'Shift briefing':tab==='TPM'?'Operator improvement board':'Investigation · '+asset(id),'<p>'+jobs().length+' open jobs · '+s.assets.filter(due).length+' due assets · '+s.stock.filter(q=>q<5).length+' parts below minimum</p>'+pick(id)+' · '+parts[bad(a)]+' has highest wear. Confirm cause with evidence.'+btn('Readings','go','Condition monitoring')+'<p><input id="action" placeholder="Finding and follow-up" maxlength="160"> '+select('owner',s.staff.map(technician))+field('Deadline',s.h+24,0)+field('Funding',0,0)+btn('Assign','task')+'</p>'+table('Asset|Finding / action|Owner|Deadline|Budget|Status',s.tasks.map((t,i)=>[tag(t.id),esc(t.text),s.staff[t.owner].name,date(s,t.deadline),money(t.amount),t.closed?'Closed':btn(t.deadline<s.h?'Overdue · close':'Close','close',i)])))+box('Evidence log',summary())
  case 'FMEA & RCM':return riskView(s,id,tab)+box('Failure Mode and Effects Analysis · '+asset(id),select('failure',parts)+field('Severity',7,1,10)+field('Occurrence',4,1,10)+field('Detection',5,1,10)+btn('Assess','risk')+tip('Risk priority number = S × O × D. Review severe effects independently. Use condition monitoring for detectable wear and interval service for age-related wear. Review hidden protective functions separately.')+table('Asset|Part|S|O|D|RPN|Decision',s.risks.map(r=>[pick(r.i),parts[r.part],...r.x,r.x.reduce((x,y)=>x*y),btn('Review plan','riskPlan',r.i)])))
- case 'Statistics':case 'Experiments':return (tab==='Statistics'?statsWorkbook():experimentalProtocols(s.initial,s,a))+btn('Analyze censored lifetimes','go','Lifetime data')+box('Weibull age replacement · '+asset(id),'<p>Compare preventive and failure costs including lost contribution. Model assumes independent, as-new renewals. Enter illustrative shape β and scale η or fit the recorded failure intervals.</p>'+field('Shape',3.2)+field('Scale',2500)+field('Preventive',2850)+field('Failure',14500)+field('PlannedHours',2,0,1000)+field('RepairHours',10,0,1000)+field('LossRate',900,0,1000000)+field('AgeLow',24,1,50000)+field('AgeHigh',15000,2,1000000)+btn('Calculate','calc','','primary')+btn('Fit complete intervals','fit')+btn('Fit including open interval','fitCensored')+tip('Observed intervals (h) · '+(a.lives.join(', ')||'No failures yet')+'. Active interval '+a.life+' h is right-censored. Complete-only estimates exclude this interval and may be biased. The simulated wear process includes maintenance effects.')+'<div id="results"></div>')+box('Strategy trial · independent copy',field('Hours',720,1,8760)+btn('Compare policies','compare')+'<p>Compare three policies on identical starting equipment over the selected horizon. For this trial, service is instantaneous, PM costs $2,850 and failures cost $14,500. Campaign funds stay unchanged.</p><div id="comp"></div>')
+ case 'Statistics':case 'Experiments':return (tab==='Statistics'?statsWorkbook()+referencePanel('stats',s):experimentalProtocols(s.initial,s,a)+calibrationPanel(s,a))+btn('Analyze censored lifetimes','go','Lifetime data')+box('Weibull age replacement · '+asset(id),'<p>Compare preventive and failure costs including lost contribution. Model assumes independent, as-new renewals. Enter illustrative shape β and scale η or fit the recorded failure intervals.</p>'+field('Shape',3.2)+field('Scale',2500)+field('Preventive',2850)+field('Failure',14500)+field('PlannedHours',2,0,1000)+field('RepairHours',10,0,1000)+field('LossRate',900,0,1000000)+field('AgeLow',24,1,50000)+field('AgeHigh',15000,2,1000000)+btn('Calculate','calc','','primary')+btn('Fit complete intervals','fit')+btn('Fit including open interval','fitCensored')+tip('Observed intervals (h) · '+(a.lives.join(', ')||'No failures yet')+'. Active interval '+a.life+' h is right-censored. Complete-only estimates exclude this interval and may be biased. The simulated wear process includes maintenance effects.')+'<div id="results"></div>')+box('Strategy trial · independent copy',field('Hours',720,1,8760)+btn('Compare policies','compare')+'<p>Compare three policies on identical starting equipment over the selected horizon. For this trial, service is instantaneous, PM costs $2,850 and failures cost $14,500. Campaign funds stay unchanged.</p><div id="comp"></div>')
  default:return ''
  }
 }
@@ -535,27 +572,26 @@ function download(name,content,type='text/plain'){
 }
 const halt=()=>{clearTimeout(timer);timer=null;$('play').textContent='▶ Run'}
 function run(hours){
- halt();
- if(Number.isFinite(hours)&&hours<1){
-  let minutes=Math.max(1,Math.round(hours*60)),stopped=false
-  s.minute??=0
-  while(minutes--){s.minute++;if(s.minute===60){s.minute=0;const paused=advanceAll();if(paused){stopped=true;break}}}
-  render();note(stopped?'Paused for review · '+s.events[0][1]:'Minute clock advanced; production and wear update at whole-hour boundaries.');return
- }
- remaining=hours
- const timed=hours===Infinity,n=timed?Math.max(1,val('speed')):48
+ halt();lastRunPause=''
+ const timed=hours===Infinity
+ for(const plant of allSites())clockControl(plant).lastRunStart=plant.h
+ remaining=timed?Infinity:Math.max(1,Math.round(hours*60))
  function tick(){
- let stopped=false
- for(let j=0;j<n&&remaining>0;j++){remaining--;const paused=advanceAll();if(paused){stopped=true;break}}
- if(stopped||remaining===0){halt();note(stopped?'Paused for review · '+s.events[0][1]:'Period complete · See Reports for your results.')}
- else timer=setTimeout(tick,timed?(val('speed')?1000:3600000):20)
- render()
+  const speed=val('speed'),batch=timed?(speed===0?1:Math.max(1,speed)*60):48*60
+  const requested=Math.min(remaining,batch),advanced=advanceClock(requested)
+  remaining-=advanced
+  if(lastRunPause||remaining<=0||advanced===0){
+   halt();for(const plant of allSites())dailySnapshot(plant,lastRunPause?'Interrupted run':'Completed run')
+   note(lastRunPause?'Paused for review · '+lastRunPause:'Period complete · Automatic report recorded.')
+  }else timer=setTimeout(tick,timed?(speed===0?60000:1000):20)
+  render()
  }
  $('play').textContent='Running'
- timer=setTimeout(tick,timed?(val('speed')?1000:3600000):0)
+ if(!timed&&remaining<60)tick()
+ else timer=setTimeout(tick,timed?(val('speed')?1000:60000):0)
 }
 $('play').onclick=()=>run(Infinity)
-$('pause').onclick=()=>{halt();note('Paused at '+date(s))}
+$('pause').onclick=()=>{halt();for(const plant of allSites())dailySnapshot(plant,'Manual pause');save();note('Paused at '+date(s)+' · Report recorded')}
 $('advance').onclick=()=>run(calendarDuration(s,$('span').value))
 $('span').innerHTML=[1,8,24,168,'month','quarter','year','five','ten',0.25,1/60].map((h,i)=>'<option value="'+h+'">'+['Hour','Shift · 8 h','Day','Week','Calendar month','Calendar quarter','Calendar year','5 calendar years','10 calendar years','15 minutes','1 minute'][i]+'</option>').join('')
 $('interrupt').onchange=()=>{s.pause=$('interrupt').checked;save()}
@@ -568,13 +604,15 @@ document.addEventListener('click',e=>{
  const {a,v}=b.dataset,i=+v
  halt();note('')
  const unit=s.assets[id]
+ if(a.startsWith('rwRef')||a.startsWith('rwCal')){const result=referenceAction(a,s,unit);if(result.handled){if(result.save)save();return}}
  if(a.startsWith('mg')){managementUI.handle(a,v);return}
  if(ensureManagement(rootCampaign).mode==='career'){
-  const raw={upgrade:[4500,9],approve:[s.requests?.[i-1]?.amount??s.requests?.[i-1]?.cost??0,5],hire:[1500+(Number($('newSkill')?.value||0)+1)*500,5],task:[Number($('Funding')?.value||0),3],shutdown:[0,5],entCapital:[investments[i]?.capital??0,9],entExpense:[Number($('entExpense')?.value||0),5],entRenewBudget:[Number($('entRenewal')?.value||0),10],entSupportHire:[8000,7],entMeetingAction:[Number($('entFunding')?.value||0),3]}[a]
+  const raw={coreWhApprovePurchase:[s.warehouse?.purchaseRequests?.find(x=>x.id===i)?.amount??0,5],coreWhCoreRebuild:[Number($('whRepairCost')?.value||0),5],entAdvancedOperatingFunding:[Number($('entOperatingFunding')?.value||0),10],upgrade:[4500,9],approve:[s.requests?.[i-1]?.amount??s.requests?.[i-1]?.cost??0,5],hire:[1500+(Number($('newSkill')?.value||0)+1)*500,5],task:[Number($('Funding')?.value||0),3],shutdown:[0,5],entCapital:[investments[i]?.capital??0,9],entExpense:[Number($('entExpense')?.value||0),5],entRenewBudget:[Number($('entRenewal')?.value||0),10],entSupportHire:[8000,7],entMeetingAction:[Number($('entFunding')?.value||0),3]}[a]
   const o=a==='work'?s.orders[i-1]:null
   const rule=raw||(o?.state===1&&$('ok'+i)?.checked?[o.estimatedCost??0,5]:null)
   if(rule){const guard=authorize(rootCampaign,a+'-'+(Number.isFinite(i)?i:v)+'-'+id+'-site'+activeSite,rule[0],rule[1]);if(!guard.ok){if(activeSite)selectSite(0);tab='Career';render();return note(guard.reason)}}
  }
+ if(handleWarehouse(s,a,v,{state:()=>s,render,note,download}))return
  if(handleRiskAction({s,i:id,select:j=>{id=j},render,note},a,v))return
  if(a.startsWith('ent')){const r=enterpriseAction(s,a,v,id,sku,person);if(r.handled){if(r.selectSku!=null)sku=r.selectSku;note(r.message);render();return}}
  switch(a){
@@ -600,6 +638,31 @@ document.addEventListener('click',e=>{
   if(!confirm('Record simulated disposal? This preserves the retired asset history.'))return
   const err=retireMaster(s,s.assets[i],true,val('rwSalvage'));if(err)return note(err)
   log(s,tag(i)+' disposal recorded');note('Disposal recorded.');break
+ }
+ case 'coreOemTemplate':case 'coreCalTemplate':return download(a==='coreOemTemplate'?'oem-template.json':'calibration-template.json',JSON.stringify(a==='coreOemTemplate'?oemTemplate(s,unit):calibrationTemplate(s),null,2),'application/json')
+ case 'coreOemImport':case 'coreCalImport':{
+  const file=$(a==='coreOemImport'?'rwOemFile':'rwCalibrationFile')?.files?.[0],campaign=s,target=unit
+  if(!file||file.size>65536)return note('Select a JSON reference file of at most 64 KiB.')
+  file.text().then(async text=>{
+   let digest=''
+   if(globalThis.crypto?.subtle)try{digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),x=>x.toString(16).padStart(2,'0')).join('')}catch{}
+   if(s!==campaign)return
+   const result=a==='coreOemImport'?importOEM(s,target,text,{fileName:file.name,sha256:digest}):importCalibration(s,target,text,{fileName:file.name,sha256:digest})
+   if(!result)log(s,tag(target.i)+' user reference data imported and schema validated')
+   note(result||'Reference imported; review before applying.');render()
+  }).catch(()=>note('Cannot read the reference file.'))
+  return
+ }
+ case 'coreOemApprove':{
+  if(!confirm('Apply or withdraw this user-supplied OEM record in the training simulation? Authenticity and applicability must be reviewed by the user.'))return
+  const err=activateOEM(s,unit,i);if(err)return note(err);log(s,tag(id)+' OEM training applicability revised');note('Training inspection source updated.');break
+ }
+ case 'coreOemPlan':{
+  if(!confirm('Adopt the approved documented maintenance recommendation into the simulated plan?'))return
+  const err=adoptOEMService(s,unit,i);if(err)return note(err);log(s,tag(id)+' documented PM recommendation adopted');note('Approved training recommendation adopted.');break
+ }
+ case 'coreCalApprove':{
+  const err=activateCalibration(s,unit,i);if(err)return note(err);log(s,tag(id)+' instrument correction selection updated');note('Training reference correction selection updated.');break
  }
  case 'coreDocAdd':case 'coreDocDownload':case 'coreDocArchive':{
   const [kind,index,docid]=v.split('-'),record=kind==='asset'?s.assets[+index]:s.orders[+index-1],doc=record?.documents?.find(d=>d.id===+docid)
@@ -639,13 +702,17 @@ document.addEventListener('click',e=>{
   const o=request(s,previous.i);o.followUp=previous.id;o.documented=true;o.approval='Pending';o.requestedBy='Maintenance planner';o.scope='Follow-up to WO '+previous.id+(previous.scope?' · '+previous.scope:'')
   o.priority=previous.priority;o.serviceType=previous.serviceType||'replace';o.materials=requiredMaterials(previous);o.failureCode=previous.failureCode||'Unknown';o.causeCode='Unverified';o.remedyCode=previous.remedyCode||'Replace';o.documentRef=previous.documentRef||'';coreEditRequest=o.id;tab='Work orders';log(s,'WO '+o.id+' reopened as follow-up to '+previous.id);note('Review the new follow-up request.');break
  }
- case 'coreLevelPreview':case 'coreLevelApply':{
-  const from=val('rwLevelStart'),horizon=val('rwLevelHours'),apply=a==='coreLevelApply'
-  if(apply&&!confirm('Apply feasible schedule assignments to the pending orders? Frozen weeks remain unchanged.'))return
-  const result=levelSchedule(s,from,horizon,apply)
+ case 'coreLevelPreview':case 'coreLevelApply':case 'coreEmergencyPreview':case 'coreEmergencyApply':{
+  const from=val('rwLevelStart'),horizon=val('rwLevelHours'),apply=a.endsWith('Apply'),emergency=a.startsWith('coreEmergency'),strictWindows=$('rwStrictWindows').checked,allowFrozen=emergency&&$('rwAllowFrozen').checked,includeAuthorized=emergency&&$('rwAllowAuthorized').checked
+  if(apply&&!confirm(emergency?'Apply the emergency replan? Released and changed work will require fresh authorization; approved exceptions are recorded.':'Apply feasible schedule assignments to the pending orders? Frozen weeks remain unchanged.'))return
+  const opts={apply,strictWindows,allowFrozen,includeAuthorized}
+  const result=emergency?emergencyReplan(s,from,horizon,opts):optimizeSchedule(s,from,horizon,opts)
   if(result.error)return note(result.error)
-  if(apply){log(s,result.scheduled.length+' orders resource leveled');render()}
-  $('rwLevelResults').innerHTML=tip(result.scheduled.length+' feasible · '+result.unplanned.length+' without feasible assignment.')+table('WO|Start|Finish|Crew|Estimated cost',result.scheduled.map(o=>[o.id,date(s,o.when),date(s,o.when+o.duration),[o.tech,...o.helpers].map(j=>esc(s.staff[j].name)).join(' / '),money(o.cost)]))+table('Unplanned WO|Reason',result.unplanned.map(o=>[o.id,esc(o.reason)]))
+  if(apply){log(s,result.scheduled.length+' orders resource leveled'+(emergency?' · emergency replan':''));render()}
+  const q=result.metrics
+  $('rwLevelResults').innerHTML=tip(esc(result.solver)+' · '+result.scheduled.length+' feasible · '+result.unplanned.length+' unplanned. Objective '+num(q.objective,2)+' points · lower bound '+num(result.lowerBound,2)+' · gap upper bound '+num(result.gap,2)+'%. '+(result.exact?'Global optimum proven for this modeled instance.':'Not proven globally optimal.'))+
+  table('Planning metric|Result',[['Estimated cost',money(q.cost)],['Weighted late hours',num(q.weightedTardiness)],['Weighted wait hours',num(q.weightedWait)],['Lost scheduled production line-hours',num(q.lostLineHours)],['Unscheduled penalty',num(q.unscheduledPenalty)],['Search nodes / evaluations',result.visits+' / '+result.evaluations]])+
+  table('WO|Start|Finish|Crew|Estimated cost',result.scheduled.map(o=>[o.id,date(s,o.when),date(s,o.when+o.duration),[o.tech,...o.helpers].map(j=>esc(s.staff[j].name)).join(' / '),money(o.cost)]))+table('Unplanned WO|Reason',result.unplanned.map(o=>[o.id,esc(o.reason)]))+(result.changes.length?table('Released WO|Previous start|Proposed start|Authorization',result.changes.map(o=>[o.id,date(s,o.oldStart),o.newStart==null?'Deferred / awaiting planning':date(s,o.newStart),'Re-review required'])):'')
   save();return
  }
  case 'coreCPM':try{
@@ -677,7 +744,7 @@ document.addEventListener('click',e=>{
   if(o)tab='Work orders'
   break
  }
- case 'checksCSV':return download('inspections.csv',['Asset,Triggered,Deadline,Completed,Inspector,Task,Value,Unit,Result,WO,Timely',...audit(s).records.flatMap(r=>r.items.map(j=>[tag(r.i),date(s,r.trigger),date(s,r.deadline),date(s,r.at),s.staff[r.owner].name,checks[j][0],r.values[j+1],checks[j][1],r.defects.includes(j)?'Fail':'Pass',r.wo||'',r.at<=r.deadline].join(',')))].join('\n'),'text/csv')
+ case 'checksCSV':return download('inspections.csv',['Asset,Triggered,Deadline,Completed,Inspector,Task,Raw,Value,Unit,Limit,Direction,Source,Calibration,Result,WO,Timely',...audit(s).records.flatMap(r=>r.items.map(j=>{const e=r.limitEvidence?.find(x=>x.j===j);return [tag(r.i),date(s,r.trigger),date(s,r.deadline),date(s,r.at),s.staff[r.owner].name,checks[j][0],r.rawValues?.[j+1]??r.values[j+1],r.values[j+1],checks[j][1],e?.limit??checks[j][2],e?.direction??(checks[j][3]==='above'?'min':'max'),e?.source??'Trainer limit',e?.calibration??'',r.defects.includes(j)?'Fail':'Pass',r.wo||'',r.at<=r.deadline].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')}))].join('\n'),'text/csv')
  case 'forecastCSV':{
  const start=origin??week(s.h)
  return download('capacity.csv',['From,Until,Available hours,Assigned hours,Extra hours,Lost capacity t',...forecast(s,start,start+windows[windowType]).map(r=>[date(s,r.start),date(s,r.end),r.net,r.demand,r.shortfall,r.lost].join(','))].join('\n'),'text/csv')
@@ -748,6 +815,7 @@ document.addEventListener('click',e=>{
  const row=[[120,90,32],[72,85,18],[168,92,45],[24,70,8]][val('method')]
  ;['PFhours','Sensitivity','CheckCost'].forEach((k,j)=>$(k).value=row[j]);$('pfResults').textContent='';return
  }
+ case 'pfUseCalibration':{const r=(s.calibrationRecords||[]).find(x=>x.id===val('pfCalProfile')&&x.asset===id&&x.kind==='detection');if(!r)return note('Select a saved compatible detection calibration.');const d=r.result,spread=100*Math.sqrt(3)*d.sdPF/d.meanPF;if(!(d.meanPF>0&&d.meanPF<=2000&&spread<=90)){ $('pfCalibrationNote').textContent='Recorded spread or mean exceeds the teaching uniform model limits; revise the P–F model instead of clipping evidence.';return} $('PFhours').value=d.meanPF;$('Variation').value=spread;$('Sensitivity').value=d.sensitivity*100;$('FalseAlarm').value=d.falseAlarm*100;$('pfCalibrationNote').textContent='Calibrated assumptions from record #'+r.id+': sample mean P–F, uniform approximation matching sample SD, sensitivity and false alarm rate. Check confidence bounds in calibration record. No live policy changed.';return}
  case 'pfRun':return runPF()
  case 'pfCombined':{try{let methods=[[90,3,32],[85,2,18],[92,4,45],[70,5,8]].map((r,j)=>({interval:val('MultiInterval'+j),sensitivity:r[0],falseAlarm:r[1],check:r[2],enabled:$('multiMethod'+j).checked})).filter(m=>m.enabled);let r=combinedDetectionStudy({pf:val('PFhours'),spread:val('Variation'),lead:val('LeadHours'),repair:val('PlannedCost'),failure:val('BreakdownCost'),seed:s.initial,methods});$('multiResult').innerHTML=table('Episodes|Detected|Timely|Late|Missed|False alarms|Mean lead h|Cost per episode',[[r.runs,pct(r.detected/r.runs),pct(r.timely/r.runs),r.late,r.missed,r.alarms,num(r.margin),money(r.cost)]])+tip('Check whether the improved timely detection justifies inspection demand. Review the labor and inventory constraints before drafting a plan.');recordAnalysisEvidence('pf','combined-technology detection study')}catch(err){$('multiResult').textContent=err.message}return}
  case 'pfTrend':{try{let rows=unit.readings.slice(-24).map(r=>[r[0],r[4]]);let t=trendFit(rows);let last=rows.at(-1)[0],now=t.intercept+t.slope*last;let rul=t.slope<0?Math.max(0,(20-now)/t.slope):null;$('pfTrendResult').innerHTML=table('Readings|Slope %/h|R²|Current fitted health|Estimated h to 20%',[[rows.length,num(t.slope,5),num(t.r2,3),num(now),rul==null?'No degrading slope':num(rul,1)]])+tip('Use this exploratory estimate only with stable operating conditions and enough consistent data; interventions and nonlinear wear invalidate extrapolation.')}catch(e){$('pfTrendResult').textContent='Need at least three distinct, varying health readings. Advance the campaign and retry.'}return}
@@ -767,7 +835,7 @@ document.addEventListener('click',e=>{
  case 'oilInterpret':{try{const r=oilReview(unit.wear[0],28+1.65*unit.wear[0],val('ViscosityChange'),val('Moisture'),val('Particles4'),val('Particles6'),val('Particles14'));$('oilResults').innerHTML=tip('ISO 4406-style cleanliness classification: '+esc(r.iso))+table('Finding|Interpretation',r.flags.map((v,j)=>[j+1,esc(v)]))+'<p>'+esc(r.advice)+'</p>'}catch(e){$('oilResults').textContent=e.message}return}
  case 'instrumentMeasure':{let [n,m,v,u,l]=instrumentsFor(s,unit)[val('instrumentPick')],e=val('ReferenceError');if(!Number.isFinite(e)||Math.abs(e)>20){$('instrumentResult').textContent='Enter −20% to +20% reference error.';return}let read=v*(1+e/100),loc=$('instrumentLocation').selectedOptions[0].textContent;$('instrumentResult').innerHTML=table('Instrument|Measurement point|Reference|Observed with error|Review',[[n,esc(loc),num(v,3)+' '+u,num(read,3)+' '+u,l==null?'Reference only':read>l?'Above illustrative limit':'Monitor']])+tip('Compare probe calibration, measurement location and setup before diagnosing.');return}
  case 'statLoad':return statLoad()
- case 'statRun':if(statRun(fitLife,s.initial))recordAnalysisEvidence('statistics',$('statMethod').selectedOptions[0].textContent);return
+ case 'statRun':if(statRun(fitLife,s.initial)){const method=$('statMethod').selectedOptions[0].textContent,rows=$('statData').value.trim().split(/\r?\n/).filter(x=>x.trim());const nums=rows.flatMap(x=>x.trim().split(/[,;\s]+/).map(Number));recordAnalysisEvidence('statistics',method,{rowCount:rows.length,...(/block diagram|RBD/i.test(method)&&nums.length<=20&&nums.every(Number.isFinite)?{values:nums}:{})})}return
  case 'statCSV':return download('statistical-data.csv',statisticalCSV(),'text/csv')
  case 'statPNG':graphPNG('statReport').catch(e=>note(e.message));return
  case 'expLoad':return expLoad(s,unit)
@@ -781,7 +849,7 @@ document.addEventListener('click',e=>{
  case 'expPNG':graphPNG('expReport').catch(e=>note(e.message));return
  case 'lifePNG':graphPNG('lifeReport').catch(e=>note(e.message));return
  case 'optimizationPNG':graphPNG('results').catch(e=>note(e.message));return
- case 'capture':return capture()
+ case 'capture':capture();if(signalData)recordAnalysisEvidence('diagnostics','vibration capture',{rpm:signalData.rpm});return
  case 'survey':{
  const data=instrumentsFor(s,unit)
  if(unit.surveys?.at(-1)?.h===s.h)return note('A survey is already recorded for this hour.')
@@ -798,7 +866,7 @@ document.addEventListener('click',e=>{
  case 'releaseLot':note(release(s,s.deliveries[i])||'Inspection recorded. Passing units released.');break
  case 'warranty':note(warranty(s,i)||'Warranty replacement due in 24 hours.');break
  case 'claimLot':note(claim(s,s.deliveries[i])||'Replacement shipment booked.');break
- case 'qualifyVendor':(s.suspended??={})[i]=!s.suspended?.[i];break
+ case 'qualifyVendor':{const decision=s.suspended?.[i]?'Reinstate':'Suspend';const error=reviewSupplier(s,i,decision,'Qualification control decision from purchasing screen');if(error)return note(error);note('Supplier qualification review recorded.');break}
  case 'upgrade':if(unit.upgraded)return note('Already installed.');if(sum(s.cost)+4500>s.budget)return note('Insufficient maintenance funds.');unit.upgraded=true;s.cost[3]+=4500;break
  case 'npv':{
  const n=val('Years'),r=val('Rate')/100
@@ -867,6 +935,6 @@ document.addEventListener('change',async e=>{
  }catch{note('Cannot restore this backup. Use an unedited ReliabilityWorks JSON file.')}
 })
 render()
-import('./plant.mjs?v=rw3').then(({factory})=>{
+import('./plant.mjs?v=rw5').then(({factory})=>{
  draw=factory($('mill'),i=>{if(Number.isInteger(i)&&i>=0&&i<s.assets.length){id=i;render()}});render()
 }).catch(()=>{$('mill').hidden=true;note('3D unavailable. Select equipment using the line buttons.')})

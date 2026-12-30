@@ -1,6 +1,6 @@
 // Matched, independent experimental runs of a stylized component/line renewal model.
 // Inputs and outputs are modeling assumptions, not recommendations for real service.
-import {tCritical} from './analytics.mjs?v=rw3'
+import {tCritical} from './analytics.mjs?v=rw5'
 const avg=x=>x.reduce((a,b)=>a+b,0)/x.length,sd=x=>Math.sqrt(x.reduce((a,b)=>a+(b-avg(x))**2,0)/(x.length-1))
 const base={policy:0,interval:800,lubrication:250,load:85,inspection:120,restoration:.85,skill:2,stock:85,redundancy:0,staff:2,monitor:0,quality:1,backlog:24,replacement:0,shutdown:72,budget:Infinity,shape:2.5,induced:3,autonomous:0,improvement:0}
 export const protocols=[
@@ -26,13 +26,13 @@ export const protocols=[
  ['Reliability improvement','Improvement (0 none, 1 upgrade)',0,1,1,'improvement',0,1,'A reliability investment reduces wear and failure exposure.']
 ].map(([name,unit,baseline,a,b,factor,min,max,note],id)=>({id,name,unit,baseline,a,b,factor,min,max,note}))
 export function stream(seed){let state=seed>>>0;return()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)+.5)/4294967296}
-function config(protocol,value){let c={...base};if(protocol.id===0)c.policy=value;else{c.policy=1;c[protocol.factor]=['restoration','quality'].includes(protocol.factor)?value/100:value}if(protocol.id===4||protocol.id===10)c.policy=2;return c}
+function config(protocol,value,calibration){let c={...base,eta:calibration?.scale??2500};if(calibration)c.shape=calibration.shape;if(protocol.id===0)c.policy=value;else{c.policy=1;c[protocol.factor]=['restoration','quality'].includes(protocol.factor)?value/100:value}if(protocol.id===4||protocol.id===10)c.policy=2;return c}
 function trial(c,horizon,rnd){
  let h=0,cost=(c.monitor?4500:0)+(c.redundancy?6000:0)+(c.replacement?8500:0)+(c.improvement?4500:0),failures=0,pm=0,outage=0,loss=0,checks=0,stockouts=0,good=0,induced=false
  const fixedCrewCost=horizon*(c.staff*1.15+(c.autonomous?.35:0));cost+=fixedCrewCost
  let lifeIndex=0
  while(h<horizon&&lifeIndex++<10000){
-  let eta=2500*c.quality*(85/c.load)**1.3*(1+(c.autonomous?.20:0)+(c.improvement?.35:0))*Math.min(1.2,(250/c.lubrication)**.15)*(.8+.2*c.restoration)
+  let eta=c.eta*c.quality*(85/c.load)**1.3*(1+(c.autonomous?.20:0)+(c.improvement?.35:0))*Math.min(1.2,(250/c.lubrication)**.15)*(.8+.2*c.restoration)
   if(lifeIndex===1)eta*=c.replacement?1:.68
   let lifetime=eta*(-Math.log(rnd()))**(1/c.shape)
   if(induced)lifetime=Math.min(lifetime,12)
@@ -58,12 +58,12 @@ function trial(c,horizon,rnd){
  }
  return {cost:cost+loss,direct:cost,loss,failures,pm,outage,good,stockouts,checks,availability:1-outage/horizon}
 }
-export function runProtocol({protocol,values,horizon,replications,seed}){
- const p=protocols[protocol];if(!p||!Array.isArray(values)||values.length!==3||values.some(v=>!Number.isFinite(v)||v<p.min||v>p.max)||!Number.isInteger(horizon)||horizon<24||horizon>87600||!Number.isInteger(replications)||replications<3||replications>200||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('Check factor settings, 24–87,600 h, 3–200 replications and integer seed.')
+export function runProtocol({protocol,values,horizon,replications,seed,calibration=null}){
+ if(calibration&&(!Number.isFinite(calibration.shape)||calibration.shape<.2||calibration.shape>8||!Number.isFinite(calibration.scale)||calibration.scale<24||calibration.scale>10000000))throw Error('Calibration exceeds supported independent-model bounds (shape 0.2–8, scale 24–10,000,000 h).');const p=protocols[protocol];if(!p||!Array.isArray(values)||values.length!==3||values.some(v=>!Number.isFinite(v)||v<p.min||v>p.max)||!Number.isInteger(horizon)||horizon<24||horizon>87600||!Number.isInteger(replications)||replications<3||replications>200||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error('Check factor settings, 24–87,600 h, 3–200 replications and integer seed.')
  const integer=['policy','redundancy','monitor','replacement','autonomous','improvement','skill','staff'];if(integer.includes(p.factor)&&values.some(v=>!Number.isInteger(v)))throw Error('This factor requires integer levels.')
- const rows=values.map((value,index)=>{let samples=Array.from({length:replications},(_,i)=>trial(config(p,value),horizon,stream((seed+Math.imul(i+1,0x9e3779b1))>>>0)));let metrics=Object.fromEntries(Object.keys(samples[0]).map(k=>[k,avg(samples.map(v=>v[k]))]));return {index,value,samples,metrics}})
+ const rows=values.map((value,index)=>{let samples=Array.from({length:replications},(_,i)=>trial(config(p,value,calibration),horizon,stream((seed+Math.imul(i+1,0x9e3779b1))>>>0)));let metrics=Object.fromEntries(Object.keys(samples[0]).map(k=>[k,avg(samples.map(v=>v[k]))]));return {index,value,samples,metrics}})
  const reference=rows[0].samples
  rows.forEach(r=>{let d=r.samples.map((a,i)=>a.cost-reference[i].cost),m=avg(d),se=sd(d)/Math.sqrt(d.length),half=tCritical(d.length-1)*se;r.delta=m;r.se=se;r.low=m-half;r.high=m+half})
  const recommendation=rows.reduce((a,b)=>b.metrics.cost<a.metrics.cost?b:a)
- return {protocol:p,horizon,replications,seed,rows,recommendation}
+ return {protocol:p,horizon,replications,seed,calibration,rows,recommendation}
 }

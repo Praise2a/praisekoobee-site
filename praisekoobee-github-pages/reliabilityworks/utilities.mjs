@@ -24,10 +24,10 @@ const random=u=>(u.rng=(Math.imul(u.rng,1664525)+1013904223)>>>0)/4294967296
 export function ensureUtilities(s){
  const e=s.enterprise
  if(!e)return null
- if(e.utilities?.v===1)return e.utilities
+ if(e.utilities?.v===1){const u=e.utilities;if(!u.kitOrders){u.kitOrders=[];for(const x of u.systems){x.kits??=2;x.inspections??=[]}}return u}
  return e.utilities={v:1,enabled:true,seedStart:s.h,rng:((s.initial||247)^0x81d4562f)>>>0,
-  systems:utilitySpecs.map((x,i)=>({i,health:x.health,hours:0,downHours:0,failures:0,services:0,spend:0,lastService:s.h,failed:false,offline:false,alerted:false})),
-  jobs:[],events:[],affectedLineHours:0,plannedAffectedLineHours:0,bySystem:utilitySpecs.map(()=>0),backup:{hours:24,max:24,automatic:true,used:0}}
+  systems:utilitySpecs.map((x,i)=>({i,health:x.health,hours:0,downHours:0,failures:0,services:0,spend:0,lastService:s.h,failed:false,offline:false,alerted:false,kits:2,inspections:[]})),
+  jobs:[],events:[],kitOrders:[],affectedLineHours:0,plannedAffectedLineHours:0,bySystem:utilitySpecs.map(()=>0),backup:{hours:24,max:24,automatic:true,used:0}}
 }
 const available=x=>!!x&&!x.failed&&!x.offline
 export function utilityBlocks(s,line){
@@ -87,6 +87,8 @@ export function startUtility(s,id){
  if(!x||j.status!=='Authorized')return 'The utility work is not authorized.'
  if(u.jobs.filter(v=>v.status==='In progress').length>=2)return 'Both contracted utility specialist teams are assigned.'
  if(sum(s.cost)+j.estimate>s.budget)return 'Insufficient maintenance funding.'
+ if(j.kind==='Corrective repair'&&x.kits<1)return 'No modeled corrective material kit; requisition and await receipt.'
+ if(j.kind==='Corrective repair')x.kits--
  j.status='In progress';j.started=s.h;j.end=s.h+j.duration;j.actual=j.estimate
  x.offline=true;x.spend+=j.actual
  s.cost[0]=(s.cost[0]||0)+j.actual
@@ -118,9 +120,9 @@ export function utilityHour(s,before){
  if(!u?.enabled||!snapshot)return false
  let alert=false
  if(before.status?.production){
-  const blocked=snapshot.blocked||[]
+  const blocked=(snapshot.blocked||[]).map((reasons,i)=>before.lineResults?.some(r=>r.line===i+1&&!r.blocked&&!r.decision.allow)?[]:reasons)
   u.affectedLineHours+=blocked.filter(x=>x.length).length
-  u.plannedAffectedLineHours=(u.plannedAffectedLineHours||0)+(snapshot.plannedBlocked||[]).filter(Boolean).length
+  u.plannedAffectedLineHours=(u.plannedAffectedLineHours||0)+(snapshot.plannedBlocked||[]).filter((v,i)=>v&&blocked[i]?.length).length
   for(const reasons of blocked)for(const i of reasons)u.bySystem[i]++
  }
  if(snapshot.backup){u.backup.hours=Math.max(0,u.backup.hours-1);u.backup.used++;if(!u.backup.hours){activity(s,'Emergency power coverage exhausted','Normal power must be restored; backup line coverage is no longer available');alert=true}}
@@ -140,6 +142,25 @@ export function utilityHour(s,before){
   }
   if(utilityDue(s,x.i)&&!x.alerted){x.alerted=true;activity(s,d.name+' service due','Review condition and maintenance plan')}
  }
+ for(const j of u.kitOrders)if(!j.received&&s.h>=j.eta){j.received=s.h;u.systems[j.i].kits+=j.qty;activity(s,spec(j.i).name+' material kits received',j.qty+' kits in modeled utility stores')}
  for(const j of u.jobs)if(j.status==='In progress'&&j.end<=s.h){j.status='Awaiting verification';activity(s,spec(j.i).name+' work complete','Awaiting authorized simulated handback');alert=true}
  return alert
+}
+
+export function inspectUtility(s,i,note=''){
+ const u=ensureUtilities(s),x=u?.systems[i]
+ if(!x)return 'Select a utility system.'
+ x.inspections.push({h:s.h,condition:x.health,available:available(x),signal:spec(i).signal,note:String(note).slice(0,160)})
+ if(x.inspections.length>120)x.inspections.shift()
+ return ''
+}
+export function orderUtilityKits(s,i,qty,expedite=false){
+ const u=ensureUtilities(s),x=u?.systems[i],d=spec(i)
+ if(!x||!Number.isInteger(qty)||qty<1||qty>5)return 'Select a utility and 1–5 material kits.'
+ const amount=Math.round(d.repairCost*.12*qty*(expedite?1.4:1))
+ if(sum(s.cost)+amount>s.budget)return 'Insufficient maintenance funds.'
+ s.cost[5]=(s.cost[5]||0)+amount
+ u.kitOrders.push({id:u.kitOrders.length+1,i,qty,amount,h:s.h,eta:s.h+(expedite?6:24)})
+ activity(s,d.name+' material kits requested',qty+' modeled kits · due H'+u.kitOrders.at(-1).eta)
+ return ''
 }

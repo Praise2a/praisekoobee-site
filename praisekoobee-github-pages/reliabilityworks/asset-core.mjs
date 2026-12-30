@@ -61,6 +61,7 @@ export function assetMaster(s,a){
 function safeText(v,n=100){return String(v??'').trim().slice(0,n)}
 function validatedMaster(s,p){
  const m={name:safeText(p.name),type:Number(p.type),line:Number(p.line),department:safeText(p.department),manufacturer:safeText(p.manufacturer),model:safeText(p.model),serial:safeText(p.serial),installed:safeText(p.installed),replacement:Number(p.replacement),acquisitionCost:Number(p.acquisitionCost??p.replacement),installationCost:Number(p.installationCost??0),annualOperatingCost:Number(p.annualOperatingCost??0),criticality:p.criticality,team:Number(p.team),manual:safeText(p.manual),drawing:safeText(p.drawing),notes:safeText(p.notes,350)}
+ if(Object.values(m).some(v=>typeof v==='string'&&/[<>]/.test(v)))return 'Asset master fields cannot contain HTML markup.'
  if(!m.name||!equipmentNames[m.type]||!Number.isInteger(m.line)||m.line<1||m.line>10||!m.department||!m.manufacturer||!m.serial||!m.model||!/^\d{4}-\d\d-\d\d$/.test(m.installed)||!Number.isFinite(Date.parse(m.installed))||Date.parse(m.installed)>Date.parse(s.start+'T00:00:00Z')+s.h*3600000||!Number.isFinite(m.replacement)||m.replacement<0||m.replacement>1e9||![m.acquisitionCost,m.installationCost,m.annualOperatingCost].every(n=>Number.isFinite(n)&&n>=0&&n<=1e9)||!['A','B','C'].includes(m.criticality)||![0,1,2].includes(m.team))return 'Complete the asset name, department, manufacturer, serial, model, installation date, valid replacement value and assigned team.'
  for(const [key,lo,hi] of [['temperature',-20,65],['moisture',0,100],['dust',.1,3],['lubrication',0,100],['alignment',0,100],['installation',0,100],['maintenance',0,100],['operator',0,100]]){
   const value=Number(p[key]);if(!Number.isFinite(value)||value<lo||value>hi)return 'Check the '+key+' training environment value.';m[key]=value
@@ -109,6 +110,13 @@ export function deterioration(a,j,load,variation){
  return (.014+.023*variation)*p[j]*(load/100)**2*(a.upgraded?.65:1)*(a.capitalWear??1)*env*lubrication*alignment*quality/(a.quality?.[j]||1)
 }
 export function failureHazard(a){
+ // Optional user-selected teaching distribution replaces only the stochastic failure term.
+ // Keep the independent wear-based deterministic failure condition in the engine.
+ const f=a.trainingHazard
+ if(f&&Number.isFinite(f.shape)&&f.shape>0&&Number.isFinite(f.scale)&&f.scale>0){
+  const t=Math.max(1,a.life||1),delta=(t/f.scale)**f.shape-((t-1)/f.scale)**f.shape
+  return Math.max(0,Math.min(1,-Math.expm1(-Math.max(0,delta))))
+ }
  const h=100-Math.max(0,100-Math.max(...a.wear)),p=profile(a)
  // The age-based hazard is bounded to retain deterministic campaign simulation and
  // prevent an unrealistic guaranteed failure of an otherwise newly refurbished asset.
@@ -221,4 +229,103 @@ const manuals=[
 export function trainingManual(a){
  const [name,purpose,mode,checks,verification]=manuals[assetType(a)]
  return {name,purpose,mode,checks,verification,steps:['Review the current equipment state, service history and intended function.','Select approved simulated inspection evidence and compare with the relevant training limits.','Create a planned work request for unresolved findings, review resources, safety authorization and possible production effects.','Only authorize a qualified simulation crew. Record completion findings and verify readiness before returning to service.'],disclaimer:'Fictional training instructions; never use these values or this simulated workflow as a real maintenance, electrical, lifting or energy-isolation procedure.'}
+}
+
+// User-supplied OEM and calibration data. Schema validation and approval are
+// recorded; document authenticity remains the user's responsibility. No OEM
+// limits or calibration certificates are fabricated by this simulator.
+export const measurementCatalog=[
+ ['temperature','Temperature','°C','max',80,-100,1000],['vibration','Vibration','mm/s','max',4.5,0,500],
+ ['oilParticles','Oil particles','ppm','max',150,0,1e7],['health','Equipment health','%','min',35,0,100],
+ ['noise','Noise','dBA','max',75,0,200],['referenceError','Reference error','%','max',2,0,100],
+ ['leakage','Leakage','mL/min','max',3,0,1e6],['speedDeviation','Speed deviation','%','max',5,0,100],
+ ['lubricant','Lubricant level / condition','%','min',65,0,100],['alignment','Mounting / alignment deviation','mm','max',3.5,0,1e4],
+ ['electrical','Electrical imbalance','%','max',4,0,100],['coolingTemperature','Cooling return temperature','°C','max',78,-100,1000]
+]
+const textValue=(v,max=160)=>typeof v==='string'&&v.trim()&&v.trim().length<=max&&!/[<>]/.test(v)&&!/^(?:tbd|replace|example|placeholder|unknown)$/i.test(v.trim())
+const isoDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00Z').toISOString().slice(0,10)===v
+const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase()
+const matchOEM=(s,a,o)=>{const m=assetMaster(s,a);return same(m.manufacturer,o.manufacturer)&&same(m.model,o.model)&&(!o.serial||same(m.serial,o.serial))}
+function boundedJson(raw){if(typeof raw==='object'&&raw)return raw;if(typeof raw!=='string'||new TextEncoder().encode(raw).length>65536)throw Error('Use a JSON document of at most 64 KiB.');return JSON.parse(raw)}
+export function oemTemplate(s,a){const m=assetMaster(s,a);return {schema:'rw-oem-1',manufacturer:m.manufacturer,model:m.model,serial:m.serial,documentTitle:'',documentReference:'',revision:'',issuedDate:'',source:'',limits:[{measurement:'temperature',unit:'°C',direction:'max',value:null}],serviceRecommendation:null,notes:''}}
+export function calibrationTemplate(s){return {schema:'rw-calibration-1',records:[{instrumentId:'',measurement:'temperature',unit:'°C',referenceValue:null,observedValue:null,tolerance:null,referenceStandard:'',certificateReference:'',checkedHour:s.h,validHours:8760,engineer:''}]}}
+export function importOEM(s,a,raw,{fileName='',sha256=''}={}){
+ let data
+ try{data=boundedJson(raw)}catch{return 'Invalid JSON OEM document or file too large.'}
+ if(!data||data.schema!=='rw-oem-1'||!operational(a)||!matchOEM(s,a,data))return 'OEM schema or asset manufacturer/model/serial mismatch.'
+ if(![data.manufacturer,data.model,data.documentTitle,data.documentReference,data.revision,data.source].every(v=>textValue(v))||!isoDate(data.issuedDate)||data.serial&&!textValue(data.serial))return 'Document title, reference, revision, issue date and provenance are required.'
+ if(!Array.isArray(data.limits)||data.limits.length>measurementCatalog.length||(!data.limits.length&&!data.serviceRecommendation))return 'Provide at least one supported inspection limit or a service recommendation.'
+ const limits=[]
+ for(const x of data.limits){
+  const m=measurementCatalog.find(z=>z[0]===x?.measurement)
+  if(!m||limits.some(y=>y.measurement===m[0])||x.unit!==m[2]||x.direction!==m[3]||typeof x.value!=='number'||!Number.isFinite(x.value)||x.value<m[5]||x.value>m[6])return 'Each OEM limit must have a unique supported measurement, correct unit/direction and finite valid value.'
+  limits.push({measurement:m[0],unit:m[2],direction:m[3],value:x.value})
+ }
+ let service=null
+ if(data.serviceRecommendation){
+  const x=data.serviceRecommendation,config={policy:x.policy,interval:x.interval,basis:x.basis,threshold:x.threshold,lead:x.lead,service:x.service,operatingLimit:x.operatingLimit??500,owner:0,tool:0}
+  const temp=structuredClone(a),err=configureStrategy(s,temp,config)
+  if(err||!textValue(x.documentSection||'',120))return 'Service recommendation must have a valid simulator strategy, meter, interval, activity and document section. '+(err||'')
+  service={...config,documentSection:x.documentSection}
+ }
+ if(!limits.length&&!service)return 'Import has no usable limit or PM recommendation.'
+ const records=a.oemRecords??=[]
+ if(records.length>=50)return 'OEM revision record limit (50) reached.'
+ records.push({id:records.length+1,at:s.h,manufacturer:data.manufacturer.trim(),model:data.model.trim(),serial:data.serial?.trim()||'',documentTitle:data.documentTitle.trim(),documentReference:data.documentReference.trim(),revision:data.revision.trim(),issuedDate:data.issuedDate,source:data.source.trim(),fileName:safeText(fileName,160),sha256:/^[a-f0-9]{64}$/i.test(sha256)?sha256.toLowerCase():null,limits,service,notes:safeText(data.notes,1000),status:'Imported; authenticity unverified'})
+ return ''
+}
+export function approvedOEM(s,a){
+ const o=a.oemRecords?.find(x=>x.id===a.oemActive)
+ return o?.status==='Training application approved'&&matchOEM(s,a,o)?o:null
+}
+export function activateOEM(s,a,id){
+ const o=a.oemRecords?.find(x=>x.id===id)
+ if(!o||!matchOEM(s,a,o))return 'Choose an imported record matching the active equipment.'
+ if(a.plan?.trigger!=null)return 'Close the currently triggered inspection before changing approved limits.'
+ if(a.oemActive===id){delete a.oemActive;o.status='Withdrawn';o.withdrawnAt=s.h;return ''}
+ const previous=approvedOEM(s,a);if(previous){previous.status='Superseded';previous.supersededAt=s.h}
+ a.oemActive=id;o.status='Training application approved';o.approvedAt=s.h
+ return ''
+}
+export function adoptOEMService(s,a,id){
+ const o=approvedOEM(s,a)
+ if(!o||o.id!==id||!o.service)return 'Approve a matching imported OEM record that contains a service recommendation.'
+ const err=configureStrategy(s,a,o.service)
+ if(err)return err
+ const source={record:o.id,reference:o.documentReference,revision:o.revision,section:o.service.documentSection}
+ a.servicePlan.source=source;a.serviceRevisions.at(-1).source=source
+ return ''
+}
+export function importCalibration(s,a,raw,{fileName='',sha256=''}={}){
+ let data
+ try{data=boundedJson(raw)}catch{return 'Invalid calibration JSON document.'}
+ if(!data||data.schema!=='rw-calibration-1'||!Array.isArray(data.records)||!data.records.length||data.records.length>50||!operational(a))return 'Provide 1–50 calibration records with the rw-calibration-1 schema.'
+ const proposed=[]
+ for(const x of data.records){
+  const m=measurementCatalog.find(y=>y[0]===x?.measurement)
+  if(!m||x.unit!==m[2]||![x.instrumentId,x.referenceStandard,x.certificateReference,x.engineer].every(v=>textValue(v))||![x.referenceValue,x.observedValue,x.tolerance].every(v=>typeof v==='number'&&Number.isFinite(v))||x.referenceValue<m[5]||x.referenceValue>m[6]||x.observedValue<m[5]||x.observedValue>m[6]||x.tolerance<=0||x.tolerance>m[6]-m[5]||!Number.isInteger(x.checkedHour)||x.checkedHour<0||x.checkedHour>s.h||!Number.isInteger(x.validHours)||x.validHours<1||x.validHours>87600)return 'Invalid calibration measurement, units, references, tolerance, checked hour or validity period.'
+  const error=x.observedValue-x.referenceValue
+  proposed.push({instrumentId:x.instrumentId.trim(),measurement:m[0],unit:m[2],referenceValue:x.referenceValue,observedValue:x.observedValue,tolerance:x.tolerance,error,pass:Math.abs(error)<=x.tolerance+1e-9,referenceStandard:x.referenceStandard.trim(),certificateReference:x.certificateReference.trim(),checkedHour:x.checkedHour,validUntil:x.checkedHour+x.validHours,engineer:x.engineer.trim(),fileName:safeText(fileName,160),sha256:/^[a-f0-9]{64}$/i.test(sha256)?sha256.toLowerCase():null})
+ }
+ const records=a.calibrationRecords??=[]
+ if(records.length+proposed.length>250)return 'Calibration record limit (250) reached.'
+ for(const x of proposed)records.push({...x,id:records.length+1,importedAt:s.h})
+ return ''
+}
+export function activateCalibration(s,a,id){
+ const r=a.calibrationRecords?.find(x=>x.id===id)
+ if(!r)return 'Calibration record not found.'
+ // A stale calibration can be corrected while a checklist is open; the
+ // accepted measurement stores the exact calibration revision used.
+ const active=a.activeCalibrations??={}
+ if(active[r.measurement]===id){delete active[r.measurement];return ''}
+ if(!r.pass||s.h>r.validUntil)return 'Calibration failed or expired. Select a valid passing instrument reference check.'
+ active[r.measurement]=id;r.approvedAt=s.h
+ return ''
+}
+export function inspectionMeasure(s,a,j,raw){
+ const m=measurementCatalog[j],o=approvedOEM(s,a),limit=o?.limits.find(x=>x.measurement===m?.[0]),r=a.calibrationRecords?.find(x=>x.id===a.activeCalibrations?.[m?.[0]])
+ if(!m)return {value:raw,limit:null,direction:null,source:'Unknown',calibration:null}
+ const stale=!!r&&(!r.pass||s.h>r.validUntil),value=r&&!stale?raw-r.error:raw
+ return {raw,value,limit:limit?.value??m[4],direction:limit?.direction??m[3],source:limit?o.documentReference+' rev '+o.revision:'Illustrative trainer limit',oem:limit?o.id:null,calibration:r?.id??null,calibrationError:r&&!stale?r.error:null,stale,blocked:stale?'Selected instrument correction has expired or failed; resolve the calibration before accepting this inspection.':''}
 }

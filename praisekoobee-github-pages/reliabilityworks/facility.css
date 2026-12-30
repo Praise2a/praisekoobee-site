@@ -39,3 +39,28 @@ body:has(#plant.facility-expanded){overflow:hidden}
 #plant .facility-read select{background:#d9edf0;border-color:#69879a;font-size:12px;padding:5px}
 #plant .facility-read button{font-size:12px}
 #plant .facility-read span{flex:1;min-width:160px;color:#d1ede9}
+/* Live logistics and hands-on virtual maintenance practical. */
+#plant .facility-logistics,#plant .facility-practical{padding:10px 14px;background:#213e4e;color:#edf8fb;border-top:1px solid #577789;font-size:12px;line-height:1.45;min-width:0}
+#plant .facility-logistics[hidden],#plant .facility-practical[hidden]{display:none!important}
+#plant .facility-logistics-title,#plant .facility-practical-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;color:#bce8dc;margin-bottom:8px;font-size:12px}
+#plant .facility-logistics-title span,#plant .facility-practical-title span{color:#d1e3eb}
+#plant .facility-logistics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:7px}
+#plant .facility-logistics-card{min-width:0;border:1px solid #638493;border-radius:6px;background:#193342;padding:8px}
+#plant .facility-logistics-card b{color:#b9eade;display:block}
+#plant .facility-logistics-card ul{padding-left:15px;margin:5px 0;overflow-wrap:anywhere}
+#plant .facility-logistics-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#plant .facility-logistics button,#plant .facility-practical button{background:#335c70;color:white;border-color:#86a1af;font-size:12px;padding:6px 9px}
+#plant .facility-practical p{margin:5px 0;color:#e9eff4}
+#plant .facility-practical label{color:#e9eff4}
+#plant .facility-practical select{background:#e0edf0;color:#143144;font-size:12px;padding:5px}
+#plant .facility-practice-steps{display:flex;flex-wrap:wrap;gap:5px;padding:3px 0}
+#plant .facility-practice-steps span{border:1px solid #587585;border-radius:5px;background:#173746;color:#c9dce5;padding:5px 7px}
+#plant .facility-practice-steps .current{background:#f4d6a0;color:#32240c;border-color:#f4d6a0;font-weight:bold}
+#plant .facility-practice-steps .done{background:#e1f3eb;color:#124038;border-color:#93cbbd}
+#plant .facility-practice-result{color:#d7f0df;margin-bottom:8px}
+#plant #facilityPracticeMsg:not(:empty){color:#ffcf83;padding:5px 0}
+#plant #facilityProbe{width:79px;background:#e0edf0;color:#143144;font-size:12px;padding:5px}
+#plant.facility-expanded .facility-practical,#plant.facility-expanded .facility-logistics{flex-shrink:0}
+@media(max-width:600px){#plant .facility-logistics,#plant .facility-practical{padding:7px}
+#plant .facility-logistics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#plant .facility-practice-steps span{font-size:11px}}

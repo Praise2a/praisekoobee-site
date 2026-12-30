@@ -1,7 +1,11 @@
 import * as T from './vendor/three.module.min.js'
-import {health,open,tag,inspect} from './engine.mjs?v=rw3'
-import {instrumentsFor} from './diagnostics.mjs?v=rw3'
-import {models,liveModels,departments,weatherLabel,visualShift} from './facility-data.mjs?v=rw3'
+import {health,open,tag,inspect} from './engine.mjs?v=rw5'
+import {instrumentsFor} from './diagnostics.mjs?v=rw5'
+import {models,liveModels,departments,weatherLabel,visualShift} from './facility-data.mjs?v=rw5'
+import {projectYard,ringPositions,gateFor,routeLocation,inboundFork,dispatchFork,maintenanceFork} from './facility-logistics.mjs?v=rw5'
+import {utilitySpecs} from './utilities.mjs?v=rw5'
+import {productionOpen} from './enterprise.mjs?v=rw5'
+import {locationDescriptions,actions,suggestedAction,readLocation,newPractice,advancePractice,practiceFinding,requestDraft,practicalSteps} from './facility-practical.mjs?v=rw5'
 
 const NAMES=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 const C={navy:0x23465a,steel:0x9facb4,teal:0x2f858b,shale:0x466170,orange:0xc97127,yellow:0xedc452,cream:0xcbd4d4,grey:0x7f939a,dark:0x23343d,glass:0x80bfcd,green:0x6fa57b,red:0xb33425}
@@ -15,32 +19,55 @@ const assetName=a=>a.master?.name??NAMES[assetType(a)]
 const lineAssets=(s,a)=>s.assets.filter(q=>assetLine(q)===assetLine(a)&&activeAsset(q))
 function linePositions(s,a){const line=assetLine(a);return Array.from({length:10},(_,j)=>assetType(a)===j?a:s.assets.find(q=>assetLine(q)===line&&assetType(q)===j&&activeAsset(q))||s.assets[(line-1)*10+j])}
 function isDown(s,a){const o=open(s,a.i);return activeAsset(a)&&(a.stop||[3,4].includes(o?.state))}
+const standbyCovered=(s,a)=>a.stop&&a.standbyInstalled&&a.standbyUntil>s.h
+function utilityLineBlocked(s,line){
+ const u=s.enterprise?.utilities;if(!u?.enabled)return false
+ const available=i=>!u.systems[i]?.failed&&!u.systems[i]?.offline
+ const backup=!available(0)&&u.backup?.automatic&&available(6)&&u.backup.hours>0&&utilitySpecs[6].lines.includes(line)
+ return utilitySpecs.some((sp,i)=>i!==6&&sp.lines.includes(line)&&!available(i)&&!(i===0&&backup))
+}
 function condition(a){return !activeAsset(a)?'Retired / disposed':a.stop?'Failed':health(a)<20?'Severely degraded':health(a)<40?'Critical condition':health(a)<60?'Poor condition':health(a)<75?'Degrading':health(a)<90?'Good':'Excellent'}
+const actualWeather=s=>s.enterprise?.events?.some(e=>e.title==='Severe weather'&&e.h<=s.h&&s.h-e.h<4)?'Severe weather / outage':weatherLabel(s.h)
+function weatherCanRain(w){return ['Light rain','Light snow','Severe weather / outage'].includes(w)}
 function colorFor(a){return a.stop?'#ff8780':health(a)<40?'#ffd481':'#a5e9cb'}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 function el(tag,attrs={},content=''){let e=document.createElement(tag);Object.assign(e,attrs);e.innerHTML=content;return e}
 export function factory(canvas,select){
- const root=canvas.closest('#plant'), style=el('link',{rel:'stylesheet',href:'facility.css?v=rw-facility1'})
+ const root=canvas.closest('#plant'), style=el('link',{rel:'stylesheet',href:'facility.css?v=rw5'})
  document.head.append(style)
  canvas.tabIndex=0;canvas.setAttribute('aria-label','Interactive 3D facility. Drag to rotate; use mouse wheel or zoom controls. Equipment and areas can also be selected with the controls.')
  let sceneMode='line',state,index=0,lastMode=0,lastTab='',currentDepartment=0,lastModel=-1,modelOverride=-1,component=0,exploded=false,yaw=.72,pitch=.60,distance=1
- let renderer,scene,cam,sun,hemi,lineScene,campus,modelScene,units=[],pickables=[],spinners=[],crew=[],hoist,forklift,stockTruck,stacks=[],weatherBits=[],buildingLights=[],alarms=[],leaks=[],wearPatches=[],labels=[],modelParts=[],rotors=[],campusTraffic=[],campusWalkers=[],yardGate,workTeams=[],demonstrate=false,frame=0,prev=0,visible=true,raf,resize
- let audioCtx,audioBus,motorGain,alarmGain,sound=false,chosenInstrument='',locationKey=''
+ let renderer,scene,cam,sun,hemi,lineScene,campus,modelScene,practiceTray,units=[],pickables=[],spinners=[],crew=[],hoist,forklift,stockTruck,stacks=[],weatherBits=[],buildingLights=[],alarms=[],leaks=[],wearPatches=[],labels=[],modelParts=[],rotors=[],campusTraffic=[],campusWalkers=[],yardGate,workTeams=[],dockTrucks=[],queueTrucks=[],stagedBundles=[],utilityLamps=[],yardData=null,yardClock=0,lastYardFrame=0,practical=null,practicalAsset=null,demonstrate=false,frame=0,prev=0,visible=true,raf,resize
+ let audioCtx,audioBus,motorGain,alarmGain,sound=false,chosenInstrument='',locationKey='',probeError=0
  const panel=el('div',{className:'facility-controls'})
  const areas=['<option value="-1">Production line</option>','<option value="-2">Whole facility</option>','<option value="-3">Equipment assembly</option>']
  for(const group of [...new Set(departments.map(d=>d.group))])areas.push('<optgroup label="'+group+'">'+departments.map((d,i)=>d.group===group?'<option value="'+i+'">'+esc(d.name)+'</option>':'').join('')+'</optgroup>')
  panel.innerHTML='<label>Facility area<select id="facilityArea" aria-label="Facility area">'+areas.join('')+'</select></label><label>Production line<select id="facilityLine" aria-label="Production line">'+Array.from({length:10},(_,i)=>'<option value="'+i+'">Line '+String(i+1).padStart(2,'0')+'</option>').join('')+'</select></label><label id="facilityModelField" hidden>Equipment model<select id="facilityModel" aria-label="Equipment model"><option value="-1">Selected asset (live)</option>'+models.map((m,i)=>'<option value="'+i+'">'+m.name+'</option>').join('')+'</select></label><button type="button" id="facilityAssemble" aria-pressed="false" hidden>Explode assembly</button><button type="button" id="facilityMotion" aria-pressed="false" hidden>Show operation</button><button type="button" id="facilityLeft" title="Rotate left">↶ Rotate</button><button type="button" id="facilityZoomIn" title="Zoom in">＋</button><button type="button" id="facilityZoomOut" title="Zoom out">－</button><button type="button" id="facilityReset">Reset view</button><button type="button" id="facilitySound" aria-pressed="false">Sound off</button><button type="button" class="facility-expanded-button" id="facilityExpand" aria-expanded="false">Expand view ⛶</button>'
  root.querySelector('.tools').after(panel)
  const info=el('div',{className:'facility-caption'});info.setAttribute('role','status');info.setAttribute('aria-live','polite')
- info.innerHTML='<div><b id="facilityHeading"></b><span id="facilityText"></span> <span id="facilityWork"></span></div><div><b id="facilityShift"></b><span id="facilityWeather"></span></div>'
+ info.innerHTML='<div><b id="facilityHeading"></b><span id="facilityText"></span> <span id="facilityWork"></span><span id="facilityUtility"></span></div><div><b id="facilityShift"></b><span id="facilityWeather"></span></div>'
  canvas.after(info)
  const fallback=el('div',{className:'facility-fallback',hidden:true})
  canvas.after(fallback)
  const comp=el('div',{className:'facility-component',hidden:true})
- comp.innerHTML='<b id="facilityPartTitle"></b><div class="facility-parts" id="facilityPartButtons"></div><span id="facilityPartDetail"></span><div class="facility-read"><label>Instrument <select id="facilityInstrument" aria-label="Inspect with instrument"></select></label><button type="button" id="facilityRead">Collect reading</button><span id="facilityReading" role="status"></span></div>'
- info.after(comp)
+ comp.innerHTML='<b id="facilityPartTitle"></b><div class="facility-parts" id="facilityPartButtons"></div><span id="facilityPartDetail"></span><div class="facility-read"><label>Instrument <select id="facilityInstrument" aria-label="Inspect with instrument"></select></label><label>Probe bias (%) <input id="facilityProbe" type="number" min="-20" max="20" step="0.5" value="0" aria-label="Simulated probe bias"></label><button type="button" id="facilityRead">Collect reading</button><span id="facilityReading" role="status"></span></div>'
+ const yardDesk=el('div',{className:'facility-logistics',hidden:true})
+ yardDesk.innerHTML='<div class="facility-logistics-title"><b>YARD / MATERIAL MOVEMENT</b><span>Read-only live campaign projection · animations are illustrative</span></div><div id="facilityLogistics" class="facility-logistics-grid"></div><div class="facility-logistics-links"><button type="button" id="facilityPurchasing">Open purchasing</button><button type="button" id="facilityDispatch">Open production</button><button type="button" id="facilityStores">Open stores</button><button type="button" id="facilityUtilityDesk" hidden>Open utilities</button></div>'
+ info.after(yardDesk);yardDesk.after(comp)
+ const practicalDesk=el('div',{className:'facility-practical',hidden:true})
+ practicalDesk.innerHTML='<div class="facility-practical-title"><b>Interactive maintenance practical</b><span>Virtual teaching model · no actual work authorization</span></div><div id="facilityPractical"></div>'
+ comp.after(practicalDesk)
  const $=id=>document.getElementById(id)
  function resetCamera(){yaw=sceneMode==='campus'?.25:.70;pitch=sceneMode==='campus'?1.03:.60;distance=1}
+ function navigateFacility(page){
+  if(root.classList.contains('facility-expanded'))expand(false)
+  const b=[...document.querySelectorAll('nav button')].find(n=>n.dataset.v===page)
+  if(b)b.click()
+ }
+ $('facilityPurchasing').onclick=()=>navigateFacility('Purchasing')
+ $('facilityDispatch').onclick=()=>navigateFacility('Production')
+ $('facilityStores').onclick=()=>navigateFacility('Stores')
+ $('facilityUtilityDesk').onclick=()=>{navigateFacility('Production');[...document.querySelectorAll('#page h3')].find(h=>h.textContent.includes('Utilities control room'))?.scrollIntoView({block:'start'})}
  function setArea(value){
   sceneMode=value===-1?'line':value===-2?'campus':value===-3?'model':'department'
   if(value>=0){currentDepartment=value;const d=departments[value];if(d.asset!==null&&state)select(linePositions(state,state.assets[index])[d.asset].i)}
@@ -68,15 +95,51 @@ export function factory(canvas,select){
   const row=items.find(r=>r[0]===key)
   return row?[row[1],row[2],row[3],row[4]]:null
  }
- $('facilityInstrument').onchange=e=>chosenInstrument=e.target.value
+ $('facilityInstrument').onchange=e=>chosenInstrument=e.target.value;$('facilityProbe').onchange=e=>{probeError=Number(e.target.value)}
  $('facilityRead').onclick=()=>{
   const a=state.assets[index],name=$('facilityInstrument').value
   if(modelOverride>=0)return
-  const r=readInstrument(a,name);if(!r)return
-  a.facilityChecks??=[];a.facilityChecks.push({h:state.h,location:component,instrument:name,value:r[1],unit:r[2],signal:r[0],limit:r[3]});if(a.facilityChecks.length>100)a.facilityChecks.shift()
+  const raw=readInstrument(a,name);if(!raw)return
+  const r=readLocation(a,state,component,name,raw,Number($('facilityProbe').value))
+  if(!r){$('facilityReading').textContent='Enter a simulated calibration bias between -20% and +20%.';return}
+  a.facilityChecks??=[];a.facilityChecks.push({h:state.h,location:component,instrument:name,...r});if(a.facilityChecks.length>100)a.facilityChecks.shift()
   select(index)
  }
 
+ function persistPractical(a,p){
+  a.facilityPracticals??=[];const i=a.facilityPracticals.findIndex(x=>x.id===p.id);if(i<0)a.facilityPracticals.push(p);else a.facilityPracticals[i]=p
+  if(a.facilityPracticals.length>50)a.facilityPracticals.shift()
+  select(index)
+ }
+ function showPractical(a,m){
+  const isLive=modelOverride<0&&activeAsset(a)
+  practicalDesk.hidden=sceneMode!=='model';const holder=$('facilityPractical')
+  if(practicalAsset!==a){practicalAsset=a;practical=a.facilityPracticals?.at(-1)||null}
+  if(!isLive){holder.innerHTML='<p>Reference assembly: use the model controls to explore parts. Select a live asset to perform and record a virtual maintenance practical.</p>';return}
+  const p=practical,latest=p?practiceFinding(state,p):null
+  if(!p||p.step>=6){
+   holder.innerHTML=(p?'<div class="facility-practice-result"><b>'+esc(p.id)+'</b> · Virtual practice completed. '+(latest?('Linked WO '+latest.order+' · '+(latest.cancelled?'Rejected':latest.state===5?'Closed':(['Requested','Planned','Authorized','In progress','Verify'][latest.state]||'Open'))+(latest.verifiedHealth!=null?(' · Before '+Number(p.beforeHealth).toFixed(1)+'% → verified health '+Number(latest.verifiedHealth).toFixed(1)+'%'):'')):'Draft not yet recorded as a work order.')+'</div>':'')+'<button type="button" id="facilityPracticeStart">Start virtual practical for selected part</button>'
+   $('facilityPracticeStart').onclick=()=>{practical=newPractice(state,a,component);persistPractical(a,practical)}
+   return
+  }
+  const k=p.part,title=m.component[k],reading=a.facilityChecks?.filter(r=>r.location===k).at(-1)
+  const intro='<div class="facility-practice-steps">'+practicalSteps.map((t,j)=>'<span class="'+(j===p.step?'current':j<p.step?'done':'')+'">'+(j+1)+'. '+esc(t)+'</span>').join('')+'</div><p><b>'+esc(title)+'</b> · Baseline wear '+Number(p.baselineWear[k]).toFixed(1)+'% · '+esc(locationDescriptions[k])+'</p>'
+  let body='',action=null
+  if(p.step===0){body='<p>Take a simulated reading at the selected part using a suitable instrument and review its reference and observed value.</p><button type="button" id="facilityPracticeGo">Use recorded reading</button>';action=()=>advancePractice(p,0,{reading})}
+  if(p.step===1){body='<p>Evidence: '+esc(p.observed.instrument)+' · '+Number(p.observed.value).toFixed(2)+' '+esc(p.observed.unit)+'. Review this as a training signal, not a confirmed physical cause.</p><button type="button" id="facilityPracticeGo">Confirm evidence and selected part</button>';action=()=>advancePractice(p,1,{confirm:true})}
+  if(p.step===2){body='<p>Virtual isolation only: this exercise is not a real permit or energy isolation. Use the model to reveal the part and compare its modeled condition.</p><button type="button" id="facilityPracticeGo">Virtually remove selected part</button>';action=()=>{exploded=true;return advancePractice(p,2,{confirm:true})}}
+  if(p.step===3){body='<p>Choose a proposed maintenance activity. The teaching recommendation uses observed wear/status; diagnosis and approval still belong to the CMMS workflow.</p><label>Proposed activity<select id="facilityPracticeChoice">'+actions.map(([k,n])=>'<option value="'+k+'" '+(k===suggestedAction(a,p.part)?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button type="button" id="facilityPracticeGo">Record proposed activity</button>';action=()=>advancePractice(p,3,{choice:$('facilityPracticeChoice').value})}
+  if(p.step===4){body='<p>Restore the conceptual model and review acceptance criteria: appropriate testing, documented findings and qualified simulated authorization. Current asset health has not changed.</p><button type="button" id="facilityPracticeGo">Reassemble virtual model</button>';action=()=>{exploded=false;return advancePractice(p,4,{confirm:true})}}
+  if(p.step===5){body='<p>Send the completed virtual exercise as a detailed CMMS draft. Review and submit it yourself; planning, clearance, execution and verification stay in the normal work-order process.</p><button type="button" id="facilityPracticeGo">Open detailed CMMS draft</button>';action=()=>{const err=advancePractice(p,5);if(err)return err;persistPractical(a,p);const draft=requestDraft(p,m.name,title);navigateFacility('Work orders');document.querySelector('#page [data-a="coreCancelEdit"]')?.click();const set=(id,value)=>{const t=$(id);if(t)t.value=value};set('rwRequestAsset',a.i);set('rwComponent',draft.part);set('rwServiceType',draft.serviceType);set('rwScope',draft.scope);set('rwDocumentRef',draft.documentRef);set('rwRequestedBy','Equipment lab practical');set('rwRemedyCode',({inspect:'Inspect / monitor',condition:'Inspect / monitor',lubricate:'Lubricate / clean',clean:'Lubricate / clean',align:'Align',minor:'Repair',overhaul:'Repair',replace:'Replace'})[draft.serviceType]||'Inspect / monitor');for(let j=0;j<3;j++){const box=$('rwTrade'+j);if(box)box.checked=j===draft.part%3}for(let j=0;j<5;j++)set('rwMaterial'+j,draft.serviceType==='replace'||draft.serviceType==='overhaul'?(j===draft.part?1:0):0);const scope=$('rwScope');if(scope){scope.scrollIntoView({block:'center'});scope.focus()}return null}}
+  holder.innerHTML=intro+body+'<button type="button" id="facilityPracticePart">Focus practice component</button><button type="button" id="facilityPracticeReset">Start over</button><div id="facilityPracticeMsg" role="status"></div>'
+  $('facilityPracticeGo').onclick=()=>{const old=p.step,err=action();if(err){$('facilityPracticeMsg').textContent=err;return}if(old===5)return;component=k;persistPractical(a,p)}
+  $('facilityPracticePart').onclick=()=>{component=k;syncUI();render()}
+  $('facilityPracticeReset').onclick=()=>{practical=newPractice(state,a,component);persistPractical(a,practical)}
+ }
+ function showYard(data){
+  const group=(title,rows,fn)=>'<div class="facility-logistics-card"><b>'+esc(title)+' · '+rows.length+'</b><ul>'+(!rows.length?'<li>No matching campaign record</li>':rows.slice(0,3).map(x=>'<li>'+esc(fn(x))+'</li>').join('')+(rows.length>3?'<li>+'+(rows.length-3)+' more</li>':''))+'</ul></div>'
+  $('facilityLogistics').innerHTML=group('Inbound due ≤24 h',data.inbound,x=>x.label+' · '+x.qty+' '+x.part+' · ETA H'+x.eta)+group('Receiving dock',data.quarantine,x=>x.label+' · '+x.qty+' '+x.part+' · inspection pending')+group('Receipts ≤24 h',data.receipts,x=>x.label+' · H'+x.at+' · '+x.accepted+' accepted')+group('Dispatch staged',data.dispatch,x=>'Order '+x.id+' · '+x.tonnes.toFixed(1)+' t ready (not shipped)')+group('Recorded dispatch ≤24 h',data.shipments,x=>'Order '+x.id+' · '+x.tonnes.toFixed(1)+' t · H'+x.at)+group('Maintenance transfers',data.work,x=>'WO '+x.id+' · '+x.qty+' unit(s) · '+x.status)
+ }
  function audio(on){
   sound=on;$('facilitySound').setAttribute('aria-pressed',String(sound));$('facilitySound').textContent=sound?'Sound on':'Sound off'
   if(!on){if(audioCtx)audioCtx.suspend().catch(()=>{});return}
@@ -96,29 +159,31 @@ export function factory(canvas,select){
   const a=state.assets[index],d=departments[currentDepartment],m=models[modelOverride<0?liveModels[assetType(a)]:modelOverride]
   $('facilityArea').value=sceneMode==='line'?'-1':sceneMode==='campus'?'-2':sceneMode==='department'?String(currentDepartment):'-3'
   $('facilityLine').value=String(assetLine(a)-1)
-  const lab=sceneMode==='model';$('facilityModelField').hidden=!lab;$('facilityAssemble').hidden=!lab;$('facilityMotion').hidden=!lab;$('facilityModel').value=String(modelOverride)
+  const lab=sceneMode==='model';yardData=projectYard(state);yardDesk.hidden=lab||sceneMode==='line';if(!yardDesk.hidden)showYard(yardData);$('facilityUtilityDesk').hidden=!(sceneMode==='department'&&d.group==='Utilities'&&state.enterprise?.utilities);$('facilityModelField').hidden=!lab;$('facilityAssemble').hidden=!lab;$('facilityMotion').hidden=!lab;$('facilityModel').value=String(modelOverride)
   $('facilityAssemble').setAttribute('aria-pressed',String(exploded));$('facilityAssemble').textContent=exploded?'Reassemble':'Explode assembly';$('facilityMotion').setAttribute('aria-pressed',String(demonstrate));$('facilityMotion').textContent=demonstrate?'Stop operation demo':'Show operation'
   comp.hidden=!lab
-  $('facilityHeading').textContent=lab?m.name+(modelOverride<0?' · '+tag(index):' · Reference assembly'):sceneMode==='campus'?'Northline · Facility map':sceneMode==='department'?d.name:'Line '+String(assetLine(a)).padStart(2,'0')+' · '+assetName(a)
-  const healthText=condition(a)+' · '+Math.round(health(a))+'% health'+(isDown(state,a)?' · unavailable':'')
+  $('facilityHeading').textContent=lab?(modelOverride<0?assetName(a)+' · '+m.name+' teaching assembly · '+tag(index):m.name+' · Reference assembly'):sceneMode==='campus'?'Northline · Facility map':sceneMode==='department'?d.name:'Line '+String(assetLine(a)).padStart(2,'0')+' · '+assetName(a)
+  const healthText=condition(a)+' · '+Math.round(health(a))+'% health'+((isDown(state,a)||utilityLineBlocked(state,assetLine(a)))?' · unavailable':'')
   $('facilityText').textContent=lab?(modelOverride<0?healthText:'Illustrative model • no additional campaign asset'):sceneMode==='campus'?'33 departments · Choose a department in the list or select its bay on the map.':sceneMode==='department'?d.purpose+(d.asset!==null?' · '+healthText:' · Illustrative support facility'):healthText+' · Select equipment or use the line buttons.'
   const liveJobs=state.orders.filter(o=>[3,4].includes(o.state)&&(sceneMode==='campus'||assetLine(state.assets[o.i])===assetLine(a)))
  $('facilityWork').textContent=liveJobs.length?' · '+liveJobs.length+' active work / verification record'+(liveJobs.length===1?'':'s'):''
- $('facilityShift').textContent=visualShift(state.h)+' · '+String((state.h+7)%24).padStart(2,'0')+':00'
-  $('facilityWeather').textContent='Training weather: '+weatherLabel(state.h)
+  const utility=sceneMode==='department'&&d.group==='Utilities'?state.enterprise?.utilities?.systems?.[currentDepartment-12]:null
+  $('facilityUtility').textContent=utility?' · '+Math.round(utility.health)+'% modeled utility health · '+(utility.failed?'Unavailable / failed':utility.offline?'Service offline':'Available'):sceneMode==='campus'&&state.enterprise?.utilities?.systems?' · '+state.enterprise.utilities.systems.filter(u=>u.failed||u.offline).length+' utility systems unavailable':''
+ $('facilityShift').textContent=visualShift(state.h)+' · '+String((state.h+7)%24).padStart(2,'0')+':'+String(state.minute||0).padStart(2,'0')
+  $('facilityWeather').textContent='Training weather: '+actualWeather(state)
   if(lab){
    $('facilityPartTitle').textContent='Interactive inspection locations · '+(modelOverride<0?'Live wear records':'Reference functions')
    $('facilityPartButtons').innerHTML=m.component.map((part,j)=>'<button type="button" data-part="'+j+'" aria-pressed="'+(component===j)+'">'+esc(part)+'</button>').join('')
    $('facilityPartButtons').querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{component=+b.dataset.part;syncUI();render()})
-   $('facilityPartDetail').textContent=m.component[component]+': '+m.function[component]+'. Suggested instrument: '+m.instrument[component]+'.'+(modelOverride<0?' Current modeled health: '+Math.round(Math.max(0,100-partFor(a,component)))+'%. Open Diagnostic lab or Inspections to record actual campaign measurements.':' Reference inspection point, not a live measurement.')
+   $('facilityPartDetail').textContent=m.component[component]+': '+m.function[component]+'. '+locationDescriptions[component]+' Suggested instrument: '+m.instrument[component]+'.'+(modelOverride<0?' Current modeled health: '+Math.round(Math.max(0,100-partFor(a,component)))+'%. Open Diagnostic lab or Inspections to record actual campaign measurements.':' Reference inspection point, not a live measurement.')
    const locKey=index+':'+modelOverride+':'+component
    if(locationKey!==locKey){locationKey=locKey;chosenInstrument=instrumentChoices.includes(m.instrument[component])?m.instrument[component]:'Visual inspection'}
    $('facilityInstrument').innerHTML=instrumentChoices.map(n=>'<option '+(n===chosenInstrument?'selected':'')+'>'+n+'</option>').join('')
-   $('facilityInstrument').disabled=modelOverride>=0;$('facilityRead').disabled=modelOverride>=0
+   $('facilityInstrument').disabled=modelOverride>=0;$('facilityRead').disabled=modelOverride>=0;$('facilityProbe').disabled=modelOverride>=0;$('facilityProbe').value=probeError
    const last=a.facilityChecks?.filter(c=>c.location===component).at(-1)
-   $('facilityReading').textContent=modelOverride>=0?'Reference model — select a live asset for readings.':last?'Recorded H'+last.h+' · '+last.signal+': '+Number(last.value).toFixed(2)+' '+last.unit+(last.limit!=null?(last.value>last.limit?' · Above illustrative alert limit':' · Within illustrative alert limit'):'')+'. Asset-level training measurement.':'Select a tool; Collect reading stores the current simulated asset reading.'
+   $('facilityReading').textContent=modelOverride>=0?'Reference model — select a live asset for readings.':last?'Recorded H'+last.h+' · '+last.signal+': '+Number(last.value).toFixed(2)+' '+last.unit+(last.limit!=null?(last.value>last.limit?' · Above illustrative alert limit':' · Within illustrative alert limit'):'')+'. '+(last.reference!=null?'Training reference '+Number(last.reference).toFixed(2)+' '+last.unit+' · probe bias '+last.probeError+'%. ':'')+(last.model||'Asset-level training measurement.'):'Select a tool; Collect reading stores the current simulated asset reading.'
   }
-  if(!renderer)renderFallback()
+  showPractical(a,m);if(!renderer)renderFallback()
  }
  function renderFallback(){
   const a=state.assets[index]
@@ -187,7 +252,7 @@ export function factory(canvas,select){
  function pallet(p,x,z){box(p,C.orange,x,.12,z,1.3,.2,1.05);box(p,C.cream,x,.48,z,1.1,.53,.85);box(p,C.shale,x,.48,z,.10,.56,.89)}
  function pipeStack(p,x,z,count=5){for(let j=0;j<count;j++){let row=Math.floor(j/3),col=j%3;let o=cyl(p,C.steel,x,.35+row*.35,z+(col-1)*.39,.34,1.65,.34,'x');o.material=mat(C.steel,.6)}}
  function machine(p,x,i){
-  let g=new T.Group();p.add(g);g.position.x=x;box(g,C.navy,0,.16,0,2.65,.30,2.02);box(g,C.teal,0,.49,0,2.48,.37,1.86)
+  let g=new T.Group(),startSpinners=spinners.length;p.add(g);g.position.x=x;box(g,C.navy,0,.16,0,2.65,.30,2.02);box(g,C.teal,0,.49,0,2.48,.37,1.86)
   const w=i===0?1.40:i===9?.70:.65
   if(i===0){for(let j of [-.68,.68])ring(g,C.steel,j,1.28,0,1.45,1.45,1.45).rotation.y=Math.PI/2;spinners.push(cyl(g,C.steel,0,1.28,0,1.42,1.45,1.42,'x'))}
   else if(i===9){cyl(g,C.teal,-.38,1.22,0,1.2,1.35,1.2,'x');cyl(g,C.steel,.55,1.24,0,.75,.57,.75,'x');cyl(g,C.teal,-.38,1.92,0,.57,.9,.57);spinners.push(cyl(g,C.orange,.52,1.24,.02,.45,.1,.45,'x'))}
@@ -197,7 +262,7 @@ export function factory(canvas,select){
   let lamp=cyl(g,C.green,-.95,2.76,.65,.23,.24,.23);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.72})
   alarms.push(lamp)
   let oil=mesh(g,0x302f29,-.5,.025,.90,.8,.025,.42,'sphere');oil.visible=false;leaks.push(oil);g.userData.unit=i;let patch=box(g,0xa96a3c,.31,.55,.95,.72,.26,.012);patch.material=new T.MeshStandardMaterial({color:0xa66b3b,transparent:true,opacity:0,depthWrite:false});wearPatches.push(patch)
-  label(g,NAMES[i],0,3.15,0,2.4);return g
+  for(let j=startSpinners;j<spinners.length;j++)spinners[j].userData.unit=i;label(g,NAMES[i],0,3.15,0,2.4);return g
  }
  function makeLine(){
   const g=new T.Group();scene.add(g)
@@ -311,9 +376,9 @@ export function factory(canvas,select){
   else {box(bay,C.glass,-3.5,1.1,3.42,1.2,2.1,.10);box(bay,C.cream,-2.0,.17,4.33,5.1,.24,1.3);tree(bay,4.0,3.7)}
  }
  function makeCampus(){
-  const g=new T.Group();scene.add(g);box(g,0x617e6b,0,-.22,2,99,.36,101)
+  const g=new T.Group();scene.add(g);box(g,0x617e6b,0,-.22,2,108,.36,105)
   // Perimeter truck ring, main north-south route and broad yard handling route.
-  road(g,0,-38,88,5.6,'x');road(g,-43,4,5.8,89,'z');road(g,43,4,5.8,89,'z');road(g,0,46,88,5.8,'x');road(g,0,-6,88,4.7,'x');road(g,-1.0,20,5.0,51,'z')
+  road(g,0,-40,94,5.6,'x');road(g,-47,3,5.8,91,'z');road(g,47,3,5.8,91,'z');road(g,0,46,94,5.8,'x');road(g,0,-6,88,4.7,'x');road(g,-1.0,20,5.0,51,'z')
   // Continuous manufacturing slabs and covered connections between production halls.
   for(let z of [-27,-14]){box(g,0x8a9492,0,.02,z,84,.16,10.2);box(g,C.shale,0,4.56,z-4.3,84,.22,1.0)}
   box(g,C.steel,0,.02,-20.5,82,.11,1.9);box(g,C.yellow,0,.12,-20.5,82,.06,.07)
@@ -322,7 +387,7 @@ export function factory(canvas,select){
   departments.forEach((d,i)=>{
    let {x,z}=campusPosition(i),bay=new T.Group();bay.position.set(x,0,z);g.add(bay);bay.userData.department=i
    if(i<12){departmentDetails(bay,d,1.05);productionShell(bay,i,d)}
-   else if(i<21){box(bay,0xa2abaa,0,.02,0,10.4,.12,9.75);departmentDetails(bay,d,.9);utilityShell(bay,d)}
+   else if(i<21){box(bay,0xa2abaa,0,.02,0,10.4,.12,9.75);departmentDetails(bay,d,.9);utilityShell(bay,d);let pole=box(bay,C.dark,4.1,1.2,3.7,.12,2.35,.12);let lamp=cyl(bay,C.green,4.1,2.50,3.7,.42,.33,.42);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.4});let tech=person(bay,3.2,0,3.15,C.orange);tech.visible=false;utilityLamps.push({i:i-12,lamp,tech})}
    else{box(bay,0xa5b0ad,0,.02,0,10.4,.12,9.5);departmentDetails(bay,d,.9);maintenanceShell(bay,d)}
    label(bay,d.name,0,i<12?6.50:i<21?4.55:5.35,0,i<12?6.7:5.6,d.group==='Manufacturing'?'#245c60':d.group==='Utilities'?'#3f505b':'#58613e');pickables.push(bay)
   })
@@ -338,12 +403,12 @@ export function factory(canvas,select){
   }
   for(let z of [-6,8.5,21.5,34.5,40.1])for(let x=-3;x<=1.1;x+=.55)box(g,C.cream,x,.11,z,.29,.02,1.38)
   // Goods receiving and dispatch aprons; bundles, coils and staging lanes.
-  box(g,0x8c9797,-34,.049,-33.0,15,.12,4.9);box(g,0x8c9797,35,.049,-8.0,13,.12,3.0)
-  for(let i=0;i<5;i++){let x=-39+i*2.2;cyl(g,C.steel,x,.78,-32.2,1.35,1.03,1.35,'z');ring(g,C.dark,x,.78,-31.6,1.24,1.24,1.24)}
-  for(let i=0;i<4;i++)pipeStack(g,29+i*2.2,-9.0,6)
-  for(let x=-40;x<-27;x+=2.6)box(g,C.yellow,x,.12,-34.8,2.1,.03,.08)
-  for(let x=28;x<40;x+=2.6)box(g,C.yellow,x,.12,-6.8,2.1,.03,.08)
-  label(g,'COIL RECEIVING · BAY A',-35,4.1,-34,9);label(g,'DISPATCH · BAY B',35,4.1,-8.4,9)
+  box(g,0x8c9797,-34,.049,-34.7,17,.12,5.6);box(g,0x8c9797,43.5,.049,-13.5,4.8,.12,11.9);box(g,0x8c9797,4.25,.049,18,3.25,.12,22)
+  for(let i=0;i<5;i++){let x=-39+i*2.2;cyl(g,C.steel,x,.78,-31.6,1.2,1.03,1.2,'z');ring(g,C.dark,x,.78,-31.0,1.1,1.1,1.1)}
+  for(let i=0;i<4;i++){let b=new T.Group();g.add(b);pipeStack(b,29+i*2.2,-10.0,6);stagedBundles.push(b)}
+  for(let x=-40;x<-27;x+=2.6)box(g,C.yellow,x,.12,-34.3,2.1,.03,.08)
+  for(let z=-19;z<-8;z+=2.5)box(g,C.yellow,45.7,.12,z,.08,.03,1.9)
+  label(g,'COIL RECEIVING · BAY A',-35,4.1,-34,9);label(g,'DISPATCH · BAY B',39,4.1,-8.4,9)
   // Marked staff and visitor parking, sidewalks, trees, administration sign.
   box(g,C.dark,20,.045,42.7,27,.09,4.4);for(let x=7;x<=34;x+=2.35)marker(g,x,42.7)
   for(let i=0;i<9;i++){let a=car(g,[C.cream,C.navy,C.teal,C.red,C.steel][i%5],8.2+i*2.35,42.6);a.rotation.y=Math.PI*.5}
@@ -352,29 +417,34 @@ export function factory(canvas,select){
   label(g,'STAFF / VISITOR PARKING',20,2.5,43.8,9)
   // Guard booth, controllable traffic barrier, perimeter fencing, site marquee.
   box(g,C.cream,-35,1.12,45,2.7,2.12,2.2);box(g,C.glass,-35,1.65,46.12,2.3,.62,.08);box(g,C.shale,-35,2.3,45,3.0,.22,2.5)
-  box(g,C.navy,-47,1.65,47.0,.43,3.3,.4);yardGate=new T.Group();yardGate.position.set(-47,1.82,47.0);g.add(yardGate);for(let i=0;i<8;i++)box(yardGate,i%2?C.red:C.cream,.28+i*.53,0,0,.53,.17,.15)
+  box(g,C.navy,-51.3,1.65,46.0,.43,3.3,.4);yardGate=new T.Group();yardGate.position.set(-51.3,1.82,46.0);g.add(yardGate);for(let i=0;i<12;i++)box(yardGate,i%2?C.red:C.cream,.28+i*.53,0,0,.53,.17,.15)
   for(let x=-41;x<40;x+=4)box(g,C.shale,x,.60,49.0,.11,1.2,.11);box(g,C.shale,0,.80,49.0,81,.07,.07)
   box(g,C.teal,-24,1.75,48.1,13.7,2.9,.32);label(g,'NORTHLINE STEEL & TUBE',-24,3.8,48.5,14)
   label(g,'SECURITY / TRUCK ENTRY',-37,3.0,45.5,7)
-  // Separate one-way traffic loops. The material paths do not run through walls.
-  const mainPath=[[-43,46,10],[-43,-38,2],[-35,-38,3],[-35,-38,17],[43,-38,16],[43,-6,3],[43,-6,9],[43,46,18],[-43,46,1]]
-  const forkPath=[[-37,-34.1,3],[-29,-34.1,2],[-29,-34.1,3],[-29,-31.2,3],[-37,-31.2,2],[-37,-31.2,3]]
-  const dispatchPath=[[30,-8.5,3],[38,-8.5,2],[38,-8.5,3],[38,-10.5,3],[30,-10.5,2],[30,-10.5,2]]
-  campusTraffic.push({g:truck(g,C.teal,-43,31),path:mainPath,offset:0,truck:true},{g:truck(g,C.orange,30,-38),path:mainPath,offset:43,truck:true})
-  for(const [path,offset] of [[forkPath,0],[dispatchPath,6]]){const f=vehicle(g,C.yellow,path[0][0],path[0][1],true);f.scale.setScalar(1.05);let bundle=cyl(f,C.steel,1.1,.68,0,.55,.65,.55,'z');campusTraffic.push({g:f,path,offset,bundle})}
+  // Lower-speed freight queue and loading aprons are off the one-way ring.
+  // A visible truck is a projection of a current order/receipt/dispatch record.
+  box(g,0x7c8e8d,-51,.05,27,3.0,.10,21)
+  for(let z=18;z<=38;z+=5)box(g,C.yellow,-51,.12,z,2.6,.025,.09)
+  label(g,'SCHEDULED INBOUND',-51,3.2,28,7)
+  for(let j=0;j<3;j++){let q=truck(g,C.shale,-51,35-j*5.5);q.rotation.y=Math.PI*.5;q.visible=false;queueTrucks.push(q)}
+  for(let j=0;j<2;j++){let q=truck(g,C.orange,-36+j*6.2,-36.0);q.visible=false;dockTrucks.push(q)}
+  campusTraffic.push({g:truck(g,C.teal,-47,31),mode:'inbound'},{g:truck(g,C.orange,30,-40),mode:'outbound'})
+  for(const [mode,path,offset] of [['receiving',inboundFork,0],['dispatch',dispatchFork,6],['maintenance',maintenanceFork,9]]){const first=path.segments[0].a;const f=vehicle(g,C.yellow,first[0],first[1],true);f.scale.setScalar(.92);let bundle=cyl(f,C.steel,1.1,.68,0,.55,.65,.55,'z');campusTraffic.push({g:f,path,offset,bundle,mode})}
+  label(g,'MAINTENANCE TRANSFER',4.3,3.0,18,6)
   for(let i=0;i<4;i++){const walker=person(g,0,0,4+i*8,C.yellow);campusWalkers.push(walker)}
   return g
  }
  function makeDepartment(i){
   const g=new T.Group();scene.add(g);box(g,0x829598,0,-.16,0,15,.2,14);box(g,C.shale,0,2.2,-6.6,15,4.4,.2);for(let x=-6;x<=6;x+=3)box(g,C.glass,x,2.7,-6.42,2.5,1.4,.08)
   for(let x=-6;x<=6;x+=3)box(g,C.dark,x,2.25,-6.36,.16,4.5,.2)
-  departmentDetails(g,departments[i],1.47);label(g,departments[i].name,0,4.65,-4.7,7)
+  departmentDetails(g,departments[i],1.47);label(g,departments[i].name,0,4.65,-4.7,7);detailUtility=null
+  if(i>=12&&i<21){box(g,C.dark,5.5,1.2,3.5,.16,2.4,.16);const lamp=cyl(g,C.green,5.5,2.45,3.5,.52,.35,.52);lamp.material=new T.MeshStandardMaterial({color:C.green,emissive:C.green,emissiveIntensity:.65});const technician=person(g,4.0,0,2.3,C.orange);technician.visible=false;const banner=label(g,'SIMULATED UTILITY WORK',4,2.5,2.3,3.9,'#815126');banner.visible=false;detailUtility={i:i-12,lamp,technician,banner}}
   return g
  }
  function detailedModel(modelIndex){
   const m=models[modelIndex],g=new T.Group();scene.add(g);const base=new T.Group();g.add(base);rotors=[];const shell=o=>{o.userData.shell=true;return o};const rotor=(p,x,y,z,axis='x')=>{let q=new T.Group();q.position.set(x,y,z);p.add(q);rotors.push({q,axis});return q}
   box(base,0x536b76,0,-.27,0,9.6,.42,6.2);box(base,C.shale,0,-.02,0,8.7,.15,5.4)
-  modelParts=[]
+  modelParts=[];practiceTray=new T.Group();practiceTray.position.set(0,0,3.35);g.add(practiceTray);box(practiceTray,C.shale,0,.18,0,4.0,.23,1.75);box(practiceTray,C.yellow,0,.33,0,3.75,.08,1.48);label(practiceTray,'VIRTUAL INSPECTION TRAY',0,1.02,0,3.9);practiceTray.visible=false
   for(let j=0;j<5;j++){const node=new T.Group();g.add(node);node.userData.part=j;modelParts.push({node,base:new T.Vector3()})}
   let [bearing,drive,sensor,seal,coupling]=modelParts.map(q=>q.node)
   const shape=m.shape
@@ -415,10 +485,10 @@ export function factory(canvas,select){
   const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(coords,3));const particles=new T.Points(geom,new T.PointsMaterial({color:0xe1f4fd,size:.08,transparent:true,opacity:.62}));scene.add(particles);particles.visible=false;weatherBits.push(particles)
   resize=new ResizeObserver(()=>render());resize.observe(canvas)
  }
- let detailScene,detailIndex=-1
+ let detailScene,detailIndex=-1,detailUtility=null
  function render(t=0){
   if(!renderer||!state||root.hidden||!canvas.clientWidth||!canvas.clientHeight)return
-  const w=canvas.clientWidth,h=canvas.clientHeight,a=state.assets[index],d=departments[currentDepartment],running=document.getElementById('play')?.textContent==='Running',stopped=lineAssets(state,a).some(u=>isDown(state,u)),day=visualShift(state.h)==='Day shift',weather=weatherLabel(state.h)
+  const w=canvas.clientWidth,h=canvas.clientHeight,a=state.assets[index],d=departments[currentDepartment],running=document.getElementById('play')?.textContent==='Running',stopped=!productionOpen(state)||lineAssets(state,a).some(u=>isDown(state,u)&&!standbyCovered(state,u))||utilityLineBlocked(state,assetLine(a)),day=visualShift(state.h)==='Day shift',weather=actualWeather(state)
   renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
   let target=new T.Vector3(),dist=37;const positions=linePositions(state,a)
   lineScene.visible=sceneMode==='line';campus.visible=sceneMode==='campus'
@@ -426,33 +496,49 @@ export function factory(canvas,select){
   if(sceneMode==='department'){
    if(detailIndex!==currentDepartment||!detailScene){if(detailScene)scene.remove(detailScene);detailScene=makeDepartment(currentDepartment);detailIndex=currentDepartment}
    detailScene.visible=true;target.set(0,.85,0);dist=22
+   if(detailUtility){const u=state.enterprise?.utilities?.systems?.[detailUtility.i],c=!u?C.grey:u.failed||u.offline?C.red:u.health<75?C.yellow:C.green;detailUtility.lamp.material.color.set(c);detailUtility.lamp.material.emissive.set(c);const job=state.enterprise?.utilities?.jobs?.find(j=>j.i===detailUtility.i&&['In progress','Awaiting verification'].includes(j.status));detailUtility.technician.visible=!!job;detailUtility.banner.visible=!!job}
   }else if(sceneMode==='model'){
    const k=modelOverride<0?liveModels[assetType(a)]:modelOverride
    if(lastModel!==k||!modelScene){if(modelScene)scene.remove(modelScene);modelScene=detailedModel(k)}
    modelScene.visible=true;target.set(0,1.6,0);dist=12
-   modelParts.forEach((q,j)=>{q.node.position.copy(q.base).add(new T.Vector3(exploded?(j===0?-1.6:j===4?1.7:0):0,exploded?(j===2?1.15:0):0,exploded?(j===3?1.5:0):0));q.node.traverse(o=>{if(o.isMesh){o.userData.original??=o.material;let chosen=j===component;const translucent=o.userData.shell&&exploded;if(translucent){o.userData.cutaway??=o.userData.original.clone();o.userData.cutaway.transparent=true;o.userData.cutaway.opacity=.22;o.userData.cutaway.depthWrite=false;o.material=o.userData.cutaway;return}if(chosen){o.userData.highlight??=o.userData.original.clone();o.userData.highlight.emissive.set(0xe4a524);o.userData.highlight.emissiveIntensity=.24;o.material=o.userData.highlight}else o.material=o.userData.original}})});rotors.forEach(({q,axis},j)=>{if(axis==='slide'){q.position.x=demonstrate?Math.sin(frame*1.6)*.6:0}else q.rotation[axis]=demonstrate?frame*(j%2?-1.7:1.7):0})
+   const removePart=modelOverride<0&&practical?.asset===index&&practical.removed&&!practical.assembled?practical.part:-1;if(practiceTray)practiceTray.visible=removePart>=0;if(removePart>=0){target.z=.9;dist=14.4}
+   modelParts.forEach((q,j)=>{q.node.position.copy(q.base).add(new T.Vector3(exploded?(j===0?-1.6:j===4?1.7:0):0,exploded?(j===2?1.15:0):0,exploded?(j===3?1.5:0):0));if(j===removePart){q.node.position.set(0,0,3.6);q.node.position.y=-.45}q.node.traverse(o=>{if(o.isMesh){o.userData.original??=o.material;let chosen=j===component;const translucent=o.userData.shell&&exploded;if(translucent){o.userData.cutaway??=o.userData.original.clone();o.userData.cutaway.transparent=true;o.userData.cutaway.opacity=.22;o.userData.cutaway.depthWrite=false;o.material=o.userData.cutaway;return}if(chosen){o.userData.highlight??=o.userData.original.clone();o.userData.highlight.emissive.set(0xe4a524);o.userData.highlight.emissiveIntensity=.24;o.material=o.userData.highlight}else o.material=o.userData.original}})});rotors.forEach(({q,axis},j)=>{if(axis==='slide'){q.position.x=demonstrate?Math.sin(frame*1.6)*.6:0}else q.rotation[axis]=demonstrate?frame*(j%2?-1.7:1.7):0})
   }else if(sceneMode==='campus'){target.set(0,0,4);dist=146;sun.intensity=day?2.45:1.0;campusMotion(running)}
-  else{let x=units[assetType(a)].position.x;target.set(lastMode===1?0:x*.35,1.05,0);dist=lastMode===1?52:36;units.forEach((unit,j)=>{const u=positions[j];wearPatches[j].material.opacity=activeAsset(u)?clamp((100-health(u)-40)/80,0,.60):.1;alarms[j].material.color.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissive.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissiveIntensity=u.stop?(.6+.4*(Math.sin(frame*7)+1)):.60;leaks[j].visible=partFor(u,3)>65;unit.position.y=running&&!stopped&&health(u)<36?Math.sin(frame*18+j)*.024:0});if(running&&!stopped){spinners.forEach((wheel,j)=>wheel.rotation.y=frame*(1.8+j%2));stacks.forEach((q,j)=>{q.position.x=-15.3+phase(frame+j*2.5,.075)*30.6})}bodyMotion(running,stopped,a)}
+  else{let x=units[assetType(a)].position.x;target.set(lastMode===1?0:x*.35,1.05,0);dist=lastMode===1?52:36;units.forEach((unit,j)=>{const u=positions[j];wearPatches[j].material.opacity=activeAsset(u)?clamp((100-health(u)-40)/80,0,.60):.1;alarms[j].material.color.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissive.set(!activeAsset(u)?C.grey:u.stop?C.red:health(u)<40?C.yellow:C.green);alarms[j].material.emissiveIntensity=u.stop?(.6+.4*(Math.sin(frame*7)+1)):.60;leaks[j].visible=partFor(u,3)>65;unit.position.y=running&&!stopped&&health(u)<36?Math.sin(frame*18+j)*.024:0});if(running&&!stopped){spinners.forEach((wheel,j)=>{if(!isDown(state,positions[wheel.userData.unit]))wheel.rotation.y=frame*(1.8+j%2)});stacks.forEach((q,j)=>{q.position.x=-15.3+phase(frame+j*2.5,.075)*30.6})}bodyMotion(running,stopped,a)}
   const outdoors=sceneMode==='campus'
   scene.background.set(outdoors?(day?(weather==='Overcast'?0x8795a1:0xb6d1da):0x1c3349):day?0x9cafb3:0x394753)
   hemi.intensity=outdoors?(day?2.3:1.15):day?2.2:1.8;sun.intensity=outdoors?(day?2.45:.6):day?2.8:1.25
-  for(let q of weatherBits){q.visible=outdoors&&['Light rain','Light snow'].includes(weather);if(q.visible)q.position.y=-phase(frame,weather==='Light rain'?.65:.16)*9}
+  for(let q of weatherBits){q.visible=outdoors&&weatherCanRain(weather);if(q.visible)q.position.y=-phase(frame,weather==='Light rain'?.65:.16)*9}
   const radius=dist*distance*Math.max(1,.92/cam.aspect)
   cam.position.set(target.x+Math.sin(yaw)*Math.cos(pitch)*radius,target.y+Math.sin(pitch)*radius,target.z+Math.cos(yaw)*Math.cos(pitch)*radius);cam.lookAt(target);renderer.render(scene,cam)
   updateAudio(running,stopped)
  }
  function campusMotion(running){
-  const t=running?frame:state.h*.15
-  let approaching=false
-  for(const v of campusTraffic){const p=routePose(v.path,t+v.offset);v.g.position.set(p.x,.04,p.z);v.g.rotation.y=p.heading+(v.truck?Math.PI:0)
-   if(v.bundle)v.bundle.visible=p.segment>=1&&p.segment<4
-   if(v.truck&&Math.hypot(p.x+43,p.z-46)<7)approaching=true
+  const dt=clamp(frame-lastYardFrame,0,.12);lastYardFrame=frame
+  if(running)yardClock+=dt
+  const data=yardData||projectYard(state),ring=ringPositions(data,yardClock)
+  for(const v of campusTraffic){
+   if(!v.path){const p=ring.find(x=>x.kind===v.mode);v.g.visible=!!p;if(p){v.g.position.set(p.x,.04,p.z);v.g.rotation.y=p.heading+Math.PI}continue}
+   const count=v.mode==='receiving'?data.quarantine.length+data.receipts.length:v.mode==='dispatch'?data.dispatch.length+data.shipments.length:data.work.length
+   v.g.visible=count>0
+   if(count){const p=routeLocation(v.path,yardClock*1.6+v.offset);v.g.position.set(p.x,.09,p.z);v.g.rotation.y=p.heading;v.bundle.visible=p.segment>=1&&p.segment<3}
   }
-  if(yardGate){const desired=approaching?1.48:0;yardGate.rotation.z=running?yardGate.rotation.z+(desired-yardGate.rotation.z)*.14:desired}
-  campusWalkers.forEach((p,j)=>{p.position.set(1.8,.10,-2+phase(t+j*11,.025)*42);p.rotation.y=Math.PI})
+  queueTrucks.forEach((g,j)=>g.visible=j<data.inbound.length);dockTrucks.forEach((g,j)=>g.visible=j<data.quarantine.length)
+  const dispatchTonnage=data.dispatch.reduce((n,x)=>n+x.tonnes,0)
+  stagedBundles.forEach((g,j)=>g.visible=dispatchTonnage>j*25)
+  const gateOpen=gateFor(ring)
+  if(yardGate){const desired=gateOpen?1.48:0;yardGate.rotation.z=running?yardGate.rotation.z+(desired-yardGate.rotation.z)*.24:desired}
+  canvas.dataset.yardGate=gateOpen?'open':'closed';canvas.dataset.movingTrucks=String(ring.length);canvas.dataset.inboundQueue=String(data.inbound.length);canvas.dataset.receivingQueue=String(data.quarantine.length);canvas.dataset.maintenanceTransfers=String(data.work.length)
+  for(const v of utilityLamps){const u=state.enterprise?.utilities?.systems?.[v.i],available=u&&!u.failed&&!u.offline,c=u?(available?(u.health<75?C.yellow:C.green):C.red):C.grey
+   v.lamp.material.color.set(c);v.lamp.material.emissive.set(c);v.tech.visible=!!state.enterprise?.utilities?.jobs?.some(j=>j.i===v.i&&['In progress','Awaiting verification'].includes(j.status))
+  }
+  campusWalkers.forEach((p,j)=>{p.position.set(1.8,.10,-2+phase(yardClock+j*11,.025)*42);p.rotation.y=Math.PI})
  }
  function bodyMotion(running,stopped,a){
   if(!hoist)return
+  const yd=yardData||projectYard(state)
+  forklift.visible=yd.work.some(o=>o.line===assetLine(a))||running&&!stopped
+  stockTruck.visible=yd.receipts.length>0||yd.shipments.length>0||yd.dispatch.length>0
   hoist.position.x=running?11*Math.sin(frame*.28):8*Math.sin(state.h*.1)
   forklift.position.x=running?-15+phase(frame,.045)*30:-9;stockTruck.position.x=running?-14+phase(frame+20,.025)*28:12
   for(let i=0;i<crew.length;i++){

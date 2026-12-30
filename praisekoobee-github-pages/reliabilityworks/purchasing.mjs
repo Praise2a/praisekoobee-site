@@ -1,4 +1,4 @@
-import {movement,prices,settings} from './inventory.mjs?v=rw3'
+import {movement,prices,settings} from './inventory.mjs?v=rw5'
 export const vendors=[
  {name:'Northline Supply',cost:1,hours:168,quality:.96,onTime:.94,life:1,warranty:90},
  {name:'Ridge Components',cost:.78,hours:336,quality:.87,onTime:.8,life:.81,warranty:30},
@@ -122,4 +122,17 @@ export function supplierScore(s,v){
  const claims=d.filter(x=>x.claimed).length
  const score=on==null||quality==null?null:100*(.45*on+.55*quality)
  return {arrivals:d.length,on,quality,score,claims,openActions:(s.enterprise?.supplierActions||[]).filter(x=>x.v===v&&x.state==='Open').length,sla:s.enterprise?.supplierContracts?.[v]?.sla??null}
+}
+
+// Vendor review decisions change future qualification and create traceable corrective requests.
+export function reviewSupplier(s,v,decision,evidence){
+ const e=s.enterprise
+ if(!e||!vendors[v]||!['Retain','Corrective action','Suspend','Reinstate'].includes(decision)||!String(evidence||'').trim())return 'Select a supplier, disposition and review evidence.'
+ const open=e.supplierActions.filter(r=>r.v===v&&r.state==='Open')
+ if(decision==='Reinstate'&&open.length)return 'Complete outstanding corrective actions before reinstating this supplier.'
+ if(decision==='Suspend')(s.suspended??={})[v]=true
+ if(decision==='Reinstate')(s.suspended??={})[v]=false
+ if(decision==='Corrective action')supplierAction(s,v,String(evidence).slice(0,160),s.h+168)
+ ;(e.supplierReviews??=[]).push({v,h:s.h,decision,evidence:String(evidence).slice(0,200),metrics:supplierScore(s,v)})
+ return ''
 }

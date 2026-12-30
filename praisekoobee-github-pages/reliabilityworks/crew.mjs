@@ -1,4 +1,4 @@
-import {workCrew} from './asset-core.mjs?v=rw3'
+import {workCrew} from './asset-core.mjs?v=rw5'
 export const shifts=['Day · 07:00','Evening · 15:00','Night · 23:00']
 export const rate=t=>[42,48,55][t.trade]*(t.contractEnd!=null?1.6:1)
 export const skilled=(t,trade)=>!!t&&(t.trade===trade||t.qualifications?.includes(trade))
