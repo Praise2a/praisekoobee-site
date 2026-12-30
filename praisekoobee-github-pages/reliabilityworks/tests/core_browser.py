@@ -1,0 +1,62 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+url=sys.argv[1]
+browser=sys.argv[2] if len(sys.argv)>2 else '/usr/bin/chromium'
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=browser,args=['--no-sandbox','--disable-webgl','--disable-dev-shm-usage'])
+ page=b.new_page(viewport={'width':1440,'height':900})
+ page.set_default_timeout(10000)
+ errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.on('dialog',lambda d:d.accept())
+ page.goto(url,wait_until='domcontentloaded')
+ sel=lambda action:page.locator('[data-a="'+action+'"]').first
+ nav=lambda name:page.locator('nav button[data-v="'+name+'"]').click()
+ act=lambda name:sel(name).click()
+ text=lambda:page.locator('#msg').inner_text()
+ nav('Asset register')
+ page.wait_for_selector('#rwName')
+ assert '100 active / 100 registered' in page.locator('#page').inner_text()
+ page.fill('#rwName','North Forming Stand')
+ act('coreAssetSave')
+ assert 'Asset master saved' in text()
+ act('coreAssetNew')
+ page.fill('#rwName','Spare Forming Stand')
+ act('coreAssetSave')
+ assert '101 active / 101 registered' in page.locator('#page').inner_text()
+ assert 'AUX-001' in page.locator('#page').inner_text()
+ nav('PM plans');page.wait_for_selector('#rwPlanApproval')
+ page.select_option('#policy','5')
+ page.fill('#Interval','24')
+ page.check('#rwPlanApproval')
+ act('pm')
+ assert 'maintenance plan(s) saved' in text()
+ nav('Work orders');page.wait_for_selector('#rwRequestAsset')
+ page.select_option('#rwRequestAsset','3')
+ page.fill('#rwScope','Check, replace and verify simulated forming component')
+ page.select_option('#rwComponent','0');page.fill('#rwMaterial0','2');page.fill('#rwMaterial1','1')
+ page.check('#rwTrade0');page.check('#rwTrade1')
+ act('coreSubmitRequest');assert 'awaiting planner review' in text()
+ act('coreRequestReview');assert 'decision recorded' in text()
+ nav('Planner');page.wait_for_selector('#rwHelper1')
+ page.select_option('#worker','0');page.select_option('#rwHelper1','8')
+ page.select_option('#tool','1');page.select_option('#rwTool2','2')
+ act('checkSlot');assert 'Finish H' in page.locator('#conflictText').inner_text()
+ assert 'coverage is incomplete' not in page.locator('#conflictText').inner_text()
+ act('book');assert 'Scheduled WO' in text()
+ act('coreCPM');assert 'Dependency-only minimum duration' in page.locator('#rwLevelResults').inner_text()
+ nav('Work orders');page.check('#ok1');act('work');act('work')
+ assert 'In progress' in page.locator('#page').inner_text()
+ page.uncheck('#interrupt');page.select_option('#span','8');page.click('#advance')
+ page.wait_for_selector('#rwCompletion1')
+ page.fill('#rwCompletion1','Training acceptance recorded. Verified restoration.')
+ page.check('#ok1');act('work')
+ assert 'Closed' in page.locator('#page').inner_text()
+ page.set_viewport_size({'width':390,'height':844})
+ for name in ['Asset register','PM plans','Work orders','Planner']:
+  nav(name)
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
+ assert not errors,errors
+ print('Core actual browser workflow and mobile PASS',flush=True)
+ b.close()

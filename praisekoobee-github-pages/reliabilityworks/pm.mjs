@@ -13,12 +13,12 @@ export const handbook=[
 ]
 export const instruments=[
  ['Thermal camera',6,0],['Vibration meter',12,0],['Oil sampling kit',15,12],['Condition dashboard',3,0],
- ['Acoustic meter',8,0],['Reference gauge',12,2],['Leak indicator',5,1],['Tachometer',6,0]
+ ['Acoustic meter',8,0],['Reference gauge',12,2],['Leak indicator',5,1],['Tachometer',6,0],['Sight glass / lubrication check',5,8],['Alignment training gauge',9,0],['Electrical balance meter',8,0],['Cooling temperature indicator',4,0]
 ]
 export const taskCost=(items,rate)=>items.reduce((t,j)=>t+instruments[j][1]*rate/60+instruments[j][2],0)
 export const taskMinutes=items=>items.reduce((t,j)=>t+instruments[j][1],0)
 export const hourly=t=>[42,48,55][t.trade]
-export const templates=[[0,3,4],[1,2,4],[1,7],[1,2,3],[0,3,6],[1,2,7],[0,4,7],[3,5,6],[3,6],[0,1,6]]
+export const templates=[[0,3,4,8],[1,2,4,9],[1,7,9],[1,2,3,8,9],[0,3,6,10,11],[1,2,7,9],[0,4,7,10],[3,5,6,10],[3,6,8],[0,1,6,8,11]]
 export function serviceReview(s,a){
  const orders=s.orders.filter(o=>o.i===a.i&&o.state===5)
  const visits=(s.inspections||[]).filter(r=>r.i===a.i)

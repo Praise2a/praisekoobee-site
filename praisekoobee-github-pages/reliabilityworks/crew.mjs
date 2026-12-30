@@ -1,3 +1,4 @@
+import {workCrew} from './asset-core.mjs?v=rw5'
 export const shifts=['Day · 07:00','Evening · 15:00','Night · 23:00']
 export const rate=t=>[42,48,55][t.trade]*(t.contractEnd!=null?1.6:1)
 export const skilled=(t,trade)=>!!t&&(t.trade===trade||t.qualifications?.includes(trade))
@@ -16,7 +17,7 @@ export function labor(s,t,start,duration){
 export function recent(s,tech,at){
  let hours=0
  for(const o of s.orders){
-  if(o.tech!==tech||o.start==null)continue
+  if(!workCrew(o).includes(tech)||o.start==null)continue
   hours+=Math.max(0,Math.min(at,o.end)-Math.max(at-24,o.start))
  }
  for(const r of s.inspections||[])if(r.owner===tech&&r.at<at&&r.at>=at-24)hours+=r.minutes/60||0
@@ -42,7 +43,7 @@ export function recruit(s,trade,skill,shift,days){
 export function personnel(s,id,type,value){
  const t=s.staff[id]
  if(!t||!active(t,s.h))return 'Select an active team member.'
- const busy=s.orders.some(o=>o.tech===id&&o.state>0&&o.state<=3)
+ const busy=s.orders.some(o=>workCrew(o).includes(id)&&o.state>0&&o.state<=3)
  if(type==='overtime'){
   if(![8,24,48,168].includes(value))return 'Choose an authorization period.'
   t.overtimeUntil=s.h+value;return ''
@@ -66,9 +67,9 @@ export function personnel(s,id,type,value){
  return 'Training level already attained.'
 }
 export function performance(s,j){
- const orders=s.orders.filter(o=>o.tech===j&&o.start!=null)
+ const orders=s.orders.filter(o=>workCrew(o).includes(j)&&o.start!=null)
  const closed=orders.filter(o=>o.state===5)
  const hours=orders.reduce((n,o)=>n+Math.max(0,Math.min(s.h,o.end)-o.start),0)
  const repeat=closed.filter(o=>s.orders.some(p=>p.kind==='Repair'&&p.i===o.i&&p.part===o.part&&p.at>=o.closed&&p.at<o.closed+48))
- return [closed.length,hours,orders.reduce((n,o)=>n+(o.extra||0),0),repeat.length,orders.reduce((n,o)=>n+o.cost,0)]
+ return [closed.length,hours,orders.reduce((n,o)=>n+(o.crewCosts?.find(x=>x.tech===j)?.extra??o.extra??0),0),repeat.length,orders.reduce((n,o)=>n+(o.crewCosts?.find(x=>x.tech===j)?.cost??o.cost),0)]
 }
