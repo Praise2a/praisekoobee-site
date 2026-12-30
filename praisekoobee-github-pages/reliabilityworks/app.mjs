@@ -1,3 +1,4 @@
+import {detectionStudy} from './detection.mjs'
 import {trace,statistics,fft,faults,instrumentsFor} from './diagnostics.mjs'
 import {vendors,warranty,quote,requisition,decide,release,claim} from './purchasing.mjs'
 import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs'
@@ -8,7 +9,7 @@ import {bases,checks,distances,complete,audit,schedule,random,create,step,action
 import {lessons} from './lessons.mjs'
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
-const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
+const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','P–F study','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
 const pages=Object.values(groups).flat()
 const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -352,6 +353,28 @@ function capture(){
  '<h3>Speed waterfall · '+units+'</h3><p>Capture multiple speeds. Each trace uses the same scale of 0 to '+num(max,2)+' '+units+'. Most recent capture at bottom.</p><svg viewBox="0 0 570 '+(rows.length*49+40)+'">'+rows.map((r,j)=>'<text x="2" y="'+(j*49+30)+'">'+r.rpm+' rpm</text><polyline fill="none" stroke="#006b64" points="'+r.spec.slice(0,301).map((v,i)=>(80+1.5*i)+','+(j*49+45-42*v/max)).join(' ')+'"/>').join('')+[0,100,200,300].map(f=>'<text x="'+(80+1.5*f)+'" text-anchor="middle" y="'+(rows.length*49+17)+'">'+f+' Hz</text>').join('')+'</svg>'
 }
 
+function pfPage(a){
+ return box('Potential to functional failure · '+asset(id),'<p>A deterioration mechanism first becomes detectable at P. At F the equipment loses its required function. An alarm must leave enough time to arrange an intervention. Find an interval that balances detection, risk and cost.</p>'+
+ select('method',['Vibration · 120 h','Thermal · 72 h','Oil · 168 h','Operator round · 24 h'])+btn('Load training case','method')+
+ '<div>'+field('PFhours',120)+field('Variation',20,0,90)+field('Sensitivity',90,0,100)+field('FalseAlarm',3,0,100)+field('LeadHours',24,0,2000)+'</div>'+
+ '<p>Variation is a uniform ± percentage about P–F hours. Sensitivity and false alarm probability are percentages per check. Lead time includes parts and labor preparation.</p>'+
+ field('CheckCost',32)+field('PlannedCost',2850)+field('BreakdownCost',14500)+
+ '<p><label>Intervals in hours <input id="intervalList" value="4,8,12,24,36,48,72,96,120,168"></label>'+btn('Run 500 scenarios','pfRun','','primary')+'</p><div id="pfResults"></div>')+
+ box('Study assumptions','<p>Each scenario begins with 168 healthy hours and a random inspection phase. Each false alarm adds one verification cost. Checks stop at first detection or failure. A late detection incurs the breakdown cost. The comparison uses one degradation episode per scenario, not an annual cost rate. Review risk limits before choosing a schedule.</p>')
+}
+let pfRows=[],pfMethod=0
+function runPF(){
+ const opt={pf:val('PFhours'),spread:val('Variation'),sensitivity:val('Sensitivity'),falseAlarm:val('FalseAlarm'),lead:val('LeadHours'),check:val('CheckCost'),repair:val('PlannedCost'),failure:val('BreakdownCost'),seed:s.initial,intervals:$('intervalList').value.split(',').map(Number)}
+ try{pfRows=detectionStudy(opt)}catch(e){$('pfResults').textContent=e.message;return}
+ pfMethod=val('method')
+ const best=pfRows.reduce((a,b)=>a.cost<b.cost?a:b)
+ const last=Math.max(90,460-370*opt.lead/opt.pf)
+ $('pfResults').innerHTML='<svg viewBox="0 0 530 192"><rect x="90" y="42" width="'+(last-90)+'" height="113" fill="#d4f3ea"/><rect x="'+last+'" y="42" width="'+(460-last)+'" height="113" fill="#ffe6cc"/><path d="M15 42 H90 Q350 45 460 155" fill="none" stroke="#0e516c" stroke-width="3"/><path d="M'+last+' 38V155" stroke="#b43916" stroke-dasharray="4 3"/><text x="12" y="22">Condition · nominal P–F window</text><text x="90" y="174">P · 0 h</text><text x="455" text-anchor="end" y="174">F · '+opt.pf+' h</text><text x="265" y="119" text-anchor="middle">Latest timely alarm · '+(opt.lead>opt.pf?'before P':num(opt.pf-opt.lead)+' h after P')+'</text></svg>'+
+ tip('Lowest simulated cost · '+best.every+' h at '+money(best.cost)+' per episode. Timely detection '+pct(best.timely/best.runs)+'.')+
+ table('Interval h|Detected|Timely|Late|Missed|False alarms|Mean lead h¹|Mean cost|Schedule',pfRows.map(r=>[r.every,pct(r.detected/r.runs),pct(r.timely/r.runs),r.late,r.missed,r.alarms,num(r.margin),money(r.cost),btn('Draft','draftPF',r.every)]))+
+ '<p>¹ Among detections only. Counts cover 500 episodes. Draft opens a calendar checklist for review. It leaves existing deadlines unchanged until saved.</p>'+btn('Export study','pfDownload')
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -371,6 +394,7 @@ function content(a){
  case 'Workforce':return staffPage()
  case 'Stores':return stockPage()
  case 'Purchasing':return purchasePage()
+ case 'P–F study':return pfPage(a)
  case 'Diagnostic lab':return diagnosticPage(a)
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
@@ -536,6 +560,16 @@ document.addEventListener('click',e=>{
  case 'reserve':note(reserve(s,s.orders[i-1])||'Reservation updated.');break
  case 'rebuild':note(refurbish(s,sku)||'Rebuild booked.');break
  case 'movesCSV':return download('moves.csv',['Date,Part,Change,Balance,Reason',...(s.moves||[]).map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,r].join(','))].join('\n'),'text/csv')
+ case 'method':{
+ const row=[[120,90,32],[72,85,18],[168,92,45],[24,70,8]][val('method')]
+ ;['PFhours','Sensitivity','CheckCost'].forEach((k,j)=>$(k).value=row[j]);$('pfResults').textContent='';return
+ }
+ case 'pfRun':return runPF()
+ case 'pfDownload':return download('PF.csv',['Interval h,Scenarios,Detected,Timely,Late,Missed,False alarms,Checks,Mean lead h,Mean cost',...pfRows.map(r=>Object.values(r).join(','))].join('\n'),'text/csv')
+ case 'draftPF':
+ if(unit.plan?.trigger!=null)return note('Close the pending checklist before changing its interval.')
+ tab='Inspections';render();$('basis').value=0;$('basis').dispatchEvent(new Event('change',{bubbles:true}));$('Every').value=i
+ $('task'+[1,0,2,3][pfMethod]).checked=true;resources();note('Review the proposed interval and checks. Save to apply.');return
  case 'capture':return capture()
  case 'survey':{
  const data=instrumentsFor(s,unit)

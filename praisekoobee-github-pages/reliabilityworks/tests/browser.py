@@ -54,6 +54,8 @@ with sync_playwright() as w:
   if name=='Diagnostic lab':
    click('survey');click('blind');click('capture');click('diagnose')
    assert p.locator('#signalPlots svg').count()==3
+  if name=='P–F study':
+   click('pfRun');assert 'Lowest simulated cost' in p.inner_text('#pfResults')
   if name=='Statistics':click('calc');click('compare')
  p.reload();p.wait_for_selector('#strip button')
  page('Academy');assert '1 / 70' in p.inner_text('#page')
