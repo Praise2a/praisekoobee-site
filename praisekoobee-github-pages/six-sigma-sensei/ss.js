@@ -1,5 +1,6 @@
-/* Six Sigma Sensei: progress store, library and overview behaviour, lesson workspace and the Green III.A map exercise.
-   No account system. Everything is saved in this browser; Save/Load progress moves it between devices. */
+/* Six Sigma Sensei: lesson completion, library and overview behaviour, lesson workspace and the Green III.A map exercise.
+   No account system. Everything is saved in this browser. Lesson completion works like the Lean Sensei courses: a Mark lesson complete
+   button on each lesson, ticks on the lists and a few counts on the belt page. Typed entries and checks live in the older store (pk-ssz-v1). */
 (function () {
   'use strict';
   var D = window.SSDATA || { belts: [], version: '' };
@@ -20,6 +21,22 @@
     return mem || fresh();
   }
   var S = readStore();
+  /* lesson completion (same pattern as Lean Sensei: lesson id -> time it was marked complete), kept apart from the typed entries above */
+  var LKEY = 'pk-ssl-v1', L = null;
+  function readL() {
+    try { var r = localStorage.getItem(LKEY); if (r) { var o = JSON.parse(r); if (o && o.v === 1 && o.lessons) return o; } } catch (e) {}
+    return { v: 1, lessons: {} };
+  }
+  function writeL() { try { localStorage.setItem(LKEY, JSON.stringify(L)); canSave = true; } catch (e) { canSave = false; } }
+  L = readL();
+  /* carry over lessons finished under the old tracking, once */
+  if (!L.migrated) {
+    Object.keys(S.lessons || {}).forEach(function (id) { var r = S.lessons[id]; if (r && r.status === 'complete' && !L.lessons[id]) L.lessons[id] = Date.parse(r.reviewedAt || r.updated || '') || Date.now(); });
+    L.migrated = true; writeL();
+  }
+  function isDone(id) { return !!L.lessons[id]; }
+  function completeLesson(id) { L.lessons[id] = Date.now(); writeL(); }
+  function uncompleteLesson(id) { L.lessons[id] = 0; writeL(); }
   function writeStore() {
     mem = S;
     try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; }
@@ -33,10 +50,7 @@
     r.updated = new Date().toISOString();
     writeStore(); return r;
   }
-  function statusText(id) {
-    var r = rec(id); if (!r) return 'Not started';
-    return { in_progress: 'In progress', submitted: 'Submitted, awaiting self-review', complete: 'Complete' }[r.status] || 'In progress';
-  }
+  function statusText(id) { return isDone(id) ? '\u2713 Done' : ''; }
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   function el(tag, attrs, kids) {
@@ -48,49 +62,31 @@
   function allLessons(b) { var o = []; b.domains.forEach(function (d) { d.sections.forEach(function (s) { s.lessons.forEach(function (l) { o.push(l); }); }); }); return o; }
   function beltById(id) { return D.belts.filter(function (b) { return b.id === id; })[0]; }
   function beltProgress(b) {
-    var ls = allLessons(b), done = ls.filter(function (l) { return (rec(l.id) || {}).status === 'complete'; }).length;
-    var started = ls.some(function (l) { return rec(l.id); });
+    var ls = allLessons(b), done = ls.filter(function (l) { return isDone(l.id); }).length;
+    var started = done > 0 || ls.some(function (l) { return rec(l.id); });
     return { written: ls.length, done: done, started: started };
   }
   function progressLabel(b) {
     var p = beltProgress(b);
     if (!p.written) return 'No lessons released yet';
-    return p.done + ' of ' + p.written + ' released lesson' + (p.written === 1 ? '' : 's') + ' complete';
+    return p.done + ' of ' + p.written + ' lesson' + (p.written === 1 ? '' : 's') + ' completed';
   }
   function resumeTarget(b) {
     var ls = allLessons(b); if (!ls.length) return null;
-    var last = S.last[b.id];
-    if (last && ls.some(function (l) { return l.id === last.lesson; })) { var l1 = ls.filter(function (l) { return l.id === last.lesson; })[0]; return { url: U(l1.url) + (last.step ? '#' + last.step : ''), lesson: l1, resumed: true }; }
-    var next = ls.filter(function (l) { return (rec(l.id) || {}).status !== 'complete'; })[0] || ls[0];
-    return { url: U(next.url), lesson: next, resumed: !!rec(next.id) };
+    var next = ls.filter(function (l) { return !isDone(l.id); })[0] || ls[0];
+    return { url: U(next.url), lesson: next, resumed: !!rec(next.id) || isDone(next.id) };
+  }
+  function lastTouch(b) {
+    var t = 0; allLessons(b).forEach(function (l) { var d = L.lessons[l.id] || 0, r = rec(l.id), u = r && r.updated ? Date.parse(r.updated) || 0 : 0; t = Math.max(t, d, u); });
+    return t;
   }
   function fmt(iso) { try { return new Date(iso).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } }
 
-  /* ---------- notice about saving, export and import ---------- */
+  /* ---------- notice when the browser blocks storage ---------- */
   function saveBanner() {
     var host = $('[data-ss-save]'); if (!host) return;
     host.innerHTML = '';
-    host.appendChild(el('p', { class: 'ss-note', text: canSave
-      ? 'Progress is saved in this browser on this device. There are no accounts. Clearing site data erases it, so use Save progress to a file now and then.'
-      : 'This browser is blocking saved progress here, so it lasts only until you close this page. Use Save progress to a file before you leave.' }));
-    var row = el('div', { class: 'ss-row' });
-    var b1 = el('button', { type: 'button', class: 'btn btn-ghost ss-sm', text: 'Save progress to a file' });
-    b1.addEventListener('click', function () { getOut('six-sigma-sensei-progress.json', JSON.stringify(S, null, 2), 'application/json'); });
-    var lab = el('label', { class: 'btn btn-ghost ss-sm', text: 'Load progress file' });
-    var inp = el('input', { type: 'file', accept: 'application/json,.json', class: 'ss-hide' });
-    inp.addEventListener('change', function () {
-      var f = inp.files[0]; if (!f) return; var rd = new FileReader();
-      rd.onload = function () {
-        try {
-          var o = JSON.parse(rd.result); if (!o || o.v !== 1 || typeof o.lessons !== 'object') throw 0;
-          Object.keys(o.lessons).forEach(function (k) { var cur = S.lessons[k], inc = o.lessons[k]; if (!cur || (inc.updated || '') > (cur.updated || '')) S.lessons[k] = inc; });
-          Object.keys(o.last || {}).forEach(function (k) { if (!S.last[k] || (o.last[k].at || '') > (S.last[k].at || '')) S.last[k] = o.last[k]; });
-          writeStore(); say('Progress loaded. Newer work from the file replaced older work on this device.'); setTimeout(function () { location.reload(); }, 900);
-        } catch (e) { say('That file is not a Six Sigma Sensei progress file, so nothing was changed.'); }
-      };
-      rd.readAsText(f);
-    });
-    lab.appendChild(inp); row.appendChild(b1); row.appendChild(lab); host.appendChild(row);
+    if (!canSave) host.appendChild(el('p', { class: 'ss-note', text: 'This browser is blocking local storage, so progress will not be saved after you close the page.' }));
   }
   function say(msg) { var r = $('#ss-live'); if (r) r.textContent = msg; }
   function getOut(name, text, mime) {
@@ -126,8 +122,8 @@
       if (bar) bar.style.width = (p.written ? Math.round(100 * p.done / p.written) : 0) + '%';
       if (ls) ls.textContent = p.written + ' lesson' + (p.written === 1 ? '' : 's');
       nDom += b.domains.length; nLes += p.written;
-      var last = S.last[b.id];
-      if (p.started && (!latest || ((last && last.at) || '') > latest.at)) latest = { b: b, at: (last && last.at) || '' };
+      var lt = lastTouch(b);
+      if (p.started && (!latest || lt > latest.at)) latest = { b: b, at: lt };
     });
     var set1 = function (id, v) { var n = $('#' + id); if (n) n.textContent = v; };
     if (D.belts.length) { set1('ssx-belts-n', D.belts.length); set1('ssx-domains-n', nDom); set1('ssx-lessons-n', nLes); }
@@ -147,25 +143,33 @@
     var p = beltProgress(b), tgt = resumeTarget(b);
     var rb = $('#ss-resume');
     if (rb) { if (tgt) { rb.href = tgt.url; rb.textContent = (p.started ? 'Resume lesson' : 'Start first lesson'); } else { rb.removeAttribute('href'); rb.setAttribute('aria-disabled', 'true'); rb.textContent = 'No lessons released yet'; } }
-    var pc = $('#ss-prog'); if (pc) pc.textContent = progressLabel(b) + ' · ' + (allLessons(b).length ? '' : '') + b.domains.length + ' domains';
-    var bar = $('#ss-bar'); if (bar) bar.style.width = (p.written ? Math.round(100 * p.done / p.written) : 0) + '%';
+    var kp = $('#ssl-kpis');
+    if (kp) {
+      var domsDone = b.domains.filter(function (d) { var ids = []; d.sections.forEach(function (s) { s.lessons.forEach(function (l) { ids.push(l.id); }); }); return ids.length && ids.every(isDone); }).length;
+      var domsWith = b.domains.filter(function (d) { return d.sections.some(function (s) { return s.lessons.length; }); }).length;
+      var pct = p.written ? Math.round(1000 * p.done / p.written) / 10 : 0;
+      kp.innerHTML = '';
+      [[p.done + ' / ' + p.written, 'Lessons completed'], [domsDone + ' / ' + domsWith, 'Domains completed'], [pct + '%', 'Belt lessons complete']].forEach(function (t) { kp.appendChild(el('div', { class: 'ssl-kpi' }, [el('b', { text: t[0] }), el('span', { text: t[1] })])); });
+      if (!canSave) kp.appendChild(el('p', { class: 'ss-note', text: 'This browser is blocking local storage, so progress will not be saved after you close the page.' }));
+    }
     $$('[data-lesson]').forEach(function (li) {
-      var id = li.getAttribute('data-lesson'), s = $('[data-status]', li); if (s) s.textContent = statusText(id);
+      var id = li.getAttribute('data-lesson'), s = $('[data-status]', li);
+      if (s) s.textContent = isDone(id) ? (li.classList.contains('lsx-card') ? ' \u00b7 \u2713 Lesson complete' : '\u2713 Done') : '';
+      li.classList.toggle('ssl-done', isDone(id));
     });
     var nxt = $('#ss-next');
     if (nxt) {
       nxt.innerHTML = '';
-      if (tgt) { nxt.appendChild(el('p', { class: 'ss-next-t', text: tgt.lesson.title })); nxt.appendChild(el('p', { class: 'ss-dim', text: statusText(tgt.lesson.id) }));
-        nxt.appendChild(el('a', { class: 'btn btn-solid ss-sm', href: tgt.url, text: 'Continue' })); }
+      if (tgt) { nxt.appendChild(el('p', { class: 'ss-next-t', text: tgt.lesson.title })); nxt.appendChild(el('a', { class: 'btn btn-solid ss-sm', href: tgt.url, text: p.done ? 'Continue' : 'Start' })); }
       else nxt.appendChild(el('p', { class: 'ss-dim', text: 'No lesson for this belt is released yet. The topic outline below shows what is planned.' }));
     }
     /* domain progress + expand the next unfinished domain that has a written lesson */
     var opened = false;
     $$('details.ss-dom').forEach(function (d) {
       var ids = $$('[data-lesson]', d).map(function (x) { return x.getAttribute('data-lesson'); });
-      var done = ids.filter(function (i) { return (rec(i) || {}).status === 'complete'; }).length;
+      var done = ids.filter(isDone).length;
       var tag = $('[data-dom-state]', d);
-      if (tag) tag.textContent = !ids.length ? 'In preparation' : (done === ids.length ? 'Complete' : done + ' of ' + ids.length + ' complete');
+      if (tag) tag.textContent = !ids.length ? 'In preparation' : ((done === ids.length ? '\u2713 ' : '') + done + ' of ' + ids.length + ' lessons completed');
       if (ids.length && done < ids.length && !opened) { d.open = true; opened = true; }
     });
     var ea = $('#ss-expand'), ca = $('#ss-collapse');
@@ -268,7 +272,7 @@
       tabs.forEach(function (t) { var on = t.getAttribute('data-step') === step; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-step') !== step; });
       if (history.replaceState) history.replaceState(null, '', '#' + step);
-      S.last[beltId] = { lesson: lessonId, step: step, at: new Date().toISOString() }; save();
+      save();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { show(t.getAttribute('data-step')); });
@@ -420,7 +424,7 @@
         resBox.appendChild(fs);
         var done = R && R.status === 'complete';
         var rb = el('button', { type: 'button', class: 'btn btn-solid ss-sm', text: done ? 'Feedback reviewed' : 'I have reviewed this feedback' }); if (done) rb.disabled = true;
-        rb.addEventListener('click', function () { save({ status: 'complete', reviewedAt: new Date().toISOString() }); rb.disabled = true; rb.textContent = 'Feedback reviewed'; setStatus(); say('Lesson marked complete.'); });
+        rb.addEventListener('click', function () { save({ status: 'complete', reviewedAt: new Date().toISOString() }); completeLesson(lessonId); initMarks(lessonId); rb.disabled = true; rb.textContent = 'Feedback reviewed'; setStatus(); say('Lesson marked complete.'); });
         resBox.appendChild(rb);
       }
       resBox.setAttribute('tabindex', '-1'); if (!nofocus) resBox.focus();
@@ -475,13 +479,30 @@
       }
       paint();
     });
-    function setStatus() { var s = $('#ss-status'); if (s) s.textContent = statusText(lessonId); }
+    function setStatus() { initMarks(lessonId); }
     renderEditors(); showHints(); setStatus(); show(first);
     if (R && R.subs && R.subs.length && R.status !== 'in_progress') { var res = evaluate(); showResult(res, true, 'Showing your current maps scored against the rubric. Your submission history is kept.', true); }
     saveBanner();
   }
 
-  window.SSCore = { rec: rec, patch: patch, statusText: statusText, store: function () { return S; }, writeStore: writeStore, say: say, getOut: getOut, saveBanner: saveBanner, fmt: fmt, el: el, $: $, $$: $$, allLessons: allLessons, beltById: beltById, canSave: function () { return canSave; } };
+  /* Mark this lesson complete: every lesson page has the button. It never waits on a score or on any answer. */
+  function initMarks(lessonId) {
+    var btns = $$('[data-ssl-mark]'), done = isDone(lessonId);
+    btns.forEach(function (b) {
+      b.textContent = done ? '\u2713 Lesson marked complete' : 'Mark this lesson complete'; b.setAttribute('aria-pressed', done ? 'true' : 'false');
+      if (!b.getAttribute('data-wired')) {
+        b.setAttribute('data-wired', '1');
+        b.addEventListener('click', function () {
+          if (isDone(lessonId)) { uncompleteLesson(lessonId); say('Lesson no longer marked complete.'); } else { completeLesson(lessonId); say('Lesson marked complete.'); }
+          initMarks(lessonId);
+        });
+      }
+    });
+    $$('[data-ssl-note]').forEach(function (n) { n.textContent = canSave ? '' : 'This browser is blocking local storage, so this will not be saved after you close the page.'; });
+    $$('[data-lesson]').forEach(function (li) { var s = $('[data-status]', li); if (s) s.textContent = statusText(li.getAttribute('data-lesson')); });
+  }
+
+  window.SSCore = { initMarks: initMarks, isDone: isDone, completeLesson: completeLesson, rec: rec, patch: patch, statusText: statusText, store: function () { return S; }, writeStore: writeStore, say: say, getOut: getOut, saveBanner: saveBanner, fmt: fmt, el: el, $: $, $$: $$, allLessons: allLessons, beltById: beltById, canSave: function () { return canSave; } };
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
