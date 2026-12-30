@@ -95,3 +95,31 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
   window.addEventListener('resize', function () { if (window.innerWidth > 1099 && !menu.hidden) setMenu(false); });
 })();
+
+/* Phone width: stack simple content tables (no merged cells) so no column is cut off.
+   Each cell gets its column heading as a label. Tables with merged cells, the Six Sigma
+   worksheets and anything inside .no-stack keep their sideways scroll. */
+(function () {
+  var mq = window.matchMedia('(max-width:720px)');
+  function prep() {
+    document.querySelectorAll('main table, article table, .wrap table').forEach(function (t) {
+      if (t.dataset.stack || t.closest('.no-stack,[class^="ss-"],[class*=" ss-"],[class^="ssx-"],[class*=" ssx-"],.fs-sim,.dtab-keep') ) return;
+      if (t.querySelector('[colspan],[rowspan]')) return;
+      var heads = t.querySelectorAll('thead th');
+      if (!heads.length) return;
+      var labels = Array.prototype.map.call(heads, function (h) { return h.textContent.trim(); });
+      if (labels.length < 3 || labels.length > 7) return;
+      var ok = true;
+      t.querySelectorAll('tbody tr').forEach(function (r) {
+        if (r.children.length !== labels.length) ok = false;
+      });
+      if (!ok) return;
+      t.querySelectorAll('tbody tr').forEach(function (r) {
+        Array.prototype.forEach.call(r.children, function (c, i) { c.setAttribute('data-label', labels[i]); });
+      });
+      t.dataset.stack = '1';
+    });
+  }
+  function go() { prep(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
