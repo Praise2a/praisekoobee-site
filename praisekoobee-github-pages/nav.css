@@ -119,3 +119,13 @@ html .fig svg.jd-svg{margin-inline:auto}
 html .fig figcaption,html .fig .fig-cap{color:#cfc8bc}
 html:root[data-theme="light"] .fig figcaption,html:root[data-theme="light"] .fig .fig-cap{color:#dcd5ca}
 html ol.jd-steps{padding:.7rem .9rem .7rem 2.4rem}
+
+/* Phone width: simple tables stack as labelled blocks (see nav.js). */
+@media (max-width:720px){
+  table[data-stack]{display:block;min-width:0!important;width:100%!important}
+  table[data-stack] thead{position:absolute;left:-9999px}
+  table[data-stack] tbody,table[data-stack] tr,table[data-stack] td{display:block;width:100%!important;min-width:0!important;box-sizing:border-box}
+  table[data-stack] tr{border-bottom:1px solid var(--line,#2E2A27);padding:12px 0}
+  table[data-stack] td{border:0!important;padding:4px 0!important;text-align:left!important}
+  table[data-stack] td[data-label]::before{content:attr(data-label);display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+}
