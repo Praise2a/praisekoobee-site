@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reliability Engineering Lab | Praise Koobee</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="lab.css?v=gold1">
+<link rel="stylesheet" href="lab.css?v=expand2">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="../statistical-output.css"><script type="application/ld+json" data-pk="seo">
 {
@@ -83,7 +83,7 @@
 <nav aria-label="Laboratory"></nav>
 <div id="simulation">
 <div class="grid">
-<section class="stage"><div class="row"><small id="mode">Plant camera</small><select id="camera" aria-label="Plant camera"><option value="asset">At asset</option><option value="plant">Full facility</option><option value="lab">Test laboratory</option></select><button id="expand">Expand</button></div>
+<section class="stage"><div class="row"><small id="mode">Plant camera</small><select id="camera" aria-label="Plant camera"><option value="asset">At asset</option><option value="plant">Full facility</option><option value="lab">Test laboratory</option></select><button id="expand" type="button" aria-expanded="false" aria-controls="floor" title="Expand mill view">Expand</button></div>
 <div id="floor"></div><div class="row read"><span id="state"></span><strong id="clock"></strong></div></section>
 <section class="card"><small id="case"></small><h2 id="mission"></h2><p id="task"></p>
 <div id="controls"></div><div class="row"><strong id="liveTime"></strong><label>Speed <select id="pace"><option value="24">1×</option><option value="60">2.5×</option><option value="120">5×</option></select></label></div><progress id="progress" max="8760" value="0"></progress>
@@ -93,7 +93,7 @@
 <section class="stat-result card" id="work" hidden></section>
 <footer>Original training implementation · Synthetic records · <a href="https://praisekoobee.com/lean-games/msa-lab/">MSA</a> · <a href="https://praisekoobee.com/lean-games/spc-lab/">SPC</a> · <a href="https://praisekoobee.com/lean-games/doe-lab/">DOE</a></footer>
 </main>
-<script src="engine.js?v=labqa1"></script><script src="ui.js"></script><script src="study.js?v=labqa1"></script><script src="records.js?v=pf2"></script><script src="lab.js?v=shell1"></script>
+<script src="engine.js?v=labqa1"></script><script src="ui.js"></script><script src="study.js?v=labqa1"></script><script src="records.js?v=pf2"></script><script src="lab.js?v=expand2"></script>
 <script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=archive1"></script><!-- pk-footer:start -->
 <footer>
   <div class="wrap">
