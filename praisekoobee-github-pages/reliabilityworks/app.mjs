@@ -6,7 +6,7 @@ import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish}
 import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs'
 import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs'
 import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs'
-import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs'
+import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw2'
 import {lessons} from './lessons.mjs'
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
