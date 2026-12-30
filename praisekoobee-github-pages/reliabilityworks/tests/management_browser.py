@@ -43,7 +43,7 @@ with sync_playwright() as w:
   if typ in ['DOCX','XLSX','PPTX']:assert file.read_bytes()[:2]==b'PK'
   if typ=='PDF':assert file.read_bytes()[:4]==b'%PDF'
  nav('Instructor');p.fill('#mgClassName','Maintenance class');click('mgClassCreate');p.wait_for_selector('#mgStudent')
- p.fill('#mgStudent','Learner A');click('mgStudent');p.fill('#mgAssignment','Reliability baseline');click('mgAssignment')
+ p.fill('#mgStudent','Learner A');click('mgStudent');p.wait_for_function("document.querySelector('#msg').textContent.includes('Learner registered locally')");p.fill('#mgAssignment','Reliability baseline');click('mgAssignment')
  p.wait_for_selector('[data-a="mgAssignExport"]')
  with p.expect_download() as item:click('mgAssignExport')
  payload=json.loads(Path(item.value.path()).read_text());assert payload['format']=='rw.assignment.1'

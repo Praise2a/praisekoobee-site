@@ -37,7 +37,7 @@ live.links[85]=saved
 first.state=2;first.duration=2;live.ready=true;s.h=live.allowedEnd-1
 assert.match(liveGate(s,first),/work window/)
 first.state=1
-assert.equal(approvePermit(s,{...review,wo:first.id}),'')
+assert.equal(approvePermit(s,{...review,wo:first.id,type:first.safetyHazards[0],extraTypes:[7],checks:Array(7).fill(true)}),'')
 first.state=4
 live.pending={name:'Failed post-maintenance test',scope:'test',activity:1}
 const permit=riskBook(s).permits.at(-1)

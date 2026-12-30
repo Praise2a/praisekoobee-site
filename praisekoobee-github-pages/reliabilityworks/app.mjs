@@ -1,31 +1,31 @@
-import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw6'
-import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw6'
-import {allReadings,allEvents} from './history.mjs?v=rw6'
-import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw6'
-import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw6'
-import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw6'
-import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw6'
-import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw6'
-import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw6'
-import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw6'
-import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw6'
-import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw6'
-import {km,fit as fitLife} from './life.mjs?v=rw6'
-import {detectionStudy,combinedDetectionStudy} from './detection.mjs?v=rw6'
-import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview} from './diagnostics.mjs?v=rw6'
-import {regression as trendFit} from './analytics.mjs?v=rw6'
-import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw6'
-import {adoptExperiment} from './experiment-records.mjs?v=rw6'
-import {referencePanel,calibrationPanel,referenceAction} from './reference-ui.mjs?v=rw6'
-import {vendors,warranty,quote,requisition,decide,release,claim,reviewSupplier} from './purchasing.mjs?v=rw6'
-import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw6'
-import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw6'
-import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw6'
-import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw6'
-import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw6'
-import {lessons} from './lessons.mjs?v=rw6'
-import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw6'
-const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw6';document.head.append(academyStyle)
+import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw7'
+import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw7'
+import {allReadings,allEvents} from './history.mjs?v=rw7'
+import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw7'
+import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw7'
+import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw7'
+import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw7'
+import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw7'
+import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw7'
+import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw7'
+import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw7'
+import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw7'
+import {km,fit as fitLife} from './life.mjs?v=rw7'
+import {detectionStudy,combinedDetectionStudy,remainingLifeTrend} from './detection.mjs?v=rw7'
+import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview,assessInstrument,motorCurrentSignature,recordConditionSurvey} from './diagnostics.mjs?v=rw7'
+import {regression as trendFit} from './analytics.mjs?v=rw7'
+import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,scoreExperiment,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw7'
+import {adoptExperiment} from './experiment-records.mjs?v=rw7'
+import {referencePanel,calibrationPanel,referenceAction} from './reference-ui.mjs?v=rw7'
+import {vendors,warranty,quote,requisition,decide,release,claim,reviewSupplier} from './purchasing.mjs?v=rw7'
+import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw7'
+import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw7'
+import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw7'
+import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw7'
+import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw7'
+import {lessons} from './lessons.mjs?v=rw7'
+import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw7'
+const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw7';document.head.append(academyStyle)
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=await restoreActive(validateCampaign)||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
 let rootCampaign=s,activeSite=0
@@ -395,7 +395,7 @@ function diagnosticPage(a){
  box('Previous surveys',table('Hour|Peak °C|Flags|Iron ppm|Water ppm',(a.surveys||[]).slice().reverse().map(v=>[v.h,num(v.peak),v.flags,num(v.iron),num(v.water)]))+
  chart((a.surveys||[]).slice(-24).map((v,i)=>[i+1,v.iron]),'Wear debris · Fe ppm','Survey')))+
  box('Oil analysis · sample interpretation','<p>Choose a sampling point, capture a sample and compare cumulative particle counts. This model assumes consistent, representative sampling; use manufacturer limits in practice.</p>'+select('oilLocation',['Reservoir sample port','Return-line sample port','Supply-line sample port'])+btn('Collect simulated sample','oilSample')+field('ViscosityChange',catalog[8][2],-100,100)+field('Moisture',catalog[9][2],0,1000000)+field('Particles4',catalog[15][2],0,10000000)+field('Particles6',Math.floor(catalog[15][2]/3),0,10000000)+field('Particles14',Math.floor(catalog[15][2]/20),0,10000000)+btn('Interpret sample','oilInterpret','', 'primary')+'<div id="oilResults"></div>')+
- box('Instrument-specific observations','<p>Choose the instrument and enter the sample location or measurement setup. Readings below reflect the live asset’s simulated condition and provide an evidence record.</p>'+select('instrumentPick',catalog.map(r=>r[0]))+select('instrumentLocation',['Drive end','Non-drive end','Process connection','Reference standard'])+field('ReferenceError',0,-20,20)+btn('Take measurement','instrumentMeasure')+'<div id="instrumentResult"></div>')+
+ box('Instrument-specific observations','<p>Choose the instrument and enter the sample location or measurement setup. Readings below reflect the live asset’s simulated condition. Choose process connection for phase currents, pressure/flow and oil, drive end for alignment or acoustic screening, and reference standard for the pulse-echo training coupon. Calibration and repeatability inputs are standard uncertainties in % of reading; resolution is in the displayed unit. Equipment thresholds are fictional teaching profiles, not OEM specifications.</p>'+select('instrumentPick',catalog.map(r=>r[0]))+select('instrumentLocation',['Drive end','Non-drive end','Process connection','Reference standard'])+field('ReferenceError',0,-20,20)+field('CalibrationUncertainty',1,0,20)+field('RepeatabilityUncertainty',1,0,20)+field('InstrumentResolution',.01,.0001,100)+btn('Take measurement','instrumentMeasure')+'<div id="instrumentResult"></div>')+
  box('Vibration analyzer · simulated test bench',select('signal',faults,defect)+select('rpm',Array.from({length:31},(_,i)=>(i+15)*60+' rpm'),Math.max(0,Math.min(30,rpm/60-15)))+select('channel',['Velocity · mm/s','Acceleration · m/s²','Displacement · μm','Envelope · mm/s'])+'<details><summary>Analyzer configuration</summary><p>Set sensor mounting, direction, sample rate and bearing geometry. High-order defects above Nyquist are rejected.</p>'+select('sampleRate',['1024 Hz','2048 Hz','4096 Hz','8192 Hz'],2)+select('sampleCount',['1024 samples','2048 samples','4096 samples','8192 samples'],2)+field('RollingElements',8,3,40)+field('DiameterRatio',.25,.05,.95)+field('ContactAngle',0,0,80)+select('Axis',['Horizontal radial','Vertical radial','Axial'])+select('Mount',['Stud mount','Magnetic mount','Handheld probe'])+select('Location',['Bearing housing','Drive end','Remote frame'])+'</details>'+btn('Capture','capture')+btn('Blind test','blind')+btn('Signal CSV','signalCSV')+
  '<p>Configurable sample duration and resolution · single-sided peak amplitudes. Displacement uses centered integration. Acceleration uses central differences. Envelope uses band-limited FFT analytic-signal demodulation. Use appropriate anti-aliasing and windows in field measurement.</p><div id="signalPlots"></div>')+
  box('Interpretation','<p>Compare 1× shaft speed with 2× and higher harmonics. A strong 1× response may reflect imbalance or resonance. Sweep speed and watch for a peak near a natural frequency. Misalignment often increases 2×. Looseness can add multiple harmonics. Look for repeating impacts and modulation in the envelope.</p><p>Default geometry: eight rolling elements, a diameter ratio of 0.25 and zero contact angle. Outer race frequency = n/2 × f × (1 − ratio × cos θ). Inner race frequency = n/2 × f × (1 + ratio × cos θ). Compare the sidebands separated by shaft frequency. Confirm with other evidence.</p>'+
@@ -607,7 +607,7 @@ document.addEventListener('click',e=>{
  if(a.startsWith('rwRef')||a.startsWith('rwCal')){const result=referenceAction(a,s,unit);if(result.handled){if(result.save)save();return}}
  if(a.startsWith('mg')){managementUI.handle(a,v);return}
  if(ensureManagement(rootCampaign).mode==='career'){
-  const raw={coreWhApprovePurchase:[s.warehouse?.purchaseRequests?.find(x=>x.id===i)?.amount??0,5],coreWhCoreRebuild:[Number($('whRepairCost')?.value||0),5],entAdvancedOperatingFunding:[Number($('entOperatingFunding')?.value||0),10],upgrade:[4500,9],approve:[s.requests?.[i-1]?.amount??s.requests?.[i-1]?.cost??0,5],hire:[1500+(Number($('newSkill')?.value||0)+1)*500,5],task:[Number($('Funding')?.value||0),3],shutdown:[0,5],entCapital:[investments[i]?.capital??0,9],entExpense:[Number($('entExpense')?.value||0),5],entRenewBudget:[Number($('entRenewal')?.value||0),10],entSupportHire:[8000,7],entMeetingAction:[Number($('entFunding')?.value||0),3]}[a]
+  const raw={coreWhApprovePurchase:[s.warehouse?.purchaseRequests?.find(x=>x.id===i)?.amount??0,5],coreWhCoreRebuild:[Number($('whRepairCost')?.value||0),5],entAdvancedOperatingFunding:[Number($('entOperatingFunding')?.value||0),10],upgrade:[4500,9],approve:[s.requests?.[i-1]?.amount??s.requests?.[i-1]?.cost??0,5],hire:[1500+(Number($('newSkill')?.value||0)+1)*500,5],task:[Number($('Funding')?.value||0),3],shutdown:[0,5],entCapital:[investments[i]?.assetType==='replace'?assetMaster(s,unit).replacement:investments[i]?.capital??0,9],entExpense:[Number($('entExpense')?.value||0),5],entRenewBudget:[Number($('entRenewal')?.value||0),10],entSupportHire:[8000,7],entMeetingAction:[Number($('entFunding')?.value||0),3]}[a]
   const o=a==='work'?s.orders[i-1]:null
   const rule=raw||(o?.state===1&&$('ok'+i)?.checked?[o.estimatedCost??0,5]:null)
   if(rule){const guard=authorize(rootCampaign,a+'-'+(Number.isFinite(i)?i:v)+'-'+id+'-site'+activeSite,rule[0],rule[1]);if(!guard.ok){if(activeSite)selectSite(0);tab='Career';render();return note(guard.reason)}}
@@ -818,7 +818,7 @@ document.addEventListener('click',e=>{
  case 'pfUseCalibration':{const r=(s.calibrationRecords||[]).find(x=>x.id===val('pfCalProfile')&&x.asset===id&&x.kind==='detection');if(!r)return note('Select a saved compatible detection calibration.');const d=r.result,spread=100*Math.sqrt(3)*d.sdPF/d.meanPF;if(!(d.meanPF>0&&d.meanPF<=2000&&spread<=90)){ $('pfCalibrationNote').textContent='Recorded spread or mean exceeds the teaching uniform model limits; revise the P–F model instead of clipping evidence.';return} $('PFhours').value=d.meanPF;$('Variation').value=spread;$('Sensitivity').value=d.sensitivity*100;$('FalseAlarm').value=d.falseAlarm*100;$('pfCalibrationNote').textContent='Calibrated assumptions from record #'+r.id+': sample mean P–F, uniform approximation matching sample SD, sensitivity and false alarm rate. Check confidence bounds in calibration record. No live policy changed.';return}
  case 'pfRun':return runPF()
  case 'pfCombined':{try{let methods=[[90,3,32],[85,2,18],[92,4,45],[70,5,8]].map((r,j)=>({interval:val('MultiInterval'+j),sensitivity:r[0],falseAlarm:r[1],check:r[2],enabled:$('multiMethod'+j).checked})).filter(m=>m.enabled);let r=combinedDetectionStudy({pf:val('PFhours'),spread:val('Variation'),lead:val('LeadHours'),repair:val('PlannedCost'),failure:val('BreakdownCost'),seed:s.initial,methods});$('multiResult').innerHTML=table('Episodes|Detected|Timely|Late|Missed|False alarms|Mean lead h|Cost per episode',[[r.runs,pct(r.detected/r.runs),pct(r.timely/r.runs),r.late,r.missed,r.alarms,num(r.margin),money(r.cost)]])+tip('Check whether the improved timely detection justifies inspection demand. Review the labor and inventory constraints before drafting a plan.');recordAnalysisEvidence('pf','combined-technology detection study')}catch(err){$('multiResult').textContent=err.message}return}
- case 'pfTrend':{try{let rows=unit.readings.slice(-24).map(r=>[r[0],r[4]]);let t=trendFit(rows);let last=rows.at(-1)[0],now=t.intercept+t.slope*last;let rul=t.slope<0?Math.max(0,(20-now)/t.slope):null;$('pfTrendResult').innerHTML=table('Readings|Slope %/h|R²|Current fitted health|Estimated h to 20%',[[rows.length,num(t.slope,5),num(t.r2,3),num(now),rul==null?'No degrading slope':num(rul,1)]])+tip('Use this exploratory estimate only with stable operating conditions and enough consistent data; interventions and nonlinear wear invalidate extrapolation.')}catch(e){$('pfTrendResult').textContent='Need at least three distinct, varying health readings. Advance the campaign and retry.'}return}
+ case 'pfTrend':{try{let rows=unit.readings.slice(-24).map(r=>[r[0],r[4]]);const t=remainingLifeTrend(rows);$('pfTrendResult').innerHTML=table('Readings|Slope %/h|95% slope CI|R²|Fitted health|Estimated h to 20%|Approx. 95% mean-crossing CI',[[t.n,num(t.slope,5),t.slopeCI.map(v=>num(v,5)).join(' – '),num(t.r2,3),num(t.health),t.estimate==null?'Not estimated':num(t.estimate,1),t.interval?.map(v=>num(v,1)).join(' – ')??'Unavailable']])+tip(t.warning+' Use one stable degradation episode; repairs, operating changes and nonlinear wear invalidate extrapolation.');recordAnalysisEvidence('pf','exploratory remaining-life trend')}catch(e){$('pfTrendResult').textContent=e.message}return}
  case 'pfDownload':return download('PF.csv',['Interval h,Scenarios,Detected,Timely,Late,Missed,False alarms,Checks,Mean lead h,Mean cost',...pfRows.map(r=>Object.values(r).join(','))].join('\n'),'text/csv')
  case 'draftPF':
  if(unit.plan?.trigger!=null)return note('Close the pending checklist before changing its interval.')
@@ -833,7 +833,7 @@ document.addEventListener('click',e=>{
  case 'thermalScan':return thermal(unit)
  case 'oilSample':{const d=instrumentsFor(s,unit),factor=[1,1.4,.75][val('oilLocation')],count=Math.round(d[15][2]*factor);$('ViscosityChange').value=d[8][2].toFixed(2);$('Moisture').value=Math.round(d[9][2]*factor);$('Particles4').value=count;$('Particles6').value=Math.round(count/3);$('Particles14').value=Math.round(count/20);$('oilResults').textContent='Simulated sample collected. Interpret it before deciding.';return}
  case 'oilInterpret':{try{const r=oilReview(unit.wear[0],28+1.65*unit.wear[0],val('ViscosityChange'),val('Moisture'),val('Particles4'),val('Particles6'),val('Particles14'));$('oilResults').innerHTML=tip('ISO 4406-style cleanliness classification: '+esc(r.iso))+table('Finding|Interpretation',r.flags.map((v,j)=>[j+1,esc(v)]))+'<p>'+esc(r.advice)+'</p>'}catch(e){$('oilResults').textContent=e.message}return}
- case 'instrumentMeasure':{let [n,m,v,u,l]=instrumentsFor(s,unit)[val('instrumentPick')],e=val('ReferenceError');if(!Number.isFinite(e)||Math.abs(e)>20){$('instrumentResult').textContent='Enter −20% to +20% reference error.';return}let read=v*(1+e/100),loc=$('instrumentLocation').selectedOptions[0].textContent;$('instrumentResult').innerHTML=table('Instrument|Measurement point|Reference|Observed with error|Review',[[n,esc(loc),num(v,3)+' '+u,num(read,3)+' '+u,l==null?'Reference only':read>l?'Above illustrative limit':'Monitor']])+tip('Compare probe calibration, measurement location and setup before diagnosing.');return}
+ case 'instrumentMeasure':{try{const r=assessInstrument({catalog:instrumentsFor(s,unit),assetType:unit.master?.type??unit.i%10,index:val('instrumentPick'),location:val('instrumentLocation'),referenceError:val('ReferenceError'),sigmaCalibration:val('CalibrationUncertainty'),sigmaRepeatability:val('RepeatabilityUncertainty'),resolution:val('InstrumentResolution')});$('instrumentResult').innerHTML=table('Instrument|Measurement point|Reference|Observed with error|Teaching limit|Review',[[r.instrument,esc(r.loc),num(r.target,3)+' '+r.unit,num(r.reading,3)+' '+r.unit,r.limit==null?'Reference':num(r.limit,3),esc(r.review)]])+table('Raw modeled quantity|Value|Unit',r.raw.map(([n,v,u])=>[n,num(v,6),u]))+table('Asset training profile|Standard uncertainty|Expanded uncertainty (k=2)|Measurement range',[[r.asset,num(r.standard,4),num(r.expanded,4),num(r.low,4)+' – '+num(r.high,4)+' '+r.unit]])+tip(esc(r.method)+' Measurement threshold and uncertainty are illustrative for the selected equipment; no field certification.');if(r.valid&&val('instrumentPick')===2){const mc=motorCurrentSignature({driveWear:unit.wear[1],meanCurrent:r.raw[3][1]});$('instrumentResult').innerHTML+='<h4>Motor current signature · synthetic induction motor</h4><p>60 Hz supply, 2.5% assumed slip, resolution '+num(mc.df)+' Hz. Sidebands at supply × (1 ± 2 × slip); Hann window with coherent-gain correction. Energy near predicted sidebands is a teaching example, not a confirmed rotor fault.</p>'+table('Expected Hz|Nearest bin Hz|Peak current A',mc.peaks.map(row=>row.map(v=>num(v,3))))+plotSignal(mc.spectrum.slice(0,161),80,'Frequency (Hz)','Motor current spectrum · peak A')}if(r.valid)recordAnalysisEvidence('diagnostics',r.instrument+' measurement',{instrument:r.instrument})}catch(e){$('instrumentResult').textContent=e.message}return}
  case 'statLoad':return statLoad()
  case 'statRun':if(statRun(fitLife,s.initial)){const method=$('statMethod').selectedOptions[0].textContent,rows=$('statData').value.trim().split(/\r?\n/).filter(x=>x.trim());const nums=rows.flatMap(x=>x.trim().split(/[,;\s]+/).map(Number));recordAnalysisEvidence('statistics',method,{rowCount:rows.length,...(/block diagram|RBD/i.test(method)&&nums.length<=20&&nums.every(Number.isFinite)?{values:nums}:{})})}return
  case 'statCSV':return download('statistical-data.csv',statisticalCSV(),'text/csv')
@@ -841,6 +841,7 @@ document.addEventListener('click',e=>{
  case 'expLoad':return expLoad(s,unit)
  case 'expLink':return expLink(s,unit,true)
  case 'expOpen':return expOpen(s,unit)
+ case 'expScore':if(scoreExperiment(s,unit))save();else note('Choose a conclusion after running the experiment.');return
  case 'expRecordCSV':{const csv=experimentReportCSV(s,unit);return csv?download('saved-experiment-report.csv',csv,'text/csv'):note('Select a saved record.')}
  case 'expAdopt':{const approved=$('expApproval')?.checked===true;if(!approved)return note('Approve the exact setting before applying.');const error=adoptExperiment(s,unit,i,approved,{schedule,log,configureStrategy:typeof configureStrategy==='function'?configureStrategy:undefined});if(error)return note(error);save();note('Approved experiment setting saved. Review the work order/PM plan as applicable.');expOpen(s,unit);return}
  case 'expRun':if(expRun(false,s,unit))recordAnalysisEvidence('experiment',$('expProtocol').selectedOptions[0].textContent);return
@@ -851,9 +852,7 @@ document.addEventListener('click',e=>{
  case 'optimizationPNG':graphPNG('results').catch(e=>note(e.message));return
  case 'capture':capture();if(signalData)recordAnalysisEvidence('diagnostics','vibration capture',{rpm:signalData.rpm});return
  case 'survey':{
- const data=instrumentsFor(s,unit)
- if(unit.surveys?.at(-1)?.h===s.h)return note('A survey is already recorded for this hour.')
- ;(unit.surveys??=[]).push({h:s.h,peak:Math.max(...[.26,.74].map(x=>heat(unit,x,.5))),flags:data.filter(r=>r[4]!=null&&r[2]>r[4]).length,iron:data[10][2],water:data[9][2]})
+ if(!recordConditionSurvey(s,unit))return note('A survey is already recorded for this hour.')
  log(s,tag(id)+' condition survey recorded');break
  }
  case 'surveyCSV':return download('survey.csv',['Asset,Hour,Instrument,Reading,Value,Unit,Limit',...instrumentsFor(s,unit).map(r=>[tag(id),s.h,...r].join(','))].join('\n'),'text/csv')
@@ -935,6 +934,6 @@ document.addEventListener('change',async e=>{
  }catch{note('Cannot restore this backup. Use an unedited ReliabilityWorks JSON file.')}
 })
 render()
-import('./plant.mjs?v=rw6').then(({factory})=>{
+import('./plant.mjs?v=rw7').then(({factory})=>{
  draw=factory($('mill'),i=>{if(Number.isInteger(i)&&i>=0&&i<s.assets.length){id=i;render()}});render()
 }).catch(()=>{$('mill').hidden=true;note('3D unavailable. Select equipment using the line buttons.')})

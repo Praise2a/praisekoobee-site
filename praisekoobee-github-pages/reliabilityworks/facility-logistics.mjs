@@ -1,6 +1,6 @@
 // Read-only facility logistics projection. No new stock, production, permission,
 // delivery or CMMS transactions are created by the visual renderer.
-import {requiredMaterials} from './asset-core.mjs?v=rw6'
+import {requiredMaterials} from './asset-core.mjs?v=rw7'
 export const PART_NAMES=['Bearing','Drive','Sensor','Seal','Coupling']
 const sum=a=>a.reduce((n,x)=>n+(Number(x)||0),0)
 const natural=(n,f=0)=>Number.isFinite(+n)?+n:f

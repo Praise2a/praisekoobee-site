@@ -63,6 +63,10 @@ with sync_playwright() as w:
   if webgl:
    assert p.locator('#mill').get_attribute('data-moving-trucks')=='2'
    if os.getenv('YARD_PREVIEW'):p.click('#facilityExpand');p.screenshot(path=os.getenv('YARD_PREVIEW'));p.click('#facilityExpand')
+  # Yard effects follow recorded receipts / dispatch and actual running state.
+  p.click('#facilitySound');p.click('#play')
+  p.wait_for_function("document.querySelector('.facility-condition').dataset.audio.includes('truck')")
+  p.click('#pause');p.click('#facilitySound')
   p.set_viewport_size({'width':390,'height':830});assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   p.click('#facilityExpand');p.click('#facilityExpand')
   assert not errs,errs

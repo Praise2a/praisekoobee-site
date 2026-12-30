@@ -1,8 +1,8 @@
-import {initializeEnterprise,syncFinance,annualFinance} from './enterprise.mjs'
-import {periodMaintenance} from './maintenance-period.mjs'
-import {accountInterplantStock,accountInterplantFinished} from './modeled-finance.mjs'
-import {trackedOnHand} from './inventory.mjs'
-import {liveMetrics} from './shutdown-live.mjs'
+import {initializeEnterprise,syncFinance,annualFinance} from './enterprise.mjs?v=rw7'
+import {periodMaintenance} from './maintenance-period.mjs?v=rw7'
+import {accountInterplantStock,accountInterplantFinished} from './modeled-finance.mjs?v=rw7'
+import {trackedOnHand} from './inventory.mjs?v=rw7'
+import {liveMetrics} from './shutdown-live.mjs?v=rw7'
 // Management and teaching modes are kept separate from the simulation's seeded equipment RNG.
 export const modes=[
  {id:'academy',name:'Academy',desc:'Learn and practice 70 maintenance topics, with recorded assessments.',target:'Pass the lessons and applied assessments.',pages:['Academy','Equipment lab','Lifetime data','Statistics','Experiments']},
@@ -194,15 +194,15 @@ export function completeDevelopment(s,id){
 export function authorize(s,key,amount,requiredRank=0){
  const m=ensureManagement(s)
  if(m.mode!=='career')return {ok:true}
- if(!finite(amount)||amount<0)return {ok:false,reason:'Invalid requested amount.'}
+ if(!finite(amount)||amount<0||!Number.isInteger(requiredRank)||requiredRank<0||requiredRank>=careerRoles.length)return {ok:false,reason:'Invalid requested amount.'}
  const role=careerRoles[m.rank]
  if(m.rank>=requiredRank&&amount<=role.limit)return {ok:true,approver:role.name}
- const found=m.approvals.find(x=>x.key===key&&x.amount===amount&&x.used==null)
+ const found=m.approvals.findLast(x=>x.key===key&&x.amount===amount&&(x.requiredRank??requiredRank)===requiredRank&&x.used==null&&x.status!=='Rejected')
  if(found?.status==='Approved'){found.used=s.h;return {ok:true,approver:found.approver}}
  if(found?.status==='Pending')return {ok:false,reason:'Approval is pending. Review it in Career.'}
  const next=careerRoles.find(r=>r.rank>m.rank&&r.rank>=requiredRank&&r.limit>=amount)
  if(!next)return {ok:false,reason:'Request exceeds corporate authority.'}
- m.approvals.push({id:m.approvals.length+1,key,amount,requested:s.h,requester:role.name,approver:next.name,status:'Pending',used:null})
+ m.approvals.push({id:m.approvals.length+1,key,amount,requiredRank,requested:s.h,requester:role.name,approver:next.name,status:'Pending',used:null})
  return {ok:false,reason:'Escalated to '+next.name+'. Review the approval in Career, then retry the decision.'}
 }
 export function reviewApproval(s,id,approve){
@@ -228,6 +228,23 @@ export const challengeSpecs=[
  ['turnaround','The reliability turnaround',720,300000,'Improve operational availability while controlling reactive maintenance.'],
  ['annual','The annual maintenance challenge',8760,1500000,'Achieve all twelve management objectives within the annual budget.']
 ].map(([id,name,duration,budget,desc])=>({id,name,duration,budget,desc}))
+export const challengeCoaching={
+ breakdown:'Prioritize stopped assets by line impact and consequence, reserve parts, schedule qualified crew and verify restoration.',
+ pm:'Plan the oldest and critical obligations first. Monitor the actual verified backlog rather than requests alone.',
+ spare:'Identify the failed component, order or locate available stock, then document actual issue and verified restoration.',
+ vibration:'Capture a condition survey before intervention; confirm the repair in the CMMS and compare condition trends.',
+ recurring:'Open a live RCA, record the physical evidence, link corrective work and collect post-intervention operating exposure before closure.',
+ budget:'Use the actual availability and spending measures together. Protect critical tasks, correct interruptions promptly and review resources before spending.',
+ supplier:'Use an alternate qualified bearing supplier, release only inspected accepted quantities and preserve lot traceability.',
+ shutdown:'Use the live 85-activity WBS, mobilize trades, confirm materials and permits, resolve dependency and schedule conflicts. A safe late handback is distinct from achieving 72 hours.',
+ aging:'Use condition evidence and restorative scopes on the affected line; confirm verified work and compare average health.',
+ predictive:'Configure a monitoring plan, document the survey and verify the condition intervention. Compare before/after readings.',
+ understaffed:'Recruit qualified people and review active availability and trade coverage, not only nominal head count.',
+ bottleneck:'Recover actual good tonnes on the affected line; inspect other stoppages and allocate operating time after verified restoration.',
+ safety:'Every declared hazard needs a task permit and verified handback; recover critical overdue work without shortcuts.',
+ turnaround:'Restore stopped equipment promptly, prevent recurrence, and sustain operating availability through actual operating hours.',
+ annual:'Use the annual scorecard and dated transactions to track each objective; review budget, backlog, availability and workforce throughout the campaign.'
+}
 export function configureChallenge(s,id,difficulty,{fault,request,log,health}){
  const c=challengeSpecs.find(x=>x.id===id)
  if(!c||!Number.isInteger(difficulty)||difficulty<0||difficulty>2)return 'Invalid challenge.'
@@ -239,21 +256,21 @@ export function configureChallenge(s,id,difficulty,{fault,request,log,health}){
  s.budget=Math.round(c.budget*budgetFactor)
  const affected=[]
  const mark=a=>{if(!affected.includes(a.i)){affected.push(a.i);fault(s,a)}}
- const makeDue=a=>{a.dueAt=s.h-48;a.age=Math.max(a.age,a.interval+48);request(s,a.i);affected.push(a.i)}
+ const makeDue=a=>{a.dueAt=s.h-48;a.age=Math.max(a.age,a.interval+48);const o=request(s,a.i);affected.push(a.i);return o}
  if(id==='breakdown'){for(let i=0;i<3+difficulty;i++)mark(s.assets[(asset+i*13)%100])}
  if(id==='pm'){for(let k=0;k<12+4*difficulty;k++)makeDue(s.assets[(asset+k)%100])}
  if(id==='spare'){mark(s.assets[asset]);const o=s.orders.find(o=>o.i===asset&&o.state<5);s.stock[o.part]=0}
  if(id==='vibration'){s.assets[asset].wear[0]=88;makeDue(s.assets[asset])}
  if(id==='recurring'){const a=s.assets[asset];mark(a);a.lives.push(250,230,210);a.fail+=2;s.fail+=2;log(s,'Scenario history: two earlier failures require investigation.')}
  if(id==='supplier'){s.suspended={0:true};s.stock[0]=0;mark(s.assets[asset])}
- if(id==='shutdown'){for(const a of group){a.dueAt=s.h;request(s,a.i);affected.push(a.i)}}
+ if(id==='shutdown'){for(const a of group)affected.push(a.i)} // the 85-activity turnaround creates its own linked work orders
  if(id==='aging'){for(const a of group){a.wear=a.wear.map((_,j)=>72+j+Math.round(rng()*8));a.age=a.interval;makeDue(a)}}
  if(id==='predictive'){s.assets[asset].wear[0]=78;makeDue(s.assets[asset])}
  if(id==='understaffed'){for(let j=0;j<4+difficulty;j++)s.staff[j].away=s.h+120;for(const a of group.slice(0,3))makeDue(a)}
  if(id==='bottleneck'){mark(s.assets[asset])}
- if(id==='safety'){for(const a of s.assets.filter(a=>a.critical).slice(0,4+difficulty))makeDue(a)}
+ if(id==='safety'){for(const a of s.assets.filter(a=>a.critical).slice(0,4+difficulty)){const o=makeDue(a);o.safetyHazards=a.i%10===4?[0,1,2]:[0,2];o.manual=true;o.hazardEvidence='Challenge audit: guarding and stored-energy controls; electrical verification for welders.'}}
  if(id==='turnaround'){for(let k=0;k<3+difficulty;k++)mark(s.assets[(asset+k*11)%100])}
- m.challenge={id,difficulty,start:s.h,deadline:s.h+Math.round(c.duration*(id==='annual'||id==='shutdown'?1:multiplier)),budget:s.budget,asset,line,affected,initialHealth:group.reduce((n,a)=>n+health(a),0)/group.length,initialCost:sum(s.cost),initialStaff:s.staff.length,initialFixed:s.fixed,initialPM:s.pm,initialGood:s.good,initialFail:s.fail,status:'Active'}
+ m.challenge={id,difficulty,start:s.h,deadline:s.h+Math.round(c.duration*(id==='annual'||id==='shutdown'?1:multiplier)),budget:s.budget,asset,line,affected,initialHealth:group.reduce((n,a)=>n+health(a),0)/group.length,initialCost:sum(s.cost),initialStaff:s.staff.length,initialFixed:s.fixed,initialPM:s.pm,initialGood:s.good,initialLineGood:s.enterprise?.production?.lines?.[line]?.good||0,initialFail:s.fail,status:'Active'}
  log(s,'Challenge opened · '+c.name+' · '+tiers[difficulty])
  return ''
 }
@@ -261,32 +278,32 @@ export function challengeProgress(s,card){
  const m=ensureManagement(s),c=m.challenge;if(!c)return null
  if(c.status!=='Active'&&c.last?.status===c.status)return c.last
  const same=s.assets.slice(c.line*10,c.line*10+10),done=closed(s).filter(o=>o.closed>=c.start),good=s.good-c.initialGood,spent=sum(s.cost)-c.initialCost
- const ok=(name,actual,target,met)=>({name,actual,target,met:!!met}),affected=c.affected.map(i=>s.assets[i]),cleared=affected.filter(a=>!a.stop&&a.dueAt==null).length
- const health=a=>Math.max(0,100-Math.max(...a.wear)),av=card.actual.availability??0,hrs=Math.max(1,s.h-c.start)
+ const ok=(name,actual,target,met)=>({name,actual,target,met:!!met}),affected=c.affected.map(i=>s.assets[i]),cleared=affected.filter(a=>!a.stop&&a.dueAt==null&&done.some(o=>o.i===a.i&&o.closed>=c.start)).length
+ const verified=a=>done.some(o=>o.i===a.i&&o.closed>=c.start),health=a=>Math.max(0,100-Math.max(...a.wear)),av=card.actual.availability??0,hrs=Math.max(1,s.h-c.start)
  let tests=[ok('Expenditure within challenge budget',spent,c.budget,spent<=c.budget),ok('No serious simulated safety breach',card.serious,0,card.serious===0)]
  switch(c.id){
  case 'breakdown':tests.push(ok('Faulted assets returned to service',affected.filter(a=>!a.stop).length,affected.length,affected.every(a=>!a.stop)));break
  case 'pm':tests.push(ok('Backlog assets cleared',cleared,Math.ceil(c.affected.length*.75),cleared>=Math.ceil(c.affected.length*.75)),ok('Completed PM jobs',s.pm-c.initialPM,8,s.pm-c.initialPM>=8));break
- case 'spare':tests.push(ok('Verified restoration',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop),ok('Material use recorded',done.filter(o=>o.i===c.asset&&o.start!=null).length,1,done.some(o=>o.i===c.asset&&o.start!=null)));break
+ case 'spare':tests.push(ok('Verified restoration',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop),ok('Replacement material consumed',done.filter(o=>o.i===c.asset&&o.actualMaterials?.some(m=>m.qty>0)).length,1,done.some(o=>o.i===c.asset&&o.actualMaterials?.some(m=>m.qty>0))));break
  case 'vibration':tests.push(ok('Condition surveys',s.assets[c.asset].surveys?.length||0,1,(s.assets[c.asset].surveys?.length||0)>0),ok('Verified work',done.filter(o=>o.i===c.asset).length,1,done.some(o=>o.i===c.asset)));break
- case 'recurring':tests.push(ok('Corrective action verified',s.tasks.filter(t=>t.id===c.asset&&t.closed).length,1,s.tasks.some(t=>t.id===c.asset&&t.closed)||!!s.rwRisk?.investigations?.some(t=>t.i===c.asset&&t.verified&&t.closed)),ok('Asset restored',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop));break
+ case 'recurring':tests.push(ok('Corrective action verified',(s.rwRisk?.investigations||[]).filter(t=>t.i===c.asset&&!t.trainingScenario&&t.verified&&t.closed).length,1,!!s.rwRisk?.investigations?.some(t=>t.i===c.asset&&!t.trainingScenario&&t.verified&&t.closed)),ok('Asset restored',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop));break
  case 'budget':tests.push(ok('Availability',av,.90,av>=.90),ok('Completed simulated period',hrs,c.deadline-c.start,s.h>=c.deadline));break
- case 'supplier':tests.push(ok('Received inspected supplies',(s.deliveries||[]).filter(d=>d.received).length,1,(s.deliveries||[]).some(d=>d.received)),ok('Usable component stock',s.stock[0],1,s.stock[0]>0));break
+ case 'supplier':{const lots=(s.deliveries||[]).filter(d=>d.part===0&&d.v!=null&&d.v!==0&&d.received&&d.accepted>0&&d.arrived>=c.start);tests.push(ok('Inspected bearing lot from an alternative supplier',lots.length,1,lots.length>0),ok('Usable bearing stock',s.stock[0],1,s.stock[0]>0));break}
  case 'shutdown':{const sh=s.rwRisk?.shutdown,x=sh?.live?liveMetrics(s,sh):null;tests.push(ok('Live verified CMMS activities',x?.completed??0,85,x?.completed===85),ok('Live shutdown handback verified',Number(!!x?.accepted),1,!!x?.accepted),ok('Live shutdown within window (h)',x?.elapsed??null,72,x!=null&&x.elapsed<=72),ok('Live shutdown direct cost within budget',x?.ac??null,c.budget,x!=null&&x.ac<=c.budget));break}
  case 'aging':{const h=same.reduce((n,a)=>n+health(a),0)/same.length;tests.push(ok('Average line health improvement',h-c.initialHealth,15,h-c.initialHealth>=15),ok('Verified line jobs',done.filter(o=>same.some(a=>a.i===o.i)).length,4,done.filter(o=>same.some(a=>a.i===o.i)).length>=4));break}
- case 'predictive':tests.push(ok('Monitoring plan in service',Number(!!s.assets[c.asset].plan||s.assets[c.asset].policy===1),1,!!s.assets[c.asset].plan||s.assets[c.asset].policy===1),ok('Diagnostic survey',s.assets[c.asset].surveys?.length||0,1,(s.assets[c.asset].surveys?.length||0)>0));break
- case 'understaffed':tests.push(ok('Staff recruitment',s.staff.length-c.initialStaff,2,s.staff.length>=c.initialStaff+2),ok('Qualified skilled staff',s.staff.filter(t=>t.skill>=3).length,6,s.staff.filter(t=>t.skill>=3).length>=6));break
- case 'bottleneck':tests.push(ok('Constrained machine restored',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop),ok('Good output recovered (tonnes)',good,100,good>=100));break
- case 'safety':tests.push(ok('Critical outstanding work',card.actual.overdueSafety,0,card.actual.overdueSafety===0),ok('Critical work verified',cleared,affected.length,cleared===affected.length),ok('Recorded safety compliance',card.actual.safety,1,card.actual.safety===1));break
+ case 'predictive':{const a=s.assets[c.asset],plan=!!a.plan||a.policy===1,surveys=a.surveys?.length||0;tests.push(ok('Monitoring plan in service',Number(plan),1,plan),ok('Diagnostic survey',surveys,1,surveys>0),ok('Condition intervention verified',Number(verified(a)),1,verified(a)));break}
+ case 'understaffed':tests.push(ok('Staff recruitment',s.staff.length-c.initialStaff,2,s.staff.length>=c.initialStaff+2),ok('Qualified skilled staff',s.staff.filter(t=>t.skill>=3&&!t.resigned&&t.away<=s.h&&(t.contractEnd==null||t.contractEnd>s.h)).length,6,s.staff.filter(t=>t.skill>=3&&!t.resigned&&t.away<=s.h&&(t.contractEnd==null||t.contractEnd>s.h)).length>=6));break
+ case 'bottleneck':tests.push(ok('Constrained machine restored',Number(!s.assets[c.asset].stop),1,!s.assets[c.asset].stop),ok('Good output recovered on affected line (tonnes)',(s.enterprise?.production?.lines?.[c.line]?.good||0)-(c.initialLineGood||0),100,(s.enterprise?.production?.lines?.[c.line]?.good||0)-(c.initialLineGood||0)>=100));break
+ case 'safety':tests.push(ok('Critical outstanding work',card.actual.overdueSafety,0,card.actual.overdueSafety===0),ok('Critical work with documented permit handback',affected.filter(a=>!a.stop&&done.some(o=>o.i===a.i&&(s.rwRisk?.permits||[]).some(p=>p.wo===o.id&&p.status==='Handback verified'))).length,affected.length,affected.every(a=>!a.stop&&done.some(o=>o.i===a.i&&(s.rwRisk?.permits||[]).some(p=>p.wo===o.id&&p.status==='Handback verified')))),ok('Recorded safety compliance',card.actual.safety,1,card.actual.safety===1));break
  case 'turnaround':tests.push(ok('Operational availability',av,.95,av>=.95),ok('Stopped assets cleared',affected.filter(a=>!a.stop).length,affected.length,affected.every(a=>!a.stop)),ok('Elapsed operating period',hrs,168,hrs>=168));break
  case 'annual':tests.push(...card.objective.map(o=>ok(o.label,o.actual,o.target,o.score===1)),ok('One simulated year',s.h-c.start,8760,s.h-c.start>=8760));break
  }
  const met=tests.filter(t=>t.met).length,all=met===tests.length,expired=s.h>=c.deadline
  if(c.status==='Active'&&(all||expired||card.serious||spent>c.budget)){
-  c.status=all?'Passed':'Not met';c.finished=s.h
+  c.status=all&&s.h<=c.deadline?'Passed':'Not met';c.finished=s.h
   m.challengeHistory.push({id:c.id,difficulty:c.difficulty,at:s.h,status:c.status,met,total:tests.length,score:100*met/tests.length})
  }
- const result={status:c.status,met,total:tests.length,score:100*met/tests.length,tests,remaining:Math.max(0,c.deadline-s.h),spent}
+ const result={status:c.status,met,total:tests.length,score:100*met/tests.length,tests,remaining:Math.max(0,c.deadline-s.h),spent,coaching:challengeCoaching[c.id]}
  c.last=result;return result
 }
 export function managementTick(s,card){
@@ -310,11 +327,13 @@ export function advancePortfolio(s,step){
 }
 export function transferCapital(s,from,to,amount){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to)
+ if(m.mode==='career'&&m.rank<13)return 'Regional or corporate authorization is required.'
  if(!a||!b||a===b||!finite(amount)||amount<=0||amount>a.budget-sum(a.cost))return 'Select different sites and an amount within available budget.'
- initializeEnterprise(a);initializeEnterprise(b);syncFinance(a);syncFinance(b);const donor=annualFinance(a);if(donor.budget==null||donor.actual==null||amount>Math.max(0,donor.budget-donor.actual))return 'Transfer only funds remaining in the measured current-year appropriation.';a.budget-=amount;b.budget+=amount;syncFinance(a);syncFinance(b);m.decisionLog.push({h:s.h,type:'Capital transfer',from,to,amount});return ''
+ if(m.mode==='career'&&amount>careerRoles[m.rank].limit)return 'Transfer exceeds this role’s delegated authority.';initializeEnterprise(a);initializeEnterprise(b);syncFinance(a);syncFinance(b);const donor=annualFinance(a);if(donor.budget==null||donor.actual==null||amount>Math.max(0,donor.budget-donor.actual))return 'Transfer only funds remaining in the measured current-year appropriation.';a.budget-=amount;b.budget+=amount;syncFinance(a);syncFinance(b);m.decisionLog.push({h:s.h,type:'Capital transfer',from,to,amount});return ''
 }
 export function transferStock(s,from,to,part,qty){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to),reserved=a?.orders.filter(o=>o.part===part&&o.reserved&&o.state<3).length||0
+ if(m.mode==='career'&&m.rank<13)return 'Regional or corporate authorization is required.'
  if(!a||!b||a===b||!Number.isInteger(part)||part<0||part>=a.stock.length||!Number.isInteger(qty)||qty<1||a.stock[part]-reserved<qty)return 'Insufficient unreserved stock or invalid transfer.'
  if(a.stock[part]-reserved-trackedOnHand(a,part).length<qty)return 'Transfer only untagged, unreserved family stock. Serialized stock must retain its traceability.'
  initializeEnterprise(a);initializeEnterprise(b);accountInterplantStock(a,b,part,qty)
@@ -322,6 +341,7 @@ export function transferStock(s,from,to,part,qty){
 }
 export function transferFinished(s,from,to,product,qty){
  const m=ensureManagement(s),get=i=>i===0?s:m.portfolio.find(p=>p.id===i)?.campaign,a=get(from),b=get(to)
+ if(m.mode==='career'&&m.rank<13)return 'Regional or corporate authorization is required.'
  if(!a||!b||a===b||!Number.isInteger(product)||product<0||product>2||!Number.isFinite(qty)||qty<=0)return 'Select different plants, valid product and positive tonnes.'
  const ea=initializeEnterprise(a),eb=initializeEnterprise(b),reserved=sum(ea.orders.filter(o=>o.product===product).map(o=>o.reserved||0))
  if(ea.finished[product]-reserved+1e-10<qty)return 'Insufficient unreserved finished stock.'
@@ -337,7 +357,7 @@ export function capitalRequest(s,site,{title,amount,annualSavings,years,risk}){
 export function resolveCapitalRequest(s,id,approve){
  const m=ensureManagement(s),r=m.capitalRequests?.find(x=>x.id===id)
  if(!r||r.status!=='Pending')return 'Choose a pending proposal.'
- if(approve&&m.mode==='career'&&m.rank<13)return 'Regional or corporate authority required.'
+ if(approve&&m.mode==='career'&&(m.rank<13||r.amount>careerRoles[m.rank].limit))return 'Regional or corporate authority required.'
  if(approve&&r.site===0){r.status='Approved within primary budget';if(r.amount>s.budget-sum(s.cost)){r.status='Pending';return 'Primary plant budget is insufficient.'}}
  else if(approve){const err=transferCapital(s,0,r.site,r.amount);if(err)return err;r.status='Approved and apportioned'}
  else r.status='Rejected'

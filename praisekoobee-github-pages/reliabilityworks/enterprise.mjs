@@ -1,12 +1,13 @@
-import {periodMaintenance,workCrewSize} from './maintenance-period.mjs?v=rw6'
-import {supportHour} from './governance-operations.mjs?v=rw6'
-import {ensureAccounting,syncAccounting,postManufacturing} from './modeled-finance.mjs?v=rw6'
-import {productionState,availableToShip,dispatchRemaining,recordShipmentCapacity,reconcileProductionHour} from './production-plan.mjs?v=rw6'
-import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw6'
-export {utilityLineOpen} from './utilities.mjs?v=rw6'
+import {assetMaster} from './asset-core.mjs?v=rw7'
+import {periodMaintenance,workCrewSize} from './maintenance-period.mjs?v=rw7'
+import {supportHour} from './governance-operations.mjs?v=rw7'
+import {ensureAccounting,syncAccounting,postManufacturing} from './modeled-finance.mjs?v=rw7'
+import {productionState,availableToShip,dispatchRemaining,recordShipmentCapacity,reconcileProductionHour} from './production-plan.mjs?v=rw7'
+import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw7'
+export {utilityLineOpen} from './utilities.mjs?v=rw7'
 // Campaign-local enterprise operations. All data and amounts are synthetic.
-import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw6'
-import {active,workday} from './crew.mjs?v=rw6'
+import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw7'
+import {active,workday} from './crew.mjs?v=rw7'
 const sum=a=>a.reduce((n,v)=>n+(Number(v)||0),0)
 const div=(a,b)=>b>0?a/b:null
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -239,12 +240,12 @@ export function expense(s,category,amount,note=''){
 export function investmentAnalysis({capital,installation=0,operation=0,maintenance=0,disposal=0,salvage=0,annualSavings,years,rate}){
  if(![capital,installation,operation,maintenance,disposal,salvage,annualSavings].every(x=>finite(x,0,1e10))||!whole(years,1,100)||!finite(rate,0,1))throw Error('Use nonnegative costs, whole 1–100 years and discount rate 0–100%.')
  const initial=capital+installation,terminal=salvage-disposal,net=annualSavings-operation-maintenance
- const annuity=r=>r===0?years:(1-(1+r)**-years)/r
+ const annuity=r=>r===0?years:-Math.expm1(-years*Math.log1p(r))/r
  const cashflow=r=>-initial+net*annuity(r)+terminal/(1+r)**years
  const npv=cashflow(rate),pvCost=initial+(operation+maintenance)*annuity(rate)-terminal/(1+rate)**years
  const totalCost=initial+(operation+maintenance)*years+disposal-salvage
  const roi=div(net*years+terminal-initial,initial)
- const payback=initial===0?0:net>0?initial/net:null
+ const payback=initial===0?0:net>0&&initial/net<=years?initial/net:null
  let irr=null
  // Only report IRR for conventional cash flows (one sign change).
  if(initial>0&&net>=0&&net+terminal>=0&&(net>0||terminal>0)){
@@ -252,7 +253,40 @@ export function investmentAnalysis({capital,installation=0,operation=0,maintenan
   while(cashflow(hi)>0&&hi<1000)hi*=2
   if(cashflow(lo)>0&&cashflow(hi)<0){for(let i=0;i<90;i++){const mid=(lo+hi)/2;if(cashflow(mid)>0)lo=mid;else hi=mid}irr=(lo+hi)/2}
  }
- return {npv,roi,irr,payback,eac:pvCost/annuity(rate),totalCost,pvCost,lcc:totalCost,cash:[-initial,...Array.from({length:years},(_,i)=>net+(i===years-1?terminal:0))]}
+ return {npv,roi,irr,payback,eac:pvCost/annuity(rate),totalCost,pvCost,lcc:totalCost,tco:totalCost,tcoPresentValue:pvCost,cash:[-initial,...Array.from({length:years},(_,i)=>net+(i===years-1?terminal:0))]}
+}
+// Like-for-like replacement comparison on a common horizon; losses are explicit
+// incremental operating costs, not invented booked cash transactions.
+export function replacementEconomics({capital,installation=0,tradeIn=0,keepAnnual,replaceAnnual,keepResidual=0,replaceResidual=0,years,rate}){
+ if(![capital,installation,tradeIn,keepAnnual,replaceAnnual,keepResidual,replaceResidual].every(x=>finite(x,0,1e10))||!whole(years,1,100)||!finite(rate,0,1))throw Error('Enter nonnegative costs and residuals, a common horizon and discount rate.')
+ const annuity=rate===0?years:-Math.expm1(-years*Math.log1p(rate))/rate,df=(1+rate)**-years
+ const keepPV=keepAnnual*annuity-keepResidual*df,replacePV=capital+installation-tradeIn+replaceAnnual*annuity-replaceResidual*df
+ return {keepPV,replacePV,incrementalNPV:keepPV-replacePV,keepEAC:keepPV/annuity,replaceEAC:replacePV/annuity,preferred:Math.abs(keepPV-replacePV)<.005?'Equivalent':keepPV>replacePV?'Replace':'Keep'}
+}
+export function maintenanceLaborBreakdown(s){
+ let labor=0,contract=0,overtime=0,unattributed=0
+ for(const o of s.orders.filter(x=>x.start!=null)){
+  const total=o.cost||0,h=Math.max(0,(o.end??o.start)-o.start)
+  labor+=total
+  if(o.crewCosts?.length){
+   for(const c of o.crewCosts){
+    if(s.staff[c.tech]?.contractEnd!=null)contract+=c.cost||0
+    if(h>0)overtime+=(c.cost||0)*.5*(c.extra||0)/(h+.5*(c.extra||0))
+   }
+  }else if(workCrewSize(o)===1){
+   if(s.staff[o.tech]?.contractEnd!=null)contract+=total
+   if(h>0)overtime+=total*.5*(o.extra||0)/(h+.5*(o.extra||0))
+  }else unattributed+=total // no fabricated allocation over legacy mixed crews
+ }
+ const utility=sum((s.enterprise?.utilities?.jobs||[]).filter(x=>x.started!=null).map(x=>x.actual||0))
+ return {labor,contract,overtime,utility,unattributed,other:Math.max(0,(s.cost[0]||0)-labor-utility)}
+}
+export function productionLossBridge(s){
+ const e=initializeEnterprise(s),rate=s.nominalRate??1.8
+ const nominal=e.plannedHours*rate,unplanned=e.unplannedDown*rate,service=(e.plannedServiceDown||0)*rate,
+ idle=(e.plannedIdleDown||0)*rate,performance=Math.max(0,s.run*rate-s.total),quality=Math.max(0,s.total-s.good)
+ return {nominal,unplanned,service,idle,performance,quality,good:s.good,residual:nominal-unplanned-service-idle-performance-quality-s.good,
+  qualityCost:(e.accounting?.balances?.Scrap||0)/100,unplannedContribution:(unplanned+service)*120}
 }
 export const investments=[
  {name:'Vibration monitoring system',capital:22000,wear:.08,assetType:'condition'},
@@ -266,9 +300,10 @@ export const investments=[
 ]
 export function approveInvestment(s,index,assetId){
  const e=initializeEnterprise(s),p=investments[index],a=s.assets[assetId]
- if(!p||!a||a.master?.retired||a.master?.disposed||sum(s.cost)+p.capital>s.budget)return 'Select valid equipment and an affordable project.'
+ if(!p||!a||a.master?.retired||a.master?.disposed||sum(s.cost)+(p.assetType==='replace'?assetMaster(s,a).replacement:p.capital)>s.budget)return 'Select valid equipment and an affordable project.'
  if(e.capitalProjects.some(x=>x.index===index&&x.assetId===assetId))return 'Project already approved for this equipment.'
- s.cost[3]=(s.cost[3]||0)+p.capital
+ const category=p.assetType==='staff'?4:p.assetType==='contract'?0:3,booked=p.assetType==='replace'?0:p.capital,estimate=p.assetType==='replace'?assetMaster(s,a).replacement:p.capital
+ s.cost[category]=(s.cost[category]||0)+booked
  let effect=''
  if(p.assetType==='condition'){
   a.monitoringInstalled=true;a.policy=1
@@ -279,7 +314,7 @@ export function approveInvestment(s,index,assetId){
   effect='Automatic lubrication; additional wear reduction factor 0.85'
  }else if(p.assetType==='replace'){
   a.capitalApprovedReplacement=true
-  effect='Replacement capital reserved; raise, authorize and execute replacement work order before condition changes'
+  effect='Replacement proposal approved, no expenditure booked or funds reserved. Raise, authorize and execute replacement work order to incur actual capital once.'
  }else if(p.assetType==='redundancy'){
   a.standbyInstalled=true
   effect='Standby installed; up to 24 h modelled contingency coverage in advanced plant engine'
@@ -293,7 +328,7 @@ export function approveInvestment(s,index,assetId){
   a.capitalWear=(a.capitalWear??1)*.90
   effect='Specialist maintenance quality improvement; additional wear factor 0.90'
  }
- e.capitalProjects.push({index,assetId,h:s.h,cost:p.capital,name:p.name,effect})
+ e.capitalProjects.push({index,assetId,h:s.h,cost:booked,estimatedCost:estimate,category,status:p.assetType==='replace'?'Proposal approved':'Executed',name:p.name,effect})
  syncFinance(s);return ''
 }
 export function createCustomerOrder(s,input){

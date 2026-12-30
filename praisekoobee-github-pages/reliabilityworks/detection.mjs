@@ -36,3 +36,16 @@ export function combinedDetectionStudy({pf,spread,lead,repair,failure,seed,metho
  }
  return {runs,detected,timely,late,missed:runs-detected,alarms,checks,cost:cost/runs,margin:detected?margin/detected:null,visits}
 }
+
+// Local degradation trend with parameter uncertainty. The interval is an approximate
+// delta-method confidence interval for the fitted mean crossing, not a failure-time PI.
+import {regression,tCritical} from './analytics.mjs?v=rw7'
+export function remainingLifeTrend(rows,threshold=20){
+ if(!Array.isArray(rows)||rows.length<4||!Number.isFinite(threshold)||threshold<0||threshold>100||rows.some((r,i)=>r.length!==2||!r.every(Number.isFinite)||r[1]<0||r[1]>100||i&&r[0]<=rows[i-1][0]))throw Error('Need at least four chronological health readings from the same degradation episode.')
+ const last=rows.at(-1)[0],x=rows.map(r=>[r[0]-last,r[1]]),fit=regression(x),n=x.length,mean=x.reduce((s,r)=>s+r[0],0)/n,ssx=x.reduce((s,r)=>s+(r[0]-mean)**2,0),mse=fit.res.reduce((s,v)=>s+v*v,0)/(n-2),b=fit.slope,a=fit.intercept
+ const crossed=rows.at(-1)[1]<=threshold
+ const estimate=crossed?0:b<0&&a>threshold?(threshold-a)/b:null
+ let interval=null
+ if(estimate!=null&&!crossed&&fit.slopeHigh<0){const vA=mse*(1/n+mean**2/ssx),vB=mse/ssx,cov=-mean*mse/ssx,gA=-1/b,gB=-(threshold-a)/(b*b),se=Math.sqrt(Math.max(0,gA*gA*vA+gB*gB*vB+2*gA*gB*cov)),margin=tCritical(n-2)*se;interval=[Math.max(0,estimate-margin),estimate+margin]}
+ return {n,last,threshold,health:a,slope:b,r2:fit.r2,slopeCI:[fit.slopeLow,fit.slopeHigh],estimate,interval,crossed,warning:crossed?'Latest observed health is at or below threshold.':estimate==null?'No credible degrading slope/crossing.':interval==null?'Slope confidence interval includes zero; crossing uncertainty is unbounded.':'Approximate fitted mean-crossing CI, not a predictive failure interval.'}
+}

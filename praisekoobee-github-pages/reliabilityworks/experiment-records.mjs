@@ -1,5 +1,5 @@
 // Campaign evidence links and auditable experiments; no changes to live state until approval.
-import {protocols,runProtocol} from './protocols.mjs?v=rw6'
+import {protocols,runProtocol} from './protocols.mjs?v=rw7'
 const sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>x.length?sum(x)/x.length:null,finite=v=>Number.isFinite(v)?v:null,div=(n,d)=>d>0?n/d:null
 const identity=s=>[s.start,s.initial].join('|')
 const policyValue={0:1,1:2,2:0}
@@ -35,16 +35,17 @@ export function experimentEvidence(s,a,p){
  return {campaign:identity(s),hour:s.h,asset:a.i,modelFactor:factor,note,rows:[...rows,...extra].map(([k,v])=>[k,typeof v==='number'?finite(v):v])}
 }
 const designKey=input=>JSON.stringify([input.protocol,input.values,input.horizon,input.replications,input.calibration?.id??null,input.calibration?.shape??null,input.calibration?.scale??null])
-const brief=r=>({protocol:r.protocol.id,seed:r.seed,horizon:r.horizon,replications:r.replications,recommendation:r.recommendation.index,rows:r.rows.map(x=>({index:x.index,value:x.value,metrics:x.metrics,delta:x.delta,se:x.se,low:x.low,high:x.high}))})
+const brief=r=>({protocol:r.protocol.id,seed:r.seed,horizon:r.horizon,replications:r.replications,recommendation:r.recommendation.index,audit:r.audit,rows:r.rows.map(x=>({index:x.index,value:x.value,metrics:x.metrics,delta:x.delta,se:x.se,low:x.low,high:x.high}))})
 export function runCampaignExperiment(s,a,input,confirmation=false,recordId=null){
  if(input.calibration){const c=(s.calibrationRecords||[]).find(x=>x.id===input.calibration.id&&x.asset===a.i&&x.kind==='lifetime');if(!c||c.result.shape!==input.calibration.shape||c.result.scale!==input.calibration.scale)throw Error('Choose a valid saved lifetime calibration for this exact asset.')}
  const evidence=experimentEvidence(s,a,input.protocol)
  const records=s.experimentRecords??=[]
  const previous=records.find(r=>r.id===recordId)
  if(confirmation&&(!previous||previous.campaign!==identity(s)||previous.asset!==a.i||designKey(previous.input)!==designKey(input)))throw Error('Run the matched baseline design for this asset before requesting a confirmation seed. The design must stay unchanged.')
+ if(confirmation&&(previous.confirmation||previous.adopted))throw Error('Confirmation is already recorded. Start a new matched baseline design to conduct another confirmation; prior evidence is retained.')
  if(confirmation&&input.seed===previous.input.seed)throw Error('Confirmation seed must differ from the original baseline seed.')
  const result=runProtocol(input)
- if(confirmation){previous.confirmation={input:{...input,values:[...input.values]},result:brief(result),evidence};return {record:previous,result}}
+ if(confirmation){delete previous.interpretation;previous.confirmation={input:{...input,values:[...input.values]},result:brief(result),evidence};return {record:previous,result}}
  const id=(s.experimentSequence??0)+1;s.experimentSequence=id
  const record={id,campaign:identity(s),asset:a.i,hour:s.h,input:{...input,values:[...input.values]},evidence,result:brief(result)}
  records.push(record)
@@ -95,3 +96,23 @@ export function adoptExperiment(s,a,id,confirmed,{configureStrategy,schedule,log
 }
 export function recheckEvidence(s,record){const a=s.assets.find(x=>x.i===record.asset);if(!a||identity(s)!==record.campaign)throw Error('Original asset/campaign not available.');return experimentEvidence(s,a,record.input.protocol)}
 export function observationDifference(record,current){const prev=Object.fromEntries(record.evidence.rows);return current.rows.map(([name,v])=>[name,prev[name]??null,v,typeof v==='number'&&typeof prev[name]==='number'?v-prev[name]:null])}
+
+// Score the experimental process, not the size or sign of a simulated saving.
+export function experimentRubric(record,answer=null){
+ const b=record?.result,c=record?.confirmation?.result,a=b?.audit,n=b?.replications??0,win=b?.recommendation??0
+ const paired=!!a&&a.orders.length===n&&a.orders.every(o=>o.length===3&&new Set(o).size===3&&o.every(x=>[0,1,2].includes(x)))
+ const criteria=[
+ ['Seeded randomized arm execution and paired episodes',15,paired],
+ ['At least 12 matched replications',15,n>=12],
+ ['A comparison with at least two distinct factor levels',10,(a?.distinctLevels??0)>=2],
+ ['Single-factor control; preserved other model assumptions',15,a?.changed?.length===1&&a.controlled.length>=15],
+ ['Financial cost and availability reconcile',15,a?.financialReconciled===true],
+ ['Valid paired 95% intervals',10,a?.intervalsValid===true],
+ ['Independent unchanged-design confirmation retained',10,!!c&&c.seed!==b.seed&&c.replications===n&&c.audit?.financialReconciled&&c.audit?.intervalsValid]
+ ]
+ let conclusion='unconfirmed'
+ if(c){if(win&&c.recommendation===win&&b.rows[win].high<0&&c.rows[win].high<0)conclusion='supported';else conclusion='inconclusive'}
+ const correct=answer!=null&&answer===conclusion
+ criteria.push(['Interpretation matches recorded statistical evidence',10,correct])
+ return {score:criteria.reduce((n,x)=>n+(x[2]?x[1]:0),0),criteria,conclusion,correct}
+}

@@ -34,4 +34,10 @@ const r=inspect(i,i.assets[3]);assert.equal(complete(i,3,[1+Number(fails(r,1))],
 assert.equal(periodMaintenance(i).inspectionDue,1);assert.equal(periodMaintenance(i).inspection,0)
 assert.equal(periodMaintenance(i,2,3).inspectionDue,0)
 assert.ok(Math.abs(periodMaintenance(i,2,3).inspectionLabor-.2)<1e-10)
+// Opening backlog may be overdue before campaign hour zero. Count it once
+// at the opening boundary, not as nonexistent negative campaign evidence.
+const opening={h:0,assets:[{i:0,dueAt:-48}],orders:[],pm:0,ontime:0}
+assert.equal(periodMaintenance(opening).pmDue,1);assert.equal(periodMaintenance(opening).pm,0)
+opening.h=3;opening.orders.push({id:1,i:0,kind:'PM',state:5,closed:3,due:-24});opening.pm=1;delete opening.assets[0].dueAt
+assert.equal(periodMaintenance(opening).pmDue,1);assert.equal(periodMaintenance(opening,1,3,{legacyBaseline:{pm:0,ontime:0,missedPM:0}}).pmDue,0)
 console.log('PM/inspection obligation cohorts, legacy evidence, missed/late work and actual boundary crew-hours PASS')

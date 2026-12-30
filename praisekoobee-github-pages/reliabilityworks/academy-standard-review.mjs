@@ -1,5 +1,5 @@
 // Local standards reference register. Public catalogue metadata only; licensed content stays with the authorized reviewer.
-import {alignment} from './academy-standards.mjs?v=rw6'
+import {alignment} from './academy-standards.mjs?v=rw7'
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const clean=(v,n=1800)=>String(v??'').trim().slice(0,n)
 const safeDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d
