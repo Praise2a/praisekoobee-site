@@ -19,7 +19,7 @@
       var p = { lab: st, step: st.step }; if (!R || (R.status !== 'complete' && R.status !== 'submitted')) p.status = 'in_progress'; for (var k in (extra || {})) p[k] = extra[k];
       R = C.patch(lessonId, p); var s = $('#ss-saved'); if (s) s.textContent = (C.canSave() ? 'Saved on this device ' : 'Not saved (browser blocks storage) ') + C.fmt(R.updated);
     }
-    function setStatus() { var s = $('#ss-status'); if (s) s.textContent = C.statusText(lessonId); }
+    function setStatus() { C.initMarks(lessonId); }
 
     /* contents drawer, glossary drawer */
     var tg = $('#ss-toc-btn'), toc = $('#ss-toc');
@@ -48,7 +48,7 @@
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-step') !== step; });
       if (window.xfGrow) window.xfGrow();
       if (history.replaceState) history.replaceState(null, '', '#' + step);
-      C.store().last[beltId] = { lesson: lessonId, step: step, at: new Date().toISOString() }; save();
+      save();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { show(t.getAttribute('data-step')); });
@@ -221,7 +221,7 @@
     }
     $$('.lab-rub').forEach(function (g) { var k = g.getAttribute('data-rub'); $$('input', g).forEach(function (r) { if (st.rub[k] === parseInt(r.value, 10)) r.checked = true; r.addEventListener('change', function () { st.rub[k] = parseInt(r.value, 10); save(); rubricSum(); }); }); }); rubricSum();
     var rv = $('#lab-review');
-    if (rv) { if (R && R.status === 'complete') { rv.disabled = true; rv.textContent = 'Feedback reviewed'; } rv.addEventListener('click', function () { save({ status: 'complete', reviewedAt: new Date().toISOString() }); rv.disabled = true; rv.textContent = 'Feedback reviewed'; setStatus(); C.say('Lesson marked complete.'); }); }
+    if (rv) { if (R && R.status === 'complete') { rv.disabled = true; rv.textContent = 'Feedback reviewed'; } rv.addEventListener('click', function () { save({ status: 'complete', reviewedAt: new Date().toISOString() }); C.completeLesson(lessonId); rv.disabled = true; rv.textContent = 'Feedback reviewed'; setStatus(); C.say('Lesson marked complete.'); }); }
     var ex = $('#lab-export'); if (ex) ex.addEventListener('click', function () {
       var out = '# Project evidence: ' + (document.querySelector('h1') || {}).textContent + '\n\nSimulated data, fictional manufacturer Prairie Works. Exported ' + C.fmt(new Date().toISOString()) + '. Content version ' + D.version + '.\n\n';
       $$('[data-export]').forEach(function (f) { out += '## ' + f.getAttribute('data-export') + '\n' + (st.f[f.getAttribute('data-field')] || '(empty)') + '\n\n'; }); C.getOut('lesson-evidence.md', out, 'text/markdown'); });

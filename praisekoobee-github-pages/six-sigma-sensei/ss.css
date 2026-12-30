@@ -590,3 +590,15 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .ssx-bar:not(.ss-charter .ssx-bar):not(.ssx-pf .ssx-bar){background:var(--panel);border-color:var(--line);color:var(--paper)}
 .ssx-bar:not(.ss-charter .ssx-bar):not(.ssx-pf .ssx-bar) h2,.ssx-bar:not(.ss-charter .ssx-bar):not(.ssx-pf .ssx-bar) .ssx-state{color:var(--paper)!important}
 .ssx-bar:not(.ss-charter .ssx-bar):not(.ssx-pf .ssx-bar) :is(span,p){color:var(--muted)}
+
+/* lesson completion, the Lean Sensei way: a mark-complete button, ticks on the lists, a few counts on the belt page */
+.ssl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px;max-width:660px}
+.ssl-kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ssl-kpi b{display:block;font-size:1.45rem;line-height:1.2;color:var(--bc)}.ssl-kpi span{font-size:.78rem;color:var(--t3)}
+.ssl-kpis .ss-note{grid-column:1/-1;margin:0}
+.ssl-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:30px 0 0}
+.ssl-acts .btn{text-decoration:none}.ssl-note{flex-basis:100%;font-size:.8rem;margin:0}.ssl-note:empty{display:none}
+.ssl-st{color:var(--bc);font-size:.78rem}.ssl-st:empty{display:none}
+.ss-les li .ssl-st{margin-left:auto}
+#ss-toc small.ssl-st{display:inline-block;margin-left:8px}
+@media (max-width:520px){.ssl-acts .btn{flex:1 1 100%;justify-content:center}}
