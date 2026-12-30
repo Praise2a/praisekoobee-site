@@ -8,14 +8,14 @@
 .pcx-sc{display:flex;align-items:baseline;gap:6px;font-size:.85rem;color:var(--paper,#1f1c19)}.pcx-sc b{font:600 1.6rem/1 'IBM Plex Sans',Arial,sans-serif}.pcx-sc .pcx-b{min-height:36px;padding:4px 10px;margin-left:6px}
 .pcx-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:10px;height:clamp(520px,calc(100vh - 150px),880px)}
 .pcx-left{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-height:0}
-.pcx-stage{position:relative;background:#cfdcea;border:1px solid rgba(255,255,255,.2);overflow:hidden;line-height:0;min-height:0}
+.pcx-stage{position:relative;background:#d9d2c6;border:1px solid rgba(255,255,255,.2);overflow:hidden;line-height:0;min-height:0}
 .pcx-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab}
 .pcx-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;line-height:1.2}
 .pcx-tag{position:absolute;left:0;top:0;padding:3px 9px;background:#e0c786;color:#17130d;font:700 .78rem/1.2 'IBM Plex Sans',Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .pcx-f{position:absolute;left:0;top:0;padding:6px 12px;font:700 .92rem/1.2 'IBM Plex Sans',Arial,sans-serif;color:#fff;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0}
 .pcx-f.ok{background:#1b7f4a}.pcx-f.warn{background:#a86800}.pcx-f.bad{background:#b4352a}.pcx-f.info{background:#1c1a17}
 .pcx-tb{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap;line-height:1.2}
-.pcx-tb button{min-height:36px;padding:4px 10px;background:rgba(18,32,43,.92);color:#f2eee6;border:1px solid rgba(255,255,255,.3);font:600 .78rem 'IBM Plex Sans',Arial,sans-serif;cursor:pointer}
+.pcx-tb button{min-height:36px;padding:4px 10px;background:rgba(28,26,23,.92);color:#f2eee6;border:1px solid rgba(255,255,255,.3);font:600 .78rem 'IBM Plex Sans',Arial,sans-serif;cursor:pointer}
 .pcx-tb button[aria-pressed=true]{background:#e0c786;color:#17130d}
 .pcx-skip{position:absolute;right:10px;bottom:10px;min-height:44px;padding:8px 16px;background:#1c1a17;color:#fff;border:1px solid rgba(255,255,255,.4);font:600 .9rem 'IBM Plex Sans',Arial,sans-serif;cursor:pointer}
 .pcx-nogl{position:absolute;inset:0;display:grid;place-items:center;background:#1c1a17;color:#fff;padding:20px;text-align:center}
@@ -65,7 +65,7 @@
 .pcx-opt *{color:inherit}.pcx-opt small{color:#cfd3d6!important}.pcx-opt em,.pcx-opt .pc{color:#e0c786!important}
 a.pcx-b{color:#f2eee6!important}
 @media (max-height:700px) and (min-width:1001px){.pcx-grp .pcx-opt{min-height:34px;padding:3px 8px}.pcx-grp .pcx-opt b{font-size:.82rem}.pcx-grp .pcx-opt em{font-size:.74rem}.pcx-side h2{font-size:1.15rem}.pcx-side p{font-size:.85rem}}
-.pcx-cmp{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;line-height:1.2}.pcx-cmp[hidden]{display:none}.pcx-cmp span{align-self:end;justify-self:center;margin-bottom:12px;padding:5px 14px;background:rgba(18,32,43,.92);color:#f2eee6;font:700 .9rem 'IBM Plex Sans',Arial,sans-serif}.pcx-cmp span+span{background:#1b7f4a}.pcx-cmp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#e0c786}
+.pcx-cmp{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;line-height:1.2}.pcx-cmp[hidden]{display:none}.pcx-cmp span{align-self:end;justify-self:center;margin-bottom:12px;padding:5px 14px;background:rgba(28,26,23,.92);color:#f2eee6;font:700 .9rem 'IBM Plex Sans',Arial,sans-serif}.pcx-cmp span+span{background:#1b7f4a}.pcx-cmp::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#e0c786}
 @media (max-width:1000px){.pcx-tb{flex-wrap:nowrap;overflow-x:auto;right:8px}.pcx-tb button{flex:none}}
 
 /* Practical field notes and interactive device checks. Existing game layout is preserved. */
