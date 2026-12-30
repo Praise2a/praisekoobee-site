@@ -170,7 +170,7 @@ function setExpanded(full){
 }
 expand.onclick=()=>setExpanded(!stage.classList.contains('full'))
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&stage.classList.contains('full')){
+ if(e.key==='Escape'&&stage.classList.contains('full')&&!$('relInterview')?.open){
   e.preventDefault()
   setExpanded(false)
  }
