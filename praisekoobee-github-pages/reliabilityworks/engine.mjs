@@ -1,5 +1,6 @@
+import {labor,eligible,skilled,active} from './crew.mjs'
 import {conflicts,book,week} from "./planning.mjs"
-import {taskCost,taskMinutes,hourly} from './pm.mjs'
+import {taskCost,taskMinutes} from './pm.mjs'
 export const names=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 export const trades=['Mechanical','Electrical','Instrumentation']
 export const parts=['Bearing','Drive','Sensor','Seal','Coupling']
@@ -53,11 +54,14 @@ export function action(s,o,tech,when,permit=false){
   if((s.staff[o.tech].inspectionUntil??0)>s.h||s.staff[o.tech].away>s.h||s.orders.some(p=>p.tech===o.tech&&p.state===3))return 'Technician unavailable.'
   if(!s.stock[o.part])return 'Part unavailable. Order from Stores.'
   s.stock[o.part]--;o.start=s.h;o.end=s.h+o.duration
-  o.cost=o.duration*[42,48,55][o.part%3]
+  const wage=labor(s,s.staff[o.tech],s.h,o.duration)
+  o.cost=wage.charge;o.extra=wage.extra
+  o.skill=s.staff[o.tech].skill
+  o.restoration=.20+.04*o.skill
   s.cost[0]+=o.cost;a.cost+=o.cost
  }else if(o.state===4){
   if(!permit)return 'Confirm return-to-service verification.'
-  a.wear[o.part]=0;a.wear=a.wear.map(w=>w*.76);a.age=0;a.stop=false
+  a.wear[o.part]=0;a.wear=a.wear.map(w=>w*(1-(o.restoration??.24)));a.age=0;a.stop=false
   if(o.kind==='Corrective'&&a.dueAt!=null){s.pm++;if(s.h<=a.dueAt+24)s.ontime++}
   if(o.kind==='Repair'){s.fixed++;s.repair+=o.duration}else if(o.kind==='PM'){s.pm++;if(s.h<=o.due)s.ontime++}
   delete a.dueAt
@@ -95,7 +99,7 @@ export function step(s){
    if(!o&&due(a)&&!a.stop){o=request(s,a.i);jobs.set(a.i,o)}
    if(!o||o.review||o.kind==='Repair'||a.critical||o.manual)continue
    if(!o.state){
-    const tech=s.staff.findIndex((t,j)=>t.trade===o.part%3&&t.away<=s.h&&!s.orders.some(p=>p.tech===j&&p.state>0&&p.state<4))
+    const tech=s.staff.findIndex((t,j)=>skilled(t,o.part%3)&&!eligible(s,j,s.h,7-t.skill)&&!s.orders.some(p=>p.tech===j&&p.state>0&&p.state<4))
     if(tech>=0)action(s,o,tech,s.h)
    }
    if(o.state===1)action(s,o,0,0,true)
@@ -135,7 +139,7 @@ export function step(s){
  if(s.h%24===0){
   for(const a of s.assets)inspect(s,a)
   const e=random(s)
-  if(e<.12){const t=s.staff[Math.floor(random(s)*s.staff.length)];t.away=s.h+24;log(s,t.name+' unavailable for new work for 24 h')}
+  if(e<.12){const pool=s.staff.filter(t=>active(t,s.h));const t=pool[Math.floor(random(s)*pool.length)];t.away=Math.max(t.away,s.h+24);log(s,t.name+' unavailable for new work for 24 h')}
   else if(e<.22){const d=s.deliveries.find(d=>!d.received);if(d){d.eta+=24;log(s,'Delivery delayed one day')}}
   else if(e<.34){const a=s.assets[Math.floor(random(s)*100)];a.wear[bad(a)]+=7;log(s,tag(a.i)+' contamination warning')}
  }
@@ -211,7 +215,9 @@ export function inspectDue(s,a){
 export function complete(s,i,answers,memo){
  const a=s.assets[i],p=a.plan
  if(!p||p.trigger==null)return 'No open inspection.'
- const minutes=taskMinutes(p.items),cost=taskCost(p.items,hourly(s.staff[p.owner]))
+ const minutes=taskMinutes(p.items),cost=taskCost(p.items,labor(s,s.staff[p.owner],s.h,1).charge)
+ const unavailable=eligible(s,p.owner,s.h,minutes/60)
+ if(unavailable)return unavailable
  if((s.staff[p.owner].inspectionUntil??0)>s.h)return 'Inspector booked this hour. Reassign or advance the clock.'
  if(s.staff[p.owner].away>s.h||s.orders.some(o=>o.tech===p.owner&&o.state===3))return 'Inspector unavailable. Reassign the inspection.'
  const r=inspect(s,a)

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {create,request,action,step} from '../engine.mjs'
 import {book,conflicts,capacity,compliance,freeze} from '../planning.mjs'
 const s=create(),a=request(s,3),b=request(s,4)
+s.staff[1].overtimeUntil=48
 b.part=a.part
 const p={tech:0,when:0,after:0,tool:1,window:0}
 assert.equal(book(s,a,p),'')
@@ -39,4 +40,4 @@ assert.equal(days.reduce((v,b)=>v+b.net,0),420)
 assert.equal(freeze(campaign,0),'')
 const emergency=request(campaign,13)
 emergency.part=0
-assert.match(action(campaign,emergency,4,12),/frozen/)
+assert.match(action(campaign,emergency,4,24),/frozen/)

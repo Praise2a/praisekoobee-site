@@ -1,3 +1,4 @@
+import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs'
 import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs'
 import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs'
 import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs'
@@ -65,7 +66,7 @@ function runPM(){
 function resources(){
  if(!$('resourcePreview'))return
  const tasks=checks.map((_,j)=>j).filter(j=>$('task'+j).checked)
- const cost=taskCost(tasks,hourly(s.staff[val('inspector')]))
+ const cost=taskCost(tasks,labor(s,s.staff[val('inspector')],s.h,1).charge)
  $('resourcePreview').textContent=taskMinutes(tasks)+' min · $'+cost.toFixed(2)+' per visit · '+tasks.map(j=>instruments[j][0]).join(' / ')
 }
 document.addEventListener('change',e=>{if(e.target.id==='inspector'||e.target.id.startsWith('task'))resources()})
@@ -111,7 +112,7 @@ function orders(){
  return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Open planner','go','Planner')+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
  jobs().map(o=>{
  const a=s.assets[o.i],n=o.id
- return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>t.trade===o.part%3&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
+ return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>skilled(t,o.part%3)&&active(t,s.h)&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
  ([1,4].includes(o.state)?'<label><input type="checkbox" id="ok'+n+'"> '+(o.state===1?'Simulated permit, isolation and crew qualifications reviewed':'Simulated acceptance test passed and handback approved')+'</label>':'')+
  (o.state===3?'Complete at '+date(s,o.end):btn(['Plan','Authorize','Start','','Verify and close'][o.state],'work',n,'primary')))
  }).join('')+box('Work history',table('WO|Asset|Task|State|Start hour|Finish hour|Labor',s.orders.slice().reverse().map(o=>[o.id,tag(o.i),o.kind,stages[o.state],o.start??'—',o.closed??'—',money(o.cost||0)])))
@@ -189,7 +190,7 @@ function planner(){
  return [r.id,r.when,o.when,o.when-r.when,stages[o.state]]
  })):btn('Freeze this week','freeze',baseline)+tip('The baseline includes booked orders starting this week. Approved exceptions preserve the original target.'))+
  box('Capacity forecast · shifts start at 07:00',field('ShiftHours',c.shift,1,24)+field('DaysPerWeek',c.days,1,7)+field('ProductivePercent',c.utilization,1,100)+btn('Update capacity','capacity')+
- '<p>Working days start on Monday. Planned capacity is advisory. Off-shift work counts as demand and may require overtime.</p>'+
+ '<p>Working days start on Monday. Off-shift work requires overtime approval. Check trade coverage in Workforce.</p>'+
  table('Crew|Available h|Productive h|Assigned h|Remaining h|Load',loads.map((l,i)=>[technician(s.staff[i]),l.hours,num(l.net),l.load,num(l.net-l.load),l.load>l.net?'Over capacity':l.net?pct(l.load/l.net):'Off shift'])))+
  capacityReport(from,to)+box('Schedule exceptions',table('Recorded|WO|Previous start|New start',(s.exceptions||[]).slice().reverse().map(e=>[date(s,e.at),e.id,date(s,e.from),date(s,e.to)])))+
  box('Production windows',field('WindowLine',line(id),1,10)+field('FromHour',s.h,s.h)+field('ToHour',s.h+8,s.h+1)+btn('Add window','window')+
@@ -210,6 +211,7 @@ function previewSlot(apply){
  render()
 }
 document.addEventListener('change',e=>{
+ if(e.target.id==='member'){person=val('member');render()}
  if(e.target.id==='job'){chosen=val('job');render()}
  if(e.target.id==='period'){windowType=val('period');origin=Math.floor(s.h/windows[windowType])*windows[windowType];render()}
 })
@@ -229,6 +231,32 @@ document.addEventListener('drop',e=>{
  halt();chosen=o.id;render();$('StartHour').value=hour;previewSlot(true)
 })
 
+let person=0
+function staffPage(){
+ if(!s.staff[person])person=0
+ const t=s.staff[person]||s.staff[0],pick=select('member',s.staff.map(technician),person)
+ const free=(t,i)=>active(t,s.h)&&t.away<=s.h&&!((t.inspectionUntil??0)>s.h)&&!jobs().some(o=>o.tech===i&&o.state===3)
+ const coverage=trades.map((trade,k)=>{
+ const pool=s.staff.filter((t,i)=>free(t,i)&&skilled(t,k))
+ const experts=pool.filter(t=>t.skill===3&&t.contractEnd==null)
+ return [trade,...shifts.map((_,j)=>pool.filter(t=>(t.shift??0)===j).length),experts.length,experts.length<2?'Train a backup':'Covered']
+ })
+ return box('Shift coverage and succession',table('Trade|Day|Evening|Night|Senior employees|Continuity',coverage)+
+ '<p>Available qualified staff by assigned shift. Cross-trained employees appear in each trade. Check actual capacity in Planner.</p>')+
+ cols(box('Staff assignment',pick+'<p>'+technician(t)+' · Level '+t.skill+' · $'+num(rate(t),2)+'/h · '+(t.contractEnd==null?'Employee':'Contract through '+date(s,t.contractEnd))+'</p>'+
+ select('shift',shifts,t.shift??0)+btn('Assign shift','crew','shift')+'<div>'+field('LeaveHours',24,1,720)+btn('Record absence','crew','away')+'</div>'+
+ '<div>'+select('OT',['8 hours','24 hours','48 hours','7 days'])+btn('Authorize overtime','crew','overtime')+'</div><p>Off-shift hours cost 1.5×. The simulation restricts work to 12 h in 24 h. Authorization ends at '+(t.overtimeUntil>s.h?date(s,t.overtimeUntil):'—')+'.</p>'+
+ btn('Improve skill · 8 h · $600','crew','train')+'<div>'+select('cert',trades)+btn('Cross-train · 24 h · $1,800','crew','qualify')+'</div>'),
+ box('Recruit or contract',select('newTrade',trades)+select('newSkill',['Junior','Intermediate','Senior'])+select('newShift',shifts)+field('ContractDays',0,0,365)+btn('Add team member','hire','','primary')+
+ '<p>Enter zero days for an employee. Recruitment costs $2,000–3,000 by skill. A contractor costs $400 to mobilize plus 1.6× hourly rates. Chargeable labor applies to work performed.</p>'+btn('Review capacity','go','Planner')))+
+ box('Succession plan · '+t.name,select('successor',s.staff.map(technician),t.successor??person)+btn('Assign backup','successor')+'<p>The backup must be a different employee qualified in the primary trade. Review names after training or extended absences.</p>'+table('Lead|Backup|Trade|Coverage',s.staff.filter(x=>x.successor!=null).map(x=>[x.name,s.staff[x.successor].name,trades[x.trade],free(s.staff[x.successor],x.successor)?'Available':'Review'])) )+
+ box('Skills matrix',table('Name|Mechanical|Electrical|Instrumentation|Shift|Status|Hours in last 24',s.staff.map((t,i)=>[btn(t.name,'staffMember',i),...trades.map((_,j)=>skilled(t,j)?(t.trade===j?'Primary':'Qualified'):'—'),shifts[t.shift??0],!active(t,s.h)?'Expired':t.away>s.h?'Away until '+date(s,t.away):free(t,i)?workday(s,t,s.h)?'Available':'Off shift':'On task',num(recent(s,i,s.h))])))+
+ box('Work order performance',table('Employee|Closed|Hours worked|OT booked|Repeat within 48 h|Labor',s.staff.map((t,j)=>{
+ const [c,h,o,r,cost]=performanceFor(s,j)
+ return [t.name,c,h,o,r,money(cost)]
+ }))+'<p>Repeat repairs flag a need for review. They do not establish technician fault.</p>')
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -242,13 +270,13 @@ function content(a){
  case 'Safety':return box('Safety desk',tip('Training decisions only. Real work requires site procedures and qualified authorization. A failed unit stays locked until verified. Critical PM and repairs require manual clearance.')+table('WO|Equipment|Clearance hour|Status',jobs().map(o=>[o.id,tag(o.i),o.clearance??'Pending',stages[o.state]]))+btn('Review permits','go','Work orders'))
  case 'PM review':return pmReview(a)
  case 'Inspections':return inspectionPage(a)
- case 'PM plans':return box(asset(id),btn('Inspection schedule','inspectAsset',id)+btn('Program review','go','PM review')+select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Once due, the service has a 24-hour completion window. Changing policy does not erase an existing obligation. Full service renews the most worn component and removes 24% of remaining wear elsewhere.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Deadline|Policy|Action',s.assets.filter(a=>!a.stop&&due(a)).map(a=>[pick(a.i),a.age+' h',date(s,(a.dueAt??s.h)+24),strategies[a.policy],btn('Request','request',a.i)])))
+ case 'PM plans':return box(asset(id),btn('Inspection schedule','inspectAsset',id)+btn('Program review','go','PM review')+select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Once due, the service has a 24-hour completion window. Changing policy does not erase an existing obligation. Service renews the selected component. In the training model, other components lose 24%, 28% or 32% of their wear for crew levels 1, 2 or 3.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Deadline|Policy|Action',s.assets.filter(a=>!a.stop&&due(a)).map(a=>[pick(a.i),a.age+' h',date(s,(a.dueAt??s.h)+24),strategies[a.policy],btn('Request','request',a.i)])))
  case 'Planner':return planner()
  case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
- case 'Workforce':return box('Crew board · skill levels 1–3',table('Staff|Trade|Level|Assignment|Training',s.staff.map((t,i)=>[t.name,trades[t.trade],t.skill,t.away>s.h?'Away':jobs().filter(o=>o.tech===i).map(o=>'WO '+o.id).join(' ')||'Free',t.skill<3?btn('Train $600','train',i):'Senior'])))
+ case 'Workforce':return staffPage()
  case 'Stores':case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts)+field('Quantity',5,1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
- case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades'].map((n,i)=>[n,money(s.cost[i])]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
+ case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
  default:return learning(a)
  }
 }
@@ -261,7 +289,7 @@ function learning(a){
  }
  case 'Career':return box(roles[score()],'<p>Earn a promotion for every five different lessons passed and one additional closed order. Grades are local practice records.</p>'+btn('Learn','go','Academy')+table('Rank|Role|Lessons|Closed orders',roles.map((n,i)=>[i+1,n,i*5,i])))
  case 'Challenges':return box('Management objectives',table('Mission|Target|Current|Result',[
- ['Restore reliability','Zero failed assets',s.assets.filter(a=>a.stop).length,s.fixed>0&&!s.assets.some(a=>a.stop)],['PM recovery','10 timely services',s.ontime,s.ontime>=10],['Reserve stock','≥5 of every part',Math.min(...s.stock),Math.min(...s.stock)>=5],['Workforce','All skill 3',s.staff.filter(t=>t.skill===3).length,s.staff.every(t=>t.skill===3)],['One-year campaign','120,000 t · OEE ≥85% · within budget',num(s.good)+' t',s.h>=8760&&s.good>=120000&&kpi(s)[3]>=.85&&sum(s.cost)<=s.budget]].map(r=>[...r.slice(0,3),r[3]?'Met':'Open'])))+btn('Review performance','go','Reports')
+ ['Restore reliability','Zero failed assets',s.assets.filter(a=>a.stop).length,s.fixed>0&&!s.assets.some(a=>a.stop)],['PM recovery','10 timely services',s.ontime,s.ontime>=10],['Reserve stock','≥5 of every part',Math.min(...s.stock),Math.min(...s.stock)>=5],['Workforce','All skill 3',s.staff.filter(t=>t.contractEnd==null&&t.skill===3).length,s.staff.every(t=>t.contractEnd!=null||t.skill===3)],['One-year campaign','120,000 t · OEE ≥85% · within budget',num(s.good)+' t',s.h>=8760&&s.good>=120000&&kpi(s)[3]>=.85&&sum(s.cost)<=s.budget]].map(r=>[...r.slice(0,3),r[3]?'Met':'Open'])))+btn('Review performance','go','Reports')
  case 'Instructor':return box('Local scenario controls',tip('Shared-device practice. These controls modify this campaign. Save a backup first.')+select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Inject failure','fault')+btn('Remove spares for weakest component','shortage')+'<p>Use Campaigns to distribute the same starting state. Compare saved reports and completed lessons.</p>'+table('Lesson|Result',s.done.map(i=>[lessons[i][0],'Passed'])))
  case 'Campaigns':return box('Browser save · seed '+s.initial,'<p>Every committed change saves locally. Back up before switching devices or clearing browser data.</p>'+btn('Download backup','backup')+'<label>Restore <input type="file" id="restore" accept=".json"></label>')+box('New campaign','<label>Start date <input type="date" id="start" value="'+s.start+'"></label>'+field('Seed',s.initial)+field('Budget',s.budget)+btn('Start new','new'))
  case 'Shift meeting':case 'TPM':case 'Failure analysis':return box(tab==='Shift meeting'?'Shift briefing':tab==='TPM'?'Operator improvement board':'Investigation · '+asset(id),'<p>'+jobs().length+' open jobs · '+s.assets.filter(due).length+' due assets · '+s.stock.filter(q=>q<5).length+' parts below minimum</p>'+pick(id)+' · '+parts[bad(a)]+' has highest wear. Confirm cause with evidence.'+btn('Readings','go','Condition monitoring')+'<p><input id="action" placeholder="Finding and follow-up" maxlength="160"> '+select('owner',s.staff.map(technician))+field('Deadline',s.h+24,0)+field('Funding',0,0)+btn('Assign','task')+'</p>'+table('Asset|Finding / action|Owner|Deadline|Budget|Status',s.tasks.map((t,i)=>[tag(t.id),esc(t.text),s.staff[t.owner].name,date(s,t.deadline),money(t.amount),t.closed?'Closed':btn(t.deadline<s.h?'Overdue · close':'Close','close',i)])))+box('Evidence log',summary())
@@ -388,7 +416,23 @@ document.addEventListener('click',e=>{
  if(n<24||n>5000||!Number.isInteger(n)||unit.critical&&p===2)return note('Use 24–5000 hours and a proactive policy for critical assets.')
  s.assets.filter(t=>a==='pm'?id===t.i:t.i%10===id%10).forEach(t=>{t.policy=p;t.interval=n});log(s,asset(id)+' maintenance policy updated');note('Plan saved.');break
  }
- case 'train':s.staff[i].skill++;s.cost[2]+=600;break
+ case 'staffMember':person=i;break
+ case 'crew':{
+ const value={shift:val('shift'),away:val('LeaveHours'),overtime:[8,24,48,168][val('OT')],qualify:val('cert')}[v]
+ const message=personnel(s,person,v,value)
+ if(message)return note(message)
+ log(s,s.staff[person].name+' · '+v);note('Staff record updated.');break
+ }
+ case 'successor':{
+ const j=val('successor'),candidate=s.staff[j],t=s.staff[person]
+ if(j===person||candidate.contractEnd!=null||!skilled(candidate,t.trade))return note('Select another qualified employee.')
+ t.successor=j;log(s,candidate.name+' assigned as backup to '+t.name);break
+ }
+ case 'hire':{
+ const reason=recruit(s,val('newTrade'),val('newSkill')+1,val('newShift'),val('ContractDays'))
+ if(reason)return note(reason)
+ person=s.staff.length-1;log(s,s.staff[person].name+' joined the crew');note('Added '+s.staff[person].name);break
+ }
  case 'buy':if(!Number.isInteger(val('Quantity'))||val('Quantity')<1||val('Quantity')>200)return note('Use 1–200 whole units.')
  buy(s,val('part'),val('Quantity'),val('supplier'));break
  case 'upgrade':unit.upgraded=true;s.cost[3]+=4500;break

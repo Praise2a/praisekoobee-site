@@ -1,3 +1,4 @@
+import {eligible,skilled,workday,active} from './crew.mjs'
 export const windows=[24,168,720,8760]
 export const spans=['Day','Week','30 days','365 days']
 export const duration=(s,o,tech=o.tech)=>(o.kind==='Repair'?8:4)+3-(s.staff[tech]?.skill??1)
@@ -8,10 +9,11 @@ export const week=h=>Math.floor(h/168)*168
 export function conflicts(s,o,p,executing=false){
  const {tech,when,tool=0,after=0,window=0}=p
  const t=s.staff[tech],critical=[],warnings=[]
- if(!t||t.trade!==o.part%3)critical.push('Select a qualified technician.')
+ if(!skilled(t,o.part%3))critical.push('Select a qualified technician.')
  if(!Number.isInteger(when)||when<s.h)critical.push('Start must be a future or current whole hour.')
  const end=when+(executing?o.duration:duration(s,o,tech))
- if(t&&(t.away>when||t.inspectionUntil>when))critical.push('Technician unavailable.')
+ const reason=eligible(s,tech,when,end-when)
+ if(reason)critical.push(reason)
  if(after){
   const pre=s.orders.find(x=>x.id===after)
   let node=pre,seen=new Set([o.id])
@@ -76,8 +78,7 @@ export function capacity(s,from,to){
  return s.staff.map((t,j)=>{
  let hours=0
  for(let h=Math.max(from,s.h,t.away,t.inspectionUntil??0);h<to;h++){
-  const dow=(new Date(s.start+'T00:00Z').getUTCDay()+6+Math.floor(h/24))%7
-  if(dow<c.days&&h%24<c.shift)hours++
+  if(active(t,h)&&workday(s,t,h))hours++
  }
  const jobs=scheduled.filter(x=>x.tech===j&&x.state<4)
  const load=jobs.reduce((v,o)=>v+overlap(startOf(o),finishOf(o),Math.max(from,s.h),to),0)
