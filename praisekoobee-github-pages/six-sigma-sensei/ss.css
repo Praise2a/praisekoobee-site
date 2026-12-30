@@ -624,3 +624,11 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .ss-opt>summary h3{margin:0}
 .ss-opt[open]{padding-bottom:14px}
 .ss-opt>summary:focus-visible{outline:2px solid var(--bc);outline-offset:2px}
+
+/* long pick-the-answer options (a sentence or a sequence of steps) */
+.lab-mc-opts.lab-mc-long{grid-template-columns:1fr}
+.lab-mc-opts.lab-mc-long label{align-items:flex-start;line-height:1.5}
+.ss-opt-inline{margin:10px 0 0}
+.ss-opt-inline>summary{cursor:pointer}
+.ss-data-again{margin:6px 0 12px;border-left:3px solid var(--bc);padding-left:14px}
+.ss-data-again>summary{cursor:pointer;font-weight:600;margin-bottom:6px}
