@@ -5,15 +5,15 @@
    Academy/facility styles without changing other labs. */
 html:root[data-rw-theme="light"]{
  color-scheme:light;
- --rw-bg:var(--pk-bg,#f5f8fa);--rw-card:var(--pk-white,#fff);--rw-soft:var(--pk-soft,#ecf3f5);
- --rw-text:var(--pk-text,#183348);--rw-secondary:var(--pk-secondary,#40596a);--rw-muted:var(--pk-muted,#516579);
- --rw-line:var(--pk-border,#d3dfe5);--rw-control-line:#a8bec9;--rw-control:#fff;
- --rw-accent:var(--pk-teal,#096d64);--rw-accent-hover:var(--pk-teal-hover,#07574f);--rw-on-accent:#fff;--rw-focus:var(--pk-teal,#096d64);
- --rw-nav:var(--pk-deep,#0d2337);--rw-nav-2:var(--pk-navy-2,#173d50);--rw-nav-text:#edf5fa;--rw-nav-muted:#b5cad7;--rw-nav-accent:var(--pk-mint,#8be1d1);
- --rw-nav-selected:#17645f;--rw-nav-selected-text:#fff;--rw-nav-border:#3b586b;--rw-hero:linear-gradient(132deg,#102b41,#173d50);
- --rw-stage:#102b41;--rw-stage-panel:#173d50;--rw-stage-sub:#214555;--rw-stage-card:#102b41;--rw-stage-active:#d5f3e9;--rw-stage-active-text:#102b41;
+ --rw-bg:#f5f1ea;--rw-card:#fffcf7;--rw-soft:#eae2d6;
+ --rw-text:#29241f;--rw-secondary:#51483d;--rw-muted:#5f5444;
+ --rw-line:#c9bba7;--rw-control-line:#ae9d82;--rw-control:#fffcf7;
+ --rw-accent:#74551f;--rw-accent-hover:#5e4519;--rw-on-accent:#fff;--rw-focus:#74551f;
+ --rw-nav:#e6ddcf;--rw-nav-2:#ddd2c1;--rw-nav-text:#29241f;--rw-nav-muted:#51483d;--rw-nav-accent:#74551f;
+ --rw-nav-selected:#74551f;--rw-nav-selected-text:#fff;--rw-nav-border:#c9bba7;--rw-hero:linear-gradient(130deg,#201e1b,#302b24);
+ --rw-stage-text:#ece3da;--rw-stage-muted:#b2aa9f;--rw-stage-line:#4a463f;--rw-stage-accent:#d1b676;--rw-stage:#171512;--rw-stage-panel:#252320;--rw-stage-sub:#302b24;--rw-stage-card:#201e1b;--rw-stage-active:#d1b676;--rw-stage-active-text:#17120a;
  --rw-success-bg:#e9f5ef;--rw-success-text:#24563f;--rw-success-line:#8ebfab;--rw-warn-bg:#fff2d9;--rw-warn-text:#77420e;--rw-warn-line:#c47b25;--rw-danger:#a42424;
- --rw-shadow:var(--pk-shadow,0 3px 14px rgba(16,43,65,.065));--rw-radius:var(--pk-radius,12px);
+ --rw-shadow:0 3px 14px rgba(41,36,31,.1);--rw-radius:12px;
 }
 html:root[data-rw-theme="dark"]{
  color-scheme:dark;
@@ -23,7 +23,7 @@ html:root[data-rw-theme="dark"]{
  --rw-accent:var(--accent,#d1b676);--rw-accent-hover:var(--accent-2,#efe3c6);--rw-on-accent:#17120a;--rw-focus:#e5ca8d;
  --rw-nav:var(--ink-deep,#0d0c0b);--rw-nav-2:#252320;--rw-nav-text:#ece3da;--rw-nav-muted:#b2aa9f;--rw-nav-accent:var(--accent,#d1b676);
  --rw-nav-selected:#d1b676;--rw-nav-selected-text:#17120a;--rw-nav-border:#4a463f;--rw-hero:linear-gradient(130deg,#201e1b,#302b24);
- --rw-stage:#171512;--rw-stage-panel:#252320;--rw-stage-sub:#302b24;--rw-stage-card:#201e1b;--rw-stage-active:#d1b676;--rw-stage-active-text:#17120a;
+ --rw-stage-text:#ece3da;--rw-stage-muted:#b2aa9f;--rw-stage-line:#4a463f;--rw-stage-accent:#d1b676;--rw-stage:#171512;--rw-stage-panel:#252320;--rw-stage-sub:#302b24;--rw-stage-card:#201e1b;--rw-stage-active:#d1b676;--rw-stage-active-text:#17120a;
  --rw-success-bg:#24392d;--rw-success-text:#bce0c8;--rw-success-line:#638b72;--rw-warn-bg:#3a2d19;--rw-warn-text:#f4d6a0;--rw-warn-line:#cfa464;--rw-danger:#ffaba0;
  --rw-shadow:0 4px 16px #0003;--rw-radius:12px;
 }
@@ -86,20 +86,20 @@ html body.rw-app .rw-editor-grid :is(input,select,textarea),html body.rw-app .rx
 html body.rw-app .rw-editor-grid label{color:var(--rw-secondary)}
 /* Dark stage inset remains appropriate on the light site. The scene itself
    retains original industrial materials and day/night/weather lighting. */
-html body.rw-app #plant{background:var(--rw-stage);color:var(--rw-nav-text);border:1px solid var(--rw-nav-border);border-radius:var(--rw-radius);box-shadow:var(--rw-shadow)}
-html body.rw-app #plant :is(.tools,.facility-controls,#strip){background:var(--rw-stage);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
-html body.rw-app #plant .tools b{font-size:14px;letter-spacing:.025em;color:var(--rw-nav-text)}
-html body.rw-app #plant :is(label,p,small){color:var(--rw-nav-muted)}
-html body.rw-app #plant :is(button,select,#facilityProbe){background:var(--rw-stage-sub);border:1px solid var(--rw-nav-border);color:var(--rw-nav-text);font-size:13px}
-html body.rw-app #plant :is(button,select):hover:not(:disabled){background:var(--rw-stage-panel);color:var(--rw-nav-accent);border-color:var(--rw-nav-accent)}
-html body.rw-app #plant :is(button,select):focus-visible,html body.rw-app #plant #mill:focus-visible{outline-color:var(--rw-nav-accent)}
+html body.rw-app #plant{background:var(--rw-stage);color:var(--rw-stage-text);border:1px solid var(--rw-stage-line);border-radius:var(--rw-radius);box-shadow:var(--rw-shadow)}
+html body.rw-app #plant :is(.tools,.facility-controls,#strip){background:var(--rw-stage);color:var(--rw-stage-text);border-color:var(--rw-stage-line)}
+html body.rw-app #plant .tools b{font-size:14px;letter-spacing:.025em;color:var(--rw-stage-text)}
+html body.rw-app #plant :is(label,p,small){color:var(--rw-stage-muted)}
+html body.rw-app #plant :is(button,select,#facilityProbe){background:var(--rw-stage-sub);border:1px solid var(--rw-stage-line);color:var(--rw-stage-text);font-size:13px}
+html body.rw-app #plant :is(button,select):hover:not(:disabled){background:var(--rw-stage-panel);color:var(--rw-stage-accent);border-color:var(--rw-stage-accent)}
+html body.rw-app #plant :is(button,select):focus-visible,html body.rw-app #plant #mill:focus-visible{outline-color:var(--rw-stage-accent)}
 html body.rw-app #plant :is(button[aria-pressed=true],#strip button.active,.facility-expanded-button){background:var(--rw-stage-active);color:var(--rw-stage-active-text);border-color:var(--rw-stage-active)}
-html body.rw-app #plant #strip button{min-width:85px;border-bottom:3px solid var(--rw-nav-accent)}
-html body.rw-app #plant :is(.facility-caption,.facility-component,.facility-logistics,.facility-practical){background:var(--rw-stage-panel);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
-html body.rw-app #plant :is(.facility-caption b,.facility-component b,.facility-logistics-title,.facility-practical-title,.facility-logistics-card b,.facility-map-title){color:var(--rw-nav-accent)}
-html body.rw-app #plant :is(.facility-logistics-card,.facility-practice-steps span){background:var(--rw-stage-card);border-color:var(--rw-nav-border);color:var(--rw-nav-text)}
+html body.rw-app #plant #strip button{min-width:85px;border-bottom:3px solid var(--rw-stage-accent)}
+html body.rw-app #plant :is(.facility-caption,.facility-component,.facility-logistics,.facility-practical){background:var(--rw-stage-panel);color:var(--rw-stage-text);border-color:var(--rw-stage-line)}
+html body.rw-app #plant :is(.facility-caption b,.facility-component b,.facility-logistics-title,.facility-practical-title,.facility-logistics-card b,.facility-map-title){color:var(--rw-stage-accent)}
+html body.rw-app #plant :is(.facility-logistics-card,.facility-practice-steps span){background:var(--rw-stage-card);border-color:var(--rw-stage-line);color:var(--rw-stage-text)}
 html body.rw-app #plant .facility-fallback{background:linear-gradient(var(--rw-stage-sub),var(--rw-stage))}
-html body.rw-app #plant .facility-fallback button.active{background:var(--rw-stage-panel);color:var(--rw-nav-text);border:2px solid var(--rw-nav-accent)}
+html body.rw-app #plant .facility-fallback button.active{background:var(--rw-stage-panel);color:var(--rw-stage-text);border:2px solid var(--rw-stage-accent)}
 html body.rw-app #plant .facility-practice-steps .current{background:#f4d6a0;color:#32240c;border-color:#f4d6a0}
 html body.rw-app #plant .facility-practice-steps .done{background:#e1f3eb;color:#124038;border-color:#93cbbd}
 html body.rw-app #plant .facility-practice-result{color:#c9e8cf}
@@ -107,13 +107,13 @@ html body.rw-app #plant #facilityPracticeMsg:not(:empty){color:#ffcf83}
 html body.rw-app #plant.facility-expanded{border-radius:0;border:0}
 html body.rw-app #plant .facility-caption{font-size:13px;line-height:1.45}
 /* Management, scorecard, reports, engineering worksheets. */
-html body.rw-app .mg-hero{background:var(--rw-hero);border-color:var(--rw-nav-border);color:var(--rw-nav-text);box-shadow:var(--rw-shadow)}
-html body.rw-app .mg-hero h2{color:var(--rw-nav-text)}
-html body.rw-app .mg-hero p{color:var(--rw-nav-muted)}
-html body.rw-app .mg-hero .mg-eyebrow{color:var(--rw-nav-accent);font-size:12px}
-html body.rw-app .mg-hero button:not(.primary){background:var(--rw-nav-2);color:var(--rw-nav-text);border-color:var(--rw-nav-border)}
-html body.rw-app .mg-hero button:not(.primary):hover{color:var(--rw-nav-accent);border-color:var(--rw-nav-accent)}
-html body.rw-app .mg-hero progress{accent-color:var(--rw-nav-accent)}
+html body.rw-app .mg-hero{background:var(--rw-hero);border-color:var(--rw-stage-line);color:var(--rw-stage-text);box-shadow:var(--rw-shadow)}
+html body.rw-app .mg-hero h2{color:var(--rw-stage-text)}
+html body.rw-app .mg-hero p{color:var(--rw-stage-muted)}
+html body.rw-app .mg-hero .mg-eyebrow{color:var(--rw-stage-accent);font-size:12px}
+html body.rw-app .mg-hero button:not(.primary){background:var(--rw-stage-sub);color:var(--rw-stage-text);border-color:var(--rw-stage-line)}
+html body.rw-app .mg-hero button:not(.primary):hover{color:var(--rw-stage-accent);border-color:var(--rw-stage-accent)}
+html body.rw-app .mg-hero progress{accent-color:var(--rw-stage-accent)}
 html body.rw-app .mg-card h3,html body.rw-app .mg-report h2,html body.rw-app .mg-report h3{color:var(--rw-text)}
 html body.rw-app .mg-card label,html body.rw-app .mg-score-row div span{color:var(--rw-muted)}
 html body.rw-app .mg-score-row strong{color:var(--rw-accent)}
