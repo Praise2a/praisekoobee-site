@@ -246,7 +246,7 @@ def process(path):
     return False
 
 
-SHARP = '<link rel="stylesheet" href="/sharp.css?v=b1">'
+SHARP = '<link rel="stylesheet" href="/sharp.css?v=b2">'
 SHARP_SKIP = ('lean-games/', 'plant-manager', 'statistical-engineering-lab', 'learning-hub/engineering-lab/')
 SHARP_KEEP = ('lean-games/index.html', 'lean-games/help.html')
 
