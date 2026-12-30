@@ -614,3 +614,13 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .lab-mcq .ss-qfb{min-height:0}.lab-mcq .ss-qfb:empty{display:none}
 .lab-mc-show{margin-top:8px}
 .lab-mc-sum{margin:6px 0 0}
+
+/* optional written steps, folded until opened */
+.ss-opt{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:18px 0}
+.ss-opt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0}
+.ss-opt>summary::-webkit-details-marker{display:none}
+.ss-opt>summary::before{content:"+";flex:none;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ss-opt[open]>summary::before{content:"\2212"}
+.ss-opt>summary h3{margin:0}
+.ss-opt[open]{padding-bottom:14px}
+.ss-opt>summary:focus-visible{outline:2px solid var(--bc);outline-offset:2px}

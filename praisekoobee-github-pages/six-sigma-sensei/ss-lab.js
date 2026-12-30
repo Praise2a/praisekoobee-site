@@ -241,6 +241,9 @@
       save({ status: R && R.status === 'complete' ? 'complete' : 'submitted' }); reveal(true); setStatus(); C.say('Submitted. The model response is now visible below.');
       var t = $('#lab-solution'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); }
     });
+    var skip = $('#lab-skip');
+    if (skip) skip.addEventListener('click', function () { reveal(true); var t = $('#lab-solution'); if (t) { t.setAttribute('tabindex', '-1'); t.scrollIntoView({ block: 'start' }); t.focus({ preventScroll: true }); } });
+    $$('details[data-opt]').forEach(function (d) { if ($$('[data-field]', d).some(function (f) { var v = st.f[f.getAttribute('data-field')]; return v && String(v).trim(); })) d.open = true; });
     function rubricSum() {
       var sum = 0, max = 0; $$('.lab-rub').forEach(function (g) { var k = g.getAttribute('data-rub'), m = parseInt(g.getAttribute('data-max'), 10); max += m; if (st.rub[k] !== undefined) sum += st.rub[k]; });
       var o = $('#lab-rub-total'); if (o) o.textContent = 'Self-score: ' + sum + ' of ' + max + ' (separate from any quiz percentage).'; var done = $$('.lab-rub').every(function (g) { return st.rub[g.getAttribute('data-rub')] !== undefined; });
