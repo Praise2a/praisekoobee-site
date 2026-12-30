@@ -5,11 +5,11 @@
 .lg-guidebar a:hover{filter:brightness(1.07);color:#161513}
 .lg-guidebar a:focus-visible,.lg-guide-hub a:focus-visible{outline:3px solid #f8bd6a;outline-offset:2px}
 .lg-guidebar svg,.lg-guide-hub svg{width:16px;height:16px;flex:none}
-.lg-guide-hub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin:18px 0 14px;background:#e8f5f2;border:1px solid #b8dad5;border-radius:9px;color:#173d49}
-.lg-guide-hub b{font-size:1rem;color:#164350;display:block;margin-bottom:3px}
-.lg-guide-hub p{margin:0;font-size:.87rem;color:#315a63;line-height:1.5}
-.lg-guide-hub a{padding:11px 15px;background:#096b70;color:white;border-radius:7px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
-.lg-guide-hub a:hover{background:#07575e}
+.lg-guide-hub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin:18px 0 14px;background:#f2efeb;border:1px solid #d5cbbd;border-radius:9px;color:#36302a}
+.lg-guide-hub b{font-size:1rem;color:#39332d;display:block;margin-bottom:3px}
+.lg-guide-hub p{margin:0;font-size:.87rem;color:#5a4d3a;line-height:1.5}
+.lg-guide-hub a{padding:11px 15px;background:linear-gradient(135deg,#937D59,#EFE3C6 55%,#D6C5A4);color:#161513;border-radius:7px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.lg-guide-hub a:hover{filter:brightness(1.06)}
 @media(max-width:480px){.lg-guidebar{padding:5px 12px;gap:4px 8px}.lg-guidebar span{font-size:.72rem;max-width:46%}.lg-guidebar a{min-height:40px;padding:7px 10px}.lg-guide-hub a{width:100%;white-space:normal;justify-content:center}}
 @media print{.lg-guidebar,.lg-guide-hub{display:none}}
 /* Initial dark look restored 2026-12-29: the helper-guide strip and quick paths follow the dark palette. */
@@ -19,3 +19,5 @@
 :root:not([data-theme="light"]) .lg-quickpaths p{color:#b5ada3}
 :root:not([data-theme="light"]) .lg-quickpaths a{color:#ece3da}
 :root:not([data-theme="light"]) .lg-guide-hub p{color:#b5ada3}
+:root[data-theme="light"] .lg-quickpaths small{color:#5a4d3a}
+:root[data-theme="light"] .lg-quickpaths p{color:#5a4d3a}
