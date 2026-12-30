@@ -602,3 +602,15 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .ss-les li .ssl-st{margin-left:auto}
 #ss-toc small.ssl-st{display:inline-block;margin-left:8px}
 @media (max-width:520px){.ssl-acts .btn{flex:1 1 100%;justify-content:center}}
+
+/* calculated answers as multiple choice */
+.lab-mcq{padding:12px 16px 14px;margin:0 0 10px}
+.lab-mcq legend{font-size:1rem}
+.lab-mc-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.lab-mc-opts label{margin:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;align-items:center;cursor:pointer;font-variant-numeric:tabular-nums}
+.lab-mc-opts label:hover{border-color:var(--bc)}
+.lab-mc-opts label.ss-right{border-color:#7fc08f;background:rgba(127,192,143,.12)}
+[data-theme="light"] .lab-mc-opts label.ss-right{border-color:#2f6d3d;background:rgba(47,109,61,.09)}
+.lab-mcq .ss-qfb{min-height:0}.lab-mcq .ss-qfb:empty{display:none}
+.lab-mc-show{margin-top:8px}
+.lab-mc-sum{margin:6px 0 0}

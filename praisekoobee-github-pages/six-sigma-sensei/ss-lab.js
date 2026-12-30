@@ -189,6 +189,33 @@
       $('#lab-nums-sum').textContent = ok + ' of ' + n + ' correct.'; save();
     });
 
+    /* calculated answers as multiple choice: pick for an immediate result and the reason, or show the answer. Nothing blocks moving on. */
+    var mcs = $$('.lab-mcq');
+    if (mcs.length) {
+      var sumEl = $('#lab-nums-sum');
+      var tally = function () {
+        var ok = 0, shown = 0; mcs.forEach(function (q) { var a = st.f['mc_' + q.getAttribute('data-field')]; if (a === 'shown') shown++; else if (a && a === q.getAttribute('data-key')) ok++; });
+        if (sumEl) sumEl.textContent = ok + ' of ' + mcs.length + ' correct' + (shown ? ', ' + shown + ' shown' : '') + '.';
+      };
+      mcs.forEach(function (q) {
+        var id = q.getAttribute('data-field'), key = q.getAttribute('data-key'), fb = $('.ss-qfb', q), kk = 'mc_' + id;
+        function paint() {
+          var a = st.f[kk]; q.classList.remove('ok', 'no');
+          $$('label', q).forEach(function (l) { l.classList.remove('ss-right'); });
+          if (!a) { fb.textContent = ''; fb.className = 'ss-qfb'; tally(); return; }
+          if (a === 'shown') { fb.textContent = q.getAttribute('data-how'); fb.className = 'ss-qfb'; var r0 = $('input[value="' + key + '"]', q); if (r0) r0.parentNode.classList.add('ss-right'); tally(); return; }
+          var good = a === key, ex = q.querySelector('[data-e="' + a + '"]');
+          fb.textContent = (good ? '' : 'Not quite. ') + (ex ? ex.textContent : ''); fb.className = 'ss-qfb ' + (good ? 'ok' : 'no');
+          if (good) { var r1 = $('input[value="' + key + '"]', q); if (r1) r1.parentNode.classList.add('ss-right'); }
+          tally();
+        }
+        $$('input', q).forEach(function (r) { if (st.f[kk] === r.value) r.checked = true; r.addEventListener('change', function () { st.f[kk] = r.value; st.checks[id] = r.value === key; save(); paint(); }); });
+        var sb = $('.lab-mc-show', q);
+        if (sb) sb.addEventListener('click', function () { $$('input', q).forEach(function (r) { r.checked = false; }); st.f[kk] = 'shown'; st.checks[id] = false; save(); paint(); });
+        paint();
+      });
+    }
+
     /* retrieval check */
     $$('.ss-q[data-q]').forEach(function (q) {
       var id = q.getAttribute('data-q'), fb = $('.ss-qfb', q);
