@@ -1,4 +1,4 @@
-import {assetMaster,assetLine,assetType,assetName,assetTag,healthBand,operational,departments,equipmentNames,componentBOM,strategies as policySpecs,serviceCatalog,serviceKeys,priorities,failureCodes,causeCodes,remedyCodes,plannedTask,requiredMaterials,workCrew,workTools,profile,lifeCycle,trainingManual,measurementCatalog,approvedOEM,inspectionMeasure} from './asset-core.mjs?v=rw5'
+import {assetMaster,assetLine,assetType,assetName,assetTag,healthBand,operational,departments,equipmentNames,componentBOM,strategies as policySpecs,serviceCatalog,serviceKeys,priorities,failureCodes,causeCodes,remedyCodes,plannedTask,requiredMaterials,workCrew,workTools,profile,lifeCycle,trainingManual,measurementCatalog,approvedOEM,inspectionMeasure} from './asset-core.mjs?v=rw6'
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const num=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:1}):'—'
 const money=v=>'$'+num(v)

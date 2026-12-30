@@ -1,31 +1,31 @@
-import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw5'
-import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw5'
-import {allReadings,allEvents} from './history.mjs?v=rw5'
-import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw5'
-import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw5'
-import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw5'
-import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw5'
-import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw5'
-import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw5'
-import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw5'
-import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw5'
-import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw5'
-import {km,fit as fitLife} from './life.mjs?v=rw5'
-import {detectionStudy,combinedDetectionStudy} from './detection.mjs?v=rw5'
-import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview} from './diagnostics.mjs?v=rw5'
-import {regression as trendFit} from './analytics.mjs?v=rw5'
-import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw5'
-import {adoptExperiment} from './experiment-records.mjs?v=rw5'
-import {referencePanel,calibrationPanel,referenceAction} from './reference-ui.mjs?v=rw5'
-import {vendors,warranty,quote,requisition,decide,release,claim,reviewSupplier} from './purchasing.mjs?v=rw5'
-import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw5'
-import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw5'
-import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw5'
-import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw5'
-import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw5'
-import {lessons} from './lessons.mjs?v=rw5'
-import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw5'
-const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw5';document.head.append(academyStyle)
+import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw6'
+import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw6'
+import {allReadings,allEvents} from './history.mjs?v=rw6'
+import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw6'
+import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw6'
+import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw6'
+import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw6'
+import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw6'
+import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw6'
+import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw6'
+import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw6'
+import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw6'
+import {km,fit as fitLife} from './life.mjs?v=rw6'
+import {detectionStudy,combinedDetectionStudy} from './detection.mjs?v=rw6'
+import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview} from './diagnostics.mjs?v=rw6'
+import {regression as trendFit} from './analytics.mjs?v=rw6'
+import {statsWorkbook,statLoad,statRun,statisticalCSV,lifeSupplement,experimentalProtocols,expLoad,expLink,expOpen,expRun,expCSV,experimentReportCSV,lifetimeReportCSV,graphPNG,intervalReport} from './analytical-ui.mjs?v=rw6'
+import {adoptExperiment} from './experiment-records.mjs?v=rw6'
+import {referencePanel,calibrationPanel,referenceAction} from './reference-ui.mjs?v=rw6'
+import {vendors,warranty,quote,requisition,decide,release,claim,reviewSupplier} from './purchasing.mjs?v=rw6'
+import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs?v=rw6'
+import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs?v=rw6'
+import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs?v=rw6'
+import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs?v=rw6'
+import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs?v=rw6'
+import {lessons} from './lessons.mjs?v=rw6'
+import {academyPage,markNumeric,markConcept,captureAcademy} from './academy.mjs?v=rw6'
+const academyStyle=document.createElement('link');academyStyle.rel='stylesheet';academyStyle.href='academy.css?v=rw6';document.head.append(academyStyle)
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=await restoreActive(validateCampaign)||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
 let rootCampaign=s,activeSite=0
@@ -135,7 +135,7 @@ function resources(){
 document.addEventListener('change',e=>{if(e.target.id==='inspector'||e.target.id.startsWith('task'))resources()})
 
 function inspectionPage(a){
- const {records,pending,late,timely,rate}=audit(s),p=a.plan
+ const {records,pending,late,timely,rate,assessed,missed}=audit(s),p=a.plan
  const details=records.filter(r=>r.i===id),owner=p?.owner??0
  const choices=select('inspector',s.staff.map(technician),owner)
  const dueNow=p?.trigger!=null
@@ -151,7 +151,7 @@ function inspectionPage(a){
  '<label>Findings and next action <input maxlength="240" id="memo" placeholder="Document defects"></label>'+btn('Submit inspection','submitCheck','','primary')):box(p?'Edit recurring inspection':'Create recurring inspection',
  '<p>Choose one or more checks. The next interval begins when the checklist closes. One overdue checklist stays open until reviewed.</p><div class="row">'+select('basis',bases,p?.basis)+field('Every',p?.interval??24,1,87600)+'<span id="limitBox" '+(p?.basis===3?'':'hidden')+'>'+field('OperatingLimit',p?.limit??16,1,87600)+'</span>'+field('Grace',p?.grace??8,0,168)+' h '+choices+'</div><p id="basisHint">'+hints[p?.basis??0]+'</p>'+btn('Use supplier checklist','template')+fields+'<p id="resourcePreview"></p><div>'+btn('Save inspection schedule','schedule','','primary')+(p?btn('Retire schedule','retire'):'')+'</div>')
  return box('Inspection rounds · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Service intervals','go','PM plans')+btn('Review effectiveness','go','PM review')+btn('Export inspection CSV','checksCSV')+
- '<p>'+pending.length+' pending · '+late.length+' overdue · '+timely+' timely · '+pct(rate)+' inspection compliance</p><p>On-time inspections ÷ (completed + currently overdue). Service order compliance is reported separately.</p>')+
+ '<p>'+pending.length+' pending · '+late.length+' overdue · '+timely+' timely · '+assessed+' assessed · '+missed+' explicitly missed · '+pct(rate)+' inspection compliance</p><p>Timely checklists ÷ assessed obligations (verified, overdue or explicitly missed). Service order compliance is reported separately.</p>')+
  scope+instructions+oemAndCalibrationUI(s,a)+box('Inspection schedule',table('Asset|Inspector|Trigger|Next review|Status',s.assets.filter(a=>a.plan).sort((a,b)=>(a.plan.deadline??Infinity)-(b.plan.deadline??Infinity)).map(a=>{
  const p=a.plan
  return [btn(tag(a.i),'inspectAsset',a.i),s.staff[p.owner].name,bases[p.basis],p.trigger!=null?date(s,p.deadline):p.latched?'Awaiting recovery':distances(s,a).map(([j,n])=>num(n,2)+' '+(j===6?'health points':bases[j].toLowerCase())+' left').join(' or '),p.trigger==null?'Scheduled':s.h>p.deadline?'Overdue':'Due']
@@ -209,7 +209,7 @@ function render(){
  draw?.(s,id,view,tab)
  }
  $('interrupt').checked=s.pause
- const m=ensureManagement(s);initializeYear(s,enterpriseKPIs);if(m.challenge?.status==='Active')managementTick(s,managementUI.card())
+ const m=ensureManagement(s);initializeYear(s,enterpriseKPIs);if(m.challenge?.status==='Active')managementTick(s,managementUI.campaignCard())
  $('page').innerHTML=content(a);resources();if(tab==='Purchasing')quotation()
  managementUI.afterRender(tab)
  if(tab==='Lifetime data')importLife([a])
@@ -935,6 +935,6 @@ document.addEventListener('change',async e=>{
  }catch{note('Cannot restore this backup. Use an unedited ReliabilityWorks JSON file.')}
 })
 render()
-import('./plant.mjs?v=rw5').then(({factory})=>{
+import('./plant.mjs?v=rw6').then(({factory})=>{
  draw=factory($('mill'),i=>{if(Number.isInteger(i)&&i>=0&&i<s.assets.length){id=i;render()}});render()
 }).catch(()=>{$('mill').hidden=true;note('3D unavailable. Select equipment using the line buttons.')})

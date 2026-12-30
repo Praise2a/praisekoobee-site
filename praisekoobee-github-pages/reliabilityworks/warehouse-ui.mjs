@@ -1,4 +1,4 @@
-import {warehouse,trackedOnHand,warehouseScan,partSku,registerWarehouseSKU,registerSerial,transferSerial,serializeReserve,inspectCore,rebuildSerial,retireSKU,serializedAdjustment,warehouseCatalogTemplate,importWarehouseCatalog,catalogRequisition,decideCatalogPurchase,releaseCatalogReceipt,insuranceSpareStudy} from './inventory.mjs?v=rw5'
+import {warehouse,trackedOnHand,warehouseScan,partSku,registerWarehouseSKU,registerSerial,transferSerial,serializeReserve,inspectCore,rebuildSerial,retireSKU,serializedAdjustment,warehouseCatalogTemplate,importWarehouseCatalog,catalogRequisition,decideCatalogPurchase,releaseCatalogReceipt,insuranceSpareStudy} from './inventory.mjs?v=rw6'
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const box=(t,c)=>'<article><h3>'+esc(t)+'</h3>'+c+'</article>'
 const btn=(t,a,v='')=>'<button type="button" data-a="coreWh'+a+'" data-v="'+esc(v)+'">'+esc(t)+'</button>'

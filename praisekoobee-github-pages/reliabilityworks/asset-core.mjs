@@ -1,3 +1,4 @@
+import {missedService,missedInspection} from './maintenance-period.mjs?v=rw6'
 // ReliabilityWorks asset master and maintenance policy model. All equipment values
 // and interventions are fictional training assumptions, not real service instructions.
 export const equipmentNames=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
@@ -96,7 +97,7 @@ export function retireMaster(s,a,dispose=false,salvage=0){
  if(m.retired)return 'Asset already retired.'
  if(s.orders.some(o=>o.i===a.i&&o.state<5)||a.plan?.trigger!=null)return 'Close open work and inspections first.'
  if(a.i<100&&!s.assets.some(z=>z!==a&&operational(z)&&assetLine(z)===m.line&&assetType(z)===m.type))return 'Register an active replacement for this essential line position before retirement.'
- a.master={...m,retired:true,retiredAt:s.h};delete a.dueAt;delete a.plan;return ''
+ missedService(s,a,'Asset retired with due preventive service');missedInspection(s,a,'Asset retired with due checklist');a.master={...m,retired:true,retiredAt:s.h};delete a.dueAt;delete a.plan;return ''
 }
 export function componentBOM(a){
  const t=assetType(a),prefix='RW-'+String(t+1).padStart(2,'0')

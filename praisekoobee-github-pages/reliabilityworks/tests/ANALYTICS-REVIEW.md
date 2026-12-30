@@ -1,0 +1,25 @@
+# Independent quantitative review
+
+This review answers the statistical and maintenance protocol validation items in the 30 December independent review. It is an **independent reference check of the implementation and its stated teaching model**, not certification of real equipment behavior and not Minitab Desktop equivalence.
+
+## Reproduction
+From the ReliabilityWorks directory (Python with NumPy/SciPy, Node, Chromium/Playwright):
+- `python tests/review-analytics.py` — 12 reference methods and actual Monte Carlo samples.
+- `python tests/review-protocols.py` — independently written scalar Python event model. All 20 factors, two random seeds (247 and 31811), two horizons (720 and 8,760 h), three settings, 12 replications each; 2,880 trials / 28,800 individual metric comparisons; verify aggregate columns, paired Student t 95% interval, best-cost selection and production/availability reconciliation. Binary factors have duplicate alternative labels intentionally; no extra independent alternative is implied.
+- `node tests/review-boundaries.mjs` — invalid/undefined/near-degenerate analysis and factor bounds; effective budget and shutdown allowance.
+- `python tests/life.py`, `python tests/advanced-analytics.py`, `python tests/calibration-reference.py`, `node tests/protocols.mjs`, `node tests/experiment-records.mjs`, `node tests/reference-calibration.mjs` — earlier independent regressions and integration.
+- Serve `praisekoobee-github-pages` locally; `RW_BROWSER=/path/to/chromium python tests/analytics_browser.py http://127.0.0.1:PORT/reliabilityworks/` and `python tests/review-charts-browser.py URL`. Browser test exercises 11 statistics methods, all 20 protocols, confirmation, adoption, exports, lifetime plots and diagnostics; dedicated chart test checks 30 rendered statistical chart states, fitted lifetime survival/hazard/Q–Q/probability and experiment charts at 1440/390/320 px. Screenshot captures may be directed outside the repository via `RW_CHART_OUTPUT`.
+
+## Tolerances and fixture coverage
+- Ordinary hand-derived or SciPy statistics: relative 1e-8, absolute 1e-10, unless explicitly stated. Descriptive statistics (sample SD and type-7 quantiles), NHPP coefficient/current intensity, complete-data Arrhenius regression and extrapolation, OLS coefficient/t/95% CI, Welch p and 95% CI, ANOVA F/p, I-MR limits, replicated 2² factorial effects/error/t p, independent series/parallel RBD and dual FTA, theoretical triangular distribution.
+- Life: 4 MLE families, complete/right-censored/tied observations, SciPy CensoredData and ECDF; log likelihood relative 1e-7; fitted mean/quantiles relative 3e-4; hazard/survival at 6 times relative 2e-6; separately finite-differenced observed-information SE relative 3e-3, parameter CI relative 4e-3; KM Greenwood log-log limits independent formula. Existing lifetime fixtures also compare log likelihood absolute 1e-5 and B10 relative 2e-4. Boundary survival confidence limits unavailable, displayed as such.
+- Renewal interval: independent SciPy quadrature at ages over four shapes (.25, 1, 2.7, 7), relative 5e-6; independent scalar minimization tested separately.
+- Actual triangular study: all 2,000 inverse-transform draws against SciPy CDF with the same explicit teaching uniform generator; mean, SD and type-7 P5/P50/P95 relative 1e-8. Different software RNG sequences need not match.
+- Protocols: raw numerical outcomes and summary / paired t intervals relative 2e-10 and absolute 1e-8. This independently reimplements the documented single-component assumptions; it verifies code arithmetic, event ordering, response to factor changes, repeatability and summary statistics, **not external physics or financial forecasts**.
+
+## Corrections
+- Default discretionary budget arms now actually bind within a teaching-year simulation. Shutdown over-reservation now consumes modeled downtime as well as short-allowance overruns; previously 96h and 72h were identical.
+- Reject undefined Welch/ANOVA inference if no sampling error; a valid zero-effect ANOVA with positive within-group variance still returns F=0/p=1. Guard power-law coefficient overflow, invalid accelerated use temperature, and Monte Carlo input; compute stable normal/lognormal tail hazard and log-time renewal quadrature.
+- Consistent type-7 Monte Carlo quantiles; real fitted regression and probability guide lines; transformed probability plot for the lowest-AIC distribution using observed KM interior probabilities, separate Q–Q diagnostic; MR lower limit and beyond-limit markers; small nonzero values use scientific notation, discrete sequence axes use integer labels, responsive chart scrolling.
+
+Actual desktop Minitab data, build/version/worksheet/settings and graphical convention imports remain required to establish equivalency. The numerical reference workbench accepts real matched outputs with explicit metadata and tolerance, but these fixtures are independent SciPy/math references, not Minitab outputs. Field calibration and complete physical-system validation also remain separate external-evidence requirements.

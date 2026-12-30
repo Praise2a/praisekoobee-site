@@ -1,7 +1,7 @@
-import {bindLiveShutdown,syncLiveLinks,substituteLiveAsset,mobilizationNeed,mobilizeLive,authorizeLiveOvertime,reviewLiveRequests,reviseChangedLiveRequests,reserveLiveMaterials,planLiveSchedule,reviseDisruptedPlans,extendLiveWindow,liveReadiness,approveLiveReadiness,authorizeLivePermits,startLiveReady,verifyLiveJobs,advanceLiveShutdown,resolveLiveDisruption,liveMetrics,acceptLiveShutdown} from './shutdown-live.mjs?v=rw5'
+import {bindLiveShutdown,syncLiveLinks,substituteLiveAsset,mobilizationNeed,mobilizeLive,authorizeLiveOvertime,reviewLiveRequests,reviseChangedLiveRequests,reserveLiveMaterials,planLiveSchedule,reviseDisruptedPlans,extendLiveWindow,liveReadiness,approveLiveReadiness,authorizeLivePermits,startLiveReady,verifyLiveJobs,advanceLiveShutdown,resolveLiveDisruption,liveMetrics,acceptLiveShutdown} from './shutdown-live.mjs?v=rw6'
 /* Scoped state-backed worksheets and interactive shutdown console. */
-import {riskBook,defaults,riskValue,classFor,rpn,priority,saveCriticality,fmeaSave,rcmDecision,saveRCM,linkImprovement,autonomousPlan,pillars,permitTypes,permitChecklist,approvePermit,handback,faultTree,pareto,recurringRate,newShutdown,advanceShutdown,resolveShutdown,shutdownMetrics,scheduleRisk} from './risk-system.mjs?v=rw5'
-import {tag,names,parts,health,bad,request,log,date,stages,inspect,checks} from './engine.mjs?v=rw5'
+import {riskBook,defaults,riskValue,classFor,rpn,priority,saveCriticality,fmeaSave,rcmDecision,saveRCM,linkImprovement,autonomousPlan,pillars,permitTypes,permitChecklist,approvePermit,handback,latestPermit,setSafetyStrict,faultTree,pareto,recurringRate,newShutdown,advanceShutdown,resolveShutdown,shutdownMetrics,scheduleRisk} from './risk-system.mjs?v=rw6'
+import {tag,names,parts,health,bad,request,log,date,stages,inspect,checks} from './engine.mjs?v=rw6'
 let page='criticality',selectedFmea=null,selectedRca=null,permitType=0,selectedHandback=null,shutdownRisk=null,shutdownRiskSource=null,photoDraft=null,scenarioDraft=null,draftAsset=null
 const $=id=>document.getElementById(id),val=id=>Number($(id)?.value),str=id=>String($(id)?.value??''),ck=id=>!!$(id)?.checked
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clean=v=>String(v??'').replace(/[<>&]/g,'').trim().slice(0,1200)
@@ -124,7 +124,7 @@ function tpm(s,i){
  card('TPM action board and visual management',table('Asset|Pillar|Task|Owner|Deadline|Budget|Status',rb.tpm.map((x,j)=>[...cells([tag(x.i),pillars[x.pillar],x.task,s.staff[x.owner]?.name,date(s,x.deadline),money(x.budget)]),x.done?'Complete':b(x.deadline<s.h?'Overdue — verify':'Verify complete','finishTPM',j)]))+text('rxtverify','Completion evidence for selected action')+table('Tag|Asset|Priority|Observation|Owner|Status',rb.tags.map((x,j)=>[...cells([j+1,tag(x.i),x.priority,x.text,s.staff[x.owner]?.name]),x.closed?'Closed':b('Close / verified','closeTag',j)])))
 }
 function safety(s,i){
- const rb=riskBook(s),pending=s.orders.filter(o=>o.state<=2),verifiable=rb.permits.filter(x=>x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4)
+ const rb=riskBook(s),pending=s.orders.filter(o=>o.state<=2),verifiable=rb.permits.filter(x=>x===latestPermit(s,x.wo)&&x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4)
  const p=verifiable.find(x=>x.id===selectedHandback)||verifiable[0],required=permitChecklist(permitType)
  return card('Safety administration · simulated permits and incident review',tip('Training only. This does not establish safe real equipment or regulatory compliance. Real permits require site-specific procedures and authorized personnel. No simulation button authorizes real work.')+
  chk('rxstrict','Require documented permits for all work, including routine automation',rb.safetyStrict)+b('Save control','strictSafety')+
@@ -159,7 +159,7 @@ function liveShutdownPanel(s,sh){
  })
  return card('Live turnaround · campaign command center',
   tip('Training only. These actual campaign jobs execute through CMMS, not through the standalone challenge clock. The 72-hour exclusion stays fixed; approved overruns after its end incur line downtime until final simulated handback. All predecessor jobs and permits are enforced by the engine.')+
- '<div class="rxkpi">'+[['Linked',m.linked+'/85'],['Reviewed',m.approved+'/85'],['Planned',m.planned+'/85'],['Verified complete',m.completed+'/85'],['Elapsed',m.elapsed+' h'],['Forecast',m.forecast==null?'Incomplete plan':m.forecast+' h'],['Actual overrun',m.late+' h'],['PV',money(m.pv)],['EV',money(m.ev)],['AC work consumption',money(m.ac)],['Budget',money(sh.budget)],['Budget variance',money(sh.budget-m.ac)],['Forecast overrun',m.predictedLate==null?'—':m.predictedLate+' h'],['SPI',num(m.spi,2)],['CPI',num(m.cpi,2)],['Campaign cash change',money(m.cashDelta)],['Additional contribution exposure',money(m.late*sh.lossRate)]].map(([k,v])=>'<div>'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')+'</div>'+
+ '<div class="rxkpi">'+[['Linked',m.linked+'/85'],['Reviewed',m.approved+'/85'],['Planned',m.planned+'/85'],['Verified complete',m.completed+'/85'],['Elapsed',m.elapsed+' h'],['Earliest forecast',m.forecast==null?'Incomplete plan':m.forecast+' h'],['Actual overrun',m.late+' h'],['PV',money(m.pv)],['EV',money(m.ev)],['AC work consumption',money(m.ac)],['Budget',money(sh.budget)],['Budget variance',money(sh.budget-m.ac)],['Minimum forecast overrun',m.predictedLate==null?'—':m.predictedLate+' h'],['SPI',num(m.spi,2)],['CPI',num(m.cpi,2)],['Campaign cash change',money(m.cashDelta)],['Additional contribution exposure',money(m.late*sh.lossRate)]].map(([k,v])=>'<div>'+esc(k)+'<b>'+esc(v)+'</b></div>').join('')+'</div>'+
  '<p>Window '+esc(date(s,live.start))+' → '+esc(date(s,live.allowedEnd))+' · Original target '+esc(date(s,live.targetEnd))+' · '+(live.exclusion?'Planned production exclusion recorded.':'No full-plant exclusion selected.')+'</p>'+
  '<h4>1. Scope, resources, work requests</h4>'+
  b('Sync or retry missing WBS links','syncLive')+inp('rxsubactivity','Unlinked WBS activity ID',1,'number',1,85)+select('rxsubasset',s.assets.map(asset),0,'Substitute asset')+b('Link substitute','subLive')+
@@ -244,6 +244,7 @@ export function handleRiskAction(ctx,action,v){
   if(ck('rxrcaverified')&&(!clean(str('rxevidence'))||!clean(str('rxphysical'))||!clean(str('rxaction'))))return error('Verified cause requires evidence, physical root cause and corrective action.')
   if(ck('rxrcaclosed')&&(!ck('rxrcaverified')||!clean(str('rxfollowup'))))return error('Closure requires verified cause, action and follow-up evidence.')
   const prev=rb.investigations.find(x=>x.id===selectedRca&&x.i===i)
+  if(ck('rxrcaclosed')&&prev?.task!=null&&!s.tasks[prev.task]?.closed)return error('Close the assigned corrective action first.')
   if(ck('rxrcaclosed')&&prev?.wo&&!s.orders.some(o=>o.id===prev.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return error('Verify and close linked corrective work before closing the investigation.')
   if(ck('rxrcaclosed')&&!(scenarioDraft??prev?.trainingScenario??0)&&!(prev&&a.hours>prev.baselineHours))return error('Collect post-investigation operating exposure before verifying effectiveness on live equipment.')
   const rec={i,id:prev?.id??rb.investigations.length+1,at:prev?.at??s.h,updated:s.h,wo:prev?.wo??null,task:prev?.task??null,problem:clean(str('rxproblem')),why:Array.from({length:5},(_,j)=>clean(str('rxwhy'+j))),fish:Array.from({length:6},(_,j)=>clean(str('rxfish'+j))),changes:clean(str('rxchange')),barriers:clean(str('rxbarrier')),physical:clean(str('rxphysical')),human:clean(str('rxhuman')),organizational:clean(str('rxorganization')),statement:clean(str('rxstatement')),evidence:clean(str('rxevidence')),photoRef:clean(str('rxphoto')),photo:photoDraft??prev?.photo??null,trainingScenario:scenarioDraft??prev?.trainingScenario??0,action:clean(str('rxaction')),followup:clean(str('rxfollowup')),d8:Array.from({length:8},(_,j)=>clean(str('rxd'+j))),...recordFields('rxca'),baselineFails:prev?.baselineFails??a.fail,baselineHours:prev?.baselineHours??a.hours,gate:val('rxgate')===1?'AND':'OR',pa:val('rxpa'),pb:val('rxpb'),verified:ck('rxrcaverified'),closed:ck('rxrcaclosed')}
@@ -261,7 +262,7 @@ export function handleRiskAction(ctx,action,v){
  }
  case 'createTag':case 'tagWork':{
   const t=clean(str('rxtag')),owner=val('rxtagowner');if(!t||!s.staff[owner])return error('Describe the abnormality and assign an owner.')
-  const item={i,at:s.h,priority:['Minor','Major','Urgent'][val('rxtagseverity')],text:t,owner,closed:false};if(action==='rxtagWork'){const o=request(s,i);item.wo=o.id;o.review=true;o.manual=true}
+  const item={i,at:s.h,priority:['Minor','Major','Urgent'][val('rxtagseverity')],text:t,owner,closed:false};if(action==='rxtagWork'){const existing=s.orders.find(o=>o.i===i&&o.state<5),o=existing||request(s,i);if(!o)return error('Equipment is unavailable for a new work request.');item.wo=o.id;if(!existing){o.review=true;o.manual=true}}
   rb.tags.push(item);log(s,tag(i)+' TPM abnormality tagged');return save('','Tag recorded'+(item.wo?' · WO '+item.wo:'')+'.')
  }
  case 'finishTPM':{
@@ -269,7 +270,7 @@ export function handleRiskAction(ctx,action,v){
   rb.tpm[id].done=true;rb.tpm[id].evidence=clean(str('rxtverify'));rb.tpm[id].completed=s.h;return save('','TPM action verified.')
  }
  case 'closeTag':{
-  if(!rb.tags[id])return error('Tag not found.');if(!clean(str('rxtverify')))return error('Enter closure evidence in Completion evidence.')
+  if(!rb.tags[id])return error('Tag not found.');if(rb.tags[id].wo&&!s.orders.some(o=>o.id===rb.tags[id].wo&&o.state===5&&!o.cancelled&&o.closed!=null))return error('Verify and close linked work before removing the abnormality tag.');if(!clean(str('rxtverify')))return error('Enter closure evidence in Completion evidence.')
   rb.tags[id].closed=true;rb.tags[id].evidence=clean(str('rxtverify'));rb.tags[id].completed=s.h;return save('','Abnormality verified closed.')
  }
  case 'saveSkill':{
@@ -277,15 +278,15 @@ export function handleRiskAction(ctx,action,v){
   if(!s.staff[staffId]||!Number.isInteger(level)||level<1||level>5||!task)return error('Select staff, valid skill and level.')
   const skill=rb.skills[i]??={};skill[staffId+'-'+task]={staff:staffId,level,task,at:s.h};return save('','Operator competence assessment saved.')
  }
- case 'strictSafety':rb.safetyStrict=ck('rxstrict');log(s,'Documented permit requirement '+(rb.safetyStrict?'enabled':'disabled'));return save('','Permit control saved.')
+ case 'strictSafety':{const gate=setSafetyStrict(s,ck('rxstrict'));if(gate)return error(gate);log(s,'Documented permit requirement '+(rb.safetyStrict?'enabled':'disabled'));return save('','Permit control saved.')}
  case 'setPermitType':permitType=val('rxpermittype');return render()
  case 'savePermit':{
   if(val('rxpermittype')!==permitType)return error('Load the selected permit checklist before approval.')
   const pending=s.orders.filter(o=>o.state<=2),wo=pending[val('rxpermitwo')]?.id
   return save(approvePermit(s,{wo,type:permitType,owner:val('rxpermitowner'),jsa:str('rxjsa'),hazards:str('rxhazards'),extraTypes:permitTypes.map((_,j)=>j).filter(j=>j!==permitType&&ck('rxhazard'+j)),checks:[...Array.from({length:6},(_,j)=>ck('rxpermit'+j)),...permitTypes.map((_,j)=>j).filter(j=>j!==permitType&&ck('rxhazard'+j)).map(j=>ck('rxhazardok'+j))]}),'Simulated permit approved.')
  }
- case 'setHandback':{const pp=rb.permits.filter(x=>x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4);selectedHandback=pp[val('rxhandback')]?.id;return render()}
- case 'saveHandback':{const pp=rb.permits.filter(x=>x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4);return save(handback(s,pp[val('rxhandback')]?.id,Array.from({length:4},(_,j)=>ck('rxhb'+j)),str('rxhbevidence')),'Simulated handback verified. Close work order through CMMS.')}
+ case 'setHandback':{const pp=rb.permits.filter(x=>x===latestPermit(s,x.wo)&&x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4);selectedHandback=pp[val('rxhandback')]?.id;return render()}
+ case 'saveHandback':{const pp=rb.permits.filter(x=>x===latestPermit(s,x.wo)&&x.status==='Approved'&&s.orders.find(o=>o.id===x.wo)?.state===4);return save(handback(s,pp[val('rxhandback')]?.id,Array.from({length:4},(_,j)=>ck('rxhb'+j)),str('rxhbevidence')),'Simulated handback verified. Close work order through CMMS.')}
  case 'saveIncident':{
   const n=clean(str('rxincidenttext')),act=clean(str('rxincidentaction'));if(!n||!act||!okay(s,'rxinc'))return error('Record incident, containment, owner, deadline and budget.')
   const type=['Near miss','Incident','Audit finding','Regulatory finding','Hazard report'][val('rxincidenttype')],severity=['Observation','Minor','Major','Serious simulated violation'][val('rxincidentsev')]
@@ -295,7 +296,7 @@ export function handleRiskAction(ctx,action,v){
  }
  case 'linkIncidentTask':case 'linkIncidentWO':return save(linkImprovement(s,rb.incidents[id],'Safety corrective action',action==='rxlinkIncidentWO'),'Safety corrective action linked.')
  case 'closeIncident':{
-  const incident=rb.incidents[id],evidence=clean(str('rxincidentverify'));if(!incident||!evidence)return error('Document corrective action effectiveness before closure.');if(incident.wo&&!s.orders.some(o=>o.id===incident.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return error('Verify and close the linked work order first.')
+  const incident=rb.incidents[id],evidence=clean(str('rxincidentverify'));if(!incident||!evidence)return error('Document corrective action effectiveness before closure.');if(incident.task!=null&&!s.tasks[incident.task]?.closed)return error('Close the assigned corrective action first.');if(incident.wo&&!s.orders.some(o=>o.id===incident.wo&&o.state===5&&!o.cancelled&&o.closed!=null))return error('Verify and close the linked work order first.')
   incident.closed=true;incident.evidence=evidence;incident.completed=s.h;return save('','Incident closed with evidence.')
  }
  case 'saveAudit':{

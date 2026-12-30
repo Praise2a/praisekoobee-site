@@ -1,11 +1,12 @@
-import {supportHour} from './governance-operations.mjs?v=rw5'
-import {ensureAccounting,syncAccounting,postManufacturing} from './modeled-finance.mjs?v=rw5'
-import {productionState,availableToShip,dispatchRemaining,recordShipmentCapacity,reconcileProductionHour} from './production-plan.mjs?v=rw5'
-import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw5'
-export {utilityLineOpen} from './utilities.mjs?v=rw5'
+import {periodMaintenance,workCrewSize} from './maintenance-period.mjs?v=rw6'
+import {supportHour} from './governance-operations.mjs?v=rw6'
+import {ensureAccounting,syncAccounting,postManufacturing} from './modeled-finance.mjs?v=rw6'
+import {productionState,availableToShip,dispatchRemaining,recordShipmentCapacity,reconcileProductionHour} from './production-plan.mjs?v=rw6'
+import {ensureUtilities,utilitySnapshot,utilityHour,faultUtility,utilityLineOpen} from './utilities.mjs?v=rw6'
+export {utilityLineOpen} from './utilities.mjs?v=rw6'
 // Campaign-local enterprise operations. All data and amounts are synthetic.
-import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw5'
-import {active,workday} from './crew.mjs?v=rw5'
+import {prices,settings as stockSettings,reconcile} from './inventory.mjs?v=rw6'
+import {active,workday} from './crew.mjs?v=rw6'
 const sum=a=>a.reduce((n,v)=>n+(Number(v)||0),0)
 const div=(a,b)=>b>0?a/b:null
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
@@ -14,6 +15,79 @@ const finite=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
 export const products=['Standard pipe','Heavy-wall pipe','Precision tube']
 export const costCategories=['Labor and inspections','Parts / procurement','Training','Capital / upgrades','Recruitment','Consumables / lubricants','Tooling','Emergency freight']
 const budgetShares=[.38,.31,.04,.10,.04,.06,.05,.02]
+export const budgetYearHours=8760
+const yearNumber=h=>1+Math.floor(Math.max(0,h)/budgetYearHours)
+// Appropriation and cumulative spending are intentionally separate. Campaign years
+// are fixed 8,760 hours, matching annual appraisal boundaries and nominal capacity.
+function budgetBook(s,e){
+ if(e.budgetBook?.v===1)return e.budgetBook
+ const renewals=e.renewals||[],book=e.budgetBook={v:1,cursor:s.budget,years:{},amendments:[],migrated:s.h>0,coverageFrom:e.startHour||0}
+ const a=e.accounting,openingKnown=s.h===0||a?.openedAt===0
+ const initial=openingKnown?(a?.openingBudget??s.budget):0
+ book.budgetCoverageFrom=a?.openedAt||0
+ book.years[1]={approved:openingKnown,amount:initial,adjustments:0,actual:costCategories.map(()=>0)}
+ for(const r of renewals){
+  const y=yearNumber(r.h),row=budgetYear(book,y)
+  row.approved=true;row.amount+=r.amount;row.approvedAt=r.h
+ }
+ // Recover amendments from the dated funding journal, matching renewal
+ // entries so each approval is counted once. Unknown historical allocations
+ // remain unallocated; the UI identifies incomplete coverage.
+ const funding={}
+ for(const row of a?.journal||[])if(/^Maintenance appropriation|^Maintenance budget reduction/.test(row.reference))
+  funding[row.h]=(funding[row.h]||0)+(row.dr==='Cash'?row.cents:-row.cents)/100
+ for(const r of renewals)funding[r.h]=(funding[r.h]||0)-r.amount
+ const pending=s.budget-(a?.budgetCursor??s.budget)
+ if(pending)funding[s.h]=(funding[s.h]||0)+pending
+ for(const [key,amount] of Object.entries(funding)){
+  if(Math.abs(amount)<1e-8)continue
+  const h=+key,y=yearNumber(h),row=budgetYear(book,y)
+  if(h===0&&openingKnown)row.amount+=amount
+  else{row.adjustments+=amount;book.amendments.push({h,year:y,amount,migrated:true})}
+ }
+ book.unallocatedBudget=s.budget-Object.values(book.years).reduce((n,r)=>n+r.amount+r.adjustments,0)
+ // Dated cost ledger entries only. Opening migration amounts are not assigned
+ // to an arbitrary expense period.
+ for(const row of e.ledger||[]){
+  const i=costCategories.indexOf(row.kind)
+  if(i>=0)budgetYear(book,yearNumber(row.h)).actual[i]+=Number(row.amount)||0
+ }
+ const assigned=costCategories.map((_,i)=>Object.values(book.years).reduce((n,r)=>n+r.actual[i],0))
+ book.unallocatedActual=costCategories.map((_,i)=>(e.lastCosts[i]||0)-assigned[i])
+ if(book.unallocatedActual.some(x=>Math.abs(x)>.005))book.coverageFrom=Math.max(book.coverageFrom,e.startHour||s.h)
+ return book
+}
+function budgetYear(b,y){return b.years[y]??={approved:false,amount:0,adjustments:0,actual:costCategories.map(()=>0)}}
+function trackBudget(s,e,at=s.h){
+ const book=budgetBook(s,e),delta=s.budget-book.cursor
+ if(Math.abs(delta)>1e-8){
+  const year=yearNumber(at),row=budgetYear(book,year)
+  // A campaign freshly created with an edited initial appropriation replaces
+  // the opening allocation, rather than appearing as a later amendment.
+  if(at===0&&!e.renewals.length){row.approved=true;row.amount+=delta}
+  else{row.adjustments+=delta;book.amendments.push({h:at,year,amount:delta})}
+  book.cursor=s.budget
+ }
+ return book
+}
+export function annualFinance(s,year=yearNumber(s.h)){
+ const e=syncFinance(s),book=budgetBook(s,e),row=budgetYear(book,year)
+ const coverageComplete=(year-1)*budgetYearHours>=(book.coverageFrom||0),recordedActual=sum(row.actual),budgetCovered=(year-1)*budgetYearHours>=(book.budgetCoverageFrom||0)&&Math.abs(book.unallocatedBudget||0)<.005,budget=budgetCovered?row.amount+row.adjustments:null,actual=coverageComplete?recordedActual:null,variance=actual==null||budget==null?null:budget-actual
+ return {year,from:(year-1)*budgetYearHours,to:year*budgetYearHours,budget,actual,recordedActual,coverageComplete,budgetCovered,coverageFrom:book.coverageFrom,variance,variancePct:variance==null?null:div(variance,budget),overrun:variance==null?null:Math.max(0,-variance),overrunPct:variance==null?null:div(Math.max(0,-variance),budget),approved:row.approved,baseApproval:row.amount,adjustments:row.adjustments,actualByCategory:[...row.actual],migrated:book.migrated}
+}
+// Dated hour range is half-open [from,to). For live reports to=s.h+1 includes
+// actions committed at the current hour; annual appraisals use the exact end.
+export function periodExpenditure(s,from=0,to=s.h+1){
+ const e=syncFinance(s),book=budgetBook(s,e)
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<=from||to>s.h+1)return {actual:null,recordedActual:null,coverageComplete:false,from,to}
+ const actualByCategory=costCategories.map(()=>0)
+ for(const row of e.ledger||[]){const i=costCategories.indexOf(row.kind);if(i>=0&&row.h>=from&&row.h<to)actualByCategory[i]+=row.amount}
+ const recordedActual=sum(actualByCategory),coverageComplete=from>=(book.coverageFrom||0)
+ return {actual:coverageComplete?recordedActual:null,recordedActual,actualByCategory,coverageComplete,coverageFrom:book.coverageFrom,from,to}
+}
+export function annualFinanceHistory(s){
+ return Array.from({length:yearNumber(s.h)},(_,i)=>annualFinance(s,i+1))
+}
 export const benchmark={availability:.86,oee:.68,pm:.62,backlogWeeks:8,emergencyMaintenance:.35,stockValue:450000,productionCapacity:150000,targetTonnes:120000,budget:1500000}
 export const targets={availability:.95,oee:.85,pm:.95,schedule:.90,plannedMaintenance:.80,emergencyMaintenance:.10,backlogMin:2,backlogMax:4,output:120000}
 const dateAt=(s,h=s.h)=>new Date(Date.parse(s.start+'T07:00:00Z')+h*3600000)
@@ -28,7 +102,7 @@ const supportDefaults=()=>[
 export function initializeEnterprise(s,newCampaign=false){
  // Populate all cost categories; sparse arrays serialize as null and break backup validation.
  if(s.cost.length<8||s.cost.some(x=>x==null))s.cost=Array.from({length:Math.max(8,s.cost.length)},(_,i)=>Number.isFinite(s.cost[i])?s.cost[i]:0)
- if(s.enterprise?.v===1){ensureUtilities(s);ensureAccounting(s);return s.enterprise}
+ if(s.enterprise?.v===1){ensureUtilities(s);ensureAccounting(s);budgetBook(s,s.enterprise);return s.enterprise}
  const e=s.enterprise={v:1,startHour:s.h,calendarHours:s.h*10,operationsHours:s.h*10,plannedHours:s.h*10,
   productionRun:s.run||0,plannedDown:0,plannedServiceDown:0,unplannedDown:s.down||0,
   calendar:{operationDays:7,operationHours:24,plannedDays:7,plannedHours:24,holidays:[],exclusions:[],changeovers:[],outageUntil:0},
@@ -45,6 +119,7 @@ export function initializeEnterprise(s,newCampaign=false){
   e.monthly[monthKey(s)]={actual:e.lastCosts.slice(),migrated:true}
   e.ledger.push({h:s.h,kind:'Opening migration',amount:sum(e.lastCosts),note:'Historical campaign amount attributed to migration month; exact prior monthly expense data unavailable.'})
  }
+ budgetBook(s,e)
  if(newCampaign&&s.h===0){
   createCustomerOrder(s,{customer:'Prairie Infrastructure',product:0,tonnes:480,due:168,price:950,penalty:65})
   createCustomerOrder(s,{customer:'Northern Fabrication',product:0,tonnes:720,due:336,price:980,penalty:80})
@@ -115,20 +190,22 @@ function monthRecord(s,at=s.h){
 }
 export function syncFinance(s,at=s.h){
  const e=initializeEnterprise(s)
- if(s.h===0&&!(e.renewals||[]).length)e.annualBudget=s.budget
+ const book=trackBudget(s,e,at)
+ const row=budgetYear(book,yearNumber(s.h));e.annualBudget=row.amount+row.adjustments
  for(let i=0;i<costCategories.length;i++){
   const cost=s.cost[i]||0,delta=cost-(e.lastCosts[i]||0)
   if(Math.abs(delta)<1e-8)continue
   const row=monthRecord(s,at);row.actual[i]=(row.actual[i]||0)+delta
   e.ledger.push({h:at,kind:costCategories[i],amount:delta})
+  budgetYear(book,yearNumber(at)).actual[i]+=delta
   e.lastCosts[i]=cost
  }
- syncAccounting(s,s.h)
+ syncAccounting(s,at)
  return e
 }
 export function budgetMonth(s,month,category,value){
  const e=initializeEnterprise(s)
- if(!/^\d{4}-\d\d$/.test(month)||!whole(category,0,costCategories.length-1)||!finite(value,0,1e9))return 'Enter a valid month and budget amount.'
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!whole(category,0,costCategories.length-1)||!finite(value,0,1e9))return 'Enter a valid month and budget amount.'
  ;(e.monthBudgets[month]??={})[category]=value;return ''
 }
 export function budgetRows(s,month=monthKey(s)){
@@ -137,8 +214,17 @@ export function budgetRows(s,month=monthKey(s)){
  const actual=e.monthly[key]?.actual||[]
  const elapsedDays=key===monthKey(s)?dateAt(s).getUTCDate():1
  const totalDays=new Date(Date.UTC(+key.slice(0,4),+key.slice(5,7),0)).getUTCDate()
+ const clockStart=dateAt(s,0).getTime(),from=(Date.parse(key+'-01T00:00:00Z')-clockStart)/3600000,to=from+totalDays*24
+ // Calendar-month allocation prorates hours from each overlapping campaign year.
+ // Past months never inherit a later year's renewal.
+ const book=budgetBook(s,e)
+ let monthAllocation=0
+ for(let y=yearNumber(from);y<=yearNumber(Math.max(from,to-1));y++){
+  const r=book.years[y],overlap=Math.max(0,Math.min(to,y*budgetYearHours)-Math.max(from,(y-1)*budgetYearHours))
+  if(r)monthAllocation+=(r.amount+r.adjustments)*overlap/budgetYearHours
+ }
  return costCategories.map((name,i)=>{
-  const budget=e.monthBudgets[key]?.[i]??(e.annualBudget??s.budget)*budgetShares[i]/12,spent=actual[i]||0
+  const budget=e.monthBudgets[key]?.[i]??monthAllocation*budgetShares[i],spent=actual[i]||0
   const forecast=key===monthKey(s)?spent*totalDays/Math.max(1,elapsedDays):spent
   return {i,name,budget,actual:spent,variance:budget-spent,variancePct:div(budget-spent,budget),forecast}
  })
@@ -268,7 +354,7 @@ export function businessEvent(s,kind){
  const e=initializeEnterprise(s)
  switch(kind){
   case 0:{const q=100+Math.ceil(draw(e)*140);createCustomerOrder(s,{customer:'Urgent customer order',product:e.product,tonnes:q,due:s.h+48,price:1200,penalty:100});return pushEvent(s,{title:'Unexpected demand',detail:q+' additional tonnes due in 48 hours',type:'business',decision:'Review dispatch and capacity.'})}
-  case 1:return pushEvent(s,{title:'Corporate budget review',detail:'Proposal to reduce annual maintenance budget by 5%',type:'financial',decision:'Accept reduction or record mitigation.',amount:Math.round(.05*s.budget)})
+  case 1:return pushEvent(s,{title:'Corporate budget review',detail:'Proposal to reduce annual maintenance budget by 5%',type:'financial',decision:'Accept reduction or record mitigation.',amount:Math.round(.05*Math.max(0,annualFinance(s).budget))})
   case 2:e.financeEstimates.energyRate*=1.15;return pushEvent(s,{title:'Energy tariff increase',detail:'Energy estimate rate increased by 15%',type:'business',decision:'Evaluate production loading and cost.'})
   case 3:{const x=e.calendar.exclusions.find(v=>v.from>s.h&&!v.cancelled);return pushEvent(s,{title:'Shutdown schedule conflict',type:'business',detail:x?'Production requests cancellation of '+x.reason:'Production requests a shutdown timing review',decision:'Retain or cancel requested window.',exclusion:x?.id})}
   case 4:{const failed=faultUtility(s,0,'Power distribution interruption');return pushEvent(s,{title:'Utility interruption',detail:failed?'Electrical distribution unavailable; emergency provision may support lines 1–3 temporarily.':'Electrical utility awaiting recovery or service.',type:'safety',decision:'Review contracted utility work request and authorized handback.'})}
@@ -289,28 +375,24 @@ export function businessEvent(s,kind){
 export function resolveEvent(s,id,accept,reason){
  const e=initializeEnterprise(s),v=e.events.find(x=>x.id===id)
  if(!v||v.state!=='Open'||!String(reason||'').trim())return 'Select open event and enter resolution.'
- if(accept&&v.amount){if(s.budget-v.amount<sum(s.cost))return 'Budget reduction would take funds below committed expenditure.';s.budget-=v.amount}
+ if(accept&&v.amount){if(s.budget-v.amount<sum(s.cost)||annualFinance(s).budget-v.amount<0)return 'Budget reduction would exceed current appropriation or available funding.';s.budget-=v.amount;syncFinance(s)}
  if(accept&&v.employee!=null){const message=resignStaff(s,v.employee);if(message)return message}
  if(accept&&v.exclusion){const x=e.calendar.exclusions.find(x=>x.id===v.exclusion);if(x&&x.from>=s.h)x.cancelled=true}
  v.state=accept?'Accepted':'Mitigated';v.resolution=String(reason).slice(0,160);v.closed=s.h;return ''
 }
 export function enterpriseKPIs(s){
- const e=initializeEnterprise(s),completed=s.orders.filter(o=>o.state===5&&!o.cancelled&&o.closed!=null),worked=s.orders.filter(o=>o.start!=null)
- const crewSize=o=>Math.max(1,o.tech>=0?1+(o.helpers||[]).length:o.estimatedCrew||1)
- const availableWork=worked.reduce((n,o)=>n+Math.max(0,(Math.min(s.h,o.end??s.h)-o.start))*crewSize(o),0)
- const planned=worked.filter(o=>o.kind!=='Repair'&&!o.emergency),emergency=worked.filter(o=>o.kind==='Repair'||o.emergency)
- const plannedLabor=sum(planned.map(o=>Math.max(0,Math.min(s.h,o.end??s.h)-o.start)*crewSize(o))), emergencyLabor=sum(emergency.map(o=>Math.max(0,Math.min(s.h,o.end??s.h)-o.start)*crewSize(o)))
+ const e=initializeEnterprise(s),annual=annualFinance(s),completed=s.orders.filter(o=>o.state===5&&!o.cancelled&&o.closed!=null),worked=s.orders.filter(o=>o.start!=null)
+ const crewSize=workCrewSize,maintenance=periodMaintenance(s),availableWork=maintenance.workLabor+maintenance.inspectionLabor
  const completedRepairs=completed.filter(o=>o.kind==='Repair')
  const repeat=completedRepairs.filter(o=>s.orders.some(p=>p!==o&&p.kind==='Repair'&&p.i===o.i&&p.part===o.part&&p.at>=(o.closed??Infinity)&&p.at<(o.closed??0)+48))
  const pending=s.orders.filter(o=>o.state<5),backlogHours=sum(pending.map(o=>(o.duration??(7-(s.staff[o.tech]?.skill??2)))*crewSize(o)))
  const capacity=s.staff.filter(t=>active(t,s.h)).length*(s.capacity?.shift??8)*(s.capacity?.days??5)*(s.capacity?.utilization??75)/100
  const laborScheduled=s.staff.reduce((n,t)=>n+(active(t,s.h)?(s.capacity?.days??5)*(s.capacity?.shift??8)/7*s.h/24:0),0)+sum(worked.map(o=>o.extra||0))
- const unrequested=s.assets.filter(a=>a.dueAt!=null&&a.dueAt+24<s.h&&!pending.some(o=>o.i===a.i)).length
- const pm=div(s.ontime,s.pm+unrequested+(s.missedPM||0)+pending.filter(o=>o.kind==='PM'&&o.due<s.h).length)
+ const pm=maintenance.pm
  const frozen=Object.entries(s.frozen||{}).flatMap(([w,x])=>(Array.isArray(x)?x:x?.jobs||[]).map(r=>({...r,week:+w}))).filter(r=>r.week+168<=s.h)
  const scheduled=completed.filter(o=>o.when!=null)
  const schedule=frozen.length?div(frozen.filter(r=>{const o=s.orders.find(x=>x.id===r.id);return o?.state===5&&o.closed<=r.week+168&&o.start>=r.week}).length,frozen.length):div(scheduled.filter(o=>(o.start??Infinity)<=o.when).length,scheduled.length)
- const stockValue=sum(s.stock.map((q,i)=>q*prices[i])),issues=worked.reduce((n,o)=>n+(o.actualMaterials?.reduce((t,m)=>t+m.qty*prices[m.part],0)??prices[o.part]),0)
+ const stockValue=sum(s.stock.map((q,i)=>q*prices[i])),issues=worked.reduce((n,o)=>n+(o.actualMaterials?.reduce((t,m)=>t+m.qty*(prices[m.part]||0),0)??(prices[o.part]||0)),0)
  const failures=s.fail||0,mttr=div(s.repair,s.fixed),mtbf=div(s.run,failures)
  const fixed=s.fixed||0
  const nominalRate=s.nominalRate??1.8,availability=div(s.run,e.plannedHours),performance=div(s.total,s.run*nominalRate),quality=div(s.good,s.total)
@@ -318,11 +400,11 @@ export function enterpriseKPIs(s){
  const replacementValues=[180000,360000,180000,280000,550000,195000,240000,185000,115000,65000]
  const replacementValue=sum(s.assets.filter(a=>!a.master?.retired&&!a.master?.disposed).map(a=>a.master?.replacement??replacementValues[a.master?.type??a.i%10]))
  return {availability,performance,quality,oee:div(s.good,e.plannedHours*nominalRate),ooe:div(s.good,e.operationsHours*nominalRate),teep:div(s.good,e.calendarHours*nominalRate),
-  pm,schedule,plannedMaintenance:div(plannedLabor,plannedLabor+emergencyLabor),emergencyMaintenance:div(emergencyLabor,plannedLabor+emergencyLabor),
+  pm,inspection:maintenance.inspection,pmDue:maintenance.pmDue,pmTimely:maintenance.pmTimely,inspectionDue:maintenance.inspectionDue,inspectionTimely:maintenance.inspectionTimely,plannedMaintenance:maintenance.plannedMaintenance,emergencyMaintenance:maintenance.emergencyMaintenance,plannedLabor:maintenance.plannedLabor,emergencyLabor:maintenance.emergencyLabor,inspectionLabor:maintenance.inspectionLabor,
   backlogHours,backlogWeeks,meanDowntime:div(e.unplannedDown,failures),failureFrequency:div(failures,s.run),mtbf,mttr,inherentAvailability:mtbf!=null&&mttr!=null?div(mtbf,mtbf+mttr):null,
   wrenchTime:div(availableWork,laborScheduled),firstTimeFix:div(completedRepairs.length-repeat.length,completedRepairs.length),repeatFailure:div(repeat.length,completedRepairs.length),inventoryTurnover:s.h>0?div(issues*8760/s.h,(e.openingStock+stockValue)/2):null,stockoutRate:div(s.stockouts||0,worked.length+(s.stockouts||0)),costPerTonne:div(sum(s.cost),s.good),replacementAssetValue:replacementValue,costPctReplacement:div(sum(s.cost),replacementValue),
   plannedDowntime:e.plannedDown,plannedServiceDowntime:e.plannedServiceDown||0,plannedIdleDowntime:e.plannedIdleDown||0,unplannedDowntime:e.unplannedDown,lostTonnes:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate,calendarHours:e.calendarHours,operationsHours:e.operationsHours,plannedHours:e.plannedHours,stockValue,shipped:sum(e.orders.map(o=>o.shipped)),utilityLostLineHours:e.utilities?.affectedLineHours||0,utilityPlannedLineHours:e.utilities?.plannedAffectedLineHours||0,orderOTD:div(e.orders.filter(o=>o.complete!=null&&o.complete<=o.due).length,e.orders.filter(o=>o.complete!=null||o.due<s.h).length),
-  cost:sum(s.cost),funds:s.budget-sum(s.cost),lostContribution:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate*120}
+  annualBudget:annual.budget,currentYearCost:annual.actual,annualBudgetVariance:annual.variance,annualBudgetOverrunPct:annual.overrunPct,annualBudgetApproved:annual.approved,budgetYear:annual.year,cost:sum(s.cost),funds:s.budget-sum(s.cost),lostContribution:(e.unplannedDown+(e.plannedServiceDown||0))*nominalRate*120}
 }
 function meeting(s){
  const e=initializeEnterprise(s),m=enterpriseKPIs(s)
@@ -394,9 +476,10 @@ export function enterpriseHour(s,before){
 }
 
 export function renewBudget(s,amount){
- const e=initializeEnterprise(s)
- const from=dateAt(s,e.lastBudgetRenewal||0),due=new Date(from);due.setUTCFullYear(due.getUTCFullYear()+1)
- if(dateAt(s)<due||!finite(amount,0,1e9))return 'Budget renewal may be approved at or after the next annual anniversary.'
- e.lastBudgetRenewal=s.h;e.annualBudget=amount;s.budget+=amount
- ;(e.renewals??=[]).push({h:s.h,amount});return ''
+ const e=syncFinance(s),book=budgetBook(s,e),year=yearNumber(s.h),row=budgetYear(book,year)
+ if(year===1||row.approved||!finite(amount,0,1e9))return 'One renewal may be approved per campaign year, beginning at hour 8,760. Choose a nonnegative amount.'
+ row.approved=true;row.amount=amount;row.approvedAt=s.h
+ s.budget+=amount;book.cursor=s.budget
+ e.lastBudgetRenewal=s.h;e.annualBudget=row.amount+row.adjustments
+ ;(e.renewals??=[]).push({h:s.h,year,amount});syncFinance(s);return ''
 }

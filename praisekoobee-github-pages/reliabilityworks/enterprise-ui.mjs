@@ -1,13 +1,14 @@
-import {productionPlanPage,modeledFinancePage,meetingConference,supportTaskPage,supplierReviewsPage,handleAdvanced} from './enterprise-advanced-ui.mjs?v=rw5'
-import {availableToShip} from './production-plan.mjs?v=rw5'
-import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw5'
-import * as E from './enterprise.mjs?v=rw5'
-import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw5'
-import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw5'
-import {active,recent} from './crew.mjs?v=rw5'
+import {productionPlanPage,modeledFinancePage,meetingConference,supportTaskPage,supplierReviewsPage,handleAdvanced} from './enterprise-advanced-ui.mjs?v=rw6'
+import {availableToShip} from './production-plan.mjs?v=rw6'
+import {utilityPage,handleUtility} from './utility-ui.mjs?v=rw6'
+import * as E from './enterprise.mjs?v=rw6'
+import {master,relocate,findSku,stockoutExposure,prices,partSku} from './inventory.mjs?v=rw6'
+import {issueRFQ,awardRFQ,contractSupplier,supplierAction,closeSupplierAction,supplierScore,vendors} from './purchasing.mjs?v=rw6'
+import {active,recent} from './crew.mjs?v=rw6'
 const parts=['Bearing','Drive','Sensor','Seal','Coupling']
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const n=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
+const financialPct=x=>Number.isFinite(x)?(x*100).toFixed(2)+'%':'—'
 const pc=x=>Number.isFinite(x)?n(x*100)+'%':'—'
 const money=x=>Number.isFinite(x)?'$'+n(x,0):'—'
 const date=(s,h=s.h)=>Number.isFinite(h)?new Date(Date.parse(s.start+'T07:00Z')+h*3600000).toISOString().slice(0,16).replace('T',' '):'—'
@@ -30,18 +31,22 @@ export function renderFinance(s,id){
  const e=E.syncFinance(s),metrics=E.enterpriseKPIs(s),m=financeMonth||month(s),rows=E.budgetRows(s,m)
  const worked=s.orders.filter(o=>o.start!=null),labor=worked.reduce((n,o)=>n+(o.cost||0),0),contract=worked.filter(o=>s.staff[o.tech]?.contractEnd!=null).reduce((n,o)=>n+(o.cost||0),0)
  const overtime=worked.reduce((n,o)=>{let h=(o.end||0)-o.start;return n+(h>0?(o.cost||0)*.5*(o.extra||0)/(h+.5*(o.extra||0)):0)},0)
- const initial=e.openingStock
+ const initial=e.openingStock,annual=E.annualFinance(s),history=E.annualFinanceHistory(s)
  return modeledFinancePage(s)+cols(box('Maintenance finances',table('Indicator|Actual',[
- ['Annual maintenance budget',money(s.budget)],['Expenditure',money(metrics.cost)],['Funds left',money(metrics.funds)],
+ ['Campaign year',annual.year],['Approved annual maintenance allocation',money(annual.budget)],['Annual actual expenditure',money(annual.actual)],['Annual favorable / (unfavorable) variance',money(annual.variance)],['Annual budget overrun',money(annual.overrun)+' · '+financialPct(annual.overrunPct)],['Cumulative maintenance funding',money(s.budget)],['Cumulative expenditure',money(metrics.cost)],['Cumulative spending authority remaining',money(metrics.funds)],
  ['Maintenance cost / good tonne',money(metrics.costPerTonne)],['Replacement asset value · training',money(metrics.replacementAssetValue)],['Maintenance cost as share of asset value',pc(metrics.costPctReplacement)],['Lost contribution estimate (not cash)',money(metrics.lostContribution)],['Inventory carrying estimate',money(s.carrying||0)],['Customer penalties (outside maintenance cash)',money(e.financeEstimates.penalties)],['Energy expense estimate (outside maintenance cash)',money(e.financeEstimates.energyCost)],['Opening standard-cost stock',money(initial)]]
  )),box('Expense posting — consumables, tools, freight',sel('entExpenseType','Category',E.costCategories.slice(5))+field('entExpense','Amount ($)',100,.01,100000,.01)+txt('entExpenseNote','Reference')+b('Post simulated expense','Expense')+tip('Existing work order and purchase payments post automatically. Use this form only for additional consumables, lubricants, tools or emergency freight.'))) +
  box('Monthly budget and variance',txt('entMonth','Month',m,'month')+b('Review month','FinanceMonth')+
- table('Category|Budget|Actual|Favorable variance|Variance %|Forecast',rows.map(r=>[r.name,money(r.budget),money(r.actual),money(r.variance),pc(r.variancePct),money(r.forecast)]))+
- sel('entBudgetCat','Cost category',E.costCategories)+field('entBudgetAmount','Budget for selected month ($)',s.budget/12*.1,0,1e9)+b('Set budget','BudgetMonth')+
- tip('Actual dates follow the simulation clock. Forecast scales current month-to-date expense to a full calendar month; future months use actual recorded expenses only. Positive variance = below budget.')+
+ table('Category|Budget|Actual|Favorable variance|Variance %|Forecast',rows.map(r=>[r.name,money(r.budget),money(r.actual),money(r.variance),financialPct(r.variancePct),money(r.forecast)]))+
+ sel('entBudgetCat','Cost category',E.costCategories)+field('entBudgetAmount','Budget for selected month ($)',(annual.budget??0)/12*.1,0,1e9)+b('Set budget','BudgetMonth')+
+ tip('Monthly defaults allocate each approved campaign-year amount across overlapping calendar hours; overrides change category plans, not annual authority. Current-month forecast scales accrued expense to a full calendar month. Positive variance = below budget.')+
  (e.monthly[m]?.migrated?tip('Older campaign migrated. Historical spending appears in the migration month because original monthly allocation was not recorded.'):'')+
  '<p>'+b('Download monthly ledger CSV','FinanceCSV')+'</p>')+
- box('Annual budget renewal', '<p>Current annual plan '+money(e.annualBudget??s.budget)+' · cumulative approved funding '+money(s.budget)+'</p>'+field('entRenewal','Next annual budget ($)',e.annualBudget??s.budget,0,1e9)+b('Approve renewal','RenewBudget')+table('Renewed at|Amount',(e.renewals||[]).map(x=>[date(s,x.h),money(x.amount)]))+tip('Renewal opens at the next campaign anniversary. Previous spending remains in campaign history, and the newly approved amount adds to cumulative funding.'))+
+ box('Annual budget renewal', '<p>Campaign year '+annual.year+' · '+(annual.approved?'Annual allocation approved':'Awaiting annual renewal')+' · cumulative funding '+money(s.budget)+'</p>'+field('entRenewal','Annual appropriation ($)',annual.baseApproval||history.at(-2)?.baseApproval||s.budget,0,1e9)+b('Approve renewal','RenewBudget')+
+ table('Year|Approved base|Budget amendments|Annual allocation|Annual actual|Favorable variance|Overrun %|Status',history.map(x=>[x.year,money(x.baseApproval),money(x.adjustments),money(x.budget),money(x.actual),money(x.variance),financialPct(x.overrunPct),x.approved?'Approved':'Awaiting renewal']))+
+ table('Renewed at|Year|Amount',(e.renewals||[]).map(x=>[date(s,x.h),x.year??1+Math.floor(x.h/8760),money(x.amount)]))+
+ tip('Campaign budget years are 8,760 elapsed simulated hours. Each year has one initial appropriation; amendments and transfers adjust the effective year. Prior-year underspend remains in cumulative spending authority but does not increase the next annual budget. An unapproved year has no initial allocation; excess spending is shown as an annual overrun. Annual history is retained.')+
+ (history.some(x=>!x.coverageComplete||!x.budgetCovered)?tip('Older campaign: some historical expenditure or budgets were not time-stamped and cannot be assigned to specific years. Missing values are shown as —; cumulative amounts remain preserved.'):''))+
  box('Detailed labor breakdown',table('Metric|Actual or allocation',[['Work order labor total',money(labor)],['Contractor labor (subset)',money(contract)],['Overtime premium (subset)',money(overtime)],['Inspections / other labor remainder',money(Math.max(0,(s.cost[0]||0)-labor))]])+tip('Contractor and overtime amounts are overlapping subsets of work-order labor, not additional expenses.'))+
  box('Life-cycle and replacement economics',field('entCapital','Acquisition ($)',4500)+field('entInstall','Installation ($)',500)+field('entOperation','Annual operation ($)',300)+field('entMaint','Annual maintenance ($)',200)+field('entDispose','Disposal at end ($)',200)+field('entSalvage','Salvage at end ($)',500)+field('entSavings','Annual gross savings ($)',2400)+field('entYears','Years',5,1,100)+field('entRate','Discount %',8,0,100,.1)+b('Evaluate','Investment')+
  (investmentResult?table('LCC / decision measure|Result',[

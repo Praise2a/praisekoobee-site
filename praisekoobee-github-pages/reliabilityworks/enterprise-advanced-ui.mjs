@@ -1,8 +1,8 @@
-import {reviewSupplier,supplierScore,vendors} from './purchasing.mjs?v=rw5'
-import * as P from './production-plan.mjs?v=rw5'
-import * as F from './modeled-finance.mjs?v=rw5'
-import * as G from './governance-operations.mjs?v=rw5'
-import {calendarStatus,products} from './enterprise.mjs?v=rw5'
+import {reviewSupplier,supplierScore,vendors} from './purchasing.mjs?v=rw6'
+import * as P from './production-plan.mjs?v=rw6'
+import * as F from './modeled-finance.mjs?v=rw6'
+import * as G from './governance-operations.mjs?v=rw6'
+import {calendarStatus,products,annualFinanceHistory} from './enterprise.mjs?v=rw6'
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d}):'—'
 const money=v=>Number.isFinite(v)?'$'+num(v,2):'—'
@@ -41,7 +41,7 @@ export function productionPlanPage(s){
 const accountLabel={Cash:'Cash / modeled operating funds',Receivables:'Trade receivables',SpareInventory:'Maintenance inventory',FinishedGoods:'Finished goods',SupplierPrepayments:'Paid-on-order supplier balance',Equipment:'Gross equipment / capital projects',AccumulatedDepreciation:'Accumulated depreciation (contra-asset)',OwnerFunding:'Owner funding / internal transfers',MaintenanceLabor:'Maintenance labor and inspections',MaintenanceMaterials:'Maintenance materials issued',ProductionCOGS:'Cost of goods sold',Sales:'Customer sales',Scrap:'Non-prime production cost'}
 const label=k=>accountLabel[k]||k.replace(/([a-z])([A-Z])/g,'$1 $2')
 export function modeledFinancePage(s){
- const a=F.ensureAccounting(s),f=F.financialStatements(s),portfolio=F.consolidatedStatements(s)
+ const a=F.ensureAccounting(s),f=F.financialStatements(s),portfolio=F.consolidatedStatements(s),yearStatements=annualFinanceHistory(s).map(y=>({...F.periodFinancialStatements(s,y.from,Math.min(y.to,s.h+1)),year:y.year}))
  const row=(k,sign=1)=>[e(label(k)),money((f.balance[k]||0)*sign)]
  const rev=Object.entries(F.accounts).filter(x=>x[1]==='revenue').map(x=>row(x[0],-1))
  const exp=Object.entries(F.accounts).filter(x=>x[1]==='expense').map(x=>row(x[0]))
@@ -52,6 +52,8 @@ export function modeledFinancePage(s){
   '<h4>Profit and loss since accounting opening</h4>'+table('Revenue / expense account|Amount',[...rev,['Total revenue',money(f.revenue)],...exp,['Total expenses',money(f.expenses)],['Modeled net income / loss',money(f.profit)]])+
   '<h4>Statement of financial position</h4>'+table('Asset / liability / equity|Amount',[...assets,['Total assets',money(f.assets)],['Trade payables · paid-on-order model',money(-(f.balance.Payables||0))],['Modeled funding deficit (if any)',money(f.gap)],['Liabilities',money(f.liabilities)],row('OwnerFunding',-1),['Accumulated modeled income / loss',money(f.profit)],['Total equity',money(f.equity)],['Total liabilities + equity',money(f.liabilities+f.equity)]])+
   '<h4>Cash flow statement</h4>'+table('Cash activity|Amount',[...Object.entries(f.cash).map(([k,x])=>[e(k),money(x)]),['Closing cash / funding deficit',money(f.endingCash)]])+
+  '<h4>Campaign-year accounting reconciliation · 8,760 hours per year</h4>'+table('Year|Opening cash|Revenue|Expenses|Net income|Closing cash|Cash reconciliation|Coverage',yearStatements.map(y=>[y.year,money(y.openingCash),money(y.revenue),money(y.expenses),money(y.profit),money(y.endingCash),money(y.cashDifference),y.coverageComplete?'Journal reconciled':e(y.reason)]))+
+  tip('Year-end carryover balances come from the preceding accounting journal. This modeled financial income is separate from maintenance appropriation spending. Historical periods before the journal opened cannot be reconstructed.')+
   '<h4>Consolidated portfolio · internal transfers at standard cost, not customer revenue</h4>'+table('Plant|Revenue|Expenses|Income / loss|Assets|Liabilities|Equity|Cash',portfolio.sites.map(x=>[e(x.name),money(x.revenue),money(x.expenses),money(x.profit),money(x.assets),money(x.liabilities),money(x.equity),money(x.endingCash)]).concat([['Portfolio total',money(portfolio.revenue),money(portfolio.expenses),money(portfolio.profit),money(portfolio.assets),money(portfolio.liabilities),money(portfolio.equity),money(portfolio.endingCash)]]))+
   '<p>Consolidated balance difference '+money(portfolio.balanceDifference)+' · trial balance difference '+money(portfolio.trialBalance)+'. Positive and negative modeled cash positions are netted in this training consolidation; individual site rows remain visible.</p>'+
   field('entOperatingFunding','Modeled working capital contribution ($)',100000,1,1e9)+button('Approve simulated equity funding','OperatingFunding')+

@@ -1,5 +1,5 @@
 // Campaign evidence links and auditable experiments; no changes to live state until approval.
-import {protocols,runProtocol} from './protocols.mjs?v=rw5'
+import {protocols,runProtocol} from './protocols.mjs?v=rw6'
 const sum=x=>x.reduce((a,b)=>a+b,0),avg=x=>x.length?sum(x)/x.length:null,finite=v=>Number.isFinite(v)?v:null,div=(n,d)=>d>0?n/d:null
 const identity=s=>[s.start,s.initial].join('|')
 const policyValue={0:1,1:2,2:0}

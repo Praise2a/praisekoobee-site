@@ -1,4 +1,4 @@
-import {chartPNG,seriesInfo} from './report-chart.mjs?v=rw5'
+import {chartPNG,seriesInfo} from './report-chart.mjs?v=rw6'
 // Minimal offline Office Open XML packages; uncompressed ZIP keeps compatibility and no CDN dependencies.
 const enc=new TextEncoder()
 const xml=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
