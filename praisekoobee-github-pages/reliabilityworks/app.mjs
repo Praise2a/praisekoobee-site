@@ -5,7 +5,7 @@ import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw7'
 import {allReadings,allEvents} from './history.mjs?v=rw7'
 import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw7'
 import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw7'
-import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw8-meeting'
+import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw9-guide'
 import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw7'
 import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw7'
 import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw7'
@@ -205,6 +205,7 @@ function render(){
  $('title').textContent=tab;const site=ensureManagement(rootCampaign).portfolio.find(p=>p.id===activeSite);$('siteLabel').textContent=site?site.name.toUpperCase()+' / REGIONAL SITE '+site.id:'NORTHLINE STEEL / MILL 01';$('clock').textContent=new Date(Date.parse(s.start+'T07:00Z')+(s.h*60+(s.minute||0))*60000).toISOString().slice(0,16).replace('T',' ')+' · H'+s.h+(s.minute?':'+String(s.minute).padStart(2,'0'):'')
  $('metrics').innerHTML=['Availability','OEE','Prime output','Failures','Open orders','Funds left'].map((t,i)=>'<div>'+t+'<b>'+[pct(enterpriseKPI.availability),pct(enterpriseKPI.oee),num(s.good)+' t',s.fail,jobs().length,money(s.budget-sum(s.cost))][i]+'</b></div>').join('')
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===tab))
+ if(window.matchMedia('(max-width:850px)').matches){const nav=document.querySelector('nav'),chosen=nav?.querySelector('button.active');if(chosen&&nav.dataset.activeScreen!==tab){nav.dataset.activeScreen=tab;const a=chosen.getBoundingClientRect(),n=nav.getBoundingClientRect();if(a.left<n.left||a.right>n.right)nav.scrollLeft+=a.left-n.left-8}}
  $('plant').hidden=!['Plant overview','Equipment lab'].includes(tab)
  if(!$('plant').hidden){
  $('bay').textContent='LINE '+(a.master?.line??line(id))+'   /   '+(a.master?.name??names[a.master?.type??id%10])
