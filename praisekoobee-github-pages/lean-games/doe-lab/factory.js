@@ -1,4 +1,4 @@
-import {millAudio,millCall} from './mill-audio.js';
+import {millAudio,millCall} from './mill-audio.js?v=crew2';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {liftPose,liftParts,makeMill,panelReading,stationTeam} from './mill-scene.js';

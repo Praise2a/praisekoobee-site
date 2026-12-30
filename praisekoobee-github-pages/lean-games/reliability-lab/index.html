@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reliability Engineering Lab | Praise Koobee</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="lab.css?v=crew1">
+<link rel="stylesheet" href="lab.css?v=crew2">
 <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="../statistical-output.css"><script type="application/ld+json" data-pk="seo">
 {
@@ -83,35 +83,19 @@
 <nav aria-label="Laboratory"></nav>
 <div id="simulation">
 <div class="grid">
-<section class="stage"><div class="row"><small id="mode">Plant camera</small><select id="camera" aria-label="Plant camera"><option value="asset">At asset</option><option value="plant">Full facility</option><option value="lab">Test laboratory</option></select><button id="interviewOpen" type="button" aria-haspopup="dialog" title="Ask the machine operator">Talk to operator</button><button id="expand" type="button" aria-expanded="false" aria-controls="floor" title="Expand mill view">Expand</button></div>
-<div id="floor"></div><div class="row read"><span id="state"></span><strong id="clock"></strong></div></section>
+<section class="stage"><div class="row"><small id="mode">Plant camera</small><select id="camera" aria-label="Plant camera"><option value="asset">At asset</option><option value="plant">Full facility</option><option value="lab">Test laboratory</option></select><button id="crewPlay" type="button" aria-pressed="false" title="Play the programmed manager/operator conversation">▶ Listen to crew</button><button id="expand" type="button" aria-expanded="false" aria-controls="floor" title="Expand mill view">Expand</button></div>
+<div id="floor"></div><div id="crewCaption" class="crew-caption" hidden><span class="crew-mark" aria-hidden="true">◖))</span><div class="crew-words"><div class="crew-meta"><strong id="crewSpeaker">Crew briefing</strong><span id="crewProgress"></span></div><p id="crewLine" role="status" aria-live="polite"></p></div></div><div class="row read"><span id="state"></span><strong id="clock"></strong></div></section>
 <section class="card"><small id="case"></small><h2 id="mission"></h2><p id="task"></p>
 <div id="controls"></div><div class="row"><strong id="liveTime"></strong><label>Speed <select id="pace"><option value="24">1×</option><option value="60">2.5×</option><option value="120">5×</option></select></label></div><progress id="progress" max="8760" value="0"></progress>
 <div class="row buttons"><button id="run" class="primary">▶ Run mill</button><button id="next">Next event</button><button id="replace">Replace now</button></div>
 <div id="coach" role="status"></div></section></div>
 <h2>Reliability metrics</h2><div id="stats"></div><details class="card"><summary>How are MTBF and MTTR calculated?</summary><p id="metricBasis"></p><p>MTBF estimates operating hours per breakdown under the selected maintenance policy. An open breakdown counts immediately. MTTR averages completed corrective repairs only. Planned work, inspections and repairs cut short by year-end are excluded. The simulation uses a fixed repair duration per asset.</p><p>Availability uses operating hours divided by elapsed hours, including all downtime. A dash means there are no qualifying observations yet.</p></details><section id="history" class="card"></section></div>
-<dialog id="relInterview" class="rel-interview" aria-labelledby="interviewTitle">
- <div class="ri-head"><div><span class="ri-eyebrow">Northline Steel &amp; Tube · Gemba interview</span><h2 id="interviewTitle">Talk to the operator</h2><p id="riAsset"></p></div><button id="riClose" type="button" aria-label="Close operator interview">✕ Close</button></div>
- <div class="ri-status"><span id="riMachine"></span><span id="riTime"></span><label class="ri-role" for="riRole">Your role <select id="riRole"><option value="Manager · David">Manager · David</option><option value="Supervisor · Maya">Supervisor · Maya</option></select></label></div>
- <div class="ri-body">
-  <aside class="ri-side" aria-label="Interview questions">
-   <h3>Ask about the machine</h3><div id="riTopics" class="ri-topics"></div>
-   <p class="ri-caption">Choose a topic or type your own question. Answers use the current case and maintenance log, not an external AI service.</p>
-  </aside>
-  <section class="ri-conversation" aria-label="Operator conversation">
-   <div class="ri-conversation-head"><div><strong id="riOperator">Line operator</strong><small>Machine-side interview · simulated time snapshot</small></div><button id="riVoice" type="button" aria-pressed="false">Voice off</button></div>
-   <div id="riLog" class="ri-log" role="log" aria-label="Interview transcript" aria-live="polite" aria-relevant="additions"></div>
-   <div class="ri-follow"><small>Suggested follow-up</small><div id="riFollow"></div></div>
-   <form id="riForm"><label for="riQuestion" class="ri-inputlabel">Your question</label><div><input id="riQuestion" maxlength="300" placeholder="e.g. How long has the line been down?" autocomplete="off" required><button type="submit" class="ri-send">Ask</button></div></form>
-   <p class="ri-caption" id="riNotice">Interviewing pauses simulated time. Close to return to the mill controls.</p>
-  </section>
- </div>
-</dialog>
+
 <section class="stat-result card" id="work" hidden></section>
 <footer>Original training implementation · Synthetic records · <a href="https://praisekoobee.com/lean-games/msa-lab/">MSA</a> · <a href="https://praisekoobee.com/lean-games/spc-lab/">SPC</a> · <a href="https://praisekoobee.com/lean-games/doe-lab/">DOE</a></footer>
 </main>
-<script src="engine.js?v=labqa1"></script><script src="ui.js"></script><script src="study.js?v=labqa1"></script><script src="records.js?v=pf2"></script><script src="lab.js?v=crew1"></script><script src="operator-interview.js?v=crew1"></script>
-<script type="module" src="floor.js"></script><script type="module" src="../plant-manager/connect.js?v=archive1"></script><!-- pk-footer:start -->
+<script src="engine.js?v=labqa1"></script><script src="ui.js"></script><script src="study.js?v=labqa1"></script><script src="records.js?v=pf2"></script><script src="lab.js?v=crew2"></script><script src="crew-dialogue.js?v=crew2"></script><script src="crew-briefing.js?v=crew2"></script>
+<script type="module" src="floor.js?v=crew2"></script><script type="module" src="../plant-manager/connect.js?v=archive1"></script><!-- pk-footer:start -->
 <footer>
   <div class="wrap">
     <div class="ft-band"><div class="ft-band-t"><p class="ft-band-h">Discuss Your Operational Challenge</p><p class="ft-band-p">I work against a defined problem with a measurable exit.</p></div><div class="ft-band-a"><a class="ft-btn" href="/#contact" data-contact>Get in Touch</a></div></div><div class="ft">
