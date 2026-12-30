@@ -217,3 +217,10 @@
 :root[data-theme="light"] .cs-card .go{color:var(--atext)}
 .cs-more{margin-top:22px;font-size:.95rem}
 @media(max-width:860px){.cs-grid{grid-template-columns:1fr}}
+
+/* visitor test 2026-12-30: light-theme contrast fixes */
+:root[data-theme="light"] .km-views a[aria-current=true],:root[data-theme="light"] .km-az a[aria-current=true]{color:#FFFCF7}
+:root[data-theme="light"] .lt-items a{color:#29241F!important}
+:root[data-theme="light"] .lt-items a:hover{color:#74551F!important}
+:root[data-theme="light"] .lt-items span{color:#5E564C!important}
+:root[data-theme="light"] [style*="--bc:#E3C14B"] :is(.ssl-kpi b,.ssl-st){color:#7A5F0A}

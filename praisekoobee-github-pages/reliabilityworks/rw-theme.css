@@ -89,6 +89,8 @@ html body.rw-app .rw-editor-grid label{color:var(--rw-secondary)}
 html body.rw-app #plant{background:var(--rw-stage);color:var(--rw-stage-text);border:1px solid var(--rw-stage-line);border-radius:var(--rw-radius);box-shadow:var(--rw-shadow)}
 html body.rw-app #plant :is(.tools,.facility-controls,#strip){background:var(--rw-stage);color:var(--rw-stage-text);border-color:var(--rw-stage-line)}
 html body.rw-app #plant .tools b{font-size:14px;letter-spacing:.025em;color:var(--rw-stage-text)}
+html body.rw-app #plant span:not([class]){color:var(--rw-stage-muted)}
+html body.rw-app a.academy-link,html body.rw-app [class^=academy] a{color:var(--rw-accent)}
 html body.rw-app #plant :is(label,p,small){color:var(--rw-stage-muted)}
 html body.rw-app #plant :is(button,select,#facilityProbe){background:var(--rw-stage-sub);border:1px solid var(--rw-stage-line);color:var(--rw-stage-text);font-size:13px}
 html body.rw-app #plant :is(button,select):hover:not(:disabled){background:var(--rw-stage-panel);color:var(--rw-stage-accent);border-color:var(--rw-stage-accent)}
@@ -177,9 +179,9 @@ html body.rw-app #page .scroll svg[style*="min-width"]{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html body.rw-app button{transition:none}}
 @media print{
- html:root[data-rw-theme]{color-scheme:light;--rw-bg:#fff;--rw-card:#fff;--rw-soft:#f1f5f7;--rw-text:#183348;--rw-secondary:#40596a;--rw-muted:#516579;--rw-line:#ccc;--rw-accent:#096d64;--rw-shadow:none;--rw-success-bg:#fff;--rw-success-text:#24563f;--rw-warn-bg:#fff;--rw-warn-text:#77420e}
- html body.rw-app .mg-hero{background:#fff;color:#183348;border-color:#aaa}
- html body.rw-app .mg-hero :is(h2,p,.mg-eyebrow){color:#183348}
+ html:root[data-rw-theme]{color-scheme:light;--rw-bg:#fff;--rw-card:#fff;--rw-soft:#f5f1ea;--rw-text:#29241f;--rw-secondary:#51483d;--rw-muted:#5f5444;--rw-line:#ccc;--rw-accent:#74551f;--rw-shadow:none;--rw-success-bg:#fff;--rw-success-text:#24563f;--rw-warn-bg:#fff;--rw-warn-text:#77420e}
+ html body.rw-app .mg-hero{background:#fff;color:#29241f;border-color:#aaa}
+ html body.rw-app .mg-hero :is(h2,p,.mg-eyebrow){color:#29241f}
  html body.rw-app article{box-shadow:none}
  html body.rw-app .scroll{overflow:visible;max-height:none}
  html body.rw-app #page svg{background:#fff}

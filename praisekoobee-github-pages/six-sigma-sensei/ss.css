@@ -632,3 +632,4 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .ss-opt-inline>summary{cursor:pointer}
 .ss-data-again{margin:6px 0 12px;border-left:3px solid var(--bc);padding-left:14px}
 .ss-data-again>summary{cursor:pointer;font-weight:600;margin-bottom:6px}
+:root:not([data-theme="light"]) [style*="--bc:#15130F"] :is(.ssl-kpi b,.ssl-st){color:#E9E2D6}

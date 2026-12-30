@@ -49,13 +49,13 @@ body:has(.stage.full){overflow:hidden}
 .help-link{display:inline-block;padding:9px 13px;border:1px solid #d7cec1;border-radius:7px;background:#f6f4f0;color:#443d35;font-weight:700;text-decoration:underline}
 
 /* Recorded, hands-free shop-floor dialogue. Caption is read-only and outside the 3D canvas. */
-#crewPlay{background:#d8f0ea;color:#134c43;border-color:#a3d7ca;font-weight:700;white-space:nowrap}
-#crewPlay:hover{background:#e7faf5;color:#123e37}
-#crewPlay[aria-pressed=true]{background:#176457;color:#fff;border-color:#a3d7ca}
+#crewPlay{background:#f1e7d2;color:#5e4519;border-color:#d1b676;font-weight:700;white-space:nowrap}
+#crewPlay:hover{background:#f7efde;color:#4a3611}
+#crewPlay[aria-pressed=true]{background:#74551f;color:#fff;border-color:#d1b676}
 #crewPlay:focus-visible{outline:3px solid #edca8d;outline-offset:2px}
-.crew-caption{display:flex;align-items:flex-start;gap:10px;flex-shrink:0;min-width:0;padding:10px 12px;margin:0 0 10px;border-radius:8px;background:#143a43;color:white;border:1px solid #85b6ba;box-shadow:0 4px 12px #0002}
+.crew-caption{display:flex;align-items:flex-start;gap:10px;flex-shrink:0;min-width:0;padding:10px 12px;margin:0 0 10px;border-radius:8px;background:#2a2520;color:white;border:1px solid #8a7550;box-shadow:0 4px 12px #0002}
 .crew-caption[hidden]{display:none!important}
-.crew-mark{flex:0 0 31px;height:31px;display:grid;place-items:center;background:#22645d;border:1px solid #8dd3c1;border-radius:50%;font-size:11px;font-weight:700;color:#fff}
+.crew-mark{flex:0 0 31px;height:31px;display:grid;place-items:center;background:#74551f;border:1px solid #8dd3c1;border-radius:50%;font-size:11px;font-weight:700;color:#fff}
 .crew-words{flex:1;min-width:0}
 .crew-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;color:#b8eadb;font-size:12px;line-height:1.35}
 .crew-meta strong{font-size:13px;font-weight:700;color:#b8eadb}
