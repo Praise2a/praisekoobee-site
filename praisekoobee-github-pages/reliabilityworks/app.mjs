@@ -1,3 +1,4 @@
+import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs'
 import {handbook,instruments,templates,taskMinutes,taskCost,hourly,serviceReview,study} from './pm.mjs'
 import {bases,checks,distances,complete,audit,schedule,random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs'
 import {lessons} from './lessons.mjs'
@@ -107,7 +108,7 @@ function overview(a){
  box('Handover','<p>'+esc(s.events[0][1])+'</p>'+btn('Review briefing','go','Shift meeting')+btn('Start training','go','Academy')))+box('Activity log',summary())
 }
 function orders(){
- return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
+ return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Open planner','go','Planner')+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
  jobs().map(o=>{
  const a=s.assets[o.i],n=o.id
  return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+(o.review?tip('Inspection findings · '+(s.inspections||[]).filter(r=>r.wo===o.id).map(r=>r.defects.map(j=>checks[j][0]).join(', ')+' — '+esc(r.memo)).join(' / ')):'')+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>t.trade===o.part%3&&(t.inspectionUntil??0)<=s.h&&t.away<=s.h))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
@@ -143,6 +144,91 @@ function render(){
  $('page').innerHTML=content(a);resources()
  save()
 }
+let windowType=1,origin=null,chosen=0
+const tools=['No shared tool','Mill crane','Alignment kit','Thermal camera','Lift platform']
+const optionList=(name,rows,v)=>'<select id="'+name+'" aria-label="'+name+'">'+rows.map(([id,label])=>'<option value="'+id+'" '+(id===v?'selected':'')+'>'+label+'</option>').join('')+'</select>'
+function capacityReport(from,to){
+ const data=forecast(s,from,to)
+ const peak=Math.max(1,...data.flatMap(r=>[r.net,r.demand]))
+ const intervals=data.map(r=>[date(s,r.start),date(s,r.end),num(r.net),num(r.demand),num(r.shortfall),num(r.lost),
+ '<div style="width:150px"><div style="height:8px;background:#00766c;width:'+100*r.net/peak+'%"></div><div style="height:8px;background:#c05b21;width:'+100*r.demand/peak+'%"></div></div>'])
+ const pending=jobs().filter(o=>o.state<3).sort((a,b)=>a.due-b.due)
+ return box('Maintenance capacity and production exposure',tip('Green shows productive hours and orange shows assigned hours. Extra hours are summed by technician. Concurrent jobs on one line count once toward capacity lost at 1.8 t/h. Past hours and unbooked work are excluded.')+
+ table('From|Until|Available h|Assigned h|Extra h|At risk t|0 – '+num(peak)+' h',intervals)+btn('Download forecast CSV','forecastCSV')+btn('Print schedule','print'))+
+ box('Backlog · '+pending.length+' waiting to start',table('WO|Equipment|Priority|Waiting|Due|Status|Materials|Action',pending.map(o=>[o.id,tag(o.i),o.kind==='Repair'?'Emergency':o.priority,s.h-o.at+' h',date(s,o.due),o.due<s.h?'Overdue':stages[o.state],parts[o.part]+' · '+s.stock[o.part]+' left',btn('Plan','editSlot',o.id)])))
+}
+
+function planner(){
+ const from=origin??week(s.h),span=windows[windowType],to=from+span
+ const pending=jobs().filter(o=>o.state<3).sort((a,b)=>Number(b.kind==='Repair')-Number(a.kind==='Repair')||a.due-b.due)
+ const selected=pending.find(o=>o.id===chosen)??pending[0]
+ chosen=selected?.id??0
+ const scheduled=s.orders.filter(o=>o.state>0&&overlap(startOf(o),finishOf(o),from,to)).sort((a,b)=>startOf(a)-startOf(b))
+ const list=(s.windows||[]).filter(w=>w.to>s.h)
+ const c=s.capacity??{shift:8,days:5,utilization:75},loads=capacity(s,from,to)
+ const total=sum(loads.map(l=>l.net)),assigned=sum(loads.map(l=>l.load))
+ const baseline=week(from),[done,count]=compliance(s,baseline)
+ const editor=!selected?tip('Request work from an equipment file or request all due PM to start planning.'):
+ '<div class="row">'+optionList('job',pending.map(o=>[o.id,'WO '+o.id+' · '+tag(o.i)+' · '+o.kind]),chosen)+
+ select('worker',s.staff.map(technician),selected.tech>=0?selected.tech:s.staff.findIndex(t=>t.trade===selected.part%3))+
+ field('StartHour',Math.max(s.h,selected.when),s.h)+select('tool',tools,selected.tool)+
+ optionList('predecessor',[[0,'No predecessor'],...s.orders.filter(o=>o.id!==chosen&&o.state>0&&o.state!==5).map(o=>[o.id,'After WO '+o.id])],selected.after)+
+ optionList('outage',[[0,'No shutdown window'],...list.filter(w=>w.line===line(selected.i)).map(w=>[w.id,'H'+w.from+'–'+w.to])],selected.window)+
+ btn('Check conflicts','checkSlot')+btn('Schedule','book','','primary')+'</div><p>Required · '+trades[selected.part%3]+' · '+parts[selected.part]+' · deadline '+date(s,selected.due)+'. Rescheduling clears previous authorization.</p><div id="conflictText"></div>'
+ return box('Schedule · '+date(s,from)+' to '+date(s,to),select('period',spans,windowType)+btn('Previous','prevWindow')+btn('Current','thisWindow')+btn('Next','nextWindow')+btn('Request due PM','allPM')+btn('Work orders','go','Work orders')+
+ '<p>Elapsed hours '+from+'–'+to+' · '+num(assigned)+' h assigned / '+num(total)+' productive h remaining. Select a bar to edit or drag a pending job along its row. Use StartHour for precise changes.</p>'+
+ '<div class="scroll"><div class="gantt"><div class="axis">'+Array.from({length:8},(_,j)=>'<span>H'+Math.round(from+span*j/8)+'</span>').join('')+'</div>'+
+ scheduled.map(o=>{
+ const left=Math.max(0,startOf(o)-from)*100/span,width=overlap(startOf(o),finishOf(o),from,to)*100/span
+ const flags=o.state<3?conflicts(s,o,{...o,when:Math.max(s.h,o.when)}):null
+ return '<div class="jobline"><b>WO '+o.id+' · '+tag(o.i)+'</b><div class="track" data-job="'+o.id+'"><button title="'+technician(s.staff[o.tech])+' · '+date(s,startOf(o))+' · '+o.duration+' h" data-a="editSlot" data-v="'+o.id+'" draggable="'+(o.state<3)+'" style="left:'+left+'%;width:'+width+'%;background:'+(o.state===5?'#607285':flags?.critical.length?'#ae4022':o.kind==='Repair'?'#be6724':'#00756b')+'">'+o.duration+'h</button></div></div>'
+ }).join('')+'</div></div>'+(scheduled.length?'':'<p>No jobs booked in this period.</p>'))+
+ box('Plan work · '+pending.length+' awaiting start',editor)+
+ box('Weekly baseline · '+date(s,baseline),count?'Closed within week · '+done+' of '+count+' ('+pct(done/count)+')'+table('Order|Frozen hour|Latest hour|Change|Status',s.frozen[baseline].map(r=>{
+ const o=s.orders[r.id-1]
+ return [r.id,r.when,o.when,o.when-r.when,stages[o.state]]
+ })):btn('Freeze this week','freeze',baseline)+tip('The baseline includes booked orders starting this week. Approved exceptions preserve the original target.'))+
+ box('Capacity forecast · shifts start at 07:00',field('ShiftHours',c.shift,1,24)+field('DaysPerWeek',c.days,1,7)+field('ProductivePercent',c.utilization,1,100)+btn('Update capacity','capacity')+
+ '<p>Working days start on Monday. Planned capacity is advisory. Off-shift work counts as demand and may require overtime.</p>'+
+ table('Crew|Available h|Productive h|Assigned h|Remaining h|Load',loads.map((l,i)=>[technician(s.staff[i]),l.hours,num(l.net),l.load,num(l.net-l.load),l.load>l.net?'Over capacity':l.net?pct(l.load/l.net):'Off shift'])))+
+ capacityReport(from,to)+box('Schedule exceptions',table('Recorded|WO|Previous start|New start',(s.exceptions||[]).slice().reverse().map(e=>[date(s,e.at),e.id,date(s,e.from),date(s,e.to)])))+
+ box('Production windows',field('WindowLine',line(id),1,10)+field('FromHour',s.h,s.h)+field('ToHour',s.h+8,s.h+1)+btn('Add window','window')+
+ table('Line|Start|Finish|Hours',list.map(w=>[w.line,date(s,w.from),date(s,w.to),w.to-w.from])))
+}
+function previewSlot(apply){
+ const o=s.orders[chosen-1],p={tech:val('worker'),when:val('StartHour'),tool:val('tool'),after:val('predecessor'),window:val('outage')}
+ const r=conflicts(s,o,p)
+ const messages=[...r.critical,...r.warnings]
+ $('conflictText').innerHTML=tip('Finish H'+r.end+' · '+(messages.join(' ')||'No conflicts found.'))
+ if(!apply||r.critical.length)return
+ let error=book(s,o,p)
+ if(error.startsWith('Frozen')&&confirm(error))error=book(s,o,p,true)
+ if(error)return note(error)
+ o.manual=true
+ log(s,'WO '+o.id+' scheduled H'+p.when+'–'+r.end)
+ note('Scheduled WO '+o.id+'. Review clearance and start in Work orders. '+r.warnings.join(' '))
+ render()
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='job'){chosen=val('job');render()}
+ if(e.target.id==='period'){windowType=val('period');origin=Math.floor(s.h/windows[windowType])*windows[windowType];render()}
+})
+document.addEventListener('dragstart',e=>{
+ if(e.target.dataset.a==='editSlot')e.dataTransfer.setData('text/plain',e.target.dataset.v)
+})
+document.addEventListener('dragover',e=>{if(e.target.closest('.track'))e.preventDefault()})
+document.addEventListener('drop',e=>{
+ const el=e.target.closest('.track')
+ if(!el)return
+ e.preventDefault()
+ if(e.dataTransfer.getData('text/plain')!==el.dataset.job)return
+ const o=s.orders[+el.dataset.job-1]
+ if(!o||o.state>2)return
+ const rect=el.getBoundingClientRect()
+ const hour=(origin??week(s.h))+Math.round((e.clientX-rect.left)/rect.width*windows[windowType])
+ halt();chosen=o.id;render();$('StartHour').value=hour;previewSlot(true)
+})
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -157,7 +243,8 @@ function content(a){
  case 'PM review':return pmReview(a)
  case 'Inspections':return inspectionPage(a)
  case 'PM plans':return box(asset(id),btn('Inspection schedule','inspectAsset',id)+btn('Program review','go','PM review')+select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Once due, the service has a 24-hour completion window. Changing policy does not erase an existing obligation. Full service renews the most worn component and removes 24% of remaining wear elsewhere.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Deadline|Policy|Action',s.assets.filter(a=>!a.stop&&due(a)).map(a=>[pick(a.i),a.age+' h',date(s,(a.dueAt??s.h)+24),strategies[a.policy],btn('Request','request',a.i)])))
- case 'Planner':case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
+ case 'Planner':return planner()
+ case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
  case 'Workforce':return box('Crew board · skill levels 1–3',table('Staff|Trade|Level|Assignment|Training',s.staff.map((t,i)=>[t.name,trades[t.trade],t.skill,t.away>s.h?'Away':jobs().filter(o=>o.tech===i).map(o=>'WO '+o.id).join(' ')||'Free',t.skill<3?btn('Train $600','train',i):'Senior'])))
  case 'Stores':case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts)+field('Quantity',5,1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
@@ -234,7 +321,7 @@ document.addEventListener('click',e=>{
  halt();note('')
  const unit=s.assets[id]
  switch(a){
- case 'go':tab=v;break
+ case 'go':tab=v;if(tab==='Planner')origin=Math.floor(s.h/windows[windowType])*windows[windowType];break
  case 'asset':case 'focus':case 'riskPlan':id=i;tab=a==='asset'?'Equipment lab':a==='focus'?'Plant overview':'PM plans';break
  case 'pick':id=val('equipment');break
  case 'request':request(s,i);tab='Work orders';break
@@ -264,7 +351,33 @@ document.addEventListener('click',e=>{
   break
  }
  case 'checksCSV':return download('inspections.csv',['Asset,Triggered,Deadline,Completed,Inspector,Task,Value,Unit,Result,WO,Timely',...audit(s).records.flatMap(r=>r.items.map(j=>[tag(r.i),date(s,r.trigger),date(s,r.deadline),date(s,r.at),s.staff[r.owner].name,checks[j][0],r.values[j+1],checks[j][1],r.defects.includes(j)?'Fail':'Pass',r.wo||'',r.at<=r.deadline].join(',')))].join('\n'),'text/csv')
- case 'work':note(action(s,s.orders[i-1],+$('tech'+i)?.value,+$('Hour'+i)?.value,$('ok'+i)?.checked));break
+ case 'forecastCSV':{
+ const start=origin??week(s.h)
+ return download('capacity.csv',['From,Until,Available hours,Assigned hours,Extra hours,Lost capacity t',...forecast(s,start,start+windows[windowType]).map(r=>[date(s,r.start),date(s,r.end),r.net,r.demand,r.shortfall,r.lost].join(','))].join('\n'),'text/csv')
+ }
+ case 'editSlot':if(s.orders[i-1].state>2)return note('Only pending work can be rescheduled.');chosen=i;break
+ case 'book':case 'checkSlot':return previewSlot(a==='book')
+ case 'prevWindow':origin=Math.max(0,(origin??week(s.h))-windows[windowType]);break
+ case 'nextWindow':origin=(origin??week(s.h))+windows[windowType];break
+ case 'thisWindow':origin=Math.floor(s.h/windows[windowType])*windows[windowType];break
+ case 'freeze':note(freeze(s,i)||'Weekly baseline saved.');break
+ case 'window':{
+ const line=val('WindowLine'),from=val('FromHour'),to=val('ToHour')
+ if(![line,from,to].every(Number.isInteger)||line<1||line>10||from<s.h||to<=from||to>10000000)return note('Select a valid line and future window.')
+ const list=s.windows??=[]
+ list.push({id:list.length+1,line,from,to});break
+ }
+ case 'capacity':{
+ const shift=val('ShiftHours'),days=val('DaysPerWeek'),utilization=val('ProductivePercent')
+ if(![shift,days,utilization].every(Number.isInteger)||shift<1||shift>24||days<1||days>7||utilization<1||utilization>100)return note('Use 1–24 shift hours, 1–7 days and 1–100% productivity.')
+ s.capacity={shift,days,utilization};break
+ }
+ case 'work':{
+ const o=s.orders[i-1]
+ const reason=action(s,o,+$('tech'+i)?.value,+$('Hour'+i)?.value,$('ok'+i)?.checked)
+ if(!reason)o.manual=true
+ note(reason);break
+ }
  case 'load':if(val('Load')>=60&&val('Load')<=100)s.load=val('Load');else note('Choose 60 to 100%.');break
  case 'auto':s.auto=!s.auto;break
  case 'allPM':s.assets.filter(a=>!a.stop&&due(a)).forEach(a=>request(s,a.i));tab='Work orders';break

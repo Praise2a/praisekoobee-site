@@ -1,3 +1,4 @@
+import {conflicts,book,week} from "./planning.mjs"
 import {taskCost,taskMinutes,hourly} from './pm.mjs'
 export const names=['Coil handler','Slitter','Straightener','Forming stand','HF welder','Sizing mill','Flying saw','Hydrotester','Bundler','Cooling pump']
 export const trades=['Mechanical','Electrical','Instrumentation']
@@ -38,16 +39,17 @@ export function request(s,i){
 export function action(s,o,tech,when,permit=false){
  const a=s.assets[o.i],t=s.staff[tech]
  if(o.state===0){
-  if(!t||t.trade!==o.part%3)return 'Select a qualified technician.'
-  if(!Number.isInteger(when)||when<s.h)return 'Select a valid start hour.'
-  const duration=(o.kind==='Repair'?8:4)+3-t.skill
-  if(s.orders.some(p=>p.tech===tech&&p.state>0&&p.state<4&&when<p.when+p.duration&&when+duration>p.when))return 'Technician booking overlaps another order.'
-  Object.assign(o,{tech,when,duration})
+  const reason=book(s,o,{tech,when,tool:o.tool||0,after:o.after||0,window:o.window||0})
+  if(reason)return reason.startsWith('Frozen')?'Use Planner to approve a frozen schedule exception.':reason
+  log(s,'WO '+o.id+' · '+tag(o.i)+' planned')
+  return ''
  }else if(o.state===1){
   if(!permit)return 'Confirm simulated safety clearance first.'
   o.clearance=s.h
  }else if(o.state===2){
   if(s.h<o.when)return 'Wait for the scheduled hour.'
+  const conflict=conflicts(s,o,{...o,when:s.h},true).critical
+  if(conflict.length)return conflict.join(' ')
   if((s.staff[o.tech].inspectionUntil??0)>s.h||s.staff[o.tech].away>s.h||s.orders.some(p=>p.tech===o.tech&&p.state===3))return 'Technician unavailable.'
   if(!s.stock[o.part])return 'Part unavailable. Order from Stores.'
   s.stock[o.part]--;o.start=s.h;o.end=s.h+o.duration
@@ -74,7 +76,11 @@ export function fault(s,a){
  if(a.dueAt!=null){s.missedPM=(s.missedPM||0)+1;delete a.dueAt}
  a.fail++;a.stop=true;s.fail++;a.lives.push(a.life);a.life=0
  const o=request(s,a.i)
- if(o.kind!=='Repair'){delete o.clearance;Object.assign(o,{part:bad(a),state:0,kind:'Repair',tech:-1,when:s.h})}
+ if(o.kind!=='Repair'){
+  delete o.clearance
+  if(s.frozen?.[week(o.when)])(s.exceptions??=[]).push({at:s.h,id:o.id,from:o.when,to:s.h})
+  Object.assign(o,{part:bad(a),state:0,kind:'Repair',tech:-1,when:s.h,tool:0,after:0,window:0,due:s.h+8})
+ }
  log(s,tag(a.i)+' failed · '+parts[o.part]+' · review WO '+o.id)
 }
 export function step(s){
@@ -87,7 +93,7 @@ export function step(s){
   for(const a of s.assets){
    let o=jobs.get(a.i)
    if(!o&&due(a)&&!a.stop){o=request(s,a.i);jobs.set(a.i,o)}
-   if(!o||o.review||o.kind==='Repair'||a.critical)continue
+   if(!o||o.review||o.kind==='Repair'||a.critical||o.manual)continue
    if(!o.state){
     const tech=s.staff.findIndex((t,j)=>t.trade===o.part%3&&t.away<=s.h&&!s.orders.some(p=>p.tech===j&&p.state>0&&p.state<4))
     if(tech>=0)action(s,o,tech,s.h)
