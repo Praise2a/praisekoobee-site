@@ -1,15 +1,17 @@
+import {createMeetingAudio} from './shift-meeting-audio.mjs?v=2'
+import {latestMeeting} from './enterprise.mjs?v=rw7'
 import {clockControl,minutes,nextMinute,snapshotPause,pauseReason,executeMinuteEvents,dailySnapshot} from './clock-controls.mjs?v=rw7'
 import {warehouseUI,handleWarehouse} from './warehouse-ui.mjs?v=rw7'
 import {allReadings,allEvents} from './history.mjs?v=rw7'
 import {restoreActive,saveActive,confirmNew} from './persistence.mjs?v=rw7'
 import {ensureManagement,managementTick,advancePortfolio,authorize,initializeYear,annualReview} from './management.mjs?v=rw7'
-import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw7'
+import {createManagementUI,validateCampaign} from './management-ui.mjs?v=rw8-meeting'
 import {riskView,handleRiskAction} from './risk-ui.mjs?v=rw7'
 import {assetType,assetLine,assetName,assetMaster,operational,healthBand,serviceCatalog,strategies as policySpecs,configureStrategy,saveMaster,retireMaster,editWork,reviewRequest,requiredMaterials,workCrew,attachTrainingDocument,archiveTrainingDocument,measurementCatalog,inspectionMeasure,oemTemplate,calibrationTemplate,importOEM,activateOEM,adoptOEMService,importCalibration,activateCalibration} from './asset-core.mjs?v=rw7'
 import {assetRegisterUI,readMaster,requestEditor,readRequest,orderScope,pmStrategyUI,oemAndCalibrationUI} from './core-ui.mjs?v=rw7'
 import {levelSchedule,criticalPath,optimizeSchedule,emergencyReplan,predecessors} from './planning.mjs?v=rw7'
 import {initializeEnterprise,syncFinance,calendarDuration,enterpriseKPIs,openingBenchmark,businessEvent,investments} from './enterprise.mjs?v=rw7'
-import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw7'
+import {renderProduction,renderFinance,renderMeeting,workforceExtra,storesExtra,purchasingExtra,enterpriseAction} from './enterprise-ui.mjs?v=rw8-meeting'
 import {km,fit as fitLife} from './life.mjs?v=rw7'
 import {detectionStudy,combinedDetectionStudy,remainingLifeTrend} from './detection.mjs?v=rw7'
 import {trace,statistics,fft,faults,instrumentsFor,advancedTrace,thermalTypes,thermogram,oilReview,assessInstrument,motorCurrentSignature,recordConditionSurvey} from './diagnostics.mjs?v=rw7'
@@ -197,6 +199,7 @@ const managementUI=createManagementUI({
 ensureManagement(s)
 
 function render(){
+ meetingAudio.onRender()
  initializeEnterprise(s);syncFinance(s)
  const a=s.assets[id],k=kpi(s),enterpriseKPI=enterpriseKPIs(s)
  $('title').textContent=tab;const site=ensureManagement(rootCampaign).portfolio.find(p=>p.id===activeSite);$('siteLabel').textContent=site?site.name.toUpperCase()+' / REGIONAL SITE '+site.id:'NORTHLINE STEEL / MILL 01';$('clock').textContent=new Date(Date.parse(s.start+'T07:00Z')+(s.h*60+(s.minute||0))*60000).toISOString().slice(0,16).replace('T',' ')+' · H'+s.h+(s.minute?':'+String(s.minute).padStart(2,'0'):'')
@@ -571,8 +574,10 @@ function download(name,content,type='text/plain'){
  const a=document.createElement('a');a.download='ReliabilityWorks-'+s.h+'-'+name;a.href=URL.createObjectURL(new Blob([content],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 const halt=()=>{clearTimeout(timer);timer=null;$('play').textContent='▶ Run'}
+const meetingAudio=createMeetingAudio({state:()=>s,latest:latestMeeting,pauseClock:halt,isMeeting:()=>tab==='Shift meeting'})
+
 function run(hours){
- halt();lastRunPause=''
+ meetingAudio.stop('Simulation resumed.');halt();lastRunPause=''
  const timed=hours===Infinity
  for(const plant of allSites())clockControl(plant).lastRunStart=plant.h
  remaining=timed?Infinity:Math.max(1,Math.round(hours*60))
@@ -598,11 +603,16 @@ $('interrupt').onchange=()=>{s.pause=$('interrupt').checked;save()}
 $('view').onclick=()=>{view=view===1?0:1;render()}
 $('zoom').onclick=()=>{view=view===2?0:2;render()}
 document.querySelector('nav').innerHTML=Object.entries(groups).map(([g,n])=>'<small>'+g+'</small>'+n.map(t=>btn(t,'go',t)).join('')).join('')
-document.addEventListener('focusin',e=>{if(e.target.closest('#page')&&timer){halt();note('Clock paused for editing.')}})
+document.addEventListener('focusin',e=>{if(e.target.closest('#page')&&timer){halt();if(!e.target.closest('[data-meeting-audio]'))note('Clock paused for editing.')}})
+document.addEventListener('pointerdown',e=>{if(tab==='Shift meeting'&&e.target.closest('[data-meeting-audio]')&&timer){halt()}},true)
+document.addEventListener('input',e=>{if(e.target.id==='rwMeetingVolume')meetingAudio.changeVolume(e.target.value)})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&meetingAudio.active)meetingAudio.stop('Meeting audio stopped because the page was hidden.')})
+window.addEventListener('pagehide',()=>meetingAudio.stop('',false,true))
 document.addEventListener('click',e=>{
+ const audioButton=e.target.closest('[data-meeting-audio]');if(audioButton){if(!audioButton.disabled)meetingAudio.action(audioButton.dataset.meetingAudio,audioButton);return}
  const b=e.target.closest('[data-a]');if(!b)return
  const {a,v}=b.dataset,i=+v
- halt();note('')
+ meetingAudio.stop('',false,true);halt();note('')
  const unit=s.assets[id]
  if(a.startsWith('rwRef')||a.startsWith('rwCal')){const result=referenceAction(a,s,unit);if(result.handled){if(result.save)save();return}}
  if(a.startsWith('mg')){managementUI.handle(a,v);return}
