@@ -160,8 +160,21 @@ $('replace').onclick=()=>{
 }
 $('restart').onclick=$('asset').onchange=()=>{if(!$('seed').checkValidity()||!$('seed').value)$('seed').value=42;newCase()}
 $('camera').onchange=()=>refreshMill(true)
-$('expand').onclick=()=>{$('expand').textContent=document.querySelector('.stage').classList.toggle('full')?'Return':'Expand'}
-document.onkeydown=e=>{if(e.key==='Escape'&&document.querySelector('.stage.full'))$('expand').click()}
+const stage=document.querySelector('.stage'),expand=$('expand')
+function setExpanded(full){
+ stage.classList.toggle('full',full)
+ expand.textContent=full?'Return to lab':'Expand'
+ expand.setAttribute('aria-expanded',String(full))
+ expand.title=full?'Return to lab (Esc)':'Expand mill view'
+ expand.focus({preventScroll:true})
+}
+expand.onclick=()=>setExpanded(!stage.classList.contains('full'))
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&stage.classList.contains('full')){
+  e.preventDefault()
+  setExpanded(false)
+ }
+})
 newCase()
 $('save').onclick=()=>{draft();download('Reliability-FMEA.json',JSON.stringify(files,null,2),'application/json')}
 $('load').onclick=()=>$('file').click()
