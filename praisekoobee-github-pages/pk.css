@@ -366,3 +366,8 @@ a.pk-fw::after{content:"View framework \2192";margin-top:auto;padding-top:10px;f
 a.pk-fw:hover::after,a.pk-fw:focus-visible::after,a.pk-fw.on::after{text-decoration:underline}
 a.pk-fw:hover b,a.pk-fw:focus-visible b{text-decoration:underline;text-underline-offset:3px}
 a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-metwrap{margin-top:34px}
+.pk-metlabel{margin:0 0 12px}
+.pk-metwrap .pk-metrics{margin-top:0}
+@media (min-width:1000px){.pk-herogrid .pk-metwrap{margin-top:0}}
+.pk-metrics span{line-height:1.45;overflow-wrap:anywhere}
