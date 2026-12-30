@@ -2,7 +2,7 @@
 FROM node:24-bookworm-slim
 WORKDIR /app
 COPY --chown=node:node praisekoobee-github-pages/reliabilityworks ./praisekoobee-github-pages/reliabilityworks
-COPY --chown=node:node praisekoobee-github-pages/site-design.css ./praisekoobee-github-pages/
+COPY --chown=node:node praisekoobee-github-pages/site-design.css praisekoobee-github-pages/sharp.css ./praisekoobee-github-pages/
 COPY --chown=node:node praisekoobee-github-pages/fonts ./praisekoobee-github-pages/fonts
 COPY --chown=node:node reliabilityworks-server/server.mjs reliabilityworks-server/backup.mjs ./reliabilityworks-server/
 RUN mkdir /data && chown node:node /data && chmod 700 /data

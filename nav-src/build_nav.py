@@ -234,6 +234,7 @@ def process(path):
             i = m.start(); j = s.find('</footer>', i) + len('</footer>')
             s = s[:i] + footer_html() + s[j:]
     s = patch_script(s)
+    s = ensure_sharp(path, s)
     for a, b in REWRITES:
         s = s.replace(a, b)
     # stylesheet and script
@@ -243,6 +244,21 @@ def process(path):
         open(path, 'w', encoding='utf-8').write(s)
         return True
     return False
+
+
+SHARP = '<link rel="stylesheet" href="/sharp.css?v=b1">'
+SHARP_SKIP = ('lean-games/', 'plant-manager', 'statistical-engineering-lab', 'learning-hub/engineering-lab/')
+SHARP_KEEP = ('lean-games/index.html', 'lean-games/help.html')
+
+
+def ensure_sharp(path, s):
+    """sharp.css (option B, 2026-12-30) goes on every page except the Engineering Lab and the game and simulator screens."""
+    rel = os.path.relpath(path, ROOT)
+    skip = any(x in rel for x in SHARP_SKIP) and rel not in SHARP_KEEP
+    s = s.replace(SHARP, '')
+    if not skip:
+        s = s.replace('<link rel="stylesheet" href="/nav.css">', '<link rel="stylesheet" href="/nav.css">' + SHARP, 1)
+    return s
 
 
 def main():
