@@ -56,6 +56,9 @@ with sync_playwright() as w:
    assert p.locator('#signalPlots svg').count()==3
   if name=='P–F study':
    click('pfRun');assert 'Lowest simulated cost' in p.inner_text('#pfResults')
+  if name=='Lifetime data':
+   click('lifeExample');assert 'Lognormal' in p.inner_text('#lifeReport')
+   p.fill('#lifeData','12 0\n24 0');click('lifeCalc');assert 'No observed failure' in p.inner_text('#lifeReport')
   if name=='Statistics':click('calc');click('compare')
  p.reload();p.wait_for_selector('#strip button')
  page('Academy');assert '1 / 70' in p.inner_text('#page')

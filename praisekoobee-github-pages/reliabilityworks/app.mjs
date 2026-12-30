@@ -1,3 +1,4 @@
+import {km,fit as fitLife} from './life.mjs'
 import {detectionStudy} from './detection.mjs'
 import {trace,statistics,fft,faults,instrumentsFor} from './diagnostics.mjs'
 import {vendors,warranty,quote,requisition,decide,release,claim} from './purchasing.mjs'
@@ -9,7 +10,7 @@ import {bases,checks,distances,complete,audit,schedule,random,create,step,action
 import {lessons} from './lessons.mjs'
 const $=id=>document.getElementById(id),key='rw.campaign.1'
 let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
-const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','P–F study','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
+const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Inspections','PM review','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Diagnostic lab','P–F study','Failure analysis','FMEA & RCM','TPM','Lifetime data','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
 const pages=Object.values(groups).flat()
 const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
 const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -147,6 +148,7 @@ function render(){
  }
  $('interrupt').checked=s.pause
  $('page').innerHTML=content(a);resources();if(tab==='Purchasing')quotation()
+ if(tab==='Lifetime data')importLife([a])
  if(tab==='Diagnostic lab'){thermal(a);$('signal').hidden=hiddenSignal;capture()}
  save()
 }
@@ -375,6 +377,44 @@ function runPF(){
  '<p>¹ Among detections only. Counts cover 500 episodes. Draft opens a calendar checklist for review. It leaves existing deadlines unchanged until saved.</p>'+btn('Export study','pfDownload')
 }
 
+let lifeRows=[]
+function lifePage(){
+ return box('Lifetime worksheet · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+
+ '<p>Each row is a positive operating time in hours and an event code. Use 1 for failure and 0 for a unit still operating when observation ended. Paste two spreadsheet columns without a header.</p>'+
+ btn('Load selected machine','lifeOne')+btn('Load same equipment across lines','lifeFleet')+btn('Load teaching data','lifeExample')+
+ '<p><textarea style="width:100%" rows="7" aria-label="Duration and event" id="lifeData" placeholder="120 1&#10;155 0"></textarea></p>'+
+ field('MissionHours',500)+btn('Analyze reliability','lifeCalc','','primary')+btn('Export inputs','lifeCSV')+btn('Print','print')+
+ tip('Campaign data are operating intervals between failures plus the ongoing interval. Servicing, repeated observations and correlated line loads can violate independent lifetime assumptions. Treat these fits as exploratory. The supplied example uses independent simulated units.')+
+ '<div id="lifeReport"></div>')
+}
+function importLife(assets){
+ const observations=assets.flatMap(a=>[...a.lives.filter(t=>t>0).map(t=>[t,1]),...(a.life>0?[[a.life,0]]:[])])
+ $('lifeData').value=observations.map(r=>r.join('\t')).join('\n')
+ $('lifeReport').textContent=observations.length?'Loaded '+observations.length+' intervals.':'No positive exposure yet. Advance the plant or load the example.'
+}
+function analyzeLife(){
+ const output=$('lifeReport'),h=val('MissionHours')
+ try{
+ if(h<=0||!Number.isFinite(h))throw Error('Enter a positive mission time.')
+ const rows=$('lifeData').value.trim().split(/\r?\n/).filter(v=>v.trim()).map(line=>line.trim().split(/[,;\s]+/).map(x=>x===''?NaN:Number(x)))
+ const curve=km(rows),models=fitLife(rows),events=sum(rows.map(r=>r[1]))
+ lifeRows=rows
+ const end=curve.at(-1)[0],X=x=>58+443*x/end,Y=y=>226-191*y
+ const grid=[0,.25,.5,.75,1].map(k=>'<path stroke="#dde6ea" d="M58 '+Y(k)+'H501"/><text x="50" y="'+(Y(k)+4)+'" text-anchor="end">'+pct(k)+'</text><text x="'+X(k)+'" y="245" text-anchor="middle">'+num(k*end)+'</text>').join('')
+ const path=j=>'M58 35'+curve.map(r=>' H'+X(r[0])+' V'+Y(r[j])).join('')
+ const marks=curve.filter(r=>r[3]).map(r=>'<path d="M'+X(r[0])+' '+(Y(r[4])-5)+'v10" stroke="#c45614" stroke-width="2"/>').join('')
+ const graph='<svg viewBox="0 0 545 278"><text x="58" y="18">Kaplan–Meier survival · dashed 95% limits</text>'+grid+'<path fill="none" stroke="#87949c" stroke-dasharray="4 3" d="'+path(5)+path(6)+'"/><path fill="none" stroke="#096992" stroke-width="2" d="'+path(4)+'"/>'+marks+'<text x="215" y="265">Operating hours</text></svg>'
+ const risk=curve.findLast(r=>r[0]<=h)
+ output.innerHTML='<h3>Analysis summary</h3>'+table('Observations|Failures|Censored|Exposure h|Survival at '+h+' h',[[rows.length,events,rows.length-events,num(sum(rows.map(r=>r[0]))),h>end?'Outside follow-up':pct(risk?.[4]??1)]])+graph+
+ '<p>Orange marks are censoring times. The risk set drops by all events and withdrawals after each time. Greenwood log–log limits are pointwise. At survival 0 or 1 the boundary intervals are omitted from the table.</p>'+
+ table('Time h|At risk|Failed|Censored|Survival|95% lower|95% upper|Cumulative hazard',curve.map(([t,n,d,c,v,l,u,b])=>[t,n,d,c,pct(v),v>0&&v<1?pct(l):'—',v>0&&v<1?pct(u):'—',num(b,4)]))+
+ '<h3>Maximum likelihood estimates</h3>'+(models.length?table('Distribution|Parameters|Log likelihood|AIC|B10 h|R('+h+')',models.map(m=>[m.name,m.params.map(v=>num(v,5)).join(' / '),num(m.ll,5),num(m.aic,3),num(m.b10,3),pct(m.survival(h))])):'No observed failure. Parametric estimates are unavailable.')+
+ '<p>Parameters are exponential mean, Weibull shape and scale, lognormal log-location and log-scale, or normal mean and standard deviation. B10 is the tenth percentile. AIC = 2k − 2 log L. Smaller values indicate better relative fit on these observations. Normal models allow negative lifetimes. Check support and diagnostics before making decisions.</p>'+
+ (models.length<4?tip('Some estimates were omitted. Check for sparse or identical failures and nonconvergence.'):'')+
+ (h>end?tip('The mission time exceeds follow-up. Distribution estimates are extrapolations.'):'')
+ }catch(e){output.textContent=e.message;lifeRows=[]}
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -395,6 +435,7 @@ function content(a){
  case 'Stores':return stockPage()
  case 'Purchasing':return purchasePage()
  case 'P–F study':return pfPage(a)
+ case 'Lifetime data':return lifePage()
  case 'Diagnostic lab':return diagnosticPage(a)
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
@@ -415,7 +456,7 @@ function learning(a){
  case 'Campaigns':return box('Browser save · seed '+s.initial,'<p>Every committed change saves locally. Back up before switching devices or clearing browser data.</p>'+btn('Download backup','backup')+'<label>Restore <input type="file" id="restore" accept=".json"></label>')+box('New campaign','<label>Start date <input type="date" id="start" value="'+s.start+'"></label>'+field('Seed',s.initial)+field('Budget',s.budget)+btn('Start new','new'))
  case 'Shift meeting':case 'TPM':case 'Failure analysis':return box(tab==='Shift meeting'?'Shift briefing':tab==='TPM'?'Operator improvement board':'Investigation · '+asset(id),'<p>'+jobs().length+' open jobs · '+s.assets.filter(due).length+' due assets · '+s.stock.filter(q=>q<5).length+' parts below minimum</p>'+pick(id)+' · '+parts[bad(a)]+' has highest wear. Confirm cause with evidence.'+btn('Readings','go','Condition monitoring')+'<p><input id="action" placeholder="Finding and follow-up" maxlength="160"> '+select('owner',s.staff.map(technician))+field('Deadline',s.h+24,0)+field('Funding',0,0)+btn('Assign','task')+'</p>'+table('Asset|Finding / action|Owner|Deadline|Budget|Status',s.tasks.map((t,i)=>[tag(t.id),esc(t.text),s.staff[t.owner].name,date(s,t.deadline),money(t.amount),t.closed?'Closed':btn(t.deadline<s.h?'Overdue · close':'Close','close',i)])))+box('Evidence log',summary())
  case 'FMEA & RCM':return box('Failure Mode and Effects Analysis · '+asset(id),select('failure',parts)+field('Severity',7,1,10)+field('Occurrence',4,1,10)+field('Detection',5,1,10)+btn('Assess','risk')+tip('Risk priority number = S × O × D. Review severe effects independently. Use condition monitoring for detectable wear and interval service for age-related wear. Review hidden protective functions separately.')+table('Asset|Part|S|O|D|RPN|Decision',s.risks.map(r=>[pick(r.i),parts[r.part],...r.x,r.x.reduce((x,y)=>x*y),btn('Review plan','riskPlan',r.i)])))
- case 'Statistics':case 'Experiments':return box('Weibull age replacement · '+asset(id),'<p>Compare preventive and failure costs including lost contribution. Model assumes independent, as-new renewals. Enter illustrative shape β and scale η or fit the recorded failure intervals.</p>'+field('Shape',3.2)+field('Scale',2500)+field('Preventive',2850)+field('Failure',14500)+btn('Calculate','calc','','primary')+btn('Fit complete intervals','fit')+tip('Observed intervals (h) · '+(a.lives.join(', ')||'No failures yet')+'. Active interval '+a.life+' h is right-censored. Complete-only estimates exclude this interval and may be biased. The simulated wear process includes maintenance effects.')+'<div id="results"></div>')+box('Strategy trial · independent copy',field('Hours',720,1,8760)+btn('Compare policies','compare')+'<p>Compare three policies on identical starting equipment over the selected horizon. For this trial, service is instantaneous, PM costs $2,850 and failures cost $14,500. Campaign funds stay unchanged.</p><div id="comp"></div>')
+ case 'Statistics':case 'Experiments':return btn('Analyze censored lifetimes','go','Lifetime data')+box('Weibull age replacement · '+asset(id),'<p>Compare preventive and failure costs including lost contribution. Model assumes independent, as-new renewals. Enter illustrative shape β and scale η or fit the recorded failure intervals.</p>'+field('Shape',3.2)+field('Scale',2500)+field('Preventive',2850)+field('Failure',14500)+btn('Calculate','calc','','primary')+btn('Fit complete intervals','fit')+tip('Observed intervals (h) · '+(a.lives.join(', ')||'No failures yet')+'. Active interval '+a.life+' h is right-censored. Complete-only estimates exclude this interval and may be biased. The simulated wear process includes maintenance effects.')+'<div id="results"></div>')+box('Strategy trial · independent copy',field('Hours',720,1,8760)+btn('Compare policies','compare')+'<p>Compare three policies on identical starting equipment over the selected horizon. For this trial, service is instantaneous, PM costs $2,850 and failures cost $14,500. Campaign funds stay unchanged.</p><div id="comp"></div>')
  default:return ''
  }
 }
@@ -570,6 +611,11 @@ document.addEventListener('click',e=>{
  if(unit.plan?.trigger!=null)return note('Close the pending checklist before changing its interval.')
  tab='Inspections';render();$('basis').value=0;$('basis').dispatchEvent(new Event('change',{bubbles:true}));$('Every').value=i
  $('task'+[1,0,2,3][pfMethod]).checked=true;resources();note('Review the proposed interval and checks. Save to apply.');return
+ case 'lifeOne':return importLife([unit])
+ case 'lifeFleet':return importLife(s.assets.filter(a=>a.i%10===id%10))
+ case 'lifeExample':$('lifeData').value='200 1\n350 0\n410 1\n410 0\n525 1\n640 1\n748 0\n821 1\n900 0\n1050 1';return analyzeLife()
+ case 'lifeCalc':return analyzeLife()
+ case 'lifeCSV':analyzeLife();if(lifeRows.length)return download('life.csv',['Hours,Event',...lifeRows.map(r=>r.join(','))].join('\n'),'text/csv');return
  case 'capture':return capture()
  case 'survey':{
  const data=instrumentsFor(s,unit)
