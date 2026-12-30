@@ -1,3 +1,4 @@
+import {receive,assignLot,failureNotice} from './purchasing.mjs'
 import {issue,carry,movement} from './inventory.mjs'
 import {labor,eligible,skilled,active} from './crew.mjs'
 import {conflicts,book,week} from "./planning.mjs"
@@ -54,7 +55,7 @@ export function action(s,o,tech,when,permit=false){
   if(conflict.length)return conflict.join(' ')
   if((s.staff[o.tech].inspectionUntil??0)>s.h||s.staff[o.tech].away>s.h||s.orders.some(p=>p.tech===o.tech&&p.state===3))return 'Technician unavailable.'
   const error=issue(s,o);if(error)return error
-  o.start=s.h;o.end=s.h+o.duration
+  assignLot(s,o);o.start=s.h;o.end=s.h+o.duration
   const wage=labor(s,s.staff[o.tech],s.h,o.duration)
   o.cost=wage.charge;o.extra=wage.extra
   o.skill=s.staff[o.tech].skill
@@ -62,6 +63,10 @@ export function action(s,o,tech,when,permit=false){
   s.cost[0]+=o.cost;a.cost+=o.cost
  }else if(o.state===4){
   if(!permit)return 'Confirm return-to-service verification.'
+  a.installed??={}
+  if(o.vendor!=null)a.installed[o.part]={vendor:o.vendor,po:o.po,expires:o.expires,installed:s.h}
+  else delete a.installed[o.part]
+  ;(a.quality??=[1,1,1,1,1])[o.part]=o.life||1
   a.wear[o.part]=0;a.wear=a.wear.map(w=>w*(1-(o.restoration??.24)));a.age=0;a.stop=false
   if(o.kind==='Corrective'&&a.dueAt!=null){s.pm++;if(s.h<=a.dueAt+24)s.ontime++}
   if(o.kind==='Repair'){s.fixed++;s.repair+=o.duration}else if(o.kind==='PM'){s.pm++;if(s.h<=o.due)s.ontime++}
@@ -78,6 +83,7 @@ export function buy(s,part,qty,fast){
 }
 export function fault(s,a){
  if(a.stop||open(s,a.i)?.state>=3)return
+ failureNotice(s,a,bad(a))
  if(a.dueAt!=null){s.missedPM=(s.missedPM||0)+1;delete a.dueAt}
  a.fail++;a.stop=true;s.fail++;a.lives.push(a.life);a.life=0
  const o=request(s,a.i)
@@ -118,7 +124,7 @@ export function step(s){
   let worst=0
   for(const a of group){
    a.cycles=(a.cycles??0)+Math.round(60*s.load/100);a.hours++;a.age++;a.life++
-   for(let j=0;j<5;j++)a.wear[j]+=(.014+.023*random(s))*(s.load/100)**2*(a.upgraded?.65:1)
+   for(let j=0;j<5;j++)a.wear[j]+=(.014+.023*random(s))*(s.load/100)**2*(a.upgraded?.65:1)/(a.quality?.[j]||1)
    const w=100-health(a);worst=Math.max(worst,w)
    if(w>=100||random(s)<.000003+.00075*(w/100)**6){
     fault(s,a);alert=true
@@ -129,7 +135,7 @@ export function step(s){
  }
  carry(s)
  s.h++
- for(const d of s.deliveries)if(!d.received&&!d.cancelled&&d.eta<=s.h){movement(s,d.part,d.qty,d.source||'Delivery');d.received=true;log(s,parts[d.part]+' received')}
+ for(const d of s.deliveries)if(!d.received&&!d.cancelled&&d.arrived==null&&d.eta<=s.h){receive(s,d);log(s,parts[d.part]+(d.received?' received':' awaiting inspection'))}
  for(const a of s.assets){
   if(!a.stop&&due(a)&&a.dueAt==null){
    a.dueAt=s.h
@@ -143,7 +149,7 @@ export function step(s){
   for(const a of s.assets)inspect(s,a)
   const e=random(s)
   if(e<.12){const pool=s.staff.filter(t=>active(t,s.h));const t=pool[Math.floor(random(s)*pool.length)];t.away=Math.max(t.away,s.h+24);log(s,t.name+' unavailable for new work for 24 h')}
-  else if(e<.22){const d=s.deliveries.find(d=>!d.received);if(d){d.eta+=24;log(s,'Delivery delayed one day')}}
+  else if(e<.22){const d=s.deliveries.find(d=>!d.received&&d.arrived==null&&d.v==null);if(d){d.eta+=24;log(s,'Delivery delayed one day')}}
   else if(e<.34){const a=s.assets[Math.floor(random(s)*100)];a.wear[bad(a)]+=7;log(s,tag(a.i)+' contamination warning')}
  }
  if((s.h-1)%24===0)s.history.push({day:s.h-1,good:0,down:0})

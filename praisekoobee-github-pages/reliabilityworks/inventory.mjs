@@ -45,6 +45,10 @@ export function movement(s,i,delta,reason){
 export function reconcile(s,i,count,reason='Cycle count'){
  if(!Number.isInteger(count)||count<0||count>100000)return 'Use a nonnegative whole stock quantity.'
  if(count<ledger(s,i).reserved)return 'Release reservations before reducing the recorded quantity.'
+ let missing=(s.lots||[]).filter(x=>x.part===i).reduce((sum,x)=>sum+x.left,0)-count
+ for(const lot of s.lots||[])if(missing>0&&lot.part===i){
+  const lost=Math.min(lot.left,missing);lot.left-=lost;missing-=lost
+ }
  movement(s,i,count-s.stock[i],reason)
  return ''
 }

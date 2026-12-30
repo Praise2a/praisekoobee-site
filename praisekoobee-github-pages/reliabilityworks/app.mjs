@@ -1,3 +1,4 @@
+import {vendors,warranty,quote,requisition,decide,release,claim} from './purchasing.mjs'
 import {classify,ledger,prices,types,configureStock,reserve,reconcile,refurbish} from './inventory.mjs'
 import {personnel,recruit,shifts,skilled,active,workday,recent,performance as performanceFor,rate,labor} from './crew.mjs'
 import {forecast,windows,spans,week,startOf,finishOf,overlap,conflicts,book,capacity,freeze,compliance} from './planning.mjs'
@@ -143,7 +144,7 @@ function render(){
  draw?.(s,id,view)
  }
  $('interrupt').checked=s.pause
- $('page').innerHTML=content(a);resources()
+ $('page').innerHTML=content(a);resources();if(tab==='Purchasing')quotation()
  save()
 }
 let windowType=1,origin=null,chosen=0
@@ -212,6 +213,7 @@ function previewSlot(apply){
  render()
 }
 document.addEventListener('change',e=>{
+ if(tab==='Purchasing'&&['part','Quantity'].includes(e.target.id))quotation()
  if(e.target.id==='member'){person=val('member');render()}
  if(e.target.id==='job'){chosen=val('job');render()}
  if(e.target.id==='period'){windowType=val('period');origin=Math.floor(s.h/windows[windowType])*windows[windowType];render()}
@@ -274,6 +276,32 @@ function stockPage(){
  box('Stock movements',table('Date|Part|Change|Balance|Source',(s.moves||[]).slice(-100).reverse().map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,esc(r)])))
 }
 
+function purchasePage(){
+ const rows=s.deliveries.map((d,i)=>[d.id||'—',parts[d.part],d.source||'Standard',d.qty,d.arrived!=null?date(s,d.arrived):date(s,d.eta),money(d.amount),d.state|| (d.received?'Received':'In transit'),d.received?d.accepted??d.qty:'—',d.received?d.rejected||0:'—',d.state==='Quarantine'?btn('Inspect and release','releaseLot',i):d.rejected&&d.received&&!d.claimed?btn('File claim','claimLot',i):d.claimed?'Claim filed':'—'])
+ return box('Request quotations · '+parts[sku],select('part',parts,sku)+field('Quantity',Math.min(200,Math.max(1,ledger(s,sku).order||5)),1,200)+btn('Compare quotes','quotes')+btn('Warehouse','go','Stores')+'<div id="quotes"></div><p>Supplier quality is the simulated acceptance probability per unit. Life factors adjust wear after installation. Prices include the order fee. All vendors are fictional.</p>')+
+ box('Requisitions',table('Request|Part|Supplier|Units|Total|Decision',(s.requests||[]).map(r=>[r.id,parts[r.part],vendors[r.v].name,r.qty,money(r.amount),r.state==='Pending'?btn('Approve','approve',r.id)+btn('Decline','decline',r.id):r.state])))+
+ box('Receipts and warranty',tip('Purchased goods remain quarantined until you inspect the shipment. Claims replace rejected units after 24 h at no charge. Replacements also require inspection.')+table('PO|Part|Supplier|Units|Arrival|Total|Status|Passed|Rejected|Action',rows.reverse()))+
+ box('Installed parts · supplier warranty',table('Asset|Part|PO|Installed|Coverage through|Condition',s.assets.flatMap(a=>Object.entries(a.installed||{}).map(([i,v])=>[pick(a.i),parts[i],v.po,date(s,v.installed),date(s,v.expires),v.failed!=null?'Failed':s.h>v.expires?'Expired':'Covered']))))+
+ box('Warranty notices','<p>Coverage begins at receipt. File within 168 hours of a covered failure. Warranty replacements require incoming inspection and a separate maintenance order for installation.</p>'+table('PO|Asset|Part|Failure|Status',(s.claims||[]).map((x,j)=>[x.po,tag(x.i),parts[x.part],date(s,x.failed),x.sent!=null?'Filed':s.h-x.failed>168?'Expired':btn('File warranty','warranty',j)])))+
+ box('Supplier qualification',table('Supplier|Arrivals|On time|Pass rate|Warranty days|Action',vendors.map((v,i)=>{
+ const received=s.deliveries.filter(d=>d.v===i&&d.arrived!=null),checked=received.filter(d=>d.received)
+ return [v.name,received.length,received.length?pct(received.filter(d=>d.arrived<=d.promised).length/received.length):'—',checked.length?pct(sum(checked.map(d=>d.accepted))/sum(checked.map(d=>d.qty))):'—',v.warranty,btn(s.suspended?.[i]?'Reinstate':'Suspend','qualifyVendor',i)]
+ })))+
+ box('Contractor performance',table('Provider|Trade|End|Orders closed|Labor|Repeat repairs|Review',s.staff.flatMap((t,i)=>{
+ if(t.contractEnd==null)return []
+ const [n,,,repeats,c]=performanceFor(s,i)
+ return [[t.name,trades[t.trade],date(s,t.contractEnd),n,money(c),repeats,!n?'No completed jobs':repeats?'Review service':'Monitor']]
+ }))+btn('Contract labor','go','Workforce'))
+}
+function quotation(){
+ const q=val('Quantity'),part=val('part')
+ if(!Number.isInteger(q)||q<1||q>200)return note('Choose 1–200 units.')
+ $('quotes').innerHTML=table('Supplier|Lead h|Quality|On time|Life factor|Total|Request',vendors.map((v,i)=>{
+ const r=quote(s,part,q,i)
+ return [v.name,r.lead,pct(v.quality),pct(v.onTime),v.life+'×','$'+num(r.amount,2),s.suspended?.[i]?'Suspended':btn('Request','requisition',i)]
+ }))
+}
+
 function content(a){
  switch(tab){
  case 'Plant overview':return overview(a)
@@ -292,7 +320,7 @@ function content(a){
  case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
  case 'Workforce':return staffPage()
  case 'Stores':return stockPage()
- case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts,sku)+field('Quantity',Math.min(200,ledger(s,sku).order||5),1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
+ case 'Purchasing':return purchasePage()
  case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %|dBA|Error %|Leak mL/min|Speed Δ %',a.readings.slice().reverse()))
  case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Labor and inspections','Purchasing','Training','Upgrades','Recruitment'].map((n,i)=>[n,money(s.cost[i]||0)]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
  default:return learning(a)
@@ -457,8 +485,13 @@ document.addEventListener('click',e=>{
  case 'reserve':note(reserve(s,s.orders[i-1])||'Reservation updated.');break
  case 'rebuild':note(refurbish(s,sku)||'Rebuild booked.');break
  case 'movesCSV':return download('moves.csv',['Date,Part,Change,Balance,Reason',...(s.moves||[]).map(([h,i,d,b,r])=>[date(s,h),parts[i],d,b,r].join(','))].join('\n'),'text/csv')
- case 'buy':if(!Number.isInteger(val('Quantity'))||val('Quantity')<1||val('Quantity')>200)return note('Use 1–200 whole units.')
- buy(s,val('part'),val('Quantity'),val('supplier'));break
+ case 'quotes':return quotation()
+ case 'requisition':sku=val('part');note(requisition(s,sku,val('Quantity'),i)||'Requisition awaiting approval.');break
+ case 'approve':case 'decline':note(decide(s,s.requests[i-1],a==='approve')||'Decision recorded.');break
+ case 'releaseLot':note(release(s,s.deliveries[i])||'Inspection recorded. Passing units released.');break
+ case 'warranty':note(warranty(s,i)||'Warranty replacement due in 24 hours.');break
+ case 'claimLot':note(claim(s,s.deliveries[i])||'Replacement shipment booked.');break
+ case 'qualifyVendor':(s.suspended??={})[i]=!s.suspended?.[i];break
  case 'upgrade':unit.upgraded=true;s.cost[3]+=4500;break
  case 'npv':{
  const n=val('Years'),r=val('Rate')/100
