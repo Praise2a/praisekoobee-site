@@ -1,3 +1,5 @@
+import {meetingAudioPanel,departmentAudioButton} from './shift-meeting-audio.mjs?v=2'
+import {meetingChair} from './shift-meeting-dialogue.mjs?v=2'
 import {reviewSupplier,supplierScore,vendors} from './purchasing.mjs?v=rw7'
 import * as P from './production-plan.mjs?v=rw7'
 import * as F from './modeled-finance.mjs?v=rw7'
@@ -65,13 +67,13 @@ export function modeledFinancePage(s){
 export function meetingConference(s,row){
  const reviews=row.reviews||{}
  return box('Departmental conference · guided review',
-  '<p>Shift chair: Maintenance supervisor · '+Object.keys(reviews).length+' / '+row.data.length+' departments reviewed'+(row.closed!=null?' · Meeting closed':'')+'</p>'+
-  '<div class="cols">'+row.data.map(([department,report],i)=>{
+  '<p>Shift chair: '+e(meetingChair(s,row).label)+' · '+Object.keys(reviews).length+' / '+row.data.length+' departments reviewed'+(row.closed!=null?' · Meeting closed':'')+'</p>'+
+  meetingAudioPanel(s,row)+'<div class="cols">'+row.data.map(([department,report],i)=>{
    const r=reviews[department]
-   return box(department+' representative','<p><strong>'+e(department)+'</strong>: '+e(report)+'</p>'+
+   return '<article data-meeting-department="'+e(department)+'"><h3>'+e(department)+' representative</h3><span class="rw-speaking" hidden></span><p><strong>'+e(department)+'</strong>: '+e(report)+'</p>'+departmentAudioButton(department)+
     (r?tip(r.decision+' · '+(r.note||'No exception recorded')+(r.due?' · due '+date(s,r.due):'')):
      txt('entReviewNote'+i,'Chair response / evidence')+button('Reviewed','ReviewDept',i)+
-     '<p>'+select('entReviewOwner'+i,'Escalation owner',s.staff.map((t,id)=>[id,t.name]))+field('entReviewDue'+i,'Due hour',s.h+8,s.h+1,s.h+8760)+button('Escalate with action','EscalateDept',i)+'</p>'))
+     '<p>'+select('entReviewOwner'+i,'Escalation owner',s.staff.map((t,id)=>[id,t.name]))+field('entReviewDue'+i,'Due hour',s.h+8,s.h+1,s.h+8760)+button('Escalate with action','EscalateDept',i)+'</p>')+'</article>'
   }).join('')+'</div>'+
   (row.closed!=null?tip('Chair summary: '+row.summary):txt('entMeetingSummary','Chair summary / handover')+button('Close reviewed meeting','CloseConference'))+
   tip('Review or escalate every department; escalations create real local campaign follow-up actions with an owner and due hour. Recorded decisions remain in the shift history. No real operational or safety authorization is implied.'))

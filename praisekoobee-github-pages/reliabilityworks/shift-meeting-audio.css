@@ -1,0 +1,24 @@
+/* Uses the live site's ReliabilityWorks theme tokens, in both colour modes. */
+html body.rw-app .rw-meeting-audio{margin:14px 0 20px;padding:18px;background:var(--rw-soft);border:1px solid var(--rw-line);border-radius:var(--rw-radius);color:var(--rw-text)}
+html body.rw-app .rw-meeting-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+html body.rw-app .rw-meeting-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--rw-accent)}
+html body.rw-app .rw-meeting-head h4{font-size:20px;margin:4px 0}
+html body.rw-app .rw-meeting-chair{margin:2px 0;color:var(--rw-text)}
+html body.rw-app .rw-meeting-badge,.rw-speaking{display:inline-block;padding:5px 9px;border:1px solid var(--rw-accent);border-radius:6px;font-size:11px;font-weight:700;color:var(--rw-accent);background:var(--rw-card)}
+html body.rw-app .rw-meeting-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+html body.rw-app .rw-meeting-controls button{margin:0;min-height:36px}
+html body.rw-app .rw-meeting-controls button:disabled{opacity:.58;cursor:not-allowed}
+html body.rw-app .rw-meeting-controls label{display:flex;align-items:center;gap:6px;font-size:12px;margin:0}
+html body.rw-app .rw-meeting-controls input[type=range]{width:104px;min-width:0;accent-color:var(--rw-accent);padding:0}
+html body.rw-app .rw-meeting-now{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--rw-line);border-radius:10px;background:var(--rw-card);min-height:86px}
+html body.rw-app .rw-meeting-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;background:var(--rw-accent);color:var(--rw-on-accent);font-size:14px;font-weight:700;border-radius:50%}
+html body.rw-app .rw-meeting-words{min-width:0;overflow-wrap:anywhere;flex:1}
+html body.rw-app #rwMeetingSpeaker{font-weight:740;color:var(--rw-text)}
+html body.rw-app #rwMeetingCaption{margin:5px 0;color:var(--rw-text)}
+html body.rw-app #rwMeetingProgress{letter-spacing:0}
+html body.rw-app #rwMeetingBar{width:100%;height:6px;display:block;accent-color:var(--rw-accent);margin:12px 0 0}
+html body.rw-app .rw-meeting-source{font-size:12px;margin:9px 0 0}
+html body.rw-app article.rw-meeting-active{outline:2px solid var(--rw-accent);outline-offset:1px}
+html body.rw-app .rw-speaking[hidden],html body.rw-app .rw-meeting-source[hidden]{display:none}
+html body.rw-app .rw-department-listen{margin:4px 0 6px;max-width:100%;white-space:normal}
+@media (max-width:480px){html body.rw-app .rw-meeting-audio{padding:12px}html body.rw-app .rw-meeting-controls button{flex:1 1 42%;white-space:normal}html body.rw-app .rw-meeting-now{padding:10px;gap:8px}html body.rw-app .rw-meeting-avatar{width:34px;height:34px}}
