@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import {create,request,step,kpi,action,renewal,fault,health,open,buy} from '../engine.mjs'
+import {lessons} from '../lessons.mjs'
+assert.equal(lessons.length,70)
+for(const row of lessons){assert.equal(row.length,5);assert.ok(Number.isFinite(+row[2]))}
+const s=create(),a=s.assets[3],o=request(s,3)
+assert.equal(s.assets.length,100)
+assert.equal(o,request(s,3))
+assert.ok(action(s,o,10,0))
+assert.equal(action(s,o,0,0),'')
+assert.ok(action(s,o))
+assert.equal(action(s,o,0,0,true),'')
+assert.equal(action(s,o),'')
+assert.equal(s.stock[0],23)
+for(let i=0;i<o.duration;i++)step(s)
+assert.equal(o.state,4)
+assert.equal(s.down,o.duration)
+assert.ok(action(s,o))
+assert.equal(action(s,o,0,0,true),'')
+assert.ok(health(a)>50)
+assert.equal(open(s,3),undefined)
+fault(s,a);step(s);assert.ok(a.stop)
+assert.equal(s.down,o.duration+1)
+buy(s,0,3,true)
+for(let i=0;i<25;i++)step(s)
+assert.equal(s.stock[0],26)
+const [av,p,q,oe]=kpi(s)
+assert.ok(Math.abs(av*p*q-oe)<1e-8)
+const [t,r,c,u]=renewal(1,100,0,100,100)
+assert.ok(Math.abs(c-1)<1e-6)
+const run=()=>{const plant=create();for(let i=0;i<8760;i++)step(plant);assert.equal(plant.run+plant.down,87600);return plant.good}
+assert.equal(run(),run())

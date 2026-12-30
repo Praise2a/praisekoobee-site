@@ -1,0 +1,237 @@
+import {random,create,step,action,request,buy,inspect,tag,line,names,trades,parts,strategies,health,bad,open,due,stages,sum,mean,log,fault,renewal,date,kpi} from './engine.mjs'
+import {lessons} from './lessons.mjs'
+const $=id=>document.getElementById(id),key='rw.campaign.1'
+let s=JSON.parse(localStorage.getItem(key)||'null')||create(),tab='Plant overview',id=3,view=0,draw,lesson=0,timer,remaining=0,topic=0
+const groups={'OPERATIONS':['Plant overview','Asset register','Equipment lab','Shift meeting','Production','Safety'],MAINTENANCE:['Work orders','PM plans','Planner','Workforce','Stores','Purchasing','Shutdown'],RELIABILITY:['Condition monitoring','Failure analysis','FMEA & RCM','TPM','Statistics','Experiments'],MANAGEMENT:['Finance','Reports','Career','Challenges'],LEARNING:['Academy','Instructor','Campaigns']}
+const pages=Object.values(groups).flat()
+const num=(v,d=1)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d}),pct=v=>v==null?'—':num(v*100)+'%',money=v=>'$'+num(v,0)
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const btn=(text,a,v='',cls='')=>'<button class="'+cls+'" data-a="'+a+'" data-v="'+v+'">'+text+'</button>'
+const select=(name,items,v=0)=>'<select aria-label="'+name+'" id="'+name+'">'+items.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+const field=(name,v,min=1,max=10000000)=>'<label>'+name+' <input type="number" id="'+name+'" min="'+min+'" max="'+max+'" value="'+v+'"></label>'
+const val=n=>+$(n).value
+const box=(t,c)=>'<article><h3>'+t+'</h3>'+c+'</article>',cols=(...a)=>'<div class="cols">'+a.join('')+'</div>',tip=t=>'<p class="tip">'+t+'</p>'
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function chart(data,label,x='Day'){
+ if(!data.length)return '<p>Advance the clock to collect readings.</p>'
+ const max=Math.max(1,...data.map(r=>r[1])),X=i=>65+i*450/Math.max(1,data.length-1),Y=y=>194-y/max*155
+ return '<svg viewBox="0 0 560 242" role="img" aria-label="'+label+'"><text x="65" y="19">'+label+'</text>'+[0,.25,.5,.75,1].map(k=>'<path stroke="#dae2e9" d="M60 '+Y(k*max)+'h460"/><text x="55" text-anchor="end" y="'+(Y(k*max)+4)+'">'+num(k*max,2)+'</text>').join('')+'<polyline stroke="#087f79" stroke-width="2" fill="none" points="'+data.map((r,i)=>X(i)+','+Y(r[1])).join(' ')+'"/>'+data.map(([a,b],i)=>'<circle cx="'+X(i)+'" cy="'+Y(b)+'" r="3" fill="#17577c"><title>'+a+' · '+num(b,3)+'</title></circle>'+(i%Math.ceil(data.length/6)?'':'<text x="'+X(i)+'" y="213">'+a+'</text>')).join('')+'<text x="250" y="237">'+x+'</text></svg>'
+}
+const note=t=>$('msg').textContent=t
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{note('Local storage full. Download a backup from Campaigns.')}}
+const asset=i=>tag(i)+' · '+names[i%10],pick=i=>btn(asset(i),'asset',i)
+const jobs=()=>s.orders.filter(o=>o.state<5)
+const status=a=>a.stop?'Failed':open(s,a.i)?stages[open(s,a.i).state]:due(a)?'PM due':health(a)<35?'Warning':'Available'
+const technician=t=>t.name+' · '+trades[t.trade]
+const roles='Trainee|Technician|Senior technician|Planner|Scheduler|Supervisor|PdM specialist|Reliability engineer|Senior engineer|Superintendent|Maintenance manager|Engineering manager|Plant reliability manager|Regional manager|Corporate director'.split('|')
+const score=()=>Math.min(14,Math.floor(s.done.length/5),s.orders.filter(o=>o.state===5).length)
+const summary=()=>table('Time|Activity',s.events.slice(0,60).map(([h,t])=>[date(s,h),esc(t)]))
+function overview(a){
+ const r=inspect(s,a),o=open(s,id)
+ return cols(box(asset(id),'<b>'+status(a)+' · '+num(health(a))+'% health</b> <progress value="'+health(a)+'" max="100"></progress><p>'+r[1]+' °C &nbsp; / &nbsp; '+r[2]+' mm/s &nbsp; / &nbsp; '+a.age+' h since service</p>'+btn('Inspect asset','go','Equipment lab')+btn(o?'Review WO '+o.id:'Request work','request',id,'primary')),
+ box('Shift priorities',s.assets.filter(a=>a.stop||health(a)<35||due(a)).sort((a,b)=>Number(b.stop)-Number(a.stop)||health(a)-health(b)).slice(0,5).map(a=>'<div>'+pick(a.i)+' '+status(a)+'</div>').join('')||'No pending exceptions.'),
+ box('Handover','<p>'+esc(s.events[0][1])+'</p>'+btn('Review briefing','go','Shift meeting')+btn('Start training','go','Academy')))+box('Activity log',summary())
+}
+function orders(){
+ return box('Maintenance queue · '+jobs().length+' open','<p>Request → Plan → Authorize → Start → Verify → Close. Job times use elapsed hours from the campaign start. All costs are simulated.</p>'+btn('Request for '+asset(id),'request',id)+btn('Browse assets','go','Asset register')+btn('Check stores','go','Stores'))+
+ jobs().map(o=>{
+ const a=s.assets[o.i],n=o.id
+ return box('WO '+n+' · '+o.kind+' · '+stages[o.state],pick(o.i)+' '+parts[o.part]+' · '+trades[o.part%3]+' · '+o.priority+' priority · Due '+date(s,o.due)+'<p>'+(o.state===0?select('tech'+n,s.staff.map(technician),s.staff.findIndex(t=>t.trade===o.part%3))+field('Hour'+n,s.h,s.h):technician(s.staff[o.tech])+' · '+o.duration+' h · '+date(s,o.when))+'</p>'+
+ ([1,4].includes(o.state)?'<label><input type="checkbox" id="ok'+n+'"> '+(o.state===1?'Simulated permit, isolation and crew qualifications reviewed':'Simulated acceptance test passed and handback approved')+'</label>':'')+
+ (o.state===3?'Complete at '+date(s,o.end):btn(['Plan','Authorize','Start','','Verify and close'][o.state],'work',n,'primary')))
+ }).join('')+box('Work history',table('WO|Asset|Task|State|Start hour|Finish hour|Labor',s.orders.slice().reverse().map(o=>[o.id,tag(o.i),o.kind,stages[o.state],o.start??'—',o.closed??'—',money(o.cost||0)])))
+}
+function equipment(a){
+ const r=inspect(s,a)
+ return box('Asset file · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Request work','request',id,'primary')+btn('Maintenance plan','go','PM plans')+
+ '<p>'+status(a)+' · '+a.hours+' operating h · '+a.fail+' failures · '+a.down+' h unavailable · '+money(a.cost)+' in repair and service labor</p>')+
+ cols(box('Component inspection',table('Assembly|Health|Condition',parts.map((p,i)=>[p,pct(Math.max(0,1-a.wear[i]/100)),i===bad(a)?'Highest wear':'Monitor']))+btn('Investigate','go','Failure analysis')),
+ box('Simulated instrument readings',table('Instrument|Reading|Training alert',[['Temperature',r[1]+' °C','80 °C'],['Vibration',r[2]+' mm/s','4.5 mm/s'],['Oil particles',r[3]+' ppm','150 ppm']])+btn('Condition history','go','Condition monitoring')))
+}
+function report(){
+ const [av,p,q,o,b,r,c]=kpi(s)
+ return box('Campaign to date · '+date(s),btn('Print / PDF','print')+btn('Daily CSV','csv')+btn('Work orders CSV','woCSV')+btn('Word-compatible report','word')+
+ table('Indicator|Value|Basis',[['Availability',pct(av),'Running line-hours / calendar line-hours'],['Performance',pct(p),'Gross tonnes / running capacity'],['Quality',pct(q),'Good / gross tonnes'],['OEE · OOE · TEEP',pct(o),'Continuous 24/7 plan with no exclusions'],['MTBF',num(b)+' h','Running line-hours per failure'],['MTTR',num(r)+' h','Active repair hours per closed repair'],['PM compliance',pct(c),'On-time PM / closed and overdue PM orders'],['Backlog',sum(jobs().map(o=>o.duration||4))+' h','Unplanned requests estimated at 4 h'],['Maintenance per tonne',s.good?money(sum(s.cost)/s.good):'—','Cash spent / good output']]))+
+ cols(...['good','down','cost'].map((k,j)=>box(['Production','Lost time','Cash spent'][j],chart(s.history.slice(-30).map(r=>[r.day/24+1,r[k]]),['Good tonnes','Line-hours','Cumulative $'][j]))))+box('Daily ledger',table('Day beginning|Good t|Lost line-hours|Spend to date',s.history.slice().reverse().map(r=>[date(s,r.day),num(r.good),r.down,money(r.cost)])))
+}
+function render(){
+ const a=s.assets[id],k=kpi(s)
+ $('title').textContent=tab;$('clock').textContent=date(s)+' · H'+s.h
+ $('metrics').innerHTML=['Availability','OEE','Prime output','Failures','Open orders','Funds left'].map((t,i)=>'<div>'+t+'<b>'+[pct(k[0]),pct(k[3]),num(s.good)+' t',s.fail,jobs().length,money(s.budget-sum(s.cost))][i]+'</b></div>').join('')
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===tab))
+ $('plant').hidden=!['Plant overview','Equipment lab'].includes(tab)
+ if(!$('plant').hidden){
+ $('bay').textContent='LINE '+line(id)+'   /   '+names[id%10]
+ $('strip').innerHTML=s.assets.slice(id-id%10,id-id%10+10).map(a=>btn(tag(a.i),'focus',a.i,a.i===id?'active':'')).join('')
+ draw?.(s,id,view)
+ }
+ $('interrupt').checked=s.pause
+ $('page').innerHTML=content(a)
+ save()
+}
+function content(a){
+ switch(tab){
+ case 'Plant overview':return overview(a)
+ case 'Asset register':return box('10 lines · 100 assets · 500 components',table('Equipment|Priority|Health|Run h|Failures|Strategy|Status',s.assets.map(a=>[pick(a.i),a.critical?'A':'B',pct(health(a)/100),a.hours,a.fail,strategies[a.policy],status(a)])))
+ case 'Equipment lab':return equipment(a)
+ case 'Work orders':return orders()
+ case 'Reports':return report()
+ case 'Production':return box('Continuous pipe production · 1.8 t/h per line',field('Load',s.load,60,100)+'% '+btn('Apply load','load')+tip('Higher speed increases wear quadratically. Each line stops when any machine fails or is in repair or verification.')+table('Line|Constraint|Operating hours|Lost capacity (t)',Array.from({length:10},(_,l)=>{
+ const g=s.assets.slice(l*10,l*10+10),b=g.find(a=>a.stop||[3,4].includes(open(s,a.i)?.state));return [l+1,b?pick(b.i):'Clear',g[0].hours,num((s.h-g[0].hours)*1.8)]
+ })))
+ case 'Safety':return box('Safety desk',tip('Training decisions only. Real work requires site procedures and qualified authorization. A failed unit stays locked until verified. Critical PM and repairs require manual clearance.')+table('WO|Equipment|Clearance hour|Status',jobs().map(o=>[o.id,tag(o.i),o.clearance??'Pending',stages[o.state]]))+btn('Review permits','go','Work orders'))
+ case 'PM plans':return box(asset(id),select('policy',strategies,a.policy)+field('Interval',a.interval,24,5000)+' h '+btn('Save plan','pm')+btn('Apply to same machines','fleet')+tip('Condition service triggers below 32% health. Run to failure is restricted to lower-priority equipment. Full service renews the most worn component and removes 24% of remaining wear elsewhere.')+btn(s.auto?'Disable routine automation':'Enable routine automation','auto')+'<p>Automation requests due work and simulates permits and verification for noncritical PM only. Review critical work manually.</p>')+box('Due now',table('Asset|Since service|Policy|Action',s.assets.filter(due).map(a=>[pick(a.i),a.age+' h',strategies[a.policy],btn('Request','request',a.i)])))
+ case 'Planner':case 'Shutdown':return box('Schedule · next 72 hours',btn('Manage work','go','Work orders')+btn('Request due PM','allPM')+table('WO|Equipment|Technician|Start|Duration|72 h window',jobs().map(o=>[o.id,tag(o.i),o.tech<0?'Unassigned':s.staff[o.tech].name,date(s,o.when),o.duration||'—','<div style="width:240px;background:#edf1f6"><div style="background:#13827e;height:15px;margin-left:'+Math.min(100,Math.max(0,o.when-s.h)*100/72)+'%;width:'+Math.min(100,Math.max(0,Math.min(72,o.when-s.h+(o.duration||0))-Math.max(0,o.when-s.h))*100/72)+'%"></div></div>'])))+box('Turnaround scope',field('Line',line(id),1,10)+btn('Request all ten services','shutdown')+'<p>Review each job and align start hours to share downtime. Concurrent jobs need different technicians.</p>')
+ case 'Workforce':return box('Crew board · skill levels 1–3',table('Staff|Trade|Level|Assignment|Training',s.staff.map((t,i)=>[t.name,trades[t.trade],t.skill,t.away>s.h?'Away':jobs().filter(o=>o.tech===i).map(o=>'WO '+o.id).join(' ')||'Free',t.skill<3?btn('Train $600','train',i):'Senior'])))
+ case 'Stores':case 'Purchasing':return box('Maintenance warehouse',table('Part|Stock|Open demand|Unit cost|Status',parts.map((p,i)=>[p,s.stock[i],jobs().filter(o=>o.part===i&&o.state<3).length,money([78,410,105,48,150][i]),s.stock[i]<5?'Reorder':'Available'])))+box('Purchase order',select('part',parts)+field('Quantity',5,1,200)+select('supplier',['Standard · 7 days','Express · 24 h +40%'])+btn('Buy','buy')+table('Part|Qty|Delivery|Cost',s.deliveries.map(d=>[parts[d.part],d.qty,d.received?'Received':date(s,d.eta),money(d.amount)])))
+ case 'Condition monitoring':inspect(s,a);return box(asset(id)+' · daily and inspection readings',btn('Inspect','go','Equipment lab'))+cols(...['Temperature °C','Vibration mm/s','Oil contamination ppm','Health %'].map((n,i)=>box(n,chart(a.readings.slice(-24).map((r,j)=>[j+1,r[i+1]]),n,'Reading'))))+box('Sensor history',table('Hour|°C|mm/s|ppm|Health %',a.readings.slice().reverse()))
+ case 'Finance':return box('Maintenance cash ledger',table('Category|Actual',[...['Service labor','Purchasing','Training','Upgrades'].map((n,i)=>[n,money(s.cost[i])]),['Total',money(sum(s.cost))],['Remaining',money(s.budget-sum(s.cost))],['Lost contribution at $120/t · excluded',money(120*s.down*1.8)]]))+box('Reliability investment · '+asset(id),'Reduce future wear by 35% for $4,500. '+(a.upgraded?'Installed':btn('Upgrade','upgrade')))+box('Investment appraisal',field('Capital',4500)+field('AnnualSavings',1800)+field('Years',5)+field('Rate',8,0,100)+'% '+btn('Calculate NPV','npv')+'<p id="npv"></p>')
+ default:return learning(a)
+ }
+}
+const stageNames=['Fundamentals','Preventive maintenance','Planning','Predictive maintenance','Reliability','Advanced engineering','Leadership']
+function learning(a){
+ switch(tab){
+ case 'Academy':{
+ const [name,q,ans,why,area]=lessons[lesson]
+ return box('Academy · '+s.done.length+' / 70 passed',select('lesson',lessons.map((l,i)=>(s.done.includes(i)?'✓ ':'')+(i+1)+' · '+l[0]),lesson)+btn('Open lesson','lesson')+'<p>Practice in the linked area, then solve the case using the stated assumptions. Enter numbers without units.</p>')+box(stageNames[Math.floor(lesson/10)]+' / '+name,'<p>'+q+'</p>'+field('Answer','',-1e8)+btn('Check answer','answer','','primary')+btn('Practice · '+area,'go',area)+'<p id="feedback"></p>'+(s.done.includes(lesson)?tip(why)+btn('Next lesson','next'):''))
+ }
+ case 'Career':return box(roles[score()],'<p>Earn a promotion for every five different lessons passed and one additional closed order. Grades are local practice records.</p>'+btn('Learn','go','Academy')+table('Rank|Role|Lessons|Closed orders',roles.map((n,i)=>[i+1,n,i*5,i])))
+ case 'Challenges':return box('Management objectives',table('Mission|Target|Current|Result',[
+ ['Restore reliability','Zero failed assets',s.assets.filter(a=>a.stop).length,s.fixed>0&&!s.assets.some(a=>a.stop)],['PM recovery','10 timely services',s.ontime,s.ontime>=10],['Reserve stock','≥5 of every part',Math.min(...s.stock),Math.min(...s.stock)>=5],['Workforce','All skill 3',s.staff.filter(t=>t.skill===3).length,s.staff.every(t=>t.skill===3)],['One-year campaign','120,000 t · OEE ≥85% · within budget',num(s.good)+' t',s.h>=8760&&s.good>=120000&&kpi(s)[3]>=.85&&sum(s.cost)<=s.budget]].map(r=>[...r.slice(0,3),r[3]?'Met':'Open'])))+btn('Review performance','go','Reports')
+ case 'Instructor':return box('Local scenario controls',tip('Shared-device practice. These controls modify this campaign. Save a backup first.')+select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Inject failure','fault')+btn('Remove spares for weakest component','shortage')+'<p>Use Campaigns to distribute the same starting state. Compare saved reports and completed lessons.</p>'+table('Lesson|Result',s.done.map(i=>[lessons[i][0],'Passed'])))
+ case 'Campaigns':return box('Browser save · seed '+s.initial,'<p>Every committed change saves locally. Back up before switching devices or clearing browser data.</p>'+btn('Download backup','backup')+'<label>Restore <input type="file" id="restore" accept=".json"></label>')+box('New campaign','<label>Start date <input type="date" id="start" value="'+s.start+'"></label>'+field('Seed',s.initial)+field('Budget',s.budget)+btn('Start new','new'))
+ case 'Shift meeting':case 'TPM':case 'Failure analysis':return box(tab==='Shift meeting'?'Shift briefing':tab==='TPM'?'Operator improvement board':'Investigation · '+asset(id),'<p>'+jobs().length+' open jobs · '+s.assets.filter(due).length+' due assets · '+s.stock.filter(q=>q<5).length+' parts below minimum</p>'+pick(id)+' · '+parts[bad(a)]+' has highest wear. Confirm cause with evidence.'+btn('Readings','go','Condition monitoring')+'<p><input id="action" placeholder="Finding and follow-up" maxlength="160"> '+select('owner',s.staff.map(technician))+field('Deadline',s.h+24,0)+field('Funding',0,0)+btn('Assign','task')+'</p>'+table('Asset|Finding / action|Owner|Deadline|Budget|Status',s.tasks.map((t,i)=>[tag(t.id),esc(t.text),s.staff[t.owner].name,date(s,t.deadline),money(t.amount),t.closed?'Closed':btn(t.deadline<s.h?'Overdue · close':'Close','close',i)])))+box('Evidence log',summary())
+ case 'FMEA & RCM':return box('Failure Mode and Effects Analysis · '+asset(id),select('failure',parts)+field('Severity',7,1,10)+field('Occurrence',4,1,10)+field('Detection',5,1,10)+btn('Assess','risk')+tip('Risk priority number = S × O × D. Review severe effects independently. Use condition monitoring for detectable wear and interval service for age-related wear. Review hidden protective functions separately.')+table('Asset|Part|S|O|D|RPN|Decision',s.risks.map(r=>[pick(r.i),parts[r.part],...r.x,r.x.reduce((x,y)=>x*y),btn('Review plan','riskPlan',r.i)])))
+ case 'Statistics':case 'Experiments':return box('Weibull age replacement · '+asset(id),'<p>Compare preventive and failure costs including lost contribution. Model assumes independent, as-new renewals. Enter illustrative shape β and scale η or fit the recorded failure intervals.</p>'+field('Shape',3.2)+field('Scale',2500)+field('Preventive',2850)+field('Failure',14500)+btn('Calculate','calc','','primary')+btn('Fit complete intervals','fit')+tip('Observed intervals (h) · '+(a.lives.join(', ')||'No failures yet')+'. Active interval '+a.life+' h is right-censored. Complete-only estimates exclude this interval and may be biased. The simulated wear process includes maintenance effects.')+'<div id="results"></div>')+box('Strategy trial · independent copy',field('Hours',720,1,8760)+btn('Compare policies','compare')+'<p>Compare three policies on identical starting equipment over the selected horizon. For this trial, service is instantaneous, PM costs $2,850 and failures cost $14,500. Campaign funds stay unchanged.</p><div id="comp"></div>')
+ default:return ''
+ }
+}
+function calc(fit){
+ const lives=s.assets[id].lives.filter(v=>v>0)
+ if(fit){
+ if(new Set(lives).size<2)return note('Two distinct positive intervals are required.')
+ const ln=lives.map(Math.log),max=Math.max(...ln)
+ let lo=.01,hi=100
+ for(let i=0;i<70;i++){
+ const b=(lo+hi)/2,w=ln.map(x=>Math.exp(b*(x-max)))
+ if(sum(w.map((v,j)=>v*ln[j]))/sum(w)-mean(ln)>1/b)hi=b;else lo=b
+ }
+ $('Shape').value=lo;$('Scale').value=Math.exp(max+Math.log(mean(ln.map(x=>Math.exp(lo*(x-max)))))/lo)
+ }
+ const b=val('Shape'),e=val('Scale'),p=val('Preventive'),f=val('Failure')
+ if(![b,e,p,f].every(x=>x>0&&Number.isFinite(x)))return note('Use positive parameters.')
+ const data=Array.from({length:40},(_,i)=>renewal(b,e,p,f,(i+1)*e/16))
+ const best=data.reduce((a,b)=>a[2]<b[2]?a:b)
+ $('results').innerHTML=tip('Lowest tested cost · '+num(best[0])+' h at $'+num(best[2],3)+'/operating h. B10 life '+num(e*(-Math.log(.9))**(1/b))+' h. Check the tested bounds before adopting an interval.')+
+ '<p>R(t) = exp[−(t/η)ᵝ]. Cost rate = [CₚR(T) + C𝒻(1 − R(T))] / ∫₀ᵀ R(t) dt.</p>'+cols(chart(data.map(r=>[num(r[0]),r[2]]),'Cost per operating hour ($)','Interval (h)'),chart(data.map(r=>[num(r[0]),100*r[1]]),'Survival (%)','Age (h)'))+table('Interval h|R(T)|Cost / h|Expected uptime h',data.map(r=>[num(r[0]),pct(r[1]),num(r[2],3),num(r[3])]))
+}
+function download(name,content,type='text/plain'){
+ const a=document.createElement('a');a.download='ReliabilityWorks-'+s.h+'-'+name;a.href=URL.createObjectURL(new Blob([content],{type}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const halt=()=>{clearTimeout(timer);timer=null;$('play').textContent='▶ Run'}
+function run(hours){
+ halt();remaining=hours
+ const timed=hours===Infinity,n=timed?Math.max(1,val('speed')):48
+ function tick(){
+ let stopped=false
+ for(let j=0;j<n&&remaining>0;j++){remaining--;if(step(s)){stopped=true;break}}
+ if(stopped||remaining===0){halt();note(stopped?'Paused for review · '+s.events[0][1]:'Period complete · See Reports for your results.')}
+ else timer=setTimeout(tick,timed?(val('speed')?1000:3600000):20)
+ render()
+ }
+ $('play').textContent='Running'
+ timer=setTimeout(tick,timed?(val('speed')?1000:3600000):0)
+}
+$('play').onclick=()=>run(Infinity)
+$('pause').onclick=()=>{halt();note('Paused at '+date(s))}
+$('advance').onclick=()=>run(val('span'))
+$('span').innerHTML=[1,8,24,168,720,2160,8760,43800,87600].map((h,i)=>'<option value="'+h+'">'+['Hour','Shift · 8 h','Day','Week','30 days','90 days','Year','5 years','10 years'][i]+'</option>').join('')
+$('interrupt').onchange=()=>{s.pause=$('interrupt').checked;save()}
+$('view').onclick=()=>{view=view===1?0:1;render()}
+$('zoom').onclick=()=>{view=view===2?0:2;render()}
+document.querySelector('nav').innerHTML=Object.entries(groups).map(([g,n])=>'<small>'+g+'</small>'+n.map(t=>btn(t,'go',t)).join('')).join('')
+document.addEventListener('focusin',e=>{if(e.target.closest('#page')&&timer){halt();note('Clock paused for editing.')}})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return
+ const {a,v}=b.dataset,i=+v
+ halt();note('')
+ const unit=s.assets[id]
+ switch(a){
+ case 'go':tab=v;break
+ case 'asset':case 'focus':case 'riskPlan':id=i;tab=a==='asset'?'Equipment lab':a==='focus'?'Plant overview':'PM plans';break
+ case 'pick':id=val('equipment');break
+ case 'request':request(s,i);tab='Work orders';break
+ case 'work':note(action(s,s.orders[i-1],+$('tech'+i)?.value,+$('Hour'+i)?.value,$('ok'+i)?.checked));break
+ case 'load':if(val('Load')>=60&&val('Load')<=100)s.load=val('Load');else note('Choose 60 to 100%.');break
+ case 'auto':s.auto=!s.auto;break
+ case 'allPM':s.assets.filter(due).forEach(a=>request(s,a.i));tab='Work orders';break
+ case 'shutdown':if(!Number.isInteger(val('Line'))||val('Line')<1||val('Line')>10)return note('Choose line 1–10.')
+ s.assets.filter(a=>line(a.i)===val('Line')).forEach(a=>request(s,a.i));tab='Work orders';break
+ case 'pm':case 'fleet':{
+ const p=val('policy'),n=val('Interval')
+ if(n<24||n>5000||!Number.isInteger(n)||unit.critical&&p===2)return note('Use 24–5000 hours and a proactive policy for critical assets.')
+ s.assets.filter(t=>a==='pm'?id===t.i:t.i%10===id%10).forEach(t=>{t.policy=p;t.interval=n});log(s,asset(id)+' maintenance policy updated');note('Plan saved.');break
+ }
+ case 'train':s.staff[i].skill++;s.cost[2]+=600;break
+ case 'buy':if(!Number.isInteger(val('Quantity'))||val('Quantity')<1||val('Quantity')>200)return note('Use 1–200 whole units.')
+ buy(s,val('part'),val('Quantity'),val('supplier'));break
+ case 'upgrade':unit.upgraded=true;s.cost[3]+=4500;break
+ case 'npv':{
+ const n=val('Years'),r=val('Rate')/100
+ if(!(n>0&&n<=100&&r>=0))return note('Check inputs.')
+ $('npv').textContent='Net present value '+money(val('AnnualSavings')*(r?(1-(1+r)**-n)/r:n)-val('Capital'));return
+ }
+ case 'task':if(!$('action').value.trim()||val('Funding')<0||val('Deadline')<s.h)return note('Enter a finding, a future deadline and nonnegative funding.')
+ s.tasks.push({id,text:$('action').value,owner:val('owner'),deadline:val('Deadline'),amount:val('Funding')});break
+ case 'close':s.tasks[i].closed=true;break
+ case 'risk':{
+ const x=['Severity','Occurrence','Detection'].map(val)
+ if(!x.every(n=>Number.isInteger(n)&&n>=1&&n<=10))return note('Ratings run from 1 to 10.')
+ s.risks.push({i:id,part:val('failure'),x});break
+ }
+ case 'lesson':lesson=val('lesson');break
+ case 'next':lesson=(lesson+1)%lessons.length;break
+ case 'answer':if(!$('Answer').value||Math.abs(val('Answer')-Number(lessons[lesson][2]))>.001){$('feedback').textContent='Review the method · '+lessons[lesson][3];return}
+ if(!s.done.includes(lesson))s.done.push(lesson);note('Correct · lesson passed.');break
+ case 'fault':case 'shortage':id=val('equipment');if(a==='fault')fault(s,s.assets[id]);else s.stock[bad(s.assets[id])]=0;tab='Plant overview';break
+ case 'new':if(!$('start').value||val('Budget')<=0||!confirm('Replace this local campaign? Download a backup first to keep it.'))return
+ s=create($('start').value,val('Seed'));s.budget=val('Budget');id=3;tab='Plant overview';break
+ case 'backup':return download('campaign.json',JSON.stringify(s),'application/json')
+ case 'print':return window.print()
+ case 'word':return download('report.doc','<meta charset="utf-8"><h1>ReliabilityWorks</h1>'+report().replace(/<button.*?<\/button>/g,''),'application/msword')
+ case 'csv':return download('daily.csv',['Day start,Good tonnes,Lost line hours,Cumulative cost',...s.history.map(d=>[date(s,d.day),d.good,d.down,d.cost].join(','))].join('\n'),'text/csv')
+ case 'woCSV':return download('work.csv',['Order,Asset,Type,State,Requested,Started,Closed,Labor',...s.orders.map(o=>[o.id,tag(o.i),o.kind,stages[o.state],o.at,o.start,o.closed,o.cost].join(','))].join('\n'),'text/csv')
+ case 'calc':case 'fit':return calc(a==='fit')
+ case 'compare':{
+ const h=val('Hours');if(!Number.isInteger(h)||h<1||h>8760)return note('Choose 1–8760 hours.')
+ $('comp').innerHTML=table('Policy|PM|Failures|Cost',strategies.map((name,policy)=>{
+ const copy=structuredClone(unit),stream={seed:s.initial}
+ let pm=0,f=0
+ for(let j=0;j<h;j++){
+ copy.age++;copy.policy=policy
+ copy.wear=copy.wear.map(w=>w+.014+.023*random(stream))
+ const fail=random(stream)<.000003+.00075*((100-health(copy))/100)**6||health(copy)===0
+ if(fail||due(copy)){if(fail)f++;else pm++;copy.age=0;copy.wear=parts.map(()=>0)}
+ }
+ return [name,pm,f,money(pm*2850+f*14500)]
+ }));return
+ }
+ }
+ render()
+ if(['go','asset','request','riskPlan'].includes(a))window.scrollTo(0,0)
+})
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='restore'||!e.target.files.length)return
+ try{
+ const t=JSON.parse(await e.target.files[0].text())
+ if(t.v!==1||t.assets.length!==100||!/^\d{4}-\d\d-\d\d$/.test(t.start)||/[<>&]/.test(JSON.stringify(t))||!Object.keys(create()).every(k=>k in t))throw Error()
+ if(!confirm('Restore over the current campaign?'))return
+ const old=s
+ try{s=t;tab='Plant overview';render()}catch{s=old;render();throw Error()}
+ }catch{note('Cannot restore this backup. Use an unedited ReliabilityWorks JSON file.')}
+})
+render()
+import('./plant.mjs').then(({factory})=>{
+ draw=factory($('mill'),i=>{id=Math.floor(id/10)*10+i;render()});render()
+}).catch(()=>{$('mill').hidden=true;note('3D unavailable. Select equipment using the line buttons.')})
