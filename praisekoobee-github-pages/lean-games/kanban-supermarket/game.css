@@ -7,3 +7,12 @@
 
 /* Dense control-room layout keeps playback above the scene and maintains the large plant view. */
 @media(min-width:781px){h1{font-size:clamp(1.6rem,2.7vw,2.35rem)}.topbar{padding-block:7px}.intro{margin:0 0 11px}.intro p:not(.kicker){margin-top:4px}.missionbar{padding:8px 11px;margin-bottom:9px}.missions{margin-bottom:4px}.kpis>div{padding:8px 10px}.stage{height:clamp(390px,37vw,520px)}.scene-header{margin-bottom:0}}
+
+/* Larger, calmer factory frame with short accessible inspection controls. */
+.stage{background:#43515b}
+.camera button[aria-pressed="true"]{background:#e2c48a;color:#211a10;border-color:#e2c48a}
+#zoom-in,#zoom-out{min-width:36px;font-size:1rem;font-weight:750;padding:4px 8px}
+@media(min-width:781px){.stage{height:clamp(480px,44vw,650px)}}
+@media(max-width:780px){.stage{height:clamp(430px,65vw,540px)}}
+@media(max-width:500px){.stage{height:460px}.camera{gap:3px;left:6px;right:6px;top:6px}.camera button{min-height:34px}#zoom-in,#zoom-out{min-width:34px}}
+.stage:fullscreen,.stage.expanded{height:100vh}

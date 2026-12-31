@@ -4,16 +4,16 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 export function createScene(stage,canvas){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
- const scene=new THREE.Scene();scene.background=new THREE.Color(0xcbd5d9);scene.fog=new THREE.Fog(0xcbd5d9,155,240);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x43515b);scene.fog=new THREE.Fog(0x43515b,165,250);
  const camera=new THREE.PerspectiveCamera(39,1,.1,260);
  const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.12;controls.minDistance=9;controls.maxDistance=170;controls.maxPolarAngle=Math.PI*.48;controls.screenSpacePanning=true;
  const root=new THREE.Group();scene.add(root);
- scene.add(new THREE.HemisphereLight(0xf4f8ff,0x6e716d,2.0));
- const sun=new THREE.DirectionalLight(0xffeed4,2.5);sun.position.set(-17,35,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-28,right:28,top:19,bottom:-19,near:1,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);
- const fill=new THREE.DirectionalLight(0xd5e9ff,.7);fill.position.set(15,15,-12);scene.add(fill);
+ scene.add(new THREE.HemisphereLight(0xf4f8ff,0x6e716d,1.5));
+ const sun=new THREE.DirectionalLight(0xffeed4,2.25);sun.position.set(-17,35,20);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-28,right:28,top:19,bottom:-19,near:1,far:70});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xd5e9ff,.9);fill.position.set(15,15,-12);scene.add(fill);
  const materials=new Map(),geom=new Map();
  function m(c,r=.7,metal=0){let k=c+'|'+r+'|'+metal;if(!materials.has(k))materials.set(k,new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal}));return materials.get(k)}
  const steel=m(0x56646d,.4,.65),rackBlue=m(0x345777,.55,.38),orange=m(0xc86f29,.6,.25),yellow=m(0xe5b840,.65,.14),rubber=m(0x292e32,.95),wall=m(0xc6cdcb,.85),metalLight=m(0xadb9bb,.48,.5),white=m(0xe7e8e2,.58),wood=m(0xa37c50,.85),glass=m(0x9ec7d8,.2,.3),cyan=m(0x3e7ab4,.52,.23),bronze=m(0xc58831,.52,.22);
@@ -39,12 +39,12 @@ export function createScene(stage,canvas){
  for(let x=-19;x<-12;x+=.9)paintRect(.35,1.7,x,1.1,0xf2d054);
  // Label sprites legible from any orbit preset, actual stock labels update.
  function label(parent,x,y,z,text,sub='',color='#263943',size=3.7){const t=canvasTex(512,128,(g,w,h)=>{});const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:t.tex,depthTest:false,transparent:true}));sprite.position.set(x,y,z);sprite.scale.set(size,size*.25,1);sprite.renderOrder=12;parent.add(sprite);
- const update=(a,b='')=>{let g=t.ctx;g.clearRect(0,0,512,128);g.fillStyle=color;g.fillRect(0,4,512,120);g.fillStyle='#e8c66d';g.fillRect(0,4,9,120);g.fillStyle='#ffffff';g.textAlign='center';g.font='700 35px Arial';g.fillText(a,256,b?44:78);if(b){g.fillStyle='#d8e6e9';g.font='500 25px Arial';g.fillText(b,256,94)}t.tex.needsUpdate=true};update(text,sub);return {sprite,update}}
+ const update=(a,b='')=>{let g=t.ctx;g.clearRect(0,0,512,128);g.fillStyle=color;g.fillRect(0,2,512,124);g.fillStyle='#e8c66d';g.fillRect(0,2,12,124);g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';function fit(str,weight,max,y){let px=max;g.font=weight+' '+px+'px Arial';while(g.measureText(str).width>475&&px>21){px--;g.font=weight+' '+px+'px Arial'}g.fillText(str,261,y)}fit(a,'700',51,b?36:64);if(b){g.fillStyle='#f5f2e8';fit(b,'600',36,94)}t.tex.needsUpdate=true};update(text,sub);return {sprite,update}}
  const labels={
-  prod:label(root,-16,5.9,-3,'01  RECEIVING','Upstream supply','#263943',5.4),
-  sup:label(root,-5,5.9,-3,'02  SUPERMARKET','Full containers','#263943',5.5),
-  line:label(root,7.5,5.9,-3,'03  LINE-SIDE','Withdrawal loop','#263943',5.4),
-  customer:label(root,17,5.9,-3,'04  CUSTOMER','Finished orders','#263943',4.8)
+  prod:label(root,-16,6.25,-3.4,'01  RECEIVING','Upstream supply','#1c3342',7.0),
+  sup:label(root,-5,6.25,-3.4,'02  SUPERMARKET','Full containers','#1c3342',7.6),
+  line:label(root,7.5,6.25,-3.4,'03  LINE-SIDE','Withdrawal loop','#1c3342',7.0),
+  customer:label(root,17,6.25,-3.4,'04  CUSTOMER','Finished orders','#1c3342',6.6)
  };
  // Dock door panel and trailer, shipping dock safety bumper.
  box(root,6.1,5.2,.12,-17,2.6,-10.92,m(0x44555e,.55,.4));for(let y=.35;y<5.0;y+=.37)box(root,5.8,.06,.09,-17,y,-10.81,metalLight,false);
@@ -65,7 +65,7 @@ export function createScene(stage,canvas){
  for(let j=0;j<8;j++){let xp=-w/2+.36+(w-.72)*j/7;let b=group(g,xp,y+.09,0);let clr=sku===0?cyan:bronze;box(b,.49,.43,1.23,0,.23,0,clr);box(b,.52,.065,1.26,0,.46,0,metalLight,false);box(b,.29,.13,.035,0,.25,.64,white,false);box(b,.12,.08,.038,0,.25,.662,steel,false);bins.push(b)}
  }
  for(let a of [-w/2,w/2]){box(g,.22,.18,1.7,a,3.99,0,rackBlue);box(g,.12,.12,1.72,a,1.0,0,rackBlue)}
- let l=label(g,0,4.42,.2,sku?'SKU B':'SKU A','Container rack',sku?'#885921':'#305c83',w*.72);
+ let l=label(g,0,4.42,.2,sku?'SKU B':'SKU A','Container rack',sku?'#775014':'#23537c',w*.92);
  return {g,bins,l}
  }
  const supply=[rack(-8.5,-4.6,5.2,0),rack(-2.5,-4.6,5.2,1)],line=[rack(4.8,-3.7,4.3,0),rack(9.8,-3.7,4.3,1)];
@@ -100,9 +100,32 @@ export function createScene(stage,canvas){
  // Forklift bringing supplier stock to supermarket.
  const fork=group(root,-13,0,2.1);box(fork,1.8,.72,1.22,0,.54,0,orange);box(fork,1.1,.95,1.15,-.22,1.37,0,steel);box(fork,1.2,.1,1.28,-.22,1.96,0,yellow);box(fork,.11,2.2,.14,.8,1.15,-.55,steel);box(fork,.11,2.2,.14,.8,1.15,.55,steel);box(fork,.15,.12,.9,.98,.45,0,steel);for(let z of [-.31,.31])box(fork,1.2,.1,.12,1.44,.42,z,steel);for(let x of [-.58,.65])for(let z of [-.64,.64])wheel(fork,x,z,.31);const forkLoad=box(fork,.96,.46,.88,1.56,.75,0,cyan);forkLoad.visible=false;
  let currentView='overview',lastT=-1,active=true,raf=0,tugStart=-Infinity,forkStart=-Infinity,dirty=true;
- const views={overview:[[34,28,39],[0,1.3,-1.7]],dock:[[-24,14,20],[-15,1.6,-4]],super:[[-10,15,21],[-4.5,1.7,-4]],line:[[18,14,22],[8,1.8,-2]]};
- function view(which){currentView=which in views?which:'overview';let [p,t]=views[currentView];let aspect=Math.max(.35,(stage.clientWidth||900)/(stage.clientHeight||450));let scale=Math.max(1,(currentView==='overview'?1.45:1.08)/aspect);controls.target.set(...t);camera.position.set(...p).sub(controls.target).multiplyScalar(scale).add(controls.target);controls.update();dirty=true;queue()}
- function resize(){if(!active)return;const w=stage.clientWidth||900,h=stage.clientHeight||450;renderer.setSize(w,h,false);const changed=Math.abs(camera.aspect-w/h)>.16;camera.aspect=w/h;camera.updateProjectionMatrix();if(changed)view(currentView);dirty=true;queue()}
+ // Fit the actual floor and the selected work zone to the canvas aspect.
+ // The overview keeps the entire milk-run lane, wall and labels inside frame;
+ // close-up presets are intentionally limited to their working area.
+ const views={
+  overview:{direction:[.42,.64,1],bounds:[[-22.6,-.25,-11.5],[22.6,7.8,11.5]],margin:[.94,.81]},
+  dock:{direction:[-.36,.48,1],bounds:[[-22.3,0,-10.5],[-10,7.5,3.4]],margin:[.88,.78]},
+  super:{direction:[.22,.48,1],bounds:[[-12,0,-7.2],[1.7,7.3,2.7]],margin:[.9,.78]},
+  line:{direction:[.27,.5,1],bounds:[[1.8,0,-6.3],[17,7.3,4.0]],margin:[.9,.78]},
+  customer:{direction:[.42,.46,1],bounds:[[12,0,-10.6],[22,7.3,2.6]],margin:[.88,.78]}
+ };
+ function fitView(which){
+  const v=views[which],lo=new THREE.Vector3(...v.bounds[0]),hi=new THREE.Vector3(...v.bounds[1]);
+  const target=lo.clone().add(hi).multiplyScalar(.5),dir=new THREE.Vector3(...v.direction).normalize();
+  const right=new THREE.Vector3(0,1,0).cross(dir).normalize(),up=dir.clone().cross(right).normalize();
+  const tv=Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)),th=tv*Math.max(.35,camera.aspect);
+  let dist=0;
+  for(let x of [lo.x,hi.x])for(let y of [lo.y,hi.y])for(let z of [lo.z,hi.z]){
+   const q=new THREE.Vector3(x,y,z).sub(target);
+   dist=Math.max(dist,q.dot(dir)+Math.max(Math.abs(q.dot(right))/(th*v.margin[0]),Math.abs(q.dot(up))/(tv*v.margin[1])));
+  }
+  controls.target.copy(target);camera.position.copy(target).addScaledVector(dir,dist+.35);
+  controls.maxDistance=Math.max(170,dist*1.5);controls.update();dirty=true;queue();
+ }
+ function view(which){currentView=which in views?which:'overview';fitView(currentView)}
+ function zoom(scale){const delta=camera.position.clone().sub(controls.target),distance=THREE.MathUtils.clamp(delta.length()*scale,controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).addScaledVector(delta.normalize(),distance);controls.update();dirty=true;queue()}
+ function resize(){if(!active)return;const w=stage.clientWidth||900,h=stage.clientHeight||450;renderer.setSize(w,h,false);const changed=Math.abs(camera.aspect-w/h)>.12;camera.aspect=w/h;camera.updateProjectionMatrix();if(changed)fitView(currentView);dirty=true;queue()}
  const observer=new ResizeObserver(resize);observer.observe(stage);
  controls.addEventListener('change',()=>{dirty=true;queue()});
  function anim(time){
@@ -134,5 +157,5 @@ export function createScene(stage,canvas){
  }
  function setVisible(on){active=on;if(!on&&raf){cancelAnimationFrame(raf);raf=0}if(on){resize();dirty=true;queue()}}
  window.addEventListener('resize',resize);view('overview');resize();queue();
- return{update,view,resize,setVisible};
+ return{update,view,zoom,resize,setVisible};
 }

@@ -44,6 +44,7 @@ with sync_playwright() as pw:
    p.add_init_script("localStorage.setItem('pk-other-progress','preserve')")
    p.goto(base+'?theme='+theme+'&view=2d',wait_until='domcontentloaded');initial(p);assert_fit(p,width)
    assert p.locator('#map').is_visible() and p.locator('#scene').is_hidden()
+   assert p.locator('[data-view="overview"]').is_disabled() and p.locator('#zoom-in').is_disabled() and p.locator('#zoom-out').is_disabled()
    assert p.evaluate("document.documentElement.dataset.theme||'dark'")==theme
    assert p.locator('#formula-rows').inner_text().find('Production 5')>=0
    setup(p,cfgs[0]);p.locator('#step').click()
@@ -78,13 +79,21 @@ with sync_playwright() as pw:
  # Actual software-rendered WebGL on desktop and phone; switch 2D and
  # expanded scene, execute a native step, verify no errors or overflow.
  b=pw.chromium.launch(executable_path=BROWSER,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
- for width in [390,1440]:
+ for width,theme in [(390,'dark'),(768,'light'),(1009,'dark'),(1440,'light'),(1920,'dark')]:
   c=b.new_context(viewport={'width':width,'height':960})
   p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-  p.goto(base+'?theme=dark');initial(p)
+  p.goto(base+'?theme='+theme);initial(p)
   assert '3D' in p.locator('#scene-status').inner_text(),p.locator('#scene-status').inner_text()
   assert p.locator('#scene').is_visible()
-  p.locator('[data-view="dock"]').click();p.locator('[data-view="line"]').click();p.locator('[data-view="overview"]').click();p.locator('#step').click()
+  p.locator('[data-view="dock"]').click();p.locator('[data-view="line"]').click()
+  p.locator('[data-view="customer"]').click()
+  assert p.locator('[data-view="customer"]').get_attribute('aria-pressed')=='true'
+  p.locator('#zoom-in').click();p.locator('#zoom-out').click()
+  p.locator('[data-view="super"]').click()
+  p.locator('[data-view="overview"]').click()
+  assert p.locator('[data-view="overview"]').get_attribute('aria-pressed')=='true'
+  assert p.locator('#scene').evaluate('(e)=>e.width>0 && e.height>0')
+  p.locator('#step').click()
   p.locator('#switch-map').click();assert p.locator('#map').is_visible();p.locator('#switch-map').click();assert p.locator('#scene').is_visible()
   p.locator('#fullscreen').click();p.wait_for_function("document.fullscreenElement || document.querySelector('#stage').classList.contains('expanded')")
   p.locator('#fullscreen').click();p.wait_for_function("!document.fullscreenElement && !document.querySelector('#stage').classList.contains('expanded')")
@@ -93,5 +102,5 @@ with sync_playwright() as pw:
    # Capture real rendered scene with original 3D state and camera controls.
    p.once('dialog',lambda d:d.accept());p.locator('#reset').click()
   no_errors(errors);c.close()
- print('PASS actual SwiftShader WebGL desktop + phone, camera presets, 2D toggle and expanded return')
+ print('PASS five actual SwiftShader WebGL layouts, all camera presets, zoom, 2D toggle and expanded return')
  b.close()
