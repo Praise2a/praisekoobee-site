@@ -1,0 +1,43 @@
+/* Learning Hub role pathways; scoped to the existing #pathways section. */
+#pathways .path-intro{max-width:76ch;margin-top:10px}
+#pathways .path-selector{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px;padding:0}
+#pathways .path-selector a{display:inline-flex;align-items:center;padding:9px 13px;min-height:44px;border:1px solid var(--line);border-radius:4px;font-size:.88rem;text-decoration:none;color:var(--paper)}
+#pathways .path-selector a:hover{border-color:var(--accent);color:var(--accent)}
+#pathways .path-disclaimer{color:var(--t3);font-size:.93rem;line-height:1.6;background:var(--panel);border-left:3px solid var(--accent);padding:12px 15px;margin:0 0 24px;max-width:95ch}
+#pathways .path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#pathways .path-card{min-width:0;scroll-margin-top:100px;border:1px solid var(--line);background:var(--panel);padding:clamp(16px,2.2vw,25px);border-radius:6px;overflow-wrap:anywhere}
+#pathways .path-card:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#pathways .path-badge{font-size:.74rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin:0 0 6px}
+#pathways .path-card h3{margin:0 0 6px;font-size:clamp(1.45rem,2vw,1.8rem);line-height:1.15;color:var(--paper)}
+#pathways .path-purpose{margin:0 0 14px;color:var(--t3);font-size:.95rem}
+#pathways .path-goal{margin:0 0 16px;color:var(--paper);font-size:.95rem;line-height:1.55}
+#pathways .path-goal strong,#pathways .path-next strong{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+#pathways .path-start{border-top:1px solid var(--line);padding-top:12px}
+#pathways .path-start>span{display:block;color:var(--t3);font-size:.79rem;margin-bottom:4px}
+#pathways .path-start>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+#pathways .path-progress{font-size:.82rem;padding:7px 9px;border-left:2px solid var(--accent);color:var(--paper);margin:3px 0 10px;line-height:1.45}
+#pathways .path-progress[hidden]{display:none}
+#pathways .path-details{border-top:1px solid var(--line);margin-top:8px}
+#pathways .path-details summary{min-height:44px;padding:11px 0;cursor:pointer;color:var(--paper);font-size:.95rem;font-weight:600;line-height:1.45}
+#pathways .path-details summary::marker{color:var(--accent)}
+#pathways .path-details[open] summary{border-bottom:1px solid var(--line)}
+#pathways .path-sequence{list-style:none;counter-reset:path-step;margin:6px 0 15px;padding:0}
+#pathways .path-sequence li{counter-increment:path-step;display:grid;grid-template-columns:minmax(85px,102px) minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:14px 0;align-items:start}
+#pathways .path-step-kind{font-size:.76rem;letter-spacing:.04em;font-weight:600;text-transform:uppercase;color:var(--t3);line-height:1.45}
+#pathways .path-step-kind::before{content:counter(path-step);display:block;width:25px;height:25px;line-height:25px;text-align:center;border:1px solid var(--accent);color:var(--paper);border-radius:50%;margin-bottom:5px;font-size:.78rem}
+#pathways .path-sequence li a,#pathways .path-next a{font-weight:600;color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+#pathways .path-sequence p,#pathways .path-exercise p{font-size:.9rem;line-height:1.55;margin:6px 0;color:var(--t3)}
+#pathways .path-related{font-size:.85rem;line-height:1.7;color:var(--t3);margin-top:8px}
+#pathways .path-related a{font-weight:500}
+#pathways .path-mark{font-size:.75rem;display:inline;line-height:1.5;font-weight:600;color:var(--paper)}
+#pathways .path-exercise{margin-top:14px;padding:12px 13px;border:1px solid var(--line);border-left:3px solid var(--accent)}
+#pathways .path-exercise h4{margin:0;font-size:.94rem;color:var(--paper);font-weight:600}
+#pathways .path-exercise p{margin-bottom:0}
+#pathways .path-next{margin:16px 0 0;display:grid;gap:4px}
+#pathways .path-next a{min-height:44px;display:inline-flex;align-items:center}
+#pathways .path-special{margin-top:34px;border-top:1px solid var(--line);padding-top:25px}
+#pathways .path-special>h3{font-size:clamp(1.45rem,2vw,1.9rem);margin:4px 0 8px}
+#pathways .path-special>p:not(.eyebrow){color:var(--t3);margin:0 0 18px}
+#pathways a:focus-visible,#pathways summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:800px){#pathways .path-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#pathways .path-selector a{font-size:.84rem;padding:8px 10px}#pathways .path-sequence li{grid-template-columns:minmax(0,1fr);gap:5px}#pathways .path-step-kind::before{display:inline-block;margin:0 7px 0 0;vertical-align:middle}}
