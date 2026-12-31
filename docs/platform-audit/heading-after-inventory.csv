@@ -1,0 +1,348 @@
+route,html_lang,title,noindex,h1_count,main_heading_jump_review_count,image_count,image_missing_alt,missing_og_image
+/about/,en,About Praise Koobee | Operational Excellence and Strategy Execution,False,1,0,1,0,False
+/advisory/,en,Operational Excellence Advisory and Strategy Execution | Praise Koobee,False,1,0,0,0,False
+/assessment/,en,Operational Excellence Self-Assessment | Praise Koobee,False,1,0,0,0,False
+/consulting/change/,en,Change management and transformation | Praise Koobee,False,1,1,0,0,False
+/consulting/digital/,en,"Digital, technology and innovation | Praise Koobee",False,1,1,0,0,False
+/consulting/execution/,en,Performance management and execution | Praise Koobee,False,1,1,0,0,False
+/consulting/finance/,en,Finance and value creation | Praise Koobee,False,1,1,0,0,False
+/consulting/growth/,en,Growth and portfolio | Praise Koobee,False,1,1,0,0,False
+/consulting/,en,Industry Toolkits | Consulting Frameworks Explained,False,1,0,0,0,False
+/consulting/marketing/,en,"Marketing, customer and pricing | Praise Koobee",False,1,1,0,0,False
+/consulting/operations/,en,"Operations, lean, quality and supply chain | Praise Koobee",False,1,1,0,0,False
+/consulting/organization/,en,Organization and operating model | Praise Koobee,False,1,1,0,0,False
+/consulting/people/,en,"People, talent and leadership | Praise Koobee",False,1,1,0,0,False
+/consulting/problem-solving/,en,Problem solving and structured thinking | Praise Koobee,False,1,1,0,0,False
+/consulting/risk/,en,"Risk, governance and ESG | Praise Koobee",False,1,1,0,0,False
+/consulting/strategy/,en,Corporate and competitive strategy | Praise Koobee,False,1,1,0,0,False
+/contact/,en,Contact Praise Koobee | Operational Excellence and Strategy Execution,False,1,0,0,0,False
+/frameworks/4d-approach/,en,4D Capital Revalidation Protocol (4D Approach),False,1,0,0,0,False
+/frameworks/dift-index/,en,DIFT Downtime Index | Manufacturing Downtime Prioritization,False,1,0,0,0,False
+/frameworks/g-framework/,en,Dual-Funnel Stage-Gate System (G-Framework) | Praise Koobee,False,1,0,0,0,False
+/frameworks/higher-sid/,en,Connected-Plant Maturity Model (H.I.G.H.E.R. S.I.D.),False,1,0,0,0,False
+/frameworks/,en,The Koobee Method | Operational Excellence Frameworks,False,1,0,0,0,False
+/frameworks/petrol/,en,G2 Readiness Filter (PETROL) | Project Feasibility at G2,False,1,0,0,0,False
+/frameworks/post-at-lab/,en,Actionable KPI Architecture (POST AT LAB),False,1,1,0,0,False
+/frameworks/profit/,en,One-Page Gate Case (PROFIT) | Capital Project Business Cases,False,1,0,0,0,False
+/frameworks/scale/,en,Mix-Adjusted Yield Targets | SCALE Framework,False,1,0,0,0,False
+/,en,Praise Koobee | Operational Excellence and Strategy Execution,False,1,0,5,0,False
+/leadership-case-studies/,en,Leadership Case Studies | Praise Koobee,False,1,0,0,0,False
+/leadership-case-studies/portfolio-management/,en,"Leading a portfolio of 1,200+ improvement projects | Praise Koobee",False,1,0,0,0,False
+/leadership-case-studies/strategy-deployment/,en,Standardizing KPI reporting across eight mills | Praise Koobee,False,1,0,0,0,False
+/leadership-case-studies/team-development/,en,Building and leading an operational excellence team of five | Praise Koobee,False,1,0,0,0,False
+/lean-games/5s-workplace/help.html,en,5S Workplace Transformation | Helper Guide,False,1,0,0,0,False
+/lean-games/5s-workplace/,en,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",False,1,0,0,0,False
+/lean-games/doe-lab/help.html,en,DOE Lab Help Guide | Engineering Lab,False,1,0,0,0,False
+/lean-games/doe-lab/,en,DOE Lab | Industrial design of experiments simulator | Praise Koobee,False,1,0,0,0,False
+/lean-games/heijunka-production-leveling/help.html,en,Helper Guide | Heijunka Production Leveling Challenge,False,1,0,0,0,False
+/lean-games/heijunka-production-leveling/,en,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,False,1,0,0,0,False
+/lean-games/help.html,en,Lean Games · Help Guides | Praise Koobee,False,1,0,0,0,False
+/lean-games/,en,Lean Manufacturing Games | Interactive 3D Simulations,False,1,1,10,0,False
+/lean-games/inference-lab/help.html,en,Help Guide · Hypothesis Testing & Regression Lab,False,1,0,0,0,False
+/lean-games/inference-lab/,en,Hypothesis Testing & Regression Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/jidoka-andon/help.html,en,Jidoka at the Andon | Helper Guide,False,1,0,0,0,False
+/lean-games/jidoka-andon/,en,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,False,1,0,0,0,False
+/lean-games/lean-factory-floor/help.html,en,Lean Factory Floor Helper Guide | Lean Games,False,1,0,0,0,False
+/lean-games/lean-factory-floor/,en,Lean Factory Floor: a 3D line simulation. | Praise Koobee,False,1,0,0,0,False
+/lean-games/monte-carlo-lab/help.html,en,Help Guide | Monte Carlo Simulation & Risk,False,1,0,0,0,False
+/lean-games/monte-carlo-lab/,en,Monte Carlo Simulation & Risk Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/msa-lab/help.html,en,Measurement System Analysis Lab · Help Guide,False,1,0,0,0,False
+/lean-games/msa-lab/,en,Measurement System Analysis Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/oee-lab/help.html,en,Help Guide | Production Effectiveness Lab,False,1,0,0,0,False
+/lean-games/oee-lab/,en,"OEE, OOE & TEEP Lab | Engineering Lab",False,1,0,0,0,False
+/lean-games/one-piece-flow/help.html,en,Helper Guide | One-piece flow against batch,False,1,0,0,0,False
+/lean-games/one-piece-flow/,en,One-piece flow against batch: a 3D race. | Praise Koobee,False,1,0,0,0,False
+/lean-games/plant-manager/help.html,en,Help Guide · Plant Manager Simulator,False,1,0,0,0,False
+/lean-games/plant-manager/,en,Plant Manager Simulator · Engineering Lab,False,1,0,0,0,False
+/lean-games/poka-yoke/full/,en,Poka-Yoke: Prevent the Mistake | Praise Koobee,True,0,0,0,0,False
+/lean-games/poka-yoke/help.html,en,Helper Guide | Poka-Yoke: Prevent the Mistake,False,1,0,0,0,False
+/lean-games/poka-yoke/,en,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,False,1,0,0,0,False
+/lean-games/precision-launch/,en,Precision Launch Lab · Design of Experiments II – Application,False,1,0,0,0,False
+/lean-games/rca-lab/help.html,en,Help Guide · Root Cause Analysis & Structured Problem Solving Lab,False,1,0,0,0,False
+/lean-games/rca-lab/,en,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/reliability-lab/help.html,en,Help Guide | Reliability Engineering Lab,False,1,0,0,0,False
+/lean-games/reliability-lab/,en,Reliability Engineering Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/run-the-funnel/help.html,en,Run the Funnel | Lean Games Helper Guide,False,1,0,0,0,False
+/lean-games/run-the-funnel/,en,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,False,1,0,0,0,False
+/lean-games/smed-changeover/help.html,en,SMED Changeover | Helper Guide,False,1,0,0,0,False
+/lean-games/smed-changeover/,en,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,False,1,0,0,0,False
+/lean-games/spc-lab/help.html,en,SPC & Process Capability Lab · Help Guide,False,1,0,0,0,False
+/lean-games/spc-lab/,en,SPC & Process Capability Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/statistical-engineering-lab/help.html,en,Applied Statistics & Analytics Lab | Helper Guide,False,1,0,0,0,False
+/lean-games/statistical-engineering-lab/,en,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,False,1,0,0,0,False
+/lean-games/supply-chain-lab/help.html,en,Help Guide | Supply Chain & Inventory Optimization Lab,False,1,0,0,0,False
+/lean-games/supply-chain-lab/,en,Supply Chain & Inventory Optimization Lab | Praise Koobee,False,1,0,0,0,False
+/lean-games/takt-time-challenge/,en,Takt Time Challenge: Catch the Hook | Praise Koobee,False,0,0,0,0,False
+/lean-games/value-stream-map/help.html,en,Helper Guide · Value Stream Map Builder,False,1,0,0,0,False
+/lean-games/value-stream-map/,en,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,False,1,0,0,0,False
+/lean-sensei/5s-and-visual-management/,en,5S and visual management | Lean Sensei | Praise Koobee,True,0,0,0,0,False
+/lean-sensei/5s-visual-management/,en,"5S and visual management, assessed, redesigned and sustained. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/eight-wastes-and-flow/,en,"Muda, Mura, Muri and systemic flow. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/,en,Lean Manufacturing Training Online | Lean Sensei Courses,False,1,1,0,0,False
+/lean-sensei/jidoka/,en,Jidoka: training and simulator. | Praise Koobee,False,1,0,0,0,False
+/lean-sensei/jishuken/,en,"Jishuken, learning to see, test and teach. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/kaizen-and-sustainment/,en,"Kaizen events and sustainment, designed, counted and kept. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/line-balancing/,en,Line balancing: training and simulator. | Praise Koobee,False,1,0,0,0,False
+/lean-sensei/oee-ooe-and-teep/,en,"OEE, OOE and TEEP. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/pull-kanban-and-heijunka/,en,"Pull, kanban and heijunka, sized, levelled and simulated. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/standard-work/,en,"Standard work, measured, documented and improved. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/standard-work-and-twi/,en,Standard work | Lean Sensei | Praise Koobee,True,0,0,0,0,False
+/lean-sensei/theory-of-constraints/,en,"Theory of Constraints, managing the system by its constraint. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/total-productive-maintenance/,en,"Total Productive Maintenance, equipment that runs when it is needed. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/value-stream-mapping/,en,"Value stream mapping, drawn, calculated and simulated. | Praise Koobee",False,1,0,0,0,False
+/lean-sensei/value-streams-push-and-pull/,en,Value stream mapping | Lean Sensei | Praise Koobee,True,0,0,0,0,False
+/learning-hub/articles/capex-gate-deliverables/,en,"CAPEX gate deliverables, gate by gate | Praise Koobee",False,1,7,0,0,False
+/learning-hub/articles/economics-of-operational-excellence/,en,The Economics of Operational Excellence | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/enterprise-business-system-that-lasts/,en,Designing an Enterprise Business System That Lasts | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,en,Front-end loading and the Asymmetric Funnel | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/hidden-cost-of-too-many-projects/,en,The Hidden Cost of Too Many Improvement Projects | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/,en,Articles | Praise Koobee,False,1,1,0,0,False
+/learning-hub/articles/what-a-business-case-must-prove/,en,What a business case must prove before a project starts | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,en,When a good OEE hides a bad week | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,en,When KPI Reporting Becomes a Management Liability | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/why-improvement-teams-lose-support/,en,Why Continuous Improvement Teams Lose Executive Support | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/why-improvements-slip-back/,en,Why improvements slip back after the project team leaves | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/why-strategy-execution-fails/,en,Why Strategy Execution Fails Despite Good Planning | Praise Koobee,False,1,0,0,0,False
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,en,Why your project list never gets shorter | Praise Koobee,False,1,0,0,0,False
+/learning-hub/case-studies/operational-readiness/,en,"Getting a new site ready to operate, gate by gate | Praise Koobee",False,1,1,0,0,False
+/learning-hub/engineering-lab/help.html,en,Engineering Lab · Help Guides | Praise Koobee,False,1,0,0,0,False
+/learning-hub/engineering-lab/,en,Engineering Lab | Praise Koobee,False,1,1,13,0,False
+/learning-hub/,en,"Learning Hub | Courses, Games, Templates and Articles",False,1,0,0,0,False
+/library/glossary/,en,Lean Manufacturing Glossary | Terms with Diagrams,False,1,0,0,0,False
+/library/,en,Library | Praise Koobee,True,0,0,0,0,False
+/library/industry-metrics/,en,"Industry Metrics | KPI Formulas, Worked Examples and Calculators",False,1,1,0,0,False
+/library/qa/,en,Lean and Operations Q&A | Praise Koobee,False,1,0,0,0,False
+/library/templates/5s-audit-workbook/,en,5S Audit Checklist | Praise Koobee,False,1,1,0,0,False
+/library/templates/a3-problem-solving-report/,en,A3 Problem-Solving Report Template | Praise Koobee,False,1,1,0,0,False
+/library/templates/audits-and-checklists/,en,Moved | Praise Koobee,True,0,0,0,0,False
+/library/templates/control-chart-template/,en,Control Chart Template | Praise Koobee,False,1,1,3,0,False
+/library/templates/fmea-template/,en,FMEA Template | Praise Koobee,False,1,1,2,0,False
+/library/templates/,en,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",False,1,0,0,0,False
+/library/templates/problem-solving/,en,Moved | Praise Koobee,True,0,0,0,0,False
+/library/templates/pugh-matrix/,en,Pugh Matrix Template | Praise Koobee,False,1,1,0,0,False
+/library/templates/root-cause-analysis-workbook/,en,Root Cause Analysis Workbook: Fishbone and 5 Whys | Praise Koobee,False,1,1,3,0,False
+/library/templates/swot-analysis/,en,SWOT Analysis Template | Praise Koobee,False,1,1,0,0,False
+/reliabilityworks/,en,ReliabilityWorks · Northline,False,1,0,0,0,False
+/search/,en,Search | Praise Koobee,False,1,0,0,0,False
+/simulators/,en,Industrial Simulation Center | Praise Koobee,False,1,0,35,0,False
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/fault-trees-a3-five-whys-and-waste-analysis/,en,"Fault trees, five whys, A3 and the seven wastes | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/gap-root-cause-and-waste/,en,"Gap analysis, root cause analysis and waste analysis | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/reliability-the-bathtub-curve-mtbf-availability-and-systems/,en,"Reliability: the bathtub curve, MTBF, availability and systems | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/after-the-anova-multiple-comparisons-and-unequal-variances/,en,After the ANOVA: multiple comparisons and unequal variances | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/anova-and-chi-square/,en,ANOVA and chi-square tests | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/choose-the-analysis-eight-scenarios-from-question-to-decision/,en,Choose the analysis: eight scenarios from question to decision | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/nonparametric-tests-when-the-data-are-not-normal/,en,Nonparametric tests when the data are not normal | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/power-sample-size-and-intervals-for-individual-values/,en,"Power, sample size, prediction and tolerance intervals, and equivalence | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/tests-for-means-and-proportions/,en,"Hypothesis tests for means, variances and proportions, with sample size and power | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/correlation-intervals-estimators-and-practical-significance/,en,"Correlation intervals, estimators and practical significance | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multiple-and-logistic-regression/,en,Multiple and logistic regression | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multivariate-tools-and-types-of-risk/,en,Multivariate tools and the types of risk | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/relationships-between-variables/,en,"Correlation, regression, slope test and prediction intervals | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/,en,"Risk analysis: risk matrix, DFMEA, PFMEA and action priority | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/maintain-controls/measurement-reanalysis-and-control-plan/,en,Re-analysing the measurement system and writing the control plan | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/other-controls/tpm-and-visual-controls/,en,Total productive maintenance and visual controls | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/,en,"Choosing and building p, c and u charts | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/,en,"Choosing the chart, rational subgrouping and run rules | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/,en,"EWMA, CUSUM and short-run charts | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/,en,"p, np, c and u charts, and limits that step | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/,en,"The eight tests for special causes, with one worked scenario | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/,en,"X-bar and R charts, signals and average run length | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/,en,"X-bar and S, individuals and moving range charts | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/control/sustain-improvements/sustaining-the-gain/,en,"Lessons learned, documentation, training and replication | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/analytical-tools/management-and-planning-tools/,en,"Analytical tools: affinity, tree, matrix, prioritization and digraph | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/business-case/business-case-and-charter/,en,"Business case, problem statement and charter | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/plan-the-project/,en,"Project management tools: activity network, critical path and tollgates | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/wbs-network-gantt-raci-toll-gates-and-planning-diagrams/,en,"WBS, activity network, Gantt, RACI, toll-gates and planning diagrams | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/kano-model-worked-through/,en,The Kano model worked through a survey | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews/,en,"Segmentation, SIPOC, CTQ trees, SMART goals and charter reviews | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/voice-of-the-customer/,en,Voice of the customer: from comments to technical requirements | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/design-selection-tools-pugh-triz-and-tolerance-by-simulation/,en,"Design selection tools: Pugh, TRIZ and tolerance by simulation | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/dfss-frameworks-and-qfd/,en,"DMAIC against DMADV, DMADOV and DCOV, with a quality function deployment matrix | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/design-for-x-dfx/design-for-x/,en,"Design for cost, test, maintainability and other constraints | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/robust-designs/robust-design-and-tolerancing/,en,"Robust design, tolerance stacks and the Taguchi loss function | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/facilitator-guide/,en,Facilitator guide | Black Belt | Six Sigma Sensei,True,1,1,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/factorial-effects/,en,"A replicated 2³ factorial: effects, interactions and error | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/fractional-factorials/,en,"Fractional factorials, aliasing and resolution | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/nested-designs-fixed-and-random-factors-and-the-doe-vocabulary/,en,"Nested designs, fixed and random factors, and the vocabulary of experiments | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/planning-experiments-and-one-factor-designs/,en,"Planning experiments: completely randomized, block and Latin square | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/response-surface-methods-curvature-and-optimum-settings/,en,Response surface methods: curvature and the best settings | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/,en,When an average hides a rollout risk | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/implementation/implementation-planning/,en,"Selecting and implementing a solution: criteria, payback, resistance and communication | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/lean-methods/kaizen-blitz-and-smed/,en,"Kaizen, the kaizen blitz and SMED | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/lean-methods/lean-flow-and-oee/,en,"Takt time, kanban sizing, SMED and OEE | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/lean-methods/mistake-proofing-5s-and-managing-the-constraint-with-numbers/,en,"Mistake-proofing, 5S and managing the constraint, with numbers | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/improve/lean-methods/pull-kanban-levelling-and-cells-sized-and-balanced/,en,"Pull, kanban, levelling and cells: sizing and balancing | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/,en,Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/manual/,en,Learner manual | Black Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/basic-statistics/basic-statistics/,en,"Basic statistics: summaries, the central limit theorem and valid conclusions | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/data-collection/check-sheets-and-the-data-collection-plan/,en,Check sheets and the data collection plan | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/data-collection/data-collection-and-sampling/,en,"Data types, measurement scales, sampling and sample size | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/data-collection/data-types-scales-probability-plots-and-more-distributions/,en,"Data types, scales, probability plots and the other distributions | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/measurement-systems/measurement-system-analysis/,en,"Measurement system analysis: gauge R&R, bias, linearity and attribute agreement | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/measurement-systems/metrology-measurement-systems-capability-design-and-attribute-capability/,en,"Metrology, measurement systems across the organization, capability study design and attribute capability | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/probability/probability-and-distributions/,en,"Probability: conditional probability, binomial, Poisson and normal | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/process-capability/non-normal-data-box-cox-transformations-and-capability/,en,Non-normal data: Box-Cox transformations and capability | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/process-capability/process-capability-and-performance/,en,"Process capability: Cp, Cpk, Pp, Ppk, Cpm, non-normal and attribute data | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory/,en,"Process analysis tools: VSM numbers, spaghetti diagrams, gemba walks and the hidden factory | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-flow-and-yield/,en,"Process flow metrics, rolled throughput yield and the hidden factory | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/leadership/lead-and-sustain-change/,en,"Leadership roles, barriers and change management | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/business-systems-swot-screening-and-continuity/,en,"Business systems, SWOT, project screening and continuity planning | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/screen-and-select-projects/,en,"Select projects, justify them, and judge deployment maturity | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/benchmarking/benchmarking/,en,"Benchmarking: compare with the best, honestly | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/cost-of-poor-quality-the-balanced-scorecard-and-earned-value/,en,"Cost of poor quality, the balanced scorecard and earned value | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/measures-and-financial-justification/,en,"Business measures: scorecards, KPIs and financial justification | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/impact-on-stakeholders/stakeholder-impact/,en,Impact on stakeholders | Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/practice/,en,Black Belt practice | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/black-belt/project/,en,Black Belt project | Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/black-belt/reference/,en,Reference and glossary | Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/black-belt/start-here/,en,Start here | Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-dynamics/team-dynamics-and-conflict/,en,"Team dynamics: disruptive behaviour, conflict and intervention | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-facilitation/facilitate-the-team/,en,"Facilitating the team: motivation, stages and communication | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-formation/form-the-right-team/,en,"Form the team: types, roles, selection and constraints | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-formation/team-types-selection-leadership-meetings-and-decisions/,en,"Team types, member selection, leadership models, meetings and group decisions | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-training/plan-and-evaluate-training/,en,"Team training: needs, plan and evaluation | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/team-management/team-training/training-needs-delivery-and-evaluation-worked-through/,en,"Training needs, delivery and evaluation, worked through | Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/black-belt/workbook/,en,Printable workbook | Black Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/additional-analysis-methods/gap-analysis-and-root-cause/,en,Gap analysis and root cause analysis | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/correlation-and-regression/,en,Correlation and simple regression | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/where-does-the-variation-come-from/,en,Where does the variation come from? Multi-vari studies | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/choose-the-test-and-read-the-output/,en,Choose the test and read the output | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/hypothesis-testing-basics/,en,"Hypothesis testing basics: errors, power and sample size | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/tests-for-means-variances-and-proportions/,en,"Tests for means, variances and proportions | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/control-phase/lean-tools-for-process-control/total-productive-maintenance-and-oee/,en,Total productive maintenance and OEE | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/,en,Build and read an X-bar and R chart | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/charts-for-counts-and-proportions/,en,Control charts for defectives and defects | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/control-phase/sustain-improvements/make-the-gain-stick/,en,"Make the gain stick: control plan, training, audits, PDCA | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/business-results-for-projects/process-performance-numbers/,en,Process performance numbers | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/management-and-planning-tools/choose-the-planning-tool/,en,Choose the right management and planning tool | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/,en,Select a project and set its boundary | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/charter-metrics-and-risk/,en,"Charter, metrics and risk | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/plan-with-a-critical-path/,en,Plan with a critical path | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/decide-together/,en,"Decide together: brainstorming, nominal group technique and multivoting | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/team-roles-and-dynamics/,en,Team roles and dynamics | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/define-phase/voice-of-the-customer-voc/from-customer-voice-to-requirements/,en,From customer voice to requirements | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/facilitator-guide/,en,Facilitator guide | Green Belt | Six Sigma Sensei,True,1,1,0,0,False
+/six-sigma-sensei/green-belt/improve-phase/design-of-experiments-doe/main-effects-and-interactions/,en,Designed experiments: main effects and interactions | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/improve-phase/implementation-planning/pilot-before-rollout/,en,Plan the implementation and pilot before rollout | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/cut-the-changeover/,en,Cut the changeover time (SMED) | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/pull-systems-and-mistake-proofing/,en,"Pull, kanban and mistake-proofing | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/,en,Six Sigma Green Belt Training Online | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/manual/,en,Learner manual | Green Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/collecting-and-summarizing-data/collect-and-summarize-data/,en,Collect and summarize data | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/measurement-system-analysis-msa/can-the-gauge-be-trusted/,en,Can the measurement system be trusted? | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/probability-and-statistics/probability-and-the-central-limit-theorem/,en,Probability and the central limit theorem | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/,en,Map the release process | Green Belt III.A | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/process-and-performance-capability/capability-and-performance/,en,Process capability and performance | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/measure-phase/statistical-distributions/choosing-and-using-a-distribution/,en,Choosing and using a distribution | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/design-for-six-sigma-dfss-methodologies/design-for-six-sigma/,en,"Design for Six Sigma: DMADV, IDOV and designing in quality | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/lean-principles-in-the-organization/lean-principles-and-flow/,en,"Lean principles: value, waste, flow and takt | Green Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/six-sigma-and-organizational-goals/six-sigma-and-organizational-goals/,en,Six Sigma and the organization: cost of quality and goals | Green Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/practice/,en,Green Belt practice | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/green-belt/project/,en,Green Belt project | Green Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/green-belt/reference/,en,Reference and glossary | Green Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/green-belt/start-here/,en,Start here | Green Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/green-belt/workbook/,en,Printable workbook | Green Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/,en,Six Sigma Training Online | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-management-elements-and-predictive-methods/,en,Enterprise data management and predictive methods | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-quality-and-a-tested-prediction/,en,"Data management, quality and a model tested honestly | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/concept-generation-triz-morphology-and-axiomatic-design/,en,"DFSS concept generation: morphology box, TRIZ and axiomatic design | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/design-for-six-sigma-qfd-and-tolerances/,en,Design for Six Sigma: QFD and tolerance stacks | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/fractional-factorial-and-aliasing/,en,Fractional factorial designs and aliasing | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/response-surface-and-other-design-structures/,en,Response surface designs and when to use other designs | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/attribute-and-destructive-measurement-systems/,en,"Attribute, ordinal and destructive measurement systems; propagation of errors | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/gage-rr-and-capability-with-intervals/,en,Gage R&R by ANOVA and capability with intervals | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/non-normal-capability-short-run-charts-and-apc/,en,"Non-normal capability, short-run charts, and automated process control | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/autocorrelation-time-series-and-arima-forecasting/,en,"Autocorrelation, time-series models and forecasting | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/components-of-variation-and-nested-designs/,en,Components of variation and nested designs | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/logistic-regression-binary-ordinal-and-nominal/,en,"Logistic regression: binary, ordinal and nominal outcomes | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/multiple-regression-and-collinearity/,en,"Multiple regression, collinearity and residuals | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/nonlinear-fits-and-general-linear-models/,en,Nonlinear model fitting and general linear models (ANCOVA) | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/qualitative-analysis-affinity-and-force-field/,en,Qualitative analysis: affinity diagrams and force field analysis | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/reliability-modelling-and-weibull-life-data/,en,"Reliability modelling: Weibull life data, censoring and system reliability | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/simulation-queuing-and-linear-programming/,en,"Monte Carlo simulation, queuing theory and linear programming | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/coach-executives-and-champions/,en,Coach champions and executives with evidence | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/scope-resource-and-review-with-champions/,en,Scope and resource projects with champions and run executive reviews | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/coach-non-belt-participants/,en,Coach non-belt participants and build the next belts | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-a-statistical-report-five-checks/,en,Review a Black Belt’s statistical report: five checks before sign-off | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-projects-and-coach-belts/,en,"Run project reviews, coach belts and decide when to stop a project | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/choose-the-improvement-method/,en,"Choose the improvement method for the problem, and do the constraint arithmetic | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/dmadv-phase-gates-for-a-new-product/,en,Hold a DMADV design gate on predicted capability | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/pdca-theory-of-constraints-8d-and-process-management/,en,"PDCA, theory of constraints, 8D and process management | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/resource-planning-and-multiphase-rollout/,en,"Plan resources, develop them and phase the rollout | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/size-the-improvement-infrastructure/,en,Size and govern an improvement infrastructure | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/engage-stakeholders-and-intervene/,en,Engage stakeholders and choose an intervention that fits | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/identify-and-qualify-projects/,en,Qualify projects before they are approved | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/project-identification-workshop/,en,Run a project identification workshop and screen the ideas | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/build-and-manage-the-pipeline/,en,"Create, age and retire a project pipeline | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/risk-and-regulation-in-the-pipeline/,en,Fund the pipeline with regulation and risk in the arithmetic | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/deployment-goals-and-catchball/,en,Turn an enterprise goal into deployment goals with catchball | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/line-of-sight-alignment/,en,Show how much of a business objective one project owns | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-and-the-x-matrix/,en,"Turn a strategic plan into a checked set of objectives, projects and owners | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-tools-pestle-five-forces-ansoff/,en,"Strategic planning tools: PESTLE, five forces, Ansoff and excellence models | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/facilitator-guide/,en,Facilitator guide | Master Black Belt | Six Sigma Sensei,True,1,1,0,0,False
+/six-sigma-sensei/master-black-belt/,en,Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/manual/,en,Learner manual | Master Black Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/executive-and-team-leadership-roles/size-leadership-roles/,en,Size the leadership roles a deployment needs | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/resolve-conflict-with-an-agreed-measure/,en,Resolve an interdepartmental dispute with an agreed measure | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/situational-leadership-and-intervention-styles/,en,Situational leadership and intervention styles | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/commitment-gaps-and-change-models/,en,Measure commitment gaps and match a change model to them | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/communicate-up-and-change-the-culture/,en,Plan communication with management and culture-change techniques | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/deployment-structure-and-belt-ratios/,en,Design the deployment structure and size the belt roles | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-culture-and-maturity/,en,Read the culture gap and test a change for system effects | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-queues-and-unintended-consequences/,en,"Systems thinking: queues, delays and unintended consequences | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-feedback/voice-of-the-customer-and-the-process/,en,Capture customer feedback and join it to process data | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/financial-measures-and-cost-of-quality/,en,"Use NPV, IRR, payback and cost of quality to judge a project | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/revenue-growth-margin-market-share-and-opportunity-cost/,en,"Revenue growth, margin, market share and opportunity cost | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/scorecards-kpis-and-customer-loyalty/,en,Build a scorecard and value customer loyalty | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/practice/,en,Master Black Belt practice | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project/,en,Master Black Belt performance tasks | Master Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/plan-with-three-point-estimates/,en,Give a project date an honest probability | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/project-management-principles-life-cycle-and-risk-reserve/,en,"Oversee projects across scope, time, cost, quality, people, communications and risk | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-financial-tools/hard-soft-dollars-and-activity-costing/,en,Separate hard from soft dollars and cost products by what they use | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/monitor-with-earned-value-and-correct/,en,Monitor a project with earned value and choose a corrective action | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/overlap-and-prioritization/,en,Find overlapping projects and prioritize by criticality | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-performance-measures/,en,"Measure a project portfolio: realization, timeliness and flow | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-under-a-capacity-limit/,en,Portfolio under a capacity limit | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/supply-and-demand-for-belt-hours/,en,Balance belt hours against project demand | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/reference/,en,Reference and glossary | Master Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/master-black-belt/start-here/,en,Start here | Master Black Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/align-training-with-strategy-and-existing-tools/,en,Align training with strategy and the tools already in use | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/make-or-buy-and-adult-learning/,en,"Decide whether to build or buy the training, and design it for adults | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-needs-analysis/gap-analysis-for-the-whole-programme/,en,Size the training gap across every group | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-plan-elements/build-the-training-plan/,en,"Turn the gaps into a plan with classes, days and dollars | Master Black Belt | Six Sigma Sensei",False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-program-effectiveness/evaluate-training-from-test-to-roi/,en,Evaluate training from the end-of-course rating to the return on investment | Master Black Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/master-black-belt/workbook/,en,Printable workbook | Master Black Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/corrective-action/corrective-action/,en,Corrective action | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/correlation-and-regression/correlation-and-regression/,en,Correlation and regression | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/distributions-and-kinds-of-variation/,en,Distributions and kinds of variation | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/from-question-to-chart-to-decision/,en,From a question to a chart to a decision | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/hypothesis-testing/hypothesis-testing-words/,en,The language of hypothesis testing | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/preventive-action/preventive-action/,en,Preventive action | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/,en,Finding waste and failure risk | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/analyze-phase/root-cause-analysis/finding-the-root-cause/,en,Finding the root cause | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/choosing-projects-and-people/,en,Choosing projects and understanding stakeholders | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/sipoc-and-the-supply-chain/,en,SIPOC and the supply chain | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/voice-of-the-customer-to-ctq/,en,Voice of the customer to CTQ | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/planning-the-work/,en,Planning the work | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/,en,The project charter | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/facilitator-guide/,en,Facilitator guide | Yellow Belt | Six Sigma Sensei,True,1,1,0,0,False
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/control-tools-and-documentation/keeping-the-gain/,en,Keeping the gain | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/improvement-techniques/improvement-techniques/,en,Improvement techniques | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/,en,Six Sigma Yellow Belt Training Online | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/manual/,en,Learner manual | Yellow Belt | Six Sigma Sensei,True,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/measure-phase/basic-statistics/centre-and-spread/,en,Centre and spread | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/measure-phase/data-collection/collecting-data-you-can-trust/,en,Collecting data you can trust | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/,en,Can you trust the gauge? | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/practice/,en,Yellow Belt practice | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/project/,en,Yellow Belt project | Yellow Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/yellow-belt/reference/,en,Reference and glossary | Yellow Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/,en,Waste and flow | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/defects-and-defective-units/,en,Defects are not defective units | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/six-sigma-metrics/,en,Six Sigma metrics and the cost of a good tonne | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/the-seven-basic-quality-tools/,en,The basic quality tools | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/,en,Variation and the customer | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-roles-and-responsibilities/who-does-what/,en,Who does what on an improvement project | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/deciding-together/,en,Deciding together | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/teams-and-how-they-develop/,en,Teams and how they develop | Yellow Belt | Six Sigma Sensei,False,1,0,0,0,False
+/six-sigma-sensei/yellow-belt/start-here/,en,Start here | Yellow Belt | Six Sigma Sensei,False,1,1,0,0,False
+/six-sigma-sensei/yellow-belt/workbook/,en,Printable workbook | Yellow Belt | Six Sigma Sensei,True,1,0,0,0,False

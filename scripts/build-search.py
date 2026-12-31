@@ -6,7 +6,7 @@ Requires Python lxml and Node.js (the site's code-generation toolchain).
 from pathlib import Path
 from lxml import html
 from urllib.parse import urlsplit, unquote
-import subprocess,json,re,collections
+import subprocess,json,re,collections,gzip
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/'praisekoobee-github-pages'
 S=ROOT/'scripts'
@@ -144,6 +144,8 @@ aliases={
 }
 payload={'v':1,'aliases':aliases,'entries':sorted(records.values(),key=lambda x:(x['t'],x['n'].casefold(),x['u']))}
 out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n')
+# Static hosting may not apply transport compression. The pair is generated together.
+(out.parent/(out.name+'.gz')).write_bytes(gzip.compress(out.read_bytes(),compresslevel=9,mtime=0))
 assert len(data['glossary'])==353 and len(data['metrics'])==638
 assert sum(e['t']=='Six Sigma lesson' for e in records.values())==188
 assert sum(e['t']=='Lean Sensei lesson' for e in records.values())==595

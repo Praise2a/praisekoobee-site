@@ -3,7 +3,7 @@
 .pk-search .hx-inputrow{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .pk-search .hx-inputrow input{flex:1 1 24rem;max-width:100%;min-width:0;min-height:48px}
 .pk-search .hx-types{gap:.5rem}
-.pk-search .hx-types button{min-height:44px;white-space:normal}
+.pk-search .hx-types button{min-width:44px;min-height:44px;white-space:normal}
 .pk-search .hx-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 .pk-search .hx-list li{min-width:0}
 .pk-search .hx-list a{min-width:0;overflow-wrap:anywhere;padding:16px 4px 18px}
@@ -29,3 +29,8 @@ body[data-route="search"] .pk-search{margin-top:1.35rem}
  body[data-route="search"] .pk-search-heading .lede{font-size:.93rem;line-height:1.5}
  body[data-route="search"] .pk-search{margin-top:.5rem}
 }
+
+/* Reserve the cold deep-link layout while the static index downloads. */
+.pk-search-initial-query .pk-search .hx-result-area{min-height:clamp(320px,70vh,680px)}
+.pk-search-initial-query .pk-search .hx-clear[hidden]{display:inline-flex!important;visibility:hidden}
+.pk-search .hx-count{min-height:2.7em}

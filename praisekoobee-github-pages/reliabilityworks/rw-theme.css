@@ -192,3 +192,10 @@ html body.rw-app #page .scroll svg[style*="min-width"]{max-width:none}
    themes; the planner axis lives on the surrounding themed card. */
 html body.rw-app .rxmatrix small{color:inherit}
 html body.rw-app .axis{color:var(--rw-secondary)}
+
+/* Keep the loading shell in the same flow as the initialized simulator. The app
+   replaces these status placeholders with the real campaign in its first render. */
+html body.rw-app .rw-loading-nav{display:block;min-height:37px;padding:8px 10px;font:600 13px/1.4 var(--pk-font,system-ui);color:var(--rw-nav-muted)}
+@media(max-width:480px){
+ html body.rw-app main>header #clock{flex-basis:100%}
+}

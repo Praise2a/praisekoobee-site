@@ -51,7 +51,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="/search/search.css?v=1">
+<link rel="stylesheet" href="/search/search.css?v=16">
+<script>(function(){var p=new URLSearchParams(location.search);if(p.get("q")||(p.get("category")&&p.get("category")!=="All"))document.documentElement.classList.add("pk-search-initial-query")})()</script>
 </head>
 <body data-route="search">
 <!-- pk-nav:start -->
@@ -102,14 +103,14 @@
 <main id="main">
 <section class="pk-sec first pk-search-page" aria-labelledby="h-find" id="find"><div class="wrap">
   <header class="pk-search-heading"><p class="eyebrow">Praise Koobee · Discover resources</p><h1 id="h-find">Find the <em>right resource.</em></h1><p class="lede">Search formulas, lessons, simulations, templates and professional resources. Every result links to its original source.</p></header>
-  <div class="hx-bar pk-search" id="hx-bar" role="search" aria-labelledby="h-find" hidden>
-    <div class="hx-search"><label for="hx-q">Search by topic, title or acronym</label><div class="hx-inputrow"><input type="search" id="hx-q" maxlength="200" placeholder="For example: OEE, kanban, A3" autocomplete="off" aria-describedby="hx-count"><button class="btn btn-ghost hx-clear" type="button" id="hx-clear" hidden>Clear filters</button></div></div>
-    <div class="hx-types" role="group" aria-label="Filter by resource category"></div>
-    <p class="hx-count" id="hx-count" role="status" aria-live="polite"></p>
-    <ul class="hx-list" id="hx-list" aria-label="Search results" hidden></ul>
+  <div class="hx-bar pk-search" id="hx-bar" role="search" aria-labelledby="h-find">
+    <div class="hx-search"><label for="hx-q">Search by topic, title or acronym</label><div class="hx-inputrow"><input type="search" id="hx-q" maxlength="200" placeholder="For example: OEE, kanban, A3" autocomplete="off" aria-describedby="hx-count" disabled><button class="btn btn-ghost hx-clear" type="button" id="hx-clear" hidden>Clear filters</button></div></div>
+    <div class="hx-types" role="group" aria-label="Filter by resource category"><button type="button" data-group="All" aria-pressed="true" disabled>All</button><button type="button" data-group="Courses" aria-pressed="false" disabled>Courses</button><button type="button" data-group="Lessons" aria-pressed="false" disabled>Lessons</button><button type="button" data-group="Simulations" aria-pressed="false" disabled>Simulations</button><button type="button" data-group="Reference" aria-pressed="false" disabled>Reference</button><button type="button" data-group="Templates" aria-pressed="false" disabled>Templates</button><button type="button" data-group="Frameworks" aria-pressed="false" disabled>Frameworks</button><button type="button" data-group="Articles &amp; case studies" aria-pressed="false" disabled>Articles &amp; case studies</button><button type="button" data-group="Assessments" aria-pressed="false" disabled>Assessments</button><button type="button" data-group="Help guides" aria-pressed="false" disabled>Help guides</button><button type="button" data-group="Site pages" aria-pressed="false" disabled>Site pages</button></div>
+    <p class="hx-count" id="hx-count" role="status" aria-live="polite">Preparing resource search…</p>
+    <div class="hx-result-area"><ul class="hx-list" id="hx-list" aria-label="Search results" hidden></ul></div>
     <div class="hx-actions"><button class="btn btn-ghost" type="button" id="hx-more" hidden>Show more results</button><button class="btn btn-solid" type="button" id="hx-retry" hidden>Try again</button><a class="btn btn-ghost" href="/simulators/">Browse industrial simulations →</a><a class="btn btn-ghost" href="/learning-hub/#find">Back to the Learning Hub →</a></div>
   </div>
-  <noscript><p>Search needs JavaScript. <a href="/learning-hub/">Browse the Learning Hub</a>, or open the <a href="/simulators/">Industrial Simulation Center</a>.</p></noscript>
+  <noscript><style>#hx-bar{display:none}</style><p>Search needs JavaScript. <a href="/learning-hub/">Browse the Learning Hub</a>, or open the <a href="/simulators/">Industrial Simulation Center</a>.</p></noscript>
   <aside class="hx-note"><p><strong>Try a technical topic:</strong> OEE, Gage R&amp;R, design of experiments, root cause analysis, control charts or maintenance planning.</p><p>Lesson and simulator links retain existing access rules. No account is required and search does not read or change saved learner records.</p></aside>
 </div></section>
 </main>
@@ -129,6 +130,6 @@
 <!-- pk-footer:end -->
 <script src="/nav.js"></script>
 <script src="/theme.js"></script>
-<script src="/hub-search.js?v=search1" defer></script>
+<script src="/hub-search.js?v=search16gzip" defer></script>
 </body>
 </html>

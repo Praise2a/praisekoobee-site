@@ -1,0 +1,33 @@
+route,width,theme,mode,interaction,action_to_result_ms_approx,lcp_ms_observed,cls_observed,event_entries,max_event_duration_ms,resource_requests,transfer_bytes,initial_sim_screenshot_requests,initial_sim_engine_script_requests
+/,390,light,local,,,132,0.00072,0,,13,192925,0,0
+/simulators/,390,light,local,,,76,0,0,,16,442734,3,0
+/search/?q=OEE,390,light,local,,,112,0.00072,0,,11,997244,0,0
+/,1440,light,local,,,172,0.00144,0,,13,192925,0,0
+/simulators/,1440,light,local,,,88,0.05758,0,,22,664292,9,0
+/search/?q=OEE,1440,light,local,,,44,0.00143,0,,11,997244,0,0
+/,390,dark,local,,,100,0.00072,0,,13,192925,0,0
+/simulators/,390,dark,local,,,76,0,0,,16,442734,3,0
+/search/?q=OEE,390,dark,local,,,108,0,0,,11,997244,0,0
+/,1440,dark,local,,,100,0.00205,0,,13,192925,0,0
+/simulators/,1440,dark,local,,,80,0.05548,0,,22,664292,9,0
+/search/?q=OEE,1440,dark,local,,,48,0.00204,0,,11,997244,0,0
+/simulators/,390,light,local,filter OEE,123.8,68,0,0,,19,534054,3,0
+/search/,390,light,local,search OEE,180.4,132,0.46132,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,390,light,local,open help dialog,156.7,128,0.26789,3,16,23,1197698,0,13
+/reliabilityworks/,390,light,local,open helper guide,169.0,56,0.86268,3,32,74,2166561,0,64
+/lean-games/doe-lab/,390,light,local,open lesson dialog,145.2,60,0.68747,3,32,105,2520386,0,89
+/simulators/,1440,light,local,filter OEE,124.8,76,0.04289,0,,26,786212,9,0
+/search/,1440,light,local,search OEE,180.7,44,0.14994,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,1440,light,local,open help dialog,159.2,144,0.02221,3,24,23,1197698,0,13
+/reliabilityworks/,1440,light,local,open helper guide,186.6,104,0.28093,3,40,74,2166561,0,64
+/lean-games/doe-lab/,1440,light,local,open lesson dialog,165.0,80,0.13006,3,128,105,2520386,0,89
+/simulators/,390,dark,local,filter OEE,124.4,76,0,0,,19,534054,3,0
+/search/,390,dark,local,search OEE,184.0,136,0.1701,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,390,dark,local,open help dialog,158.1,180,0.26789,3,24,23,1197698,0,13
+/reliabilityworks/,390,dark,local,open helper guide,173.7,44,0.86268,3,40,74,2166561,0,64
+/lean-games/doe-lab/,390,dark,local,open lesson dialog,157.5,128,0.68747,3,56,105,2520386,0,89
+/simulators/,1440,dark,local,filter OEE,119.9,100,0.05548,0,,26,786212,9,0
+/search/,1440,dark,local,search OEE,250.6,88,0.15055,1,16,11,997244,0,0
+/lean-games/heijunka-production-leveling/,1440,dark,local,open help dialog,155.9,192,0.02574,3,24,23,1197698,0,13
+/reliabilityworks/,1440,dark,local,open helper guide,201.2,104,0.28372,3,40,74,2166561,0,64
+/lean-games/doe-lab/,1440,dark,local,open lesson dialog,159.1,176,0.13564,3,112,105,2520386,0,89

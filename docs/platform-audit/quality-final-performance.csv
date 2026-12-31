@@ -1,0 +1,43 @@
+route,width,theme,mode,interaction,action_to_result_ms_approx,lcp_ms_observed,cls_observed,event_entries,max_event_duration_ms,resource_requests,transfer_bytes,initial_sim_screenshot_requests,initial_sim_engine_script_requests
+/,390,light,local,,,80,0.00072,0,,13,192925,0,0
+/simulators/,390,light,local,,,80,0,0,,16,442734,3,0
+/search/?q=OEE,390,light,local,,,100,0.00072,0,,11,997244,0,0
+/,1440,light,local,,,104,0.00144,0,,13,192925,0,0
+/simulators/,1440,light,local,,,108,0.04289,0,,22,664292,9,0
+/search/?q=OEE,1440,light,local,,,48,0,0,,11,997244,0,0
+/,390,dark,local,,,80,0.00072,0,,13,192925,0,0
+/simulators/,390,dark,local,,,76,0,0,,16,442734,3,0
+/search/?q=OEE,390,dark,local,,,100,0.00072,0,,11,997244,0,0
+/,1440,dark,local,,,104,0.00205,0,,13,192925,0,0
+/simulators/,1440,dark,local,,,80,0.05548,0,,22,664292,9,0
+/search/?q=OEE,1440,dark,local,,,60,0,0,,11,997244,0,0
+/simulators/,390,light,local,filter OEE,124.8,108,0,0,,19,534054,3,0
+/search/,390,light,local,search OEE,180.5,148,0.18318,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,390,light,local,open help dialog,148.6,124,0.26789,3,16,23,1197698,0,13
+/reliabilityworks/,390,light,local,open helper guide,185.3,168,0.01019,3,40,74,2166959,0,64
+/lean-games/doe-lab/,390,light,local,open lesson dialog,145.8,52,0.69666,3,40,105,2520386,0,89
+/simulators/,1440,light,local,filter OEE,123.7,72,0.05758,0,,26,786212,9,0
+/search/,1440,light,local,search OEE,179.8,48,0.14994,1,16,11,997244,0,0
+/lean-games/heijunka-production-leveling/,1440,light,local,open help dialog,160.5,144,0.02221,3,24,23,1197698,0,13
+/reliabilityworks/,1440,light,local,open helper guide,170.5,44,0.05678,3,40,74,2166959,0,64
+/lean-games/doe-lab/,1440,light,local,open lesson dialog,154.8,128,0.13006,0,,105,2520386,0,89
+/simulators/,390,dark,local,filter OEE,118.9,80,0,0,,19,534054,3,0
+/search/,390,dark,local,search OEE,174.1,132,0.18318,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,390,dark,local,open help dialog,156.7,124,0.26789,3,24,23,1197698,0,13
+/reliabilityworks/,390,dark,local,open helper guide,185.4,144,0.01019,3,40,74,2166959,0,64
+/lean-games/doe-lab/,390,dark,local,open lesson dialog,136.2,60,0.68747,3,32,105,2520386,0,89
+/simulators/,1440,dark,local,filter OEE,125.0,76,0.05548,0,,26,786212,9,0
+/search/,1440,dark,local,search OEE,175.5,52,0.14851,0,,11,997244,0,0
+/lean-games/heijunka-production-leveling/,1440,dark,local,open help dialog,161.4,132,0.02574,3,24,23,1197698,0,13
+/reliabilityworks/,1440,dark,local,open helper guide,184.5,76,0.05679,3,40,74,2166959,0,64
+/lean-games/doe-lab/,1440,dark,local,open lesson dialog,148.4,92,0.13078,3,120,105,2520386,0,89
+/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1132,0.00072,0,,14,192925,0,0
+/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1120,0.00072,0,,14,192925,0,0
+/simulators/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1100,0.00072,0,,14,366094,1,0
+/simulators/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1104,0.00072,0,,14,366094,1,0
+/search/?q=OEE,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,5916,0.00072,0,,11,997244,0,0
+/search/?q=OEE,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,5896,0.00072,0,,11,997244,0,0
+/lean-games/statistical-engineering-lab/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1012,0.02213,0,,119,1641011,0,71
+/lean-games/statistical-engineering-lab/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,924,0.02213,0,,119,1641011,0,71
+/reliabilityworks/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,736,0.01011,0,,71,1376529,0,62
+/reliabilityworks/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,788,0.01011,0,,71,1376529,0,62

@@ -11,7 +11,7 @@
   }
 })(typeof window==='undefined'?globalThis:window,function(){
   'use strict';
-  const INDEX='/search/search-index.json?v=1';
+  const INDEX='/search/search-index.json?v=2', PACKED='/search/search-index.json.gz?v=2';
   const GROUPS=['All','Courses','Lessons','Simulations','Reference','Templates','Frameworks','Articles & case studies','Assessments','Help guides','Site pages'];
   const PAGE_SIZE=24;
   const norm=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/ +/g,' ');
@@ -111,7 +111,26 @@
     if(p<value.length)node.appendChild(doc.createTextNode(value.slice(p)));
   }
   let loading;
-  function load(){return loading||(loading=fetch(INDEX,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Search could not load');return r.json();}).then(compile).catch(err=>{loading=null;throw err;}));}
+  async function loadIndex(){
+    // No work until a query/category needs the index. A plain JSON copy remains
+    // the source of truth and fallback on unsupported browsers or stale hosting.
+    if(typeof DecompressionStream==='function'){
+      try{
+        const r=await fetch(PACKED,{credentials:'same-origin'});
+        if(!r.ok)throw Error('Packed search index unavailable');
+        const bytes=new Uint8Array(await r.arrayBuffer());
+        // Some hosts automatically decode Content-Encoding:gzip; don't decode twice.
+        const data=(bytes[0]===0x1f&&bytes[1]===0x8b)
+          ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+          : JSON.parse(new TextDecoder().decode(bytes));
+        return compile(data);
+      }catch(e){/* retry source JSON below */}
+    }
+    const response=await fetch(INDEX,{credentials:'same-origin'});
+    if(!response.ok)throw Error('Search could not load');
+    return compile(await response.json());
+  }
+  function load(){return loading||(loading=loadIndex().catch(err=>{loading=null;throw err;}));}
   function mount(doc){
     const bar=doc.getElementById('hx-bar');if(!bar)return;
     const input=doc.getElementById('hx-q'),list=doc.getElementById('hx-list'),count=doc.getElementById('hx-count'),types=bar.querySelector('.hx-types');
@@ -123,13 +142,14 @@
     if(GROUPS.includes(queryURL.searchParams.get('category')))group=queryURL.searchParams.get('category');
     const setUrl=()=>{
       if(!allPage)return;
+      doc.documentElement.classList.remove('pk-search-initial-query');
       const u=new URL(location.href);
       input.value.trim()?u.searchParams.set('q',input.value.trim()):u.searchParams.delete('q');
       group==='All'?u.searchParams.delete('category'):u.searchParams.set('category',group);
       history.replaceState(null,'',u);
     };
     const buttonSet=()=>types.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.group===group)));
-    for(const g of GROUPS){const button=doc.createElement('button');button.type='button';button.textContent=g;button.dataset.group=g;types.appendChild(button);button.addEventListener('click',()=>{group=g;buttonSet();limit=PAGE_SIZE;setUrl();render();});}
+    for(const g of GROUPS){let button=[...types.querySelectorAll('button')].find(b=>b.dataset.group===g);if(!button){button=doc.createElement('button');button.type='button';button.textContent=g;button.dataset.group=g;types.appendChild(button);}button.disabled=false;button.addEventListener('click',()=>{group=g;buttonSet();limit=PAGE_SIZE;setUrl();render();});}
     function row(e){
       const li=doc.createElement('li'),a=doc.createElement('a'),type=doc.createElement('span'),title=doc.createElement('b'),desc=doc.createElement('small');
       a.href=e.u;type.className='hx-t';type.textContent=e.t;highlight(doc,title,e.n,input.value,index);highlight(doc,desc,e.d,input.value,index);
@@ -178,7 +198,7 @@
     more.addEventListener('click',()=>{
       const old=limit;limit+=PAGE_SIZE;update();list.querySelectorAll('a')[old]?.focus();
     });
-    buttonSet();bar.hidden=false;render();
+    input.disabled=false;buttonSet();bar.hidden=false;render();
   }
   return {compile,rank,expansions,highlight,mount,GROUPS,PAGE_SIZE};
 });

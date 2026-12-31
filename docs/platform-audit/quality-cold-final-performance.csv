@@ -1,0 +1,11 @@
+route,width,theme,mode,interaction,action_to_result_ms_approx,lcp_ms_observed,cls_observed,event_entries,max_event_duration_ms,resource_requests,transfer_bytes,initial_sim_screenshot_requests,initial_sim_engine_script_requests
+/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1176,0.00072,0,,14,192925,0,0
+/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1136,0.00072,0,,14,192925,0,0
+/simulators/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1104,0.00072,0,,14,366094,1,0
+/simulators/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,1108,0.00072,0,,14,366094,1,0
+/search/?q=OEE,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,6024,0.00072,0,,11,997244,0,0
+/search/?q=OEE,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,5968,0.00072,0,,11,997244,0,0
+/lean-games/statistical-engineering-lab/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,940,0.02213,0,,120,1643220,0,71
+/lean-games/statistical-engineering-lab/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,940,0.02213,0,,120,1643220,0,71
+/reliabilityworks/,390,light,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,836,0.208,0,,71,1376448,0,62
+/reliabilityworks/,390,dark,cold synthetic 150ms latency / 1.6 Mbps / 4x CPU,,,764,0.20804,0,,71,1376448,0,62
