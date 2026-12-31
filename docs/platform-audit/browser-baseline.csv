@@ -1,0 +1,666 @@
+route,width,http,title,body_text_chars,overflow_px,page_errors,failed_local_requests,elapsed_ms
+/about/,1440,200,About Praise Koobee | Operational Excellence and Strategy Execution,6593,0,,,110
+/assessment/,1440,200,Operational Excellence Self-Assessment | Praise Koobee,6785,0,,,124
+/advisory/,1440,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7436,0,,,150
+/consulting/change/,1440,200,Change management and transformation | Praise Koobee,24688,0,,,210
+/consulting/finance/,1440,200,Finance and value creation | Praise Koobee,21342,0,,,76
+/consulting/digital/,1440,200,"Digital, technology and innovation | Praise Koobee",30107,0,,,128
+/consulting/execution/,1440,200,Performance management and execution | Praise Koobee,33561,0,,,129
+/consulting/growth/,1440,200,Growth and portfolio | Praise Koobee,36636,0,,,79
+/consulting/,1440,200,Industry Toolkits | Consulting Frameworks Explained,11567,0,,,80
+/consulting/marketing/,1440,200,"Marketing, customer and pricing | Praise Koobee",24103,0,,,77
+/consulting/operations/,1440,200,"Operations, lean, quality and supply chain | Praise Koobee",34373,0,,,98
+/consulting/organization/,1440,200,Organization and operating model | Praise Koobee,26208,0,,,71
+/consulting/problem-solving/,1440,200,Problem solving and structured thinking | Praise Koobee,25776,0,,,77
+/consulting/people/,1440,200,"People, talent and leadership | Praise Koobee",27169,0,,,93
+/contact/,1440,200,Contact Praise Koobee | Operational Excellence and Strategy Execution,1470,0,,,35
+/consulting/risk/,1440,200,"Risk, governance and ESG | Praise Koobee",29780,0,,,82
+/consulting/strategy/,1440,200,Corporate and competitive strategy | Praise Koobee,49208,0,,,82
+/frameworks/4d-approach/,1440,200,4D Capital Revalidation Protocol (4D Approach),9232,0,,,55
+/frameworks/dift-index/,1440,200,DIFT Downtime Index | Manufacturing Downtime Prioritization,15718,0,,,72
+/frameworks/higher-sid/,1440,200,Connected-Plant Maturity Model (H.I.G.H.E.R. S.I.D.),9293,0,,,56
+/frameworks/petrol/,1440,200,G2 Readiness Filter (PETROL) | Project Feasibility at G2,12441,0,,,46
+/frameworks/g-framework/,1440,200,Dual-Funnel Stage-Gate System (G-Framework) | Praise Koobee,19232,0,,,139
+/frameworks/profit/,1440,200,One-Page Gate Case (PROFIT) | Capital Project Business Cases,8837,0,,,44
+/frameworks/post-at-lab/,1440,200,Actionable KPI Architecture (POST AT LAB),9658,0,,,91
+/frameworks/,1440,200,The Koobee Method | Operational Excellence Frameworks,6078,0,,,146
+/frameworks/scale/,1440,200,Mix-Adjusted Yield Targets | SCALE Framework,15485,0,,,74
+/leadership-case-studies/,1440,200,Leadership Case Studies | Praise Koobee,1593,0,,,53
+/leadership-case-studies/portfolio-management/,1440,200,"Leading a portfolio of 1,200+ improvement projects | Praise Koobee",7278,0,,,50
+/leadership-case-studies/team-development/,1440,200,Building and leading an operational excellence team of five | Praise Koobee,7297,0,,,34
+/leadership-case-studies/strategy-deployment/,1440,200,Standardizing KPI reporting across eight mills | Praise Koobee,8176,0,,,44
+/,1440,200,Praise Koobee | Operational Excellence and Strategy Execution,9861,0,,,146
+/lean-games/5s-workplace/help.html,1440,200,5S Workplace Transformation | Helper Guide,8603,0,,,90
+/lean-games/doe-lab/help.html,1440,200,DOE Lab Help Guide | Engineering Lab,17454,0,,,81
+/lean-games/heijunka-production-leveling/help.html,1440,200,Helper Guide | Heijunka Production Leveling Challenge,8916,0,,,36
+/lean-games/5s-workplace/,1440,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",5046,0,,,135
+/lean-games/help.html,1440,200,Lean Games · Help Guides | Praise Koobee,3263,0,,,59
+/lean-games/,1440,200,Lean Manufacturing Games | Interactive 3D Simulations,6046,0,,,84
+/lean-games/inference-lab/help.html,1440,200,Help Guide · Hypothesis Testing & Regression Lab,16451,0,,,96
+/lean-games/jidoka-andon/help.html,1440,200,Jidoka at the Andon | Helper Guide,12306,0,,,25
+/lean-games/jidoka-andon/,1440,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9788,0,,,122
+/lean-games/lean-factory-floor/help.html,1440,200,Lean Factory Floor Helper Guide | Lean Games,12186,0,,,21
+/lean-games/inference-lab/,1440,200,Hypothesis Testing & Regression Lab | Praise Koobee,3857,0,,,196
+/lean-games/monte-carlo-lab/help.html,1440,200,Help Guide | Monte Carlo Simulation & Risk,8259,0,,,47
+/lean-games/lean-factory-floor/,1440,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,8504,0,,,122
+/lean-games/monte-carlo-lab/,1440,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1701,0,,,99
+/lean-games/msa-lab/help.html,1440,200,Measurement System Analysis Lab · Help Guide,13710,0,,,35
+/lean-games/oee-lab/help.html,1440,200,Help Guide | Production Effectiveness Lab,11830,0,,,42
+/lean-games/oee-lab/,1440,200,"OEE, OOE & TEEP Lab | Engineering Lab",28819,0,,,196
+/lean-games/one-piece-flow/help.html,1440,200,Helper Guide | One-piece flow against batch,7094,0,,,38
+/lean-games/one-piece-flow/,1440,200,One-piece flow against batch: a 3D race. | Praise Koobee,8392,0,,,65
+/lean-games/plant-manager/help.html,1440,200,Help Guide · Plant Manager Simulator,24119,0,,,42
+/lean-games/plant-manager/,1440,200,Plant Manager Simulator · Engineering Lab,4712,0,,,141
+/lean-games/heijunka-production-leveling/,1440,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8990,0,,,1183
+/lean-games/msa-lab/,1440,200,Measurement System Analysis Lab | Praise Koobee,2148,0,,,723
+/lean-games/poka-yoke/help.html,1440,200,Helper Guide | Poka-Yoke: Prevent the Mistake,11871,0,,,33
+/lean-games/doe-lab/,1440,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,2088,0,,,1257
+/lean-games/poka-yoke/full/,1440,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2288,0,,,261
+/lean-games/rca-lab/help.html,1440,200,Help Guide · Root Cause Analysis & Structured Problem Solving Lab,15563,0,,,126
+/lean-games/precision-launch/,1440,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,149
+/lean-games/rca-lab/,1440,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2618,0,,,120
+/lean-games/reliability-lab/help.html,1440,200,Help Guide | Reliability Engineering Lab,10119,0,,,54
+/lean-games/run-the-funnel/help.html,1440,200,Run the Funnel | Lean Games Helper Guide,11887,0,,,71
+/lean-games/run-the-funnel/,1440,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9691,0,,,115
+/lean-games/poka-yoke/,1440,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2288,0,,,324
+/lean-games/smed-changeover/help.html,1440,200,SMED Changeover | Helper Guide,9961,0,,,58
+/lean-games/spc-lab/help.html,1440,200,SPC & Process Capability Lab · Help Guide,16828,0,,,45
+/lean-games/reliability-lab/,1440,200,Reliability Engineering Lab | Praise Koobee,3169,0,,,221
+/lean-games/spc-lab/,1440,200,SPC & Process Capability Lab | Praise Koobee,4033,0,,,109
+/lean-games/statistical-engineering-lab/help.html,1440,200,Applied Statistics & Analytics Lab | Helper Guide,19670,0,,,71
+/lean-games/supply-chain-lab/help.html,1440,200,Help Guide | Supply Chain & Inventory Optimization Lab,11143,0,,,62
+/lean-games/takt-time-challenge/,1440,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4395,0,,,102
+/lean-games/value-stream-map/help.html,1440,200,Helper Guide · Value Stream Map Builder,10490,0,,,22
+/lean-games/value-stream-map/,1440,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8503,0,,,50
+/lean-sensei/5s-and-visual-management/,1440,200,Training dashboard | 5S and visual management | Lean Sensei | Praise Koobee,4181,0,,,89
+/lean-sensei/5s-visual-management/,1440,200,Training dashboard | 5S and visual management | Lean Sensei | Praise Koobee,4181,0,,,43
+/lean-sensei/eight-wastes-and-flow/,1440,200,Training dashboard | The eight wastes and flow | Lean Sensei | Praise Koobee,3685,0,,,48
+/lean-sensei/,1440,200,Lean Manufacturing Training Online | Lean Sensei Courses,6521,0,,,39
+/lean-sensei/jidoka/,1440,200,Training dashboard | Jidoka | Lean Sensei | Praise Koobee,3477,0,,,44
+/lean-sensei/jishuken/,1440,200,Training dashboard | Jishuken academy | Lean Sensei | Praise Koobee,7003,0,,,61
+/lean-sensei/kaizen-and-sustainment/,1440,200,Training dashboard | Kaizen events and sustainment | Lean Sensei | Praise Koobee,4743,0,,,53
+/lean-sensei/line-balancing/,1440,200,Training dashboard | Line Balancing | Lean Sensei | Praise Koobee,3626,0,,,55
+/lean-sensei/oee-ooe-and-teep/,1440,200,"Training dashboard | OEE, OOE and TEEP | Lean Sensei | Praise Koobee",3746,0,,,52
+/lean-sensei/pull-kanban-and-heijunka/,1440,200,"Training dashboard | Pull, kanban and heijunka | Lean Sensei | Praise Koobee",4688,0,,,53
+/lean-sensei/standard-work/,1440,200,Training dashboard | Standard work | Lean Sensei | Praise Koobee,4797,0,,,52
+/lean-sensei/standard-work-and-twi/,1440,200,Training dashboard | Standard work | Lean Sensei | Praise Koobee,4797,0,,,50
+/lean-sensei/theory-of-constraints/,1440,200,Training dashboard | Theory of Constraints academy | Lean Sensei | Praise Koobee,7385,0,,,59
+/lean-games/smed-changeover/,1440,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,9494,0,,,1111
+/lean-games/statistical-engineering-lab/,1440,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,5037,0,,,1165
+/lean-games/supply-chain-lab/,1440,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,3018,0,,,1160
+/learning-hub/articles/capex-gate-deliverables/,1440,200,"CAPEX gate deliverables, gate by gate | Praise Koobee",18528,0,,,93
+/learning-hub/articles/economics-of-operational-excellence/,1440,200,The Economics of Operational Excellence | Praise Koobee,4573,0,,,37
+/learning-hub/articles/enterprise-business-system-that-lasts/,1440,200,Designing an Enterprise Business System That Lasts | Praise Koobee,5082,0,,,38
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,1440,200,Front-end loading and the Asymmetric Funnel | Praise Koobee,21569,0,,,48
+/learning-hub/articles/hidden-cost-of-too-many-projects/,1440,200,The Hidden Cost of Too Many Improvement Projects | Praise Koobee,4110,0,,,44
+/learning-hub/articles/,1440,200,Articles | Praise Koobee,3642,0,,,36
+/learning-hub/articles/what-a-business-case-must-prove/,1440,200,What a business case must prove before a project starts | Praise Koobee,11919,0,,,36
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,1440,200,When a good OEE hides a bad week | Praise Koobee,12234,0,,,43
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,1440,200,When KPI Reporting Becomes a Management Liability | Praise Koobee,4383,0,,,44
+/learning-hub/articles/why-improvement-teams-lose-support/,1440,200,Why Continuous Improvement Teams Lose Executive Support | Praise Koobee,4543,0,,,89
+/learning-hub/articles/why-improvements-slip-back/,1440,200,Why improvements slip back after the project team leaves | Praise Koobee,12251,0,,,35
+/learning-hub/articles/why-strategy-execution-fails/,1440,200,Why Strategy Execution Fails Despite Good Planning | Praise Koobee,6633,0,,,25
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,1440,200,Why your project list never gets shorter | Praise Koobee,11871,0,,,26
+/learning-hub/case-studies/operational-readiness/,1440,200,"Getting a new site ready to operate, gate by gate | Praise Koobee",12645,0,,,55
+/learning-hub/engineering-lab/help.html,1440,200,Engineering Lab · Help Guides | Praise Koobee,3820,0,,,35
+/learning-hub/engineering-lab/,1440,200,Engineering Lab | Praise Koobee,4240,0,,,75
+/learning-hub/,1440,200,"Learning Hub | Courses, Games, Templates and Articles",6897,0,,,44
+/lean-sensei/total-productive-maintenance/,1440,200,Training dashboard | Total Productive Maintenance academy | Lean Sensei | Praise Koobee,7151,0,,,1048
+/library/,1440,200,Loading http://127.0.0.1:34643/library/glossary/,-1,-1,"Page.evaluate: Execution context was destroyed, most likely because of a navigation",,36
+/library/glossary/,1440,200,Lean Glossary | Praise Koobee,99246,0,,,167
+/library/industry-metrics/,1440,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12758,0,,,138
+/library/templates/5s-audit-workbook/,1440,200,5S Audit Checklist | Praise Koobee,3575,0,,,51
+/library/qa/,1440,200,Lean and Operations Q&A | Praise Koobee,3820,0,,,65
+/library/templates/a3-problem-solving-report/,1440,200,A3 Problem-Solving Report Template | Praise Koobee,3693,0,,,40
+/library/templates/audits-and-checklists/,1440,200,5S Audit Checklist | Praise Koobee,3575,0,,,69
+/library/templates/control-chart-template/,1440,200,Control Chart Template | Praise Koobee,5426,0,,,93
+/library/templates/fmea-template/,1440,200,FMEA Template | Praise Koobee,4152,0,,,80
+/library/templates/problem-solving/,1440,200,A3 Problem-Solving Report Template | Praise Koobee,3693,0,,,56
+/library/templates/,1440,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5455,0,,,113
+/library/templates/pugh-matrix/,1440,200,Pugh Matrix Template | Praise Koobee,3610,0,,,45
+/library/templates/swot-analysis/,1440,200,SWOT Analysis Template | Praise Koobee,3113,0,,,55
+/library/templates/root-cause-analysis-workbook/,1440,200,Root Cause Analysis Workbook: Fishbone and 5 Whys | Praise Koobee,4638,0,,,103
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/fault-trees-a3-five-whys-and-waste-analysis/,1440,200,"Fault trees, five whys, A3 and the seven wastes | Black Belt | Six Sigma Sensei",11328,0,,,127
+/reliabilityworks/,1440,200,ReliabilityWorks · Northline,1544,0,,,204
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/gap-root-cause-and-waste/,1440,200,"Gap analysis, root cause analysis and waste analysis | Black Belt | Six Sigma Sensei",6207,0,,,63
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/after-the-anova-multiple-comparisons-and-unequal-variances/,1440,200,After the ANOVA: multiple comparisons and unequal variances | Black Belt | Six Sigma Sensei,8875,0,,,61
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/reliability-the-bathtub-curve-mtbf-availability-and-systems/,1440,200,"Reliability: the bathtub curve, MTBF, availability and systems | Black Belt | Six Sigma Sensei",8023,0,,,102
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/anova-and-chi-square/,1440,200,ANOVA and chi-square tests | Black Belt | Six Sigma Sensei,6841,0,,,56
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/choose-the-analysis-eight-scenarios-from-question-to-decision/,1440,200,Choose the analysis: eight scenarios from question to decision | Black Belt | Six Sigma Sensei,14034,0,,,61
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/nonparametric-tests-when-the-data-are-not-normal/,1440,200,Nonparametric tests when the data are not normal | Black Belt | Six Sigma Sensei,11344,0,,,65
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/power-sample-size-and-intervals-for-individual-values/,1440,200,"Power, sample size, prediction and tolerance intervals, and equivalence | Black Belt | Six Sigma Sensei",8796,0,,,51
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/correlation-intervals-estimators-and-practical-significance/,1440,200,"Correlation intervals, estimators and practical significance | Black Belt | Six Sigma Sensei",7384,0,,,33
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/tests-for-means-and-proportions/,1440,200,"Hypothesis tests for means, variances and proportions, with sample size and power | Black Belt | Six Sigma Sensei",6625,0,,,54
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multiple-and-logistic-regression/,1440,200,Multiple and logistic regression | Black Belt | Six Sigma Sensei,9076,0,,,43
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multivariate-tools-and-types-of-risk/,1440,200,Multivariate tools and the types of risk | Black Belt | Six Sigma Sensei,8113,0,,,43
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/relationships-between-variables/,1440,200,"Correlation, regression, slope test and prediction intervals | Black Belt | Six Sigma Sensei",6632,0,,,57
+/six-sigma-sensei/black-belt/control/maintain-controls/measurement-reanalysis-and-control-plan/,1440,200,Re-analysing the measurement system and writing the control plan | Black Belt | Six Sigma Sensei,6201,0,,,37
+/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/,1440,200,"Risk analysis: risk matrix, DFMEA, PFMEA and action priority | Black Belt | Six Sigma Sensei",9813,0,,,80
+/six-sigma-sensei/black-belt/control/other-controls/tpm-and-visual-controls/,1440,200,Total productive maintenance and visual controls | Black Belt | Six Sigma Sensei,5843,0,,,49
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/,1440,200,"Choosing and building p, c and u charts | Black Belt | Six Sigma Sensei",5892,0,,,44
+/lean-sensei/value-streams-push-and-pull/,1440,200,Training dashboard | Value stream mapping | Lean Sensei | Praise Koobee,4415,0,,,2061
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/,1440,200,"Choosing the chart, rational subgrouping and run rules | Black Belt | Six Sigma Sensei",9249,0,,,40
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/,1440,200,"EWMA, CUSUM and short-run charts | Black Belt | Six Sigma Sensei",6845,0,,,55
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/,1440,200,"p, np, c and u charts, and limits that step | Black Belt | Six Sigma Sensei",7449,0,,,122
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/,1440,200,"The eight tests for special causes, with one worked scenario | Black Belt | Six Sigma Sensei",16560,0,,,94
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/,1440,200,"X-bar and R charts, signals and average run length | Black Belt | Six Sigma Sensei",7090,0,,,91
+/six-sigma-sensei/black-belt/control/sustain-improvements/sustaining-the-gain/,1440,200,"Lessons learned, documentation, training and replication | Black Belt | Six Sigma Sensei",5989,0,,,44
+/lean-sensei/value-stream-mapping/,1440,200,Training dashboard | Value stream mapping | Lean Sensei | Praise Koobee,4415,0,,,2358
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/,1440,200,"X-bar and S, individuals and moving range charts | Black Belt | Six Sigma Sensei",7812,0,,,67
+/six-sigma-sensei/black-belt/define/analytical-tools/management-and-planning-tools/,1440,200,"Analytical tools: affinity, tree, matrix, prioritization and digraph | Black Belt | Six Sigma Sensei",6685,0,,,56
+/six-sigma-sensei/black-belt/define/business-case/business-case-and-charter/,1440,200,"Business case, problem statement and charter | Black Belt | Six Sigma Sensei",5979,0,,,51
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/kano-model-worked-through/,1440,200,The Kano model worked through a survey | Black Belt | Six Sigma Sensei,7353,0,,,48
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/plan-the-project/,1440,200,"Project management tools: activity network, critical path and tollgates | Black Belt | Six Sigma Sensei",6668,0,,,86
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/wbs-network-gantt-raci-toll-gates-and-planning-diagrams/,1440,200,"WBS, activity network, Gantt, RACI, toll-gates and planning diagrams | Black Belt | Six Sigma Sensei",11825,0,,,71
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews/,1440,200,"Segmentation, SIPOC, CTQ trees, SMART goals and charter reviews | Black Belt | Six Sigma Sensei",8751,0,,,70
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/voice-of-the-customer/,1440,200,Voice of the customer: from comments to technical requirements | Black Belt | Six Sigma Sensei,8460,0,,,52
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/design-selection-tools-pugh-triz-and-tolerance-by-simulation/,1440,200,"Design selection tools: Pugh, TRIZ and tolerance by simulation | Black Belt | Six Sigma Sensei",9066,0,,,63
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/dfss-frameworks-and-qfd/,1440,200,"DMAIC against DMADV, DMADOV and DCOV, with a quality function deployment matrix | Black Belt | Six Sigma Sensei",9134,0,,,61
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/robust-designs/robust-design-and-tolerancing/,1440,200,"Robust design, tolerance stacks and the Taguchi loss function | Black Belt | Six Sigma Sensei",6248,0,,,56
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/design-for-x-dfx/design-for-x/,1440,200,"Design for cost, test, maintainability and other constraints | Black Belt | Six Sigma Sensei",5959,0,,,63
+/six-sigma-sensei/black-belt/facilitator-guide/,1440,200,Facilitator guide | Black Belt | Six Sigma Sensei,28268,0,,,57
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/factorial-effects/,1440,200,"A replicated 2³ factorial: effects, interactions and error | Black Belt | Six Sigma Sensei",8421,0,,,54
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/nested-designs-fixed-and-random-factors-and-the-doe-vocabulary/,1440,200,"Nested designs, fixed and random factors, and the vocabulary of experiments | Black Belt | Six Sigma Sensei",8128,0,,,49
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/fractional-factorials/,1440,200,"Fractional factorials, aliasing and resolution | Black Belt | Six Sigma Sensei",6713,0,,,59
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/planning-experiments-and-one-factor-designs/,1440,200,"Planning experiments: completely randomized, block and Latin square | Black Belt | Six Sigma Sensei",7982,0,,,58
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/,1440,200,When an average hides a rollout risk | Black Belt | Six Sigma Sensei,4752,0,,,48
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/response-surface-methods-curvature-and-optimum-settings/,1440,200,Response surface methods: curvature and the best settings | Black Belt | Six Sigma Sensei,8709,0,,,70
+/six-sigma-sensei/black-belt/improve/implementation/implementation-planning/,1440,200,"Selecting and implementing a solution: criteria, payback, resistance and communication | Black Belt | Six Sigma Sensei",6752,0,,,42
+/six-sigma-sensei/black-belt/improve/lean-methods/pull-kanban-levelling-and-cells-sized-and-balanced/,1440,200,"Pull, kanban, levelling and cells: sizing and balancing | Black Belt | Six Sigma Sensei",8010,0,,,51
+/six-sigma-sensei/black-belt/improve/lean-methods/lean-flow-and-oee/,1440,200,"Takt time, kanban sizing, SMED and OEE | Black Belt | Six Sigma Sensei",5818,0,,,54
+/six-sigma-sensei/black-belt/improve/lean-methods/mistake-proofing-5s-and-managing-the-constraint-with-numbers/,1440,200,"Mistake-proofing, 5S and managing the constraint, with numbers | Black Belt | Six Sigma Sensei",9042,0,,,55
+/six-sigma-sensei/black-belt/improve/lean-methods/kaizen-blitz-and-smed/,1440,200,"Kaizen, the kaizen blitz and SMED | Black Belt | Six Sigma Sensei",6853,0,,,78
+/six-sigma-sensei/black-belt/measure/data-collection/check-sheets-and-the-data-collection-plan/,1440,200,Check sheets and the data collection plan | Black Belt | Six Sigma Sensei,6549,0,,,51
+/six-sigma-sensei/black-belt/measure/basic-statistics/basic-statistics/,1440,200,"Basic statistics: summaries, the central limit theorem and valid conclusions | Black Belt | Six Sigma Sensei",6764,0,,,70
+/six-sigma-sensei/black-belt/,1440,200,Black Belt | Six Sigma Sensei,28105,0,,,74
+/six-sigma-sensei/black-belt/measure/data-collection/data-collection-and-sampling/,1440,200,"Data types, measurement scales, sampling and sample size | Black Belt | Six Sigma Sensei",6349,0,,,55
+/six-sigma-sensei/black-belt/measure/measurement-systems/measurement-system-analysis/,1440,200,"Measurement system analysis: gauge R&R, bias, linearity and attribute agreement | Black Belt | Six Sigma Sensei",6470,0,,,46
+/six-sigma-sensei/black-belt/measure/data-collection/data-types-scales-probability-plots-and-more-distributions/,1440,200,"Data types, scales, probability plots and the other distributions | Black Belt | Six Sigma Sensei",10462,0,,,76
+/six-sigma-sensei/black-belt/measure/probability/probability-and-distributions/,1440,200,"Probability: conditional probability, binomial, Poisson and normal | Black Belt | Six Sigma Sensei",8010,0,,,43
+/six-sigma-sensei/black-belt/measure/measurement-systems/metrology-measurement-systems-capability-design-and-attribute-capability/,1440,200,"Metrology, measurement systems across the organization, capability study design and attribute capability | Black Belt | Six Sigma Sensei",10093,0,,,73
+/six-sigma-sensei/black-belt/measure/process-capability/non-normal-data-box-cox-transformations-and-capability/,1440,200,Non-normal data: Box-Cox transformations and capability | Black Belt | Six Sigma Sensei,8411,0,,,51
+/six-sigma-sensei/black-belt/measure/process-capability/process-capability-and-performance/,1440,200,"Process capability: Cp, Cpk, Pp, Ppk, Cpm, non-normal and attribute data | Black Belt | Six Sigma Sensei",6764,0,,,56
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-flow-and-yield/,1440,200,"Process flow metrics, rolled throughput yield and the hidden factory | Black Belt | Six Sigma Sensei",6308,0,,,46
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/leadership/lead-and-sustain-change/,1440,200,"Leadership roles, barriers and change management | Black Belt | Six Sigma Sensei",6315,0,,,45
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory/,1440,200,"Process analysis tools: VSM numbers, spaghetti diagrams, gemba walks and the hidden factory | Black Belt | Six Sigma Sensei",19114,0,,,91
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/business-systems-swot-screening-and-continuity/,1440,200,"Business systems, SWOT, project screening and continuity planning | Black Belt | Six Sigma Sensei",10735,0,,,60
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/screen-and-select-projects/,1440,200,"Select projects, justify them, and judge deployment maturity | Black Belt | Six Sigma Sensei",7088,0,,,56
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/benchmarking/benchmarking/,1440,200,"Benchmarking: compare with the best, honestly | Black Belt | Six Sigma Sensei",5862,0,,,77
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/measures-and-financial-justification/,1440,200,"Business measures: scorecards, KPIs and financial justification | Black Belt | Six Sigma Sensei",6276,0,,,43
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/cost-of-poor-quality-the-balanced-scorecard-and-earned-value/,1440,200,"Cost of poor quality, the balanced scorecard and earned value | Black Belt | Six Sigma Sensei",10490,0,,,59
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/impact-on-stakeholders/stakeholder-impact/,1440,200,Impact on stakeholders | Black Belt | Six Sigma Sensei,6060,0,,,53
+/six-sigma-sensei/black-belt/project/,1440,200,Black Belt project | Black Belt | Six Sigma Sensei,7892,0,,,61
+/six-sigma-sensei/black-belt/practice/,1440,200,Black Belt practice | Six Sigma Sensei,2790,0,,,74
+/six-sigma-sensei/black-belt/reference/,1440,200,Reference and glossary | Black Belt | Six Sigma Sensei,20388,0,,,55
+/six-sigma-sensei/black-belt/start-here/,1440,200,Start here | Black Belt | Six Sigma Sensei,3719,0,,,44
+/six-sigma-sensei/black-belt/team-management/team-dynamics/team-dynamics-and-conflict/,1440,200,"Team dynamics: disruptive behaviour, conflict and intervention | Black Belt | Six Sigma Sensei",6024,0,,,56
+/six-sigma-sensei/black-belt/team-management/team-formation/form-the-right-team/,1440,200,"Form the team: types, roles, selection and constraints | Black Belt | Six Sigma Sensei",6088,0,,,41
+/six-sigma-sensei/black-belt/team-management/team-facilitation/facilitate-the-team/,1440,200,"Facilitating the team: motivation, stages and communication | Black Belt | Six Sigma Sensei",6247,0,,,47
+/six-sigma-sensei/black-belt/team-management/team-formation/team-types-selection-leadership-meetings-and-decisions/,1440,200,"Team types, member selection, leadership models, meetings and group decisions | Black Belt | Six Sigma Sensei",9309,0,,,71
+/six-sigma-sensei/black-belt/team-management/team-training/plan-and-evaluate-training/,1440,200,"Team training: needs, plan and evaluation | Black Belt | Six Sigma Sensei",5585,0,,,58
+/six-sigma-sensei/black-belt/team-management/team-training/training-needs-delivery-and-evaluation-worked-through/,1440,200,"Training needs, delivery and evaluation, worked through | Black Belt | Six Sigma Sensei",9283,0,,,56
+/six-sigma-sensei/black-belt/workbook/,1440,200,Printable workbook | Black Belt | Six Sigma Sensei,29990,0,,,45
+/six-sigma-sensei/black-belt/manual/,1440,200,Learner manual | Black Belt | Six Sigma Sensei,380898,0,,,625
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/correlation-and-regression/,1440,200,Correlation and simple regression | Green Belt | Six Sigma Sensei,5456,0,,,57
+/six-sigma-sensei/green-belt/analyze-phase/additional-analysis-methods/gap-analysis-and-root-cause/,1440,200,Gap analysis and root cause analysis | Green Belt | Six Sigma Sensei,5954,0,,,63
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/where-does-the-variation-come-from/,1440,200,Where does the variation come from? Multi-vari studies | Green Belt | Six Sigma Sensei,5613,0,,,53
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/hypothesis-testing-basics/,1440,200,"Hypothesis testing basics: errors, power and sample size | Green Belt | Six Sigma Sensei",6177,0,,,49
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/tests-for-means-variances-and-proportions/,1440,200,"Tests for means, variances and proportions | Green Belt | Six Sigma Sensei",6201,0,,,56
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/choose-the-test-and-read-the-output/,1440,200,Choose the test and read the output | Green Belt | Six Sigma Sensei,8417,0,,,67
+/six-sigma-sensei/green-belt/control-phase/lean-tools-for-process-control/total-productive-maintenance-and-oee/,1440,200,Total productive maintenance and OEE | Green Belt | Six Sigma Sensei,6266,0,,,143
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/,1440,200,Build and read an X-bar and R chart | Green Belt | Six Sigma Sensei,6548,0,,,131
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/charts-for-counts-and-proportions/,1440,200,Control charts for defectives and defects | Green Belt | Six Sigma Sensei,5613,0,,,122
+/six-sigma-sensei/green-belt/control-phase/sustain-improvements/make-the-gain-stick/,1440,200,"Make the gain stick: control plan, training, audits, PDCA | Green Belt | Six Sigma Sensei",6190,0,,,135
+/six-sigma-sensei/green-belt/define-phase/business-results-for-projects/process-performance-numbers/,1440,200,Process performance numbers | Green Belt | Six Sigma Sensei,6242,0,,,51
+/six-sigma-sensei/green-belt/define-phase/management-and-planning-tools/choose-the-planning-tool/,1440,200,Choose the right management and planning tool | Green Belt | Six Sigma Sensei,6496,0,,,60
+/six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/,1440,200,Select a project and set its boundary | Green Belt | Six Sigma Sensei,8279,0,,,59
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/charter-metrics-and-risk/,1440,200,"Charter, metrics and risk | Green Belt | Six Sigma Sensei",6585,0,,,59
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/plan-with-a-critical-path/,1440,200,Plan with a critical path | Green Belt | Six Sigma Sensei,6397,0,,,48
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/team-roles-and-dynamics/,1440,200,Team roles and dynamics | Green Belt | Six Sigma Sensei,6173,0,,,39
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/decide-together/,1440,200,"Decide together: brainstorming, nominal group technique and multivoting | Green Belt | Six Sigma Sensei",5224,0,,,46
+/six-sigma-sensei/green-belt/define-phase/voice-of-the-customer-voc/from-customer-voice-to-requirements/,1440,200,From customer voice to requirements | Green Belt | Six Sigma Sensei,7717,0,,,58
+/six-sigma-sensei/green-belt/facilitator-guide/,1440,200,Facilitator guide | Green Belt | Six Sigma Sensei,10056,0,,,53
+/six-sigma-sensei/green-belt/improve-phase/design-of-experiments-doe/main-effects-and-interactions/,1440,200,Designed experiments: main effects and interactions | Green Belt | Six Sigma Sensei,7107,0,,,51
+/six-sigma-sensei/green-belt/improve-phase/implementation-planning/pilot-before-rollout/,1440,200,Plan the implementation and pilot before rollout | Green Belt | Six Sigma Sensei,5159,0,,,59
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/cut-the-changeover/,1440,200,Cut the changeover time (SMED) | Green Belt | Six Sigma Sensei,5134,0,,,48
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/pull-systems-and-mistake-proofing/,1440,200,"Pull, kanban and mistake-proofing | Green Belt | Six Sigma Sensei",7682,0,,,64
+/six-sigma-sensei/green-belt/,1440,200,Six Sigma Green Belt Training Online | Six Sigma Sensei,14007,0,,,65
+/six-sigma-sensei/green-belt/measure-phase/collecting-and-summarizing-data/collect-and-summarize-data/,1440,200,Collect and summarize data | Green Belt | Six Sigma Sensei,6820,0,,,52
+/six-sigma-sensei/green-belt/measure-phase/measurement-system-analysis-msa/can-the-gauge-be-trusted/,1440,200,Can the measurement system be trusted? | Green Belt | Six Sigma Sensei,6137,0,,,47
+/six-sigma-sensei/green-belt/measure-phase/probability-and-statistics/probability-and-the-central-limit-theorem/,1440,200,Probability and the central limit theorem | Green Belt | Six Sigma Sensei,6698,0,,,49
+/six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/,1440,200,Map the release process | Green Belt III.A | Six Sigma Sensei,4252,0,,,82
+/six-sigma-sensei/green-belt/measure-phase/process-and-performance-capability/capability-and-performance/,1440,200,Process capability and performance | Green Belt | Six Sigma Sensei,6243,0,,,60
+/six-sigma-sensei/green-belt/measure-phase/statistical-distributions/choosing-and-using-a-distribution/,1440,200,Choosing and using a distribution | Green Belt | Six Sigma Sensei,6094,0,,,82
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/lean-principles-in-the-organization/lean-principles-and-flow/,1440,200,"Lean principles: value, waste, flow and takt | Green Belt | Six Sigma Sensei",5626,0,,,37
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/design-for-six-sigma-dfss-methodologies/design-for-six-sigma/,1440,200,"Design for Six Sigma: DMADV, IDOV and designing in quality | Green Belt | Six Sigma Sensei",7431,0,,,82
+/six-sigma-sensei/green-belt/manual/,1440,200,Learner manual | Green Belt | Six Sigma Sensei,132457,0,,,236
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/six-sigma-and-organizational-goals/six-sigma-and-organizational-goals/,1440,200,Six Sigma and the organization: cost of quality and goals | Green Belt | Six Sigma Sensei,6472,0,,,106
+/six-sigma-sensei/green-belt/project/,1440,200,Green Belt project | Green Belt | Six Sigma Sensei,7444,0,,,62
+/six-sigma-sensei/green-belt/practice/,1440,200,Green Belt practice | Six Sigma Sensei,2650,0,,,101
+/six-sigma-sensei/green-belt/reference/,1440,200,Reference and glossary | Green Belt | Six Sigma Sensei,10041,0,,,79
+/six-sigma-sensei/green-belt/workbook/,1440,200,Printable workbook | Green Belt | Six Sigma Sensei,14347,0,,,76
+/six-sigma-sensei/green-belt/start-here/,1440,200,Start here | Green Belt | Six Sigma Sensei,3077,0,,,102
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-management-elements-and-predictive-methods/,1440,200,Enterprise data management and predictive methods | Master Black Belt | Six Sigma Sensei,7857,0,,,86
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-quality-and-a-tested-prediction/,1440,200,"Data management, quality and a model tested honestly | Master Black Belt | Six Sigma Sensei",6741,0,,,87
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/design-for-six-sigma-qfd-and-tolerances/,1440,200,Design for Six Sigma: QFD and tolerance stacks | Master Black Belt | Six Sigma Sensei,6558,0,,,75
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/concept-generation-triz-morphology-and-axiomatic-design/,1440,200,"DFSS concept generation: morphology box, TRIZ and axiomatic design | Master Black Belt | Six Sigma Sensei",7548,0,,,98
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/fractional-factorial-and-aliasing/,1440,200,Fractional factorial designs and aliasing | Master Black Belt | Six Sigma Sensei,6355,0,,,83
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/response-surface-and-other-design-structures/,1440,200,Response surface designs and when to use other designs | Master Black Belt | Six Sigma Sensei,9819,0,,,64
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/attribute-and-destructive-measurement-systems/,1440,200,"Attribute, ordinal and destructive measurement systems; propagation of errors | Master Black Belt | Six Sigma Sensei",6923,0,,,93
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/non-normal-capability-short-run-charts-and-apc/,1440,200,"Non-normal capability, short-run charts, and automated process control | Master Black Belt | Six Sigma Sensei",7222,0,,,126
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/gage-rr-and-capability-with-intervals/,1440,200,Gage R&R by ANOVA and capability with intervals | Master Black Belt | Six Sigma Sensei,6419,0,,,136
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/autocorrelation-time-series-and-arima-forecasting/,1440,200,"Autocorrelation, time-series models and forecasting | Master Black Belt | Six Sigma Sensei",6970,0,,,103
+/six-sigma-sensei/,1440,200,Six Sigma Training Online | Six Sigma Sensei,3563,0,,,391
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/components-of-variation-and-nested-designs/,1440,200,Components of variation and nested designs | Master Black Belt | Six Sigma Sensei,6371,0,,,83
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/logistic-regression-binary-ordinal-and-nominal/,1440,200,"Logistic regression: binary, ordinal and nominal outcomes | Master Black Belt | Six Sigma Sensei",6843,0,,,76
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/multiple-regression-and-collinearity/,1440,200,"Multiple regression, collinearity and residuals | Master Black Belt | Six Sigma Sensei",6101,0,,,74
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/nonlinear-fits-and-general-linear-models/,1440,200,Nonlinear model fitting and general linear models (ANCOVA) | Master Black Belt | Six Sigma Sensei,6717,0,,,127
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/qualitative-analysis-affinity-and-force-field/,1440,200,Qualitative analysis: affinity diagrams and force field analysis | Master Black Belt | Six Sigma Sensei,9674,0,,,68
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/simulation-queuing-and-linear-programming/,1440,200,"Monte Carlo simulation, queuing theory and linear programming | Master Black Belt | Six Sigma Sensei",7256,0,,,100
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/reliability-modelling-and-weibull-life-data/,1440,200,"Reliability modelling: Weibull life data, censoring and system reliability | Master Black Belt | Six Sigma Sensei",6737,0,,,131
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/scope-resource-and-review-with-champions/,1440,200,Scope and resource projects with champions and run executive reviews | Master Black Belt | Six Sigma Sensei,7580,0,,,102
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/coach-executives-and-champions/,1440,200,Coach champions and executives with evidence | Master Black Belt | Six Sigma Sensei,7180,0,,,115
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/coach-non-belt-participants/,1440,200,Coach non-belt participants and build the next belts | Master Black Belt | Six Sigma Sensei,6319,0,,,94
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-a-statistical-report-five-checks/,1440,200,Review a Black Belt’s statistical report: five checks before sign-off | Master Black Belt | Six Sigma Sensei,6838,0,,,120
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-projects-and-coach-belts/,1440,200,"Run project reviews, coach belts and decide when to stop a project | Master Black Belt | Six Sigma Sensei",7454,0,,,98
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/choose-the-improvement-method/,1440,200,"Choose the improvement method for the problem, and do the constraint arithmetic | Master Black Belt | Six Sigma Sensei",7048,0,,,105
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/dmadv-phase-gates-for-a-new-product/,1440,200,Hold a DMADV design gate on predicted capability | Master Black Belt | Six Sigma Sensei,7297,0,,,113
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/resource-planning-and-multiphase-rollout/,1440,200,"Plan resources, develop them and phase the rollout | Master Black Belt | Six Sigma Sensei",7317,0,,,92
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/pdca-theory-of-constraints-8d-and-process-management/,1440,200,"PDCA, theory of constraints, 8D and process management | Master Black Belt | Six Sigma Sensei",6763,0,,,110
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/size-the-improvement-infrastructure/,1440,200,Size and govern an improvement infrastructure | Master Black Belt | Six Sigma Sensei,6270,0,,,98
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/engage-stakeholders-and-intervene/,1440,200,Engage stakeholders and choose an intervention that fits | Master Black Belt | Six Sigma Sensei,7945,0,,,115
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/identify-and-qualify-projects/,1440,200,Qualify projects before they are approved | Master Black Belt | Six Sigma Sensei,6441,0,,,86
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/project-identification-workshop/,1440,200,Run a project identification workshop and screen the ideas | Master Black Belt | Six Sigma Sensei,7431,0,,,89
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/build-and-manage-the-pipeline/,1440,200,"Create, age and retire a project pipeline | Master Black Belt | Six Sigma Sensei",5763,0,,,112
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/risk-and-regulation-in-the-pipeline/,1440,200,Fund the pipeline with regulation and risk in the arithmetic | Master Black Belt | Six Sigma Sensei,6656,0,,,104
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/deployment-goals-and-catchball/,1440,200,Turn an enterprise goal into deployment goals with catchball | Master Black Belt | Six Sigma Sensei,7677,0,,,93
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-and-the-x-matrix/,1440,200,"Turn a strategic plan into a checked set of objectives, projects and owners | Master Black Belt | Six Sigma Sensei",8149,0,,,69
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/line-of-sight-alignment/,1440,200,Show how much of a business objective one project owns | Master Black Belt | Six Sigma Sensei,6772,0,,,112
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-tools-pestle-five-forces-ansoff/,1440,200,"Strategic planning tools: PESTLE, five forces, Ansoff and excellence models | Master Black Belt | Six Sigma Sensei",10074,0,,,87
+/six-sigma-sensei/master-black-belt/facilitator-guide/,1440,200,Facilitator guide | Master Black Belt | Six Sigma Sensei,18488,0,,,79
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/resolve-conflict-with-an-agreed-measure/,1440,200,Resolve an interdepartmental dispute with an agreed measure | Master Black Belt | Six Sigma Sensei,6528,0,,,59
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/executive-and-team-leadership-roles/size-leadership-roles/,1440,200,Size the leadership roles a deployment needs | Master Black Belt | Six Sigma Sensei,6597,0,,,62
+/six-sigma-sensei/master-black-belt/,1440,200,Master Black Belt | Six Sigma Sensei,25879,0,,,149
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/situational-leadership-and-intervention-styles/,1440,200,Situational leadership and intervention styles | Master Black Belt | Six Sigma Sensei,6654,0,,,93
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/commitment-gaps-and-change-models/,1440,200,Measure commitment gaps and match a change model to them | Master Black Belt | Six Sigma Sensei,6307,0,,,97
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/communicate-up-and-change-the-culture/,1440,200,Plan communication with management and culture-change techniques | Master Black Belt | Six Sigma Sensei,6368,0,,,118
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/deployment-structure-and-belt-ratios/,1440,200,Design the deployment structure and size the belt roles | Master Black Belt | Six Sigma Sensei,7296,0,,,84
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-culture-and-maturity/,1440,200,Read the culture gap and test a change for system effects | Master Black Belt | Six Sigma Sensei,6784,0,,,105
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-queues-and-unintended-consequences/,1440,200,"Systems thinking: queues, delays and unintended consequences | Master Black Belt | Six Sigma Sensei",6564,0,,,105
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-feedback/voice-of-the-customer-and-the-process/,1440,200,Capture customer feedback and join it to process data | Master Black Belt | Six Sigma Sensei,6079,0,,,89
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/financial-measures-and-cost-of-quality/,1440,200,"Use NPV, IRR, payback and cost of quality to judge a project | Master Black Belt | Six Sigma Sensei",6342,0,,,90
+/six-sigma-sensei/master-black-belt/manual/,1440,200,Learner manual | Master Black Belt | Six Sigma Sensei,253476,0,,,425
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/revenue-growth-margin-market-share-and-opportunity-cost/,1440,200,"Revenue growth, margin, market share and opportunity cost | Master Black Belt | Six Sigma Sensei",5930,0,,,71
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/scorecards-kpis-and-customer-loyalty/,1440,200,Build a scorecard and value customer loyalty | Master Black Belt | Six Sigma Sensei,5856,0,,,63
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/plan-with-three-point-estimates/,1440,200,Give a project date an honest probability | Master Black Belt | Six Sigma Sensei,6312,0,,,108
+/six-sigma-sensei/master-black-belt/practice/,1440,200,Master Black Belt practice | Six Sigma Sensei,2766,0,,,146
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/project-management-principles-life-cycle-and-risk-reserve/,1440,200,"Oversee projects across scope, time, cost, quality, people, communications and risk | Master Black Belt | Six Sigma Sensei",7514,0,,,117
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/monitor-with-earned-value-and-correct/,1440,200,Monitor a project with earned value and choose a corrective action | Master Black Belt | Six Sigma Sensei,6441,0,,,85
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/overlap-and-prioritization/,1440,200,Find overlapping projects and prioritize by criticality | Master Black Belt | Six Sigma Sensei,5988,0,,,85
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-financial-tools/hard-soft-dollars-and-activity-costing/,1440,200,Separate hard from soft dollars and cost products by what they use | Master Black Belt | Six Sigma Sensei,6100,0,,,97
+/six-sigma-sensei/master-black-belt/project/,1440,200,Master Black Belt performance tasks | Master Black Belt | Six Sigma Sensei,7179,0,,,275
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-under-a-capacity-limit/,1440,200,Portfolio under a capacity limit | Master Black Belt | Six Sigma Sensei,3984,0,,,99
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/supply-and-demand-for-belt-hours/,1440,200,Balance belt hours against project demand | Master Black Belt | Six Sigma Sensei,5625,0,,,109
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-performance-measures/,1440,200,"Measure a project portfolio: realization, timeliness and flow | Master Black Belt | Six Sigma Sensei",6523,0,,,129
+/six-sigma-sensei/master-black-belt/reference/,1440,200,Reference and glossary | Master Black Belt | Six Sigma Sensei,17637,0,,,100
+/six-sigma-sensei/master-black-belt/start-here/,1440,200,Start here | Master Black Belt | Six Sigma Sensei,3725,0,,,61
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/align-training-with-strategy-and-existing-tools/,1440,200,Align training with strategy and the tools already in use | Master Black Belt | Six Sigma Sensei,6640,0,,,81
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/make-or-buy-and-adult-learning/,1440,200,"Decide whether to build or buy the training, and design it for adults | Master Black Belt | Six Sigma Sensei",6817,0,,,71
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-plan-elements/build-the-training-plan/,1440,200,"Turn the gaps into a plan with classes, days and dollars | Master Black Belt | Six Sigma Sensei",6175,0,,,61
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-needs-analysis/gap-analysis-for-the-whole-programme/,1440,200,Size the training gap across every group | Master Black Belt | Six Sigma Sensei,7157,0,,,71
+/six-sigma-sensei/master-black-belt/workbook/,1440,200,Printable workbook | Master Black Belt | Six Sigma Sensei,23709,0,,,81
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-program-effectiveness/evaluate-training-from-test-to-roi/,1440,200,Evaluate training from the end-of-course rating to the return on investment | Master Black Belt | Six Sigma Sensei,6355,0,,,89
+/six-sigma-sensei/yellow-belt/analyze-phase/correlation-and-regression/correlation-and-regression/,1440,200,Correlation and regression | Yellow Belt | Six Sigma Sensei,6236,0,,,88
+/six-sigma-sensei/yellow-belt/analyze-phase/corrective-action/corrective-action/,1440,200,Corrective action | Yellow Belt | Six Sigma Sensei,5684,0,,,108
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/distributions-and-kinds-of-variation/,1440,200,Distributions and kinds of variation | Yellow Belt | Six Sigma Sensei,7392,0,,,82
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/from-question-to-chart-to-decision/,1440,200,From a question to a chart to a decision | Yellow Belt | Six Sigma Sensei,7135,0,,,93
+/six-sigma-sensei/yellow-belt/analyze-phase/hypothesis-testing/hypothesis-testing-words/,1440,200,The language of hypothesis testing | Yellow Belt | Six Sigma Sensei,6279,0,,,78
+/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/,1440,200,Finding waste and failure risk | Yellow Belt | Six Sigma Sensei,8781,0,,,80
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/choosing-projects-and-people/,1440,200,Choosing projects and understanding stakeholders | Yellow Belt | Six Sigma Sensei,6963,0,,,60
+/six-sigma-sensei/yellow-belt/analyze-phase/preventive-action/preventive-action/,1440,200,Preventive action | Yellow Belt | Six Sigma Sensei,9172,0,,,146
+/six-sigma-sensei/yellow-belt/analyze-phase/root-cause-analysis/finding-the-root-cause/,1440,200,Finding the root cause | Yellow Belt | Six Sigma Sensei,9211,0,,,129
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/sipoc-and-the-supply-chain/,1440,200,SIPOC and the supply chain | Yellow Belt | Six Sigma Sensei,6721,0,,,79
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/voice-of-the-customer-to-ctq/,1440,200,Voice of the customer to CTQ | Yellow Belt | Six Sigma Sensei,8161,0,,,247
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/planning-the-work/,1440,200,Planning the work | Yellow Belt | Six Sigma Sensei,6897,0,,,220
+/six-sigma-sensei/yellow-belt/facilitator-guide/,1440,200,Facilitator guide | Yellow Belt | Six Sigma Sensei,10284,0,,,180
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/,1440,200,The project charter | Yellow Belt | Six Sigma Sensei,6126,0,,,211
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/improvement-techniques/improvement-techniques/,1440,200,Improvement techniques | Yellow Belt | Six Sigma Sensei,6606,0,,,92
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/control-tools-and-documentation/keeping-the-gain/,1440,200,Keeping the gain | Yellow Belt | Six Sigma Sensei,6409,0,,,94
+/six-sigma-sensei/yellow-belt/,1440,200,Six Sigma Yellow Belt Training Online | Six Sigma Sensei,11696,0,,,96
+/six-sigma-sensei/yellow-belt/measure-phase/basic-statistics/centre-and-spread/,1440,200,Centre and spread | Yellow Belt | Six Sigma Sensei,6168,0,,,78
+/six-sigma-sensei/yellow-belt/measure-phase/data-collection/collecting-data-you-can-trust/,1440,200,Collecting data you can trust | Yellow Belt | Six Sigma Sensei,7398,0,,,96
+/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/,1440,200,Can you trust the gauge? | Yellow Belt | Six Sigma Sensei,6726,0,,,88
+/six-sigma-sensei/yellow-belt/practice/,1440,200,Yellow Belt practice | Six Sigma Sensei,2614,0,,,72
+/six-sigma-sensei/yellow-belt/project/,1440,200,Yellow Belt project | Yellow Belt | Six Sigma Sensei,7904,0,,,61
+/six-sigma-sensei/yellow-belt/reference/,1440,200,Reference and glossary | Yellow Belt | Six Sigma Sensei,9151,0,,,62
+/six-sigma-sensei/yellow-belt/manual/,1440,200,Learner manual | Yellow Belt | Six Sigma Sensei,147355,0,,,298
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/defects-and-defective-units/,1440,200,Defects are not defective units | Yellow Belt | Six Sigma Sensei,5573,0,,,67
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/,1440,200,Waste and flow | Yellow Belt | Six Sigma Sensei,10913,0,,,105
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/six-sigma-metrics/,1440,200,Six Sigma metrics and the cost of a good tonne | Yellow Belt | Six Sigma Sensei,12348,0,,,106
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/,1440,200,Variation and the customer | Yellow Belt | Six Sigma Sensei,5055,0,,,80
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-roles-and-responsibilities/who-does-what/,1440,200,Who does what on an improvement project | Yellow Belt | Six Sigma Sensei,6840,0,,,82
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/the-seven-basic-quality-tools/,1440,200,The basic quality tools | Yellow Belt | Six Sigma Sensei,17874,0,,,130
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/deciding-together/,1440,200,Deciding together | Yellow Belt | Six Sigma Sensei,6067,0,,,129
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/teams-and-how-they-develop/,1440,200,Teams and how they develop | Yellow Belt | Six Sigma Sensei,5958,0,,,106
+/six-sigma-sensei/yellow-belt/start-here/,1440,200,Start here | Yellow Belt | Six Sigma Sensei,3620,0,,,83
+/six-sigma-sensei/yellow-belt/workbook/,1440,200,Printable workbook | Yellow Belt | Six Sigma Sensei,12810,0,,,72
+/,390,200,Praise Koobee | Operational Excellence and Strategy Execution,9607,0,,,179
+/,375,200,Praise Koobee | Operational Excellence and Strategy Execution,9607,0,,,233
+/,320,200,Praise Koobee | Operational Excellence and Strategy Execution,9607,0,,,268
+/,430,200,Praise Koobee | Operational Excellence and Strategy Execution,9607,0,,,239
+/,768,200,Praise Koobee | Operational Excellence and Strategy Execution,9607,0,,,162
+/,1024,200,Praise Koobee | Operational Excellence and Strategy Execution,9793,0,,,193
+/,1366,200,Praise Koobee | Operational Excellence and Strategy Execution,9861,0,,,181
+/about/,320,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,92
+/about/,430,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,65
+/about/,375,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,85
+/about/,390,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,92
+/,1920,200,Praise Koobee | Operational Excellence and Strategy Execution,9861,0,,,273
+/about/,768,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,78
+/about/,1024,200,About Praise Koobee | Operational Excellence and Strategy Execution,6525,0,,,90
+/about/,1366,200,About Praise Koobee | Operational Excellence and Strategy Execution,6593,0,,,83
+/about/,1920,200,About Praise Koobee | Operational Excellence and Strategy Execution,6593,0,,,85
+/advisory/,430,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,84
+/advisory/,320,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,106
+/advisory/,390,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,90
+/advisory/,375,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,118
+/advisory/,768,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,78
+/advisory/,1366,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7436,0,,,78
+/advisory/,1024,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7368,0,,,135
+/frameworks/,375,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,101
+/frameworks/,320,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,104
+/advisory/,1920,200,Operational Excellence Advisory and Strategy Execution | Praise Koobee,7436,0,,,157
+/frameworks/,390,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,105
+/frameworks/,430,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,70
+/frameworks/,1366,200,The Koobee Method | Operational Excellence Frameworks,6078,0,,,69
+/frameworks/,768,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,162
+/frameworks/,1920,200,The Koobee Method | Operational Excellence Frameworks,6078,0,,,136
+/learning-hub/,320,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,85
+/frameworks/,1024,200,The Koobee Method | Operational Excellence Frameworks,6010,0,,,244
+/learning-hub/,390,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,54
+/learning-hub/,375,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,104
+/learning-hub/,430,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,57
+/learning-hub/,768,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,106
+/learning-hub/,1024,200,"Learning Hub | Courses, Games, Templates and Articles",6829,0,,,105
+/learning-hub/,1920,200,"Learning Hub | Courses, Games, Templates and Articles",6897,0,,,97
+/learning-hub/,1366,200,"Learning Hub | Courses, Games, Templates and Articles",6897,0,,,117
+/lean-sensei/,320,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,68
+/lean-sensei/,390,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,78
+/lean-sensei/,375,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,109
+/lean-sensei/,768,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,53
+/lean-sensei/,430,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,99
+/lean-sensei/,1024,200,Lean Manufacturing Training Online | Lean Sensei Courses,6453,0,,,79
+/lean-sensei/,1366,200,Lean Manufacturing Training Online | Lean Sensei Courses,6521,0,,,80
+/lean-sensei/,1920,200,Lean Manufacturing Training Online | Lean Sensei Courses,6521,0,,,88
+/six-sigma-sensei/,390,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,337
+/six-sigma-sensei/,430,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,331
+/six-sigma-sensei/,320,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,411
+/six-sigma-sensei/,375,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,374
+/six-sigma-sensei/,1366,200,Six Sigma Training Online | Six Sigma Sensei,3566,0,,,367
+/six-sigma-sensei/,1024,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,368
+/six-sigma-sensei/,768,200,Six Sigma Training Online | Six Sigma Sensei,3498,0,,,372
+/six-sigma-sensei/,1920,200,Six Sigma Training Online | Six Sigma Sensei,3566,0,,,381
+/consulting/,320,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,88
+/consulting/,390,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,105
+/consulting/,375,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,107
+/consulting/,430,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,95
+/consulting/,1024,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,62
+/consulting/,768,200,Industry Toolkits | Consulting Frameworks Explained,11499,0,,,90
+/consulting/,1366,200,Industry Toolkits | Consulting Frameworks Explained,11567,0,,,103
+/consulting/,1920,200,Industry Toolkits | Consulting Frameworks Explained,11567,0,,,126
+/learning-hub/engineering-lab/,320,200,Engineering Lab | Praise Koobee,4172,0,,,119
+/learning-hub/engineering-lab/,375,200,Engineering Lab | Praise Koobee,4172,0,,,111
+/learning-hub/engineering-lab/,390,200,Engineering Lab | Praise Koobee,4172,0,,,111
+/learning-hub/engineering-lab/,430,200,Engineering Lab | Praise Koobee,4172,0,,,132
+/learning-hub/engineering-lab/,768,200,Engineering Lab | Praise Koobee,4172,0,,,94
+/learning-hub/engineering-lab/,1024,200,Engineering Lab | Praise Koobee,4172,0,,,164
+/learning-hub/engineering-lab/,1366,200,Engineering Lab | Praise Koobee,4240,0,,,138
+/learning-hub/engineering-lab/,1920,200,Engineering Lab | Praise Koobee,4240,0,,,126
+/lean-games/,320,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,140
+/lean-games/,375,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,117
+/lean-games/,390,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,111
+/lean-games/,430,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,154
+/lean-games/,1366,200,Lean Manufacturing Games | Interactive 3D Simulations,6046,0,,,102
+/lean-games/,768,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,154
+/lean-games/,1024,200,Lean Manufacturing Games | Interactive 3D Simulations,5978,0,,,109
+/lean-games/,1920,200,Lean Manufacturing Games | Interactive 3D Simulations,6046,0,,,134
+/reliabilityworks/,320,200,ReliabilityWorks · Northline,1482,0,,,117
+/reliabilityworks/,768,200,ReliabilityWorks · Northline,2865,0,,,119
+/reliabilityworks/,1024,200,ReliabilityWorks · Northline,2927,0,,,273
+/reliabilityworks/,430,200,ReliabilityWorks · Northline,1482,0,,,399
+/reliabilityworks/,1366,200,ReliabilityWorks · Northline,2927,0,,,74
+/reliabilityworks/,1920,200,ReliabilityWorks · Northline,1544,0,,,90
+/library/templates/,320,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,75
+/library/templates/,375,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,108
+/library/templates/,390,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,76
+/library/templates/,430,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,73
+/library/templates/,768,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,88
+/library/templates/,1024,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5387,0,,,84
+/library/templates/,1366,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5455,0,,,65
+/library/templates/,1920,200,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",5455,0,,,100
+/assessment/,320,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,114
+/assessment/,375,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,72
+/assessment/,390,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,49
+/assessment/,430,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,47
+/assessment/,768,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,48
+/assessment/,1024,200,Operational Excellence Self-Assessment | Praise Koobee,6717,0,,,51
+/assessment/,1366,200,Operational Excellence Self-Assessment | Praise Koobee,6785,0,,,55
+/assessment/,1920,200,Operational Excellence Self-Assessment | Praise Koobee,6785,0,,,77
+/reliabilityworks/,390,200,ReliabilityWorks · Northline,1482,0,,,1306
+/library/glossary/,320,200,Lean Glossary | Praise Koobee,99178,0,,,228
+/library/glossary/,375,200,Lean Glossary | Praise Koobee,99178,0,,,213
+/library/glossary/,430,200,Lean Glossary | Praise Koobee,99178,0,,,154
+/library/glossary/,390,200,Lean Glossary | Praise Koobee,99178,0,,,238
+/library/glossary/,768,200,Lean Glossary | Praise Koobee,99178,0,,,198
+/library/glossary/,1366,200,Lean Glossary | Praise Koobee,99246,0,,,174
+/library/glossary/,1024,200,Lean Glossary | Praise Koobee,99178,0,,,213
+/library/industry-metrics/,320,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,149
+/library/industry-metrics/,375,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,176
+/library/industry-metrics/,390,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,91
+/library/glossary/,1920,200,Lean Glossary | Praise Koobee,99246,0,,,373
+/reliabilityworks/,375,200,ReliabilityWorks · Northline,1482,0,,,2048
+/library/industry-metrics/,430,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,125
+/library/industry-metrics/,768,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,195
+/library/industry-metrics/,1920,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12758,0,,,193
+/library/qa/,320,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,100
+/library/qa/,390,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,53
+/library/industry-metrics/,1366,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12758,0,,,264
+/library/industry-metrics/,1024,200,KPI and Metrics Dictionary | Industry Metrics | Praise Koobee,12690,0,,,341
+/library/qa/,375,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,95
+/library/qa/,430,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,77
+/library/qa/,768,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,75
+/library/qa/,1366,200,Lean and Operations Q&A | Praise Koobee,3820,0,,,54
+/library/qa/,1024,200,Lean and Operations Q&A | Praise Koobee,3752,0,,,84
+/learning-hub/articles/,320,200,Articles | Praise Koobee,3574,0,,,57
+/learning-hub/articles/,375,200,Articles | Praise Koobee,3574,0,,,59
+/learning-hub/articles/,390,200,Articles | Praise Koobee,3574,0,,,64
+/library/qa/,1920,200,Lean and Operations Q&A | Praise Koobee,3820,0,,,100
+/learning-hub/articles/,430,200,Articles | Praise Koobee,3574,0,,,50
+/learning-hub/articles/,768,200,Articles | Praise Koobee,3574,0,,,45
+/learning-hub/articles/,1024,200,Articles | Praise Koobee,3574,0,,,49
+/learning-hub/articles/,1366,200,Articles | Praise Koobee,3642,0,,,71
+/leadership-case-studies/,320,200,Leadership Case Studies | Praise Koobee,1525,0,,,60
+/learning-hub/articles/,1920,200,Articles | Praise Koobee,3642,0,,,92
+/leadership-case-studies/,375,200,Leadership Case Studies | Praise Koobee,1525,0,,,72
+/leadership-case-studies/,390,200,Leadership Case Studies | Praise Koobee,1525,0,,,52
+/leadership-case-studies/,430,200,Leadership Case Studies | Praise Koobee,1525,0,,,58
+/leadership-case-studies/,768,200,Leadership Case Studies | Praise Koobee,1525,0,,,64
+/leadership-case-studies/,1366,200,Leadership Case Studies | Praise Koobee,1593,0,,,53
+/leadership-case-studies/,1024,200,Leadership Case Studies | Praise Koobee,1525,0,,,56
+/leadership-case-studies/,1920,200,Leadership Case Studies | Praise Koobee,1593,0,,,85
+/lean-games/5s-workplace/,375,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,140
+/lean-games/5s-workplace/,430,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,138
+/lean-games/5s-workplace/,768,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,60
+/lean-games/5s-workplace/,1024,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,79
+/lean-games/5s-workplace/,1366,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",5046,0,,,74
+/lean-games/5s-workplace/,1920,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",5046,0,,,71
+/lean-games/5s-workplace/,320,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,362
+/lean-games/doe-lab/,320,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,1971,0,,,224
+/lean-games/doe-lab/,430,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,1971,0,,,85
+/lean-games/doe-lab/,768,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,1996,0,,,81
+/lean-games/doe-lab/,375,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,1971,0,,,420
+/lean-games/doe-lab/,1024,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,2026,0,,,108
+/lean-games/doe-lab/,1920,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,2091,0,,,121
+/lean-games/doe-lab/,1366,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,2116,0,,,145
+/lean-games/heijunka-production-leveling/,375,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8561,0,,,106
+/lean-games/heijunka-production-leveling/,320,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8561,0,,,113
+/lean-games/heijunka-production-leveling/,390,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8561,0,,,365
+/lean-games/heijunka-production-leveling/,430,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8561,0,,,397
+/lean-games/doe-lab/,390,200,DOE Lab | Industrial design of experiments simulator | Praise Koobee,1971,0,,,1137
+/lean-games/heijunka-production-leveling/,768,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8561,0,,,164
+/lean-games/heijunka-production-leveling/,1024,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8922,0,,,140
+/lean-games/heijunka-production-leveling/,1920,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8990,0,,,168
+/lean-games/heijunka-production-leveling/,1366,200,Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee,8990,0,,,223
+/lean-games/inference-lab/,320,200,Hypothesis Testing & Regression Lab | Praise Koobee,3789,0,,,254
+/lean-games/inference-lab/,375,200,Hypothesis Testing & Regression Lab | Praise Koobee,3808,0,,,181
+/lean-games/inference-lab/,390,200,Hypothesis Testing & Regression Lab | Praise Koobee,3808,0,,,178
+/lean-games/inference-lab/,430,200,Hypothesis Testing & Regression Lab | Praise Koobee,3789,0,,,116
+/lean-games/inference-lab/,768,200,Hypothesis Testing & Regression Lab | Praise Koobee,3789,0,,,130
+/lean-games/inference-lab/,1366,200,Hypothesis Testing & Regression Lab | Praise Koobee,3857,0,,,116
+/lean-games/inference-lab/,1024,200,Hypothesis Testing & Regression Lab | Praise Koobee,3808,0,,,144
+/lean-games/5s-workplace/,390,200,"5S Workplace Transformation: sort, set in order, shine, standardize and sustain a maintenance workshop. | Praise Koobee",4978,0,,,2145
+/lean-games/inference-lab/,1920,200,Hypothesis Testing & Regression Lab | Praise Koobee,3857,0,,,132
+/lean-games/jidoka-andon/,320,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9326,0,,,130
+/lean-games/jidoka-andon/,375,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9326,0,,,137
+/lean-games/jidoka-andon/,768,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9326,0,,,88
+/lean-games/jidoka-andon/,390,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9326,0,,,115
+/lean-games/jidoka-andon/,1024,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9720,0,,,91
+/lean-games/jidoka-andon/,430,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9326,0,,,128
+/lean-games/jidoka-andon/,1366,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9788,0,,,103
+/lean-games/jidoka-andon/,1920,200,Jidoka: stop the line and fix it in a 3D juice plant. | Praise Koobee,9788,0,,,99
+/lean-games/lean-factory-floor/,320,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,6489,0,,,191
+/lean-games/lean-factory-floor/,375,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,6489,0,,,187
+/lean-games/lean-factory-floor/,430,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,6489,0,,,167
+/lean-games/lean-factory-floor/,390,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,6489,0,,,187
+/lean-games/lean-factory-floor/,768,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,6489,0,,,127
+/lean-games/lean-factory-floor/,1024,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,8436,0,,,178
+/lean-games/monte-carlo-lab/,320,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1539,0,,,107
+/lean-games/lean-factory-floor/,1366,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,8504,0,,,168
+/lean-games/lean-factory-floor/,1920,200,Lean Factory Floor: a 3D line simulation. | Praise Koobee,8504,0,,,189
+/lean-games/monte-carlo-lab/,375,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1554,0,,,104
+/lean-games/monte-carlo-lab/,390,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1551,0,,,83
+/lean-games/monte-carlo-lab/,1024,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1633,0,,,164
+/lean-games/monte-carlo-lab/,768,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1539,0,,,178
+/lean-games/monte-carlo-lab/,430,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1554,0,,,221
+/lean-games/monte-carlo-lab/,1366,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1701,0,,,139
+/lean-games/monte-carlo-lab/,1920,200,Monte Carlo Simulation & Risk Lab | Praise Koobee,1701,0,,,126
+/lean-games/msa-lab/,320,200,Measurement System Analysis Lab | Praise Koobee,2065,0,,,155
+/lean-games/msa-lab/,430,200,Measurement System Analysis Lab | Praise Koobee,2080,0,,,76
+/lean-games/msa-lab/,768,200,Measurement System Analysis Lab | Praise Koobee,2065,0,,,60
+/lean-games/msa-lab/,1024,200,Measurement System Analysis Lab | Praise Koobee,2080,0,,,86
+/lean-games/msa-lab/,1366,200,Measurement System Analysis Lab | Praise Koobee,2148,0,,,74
+/lean-games/msa-lab/,1920,200,Measurement System Analysis Lab | Praise Koobee,2148,0,,,342
+/lean-games/oee-lab/,320,200,"OEE, OOE & TEEP Lab | Engineering Lab",28677,0,,,345
+/lean-games/oee-lab/,375,200,"OEE, OOE & TEEP Lab | Engineering Lab",28710,0,,,111
+/lean-games/oee-lab/,390,200,"OEE, OOE & TEEP Lab | Engineering Lab",28713,0,,,128
+/lean-games/oee-lab/,430,200,"OEE, OOE & TEEP Lab | Engineering Lab",28713,0,,,116
+/lean-games/oee-lab/,768,200,"OEE, OOE & TEEP Lab | Engineering Lab",28751,0,,,135
+/lean-games/oee-lab/,1366,200,"OEE, OOE & TEEP Lab | Engineering Lab",28839,0,,,135
+/lean-games/oee-lab/,1024,200,"OEE, OOE & TEEP Lab | Engineering Lab",28728,0,,,187
+/lean-games/msa-lab/,390,200,Measurement System Analysis Lab | Praise Koobee,2080,0,,,1167
+/lean-games/msa-lab/,375,200,Measurement System Analysis Lab | Praise Koobee,2080,0,,,1167
+/lean-games/oee-lab/,1920,200,"OEE, OOE & TEEP Lab | Engineering Lab",28819,0,,,139
+/lean-games/one-piece-flow/,320,200,One-piece flow against batch: a 3D race. | Praise Koobee,6412,0,,,169
+/lean-games/one-piece-flow/,768,200,One-piece flow against batch: a 3D race. | Praise Koobee,6412,0,,,77
+/lean-games/one-piece-flow/,430,200,One-piece flow against batch: a 3D race. | Praise Koobee,6412,0,,,124
+/lean-games/one-piece-flow/,375,200,One-piece flow against batch: a 3D race. | Praise Koobee,6412,0,,,126
+/lean-games/one-piece-flow/,390,200,One-piece flow against batch: a 3D race. | Praise Koobee,6412,0,,,131
+/lean-games/one-piece-flow/,1366,200,One-piece flow against batch: a 3D race. | Praise Koobee,8392,0,,,119
+/lean-games/one-piece-flow/,1920,200,One-piece flow against batch: a 3D race. | Praise Koobee,8392,0,,,122
+/lean-games/one-piece-flow/,1024,200,One-piece flow against batch: a 3D race. | Praise Koobee,8324,0,,,127
+/lean-games/plant-manager/,320,200,Plant Manager Simulator · Engineering Lab,4644,0,,,228
+/lean-games/plant-manager/,375,200,Plant Manager Simulator · Engineering Lab,4644,0,,,153
+/lean-games/plant-manager/,430,200,Plant Manager Simulator · Engineering Lab,4644,0,,,181
+/lean-games/plant-manager/,768,200,Plant Manager Simulator · Engineering Lab,4644,0,,,96
+/lean-games/plant-manager/,1024,200,Plant Manager Simulator · Engineering Lab,4644,0,,,120
+/lean-games/plant-manager/,1366,200,Plant Manager Simulator · Engineering Lab,4712,0,,,93
+/lean-games/plant-manager/,1920,200,Plant Manager Simulator · Engineering Lab,4712,0,,,75
+/lean-games/poka-yoke/,375,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,223
+/lean-games/poka-yoke/,320,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,234
+/lean-games/poka-yoke/,390,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,265
+/lean-games/poka-yoke/,430,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,166
+/lean-games/poka-yoke/,768,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,203
+/lean-games/poka-yoke/,1024,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2220,0,,,204
+/lean-games/precision-launch/,320,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,90
+/lean-games/poka-yoke/,1366,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2288,0,,,202
+/lean-games/poka-yoke/,1920,200,Poka-Yoke: Prevent the Mistake | Lean Games | Praise Koobee,2288,0,,,189
+/lean-games/precision-launch/,375,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,70
+/lean-games/precision-launch/,390,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,102
+/lean-games/precision-launch/,768,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,63
+/lean-games/precision-launch/,430,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,96
+/lean-games/precision-launch/,1366,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,108
+/lean-games/precision-launch/,1024,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,110
+/lean-games/precision-launch/,1920,200,Precision Launch Lab · Design of Experiments II – Application,822,0,,,100
+/lean-games/rca-lab/,320,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2452,0,,,77
+/lean-games/rca-lab/,390,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2471,0,,,75
+/lean-games/rca-lab/,768,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2489,0,,,55
+/lean-games/rca-lab/,430,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2471,0,,,78
+/lean-games/rca-lab/,1024,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2550,0,,,53
+/lean-games/rca-lab/,1366,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2618,0,,,71
+/lean-games/rca-lab/,1920,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2618,0,,,74
+/lean-games/reliability-lab/,320,200,Reliability Engineering Lab | Praise Koobee,3079,62,,,117
+/lean-games/reliability-lab/,375,200,Reliability Engineering Lab | Praise Koobee,3101,8,,,92
+/lean-games/plant-manager/,390,200,Plant Manager Simulator · Engineering Lab,4644,0,,,1463
+/lean-games/reliability-lab/,390,200,Reliability Engineering Lab | Praise Koobee,3079,0,,,78
+/lean-games/reliability-lab/,430,200,Reliability Engineering Lab | Praise Koobee,3079,0,,,65
+/lean-games/reliability-lab/,768,200,Reliability Engineering Lab | Praise Koobee,3079,0,,,467
+/lean-games/reliability-lab/,1366,200,Reliability Engineering Lab | Praise Koobee,3169,0,,,420
+/lean-games/reliability-lab/,1024,200,Reliability Engineering Lab | Praise Koobee,3101,0,,,425
+/lean-games/run-the-funnel/,375,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9446,0,,,59
+/lean-games/reliability-lab/,1920,200,Reliability Engineering Lab | Praise Koobee,3169,0,,,64
+/lean-games/run-the-funnel/,320,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9446,0,,,74
+/lean-games/run-the-funnel/,390,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9446,0,,,49
+/lean-games/run-the-funnel/,430,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9446,0,,,70
+/lean-games/run-the-funnel/,768,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9446,0,,,62
+/lean-games/run-the-funnel/,1024,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9623,0,,,60
+/lean-games/run-the-funnel/,1366,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9691,0,,,41
+/lean-games/run-the-funnel/,1920,200,Run the Funnel: manage a portfolio through gates G0 to G5 in 3D. | Praise Koobee,9691,0,,,73
+/lean-games/rca-lab/,375,200,Root Cause Analysis & Structured Problem Solving Lab | Praise Koobee,2471,0,,,1072
+/lean-games/smed-changeover/,320,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,8344,0,,,64
+/lean-games/smed-changeover/,375,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,8344,0,,,63
+/lean-games/smed-changeover/,390,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,8344,0,,,86
+/lean-games/smed-changeover/,1024,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,9426,0,,,59
+/lean-games/smed-changeover/,768,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,8344,0,,,104
+/lean-games/smed-changeover/,430,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,8344,0,,,112
+/lean-games/smed-changeover/,1920,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,9494,0,,,62
+/lean-games/smed-changeover/,1366,200,SMED changeover: cut the stop on a 3D press line. | Praise Koobee,9494,0,,,83
+/lean-games/spc-lab/,320,200,SPC & Process Capability Lab | Praise Koobee,3965,0,,,169
+/lean-games/spc-lab/,375,200,SPC & Process Capability Lab | Praise Koobee,3983,0,,,169
+/lean-games/spc-lab/,390,200,SPC & Process Capability Lab | Praise Koobee,3983,0,,,148
+/lean-games/spc-lab/,430,200,SPC & Process Capability Lab | Praise Koobee,3983,0,,,179
+/lean-games/spc-lab/,1366,200,SPC & Process Capability Lab | Praise Koobee,4033,0,,,130
+/lean-games/spc-lab/,1024,200,SPC & Process Capability Lab | Praise Koobee,3965,0,,,146
+/lean-games/spc-lab/,768,200,SPC & Process Capability Lab | Praise Koobee,3965,0,,,160
+/lean-games/spc-lab/,1920,200,SPC & Process Capability Lab | Praise Koobee,4033,0,,,154
+/lean-games/statistical-engineering-lab/,320,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,161
+/lean-games/statistical-engineering-lab/,768,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,74
+/lean-games/statistical-engineering-lab/,1024,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,104
+/lean-games/statistical-engineering-lab/,1366,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,5037,0,,,62
+/lean-games/statistical-engineering-lab/,1920,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,5037,0,,,55
+/lean-games/supply-chain-lab/,320,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2844,0,,,786
+/lean-games/supply-chain-lab/,375,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2844,0,,,68
+/lean-games/supply-chain-lab/,390,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2844,0,,,49
+/lean-games/statistical-engineering-lab/,390,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,1416
+/lean-games/statistical-engineering-lab/,375,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,1431
+/lean-games/statistical-engineering-lab/,430,200,Applied Statistics & Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab,4969,0,,,1372
+/lean-games/supply-chain-lab/,430,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2844,0,,,81
+/lean-games/supply-chain-lab/,1024,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2923,0,,,78
+/lean-games/supply-chain-lab/,1920,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,3018,0,,,75
+/lean-games/takt-time-challenge/,375,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4284,0,,,117
+/lean-games/takt-time-challenge/,320,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4284,0,,,401
+/lean-games/takt-time-challenge/,390,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4284,0,,,292
+/lean-games/takt-time-challenge/,430,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4284,0,,,93
+/lean-games/takt-time-challenge/,768,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4327,0,,,101
+/lean-games/takt-time-challenge/,1024,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4327,0,,,102
+/lean-games/takt-time-challenge/,1366,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4395,0,,,105
+/lean-games/value-stream-map/,320,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8340,0,,,59
+/lean-games/takt-time-challenge/,1920,200,Takt Time Challenge: Catch the Hook | Praise Koobee,4395,0,,,105
+/lean-games/value-stream-map/,375,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8340,0,,,43
+/lean-games/value-stream-map/,390,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8340,0,,,59
+/lean-games/value-stream-map/,430,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8340,0,,,45
+/lean-games/value-stream-map/,768,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8340,0,,,50
+/lean-games/value-stream-map/,1024,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8435,0,,,48
+/lean-games/value-stream-map/,1366,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8503,0,,,40
+/lean-games/value-stream-map/,1920,200,Value stream map builder: map a 3D chair plant and redesign it. | Praise Koobee,8503,0,,,62
+/lean-games/supply-chain-lab/,1366,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,3018,0,,,1052
+/lean-games/supply-chain-lab/,768,200,Supply Chain & Inventory Optimization Lab | Praise Koobee,2868,0,,,1392

@@ -1,0 +1,444 @@
+[
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/",
+    "heading": "Kaizen events and sustainment, designed, counted and kept.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/sim",
+    "heading": "Event and sustainment studio.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/lesson/1.1",
+    "heading": "What a kaizen event is and is not",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/assess/1",
+    "heading": "Kaizen Fundamentals and Event Design",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/kaizen-and-sustainment/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/",
+    "heading": "Jishuken, self-study at the gemba.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/sim",
+    "heading": "Gemba learning studio.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/lesson/1.1",
+    "heading": "What is Jishuken?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/assess/1",
+    "heading": "Jishuken Fundamentals, Origins and Philosophy",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jishuken/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/",
+    "heading": "The eight wastes and flow, trained and simulated.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/sim",
+    "heading": "Flow simulator.",
+    "status": true,
+    "error": [
+      ""
+    ],
+    "verification_note": "Existing empty error placeholder, not an emitted error; heading rendered"
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/lesson/1.1",
+    "heading": "The three Ms: muda, mura and muri",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/assess/1",
+    "heading": "Muda, Mura, Muri and the Eight Wastes",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/eight-wastes-and-flow/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/",
+    "heading": "Pull, kanban and heijunka, sized, levelled and simulated.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/sim",
+    "heading": "Pull and heijunka simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/lesson/1.1",
+    "heading": "Push and pull by what triggers production",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/assess/1",
+    "heading": "Pull Fundamentals and Flow Logic",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/pull-kanban-and-heijunka/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/",
+    "heading": "Value stream mapping, drawn, calculated and simulated.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/sim",
+    "heading": "Value stream mapping studio.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/lesson/1.1",
+    "heading": "What is value stream mapping?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/assess/1",
+    "heading": "Value Stream Mapping Fundamentals",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/value-stream-mapping/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/",
+    "heading": "5S and visual management, assessed, redesigned and sustained.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/sim",
+    "heading": "5S workplace transformation simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/lesson/1.1",
+    "heading": "What is 5S?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/assess/1",
+    "heading": "5S Fundamentals and Lean Principles",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/5s-visual-management/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/",
+    "heading": "Standard work, measured, documented and improved.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/sim",
+    "heading": "Standard work design studio.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/lesson/1.1",
+    "heading": "What is standardized work?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/assess/1",
+    "heading": "Standard Work Fundamentals",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/standard-work/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/",
+    "heading": "Jidoka training and simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/sim",
+    "heading": "Jidoka line simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/lesson/1.1",
+    "heading": "What is Jidoka?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/assess/1",
+    "heading": "Jidoka Fundamentals and the Toyota Production System",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/jidoka/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/",
+    "heading": "OEE, OOE and TEEP, trained and simulated.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/sim",
+    "heading": "Week simulator.",
+    "status": true,
+    "error": [
+      ""
+    ],
+    "verification_note": "Existing empty error placeholder, not an emitted error; heading rendered"
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/lesson/1.1",
+    "heading": "What the three metrics are for",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/assess/1",
+    "heading": "Time, Losses and the Three Metrics",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/oee-ooe-and-teep/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/",
+    "heading": "Total Productive Maintenance, equipment that runs when it is needed.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/sim",
+    "heading": "The equipment reliability simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/lesson/1.1",
+    "heading": "What is Total Productive Maintenance?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/assess/1",
+    "heading": "TPM Fundamentals and Philosophy",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/total-productive-maintenance/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/",
+    "heading": "Line Balancing training and simulation.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/sim",
+    "heading": "Line balancing simulator.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/lesson/1.1",
+    "heading": "Introduction to line balancing",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/assess/1",
+    "heading": "Fundamentals of Line Balancing",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/line-balancing/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/",
+    "heading": "Theory of Constraints, managing the system by its constraint.",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/sim",
+    "heading": "The TOC factory simulator.",
+    "status": true,
+    "error": [
+      "",
+      ""
+    ],
+    "verification_note": "Existing empty error placeholder, not an emitted error; heading rendered"
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/lesson/1.1",
+    "heading": "What is the Theory of Constraints?",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/level/2",
+    "heading": "Level 2 is locked",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/assess/1",
+    "heading": "Theory of Constraints Fundamentals",
+    "status": true,
+    "error": []
+  },
+  {
+    "route": "/lean-sensei/theory-of-constraints/#/capstone",
+    "heading": "The capstone is locked",
+    "status": true,
+    "error": []
+  }
+]
