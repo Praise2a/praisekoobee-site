@@ -86,9 +86,10 @@ function draw(){
  if(scene&&!mapMode)scene.update(state,qs);
 }
 function setMap(on){mapMode=on;$('map').hidden=!on;$('scene').style.display=on?'none':'block';$('switch-map').textContent=on?'3D view':'2D view';$('switch-map').disabled=!sceneReady;
- document.querySelectorAll('[data-view]').forEach(b=>b.disabled=on||!sceneReady);$('scene-status').textContent=on?'2D material flow':sceneReady?'3D · drag to orbit':'Loading 3D view';if(scene){scene.setVisible(!on);if(!on)draw()}}
+ document.querySelectorAll('[data-view], #zoom-in, #zoom-out').forEach(b=>b.disabled=on||!sceneReady);$('scene-status').textContent=on?'2D material flow':sceneReady?'3D · drag to orbit':'Loading 3D view';if(scene){scene.setVisible(!on);if(!on)draw()}}
 $('switch-map').addEventListener('click',()=>{if(sceneReady)setMap(!mapMode)});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>scene?.view(b.dataset.view)));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{scene?.view(b.dataset.view);document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+$('zoom-in').addEventListener('click',()=>scene?.zoom(.82));$('zoom-out').addEventListener('click',()=>scene?.zoom(1.22));
 const stage=$('stage'),expand=$('fullscreen');
 function syncExpand(){let open=document.fullscreenElement===stage||stage.classList.contains('expanded');expand.textContent=open?'Return to game':'Expand';scene?.resize()}
 expand.addEventListener('click',async()=>{if(document.fullscreenElement===stage){await document.exitFullscreen();return}if(stage.classList.contains('expanded')){stage.classList.remove('expanded');syncExpand();return}try{if(stage.requestFullscreen){await stage.requestFullscreen();return}}catch{}stage.classList.add('expanded');syncExpand()});
@@ -97,4 +98,4 @@ function themeText(){let isLight=document.documentElement.dataset.theme==='light
 $('theme').addEventListener('click',()=>{let isLight=document.documentElement.dataset.theme==='light';if(isLight)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme='light';try{localStorage.setItem('pk-theme',isLight?'dark':'light')}catch{}themeText();drawChart()});
 new ResizeObserver(()=>drawChart()).observe($('chart'));themeText();choose(0,true);
 function use2D(){sceneReady=false;setMap(true);$('scene-status').textContent='2D material flow · WebGL unavailable'}
-(async()=>{try{if(new URLSearchParams(location.search).get('view')==='2d'){use2D();return}let {createScene}=await import('./scene.mjs?v=1');scene=createScene(stage,$('scene'));sceneReady=true;setMap(false)}catch(e){console.info('3D view unavailable; using 2D material board.',e.message);use2D()}})();
+(async()=>{try{if(new URLSearchParams(location.search).get('view')==='2d'){use2D();return}let {createScene}=await import('./scene.mjs?v=visual2');scene=createScene(stage,$('scene'));sceneReady=true;setMap(false)}catch(e){console.info('3D view unavailable; using 2D material board.',e.message);use2D()}})();
