@@ -1,0 +1,20 @@
+Release 14 local synthetic outcomes (Node v24.24.0)
+
+PASS: authentication, enrollment, instructor invitations, class isolation, assignment/scenario, event targeting, score, concurrency protection, one submission, review, report, CSRF, invitation rotation, durable database.
+PASS: served-root DB/directory rejection before any file is created, including symlink descendants.
+PASS: JSON objects only, malformed/invalid content type returns 400/415, HTTPS origin boundary, Secure+HttpOnly+SameSite session, owner-only database.
+PASS: 25 learners register and sign in behind one shared socket address; repeated failed identity still receives 429, other learner unaffected.
+PASS: broad 60 failed-authentication attempts per socket address / minute enforced.
+PASS: malformed campaign gives 400; >24 MiB payload gives 413; invalid requests did not mutate class state.
+PASS: online private SQLite backup integrity verified, public backup rejected, restored data preserves session, review and final submission lock.
+PASS: trusted synthetic TLS preflight; HTTPS classroom service, simulator entry and required static assets verified. Account/class/private-campaign endpoints reject unauthenticated access. Initial setup required: true
+PASS: real two-context instructor/student login, publication, assignment, event, sync, monitoring, central submission, review, report download and cross-class isolation on desktop/mobile. HTTPS secure cookie verified. Service restart restored sessions, assignment review and report.
+PASS: exact compact container file subset serves simulator entry, required assets and API, returns to canonical Engineering Lab without a broken link.
+PM/inspection obligation cohorts, legacy evidence, missed/late work and actual boundary crew-hours PASS
+Annual renewals, late approval, year-boundary attribution, historical month shares, overrun, transfer amendments, financial balancing and legacy migration PASS
+Accounting period income, opening/closing cash continuity, no double counting, balance/trial reconciliation and coverage PASS
+Actual month: 12186.87 good t, 113.43 non-prime t, $40194.80 maintenance spending, 24 shipments; accounting and restore pass
+Actual quarter: 17025.64 good t, 249.20 non-prime t, $40594.80 maintenance spending, 24 shipments; accounting and restore pass
+15 financial factor families: actual allocation, inventory, contractor, losses, transfers, capitalization, depreciation, NPV, IRR, ROI, payback, LCC/TCO, replacement economics and statement reconciliation PASS
+
+Public anonymous check: health HTTP 404; classroom-host.json HTTP 200, unconfigured.
