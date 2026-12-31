@@ -2,6 +2,7 @@
    The scene is a visualization only: all rules live in engine.mjs. */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {loopPose,LOOP_LENGTH,HOME,tugTrip,forkTrip,TUG_DURATION,FORK_DURATION} from './vehicle-routes.mjs?v=traffic1';
 export function createScene(stage,canvas){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -32,10 +33,16 @@ export function createScene(stage,canvas){
  function paintRect(w,d,x,z,color){let q=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.91}));q.rotation.x=-Math.PI/2;q.position.set(x,.011,z);root.add(q);return q}
  function outline(x,z,w,d,color=0xf1ca53){paintRect(w,.08,x,z-d/2,color);paintRect(w,.08,x,z+d/2,color);paintRect(.08,d,x-w/2,z,color);paintRect(.08,d,x+w/2,z,color)}
  outline(-16,-4.4,9,10);outline(-5,-4.3,12,10);outline(7.6,-4.1,10,10);outline(17,-4,8,10);
- paintRect(40,.13,0,4.6,0xe7c04b);paintRect(40,.13,0,8.6,0xe7c04b);
- for(let x=-20;x<20;x+=2.1)paintRect(.75,.09,x,6.6,0xf3e2a1);
+ // Continuous rounded route markings correspond to the actual vehicle path.
+ for(let i=0;i<Math.ceil(LOOP_LENGTH/.32);i++){
+  const a=loopPose(i*.32),b=loopPose((i+1)*.32),dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);
+  const q=paintRect(len+.025,.085,(a.x+b.x)/2,(a.z+b.z)/2,0xe7c04b);q.rotation.z=-Math.atan2(dz,dx);
+ }
+ for(let x=-15;x<17;x+=2.1)paintRect(.75,.09,x,6.625,0xf3e2a1);
+ outline(-6.2,4.10,5.6,1.15,0xe7c04b);outline(9.8,4.10,5.6,1.15,0xe7c04b);
+ outline(-13,1.95,3.7,1.65,0xe7c04b);outline(-3.6,1.95,2.0,1.65,0xe7c04b);
  function arrow(x,z,angle){let sh=new THREE.Shape();sh.moveTo(-.65,-.13);sh.lineTo(.18,-.13);sh.lineTo(.18,-.34);sh.lineTo(.67,0);sh.lineTo(.18,.34);sh.lineTo(.18,.13);sh.lineTo(-.65,.13);sh.closePath();let a=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshBasicMaterial({color:0xe9c953,side:THREE.DoubleSide}));a.rotation.x=-Math.PI/2;a.rotation.z=angle;a.position.set(x,.023,z);root.add(a)}
- [-16,-10,-4,2,8,14,19].forEach(x=>arrow(x,5.25,0));[-15,-6,4,13].forEach(x=>arrow(x,8.0,Math.PI));
+ [-13,-9,1,6,15].forEach(x=>arrow(x,5.25,0));[-13,-6,4,13].forEach(x=>arrow(x,8.0,Math.PI));arrow(18.375,6.625,-Math.PI/2);arrow(-17.375,6.625,Math.PI/2);
  for(let x=-19;x<-12;x+=.9)paintRect(.35,1.7,x,1.1,0xf2d054);
  // Label sprites legible from any orbit preset, actual stock labels update.
  function label(parent,x,y,z,text,sub='',color='#263943',size=3.7){const t=canvasTex(512,128,(g,w,h)=>{});const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:t.tex,depthTest:false,transparent:true}));sprite.position.set(x,y,z);sprite.scale.set(size,size*.25,1);sprite.renderOrder=12;parent.add(sprite);
@@ -49,9 +56,9 @@ export function createScene(stage,canvas){
  // Dock door panel and trailer, shipping dock safety bumper.
  box(root,6.1,5.2,.12,-17,2.6,-10.92,m(0x44555e,.55,.4));for(let y=.35;y<5.0;y+=.37)box(root,5.8,.06,.09,-17,y,-10.81,metalLight,false);
  for(let x of [-20.2,-13.8]){box(root,.16,5.45,.35,x,2.72,-10.6,yellow);cyl(root,.12,1.2,x,.6,-9.7,yellow)}
- const truck=group(root,-18,0,-6.6);box(truck,4.1,2.6,2.5,0,2.05,0,white);box(truck,4.2,.18,2.6,0,.65,0,steel);box(truck,1.65,1.8,2.4,2.98,1.62,0,m(0xd5d9d9,.42,.35));box(truck,1.3,.65,2.43,3,2.1,.0,glass);box(truck,1.65,.32,2.45,3.0,.81,0,steel);for(let x of [-1.4,1.35,3.05])for(let z of [-1.33,1.33]){let w=cyl(truck,.41,.32,x,.45,z,rubber);w.rotation.x=Math.PI/2;let r=cyl(truck,.20,.34,x,.45,z,metalLight);r.rotation.x=Math.PI/2}
+ const truck=group(root,-17,0,-8.4);truck.rotation.y=-Math.PI/2;box(truck,4.1,2.6,2.5,0,2.05,0,white);box(truck,4.2,.18,2.6,0,.65,0,steel);box(truck,1.65,1.8,2.4,2.98,1.62,0,m(0xd5d9d9,.42,.35));box(truck,1.3,.65,2.43,3,2.1,.0,glass);box(truck,1.65,.32,2.45,3.0,.81,0,steel);for(let x of [-1.4,1.35,3.05])for(let z of [-1.33,1.33]){let w=cyl(truck,.41,.32,x,.45,z,rubber);w.rotation.x=Math.PI/2;let r=cyl(truck,.20,.34,x,.45,z,metalLight);r.rotation.x=Math.PI/2}
  for(let i=0;i<5;i++)box(truck,.05,2.45,2.54,-1.9+i*.92,2.05,0,metalLight,false);
- label(truck,0,3.75,.1,'SUPPLIER','Daily delivery','#385762',3.6);
+ label(truck,0,3.75,.1,'SUPPLIER','Docked at receiving','#385762',3.6);
  // Upstream production cell: CNC enclosure, guarding, inbound pallets.
  function machine(x,z){let g=group(root,x,0,z);box(g,3.45,1.9,2.6,0,.98,0,white);box(g,3.6,.32,2.8,0,2.05,0,rackBlue);box(g,2.18,1.1,.10,-.2,1.35,1.33,glass);box(g,.08,1.4,.12,-1.31,1.18,1.37,steel);box(g,.52,.85,.18,1.25,1.5,1.35,steel);box(g,.34,.34,.20,1.25,1.67,1.49,m(0x233c4a));cyl(g,.10,.12,1.26,1.29,1.5,yellow);cyl(g,.095,.25,1.45,2.31,1.1,m(0x28904b,.45));box(g,1.6,.18,1.3,0,.22,1.95,steel);return g}
  machine(-13.8,-3.0);machine(-18.3,-1.5);
@@ -94,12 +101,27 @@ export function createScene(stage,canvas){
  [3.6,7.5,11.6,15.6].forEach((x,i)=>worker(x+1,2.0,i%2?0xdec448:0xe58a37,Math.PI));worker(-13,0.4,0xdf9837,Math.PI*.4);worker(-5,-1.7,0xd9ce55,Math.PI);worker(17.5,-2.3,0xd6cd43,Math.PI*.4);
  // Tugger with covered cab and two material carts, moving on fixed milk run.
  function wheel(p,x,z,r=.30){let o=cyl(p,r,.22,x,r+.04,z,rubber,12);o.rotation.x=Math.PI/2;let h=cyl(p,r*.50,.24,x,r+.04,z,metalLight,12);h.rotation.x=Math.PI/2}
- const tug=group(root,-6.5,0,5.7);
+ const tug=group(root,-4,0,5.25);
  box(tug,2.35,.65,1.25,0,.50,0,yellow);box(tug,1.3,.65,1.18,.4,1.14,0,steel);box(tug,1.35,.52,.89,.33,1.52,0,glass);box(tug,1.5,.1,1.22,.35,1.85,0,rackBlue);box(tug,.12,.95,.1,1.00,1.39,-.54,steel);box(tug,.12,.95,.1,1.00,1.39,.54,steel);for(let a of [-.75,.75])for(let z of [-.68,.68])wheel(tug,a,z,.32);
- const load=[];for(let n=0;n<2;n++){let g=group(tug,-2.2-n*1.85,0,0);box(g,1.58,.18,1.13,0,.42,0,steel);box(g,.07,.5,1.1,-.76,.75,0,yellow);box(g,.07,.5,1.1,.76,.75,0,yellow);box(g,1.6,.5,.06,0,.75,-.56,yellow);for(let z of [-.62,.62])wheel(g,0,z,.23);for(let j=0;j<2;j++){let bin=box(g,.66,.45,.87,-.37+j*.72,.74,0,n?bronze:cyan);bin.visible=false;load.push(bin)}}
+ const load=[],carts=[],hitches=[];for(let n=0;n<2;n++){let g=group(root);carts.push(g);hitches.push(box(root,1,.075,.10,0,.38,0,steel));box(g,1.58,.18,1.13,0,.42,0,steel);box(g,.07,.5,1.1,-.76,.75,0,yellow);box(g,.07,.5,1.1,.76,.75,0,yellow);box(g,1.6,.5,.06,0,.75,-.56,yellow);for(let z of [-.62,.62])wheel(g,0,z,.23);for(let j=0;j<2;j++){let bin=box(g,.66,.45,.87,-.37+j*.72,.74,0,n?bronze:cyan);bin.visible=false;load.push(bin)}}
  // Forklift bringing supplier stock to supermarket.
- const fork=group(root,-13,0,2.1);box(fork,1.8,.72,1.22,0,.54,0,orange);box(fork,1.1,.95,1.15,-.22,1.37,0,steel);box(fork,1.2,.1,1.28,-.22,1.96,0,yellow);box(fork,.11,2.2,.14,.8,1.15,-.55,steel);box(fork,.11,2.2,.14,.8,1.15,.55,steel);box(fork,.15,.12,.9,.98,.45,0,steel);for(let z of [-.31,.31])box(fork,1.2,.1,.12,1.44,.42,z,steel);for(let x of [-.58,.65])for(let z of [-.64,.64])wheel(fork,x,z,.31);const forkLoad=box(fork,.96,.46,.88,1.56,.75,0,cyan);forkLoad.visible=false;
- let currentView='overview',lastT=-1,active=true,raf=0,tugStart=-Infinity,forkStart=-Infinity,dirty=true;
+ const fork=group(root,-13,0,1.95);box(fork,1.8,.72,1.22,0,.54,0,orange);box(fork,1.1,.95,1.15,-.22,1.37,0,steel);box(fork,1.2,.1,1.28,-.22,1.96,0,yellow);box(fork,.11,2.2,.14,.8,1.15,-.55,steel);box(fork,.11,2.2,.14,.8,1.15,.55,steel);box(fork,.15,.12,.9,.98,.45,0,steel);for(let z of [-.31,.31])box(fork,1.2,.1,.12,1.44,.42,z,steel);for(let x of [-.58,.65])for(let z of [-.64,.64])wheel(fork,x,z,.31);const forkLoad=box(fork,.96,.46,.88,1.56,.75,0,cyan);forkLoad.visible=false;
+ let currentView='overview',lastT=-1,lastState=null,active=true,raf=0,tugStart=null,forkStart=null,dirty=true;
+ let nextTug=null,nextFork=null;
+ const traffic=stage.querySelector('#traffic-status');
+ function poseTrain(distance){[tug,...carts].forEach((g,i)=>{const p=loopPose(distance-(i===0?0:2.2+(i-1)*1.85));g.position.set(p.x,0,p.z);g.rotation.y=p.yaw});
+  const train=[tug,...carts];
+  hitches.forEach((h,i)=>{const a=train[i],b=train[i+1],rear=i===0?1.175:.79,front=.79;
+   const x1=a.position.x-rear*Math.cos(a.rotation.y),z1=a.position.z+rear*Math.sin(a.rotation.y);
+   const x2=b.position.x+front*Math.cos(b.rotation.y),z2=b.position.z-front*Math.sin(b.rotation.y);
+   h.position.set((x1+x2)/2,.38,(z1+z2)/2);h.scale.x=Math.hypot(x2-x1,z2-z1);h.rotation.y=-Math.atan2(z2-z1,x2-x1);
+  })}
+
+ function poseFork(p){fork.position.set(p.x,0,p.z);fork.rotation.y=p.yaw;forkLoad.visible=p.loaded}
+ function startTug(moves,now){tugStart=now;load.forEach((q,i)=>{q.userData.loaded=i<moves.length;q.material=moves[i]?.sku===1?bronze:cyan;q.visible=false})}
+ function startFork(move,now){forkStart=now;forkLoad.material=move.sku===1?bronze:cyan;forkLoad.visible=false}
+ function resetTraffic(){tugStart=forkStart=null;nextTug=nextFork=null;poseTrain(HOME);poseFork(forkTrip(FORK_DURATION));load.forEach(q=>q.visible=false)}
+ resetTraffic();
  // Fit the actual floor and the selected work zone to the canvas aspect.
  // The overview keeps the entire milk-run lane, wall and labels inside frame;
  // close-up presets are intentionally limited to their working area.
@@ -130,13 +152,18 @@ export function createScene(stage,canvas){
  controls.addEventListener('change',()=>{dirty=true;queue()});
  function anim(time){
   raf=0;if(!active)return;let playing=false;
-  const vt=(time-tugStart)/1550;
-  if(vt>=0&&vt<1){let s=vt; if(s<.60){tug.position.set(-6.5+15*s/.60,0,5.7);tug.rotation.y=0}
-   else if(s<.70){tug.position.set(8.5,0,5.7+(s-.60)*21);tug.rotation.y=-Math.PI/2}
-   else {tug.position.set(8.5-15*(s-.70)/.30,0,7.8);tug.rotation.y=Math.PI}
-   load.forEach((q,i)=>q.visible=s<.60&&q.userData.loaded===true);playing=true
-  }else if(vt>=1){tug.position.set(-6.5,0,5.7);tug.rotation.y=0;load.forEach(q=>q.visible=false);tugStart=-Infinity}
-  const vf=(time-forkStart)/1150;if(vf>=0&&vf<1){fork.position.x=-13+7*Math.sin(Math.PI*vf);forkLoad.visible=vf<.6;playing=true}else if(vf>=1){fork.position.x=-13;forkLoad.visible=false;forkStart=-Infinity}
+  let tugPhase='Parked',forkPhase='Parked';
+  if(tugStart!==null){
+   const age=Math.max(0,time-tugStart),p=tugTrip(age);poseTrain(p.distance);tugPhase=p.phase;
+   load.forEach(q=>q.visible=p.loaded&&q.userData.loaded===true);playing=true;
+   if(age>=TUG_DURATION){tugStart=null;if(nextTug){startTug(nextTug,time);nextTug=null}}
+  }
+  if(forkStart!==null){
+   const age=Math.max(0,time-forkStart),p=forkTrip(age);poseFork(p);forkPhase=p.phase;playing=true;
+   if(age>=FORK_DURATION){forkStart=null;if(nextFork){startFork(nextFork,time);nextFork=null}}
+  }
+  stage.dataset.tugPhase=tugPhase;stage.dataset.forkPhase=forkPhase;
+  if(traffic){const msg='Milk run: '+tugPhase+' · Forklift: '+forkPhase;if(traffic.textContent!==msg)traffic.textContent=msg}
   controls.update();if(dirty||playing){renderer.render(scene,camera);dirty=false}if(playing)queue();
  }
  function queue(){if(active&&!raf)raf=requestAnimationFrame(anim)}
@@ -149,8 +176,13 @@ export function createScene(stage,canvas){
   labels.sup.update('02  SUPERMARKET',qs[0].supermarket+' A  ·  '+qs[1].supermarket+' B');
   labels.line.update('03  LINE-SIDE',qs[0].line+' A  ·  '+qs[1].line+' B');
   labels.customer.update('04  CUSTOMER',(a.served+b.served)+' served  ·  '+(a.lost+b.lost)+' missed');
-  if(state.t!==lastT){let moves=state.lastMoves.filter(m=>m.kind==='dispatch');if(moves.length){load.forEach((q,i)=>{q.userData.loaded=i<moves.length;q.material=moves[i]?.sku===1?bronze:cyan});tugStart=performance.now()}
-   let inbound=state.lastMoves.find(m=>m.kind==='inbound');if(inbound){forkLoad.material=inbound.sku===1?bronze:cyan;forkStart=performance.now()}
+  if(state!==lastState){resetTraffic();lastState=state;lastT=-1}
+  if(state.t!==lastT){
+   const moves=state.lastMoves.filter(m=>m.kind==='dispatch'),now=performance.now();
+   // At accelerated model speeds visualize the latest pending movement;
+   // never restart or teleport a vehicle midway through its current trip.
+   if(moves.length){const batch=moves.slice(0,state.config.routeCapacity);if(tugStart===null)startTug(batch,now);else nextTug=batch}
+   const inbound=state.lastMoves.find(m=>m.kind==='inbound');if(inbound){if(forkStart===null)startFork(inbound,now);else nextFork=inbound}
    lastT=state.t;
   }
   dirty=true;queue()
