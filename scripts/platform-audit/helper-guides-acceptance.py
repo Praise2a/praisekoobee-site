@@ -8,7 +8,8 @@ from lxml import html
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2];SITE=ROOT/'praisekoobee-github-pages'
 E=json.loads((SITE/'simulators/catalog.json').read_text())['entries']
-assert len(E)==35 and len({e['guide']['url'] for e in E})==35
+assert len(E)>=35 and len({e['guide']['url'] for e in E})==len(E)
+GAME_COUNT=sum(e['type']=='Lean Game' for e in E)
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(SITE)))
@@ -42,12 +43,12 @@ with sync_playwright() as pw:
    c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
    p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
    ready(p,'/simulators/guides/?theme='+theme)
-   assert p.locator('[data-guide-id]').count()==35
+   assert p.locator('[data-guide-id]').count()==len(E)
    assert p.locator('.sg-group').count()==4
    assert p.locator('#sg-query').is_visible()
    assert viewport(p)['body']<=width+1,(theme,width,'directory',viewport(p))
    p.locator('#sg-query').fill('ReliabilityWorks');assert p.locator('[data-guide-id]:visible').count()==1
-   p.locator('#sg-clear').click();assert p.locator('[data-guide-id]:visible').count()==35
+   p.locator('#sg-clear').click();assert p.locator('[data-guide-id]:visible').count()==len(E)
    if width==1440 and theme=='dark':p.screenshot(path='/tmp/pk-all-guides-directory.png')
    for e in E:
     url=e['guide']['url'];errors.clear();ready(p,url+'?theme='+theme)
@@ -96,8 +97,8 @@ with sync_playwright() as pw:
   for e in E:
    card=p.locator('[data-sim-id="'+e['id']+'"]')
    assert card.locator('a.sim-help-guide').get_attribute('href')==e['guide']['url']
-  ready(p,'/lean-games/');assert p.locator('a.lg-guide-card-link').count()==10
-  ready(p,'/lean-games/help.html');assert p.locator('.guide-card').count()==10
+  ready(p,'/lean-games/');assert p.locator('a.lg-guide-card-link').count()==GAME_COUNT
+  ready(p,'/lean-games/help.html');assert p.locator('.guide-card').count()==GAME_COUNT
   ready(p,'/learning-hub/engineering-lab/help.html');assert p.locator('.guide-card').count()==13
   ready(p,'/lean-sensei/');assert p.locator('a.pk-course-guide-link').count()==12
   links.append(['four directories',width,'All cards exact links','PASS'])
@@ -123,9 +124,9 @@ with sync_playwright() as pw:
   links.append(['/search/',width,'Site search Help guides category','PASS'])
   c.close();print('Native discovery',width,'PASS',flush=True)
  b.close()
-out=ROOT/'docs/platform-audit/helper-guides'
+out=ROOT/'docs/platform-audit'/('helper-guides' if len(E)==35 else 'new-lean-games')
 out.mkdir(exist_ok=True)
 for f,head,data in [('render-matrix.csv',['app','theme','viewport','guide','result'],rows),('entry-links.csv',['page','viewport','action','result'],links)]:
  with (out/f).open('w',newline='') as h:
   w=csv.writer(h,lineterminator='\n');w.writerow(head);w.writerows(data)
-print('PASS',len(rows),'guide renders /',len(links),'actual discovery routes; all 35 source links, search and sitemap checks.')
+print('PASS',len(rows),'guide renders /',len(links),'actual discovery routes; all',len(E),'source links, search and sitemap checks.')

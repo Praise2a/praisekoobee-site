@@ -14,9 +14,9 @@ def write(out,name,rows,fields):
 async def run(site,base,out,browser_path,through,smoke,workers):
  pages=sorted(route(p,site) for p in site.rglob('*.html'))
  catalog=json.loads((site/'simulators/catalog.json').read_text())['entries'] if (site/'simulators/catalog.json').exists() else []
- labs=[e['url'] for e in catalog if e.get('type')=='Engineering Lab']
+ labs=[e['url'] for e in catalog if e.get('type') in ('Engineering Lab','Management simulator')]
  keys=[x for x in dict.fromkeys(KEY_PAGES+labs) if x in pages]
- assert len(labs)==13 and len(catalog)==35,(len(labs),len(catalog))
+ assert len(labs)==13 and len(catalog)>=35,(len(labs),len(catalog))
  if through>=11:assert '/dashboard/' in keys
  if through>=15:assert '/portfolio/' in keys
  # Full mode renders every HTML page plus each key page at 9 widths × themes.

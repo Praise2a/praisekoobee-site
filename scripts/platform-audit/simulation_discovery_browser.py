@@ -19,7 +19,7 @@ def check_fit(p,theme,width,stage):
  assert p.locator('#sim-discovery input:visible,#sim-discovery select:visible,#sim-discovery button:visible').evaluate_all('(nodes)=>nodes.every(e=>{let r=e.getBoundingClientRect();return r.width>0&&r.height>=43&&r.left>=0&&r.right<=innerWidth+1})'),(theme,width,stage,'controls')
 def ready(p,url):
  res=p.goto(base+url,wait_until='domcontentloaded');assert res.ok
- p.wait_for_selector('#sim-discovery',state='visible');assert p.locator('[data-sim-id]').count()==35
+ p.wait_for_selector('#sim-discovery',state='visible');assert p.locator('[data-sim-id]').count()==len(catalog)
 def control(p,name,value):
  p.locator(name).select_option(value)
 def visible_ids(p):
@@ -44,7 +44,7 @@ with sync_playwright() as w:
    assert visible_ids(p)[0]=='oee-lab',visible_ids(p)
    assert 'q=OEE' in p.url
    assert p.locator('.sim-group:visible').count()==0
-   assert p.locator('#sim-results-status').inner_text().startswith(str(len(visible_ids(p)))+' of 35')
+   assert p.locator('#sim-results-status').inner_text().startswith(str(len(visible_ids(p)))+' of '+str(len(catalog)))
    check_fit(p,theme,width,'search')
    control(p,'#sim-type','Engineering Lab'); assert all(next(x for x in catalog if x['id']==i)['type']=='Engineering Lab' for i in visible_ids(p))
    control(p,'#sim-category','Operational performance'); assert 'oee-lab' in visible_ids(p)
@@ -68,8 +68,12 @@ with sync_playwright() as w:
    p.locator('#sim-query').fill('zzzzunmatchxyz');assert not visible_ids(p)
    assert 'No applications match' in p.locator('#sim-empty-results').inner_text()
    p.locator('#sim-clear').click()
-   control(p,'#sim-view','updated');assert visible_ids(p)==['reliabilityworks','poka-yoke']
-   assert p.locator('#reliabilityworks time').inner_text()=='2026-12-30'
+   control(p,'#sim-view','updated');assert visible_ids(p)==[e['id'] for e in sorted((e for e in catalog if e.get('lastMeaningfulUpdate')),key=lambda e:e['lastMeaningfulUpdate'],reverse=True)]
+   assert p.locator('#reliabilityworks time').get_attribute('datetime')=='2026-12-30'
+   if not p.locator('#reliabilityworks time').is_visible():
+    p.locator('#reliabilityworks .sim-details summary').click()
+    assert p.locator('#reliabilityworks time').is_visible()
+    p.locator('#reliabilityworks .sim-details summary').click()
    p.locator('#sim-clear').click()
    if width in [390,1440]:
     p.locator('#sim-query').fill('time study')
@@ -118,7 +122,7 @@ with sync_playwright() as w:
   c=b.new_context(java_script_enabled=mode!='noscript');p=c.new_page()
   if mode=='fetch-failure':p.route('**/simulators/catalog.json*',lambda route:route.abort())
   p.goto(base+'/simulators/',wait_until='domcontentloaded');assert p.locator('.sim-group:visible').count()==4
-  assert p.locator('.sim-launch:visible').count()==35
+  assert p.locator('.sim-launch:visible').count()==len(catalog)
   assert not p.locator('#sim-discovery').is_visible()
   assert p.locator('.sim-sequence').count()==5
   print(mode,'static fallback PASS',flush=True);c.close()

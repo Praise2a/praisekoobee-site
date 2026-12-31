@@ -18,9 +18,10 @@ with sync_playwright() as w:
   for width in [320,375,390,430,768,1024,1366,1440,1920]:
    c=b.new_context(viewport={'width':width,'height':900 if width>820 else 844});p=c.new_page(); errs=[]; p.on('pageerror',lambda e:errs.append(str(e)))
    response=p.goto(base+'/simulators/?theme='+theme,wait_until='domcontentloaded');assert response.ok
-   assert p.locator('article.sim-card').count()==35
-   assert p.locator('article[data-type="Engineering Lab"]').count()==13
-   assert p.locator('article[data-type="Lean Game"]').count()==10
+   assert p.locator('article.sim-card').count()==len(entries)
+   assert p.locator('article[data-type="Engineering Lab"]').count()==sum(e['type']=='Engineering Lab' for e in entries)
+   assert p.locator('article[data-type="Management simulator"]').count()==sum(e['type']=='Management simulator' for e in entries)
+   assert p.locator('article[data-type="Lean Game"]').count()==sum(e['type']=='Lean Game' for e in entries)
    assert p.locator('article[data-type="Embedded simulator"]').count()==12
    assert p.locator('.sim-lessons li').count()==316
    assert p.locator('.sim-directory iframe,.sim-directory canvas,.sim-directory script').count()==0

@@ -4,11 +4,11 @@ import {CATEGORIES,LEVELS,TYPES,readFilters,defaultFilters,filterURL,hasFilters,
 const {entries}=JSON.parse(fs.readFileSync(new URL('../../praisekoobee-github-pages/simulators/catalog.json',import.meta.url),'utf8'));
 const index=buildIndex(entries),ids=new Set(entries.map(x=>x.id));
 const matches=s=>select(index,{...defaultFilters(),...s}).map(x=>x.entry.id);
-assert.equal(entries.length,35);
+assert.ok(entries.length>=35);
 assert.equal(CATEGORIES.length,15);
 for (const c of CATEGORIES)assert(matches({category:c}).length>0,c);
 for (const l of LEVELS)assert(matches({difficulty:l}).length>0,l);
-assert.deepEqual(TYPES.map(type=>matches({type}).length),[13,10,12]);
+assert.deepEqual(TYPES.map(type=>matches({type}).length),TYPES.map(type=>entries.filter(e=>e.type===type).length));
 assert(matches({q:'OEE'})[0]==='oee-lab');
 assert(matches({q:'Overall Equipment Effectiveness'}).includes('oee-lab'));
 assert(matches({q:'gage R&R'})[0]==='msa-lab');
@@ -22,7 +22,7 @@ assert(matches({q:'poka yoke'}).includes('poka-yoke'));
 assert(matches({q:'unfindableindustrialexamplexyz'}).length===0);
 assert.deepEqual(matches({q:'cpk',category:'Statistical Process Control',type:'Engineering Lab',difficulty:'Intermediate'}),['spc-lab']);
 assert.deepEqual(levelsFor({difficultyRecommended:'Introductory to Advanced'}),LEVELS);
-assert.deepEqual(matches({view:'updated'}),['reliabilityworks','poka-yoke']);
+assert.deepEqual(matches({view:'updated'}),entries.filter(e=>updateDate(e.lastMeaningfulUpdate)!==null).sort((a,b)=>updateDate(b.lastMeaningfulUpdate)-updateDate(a.lastMeaningfulUpdate)).map(e=>e.id));
 const dated=buildIndex([{...entries[0],lastMeaningfulUpdate:'2026-01-01'}, {...entries[1],lastMeaningfulUpdate:'2026-05-01'}, {...entries[2],lastMeaningfulUpdate:null}]);
 assert.deepEqual(select(dated,{...defaultFilters(),view:'updated'}).map(x=>x.entry.id),[entries[1].id,entries[0].id]);
 assert.equal(updateDate('today'),null);assert.equal(updateDate('2026-02-31'),null);
@@ -38,4 +38,4 @@ assert.deepEqual(cleanRecents([{id:'msa-lab',at:1},{id:'msa-lab',at:2},{id:'oee-
 assert.deepEqual(select(index,{...defaultFilters(),view:'favorites'},['oee-lab']).map(x=>x.entry.id),['oee-lab']);
 assert.deepEqual(select(index,{...defaultFilters(),view:'recent'},[],[{id:'oee-lab',at:1},{id:'msa-lab',at:2}]).map(x=>x.entry.id),['msa-lab','oee-lab']);
 assert(select(index,{...defaultFilters(),q:'time study'}).some(x=>x.entry.id==='embedded-standard-work'&&x.lessons.length),'course lesson match missing');
-console.log('All 35 catalog routes, 15 category facets, 3 levels, 3 application types, 13 technical/problem queries, URL sanitation, local favorites/recents, real update-date sorting and lesson retrieval passed.');
+console.log('All '+entries.length+' catalog routes, 15 category facets, 3 levels, 4 application types, 13 technical/problem queries, URL sanitation, local favorites/recents, real update-date sorting and lesson retrieval passed.');

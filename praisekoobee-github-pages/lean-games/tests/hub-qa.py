@@ -13,7 +13,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base + '/lean-games/', wait_until='domcontentloaded')
-    assert page.locator('.lg-card').count() == 10
+    assert page.locator('.lg-card').count() == 12
     assert page.locator('.lg-quickpaths a').count() == 3
     urls = []
     for card in page.locator('.lg-card').all():
@@ -24,10 +24,10 @@ with sync_playwright() as p:
         assert href and page.request.get(base + href).ok, href
         urls.append(href)
         assert card.locator('h3').count() == 1
-    assert len(set(urls)) == 10
+    assert len(set(urls)) == 12
     page.set_viewport_size({'width': 390, 'height': 844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    print('PASS: 10 game cards, valid game routes, thumbnails and mobile layout')
+    print('PASS: 12 game cards, valid game routes, thumbnails and mobile layout')
 
     page.set_content('''<style>.nopanels .lf-panel{display:none}</style>
         <div id="app"><div class="lf-panel"><button id="panel-focus">Panel control</button></div>

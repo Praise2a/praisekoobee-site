@@ -29,7 +29,7 @@ let state=readFilters(location.href);
 
 async function start(){
  if(!controls||!form||!box||!grid||!groups.length)return;
- const res=await fetch(new URL('./catalog.json?v=2',import.meta.url),{credentials:'same-origin'});
+ const res=await fetch(new URL('./catalog.json?v=games37',import.meta.url),{credentials:'same-origin'});
  if(!res.ok)throw new Error('Catalog unavailable');
  const data=await res.json(); if(!data||data.schemaVersion!==1||!Array.isArray(data.entries))throw new Error('Catalog format unsupported');
  const cards=new Map();

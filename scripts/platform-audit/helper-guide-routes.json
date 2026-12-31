@@ -223,5 +223,13 @@
       "control": "Course dashboard and training lessons",
       "deepLink": null
     }
+  },
+  "kanban-supermarket": {
+    "kind": "page",
+    "url": "/lean-games/kanban-supermarket/help.html"
+  },
+  "standardized-work-twi": {
+    "kind": "page",
+    "url": "/lean-games/standardized-work-twi/help.html"
   }
 }

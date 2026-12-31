@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standardized Work &amp; TWI Challenge | Lean Games | Praise Koobee</title>
+<meta name="description" content="A 3D pump assembly training game. Observe work, calculate takt, design a safe standardized sequence and WIP, train operators through TWI and verify real model outcomes.">
+<link rel="canonical" href="https://praisekoobee.com/lean-games/standardized-work-twi/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Praise Koobee"><meta property="og:title" content="Standardized Work &amp; TWI Challenge"><meta property="og:description" content="Observe, design, train and validate a safe pump assembly standard."><meta property="og:url" content="https://praisekoobee.com/lean-games/standardized-work-twi/"><meta property="og:image" content="https://praisekoobee.com/lean-games/standardized-work-twi/thumb.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#131110">
+<script>(function(){try{let t=localStorage.getItem('pk-theme'),v=new URLSearchParams(location.search).get('theme');if(v==='light'||v==='dark'){t=v;localStorage.setItem('pk-theme',t)}if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}})()</script>
+<link rel="stylesheet" href="/pk.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="game.css?v=1">
+<script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="sw-head"><div class="sw-top"><a class="sw-brand" href="/">PRAISE KOOBEE <span>· LEAN GAMES</span></a><div class="sw-nav"><a href="/lean-games/">All games</a><a href="/simulators/">Simulation Center</a><a class="sw-guide" href="help.html" target="_blank" rel="noopener">Helper Guide ↗</a><button id="theme-btn" type="button" aria-label="Switch theme">☀</button></div></div></header>
+<main class="sw-main" id="main">
+<section class="sw-hero"><div><p class="eyebrow">Industrial assembly simulation · Standardized work</p><h1>Standardized Work <em>&amp; TWI Challenge</em></h1><p>Lead a pump assembly cell. Gather time-study evidence, build a safe repeatable standard, train operators and verify the result with the same shift model.</p></div><div class="sw-hero-badge">6 learning stages<br><small>3 progressive missions</small></div></section>
+<section class="sw-mission" aria-label="Choose mission"><label for="mission">Production mission</label><select id="mission"></select><div id="mission-brief"></div><button id="reset" class="secondary">Restart mission</button></section>
+<div id="metrics" class="sw-metrics" aria-label="Production and work metrics"></div>
+<div class="sw-workspace">
+<section class="sw-scene panel" aria-labelledby="scene-title"><div class="panel-header"><div><span class="eyebrow">Live assembly cell</span><h2 id="scene-title">Plant floor</h2></div><span class="sw-status" id="scene-status">Ready</span></div>
+<div class="sw-viewport" id="viewport">
+<canvas id="scene" aria-label="3D pump assembly line. Use camera controls to view the incoming parts, assembly, guarded test and packing areas."></canvas>
+<div id="fallback" class="sw-fallback" hidden aria-label="Accessible schematic of the assembly process"><h3>Assembly cell · process schematic</h3><div class="fallback-line"><div>01<br>Material &amp; inspection</div><span>→</span><div>02<br>Assembly &amp; torque</div><span>→</span><div>03<br>Guarded leak test</div><span>→</span><div>04<br>Packing &amp; dispatch</div></div><p>3D unavailable. The same model and all decisions remain available.</p></div>
+<div class="sw-scene-overlay"><span>● <span id="scene-run-label">Cell ready</span></span><span>Guarded test · 18 s automatic</span></div>
+</div><div class="sw-scene-controls"><button data-camera="overview">Overview</button><button data-camera="assembly">Assembly</button><button data-camera="test">Leak test</button><button data-camera="pack">Dispatch</button><button id="expand">Expand view</button><button id="pause" aria-pressed="false">Pause motion</button></div><p class="sw-hint">Drag to orbit · scroll or pinch to zoom · select a camera for a closer view. Animation visualizes the teaching cell, not a live plant.</p>
+<div class="sw-line-status" id="line-status" aria-live="polite"></div>
+</section>
+<section class="sw-decision panel" aria-labelledby="stage-title"><nav id="steps" class="sw-steps" aria-label="Learning stages"></nav><div id="stage"></div></section>
+</div>
+<section class="panel sw-workbook" aria-labelledby="workbook-title"><div class="panel-header"><div><span class="eyebrow">Evidence &amp; documents</span><h2 id="workbook-title">Standard work workbook</h2></div><button id="print-sheet" class="secondary">Print work sheet</button></div><div class="sw-tabs" role="group" aria-label="Workbook views"><button data-sheet="combo" aria-pressed="true">Combination table</button><button data-sheet="chart" aria-pressed="false">Work chart &amp; WIP</button><button data-sheet="sheet" aria-pressed="false">Standard work sheet</button><button data-sheet="ji" aria-pressed="false">Job instruction breakdown</button><button data-sheet="compare" aria-pressed="false">Before / after</button></div><div id="workbook"></div></section>
+<p class="sw-footnote">Illustrative learning model: timing, defect rates and improvement credits are simulated assumptions, not validated plant standards. Never bypass guarding, safety verification, process qualification or your site's procedures. No accreditation is implied.</p>
+</main>
+<footer class="sw-footer"><a href="/lean-games/">Lean Games</a> · <a href="/lean-sensei/standard-work/">Study Standard Work</a> · <a href="help.html">Helper Guide</a></footer>
+<script type="module" src="game.mjs?v=1"></script>
+</body></html>
