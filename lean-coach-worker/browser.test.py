@@ -37,6 +37,20 @@ with sync_playwright() as p:
    page.locator('#pk-coach-input').fill('limit');page.locator('.pk-coach-send').click();page.locator('.pk-coach-status',has_text='usage limit').wait_for()
    assert page.locator('#pk-coach-input').input_value()=='limit';assert page.locator('.pk-coach-assistant').count()==2
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,theme,'active overflow')
+   # Confirm actual computed theme colors, including the title/control area.
+   colors=page.evaluate("""() => Object.fromEntries(['.pk-coach-panel','.pk-coach-top','.pk-coach-input','.pk-coach-send','.pk-coach-state','.pk-coach-title','.pk-coach-body p'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [s,[c.backgroundColor,c.color,c.backgroundImage]]}))""")
+   expected_bg='rgb(255, 255, 255)' if theme=='light' else 'rgb(30, 28, 25)'
+   expected_top='rgb(245, 248, 250)' if theme=='light' else 'rgb(22, 21, 19)'
+   expected_text='rgb(24, 51, 72)' if theme=='light' else 'rgb(236, 227, 218)'
+   assert colors['.pk-coach-panel'][:2]==[expected_bg,expected_text],colors
+   assert colors['.pk-coach-top'][:2]==[expected_top,expected_text],colors
+   assert colors['.pk-coach-body p'][1]==expected_text,colors
+   assert colors['.pk-coach-send'][0] in ('rgb(9, 109, 100)','rgb(7, 87, 79)') if theme=='light' else ('linear-gradient' in colors['.pk-coach-send'][2] or colors['.pk-coach-send'][0]=='rgb(224, 199, 134)'),colors
+   # Reuse the same open chat, with the actual theme toggle.
+   page.evaluate("(theme)=>{if(theme==='light')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','light')}",theme)
+   other_bg='rgb(30, 28, 25)' if theme=='light' else 'rgb(255, 255, 255)'
+   assert page.locator('.pk-coach-panel').evaluate("(e)=>getComputedStyle(e).backgroundColor")==other_bg
+   page.evaluate("(theme)=>{if(theme==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme')}",theme)
    assert page.evaluate("localStorage.getItem('pk-unchanged-probe')")=='keep'
    page.on('dialog',lambda d:d.accept())
    page.locator('.pk-coach-quiet').click();page.locator('.pk-coach-intro').wait_for();assert page.locator('.pk-coach-assistant').count()==0
@@ -52,6 +66,9 @@ with sync_playwright() as p:
   page.goto(base+url);page.locator('.pk-coach-launch').wait_for();assert 'Ask Praise' in page.locator('.pk-coach-launch').inner_text();page.locator('.pk-coach-launch').click();assert page.locator('.pk-coach-panel').is_visible()
   page.locator('.pk-coach-close').click();assert page.locator('.pk-coach-panel').is_hidden()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),url
+  page.locator('.pk-coach-launch').click()
+  assert page.locator('.pk-coach-panel').evaluate("(e)=>getComputedStyle(e).backgroundColor")=='rgb(30, 28, 25)'
+  page.locator('.pk-coach-close').click()
   if url=='/learning-hub/':assert page.locator('[data-lean-coach-feature]').is_visible();assert page.locator('#dd-hub a[href="/learning-hub/ask-praise/"]').count()==1
  page.goto(base+'/lean-games/takt-time-challenge/');page.wait_for_timeout(500);assert page.locator('script[data-pk-coach-loader]').count()==0;assert page.locator('.pk-coach-launch').count()==0
  page.goto(base+'/lean-sensei/standard-work/#/sim');page.locator('[data-lean-coach-root]').wait_for(state='attached');assert page.locator('.pk-coach-launch').is_hidden()
