@@ -1,0 +1,12 @@
+{
+  "source_ref": "3f256c4c5f76ccef96baa22ce02ccf776a9bd4ab",
+  "production_commit": "b89447b0564c9b453a8cdcaf6b749157b9e729dc",
+  "local_unique_gates": 171,
+  "local_passed": 171,
+  "local_unresolved_failures": 0,
+  "superseded_test_harness_failures": 1,
+  "live_files": 441,
+  "live_passed": 441,
+  "classroom_health_http": 404,
+  "method": "Consolidation of same-ref interrupted full run, recovery of remaining gates, targeted corrected test-harness retry, and separate anonymous live verification; not a single uninterrupted run."
+}

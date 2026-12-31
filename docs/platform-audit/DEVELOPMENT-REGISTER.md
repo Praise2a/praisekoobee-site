@@ -25,9 +25,9 @@
 | 13 | Koobee Method and Advisory | ✅ Completed and verified live | PR #301; workflow 52916767022 success; all 15 changed live assets exact. |
 | 14 | ReliabilityWorks classroom | ⚠️ Local service tested, hardened and committed; hosting blocked | PR #302; workflow 52917054623 succeeded (no changed public assets); public health still 404 and host unconfigured. |
 | 15 | Professional learning portfolios | ✅ Completed and verified live | PR #303; workflow 52917421882 success, five exact live assets. |
-| 16 | SEO, accessibility, performance | 🔵 Implemented; deployment pending | 349 routes, 329 sitemap entries, corrected 377 breadcrumb links, compressed search, fixed Jishuken/RW layout; 108 matrix + 24 opened states. |
-| 17 | Comprehensive regression and acceptance | 🔴 Outstanding | Validate production, all release tests and remaining limitations. |
-| 18 | Competitions and virtual industrial campus | 🔴 Future phase | Architecture only in current project; no misleading unavailable UI. |
+| 16 | SEO, accessibility, performance | ✅ Completed and verified live (field limits noted) | PR #304; workflow 52918499209 success; all 260 production assets exact. |
+| 17 | Comprehensive regression and acceptance | ✅ Completed and verified | 171/171 consolidated local gates, 349 routes, 1,032 browser route/viewport checks, 35 launches, 144 exports and 441/441 exact production bytes. External classroom activation remains separately blocked. |
+| 18 | Competitions and virtual industrial campus | 🟡 Architecture complete; future implementation | [Roadmap and activation gates](future-architecture-release18.md); no unavailable UI, services, or paid dependency introduced. |
 
 ## Release 1: evidence collected
 
@@ -144,3 +144,11 @@ Release 15 live: https://praisekoobee.com/portfolio/?v=platform-r15, five produc
 ## Release 16: technical SEO and measurable site quality
 
 [Detailed audit](release-16-quality.md). On merged R15 source 349/349 exact local HTTP routes, 329 indexable sitemap paths, 377 invalid breadcrumb targets corrected, no public missing canonical/description/OG or local static links/assets. 31 canonicals, 19 descriptions, 34 OG titles and 26 sitemap additions. Pre-existing narrow Jishuken citation overflow fixed and semantic Heijunka heading; ReliabilityWorks truthful startup shell and compressed shared search preserve engines/progress. 108 responsive + 24 opened browser checks with zero overflow/page errors; 174 opaque contrast passes + four manually verified gradient samples (min 11.07:1). Actual constrained sampled homepage, Center, search, statistics and RW LCP below 2.5s and CLS below .1; field telemetry, full assistive-device WCAG certification and actual hardware performance not independently proven. Search now 1926 source routes; canonical JSON and gzip share exact data. Frozen Takt bytes unchanged. Awaiting public verification; comprehensive final suite running on same integrated source.
+
+Release 16 verified live: https://praisekoobee.com/?v=platform-r16, https://praisekoobee.com/search/?q=OEE; 260 changed production bytes exact.
+
+## Release 17 and future phase
+
+[Acceptance runner and evidence gates](release-17-acceptance-plan.md) execute the final R16 production source in a separate temporary guest environment, protect all original 345 routes and frozen Takt, and trace per-release native interaction, calculation, storage, browser and live evidence. [Final acceptance results](FINAL-ACCEPTANCE.md) record 171/171 unique passing local gates recovered across exact-source sessions, with one test harness base-URL issue corrected and rerun, and 441/441 production files independently byte-verified. The public classroom health check remains HTTP 404.
+
+[Release 18 architecture](future-architecture-release18.md) describes gated future competencies, competitions, classroom/team, training and campus; these are future implementation, not claimed live capabilities.
