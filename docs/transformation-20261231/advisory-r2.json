@@ -1,0 +1,272 @@
+[
+  {
+    "theme": "light",
+    "width": 320,
+    "main_height": 7518,
+    "total_height": 9089,
+    "main_screens": 8.85,
+    "total_screens": 10.69,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "main_height": 6863,
+    "total_height": 8378,
+    "main_screens": 8.07,
+    "total_screens": 9.86,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "main_height": 6645,
+    "total_height": 8019,
+    "main_screens": 7.82,
+    "total_screens": 9.43,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 430,
+    "main_height": 6294,
+    "total_height": 7630,
+    "main_screens": 7.4,
+    "total_screens": 8.98,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "main_height": 6306,
+    "total_height": 7570,
+    "main_screens": 7.42,
+    "total_screens": 8.91,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "main_height": 4714,
+    "total_height": 5501,
+    "main_screens": 5.55,
+    "total_screens": 6.47,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "main_height": 4736,
+    "total_height": 5529,
+    "main_screens": 5.57,
+    "total_screens": 6.5,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "main_height": 4844,
+    "total_height": 5641,
+    "main_screens": 5.7,
+    "total_screens": 6.64,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "main_height": 5367,
+    "total_height": 6254,
+    "main_screens": 6.31,
+    "total_screens": 7.36,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      13.650796379071913,
+      6.092102581423125
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "main_height": 7518,
+    "total_height": 9087,
+    "main_screens": 8.85,
+    "total_screens": 10.69,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "main_height": 6863,
+    "total_height": 8376,
+    "main_screens": 8.07,
+    "total_screens": 9.85,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "main_height": 6645,
+    "total_height": 8017,
+    "main_screens": 7.82,
+    "total_screens": 9.43,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 430,
+    "main_height": 6294,
+    "total_height": 7628,
+    "main_screens": 7.4,
+    "total_screens": 8.97,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "main_height": 6306,
+    "total_height": 7568,
+    "main_screens": 7.42,
+    "total_screens": 8.9,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "main_height": 4714,
+    "total_height": 5499,
+    "main_screens": 5.55,
+    "total_screens": 6.47,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "main_height": 4736,
+    "total_height": 5527,
+    "main_screens": 5.57,
+    "total_screens": 6.5,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "main_height": 4844,
+    "total_height": 5639,
+    "main_screens": 5.7,
+    "total_screens": 6.63,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "main_height": 5367,
+    "total_height": 6252,
+    "main_screens": 6.31,
+    "total_screens": 7.36,
+    "challenge_reveals": 6,
+    "service_disclosures": 3,
+    "hero_contrast": [
+      14.395920718991798,
+      9.266587270038565
+    ],
+    "js_errors": 0
+  }
+]

@@ -1,0 +1,62 @@
+/* About: editorial profile only. Applications, shared nav and footer are unaffected. */
+.profile-page{color:var(--pk-editorial-text);background:var(--pk-editorial-bg)}
+.profile-page .profile-section{padding:clamp(24px,3.7vw,48px) 0;border-bottom:1px solid var(--pk-editorial-line)}
+.profile-page .profile-hero{padding-block-start:clamp(18px,2.5vw,34px)}
+.profile-page .profile-section h2{font:400 var(--pk-editorial-section-size)/1.15 var(--pk-editorial-serif);margin:4px 0 12px;scroll-margin-top:100px;max-width:100%;color:var(--pk-editorial-text)}
+.profile-page .profile-crumb{font-size:14px;line-height:1.5;color:var(--pk-editorial-muted);margin:0 0 20px}
+.profile-page .profile-hero-grid{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:16px clamp(24px,5vw,60px);align-items:start}
+.profile-page .about-photo{grid-column:1;grid-row:1 / span 2;margin:0;width:100%;max-width:240px;overflow:hidden;border-radius:8px;border:1px solid var(--pk-editorial-line);background:var(--pk-editorial-surface)}
+.profile-page .about-photo img{display:block;width:100%;height:auto;aspect-ratio:720/901;object-fit:contain;border:0;border-radius:0}
+.profile-page .profile-name{font:650 clamp(.95rem,1.9vw,1.125rem)/1.4 var(--pk-font);color:var(--pk-editorial-text);margin:6px 0 10px}
+.profile-page .profile-identity h1{font-size:clamp(1.75rem,3.1vw,3.6rem)!important;line-height:1.12;max-width:23ch;margin:0;color:var(--pk-editorial-text)}
+.profile-page h1 em{color:var(--pk-editorial-gold)}
+.profile-page .profile-overview{grid-column:2}
+.profile-page .profile-intro{margin:0 0 15px;color:var(--pk-editorial-text)}
+.profile-page p:not(.pk-design-kicker):not(.profile-name):not(.profile-crumb){max-width:76ch;font-size:var(--pk-editorial-body-size);line-height:1.65;margin:0 0 13px;color:var(--pk-editorial-muted)}
+.profile-page .profile-actions{margin-top:15px}
+.profile-page a:not(.pk-design-button){color:var(--pk-editorial-gold);text-decoration:underline;text-underline-offset:3px}
+.profile-page .pk-design-button{min-height:44px;box-sizing:border-box}
+.profile-page .profile-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.profile-page .profile-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0;background:var(--pk-editorial-surface);border:1px solid var(--pk-editorial-line);border-top:2px solid var(--pk-editorial-gold);border-radius:8px;padding:12px 14px;overflow-wrap:break-word}
+.profile-page .profile-facts dt{font:500 var(--pk-editorial-support-size)/1.45 var(--pk-font);color:var(--pk-editorial-muted)}
+.profile-page .profile-facts dd{font:650 clamp(1.5rem,2.4vw,2.25rem)/1.2 var(--pk-font);color:var(--pk-editorial-gold);margin:0 0 8px}
+.profile-page .profile-detail{background:var(--pk-editorial-surface);border:1px solid var(--pk-editorial-line);border-radius:8px;margin:12px 0 0;overflow:hidden}
+.profile-page .profile-detail summary{cursor:pointer;padding:14px 16px;min-height:44px;color:var(--pk-editorial-text);font:600 .9375rem/1.45 var(--pk-font)}
+.profile-page .profile-detail summary::marker{color:var(--pk-editorial-gold)}
+.profile-page summary:hover{background:var(--pk-editorial-soft)}
+.profile-page summary:focus-visible{outline-offset:-3px}
+.profile-page .profile-reading{border-top:1px solid var(--pk-editorial-line);padding:16px;overflow-wrap:break-word}
+.profile-page .profile-reading p:last-child{margin-bottom:0}
+.profile-page .profile-reading .as-levels{font:400 .9375rem/1.5 var(--pk-font);width:100%;margin:12px 0 0;border-collapse:collapse;table-layout:fixed;color:var(--pk-editorial-text)}
+.profile-page .profile-reading .as-levels :is(th,td){text-align:left;vertical-align:top;border:1px solid var(--pk-editorial-line);background:transparent;color:var(--pk-editorial-text)!important;padding:9px;overflow-wrap:anywhere}
+.profile-page .profile-reading .as-levels th{font-weight:600}
+.profile-page .profile-reading .as-levels th:first-child{width:36%}
+.profile-page .profile-reading .pg-creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0 0 18px;padding:0}
+.profile-page .profile-reading .pg-creds li{display:flex;flex-direction:column;align-items:start;padding:12px;border:1px solid var(--pk-editorial-line);border-radius:6px;background:var(--pk-editorial-soft);min-width:0;gap:4px;margin:0}
+.profile-page .profile-reading .pg-creds b{color:var(--pk-editorial-gold);font:650 .9375rem/1.45 var(--pk-font)}
+.profile-page .profile-reading .pg-creds span{color:var(--pk-editorial-text);font:400 .9375rem/1.5 var(--pk-font)}
+.profile-page .profile-reading h3{font:600 1.1rem/1.4 var(--pk-font);color:var(--pk-editorial-text);margin:14px 0 6px}
+.profile-page .profile-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0}
+.profile-page .profile-tags li{padding:5px 9px;border:1px solid var(--pk-editorial-line);background:var(--pk-editorial-soft);border-radius:5px;color:var(--pk-editorial-text);font:500 .85rem/1.45 var(--pk-font)}
+.profile-page .profile-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.profile-page .profile-resource-grid .pk-design-card{padding:15px;gap:6px}
+.profile-page .profile-resource-grid .pk-design-card__description{font-size:var(--pk-editorial-support-size)!important;margin:0!important}
+.profile-page .profile-resource-grid .pk-design-card__title{font-size:1.3rem;line-height:1.2}
+.profile-page .profile-resource-grid .pk-design-card__action{margin-top:auto}
+.profile-page .profile-contact .pk-design-card{padding:20px}
+.profile-page .profile-contact h2{margin:0}
+@media(max-width:720px){
+ .profile-page .profile-hero-grid{grid-template-columns:minmax(90px,30%) minmax(0,1fr);gap:14px}
+ .profile-page .about-photo{grid-row:1;align-self:start}
+ .profile-page .profile-identity h1{font-size:clamp(1.45rem,5.3vw,2.4rem)!important;text-wrap:normal;line-height:1.12}
+ .profile-page .profile-overview{grid-column:1/-1}
+ .profile-page .profile-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .profile-page .profile-resource-grid{grid-template-columns:1fr}
+ .profile-page .profile-reading .pg-creds{grid-template-columns:1fr}
+ .profile-page .profile-actions .pk-design-button:first-child{flex:1 1 100%}
+}
+@media print {
+ .profile-page details:not([open]) > *{display:block!important}
+ .profile-page .profile-section{padding:16px 0}
+ .profile-page .profile-detail{break-inside:avoid}
+}

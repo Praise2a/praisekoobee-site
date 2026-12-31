@@ -53,10 +53,11 @@
 }
 </script>
 <style>#contact-form{padding-top:28px}#contact-form h2{margin-top:0}.field select{font:inherit;font-size:.95rem;padding:13px 15px;border-radius:10px;border:1px solid var(--c-3b352f,#3B352F);background:var(--c-1a1715,#1A1715);color:var(--paper);width:100%}</style>
+<link rel="stylesheet" href="/inquiry.css?v=transform2">
 </head>
 <body data-route="contact">
 <!-- pk-nav:start -->
-<link rel="stylesheet" href="/nav.css?v=cards1"><link rel="stylesheet" href="/sharp.css?v=b2">
+<link rel="stylesheet" href="/nav.css?v=transformation-r1"><link rel="stylesheet" href="/sharp.css?v=b2">
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav class="nav" aria-label="Main" data-pk-nav-enhanced>
   <div class="wrap">
@@ -113,11 +114,11 @@
       <p class="pk-sub">I welcome conversations about leadership opportunities, strategic advisory, operational excellence and professional collaboration. If you have an opportunity to discuss or a challenge to explore, I would be pleased to hear from you.</p>
       <form id="enquireform" name="enquiry" method="POST" novalidate>
         <div class="formgrid">
-          <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
-          <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com"></div>
-          <div class="field full"><label for="eq-org">Organization</label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
-          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><option>Leadership Opportunities</option><option>Advisory Services</option><option>Strategy and Operational Excellence</option><option>The Koobee Method</option><option>Learning and Professional Development</option><option>Speaking and Collaboration</option><option>General Enquiry</option></select></div>
-          <div class="field full"><label for="eq-detail">Message</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty."></textarea></div>
+          <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="eq-email">Email</label><input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@company.com" required></div>
+          <div class="field full"><label for="eq-org">Organization <span class="opt">(optional)</span></label><input type="text" id="eq-org" name="org" autocomplete="organization"></div>
+          <div class="field full"><label for="eq-area">Area of interest <span class="opt">(optional)</span></label><select id="eq-area" name="area"><option value="">Select an area</option><optgroup label="Advisory and operations"><option>Strategy Planning</option><option>Strategy Deployment</option><option>Strategy Execution</option><option>Operational Performance</option><option>Continuous Improvement</option><option>Performance Measurement</option><option>Maintenance and Reliability</option><option>Training and Capability Development</option><option>General Enquiry</option></optgroup><optgroup label="Other enquiries"><option>Leadership Opportunities</option><option>Advisory Services</option><option>Strategy and Operational Excellence</option><option>The Koobee Method</option><option>Learning and Professional Development</option><option>Speaking and Collaboration</option></optgroup></select></div>
+          <div class="field full"><label for="eq-detail">Describe your challenge</label><textarea id="eq-detail" name="detail" placeholder="A few sentences is plenty." required></textarea></div>
           <div class="field full hp" aria-hidden="true"><label for="eq-hp">Leave this empty</label><input type="text" id="eq-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
         </div>
         <p style="margin-top:18px"><button type="submit" class="btn btn-solid">Send message</button></p>
@@ -141,7 +142,7 @@
   </div>
 </footer>
 <!-- pk-footer:end -->
-<script src="/nav.js?v=unified1"></script>
+<script src="/nav.js?v=transformation-r1"></script>
 <script>
 (function(){
   var FORM_KEY = 'd6ca0f79-00b8-4f52-b9a0-059021ac6b99';
@@ -159,14 +160,23 @@
 
   var eform = document.getElementById('enquireform');
   if (eform) {
+    var eqBusy = false;
+    var eqButton = eform.querySelector('button[type=submit]');
     eform.addEventListener('submit', function(e){
       e.preventDefault();
+      if (eqBusy) return;
       var msg = document.getElementById('enquiremsg');
       var email = document.getElementById('eq-email').value.trim();
+      var name = document.getElementById('eq-name').value.trim();
       var detail = document.getElementById('eq-detail').value.trim();
       msg.hidden = false;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
         msg.textContent = 'That email address does not look right. Check it and try again.';
+        return;
+      }
+      if (name.length < 2) {
+        msg.textContent = 'Please enter your name.';
+        document.getElementById('eq-name').focus();
         return;
       }
       if (detail.length < 10) {
@@ -174,13 +184,15 @@
         return;
       }
       if (document.getElementById('eq-hp').value) { msg.textContent = 'Thanks. Your message is on its way.'; eform.reset(); return; }
+      eqBusy = true; eqButton.disabled = true; eform.setAttribute('aria-busy','true');
       msg.textContent = 'Sending...';
       sendForm(eform, 'Website enquiry', 'Thanks. Your message has been sent, and I will reply by email.', 'Your message did not go through. Please email brief@praisekoobee.com instead.')
-        .then(function(x){ msg.textContent = x.text; if (x.ok) eform.reset(); });
+        .then(function(x){ eqBusy = false; eqButton.disabled = false; eform.removeAttribute('aria-busy'); msg.textContent = x.text; if (x.ok) eform.reset(); });
     });
   }
 })();
 </script>
 <script src="/theme.js"></script>
+<script defer src="/inquiry-preselect.js?v=transform2"></script>
 </body>
 </html>

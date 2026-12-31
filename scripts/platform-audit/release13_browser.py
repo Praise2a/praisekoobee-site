@@ -60,7 +60,7 @@ async def main():
        await p.locator('.method-engagement').evaluate('(e)=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-110)')
        await p.screenshot(path=str(screens/f'r13-advisory-{theme}-{width}.png'),timeout=15000)
      elif route.startswith('/leadership-case-studies/') and route!='/leadership-case-studies/':
-      assert await p.locator('.method-case-facts div').count()==5
+      assert await p.locator('.method-case-facts div').count()==(10 if await p.locator('.case-main').count() else 5)
       if route.endswith('portfolio-management/') and width in [390,1440]:
        await p.locator('.method-case-summary').evaluate('(e)=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-110)')
        await p.screenshot(path=str(screens/f'r13-case-{theme}-{width}.png'),timeout=15000)

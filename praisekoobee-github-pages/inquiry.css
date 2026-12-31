@@ -1,0 +1,19 @@
+/* Shared inquiry presentation: local to the original forms, not newsletter or apps. */
+#enquireform{--pk-inquiry-border:#82776c;max-width:100%}
+html[data-theme="light"] #enquireform{--pk-inquiry-border:#91836e}
+#enquireform .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#enquireform .field{min-width:0}
+#enquireform .field.full{grid-column:1/-1}
+#enquireform .field label{display:block;font:600 14px/1.45 var(--pk-font,system-ui,sans-serif);text-transform:none;letter-spacing:.01em;color:var(--pk-editorial-text,var(--paper));margin-bottom:5px}
+#enquireform .field label .opt{font-weight:400;color:var(--pk-editorial-muted,var(--muted))}
+#enquireform .field :is(input,select,textarea){width:100%;max-width:100%;box-sizing:border-box;min-height:44px;font:400 16px/1.45 var(--pk-font,system-ui,sans-serif);color:var(--pk-editorial-text,var(--paper));background:var(--pk-editorial-surface,var(--panel));border:1px solid var(--pk-inquiry-border);border-radius:7px;padding:10px 12px}
+#enquireform .field textarea{min-height:104px;resize:vertical}
+#enquireform .field :is(input,select,textarea):focus-visible{outline:2px solid var(--pk-editorial-focus,var(--accent));outline-offset:2px}
+#enquireform .field .err{font-size:13px;line-height:1.45}
+#enquireform .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden;display:block}
+#enquireform button[type=submit]{min-height:44px;color:var(--pk-editorial-action-ink,#241d11);background:var(--pk-editorial-action,#d1b676);border-radius:8px;letter-spacing:0;text-transform:none}
+#enquireform button[disabled]{cursor:wait;opacity:.7}
+@media(max-width:560px){#enquireform .formgrid{grid-template-columns:minmax(0,1fr);gap:12px}#enquireform button[type=submit]{width:100%;justify-content:center}}
+
+body[data-route="contact"] footer .ft-band{display:none}
+#contact-form{scroll-margin-top:90px}
