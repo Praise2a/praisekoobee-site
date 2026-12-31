@@ -1,0 +1,11 @@
+/* Contextual learning resources; scoped, independent of existing dictionary renderers. */
+.lib-resource-panel{box-sizing:border-box;min-width:0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:clamp(14px,2.5vw,22px);margin:22px 0;color:var(--paper)}
+.lib-resource-panel>h2{font-size:1.28rem!important;line-height:1.3;margin:0 0 8px!important;color:var(--paper)!important;font-weight:600}
+.lib-resource-panel>p{font-size:.93rem;line-height:1.55;color:var(--t3);margin:0 0 13px!important;max-width:78ch}
+.lib-worked>p{margin-bottom:0!important}
+.lib-resource-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;list-style:none;margin:0;padding:0}
+.lib-resource-panel li{min-width:0;border-top:1px solid var(--line);padding:9px 0 0;margin:0!important;display:flex;flex-direction:column}
+.lib-resource-panel li span{font-size:.73rem;line-height:1.45;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--t3)}
+.lib-resource-panel li a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper)!important;font-size:.93rem;line-height:1.45;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.lib-resource-panel a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:620px){.lib-resource-panel ul{grid-template-columns:minmax(0,1fr)}}

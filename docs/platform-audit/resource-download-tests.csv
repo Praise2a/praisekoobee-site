@@ -1,0 +1,9 @@
+route,bytes,sha256,evidence,status
+library/templates/files/5s-audit-workbook.xlsx,14324,b9a27519e09adf4d3fd8a873921e656f1c5cc9b56d113c35bc309223c4bc1e43,"Sheets: 5S Audit (example), 5S Audit (blank); existing scores independently summed 76/100",PASS
+library/templates/files/a3-problem-solving-report.docx,10343,fe9aec818dcb899acadc73ec80855cbf1dceadab26a95032f44154c680660b93,Word document contains the original attribution to John Shook and David Verble,PASS
+library/templates/files/root-cause-analysis-workbook.xlsx,49249,1fdf204e1000049de0c7771dadc1327cdac2f7723a36b235598df5f6e883e96d,"Sheets: Fishbone Diagram, 5 Whys, Action Items, How to use, Calc",PASS
+six-sigma-sensei/downloads/fmea-template/fmea-template.xlsx,16628,4556ee8f832915ecc03d529141c43f43b4c1bf9ca7de44fb6ef717466647db63,"Sheets: How to use, FMEA, Example, Scales; existing winding example RPN 192",PASS
+six-sigma-sensei/downloads/control-chart-template/control-chart-template.xlsx,362295,3197c3669021e07ed55a79d6da8a8c9f1266c0182b10aa0c4602c5982f5be9d8,"Sheets: How to use, Nelson rules, Calc, Constants, Xbar-R, Xbar-S, I-MR, p, np, c, u, EWMA, CUSUM, Short-run, All 8 rules",PASS
+library/templates/files/pugh-matrix.xlsx,15555,8b90fb070f63ec641430e397c2fb83efed48d185a05190f2e55a0ce1107ce113,"Sheets: Scoring, Rubric, Detailed Definitions; 100 weight points; illustrative totals 300 and 320",PASS
+library/templates/files/swot-analysis.xlsx,9596,c2524e911b433f85ec5e28ac7c1631aaa06be749e46561ec9b5edfdb252d4e39,"Sheets: SWOT, Guiding Questions",PASS
+library/templates/files/template-starter-set.zip,91943,96a4c5d985b3b663686920becdbe6f2964da64fc5cfe8ea0562f6096145af653,"Contents: 5s-audit-workbook.xlsx, a3-problem-solving-report.docx, root-cause-analysis-workbook.xlsx, pugh-matrix.xlsx, swot-analysis.xlsx, README.txt",PASS
