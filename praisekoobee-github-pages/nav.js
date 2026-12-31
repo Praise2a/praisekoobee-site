@@ -182,7 +182,44 @@
     if (t) b.addEventListener('click', function () { var o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > (enhanced ? 1239 : 1099) && !menu.hidden) setMenu(false); });
+  // Never infer that the desktop header fits from the viewport alone.
+  // Measure the intrinsic desktop row (including each top-level link and the
+  // CTA), then select compact mode before painting. The shared mobile menu
+  // remains reachable at large text sizes and when fonts finish loading.
+  function fitNavigation() {
+    if (!enhanced) {
+      if (window.innerWidth > 1099 && !menu.hidden) setMenu(false);
+      return;
+    }
+    nav.removeAttribute('data-pk-nav-compact');
+    menu.removeAttribute('data-pk-nav-compact');
+    var compact = window.innerWidth < 1240;
+    if (!compact) {
+      var wrap = nav.querySelector('.wrap');
+      var style = getComputedStyle(wrap);
+      var edge = wrap.getBoundingClientRect();
+      var left = edge.left + (parseFloat(style.paddingLeft)||0);
+      var right = edge.right - (parseFloat(style.paddingRight)||0);
+      var visible = Array.prototype.slice.call(wrap.querySelectorAll(':scope > a,:scope > button,:scope > ul > li')).map(function(el){return el.getBoundingClientRect();}).filter(function(r){return r.width>0 && r.height>0;}).sort(function(a,b){return a.left-b.left;});
+      compact = visible.some(function(r,i){return r.left<left-1 || r.right>right+1 || (i && r.left<visible[i-1].right-1);});
+    }
+    if (compact) {
+      nav.setAttribute('data-pk-nav-compact','');
+      menu.setAttribute('data-pk-nav-compact','');
+      items.forEach(function(li){setDrop(li,false);});
+    } else if (!menu.hidden) setMenu(false);
+  }
+  window.addEventListener('resize',fitNavigation);
+  window.addEventListener('pk-themechange',fitNavigation);
+  if (enhanced) {
+    fitNavigation();
+    if (document.fonts) {
+      document.fonts.ready.then(fitNavigation);
+      if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',fitNavigation);
+    }
+    // theme.js adds the theme switch after nav.js initializes.
+    window.addEventListener('DOMContentLoaded',fitNavigation);
+  }
 })();
 
 /* Phone width: stack simple content tables (no merged cells) so no column is cut off.

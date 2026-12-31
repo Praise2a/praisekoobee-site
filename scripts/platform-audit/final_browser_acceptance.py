@@ -88,7 +88,7 @@ async def run(site,base,out,browser_path,through,smoke,workers):
     try:
      await p.goto(base+'/?theme='+t,wait_until='domcontentloaded')
      await p.wait_for_selector('.nav[data-pk-nav-enhanced]')
-     if w>=1240:
+     if not await p.locator('#navtoggle').is_visible():
       hub=p.locator('.nav .caret[aria-controls="dd-hub"]');await hub.focus();await hub.press('ArrowDown')
       assert await hub.get_attribute('aria-expanded')=='true'
       await p.keyboard.press('Escape')
@@ -100,12 +100,12 @@ async def run(site,base,out,browser_path,through,smoke,workers):
       await p.keyboard.press('Escape');assert await toggle.get_attribute('aria-expanded')=='false'
       await toggle.click();sim=p.locator('#menu a.m[href="/simulators/"]').first
      await sim.click();await p.wait_for_url('**/simulators/')
-     if w>=1240:search=p.locator('.nav a.link[href="/search/"]').first
+     if not await p.locator('#navtoggle').is_visible():search=p.locator('.nav a.link[href="/search/"]').first
      else:search=p.locator('.pk-search-shortcut').first
      await search.click();await p.wait_for_url('**/search/')
      if through>=11:
       # Visibility is checked by opening the appropriate real dropdown/menu.
-      if w>=1240:
+      if not await p.locator('#navtoggle').is_visible():
        top=p.locator('.nav a[href="/dashboard/"]:visible')
        if not await top.count():await p.locator('.nav .caret[aria-controls="dd-hub"]').click()
        dash=p.locator('.nav a[href="/dashboard/"]:visible').first

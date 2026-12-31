@@ -52,6 +52,7 @@ def make_jobs(snapshot,base,browser,through,profile):
  # R6 historical test asserts dashboard absent before R11. Integrated final
  # browser test independently traverses Simulators, Search, dashboard links.
  if through<11:add('R6-navigation',6,'Existing desktop/mobile navigation and no-JS fallback',a('shared_navigation_browser.py'),timeout=300)
+ if through>=11 and (snapshot/a('navigation-fit-regression.py')).is_file():add('R6-navigation-fit',6,'Actual header-control intersections, text scaling and compact navigation',a('navigation-fit-regression.py'),timeout=300)
  add('R7-pathways',7,'Role pathways, read-only learning evidence and links',a('pathways_browser.py'),timeout=300)
  add('R8-lean-links',8,'All contextual practice reference source links',a('lean_practice_reference_links.py'),group='unit')
  add('R8-lean-all-lessons',8,'Native course locks, actual marks, 595 lesson routes and contextual practice render',a('lean_practice_browser.py'),timeout=600)
