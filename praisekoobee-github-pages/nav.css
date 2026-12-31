@@ -201,3 +201,32 @@ footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:curr
 .nav .pk-utility:hover,.nav .pk-utility.on{color:var(--accent)}
 .nav .pk-utility svg{display:block;flex:none}
 #dd-simulators .dp{max-height:calc(100dvh - 120px);overflow-y:auto}
+
+/* Card-style dropdowns (Praise approved 2026-12-31). Names, text, order and links unchanged; layout only.
+   The Koobee Method numbers its eight frameworks; the others use a plain gold marker. Phones keep the phone menu.
+   Undo: delete this block. */
+.drop.wide{width:min(860px,calc(100vw - 32px))}
+#dd-method,#dd-simulators{min-width:0;width:min(720px,calc(100vw - 32px));left:-120px}
+#dd-insights{min-width:0;width:380px}
+#dd-method .dp,#dd-simulators .dp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dd-method .dp,#dd-simulators .dp,#dd-insights .dp,#dd-hub .dp{padding:14px;border-radius:12px;box-shadow:0 24px 56px rgba(0,0,0,.5);counter-reset:dd}
+#dd-insights .dp{display:grid;gap:10px}
+#dd-method .dp a,#dd-simulators .dp a,#dd-insights .dp a,#dd-hub .dcol a{position:relative;padding:14px 16px 14px 54px;border:1px solid var(--line);border-radius:10px;transition:border-color .15s,background .15s,transform .15s}
+#dd-hub .dcol a{margin-bottom:10px}
+#dd-method .dp a::before,#dd-simulators .dp a::before,#dd-insights .dp a::before,#dd-hub .dcol a::before{content:"";position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:.68rem;font-weight:600;letter-spacing:.04em;display:grid;place-items:center;box-sizing:border-box}
+#dd-simulators .dp a::before,#dd-insights .dp a::before,#dd-hub .dcol a::before,#dd-method .dp a:first-child::before{content:"\2192"}
+#dd-method .dp a:not(:first-child){counter-increment:dd}
+#dd-method .dp a:not(:first-child)::before{content:counter(dd,decimal-leading-zero)}
+#dd-method .dp a::after,#dd-simulators .dp a::after,#dd-insights .dp a::after,#dd-hub .dcol a::after{content:"";position:absolute;right:14px;top:22px;width:14px;height:1px;background:var(--accent);opacity:0;transform:translateX(-4px);transition:.15s}
+#dd-method .dp a:hover,#dd-method .dp a:focus-visible,#dd-simulators .dp a:hover,#dd-simulators .dp a:focus-visible,#dd-insights .dp a:hover,#dd-insights .dp a:focus-visible,#dd-hub .dcol a:hover,#dd-hub .dcol a:focus-visible{background:var(--panel-2);border-color:var(--accent);transform:translateY(-1px)}
+#dd-method .dp a:hover::after,#dd-method .dp a:focus-visible::after,#dd-simulators .dp a:hover::after,#dd-simulators .dp a:focus-visible::after,#dd-insights .dp a:hover::after,#dd-insights .dp a:focus-visible::after,#dd-hub .dcol a:hover::after,#dd-hub .dcol a:focus-visible::after{opacity:1;transform:none}
+#dd-method .dp a:hover b,#dd-method .dp a:focus-visible b,#dd-simulators .dp a:hover b,#dd-simulators .dp a:focus-visible b,#dd-insights .dp a:hover b,#dd-insights .dp a:focus-visible b,#dd-hub .dcol a:hover b,#dd-hub .dcol a:focus-visible b{color:var(--accent)}
+#dd-method .dp a:hover small,#dd-simulators .dp a:hover small,#dd-insights .dp a:hover small,#dd-hub .dcol a:hover small{color:var(--t4)}
+#dd-method .dp a:first-child,#dd-simulators .dp a:first-child{grid-column:1/-1;border-left:3px solid var(--accent)}
+#dd-hub .dcols{gap:0 12px;padding:0}
+#dd-hub .dcols .dcol+.dcol{border-left:0}
+#dd-hub .dcols .dh{margin:2px 2px 10px}
+#dd-hub .dcols a{padding-left:54px;padding-right:16px}
+#dd-hub hr{margin:4px 0 0}
+#dd-hub a.all{border:0;padding:12px 4px 4px;border-radius:0}
+#dd-hub a.all::before,#dd-hub a.all::after{display:none}
