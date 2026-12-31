@@ -19,8 +19,8 @@
 | 7 | Learning Hub/role pathways | ✅ Completed and verified live | PR #295; Pages workflow 52913878095 success, all three live assets exact. |
 | 8 | Lean Sensei integration | ✅ Completed and verified live | PR #296; Pages workflow 52914440520 success; all 15 live production files exact. |
 | 9 | Six Sigma Sensei integration | ✅ Completed and verified live (technical boundaries noted) | PR #297; workflow 52915005106 success, all 22 live production assets exact. |
-| 10 | Engineering Lab enhancement | 🔵 Implemented; deployment pending | 13 original launches, actual screenshots, levels/background, resource links, pathways, recent/continue and narrow Reliability Lab fix. |
-| 11 | Personal learning dashboard | 🔴 Outstanding | Read-only adapters, local progress disclosure, validated backup/restore. |
+| 10 | Engineering Lab enhancement | ✅ Completed and verified live | PR #298; workflow 52915586802 success, five production assets exact. |
+| 11 | Personal learning dashboard | 🔵 Implemented; deployment pending | Read-only native evidence, exact certificate parity, compact backup and missing-only restore, local campaign references; My Learning nav integration. |
 | 12 | Resource library | 🔴 Outstanding | Metrics, templates and contextual cross-links. |
 | 13 | Koobee Method and Advisory | 🔴 Outstanding | Preserve IP, achievements and frameworks. |
 | 14 | ReliabilityWorks classroom | ⚠️ Dependency review | Existing local classroom; verify live service and authorized hosting. No paid dependency approved. |
@@ -106,3 +106,11 @@ Release 9 live: https://praisekoobee.com/six-sigma-sensei/?v=platform-r9; all 22
 ## Release 10: Engineering Lab discovery and narrow selector correction
 
 [Detailed evidence](release-10-engineering-directory.md). All 13 original descriptions, guide and launch paths preserved; actual screenshots, suggested difficulty, practical outcomes, related resources, three optional sequences, category/level filters, shared recently launched history and existing native save-key detection without copying campaign data. Reproduced baseline Reliability Engineering Lab 320/375 overflow to intrinsic selector width, confined mobile style and kept expanded Return control. Isolated and integrated 18 width/theme checks, 13 decoded screenshots and linked details, real MSA launch/back/recent and source progress preservation; 320/375/390 × both themes no overflow and actual expand/return passed. Awaiting live verification.
+
+Release 10 live: https://praisekoobee.com/learning-hub/engineering-lab/?v=platform-r10; all five changed production assets match; narrow Lab selector/return rerun passed.
+
+## Release 11: My Learning Dashboard
+
+[Detailed evidence](release-11-dashboard.md). Browser-local data adapters cover all 12 Lean courses/595 lessons, 4 Six Sigma belts/188 lessons, supported simulation/assessment/project/campaign evidence, recents and favorites. Original application stores not initialized/reset/modified. 18 unit and 18 width/theme tests repeated on integrated branch; 16/16 native certificate parity comparisons matched final Release9, actual mark / exact compact backup / missing-only verified restore, blocked storage/invalid input, IDB count and no large campaign copying. Compact backups deliberately exclude private names, full campaigns, classroom and active drafts; original native backups remain authoritative. No cloud sync or fake competency. My Learning direct navigation is now implemented in R6 shared header and nine static entry pages, 100 responsive route checks, 30 valid nav destinations, keyboard/mobile and no-script tested. Awaiting public deployment.
+
+[My Learning navigation evidence](my-learning-navigation-release11.md). All non-nav content of nine core pages preserved, direct /dashboard/ link now exists only with the actual dashboard.

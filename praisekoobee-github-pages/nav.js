@@ -52,10 +52,13 @@
     var insights = topList.querySelector('a[data-sec="insights"]');
     ensureTop('/simulators/', 'Simulators', 'simulators', insights && insights.closest('li'));
     ensureTop('/search/', 'Search', 'search', null);
+    var searchTop = topList.querySelector('a[data-sec="search"]');
+    ensureTop('/dashboard/', 'My Learning', 'dashboard', searchTop && searchTop.closest('li'));
     var mobileInsights = menuInner.querySelector('a.m[href="/learning-hub/articles/"]');
     var mobileContact = menuInner.querySelector('a[data-contact]');
     ensureMobile('/simulators/', 'Simulators', 'simulators', mobileInsights && mobileInsights.closest('.mrow'));
     ensureMobile('/search/', 'Search', 'search', mobileContact);
+    ensureMobile('/dashboard/', 'My Learning', 'dashboard', menuInner.querySelector('a.m[data-sec="search"]'));
     ensureHubExtra(document.getElementById('dd-hub'), true);
     ensureHubExtra(document.getElementById('m-hub'), false);
     /* Correct the old eight-lab directory count without removing its link. */
@@ -63,7 +66,6 @@
     if (desktopLab && desktopLab.textContent.trim() === 'Explore all eight labs') desktopLab.textContent = 'Explore all 13 applications';
     var mobileLab = document.querySelector('#m-hub a[href="/learning-hub/engineering-lab/"]');
     if (mobileLab && mobileLab.firstChild && mobileLab.firstChild.nodeType === 3 && mobileLab.firstChild.textContent.trim() === 'Explore all eight labs') mobileLab.firstChild.textContent = 'Explore all 13 applications';
-    /* My Learning is intentionally added only after its route is deployed. */
     var toggleButton = document.getElementById('navtoggle');
     if (toggleButton && !nav.querySelector('.pk-search-shortcut')) {
       var search = makeLink('/search/', '', 'pk-search-shortcut', 'search');
@@ -86,7 +88,8 @@
     ['advisory', /^\/advisory\//],
     ['about', /^\/about\//],
     ['simulators', /^\/simulators(?:\/|$)/],
-    ['search', /^\/search(?:\/|$)/]
+    ['search', /^\/search(?:\/|$)/],
+    ['dashboard', /^\/dashboard(?:\/|$)/]
   ];
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });

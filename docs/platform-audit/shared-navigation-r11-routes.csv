@@ -1,0 +1,22 @@
+route,width,mode,uncaught-errors,status
+/about/,390,enhanced,0,PASS
+/about/,1440,enhanced,0,PASS
+/lean-sensei/standard-work/,390,enhanced,0,PASS
+/lean-sensei/standard-work/,1440,enhanced,0,PASS
+/six-sigma-sensei/green-belt/,390,enhanced,0,PASS
+/six-sigma-sensei/green-belt/,1440,enhanced,0,PASS
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,390,enhanced,0,PASS
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,1440,enhanced,0,PASS
+/lean-games/takt-time-challenge/,390,protected,0,PASS
+/lean-games/takt-time-challenge/,1440,protected,0,PASS
+/lean-games/plant-manager/,390,protected,0,PASS
+/lean-games/plant-manager/,1440,protected,0,PASS
+/lean-games/statistical-engineering-lab/,390,protected,0,PASS
+/lean-games/statistical-engineering-lab/,1440,protected,0,PASS
+/reliabilityworks/,390,protected,0,PASS
+/reliabilityworks/,1440,protected,0,PASS
+/,390,no-JS fallback,0,PASS
+/learning-hub/,390,no-JS fallback,0,PASS
+/simulators/,390,no-JS fallback,0,PASS
+/search/,390,no-JS fallback,0,PASS
+/dashboard/,390,no-JS fallback,0,PASS
