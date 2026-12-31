@@ -65,6 +65,7 @@ def make_jobs(snapshot,base,browser,through,profile):
  add('R10-engineering-directory',10,'Engineering Lab filters, 13 applications and help links',a('engineering_directory_browser.py'),timeout=300)
  add('R11-dashboard-unit',11,'Read-only local adapters, strict backup import, exact raw restore rollback',a('dashboard-unit.mjs'),group='unit')
  add('R11-dashboard-browser',11,'Dashboard 18 layouts, native mark/launch continuity, IDB count, backup/restore',a('dashboard-browser.py'),timeout=300)
+ if (snapshot/a('dashboard-compact-actions.py')).is_file():add('R11-dashboard-compact-actions',11,'Compact next-lesson links with full titles and exact native destinations',a('dashboard-compact-actions.py'),timeout=180)
  add('R11-certificate-parity',11,'Four belts × four scenarios, dashboard and actual native eligibility match',a('dashboard-certificate-parity.py'),timeout=240)
  add('R12-metrics-audit',12,'638 metric inventory and independently calculable example subset',a('audit_resource_metrics.py'),group='unit')
  add('R12-downloads-audit',12,'Resource downloads and linked templates',a('audit_resource_downloads.py'),group='unit')
