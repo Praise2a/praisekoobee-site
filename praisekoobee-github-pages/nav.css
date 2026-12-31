@@ -137,8 +137,9 @@ footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:curr
 
 /* Shared editorial navigation only: app-specific navigation retains its proven
    breakpoint, layout and controls. Added links have a comfortable touch target. */
-.nav[data-pk-nav-enhanced] .wrap{gap:18px}
-.nav[data-pk-nav-enhanced] .wrap>ul{gap:clamp(12px,1.4vw,22px);min-width:0}
+.nav[data-pk-nav-enhanced] .wrap{gap:clamp(12px,1.1vw,18px);max-width:1600px}
+.nav[data-pk-nav-enhanced] .wrap>ul{gap:clamp(12px,1.1vw,18px);flex:0 0 auto;min-width:max-content;flex-wrap:nowrap}
+.nav[data-pk-nav-enhanced] .wrap>.brand,.nav[data-pk-nav-enhanced] .wrap>.navcta,.nav[data-pk-nav-enhanced] .wrap>.themetoggle{flex:none}
 .nav[data-pk-nav-enhanced] a.link{font-size:.78rem;letter-spacing:.095em;line-height:1.4;min-height:44px;display:flex;align-items:center}
 .nav[data-pk-nav-enhanced] .navcta{margin-left:3px;padding:12px 18px}
 .nav[data-pk-nav-enhanced] .caret{min-height:44px}
@@ -174,3 +175,24 @@ footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:curr
 /* Existing page-specific menu animations start rows at opacity zero. The
    enhanced navigation renders controls immediately for keyboard and touch use. */
 .menu[data-pk-nav-enhanced] .mrow,.menu[data-pk-nav-enhanced] a.m,.menu[data-pk-nav-enhanced] .btn{opacity:1;animation:none}
+
+/* A wide viewport can still have a narrow header (browser zoom, text scaling,
+   font substitution or a page-specific container). Compact mode is based on
+   the actual rendered controls, not just the viewport width. Keep the same
+   mobile menu at any width when the full desktop row does not fit. */
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .wrap{height:68px;gap:8px}
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .wrap>ul,
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .navcta.btn{display:none}
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .navtoggle,
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .pk-search-shortcut{display:inline-flex}
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .pk-search-shortcut{margin-left:auto}
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .themetoggle,
+.nav[data-pk-nav-enhanced][data-pk-nav-compact] .navtoggle{margin:0}
+.menu[data-pk-nav-enhanced][data-pk-nav-compact]:not([hidden]){display:block}
+
+/* Keep all three compact controls usable on the smallest phones. */
+@media(max-width:360px){
+ .nav[data-pk-nav-enhanced][data-pk-nav-compact] .wrap{gap:6px;padding-inline:16px}
+ .nav[data-pk-nav-enhanced][data-pk-nav-compact] .brand{gap:8px;flex:0 1 auto;min-width:0}
+ .nav[data-pk-nav-enhanced][data-pk-nav-compact] .brand .bname{font-size:clamp(.85rem,4vw,1.05rem)}
+}

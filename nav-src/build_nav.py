@@ -287,7 +287,7 @@ def process(path):
     for a, b in REWRITES:
         s = s.replace(a, b)
     # stylesheet and script
-    if 'src="/nav.js"' not in s:
+    if not re.search(r'src="/nav\.js(?:\?[^"]*)?"', s):
         s = s.replace('<script src="/theme.js"></script>', '<script src="/nav.js"></script>\n<script src="/theme.js"></script>', 1)
     if s != o:
         open(path, 'w', encoding='utf-8').write(s)

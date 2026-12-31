@@ -28,9 +28,9 @@ def nav_ready(p):
  assert p.locator('.nav .wrap > ul > li > a.link[href="/dashboard/"]').count()==1
  assert p.locator('#menu a.m[href="/dashboard/"]').count()==1
 def bounds(p,width):
- return p.locator('.nav .wrap').evaluate('''(wrap) => {const children=[...wrap.children].filter(x=>getComputedStyle(x).display!=="none"&&x.getBoundingClientRect().width>0).map(x=>{const r=x.getBoundingClientRect();return {name:x.className||x.tagName,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}).sort((a,b)=>a.left-b.left);return {children,valid:children.every((x,i)=>x.left>=-1&&x.right<=innerWidth+1&&(!i||x.left>=children[i-1].right-2)),width:innerWidth}}''')
+ return p.locator('.nav .wrap').evaluate('''(wrap) => {const children=[...wrap.querySelectorAll(':scope > a,:scope > button,:scope > ul > li')].filter(x=>getComputedStyle(x).display!=="none"&&x.getBoundingClientRect().width>0).map(x=>{const r=x.getBoundingClientRect();return {name:x.className||x.tagName,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}).sort((a,b)=>a.left-b.left);return {children,valid:children.every((x,i)=>x.left>=-1&&x.right<=innerWidth+1&&(!i||x.left>=children[i-1].right-2)),width:innerWidth}}''')
 def check_dropdown(p,width):
- desktop=width>=1240
+ desktop=not p.locator('#navtoggle').is_visible()
  if desktop:
   t=p.locator('.nav .caret[aria-controls="dd-hub"]');t.focus();t.press('ArrowDown')
   assert t.get_attribute('aria-expanded')=='true'
@@ -56,20 +56,20 @@ def check_dropdown(p,width):
   assert p.locator('.pk-search-shortcut').get_attribute('aria-label')=='Search the website'
 def actual_clicks(p,width,theme):
  go(p,'/',theme);nav_ready(p)
- if width>=1240:
+ if not p.locator('#navtoggle').is_visible():
   p.locator('.nav .wrap > ul > li > a[href="/simulators/"]').click()
  else:
   p.locator('#navtoggle').click();p.locator('#menu a.m[href="/simulators/"]').click()
  p.wait_for_url('**/simulators/');nav_ready(p)
  assert p.locator('.nav .wrap > ul > li > a[href="/simulators/"]').get_attribute('aria-current')=='page'
  assert p.locator('#menu a.m[href="/simulators/"]').get_attribute('aria-current')=='page'
- if width>=1240:p.locator('.nav .wrap > ul > li > a[href="/search/"]').click()
+ if not p.locator('#navtoggle').is_visible():p.locator('.nav .wrap > ul > li > a[href="/search/"]').click()
  else:p.locator('.pk-search-shortcut').click()
  p.wait_for_url('**/search/');nav_ready(p)
  assert p.locator('.nav .wrap > ul > li > a[href="/search/"]').get_attribute('aria-current')=='page'
  assert p.locator('#menu a.m[href="/search/"]').get_attribute('aria-current')=='page'
  assert 'Search' in p.title() or p.locator('h1').count()
- if width>=1240:p.locator('.nav .wrap > ul > li > a[href="/dashboard/"]').click()
+ if not p.locator('#navtoggle').is_visible():p.locator('.nav .wrap > ul > li > a[href="/dashboard/"]').click()
  else:p.locator('#navtoggle').click();p.locator('#menu a.m[href="/dashboard/"]').click()
  p.wait_for_url('**/dashboard/');nav_ready(p)
  assert p.locator('.nav .wrap > ul > li > a[href="/dashboard/"]').get_attribute('aria-current')=='page'
@@ -91,7 +91,7 @@ with sync_playwright() as w:
     if path=='/':
      check_dropdown(p,width)
      if width in (390,1440):
-      if width>=1240:p.locator('.nav .caret[aria-controls="dd-hub"]').click()
+      if not p.locator('#navtoggle').is_visible():p.locator('.nav .caret[aria-controls="dd-hub"]').click()
       else:
        p.locator('#navtoggle').click()
        sub=p.locator('#menu button[aria-controls="m-hub"]')
