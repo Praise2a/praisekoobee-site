@@ -23,8 +23,8 @@
 | 11 | Personal learning dashboard | ✅ Completed and verified live | PR #299; workflow 52916103808 success, 17 exact live assets; native certificate and nav checks integrated. |
 | 12 | Resource library | ✅ Completed and verified live | PR #300; workflow 52916444691 success; 16 exact production assets. |
 | 13 | Koobee Method and Advisory | ✅ Completed and verified live | PR #301; workflow 52916767022 success; all 15 changed live assets exact. |
-| 14 | ReliabilityWorks classroom | ⚠️ Local service tested/hardened; production host blocked | Public health 404, unconfigured host; existing auth/classroom, security, synthetic HTTPS two-context and regression tests passed. |
-| 15 | Professional learning portfolios | 🔴 Outstanding | Simulated evidence distinct from real professional work. |
+| 14 | ReliabilityWorks classroom | ⚠️ Local service tested, hardened and committed; hosting blocked | PR #302; workflow 52917054623 succeeded (no changed public assets); public health still 404 and host unconfigured. |
+| 15 | Professional learning portfolios | 🔵 Implemented; deployment pending | Local-first evidence entry, ten categories, actual catalog links, explicit records and safe CRUD/backup. |
 | 16 | SEO, accessibility, performance | 🔴 Outstanding | Test during each release; final comprehensive audit. |
 | 17 | Comprehensive regression and acceptance | 🔴 Outstanding | Validate production, all release tests and remaining limitations. |
 | 18 | Competitions and virtual industrial campus | 🔴 Future phase | Architecture only in current project; no misleading unavailable UI. |
@@ -132,3 +132,9 @@ Release 13 live: https://praisekoobee.com/frameworks/?v=platform-r13 and https:/
 ## Release 14: classroom readiness (external hosting dependency)
 
 [Detailed evidence and exact secure activation gate](release-14-classroom-verification.md). Reverified public health 404 and classroom-host.json unconfigured. Existing optional Node/SQLite local service is functional. Fixed independently reproduced private-data path under public root, malformed JSON 500 and shared-proxy cohort auth throttle; verified synthetic TLS browser instructor/student assignment, monitoring, sync, event, final submission, review/report, roles, CSRF, auth lock, backup/restart persistence and 25-learner valid login. Protected period PM/crew and annual finance cases preserved. Local backend source ready for authorized host; no credentials, public host configuration, paid subscription or real learner data introduced. Public activation remains explicitly blocked by owner-authorized persistent Node HTTPS runtime/private disk/privacy and end-to-end testing.
+
+Release 14 repository source committed in PR #302 with Pages workflow successful (zero public asset changes). Rechecked public classroom health HTTP 404 and host unconfigured; no live host claimed.
+
+## Release 15: professional learning portfolio
+
+[Detailed evidence](release-15-professional-learning-portfolio.md). New local-only portfolio workspace: ten relevant project categories, explicit simulated versus self-reported real-world distinction; title/problem/objective/method/data/results/recommendation/financial implication/report references/completion date/self-recorded review; actual application links, CRUD and confirmed delete, filtering, printable report, versioned backup, preview and merge without overwrite. Storage unavailable/corrupt/quota/concurrent conflict and malicious input rejection tested. No cloud transfer, real student records or huge campaigns. All 36 interface states and six functional suites, model checks repeated on integrated branch; four real Dashboard → Portfolio → Dashboard round trips verified in light/dark mobile and desktop. Intentional noindex personal local workspace. Awaiting public deployment.
