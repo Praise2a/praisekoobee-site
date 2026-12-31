@@ -11,6 +11,7 @@ with sync_playwright() as p:
   for theme in ('light','dark'):
    ctx=browser.new_context(viewport={'width':width,'height':800})
    ctx.add_init_script(f"localStorage.setItem('pk-theme','{theme}');localStorage.setItem('pk-unchanged-probe','keep')")
+   ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'unconfigured','url':None}))
    page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.goto(base+path);page.locator('.pk-coach-notice').wait_for()
    assert page.locator('#pk-coach-input').is_disabled()
@@ -43,7 +44,7 @@ with sync_playwright() as p:
    assert not errors,errors
    ctx.close()
  # Real site pages and exclusions.
- ctx=browser.new_context(viewport={'width':1365,'height':850});page=ctx.new_page()
+ ctx=browser.new_context(viewport={'width':1365,'height':850});ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'unconfigured','url':None}));page=ctx.new_page()
  page.goto(base+'/learning-hub/ask-lean-sensei/?v=legacy#help');page.wait_for_url('**/learning-hub/ask-praise/?v=legacy#help');assert page.locator('h1').inner_text()=='Ask Praise'
  page.goto(base+'/learning-hub/');page.wait_for_timeout(500);assert page.locator('.pk-coach-launch').count()==0
  ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'active','url':'https://coach.example.workers.dev'}))
