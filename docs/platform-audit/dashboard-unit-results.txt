@@ -1,0 +1,19 @@
+PASS metadata 12 canonical Lean courses / 595 lessons and 4 belts / 188 lessons
+PASS empty dashboard has no invented evidence or writes
+PASS one completed lesson useful across sixteen courses and counts exact known IDs
+PASS fixture sources parsed, raw records remain byte-identical
+PASS legacy pending native migration reflected without mutation; zero current mark remains zero after migration
+PASS R9 certificate eligibility follows current completion with legacy evidence only for absent IDs
+PASS native unknown-date sentinel remains complete without displaying fabricated epoch date
+PASS malformed and blocked storage does not create or erase progress
+PASS large/stale active campaign not parsed when marker selected
+PASS only known direct lesson/sim launch URLs enter dashboard-owned recent key
+PASS compatible backup excludes private names/assessment names/campaigns and unrelated keys
+PASS backup preview read-only, restore to empty preserving unrelated data and exact raw strings
+PASS existing keys including invalid values never overwritten; restore skips them
+PASS invalid envelope, unknown key, duplicate, oversize, prototype, markup, invalid timestamp rejected before writes
+PASS quota failure rolls back new writes only and leaves unrelated existing key bytes
+PASS unfinished practice excluded instead of reconstructing answer history
+PASS IDB does not open absent databases
+PASS unsupported IDB is explicit
+18 unit checks passed

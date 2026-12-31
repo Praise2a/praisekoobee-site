@@ -10,7 +10,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,dire
 threading.Thread(target=srv.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(srv.server_port)
 results=[];routes=[];screens=root/'docs/platform-audit/screenshots';screens.mkdir(exist_ok=True)
 WIDTHS=[320,375,390,430,768,1024,1366,1440,1920,1240]
-PRIMARY=['/','/learning-hub/','/simulators/','/search/']
+PRIMARY=['/','/learning-hub/','/simulators/','/search/','/dashboard/']
 DYNAMIC=['/about/','/lean-sensei/standard-work/','/six-sigma-sensei/green-belt/','/learning-hub/articles/when-a-good-oee-hides-a-bad-week/']
 PROTECTED=['/lean-games/takt-time-challenge/','/lean-games/plant-manager/','/lean-games/statistical-engineering-lab/','/reliabilityworks/']
 def go(p,path,theme):
@@ -25,7 +25,8 @@ def nav_ready(p):
  assert p.locator('#dd-hub a[href="/learning-hub/#simulations"]').count()==1
  assert p.locator('#dd-hub a[href="/simulators/"]').count()==1
  assert p.locator('#m-hub a[href="/simulators/"]').count()==1
- assert p.locator('.nav a[href="/dashboard/"],#menu a[href="/dashboard/"]').count()==0
+ assert p.locator('.nav .wrap > ul > li > a.link[href="/dashboard/"]').count()==1
+ assert p.locator('#menu a.m[href="/dashboard/"]').count()==1
 def bounds(p,width):
  return p.locator('.nav .wrap').evaluate('''(wrap) => {const children=[...wrap.children].filter(x=>getComputedStyle(x).display!=="none"&&x.getBoundingClientRect().width>0).map(x=>{const r=x.getBoundingClientRect();return {name:x.className||x.tagName,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}).sort((a,b)=>a.left-b.left);return {children,valid:children.every((x,i)=>x.left>=-1&&x.right<=innerWidth+1&&(!i||x.left>=children[i-1].right-2)),width:innerWidth}}''')
 def check_dropdown(p,width):
@@ -46,6 +47,7 @@ def check_dropdown(p,width):
   t.click();assert t.get_attribute('aria-expanded')=='true'
   assert p.locator('#menu a.m[href="/simulators/"]').is_visible()
   assert p.locator('#menu a.m[href="/search/"]').is_visible()
+  assert p.locator('#menu a.m[href="/dashboard/"]').is_visible()
   sub=p.locator('#menu button[aria-controls="m-hub"]');sub.click();assert sub.get_attribute('aria-expanded')=='true'
   assert p.locator('#m-hub a[href="/simulators/"]').is_visible()
   assert p.locator('#m-hub a[href="/learning-hub/#simulations"]').is_visible()
@@ -67,6 +69,15 @@ def actual_clicks(p,width,theme):
  assert p.locator('.nav .wrap > ul > li > a[href="/search/"]').get_attribute('aria-current')=='page'
  assert p.locator('#menu a.m[href="/search/"]').get_attribute('aria-current')=='page'
  assert 'Search' in p.title() or p.locator('h1').count()
+ if width>=1240:p.locator('.nav .wrap > ul > li > a[href="/dashboard/"]').click()
+ else:p.locator('#navtoggle').click();p.locator('#menu a.m[href="/dashboard/"]').click()
+ p.wait_for_url('**/dashboard/');nav_ready(p)
+ assert p.locator('.nav .wrap > ul > li > a[href="/dashboard/"]').get_attribute('aria-current')=='page'
+ assert p.locator('#menu a.m[href="/dashboard/"]').get_attribute('aria-current')=='page'
+ assert 'My learning dashboard' in p.locator('h1').inner_text()
+ assert 'No account' in p.locator('.dash-local').inner_text()
+ p.locator('.dash-crumb a[href="/learning-hub/"]').click()
+ p.wait_for_url('**/learning-hub/');nav_ready(p)
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.environ['BROWSER'],args=['--no-sandbox','--disable-webgl','--disable-dev-shm-usage'])
  for theme in ['dark','light']:
@@ -76,7 +87,7 @@ with sync_playwright() as w:
     go(p,path,theme);nav_ready(p);box=bounds(p,width);assert box['valid'], (theme,width,path,box)
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(theme,width,path,'page overflow')
     if path=='/' and width in (390,1440):
-     p.screenshot(path=str(screens/f'nav-hero-{theme}-{width}.png'))
+     p.screenshot(path=str(screens/f'nav11-hero-{theme}-{width}.png'))
     if path=='/':
      check_dropdown(p,width)
      if width in (390,1440):
@@ -86,11 +97,11 @@ with sync_playwright() as w:
        sub=p.locator('#menu button[aria-controls="m-hub"]')
        if sub.get_attribute('aria-expanded')=='true':sub.click()
       p.wait_for_timeout(100)
-      p.screenshot(path=str(screens/f'nav-open-{theme}-{width}.png'))
+      p.screenshot(path=str(screens/f'nav11-open-{theme}-{width}.png'))
       p.keyboard.press('Escape')
    actual_clicks(p,width,theme)
    assert not errs,errs
-   results.append([theme,width,4,'pass','pass','pass','pass'])
+   results.append([theme,width,len(PRIMARY),'pass','pass','pass','pass'])
    print('matrix',theme,width,'PASS',flush=True);c.close()
  # Existing generated pages use the idempotent dynamic enhancement without rewrites.
  for path in DYNAMIC:
@@ -112,6 +123,8 @@ with sync_playwright() as w:
   ctx=b.new_context(java_script_enabled=False,viewport={'width':390,'height':844});p=ctx.new_page();go(p,path,'dark')
   assert p.locator('.pk-nav-fallback a[href="/simulators/"]').is_visible()
   assert p.locator('.pk-nav-fallback a[href="/search/"]').is_visible()
+  assert p.locator('.pk-nav-fallback a[href="/dashboard/"]').is_visible()
+  p.locator('.pk-nav-fallback a[href="/dashboard/"]').click();assert '/dashboard/' in p.url
   p.locator('.pk-nav-fallback a[href="/simulators/"]').click();assert '/simulators/' in p.url
   routes.append([path,390,'no-JS fallback',0,'PASS']);ctx.close()
  # All original dropdown paths remain reachable; exercise method and insights
@@ -139,6 +152,6 @@ with sync_playwright() as w:
  assert p.locator('#menu').get_attribute('hidden') is not None
  assert not p.locator('body').evaluate("(e)=>e.classList.contains('locked')")
  ctx.close();b.close()
-for name,header,rs in [('shared-navigation-matrix.csv',['theme','width','pages','bounds','dropdown-keyboard','real-clicks','errors'],results),('shared-navigation-routes.csv',['route','width','mode','uncaught-errors','status'],routes)]:
+for name,header,rs in [('shared-navigation-r11-matrix.csv',['theme','width','pages','bounds','dropdown-keyboard','real-clicks','errors'],results),('shared-navigation-r11-routes.csv',['route','width','mode','uncaught-errors','status'],routes)]:
  with (root/'docs/platform-audit'/name).open('w',newline='') as f:
   wr=csv.writer(f,lineterminator='\n');wr.writerow(header);wr.writerows(rs)

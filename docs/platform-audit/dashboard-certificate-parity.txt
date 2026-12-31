@@ -1,0 +1,8 @@
+PASS all explicit current marks × 4 belts
+PASS all legacy-only completed, migrated true but IDs absent × 4 belts
+PASS explicit unmark overrides legacy × 4 belts
+PASS unknown-date sentinel 1 remains eligible × 4 belts
+16 native/dashboard eligibility checks passed; dashboard did not write any original key.
+Candidate source SHA256 ss.js: 5ff9e93cf3cf70e356abd5e18faff7d6cc5bc1faea044a8a6a9e69895563c931
+Candidate source SHA256 ss-cert.js: 8d0e62a4dc3e3d920ff3fe67a4b3a716cae66cf84296050d8b677e8559eb3059
+Native actual Lean Sensei lesson mark -> dashboard recorded lesson count -> exact raw compact backup separately passed in fresh local browser profile.

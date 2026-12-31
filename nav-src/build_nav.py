@@ -144,8 +144,8 @@ def nav_html():
 
 
 # Only editorial pages and public directories adopt the expanded header. App
-# screens retain their independent navigation sizing and controls. The reserved
-# personal learning dashboard is deliberately not linked before Release 11.
+# screens retain their independent navigation sizing and controls. My Learning
+# is now available as a browser-local route (Release 11).
 def editorial_nav(path):
     rel = str(path).replace(os.sep, '/').lstrip('/')
     return not (rel.startswith('reliabilityworks/') or
@@ -158,8 +158,13 @@ def enhance_nav_markup(markup):
     Used both for newly generated public editorial pages and narrow static
     fallbacks on the main entry pages; do not rewrite existing page footers.
     """
+    def add_learning(m):
+        if 'data-sec="dashboard"' in m: return m
+        m = m.replace('      <li><a class="link" data-sec="search" href="/search/">Search</a></li>', '      <li><a class="link" data-sec="dashboard" href="/dashboard/">My Learning</a></li>\n      <li><a class="link" data-sec="search" href="/search/">Search</a></li>', 1)
+        m = m.replace('    <a class="m" data-sec="search" href="/search/">Search</a>', '    <a class="m" data-sec="dashboard" href="/dashboard/">My Learning</a>\n    <a class="m" data-sec="search" href="/search/">Search</a>', 1)
+        return m.replace('<a href="/search/">Search</a><a href="/#contact">', '<a href="/dashboard/">My Learning</a><a href="/search/">Search</a><a href="/#contact">', 1)
     if 'data-pk-nav-enhanced' in markup:
-        return markup
+        return add_learning(markup)
     markup = markup.replace('Explore all eight labs', 'Explore all 13 applications')
     markup = markup.replace('<nav class="nav" aria-label="Main">', '<nav class="nav" aria-label="Main" data-pk-nav-enhanced>', 1)
     markup = markup.replace('<div class="menu" id="menu" hidden>', '<div class="menu" id="menu" data-pk-nav-enhanced hidden>', 1)
@@ -180,7 +185,7 @@ def enhance_nav_markup(markup):
         pos = matches[0].end(); markup = markup[:pos] + desktop + markup[pos:]
     markup = markup.replace('    <button class="navtoggle"', '    <a class="pk-search-shortcut" data-sec="search" href="/search/" aria-label="Search the website"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>\n    <button class="navtoggle"', 1)
     markup = markup.replace('<!-- pk-nav:end -->','<noscript><nav class="pk-nav-fallback" aria-label="Quick links without JavaScript"><a href="/learning-hub/">Learning Hub</a><a href="/simulators/">Simulators</a><a href="/search/">Search</a><a href="/#contact">Get in Touch</a></nav></noscript>\n<!-- pk-nav:end -->',1)
-    return markup
+    return add_learning(markup)
 
 
 def footer_html():
