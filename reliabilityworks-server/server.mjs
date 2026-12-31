@@ -4,11 +4,12 @@ import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {randomBytes,scryptSync,timingSafeEqual,createHash} from 'node:crypto'
 import {DatabaseSync} from 'node:sqlite'
+import {STATIC_ROOT,privatePath} from './private-path.mjs'
 import {validateCampaign} from '../praisekoobee-github-pages/reliabilityworks/management-ui.mjs'
 import {scorecard} from '../praisekoobee-github-pages/reliabilityworks/management.mjs'
 import {kpi} from '../praisekoobee-github-pages/reliabilityworks/engine.mjs'
 import {enterpriseKPIs} from '../praisekoobee-github-pages/reliabilityworks/enterprise.mjs'
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../praisekoobee-github-pages')
+const root=STATIC_ROOT
 const token=()=>randomBytes(32).toString('hex'), digest=v=>createHash('sha256').update(v).digest('hex'), now=()=>Date.now()
 const fail=(status,message)=>Object.assign(Error(message),{status})
 const validText=(v,max=100)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max
@@ -19,15 +20,17 @@ const passwordHash=(p,salt)=>scryptSync(p,salt,64).toString('hex')
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg','.json':'application/json','.ico':'image/x-icon'}
 const MAX=24*1024*1024
 function campaign(v){
- if(!validateCampaign(v))throw fail(400,'Invalid ReliabilityWorks campaign.')
+ let valid=false;try{valid=validateCampaign(v)}catch{}
+ if(!valid)throw fail(400,'Invalid ReliabilityWorks campaign.')
  // Records are client generated, not a secure exam transcript.
  return v
 }
 function readBody(req){
- return new Promise((resolve,reject)=>{let chunks=[],size=0,over=false;req.on('data',x=>{size+=x.length;if(size>MAX){over=true;chunks=[]}else if(!over)chunks.push(x)});req.on('end',()=>{if(over)return reject(fail(413,'Campaign exceeds the 24 MB sync limit.'));try{resolve(JSON.parse(Buffer.concat(chunks).toString()||'{}'))}catch{reject(fail(400,'Invalid JSON.'))}});req.on('error',reject)})
+ return new Promise((resolve,reject)=>{let chunks=[],size=0,over=false;req.on('data',x=>{size+=x.length;if(size>MAX){over=true;chunks=[]}else if(!over)chunks.push(x)});req.on('end',()=>{if(over)return reject(fail(413,'Campaign exceeds the 24 MB sync limit.'));try{const parsed=JSON.parse(Buffer.concat(chunks).toString()||'{}');if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return reject(fail(400,'JSON request must be an object.'));resolve(parsed)}catch{reject(fail(400,'Invalid JSON.'))}});req.on('error',reject)})
 }
 export function createService({dbPath=':memory:',setupKey='',secureCookie=true}={}){
- const db=new DatabaseSync(dbPath);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000')
+ if(dbPath!==':memory:')dbPath=privatePath(dbPath)
+ const db=new DatabaseSync(dbPath);if(dbPath!==':memory:'&&process.platform!=='win32')fs.chmodSync(dbPath,0o600);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000')
  db.exec(`
  CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL, role TEXT CHECK(role IN ('instructor','student')), salt TEXT NOT NULL, hash TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY,user INTEGER REFERENCES users(id),expires INTEGER NOT NULL);
@@ -48,40 +51,55 @@ export function createService({dbPath=':memory:',setupKey='',secureCookie=true}=
  const member=(u,c)=>{if(u.role!=='student'||!q('SELECT student FROM members WHERE class=? AND student=?',c,u.id))throw fail(403,'Class enrollment required.')}
  const assignment=id=>{const x=q('SELECT * FROM assignments WHERE id=?',id);if(!x)throw fail(404,'Assignment not found.');return x}
  const accessible=(u,a)=>u.role==='instructor'?instructor(u,a.class):member(u,a.class)
- const loginAttempts=new Map()
- function throttle(req){const addr=req.socket.remoteAddress||'unknown',t=now(),r=loginAttempts.get(addr)||{n:0,until:t+60000};if(r.until<t){r.n=0;r.until=t+60000}if(++r.n>20)throw fail(429,'Too many sign-in attempts. Try again in a minute.');loginAttempts.set(addr,r);if(loginAttempts.size>5000)for(const [k,v] of loginAttempts)if(v.until<t)loginAttempts.delete(k)}
+ const authFailures=new Map()
+ // A classroom behind a private reverse proxy may share one socket address.
+ // Successful sign-ins must not exhaust the class's failure budget. Keep both
+ // principal-level and broad address-level limits for failed attempts; the
+ // authorized HTTPS edge must additionally limit total request throughput.
+ function authenticate(req,b,work){
+  const addr=req.socket.remoteAddress||'unknown',identity=typeof b.username==='string'?b.username.toLowerCase().slice(0,64):'',t=now()
+  const keys=[[JSON.stringify([addr,identity]),10],[JSON.stringify([addr]),60]]
+  for(const [key,max] of keys){const row=authFailures.get(key);if(row&&row.until>t&&row.n>=max)throw fail(429,'Too many unsuccessful sign-in attempts. Try again in a minute.')}
+  try{const result=work();authFailures.delete(keys[0][0]);return result}catch(e){
+   if(e.status>=400&&e.status<500){
+    for(const [key] of keys){const old=authFailures.get(key),row=old&&old.until>t?old:{n:0,until:t+60000};row.n++;authFailures.set(key,row)}
+    if(authFailures.size>5000)for(const [key,row] of authFailures)if(row.until<=t)authFailures.delete(key)
+   }
+   throw e
+  }
+ }
  function addUser(b,role){
   if(!validText(b.username,64)||!validText(b.name,100)||typeof b.password!=='string'||b.password.length<12||b.password.length>256||!/^[a-zA-Z0-9_.-]+$/.test(b.username))throw fail(400,'Provide a username, display name, and password of 12–256 characters.')
   const username=b.username.toLowerCase();if(q('SELECT id FROM users WHERE username=?',username))throw fail(409,'Username unavailable.')
   const salt=randomBytes(16).toString('hex'),r=run('INSERT INTO users(username,name,role,salt,hash) VALUES(?,?,?,?,?)',username,clean(b.name),role,salt,passwordHash(b.password,salt));return Number(r.lastInsertRowid)
  }
  function signIn(id,res){run('DELETE FROM sessions WHERE expires<?',now());const raw=token();run('INSERT INTO sessions(hash,user,expires) VALUES(?,?,?)',digest(raw),id,now()+86400000);res.setHeader('Set-Cookie',cookie(raw));return q('SELECT id,username,name,role FROM users WHERE id=?',id)}
- function sameOrigin(req){const origin=req.headers.origin;if(!origin)return;let parsed;try{parsed=new URL(origin)}catch{throw fail(403,'Origin rejected.')}if(parsed.host!==req.headers.host||!['https:','http:'].includes(parsed.protocol))throw fail(403,'Cross-origin request denied.')}
+ function sameOrigin(req){const origin=req.headers.origin;if(!origin)return;let parsed;try{parsed=new URL(origin)}catch{throw fail(403,'Origin rejected.')}if(parsed.host!==req.headers.host||!(secureCookie?parsed.protocol==='https:':['https:','http:'].includes(parsed.protocol)))throw fail(403,'Cross-origin request denied.')}
  const response=(res,status,payload)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(json(payload))}
  function snapshot(a,u){return q('SELECT revision,hour,score,grade,coverage,updated,submitted,review,reviewed FROM progress WHERE assignment=? AND student=?',a,u)||null}
  function summary(a,u){const student=q('SELECT name,username FROM users WHERE id=?',u);return {student:u,...student,...snapshot(a,u)}}
  async function api(req,res,url){
   const route=url.pathname.slice('/reliabilityworks/api/'.length),method=req.method
   if(method!=='GET'&&method!=='POST')throw fail(405,'Method not allowed.')
-  if(method==='POST')sameOrigin(req)
+  if(method==='POST'){sameOrigin(req);if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw fail(415,'Classroom requests require application/json.')}
   const b=method==='POST'?await readBody(req):{},u=userFor(req)
   if(route==='health'&&method==='GET')return {service:'ReliabilityWorks Classroom',version:1,setupRequired:!q("SELECT id FROM users WHERE role='instructor'")}
   if(route==='setup'&&method==='POST'){
-   throttle(req);if(q("SELECT id FROM users WHERE role='instructor'")||!setupKey||typeof b.setupKey!=='string'||!timingSafeEqual(Buffer.from(digest(setupKey)),Buffer.from(digest(b.setupKey))))throw fail(403,'Setup not available or key invalid.')
-   const id=addUser(b,'instructor');audit(id,'instructor-setup',{});return signIn(id,res)
+   return authenticate(req,b,()=>{if(q("SELECT id FROM users WHERE role='instructor'")||!setupKey||typeof b.setupKey!=='string'||!timingSafeEqual(Buffer.from(digest(setupKey)),Buffer.from(digest(b.setupKey))))throw fail(403,'Setup not available or key invalid.')
+   const id=addUser(b,'instructor');audit(id,'instructor-setup',{});return signIn(id,res)})
   }
   if(route==='register-instructor'&&method==='POST'){
-   throttle(req);const hash=digest(String(b.invite||'')),inv=q('SELECT * FROM instructor_invites WHERE hash=? AND used IS NULL AND expires>?',hash,now());if(!inv)throw fail(403,'Invalid or expired instructor invitation.')
-   db.exec('BEGIN');try{const id=addUser(b,'instructor');run('UPDATE instructor_invites SET used=? WHERE hash=?',now(),hash);audit(inv.creator,'instructor-invitation-redeemed',{instructor:id});db.exec('COMMIT');return signIn(id,res)}catch(e){db.exec('ROLLBACK');throw e}
+   return authenticate(req,b,()=>{const hash=digest(String(b.invite||'')),inv=q('SELECT * FROM instructor_invites WHERE hash=? AND used IS NULL AND expires>?',hash,now());if(!inv)throw fail(403,'Invalid or expired instructor invitation.')
+   db.exec('BEGIN');try{const id=addUser(b,'instructor');run('UPDATE instructor_invites SET used=? WHERE hash=?',now(),hash);audit(inv.creator,'instructor-invitation-redeemed',{instructor:id});db.exec('COMMIT');return signIn(id,res)}catch(e){db.exec('ROLLBACK');throw e}})
   }
   if(route==='register'&&method==='POST'){
-   throttle(req);const c=q('SELECT id FROM classes WHERE invite=?',String(b.invite||''));if(!c)throw fail(403,'Invalid classroom invitation.')
-   db.exec('BEGIN');try{const id=addUser(b,'student');run('INSERT INTO members(class,student) VALUES(?,?)',c.id,id);audit(id,'student-enrollment',{class:c.id});db.exec('COMMIT');return signIn(id,res)}catch(e){db.exec('ROLLBACK');throw e}
+   return authenticate(req,b,()=>{const c=q('SELECT id FROM classes WHERE invite=?',String(b.invite||''));if(!c)throw fail(403,'Invalid classroom invitation.')
+   db.exec('BEGIN');try{const id=addUser(b,'student');run('INSERT INTO members(class,student) VALUES(?,?)',c.id,id);audit(id,'student-enrollment',{class:c.id});db.exec('COMMIT');return signIn(id,res)}catch(e){db.exec('ROLLBACK');throw e}})
   }
   if(route==='login'&&method==='POST'){
-   throttle(req);const row=q('SELECT * FROM users WHERE username=?',String(b.username||'').toLowerCase()),p=typeof b.password==='string'&&b.password.length<=256?b.password:'';
+   return authenticate(req,b,()=>{const row=q('SELECT * FROM users WHERE username=?',String(b.username||'').toLowerCase()),p=typeof b.password==='string'&&b.password.length<=256?b.password:'';
    const hashed=passwordHash(p,row?.salt||'dummy-salt');if(!row||!timingSafeEqual(Buffer.from(hashed),Buffer.from(row.hash)))throw fail(401,'Invalid username or password.')
-   return signIn(row.id,res)
+   return signIn(row.id,res)})
   }
   if(!u)throw fail(401,'Sign in to the classroom.')
   if(route==='me'&&method==='GET')return u
@@ -159,6 +177,9 @@ export function createService({dbPath=':memory:',setupKey='',secureCookie=true}=
   if(url.pathname.startsWith('/reliabilityworks/api/'))return response(res,200,await api(req,res,url))
   if(!['GET','HEAD'].includes(req.method))return response(res,405,{error:'Method not allowed.'})
   if(url.pathname==='/')return res.writeHead(302,{Location:'/reliabilityworks/'}).end()
+  // The compact standalone container does not copy the rest of the learning
+  // site. Return to the owner's existing public Engineering Lab, not a 404.
+  if(url.pathname==='/learning-hub/engineering-lab/'&&!fs.existsSync(path.join(root,'learning-hub/engineering-lab/index.html')))return res.writeHead(302,{Location:'https://praisekoobee.com/learning-hub/engineering-lab/'}).end()
   let name=decodeURIComponent(url.pathname);if(name.endsWith('/'))name+='index.html'
   const filename=path.resolve(root,'.'+name)
   if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()||!fs.realpathSync(filename).startsWith(root+path.sep))return response(res,404,{error:'Not found.'})
@@ -168,8 +189,9 @@ export function createService({dbPath=':memory:',setupKey='',secureCookie=true}=
  server.on('close',()=>db.close());return server
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- const port=Number(process.env.PORT||8787),dir=path.resolve(process.env.RW_DATA_DIR||path.join(path.dirname(fileURLToPath(import.meta.url)),'rw-private-data'))
+ const port=Number(process.env.PORT||8787),dir=privatePath(process.env.RW_DATA_DIR||path.join(path.dirname(fileURLToPath(import.meta.url)),'rw-private-data'))
  fs.mkdirSync(dir,{recursive:true,mode:0o700})
+ if(process.platform!=='win32'&&(fs.statSync(dir).mode&0o077)!==0)throw Error('RW_DATA_DIR must be owner-only (mode 0700) on this host.')
  const secure=process.env.RW_LOCAL_HTTP!=='1'
  const setup=process.env.RW_SETUP_KEY||(secure?'':randomBytes(24).toString('hex'))
  if(secure&&setup.length<32)throw Error('Production requires a strong RW_SETUP_KEY supplied through the authorized host secret manager (32+ characters).')

@@ -22,8 +22,8 @@
 | 10 | Engineering Lab enhancement | ✅ Completed and verified live | PR #298; workflow 52915586802 success, five production assets exact. |
 | 11 | Personal learning dashboard | ✅ Completed and verified live | PR #299; workflow 52916103808 success, 17 exact live assets; native certificate and nav checks integrated. |
 | 12 | Resource library | ✅ Completed and verified live | PR #300; workflow 52916444691 success; 16 exact production assets. |
-| 13 | Koobee Method and Advisory | 🔵 Implemented; deployment pending | Eight frameworks, three advisory service areas, three leadership case studies; original text/formula/claim and 248 links preserved. |
-| 14 | ReliabilityWorks classroom | ⚠️ Dependency review | Existing local classroom; verify live service and authorized hosting. No paid dependency approved. |
+| 13 | Koobee Method and Advisory | ✅ Completed and verified live | PR #301; workflow 52916767022 success; all 15 changed live assets exact. |
+| 14 | ReliabilityWorks classroom | ⚠️ Local service tested/hardened; production host blocked | Public health 404, unconfigured host; existing auth/classroom, security, synthetic HTTPS two-context and regression tests passed. |
 | 15 | Professional learning portfolios | 🔴 Outstanding | Simulated evidence distinct from real professional work. |
 | 16 | SEO, accessibility, performance | 🔴 Outstanding | Test during each release; final comprehensive audit. |
 | 17 | Comprehensive regression and acceptance | 🔴 Outstanding | Validate production, all release tests and remaining limitations. |
@@ -126,3 +126,9 @@ Release 12 live: https://praisekoobee.com/library/?v=platform-r12; 16 production
 ## Release 13: Koobee Method, advisory and leadership evidence
 
 [Detailed evidence](release-13-method-advisory-acceptance.md). All eight exact original frameworks, core and supporting distinction, original canvases/interactive elements and main-body text/formulas/claims, all 248 existing links and IDs preserved. Advisory service problem/diagnostic/deliverable and source case connections, three existing case studies with evidence-led summaries and 148 new actual contextual actions (42 unique verified HTTP destinations). 252 width/theme/14 route checks, native G/POST canvas behavior, HIGHER-SID element link and actual advisory contact anchor without submission. Related generic resources labeled complementary; no fabricated professional experience, client or independent accreditation. Awaiting deployment.
+
+Release 13 live: https://praisekoobee.com/frameworks/?v=platform-r13 and https://praisekoobee.com/advisory/; 15 assets exact; preservation and 252 interaction checks reran.
+
+## Release 14: classroom readiness (external hosting dependency)
+
+[Detailed evidence and exact secure activation gate](release-14-classroom-verification.md). Reverified public health 404 and classroom-host.json unconfigured. Existing optional Node/SQLite local service is functional. Fixed independently reproduced private-data path under public root, malformed JSON 500 and shared-proxy cohort auth throttle; verified synthetic TLS browser instructor/student assignment, monitoring, sync, event, final submission, review/report, roles, CSRF, auth lock, backup/restart persistence and 25-learner valid login. Protected period PM/crew and annual finance cases preserved. Local backend source ready for authorized host; no credentials, public host configuration, paid subscription or real learner data introduced. Public activation remains explicitly blocked by owner-authorized persistent Node HTTPS runtime/private disk/privacy and end-to-end testing.
