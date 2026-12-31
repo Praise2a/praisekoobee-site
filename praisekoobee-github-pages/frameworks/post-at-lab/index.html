@@ -76,7 +76,7 @@ img{max-width:100%}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Actionable KPI Architecture"}]}</script>
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/method-practice.css?v=2">
-</head>
+<link rel="stylesheet" href="review.css?v=1"></head>
 <body data-route="post-at-lab">
 <style>
 .nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
@@ -693,10 +693,30 @@ footer{padding:72px 0 40px}
       <h1>Actionable KPI Architecture</h1>
       <p class="standfirst">A KPI design framework for building measures people act on rather than measures that only report. Written for the operations leader who has inherited a scorecard nobody trusts and cannot tell which half of it is worth keeping.</p>
     </div>
-      <figure class="af3d">
-        <canvas id="pal3d" tabindex="0" role="img" aria-label="Three-dimensional view of the Actionable KPI Architecture (POST AT LAB) as three rising steps. The first step, POST, carries four blocks: Predictive, Owned, Standardized, Transparent. The second, AT, carries Aligned and Targeted. The highest, LAB, carries Limited, Actionable and Balanced."></canvas>
-        <figcaption>Each step a measure has to clear. POST makes it trusted, AT makes it worth tracking, LAB puts it to use. Drag it, or use the arrow keys, to turn it a full circle.</figcaption>
+      <figure class="kpi-demo" aria-label="Illustrative weekly KPI review">
+        <div class="kd-top">Caster availability <span>Example</span></div>
+        <div class="kd-read" aria-live="polite"><strong>88.6%</strong><span>Week 8</span><b>Review due</b></div>
+        <svg viewBox="0 0 360 104" role="img" aria-label="Weekly availability from weeks 1 to 8. All eight readings are below the 90% target.">
+          <defs><linearGradient id="kd-fill" x2="0" y2="1"><stop stop-color="#53d7c3" stop-opacity=".32"/><stop offset="1" stop-color="#53d7c3" stop-opacity="0"/></linearGradient></defs>
+          <path stroke="#38505b" d="M22 55H338M22 95H338"/>
+          <path stroke="#efc179" stroke-dasharray="4 4" d="M22 15H245"/>
+          <text x="338" y="19" text-anchor="end" fill="#ffcf88">90% target</text>
+          <g fill="#b4c9cf"><text x="338" y="69" text-anchor="end">88%</text><text x="338" y="91" text-anchor="end">86%</text></g>
+          <path fill="url(#kd-fill)" d="M22.5 95L67.5 75 112.5 55 157.5 65 202.5 35 247.5 25 292.5 55 337.5 43V104H22.5Z"/>
+          <path stroke="#69e2ca" stroke-width="2.8" fill="none" d="M22.5 95L67.5 75 112.5 55 157.5 65 202.5 35 247.5 25 292.5 55 337.5 43"/>
+          <g id="kd-points" fill="#69e2ca" stroke="#102733" stroke-width="2"></g>
+        </svg>
+        <div class="kd-weeks" role="group" aria-label="Choose a week"></div>
+        <div class="kd-tabs" role="group" aria-label="Explore the KPI checks">
+          <button type="button" aria-pressed="true">POST</button><button type="button" aria-pressed="false">AT</button><button type="button" aria-pressed="false">LAB</button>
+        </div>
+        <div class="kd-info" aria-live="polite">
+          <div><b>Can we trust the measure?</b><p>The operations supervisor checks the weekly runtime trend against the automated delay log.</p><small>Predictive · Owned · Standardized · Transparent</small></div>
+          <div hidden><b>Why track availability?</b><p>Unplanned stops raise variable costs. The team compares availability with a 90% target each week.</p><small>Aligned · Targeted</small></div>
+          <div hidden><b>What should the team do?</b><p></p><small>Limited · Actionable · Balanced</small></div>
+        </div>
       </figure>
+
     </div>
     <section class="method-action-panel" id="practice-guide" aria-labelledby="method-guide-heading">
 <p class="method-eyebrow">Core Operating Systems</p><h2 id="method-guide-heading">Put this framework into context</h2><p class="method-purpose">Use when a scorecard reports results but does not tell a named leader which decision to make.</p><div class="method-map-heading"><h3>Explore the original method</h3><p>Three existing design stages. Select a link to read its full published explanation.</p></div><ol class="method-element-map" role="list" aria-label="Three existing design stages"><li><a href="#method-post-clarity-ownership-and-visibility">POST: clarity, ownership and visibility</a></li><li><a href="#method-at-strategic-alignment-and-focus">AT: strategic alignment and focus</a></li><li><a href="#method-lab-execution-and-effectiveness">LAB: execution and effectiveness</a></li></ol><details class="method-guide-details"><summary>Decision, accountability, evidence and related resources</summary><div class="method-guide-inner"><dl class="method-facts"><div><dt>Decision</dt><dd>Test a measure against all nine checks: POST for trust, AT for alignment and target, and LAB for action and balance.</dd></div><div><dt>Accountability</dt><dd>A named owner with authority to respond; leaders keep the measure set focused and review whether each measure drives a decision.</dd></div><div><dt>Evidence to review</dt><dd>Definition and source, calculation, target and timeframe, linked goal, action trigger, review cadence and stated assumptions behind any financial gap estimate.</dd></div></dl><h3>Read the full framework</h3><nav class="method-article-nav" aria-label="Read the complete method"><a href="#method-nine-checks-in-three-stages">Nine checks in three stages</a><a href="#method-one-kpi-card-annotated">One KPI card, annotated</a><a href="#method-converting-gaps-into-dollars">Converting gaps into dollars</a><a href="#method-where-it-breaks">Where it breaks</a></nav><h3>Related professional learning and practice</h3><ul class="method-resource-links"><li><a href="/leadership-case-studies/strategy-deployment/">Related leadership experience: common mill KPIs</a></li><li><a href="/lean-games/oee-lab/">Practice reading operating measures — Production Effectiveness Lab</a></li><li><a href="/library/industry-metrics/">Reference: Industry Metrics and formulas</a></li><li><a href="/advisory/#c1">Advisory: Strategy Planning</a></li><li><a href="/library/templates/control-chart-template/">Complementary tool: Control Chart Template for variation</a></li></ul><p class="method-context-note">The caster KPI card on this page is illustrative. The linked case study and lab concern related performance-measurement skills; they do not claim independent POST AT LAB validation.</p></div></details></section>
@@ -1506,92 +1526,7 @@ footer{padding:72px 0 40px}
   size();kick();
 })();
 </script>
-<script>
-/* 3D POST AT LAB steps on the framework page. Fixed palette on its own navy panel, same in both themes. Still unless dragged. */
-(function(){
-  var cv=document.getElementById('pal3d'); if(!cv||!cv.getContext) return;
-  var ctx=cv.getContext('2d'); if(!ctx) return;
-  var TEAL=[24,196,178],MINT=[150,244,230],SKY=[96,190,235],WHITE=[246,252,255],NAVY='#0b2335';
-  var STEPS=[{n:'POST',sub:'Trusted',h:0.30,L:['P','O','S','T'],E:['Predictive','Owned','Standardized','Transparent'],c:[20,150,150]},
-             {n:'AT',sub:'Worth tracking',h:0.58,L:['A','T'],E:['Aligned','Targeted'],c:[24,185,172]},
-             {n:'LAB',sub:'Put to use',h:0.86,L:['L','A','B'],E:['Limited','Actionable','Balanced'],c:[70,215,200]}];
-  var SW=0.94,GAP=0.02,DZ=0.62,CS=0.17,CG=0.055;
-  var boxes=[];
-  STEPS.forEach(function(st,i){var x0=-1.46+i*(SW+GAP),x1=x0+SW;st.x0=x0;st.x1=x1;
-    boxes.push({b:[x0,x1,0,st.h,-DZ/2,DZ/2],k:'step',i:i});
-    var n=st.L.length,tw=n*CS+(n-1)*CG,cx0=(x0+x1)/2-tw/2;
-    st.L.forEach(function(ch,j){var c0=cx0+j*(CS+CG);boxes.push({b:[c0,c0+CS,st.h,st.h+CS,-CS/2,CS/2],k:'cube',i:i,ch:ch});});});
-  var W=0,H=0,dpr=1,yaw=0.42,pitch=0.40,drag=null,raf=0;
-  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=Math.max(1,r.width);H=Math.max(1,r.height||W*0.8);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
-  function rgb(c,k){return 'rgb('+Math.min(255,c[0]*k|0)+','+Math.min(255,c[1]*k|0)+','+Math.min(255,c[2]*k|0)+')';}
-  function rrect(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
-  var FONT='"IBM Plex Sans",Helvetica,Arial,sans-serif';
-  function draw(){
-    raf=0; if(cv.offsetParent===null) return; size();
-    var ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch),D=30;
-    function rot(x,y,z){y-=0.45;var x1=x*ca+z*sa,z1=-x*sa+z*ca,y2=y*cb-z1*sb,z2=y*sb+z1*cb;return [x1,y2,z2];}
-    function pr0(v){var f=D/(D-v[2]);return [v[0]*f,v[1]*f,v[2]];}
-    var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
-    boxes.forEach(function(bx){var b=bx.b;[0,1].forEach(function(i){[2,3].forEach(function(j){[4,5].forEach(function(k){var q=pr0(rot(b[i],b[j],b[k]));mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});});});});
-    var fs=Math.max(12,Math.min(15,W*0.03)),lh=fs*1.45,padB=lh*6.4+14,padT=16,padX=18;
-    var S=Math.min((W-2*padX)/(mxx-mnx),(H-padB-padT)/(mxy-mny)),cx=W/2-S*(mnx+mxx)/2,cy=padT+S*mxy+Math.max(0,(H-padB-padT-S*(mxy-mny))/2);
-    function proj(v){var q=pr0(v);return [cx+q[0]*S,cy-q[1]*S,q[2]];}
-    var Lt=[-0.35,0.8,0.5],ln=Math.hypot(Lt[0],Lt[1],Lt[2]);Lt=[Lt[0]/ln,Lt[1]/ln,Lt[2]/ln];
-    function center(bx){var b=bx.b;return rot((b[0]+b[1])/2,(b[2]+b[3])/2,(b[4]+b[5])/2)[2];}
-    function stepBox(i){return boxes.filter(function(x){return x.k==='step'&&x.i===i;})[0];}
-    var order=STEPS.map(function(st,i){return i;}).sort(function(u,v){return center(stepBox(u))-center(stepBox(v));});
-    var seq=[];order.forEach(function(i){seq.push(stepBox(i));
-      boxes.filter(function(x){return x.k==='cube'&&x.i===i;}).sort(function(u,v){return center(u)-center(v);}).forEach(function(x){seq.push(x);});});
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin='round';ctx.textAlign='center';ctx.textBaseline='middle';
-    /* panel */
-    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0f3049');g.addColorStop(1,'#0a2133');
-    rrect(0.5,0.5,W-1,H-1,14);ctx.fillStyle=g;ctx.fill();
-    var gl=ctx.createRadialGradient(W/2,(H-padB)/2,0,W/2,(H-padB)/2,W*0.55);gl.addColorStop(0,'rgba(24,196,178,0.22)');gl.addColorStop(1,'rgba(24,196,178,0)');
-    ctx.save();rrect(0.5,0.5,W-1,H-1,14);ctx.clip();ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);ctx.restore();
-    rrect(0.5,0.5,W-1,H-1,14);ctx.strokeStyle='rgba(150,244,230,0.35)';ctx.lineWidth=1;ctx.stroke();
-    seq.forEach(function(bx){var b=bx.b,X=[b[0],b[1]],Y=[b[2],b[3]],Z=[b[4],b[5]];
-      function V(i,j,k){return [X[i],Y[j],Z[k]];}
-      var F=[[[V(1,0,0),V(1,1,0),V(1,1,1),V(1,0,1)],[1,0,0]],[[V(0,0,1),V(0,1,1),V(0,1,0),V(0,0,0)],[-1,0,0]],
-             [[V(0,1,0),V(0,1,1),V(1,1,1),V(1,1,0)],[0,1,0]],[[V(0,0,0),V(1,0,0),V(1,0,1),V(0,0,1)],[0,-1,0]],
-             [[V(0,0,1),V(1,0,1),V(1,1,1),V(0,1,1)],[0,0,1]],[[V(1,0,0),V(0,0,0),V(0,1,0),V(1,1,0)],[0,0,-1]]];
-      F.forEach(function(f){var nx=f[1][0],ny=f[1][1],nz=f[1][2],n1=-nx*sa+nz*ca,nz2=ny*sb+n1*cb;
-        if(nz2<=0.001) return;
-        var q=f[0].map(function(v){return proj(rot(v[0],v[1],v[2]));});
-        var l=Math.max(0,nx*Lt[0]+ny*Lt[1]+nz*Lt[2]),base,k;
-        if(bx.k==='cube'){base=MINT;k=0.62+0.42*l;}
-        else{base=STEPS[bx.i].c;k=0.50+0.62*l;}
-        var col=rgb(base,k);
-        ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(var e=1;e<4;e++)ctx.lineTo(q[e][0],q[e][1]);ctx.closePath();
-        ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(246,252,255,'+(bx.k==='cube'?0.7:0.35)+')';ctx.lineWidth=bx.k==='cube'?1:1.1;ctx.stroke();
-        if(bx.k==='cube'&&nx===0&&ny===0){var c0=proj(rot((b[0]+b[1])/2,(b[2]+b[3])/2,nz>0?b[5]:b[4]));
-          ctx.font='800 '+(fs*1.2)+'px '+FONT;ctx.fillStyle=NAVY;ctx.fillText(bx.ch,c0[0],c0[1]);}
-      });
-    });
-    /* labels: three columns under the steps, in left-to-right order of the steps on screen */
-    var cols=STEPS.map(function(st,i){var p=proj(rot((st.x0+st.x1)/2,0,0));return {st:st,i:i,px:p[0],py:p[1]};}).sort(function(a,b){return a.px-b.px;});
-    var cw=(W-2*padX)/3,y0=H-padB+6;
-    cols.forEach(function(o,n){var st=o.st,lx=padX+cw*(n+0.5);
-      ctx.beginPath();ctx.moveTo(o.px,o.py);ctx.lineTo(lx,y0-2);ctx.strokeStyle='rgba(150,244,230,0.55)';ctx.lineWidth=1.2;ctx.stroke();
-      ctx.beginPath();ctx.arc(o.px,o.py,3,0,6.2832);ctx.fillStyle='rgb('+MINT.join(',')+')';ctx.fill();
-      ctx.font='800 '+(fs*1.25)+'px '+FONT;ctx.fillStyle='rgb('+MINT.join(',')+')';ctx.fillText(st.n,lx,y0+fs*0.9);
-      ctx.font='600 '+fs+'px '+FONT;ctx.fillStyle='#ffffff';ctx.fillText(st.sub,lx,y0+fs*0.9+lh);
-      ctx.font=fs+'px '+FONT;ctx.fillStyle='rgba(215,240,245,0.95)';
-      st.E.forEach(function(nm,e){ctx.fillText(st.L[e]+' '+nm,lx,y0+fs*0.9+lh*(2.05+e));});});
-    /* build-on arrows between the column heads */
-    ctx.strokeStyle='rgb('+MINT.join(',')+')';ctx.fillStyle='rgb('+MINT.join(',')+')';ctx.lineWidth=1.6;
-    [1,2].forEach(function(n){var ax=padX+cw*n,ay=y0+fs*0.9;ctx.beginPath();ctx.moveTo(ax-9,ay);ctx.lineTo(ax+5,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(ax+9,ay);ctx.lineTo(ax+2,ay-5);ctx.lineTo(ax+2,ay+5);ctx.closePath();ctx.fill();});
-  }
-  function kick(){if(!raf)raf=requestAnimationFrame(draw);}
-  window.addEventListener('resize',kick);window.addEventListener('hashchange',function(){setTimeout(kick,30);});
-  document.addEventListener('visibilitychange',kick);
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)kick();}).observe(cv);}
-  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
-  cv.addEventListener('pointermove',function(e){if(!drag)return;yaw=drag.a+(e.clientX-drag.x)*0.01;pitch=Math.max(0.05,Math.min(1.1,drag.b+(e.clientY-drag.y)*0.006));kick();});
-  cv.addEventListener('keydown',function(e){var k=e.key,h=true;if(k==='ArrowLeft')yaw-=0.15;else if(k==='ArrowRight')yaw+=0.15;else if(k==='ArrowUp')pitch=Math.max(0.05,pitch-0.1);else if(k==='ArrowDown')pitch=Math.min(1.1,pitch+0.1);else if(k==='Home'){yaw=0.42;pitch=0.40;}else h=false;if(h){e.preventDefault();kick();}});
-  function end(){drag=null;}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  kick();
-})();
-</script>
+<script src="review.js?v=1"></script>
 <script src="/nav.js?v=unified1"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>
