@@ -2,9 +2,13 @@
 
 A general-purpose conversational AI assistant with no site-content restrictions. It is not an FAQ responder; it accepts ordinary questions outside the website and sends a bounded multi-turn conversation to Cloudflare Workers AI. Only on explicit site-resource queries, optional curated site references are verified against the current site's search catalog; the assistant is not limited to them. It has no web browsing, tools, student-data access, or permission to make real-world changes.
 
-## Pre-activation
+## Production status
 
-The static UI is published as an explicitly inactive preview at `/learning-hub/ask-praise/`. Its host configuration is `host.json`, initially `{"status":"unconfigured","url":null}`. The floating button, menu link and Learning Hub card are hidden until activation, so existing learners are not given a broken chat service. No paid account or public AI endpoint is created automatically.
+As of 31 December 2026, Ask Praise is configured for the authorized owner’s Cloudflare Workers Free account at the HTTPS endpoint in the site host configuration. The default in checked-in Wrangler config stays disabled as a deliberate safety gate; an authorized production deploy explicitly uses `wrangler deploy --var ENABLED:true`. The Worker was deployed with a randomly generated server-only RATE_SALT, AI and SQLite quota bindings, and disabled observability. Do not change the plan or increase caps without owner consent.
+
+## Initial pre-activation
+
+The static UI is published as an explicitly inactive preview at `/learning-hub/ask-praise/`. Its host configuration is `host.json`, originally `{"status":"unconfigured","url":null}`. The floating button, menu link and Learning Hub card are hidden until activation, so existing learners are not given a broken chat service. No paid account or public AI endpoint is created automatically.
 
 The recommended initial configuration is the owner's **Cloudflare Workers Free** account with Workers AI and SQLite Durable Objects (use the current plan details before proceeding), the default Gemma 4 26B model and a hard site-wide daily limit of 80 requests, 12/hour and 2/minute per daily pseudonymous IP. Workers AI's free allocation is subject to provider quotas and can be exhausted; nothing should auto-upgrade or buy credits. Check:
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
