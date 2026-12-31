@@ -157,7 +157,7 @@ for slug,items in TEMPLATES.items():
 # Templates landing: clarify starter bundle contents, link to actual directories.
 p=SITE/'library/templates/index.html';s=p.read_text()
 s=re.sub(r'<!-- lib-index:start -->.*?<!-- lib-index:end -->','',s,flags=re.S)
-loc=s.find('</div></article>',s.find('id="view-templates"'));assert loc>=0
+loc=s.find('</div>',s.find('lt-bundle'));loc=s.find('</div>',s.find('</article>',s.find('lt-bundle')));assert loc>=0;loc+=len('</div>')
 body='<!-- lib-index:start -->'+panel([CROSS,('/lean-sensei/','Lean Sensei','Course library'),('/six-sigma-sensei/','Six Sigma Sensei','Course library'),('/library/glossary/','Glossary','Reference'),('/library/industry-metrics/','Industry Metrics','Reference'),('/library/qa/','Questions and Answers','Reference'),ASS],heading='Find the right template for your learning goal',note='The starter ZIP contains the 5S, A3, root-cause, Pugh and SWOT files. FMEA and the Control Chart workbook remain separate downloads on their existing pages.',id='template-index')+'<!-- lib-index:end -->'
 p.write_text(add_assets(s[:loc]+body+s[loc:]))
 # Mark the existing route views for dynamic metric/term insertion. Q&A group links placed after its original question disclosure list, dynamic so search remains authoritative.
