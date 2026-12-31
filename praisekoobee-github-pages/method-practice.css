@@ -1,0 +1,63 @@
+/* Release 13 professional context and wayfinding. All rules are scoped to the
+ * new content and additive method anchors; original methodologies and UI stay intact. */
+.method-action-panel,.method-case-summary{min-width:0;border:1px solid var(--line,#5b5145);border-radius:7px;background:var(--panel,#1b1917);padding:clamp(17px,2.6vw,30px);margin:24px 0 32px;color:var(--paper,#efebe4);overflow-wrap:anywhere}
+.method-eyebrow{font:650 .72rem/1.35 var(--body,sans-serif)!important;color:var(--accent,#c9a961);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .55rem!important}
+.method-action-panel h2,.method-case-summary h2,.method-context-links h2,.method-overview-links h2,.method-engagement h2,.method-case-index h2{font:500 clamp(1.65rem,3vw,2.35rem)/1.17 var(--display,Georgia,serif)!important;letter-spacing:0;color:var(--paper,#efebe4);margin:.15rem 0 .75rem!important}
+.method-action-panel h3,.method-case-summary h3,.method-context-grid h3{font:650 1rem/1.35 var(--body,sans-serif)!important;letter-spacing:0;color:var(--paper,#efebe4);margin:.5rem 0 .45rem!important}
+.method-action-panel p,.method-case-summary p,.method-context-grid p,.method-engagement-grid p,.method-case-index p{max-width:84ch;color:var(--t3,var(--muted,#c5bdb2));font-size:.94rem;line-height:1.57;margin:.25rem 0 .65rem!important}
+.method-action-panel .method-purpose{margin-bottom:1.15rem!important}
+.method-map-heading{padding-top:.55rem;border-top:1px solid var(--line,#5b5145)}
+.method-map-heading p{font-size:.88rem}
+.method-element-map{list-style:none;padding:0!important;margin:.65rem 0 1rem!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:7px}
+.method-element-map li,.method-resource-links li{padding:0!important;margin:0!important;min-width:0}
+.method-element-map li a,.method-article-nav a,.method-resource-links a,.method-advisory-actions>a,.method-context-actions a,.method-context-grid a{display:flex;align-items:center;min-height:44px;color:var(--accent,#c9a961);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;line-height:1.4;font-size:.88rem;font-weight:600}
+.method-element-map li a{border:1px solid var(--line,#5b5145);padding:9px 11px;min-height:52px;border-radius:4px;background:var(--panel-2,#221f1d);color:var(--paper,#efebe4);text-decoration:none}
+.method-element-map li a::after{content:"↓";margin-left:auto;padding-left:7px;flex:none;color:var(--accent,#c9a961)}
+.method-element-map li a:hover,.method-element-map li a:focus-visible{border-color:var(--accent,#c9a961);text-decoration:underline}
+.method-guide-details{border-top:1px solid var(--line,#5b5145);padding:.25rem 0 0;margin-top:.6rem}
+.method-guide-details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--paper,#efebe4);font-weight:650;line-height:1.45}
+.method-guide-inner{margin-top:.5rem}
+.method-facts,.method-case-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 1.15rem!important}
+.method-case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.method-facts>div,.method-case-facts>div{min-width:0;border:1px solid var(--line,#5b5145);border-radius:4px;padding:12px 13px;background:var(--panel-2,#221f1d)}
+.method-facts dt,.method-case-facts dt{font:650 .79rem/1.4 var(--body,sans-serif);color:var(--accent,#c9a961);letter-spacing:.02em;margin:0 0 6px}
+.method-facts dd,.method-case-facts dd{font-size:.88rem;line-height:1.52;color:var(--t3,#c5bdb2);margin:0}
+.method-case-facts>div:nth-child(4){border-color:var(--accent,#c9a961)}
+.method-article-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;row-gap:4px;margin:0 0 1rem}
+.method-article-nav a{border-bottom:1px solid var(--line,#5b5145);padding:6px 0}
+.method-resource-links{padding:0!important;margin:.35rem 0 .6rem!important;list-style:none!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+.method-resource-links a{padding:4px 0}
+.method-action-panel .method-context-note,.method-case-summary .method-context-note{font-size:.82rem!important;border-top:1px solid var(--line,#5b5145);padding-top:10px;color:var(--t3,#c5bdb2)}
+.method-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:1rem;color:var(--paper,#efebe4)}
+.method-context-grid article{min-width:0;border:1px solid var(--line,#5b5145);padding:20px;border-radius:5px;background:var(--panel,#1b1917);display:flex;flex-direction:column}
+.method-context-grid article a{margin-top:auto}
+.method-advisory-evidence{border-top:1px solid var(--line,#5b5145);padding-top:7px;margin-top:10px}
+.method-advisory-evidence h4{margin-top:.65rem}
+.method-advisory-actions{padding-top:11px;margin-top:12px;border-top:1px solid var(--line,#5b5145)}
+.method-advisory-actions .method-resource-links{grid-template-columns:1fr}
+.method-advisory-actions>a{border:1px solid var(--line,#5b5145);padding:9px 12px;background:var(--panel-2,#221f1d);border-radius:4px;margin-top:6px}
+.method-engagement-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:engage;margin:20px 0 16px;padding:0}
+.method-engagement-grid li{counter-increment:engage;border:1px solid var(--line,#5b5145);border-radius:4px;background:var(--panel,#1b1917);padding:17px;min-width:0;overflow-wrap:anywhere;color:var(--paper,#efebe4)}
+.method-engagement-grid li::before{content:"0" counter(engage);display:block;color:var(--accent,#c9a961);font:600 .76rem/1.3 var(--body,sans-serif);margin-bottom:10px}
+.method-engagement-grid b{font:650 1rem/1.4 var(--body,sans-serif)}
+.method-engagement-grid p{font-size:.88rem}
+.method-context-actions{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px}
+.method-context-actions a{border:1px solid var(--line,#5b5145);padding:8px 13px;border-radius:4px;background:var(--panel,#1b1917)}
+.method-case-index{padding-top:22px!important;padding-bottom:45px!important}
+.method-case-summary{max-width:76ch}
+:is(.method-action-panel,.method-case-summary,.method-overview-links,.method-advisory-actions,.method-engagement,.method-case-index) :focus-visible{outline:2px solid var(--accent,#c9a961);outline-offset:3px}
+.prose [id^="method-"],#practice-guide,#method-engagement-heading{scroll-margin-top:108px}
+.prose li[id^="method-element"]:target{outline:2px solid var(--accent,#c9a961);outline-offset:4px}
+:root[data-theme="light"] .method-element-map li a,:root[data-theme="light"] .method-facts>div,:root[data-theme="light"] .method-case-facts>div{background:#f8f6f1;color:#211b13}
+:root[data-theme="light"] .method-action-panel,:root[data-theme="light"] .method-case-summary,:root[data-theme="light"] .method-context-grid article,:root[data-theme="light"] .method-engagement-grid li{background:#fff;color:#211b13}
+:root[data-theme="light"] :is(.method-action-panel,.method-case-summary,.method-context-grid,.method-engagement) :is(h2,h3){color:#211b13!important}
+:root[data-theme="light"] :is(.method-action-panel,.method-case-summary,.method-context-grid,.method-engagement,.method-advisory-actions) :is(.method-eyebrow,a){color:#74551f}
+:root[data-theme="light"] .method-element-map li a{color:#211b13;border-color:#91836d}
+@media(max-width:940px){.method-engagement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.method-facts{grid-template-columns:1fr}.method-article-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.method-context-grid,.method-case-facts,.method-engagement-grid{grid-template-columns:1fr}.method-resource-links{grid-template-columns:1fr}.method-article-nav{grid-template-columns:1fr}.method-element-map{grid-template-columns:repeat(2,minmax(0,1fr))}.method-element-map li a{padding:9px 8px}.method-context-actions{display:grid;grid-template-columns:1fr}}
+@media(max-width:360px){.method-element-map{grid-template-columns:1fr}}
+.method-case-facts>div:last-child{grid-column:1/-1}
+:root:not([data-theme="light"]) .method-element-map li a{border-color:#786b59}
+:root:not([data-theme="light"]) .method-element-map li a:is(:hover,:focus-visible){border-color:var(--accent,#c9a961)}
+/* Avoid breaking long original element names into stray letters on small phones. */
+@media(max-width:430px){.method-element-map{grid-template-columns:1fr}}

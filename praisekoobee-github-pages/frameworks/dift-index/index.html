@@ -75,7 +75,8 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"DIFT Downtime Index"}]}</script>
-<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
+<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/method-practice.css?v=1">
+</head>
 <body data-route="dift-index">
 <style>
 .nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
@@ -672,6 +673,8 @@ footer{padding:72px 0 40px}
       <h1>DIFT Downtime Index</h1>
       <p class="standfirst">A governed priority score for unscheduled downtime. It brings Duration, Impact, Frequency and Trend into one number, then uses a frequency and duration quadrant to point the first response. It answers the question a Pareto chart leaves open: where should limited engineering time go first?</p>
     </div>
+    <section class="method-action-panel" id="practice-guide" aria-labelledby="method-guide-heading">
+<p class="method-eyebrow">Core Operating Systems</p><h2 id="method-guide-heading">Put this framework into context</h2><p class="method-purpose">Use after reviewing unscheduled-downtime events, when total hours alone do not settle which reason deserves scarce engineering attention.</p><div class="method-map-heading"><h3>Explore the original method</h3><p>Four scored dimensions (not sequential gates). Select a link to read its full published explanation.</p></div><ul class="method-element-map" role="list" aria-label="Four scored dimensions (not sequential gates)"><li><a href="#method-element-1">Duration</a></li><li><a href="#method-element-2">Impact</a></li><li><a href="#method-element-3">Frequency</a></li><li><a href="#method-element-4">Trend</a></li></ul><details class="method-guide-details"><summary>Decision, accountability, evidence and related resources</summary><div class="method-guide-inner"><dl class="method-facts"><div><dt>Decision</dt><dd>Combine the four scored dimensions under declared, frozen weights and use the duration/frequency quadrant to select a first investigation direction.</dd></div><div><dt>Accountability</dt><dd>The team agrees boundaries, periods, definitions and reason codes; priority, owner and response are recorded before leadership review.</dd></div><div><dt>Evidence to review</dt><dd>Minutes per event, percent of scheduled time, events per 100 scheduled hours, change in impact in percentage points, score sensitivity and reconciled event history.</dd></div></dl><h3>Read the full framework</h3><nav class="method-article-nav" aria-label="Read the complete method"><a href="#method-the-four-dimensions">The four dimensions</a><a href="#method-weighting">Weighting</a><a href="#method-calibration-and-priority-bands">Calibration and priority bands</a><a href="#method-from-a-score-to-an-action-direction">From a score to an action direction</a><a href="#method-reading-pareto-and-dift-together">Reading Pareto and DIFT together</a><a href="#method-governance-is-part-of-the-method">Governance is part of the method</a><a href="#method-where-it-breaks">Where it breaks</a></nav><h3>Related professional learning and practice</h3><ul class="method-resource-links"><li><a href="/lean-games/reliability-lab/">Practice interpreting failure records — Reliability Engineering Lab</a></li><li><a href="/reliabilityworks/">Explore maintenance and downtime decisions — ReliabilityWorks</a></li><li><a href="/library/templates/root-cause-analysis-workbook/">Related tool: Root Cause Analysis Workbook</a></li><li><a href="/advisory/#where-to-start">Advisory: downtime prioritization</a></li><li><a href="/leadership-case-studies/team-development/">Related leadership experience: interpreting operating delays</a></li></ul><p class="method-context-note">The existing DIFT worked example is synthetic. The simulators support related reliability and investigation skills, and the leadership case discusses interpreting delay records. None is represented as implementing or validating DIFT.</p></div></details></section>
     <div class="doc">
       <div class="prose">
         <p class="disclose"><b>About the numbers.</b> The DIFT Downtime Index has been validated on three weld lines. Every value, reason name and result in the worked example on this page is synthetic, so that it does not reflect the real site. It shows the structure of the method and is not any company's actual performance.</p>
@@ -682,13 +685,13 @@ footer{padding:72px 0 40px}
         <p>The DIFT Downtime Index brings those dimensions into the discussion while the decision is still open, before the team has committed to a direction.</p>
         <div class="pull">The biggest loss is often clear. The more pressing one is sometimes the one happening too often, or quietly getting worse month after month.</div>
 
-        <h2>The four dimensions</h2>
+        <h2 id="method-the-four-dimensions">The four dimensions</h2>
         <p>Each dimension describes something the downtime record already contains but a standard Pareto chart does not surface on its own. Each raw measure is converted to a component score from 1 to 5.</p>
         <ul class="elems">
-          <li><span class="ltr">D</span><div><b>Duration</b><span>How painful each event is when it happens, measured in minutes per event. The score reflects the recovery burden.</span></div></li>
-          <li><span class="ltr">I</span><div><b>Impact</b><span>How much scheduled production time the reason consumes, measured as a percentage of scheduled time. The score reflects operational exposure, and it carries the most weight because the size of the loss still has to anchor the discussion.</span></div></li>
-          <li><span class="ltr">F</span><div><b>Frequency</b><span>Whether the issue recurs often enough to behave like a system problem, measured in events per 100 scheduled hours.</span></div></li>
-          <li><span class="ltr">T</span><div><b>Trend</b><span>Whether the reason is moving in the wrong direction, measured as the change in Impact between a baseline period and the current period, in percentage points. A reason that is large but improving should not be treated the same way as one that is smaller but accelerating.</span></div></li>
+          <li id="method-element-1"><span class="ltr">D</span><div><b>Duration</b><span>How painful each event is when it happens, measured in minutes per event. The score reflects the recovery burden.</span></div></li>
+          <li id="method-element-2"><span class="ltr">I</span><div><b>Impact</b><span>How much scheduled production time the reason consumes, measured as a percentage of scheduled time. The score reflects operational exposure, and it carries the most weight because the size of the loss still has to anchor the discussion.</span></div></li>
+          <li id="method-element-3"><span class="ltr">F</span><div><b>Frequency</b><span>Whether the issue recurs often enough to behave like a system problem, measured in events per 100 scheduled hours.</span></div></li>
+          <li id="method-element-4"><span class="ltr">T</span><div><b>Trend</b><span>Whether the reason is moving in the wrong direction, measured as the change in Impact between a baseline period and the current period, in percentage points. A reason that is large but improving should not be treated the same way as one that is smaller but accelerating.</span></div></li>
         </ul>
 
         <h3>Calculating the raw measures</h3>
@@ -701,13 +704,13 @@ footer{padding:72px 0 40px}
         </div>
         <p>The denominator deserves close attention. A small change in how scheduled time is defined can make the result look more precise than it is. The event definition, reason-code structure and scheduled-time basis have to stay the same across the whole population and across both periods. If they do not, the Trend number is not worth much.</p>
 
-        <h2>Weighting</h2>
+        <h2 id="method-weighting">Weighting</h2>
         <p>The four component scores combine into one index:</p>
         <div class="dform"><span>DIFT<sub>j</sub> = 0.10&middot;S<sub>D</sub> + 0.40&middot;S<sub>I</sub> + 0.20&middot;S<sub>F</sub> + 0.30&middot;S<sub>T</sub></span></div>
         <p>The weights were set to match the decision they support. Impact gets the most because the size of the loss anchors the discussion. Trend gets the next most, so a deteriorating issue does not stay hidden just because it has not reached the top of the Pareto chart yet. Frequency and Duration sharpen the distinction between chronic short stops and rarer long-recovery events.</p>
         <p>The weights are not universal. A decision where recurrence control is the main concern would justify a different set. What matters is that the weights are declared and frozen before anyone reviews the ranking.</p>
 
-        <h2>Calibration and priority bands</h2>
+        <h2 id="method-calibration-and-priority-bands">Calibration and priority bands</h2>
         <p>Each raw measure maps to a score using thresholds approved in advance. The rule is to assign the highest score whose threshold the raw value meets. A Duration of 65 minutes per event scores 4, because it clears 60 minutes but not 80. An Impact of 4.2% scores 5.</p>
         <div class="dtab"><table>
           <caption>Example calibration used in the synthetic case</caption>
@@ -733,7 +736,7 @@ footer{padding:72px 0 40px}
           </tbody>
         </table></div>
 
-        <h2>From a score to an action direction</h2>
+        <h2 id="method-from-a-score-to-an-action-direction">From a score to an action direction</h2>
         <p>A high DIFT score says a reason deserves attention. The frequency and duration quadrant says what kind of attention to start with. Each reason is plotted by event frequency across and average event duration up. Both axes use a log scale, because downtime data in continuous processes clusters heavily at low frequency and short duration. The split points are the medians of the full assessment population, declared before the analysis rather than chosen after looking at the chart.</p>
         <ul class="elems">
           <li><span class="ltr">Q1</span><div><b>Frequent and long</b><span>Treat as a possible engineering, system or maintenance-strategy problem.</span></div></li>
@@ -747,7 +750,7 @@ footer{padding:72px 0 40px}
         </figure>
         <p>The chart makes one point clearly. AC Drive (Cut-Off) scores 4.3 and sits in Q2. Forming Roll Change scores 3.8 and sits in Q3. The scores are only half a point apart, but the first steps are different: one needs recurrence control, the other needs recovery planning. Missing that distinction would send an engineer in the wrong direction.</p>
 
-        <h2>Reading Pareto and DIFT together</h2>
+        <h2 id="method-reading-pareto-and-dift-together">Reading Pareto and DIFT together</h2>
         <p>DIFT does not replace Pareto. Pareto keeps the discussion honest about magnitude. DIFT prompts the follow-up questions that usually decide the work plan: is the issue recurring too often, is recovery taking too long, and is it getting better or worse?</p>
         <div class="dtab"><table>
           <caption>Synthetic Pareto-to-DIFT comparison</caption>
@@ -768,7 +771,7 @@ footer{padding:72px 0 40px}
         <p>Exit Skid Handling carries more downtime hours than any other reason, so it is Pareto rank 1. It lands at DIFT rank 9. Its Impact and Frequency scores are both at the maximum, but it is the one large loss in the set that is improving, and with Trend carrying 30 percent of the weight that pulls it down to High instead of Critical. AC Drive (Cut-Off) shows the reverse. It has fewer hours, but its Impact and Trend scores are both at the maximum, which is enough to put it first.</p>
         <p>Wherever the two rankings diverge, look at the raw measures before accepting the new order. DIFT makes the judgment rules visible. It does not make the judgment.</p>
 
-        <h2>Governance is part of the method</h2>
+        <h2 id="method-governance-is-part-of-the-method">Governance is part of the method</h2>
         <p>A weighted score is only as credible as the decisions behind it. In one governance discussion, someone asked who chose the weights and when they were approved, and there was no good enough answer at the time. Since then, governance has been treated with the same rigour as the scoring.</p>
         <p>Before scoring begins, the team agrees on the asset boundary, observation period, baseline period, scheduled-time definition, event-splitting rules and which reason codes are in scope. Event hours reconcile to the official downtime record: not the shift log, not what the operator remembers, but the system of record. Thresholds, weights and quadrant split points are declared at that point and stay fixed until the results are on the table.</p>
         <p>Check sensitivity before results go to leadership. A raw value close to a threshold can flip a score and change the band, so those reasons are flagged as marginal and shown separately from reasons whose classification holds across a plausible range. The same applies to weights. A reason that ranks second under the baseline weights but drops to seventh if the Trend weight is halved deserves a conversation, not a committed project.</p>
@@ -778,7 +781,7 @@ footer{padding:72px 0 40px}
         <p>The DIFT Downtime Index sits at the front end of the improvement process. It decides which loss reason gets the engineer, reliability analyst or DMAIC team next. After that, reliability metrics characterize failure and restoration, FMEA examines what could go wrong, root-cause analysis finds the mechanism, DMAIC structures the improvement and a financial analysis builds the business case. The index does none of those things.</p>
         <p>The score also does not measure safety risk, environmental liability, customer exposure or regulatory consequence. A reason sitting at Low can still need immediate action if the consequence in one of those areas is serious enough. That judgment sits outside the scoring table and always takes precedence.</p>
 
-        <h2>Where it breaks</h2>
+        <h2 id="method-where-it-breaks">Where it breaks</h2>
         <p><strong>A high score means investigate, nothing more.</strong> It does not identify the cause, the cost of a fix or the return.</p>
         <p><strong>Averages hide spread.</strong> Average Duration can hide a reason where most events clear in eight minutes and one a month runs for three hours.</p>
         <p><strong>Low counts look more precise than they are.</strong> With few events, Duration and Frequency carry real uncertainty.</p>

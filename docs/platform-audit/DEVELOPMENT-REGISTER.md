@@ -21,8 +21,8 @@
 | 9 | Six Sigma Sensei integration | ✅ Completed and verified live (technical boundaries noted) | PR #297; workflow 52915005106 success, all 22 live production assets exact. |
 | 10 | Engineering Lab enhancement | ✅ Completed and verified live | PR #298; workflow 52915586802 success, five production assets exact. |
 | 11 | Personal learning dashboard | ✅ Completed and verified live | PR #299; workflow 52916103808 success, 17 exact live assets; native certificate and nav checks integrated. |
-| 12 | Resource library | 🔵 Implemented; deployment pending | Seven templates/eight downloads, 638 metrics, curated 148 metric/135 glossary contexts, Q&A and assessment links. |
-| 13 | Koobee Method and Advisory | 🔴 Outstanding | Preserve IP, achievements and frameworks. |
+| 12 | Resource library | ✅ Completed and verified live | PR #300; workflow 52916444691 success; 16 exact production assets. |
+| 13 | Koobee Method and Advisory | 🔵 Implemented; deployment pending | Eight frameworks, three advisory service areas, three leadership case studies; original text/formula/claim and 248 links preserved. |
 | 14 | ReliabilityWorks classroom | ⚠️ Dependency review | Existing local classroom; verify live service and authorized hosting. No paid dependency approved. |
 | 15 | Professional learning portfolios | 🔴 Outstanding | Simulated evidence distinct from real professional work. |
 | 16 | SEO, accessibility, performance | 🔴 Outstanding | Test during each release; final comprehensive audit. |
@@ -120,3 +120,9 @@ Release 11 live: https://praisekoobee.com/dashboard/?v=platform-r11; 17 producti
 ## Release 12: resource library and numeric boundaries
 
 [Detailed evidence](release-12-resource-library.md). All 638 metrics and 629 default calculator outputs audited (9 intentionally examples-only), 29 independently reconstructed formula cases; seven existing template pages with worked evidence and linked resources, all eight existing downloadable files verified byte-identical. Curated 148 metric, 135 glossary, nine Q&A and assessment context links; unsubstantiated matches deliberately not invented. Corrected verified zero-discount NPV singularity and explicit impossible cross-field inputs; valid formula results preserved, clarified constant np subgroup requirement. 638 actual routes, 15 boundary, 104 responsive, 120 unique linked destinations tested; not formal independent audit of every organizational convention. Awaiting live verification.
+
+Release 12 live: https://praisekoobee.com/library/?v=platform-r12; 16 production assets verified. Integrated formula, original-download and 104 responsive/120 link rerun passed.
+
+## Release 13: Koobee Method, advisory and leadership evidence
+
+[Detailed evidence](release-13-method-advisory-acceptance.md). All eight exact original frameworks, core and supporting distinction, original canvases/interactive elements and main-body text/formulas/claims, all 248 existing links and IDs preserved. Advisory service problem/diagnostic/deliverable and source case connections, three existing case studies with evidence-led summaries and 148 new actual contextual actions (42 unique verified HTTP destinations). 252 width/theme/14 route checks, native G/POST canvas behavior, HIGHER-SID element link and actual advisory contact anchor without submission. Related generic resources labeled complementary; no fabricated professional experience, client or independent accreditation. Awaiting deployment.

@@ -1,0 +1,570 @@
+{
+  "baseline": "720820b",
+  "frameworks": [
+    {
+      "framework": "g-framework",
+      "group": "Core Operating Systems",
+      "purpose": "Use when a portfolio has more work in flight than the organization can finish. Protect execution capacity and verify that deployed change can be sustained.",
+      "businessProblem": "Excessive initiative starts and weak transfer/sustainment accountability.",
+      "elements": [
+        "G0 — Concept",
+        "G1 — Initiation",
+        "G2 — Planned",
+        "G3 — Execution",
+        "G4 — Transfer and tracking",
+        "G5 — Sustainment"
+      ],
+      "implementation": "G0–G5: align case at G1, complete readiness at G2, pull into hard G3 WIP limit, transfer and track G4, reinforce G5; preserve Scrum/Scrumban and ADKAR mapping.",
+      "leadershipResponsibilities": "One owner per initiative. Leaders protect the WIP limit; the line owns sustainment after transfer.",
+      "metricsAndEvidence": "Gate criteria, priority and resource match, stage age, baseline versus actual results, demonstrated ability and a live review cadence.",
+      "diagram": "Original keyboard-accessible 3D Asymmetric Funnel retained; new gate navigator points at the six original gate descriptions.",
+      "existingPracticalExample": "In production across eight mills, as presently reported; G0–G5 stages and portfolio-scale examples. No new savings attribution.",
+      "failureModes": "G5 declared rather than demonstrated; ability assumed; G0 intake silts up; gate rigor erodes; senior requests bypass WIP cap.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/portfolio-management/",
+          "Leadership case study: project portfolio governance"
+        ],
+        [
+          "/lean-games/run-the-funnel/",
+          "Practice portfolio decisions — Run the Funnel"
+        ],
+        [
+          "/learning-hub/articles/why-your-project-list-never-gets-shorter/",
+          "Read: why project lists get longer"
+        ],
+        [
+          "/advisory/#c2",
+          "Advisory: Strategy Deployment"
+        ],
+        [
+          "/library/templates/pugh-matrix/",
+          "Complementary tool: Pugh Matrix"
+        ],
+        [
+          "/lean-sensei/kaizen-and-sustainment/",
+          "Related course: Kaizen and sustainment"
+        ]
+      ],
+      "remainingLimitations": "No new formal implementation certification or external case validation; existing governance and ADKAR relationships preserved.",
+      "industrialContext": "Multi-site steel/tubular improvement and capital portfolios.",
+      "caseStudyEvidence": "Portfolio-management case explicitly describes the Level 0–5 system; existing Run the Funnel simulation is illustrative.",
+      "supportingToolsAndLimitations": "Generic decision matrix and Kaizen learning supplement; no separate official G-Framework worksheet or full independent validation claimed.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "dift-index",
+      "group": "Core Operating Systems",
+      "purpose": "Use after reviewing unscheduled-downtime events, when total hours alone do not settle which reason deserves scarce engineering attention.",
+      "businessProblem": "Total-hour Pareto cannot decide which downtime reason warrants scarce engineering attention.",
+      "elements": [
+        "Duration",
+        "Impact",
+        "Frequency",
+        "Trend"
+      ],
+      "implementation": "Convert Duration, Impact, Frequency and Trend to governed component scores and declared weights, assign priority band, then choose a response direction using the duration/frequency quadrant. Preserve all original scoring and calibration.",
+      "leadershipResponsibilities": "The team agrees boundaries, periods, definitions and reason codes; priority, owner and response are recorded before leadership review.",
+      "metricsAndEvidence": "Minutes per event, percent of scheduled time, events per 100 scheduled hours, change in impact in percentage points, score sensitivity and reconciled event history.",
+      "diagram": "Original duration/frequency quadrant retained; four-component navigator adds direct text links.",
+      "existingPracticalExample": "Existing source reports validation on three weld lines; every worked-example value, reason and result is synthetic.",
+      "failureModes": "High score signals investigation, not cause; averages hide spread; few events add uncertainty; baseline artifacts undermine trend; synthetic examples make no predictive claim.",
+      "relatedResources": [
+        [
+          "/lean-games/reliability-lab/",
+          "Practice interpreting failure records — Reliability Engineering Lab"
+        ],
+        [
+          "/reliabilityworks/",
+          "Explore maintenance and downtime decisions — ReliabilityWorks"
+        ],
+        [
+          "/library/templates/root-cause-analysis-workbook/",
+          "Related tool: Root Cause Analysis Workbook"
+        ],
+        [
+          "/advisory/#where-to-start",
+          "Advisory: downtime prioritization"
+        ],
+        [
+          "/leadership-case-studies/team-development/",
+          "Related leadership experience: interpreting operating delays"
+        ]
+      ],
+      "remainingLimitations": "No new plant results, threshold calibration, weights, mathematical changes, or claim that other tools calculate DIFT.",
+      "industrialContext": "Unscheduled downtime events and governed maintenance/reliability prioritization.",
+      "caseStudyEvidence": "Team-development case discusses interpreting operating delay records, not applying DIFT. Existing published DIFT validation statement and synthetic example remain distinguished.",
+      "supportingToolsAndLimitations": "RCA workbook and existing reliability simulators are complementary investigation tools, not DIFT calculations.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "profit",
+      "group": "Core Operating Systems",
+      "purpose": "Use for a comparable capital or continuous-improvement business case that enables a gate decision without burying the recommendation.",
+      "businessProblem": "Business cases hide the decision, costs of inaction and genuine alternatives.",
+      "elements": [
+        "Problem",
+        "Recommendation",
+        "Options",
+        "Financial impact",
+        "Implementation",
+        "Threats"
+      ],
+      "implementation": "Problem, Recommendation, Options, Financial impact, Implementation, Threats; SCQDPCME problem-impact assessment; actual analysis precedes the published reading order.",
+      "leadershipResponsibilities": "The case author supports the recommendation with real alternatives and an implementation owner; the gate committee compares evidence and decides.",
+      "metricsAndEvidence": "SCQDPCME problem impact, baseline and cost of doing nothing, assumptions, financial impact, alternatives, implementation responsibilities and risks.",
+      "diagram": "Original six-element explanatory list retained, with a navigation strip using its exact labels and order.",
+      "existingPracticalExample": "Existing page reports use in all eight mills, with an article in progress, not a published or accredited method.",
+      "failureModes": "Template-only compliance, manufactured alternatives, compression that hides facts, committee not reading.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/portfolio-management/",
+          "Leadership case study: business cases and realized benefits"
+        ],
+        [
+          "/library/templates/pugh-matrix/",
+          "Related tool: Pugh Matrix"
+        ],
+        [
+          "/lean-games/run-the-funnel/",
+          "Practice portfolio trade-offs — Run the Funnel"
+        ],
+        [
+          "/advisory/#c1",
+          "Advisory: Strategy Planning"
+        ],
+        [
+          "/six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/",
+          "Related lesson: select a project and set its boundary"
+        ]
+      ],
+      "remainingLimitations": "No unverified PROFIT template, external endorsement, publishing outcome, or new financial attribution added.",
+      "industrialContext": "Capital and CI gate reviews.",
+      "caseStudyEvidence": "Portfolio case explicitly states creation and use of PROFIT; original source reports use in all eight mills and article in progress.",
+      "supportingToolsAndLimitations": "Pugh matrix and project-selection lesson complement analysis; no new official PROFIT file or publication claim.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "post-at-lab",
+      "group": "Core Operating Systems",
+      "purpose": "Use when a scorecard reports results but does not tell a named leader which decision to make.",
+      "businessProblem": "Scorecard definitions diverge, measures accumulate and meetings reconcile rather than decide.",
+      "elements": [
+        "POST: clarity, ownership and visibility",
+        "AT: strategic alignment and focus",
+        "LAB: execution and effectiveness"
+      ],
+      "implementation": "Apply POST (trust), AT (strategic alignment and target) and LAB (use) to each measure; preserve all nine named checks and separately discuss quantified gap consequence.",
+      "leadershipResponsibilities": "A named owner with authority to respond; leaders keep the measure set focused and review whether each measure drives a decision.",
+      "metricsAndEvidence": "Definition and source, calculation, target and timeframe, linked goal, action trigger, review cadence and stated assumptions behind any financial gap estimate.",
+      "diagram": "Original interactive rising-stage 3D view and annotated KPI example retained; direct stage navigation added.",
+      "existingPracticalExample": "Existing illustrated caster KPI card and reported multi-site OKR/dollar-gap context. No new KPI target claims.",
+      "failureModes": "Estimates treated as facts; KPI proliferation; benchmark structural differences.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/strategy-deployment/",
+          "Related leadership experience: common mill KPIs"
+        ],
+        [
+          "/lean-games/oee-lab/",
+          "Practice reading operating measures — Production Effectiveness Lab"
+        ],
+        [
+          "/library/industry-metrics/",
+          "Reference: Industry Metrics and formulas"
+        ],
+        [
+          "/advisory/#c1",
+          "Advisory: Strategy Planning"
+        ],
+        [
+          "/library/templates/control-chart-template/",
+          "Complementary tool: Control Chart Template for variation"
+        ]
+      ],
+      "remainingLimitations": "Original nine checks, adaptation credit and separate cost-gap discussion preserved.",
+      "industrialContext": "KPI, OKR and operational-review design.",
+      "caseStudyEvidence": "Original source reports OKR tracking and benchmark gap conversion across eight sites; leadership case describes similar reporting practice, while example KPI card is illustrative.",
+      "supportingToolsAndLimitations": "OEE and industry metrics references, control chart worksheet and existing related lessons complement measure interpretation.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "petrol",
+      "group": "Supporting Frameworks",
+      "purpose": "Use at G2 to identify technically sound initiatives that cannot be implemented or absorbed with the plant’s available resources.",
+      "businessProblem": "A technically feasible project cannot land with available crews, windows, resources or operational readiness.",
+      "elements": [
+        "Process",
+        "Economic",
+        "Technical",
+        "Risk",
+        "Operational",
+        "Lifecycle"
+      ],
+      "implementation": "Complete Process, Economic, Technical, Risk, Operational and Lifecycle dimensions before work is pullable; tighten evidence and financial confidence and bring it to go/no-go review.",
+      "leadershipResponsibilities": "Score each dimension with the person who bears the consequence of a wrong score, not only the proposer; the gate review makes the go/no-go decision.",
+      "metricsAndEvidence": "Resource and outage plans, quotes, drawings, trial data, financial sensitivity, risks and training/ownership readiness; tighten savings confidence as the existing method specifies.",
+      "diagram": "Original six-dimension list and quick-reference table retained; linked navigation preserves original order.",
+      "existingPracticalExample": "Existing G2 study criteria and source leadership case describe the Level 2 feasibility check. No new success rate claimed.",
+      "failureModes": "Checklist as signature; constraint accepted without mitigation plan; review time surfaces real resource constraints.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/portfolio-management/",
+          "Leadership case study: the Level 2 feasibility check"
+        ],
+        [
+          "/library/templates/fmea-template/",
+          "Related tool: FMEA Template"
+        ],
+        [
+          "/lean-games/monte-carlo-lab/",
+          "Practice uncertainty and sensitivity — Monte Carlo Simulation & Risk Lab"
+        ],
+        [
+          "/advisory/#c1",
+          "Advisory: Strategy Planning and feasibility"
+        ],
+        [
+          "/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/",
+          "Related lesson: risk analysis and FMEA"
+        ]
+      ],
+      "remainingLimitations": "The six-dimension scoring instrument is not replicated in another app; no new decision threshold or required savings confidence invented.",
+      "industrialContext": "G2 planned gate/backlog, capital and CI feasibility.",
+      "caseStudyEvidence": "Portfolio case explicitly describes application of the former PETROL six-dimension checklist at Level 2.",
+      "supportingToolsAndLimitations": "FMEA worksheet, risk lesson and Monte Carlo lab support selected study skills, not the entire G2 filter.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "higher-sid",
+      "group": "Supporting Frameworks",
+      "purpose": "Use when departments are individually meeting targets while plant-wide performance worsens, or a loss moves between functions.",
+      "businessProblem": "Departments optimize individual scorecards while losses move across boundaries.",
+      "elements": [
+        "Three phases",
+        "Nine original elements"
+      ],
+      "implementation": "See the Whole, Understand the Connections, Transform the System using the original nine elements and phase mapping; preserve linkage to Prosci 4P discussion.",
+      "leadershipResponsibilities": "Operations leaders place decisions at the level that can see their effects and involve functions on both sides of a process boundary.",
+      "metricsAndEvidence": "System objectives and boundaries, dependencies, feedback and process flow, evidence of total-system performance and ongoing reinforcement.",
+      "diagram": "Original three-phase display and nine element deep links preserved; quick path links to those existing sections.",
+      "existingPracticalExample": "Existing source explains cross-department optimization in steel operations. Related case is leadership experience only.",
+      "failureModes": "A leader accepts a local optimization with system-level cost; acronym fatigue.",
+      "relatedResources": [
+        [
+          "/lean-sensei/theory-of-constraints/#/sim",
+          "Explore system constraints — Lean Sensei TOC simulator"
+        ],
+        [
+          "/lean-games/lean-factory-floor/",
+          "Practice plant-wide flow decisions — Lean Factory Floor"
+        ],
+        [
+          "/leadership-case-studies/team-development/",
+          "Related leadership experience: connecting data, crews and leaders"
+        ],
+        [
+          "/advisory/#c2",
+          "Advisory: Strategy Deployment"
+        ],
+        [
+          "/library/templates/a3-problem-solving-report/",
+          "Complementary tool: A3 Problem-Solving Report"
+        ],
+        [
+          "/learning-hub/articles/enterprise-business-system-that-lasts/",
+          "Read: Designing an Enterprise Business System That Lasts"
+        ]
+      ],
+      "remainingLimitations": "No new element, maturity level, definition, or validation claim.",
+      "industrialContext": "Steel plant cross-department systems thinking and leadership.",
+      "caseStudyEvidence": "Existing cross-department industrial illustration; team-development case describes related gemba and evidence-based coaching, not verified deployment of the model.",
+      "supportingToolsAndLimitations": "Generic A3 documentation, relevant Lean Sensei courses, constraint simulator and systems-thinking article support learning.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "4d-approach",
+      "group": "Supporting Frameworks",
+      "purpose": "Use when a capital or facility-opening program has a requirement set that may no longer match current operations, regulations or technology.",
+      "businessProblem": "Legacy capital specifications become stale as operating needs, standards, technology and workflows change.",
+      "elements": [
+        "Discover — understand what has changed",
+        "Design — co-design the future state",
+        "Decide — put trade-offs through governance",
+        "Deliver — carry it to operational readiness"
+      ],
+      "implementation": "Discover, Design, Decide, Deliver, each with its original sign-off gate and overlapping work; Listen, Validate, Align, Communicate in all phases. Preserve original decision-log and change-control logic.",
+      "leadershipResponsibilities": "Executive sponsor, department leads, governance forum and end users sign or validate the evidence described for the relevant gate.",
+      "metricsAndEvidence": "Accepted gap register, validated user requirements, aligned and budget-reconciled priorities, decision logs, installation and training readiness.",
+      "diagram": "Original phase and engagement lists preserved; direct phase links expose exact existing descriptions and gate conditions.",
+      "existingPracticalExample": "Existing operational readiness worked example with invented figures.",
+      "failureModes": "Unprotected operational time, parallel registers, infrastructure constraints discovered late, reopened scope, hidden budget gap.",
+      "relatedResources": [
+        [
+          "/learning-hub/case-studies/operational-readiness/",
+          "Existing worked example: operational readiness (illustrative)"
+        ],
+        [
+          "/learning-hub/articles/capex-gate-deliverables/",
+          "Read: CAPEX gate deliverables"
+        ],
+        [
+          "/library/templates/pugh-matrix/",
+          "Related tool: Pugh Matrix"
+        ],
+        [
+          "/advisory/#c3",
+          "Advisory: Strategy Execution and capital programs"
+        ],
+        [
+          "/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/",
+          "Related lesson: project charter"
+        ],
+        [
+          "/lean-games/monte-carlo-lab/",
+          "Practice evaluating uncertainty — Monte Carlo Simulation & Risk Lab"
+        ]
+      ],
+      "remainingLimitations": "No new real capital case, client, accreditation claim, sign-off or rewritten phase logic.",
+      "industrialContext": "Facility opening, capital program requirements revalidation and operational readiness.",
+      "caseStudyEvidence": "Existing operational-readiness worked example labels invented figures and connects 4D to capital gates. No actual client outcome asserted.",
+      "supportingToolsAndLimitations": "Generic Pugh matrix, project-charter lesson and risk simulation complement planning decisions; no duplicate 4D application.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    },
+    {
+      "framework": "scale",
+      "group": "Supporting Frameworks",
+      "purpose": "Use to set and apply yield targets by product mix in batch plants where different mixes share equipment and not all run each day.",
+      "businessProblem": "One yield percentage makes difficult mixes look poor and easy mixes look good.",
+      "elements": [
+        "Screen",
+        "Calibrate",
+        "Agree",
+        "Launch",
+        "Evaluate"
+      ],
+      "implementation": "Screen, Calibrate, Agree, Launch and Evaluate with published gate decisions; choose a ventile step backed by leadership commitments, track expected output by mix with effective dates and review/hold/reset as specified.",
+      "leadershipResponsibilities": "Site leadership owns the commitment and chosen step; operators run the mixes; daily records and review cadence preserve the target history.",
+      "metricsAndEvidence": "Batch records by mix, expected output and actual gap in tons, effective-dated targets, documented commitments, daily signals and monthly/annual review.",
+      "diagram": "Original five-stage sequence and commitment ladder retained, with direct links to the existing stage explanations.",
+      "existingPracticalExample": "Existing invented arithmetic, published qualification of the proposed ladder and confidential plant results.",
+      "failureModes": "Targets misread as capability; ratcheting; normalization of fixable mix; over-reading small daily/weekly samples; incorrectly presented as an improvement method.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/strategy-deployment/",
+          "Related leadership experience: product-mix-adjusted reporting"
+        ],
+        [
+          "/lean-games/oee-lab/",
+          "Practice mixed-product performance — Production Effectiveness Lab"
+        ],
+        [
+          "/lean-games/spc-lab/",
+          "Practice stability and variation — SPC & Process Capability Lab"
+        ],
+        [
+          "/advisory/#c1",
+          "Advisory: Strategy Planning and targets"
+        ],
+        [
+          "/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/",
+          "Related lesson: build and read a control chart"
+        ]
+      ],
+      "remainingLimitations": "No new validated improvement results or maturity-model claims; SCALE is explicitly target setting, not an improvement framework.",
+      "industrialContext": "Batch plants with changing mix on shared equipment.",
+      "caseStudyEvidence": "Existing mixed-product figures are illustrative; actual plant results confidential. Case study covers mix-adjusted productivity reporting, not validation of SCALE.",
+      "supportingToolsAndLimitations": "Control chart template/lesson and production-effectiveness/SPC labs support related interpretation only.",
+      "relatedResourceClassification": "Existing published destination; complementary skill or example when no direct method-specific resource exists."
+    }
+  ],
+  "advisoryServices": [
+    {
+      "id": "c1",
+      "service": "Strategy Planning",
+      "evidence": "Start with the current KPI definitions, target-setting basis, actual performance and gap to benchmark. Check that comparisons account for product mix and that assumptions behind any financial consequence are explicit.",
+      "measures": "Review actual versus target, the size and recurrence of a performance gap, and the operational or financial consequence where evidence supports it.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/strategy-deployment/",
+          "Read the KPI reporting leadership case"
+        ],
+        [
+          "/frameworks/scale/",
+          "SCALE: product-mix yield targets"
+        ]
+      ]
+    },
+    {
+      "id": "c2",
+      "service": "Strategy Deployment",
+      "evidence": "Review current work by stage, owner, priority, feasibility, resource and capacity. Check where an execution slot is consumed before deciding to start more work.",
+      "measures": "Review stage aging, work in progress, completion throughput and the difference between proposed and verified benefits.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/portfolio-management/",
+          "Read the improvement portfolio leadership case"
+        ],
+        [
+          "/lean-games/run-the-funnel/",
+          "Explore portfolio trade-offs in the instructional simulator"
+        ]
+      ]
+    },
+    {
+      "id": "c3",
+      "service": "Strategy Execution",
+      "evidence": "Review the original baseline and comparable operating conditions, the documented change, its internal owner, training and demonstrated ability, and the follow-up cadence.",
+      "measures": "Review before/after performance and proportion meeting target, evidence of sustained performance and adoption, and realized benefits where Finance reports them.",
+      "relatedResources": [
+        [
+          "/leadership-case-studies/team-development/",
+          "Read the team-development leadership case"
+        ],
+        [
+          "/learning-hub/articles/why-improvements-slip-back/",
+          "Read why improvements slip back"
+        ]
+      ]
+    }
+  ],
+  "leadershipCaseStudies": {
+    "strategy-deployment": {
+      "eyebrow": "Performance management across eight mills",
+      "facts": [
+        [
+          "Context and responsibility",
+          "Eight steel and tubular mills in Western Canada; establish common KPI reporting and targets for the product mix."
+        ],
+        [
+          "Business challenge",
+          "Raw week-to-week comparisons can hide a gap when product mix changes."
+        ],
+        [
+          "Approach",
+          "Use consistent Yield, Availability and Productivity definitions; review results weekly and assign an owner and due date for recurring issues."
+        ],
+        [
+          "Evidence and limits",
+          "The leadership experience concerns the shared reporting format and reviews. The numerical productivity comparison below is illustrative and does not disclose individual mill data."
+        ],
+        [
+          "Leadership lesson",
+          "A recurring gap needs comparable evidence, an owner and a follow-up decision, not a reported number alone."
+        ]
+      ],
+      "resources": [
+        [
+          "/frameworks/post-at-lab/",
+          "Related method: Actionable KPI Architecture"
+        ],
+        [
+          "/frameworks/scale/",
+          "Related target-setting method: SCALE"
+        ],
+        [
+          "/lean-games/oee-lab/",
+          "Practice: Production Effectiveness Lab"
+        ],
+        [
+          "/advisory/#c1",
+          "Advisory: Strategy Planning"
+        ]
+      ]
+    },
+    "portfolio-management": {
+      "eyebrow": "Portfolio governance and evidence",
+      "facts": [
+        [
+          "Context and responsibility",
+          "A team of five managed more than 1,200 improvement projects across eight mills at a Canadian steel and tubular manufacturer."
+        ],
+        [
+          "Business challenge",
+          "Separate a promising case from what can be executed and what has actually been realized financially."
+        ],
+        [
+          "Approach",
+          "Require a case tied to a strategic objective, protect execution capacity, apply feasibility evidence and track decision points through sustainment."
+        ],
+        [
+          "Reported portfolio result",
+          "$20M+ in realized savings, as reported by Finance, across the combined portfolio. It is not attributed to any single project or framework."
+        ],
+        [
+          "Leadership lesson",
+          "Keep the physical change, its relevant loss and the realized financial result separate."
+        ]
+      ],
+      "resources": [
+        [
+          "/frameworks/g-framework/",
+          "Related method: Dual-Funnel Stage-Gate System"
+        ],
+        [
+          "/frameworks/profit/",
+          "One-Page Gate Case (PROFIT)"
+        ],
+        [
+          "/frameworks/petrol/",
+          "G2 Readiness Filter (PETROL)"
+        ],
+        [
+          "/lean-games/run-the-funnel/",
+          "Practice: Run the Funnel"
+        ],
+        [
+          "/advisory/#c2",
+          "Advisory: Strategy Deployment"
+        ]
+      ]
+    },
+    "team-development": {
+      "eyebrow": "Capability and frontline decisions",
+      "facts": [
+        [
+          "Context and responsibility",
+          "Built and led a five-person operational excellence team supporting eight mills; hired, onboarded and coached engineers."
+        ],
+        [
+          "Business challenge",
+          "Connect technically sound analysis to the decision a supervisor and crew face on the next shift."
+        ],
+        [
+          "Approach",
+          "Use gemba observation, value stream mapping, DMAIC, SPC and practical trials to develop analytical and coaching judgment."
+        ],
+        [
+          "Reported earlier improvement",
+          "A changeover redesign with unionized crews, before leading the five-person team, cut average time by 32.4%; on-target changeovers rose from 13.5% to 93.5% and held for 12 months."
+        ],
+        [
+          "Leadership lesson",
+          "Start from the operational decision and work backwards to the evidence, crew conversation and technical skills."
+        ]
+      ],
+      "resources": [
+        [
+          "/lean-sensei/kaizen-and-sustainment/",
+          "Related learning: Kaizen and sustainment"
+        ],
+        [
+          "/lean-games/smed-changeover/",
+          "Practice: SMED Changeover"
+        ],
+        [
+          "/six-sigma-sensei/",
+          "Related training: Six Sigma Sensei"
+        ],
+        [
+          "/lean-games/spc-lab/",
+          "Practice: SPC & Process Capability Lab"
+        ],
+        [
+          "/advisory/#c3",
+          "Advisory: Strategy Execution and coaching"
+        ]
+      ]
+    }
+  }
+}
