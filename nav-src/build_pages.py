@@ -199,7 +199,7 @@ HOME_MAIN = '''<main id="view-home">
           <h4>Lean Games</h4>
           <p>Run a factory, compare workflows or cut changeover time.</p>
           <ol><li><a href="/lean-games/lean-factory-floor/"><i aria-hidden="true">01</i>Lean Factory Floor</a></li><li><a href="/lean-games/one-piece-flow/"><i aria-hidden="true">02</i>One-Piece Flow vs Batch</a></li><li><a href="/lean-games/smed-changeover/"><i aria-hidden="true">03</i>SMED Changeover</a></li></ol>
-          <details><summary>7 more games</summary>
+          <details><summary><span>Show 7 more games</span><span>Show fewer games</span></summary>
             <ol start="4"><li><a href="/lean-games/jidoka-andon/"><i aria-hidden="true">04</i>Jidoka at the Andon</a></li><li><a href="/lean-games/value-stream-map/"><i aria-hidden="true">05</i>Value Stream Map Builder</a></li><li><a href="/lean-games/5s-workplace/"><i aria-hidden="true">06</i>5S Workplace Transformation</a></li><li><a href="/lean-games/run-the-funnel/"><i aria-hidden="true">07</i>Run the Funnel</a></li><li><a href="/lean-games/heijunka-production-leveling/"><i aria-hidden="true">08</i>Heijunka Production Leveling</a></li><li><a href="/lean-games/poka-yoke/"><i aria-hidden="true">09</i>Poka-Yoke: The Error-Proofing Factory</a></li><li><a href="/lean-games/takt-time-challenge/"><i aria-hidden="true">10</i>Takt Time Challenge</a></li></ol>
           </details>
           <a class="btn btn-solid" href="/lean-games/">Browse all 10 games</a>
