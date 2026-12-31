@@ -29,3 +29,15 @@
 .lg-grid .lg-card-wrap>.lg-card:hover{transform:none}
 .lg-guide-card-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px solid var(--line);padding:9px 12px;font-weight:650;font-size:.87rem;color:var(--paper);text-decoration:none;text-align:center}
 .lg-guide-card-link:hover,.lg-guide-card-link:focus-visible{color:var(--accent);outline:2px solid var(--accent);outline-offset:-3px}
+
+/* Lean Games directory only: new releases are visible without scrolling
+   past earlier cards. Other independent game screens keep their layout. */
+.lg-home>.wrap{max-width:1440px;width:100%}
+.lg-home #lg-root{max-width:1320px}
+.lg-new-release{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:12px 0;padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--panel);color:var(--paper)}
+.lg-new-release strong{color:var(--accent);font-weight:700;font-size:.85rem}
+.lg-new-release a{font-size:.9rem;color:var(--paper);text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+.lg-grid .lg-new-game{border-color:var(--accent);scroll-margin-top:100px}
+.lg-card .lg-new-tag{color:#18130d;background:#d3b675;border-color:#d3b675;font-weight:750;letter-spacing:0}
+:root[data-theme="light"] .lg-new-release strong{color:#725017}
+@media(max-width:600px){.lg-new-release{align-items:flex-start;gap:1px 12px}.lg-new-release strong{width:100%;padding:5px 0}.lg-new-release a{min-height:44px;font-size:.86rem}}

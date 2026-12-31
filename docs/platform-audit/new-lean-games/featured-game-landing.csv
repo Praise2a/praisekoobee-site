@@ -1,0 +1,17 @@
+theme,viewport,check,result
+light,320,"new cards first, two visible launch links",PASS
+light,390,"new cards first, two visible launch links",PASS
+light,768,"new cards first, two visible launch links",PASS
+light,983,"new cards first, two visible launch links",PASS
+light,1440,"new cards first, two visible launch links",PASS
+light,1653,"new cards first, two visible launch links",PASS
+light,1909,"new cards first, two visible launch links",PASS
+light,1920,"new cards first, two visible launch links",PASS
+dark,320,"new cards first, two visible launch links",PASS
+dark,390,"new cards first, two visible launch links",PASS
+dark,768,"new cards first, two visible launch links",PASS
+dark,983,"new cards first, two visible launch links",PASS
+dark,1440,"new cards first, two visible launch links",PASS
+dark,1653,"new cards first, two visible launch links",PASS
+dark,1909,"new cards first, two visible launch links",PASS
+dark,1920,"new cards first, two visible launch links",PASS

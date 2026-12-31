@@ -45,6 +45,7 @@ def make_jobs(snapshot,base,browser,through,profile):
  add('R3-showcase',3,'Homepage showcased simulations and valid routes',a('showcase_browser.py'))
  add('R4-center',4,'Catalog thumbnails, 35 launches, guides, application links',a('simulation_center_browser.py'),timeout=300)
  if (snapshot/a('helper-guides-acceptance.py')).is_file():add('R4-all-helper-guides',4,'All simulation guide renders and native discovery links',a('helper-guides-acceptance.py'),timeout=900)
+ if (snapshot/a('guide-directory-redesign-acceptance.py')).is_file():add('R4-guide-directory-contrast',4,'Guide directory readability and new game visibility',a('guide-directory-redesign-acceptance.py'),timeout=300)
  if (snapshot/a('new-lean-games-acceptance.py')).is_file():add('R4-two-lean-games-integrated',4,'Two new Lean Games: actual entry, guide, theme, rendering and play',a('new-lean-games-acceptance.py'),timeout=600)
  for slug in ('kanban-supermarket','standardized-work-twi'):
   path=LG+'/'+slug+'/tests/browser.py'
