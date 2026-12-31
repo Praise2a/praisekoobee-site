@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify directory-specific accessibility, responsiveness, search/print and new-game discoverability."""
+"""Verify directory-specific accessibility, responsiveness, search/print and the original game directory."""
 from pathlib import Path
 from urllib.parse import urljoin
 import csv,functools,http.server,json,os,re,threading
@@ -28,8 +28,7 @@ with sync_playwright() as pw:
     card=p.locator('[data-guide-id="'+e['id']+'"]');links=card.locator('.guide-links a').evaluate_all('(xs)=>xs.map(x=>x.getAttribute("href"))')
     assert [urljoin(base+url,x) for x in links]==[base+e['guide']['url'],base+e['url']],(e['id'],links)
    if url=='/lean-games/help.html':
-    assert p.locator('.guide-card').first.get_attribute('data-guide-id')=='kanban-supermarket'
-    assert p.locator('.guide-card').nth(1).get_attribute('data-guide-id')=='standardized-work-twi'
+    assert set(p.locator('.guide-card').evaluate_all('(xs)=>xs.map(x=>x.dataset.guideId)'))=={e['id'] for e in games}
    for width in (320,390,768,983,1440,1653,1909,1920):
     p.set_viewport_size({'width':width,'height':966});p.wait_for_timeout(35)
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(theme,url,width)
@@ -39,29 +38,28 @@ with sync_playwright() as pw:
     assert p.locator('.sg-card .sg-action').evaluate_all('(xs)=>xs.every(x=>x.getBoundingClientRect().height>=43)')
     rows.append([url,theme,width,len(items),round(cr,2),'PASS'])
     if width==1909 and url=='/lean-games/help.html':p.screenshot(path='/tmp/pk-guide-readability-final-'+theme+'.png')
-   p.locator('#sg-query').fill('Kanban' if len(items)==12 else 'Precision');assert p.locator('.guide-card:visible').count()>=1
+   p.locator('#sg-query').fill('Poka' if url=='/lean-games/help.html' else 'Precision');assert p.locator('.guide-card:visible').count()>=1
    p.locator('#sg-clear').click();assert p.locator('.guide-card:visible').count()==len(items)
    p.evaluate('()=>{window.testPrint=0;window.print=()=>window.testPrint++}');p.locator('button[data-guide-print]').click();assert p.evaluate('window.testPrint')==1
    p.emulate_media(media='print');assert p.locator('.sg-directory-shot').first.is_hidden();assert p.pdf(prefer_css_page_size=True).startswith(b'%PDF')
    assert not errors,errors;p.close()
   p=b.new_page(viewport={'width':1440,'height':1017});p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort());errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-  p.goto(base+'/lean-games/?theme='+theme,wait_until='domcontentloaded');assert p.locator('.lg-card').count()==12
-  assert p.locator('.lg-card').first.get_attribute('href')=='/lean-games/kanban-supermarket/'
-  assert p.locator('.lg-card').nth(1).get_attribute('href')=='/lean-games/standardized-work-twi/'
-  assert p.locator('.lg-new-release a').count()==2
+  p.goto(base+'/lean-games/?theme='+theme,wait_until='domcontentloaded');assert p.locator('.lg-card').count()==10
+  assert set(p.locator('.lg-card').evaluate_all('(xs)=>xs.map(x=>x.getAttribute("href"))'))=={e['url'] for e in games}
+  assert p.locator('.lg-new-release').count()==0
   for width in (320,390,768,983,1440,1653,1909,1920):
    p.set_viewport_size({'width':width,'height':1017});p.wait_for_timeout(40)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(theme,width)
-   assert p.locator('.lg-new-release a').evaluate_all('(xs)=>xs.every(x=>x.getBoundingClientRect().height>=43)')
-   landing.append([theme,width,'new cards first, two visible launch links','PASS'])
-   if width==1653:p.screenshot(path='/tmp/pk-new-games-top-'+theme+'.png')
-  for slug in ('kanban-supermarket','standardized-work-twi'):
-   assert p.locator('.lg-new-release a[href="/lean-games/'+slug+'/"]').is_visible()
-   p.locator('.lg-new-release a[href="/lean-games/'+slug+'/"]').click();p.wait_for_url(base+'/lean-games/'+slug+'/')
-   p.go_back(wait_until='domcontentloaded')
+   assert p.locator('.lg-guide-card-link').count()==10
+   landing.append([theme,width,'original ten game cards and guides','PASS'])
+   if width==1653:p.screenshot(path='/tmp/pk-original-games-'+theme+'.png')
+  for e in games:
+   assert p.locator('.lg-card[href="'+e['url']+'"]').count()==1
+   assert p.request.get(base+e['url']).ok
   assert not errors,errors;p.close()
  b.close()
-out=ROOT/'docs/platform-audit/new-lean-games'
+out=ROOT/'docs/platform-audit/removed-two-games'
+out.mkdir(parents=True,exist_ok=True)
 for fn,head,data in [('guide-directory-contrast.csv',['directory','theme','viewport','cards','minimum_description_contrast','result'],rows),('featured-game-landing.csv',['theme','viewport','check','result'],landing)]:
  with (out/fn).open('w',newline='') as f:
   wr=csv.writer(f,lineterminator='\n');wr.writerow(head);wr.writerows(data)

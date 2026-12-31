@@ -45,11 +45,7 @@ def make_jobs(snapshot,base,browser,through,profile):
  add('R3-showcase',3,'Homepage showcased simulations and valid routes',a('showcase_browser.py'))
  add('R4-center',4,'Catalog thumbnails, 35 launches, guides, application links',a('simulation_center_browser.py'),timeout=300)
  if (snapshot/a('helper-guides-acceptance.py')).is_file():add('R4-all-helper-guides',4,'All simulation guide renders and native discovery links',a('helper-guides-acceptance.py'),timeout=900)
- if (snapshot/a('guide-directory-redesign-acceptance.py')).is_file():add('R4-guide-directory-contrast',4,'Guide directory readability and new game visibility',a('guide-directory-redesign-acceptance.py'),timeout=300)
- if (snapshot/a('new-lean-games-acceptance.py')).is_file():add('R4-two-lean-games-integrated',4,'Two new Lean Games: actual entry, guide, theme, rendering and play',a('new-lean-games-acceptance.py'),timeout=600)
- for slug in ('kanban-supermarket','standardized-work-twi'):
-  path=LG+'/'+slug+'/tests/browser.py'
-  if (snapshot/path).is_file():add('R4-'+slug+'-native',4,'Complete native mission and guide browser acceptance: '+slug,path,timeout=420)
+ if (snapshot/a('guide-directory-redesign-acceptance.py')).is_file():add('R4-guide-directory-contrast',4,'Guide directory readability and original game visibility',a('guide-directory-redesign-acceptance.py'),timeout=300)
  add('R5-discovery-model',5,'Simulation Center filters, preferences, history model',a('simulation_discovery_model_test.mjs'),group='unit')
  add('R5-discovery-browser',5,'Search/filter/favorites/recents/share round-trip',a('simulation_discovery_browser.py'),timeout=300)
  add('R5-discovery-final',5,'Theme-width contrast, accessible favorites, clipboard fallback',a('simulation_discovery_final_smoke.py'))
@@ -111,7 +107,7 @@ def make_jobs(snapshot,base,browser,through,profile):
    add('src-'+name+'-'+p.stem,1,'Existing source numerical/content test: '+name+' / '+p.name,p.relative_to(snapshot).as_posix(),[str(snapshot/PREFIX())] if name=='sim3d-src' else [],cwd=name,group='unit')
  add('glossary-unit',1,'Existing glossary catalog, concepts and interactive reference','glossary-src/tests/glossary.test.js',[base],cwd='glossary-src',timeout=200)
  add('rw-server-existing',1,'Existing local classroom durable SQLite test','reliabilityworks-server/test.mjs',group='unit')
- add('lean-guides',1,'Lean Game guide directory; native legacy guide links and frozen Takt external guide',LG+'/tests/help-guides.py',[base+'/lean-games/'],timeout=300)
+ add('lean-guides',1,'Existing nine Help Guides and central hub; frozen Takt excluded',LG+'/tests/help-guides.py',[base+'/lean-games/'],timeout=300)
  add('lean-hub',1,'Existing Lean game hub routes, launch cards and panel behavior',LG+'/tests/hub-qa.py',timeout=200)
  for name in ['review-analytics.py','calibration-reference.py','review-protocols.py','advanced-analytics.py']:
   add('rw-ref-'+name.removesuffix('.py'),1,'Local independent SciPy/reference calculations (not external software certification): '+name,RW+'/tests/'+name,cwd=RW,group='unit',deps=('numpy','scipy'),timeout=240)

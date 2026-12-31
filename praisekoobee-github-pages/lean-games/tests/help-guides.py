@@ -19,14 +19,12 @@ with sync_playwright() as pw:
         p.goto(base,wait_until='domcontentloaded')
         p.locator('.lg-guide-hub a').click()
         assert p.url==base+'help.html',p.url
-        assert p.locator('.guide-card').count()==12
+        assert p.locator('.guide-card').count()==10
         assert p.locator('.guide-card a[href="/simulators/guides/takt-time-challenge/"]').count()==1
-        for slug in ('kanban-supermarket','standardized-work-twi'):
-            assert p.locator('.guide-card a[href="/lean-games/'+slug+'/help.html"]').count()==1
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         hrefs=p.locator('.guide-links a').evaluate_all('(els)=>els.map(x=>x.getAttribute("href"))')
         for game in games:
-            assert game+'/help.html' in hrefs and game+'/' in hrefs,game
+            assert base+game+'/help.html' in [urljoin(base,x) for x in hrefs] and base+game+'/' in [urljoin(base,x) for x in hrefs],game
         for game in games:
             errors=[]
             listener=lambda err:errors.append(str(err))
