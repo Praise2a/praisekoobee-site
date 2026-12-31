@@ -114,6 +114,11 @@ def crumbs(u, s):
     out = []
     for it in items:
         if out and out[-1][1] == it[1]: continue
+        # Course hierarchy directories are not always actual published pages.
+        # A structured breadcrumb must never point at a nonexistent index.html.
+        target = os.path.join(ROOT, it[1].lstrip('/'))
+        if not os.path.isfile(os.path.join(target, 'index.html') if os.path.isdir(target) else target):
+            continue
         out.append(it)
     return out
 
@@ -128,6 +133,8 @@ def setmeta(s, kind, key, val):
 def process(p):
     s = open(p, encoding='utf-8').read(); o = s
     u = urlof(p)
+    if u.startswith('/lean-games/takt-time-challenge/'):
+        return False  # preserve owner's frozen application
     redirect = 'http-equiv="refresh"' in s
     cur = None
     if u in TITLES and not redirect:
@@ -190,10 +197,13 @@ def lastmod(p):
     r = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], capture_output=True, text=True).stdout.strip()
     return r or None
 rows = []
-for p in sorted(pages()):
+# Include standalone public helper guides as well as directory index pages.
+# The path-specific SEO audit repairs missing tags without running this broad generator.
+sitemap_pages = [os.path.join(d,f) for d,_,fs in os.walk(ROOT) for f in fs if f.endswith('.html')]
+for p in sorted(sitemap_pages):
     s = open(p, encoding='utf-8').read()
-    if 'http-equiv="refresh"' in s or 'noindex' in s: continue
-    u = urlof(p); pr = '1.0' if u == '/' else ('0.9' if u.count('/') <= 2 else '0.7'); lm = lastmod(p)
+    if re.search(r'<meta[^>]+http-equiv=["\']refresh', s, re.I) or re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noindex', s, re.I): continue
+    u = urlof(p) if p.endswith('index.html') else '/' + os.path.relpath(p, ROOT).replace(os.sep, '/'); pr = '1.0' if u == '/' else ('0.9' if u.count('/') <= 2 else '0.7'); lm = lastmod(p)
     rows.append('  <url><loc>%s%s</loc>%s<priority>%s</priority></url>' % (SITE, u, '<lastmod>%s</lastmod>' % lm if lm else '', pr))
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 print('sitemap: %d urls' % len(rows))

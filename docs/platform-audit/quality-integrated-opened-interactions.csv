@@ -1,0 +1,25 @@
+route,width,theme,action,horizontal_overflow_px,uncaught_errors,evidence
+/simulators/,390,light,filter OEE,0,0,result visible; screenshot lazy; no simulator engine requested initially
+/search/,390,light,search OEE/keyboard,0,0,result and keyboard focus
+/lean-games/heijunka-production-leveling/,390,light,open help/Escape,0,0,labelled native dialog closes
+/lean-games/heijunka-production-leveling/,390,light,open Compare/Escape,0,0,comparison headings/table sampled
+/reliabilityworks/,390,light,help guide search,0,0,guide search and headings
+/lean-games/doe-lab/,390,light,lesson dialog,0,0,native labelled dialog
+/simulators/,1440,light,filter OEE,0,0,result visible; screenshot lazy; no simulator engine requested initially
+/search/,1440,light,search OEE/keyboard,0,0,result and keyboard focus
+/lean-games/heijunka-production-leveling/,1440,light,open help/Escape,0,0,labelled native dialog closes
+/lean-games/heijunka-production-leveling/,1440,light,open Compare/Escape,0,0,comparison headings/table sampled
+/reliabilityworks/,1440,light,help guide search,0,0,guide search and headings
+/lean-games/doe-lab/,1440,light,lesson dialog,0,0,native labelled dialog
+/simulators/,390,dark,filter OEE,0,0,result visible; screenshot lazy; no simulator engine requested initially
+/search/,390,dark,search OEE/keyboard,0,0,result and keyboard focus
+/lean-games/heijunka-production-leveling/,390,dark,open help/Escape,0,0,labelled native dialog closes
+/lean-games/heijunka-production-leveling/,390,dark,open Compare/Escape,0,0,comparison headings/table sampled
+/reliabilityworks/,390,dark,help guide search,0,0,guide search and headings
+/lean-games/doe-lab/,390,dark,lesson dialog,0,0,native labelled dialog
+/simulators/,1440,dark,filter OEE,0,0,result visible; screenshot lazy; no simulator engine requested initially
+/search/,1440,dark,search OEE/keyboard,0,0,result and keyboard focus
+/lean-games/heijunka-production-leveling/,1440,dark,open help/Escape,0,0,labelled native dialog closes
+/lean-games/heijunka-production-leveling/,1440,dark,open Compare/Escape,0,0,comparison headings/table sampled
+/reliabilityworks/,1440,dark,help guide search,0,0,guide search and headings
+/lean-games/doe-lab/,1440,dark,lesson dialog,0,0,native labelled dialog

@@ -24,8 +24,8 @@
 | 12 | Resource library | ✅ Completed and verified live | PR #300; workflow 52916444691 success; 16 exact production assets. |
 | 13 | Koobee Method and Advisory | ✅ Completed and verified live | PR #301; workflow 52916767022 success; all 15 changed live assets exact. |
 | 14 | ReliabilityWorks classroom | ⚠️ Local service tested, hardened and committed; hosting blocked | PR #302; workflow 52917054623 succeeded (no changed public assets); public health still 404 and host unconfigured. |
-| 15 | Professional learning portfolios | 🔵 Implemented; deployment pending | Local-first evidence entry, ten categories, actual catalog links, explicit records and safe CRUD/backup. |
-| 16 | SEO, accessibility, performance | 🔴 Outstanding | Test during each release; final comprehensive audit. |
+| 15 | Professional learning portfolios | ✅ Completed and verified live | PR #303; workflow 52917421882 success, five exact live assets. |
+| 16 | SEO, accessibility, performance | 🔵 Implemented; deployment pending | 349 routes, 329 sitemap entries, corrected 377 breadcrumb links, compressed search, fixed Jishuken/RW layout; 108 matrix + 24 opened states. |
 | 17 | Comprehensive regression and acceptance | 🔴 Outstanding | Validate production, all release tests and remaining limitations. |
 | 18 | Competitions and virtual industrial campus | 🔴 Future phase | Architecture only in current project; no misleading unavailable UI. |
 
@@ -138,3 +138,9 @@ Release 14 repository source committed in PR #302 with Pages workflow successful
 ## Release 15: professional learning portfolio
 
 [Detailed evidence](release-15-professional-learning-portfolio.md). New local-only portfolio workspace: ten relevant project categories, explicit simulated versus self-reported real-world distinction; title/problem/objective/method/data/results/recommendation/financial implication/report references/completion date/self-recorded review; actual application links, CRUD and confirmed delete, filtering, printable report, versioned backup, preview and merge without overwrite. Storage unavailable/corrupt/quota/concurrent conflict and malicious input rejection tested. No cloud transfer, real student records or huge campaigns. All 36 interface states and six functional suites, model checks repeated on integrated branch; four real Dashboard → Portfolio → Dashboard round trips verified in light/dark mobile and desktop. Intentional noindex personal local workspace. Awaiting public deployment.
+
+Release 15 live: https://praisekoobee.com/portfolio/?v=platform-r15, five production assets exact; dashboard linked and real round trips verified.
+
+## Release 16: technical SEO and measurable site quality
+
+[Detailed audit](release-16-quality.md). On merged R15 source 349/349 exact local HTTP routes, 329 indexable sitemap paths, 377 invalid breadcrumb targets corrected, no public missing canonical/description/OG or local static links/assets. 31 canonicals, 19 descriptions, 34 OG titles and 26 sitemap additions. Pre-existing narrow Jishuken citation overflow fixed and semantic Heijunka heading; ReliabilityWorks truthful startup shell and compressed shared search preserve engines/progress. 108 responsive + 24 opened browser checks with zero overflow/page errors; 174 opaque contrast passes + four manually verified gradient samples (min 11.07:1). Actual constrained sampled homepage, Center, search, statistics and RW LCP below 2.5s and CLS below .1; field telemetry, full assistive-device WCAG certification and actual hardware performance not independently proven. Search now 1926 source routes; canonical JSON and gzip share exact data. Frozen Takt bytes unchanged. Awaiting public verification; comprehensive final suite running on same integrated source.

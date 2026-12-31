@@ -1,7 +1,7 @@
 /* Heijunka Production Leveling Challenge: screen. Built on lean-games.css. The game screen stays dark in both site themes. */
 .hj-app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100vh - 86px);min-height:700px;max-height:1200px;background:#14181c;color:#e8e2d6;font-family:'IBM Plex Sans',Arial,sans-serif;overflow:hidden}
 .hj-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 14px;background:#12100e;border-bottom:1px solid rgba(201,169,97,.35);font-size:.82rem}
-.hj-t{display:flex;align-items:center;gap:10px}.hj-t b{font:500 1.15rem/1 'IBM Plex Sans',system-ui,sans-serif;color:#f2eee6;letter-spacing:.02em}
+.hj-t{display:flex;align-items:center;gap:10px}.hj-t .hj-title{margin:0;font:500 1.15rem/1 'IBM Plex Sans',system-ui,sans-serif;color:#f2eee6;letter-spacing:.02em}
 .hj-pill{border:1px solid #c9a961;color:#e0c786;padding:3px 9px;font:600 .78rem/1.2 'IBM Plex Sans',sans-serif;border-radius:99px}
 .hj-f{color:#d8d2c8;display:flex;align-items:center;gap:6px}.hj-f b{color:#f2eee6;font-weight:600}
 .hj-f select,.hj-tp select,.hj-sel,.hj-ctls select{background:#1d2227;color:#f2eee6;border:1px solid rgba(255,255,255,.25);padding:6px 8px;font:inherit}
@@ -115,3 +115,5 @@
  .hj-main .lf-panel{bottom:116px;max-height:45%}
  .hj-main .hj-tp{z-index:4}
 }
+
+:root[data-theme="light"] .hj-t .hj-title{color:#f2eee6}

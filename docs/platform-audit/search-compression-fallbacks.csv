@@ -1,0 +1,7 @@
+mode,visible_results,gzip_requests,json_requests,exact_order_match,page_errors
+packed,24,1,0,True,
+already-decoded,24,1,0,True,
+missing,24,1,1,True,
+corrupt,24,1,1,True,
+unsupported,24,0,1,True,
+hub,24,1,0,True,
